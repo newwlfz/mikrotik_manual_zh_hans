@@ -7,7 +7,7 @@ tags:
   - 'management-access'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T16:41:02.934Z"
+translated_at: "2026-12-12T17:10:00.931Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -492,7 +492,7 @@ add bridge=bridge1 interface=ether1 hw=yes
 add bridge=bridge1 interface=ether2 hw=yes
 ```
 
-Set the switch to filter VLANs based on the service tag (0x88a8):
+将交换机设置为根据服务标签 (0x88a8) 过滤 VLAN：
 
 ```ros
 /interface/ethernet/switch

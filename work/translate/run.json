@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-12T16:41:03.110Z",
- "finished_at": "2026-12-12T17:08:23.906Z",
+ "started_at": "2026-12-12T17:10:01.110Z",
+ "finished_at": "2026-12-12T17:37:10.850Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 36,
- "translated_blocks": 36,
+ "translated": 40,
+ "translated_blocks": 40,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 36,
+ "llm_translated": 40,
  "tm_reused": 0,
- "pages": 54,
+ "pages": 55,
  "block_errors": [
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -21,24 +21,19 @@
    "sample": "**Common server variables:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
-   "reason": "not_translated",
-   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**General client information:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
    "reason": "not_translated",
-   "sample": "### **Parameters asked during the setup process**"
+   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "reason": "not_translated",
-   "sample": "## Cookies"
+   "sample": "### **Parameters asked during the setup process**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -51,14 +46,14 @@
    "sample": "**Traffic counters, which are available only on the status page:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "reason": "not_translated",
-   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
+   "sample": "## Cookies"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
-   "sample": "### **Stop Accounting-Request packet**"
+   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
   },
   {
    "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
@@ -66,9 +61,9 @@
    "sample": "**MTU Change Example**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
-   "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
+   "sample": "### **Stop Accounting-Request packet**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -78,12 +73,7 @@
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
-   "sample": "## Port Isolation/Leakage"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-   "reason": "not_translated",
-   "sample": ":::danger Due to hardware limitations, it is not possible to match broadcast/mul"
+   "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
   },
   {
    "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
@@ -91,9 +81,9 @@
    "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
-   "sample": ":::info The default best-effort traffic class (PCP=0, DSCP=0) is traffic class 1"
+   "sample": "## Port Isolation/Leakage"
   },
   {
    "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
@@ -101,19 +91,9 @@
    "sample": "- dst-port - src-port"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
-   "sample": "**Static host properties**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "not_translated",
-   "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
+   "sample": ":::danger Due to hardware limitations, it is not possible to match broadcast/mul"
   },
   {
    "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
@@ -123,22 +103,22 @@
   {
    "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
+   "sample": "**Static host properties**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
-   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
+   "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
    "sample": "**Action part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "not_translated",
-   "sample": "*(Available on devices supporting Power over Ethernet distribution features)*"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
@@ -151,14 +131,14 @@
    "sample": "**Dynamic host properties (read-only)**"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "not_translated",
+   "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
    "sample": "**Conditions part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
-   "reason": "not_translated",
-   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
@@ -167,13 +147,18 @@
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
+   "reason": "not_translated",
+   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
    "reason": "not_translated",
-   "sample": "Set the switch to filter VLANs based on the service tag (0x88a8):"
+   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "not_translated",
+   "sample": "*(Available on devices supporting Power over Ethernet distribution features)*"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
@@ -186,14 +171,19 @@
    "sample": "**QoS configuration schemes**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-   "reason": "not_translated",
-   "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
    "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+   "reason": "not_translated",
+   "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
@@ -206,29 +196,14 @@
    "sample": "- Set the appropriate region name (and region revision) for each bridge, and use"
   },
   {
-   "file": "docs-7.24/cli-reference/disk/nvme-discover.md",
+   "file": "docs-7.24/cli-reference/interface/blink.md",
    "reason": "not_translated",
-   "sample": "## disk/nvme-discover **Conditions:** !smips **Syscap:** storage **Type:** Comma"
+   "sample": "## interface/blink **Type:** Command"
   },
   {
-   "file": "docs-7.24/cli-reference/disk/raid-scrub.md",
+   "file": "docs-7.24/cli-reference/interface/bridge/calea.md",
    "reason": "not_translated",
-   "sample": "## disk/raid-scrub **Conditions:** !smips **Syscap:** storage **Type:** Command"
-  },
-  {
-   "file": "docs-7.24/cli-reference/disk/repair.md",
-   "reason": "not_translated",
-   "sample": "## disk/repair **Conditions:** !smips **Syscap:** storage **Type:** Command"
-  },
-  {
-   "file": "docs-7.24/cli-reference/disk/smart-info.md",
-   "reason": "not_translated",
-   "sample": "## disk/smart-info **Conditions:** !smips **Syscap:** storage **Type:** Command"
-  },
-  {
-   "file": "docs-7.24/cli-reference/dude/vacuum-db.md",
-   "reason": "not_translated",
-   "sample": "## dude/vacuum-db **Package:** dude **Type:** Command"
+   "sample": "## interface/bridge/calea **Type:** Directory"
   }
  ],
  "policy_bilingual": {},
@@ -264,28 +239,13 @@
    "reason": "model-kept-english-after-retry"
   },
   {
-   "file": "docs-7.24/cli-reference/disk/nvme-discover.md",
-   "heading": "## disk/nvme-discover",
+   "file": "docs-7.24/cli-reference/interface/blink.md",
+   "heading": "## interface/blink",
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/cli-reference/disk/raid-scrub.md",
-   "heading": "## disk/raid-scrub",
-   "reason": "not_translated"
-  },
-  {
-   "file": "docs-7.24/cli-reference/disk/repair.md",
-   "heading": "## disk/repair",
-   "reason": "not_translated"
-  },
-  {
-   "file": "docs-7.24/cli-reference/disk/smart-info.md",
-   "heading": "## disk/smart-info",
-   "reason": "not_translated"
-  },
-  {
-   "file": "docs-7.24/cli-reference/dude/vacuum-db.md",
-   "heading": "## dude/vacuum-db",
+   "file": "docs-7.24/cli-reference/interface/bridge/calea.md",
+   "heading": "## interface/bridge/calea",
    "reason": "not_translated"
   }
  ],
@@ -297,9 +257,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 130,
+  "unchanged": 169,
   "baselined": 0,
-  "created": 4779,
+  "created": 4740,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -311,12 +271,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 63077,
+  "blocks": 63032,
   "titles": 1476,
   "labels": 458,
   "descriptions": 1058,
-  "pages": 4626,
-  "units": 66069,
+  "pages": 4582,
+  "units": 66024,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -331,7 +291,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 13169,
+    "blocks": 13124,
     "titles": 329,
     "sidebar_labels": 217,
     "descriptions": 318
@@ -23940,14 +23900,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "bridging-and-switching/switch-chip-features.md",
     "blocks": 1,
     "title": false,
@@ -23989,7 +23941,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-    "blocks": 3,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -24012,94 +23964,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/disk/nvme-discover.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/raid-scrub.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/repair.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/smart-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/vacuum-db.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/file/sync/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/file/sync.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/file/tail.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/file.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/import.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/6to4.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/blink.md",
     "blocks": 1,
     "title": false,
@@ -24108,263 +23972,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/bonding/monitor-slaves.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bonding/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bonding.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/calea/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/calea/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/bridge/calea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/filter/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/filter/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/filter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/host.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/mdb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/msrp/attributes.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/msrp/domain/attributes.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/msrp/domain/index.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/msrp/domain/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/msrp/index.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/msti/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/msti.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/nat/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/nat/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/nat.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/port/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/port/mst-override/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/port/mst-override.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/vlan/mvrp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/vlan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/detect-internet/state.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/detect-internet.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/dot1x/client.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -37375,9 +36983,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 131238,
-  "completion": 118247,
-  "calls": 114
+  "prompt": 125329,
+  "completion": 44743,
+  "calls": 110
  },
  "model": "subq-savant-1.4-free",
  "error": null

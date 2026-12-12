@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-12T17:14:18.597Z","entries":{"docs-7.24\u0000:::info The default best-effort traffic class(PCP=0, DSCP=0) is traffic class 1, while the lowest priority traffic(PCP=1) uses traffic class 0. :::":":::info\n默认的 best-effort 流量类别（PCP=0, DSCP=0）为流量类别 1，而优先级最低的流量（PCP=1）使用流量类别 0。\n:::"}}

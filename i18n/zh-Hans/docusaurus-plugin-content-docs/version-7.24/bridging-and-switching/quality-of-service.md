@@ -7,7 +7,7 @@ tags:
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/quality-of-service
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T16:41:02.934Z"
+translated_at: "2026-12-12T17:10:00.931Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -420,7 +420,7 @@ add new-qos-profile=voip port=ether1,ether2 src-mac-address=04:05:06:00:00:00/FF
 RouterOS 允许对每个队列单独启用或禁用共享池。该功能有助于防止低优先级流量耗尽所有可用的硬件内存。此外，端口缓冲区限制可防止单个低速端口占用整个共享池。详情请参阅 [QoS 设置](#qos-settings) 和 [传输管理器](#transmission-manager)。
 
 :::info
-The default best-effort traffic class (PCP=0, DSCP=0) is traffic class 1, while the lowest priority traffic (PCP=1) uses traffic class 0.
+默认的 best-effort 流量类别（PCP=0, DSCP=0）为流量类别 1，而优先级最低的流量（PCP=1）使用流量类别 0。
 :::
 
 ## 硬件资源 {#hardware-resources}
