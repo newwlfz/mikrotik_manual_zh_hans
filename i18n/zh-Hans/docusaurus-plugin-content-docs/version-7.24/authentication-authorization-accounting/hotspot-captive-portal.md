@@ -7,7 +7,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T18:34:49.558Z"
+translated_at: "2026-12-12T19:03:43.032Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -349,7 +349,7 @@ HotSpot 的 IP-Binding 菜单可用于设置静态一对一 NAT 转换，可使�
 | **to-address**（*IP*；默认值：**""**） | 客户端的新 IP 地址；转换在路由器上进行（客户端不会察觉该转换） |
 | **type**（*blocked \| bypassed \| regular*；默认值：**""**） | IP-binding 操作的类型<ul><li><strong>regular</strong> - 根据规则执行一对一 NAT，将 <strong>address</strong> 转换为 <strong>to-address</strong></li><li><strong>bypassed</strong> - 执行转换，但该客户端无需登录 HotSpot</li><li><strong>blocked</strong> - 不执行转换，并丢弃来自该主机的数据包</li></ul> |
 
-## Cookies
+## Cookie（小型文本文件） {#cookies}
 
 该菜单包含所有发送给 HotSpot 客户端的 cookie，这些客户端通过 cookie 方法获得授权。所有条目均为只读。
 

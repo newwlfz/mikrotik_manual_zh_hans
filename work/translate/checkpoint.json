@@ -1,85 +1,77 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T183449Z-4aa5bb",
- "started_at": "2026-12-12T18:34:49.747Z",
- "started_ms": 1797100489747,
+ "run_id": "20261212T190343Z-b9649e",
+ "started_at": "2026-12-12T19:03:43.269Z",
+ "started_ms": 1797102223269,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797101989747,
- "deadline": "2026-12-12T18:59:49.747Z",
+ "deadline_ms": 1797103723269,
+ "deadline": "2026-12-12T19:28:43.269Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T18:58:52.440Z",
- "stopped_ms": 1797101932440,
- "elapsed_ms": 1442693,
- "headroom_ms": 57307,
+ "finished_at": "2026-12-12T19:27:45.964Z",
+ "stopped_ms": 1797103665964,
+ "elapsed_ms": 1442695,
+ "headroom_ms": 57305,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/interface/pwr-line/join.md",
-  "page_index": 51
+  "file_rel": "bridging-and-switching.md",
+  "page_index": 43
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
+  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
-  "docs-7.24/authentication-authorization-accounting/radius.md",
-  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
-  "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/interface/mesh/port.md",
-  "docs-7.24/cli-reference/interface/mesh/fdb.md",
-  "docs-7.24/cli-reference/interface/mesh.md",
-  "docs-7.24/cli-reference/interface/mesh/traceroute.md",
-  "docs-7.24/cli-reference/interface/ovpn-client/import-ovpn-configuration.md",
-  "docs-7.24/cli-reference/interface/monitor-traffic.md",
-  "docs-7.24/cli-reference/interface/ovpn-client/monitor.md",
-  "docs-7.24/cli-reference/interface/ovpn-client.md",
-  "docs-7.24/cli-reference/interface/ovpn-server/monitor.md",
-  "docs-7.24/cli-reference/interface/ovpn-server/server.md",
-  "docs-7.24/cli-reference/interface/ovpn-server/server/export-client-configuration.md",
-  "docs-7.24/cli-reference/interface/ovpn-server.md",
-  "docs-7.24/cli-reference/interface/ppp-client/at-chat.md",
-  "docs-7.24/cli-reference/interface/ppp-client/firmware-upgrade.md",
-  "docs-7.24/cli-reference/interface/ppp-client/info.md",
-  "docs-7.24/cli-reference/interface/ppp-client/monitor.md",
-  "docs-7.24/cli-reference/interface/ppp-client.md",
-  "docs-7.24/cli-reference/interface/ppp-client/scan.md",
-  "docs-7.24/cli-reference/interface/ppp-server/monitor.md",
-  "docs-7.24/cli-reference/interface/ppp-server.md",
-  "docs-7.24/cli-reference/interface/pppoe-client/monitor.md",
-  "docs-7.24/cli-reference/interface/pppoe-client/scan.md",
-  "docs-7.24/cli-reference/interface/pppoe-client.md",
-  "docs-7.24/cli-reference/interface/pppoe-server/monitor.md",
-  "docs-7.24/cli-reference/interface/pppoe-server/server.md",
-  "docs-7.24/cli-reference/interface/pppoe-server.md",
-  "docs-7.24/authentication-authorization-accounting/user-manager.md",
-  "docs-7.24/cli-reference/interface/pptp-client.md",
-  "docs-7.24/cli-reference/interface/pptp-client/monitor.md",
-  "docs-7.24/cli-reference/interface/pptp-server/server.md",
-  "docs-7.24/cli-reference/interface/pptp-server.md",
-  "docs-7.24/cli-reference/interface/pptp-server/monitor.md",
-  "docs-7.24/cli-reference/interface/pwr-line/blink.md",
-  "docs-7.24/cli-reference/interface/pwr-line/leave.md",
-  "docs-7.24/cli-reference/interface/pwr-line/configure.md",
-  "docs-7.24/cli-reference/interface/pwr-line/monitor.md",
-  "docs-7.24/cli-reference/interface/pwr-line/join.md"
+  "docs-7.24/cli-reference/interface/pwr-line/reset-counters.md",
+  "docs-7.24/cli-reference/interface/pwr-line/reset-mac-address.md",
+  "docs-7.24/cli-reference/interface/pwr-line/upgrade-firmware.md",
+  "docs-7.24/cli-reference/interface/reset-counters.md",
+  "docs-7.24/cli-reference/interface/pwr-line.md",
+  "docs-7.24/cli-reference/interface/sstp-client.md",
+  "docs-7.24/cli-reference/interface/sstp-server/monitor.md",
+  "docs-7.24/cli-reference/interface/sstp-server/server.md",
+  "docs-7.24/cli-reference/interface/sstp-server.md",
+  "docs-7.24/cli-reference/interface/sstp-client/monitor.md",
+  "docs-7.24/cli-reference/interface/vlan.md",
+  "docs-7.24/cli-reference/interface/vpls/monitor.md",
+  "docs-7.24/cli-reference/interface/vpls.md",
+  "docs-7.24/cli-reference/interface/vrrp.md",
+  "docs-7.24/cli-reference/interface/vxlan/fdb.md",
+  "docs-7.24/cli-reference/interface/vxlan.md",
+  "docs-7.24/cli-reference/interface/vxlan/vteps.md",
+  "docs-7.24/cli-reference/interface/w60g/align.md",
+  "docs-7.24/cli-reference/interface/veth.md",
+  "docs-7.24/cli-reference/interface/w60g/monitor.md",
+  "docs-7.24/cli-reference/interface/w60g/reset-configuration.md",
+  "docs-7.24/cli-reference/interface/w60g/scan.md",
+  "docs-7.24/cli-reference/interface/w60g/station/monitor.md",
+  "docs-7.24/cli-reference/interface/w60g/station.md",
+  "docs-7.24/cli-reference/interface/wifi/aaa.md",
+  "docs-7.24/cli-reference/interface/wifi/access-list.md",
+  "docs-7.24/cli-reference/interface/w60g.md",
+  "docs-7.24/bridging-and-switching.md"
  ],
- "completed_pages": 51,
+ "completed_pages": 43,
  "pending": {
-  "blocks": 62740,
+  "blocks": 62687,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4453,
-  "units": 65729,
+  "pages": 4430,
+  "units": 65676,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -94,7 +86,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12832,
+    "blocks": 12779,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23648,7 +23640,7 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23760,49 +23752,9 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 268,
+    "blocks": 242,
     "title": true,
     "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pppoe-client/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pwr-line/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pwr-line/configure.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pwr-line/join.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pwr-line/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
     "description": false
    },
    {
@@ -23824,134 +23776,6 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/interface/pwr-line/upgrade-firmware.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pwr-line.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/sstp-client/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/sstp-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/sstp-server/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/sstp-server/server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/sstp-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/veth.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/vlan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/vpls/monitor.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/vpls.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/vrrp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/vxlan/fdb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/vxlan/vteps.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/vxlan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/w60g/align.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24000,22 +23824,6 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/interface/w60g.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/aaa.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/access-list.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -35754,26 +35562,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 121,
-  "shard_entries": 2707,
-  "merged_entries": 2693
+  "shard_files": 130,
+  "shard_entries": 2749,
+  "merged_entries": 2735
  },
  "counts": {
-  "translated": 81,
-  "llm_translated": 81,
-  "tm_reused": 0,
-  "titles": 1,
-  "labels": 1,
+  "translated": 48,
+  "llm_translated": 42,
+  "tm_reused": 6,
+  "titles": 0,
+  "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T180629Z-966814",
+  "run_id": "20261212T183449Z-4aa5bb",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T18:06:29.014Z",
-  "finished_at": "2026-12-12T18:30:48.111Z",
+  "started_at": "2026-12-12T18:34:49.747Z",
+  "finished_at": "2026-12-12T18:58:52.440Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 143,
-  "tm_merged_entries": 2609
+  "translated": 81,
+  "tm_merged_entries": 2693
  }
 }
