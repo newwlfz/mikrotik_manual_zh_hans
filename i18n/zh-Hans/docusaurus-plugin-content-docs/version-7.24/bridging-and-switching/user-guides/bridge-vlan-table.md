@@ -1,15 +1,16 @@
 ---
-title: "Bridge VLAN Table"
-description: 'This page introduces MikroTik RouterOS''s Bridge VLAN Table feature, explaining how to configure VLAN filtering in bridges using tagged/untagged ports, PVIDs, and ingress/egress rules. It includes setup examples for trunk and access ports, emphasizing security through management access control and EtherType filtering.'
+title: "网桥 VLAN 表"
+description: "本页介绍 MikroTik RouterOS 的 Bridge VLAN Table 功能，说明如何在网桥中使用 tagged/untagged 端口、PVID 以及入口/出口规则配置 VLAN 过滤。文中提供了 trunk 端口和 access 端口的配置示例，并强调通过管理访问控制和 EtherType 过滤来保障安全。"
 tags:
   - 'bridge-vlan-filtering'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/bridge-vlan-table
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T13:39:24.476Z"
+translated_at: "2026-12-12T14:10:57.392Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "网桥 VLAN 表"
 ---
 
 ---
@@ -69,7 +70,7 @@ add name=bridge1
 此时不要启用 VLAN filtering，否则可能因缺少管理访问权限而无法再访问设备；管理访问将在最后配置。
 :::
 
-Add the bridge ports and specify PVID for each access port:
+添加网桥端口，并为每个接入端口指定 PVID：
 
 ```ros
 /interface/bridge/port
@@ -79,10 +80,10 @@ add bridge=bridge1 interface=ether3 pvid=30
 ```
 
 :::warning
-PVID has no effect until VLAN filtering is enabled.
+启用 VLAN 过滤之前，PVID 不会生效。
 :::
 
-Add appropriate entries in the bridge VLAN table:
+在网桥 VLAN 表中添加相应条目：
 
 ```ros
 /interface/bridge/vlan
@@ -90,36 +91,36 @@ add bridge=bridge1 tagged=ether1 untagged=ether2 vlan-ids=20
 add bridge=bridge1 tagged=ether1 untagged=ether3 vlan-ids=30
 ```
 
-You might think that you could simplify these entries with a single entry, similar to this:
+你可能认为可以用单个条目来简化这些条目，类似下面这样：
 
 ```ros
 /interface/bridge/vlan
 add bridge=bridge1 tagged=ether1 untagged=ether2,ether3 vlan-ids=20,30
 ```
 
-Do **NOT** use multiple VLAN IDs on access ports. This will unintentionally allow both **VLAN20** and **VLAN30** on both access ports. In the example above, **ether3** is supposed to set a VLAN tag for all ingress packets to use **VLAN30** (since `PVID=30`), but this does not limit the allowed VLANs on this port when VLANs are being sent out through this port. The bridge VLAN table is responsible for deciding whether a VLAN is allowed to be sent through a specific port or not. The entry above specifies that both **VLAN20** and **VLAN30** are allowed to be sent out through **ether2** and **ether3** and on top of that the entry specifies that packets should be sent out without a VLAN tag (packets are sent out as untagged packets). As a result, you may create a packet leak from VLANs to ports that are not even supposed to receive such traffic, see the image below.
+**请勿**在 access 端口上使用多个 VLAN ID。这会无意中让两个 access 端口都同时允许 **VLAN20** 和 **VLAN30**。在上例中，**ether3** 本应为所有入站数据包设置 VLAN 标签以使用 **VLAN30**（因为 `PVID=30`），但当 VLAN 通过该端口发出时，这并不会限制该端口上允许的 VLAN。网桥 VLAN 表负责决定是否允许某个 VLAN 通过特定端口发送。上述条目指定允许 **VLAN20** 和 **VLAN30** 通过 **ether2** 和 **ether3** 发出；此外，该条目还指定数据包应在不带 VLAN 标签的情况下发出（数据包以不带标签的形式发出）。因此，可能会造成数据包从 VLAN 泄漏到本不应接收此类流量的端口，请参见下图。
 
 ![Trunk and Access Setup Bad](/img/a7093a0683d04f73.webp)
 
-A misconfigured VLAN table allows VLAN20 to be sent through ether3; it will also allow VLAN30 through ether2
+配置错误的 VLAN 表会允许 VLAN20 通过 ether3 发送；同时也会允许 VLAN30 通过 ether2 发送
 
 :::danger
-Don't use more than one VLAN ID specified in a bridge VLAN table entry for access ports; you should only specify multiple VLAN IDs for trunk ports.
+请勿在针对 access 端口的网桥 VLAN 表条目中指定多个 VLAN ID；仅应为 trunk 端口指定多个 VLAN ID。
 :::
 
-It is not necessary to add a bridge port as an untagged port, because each bridge port is added as an untagged port dynamically with a VLAN ID that is specified in the PVID property. This is because of a feature that automatically will add an appropriate entry in the bridge VLAN table for convenience and performance reasons. This feature does have some caveats that you must be aware of. All ports that have the same PVID will be added to a single entry for the appropriate VLAN ID as untagged ports, but note that the **Bridge interface** also has a VLAN ID.
+无需将网桥端口添加为不带标签的端口，因为每个网桥端口都会动态添加为不带标签的端口，并带有 PVID 属性中指定的 VLAN ID。这是因为有一项功能会出于便利性和性能考虑，自动在网桥 VLAN 表中添加相应的条目。该功能确实有一些必须注意的限制。所有具有相同 PVID 的端口都会作为不带标签的端口添加到对应 VLAN ID 的单个条目中，但请注意，**Bridge 接口**也具有 VLAN ID。
 
-For testing purposes, we are going to enable VLAN filtering, but note that it might make you lose access to the device since it does not have management access configured yet (we will configure it later). It is always recommended to configure VLAN filtering while using a serial console, though you can also configure a device through a port that is not added to a bridge. Make sure you are using a serial console or connected through a different port (that is not in a bridge) and enable VLAN filtering:
+出于测试目的，我们将启用 VLAN 过滤，但请注意，这可能会使你失去对设备的访问权限，因为设备尚未配置管理访问（稍后将进行配置）。始终建议在使用串口控制台时配置 VLAN 过滤，不过也可以通过未加入网桥的端口配置设备。请确保正在使用串口控制台，或已通过其他端口（未加入网桥）连接，然后启用 VLAN 过滤：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
 :::warning
-You might not lose access to the device as soon as you enable VLAN filtering, but you might get disconnected since the bridge must reset itself in order for VLAN filtering to take any effect, which will force you to reconnect (this is mostly relevant when using MAC-telnet). There is a chance you might be able to access your device using untagged traffic. This scenario is described below.
+启用 VLAN 过滤后，你可能不会立即失去对设备的访问权限，但可能会断开连接，因为网桥必须自行重置才能使 VLAN 过滤生效，这会迫使你重新连接（这主要与使用 MAC-telnet 的场景相关）。仍有可能通过未标记流量访问设备。下文将描述该场景。
 :::
 
-If you have enabled VLAN filtering now and printed out the current VLAN table, you would see such a table:
+如果现在已启用 VLAN 过滤并打印当前 VLAN 表，将会看到如下表：
 
 ```text
 [admin@MikroTik] > /interface/bridge/vlan/print
@@ -131,19 +132,19 @@ Flags: X - disabled, D - dynamic
                                                                ether1
 ```
 
-There is a dynamic entry added for **VLAN1** since `PVID=1` is set by default to all bridge ports (including our trunk port, **ether1**), but you should also notice that the **bridge1** interface (the CPU port) is also added dynamically. You should be aware that **bridge1** is also a bridge port and therefore might get added to the bridge VLAN table dynamically. There is a chance that you might unintentionally allow access to the device because of this feature. For example, if you have followed this guide and left **PVID=1** set for the trunk port (**ether1**) and did not change the PVID for the CPU port (**bridge1**) as well, then access through **ether1** to the device using untagged traffic is allowed. This is also visible when you print out the bridge VLAN table. This scenario is illustrated in the image below:
+由于默认情况下所有网桥端口（包括 Trunk 端口 **ether1**）都设置了 `PVID=1`，因此会为 **VLAN1** 添加一个动态条目；但你还应注意到，**bridge1** 接口（CPU 端口）也会被动态添加。应当意识到，**bridge1** 也是一个网桥端口，因此可能会被动态加入网桥 VLAN 表。由于这一特性，你可能在无意中允许了对设备的访问。例如，如果你按照本指南操作，保留 Trunk 端口（**ether1**）的 **PVID=1** 设置，并且也没有更改 CPU 端口（**bridge1**）的 PVID，那么就允许通过 **ether1** 使用未标记流量访问设备。打印网桥 VLAN 表时也能看到这一点。下图展示了该场景：
 
 ![Trunk and Access Setup Unintentional Management](/img/f93fac4718d29a3f.webp)
 
-Unintentionally allowed management access using untagged traffic through the trunk port
+无意中允许通过 trunk 端口使用未标记流量进行管理访问
 
 :::danger
-Always check the bridge VLAN table if you have not unintentionally allowed certain VLANs or untagged traffic to specific ports, especially the CPU port (bridge).
+请务必检查网桥 VLAN 表，确认您没有无意中允许某些 VLAN 或未标记流量进入特定端口，尤其是 CPU 端口（网桥）。
 :::
 
-There is a simple way to prevent the bridge (CPU port) from being added as an untagged port. You can simply set the PVID on the trunk port to be different than the bridge's PVID (or change the bridge's PVID), but there is another option, which is more intuitive and recommended. Since you are expecting that the trunk port is only supposed to receive tagged traffic (in this example, it should only receive **VLAN20/VLAN30**), but no untagged traffic, you can use ingress-filtering along with frame-type to filter out unwanted packets, but to fully understand the behavior of ingress filtering, we must first understand the details of management access.
+有一种简单的方法可以防止网桥（CPU 端口）被添加为未标记端口。您可以简单地将 trunk 端口上的 PVID 设置为与网桥的 PVID 不同（或更改网桥的 PVID），但还有另一种更直观且推荐的选择。由于您期望 trunk 端口仅接收带标记流量（在本示例中，它应仅接收 **VLAN20/VLAN30**），而不接收未标记流量，因此可以使用 ingress-filtering 和 frame-type 来过滤不需要的数据包，但要完全理解 ingress filtering 的行为，需要先了解管理访问的细节。
 
-Management access is used to create a way to access a device through a bridge that has VLAN filtering enabled. You could simply allow untagged access and doing that is fairly simple. Let us say you wanted the workstation behind **ether3** to be able to access the device. We assumed before that the workstation is a generic computer that will not use tagged packets and therefore will only send out untagged packets. This means that we should add the CPU port (**bridge1**) as an untagged interface to the bridge VLAN table, to do so, simply use the same PVID value for the **bridge1** and **ether3** ports and set both ports as untagged members for the VLAN ID. In this case, you are going to connect from **ether3** that has `PVID=30`, so you change the configuration accordingly:
+管理访问用于创建通过启用了 VLAN 过滤的网桥访问设备的方式。您可以简单地允许未标记访问，这样做相当简单。假设您希望 **ether3** 后面的工作站能够访问设备。此前假设该工作站是一台普通计算机，不会使用带标记数据包，因此只会发送未标记数据包。这意味着应将 CPU 端口（**bridge1**）作为未标记接口添加到网桥 VLAN 表中。为此，只需为 **bridge1** 和 **ether3** 端口使用相同的 PVID 值，并将这两个端口设置为该 VLAN ID 的未标记成员。在这种情况下，您将从具有 `PVID=30` 的 **ether3** 连接，因此请相应地更改配置：
 
 ```ros
 /interface/bridge/set [find name=bridge1] pvid=30
@@ -151,10 +152,10 @@ Management access is used to create a way to access a device through a bridge th
 ```
 
 :::warning
-You can use the feature that dynamically adds untagged ports with the same PVID value, or you can simply change the PVID to match between **ether3** and **bridge1**.
+可以使用动态添加具有相同 PVID 值的未标记端口的功能，也可以直接修改 PVID，使 **ether3** 和 **bridge1** 的 PVID 一致。
 :::
 
-Allowing access to the device using untagged traffic is not considered a good security practice. A much better way is to allow access to the device using a very specific VLAN sometimes called the management VLAN. In our case, this is going to be **VLAN99**. This adds a significant layer of security since an attacker must guess the VLAN ID that is being used for management purposes and then guess the login credentials. On top of this, you can even add another layer of security by allowing access to the device using only certain IP addresses. The purpose of this guide is to provide an in-depth explanation. For that reason, we are adding a level of complexity to our setup to understand some possible caveats that you must take into account. We are going to allow access from an access port using tagged traffic (illustrated in the image below). To allow access to the device using **VLAN99** from **ether3**, we must add a proper entry in the bridge VLAN table. Additionally, a network device connected to ether3 must support VLAN tagging.
+使用未标记流量访问设备并不被视为良好的安全实践。更好的方式是使用一个特定的 VLAN（有时称为管理 VLAN）来访问设备。在本例中，该 VLAN 为 **VLAN99**。这会显著增加一层安全性，因为攻击者必须猜测用于管理目的的 VLAN ID，然后还要猜测登录凭据。除此之外，还可以通过仅允许特定 IP 地址访问设备来再增加一层安全性。本指南旨在进行深入说明。因此，我们会在设置中增加一定复杂性，以便理解一些必须考虑的可能问题。我们将允许从接入端口使用带标记流量进行访问（如下图所示）。要允许从 **ether3** 使用 **VLAN99** 访问设备，必须在网桥 VLAN 表中添加相应的条目。此外，连接到 ether3 的网络设备必须支持 VLAN 标记。
 
 ```ros
 /interface/bridge/vlan
@@ -163,13 +164,13 @@ add bridge=bridge1 tagged=bridge1,ether3 vlan-ids=99
 
 ![Trunk and Access Setup Management Access](/img/2e50b643c921b4f2.webp)
 
-Management access using tagged traffic through an access port (which makes it a hybrid port)
+通过接入端口使用带标记流量进行管理访问（这会使该端口成为混合端口）
 
 :::warning
-If PVID for ether1 and bridge1 match (by default, it does match with 1), then access to the device is allowed using untagged traffic from ether1 because of the feature that dynamically adds untagged ports to the bridge VLAN table.
+如果 ether1 和 bridge1 的 PVID 一致（默认情况下，二者的 PVID 均为 1），则允许从 ether1 使用未标记流量访问设备，因为该功能会动态将未标记端口添加到网桥 VLAN 表。
 :::
 
-But you might notice that access using **VLAN99** does not work at this point. This is because you need a VLAN interface that listens for tagged traffic. You can simply create this interface for the appropriate VLAN ID and you can set an IP address for the interface as well:
+但此时你可能会注意到，使用 **VLAN99** 的访问无法正常工作。这是因为你需要一个监听带标签流量的 VLAN 接口。只需为相应的 VLAN ID 创建该接口，也可以为该接口设置 IP 地址：
 
 ```ros
 /interface/vlan
@@ -182,7 +183,7 @@ add address=192.168.99.2/24 interface=VLAN99
 Our access port (**ether3**) at this point expects tagged and untagged traffic at the same time; such a port is called a **hybrid port**.
 :::
 
-At this point, we can benefit from using `ingress-filtering` and `frame-type`. First, we are going to focus on `frame-type`, which limits the allowed packet types (tagged, untagged, both), but for `frame-type` to work properly, `ingress-filtering` must be enabled, otherwise it will not have any effect. In our example, where we wanted to allow access from **ether3** using tagged traffic (**VLAN99**) and at the same time allow a generic workstation to access the network, we can conclude that this port needs to allow tagged and untagged packets, but **ether1** and **ether2** are supposed to receive only specific types of packets, for these reasons we can enhance our network's security. Since **ether1** is our trunk port, it is only supposed to carry tagged packets, but **ether2** is our access port so it should not carry any tagged packets, based on these conclusions we can drop invalid packets:
+此时，可以利用 `ingress-filtering` 和 `frame-type`。首先，重点来看 `frame-type`，它限制允许的数据包类型（带标签、不带标签、两者皆可）；但要让 `frame-type` 正常工作，必须启用 `ingress-filtering`，否则它不会生效。在本示例中，既希望通过 **ether3** 使用带标签流量（**VLAN99**）进行访问，又希望允许普通工作站访问网络，因此可以得出结论：该端口需要允许带标签和不带标签的数据包，而 **ether1** 和 **ether2** 应只接收特定类型的数据包；正因如此，可以增强网络的安全性。由于 **ether1** 是中继端口，它只应承载带标签的数据包，而 **ether2** 是接入端口，因此不应承载任何带标签的数据包；基于这些结论，可以丢弃无效数据包：
 
 ```ros
 /interface/bridge/port
@@ -190,14 +191,14 @@ set [find where interface=ether1] ingress-filtering=yes frame-types=admit-only-v
 set [find where interface=ether2] ingress-filtering=yes frame-types=admit-only-untagged-and-priority-tagged
 ```
 
-Let's say that you forgot to enable ingress-filtering and change the frame-type property on **ether1**, this would unintentionally add access to the device through **ether1** using untagged traffic since PVID matches for **bridge1** and **ether1**, but you are expecting only tagged traffic to be able to access the device. It is possible to drop all untagged packets that are destined for the **CPU port**:
+假设你忘记在 **ether1** 上启用 ingress-filtering 并更改 frame-type 属性，这会无意中增加通过 **ether1** 使用不带标签流量访问设备的途径，因为 **bridge1** 和 **ether1** 的 PVID 相匹配，而你期望只有带标签流量才能访问设备。可以丢弃所有发往 **CPU 端口** 的不带标签数据包：
 
 ```ros
 /interface/bridge
 set bridge1 frame-types=admit-only-vlan-tagged ingress-filtering=yes
 ```
 
-This not only drops untagged packets, but disables the feature that dynamically adds untagged ports to the bridge VLAN table. If you print out the current bridge VLAN table, you will notice that **bridge1** is not dynamically added as an untagged port:
+这不仅会丢弃不带标签的数据包，还会禁用将不带标签端口动态添加到网桥 VLAN 表的功能。如果打印当前的网桥 VLAN 表，会注意到 **bridge1** 未作为不带标签端口动态添加：
 
 ```text
 [admin@MikroTik] > /interface/bridge/vlan/print 
@@ -211,26 +212,26 @@ Flags: X - disabled, D - dynamic
 ```
 
 :::warning
-When `frame-type=admit-only-vlan-tagged` is used on a port, then the port is not dynamically added as an untagged port for the PVID.
+当在端口上使用 `frame-type=admit-only-vlan-tagged` 时，该端口不会作为 PVID 的不带标签端口动态添加。
 :::
 
-While `frame-type` can be used to drop a certain type of packet, the `ingress-filtering` can be used to filter out packets before they can be sent out. To fully understand the need for ingress filtering, consider the following scenario: **VLAN99** is allowed on **ether3** and **bridge1**, but you can still send **VLAN99** traffic from **ether1** to **ether3**. This is because the bridge VLAN table checks if a port is allowed to carry a certain VLAN only on egress ports. In our case, **ether3** is allowed to carry **VLAN99** and for this reason, it is forwarded. To prevent this, you **MUST** use ingress-filtering. With ingress filtering, ingress packets are also checked. In our case, the bridge VLAN table does not contain an entry that **VLAN99** is allowed on **ether1**, and therefore the packet will be dropped immediately. Of course, in our scenario without ingress filtering, the connection cannot be established since **VLAN99** can be forwarded only from **ether1** to **ether3**, but not from **ether3** to **ether1**, though there are still possible attacks that can be used in such a misconfiguration (for example, ARP poisoning). The packet dropping behavior is illustrated in the image below:
+`frame-type` 可用于丢弃特定类型的数据包，而 `ingress-filtering` 可用于在数据包发出之前将其过滤掉。要完全理解入口过滤的必要性，请考虑以下场景：**ether3** 和 **bridge1** 上允许 **VLAN99**，但仍可从 **ether1** 向 **ether3** 发送 **VLAN99** 流量。这是因为网桥 VLAN 表仅在出站端口上检查端口是否允许承载特定 VLAN。在本例中，**ether3** 允许承载 **VLAN99**，因此该数据包会被转发。为防止这种情况，**必须**使用 ingress-filtering。使用入口过滤时，入站数据包也会被检查。在本例中，网桥 VLAN 表不包含 **ether1** 允许 **VLAN99** 的条目，因此该数据包会被立即丢弃。当然，在不启用入口过滤的场景中，连接无法建立，因为 **VLAN99** 只能从 **ether1** 转发到 **ether3**，而不能从 **ether3** 转发到 **ether1**，不过在这种错误配置下，仍有可能被利用的攻击（例如 ARP 欺骗）。下图展示了数据包的丢弃行为：
 
 ![Trunk and Access Setup Ingress](/img/7749e7dc360a6532.webp)
 
-Trunk/access port setup with and without ingress filtering. Ingress filtering can prevent unwanted traffic from being forwarded. Note that ether1 is not allowed to carry VLAN99 in the bridge VLAN table.
+启用和不启用入口过滤时的 Trunk/access 端口配置。入口过滤可防止不需要的流量被转发。请注意，在网桥 VLAN 表中，ether1 不允许承载 VLAN99。
 
 :::danger
-Always try to use `ingress-filtering` wherever it is possible. It adds a significant layer of security.
+在可能的情况下，请始终使用 `ingress-filtering`。它会显著增加一层安全防护。
 :::
 
-The ingress-filtering can be used on the **CPU port**(bridge) as well. This can be used to prevent some possible attack vectors and limit the allowed VLANs that can access the CPU. It is better to drop a packet on an ingress port, rather than on an egress port. This reduces the CPU load, which is quite crucial when you are using hardware offloading with bridge VLAN filtering.
+ingress-filtering 也可用于 **CPU 端口**（网桥）。这可用于防范一些可能的攻击向量，并限制允许访问 CPU 的 VLAN。最好在入站端口丢弃数据包，而不是在出站端口丢弃数据包。这样可以降低 CPU 负载；在使用带网桥 VLAN 过滤的硬件卸载时，这一点尤为关键。
 
 :::warning
-The `ingress-filtering` property only affects ingress traffic, but `frame-type` affects both egress and ingress traffic.
+`ingress-filtering` 属性仅影响入站流量，而 `frame-type` 同时影响出站和入站流量。
 :::
 
-Even though you can limit the allowed VLANs and packet types on a port, it is never a good security practice to allow access to a device through access ports since an attacker could sniff packets and extract the management VLAN's ID. You should only allow access to the device from the trunk port (**ether1**) since trunk ports usually have better physical security. You should remove the previous entry and allow access to the device through the port that is connected to your router (illustrated in the image below):
+即使可以在端口上限制允许的 VLAN 和数据包类型，通过接入端口允许访问设备也绝不是良好的安全实践，因为攻击者可能嗅探数据包并提取管理 VLAN 的 ID。应仅允许从 Trunk 端口（**ether1**）访问设备，因为 Trunk 端口通常具有更好的物理安全性。应删除先前的条目，并允许通过连接到路由器的端口访问设备（如下图所示）：
 
 ```ros
 /interface/bridge/vlan
@@ -239,35 +240,35 @@ add bridge=bridge1 tagged=bridge1,ether1 vlan-ids=99
 
 ![Basic VLAN Switching](/img/3d52e43430750024.webp)
 
-## VLAN Tunnelling setup
+## VLAN 隧道设置 {#vlan-tunnelling-setup}
 
 ---
 
-In some cases, you might want to forward already tagged traffic through certain switches. This is a quite common setup for backbone infrastructures since it provides a possibility to encapsulate traffic from, for example, your edge routers and seamlessly forward it over your backbone to another edge router. Below you can find an example of a VLAN tunneling topology:
+有时需要通过特定交换机转发已带标签的流量。这在骨干基础设施中是很常见的设置，因为它可以将来自（例如）边缘路由器的流量封装，并经由骨干网无缝转发到另一个边缘路由器。下面是一个 VLAN 隧道拓扑示例：
 
 ![Provider Bridge](/img/e772ab697f2fae91.webp)
 
-Provider bridge topology
+提供商网桥拓扑
 
-SVID stands for Service VID, indicating the tag type along with the VID.
+SVID 代表 Service VID，指示标签类型以及 VID。
 
 :::warning
-To fully understand how to configure VLAN tunneling properly, you should first read the Trunk/Access port setup section before proceeding any further.
+要完全理解如何正确配置 VLAN 隧道，请先阅读 Trunk/Access 端口设置章节，然后再继续操作。
 :::
 
-There are two possible ways to achieve this, one is the standardized IEEE 802.1ad way, and the other way is using **Tag stacking**. We will first review the standardized way since the same principles apply to both ways and only a couple of parameters must be changed to use the other method. The way VLAN tunneling works is that the bridge checks if the outer VLAN tag is using the same VLAN tag as specified in ether-type. If the VLAN tag matches, the packet is considered as a tagged packet, otherwise, it is considered as an untagged packet.
+实现该功能有两种方式：一种是标准化的 IEEE 802.1ad 方式，另一种是使用 **Tag stacking**。下面先介绍标准化的方式，因为两种方式遵循相同的原理，使用另一种方法只需修改几个参数。VLAN 隧道的工作原理是：网桥检查外层 VLAN 标签是否与 ether-type 中指定的 VLAN 标签相同。如果 VLAN 标签匹配，则该数据包被视为带标签的数据包；否则被视为不带标签的数据包。
 
 :::warning
-The bridge checks only the outer tag (closest to the MAC address); any other tag is ignored anywhere in a bridge configuration. The bridge is not aware of the packet contents; even though there might be another VLAN tag, only the first VLAN tag is checked.
+网桥只检查外层标签（最靠近 MAC 地址的标签）；在网桥配置的任何位置都会忽略其他标签。网桥并不了解数据包的内容；即使其中可能还有另一个 VLAN 标签，也只检查第一个 VLAN 标签。
 :::
 
 The ether-type property allows you to select the following EtherTypes for the VLAN tag:
 
-- 0x88a8 - IEEE 802.1ad, Service Tag.
-- 0x8100 - IEEE 802.1Q, Customer VLAN (regular VLAN tag).
-- 0x9100 - Unofficial tag type (rarely used).
+- 0x88a8 - IEEE 802.1ad，服务标签。
+- 0x8100 - IEEE 802.1Q，客户 VLAN（常规 VLAN 标签）。
+- 0x9100 - 非官方标签类型（很少使用）。
 
-To properly configure bridge VLAN filtering, you must understand how the bridge distinguishes between tagged and untagged packets. As mentioned before, the bridge will check if EtherType matches with the outer VLAN tag in the packet. For example, consider the following packet:
+要正确配置网桥 VLAN 过滤，必须了解网桥如何区分带标签和不带标签的数据包。如前所述，网桥会检查 EtherType 是否与数据包中的外层 VLAN 标签匹配。例如，考虑以下数据包：
 
 ```text
 FFFFFFFFFFFF 6C3B6B7C413E 8100 6063 9999
@@ -280,7 +281,7 @@ VLAN ID = 99 (HEX = 63)
 Inner EtherType = 9999
 ```
 
-Let us assume that we have set **`ether-type=0x88a8`**, in this case, the packet above will be considered untagged since the bridge is looking for a different VLAN tag. Let's now consider the following packet:
+假设已设置 **`ether-type=0x88a8`**，此时上述数据包会被视为不带标签，因为网桥在查找不同的 VLAN 标签。现在考虑以下数据包：
 
 ```text
 FFFFFFFFFFFF 6C3B6B7C413E 88A8 6063 8100 5062 9999
@@ -296,9 +297,9 @@ VLAN ID = 98 (HEX = 62)
 Inner EtherType 2 = 9999
 ```
 
-This time let us assume that we have set **`ether-type=0x8100`**. In this case, the packet above is considered as untagged as well since the outer tag is using an IEEE 802.1ad VLAN tag. The same principles apply to other VLAN-related functions, for example, the `PVID` property will add a new VLAN tag on access ports and the VLAN tag will be using the EtherType specified in ether-type.
+这次假设已设置 **`ether-type=0x8100`**。在这种情况下，上述数据包同样会被视为不带标签，因为外层标签使用的是 IEEE 802.1ad VLAN 标签。同样的原则也适用于其他与 VLAN 相关的功能，例如，`PVID` 属性会在接入端口上添加新的 VLAN 标签，并且该 VLAN 标签将使用 ether-type 中指定的 EtherType。
 
-Both **SW1** and **SW2** are using the same configuration:
+**SW1** 和 **SW2** 使用相同的配置：
 
 ```ros
 /interface/bridge
@@ -312,15 +313,15 @@ add bridge=bridge1 tagged=ether3 untagged=ether1 vlan-ids=200
 add bridge=bridge1 tagged=ether3 untagged=ether2 vlan-ids=300
 ```
 
-In this example, we are assuming that all routers are passing traffic that is using a regular/customer VLAN tag. Such traffic on switches will be considered as untagged traffic based on the principle described above. Switches will encapsulate this traffic using a Service VLAN tag (the outer 802.1ad tag) and traffic between **SW1** and **SW2** will be considered as tagged. Before traffic reaches its destination, the switches will decapsulate the outer tag and forward the original 802.1Q tagged frame. See a packet example below:
+在本示例中，假设所有路由器转发的流量都使用普通/客户 VLAN 标签。根据上文描述的原理，交换机上的此类流量将被视为 untagged 流量。交换机将使用 Service VLAN 标签（外层 802.1ad 标签）封装这些流量，**SW1** 和 **SW2** 之间的流量将被视为 tagged。在流量到达目的地之前，交换机将解封装外层标签，并转发原始的 802.1Q 标签帧。数据包示例如下：
 
 ![Service VLAN 802.1ad](/img/b77a2f1f9e4171e9.webp)A packet example before and after 802.1ad VLAN encapsulation
 
 :::warning
-All principles that apply to the regular trunk/access port setup using IEEE 802.1Q also apply to VLAN tunneling setups. Make sure you are limiting VLANs and packet type properly using the bridge VLAN table and ingress filtering.
+适用于使用 IEEE 802.1Q 的常规 trunk/access 端口配置的所有原则，同样适用于 VLAN 隧道配置。请确保使用网桥 VLAN 表和入站过滤正确限制 VLAN 与数据包类型。
 :::
 
-In case you want to create management access from, let's say, **ether3** to the device and want to use **VLAN99**, then you would use such commands:
+如果需要从（例如）**ether3** 创建到设备的管理访问，并使用 **VLAN99**，可使用以下命令：
 
 ```ros
 /interface/bridge/vlan
@@ -331,23 +332,23 @@ add interface=bridge1 name=VLAN99 use-service-tag=yes vlan-id=99
 add address=192.168.99.2/24 interface=VLAN99
 ```
 
-As you may notice, the only difference is that the VLAN interface is using `use-service-tag=yes`; this sets the VLAN interface to listen to IEEE 802.1ad VLAN tags. This will require you to use the IEEE 802.1ad VLAN tag to access the device using the management VLAN - you will not be able to connect to the device using a regular VLAN tag while bridge VLAN filtering is enabled. The ether-type is set globally and will affect all bridge VLAN filtering functions.
+您可能已经注意到，唯一的区别在于 VLAN 接口使用了 `use-service-tag=yes`；这会将 VLAN 接口设置为监听 IEEE 802.1ad VLAN 标签。这要求您使用 IEEE 802.1ad VLAN 标签并通过管理 VLAN 访问设备——在启用网桥 VLAN 过滤时，您将无法使用普通 VLAN 标签连接到设备。ether-type 为全局设置，会影响所有网桥 VLAN 过滤功能。
 
 :::danger
-Devices with switch chip Marvell-98DX3257 (e.g. CRS354 series) do not support VLAN filtering on 1Gbps Ethernet interfaces for other VLAN types (`0x88a8` and `0x9100`).
+搭载 Marvell-98DX3257 交换芯片的设备（例如 CRS354 系列）不支持在 1Gbps 以太网接口上针对其他 VLAN 类型（`0x88a8` 和 `0x9100`）进行 VLAN 过滤。
 :::
 
-### Tag Stacking
+### 标签堆叠 {#tag-stacking}
 
-In the VLAN Tunnelling setup, we were adding a new VLAN tag that was different from the VLAN tag, but it is possible to add a new VLAN tag regardless of the packet contents. The difference from the regular VLAN tunneling setup is that the bridge does not check if the packet is tagged or untagged, it assumes that all packets that are received on a specific port are all untagged packets and will add a new VLAN tag regardless of whether a VLAN tag is present or not. This is called **Tag Stacking** since it "stacks" VLAN tags on top of the previous tag, regardless of the VLAN tag type. This is a very common setup for networks that do not support the IEEE 802.1ad standard, but still want to encapsulate VLAN traffic into a new VLAN.
+在 VLAN 隧道配置中，添加的新 VLAN 标签与原有 VLAN 标签不同，但无论数据包内容如何，都可以添加新的 VLAN 标签。与常规 VLAN 隧道配置的区别在于，网桥不检查数据包是带标签还是不带标签，而是假定特定端口上收到的所有数据包都是不带标签的数据包，并且无论是否存在 VLAN 标签，都会添加新的 VLAN 标签。这称为**标签堆叠**，因为它会将 VLAN 标签“堆叠”在前一个标签之上，而不论 VLAN 标签类型如何。对于不支持 IEEE 802.1ad 标准，但仍希望将 VLAN 流量封装到新 VLAN 中的网络，这是一种非常常见的配置。
 
-The VLAN tag that is going to be added depends on `ether-type` and `PVID`. For example, if you have `ether-type=0x8100` and `PVID=200` on a port, then the bridge will add a new IEEE 802.1Q VLAN tag right on top of any other tag (if such is present). The same VLAN filtering principles still apply. You have to determine which ports are going to be your trunk ports and mark them as tagged ports, determine your access ports, and add them as untagged ports.
+将要添加的 VLAN 标签取决于 `ether-type` 和 `PVID`。例如，如果端口上 `ether-type=0x8100` 且 `PVID=200`，那么网桥会直接叠加在任何其他标签（如果存在）之上，添加新的 IEEE 802.1Q VLAN 标签。相同的 VLAN 过滤原则仍然适用。您必须确定哪些端口将作为 Trunk 端口并将其标记为 tagged 端口，确定 Access 端口，并将其作为 untagged 端口添加。
 
-To explain how VLAN tagging and untagging works with tag stacking, let us use the same network topology as before:
+为说明 VLAN 标签的添加与移除在标签堆叠时如何工作，下面使用与之前相同的网络拓扑：
 
 ![Basic VLAN Switching 2](/img/02a6439c12aa7838.webp)
 
-What we want to achieve is that regardless of what is being received on **ether2** and **ether3**, a new VLAN tag will be added to encapsulate the traffic that is coming from those ports. `Tag-stacking` forces a new VLAN tag, so we can use this property to achieve our desired setup. We are going to be using the same configuration as in the Trunk/Access port setup, but with `tag-stacking` enabled on the access ports:
+目标是：无论 **ether2** 和 **ether3** 上收到什么，都会添加新的 VLAN 标签，以封装来自这些端口的流量。`Tag-stacking` 会强制添加新的 VLAN 标签，因此可以利用该属性实现所需的设置。下面使用与 Trunk/Access 端口设置相同的配置，但在 Access 端口上启用 `tag-stacking`：
 
 ```ros
 /interface/bridge
@@ -362,15 +363,15 @@ add bridge=bridge1 tagged=ether1 untagged=ether3 vlan-ids=30
 ```
 
 :::warning
-The added VLAN tag will use the specified `ether-type`. The selected EtherType will also be used for VLAN filtering. Only the outer tag is checked, but with tag-stacking in place, the tag checking is skipped, and it is assumed that a new tag must be added either way.
+添加的 VLAN 标签将使用指定的 `ether-type`。所选的 EtherType 也将用于 VLAN 过滤。仅检查外层标签，但在启用 tag-stacking 后，会跳过标签检查，并假定无论如何都必须添加新标签。
 :::
 
-Let us assume that the devices behind **ether2** and **ether3** are sending tagged **VLAN40** traffic. With this configuration, **ALL** packets will get encapsulated with a new VLAN tag, but you must make sure that you have added the VLAN ID from the outer tag to the bridge VLAN table. **VLAN40** is not added to the bridge VLAN table since it is the inner tag and it is not checked; we are only concerned about the outer tag, which is either **VLAN20** or **VLAN30** depending on the port.
+假设 **ether2** 和 **ether3** 后面的设备正在发送带标签的 **VLAN40** 流量。在此配置下，**所有**数据包都会被封装一个新的 VLAN 标签，但必须确保已将外层标签的 VLAN ID 添加到网桥 VLAN 表。由于 **VLAN40** 是内层标签且不会被检查，因此未将其添加到网桥 VLAN 表；这里只关注外层标签，根据端口不同，它可能是 **VLAN20** 或 **VLAN30**。
 
-Similar to other setups, the bridge VLAN table is going to be used to determine if the VLAN tag needs to be removed or not. For example, when **ether1** receives tagged **VLAN20** packets, the bridge checks that **ether2** is allowed to carry **VLAN20** so it is about to send it out through **ether2**, but it also checks the bridge VLAN table whether the VLAN tag should be removed and since **ether2** is marked as an untagged port, the bridge will forward these packets from **ether1** to **ether2** without the **VLAN20** VLAN tag.
+与其他设置类似，将使用网桥 VLAN 表来确定是否需要移除 VLAN 标签。例如，当 **ether1** 收到带 **VLAN20** 标签的数据包时，网桥会检查 **ether2** 是否允许承载 **VLAN20**，以便将其通过 **ether2** 发送出去；但它还会检查网桥 VLAN 表以确定是否应移除 VLAN 标签，并且由于 **ether2** 被标记为 untagged 端口，网桥会将这些数据包从 **ether1** 转发到 **ether2**，而不携带 **VLAN20** 这个 VLAN 标签。
 
-From the access port perspective, the same principles as in the Trunk/Access port setup apply. All packets that are received on **ether2** will get a new VLAN tag with the VLAN ID that is specified in PVID, in this case, a new VLAN tag will be added with **VLAN20** and this VLAN will be subjected to VLAN filtering. See a packet example below:
+从 Access 端口的角度来看，适用与 Trunk/Access 端口设置相同的原则。在 **ether2** 上接收到的所有数据包都会获得一个新的 VLAN 标签，其 VLAN ID 由 PVID 指定；在此情况下，将添加一个带有 **VLAN20** 的新 VLAN 标签，并且该 VLAN 将接受 VLAN 过滤。数据包示例如下：
 
 ![Tag Stacking](/img/ef2698e5bd946e5c.webp)
 
-A packet example before and after tag stacking
+标签堆叠前后的数据包示例

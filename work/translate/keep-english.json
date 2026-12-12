@@ -4,8 +4,18 @@
  "blocks": [],
  "titles": [
   {
+   "key": "Bridge IGMP/MLD snooping",
+   "original": "Bridge IGMP/MLD snooping",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Dot1X",
    "original": "Dot1X",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Loop Protect",
+   "original": "Loop Protect",
    "reason": "model-kept-proper-noun"
   },
   {

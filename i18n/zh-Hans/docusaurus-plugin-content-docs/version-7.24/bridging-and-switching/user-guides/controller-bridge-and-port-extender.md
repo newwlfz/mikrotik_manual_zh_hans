@@ -1,16 +1,17 @@
 ---
-title: "Controller Bridge and Port Extender"
-description: 'Controller Bridge (CB) and Port Extender (PE) in RouterOS enable extended network topology with simplified management for CRS3xx switches, allowing virtual port extension and centralized control via cascade/upstream ports, though some features like bonding for extended ports are unsupported.'
+title: "网桥控制器与端口扩展器"
+description: "RouterOS 中的 Controller Bridge（CB）和 Port Extender（PE）可为 CRS3xx 交换机实现扩展网络拓扑并简化管理，通过级联/上行端口实现虚拟端口扩展和集中控制，但扩展端口的 bonding 等功能不受支持。"
 tags:
   - 'controller-bridge'
   - 'port-extender'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/controller-bridge-and-port-extender
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T13:39:24.476Z"
+translated_at: "2026-12-12T14:10:57.392Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "网桥控制器与端口扩展器"
 ---
 
 :::danger
@@ -27,7 +28,7 @@ Controller Bridge 通过 **级联端口** 与 Port Extender 建立通信。同�
 
 请参阅下文了解各交换机型号支持的功能。
 
-| **Model** | **Controller Bridge** | Port Extender |
+| **型号** | **控制器网桥** | 端口扩展器 |
 | :-- | :-- | :-- |
 | netPower 15FR (CRS318-1Fi-15Fr-2S) | **-** | **+** |
 | netPower 16P (CRS318-16P-2S+) | **-** | **+** |
@@ -45,93 +46,93 @@ Controller Bridge 通过 **级联端口** 与 Port Extender 建立通信。同�
 
 ### Limitations
 
-Although the controller allows configuring port extender interfaces, some bridging and switching features cannot be used or will not work properly. Below are the most common controller and extender limitations. The list might change with upcoming RouterOS releases.
+尽管控制器允许配置端口扩展器接口，但部分网桥和交换功能无法使用或无法正常工作。以下是控制器和扩展器最常见的限制。该列表可能随即将发布的 RouterOS 版本而变化。
 
-| Feature | Support |
+| 功能 | 支持 |
 | :-- | :-- |
-| Bonding for cascade and upstream ports | + |
-| Bridge VLAN filtering | + |
-| Bonding for extended ports | - |
-| Dot1x authenticator (server) | - |
-| Ingress and egress rates | - |
-| Mirroring | - |
-| Port ingress VLAN filtering | - |
-| Port isolation | - |
-| Storm control | - |
-| Switch rules (ACL) | - |
-| L3HW offloading | - |
+| 级联端口和上行端口绑定 | + |
+| 网桥 VLAN 过滤 | + |
+| 扩展端口绑定 | - |
+| Dot1x 认证器（服务器） | - |
+| 入口和出口速率 | - |
+| 镜像 | - |
+| 端口入口 VLAN 过滤 | - |
+| 端口隔离 | - |
+| 风暴控制 | - |
+| 交换机规则（ACL） | - |
+| L3HW 卸载 | - |
 | MLAG | - |
 
-## Quick setup
+## 快速设置 {#quick-setup}
 
 ---
 
-In this example, we will create a Controlling Bridge (e.g. a CRS317-1G-16S+ switch) that will connect to a single Port Extender (e.g. a CRS326-24G-2S+ switch) through an SFP+1 interface.
+在本示例中，将创建一个 Controlling Bridge（例如 CRS317-1G-16S+ 交换机），它通过 SFP+1 接口连接到单个 Port Extender（例如 CRS326-24G-2S+ 交换机）。
 
-First, configure a bridge with enabled VLAN filtering on a CB device:
+首先，在 CB 设备上配置一个启用 VLAN 过滤的网桥：
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=yes
 ```
 
-On the same device, configure a port that is connected to the PE device and will act as a cascade port:
+在同一台设备上，配置一个连接到 PE 设备的端口，该端口将用作级联端口（cascade port）：
 
 ```ros
 /interface/bridge/port-controller
 set bridge=bridge1 cascade-ports=sfp-sfpplus1 switch=switch1
 ```
 
-Last, on a PE device, simply configure a control port, which will be selected as an upstream port:
+最后，在 PE 设备上，只需配置一个控制端口（control port），它将被选为上行端口（upstream port）：
 
 ```ros
 /interface/bridge/port-extender
 set control-ports=sfp-sfpplus1 switch=switch1
 ```
 
-Once PE and CB devices are connected, all interfaces that are on the same switch group (except for control ports) will be extended and can be further configured on a CB device. An automatic bridge port configuration will be applied on the CB device which adds all extended ports in a single bridge. This configuration can be modified afterward.
+PE 和 CB 设备连接后，同一交换机组中的所有接口（控制端口除外）都将被扩展，并可在 CB 设备上进一步配置。CB 设备上将自动应用网桥端口配置，将所有扩展端口加入同一个网桥。该配置之后可以修改。
 
 :::warning
-In order to exclude a port from being extended (e.g. for out-of-band management purposes), additionally, configure the `excluded-ports` property.
+要将某个端口排除在扩展之外（例如用于带外管理），还需配置 `excluded-ports` 属性。
 :::
 
 :::warning
-Make sure not to include the `cascade-ports` and `control-ports` in any routing or bridging configurations. These ports are recommended only for CB and PE usage.
+请勿将 `cascade-ports` 和 `control-ports` 包含在任何路由或网桥配置中。这些端口仅建议用于 CB 和 PE。
 :::
 
-## Discovery and control protocols
+## 发现和控制协议 {#discovery-and-control-protocols}
 
 ---
 
-Before frame forwarding on extended ports is possible, Controlling Bridge and Port Extender must discover each other and exchange essential information.
+在扩展端口上进行帧转发之前，Controlling Bridge（CB）和 Port Extender（PE）必须相互发现并交换必要信息。
 
-CB and PE enabled devices are using a neighbor discovery protocol LLDP with a specific Port Extension TLV. This allows CB and PE devices to advertise their support on cascade and control ports.
+启用了 CB 和 PE 的设备使用带有特定 Port Extension TLV 的邻居发现协议 LLDP。这允许 CB 和 PE 设备在级联端口和控制端口上通告其支持能力。
 
 :::warning
-CB and PE configuration can override the neighbor discovery settings, for example, if a cascade port is not included in a neighbor discovery interface list, the LLDP messages will still be sent.
+CB 和 PE 的配置可以覆盖邻居发现设置，例如，如果级联端口未包含在邻居发现接口列表中，LLDP 消息仍会发送。
 :::
 
-Once LLDP messages are exchanged between CB and PE, a Control and Status Protocol (CSP) over an Edge Control Protocol (ECP) will be initiated. The CSP is used between CB and PE to assert control and receive status information from the associated PE - it assigns unique IDs for extended ports, controls data-path settings (e.g. port VLAN membership) and sends port status information (e.g. interface stats, PoE-out monitoring). The ECP provides reliable and sequenced frame delivery (encoded with EtherType 0x8940).
+一旦 CB 和 PE 之间交换了 LLDP 消息，就会启动基于 Edge Control Protocol（ECP）的 Control and Status Protocol（CSP）。CSP 用于在 CB 和 PE 之间实施控制，并从关联的 PE 接收状态信息；它为扩展端口分配唯一 ID，控制数据路径设置（例如端口 VLAN 成员关系），并发送端口状态信息（例如接口统计信息、PoE-out 监控）。ECP 提供可靠且按序的帧交付（使用 EtherType 0x8940 编码）。
 
 :::danger
-The current CB implementation does not support any failover techniques. Once the CB device becomes unavailable, the PE devices will lose all the control and data forwarding rules.
+当前的 CB 实现不支持任何故障转移机制。一旦 CB 设备不可用，PE 设备将失去所有控制规则和数据转发规则。
 :::
 
-## Packet flow
+## 数据包流程 {#packet-flow}
 
 ---
 
-To better understand the underlying principles of Controlling Bridge and Port Extender, a packet walkthrough is provided below:
+为更好地理解 Controlling Bridge 和 Port Extender 的基本原理，下面提供一次数据包传递过程：
 
-1. An L2 packet is received on the extended port.
-2. The Port Extender encapsulates the packet with an E-TAG header (EtherType 0x893F) and forwards it through an upstream port, towards the Controller Bridge. An E-TAG packet contains information regarding the PE source port ID. The PE device does not make any local switching decisions.
-3. The Controller Bridge receives the E-TAG packet and knows exactly which extended interface received it. The CB then internally decapsulates the packet and processes it through a regular switching decision (host learning, destination address lookup, VLAN filtering, etc.).
-4. Once a switching decision is made, the CB will again encapsulate the original packet with an E-TAG and send it through a cascade port, towards Port Extender.
-   1. For a single destination packet (unicast), the CB will include the PE destination port ID in the E-TAG and send it through a correct cascade port.
-   2. For a multi-destination packet (broadcast, multicast or unknown-unicast), the CB will include a target group mark and source port ID in the E-TAG and send a single packet replica per cascade port.
-5. Once a PE device receives an E-TAG packet on the upstream port, PE decapsulates it and sends the original L2 packet through the extended port.
-   1. For a single destination packet (unicast), the PE will send the packet only to the correct extended port.
-   2. For a multi-destination packet (broadcast, multicast or unknown-unicast), the PE will send a single packet replica per extended port (except for the source port where the packet was received).
+1. 扩展端口上收到一个 L2 数据包。
+2. Port Extender 使用 E-TAG 头（EtherType 0x893F）封装该数据包，并通过上游端口将其转发至 Controller Bridge。E-TAG 数据包包含有关 PE 源端口 ID 的信息。PE 设备不进行任何本地交换决策。
+3. Controller Bridge 收到 E-TAG 数据包，并确切知道是哪个扩展接口接收了它。随后 CB 在内部解封装该数据包，并通过常规交换决策（主机学习、目的地址查找、VLAN 过滤等）对其进行处理。
+4. 完成交换决策后，CB 会再次使用 E-TAG 封装原始数据包，并通过级联端口发送至 Port Extender。
+   1. 对于单目的地数据包（单播），CB 会在 E-TAG 中包含 PE 目的端口 ID，并通过正确的级联端口发送。
+   2. 对于多目的地数据包（广播、组播或未知单播），CB 会在 E-TAG 中包含目标组标记和源端口 ID，并为每个级联端口发送一份数据包副本。
+5. PE 设备在上游端口收到 E-TAG 数据包后，PE 会解封装该数据包，并通过扩展端口发送原始 L2 数据包。
+   1. 对于单目的地数据包（单播），PE 仅将数据包发送至正确的扩展端口。
+   2. 对于多目的地数据包（广播、组播或未知单播），PE 会为每个扩展端口发送一份数据包副本（接收该数据包的源端口除外）。
 
 |  |  |
 | :-- | :-- |
@@ -139,21 +140,21 @@ To better understand the underlying principles of Controlling Bridge and Port Ex
 
 ![CB Broadcast 2](/img/c463f4757394bb7b.webp) 
 
-## Controller Bridge settings and monitoring
+## Controller Bridge 设置与监控 {#controller-bridge-settings-and-monitoring}
 
 ---
 
-This section describes the Controller Bridge settings and monitoring options.
+本节介绍 Controller Bridge 的设置与监控选项。
 
-**Sub-menu:** `/interface/bridge/port-controller`
+**子菜单：** `/interface/bridge/port-controller`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge** (*name;*Default: **none**) | The bridge interface where ports will be extended. The CB will only be enabled when `bridge` and `switch` properties are specified, otherwise, it will be in a disabled state. |
-| **cascade-ports** (*interfaces;* Default: **none**) | Interfaces that will act as cascade ports. A bonding interface with 802.3ad or balance-xor `mode` is also supported. |
-| **switch** (*name;*Default: **none**) | The switch that will act as the CB and ensure the control and network traffic. The CB will only be enabled when `bridge` and `switch` properties are specified, otherwise, it will be in a disabled state. |
+| **bridge**（*name；*默认值：**none**） | 用于扩展端口的网桥接口。仅当同时指定 `bridge` 和 `switch` 属性时，CB 才会启用；否则将处于禁用状态。 |
+| **cascade-ports**（*interfaces；*默认值：**none**） | 用作级联端口的接口。也支持 `mode` 为 802.3ad 或 balance-xor 的 bonding 接口。 |
+| **switch**（*name；*默认值：**none**） | 用作 CB 并负责控制流量和网络流量的交换机。仅当同时指定 `bridge` 和 `switch` 属性时，CB 才会启用；否则将处于禁用状态。 |
 
-After CB and PE devices are configured and connected, each PE device will be automatically visible on the device menu. Use `print` and `monitor` commands to see more details.
+配置并连接 CB 与 PE 设备后，每台 PE 设备都会自动显示在设备菜单中。使用 `print` 和 `monitor` 命令查看详细信息。
 
 ```ros
 [admin@Controller] > /interface/bridge/port-controller/device/print
@@ -168,19 +169,19 @@ Flags: I - inactive
    connected-via-devs: controller,pe1
 ```
 
-**Sub-menu:** `/interface/bridge/port-controller/device`
+**子菜单：** `/interface/bridge/port-controller/device`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **connected-via-devs** (*name*) | Shows the connected devices in the path from PE to CB. |
-| **connected-via-ports** (*name*) | Shows the connection path from PE to CB. |
-| **control-ports** (*interfaces*) | PE device control ports. |
-| **descr** (*name*) | Short PE device description. |
-| **name** (*name*) | Automatically assigned PE device name. |
-| **pe-mac** (*MAC address*) | PE device MAC address. |
-| **status** (*active \| inactive*) | PE device status. |
+| **connected-via-devs**（*name*） | 显示从 PE 到 CB 路径上已连接的设备。 |
+| **connected-via-ports**（*name*） | 显示从 PE 到 CB 的连接路径。 |
+| **control-ports**（*interfaces*） | PE 设备的控制端口。 |
+| **descr**（*name*） | PE 设备的简短描述。 |
+| **name**（*name*） | 自动分配的 PE 设备名称。 |
+| **pe-mac**（*MAC address*） | PE 设备的 MAC 地址。 |
+| **status**（*active \| inactive*） | PE 设备状态。 |
 
-Additionally, each PE device interface can be monitored on the port menu. Use `print` and `monitor` commands to see more details.
+此外，每个 PE 设备接口都可以在 port 菜单中监控。使用 `print` 和 `monitor` 命令查看更多详细信息。
 
 ```ros
 [admin@Controller] > /interface/bridge/port-controller/port/print where !disabled
@@ -205,18 +206,18 @@ Flags: I - inactive, X - disabled, R - running, U - upstream-port, C - cascade-p
            pcid:            457        458        459        480          481                     509        510        511        532
 ```
 
-**Sub-menu:** `/interface/bridge/port-controller/port`
+**子菜单：** `/interface/bridge/port-controller/port`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **device** (*name*) | Automatically assigned PE device name. |
-| **name** (*name*) | Automatically assigned PE port name. |
-| **pcid** (*integer*) | Automatically assigned port identifier. |
-| **port-status** (*dev-inactive \| not-added \| ok*) | PE port status. |
-| **rate** (*bps*) | Data rate of the connection. |
-| **status** (*link-ok \| no-link \| unknown*) | PE port link status. |
+| **device** (*name*) | 自动分配的 PE 设备名称。 |
+| **name** (*name*) | 自动分配的 PE 端口名称。 |
+| **pcid** (*integer*) | 自动分配的端口标识符。 |
+| **port-status** (*dev-inactive \| not-added \| ok*) | PE 端口状态。 |
+| **rate** (*bps*) | 连接的数据速率。 |
+| **status** (*link-ok \| no-link \| unknown*) | PE 端口链路状态。 |
 
-The Controller Bridge can monitor the PoE-out related information from Port Extenders on the port PoE menu. Use `print` and `monitor` commands to see more details. For more information regarding PoE-out, please visit the [PoE-out manual](/docs/hardware/poe-out).
+Controller Bridge 可在 port PoE 菜单中监控来自 Port Extenders 的 PoE-out 相关信息。使用 `print` 和 `monitor` 命令查看更多详细信息。有关 PoE-out 的更多信息，请访问 [PoE-out 手册](/docs/hardware/poe-out)。
 
 ```ros
 [admin@Controller] > /interface/bridge/port-controller/port/poe/print
@@ -237,33 +238,33 @@ The Controller Bridge can monitor the PoE-out related information from Port Exte
       poe-out-power: 6.4W       5W
 ```
 
-## Port Extender settings
+## Port Extender 设置 {#port-extender-settings}
 
 ---
 
-This section describes the Port Extender settings.
+本节介绍 Port Extender 设置。
 
-**Sub-menu:** `/interface/bridge/port-extender`
+**子菜单：** `/interface/bridge/port-extender`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **control-ports** (*interfaces;* Default: **none**) | Interfaces that will either connect to the CB (upstream port) or connect other PE devices in series (cascade port). A bonding interface with 802.3ad or balance-xor `mode` is also supported. |
-| **excluded-ports** (*interfaces;* Default: **none**) | Interfaces that will not be extended. |
-| **switch** (*name;*Default: **none**) | The switch that will act as the extender and ensure the control and network traffic. The PE will only be enabled when this property is specified, otherwise, it will be in a disabled state. |
+| **control-ports** (*interfaces;* 默认值：**none**) | 用于连接 CB（上游端口）或串联其他 PE 设备（级联端口）的接口。还支持 `mode` 为 802.3ad 或 balance-xor 的 bonding 接口。 |
+| **excluded-ports** (*interfaces;* 默认值：**none**) | 不会被扩展的接口。 |
+| **switch** (*name;* 默认值：**none**) | 用作扩展器并确保控制流量和网络流量正常传输的交换机。仅当指定该属性时，PE 才会启用；否则，PE 将处于禁用状态。 |
 
-## Configuration examples
+## 配置示例 {#configuration-examples}
 
 ---
 
-Below are described the most common configuration examples. For CB and PE configuration to work properly, bridge VLAN filtering needs to be enabled, so make sure to understand the filtering principles first - [bridge VLAN filtering](/docs/bridging-and-switching#bridge-vlan-filtering), [bridge VLAN table](/docs/bridging-and-switching/user-guides/bridge-vlan-table).
+以下介绍最常见的配置示例。为使 CB 和 PE 配置正常工作，需要启用网桥 VLAN 过滤，因此请务必先理解过滤原理：[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering)、[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)。
 
-### Basic CB and PE configuration
+### CB 和 PE 基本配置 {#basic-cb-and-pe-configuration}
 
-In this example, a CRS317-1G-16S+ device is used as a Controller Bridge and a CRS328-24P-4S+ as a Port Extender; see the connection scheme below.
+本例中，使用 CRS317-1G-16S+ 设备作为控制器网桥，并使用 CRS328-24P-4S+ 作为端口扩展器；参见下方的连接示意图。
 
 ![Basic CB PE Configuration](/img/0b58575d7d9204a3.webp)
 
-First, configure the CB device. This can be done by adding a bridge interface with enabled VLAN filtering. Additionally, add any local interfaces to the same bridge, which allows forwarding traffic between any local interfaces and extended interfaces. In this example, an sfp-sfpplus2 interface is added.
+首先，配置 CB 设备。可通过添加一个启用了 VLAN 过滤的网桥接口来完成。此外，将任意本地接口添加到同一个网桥中，这样便可在任意本地接口与扩展接口之间转发流量。在本示例中，添加了 sfp-sfpplus2 接口。
 
 ```ros
 /interface/bridge
@@ -272,21 +273,21 @@ add name=bridge1 vlan-filtering=yes
 add bridge=bridge1 interface=sfp-sfpplus2
 ```
 
-To enable CB, specify the bridge, switch and at least one cascade port. Make sure that cascade ports are not included in the bridge or routing configurations. These ports are recommended only for CB and PE usage.
+要启用 CB，请指定网桥、交换机以及至少一个级联端口。确保级联端口未包含在网桥或路由配置中。建议仅将这些端口用于 CB 和 PE。
 
 ```ros
 /interface/bridge/port-controller
 set bridge=bridge1 cascade-ports=sfp-sfpplus1 switch=switch1
 ```
 
-To enable PE, configure control ports and switch. Additionally, configure one or multiple interfaces that should not be extended with the `excluded-ports` property (e.g. for out-of-band management purposes). In this example, all switch ports will be extended.
+要启用 PE，请配置控制端口和交换机。此外，通过 `excluded-ports` 属性配置一个或多个不应被扩展的接口（例如用于带外管理）。在本示例中，将扩展所有交换机端口。
 
 ```ros
 /interface/bridge/port-extender
 set control-ports=sfp-sfpplus4 switch=switch1
 ```
 
-Once PE and CB devices finish the discovery and start the Control and Status Protocol (CSP), the RouterOS will permanently create new interfaces and add them into the bridge on the CB device. Interfaces are named by the automatically assigned PE device name, plus the default interface name. These interface names can be modified afterwards. Note that control and excluded ports will also be displayed in the interface list, but they are not included in the bridge.
+当 PE 和 CB 设备完成发现并启动 Control and Status Protocol (CSP) 后，RouterOS 将在 CB 设备上永久创建新接口并将其添加到网桥中。接口名称由自动分配的 PE 设备名加上默认接口名构成。之后可以修改这些接口名称。请注意，控制端口和排除端口也会显示在接口列表中，但不会包含在网桥中。
 
 ```ros
 [admin@Controller_Bridge] > /interface/print where name~"pe"
@@ -353,11 +354,11 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 27   H pe1-sfpplus3           bridge1            yes    1     0x80         10                 10       none
 ```
 
-Now the CRS317-1G-16S+ device has extended its ports using the CRS328-24P-4S+ device and packet forwarding can be done between all bridged ports.
+现在，CRS317-1G-16S+ 设备已通过 CRS328-24P-4S+ 设备扩展端口，并且可以在所有桥接端口之间进行数据包转发。
 
-### Trunk and Access ports
+### Trunk 和 Access 端口 {#trunk-and-access-ports}
 
-In this example, untagged (access) and tagged (trunk) port configuration will be created on the Controller Bridge device. See the network diagram below.
+在本示例中，将在 Controller Bridge 设备上创建未标记（access）和已标记（trunk）端口配置。请参阅下方网络拓扑图。
 
 ![CB PE VLANs](/img/6a112aa3a790d572.webp)First, configure the CB and PE devices. The configuration is identical to the previous example. Use this configuration for the CB device.
 
@@ -370,14 +371,14 @@ add bridge=bridge1 interface=sfp-sfpplus2
 set bridge=bridge1 cascade-ports=sfp-sfpplus1 switch=switch1
 ```
 
-Use this configuration for the PE device.
+对 PE 设备使用此配置。
 
 ```ros
 /interface/bridge/port-extender
 set control-ports=sfp-sfpplus4 switch=switch1
 ```
 
-After extended ports are successfully created and added to the bridge on the CB device, we can start configuring VLAN-related properties. First, configure access ports to their respective VLAN ID using a `pvid` property. Use a `print` command in the `/interface/bridge/port` menu to find out the exact interface name.
+在 CB 设备上成功创建扩展端口并将其添加到网桥后，即可开始配置 VLAN 相关属性。首先，使用 `pvid` 属性将各接入端口配置为各自的 VLAN ID。在 `/interface/bridge/port` 菜单中执行 `print` 命令，以确定确切的接口名称。
 
 ```ros
 /interface/bridge/port
@@ -386,7 +387,7 @@ set [find interface=pe1-ether2] pvid=20
 set [find interface=pe1-ether3] pvid=30
 ```
 
-Then add bridge VLAN entries and specify tagged, untagged ports. Note that there are two tagged ports - local port named sfp-sfpplus2 and extended port named pe1-sfpplus1.
+然后添加网桥 VLAN 条目，并指定带标签（tagged）和不带标签（untagged）端口。注意有两个带标签端口：名为 sfp-sfpplus2 的本地端口和名为 pe1-sfpplus1 的扩展端口。
 
 ```ros
 /interface/bridge/vlan
@@ -395,7 +396,7 @@ add bridge=bridge1 tagged=pe1-sfpplus1,sfp-sfpplus2 untagged=pe1-ether2 vlan-ids
 add bridge=bridge1 tagged=pe1-sfpplus1,sfp-sfpplus2 untagged=pe1-ether3 vlan-ids=30
 ```
 
-At this point VLANs are configured and devices should be able to communicate through the ports. However, it is recommended to go even a step further and apply some additional filtering options. Enable port `ingress-filtering` on local bridge ports and use frame filtering based on the packet type with the `frame-types` setting.
+此时 VLAN 已配置完成，设备应能通过这些端口相互通信。不过，建议更进一步，应用一些额外的过滤选项。在本地网桥端口上启用 `ingress-filtering`，并使用 `frame-types` 设置根据数据包类型进行帧过滤。
 
 ```ros
 /interface/bridge/port
@@ -407,16 +408,16 @@ set [find interface=sfp-sfpplus2] frame-types=admit-only-vlan-tagged ingress-fil
 ```
 
 :::warning
-Port ingress VLAN filtering is not supported on extended ports.
+扩展端口不支持端口入口 VLAN 过滤。
 :::
 
-### Cascading multiple Port Extenders and using bonding interface
+### 级联多个 Port Extender 并使用 bonding 接口 {#cascading-multiple-port-extenders-and-using-bonding-interface}
 
-In this example, two PE devices (CRS328-24P-4S+ and CRS326-24G-2S+) will be added to the CB (CRS317-1G-16S+). To increase throughput for upstream and cascade ports, [bonding interfaces](/docs/high-availability-solutions/bonding) will be created. See the network diagram below.
+在此示例中，将两台 PE 设备（CRS328-24P-4S+ 和 CRS326-24G-2S+）添加到 CB（CRS317-1G-16S+）。为提高上游端口和级联端口的吞吐量，将创建 [bonding 接口](/docs/high-availability-solutions/bonding)。请参见下方的网络拓扑图。
 
 ![Bonding Cascade](/img/79872d18d20c4e0b.webp)
 
-The CB and PE configuration is similar to the first example, the main difference is the bonding interface usage. First, configure the CB device - create a bonding interface for the cascade port, create a bridge and add any needed local bridge ports, lastly, enable the CB. Use the following commands:
+CB 和 PE 的配置与第一个示例类似，主要区别在于 bonding 接口的使用。首先配置 CB 设备：为级联端口创建 bonding 接口，创建网桥并添加所需的本地网桥端口，最后启用 CB。使用以下命令：
 
 ```ros
 /interface/bonding
@@ -429,7 +430,7 @@ add bridge=bridge1 interface=sfp-sfpplus3
 set bridge=bridge1 cascade-ports=bond1 switch=switch1
 ```
 
-Then configure the Port Extender 1 device. This device needs two bonding interfaces - the first one will be used as an upstream port and the second one will be a cascade port for the Port Extender 2 device. Additionally, configure one or multiple interfaces that should not be extended with the `excluded-ports` property (e.g. for out-of-band management purposes). In this example, all switch ports will be extended.
+然后配置 Port Extender 1 设备。该设备需要两个 bonding 接口：第一个用作上游端口，第二个用作 Port Extender 2 设备的级联端口。此外，使用 `excluded-ports` 属性配置一个或多个不应被扩展的接口（例如用于带外管理）。在此示例中，所有交换机端口都将被扩展。
 
 ```ros
 /interface/bonding
@@ -439,7 +440,7 @@ add mode=802.3ad name=bond2 slaves=sfp-sfpplus3,sfp-sfpplus4
 set control-ports=bond1,bond2 switch=switch1
 ```
 
-Last, configure the Port Extender 2 device - create a bonding interface and enable PE. Additionally, configure one or multiple `excluded-ports` if necessary. In this example, all switch ports will be extended.
+最后，配置 Port Extender 2 设备：创建 bonding 接口并启用 PE。如有必要，还可配置一个或多个 `excluded-ports`。在本示例中，将扩展所有交换机端口。
 
 ```ros
 /interface/bonding
@@ -448,9 +449,9 @@ add mode=802.3ad name=bond1 slaves=sfp-sfpplus1,sfp-sfpplus2
 set control-ports=bond1 switch=switch1
 ```
 
-Now the CRS317-1G-16S+ device has extended its ports with additional 48 Gigabit Ethernet ports and packet forwarding can be achieved between all bridged ports.
+现在，CRS317-1G-16S+ 设备已通过额外 48 个千兆以太网端口完成端口扩展，所有网桥端口之间均可实现数据包转发。
 
-Use the `monitor` command in the device menu to see the PE device connection path. Also, use the `print` command in the port menu to see which PE interfaces are used as upstream and cascade ports.
+在 device 菜单中使用 `monitor` 命令可查看 PE 设备的连接路径。此外，在 port 菜单中使用 `print` 命令可查看哪些 PE 接口被用作上游端口和级联端口。
 
 ```ros
 [admin@Controller_Bridge] > /interface/bridge/port-controller/device/monitor [find]
@@ -478,23 +479,23 @@ Flags: I - inactive, X - disabled, R - running, U - upstream-port, C - cascade-p
 12  U pe2-sfpplus2                                          pe2                                                    
 ```
 
-### Configuration modification and removal
+### 配置修改与删除 {#configuration-modification-and-removal}
 
-In certain situations, CB and PE device configuration needs to be adjusted (e.g. PE device needs new control ports) or removed completely. To modify the PE device configuration, all related PE device configuration should be removed from the CB device first. Only then can the new configuration be applied.
+在某些情况下，需要调整 CB 和 PE 设备的配置（例如，PE 设备需要新的控制端口），或将其完全移除。要修改 PE 设备配置，应先从 CB 设备中移除所有相关的 PE 设备配置。只有在此之后，才能应用新配置。
 
-First, to remove PE configuration from CB, disable the PE using the following command:
+首先，要从 CB 中移除 PE 配置，请使用以下命令禁用 PE：
 
 ```ros
 /interface/bridge/port-extender/set switch=none control-ports="" excluded-ports=""
 ```
 
-Then, on the CB device, remove the related bridge and other RouterOS configuration where PE interfaces were used (e.g., see the export from `/interface/bridge/port` and `/interface/bridge/vlan` menus). For example, to remove all bridge ports from a specific PE device, use the command below:
+然后，在 CB 设备上，移除使用了 PE 接口的相关网桥及其他 RouterOS 配置（例如，查看 `/interface/bridge/port` 和 `/interface/bridge/vlan` 菜单的 export 输出）。例如，要从特定 PE 设备中移除所有网桥端口，请使用以下命令：
 
 ```ros
 /interface/bridge/port/remove [find interface~"pe1"]
 ```
 
-Once the configuration is removed, PE can be removed from the CB device list. This command will also automatically remove all the PE device interfaces from the CB interface list. In case some PE interface configuration is still applied on the CB, it will not be valid anymore. Use the `print` command to find out the PE device name.
+配置移除后，即可从 CB 设备列表中移除 PE。该命令还会自动从 CB 接口列表中移除所有 PE 设备接口。如果 CB 上仍应用了某些 PE 接口配置，该配置将不再有效。使用 `print` 命令查找 PE 设备名称。
 
 ```ros
 /interface/bridge/port-controller/device/remove [find name=pe1]

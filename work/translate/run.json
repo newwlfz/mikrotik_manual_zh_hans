@@ -1,24 +1,29 @@
 {
  "schema": 1,
- "started_at": "2026-12-12T13:39:24.650Z",
- "finished_at": "2026-12-12T14:09:03.500Z",
+ "started_at": "2026-12-12T14:10:57.562Z",
+ "finished_at": "2026-12-12T14:39:55.415Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 275,
- "translated_blocks": 234,
+ "translated": 517,
+ "translated_blocks": 481,
  "translated_titles": 7,
- "translated_sidebar_labels": 6,
+ "translated_sidebar_labels": 5,
  "translated_comments": 0,
- "llm_translated": 234,
- "tm_reused": 41,
- "pages": 19,
+ "llm_translated": 481,
+ "tm_reused": 36,
+ "pages": 21,
  "block_errors": [
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**Common server variables:**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
+   "reason": "not_translated",
+   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -36,24 +41,14 @@
    "sample": "**User status information:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-   "reason": "not_translated",
-   "sample": "**Traffic counters, which are available only on the status page:**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
-   "reason": "not_translated",
-   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## HotSpot Active"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
    "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
+   "reason": "not_translated",
+   "sample": "**Traffic counters, which are available only on the status page:**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -61,14 +56,19 @@
    "sample": "### **Stop Accounting-Request packet**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "reason": "not_translated",
-   "sample": "### **Change of Authorization**"
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## HotSpot Active"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "reason": "not_translated",
    "sample": "## Cookies"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "not_translated",
+   "sample": "### **Change of Authorization**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
@@ -126,6 +126,36 @@
    "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Static host properties**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-port - src-port"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/swos/troubleshooting.md",
    "reason": "not_translated",
    "sample": "**Step 1 — Attempt manual firmware upload**"
@@ -146,24 +176,64 @@
    "sample": "**Step 5 — Device-mode restriction (RouterOS 7.17 and later)**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
    "sample": "**Static host properties**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
    "sample": "**Dynamic host properties (read-only)**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
    "sample": "**Conditions part parameters**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
    "sample": "**Action part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/controller-bridge-and-port-extender.md",
+   "reason": "echo",
+   "sample": "| | | | :-- | :-- | | <img decoding=\"async\" loading=\"lazy\" alt=\"CB Unicast 3\" sr"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+   "reason": "not_translated",
+   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+   "reason": "meta_reply",
+   "sample": "The ether-type property allows you to select the following EtherTypes for the VL"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+   "reason": "not_translated",
+   "sample": "Set the switch to filter VLANs based on the service tag (0x88a8):"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+   "reason": "not_translated",
+   "sample": "**This example requires a group of switched ports. Assume that all ports used in"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+   "reason": "not_translated",
+   "sample": "## Quality of Service (QoS)"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+   "reason": "not_translated",
+   "sample": "**QoS configuration schemes**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+   "reason": "not_translated",
+   "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
   }
  ],
  "policy_bilingual": {},
@@ -174,23 +244,23 @@
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-   "heading": "HotSpot Active",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "heading": "**Stop Accounting-Request packet**",
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "heading": "**Change of Authorization**",
-   "reason": "not_translated"
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "heading": "HotSpot Active",
+   "reason": "model-kept-english-after-retry"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "heading": "Cookies",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "heading": "**Change of Authorization**",
    "reason": "not_translated"
   },
   {
@@ -202,6 +272,11 @@
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "heading": "RSTP (Rapid Spanning Tree Protocol)",
    "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+   "heading": "Quality of Service (QoS)",
+   "reason": "not_translated"
   }
  ],
  "image_alignment_warning": 0,
@@ -212,9 +287,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 18,
+  "unchanged": 26,
   "baselined": 0,
-  "created": 4891,
+  "created": 4883,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -226,30 +301,30 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 64057,
-  "titles": 1500,
-  "labels": 467,
-  "descriptions": 1071,
-  "pages": 4764,
-  "units": 67095,
+  "blocks": 63540,
+  "titles": 1489,
+  "labels": 462,
+  "descriptions": 1065,
+  "pages": 4761,
+  "units": 66556,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 393,
+    "titles": 391,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 361,
+    "titles": 359,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 14149,
-    "titles": 343,
-    "sidebar_labels": 226,
-    "descriptions": 331
+    "blocks": 13632,
+    "titles": 336,
+    "sidebar_labels": 221,
+    "descriptions": 325
    },
    "hardware": {
     "blocks": 13111,
@@ -457,7 +532,7 @@
     "section": "docs",
     "path": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
     "blocks": 37,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -489,7 +564,7 @@
     "section": "docs",
     "path": "bridging-and-switching/user-guides/loop-protect.md",
     "blocks": 9,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12561,7 +12636,7 @@
     "section": "docs-7.25",
     "path": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
     "blocks": 47,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12593,7 +12668,7 @@
     "section": "docs-7.25",
     "path": "bridging-and-switching/user-guides/loop-protect.md",
     "blocks": 7,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23848,10 +23923,10 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -23880,9 +23955,9 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/swos/css610.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": true,
+    "blocks": 4,
+    "title": false,
+    "sidebar_label": false,
     "description": false
    },
    {
@@ -23903,32 +23978,24 @@
    },
    {
     "section": "docs-7.24",
-    "path": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/bridge-vlan-table.md",
-    "blocks": 60,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/controller-bridge-and-port-extender.md",
-    "blocks": 64,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-    "blocks": 149,
+    "blocks": 38,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23936,33 +24003,17 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/layer2-misconfiguration.md",
-    "blocks": 207,
+    "blocks": 75,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/user-guides/loop-protect.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 120,
+    "blocks": 93,
     "title": true,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/user-guides/wireless-vlan-trunk.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
@@ -38394,9 +38445,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 172973,
-  "completion": 147884,
-  "calls": 135
+  "prompt": 259123,
+  "completion": 375665,
+  "calls": 207
  },
  "model": "subq-savant-1.4-free",
  "error": null

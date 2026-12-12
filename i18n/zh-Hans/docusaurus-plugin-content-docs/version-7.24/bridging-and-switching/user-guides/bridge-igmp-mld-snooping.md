@@ -1,13 +1,13 @@
 ---
 title: "Bridge IGMP/MLD snooping"
-description: 'This page documents MikroTik RouterOS bridge features for IGMP/MLD snooping, enabling efficient multicast traffic forwarding by filtering streams to subscribed ports. It covers configuration options for IGMP/MLD versions, querier detection, multicast router states, and monitoring tools to manage multicast database entries.'
+description: "本页介绍 MikroTik RouterOS 网桥的 IGMP/MLD 侦听功能：通过将组播流过滤到已订阅端口，实现高效的组播流量转发。内容涵盖 IGMP/MLD 版本配置选项、查询器检测、组播路由器状态，以及用于管理组播数据库条目的监控工具。"
 tags:
   - 'igmp'
   - 'mld'
   - 'sdvoe'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/bridge-igmp-mld-snooping
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T13:39:24.476Z"
+translated_at: "2026-12-12T14:10:57.392Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -66,30 +66,30 @@ IGMPv3 和 MLDv2 不支持源特定组播转发。
 
 **子菜单：** `/interface/bridge/mdb`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge** (*name*; Default: ) | The bridge interface to which the MDB entry is going to be assigned. |
-| **disabled** (*yes \| no*; Default: **no**) | Disables or enables the static MDB entry. |
-| **group** (*ipv4 \| ipv6 address*; Default: ) | The IPv4 or IPv6 multicast address. Static entries for link-local multicast groups 224.0.0.0/24 and ff02::1 cannot be created, as these packets are always flooded on all ports and VLANs. |
-| **ports** (*name*; Default: ) | The list of bridge ports to which the multicast group will be forwarded. |
-| **vid** (*integer: 1..4094*; Default: ) | The VLAN ID on which the MDB entry will be created, only applies when `vlan-filtering` is enabled. When the VLAN ID is not specified, the entry will work in shared-VLAN mode and dynamically apply on all defined VLAN IDs for particular ports. |
+| **bridge** (*name*; Default: ) | MDB 条目将分配到的网桥接口。 |
+| **disabled** (*yes \| no*; Default: **no**) | 禁用或启用静态 MDB 条目。 |
+| **group** (*ipv4 \| ipv6 address*; Default: ) | IPv4 或 IPv6 组播地址。无法为链路本地组播组 224.0.0.0/24 和 ff02::1 创建静态条目，因为这些数据包始终会在所有端口和 VLAN 上泛洪。 |
+| **ports** (*name*; Default: ) | 组播组将转发到的网桥端口列表。 |
+| **vid** (*integer: 1..4094*; Default: ) | 将在其上创建 MDB 条目的 VLAN ID，仅在启用 `vlan-filtering` 时生效。未指定 VLAN ID 时，该条目将以 shared-VLAN 模式工作，并动态应用于特定端口的所有已定义 VLAN ID。 |
 
-## Monitoring and troubleshooting
+## 监控与故障排除 {#monitoring-and-troubleshooting}
 
 ---
 
-This section describes the IGMP/MLD snooping bridge monitoring and troubleshooting options.
+本节介绍 IGMP/MLD snooping 网桥的监控与故障排除选项。
 
-To monitor learned multicast database (MDB) entries, use the `print` command.
+要监控已学习的组播数据库（MDB）条目，请使用 `print` 命令。
 
-**Sub-menu:** `/interface/bridge/mdb`
+**子菜单：** `/interface/bridge/mdb`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge** (*read-only: *name**) | Shows the bridge interface the entry belongs to. |
-| **group** (*read-only:* *ipv4 \| ipv6 address*) | Shows a multicast group address. |
-| **on-ports** (*read-only: name*) | Shows the bridge ports that are subscribed to a certain multicast group. |
-| **vid** (*read-only: integer*) | Shows the VLAN ID for the multicast group, only applies when `vlan-filtering` is enabled. |
+| **bridge** (*read-only: *name**) | 显示该条目所属的网桥接口。 |
+| **group** (*read-only:* *ipv4 \| ipv6 address*) | 显示组播组地址。 |
+| **on-ports** (*read-only: name*) | 显示已订阅某个组播组的网桥端口。 |
+| **vid** (*read-only: integer*) | 显示该组播组的 VLAN ID，仅在启用 `vlan-filtering` 时适用。 |
 
 ```ros
 [admin@MikroTik] /interface/bridge/mdb/print 
@@ -109,15 +109,15 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
                              ether4            
 ```
 
-To monitor the current status of a bridge interface, use the `monitor` command.
+要监控网桥接口的当前状态，请使用 `monitor` 命令。
 
-**Sub-menu:** `/interface/bridge`
+**子菜单：** `/interface/bridge`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **igmp-querier** (*none*\| *interface & IPv4 address*) | Shows a bridge port and source IP address from the detected IGMP querier. Only shows the detected external IGMP querier, the local bridge IGMP querier (including IGMP proxy and PIM) will not be displayed. The monitoring value appears only when `igmp-snooping` is enabled. |
-| **mld-querier** (*none*\| *interface & IPv6 address*) | Shows a bridge port and source IPv6 address from the detected MLD querier. Only shows the detected external MLD querier, the local bridge MLD querier will not be displayed. The monitoring value appears only when `igmp-snooping` is enabled and the bridge has an active IPv6 address. |
-| **multicast-router** (*yes \| no*) | Shows if a multicast router is detected on the bridge interface. The monitoring value appears only when `igmp-snooping` is enabled. |
+| **igmp-querier** (*none*\| *interface & IPv4 address*) | 显示检测到的 IGMP querier 的网桥端口和源 IP 地址。仅显示检测到的外部 IGMP querier，本地网桥 IGMP querier（包括 IGMP Proxy 和 PIM）不会显示。仅在启用 `igmp-snooping` 时才会出现该监控值。 |
+| **mld-querier** (*none*\| *interface & IPv6 address*) | 显示检测到的 MLD querier 的网桥端口和源 IPv6 地址。仅显示检测到的外部 MLD querier，本地网桥 MLD querier 不会显示。仅在启用 `igmp-snooping` 且网桥具有活动 IPv6 地址时才会出现该监控值。 |
+| **multicast-router** (*yes \| no*) | 显示网桥接口上是否检测到组播路由器。仅在启用 `igmp-snooping` 时才会出现该监控值。 |
 
 ```ros
 [admin@MikroTik] /interface/bridge/monitor bridge1
@@ -135,13 +135,13 @@ To monitor the current status of a bridge interface, use the `monitor` command.
             mld-querier: ether2 fe80::e68d:8cff:fe39:3824
 ```
 
-To monitor the current status of bridge ports, use the `monitor` command.
+要监控网桥端口的当前状态，请使用 `monitor` 命令。
 
-**Sub-menu:** `/interface/bridge/port`
+**子菜单：** `/interface/bridge/port`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **multicast-router** (*yes \| no*) | Shows if a multicast router is detected on the port. Monitoring value appears only when `igmp-snooping` is enabled. |
+| **multicast-router**（*yes \| no*） | 显示端口上是否检测到组播路由器。仅当启用 `igmp-snooping` 时，才会显示监控值。 |
 
 ```ros
 [admin@MikroTik] > /interface/bridge/port/monitor [find]
@@ -160,26 +160,26 @@ To monitor the current status of bridge ports, use the `monitor` command.
        hw-offload-group: switch1         switch1         switch1
 ```
 
-## Configuration examples
+## 配置示例 {#configuration-examples}
 
 ---
 
-Below are described the most common configuration examples. Some examples are using a bridge with VLAN filtering, so make sure to understand the filtering principles first - [bridge VLAN filtering](/docs/bridging-and-switching#bridge-vlan-filtering), [bridge VLAN table](/docs/bridging-and-switching/user-guides/bridge-vlan-table).
+下面介绍最常见的配置示例。部分示例使用带 VLAN 过滤的网桥，因此请务必先理解过滤原理：[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering)、[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)。
 
-### Basic IGMP snooping configuration
+### 基本 IGMP snooping 配置 {#basic-igmp-snooping-configuration}
 
-The first example consists only of a single IGMP snooping bridge, a single multicast source device, and a couple of multicast client devices. See a network scheme below.
+第一个示例仅由一个 IGMP snooping 网桥、一个组播源设备和几个组播客户端设备组成。参见下方的网络示意图。
 
 ![IGMP Basic Setup Diagram](/img/33992ed3c8365049.webp)
 
-First, create a bridge interface with enabled IGMP snooping. In this example, there is no active IGMP querier (no multicast router or proxy), so a local IGMP querier must be enabled on the same bridge. This can be done with a `multicast-querier` setting. If there is no active IGMP querier in the LAN, the unregistered IP multicast will be flooded and multicast entries will always timeout from the multicast database.
+首先，创建启用 IGMP snooping 的网桥接口。在此示例中，没有活动的 IGMP 查询器（没有组播路由器或代理），因此必须在同一网桥上启用本地 IGMP 查询器。可通过 `multicast-querier` 设置完成。如果 LAN 中没有活动的 IGMP 查询器，未注册的 IP 组播将被泛洪，并且组播表项将始终超时并从组播数据库中移除。
 
 ```ros
 /interface/bridge
 add igmp-snooping=yes multicast-querier=yes name=bridge1
 ```
 
-Then add the necessary interfaces as bridge ports.
+然后，将必要的接口添加为网桥端口。
 
 ```ros
 /interface/bridge/port
@@ -189,15 +189,15 @@ add bridge=bridge1 interface=ether4
 add bridge=bridge1 interface=ether5
 ```
 
-The basic IGMP snooping configuration is finished. Use "`/interface/bridge/mdb/print"` command to monitor the active multicast groups. If necessary, you can configure an IP address and [DHCP server](/docs/network-management/dhcp#configuration-examples) on the same bridge interface.
+基本的 IGMP snooping 配置已完成。使用 "`/interface/bridge/mdb/print"` 命令监控活动的组播组。如有必要，可以在同一网桥接口上配置 IP 地址和 [DHCP server](/docs/network-management/dhcp#configuration-examples)。
 
-### IGMP snooping configuration with VLANs
+### 使用 VLAN 的 IGMP snooping 配置 {#igmp-snooping-configuration-with-vlans}
 
-The second example adds some complexity. There are two IGMP snooping bridges and we need to isolate the multicast traffic on a different VLAN. See a network scheme below.
+第二个示例增加了一些复杂性。这里有两个 IGMP snooping 网桥，需要将组播流量隔离到不同的 VLAN 上。网络拓扑图如下。
 
 ![IGMP VLAN Setup Diagram](/img/106ab87a1a96eb99.webp)
 
-First, create a bridge on both devices and add the needed interfaces as bridge ports. To change the untagged VLAN for a bridge port, use the `pvid` setting. Bridge1 will be acting as an IGMP querier. Below are the configuration commands for Bridge1:
+首先，在两台设备上创建网桥，并将所需接口添加为网桥端口。要更改网桥端口的未标记 VLAN，请使用 `pvid` 设置。Bridge1 将充当 IGMP 查询器。以下是 Bridge1 的配置命令：
 
 ```ros
 /interface/bridge
@@ -210,7 +210,7 @@ add bridge=bridge1 interface=ether5 pvid=20
 add bridge=bridge1 interface=sfp-sfpplus1 pvid=10
 ```
 
-And for the Bridge2:
+Bridge2 的配置如下：
 
 ```ros
 /interface/bridge
@@ -223,10 +223,10 @@ add bridge=bridge1 interface=sfp-sfpplus1 pvid=10
 ```
 
 :::warning
-Bridge IGMP querier implementation can only send untagged IGMP queries. In case tagged IGMP queries should be sent or IGMP queries should be generated in multiple VLANs, you can configure VLAN interfaces alongside [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy) or [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm). The downstream interfaces of the IGMP Proxy, as well as PIM-SM interfaces, can operate as IGMP queriers.
+网桥 IGMP 查询器的实现只能发送未打标签的 IGMP 查询。若需要发送带标签的 IGMP 查询，或需要在多个 VLAN 中生成 IGMP 查询，可以配合 [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy) 或 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 配置 VLAN 接口。IGMP Proxy 的下游接口以及 PIM-SM 接口均可作为 IGMP 查询器运行。
 :::
 
-Make sure to configure [management access](/docs/user-guides#management-access-configuration) for devices. It is essential when configuring a bridge with VLAN filtering. In this example, a VLAN 99 interface with an IP address is added to the bridge. This VLAN will be allowed on the tagged sfp-sfpplus1 port. Below are configuration commands for the Bridge1:
+请务必为设备配置[管理访问](/docs/user-guides#management-access-configuration)。在使用 VLAN 过滤配置网桥时，这一步至关重要。在本示例中，将一个带有 IP 地址的 VLAN 99 接口添加到网桥。该 VLAN 将允许在带标签的 sfp-sfpplus1 端口上通过。以下是 Bridge1 的配置命令：
 
 ```ros
 /interface/vlan
@@ -237,7 +237,7 @@ add address=192.168.99.1/24 interface=MGMT network=192.168.99.0
 add bridge=bridge1 tagged=bridge1,sfp-sfpplus1 vlan-ids=99
 ```
 
-And for the Bridge2:
+Bridge2 的配置命令如下：
 
 ```ros
 /interface/vlan
@@ -248,7 +248,7 @@ add address=192.168.99.2/24 interface=MGMT network=192.168.99.0
 add bridge=bridge1 tagged=bridge1,sfp-sfpplus1 vlan-ids=99
 ```
 
-Add bridge VLAN entries and specify tagged and untagged ports. The VLAN 99 entry was already created when configuring management access; only VLAN 10 and VLAN 20 should be added now. Below are the configuration commands for Bridge1:
+添加网桥 VLAN 条目，并指定带标签和未打标签的端口。VLAN 99 条目已在配置管理访问时创建；现在只需添加 VLAN 10 和 VLAN 20。以下是 Bridge1 的配置命令：
 
 ```ros
 /interface/bridge/vlan
@@ -256,7 +256,7 @@ add bridge=bridge1 untagged=ether2,ether3,ether4,sfp-sfpplus1 vlan-ids=10
 add bridge=bridge1 tagged=sfp-sfpplus1 untagged=ether5 vlan-ids=20
 ```
 
-And for the Bridge2:
+Bridge2 的配置如下：
 
 ```ros
 /interface/bridge/vlan
@@ -264,13 +264,13 @@ add bridge=bridge1 untagged=ether3,ether4,sfp-sfpplus1 vlan-ids=10
 add bridge=bridge1 tagged=sfp-sfpplus1 untagged=ether5 vlan-ids=20
 ```
 
-Last, enable VLAN filtering. Below is the configuration command for Bridge1 and Bridge2:
+最后，启用 VLAN 过滤。以下是 Bridge1 和 Bridge2 的配置命令：
 
 ```ros
 /interface/bridge/set [find name=bridge1] vlan-filtering=yes
 ```
 
-At this point, VLANs and IGMP snooping are configured and devices should be able to communicate through ports. However, it is recommended to go even a step further and apply some additional filtering options. Enable `ingress-filtering` and `frame-types` on bridge ports. Below are the configuration commands for Bridge1:
+此时，VLAN 和 IGMP snooping 已配置完成，设备应能通过端口通信。不过，建议更进一步，应用一些额外的过滤选项。在网桥端口上启用 `ingress-filtering` 和 `frame-types`。以下是 Bridge1 的配置命令：
 
 ```ros
 /interface/bridge/port
@@ -281,7 +281,7 @@ set [find interface=ether5] ingress-filtering=yes frame-types=admit-only-untagge
 set [find interface=sfp-sfpplus1] ingress-filtering=yes
 ```
 
-And for the Bridge2:
+Bridge2 的配置如下：
 
 ```ros
 /interface/bridge/port
@@ -291,16 +291,16 @@ set [find interface=ether5] ingress-filtering=yes frame-types=admit-only-untagge
 set [find interface=sfp-sfpplus1] ingress-filtering=yes
 ```
 
-### Static MDB entries
+### 静态 MDB 条目 {#static-mdb-entries}
 
-Since RouterOS version 7.7, it is possible to create static MDB entries for IPv4 and IPv6 multicast groups. For example, to create a static MDB entry for multicast group 229.10.10.10 on ports ether2 and ether3 on VLAN 10, use the command below:
+自 RouterOS 7.7 版本起，可以为 IPv4 和 IPv6 组播组创建静态 MDB 条目。例如，要在 VLAN 10 上的 ether2 和 ether3 端口为组播组 229.10.10.10 创建静态 MDB 条目，请使用以下命令：
 
 ```ros
 /interface/bridge/mdb
 add bridge=bridge1 group=229.10.10.10 ports=ether2,ether3 vid=10
 ```
 
-Verify the results with the `print` command:
+使用 `print` 命令验证结果：
 
 ```ros
 [admin@MikroTik] > /interface/bridge/mdb/print where group=229.10.10.10
@@ -310,7 +310,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
                       ether3   
 ```
 
-In case a certain IPv6 multicast group does not need to be snooped and it is desired to be flooded on all ports and VLANs, it is possible to create a static MDB entry on all VLANs and ports, including the bridge interface itself. Use the command below to create a static MDB entry for multicast group ff02::2 on all VLANs and ports (modify the `ports` setting for your particular setup):
+如果某个 IPv6 组播组不需要进行 snooping（监听），而是希望在所有端口和 VLAN 上泛洪，则可以在所有 VLAN 和端口（包括网桥接口本身）上创建静态 MDB 条目。使用以下命令为组播组 ff02::2 在所有 VLAN 和端口上创建静态 MDB 条目（请根据实际环境修改 `ports` 设置）：
 
 ```ros
 /interface/bridge/mdb
