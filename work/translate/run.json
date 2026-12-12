@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-12T17:10:01.110Z",
- "finished_at": "2026-12-12T17:37:10.850Z",
+ "started_at": "2026-12-12T17:38:38.388Z",
+ "finished_at": "2026-12-12T18:05:00.190Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 40,
- "translated_blocks": 40,
+ "translated": 49,
+ "translated_blocks": 49,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 40,
+ "llm_translated": 49,
  "tm_reused": 0,
- "pages": 55,
+ "pages": 68,
  "block_errors": [
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -26,19 +26,14 @@
    "sample": "**General client information:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
-   "reason": "not_translated",
-   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-   "reason": "not_translated",
-   "sample": "### **Parameters asked during the setup process**"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**User status information:**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
+   "reason": "not_translated",
+   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -48,7 +43,7 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "reason": "not_translated",
-   "sample": "## Cookies"
+   "sample": "### **Parameters asked during the setup process**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -56,14 +51,14 @@
    "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
-   "reason": "not_translated",
-   "sample": "**MTU Change Example**"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
    "sample": "### **Stop Accounting-Request packet**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "reason": "not_translated",
+   "sample": "## Cookies"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -71,14 +66,19 @@
    "sample": "### **Change of Authorization**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
    "reason": "not_translated",
-   "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
+   "sample": "**MTU Change Example**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "reason": "not_translated",
+   "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
@@ -96,11 +96,6 @@
    "sample": ":::danger Due to hardware limitations, it is not possible to match broadcast/mul"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
-   "reason": "not_translated",
-   "sample": "VLAN Hybrid ports can forward both tagged and untagged traffic. This configurati"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
    "sample": "**Static host properties**"
@@ -121,6 +116,11 @@
    "sample": "**Action part parameters**"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
+   "reason": "not_translated",
+   "sample": "VLAN Hybrid ports can forward both tagged and untagged traffic. This configurati"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
    "sample": "**Static host properties**"
@@ -129,6 +129,11 @@
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
    "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -138,22 +143,17 @@
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
    "sample": "**Action part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "not_translated",
-   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
    "reason": "not_translated",
    "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "not_translated",
+   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -176,6 +176,11 @@
    "sample": "## RSTP (Rapid Spanning Tree Protocol)"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+   "reason": "not_translated",
+   "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
    "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
@@ -183,27 +188,57 @@
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
    "reason": "not_translated",
-   "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-   "reason": "not_translated",
    "sample": "**SW1**: due to it being the root bridge, it advertises a root path cost of 0 to"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-   "reason": "not_translated",
-   "sample": "- Set the appropriate region name (and region revision) for each bridge, and use"
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/acl.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/ethernet/switch/acl **Syscap:** musicswitch **Type:** Directory"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/blink.md",
-   "reason": "not_translated",
-   "sample": "## interface/blink **Type:** Command"
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/ethernet/switch/dscp-to-dscp **Syscap:** musicswitch **Type:** Dire"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/bridge/calea.md",
-   "reason": "not_translated",
-   "sample": "## interface/bridge/calea **Type:** Directory"
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/ethernet/switch/egress-vlan-tag **Syscap:** musicswitch **Type:** D"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/ethernet/switch/egress-vlan-translation **Syscap:** musicswitch **T"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/ethernet/switch/ingress-vlan-translation **Syscap:** musicswitch **"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/mac-based-vlan.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/ethernet/switch/mac-based-vlan **Syscap:** musicswitch **Type:** Di"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/ethernet/switch/one2one-vlan-switching **Syscap:** musicswitch **Ty"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/port.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/ethernet/switch/port **Syscap:** rbswitch **Type:** Directory"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/port/reset-counters.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/ethernet/switch/port/reset-counters **Syscap:** rbswitch **Type:** "
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/rule.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/ethernet/switch/rule **Syscap:** rbswitch **Type:** Directory"
   }
  ],
  "policy_bilingual": {},
@@ -214,13 +249,13 @@
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-   "heading": "Cookies",
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "heading": "**Stop Accounting-Request packet**",
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "heading": "**Stop Accounting-Request packet**",
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "heading": "Cookies",
    "reason": "not_translated"
   },
   {
@@ -239,14 +274,54 @@
    "reason": "model-kept-english-after-retry"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/blink.md",
-   "heading": "## interface/blink",
-   "reason": "not_translated"
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/acl.md",
+   "heading": "## interface/ethernet/switch/acl",
+   "reason": "model-kept-english-after-retry"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/bridge/calea.md",
-   "heading": "## interface/bridge/calea",
-   "reason": "not_translated"
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
+   "heading": "## interface/ethernet/switch/dscp-to-dscp",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
+   "heading": "## interface/ethernet/switch/egress-vlan-tag",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
+   "heading": "## interface/ethernet/switch/egress-vlan-translation",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
+   "heading": "## interface/ethernet/switch/ingress-vlan-translation",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/mac-based-vlan.md",
+   "heading": "## interface/ethernet/switch/mac-based-vlan",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
+   "heading": "## interface/ethernet/switch/one2one-vlan-switching",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/port.md",
+   "heading": "## interface/ethernet/switch/port",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/port/reset-counters.md",
+   "heading": "## interface/ethernet/switch/port/reset-counters",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/ethernet/switch/rule.md",
+   "heading": "## interface/ethernet/switch/rule",
+   "reason": "model-kept-english-after-retry"
   }
  ],
  "image_alignment_warning": 0,
@@ -257,9 +332,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 169,
+  "unchanged": 209,
   "baselined": 0,
-  "created": 4740,
+  "created": 4700,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -271,12 +346,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 63032,
+  "blocks": 62981,
   "titles": 1476,
   "labels": 458,
   "descriptions": 1058,
-  "pages": 4582,
-  "units": 66024,
+  "pages": 4536,
+  "units": 65973,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -291,7 +366,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 13124,
+    "blocks": 13073,
     "titles": 329,
     "sidebar_labels": 217,
     "descriptions": 318
@@ -23949,7 +24024,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 3,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23964,159 +24039,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/calea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/dot1x/server/active.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/dot1x/server/state.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/dot1x/server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/dot1x.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/eoip.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/eoipv6.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/cable-test.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/poe/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/poe/power-cycle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/poe/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/poe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/acl/policer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/acl.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/dscp-qos-map.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24148,55 +24071,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/host.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/ingress-port-policer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24212,14 +24087,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/multicast-fdb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
     "blocks": 1,
     "title": false,
@@ -24228,31 +24095,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/policer-qos-map.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/port/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/port-isolation.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/port-leakage.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24261,135 +24104,7 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/port.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/map/ip.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/map/vlan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/map.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/tx-manager.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos-group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/reserved-fdb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/reset-counters.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -24397,14 +24112,6 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/rule.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/shaper.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -36983,9 +36690,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 125329,
-  "completion": 44743,
-  "calls": 110
+  "prompt": 150175,
+  "completion": 153008,
+  "calls": 133
  },
  "model": "subq-savant-1.4-free",
  "error": null

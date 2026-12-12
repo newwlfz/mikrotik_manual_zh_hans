@@ -7,7 +7,7 @@ tags:
   - 'rstp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/spanning-tree-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T17:10:00.931Z"
+translated_at: "2026-12-12T17:38:38.221Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -484,7 +484,7 @@ add bridge=bridge tagged=ether1,ether2 vlan-ids=10,20,30,40
 
 我们需要为每个希望位于同一 MSTP 区域的网桥分配区域名称。您也可以指定区域修订版，但它是可选的，不过这些值需要匹配。在本示例中，如果所有网桥都具有相同的区域名称，那么它们都将位于同一个 MSTP 网桥中。在这种情况下，我们希望将一组 3 个网桥划分到不同的 MSTP 区域，以按 VLAN 组进行负载均衡，并实现多样性和可扩展性：
 
-- Set the appropriate region name (and region revision) for each bridge, and use the following commands on each device (**change the region name!**):
+- 为每个网桥设置合适的 region name（以及 region revision），并在每台设备上执行以下命令（**请更改 region name！**）：
 
 ```ros
 /interface/bridge

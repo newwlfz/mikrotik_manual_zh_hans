@@ -1,89 +1,102 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T171001Z-28d5e1",
- "started_at": "2026-12-12T17:10:01.110Z",
- "started_ms": 1797095401110,
+ "run_id": "20261212T173838Z-0e9edd",
+ "started_at": "2026-12-12T17:38:38.388Z",
+ "started_ms": 1797097118388,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797096901110,
- "deadline": "2026-12-12T17:35:01.110Z",
+ "deadline_ms": 1797098618388,
+ "deadline": "2026-12-12T18:03:38.388Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T17:34:04.149Z",
- "stopped_ms": 1797096844149,
- "elapsed_ms": 1443039,
- "headroom_ms": 56961,
+ "finished_at": "2026-12-12T18:02:52.745Z",
+ "stopped_ms": 1797098572745,
+ "elapsed_ms": 1454357,
+ "headroom_ms": 45643,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/interface/bridge.md",
-  "page_index": 55
+  "file_rel": "cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
+  "page_index": 68
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
+  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-  "docs-7.24/bridging-and-switching/quality-of-service.md",
-  "docs-7.24/bridging-and-switching/switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
+  "docs-7.24/bridging-and-switching/switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/file/sync/monitor.md",
-  "docs-7.24/cli-reference/file/sync.md",
-  "docs-7.24/cli-reference/file.md",
-  "docs-7.24/cli-reference/file/tail.md",
-  "docs-7.24/cli-reference/import.md",
-  "docs-7.24/cli-reference/interface/blink.md",
-  "docs-7.24/cli-reference/interface/bonding/monitor-slaves.md",
-  "docs-7.24/cli-reference/interface/6to4.md",
-  "docs-7.24/cli-reference/interface/bonding/monitor.md",
-  "docs-7.24/cli-reference/interface/bonding.md",
-  "docs-7.24/cli-reference/interface/bridge/calea/reset-counters-all.md",
-  "docs-7.24/cli-reference/interface/bridge/calea/reset-counters.md",
-  "docs-7.24/cli-reference/interface/bridge/calea.md",
-  "docs-7.24/cli-reference/interface/bridge/filter/reset-counters.md",
-  "docs-7.24/cli-reference/interface/bridge/filter.md",
-  "docs-7.24/cli-reference/interface/bridge/host.md",
-  "docs-7.24/cli-reference/interface/bridge/filter/reset-counters-all.md",
-  "docs-7.24/cli-reference/interface/bridge/monitor.md",
-  "docs-7.24/cli-reference/interface/bridge/mdb.md",
-  "docs-7.24/cli-reference/interface/bridge/msrp/domain/attributes.md",
-  "docs-7.24/cli-reference/interface/bridge/msrp/attributes.md",
-  "docs-7.24/cli-reference/interface/bridge/msrp/domain/index.md",
-  "docs-7.24/cli-reference/interface/bridge/msrp/domain/monitor.md",
-  "docs-7.24/cli-reference/interface/bridge/msti.md",
-  "docs-7.24/cli-reference/interface/bridge/nat/reset-counters-all.md",
-  "docs-7.24/cli-reference/interface/bridge/nat/reset-counters.md",
-  "docs-7.24/cli-reference/interface/bridge/msrp/index.md",
-  "docs-7.24/cli-reference/interface/bridge/nat.md",
-  "docs-7.24/cli-reference/interface/bridge/port/mst-override/monitor.md",
-  "docs-7.24/cli-reference/interface/bridge/msti/monitor.md",
-  "docs-7.24/cli-reference/interface/bridge/port.md",
-  "docs-7.24/cli-reference/interface/bridge/settings.md",
-  "docs-7.24/cli-reference/interface/bridge/port/monitor.md",
-  "docs-7.24/cli-reference/interface/bridge/port/mst-override.md",
-  "docs-7.24/cli-reference/interface/bridge/vlan.md",
-  "docs-7.24/cli-reference/interface/bridge/vlan/mvrp.md",
-  "docs-7.24/cli-reference/interface/detect-internet/state.md",
-  "docs-7.24/cli-reference/interface/dot1x/client.md",
-  "docs-7.24/cli-reference/interface/detect-internet.md",
-  "docs-7.24/cli-reference/interface/bridge.md"
+  "docs-7.24/cli-reference/interface/dot1x/server/state.md",
+  "docs-7.24/cli-reference/interface/dot1x/server/active.md",
+  "docs-7.24/cli-reference/interface/dot1x/server.md",
+  "docs-7.24/cli-reference/interface/eoip.md",
+  "docs-7.24/cli-reference/interface/dot1x.md",
+  "docs-7.24/cli-reference/interface/ethernet/blink.md",
+  "docs-7.24/cli-reference/interface/eoipv6.md",
+  "docs-7.24/cli-reference/interface/ethernet/monitor.md",
+  "docs-7.24/cli-reference/interface/ethernet/cable-test.md",
+  "docs-7.24/cli-reference/interface/ethernet/poe/power-cycle.md",
+  "docs-7.24/cli-reference/interface/ethernet/poe/monitor.md",
+  "docs-7.24/cli-reference/interface/ethernet/poe/settings.md",
+  "docs-7.24/cli-reference/interface/ethernet/poe.md",
+  "docs-7.24/cli-reference/interface/ethernet/reset-counters.md",
+  "docs-7.24/cli-reference/interface/ethernet/reset-mac-address.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/acl/policer.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/acl.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/dscp-qos-map.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/ingress-port-policer.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/host.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/l3hw-settings.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/mac-based-vlan.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/multicast-fdb.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/policer-qos-map.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/port-isolation.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/port-leakage.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/map/ip.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/port.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/map/vlan.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/port/reset-counters.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/monitor.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/map.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/port.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/profile.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/settings.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/tx-manager.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos-group.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/reserved-fdb.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/rule.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/shaper.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/reset-counters.md",
+  "docs-7.24/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md"
  ],
- "completed_pages": 55,
+ "completed_pages": 68,
  "pending": {
-  "blocks": 63032,
+  "blocks": 62981,
   "titles": 1476,
   "labels": 458,
   "descriptions": 1058,
-  "pages": 4582,
-  "units": 66024,
+  "pages": 4536,
+  "units": 65973,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -98,7 +111,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 13124,
+    "blocks": 13073,
     "titles": 329,
     "sidebar_labels": 217,
     "descriptions": 318
@@ -23756,7 +23769,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 3,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23771,159 +23784,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/bridge/calea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/dot1x/server/active.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/dot1x/server/state.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/dot1x/server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/dot1x.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/eoip.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/eoipv6.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/cable-test.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/poe/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/poe/power-cycle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/poe/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/poe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/acl/policer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/acl.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/dscp-qos-map.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -23955,55 +23816,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/host.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/ingress-port-policer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24019,14 +23832,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/multicast-fdb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
     "blocks": 1,
     "title": false,
@@ -24035,31 +23840,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/policer-qos-map.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/port/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/port-isolation.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/port-leakage.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24068,135 +23849,7 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/port.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/map/ip.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/map/vlan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/map.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos/tx-manager.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos-group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/qos.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/reserved-fdb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/reset-counters.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -24204,14 +23857,6 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/interface/ethernet/switch/rule.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/shaper.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -36790,26 +36435,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 91,
-  "shard_entries": 2449,
-  "merged_entries": 2435
+  "shard_files": 101,
+  "shard_entries": 2498,
+  "merged_entries": 2484
  },
  "counts": {
-  "translated": 40,
-  "llm_translated": 40,
+  "translated": 49,
+  "llm_translated": 49,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T164103Z-e636f5",
+  "run_id": "20261212T171001Z-28d5e1",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T16:41:03.110Z",
-  "finished_at": "2026-12-12T17:05:21.780Z",
+  "started_at": "2026-12-12T17:10:01.110Z",
+  "finished_at": "2026-12-12T17:34:04.149Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 36,
-  "tm_merged_entries": 2395
+  "translated": 40,
+  "tm_merged_entries": 2435
  }
 }
