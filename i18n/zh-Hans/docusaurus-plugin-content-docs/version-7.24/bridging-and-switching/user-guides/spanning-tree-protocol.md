@@ -7,7 +7,7 @@ tags:
   - 'rstp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/spanning-tree-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T16:10:59.414Z"
+translated_at: "2026-12-12T16:41:02.934Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -173,7 +173,7 @@ BPDU 的年龄等于 BPDU 已通过的网桥数乘以消息年龄；由于 Route
 2. 网桥标识符（最低）
 3. 网桥端口 ID（最低）
 
-First, when the device considers which of its ports to elect as the root port, it will check the **root path cost** seen by its ports. If the root path cost is the same for two or more ports then the **Bridge identifier** of the **upstream** device will be checked and the port connected to the lowest bridge identifier will become the root port. If the same bridge identifier is seen on two or more ports, then the **Bridge port ID** of the **upstream** device will be checked.
+首先，当设备考虑从其端口中选举根端口时，会检查各端口看到的 **根路径开销**。如果两个或多个端口的根路径开销相同，则检查 **上游** 设备的 **网桥标识符**，连接到最低网桥标识符的端口将成为根端口。如果在两个或多个端口上看到相同的网桥标识符，则检查 **上游** 设备的 **网桥端口 ID**。
 
 ## 属性说明 {#explanation-of-attributes}
 
@@ -556,7 +556,7 @@ set [find where interface=ether3] internal-path-cost=25
 
 至此，可以认为单域 MSTP 已配置完成；总体而言，MSTP 已完全可用。强烈建议配置 CIST 部分，但出于测试目的，可以保留默认值。在进行任何测试之前，需要在所有网桥上启用 MSTP。
 
-- Use the following commands on **all** devices:
+- 在 **所有** 设备上使用以下命令：
 
 ```ros
 /interface/bridge

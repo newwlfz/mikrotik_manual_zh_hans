@@ -1,78 +1,88 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T161059Z-a907c4",
- "started_at": "2026-12-12T16:10:59.627Z",
- "started_ms": 1797091859627,
+ "run_id": "20261212T164103Z-e636f5",
+ "started_at": "2026-12-12T16:41:03.110Z",
+ "started_ms": 1797093663110,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797093359627,
- "deadline": "2026-12-12T16:35:59.627Z",
+ "deadline_ms": 1797095163110,
+ "deadline": "2026-12-12T17:06:03.110Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T16:35:30.434Z",
- "stopped_ms": 1797093330434,
- "elapsed_ms": 1470807,
- "headroom_ms": 29193,
+ "finished_at": "2026-12-12T17:05:21.780Z",
+ "stopped_ms": 1797095121780,
+ "elapsed_ms": 1458670,
+ "headroom_ms": 41330,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/disk/copy.md",
-  "page_index": 44
+  "file_rel": "cli-reference/file/rsync-daemon.md",
+  "page_index": 54
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/quality-of-service.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
-  "docs-7.24/bridging-and-switching/swos/troubleshooting.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/cli-reference/container/log.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/container/mounts.md",
-  "docs-7.24/cli-reference/container/repull.md",
-  "docs-7.24/cli-reference/container/save.md",
-  "docs-7.24/cli-reference/container/restart.md",
-  "docs-7.24/cli-reference/container/start.md",
-  "docs-7.24/cli-reference/container/stop.md",
-  "docs-7.24/cli-reference/container/update.md",
-  "docs-7.24/cli-reference/container.md",
-  "docs-7.24/cli-reference/disk/btrfs/filesystem/add-device.md",
-  "docs-7.24/cli-reference/disk/blink.md",
-  "docs-7.24/cli-reference/disk/btrfs/filesystem/balance-cancel.md",
-  "docs-7.24/cli-reference/disk/btrfs/filesystem/remove-device.md",
-  "docs-7.24/cli-reference/disk/btrfs/filesystem/balance-start.md",
-  "docs-7.24/cli-reference/disk/btrfs/filesystem/replace-cancel.md",
-  "docs-7.24/cli-reference/disk/btrfs/filesystem/replace-device.md",
-  "docs-7.24/cli-reference/disk/btrfs/filesystem/scrub-start.md",
-  "docs-7.24/cli-reference/disk/btrfs/filesystem/reset-counters.md",
-  "docs-7.24/cli-reference/disk/btrfs/subvolume.md",
-  "docs-7.24/cli-reference/disk/btrfs/filesystem/scrub-cancel.md",
-  "docs-7.24/cli-reference/disk/btrfs.md",
-  "docs-7.24/cli-reference/disk/btrfs/filesystem.md",
-  "docs-7.24/cli-reference/disk/check.md",
-  "docs-7.24/cli-reference/disk/eject.md",
-  "docs-7.24/cli-reference/disk/btrfs/transfer.md",
-  "docs-7.24/cli-reference/disk/format.md",
-  "docs-7.24/cli-reference/disk/monitor-traffic.md",
-  "docs-7.24/cli-reference/disk/copy.md"
+  "docs-7.24/cli-reference/disk/nvme-discover.md",
+  "docs-7.24/cli-reference/disk/raid-scrub-cancel.md",
+  "docs-7.24/cli-reference/disk/raid-scrub.md",
+  "docs-7.24/cli-reference/disk/reset-counters.md",
+  "docs-7.24/cli-reference/disk/repair.md",
+  "docs-7.24/cli-reference/disk/scan.md",
+  "docs-7.24/cli-reference/disk/settings.md",
+  "docs-7.24/cli-reference/disk/test.md",
+  "docs-7.24/cli-reference/disk/trim.md",
+  "docs-7.24/cli-reference/disk/smart-info.md",
+  "docs-7.24/cli-reference/disk.md",
+  "docs-7.24/cli-reference/dude/agent.md",
+  "docs-7.24/cli-reference/dude/device-type.md",
+  "docs-7.24/cli-reference/dude/export-db.md",
+  "docs-7.24/cli-reference/dude/device.md",
+  "docs-7.24/cli-reference/dude/notification.md",
+  "docs-7.24/cli-reference/dude/import-db.md",
+  "docs-7.24/cli-reference/dude/probe.md",
+  "docs-7.24/cli-reference/dude/ros/address.md",
+  "docs-7.24/cli-reference/dude/ros/health.md",
+  "docs-7.24/cli-reference/dude/ros/neighbor.md",
+  "docs-7.24/cli-reference/dude/ros/lease.md",
+  "docs-7.24/cli-reference/dude/ros/arp.md",
+  "docs-7.24/cli-reference/dude/ros/queue.md",
+  "docs-7.24/cli-reference/dude/ros/interface.md",
+  "docs-7.24/cli-reference/dude/ros/registration-table.md",
+  "docs-7.24/cli-reference/dude/ros/route.md",
+  "docs-7.24/cli-reference/dude/ros/resource.md",
+  "docs-7.24/cli-reference/dude/ros.md",
+  "docs-7.24/cli-reference/dude/settings.md",
+  "docs-7.24/cli-reference/dude/ros/routerboard.md",
+  "docs-7.24/cli-reference/dude/service.md",
+  "docs-7.24/cli-reference/environment.md",
+  "docs-7.24/cli-reference/dude.md",
+  "docs-7.24/cli-reference/file/copy.md",
+  "docs-7.24/cli-reference/file/read.md",
+  "docs-7.24/cli-reference/file/head.md",
+  "docs-7.24/cli-reference/dude/vacuum-db.md",
+  "docs-7.24/cli-reference/file/rsync-daemon.md"
  ],
- "completed_pages": 44,
+ "completed_pages": 54,
  "pending": {
-  "blocks": 63116,
+  "blocks": 63077,
   "titles": 1476,
   "labels": 458,
   "descriptions": 1058,
-  "pages": 4663,
-  "units": 66108,
+  "pages": 4626,
+  "units": 66069,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -87,7 +97,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 13208,
+    "blocks": 13169,
     "titles": 329,
     "sidebar_labels": 217,
     "descriptions": 318
@@ -23753,7 +23763,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 5,
+    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23768,39 +23778,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/filesystem/balance-start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/filesystem/remove-device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/filesystem.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/disk/nvme-discover.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/raid-scrub-cancel.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -23824,30 +23802,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/disk/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/disk/smart-info.md",
     "blocks": 1,
     "title": false,
@@ -23856,247 +23810,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/disk/test.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/trim.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/agent.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/device-type.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/export-db.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/import-db.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/notification.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/probe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/arp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/health.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/lease.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/neighbor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/queue.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/registration-table.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/resource.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/route.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros/routerboard.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/ros.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/service.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/dude/vacuum-db.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/dude.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/environment.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/file/copy.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/file/head.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/file/read.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/file/rsync-daemon.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -37427,26 +37141,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 70,
-  "shard_entries": 2373,
-  "merged_entries": 2359
+  "shard_files": 80,
+  "shard_entries": 2409,
+  "merged_entries": 2395
  },
  "counts": {
-  "translated": 28,
-  "llm_translated": 28,
+  "translated": 36,
+  "llm_translated": 36,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T154238Z-59141c",
+  "run_id": "20261212T161059Z-a907c4",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T15:42:38.702Z",
-  "finished_at": "2026-12-12T16:06:47.927Z",
+  "started_at": "2026-12-12T16:10:59.627Z",
+  "finished_at": "2026-12-12T16:35:30.434Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 74,
-  "tm_merged_entries": 2331
+  "translated": 28,
+  "tm_merged_entries": 2359
  }
 }
