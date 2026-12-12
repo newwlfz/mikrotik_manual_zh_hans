@@ -3,7 +3,7 @@ title: "无法升级 SwOS"
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/swos/troubleshooting
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "无法升级 SwOS"
-translated_at: "2026-12-12T15:42:38.565Z"
+translated_at: "2026-12-12T16:10:59.414Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -57,7 +57,7 @@ translation_source: "llm"
 
 设备将加载备份固件并应用出厂默认配置。可通过 **192.168.88.1** 或 DHCP 分配的地址访问。
 
-**Step 3 — Reattempt manual firmware upload**
+**第 3 步 — 重试手动上传固件**
 
 设备在备用固件上可访问后，从步骤 1 开始重复手动升级过程。备用固件环境提供一个干净的状态，在此基础上升级更有可能成功。
 

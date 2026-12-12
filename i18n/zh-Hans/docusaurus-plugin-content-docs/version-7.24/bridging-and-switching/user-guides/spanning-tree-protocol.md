@@ -7,7 +7,7 @@ tags:
   - 'rstp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/spanning-tree-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T15:42:38.565Z"
+translated_at: "2026-12-12T16:10:59.414Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -271,9 +271,9 @@ add bridge=bridge interface=ether3
 
 在此示例中，**SW1** 是根网桥，因为它的网桥优先级最低。**SW2** 和 **SW3** 的 ether1、ether2 连接到根网桥，ether3 连接到 **SW4**。当所有交换机正常工作时，流量将从 ServerA 经 SW1\_ether2、SW2 和 SW4 流向 ServerB。如果 **SW1** 发生故障，**SW2** 将因优先级次低而成为根网桥，如图中虚线所示。下面列出各交换机的端口及其角色：
 
-- **root-port** - SW2\_ether2, SW3\_ether2, SW4\_ether1
-- **alternate-port** - SW2\_ether1, SW3\_ether1, SW4\_ether2
-- **designated-port** - SW1\_ether1, SW1\_ether2, SW1\_ether3, SW1\_ether4, SW1\_ether5, SW2\_ether3, SW3\_ether3, SW4\_ether3
+- **root-port** - SW2\_ether2、SW3\_ether2、SW4\_ether1
+- **alternate-port** - SW2\_ether1、SW3\_ether1、SW4\_ether2
+- **designated-port** - SW1\_ether1、SW1\_ether2、SW1\_ether3、SW1\_ether4、SW1\_ether5、SW2\_ether3、SW3\_ether3、SW4\_ether3
 
 :::note
 **注意：**根据 802.1Q 的建议，网桥优先级应以 4096 为步长。要设置推荐的优先级，使用十六进制表示更方便，例如 0 为 0x0000，4096 为 0x1000，8192 为 0x2000，依此类推（0..F）。

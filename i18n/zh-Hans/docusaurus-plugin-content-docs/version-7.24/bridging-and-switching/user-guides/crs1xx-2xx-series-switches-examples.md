@@ -7,7 +7,7 @@ tags:
   - 'management-access'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T15:42:38.565Z"
+translated_at: "2026-12-12T16:10:59.414Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -769,7 +769,7 @@ set ether5 isolation-leakage-profile-override=2
 add port-profile=2 protocol-type=dhcpv4 type=dst forwarding-type=bridged ports=ether1 registration-status="" traffic-type=""
 ```
 
-## Quality of Service (QoS)
+## 服务质量 (QoS) {#quality-of-service-qos}
 
 ---
 

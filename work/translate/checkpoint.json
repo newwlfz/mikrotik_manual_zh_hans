@@ -1,95 +1,78 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T154238Z-59141c",
- "started_at": "2026-12-12T15:42:38.702Z",
- "started_ms": 1797090158702,
+ "run_id": "20261212T161059Z-a907c4",
+ "started_at": "2026-12-12T16:10:59.627Z",
+ "started_ms": 1797091859627,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797091658702,
- "deadline": "2026-12-12T16:07:38.702Z",
+ "deadline_ms": 1797093359627,
+ "deadline": "2026-12-12T16:35:59.627Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T16:06:47.927Z",
- "stopped_ms": 1797091607927,
- "elapsed_ms": 1449225,
- "headroom_ms": 50775,
+ "finished_at": "2026-12-12T16:35:30.434Z",
+ "stopped_ms": 1797093330434,
+ "elapsed_ms": 1470807,
+ "headroom_ms": 29193,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/container/kill.md",
-  "page_index": 61
+  "file_rel": "cli-reference/disk/copy.md",
+  "page_index": 44
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
-  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/quality-of-service.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/swos/troubleshooting.md",
-  "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/cli-reference/container/log.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/caps-man/manager.md",
-  "docs-7.24/cli-reference/caps-man/provisioning.md",
-  "docs-7.24/cli-reference/caps-man/radio/hw-info.md",
-  "docs-7.24/cli-reference/caps-man/radio.md",
-  "docs-7.24/cli-reference/caps-man/radio/provision.md",
-  "docs-7.24/bridging-and-switching/vxlan.md",
-  "docs-7.24/cli-reference/caps-man/registration-table.md",
-  "docs-7.24/cli-reference/caps-man/remote-cap/provision.md",
-  "docs-7.24/cli-reference/caps-man/rates.md",
-  "docs-7.24/cli-reference/caps-man/remote-cap/upgrade.md",
-  "docs-7.24/cli-reference/caps-man/remote-cap/set-identity.md",
-  "docs-7.24/cli-reference/caps-man/security.md",
-  "docs-7.24/cli-reference/caps-man/remote-cap.md",
-  "docs-7.24/cli-reference/certificate/add-acme.md",
-  "docs-7.24/cli-reference/certificate/acme-renew.md",
-  "docs-7.24/cli-reference/certificate/add-scep.md",
-  "docs-7.24/cli-reference/certificate/card-reinstall.md",
-  "docs-7.24/cli-reference/certificate/card-verify.md",
-  "docs-7.24/cli-reference/certificate/crl/download.md",
-  "docs-7.24/cli-reference/certificate/builtin.md",
-  "docs-7.24/cli-reference/certificate/crl/flush.md",
-  "docs-7.24/cli-reference/certificate/crl.md",
-  "docs-7.24/cli-reference/certificate/export-certificate.md",
-  "docs-7.24/cli-reference/certificate/issued-revoke.md",
-  "docs-7.24/cli-reference/certificate/import.md",
-  "docs-7.24/cli-reference/certificate/scep-renew.md",
-  "docs-7.24/cli-reference/certificate/scep-server/otp/generate.md",
-  "docs-7.24/cli-reference/certificate/enable-ssl-certificate.md",
-  "docs-7.24/cli-reference/certificate/create-certificate-request.md",
-  "docs-7.24/cli-reference/certificate/scep-server/ra.md",
-  "docs-7.24/cli-reference/certificate/scep-server/ra/renew.md",
-  "docs-7.24/cli-reference/certificate/scep-server/requests.md",
-  "docs-7.24/cli-reference/certificate/scep-server/otp.md",
-  "docs-7.24/cli-reference/certificate/scep-server/requests/grant.md",
-  "docs-7.24/cli-reference/certificate/scep-server.md",
-  "docs-7.24/cli-reference/certificate/settings.md",
-  "docs-7.24/cli-reference/certificate/sign-certificate-request.md",
-  "docs-7.24/cli-reference/certificate.md",
-  "docs-7.24/cli-reference/console/inspect.md",
-  "docs-7.24/cli-reference/container/config.md",
-  "docs-7.24/cli-reference/certificate/sign.md",
-  "docs-7.24/cli-reference/console/settings.md",
-  "docs-7.24/cli-reference/container/layers.md",
-  "docs-7.24/cli-reference/container/envs.md",
-  "docs-7.24/cli-reference/container/kill.md"
+  "docs-7.24/cli-reference/container/mounts.md",
+  "docs-7.24/cli-reference/container/repull.md",
+  "docs-7.24/cli-reference/container/save.md",
+  "docs-7.24/cli-reference/container/restart.md",
+  "docs-7.24/cli-reference/container/start.md",
+  "docs-7.24/cli-reference/container/stop.md",
+  "docs-7.24/cli-reference/container/update.md",
+  "docs-7.24/cli-reference/container.md",
+  "docs-7.24/cli-reference/disk/btrfs/filesystem/add-device.md",
+  "docs-7.24/cli-reference/disk/blink.md",
+  "docs-7.24/cli-reference/disk/btrfs/filesystem/balance-cancel.md",
+  "docs-7.24/cli-reference/disk/btrfs/filesystem/remove-device.md",
+  "docs-7.24/cli-reference/disk/btrfs/filesystem/balance-start.md",
+  "docs-7.24/cli-reference/disk/btrfs/filesystem/replace-cancel.md",
+  "docs-7.24/cli-reference/disk/btrfs/filesystem/replace-device.md",
+  "docs-7.24/cli-reference/disk/btrfs/filesystem/scrub-start.md",
+  "docs-7.24/cli-reference/disk/btrfs/filesystem/reset-counters.md",
+  "docs-7.24/cli-reference/disk/btrfs/subvolume.md",
+  "docs-7.24/cli-reference/disk/btrfs/filesystem/scrub-cancel.md",
+  "docs-7.24/cli-reference/disk/btrfs.md",
+  "docs-7.24/cli-reference/disk/btrfs/filesystem.md",
+  "docs-7.24/cli-reference/disk/check.md",
+  "docs-7.24/cli-reference/disk/eject.md",
+  "docs-7.24/cli-reference/disk/btrfs/transfer.md",
+  "docs-7.24/cli-reference/disk/format.md",
+  "docs-7.24/cli-reference/disk/monitor-traffic.md",
+  "docs-7.24/cli-reference/disk/copy.md"
  ],
- "completed_pages": 61,
+ "completed_pages": 44,
  "pending": {
-  "blocks": 63147,
+  "blocks": 63116,
   "titles": 1476,
   "labels": 458,
   "descriptions": 1058,
-  "pages": 4692,
-  "units": 66139,
+  "pages": 4663,
+  "units": 66108,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -104,7 +87,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 13239,
+    "blocks": 13208,
     "titles": 329,
     "sidebar_labels": 217,
     "descriptions": 318
@@ -23753,14 +23736,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "bridging-and-switching/swos/troubleshooting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/bridge-vlan-table.md",
     "blocks": 1,
     "title": false,
@@ -23770,7 +23745,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-    "blocks": 4,
+    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23778,7 +23753,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 6,
+    "blocks": 5,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23789,126 +23764,6 @@
     "blocks": 297,
     "title": true,
     "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/radio/hw-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/rates.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/scep-server/otp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/log.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/mounts.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/repull.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/restart.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/save.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/stop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/update.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/filesystem/add-device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/filesystem/balance-cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
     "description": false
    },
    {
@@ -23929,111 +23784,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/filesystem/replace-cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/filesystem/replace-device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/filesystem/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/filesystem/scrub-cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/filesystem/scrub-start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/disk/btrfs/filesystem.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/subvolume.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs/transfer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/btrfs.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/check.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/copy.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/eject.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/format.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/disk/monitor-traffic.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -37676,26 +37427,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 60,
-  "shard_entries": 2345,
-  "merged_entries": 2331
+  "shard_files": 70,
+  "shard_entries": 2373,
+  "merged_entries": 2359
  },
  "counts": {
-  "translated": 74,
-  "llm_translated": 74,
+  "translated": 28,
+  "llm_translated": 28,
   "tm_reused": 0,
-  "titles": 1,
+  "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T151142Z-892b1c",
+  "run_id": "20261212T154238Z-59141c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T15:11:42.463Z",
-  "finished_at": "2026-12-12T15:35:51.282Z",
+  "started_at": "2026-12-12T15:42:38.702Z",
+  "finished_at": "2026-12-12T16:06:47.927Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 84,
-  "tm_merged_entries": 2256
+  "translated": 74,
+  "tm_merged_entries": 2331
  }
 }
