@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-12T20:05:27.248Z",
- "finished_at": "2026-12-12T20:33:25.106Z",
+ "started_at": "2026-12-12T20:35:22.400Z",
+ "finished_at": "2026-12-12T21:03:09.301Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 29,
- "translated_blocks": 29,
+ "translated": 38,
+ "translated_blocks": 38,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 29,
+ "llm_translated": 38,
  "tm_reused": 0,
- "pages": 46,
+ "pages": 52,
  "block_errors": [
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
@@ -26,14 +26,19 @@
    "sample": "**Common server variables:**"
   },
   {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "reason": "not_translated",
+   "sample": "#### **Printable login credentials for a single user**"
+  },
+  {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**General client information:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
-   "sample": "#### **Printable login credentials for a single user**"
+   "sample": "**User status information:**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
@@ -48,22 +53,12 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
-   "sample": "**User status information:**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-   "reason": "not_translated",
    "sample": "**Traffic counters, which are available only on the status page:**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
    "sample": "**Here are the configuration steps for User Manager**,"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "reason": "not_translated",
-   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
   },
   {
    "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
@@ -73,7 +68,7 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
-   "sample": "### **Stop Accounting-Request packet**"
+   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
@@ -88,22 +83,17 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
-   "sample": "### **Change of Authorization**"
+   "sample": "### **Stop Accounting-Request packet**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "not_translated",
+   "sample": "### **Change of Authorization**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
    "sample": ":::danger Due to hardware limitations, it is not possible to match broadcast/mul"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
   },
   {
    "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
@@ -116,39 +106,9 @@
    "sample": "**Static host properties**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Static host properties**"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
    "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Action part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Action part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -156,9 +116,29 @@
    "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
-   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
+   "sample": "**Static host properties**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -166,9 +146,29 @@
    "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
-   "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
+   "sample": "**Action part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "not_translated",
+   "sample": "*(Available on devices supporting Power over Ethernet distribution features)*"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-port - src-port"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+   "reason": "not_translated",
+   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
@@ -176,14 +176,19 @@
    "sample": "**This example requires a group of switched ports. Assume that all ports used in"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
    "reason": "not_translated",
    "sample": "**QoS configuration schemes**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
    "reason": "not_translated",
-   "sample": "*(Available on devices supporting Power over Ethernet distribution features)*"
+   "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
@@ -192,28 +197,8 @@
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
    "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/wireless/sniffer/save.md",
-   "reason": "not_translated",
-   "sample": "## interface/wireless/sniffer/save **Package:** wireless-rep **Type:** Command"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/wireless/snooper/snoop.md",
-   "reason": "not_translated",
-   "sample": "## interface/wireless/snooper/snoop **Package:** wireless-rep **Type:** Command"
-  },
-  {
-   "file": "docs-7.24/cli-reference/iot/bluetooth/connections/async-data/clear.md",
-   "reason": "not_translated",
-   "sample": "## iot/bluetooth/connections/async-data/clear **Package:** iot **Type:** Command"
   }
  ],
  "policy_bilingual": {},
@@ -234,13 +219,13 @@
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "heading": "**Stop Accounting-Request packet**",
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "heading": "Port Isolation/Leakage",
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-   "heading": "Port Isolation/Leakage",
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "heading": "**Stop Accounting-Request packet**",
    "reason": "not_translated"
   },
   {
@@ -252,21 +237,6 @@
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "heading": "RSTP (Rapid Spanning Tree Protocol)",
    "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/wireless/sniffer/save.md",
-   "heading": "## interface/wireless/sniffer/save",
-   "reason": "not_translated"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/wireless/snooper/snoop.md",
-   "heading": "## interface/wireless/snooper/snoop",
-   "reason": "not_translated"
-  },
-  {
-   "file": "docs-7.24/cli-reference/iot/bluetooth/connections/async-data/clear.md",
-   "heading": "## iot/bluetooth/connections/async-data/clear",
-   "reason": "not_translated"
   }
  ],
  "image_alignment_warning": 0,
@@ -277,9 +247,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 423,
+  "unchanged": 455,
   "baselined": 0,
-  "created": 4486,
+  "created": 4454,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -291,12 +261,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 62569,
+  "blocks": 62528,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4336,
-  "units": 65558,
+  "pages": 4295,
+  "units": 65517,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -311,7 +281,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12661,
+    "blocks": 12620,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23976,334 +23946,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/sniffer/save.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/snooper/snoop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections/async-data/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections/async-data.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections/characteristics.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections/connect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections/disconnect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections/read.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections/subscribe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections/unsubscribe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections/write-no-resp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections/write.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/connections.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/decode-ad.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/peripheral-devices.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/scanners/advertisements/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/scanners/advertisements.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/scanners.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth/whitelist.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/bluetooth.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/gpio/analog.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/gpio/digital.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/gpio.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/channels.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/joineui.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/netid.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/radios.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/reset-devices.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/send.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/servers/reset-servers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/servers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/traffic/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/traffic/options.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora/traffic.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/lora.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/modbus/read-holding-registers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/modbus/security-rules.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/modbus/transceive.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/modbus.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/brokers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/iot/mqtt/connect.md",
     "blocks": 1,
     "title": false,
@@ -35035,9 +34677,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 114438,
-  "completion": 84189,
-  "calls": 99
+  "prompt": 116659,
+  "completion": 58164,
+  "calls": 101
  },
  "model": "subq-savant-1.4-free",
  "error": null

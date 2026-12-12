@@ -1,0 +1,24 @@
+---
+title: "write-no-resp"
+source: https://manual.mikrotik.com/docs/7.24/cli-reference/iot/bluetooth/connections/write-no-resp
+captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-12T20:35:22.190Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## iot/bluetooth/connections/write-no-resp 
+**包：** iot
+**类型：** 命令
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="uuid" typ="enum ()"></ArgTableRow>
+<ArgTableRow arg="data-hex" typ="string"></ArgTableRow>
+<ArgTableRow arg="data-str" typ="string"></ArgTableRow>
+<ArgTableRow arg="data-bytes" typ="multi { array-id, value: num
+ }"></ArgTableRow>
+<ArgTableRow arg="pdev" typ="enum ()"></ArgTableRow>
+</ArgTable>
