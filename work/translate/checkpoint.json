@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T230021Z-4f6038",
- "started_at": "2026-12-12T23:00:21.700Z",
- "started_ms": 1797116421700,
+ "run_id": "20261212T233034Z-9f3fa7",
+ "started_at": "2026-12-12T23:30:34.085Z",
+ "started_ms": 1797118234085,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797117921700,
- "deadline": "2026-12-12T23:25:21.700Z",
+ "deadline_ms": 1797119734085,
+ "deadline": "2026-12-12T23:55:34.085Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T23:24:22.172Z",
- "stopped_ms": 1797117862172,
- "elapsed_ms": 1440472,
- "headroom_ms": 59528,
+ "finished_at": "2026-12-12T23:55:07.693Z",
+ "stopped_ms": 1797119707693,
+ "elapsed_ms": 1473608,
+ "headroom_ms": 26392,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/lcd/interface/pages.md",
-  "page_index": 43
+  "file_rel": "bridging-and-switching.md",
+  "page_index": 44
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
@@ -29,49 +29,50 @@
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
+  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
-  "docs-7.24/cli-reference/ipv6/firewall/connection.md",
-  "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/ipv6/firewall/filter/reset-counters-all.md",
-  "docs-7.24/cli-reference/ipv6/firewall/filter/reset-counters.md",
-  "docs-7.24/cli-reference/ipv6/firewall/filter.md",
-  "docs-7.24/cli-reference/ipv6/firewall/mangle/reset-counters-all.md",
-  "docs-7.24/cli-reference/ipv6/firewall/mangle/reset-counters.md",
-  "docs-7.24/cli-reference/ipv6/firewall/mangle.md",
-  "docs-7.24/cli-reference/ipv6/firewall/nat/reset-counters-all.md",
-  "docs-7.24/cli-reference/ipv6/firewall/nat/reset-counters.md",
-  "docs-7.24/cli-reference/ipv6/firewall/nat.md",
-  "docs-7.24/cli-reference/ipv6/firewall/raw/reset-counters-all.md",
-  "docs-7.24/cli-reference/ipv6/firewall/raw/reset-counters.md",
-  "docs-7.24/cli-reference/ipv6/firewall/raw.md",
-  "docs-7.24/cli-reference/ipv6/nd/prefix/default.md",
-  "docs-7.24/cli-reference/ipv6/nd/prefix.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/cli-reference/ipv6/nd/settings.md",
-  "docs-7.24/cli-reference/ipv6/nd/proxy.md",
-  "docs-7.24/cli-reference/ipv6/nd.md",
-  "docs-7.24/cli-reference/ipv6/pool.md",
-  "docs-7.24/cli-reference/ipv6/route.md",
-  "docs-7.24/cli-reference/ipv6/pool/used.md",
-  "docs-7.24/cli-reference/ipv6/settings.md",
-  "docs-7.24/cli-reference/ipv6/neighbor.md",
-  "docs-7.24/cli-reference/lcd/interface/default-wireless.md",
-  "docs-7.24/cli-reference/lcd/backlight.md",
-  "docs-7.24/cli-reference/lcd/interface/display.md",
-  "docs-7.24/cli-reference/lcd/interface.md",
-  "docs-7.24/cli-reference/lcd/pin.md",
-  "docs-7.24/cli-reference/lcd/interface/pages.md"
+  "docs-7.24/cli-reference/lcd/recalibrate.md",
+  "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+  "docs-7.24/cli-reference/lcd/show.md",
+  "docs-7.24/cli-reference/lcd/screen.md",
+  "docs-7.24/cli-reference/lcd/take-screenshot.md",
+  "docs-7.24/cli-reference/log.md",
+  "docs-7.24/cli-reference/lcd.md",
+  "docs-7.24/cli-reference/mpls/forwarding-table.md",
+  "docs-7.24/cli-reference/mpls/interface.md",
+  "docs-7.24/cli-reference/mpls/ldp/accept-filter.md",
+  "docs-7.24/cli-reference/mpls/ldp/interface.md",
+  "docs-7.24/cli-reference/mpls/ldp/advertise-filter.md",
+  "docs-7.24/cli-reference/mpls/ldp/neighbor.md",
+  "docs-7.24/cli-reference/mpls/ldp/local-mapping.md",
+  "docs-7.24/cli-reference/mpls/ldp.md",
+  "docs-7.24/cli-reference/mpls/ldp/remote-mapping.md",
+  "docs-7.24/cli-reference/mpls/mangle/reset-counters.md",
+  "docs-7.24/cli-reference/mpls/mangle/reset-counters-all.md",
+  "docs-7.24/cli-reference/mpls/mangle.md",
+  "docs-7.24/cli-reference/mpls/settings.md",
+  "docs-7.24/cli-reference/mpls/traffic-eng/flow.md",
+  "docs-7.24/cli-reference/mpls/traffic-eng/interface.md",
+  "docs-7.24/cli-reference/mpls/traffic-eng/path.md",
+  "docs-7.24/cli-reference/mpls/traffic-eng/tunnel.md",
+  "docs-7.24/cli-reference/mpls/traffic-eng.md",
+  "docs-7.24/cli-reference/mpls/traffic-eng/tunnel/reoptimize.md",
+  "docs-7.24/cli-reference/openflow/flow.md",
+  "docs-7.24/cli-reference/openflow/group.md",
+  "docs-7.24/cli-reference/openflow/meter.md",
+  "docs-7.24/cli-reference/openflow/port.md",
+  "docs-7.24/bridging-and-switching.md"
  ],
- "completed_pages": 43,
+ "completed_pages": 44,
  "pending": {
-  "blocks": 62250,
+  "blocks": 62209,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4076,
-  "units": 65239,
+  "pages": 4045,
+  "units": 65198,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -86,7 +87,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12342,
+    "blocks": 12301,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23696,7 +23697,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/swos/crs3.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23744,262 +23745,14 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 175,
+    "blocks": 170,
     "title": true,
     "sidebar_label": true,
     "description": false
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/lcd/interface/default-wireless.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/lcd/interface/display.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/lcd/interface/pages.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/lcd/recalibrate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/lcd/screen.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/lcd/show.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/lcd/take-screenshot.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/lcd.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/log.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/forwarding-table.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/ldp/accept-filter.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/ldp/advertise-filter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/ldp/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/ldp/local-mapping.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/ldp/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/ldp/remote-mapping.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/ldp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/mangle/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/mangle/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/mangle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/traffic-eng/flow.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/traffic-eng/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/traffic-eng/path.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/traffic-eng/tunnel/reoptimize.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/traffic-eng/tunnel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/mpls/traffic-eng.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/openflow/flow.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/openflow/group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/openflow/meter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/openflow/port.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -32730,26 +32483,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 206,
-  "shard_entries": 3154,
-  "merged_entries": 3139
+  "shard_files": 216,
+  "shard_entries": 3192,
+  "merged_entries": 3177
  },
  "counts": {
-  "translated": 35,
-  "llm_translated": 35,
+  "translated": 38,
+  "llm_translated": 38,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T223149Z-cf4c87",
+  "run_id": "20261212T230021Z-4f6038",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T22:31:49.690Z",
-  "finished_at": "2026-12-12T22:56:00.854Z",
+  "started_at": "2026-12-12T23:00:21.700Z",
+  "finished_at": "2026-12-12T23:24:22.172Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 53,
-  "tm_merged_entries": 3104
+  "translated": 35,
+  "tm_merged_entries": 3139
  }
 }

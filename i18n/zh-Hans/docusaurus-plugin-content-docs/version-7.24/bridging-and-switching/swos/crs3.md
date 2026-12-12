@@ -3,7 +3,7 @@ title: "CRS3xx 和 CSS3xx 系列手册"
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/swos/crs3
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CRS3xx 和 CSS3xx 系列手册"
-translated_at: "2026-12-12T23:00:21.465Z"
+translated_at: "2026-12-12T23:30:33.840Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -78,7 +78,7 @@ Link 选项卡用于配置物理链路参数，并监控各接口的活动连接
 
 ## PoE 选项卡 {#poe-tab}
 
-*(Available on devices supporting Power over Ethernet distribution features)*
+（适用于支持 Power over Ethernet 供电分发功能的设备）
 
 ![SwOS PoE](/img/ca06196fd522c5cd.webp)
 

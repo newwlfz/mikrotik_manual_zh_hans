@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T21:33:31.046Z"
+translated_at: "2026-12-12T23:30:33.840Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -838,7 +838,7 @@ For example: RB3011, RB1100AHx2, RB850Gx2, cAP ac, wAP ac, Audience, mANTBox, CC
 
 ### Atheros8227, Atheros7240
 
-For example: hAP lite, hEX lite, PowerBox, wsAP ac lite, RBmAP2nD. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
+例如：hAP lite、hEX lite、PowerBox、wsAP ac lite、RBmAP2nD。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
 | 功能 | HW Offload |
 | :-- | :--: |
@@ -855,7 +855,7 @@ For example: hAP lite, hEX lite, PowerBox, wsAP ac lite, RBmAP2nD. See [Switch C
 
 ### IPQ-PPE, QCA8386, PIPE 98PX1012
 
-For example: hAP ax series, cAP ax, Chateau ax series, hAP be³ Media, CCR2004-1G-12S+2XS. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
+例如：hAP ax 系列、cAP ax、Chateau ax 系列、hAP be³ Media、CCR2004-1G-12S+2XS。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
 | 功能 | 硬件卸载 |
 | :-- | :--: |
@@ -954,16 +954,16 @@ VLAN 的主要设置是 `vlan-filtering`，它全局控制网桥的 VLAN 感知�
 
 **子菜单：** `/interface/bridge/port`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | <strong>frame-types</strong> (<em>admit-all</em> | <em>admit-only-untagged-and-priority-tagged</em> |
-| <strong>ingress-filtering</strong> (<em>yes</em> | <em>no</em>; Default: <strong>yes</strong>) |
-| <strong>pvid</strong> (<em>integer: 1..4094</em>; Default: <strong>1</strong>) | Port VLAN ID (pvid) specifies which VLAN the untagged ingress traffic is assigned to. This property only has an effect when <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> is set to <span className="ros-icon-success"><code>yes</code></span>. |
-| <strong>tag-stacking</strong> (<em>yes</em> | <em>no</em>; Default: <strong>no</strong>) |
+| <strong>ingress-filtering</strong> (<em>yes</em> | <em>no</em>; 默认：<strong>yes</strong>) |
+| <strong>pvid</strong> (<em>整数：1..4094</em>; 默认：<strong>1</strong>) | 端口 VLAN ID（pvid）指定未标记的入站流量分配到哪个 VLAN。仅当 <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> 设置为 <span className="ros-icon-success"><code>yes</code></span> 时，该属性才生效。 |
+| <strong>tag-stacking</strong> (<em>yes</em> | <em>no</em>; 默认：<strong>no</strong>) |
 
-### Bridge host table
+### 网桥主机表 {#bridge-host-table}
 
-The Bridge host table displays MAC addresses that have been learned on a bridge interface. When vlan-filtering is enabled, the table also shows the VLAN ID associated with each learned MAC address, enabling independent VLAN learning (IVL) mode.
+网桥主机表显示在网桥接口上学习到的 MAC 地址。启用 vlan-filtering 后，该表还会显示每个学习到的 MAC 地址关联的 VLAN ID，从而启用独立 VLAN 学习（IVL）模式。
 
 ```ros
 [admin@MikroTik] > /interface/bridge/host/print where !local 
