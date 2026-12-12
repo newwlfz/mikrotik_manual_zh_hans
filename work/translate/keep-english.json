@@ -1,0 +1,18 @@
+{
+ "schema": 3,
+ "note": "Units the model returned unchanged: technical notation, grammar, identifiers and proper-noun titles. The planner never queues them again; config/force-translate.yml overrides a block lock.",
+ "blocks": [],
+ "titles": [
+  {
+   "key": "Dot1X",
+   "original": "Dot1X",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "PPP AAA",
+   "original": "PPP AAA",
+   "reason": "model-kept-proper-noun"
+  }
+ ],
+ "labels": []
+}
