@@ -7,7 +7,7 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/radius
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T12:34:41.336Z"
+translated_at: "2026-12-12T13:08:44.253Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -264,7 +264,7 @@ Accounting-Request 携带与 Access-Request 相同的属性，另加以下属性
 
 ### Stop 和 Interim-Update Accounting-Request 数据包 {#stop-and-interim-update-accounting-request-packet}
 
-In addition to the accounting start request, the following messages will contain the following attributes:
+除计费开始请求外，以下消息还将包含以下属性：
 
 - **Acct-Session-Time**：连接在线时长，单位为秒。
 - **Acct-Input-Octets**：从客户端接收的字节数。

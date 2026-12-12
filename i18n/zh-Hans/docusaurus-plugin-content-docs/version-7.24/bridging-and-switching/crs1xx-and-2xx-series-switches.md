@@ -1,16 +1,17 @@
 ---
-title: "CRS1xx and 2xx series switches"
-description: 'The page introduces MikroTik RouterOS CRS1xx and 2xx series switches, highlighting their high-performance features including Layer 2/3 switching, VLAN support, QoS tools, mirroring capabilities, and port isolation options. It details model differences, technical specifications like CPU speed and jumbo frame sizes, and provides abbreviations for VLAN-related terms.'
+title: "CRS1xx 和 2xx 系列交换机"
+description: "本页介绍 MikroTik RouterOS CRS1xx 和 2xx 系列交换机，重点说明其高性能特性，包括二层/三层交换、VLAN 支持、QoS 工具、镜像功能和端口隔离选项。页面详细介绍了各型号之间的差异、CPU 速度和巨型帧大小等技术规格，并提供了 VLAN 相关术语的缩写。"
 tags:
   - 'vlan'
   - 'qos'
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/crs1xx-and-2xx-series-switches
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T12:34:41.336Z"
+translated_at: "2026-12-12T13:08:44.253Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "CRS1xx 和 2xx 系列交换机"
 ---
 
 ---
@@ -493,175 +494,175 @@ Cloud Router Switch 中的 Trunking 提供静态链路聚合组，并具备硬�
 
 **子菜单：** `/interface/ethernet/switch/qos-group`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **dei** (*0..1*; Default: **none**) | The new value of DEI for the QoS group. |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables the protocol QoS group entry. |
-| **drop-precedence** (*drop \| green \| red \| yellow*; Default: **green**) | Drop precedence is an internal QoS attribute used for packet enqueuing or dropping. |
-| **dscp** (*0..63*; Default: **none**) | The new value of DSCP for the QoS group. |
-| **name** (*string value*; Default: **groupX**) | Name of the QoS group. |
-| **pcp** (*0..7*; Default: **none**) | The new value of PCP for the QoS group. |
-| **priority** (*0..15*; Default: **0**) | Internal priority is of local significance for classifying traffic to different egress queues on a port. (1 is highest, 15 is lowest) |
+| **dei**（*0..1*；默认：**none**） | QoS 组的 DEI 新值。 |
+| **disabled**（*yes \| no*；默认：**no**） | 启用或禁用协议 QoS 组条目。 |
+| **drop-precedence**（*drop \| green \| red \| yellow*；默认：**green**） | 丢弃优先级是内部 QoS 属性，用于数据包入队或丢弃。 |
+| **dscp**（*0..63*；默认：**none**） | QoS 组的 DSCP 新值。 |
+| **name**（*字符串值*；默认：**groupX**） | QoS 组的名称。 |
+| **pcp**（*0..7*；默认：**none**） | QoS 组的 PCP 新值。 |
+| **priority**（*0..15*；默认：**0**） | 内部优先级具有本地意义，用于将流量分类到端口上的不同出队列。（1 最高，15 最低） |
 
-### DSCP QoS Map
+### DSCP QoS 映射 {#dscp-qos-map}
 
-The global DSCP to QOS mapping table is used for mapping from the DSCP of the packet to new QoS attributes configured in the table.
+全局 DSCP 到 QOS 映射表用于将数据包的 DSCP 映射到表中配置的新 QoS 属性。
 
-**Sub-menu:** `/interface/ethernet/switch/dscp-qos-map`
+**子菜单：** `/interface/ethernet/switch/dscp-qos-map`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **dei** (*0..1*) | The new value of DEI for the DSCP to QOS mapping entry. |
-| **drop-precedence** (*drop \| green \| red \| yellow*) | The new value of Drop precedence for the DSCP to QOS mapping entry. |
-| **pcp** (*0..7*) | The new value of PCP for the DSCP to QOS mapping entry. |
-| **priority** (*0..15*) | The new value of internal priority for the DSCP to QOS mapping entry. |
+| **dei** (*0..1*) | DSCP 到 QOS 映射条目的新 DEI 值。 |
+| **drop-precedence** (*drop \| green \| red \| yellow*) | DSCP 到 QOS 映射条目的新丢弃优先级值。 |
+| **pcp** (*0..7*) | DSCP 到 QOS 映射条目的新 PCP 值。 |
+| **priority** (*0..15*) | DSCP 到 QOS 映射条目的新内部优先级值。 |
 
-### DSCP To DSCP Map
+### DSCP 到 DSCP 映射 {#dscp-to-dscp-map}
 
-The global DSCP to DSCP mapping table is used for mapping from the packet's original DSCP to the new DSCP value configured in the table.
+全局 DSCP 到 DSCP 映射表用于将数据包的原始 DSCP 映射为表中配置的新 DSCP 值。
 
-**Sub-menu:** `/interface/ethernet/switch/dscp-to-dscp`
+**子菜单：** `/interface/ethernet/switch/dscp-to-dscp`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **new-dscp** (*0..63*) | The new value of DSCP for the DSCP to DSCP mapping entry. |
+| **new-dscp** (*0..63*) | DSCP 到 DSCP 映射条目的新 DSCP 值。 |
 
-### Policer QoS Map
+### Policer QoS 映射 {#policer-qos-map}
 
-**Sub-menu:** `/interface/ethernet/switch/policer-qos-map`
+**子菜单：** `/interface/ethernet/switch/policer-qos-map`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **dei-for-red** (*0..1*; Default: **0**) | Policer DEI remapping value for red packets. |
-| **dei-for-yellow** (*0..1*; Default: **0**) | Policer DEI remapping value for yellow packets. |
-| **dscp-for-red** (*0..63*; Default: **0**) | Policer DSCP remapping value for red packets. |
-| **dscp-for-yellow** (*0..63*; Default: **0**) | Policer DSCP remapping value for yellow packets. |
-| **pcp-for-red** (*0..7*; Default: **0**) | Policer PCP remapping value for red packets. |
-| **pcp-for-yellow** (*0..7*; Default: **0**) | Policer PCP remapping value for yellow packets. |
+| **dei-for-red**（*0..1*；默认：**0**） | 红色数据包的 Policer DEI 重映射值。 |
+| **dei-for-yellow**（*0..1*；默认：**0**） | 黄色数据包的 Policer DEI 重映射值。 |
+| **dscp-for-red**（*0..63*；默认：**0**） | 红色数据包的 Policer DSCP 重映射值。 |
+| **dscp-for-yellow**（*0..63*；默认：**0**） | 黄色数据包的 Policer DSCP 重映射值。 |
+| **pcp-for-red**（*0..7*；默认：**0**） | 红色数据包的 Policer PCP 重映射值。 |
+| **pcp-for-yellow**（*0..7*；默认：**0**） | 黄色数据包的 Policer PCP 重映射值。 |
 
-## Access Control List
+## 访问控制列表 {#access-control-list}
 
 ---
 
-Access Control List consists of ingress policy and egress policy engines and allows configuration of up to 128 policy rules (limited by RouterOS). It is an advanced tool for wire-speed packet filtering, forwarding, shaping, and modifying based on Layer2, Layer3, and Layer4 protocol header field conditions.
+访问控制列表由入向策略和出向策略引擎组成，最多可配置 128 条策略规则（受 RouterOS 限制）。它是一种高级工具，可基于 Layer2、Layer3 和 Layer4 协议头部字段条件，以线速完成数据包过滤、转发、整形和修改。
 
 :::info
-See the Summary section for Access Control List-supported Cloud Router Switch devices.
+有关支持访问控制列表的 Cloud Router Switch 设备，请参阅摘要部分。
 :::
 
 :::danger
 Due to hardware limitations, it is not possible to match broadcast/multicast traffic on specific ports. You should use port isolation, drop traffic on ingress ports, or use VLAN filtering to prevent certain broadcast/multicast traffic from being forwarded.
 :::
 
-**Sub-menu:** `/interface/ethernet/switch/acl`
+**子菜单：** `/interface/ethernet/switch/acl`
 
-### ACL condition part for MAC-related fields of packets
+### 用于数据包 MAC 相关字段的 ACL 条件部分 {#acl-condition-part-for-mac-related-fields-of-packets}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables an ACL entry. |
-| **table** (*egress \| ingress*; Default: **ingress**) | Selects the policy table for incoming or outgoing packets. |
-| **invert-match** (*yes \| no*; Default: **no**) | Inverts the whole ACL rule matching. |
-| **src-ports** (*ports,trunks*) | Matching physical source ports or trunks. |
-| **dst-ports** (*ports,trunks*) | Matching physical destination ports or trunks. It is not possible to match broadcast/multicast traffic on the egress port due to a hardware limitation. |
-| **mac-src-address** (*MAC address/Mask*) | Source MAC address and mask. |
-| **mac-dst-address** (*MAC address/Mask*) | Destination MAC address and mask. |
-| **dst-addr-registered** (*yes \| no*) | Defines whether to match packets with a registered state - packets whose destination MAC address is in UFDB/MFDB/RFDB. Valid only in the egress table. |
-| **mac-protocol** (*802.2 \| arp \| homeplug-av \| ip \| ip-or-ipv6 \| ipv6 \| ipx \| lldp \| loop-protect \| mpls-multicast \| mpls-unicast \| mvrp \| non-ip \| packing-compr \| packing-simple \| pppoe \| pppoe-discovery \| rarp \| service-vlan \| vlan or integer: 0..65535 decimal format or 0x0000-0xffff hex format*) | Ethernet payload type (MAC-level protocol)<ul><li><strong>802.2</strong> - 802.2 Frames (0x0004)</li><li><strong>arp</strong> - Address Resolution Protocol (0x0806)</li><li><strong>capsman</strong> - CAPsMAN to CAP MAC layer connection (0x88BB)</li><li><strong>dot1x</strong> - EAPoL IEEE 802.1X (0x888E)</li><li><strong>homeplug-av</strong> - HomePlug AV MME (0x88E1)</li><li><strong>ip</strong> - Internet Protocol version 4 (0x0800)</li><li><strong>ip-or-ipv6</strong> - IPv4 or IPv6 (0x0800 or 0x86DD)</li><li><strong>ipv6</strong> - Internet Protocol Version 6 (0x86DD)</li><li><strong>ipx</strong> - Internetwork Packet Exchange (0x8137)</li><li><strong>lacp</strong> - Link Aggregation Control Protocol (0x8809)</li><li><strong>lldp</strong> - Link Layer Discovery Protocol (0x88CC)</li><li><strong>loop-protect</strong> - Loop Protect Protocol (0x9003)</li><li><strong>macsec</strong> - MAC security IEEE 802.1AE (0x88E5)</li><li><strong>mpls-multicast</strong> - MPLS multicast (0x8848)</li><li><strong>mpls-unicast</strong> - MPLS unicast (0x8847)</li><li><strong>mvrp</strong> - Multiple VLAN Registration protocol (0x88F5)</li><li><strong>non-ip</strong> - Not Internet Protocol version 4 (not 0x0800)</li><li><strong>packing-compr</strong> - Encapsulated packets with compressed <a href="/docs/system-information-and-utilities/ip-packing">IP packing</a> (0x9001)</li><li><strong>packing-simple</strong> - Encapsulated packets with simple <a href="/docs/system-information-and-utilities/ip-packing">IP packing</a> (0x9000)</li><li><strong>pppoe</strong> - PPPoE Session Stage (0x8864)</li><li><strong>pppoe-discovery</strong> - PPPoE Discovery Stage (0x8863)</li><li><strong>rarp</strong> - Reverse Address Resolution Protocol (0x8035)</li><li><strong>romon</strong> - Router Management Overlay Network RoMON (0x88BF)</li><li><strong>service-vlan</strong> - Provider Bridging (IEEE 802.1ad) &amp; Shortest Path Bridging IEEE 802.1aq (0x88A8)</li><li><strong>vlan</strong> - VLAN-tagged frame (IEEE 802.1Q) and Shortest Path Bridging IEEE 802.1aq with NNI compatibility (0x8100)</li></ul> |
-| **drop-precedence** (*drop \| green \| red \| yellow*) | Matching internal drop precedence. Valid only in the egress table. |
+| **disabled** (*yes \| no*；默认值：**no**) | 启用或禁用 ACL 条目。 |
+| **table** (*egress \| ingress*；默认值：**ingress**) | 为入方向或出方向数据包选择策略表。 |
+| **invert-match** (*yes \| no*；默认值：**no**) | 反转整个 ACL 规则的匹配结果。 |
+| **src-ports** (*ports,trunks*) | 匹配物理源端口或 trunk。 |
+| **dst-ports** (*ports,trunks*) | 匹配物理目的端口或 trunk。由于硬件限制，无法在 egress 端口上匹配广播/组播流量。 |
+| **mac-src-address** (*MAC address/Mask*) | 源 MAC 地址和掩码。 |
+| **mac-dst-address** (*MAC address/Mask*) | 目的 MAC 地址和掩码。 |
+| **dst-addr-registered** (*yes \| no*) | 定义是否匹配处于已注册状态的数据包，即目的 MAC 地址位于 UFDB/MFDB/RFDB 中的数据包。仅在 egress 表中有效。 |
+| **mac-protocol** (*802.2 \| arp \| homeplug-av \| ip \| ip-or-ipv6 \| ipv6 \| ipx \| lldp \| loop-protect \| mpls-multicast \| mpls-unicast \| mvrp \| non-ip \| packing-compr \| packing-simple \| pppoe \| pppoe-discovery \| rarp \| service-vlan \| vlan 或整数：0..65535 十进制格式或 0x0000-0xffff 十六进制格式*) | 以太网有效载荷类型（MAC 层协议）<ul><li><strong>802.2</strong> - 802.2 帧（0x0004）</li><li><strong>arp</strong> - Address Resolution Protocol（0x0806）</li><li><strong>capsman</strong> - CAPsMAN 到 CAP 的 MAC 层连接（0x88BB）</li><li><strong>dot1x</strong> - EAPoL IEEE 802.1X（0x888E）</li><li><strong>homeplug-av</strong> - HomePlug AV MME（0x88E1）</li><li><strong>ip</strong> - Internet Protocol version 4（0x0800）</li><li><strong>ip-or-ipv6</strong> - IPv4 或 IPv6（0x0800 或 0x86DD）</li><li><strong>ipv6</strong> - Internet Protocol Version 6（0x86DD）</li><li><strong>ipx</strong> - Internetwork Packet Exchange（0x8137）</li><li><strong>lacp</strong> - Link Aggregation Control Protocol（0x8809）</li><li><strong>lldp</strong> - Link Layer Discovery Protocol（0x88CC）</li><li><strong>loop-protect</strong> - Loop Protect Protocol（0x9003）</li><li><strong>macsec</strong> - MAC security IEEE 802.1AE（0x88E5）</li><li><strong>mpls-multicast</strong> - MPLS 组播（0x8848）</li><li><strong>mpls-unicast</strong> - MPLS 单播（0x8847）</li><li><strong>mvrp</strong> - Multiple VLAN Registration protocol（0x88F5）</li><li><strong>non-ip</strong> - 非 Internet Protocol version 4（非 0x0800）</li><li><strong>packing-compr</strong> - 使用压缩 <a href="/docs/system-information-and-utilities/ip-packing">IP packing</a> 封装的数据包（0x9001）</li><li><strong>packing-simple</strong> - 使用简单 <a href="/docs/system-information-and-utilities/ip-packing">IP packing</a> 封装的数据包（0x9000）</li><li><strong>pppoe</strong> - PPPoE 会话阶段（0x8864）</li><li><strong>pppoe-discovery</strong> - PPPoE 发现阶段（0x8863）</li><li><strong>rarp</strong> - Reverse Address Resolution Protocol（0x8035）</li><li><strong>romon</strong> - Router Management Overlay Network RoMON（0x88BF）</li><li><strong>service-vlan</strong> - Provider Bridging（IEEE 802.1ad）&amp; Shortest Path Bridging IEEE 802.1aq（0x88A8）</li><li><strong>vlan</strong> - VLAN 标记帧（IEEE 802.1Q）以及兼容 NNI 的 Shortest Path Bridging IEEE 802.1aq（0x8100）</li></ul> |
+| **drop-precedence** (*drop \| green \| red \| yellow*) | 匹配内部丢弃优先级。仅在 egress 表中有效。 |
 | **custom-fields** |  |
 
-### ACL condition part for VLAN-related fields of packets
+### 数据包 VLAN 相关字段的 ACL 条件部分 {#acl-condition-part-for-vlan-related-fields-of-packets}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **lookup-vid** (*0..4095*) | VLAN ID used in lookup. It can be changed before reaching the egress table. |
-| **service-vid** (*0-4095*) | Matching service VLAN ID. |
-| **service-pcp** (*0..7*) | Matching service PCP. |
-| **service-dei** (*0..1*) | Matching service DEI. |
-| **service-tag** (*priority-tagged \| tagged \| tagged-or-priority-tagged \| untagged*) | Format of the service tag. |
-| **customer-vid** (*0-4095*) | Matching customer VLAN ID. |
-| **customer-pcp** (*0..7*) | Matching customer PCP. |
-| **customer-dei** (*0..1*) | Matching customer DEI. |
-| **customer-tag** (*priority-tagged \| tagged \| tagged-or-priority-tagged \| untagged*) | Format of the customer tag. |
-| **priority** (*0..15*) | Matching internal priority. Valid only in the egress table. |
+| **lookup-vid** (*0..4095*) | 用于查找的 VLAN ID。该值可在到达 egress 表之前更改。 |
+| **service-vid** (*0-4095*) | 匹配服务 VLAN ID。 |
+| **service-pcp** (*0..7*) | 匹配服务 PCP。 |
+| **service-dei** (*0..1*) | 匹配服务 DEI。 |
+| **service-tag** (*priority-tagged \| tagged \| tagged-or-priority-tagged \| untagged*) | 服务标签的格式。 |
+| **customer-vid** (*0-4095*) | 匹配客户 VLAN ID。 |
+| **customer-pcp** (*0..7*) | 匹配客户 PCP。 |
+| **customer-dei** (*0..1*) | 匹配客户 DEI。 |
+| **customer-tag** (*priority-tagged \| tagged \| tagged-or-priority-tagged \| untagged*) | 客户标签的格式。 |
+| **priority** (*0..15*) | 匹配内部优先级。仅在 egress 表中有效。 |
 
-### ACL condition part for IPv4 and IPv6 related fields of packets
+### 数据包 IPv4 和 IPv6 相关字段的 ACL 条件部分 {#acl-condition-part-for-ipv4-and-ipv6-related-fields-of-packets}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **ip-src** (*IPv4/0..32*) | Matching source IPv4 address. |
-| **ip-dst** (*IPv4/0..32*) | Matching destination IPv4 address. |
-| **ip-protocol** (*tcp \| udp \| udp-lite \| other*) | IP protocol type. |
-| **src-l3-port** (*0-65535*) | Matching Layer3 source port. |
-| **dst-l3-port** (*0-65535*) | Matching Layer3 destination port. |
-| **ttl** (*0 \| 1 \| max \| other*) | Matching TTL field of the packet. |
-| **dscp** (*0..63*) | Matching DSCP field of the packet. |
-| **ecn** (*0..3*) | Matching ECN field of the packet. |
-| **fragmented** (*yes \| no*) | Whether to match fragmented packets. |
-| **first-fragment** (*yes \| no*) | YES matches not fragmented and the first fragments, NO matches other fragments. |
-| **ipv6-src** (*IPv6/0..128*) | Matching source IPv6 address. |
-| **ipv6-dst** (*IPv6/0..128*) | Matching destination IPv6 address. |
-| **mac-isolation-profile** (*community1 \| community2 \| isolated \| promiscuous*) | Matches isolation profile based on UFDB. Valid only in the egress policy table. |
-| **src-mac-addr-state** (*dynamic-station-move \| sa-found \| sa-not-found \| static-station-move*) | Defines whether to match packets with registered state - packets whose destination MAC address is in UFDB/MFDB/RFDB. Valid only in the egress policy table. |
+| **ip-src** (*IPv4/0..32*) | 匹配源 IPv4 地址。 |
+| **ip-dst** (*IPv4/0..32*) | 匹配目的 IPv4 地址。 |
+| **ip-protocol** (*tcp \| udp \| udp-lite \| other*) | IP 协议类型。 |
+| **src-l3-port** (*0-65535*) | 匹配三层源端口。 |
+| **dst-l3-port** (*0-65535*) | 匹配三层目的端口。 |
+| **ttl** (*0 \| 1 \| max \| other*) | 匹配数据包的 TTL 字段。 |
+| **dscp** (*0..63*) | 匹配数据包的 DSCP 字段。 |
+| **ecn** (*0..3*) | 匹配数据包的 ECN 字段。 |
+| **fragmented** (*yes \| no*) | 是否匹配分片数据包。 |
+| **first-fragment** (*yes \| no*) | YES 匹配未分片数据包和首个分片，NO 匹配其他分片。 |
+| **ipv6-src** (*IPv6/0..128*) | 匹配源 IPv6 地址。 |
+| **ipv6-dst** (*IPv6/0..128*) | 匹配目的 IPv6 地址。 |
+| **mac-isolation-profile** (*community1 \| community2 \| isolated \| promiscuous*) | 基于 UFDB 匹配隔离配置文件。仅在出方向策略表中有效。 |
+| **src-mac-addr-state** (*dynamic-station-move \| sa-found \| sa-not-found \| static-station-move*) | 定义是否匹配具有已注册状态的数据包，即目的 MAC 地址位于 UFDB/MFDB/RFDB 中的数据包。仅在出方向策略表中有效。 |
 | **flow-id** (*0..63*) |  |
 
-### ACL rule action part
+### ACL 规则动作部分 {#acl-rule-action-part}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| <strong>action</strong> (<em>copy-to-cpu &#124; drop &#124; forward &#124;</em><em>redirect-to-cpu &#124; send-to-new-dst-ports</em>; Default: <br/><strong>forward</strong>) | <ul class="bullets"><li>copy-to-cpu - Packets are copied to the CPU if they match the ACL conditions.</li><li>drop - Packets are dropped if they match the ACL conditions.</li><li>forward - Packets are forwarded if they match the ACL conditions.</li><li>redirect-to-cpu - Packets are redirected to the CPU if they match the ACL conditions.</li><li>send-to-new-dst-ports - Packets are sent to new destination ports if they match the ACL conditions.</li></ul> |
-| **new-dst-ports** (*ports,trunks*) | If the action is "send-to-new-dst-ports", then this property sets which ports/trunks are the new destinations. |
-| **mirror-to** (*mirror0 \| mirror1*) | Mirroring destination for ACL packets. |
-| **policer** (*policer*) | Applied ACL Policer for ACL packets. |
-| **src-mac-learn** (*yes \| no*) | Whether to learn the source MAC of the matched ACL packets. Valid only in the ingress policy table. |
-| **new-service-vid** (*0..4095*) | New service VLAN ID for ACL packets. |
-| **new-service-pcp** (*0..7*) | New service PCP for ACL packets. |
-| **new-service-dei** (*0..1*) | New service DEI for ACL packets. |
-| **new-customer-vid** (*0..4095*) | New customer VLAN ID for ACL packets. If set to 4095, then traffic is dropped. |
-| **new-customer-pcp** (*0..7*) | New customer PCP for ACL packets. |
-| **new-customer-dei** (*0..1*) | New customer DEI for ACL packets. |
-| **new-dscp** (*0..63*) | New DSCP for ACL packets. |
-| **new-priority** (*0..15*) | New internal priority for ACL packets. |
-| **new-drop-precedence** (*drop \| green \| red \| yellow*) | New internal drop precedence for ACL packets. |
-| **new-registered-state** (*yes \| no*) | Whether to modify packet status. YES sets packet status to registered, NO - unregistered. Valid only in the ingress policy table. |
+| <strong>action</strong> (<em>copy-to-cpu &#124; drop &#124; forward &#124;</em><em>redirect-to-cpu &#124; send-to-new-dst-ports</em>；默认值：<br/><strong>forward</strong>) | <ul class="bullets"><li>copy-to-cpu - 如果数据包匹配 ACL 条件，则复制到 CPU。</li><li>drop - 如果数据包匹配 ACL 条件，则丢弃。</li><li>forward - 如果数据包匹配 ACL 条件，则转发。</li><li>redirect-to-cpu - 如果数据包匹配 ACL 条件，则重定向到 CPU。</li><li>send-to-new-dst-ports - 如果数据包匹配 ACL 条件，则发送到新的目的端口。</li></ul> |
+| **new-dst-ports** (*ports,trunks*) | 如果动作为“send-to-new-dst-ports”，则此属性设置哪些端口/Trunk 作为新的目的端口。 |
+| **mirror-to** (*mirror0 \| mirror1*) | ACL 数据包的镜像目的。 |
+| **policer** (*policer*) | 应用于 ACL 数据包的 ACL Policer。 |
+| **src-mac-learn** (*yes \| no*) | 是否学习匹配的 ACL 数据包的源 MAC。仅在入方向策略表中有效。 |
+| **new-service-vid** (*0..4095*) | ACL 数据包的新服务 VLAN ID。 |
+| **new-service-pcp** (*0..7*) | ACL 数据包的新服务 PCP。 |
+| **new-service-dei** (*0..1*) | ACL 数据包的新服务 DEI。 |
+| **new-customer-vid** (*0..4095*) | ACL 数据包的新客户 VLAN ID。如果设置为 4095，则丢弃流量。 |
+| **new-customer-pcp** (*0..7*) | ACL 数据包的新客户 PCP。 |
+| **new-customer-dei** (*0..1*) | ACL 数据包的新客户 DEI。 |
+| **new-dscp** (*0..63*) | ACL 数据包的新 DSCP。 |
+| **new-priority** (*0..15*) | ACL 数据包的新内部优先级。 |
+| **new-drop-precedence** (*drop \| green \| red \| yellow*) | ACL 数据包的新内部丢弃优先级。 |
+| **new-registered-state** (*yes \| no*) | 是否修改数据包状态。YES 将数据包状态设置为已注册，NO 设置为未注册。仅在入方向策略表中有效。 |
 | **new-flow-id** (*0..63*) |  |
 
-### Filter bypassing part for ACL packets
+### ACL 数据包的过滤器旁路部分 {#filter-bypassing-part-for-acl-packets}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **attack-filter-bypass** (*yes \| no*; Default: **no**) |  |
-| **ingress-vlan-filter-bypass** (*yes \| no*; Default: **no**) | Allows bypassing ingress VLAN filtering in the VLAN table for matching packets. This applies only to the ingress policy table. |
-| **egress-vlan-filter-bypass** (*yes \| no*; Default: **no**) | Allows bypassing egress VLAN filtering in the VLAN table for matching packets. This applies only to the ingress policy table. |
-| **isolation-filter-bypass** (*yes \| no*; Default: **no**) | Allows bypassing the Isolation table for matching packets. This applies only to the ingress policy table. |
-| **egress-vlan-translate-bypass** (*yes \| no*; Default: **no**) | Allows bypassing the egress VLAN translation table for matching packets. |
+| **attack-filter-bypass**（*yes \| no*；默认：**no**） |  |
+| **ingress-vlan-filter-bypass**（*yes \| no*；默认：**no**） | 允许对匹配的数据包绕过 VLAN 表中的入向 VLAN 过滤。这仅适用于入向策略表。 |
+| **egress-vlan-filter-bypass**（*yes \| no*；默认：**no**） | 允许对匹配的数据包绕过 VLAN 表中的出向 VLAN 过滤。这仅适用于入向策略表。 |
+| **isolation-filter-bypass**（*yes \| no*；默认：**no**） | 允许对匹配的数据包绕过隔离表。这仅适用于入向策略表。 |
+| **egress-vlan-translate-bypass**（*yes \| no*；默认：**no**） | 允许对匹配的数据包绕过出向 VLAN 转换表。 |
 
 ### ACL Policer
 
-**Sub-menu:** `/interface/ethernet/switch/acl/policer`
+**子菜单：** `/interface/ethernet/switch/acl/policer`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **name** (*string*; Default: **policerX**) | Name of the Policer used in ACL. |
-| **yellow-rate** (*integer*) | Maximum data rate limit for packets with yellow drop precedence. |
-| **yellow-burst** (*integer*; Default: **0**) | Maximum data rate which can be transmitted while the burst is allowed for packets with yellow drop precedence. |
-| **red-rate** (*integer*; Default: **0**) | Maximum data rate limit for packets with red drop precedence. |
-| **red-burst** (*integer*; Default: **0**) | Maximum data rate which can be transmitted while the burst is allowed for packets with red drop precedence. |
-| **meter-unit** (*bit \| packet*; Default: **bit**) | Measuring units for ACL traffic rate. |
-| **meter-len** (*layer-1 \| layer-2 \| layer-3*; Default: **layer-1**) | Packet classification which sets the packet byte length for metering.<ul class="bullets"><li>layer-1 - includes entire layer-2 frame + FCS + inter-packet gap + preamble.</li><li>layer-2 - includes layer-2 frame + FCS.</li><li>layer-3 - includes only layer-3 + ethernet padding without layer-2 header and FCS.</li></ul> |
-| **color-awareness** (*yes \| no*; Default: **no**) | YES makes the policer take into account pre-colored drop precedence, NO - ignores drop precedence. |
-| **bucket-coupling** (*yes \| no*; Default: **no**) |  |
-| **yellow-action** (*drop \| forward \| remark*; Default: **drop**) | Performed action for exceeded traffic with yellow drop precedence. |
-| **new-dei-for-yellow** (*0..1 \| remap*) | New DEI for yellow drop precedence packets. |
-| **new-pcp-for-yellow** (*0..7 \| remap*) | New PCP for yellow drop precedence packets. |
-| **new-dscp-for-yellow** (*0..63 \| remap*) | New DSCP for yellow drop precedence packets. |
-| **red-action** (*drop \| forward \| remark*; Default: **drop**) | Performed action for exceeded traffic with red drop precedence. |
-| **new-dei-for-red** (*0..1 \| remap*) | New DEI for red drop precedence packets. |
-| **new-pcp-for-red** (*0..7 \| remap*) | New PCP for red drop precedence packets. |
-| **new-dscp-for-red** (*0..63 \| remap*) | New DSCP for red drop precedence packets. |
+| **name**（*string*；默认：**policerX**） | ACL 中使用的 Policer 名称。 |
+| **yellow-rate**（*integer*） | 具有黄色丢弃优先级的数据包的最大数据速率限制。 |
+| **yellow-burst**（*integer*；默认：**0**） | 对于具有黄色丢弃优先级的数据包，在允许突发期间可传输的最大数据速率。 |
+| **red-rate**（*integer*；默认：**0**） | 具有红色丢弃优先级的数据包的最大数据速率限制。 |
+| **red-burst**（*integer*；默认：**0**） | 对于具有红色丢弃优先级的数据包，在允许突发期间可传输的最大数据速率。 |
+| **meter-unit**（*bit \| packet*；默认：**bit**） | ACL 流量速率的计量单位。 |
+| **meter-len**（*layer-1 \| layer-2 \| layer-3*；默认：**layer-1**） | 数据包分类，用于设置计量时的数据包字节长度。<ul class="bullets"><li>layer-1 - 包括整个 layer-2 帧 + FCS + 数据包间隙 + 前导码。</li><li>layer-2 - 包括 layer-2 帧 + FCS。</li><li>layer-3 - 仅包括 layer-3 + 以太网填充，不包括 layer-2 报头和 FCS。</li></ul> |
+| **color-awareness**（*yes \| no*；默认：**no**） | YES 表示 Policer 考虑预着色的丢弃优先级，NO 表示忽略丢弃优先级。 |
+| **bucket-coupling**（*yes \| no*；默认：**no**） |  |
+| **yellow-action**（*drop \| forward \| remark*；默认：**drop**） | 对具有黄色丢弃优先级的超限流量执行的操作。 |
+| **new-dei-for-yellow**（*0..1 \| remap*） | 为黄色丢弃优先级数据包设置的新 DEI。 |
+| **new-pcp-for-yellow**（*0..7 \| remap*） | 为黄色丢弃优先级数据包设置的新 PCP。 |
+| **new-dscp-for-yellow**（*0..63 \| remap*） | 为黄色丢弃优先级数据包设置的新 DSCP。 |
+| **red-action**（*drop \| forward \| remark*；默认：**drop**） | 对具有红色丢弃优先级的超限流量执行的操作。 |
+| **new-dei-for-red**（*0..1 \| remap*） | 为红色丢弃优先级数据包设置的新 DEI。 |
+| **new-pcp-for-red**（*0..7 \| remap*） | 为红色丢弃优先级数据包设置的新 PCP。 |
+| **new-dscp-for-red**（*0..63 \| remap*） | 为红色丢弃优先级数据包设置的新 DSCP。 |
 
-## See also
+## 另请参阅 {#see-also}
 
 ---
 

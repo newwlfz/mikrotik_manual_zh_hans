@@ -9,7 +9,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/certificates
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "证书"
-translated_at: "2026-12-12T12:34:41.336Z"
+translated_at: "2026-12-12T13:08:44.253Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -34,7 +34,7 @@ add name=Server common-name=server
 add name=Client common-name=client
 ```
 
-To print out certificates:
+要打印证书：
 
 ```ros
 [admin@4k11] /certificate> print detail 

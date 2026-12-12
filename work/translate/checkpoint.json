@@ -1,44 +1,46 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T123441Z-64ff00",
- "started_at": "2026-12-12T12:34:41.452Z",
- "started_ms": 1797078881452,
+ "run_id": "20261212T130844Z-362b1b",
+ "started_at": "2026-12-12T13:08:44.377Z",
+ "started_ms": 1797080924377,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797080381452,
- "deadline": "2026-12-12T12:59:41.452Z",
+ "deadline_ms": 1797082424377,
+ "deadline": "2026-12-12T13:33:44.377Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T12:58:41.452Z",
- "stopped_ms": 1797080321452,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-12T13:32:44.378Z",
+ "stopped_ms": 1797082364378,
+ "elapsed_ms": 1440001,
+ "headroom_ms": 59999,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "bridging-and-switching/l3-hardware-offloading.md",
-  "page_index": 10
+  "file_rel": "bridging-and-switching/quality-of-service.md",
+  "page_index": 12
  },
  "completed": [
-  "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
   "docs-7.24/authentication-authorization-accounting/certificates.md",
+  "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
-  "docs-7.24/bridging-and-switching/macsec.md",
-  "docs-7.24/bridging-and-switching/macvlan.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs-7.24/bridging-and-switching/quality-of-service.md",
+  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md"
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/bridging-and-switching/swos/css106.md",
+  "docs-7.24/bridging-and-switching/switch-chip-features.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/bridging-and-switching/quality-of-service.md"
  ],
- "completed_pages": 10,
+ "completed_pages": 12,
  "pending": {
-  "blocks": 64947,
-  "titles": 1512,
-  "labels": 477,
-  "descriptions": 1080,
-  "pages": 4768,
-  "units": 68016,
+  "blocks": 64332,
+  "titles": 1508,
+  "labels": 473,
+  "descriptions": 1077,
+  "pages": 4767,
+  "units": 67390,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -53,10 +55,10 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 15039,
-    "titles": 354,
-    "sidebar_labels": 236,
-    "descriptions": 340
+    "blocks": 14424,
+    "titles": 350,
+    "sidebar_labels": 232,
+    "descriptions": 337
    },
    "hardware": {
     "blocks": 13111,
@@ -23598,14 +23600,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
     "blocks": 4,
     "title": false,
@@ -23615,10 +23609,10 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 5,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -23631,7 +23625,7 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 4,
+    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23647,23 +23641,23 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 3,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/l3-hardware-offloading.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-    "blocks": 195,
+    "blocks": 41,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23671,7 +23665,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 182,
+    "blocks": 38,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23679,7 +23673,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/switch-chip-features.md",
-    "blocks": 134,
+    "blocks": 29,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23687,15 +23681,15 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/swos/crs3.md",
-    "blocks": 71,
-    "title": true,
-    "sidebar_label": true,
+    "blocks": 5,
+    "title": false,
+    "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/swos/css106.md",
-    "blocks": 75,
+    "blocks": 3,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -38233,26 +38227,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 13,
-  "shard_entries": 702,
-  "merged_entries": 700
+  "shard_files": 20,
+  "shard_entries": 1301,
+  "merged_entries": 1297
  },
  "counts": {
-  "translated": 235,
-  "llm_translated": 234,
-  "tm_reused": 1,
-  "titles": 3,
-  "labels": 0,
+  "translated": 615,
+  "llm_translated": 606,
+  "tm_reused": 9,
+  "titles": 4,
+  "labels": 4,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T114933Z-192bc4",
+  "run_id": "20261212T123441Z-64ff00",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T11:49:33.755Z",
-  "finished_at": "2026-12-12T12:13:33.756Z",
+  "started_at": "2026-12-12T12:34:41.452Z",
+  "finished_at": "2026-12-12T12:58:41.452Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 470,
-  "tm_merged_entries": 464
+  "translated": 235,
+  "tm_merged_entries": 700
  }
 }
