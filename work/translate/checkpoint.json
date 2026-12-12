@@ -1,100 +1,77 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T223149Z-cf4c87",
- "started_at": "2026-12-12T22:31:49.690Z",
- "started_ms": 1797114709690,
+ "run_id": "20261212T230021Z-4f6038",
+ "started_at": "2026-12-12T23:00:21.700Z",
+ "started_ms": 1797116421700,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797116209690,
- "deadline": "2026-12-12T22:56:49.690Z",
+ "deadline_ms": 1797117921700,
+ "deadline": "2026-12-12T23:25:21.700Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T22:56:00.854Z",
- "stopped_ms": 1797116160854,
- "elapsed_ms": 1451164,
- "headroom_ms": 48836,
+ "finished_at": "2026-12-12T23:24:22.172Z",
+ "stopped_ms": 1797117862172,
+ "elapsed_ms": 1440472,
+ "headroom_ms": 59528,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/ipv6/dhcp-server.md",
-  "page_index": 66
+  "file_rel": "cli-reference/lcd/interface/pages.md",
+  "page_index": 43
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/authentication-authorization-accounting/user-manager.md",
+  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
-  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+  "docs-7.24/cli-reference/ipv6/firewall/connection.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/ip/ipsec/settings.md",
+  "docs-7.24/cli-reference/ipv6/firewall/filter/reset-counters-all.md",
+  "docs-7.24/cli-reference/ipv6/firewall/filter/reset-counters.md",
+  "docs-7.24/cli-reference/ipv6/firewall/filter.md",
+  "docs-7.24/cli-reference/ipv6/firewall/mangle/reset-counters-all.md",
+  "docs-7.24/cli-reference/ipv6/firewall/mangle/reset-counters.md",
+  "docs-7.24/cli-reference/ipv6/firewall/mangle.md",
+  "docs-7.24/cli-reference/ipv6/firewall/nat/reset-counters-all.md",
+  "docs-7.24/cli-reference/ipv6/firewall/nat/reset-counters.md",
+  "docs-7.24/cli-reference/ipv6/firewall/nat.md",
+  "docs-7.24/cli-reference/ipv6/firewall/raw/reset-counters-all.md",
+  "docs-7.24/cli-reference/ipv6/firewall/raw/reset-counters.md",
+  "docs-7.24/cli-reference/ipv6/firewall/raw.md",
+  "docs-7.24/cli-reference/ipv6/nd/prefix/default.md",
+  "docs-7.24/cli-reference/ipv6/nd/prefix.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/cli-reference/ip/proxy/direct.md",
-  "docs-7.24/cli-reference/ip/proxy/inserts.md",
-  "docs-7.24/cli-reference/ip/proxy/lookups.md",
-  "docs-7.24/cli-reference/ip/proxy/refreshes.md",
-  "docs-7.24/cli-reference/ip/proxy/reset-html.md",
-  "docs-7.24/cli-reference/ip/proxy.md",
-  "docs-7.24/cli-reference/ip/proxy/monitor.md",
-  "docs-7.24/cli-reference/ip/reverse-proxy.md",
-  "docs-7.24/cli-reference/ip/route/check.md",
-  "docs-7.24/cli-reference/ip/service/webserver.md",
-  "docs-7.24/cli-reference/ip/settings.md",
-  "docs-7.24/cli-reference/ip/route.md",
-  "docs-7.24/cli-reference/ip/service.md",
-  "docs-7.24/cli-reference/ip/smb/shares.md",
-  "docs-7.24/cli-reference/ip/smb.md",
-  "docs-7.24/cli-reference/ip/socks/access.md",
-  "docs-7.24/cli-reference/ip/socks/connections.md",
-  "docs-7.24/cli-reference/ip/smb/users.md",
-  "docs-7.24/cli-reference/ip/socks/users.md",
-  "docs-7.24/cli-reference/ip/socks.md",
-  "docs-7.24/cli-reference/ip/ssh/import-host-key.md",
-  "docs-7.24/cli-reference/ip/socksify.md",
-  "docs-7.24/cli-reference/ip/ssh/export-host-key.md",
-  "docs-7.24/cli-reference/ip/ssh.md",
-  "docs-7.24/cli-reference/ip/ssh/regenerate-host-key.md",
-  "docs-7.24/cli-reference/ip/tftp.md",
-  "docs-7.24/cli-reference/ip/traffic-flow/target.md",
-  "docs-7.24/cli-reference/ip/traffic-flow/monitor.md",
-  "docs-7.24/cli-reference/ip/tftp/settings.md",
-  "docs-7.24/cli-reference/ip/traffic-flow.md",
-  "docs-7.24/cli-reference/ip/upnp/interfaces.md",
-  "docs-7.24/cli-reference/ip/traffic-flow/ipfix.md",
-  "docs-7.24/cli-reference/ipv6/address.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-client/option.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-client/release.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-client/renew.md",
-  "docs-7.24/cli-reference/ip/upnp.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-client.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-relay/monitor.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-relay/routes.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-relay/reset-counters.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-relay/option.md",
-  "docs-7.24/cli-reference/ip/vrf.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-relay.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-server/binding/make-static.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-server/option/sets.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-server/binding/send-reconfigure.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-server/option.md",
-  "docs-7.24/cli-reference/ipv6/firewall/address-list.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-server/binding.md",
-  "docs-7.24/cli-reference/ipv6/dhcp-server.md"
+  "docs-7.24/cli-reference/ipv6/nd/settings.md",
+  "docs-7.24/cli-reference/ipv6/nd/proxy.md",
+  "docs-7.24/cli-reference/ipv6/nd.md",
+  "docs-7.24/cli-reference/ipv6/pool.md",
+  "docs-7.24/cli-reference/ipv6/route.md",
+  "docs-7.24/cli-reference/ipv6/pool/used.md",
+  "docs-7.24/cli-reference/ipv6/settings.md",
+  "docs-7.24/cli-reference/ipv6/neighbor.md",
+  "docs-7.24/cli-reference/lcd/interface/default-wireless.md",
+  "docs-7.24/cli-reference/lcd/backlight.md",
+  "docs-7.24/cli-reference/lcd/interface/display.md",
+  "docs-7.24/cli-reference/lcd/interface.md",
+  "docs-7.24/cli-reference/lcd/pin.md",
+  "docs-7.24/cli-reference/lcd/interface/pages.md"
  ],
- "completed_pages": 66,
+ "completed_pages": 43,
  "pending": {
-  "blocks": 62286,
+  "blocks": 62250,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4103,
-  "units": 65275,
+  "pages": 4076,
+  "units": 65239,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -109,7 +86,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12378,
+    "blocks": 12342,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23774,206 +23751,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-server/binding/make-static.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/connection.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/filter/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/filter/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/filter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/mangle/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/mangle/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/mangle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/nat/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/nat/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/nat.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/raw/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/raw/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/raw.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/nd/prefix/default.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/nd/prefix.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/nd/proxy.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/nd/settings.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/nd.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/neighbor.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/pool/used.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/pool.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/route.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/settings.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/lcd/backlight.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/lcd/interface/default-wireless.md",
     "blocks": 1,
     "title": false,
@@ -23991,22 +23768,6 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/lcd/interface/pages.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/lcd/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/lcd/pin.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -32969,26 +32730,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 198,
-  "shard_entries": 3119,
-  "merged_entries": 3104
+  "shard_files": 206,
+  "shard_entries": 3154,
+  "merged_entries": 3139
  },
  "counts": {
-  "translated": 53,
-  "llm_translated": 53,
+  "translated": 35,
+  "llm_translated": 35,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T220240Z-934e35",
+  "run_id": "20261212T223149Z-cf4c87",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T22:02:40.002Z",
-  "finished_at": "2026-12-12T22:27:00.455Z",
+  "started_at": "2026-12-12T22:31:49.690Z",
+  "finished_at": "2026-12-12T22:56:00.854Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 47,
-  "tm_merged_entries": 3051
+  "translated": 53,
+  "tm_merged_entries": 3104
  }
 }
