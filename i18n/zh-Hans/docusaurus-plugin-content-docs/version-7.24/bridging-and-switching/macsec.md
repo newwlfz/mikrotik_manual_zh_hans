@@ -1,11 +1,11 @@
 ---
 title: "MACsec"
-description: 'MACsec is a security protocol for Ethernet networks providing confidentiality, integrity, and authenticity using GCM-AES-128 encryption. RouterOS supports MACsec with manual key configuration and limited hardware acceleration, requiring pre-shared keys for secure Layer2 connections between devices.'
+description: "MACsec 是一种以太网安全协议，通过 GCM-AES-128 加密提供机密性、完整性和真实性。RouterOS 支持 MACsec，可手动配置密钥，硬件加速能力有限；在设备之间建立安全的二层连接需要使用预共享密钥。"
 tags:
   - 'macsec'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/macsec
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T11:49:33.698Z"
+translated_at: "2026-12-12T12:34:41.336Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -110,11 +110,11 @@ MACsec 接口的配置设置。
 
 ### 配置文件设置 {#profile-settings}
 
-**Sub-menu:** `/interface/macsec/profile`
+**子菜单：** `/interface/macsec/profile`
 
-Configuration settings for the MACsec profile.
+MACsec 配置文件的配置项。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **name** (*string*; Default: ) | Name of the profile. |
-| **server-priority**(*integer: 0..255*; Default: **10**) | Sets the priority for determining the key server in a point-to-point connection. A lower value means higher priority. In case of a priority match, the interface with the lowest MAC address will be acting as a key server. |
+| **name**（*string*；默认值：） | 配置文件的名称。 |
+| **server-priority**（*integer: 0..255*；默认值：**10**） | 设置用于在点对点连接中确定密钥服务器的优先级。值越小，优先级越高。优先级相同时，MAC 地址最小的接口将作为密钥服务器。 |

@@ -9,8 +9,23 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "MACVLAN",
+   "original": "MACVLAN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "MACsec",
+   "original": "MACsec",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "PPP AAA",
    "original": "PPP AAA",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RADIUS",
+   "original": "RADIUS",
    "reason": "model-kept-proper-noun"
   }
  ],

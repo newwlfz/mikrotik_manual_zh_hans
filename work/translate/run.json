@@ -1,39 +1,34 @@
 {
  "schema": 1,
- "started_at": "2026-12-12T11:49:33.755Z",
- "finished_at": "2026-12-12T12:18:38.885Z",
+ "started_at": "2026-12-12T12:34:41.452Z",
+ "finished_at": "2026-12-12T13:07:02.117Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 470,
- "translated_blocks": 470,
- "translated_titles": 6,
- "translated_sidebar_labels": 4,
+ "translated": 235,
+ "translated_blocks": 234,
+ "translated_titles": 3,
+ "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 470,
- "tm_reused": 0,
- "pages": 13,
+ "llm_translated": 234,
+ "tm_reused": 1,
+ "pages": 10,
  "block_errors": [
   {
-   "file": "docs-7.24/authentication-authorization-accounting/certificates.md",
-   "reason": "length_ratio",
-   "sample": "To print out certificates:"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-   "reason": "structure",
-   "sample": "You can create a completely different set of servlet pages for each HotSpot serv"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
    "reason": "not_translated",
-   "sample": "### **Parameters asked during the setup process**"
+   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**Common server variables:**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/certificates.md",
+   "reason": "length_ratio",
+   "sample": "To print out certificates:"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -51,53 +46,135 @@
    "sample": "**Traffic counters, which are available only on the status page:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
-   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
+   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
    "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "length_ratio",
+   "sample": "In addition to the accounting start request, the following messages will contain"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "not_translated",
+   "sample": "### **Stop Accounting-Request packet**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "not_translated",
+   "sample": "### **Change of Authorization**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "reason": "not_translated",
+   "sample": "### **Parameters asked during the setup process**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+   "reason": "not_translated",
+   "sample": "**MTU Change Example**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## HotSpot Active"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "reason": "not_translated",
+   "sample": "## Port Isolation/Leakage"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## IP Binding"
   }
  ],
  "policy_bilingual": {},
  "heading_untranslated": [
   {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "heading": "**Stop Accounting-Request packet**",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "heading": "**Change of Authorization**",
+   "reason": "not_translated"
+  },
+  {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "heading": "**Parameters asked during the setup process**",
    "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "heading": "HotSpot Active",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "heading": "Port Isolation/Leakage",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+   "heading": "IP Binding",
+   "reason": "model-kept-english-after-retry"
   }
  ],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
- "refresh": null,
+ "refresh": {
+  "dryRun": false,
+  "skipped": false,
+  "reason": null,
+  "scanned": 4909,
+  "unchanged": 13,
+  "baselined": 0,
+  "created": 4896,
+  "preserved": 0,
+  "stale": 0,
+  "rebuilt": 0,
+  "blocked": 0,
+  "dirty": true,
+  "tmHits": 0,
+  "reusedOverlay": 0,
+  "pendingBlocks": 0,
+  "blocked_pages": []
+ },
  "pending": {
-  "blocks": 65182,
-  "titles": 1521,
+  "blocks": 64947,
+  "titles": 1512,
   "labels": 477,
-  "descriptions": 1083,
-  "pages": 4770,
-  "units": 68263,
+  "descriptions": 1080,
+  "pages": 4768,
+  "units": 68016,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 396,
+    "titles": 393,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 365,
+    "titles": 362,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 15274,
-    "titles": 357,
+    "blocks": 15039,
+    "titles": 354,
     "sidebar_labels": 236,
-    "descriptions": 343
+    "descriptions": 340
    },
    "hardware": {
     "blocks": 13111,
@@ -169,7 +246,7 @@
     "section": "docs",
     "path": "authentication-authorization-accounting/radius.md",
     "blocks": 115,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -209,7 +286,7 @@
     "section": "docs",
     "path": "bridging-and-switching/macsec.md",
     "blocks": 39,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -217,7 +294,7 @@
     "section": "docs",
     "path": "bridging-and-switching/macvlan.md",
     "blocks": 33,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12273,7 +12350,7 @@
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/radius.md",
     "blocks": 58,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12313,7 +12390,7 @@
     "section": "docs-7.25",
     "path": "bridging-and-switching/macsec.md",
     "blocks": 19,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12321,7 +12398,7 @@
     "section": "docs-7.25",
     "path": "bridging-and-switching/macvlan.md",
     "blocks": 10,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23648,7 +23725,7 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23656,7 +23733,7 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 55,
+    "blocks": 25,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23672,10 +23749,10 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 22,
-    "title": true,
+    "blocks": 4,
+    "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -23688,7 +23765,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-    "blocks": 102,
+    "blocks": 32,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23696,25 +23773,9 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/l3-hardware-offloading.md",
-    "blocks": 127,
+    "blocks": 24,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/macsec.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/macvlan.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
     "description": true
    },
    {
@@ -23728,7 +23789,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 190,
+    "blocks": 182,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -38290,9 +38351,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 209044,
-  "completion": 394585,
-  "calls": 154
+  "prompt": 134347,
+  "completion": 167074,
+  "calls": 96
  },
  "model": "subq-savant-1.4-free",
  "error": null

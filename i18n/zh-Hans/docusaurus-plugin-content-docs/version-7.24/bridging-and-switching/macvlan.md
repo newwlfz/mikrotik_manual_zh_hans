@@ -1,12 +1,12 @@
 ---
 title: "MACVLAN"
-description: 'MACVLAN allows creating multiple virtual network interfaces with unique MAC addresses on a physical interface, enabling efficient IP address management and distinct PPPoE connections. It operates at the MAC level without VLAN tagging but has limitations like restricted packet reception and requires careful configuration for bridging scenarios.'
+description: "MACVLAN 允许在一个物理接口上创建多个具有唯一 MAC 地址的虚拟网络接口，从而实现高效的 IP 地址管理和独立的 PPPoE 连接。它在 MAC 层工作，不使用 VLAN 标记，但也存在一些限制，例如数据包接收受限，并且在网桥场景中需要谨慎配置。"
 tags:
   - 'macvlan'
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/macvlan
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T11:49:33.698Z"
+translated_at: "2026-12-12T12:34:41.336Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -49,19 +49,19 @@ add interface=macvlan1
 
 **子菜单：** `/interface/macvlan`
 
-Configuration settings for the MACVLAN interface.
+MACVLAN 接口的配置设置。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **arp** (*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*; Default: **enabled**) | Address Resolution Protocol setting<ul><li><span className="ros-icon-success"><code>disabled</code></span> - the interface will not use ARP</li><li><span className="ros-icon-success"><code>enabled</code></span> - the interface will use ARP</li><li><span className="ros-icon-success"><code>local-proxy-arp</code></span> - the router performs proxy ARP on the interface and sends replies to the same interface</li><li><span className="ros-icon-success"><code>proxy-arp</code></span> - the router performs proxy ARP on the interface and sends replies to other interfaces</li><li><span className="ros-icon-success"><code>reply-only</code></span> - the interface will only reply to requests originating from matching IP address/MAC address combinations, which are entered as static entries in the IP/ARP table. No dynamic entries will be automatically stored in the IP/ARP table. Therefore, for communications to be successful, a valid static entry must already exist.</li></ul> |
-| **arp-timeout** (*auto \| integer*; Default: **auto**) | Sets how long the ARP record is kept in the ARP table after no packets are received from IP. Value `auto` equals the value of `arp-timeout` in `/ip/settings/`, default is 30s. |
-| **comment** (*string*; Default: ) | Short description of the interface. |
-| **disabled** (*yes \| no*; Default: **no**) | Changes whether the interface is disabled. |
-| **interface** (*name*; Default: ) | The name of the underlying interface on which the MACVLAN will operate. MACVLAN interfaces can be created on any interface that has a MAC address. <br/><br/><strong>Warning:</strong><ul><li>Adding a VLAN interface on top of a MACVLAN interface is not supported.</li><li>Adding MACVLAN on an interface which is already bridged or bonded is not supported.</li></ul> |
-| **loop-protect** (*on \| off \| default*; Default: **default**) | Enables or disables loop protect on the interface, the **default** works as turned off. |
-| **loop-protect-disable-time** (*time interval \| 0*; Default: **5m**) | Sets how long the selected interface is disabled when a loop is detected. **0** - forever. |
-| **loop-protect-send-interval** (*time interval*; Default: **5s**) | Sets how often loop protect packets are sent on the selected interface. |
-| **mac-address** (*MAC*; Default: ) | Static MAC address of the interface. A randomly generated MAC address will be assigned when not specified. |
-| **mode** (*private \| bridge*; Default: **bridge**) | Sets MACVLAN interface mode: <br/><ul><li><span className="ros-icon-success"><code>private</code></span> - does not allow communication between MACVLAN instances on the same parent <strong>interface</strong>.</li><li><span className="ros-icon-success"><code>bridge</code></span> - allows communication between MACVLAN instances on the same parent <strong>interface</strong>.</li></ul> |
-| **mtu** (*integer*; Default: **1500**) | Sets Layer 3 Maximum Transmission Unit. For the MACVLAN interface, it cannot be higher than the parent **interface**. |
-| **name** (*string*; Default: ) | Interface name. |
+| **arp** (*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*; 默认：**enabled**) | ARP 设置<ul><li><span className="ros-icon-success"><code>disabled</code></span> - 接口将不使用 ARP</li><li><span className="ros-icon-success"><code>enabled</code></span> - 接口将使用 ARP</li><li><span className="ros-icon-success"><code>local-proxy-arp</code></span> - 路由器在接口上执行代理 ARP，并向同一接口发送应答</li><li><span className="ros-icon-success"><code>proxy-arp</code></span> - 路由器在接口上执行代理 ARP，并向其他接口发送应答</li><li><span className="ros-icon-success"><code>reply-only</code></span> - 接口仅应答源自匹配 IP 地址/MAC 地址组合的请求，这些组合作为静态条目输入到 IP/ARP 表中。不会自动将动态条目存储到 IP/ARP 表中。因此，为使通信成功，必须已存在有效的静态条目。</li></ul> |
+| **arp-timeout** (*auto \| integer*; 默认：**auto**) | 设置在没有从 IP 收到数据包后，ARP 记录在 ARP 表中保留的时长。`auto` 值等于 `/ip/settings/` 中 `arp-timeout` 的值，默认值为 30s。 |
+| **comment** (*string*; 默认：) | 接口的简短描述。 |
+| **disabled** (*yes \| no*; 默认：**no**) | 更改接口是否被禁用。 |
+| **interface** (*name*; 默认：) | MACVLAN 将在其上运行的底层接口的名称。可在任何具有 MAC 地址的接口上创建 MACVLAN 接口。<br/><br/><strong>警告：</strong><ul><li>不支持在 MACVLAN 接口之上添加 VLAN 接口。</li><li>不支持在已桥接或已绑定的接口上添加 MACVLAN。</li></ul> |
+| **loop-protect** (*on \| off \| default*; 默认：**default**) | 启用或禁用接口上的 Loop Protect，**default** 等同于关闭。 |
+| **loop-protect-disable-time** (*time interval \| 0*; 默认：**5m**) | 设置检测到环路时，所选接口被禁用的时长。**0** - 永久。 |
+| **loop-protect-send-interval** (*time interval*; 默认：**5s**) | 设置所选接口上发送 Loop Protect 数据包的频率。 |
+| **mac-address** (*MAC*; 默认：) | 接口的静态 MAC 地址。未指定时，将分配随机生成的 MAC 地址。 |
+| **mode** (*private \| bridge*; 默认：**bridge**) | 设置 MACVLAN 接口模式：<br/><ul><li><span className="ros-icon-success"><code>private</code></span> - 不允许同一父<strong>接口</strong>上的 MACVLAN 实例之间通信。</li><li><span className="ros-icon-success"><code>bridge</code></span> - 允许同一父<strong>接口</strong>上的 MACVLAN 实例之间通信。</li></ul> |
+| **mtu** (*integer*; 默认：**1500**) | 设置第 3 层最大传输单元。对于 MACVLAN 接口，其值不能高于父**接口**。 |
+| **name** (*string*; 默认：) | 接口名称。 |

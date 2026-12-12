@@ -7,7 +7,7 @@ tags:
   - 'radius'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/ppp-aaa
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T11:49:33.698Z"
+translated_at: "2026-12-12T12:34:41.336Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

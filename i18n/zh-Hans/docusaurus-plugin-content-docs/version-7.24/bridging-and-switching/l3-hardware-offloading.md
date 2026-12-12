@@ -6,7 +6,7 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/l3-hardware-offloading
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T11:49:33.698Z"
+translated_at: "2026-12-12T12:34:41.336Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -114,12 +114,12 @@ L3HW 设置菜单用于配置三层硬件卸载驱动的全局参数。
 | **neigh-discovery-burst-delay**（*time*；默认：**300ms**，最小：10ms） | 当请求数超过 **neigh-discovery-burst-limit** 时，ARP/ND 后续突发之间的延迟。 |
 
 :::info
-Some settings only apply to certain switch models.
+部分设置仅适用于特定交换机型号。
 :::
 
 #### Monitor
 
-The L3HW Monitor feature has been introduced in RouterOS version 7.10. It allows monitoring of switch chip and driver stats related to L3HW.
+L3HW Monitor 功能已在 RouterOS 7.10 版本中引入。它可用于监控与 L3HW 相关的交换芯片和驱动程序统计信息。
 
 ```ros
 /interface/ethernet/switch/l3hw-settings/monitor
@@ -143,33 +143,33 @@ The L3HW Monitor feature has been introduced in RouterOS version 7.10. It allows
 
 **Stats**
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **ipv4-routes-total** | The total number of IPv4 routes handled by the switch driver. |
-| **ipv4-routes-hw** | The number of hardware-offloaded IPv4 routes (a.k.a. hardware routes) |
-| **ipv4-routes-cpu** | The number of IPv4 routes redirected to the CPU (a.k.a. software routes) |
-| **ipv4-shortest-hw-prefix** | *Shortest Hardware Prefix (SHWP)* for IPv4. If the entire IPv4 routing table does not fit into the hardware memory, *partial offloading* is applied, where the longest prefixes are hw-offloaded while the shorter ones are redirected to the CPU. This field shows the shortest route prefix (/x) that is offloaded to the hardware memory. All prefixes shorter than this are processed by the CPU. `ipv4-shortest-hw-prefix=0` means the entire IPv4 routing table is offloaded to the hardware memory. |
-| **ipv4-hosts** | The number of hardware-offloaded IPv4 hosts (/32 routes) |
-| **ipv6-routes-total** <sup>1</sup> | The total number of IPv6 routes handled by the switch driver. |
-| **ipv6-routes-hw** <sup>1</sup> | The number of hardware-offloaded IPv6 routes (a.k.a. hardware routes) |
-| **ipv6-routes-cpu** <sup>1</sup> | The number of IPv6 routes redirected to the CPU (a.k.a. software routes) |
-| **ipv6-shortest-hw-prefix** <sup>1</sup> | *Shortest Hardware Prefix (SHWP)* for IPv6. If the entire IPv6 routing table does not fit into the hardware memory, *partial offloading* is applied, where the longest prefixes are hw-offloaded while the shorter ones are redirected to the CPU. This field shows the shortest route prefix (/x) that is offloaded to the hardware memory. All prefixes shorter than this are processed by the CPU. `ipv6-shortest-hw-prefix=0` means the entire IPv6 routing table is offloaded to the hardware memory. |
-| **ipv6-hosts** <sup>1</sup> | The number of hardware-offloaded IPv6 hosts (/128 routes) |
-| **route-queue-size** | The number of routes in the queue for processing by the switch chip driver. Under normal working conditions, this field is 0, meaning that all routes are processed by the driver. |
-| **nexthop-cap** | The nexthop capacity. |
-| **nexthop-usage** | The number of currently used nexthops. |
-| **vxlan-mtu-packet-drop** | The number of dropped VXLAN packets due to exceeded interface MTU settings. |
-| **fasttrack-ipv4-conns** <sup>2</sup> | The number of hardware-offloaded FastTrack connections. |
-| **fasttrack-hw-min-speed** <sup>2</sup> | When the hardware memory for storing FastTrack is full, this field shows the minimum speed (in bytes per second) of a hw-offloaded FastTrack connection. Slower connections are routed by the CPU. |
+| **ipv4-routes-total** | 交换芯片驱动程序处理的 IPv4 路由总数。 |
+| **ipv4-routes-hw** | 硬件卸载的 IPv4 路由数（又称硬件路由） |
+| **ipv4-routes-cpu** | 重定向到 CPU 的 IPv4 路由数（又称软件路由） |
+| **ipv4-shortest-hw-prefix** | IPv4 的*最短硬件前缀（SHWP）*。如果整个 IPv4 路由表无法放入硬件内存，则应用*部分卸载*，其中最长前缀进行硬件卸载，而较短前缀重定向到 CPU。该字段显示卸载到硬件内存的最短路由前缀（/x）。所有比该前缀更短的前缀均由 CPU 处理。`ipv4-shortest-hw-prefix=0` 表示整个 IPv4 路由表均已卸载到硬件内存。 |
+| **ipv4-hosts** | 硬件卸载的 IPv4 主机数（/32 路由） |
+| **ipv6-routes-total** <sup>1</sup> | 交换芯片驱动程序处理的 IPv6 路由总数。 |
+| **ipv6-routes-hw** <sup>1</sup> | 硬件卸载的 IPv6 路由数（又称硬件路由） |
+| **ipv6-routes-cpu** <sup>1</sup> | 重定向到 CPU 的 IPv6 路由数（又称软件路由） |
+| **ipv6-shortest-hw-prefix** <sup>1</sup> | IPv6 的*最短硬件前缀（SHWP）*。如果整个 IPv6 路由表无法放入硬件内存，则应用*部分卸载*，其中最长前缀进行硬件卸载，而较短前缀重定向到 CPU。该字段显示卸载到硬件内存的最短路由前缀（/x）。所有比该前缀更短的前缀均由 CPU 处理。`ipv6-shortest-hw-prefix=0` 表示整个 IPv6 路由表均已卸载到硬件内存。 |
+| **ipv6-hosts** <sup>1</sup> | 硬件卸载的 IPv6 主机数（/128 路由） |
+| **route-queue-size** | 等待交换芯片驱动程序处理的路由队列中的路由数。正常工作条件下，该字段为 0，表示所有路由均已由驱动程序处理。 |
+| **nexthop-cap** | 下一跳容量。 |
+| **nexthop-usage** | 当前使用的下一跳数。 |
+| **vxlan-mtu-packet-drop** | 由于超出接口 MTU 设置而丢弃的 VXLAN 数据包数。 |
+| **fasttrack-ipv4-conns** <sup>2</sup> | 硬件卸载的 FastTrack 连接数。 |
+| **fasttrack-hw-min-speed** <sup>2</sup> | 当用于存储 FastTrack 的硬件内存已满时，该字段显示硬件卸载的 FastTrack 连接的最低速度（以字节/秒为单位）。较慢的连接由 CPU 路由。 |
 
 ---
 
 <sup>1</sup> IPv6 stats appear only when IPv6 hardware routing is enabled (`ipv6-hw=yes`)  
 <sup>2</sup> FastTrack stats appear only when hardware offloading of FastTrack connections is enabled (`fasttrack-hw=yes`)
 
-#### Advanced Monitor
+#### 高级监控 {#advanced-monitor}
 
-An enhanced version of Monitor with extra telemetry data for advanced users. Advanced Monitor contains all data from the basic monitor plus the fields listed below.
+Monitor 的增强版本，为高级用户提供额外的遥测数据。Advanced Monitor 包含基础 Monitor 的全部数据，以及下文列出的字段。
 
 ```ros
 /interface/ethernet/switch/l3hw-settings/advanced> monitor once
@@ -207,29 +207,29 @@ An enhanced version of Monitor with extra telemetry data for advanced users. Adv
 
 **Stats**
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **route-queue-rate** | The rate at which routes are added to the queue for processing by the switch driver. In other words, the growth rate of **route-queue-size** (routes per second) |
-| **route-process-rate** | The rate at which previously queued routes are processed by the switch driver. In other words, the shrink rate of **route-queue-size** (routes per second) |
-| **fasttrack-queue-size** | The number of FastTrack connections in the queue for processing by the switch chip driver. |
-| **fasttrack-queue-rate** | The rate at which FastTrack connections are added to the queue for processing by the switch driver. In other words, the growth rate of **fasttrack-queue-size** (connections per second) |
-| **fasttrack-process-rate** | The rate at which previously queued FastTrack connections are processed by the switch driver. In other words, the shrink rate of **fasttrack-queue-size** (connections per second) |
-| **fasttrack-hw-offloaded** | The number of FastTrack connections offloaded to the hardware. The counter resets every second (or every monitor interval). |
-| **fasttrack-hw-unloaded** | The number of FastTrack connections unloaded from the hardware (redirected to software routing). The counter resets every second (or every monitor interval). |
-| **lpm-cap** | The size of the LPM hardware table (LPM = Longest Prefix Match). LPM stores route indexes for hardware routing. Not every switch chip model uses LPM. Others use TCAM. |
-| **lpm-usage** | The number of used LPM blocks. **lpm-usage**/ **lpm-cap** = usage percentage. |
-| **lpm-bank-cap** | LPM memory is organized in banks - special memory units. The bank size depends on the switch chip model. This value shows the size of a single bank (in LPM blocks). **lpm-cap** / **lpm-bank-cap** = the number of banks (usually, 20). |
-| **lpm-bank-usage** | Per-bank LPM usage (in LPM blocks) |
-| **pbr-cap** | The size of the Policy-Based Routing (PBR) hardware table. PBR is used for NAT offloading of FastTrack connections. |
-| **pbr-usage** | The number of used PBR entries. **pbr-usage**/ **pbr-cap** = usage percentage. |
-| **pbr-lpm-bank** | PBR shares LPM memory banks with routing tables. This value shows the LPM bank index shared with PBR (0 = the first bank). |
-| **nat-usage** | The number of used NAT hardware entries (for FastTrack connections). |
+| **route-queue-rate** | 路由加入队列以供交换机驱动程序处理的速率。换言之，即 **route-queue-size** 的增长速率（路由/秒） |
+| **route-process-rate** | 交换机驱动程序处理先前已入队路由的速率。换言之，即 **route-queue-size** 的缩减速率（路由/秒） |
+| **fasttrack-queue-size** | 队列中等待交换机芯片驱动程序处理的 FastTrack 连接数。 |
+| **fasttrack-queue-rate** | FastTrack 连接加入队列以供交换机驱动程序处理的速率。换言之，即 **fasttrack-queue-size** 的增长速率（连接/秒） |
+| **fasttrack-process-rate** | 交换机驱动程序处理先前已入队 FastTrack 连接的速率。换言之，即 **fasttrack-queue-size** 的缩减速率（连接/秒） |
+| **fasttrack-hw-offloaded** | 卸载到硬件的 FastTrack 连接数。该计数器每秒（或每个监控间隔）重置一次。 |
+| **fasttrack-hw-unloaded** | 从硬件卸载（重定向到软件路由）的 FastTrack 连接数。该计数器每秒（或每个监控间隔）重置一次。 |
+| **lpm-cap** | LPM 硬件表的大小（LPM = 最长前缀匹配）。LPM 为硬件路由存储路由索引。并非所有交换机芯片型号都使用 LPM，其他型号使用 TCAM。 |
+| **lpm-usage** | 已使用的 LPM 块数。**lpm-usage** / **lpm-cap** = 使用百分比。 |
+| **lpm-bank-cap** | LPM 内存按 bank（特殊内存单元）组织。bank 大小取决于交换机芯片型号。该值表示单个 bank 的大小（以 LPM 块为单位）。**lpm-cap** / **lpm-bank-cap** = bank 数量（通常为 20）。 |
+| **lpm-bank-usage** | 每个 bank 的 LPM 使用量（以 LPM 块为单位） |
+| **pbr-cap** | 基于策略的路由（PBR）硬件表的大小。PBR 用于 FastTrack 连接的 NAT 卸载。 |
+| **pbr-usage** | 已使用的 PBR 条目数。**pbr-usage** / **pbr-cap** = 使用百分比。 |
+| **pbr-lpm-bank** | PBR 与路由表共享 LPM 内存 bank。该值表示与 PBR 共享的 LPM bank 索引（0 = 第一个 bank）。 |
+| **nat-usage** | 已使用的 NAT 硬件条目数（用于 FastTrack 连接）。 |
 
-### Interface Lists
+### 接口列表 {#interface-lists}
 
-It is impossible to use interface lists directly to control `l3-hw-offloading` because an interface list may contain virtual interfaces (such as VLAN) while the `l3-hw-offloading` setting must be applied to physical switch ports only. For example, if there are two VLAN interfaces (vlan20 and vlan30) running on the same switch port (trunk port), it is impossible to enable hardware routing on vlan20 but keep it disabled on vlan30.
+无法直接使用接口列表来控制 `l3-hw-offloading`，因为接口列表可能包含虚拟接口（例如 VLAN），而 `l3-hw-offloading` 设置只能应用于物理交换机端口。例如，如果同一个交换机端口（trunk 端口）上运行着两个 VLAN 接口（vlan20 和 vlan30），则无法在 vlan20 上启用硬件路由，同时在 vlan30 上保持禁用。
 
-However, an interface list may be used as a port selector. The following example demonstrates how to enable hardware routing on LAN ports (ports that belong to the "LAN" interface list) and disable it on WAN ports:
+不过，接口列表也可用作端口选择器。以下示例演示如何在 LAN 端口（属于“LAN”接口列表的端口）上启用硬件路由，并在 WAN 端口上禁用该功能：
 
 ```ros
 :foreach i in=[/interface/list/member/find where list=LAN] do={
@@ -241,14 +241,14 @@ However, an interface list may be used as a port selector. The following example
 }
 ```
 
-Please take into account that since interface lists are not directly used in hardware routing control, **modifying the interface list also does not automatically reflect in l3hw changes**. For instance, adding a switch port to the "LAN" interface list does not automatically enable `l3-hw-offloading` on it. The user has to rerun the above script to apply the changes.
+请注意，由于接口列表并不直接用于硬件路由控制，**修改接口列表也不会自动反映到 l3hw 更改中**。例如，将交换机端口添加到“LAN”接口列表并不会自动在其上启用 `l3-hw-offloading`。用户必须重新运行上述脚本才能应用更改。
 
 ### MTU
 
-The hardware supports up to 8 MTU profiles, meaning that the user can set up to 8 different MTU values for interfaces: the default 1500 + seven custom ones.
+硬件最多支持 8 个 MTU 配置文件，这意味着用户最多可为接口设置 8 个不同的 MTU 值：默认的 1500 加七个自定义值。
 
 :::tip
-It is recommended to disable `l3-hw-offloading` while changing the MTU/L2MTU values on the interfaces.
+建议在更改接口的 MTU/L2MTU 值时禁用 `l3-hw-offloading`。
 :::
 
 **MTU Change Example**
@@ -261,34 +261,34 @@ It is recommended to disable `l3-hw-offloading` while changing the MTU/L2MTU val
 /interface/ethernet/switch/set 0 l3-hw-offloading=yes
 ```
 
-### Layer 2 Dependency
+### 二层依赖 {#layer-2-dependency}
 
-Layer 3 hardware processing lies on top of Layer 2 hardware processing. Therefore, L3HW offloading requires L2HW offloading on the underlying interfaces. The latter is enabled by default, but there are some exceptions. For example, MikroTik devices with Marvell Prestera switch support only one hardware bridge. If there are multiple bridges, others are processed by the CPU and are not subject to L3HW.
+三层硬件处理建立在二层硬件处理之上。因此，L3HW 卸载要求底层接口启用 L2HW 卸载。后者默认启用，但存在一些例外。例如，配备 Marvell Prestera 交换机的 MikroTik 设备仅支持一个硬件网桥。如果存在多个网桥，其他网桥由 CPU 处理，而不由 L3HW 处理。
 
-Another example is ACL rules. If a rule redirects traffic to the CPU for software processing, then hardware routing (L3HW) is not triggered:
+另一个例子是 ACL 规则。如果规则将流量重定向到 CPU 进行软件处理，则不会触发硬件路由（L3HW）：
 
-#### ACL rule to disable hardware processing on a specific port
+#### 在特定端口上禁用硬件处理的 ACL 规则 {#acl-rule-to-disable-hardware-processing-on-a-specific-port}
 
 ```ros
 /interface/ethernet/switch/rule/add switch=switch1 ports=ether1 redirect-to-cpu=yes
 ```
 
 :::tip
-It is recommended to turn off L3HW offloading during L2 configuration.
+建议在 L2 配置期间关闭 L3HW 卸载。
 :::
 
-To make sure that Layer 3 is in sync with Layer 2 on both the software and hardware sides, we recommend disabling L3HW while configuring Layer 2 features. The recommendation applies to the following configuration:
+为确保三层在软件和硬件两侧均与二层保持同步，建议在配置二层功能时禁用 L3HW。该建议适用于以下配置：
 
-- Adding/removing/enabling/disabling bridges.
-- Adding/removing switch ports to/from the bridge.
-- Bonding switch ports / removing bonds.
-- Changing VLAN settings.
-- Changing MTU/L2MTU on switch ports.
-- Changing ethernet (MAC) addresses.
+- 添加/删除/启用/禁用网桥。
+- 向网桥添加交换机端口/从网桥移除交换机端口。
+- 绑定交换机端口 / 移除绑定。
+- 更改 VLAN 设置。
+- 更改交换机端口上的 MTU/L2MTU。
+- 更改以太网（MAC）地址。
 
-In short, disable `l3-hw-offloading` while making changes under `/interface/bridge/` and `/interface/vlan/`:
+简而言之，在 `/interface/bridge/` 和 `/interface/vlan/` 下进行更改时，请禁用 `l3-hw-offloading`：
 
-#### Layer 2 Configuration Template
+#### 二层配置模板 {#layer-2-configuration-template}
 
 ```ros
 /interface/ethernet/switch/set 0 l3-hw-offloading=no
@@ -303,26 +303,26 @@ In short, disable `l3-hw-offloading` while making changes under `/interface/brid
 
 ### MAC telnet
 
-There is a limitation for MAC telnet when L3HW offloading is enabled on **98DX8xxx**, **98DX4xxx,** or **98DX325x** switch chips. Packets from MAC Telnet are dropped and do not reach the CPU, thus access to the device will fail.
+在 **98DX8xxx**、**98DX4xxx,** 或 **98DX325x** 交换芯片上启用 L3HW 卸载时，MAC telnet 存在限制。来自 MAC Telnet 的数据包会被丢弃，无法到达 CPU，因此将无法访问设备。
 
-If MAC telnet is desired in combination with L3HW, a certain ACL rule can be created to force these packets to the CPU.
+如果需要在结合 L3HW 的情况下使用 MAC telnet，可以创建特定的 ACL 规则，强制将这些数据包发送到 CPU。
 
-For example, if MAC telnet access on sfp-sfpplus1 and sfp-sfpplus2 is needed, you will need to add this ACL rule. It is possible to select even more interfaces with the `ports` setting.
+例如，如果需要在 sfp-sfpplus1 和 sfp-sfpplus2 上使用 MAC telnet 访问，则需要添加此 ACL 规则。通过 `ports` 设置还可以选择更多接口。
 
 ```ros
 /interface/ethernet/switch/rule
 add dst-port=20561 ports=sfp-sfpplus1,sfp-sfpplus2 protocol=udp redirect-to-cpu=yes switch=switch1
 ```
 
-### Inter-VLAN Routing
+### VLAN 间路由 {#inter-vlan-routing}
 
-Since L3HW depends on L2HW, and L2HW is the one that does VLAN processing, Inter-VLAN *hardware* routing requires a hardware bridge underneath. Even if a particular VLAN has only one tagged port member, the port must be a bridge member. Do not assign a VLAN interface directly to a switch port! Otherwise, L3HW offloading fails and the traffic will get processed by the CPU:
+由于 L3HW 依赖 L2HW，而 L2HW 负责处理 VLAN，因此 VLAN 间*硬件*路由需要底层有一个硬件网桥。即使某个 VLAN 只有一个带标签的端口成员，该端口也必须是网桥成员。不要将 VLAN 接口直接分配到交换机端口！否则，L3HW 卸载会失败，流量将由 CPU 处理：
 
 `/interface/vlan/add interface=ether2 name=vlan20 vlan-id=20`
 
-Assign the VLAN interface to the bridge instead. This way, VLAN configuration gets offloaded to the hardware, and, with L3HW enabled, the traffic is subject to inter-VLAN hardware routing.
+而应将 VLAN 接口分配到网桥。这样，VLAN 配置会卸载到硬件，并且在启用 L3HW 后，流量将由 VLAN 间硬件路由处理。
 
-#### VLAN Configuration Example
+#### VLAN 配置示例 {#vlan-configuration-example}
 
 ```ros
 /interface/ethernet/switch/set 0 l3-hw-offloading=no
@@ -335,55 +335,55 @@ Assign the VLAN interface to the bridge instead. This way, VLAN configuration ge
 ```
 
 :::info
-For Inter-VLAN routing, the bridge interface must be a tagged member of every routable `/interface/bridge/vlan/` entry.
+要进行 VLAN 间路由，网桥接口必须是每个可路由的 `/interface/bridge/vlan/` 条目的 tagged 成员。
 :::
 
-### Per-VLAN offloading
+### 按 VLAN 卸载 {#per-vlan-offloading}
 
-Since RouterOS 7.21, it is possible to configure L3HW offloading per individual VLAN interface using the `l3-hw-offloading=yes|no` setting in the `/interface/vlan` menu. This provides finer control over which VLANs (and their related routes) are offloaded to the switch chip, and which are processed by the CPU. It is no longer necessary to disable L3HW on a switch port in order to disable L3HW routing for specific VLANs.
+自 RouterOS 7.21 起，可以通过 `/interface/vlan` 菜单中的 `l3-hw-offloading=yes|no` 设置，为单个 VLAN 接口配置 L3HW 卸载。这样可以更精细地控制哪些 VLAN（及其相关路由）卸载到交换机芯片，哪些由 CPU 处理。不再需要为了对特定 VLAN 禁用 L3HW 路由而先在交换机端口上禁用 L3HW。
 
-VLAN interface gets offloaded (receives the H flag) only when ALL the following conditions are met:
+仅当满足以下所有条件时，VLAN 接口才会被卸载（收到 H 标志）：
 
-- VLAN interface has `l3-hw-offloading=yes`.
-- VLAN interface is created on a hardware-offloaded, vlan-filtering bridge.
-- All switch ports that are the members of the VLAN have l3-hw-offloading=yes.
+- VLAN 接口具有 `l3-hw-offloading=yes`。
+- VLAN 接口创建在启用了硬件卸载的 vlan-filtering 网桥上。
+- 属于该 VLAN 的所有交换机端口都具有 l3-hw-offloading=yes。
 
-For inter-VLAN routing, both ingress and egress VLANs must be hw-offloaded, otherwise, packets are sent to the CPU.
+对于 VLAN 间路由，入站和出站 VLAN 都必须进行硬件卸载，否则数据包会被发送到 CPU。
 
 :::info
-If a switch port carries multiple VLANs with different L3HW settings, keep the port's `l3-hw-enabled=yes`.
+如果某个交换机端口承载多个具有不同 L3HW 设置的 VLAN，请保留该端口的 `l3-hw-enabled=yes`。
 :::
 
-### L3HW MAC Address Range Limitation (DX2000/DX3000 series only)
+### L3HW MAC 地址范围限制（仅限 DX2000/DX3000 系列） {#l3hw-mac-address-range-limitation-dx2000dx3000-series-only}
 
-Marvell Prestera DX2000 and DX3000 switch chips have a hardware limitation that allows configuring only the last (least significant) octet of the MAC address for each interface. The other five (most significant) octets are configured globally and, therefore, must be equal for all interfaces (switch ports, bridge, VLANs). In other words, the MAC addresses must be in the format "**XX:XX:XX:XX:XX:??**", where:
+Marvell Prestera DX2000 和 DX3000 交换芯片存在一项硬件限制：每个接口只能配置 MAC 地址的最后一个（最低有效）字节。其余五个（最高有效）字节为全局配置，因此所有接口（交换端口、网桥、VLAN）必须保持一致。换言之，MAC 地址必须采用“**XX:XX:XX:XX:XX:??**”格式，其中：
 
-- "**XX:XX:XX:XX:XX**" part is common for all interfaces.
-- "**??**" is a variable part.
+- “**XX:XX:XX:XX:XX**” 部分对所有接口都通用。
+- “**??**” 是可变部分。
 
-**This requirement applies only to Layer 3 (routing).** Layer 2 (bridging) does not use the switch's ethernet addresses. Moreover, it does not apply to bridge ports because they use the bridge's MAC address.
+**该要求仅适用于三层（路由）。** 二层（桥接）不使用交换机的以太网地址。此外，该要求不适用于网桥端口，因为它们使用网桥的 MAC 地址。
 
-The requirement for common five octets applies to:
+前五个八位组必须相同的要求适用于：
 
-- Standalone switch ports (not bridge members) with hardware routing enabled (`l3-hw-offloading=yes`).
-- Bridge itself.
-- VLAN interfaces (those that use the bridge's MAC address by default).
+- 启用硬件路由（`l3-hw-offloading=yes`）的独立交换机端口（非网桥成员）。
+- 网桥本身。
+- VLAN 接口（默认使用网桥的 MAC 地址的接口）。
 
-## Route Configuration
+## 路由配置 {#route-configuration}
 
 ---
 
-### Suppressing HW Offload
+### 禁用硬件卸载 {#suppressing-hw-offload}
 
-By default, all the routes are hardware candidate routes. To further fine-tune which traffic to offload, there is an option for each route to disable/enable **`suppress-hw-offload`**.
+默认情况下，所有路由都是硬件候选路由。要进一步精细调整需要卸载哪些流量，每条路由都提供了一个选项，用于禁用或启用 **`suppress-hw-offload`**。
 
-For example, if we know that the majority of traffic flows to the network where servers are located, we can enable offloading only to that specific destination:
+例如，如果已知大部分流量流向服务器所在网络，就可以仅对该特定目标启用卸载：
 
 ```ros
 /ip/route/set [find where static && dst-address!="192.168.3.0/24"] suppress-hw-offload=yes
 ```
 
-Now only the route to 192.168.3.0/24 has H-flag, indicating that it will be the only one eligible to be selected for HW offloading:
+现在只有通往 192.168.3.0/24 的路由带有 H-flag，表示它是唯一可被选中进行硬件卸载的路由：
 
 ```ros
 [admin@MikroTik] > /ip/route/print where static
@@ -396,12 +396,12 @@ Columns: DST-ADDRESS, GATEWAY, DISTANCE
 ```
 
 :::danger
-H-flag does not indicate that the route is actually HW offloaded; it indicates only that the route can be selected to be HW offloaded.
+H-flag 并不表示该路由实际上已经硬件卸载；它只表示该路由可被选中进行硬件卸载。
 :::
 
-### Routing Filters
+### 路由过滤器 {#routing-filters}
 
-For dynamic routing protocols like OSPF and BGP, it is possible to suppress HW offloading using [routing filters](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering). For example, to suppress HW offloading on all OSPF instance routes, use the "**`suppress-hw-offload yes`**" property:
+对于 OSPF 和 BGP 等动态路由协议，可以使用[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)来抑制硬件卸载。例如，要在所有 OSPF 实例路由上抑制硬件卸载，请使用“**`suppress-hw-offload yes`**”属性：
 
 ```ros
 /routing/ospf/instance
@@ -410,9 +410,9 @@ set [find name=instance1] in-filter-chain=ospf-input
 add chain="ospf-input" rule="set suppress-hw-offload yes; accept"
 ```
 
-### Offloading Fasttrack Connections
+### 卸载 Fasttrack 连接 {#offloading-fasttrack-connections}
 
-Firewall filter rules have the **`hw-offload`** option for Fasttrack, allowing fine-tuning connection offloading. Since the hardware memory for Fasttrack connections is very limited, we can choose what type of connections to offload and, therefore, benefit from near-the-wire-speed traffic. The next example offloads only TCP connections while UDP packets are routed via the CPU and do not occupy HW memory:
+防火墙过滤规则为 Fasttrack 提供了 **`hw-offload`** 选项，可用于微调连接卸载。由于 Fasttrack 连接的硬件内存非常有限，因此可以选择卸载哪些类型的连接，从而获得接近线速的流量。以下示例仅卸载 TCP 连接，而 UDP 数据包通过 CPU 路由，不占用硬件内存：
 
 ```ros
 /ip/firewall/filter
@@ -421,9 +421,9 @@ add action=fasttrack-connection chain=forward connection-state=established,relat
 add action=accept chain=forward connection-state=established,related
 ```
 
-### Stateless Hardware Firewall
+### 无状态硬件防火墙 {#stateless-hardware-firewall}
 
-While connection tracking and stateful firewalling can be performed only by the CPU, the hardware can perform stateless firewalling via [switch rules (ACL)](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl). The next example prevents (on a hardware level) accessing a MySQL server from ether1, and redirects packets from ether2 and ether3 to the CPU/Firewall:
+连接跟踪和有状态防火墙只能由 CPU 执行，而硬件可通过 [switch rules (ACL)](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl) 执行无状态防火墙。下一个示例在硬件层面阻止从 ether1 访问 MySQL 服务器，并将来自 ether2 和 ether3 的数据包重定向到 CPU/防火墙：
 
 ```ros
 /interface/ethernet/switch/rule
@@ -431,67 +431,67 @@ add switch=switch1 dst-address=10.0.1.2/32 dst-port=3306 ports=ether1 new-dst-po
 add switch=switch1 dst-address=10.0.1.2/32 dst-port=3306 ports=ether2,ether3 redirect-to-cpu=yes
 ```
 
-### Switch Rules (ACL) vs. Fasttrack HW Offloading
+### Switch Rules (ACL) 与 Fasttrack HW Offloading 对比 {#switch-rules-acl-vs-fasttrack-hw-offloading}
 
-Some firewall rules may be implemented via both [switch rules (ACL)](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl) and CPU [Firewall Filter](/docs/firewall-and-quality-of-service/firewall/filter) + Fasttrack HW Offloading. Both options grant near-the-wire-speed performance. So the question is which one to use?
+某些防火墙规则既可通过 [switch rules (ACL)](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl) 实现，也可通过 CPU [Firewall Filter](/docs/firewall-and-quality-of-service/firewall/filter) + Fasttrack HW Offloading 实现。两种方案都能提供接近线速的性能。那么应选择哪一种？
 
-First, [not all devices support Fasttrack HW Offloading](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support), and without HW offloading, Firewall Filter uses only software routing, which is dramatically slower than its hardware counterpart. Second, even if Fasttrack HW Offloading is an option, a rule of thumb is:
+首先，[并非所有设备都支持 Fasttrack 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support)，而如果没有硬件卸载，Firewall Filter 就只能使用软件路由，其速度远低于硬件路由。其次，即使可以使用 Fasttrack 硬件卸载，也有一条经验法则：
 
 :::tip
-Always use Switch Rules (ACL), if possible.
+只要有可能，就始终使用 Switch Rules (ACL)。
 :::
 
-Switch rules share the hardware memory with Fasttrack connections. However, hardware resources are allocated for each Fasttrack connection while a single ACL rule can match multiple connections. For example, if you have a guest WiFi network connected to sfp-sfpplus1 VLAN 10 and you don't want it to access your internal network, simply create an ACL rule:
+Switch 规则与 Fasttrack 连接共享硬件内存。但是，每条 Fasttrack 连接都会分配硬件资源，而单条 ACL 规则可以匹配多条连接。例如，如果有一个访客 WiFi 网络连接在 sfp-sfpplus1 VLAN 10 上，而您不希望它访问内部网络，只需创建一条 ACL 规则：
 
 ```ros
 /interface/ethernet/switch/rule
 add switch=switch1 ports=sfp-sfpplus1 vlan-id=10 dst-address=10.0.0.0/8 new-dst-ports=""
 ```
 
-The matched packets will be dropped on the hardware level. It is much better than letting *all* guest packets go to the CPU for Firewall filtering.
+匹配的数据包将在硬件层面被丢弃。这比让*所有*访客数据包都送到 CPU 由 Firewall 过滤要好得多。
 
-Of course, ACL rules cannot match everything. For instance, ACL rules cannot filter connection states: accept established, drop others. That is where Fasttrack HW Offloading gets into action - redirect the packets to the CPU by default for firewall filtering, then offload the established Fasttrack connections. However, disabling `l3-hw-offloading` for the entire switch or port is not the only option.
+当然，ACL 规则无法匹配所有内容。例如，ACL 规则无法过滤连接状态：接受已建立的连接，丢弃其他连接。这正是 Fasttrack HW Offloading 发挥作用的地方——默认将数据包重定向到 CPU 进行防火墙过滤，然后卸载已建立的 Fasttrack 连接。但是，为整个交换机或端口禁用 `l3-hw-offloading` 并非唯一选择。
 
 :::info
-Define ACL rules with `redirect-to-cpu=yes` instead of setting `l3-hw-offloading=no` on the switch port for narrowing down the traffic that goes to the CPU.
+如需缩小发往 CPU 的流量范围，请使用 `redirect-to-cpu=yes` 定义 ACL 规则，而不是在交换机端口上设置 `l3-hw-offloading=no`。
 :::
 
-### Hardware-Offloaded VRF
+### 硬件卸载 VRF {#hardware-offloaded-vrf}
 
-Hardware-offloaded VRF is supported on [98DX8xxx, 98DX4xxx, 98DX325x, 98CX8410](#ccr2xxx-crs3xx-crs5xx-switch-98dx8xxx-and-98dx4xxx-series) and [98DX7xxx](#crs8xx-switch-98dx7xxx-series) switch chips. It is not supported on [98DX3xxx and 98DX2xxx](#crs3xx-switch-98dx3xxx-and-98dx2xxx-series) series.
+硬件卸载 VRF 在 [98DX8xxx、98DX4xxx、98DX325x、98CX8410](#ccr2xxx-crs3xx-crs5xx-switch-98dx8xxx-and-98dx4xxx-series) 和 [98DX7xxx](#crs8xx-switch-98dx7xxx-series) 交换机芯片上受支持。在 [98DX3xxx 和 98DX2xxx](#crs3xx-switch-98dx3xxx-and-98dx2xxx-series) 系列上不受支持。
 
-If routes are in a VRF and the egress interface is L3HW-capable the switch chip will route the packet. You can associate any L3HW-capable interface (Ethernet, bonding, bridge, VLAN) with a VRF. Always associate the master interface with the VRF, not an interface marked with the `S` (slave) flag, such as a bridge or bonding port. Fasttrack, NAT, and VXLAN offloading are limited to the `main` routing table only.
+如果路由位于 VRF 中，且出口接口支持 L3HW，交换芯片将路由该数据包。可以将任何支持 L3HW 的接口（Ethernet、bonding、网桥、VLAN）与 VRF 关联。始终将主接口与 VRF 关联，而不要关联带有 `S`（从属）标志的接口，例如网桥或 bonding 端口。Fasttrack、NAT 和 VXLAN 卸载仅限 `main` 路由表。
 
-VRFs are configured under `/ip/vrf`. For more details, see the [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) manual.
+VRF 在 `/ip/vrf` 下配置。详情请参阅 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 手册。
 
-98DX8208, 98DX8212, 98DX8332, 98DX3257, 98DX3255 support up to 512 VRF tables. All other supported switch chips support up to 1024.
+98DX8208、98DX8212、98DX8332、98DX3257、98DX3255 最多支持 512 个 VRF 表。其他所有受支持的交换芯片最多支持 1024 个 VRF 表。
 
-#### VRF Assignment via ACL
+#### 通过 ACL 分配 VRF {#vrf-assignment-via-acl}
 
-L3HW supports assigning VRF to ingress traffic using ACL switch rules. The `new-vrf` option in `/interface/ethernet/switch/rule` allows directing matched packets into a specific VRF table.
+L3HW 支持使用 ACL 交换机规则为入口流量分配 VRF。`/interface/ethernet/switch/rule` 中的 `new-vrf` 选项可将匹配的数据包定向到指定的 VRF 表。
 
-On VRF-unaware switches (98DX3xxx and 98DX2xxx series), setting `new-vrf` to anything other than `main` will result in `redirect-to-cpu=yes`.
+在不支持 VRF 的交换机（98DX3xxx 和 98DX2xxx 系列）上，将 `new-vrf` 设置为 `main` 以外的任何值都会导致 `redirect-to-cpu=yes`。
 
-For more details on ACL rules, see [Switch Rules (ACL)](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl).
+有关 ACL 规则的更多详细信息，请参阅[交换机规则（ACL）](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl)。
 
-## Configuration Examples
+## 配置示例 {#configuration-examples}
 
 ---
 
-### Inter-VLAN Routing with Upstream Port Behind Firewall/NAT
+### 上游端口位于防火墙/NAT 之后的 VLAN 间路由 {#inter-vlan-routing-with-upstream-port-behind-firewallnat}
 
-This example demonstrates how to benefit from near-to-wire-speed inter-VLAN routing while keeping Firewall and NAT running on the upstream port. Moreover, Fasttrack connections to the upstream port get offloaded to hardware as well, boosting the traffic speed close to wire-level. Inter-VLAN traffic is fully routed by the hardware, not entering the CPU/Firewall, and, therefore, not occupying the hardware memory of Fasttrack connections.
+本示例演示如何在保持上游端口上的防火墙和 NAT 正常运行的同时，获得接近线速的 VLAN 间路由性能。此外，发往上游端口的 Fasttrack 连接也会被卸载到硬件，使流量速度提升至接近线速。VLAN 间流量完全由硬件路由，不会进入 CPU/防火墙，因此也不会占用 Fasttrack 连接的硬件内存。
 
-We use the **CRS317-1G-16S+** model with the following setup:
+以下配置使用 **CRS317-1G-16S+** 型号：
 
-- sfp1-sfp4 - bridged ports, VLAN ID 20, untagged.
-- sfp5-sfp8 - bridged ports, VLAN ID 30, untagged.
-- sfp16 - the upstream port.
-- ether1 - management port.
+- sfp1-sfp4 - 网桥端口，VLAN ID 20，不带标签。
+- sfp5-sfp8 - 网桥端口，VLAN ID 30，不带标签。
+- sfp16 - 上游端口。
+- ether1 - 管理端口。
 
-Set up interface lists for easy access:
+为便于访问，请设置接口列表：
 
-### Interface Lists
+### 接口列表 {#interface-lists-1}
 
 ```ros
 /interface/list
@@ -512,7 +512,7 @@ add interface=sfp-sfpplus16 list=WAN
 add interface=ether1 list=MGMT 
 ```
 
-### Bridge Setup
+### 网桥设置 {#bridge-setup}
 
 ```ros
 /interface/bridge
@@ -533,9 +533,9 @@ add bridge=bridge tagged=bridge untagged=sfp-sfpplus1,sfp-sfpplus2,sfp-sfpplus3,
 add bridge=bridge tagged=bridge untagged=sfp-sfpplus5,sfp-sfpplus6,sfp-sfpplus7,sfp-sfpplus8 vlan-ids=30
 ```
 
-Routing requires dedicated VLAN interfaces. For standard L2 VLAN bridging (without inter-VLAN routing), the next step can be omitted.
+路由功能需要专用的 VLAN 接口。若仅进行标准 L2 VLAN 桥接（不涉及 VLAN 间路由），可省略下一步。
 
-#### VLAN Interface Setup for Routing
+#### 用于路由的 VLAN 接口配置 {#vlan-interface-setup-for-routing}
 
 ```ros
 /interface/vlan
@@ -547,9 +547,9 @@ add address=192.168.20.17/24 interface=vlan20 network=192.168.20.0
 add address=192.168.30.17/24 interface=vlan30 network=192.168.30.0
 ```
 
-Configure management and upstream ports, a basic firewall, NAT, and enable hardware offloading of Fasttrack connections:
+配置管理端口和上行端口、基本防火墙、NAT，并启用 Fasttrack 连接的硬件卸载：
 
-#### Firewall Setup
+#### 防火墙配置 {#firewall-setup}
 
 ```ros
 /ip/address
@@ -567,7 +567,7 @@ add action=accept chain=forward connection-state=established,related
 add action=masquerade chain=srcnat out-interface-list=WAN
 ```
 
-At this moment, all routing still is performed by the CPU. Enable hardware routing on the switch chip:
+此时，所有路由仍由 CPU 执行。在交换芯片上启用硬件路由：
 
 #### Enable Layer 3 Hardware Offloading
 
@@ -588,17 +588,17 @@ At this moment, all routing still is performed by the CPU. Enable hardware routi
 
 Results:
 
-- Within the same VLAN (e.g., sfp1-sfp4), traffic is forwarded by the hardware on Layer 2 *(L2HW)*.
-- Inter-VLAN traffic (e.g. sfp1-sfp5) is routed by the hardware on Layer 3 *(L3HW).*
-- Traffic from/to the WAN port gets processed by the CPU/Firewall first. Then Fasttrack connections get offloaded to the hardware *(Hardware-Accelerated L4 Stateful Firewall).* NAT applies both on CPU- and HW-processed packets.
-- Traffic to the management port is protected by the Firewall.
+- 在同一 VLAN 内（例如 sfp1-sfp4），流量由硬件在二层转发 *（L2HW）*。
+- VLAN 间流量（例如 sfp1-sfp5）由硬件在三层路由 *（L3HW）*。
+- 进出 WAN 端口的流量先由 CPU/防火墙处理。随后，Fasttrack 连接卸载到硬件 *（硬件加速的 L4 有状态防火墙）*。NAT 对由 CPU 和硬件处理的数据包均生效。
+- 发往管理端口的流量受防火墙保护。
 
-## Typical Misconfiguration
+## 典型错误配置 {#typical-misconfiguration}
 
 ---
-Below are typical user errors in configuring Layer 3 Hardware Offloading.
+以下是配置三层硬件卸载时常见的用户错误。
 
-### VLAN interface on a switch port or bond
+### 交换机端口或 bond 上的 VLAN 接口 {#vlan-interface-on-a-switch-port-or-bond}
 
 ```ros
 /interface/vlan
@@ -606,7 +606,7 @@ add name=vlan10 vlan-id=10 interface=sfp-sfpplus1
 add name=vlan20 vlan-id=20 interface=bond1
 ```
 
-Due to Layer 2 dependency, only VLAN interfaces created on a hardware-offloaded, vlan-filtering bridge is capable of L3HW offloading. The correct configuration is:
+由于二层依赖关系，只有在硬件卸载且启用 vlan-filtering 的网桥上创建的 VLAN 接口才能进行 L3HW 卸载。正确配置如下：
 
 ```ros
 /interface/bridge/port
@@ -623,14 +623,14 @@ add name=vlan20 vlan-id=20 interface=bridge1
 ```
 
 :::warning
-If VLAN interfaces are created directly on Ethernet or bonding interfaces, packets may be offloaded incorrectly - bypassing CPU processing (such as firewall and NAT) and causing undefined behavior.
+如果直接在以太网或 bonding 接口上创建 VLAN 接口，数据包可能会被错误卸载——绕过 CPU 处理（例如防火墙和 NAT），并导致未定义行为。
 
-If this type of configuration is required, L3HW offloading must be disabled on the related switch ports under the `/interface/ethernet/switch/port` menu by setting `l3-hw-offloading=no`.
+如果需要此类配置，必须在 `/interface/ethernet/switch/port` 菜单下，对相关交换机端口设置 `l3-hw-offloading=no` 以禁用 L3HW 卸载。
 :::
 
-### Not adding the bridge interface to /interface/bridge/vlan/
+### 未将网桥接口添加到 /interface/bridge/vlan/ {#not-adding-the-bridge-interface-to-interfacebridgevlan}
 
-For Inter-VLAN routing, the bridge interface itself needs to be added to the tagged members of the given VLANs. In the next example, Inter-VLAN routing works between VLAN 10 and 11, but packets are NOT routed to VLAN 20.
+对于 VLAN 间路由，网桥接口本身需要添加到相应 VLAN 的 tagged 成员中。在下一个示例中，VLAN 间路由可在 VLAN 10 和 11 之间正常工作，但数据包不会被路由到 VLAN 20。
 
 ```ros
 /interface/bridge/vlan
@@ -639,19 +639,19 @@ add bridge=bridge1 vlan-ids=11 tagged=bridge1 untagged=sfp-sfpplus2,sfp-sfpplus3
 add bridge=bridge1 vlan-ids=20 tagged=sfp-sfpplus1 untagged=sfp-sfpplus4,sfp-sfpplus5
 ```
 
-The above example does not always mean an error. Sometimes, you may want the device to act as a simple L2 switch in some/all VLANs. Just make sure you set such behavior on purpose, not due to a mistake.
+上面的示例并不总是意味着错误。有时，您可能希望设备在某些或全部 VLAN 中充当简单的二层交换机。只要确保这是有意的行为，而不是因为失误造成的。
 
-### Creating multiple bridges
+### 创建多个网桥 {#creating-multiple-bridges}
 
-The devices support only one hardware bridge. If there are multiple bridges created, only one gets hardware offloading. While for L2 that means software forwarding for other bridges, in the case of L3HW, multiple bridges may lead to undefined behavior.
+设备仅支持一个硬件网桥。如果创建了多个网桥，只有一个网桥能获得硬件卸载。对于二层来说，这意味着其他网桥需要软件转发；而对于 L3HW，多个网桥可能导致未定义的行为。
 
 :::tip
-Instead of creating multiple bridges, create one and segregate L2 networks with VLAN filtering.
+不要创建多个网桥，而是创建一个网桥，并使用 VLAN 过滤来隔离二层网络。
 :::
 
-### Using ports that do not belong to the switch
+### 使用不属于交换机的端口 {#using-ports-that-do-not-belong-to-the-switch}
 
-Some devices have two switch chips or the management port directly connected to the CPU. For example, **CRS312-4C+8XG** has an **ether9** port connected to a separate switch chip. Trying to add this port to a bridge or involve it in the L3HW setup leads to unexpected results. Leave the management port for management!
+部分设备具有两个交换芯片，或管理端口直接连接到 CPU。例如，**CRS312-4C+8XG** 的 **ether9** 端口连接在独立的交换芯片上。若尝试将该端口加入网桥或使其参与 L3HW 设置，会导致意外结果。管理端口应专用于管理！
 
 ```ros
 [admin@crs312] /interface/ethernet/switch> print
@@ -680,20 +680,20 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 14 switch2-cpu  switch2
 ```
 
-### Relying on Fasttrack HW Offloading too much
+### 过度依赖 Fasttrack HW Offloading {#relying-on-fasttrack-hw-offloading-too-much}
 
-Since Fasttrack HW Offloading offers near-the-wire-speed performance at zero configuration overhead, users are tempted to use it as the default solution. However, the number of HW Fasttrack connections is very limited, leaving the other traffic for the CPU. Try using the hardware routing as much as possible, reduce the CPU traffic to the minimum via switch ACL rules, and then fine-tune which Fasttrack connections to offload with firewall filter rules.
+由于 Fasttrack HW Offloading 无需任何配置开销即可提供接近线速的性能，用户往往倾向于将其作为默认方案。然而，硬件 Fasttrack 连接的数量非常有限，其余流量只能交由 CPU 处理。请尽可能使用硬件路由，通过交换机 ACL 规则将 CPU 流量降至最低，然后再用防火墙过滤规则微调需要卸载的 Fasttrack 连接。
 
-### Trying to offload slow-path connections
+### 尝试卸载 slow-path 连接 {#trying-to-offload-slow-path-connections}
 
-Using certain configurations (e.g. enabling bridge "**use-ip-firewall**" setting, creating bridge nat/filter rules) or running specific features like sniffer or torch can disable RouterOS [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path), which will affect the ability to properly FastTrack and HW offload connections. If HW offloaded Fasttrack is required, make sure that there are no settings that disable the FastPath and verify that connections are getting the "H" flag or use the L3HW [monitor](/docs/bridging-and-switching/l3-hardware-offloading#monitor) command to see the number of HW offloaded connections.
+使用某些配置（例如启用网桥的“**use-ip-firewall**”设置、创建网桥 nat/filter 规则）或运行特定功能（如 sniffer 或 torch）可能会禁用 RouterOS [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path)，从而影响正确执行 FastTrack 和 HW 卸载连接的能力。如果需要经 HW 卸载的 Fasttrack，请确保没有禁用 FastPath 的设置，并确认连接已获得“H”标志，或使用 L3HW [monitor](/docs/bridging-and-switching/l3-hardware-offloading#monitor) 命令查看 HW 卸载连接的数量。
 
-## L3HW Feature Support
+## L3HW 功能支持 {#l3hw-feature-support}
 
-- **HW** - The feature is supported and offloaded to the hardware.
-- **CPU** - The feature is supported but performed by software (CPU).
-- **N/A** - The feature is not available together with L3HW. Layer 3 hardware offloading must be completely disabled (**switch** `l3-hw-offloading=no`) to make this feature work.
-- **FW** - The feature requires `l3-hw-offloading=no` for a given **switch port**. On the **switch** level, `l3-hw-offloading=yes`.
+- **HW** - 该功能受支持并卸载到硬件。
+- **CPU** - 该功能受支持，但由软件（CPU）执行。
+- **N/A** - 该功能不能与 L3HW 同时使用。必须完全禁用三层硬件卸载（**switch** `l3-hw-offloading=no`）才能使该功能生效。
+- **FW** - 该功能要求给定的 **switch 端口** 使用 `l3-hw-offloading=no`。在 **switch** 级别，使用 `l3-hw-offloading=yes`。
 
 | Feature | Support | Comments | Release |
 | :-- | :-- | :-- | :-- |

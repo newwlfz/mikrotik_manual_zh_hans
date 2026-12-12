@@ -1,13 +1,13 @@
 ---
 title: "RADIUS"
-description: 'RADIUS enables centralized authentication and accounting for PPP, HotSpot, and other services in MikroTik RouterOS by connecting to a RADIUS server via UDP or RadSec protocol, with configurable ports, shared secrets, and service-specific settings.'
+description: "RADIUS 通过 UDP 或 RadSec 协议连接 RADIUS 服务器，为 MikroTik RouterOS 中的 PPP、HotSpot 和其他服务提供集中式认证与计费，并支持配置端口、共享密钥和各服务专属设置。"
 tags:
   - 'radius'
   - 'authentication'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/radius
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T11:49:33.698Z"
+translated_at: "2026-12-12T12:34:41.336Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -207,94 +207,93 @@ RouterOS 不支持 POD（Packet of Disconnect），即另一种执行与 Disconn
 
 注意：如果指定了 Framed-IP-Address 或 Framed-Pool，则它会覆盖默认配置中的 remote-address。
 
-- **Idle-Timeout** - Overrides idle-timeout in the default configuration.
-- **Session-Timeout** - Overrides session-timeout in the default configuration.
-- **Port-Limit** - Maximal number of simultaneous connections using the same username (overrides the shared-users property of the HotSpot user profile).
-- **Class** - Cookie. Will be included in Accounting-Request unchanged.
-- **Framed-Route** - Routes to add on the server. Format is specified in RFC 2865 (Ch. 5.22). Can be specified as many times as needed.
-- **Filter-Id** - Firewall filter chain name. It is used to make a dynamic firewall rule. Firewall chain name can have suffix .in or .out, that will install rule only for incoming or outgoing traffic. Multiple Filter-id can be provided, but only last ones for incoming and outgoing are used. For PPPs - filter rules in ppp chain that will jump to the specified chain, if a packet has come to/from the client (that means that you should first create a ppp chain and make jump rules that would put actual traffic to this chain). The same applies for HotSpot, but the rules will be created in hotspot chain.
-- **Mikrotik-Mark-Id** - Firewall mangle chain name (HotSpot only). The MikroTik RADIUS client upon receiving this attribute creates a dynamic firewall mangle rule with action=jump chain=hotspot and jump-target equal to the attribute value. Mangle chain name can have suffixes .in or .out, that will install rule only for incoming or outgoing traffic. Multiple Mark-id attributes can be provided, but only last ones for incoming and outgoing is used.
-- **Acct-Interim-Interval** - Interim-update for RADIUS client. PPP - if 0 uses the one specified in RADIUS client. HotSpot - only respected if radius-interim-update=received in HotSpot server profile.
-- **MS-MPPE-Encryption-Policy** - Require-encryption property (PPPs only).
-- **MS-MPPE-Encryption-Types** - Use-encryption property. Non-zero value means to use encryption (PPPs only).
-- **Ascend-Data-Rate** - Tx/rx data rate limitation if multiple attributes are provided, first limits tx data rate, second - rx data rate. If used together with Ascend-Xmit-Rate, specifies rx rate. 0 if unlimited. Ignored if Rate-Limit attribute is present.
-- **Ascend-Xmit-Rate** - Tx data rate limitation. It may be used to specify tx limit only instead of sending two sequential Ascend-Data-Rate attributes (in that case Ascend-Data-Rate will specify the receive rate). 0 if unlimited. Ignored if Rate-Limit attribute is present.
-- **MS-CHAP2-Success** - Auth. response if MS-CHAPv2 was used (for PPPs only).
-- **MS-MPPE-Send-Key, MS-MPPE-Recv-Key** - Encryption keys for encrypted PPPs provided by RADIUS server only if MS-CHAPv2 was used as authentication (for PPPs only).
-- **Ascend-Client-Gateway** - Client gateway for DHCP-pool HotSpot login method (HotSpot only).
-- **Mikrotik-Recv-Limit** - Total receive limit in bytes for the client.
-- **Mikrotik-Recv-Limit-Gigawords** - 4G (2^32) bytes of total receive limit (bits 32..63, when bits 0..31 are delivered in Mikrotik-Recv-Limit).
-- **Mikrotik-Xmit-Limit** - Total transmit limit in bytes for the client.
-- **Mikrotik-Xmit-Limit-Gigawords** - 4G (2^32) bytes of total transmit limit (bits 32..63, when bits 0..31 are delivered in Mikrotik-Xmit-Limit).
-- **Mikrotik-Wireless-Forward** - Does not forward the client's frames back to the wireless infrastructure if this attribute is set to "0" (Wireless only).
-- **Mikrotik-Wireless-Skip-Dot1x** - Disables 802.1x authentication for the particular wireless client if set to non-zero value (Wireless only).
-- **Mikrotik-Wireless-Enc-Algo** - WEP encryption algorithm: 0 - no encryption, 1 - 40-bit WEP, 2 - 104-bit WEP (Wireless only).
-- **Mikrotik-Wireless-Enc-Key** - WEP encryption key for the client (Wireless only).
-- **Mikrotik-Wireless-VLANID** - VLAN ID for the client (Wireless only).
-- **Mikrotik-Wireless-VLANID-type** - VLAN ID type for the client. 0 - 802.1q tag and 1 - 802.1ad tag (Wireless only).
-- **Mikrotik-Switching-Filter** - Allows creating dynamic switch rules, when authenticating clients with dot1x server.
-- **Mikrotik-Rate-Limit** - Datarate limitation for clients. Format is: rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]] from the point of view of the router (so "rx" is client upload, and "tx" is client download). All rates should be numbers with optional 'k' (1,000s) or 'M' (1,000,000s). If tx-rate is not specified, rx-rate is as tx-rate too. Same goes for tx-burst-rate and tx-burst-threshold and tx-burst-time. If both rx-burst-threshold and tx-burst-threshold are not specified (but burst-rate is specified), rx-rate and tx-rate are used as burst thresholds. If both rx-burst-time and tx-burst-time are not specified, 1s is used as default. Priority takes values 1..8, where 1 implies the highest priority, but 8 - the lowest. If rx-rate-min and tx-rate-min are not specified rx-rate and tx-rate values are used. The rx-rate-min and tx-rate-min values can not exceed rx-rate and tx-rate values.
-- **Mikrotik-Group** - Router local user group name (defined in `/user/group`) for local users; HotSpot default profile for HotSpot users; PPP default profile name for PPP users.
-- **Mikrotik-Advertise-URL** - URL of the page with advertisements that should be displayed to clients. If this attribute is specified, advertisements are enabled automatically, including transparent proxy, even if they were explicitly disabled in the corresponding user profile. Multiple attribute instances may be sent by RADIUS server to specify additional URLs which are chosen in round robin fashion.
-- **Mikrotik-Advertise-Interval** - Time interval between two adjacent advertisements. Multiple attribute instances may be sent by RADIUS server to specify additional intervals. All interval values are treated as a list and are taken one-by-one for each successful advertisement. If end of list is reached, the last value is continued to be used.
-- **WISPr-Redirection-URL** - URL, which the clients will be redirected to after successful login.
-- **WISPr-Bandwidth-Min-Up** - Minimal datarate (CIR) provided for the client upload.
-- **WISPr-Bandwidth-Min-Down** - Minimal datarate (CIR) provided for the client download.
-- **WISPr-Bandwidth-Max-Up** - Maximal datarate (MIR) provided for the client upload.
-- **WISPr-Bandwidth-Max-Down** - Maximal datarate (MIR) provided for the client download.
-- **WISPr-Session-Terminate-Time** - Time, when the user should be disconnected; in "YYYY-MM-DDThh:mm:ssTZD" form, where Y - year; M - month; D - day; T - separator symbol (must be written between date and time); h - hour (in 24 hour format); m - minute; s - second; TZD - time zone in one of these forms: "+hh:mm", "+hhmm", "-hh:mm", "-hhmm".
+- **Idle-Timeout** - 覆盖默认配置中的 idle-timeout。
+- **Session-Timeout** - 覆盖默认配置中的 session-timeout。
+- **Port-Limit** - 使用同一用户名的最大并发连接数（覆盖 HotSpot 用户配置文件的 shared-users 属性）。
+- **Class** - Cookie。将原样包含在 Accounting-Request 中。
+- **Framed-Route** - 要在服务器上添加的路由。格式在 RFC 2865（第 5.22 章）中规定。可按需指定多次。
+- **Filter-Id** - 防火墙过滤链名称。用于生成动态防火墙规则。防火墙链名称可带 .in 或 .out 后缀，此时规则仅对进入或发出的流量安装。可提供多个 Filter-id，但只使用进入和发出的最后一个。对于 PPP：ppp 链中的过滤规则会在数据包到达客户端或来自客户端时跳转到指定的链（这意味着应先创建 ppp 链，并创建跳转规则将实际流量放入该链）。HotSpot 同理，但规则将创建在 hotspot 链中。
+- **Mikrotik-Mark-Id** - 防火墙 mangle 链名称（仅 HotSpot）。MikroTik RADIUS 客户端收到该属性后会创建一条动态防火墙 mangle 规则，action=jump、chain=hotspot，jump-target 等于该属性值。Mangle 链名称可带 .in 或 .out 后缀，此时规则仅对进入或发出的流量安装。可提供多个 Mark-id 属性，但只使用进入和发出的最后一个。
+- **Acct-Interim-Interval** - RADIUS 客户端的中间更新。PPP：若为 0，则使用 RADIUS 客户端中指定的值。HotSpot：仅当 HotSpot 服务器配置文件中 radius-interim-update=received 时才生效。
+- **MS-MPPE-Encryption-Policy** - Require-encryption 属性（仅 PPP）。
+- **MS-MPPE-Encryption-Types** - Use-encryption 属性。非零值表示使用加密（仅 PPP）。
+- **Ascend-Data-Rate** - 发送/接收数据速率限制：若提供多个属性，第一个限制发送数据速率，第二个限制接收数据速率。若与 Ascend-Xmit-Rate 一起使用，则指定接收速率。0 表示不限速。若存在 Rate-Limit 属性则忽略。
+- **Ascend-Xmit-Rate** - 发送数据速率限制。可用于仅指定发送限制，而不发送两个连续的 Ascend-Data-Rate 属性（此时 Ascend-Data-Rate 将指定接收速率）。0 表示不限速。若存在 Rate-Limit 属性则忽略。
+- **MS-CHAP2-Success** - 使用 MS-CHAPv2 时的认证响应（仅 PPP）。
+- **MS-MPPE-Send-Key, MS-MPPE-Recv-Key** - 加密 PPP 的加密密钥，仅当使用 MS-CHAPv2 进行认证时由 RADIUS 服务器提供（仅 PPP）。
+- **Ascend-Client-Gateway** - 用于 DHCP-pool HotSpot 登录方式的客户端网关（仅 HotSpot）。
+- **Mikrotik-Recv-Limit** - 客户端的总接收限制，单位为字节。
+- **Mikrotik-Recv-Limit-Gigawords** - 总接收限制的 4G（2^32）字节部分（第 32..63 位，第 0..31 位在 Mikrotik-Recv-Limit 中给出）。
+- **Mikrotik-Xmit-Limit** - 客户端的总发送限制，单位为字节。
+- **Mikrotik-Xmit-Limit-Gigawords** - 总发送限制的 4G（2^32）字节部分（第 32..63 位，第 0..31 位在 Mikrotik-Xmit-Limit 中给出）。
+- **Mikrotik-Wireless-Forward** - 若该属性设为 "0"，则不将客户端的帧转发回无线基础设施（仅无线）。
+- **Mikrotik-Wireless-Skip-Dot1x** - 若设为非零值，则对特定无线客户端禁用 802.1x 认证（仅无线）。
+- **Mikrotik-Wireless-Enc-Algo** - WEP 加密算法：0 - 不加密，1 - 40 位 WEP，2 - 104 位 WEP（仅无线）。
+- **Mikrotik-Wireless-Enc-Key** - 客户端的 WEP 加密密钥（仅无线）。
+- **Mikrotik-Wireless-VLANID** - 客户端的 VLAN ID（仅无线）。
+- **Mikrotik-Wireless-VLANID-type** - 客户端的 VLAN ID 类型。0 - 802.1q 标签，1 - 802.1ad 标签（仅无线）。
+- **Mikrotik-Switching-Filter** - 在使用 dot1x 服务器认证客户端时，允许创建动态交换规则。
+- **Mikrotik-Rate-Limit** - 客户端的数据速率限制。格式为：rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]]，从路由器的角度出发（因此 "rx" 是客户端上传，"tx" 是客户端下载）。所有速率都应为数字，可带 'k'（1,000）或 'M'（1,000,000）。若未指定 tx-rate，则 tx-rate 与 rx-rate 相同。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。若 rx-burst-threshold 和 tx-burst-threshold 均未指定（但指定了 burst-rate），则使用 rx-rate 和 tx-rate 作为突发阈值。若 rx-burst-time 和 tx-burst-time 均未指定，则默认使用 1s。Priority 取值为 1..8，其中 1 表示最高优先级，8 表示最低。若未指定 rx-rate-min 和 tx-rate-min，则使用 rx-rate 和 tx-rate 的值。rx-rate-min 和 tx-rate-min 的值不能超过 rx-rate 和 tx-rate 的值。
+- **Mikrotik-Group** - 本地用户的 RouterOS 本地用户组名称（在 `/user/group` 中定义）；HotSpot 用户的 HotSpot 默认配置文件；PPP 用户的 PPP 默认配置文件名称。
+- **Mikrotik-Advertise-URL** - 应向客户端展示的广告页面 URL。若指定了该属性，则自动启用广告（包括透明代理），即使在相应用户配置文件中已显式禁用。RADIUS 服务器可发送多个属性实例以指定其他 URL，这些 URL 按轮询方式选取。
+- **Mikrotik-Advertise-Interval** - 相邻两次广告之间的时间间隔。RADIUS 服务器可发送多个属性实例以指定其他间隔。所有间隔值被视为一个列表，每次成功展示广告后依次取用一个。若到达列表末尾，则继续使用最后一个值。
+- **WISPr-Redirection-URL** - 客户端登录成功后将重定向到的 URL。
+- **WISPr-Bandwidth-Min-Up** - 为客户端上传提供的最小数据速率（CIR）。
+- **WISPr-Bandwidth-Min-Down** - 为客户端下载提供的最小数据速率（CIR）。
+- **WISPr-Bandwidth-Max-Up** - 为客户端上传提供的最大数据速率（MIR）。
+- **WISPr-Bandwidth-Max-Down** - 为客户端下载提供的最大数据速率（MIR）。
+- **WISPr-Session-Terminate-Time** - 应断开用户连接的时间；格式为 "YYYY-MM-DDThh:mm:ssTZD"，其中 Y - 年；M - 月；D - 日；T - 分隔符（必须写在日期与时间之间）；h - 小时（24 小时制）；m - 分钟；s - 秒；TZD - 时区，为以下形式之一："+hh:mm"、"+hhmm"、"-hh:mm"、"-hhmm"。
 
-The received attributes override the default ones (set in the default profile), but if an attribute is not received from the RADIUS server, the default one is to be used.  Rate-Limit takes precedence over all other ways to specify data rate for the client. Ascend data rate attributes are considered second; and WISPr attributes take the last precedence.
+收到的属性会覆盖默认属性（在默认配置文件中设置），但若未从 RADIUS 服务器收到某个属性，则使用默认值。Rate-Limit 优先于所有其他为客户端指定数据速率的方式。Ascend 数据速率属性次之；WISPr 属性的优先级最低。
 
-Here are some Rate-Limit examples:
+以下是一些 Rate-Limit 示例：
 
 - **128k** - rx-rate=128000, tx-rate=128000 (no bursts).
 - **64k/128M** - rx-rate=64000, tx-rate=128000000.
 - **64k 256k** - rx/tx-rate=64000, rx/tx-burst-rate=256000, rx/tx-burst-threshold=64000, rx/tx-burst-time=1s.
 - **64k/64k 256k/256k 128k/128k 10/10** - rx/tx-rate=64000, rx/tx-burst-rate=256000, rx/tx-burst-threshold=128000, rx/tx-burst-time=10s.
 
-### Accounting-Request packet
+### Accounting-Request 数据包 {#accounting-request-packet}
 
-The accounting request carries the same attributes as Access Request, plus these ones:
+Accounting-Request 携带与 Access-Request 相同的属性，另加以下属性：
 
-- **Acct-Status-Type** - Start, Stop, or Interim-Update.
-- **Acct-Authentic** - Either authenticated by RADIUS or Local authority (PPPs only).
-- **Class** - RADIUS server cookie, as received in Access-Accept.
-- **Acct-Delay-Time** - How long the router tries to send this Accounting-Request packet.
+- **Acct-Status-Type** - Start、Stop 或 Interim-Update。
+- **Acct-Authentic** - 由 RADIUS 或 Local authority 认证（仅适用于 PPP）。
+- **Class** - RADIUS 服务器 Cookie，即在 Access-Accept 中收到的内容。
+- **Acct-Delay-Time** - 路由器尝试发送此 Accounting-Request 数据包所持续的时间。
 
-### Stop and Interim-Update Accounting-Request packet
+### Stop 和 Interim-Update Accounting-Request 数据包 {#stop-and-interim-update-accounting-request-packet}
 
 In addition to the accounting start request, the following messages will contain the following attributes:
 
-- **Acct-Session-Time** - Connection uptime in seconds.
-- **Acct-Input-Octets** - Bytes received from the client.
-- **Acct-Input-Gigawords** - 4G (2^32) bytes received from the client (bits 32..63, when bits 0..31 are delivered in Acct-Input-Octets).
-- **Acct-Input-Packets** - Number of packets received from the client.
-- **Acct-Output-Octets** - Bytes sent to the client.
-- **Acct-Output-Gigawords** - 4G (2^32) bytes sent to the client (bits 32..63, when bits 0..31 are delivered in Acct-Output-Octets).
-- **Acct-Output-Packets** - Number of packets sent to the client.
+- **Acct-Session-Time**：连接在线时长，单位为秒。
+- **Acct-Input-Octets**：从客户端接收的字节数。
+- **Acct-Input-Gigawords**：从客户端接收的 4G（2^32）字节数（第 32..63 位，当第 0..31 位由 Acct-Input-Octets 提供时）。
+- **Acct-Input-Packets**：从客户端接收的数据包数。
+- **Acct-Output-Octets**：发送给客户端的字节数。
+- **Acct-Output-Gigawords**：发送给客户端的 4G（2^32）字节数（第 32..63 位，当第 0..31 位由 Acct-Output-Octets 提供时）。
+- **Acct-Output-Packets**：发送给客户端的数据包数。
 
 :::warning
-RADIUS accounting messages in RouterOS represent output as traffic from the client point of view, for example, for VPN user "test" output is user upload.
-
+RouterOS 中的 RADIUS 计费消息从客户端视角将 output 表示为流量；例如，对于 VPN 用户 “test”，output 即用户上传。
 :::
 
 ### **Stop Accounting-Request packet**
 
-These packets will, in addition to the Interim Update packets, have:
+除 Interim Update 数据包外，这些数据包还将包含：
 
-- **Acct-Terminate-Cause** - session termination cause (see RFC 2866 ch. 5.10)
+- **Acct-Terminate-Cause** - 会话终止原因（参见 RFC 2866 第 5.10 节）
   
   ### **Change of Authorization**
 
-RADIUS disconnect and Change of Authorization (according to RFC3576) are supported as well. These attributes may be changed by a CoA request from the RADIUS server:
+RADIUS disconnect 和 Change of Authorization（依据 RFC3576）同样受支持。RADIUS 服务器发起的 CoA 请求可以更改以下属性：
 
 - **Mikrotik-Group**
 - **Mikrotik-Recv-Limit**
 - **Mikrotik-Xmit-Limit**
 - **Mikrotik-Rate-Limit**
-- **Ascend-Data-Rate** (only if Mikrotik-Rate-Limit is not present)
-- **Ascend-XMit-Rate** (only if Mikrotik-Rate-Limit is not present)
+- **Ascend-Data-Rate** (仅当不存在 Mikrotik-Rate-Limit 时)
+- **Ascend-XMit-Rate** (仅当不存在 Mikrotik-Rate-Limit 时)
 - **Mikrotik-Mark-Id**
 - **Filter-Id**
 - **Mikrotik-Advertise-Url**
@@ -303,11 +302,11 @@ RADIUS disconnect and Change of Authorization (according to RFC3576) are support
 - **Idle-Timeout**
 - **Port-Limit**
 
-Note that it is not possible to change the IP address, the pool or routes that way - for such changes a user must be disconnected first.
+请注意，无法通过这种方式更改 IP 地址、地址池或路由；进行此类更改前，必须先断开用户连接。
 
-## MikroTik Specific RADIUS Attribute Numeric Values
+## MikroTik 专用 RADIUS 属性数值 {#mikrotik-specific-radius-attribute-numeric-values}
 
-| Name | VendorID | Value | RFC |
+| 名称 | VendorID | 值 | RFC |
 | :-- | :-- | :-- | :-- |
 | <strong>MIKROTIK_RECV_LIMIT</strong> | 14988 | 1 |  |
 | <strong>MIKROTIK_XMIT_LIMIT</strong> | 14988 | 2 |  |
@@ -340,9 +339,9 @@ Note that it is not possible to change the IP address, the pool or routes that w
 | <strong>MIKROTIK_WIRELESS_MAXSIGNAL</strong> | 14988 | 29 |  |
 | <strong>Mikrotik-Switching-Filter</strong> | 14988 | 30 |  |
 
-## All Supported Attribute Numeric Values
+## 所有支持的属性数值 {#all-supported-attribute-numeric-values}
 
-| Name                                   | VendorID | Value | RFC                           |
+| 名称                                   | VendorID | 值 | RFC                           |
 |:-- |:-- | --:|:-- |
 | **Acct-Authentic**                     |          | 45    | RFC 2866                      |
 | **Acct-Delay-Time**                    |          | 41    | RFC 2866                      |

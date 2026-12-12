@@ -7,7 +7,7 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/crs1xx-and-2xx-series-switches
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T11:49:33.698Z"
+translated_at: "2026-12-12T12:34:41.336Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -183,315 +183,315 @@ CRS 交换芯片可通过 `/interface/ethernet/switch` 控制台菜单进行配�
 | **ingress-mirroring-according-to-vlan**（*yes \| no*；默认值：**no**） |  |
 | **egress-mirror-to**（*mirror0 \| mirror1 \| none*；默认值：**none**） | 用于基于端口的出方向镜像的分析端口。 |
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **qos-scheme-precedence** (*da-based \| dscp-based \| ingress-acl-based \| pcp-based \| protocol-based \| sa-based \| vlan-based*; Default: **pcp-based, sa-based, da-based, dscp-based, protocol-based, vlan-based**) | Specifies applied QoS assignment schemes on the ingress of the port.<ul class="bullets"><li>da-based</li><li>dscp-based</li><li>ingress-acl-based</li><li>pcp-based</li><li>protocol-based</li><li>sa-based</li><li>vlan-based</li></ul> |
-| **pcp-or-dscp-based-qos-change-dei** (*yes \| no*; Default: **no**) | Enables or disables PCP or DSCP based DEI change on the port. |
-| **pcp-or-dscp-based-qos-change-pcp** (*yes \| no*; Default: **no**) | Enables or disables PCP or DSCP based PCP change on the port. |
-| **pcp-or-dscp-based-qos-change-dscp** (*yes \| no*; Default: **no**) | Enables or disables PCP or DSCP based DSCP change on the port. |
-| **dscp-based-qos-dscp-to-dscp-mapping** (*yes \| no*; Default: **yes**) | Enables or disables DSCP to internal DSCP mapping on the port. |
-| **pcp-based-qos-drop-precedence-mapping** (*PCP/DEI-range:drop-precedence*; Default: **0-15:green**) | The new value of drop precedence for the PCP/DEI to drop precedence (drop \| green \| red \| yellow) mapping. Multiple mappings are allowed separated by a comma e.g. "0-7:yellow,8-15:red". |
-| **pcp-based-qos-dscp-mapping** (*PCP/DEI-range:DEI*; Default: **0-15:0**) | The new value of DSCP for the PCP/DEI to DSCP (0..63) mapping. Multiple mappings are allowed separated by a comma e.g. "0-7:25,8-15:50". |
-| **pcp-based-qos-dei-mapping** (*PCP/DEI-range:DEI*; Default: **0-15:0**) | The new value of DEI for the PCP/DEI to DEI (0..1) mapping. Multiple mappings are allowed separated by a comma e.g. "0-7:0,8-15:1". |
-| **pcp-based-qos-pcp-mapping** (*PCP/DEI-range:DEI*; Default: **0-15:0**) | The new value of PCP for the PCP/DEI to PCP (0..7) mapping. Multiple mappings are allowed separated by a comma e.g. "0-7:3,8-15:4". |
-| **pcp-based-qos-priority-mapping** (*PCP/DEI-range:DEI*; Default: **0-15:0**) | The new value of internal priority for the PCP/DEI to priority (0..15) mapping. Multiple mappings are allowed separated by a comma e.g. "0-7:5,8-15:15". |
+| **qos-scheme-precedence** (*da-based \| dscp-based \| ingress-acl-based \| pcp-based \| protocol-based \| sa-based \| vlan-based*; 默认值：**pcp-based, sa-based, da-based, dscp-based, protocol-based, vlan-based**) | 指定在端口入方向应用的 QoS 分配方案。<ul class="bullets"><li>da-based</li><li>dscp-based</li><li>ingress-acl-based</li><li>pcp-based</li><li>protocol-based</li><li>sa-based</li><li>vlan-based</li></ul> |
+| **pcp-or-dscp-based-qos-change-dei** (*yes \| no*; 默认值：**no**) | 启用或禁用端口上基于 PCP 或 DSCP 的 DEI 修改。 |
+| **pcp-or-dscp-based-qos-change-pcp** (*yes \| no*; 默认值：**no**) | 启用或禁用端口上基于 PCP 或 DSCP 的 PCP 修改。 |
+| **pcp-or-dscp-based-qos-change-dscp** (*yes \| no*; 默认值：**no**) | 启用或禁用端口上基于 PCP 或 DSCP 的 DSCP 修改。 |
+| **dscp-based-qos-dscp-to-dscp-mapping** (*yes \| no*; 默认值：**yes**) | 启用或禁用端口上从 DSCP 到内部 DSCP 的映射。 |
+| **pcp-based-qos-drop-precedence-mapping** (*PCP/DEI-range:drop-precedence*; 默认值：**0-15:green**) | PCP/DEI 到丢弃优先级（drop \| green \| red \| yellow）映射的新丢弃优先级值。允许多个映射，用逗号分隔，例如“0-7:yellow,8-15:red”。 |
+| **pcp-based-qos-dscp-mapping** (*PCP/DEI-range:DEI*; 默认值：**0-15:0**) | PCP/DEI 到 DSCP（0..63）映射的新 DSCP 值。允许多个映射，用逗号分隔，例如“0-7:25,8-15:50”。 |
+| **pcp-based-qos-dei-mapping** (*PCP/DEI-range:DEI*; 默认值：**0-15:0**) | PCP/DEI 到 DEI（0..1）映射的新 DEI 值。允许多个映射，用逗号分隔，例如“0-7:0,8-15:1”。 |
+| **pcp-based-qos-pcp-mapping** (*PCP/DEI-range:DEI*; 默认值：**0-15:0**) | PCP/DEI 到 PCP（0..7）映射的新 PCP 值。允许多个映射，用逗号分隔，例如“0-7:3,8-15:4”。 |
+| **pcp-based-qos-priority-mapping** (*PCP/DEI-range:DEI*; 默认值：**0-15:0**) | PCP/DEI 到优先级（0..15）映射的新内部优先级值。允许多个映射，用逗号分隔，例如“0-7:5,8-15:15”。 |
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **priority-to-queue** (*priority-range:queue*; Default: **0-15:0,1:1,2:2,3:3**) | Internal priority (0..15) mapping to queue (0..7) per port. |
-| <strong>per-queue-scheduling</strong> (<em>Scheduling-type:Weight</em>; Default: <strong>wrr-group0:1,wrr-group0:2,wrr-group0:4,wrr-group0:8,wrr-group0:16,wrr-group0:32,</strong><br/><strong>wrr-group0:64,wrr-group0:128</strong>) | Set port to use either strict or weighted round robin policy for traffic shaping for each queue group; each queue is separated by a comma. |
+| **priority-to-queue** (*priority-range:queue*; 默认值：**0-15:0,1:1,2:2,3:3**) | 每个端口的内部优先级（0..15）到队列（0..7）的映射。 |
+| <strong>per-queue-scheduling</strong> (<em>Scheduling-type:Weight</em>; 默认值：<strong>wrr-group0:1,wrr-group0:2,wrr-group0:4,wrr-group0:8,wrr-group0:16,wrr-group0:32,</strong><br/><strong>wrr-group0:64,wrr-group0:128</strong>) | 为每个队列组设置端口使用严格优先级或加权轮询策略进行流量整形；每个队列用逗号分隔。 |
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| <strong>ingress-customer-tpid-override</strong> (<em>yes &#124; no</em>; Default:<strong>!ingress-customer-tpid-override</strong>) <br/><strong>ingress-customer-tpid</strong> (<em>0..10000</em>; Default: <strong>0x8100</strong>) | Ingress customer TPID override allows accepting specific frames with a custom customer tag TPID. The default value is for the tag of 802.1Q frames. |
-| <strong>egress-customer-tpid-override</strong> (<em>yes &#124; no</em>; Default: <strong>!egress-customer-tpid-override</strong>) <strong>egress-customer-tpid</strong> (<em>0..10000</em>; Default: <br/><strong>0x8100</strong>) | Egress customer TPID override allows custom identification for egress frames with a customer tag. The default value is for the tag of 802.1Q frames. |
-| <strong>ingress-service-tpid-override</strong> (<em>yes &#124; no</em>; Default: <strong>!ingress-service-tpid-override</strong>) <br/><strong>ingress-service-tpid</strong> (<em>0..10000</em>; Default: <strong>0x88A8</strong>) | Ingress service TPID override allows accepting specific frames with a custom service tag TPID. The default value is for the service tag of 802.1AD frames. |
-| <strong>egress-service-tpid-override</strong> (<em>yes &#124; no</em>; Default: <strong>!egress-service-tpid-override</strong>) <strong>egress-service-tpid</strong> (<em>0..10000</em>; Default: <br/><strong>0x88A8</strong>) | Egress service TPID override allows custom identification for egress frames with a service tag. The default value is for the service tag of 802.1AD frames. |
+| <strong>ingress-customer-tpid-override</strong> (<em>yes &#124; no</em>; 默认值：<strong>!ingress-customer-tpid-override</strong>) <br/><strong>ingress-customer-tpid</strong> (<em>0..10000</em>; 默认值：<strong>0x8100</strong>) | 入方向客户 TPID 覆盖允许接收带有自定义客户标签 TPID 的特定帧。默认值对应 802.1Q 帧的标签。 |
+| <strong>egress-customer-tpid-override</strong> (<em>yes &#124; no</em>; 默认值：<strong>!egress-customer-tpid-override</strong>) <strong>egress-customer-tpid</strong> (<em>0..10000</em>; 默认值：<br/><strong>0x8100</strong>) | 出方向客户 TPID 覆盖允许为带客户标签的出方向帧自定义标识。默认值对应 802.1Q 帧的标签。 |
+| <strong>ingress-service-tpid-override</strong> (<em>yes &#124; no</em>; 默认值：<strong>!ingress-service-tpid-override</strong>) <br/><strong>ingress-service-tpid</strong> (<em>0..10000</em>; 默认值：<strong>0x88A8</strong>) | 入方向服务 TPID 覆盖允许接收带有自定义服务标签 TPID 的特定帧。默认值对应 802.1AD 帧的服务标签。 |
+| <strong>egress-service-tpid-override</strong> (<em>yes &#124; no</em>; 默认值：<strong>!egress-service-tpid-override</strong>) <strong>egress-service-tpid</strong> (<em>0..10000</em>; 默认值：<br/><strong>0x88A8</strong>) | 出方向服务 TPID 覆盖允许为带服务标签的出方向帧自定义标识。默认值对应 802.1AD 帧的服务标签。 |
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **custom-drop-counter-includes** (*counters*; Default: **none**) | Custom include to count dropped packets for switch port custom-drop-packet counter.<ul><li><strong>device-loopback</strong></li><li><strong>fdb-hash-violation</strong></li><li><strong>exceeded-port-learn-limitation</strong></li><li><strong>dynamic-station-move</strong></li><li><strong>static-station-move</strong></li><li><strong>ufdb-source-drop</strong></li><li><strong>host-source-drop</strong></li><li><strong>unknown-host</strong></li><li><strong>ingress-vlan-filtered</strong></li></ul> |
-| **queue-custom-drop-counter0-includes** (*counters*; Default: **none**) | Custom include to count dropped packets for switch port tx-queue-custom0-drop-packet and bytes for tx-queue-custom0-drop-byte counter. <br/><ul><li><strong>red</strong></li><li><strong>yellow</strong></li><li><strong>green</strong></li><li><strong>queue0</strong></li><li><strong>...</strong></li><li><strong>queue7</strong></li></ul> |
-| **queue-custom-drop-counter1-includes** (*counters*; Default: **none**) | Custom include to count dropped packets for switch port tx-queue-custom1-drop-packet and bytes for tx-queue-custom1-drop-byte counter. <br/><ul><li><strong>red</strong></li><li><strong>yellow</strong></li><li><strong>green</strong></li><li><strong>queue0</strong></li><li><strong>...</strong></li><li><strong>queue7</strong></li></ul> |
-| **policy-drop-counter-includes** (*counters*; Default: **none**) | Custom include to count dropped packets for switch port policy-drop-packet counter.<ul><li><strong>ingress-policing</strong></li><li><strong>ingress-acl</strong></li><li><strong>egress-policing</strong></li><li><strong>egress-acl</strong></li></ul> |
+| **custom-drop-counter-includes** (*counters*; Default: **none**) | 自定义包含项，用于统计交换机端口 custom-drop-packet 计数器的丢弃数据包。<ul><li><strong>device-loopback</strong></li><li><strong>fdb-hash-violation</strong></li><li><strong>exceeded-port-learn-limitation</strong></li><li><strong>dynamic-station-move</strong></li><li><strong>static-station-move</strong></li><li><strong>ufdb-source-drop</strong></li><li><strong>host-source-drop</strong></li><li><strong>unknown-host</strong></li><li><strong>ingress-vlan-filtered</strong></li></ul> |
+| **queue-custom-drop-counter0-includes** (*counters*; Default: **none**) | 自定义包含项，用于统计交换机端口 tx-queue-custom0-drop-packet 的丢弃数据包以及 tx-queue-custom0-drop-byte 计数器的字节数。 <br/><ul><li><strong>red</strong></li><li><strong>yellow</strong></li><li><strong>green</strong></li><li><strong>queue0</strong></li><li><strong>...</strong></li><li><strong>queue7</strong></li></ul> |
+| **queue-custom-drop-counter1-includes** (*counters*; Default: **none**) | 自定义包含项，用于统计交换机端口 tx-queue-custom1-drop-packet 的丢弃数据包以及 tx-queue-custom1-drop-byte 计数器的字节数。 <br/><ul><li><strong>red</strong></li><li><strong>yellow</strong></li><li><strong>green</strong></li><li><strong>queue0</strong></li><li><strong>...</strong></li><li><strong>queue7</strong></li></ul> |
+| **policy-drop-counter-includes** (*counters*; Default: **none**) | 自定义包含项，用于统计交换机端口 policy-drop-packet 计数器的丢弃数据包。<ul><li><strong>ingress-policing</strong></li><li><strong>ingress-acl</strong></li><li><strong>egress-policing</strong></li><li><strong>egress-acl</strong></li></ul> |
 
-## Forwarding Databases
+## 转发表数据库 {#forwarding-databases}
 
 ---
 
-### Unicast FDB
+### 单播 FDB {#unicast-fdb}
 
-The unicast forwarding database supports up to 16K MAC entries.
+单播转发表最多支持 16K 条 MAC 表项。
 
-**Sub-menu:** `/interface/ethernet/switch/unicast-fdb`
+**子菜单：** `/interface/ethernet/switch/unicast-fdb`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **action** (*action*; Default: **forward**) | Action for UFDB entry:<ul class="bullets"><li>dst-drop - Packets are dropped when their destination MAC matches the entry.</li><li>dst-redirect-to-cpu - Packets are redirected to the CPU when their destination MAC matches the entry.</li><li>forward - Packets are forwarded.</li><li>src-and-dst-drop - Packets are dropped when their source MAC or destination MAC matches the entry.</li><li>src-and-dst-redirect-to-cpu - Packets are redirected to CPU when their source MAC or destination MAC matches the entry.</li><li>src-drop - Packets are dropped when their source MAC matches the entry.</li><li>src-redirect-to-cpu - Packets are redirected to the CPU when their source MAC matches the entry.</li></ul> |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables Unicast FDB entry. |
-| **isolation-profile** (*community1 \| community2 \| isolated \| promiscuous*; Default: **promiscuous**) | MAC level isolation profile. |
-| **mac-address** (*MAC address*) | The action command applies to the packet when the destination MAC or source MAC matches the entry. |
-| **mirror** (*yes \| no*; Default: **no**) | Enables or disables mirroring based on source MAC or destination MAC. |
-| **port** (*port*) | Matching port for the Unicast FDB entry. |
-| **qos-group** (*none*; Default: **none**) | Defined QoS group from the QoS group menu. |
-| **svl** (*yes \| no*; Default: **no**) | Unicast FDB learning mode:<ul class="bullets"><li>Shared VLAN Learning (svl) - learning/lookup is based on MAC addresses - not on VLAN IDs.</li><li>Independent VLAN Learning (ivl) - learning/lookup is based on both MAC addresses and VLAN IDs.</li></ul> |
-| **vlan-id** (*0..4095*) | Unicast FDB lookup/learning VLAN id. |
+| **action** (*action*；默认：**forward**) | UFDB 条目的动作：<ul class="bullets"><li>dst-drop - 当数据包的目标 MAC 与该条目匹配时，丢弃数据包。</li><li>dst-redirect-to-cpu - 当数据包的目标 MAC 与该条目匹配时，将数据包重定向到 CPU。</li><li>forward - 转发数据包。</li><li>src-and-dst-drop - 当数据包的源 MAC 或目标 MAC 与该条目匹配时，丢弃数据包。</li><li>src-and-dst-redirect-to-cpu - 当数据包的源 MAC 或目标 MAC 与该条目匹配时，将数据包重定向到 CPU。</li><li>src-drop - 当数据包的源 MAC 与该条目匹配时，丢弃数据包。</li><li>src-redirect-to-cpu - 当数据包的源 MAC 与该条目匹配时，将数据包重定向到 CPU。</li></ul> |
+| **disabled** (*yes \| no*；默认：**no**) | 启用或禁用单播 FDB 条目。 |
+| **isolation-profile** (*community1 \| community2 \| isolated \| promiscuous*；默认：**promiscuous**) | MAC 层隔离配置。 |
+| **mac-address** (*MAC address*) | 当目标 MAC 或源 MAC 与该条目匹配时，action 命令会应用于该数据包。 |
+| **mirror** (*yes \| no*；默认：**no**) | 启用或禁用基于源 MAC 或目标 MAC 的镜像。 |
+| **port** (*port*) | 单播 FDB 条目的匹配端口。 |
+| **qos-group** (*none*；默认：**none**) | 来自 QoS group 菜单的已定义 QoS 组。 |
+| **svl** (*yes \| no*；默认：**no**) | 单播 FDB 学习模式：<ul class="bullets"><li>共享 VLAN 学习（svl） - 学习和查找基于 MAC 地址，而不是 VLAN ID。</li><li>独立 VLAN 学习（ivl） - 学习和查找同时基于 MAC 地址和 VLAN ID。</li></ul> |
+| **vlan-id** (*0..4095*) | 单播 FDB 查找/学习的 VLAN ID。 |
 
-### Multicast FDB
+### 组播 FDB {#multicast-fdb}
 
-CRS125 switch-chip supports up to 1024 entries in the MFDB for multicast forwarding. For each multicast packet, destination MAC or destination IP lookup is performed in the MFDB. MFDB entries are not automatically learned and can only be configured.
+CRS125 交换芯片在 MFDB 中最多支持 1024 个条目，用于组播转发。对于每个组播数据包，会在 MFDB 中执行目标 MAC 或目标 IP 查找。MFDB 条目不会自动学习，只能手动配置。
 
-**Sub-menu:** `/interface/ethernet/switch/multicast-fdb`
+**子菜单：** `/interface/ethernet/switch/multicast-fdb`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (*X.X.X.X \| XX:XX:XX:XX:XX:XX*) | Matching IP address or MAC address for multicast packets. |
-| **bypass-vlan-filter** (*yes \| no*; Default: **no**) | Allows bypassing VLAN filtering for matching multicast packets. |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables Multicast FDB entry. |
-| **ports** (*ports*) | Member ports for multicast traffic. |
-| **qos-group** (*none*; Default: **none**) | Defined QoS group from QoS group menu. |
-| **svl** (*yes \| no*; Default: **no**) | Multicast FDB learning mode:<ul class="bullets"><li>Shared VLAN Learning (svl) - learning/lookup is based on MAC addresses - not on VLAN IDs.</li><li>Independent VLAN Learning (ivl) - learning/lookup is based on both MAC addresses and VLAN IDs.</li></ul> |
-| **vlan-id** (*0..4095*; Default: **0**) | Multicast FDB lookup VLAN ID. If the VLAN learning mode is IVL, VLAN id is lookup id, otherwise VLAN id = 0. |
+| **address** (*X.X.X.X \| XX:XX:XX:XX:XX:XX*) | 用于匹配组播数据包的 IP 地址或 MAC 地址。 |
+| **bypass-vlan-filter** (*yes \| no*；默认：**no**) | 允许对匹配的组播数据包绕过 VLAN 过滤。 |
+| **disabled** (*yes \| no*；默认：**no**) | 启用或禁用组播 FDB 表项。 |
+| **ports** (*ports*) | 组播流量的成员端口。 |
+| **qos-group** (*none*；默认：**none**) | 在 QoS group 菜单中定义的 QoS 组。 |
+| **svl** (*yes \| no*；默认：**no**) | 组播 FDB 学习模式：<ul class="bullets"><li>共享 VLAN 学习（svl）：学习/查找基于 MAC 地址，而不是 VLAN ID。</li><li>独立 VLAN 学习（ivl）：学习/查找同时基于 MAC 地址和 VLAN ID。</li></ul> |
+| **vlan-id** (*0..4095*；默认：**0**) | 组播 FDB 查找 VLAN ID。如果 VLAN 学习模式为 IVL，则 VLAN ID 为查找 ID；否则 VLAN ID = 0。 |
 
-### Reserved FDB
+### 保留 FDB {#reserved-fdb}
 
-Cloud Router Switch supports 256 RFDB entries. Each RFDB entry can store either a Layer2 unicast or multicast MAC address with specific commands.
+Cloud Router Switch 支持 256 个 RFDB 表项。每个 RFDB 表项均可通过特定命令存储一个二层单播或组播 MAC 地址。
 
-**Sub-menu:** `/interface/ethernet/switch/reserved-fdb`
+**子菜单：** `/interface/ethernet/switch/reserved-fdb`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **action** (*copy-to-cpu \| drop \| forward \| redirect-to-cpu*; Default: **forward**) | Action for RFDB entry:<ul class="bullets"><li>copy-to-cpu - Packets are copied to the CPU when their destination MAC matches the entry.</li><li>drop - Packets are dropped when their destination MAC matches the entry.</li><li>forward - Packets are forwarded when their destination MAC matches the entry.</li><li>redirect-to-cpu - Packets are redirected to the CPU when their destination MAC matches the entry.</li></ul> |
-| **bypass-ingress-port-policing** (*yes \| no*; Default: **no**) | Allows bypassing Ingress Port Policer for matching packets. |
-| **bypass-ingress-vlan-filter** (*yes \| no*; Default: **no**) | Allows bypassing VLAN filtering for matching packets. |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables Reserved FDB entry. |
-| **mac-address** (*MAC address*; Default: **00:00:00:00:00:00**) | Matching MAC address for Reserved FDB entry. |
-| **qos-group** (*none*; Default: **none**) | Defined QoS group from QoS group menu. |
+| **action** (*copy-to-cpu \| drop \| forward \| redirect-to-cpu*；默认：**forward**) | RFDB 表项的操作：<ul class="bullets"><li>copy-to-cpu - 当数据包的目的 MAC 地址与该表项匹配时，将数据包复制到 CPU。</li><li>drop - 当数据包的目的 MAC 地址与该表项匹配时，丢弃数据包。</li><li>forward - 当数据包的目的 MAC 地址与该表项匹配时，转发数据包。</li><li>redirect-to-cpu - 当数据包的目的 MAC 地址与该表项匹配时，将数据包重定向到 CPU。</li></ul> |
+| **bypass-ingress-port-policing** (*yes \| no*；默认：**no**) | 允许匹配的数据包绕过 Ingress Port Policer。 |
+| **bypass-ingress-vlan-filter** (*yes \| no*；默认：**no**) | 允许匹配的数据包绕过 VLAN 过滤。 |
+| **disabled** (*yes \| no*；默认：**no**) | 启用或禁用 Reserved FDB 表项。 |
+| **mac-address** (*MAC 地址*；默认：**00:00:00:00:00:00**) | 用于 Reserved FDB 表项的匹配 MAC 地址。 |
+| **qos-group** (*none*；默认：**none**) | 在 QoS group 菜单中定义的 QoS 组。 |
 
 ## VLAN
 
 ---
 
-### VLAN Table
+### VLAN 表 {#vlan-table}
 
-The VLAN table supports 4096 VLAN entries for storing VLAN member information as well as other VLAN information such as QoS, isolation, forced VLAN, learning, and mirroring.
+VLAN 表支持 4096 个 VLAN 表项，用于存储 VLAN 成员信息以及 QoS、隔离、强制 VLAN、学习和镜像等其他 VLAN 信息。
 
-**Sub-menu:** `/interface/ethernet/switch/vlan`
+**子菜单：** `/interface/ethernet/switch/vlan`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Indicates whether the VLAN entry is disabled. Only the enabled entry is applied to the lookup process and forwarding decision. |
-| **flood** (*yes \| no*; Default: **no**) | Enables or disables forced VLAN flooding per VLAN. If the feature is enabled, the result of the destination MAC lookup in the UFDB or MFDB is ignored, <br/>and the packet is forced to flood in the VLAN. |
-| **ingress-mirror** (*yes \| no*; Default: **no**) | Enables the ingress mirror per VLAN to support the VLAN-based mirror function. |
-| **learn** (*yes \| no*; Default: **yes**) | Enables or disables source MAC learning for VLAN. |
-| **ports** (*ports*) | Member ports of the VLAN. |
-| **qos-group** (*none*; Default: **none**) | Defined QoS group from the QoS group menu. |
-| **svl** (*yes \| no*; Default: **no**) | FDB lookup mode for lookup in UFDB and MFDB.<ul class="bullets"><li>Shared VLAN Learning (svl) - learning/lookup is based on MAC addresses - not on VLAN IDs.</li><li>Independent VLAN Learning (ivl) - learning/lookup is based on both MAC addresses and VLAN IDs.</li></ul> |
-| **vlan-id** (*0..4095*) | VLAN ID of the VLAN member entry. |
+| **disabled**（*yes \| no*；默认值：**no**） | 指示该 VLAN 条目是否已禁用。仅启用的条目会应用于查找过程和转发决策。 |
+| **flood**（*yes \| no*；默认值：**no**） | 启用或禁用每个 VLAN 的强制 VLAN 泛洪。启用该功能后，将忽略在 UFDB 或 MFDB 中进行目标 MAC 查找的结果，<br/>并强制数据包在该 VLAN 内泛洪。 |
+| **ingress-mirror**（*yes \| no*；默认值：**no**） | 启用每个 VLAN 的入口镜像，以支持基于 VLAN 的镜像功能。 |
+| **learn**（*yes \| no*；默认值：**yes**） | 启用或禁用 VLAN 的源 MAC 学习。 |
+| **ports**（*ports*） | VLAN 的成员端口。 |
+| **qos-group**（*none*；默认值：**none**） | 在 QoS group 菜单中定义的 QoS 组。 |
+| **svl**（*yes \| no*；默认值：**no**） | 用于在 UFDB 和 MFDB 中查找的 FDB 查找模式。<ul class="bullets"><li>共享 VLAN 学习（svl）——学习/查找基于 MAC 地址，而不是 VLAN ID。</li><li>独立 VLAN 学习（ivl）——学习/查找同时基于 MAC 地址和 VLAN ID。</li></ul> |
+| **vlan-id**（*0..4095*） | VLAN 成员条目的 VLAN ID。 |
 
 ### Egress VLAN Tag
 
-Egress packets can be assigned different VLAN tag formats. The VLAN tags can be removed, added, or left as is when the packet is sent to the egress port (destination port). Each port has dedicated control of the egress VLAN tag format. The tag formats include:
+出口数据包可以分配不同的 VLAN 标签格式。当数据包发送到出口端口（目的端口）时，可以移除、添加 VLAN 标签，或保持原样。每个端口都独立控制出口 VLAN 标签格式。标签格式包括：
 
-- Untagged
-- Tagged
-- Unmodified
+- 未标记
+- 已标记
+- 未修改
 
-The Egress VLAN Tag table includes 4096 entries for VLAN tagging selection.
+Egress VLAN Tag 表包含 4096 个条目，用于 VLAN 标记选择。
 
-**Sub-menu:** `/interface/ethernet/switch/egress-vlan-tag`
+**子菜单：** `/interface/ethernet/switch/egress-vlan-tag`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables the Egress VLAN Tag table entry. |
-| **tagged-ports** (*ports*) | Ports that are tagged in egress. |
-| **vlan-id** (*0..4095*) | VLAN ID which is tagged in egress. |
+| **disabled**（*yes \| no*；默认值：**no**） | 启用或禁用 Egress VLAN Tag 表项。 |
+| **tagged-ports** (*ports*) | 在出方向打标签的端口。 |
+| **vlan-id** (*0..4095*) | 在出方向打标签的 VLAN ID。 |
 
-### Ingress/Egress VLAN Translation
+### 入方向/出方向 VLAN 转换 {#ingressegress-vlan-translation}
 
-The Ingress VLAN Translation table allows for up to 15 entries for each port. One or multiple fields can be selected from the packet header for lookup in the Ingress VLAN Translation table. The S-VLAN or C-VLAN or both configured in the first matched entry are assigned to the packet.
+入方向 VLAN 转换表最多支持每个端口 15 个条目。可以从数据包头部选择一个或多个字段，用于在入方向 VLAN 转换表中查找。第一个匹配条目中配置的 S-VLAN 或 C-VLAN（或两者）将分配给该数据包。
 
-**Sub-menu:** `/interface/ethernet/switch/ingress-vlan-translation, /interface/ethernet/switch/egress-vlan-translation`
+**子菜单：** `/interface/ethernet/switch/ingress-vlan-translation, /interface/ethernet/switch/egress-vlan-translation`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **customer-dei** (*0..1*; Default: **none**) | Matching DEI of the customer tag. |
-| **customer-pcp** (*0..7*; Default: **none**) | Matching PCP of the customer tag. |
-| **customer-vid** (*0..4095*; Default: **none**) | Matching the VLAN ID of the customer tag. |
-| **customer-vlan-format** (*any \| priority-tagged-or-tagged \| tagged \| untagged-or-tagged*; Default:**any**) | Type of frames with customer tag for which VLAN translation rule is valid. |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables VLAN translation entry. |
-| **new-customer-vid** (*0..4095*; Default: **none**) | The new customer VLAN ID replaces the matching customer VLAN ID. If set to 4095 and ingress VLAN translation is used, then traffic is dropped. |
-| **new-service-vid** (*0..4095*; Default: **none**) | The new service VLAN ID replaces the matching service VLAN ID. |
-| **pcp-propagation** (*yes \| no*; Default: **no**) | Enables or disables PCP propagation.<ul class="bullets"><li>If the port type is Edge, the customer PCP is copied from the service PCP.</li><li>If the port type is Network, the service PCP is copied from the customer PCP.</li></ul> |
-| **ports** (*ports*) | Matching switch ports for VLAN translation rule. |
-| **protocol** (*protocols*; Default: **none**) | Matching Ethernet protocol. *(only for Ingress VLAN Translation)* |
-| **sa-learning** (*yes \| no*; Default: **no**) | Enables or disables source MAC learning after VLAN translation. *(only for Ingress VLAN Translation)* |
-| **service-dei** (*0..1*; Default: **none**) | Matching DEI of the service tag. |
-| **service-pcp** (*0..7*; Default: **none**) | Matching PCP of the service tag. |
-| **service-vid** (*0..4095*; Default: **none**) | Matching VLAN ID of the service tag. |
-| **service-vlan-format** (*any \| priority-tagged-or-tagged \| tagged \| untagged-or-tagged*; Default:**any**) | Type of frames with service tag for which VLAN translation rule is valid. |
+| **customer-dei** (*0..1*; 默认：**none**) | 匹配客户标签的 DEI。 |
+| **customer-pcp** (*0..7*; 默认：**none**) | 匹配客户标签的 PCP。 |
+| **customer-vid** (*0..4095*; 默认：**none**) | 匹配客户标签的 VLAN ID。 |
+| **customer-vlan-format** (*any \| priority-tagged-or-tagged \| tagged \| untagged-or-tagged*; 默认：**any**) | VLAN 转换规则所适用的、带客户标签的帧类型。 |
+| **disabled** (*yes \| no*; 默认：**no**) | 启用或禁用 VLAN 转换条目。 |
+| **new-customer-vid** (*0..4095*; 默认：**none**) | 新的客户 VLAN ID 将替换匹配的客户 VLAN ID。如果设置为 4095 且使用入方向 VLAN 转换，则丢弃流量。 |
+| **new-service-vid** (*0..4095*; 默认：**none**) | 新的服务 VLAN ID 将替换匹配的服务 VLAN ID。 |
+| **pcp-propagation** (*yes \| no*; 默认：**no**) | 启用或禁用 PCP 传播。<ul class="bullets"><li>如果端口类型为 Edge，则从服务 PCP 复制客户 PCP。</li><li>如果端口类型为 Network，则从客户 PCP 复制服务 PCP。</li></ul> |
+| **ports** (*ports*) | VLAN 转换规则匹配的交换机端口。 |
+| **protocol** (*protocols*; 默认：**none**) | 匹配以太网协议。*（仅适用于入方向 VLAN 转换）* |
+| **sa-learning** (*yes \| no*; 默认：**no**) | 启用或禁用 VLAN 转换后的源 MAC 学习。*（仅适用于入方向 VLAN 转换）* |
+| **service-dei** (*0..1*; 默认：**none**) | 匹配服务标签的 DEI。 |
+| **service-pcp** (*0..7*; 默认：**none**) | 匹配服务标签的 PCP。 |
+| **service-vid** (*0..4095*; 默认：**none**) | 匹配服务标签的 VLAN ID。 |
+| **service-vlan-format** (*any \| priority-tagged-or-tagged \| tagged \| untagged-or-tagged*; 默认：**any**) | VLAN 转换规则所适用的、带服务标签的帧类型。 |
 
-Below is a table of traffic that triggers a rule that has a certain VLAN format set; note that traffic that is tagged with VLAN ID 0 is a special case that is also taken into account.
+下表列出了会触发已设置特定 VLAN 格式的规则的流量；请注意，带有 VLAN ID 0 标签的流量属于特殊情况，也会被纳入考虑。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **any** | Accepts:<ul><li>Untagged traffic</li><li>Tagged traffic</li><li>Tagged traffic with priority set</li><li>VLAN 0 traffic</li><li>VLAN 0 traffic with priority set</li></ul> |
-| **priority-tagged-or-tagged** | Accepts:<ul><li>Tagged traffic</li><li>Tagged traffic with priority set</li><li>VLAN 0 traffic</li><li>VLAN 0 traffic with priority set</li></ul> |
-| **tagged** | Accepts:<ul><li>Tagged traffic</li><li>Tagged traffic with priority set</li></ul> |
-| **untagged-or-tagged** | Accepts:<ul><li>Untagged traffic</li><li>Tagged traffic</li><li>Tagged traffic with priority set</li></ul> |
+| **any** | 接受：<ul><li>未标记流量</li><li>已标记流量</li><li>带优先级设置的已标记流量</li><li>VLAN 0 流量</li><li>带优先级设置的 VLAN 0 流量</li></ul> |
+| **priority-tagged-or-tagged** | 接受：<ul><li>已标记流量</li><li>带优先级设置的已标记流量</li><li>VLAN 0 流量</li><li>带优先级设置的 VLAN 0 流量</li></ul> |
+| **tagged** | 接受：<ul><li>已标记流量</li><li>带优先级设置的已标记流量</li></ul> |
+| **untagged-or-tagged** | 接受：<ul><li>未标记流量</li><li>已标记流量</li><li>带优先级设置的已标记流量</li></ul> |
 
 :::danger
-If `VLAN-format` is set to `any`, then `customer-vid``/``service-vid` set to `0` will trigger the switch rule with VLAN 0 traffic. In this case, the switch rule will be looking for untagged traffic or traffic with a VLAN 0 tag, and only `untagged-or-tagged` will filter out VLAN 0 traffic.
+如果将 `VLAN-format` 设置为 `any`，那么将 `customer-vid``/``service-vid` 设置为 `0` 会以 VLAN 0 流量触发交换规则。此时，交换规则会查找未标记流量或带有 VLAN 0 标记的流量，并且只有 `untagged-or-tagged` 会过滤掉 VLAN 0 流量。
 :::
 
-### Protocol Based VLAN
+### 基于协议的 VLAN {#protocol-based-vlan}
 
-The Protocol Based VLAN table is used to assign VID and QoS attributes to related protocol packets per port.
+Protocol Based VLAN 表用于按端口为相关协议数据包分配 VID 和 QoS 属性。
 
-**Sub-menu:** `/interface/ethernet/switch/protocol-based-vlan`
+**子菜单：** `/interface/ethernet/switch/protocol-based-vlan`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables Protocol Based VLAN entry. |
-| **frame-type** (*ethernet \| llc \| rfc-1042*; Default: **ethernet**) | Encapsulation type of the matching frames. |
-| **new-customer-vid** (*0..4095*; Default: **0**) | The new customer VLAN ID replaces the original customer VLAN ID for the specified protocol. If set to 4095, then traffic is dropped. |
-| **new-service-vid** (*0..4095*; Default: **0**) | The new service VLAN ID replaces the original service VLAN ID for the specified protocol. |
-| **ports** (*ports*) | Matching switch ports for Protocol-based VLAN rule. |
-| **protocol** (*protocol*; Default: **0**) | Matching protocol for Protocol-based VLAN rule. |
-| **qos-group** (*none*; Default: **none**) | Defined QoS group from the QoS group menu. |
-| **set-customer-vid-for** (*all \| none \| tagged \| untagged-or-priority-tagged*; Default: **all**) | Customer VLAN ID assignment command for different packet types. |
-| **set-qos-for** (*all \| none \| tagged \| untagged-or-priority-tagged*; Default: **none**) | Frame type for which QoS assignment command applies. |
-| **set-service-vid-for** (*all \| none \| tagged \| untagged-or-priority-tagged*; Default: **all**) | Service VLAN ID assignment command for different packet types. |
+| **disabled**（*yes \| no*；默认值：**no**） | 启用或禁用基于协议的 VLAN 条目。 |
+| **frame-type**（*ethernet \| llc \| rfc-1042*；默认值：**ethernet**） | 匹配帧的封装类型。 |
+| **new-customer-vid**（*0..4095*；默认值：**0**） | 新的客户 VLAN ID 将替换指定协议的原始客户 VLAN ID。如果设置为 4095，则丢弃流量。 |
+| **new-service-vid**（*0..4095*；默认值：**0**） | 新的服务 VLAN ID 将替换指定协议的原始服务 VLAN ID。 |
+| **ports**（*ports*） | 基于协议的 VLAN 规则所匹配的交换机端口。 |
+| **protocol**（*protocol*；默认值：**0**） | 基于协议的 VLAN 规则所匹配的协议。 |
+| **qos-group**（*none*；默认值：**none**） | 从 QoS 组菜单中定义的 QoS 组。 |
+| **set-customer-vid-for**（*all \| none \| tagged \| untagged-or-priority-tagged*；默认值：**all**） | 针对不同数据包类型的客户 VLAN ID 分配命令。 |
+| **set-qos-for**（*all \| none \| tagged \| untagged-or-priority-tagged*；默认值：**none**） | 适用 QoS 分配命令的帧类型。 |
+| **set-service-vid-for**（*all \| none \| tagged \| untagged-or-priority-tagged*；默认值：**all**） | 针对不同数据包类型的服务 VLAN ID 分配命令。 |
 
-### MAC Based VLAN
+### 基于 MAC 的 VLAN {#mac-based-vlan}
 
-MAC Based VLAN table is used to assign a VLAN based on the source MAC.
+基于 MAC 的 VLAN 表用于根据源 MAC 地址分配 VLAN。
 
-**Sub-menu:** `/interface/ethernet/switch/mac-based-vlan`
+**子菜单：** `/interface/ethernet/switch/mac-based-vlan`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables MAC Based VLAN entry. |
-| **new-customer-vid** (*0..4095*; Default: **0**) | The new customer VLAN ID replaces the original service VLAN ID for matched packets. If set to 4095, then traffic is dropped. |
-| **new-service-vid** (*0..4095*; Default: **0**) | The new service VLAN ID replaces the original service VLAN ID for matched packets. |
-| **src-mac-address** (*MAC address*) | Matching source MAC address for MAC based VLAN rule. |
+| **disabled** (*yes \| no*；默认：**no**) | 启用或禁用 MAC Based VLAN 条目。 |
+| **new-customer-vid** (*0..4095*；默认：**0**) | 对于匹配的数据包，新的 customer VLAN ID 将替换原有的 service VLAN ID。若设为 4095，则丢弃流量。 |
+| **new-service-vid** (*0..4095*；默认：**0**) | 对于匹配的数据包，新的 service VLAN ID 将替换原有的 service VLAN ID。 |
+| **src-mac-address** (*MAC 地址*) | MAC Based VLAN 规则所匹配的源 MAC 地址。 |
 
 :::warning
-All CRS1xx/2xx series switches support up to 1024 MAC Based VLAN table entries.
+所有 CRS1xx/2xx 系列交换机最多支持 1024 条 MAC Based VLAN 表条目。
 :::
 
-### 1:1 VLAN Switching
+### 1:1 VLAN 交换 {#11-vlan-switching}
 
-1:1 VLAN switching can be used to replace the regular L2 bridging for matched packets. When a packet hits a 1:1 VLAN switching table entry, the destination port information in the entry is assigned to the packet. The matched destination information in the UFDB and MFDB entries no longer applies to the packet.
+1:1 VLAN 交换可用于替代匹配数据包的传统 L2 桥接。当数据包命中 1:1 VLAN 交换表项时，该表项中的目标端口信息会分配给该数据包。UFDB 和 MFDB 表项中匹配的目标信息不再应用于该数据包。
 
-**Sub-menu:** `/interface/ethernet/switch/one2one-vlan-switching`
+**子菜单：** `/interface/ethernet/switch/one2one-vlan-switching`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **customer-vid** (*0..4095*; Default: **0**) | Matching customer VLAN id for 1:1 VLAN switching. |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables the 1:1 VLAN switching table entry. |
-| **dst-port** (*port*) | Destination port for matched 1:1 VLAN switching packets. |
-| **service-vid** (*0..4095*; Default: **0**) | Matching customer VLAN id for 1:1 VLAN switching. |
+| **customer-vid** (*0..4095*; 默认：**0**) | 用于 1:1 VLAN 交换的匹配客户 VLAN ID。 |
+| **disabled** (*yes \| no*; 默认：**no**) | 启用或禁用 1:1 VLAN 交换表项。 |
+| **dst-port** (*port*) | 匹配的 1:1 VLAN 交换数据包的目标端口。 |
+| **service-vid** (*0..4095*; 默认：**0**) | 用于 1:1 VLAN 交换的匹配客户 VLAN ID。 |
 
 ## Port Isolation/Leakage
 
 ---
 
-The CRS switches support flexible multi-level isolation features, which can be used for user access control, traffic engineering and advanced security and network management. The isolation features provide an organized fabric structure allowing the user to easily program and control the access by port, MAC address, VLAN, protocol, flow, and frame type. The following isolation and leakage features are supported:
+CRS 交换机支持灵活的多级隔离功能，可用于用户访问控制、流量工程以及高级安全和网络管理。这些隔离功能提供有序的交换架构，使用户能够按端口、MAC 地址、VLAN、协议、流和帧类型轻松配置并控制访问。支持以下隔离和泄漏功能：
 
-- Port-level isolation
-- MAC-level isolation
-- VLAN-level isolation
-- Protocol-level isolation
-- Flow-level isolation
-- Free combination of the above
+- 端口级隔离
+- MAC 级隔离
+- VLAN 级隔离
+- 协议级隔离
+- 流级隔离
+- 上述功能的自由组合
 
-Port-level isolation supports different control schemes on the source port and destination port. Each entry can be programmed with access control for either the source port or the destination port.
+端口级隔离支持在源端口和目标端口上使用不同的控制方案。每个条目均可配置为对源端口或目标端口进行访问控制。
 
-- When the entry is programmed with source port access control, the entry is.
+- 当条目配置为源端口访问控制时，该条目为。
 
-applied to the ingress packets.
+应用于入站数据包。
 
-- When the entry is programmed with destination port access control, the entry
+- 当条目配置了目的端口访问控制时，该条目
 
-is applied to the egress packets.
+将应用于出站数据包。
 
-Port leakage allows bypassing egress VLAN filtering on the port. A leaky port is allowed to access other ports for various applications such as security, network control, and management. Note: When both isolation and leakage are applied to the same port, the port is isolated.
+端口泄漏允许绕过端口上的出站 VLAN 过滤。允许泄漏端口访问其他端口，以用于安全、网络控制和管理等各类应用。注意：当同一端口同时应用隔离和泄漏时，该端口将被隔离。
 
-**Sub-menu:** `/interface/ethernet/switch/port-isolation`
+**子菜单：** `/interface/ethernet/switch/port-isolation`
 
-**Sub-menu:** `/interface/ethernet/switch/port-leakage`
+**子菜单：** `/interface/ethernet/switch/port-leakage`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables port isolation/leakage entry. |
-| **flow-id** (*0..63*; Default: **none**) |  |
-| **forwarding-type** (*bridged; routed*; Default: **bridged,routed**) | Matching traffic forwarding type on Cloud Router Switch. |
-| **mac-profile** (*community1 \| community2 \| isolated \| promiscuous*; Default: **none**) | Matching MAC isolation/leakage profile. |
-| **port-profile** (*0..31*; Default: **none**) | Matching Port isolation/leakage profile. |
-| **ports** (*ports*; Default: **none**) | Isolated/leaked ports. |
-| **protocol-type** (*arp; nd; dhcpv4; dhcpv6; ripv1*; Default: **arp,nd,dhcpv4,dhcpv6,ripv1**) | Included protocols for isolation/leakage. |
-| **registration-status** (*known; unknown*; Default: **known,unknown**) | Registration status for matching packets. Known ones are present in UFDB and MFDB, and unknown ones are not. |
-| **traffic-type** (*unicast; multicast; broadcast*; Default: **unicast,multicast,broadcast**) | Matching traffic type. |
-| **type** (*dst \| src*; Default: **src**) | Lookup type of the isolation/leakage entry:<ul class="bullets"><li>src - Entry applies to ingress packets of the ports.</li><li>dst - Entry applies to egress packets of the ports.</li></ul> |
-| **vlan-profile** (*community1 \| community2 \| isolated \| promiscuous*; Default: **none**) | Matching VLAN isolation/leakage profile. |
+| **disabled**（*yes \| no*；默认：**no**） | 启用或禁用端口隔离/泄漏条目。 |
+| **flow-id**（*0..63*；默认：**none**） |  |
+| **forwarding-type**（*bridged; routed*；默认：**bridged,routed**） | 匹配 Cloud Router Switch 上的流量转发类型。 |
+| **mac-profile**（*community1 \| community2 \| isolated \| promiscuous*；默认：**none**） | 匹配的 MAC 隔离/泄漏配置文件。 |
+| **port-profile**（*0..31*；默认：**none**） | 匹配的端口隔离/泄漏配置文件。 |
+| **ports**（*ports*；默认：**none**） | 隔离/泄漏的端口。 |
+| **protocol-type**（*arp; nd; dhcpv4; dhcpv6; ripv1*；默认：**arp,nd,dhcpv4,dhcpv6,ripv1**） | 隔离/泄漏包含的协议。 |
+| **registration-status**（*known; unknown*；默认：**known,unknown**） | 匹配数据包的注册状态。known 表示该数据包存在于 UFDB 和 MFDB 中，unknown 表示不存在。 |
+| **traffic-type**（*unicast; multicast; broadcast*；默认：**unicast,multicast,broadcast**） | 匹配的流量类型。 |
+| **type**（*dst \| src*；默认：**src**） | 隔离/泄漏条目的查找类型：<ul class="bullets"><li>src - 该条目适用于端口的入方向数据包。</li><li>dst - 该条目适用于端口的出方向数据包。</li></ul> |
+| **vlan-profile**（*community1 \| community2 \| isolated \| promiscuous*；默认：**none**） | 匹配的 VLAN 隔离/泄漏配置文件。 |
 
 ## Trunking
 
 ---
 
-Trunking in the Cloud Router Switches provides static link aggregation groups with hardware automatic failover and load balancing. IEEE802.3ad and IEEE802.1ax compatible Link Aggregation Control Protocol is not supported. Up to 8 Trunk groups are supported with up to 8 Trunk member ports per Trunk group. CRS Port Trunking calculates transmit-hash based on all of the following parameters: L2 src-dst MAC + L3 src-dst IP + L4 src-dst Port.
+Cloud Router Switch 中的 Trunking 提供静态链路聚合组，并具备硬件自动故障转移和负载均衡能力。不支持与 IEEE802.3ad 和 IEEE802.1ax 兼容的链路聚合控制协议。最多支持 8 个 Trunk 组，每个 Trunk 组最多支持 8 个 Trunk 成员端口。CRS 端口 Trunking 根据以下全部参数计算发送哈希：L2 源-目的 MAC + L3 源-目的 IP + L4 源-目的端口。
 
-**Sub-menu:** `/interface/ethernet/switch/trunk`
+**子菜单：** `/interface/ethernet/switch/trunk`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables port trunking entry. |
-| **member-ports** (*ports*) | Member ports of the Trunk group. |
-| **name** (*string value*; Default: **trunkX**) | Name of the Trunk group. |
+| **disabled**（*yes \| no*；默认值：**no**） | 启用或禁用端口聚合（trunking）条目。 |
+| **member-ports**（*ports*） | Trunk 组的成员端口。 |
+| **name**（*string value*；默认值：**trunkX**） | Trunk 组的名称。 |
 
-## Quality of Service
+## 服务质量 {#quality-of-service}
 
 ---
 
 ### Shaper
 
-Traffic shaping restricts the rate and burst size of the flow which is transmitted out from the interface. The shaper is implemented by a token bucket. If the packet exceeds the maximum rate or the burst size, which means not enough tokens for the packet, the packet is stored in the buffer until there are enough tokens to transmit it.
+流量整形（traffic shaping）用于限制从接口发出的数据流的速率和突发大小。整形器通过令牌桶实现。如果数据包超过最大速率或突发大小，即令牌不足以发送该数据包，则该数据包会被缓存在缓冲区中，直到有足够的令牌再将其发送出去。
 
-**Sub-menu:** `/interface/ethernet/switch/shaper`
+**子菜单：** `/interface/ethernet/switch/shaper`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **burst** (*integer*; Default: **100k**) | Maximum data rate which can be transmitted while the burst is allowed. |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables traffic shaper entry. |
-| **meter-unit** (*bit \| packet*; Default: **bit**) | Measuring units for traffic shaper rate. |
-| **port** (*port*) | Physical port for traffic shaper. |
-| **rate** (*integer*; Default: **1M**) | Maximum data rate limit. |
-| **target** (*port \| queueX \| wrr-groupX*; Default: **port**) | Three levels of shapers are supported on each port (including CPU port):<ul class="bullets"><li>Port level - Entry applies to the port of the switch-chip.</li><li>WRR group level - Entry applies to one of the 2 Weighted Round Robin queue groups (wrr-group0, wrr-group1) on the port.</li><li>Queue level - Entry applies to one of the 8 queues (queue0 - queue7) on the port.</li></ul> |
+| **burst**（*integer*；默认：**100k**） | 允许突发时能够传输的最大数据速率。 |
+| **disabled**（*yes \| no*；默认：**no**） | 启用或禁用流量整形条目。 |
+| **meter-unit**（*bit \| packet*；默认：**bit**） | 流量整形速率的计量单位。 |
+| **port**（*port*） | 流量整形的物理端口。 |
+| **rate**（*integer*；默认：**1M**） | 最大数据速率限制。 |
+| **target**（*port \| queueX \| wrr-groupX*；默认：**port**） | 每个端口（包括 CPU 端口）支持三级整形器：<ul class="bullets"><li>端口级别：条目应用于交换芯片的端口。</li><li>WRR 组级别：条目应用于端口上的 2 个加权轮询队列组之一（wrr-group0、wrr-group1）。</li><li>队列级别：条目应用于端口上的 8 个队列之一（queue0 - queue7）。</li></ul> |
 
-### Ingress Port Policer
+### 入口端口监管器 {#ingress-port-policer}
 
-**Sub-menu:** `/interface/ethernet/switch/ingress-port-policer`
+**子菜单：** `/interface/ethernet/switch/ingress-port-policer`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **burst** (*integer*; Default: **100k**) | Maximum data rate which can be transmitted while the burst is allowed. |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables ingress port policer entry. |
-| **meter-len** (*layer-1 \| layer-2 \| layer-3*; Default: **layer-1**) | Packet classification which sets the packet byte length for metering.<ul class="bullets"><li>layer-1 - includes the entire layer-2 frame + FCS + inter-packet gap + preamble.</li><li>layer-2 - includes the layer-2 frame + FCS.</li><li>layer-3 - includes only the layer-3 + ethernet padding without the layer-2 header and FCS.</li></ul> |
-| **meter-unit** (*bit \| packet*; Default: **bit**) | Measuring units for traffic ingress port policer rate. |
-| **new-dei-for-yellow** (*0..1 \| remap*; Default: **none**) | Remarked DEI for exceeded traffic if yellow-action is remark. |
-| **new-dscp-for-yellow** (*0..63 \| remap*; Default: **none**) | Remarked DSCP for exceeded traffic if yellow-action is remark. |
-| **new-pcp-for-yellow** (*0..7 \| remap*; Default: **none**) | Remarked PCP for exceeded traffic if yellow-action is remark. |
-| **packet-types** (*packet-types*; Default: **all types from the description**) | Matching packet types for which the ingress port policer entry is valid. |
-| **port** (*port*) | Physical port or trunk for the ingress port policer entry. |
-| **rate** (*integer*) | Maximum data rate limit. |
-| **yellow-action** (*drop \| forward \| remark*; Default: **drop**) | Performed action for exceeded traffic. |
+| **burst**（*integer*；默认：**100k**） | 允许突发时可传输的最大数据速率。 |
+| **disabled**（*yes \| no*；默认：**no**） | 启用或禁用入口端口策略器条目。 |
+| **meter-len**（*layer-1 \| layer-2 \| layer-3*；默认：**layer-1**） | 用于计量的数据包分类，可设置数据包的字节长度。<ul class="bullets"><li>layer-1 - 包含整个 layer-2 帧 + FCS + 数据包间隔 + 前导码。</li><li>layer-2 - 包含 layer-2 帧 + FCS。</li><li>layer-3 - 仅包含 layer-3 + 以太网填充，不包含 layer-2 头和 FCS。</li></ul> |
+| **meter-unit**（*bit \| packet*；默认：**bit**） | 流量入口端口策略器速率的计量单位。 |
+| **new-dei-for-yellow**（*0..1 \| remap*；默认：**none**） | 当 yellow-action 为 remark 时，对超限流量重新标记的 DEI。 |
+| **new-dscp-for-yellow**（*0..63 \| remap*；默认：**none**） | 当 yellow-action 为 remark 时，对超限流量重新标记的 DSCP。 |
+| **new-pcp-for-yellow**（*0..7 \| remap*；默认：**none**） | 当 yellow-action 为 remark 时，对超限流量重新标记的 PCP。 |
+| **packet-types**（*packet-types*；默认：**描述中的所有类型**） | 该入口端口策略器条目所适用的匹配数据包类型。 |
+| **port**（*port*） | 入口端口策略器条目的物理端口或 trunk。 |
+| **rate**（*integer*） | 最大数据速率限制。 |
+| **yellow-action**（*drop \| forward \| remark*；默认：**drop**） | 对超限流量执行的操作。 |
 
-### QoS Group
+### QoS 组 {#qos-group}
 
-The global QoS group table is used for VLAN-based, Protocol-based, and MAC-based QoS group assignment configuration.
+全局 QoS 组表用于基于 VLAN、基于协议和基于 MAC 的 QoS 组分配配置。
 
-**Sub-menu:** `/interface/ethernet/switch/qos-group`
+**子菜单：** `/interface/ethernet/switch/qos-group`
 
 | Property | Description |
 | :-- | :-- |

@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "Hotspot 自定义"
-translated_at: "2026-12-12T11:49:33.698Z"
+translated_at: "2026-12-12T12:34:41.336Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -16,7 +16,7 @@ translation_source: "llm"
 
 #### 简介 {#introduction}
 
-You can create a completely different set of servlet pages for each HotSpot server you have, specifying the directory in the "html-directory-override" property of a HotSpot server profile `/ip/hotspot/profile`. The default servlet pages are copied in the "hotspot" directory right after you create the server profile. This directory can be accessed by connecting to the router with an FTP client. You can copy this directory and modify the pages as you like using the information from this section of the manual. Note that it is suggested to edit the files manually, as automated HTML editing tools may corrupt the pages by removing variables or other vital parts. After you are finished with content modification you need to upload this modified content to some custom directory on the hotspot router and point the previously mentioned property "html-directory-override" value as the path to this new custom HTML directory.
+可以为每个 HotSpot 服务器创建一套完全不同的 servlet 页面，只需在 HotSpot 服务器配置 `/ip/hotspot/profile` 的 “html-directory-override” 属性中指定目录。创建服务器配置后，默认的 servlet 页面会立即复制到 “hotspot” 目录中。使用 FTP 客户端连接路由器即可访问该目录。可以复制该目录，并参考本手册本节的内容按需修改页面。注意，建议手动编辑文件，因为自动化 HTML 编辑工具可能会删除变量或其他关键部分，从而损坏页面。内容修改完成后，需要将修改后的内容上传到 hotspot 路由器上的某个自定义目录，并将前面提到的 “html-directory-override” 属性值设置为这个新的自定义 HTML 目录的路径。
 
 **注意：** 如果 “html-directory-override” 值的路径缺失或为空，hotspot 服务器将恢复为默认 HTML 文件。
 

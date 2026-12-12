@@ -1,65 +1,62 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T114933Z-192bc4",
- "started_at": "2026-12-12T11:49:33.755Z",
- "started_ms": 1797076173755,
+ "run_id": "20261212T123441Z-64ff00",
+ "started_at": "2026-12-12T12:34:41.452Z",
+ "started_ms": 1797078881452,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797077673755,
- "deadline": "2026-12-12T12:14:33.755Z",
+ "deadline_ms": 1797080381452,
+ "deadline": "2026-12-12T12:59:41.452Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T12:13:33.756Z",
- "stopped_ms": 1797077613756,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-12T12:58:41.452Z",
+ "stopped_ms": 1797080321452,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
   "file_rel": "bridging-and-switching/l3-hardware-offloading.md",
-  "page_index": 13
+  "page_index": 10
  },
  "completed": [
-  "docs-7.24/authentication-authorization-accounting/dot1x.md",
-  "docs-7.24/authentication-authorization-accounting/certificates.md",
   "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
-  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+  "docs-7.24/authentication-authorization-accounting/certificates.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs-7.24/authentication-authorization-accounting.md",
-  "docs-7.24/authentication-authorization-accounting/user.md",
-  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
-  "docs-7.24/bridging-and-switching/macvlan.md",
   "docs-7.24/bridging-and-switching/macsec.md",
+  "docs-7.24/bridging-and-switching/macvlan.md",
+  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+  "docs-7.24/bridging-and-switching/quality-of-service.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md"
  ],
- "completed_pages": 13,
+ "completed_pages": 10,
  "pending": {
-  "blocks": 65182,
-  "titles": 1521,
+  "blocks": 64947,
+  "titles": 1512,
   "labels": 477,
-  "descriptions": 1083,
-  "pages": 4770,
-  "units": 68263,
+  "descriptions": 1080,
+  "pages": 4768,
+  "units": 68016,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 396,
+    "titles": 393,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 365,
+    "titles": 362,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 15274,
-    "titles": 357,
+    "blocks": 15039,
+    "titles": 354,
     "sidebar_labels": 236,
-    "descriptions": 343
+    "descriptions": 340
    },
    "hardware": {
     "blocks": 13111,
@@ -131,7 +128,7 @@
     "section": "docs",
     "path": "authentication-authorization-accounting/radius.md",
     "blocks": 115,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -171,7 +168,7 @@
     "section": "docs",
     "path": "bridging-and-switching/macsec.md",
     "blocks": 39,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -179,7 +176,7 @@
     "section": "docs",
     "path": "bridging-and-switching/macvlan.md",
     "blocks": 33,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12235,7 +12232,7 @@
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/radius.md",
     "blocks": 58,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12275,7 +12272,7 @@
     "section": "docs-7.25",
     "path": "bridging-and-switching/macsec.md",
     "blocks": 19,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12283,7 +12280,7 @@
     "section": "docs-7.25",
     "path": "bridging-and-switching/macvlan.md",
     "blocks": 10,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23610,7 +23607,7 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23618,7 +23615,7 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 55,
+    "blocks": 25,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23634,10 +23631,10 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 22,
-    "title": true,
+    "blocks": 4,
+    "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -23650,7 +23647,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-    "blocks": 102,
+    "blocks": 32,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23658,25 +23655,9 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/l3-hardware-offloading.md",
-    "blocks": 127,
+    "blocks": 24,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/macsec.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/macvlan.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
     "description": true
    },
    {
@@ -23690,7 +23671,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 190,
+    "blocks": 182,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -38252,17 +38233,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 8,
-  "shard_entries": 466,
-  "merged_entries": 464
+  "shard_files": 13,
+  "shard_entries": 702,
+  "merged_entries": 700
  },
  "counts": {
-  "translated": 470,
-  "llm_translated": 470,
-  "tm_reused": 0,
-  "titles": 6,
-  "labels": 4,
+  "translated": 235,
+  "llm_translated": 234,
+  "tm_reused": 1,
+  "titles": 3,
+  "labels": 0,
   "comments": 0
  },
- "previous_run": null
+ "previous_run": {
+  "run_id": "20261212T114933Z-192bc4",
+  "locale": "zh-Hans",
+  "started_at": "2026-12-12T11:49:33.755Z",
+  "finished_at": "2026-12-12T12:13:33.756Z",
+  "stopped": "budget",
+  "limit": "budget-minutes",
+  "translated": 470,
+  "tm_merged_entries": 464
+ }
 }
