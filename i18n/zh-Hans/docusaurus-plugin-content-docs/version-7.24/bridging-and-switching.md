@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T21:04:52.066Z"
+translated_at: "2026-12-12T21:33:31.046Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -941,18 +941,18 @@ VLAN 的主要设置是 `vlan-filtering`，它全局控制网桥的 VLAN 感知�
 :::
 
 :::danger
-When allowing access to the CPU, you are permitting access from a specific port to the router/switch itself. This is not always desirable. Ensure you implement proper firewall filter rules to secure your device when CPU access is allowed from a specific VLAN ID and port. Use firewall filter rules to allow access only to required services.
+允许访问 CPU 时，即允许从特定端口访问路由器/交换机本身。这并不总是可取。当允许从特定 VLAN ID 和端口访问 CPU 时，请确保实施适当的防火墙过滤规则以保护设备。使用防火墙过滤规则仅允许访问所需服务。
 :::
 
 :::warning
-Improperly configured bridge VLAN filtering can cause security issues. Ensure you fully understand how the [Bridge VLAN table](/docs/bridging-and-switching/user-guides/bridge-vlan-table) operates before deploying your device in a production environment.
+配置不当的网桥 VLAN 过滤可能导致安全问题。在生产环境中部署设备之前，请确保完全了解[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)的工作方式。
 :::
 
-### Bridge Port Settings
+### 网桥端口设置 {#bridge-port-settings}
 
-Each bridge port has multiple VLAN-related settings that control untagged VLAN membership, VLAN tagging and untagging behavior, and packet filtering based on VLAN tag presence.
+每个网桥端口都有多个与 VLAN 相关的设置，用于控制未标记 VLAN 的成员关系、VLAN 标记与去标记行为，以及基于 VLAN 标记是否存在的数据包过滤。
 
-**Sub-menu:** `/interface/bridge/port`
+**子菜单：** `/interface/bridge/port`
 
 | Property | Description |
 | :-- | :-- |

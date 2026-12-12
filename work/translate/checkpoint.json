@@ -1,103 +1,90 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T210452Z-f8449f",
- "started_at": "2026-12-12T21:04:52.232Z",
- "started_ms": 1797109492232,
+ "run_id": "20261212T213331Z-ed4769",
+ "started_at": "2026-12-12T21:33:31.247Z",
+ "started_ms": 1797111211247,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797110992232,
- "deadline": "2026-12-12T21:29:52.232Z",
+ "deadline_ms": 1797112711247,
+ "deadline": "2026-12-12T21:58:31.247Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T21:28:57.597Z",
- "stopped_ms": 1797110937597,
- "elapsed_ms": 1445365,
- "headroom_ms": 54635,
+ "finished_at": "2026-12-12T21:57:56.734Z",
+ "stopped_ms": 1797112676734,
+ "elapsed_ms": 1465487,
+ "headroom_ms": 34513,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "bridging-and-switching.md",
-  "page_index": 69
+  "file_rel": "cli-reference/ip/hotspot/setup.md",
+  "page_index": 56
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
+  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
-  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
+  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/iot/mqtt/disconnect.md",
-  "docs-7.24/cli-reference/iot/mqtt/publish.md",
-  "docs-7.24/cli-reference/iot/mqtt/connect.md",
-  "docs-7.24/cli-reference/iot/mqtt/subscribe.md",
-  "docs-7.24/cli-reference/iot/mqtt/subscriptions/monitor-data.md",
-  "docs-7.24/cli-reference/iot/mqtt/subscriptions.md",
-  "docs-7.24/cli-reference/iot/mqtt/subscriptions/recv/clear.md",
-  "docs-7.24/cli-reference/iot/mqtt/subscriptions/recv.md",
-  "docs-7.24/cli-reference/iot/mqtt/unsubscribe.md",
-  "docs-7.24/cli-reference/iot/mqtt.md",
-  "docs-7.24/cli-reference/iot/wiliot/bluetooth-traffic.md",
-  "docs-7.24/cli-reference/iot/wiliot/bluetooth-traffic/clear.md",
-  "docs-7.24/cli-reference/iot/wiliot/disable.md",
-  "docs-7.24/cli-reference/iot/wiliot/clear.md",
-  "docs-7.24/cli-reference/iot/wiliot/enable.md",
-  "docs-7.24/cli-reference/iot/wiliot/mqtt-traffic/clear.md",
-  "docs-7.24/cli-reference/iot/wiliot/options.md",
-  "docs-7.24/cli-reference/iot/wiliot/mqtt-traffic.md",
-  "docs-7.24/cli-reference/iot/wiliot/servers/defaults.md",
-  "docs-7.24/cli-reference/iot/wiliot/servers.md",
-  "docs-7.24/cli-reference/iot/wiliot.md",
-  "docs-7.24/cli-reference/ip/address.md",
-  "docs-7.24/cli-reference/ip/arp.md",
-  "docs-7.24/cli-reference/ip/cloud/advanced.md",
-  "docs-7.24/cli-reference/ip/cloud/back-to-home-file/settings.md",
-  "docs-7.24/cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
-  "docs-7.24/cli-reference/ip/cloud/back-to-home-user.md",
-  "docs-7.24/cli-reference/ip/cloud/back-to-home-file.md",
-  "docs-7.24/cli-reference/ip/cloud/force-update.md",
-  "docs-7.24/cli-reference/ip/dhcp-client/option.md",
-  "docs-7.24/cli-reference/ip/dhcp-client/release.md",
-  "docs-7.24/cli-reference/ip/cloud.md",
-  "docs-7.24/cli-reference/ip/dhcp-client.md",
-  "docs-7.24/cli-reference/ip/dhcp-relay/monitor.md",
-  "docs-7.24/cli-reference/ip/dhcp-relay.md",
-  "docs-7.24/cli-reference/ip/dhcp-client/renew.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/alert/reset-alert.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/alert.md",
-  "docs-7.24/cli-reference/ip/dhcp-relay/reset-counters.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/config.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/lease/send-reconfigure.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/lease/make-static.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/lease/check-status.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/network.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/matcher.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/lease.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/option/sets.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/option.md",
-  "docs-7.24/cli-reference/ip/dhcp-server/setup.md",
-  "docs-7.24/cli-reference/ip/dhcp-server.md",
-  "docs-7.24/cli-reference/ip/dns/adlist/reload.md",
-  "docs-7.24/cli-reference/ip/dns/adlist.md",
-  "docs-7.24/cli-reference/ip/dns/cache/all.md",
-  "docs-7.24/cli-reference/ip/dns/adlist/pause.md",
-  "docs-7.24/bridging-and-switching.md"
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/cli-reference/ip/dns/cache/flush.md",
+  "docs-7.24/cli-reference/ip/dns/cache.md",
+  "docs-7.24/cli-reference/ip/dns/forwarders.md",
+  "docs-7.24/cli-reference/ip/dns.md",
+  "docs-7.24/cli-reference/ip/firewall/calea/reset-counters-all.md",
+  "docs-7.24/cli-reference/ip/dns/static.md",
+  "docs-7.24/cli-reference/ip/firewall/calea/reset-counters.md",
+  "docs-7.24/cli-reference/ip/firewall/address-list.md",
+  "docs-7.24/cli-reference/ip/firewall/connection/tracking.md",
+  "docs-7.24/cli-reference/ip/firewall/calea.md",
+  "docs-7.24/cli-reference/ip/firewall/connection.md",
+  "docs-7.24/cli-reference/ip/firewall/filter/reset-counters-all.md",
+  "docs-7.24/cli-reference/ip/firewall/filter.md",
+  "docs-7.24/cli-reference/ip/firewall/layer7-protocol.md",
+  "docs-7.24/cli-reference/ip/firewall/filter/reset-counters.md",
+  "docs-7.24/cli-reference/ip/firewall/mangle/reset-counters-all.md",
+  "docs-7.24/cli-reference/ip/firewall/mangle/reset-counters.md",
+  "docs-7.24/cli-reference/ip/firewall/nat/reset-counters-all.md",
+  "docs-7.24/cli-reference/ip/firewall/nat/reset-counters.md",
+  "docs-7.24/cli-reference/ip/firewall/mangle.md",
+  "docs-7.24/cli-reference/ip/firewall/nat.md",
+  "docs-7.24/cli-reference/ip/firewall/raw/reset-counters-all.md",
+  "docs-7.24/cli-reference/ip/firewall/raw/reset-counters.md",
+  "docs-7.24/cli-reference/ip/firewall/raw.md",
+  "docs-7.24/cli-reference/ip/firewall/service-port.md",
+  "docs-7.24/cli-reference/ip/hotspot/active/login.md",
+  "docs-7.24/cli-reference/ip/hotspot/active.md",
+  "docs-7.24/cli-reference/ip/hotspot/cookie.md",
+  "docs-7.24/cli-reference/ip/hotspot/host/make-binding.md",
+  "docs-7.24/cli-reference/ip/hotspot/host.md",
+  "docs-7.24/cli-reference/ip/hotspot/profile.md",
+  "docs-7.24/cli-reference/ip/hotspot/reset-html.md",
+  "docs-7.24/cli-reference/ip/hotspot/service-port.md",
+  "docs-7.24/cli-reference/ip/hotspot/ip-binding.md",
+  "docs-7.24/cli-reference/ip/hotspot/user/profile.md",
+  "docs-7.24/cli-reference/ip/hotspot/user/reset-counters.md",
+  "docs-7.24/cli-reference/ip/hotspot/user.md",
+  "docs-7.24/cli-reference/ip/hotspot/walled-garden/ip.md",
+  "docs-7.24/cli-reference/ip/hotspot/walled-garden/reset-counters-all.md",
+  "docs-7.24/cli-reference/ip/hotspot/walled-garden/reset-counters.md",
+  "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/cli-reference/ip/hotspot/setup.md"
  ],
- "completed_pages": 69,
+ "completed_pages": 56,
  "pending": {
-  "blocks": 62440,
+  "blocks": 62389,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4245,
-  "units": 65429,
+  "pages": 4202,
+  "units": 65378,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -112,7 +99,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12532,
+    "blocks": 12481,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23770,129 +23757,9 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 180,
+    "blocks": 175,
     "title": true,
     "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/publish.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/subscriptions/monitor-data.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/cloud/back-to-home-file.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-client/renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dns/cache/flush.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dns/cache.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dns/forwarders.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dns/static.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dns.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/address-list.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/calea/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/calea/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/calea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/connection/tracking.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/connection.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
     "description": false
    },
    {
@@ -23905,231 +23772,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/filter/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/filter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/layer7-protocol.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/mangle/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/mangle/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/mangle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/nat/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/nat/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/nat.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/raw/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/raw/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/raw.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/firewall/service-port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/active/login.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/active.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/cookie.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/host/make-binding.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/host.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/ip-binding.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/reset-html.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/service-port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/ip/hotspot/setup.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/user/profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/user/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/user.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/walled-garden/ip.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/walled-garden/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/hotspot/walled-garden/reset-counters.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -34108,26 +33751,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 169,
-  "shard_entries": 2973,
-  "merged_entries": 2958
+  "shard_files": 178,
+  "shard_entries": 3019,
+  "merged_entries": 3004
  },
  "counts": {
-  "translated": 88,
-  "llm_translated": 87,
+  "translated": 47,
+  "llm_translated": 46,
   "tm_reused": 1,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T203522Z-ca3966",
+  "run_id": "20261212T210452Z-f8449f",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T20:35:22.400Z",
-  "finished_at": "2026-12-12T20:59:47.277Z",
+  "started_at": "2026-12-12T21:04:52.232Z",
+  "finished_at": "2026-12-12T21:28:57.597Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 38,
-  "tm_merged_entries": 2872
+  "translated": 88,
+  "tm_merged_entries": 2958
  }
 }
