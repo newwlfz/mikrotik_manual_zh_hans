@@ -52,6 +52,11 @@
    "key": "VLAN",
    "original": "VLAN",
    "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "VXLAN",
+   "original": "VXLAN",
+   "reason": "model-kept-proper-noun"
   }
  ],
  "labels": []

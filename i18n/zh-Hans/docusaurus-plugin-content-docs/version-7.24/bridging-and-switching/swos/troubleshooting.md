@@ -3,7 +3,7 @@ title: "无法升级 SwOS"
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/swos/troubleshooting
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "无法升级 SwOS"
-translated_at: "2026-12-12T15:11:42.256Z"
+translated_at: "2026-12-12T15:42:38.565Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -113,7 +113,7 @@ p - boot primary SwOS
 
 此命令需要访问互联网，以便从 MikroTik 的更新服务器解析并下载正确的固件包。执行前请确认网络连通性。
 
-**Step 5 — Device-mode restriction (RouterOS 7.17 and later)**
+**第 5 步 — Device-mode 限制（RouterOS 7.17 及更高版本）**
 
 从 RouterOS **v7.17** 开始，`device-mode` 策略会限制双启动硬件上 SwOS 与 RouterOS 之间的操作系统切换。如果升级命令失败或操作系统切换被阻止，请使用以下命令显式允许该切换：
 

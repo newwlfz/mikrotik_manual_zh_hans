@@ -1,89 +1,113 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T151142Z-892b1c",
- "started_at": "2026-12-12T15:11:42.463Z",
- "started_ms": 1797088302463,
+ "run_id": "20261212T154238Z-59141c",
+ "started_at": "2026-12-12T15:42:38.702Z",
+ "started_ms": 1797090158702,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797089802463,
- "deadline": "2026-12-12T15:36:42.463Z",
+ "deadline_ms": 1797091658702,
+ "deadline": "2026-12-12T16:07:38.702Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T15:35:51.282Z",
- "stopped_ms": 1797089751282,
- "elapsed_ms": 1448819,
- "headroom_ms": 51181,
+ "finished_at": "2026-12-12T16:06:47.927Z",
+ "stopped_ms": 1797091607927,
+ "elapsed_ms": 1449225,
+ "headroom_ms": 50775,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/caps-man/interface/reselect-channel.md",
-  "page_index": 37
+  "file_rel": "cli-reference/container/kill.md",
+  "page_index": 61
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
-  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
+  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/quality-of-service.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/swos/troubleshooting.md",
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/bridging-and-switching/vlan.md",
-  "docs-7.24/cli-reference/app/remove.md",
-  "docs-7.24/cli-reference/app/restart.md",
-  "docs-7.24/cli-reference/app/settings.md",
-  "docs-7.24/cli-reference/app/setup.md",
-  "docs-7.24/cli-reference/app/update.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/beep.md",
-  "docs-7.24/cli-reference/app.md",
-  "docs-7.24/cli-reference/caps-man/aaa.md",
-  "docs-7.24/cli-reference/blink.md",
-  "docs-7.24/cli-reference/caps-man/actual-interface-configuration.md",
-  "docs-7.24/cli-reference/caps-man/channel.md",
-  "docs-7.24/cli-reference/caps-man/access-list.md",
-  "docs-7.24/cli-reference/caps-man/configuration.md",
-  "docs-7.24/cli-reference/caps-man/interface/possible-channels.md",
-  "docs-7.24/cli-reference/caps-man/interface/hw-info.md",
-  "docs-7.24/cli-reference/caps-man/datapath.md",
-  "docs-7.24/cli-reference/caps-man/interface.md",
-  "docs-7.24/cli-reference/caps-man/interface/scan.md",
-  "docs-7.24/cli-reference/caps-man/manager/interface.md",
-  "docs-7.24/cli-reference/caps-man/interface/reselect-channel.md"
+  "docs-7.24/cli-reference/caps-man/manager.md",
+  "docs-7.24/cli-reference/caps-man/provisioning.md",
+  "docs-7.24/cli-reference/caps-man/radio/hw-info.md",
+  "docs-7.24/cli-reference/caps-man/radio.md",
+  "docs-7.24/cli-reference/caps-man/radio/provision.md",
+  "docs-7.24/bridging-and-switching/vxlan.md",
+  "docs-7.24/cli-reference/caps-man/registration-table.md",
+  "docs-7.24/cli-reference/caps-man/remote-cap/provision.md",
+  "docs-7.24/cli-reference/caps-man/rates.md",
+  "docs-7.24/cli-reference/caps-man/remote-cap/upgrade.md",
+  "docs-7.24/cli-reference/caps-man/remote-cap/set-identity.md",
+  "docs-7.24/cli-reference/caps-man/security.md",
+  "docs-7.24/cli-reference/caps-man/remote-cap.md",
+  "docs-7.24/cli-reference/certificate/add-acme.md",
+  "docs-7.24/cli-reference/certificate/acme-renew.md",
+  "docs-7.24/cli-reference/certificate/add-scep.md",
+  "docs-7.24/cli-reference/certificate/card-reinstall.md",
+  "docs-7.24/cli-reference/certificate/card-verify.md",
+  "docs-7.24/cli-reference/certificate/crl/download.md",
+  "docs-7.24/cli-reference/certificate/builtin.md",
+  "docs-7.24/cli-reference/certificate/crl/flush.md",
+  "docs-7.24/cli-reference/certificate/crl.md",
+  "docs-7.24/cli-reference/certificate/export-certificate.md",
+  "docs-7.24/cli-reference/certificate/issued-revoke.md",
+  "docs-7.24/cli-reference/certificate/import.md",
+  "docs-7.24/cli-reference/certificate/scep-renew.md",
+  "docs-7.24/cli-reference/certificate/scep-server/otp/generate.md",
+  "docs-7.24/cli-reference/certificate/enable-ssl-certificate.md",
+  "docs-7.24/cli-reference/certificate/create-certificate-request.md",
+  "docs-7.24/cli-reference/certificate/scep-server/ra.md",
+  "docs-7.24/cli-reference/certificate/scep-server/ra/renew.md",
+  "docs-7.24/cli-reference/certificate/scep-server/requests.md",
+  "docs-7.24/cli-reference/certificate/scep-server/otp.md",
+  "docs-7.24/cli-reference/certificate/scep-server/requests/grant.md",
+  "docs-7.24/cli-reference/certificate/scep-server.md",
+  "docs-7.24/cli-reference/certificate/settings.md",
+  "docs-7.24/cli-reference/certificate/sign-certificate-request.md",
+  "docs-7.24/cli-reference/certificate.md",
+  "docs-7.24/cli-reference/console/inspect.md",
+  "docs-7.24/cli-reference/container/config.md",
+  "docs-7.24/cli-reference/certificate/sign.md",
+  "docs-7.24/cli-reference/console/settings.md",
+  "docs-7.24/cli-reference/container/layers.md",
+  "docs-7.24/cli-reference/container/envs.md",
+  "docs-7.24/cli-reference/container/kill.md"
  ],
- "completed_pages": 37,
+ "completed_pages": 61,
  "pending": {
-  "blocks": 63225,
-  "titles": 1479,
+  "blocks": 63147,
+  "titles": 1476,
   "labels": 458,
-  "descriptions": 1059,
-  "pages": 4738,
-  "units": 66221,
+  "descriptions": 1058,
+  "pages": 4692,
+  "units": 66139,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 389,
+    "titles": 388,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 357,
+    "titles": 356,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 13317,
-    "titles": 330,
+    "blocks": 13239,
+    "titles": 329,
     "sidebar_labels": 217,
-    "descriptions": 319
+    "descriptions": 318
    },
    "hardware": {
     "blocks": 13111,
@@ -395,7 +419,7 @@
     "section": "docs",
     "path": "bridging-and-switching/vxlan.md",
     "blocks": 49,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12475,7 +12499,7 @@
     "section": "docs-7.25",
     "path": "bridging-and-switching/vxlan.md",
     "blocks": 35,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23730,7 +23754,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/swos/troubleshooting.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23761,14 +23785,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "bridging-and-switching/vxlan.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "bridging-and-switching.md",
     "blocks": 297,
     "title": true,
@@ -23777,71 +23793,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/app/restart.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/app/update.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/app.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/interface/hw-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/manager.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/provisioning.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/caps-man/radio/hw-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/radio/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/radio.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -23857,303 +23809,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/caps-man/registration-table.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/remote-cap/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/remote-cap/set-identity.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/remote-cap/upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/remote-cap.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/caps-man/security.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/acme-renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/add-acme.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/add-scep.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/builtin.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/card-reinstall.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/card-verify.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/create-certificate-request.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/crl/download.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/crl/flush.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/crl.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/enable-ssl-certificate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/export-certificate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/import.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/issued-revoke.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/scep-renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/scep-server/otp/generate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/certificate/scep-server/otp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/scep-server/ra/renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/scep-server/ra.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/scep-server/requests/grant.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/scep-server/requests.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/scep-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/sign-certificate-request.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate/sign.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/certificate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/console/inspect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/console/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/envs.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/kill.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/container/layers.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -38020,26 +37676,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 50,
-  "shard_entries": 2270,
-  "merged_entries": 2256
+  "shard_files": 60,
+  "shard_entries": 2345,
+  "merged_entries": 2331
  },
  "counts": {
-  "translated": 84,
-  "llm_translated": 83,
-  "tm_reused": 1,
-  "titles": 2,
+  "translated": 74,
+  "llm_translated": 74,
+  "tm_reused": 0,
+  "titles": 1,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T144138Z-735eb5",
+  "run_id": "20261212T151142Z-892b1c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T14:41:38.651Z",
-  "finished_at": "2026-12-12T15:05:40.470Z",
+  "started_at": "2026-12-12T15:11:42.463Z",
+  "finished_at": "2026-12-12T15:35:51.282Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 230,
-  "tm_merged_entries": 2177
+  "translated": 84,
+  "tm_merged_entries": 2256
  }
 }
