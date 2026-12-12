@@ -1,25 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-12T19:03:43.269Z",
- "finished_at": "2026-12-12T19:34:58.320Z",
+ "started_at": "2026-12-12T19:36:49.823Z",
+ "finished_at": "2026-12-12T20:03:37.848Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 48,
- "translated_blocks": 42,
+ "translated": 75,
+ "translated_blocks": 71,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 42,
- "tm_reused": 6,
- "pages": 43,
+ "llm_translated": 71,
+ "tm_reused": 4,
+ "pages": 71,
  "block_errors": [
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
-   "reason": "not_translated",
-   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
-  },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
@@ -31,39 +26,9 @@
    "sample": "### **Parameters asked during the setup process**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "reason": "not_translated",
-   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**General client information:**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-   "reason": "not_translated",
-   "sample": "**User status information:**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "reason": "not_translated",
-   "sample": "### **Stop Accounting-Request packet**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "reason": "not_translated",
-   "sample": "### **Change of Authorization**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-   "reason": "not_translated",
-   "sample": "**Traffic counters, which are available only on the status page:**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
-   "reason": "not_translated",
-   "sample": "**MTU Change Example**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
@@ -71,24 +36,14 @@
    "sample": "#### **Printable login credentials for a single user**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
-   "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
+   "sample": "**User status information:**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
-   "sample": "## Port Isolation/Leakage"
+   "sample": "**Traffic counters, which are available only on the status page:**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
@@ -101,14 +56,84 @@
    "sample": "**Here are the necessary configuration options on your MikroTik router.**"
   },
   {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "reason": "not_translated",
+   "sample": "**Here are the configuration steps for User Manager**,"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+   "reason": "not_translated",
+   "sample": "**MTU Change Example**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "reason": "not_translated",
+   "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "not_translated",
+   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "reason": "not_translated",
+   "sample": "## Port Isolation/Leakage"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "not_translated",
+   "sample": "### **Stop Accounting-Request packet**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-port - src-port"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
    "sample": ":::danger Due to hardware limitations, it is not possible to match broadcast/mul"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
-   "sample": "**Here are the configuration steps for User Manager**,"
+   "sample": "### **Change of Authorization**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Static host properties**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Static host properties**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "not_translated",
+   "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
@@ -118,32 +143,12 @@
   {
    "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
-   "sample": "**Static host properties**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Static host properties**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "not_translated",
-   "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
    "sample": "**Conditions part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -161,19 +166,9 @@
    "sample": "*(Available on devices supporting Power over Ethernet distribution features)*"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
    "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
-   "reason": "not_translated",
-   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Action part parameters**"
+   "sample": "**This example requires a group of switched ports. Assume that all ports used in"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -183,17 +178,12 @@
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
    "reason": "not_translated",
-   "sample": "**This example requires a group of switched ports. Assume that all ports used in"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-   "reason": "not_translated",
    "sample": "**QoS configuration schemes**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
    "reason": "not_translated",
-   "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
+   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -203,22 +193,17 @@
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
    "reason": "not_translated",
+   "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+   "reason": "not_translated",
    "sample": "**SW1**: due to it being the root bridge, it advertises a root path cost of 0 to"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/pwr-line/reset-counters.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/pwr-line/reset-counters **Syscap:** pwrlink **Type:** Command"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/pwr-line/reset-mac-address.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/pwr-line/reset-mac-address **Syscap:** pwrlink **Type:** Command"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/pwr-line/upgrade-firmware.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/pwr-line/upgrade-firmware **Syscap:** pwrlink **Type:** Command"
+   "file": "docs-7.24/cli-reference/interface/wifi/channel.md",
+   "reason": "not_translated",
+   "sample": "## interface/wifi/channel **Type:** Directory"
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
@@ -226,34 +211,24 @@
    "sample": "| Property | Description | | :-- | :-- | | **use-ip-firewall** (*yes \\| no*; Def"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/w60g/monitor.md",
+   "file": "docs-7.24/cli-reference/interface/wifi/trigger-radar.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "## interface/w60g/monitor **Syscap:** 60ghz **Package:** wireless-rep **Type:** "
+   "sample": "## interface/wifi/trigger-radar **Syscap:** dfstest **Type:** Command"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/w60g/reset-configuration.md",
+   "file": "docs-7.24/cli-reference/interface/wifi/wps-client.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "## interface/w60g/reset-configuration **Syscap:** 60ghz **Package:** wireless-re"
+   "sample": "## interface/wifi/wps-client **Type:** Command"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/w60g/scan.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/w60g/scan **Syscap:** 60ghz **Package:** wireless-rep **Type:** Com"
+   "file": "docs-7.24/cli-reference/interface/wireless/info/allowed-channels.md",
+   "reason": "not_translated",
+   "sample": "## interface/wireless/info/allowed-channels **Package:** wireless-rep **Type:** "
   },
   {
-   "file": "docs-7.24/cli-reference/interface/w60g/station/monitor.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/w60g/station/monitor **Syscap:** 60ghz **Package:** wireless-rep **"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/w60g/station.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/w60g/station **Syscap:** 60ghz **Package:** wireless-rep **Type:** "
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/w60g.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/w60g **Syscap:** 60ghz **Package:** wireless-rep **Type:** Director"
+   "file": "docs-7.24/cli-reference/interface/wireless/info/hw-info.md",
+   "reason": "echo",
+   "sample": "## interface/wireless/info/hw-info **Package:** wireless-rep **Type:** Command"
   }
  ],
  "policy_bilingual": {},
@@ -261,6 +236,21 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "heading": "**Parameters asked during the setup process**",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "heading": "**Printable login credentials for a single user**",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "heading": "Two factor authentication for RouterOS user login (MFA/2FA)",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "heading": "Port Isolation/Leakage",
    "reason": "not_translated"
   },
   {
@@ -274,69 +264,34 @@
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
-   "heading": "**Printable login credentials for a single user**",
-   "reason": "not_translated"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-   "heading": "Port Isolation/Leakage",
-   "reason": "not_translated"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
-   "heading": "Two factor authentication for RouterOS user login (MFA/2FA)",
-   "reason": "not_translated"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "heading": "RSTP (Rapid Spanning Tree Protocol)",
    "reason": "model-kept-english-after-retry"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/pwr-line/reset-counters.md",
-   "heading": "## interface/pwr-line/reset-counters",
+   "file": "docs-7.24/cli-reference/interface/wifi/channel.md",
+   "heading": "## interface/wifi/channel",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/wifi/trigger-radar.md",
+   "heading": "## interface/wifi/trigger-radar",
    "reason": "model-kept-english-after-retry"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/pwr-line/reset-mac-address.md",
-   "heading": "## interface/pwr-line/reset-mac-address",
+   "file": "docs-7.24/cli-reference/interface/wifi/wps-client.md",
+   "heading": "## interface/wifi/wps-client",
    "reason": "model-kept-english-after-retry"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/pwr-line/upgrade-firmware.md",
-   "heading": "## interface/pwr-line/upgrade-firmware",
-   "reason": "model-kept-english-after-retry"
+   "file": "docs-7.24/cli-reference/interface/wireless/info/allowed-channels.md",
+   "heading": "## interface/wireless/info/allowed-channels",
+   "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/w60g/monitor.md",
-   "heading": "## interface/w60g/monitor",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/w60g/reset-configuration.md",
-   "heading": "## interface/w60g/reset-configuration",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/w60g/scan.md",
-   "heading": "## interface/w60g/scan",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/w60g/station/monitor.md",
-   "heading": "## interface/w60g/station/monitor",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/w60g/station.md",
-   "heading": "## interface/w60g/station",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/w60g.md",
-   "heading": "## interface/w60g",
-   "reason": "model-kept-english-after-retry"
+   "file": "docs-7.24/cli-reference/interface/wireless/info/hw-info.md",
+   "heading": "## interface/wireless/info/hw-info",
+   "reason": "echo"
   }
  ],
  "image_alignment_warning": 0,
@@ -347,9 +302,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 341,
+  "unchanged": 368,
   "baselined": 0,
-  "created": 4568,
+  "created": 4541,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -361,12 +316,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 62687,
+  "blocks": 62603,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4430,
-  "units": 65676,
+  "pages": 4370,
+  "units": 65592,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -381,7 +336,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12779,
+    "blocks": 12695,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23942,14 +23897,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "authentication-authorization-accounting/ppp-aaa.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "authentication-authorization-accounting/radius.md",
     "blocks": 3,
     "title": false,
@@ -24047,334 +23994,14 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 242,
+    "blocks": 218,
     "title": true,
     "sidebar_label": true,
     "description": false
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/pwr-line/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pwr-line/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pwr-line/upgrade-firmware.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/w60g/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/w60g/reset-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/w60g/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/w60g/station/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/w60g/station.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/w60g.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/cap.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/capsman/remote-cap/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/capsman/remote-cap/set-identity.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/capsman/remote-cap/upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/capsman/remote-cap.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/capsman.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/wifi/channel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/datapath.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/devel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/flat-snoop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/frequency-scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/interworking.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/liberate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/network/radio.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/network.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/provisioning.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/radio/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/radio/reg-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/radio/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/radio.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/registration-table.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/roam.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/security/multi-passphrase.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/security.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/sniffer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/spectral-scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/steering/neighbor-group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/steering.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24398,126 +24025,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi/wps-push-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wifi.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireguard/peers/show-client-config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireguard/peers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireguard/wg-export.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireguard/wg-import.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireguard.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/access-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/align/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/align/test-audio.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/align.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/cap.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/channels.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/connect-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/frequency-monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/wireless/info/allowed-channels.md",
     "blocks": 1,
     "title": false,
@@ -24526,39 +24033,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/info/country-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/info/country-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/info/default-scan-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/wireless/info/hw-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/wireless/info/scan-list.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -35857,9 +35332,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 134859,
-  "completion": 127392,
-  "calls": 111
+  "prompt": 161803,
+  "completion": 122226,
+  "calls": 141
  },
  "model": "subq-savant-1.4-free",
  "error": null

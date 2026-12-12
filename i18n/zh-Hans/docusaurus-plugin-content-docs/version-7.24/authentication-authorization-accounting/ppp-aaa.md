@@ -7,7 +7,7 @@ tags:
   - 'radius'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/ppp-aaa
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T19:03:43.032Z"
+translated_at: "2026-12-12T19:36:49.669Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -123,7 +123,7 @@ PPP 用户数据库存储 PPP 用户的访问记录，并为每个用户分配 P
 
 `/ppp/active/print` 命令将显示所有当前已连接的用户。
 
-The `/ppp/active/print stats` command will show received/sent bytes and packets
+该 `/ppp/active/print stats` 命令将显示接收/发送的字节数和数据包数
 
 ## 属性 {#properties-2}
 

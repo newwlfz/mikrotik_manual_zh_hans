@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T19:03:43.032Z"
+translated_at: "2026-12-12T19:36:49.669Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -562,22 +562,22 @@ Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
 
 主机表显示已在网桥接口上学习到的 MAC 地址。该表还显示各种标志，这些标志提供有关每个主机条目的附加信息。通过 `/interface/bridge/host` 子菜单访问主机表。
 
-**Sub-menu:** `/interface/bridge/host`
+**子菜单：** `/interface/bridge/host`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge** (*read-only: name*) | The bridge to which the host entry belongs |
-| **disabled** (*read-only: flag*) | Indicates whether the static host entry is disabled |
-| **dynamic** (*read-only: flag*) | Indicates whether the host was dynamically learned |
-| **external** (*read-only: flag*) | Indicates whether the host was learned from an external table, such as a switch chip or Wireless registration table. Static host entries added on hardware-offloaded bridge ports do not display this flag |
-| **invalid** (*read-only: flag*) | Indicates whether the host entry is invalid. This flag may appear for statically configured hosts on an interface that has been removed |
-| **local** (*read-only: flag*) | Indicates whether the host entry was created from the bridge itself, which displays all local interfaces |
-| **mac-address** (*read-only: MAC address*) | The MAC address of the host |
-| **on-interface** (*read-only: name*) | The bridge port to which the host is connected |
+| **bridge**（*只读：name*） | 主机条目所属的网桥 |
+| **disabled**（*只读：flag*） | 表示静态主机条目是否已禁用 |
+| **dynamic**（*只读：flag*） | 表示主机是否为动态学习 |
+| **external**（*只读：flag*） | 表示主机是否从外部表学习，例如交换芯片或 Wireless 注册表。在硬件卸载的桥接端口上添加的静态主机条目不显示此标志 |
+| **invalid**（*只读：flag*） | 表示主机条目是否无效。对于已移除接口上的静态配置主机，可能出现此标志 |
+| **local**（*只读：flag*） | 表示主机条目是否由网桥自身创建，这会显示所有本地接口 |
+| **mac-address**（*只读：MAC address*） | 主机的 MAC 地址 |
+| **on-interface**（*只读：name*） | 主机连接的桥接端口 |
 
-### Monitoring
+### 监控 {#monitoring}
 
-To view the active hosts table, use the `print` command. The table displays all MAC addresses that have been learned on the bridge interface, along with flags indicators and connection details.
+要查看活动主机表，请使用 `print` 命令。该表显示已在网桥接口上学习到的所有 MAC 地址，以及标志指示和连接详情。
 
 ```ros
 [admin@MikroTik] /interface/bridge/host/print
@@ -589,55 +589,55 @@ Flags: X - disabled, I - invalid, D - dynamic, L - local, E - external
 3   DL  CC:2D:E0:E4:B3:39      ether2                  bridge1
 ```
 
-The output shows:
+输出如下：
 
-- **D** flag: Dynamically learned MAC addresses
-- **DL** flag: Local interface MAC addresses (the bridge itself and its ports interfaces)
-- **VID**: VLAN ID associated with the host entry
-- **ON-INTERFACE**: The bridge port where the host was learned
-- **BRIDGE**: The bridge interface the host belongs to
+- **D** 标志：动态学习到的 MAC 地址
+- **DL** 标志：本地接口 MAC 地址（网桥本身及其端口接口）
+- **VID**：与主机条目关联的 VLAN ID
+- **ON-INTERFACE**：学习到该主机的网桥端口
+- **BRIDGE**：该主机所属的网桥接口
 
-### Static Entries
+### 静态条目 {#static-entries}
 
-The bridge host table supports static MAC address entries configuration. Static entries is useful in two primary scenarios: directing specific traffic through a designated port, and securing device resources by disabling dynamic MAC learning while relying solely on pre-configured static entries.
+网桥主机表支持静态 MAC 地址条目配置。静态条目适用于两个主要场景：将特定流量引导至指定端口，以及通过禁用动态 MAC 学习并仅依赖预配置的静态条目来保障设备资源安全。
 
-The following table lists all configurable parameters for static MAC address entries:
+下表列出了静态 MAC 地址条目的所有可配置参数：
 
-**Sub-menu:** `/interface/bridge/host`
+**子菜单：** `/interface/bridge/host`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge** (*name*; Default: **none**) | The bridge interface to which the MAC address is assigned. |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables the static MAC address entry. |
-| **interface** (*name*; Default: **none**) | Name of the interface where the MAC address traffic is forwarded. |
-| **mac-address** (*MAC address*; Default: ) | The MAC address to be added to the host table statically. |
-| **vid** (*integer: 1..4094*; Default: ) | VLAN ID associated with the static MAC address entry. |
+| **bridge**（*name*；默认值：**none**） | 该 MAC 地址分配到的网桥接口。 |
+| **disabled**（*yes \| no*；默认值：**no**） | 启用或禁用静态 MAC 地址条目。 |
+| **interface**（*name*；默认值：**none**） | 该 MAC 地址流量转发到的接口名称。 |
+| **mac-address**（*MAC address*；默认值：） | 要以静态方式添加到主机表的 MAC 地址。 |
+| **vid**（*integer: 1..4094*；默认值：） | 与该静态 MAC 地址条目关联的 VLAN ID。 |
 
-**Example:** To forward all traffic destined for MAC address **4C:5E:0C:4D:12:43** exclusively through **ether2**, use the following command:
+**示例：** 要将目标 MAC 地址为 **4C:5E:0C:4D:12:43** 的全部流量仅通过 **ether2** 转发，请使用以下命令：
 
 ```ros
 /interface/bridge/host
 add bridge=bridge1 interface=ether2 mac-address=4C:5E:0C:4D:12:43
 ```
 
-## Multicast Table
+## 组播表 {#multicast-table}
 
 ---
 
-The Multicast Table displays multicast group membership information learned through IGMP/MLD snooping. When IGMP/MLD snooping is enabled on a bridge, the device actively monitors IGMP/MLD network communications to build a Multicast Database (MDB) of active multicast groups and their subscribed ports members. The bridge then uses this information to intelligently forward multicast traffic only to ports where interested receivers devices are connected, rather than flooding all ports with multicast traffic.
+组播表显示通过 IGMP/MLD 监听学习到的组播组成员信息。在网桥上启用 IGMP/MLD 监听后，设备会主动监视 IGMP/MLD 网络通信，以构建由活动组播组及其订阅端口成员组成的组播数据库（MDB）。随后，网桥利用这些信息，将组播流量智能地仅转发到连接了感兴趣接收设备的端口，而不是把组播流量泛洪到所有端口。
 
-Note that packets addressed to link-local multicast groups 224.0.0.0/24 and ff02::1 are exceptions to this behavior - these addresses are always flooded to all ports and VLANs without restriction, as they are used for network protocol operations.
+请注意，发往链路本地组播组 224.0.0.0/24 和 ff02::1 的数据包是该行为的例外——这些地址始终无限制地泛洪到所有端口和 VLAN，因为它们用于网络协议操作。
 
-To view the current multicast database entries table, use the `print` command in the multicast database submenu.
+要查看当前多播数据库条目表，请在 multicast database 子菜单中执行 `print` 命令。
 
-**Sub-menu:** `/interface/bridge/mdb`
+**子菜单：** `/interface/bridge/mdb`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| <strong>bridge</strong> (<em>read-only: name</em>) | Shows the bridge interface the entry belongs to. |
-| <strong>group</strong> (*read-only:*ipv4 | ipv6 |
-| <strong>on-interface</strong> (<em>read-only: name</em>) | Shows the bridge ports which are subscribed to the multicast group. |
-| <strong>vid</strong> (<em>read-only: integer</em>) | Shows the VLAN ID for the multicast group, only applies when <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> is enabled. |
+| <strong>bridge</strong>（<em>只读：name</em>） | 显示该条目所属的网桥接口。 |
+| <strong>group</strong>（*只读：*ipv4 | ipv6 |
+| <strong>on-interface</strong>（<em>只读：name</em>） | 显示已加入该组播组的网桥端口。 |
+| <strong>vid</strong>（<em>只读：integer</em>） | 显示该组播组的 VLAN ID，仅当启用 <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> 时适用。 |
 
 ```ros
 [admin@MikroTik] /interface/bridge/mdb/print 
@@ -657,28 +657,28 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
                              ether4           
 ```
 
-### Static entries
+### 静态条目 {#static-entries-1}
 
-Since RouterOS version 7.7, it is possible to create static MDB entries for IPv4 and IPv6 multicast groups.
+自 RouterOS 7.7 版本起，可以为 IPv4 和 IPv6 组播组创建静态 MDB 条目。
 
-**Sub-menu:** `/interface/bridge/mdb`
+**子菜单：** `/interface/bridge/mdb`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge** (*name*; Default: ) | The bridge interface to which the MDB entry is going to be assigned. |
-| **disabled** (*yes \| no*; Default: **no**) | Disables or enables the static MDB entry. |
-| **group** (*ipv4 \| ipv6 \| MAC address*; Default: ) | The IPv4, IPv6 or MAC multicast address. Static entries for link-local multicast groups 224.0.0.0/24 and ff02::1 cannot be created, as these packets are always flooded on all ports and VLANs. |
-| **interface** (*name*; Default: ) | The list of bridge ports to which the multicast group will be forwarded. |
-| **vid** (*integer: 1..4094*; Default: ) | The VLAN ID on which the MDB entry will be created only applies when `vlan-filtering` is enabled. When VLAN ID is not specified, the entry will work in shared-VLAN mode and dynamically apply to all defined VLAN IDs for particular ports. |
+| **bridge**（*name*；默认：） | 将分配该 MDB 条目的网桥接口。 |
+| **disabled**（*yes \| no*；默认：**no**） | 禁用或启用该静态 MDB 条目。 |
+| **group**（*ipv4 \| ipv6 \| MAC address*；默认：） | IPv4、IPv6 或 MAC 组播地址。无法为链路本地组播组 224.0.0.0/24 和 ff02::1 创建静态条目，因为这些数据包始终会在所有端口和 VLAN 上泛洪。 |
+| **interface**（*name*；默认：） | 组播组将被转发到的网桥端口列表。 |
+| **vid**（*integer: 1..4094*；默认：） | 创建 MDB 条目所用的 VLAN ID，仅在启用 `vlan-filtering` 时生效。未指定 VLAN ID 时，该条目将以共享 VLAN 模式工作，并动态应用于特定端口的所有已定义 VLAN ID。 |
 
-For example, to create a static MDB entry for multicast group 229.10.10.10 on ports ether2 and ether3 on VLAN 10, use the command below:
+例如，要在 VLAN 10 的端口 ether2 和 ether3 上为组播组 229.10.10.10 创建静态 MDB 条目，请使用以下命令：
 
 ```ros
 /interface/bridge/mdb
 add bridge=bridge1 group=229.10.10.10 interface=ether2,ether3 vid=10
 ```
 
-Verify the results with the `print` command:
+使用 `print` 命令验证结果：
 
 ```ros
 [admin@MikroTik] > /interface/bridge/mdb/print where group=229.10.10.10
