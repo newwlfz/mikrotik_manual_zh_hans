@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:41:38.524Z"
+translated_at: "2026-12-12T18:06:28.864Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -28,65 +28,65 @@ translation_source: "llm"
 
 **子菜单：** `/interface/bridge`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **add-dhcp-option82** (*yes* \| *no*; Default: **no**) | <strong>Important:</strong> Starting from <strong>RouterOS version 7.23</strong>, this setting has been removed. Custom Remote ID and Circuit ID values can now be configured using predefined variables (such as BRIDGEMAC, HOSTNAME, INTERFACE, VID). See the <code>dhcp-agent-circuit-id</code> and <code>dhcp-agent-remote-id</code> properties below for details. If this setting was enabled in earlier versions (7.22 or earlier), upgrading will automatically update the configuration to the new format. <br/> Whether to add DHCP Option 82 information (Agent Remote ID and Agent Circuit ID) to DHCP packets. Can be used together with an Option 82 capable DHCP server to assign IP addresses and implement policies. This property only has an effect when <code>dhcp-snooping</code> is set to <span className="ros-icon-success"><code>yes</code></span>. <br/> In RouterOS versions 7.22 or earlier, the values are predefined and cannot be modified: <br/><ul><li>For Agent Remote ID, RouterOS uses the bridge interface MAC address, formatted as "xx:xx:xx:xx:xx:xx" (lowercase, colon-separated).</li><li>For Agent Circuit ID, RouterOS uses the interface name and VLAN ID separated by a colon (interface:vlan-id) where the DHCP client is connected. The VLAN ID is included only if <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> is enabled on the bridge.</li></ul> For example (<code>vlan-filtering=yes</code>): <br/> Agent Remote ID - cc:2d:e0:01:6a:43 Agent Circuit ID - ether2:10 <br/> |
-| **admin-mac** (*MAC address*; Default: **none**) | Static MAC address of the bridge. This property only has an effect when `auto-mac` is set to `no`. |
-| **ageing-time** (*time*; Default: **00:05:00**) | How long a host's information will be kept in the bridge database. |
-| **arp** (*disabled* \| *enabled* \| *local-proxy-arp \| proxy-arp \| reply-only*; Default: **enabled**) | Address Resolution Protocol setting<ul><li><span className="ros-icon-success"><code>disabled</code></span> - the interface will not use ARP</li><li><span className="ros-icon-success"><code>enabled</code></span> - the interface will use ARP</li><li><span className="ros-icon-success"><code>local-proxy-arp</code></span> - the router performs proxy ARP on the interface and sends replies to the same interface</li><li><span className="ros-icon-success"><code>proxy-arp</code></span> - the router performs proxy ARP on the interface and sends replies to other interfaces</li><li><span className="ros-icon-success"><code>reply-only</code></span> - the interface will only respond to requests originating from matching IP address/MAC address combinations that are entered as static entries in the IP/ARP table. No dynamic entries will be automatically stored in the IP/ARP table. Therefore, for communications to be successful, a valid static entry must already exist.</li></ul> |
-| **arp-timeout** (*auto \| integer*; Default: **auto**) | How long the ARP record is kept in the ARP table after no packets are received from an IP address. Value `auto` equals the value of `arp-timeout` in `/ip/settings`, default is 30s. |
-| **auto-mac** (*yes \| no*; Default: **yes**) | When <code>auto-mac=yes</code> is configured, the bridge will automatically select a MAC address for the bridge interface based on the following order of priority: <br/><ol><li>From an Ethernet interface that is part of the bridge;</li><li>From a non-Ethernet interface in the bridge (e.g., WiFi or tunnel);</li><li>A randomly generated address if none of the above is available.</li></ol> If the configuration is changed, for example, if you add a new port to the bridge, the bridge’s MAC address will be updated only if a higher-priority address source becomes available. For example, if the bridge initially used a randomly generated MAC, then an Ethernet interface was added, the MAC would update according to the highest available priority (in this case, the Ethernet interface). The bridge will also update the MAC address if the current MAC is associated with a port that is moved to a different bridge. <br/> The current MAC address and its priority level are saved and will be reused after a reboot. <br/> When <code>auto-mac=no</code> is configured, you can set a static MAC address manually using the <code>admin-mac</code> property. |
-| **comment** (*string*; Default: ) | Short description of the interface. |
-| **dhcp-agent-circuit-id** (*string*; Default: **!dhcp-agent-circuit-id**) | Specify the <strong>Circuit ID</strong> suboption value of Option 82 for DHCP messages passing through the bridge. The string length is limited to 255 characters. <br/> This setting replaces the now deprecated <code>add-dhcp-option82</code> property. If <code>add-dhcp-option82</code> was enabled in earlier versions (7.22 or earlier), upgrading will automatically update the configuration to the new format: $(INTERFACE):$(VID). This format will also be shown when configuring the setting through the GUI. <br/> The following variables are supported: <br/><ul><li>$(BRIDGEMAC) - current bridge MAC address, formatted as "xx:xx:xx:xx:xx:xx" (lowercase, colon-separated);</li><li>$(HOSTNAME) - system identity;</li><li>$(INTERFACE) - interface name where the DHCP client is connected;</li><li>$(VID) - VLAN ID used by the DHCP client. If the DHCP client is untagged, the VID corresponds to the port's <span className="ros-background-accent-green-bolder"><code>pvid</code></span>. Applies only when <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> is enabled on the bridge.</li></ul> Variable syntax rules <br/><ul><li>Variables must be enclosed in parentheses and prefixed with a dollar sign ($).</li><li>When configuring from the terminal, the dollar sign must be escaped with a backslash (), otherwise it will be interpreted as a RouterOS script variable.</li></ul> Example: <br/><code>/interface/bridge</code><br/><code>add add-dhcp-option82=yes dhcp-agent-circuit-id="interface: \$(INTERFACE), vlan: \$(VID)" dhcp-snooping=yes name=bridge1 vlan-filtering=yes</code> This property has an effect only when <code>dhcp-snooping</code> is set to yes. <br/> |
-| **dhcpv6-agent-circuit-id** (*string*; Default: **!dhcpv6-agent-circuit-id**) | Specify the <strong>Interface ID</strong> suboption value of Option 18 for DHCPv6 messages passing through the bridge. The <code>dhcpv6-agent-circuit-id</code> property follows the same rules as <code>dhcp-agent-circuit-id</code>. <br/> |
-| **dhcp-agent-remote-id** (*string*; Default: **!dhcp-agent-remote-id**) | Specify the <strong>Remote ID</strong> suboption value of Option 82 for DHCP messages passing through the bridge. The string length is limited to 255 characters. <br/> This setting replaces the now deprecated <code>add-dhcp-option82</code> property. If <code>add-dhcp-option82</code> was enabled in earlier versions (7.22 or earlier), upgrading will automatically update the configuration to the new format: $(BRIDGEMAC). This format will also be shown when configuring the setting through the GUI. <br/> The following variables are supported: <br/><ul><li>$(BRIDGEMAC) - current bridge MAC address, formatted as "xx:xx:xx:xx:xx:xx" (lowercase, colon-separated);</li><li>$(HOSTNAME) - system identity;</li><li>$(INTERFACE) - interface name where the DHCP client is connected;</li><li>$(VID) - VLAN ID used by the DHCP client. If the DHCP client is untagged, the VID corresponds to the port's <span className="ros-background-accent-green-bolder"><code>pvid</code></span>. Applies only when <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> is enabled on the bridge.</li></ul> Variable syntax rules <br/><ul><li>Variables must be enclosed in parentheses and prefixed with a dollar sign ($).</li><li>When configuring from the terminal, the dollar sign must be escaped with a backslash (), otherwise it will be interpreted as a RouterOS script variable.</li></ul> Example: <br/><code>/interface/bridge</code><br/><code>add add-dhcp-option82=yes dhcp-agent-remote-id="ip: 192.168.88.1, identity: \$(HOSTNAME), mac: \$(BRIDGEMAC)" dhcp-snooping=yes name=bridge1 vlan-filtering=yes</code> This property has an effect only when <code>dhcp-snooping</code> is set to yes. <br/> |
-| **dhcpv6-agent-remote-id** (*string*; Default: **!dhcpv6-agent-remote-id**) | Specify the <strong>Remote ID</strong> suboption value of Option 37 for DHCPv6 messages passing through the bridge. The <code>dhcpv6-agent-remote-id</code> property follows the same rules as <code>dhcp-agent-remote-id</code>. <br/> |
-| **dhcp-snooping** (*yes \| no*; Default: **no**) | Enables or disables DHCP Snooping on the bridge. <br/><br/><strong>Caution:</strong> Enabling the DHCP snooping feature will turn off bridge <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path">fast-path</a>, which in turn affects the ability to <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fasttrack">fasttrack</a> connections going over that bridge. <br/> |
-| **dhcpv6-snooping**(*yes \| no*; Default: **no**) | Enables or disables DHCPv6 Snooping on the bridge. <br/><br/><strong>Caution:</strong> Enabling the DHCP snooping feature will turn off bridge <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path">fast-path</a>, which in turn affects the ability to <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fasttrack">fasttrack</a> connections going over that bridge. <br/> |
-| **disabled** (*yes \| no*; Default: **no**) | Changes whether the bridge is disabled. |
-| **ether-type** (*0x9100 \| 0x8100 \| 0x88a8*; Default: **0x8100**) | Changes the EtherType, which will be used to determine if a packet has a VLAN tag. Packets that have a matching EtherType are considered as tagged packets. This property only has an effect when `vlan-filtering` is set to `yes`. |
-| **fast-forward** (*yes \| no*; Default: **yes**) | A special and faster case of Fast Path which works only on bridges with 2 interfaces (enabled by default only for new bridges). More details can be found in the Fast Forward section. |
-| **forward-delay** (*time*; Default: **00:00:15**) | The time which is spent during the initialization phase of the bridge interface (i.e., after router startup or enabling the interface) in the listening/learning state before the bridge will start functioning normally. |
-| **forward-reserved-addresses** (*yes \| no*: Default: **no**) | Whether to forward IEEE reserved multicast MAC addresses that are in the <strong>01:80:C2:00:00:0x</strong> range. Bridges compliant with R/M/STP standards should refrain from forwarding these packets; this property can only be applied when <code>protocol-mode</code> is set to <code>none</code>. <br/> Enabling forwarding of reserved MAC addresses may affect certain protocols relying on these addresses. It is advisable to enable forwarding only when absolutely necessary, such as in transparent bridging setups (e.g., extending long links, using bridges as media converters, or conducting network analysis). <br/> Here are some notable MAC addresses and protocols used by RouterOS: <br/><ul><li>01:80:C2:00:00:00 - <a href="/docs/bridging-and-switching#spanning-tree-protocol" rel="nofollow">Spanning Tree Protocol (STP)</a>;</li><li>01:80:C2:00:00:01 - <a href="/docs/wired-connections/ethernet" rel="nofollow">Ethernet</a> Flow Control;</li><li>01:80:C2:00:00:02 - <a href="/docs/high-availability-solutions/bonding#8023ad" rel="nofollow">Link Aggregation Control Protocol (LACP)</a>;</li><li>01:80:C2:00:00:03 - <a href="/docs/authentication-authorization-accounting/dot1x" rel="nofollow">Dot1x</a> client and server;</li><li>01:80:C2:00:00:08 - Spanning Tree Protocol (for 802.1ad bridges, using <span className="ros-background-accent-green-bolder"><code>ether-type=0x88a8</code></span>);</li><li>01:80:C2:00:00:0D - <a href="/docs/bridging-and-switching#mvrp" rel="nofollow">Multiple VLAN Registration protocol</a> (for 802.1ad bridges, using <span className="ros-background-accent-green-bolder"><code>ether-type=0x88a8</code></span>);</li><li>01:80:C2:00:00:0E - <a href="/docs/system-information-and-utilities/neighbor-discovery" rel="nofollow">Link Layer Discovery Protocol</a>, <a href="/docs/high-availability-solutions/multi-chassis-link-aggregation-group" rel="nofollow">Multi-chassis Link Aggregation Group</a> and <a href="/docs/system-information-and-utilities/precision-time-protocol">Precision Time Protocol</a>;</li></ul><br/><strong>Important:</strong> The Flow Control MAC address 01:80:C2:00:00:01 is an exception; it does not get forwarded by the bridge. <br/> |
-| **frame-types** (*admit-all \| admit-only-untagged-and-priority-tagged \| admit-only-vlan-tagged*; Default: **admit-all**) | Specifies allowed frame types on a bridge port. This property only has an effect when `vlan-filtering` is set to `yes`. |
-| **igmp-snooping** (*yes \| no*; Default: **no**) | Enables multicast group and port learning to prevent multicast traffic from flooding all interfaces in a bridge. |
-| **igmp-version** (*2 \| 3*; Default: **2**) | Selects the IGMP version in which IGMP membership queries will be generated when the bridge interface is acting as an IGMP querier. This property only has an effect when `igmp-snooping` and `multicast-querier` are set to `yes`. |
-| **ingress-filtering** (*yes \| no*; Default: **yes**) | Enables or disables VLAN ingress filtering, which checks if the ingress port is a member of the received VLAN ID in the bridge VLAN table. By default, VLANs that don't exist in the bridge VLAN table are dropped before they are sent out (egress), but this property allows you to drop the packets when they are received (ingress). Should be used with `frame-types` to specify if the ingress traffic should be tagged or untagged. This property only has an effect when `vlan-filtering` is set to `yes`. The setting is enabled by default since RouterOS v7. |
-| **l2mtu** (*read-only*; Default: ) | L2MTU indicates the maximum size of the frame without a MAC header that can be sent by this interface. The L2MTU value will be automatically set by the bridge and it will use the lowest L2MTU value of any associated bridge port. This value cannot be manually changed. |
-| **last-member-interval** (*time*; Default: **1s**) | When the last client on the bridge port unsubscribes from a multicast group and the bridge is acting as an active querier, the bridge will send a group-specific IGMP/MLD query, to make sure that no other client is still subscribed. The setting changes the response time for these queries. In case no membership reports are received in a certain time period (<code>last-member-interval</code> * <code>last-member-query-count</code>), the multicast group is removed from the multicast database (MDB). <br/> If the bridge port is configured with fast-leave, the multicast group is removed right away without sending any queries. <br/> This property only has an effect when <code>igmp-snooping</code> and <code>multicast-querier</code> are set to <span className="ros-icon-success"><code>yes</code></span>. |
-| **last-member-query-count** (*integer: 0..4294967295*; Default: **2**) | How many times should `last-member-interval` pass until the IGMP/MLD snooping bridge stops forwarding a certain multicast stream. This property only has an effect when `igmp-snooping` and `multicast-querier` are set to `yes`. |
-| **max-hops** (*integer: 6..40*; Default: **20**) | Bridge count which a BPDU can pass in an MSTP enabled network in the same region before BPDU is being ignored. This property only has an effect when `protocol-mode` is set to `mstp`. |
-| **max-learned-entries** (*integer: 0..4294967295 \| auto \| unlimited*; Default: **auto**) | Sets the maximum number of learned hosts for the bridge interface. The default value is <span className="ros-icon-success"><code>auto</code></span>, and it depends on the installed amount of RAM. It is possible to set a higher value than the default or choose the <code>unlimited</code> option, but it increases the risk of an out-of-memory condition. <br/> The default values for certain RAM sizes: <br/><ul><li>8192 for 64 MB;</li><li>16384 for 128 MB;</li><li>32768 for 256 MB;</li><li>65536 for 512 MB;</li><li>131072 for 1024 MB or higher.</li></ul> This limit specifically applies to the bridge interface, not the hardware limits on the switch FDB table. Even if the bridge limit is reached, the switch can continue to learn hosts up to its hardware limits and make correct forwarding decisions. However, these additional hosts will not show up in the <code>/interface/bridge/host</code> table nor can they be monitored. Additionally, hitting this limit could impact MLAG host synchronization. <br/> This setting has been available since RouterOS version 7.16. |
-| **max-message-age** (*time: 6s..40s*; Default: **00:00:20**) | Changes the Max Age value in BPDU packets, which are transmitted by the root bridge. A root bridge sends BPDUs with Max Age set to `max-message-age` value and a Message Age of 0. Every sequential bridge will increment the Message Age before sending its BPDUs. Once a bridge receives a BPDU where Message Age is equal to or greater than Max Age, the BPDU is ignored. This property only has an effect when `protocol-mode` is set to `stp` or `rstp`. |
-| **membership-interval** (*time*; Default: **4m20s**) | The amount of time after an entry in the Multicast Database (MDB) is removed if no IGMP/MLD membership reports are received on a bridge port. This property only has an effect when `igmp-snooping` is set to `yes`. |
-| **mld-version** (*1 \| 2*; Default: **1**) | Selects the MLD version in which MLD membership queries will be generated, when the bridge interface is acting as an MLD querier. This property only has an effect when the bridge has an active IPv6 address, `igmp-snooping` and `multicast-querier` are set to `yes`. |
-| **mtu** (*integer*; Default: **auto**) | Maximum transmission unit. By default, the bridge will set MTU automatically and it will use the lowest MTU value of any associated bridge port. The default bridge MTU value without any bridge ports added is 1500. The MTU value can be set manually, but it cannot exceed the bridge L2MTU or the lowest bridge port L2MTU. If a new bridge port is added with L2MTU which is smaller than the <code>actual-mtu</code> of the bridge (set by the <code>mtu</code> property), then the manually set value will be ignored and the bridge will act as if <code>mtu=auto</code> is set. <br/> When adding VLAN interfaces on the bridge, and when VLAN is using higher MTU than the default 1500, it is recommended to manually set the MTU of the bridge. |
-| **multicast-querier** (*yes \| no*; Default: **no**) | Multicast querier generates periodic IGMP/MLD general membership queries to which all IGMP/MLD capable devices respond with an IGMP/MLD membership report. Usually, a PIM (multicast) router or IGMP proxy generates these queries. <br/> By using this property you can make an IGMP/MLD snooping enabled bridge generate IGMP/MLD general membership queries. This property should be used whenever there is no active querier (PIM router or IGMP proxy) in a Layer2 network. Without a multicast querier in a Layer2 network, the Multicast Database (MDB) is not being updated; the learned entries will timeout and IGMP/MLD snooping will not function properly. <br/> Only untagged IGMP/MLD general membership queries are generated. IGMP queries are sent with the bridge interface's own IPv4 address as the source address (see <code>querier-uses-bridge-address</code>), MLD queries are sent with the IPv6 link-local address of the bridge interface. The bridge will not send queries if an external IGMP/MLD querier is detected (see the monitoring values <code>igmp-querier</code> and <code>mld-querier</code>). <br/> This property only has an effect when <code>igmp-snooping</code> is set to <span className="ros-icon-success"><code>yes</code></span>. |
-| **multicast-router** (*disabled \| permanent \| temporary-query*; Default: **temporary-query**) | A multicast router port is a port where a multicast router or querier is connected. On this port, unregistered multicast streams and IGMP/MLD membership reports will be sent. This setting changes the state of the multicast router for a bridge interface itself. This property can be used to send IGMP/MLD membership reports to the bridge interface for further multicast routing or proxying. This property only has an effect when <code>igmp-snooping</code> is set to <span className="ros-icon-success"><code>yes</code></span>.<ul><li><span className="ros-icon-success"><code>disabled</code></span> - disabled multicast router state on the bridge interface. Unregistered multicast and IGMP/MLD membership reports are not sent to the bridge interface regardless of what is configured on the bridge interface.</li><li><span className="ros-icon-success"><code>permanent</code></span> - enabled multicast router state on the bridge interface. Unregistered multicast and IGMP/MLD membership reports are sent to the bridge interface itself regardless of what is configured on the bridge interface.</li><li><span className="ros-icon-success"><code>temporary-query</code></span> - automatically detect multicast router state on the bridge interface using IGMP/MLD queries.</li></ul> |
-| **name** (*text*; Default: **bridgeN**) | Name of the bridge interface. |
-| **port-cost-mode** (*long \| short*; Default: **long**) | Changes the port path-cost and internal-path-cost mode for bridged ports, utilizing automatic values based on interface speed. This setting does not impact bridged ports with manually configured <code>path-cost</code> or <code>internal-path-cost</code> properties. Below are examples illustrating the path-costs corresponding to specific data rates (with proportionate calculations for intermediate rates): <br/><details><summary>Path-cost table</summary><table><thead><tr><th>Data rate</th><th>Long</th><th>Short</th></tr></thead><tbody><tr><td>10 Mbps</td><td>2,000,000</td><td>100</td></tr><tr><td>100 Mbps</td><td>200,000</td><td>19</td></tr><tr><td>1 Gbps</td><td>20,000</td><td>4</td></tr><tr><td>10 Gbps</td><td>2,000</td><td>2</td></tr><tr><td>25 Gbps</td><td>800</td><td>1</td></tr><tr><td>40 Gbps</td><td>500</td><td>1</td></tr><tr><td>50 Gbps</td><td>400</td><td>1</td></tr><tr><td>100 Gbps</td><td>200</td><td>1</td></tr></tbody></table></details> For HW offloaded bond interfaces, the highest path-cost among all bonded member ports is applied; this value remains unaffected by the total link speed of the bonding. <br/> For virtual interfaces (such as VLAN, EoIP, VXLAN and non-HW offloaded bond), as well as wifi, wireless, and 60GHz interfaces, a path-cost of 20,000 is assigned for long mode, and 10 for short mode. <br/> For dynamically bridged interfaces (e.g. wifi, wireless, PPP, VPLS), the path-cost defaults to 20,000 for long mode and 10 for short mode. However, this can be manually overridden by the service that dynamically adds interfaces to the bridge, for instance, by using the CAPsMAN <code>datapath.bridge-cost</code> setting. <br/> Use <a href="/docs/bridging-and-switching#bridge-port-monitoring">port monitor</a> to observe the applied path-cost. <br/> This property has an effect when <code>protocol-mode</code> is set to <code>stp</code>, <code>rstp</code>, or <code>mstp</code>. |
-| **priority** (*integer: 0..65535 decimal format or 0x0000-0xffff hex format*; Default: **32768 / 0x8000**) | Bridge priority, used by R/STP to determine the root bridge, used by MSTP to determine the CIST and IST regional root bridge. This property has no effect when <code>protocol-mode</code> is set to <code>none</code>. <br/><strong>Valid values:</strong> The bridge priority must be set in steps of 4096 (0x1000). The 12 lowest bits are ignored. Valid values are: 0x0000, 0x1000, 0x2000, 0x3000, 0x4000, 0x5000, 0x6000, 0x7000, 0x8000, 0x9000, 0xa000, 0xb000, 0xc000, 0xd000, 0xe000, 0xf000 (or their decimal equivalents: 0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440). |
-| **protocol-mode** (*none \| rstp \| stp \| mstp*; Default: **rstp**) | Select Spanning tree protocol (STP) or Rapid spanning tree protocol (RSTP) to ensure a loop-free topology for any bridged LAN. RSTP provides a faster spanning tree convergence after a topology change. Select MSTP to ensure loop-free topology across multiple VLANs. <br/> The forwarding of reserved MAC addresses that are in the <strong>01:80:C2:00:00:0x</strong> range is separated from <code>protocol-mode=none</code>, and is now available as a controllable property <code>forward-reserved-addresses</code> since RouterOS v7.16. |
-| **pvid** (*integer: 1..4094*; Default: **1**) | Port VLAN ID (pvid) specifies which VLAN the untagged ingress traffic is assigned to. It applies e.g. to frames sent from bridge IP and destined to a bridge port. This property only has an effect when `vlan-filtering` is set to `yes`. |
-| **querier-interval** (*time*; Default: **4m15s**) | Changes the timeout period for detected querier and multicast-router ports. This property only has an effect when `igmp-snooping` is set to `yes`. |
-| **querier-uses-bridge-address** (*yes \| no*; Default: **yes**) | When enabled, the bridge IGMP querier uses the bridge interface's own IPv4 address as the source address for IGMP query packets instead of the default 0.0.0.0. Some multicast clients consider queries from 0.0.0.0 invalid and do not respond, which can lead to multicast stream interruptions when snooping table entries time out. This property only has an effect when `igmp-snooping` and `multicast-querier` are set to `yes` and the bridge interface has an IPv4 address assigned. This setting applies only to IPv4 (IGMP). MLD queries always use the IPv6 link-local address of the bridge interface. |
-| **query-interval** (*time*; Default: **2m5s**) | Changes the interval at which IGMP/MLD general membership queries are sent out when the bridge interface is acting as an IGMP/MLD querier. The interval takes place when the last startup query is sent. This property only has an effect when `igmp-snooping` and `multicast-querier` is set to `yes`. |
-| **query-response-interval** (*time*; Default: **10s**) | The setting changes the response time for general IGMP/MLD queries when the bridge is active as an IGMP/MLD querier. This property only has an effect when `igmp-snooping` and `multicast-querier` is set to `yes`. |
-| **region-name** (*text*; Default: ) | MSTP region name. This property only has an effect when `protocol-mode` is set to `mstp`. |
-| **region-revision** (*integer: 0..65535*; Default: **0**) | MSTP configuration revision number. This property only has an effect when `protocol-mode` is set to `mstp`. |
-| **ra-guard** (*yes \| no*; Default: **no**) | RA guard - a security feature that validates incoming Router Advertisements against a list of authorized, trusted ports. |
-| **startup-query-count** (*integer: 0..4294967295*; Default: **2**) | Specifies how many times general IGMP/MLD queries must be sent when the bridge interface is enabled or the active querier times out. This property only has an effect when `igmp-snooping` and `multicast-querier` is set to `yes`. |
-| **startup-query-interval** (*time*; Default: **31s250ms**) | Specifies the interval between startup general IGMP/MLD queries. This property only has an effect when `igmp-snooping` and `multicast-querier` is set to `yes`. |
-| **transmit-hold-count** (*integer: 1..10*; Default: **6**) | The Transmit Hold Count used by the Port Transmit state machine to limit the transmission rate. |
-| **vlan-filtering** (*yes \| no*; Default: **no**) | Globally enables or disables VLAN functionality for the bridge. |
+| **add-dhcp-option82**（*yes* \| *no*；默认值：**no**） | <strong>重要：</strong>从 <strong>RouterOS 7.23 版</strong>起，此设置已被移除。现在可以使用预定义变量（如 BRIDGEMAC、HOSTNAME、INTERFACE、VID）配置自定义 Remote ID 和 Circuit ID 值。详情请参阅下方的 <code>dhcp-agent-circuit-id</code> 和 <code>dhcp-agent-remote-id</code> 属性。如果早期版本（7.22 或更早）启用了此设置，升级后配置将自动更新为新格式。<br/>是否将 DHCP Option 82 信息（Agent Remote ID 和 Agent Circuit ID）添加到 DHCP 数据包中。可与支持 Option 82 的 DHCP 服务器配合使用，以分配 IP 地址并实施策略。仅当 <code>dhcp-snooping</code> 设置为 <span className="ros-icon-success"><code>yes</code></span> 时，此属性才生效。<br/>在 RouterOS 7.22 或更早版本中，这些值是预定义的，无法修改：<br/><ul><li>对于 Agent Remote ID，RouterOS 使用网桥接口的 MAC 地址，格式为“xx:xx:xx:xx:xx:xx”（小写，以冒号分隔）。</li><li>对于 Agent Circuit ID，RouterOS 使用 DHCP 客户端所连接接口的接口名和 VLAN ID，以冒号分隔（interface:vlan-id）。仅当网桥上启用了 <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> 时才包含 VLAN ID。</li></ul>例如（<code>vlan-filtering=yes</code>）：<br/>Agent Remote ID - cc:2d:e0:01:6a:43 Agent Circuit ID - ether2:10<br/> |
+| **admin-mac**（*MAC address*；默认值：**none**） | 网桥的静态 MAC 地址。仅当 `auto-mac` 设置为 `no` 时，此属性才生效。 |
+| **ageing-time**（*time*；默认值：**00:05:00**） | 主机信息在网桥数据库中保留的时长。 |
+| **arp**（*disabled* \| *enabled* \| *local-proxy-arp \| proxy-arp \| reply-only*；默认值：**enabled**） | 地址解析协议设置<ul><li><span className="ros-icon-success"><code>disabled</code></span> - 接口不使用 ARP</li><li><span className="ros-icon-success"><code>enabled</code></span> - 接口使用 ARP</li><li><span className="ros-icon-success"><code>local-proxy-arp</code></span> - 路由器在该接口上执行代理 ARP，并将应答发送到同一接口</li><li><span className="ros-icon-success"><code>proxy-arp</code></span> - 路由器在该接口上执行代理 ARP，并将应答发送到其他接口</li><li><span className="ros-icon-success"><code>reply-only</code></span> - 接口仅响应来自与 IP/ARP 表中静态条目匹配的 IP 地址/MAC 地址组合的请求。不会在 IP/ARP 表中自动存储动态条目。因此，为确保通信成功，必须已存在有效的静态条目。</li></ul> |
+| **arp-timeout**（*auto \| integer*；默认值：**auto**） | 从某个 IP 地址不再收到数据包后，ARP 记录在 ARP 表中保留的时长。值 `auto` 等于 `/ip/settings` 中 `arp-timeout` 的值，默认为 30s。 |
+| **auto-mac**（*yes \| no*；默认值：**yes**） | 当配置为 <code>auto-mac=yes</code> 时，网桥将按以下优先级顺序自动为网桥接口选择 MAC 地址：<br/><ol><li>从属于该网桥的以太网接口中选择；</li><li>从网桥中的非以太网接口中选择（例如 WiFi 或隧道）；</li><li>如果以上均不可用，则随机生成一个地址。</li></ol>如果配置发生更改，例如向网桥添加了新端口，则仅当出现更高优先级的地址来源时，网桥的 MAC 地址才会更新。例如，如果网桥最初使用随机生成的 MAC，之后添加了以太网接口，则 MAC 将根据最高可用优先级更新（在此例中为以太网接口）。如果当前 MAC 关联的端口被移动到其他网桥，网桥也会更新 MAC 地址。<br/>当前 MAC 地址及其优先级会被保存，并在重启后继续使用。<br/>当配置为 <code>auto-mac=no</code> 时，可以使用 <code>admin-mac</code> 属性手动设置静态 MAC 地址。 |
+| **comment**（*string*；默认值：） | 接口的简短描述。 |
+| **dhcp-agent-circuit-id**（*string*；默认值：**!dhcp-agent-circuit-id**） | 指定经过网桥的 DHCP 报文中 Option 82 的 <strong>Circuit ID</strong> 子选项值。字符串长度限制为 255 个字符。<br/>此设置取代了已弃用的 <code>add-dhcp-option82</code> 属性。如果早期版本（7.22 或更早）启用了 <code>add-dhcp-option82</code>，升级后配置将自动更新为新格式：$(INTERFACE):$(VID)。通过 GUI 配置该设置时也会显示此格式。<br/>支持以下变量：<br/><ul><li>$(BRIDGEMAC) - 当前网桥 MAC 地址，格式为“xx:xx:xx:xx:xx:xx”（小写，以冒号分隔）；</li><li>$(HOSTNAME) - 系统标识；</li><li>$(INTERFACE) - DHCP 客户端所连接的接口名称；</li><li>$(VID) - DHCP 客户端使用的 VLAN ID。如果 DHCP 客户端不带标签，则 VID 对应端口的 <span className="ros-background-accent-green-bolder"><code>pvid</code></span>。仅当网桥上启用了 <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> 时适用。</li></ul>变量语法规则<br/><ul><li>变量必须括在圆括号中，并以美元符号（$）为前缀。</li><li>从终端配置时，美元符号必须使用反斜杠转义（），否则它将被解释为 RouterOS 脚本变量。</li></ul>示例：<br/><code>/interface/bridge</code><br/><code>add add-dhcp-option82=yes dhcp-agent-circuit-id="interface: \$(INTERFACE), vlan: \$(VID)" dhcp-snooping=yes name=bridge1 vlan-filtering=yes</code> 仅当 <code>dhcp-snooping</code> 设置为 yes 时，此属性才生效。<br/> |
+| **dhcpv6-agent-circuit-id**（*string*；默认值：**!dhcpv6-agent-circuit-id**） | 指定经过网桥的 DHCPv6 报文中 Option 18 的 <strong>Interface ID</strong> 子选项值。<code>dhcpv6-agent-circuit-id</code> 属性遵循与 <code>dhcp-agent-circuit-id</code> 相同的规则。<br/> |
+| **dhcp-agent-remote-id**（*string*；默认值：**!dhcp-agent-remote-id**） | 指定经过网桥的 DHCP 报文中 Option 82 的 <strong>Remote ID</strong> 子选项值。字符串长度限制为 255 个字符。<br/>此设置取代了已弃用的 <code>add-dhcp-option82</code> 属性。如果早期版本（7.22 或更早）启用了 <code>add-dhcp-option82</code>，升级后配置将自动更新为新格式：$(BRIDGEMAC)。通过 GUI 配置该设置时也会显示此格式。<br/>支持以下变量：<br/><ul><li>$(BRIDGEMAC) - 当前网桥 MAC 地址，格式为“xx:xx:xx:xx:xx:xx”（小写，以冒号分隔）；</li><li>$(HOSTNAME) - 系统标识；</li><li>$(INTERFACE) - DHCP 客户端所连接的接口名称；</li><li>$(VID) - DHCP 客户端使用的 VLAN ID。如果 DHCP 客户端不带标签，则 VID 对应端口的 <span className="ros-background-accent-green-bolder"><code>pvid</code></span>。仅当网桥上启用了 <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> 时适用。</li></ul>变量语法规则<br/><ul><li>变量必须括在圆括号中，并以美元符号（$）为前缀。</li><li>从终端配置时，美元符号必须使用反斜杠转义（），否则它将被解释为 RouterOS 脚本变量。</li></ul>示例：<br/><code>/interface/bridge</code><br/><code>add add-dhcp-option82=yes dhcp-agent-remote-id="ip: 192.168.88.1, identity: \$(HOSTNAME), mac: \$(BRIDGEMAC)" dhcp-snooping=yes name=bridge1 vlan-filtering=yes</code> 仅当 <code>dhcp-snooping</code> 设置为 yes 时，此属性才生效。<br/> |
+| **dhcpv6-agent-remote-id**（*string*；默认值：**!dhcpv6-agent-remote-id**） | 指定经过网桥的 DHCPv6 报文中 Option 37 的 <strong>Remote ID</strong> 子选项值。<code>dhcpv6-agent-remote-id</code> 属性遵循与 <code>dhcp-agent-remote-id</code> 相同的规则。<br/> |
+| **dhcp-snooping**（*yes \| no*；默认值：**no**） | 启用或禁用网桥上的 DHCP Snooping。<br/><br/><strong>注意：</strong>启用 DHCP snooping 功能会关闭网桥 <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path">fast-path</a>，进而影响经过该网桥的连接进行 <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fasttrack">fasttrack</a> 的能力。<br/> |
+| **dhcpv6-snooping**（*yes \| no*；默认值：**no**） | 启用或禁用网桥上的 DHCPv6 Snooping。<br/><br/><strong>注意：</strong>启用 DHCP snooping 功能会关闭网桥 <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path">fast-path</a>，进而影响经过该网桥的连接进行 <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fasttrack">fasttrack</a> 的能力。<br/> |
+| **disabled**（*yes \| no*；默认值：**no**） | 更改网桥是否被禁用。 |
+| **ether-type**（*0x9100 \| 0x8100 \| 0x88a8*；默认值：**0x8100**） | 更改用于确定数据包是否带有 VLAN 标签的 EtherType。具有匹配 EtherType 的数据包将被视为带标签的数据包。仅当 `vlan-filtering` 设置为 `yes` 时，此属性才生效。 |
+| **fast-forward**（*yes \| no*；默认值：**yes**） | Fast Path 的一种特殊且更快的实现，仅在具有 2 个接口的网桥上有效（默认仅对新网桥启用）。详情请参阅 Fast Forward 部分。 |
+| **forward-delay**（*time*；默认值：**00:00:15**） | 网桥接口初始化阶段（即路由器启动或启用接口之后）在监听/学习状态下花费的时间，之后网桥将开始正常工作。 |
+| **forward-reserved-addresses**（*yes \| no*：默认值：**no**） | 是否转发位于 <strong>01:80:C2:00:00:0x</strong> 范围内的 IEEE 保留组播 MAC 地址。符合 R/M/STP 标准的网桥应避免转发这些数据包；仅当 <code>protocol-mode</code> 设置为 <code>none</code> 时才能应用此属性。<br/>启用保留 MAC 地址的转发可能会影响依赖这些地址的某些协议。建议仅在绝对必要时才启用转发，例如在透明网桥场景中（如延长长距离链路、将网桥用作介质转换器或进行网络分析）。<br/>以下是 RouterOS 使用的一些重要 MAC 地址和协议：<br/><ul><li>01:80:C2:00:00:00 - <a href="/docs/bridging-and-switching#spanning-tree-protocol" rel="nofollow">Spanning Tree Protocol (STP)</a>；</li><li>01:80:C2:00:00:01 - <a href="/docs/wired-connections/ethernet" rel="nofollow">Ethernet</a> 流控制；</li><li>01:80:C2:00:00:02 - <a href="/docs/high-availability-solutions/bonding#8023ad" rel="nofollow">Link Aggregation Control Protocol (LACP)</a>；</li><li>01:80:C2:00:00:03 - <a href="/docs/authentication-authorization-accounting/dot1x" rel="nofollow">Dot1x</a> 客户端和服务器；</li><li>01:80:C2:00:00:08 - Spanning Tree Protocol（适用于 802.1ad 网桥，使用 <span className="ros-background-accent-green-bolder"><code>ether-type=0x88a8</code></span>）；</li><li>01:80:C2:00:00:0D - <a href="/docs/bridging-and-switching#mvrp" rel="nofollow">Multiple VLAN Registration protocol</a>（适用于 802.1ad 网桥，使用 <span className="ros-background-accent-green-bolder"><code>ether-type=0x88a8</code></span>）；</li><li>01:80:C2:00:00:0E - <a href="/docs/system-information-and-utilities/neighbor-discovery" rel="nofollow">Link Layer Discovery Protocol</a>、<a href="/docs/high-availability-solutions/multi-chassis-link-aggregation-group" rel="nofollow">Multi-chassis Link Aggregation Group</a> 和 <a href="/docs/system-information-and-utilities/precision-time-protocol">Precision Time Protocol</a>；</li></ul><br/><strong>重要：</strong>流控制 MAC 地址 01:80:C2:00:00:01 是例外；网桥不会转发它。<br/> |
+| **frame-types**（*admit-all \| admit-only-untagged-and-priority-tagged \| admit-only-vlan-tagged*；默认值：**admit-all**） | 指定网桥端口上允许的帧类型。仅当 `vlan-filtering` 设置为 `yes` 时，此属性才生效。 |
+| **igmp-snooping**（*yes \| no*；默认值：**no**） | 启用组播组和端口学习，以防止组播流量泛洪到网桥中的所有接口。 |
+| **igmp-version**（*2 \| 3*；默认值：**2**） | 当网桥接口充当 IGMP 查询器时，选择用于生成 IGMP 成员查询的 IGMP 版本。仅当 `igmp-snooping` 和 `multicast-querier` 设置为 `yes` 时，此属性才生效。 |
+| **ingress-filtering**（*yes \| no*；默认值：**yes**） | 启用或禁用 VLAN 入口过滤，即检查入口端口是否为网桥 VLAN 表中收到的 VLAN ID 的成员。默认情况下，网桥 VLAN 表中不存在的 VLAN 会在发出（出口）之前被丢弃，但此属性允许在收到数据包时（入口）将其丢弃。应与 `frame-types` 一起使用，以指定入口流量应带标签还是不带标签。仅当 `vlan-filtering` 设置为 `yes` 时，此属性才生效。自 RouterOS v7 起，该设置默认启用。 |
+| **l2mtu**（*read-only*；默认值：） | L2MTU 表示此接口可发送的不含 MAC 头的帧的最大大小。L2MTU 值将由网桥自动设置，并使用所有关联网桥端口中最小的 L2MTU 值。此值无法手动更改。 |
+| **last-member-interval**（*time*；默认值：**1s**） | 当网桥端口上的最后一个客户端取消订阅某个组播组，且网桥充当主动查询器时，网桥将发送特定于该组的 IGMP/MLD 查询，以确保没有其他客户端仍在订阅。该设置更改这些查询的响应时间。如果在特定时间段内（<code>last-member-interval</code> * <code>last-member-query-count</code>）未收到成员报告，则该组播组将从组播数据库（MDB）中移除。<br/>如果网桥端口配置了 fast-leave，则组播组会立即移除，而不发送任何查询。<br/>仅当 <code>igmp-snooping</code> 和 <code>multicast-querier</code> 设置为 <span className="ros-icon-success"><code>yes</code></span> 时，此属性才生效。 |
+| **last-member-query-count**（*integer: 0..4294967295*；默认值：**2**） | 在 IGMP/MLD snooping 网桥停止转发某个组播流之前，`last-member-interval` 应经过多少次。仅当 `igmp-snooping` 和 `multicast-querier` 设置为 `yes` 时，此属性才生效。 |
+| **max-hops**（*integer: 6..40*；默认值：**20**） | 在启用 MSTP 的同一区域网络中，BPDU 在被忽略之前可以经过的网桥数量。仅当 `protocol-mode` 设置为 `mstp` 时，此属性才生效。 |
+| **max-learned-entries**（*integer: 0..4294967295 \| auto \| unlimited*；默认值：**auto**） | 设置网桥接口可学习的最大主机数。默认值为 <span className="ros-icon-success"><code>auto</code></span>，取决于已安装的 RAM 容量。可以设置高于默认值的值，或选择 <code>unlimited</code> 选项，但这会增加内存耗尽的风险。<br/>特定 RAM 容量的默认值：<br/><ul><li>64 MB 时为 8192；</li><li>128 MB 时为 16384；</li><li>256 MB 时为 32768；</li><li>512 MB 时为 65536；</li><li>1024 MB 或更高时为 131072。</li></ul>此限制专门适用于网桥接口，而非交换机 FDB 表上的硬件限制。即使达到网桥限制，交换机仍可在硬件限制范围内继续学习主机并做出正确的转发决策。但是，这些额外的主机不会出现在 <code>/interface/bridge/host</code> 表中，也无法被监控。此外，达到此限制可能会影响 MLAG 主机同步。<br/>此设置自 RouterOS 7.16 版起可用。 |
+| **max-message-age**（*time: 6s..40s*；默认值：**00:00:20**） | 更改根网桥发送的 BPDU 报文中的 Max Age 值。根网桥发送的 BPDU 中 Max Age 设置为 `max-message-age` 值，Message Age 为 0。每个后续网桥在发送其 BPDU 之前都会递增 Message Age。一旦网桥收到 Message Age 等于或大于 Max Age 的 BPDU，该 BPDU 将被忽略。仅当 `protocol-mode` 设置为 `stp` 或 `rstp` 时，此属性才生效。 |
+| **membership-interval**（*time*；默认值：**4m20s**） | 如果网桥端口上未收到 IGMP/MLD 成员报告，组播数据库（MDB）中的条目在被移除之前保留的时间。仅当 `igmp-snooping` 设置为 `yes` 时，此属性才生效。 |
+| **mld-version**（*1 \| 2*；默认值：**1**） | 当网桥接口充当 MLD 查询器时，选择用于生成 MLD 成员查询的 MLD 版本。仅当网桥具有活动的 IPv6 地址，且 `igmp-snooping` 和 `multicast-querier` 设置为 `yes` 时，此属性才生效。 |
+| **mtu**（*integer*；默认值：**auto**） | 最大传输单元。默认情况下，网桥将自动设置 MTU，并使用所有关联网桥端口中最小的 MTU 值。未添加任何网桥端口时，默认网桥 MTU 值为 1500。MTU 值可以手动设置，但不能超过网桥 L2MTU 或最低的网桥端口 L2MTU。如果添加的新网桥端口 L2MTU 小于网桥的 <code>actual-mtu</code>（由 <code>mtu</code> 属性设置），则手动设置的值将被忽略，网桥将表现得如同设置了 <code>mtu=auto</code>。<br/>在网桥上添加 VLAN 接口时，如果 VLAN 使用的 MTU 高于默认值 1500，建议手动设置网桥的 MTU。 |
+| **multicast-querier**（*yes \| no*；默认值：**no**） | 组播查询器会定期生成 IGMP/MLD 通用成员查询，所有支持 IGMP/MLD 的设备都会以 IGMP/MLD 成员报告进行响应。通常由 PIM（组播）路由器或 IGMP Proxy 生成这些查询。<br/>通过使用此属性，可以使启用了 IGMP/MLD snooping 的网桥生成 IGMP/MLD 通用成员查询。当二层网络中没有活动的查询器（PIM 路由器或 IGMP Proxy）时，应使用此属性。如果二层网络中没有组播查询器，组播数据库（MDB）将不会更新；已学习的条目将超时，IGMP/MLD snooping 将无法正常工作。<br/>仅生成不带标签的 IGMP/MLD 通用成员查询。IGMP 查询以网桥接口自身的 IPv4 地址作为源地址发送（请参阅 <code>querier-uses-bridge-address</code>），MLD 查询以网桥接口的 IPv6 链路本地地址发送。如果检测到外部 IGMP/MLD 查询器，网桥将不发送查询（请参阅监控值 <code>igmp-querier</code> 和 <code>mld-querier</code>）。<br/>仅当 <code>igmp-snooping</code> 设置为 <span className="ros-icon-success"><code>yes</code></span> 时，此属性才生效。 |
+| **multicast-router**（*disabled \| permanent \| temporary-query*；默认值：**temporary-query**） | 组播路由器端口是连接组播路由器或查询器的端口。在该端口上，将发送未注册的组播流和 IGMP/MLD 成员报告。此设置更改网桥接口自身的组播路由器状态。此属性可用于将 IGMP/MLD 成员报告发送到网桥接口，以便进一步进行组播路由或代理。仅当 <code>igmp-snooping</code> 设置为 <span className="ros-icon-success"><code>yes</code></span> 时，此属性才生效。<ul><li><span className="ros-icon-success"><code>disabled</code></span> - 禁用网桥接口上的组播路由器状态。无论网桥接口上配置了什么，都不会将未注册的组播和 IGMP/MLD 成员报告发送到网桥接口。</li><li><span className="ros-icon-success"><code>permanent</code></span> - 启用网桥接口上的组播路由器状态。无论网桥接口上配置了什么，未注册的组播和 IGMP/MLD 成员报告都会发送到网桥接口本身。</li><li><span className="ros-icon-success"><code>temporary-query</code></span> - 使用 IGMP/MLD 查询自动检测网桥接口上的组播路由器状态。</li></ul> |
+| **name**（*text*；默认值：**bridgeN**） | 网桥接口的名称。 |
+| **port-cost-mode**（*long \| short*；默认值：**long**） | 更改桥接端口的端口路径开销和内部路径开销模式，根据接口速度使用自动值。此设置不影响手动配置了 <code>path-cost</code> 或 <code>internal-path-cost</code> 属性的桥接端口。以下示例说明了特定数据速率对应的路径开销（中间速率按比例计算）：<br/><details><summary>路径开销表</summary><table><thead><tr><th>数据速率</th><th>Long</th><th>Short</th></tr></thead><tbody><tr><td>10 Mbps</td><td>2,000,000</td><td>100</td></tr><tr><td>100 Mbps</td><td>200,000</td><td>19</td></tr><tr><td>1 Gbps</td><td>20,000</td><td>4</td></tr><tr><td>10 Gbps</td><td>2,000</td><td>2</td></tr><tr><td>25 Gbps</td><td>800</td><td>1</td></tr><tr><td>40 Gbps</td><td>500</td><td>1</td></tr><tr><td>50 Gbps</td><td>400</td><td>1</td></tr><tr><td>100 Gbps</td><td>200</td><td>1</td></tr></tbody></table></details>对于硬件卸载的 bonding 接口，将应用所有绑定成员端口中最高路径开销；此值不受 bonding 总链路速度的影响。<br/>对于虚拟接口（如 VLAN、EoIP、VXLAN 和非硬件卸载的 bond），以及 wifi、wireless 和 60GHz 接口，long 模式分配路径开销 20,000，short 模式分配 10。<br/>对于动态桥接接口（例如 wifi、wireless、PPP、VPLS），long 模式的路径开销默认为 20,000，short 模式默认为 10。但是，可以由动态添加接口到网桥的服务手动覆盖，例如使用 CAPsMAN 的 <code>datapath.bridge-cost</code> 设置。<br/>使用 <a href="/docs/bridging-and-switching#bridge-port-monitoring">端口监控</a> 观察应用的路径开销。<br/>当 <code>protocol-mode</code> 设置为 <code>stp</code>、<code>rstp</code> 或 <code>mstp</code> 时，此属性生效。 |
+| **priority**（*integer: 0..65535 decimal format or 0x0000-0xffff hex format*；默认值：**32768 / 0x8000**） | 网桥优先级，由 R/STP 用于确定根网桥，由 MSTP 用于确定 CIST 和 IST 区域根网桥。当 <code>protocol-mode</code> 设置为 <code>none</code> 时，此属性无效。<br/><strong>有效值：</strong>网桥优先级必须以 4096（0x1000）为步长设置。最低的 12 位被忽略。有效值为：0x0000、0x1000、0x2000、0x3000、0x4000、0x5000、0x6000、0x7000、0x8000、0x9000、0xa000、0xb000、0xc000、0xd000、0xe000、0xf000（或其十进制等价值：0、4096、8192、12288、16384、20480、24576、28672、32768、36864、40960、45056、49152、53248、57344、61440）。 |
+| **protocol-mode**（*none \| rstp \| stp \| mstp*；默认值：**rstp**） | 选择生成树协议（STP）或快速生成树协议（RSTP），以确保任何桥接 LAN 的无环拓扑。RSTP 在拓扑变化后提供更快的生成树收敛。选择 MSTP 以确保跨多个 VLAN 的无环拓扑。<br/>对位于 <strong>01:80:C2:00:00:0x</strong> 范围内的保留 MAC 地址的转发已与 <code>protocol-mode=none</code> 分离，自 RouterOS v7.16 起作为可控制属性 <code>forward-reserved-addresses</code> 提供。 |
+| **pvid**（*integer: 1..4094*；默认值：**1**） | 端口 VLAN ID（pvid）指定不带标签的入口流量被分配到哪个 VLAN。例如，它适用于从网桥 IP 发送到网桥端口的帧。仅当 `vlan-filtering` 设置为 `yes` 时，此属性才生效。 |
+| **querier-interval**（*time*；默认值：**4m15s**） | 更改检测到的查询器和组播路由器端口的超时时间。仅当 `igmp-snooping` 设置为 `yes` 时，此属性才生效。 |
+| **querier-uses-bridge-address**（*yes \| no*；默认值：**yes**） | 启用后，网桥 IGMP 查询器使用网桥接口自身的 IPv4 地址作为 IGMP 查询报文的源地址，而不是默认的 0.0.0.0。某些组播客户端认为来自 0.0.0.0 的查询无效而不作响应，这可能导致 snooping 表条目超时时组播流中断。仅当 `igmp-snooping` 和 `multicast-querier` 设置为 `yes` 且网桥接口分配了 IPv4 地址时，此属性才生效。此设置仅适用于 IPv4（IGMP）。MLD 查询始终使用网桥接口的 IPv6 链路本地地址。 |
+| **query-interval**（*time*；默认值：**2m5s**） | 当网桥接口充当 IGMP/MLD 查询器时，更改发送 IGMP/MLD 通用成员查询的间隔。该间隔从最后一次启动查询发送时开始计算。仅当 `igmp-snooping` 和 `multicast-querier` 设置为 `yes` 时，此属性才生效。 |
+| **query-response-interval**（*time*；默认值：**10s**） | 该设置更改网桥作为 IGMP/MLD 查询器时通用 IGMP/MLD 查询的响应时间。仅当 `igmp-snooping` 和 `multicast-querier` 设置为 `yes` 时，此属性才生效。 |
+| **region-name**（*text*；默认值：） | MSTP 区域名称。仅当 `protocol-mode` 设置为 `mstp` 时，此属性才生效。 |
+| **region-revision**（*integer: 0..65535*；默认值：**0**） | MSTP 配置修订号。仅当 `protocol-mode` 设置为 `mstp` 时，此属性才生效。 |
+| **ra-guard**（*yes \| no*；默认值：**no**） | RA guard - 一种安全功能，根据授权可信端口列表验证传入的路由器通告。 |
+| **startup-query-count**（*integer: 0..4294967295*；默认值：**2**） | 指定当网桥接口启用或活动查询器超时时，必须发送通用 IGMP/MLD 查询的次数。仅当 `igmp-snooping` 和 `multicast-querier` 设置为 `yes` 时，此属性才生效。 |
+| **startup-query-interval**（*time*；默认值：**31s250ms**） | 指定启动通用 IGMP/MLD 查询之间的间隔。仅当 `igmp-snooping` 和 `multicast-querier` 设置为 `yes` 时，此属性才生效。 |
+| **transmit-hold-count**（*integer: 1..10*；默认值：**6**） | 端口传输状态机用于限制传输速率的传输保持计数。 |
+| **vlan-filtering**（*yes \| no*；默认值：**no**） | 全局启用或禁用网桥的 VLAN 功能。 |
 
 :::danger
-Changing certain properties can cause the bridge to temporarily disable all ports. This must be taken into account whenever changing such properties on production environments since it can cause all packets to be temporarily dropped. Such properties include `vlan-filtering`, `protocol-mode`, `igmp-snooping`, `fast-forward` and others.
+更改某些属性可能会导致网桥暂时禁用所有端口。在生产环境中更改此类属性时必须考虑到这一点，因为它可能导致所有数据包被临时丢弃。此类属性包括 `vlan-filtering`、`protocol-mode`、`igmp-snooping`、`fast-forward` 等。
 :::
 
-### Example
+### 示例 {#example}
 
-The following example demonstrates how to create and verify a basic bridge interface for simple Layer 2 switching. This configuration creates a bridge that combines multiple Ethernet ports into a single switched network segment.
+以下示例演示如何创建并验证用于简单二层交换的基本网桥接口。该配置会创建一个网桥，将多个以太网端口组合成单个交换网段。
 
 ```ros
 [admin@MikroTik] > /interface/bridge/add
@@ -97,31 +97,31 @@ igmp-snooping=no auto-mac=yes ageing-time=5m priority=0x8000 max-message-age=20s
 dhcp-snooping=no 
 ```
 
-### Bridge Monitoring
+### 网桥监控 {#bridge-monitoring}
 
-To monitor the current status of a bridge interface, use the `monitor` command.
+要监控网桥接口的当前状态，请使用 `monitor` 命令。
 
-**Sub-menu:** `/interface/bridge/monitor`
+**子菜单：** `/interface/bridge/monitor`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge-id** (*priority.MAC address*) | Local bridge identifier, which is in the form of bridge-priority.bridge-MAC-address. |
-| **current-mac-address** (*MAC address*) | Current MAC address of the bridge. |
-| **designated-port-count** (*integer*) | Number of designated bridge ports. |
-| **declared-vlan-ids** (*integer 1..4094*) | VLANs declared on the bridge interface via [MVRP protocol](/docs/bridging-and-switching#mvrp). |
-| **fast-forward** (*yes \| no*) | Whether bridge fast-forward is active. |
-| **igmp-querier** (*none* \| *interface & IPv4 address*) | Shows a bridge port and source IP address from the detected IGMP querier. Only shows detected external IGMP querier, local bridge IGMP querier (including IGMP proxy and PIM) will not be displayed. Monitoring value appears only when `igmp-snooping` is enabled. |
-| **mld-querier** (*none* \| *interface & IPv6 address*) | Shows a bridge port and source IPv6 address from the detected MLD querier. Only shows detected external MLD querier, local bridge MLD querier will not be displayed. Monitoring value appears only when `igmp-snooping` is enabled and the bridge has an active IPv6 address. |
-| **mst-config-digest** (*integer*) | Computed hash of VLAN mappings to MST Instance IDs. |
-| **multicast-router** (*yes \| no*) | Shows if a multicast router is detected on the port. Monitoring value appears only when `igmp-snooping` is enabled. |
-| **port-count** (*integer*) | Number of the bridge ports. |
-| **regional-root-bridge-id** (*priority.MAC address*) | The regional root bridge ID, which is in the form of bridge-priority.bridge-MAC-address. Only applies when MSTP is enabled. |
-| **registered-vlan-ids** (*integer 1..4094*) | VLANs registered on the bridge interface via [MVRP protocol](/docs/bridging-and-switching#mvrp). |
-| **root-bridge** (*yes \| no*) | Shows whether the bridge is the root bridge of the spanning tree. |
-| **root-bridge-id** (*priority.MAC address*) | The root bridge ID, which is in the form of bridge-priority.bridge-MAC-address. |
-| **root-path-cost** (*integer*) | The total cost of the path to the root-bridge. |
-| **root-port** (*name*) | Port to which the root bridge is connected. |
-| **state** (*enabled \| disabled*) | State of the bridge. |
+| **bridge-id** (*priority.MAC address*) | 本地网桥标识符，格式为 bridge-priority.bridge-MAC-address。 |
+| **current-mac-address** (*MAC address*) | 网桥当前的 MAC 地址。 |
+| **designated-port-count** (*integer*) | 指定网桥端口的数量。 |
+| **declared-vlan-ids** (*integer 1..4094*) | 通过 [MVRP 协议](/docs/bridging-and-switching#mvrp)在网桥接口上声明的 VLAN。 |
+| **fast-forward** (*yes \| no*) | 网桥快速转发是否处于活动状态。 |
+| **igmp-querier** (*none* \| *interface & IPv4 address*) | 显示检测到的 IGMP 查询器所在的网桥端口和源 IP 地址。仅显示检测到的外部 IGMP 查询器，本地网桥 IGMP 查询器（包括 IGMP Proxy 和 PIM）不会显示。仅当启用 `igmp-snooping` 时才会显示该监控值。 |
+| **mld-querier** (*none* \| *interface & IPv6 address*) | 显示检测到的 MLD 查询器所在的网桥端口和源 IPv6 地址。仅显示检测到的外部 MLD 查询器，本地网桥 MLD 查询器不会显示。仅当启用 `igmp-snooping` 且网桥具有活动 IPv6 地址时才会显示该监控值。 |
+| **mst-config-digest** (*integer*) | VLAN 到 MST 实例 ID 映射的计算哈希值。 |
+| **multicast-router** (*yes \| no*) | 显示端口上是否检测到组播路由器。仅当启用 `igmp-snooping` 时才会显示该监控值。 |
+| **port-count** (*integer*) | 网桥端口的数量。 |
+| **regional-root-bridge-id** (*priority.MAC address*) | 区域根网桥 ID，格式为 bridge-priority.bridge-MAC-address。仅在启用 MSTP 时适用。 |
+| **registered-vlan-ids** (*integer 1..4094*) | 通过 [MVRP 协议](/docs/bridging-and-switching#mvrp)在网桥接口上注册的 VLAN。 |
+| **root-bridge** (*yes \| no*) | 显示该网桥是否为生成树的根网桥。 |
+| **root-bridge-id** (*priority.MAC address*) | 根网桥 ID，格式为 bridge-priority.bridge-MAC-address。 |
+| **root-path-cost** (*integer*) | 到根网桥的路径总开销。 |
+| **root-port** (*name*) | 连接根网桥的端口。 |
+| **state** (*enabled \| disabled*) | 网桥的状态。 |
 
 ```ros
 [admin@MikroTik] /interface/bridge/monitor bridge1
@@ -148,33 +148,33 @@ To monitor the current status of a bridge interface, use the `monitor` command.
 
 ---
 
-RouterOS bridge interfaces are capable of running Spanning Tree Protocol to ensure a loop-free and redundant topology. For small networks with just 2 bridges, STP does not bring many benefits, but for larger networks, properly configured STP is very crucial, leaving STP-related values at default may result in a completely unreachable network in case of even a single bridge failure. To achieve a proper loop-free and redundant topology, it is necessary to properly set bridge priorities, port path costs, and port priorities.
+RouterOS 网桥接口能够运行 Spanning Tree Protocol，以确保拓扑无环且具备冗余性。对于仅有 2 台网桥的小型网络，STP 带来的好处不多；但对于较大的网络，正确配置 STP 至关重要，将 STP 相关值保留为默认值，即使只有一台网桥发生故障，也可能导致网络完全不可达。要实现正确的无环且冗余拓扑，必须正确设置网桥优先级、端口路径开销和端口优先级。
 
 :::danger
-In RouterOS it is possible to set any value for bridge priority between 0 and 65535, the IEEE 802.1W standard states that the bridge priority must be in steps of 4096. This can cause incompatibility issues between devices that do not support such values. To avoid compatibility issues, it is recommended to use only these priorities: 0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440
+在 RouterOS 中，可以为网桥优先级设置 0 到 65535 之间的任意值，而 IEEE 802.1W 标准规定网桥优先级必须以 4096 为步长。这可能导致与不支持此类值的设备之间出现兼容性问题。为避免兼容性问题，建议仅使用以下优先级：0、4096、8192、12288、16384、20480、24576、28672、32768、36864、40960、45056、49152、53248、57344、61440
 :::
 
-STP has multiple variants; currently, RouterOS supports STP, RSTP, and MSTP. Depending on needs, either one of them can be used; some devices are able to run some of these protocols using hardware offloading; detailed information about which devices support it can be found in the Hardware Offloading section. STP is considered to be outdated and slow; it has been almost entirely replaced in all network topologies by RSTP, which is backward compatible with STP. For network topologies that depend on VLANs, it is recommended to use MSTP since it is a VLAN-aware protocol and gives the ability to do load balancing per VLAN groups. There are a lot of considerations that should be made when designing an STP-enabled network, more detailed case studies can be found in the [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol) article. In RouterOS, the `protocol-mode` property controls the used STP variant.
+STP 有多个变体；目前 RouterOS 支持 STP、RSTP 和 MSTP。可根据需要选用其中一种；部分设备能够通过硬件卸载运行其中某些协议；有关哪些设备支持该功能的详细信息，请参阅“硬件卸载”章节。STP 被认为已经过时且速度较慢；在所有网络拓扑中，它几乎已完全被 RSTP 取代，而 RSTP 与 STP 向后兼容。对于依赖 VLAN 的网络拓扑，建议使用 MSTP，因为它是 VLAN 感知协议，并且能够按 VLAN 组进行负载均衡。设计启用 STP 的网络时需要考虑诸多因素，更详细的案例研究请参阅 [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol) 一文。在 RouterOS 中，`protocol-mode` 属性控制所使用的 STP 变体。
 
 :::info
-RouterOS bridge does not work with PVST and its variants. The PVST BPDUs (with a MAC destination 01:00:0C:CC:CC:CD) are treated by RouterOS bridges as typical multicast packets. In simpler terms, they undergo RouterOS bridge/switch forwarding logic and may get tagged or untagged.
+RouterOS 的网桥不支持 PVST 及其变体。PVST BPDU（MAC 目的地址为 01:00:0C:CC:CC:CD）会被 RouterOS 网桥视为典型的组播数据包。简单来说，它们会经过 RouterOS 网桥/交换机的转发逻辑，并可能被加上标记（tagged）或不加标记（untagged）。
 :::
 
 :::info
-By the IEEE 802.1ad standard, the BPDUs from bridges that comply with IEEE 802.1Q are not compatible with IEEE 802.1ad bridges. This means that the same bridge VLAN protocol should be used across all bridges in a single Layer2 domain; otherwise (R/M)STP will not function properly.
+根据 IEEE 802.1ad 标准，符合 IEEE 802.1Q 的网桥所发送的 BPDU 与 IEEE 802.1ad 网桥不兼容。这意味着，在同一个 Layer2 域内的所有网桥上都应使用相同的网桥 VLAN 协议；否则，(R/M)STP 将无法正常工作。
 :::
 
-### Per-port STP
+### 每端口 STP {#per-port-stp}
 
-There might be certain situations where you want to limit STP functionality on a single port or multiple ports. Below you can find examples for different use cases.
+在某些情况下，您可能需要限制单个端口或多个端口上的 STP 功能。下面给出了不同使用场景的示例。
 
 :::danger
-Be careful when changing the default (R/M)STP functionality; make sure you understand the working principles of STP and BPDUs. Misconfigured (R/M)STP can cause unexpected behavior.
+更改默认的 (R/M)STP 功能时请务必小心；请确保您了解 STP 和 BPDU 的工作原理。配置不当的 (R/M)STP 可能导致意外行为。
 :::
 
-#### Create Edge Ports
+#### 创建边缘端口 {#create-edge-ports}
 
-Edge ports are used for connections to end devices that have no other bridges attached, such as workstations or routers. Setting a bridge port as an edge port will restrict it from sending BPDUs (Bridge Protocol Data Units) and will cause it to ignore any received BPDUs. This allows the port to transition directly to the forwarding state, bypassing the standard STP learning and listening phases, which reduces network convergence time.
+边缘端口用于连接没有其他网桥接入的终端设备，例如工作站或路由器。将网桥端口设置为边缘端口后，该端口将不再发送 BPDU（网桥协议数据单元），并会忽略收到的任何 BPDU。这样端口可直接进入转发状态，跳过标准的 STP 学习与侦听阶段，从而缩短网络收敛时间。
 
 ```ros
 /interface/bridge
@@ -184,33 +184,33 @@ add bridge=bridge1 interface=ether1 edge=yes
 add bridge=bridge1 interface=ether2
 ```
 
-## Drop Received BPDUs
+## 丢弃收到的 BPDU {#drop-received-bpdus}
 
-The bridge firewall filter and NAT rules cannot drop BPDUs when the bridge has STP/RSTP/MSTP enabled because BPDUs receive special processing within the bridge. However, dropping received BPDUs on a specific port can be accomplished on some switch chips using ACL rules:
+当网桥启用了 STP/RSTP/MSTP 时，网桥防火墙过滤规则和 NAT 规则无法丢弃 BPDU，因为 BPDU 在网桥内部会接受特殊处理。不过，在某些交换芯片上，可以使用 ACL 规则丢弃特定端口收到的 BPDU：
 
-On MikroTik devices with a Marvell Prestera switch:
+在配备 Marvell Prestera 交换芯片的 MikroTik 设备上：
 
 ```ros
 /interface/ethernet/switch/rule
 add dst-mac-address=01:80:C2:00:00:00/FF:FF:FF:FF:FF:FF new-dst-ports="" port=ether1 switch=switch1
 ```
 
-On CRS1xx/CRS2xx series devices with Access Control List (ACL) support:
+在支持访问控制列表（ACL）的 CRS1xx/CRS2xx 系列设备上：
 
 ```ros
 /interface/ethernet/switch/acl
 add action=drop mac-dst-address=01:80:C2:00:00:00 src-ports=ether1
 ```
 
-This configuration drops all received BPDUs on **ether1**.
+此配置会丢弃 **ether1** 上收到的所有 BPDU。
 
 :::danger
-If you intend to drop received BPDUs on a port, ensure that BPDUs are also prevented from being sent out through the interface that this port is connected to. A root bridge always transmits BPDUs and normally waits for a superior BPDU (from a bridge with a lower bridge ID). However, the bridge must temporarily disable the new root port when transitioning from a root bridge to a designated bridge. If you block BPDUs on only one side, the port will continuously flap between states.
+如果打算在某个端口上丢弃收到的 BPDU，请确保同时阻止 BPDU 从该端口所连接的接口发出。根网桥始终发送 BPDU，并且通常会等待更优的 BPDU（来自网桥 ID 更小的网桥）。但是，当网桥从根网桥转换为指定网桥时，必须暂时禁用新的根端口。如果只在一侧阻断 BPDU，该端口将在不同状态之间持续抖动。
 :::
 
 #### Enable BPDU guard
 
-The BPDU Guard feature provides an additional layer of security for bridge ports. It is designed to prevent potential network issues by blocking a port if it receives a BPDU (Bridge Protocol Data Unit), which indicates an unauthorized bridge device has been connected. This is particularly useful for edge ports that should only connect to end devices. In this example, if **ether1** receives a BPDU, the port will be automatically blocked and will require manual intervention to re-enable it.
+BPDU Guard 功能为网桥端口提供额外的安全防护。它旨在通过阻断收到 BPDU（Bridge Protocol Data Unit）的端口来防止潜在的网络问题，因为收到 BPDU 表明有未经授权的网桥设备接入。对于只应连接终端设备的边缘端口，此功能尤为有用。在本示例中，如果 **ether1** 收到 BPDU，该端口将被自动阻断，需要手动干预才能重新启用。
 
 ```ros
 /interface/bridge
@@ -222,7 +222,7 @@ add bridge=bridge1 interface=ether2
 
 #### Enable Root Guard
 
-Root Guard is a spanning tree security feature that prevents a port from becoming the root port, thereby protecting the active spanning tree topology from being influenced by external bridges. In this example, **ether1** is configured with `restricted-role=yes`. This setting prevents the port from becoming the root port for the CIST or any MSTI, regardless of its best spanning tree priority vector. Such a port will be selected as an Alternate Port (in discarding state) and will remain in that state as long as it continues to receive superior BPDUs. It will automatically transition to the forwarding state when it no longer detects a superior root path. Network administrators may enable this setting to safeguard against external bridges influencing the active spanning tree.
+Root Guard 是一种生成树安全功能，可防止端口成为根端口，从而保护活动生成树拓扑不受外部网桥影响。在本示例中，**ether1** 配置了 `restricted-role=yes`。无论该端口的最佳生成树优先级向量如何，此设置都会阻止它成为 CIST 或任何 MSTI 的根端口。此类端口将被选为 Alternate Port（处于 discarding 状态），并且只要持续收到更优的 BPDU，就会保持该状态。当它不再检测到更优的根路径时，将自动转换为 forwarding 状态。网络管理员可以启用此设置，以防止外部网桥影响活动生成树。
 
 ```ros
 /interface/bridge
@@ -260,13 +260,13 @@ add bridge=bridge1 interface=ether2
         registered-vlan-ids:                          
 ```
 
-## Bridge Settings
+## 网桥设置 {#bridge-settings}
 
 ---
 
-Under the bridge settings menu, it is possible to control certain features for all bridge interfaces and monitor global bridge counters.
+在网桥设置菜单中，可以控制所有网桥接口的某些功能，并监控全局网桥计数器。
 
-**Sub-menu:** `/interface/bridge/settings`
+**子菜单：** `/interface/bridge/settings`
 
 | Property | Description |
 | :-- | :-- |
@@ -325,7 +325,7 @@ The Port submenu is used to add interfaces in a particular bridge.
 RouterOS can handle a maximum of 1024 bridged interfaces per bridge; this limit is fixed and cannot be modified. If you try to add more interfaces as bridge ports, it may lead to unpredictable behavior.
 :::
 
-### Example
+### Example {#example-1}
 
 This example demonstrates how to add Ethernet ports to an existing bridge interface to create a simple Layer 2 switching setup. By adding **ether1** and **ether2** to **bridge1**, these physical ports become part of a single switched network segment, allowing devices connected to either port to communicate with each other as if they were on the same LAN.
 
@@ -875,7 +875,7 @@ Using `protocol-mode=none` on **IPQ-PPE** enables HW offloaded bridge and can ca
 It is recommended to use a non-HW offloaded bridge by keeping the default `protocol-mode=rstp` setting or by manually setting `hw=no` under `/interface/bridge/port`.
 :::
 
-### Example
+### Example {#example-2}
 
 The following example demonstrates how to configure port switching using a bridge with hardware offloading enabled. This configuration creates a bridge interface and adds multiple Ethernet interfaces as bridge ports. The `hw=yes` bridge port setting is used by default.
 

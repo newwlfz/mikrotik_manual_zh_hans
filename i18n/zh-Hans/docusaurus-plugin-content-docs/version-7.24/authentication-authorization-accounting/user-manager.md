@@ -7,7 +7,7 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T11:49:33.698Z"
+translated_at: "2026-12-12T18:06:28.864Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -25,404 +25,403 @@ User Manager 是受 RouterOS 许可证级别限制的 RouterOS 功能之一。�
 
 **子菜单：** `/user-manager/attribute`
 
-RADIUS attributes are defined authorization, information, and configuration parameters that are passed between the RADIUS server and the client. User Manager allows sending customized attributes defined in the "attributes" menu. RouterOS has a set of predefined attributes already present, but it is also possible to add additional attributes if necessary. Predefined attributes:
+RADIUS 属性是用于在 RADIUS 服务器与客户端之间传递的授权、信息和配置参数。User Manager 允许发送在“attributes”菜单中定义的自定义属性。RouterOS 已内置一组预定义属性，如有必要也可以添加其他属性。预定义属性：
 
-| Attribute | Vendor ID | Type ID | Value type | Packet type | Description |
+| 属性 | 厂商 ID | 类型 ID | 值类型 | 数据包类型 | 说明 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| Framed-IP-Address | 0 (standard) | 8 | ip address | Access-Accept | <a href="https://tools.ietf.org/html/rfc2865#section-5.8" target="_blank" rel="noopener noreferrer">RFC2865 section 5.8</a> |
-| Framed-IP-Netmask | 0 (standard) | 9 | <code>/ip/address</code> | Access-Accept | <a href="https://tools.ietf.org/html/rfc2865#section-5.9" target="_blank" rel="noopener noreferrer">RFC2865 section 5.9</a> |
-| Session-Timeout | 0 (standard) | 27 | integer (maximum value: 21474720) | Access-Accept, Access-Challenge | <a href="https://tools.ietf.org/html/rfc2865#section-5.27" target="_blank" rel="noopener noreferrer">RFC2865 section 5.27</a> |
-| Idle-Timeout | 0 (standard) | 28 | integer | Access-Accept, Access-Challenge | <a href="https://tools.ietf.org/html/rfc2865#section-5.28" target="_blank" rel="noopener noreferrer">RFC2865 section 5.28</a> |
-| Tunnel-Type | 0 (standard) | 64 |  | Value | Description |
-| Value | Description |  |  |  |  |
-| 1 | Point-to-Point Tunneling Protocol (PPTP) |  |  |  |  |
-| 2 | Layer Two Forwarding (L2F) |  |  |  |  |
-| 3 | Layer Two Tunneling Protocol (L2TP) |  |  |  |  |
-| 4 | Ascend Tunnel Management Protocol (ATMP) |  |  |  |  |
-| 5 | Virtual Tunneling Protocol (VTP) |  |  |  |  |
-| 6 | IP Authentication Header in the Tunnel-mode (AH) |  |  |  |  |
-| 7 | IP-in-IP Encapsulation (IP-IP) |  |  |  |  |
-| 8 | Minimal IP-in-IP Encapsulation (MIN-IP-IP) |  |  |  |  |
-| 9 | IP Encapsulating Security Payload in the Tunnel-mode (ESP) |  |  |  |  |
-| 10 | Generic Route Encapsulation (GRE) |  |  |  |  |
-| 11 | Bay Dial Virtual Services (DVS) |  |  |  |  |
-| 12 | IP-in-IP Tunneling |  |  |  |  |
-| 13 | Virtual LAN |  |  |  |  |
-| Tunnel-Medium-Type | 0 (standard) | 65 |  | Value | Description |
-| Value | Description |  |  |  |  |
-| 1 | IPv4 (IP version 4) |  |  |  |  |
-| 2 | IPv6 (IP version 6) |  |  |  |  |
+| Framed-IP-Address | 0（标准） | 8 | ip address | Access-Accept | <a href="https://tools.ietf.org/html/rfc2865#section-5.8" target="_blank" rel="noopener noreferrer">RFC2865 第 5.8 节</a> |
+| Framed-IP-Netmask | 0（标准） | 9 | <code>/ip/address</code> | Access-Accept | <a href="https://tools.ietf.org/html/rfc2865#section-5.9" target="_blank" rel="noopener noreferrer">RFC2865 第 5.9 节</a> |
+| Session-Timeout | 0（标准） | 27 | integer（最大值：21474720） | Access-Accept, Access-Challenge | <a href="https://tools.ietf.org/html/rfc2865#section-5.27" target="_blank" rel="noopener noreferrer">RFC2865 第 5.27 节</a> |
+| Idle-Timeout | 0（标准） | 28 | integer | Access-Accept, Access-Challenge | <a href="https://tools.ietf.org/html/rfc2865#section-5.28" target="_blank" rel="noopener noreferrer">RFC2865 第 5.28 节</a> |
+| Tunnel-Type | 0（标准） | 64 |  | 值 | 说明 |
+| 值 | 说明 |  |  |  |  |
+| 1 | 点对点隧道协议（PPTP） |  |  |  |  |
+| 2 | 二层转发（L2F） |  |  |  |  |
+| 3 | 二层隧道协议（L2TP） |  |  |  |  |
+| 4 | Ascend 隧道管理协议（ATMP） |  |  |  |  |
+| 5 | 虚拟隧道协议（VTP） |  |  |  |  |
+| 6 | 隧道模式下的 IP 认证头（AH） |  |  |  |  |
+| 7 | IP-in-IP 封装（IP-IP） |  |  |  |  |
+| 8 | 最小 IP-in-IP 封装（MIN-IP-IP） |  |  |  |  |
+| 9 | 隧道模式下的 IP 封装安全载荷（ESP） |  |  |  |  |
+| 10 | 通用路由封装（GRE） |  |  |  |  |
+| 11 | Bay 拨号虚拟服务（DVS） |  |  |  |  |
+| 12 | IP-in-IP 隧道 |  |  |  |  |
+| 13 | 虚拟局域网 |  |  |  |  |
+| Tunnel-Medium-Type | 0（标准） | 65 |  | 值 | 说明 |
+| 值 | 说明 |  |  |  |  |
+| 1 | IPv4（IP 版本 4） |  |  |  |  |
+| 2 | IPv6（IP 版本 6） |  |  |  |  |
 | 3 | NSAP |  |  |  |  |
-| 4 | HDLC (8-bit multidrop) |  |  |  |  |
+| 4 | HDLC（8 位多点） |  |  |  |  |
 | 5 | BBN 1822 |  |  |  |  |
-| 6 | 802 (includes all 802 media plus Ethernet "canonical format") |  |  |  |  |
-| 7 | E.163 (POTS) |  |  |  |  |
-| 8 | E.164 (SMDS, Frame Relay, ATM) |  |  |  |  |
-| 9 | F.69 (Telex) |  |  |  |  |
-| 10 | X.121 (X.25, Frame Relay) |  |  |  |  |
+| 6 | 802（包含所有 802 介质以及以太网“规范格式”） |  |  |  |  |
+| 7 | E.163（POTS） |  |  |  |  |
+| 8 | E.164（SMDS、帧中继、ATM） |  |  |  |  |
+| 9 | F.69（电传） |  |  |  |  |
+| 10 | X.121（X.25、帧中继） |  |  |  |  |
 | 11 | IPX |  |  |  |  |
 | 12 | Appletalk |  |  |  |  |
 | 13 | Decnet IV |  |  |  |  |
 | 14 | Banyan Vines |  |  |  |  |
-| 15 | E.164 with NSAP format subaddress |  |  |  |  |
-| Tunnel-Private-Group-ID | 0 (standard) | 81 | string | Access-Accept | <a href="https://tools.ietf.org/html/rfc2868#section-3.6" target="_blank" rel="noopener noreferrer">RFC2868 section 3.6</a> |
-| Framed-Pool | 0 (standard) | 88 | string | Access-Accept | <a href="https://tools.ietf.org/html/rfc2869#section-5.18" target="_blank" rel="noopener noreferrer">RFC2869 section 5.18</a> |
-| Framed-IPv6-Prefix | 0 (standard) | 97 | ipv6 prefix | Access-Accept | <a href="https://tools.ietf.org/html/rfc3162#section-2.3" target="_blank" rel="noopener noreferrer">RFC3162 section 2.3</a> |
-| Framed-IPv6-Pool | 0 (standard) | 100 | string | Access-Accept | <a href="https://tools.ietf.org/html/rfc3162#section-2.6" target="_blank" rel="noopener noreferrer">RFC3162 section 2.6</a> |
-| Delegated-IPv6-Prefix | 0 (standard) | 123 | ipv6 prefix | Access-Accept | <a href="https://tools.ietf.org/html/rfc4818" target="_blank" rel="noopener noreferrer">RFC4818</a> |
-| Framed-IPv6-Address | 0 (standard) | 168 | ip address | Access-Accept | <a href="https://tools.ietf.org/html/rfc6911#section-3.1" target="_blank" rel="noopener noreferrer">RFC6911 section 3.1</a> |
-| Mikrotik-Recv-Limit | 14988 (Mikrotik) | 1 | integer | Access-Accept | Total receive limit in bytes for the client. |
-| Mikrotik-Xmit-Limit | 14988 (Mikrotik) | 2 | integer | Access-Accept | Total transmit limit in bytes for the client. |
-| Mikrotik-Group | 14988 (Mikrotik) | 3 | string | Access-Accept | User's group for local users. <br/> HotSpot profile for HotSpot users. <br/> PPP profile for PPP users. |
-| Mikrotik-Wireless-Forward | 14988 (Mikrotik) | 4 | integer | Access-Accept | Does not forward the client's frames back to the wireless infrastructure if this attribute is set to "0" (wireless only). |
-| Mikrotik-Wireless-Skip-Dot1x | 14988 (Mikrotik) | 5 | integer | Access-Accept | Disables 802.1x authentication for the particular wireless client if set to a non-zero value (wireless only). |
-| Mikrotik-Wireless-Enc-Algo | 14988 (Mikrotik) | 6 |  | Value | Description |
-| Value | Description |  |  |  |  |
+| 15 | 带 NSAP 格式子地址的 E.164 |  |  |  |  |
+| Tunnel-Private-Group-ID | 0（标准） | 81 | string | Access-Accept | <a href="https://tools.ietf.org/html/rfc2868#section-3.6" target="_blank" rel="noopener noreferrer">RFC2868 第 3.6 节</a> |
+| Framed-Pool | 0（标准） | 88 | string | Access-Accept | <a href="https://tools.ietf.org/html/rfc2869#section-5.18" target="_blank" rel="noopener noreferrer">RFC2869 第 5.18 节</a> |
+| Framed-IPv6-Prefix | 0（标准） | 97 | ipv6 prefix | Access-Accept | <a href="https://tools.ietf.org/html/rfc3162#section-2.3" target="_blank" rel="noopener noreferrer">RFC3162 第 2.3 节</a> |
+| Framed-IPv6-Pool | 0（标准） | 100 | string | Access-Accept | <a href="https://tools.ietf.org/html/rfc3162#section-2.6" target="_blank" rel="noopener noreferrer">RFC3162 第 2.6 节</a> |
+| Delegated-IPv6-Prefix | 0（标准） | 123 | ipv6 prefix | Access-Accept | <a href="https://tools.ietf.org/html/rfc4818" target="_blank" rel="noopener noreferrer">RFC4818</a> |
+| Framed-IPv6-Address | 0（标准） | 168 | ip address | Access-Accept | <a href="https://tools.ietf.org/html/rfc6911#section-3.1" target="_blank" rel="noopener noreferrer">RFC6911 第 3.1 节</a> |
+| Mikrotik-Recv-Limit | 14988（Mikrotik） | 1 | integer | Access-Accept | 客户端的接收总限制，以字节为单位。 |
+| Mikrotik-Xmit-Limit | 14988（Mikrotik） | 2 | integer | Access-Accept | 客户端的发送总限制，以字节为单位。 |
+| Mikrotik-Group | 14988（Mikrotik） | 3 | string | Access-Accept | 本地用户的用户组。 <br/> HotSpot 用户的 HotSpot 配置文件。 <br/> PPP 用户的 PPP 配置文件。 |
+| Mikrotik-Wireless-Forward | 14988（Mikrotik） | 4 | integer | Access-Accept | 若该属性设置为“0”，则不将客户端的数据帧转发回无线基础设施（仅无线）。 |
+| Mikrotik-Wireless-Skip-Dot1x | 14988（Mikrotik） | 5 | integer | Access-Accept | 若设置为非零值，则对特定无线客户端禁用 802.1x 认证（仅无线）。 |
+| Mikrotik-Wireless-Enc-Algo | 14988（Mikrotik） | 6 |  | 值 | 说明 |
+| 值 | 说明 |  |  |  |  |
 | 0 | No-encryption |  |  |  |  |
 | 1 | 40-bit-WEP |  |  |  |  |
 | 2 | 104-bit-WEP |  |  |  |  |
 | 3 | AES-CCM |  |  |  |  |
 | 4 | TKIP |  |  |  |  |
-| Mikrotik-Wireless-Enc-Key | 14988 (Mikrotik) | 7 | string | Access-Accept | WEP encryption key for the client (wireless only). |
-| Mikrotik-Rate-Limit | 14988 (Mikrotik) | 8 | string | Access-Accept | Datarate limitation for clients. The format is: rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]] from the point of view of the router (so "rx" is client upload, and "tx" is client download). All rates should be numbers with optional 'k' (1,000s) or 'M' (1,000,000s). If the tx-rate is not specified, the rx-rate is used as the tx-rate too. The same goes for tx-burst-rate and tx-burst-threshold and tx-burst-time. If both rx-burst-threshold and tx-burst-threshold are not specified (but burst-rate is specified), rx-rate and tx-rate are used as burst thresholds. If both rx-burst-time and tx-burst-time are not specified, 1s is used as the default. Priority takes values 1..8, where 1 implies the highest priority, but 8 - the lowest. If rx-rate-min and tx-rate-min are not specified rx-rate and tx-rate values are used. The rx-rate-min and tx-rate-min values can not exceed rx-rate and tx-rate values. |
-| Mikrotik-Realm | 14988 (Mikrotik) | 9 | string | Access-Request | If it is set in /radius menu, it is included in every RADIUS request as the Mikrotik-Realm attribute. If it is not set, the same value is sent as in the MS-CHAP-Domain attribute (if MS-CHAP-Domain is missing, Realm is not included either). |
-| Mikrotik-Host-IP | 14988 (Mikrotik) | 10 | ip address | Access-Request | The IP address of the HotSpot client before Universal Client translation (the original IP address of the client). |
-| Mikrotik-Mark-Id | 14988 (Mikrotik) | 11 | string | Access-Accept | Firewall mangle chain name (HotSpot only). The MikroTik RADIUS client upon receiving this attribute creates a dynamic firewall mangle rule with action=jump chain=hotspot and jump-target equal to the attribute value. Mangle chain name can have suffixes .in or .out, which will install the rule only for incoming or outgoing traffic. Multiple Mark-id attributes can be provided, but only the last ones for incoming and outgoing are used. |
-| Mikrotik-Advertise-URL | 14988 (Mikrotik) | 12 | string | Access-Accept | The URL of the page with advertisements that should be displayed to clients. If this attribute is specified, advertisements are enabled automatically, including transparent proxy, even if they were explicitly disabled in the corresponding user profile. Multiple attribute instances may be sent by the RADIUS server to specify additional URLs which are chosen in a round-robin fashion. |
-| Mikrotik-Advertise-Interval | 14988 (Mikrotik) | 13 | integer | Access-Accept | The time interval between two adjacent advertisements. Multiple attribute instances may be sent by the RADIUS server to specify additional intervals. All interval values are treated as a list and are taken one by one for each successful advertisement. If the end of the list is reached, the last value is continued to be used. |
-| Mikrotik-Recv-Limit-Gigawords | 14988 (Mikrotik) | 14 | integer | Access-Accept | 4G (2^32) bytes of total receive limit (bits 32..63, when bits 0..31 are delivered in Mikrotik-Recv-Limit). |
-| Mikrotik-Xmit-Limit-Gigawords | 14988 (Mikrotik) | 15 | integer | Access-Accept | 4G (2^32) bytes of total transmit limit (bits 32..63, when bits 0..31 are delivered in Mikrotik-Xmit-Limit). |
-| Mikrotik-Wireless-PSK | 14988 (Mikrotik) | 16 | string | Access-Accept |  |
-| Mikrotik-Total-Limit | 14988 (Mikrotik) | 17 | integer | Access-Accept |  |
-| Mikrotik-Total-Limit-Gigawords | 14988 (Mikrotik) | 18 | integer | Access-Accept |  |
-| Mikrotik-Address-List | 14988 (Mikrotik) | 19 | string | Access-Accept |  |
-| Mikrotik-Wireless-MPKey | 14988 (Mikrotik) | 20 | string | Access-Accept |  |
-| Mikrotik-Wireless-Comment | 14988 (Mikrotik) | 21 | string | Access-Accept |  |
-| Mikrotik-Delegated-IPv6-Pool | 14988 (Mikrotik) | 22 | string | Access-Accept | The IPv6 pool used for Prefix Delegation. |
-| Mikrotik-DHCP-Option-Set | 14988 (Mikrotik) | 23 | string | Access-Accept |  |
-| Mikrotik-DHCP-Option-Param-STR1 | 14988 (Mikrotik) | 24 | string | Access-Accept |  |
-| Mikrotik-DHCP-Option-Param-STR2 | 14988 (Mikrotik) | 25 | string | Access-Accept |  |
-| Mikrotik-Wireless-VLANID | 14988 (Mikrotik) | 26 | integer | Access-Accept | VLAN ID for the client (Wireless only). |
-| Mikrotik-Wireless-VLANIDtype | 14988 (Mikrotik) | 27 |  | Value | Description |
-| Value | Description |  |  |  |  |
+| Mikrotik-Wireless-Enc-Key | 14988（Mikrotik） | 7 | string | Access-Accept | 客户端的 WEP 加密密钥（仅无线）。 |
+| Mikrotik-Rate-Limit | 14988（Mikrotik） | 8 | string | Access-Accept | 客户端的速率限制。格式为：rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]]，从路由器的角度出发（因此“rx”是客户端上传，“tx”是客户端下载）。所有速率都应为数字，可带 'k'（千）或 'M'（百万）后缀。若未指定 tx-rate，则也使用 rx-rate 作为 tx-rate。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。若 rx-burst-threshold 和 tx-burst-threshold 均未指定（但指定了 burst-rate），则使用 rx-rate 和 tx-rate 作为突发阈值。若 rx-burst-time 和 tx-burst-time 均未指定，默认使用 1s。优先级取值为 1..8，其中 1 表示最高优先级，8 表示最低优先级。若未指定 rx-rate-min 和 tx-rate-min，则使用 rx-rate 和 tx-rate 的值。rx-rate-min 和 tx-rate-min 的值不能超过 rx-rate 和 tx-rate 的值。 |
+| Mikrotik-Realm | 14988（Mikrotik） | 9 | string | Access-Request | 若在 /radius 菜单中设置，则它会作为 Mikrotik-Realm 属性包含在每个 RADIUS 请求中。若未设置，则发送与 MS-CHAP-Domain 属性相同的值（若缺少 MS-CHAP-Domain，则也不包含 Realm）。 |
+| Mikrotik-Host-IP | 14988（Mikrotik） | 10 | ip address | Access-Request | Universal Client 转换之前 HotSpot 客户端的 IP 地址（客户端的原始 IP 地址）。 |
+| Mikrotik-Mark-Id | 14988（Mikrotik） | 11 | string | Access-Accept | 防火墙 Mangle 链名称（仅 HotSpot）。MikroTik RADIUS 客户端在收到该属性后，会创建一条动态防火墙 Mangle 规则，其 action=jump、chain=hotspot，jump-target 等于该属性的值。Mangle 链名称可带有 .in 或 .out 后缀，此时该规则只对入站或出站流量生效。可以提供多个 Mark-id 属性，但只使用入站和出站的最后一个。 |
+| Mikrotik-Advertise-URL | 14988（Mikrotik） | 12 | string | Access-Accept | 应向客户端显示的广告页面的 URL。若指定了该属性，则自动启用广告，包括透明代理，即使在相应用户配置文件中已显式禁用。RADIUS 服务器可发送多个属性实例以指定其他 URL，这些 URL 按轮询方式选用。 |
+| Mikrotik-Advertise-Interval | 14988（Mikrotik） | 13 | integer | Access-Accept | 两次相邻广告之间的时间间隔。RADIUS 服务器可发送多个属性实例以指定其他间隔。所有间隔值被视为一个列表，每次成功展示广告时依次取用一个。若到达列表末尾，则继续使用最后一个值。 |
+| Mikrotik-Recv-Limit-Gigawords | 14988（Mikrotik） | 14 | integer | Access-Accept | 接收总限制的 4G（2^32）字节部分（第 32..63 位，第 0..31 位由 Mikrotik-Recv-Limit 传递）。 |
+| Mikrotik-Xmit-Limit-Gigawords | 14988（Mikrotik） | 15 | integer | Access-Accept | 发送总限制的 4G（2^32）字节部分（第 32..63 位，第 0..31 位由 Mikrotik-Xmit-Limit 传递）。 |
+| Mikrotik-Wireless-PSK | 14988（Mikrotik） | 16 | string | Access-Accept |  |
+| Mikrotik-Total-Limit | 14988（Mikrotik） | 17 | integer | Access-Accept |  |
+| Mikrotik-Total-Limit-Gigawords | 14988（Mikrotik） | 18 | integer | Access-Accept |  |
+| Mikrotik-Address-List | 14988（Mikrotik） | 19 | string | Access-Accept |  |
+| Mikrotik-Wireless-MPKey | 14988（Mikrotik） | 20 | string | Access-Accept |  |
+| Mikrotik-Wireless-Comment | 14988（Mikrotik） | 21 | string | Access-Accept |  |
+| Mikrotik-Delegated-IPv6-Pool | 14988（Mikrotik） | 22 | string | Access-Accept | 用于前缀委派的 IPv6 地址池。 |
+| Mikrotik-DHCP-Option-Set | 14988（Mikrotik） | 23 | string | Access-Accept |  |
+| Mikrotik-DHCP-Option-Param-STR1 | 14988（Mikrotik） | 24 | string | Access-Accept |  |
+| Mikrotik-DHCP-Option-Param-STR2 | 14988（Mikrotik） | 25 | string | Access-Accept |  |
+| Mikrotik-Wireless-VLANID | 14988（Mikrotik） | 26 | integer | Access-Accept | 客户端的 VLAN ID（仅无线）。 |
+| Mikrotik-Wireless-VLANIDtype | 14988（Mikrotik） | 27 |  | 值 | 说明 |
+| 值 | 说明 |  |  |  |  |
 | 0 | 802.1q |  |  |  |  |
 | 1 | 802.1ad |  |  |  |  |
-| Mikrotik-Wireless-Minsignal | 14988 (Mikrotik) | 28 | string | Access-Accept |  |
-| Mikrotik-Wireless-Maxsignal | 14988 (Mikrotik) | 29 | string | Access-Accept |  |
-| Mikrotik-Switching-Filter | 14988 (Mikrotik) | 30 | string | Access-Accept | Allows creating dynamic switch rules when authenticating clients with dot1x server. |
+| Mikrotik-Wireless-Minsignal | 14988（Mikrotik） | 28 | string | Access-Accept |  |
+| Mikrotik-Wireless-Maxsignal | 14988（Mikrotik） | 29 | string | Access-Accept |  |
+| Mikrotik-Switching-Filter | 14988（Mikrotik） | 30 | string | Access-Accept | 允许在使用 dot1x 服务器认证客户端时创建动态交换规则。 |
 
 **Properties**
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **name** (*string*; Default: ) | Name of the attribute. |
-| **packet-types** (*string*; Default: **access-accept**) | <ul><li>access-accept - use this attribute in RADIUS Access-Accept messages</li><li>access-challenge - use this attribute in RADIUS Access-Challenge messages</li></ul> |
-| **type-id** (*integer:1..255*; Default: ) | Attribute identification number from the specific vendor's attribute database. |
-| **value-type** (*string*; Default: ) | <ul><li>hex</li><li>ip-address - IPv4 or IPv6 IP address</li><li>ip6-prefix - IPv6 prefix</li><li>macro</li><li>string</li><li>uint32</li></ul> |
-| **vendor-id** (*integer*; Default: **0**) | IANA-allocated specific enterprise identification number. |
+| **name**（*string*；默认值：） | 属性的名称。 |
+| **packet-types**（*string*；默认值：**access-accept**） | <ul><li>access-accept - 在 RADIUS Access-Accept 消息中使用该属性</li><li>access-challenge - 在 RADIUS Access-Challenge 消息中使用该属性</li></ul> |
+| **type-id**（*integer:1..255*；默认值：） | 特定厂商属性数据库中的属性标识号。 |
+| **value-type**（*string*；默认值：） | <ul><li>hex</li><li>ip-address - IPv4 或 IPv6 IP 地址</li><li>ip6-prefix - IPv6 前缀</li><li>macro</li><li>string</li><li>uint32</li></ul> |
+| **vendor-id**（*integer*；默认值：**0**） | IANA 分配的特定企业标识号。 |
 
 ## Database
 
-**Sub-menu:** `/user-manager/database`
+**子菜单：** `/user-manager/database`
 
-All RADIUS-related information is stored in a separate User Manager's database configurable under the "database" sub-menu. "Enabled" and "db-path" are the only parameters that are not stored in the User Manager's database and instead are stored in the main RouterOS configuration table, meaning that these parameters will be affected by the RouterOS configuration reset. The rest of the configuration, session, and payment data is stored in a separate SQLite database on the FLASH storage of the device. When performing any actions with databases, it is advised to make a backup before and after any activity.
+所有与 RADIUS 相关的信息都存储在独立的 User Manager 数据库中，可在“database”子菜单下配置。“Enabled”和“db-path”是仅有的不存储在 User Manager 数据库中、而是存储在 RouterOS 主配置表中的参数，这意味着这些参数会受到 RouterOS 配置重置的影响。其余配置、会话和支付数据存储在设备 FLASH 存储器上的独立 SQLite 数据库中。对数据库执行任何操作时，建议在操作前后均进行备份。
 
-### Properties
+### 属性 {#properties}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **db-path** (*string*; Default: ) | Path to the location where database files will be stored. |
+| **db-path** (*string*; Default: ) | 用于存储数据库文件的位置路径。 |
 
-### Read-only properties
+### 只读属性 {#read-only-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **db-size** | The current size of the database. |
-| **free-disk-space** | Free space left on the disk where the database is stored. |
+| **db-size** | 数据库的当前大小。 |
+| **free-disk-space** | 存储数据库所在磁盘的剩余可用空间。 |
 
-### Commands
+### 命令 {#commands}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **load** (*name*) | Restore a previously created backup file in .umb format. |
-| **migrate-legacy-db** (*database-path; overwrite*) | Convert the old User Manager (from RouterOS v6 or before) to the new standard. It is possible to overwrite the current database. |
+| **load** (*name*) | 还原先前创建的 .umb 格式备份文件。 |
+| **migrate-legacy-db** (*database-path; overwrite*) | 将旧版 User Manager（RouterOS v6 或更早版本）转换为新标准。可以覆盖当前数据库。 |
 | **optimize-db** () |  |
-| **save** (name; overwrite) | Save the current state of the User Manager database. |
+| **save** (name; overwrite) | 保存 User Manager 数据库的当前状态。 |
 
 ## Limitations
 
-**Sub-menu:** `/user-manager/limitation`
+**子菜单：** `/user-manager/limitation`
 
-Limitations are used by Profiles and are linked together by Profile-Limitations. RADIUS accounting and Interim updates must be enabled to seamlessly switch between multiple limitations or disconnect active sessions when *download-limit*, *upload-limit* or *uptime-limit* is reached.
+配置文件使用限制，并通过 Profile-Limitations 将限制关联在一起。必须启用 RADIUS 计费和 Interim 更新，以便在多个限制之间无缝切换，或在达到 *download-limit*、*upload-limit* 或 *uptime-limit* 时断开活动会话。
 
-To disconnect already active sessions from User Manager, *accept* must be set to *yes* on the RADIUS client side. If simultaneous session limits are not unlimited (shared-users) and it has reached the maximum allowed number, then the router will try to disconnect the older user session first.
+要从 User Manager 断开已处于活动状态的会话，必须在 RADIUS 客户端一侧将 *accept* 设置为 *yes*。如果并发会话限制并非无限制（shared-users），且已达到允许的最大数量，则路由器会先尝试断开较旧的用户会话。
 
-User-Manager attempts to disconnect an active session before a new user will be accepted (when the appropriate limit is set). That's why in such setups it is suggested to use 1s for `/radius/client/timeout`.
+User-Manager 会尝试在接受新用户之前断开一个活动会话（前提是设置了相应限制）。因此，在此类设置中，建议将 `/radius/client/timeout` 设置为 1s。
 
 :::danger
-IPsec service in RouterOS does not support rate limitations.
-
+RouterOS 中的 IPsec 服务不支持速率限制。
 :::
 
-## Properties
+## 属性 {#properties-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **comment** (*string*; Default: ) | Short description of the limitation. |
-| **download-limit** (*integer*; Default: **0**) | The total amount of traffic a user can download in Bytes. |
-| **name** (*string*; Default: ) | Unique name of the limitation. |
-| **rate-limit-burst-rx** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **rate-limit-burst-threshold-rx** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **rate-limit-burst-threshold-tx** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **rate-limit-burst-time-rx** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **rate-limit-burst-time-tx** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **rate-limit-burst-tx** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **rate-limit-min-rx** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **rate-limit-min-tx** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **rate-limit-priority** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **rate-limit-rx** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **rate-limit-tx** () | Part of *MT-Rate-Limit* RADIUS attribute. Refer to [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues). |
-| **reset-counters-interval** (*hourly* \| *daily* \| *weekly* \| *monthly* \| *disabled*); Default: **disabled**) | The interval from *reset-counters-start-time* when all associated user statistics are cleared. |
-| **reset-counters-start-time** (*datetime*; Default: ) | Static date and time value from which *reset-counters-interval* is calculated. |
-| **transfer-limit** (*integer*; Default: **0**) | The total amount of aggregated (download+upload) traffic in Bytes. |
-| **upload-limit** (*integer*; Default: **0**) | The total amount of traffic a user can upload in Bytes. |
-| **uptime-limit** (*time*; Default: **00:00:00**) | The total amount of uptime during which a user can stay active. |
+| **comment** (*string*; Default: ) | 该限制的简短说明。 |
+| **download-limit** (*integer*; Default: **0**) | 用户可下载的流量总量，单位为字节。 |
+| **name** (*string*; Default: ) | 该限制的唯一名称。 |
+| **rate-limit-burst-rx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **rate-limit-burst-threshold-rx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **rate-limit-burst-threshold-tx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **rate-limit-burst-time-rx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **rate-limit-burst-time-tx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **rate-limit-burst-tx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **rate-limit-min-rx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **rate-limit-min-tx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **rate-limit-priority** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **rate-limit-rx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **rate-limit-tx** () | 是 *MT-Rate-Limit* RADIUS 属性的一部分。请参阅 [Queues#SimpleQueue](/docs/firewall-and-quality-of-service/queues)。 |
+| **reset-counters-interval** (*hourly* \| *daily* \| *weekly* \| *monthly* \| *disabled*); Default: **disabled**) | 清除所有关联用户统计数据的间隔，自 *reset-counters-start-time* 起计算。 |
+| **reset-counters-start-time** (*datetime*; Default: ) | 用于计算 *reset-counters-interval* 的静态日期时间值。 |
+| **transfer-limit** (*integer*; Default: **0**) | 聚合（下载 + 上传）流量总量，单位为字节。 |
+| **upload-limit** (*integer*; Default: **0**) | 用户可上传的流量总量，单位为字节。 |
+| **uptime-limit** (*time*; Default: **00:00:00**) | 用户可保持活动状态的总运行时长。 |
 
 ## Payments
 
-**Sub-menu:** `/user-manager/payment`
+**子菜单：** `/user-manager/payment`
 
-Information about all received payments is available in this section.
+本节提供所有已收到付款的信息。
 
-**Read-only properties**
+**只读属性**
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **currency** (*string*) | The currency used in the transaction. |
-| **method** (*string*) | Service used for the transaction (currently PayPal only). |
-| **price** (*decimal*) | Amount paid by the user. |
-| **profile** (*profile*) | Name of the profile the user purchased. |
-| **trans-end** (*datetime*) | Date and time when the transaction ended. |
-| **trans-start** (*datetime*) | Date and time when the transaction started. |
-| **trans-status** (*string*) | Status of the transaction. Possible statuses - *started*, *pending*, *approved*, *declined*, *error*, *timeout*, *aborted*, *user approved*. Only *approved* should be considered as a complete transaction. |
-| **user** (*string*; Default: ) | Name of the user who performed the transaction. |
-| **user-message** (*string*; Default: ) |  |
+| **currency** (*string*) | 交易使用的货币。 |
+| **method** (*string*) | 用于交易的服务（目前仅支持 PayPal）。 |
+| **price** (*decimal*) | 用户支付的金额。 |
+| **profile** (*profile*) | 用户购买的 profile 名称。 |
+| **trans-end** (*datetime*) | 交易结束的日期和时间。 |
+| **trans-start** (*datetime*) | 交易开始的日期和时间。 |
+| **trans-status** (*string*) | 交易状态。可能的状态：*started*、*pending*、*approved*、*declined*、*error*、*timeout*、*aborted*、*user approved*。只有 *approved* 才应视为交易完成。 |
+| **user** (*string*；默认：) | 执行该交易的用户的名称。 |
+| **user-message** (*string*；默认：) |  |
 
 ## Profiles
 
-**Sub-menu:** `/user-manager/profile`
+**子菜单：** `/user-manager/profile`
 
-### Properties
+### 属性 {#properties-2}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **comment** (*string*; Default: ) | Short description of the entry. |
-| **name** (*string*; Default: ) | Unique name of the profile. |
-| **name-for-users** (*string*; Default: ) | Name of the profile that will be shown for users on the Web page. |
-| **override-shared-users** (*decimal \| off \| unlimited*; Default: **off**) | Whether to allow multiple sessions with the same user name. This overrides the *shared-users* setting. |
-| **price** (*decimal*; Default: **0.00**) |  |
-| **starts-when** (*assigned* \| *first-auth*; Default: **assigned**) | The time when the profile becomes active. *Assigned* - immediately when a User Profile entry is created. *First-auth* - upon first authentication request from the user. |
-| **validity** (*time \| unlimited*; Default: **unlimited**) | The total amount of time a user can use this profile. |
+| **comment**（*string*；默认值：） | 条目的简短说明。 |
+| **name**（*string*；默认值：） | 配置文件的唯一名称。 |
+| **name-for-users**（*string*；默认值：） | 在网页上向用户显示的配置文件名称。 |
+| **override-shared-users**（*decimal \| off \| unlimited*；默认值：**off**） | 是否允许同一用户名建立多个会话。此设置会覆盖 *shared-users* 设置。 |
+| **price**（*decimal*；默认值：**0.00**） |  |
+| **starts-when**（*assigned \| first-auth*；默认值：**assigned**） | 配置文件变为活动状态的时间。*Assigned*：创建 User Profile 条目后立即生效。*First-auth*：收到用户的首次认证请求时生效。 |
+| **validity**（*time \| unlimited*；默认值：**unlimited**） | 用户可使用此配置文件的总时长。 |
 
-## Profile Limitations
+## 配置文件限制 {#profile-limitations}
 
-**Sub-menu:** `/user-manager/profile-limitation`
+**子菜单：** `/user-manager/profile-limitation`
 
-The Profile-Limitations table links Limitations and Profiles together and defines their validity period. When multiple Limitations are assigned to the same Profile, a user must comply with all Limitations for the session to be established. This allows more complicated setups to be created, for example, separate monthly and daily bandwidth limits.
+Profile-Limitations 表将 Limitations 与 Profiles 关联起来，并定义其有效期。当同一 Profile 被分配多个 Limitations 时，用户必须遵守所有 Limitations 才能建立会话。这样可以创建更复杂的设置，例如分别设置每月和每日带宽限制。
 
-### Properties
+### 属性 {#properties-3}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **comment** (*string*; Default: ) | Short description of the entry. |
-| **from-time** (*time*; Default: **00:00:00**) | Time of day when the limitation should start. |
-| **limitation** (*limitation*; Default: ) | Name of an already created **Limitation**. |
-| **profile** (*profile*; Default: ) | Name of an already created **Profile**. |
-| **till-time** (*time*; Default: **23:59:59**) | Time of day when the limitation should end. |
-| **weekdays** (*day of week*; Default: **Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday**) | Days of the week when the limitation should be active. |
+| **comment** (*string*; 默认： ) | 条目的简短描述。 |
+| **from-time** (*time*; 默认： **00:00:00**) | 限制应开始的时间。 |
+| **limitation** (*limitation*; 默认： ) | 已创建的 **Limitation** 的名称。 |
+| **profile** (*profile*; 默认： ) | 已创建的 **Profile** 的名称。 |
+| **till-time** (*time*; 默认： **23:59:59**) | 限制应结束的时间。 |
+| **weekdays** (*day of week*; 默认： **Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday**) | 限制应处于活动状态的星期几。 |
 
 ## Routers
 
-**Sub-menu:** `/user-manager/router`
+**子菜单：** `/user-manager/router`
 
-Here you can define NAS devices that can use User Manager as a RADIUS server.
+此处可定义可将 User Manager 用作 RADIUS 服务器的 NAS 设备。
 
-### Properties
+### 属性 {#properties-4}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **coa-port** (*integer:1..65535*; Default: **3799**) | Port number of CoA (Change of Authorization) communication. |
-| **address** (*IP/IPv6***;** Default: ) | IP address of the RADIUS client. |
-| **comment** (*string*; Default: ) | Short description of the NAS. |
-| **disabled** (*yes \| no*; Default: **no**) | Controls whether the entry is currently active or not. |
-| **name** (*string*; Default: ) | Unique name of the RADIUS client. |
-| **protocol**(*radsec*\| *udp*;Default udp) | Protocol to use with the router. |
-| **shared-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Used to secure communication between a RADIUS server and a RADIUS client. |
+| **coa-port** (*integer:1..65535*；默认值：**3799**) | CoA（Change of Authorization）通信的端口号。 |
+| **address** (*IP/IPv6*；默认值：) | RADIUS 客户端的 IP 地址。 |
+| **comment** (*string*；默认值：) | NAS 的简短描述。 |
+| **disabled** (*yes \| no*；默认值：**no**) | 控制该条目当前是否启用。 |
+| **name** (*string*；默认值：) | RADIUS 客户端的唯一名称。 |
+| **protocol** (*radsec* \| *udp*；默认值：udp) | 与路由器通信所使用的协议。 |
+| **shared-secret** (*string*；默认值：) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于保护 RADIUS 服务器与 RADIUS 客户端之间的通信。 |
 
-### Commands
+### 命令 {#commands-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **reset-counters** () | Clears all statistics for a specific RADIUS client. |
+| **reset-counters** () | 清除特定 RADIUS 客户端的全部统计信息。 |
 
 ## Sessions
 
-**Sub-menu:** `/user-manager/session`
+**子菜单：** `/user-manager/session`
 
-Sessions are logged only if accounting is enabled on the NAS.
+仅当 NAS 上启用了计费时，才会记录会话。
 
-**Read-only properties**
+**只读属性**
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **acct-session-id** (*string*) | Unique identification of the accounting session. |
-| **active** (*yes \| no*) | Whether the session is currently used. |
-| **calling-station-id** (*string*) | User's identifier, usually IP address or MAC address. |
-| **download** (*Bytes*) | Amount of traffic downloaded. |
-| **ended** (*datetime*) | Date and time when the session was closed. Empty for active sessions. |
-| **last-accounting-packet** (*datetime*) | Date and time when the last accounting update was received. |
-| **nas-ip-address** (*IP address*) | The IP address of the NAS. |
-| **nas-port-id** (*string*) | Identifier of the NAS port that is authenticating the user. |
-| **nas-port-type** (*string*) | The port type (*physical* or *virtual*) that is authenticating the user. |
-| **started** (*datetime*) | Date and time when the session was established. |
-| **status** (*list of statuses*) | Possible available statuses of a session: *start -* accounting message *Start* has been received, *stop -* accounting message *Stop* has been received, *interim - Interim update* has been received, *close-acked* - session is successfully closed, *expired.* |
-| **terminate-cause** (*string*) | The reason why the session was closed. |
-| **upload** (*Bytes*) | Amount of traffic uploaded. |
-| **uptime** (*time*) | Total logged uptime on the session. |
-| **user** (*string*) | Name of the user. |
-| **user-address** (*IP address*) | IP address provided to the user. |
+| **acct-session-id** (*string*) | 计费会话的唯一标识。 |
+| **active** (*yes \| no*) | 该会话当前是否正在使用。 |
+| **calling-station-id** (*string*) | 用户的标识符，通常为 IP 地址或 MAC 地址。 |
+| **download** (*Bytes*) | 已下载的流量。 |
+| **ended** (*datetime*) | 会话关闭的日期和时间。活动会话为空。 |
+| **last-accounting-packet** (*datetime*) | 收到最后一次计费更新的日期和时间。 |
+| **nas-ip-address** (*IP address*) | NAS 的 IP 地址。 |
+| **nas-port-id** (*string*) | 正在对用户进行认证的 NAS 端口的标识符。 |
+| **nas-port-type** (*string*) | 正在对用户进行认证的端口类型（*physical* 或 *virtual*）。 |
+| **started** (*datetime*) | 会话建立的日期和时间。 |
+| **status** (*list of statuses*) | 会话可能的状态：*start* - 已收到计费消息 *Start*，*stop* - 已收到计费消息 *Stop*，*interim* - 已收到 *Interim update*，*close-acked* - 会话已成功关闭，*expired*。 |
+| **terminate-cause** (*string*) | 会话关闭的原因。 |
+| **upload** (*Bytes*) | 已上传的流量。 |
+| **uptime** (*time*) | 会话记录的总运行时间。 |
+| **user** (*string*) | 用户名。 |
+| **user-address** (*IP address*) | 分配给用户的 IP 地址。 |
 
-## Settings
+## 设置 {#settings}
 
-**Sub-menu:** `/user-manager`
+**子菜单：** `/user-manager`
 
 **Properties**
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **accounting-port** (*integer*; Default: **1813**) | Port to listen for RADIUS accounting requests. |
-| **authentication-port**(*integer*; Default: **1812**) | Port to listen for RADIUS authentication requests. |
-| ***certificate*** (*certificate*; Default: ) | Certificate for use in EAP TLS-type authentication methods. |
-| ***enabled*** (*yes \| no*; Default: **no**) | Whether the User Manager functionality is enabled. |
-| **radsec-certificate**(certificate; Default:) | Certificate for use with RadSec protocol. |
-| **use-profiles**(*yes \| no*; Default: **no**) | Whether to use **Profiles** and **Limitations**. When set to *no,* only **User** configuration is required to run User Manager. |
+| **accounting-port**（*integer*；默认：**1813**） | 用于监听 RADIUS 计费请求的端口。 |
+| **authentication-port**（*integer*；默认：**1812**） | 用于监听 RADIUS 认证请求的端口。 |
+| ***certificate***（*certificate*；默认：） | 用于 EAP TLS 类型认证方法的证书。 |
+| ***enabled***（*yes \| no*；默认：**no**） | 是否启用 User Manager 功能。 |
+| **radsec-certificate**（certificate；默认：） | 用于 RadSec 协议的证书。 |
+| **use-profiles**（*yes \| no*；默认：**no**） | 是否使用 **Profiles** 和 **Limitations**。设置为 *no* 时，仅需配置 **User** 即可运行 User Manager。 |
 
 ### Advanced
 
-**Sub-menu:** `/user-manager/advanced`
+**子菜单：** `/user-manager/advanced`
 
 **Properties**
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **paypal-allow** (*yes \| no*; Default: **no**) | Whether to enable PayPal functionality for User Manager. |
-| **paypal-currency** (*string*; Default: **USD**) | The currency related to the *price* setting in which users will be billed. |
-| **paypal-password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | The password of your PayPal API account. |
-| **paypal-signature** (*string*; Default: ) | The signature of your PayPal API account. |
-| **paypal-use-sandbox** (*yes \| no*; Default: **no**) | Whether to use PayPal's sandbox environment for testing purposes. |
-| **paypal-user** (*string*; Default: ) | The username of your PayPal API account. |
-| **web-private-password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Password for accessing the */um/PRIVATE/* section over HTTP. |
-| **web-private-username** (*string*; Default: ) | Username for accessing the */um/PRIVATE/* section over HTTP. |
+| **paypal-allow**（*yes \| no*；默认：**no**） | 是否为 User Manager 启用 PayPal 功能。 |
+| **paypal-currency**（*string*；默认：**USD**） | 与 *price* 设置相关的货币，用户将按此货币计费。 |
+| **paypal-password**（*string*；默认：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | PayPal API 账户的密码。 |
+| **paypal-signature**（*string*；默认：） | PayPal API 账户的签名。 |
+| **paypal-use-sandbox**（*yes \| no*；默认：**no**） | 是否使用 PayPal 的沙盒环境进行测试。 |
+| **paypal-user**（*string*；默认：） | PayPal API 账户的用户名。 |
+| **web-private-password**（*string*；默认：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于通过 HTTP 访问 */um/PRIVATE/* 区域的密码。 |
+| **web-private-username**（*string*；默认：） | 用于通过 HTTP 访问 */um/PRIVATE/* 区域的用户名。 |
 
 ## Users
 
-**Sub-menu:** `/user-manager/user`
+**子菜单：** `/user-manager/user`
 
-### Properties
+### 属性 {#properties-5}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **attributes** (*array of attributes*; Default: ) | Custom set of **Attributes** with their values that will additionally be added to Access-Accept messages. |
-| **caller-id**(*string*; Default: ) | Allow user's authentication with a specific *Calling-Station-Id* value. |
-| **comment** (*string*; Default: ) | Short description of the user. |
-| **disabled** (*yes \| no*; Default: **no**) | Controls whether the user can be used or not. |
-| **group** (*group*; Default: **default**) | Name of the **Group** the user is associated to. |
-| **name** (*string*; Default: ) | Username for session authentication. |
-| **otp-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | A one-time password token that is attached to the password. |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | The password of the user for session authentication. |
-| **shared-users** (*integer \| unlimited*; Default: **1**) | The total number of sessions the user can simultaneously establish. |
+| **attributes**（*array of attributes*；默认值：） | 自定义的一组 **Attributes** 及其值，这些属性将额外添加到 Access-Accept 报文中。 |
+| **caller-id**（*string*；默认值：） | 允许用户使用特定的 *Calling-Station-Id* 值进行认证。 |
+| **comment**（*string*；默认值：） | 用户的简短说明。 |
+| **disabled**（*yes \| no*；默认值：**no**） | 控制该用户是否可用。 |
+| **group**（*group*；默认值：**default**） | 该用户所关联的 **Group** 名称。 |
+| **name**（*string*；默认值：） | 用于会话认证的用户名。 |
+| **otp-secret**（*string*；默认值：）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 附加到密码上的一次性密码令牌。 |
+| **password**（*string*；默认值：）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于会话认证的用户密码。 |
+| **shared-users**（*integer \| unlimited*；默认值：**1**） | 该用户可同时建立的会话总数。 |
 
-### Commands
+### 命令 {#commands-2}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **add-batch-users** () | The command can generate multiple user accounts based on various parameters. |
-| **generate-voucher** () | Generates a file based on *voucher-template* that can be presented to the end user. |
-| **monitor** () | Shows total statistics for a user. Stats include *total-uptime*, *total-download*, *total-upload*, *active-sessions*, *actual-profile*, *attributes-details*. |
+| **add-batch-users**（） | 该命令可根据各种参数生成多个用户账户。 |
+| **generate-voucher**（） | 根据 *voucher-template* 生成文件，该文件可呈现给最终用户。 |
+| **monitor**（） | 显示某个用户的总体统计数据。统计项包括 *total-uptime*、*total-download*、*total-upload*、*active-sessions*、*actual-profile*、*attributes-details*。 |
 
-## User Groups
+## 用户组 {#user-groups}
 
-**Sub-menu:** `/user-manager/user/group`
+**子菜单：** `/user-manager/user/group`
 
-User groups define common characteristics of multiple users such as allowed authentication methods and RADIUS attributes. There are two groups already present in User Manager called *default* and *default-anonymous*.
+用户组用于定义多个用户的共同特征，例如允许的认证方式和 RADIUS 属性。User Manager 中已预置两个组，分别为 *default* 和 *default-anonymous*。
 
-### Properties
+### 属性 {#properties-6}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **attributes** (*array of attributes*; Default: ) | Custom set of **Attributes** with their values that will additionally be added to Access-Accept messages for users in this group. |
-| **comment** (*string*; Default: ) | Short description of the group. |
-| **inner-auths** (*list of auths*; Default: ) | List of allowed authentication methods for tunneled (outer) authentication methods. Supported inner authentication methods - *ttls-pap*, *ttls-chap*, *ttls-mschap1*, *ttls-mschap2*, *peap-mschap2*. |
-| **name** (*string*; Default: ) | Unique name of the group. |
-| **outer-auths** (*list of auths*; Default: ) | List of allowed authentication methods. Supported outer authentication methods - *pap*, *chap*, *mschap1*, *mschap2*, *eap-tls*, *eap-ttls*, *eap-peap*, *eap-mschap2*. |
+| **attributes**（*属性数组*；默认值：） | 自定义的 **Attributes** 集合及其值，这些内容会额外添加到该组用户的 Access-Accept 消息中。 |
+| **comment**（*字符串*；默认值：） | 该组的简短描述。 |
+| **inner-auths**（*认证方式列表*；默认值：） | 隧道（外部）认证方式所允许的认证方式列表。支持的内层认证方式：*ttls-pap*、*ttls-chap*、*ttls-mschap1*、*ttls-mschap2*、*peap-mschap2*。 |
+| **name**（*字符串*；默认值：） | 该组的唯一名称。 |
+| **outer-auths**（*认证方式列表*；默认值：） | 允许的认证方式列表。支持的外部认证方式：*pap*、*chap*、*mschap1*、*mschap2*、*eap-tls*、*eap-ttls*、*eap-peap*、*eap-mschap2*。 |
 
-## User Profiles
+## 用户配置文件 {#user-profiles}
 
-**Sub-menu:** `/user-manager/user-profile`
+**子菜单：** `/user-manager/user-profile`
 
-This menu assigns users a profile and tracks the status of the profile. A single user can have multiple profiles assigned; however, only one can be used at the same time. A user will seamlessly be switched to the next profile when the currently active profile expires without dropping the user's session.
+该菜单为用户分配配置文件并跟踪配置文件的状态。单个用户可分配多个配置文件；但同一时间只能使用一个。当前活动配置文件过期时，用户将无缝切换到下一个配置文件，而不会断开用户会话。
 
-### Properties
+### 属性 {#properties-7}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **profile** (*profile*; Default: ) | Name of the profile to assign to a user. |
-| **user**(*user*; Default: ) | Name of the user to use a particular profile. |
+| **profile** (*profile*; Default: ) | 要分配给用户的 profile 的名称。 |
+| **user**(*user*; Default: ) | 要使用特定 profile 的用户的名称。 |
 
-### Read-only properties
+### 只读属性 {#read-only-properties-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **end-time** (*datetime*) | Date and time the **User Profile** will expire. |
-| **state** (*running active* \| running \| *used*) | The current state of the **User Profile**. *Running active -* a currently used profile by the user. *Running* - a profile is ready to be used. *Used* - an expired profile that can no longer be activated. |
+| **end-time** (*datetime*) | **User Profile** 的过期日期和时间。 |
+| **state** (*running active* \| running \| *used*) | **User Profile** 的当前状态。*Running active* - 用户当前正在使用的配置。*Running* - 配置已就绪，可供使用。*Used* - 已过期且无法再激活的配置。 |
 
-### Commands
+### 命令 {#commands-3}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **activate-user-profile** () | Makes a **User Profile** entry active immediately. |
+| **activate-user-profile** () | 立即激活 **User Profile** 条目。 |
 
-## WEB Interface
+## WEB 界面 {#web-interface}
 
-Each user has access to his personal profile using a WEB interface. The WEB interface can be accessed by adding the "/um/" directory to the router's IP or domain, for example, `http://example.com/um/`. Note that the WEB interface is affected by IP Services "www" and "www-ssl". The WEB interface can be customized using CSS, JavaScript, and HTML.
+每个用户都可以通过 WEB 界面访问自己的个人资料。在路由器的 IP 地址或域名后添加“/um/”目录即可访问 WEB 界面，例如 `http://example.com/um/`。请注意，WEB 界面受 IP Services 中“www”和“www-ssl”的影响。WEB 界面可使用 CSS、JavaScript 和 HTML 进行自定义。
 
-### Customizable file reference
+### 可自定义文件参考 {#customizable-file-reference}
 
-| File | Description |
+| 文件 | 说明 |
 | :-- | :-- |
-| **css/login.css** | Cascading style sheet file used in the login prompt page. |
-| **css/user.css** | Cascading style sheet file used in user's profile page. |
-| **img/PayPal\_mark\_37x23.gif** | PayPal logo image. |
-| **img/ajax-loader.gif** | Loading gif while processing page switching. |
-| **img/mikrotik\_logo.png** | MikroTik logo that is displayed on all pages. |
-| **js/generic.js** | Javascript file used on all pages. |
-| **js/login.js** | Javascript file used in the login prompt page. |
-| **js/user.js** | Javascript file used in user's profile page. |
-| **user/login\_dynamic.html** | Layout of the login prompt page. |
-| **user/user\_dynamic.html** | Layout of the user's profile page. |
+| **css/login.css** | 登录提示页面使用的层叠样式表文件。 |
+| **css/user.css** | 用户资料页面使用的层叠样式表文件。 |
+| **img/PayPal\_mark\_37x23.gif** | PayPal 标志图像。 |
+| **img/ajax-loader.gif** | 处理页面切换时显示的加载 GIF。 |
+| **img/mikrotik\_logo.png** | 在所有页面上显示的 MikroTik 标志。 |
+| **js/generic.js** | 所有页面使用的 JavaScript 文件。 |
+| **js/login.js** | 登录提示页面使用的 JavaScript 文件。 |
+| **js/user.js** | 用户资料页面使用的 JavaScript 文件。 |
+| **user/login\_dynamic.html** | 登录提示页面的布局。 |
+| **user/user\_dynamic.html** | 用户资料页面的布局。 |
 
-## Application Guides
+## 应用指南 {#application-guides}
 
-### Batch user creation
+### 批量创建用户 {#batch-user-creation}
 
-It is possible to create multiple new users with randomly generated usernames and passwords. For example, the following command will generate 3 new users with 6 lowercase symbols as the username and 6 lowercase letters, uppercase letters, and numbers as the password.
+可以创建多个新用户，其用户名和密码随机生成。例如，以下命令将生成 3 个新用户，用户名为 6 个小写符号，密码为 6 个小写字母、大写字母和数字。
 
 ```ros
 /user-manager/user
 add-batch-users number-of-users=3 password-characters=lowercase,numbers,uppercase password-length=6 username-characters=lowercase username-length=6
 ```
 
-The command-generated users can be seen by printing the users table:
+打印用户表即可查看命令生成的用户：
 
 ```ros
 /user-manager/user/print 
@@ -435,20 +434,20 @@ Flags: X - disabled
 
 ```
 
-### Providing NAS with custom RADIUS attributes
+### 为 NAS 提供自定义 RADIUS 属性 {#providing-nas-with-custom-radius-attributes}
 
-It is possible to send additional RADIUS attributes during the authentication process to provide NAS with custom information about the session, such as what IP address should be assigned to the supplicant or what address pool to use for address assignment.
+在认证过程中可以发送额外的 RADIUS 属性，向 NAS 提供有关会话的自定义信息，例如应为申请者分配哪个 IP 地址，或使用哪个地址池进行地址分配。
 
-#### Static IP address for a user
+#### 为用户分配静态 IP 地址 {#static-ip-address-for-a-user}
 
-To assign the end user a static IP address, the *Framed-IP-Address* attribute can be used. When using static IP address allocation, *shared-sessions* must be set to 1 to prevent cases when a user has multiple simultaneous sessions, but there is only one IP address. For example:
+要为终端用户分配静态 IP 地址，可以使用 *Framed-IP-Address* 属性。使用静态 IP 地址分配时，必须将 *shared-sessions* 设置为 1，以避免出现用户有多个并发会话但只有一个 IP 地址的情况。例如：
 
 ```ros
 /user-manager/user
 set [find name=username] shared-users=1 attributes=Framed-IP-Address:192.168.1.4
 ```
 
-#### Specifying address pool for a group of users
+#### 为一组用户指定地址池 {#specifying-address-pool-for-a-group-of-users}
 
 We can group up multiple similar users and assign RADIUS attributes to all of them at once. First of all, create a new group:
 
