@@ -2292,7 +2292,7 @@
     "description": "The label for the doc item 'RADIUS' in sidebar 'docs', linking to the doc authentication-authorization-accounting/radius"
   },
   "sidebar.docs.doc.authentication-authorization-accounting/user-manager": {
-    "message": "User Manager",
+    "message": "用户管理器",
     "description": "The label for the doc item 'User Manager' in sidebar 'docs', linking to the doc authentication-authorization-accounting/user-manager"
   },
   "sidebar.docs.doc.authentication-authorization-accounting/user": {
