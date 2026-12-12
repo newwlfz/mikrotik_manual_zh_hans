@@ -3,7 +3,7 @@ title: "无法升级 SwOS"
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/swos/troubleshooting
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "无法升级 SwOS"
-translated_at: "2026-12-12T14:10:57.392Z"
+translated_at: "2026-12-12T14:41:38.524Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -42,7 +42,7 @@ translation_source: "llm"
 
 这些设备不运行 RouterOS，也没有串口控制台启动菜单。恢复依赖于存储在受保护的 flash 分区中的硬件备份固件。
 
-**Step 1 — Attempt manual firmware upload**
+**第 1 步 — 尝试手动上传固件**
 
 在 SwOS Web 界面中进入 **Upgrade** 选项卡，为你的设备型号选择正确的 `.swos` 固件文件，然后单击 **Upgrade**。写入过程中请勿断电。上传完成后，设备将自动重启。重新加载 Web 界面，并核对 **System** 选项卡中显示的固件版本。
 
@@ -67,7 +67,7 @@ translation_source: "llm"
 
 双启动设备同时存储 SwOS 和 RouterOS，可启动进入任一操作系统。这提供了额外的恢复途径，包括通过 RouterOS CLI 进行升级。
 
-**Step 1 — Attempt manual firmware upload**
+**第 1 步 — 尝试手动上传固件**
 
 与仅运行 SwOS 的设备一样，首先通过 SwOS Web 界面中的 **Upgrade** 选项卡，使用适用于你的设备的正确固件文件尝试手动升级。
 

@@ -7,7 +7,7 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/controller-bridge-and-port-extender
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:10:57.392Z"
+translated_at: "2026-12-12T14:41:38.524Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -136,7 +136,7 @@ CB 和 PE 的配置可以覆盖邻居发现设置，例如，如果级联端口�
 
 |  |  |
 | :-- | :-- |
-| <img decoding="async" loading="lazy" alt="CB Unicast 3" src="/assets/images/controller-bridge-and-port-extender-02-c9b2dd45ed582b2c8780f52805fd11bc.webp" width="822" height="613"/><br/> |  |
+| <img decoding="async" loading="lazy" alt="CB 单播 3" src="/assets/images/controller-bridge-and-port-extender-02-c9b2dd45ed582b2c8780f52805fd11bc.webp" width="822" height="613"/><br/> |  |
 
 ![CB Broadcast 2](/img/c463f4757394bb7b.webp) 
 

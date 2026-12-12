@@ -7,7 +7,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:10:57.392Z"
+translated_at: "2026-12-12T14:41:38.524Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -240,7 +240,7 @@ chain=srcnat action=masquerade src-address=10.5.50.0/24
 | **packets-out** (*integer*) | 发送到客户端的数据包总数。 |
 | **uptime** (*time*) | 自客户端通过认证以来的当前会话时长。 |
 
-## HotSpot Active
+## HotSpot 活动 {#hotspot-active}
 
 **子菜单：** `/ip/hotspot/active`
 

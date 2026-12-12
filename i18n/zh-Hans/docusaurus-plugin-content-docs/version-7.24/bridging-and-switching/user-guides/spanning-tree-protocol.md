@@ -7,7 +7,7 @@ tags:
   - 'rstp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/spanning-tree-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:10:57.392Z"
+translated_at: "2026-12-12T14:41:38.524Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -160,70 +160,70 @@ BPDU 的年龄等于 BPDU 已通过的网桥数乘以消息年龄；由于 Route
 使用网桥过滤规则时，请确保允许 DST-MAC 地址为 **01:80:C2:00:00:00** 的数据包，因为这些数据包携带的 BPDU 对 STP 正常工作至关重要。
 :::
 
-### Election process
+### 选举过程 {#election-process}
 
-To properly configure STP in your network, you need to understand the election process and which parameters are involved in which order. In RouterOS, the root bridge will be elected based on the smallest priority and the smallest MAC address in this particular order:
+要在网络中正确配置 STP，需要了解选举过程，以及各参数参与的先后顺序。在 RouterOS 中，根网桥将按以下特定顺序，根据最小的优先级和最小的 MAC 地址进行选举：
 
-1. Bridge priority (lowest).
-2. Bridge MAC address (lowest).
+1. 网桥优先级（最低）。
+2. 网桥 MAC 地址（最低）。
 
-In RouterOS root ports are elected based on the lowest Root port path cost, lowest bridge identifier, and lowest bridge port ID in this particular order:
+在 RouterOS 中，根端口按以下特定顺序，根据最低的根端口路径开销、最低的网桥标识符和最低的网桥端口 ID 选举：
 
-1. Root port path cost (lowest)
-2. Bridge identifier (lowest)
-3. Bridge port ID (lowest)
+1. 根端口路径开销（最低）
+2. 网桥标识符（最低）
+3. 网桥端口 ID（最低）
 
 First, when the device considers which of its ports to elect as the root port, it will check the **root path cost** seen by its ports. If the root path cost is the same for two or more ports then the **Bridge identifier** of the **upstream** device will be checked and the port connected to the lowest bridge identifier will become the root port. If the same bridge identifier is seen on two or more ports, then the **Bridge port ID** of the **upstream** device will be checked.
 
-## Explanation of attributes
+## 属性说明 {#explanation-of-attributes}
 
-Root path cost: all bridges have a Root Path Cost. The root bridge has a root path cost of 0. For all other Bridges, it is the sum of the Port Path Costs on the least-cost path to the Root Bridge. You can modify the local port path cost under `/interface/bridge/port`.
-The bridge identifier is a combination of "bridge priority" and "bridge MAC", configurable under `/interface/bridge`.
+根路径开销：所有网桥都有根路径开销。根网桥的根路径开销为 0。对于其他所有网桥，它是通往根网桥的最小开销路径上各端口路径开销之和。可在 `/interface/bridge/port` 下修改本地端口路径开销。
+网桥标识符由“bridge priority”和“bridge MAC”组合而成，可在 `/interface/bridge` 下配置。
 
-Bridge port ID is a combination of "unique ID" and "bridge port priority". The unique ID is automatically assigned to the bridge port upon adding it to the bridge. It cannot be edited. It can be seen in WinBox under the "Bridge Port" "Port Number" column, or with `/interface/bridge/port/monitor`, as `port-number`.
+网桥端口 ID 由“unique ID”和“bridge port priority”组合而成。将网桥端口添加到网桥时，会自动为其分配 unique ID。该 unique ID 无法编辑。可在 WinBox 的“Bridge Port” “Port Number”列下查看，或通过 `/interface/bridge/port/monitor` 以 `port-number` 查看。
 
-:::tip Understanding STP Port Election
-Make sure you apply path cost and priority to the correct ports:
+:::tip 理解 STP 端口选举
+确保将路径开销和优先级应用到正确的端口：
 
-- **Path Cost** affects ports facing *towards* the root bridge. (Setting path cost on a root bridge port has no effect).
-- **Port Priority** affects ports facing *away* from the root bridge.
-- **Bridge Identifier** does not impact the device's own root port election; it affects the root port election for *downstream* devices.
+- **路径开销**影响*朝向*根网桥的端口。（在根网桥端口上设置路径开销不会产生效果。）
+- **端口优先级**影响*背向*根网桥的端口。
+- **网桥标识符**不影响设备自身的根端口选举；它会影响*下游*设备的根端口选举。
 :::
 
-:::warning Bridge Priority Compatibility
-RouterOS allows setting any bridge priority value between 0 and 65535. However, the IEEE 802.1W standard strictly requires bridge priorities to be in steps of 4096. To avoid incompatibility with other vendors' equipment, use **only** these priority values:
+:::warning 网桥优先级兼容性
+RouterOS 允许将网桥优先级设置为 0 到 65535 之间的任意值。然而，IEEE 802.1W 标准严格要求网桥优先级以 4096 为步长。为避免与其他厂商的设备不兼容，请**仅**使用以下优先级值：
 `0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440`
 :::
 
-### Examples
+### 示例 {#examples}
 
-#### Root path cost example
+#### 根路径开销示例 {#root-path-cost-example}
 
 ![Root Path](/img/3683697e750a8f2f.webp)
 
-This example outlines how the root path cost works. SW1 will be the root bridge, due to it having the lowest priority of 0x1000, as the root bridge. Each bridge will calculate the path cost to the root bridge. When calculating root path cost, bridges take into account the configured path cost on their ports + root path cost advertised by neighboring bridges.
+本示例说明根路径开销的工作方式。SW1 将成为根桥，因为它的优先级最低，为 0x1000。每台网桥都会计算到根桥的路径开销。计算根路径开销时，网桥会考虑其端口上配置的路径开销以及邻居网桥通告的根路径开销。
 
 **SW1**: due to it being the root bridge, it advertises a root path cost of 0 to its neighbors, even though it has a configured path cost of 10.
 
-**SW2:****ether1** has a root path cost of 0 + 25=**25**. On the **ether2** path the cost will be 10+10+10+0=**30**
+**SW2:****ether1** 的根路径开销为 0 + 25=**25**。在 **ether2** 路径上，开销将为 10+10+10+0=**30**
 
-**SW3:** **ether2** has a root path cost of 0 + 10=**10**. On the **ether4** path, the path cost will be 10+5+25+0=**40**
+**SW3:** **ether2** 的根路径开销为 0 + 10=**10**。在 **ether4** 路径上，路径开销将为 10+5+25+0=**40**
 
-**SW4:** **ether1** has a root path cost of 0+25+5=**30**. On **ether4**, path cost will be 10+10+0=**20**.
+**SW4:** **ether1** 的根路径开销为 0+25+5=**30**。在 **ether4** 上，路径开销将为 10+10+0=**20**。
 
-The Port with the lowest path cost will be elected as the root port. Every bridge in the STP topology needs a path to the root bridge. After the best path has been found, the redundant path will be blocked, in this case, the path between SW2 and SW4.
+路径开销最低的端口将被选举为根端口。STP 拓扑中的每个网桥都需要一条通往根桥的路径。找到最佳路径后，冗余路径将被阻塞；在本例中，即 SW2 与 SW4 之间的路径。
 
 :::warning
-You can configure path cost on the root bridge, but it will only be taken into account when the bridge loses its root status.
+可以在根网桥上配置路径开销，但只有当网桥失去根状态时才会计入该开销。
 :::
 
-#### STP example
+#### STP 示例 {#stp-example}
 
 ![STP Example 1](/img/4c8bc04b481c916d.webp)
 
-In this example, we want to ensure Layer2 redundancy for connections from ServerA to ServerB. If a port is connected to a device that is not a bridge and not running (R)STP, then this port is considered as an edge port. In this case, ServerA and ServerB are connected to an edge port. This is possible by using STP in a network. Below are configuration examples for each switch:
+在本示例中，我们要确保 ServerA 到 ServerB 的连接具备二层冗余。如果某个端口连接到既不是网桥、也未运行 (R)STP 的设备，则该端口被视为边缘端口。在此情况下，ServerA 和 ServerB 连接到边缘端口。在网络中使用 STP 即可实现。以下是各交换机的配置示例：
 
-- Configuration for SW1:
+- SW1 的配置：
 
 ```ros
 /interface/bridge
@@ -236,7 +236,7 @@ add bridge=bridge interface=ether4 priority=0x30
 add bridge=bridge interface=ether5
 ```
 
-- Configuration for SW2:
+- SW2 的配置：
 
 ```ros
 /interface/bridge
@@ -247,7 +247,7 @@ add bridge=bridge interface=ether2
 add bridge=bridge interface=ether3
 ```
 
-- Configuration for SW3
+- SW3 的配置
 
 ```ros
 /interface/bridge
@@ -258,7 +258,7 @@ add bridge=bridge interface=ether2
 add bridge=bridge interface=ether3
 ```
 
-- Configuration for SW4:
+- SW4 的配置：
 
 ```ros
 /interface/bridge
@@ -269,95 +269,95 @@ add bridge=bridge interface=ether2 path-cost=20
 add bridge=bridge interface=ether3
 ```
 
-In this example, **SW1** is the root bridge since it has the lowest bridge priority. **SW2** and **SW3** have ether1,ether2 connected to the root bridge, and ether3 is connected to **SW4**. When all switches are working properly, the traffic will be flowing from ServerA through SW1\_ether2, through SW2, and through SW4 to ServerB. In the case of **SW1** failure, **SW2** becomes the root bridge because of the next lowest priority, indicated by the dotted line in the diagram. Below is a list of ports and their role for each switch:
+在此示例中，**SW1** 是根网桥，因为它的网桥优先级最低。**SW2** 和 **SW3** 的 ether1、ether2 连接到根网桥，ether3 连接到 **SW4**。当所有交换机正常工作时，流量将从 ServerA 经 SW1\_ether2、SW2 和 SW4 流向 ServerB。如果 **SW1** 发生故障，**SW2** 将因优先级次低而成为根网桥，如图中虚线所示。下面列出各交换机的端口及其角色：
 
 - **root-port** - SW2\_ether2, SW3\_ether2, SW4\_ether1
 - **alternate-port** - SW2\_ether1, SW3\_ether1, SW4\_ether2
 - **designated-port** - SW1\_ether1, SW1\_ether2, SW1\_ether3, SW1\_ether4, SW1\_ether5, SW2\_ether3, SW3\_ether3, SW4\_ether3
 
 :::note
-**Note:** According to the 802.1Q recommendations, you should use bridge priorities in steps of 4096. To set a recommended priority, it is more convenient to use hexadecimal notation, for example, 0 is 0x0000, 4096 is 0x1000, 8192 is 0x2000, and so on (0..F).
+**注意：**根据 802.1Q 的建议，网桥优先级应以 4096 为步长。要设置推荐的优先级，使用十六进制表示更方便，例如 0 为 0x0000，4096 为 0x1000，8192 为 0x2000，依此类推（0..F）。
 :::
 
-## Multiple Spanning Tree Protocol
+## 多重 Spanning Tree Protocol {#multiple-spanning-tree-protocol}
 
 ---
 
-Multiple Spanning Tree Protocol (MSTP) is used on a bridge interface to ensure loop-free topology across multiple VLANs. MSTP can also provide Layer2 redundancy and can be used as a load balancing technique for VLANs since it has the ability to have different paths across different VLANs. MSTP is operating very similarly to (R)STP and many concepts from (R)STP can be applied to MSTP and it is highly recommended to understand the principles behind (R)STP before using MSTP, but there are some differences that must be taken into account when designing an MSTP-enabled network.
+Multiple Spanning Tree Protocol（MSTP）用于网桥接口，以确保跨多个 VLAN 的无环拓扑。MSTP 还可以提供二层冗余，并且由于它能够在不同 VLAN 上使用不同的路径，因此可用作 VLAN 的负载均衡技术。MSTP 的运行方式与 (R)STP 非常相似，许多 (R)STP 中的概念也适用于 MSTP；强烈建议在使用 MSTP 之前先理解 (R)STP 的原理，但在设计启用了 MSTP 的网络时，必须考虑到一些差异。
 
-In case (R)STP is used, the BPDUs are sent across all physical interfaces in a bridge to determine loops and stop ports from being able to forward traffic if it causes a loop. In case there is a loop inside a certain VLAN, (R)STP might not be able to detect it. Some STP variants solve this problem by running an STP instance on every single VLAN (PVST), but this has been proven to be inefficient, and some STP variants solve this problem by running a single STP instance across all VLANs (CST), but it lacks the possibility to do load balancing for each VLAN or VLAN group. MSTP tends to solve both problems by using MST instances that can define a group of VLANs (VLAN mapping) that can be used for load balancing and redundancy, which means that each VLAN group can have a different root bridge and a different path. Note that it is beneficial to group multiple VLANs in a single instance to reduce the number of CPU cycles for each network topology change.
+当使用 (R)STP 时，BPDU 会通过网桥中的所有物理接口发送，以确定环路，并在端口转发流量会造成环路时阻止这些端口转发。如果某个 VLAN 内存在环路，(R)STP 可能无法检测到。某些 STP 变体通过在每一个 VLAN 上运行一个 STP 实例（PVST）来解决此问题，但事实证明这种方式效率低下；另一些 STP 变体通过在所有 VLAN 上运行单个 STP 实例（CST）来解决此问题，但它无法为每个 VLAN 或 VLAN 组执行负载均衡。MSTP 倾向于通过使用 MST 实例来同时解决这两个问题：MST 实例可定义一组 VLAN（VLAN 映射），用于负载均衡和冗余，这意味着每个 VLAN 组都可以有不同的根网桥和不同的路径。请注意，将多个 VLAN 分组到单个实例中有利于减少每次网络拓扑变化时的 CPU 周期数。
 
 :::danger
-In RouterOS with MSTP enabled the bridge priority is the CIST's root bridge priority, as stated in the IEEE 802.1Q standard the bridge priority must be in steps of 4096, the 12 lowest bits are ignored. These are valid bridge priorities: 0, 4096, 8192, 12288, 16384, 20480, 24576, 28672, 32768, 36864, 40960, 45056, 49152, 53248, 57344, 61440. When setting an invalid bridge priority, RouterOS will warn you about it and truncate the value to a valid value, but will save the original value in the configuration since invalid bridge priority values can still be used in (R)STP between devices running RouterOS, though it is recommended to use a valid bridge priority instead.
+在启用 MSTP 的 RouterOS 中，网桥优先级就是 CIST 的根网桥优先级；根据 IEEE 802.1Q 标准，网桥优先级必须以 4096 为步长，最低的 12 位会被忽略。以下为有效的网桥优先级：0、4096、8192、12288、16384、20480、24576、28672、32768、36864、40960、45056、49152、53248、57344、61440。设置无效的网桥优先级时，RouterOS 会发出警告并将该值截断为有效值，但仍会将原始值保存在配置中，因为无效的网桥优先级值仍可在运行 RouterOS 的设备之间的 (R)STP 中使用；不过，建议改用有效的网桥优先级。
 :::
 
-### MSTP Regions
+### MSTP 区域 {#mstp-regions}
 
-MSTP works in groups called regions. For each region there will be a regional root bridge, and between regions, there will be a root bridge elected. MSTP will use an Internal Spanning Tree (IST) to build the network topology inside a region and a Common Spanning Tree (CST) outside a region to build the network topology between multiple regions. MSTP combines these two protocols into Common and Internal Spanning Tree (CIST), which holds information about topology inside a region and between regions. From CST's perspective, a region will seemingly be a single virtual bridge, because of this MSTP is considered very scalable for large networks. For bridges to be in the same region, their configuration must match. BPDUs will not include VLAN mappings since they can be large, rather a computed hash is being transmitted. If a bridge receives a BPDU through a port and the configuration does not match, then MSTP will consider that port as a boundary port and that it can be used to reach other regions. Below is a list of parameters that need to match for MSTP to consider a BPDU from the same region:
+MSTP 以称为“区域”的组为单位工作。每个区域都会有一个区域根网桥，而区域之间会选举一个根网桥。MSTP 使用内部生成树（IST）构建区域内部的网络拓扑，并使用公共生成树（CST）构建多个区域之间的网络拓扑。MSTP 将这两个协议合并为公共和内部生成树（CIST），CIST 保存区域内部及区域之间的拓扑信息。从 CST 的角度看，一个区域看起来就像单个虚拟网桥，因此 MSTP 被认为对大型网络具有很好的可扩展性。网桥要属于同一区域，其配置必须匹配。BPDU 不会包含 VLAN 映射，因为映射可能很大，而是传输计算得到的哈希值。如果网桥通过某个端口收到 BPDU，而配置不匹配，MSTP 会将该端口视为边界端口，并认为它可用于到达其他区域。以下是 MSTP 将 BPDU 视为来自同一区域所需匹配的参数列表：
 
-- Region name
-- Region revision
-- VLAN mappings to MST Instance IDs (computed hash)
+- 区域名称
+- 区域修订号
+- VLAN 到 MST 实例 ID 的映射（计算所得哈希值）
 
-It is possible to create an MSTP enabled network without regions, though to be able to do load balancing per VLAN group it is required for a bridge to receive a BPDU from a bridge that is connected to it with the same parameters mentioned above. In RouterOS the default region name is empty and the region revision is 0, which are valid values, but you must make sure that they match to get multiple bridges in a single MSTP region. A region cannot exist if its bridges are scattered over the network; these bridges must be connected in at least one way, in which they can send and receive BPDUs without leaving the region, for example, if a bridge with different region related parameters is between two bridges that have the same region related parameters, then there will exist at least 3 different MSTP regions.
+可以在没有区域的情况下创建启用 MSTP 的网络，但要按 VLAN 组进行负载均衡，网桥必须从与其相连、且使用上述相同参数的网桥接收 BPDU。在 RouterOS 中，默认的区域名称为空，区域修订号为 0，这些都是有效值，但必须确保它们一致，才能让多个网桥处于同一个 MSTP 区域。如果区域内的网桥分散在网络各处，该区域就无法存在；这些网桥必须至少通过一种方式相连，使它们能够在不离开该区域的情况下发送和接收 BPDU。例如，如果具有不同区域相关参数的网桥位于两个具有相同区域相关参数的网桥之间，那么至少会存在 3 个不同的 MSTP 区域。
 
 ![MSTP Topology](/img/77a9b366354f5ae5.webp)
 
-The downside of running every single bridge in a single MSTP region is the excess CPU cycles. In comparison, PVST(+) creates a Spanning Tree Instance for each VLAN ID that exists on the network, since there will be very limited paths that can exist in a network, this approach creates a lot of overhead and unnecessary CPU cycles. This also means that this approach does not scale very well and can overload switches with not very powerful CPUs. MSTP solves this problem by dividing the network into MSTP regions, where each bridge inside this region will exchange and process information about VLANs that exist inside the same region, but will run a single instance of Spanning Tree Protocol in the background to maintain the network topology between regions. This approach has been proven to be much more effective and much more scalable. This means that regions should be used for larger networks to reduce CPU cycles.
+让每个网桥都运行在同一个 MSTP 区域中的缺点是会消耗过多的 CPU 周期。相比之下，PVST(+) 会为网络中存在的每个 VLAN ID 创建一个生成树实例；由于网络中可能存在的路径非常有限，这种方式会产生大量开销和不必要的 CPU 周期。这也意味着这种方式的可扩展性很差，可能会使 CPU 性能不强的交换机过载。MSTP 通过将网络划分为 MSTP 区域来解决该问题：区域内的每个网桥都会交换并处理同一区域内存在的 VLAN 信息，但在后台只运行一个 Spanning Tree Protocol 实例来维护区域之间的网络拓扑。实践证明，这种方式更为有效，也更具可扩展性。因此，在较大的网络中应使用区域以减少 CPU 周期。
 
-In regions, you can define MST Instances, which are used to configure load balancing per VLAN group and to elect the regional root bridge. It is worth mentioning that in each region there exists a pre-defined MST Instance, in most documentation, this is referred to as **MSTI0**· This MST Instance is considered as the default MST Instance. There are certain parameters that apply to this special MST Instance. When traffic passes through an MSTP-enabled bridge, MSTP will look for an MST Instance that has a matching VLAN mapping, but if a VLAN mapping does not exist for a certain VLAN ID, then traffic will fall under **MSTI0**.
-
-:::warning
-Since MSTP requires VLAN filtering on the bridge interface to be enabled, then make sure that you have allowed all required VLAN IDs in `/interface/bridge/vlan`, otherwise, the traffic will not be forwarded and it might seem as if MSTP is misconfigured, although this is a VLAN filtering misconfiguration.
-:::
-
-### Election process
-
-The election process in MSTP can be divided into two sections, intra-region and inter-region. For MSTP to work properly there will always need to be a regional root, that is the root bridge inside a region, and a CIST root, that is the root bridge between regions. A regional root is the root bridge inside a region, and the regional root bridge will be needed to properly set up load balancing for VLAN groups inside a region. The CIST root will be used to configure which ports will be alternate/backup ports (inactive) and which ports will be root ports (active).
+在区域中，可以定义 MST 实例，用于按 VLAN 组配置负载均衡以及选举区域根网桥。值得一提的是，每个区域中都存在一个预定义的 MST 实例，在大多数文档中它被称为 **MSTI0**。该 MST 实例被视为默认的 MST 实例。有一些参数仅适用于这个特殊的 MST 实例。当流量经过启用了 MSTP 的网桥时，MSTP 会查找具有匹配 VLAN 映射的 MST 实例；但如果某个 VLAN ID 不存在 VLAN 映射，则流量将归属到 **MSTI0**。
 
 :::warning
-Between regions, there is no load balancing per VLAN group, no root port election process, and port blocking between MSTP regions is done the same way as in (R)STP. If CIST has blocked a port that is inside an MSTP region to prevent traffic loops between MSTP regions, then this port can still be active for IST to do load balancing per VLAN group inside an MSTP region.
+由于 MSTP 要求在网桥接口上启用 VLAN 过滤，因此请确保已在 `/interface/bridge/vlan` 中允许所有必需的 VLAN ID，否则流量将不会被转发，看起来像是 MSTP 配置错误，但实际上是 VLAN 过滤配置错误。
 :::
 
-- The following parameters are involved in electing a regional root bridge or root ports inside an MSTP region:
+### 选举过程 {#election-process-1}
 
-| Property | Description |
-| :-- | :-- |
-| **priority** (*integer: 0..65535 decimal format or 0x0000-0xffff hex format*; Default: **32768 / 0x8000**) | `/interface/bridge/msti`, MST Instance priority, used to elect a regional root inside an MSTP region. Must be set in steps of 4096 (0x1000); the 12 lowest bits are ignored. Valid values: 0x0000, 0x1000, 0x2000, ..., 0xf000 (or decimal equivalents: 0, 4096, 8192, ..., 61440). |
-| **internal-path-cost** (*integer: 1..200000000*; Default: ) | `/interface/bridge/port`, path cost to the regional root for unknown VLAN IDs (MSTI0), used on a root port inside an MSTP region. |
-| **priority** (*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*; Default: **0x80**) | `/interface/bridge/port/mst-override`, MST port priority for a defined MST Instance, used on a bridge port on the regional root bridge. Must be set in steps of 16 (0x10). |
-| **internal-path-cost** (*integer: 1..200000000*; Default: ) | `/interface/bridge/port/mst-override`, MST port path cost for a defined MST Instance, used on a non-root bridge port inside an MSTP region. |
-
-- The following parameters are involved in electing a CIST root bridge or CIST root ports:
-
-| Property | Description |
-| :-- | :-- |
-| **priority** (*integer: 0..65535 decimal format or 0x0000-0xffff hex format*; Default: **32768 / 0x8000**) | `/interface/bridge`, CIST bridge priority, used to elect a CIST root bridge. Must be set in steps of 4096 (0x1000); the 12 lowest bits are ignored. |
-| **priority** (*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*; Default: **0x80**) | `/interface/bridge/port`, CIST port priority, used on a CIST root bridge to elect CIST root ports. Must be set in steps of 16 (0x10). |
-| **path-cost** (*integer: 1..200000000*; Default: ) | `/interface/bridge/port`, CIST port path cost, used on a CIST non-root bridge port to elect CIST root ports. |
+MSTP 中的选举过程可分为两部分：区域内和区域间。为使 MSTP 正常工作，始终需要一个区域根桥（regional root），即区域内部的根网桥，以及一个 CIST 根桥，即区域之间的根网桥。区域根桥是区域内部的根网桥，需要借助区域根桥来为区域内的 VLAN 组正确设置负载均衡。CIST 根桥用于配置哪些端口为替代/备份端口（非活动），哪些端口为根端口（活动）。
 
 :::warning
-The sequence of parameters in which MSTP checks to elect root bridge/ports is the same as in (R)STP, you can read more about it in the (R)STP Election Process section.
+在区域之间，不存在按 VLAN 组的负载均衡，也没有根端口选举过程，MSTP 区域之间的端口阻塞方式与 (R)STP 相同。如果 CIST 阻塞了 MSTP 区域内的某个端口，以防止 MSTP 区域之间出现流量环路，那么该端口对 IST 仍然有效，以便在 MSTP 区域内按 VLAN 组进行负载均衡。
 :::
 
-### MST Instance
+- 以下参数用于在 MSTP 区域内选举区域根网桥或根端口：
 
-**Sub-menu:** `/interface/bridge/msti`
-
-This section is used to group multiple VLAN IDs into a single instance to create a different root bridge for each VLAN group inside an MSTP region.
-
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge** (*text*; Default: ) | Bridge to which the MST instance is assigned. |
-| **identifier** (*integer: 1..31*; Default: ) | MST instance identifier. |
-| **priority** (*integer: 0..65535 decimal format or 0x0000-0xffff hex format*; Default: **32768 / 0x8000**) | MST instance priority is used to determine the root bridge for a group of VLANs in an MSTP region. |
-| **vlan-mapping** (*integer: 1..4094*; Default: ) | The list of VLAN IDs to assign to the MST instance. This setting accepts the VLAN ID range, as well as comma-separated values. E.g. `vlan-mapping=100-115,120,122,128-130` |
+| **priority**（*整数：0..65535 十进制格式或 0x0000-0xffff 十六进制格式*；默认值：**32768 / 0x8000**） | `/interface/bridge/msti`，MST 实例优先级，用于在 MSTP 区域内选举区域根。必须以 4096（0x1000）为步长设置；最低 12 位将被忽略。有效值：0x0000、0x1000、0x2000、...、0xf000（或十进制等价值：0、4096、8192、...、61440）。 |
+| **internal-path-cost**（*整数：1..200000000*；默认值：） | `/interface/bridge/port`，未知 VLAN ID（MSTI0）到区域根的路径开销，用于 MSTP 区域内的根端口。 |
+| **priority**（*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*；默认值：**0x80**） | `/interface/bridge/port/mst-override`，已定义 MST 实例的 MST 端口优先级，用于区域根网桥上的网桥端口。必须以 16（0x10）为步长设置。 |
+| **internal-path-cost**（*整数：1..200000000*；默认值：） | `/interface/bridge/port/mst-override`，已定义 MST 实例的 MST 端口路径开销，用于 MSTP 区域内的非根网桥端口。 |
 
-### MST Override
+- 以下参数用于选举 CIST 根网桥或 CIST 根端口：
 
-**Sub-menu:** `/interface/bridge/port/mst-override`
+| 属性 | 说明 |
+| :-- | :-- |
+| **priority**（*整数：0..65535 十进制格式或 0x0000-0xffff 十六进制格式*；默认值：**32768 / 0x8000**） | `/interface/bridge`，CIST 网桥优先级，用于选举 CIST 根网桥。必须以 4096（0x1000）为步长设置；最低 12 位将被忽略。 |
+| **priority**（*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*；默认值：**0x80**） | `/interface/bridge/port`，CIST 端口优先级，用于在 CIST 根网桥上选举 CIST 根端口。必须以 16（0x10）为步长设置。 |
+| **path-cost**（*整数：1..200000000*；默认值：） | `/interface/bridge/port`，CIST 端口路径开销，用于在 CIST 非根网桥端口上选举 CIST 根端口。 |
 
-This section is used to select the desired path for each VLAN mapping inside an MSTP region.
+:::warning
+MSTP 检查并选举根桥/端口时所依据的参数顺序与 (R)STP 相同，详情请参阅 (R)STP 选举过程一节。
+:::
+
+### MST 实例 {#mst-instance}
+
+**子菜单：** `/interface/bridge/msti`
+
+本节用于将多个 VLAN ID 分组到单个实例中，以便为 MSTP 区域内的每个 VLAN 组创建不同的根桥。
+
+| 属性 | 说明 |
+| :-- | :-- |
+| **bridge**（*text*；默认值：） | MST 实例所分配到的网桥。 |
+| **identifier**（*integer：1..31*；默认值：） | MST 实例标识符。 |
+| **priority**（*integer：0..65535 十进制格式或 0x0000-0xffff 十六进制格式*；默认值：**32768 / 0x8000**） | MST 实例优先级用于确定 MSTP 区域中一组 VLAN 的根网桥。 |
+| **vlan-mapping**（*integer：1..4094*；默认值：） | 要分配给 MST 实例的 VLAN ID 列表。该设置接受 VLAN ID 范围以及逗号分隔值。例如：`vlan-mapping=100-115,120,122,128-130` |
+
+### MST 覆盖 {#mst-override}
+
+**子菜单：** `/interface/bridge/port/mst-override`
+
+本节用于为 MSTP 区域内的每个 VLAN 映射选择所需路径。
 
 | Property | Description |
 | :-- | :-- |

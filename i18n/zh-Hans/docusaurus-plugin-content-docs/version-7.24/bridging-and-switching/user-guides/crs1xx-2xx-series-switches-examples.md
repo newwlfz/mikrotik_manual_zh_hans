@@ -1,16 +1,17 @@
 ---
-title: "CRS1xx/2xx series switches examples"
-description: 'This page provides configuration examples and use cases for Cloud Router Switch features on CRS1xx/2xx series switches, covering port switching, management access setup with VLAN filtering, and security considerations for IP-based access.'
+title: "CRS1xx/2xx 系列交换机示例"
+description: "本页提供 CRS1xx/2xx 系列交换机上 Cloud Router Switch 功能的配置示例和用例，涵盖端口切换、通过 VLAN 过滤设置管理访问，以及基于 IP 访问的安全注意事项。"
 tags:
   - 'vlan'
   - 'bridge-hardware-offloading'
   - 'management-access'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:10:57.392Z"
+translated_at: "2026-12-12T14:41:38.524Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "CRS1xx/2xx 系列交换机示例"
 ---
 
 ---
@@ -800,14 +801,14 @@ add bridge=bridge1 interface=ether7 hw=yes
 add bridge=bridge1 interface=ether8 hw=yes
 ```
 
-Create a QoS group for use in UFDB:
+创建用于 UFDB 的 QoS 组：
 
 ```ros
 /interface/ethernet/switch/qos-group
 add name=group1 priority=1
 ```
 
-Add UFDB entries to match specific MACs on ether7 and apply the QoS group1:
+创建用于 UFDB 的 QoS 组：
 
 ```ros
 /interface/ethernet/switch/unicast-fdb
@@ -815,19 +816,19 @@ add mac-address=E7:16:34:00:00:01 port=ether7 qos-group=group1 svl=yes
 add mac-address=E7:16:34:00:00:02 port=ether7 qos-group=group1 svl=yes
 ```
 
-Configure ether7 port queues to work according to Strict Priority and QoS scheme only for the destination address:
+添加 UFDB 条目以匹配 ether7 上的特定 MAC 地址，并应用 QoS group1：
 
 ```ros
 /interface/ethernet/switch/port
 set ether7 per-queue-scheduling="strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0" priority-to-queue=0:0,1:1 qos-scheme-precedence=da-based
 ```
 
-### MAC-based traffic shaping using internal Priority
+配置 ether7 端口队列，仅针对目标地址按 Strict Priority 和 QoS 方案工作：
 
-The scheme where MAC-based traffic shaping is done according to internal Priority would be as follows: [MAC address] -> [QoS Group] -> [Priority] -> [Queue] -> [Shaper];  
-In this example, unlimited traffic will have priority 0 and limited traffic will have priority 1 with a bandwidth limit of 10Mbit. Note that CRS has a maximum of 8 queues per port.
+基于 MAC 的流量整形按内部 Priority 进行的方案如下：[MAC address] -> [QoS Group] -> [Priority] -> [Queue] -> [Shaper]；  
+在此示例中，不限速流量的优先级为 0，限速流量的优先级为 1，带宽限制为 10Mbit。请注意，CRS 每个端口最多支持 8 个队列。
 
-Create a group of ports for switching:
+创建用于交换的端口组：
 
 ```ros
 /interface/bridge
@@ -838,35 +839,35 @@ add bridge=bridge1 interface=ether7 hw=yes
 add bridge=bridge1 interface=ether8 hw=yes
 ```
 
-Create a QoS group for use in UFDB:
+创建供 UFDB 使用的 QoS 组：
 
 ```ros
 /interface/ethernet/switch/qos-group
 add name=group1 priority=1
 ```
 
-Add a UFDB entry to match a specific MAC on ether8 and apply QoS group1:
+添加一个 UFDB 条目，以匹配 ether8 上的特定 MAC，并应用 QoS group1：
 
 ```ros
 /interface/ethernet/switch/unicast-fdb
 add mac-address=E7:16:34:A1:CD:18 port=ether8 qos-group=group1 svl=yes
 ```
 
-Configure ether8 port queues to work according to Strict Priority and QoS scheme only for the destination address:
+配置 ether8 端口队列，使其仅针对目的地址按照 Strict Priority 和 QoS 方案工作：
 
 ```ros
 /interface/ethernet/switch/port
 set ether8 per-queue-scheduling="strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0" priority-to-queue=0:0,1:1 qos-scheme-precedence=da-based
 ```
 
-Apply bandwidth limit for queue1 on ether8:
+为 ether8 上的 queue1 设置带宽限制：
 
 ```ros
 /interface/ethernet/switch/shaper
 add port=ether8 rate=10M target=queue1
 ```
 
-If the CRS switch supports Access Control Lists, this configuration is simpler:
+如果 CRS 交换机支持 Access Control Lists，则此配置更简单：
 
 ```ros
 /interface/ethernet/switch/acl/policer
@@ -876,16 +877,16 @@ add name=policer1 yellow-burst=100k yellow-rate=10M
 add mac-dst-address=E7:16:34:A1:CD:18 policer=policer1
 ```
 
-### VLAN-based traffic scheduling + shaping using internal Priorities
+### 基于 VLAN 的流量调度 + 使用内部优先级的整形 {#mac-based-traffic-shaping-using-internal-priority}
 
-The best practice is to assign lower internal QoS Priority for traffic limited by shaper to also make it less important in the Strict Priority scheduler. (Higher priority should be more important and unlimited)
+最佳实践是：为受整形器限制的流量分配较低的内部 QoS 优先级，从而使其在 Strict Priority 调度器中的重要性也降低。（优先级越高应越重要且不受限制）
 
-In this example:  
-Switch port ether6 is using a shaper to limit the traffic that comes from ether7 and ether8.  
-When the link has reached its capacity, the traffic with the highest priority will be sent out first.  
-VLAN10 -> QoS group0 = lowest priority  
-VLAN20 -> QoS group1 = normal priority  
-VLAN30 -> QoS group2 = highest priority
+在此示例中：  
+交换机端口 ether6 使用整形器限制来自 ether7 和 ether8 的流量。  
+当链路达到容量上限时，优先级最高的流量将最先发送。  
+VLAN10 -> QoS group0 = 最低优先级  
+VLAN20 -> QoS group1 = 普通优先级  
+VLAN30 -> QoS group2 = 最高优先级
 
 ```ros
 /interface/bridge
@@ -896,7 +897,7 @@ add bridge=bridge1 interface=ether7 hw=yes
 add bridge=bridge1 interface=ether8 hw=yes
 ```
 
-Create QoS groups for use in the VLAN table.
+创建供 VLAN 表使用的 QoS 组。
 
 ```ros
 /interface/ethernet/switch/qos-group
@@ -905,7 +906,7 @@ add name=group1 priority=1
 add name=group2 priority=2
 ```
 
-Add VLAN entries to apply QoS groups for certain VLANs.
+添加 VLAN 条目，以便为特定 VLAN 应用 QoS 组。
 
 ```ros
 /interface/ethernet/switch/vlan
@@ -914,7 +915,7 @@ add ports=ether6,ether7,ether8 qos-group=group1 vlan-id=20
 add ports=ether6,ether7,ether8 qos-group=group2 vlan-id=30
 ```
 
-Configure ether6, ether7, and ether8 port queues to work according to Strict Priority and QoS schemes only for VLAN-based QoS.
+将 ether6、ether7 和 ether8 端口队列配置为仅针对基于 VLAN 的 QoS，按严格优先级（Strict Priority）和 QoS 方案工作。
 
 ```ros
 /interface/ethernet/switch/port
@@ -923,18 +924,18 @@ set ether7 per-queue-scheduling="strict-priority:0,strict-priority:0,strict-prio
 set ether8 per-queue-scheduling="strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0" priority-to-queue=0:0,1:1,2:2 qos-scheme-precedence=vlan-based
 ```
 
-Apply a bandwidth limit on ether6.
+在 ether6 上应用带宽限制。
 
 ```ros
 /interface/ethernet/switch/shaper
 add port=ether6 rate=10M
 ```
 
-### PCP-based traffic scheduling
+### 基于 PCP 的流量调度 {#vlan-based-traffic-scheduling--shaping-using-internal-priorities}
 
-By default, CRS1xx/CRS2xx series devices will ignore the PCP/CoS/802.1p value and forward packets in a FIFO (First-In-First-Out) manner. When the device's internal queue is not full, then packets are sent in a FIFO manner, but as soon as a queue is filled, then higher-priority traffic can be sent out first. Let us consider a scenario where **ether1** and **ether2** are forwarding data to **ether3**, but when **ether3** is congested, then packets are going to be scheduled. We can configure the switch to hold the lowest priority packets until all higher priority packets are sent out. This is a very common scenario for VoIP type setups, where some traffic needs to be prioritized.
+默认情况下，CRS1xx/CRS2xx 系列设备会忽略 PCP/CoS/802.1p 值，并以 FIFO（先进先出）方式转发数据包。当设备内部队列未满时，数据包按 FIFO 方式发送；但一旦某个队列被填满，高优先级流量就可以先被发送出去。考虑这样一个场景：**ether1** 和 **ether2** 正在向 **ether3** 转发数据，当 **ether3** 发生拥塞时，数据包就会被调度。可以配置交换机，使最低优先级的数据包保留在队列中，直到所有更高优先级的数据包发送完毕。这非常常见于 VoIP 类部署，因为其中某些流量需要被优先处理。
 
-To achieve such a behavior, switch together **ether1**, **ether2,** and **ether3** ports:
+要实现这种行为，请将 **ether1**、**ether2** 和 **ether3** 端口一起切换：
 
 ```ros
 /interface/bridge
@@ -945,75 +946,75 @@ add bridge=bridge1 interface=ether2 hw=yes
 add bridge=bridge1 interface=ether3 hw=yes
 ```
 
-Enable **Strict Policy** for each internal queue on each port:
+为每个端口上的每个内部队列启用 **Strict Policy**：
 
 ```ros
 /interface/ethernet/switch/port
 set ether1,ether2,ether3 per-queue-scheduling="strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0,strict-priority:0"
 ```
 
-Map each PCP value to an internal priority value, for convenience reasons, simply map PCP to an internal priority 1-to-1:
+将每个 PCP 值映射到一个内部优先级值；为方便起见，直接将 PCP 一对一映射为内部优先级：
 
 ```ros
 /interface/ethernet/switch/port
 set ether1,ether2,ether3 pcp-based-qos-priority-mapping=0:0,1:1,2:2,3:3,4:4,5:5,6:6,7:7
 ```
 
-Since the switch will empty the largest queue first and you need the highest priority to be served first, you can assign this internal priority to a queue 1-to-1:
+由于交换机会先清空最大的队列，而你需要最高优先级先得到服务，因此可以将该内部优先级一对一分配给某个队列：
 
 ```ros
 /interface/ethernet/switch/port
 set ether1,ether2,ether3 priority-to-queue=0:0,1:1,2:2,3:3,4:4,5:5,6:6,7:7
 ```
 
-Finally, set each switch port to schedule packets based on the PCP value:
+最后，将每个交换机端口设置为根据 PCP 值调度数据包：
 
 ```ros
 /interface/ethernet/switch/port
 set ether1,ether2,ether3 qos-scheme-precedence=pcp-based
 ```
 
-## Bandwidth Limiting
+## 带宽限制 {#bandwidth-limiting}
 
 ---
 
-Both Ingress Port policer and Shaper provide bandwidth-limiting features for CRS switches.
+对于 CRS 交换机，Ingress Port policer 和 Shaper 均提供带宽限制功能。
 
-- Ingress Port Policer sets RX limit on port:
+- Ingress Port Policer 为端口设置 RX 限制：
 
 ```ros
 /interface/ethernet/switch/ingress-port-policer
 add port=ether5 meter-unit=bit rate=10M
 ```
 
-- Shaper sets TX limit on a port.
+- Shaper 在端口上设置 TX 限制。
 
 ```ros
 /interface/ethernet/switch/shaper
 add port=ether5 meter-unit=bit rate=10M
 ```
 
-## Traffic Storm Control
+## 流量风暴控制 {#traffic-storm-control}
 
 ---
 
-The same Ingress Port policer also can be used for traffic storm control to prevent disruptions on Layer 2 ports caused by broadcast, multicast, or unicast traffic storms.
+Ingress Port policer 还可用于流量风暴控制，以防止 Layer 2 端口上因广播、组播或单播流量风暴而造成的中断。
 
-- Broadcast storm control example on the ether5 port with a 500 packet limit per second:
+- ether5 端口上的广播风暴控制示例，限制为每秒 500 个数据包：
 
 ```ros
 /interface/ethernet/switch/ingress-port-policer
 add port=ether5 rate=500 meter-unit=packet packet-types=broadcast  
 ```
 
-- Example with multiple packet types which include ARP and ND protocols and unregistered multicast traffic. Unregistered multicast is traffic that is not defined in the Multicast Forwarding Database.
+- 包含多种数据包类型的示例，其中包括 ARP 和 ND 协议以及未注册的组播流量。未注册组播是指未在 Multicast Forwarding Database 中定义的流量。
 
 ```ros
 /interface/ethernet/switch/ingress-port-policer
 add port=ether5 rate=5k meter-unit=packet packet-types=broadcast,arp-or-nd,unregistered-multicast
 ```
 
-## See also
+## 另请参阅 {#see-also}
 
 ---
 

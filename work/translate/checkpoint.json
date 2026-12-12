@@ -1,55 +1,59 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T141057Z-fbd3b3",
- "started_at": "2026-12-12T14:10:57.562Z",
- "started_ms": 1797084657562,
+ "run_id": "20261212T144138Z-735eb5",
+ "started_at": "2026-12-12T14:41:38.651Z",
+ "started_ms": 1797086498651,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797086157562,
- "deadline": "2026-12-12T14:35:57.562Z",
+ "deadline_ms": 1797087998651,
+ "deadline": "2026-12-12T15:06:38.651Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T14:35:23.809Z",
- "stopped_ms": 1797086123809,
- "elapsed_ms": 1466247,
- "headroom_ms": 33753,
+ "finished_at": "2026-12-12T15:05:40.470Z",
+ "stopped_ms": 1797087940470,
+ "elapsed_ms": 1441819,
+ "headroom_ms": 58181,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "page_index": 21
+  "file_rel": "bridging-and-switching.md",
+  "page_index": 25
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/quality-of-service.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
-  "docs-7.24/bridging-and-switching/swos/troubleshooting.md",
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
-  "docs-7.24/bridging-and-switching/user-guides/controller-bridge-and-port-extender.md",
-  "docs-7.24/bridging-and-switching/user-guides/loop-protect.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/bridging-and-switching/swos/troubleshooting.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
-  "docs-7.24/bridging-and-switching/user-guides/wireless-vlan-trunk.md",
+  "docs-7.24/bridging-and-switching/user-guides/controller-bridge-and-port-extender.md",
+  "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+  "docs-7.24/bridging-and-switching/user-guides.md",
   "docs-7.24/bridging-and-switching/user-guides/layer2-misconfiguration.md",
+  "docs-7.24/bridging-and-switching/user-guides/wmm-and-vlan-priority.md",
+  "docs-7.24/bridging-and-switching/vlan.md",
+  "docs-7.24/cli-reference/app/cleanup.md",
+  "docs-7.24/cli-reference/app/network.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md"
+  "docs-7.24/bridging-and-switching/vxlan.md",
+  "docs-7.24/bridging-and-switching.md"
  ],
- "completed_pages": 21,
+ "completed_pages": 25,
  "pending": {
-  "blocks": 63540,
-  "titles": 1489,
-  "labels": 462,
-  "descriptions": 1065,
-  "pages": 4761,
-  "units": 66556,
+  "blocks": 63310,
+  "titles": 1485,
+  "labels": 458,
+  "descriptions": 1061,
+  "pages": 4756,
+  "units": 66314,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -64,10 +68,10 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 13632,
-    "titles": 336,
-    "sidebar_labels": 221,
-    "descriptions": 325
+    "blocks": 13402,
+    "titles": 332,
+    "sidebar_labels": 217,
+    "descriptions": 321
    },
    "hardware": {
     "blocks": 13111,
@@ -23618,7 +23622,7 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 3,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23714,7 +23718,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/swos/troubleshooting.md",
-    "blocks": 4,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23729,56 +23733,24 @@
    },
    {
     "section": "docs-7.24",
-    "path": "bridging-and-switching/user-guides/controller-bridge-and-port-extender.md",
-    "blocks": 1,
+    "path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs-7.24",
-    "path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/user-guides/layer2-misconfiguration.md",
-    "blocks": 75,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 93,
+    "blocks": 41,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "bridging-and-switching/user-guides/wmm-and-vlan-priority.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "bridging-and-switching/vlan.md",
-    "blocks": 39,
+    "blocks": 26,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23786,7 +23758,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching/vxlan.md",
-    "blocks": 36,
+    "blocks": 32,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23794,7 +23766,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 302,
+    "blocks": 297,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -23802,14 +23774,6 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/app/cleanup.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/app/network.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -38188,26 +38152,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 36,
-  "shard_entries": 1986,
-  "merged_entries": 1976
+  "shard_files": 42,
+  "shard_entries": 2189,
+  "merged_entries": 2177
  },
  "counts": {
-  "translated": 517,
-  "llm_translated": 481,
-  "tm_reused": 36,
-  "titles": 7,
-  "labels": 5,
+  "translated": 230,
+  "llm_translated": 197,
+  "tm_reused": 33,
+  "titles": 4,
+  "labels": 4,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T133924Z-5a923b",
+  "run_id": "20261212T141057Z-fbd3b3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T13:39:24.650Z",
-  "finished_at": "2026-12-12T14:03:24.650Z",
+  "started_at": "2026-12-12T14:10:57.562Z",
+  "finished_at": "2026-12-12T14:35:23.809Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 275,
-  "tm_merged_entries": 1541
+  "translated": 517,
+  "tm_merged_entries": 1976
  }
 }
