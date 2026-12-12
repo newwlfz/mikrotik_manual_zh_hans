@@ -60,7 +60,7 @@
     "description": "The label for category 'Logs' in sidebar 'docs'"
   },
   "sidebar.docs.category.diagnostics-monitoring-and-troubleshooting/traffic-flow": {
-    "message": "Traffic Flow",
+    "message": "流量",
     "description": "The label for category 'Traffic Flow' in sidebar 'docs'"
   },
   "sidebar.docs.category.hardware": {
@@ -272,7 +272,7 @@
     "description": "The label for category 'RAID' in sidebar 'docs'"
   },
   "sidebar.docs.category.containers": {
-    "message": "Containers",
+    "message": "Container",
     "description": "The label for category 'Containers' in sidebar 'docs'"
   },
   "sidebar.docs.category.containers/apps": {
