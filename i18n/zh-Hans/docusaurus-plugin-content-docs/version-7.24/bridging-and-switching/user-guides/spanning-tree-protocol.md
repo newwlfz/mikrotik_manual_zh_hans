@@ -1,13 +1,13 @@
 ---
 title: "Spanning Tree Protocol"
-description: 'This page explains the Spanning Tree Protocol (STP) in MikroTik RouterOS, detailing how it prevents network loops by selecting a root bridge and optimizing port usage through Bridge Protocol Data Units (BPDUs). It emphasizes manual configuration for larger networks and provides monitoring commands to check STP status on bridges and ports.'
+description: "本页介绍 MikroTik RouterOS 中的 Spanning Tree Protocol（STP），详细说明其如何通过选择根网桥并利用 Bridge Protocol Data Units（BPDUs）优化端口使用来防止网络环路。文中强调，较大型网络应手动配置，并提供用于检查网桥和端口 STP 状态的监控命令。"
 tags:
   - 'spanning-tree'
   - 'stp'
   - 'rstp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/spanning-tree-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:41:38.524Z"
+translated_at: "2026-12-12T15:11:42.256Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -359,17 +359,17 @@ MSTP 检查并选举根桥/端口时所依据的参数顺序与 (R)STP 相同，
 
 本节用于为 MSTP 区域内的每个 VLAN 映射选择所需路径。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Whether the entry is disabled. |
-| **internal-path-cost** (*integer: 1..200000000*; Default: ) | Path cost for an MST instance's VLAN mapping, used on VLANs that are facing towards the root bridge to manipulate path selection; lower path cost is preferred. |
-| **identifier** (*integer: 1..31*; Default: ) | MST instance identifier. |
-| **priority** (*integer: 0..240*; Default: **128**) | The priority of an MST instance's VLAN, used on VLANs that are facing away from the root bridge to manipulate path selection; lower priority is preferred. |
-| **interface** (*name*; Default: ) | Name of the port on which to use configured MST instance's VLAN mappings and defined path cost and priority. |
+| **disabled**（*yes \| no*；默认：**no**） | 条目是否已禁用。 |
+| **internal-path-cost**（*integer: 1..200000000*；默认：） | MST 实例 VLAN 映射的路径开销，用于朝向根网桥的 VLAN，以影响路径选择；路径开销越低越优先。 |
+| **identifier**（*integer: 1..31*；默认：） | MST 实例标识符。 |
+| **priority**（*integer: 0..240*；默认：**128**） | MST 实例 VLAN 的优先级，用于背向根网桥的 VLAN，以影响路径选择；优先级越低越优先。 |
+| **interface**（*name*；默认：） | 要在其上使用已配置的 MST 实例 VLAN 映射以及已定义的路径开销和优先级的端口名称。 |
 
-### Monitoring {#monitoring-1}
+### 监控 {#monitoring-1}
 
-Similarly to (R)STP, it is also possible to monitor MSTP status. By monitoring the bridge interface itself it is possible to see the current CIST root bridge and the current regional root bridge for MSTI0. It is also possible to see the computed hash of MST Instance identifiers and VLAN mappings. This is useful when making sure that certain bridges are in the same MSTP region. Below you can find an example of monitoring an MSTP bridge:
+与 (R)STP 类似，也可以监控 MSTP 状态。通过监控网桥接口本身，可以查看当前 CIST 根网桥以及 MSTI0 的当前区域根网桥。还可以查看 MST 实例标识符和 VLAN 映射的计算出的哈希值。当需要确认某些网桥是否处于同一 MSTP 区域时，此信息很有用。以下为监控 MSTP 网桥的示例：
 
 ```ros
 /interface/bridge/monitor bridge
@@ -392,7 +392,7 @@ Similarly to (R)STP, it is also possible to monitor MSTP status. By monitoring t
       registered-vlan-ids: 1
 ```
 
-In MSTP it is possible to monitor the MST Instance. This is useful to determine the current regional root bridge for a certain MST Instance and VLAN group. Below you can find an example to monitor an MST Instance:
+在 MSTP 中，可以监控 MST 实例。此信息可用于确定某个 MST 实例和 VLAN 组的当前区域根网桥。以下为监控 MST 实例的示例：
 
 ```ros
 /interface/bridge/msti/monitor 1
@@ -409,7 +409,7 @@ In MSTP it is possible to monitor the MST Instance. This is useful to determine 
     designated-port-count: 1
 ```
 
-It is also possible to monitor a certain MST Override entry. This is useful to determine the port role for a certain MST Instance when configuring root ports and alternate/backup ports in an MSTP region. Below you can find an example to monitor an MST Override entry:
+也可以监控某个 MST Override 条目。在 MSTP 区域中配置根端口和替代/备份端口时，这有助于确定某个 MST Instance 的端口角色。下面是一个监控 MST Override 条目的示例：
 
 ```ros
 /interface/bridge/port/mst-override/monitor 1
@@ -432,17 +432,17 @@ It is also possible to monitor a certain MST Override entry. This is useful to d
           topology-changes: 1                       
 ```
 
-### MSTP example
+### MSTP 示例 {#mstp-example}
 
-Let's say that we need to design a topology and configure MSTP in a way that VLAN 10,20 will be forwarded in one path, but VLAN 30,40 will be forwarded in a different path, while all other VLAN IDs will be forwarded in one of those paths. This can easily be done by setting up MST Instances and assigning port path costs. Below you can find a network topology that needs to do load balancing per VLAN group with 3 separate regions as an example:
+假设需要设计一个拓扑，并按如下方式配置 MSTP：VLAN 10,20 通过一条路径转发，而 VLAN 30,40 通过另一条路径转发，所有其他 VLAN ID 则通过其中一条路径转发。只需设置 MST Instance 并分配端口路径开销即可轻松实现。下面是一个示例网络拓扑，该拓扑需要按 VLAN 组进行负载均衡，并包含 3 个独立区域：
 
 ![MSTP Example](/img/27652a7629c4268f.webp)
 
-The topology of an MSTP-enabled network with load balancing per VLAN group
+启用 MSTP 并按 VLAN 组进行负载均衡的网络拓扑
 
-Start by adding each interface to a bridge. Initially, you should create a (R)STP bridge without VLAN filtering enabled. This is to prevent losing access to the CPU. Each device in this example is named by the region that it is in (Rx) and a device number (\_x). For larger networks configuring MSTP can be confusing because of the number of links and devices. We recommend using The Dude to monitor and design a network topology.
+首先，将每个接口添加到网桥。初始阶段，应创建一个未启用 VLAN 过滤的 (R)STP 网桥，以避免失去对 CPU 的访问。本示例中的每台设备均以其所在区域（Rx）和设备编号（\_x）命名。对于较大的网络，由于链路和设备数量较多，配置 MSTP 可能会令人困惑。建议使用 The Dude 监控并设计网络拓扑。
 
-- Use the following commands on **R1\_1**, **R1\_3**, **R2\_1**, **R2\_3**, **R3\_1**, **R3\_3**:
+- 在 **R1\_1**、**R1\_3**、**R2\_1**、**R2\_3**、**R3\_1**、**R3\_3** 上使用以下命令：
 
 ```ros
 /interface/bridge
@@ -454,7 +454,7 @@ add bridge=bridge interface=ether3
 add bridge=bridge interface=ether4
 ```
 
-- Use the following commands on **R1\_2**, **R2\_2**, **R3\_2**.
+- 在 **R1\_2**、**R2\_2**、**R3\_2** 上使用以下命令。
 
 ```ros
 /interface/bridge
@@ -464,14 +464,14 @@ add bridge=bridge interface=ether1
 add bridge=bridge interface=ether2
 ```
 
-- Make sure you allow the required VLAN IDs on these devices. Here we will consider that each device will receive tagged traffic that needs to be load balanced per VLAN group. Use these commands on **R1\_1**, **R1\_3**, **R2\_1**, **R2\_3**, **R3\_1**, **R3\_3**:
+- 确保在这些设备上允许所需的 VLAN ID。此处假设每台设备都将收到带标签的流量，且需要按 VLAN 组进行负载均衡。在 **R1\_1**、**R1\_3**、**R2\_1**、**R2\_3**、**R3\_1**、**R3\_3** 上使用以下命令：
 
 ```ros
 /interface/bridge/vlan
 add bridge=bridge tagged=ether1,ether2,ether3,ether4 vlan-ids=10,20,30,40
 ```
 
-- Use the following commands on **R1\_2**, **R2\_2**, **R3\_2**:
+在 **R1\_2**、**R2\_2**、**R3\_2** 上使用以下命令：
 
 ```ros
 /interface/bridge/vlan
@@ -479,10 +479,10 @@ add bridge=bridge tagged=ether1,ether2 vlan-ids=10,20,30,40
 ```
 
 :::warning
-Make sure you add all the needed VLAN IDs and ports to the bridge VLAN table, otherwise, your device will not forward all required VLANs, and/or you will lose access to the device.
+请确保将所有需要的 VLAN ID 和端口添加到网桥 VLAN 表中，否则设备将无法转发所有必需的 VLAN，和/或您将失去对设备的访问权限。
 :::
 
-We need to assign a region name for each bridge that we want to be in a single MSTP region. You can also specify the region revision, but it is optional, though they need to match. In this example, if all bridges have the same region name, then they will all be in a single MSTP bridge. In this case, we want to separate a group of 3 bridges in a different MSTP region to do load balancing per VLAN group and to create diversity and scalability:
+我们需要为每个希望位于同一 MSTP 区域的网桥分配区域名称。您也可以指定区域修订版，但它是可选的，不过这些值需要匹配。在本示例中，如果所有网桥都具有相同的区域名称，那么它们都将位于同一个 MSTP 网桥中。在这种情况下，我们希望将一组 3 个网桥划分到不同的 MSTP 区域，以按 VLAN 组进行负载均衡，并实现多样性和可扩展性：
 
 - Set the appropriate region name (and region revision) for each bridge, and use the following commands on each device (**change the region name!**):
 
@@ -491,9 +491,9 @@ We need to assign a region name for each bridge that we want to be in a single M
 set bridge region-name=Rx region-revision=1
 ```
 
-After we have created 3 different MSTP regions, we need to decide which device is going to be a regional root for each VLAN group. For consistency, we are going to set the first device (\_1) in each region as the regional root for VLAN 10,20 and the third device (\_3) in each region as the regional root for VLAN 30,40. This can be done by creating an MST Instance for each VLAN group and assigning a bridge priority to it. The MST Instance identifier is only relevant inside an MSTP region, outside an MSTP region, these identifiers can be different and mapped to a different VLAN group.
+创建 3 个不同的 MSTP 区域后，需要确定哪台设备将作为每个 VLAN 组的区域根桥。为保持一致，将每个区域中的第一台设备（\_1）设置为 VLAN 10、20 的区域根桥，并将每个区域中的第三台设备（\_3）设置为 VLAN 30、40 的区域根桥。这可以通过为每个 VLAN 组创建 MST 实例并为其分配网桥优先级来实现。MST 实例标识符仅在 MSTP 区域内相关；在 MSTP 区域外，这些标识符可以不同，并可映射到不同的 VLAN 组。
 
-- Use the following commands on **R1\_1**, **R2\_1**, **R3\_1**:
+- 在 **R1\_1**、**R2\_1**、**R3\_1** 上使用以下命令：
 
 ```ros
 /interface/bridge/msti
@@ -501,7 +501,7 @@ add bridge=bridge identifier=1 priority=0x1000 vlan-mapping=10,20
 add bridge=bridge identifier=2 priority=0x3000 vlan-mapping=30,40
 ```
 
-- Use the following commands on **R1\_3**, **R2\_3**, **R3\_3**:
+- 在 **R1\_3**、**R2\_3**、**R3\_3** 上使用以下命令：
 
 ```ros
 /interface/bridge/msti
@@ -509,7 +509,7 @@ add bridge=bridge identifier=1 priority=0x3000 vlan-mapping=10,20
 add bridge=bridge identifier=2 priority=0x1000 vlan-mapping=30,40
 ```
 
-- Use the following commands on **R1\_2**, **R2\_2**, **R3\_2**.
+- 在 **R1\_2**、**R2\_2**、**R3\_2** 上使用以下命令。
 
 ```ros
 /interface/bridge/msti
@@ -517,9 +517,9 @@ add bridge=bridge identifier=1 priority=0x2000 vlan-mapping=10,20
 add bridge=bridge identifier=2 priority=0x2000 vlan-mapping=30,40
 ```
 
-Now we need to override the port `path-cost` and/or port priority for each MST Instance. This can be done by adding an MST-Override entry for each port and each MST Instance. To achieve that for a certain MST Instance the traffic flow path is different, we simply need to make sure that the port path cost and/or priority is larger. We can either increase the port path cost or decrease the port path cost for ports that are facing toward the regional root bridge. It doesn't matter if you increase or decrease all values; it is important that in the end, one port's path cost is larger than the other's.
+需要为每个 MST 实例覆盖端口的 `path-cost` 和/或端口优先级。为此，可为每个端口和每个 MST 实例添加一条 MST-Override 条目。若要为某个 MST 实例设置不同的流量路径，只需确保该端口的路径开销和/或优先级更大。对于朝向区域根桥的端口，可以增大或减小端口路径开销。增大还是减小所有值并不重要；重要的是最终一个端口的路径开销要大于另一个端口。
 
-- Use the following commands on **R1\_1**, **R2\_1**, **R3\_1**:
+- 在 **R1\_1**、**R2\_1**、**R3\_1** 上使用以下命令：
 
 ```ros
 /interface/bridge/port/mst-override
@@ -527,7 +527,7 @@ add identifier=2 interface=ether1 internal-path-cost=5
 add identifier=2 interface=ether2 internal-path-cost=15
 ```
 
-- Use the following commands on **R1\_2**, **R2\_2**, **R3\_2**:
+- 在 **R1\_2**、**R2\_2**、**R3\_2** 上使用以下命令：
 
 ```ros
 /interface/bridge/port/mst-override
@@ -535,7 +535,7 @@ add identifier=1 interface=ether1 internal-path-cost=5
 add identifier=2 interface=ether2 internal-path-cost=9
 ```
 
-- Use the following commands on **R1\_3**, **R2\_3**, **R3\_3**:
+- 在 **R1\_3**、**R2\_3**、**R3\_3** 上使用以下命令：
 
 ```ros
 /interface/bridge/port/mst-override
@@ -543,18 +543,18 @@ add identifier=1 interface=ether2 internal-path-cost=5
 add identifier=1 interface=ether3 internal-path-cost=9
 ```
 
-In this case for VLAN 10,20 to reach the third device from the first device, it would choose between ether1 and ether2, one port will be blocked and set as an alternate port, and ether1 will have path cost as `5+9=14` and ether2 will have path cost as `10`, ether2 will be elected as the root port for MSTI1 on the third device. In case for VLAN 30,40 to reach the first device from the third device, ether1 will have path cost as `5+9=14` and ether2 will have path cost as `15`, ether1 will be elected as the root port for MSTI2 on the third device.
+在这种情况下，对于 VLAN 10,20 从第一台设备到达第三台设备，它会在 ether1 和 ether2 之间进行选择，其中一个端口将被阻塞并设置为替代端口，ether1 的路径开销为 `5+9=14`，ether2 的路径开销为 `10`，ether2 将被选举为第三台设备上 MSTI1 的根端口。对于 VLAN 30,40 从第三台设备到达第一台设备的情况，ether1 的路径开销为 `5+9=14`，ether2 的路径开销为 `15`，ether1 将被选举为第三台设备上 MSTI2 的根端口。
 
-Now we can configure the root ports for **MSTI0**, which will fall under all VLANs that are not assigned to a specific MST Instance, like in our example VLAN 10,20, and VLAN 30,40. To configure this special MST Instance, you will need to specify `internal-path-cost` for a bridge port. This value is only relevant to MSTP regions, it does not have any effect outside an MSTP region. In this example we will choose that all unknown VLANs will be forwarded over the same path as VLAN 30,40, we will simply increase the path cost on one of the ports.
+现在可以为 **MSTI0** 配置根端口，它将涵盖所有未分配到特定 MST 实例的 VLAN，例如示例中的 VLAN 10,20 和 VLAN 30,40。要配置这个特殊的 MST 实例，需要为网桥端口指定 `internal-path-cost`。该值仅与 MSTP 域相关，在 MSTP 域之外没有任何作用。在本例中，选择让所有未知 VLAN 沿与 VLAN 30,40 相同的路径转发，只需增加其中一个端口的路径开销。
 
-- Use the following commands on **R1\_3**, **R2\_3**, **R3\_3**:
+- 在 **R1\_3**、**R2\_3**、**R3\_3** 上使用以下命令：
 
 ```ros
 /interface/bridge/port
 set [find where interface=ether3] internal-path-cost=25
 ```
 
-At this point, a single region MSTP can be considered configured, and in general, MSTP is fully functional. It is highly recommended to configure the CIST part, but for testing purposes, it can be left with the default values. Before doing any tests, you need to enable MSTP on all bridges.
+至此，可以认为单域 MSTP 已配置完成；总体而言，MSTP 已完全可用。强烈建议配置 CIST 部分，但出于测试目的，可以保留默认值。在进行任何测试之前，需要在所有网桥上启用 MSTP。
 
 - Use the following commands on **all** devices:
 
@@ -563,16 +563,16 @@ At this point, a single region MSTP can be considered configured, and in general
 set bridge protocol-mode=mstp vlan-filtering=yes
 ```
 
-When MSTP regions have been configured, you can check if they are properly configured by forwarding traffic, for example, sending tagged traffic from the first device to the third device and changing the VLAN ID for the tagged traffic to observe different paths based on VLAN ID. When this is working as expected, then you can continue to configure CIST-related parameters to elect a CIST root bridge and CIST root ports. For consistency, we will choose the first device in the first region to be the CIST root bridge and to ensure consistency in case of failure, we can set a higher priority to all other bridges.
+配置 MSTP 区域后，可以通过转发流量来检查其配置是否正确，例如，从第一台设备向第三台设备发送带标签的流量，并更改该带标签流量的 VLAN ID，以观察基于 VLAN ID 的不同路径。确认其按预期工作后，即可继续配置 CIST 相关参数，以选举 CIST 根网桥和 CIST 根端口。为保持一致性，我们将选择第一个区域中的第一台设备作为 CIST 根网桥；为确保故障情况下的一致性，可以为所有其他网桥设置更高的优先级。
 
-- Use the following commands on **R1\_1:**
+- 在 **R1\_1** 上使用以下命令：
 
 ```ros
 /interface/bridge
 set bridge priority=0x1000
 ```
 
-- Use the following commands on **R1\_2**:
+- 在 **R1\_2** 上使用以下命令：
 
 ```ros
 /interface/bridge
@@ -581,16 +581,16 @@ set bridge priority=0x2000
 
 - ...
 
-- Use the following commands on **R3\_3**:
+- 在 **R3\_3** 上使用以下命令：
 
 ```ros
 /interface/bridge
 set bridge priority=0x9000
 ```
 
-We also need to elect a root port on each bridge; for simplicity, we will choose the port that is closest to **R1\_1** as the root port and has the fewest hops. At this point, the procedure to elect root ports is the same as the procedure in (R)STP.
+还需在每个网桥上选举一个根端口；为简化起见，将距离 **R1\_1** 最近且跳数最少的端口选为根端口。此时，根端口的选举过程与 (R)STP 中的过程相同。
 
-- Use the following commands on **R3\_3:**
+- 在 **R3\_3** 上使用以下命令：
 
 ```ros
 /interface/bridge/port
@@ -599,7 +599,7 @@ set [find where interface=ether3] path-cost=40
 set [find where interface=ether4] path-cost=20
 ```
 
-- Use the following commands on **R1\_3** and **R2\_3:**
+- 在 **R1\_3** 和 **R2\_3** 上使用以下命令：
 
 ```ros
 /interface/bridge/port
@@ -607,7 +607,7 @@ set [find where interface=ether2] path-cost=20
 set [find where interface=ether3] path-cost=30
 ```
 
-- Use the following commands on **R1\_2**:
+- 在 **R1\_2** 上执行以下命令：
 
 ```ros
 /interface/bridge/port

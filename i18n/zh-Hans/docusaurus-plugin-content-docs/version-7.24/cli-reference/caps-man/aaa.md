@@ -1,0 +1,27 @@
+---
+title: "aaa"
+source: https://manual.mikrotik.com/docs/7.24/cli-reference/caps-man/aaa
+captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-12T15:11:42.256Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## caps-man/aaa 
+**软件包：** wireless-rep
+**类型：** 设置目录
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="mac-format" typ="string"></ArgTableRow>
+<ArgTableRow arg="mac-mode" typ="enum (as-username | as-username-and-password) { as-username:0, as-username-and-password:1 }"></ArgTableRow>
+<ArgTableRow arg="mac-caching" typ="alt { mac-caching-disable: enum (disabled) { disabled:0 }
+, mac-caching-time: time
+ }"></ArgTableRow>
+<ArgTableRow arg="interim-update" typ="alt { interim-update-disable: enum (disabled) { disabled:0 }
+, interim-update-time: time
+ }"></ArgTableRow>
+<ArgTableRow arg="called-format" typ="enum (mac:ssid | mac | ssid)"></ArgTableRow>
+</ArgTable>

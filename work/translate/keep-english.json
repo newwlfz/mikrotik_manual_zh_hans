@@ -39,8 +39,18 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Spanning Tree Protocol",
+   "original": "Spanning Tree Protocol",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "SwOS",
    "original": "SwOS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "VLAN",
+   "original": "VLAN",
    "reason": "model-kept-proper-noun"
   }
  ],

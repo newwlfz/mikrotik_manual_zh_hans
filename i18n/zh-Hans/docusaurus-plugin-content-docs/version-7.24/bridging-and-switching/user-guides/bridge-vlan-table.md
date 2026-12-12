@@ -6,7 +6,7 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/bridge-vlan-table
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:41:38.524Z"
+translated_at: "2026-12-12T15:11:42.256Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -262,7 +262,7 @@ SVID 代表 Service VID，指示标签类型以及 VID。
 网桥只检查外层标签（最靠近 MAC 地址的标签）；在网桥配置的任何位置都会忽略其他标签。网桥并不了解数据包的内容；即使其中可能还有另一个 VLAN 标签，也只检查第一个 VLAN 标签。
 :::
 
-The ether-type property allows you to select the following EtherTypes for the VLAN tag:
+ether-type 属性允许你为 VLAN 标签选择以下 EtherTypes：
 
 - 0x88a8 - IEEE 802.1ad，服务标签。
 - 0x8100 - IEEE 802.1Q，客户 VLAN（常规 VLAN 标签）。

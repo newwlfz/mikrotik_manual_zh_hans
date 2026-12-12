@@ -1,13 +1,13 @@
 ---
 title: "VLAN"
-description: 'This page introduces VLAN functionality in MikroTik RouterOS, explaining how to create and manage Virtual LANs using IEEE 802.1Q standards for efficient network segmentation, with details on VLAN interfaces, trunking, Q-in-Q tagging, and interface properties.'
+description: "本页介绍 MikroTik RouterOS 中的 VLAN 功能，说明如何使用 IEEE 802.1Q 标准创建和管理虚拟局域网（VLAN），以实现高效的网络分段，并详细介绍 VLAN 接口、Trunk 链路、Q-in-Q 标记和接口属性。"
 tags:
   - 'vlan'
   - 'ieee-802-1q'
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/vlan
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:41:38.524Z"
+translated_at: "2026-12-12T15:11:42.256Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -51,46 +51,46 @@ add name=vlan2 vlan-id=12 interface=vlan1
 
 ## 属性 {#properties}
 
-**Sub-menu:** `/interface/vlan`
+**子菜单：** `/interface/vlan`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **arp** (*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*; Default: **enabled**) | Address Resolution Protocol setting<ul><li><span className="ros-icon-success"><code>disabled</code></span> - the interface will not use ARP</li><li><span className="ros-icon-success"><code>enabled</code></span> - the interface will use ARP</li><li><span className="ros-icon-success"><code>local-proxy-arp</code></span> - the router performs proxy ARP on the interface and sends replies to the same interface</li><li><span className="ros-icon-success"><code>proxy-arp</code></span> - the router performs proxy ARP on the interface and sends replies to other interfaces</li><li><span className="ros-icon-success"><code>reply-only</code></span> - the interface will only reply to requests originated from matching IP address/MAC address combinations which are entered as static entries in the IP/ARP table. No dynamic entries will be automatically stored in the IP/ARP table. Therefore for communications to be successful, a valid static entry must already exist.</li></ul> |
-| **arp-timeout** (*auto \| integer*; Default: **auto**) | How long the ARP record is kept in the ARP table after no packets are received from IP. Value `auto` equals the value of `arp-timeout` in IP/Settings, default is 30s. |
-| **disabled** (*yes \| no*; Default: **no**) | Changes whether the interface is disabled. |
-| **interface** (*name*; Default: ) | Name of the interface on top of which VLAN will work. <br/><br/><strong>Important:</strong> Adding a VLAN interface to a <a href="/docs/bridging-and-switching#bridge-vlan-filtering">bridge with vlan-filtering</a> enabled will automatically tag the bridge interface as a member port. A dynamic entry with the comment "added by vlan on bridge" will appear under the <code>/interface/bridge/vlan</code> menu. <br/> |
-| **l3-hw-offloading** (*yes \| no*; Default: **yes**) | Enables or disables [L3HW](/docs/bridging-and-switching/l3-hardware-offloading) on a per-VLAN interface. This setting is only applicable to devices that support L3HW offloading and is available starting from RouterOS v7.21. More details - [Per-VLAN offloading](/docs/bridging-and-switching/l3-hardware-offloading#per-vlan-offloading). |
-| **mvrp** (*yes \| no*; Default: **no**) | Specifies whether this VLAN should declare its attributes through Multiple VLAN Registration Protocol (MVRP) as an applicant. Its main use case is for VLANs that are created on Ethernet interface (such as a "router on a stick" setup) that is connected to a bridge supporting [MVRP](/docs/bridging-and-switching/vlan#mvrp). Enabling this option on a VLAN interface that is already part of an MVRP-enabled bridge has no effect, as the bridge manages MVRP in that case. This property only has an effect when `use-service-tag` is disabled. |
-| **mtu** (*integer: 68..65535*; Default: **1500**) | Layer3 Maximum transmission unit |
-| **name** (*string*; Default: ) | Interface name |
-| **use-service-tag** (*yes \| no*; Default: ) | IEEE 802.1ad compatible Service Tag |
-| **vlan-id** (*integer: 1..4094*; Default: **1**) | Virtual LAN identifier or tag that is used to distinguish VLANs. Must be equal for all computers that belong to the same VLAN. |
+| **arp** (*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*; 默认：**enabled**) | 地址解析协议（ARP）设置<ul><li><span className="ros-icon-success"><code>disabled</code></span> - 接口将不使用 ARP</li><li><span className="ros-icon-success"><code>enabled</code></span> - 接口将使用 ARP</li><li><span className="ros-icon-success"><code>local-proxy-arp</code></span> - 路由器在接口上执行代理 ARP，并将应答发送到同一接口</li><li><span className="ros-icon-success"><code>proxy-arp</code></span> - 路由器在接口上执行代理 ARP，并将应答发送到其他接口</li><li><span className="ros-icon-success"><code>reply-only</code></span> - 接口仅对来自匹配 IP 地址/MAC 地址组合的请求作出应答，这些组合是作为静态条目输入到 IP/ARP 表中的。IP/ARP 表中不会自动存储动态条目。因此，为确保通信成功，必须已经存在有效的静态条目。</li></ul> |
+| **arp-timeout** (*auto \| integer*; 默认：**auto**) | 在未收到来自 IP 的数据包后，ARP 记录在 ARP 表中保留多长时间。值 `auto` 等于 IP/Settings 中 `arp-timeout` 的值，默认为 30 秒。 |
+| **disabled** (*yes \| no*; 默认：**no**) | 更改接口是否禁用。 |
+| **interface** (*name*; 默认： ) | VLAN 将在其之上运行的接口名称。 <br/><br/><strong>重要：</strong> 将 VLAN 接口添加到已启用 <a href="/docs/bridging-and-switching#bridge-vlan-filtering">VLAN 过滤的网桥</a> 时，会自动将网桥接口标记为成员端口。带有注释 “added by vlan on bridge” 的动态条目将出现在 <code>/interface/bridge/vlan</code> 菜单下。 <br/> |
+| **l3-hw-offloading** (*yes \| no*; 默认：**yes**) | 针对每个 VLAN 接口启用或禁用 [L3HW](/docs/bridging-and-switching/l3-hardware-offloading)。此设置仅适用于支持 L3HW 卸载的设备，并且从 RouterOS v7.21 开始可用。更多详情：[按 VLAN 卸载](/docs/bridging-and-switching/l3-hardware-offloading#per-vlan-offloading)。 |
+| **mvrp** (*yes \| no*; 默认：**no**) | 指定此 VLAN 是否应作为申请者通过多 VLAN 注册协议（MVRP）声明其属性。其主要用途是用于在连接到支持 [MVRP](/docs/bridging-and-switching/vlan#mvrp) 的网桥的以太网接口上创建的 VLAN（例如“单臂路由”设置）。在已属于启用了 MVRP 的网桥的 VLAN 接口上启用此选项没有效果，因为在这种情况下由网桥管理 MVRP。仅当禁用 `use-service-tag` 时，此属性才有效。 |
+| **mtu** (*integer: 68..65535*; 默认：**1500**) | 三层最大传输单元 |
+| **name** (*string*; 默认： ) | 接口名称 |
+| **use-service-tag** (*yes \| no*; 默认： ) | 兼容 IEEE 802.1ad 的服务标签 |
+| **vlan-id** (*integer: 1..4094*; 默认：**1**) | 用于区分 VLAN 的虚拟 LAN 标识符或标签。对于属于同一 VLAN 的所有计算机，该值必须相同。 |
 
 :::info
-MTU should be set to 1500 bytes, the same as on Ethernet interfaces. But this may not work with some Ethernet cards that do not support receiving/transmitting full-size Ethernet packets with VLAN header added (1500 bytes data + 4 bytes VLAN header + 14 bytes Ethernet header). In this situation, MTU 1496 can be used, but note that this will cause packet fragmentation if larger packets have to be sent over the interface. At the same time, remember that MTU 1496 may cause problems if path MTU discovery is not working properly between source and destination.
+MTU 应设置为 1500 字节，与以太网接口上的设置相同。但某些以太网卡不支持接收/发送添加了 VLAN 头的全尺寸以太网数据包（1500 字节数据 + 4 字节 VLAN 头 + 14 字节以太网头），此时该设置可能无法正常工作。在这种情况下，可以使用 MTU 1496，但请注意，如果必须通过接口发送更大的数据包，这将导致数据包分片。同时请记住，如果源和目标之间的路径 MTU 发现工作不正常，MTU 1496 可能会导致问题。
 :::
 
-## Setup examples
+## 设置示例 {#setup-examples}
 
 ---
 
-### Video examples
+### 视频示例 {#video-examples}
 
 [VLANs pt1](http://youtube.com/watch?v=US2EU6cgHQU), [VLANs pt2](http://youtube.com/watch?v=YMwOrc0LDP8), [VLANs pt3](http://youtube.com/watch?v=7a_z1jAdIME)
 
-### Layer2 VLAN examples
+### 二层 VLAN 示例 {#layer2-vlan-examples}
 
-There are multiple possible configurations that you can use, but each configuration type is designed for a special set of devices since some configuration methods will give you the benefits of the built-in switch chip and gain larger throughput. Check the [Basic VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching) guide to see which configuration to use for each type of device to gain maximum possible throughput and compatibility. The guide shows how to set up a very basic VLAN trunk/access port configuration.
+有多种可行的配置可供使用，但每种配置类型都是为特定的一组设备而设计的，因为某些配置方法可以发挥内置交换芯片的优势并获得更高的吞吐量。请查看 [基本 VLAN 交换](/docs/bridging-and-switching/user-guides/basic-vlan-switching) 指南，了解针对每种设备类型应使用哪种配置，以获得最大可能的吞吐量和兼容性。该指南展示了如何设置非常基础的 VLAN Trunk/接入端口配置。
 
-There are some other ways to set up VLAN tagging or VLAN switching, but the recommended way is to use [Bridge VLAN Filtering](/docs/bridging-and-switching/vlan#bridge-vlan-filtering). Make sure you have not used any [known Layer2 misconfigurations](/docs/bridging-and-switching/user-guides/layer2-misconfiguration).
+还有其他方法可以设置 VLAN 标记或 VLAN 交换，但推荐的方式是使用 [Bridge VLAN Filtering](/docs/bridging-and-switching/vlan#bridge-vlan-filtering)。确保未使用任何[已知的二层错误配置](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)。
 
-### Layer3 VLAN examples
+### 三层 VLAN 示例 {#layer3-vlan-examples}
 
-#### Simple VLAN routing
+#### 简单 VLAN 路由 {#simple-vlan-routing}
 
-Let us assume that we have several MikroTik routers connected to a hub. Remember that a hub is an OSI physical layer device (if there is a hub between routers, then from the L3 point of view it is the same as an Ethernet cable connection between them). For simplification, assume that all routers are connected to the hub using the ether1 interface and have been assigned IP addresses as illustrated in the figure below. Then on each of them the VLAN interface is created.
+假设有若干台 MikroTik 路由器连接到集线器。请注意，集线器是 OSI 物理层设备（如果路由器之间使用集线器，那么从 L3 的角度看，这等同于它们之间通过以太网线缆连接）。为简单起见，假设所有路由器都通过 ether1 接口连接到集线器，并已按下图所示分配了 IP 地址。然后在每台路由器上创建 VLAN 接口。
 
-Configuration for R2 and R4 is shown below:
+R2 和 R4 的配置如下所示：
 
 R2:
 
@@ -114,7 +114,7 @@ Flags: X - disabled, R - running, S - slave
 0 R  VLAN2                 1500  enabled    2       ether1
 ```
 
-The next step is to assign IP addresses to the VLAN interfaces.
+下一步是为 VLAN 接口分配 IP 地址。
 
 R2:
 
@@ -144,7 +144,7 @@ R4:
 [admin@MikroTik] /ip/address> 
 ```
 
-At this point, it should be possible to ping router R4 from router R2 and vice versa:
+此时，应该可以从路由器 R2 ping 路由器 R4，反之亦然：
 
 ```ros
  "Ping from R2 to R4:"
@@ -168,7 +168,7 @@ At this point, it should be possible to ping router R4 from router R2 and vice v
  round-trip min/avg/max = 1/3.5/6 ms 
 ```
 
-To make sure the VLAN setup is working properly, try to ping R1 from R2. If pings are timing out then VLANs are successfully isolated.
+为确保 VLAN 配置正常工作，请尝试从 R2 ping R1。如果 ping 超时，则说明 VLAN 已成功隔离。
 
 ```ros
  "From R2 to R1:"
@@ -179,21 +179,21 @@ To make sure the VLAN setup is working properly, try to ping R1 from R2. If ping
  3 packets transmitted, 0 packets received, 100% packet loss 
 ```
 
-#### InterVLAN routing
+#### InterVLAN 路由 {#intervlan-routing}
 
-If separate VLANs are implemented on a switch, then a router is required to provide communication between VLANs. A switch works at OSI layer 2, so it uses only the Ethernet header to forward and does not check the IP header. For this reason, we must use the router that is working as a gateway for each VLAN. Without a router, a host is unable to communicate outside of its own VLAN. The routing process between VLANs described above is called inter-VLAN communication.
+如果在交换机上实施了独立的 VLAN，则需要路由器来提供 VLAN 之间的通信。交换机工作在 OSI 第 2 层，因此仅使用以太网头部进行转发，不检查 IP 头部。因此，必须使用为每个 VLAN 充当网关的路由器。没有路由器时，主机无法与自身 VLAN 之外通信。上文所述的 VLAN 间路由过程称为 VLAN 间通信。
 
-To illustrate inter-VLAN communication, we will create a trunk that will carry traffic from three VLANs (VLAN2, VLAN3, and VLAN4) across a single link between a Mikrotik router and a manageable switch that supports VLAN trunking.
+为了说明 VLAN 间通信，我们将创建一条 trunk，让三个 VLAN（VLAN2、VLAN3 和 VLAN4）的流量经由 Mikrotik 路由器与支持 VLAN trunk 的可网管交换机之间的单条链路传输。
 
-Each VLAN has its own separate subnet (broadcast domain) as we see in the figure above:
+每个 VLAN 都有各自独立的子网（广播域），如上图所示：
 
-- VLAN 2 – 10.10.20.0/24.
-- VLAN 3 – 10.10.30.0/24.
-- VLAN 4 – 10.10.40.0/24.
+- VLAN 2 – 10.10.20.0/24。
+- VLAN 3 – 10.10.30.0/24。
+- VLAN 4 – 10.10.40.0/24。
 
-VLAN configuration on most switches is straightforward. We need to define which ports are members of the VLANs and define a 'trunk' port that can carry tagged frames between the switch and the router.
+在大多数交换机上，VLAN 配置十分简单。我们需要定义哪些端口属于各个 VLAN，并定义一个“trunk”端口，用于在交换机与路由器之间承载带标签的帧。
 
-Create VLAN interfaces:
+创建 VLAN 接口：
 
 ```ros
 /interface/vlan
@@ -202,7 +202,7 @@ add name=VLAN3 vlan-id=3 interface=ether1 disabled=no
 add name=VLAN4 vlan-id=4 interface=ether1 disabled=no
 ```
 
-Add IP addresses to VLANs:
+为 VLAN 添加 IP 地址：
 
 ```ros
 /ip/address 
@@ -211,11 +211,11 @@ add address=10.10.30.1/24 interface=VLAN3
 add address=10.10.40.1/24 interface=VLAN4
 ```
 
-#### RouterOS /32 and IP unnumbered addresses
+#### RouterOS /32 与 IP 无编号地址 {#routeros-32-and-ip-unnumbered-addresses}
 
-In RouterOS, to create a point-to-point tunnel with addresses you have to use the address with a network mask of '/32' that effectively brings you the same features as some vendors' unnumbered IP address.
+在 RouterOS 中，要创建带地址的点对点隧道，必须使用网络掩码为 '/32' 的地址；这实际上能实现与某些厂商的无编号 IP 地址相同的功能。
 
-There are 2 routers, RouterA and RouterB, where each is part of networks 10.22.0.0/24 and 10.23.0.0/24 respectively, and to connect these routers using VLANs as a carrier with the following configuration:
+现有 2 台路由器 RouterA 和 RouterB，二者分别位于 10.22.0.0/24 和 10.23.0.0/24 网络中；要使用 VLAN 作为载体连接这两台路由器，配置如下：
 
 RouterA:
 
