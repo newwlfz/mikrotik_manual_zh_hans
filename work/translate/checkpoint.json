@@ -1,94 +1,100 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T220240Z-934e35",
- "started_at": "2026-12-12T22:02:40.002Z",
- "started_ms": 1797112960002,
+ "run_id": "20261212T223149Z-cf4c87",
+ "started_at": "2026-12-12T22:31:49.690Z",
+ "started_ms": 1797114709690,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797114460002,
- "deadline": "2026-12-12T22:27:40.002Z",
+ "deadline_ms": 1797116209690,
+ "deadline": "2026-12-12T22:56:49.690Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T22:27:00.455Z",
- "stopped_ms": 1797114420455,
- "elapsed_ms": 1460453,
- "headroom_ms": 39547,
+ "finished_at": "2026-12-12T22:56:00.854Z",
+ "stopped_ms": 1797116160854,
+ "elapsed_ms": 1451164,
+ "headroom_ms": 48836,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/ip/proxy/direct/reset-counters.md",
-  "page_index": 60
+  "file_rel": "cli-reference/ipv6/dhcp-server.md",
+  "page_index": 66
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/cli-reference/ip/hotspot/walled-garden.md",
-  "docs-7.24/cli-reference/ip/hotspot.md",
-  "docs-7.24/cli-reference/ip/ipsec/active-peers/kill-connections.md",
-  "docs-7.24/cli-reference/ip/ipsec/active-peers.md",
-  "docs-7.24/cli-reference/ip/ipsec/identity.md",
-  "docs-7.24/cli-reference/ip/ipsec/installed-sa/flush.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/ip/ipsec/key/psk/generate.md",
-  "docs-7.24/cli-reference/ip/ipsec/key/psk.md",
-  "docs-7.24/cli-reference/ip/ipsec/installed-sa.md",
-  "docs-7.24/cli-reference/ip/ipsec/key/rsa/export-pub-key.md",
-  "docs-7.24/cli-reference/ip/ipsec/key/rsa/generate-key.md",
-  "docs-7.24/cli-reference/ip/ipsec/key/rsa/import.md",
-  "docs-7.24/cli-reference/ip/ipsec/mode-config.md",
-  "docs-7.24/cli-reference/ip/ipsec/peer.md",
-  "docs-7.24/cli-reference/ip/ipsec/policy/group.md",
-  "docs-7.24/cli-reference/ip/ipsec/key/rsa.md",
-  "docs-7.24/cli-reference/ip/ipsec/profile.md",
-  "docs-7.24/cli-reference/ip/ipsec/policy.md",
-  "docs-7.24/cli-reference/ip/ipsec/proposal.md",
-  "docs-7.24/cli-reference/ip/kid-control/device/reset-counters.md",
-  "docs-7.24/cli-reference/ip/kid-control/device.md",
-  "docs-7.24/cli-reference/ip/ipsec/statistics.md",
-  "docs-7.24/cli-reference/ip/kid-control/pause.md",
-  "docs-7.24/cli-reference/ip/kid-control/resume.md",
-  "docs-7.24/cli-reference/ip/kid-control.md",
-  "docs-7.24/cli-reference/ip/media/settings.md",
-  "docs-7.24/cli-reference/ip/media.md",
-  "docs-7.24/cli-reference/ip/nat-pmp/interfaces.md",
-  "docs-7.24/cli-reference/ip/neighbor/discovery-settings.md",
-  "docs-7.24/cli-reference/ip/nat-pmp.md",
-  "docs-7.24/cli-reference/ip/neighbor/lldp.md",
-  "docs-7.24/cli-reference/ip/packing.md",
-  "docs-7.24/cli-reference/ip/pool/used.md",
-  "docs-7.24/cli-reference/ip/neighbor.md",
-  "docs-7.24/cli-reference/ip/proxy/access/reset-counters-all.md",
-  "docs-7.24/cli-reference/ip/pool.md",
-  "docs-7.24/cli-reference/ip/proxy/access.md",
-  "docs-7.24/cli-reference/ip/proxy/cache-contents.md",
-  "docs-7.24/cli-reference/ip/proxy/cache/reset-counters-all.md",
-  "docs-7.24/cli-reference/ip/proxy/cache.md",
-  "docs-7.24/cli-reference/ip/proxy/clear-cache.md",
-  "docs-7.24/cli-reference/ip/proxy/cache/reset-counters.md",
-  "docs-7.24/cli-reference/ip/proxy/connections.md",
-  "docs-7.24/cli-reference/ip/proxy/direct/reset-counters-all.md",
-  "docs-7.24/cli-reference/ip/proxy/access/reset-counters.md",
-  "docs-7.24/cli-reference/ip/proxy/direct/reset-counters.md"
+  "docs-7.24/cli-reference/ip/ipsec/settings.md",
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/cli-reference/ip/proxy/direct.md",
+  "docs-7.24/cli-reference/ip/proxy/inserts.md",
+  "docs-7.24/cli-reference/ip/proxy/lookups.md",
+  "docs-7.24/cli-reference/ip/proxy/refreshes.md",
+  "docs-7.24/cli-reference/ip/proxy/reset-html.md",
+  "docs-7.24/cli-reference/ip/proxy.md",
+  "docs-7.24/cli-reference/ip/proxy/monitor.md",
+  "docs-7.24/cli-reference/ip/reverse-proxy.md",
+  "docs-7.24/cli-reference/ip/route/check.md",
+  "docs-7.24/cli-reference/ip/service/webserver.md",
+  "docs-7.24/cli-reference/ip/settings.md",
+  "docs-7.24/cli-reference/ip/route.md",
+  "docs-7.24/cli-reference/ip/service.md",
+  "docs-7.24/cli-reference/ip/smb/shares.md",
+  "docs-7.24/cli-reference/ip/smb.md",
+  "docs-7.24/cli-reference/ip/socks/access.md",
+  "docs-7.24/cli-reference/ip/socks/connections.md",
+  "docs-7.24/cli-reference/ip/smb/users.md",
+  "docs-7.24/cli-reference/ip/socks/users.md",
+  "docs-7.24/cli-reference/ip/socks.md",
+  "docs-7.24/cli-reference/ip/ssh/import-host-key.md",
+  "docs-7.24/cli-reference/ip/socksify.md",
+  "docs-7.24/cli-reference/ip/ssh/export-host-key.md",
+  "docs-7.24/cli-reference/ip/ssh.md",
+  "docs-7.24/cli-reference/ip/ssh/regenerate-host-key.md",
+  "docs-7.24/cli-reference/ip/tftp.md",
+  "docs-7.24/cli-reference/ip/traffic-flow/target.md",
+  "docs-7.24/cli-reference/ip/traffic-flow/monitor.md",
+  "docs-7.24/cli-reference/ip/tftp/settings.md",
+  "docs-7.24/cli-reference/ip/traffic-flow.md",
+  "docs-7.24/cli-reference/ip/upnp/interfaces.md",
+  "docs-7.24/cli-reference/ip/traffic-flow/ipfix.md",
+  "docs-7.24/cli-reference/ipv6/address.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-client/option.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-client/release.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-client/renew.md",
+  "docs-7.24/cli-reference/ip/upnp.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-client.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-relay/monitor.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-relay/routes.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-relay/reset-counters.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-relay/option.md",
+  "docs-7.24/cli-reference/ip/vrf.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-relay.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-server/binding/make-static.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-server/option/sets.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-server/binding/send-reconfigure.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-server/option.md",
+  "docs-7.24/cli-reference/ipv6/firewall/address-list.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-server/binding.md",
+  "docs-7.24/cli-reference/ipv6/dhcp-server.md"
  ],
- "completed_pages": 60,
+ "completed_pages": 66,
  "pending": {
-  "blocks": 62340,
+  "blocks": 62286,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4155,
-  "units": 65329,
+  "pages": 4103,
+  "units": 65275,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -103,7 +109,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12432,
+    "blocks": 12378,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23768,423 +23774,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/ip/ipsec/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/proxy/cache/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/proxy/direct.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/proxy/inserts.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/proxy/lookups.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/proxy/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/proxy/refreshes.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/proxy/reset-html.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/proxy.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/reverse-proxy.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/route/check.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/route.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/service/webserver.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/service.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/settings.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/smb/shares.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/smb/users.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/smb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/socks/access.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/socks/connections.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/socks/users.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/socks.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/socksify.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/ssh/export-host-key.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/ssh/import-host-key.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/ssh/regenerate-host-key.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/ssh.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/tftp/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/tftp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/traffic-flow/ipfix.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/traffic-flow/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/traffic-flow/target.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/traffic-flow.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/upnp/interfaces.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/upnp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/vrf.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-client/option.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-client/release.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-client/renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-relay/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-relay/option.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-relay/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-relay/routes.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-relay.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/ipv6/dhcp-server/binding/make-static.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-server/binding/send-reconfigure.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-server/binding.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-server/option/sets.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-server/option.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/dhcp-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ipv6/firewall/address-list.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -33379,26 +32969,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 188,
-  "shard_entries": 3066,
-  "merged_entries": 3051
+  "shard_files": 198,
+  "shard_entries": 3119,
+  "merged_entries": 3104
  },
  "counts": {
-  "translated": 47,
-  "llm_translated": 47,
+  "translated": 53,
+  "llm_translated": 53,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T213331Z-ed4769",
+  "run_id": "20261212T220240Z-934e35",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T21:33:31.247Z",
-  "finished_at": "2026-12-12T21:57:56.734Z",
+  "started_at": "2026-12-12T22:02:40.002Z",
+  "finished_at": "2026-12-12T22:27:00.455Z",
   "stopped": "budget",
   "limit": "budget-minutes",
   "translated": 47,
-  "tm_merged_entries": 3004
+  "tm_merged_entries": 3051
  }
 }
