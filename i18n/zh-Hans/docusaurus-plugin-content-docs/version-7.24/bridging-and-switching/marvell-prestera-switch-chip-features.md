@@ -9,7 +9,7 @@ tags:
   - 'prestera'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/marvell-prestera-switch-chip-features
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T13:08:44.253Z"
+translated_at: "2026-12-12T13:39:24.476Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -856,37 +856,37 @@ set ether1 storm-rate=1 limit-broadcasts=yes limit-unknown-unicasts=yes
 由于硬件限制，当 10Gbps 交换机端口的链路速率为 10/100Mbps、1/2.5/5Gbps 时，`egress-rate` 和 `storm-rate` 设置无法正常工作。这适用于 98DX224S、98DX226S、98DX2528、98DX3236 交换机芯片。
 :::
 
-## MPLS hardware offloading
+## MPLS 硬件卸载 {#mpls-hardware-offloading}
 
 ---
 
-Since RouterOS v6.41 it is possible to offload certain MPLS functions to the switch chip. The switch must be a (P)rovider router in a PE-P-PE setup in order to achieve hardware offloading. A setup example can be found in the [LDP example setup](/docs/user-guides/routing-and-networking-protocols/mpls/ldp#example-setup). The hardware offloading will only take place when LDP interfaces are configured as physical switch interfaces (e.g. Ethernet, SFP, SFP+).
+从 RouterOS v6.41 起，可以将某些 MPLS 功能卸载到交换芯片。为实现硬件卸载，交换机在 PE-P-PE 组网中必须充当 P（Provider）路由器。配置示例请参阅 [LDP 配置示例](/docs/user-guides/routing-and-networking-protocols/mpls/ldp#example-setup)。仅当 LDP 接口配置为交换机物理接口（例如 Ethernet、SFP、SFP+）时，才会进行硬件卸载。
 
 :::warning
-Currently only `CRS317-1G-16S+` and `CRS309-1G-8S+` using RouterOS v6.41 and newer are capable of hardware offloading certain MPLS functions. `CRS317-1G-16S+` and `CRS309-1G-8S+` built-in switch chips are not capable of popping MPLS labels from packets, in a PE-P-PE setup you either have to use explicit null or disable TTL propagation in the MPLS network to achieve hardware offloading.
+目前，仅使用 RouterOS v6.41 及更新版本的 `CRS317-1G-16S+` 和 `CRS309-1G-8S+` 能够对某些 MPLS 功能进行硬件卸载。`CRS317-1G-16S+` 和 `CRS309-1G-8S+` 的内置交换芯片无法从数据包中弹出 MPLS 标签；在 PE-P-PE 组网中，要实现硬件卸载，必须使用 explicit null，或者在 MPLS 网络中禁用 TTL 传播。
 
-**Caution:** The MPLS hardware offloading has been removed since RouterOS v7.
+**注意：** 自 RouterOS v7 起，已移除 MPLS 硬件卸载。
 :::
 
-## Switch Rules (ACL)
+## 交换机规则（ACL） {#switch-rules-acl}
 
 ---
 
-An Access Control List contains ingress policy engines and egress policy engines. See [this table](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models) on how many rules each device supports. It is an advanced tool for wire-speed packet filtering, forwarding and modifying based on Layer2, Layer3 and Layer4 protocol header field conditions.
+访问控制列表（ACL）包含入方向策略引擎和出方向策略引擎。有关每台设备支持多少条规则，请参阅[此表](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models)。它是一款高级工具，可基于二层、三层和四层协议头字段条件，以线速进行数据包过滤、转发和修改。
 
-ACL rules are checked for each received packet until a match has been found. If there are multiple rules that can match, then only the first rule will be triggered. A rule without any action parameters is a rule to accept the packet.
+对每个收到的数据包都会逐条检查 ACL 规则，直到找到匹配项。如果有多条规则都可能匹配，则只会触发第一条规则。不带任何动作参数的规则即为接受该数据包的规则。
 
-Enabling features such as IGMP snooping, DHCP snooping, RoMON, PTP, or loop-protect can automatically create dynamic ACL rules. These rules should be considered when adding new ACL entries. Use the `place-before` property when creating a new rule, or the `move` command to adjust the ACL rule order.
+启用 IGMP snooping、DHCP snooping、RoMON、PTP 或 loop-protect 等功能时，可能会自动创建动态 ACL 规则。添加新的 ACL 条目时应考虑这些规则。创建新规则时可使用 `place-before` 属性，或使用 `move` 命令调整 ACL 规则的顺序。
 
 :::warning
-It is not required to set `mac-protocol` to a certain IP version when using L3 or L4 matchers, however, it is recommended to set the `mac-protocol=ip` or `mac-protocol=ipv6`  when filtering any IP packets.
+使用三层或四层匹配器时，并不需要将 `mac-protocol` 设置为特定的 IP 版本，但在过滤任何 IP 数据包时，建议设置 `mac-protocol=ip` 或 `mac-protocol=ipv6`。
 :::
 
 :::danger
-Then switch ACL rules are modified (e.g. added, removed, disabled, enabled, or moved), the existing switch rules will be inactive for a short time. This can cause some packet leakage during the ACL rule modifications.
+当交换机的 ACL 规则被修改（例如添加、删除、禁用、启用或移动）时，现有的交换机规则会在短时间内失效。这可能导致在修改 ACL 规则期间出现部分数据包泄漏。
 :::
 
-**Sub-menu:** `/interface/ethernet/switch/rule`
+**子菜单：** `/interface/ethernet/switch/rule`
 
 | Property | Description |
 | :-- | :-- |

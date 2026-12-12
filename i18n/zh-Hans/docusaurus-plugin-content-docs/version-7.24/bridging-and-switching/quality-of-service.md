@@ -1,16 +1,17 @@
 ---
-title: "Quality of Service"
-description: 'This documentation introduces Quality of Service (QoS) features in MikroTik RouterOS for devices with Marvell Prestera switch chips, detailing QoS prioritization, traffic shaping, and congestion management. It covers RouterOS v7.23 enhancements like lossless traffic support, dynamic buffers, and QoS device compatibility tables for various switch models.'
+title: "服务质量"
+description: "本文档介绍 MikroTik RouterOS 中针对配备 Marvell Prestera 交换芯片设备的服务质量（QoS）功能，详细说明 QoS 优先级、流量整形和拥塞管理。内容涵盖 RouterOS v7.23 的增强特性，如无损流量支持、动态缓冲区，以及适用于多种交换机型号的 QoS 设备兼容性表格。"
 tags:
   - 'qos'
   - 'marvell-prestera'
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/quality-of-service
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T13:08:44.253Z"
+translated_at: "2026-12-12T13:39:24.476Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "服务质量"
 ---
 
 本文档介绍 RouterOS 中适用于配备 **[Marvell Prestera 交换芯片](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)** 的设备的 **服务质量（QoS）** 实现。
@@ -765,11 +766,11 @@ QoS 条目有两个主要标志指示器：
 | **lossless-traffic-class**（*integer array*：0..7；默认：**auto**） | 无损流量类别列表。 |
 | **wred-threshold**（*low \| medium \| high*；默认：**medium**） | 共享队列上限（`queueX-shared-packet-cap` 或 `queueX-shared-byte-cap`）之上发生随机丢弃的数据包相对数量。该阈值仅适用于启用了[加权随机早期检测](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)（**wred=yes**）且使用共享缓冲区的队列（**use-shared-buffers=yes**）。队列缓冲区填充水平越高，数据包丢弃概率越大。*low* 阈值表示随机尾部丢弃开始得更晚；*high* 则表示开始得更早。 |
 
-### QoS Monitor
+### QoS 监控 {#qos-monitor}
 
-**Command:**`/interface/ethernet/switch/qos/monitor`
+**命令：**`/interface/ethernet/switch/qos/monitor`
 
-#### Example
+#### 示例 {#example}
 
 ```ros
 [admin@crs312] /interface/ethernet/switch/qos> monitor once
@@ -799,143 +800,143 @@ QoS 条目有两个主要标志指示器：
      lossless-pool-byte-use: 0 
 ```
 
-Monitors hardware QoS resources.
+监控硬件 QoS 资源。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **total-packet-cap** *(integer)* | Total packet capacity. The maximum number of hardware packet descriptors that the device can store in all queues. |
-| **total-packet-use** *(integer)* | Total packet usage. The current number of packet descriptors residing in the hardware memory. |
-| **total-byte-cap** *(byte)* | Total tx memory capacity. |
-| **total-byte-use** *(byte)* | Total tx memory usage. The current number of bytes occupied by the packets in all tx queues. |
-| **multicast-packet-cap***(integer)* | Multicast packet capacity. The maximum number of hardware packet descriptors that can be used by multicast/broadcast traffic. Depends on the **multicast-buffers** setting. |
-| **multicast-packet-use** *(integer)* | Multicast packet usage. The hardware makes a copy of the packet descriptor for each multicast destination. |
-| **mirror-ingress-packet-cap** *(integer)* | Ingress mirror packet capacity. The maximum number of hardware packet descriptors that can be used by ingress mirrored traffic. Depends on the **mirror-buffers** setting. |
-| **mirror-ingress-packet-use** *(integer)* | Ingress mirror packet usage. |
-| **mirror-ingress-byte-cap** *(byte)* | Ingress mirror byte capacity. Depends on the **mirror-buffers** setting. |
-| **mirror-ingress-byte-use** *(byte)* | Ingress mirror byte usage. |
-| **mirror-egress-packet-cap** *(integer)* | Egress mirror packet capacity. The maximum number of hardware packet descriptors that can be used by egress mirrored traffic. Depends on the **mirror-buffers** setting. |
-| **mirror-egress-packet-use** *(integer)* | Egress mirror packet usage. |
-| **mirror-egress-byte-cap** *(byte)* | Egress mirror byte capacity. Depends on the **mirror-buffers** setting. |
-| **mirror-egress-byte-use** *(byte)* | Egress mirror byte usage. |
-| **shared-packet-cap** *(integer)* | Shared packet capacity. The maximum number of hardware packet descriptors that can be shared between ports and tx queues. Depends on the **shared-buffers** setting. |
-| **shared-packet-use** *(integer)* | Shared packet usage. The current number of shared packet descriptors used by all tx queues. |
-| **shared-byte-cap** *(byte)* | Shared tx memory capacity. Depends on the **shared-buffers** setting. |
-| **shared-byte-use** *(byte)* | Shared tx memory usage. The current number of shared buffers occupied by the packets in all tx queues. |
-| **lossy-pool-packet-cap**(integer) | Shared packet capacity of the lossy pool. The field is omitted if the device does not support multiple shared pools. |
-| **lossy-pool-packet-use (integer)** | Shared packet usage of the lossy pool. The field is omitted if the device does not support multiple shared pools. |
-| **lossless-pool-packet-cap (integer)** | Shared packet capacity of the lossless pool. The field is omitted if the device does not support multiple shared pools. |
-| **lossless-pool-packet-use (integer)** | Shared packet usage of the lossless pool. The field is omitted if the device does not support multiple shared pools. |
-| **wred-packet-cap** *(integer)* | The maximum packet count that a queue can use above the shared cap (`queueX-shared-packet-cap` in `/in/eth/sw/qos/port/print usage`) to trigger a random tail drop. For example, if `queue1-shared-packet-cap=3072` and `wred-packet-cap=512`, WRED triggers when `queue1-packet-use` exceeds 3072, reaching 100% drop rate at 3072+512=3584 packets. |
-| **wred-byte-cap** *(integer)* | The maximum byte count that a queue can use above the shared cap (`queueX-shared-byte-cap`) to trigger a random tail drop. For example, if `queue1-shared-byte-cap=768KiB` and `wred-byte-cap=128KiB`, WRED triggers when `queue1-packet-use` exceeds 768KiB, reaching 100% drop rate at 768+128=896KiB. |
+| **total-packet-cap** *(integer)* | 数据包总容量。该设备可在所有队列中存储的硬件数据包描述符的最大数量。 |
+| **total-packet-use** *(integer)* | 数据包总使用量。当前驻留在硬件内存中的数据包描述符数量。 |
+| **total-byte-cap** *(byte)* | 发送内存总容量。 |
+| **total-byte-use** *(byte)* | 发送内存总使用量。所有发送队列中的数据包当前占用的字节数。 |
+| **multicast-packet-cap***(integer)* | 组播数据包容量。组播/广播流量可使用的硬件数据包描述符的最大数量。取决于 **multicast-buffers** 设置。 |
+| **multicast-packet-use** *(integer)* | 组播数据包使用量。硬件会为每个组播目标复制一份数据包描述符。 |
+| **mirror-ingress-packet-cap** *(integer)* | 入向镜像数据包容量。入向镜像流量可使用的硬件数据包描述符的最大数量。取决于 **mirror-buffers** 设置。 |
+| **mirror-ingress-packet-use** *(integer)* | 入向镜像数据包使用量。 |
+| **mirror-ingress-byte-cap** *(byte)* | 入向镜像字节容量。取决于 **mirror-buffers** 设置。 |
+| **mirror-ingress-byte-use** *(byte)* | 入向镜像字节使用量。 |
+| **mirror-egress-packet-cap** *(integer)* | 出向镜像数据包容量。出向镜像流量可使用的硬件数据包描述符的最大数量。取决于 **mirror-buffers** 设置。 |
+| **mirror-egress-packet-use** *(integer)* | 出向镜像数据包使用量。 |
+| **mirror-egress-byte-cap** *(byte)* | 出向镜像字节容量。取决于 **mirror-buffers** 设置。 |
+| **mirror-egress-byte-use** *(byte)* | 出向镜像字节使用量。 |
+| **shared-packet-cap** *(integer)* | 共享数据包容量。可在端口和发送队列之间共享的硬件数据包描述符的最大数量。取决于 **shared-buffers** 设置。 |
+| **shared-packet-use** *(integer)* | 共享数据包使用量。所有发送队列当前使用的共享数据包描述符数量。 |
+| **shared-byte-cap** *(byte)* | 共享发送内存容量。取决于 **shared-buffers** 设置。 |
+| **shared-byte-use** *(byte)* | 共享发送内存使用量。所有发送队列中的数据包当前占用的共享缓冲区数量。 |
+| **lossy-pool-packet-cap**(integer) | 有损池的共享数据包容量。如果设备不支持多个共享池，则省略该字段。 |
+| **lossy-pool-packet-use (integer)** | 有损池的共享数据包使用量。如果设备不支持多个共享池，则省略该字段。 |
+| **lossless-pool-packet-cap (integer)** | 无损池的共享数据包容量。如果设备不支持多个共享池，则省略该字段。 |
+| **lossless-pool-packet-use (integer)** | 无损池的共享数据包使用量。如果设备不支持多个共享池，则省略该字段。 |
+| **wred-packet-cap** *(integer)* | 队列可在共享上限（`/in/eth/sw/qos/port/print usage` 中的 `queueX-shared-packet-cap`）之上使用、以触发随机尾部丢弃的最大数据包数量。例如，如果 `queue1-shared-packet-cap=3072` 且 `wred-packet-cap=512`，则当 `queue1-packet-use` 超过 3072 时触发 WRED，并在 3072+512=3584 个数据包时达到 100% 丢弃率。 |
+| **wred-byte-cap** *(integer)* | 队列可在共享上限（`queueX-shared-byte-cap`）之上使用、以触发随机尾部丢弃的最大字节数。例如，如果 `queue1-shared-byte-cap=768KiB` 且 `wred-byte-cap=128KiB`，则当 `queue1-packet-use` 超过 768KiB 时触发 WRED，并在 768+128=896KiB 时达到 100% 丢弃率。 |
 
-### QoS Profile
+### QoS 配置文件 {#qos-profile}
 
-**Sub-menu:** `/interface/ethernet/switch/qos/profile`
+**子菜单：** `/interface/ethernet/switch/qos/profile`
 
-QoS profiles determine priority field values (PCP, DSCP) for the forwarded/routed packets. Congestion avoidance/resolution is based on QoS profiles. Each packet gets a QoS profile assigned based on the ingress switch port QoS settings (see `/in/eth/sw/port`).
+QoS 配置文件决定转发/路由数据包的优先级字段值（PCP、DSCP）。拥塞避免/解除基于 QoS 配置文件。每个数据包根据入方向交换机端口的 QoS 设置（参见 `/in/eth/sw/port`）被分配一个 QoS 配置文件。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| ****color**** (*green \| yellow \| red*; Default: **green**) | Traffic color for color-aware drop precedence management. Leave the default value (green) for color-blind drop precedence management. |
-| ****dscp**** (*integer: 0..63*; Default: **0**) | IPv4/IPv6 DSCP field value for the egress packets assigned to the QoS profile. |
-| **name** (*string*; Default: ) | The user-defined name of the QoS profile. |
-| **pcp** (*integer: 0..7*; Default: **0**) | VLAN priority value (IEEE 802.1q PCP - Priority Code Point). Used only if the egress packets assigned to the QoS profile are VLAN-tagged (have the 802.1q header). The value can be further altered via the QoS Egress Map. |
-| **traffic-class** (*integer: 0..7*; Default: **0**) | The traffic class determines the packet priority and the egress queue (see **tx-manager**). The queue number is usually the same as the traffic class (packets with tc0 go into queue0, tc1 - queue1, ... tc7 - queue7). Unlike pcp, where 0 means the default priority but 1 - the lowest one (and further customizable), traffic classes are strictly ordered. TC0 always selects the lowest priority, etc. |
-| ******automap******(yes*\| no*; Default: **yes**) | Automatically maps packets with matching PCP or DSCP values to this QoS profile. Only applies to **trusted** ports. |
+| ****color**** (*green \| yellow \| red*；默认值：**green**) | 用于颜色感知丢弃优先级管理的流量颜色。若要进行颜色盲（color-blind）丢弃优先级管理，请保留默认值（green）。 |
+| ****dscp**** (*integer: 0..63*；默认值：**0**) | 分配给该 QoS 配置文件的出方向数据包的 IPv4/IPv6 DSCP 字段值。 |
+| **name** (*string*；默认值：) | 用户自定义的 QoS 配置文件名称。 |
+| **pcp** (*integer: 0..7*；默认值：**0**) | VLAN 优先级值（IEEE 802.1q PCP - Priority Code Point）。仅在分配给该 QoS 配置文件的出方向数据包带 VLAN 标签（具有 802.1q 头部）时使用。该值可通过 QoS Egress Map 进一步修改。 |
+| **traffic-class** (*integer: 0..7*；默认值：**0**) | 流量类别决定数据包优先级和出方向队列（参见 **tx-manager**）。队列编号通常与流量类别相同（tc0 的数据包进入 queue0，tc1 进入 queue1，……tc7 进入 queue7）。与 pcp 不同（pcp 中 0 表示默认优先级，而 1 表示最低优先级，且可进一步自定义），流量类别是严格排序的。TC0 始终选择最低优先级，依此类推。 |
+| ******automap******(yes*\| no*；默认值：**yes**) | 自动将 PCP 或 DSCP 值匹配的数据包映射到该 QoS 配置文件。仅适用于 **trusted** 端口。 |
 
-### QoS Mapping
+### QoS 映射 {#qos-mapping}
 
-**Sub-menu:** `/interface/ethernet/switch/qos/map`
+**子菜单：** `/interface/ethernet/switch/qos/map`
 
-Priority-to-profile mapping table(-s) for trusted packets. All switch chips have one built-in map - **default**. In addition, some models allow the user to define custom mapping tables and assign different maps to various switch ports via the **qos-map** property:
+用于可信数据包的优先级到配置映射表（一个或多个）。所有交换芯片都有一个内置映射表，即 **default**。此外，某些型号允许用户定义自定义映射表，并通过 **qos-map** 属性将不同的映射表分配给各个交换机端口：
 
-- Devices based on **Marvell Prestera **98DX224S, 98DX226S****, or ****98DX3236**** switch chip models support only one map - default.
-- Devices based on **Marvell Prestera 98DX8xxx**, **98DX4xxx** switch chips, or **98DX325x** model devices support up to 12 maps (the default + 11 user-defined).
+- 基于 **Marvell Prestera **98DX224S, 98DX226S**** 或 ****98DX3236**** 交换芯片型号的设备仅支持一个映射表，即 default。
+- 基于 **Marvell Prestera 98DX8xxx**、**98DX4xxx** 交换芯片或 **98DX325x** 型号的设备最多支持 12 个映射表（默认映射表 + 11 个用户定义映射表）。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **name** (*string*; Default: ) | The user-defined name of the mapping table. |
+| **name**（*string*；默认值：） | 映射表的用户定义名称。 |
 
 #### `VLAN Map`
 
-**Sub-menu:** `/interface/ethernet/switch/qos/map/vlan`
+**子菜单：** `/interface/ethernet/switch/qos/map/vlan`
 
-Matches VLAN priorities (802.1p PCP/DEI fields) to QoS profiles. By default, all values are matched to the default QoS profile.
+将 VLAN 优先级（802.1p PCP/DEI 字段）匹配到 QoS 配置文件。默认情况下，所有值均匹配到默认 QoS 配置文件。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| ****dei-only**** (yes *\| no*; Default: **no**) | Maps only packets with DEI (formerly CFI) bit set in the VLAN header. |
-| **map** (*name*; Default: **default**) | The name of the mapping table. |
-| **profile** (*name*; Default: ) | The name of the QoS profile to assign to the matched packets. |
-| **pcp** (*range: 0..7*; Default: **0**) | VLAN priority (PCP) value(-s) for the lookup. |
+| ****dei-only****（yes *\| no*；默认值：**no**） | 仅映射 VLAN 头中设置了 DEI（原 CFI）位的数据包。 |
+| **map**（*name*；默认值：**default**） | 映射表的名称。 |
+| **profile**（*name*；默认值：） | 要分配给匹配数据包的 QoS 配置文件名称。 |
+| **pcp**（*range: 0..7*；默认值：**0**） | 用于查找的 VLAN 优先级（PCP）值。 |
 
-#### DSCP Map
+#### DSCP 映射 {#dscp-map}
 
-**Sub-menu:** `/interface/ethernet/switch/qos/map/ip`
+**子菜单：** `/interface/ethernet/switch/qos/map/ip`
 
-Matches DSCP values to QoS profiles.
+将 DSCP 值与 QoS 配置文件进行匹配。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **dscp** (*range: 0..63*; Default: **0**) | DSCP value(-s) for the lookup. |
-| **map** (*name*; Default: **default**) | The name of the mapping table. If not set, the standard (built-in) mapping table gets altered. |
-| **profile** (*name*; Default: ) | The name of the QoS profile to assign to the matched packets. |
+| **dscp** (*range: 0..63*; Default: **0**) | 用于查找的 DSCP 值。 |
+| **map** (*name*; Default: **default**) | 映射表的名称。如果未设置，则修改标准（内置）映射表。 |
+| **profile** (*name*; Default: ) | 要分配给匹配数据包的 QoS 配置文件名称。 |
 
-### Transmission Manager
+### 传输管理器 {#transmission-manager}
 
-**Sub-menu:** `/interface/ethernet/switch/qos/tx-manager`
+**子菜单：** `/interface/ethernet/switch/qos/tx-manager`
 
-Transmission (Tx) Manager controls packet enqueuing for transmission and packet tx order. Different switch ports can be assigned to different Tx managers. The maximum number of hardware Tx managers depends on the switch chip model.
+Tx Manager 控制发送时的数据包入队以及数据包的发送顺序。不同的交换机端口可以分配到不同的 Tx Manager。硬件 Tx Manager 的最大数量取决于交换机芯片型号。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **name** (*string*; Default: ) | The user-defined name of the Tx Manager |
-| **queue-buffers***(percent: 0%..100% \| bytes \| auto;*Default:**auto**) | The total number of hardware Tx buffers allocated to all ports linked to this Tx Manager. Any value but **auto** is NOT scaled by the number of ports. For example, if queue-buffers=30%, and there are 3 ports using this Tx Manager, each respective port receives 10% of the total available resources. Adding two more ports to the Tx Manager drops per-port buffers down to 6% (30/5). |
+| **name** (*string*; Default: ) | Tx Manager 的用户自定义名称 |
+| **queue-buffers***(percent: 0%..100% \| bytes \| auto;*Default:**auto**) | 分配给链接到该 Tx Manager 的所有端口的硬件 Tx 缓冲区总数。除 **auto** 以外的任何值都不会按端口数量缩放。例如，若 queue-buffers=30%，且有 3 个端口使用该 Tx Manager，则每个端口获得可用资源总量的 10%。再向该 Tx Manager 添加两个端口后，每端口缓冲区降至 6%（30/5）。 |
 
 :::info
-Port status has no effect on the allocated resources. Running ports receive the same amount of queue buffers as disconnected or disabled ones if all of them are assigned to the same Tx Manager.
+端口状态对已分配的资源没有影响。如果所有端口都分配到同一个 Tx Manager，则运行中的端口与断开连接或已禁用的端口获得的队列缓冲区数量相同。
 :::
 
-#### Transmission Queue Scheduler
+#### 发送队列调度器 {#transmission-queue-scheduler}
 
-**Sub-menu:** `/interface/ethernet/switch/qos/tx-manager/queue`
+**子菜单：** `/interface/ethernet/switch/qos/tx-manager/queue`
 
-Each port has eight Tx queues. The assigned Tx Manager controls packet enqueuing and schedules transmission orders. Each queue can have either strict priority (where packets with the highest traffic class are always transmitted first) or be grouped together for a weighted round-robin tx schedule.
+每个端口有八个 Tx 队列。指定的 Tx Manager 控制数据包入队并调度发送顺序。每个队列可设为严格优先级（流量类别最高的数据包始终优先发送），也可与其他队列组合，采用加权轮询 Tx 调度。
 
-Creating a Tx Manager automatically creates all eight respective queue schedulers.
+创建 Tx Manager 会自动创建全部八个对应的队列调度器。
 
 :::danger
-Changing any properties of Tx manager or queues completely halts traffic enqueueing and transmission during the offload process. Temporary packet loss is expected while the device is forwarding traffic.
+在 offload 过程中，更改 Tx Manager 或队列的任何属性都会完全停止流量入队和发送。设备转发流量期间预计会出现临时丢包。
 :::
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **tx-manager** (*name*; *read-only*) | The linked Tx Manager |
-| **traffic-class** (*integer: 0..7*;  *read-only*) | The traffic class (tc0..tc7) and the respective port queue (queue0..queue7) that the scheduler controls. |
-| **schedule**(*strict-priority \| high-priority-group \| low-priority-group* ) | <ul><li><strong>strict-priority</strong> - packets in the respective queue are always scheduled before moving to lower traffic classes. Packets with lower traffic classes are not transmitted until the current queue is empty.</li><li><strong>high-priority-group</strong> - all queues in the group are scheduled together by using a weighted round-robin principle. For example, if TC5 has weight 4, TC4 - 3, and TC3 - 2, then the scheduler transmits 4 packets from queue5, 3 packets from Q4, and 2 packets from Q3 in a single round. To achieve lower latency, each round is "sliced" between all queues in the group. In other words, the packet order in each round of the above example is "Q5, Q4, Q3, Q5, Q4, Q3, Q5, Q4, Q5".</li><li><strong>low-priority-group</strong> - similar logic to the high-priority-group, but the low-priority-group is scheduled only when all queues in the high-priority-group are empty.</li></ul> |
-| **weight** *(integer: 0..255;* Default: **1**) | The weight value for the traffic class if it is a member of a schedule group. The field is not used in the case of a strict priority schedule. |
-| ****queue-buffers*****(percent: 0%..100% \| bytes \| auto;*Default:**auto**) | The number of hardware Tx buffers allocated to this queue. Any value but **auto** is NOT scaled by the number of ports, i.e., the value gets split on ports linked to the Tx Manager. When given in percent, it means percentage of the tx-manager's queue-buffers value. |
-| ****use-shared-buffers**** *(yes \| no)* | Allow the queue to use the shared buffer pool when **queue-buffers**are full. If the queue is full and the shared buffers are disabled, the packet gets dropped. If the shared buffers are enabled, the queue may use up to **shared-packet-cap** or **shared-poolX-packet-cap** (see [QoS Settings](#qos-settings) for details) packets from the shared pool. |
-| ****wred****(*yes \| no*; Default: **no)** | Enables/disables [Weighted Random Early Detection](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred) for the given queue. |
-| *****ecn (******yes \| no; Default: **no**)* | Enables/disables [ECN marking](http://help.mikrotik.com#ecn) of the transmitted packets. |
-| ****wred-actual****(*yes \| no*;  read-only) | The actual WRED value. |
-| ****ecn-actual**** (*yes \| no*;  read-only) | The actual ECN value. |
+| **tx-manager**（*name*；*read-only*） | 关联的 Tx Manager |
+| **traffic-class**（*integer: 0..7*；*read-only*） | 调度器所控制的流量类别（tc0..tc7）及相应的端口队列（queue0..queue7）。 |
+| **schedule**（*strict-priority \| high-priority-group \| low-priority-group*） | <ul><li><strong>strict-priority</strong>：相应队列中的数据包总是先被调度，然后才轮到更低的流量类别。在当前队列为空之前，不会发送具有更低流量类别的数据包。</li><li><strong>high-priority-group</strong>：该组内的所有队列按加权轮询原则一起调度。例如，若 TC5 的权重为 4、TC4 为 3、TC3 为 2，则调度器在一轮中从 queue5 发送 4 个数据包、从 Q4 发送 3 个、从 Q3 发送 2 个。为获得更低的时延，每一轮都会在该组的所有队列之间进行“切片”。换言之，上例中每一轮的数据包顺序为“Q5、Q4、Q3、Q5、Q4、Q3、Q5、Q4、Q5”。</li><li><strong>low-priority-group</strong>：逻辑与 high-priority-group 类似，但只有在 high-priority-group 中的所有队列都为空时，才会调度 low-priority-group。</li></ul> |
+| **weight** *（integer: 0..255；*默认值：**1**） | 当流量类别是某个调度组的成员时，该流量类别的权重值。在严格优先级调度的情况下不使用该字段。 |
+| **queue-buffers** *（percent: 0%..100% \| bytes \| auto；*默认值：**auto**） | 分配给该队列的硬件 Tx 缓冲区数量。除 **auto** 之外的任何值都不按端口数量缩放，即该值会在连接到 Tx Manager 的端口之间分摊。以百分比给出时，表示 tx-manager 的 queue-buffers 值的百分比。 |
+| **use-shared-buffers** *（yes \| no）* | 当 **queue-buffers** 已满时，允许该队列使用共享缓冲池。如果队列已满且共享缓冲区被禁用，数据包会被丢弃。如果启用了共享缓冲区，则该队列最多可从共享池中使用 **shared-packet-cap** 或 **shared-poolX-packet-cap** 个数据包（详见 [QoS 设置](#qos-settings)）。 |
+| **wred** *（yes \| no；*默认值：**no**） | 启用/禁用给定队列的[加权随机早期检测](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)。 |
+| ***ecn** *（**yes \| no；*默认值：**no**） | 启用/禁用所发送数据包的 [ECN 标记](http://help.mikrotik.com#ecn)。 |
+| **wred-actual** *（yes \| no；*read-only） | 实际的 WRED 值。 |
+| **ecn-actual** *（yes \| no；*read-only） | 实际的 ECN 值。 |
 
 :::danger
-On some device models, due to hardware limitations, enabling ECN on one queue turns on CE marking of ECN-capable packets on all queues. In such cases, `ecn-actual=yes` despite `ecn=no`.
+在某些设备型号上，受硬件限制，在一个队列上启用 ECN 会同时打开所有队列上支持 ECN 的数据包的 CE 标记。此时，尽管 `ecn=no`，仍为 `ecn-actual=yes`。
 :::
 
-### Priority-based Flow Control (PFC) {#priority-based-flow-control-pfc-1}
+### 基于优先级的流控（PFC） {#priority-based-flow-control-pfc-1}
 
-**Sub-menu:** `/interface/ethernet/switch/qos/priority-flow-control`
+**子菜单：** `/interface/ethernet/switch/qos/priority-flow-control`
 
-[PFC](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc-1) configuration is organized in profiles. Different switch ports can be assigned to different PFC profiles. The maximum number of hardware Tx managers depends on the switch chip model. The builtin profile named "**disabled**" cannot be changed.
+[PFC](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc-1) 配置按配置文件组织。不同交换机端口可分配至不同的 PFC 配置文件。硬件 Tx 管理器的最大数量取决于交换机芯片型号。名为“**disabled**”的内置配置文件无法更改。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **name** (*string*; Default: ) | The user-defined name of the PFC profile |
-| **pause-threshold** (*percent: 0%..100% \| bytes \| auto;* Default: **auto)** | Transmits a pause frame (XOFF) when the total size of enqueued packets reaches this threshold. Enqueued packets are counted per ingress port. Applies only when **tx=yes**. The value can be given either explicitly in bytes or percent of the respective shared pool size (**shared-poolX-byte-cap**). |
-| **resume-threshold** (*percent: 0%..100% \| bytes \| auto;* Default: **auto)** | Transmits a resume frame (XON) when the total size of enqueued packets drops down to this threshold. Enqueued packets are counted per ingress port. Applies only when **tx=yes**. The value can be given either explicitly in bytes or percent of the respective shared pool size (**shared-poolX-byte-cap**). |
-| ****rx**** (*yes \| no*; Default: **no)** | Enables receiving of PFC frames. The received PFC frame pauses the specific priority queues on the port that received the PFC frame for the duration specified by the PFC frame. Disabling rx disables queue pausing. |
-| **traffic-class** (*integer array: 0..7*) | The list of PFC-enabled traffic classes. |
-| **tx** (*yes \| no*; Default: **no)** | Enables transmission of PFC frames. |
+| **name** (*string*；默认值：) | PFC 配置文件的用户自定义名称 |
+| **pause-threshold** (*percent: 0%..100% \| bytes \| auto*；默认值：**auto**) | 当入队数据包的总大小达到此阈值时，发送暂停帧（XOFF）。入队数据包按入端口分别计数。仅在 **tx=yes** 时适用。该值既可显式以字节为单位指定，也可按相应共享池大小（**shared-poolX-byte-cap**）的百分比指定。 |
+| **resume-threshold** (*percent: 0%..100% \| bytes \| auto*；默认值：**auto**) | 当入队数据包的总大小降至该阈值时，发送恢复帧（XON）。入队数据包按入端口分别计数。仅在 **tx=yes** 时适用。该值既可显式以字节为单位指定，也可按相应共享池大小（**shared-poolX-byte-cap**）的百分比指定。 |
+| **rx** (*yes \| no*；默认值：**no**) | 启用接收 PFC 帧。收到的 PFC 帧会使接收该帧的端口上的特定优先级队列暂停，暂停时长由该 PFC 帧指定。禁用 rx 会禁用队列暂停。 |
+| **traffic-class** (*integer array: 0..7*) | 启用 PFC 的流量类别列表。 |
+| **tx** (*yes \| no*；默认值：**no**) | 启用发送 PFC 帧。 |

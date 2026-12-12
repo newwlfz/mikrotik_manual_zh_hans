@@ -27,6 +27,11 @@
    "key": "RADIUS",
    "original": "RADIUS",
    "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "SwOS",
+   "original": "SwOS",
+   "reason": "model-kept-proper-noun"
   }
  ],
  "labels": []

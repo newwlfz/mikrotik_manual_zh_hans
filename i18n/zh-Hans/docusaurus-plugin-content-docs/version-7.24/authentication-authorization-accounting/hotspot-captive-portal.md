@@ -7,7 +7,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T13:08:44.253Z"
+translated_at: "2026-12-12T13:39:24.476Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -335,7 +335,7 @@ add dst-host=:^www.example.com path=":/test\$"
 | **dst-port** (*integer*; Default: ) | 客户端向其发送请求的 TCP 端口号 |
 | **protocol** (*integer \| string*; Default: ) | IP 协议 |
 
-## IP Binding
+## IP 绑定 {#ip-binding}
 
 **子菜单：** `/ip/hotspot/ip-binding`
 
@@ -390,7 +390,7 @@ MAC cookie 是一项 HotSpot 功能，旨在提升智能手机、笔记本电脑
 - 如果 mac-cookie 登录失败。
 - 如果服务器检测到主机表中存在不止一个具有相同 mac-address 的条目。
 
-### Properties of the HotSpot API JSON (RFC 7710)
+### HotSpot API JSON (RFC 7710) 的属性 {#properties-of-the-hotspot-api-json-rfc-7710}
 
 基于文档中提供的 `api.json` 模板，以下是用于向客户端设备传达强制门户状态的各属性说明：
 
