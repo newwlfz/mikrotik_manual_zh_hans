@@ -1,86 +1,103 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T203522Z-ca3966",
- "started_at": "2026-12-12T20:35:22.400Z",
- "started_ms": 1797107722400,
+ "run_id": "20261212T210452Z-f8449f",
+ "started_at": "2026-12-12T21:04:52.232Z",
+ "started_ms": 1797109492232,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797109222400,
- "deadline": "2026-12-12T21:00:22.400Z",
+ "deadline_ms": 1797110992232,
+ "deadline": "2026-12-12T21:29:52.232Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T20:59:47.277Z",
- "stopped_ms": 1797109187277,
- "elapsed_ms": 1464877,
- "headroom_ms": 35123,
+ "finished_at": "2026-12-12T21:28:57.597Z",
+ "stopped_ms": 1797110937597,
+ "elapsed_ms": 1445365,
+ "headroom_ms": 54635,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/iot/modbus/transceive.md",
-  "page_index": 52
+  "file_rel": "bridging-and-switching.md",
+  "page_index": 69
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/user-manager.md",
+  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
-  "docs-7.24/authentication-authorization-accounting/radius.md",
-  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-  "docs-7.24/bridging-and-switching/switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/swos/css610.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+  "docs-7.24/authentication-authorization-accounting/radius.md",
+  "docs-7.24/bridging-and-switching/switch-chip-features.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+  "docs-7.24/bridging-and-switching/swos/css610.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/cli-reference/iot/bluetooth/connections/async-data.md",
-  "docs-7.24/cli-reference/iot/bluetooth/connections/connect.md",
-  "docs-7.24/cli-reference/iot/bluetooth/connections/characteristics.md",
-  "docs-7.24/cli-reference/iot/bluetooth/connections/read.md",
-  "docs-7.24/cli-reference/iot/bluetooth/connections/disconnect.md",
-  "docs-7.24/cli-reference/iot/bluetooth/connections/subscribe.md",
-  "docs-7.24/cli-reference/iot/bluetooth/connections/unsubscribe.md",
-  "docs-7.24/cli-reference/iot/bluetooth/connections/write-no-resp.md",
-  "docs-7.24/cli-reference/iot/bluetooth/connections/write.md",
-  "docs-7.24/cli-reference/iot/bluetooth/peripheral-devices.md",
-  "docs-7.24/cli-reference/iot/bluetooth/connections.md",
-  "docs-7.24/cli-reference/iot/bluetooth/decode-ad.md",
-  "docs-7.24/cli-reference/iot/bluetooth/scanners/advertisements/clear.md",
-  "docs-7.24/cli-reference/iot/bluetooth/reset-counters.md",
-  "docs-7.24/cli-reference/iot/bluetooth/scanners/advertisements.md",
-  "docs-7.24/cli-reference/iot/bluetooth/scanners.md",
-  "docs-7.24/cli-reference/iot/bluetooth.md",
-  "docs-7.24/cli-reference/iot/bluetooth/whitelist.md",
-  "docs-7.24/cli-reference/iot/gpio/analog.md",
-  "docs-7.24/cli-reference/iot/gpio.md",
-  "docs-7.24/cli-reference/iot/lora/netid.md",
-  "docs-7.24/cli-reference/iot/lora/joineui.md",
-  "docs-7.24/cli-reference/iot/gpio/digital.md",
-  "docs-7.24/cli-reference/iot/lora/channels.md",
-  "docs-7.24/cli-reference/iot/lora/reset-devices.md",
-  "docs-7.24/cli-reference/iot/lora/radios.md",
-  "docs-7.24/cli-reference/iot/lora/servers.md",
-  "docs-7.24/cli-reference/iot/lora/servers/reset-servers.md",
-  "docs-7.24/cli-reference/iot/lora/traffic/options.md",
-  "docs-7.24/cli-reference/iot/lora/traffic.md",
-  "docs-7.24/cli-reference/iot/lora.md",
-  "docs-7.24/cli-reference/iot/lora/traffic/clear.md",
-  "docs-7.24/cli-reference/iot/lora/send.md",
-  "docs-7.24/cli-reference/iot/modbus/security-rules.md",
-  "docs-7.24/cli-reference/iot/modbus.md",
-  "docs-7.24/cli-reference/iot/mqtt/brokers.md",
-  "docs-7.24/cli-reference/iot/modbus/read-holding-registers.md",
-  "docs-7.24/cli-reference/iot/modbus/transceive.md"
+  "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+  "docs-7.24/cli-reference/iot/mqtt/disconnect.md",
+  "docs-7.24/cli-reference/iot/mqtt/publish.md",
+  "docs-7.24/cli-reference/iot/mqtt/connect.md",
+  "docs-7.24/cli-reference/iot/mqtt/subscribe.md",
+  "docs-7.24/cli-reference/iot/mqtt/subscriptions/monitor-data.md",
+  "docs-7.24/cli-reference/iot/mqtt/subscriptions.md",
+  "docs-7.24/cli-reference/iot/mqtt/subscriptions/recv/clear.md",
+  "docs-7.24/cli-reference/iot/mqtt/subscriptions/recv.md",
+  "docs-7.24/cli-reference/iot/mqtt/unsubscribe.md",
+  "docs-7.24/cli-reference/iot/mqtt.md",
+  "docs-7.24/cli-reference/iot/wiliot/bluetooth-traffic.md",
+  "docs-7.24/cli-reference/iot/wiliot/bluetooth-traffic/clear.md",
+  "docs-7.24/cli-reference/iot/wiliot/disable.md",
+  "docs-7.24/cli-reference/iot/wiliot/clear.md",
+  "docs-7.24/cli-reference/iot/wiliot/enable.md",
+  "docs-7.24/cli-reference/iot/wiliot/mqtt-traffic/clear.md",
+  "docs-7.24/cli-reference/iot/wiliot/options.md",
+  "docs-7.24/cli-reference/iot/wiliot/mqtt-traffic.md",
+  "docs-7.24/cli-reference/iot/wiliot/servers/defaults.md",
+  "docs-7.24/cli-reference/iot/wiliot/servers.md",
+  "docs-7.24/cli-reference/iot/wiliot.md",
+  "docs-7.24/cli-reference/ip/address.md",
+  "docs-7.24/cli-reference/ip/arp.md",
+  "docs-7.24/cli-reference/ip/cloud/advanced.md",
+  "docs-7.24/cli-reference/ip/cloud/back-to-home-file/settings.md",
+  "docs-7.24/cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
+  "docs-7.24/cli-reference/ip/cloud/back-to-home-user.md",
+  "docs-7.24/cli-reference/ip/cloud/back-to-home-file.md",
+  "docs-7.24/cli-reference/ip/cloud/force-update.md",
+  "docs-7.24/cli-reference/ip/dhcp-client/option.md",
+  "docs-7.24/cli-reference/ip/dhcp-client/release.md",
+  "docs-7.24/cli-reference/ip/cloud.md",
+  "docs-7.24/cli-reference/ip/dhcp-client.md",
+  "docs-7.24/cli-reference/ip/dhcp-relay/monitor.md",
+  "docs-7.24/cli-reference/ip/dhcp-relay.md",
+  "docs-7.24/cli-reference/ip/dhcp-client/renew.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/alert/reset-alert.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/alert.md",
+  "docs-7.24/cli-reference/ip/dhcp-relay/reset-counters.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/config.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/lease/send-reconfigure.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/lease/make-static.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/lease/check-status.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/network.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/matcher.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/lease.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/option/sets.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/option.md",
+  "docs-7.24/cli-reference/ip/dhcp-server/setup.md",
+  "docs-7.24/cli-reference/ip/dhcp-server.md",
+  "docs-7.24/cli-reference/ip/dns/adlist/reload.md",
+  "docs-7.24/cli-reference/ip/dns/adlist.md",
+  "docs-7.24/cli-reference/ip/dns/cache/all.md",
+  "docs-7.24/cli-reference/ip/dns/adlist/pause.md",
+  "docs-7.24/bridging-and-switching.md"
  ],
- "completed_pages": 52,
+ "completed_pages": 69,
  "pending": {
-  "blocks": 62528,
+  "blocks": 62440,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4295,
-  "units": 65517,
+  "pages": 4245,
+  "units": 65429,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -95,7 +112,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12620,
+    "blocks": 12532,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23753,38 +23770,14 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 218,
+    "blocks": 180,
     "title": true,
     "sidebar_label": true,
     "description": false
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/connect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/disconnect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/iot/mqtt/publish.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/subscribe.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -23800,166 +23793,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/subscriptions/recv/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/subscriptions/recv.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/subscriptions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/unsubscribe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot/bluetooth-traffic/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot/bluetooth-traffic.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot/disable.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot/enable.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot/mqtt-traffic/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot/mqtt-traffic.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot/options.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot/servers/defaults.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot/servers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/wiliot.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/arp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/cloud/advanced.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/cloud/back-to-home-file/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/ip/cloud/back-to-home-file.md",
     "blocks": 1,
     "title": false,
@@ -23968,223 +23801,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/cloud/back-to-home-user.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/cloud/force-update.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/cloud.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-client/option.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-client/release.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/ip/dhcp-client/renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-relay/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-relay/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-relay.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/alert/reset-alert.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/alert.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/lease/check-status.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/lease/make-static.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/lease/send-reconfigure.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/lease.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/matcher.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/network.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/option/sets.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/option.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server/setup.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dhcp-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dns/adlist/pause.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dns/adlist/reload.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dns/adlist.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ip/dns/cache/all.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -34491,26 +34108,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 159,
-  "shard_entries": 2886,
-  "merged_entries": 2872
+  "shard_files": 169,
+  "shard_entries": 2973,
+  "merged_entries": 2958
  },
  "counts": {
-  "translated": 38,
-  "llm_translated": 38,
-  "tm_reused": 0,
+  "translated": 88,
+  "llm_translated": 87,
+  "tm_reused": 1,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T200527Z-716eb8",
+  "run_id": "20261212T203522Z-ca3966",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T20:05:27.248Z",
-  "finished_at": "2026-12-12T20:29:35.926Z",
+  "started_at": "2026-12-12T20:35:22.400Z",
+  "finished_at": "2026-12-12T20:59:47.277Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 29,
-  "tm_merged_entries": 2834
+  "translated": 38,
+  "tm_merged_entries": 2872
  }
 }

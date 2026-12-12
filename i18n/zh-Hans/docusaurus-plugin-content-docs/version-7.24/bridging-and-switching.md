@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T19:36:49.669Z"
+translated_at: "2026-12-12T21:04:52.066Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -688,7 +688,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
                       ether3   
 ```
 
-In case a certain IPv6 multicast group does not need to be snooped and it is desired for it to be flooded on all ports and VLANs, it is possible to create a static MDB entry on all VLANs and ports, including the bridge interface itself. Use the command below to create a static MDB entry for multicast group ff02::2 on all VLANs and ports (modify the `ports` setting for your particular setup):
+如果某个 IPv6 组播组不需要被侦听，并且希望将其泛洪到所有端口和 VLAN，则可以在所有 VLAN 和端口（包括网桥接口本身）上创建静态 MDB 条目。使用以下命令为组播组 ff02::2 在所有 VLAN 和端口上创建静态 MDB 条目（请根据实际环境修改 `ports` 设置）：
 
 ```ros
 /interface/bridge/mdb
@@ -713,37 +713,37 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
                    ether3     
 ```
 
-## Bridge Hardware Offloading
+## 网桥硬件卸载 {#bridge-hardware-offloading}
 
 ---
 
-It is possible to switch multiple ports together if a device has a built-in switch chip. While a bridge is a software feature that will consume CPU's resources, the bridge hardware offloading will allow you to use the built-in switch chip to forward packets at wire speed. This allows you to achieve higher throughput if configured correctly.
+如果设备带有内置交换芯片，就可以将多个端口组合在一起进行交换。网桥是一种会消耗 CPU 资源的软件功能，而网桥硬件卸载允许使用内置交换芯片以线速转发数据包。配置正确时，这有助于实现更高的吞吐量。
 
 ![HWoffloading_diagram](/img/8d426fcfc1794e99.webp)
 
-A packet that is received by one of the ports always passes through the switch logic first. Switch logic decides which ports the packet should be going to - usually based on the destination MAC address. Hardware-forwarded packets will not be visible to RouterOS (only statistics will show that a packet has passed through). This is because the packet was already processed by the switch chip and never reached the CPU.
+从某个端口接收到的数据包总是先经过交换逻辑。交换逻辑决定数据包应发往哪些端口，通常依据目的 MAC 地址。硬件转发的数据包在 RouterOS 中不可见（只有统计信息会显示数据包已通过）。这是因为数据包已由交换芯片处理，从未到达 CPU。
 
-Packets can be forwarded to the CPU via the switch CPU port for management access, routing, firewall rules, or traffic control. This requires configuration specific to your device and use case. Check the manual page for your specific device:
+数据包可通过交换机 CPU 端口转发到 CPU，用于管理访问、路由、防火墙规则或流量控制。这需要根据具体设备和应用场景进行配置。请查阅具体设备的手册页面：
 
 - [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)
 - [CRS1xx/2xx series switches](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)
 - [Non-CRS series switches](/docs/bridging-and-switching/switch-chip-features)
 
 :::danger
-Certain bridge and Ethernet port properties are directly related to switch chip settings. Changing such properties can trigger a **switch chip reset**, temporarily disabling all Ethernet ports. This must be taken into account whenever changing properties in production environments. Such properties include DHCP Snooping, IGMP Snooping, VLAN filtering, L2MTU, Flow Control, and others. The exact settings that can trigger a switch chip reset depend on the device's model.
+某些网桥和以太网端口属性与交换芯片设置直接相关。更改此类属性可能会触发 **交换芯片复位**，暂时禁用所有以太网端口。在生产环境中更改属性时，务必考虑这一点。此类属性包括 DHCP Snooping、IGMP Snooping、VLAN filtering、L2MTU、Flow Control 等。可触发交换芯片复位的具体设置取决于设备型号。
 :::
 
 :::warning
-[CRS1xx/2xx series switches](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches#multiple-switch-groups) support multiple hardware offloaded bridges per switch chip. All other devices support only one. Use `hw=yes/no` under `/interface/bridge/port` to select which bridge uses hardware offloading.
+[CRS1xx/2xx 系列交换机](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches#multiple-switch-groups)的每颗交换芯片支持多个硬件卸载网桥。其他所有设备仅支持一个。在 `/interface/bridge/port` 下使用 `hw=yes/no` 选择哪个网桥使用硬件卸载。
 :::
 
-The following tables list which bridge features are supported with hardware offloading (✓) or disable hardware offloading (✗) for each switch chip type:
+以下表格列出了每种交换芯片类型下，哪些网桥功能支持硬件卸载（✓），哪些会禁用硬件卸载（✗）：
 
-### MikroTik devices with Marvell Prestera Switch
+### 搭载 Marvell Prestera 交换芯片的 MikroTik 设备 {#mikrotik-devices-with-marvell-prestera-switch}
 
-For example: CRS3xx, CRS4xx, CRS5xx, CRS8xx, CCR2116, CCR2216, RDS2216. See [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features).
+例如：CRS3xx、CRS4xx、CRS5xx、CRS8xx、CCR2116、CCR2216、RDS2216。请参阅 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
 
-| Feature | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
@@ -756,34 +756,34 @@ For example: CRS3xx, CRS4xx, CRS5xx, CRS8xx, CCR2116, CCR2216, RDS2216. See [Mar
 | MLAG | ✓ |
 | Horizon | ✗ |
 
-¹ Only `mode=802.3ad` (LACP), `mode=balance-xor` (static LAG) and `mode=active-backup` bonding interfaces are hardware offloaded. Other modes do not support HW offloading. The switch always uses Layer2+Layer3+Layer4 for transmit hash policy, changing transmit hash policy has no effect.
+¹ 仅 `mode=802.3ad`（LACP）、`mode=balance-xor`（静态 LAG）和 `mode=active-backup` bonding 接口支持硬件卸载。其他模式不支持硬件卸载。交换机始终使用 Layer2+Layer3+Layer4 作为发送哈希策略，更改发送哈希策略不会产生任何效果。
 
 ### 88E6393X, 88E6191X, 88E6190
 
-For example: RB5009 series, L009 series, CCR2004-16G-2S+. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
+例如：RB5009 系列、L009 系列、CCR2004-16G-2S+。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| Feature | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
-| VLAN Filtering¹ | ✓ |
-| IGMP Snooping² | ✓ |
-| DHCP Snooping² | ✓ |
+| VLAN 过滤¹ | ✓ |
+| IGMP 侦听² | ✓ |
+| DHCP 侦听² | ✓ |
 | Bonding³ | ✓ |
-| DHCPv6 Snooping | ✗ |
+| DHCPv6 侦听 | ✗ |
 | RA Guard | ✗ |
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Does not support `ether-type=0x88a8` or `ether-type=0x9100` (only default `ether-type=0x8100` is supported). No `tag-stacking=yes` support. Using these features disables HW offload.  
-² No QinQ support, only the first VLAN tag is parsed. Double-tagged DHCP or IGMP packets may be processed incorrectly.  
-³ Only `mode=802.3ad` (LACP), `mode=balance-xor` (static LAG) and `mode=active-backup` bonding interfaces are hardware offloaded. Other modes do not support HW offloading. Limited to Layer2 transmit hash, changing transmit hash policy has no effect.
+¹ 不支持 `ether-type=0x88a8` 或 `ether-type=0x9100`（仅支持默认的 `ether-type=0x8100`）。不支持 `tag-stacking=yes`。使用这些功能会禁用硬件卸载。  
+² 不支持 QinQ，仅解析第一个 VLAN 标签。带双标签的 DHCP 或 IGMP 数据包可能会被错误处理。  
+³ 仅 `mode=802.3ad`（LACP）、`mode=balance-xor`（静态 LAG）和 `mode=active-backup` bonding 接口支持硬件卸载。其他模式不支持硬件卸载。仅限于 Layer2 发送哈希，更改发送哈希策略不会产生任何效果。
 
 ### MT7621, MT7531, EN7523, RTL8367
 
 For example: hEX S, hAP ax lite, hEX Refresh, RBM33G, RB4011, RB1100AHx4. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
 
-| Feature | HW Offload |
+| 功能 | HW Offload |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
@@ -796,13 +796,13 @@ For example: hEX S, hAP ax lite, hEX Refresh, RBM33G, RB4011, RB1100AHx4. See [S
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Does not support `ether-type=0x88a8` or `ether-type=0x9100` (only default `ether-type=0x8100` is supported). No `tag-stacking=yes` support. Using these features disables HW offload.
+¹ 不支持 `ether-type=0x88a8` 或 `ether-type=0x9100`（仅支持默认的 `ether-type=0x8100`）。不支持 `tag-stacking=yes`。使用这些功能会禁用 HW offload。
 
 ### CRS1xx/CRS2xx series
 
-For example: CRS105, CRS106, CRS109, CRS112, CRS125, CRS210, CRS212, CRS226. See [CRS1xx/2xx series switches](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches).
+例如：CRS105、CRS106、CRS109、CRS112、CRS125、CRS210、CRS212、CRS226。请参阅 [CRS1xx/2xx 系列交换机](/docs/bridging-and-switching/crs1xx-and-2xx-series-switches)。
 
-| Feature | HW Offload |
+| 功能 | HW Offload |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | IGMP Snooping¹ | ✓ |
@@ -815,13 +815,13 @@ For example: CRS105, CRS106, CRS109, CRS112, CRS125, CRS210, CRS212, CRS226. See
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Feature does not work properly in VLAN switching setups.
+¹ 该功能在 VLAN 交换配置中无法正常工作。
 
 ### QCA8337, Atheros8327, Atheros8316
 
 For example: RB3011, RB1100AHx2, RB850Gx2, cAP ac, wAP ac, Audience, mANTBox, CCR1009. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
 
-| Feature | HW Offload |
+| 功能 | HW Offload |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | DHCP Snooping¹ | ✓ |
@@ -834,13 +834,13 @@ For example: RB3011, RB1100AHx2, RB850Gx2, cAP ac, wAP ac, Audience, mANTBox, CC
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Feature does not work properly in VLAN switching setups.
+¹ 在 VLAN 交换配置中，该功能无法正常工作。
 
 ### Atheros8227, Atheros7240
 
 For example: hAP lite, hEX lite, PowerBox, wsAP ac lite, RBmAP2nD. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
 
-| Feature | HW Offload |
+| 功能 | HW Offload |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✗ |
@@ -857,27 +857,27 @@ For example: hAP lite, hEX lite, PowerBox, wsAP ac lite, RBmAP2nD. See [Switch C
 
 For example: hAP ax series, cAP ax, Chateau ax series, hAP be³ Media, CCR2004-1G-12S+2XS. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
 
-| Feature | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✗ |
 | MSTP | ✗ |
-| VLAN Filtering | ✗ |
-| IGMP Snooping | ✗ |
-| DHCP Snooping | ✗ |
-| DHCPv6 Snooping | ✗ |
+| VLAN 过滤 | ✗ |
+| IGMP 侦听 | ✗ |
+| DHCP 侦听 | ✗ |
+| DHCPv6 侦听 | ✗ |
 | RA Guard | ✗ |
-| Bonding | ✗ |
+| 绑定 | ✗ |
 | MLAG | ✗ |
 | Horizon | ✗ |
 
 :::danger
-Using `protocol-mode=none` on **IPQ-PPE** enables HW offloaded bridge and can cause issues.  
-It is recommended to use a non-HW offloaded bridge by keeping the default `protocol-mode=rstp` setting or by manually setting `hw=no` under `/interface/bridge/port`.
+在 **IPQ-PPE** 上使用 `protocol-mode=none` 会启用硬件卸载网桥，并可能导致问题。  
+建议保持默认的 `protocol-mode=rstp` 设置，或在 `/interface/bridge/port` 下手动设置 `hw=no`，以使用非硬件卸载网桥。
 :::
 
-### Example {#example-2}
+### 示例 {#example-2}
 
-The following example demonstrates how to configure port switching using a bridge with hardware offloading enabled. This configuration creates a bridge interface and adds multiple Ethernet interfaces as bridge ports. The `hw=yes` bridge port setting is used by default.
+以下示例演示如何使用启用了硬件卸载的网桥来配置端口交换。该配置会创建一个网桥接口，并将多个以太网接口添加为网桥端口。默认使用 `hw=yes` 网桥端口设置。
 
 ```ros
 /interface bridge
@@ -889,7 +889,7 @@ add bridge=bridge1 interface=ether4
 add bridge=bridge1 interface=ether5
 ```
 
-Verify that hardware offloading is active by checking the **H** flag in the bridge port table:
+检查网桥端口表中的 **H** 标志，以确认硬件卸载已启用：
 
 ```ros
 [admin@MikroTik] /interface/bridge/port/print 
@@ -902,42 +902,42 @@ Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6, FA
 3 H ether5     bridge1  yes  none     no       no          no              no          no          auto  auto               1  admit-all  
 ```
 
-## Bridge VLAN Filtering
+## 网桥 VLAN 过滤 {#bridge-vlan-filtering}
 
 ---
 
-Bridge VLAN Filtering enables VLAN-aware Layer 2 forwarding and allows VLAN tag modification within the bridge. This feature makes the bridge operate more like a traditional Ethernet switch and helps resolve Spanning Tree compatibility issues that can occur when VLAN interfaces are bridged. Configuring Bridge VLAN Filtering is highly recommended to comply with STP (IEEE 802.1D) and RSTP (IEEE 802.1W) standards, and it is mandatory to enable MSTP (IEEE 802.1s) support in RouterOS.
+网桥 VLAN 过滤支持 VLAN 感知的二层转发，并允许在网桥内修改 VLAN 标签。该功能使网桥的运行方式更接近传统以太网交换机，并有助于解决将 VLAN 接口加入网桥时可能出现的生成树兼容性问题。强烈建议配置网桥 VLAN 过滤，以符合 STP（IEEE 802.1D）和 RSTP（IEEE 802.1W）标准；在 RouterOS 中必须启用 MSTP（IEEE 802.1s）支持。
 
-The primary VLAN setting is `vlan-filtering`, which globally controls VLAN awareness and VLAN tag processing for the bridge. When `vlan-filtering` is set to `no`, the bridge ignores VLAN tags, operates in shared-VLAN-learning (SVL) mode, and cannot modify VLAN tags of packets. Enabling `vlan-filtering` activates all bridge VLAN-related functionality and switches to independent-VLAN-learning (IVL) mode. In addition to joining ports for Layer 2 forwarding, the bridge itself functions as an interface and therefore has a Port VLAN ID (pvid).
+VLAN 的主要设置是 `vlan-filtering`，它全局控制网桥的 VLAN 感知和 VLAN 标签处理。当 `vlan-filtering` 设置为 `no` 时，网桥会忽略 VLAN 标签，以共享 VLAN 学习（SVL）模式运行，并且无法修改数据包的 VLAN 标签。启用 `vlan-filtering` 会激活所有与网桥 VLAN 相关的功能，并切换为独立 VLAN 学习（IVL）模式。除了将端口加入二层转发之外，网桥本身也充当接口，因此具有端口 VLAN ID（pvid）。
 
 :::warning
-Currently, MikroTik devices with Marvell Prestera switch and RTL8367, 88E6393X, 88E6191X, 88E6190, MT7621, MT7531, and EN7523 switch chips (since RouterOS v7) can use bridge VLAN filtering and hardware offloading simultaneously. Other devices cannot utilize the benefits of a built-in switch chip when bridge VLAN filtering is enabled. These devices should be configured according to the method described in the Basic VLAN switching guide. Using an improper configuration method can cause throughput issues in your network.
+目前，配备 Marvell Prestera 交换机以及 RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531 和 EN7523 交换芯片的 MikroTik 设备（自 RouterOS v7 起）可以同时使用网桥 VLAN 过滤和硬件卸载。启用网桥 VLAN 过滤后，其他设备无法利用内置交换芯片的优势。这些设备应按照《Basic VLAN switching guide》中描述的方法进行配置。使用不当的配置方法可能会导致网络出现吞吐量问题。
 :::
 
-### Bridge VLAN Table
+### 网桥 VLAN 表 {#bridge-vlan-table}
 
-The Bridge VLAN table defines per-VLAN port membership and specifies the VLAN tag action for egress traffic. Ports configured as `tagged` transmit frames with their corresponding VLAN ID, while ports configured as `untagged` remove the VLAN tag before transmitting frames. Bridge ports with `frame-types` set to `admit-all` or `admit-only-untagged-and-priority-tagged` are automatically added as untagged ports for their configured PVID.
+网桥 VLAN 表定义每个 VLAN 的端口成员关系，并指定出站流量的 VLAN 标签操作。配置为 `tagged` 的端口会发送带有相应 VLAN ID 的帧，而配置为 `untagged` 的端口会在发送帧前移除 VLAN 标签。`frame-types` 设置为 `admit-all` 或 `admit-only-untagged-and-priority-tagged` 的网桥端口，会自动作为 untagged 端口添加到其配置的 PVID 中。
 
-**Sub-menu:** `/interface/bridge/vlan`
+**子菜单：** `/interface/bridge/vlan`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| <strong>bridge</strong> (<em>name</em>; Default: <strong>none</strong>) | The bridge interface to which this VLAN entry applies. |
-| <strong>disabled</strong> (<em>yes</em> | <em>no</em>; Default: <strong>no</strong>) |
-| <strong>tagged</strong> (<em>interface</em>; Default: <strong>none</strong>) | Interfaces or <a href="/docs/system-information-and-utilities/interface-lists">interface list</a> that transmit frames with a VLAN tag. This setting accepts comma-separated values, for example <code>tagged=ether1,ether2</code>. |
-| <strong>untagged</strong> (<em>interface</em>; Default: <strong>none</strong>) | Interfaces or <a href="/docs/system-information-and-utilities/interface-lists">interface list</a> that transmit frames without a VLAN tag. This setting accepts comma-separated values, for example <code>untagged=ether3,ether4</code>. |
-| <strong>vlan-ids</strong> (<em>integer 1..4094</em>; Default: <strong>1</strong>) | The VLAN ID or list of VLAN IDs for this port configuration. This setting accepts VLAN ID ranges as well as comma-separated values, for example <code>vlan-ids=100-115,120,122,128-130</code>. |
+| <strong>bridge</strong>（<em>name</em>；默认：<strong>none</strong>） | 此 VLAN 条目适用的网桥接口。 |
+| <strong>disabled</strong>（<em>yes</em> | <em>no</em>；默认：<strong>no</strong>） |
+| <strong>tagged</strong>（<em>interface</em>；默认：<strong>none</strong>） | 发送带有 VLAN 标签的帧的接口或 <a href="/docs/system-information-and-utilities/interface-lists">接口列表</a>。该设置接受逗号分隔的值，例如 <code>tagged=ether1,ether2</code>。 |
+| <strong>untagged</strong>（<em>interface</em>；默认：<strong>none</strong>） | 发送不带 VLAN 标签的帧的接口或 <a href="/docs/system-information-and-utilities/interface-lists">接口列表</a>。该设置接受逗号分隔的值，例如 <code>untagged=ether3,ether4</code>。 |
+| <strong>vlan-ids</strong>（<em>integer 1..4094</em>；默认：<strong>1</strong>） | 此端口配置的 VLAN ID 或 VLAN ID 列表。该设置既接受 VLAN ID 范围，也接受逗号分隔的值，例如 <code>vlan-ids=100-115,120,122,128-130</code>。 |
 
 :::danger
-The `vlan-ids` parameter can specify a set or range of VLANs, but this should only be used for tagged ports configurations. When multiple VLANs are specified for access ports configurations, tagged packets may be sent as untagged packets through the wrong access port, regardless of the PVID value.
+`vlan-ids` 参数可以指定 VLAN 集合或范围，但仅应将其用于带标签端口配置。当为接入端口配置指定多个 VLAN 时，无论 PVID 值如何，带标签数据包都可能通过错误的接入端口以不带标签数据包的形式发送。
 :::
 
 :::warning
-Ensure all required interfaces are added to the bridge VLAN table when using bridge VLAN filtering.
+使用网桥 VLAN 过滤时，确保所有必需的接口都已添加到网桥 VLAN 表。
 
-For routing functions to work properly on the same device through ports using bridge VLAN filtering, you must allow access to the bridge interface (this includes the switch-cpu port when hardware-offloaded VLAN filtering is used). This can be done manually by adding the bridge interface itself to the VLAN table as a tagged port. Since RouterOS v7.16, this is done automatically when adding a VLAN interface to a bridge with VLAN filtering enabled (a dynamic entry with the comment "added by vlan on bridge" appears under the `/interface/bridge/vlan` menu). Additional examples can be found in the inter-VLAN routing and management access sections.
+要使路由功能在同一设备上通过使用网桥 VLAN 过滤的端口正常工作，必须允许访问网桥接口（当使用硬件卸载的 VLAN 过滤时，这包括 switch-cpu 端口）。可以手动将网桥接口本身作为带标签端口添加到 VLAN 表来完成此操作。自 RouterOS v7.16 起，将 VLAN 接口添加到启用了 VLAN 过滤的网桥时，会自动完成此操作（在 `/interface/bridge/vlan` 菜单下会出现一条注释为“added by vlan on bridge”的动态条目）。更多示例请参阅 VLAN 间路由和管理访问章节。
 
-Since RouterOS 7.20, a dynamic tagged entry named "added by switch-cpu" is added when the same VLAN ID spans multiple switch chips or is used on both hardware and software ports.
+自 RouterOS 7.20 起，当同一 VLAN ID 跨越多个交换芯片，或同时用于硬件端口和软件端口时，会添加一条名为“added by switch-cpu”的动态带标签条目。
 :::
 
 :::danger
