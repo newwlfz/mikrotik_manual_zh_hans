@@ -7,7 +7,7 @@ tags:
   - 'management-access'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T19:36:49.669Z"
+translated_at: "2026-12-12T20:05:27.020Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
