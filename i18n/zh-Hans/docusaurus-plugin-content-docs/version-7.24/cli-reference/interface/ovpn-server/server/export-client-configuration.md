@@ -1,0 +1,26 @@
+---
+title: "export-client-configuration"
+source: https://manual.mikrotik.com/docs/7.24/cli-reference/interface/ovpn-server/server/export-client-configuration
+captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-12T18:34:49.558Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## interface/ovpn-server/server/export-client-configuration
+**类型：** 命令
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="server" typ="enum"></ArgTableRow>
+<ArgTableRow arg="server-address" typ="string">Public ip address or dns name clients will use to connect to this vpn server</ArgTableRow>
+<ArgTableRow arg="ca-certificate" typ="file">CA certificate used by client ovpn configuration</ArgTableRow>
+<ArgTableRow arg="client-certificate" typ="file">Client certificate used by client ovpn configuration</ArgTableRow>
+<ArgTableRow arg="client-cert-key" typ="file">Client private key used by client ovpn configuration</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="progress" typ="string"></ArgTableRow>
+</ArgTable>

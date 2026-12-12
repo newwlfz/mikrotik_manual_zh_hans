@@ -1,16 +1,17 @@
 ---
-title: "User Manager"
-description: 'User Manager in RouterOS provides centralized RADIUS authentication and authorization for services like DHCP, Hotspot, and PPP with support for multiple authentication methods. It includes customizable RADIUS attributes for tunnel configurations and session management, with licensing affecting active sessions.'
+title: "用户管理器"
+description: "RouterOS 中的 User Manager 为 DHCP、Hotspot 和 PPP 等服务提供集中式 RADIUS 认证与授权，并支持多种认证方式。它包含用于隧道配置和会话管理的可自定义 RADIUS 属性，且许可会影响活动会话。"
 tags:
   - 'radius'
   - 'authentication'
   - 'authorization'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T18:06:28.864Z"
+translated_at: "2026-12-12T18:34:49.558Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "用户管理器"
 ---
 
 ## 概述 {#overview}
@@ -449,7 +450,7 @@ set [find name=username] shared-users=1 attributes=Framed-IP-Address:192.168.1.4
 
 #### 为一组用户指定地址池 {#specifying-address-pool-for-a-group-of-users}
 
-We can group up multiple similar users and assign RADIUS attributes to all of them at once. First of all, create a new group:
+可以将多个相似的用户分组，并一次性为所有这些用户分配 RADIUS 属性。首先，创建一个新组：
 
 ```ros
 /user-manager/user/group
@@ -457,25 +458,24 @@ add name=location1 outer-auths=chap,eap-mschap2,eap-peap,eap-tls,eap-ttls,mschap
 inner-auths=peap-mschap2,ttls-chap,ttls-mschap1,ttls-mschap2,ttls-pap attributes=Framed-Pool:pool1
 ```
 
-The next step is to assign a user to the group:
+下一步是将用户分配到该组：
 
 ```ros
 /user-manager/user
  set [find name=username] group=location1
 ```
 
-In this case, an IP address from *pool1* will be assigned to the user upon authentication - make sure *pool1* is created on the NAS device.
+在这种情况下，用户通过认证后，将从 *pool1* 中为其分配一个 IP 地址。请确保已在 NAS 设备上创建 *pool1*。
 
-### Using TOTP (time-based one-time password) for user authentication
+### 使用 TOTP（基于时间的一次性密码）进行用户认证 {#using-totp-time-based-one-time-password-for-user-authentication}
 
-User Manager supports time-based authentication token addition to the user's password field that is regenerated every 30 seconds.
+User Manager 支持向用户密码字段添加基于时间的认证令牌，该令牌每 30 秒重新生成。
 
 :::danger
-OTP depends on the clock, so make sure time settings are configured correctly.
-
+OTP 依赖时钟，因此请确保时间设置已正确配置。
 :::
 
-TOTP works by having a shared secret on the supplicant (client) and the authentication server (User Manager). To configure TOTP on RouterOS, simply set the *otp-secret* for the user. For example:
+TOTP 的工作原理是在请求方（客户端）与认证服务器（User Manager）之间共享密钥。要在 RouterOS 上配置 TOTP，只需为用户设置 *otp-secret*。例如：
 
 ```ros
 /user-manager/user
@@ -483,56 +483,55 @@ set [find name=username] password=mypass otp-secret=mysecret
 
 ```
 
-To calculate the TOTP token on the supplicant side, many widely available applications can be used, for example, Google Authenticator or [https://totp.app/](https://totp.app/). Adding mysecret to the TOTP token generator will provide a new unique 6-digit code that must be added to the user password.
+要在请求方计算 TOTP 令牌，可使用许多广泛可用的应用程序，例如 Google Authenticator 或 [https://totp.app/](https://totp.app/)。将 mysecret 添加到 TOTP 令牌生成器后，会生成一个新的唯一 6 位代码，该代码必须添加到用户密码中。
 
 ![](/img/41241175d691e7c4.webp)
 
-The following example will accept the user's authentication with a calculated TOTP token added to the common password until a new TOTP token is generated.
+以下示例会在通用密码后附加计算得到的 TOTP 令牌来接受用户认证，直到生成新的 TOTP 令牌为止。
 
 ```text
 User-Name=username
 User-Password=mypass620872
 ```
 
-### Exporting user credentials
+### 导出用户凭据 {#exporting-user-credentials}
 
 #### **Printable login credentials for a single user**
 
-To generate a single user's printable voucher card, simply use the *generate-voucher* command. Specify the RouterOS ID number of the user or use the *find* command to specify a username. A template is already included in User Manager's installation available in the Files section of your device. You can customize the template for your needs.
+要生成单个用户的可打印凭据卡，只需使用 *generate-voucher* 命令。指定用户的 RouterOS ID 编号，或使用 *find* 命令指定用户名。User Manager 的安装中已包含一个模板，可在设备的 Files 部分中找到。可根据需要自定义该模板。
 
 ```ros
 /user-manager/user
 generate-voucher voucher-template=printable_vouchers.html [find where name=username]
 ```
 
-The generated voucher card is available by accessing the router using a WEB browser and navigating to */um/PRIVATE/GENERATED/vouchers/gen\_printable\_vouchers.html*
+通过 Web 浏览器访问路由器并导航到 */um/PRIVATE/GENERATED/vouchers/gen\_printable\_vouchers.html*，即可获取生成的 voucher 卡。
 
-By default, the printable card looks like this:
+默认情况下，可打印卡片如下所示：
 
 ![](/img/f77afb5d13302de9.webp)
 
 :::warning
-To access the PRIVATE path of the /um/ directory by the WEB browser, *private-username* and *private-password* must be configured. See **Settings** section.
-
+要通过 Web 浏览器访问 /um/ 目录的 PRIVATE 路径，必须配置 *private-username* 和 *private-password*。请参阅 **设置** 部分。
 :::
 
-It is possible to use different variables when generating vouchers. Currently, supported variables are:
+生成 voucher 时可以使用不同的变量。目前支持的变量如下：
 
-$(username) - Represents the User Manager username  
-$(password) - Password of the username  
-$(userprofname) - Profile that is active for the particular user  
-$(userprofendtime) - Profile validity end time if specified
+$(username) - 表示 User Manager 用户名  
+$(password) - 该用户名的密码  
+$(userprofname) - 该用户当前启用的配置文件  
+$(userprofendtime) - 若已指定，配置文件的失效时间
 
-#### Multiple user credential export
+#### 多用户凭据导出 {#multiple-user-credential-export}
 
-It is possible to generate a CSV or XML file with multiple or all user credentials at once by using the *export.xml* or *export.csv* as a *voucher-template*.
+通过将 *export.xml* 或 *export.csv* 用作 *voucher-template*，可以一次性生成包含多个或全部用户凭据的 CSV 或 XML 文件。
 
 ```ros
 /user-manager/user
 generate-voucher voucher-template=export.xml [find]
 ```
 
-The command generates an XML file *um5files/PRIVATE/GENERATED/vouchers/gen\_export.xml* which can either be accessible by the WEB browser or by any other file access tools.
+该命令会生成 XML 文件 *um5files/PRIVATE/GENERATED/vouchers/gen\_export.xml*，可通过 Web 浏览器或任何其他文件访问工具访问。
 
 ```text
 <?xml version="1.0" encoding="UTF-8"?>
@@ -557,78 +556,78 @@ The command generates an XML file *um5files/PRIVATE/GENERATED/vouchers/gen\_expo
 </users>
 ```
 
-### Generating usage report
+### 生成使用报告 {#generating-usage-report}
 
-In cases where presentable network usage information is required by company's billing or legal team, an automated session export can be created using the *generate-report* command. The command requires an input of the report template - an example of the template is available in *um5files/PRIVATE/TEMPLATES/reports/report\_default.html*. Example of the report generation:
+当公司的计费或法务团队需要可展示的网络使用信息时，可使用 *generate-report* 命令创建自动化会话导出。该命令要求输入报告模板，模板示例位于 *um5files/PRIVATE/TEMPLATES/reports/report\_default.html*。报告生成示例如下：
 
 ```ros
 /user-manager
 generate-report report-template=report_default.html columns=username,uptime,download,upload
 ```
 
-The generated report is available by accessing the router using a WEB browser and navigating to */um/PRIVATE/GENERATED/reports/gen\_report\_default.html*
+使用 WEB 浏览器访问路由器并导航到 */um/PRIVATE/GENERATED/reports/gen\_report\_default.html*，即可查看生成的报告。
 
 *![](/img/1a6f9e70c884c21f.webp)*
 
-### Purchasing a profile
+### 购买配置文件 {#purchasing-a-profile}
 
-After logging into the user's private profile by accessing the router's */um/* directory using a WEB browser, for example, http://example.com/um/, he will be able to see all available **Profiles** in the respective menu. Profiles that have specified *price* values will have a *Buy this Profile* button available.
+通过 WEB 浏览器访问路由器的 */um/* 目录（例如 http://example.com/um/）登录到用户的私有配置页面后，用户即可在相应菜单中看到所有可用的 **Profiles**。已指定 *price* 值的 Profile 会带有 *Buy this Profile* 按钮。
 
 ![](/img/a947415d24d11d74.webp)
 
-After pressing the *Buy this Profile* button, the user will be asked to choose from available transaction service providers (currently only PayPal is available) and later redirected to PayPal's payment processing page.
+按下 *Buy this Profile* 按钮后，系统会要求用户从可用的交易服务提供商中选择（目前仅支持 PayPal），随后跳转到 PayPal 的支付处理页面。
 
 ![](/img/368b0af05bc7f389.webp)
 
-When the payment is completed, the User Manager will ask PayPal to approve the transaction. After approval, the profile is assigned to the user and is ready to use.![](/img/39c330686cc9db0e.webp)
+支付完成后，User Manager 会请求 PayPal 确认该交易。确认之后，Profile 即分配给该用户，可以立即使用。![](/img/39c330686cc9db0e.webp)
 
-### Migrating from RouterOS v6
+### 从 RouterOS v6 迁移 {#migrating-from-routeros-v6}
 
-When you upgrade your User Manager router from RouterOS v6 to the v7, the new User Manager will work with new database files and configuration. To continue using the old user, router, profile, etc. configuration, you must manually execute the migrate command. To do so you must have files from the old User Manager server folder "user-manager" present. The folder can be renamed, but all the contents from the old installation must be transferred to the new v7 installation (you can move the old configuration from one router to another router with v7, but you must copy the "user-manager" folder). After that, all you need to do is execute this command - `/user-manager/database/migrate-legacy-db database-path=<path_to_old_user_manager_folder>`.
+将 User Manager 路由器从 RouterOS v6 升级到 v7 后，新的 User Manager 将使用新的数据库文件和配置。要继续使用旧的用户、路由器、配置文件等配置，必须手动执行 migrate 命令。为此，旧 User Manager 服务器文件夹 “user-manager” 中的文件必须存在。该文件夹可以重命名，但必须将旧安装中的所有内容传输到新的 v7 安装中（可以将旧配置从一台路由器移动到另一台运行 v7 的路由器，但必须复制 “user-manager” 文件夹）。之后，只需执行以下命令：`/user-manager/database/migrate-legacy-db database-path=<path_to_old_user_manager_folder>`。
 
-The import process will try to convert such configuration - users, profiles, user-profiles, limitations, profile-limitations, user-counters, routers, and sessions.
+导入过程将尝试转换以下配置：users、profiles、user-profiles、limitations、profile-limitations、user-counters、routers 和 sessions。
 
-## Application Examples
+## 应用示例 {#application-examples}
 
-### Basic L2TP/IPsec server with User Manager authentication
+### 使用 User Manager 认证的基础 L2TP/IPsec 服务器 {#basic-l2tpipsec-server-with-user-manager-authentication}
 
 ![](/img/5cb98b1471afb086.webp)
 
-#### User Manager configuration
+#### User Manager 配置 {#user-manager-configuration}
 
-Start off by enabling User Manager functionality.
+首先，启用 User Manager 功能。
 
 ```ros
 /user-manager
 set enabled=yes
 ```
 
-Allow receiving RADIUS requests from localhost (the router itself).
+允许从 localhost（即路由器本身）接收 RADIUS 请求。
 
 ```ros
 /user-manager/router
 add address=127.0.0.1 comment=localhost name=local shared-secret=test
 ```
 
-Next, add users and their credentials that clients will use to authenticate to the server.
+接下来，添加用户及其凭据，客户端将使用这些凭据向服务器进行认证。
 
 ```ros
 /user-manager/user
 add name=user1 password=password
 ```
 
-#### Configuring RADIUS client
+#### 配置 RADIUS 客户端 {#configuring-radius-client}
 
-For the router to use the RADIUS server for user authentication, it is required to add a new RADIUS client that has the same shared secret that we already configured on User Manager.
+要让路由器使用 RADIUS 服务器进行用户认证，需要添加一个新的 RADIUS 客户端，其共享密钥须与已在 User Manager 上配置的密钥相同。
 
 ```ros
 /radius
 add address=127.0.0.1 secret=test service=ipsec
 ```
 
-#### L2TP/IPsec server configuration
+#### L2TP/IPsec 服务器配置 {#l2tpipsec-server-configuration}
 
-Configure the IP pool from which IP addresses will be assigned to the users and assign it to the PPP Profile.
+配置用于向用户分配 IP 地址的 IP 池，并将其指定给 PPP Profile。
 
 ```ros
 /ip/pool
@@ -638,35 +637,35 @@ add name=vpn-pool range=192.168.99.2-192.168.99.100
 set default-encryption local-address=192.168.99.1 remote-address=vpn-pool
 ```
 
-Enable the use of RADIUS for PPP authentication.
+启用 RADIUS 用于 PPP 认证。
 
 ```ros
 /ppp/aaa
 set use-radius=yes
 ```
 
-Enable the L2TP server with IPsec encryption.
+启用带 IPsec 加密的 L2TP 服务器。
 
 ```ros
 /interface/l2tp-server/server
 set enabled=yes use-ipsec=required ipsec-secret=mySecret
 ```
 
-That is it. Your router is now ready to accept L2TP/IPsec connections and authenticate them to the internal User Manager.
+至此完成。路由器现在已准备好接受 L2TP/IPsec 连接，并交由内部 User Manager 进行认证。
 
 ### Two factor authentication for RouterOS user login (MFA/2FA)
 
-As User-Manager supports TOTP (time-based-one-time password), it is possible to setup so-called MFA authentication for different services. Here we will look into RouterOS user authentication over User Manager (radius) with time-based password that is changed every 30 seconds.
+由于 User-Manager 支持 TOTP（基于时间的一次性密码），因此可以为不同服务设置所谓的 MFA 认证。下面介绍如何通过 User Manager（RADIUS）使用每 30 秒更改一次的基于时间的密码进行 RouterOS 用户认证。
 
 **Here are the necessary configuration options on your MikroTik router.**
 
-Enable use of RADIUS for /user menu, and set default-group from `/user/group` menu. Keep in mind that local /user database is checked first, and then RADIUS is contacted.
+为 /user 菜单启用 RADIUS，并在 `/user/group` 菜单中设置 default-group。请注意，系统会先检查本地 /user 数据库，然后再联系 RADIUS。
 
 ```
 /user/aaa/set use-radius=yes default-group=full
 ```
 
-Enable the radius client for the login service. As we run User Manager on the same router, 127.0.0.1 is used,
+为登录服务启用 RADIUS 客户端。由于 User Manager 运行在同一台路由器上，因此使用 127.0.0.1，
 
 ```
 /radius/add address=127.0.0.1 service=login secret=mystrongsecret
@@ -674,23 +673,23 @@ Enable the radius client for the login service. As we run User Manager on the sa
 
 **Here are the configuration steps for User Manager**,
 
-Make sure you have added your managed devices to the "Routers" menu,
+确保已将受管设备添加到 “Routers” 菜单中，
 
 ```
 /user-manager/router/add name=myrouter address=127.0.0.1 shared-secret=mystrongsecret
 ```
 
-Add a user to the User-Manager user table with OTP secret parameter. A few more steps are required for proper OTP configuration.  
-Pick an OTP-secret name and convert it to base32 format (there are plenty of online converters from utf-8 to base32 format). For my configuration, I use "mysupersecret", which in base32 would be NV4XG5LQMVZHGZLDOJSXI===
+在 User-Manager 用户表中添加用户，并设置 OTP secret 参数。要正确配置 OTP，还需完成几个步骤。  
+选择一个 OTP secret 名称并将其转换为 base32 格式（网上有很多从 utf-8 转换为 base32 格式的在线转换工具）。本配置中使用 “mysupersecret”，其 base32 格式为 NV4XG5LQMVZHGZLDOJSXI===
 
 ```
 /user-manager/user/add name=mikrotik password=mysuperpassword otp-secret="NV4XG5LQMVZHGZLDOJSXI==="
 ```
 
-Note that in your favorite authenticator app, you will need to set this key for the user manually "NV4XG5LQMVZHGZLDOJSXI===", when adding a new time password instance.
+请注意，在常用的身份验证器应用中，添加新的时间密码实例时，需要手动为用户设置该密钥 “NV4XG5LQMVZHGZLDOJSXI===”。
 
-To login to your MikroTik device, open Winbox/Console and connect to your router address, and use login:mikrotik and password:mysuperpasswordxxxxxx, where xxxxxx is a 6 digit code from your favorite authentication app.
+要登录 MikroTik 设备，请打开 Winbox/Console 并连接到路由器地址，然后使用 login:mikrotik 和 password:mysuperpasswordxxxxxx，其中 xxxxxx 是来自常用身份验证应用的 6 位验证码。
 
-The password is changed every 30 seconds and it is available from your favorite app.
+密码每 30 秒更改一次，可从常用应用中获取。
 
 ![](/img/73454df958b000d2.jpg)

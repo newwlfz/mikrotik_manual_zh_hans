@@ -7,7 +7,7 @@ tags:
   - 'rstp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/spanning-tree-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T18:06:28.864Z"
+translated_at: "2026-12-12T18:34:49.558Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

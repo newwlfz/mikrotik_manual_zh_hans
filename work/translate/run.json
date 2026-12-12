@@ -1,20 +1,25 @@
 {
  "schema": 1,
- "started_at": "2026-12-12T18:06:29.014Z",
- "finished_at": "2026-12-12T18:33:15.975Z",
+ "started_at": "2026-12-12T18:34:49.747Z",
+ "finished_at": "2026-12-12T19:01:53.959Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 143,
- "translated_blocks": 128,
- "translated_titles": 0,
- "translated_sidebar_labels": 0,
+ "translated": 81,
+ "translated_blocks": 81,
+ "translated_titles": 1,
+ "translated_sidebar_labels": 1,
  "translated_comments": 0,
- "llm_translated": 128,
- "tm_reused": 15,
- "pages": 58,
+ "llm_translated": 81,
+ "tm_reused": 0,
+ "pages": 51,
  "block_errors": [
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
+   "reason": "not_translated",
+   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
+  },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
@@ -24,11 +29,6 @@
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**General client information:**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/ppp-aaa.md",
-   "reason": "not_translated",
-   "sample": "The `/ppp/active/print stats` command will show received/sent bytes and packets"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -51,6 +51,16 @@
    "sample": "## Cookies"
   },
   {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "not_translated",
+   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "not_translated",
+   "sample": "### **Stop Accounting-Request packet**"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
    "reason": "not_translated",
    "sample": "**MTU Change Example**"
@@ -58,7 +68,7 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
-   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
+   "sample": "### **Change of Authorization**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
@@ -71,11 +81,6 @@
    "sample": "## Port Isolation/Leakage"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "reason": "not_translated",
-   "sample": "### **Stop Accounting-Request packet**"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
    "sample": ":::danger Due to hardware limitations, it is not possible to match broadcast/mul"
@@ -86,14 +91,14 @@
    "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "reason": "not_translated",
-   "sample": "### **Change of Authorization**"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- dst-port - src-port"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "reason": "not_translated",
+   "sample": "#### **Printable login credentials for a single user**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/css610.md",
@@ -116,14 +121,14 @@
    "sample": "VLAN Hybrid ports can forward both tagged and untagged traffic. This configurati"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Action part parameters**"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
    "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -136,16 +141,6 @@
    "sample": "**Static host properties**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
    "sample": "*(Available on devices supporting Power over Ethernet distribution features)*"
@@ -153,7 +148,7 @@
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
-   "sample": "**Action part parameters**"
+   "sample": "**Dynamic host properties (read-only)**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -161,9 +156,24 @@
    "sample": "## RSTP (Rapid Spanning Tree Protocol)"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
    "reason": "not_translated",
    "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "not_translated",
+   "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
@@ -186,39 +196,44 @@
    "sample": "**SW1**: due to it being the root bridge, it advertises a root path cost of 0 to"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
-   "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
+   "sample": "### Two factor authentication for RouterOS user login (MFA/2FA)"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/ethernet/switch/trunk.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/ethernet/switch/trunk **Syscap:** musicswitch **Type:** Directory"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/ethernet/switch/unicast-fdb.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/ethernet/switch/unicast-fdb **Syscap:** musicswitch **Type:** Direc"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/ethernet/switch/unicast-fdb/flush.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/ethernet/switch/unicast-fdb/flush **Syscap:** musicswitch **Type:**"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/ethernet/switch.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## interface/ethernet/switch **Syscap:** rbswitch **Type:** Directory"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/ethernet.md",
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
-   "sample": "## interface/ethernet **Type:** Directory"
+   "sample": "**Here are the necessary configuration options on your MikroTik router.**"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/lte/esim/provision.md",
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
-   "sample": "## interface/lte/esim/provision **Conditions:** !smips **Type:** Command"
+   "sample": "**Here are the configuration steps for User Manager**,"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/pppoe-client/scan.md",
+   "reason": "not_translated",
+   "sample": "## interface/pppoe-client/scan **Type:** Command"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/pwr-line/blink.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/pwr-line/blink **Syscap:** pwrlink **Type:** Command"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/pwr-line/configure.md",
+   "reason": "not_translated",
+   "sample": "## interface/pwr-line/configure **Syscap:** pwrlink **Type:** Command"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/pwr-line/monitor.md",
+   "reason": "not_translated",
+   "sample": "## interface/pwr-line/monitor **Syscap:** pwrlink **Type:** Command"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/pwr-line/join.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## interface/pwr-line/join **Syscap:** pwrlink **Type:** Command"
   }
  ],
  "policy_bilingual": {},
@@ -234,11 +249,6 @@
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-   "heading": "Port Isolation/Leakage",
-   "reason": "not_translated"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "heading": "**Stop Accounting-Request packet**",
    "reason": "not_translated"
@@ -249,39 +259,49 @@
    "reason": "not_translated"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "heading": "Port Isolation/Leakage",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "heading": "**Printable login credentials for a single user**",
+   "reason": "not_translated"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "heading": "RSTP (Rapid Spanning Tree Protocol)",
    "reason": "model-kept-english-after-retry"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/ethernet/switch/trunk.md",
-   "heading": "## interface/ethernet/switch/trunk",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/ethernet/switch/unicast-fdb.md",
-   "heading": "## interface/ethernet/switch/unicast-fdb",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/ethernet/switch/unicast-fdb/flush.md",
-   "heading": "## interface/ethernet/switch/unicast-fdb/flush",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/ethernet/switch.md",
-   "heading": "## interface/ethernet/switch",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/interface/ethernet.md",
-   "heading": "## interface/ethernet",
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "heading": "Two factor authentication for RouterOS user login (MFA/2FA)",
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/cli-reference/interface/lte/esim/provision.md",
-   "heading": "## interface/lte/esim/provision",
+   "file": "docs-7.24/cli-reference/interface/pppoe-client/scan.md",
+   "heading": "## interface/pppoe-client/scan",
    "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/pwr-line/blink.md",
+   "heading": "## interface/pwr-line/blink",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/pwr-line/configure.md",
+   "heading": "## interface/pwr-line/configure",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/pwr-line/monitor.md",
+   "heading": "## interface/pwr-line/monitor",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/cli-reference/interface/pwr-line/join.md",
+   "heading": "## interface/pwr-line/join",
+   "reason": "model-kept-english-after-retry"
   }
  ],
  "image_alignment_warning": 0,
@@ -292,9 +312,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 263,
+  "unchanged": 305,
   "baselined": 0,
-  "created": 4646,
+  "created": 4604,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -306,12 +326,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 62827,
-  "titles": 1476,
-  "labels": 458,
-  "descriptions": 1058,
-  "pages": 4490,
-  "units": 65819,
+  "blocks": 62740,
+  "titles": 1475,
+  "labels": 457,
+  "descriptions": 1057,
+  "pages": 4453,
+  "units": 65729,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -326,10 +346,10 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12919,
-    "titles": 329,
-    "sidebar_labels": 217,
-    "descriptions": 318
+    "blocks": 12832,
+    "titles": 328,
+    "sidebar_labels": 216,
+    "descriptions": 317
    },
    "hardware": {
     "blocks": 13111,
@@ -23904,10 +23924,10 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/user-manager.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 4,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -23999,295 +24019,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/trunk.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/unicast-fdb/flush.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch/unicast-fdb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet/switch.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ethernet.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/lte/esim/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/mesh/fdb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/mesh/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/mesh/traceroute.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/mesh.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/monitor-traffic.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ovpn-client/import-ovpn-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ovpn-client/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ovpn-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ovpn-server/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ovpn-server/server/export-client-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ovpn-server/server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ovpn-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ppp-client/at-chat.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ppp-client/firmware-upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ppp-client/info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ppp-client/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ppp-client/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ppp-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ppp-server/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/ppp-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pppoe-client/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/interface/pppoe-client/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pppoe-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pppoe-server/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pppoe-server/server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pppoe-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pptp-client/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pptp-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pptp-server/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pptp-server/server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pptp-server.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24312,14 +24044,6 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/interface/pwr-line/join.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/interface/pwr-line/leave.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -36282,9 +36006,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 174613,
-  "completion": 184368,
-  "calls": 139
+  "prompt": 152471,
+  "completion": 71275,
+  "calls": 132
  },
  "model": "subq-savant-1.4-free",
  "error": null
