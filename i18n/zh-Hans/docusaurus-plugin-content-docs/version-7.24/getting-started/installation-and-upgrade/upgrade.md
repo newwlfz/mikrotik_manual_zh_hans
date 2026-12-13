@@ -6,7 +6,7 @@ tags:
   - 'release-chains'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/upgrade
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T12:09:50.128Z"
+translated_at: "2026-12-13T12:38:02.423Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -124,7 +124,7 @@ Reboot, yes? [y/N]: y
 
 <center>![](/img/33416bc0f10bc51a.webp)</center>
 
-**Optional**, you can set a mirror device between the main ones, if not needed, skip this step:
+**可选**，可在主设备之间设置 mirror 设备；如不需要，请跳过此步骤：
 
 - 选择 Local Package Sources 并启用 Mirror device。将 Primary Server 设置为软件包所在位置，即 10.155.136.50。Check Interval 的**最小值**可设置为 00:07:12，此时设备将使用 Winbox 连接到主设备并检查软件包。  
   如果有新的软件包可用，它将开始下载；请注意，下载过程较慢，在文件数量较多时可能需要一些时间。如果出现部分失败，下载将在下一次检查时恢复。

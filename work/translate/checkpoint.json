@@ -1,54 +1,53 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T120950Z-4ebbd2",
- "started_at": "2026-12-13T12:09:50.384Z",
- "started_ms": 1797163790384,
+ "run_id": "20261213T123802Z-54dcfb",
+ "started_at": "2026-12-13T12:38:02.820Z",
+ "started_ms": 1797165482820,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797165290384,
- "deadline": "2026-12-13T12:34:50.384Z",
+ "deadline_ms": 1797166982820,
+ "deadline": "2026-12-13T13:03:02.820Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T12:33:53.633Z",
- "stopped_ms": 1797165233633,
- "elapsed_ms": 1443249,
- "headroom_ms": 56751,
+ "finished_at": "2026-12-13T13:02:19.494Z",
+ "stopped_ms": 1797166939494,
+ "elapsed_ms": 1456674,
+ "headroom_ms": 43326,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "getting-started/software-specifications.md",
-  "page_index": 53
+  "file_rel": "getting-started/configuration-management/default-configurations.md",
+  "page_index": 45
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/user-manager.md",
+  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/authentication-authorization-accounting/radius.md",
+  "docs-7.24/bridging-and-switching/swos/css610.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/bridging-and-switching/swos/css610.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/developer-guides/api.md",
   "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
   "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/firewall.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/queue-burst.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-size.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-types.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
-  "docs-7.24/firewall-and-quality-of-service/queues.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+  "docs-7.24/firewall-and-quality-of-service/queues.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/getting-started/configuration-management.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
@@ -56,32 +55,25 @@
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/x86-installation.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/getting-started/installation-and-upgrade/upgrade.md",
   "docs-7.24/getting-started/manual-network-setup.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/getting-started/routeros-licensing/mikrotik-hardware.md",
   "docs-7.24/getting-started/networking-fundamentals.md",
-  "docs-7.24/getting-started/routeros-licensing.md",
-  "docs-7.24/getting-started/software-specifications/feature-support-based-on-architecture.md",
   "docs-7.24/getting-started/routeros-licensing/chr/chr-licensing.md",
-  "docs-7.24/getting-started/securing-your-router.md",
-  "docs-7.24/getting-started/supout-rif.md",
+  "docs-7.24/getting-started/routeros-licensing/mikrotik-hardware.md",
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/getting-started/routeros-licensing/x86.md",
-  "docs-7.24/getting-started.md",
-  "docs-7.24/hardware/disks/smart.md",
-  "docs-7.24/getting-started/upgrading-to-v7.md",
-  "docs-7.24/getting-started/software-specifications.md"
+  "docs-7.24/getting-started/configuration-management/default-configurations.md"
  ],
- "completed_pages": 53,
+ "completed_pages": 45,
  "pending": {
-  "blocks": 58091,
+  "blocks": 58076,
   "titles": 1309,
-  "labels": 373,
+  "labels": 372,
   "descriptions": 946,
-  "pages": 3619,
-  "units": 60719,
+  "pages": 3617,
+  "units": 60703,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -96,9 +88,9 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 8183,
+    "blocks": 8168,
     "titles": 216,
-    "sidebar_labels": 132,
+    "sidebar_labels": 131,
     "descriptions": 206
    },
    "hardware": {
@@ -23762,7 +23754,7 @@
    {
     "section": "docs-7.24",
     "path": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
-    "blocks": 4,
+    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23786,7 +23778,7 @@
    {
     "section": "docs-7.24",
     "path": "developer-guides/scripting.md",
-    "blocks": 51,
+    "blocks": 38,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23953,14 +23945,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "getting-started/manual-network-setup.md",
     "blocks": 1,
     "title": false,
@@ -24022,14 +24006,6 @@
     "title": true,
     "sidebar_label": true,
     "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "hardware/disks/smart.md",
-    "blocks": 0,
-    "title": false,
-    "sidebar_label": true,
-    "description": false
    },
    {
     "section": "docs-7.24",
@@ -29084,26 +29060,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 381,
-  "shard_entries": 7366,
-  "merged_entries": 7326
+  "shard_files": 387,
+  "shard_entries": 7381,
+  "merged_entries": 7341
  },
  "counts": {
-  "translated": 236,
-  "llm_translated": 221,
-  "tm_reused": 15,
-  "titles": 9,
-  "labels": 7,
+  "translated": 15,
+  "llm_translated": 15,
+  "tm_reused": 0,
+  "titles": 0,
+  "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T113909Z-4cf183",
+  "run_id": "20261213T120950Z-4ebbd2",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T11:39:09.298Z",
-  "finished_at": "2026-12-13T12:03:16.034Z",
+  "started_at": "2026-12-13T12:09:50.384Z",
+  "finished_at": "2026-12-13T12:33:53.633Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1,
-  "tm_merged_entries": 7081
+  "translated": 236,
+  "tm_merged_entries": 7326
  }
 }

@@ -7,7 +7,7 @@ tags:
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-thingsboard-mqtt-http-server
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T12:09:50.128Z"
+translated_at: "2026-12-13T12:38:02.423Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -212,7 +212,7 @@ By default, credentials are (Username/Password):
 
 ![](/img/2b65a6517ea2dacf.webp)
 
-Check your device access token by clicking on the device you've just created and selecting the "**Manage credentials**" setting (copy the access token generated or type in your own →  "YOUR\_TOKEN"):
+点击刚创建的设备，然后在 “**Manage credentials**” 设置中查看设备访问令牌（复制生成的访问令牌，或输入你自己的访问令牌 → “YOUR\_TOKEN”）：
 
 ![](/img/467d0a4699b4dba5.webp)
 
