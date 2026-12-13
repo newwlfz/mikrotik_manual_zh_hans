@@ -7,7 +7,7 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T02:51:15.269Z"
+translated_at: "2026-12-13T03:20:26.367Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T02:51:15.269Z"
+translated_at: "2026-12-13T03:20:26.367Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -1571,36 +1571,36 @@ DHCPv4 snooping 绑定表的当前实现基于现有的 `/interface/bridge/host`
 
 DHCP Client 的当前状态由 `dhcpv4-status` 指示。可能的状态值如下：`searching`、`requesting`、`bound`、`renewing`、`rebinding`、`expired` 和 `relay-agent`。最后一个状态仅当从隐藏于中继代理之后的 DHCP Client 收到 DHCP 请求报文时才会出现。
 
-The `dhcpv4-ip` shows the IP addresses granted by DHCP servers, while the `dhcpv4-server-id` column indicates the server ID. The `dhcpv4-expires-after` column shows the time left till the end of the current lease period provided by the DHCP server to a client.
+`dhcpv4-ip` 显示 DHCP 服务器授予的 IP 地址，而 `dhcpv4-server-id` 列表示服务器 ID。`dhcpv4-expires-after` 列显示 DHCP 服务器向客户端提供的当前租约期剩余时间，直至租约期结束。
 
-When VLAN filtering is enabled on the bridge each host is identified not only by its MAC address, but by a pair MAC - VLAN ID.
+在网桥上启用 VLAN 过滤后，每台主机不仅通过其 MAC 地址识别，还通过 MAC - VLAN ID 对识别。
 
-The active DHCP binding table entries in Winbox:
+Winbox 中的活动 DHCP 绑定表项：
 
 ![FDB with DHCP binding table in Winbox](/img/a51a51d564206202.png)
 
-The active DHCP binding table entries in console:
+控制台中的活动 DHCP 绑定表项：
 
 ![FDB with DHCP binding table in console](/img/509a91e9576f9771.png)
 
 ## DHCPv6 Snooping / DHCPv6 Shield
 
-DHCPv6 Snooping is a Layer2 security feature that prevents unauthorized DHCPv6 servers from providing malicious information to users. In RouterOS, you can specify which bridge ports are trusted (where the known DHCPv6 server resides and DHCPv6 messages should be forwarded) and which are untrusted (usually used for access ports, received DHCPv6 server messages will be dropped, effectively implementing DHCPv6-Shield).
+DHCPv6 Snooping 是一种二层安全功能，可防止未经授权的 DHCPv6 服务器向用户提供恶意信息。在 RouterOS 中，可以指定哪些网桥端口是受信任的（已知 DHCPv6 服务器所在的位置，DHCPv6 消息应转发到这些端口），哪些是不受信任的（通常用于接入端口，收到的 DHCPv6 服务器消息将被丢弃，从而有效实现 DHCPv6-Shield）。
 
-The DHCPv6 Option 18 (Interface-Id) and Option 37 (Remote-Id) are additional information provided by DHCPv6 Snooping enabled devices that allow identifying the device itself and DHCPv6 clients.
+DHCPv6 Option 18（Interface-Id）和 Option 37（Remote-Id）是启用了 DHCPv6 Snooping 的设备提供的附加信息，可用于识别设备自身和 DHCPv6 客户端。
 
-IPv6 allows a more granular approach as well as flexibility with the DHCPv6 Relay agent process. Functionally, these serve the exact same purpose as IPv4's Option 82: Option 18 acts as the Circuit ID (identifying the specific port/VLAN the client is attached to), and Option 37 acts as the Remote ID (identifying the relay agent or switch hardware itself).
+IPv6 为 DHCPv6 Relay 代理过程提供了更精细的方法和更大的灵活性。在功能上，它们与 IPv4 的 Option 82 作用完全相同：Option 18 充当 Circuit ID（标识客户端所连接的具体端口/VLAN），Option 37 充当 Remote ID（标识中继代理或交换机硬件本身）。
 
-- Option 18 - identifies the specific interface (port) on which the client's message was received. It ensures the server knows exactly where the request came through so it can apply the correct policy.
-- Option 37 - identifies the relay agent (the switch or router) itself. It contains a unique caller ID (like the DUID—DHCP Unique Identifier). It tells the server which specific device in the network is talking to it.
+- Option 18：标识接收到客户端消息的具体接口（端口）。它确保服务器准确知道请求来自哪里，从而能够应用正确的策略。
+- Option 37：标识中继代理（交换机或路由器）本身。它包含唯一的呼叫方 ID（例如 DUID，即 DHCP Unique Identifier）。它告知服务器网络中的哪个具体设备正在与其通信。
 
 ## RA Guard
 
 ---
 
-The RA guard feature is intended for discarding IPv6 packets containing router advertisement (RA) messages arriving on bridge ports specified by the user as untrusted ones, thereby allowing one to prevent potential rogue RA message-based attacks or accidental network misconfiguration. When enabled, it is possible to set each bridge port either as trusted or untrusted (by default all the bridge ports are set as RA untrusted).
+RA guard 功能用于丢弃到达用户指定为不受信任的网桥端口且包含路由器通告（RA）消息的 IPv6 数据包，从而防止潜在的基于恶意 RA 消息的攻击或意外的网络配置错误。启用后，可将每个网桥端口设置为受信任或不受信任（默认情况下，所有网桥端口均设置为 RA 不受信任）。
 
-Here are the network scheme and core principle behind IPv6 RA Guard (Router Advertisement Guard).
+以下是 IPv6 RA Guard（Router Advertisement Guard）背后的网络方案与核心原理。
 
 ![RAguard](/img/0db2c93dce1fec4d.webp)
 
@@ -1608,60 +1608,60 @@ Here are the network scheme and core principle behind IPv6 RA Guard (Router Adve
 | :-- |
 | <br/><code>#Layer 2 Access Switch - enabling RA guard on the main bridge</code><br/><code>/interface/bridge</code><br/><code>add name=bridge</code><br/><code>/interface/bridge</code><br/><code>set [find where name="bridge"] ra-guard=yes</code><br/><code>/interface/bridge/port</code><br/><code>add bridge=bridge interface=etherUplink Trusted RA=yes</code><br/><code>add bridge=bridge interface=etherX</code><br/><code>add bridge=bridge interface=etherY</code><br/><code>add bridge=bridge interface=etherZ</code><br/> |
 
-### The Problem: Why is this needed?
+### 问题：为什么需要它？ {#the-problem-why-is-this-needed}
 
-In IPv6, devices use ICMPv6 to auto-configure themselves.
+在 IPv6 中，设备使用 ICMPv6 自动配置自身。
 
-Router Advertisements (Type 134): Routers broadcast these messages to tell hosts: "I am the gateway, and here is your network prefix."
+路由器通告（Router Advertisements，Type 134）：路由器广播这些消息，以告知主机：“我是网关，这是你的网络前缀。”
 
-The Threat: If a user accidentally connects a consumer router (like a home Wi-Fi router) or a malicious actor launches a tool (like `Rogue RA`) on an access port, that device will start broadcasting RAs.
+威胁：如果用户误接入消费级路由器（例如家用 Wi-Fi 路由器），或恶意攻击者在接入端口上运行工具（如 `Rogue RA`），该设备就会开始广播 RA。
 
-The Result: Other hosts on the network will auto-configure their IPv6 addresses based on the rogue device and set the rogue device as their default gateway. This causes a Man-in-the-Middle attack or a complete denial of service.
+结果：网络中的其他主机会依据该恶意设备自动配置自身的 IPv6 地址，并将该恶意设备设为默认网关。这将导致中间人攻击或完全的服务中断。
 
-Here is the network scheme and the core principle behind IPv6 RA Guard (Router Advertisement Guard).
+以下是网络拓扑示意以及 IPv6 RA Guard（Router Advertisement Guard）背后的核心原理。
 
-### The Core Principle: "Trust vs. Untrust"
+### 核心原则：“信任”与“不信任” {#the-core-principle-trust-vs-untrust}
 
-The fundamental principle of IPv6 RA Guard is logically identical to DHCP Snooping in IPv4. It creates a security boundary within the Layer 2 switch infrastructure by categorizing switch ports into two roles:
+IPv6 RA Guard 的基本原理在逻辑上与 IPv4 中的 DHCP Snooping 完全相同。它通过将交换机端口划分为两类角色，在二层交换机基础设施中建立安全边界：
 
-- Trusted Ports: Ports connected to legitimate, authorized IPv6 routers. These ports are allowed to send Router Advertisement (RA) packets.
-- Untrusted Ports: Ports connected to end-user hosts. These ports are blocked from sending RA packets.
+- 受信任端口：连接到合法、经授权的 IPv6 路由器的端口。允许这些端口发送路由器通告（RA）数据包。
+- 不受信任端口：连接到终端用户主机的端口。阻止这些端口发送 RA 数据包。
 
-### Packet parsing process
+### 数据包解析过程 {#packet-parsing-process}
 
-For ports not configured as RA Trusted, the RA Guard parser traverses the extension header chain until it encounters a non-extension header. The parsing process and subsequent actions are governed by the following rules:
+对于未配置为 RA Trusted 的端口，RA Guard 解析器会遍历扩展头链，直到遇到非扩展头。解析过程及后续操作遵循以下规则：
 
-**Transport Layer Termination**: If the parser encounters a valid transport layer header—such as TCP, UDP, ESP, RSVP, or an encapsulated IPv4/IPv6 header—parsing terminates and the packet is forwarded (subject to standard bridge checks).
+**传输层终止**：如果解析器遇到有效的传输层头（例如 TCP、UDP、ESP、RSVP 或封装的 IPv4/IPv6 头），则解析终止，数据包会被转发（需经过标准网桥检查）。
 
-- Drop Conditions - The packet is discarded if:
+- 丢弃条件 - 数据包在以下情况下会被丢弃：
 
-1. It fails to contain a transport layer header.
-2. The final extension header in the chain does not specify NO\_NEXT\_HEADER (59) in its "Next Header" field.
-3. If the ICMP message type is found to be 134, the packet is dropped.
+1. 不包含传输层头。
+2. 链中的最后一个扩展头未在其“Next Header”字段中指定 NO\_NEXT\_HEADER（59）。
+3. 如果发现 ICMP 消息类型为 134，则丢弃数据包。
 
-- Fragmentation Handling: These parsing rules apply exclusively to the first fragment of fragmented IPv6 packets. Subsequent fragments are forwarded regardless of their content, as they do not contain the protocol headers necessary for RA identification.
+分片处理：这些解析规则仅适用于 IPv6 分片数据包的首个分片。后续分片无论内容如何都会被转发，因为它们不包含 RA 识别所需的协议头。
 
-## Bridge Firewall
+## 网桥防火墙 {#bridge-firewall}
 
 ---
 
-The bridge firewall implements packet filtering and thereby provides security functions that are used to manage data flow to, from, and through the bridge.
+网桥防火墙实现数据包过滤，从而提供安全功能，用于管理发往网桥、从网桥发出以及穿过网桥的数据流。
 
-[Packet flow diagram](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) shows how packets are processed through the router. It is possible to force bridge traffic to go through `/ip/firewall/filter` rules (see the bridge settings).
+[数据包流程图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)展示了数据包在路由器中的处理流程。可以强制网桥流量经过 `/ip/firewall/filter` 规则（参见网桥设置）。
 
-There are two bridge firewall tables:
+网桥防火墙有两个表：
 
-- **filter** - bridge firewall with three predefined chains:
-  - **input** - filters packets, where the destination is the bridge (including those packets that will be routed, as they are destined to the bridge MAC address anyway).
-  - **output** - filters packets, which come from the bridge (including those packets that have been routed normally).
-  - **forward** - filters packets, which are to be bridged (note: this chain is not applied to the packets that should be routed through the router, just to those that are traversing between the ports of the same bridge).
-- **nat** - bridge network address translation provides ways for changing source/destination MAC addresses of the packets traversing a bridge. Has two built-in chains:
-  - **srcnat** - used for "hiding" a host or a network behind a different MAC address. This chain is applied to the packets leaving the router through a bridged interface.
-  - **dstnat** - used for redirecting some packets to other destinations.
+- **filter**：包含三个预定义链的网桥防火墙：
+  - **input**：过滤目的地址为网桥的数据包（包括将被路由的数据包，因为这些数据包的目的地址本来就是网桥的 MAC 地址）。
+  - **output**：过滤来自网桥的数据包（包括那些已经过正常路由的数据包）。
+  - **forward**：过滤将要经网桥转发的数据包（注意：该链不适用于应通过路由器路由的数据包，仅适用于在同一网桥的端口之间传输的数据包）。
+- **nat**：网桥网络地址转换，可用于更改经过网桥的数据包的源/目的 MAC 地址。包含两个内置链：
+  - **srcnat**：用于将主机或网络“隐藏”在不同的 MAC 地址之后。该链应用于通过桥接接口离开路由器的数据包。
+  - **dstnat**：用于将某些数据包重定向到其他目的地。
 
-You can put packet marks in the bridge firewall (filter and NAT), which are the same as the packet marks in the IP firewall configured by `'/ip/firewall/mangle'`. In this way, packet marks put by the bridge firewall can be used in the 'IP firewall', and vice versa.
+可以在网桥防火墙（filter 和 NAT）中设置数据包标记，这些标记与通过 `'/ip/firewall/mangle'` 配置的 IP 防火墙中的数据包标记相同。这样，网桥防火墙设置的数据包标记就可以在“IP 防火墙”中使用，反之亦然。
 
-General bridge firewall properties are described in this section. Some parameters that differ between nat and filter rules are described in further sections.
+本节介绍网桥防火墙的通用属性。nat 和 filter 规则之间存在差异的部分参数将在后续章节中说明。
 
 **Sub-menu:** `/interface/bridge/filter, /interface/bridge/nat`
 

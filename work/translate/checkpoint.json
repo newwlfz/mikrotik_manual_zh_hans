@@ -1,29 +1,29 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T025115Z-1ca63b",
- "started_at": "2026-12-13T02:51:15.488Z",
- "started_ms": 1797130275488,
+ "run_id": "20261213T032026Z-5e90b3",
+ "started_at": "2026-12-13T03:20:26.625Z",
+ "started_ms": 1797132026625,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797131775488,
- "deadline": "2026-12-13T03:16:15.488Z",
+ "deadline_ms": 1797133526625,
+ "deadline": "2026-12-13T03:45:26.625Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T03:15:16.460Z",
- "stopped_ms": 1797131716460,
- "elapsed_ms": 1440972,
- "headroom_ms": 59028,
+ "finished_at": "2026-12-13T03:44:45.555Z",
+ "stopped_ms": 1797133485555,
+ "elapsed_ms": 1458930,
+ "headroom_ms": 41070,
  "cursor": {
   "section": "docs-7.24",
   "file_rel": "bridging-and-switching.md",
-  "page_index": 55
+  "page_index": 46
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -31,59 +31,50 @@
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
-  "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/cli-reference/system/device-mode/update.md",
-  "docs-7.24/cli-reference/system/default-configuration/wps-sync-mode-script.md",
-  "docs-7.24/cli-reference/system/default-configuration.md",
-  "docs-7.24/cli-reference/system/device-mode.md",
-  "docs-7.24/cli-reference/system/gps.md",
-  "docs-7.24/cli-reference/system/gps/monitor.md",
-  "docs-7.24/cli-reference/system/health/settings/detect-fans.md",
-  "docs-7.24/cli-reference/system/health/settings.md",
-  "docs-7.24/cli-reference/system/history.md",
-  "docs-7.24/cli-reference/system/identity.md",
-  "docs-7.24/cli-reference/system/keymat-provider/qkd-get-key-with-ids.md",
-  "docs-7.24/cli-reference/system/keymat-provider/qkd-get-key.md",
-  "docs-7.24/cli-reference/system/keymat-provider/qkd-get-status.md",
-  "docs-7.24/cli-reference/system/keymat-provider.md",
-  "docs-7.24/cli-reference/system/health.md",
-  "docs-7.24/cli-reference/system/leds.md",
-  "docs-7.24/cli-reference/system/leds/settings.md",
-  "docs-7.24/cli-reference/system/license/generate-new-id.md",
-  "docs-7.24/cli-reference/system/license/output.md",
-  "docs-7.24/cli-reference/system/license.md",
-  "docs-7.24/cli-reference/system/logging/action/clear.md",
-  "docs-7.24/cli-reference/system/license/renew.md",
-  "docs-7.24/cli-reference/system/logging/action.md",
-  "docs-7.24/cli-reference/system/logging.md",
-  "docs-7.24/cli-reference/system/note.md",
-  "docs-7.24/cli-reference/system/ntp/client/reset-freq-drift.md",
-  "docs-7.24/cli-reference/system/ntp/client.md",
-  "docs-7.24/cli-reference/system/ntp/client/servers.md",
-  "docs-7.24/cli-reference/system/ntp/key.md",
-  "docs-7.24/cli-reference/system/ntp/monitor-peers.md",
-  "docs-7.24/cli-reference/system/ntp/server.md",
-  "docs-7.24/cli-reference/system/package/apply-changes.md",
-  "docs-7.24/cli-reference/system/package/enable.md",
-  "docs-7.24/cli-reference/system/package/downgrade.md",
-  "docs-7.24/cli-reference/system/package/local-update/download-all.md",
-  "docs-7.24/cli-reference/system/package/disable.md",
-  "docs-7.24/cli-reference/system/package/local-update/mirror/force-check.md",
-  "docs-7.24/cli-reference/system/package/local-update/download.md",
-  "docs-7.24/cli-reference/system/package/local-update/mirror.md",
+  "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/cli-reference/system/package/local-update/refresh.md",
+  "docs-7.24/cli-reference/system/package/local-update/update-package-source.md",
+  "docs-7.24/cli-reference/system/package/local-update.md",
+  "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+  "docs-7.24/cli-reference/system/package/uninstall.md",
+  "docs-7.24/cli-reference/system/package/update/cancel.md",
+  "docs-7.24/cli-reference/system/package/unschedule.md",
+  "docs-7.24/cli-reference/system/package/update/check-for-updates.md",
+  "docs-7.24/cli-reference/system/package/update/download.md",
+  "docs-7.24/cli-reference/system/package/update.md",
+  "docs-7.24/cli-reference/system/package/update/install.md",
+  "docs-7.24/cli-reference/system/package.md",
+  "docs-7.24/cli-reference/system/ptp/monitor.md",
+  "docs-7.24/cli-reference/system/ptp/port.md",
+  "docs-7.24/cli-reference/system/reboot.md",
+  "docs-7.24/cli-reference/system/ptp/status.md",
+  "docs-7.24/cli-reference/system/ptp.md",
+  "docs-7.24/cli-reference/system/regulatory.md",
+  "docs-7.24/cli-reference/system/resource/cpu.md",
+  "docs-7.24/cli-reference/system/reset-configuration.md",
+  "docs-7.24/cli-reference/system/resource/hardware/authorize.md",
+  "docs-7.24/cli-reference/system/resource/hardware/usb-power-reset.md",
+  "docs-7.24/cli-reference/system/resource/hardware/usb-settings.md",
+  "docs-7.24/cli-reference/system/resource/hardware.md",
+  "docs-7.24/cli-reference/system/resource/irq.md",
+  "docs-7.24/cli-reference/system/resource/irq/rps.md",
+  "docs-7.24/cli-reference/system/resource/monitor.md",
+  "docs-7.24/cli-reference/system/routerboard/mode-button.md",
+  "docs-7.24/cli-reference/system/routerboard/reset-button.md",
+  "docs-7.24/cli-reference/system/routerboard/settings.md",
+  "docs-7.24/cli-reference/system/resource.md",
   "docs-7.24/bridging-and-switching.md"
  ],
- "completed_pages": 55,
+ "completed_pages": 46,
  "pending": {
-  "blocks": 61874,
+  "blocks": 61802,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 3875,
-  "units": 64863,
+  "pages": 3844,
+  "units": 64791,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -98,7 +89,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 11966,
+    "blocks": 11894,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23756,7 +23747,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 52,
+    "blocks": 20,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -23771,183 +23762,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/system/default-configuration/wps-sync-mode-script.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/health/settings/detect-fans.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/keymat-provider.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/disable.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/local-update/refresh.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/local-update/update-package-source.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/local-update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/uninstall.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/unschedule.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/update/cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/update/check-for-updates.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/update/download.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/update/install.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/system/ptp/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ptp/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ptp/status.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ptp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/reboot.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/regulatory.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/reset-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/cpu.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -23963,80 +23778,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/system/resource/hardware/usb-power-reset.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/hardware/usb-settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/hardware.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/irq/rps.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/system/resource/irq.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/mode-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/reset-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/settings.md",
-    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -31134,26 +30877,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 254,
-  "shard_entries": 3515,
-  "merged_entries": 3500
+  "shard_files": 263,
+  "shard_entries": 3583,
+  "merged_entries": 3568
  },
  "counts": {
-  "translated": 86,
-  "llm_translated": 82,
-  "tm_reused": 4,
+  "translated": 68,
+  "llm_translated": 68,
+  "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T022119Z-55bccb",
+  "run_id": "20261213T025115Z-1ca63b",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T02:21:19.119Z",
-  "finished_at": "2026-12-13T02:45:43.113Z",
+  "started_at": "2026-12-13T02:51:15.488Z",
+  "finished_at": "2026-12-13T03:15:16.460Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 33,
-  "tm_merged_entries": 3418
+  "translated": 86,
+  "tm_merged_entries": 3500
  }
 }

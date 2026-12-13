@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-13T02:51:15.488Z",
- "finished_at": "2026-12-13T03:18:35.994Z",
+ "started_at": "2026-12-13T03:20:26.625Z",
+ "finished_at": "2026-12-13T03:49:20.503Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 86,
- "translated_blocks": 82,
+ "translated": 68,
+ "translated_blocks": 68,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 82,
- "tm_reused": 4,
- "pages": 55,
+ "llm_translated": 68,
+ "tm_reused": 0,
+ "pages": 46,
  "block_errors": [
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
@@ -26,11 +26,6 @@
    "sample": "**Common server variables:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-   "reason": "not_translated",
-   "sample": "**General client information:**"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
    "sample": "#### **Printable login credentials for a single user**"
@@ -38,12 +33,12 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
-   "sample": "**User status information:**"
+   "sample": "**General client information:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
-   "sample": "### Two factor authentication for RouterOS user login (MFA/2FA)"
+   "sample": "**User status information:**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -53,12 +48,7 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
-   "sample": "**Here are the necessary configuration options on your MikroTik router.**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
-   "reason": "not_translated",
-   "sample": "**Here are the configuration steps for User Manager**,"
+   "sample": "### Two factor authentication for RouterOS user login (MFA/2FA)"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
@@ -66,14 +56,24 @@
    "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "reason": "not_translated",
+   "sample": "## Port Isolation/Leakage"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "reason": "not_translated",
+   "sample": "**Here are the necessary configuration options on your MikroTik router.**"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
    "reason": "not_translated",
    "sample": "**MTU Change Example**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
-   "sample": "## Port Isolation/Leakage"
+   "sample": "**Here are the configuration steps for User Manager**,"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -106,6 +106,36 @@
    "sample": "### **Change of Authorization**"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Static host properties**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "not_translated",
+   "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Static host properties**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
    "reason": "not_translated",
    "sample": "VLAN Hybrid ports can forward both tagged and untagged traffic. This configurati"
@@ -113,42 +143,22 @@
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
-   "sample": "**Static host properties**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Static host properties**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
    "sample": "**Action part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
-   "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
+   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
@@ -163,7 +173,7 @@
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
-   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
+   "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
@@ -176,14 +186,14 @@
    "sample": "**QoS configuration schemes**"
   },
   {
+   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
    "reason": "not_translated",
    "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
@@ -191,19 +201,9 @@
    "sample": "**SW1**: due to it being the root bridge, it advertises a root path cost of 0 to"
   },
   {
-   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "file": "docs-7.24/cli-reference/system/ptp/monitor.md",
    "reason": "not_translated",
-   "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
-  },
-  {
-   "file": "docs-7.24/cli-reference/system/default-configuration/wps-sync-mode-script.md",
-   "reason": "not_translated",
-   "sample": "## system/default-configuration/wps-sync-mode-script **Syscap:** wpssync **Type:"
+   "sample": "## system/ptp/monitor **Conditions:** !smips **Syscap:** ptp **Type:** Command"
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
@@ -221,19 +221,19 @@
    "sample": "### VLAN Tunneling (QinQ)"
   },
   {
-   "file": "docs-7.24/cli-reference/system/health/settings/detect-fans.md",
+   "file": "docs-7.24/cli-reference/system/resource/hardware/authorize.md",
    "reason": "not_translated",
-   "sample": "## system/health/settings/detect-fans **Conditions:** !i386 **Syscap:** health a"
+   "sample": "## system/resource/hardware/authorize **Conditions:** !powerpc, !smips **Type:**"
   },
   {
-   "file": "docs-7.24/cli-reference/system/keymat-provider.md",
-   "reason": "not_translated",
-   "sample": "## system/keymat-provider **Type:** Directory"
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "| | | :-- | | <br/><code>#Layer 2 Access Switch - enabling RA guard on the main "
   },
   {
-   "file": "docs-7.24/cli-reference/system/package/disable.md",
+   "file": "docs-7.24/cli-reference/system/resource/irq.md",
    "reason": "not_translated",
-   "sample": "## system/package/disable **Type:** Command"
+   "sample": "## system/resource/irq **Type:** Directory"
   }
  ],
  "policy_bilingual": {},
@@ -274,8 +274,8 @@
    "reason": "model-kept-english-after-retry"
   },
   {
-   "file": "docs-7.24/cli-reference/system/default-configuration/wps-sync-mode-script.md",
-   "heading": "## system/default-configuration/wps-sync-mode-script",
+   "file": "docs-7.24/cli-reference/system/ptp/monitor.md",
+   "heading": "## system/ptp/monitor",
    "reason": "not_translated"
   },
   {
@@ -289,18 +289,13 @@
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/cli-reference/system/health/settings/detect-fans.md",
-   "heading": "## system/health/settings/detect-fans",
+   "file": "docs-7.24/cli-reference/system/resource/hardware/authorize.md",
+   "heading": "## system/resource/hardware/authorize",
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/cli-reference/system/keymat-provider.md",
-   "heading": "## system/keymat-provider",
-   "reason": "not_translated"
-  },
-  {
-   "file": "docs-7.24/cli-reference/system/package/disable.md",
-   "heading": "## system/package/disable",
+   "file": "docs-7.24/cli-reference/system/resource/irq.md",
+   "heading": "## system/resource/irq",
    "reason": "not_translated"
   }
  ],
@@ -312,9 +307,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 879,
+  "unchanged": 918,
   "baselined": 0,
-  "created": 4030,
+  "created": 3991,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -326,12 +321,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 61874,
+  "blocks": 61802,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 3875,
-  "units": 64863,
+  "pages": 3844,
+  "units": 64791,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -346,7 +341,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 11966,
+    "blocks": 11894,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -24004,7 +23999,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 52,
+    "blocks": 20,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -24019,183 +24014,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/system/default-configuration/wps-sync-mode-script.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/health/settings/detect-fans.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/keymat-provider.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/disable.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/local-update/refresh.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/local-update/update-package-source.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/local-update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/uninstall.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/unschedule.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/update/cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/update/check-for-updates.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/update/download.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/update/install.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package/update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/package.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/system/ptp/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ptp/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ptp/status.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ptp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/reboot.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/regulatory.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/reset-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/cpu.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24211,80 +24030,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/system/resource/hardware/usb-power-reset.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/hardware/usb-settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/hardware.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/irq/rps.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/system/resource/irq.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/mode-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/reset-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/settings.md",
-    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -31382,9 +31129,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 139860,
-  "completion": 136031,
-  "calls": 119
+  "prompt": 126665,
+  "completion": 110806,
+  "calls": 107
  },
  "model": "subq-savant-1.4-free",
  "error": null

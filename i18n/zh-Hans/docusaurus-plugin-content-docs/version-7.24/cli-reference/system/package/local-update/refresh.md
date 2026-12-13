@@ -1,0 +1,16 @@
+---
+title: "refresh"
+source: https://manual.mikrotik.com/docs/7.24/cli-reference/system/package/local-update/refresh
+captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-13T03:20:26.367Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## system/package/local-update/refresh
+**类型：** 命令
+
+刷新并检查本地软件包服务器上可用的兼容软件包（与设备架构匹配）列表。

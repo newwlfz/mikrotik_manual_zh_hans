@@ -1,0 +1,47 @@
+---
+title: "hardware"
+source: https://manual.mikrotik.com/docs/7.24/cli-reference/system/resource/hardware
+captured_at: '2026-12-12T06:36:03.410Z'
+translated_at: "2026-12-13T03:20:26.367Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## system/resource/hardware
+**条件：** !powerpc, !smips
+**类型：** 目录
+
+<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTableRow arg="I" typ="inactive"></ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="location" typ="string"></ArgTableRow>
+<ArgTableRow arg="parent" typ="enum"></ArgTableRow>
+<ArgTableRow arg="type" typ="enum (usb | pci | scsi | serial)"></ArgTableRow>
+<ArgTableRow arg="vendor" typ="string"></ArgTableRow>
+<ArgTableRow arg="name" typ="string"></ArgTableRow>
+<ArgTableRow arg="category" typ="string"></ArgTableRow>
+<ArgTableRow arg="serial-number" typ="string"></ArgTableRow>
+<ArgTableRow arg="vendor-id" typ="string"></ArgTableRow>
+<ArgTableRow arg="device-id" typ="string"></ArgTableRow>
+<ArgTableRow arg="speed" typ="string"></ArgTableRow>
+<ArgTableRow arg="ports" typ="num"></ArgTableRow>
+<ArgTableRow arg="usb-version" typ="string"></ArgTableRow>
+<ArgTableRow arg="manufacturer-reported-max-power" typ="string"></ArgTableRow>
+<ArgTableRow arg="irq" typ="num"></ArgTableRow>
+<ArgTableRow arg="memory" typ="multi { range: composite { min: num
+, max: num
+ }
+ }"></ArgTableRow>
+<ArgTableRow arg="io" typ="multi { range: composite { min: num
+, max: num
+ }
+ }"></ArgTableRow>
+<ArgTableRow arg="owner" typ="string"></ArgTableRow>
+<ArgTableRow arg="device-path" typ="multi { path: string
+ }"></ArgTableRow>
+</ArgTable>
