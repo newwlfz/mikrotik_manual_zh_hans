@@ -2,7 +2,7 @@
 title: "BG77 modem AT commands"
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/bg77-modem-at-commands
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:00:22.695Z"
+translated_at: "2026-12-13T19:31:18.731Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -61,11 +61,11 @@ number: 0
 
 可以获得与 **Option A** 相同的结果。
 
-## AT Commands
+## AT 命令 {#at-commands}
 
 ### at
 
-Simple ***at*** command checks communication between the module (device) and application.
+简单的 ***at*** 命令用于检查模块（设备）与应用程序之间的通信。
 
 ```ros
 [Ctrl-A is the prefix key]
@@ -75,11 +75,11 @@ at
 OK 
 ```
 
-When "OK" is returned, it means the module successfully responded.
+当返回“OK”时，表示模块已成功响应。
 
 ### at+cpin?
 
-This command is used to check the status of the SIM card.
+该命令用于检查 SIM 卡的状态。
 
 ```ros
 [Ctrl-A is the prefix key]
@@ -90,15 +90,15 @@ at+cpin?
 OK 
 ```
 
-Status "+CPIN: READY" means that the SIM card is installed properly.
+状态“+CPIN: READY”表示 SIM 卡已正确安装。
 
-If the SIM PIN is used, you should get the answer "+CPIN: SIM PIN" → in this case, you can unlock it via the command ***at+cpin="xxxx"***, where ***xxxx*** is the pin code.
+如果使用了 SIM PIN，应得到响应“+CPIN: SIM PIN”→ 此时，可通过命令 ***at+cpin="xxxx"*** 解锁，其中 ***xxxx*** 是 PIN 码。
 
-If you get the response "+CME ERROR: SIM not inserted" → double-check that the SIM card is properly installed in the SIM slot.
+如果得到响应“+CME ERROR: SIM not inserted”→ 请再次确认 SIM 卡已正确插入 SIM 卡槽。
 
 ### at+cfun?
 
-The "CFUN" command is used to check the functional mode. There could be different responses to this command.
+“CFUN”命令用于检查功能模式。该命令可能有不同的响应。
 
 ```ros
 [Ctrl-A is the prefix key]   
@@ -109,15 +109,15 @@ at+cfun?
 OK
 ```
 
-When the status is "+CFUN: 1" it means that the device is set to full functionality. It is suggested to use this mode.
+当状态为 "+CFUN: 1" 时，表示设备已设置为全功能模式。建议使用该模式。
 
-Among many other responses, for example, you can get "+CFUN: 4" which means that the device is set to flight mode where Tx, Rx, LTE, and GNSS services, are disabled.
+在许多其他响应中，例如您可能会收到 "+CFUN: 4"，这表示设备已设置为飞行模式，此时 Tx、Rx、LTE 和 GNSS 服务均被禁用。
 
-You can manually set the mode to full functionality with the command ***at+cfun=1***.
+您可以使用命令 ***at+cfun=1*** 手动将模式设置为全功能。
 
 ### at+cops?
 
-The **at+cops?** command is used to check the current network connection.
+**at+cops?** 命令用于检查当前网络连接。
 
 ```ros
 [Ctrl-A is the prefix key]      
@@ -128,19 +128,19 @@ at+cops?
 OK
 ```
 
-Using the example above as the reference, we can see that we got the response "0,0,"LMT",8".
+以上面的示例为参考，可以看出得到的响应是“0,0,"LMT",8”。
 
-The first value in the response dictates whether the "automatic" or "manual" mode is used. When ISP connection is set to be "automatic" the value will show "0". When ISP connection is set to be "manual" the value will show "1".
+响应中的第一个值决定使用“automatic”还是“manual”模式。当 ISP 连接设置为“automatic”时，该值显示为“0”。当 ISP 连接设置为“manual”时，该值显示为“1”。
 
-The second value in the response represents ISP's name format. If it is "0", it means the ISP name is in "long format alphanumeric". If it is "1", it means the ISP name is in "short format alphanumeric".
+响应中的第二个值表示 ISP 名称格式。如果为“0”，表示 ISP 名称采用“long format alphanumeric”。如果为“1”，表示 ISP 名称采用“short format alphanumeric”。
 
-The third part of the response is the ISP name itself.
+响应的第三部分是 ISP 名称本身。
 
-The fourth part of the response represents the technology used. "8" stands for eMTC (CAT-M) and "9" for NB-IoT.
+响应的第四部分表示所使用的技术。“8” 代表 eMTC (CAT-M)，“9” 代表 NB-IoT。
 
 ### at+cops=?
 
-The **at+cops=?** is used to get the list of all available ISPs. This command can take some time (up ~ 1 min) to display the results.
+**at+cops=?** 用于获取所有可用 ISP 的列表。该命令可能需要一些时间（约 1 分钟）才能显示结果。
 
 ```ros
 [Ctrl-A is the prefix key]      
@@ -151,13 +151,13 @@ at+cops=?
 OK
 ```
 
-You can manually set up the ISP that you wish to connect to via the command ***at+cops=mode,format,"provider"***, where ***mode*** is the mode used (0→ automatic network selection; 1→ manual network selection), **format** is the ISP name format (0→ long alphanumeric format; 1→ short alphanumeric format; 2→ numeric format), and "***provider***" is the ISP name (in the format that was selected). For example, to manually select the network from the list, use the command ***at+cops=1,1,"LMT"***.
+可通过命令 ***at+cops=mode,format,"provider"*** 手动设置希望连接的 ISP，其中 ***mode*** 为使用的模式（0→ 自动网络选择；1→ 手动网络选择），**format** 为 ISP 名称格式（0→ 长字母数字格式；1→ 短字母数字格式；2→ 数字格式），"***provider***" 为 ISP 名称（采用所选格式）。例如，要从列表中手动选择网络，请使用命令 ***at+cops=1,1,"LMT"***。
 
-To select ISP automatically, use the command ***at+cops=0***.
+要自动选择 ISP，请使用命令 ***at+cops=0***。
 
 ### at+creg?
 
-***at+creg?*** command is used to check the network's registration status.
+***at+creg?*** 命令用于检查网络注册状态。
 
 ```ros
 [Ctrl-A is the prefix key]              
@@ -168,13 +168,13 @@ at+creg?
 OK
 ```
 
-The first value shows whether the network registration unsolicited result code is enabled or disabled (0→ disabled, 1→ enabled; 2→ enabled + location information). The second value shows circuit mode registration status (0→ not registered/the device is not searching for an operator to register to; 1→ registered/home network; 2→ not registered, but trying to search for an operator to register to; 3→ registration was denied; 4→ unknown; 5→ registered and roaming).
+第一个值显示网络注册非请求结果码是启用还是禁用（0→ 禁用，1→ 启用；2→ 启用 + 位置信息）。第二个值显示电路模式注册状态（0→ 未注册/设备未搜索要注册的运营商；1→ 已注册/归属网络；2→ 未注册，但正在尝试搜索要注册的运营商；3→ 注册被拒绝；4→ 未知；5→ 已注册且漫游）。
 
-If you have more than 2 values returned, it means that network registration and location information unsolicited result code is enabled. The second value will show a two-byte location area code in hexadecimal format, the third value will show four-byte GERANE/E-UTRAN cell ID in hexadecimal format and the last value will show access technology of the serving cell ("8" for CAT-M and "9" for NB-IoT).
+如果返回的值超过 2 个，表示网络注册和位置信息非请求结果码已启用。第二个值将以十六进制格式显示两字节的位置区码，第三个值将以十六进制格式显示四字节的 GERANE/E-UTRAN 小区 ID，最后一个值将显示服务小区的接入技术（CAT-M 为 “8”，NB-IoT 为 “9”）。
 
 ### at+csq
 
-The ***at+csq*** command returns received signal strength indication (RSSI) and channel bit error (BER) values. This command will return proper values only when the registration in the network is complete.
+***at+csq*** 命令返回接收信号强度指示（RSSI）和信道误码率（BER）值。只有在网络注册完成后，该命令才会返回正确的值。
 
 ```ros
 [Ctrl-A is the prefix key]           
@@ -185,19 +185,19 @@ at+csq
 OK
 ```
 
-The first value is RSSI (dBm):
+第一个值是 RSSI（dBm）：
 
-| Value | RSSI |
+| 值 | RSSI |
 | --- | --- |
-| 0 | -113 dBm or less |
+| 0 | -113 dBm 或更低 |
 | 1 | -111 dBm |
-| 2-30 | -109 to -53 dBm |
-| 31 | -51 dBm or greater |
-| 99 | not know/not detectable (network not found) |
+| 2-30 | -109 至 -53 dBm |
+| 31 | -51 dBm 或更高 |
+| 99 | 未知/不可检测（未找到网络） |
 
-The second value is BER (%):
+第二个值是 BER（%）：
 
-| Value | BER |
+| 值 | BER |
 | --- | --- |
 | 0 | &lt; 0,2 % |
 | 1 | 0,2 % &lt; 0,4 % |
@@ -207,13 +207,13 @@ The second value is BER (%):
 | 5 | 3,2 % &lt; 6,4 % |
 | 6 | 6,4 % &lt; 12,8 % |
 | 7 | 12,8 % &lt; |
-| 99 | not known/not detectable |
+| 99 | 未知/不可检测 |
 
-As per the example/output "***+csq: 25,99***", the result translates to RSSI~63 dBm and BER parameter not detectable.
+根据示例/输出“***+csq: 25,99***”，结果对应 RSSI~63 dBm，BER 参数无法检测。
 
 ### at+qnwinfo
 
-The command returns information about access technology, ISP and band selected. This command will return proper information only when the registration in the network is complete.
+该命令返回接入技术、ISP 及所选频段的信息。仅在网络注册完成后，该命令才会返回正确的信息。
 
 ```ros
 [Ctrl-A is the prefix key]              
@@ -224,11 +224,11 @@ at+qnwinfo
 OK
 ```
 
-As per the example above, you can see that the current module uses "eMTC" (CAT-M), ISP is "24701" (numeric format, which stands for "LMT"), LTE Band 20, and channel ID "6300".
+如上例所示，当前模块使用“eMTC”（CAT-M），ISP 为“24701”（数字格式，表示“LMT”），使用 LTE Band 20，信道 ID 为“6300”。
 
 ### at+qcsq
 
-The command **at+qcsq** returns information about the signal strength of the current ISP connection and the technology used.
+命令 **at+qcsq** 返回当前 ISP 连接的信号强度及所用技术的信息。
 
 ```ros
 [Ctrl-A is the prefix key]                 
@@ -239,21 +239,21 @@ at+qcsq
 OK
 ```
 
-The first parameter returned is "eMTC" which shows the technology used by the module (CAT-M). If the network can not be determined (is uncertain) →  "NOSERVICE" will be returned.
+返回的第一个参数是“eMTC”，表示模块所采用的技术（CAT-M）。如果无法确定网络（不确定）→ 将返回“NOSERVICE”。
 
-The rest of the parameters show the signal strength of the connection.
+其余参数显示连接的信号强度。
 
-When the technology is recognized as "NBIoT" or "eMTC" (CAT-M):
+当识别到的技术为“NBIoT”或“eMTC”（CAT-M）时：
 
-- the first numeric value displays received signal strength (LTE RSSI);
-- the second value displays the reference signal received power (LTE RSRP);
-- the third value displays the signal to interference plus noise ratio (LTE SINR) →  the value is displayed as the logarithmical value of SINR and the value is 1/5th of a dB (result can be in between 0-250 range, which translates to -20 dB to +30 dB range);
-- the fourth value displays the reference signal received quality (LTE RSRQ).
-As per the example above, RSSI=-62 dBm, RSRP=-87 dBm, SINR=111(111/5-20)~2 dB, RSRQ=-12 dB.
+- 第一个数值显示接收信号强度（LTE RSSI）；
+- 第二个数值显示参考信号接收功率（LTE RSRP）；
+- 第三个数值显示信号与干扰加噪声比（LTE SINR）→ 该值以 SINR 的对数值显示，且该值为 1/5 dB（结果可能位于 0-250 范围内，对应 -20 dB 至 +30 dB 范围）；
+- 第四个数值显示参考信号接收质量（LTE RSRQ）。
+如上例所示，RSSI=-62 dBm，RSRP=-87 dBm，SINR=111(111/5-20)~2 dB，RSRQ=-12 dB。
 
 ### at+qcfg="iotopmode"?
 
-The command is used to check which technology is used to connect to ISP. It is possible for the modem to work only in CAT-M mode, only in NB-IoT mode, or in both.
+该命令用于检查使用哪种技术连接 ISP。调制解调器可能仅工作在 CAT-M 模式、仅工作在 NB-IoT 模式，也可能两种模式同时工作。
 
 ```ros
 [Ctrl-A is the prefix key]   
@@ -264,13 +264,13 @@ at+qcfg="iotopmode"?
 OK
 ```
 
-You can lock the SIM card to work only in the specific mode with the command ***at+qcfg="iotopmode"****,****mode***,***effect***, where*** mode*** is the mode (0→ only CAT-M; 1→ only NB-IoT; 2→ both), and ***effect*** is when to take effect (0→ to take effect after reboot; 1→ to take effect immediately).
+使用命令 ***at+qcfg="iotopmode"****,****mode***,***effect*** 可将 SIM 卡锁定为仅在指定模式下工作，其中 *** mode*** 为模式（0→ 仅 CAT-M；1→ 仅 NB-IoT；2→ 两者），***effect*** 为生效时机（0→ 重启后生效；1→ 立即生效）。
 
-To speed up network searching, it is suggested to execute the command ***at+cfun=0*** (to turn off the radio) and then use the described command. After that, execute ***at+cfun=1,1*** (to turn on the radio back and reset the module to take effect).
+为加快网络搜索，建议先执行命令 ***at+cfun=0***（关闭射频），再使用上述命令。之后执行 ***at+cfun=1,1***（重新开启射频并复位模块以使其生效）。
 
 ### at+qcfg="band"?
 
-This command is used to check which bands/frequencies are currently accepted.
+该命令用于检查当前可接受的频段/频率。
 
 ```ros
 [Ctrl-A is the prefix key]   
@@ -281,13 +281,13 @@ at+qcfg="band"?
 OK
 ```
 
-The first value in the "qcfg" response shows a hexadecimal value that specifies the **GSM frequency band**. This value is not relevant for the Quectel BG77 module. This value can be ignored.
+“qcfg”响应中的第一个值是一个十六进制值，用于指定 **GSM 频段**。该值对 Quectel BG77 模块不适用，可以忽略。
 
-The second hexadecimal value specifies **CAT-M frequency bands** (which is 0x100002000000000f0e189f). If it is set to 0,  it means not to change the frequency band. If, for example, it is 0x15, it means → 0x01(LTE Band 1)+0x04(LTE Band 3)+0x10(LTE Band 5).
+第二个十六进制值指定 **CAT-M 频段**（即 0x100002000000000f0e189f）。如果该值设置为 0，表示不更改频段。例如，如果该值为 0x15，则表示 → 0x01(LTE Band 1)+0x04(LTE Band 3)+0x10(LTE Band 5)。
 
-| Value | Band |
+| 值 | 频段 |
 | --- | --- |
-| 0 | No change |
+| 0 | 不更改 |
 | 0x1 | LTE Band 1 |
 | 0x2 | LTE Band 2 |
 | 0x4 | LTE Band 3 |
@@ -305,13 +305,13 @@ The second hexadecimal value specifies **CAT-M frequency bands** (which is 0x100
 | 0x8000000 | LTE Band 28 |
 | 0x20000000000000000 | LTE Band 66 |
 | 0x1000000000000000000000 | LTE Band 85 |
-| 0x100002000000000F0E189F | All of the supported bands mentioned above |
+| 0x100002000000000F0E189F | 上述所有支持的频段 |
 
-The last hexadecimal value specifies **NB-IoT frequency bands** (which is 0x10004200000000090e189f). If it is set to 0,  it means not to change the frequency band. If, for example, it is 0x15, it means → 0x01(LTE Band 1)+0x04(LTE Band 3)+0x10(LTE Band 5).
+最后一个十六进制值指定 **NB-IoT 频段**（即 0x10004200000000090e189f）。如果该值设置为 0，表示不更改频段。例如，如果该值为 0x15，则表示 → 0x01(LTE Band 1)+0x04(LTE Band 3)+0x10(LTE Band 5)。
 
-| Value | Band |
+| 值 | 频段 |
 | --- | --- |
-| 0 | No change |
+| 0 | 无更改 |
 | 0x1 | LTE Band 1 |
 | 0x2 | LTE Band 2 |
 | 0x4 | LTE Band 3 |
@@ -328,11 +328,11 @@ The last hexadecimal value specifies **NB-IoT frequency bands** (which is 0x1000
 | 0x20000000000000000 | LTE Band 66 |
 | 0x400000000000000000 | LTE Band 71 |
 | 0x1000000000000000000000 | LTE Band 85 |
-| 0x10004200000000090E189F | All of the supported bands mentioned above |
+| 0x10004200000000090E189F | 上述所有受支持的频段 |
 
-You can change the band with the command ***at+qcfg="band",GSM_band,CAT_M_band,NB_IoT_band,effect***, where ***GSM_band*** is GSM frequency band (can be left 0x0), ***CAT_M_band*** is the CAT-M frequency band, ***NB_IoT_band*** is the NB-IoT band and ***effect*** is whether to take effect immediately (1) or to take effect after module reboots (0).
+可使用命令 ***at+qcfg="band",GSM_band,CAT_M_band,NB_IoT_band,effect*** 更改频段，其中 ***GSM_band*** 是 GSM 频段（可保留为 0x0），***CAT_M_band*** 是 CAT-M 频段，***NB_IoT_band*** 是 NB-IoT 频段，***effect*** 表示立即生效（1）还是在模块重启后生效（0）。
 
-To setup module the way so that all bands are supported, use the command:
+要让模块支持所有频段，请使用以下命令：
 
 ```ros
 [Ctrl-A is the prefix key]     
@@ -342,13 +342,13 @@ at+qcfg="band",0x0,0x100002000000000f0e189f,0x10004200000000090e189f,1
 OK
 ```
 
-To speed up network searching, it is suggested to execute the command ***at+cfun=0*** (to turn off the radio) and then use the described command. After that, execute ***at+cfun=1,1*** (to turn on the radio back and reset the module to take effect).
+为加快网络搜索，建议先执行命令 ***at+cfun=0***（关闭射频），然后使用上述命令。之后，执行 ***at+cfun=1,1***（重新开启射频并重启模块以使设置生效）。
 
 ### at+qgpscfg="priority",(0-1)
 
-It is important to understand that data transfer over CAT-M/NB-IoT and GNSS can not work simultaneously (WWAN and GNSS Rx chains in the BG77 module share certain hardware blocks, meaning the module does not support concurrent operation of WWAN and GNSS.). That is why the ***at+qgpscfg="priority",(0-1)*** command was introduced.
+需要注意的是，通过 CAT-M/NB-IoT 和 GNSS 进行的数据传输无法同时工作（BG77 模块中的 WWAN 和 GNSS Rx 链路共享部分硬件单元，这意味着该模块不支持 WWAN 和 GNSS 并发运行）。因此引入了 ***at+qgpscfg="priority",(0-1)*** 命令。
 
-It is possible to change the priority with the commands:
+可以使用以下命令更改优先级：
 
 ```ros
 [Ctrl-A is the prefix key]    
@@ -362,10 +362,10 @@ at+qgpscfg="priority",1
 OK
 ```
 
-***at+qgpscfg="priority",0*** command sets the **highest priority for GNSS**.
+***at+qgpscfg="priority",0*** 命令设置 **GNSS 的最高优先级**。
 
-***at+qgpscfg="priority",1*** command sets the **highest priority for LTE (WWAN)**.
+***at+qgpscfg="priority",1*** 命令设置 **LTE（WWAN）的最高优先级**。
 
-When the device is in the **LTE (WWAN) priority mode**, the GNSS positioning request can successfully go through only when the RRC is released (Radio Resource Control protocol has many functions, but mainly is responsible for connection establishment and its release function) and LTE (WWAN) enters an idle sleep mode. Both LTE (WWAN) and GNSS can co-exist in **LTE (WWAN) priority mode** only under the condition that eDRX is supported and not blocked by the ISP. If the network connection gets established (RRC is in the connected state) and the data begins flowing to the server → GNSS will be deferred until the data transmission is over and RCC is released. In case the eDRX is supported and the module enters this mode (data transmission is over) → GNSS coordinates will be sent. Once the data begins flowing to the server again, GNSS will be deferred until the device enters eDRX mode again.
+当设备处于 **LTE (WWAN) 优先模式** 时，仅当 RRC 被释放（Radio Resource Control 协议具有多种功能，但主要负责连接的建立与释放）且 LTE (WWAN) 进入空闲休眠模式，GNSS 定位请求才能成功完成。只有在支持 eDRX 且未被 ISP 阻止的条件下，LTE (WWAN) 和 GNSS 才能共存于 **LTE (WWAN) 优先模式**。如果网络连接已建立（RRC 处于连接状态）且数据开始传输到服务器 → GNSS 将被推迟，直到数据传输结束且 RCC 被释放。如果支持 eDRX 且模块进入此模式（数据传输结束）→ 将发送 GNSS 坐标。一旦数据再次开始传输到服务器，GNSS 将被推迟，直到设备再次进入 eDRX 模式。
 
-When the device is in the **GNSS priority mode**, the GNSS positioning request succeeds in all WWAN states. If the device is in the RCC-connected state → it will release the RCC connection and initiates the GNSS session. After that, if there is WWAN data to be sent → RCC connection will be initiated again.
+当设备处于 **GNSS 优先模式** 时，GNSS 定位请求在所有 WWAN 状态下都能成功。如果设备处于 RCC 连接状态 → 它将释放 RCC 连接并启动 GNSS 会话。之后，如果有 WWAN 数据需要发送 → 将再次发起 RCC 连接。

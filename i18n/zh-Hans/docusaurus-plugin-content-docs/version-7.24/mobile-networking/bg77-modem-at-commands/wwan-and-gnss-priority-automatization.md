@@ -1,11 +1,12 @@
 ---
-title: "WWAN and GNSS priority automatization"
+title: "WWAN 和 GNSS 优先级自动化"
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:00:22.695Z"
+translated_at: "2026-12-13T19:31:18.731Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "WWAN 和 GNSS 优先级自动化"
 ---
 
 # 概述 {#overview}
@@ -120,11 +121,11 @@ delay 1000ms
 
 如果启用了“dial on demand”，请取消脚本中 ping 行“/ping 1.1.1.1 count=1”的注释（删除“###”），因为如果没有出站流量 → ppp 接口将无法建立连接。
 
-What this script is going to do is it going to disable ppp interface, send the GNSS priority command and wait for 32 seconds until the device gets the coordinates (it is the time/period that is suggested for the Quectel modem to get the coordinate fix). You can alter this time based on your preference and signal strength. Each individual case might be unique. After a 32-second delay, if the coordinates were successfully received (if latitude does not equal "none" but equals any other value), the script will send a WWAN priority command, enable back the ppp interface, and use "/tool fetch" to post the coordinates to the configured HTTP server. If the coordinates were not received after a 32-second delay (if latitude is going to be "none"), the script is going to send WWAN priority command and enable back the ppp interface without posting any results.
+该脚本将执行以下操作：禁用 ppp 接口，发送 GNSS 优先级命令，并等待 32 秒，直到设备获取坐标（这是建议 Quectel 调制解调器完成坐标定位所需的时间/周期）。可根据个人偏好和信号强度调整该时间。每种情况可能各不相同。延迟 32 秒后，如果坐标已成功接收（即 latitude 不等于“none”，而是其他任意值），脚本将发送 WWAN 优先级命令，重新启用 ppp 接口，并使用“/tool fetch”将坐标提交到已配置的 HTTP 服务器。如果 32 秒延迟后仍未收到坐标（即 latitude 为“none”），脚本将发送 WWAN 优先级命令并重新启用 ppp 接口，而不提交任何结果。
 
-Do not forget to alter the "/tool fetch" part of the script accordingly to your HTTP server configuration/requirement.
+不要忘记根据 HTTP 服务器的配置/要求相应修改脚本中的“/tool fetch”部分。
 
-You can also use MQTT instead of HTTP post. In order to do that, change the "/tool fetch" part of the configuration from:
+也可以使用 MQTT 代替 HTTP POST。为此，请将配置中的“/tool fetch”部分从：
 
 ```
 /tool fetch http-method=post output=user http-header-field="content-type:application/json" http-data="[\
@@ -139,7 +140,7 @@ You can also use MQTT instead of HTTP post. In order to do that, change the "/to
 ]" url="https://change-this-URL-accordingly"}\
 ```
 
-To MQTT:
+改为 MQTT：
 
 ```
 /iot mqtt publish broker="AWS" topic="my/test/topic" message="{\
@@ -150,21 +151,21 @@ To MQTT:
   }"}\
 ```
 
-Alter the broker, topic, and message as you see fit. You can find more information on how to configure MQTT following the link.
+按需修改 broker、topic 和 message。有关如何配置 MQTT 的更多信息，请参阅链接。
 
-For example, if the MQTT server/broker is AWS, the posted result would look like this:
+例如，如果 MQTT 服务器/代理为 AWS，发布的结果如下所示：
 
 ![](/img/f483ecce75148524.webp)
 
-## Switch to GNSS when no outgoing traffic is detected using scripts and scheduler
+## 未检测到出站流量时，使用脚本和调度器切换到 GNSS {#switch-to-gnss-when-no-outgoing-traffic-is-detected-using-scripts-and-scheduler}
 
-The 1st script is used to check whether there is any traffic and to switch the priority back and forth based on that.
+第一个脚本用于检查是否有流量，并据此来回切换优先级。
 
-The 2nd script can be used to enable WWAN priority and to publish the GPS coordinates to the server of your choice. You can use any supported protocol, like HTTPS post (fetch) or MQTT to post the coordinates.
+第二个脚本可用于启用 WWAN 优先级，并将 GPS 坐标发布到您选择的服务器。可以使用任何受支持的协议，例如 HTTPS post（fetch）或 MQTT 来发布坐标。
 
-### 1st script
+### 第 1 个脚本 {#1st-script}
 
-This script below will automatically create a scheduler:
+以下脚本将自动创建一个 scheduler：
 
 ```
 /system scheduler
@@ -239,9 +240,9 @@ add name="GPS/WWAN enabler" on-event=":delay 30s\r\
     start-time=startup
 ```
 
-Copy all the lines above and paste them into a new script. Run the script and you will create a "scheduler". You can check the "scheduler" under System>Scheduler>"GPS/WWAN enabler".
+复制上方所有行，粘贴到新脚本中。运行该脚本即可创建一个“scheduler”。可在 System>Scheduler>“GPS/WWAN enabler” 下检查“scheduler”。
 
-The raw script looks like this:
+原始脚本如下：
 
 ```
 :local pppName ppp-out1
@@ -301,31 +302,31 @@ The raw script looks like this:
 }
 ```
 
-In order for the script to work, a few conditions must be met.
+为使脚本正常工作，必须满足若干条件。
 
-The first condition is that both ppp interface (Interfaces>Interface) and GPS (System>GPS) must be enabled and work simultaneously. You may need to disable ppp before enabling GPS because they both use the same serial port. When both GPS and ppp are enabled, make sure that the second condition is met.
+第一个条件是，ppp 接口（Interfaces>Interface）和 GPS（System>GPS）都必须启用并同时工作。在启用 GPS 之前，可能需要先禁用 ppp，因为二者使用同一个串口。当 GPS 和 ppp 均已启用时，请确保满足第二个条件。
 
-The second condition is that AT command "***AT+QGPSCFG="priority",1***" is configured for the ppp interface under the "Modem Init" field:
+第二个条件是，在“Modem Init”字段下为 ppp 接口配置 AT 命令“***AT+QGPSCFG="priority",1***”：
 
 ![](/img/9ee14b1061e7bca1.webp)
 
-What this is going to do, is send a WWAN priority command whenever ppp connection gets successfully established.
+其作用是：每当 ppp 连接成功建立时，发送一条 WWAN priority 命令。
 
-Lastly, the third condition, is that "dial on demand" is enabled for the ppp interface:
+最后，第三个条件是：ppp 接口已启用 “dial on demand”：
 
 ![](/img/95433141e4a71f06.webp)
 
-This is required because otherwise, when "dial on demand" is disabled → ppp interface will automatically send the AT command with a WWAN priority setting (attempt to establish the connection), whenever the port is enabled back on. When "dial on demand" is enabled → after the interface gets enabled back on, ppp connection will not be established and the AT command for WWAN priority will not be sent until outgoing packets are detected.
+这是必需的；否则，当 “dial on demand” 被禁用时 → 只要端口重新启用，ppp 接口就会自动发送带有 WWAN priority 设置的 AT 命令（尝试建立连接）。当 “dial on demand” 启用时 → 接口重新启用后，ppp 连接不会建立，并且在检测到出站数据包之前，不会发送用于 WWAN priority 的 AT 命令。
 
-When all 3 conditions are met → the script is going to do the following:
+当 3 个条件全部满足时 → 脚本将执行以下操作：
 
-The script is going to compare "counters" to figure out whether there is traffic present or not (based on Tx packets and Rx packets for the ppp interface). If there is no traffic, the "counter" goes up, and when it reaches the "idleCount", ppp interface is disabled, enabled back on, and the GNS priority command is sent. During this time, if there is still no outgoing traffic present, GPS coordinates should be updated (under System>GPS). As soon as any traffic is detected, the "counter" is reset and the WWAN priority command is sent by establishing ppp connection.
+脚本将比较“counters”来判断是否存在流量（基于 ppp 接口的 Tx 数据包和 Rx 数据包）。如果没有流量，“counter”会递增；当它达到“idleCount”时，ppp 接口会被禁用、再重新启用，并发送 GNS 优先级命令。在此期间，如果仍然没有出方向流量，则应更新 GPS 坐标（位于 System>GPS 下）。一旦检测到任何流量，“counter”即被重置，并通过建立 ppp 连接来发送 WWAN 优先级命令。
 
-Once all 3 conditions are met and the scheduler is ready, reboot the device for the script to take action.
+当全部 3 个条件都满足且 scheduler 就绪后，重启设备，脚本才会生效。
 
-### 2nd script
+### 第二个脚本 {#2nd-script}
 
-The second script is used to collect GPS coordinates and send them further to the server.
+第二个脚本用于采集 GPS 坐标并将其进一步发送到服务器。
 
 ```
 :global lat
@@ -356,15 +357,15 @@ The second script is used to collect GPS coordinates and send them further to th
 else={log info ("could not read GPS coordinates")}
 ```
 
-The script is going to "read" GPS coordinates, and if latitude could be "read" successfully (if latitude does not equal "none" but equals any other value), ping "1.1.1.1" once (to generate outgoing traffic), wait for 3 seconds for the ppp connection to get established and initiate "/tool fetch" (HTTP post). Otherwise, if latitude could not be determined (when the script was initiated), nothing will happen (you will see a log message that the device could not read GPS coordinates).
+该脚本将“读取”GPS 坐标；如果 latitude 能够成功“读取”（即 latitude 不等于“none”，而等于其他任意值），则向“1.1.1.1”发送一次 Ping（以产生出站流量），等待 3 秒让 ppp 连接建立完成，然后发起“/tool fetch”（HTTP post）。反之，如果无法确定 latitude（在脚本启动时），则不会执行任何操作（日志中会显示一条消息，提示设备无法读取 GPS 坐标）。
 
-You can change the "delay" line in the script to the actual time that it takes your device to successfully establish a ppp (CAT-M/NB-IoT) connection with the ISP.
+可将脚本中的“delay”一行改为你的设备与 ISP 成功建立 ppp（CAT-M/NB-IoT）连接实际所需的时间。
 
-You can set up a scheduler to run the script whenever you like.
+可设置 scheduler，让脚本在你需要的时间运行。
 
-The "/tool fetch" part of the script should be configured accordingly to your server settings.
+脚本中的“/tool fetch”部分应根据你的服务器设置进行相应配置。
 
-You can also use MQTT instead of HTTP post. If you wish to do that, change the "/tool fetch" part, from:
+也可以使用 MQTT 代替 HTTP post。如需这样做，请将 “/tool fetch” 部分从：
 
 ```
 /tool fetch http-method=post output=user http-header-field="content-type:application/json" http-data="[\
@@ -390,8 +391,8 @@ To:
   }"}\
 ```
 
-Do not forget to alter the broker, topic, and message as you see fit. You can find more information on how to configure MQTT following the link.
+不要忘记按需修改 broker、topic 和 message。有关如何配置 MQTT 的更多信息，请参阅链接。
 
-For example, if the MQTT server is AWS, the result would look like this:
+例如，如果 MQTT 服务器是 AWS，结果将如下所示：
 
 ![](/img/f483ecce75148524.webp)

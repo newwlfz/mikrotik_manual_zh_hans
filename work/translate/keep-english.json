@@ -74,6 +74,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "GPS",
+   "original": "GPS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "HTB(Hierarchical Token Bucket)",
    "original": "HTB(Hierarchical Token Bucket)",
    "reason": "model-kept-proper-noun"
@@ -279,8 +284,18 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "WebFig",
+   "original": "WebFig",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Wiliot",
    "original": "Wiliot",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "WinBox",
+   "original": "WinBox",
    "reason": "model-kept-proper-noun"
   }
  ],

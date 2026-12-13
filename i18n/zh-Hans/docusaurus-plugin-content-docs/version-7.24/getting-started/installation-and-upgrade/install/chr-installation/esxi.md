@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CHR：VMWare ESXi 安装"
-translated_at: "2026-12-13T19:00:22.695Z"
+translated_at: "2026-12-13T19:31:18.731Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -36,7 +36,7 @@ translation_source: "llm"
 
 **ESXi 文档：**
 
-- https://kb.vmware.com/kb/1004099
+https://kb.vmware.com/kb/1004099
 
 ### 在 VMware ESXi 上运行 {#running-on-vmware-esxi}
 

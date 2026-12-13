@@ -5,7 +5,7 @@ tags:
   - 'ssh'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/ssh
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:00:22.695Z"
+translated_at: "2026-12-13T19:31:18.731Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -31,7 +31,7 @@ RouterOS 内置 SSH（SSH v2）服务器，该服务器默认启用，并监听 
 
 ### 命令 {#commands}
 
-**export-host-key** (*key-file-prefix*)
+**export-host-key**（*key-file-prefix*）
 
 将 RSA/Ed25519 公钥和私钥导出到文件。该命令接受两个参数：
 
@@ -46,7 +46,7 @@ RouterOS 内置 SSH（SSH v2）服务器，该服务器默认启用，并监听 
 
 ---
 
-**import-host-key** (*private-key-file*)
+**import-host-key**（*private-key-file*）
 
 从指定文件导入并替换私有 RSA/Ed25519 密钥。该命令接受两个参数：
 
@@ -59,7 +59,7 @@ RouterOS 内置 SSH（SSH v2）服务器，该服务器默认启用，并监听 
 
 ---
 
-**regenerate-host-key** ()
+**regenerate-host-key**（）
 
 在路由器上生成新的私钥（RSA/Ed25519）并替换当前私钥集。请注意，之前导入的密钥可能停止工作。
 

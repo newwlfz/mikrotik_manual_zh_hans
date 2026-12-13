@@ -1,13 +1,13 @@
 ---
 title: "WebFig"
-description: 'WebFig is a web-based RouterOS utility enabling monitoring, configuration, and troubleshooting without additional software. It supports HTTPS with certificate management, including wildcard certificates, and provides secure access via SSL/TLS for router configuration.'
+description: "WebFig 是一款基于 Web 的 RouterOS 工具，无需额外软件即可进行监控、配置和故障排除。它支持带证书管理的 HTTPS（包括通配符证书），并通过 SSL/TLS 为路由器配置提供安全访问。"
 tags:
   - 'webfig'
   - 'https'
   - 'terminal'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/webfig
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:00:22.695Z"
+translated_at: "2026-12-13T19:31:18.731Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -126,7 +126,7 @@ set www-ssl certificate=WebFig disabled=no
 
 证书在有效期过去 80% 后自动续期。
 
-## Terminal
+## 终端 {#terminal}
 
 WebFig 中的 **Terminal**（命令行界面，CLI）位于右上角。其功能与 WinBox 界面中的 New Terminal 相同。
 
@@ -223,10 +223,10 @@ WebFig 的 **Design Skin** 是一款用于自定义界面外观以提升易用�
 
 ### 使用皮肤 {#using-skins}
 
-To apply a skin, assign it to a user group. After assignment, all users in that group will automatically use the selected skin when logging in to WebFig or WinBox.
+要应用皮肤，请将其分配给用户组。分配后，该组中的所有用户登录 WebFig 或 WinBox 时将自动使用所选皮肤。
 
 ```ros
 /user/group/set your_group_name skin=your_skin
 ```
 
-To use a skin on another router, copy the skin files into the skins directory on the target device. After copying, assign the skin to a user group on that router to enable it.
+要在另一台路由器上使用皮肤，请将皮肤文件复制到目标设备的 skins 目录中。复制完成后，在该路由器上将皮肤分配给用户组即可启用。

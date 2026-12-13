@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-13T19:44:32.982Z","entries":{"docs-7.24\u0000**export-host-key**(*key-file-prefix*)":"**export-host-key**（*key-file-prefix*）","docs-7.24\u0000**import-host-key**(*private-key-file*)":"**import-host-key**（*private-key-file*）","docs-7.24\u0000**regenerate-host-key**()":"**regenerate-host-key**（）"}}

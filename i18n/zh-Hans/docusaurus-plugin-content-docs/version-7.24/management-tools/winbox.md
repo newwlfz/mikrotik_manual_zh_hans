@@ -1,13 +1,13 @@
 ---
 title: "WinBox"
-description: 'WinBox is a GUI utility for administering MikroTik RouterOS with Linux/macOS support via Wine, offering secure connections through AES128-CBC-SHA encryption and ECSRP authentication. It provides simple and advanced modes for connecting to routers, with neighbor discovery for discovering nearby devices while avoiding incompatible protocols.'
+description: "WinBox 是一款用于管理 MikroTik RouterOS 的 GUI 工具，通过 Wine 支持 Linux/macOS，并借助 AES128-CBC-SHA 加密和 ECSRP 认证提供安全连接。它提供简易模式和高级模式来连接路由器，并支持邻居发现，可在发现附近设备的同时避开不兼容的协议。"
 tags:
   - 'winbox'
   - 'management'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/winbox
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:00:22.695Z"
+translated_at: "2026-12-13T19:31:18.731Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -199,193 +199,191 @@ WinBox 界面经过设计，对大多数用户而言足够直观。界面由以�
 
 On the right side is located:
 
-- An indicator that shows whether the WinBox session uses encryption.
-- A WinBox traffic indicator displayed as a green bar.
-- Custom info fields that can be added by the user by right-clicking on the toolbar and picking available info fields from the list.
+- 指示 WinBox 会话是否使用加密的指示器。
+- 以绿色条形显示的 WinBox 流量指示器。
+- 自定义信息字段，用户可通过右键单击工具栏并从列表中选择可用的信息字段来添加。
 
-## Work Area and Child Windows
+## 工作区和子窗口 {#work-area-and-child-windows}
 
-WinBox has an MDI interface meaning that all menu configuration (child) windows are attached to the main (parent) WinBox window and are shown in the work area.
+WinBox 采用 MDI 界面，这意味着所有菜单配置（子）窗口都附加到主（父）WinBox 窗口，并显示在工作区中。
 
 ![](/img/f29744586ba9cec8.webp)
 
-Child windows can not be dragged out of the working area. Notice in the screenshot above that the **Interface** window is dragged out of the visible working area and a horizontal scroll bar appeared at the bottom. If any window is outside the visible work area boundaries the vertical and/or horizontal scrollbars will appear.
+子窗口无法拖出工作区。请注意上方截图：**Interface** 窗口被拖出了可见工作区，底部出现了水平滚动条。如果任一窗口超出可见工作区边界，就会出现垂直和/或水平滚动条。
 
-### Child window menu bar
+### 子窗口菜单栏 {#child-window-menu-bar}
 
-Each child window has its own toolbar. Most of the windows have the same set of toolbar buttons:
+每个子窗口都有自己的工具栏。多数窗口的工具栏按钮相同：
 
-- ![](/img/883766965d361780.webp) **Add** - add a new item to the list.
-- ![](/img/93d58ae7b5d3ef41.webp) **Remove** - remove the selected item from the list.
-- ![](/img/75ed54893c8f6bc2.png) **Enable** - enable the selected item (the same as **enable** command from console).
-- ![](/img/d7e0e7b8749d2475.png) **Disable** - disable the selected item (the same as **disable** command from console).
-- ![](/img/d5c7e3b62122a731.png) **Comment** - add or edit a comment.
-- ![](/img/53e2f89ba914e7ef.png)  **Sort** - allows you to sort out items depending on various parameters.  [Sorting out displayed items](#sorting-out-displayed-items)
+- ![](/img/883766965d361780.webp) **Add** - 向列表添加新项目。
+- ![](/img/93d58ae7b5d3ef41.webp) **Remove** - 从列表中移除所选项目。
+- ![](/img/75ed54893c8f6bc2.png) **Enable** - 启用所选项目（等同于控制台中的 **enable** 命令）。
+- ![](/img/d7e0e7b8749d2475.png) **Disable** - 禁用所选项目（等同于控制台中的 **disable** 命令）。
+- ![](/img/d5c7e3b62122a731.png) **Comment** - 添加或编辑注释。
+- ![](/img/53e2f89ba914e7ef.png)  **Sort** - 可按多种参数对项目排序。  [筛选显示的项目](#sorting-out-displayed-items)
 
-Almost all windows have a quick search input field on the right side of the toolbar. Any text entered in this field is searched through all the items and highlighted as illustrated in the screenshot below.
+几乎所有窗口的工具栏右侧都有一个快速搜索输入框。在该输入框中输入的任何文本都会在所有项目中搜索，并如下方截图所示高亮显示。
 
 ![](/img/be58bd09dcf01eb9.webp)
 
-Notice that on the right side next to the quick find input field there is a drop-down box. For the currently opened (IP Route) window, this drop-down box allows to quickly sort out items by routing tables. For example, if the **main** is selected, then only routes from the main routing table will be listed.
-A similar drop-down box is also in all firewall windows to quickly sort out rules by chains.
+请注意，快速查找输入框右侧有一个下拉框。对于当前打开的（IP Route）窗口，该下拉框可按路由表快速筛选项目。例如，若选中 **main**，则只列出主路由表中的路由。
+所有防火墙窗口中也有类似的下拉框，可按 chain 快速筛选规则。
 
-### Sorting out displayed items
+### 筛选显示的项目 {#sorting-out-displayed-items}
 
-Almost every window has a **Sort** button. When clicking on this button, several options appear as illustrated in the screenshot below.
+几乎每个窗口都有一个 **Sort** 按钮。单击此按钮后，会出现多个选项，如下图所示。
 
 ![](/img/e027e597d0b92801.webp)
 
-The example shows how to quickly filter out routes that are in the 10.0.0.0/8 range:
+以下示例展示如何快速筛选出位于 10.0.0.0/8 范围内的路由：
 
-1. Press the **Sort** button.
-2. Choose **Dst.Address** from the first drop-down box.
-3. Choose **in** from the second drop-down box. "in" means that the filter will check if DST address value is in range of the specified network.
-4. Enter the network against which values will be compared (in our example enter "10.0.0.0/8").
-5. These buttons are to add or remove another filter to the stack.
-6. Press the **Filter** button to apply our filter.
+1. 按 **Sort** 按钮。
+2. 从第一个下拉框中选择 **Dst.Address**。
+3. 从第二个下拉框中选择 **in**。“in” 表示过滤器将检查 DST 地址值是否在指定网络的范围内。
+4. 输入用于比较的网络（在本示例中输入“10.0.0.0/8”）。
+5. 这些按钮用于向堆栈中添加或移除另一个过滤器。
+6. 按 **Filter** 按钮应用过滤器。
 
-As you can see from the screenshot, WinBox sorted out only routes that are within the 10.0.0.0/8 range.
+从截图中可以看到，WinBox 只筛选出了位于 10.0.0.0/8 范围内的路由。
 
-Comparison operators (Number **3** in the screenshot) may be different for each window. For example, the "IP Route" window has only two: **is** and **in**. Other windows may have operators such as "is not", "contains", "contains not".
+比较运算符（截图中编号 **3**）可能因窗口而异。例如，“IP Route” 窗口只有两个：**is** 和 **in**。其他窗口可能有 “is not”、“contains”、“contains not” 等运算符。
 
-WinBox allows building a stack of filters. For example, if there is a need to filter by destination address and gateway, then:
+WinBox 支持构建过滤器堆栈。例如，若需要按目的地址和网关进行过滤，则：
 
-- Set the first filter as described in the example above.
-- Press the **[+]** button to add another filter bar in the stack.
-- Set up a second filter to filter by the gateway.
-- Press the **Filter** button to apply filters.
+- 按上述示例设置第一个过滤器。
+- 按 **[+]** 按钮，在堆栈中添加另一个过滤器栏。
+- 设置第二个过滤器，以便按网关过滤。
+- 按 **Filter** 按钮应用过滤器。
 
-You can also remove unnecessary filters from the stack by pressing the **[-]** button.
+也可以按 **[-]** 按钮从堆栈中移除不需要的过滤器。
 
-### Customizing list of displayed columns
+### 自定义显示的列 {#customizing-list-of-displayed-columns}
 
-By default, WinBox shows the most commonly used parameters. However, sometimes it is needed to see other parameters, for example, "BGP AS Path" or other BGP attributes to monitor if routes are selected properly.
+默认情况下，WinBox 显示最常用的参数。不过，有时需要查看其他参数，例如“BGP AS Path”或其他 BGP 属性，以监控路由是否被正确选择。
 
-WinBox allows you to customize displayed columns for each individual window. For example, to add the BGP AS path column:
+WinBox 允许为每个单独的窗口自定义显示的列。例如，要添加 BGP AS Path 列：
 
-- Click on the little arrow button (**1**) on the right side of the column titles or right mouse click on the route list.
-- From the popped up menu move to **Show Columns** (**2**) and from the sub-menu pick the desired column, in our case click on **BGP AS Path** (**3**).
+- 单击列标题右侧的小箭头按钮 (**1**)，或右键单击路由列表。
+- 在弹出的菜单中移至 **Show Columns** (**2**)，然后从子菜单中选取所需的列，本例中单击 **BGP AS Path** (**3**)。
 
 ![](/img/a5ce6d59141eb183.webp)
 
-Changes made to the window layout are saved and the next time WinBox is opened the same column order and size are applied.
+对窗口布局所做的更改会被保存，下次打开 WinBox 时将应用相同的列顺序和列宽。
 
-#### Detail mode
+#### 详细模式 {#detail-mode}
 
-It is also possible to enable **Detail mode**. In this mode all parameters are displayed in columns, the first column is the parameter name, the second column is the parameter's value.
+也可以启用 **Detail mode**。在此模式下，所有参数都以列的形式显示：第一列是参数名称，第二列是参数值。
 
-To enable detail mode, right mouse click on the item list and from the popup menu pick **Detail mode**
+要启用详细模式，请右键单击项目列表，然后从弹出菜单中选择 **Detail mode**。
 
 ![](/img/8cf7d463cef428ca.webp)
 
-#### Category view
+#### 分类视图 {#category-view}
 
-It is possible to list items by categories. In this mode, all items will be grouped alphabetically or by another category. For example, items may be categorized alphabetically if sorted by name, and items can also be categorized by type like in the screenshot below.
+可以按类别列出条目。在此模式下，所有条目将按字母顺序或按其他类别分组。例如，按名称排序时，条目可按字母顺序归类；也可以像下方截图那样按类型归类。
 
-To enable Category view, right mouse click on the item list and from the popup menu pick **Show Categories**.
+要启用分类视图，请在条目列表上单击鼠标右键，然后在弹出菜单中选择 **Show Categories**。
 
 ![](/img/2d2eb1dc56fd6db0.webp)
 
-### Drag & Drop
+### 拖放 {#drag--drop}
 
-It is possible to upload and download files to/from the router using WinBox drag & drop functionality. You can also download the file by pressing the right mouse button on it and selecting "Download".
+可以使用 WinBox 的拖放功能向路由器上传文件或从路由器下载文件。也可以在文件上单击鼠标右键并选择“Download”来下载该文件。
 
 :::info
-Drag & Drop works if WinBox is running on Linux using wine4. Drag and drop between two WinBox windows may fail.
-
+如果 WinBox 在 Linux 上通过 wine4 运行，则拖放功能可用。在两个 WinBox 窗口之间拖放可能会失败。
 :::
 
-### Traffic monitoring
+### 流量监控 {#traffic-monitoring}
 
-WinBox can be used as a tool to monitor the traffic of every interface, queue, or firewall rule in real-time. The screenshot below shows Ethernet traffic monitoring graphs.
+WinBox 可作为实时监控每个接口、队列或防火墙规则流量的工具。下图显示了以太网流量监控图表。
 
 ![](/img/48c48d00be75a9d1.webp)
 
-### Item copy
+### 复制条目 {#item-copy}
 
-This shows how easy it is to copy an item in WinBox. In this example, we will use the COPY button to make a Dynamic PPPoE server interface into a Static interface.
+以下展示在 WinBox 中复制条目有多简单。在本示例中，使用 COPY 按钮即可将 Dynamic PPPoE 服务器接口转换为 Static 接口。
 
-This image shows us the initial state. As you see, DR indicates "D" which means Dynamic:
+此图显示了初始状态。如图所示，DR 表示“D”，即 Dynamic：
 
 ![](/img/19ac0a67df718be8.webp)
 
-Double-Click on the interface and click on COPY:
+双击该接口，然后单击 COPY：
 
 ![](/img/79bc5f683b6c8c5e.webp)
 
-A new interface window will appear, and a new name will be created automatically (in this case pppoe-in1).
+将出现一个新的接口窗口，并自动创建新名称（此处为 pppoe-in1）。
 
 ![](/img/28de9385ebb17cb8.webp)
 
-After this Down/Up event this interface will be Static:
+在此 Down/Up 事件之后，该接口将变为 Static：
 
 ![](/img/2ae520a470539e86.webp)
 
-## Transferring Settings
+## 传输设置 {#transferring-settings}
 
-- Managed router transfer - In the File menu, use Save As and Open functions to save the managed router list to a file and open it up again on a new workstation.
+- 受管路由器传输 - 在 File 菜单中，使用 Save As 和 Open 功能将受管路由器列表保存到文件，并在新的工作站上重新打开。
 
-- Router sessions transfer - In the Tools menu, use Export and Import functions to save existing sessions to a file and import them again on a new workstation.
+- 路由器会话传输 - 在 Tools 菜单中，使用 Export 和 Import 功能将现有会话保存到文件，然后在新工作站上重新导入。
 
-## WinBox v3 Keyboard Shortcuts
+## WinBox v3 键盘快捷键 {#winbox-v3-keyboard-shortcuts}
 
-| Shortcut | Description |
+| 快捷键 | 说明 |
 | :-- | :-- |
-| **Ctrl** + **F** | Find |
-| **Ctrl** + **G** | Find Next |
-| <kbd>F3</kbd> | Find / Find next |
-| **Ctrl** + **M** | Add or edit a comment |
-| **Ctrl** + **E**  or **Num+** | Enables a selected setting |
-| **Ctrl**+ **D** or **Num-** | Disables a selected setting |
-| **Ctrl** + **+** | Zoom in WinBox |
-| **Ctrl**+ **-** | Zoom out WinBox |
-| <kbd>Tab</kbd> | Choose next control |
-| <kbd>Tab</kbd>+<kbd>Shift</kbd> | Choose previous control |
-| <kbd>Space</kbd> | Select focused control |
-| <kbd>F4</kbd> or **Esc** | Close window |
-| <kbd>F6</kbd> | Focus previous window |
-| <kbd>F6</kbd>+<kbd>Shift</kbd> | Focus next window |
-| <kbd>Insert</kbd> | Add new entry into list |
-| <kbd>Delete</kbd> | Delete entry from list |
+| **Ctrl** + **F** | 查找 |
+| **Ctrl** + **G** | 查找下一个 |
+| <kbd>F3</kbd> | 查找 / 查找下一个 |
+| **Ctrl** + **M** | 添加或编辑注释 |
+| **Ctrl** + **E**  or **Num+** | 启用选定设置 |
+| **Ctrl**+ **D** or **Num-** | 禁用选定设置 |
+| **Ctrl** + **+** | 放大 WinBox |
+| **Ctrl**+ **-** | 缩小 WinBox |
+| <kbd>Tab</kbd> | 选择下一个控件 |
+| <kbd>Tab</kbd>+<kbd>Shift</kbd> | 选择上一个控件 |
+| <kbd>Space</kbd> | 选择焦点控件 |
+| <kbd>F4</kbd> or **Esc** | 关闭窗口 |
+| <kbd>F6</kbd> | 聚焦上一个窗口 |
+| <kbd>F6</kbd>+<kbd>Shift</kbd> | 聚焦下一个窗口 |
+| <kbd>Insert</kbd> | 向列表添加新条目 |
+| <kbd>Delete</kbd> | 从列表删除条目 |
 
-## WinBox v4 Keyboard Shortcuts
+## WinBox v4 键盘快捷键 {#winbox-v4-keyboard-shortcuts}
 
-| Shortcut | Description |
+| 快捷键 | 说明 |
 | :-- | :-- |
-| **Ctrl** + **E** | Enables a selected setting |
-| **Ctrl** + **Shift** + **E** | Disables a selected setting |
-| **Ctrl/CMD** + **+** | Zoom in WinBox |
-| **Ctrl/CMD** + **-** | Zoom out WinBox |
-| **Ctrl/CMD**+ **0** | Reset zoom |
-| **Ctrl** + **Tab** | Choose next tab |
-| **Ctrl** + **Shift** + **Tab** | Choose previous tab |
-| **Tab** | Choose next control |
-| **Shift** + **Tab** | Choose previous control |
-| **Space** | Select focused control |
-| **Ctrl + F4**or **Alt**/**Cmd + W** | Close window |
-| **Alt** + **A**/ **Cmd** + **Shift** + **S** | Focus previous window |
-| **Alt**/**Cmd** + **S** | Focus next window |
-| **Delete** | Delete entry from the list |
-| **Alt**/**Cmd**+ **Opt** + **F** | Global menu search |
-| **Alt**/**Cmd** + **T** | Open a new Terminal window |
+| **Ctrl** + **E** | 启用所选项 |
+| **Ctrl** + **Shift** + **E** | 禁用所选项 |
+| **Ctrl/CMD** + **+** | 放大 WinBox |
+| **Ctrl/CMD** + **-** | 缩小 WinBox |
+| **Ctrl/CMD**+ **0** | 重置缩放 |
+| **Ctrl** + **Tab** | 选择下一个选项卡 |
+| **Ctrl** + **Shift** + **Tab** | 选择上一个选项卡 |
+| **Tab** | 选择下一个控件 |
+| **Shift** + **Tab** | 选择上一个控件 |
+| **Space** | 选中当前焦点的控件 |
+| **Ctrl + F4**或 **Alt**/**Cmd + W** | 关闭窗口 |
+| **Alt** + **A**/ **Cmd** + **Shift** + **S** | 聚焦上一个窗口 |
+| **Alt**/**Cmd** + **S** | 聚焦下一个窗口 |
+| **Delete** | 从列表中删除条目 |
+| **Alt**/**Cmd**+ **Opt** + **F** | 全局菜单搜索 |
+| **Alt**/**Cmd** + **T** | 打开新的 Terminal 窗口 |
 
-## Troubleshooting
+## 故障排除 {#troubleshooting}
 
-##### WinBox cannot connect to the router's IP address, devices do not show up in the Neighbors list
+##### WinBox 无法连接到路由器的 IP 地址，设备未显示在 Neighbors 列表中 {#winbox-cannot-connect-to-the-routers-ip-address-devices-do-not-show-up-in-the-neighbors-list}
 
-Make sure that the Windows firewall is set to allow WinBox connections through Private and/or Public network interfaces in the Windows firewall. It can be changed in *Control Panel\System and Security\Windows Defender Firewall\Allowed applications*. Or disable the Windows firewall.
+确保 Windows 防火墙已设置为允许 WinBox 连接通过 Windows 防火墙中的 Private 和/或 Public 网络接口。可在 *Control Panel\System and Security\Windows Defender Firewall\Allowed applications* 中更改。或者禁用 Windows 防火墙。
 
-##### I get an error '(port 20561) timed out' when connecting to routers mac address
+##### 连接到路由器 MAC 地址时出现错误“(port 20561) timed out” {#i-get-an-error-port-20561-timed-out-when-connecting-to-routers-mac-address}
 
-Windows (7/8) does not allow MAC connection if file and print sharing is disabled.
+如果文件和打印机共享已禁用，Windows (7/8) 不允许 MAC 连接。
 
-##### I can't find my device in WinBox IPv4 Neighbors list or MAC connection fails with "ERROR could not connect to XX-XX-XX-XX-XX-XX"
+##### 在 WinBox 的 IPv4 Neighbors 列表中找不到设备，或 MAC 连接失败并提示“ERROR could not connect to XX-XX-XX-XX-XX-XX” {#i-cant-find-my-device-in-winbox-ipv4-neighbors-list-or-mac-connection-fails-with-error-could-not-connect-to-xx-xx-xx-xx-xx-xx}
 
-Most of the network drivers will not enable IP stack unless your host device has an IP configuration. Set IPv4 configuration on your host device.
+大多数网络驱动只有在主机设备具有 IP 配置时才会启用 IP 协议栈。请在主机设备上设置 IPv4 配置。
 
-*Sometimes the device will be discovered due to caching, but MAC connection will still fail with "ERROR: could not connect to XX:XX:XX:XX:XX:XX".*
+*由于缓存，有时设备会被发现，但 MAC 连接仍会失败并提示“ERROR: could not connect to XX:XX:XX:XX:XX:XX”。*
 
 :::warning
-WinBox MAC-ADDRESS connection requires an MTU value set to 1500, unfragmented. Other values can perform poorly - loss of connectivity can occur.
-
+WinBox MAC-ADDRESS 连接要求 MTU 值设置为 1500，且不分片。使用其他值可能导致性能不佳，并可能发生连接中断。
 :::
