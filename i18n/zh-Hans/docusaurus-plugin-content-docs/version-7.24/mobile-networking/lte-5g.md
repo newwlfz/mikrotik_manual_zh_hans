@@ -7,7 +7,7 @@ tags:
   - 'apn'
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/lte-5g
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:08:49.953Z"
+translated_at: "2026-12-13T21:38:06.969Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -875,7 +875,7 @@ Example:
 /interface/lte/at-chat lte1 input="AT+GTCELLLOCK=1,0,0,6175,176"
 ```
 
-#### Cell Monitor
+#### 小区监控 {#cell-monitor}
 
 蜂窝小区监控（Cell monitor）可用于扫描附近可用的移动网络小区：
 

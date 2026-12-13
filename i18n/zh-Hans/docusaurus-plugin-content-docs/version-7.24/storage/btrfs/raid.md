@@ -1,13 +1,13 @@
 ---
 title: "Btrfs RAID"
-description: 'This page provides step-by-step instructions for setting up a Btrfs RAID1 array using two disks in MikroTik RouterOS, covering disk preparation, formatting, adding devices, balancing data, and ensuring consistent RAID profiles.'
+description: "本页提供在 MikroTik RouterOS 中使用两块磁盘设置 Btrfs RAID1 阵列的分步操作说明，涵盖磁盘准备、格式化、添加设备、平衡数据以及确保 RAID 配置一致。"
 tags:
   - 'btrfs'
   - 'storage'
   - 'raid'
 source: https://manual.mikrotik.com/docs/7.24/storage/btrfs/raid
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:08:49.953Z"
+translated_at: "2026-12-13T21:38:06.969Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -74,7 +74,7 @@ translation_source: "llm"
     :::
 
    :::info
-   The desired state is when the output is similar to the one below with the Btrfs profile for `data` , `system` and `meta set to raid1` :
+期望状态是输出与下方类似，其中 `data`、`system` 和 `meta set to raid1` 使用 Btrfs 配置：
 
    ```routeros
    > /disk/btrfs/filesystem/print
@@ -83,76 +83,75 @@ translation_source: "llm"
    system,raid1:33.6MB disk1:33.6MB disk2:33.6MB, used:0%                                                                                                     
    meta,raid1:1.07GB disk1:1.07GB disk2:1.07GB, used:0%    
    ```
-
    :::
 
    :::tip
-   Use the [BtrfsRAIDCheck](#creating-btrfs-raid-check) script to warn you about Btrfs profile inconsistencies!
+   使用 [BtrfsRAIDCheck](#creating-btrfs-raid-check) 脚本，在 Btrfs 配置文件不一致时发出警告！
    :::
-8. Set `mount-filesystem=no` for the second disk to prevent the files showing up twice.  
+8. 为第二块磁盘设置 `mount-filesystem=no`，以防止文件重复显示。  
 
    ```routeros
    /disk/set <disk-name-2> mount-filesystem=no
    ```
 
    :::info
-   Btrfs has a feature that allows you to mount any of the Btrfs-RAID members and you will still be able to access the whole Btrfs-RAID array. A downside of this feature is that if you have mounted the same array twice, then your files will appear twice as well. To prevent this, you can simply disable mounting one of the Btrfs-RAID members automatically.
+   Btrfs 提供一项功能：可挂载任意 Btrfs-RAID 成员，同时仍能访问整个 Btrfs-RAID 阵列。该功能的缺点是，如果同一阵列被挂载两次，文件也会重复出现。为避免此问题，只需禁用其中一个 Btrfs-RAID 成员的自动挂载。
    :::
-9. You can also change the mount point's name for simplicity.  
+9. 为简化起见，也可以更改挂载点的名称。  
 
    ```routeros
    /disk/set <disk-name-1> mount-point-template=BtrfsRAID
    ```
 
-10. Your newly created Btrfs-RAID array is now accessible through the `/BtrfsRAID/` folder.
+10. 新建的 Btrfs-RAID 阵列现已可通过 `/BtrfsRAID/` 文件夹访问。
 
-With a reliable storage solution such as Btrfs-RAID, consider adding useful features to your RouterOS device by following the suggested guides below:
+借助 Btrfs-RAID 等可靠的存储解决方案，可参考以下推荐指南为 RouterOS 设备添加实用功能：
 
-- running your own [Containers](/docs/containers)
-- [DLNA Media Server](/docs/storage/dlna)
-- [SMB server](/docs/storage/smb)
-- [NFS server](/docs/storage/nfs)
+- 运行自己的 [Containers](/docs/containers)
+- [DLNA 媒体服务器](/docs/storage/dlna)
+- [SMB 服务器](/docs/storage/smb)
+- [NFS 服务器](/docs/storage/nfs)
 
 :::warning
-When regular [RAID](/docs/storage/raid) is used with Btrfs filesystem, then your RAID array will not be able to heal itself from Bitrot, your RAID array can only detect Bitrot with regular RAID. It is recommended to use Btrfs-RAID (the configuration described in this section) when possible.
+当常规 [RAID](/docs/storage/raid) 与 Btrfs 文件系统配合使用时，RAID 阵列将无法自行修复 Bitrot 造成的损坏，常规 RAID 只能检测 Bitrot。建议尽可能使用 Btrfs-RAID（本节所述的配置）。
 :::
 
-## Four disk Btrfs-RAID (RAID10)
+## 四磁盘 Btrfs-RAID（RAID10） {#four-disk-btrfs-raid-raid10}
 
-In case you want to create a redundant and high capacity RAID10 array using Btrfs, follow the commands below:
+如需使用 Btrfs 创建兼具冗余和高容量的 RAID10 阵列，请执行以下命令：
 
-1. Find the names of the disks you want to use for setting up a Btrfs-RAID.  
+1. 查找用于设置 Btrfs-RAID 的磁盘名称。  
 
 ```routeros
 /disk/print
 ```
 
    :::warning
-   In this example, the disks used are going to be called `<disk-name-1>,``<disk-name-2>, <disk-name-3> and <disk-name-4>`, make sure you replace these placeholders with your actual disk names!
+   在本示例中，使用的磁盘将命名为 `<disk-name-1>,``<disk-name-2>, <disk-name-3> and <disk-name-4>`，请务必将这些占位符替换为实际的磁盘名称！
    :::
 
-1. Format one of your disks to Btrfs, in this case `<disk-name-1>` :  
+1. 将其中一个磁盘格式化为 Btrfs，此处为 `<disk-name-1>`：  
 
    ```routeros
    /disk/format <disk-name-1> file-system=btrfs
    ```
 
-2. You can check the current status of Btrfs disks using the following command:  
+2. 可使用以下命令检查 Btrfs 磁盘的当前状态：  
 
    ```routeros
    /disk/btrfs/filesystem/print
    ```
 
    :::info
-   In case there was an existing RAID on your disks and you want to remove any obsolete configuration for simplicity, then you can wipe the disks with `/disk/format <disk-name-x> file-system=wipe-quick` . This is useful when you have unwanted entries under `/disk/btrfs/filesystem/print`
+   如果磁盘上已有 RAID，且为简化配置希望删除过时配置，可使用 `/disk/format <disk-name-x> file-system=wipe-quick` 擦除磁盘。当 `/disk/btrfs/filesystem/print` 下存在不需要的条目时，此操作很有用。
    :::
-3. Add a label for the Btrfs drive for simplicity:  
+3. 为简化操作，请为 Btrfs 磁盘添加标签：  
 
    ```routeros
    /disk/btrfs/filesystem/set [find where present-devs=<disk-name-1>] label=BtrfsRAID
    ```
 
-4. Add other disks to an existing Btrfs disk:  
+4. 将其他磁盘添加到现有 Btrfs 磁盘：  
 
    ```routeros
    /disk/btrfs/filesystem/add-device [find where present-devs=<disk-name-1>] device=<disk-name-2>
@@ -160,24 +159,24 @@ In case you want to create a redundant and high capacity RAID10 array using Btrf
    /disk/btrfs/filesystem/add-device [find where present-devs=<disk-name-1>] device=<disk-name-4>
    ```
 
-5. Start the Btrfs balance process to create a Btrfs-RAID with RAID1 configuration:  
+5. 启动 Btrfs balance 过程，以创建采用 RAID1 配置的 Btrfs-RAID：  
 
    ```routeros
    /disk/btrfs/filesystem/balance-start [find where label=BtrfsRAID] data-profile=raid10 metadata-profile=raid1c4 system-profile=raid1c4
    ```
 
    :::info
-   There are many possible configurations of `data-profile` , `metadata-profile` and `system-profile` . For a RAID10 array it is recommended to use either `raid1c3` or `raid1c4` for both `system-profile` and `metadata-profile. The raid1c4 profile is going to store 4 copies of the data on different disks. This makes the data more redundant, but uses more disk space.`
+   `data-profile`、`metadata-profile` 和 `system-profile` 有多种可能的配置。对于 RAID10 阵列，建议 `system-profile` 和 `metadata-profile. The raid1c4 profile is going to store 4 copies of the data on different disks. This makes the data more redundant, but uses more disk space.` 均使用 `raid1c3` 或 `raid1c4`。
    :::
 
    :::danger
-   Btrfs RAID5 and RAID6 is not supported. Use [regular RAID](/docs/storage/raid) if you need such RAID configurations. Be aware that when using [regular RAID](/docs/storage/raid) with Btrfs you will not have bit-rot protection.
+   不支持 Btrfs RAID5 和 RAID6。如需此类 RAID 配置，请使用[常规 RAID](/docs/storage/raid)。请注意，将[常规 RAID](/docs/storage/raid) 与 Btrfs 一起使用时，将无法防止位衰减。
    :::
 
    :::warning
-   For most use cases set `metadata-profile` to the same value as `system-profile` . Avoid using different values for both of these profiles.
+   对于大多数使用场景，将 `metadata-profile` 设置为与 `system-profile` 相同的值。避免为这两个配置文件使用不同的值。
    :::
-6. Set `mount-filesystem=no` for other disks to prevent the files from showing up twice:  
+6. 为其他磁盘设置 `mount-filesystem=no`，以防止文件重复显示：  
 
    ```routeros
    /disk/set <disk-name-2> mount-filesystem=no
@@ -185,33 +184,33 @@ In case you want to create a redundant and high capacity RAID10 array using Btrf
    /disk/set <disk-name-4> mount-filesystem=no
    ```
 
-7. You can also change the mount point's name for simplicity:  
+7. 也可以更改挂载点名称以简化操作：  
 
    ```routeros
    /disk/set <disk-name-1> mount-point-template=BtrfsRAID
    ```
 
-8. Your newly created Btrfs-RAID array is now accessible through the `/BtrfsRAID/` folder.
+8. 新建的 Btrfs-RAID 阵列现在可通过 `/BtrfsRAID/` 文件夹访问。
 
-## Replacing a disk in Btrfs RAID array
+## 更换 Btrfs RAID 阵列中的磁盘 {#replacing-a-disk-in-btrfs-raid-array}
 
-In case of a disk failure or you need to replace a disk in your existing Btrfs RAID array, then follow the procedure below:
+如果磁盘发生故障，或需要更换现有 Btrfs RAID 阵列中的磁盘，请按以下步骤操作：
 
-1. Make sure you determine the correct disk that needs replacing. Use `/disk/print detail` and `/disk/blink` to determine the correct disk. We will assume that the faulty disk is `disk2` .
-2. Eject the faulty disk:  
+1. 请务必确认需要更换的正确磁盘。使用 `/disk/print detail` 和 `/disk/blink` 确定正确的磁盘。假设故障磁盘为 `disk2`。
+2. 取出故障磁盘：  
 
    ```routeros
    /disk/eject disk2
    ```
 
-3. Physically remove the faulty disk.
-4. Print out the current status of your Btrfs RAID array:  
+3. 物理移除故障磁盘。
+4. 打印当前 Btrfs RAID 阵列的状态：  
 
    ```routeros
    /disk/btrfs/filesystem/print
    ```
 
-5. Look for the `DEV-ID` in the command's output for the missing disk:  
+5. 在命令输出中查找缺失磁盘的 `DEV-ID`：  
 
    ```routeros
    [admin@MikroTik] /disk> /disk/btrfs/filesystem/print
@@ -228,28 +227,28 @@ In case of a disk failure or you need to replace a disk in your existing Btrfs R
    ```
 
    :::info
-   In this case the missing disk's `DEV-ID` is "2".
+   本例中，缺失磁盘的 `DEV-ID` 为“2”。
    :::
-6. Insert a new disk.
-7. Determine the new disk's name:  
+6. 插入新磁盘。
+7. 确定新磁盘的名称：  
 
    ```routeros
    /disk/print
    ```
 
    :::info
-   In this case the new disk's name is `disk3`
+   在这种情况下，新磁盘的名称为 `disk3`
    :::
-8. Run the following command to replace the disk in the Btrfs RAID array:  
+8. 运行以下命令以替换 Btrfs RAID 阵列中的磁盘：  
 
    ```routeros
    /disk/btrfs/filesystem/replace-device device-to-remove-id=2 device-to-add=disk3 BtrfsRAID
    ```
 
    :::warning
-   Make sure you set the correct `device-to-remove-id` to the `DEV-ID` that you determined previously!
+   请务必将正确的 `device-to-remove-id` 设置为之前确定的 `DEV-ID`！
    :::
-9. Check the replace status and make sure that `REPLACE-STATUS` is marked as `done` .  
+9. 检查替换状态，并确保 `REPLACE-STATUS` 已标记为 `done`。  
 
    ```routeros
    > /disk/btrfs/filesystem/print
@@ -264,12 +263,12 @@ In case of a disk failure or you need to replace a disk in your existing Btrfs R
    ```
 
    :::info
-   Ensure that your Btrfs RAID array does not have inconsistent Btrfs profiles for `data` , `system`  or `meta` . The desired profiles will depend on your specific setup. For RAID1 setups you will most likely want these profiles to match, but in a RAID10 setup these values can be different. In any RAID setup there should not be a `single` profile for either `data` , `system`  or `meta` .
+   确保 Btrfs RAID 阵列中 `data`、`system` 或 `meta` 的 Btrfs 配置文件不存在不一致。所需的配置文件取决于你的具体设置。对于 RAID1 设置，通常希望这些配置文件保持一致；但在 RAID10 设置中，这些值可能不同。在任何 RAID 设置中，`data`、`system` 或 `meta` 都不应使用 `single` 配置文件。
    :::
 
-## Creating Btrfs-RAID check
+## 创建 Btrfs-RAID 检查 {#creating-btrfs-raid-check}
 
-It is extremely important for you to monitor the Btrfs-RAID array's health. One way you can do this is by using the script below as a working example:
+监控 Btrfs-RAID 阵列的健康状态极为重要。你可以使用下面的脚本作为可运行示例：
 
 ```routeros
 /system/scheduler
@@ -417,7 +416,7 @@ add dont-require-permissions=no name=BraidHealthCheck owner=admin policy=ftp,rea
     \n"
 ```
 
-You also need to adjust e-mail server settings on your RouterOS device:
+你还需要调整 RouterOS 设备上的电子邮件服务器设置：
 
 ```routeros
 /tool/e-mail
@@ -425,6 +424,5 @@ set from=<raidcheck@domain.tld> port=587 server=smtp.domain.com tls=starttls
 ```
 
 :::warning
-Make sure you adjust the e-mail settings with the required settings on your e-mail server. Remember to adjust the e-mail address in the script above.
-
+请确保按照电子邮件服务器上的要求调整电子邮件设置。记得调整上方脚本中的电子邮件地址。
 :::

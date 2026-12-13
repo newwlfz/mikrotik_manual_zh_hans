@@ -1,0 +1,34 @@
+---
+title: "设置热备盘"
+description: "本页说明如何在 RouterOS 中为 RAID 阵列配置热备磁盘：通过向 RAID 配置分配备用磁盘，使磁盘故障时能够自动重建。"
+tags:
+  - 'raid'
+  - 'storage'
+  - 'backup'
+source: https://manual.mikrotik.com/docs/7.24/storage/raid/hot-spare
+captured_at: '2026-12-12T06:36:03.410Z'
+sidebar_label: "设置热备盘"
+translated_at: "2026-12-13T21:38:06.969Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+可以为 RAID 阵列分配一块热备磁盘。磁盘发生故障时，重建会立即在已分配的热备磁盘上开始。
+
+使用所需数量的磁盘添加 RAID 阵列：
+
+```ros
+/disk/add raid-device-count=4 raid-type=5 type=raid slot=raid5
+```
+
+随后，将各磁盘以及热备盘一并添加到 RAID 中。本例中将 NVMe5 作为热备盘添加。
+
+```ros
+/disk/set raid-master=raid5 raid-role=0 nvme1
+/disk/set raid-master=raid5 raid-role=1 nvme2
+/disk/set raid-master=raid5 raid-role=2 nvme3
+/disk/set raid-master=raid5 raid-role=3 nvme4
+
+/disk/set raid-master=raid5 raid-role=spare nvme5
+```

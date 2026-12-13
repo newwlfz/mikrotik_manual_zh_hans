@@ -1,16 +1,17 @@
 ---
-title: "Btrfs maintenance"
-description: 'This page covers Btrfs maintenance tasks including periodic scrubbing to detect and correct data corruption in RAID arrays, balancing to optimize storage space usage, and creating snapshots for data recovery. It provides recommended intervals, example commands, and warnings about storage device health.'
+title: "Btrfs 维护"
+description: "本页介绍 Btrfs 维护任务，包括通过定期 scrub 检测并修复 RAID 阵列中的数据损坏、通过 balance 优化存储空间使用，以及创建快照以进行数据恢复。文中还提供建议的执行间隔、示例命令，以及关于存储设备健康状况的警告。"
 tags:
   - 'btrfs'
   - 'raid'
   - 'maintenance'
 source: https://manual.mikrotik.com/docs/7.24/storage/btrfs/maintenance
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:08:49.953Z"
+translated_at: "2026-12-13T21:38:06.969Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "Btrfs 维护"
 ---
 
 :::info
@@ -181,10 +182,10 @@ add dont-require-permissions=no name=BraidSnapshotCleanUpStart owner=admin polic
 
 在 Btrfs 中，由于数据以数据块（chunk）的形式存储，确保有足够的可用空间非常重要：这不仅关系到常规维护任务能否正常执行，也关系到文件系统能否保持最佳性能。为确保 Btrfs 文件系统正常工作，请检查 Btrfs 文件系统上是否有足够的可用空间。可用空间的理想值为 10%，但不应让 Btrfs 文件系统的可用空间降到 5%。
 
-- Summary: Do not allow the Btrfs file system to be full.
-- Recommended free space: 5-10%.
+- 摘要：请勿让 Btrfs 文件系统写满。
+- 建议可用空间：5-10%。
 
-## Example command
+## 示例命令 {#example-command}
 
 ```routeros
 /disk/btrfs/filesystem/print
@@ -192,6 +193,5 @@ add dont-require-permissions=no name=BraidSnapshotCleanUpStart owner=admin polic
 
 :::tip
 
-In case you require more space, consider adding the disk to a Btrfs RAID array with one or more disks.
-
+若需要更多空间，请考虑将该磁盘加入包含一个或多个磁盘的 Btrfs RAID 阵列。
 :::

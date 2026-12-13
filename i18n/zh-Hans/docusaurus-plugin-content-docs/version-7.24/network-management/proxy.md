@@ -1,16 +1,17 @@
 ---
-title: "Proxy"
-description: 'MikroTik RouterOS proxy features enable HTTP and FTP caching, transparent proxying, access control via source/destination lists, URL filtering, and logging. It supports direct connections, parent proxying, and content scanning for security, with configuration examples including regular and transparent proxy setups.'
+title: "代理"
+description: "MikroTik RouterOS 的代理功能可实现 HTTP 和 FTP 缓存、透明代理、通过源/目标列表进行访问控制、URL 过滤和日志记录。它支持直接连接、父代理以及出于安全目的的内容扫描，并提供配置示例，包括常规代理和透明代理设置。"
 tags:
   - 'proxy'
   - 'firewall'
   - 'caching'
 source: https://manual.mikrotik.com/docs/7.24/network-management/proxy
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:08:49.953Z"
+translated_at: "2026-12-13T21:38:06.969Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "代理"
 ---
 
 本节介绍代理功能。可用于配置反向代理行为以及相关的 RouterOS 代理服务。
@@ -264,191 +265,191 @@ Flags: X - disabled, I - invalid, D - dynamic
 
 访问列表的配置方式与普通防火墙规则相同。规则从上到下处理。第一条匹配的规则决定如何处理该连接。共有 6 个分类器用于指定匹配条件。如果未指定任何分类器，则该条规则将匹配所有连接。
 
-If a connection is matched by a rule, the action property of this rule specifies whether a connection will be allowed or not. If the particular connection does not match any rule, it will be allowed.
+如果连接与某条规则匹配，则该规则的 action 属性指定是否允许该连接。如果某个连接不匹配任何规则，则允许该连接。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **action** (*allow \| deny*; Default: **allow**) | Specifies whether to pass or deny matched packets |
-| **dst-address** (*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*; Default: ) | The destination address of the target server. |
-| **dst-host** (*string*; Default: ) | IP address or DNS name used to make a connection to the target server (this is the string the user wrote in a browser before specifying the port and path to a particular web page) |
-| **dst-port** (*integer[-integer[,integer[,...]]]: 0..65535*; Default: ) | List or range of ports the packet is destined to |
-| **local-port** (*integer: 0..65535*; Default: ) | Specifies the port of the web proxy via which the packet was received. This value should match one of the ports the web proxy is listening on. |
-| **method** (*any \| connect \| delete \| get \| head \| options \| post \| put \| trace*; Default: ) | The HTTP method used in the request (see the HTTP Methods section at the end of this document) |
-| **path** (*string*; Default: ) | The name of the requested page within the target server (i.e. the name of a particular web page or document without the name of the server it resides on) |
-| **redirect-to** (*string*; Default: ) | In case access is denied by this rule, the user shall be redirected to the URL specified here |
-| **src-address** (*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*; Default: ) | The source address of the connection originator. |
+| **action** (*allow \| deny*; 默认：**allow**) | 指定是放行还是拒绝匹配的数据包 |
+| **dst-address** (*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*; 默认：) | 目标服务器的目的地址。 |
+| **dst-host** (*string*; 默认：) | 用于连接目标服务器的 IP 地址或 DNS 名称（即用户在浏览器中指定特定网页的端口和路径之前输入的字符串） |
+| **dst-port** (*integer[-integer[,integer[,...]]]: 0..65535*; 默认：) | 数据包的目的端口列表或范围 |
+| **local-port** (*integer: 0..65535*; 默认：) | 指定接收该数据包的 Web Proxy 端口。该值应与 Web Proxy 监听的某个端口匹配。 |
+| **method** (*any \| connect \| delete \| get \| head \| options \| post \| put \| trace*; 默认：) | 请求中使用的 HTTP 方法（请参阅本文档末尾的“HTTP 方法”部分） |
+| **path** (*string*; 默认：) | 目标服务器中所请求页面的名称（即特定网页或文档的名称，不含其所在服务器的名称） |
+| **redirect-to** (*string*; 默认：) | 如果此规则拒绝访问，则用户将被重定向到此处指定的 URL |
+| **src-address** (*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*; 默认：) | 连接发起方的源地址。 |
 
-Read-only properties:
+只读属性：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **hits** (*integer*) | Count of requests that were matched by this rule |
+| **hits** (*integer*) | 此规则匹配的请求数 |
 
-Wildcard properties (dst-host and dst-path) match a complete string (i.e., they will not match "[example.com](http://example.com)" if they are set to "example"). Available wildcards are '\*' (match any number of any characters) and '?' (match any one character). Regular expressions are also accepted here, but if the property should be treated as a regular expression, it should start with a colon (':').
+通配符属性（dst-host 和 dst-path）匹配完整字符串（即，如果设置为“example”，则不会匹配“[example.com](http://example.com)”）。可用通配符为“\*”（匹配任意数量的任意字符）和“?”（匹配任意单个字符）。此处也接受正则表达式，但如果该属性应按正则表达式处理，则应以冒号（“:”）开头。
 
-Small hints in using regular expressions:
+使用正则表达式的小提示：
 
-- \\ symbol sequence is used to enter a \ character in the console;
-- \. pattern means only (in regular expressions, a single dot in a pattern means any symbol);
-- To show that no symbols are allowed before the given pattern, we use the ^ symbol at the beginning of the pattern.
-- To specify that no symbols are allowed after the given pattern, we use the $ symbol at the end of the pattern.
-- To enter [ or ] symbols, you should escape them with a backslash "\["};
+- 在控制台中，使用 \\ 符号序列输入 \ 字符；
+- \. 模式仅表示点号（在正则表达式中，模式中的单个点号表示任意符号）；
+- 要表示给定模式之前不允许任何符号，请在模式开头使用 ^ 符号。
+- 要指定给定模式之后不允许任何符号，请在模式末尾使用 $ 符号。
+- 要输入 [ 或 ] 符号，应使用反斜杠对其进行转义："\["};
 
-It is strongly recommended to deny all IP addresses except those behind the router as the proxy still may be used to access your internal-use-only (intranet) web servers. Also, consult examples in the Firewall Manual on how to protect your router.
+强烈建议拒绝除路由器后方地址之外的所有 IP 地址，因为代理仍可能被用于访问仅供内部使用（内网）的 Web 服务器。另请参阅防火墙手册中的示例，了解如何保护路由器。
 
-#### Direct Access
+#### 直接访问 {#direct-access}
 
-**Sub-menu:** `/ip/proxy/direct`
+**子菜单：** `/ip/proxy/direct`
 
-If a **parent-proxy** property is specified, it is possible to tell the proxy server whether to try to pass the request to the parent proxy or to resolve it by connecting to the requested server directly. The direct Access List is managed just like the Proxy Access List described in the previous chapter except for the action argument. Unlike the access list, the direct proxy access list has a default action equal to deny. It takes place when no rules are specified or a particular request does not match any rule.
+如果指定了 **parent-proxy** 属性，则可以告知代理服务器：是尝试将请求传递给父代理，还是通过直接连接到所请求的服务器来解析该请求。除 action 参数外，直接访问列表的管理方式与上一章所述的代理访问列表完全相同。与访问列表不同，直接代理访问列表的默认 action 为 deny。当未指定任何规则，或某个特定请求不匹配任何规则时，该默认 action 即会生效。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **action** (*allow \| deny*; Default: **allow**) | Specifies the action to perform on matched packets:<ul class="bullets"><li>allow - always resolves matched requests directly bypassing the parent proxy</li><li>deny - resolves matched requests through the parent proxy. If none is specified this has the same effect as <strong>allow</strong>.</li></ul> |
-| **dst-address** (*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*; Default: ) | The destination address of the target server. |
-| **dst-host** (*string*; Default: ) | IP address or DNS name used to make a connection to the target server (this is the string the user wrote in a browser before specifying port and path to a particular web page) |
-| **dst-port** (*integer[-integer[,integer[,...]]]: 0..65535*; Default: ) | List or range of ports used by the connection to the target server. |
-| **local-port** (*integer: 0..65535*; Default: ) | Specifies the port of the web proxy via which the packet was received. This value should match one of the ports the web proxy is listening on. |
-| **method** (*any \| connect \| delete \| get \| head \| options \| post \| put \| trace*; Default: ) | The HTTP method used in the request (see [HTTP Methods](#http-methods) section at the end of this document) |
-| **path** (*string*; Default: ) | Name of the requested page within the target server (i.e. the name of a particular web page or document without the name of the server it resides on) |
-| **src-address** (*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*; Default: ) | The source address of the connection originator. |
+| **action**（*allow \| deny*；默认：**allow**） | 指定对匹配的数据包执行的操作：<ul class="bullets"><li>allow - 始终直接解析匹配的请求，绕过父代理</li><li>deny - 通过父代理解析匹配的请求。若未指定父代理，则效果与 <strong>allow</strong> 相同。</li></ul> |
+| **dst-address**（*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*；默认：） | 目标服务器的目的地址。 |
+| **dst-host**（*string*；默认：） | 用于连接目标服务器的 IP 地址或 DNS 名称（即用户在浏览器中指定端口和特定网页路径之前输入的字符串） |
+| **dst-port**（*integer[-integer[,integer[,...]]]: 0..65535*；默认：） | 连接目标服务器所用的端口列表或端口范围。 |
+| **local-port**（*integer: 0..65535*；默认：） | 指定接收该数据包的 Web Proxy 端口。该值应与 Web Proxy 正在监听的端口之一匹配。 |
+| **method**（*any \| connect \| delete \| get \| head \| options \| post \| put \| trace*；默认：） | 请求中使用的 HTTP 方法（请参阅本文档末尾的 [HTTP 方法](#http-methods) 一节） |
+| **path**（*string*；默认：） | 目标服务器中所请求页面的名称（即特定网页或文档的名称，不包含其所在服务器的名称） |
+| **src-address**（*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*；默认：） | 连接发起方的源地址。 |
 
-Read-only properties:
+只读属性：
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **hits** (*integer*) | Count of requests that were matched by this rule |
+| **hits** (*integer*) | 此规则匹配的请求数 |
 
-#### Cache Management
+#### 缓存管理 {#cache-management}
 
-**Sub-menu:** `/ip/proxy/cache`
+**子菜单：** `/ip/proxy/cache`
 
-The cache access list specifies which requests (domains, servers, pages) have to be cached locally by web proxy, and which do not. This list is implemented exactly the same way as the web proxy access list. The default action is to cache an object (if no matching rule is found).
+缓存访问列表用于指定哪些请求（域名、服务器、页面）需要由 Web Proxy 在本地缓存，哪些不需要。此列表的实现方式与 Web Proxy 访问列表完全相同。默认操作是缓存对象（如果未找到匹配的规则）。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **action** (*allow \| deny*; Default: **allow**) | Specifies the action to perform on matched packets:<ul class="bullets"><li>allow - cache objects from matched request</li><li>deny - do not cache objects from matched request</li></ul> |
-| **dst-address** (*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*; Default: ) | The destination address of the target server |
-| **dst-host** (*string*; Default: ) | IP address or DNS name used to make a connection to the target server (this is the string the user wrote in a browser before specifying port and path to a particular web page) |
-| **dst-port** (*integer[-integer[,integer[,...]]]: 0..65535*; Default: ) | List or range of ports the packet is destined to. |
-| **local-port** (*integer: 0..65535*; Default: ) | Specifies the port of the web proxy via which the packet was received. This value should match one of the ports the web proxy is listening on. |
-| **method** (*any \| connect \| delete \| get \| head \| options \| post \| put \| trace*; Default: ) | The HTTP method used in the request (see HTTP Methods section at the end of this document) |
-| **path** (*string*; Default: ) | Name of the requested page within the target server (i.e. the name of a particular web page or document without the name of the server it resides on) |
-| **src-address** (*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*; Default: ) | The source address of the connection originator |
+| **action**（*allow \| deny*；默认：**allow**） | 指定对匹配的数据包执行的操作：<ul class="bullets"><li>allow - 缓存来自匹配请求的对象</li><li>deny - 不缓存来自匹配请求的对象</li></ul> |
+| **dst-address**（*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*；默认：） | 目标服务器的目的地址 |
+| **dst-host**（*string*；默认：） | 用于连接目标服务器的 IP 地址或 DNS 名称（即用户在浏览器中输入的、位于指定端口和具体网页路径之前的那段字符串） |
+| **dst-port**（*integer[-integer[,integer[,...]]]: 0..65535*；默认：） | 数据包目的端口的列表或范围。 |
+| **local-port**（*integer: 0..65535*；默认：） | 指定接收该数据包的 Web Proxy 端口。该值应与 Web Proxy 正在监听的端口之一保持一致。 |
+| **method**（*any \| connect \| delete \| get \| head \| options \| post \| put \| trace*；默认：） | 请求中使用的 HTTP 方法（请参阅本文档末尾的 HTTP Methods 部分） |
+| **path**（*string*；默认：） | 目标服务器内所请求页面的名称（即特定网页或文档的名称，不含其所在服务器的名称） |
+| **src-address**（*Ip4[-Ip4 \| /0..32] \| Ip6/0..128*；默认：） | 发起连接一方的源地址 |
 
-Read-only properties:
+只读属性：
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **hits** (*integer*) | Count of requests that were matched by this rule |
+| **hits** (*integer*) | 被此规则匹配的请求数量 |
 
 #### Connections
 
-**Sub-menu:** `/ip/proxy/connections`
+**子菜单：** `/ip/proxy/connections`
 
-This menu contains the list of current connections the proxy is serving.
+此菜单列出了代理当前正在处理的连接。
 
-Read-only properties:
+只读属性：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | **client** () |  |
-| **dst-address** (*Ip4 \| Ip6*) | IPv4/Ipv6 destination address of the connection |
-| **protocol** (*string*) | Protocol name |
-| **rx-bytes** (*integer*) | The number of bytes received by the client |
+| **dst-address** (*Ip4 \| Ip6*) | 连接的 IPv4/Ipv6 目标地址 |
+| **protocol** (*string*) | 协议名称 |
+| **rx-bytes** (*integer*) | 客户端接收的字节数 |
 | **server** () |  |
-| **src-address** (*Ip4 \| Ip6*) | Ipv4/ipv6 address of the connection originator |
-| **state** (*closing \| connecting \| converting \| hotspot \| idle \| resolving \| rx-header \| tx-body \| tx-eof \| tx-header \| waiting*) | Connection state:<ul class="bullets"><li>closing - the data transfer is finished, and the connection is being finalized</li><li>connecting - establishing the connection</li><li>converting - replacing header and footer fields in response or request packet</li><li>hotspot - check if hotspot authentication allows continuing (for hotspot proxy)</li><li>idle - staying idle</li><li>resolving - resolving the server's DNS name</li><li>rx-header - receiving HTTP header</li><li>tx-body - transmitting HTTP body to the client</li><li>tx-eof - writing chunk-end (when converting to chunked response)</li><li>tx-header - transmitting HTTP header to the client</li><li>waiting - waiting for transmission from a peer</li></ul> |
-| **tx-bytes** (*integer*) | The number of bytes sent by the client |
+| **src-address** (*Ip4 \| Ip6*) | 连接发起方的 Ipv4/ipv6 地址 |
+| **state** (*closing \| connecting \| converting \| hotspot \| idle \| resolving \| rx-header \| tx-body \| tx-eof \| tx-header \| waiting*) | 连接状态：<ul class="bullets"><li>closing - 数据传输已结束，连接正在完成收尾</li><li>connecting - 正在建立连接</li><li>converting - 正在替换响应或请求数据包中的头部和尾部字段</li><li>hotspot - 检查热点认证是否允许继续（用于热点代理）</li><li>idle - 保持空闲</li><li>resolving - 正在解析服务器的 DNS 名称</li><li>rx-header - 正在接收 HTTP 头部</li><li>tx-body - 正在向客户端传输 HTTP 正文</li><li>tx-eof - 正在写入分块结束标记（转换为分块响应时）</li><li>tx-header - 正在向客户端传输 HTTP 头部</li><li>waiting - 等待对端传输</li></ul> |
+| **tx-bytes** (*integer*) | 客户端发送的字节数 |
 
-#### Cache Inserts
+#### 缓存插入 {#cache-inserts}
 
-**Sub-menu:** `/ip/proxy/inserts`
+**子菜单：** `/ip/proxy/inserts`
 
-This menu shows statistics on objects stored in a cache (cache inserts).
+此菜单显示缓存中存储对象的统计信息（缓存插入）。
 
-Read-only properties:
+只读属性：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **denied** (*integer*) | A number of inserts were denied by the caching list. |
-| **errors** (*integer*) | Number of disk or other system-related errors |
-| **no-memory** (*integer*) | Number of objects not stored because there was not enough memory |
-| **successes** (*integer*) | A number of successful cache inserts. |
-| **too-large** (*integer*) | Number of objects too large to store |
+| **denied** (*integer*) | 缓存列表拒绝的插入次数。 |
+| **errors** (*integer*) | 磁盘错误或其他系统相关错误的数量 |
+| **no-memory** (*integer*) | 因内存不足而未存储的对象数量 |
+| **successes** (*integer*) | 成功插入缓存的次数。 |
+| **too-large** (*integer*) | 因过大而无法存储的对象数量 |
 
-#### Cache Lookups
+#### 缓存查找 {#cache-lookups}
 
-**Sub-menu:** `/ip/proxy/lookup`
+**子菜单：** `/ip/proxy/lookup`
 
-This menu shows statistics on objects read from cache (cache lookups).
+该菜单显示从缓存中读取的对象（缓存查找）的统计数据。
 
-Read-only properties:
+只读属性：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **denied** (*integer*) | Number of requests denied by the access list. |
-| **expired** (*integer*) | Number of requests found in cache, but expired, and, thus, requested from an external server |
-| **no-expiration-info** (*integer*) | Conditional request received for a page that does not have the information to compare the request with |
-| **non-cacheable** (*integer*) | Number of requests requested from the external servers unconditionally (as their caching is denied by the cache access list) |
-| **not-found** (*integer*) | Number of requests not found in the cache, and, thus, requested from an external server (or parent proxy if configured accordingly) |
-| **successes** (*integer*) | Number of requests found in the cache. |
+| **denied** (*integer*) | 被访问列表拒绝的请求数。 |
+| **expired** (*integer*) | 在缓存中找到但已过期，因而向外部服务器请求的请求数。 |
+| **no-expiration-info** (*integer*) | 收到的条件请求所针对的页面没有可用于比较该请求的信息。 |
+| **non-cacheable** (*integer*) | 无条件向外部服务器请求的请求数（因为缓存访问列表拒绝了这些请求的缓存）。 |
+| **not-found** (*integer*) | 未在缓存中找到，因而向外部服务器（或按配置向父代理）请求的请求数。 |
+| **successes** (*integer*) | 在缓存中找到的请求数。 |
 
-#### Cache Contents
+#### 缓存内容 {#cache-contents}
 
-**Sub-menu:** `/ip/proxy/cache-contents`
+**子菜单：** `/ip/proxy/cache-contents`
 
-This menu shows cached contents.
+该菜单显示缓存的内容。
 
-Read-only properties:
+只读属性：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **file-size** (*integer*) | Cached object size |
+| **file-size** (*integer*) | 缓存对象大小 |
 | **last-accessed** (*time*) |  |
 | **last-accessed-time** (*time*) |  |
 | **last-modified** (*time*) |  |
 | **last-modified-time** (*time*) |  |
-| **uri** (*string*) | Uniform Resource Identifier of the cached object |
+| **uri** (*string*) | 缓存对象的统一资源标识符 |
 
-## HTTP Methods
+## HTTP 方法 {#http-methods}
 
-##### Options
+##### 选项 {#options}
 
-This method is a request for information about the communication options available on the chain between the client and the server identified by the **Request-URI**. The method allows the client to determine the options and (or) the requirements associated with a resource without initiating any resource retrieval.
+此方法用于请求有关客户端与由 **Request-URI** 标识的服务器之间链路上可用通信选项的信息。该方法允许客户端在不启动任何资源检索的情况下，确定与某个资源关联的选项和（或）要求。
 
 ##### GET
 
-This method retrieves whatever information is identified by the Request-URI. If the Request-URI refers to a data processing process then the response to the GET method should contain data produced by the process, not the source code of the process procedure(-s), unless the source is the result of the process.
+此方法检索由 Request-URI 标识的任何信息。如果 Request-URI 指向一个数据处理过程，则对 GET 方法的响应应包含该过程生成的数据，而不是该过程程序的源代码，除非源代码本身就是该过程的结果。
 
-The GET method can become a conditional GET if the request message includes an If-Modified-Since, If-Unmodified-Since, If-Match, If-None-Match, or If-Range header field. The conditional GET method is used to reduce network traffic by specifying that the transfer of the entity should occur only under circumstances described by conditional header field(s).
+如果请求消息包含 If-Modified-Since、If-Unmodified-Since、If-Match、If-None-Match 或 If-Range 头字段，则 GET 方法可成为条件 GET。条件 GET 方法用于减少网络流量，它指定仅在条件头字段所描述的情况下才传输实体。
 
-The GET method can become a partial GET if the request message includes a Range header field. The partial GET method intends to reduce unnecessary network usage by requesting only parts of entities without transferring data already held by the client.
+如果请求报文包含 Range 头字段，GET 方法可以变为部分 GET。部分 GET 方法旨在仅请求实体的部分内容，而不传输客户端已持有的数据，从而减少不必要的网络使用。
 
-The response to a GET request is cacheable if and only if it meets the requirements for HTTP caching.
+对 GET 请求的响应当且仅当满足 HTTP 缓存的要求时才可缓存。
 
 ##### HEAD
 
-This method shares all features of the GET method except that the server must not return a message-body in the response. This retrieves the metainformation of the entity implied by the request which leads to its wide usage for testing hypertext links for validity, accessibility, and recent modification.
+该方法具有 GET 方法的所有特性，区别在于服务器不得在响应中返回报文主体。该方法会获取请求所隐含实体的元信息，因此被广泛用于测试超文本链接的有效性、可访问性和最近修改情况。
 
-The response to a HEAD request may be cacheable in the way that the information contained in the response may be used to update the previously cached entity identified by that Request-URI.
+HEAD 请求的响应可以缓存，因为响应中包含的信息可用于更新由该 Request-URI 标识的先前缓存的实体。
 
 ##### POST
 
-This method requests that the origin server accept the entity enclosed in the request as a new subordinate of the resource identified by the Request-URI.
+此方法请求源服务器接受请求中封装的实体，并将其作为 Request-URI 所标识资源的新从属项。
 
-The actual action performed by the POST method is determined by the origin server and is usually Request-URI dependent.
+POST 方法执行的实际操作由源服务器确定，并且通常取决于 Request-URI。
 
-Responses to the POST method are not cacheable, unless the response includes appropriate Cache-Control or Expires header fields.
+对 POST 方法的响应不可缓存，除非响应包含适当的 Cache-Control 或 Expires 首部字段。
 
 ##### PUT
 
-This method requests that the enclosed entity be stored under the supplied Request-URI. If another entity exists under the specified Request-URI, the enclosed entity should be considered as an updated (newer) version of that residing on the origin server. If the Request-URI is not pointing to an existing resource, the origin server should create a resource with that URI.
+此方法请求将封装的实体存储在所提供的 Request-URI 下。如果指定的 Request-URI 下已存在另一实体，则应将封装的实体视为源服务器上已有实体的更新（较新）版本。如果 Request-URI 未指向现有资源，则源服务器应使用该 URI 创建资源。
 
-If the request passes through a cache and the Request-URI identifies one or more currently cached entities, those entries should be treated as stale. Responses to this method are not cacheable.
+如果请求经过缓存，且 Request-URI 标识了一个或多个当前已缓存的实体，则这些条目应视为陈旧。对该方法的响应不可缓存。
 
 ##### TRACE
 
-This method invokes a remote, application-layer loop-back of the request message. The final recipient of the request should reflect the message received back to the client as the entity-body of a 200 (OK) response. The final recipient is either the origin server or the first proxy or gateway to receive a Max-Forwards value of 0 in the request. A TRACE request must not include an entity.
+该方法在应用层远程回环请求报文。请求的最终接收方应将收到的报文作为 200 (OK) 响应的实体主体回送给客户端。最终接收方是源服务器，或是请求中第一个收到 Max-Forwards 值为 0 的代理或网关。TRACE 请求不得包含实体。
 
-Responses to this method MUST NOT be cached.
+对该方法的响应不得缓存。

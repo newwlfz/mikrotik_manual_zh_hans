@@ -19,6 +19,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Btrfs",
+   "original": "Btrfs",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Btrfs RAID",
+   "original": "Btrfs RAID",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "CAKE",
    "original": "CAKE",
    "reason": "model-kept-proper-noun"
@@ -164,6 +174,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "NFS",
+   "original": "NFS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Netinstall",
    "original": "Netinstall",
    "reason": "model-kept-proper-noun"
@@ -216,6 +231,11 @@
   {
    "key": "REST API",
    "original": "REST API",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Ramdisk",
+   "original": "Ramdisk",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -331,6 +351,11 @@
   {
    "key": "WinBox",
    "original": "WinBox",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "iSCSI",
+   "original": "iSCSI",
    "reason": "model-kept-proper-noun"
   }
  ],
