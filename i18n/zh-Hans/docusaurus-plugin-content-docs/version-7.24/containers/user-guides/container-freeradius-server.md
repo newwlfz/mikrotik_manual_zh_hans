@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-freeradius-server
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "Container - freeradius 服务器"
-translated_at: "2026-12-13T05:17:48.459Z"
+translated_at: "2026-12-13T05:45:38.120Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -173,7 +173,7 @@ bob	Cleartext-Password := "hello"
 
 这会创建用户名“bob”，并将密码设置为“hello”（可更改用户名和密码）。
 
-Save the file/overwrite it.
+保存该文件或覆盖它。
 
 使用 `put` 命令将这两个文件重新上传，以覆盖默认文件：
 
@@ -228,7 +228,7 @@ authorize                                                                       
 /system/ssh 10.55.8.53 user=bob
 ```
 
-You should be able to verify that the terminal user changed from "admin@MikroTik" to "bob@MikroTik":
+应能确认终端用户已从 “admin@MikroTik” 变为 “bob@MikroTik”：
 
 ```ros
 [admin@MikroTik] > /system/ssh 10.55.8.53 user=bob

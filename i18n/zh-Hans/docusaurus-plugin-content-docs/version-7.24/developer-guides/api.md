@@ -1,12 +1,12 @@
 ---
 title: "API"
-description: 'The API page introduces RouterOS''s Application Programming Interface for secure communication with routers, detailing syntax rules, sentence structure, encoding methods, and supported commands like login and cancel for configuration management.'
+description: "API 页面介绍 RouterOS 的应用程序编程接口（Application Programming Interface），用于与路由器进行安全通信，并详细说明语法规则、语句结构、编码方式以及支持的命令（如用于配置管理的 login 和 cancel）。"
 tags:
   - 'api'
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/api
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:17:48.459Z"
+translated_at: "2026-12-13T05:45:38.120Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -66,20 +66,20 @@ translation_source: "llm"
 
 #### 命令字 {#command-word}
 
-The first word in the sentence must be a command, followed by attribute words and a zero-length or terminating word. The name of the command word must begin with a slash (`/`). Names of commands closely follow the CLI. Spaces between path objects are not supported; they must be replaced with slashes (`/`).
+句子中的第一个词必须是命令，后跟属性词以及零长度词或终止词。命令词的名称必须以斜杠（`/`）开头。命令的名称严格遵循 CLI。不支持路径对象之间的空格；必须用斜杠（`/`）替换。
 
-Some commands are specific to API:
+某些命令特定于 API：
 
-- `login` - used for login process to provide login credentials.
-- `cancel` - used to cancel currently running command.
+- `login` - 用于登录过程以提供登录凭据。
+- `cancel` - 用于取消当前正在运行的命令。
 
-Command word structure in the strict order:
+命令字结构按以下严格顺序：
 
-- encoded length
-- content prefix */*
-- CLI converted command
+- 编码长度
+- 内容前缀 */*
+- 转换后的 CLI 命令
 
-A few examples of command word content:
+以下是命令字内容的几个示例：
 
 ```ros
 /login
@@ -101,19 +101,19 @@ A few examples of command word content:
 
 ```
 
-#### Attribute word
+#### 属性字 {#attribute-word}
 
-Each *command word* has its list of *attribute words* depending on content.
+每个 *命令字* 都有其 *属性字* 列表，具体取决于内容。
 
-The *attribute word* structure consists of five parts in this order:
+*属性字* 结构按以下顺序由五部分组成：
 
-- encoded length
-- content is prefixed with equals (`=`) character
-- attribute name
-- equals (`=`) character as a name and value separator
-- attribute value if there is one.
+- 编码长度
+- 内容以等号（`=`）字符为前缀
+- 属性名
+- 等号（`=`）字符，用作名称与值的分隔符
+- 属性值（如果有）。
 
-Some attribute examples (excluding encoded length prefix):
+一些属性示例（不包括编码长度前缀）：
 
 ```ros
 =address=10.0.0.1
@@ -125,41 +125,41 @@ Some attribute examples (excluding encoded length prefix):
 
 ```
 
-The value can contain *equal* (`=`) symbols:
+值可以包含*等号*（`=`）符号：
 
 ```
 =name=iu=c3Eeg
 
 ```
 
-Value can be empty:
+值可以为空：
 
 ```ros
 =comment=
 ```
 
-Keep in mind that the order of attribute words and **API** parameters is not important and should not be relied on.
+请注意，属性词与 **API** 参数顺序并不重要，不应依赖该顺序。
 
-#### API attribute word
+#### API 属性词 {#api-attribute-word}
 
-API attribute word structure is in the strict order:
+API 属性字的结构严格遵循以下顺序：
 
-- encoded length
-- content is prefixed with the dot (`.`) character
-- attribute name
-- equals (`=`) character as a name and value separator
-- attribute value
+- 编码长度
+- 内容以点（`.`）字符为前缀
+- 属性名
+- 等号（`=`）字符作为名称与值的分隔符
+- 属性值
 
-Currently, the only such API attribute is the [`tag`](#tags).
+目前，唯一的此类 API 属性是 [`tag`](#tags)。
 
-#### Query word
+#### 查询字 {#query-word}
 
-Sentences can have additional query parameters that restrict their scope. See the [query section](#queries) for details.
+语句可以带有额外的查询参数，以限制其作用范围。详情请参阅[查询部分](#queries)。
 
-- Query words begin with `?`.
-- Currently, only the `print` command handles query words.
+- 查询词以 `?` 开头。
+- 目前，只有 `print` 命令处理查询词。
 
-Example of a sentence using query word attributes:
+使用查询词属性的语句示例：
 
 ```ros
 /interface/print
@@ -170,24 +170,24 @@ Example of a sentence using query word attributes:
 ```
 
 :::info
-The order of query words is significant
+查询词的顺序很重要
 :::
 
-#### Reply word
+#### 回复字 {#reply-word}
 
-It is only sent by the router in response to the full sentence received from the client.
+仅由路由器在响应客户端发来的完整语句时发送。
 
-- The first word of reply begins with `!`.
-- Each sentence sent generates at least one reply (if a connection does not get terminated).
-- The last reply for every sentence is the reply that has the first word `!done`.
-- Errors and exceptional conditions begin with `!trap`.
-- Data replies begin with `!re`.
-- Replies of commands which do not have any data to reply with, begin with `!empty`.
-- If the **API** connection must be closed, RouterOS sends a `!fatal` with a reason in a description and then closes the connection.
+- 回复的第一个字以 `!` 开头。
+- 每发送一条语句至少生成一个回复（前提是连接未被终止）。
+- 每条语句的最后一个回复是第一个字为 `!done` 的回复。
+- 错误和异常情况以 `!trap` 开头。
+- 数据回复以 `!re` 开头。
+- 没有可回复数据的命令，其回复以 `!empty` 开头。
+- 如果需要关闭 **API** 连接，RouterOS 会发送一个带有原因描述的 `!fatal`，然后关闭连接。
 
-## Initial login
+## 初始登录 {#initial-login}
 
-- The client sends a username and password in the first message. In our example, we use `admin` with an empty password:
+- 客户端在第一条消息中发送用户名和密码。在示例中，使用 `admin` 和空密码：
 
   ```ros
   /login
@@ -195,74 +195,74 @@ It is only sent by the router in response to the full sentence received from the
   =password=
   ```
 
-  The router replies with `!done` if authentication is successful.
+  如果认证成功，路由器会回复 `!done`。
 
-- The password is sent in plain text.
-- If an error occurs, the reply contains `=message=<error message>`.
-- After a successful login, the client can start issuing commands.
+- 密码以明文发送。
+- 如果发生错误，回复中包含 `=message=<error message>`。
+- 登录成功后，客户端即可开始发送命令。
 
 ## Tags
 
-The **API** allows running several commands simultaneously without waiting for the previous one to complete. If the API client does this and needs to differentiate command responses, it can use the `tag` parameter in the command sentences.
+**API** 支持同时运行多条命令，而无需等待上一条命令完成。如果 API 客户端这样做，并且需要区分各条命令的响应，可以在命令语句中使用 `tag` 参数。
 
-If a sentence contains a `tag`, each reply for that sentence will carry the same tag value.
+如果句子中包含 `tag`，则该句子的每条回复都会携带相同的 tag 值。
 
-If you omit the `tag` parameter or leave it empty, responses for the command will not include a tag parameter.
+如果省略 `tag` 参数或将其留空，则该命令的响应不会包含 tag 参数。
 
-## Command description
+## 命令说明 {#command-description}
 
 - `/cancel`
-  - Optional argument: `=tag=<tag of command to cancel>`; without it, all running commands are cancelled.
-  - Does not cancel itself.
-  - All canceled commands are interrupted and usually generate `!trap` and `!done` responses.
-  - Note that `/cancel` is a separate command and can have its own unique `.tag` parameter that is not related to the command's `=tag` argument.
+  - 可选参数：`=tag=<tag of command to cancel>`；省略该参数时，将取消所有正在运行的命令。
+  - 不会取消自身。
+  - 所有被取消的命令都会被中断，并通常会生成 `!trap` 和 `!done` 响应。
+  - 注意，`/cancel` 是单独的命令，可拥有自己唯一的 `.tag` 参数，该参数与命令的 `=tag` 参数无关。
 
 - `listen`
-  - The `listen` command is available wherever the CLI `print` command is available, but it may not work everywhere.
-  - `!re` sentences are generated when something changes in a particular item list.
-  - When an item is deleted or disappears, the `!re` sentence includes the value `=.dead=yes`.
-  - This command does not terminate on its own; use the `/cancel` command to stop it.
+  - 只要 CLI 的 `print` 命令可用，`listen` 命令就可用，但并非在所有环境中都能正常工作。
+  - 当某个项目列表中的内容发生变化时，会生成 `!re` 语句。
+  - 当项目被删除或消失时，`!re` 语句中会包含 `=.dead=yes` 值。
+  - 该命令不会自行终止；请使用 `/cancel` 命令停止它。
 
 - `getall`
-  - The `getall` command is available wherever the CLI `print` command is available (`getall` is an alias for `print`).
-  - Replies contain a `=.id=<item internal number>` property.
+  - 只要 CLI 的 `print` 命令可用，`getall` 命令就可用（`getall` 是 `print` 的别名）。
+  - 回复中包含 `=.id=<item internal number>` 属性。
 
 - `print`
-  - The API `print` command differs from the CLI counterpart in the following ways:
-    - The `where` argument is not supported; items can be filtered using [query words](#queries).
-    - The `.proplist` argument is a comma-separated list of property names to include in returned items.
-      - Returned items may have additional properties.
-      - The order of returned properties is not significant and cannot be relied on.
-      - If the list contains duplicate entries, handling of those duplicates is undefined.
-      - If a property appears in `.proplist` but is absent from an item, that item does not have the property value (`?name` evaluates to false for that item).
-      - If `.proplist` is absent, all properties are included as requested by the `print` command, even those with slow access time (such as file contents and performance counters). Therefore, use of `.proplist` is encouraged. Omitting `.proplist` may incur a high performance penalty if the `=detail=` argument is set.
+  - API 的 `print` 命令与 CLI 的对应命令有以下差异：
+    - 不支持 `where` 参数；可使用[查询词](#queries)筛选项目。
+    - `.proplist` 参数是以逗号分隔的属性名列表，用于指定返回项目中要包含的属性。
+      - 返回的项目可能带有其他属性。
+      - 返回属性的顺序没有意义，不能依赖。
+      - 如果列表中存在重复项，对这些重复项的处理方式未定义。
+      - 如果某属性出现在 `.proplist` 中，但某个项目没有该属性，则该项目没有该属性值（对该项目而言 `?name` 求值为 false）。
+      - 如果省略 `.proplist`，则按 `print` 命令的请求包含所有属性，即使某些属性访问速度较慢（例如文件内容和性能计数器）。因此建议使用 `.proplist`。如果设置了 `=detail=` 参数，省略 `.proplist` 可能带来严重的性能开销。
 
 ### Queries
 
-The `print` and `getall` commands accept query words that limit the set of returned sentences.
+`print` 和 `getall` 命令接受查询词，用于限制返回语句的集合。
 
-- Query words begin with `?`.
-- The order of query words is significant. A query is evaluated starting from the first word.
-- A query is evaluated for each item in the list. If the query succeeds, the item is processed, if a query fails, the item is ignored.
-- A query is evaluated using a stack of boolean values. Initially, the stack contains an infinite amount of `true` values. At the end of the evaluation, if the stack contains at least one `false` value, the query fails.
-- Query words operate according to the following rules:
+- 查询词以 `?` 开头。
+- 查询词的顺序很重要。查询从第一个词开始求值。
+- 查询会对列表中的每个项进行求值。如果查询成功，则处理该项；如果查询失败，则忽略该项。
+- 查询使用布尔值栈进行求值。初始时，栈中包含无限个 `true` 值。求值结束时，如果栈中至少有一个 `false` 值，则查询失败。
+- 查询词按以下规则运行：
 
-| Query                            | Description                                |
+| 查询                            | 说明                                |
 |:--|:--|
-| `?name`                        | pushes `true` if an item has a value of property `name`, `false` if it does not.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `?-name`                       | pushes `true` if an item does not have a value of property `name`, `false` otherwise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `?name=x` | pushes `true` if the property `name` has a value equal to *x*, `false` otherwise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `?<name=x`                   | pushes `true` if the property `name` has a value less than *x*, `false` otherwise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `?>name=x`                   | pushes `true` if the property `name` has a value greater than *x*, `false` otherwise.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `?#operations` | applies operations to the values in the stack. <ul><li>operation string is evaluated from left to right.</li><li>the sequence of decimal digits followed by any other character or end of the word is interpreted as a stack index. top value has an index 0.</li><li>an index that is followed by a character pushes a copy of the value at that index.</li><li>an index that is followed by the end of the word replaces all values with the value at that index.</li><li><strong><code>!</code></strong>character replaces the top value with the opposite.</li><li><strong><code>&amp;</code></strong> pops two values and pushes the result of logical <code>and</code> operation.</li><li><strong><code>&#124;</code></strong> pops two values and pushes the result of logical <code>or</code> operation.</li><li><strong><code>.</code></strong> after an index does nothing.</li><li><strong><code>.</code></strong> after another character pushes a copy of the top value.</li></ul> |
+| `?name`                        | 如果项具有属性 `name` 的值，则压入 `true`；否则压入 `false`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `?-name`                       | 如果项不具有属性 `name` 的值，则压入 `true`；否则压入 `false`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `?name=x` | 如果属性 `name` 的值等于 *x*，则压入 `true`；否则压入 `false`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `?<name=x`                   | 如果属性 `name` 的值小于 *x*，则压入 `true`；否则压入 `false`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `?>name=x`                   | 如果属性 `name` 的值大于 *x*，则压入 `true`；否则压入 `false`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `?#operations` | 对栈中的值执行操作。<ul><li>操作字符串从左到右求值。</li><li>十进制数字序列后跟任意其他字符或词尾时，会被解释为栈索引。栈顶值的索引为 0。</li><li>索引后跟字符时，压入该索引处值的副本。</li><li>索引后跟词尾时，用该索引处的值替换所有值。</li><li><strong><code>!</code></strong> 字符将栈顶值替换为其相反值。</li><li><strong><code>&amp;</code></strong> 弹出两个值，并压入逻辑 <code>and</code> 运算的结果。</li><li><strong><code>&#124;</code></strong> 弹出两个值，并压入逻辑 <code>or</code> 运算的结果。</li><li><strong><code>.</code></strong> 位于索引后时不执行任何操作。</li><li><strong><code>.</code></strong> 位于其他字符后时，压入栈顶值的副本。</li></ul> |
 
 :::info
-Regular expressions are not supported in API, so do not try to send a query with the **`~`** symbol
+API 不支持正则表达式，因此不要尝试发送带有 **`~`** 符号的查询。
 :::
 
 Examples:
 
-- Get all ethernet and VLAN interfaces (equivalent to CLI command `/interface/print where type=ether || type=vlan`):
+- 获取所有 ethernet 和 VLAN 接口（等同于 CLI 命令 `/interface/print where type=ether || type=vlan`）：
 
 ```ros
 /interface/print
@@ -272,7 +272,7 @@ Examples:
 
 ```
 
-- Get all routes that have a non-empty comment (equivalent to CLI command `/ip/route/print where comment`):
+- 获取所有 comment 非空的路由（等同于 CLI 命令 `/ip/route/print where comment`）：
 
 ```ros
 /ip/route/print
@@ -280,7 +280,7 @@ Examples:
 
 ```
 
-- Get all routes that do not have distance greater than 1 and gateway equal to 172.16.1.1 (equivalent to CLI command `/ip/route/print where !(distance>1 && gateway=172.16.1.1)`):
+- 获取所有不满足 distance 大于 1 且 gateway 等于 172.16.1.1 的路由（等同于 CLI 命令 `/ip/route/print where !(distance>1 && gateway=172.16.1.1)`）：
 
 ```ros
 /ip/route/print
@@ -292,16 +292,16 @@ Examples:
 
 ### OID
 
-The `print` command can return OID values for properties that are available in SNMP.
+`print` 命令可返回 SNMP 中可用属性的 OID 值。
 
-In the CLI, OID values can be seen by running the `print oid` command. In the API, these properties have names that end with `.oid` and can be retrieved by adding their names to the value of `.proplist`. An example:
+在 CLI 中，可通过运行 `print oid` 命令查看 OID 值。在 API 中，这些属性的名称以 `.oid` 结尾，可通过将其名称添加到 `.proplist` 的值中获取。例如：
 
 ```ros
 /system/resource/print
 =.proplist=uptime,cpu-load,uptime.oid,cpu-load.oid
 ```
 
-The router sends a reply:
+路由器发送回复：
 
 ```ros
 !re
@@ -315,18 +315,18 @@ The router sends a reply:
 
 ### !trap
 
-When an API sentence fails for any reason, the router returns a trap accompanied by a:
+当 API 语句因任何原因失败时，路由器会返回 trap，并附带以下内容：
 
-- A `message` attribute that provides more details about the failure.
-- A `category` attribute. If the error is general, the router returns the error category. Possible values for this attribute are:
-  - 0 - missing item or command
-  - 1 - argument value failure
-  - 2 - execution of command interrupted
-  - 3 - scripting related failure
-  - 4 - a general failure
-  - 5 - API related failure
-  - 6 - TTY related failure
-  - 7 - value generated with :return command
+- `message` 属性，提供有关失败的更多详细信息。
+- `category` 属性。如果错误为一般错误，路由器会返回错误类别。该属性的可能值包括：
+  - 0 - 缺少项或命令
+  - 1 - 参数值失败
+  - 2 - 命令执行被中断
+  - 3 - 与脚本相关的失败
+  - 4 - 一般失败
+  - 5 - 与 API 相关的失败
+  - 6 - 与 TTY 相关的失败
+  - 7 - 由 :return 命令生成的值
 
 ```ros
 /ip/address/add
@@ -334,7 +334,7 @@ When an API sentence fails for any reason, the router returns a trap accompanied
 =interface=asdf
 ```
 
-Router reply with:
+路由器回复：
 
 ```bash
 !trap
@@ -342,16 +342,16 @@ Router reply with:
 =message=input does not match any value of interface
 ```
 
-## Modify existing items
+## 修改现有条目 {#modify-existing-items}
 
-Like its CLI counterpart, the API has a `set` command that accepts an item's ID and parameters to set.
-The only exception is that the API does not accept queries directly with the `set` command. For example, CLI command to set MTU value on all ethernet interfaces:
+与 CLI 中的对应命令类似，API 也有一个 `set` 命令，可接受条目的 ID 和要设置的参数。
+唯一不同的是，API 不能直接通过 `set` 命令接受查询。例如，以下 CLI 命令用于在所有以太网接口上设置 MTU 值：
 
 ```ros
 /interface set [find where type=ether] mtu=1500
 ```
 
-To achieve the same with API, you first need to run a `print` query to get IDs, and only then execute the `set` command.
+要通过 API 实现相同操作，首先需要运行 `print` 查询获取 ID，然后才能执行 `set` 命令。
 
 ```ros
 /interface/print
@@ -359,7 +359,7 @@ To achieve the same with API, you first need to run a `print` query to get IDs, 
 ?type=ether
 ```
 
-Router reply with:
+路由器回复：
 
 ```bash
 !re
@@ -369,7 +369,7 @@ Router reply with:
 =.id=*2
 ```
 
-Now you need to loop through returned IDs and send the `set` command for each:
+现在需要遍历返回的 ID，并为每个 ID 发送 `set` 命令：
 
 ```ros
 /interface/set
@@ -381,7 +381,7 @@ Now you need to loop through returned IDs and send the `set` command for each:
 =mtu=1500
 ```
 
-## Command examples
+## 命令示例 {#command-examples}
 
 ### `/user/active/listen`
 
@@ -405,14 +405,14 @@ Now you need to loop through returned IDs and send the `set` command for each:
 
 ### /cancel, simultaneous commands
 
-Start listening for interface changes (tag is 2):
+开始监听接口变更（tag 为 2）：
 
 ```ros
 /interface/listen
 .tag=2
 ```
 
-Send a command to disable interface (tag is 3):
+发送禁用接口的命令（tag 为 3）：
 
 ```ros
 /interface/set
@@ -421,14 +421,14 @@ Send a command to disable interface (tag is 3):
 .tag=3
 ```
 
-The router replies with `!done` for the `disable` command (executed with tag 3):
+路由器对 `disable` 命令（以 tag 3 执行）返回 `!done`：
 
 ```ros
 !done
 .tag=3
 ```
 
-Enable interface (tag is 4):
+启用接口（tag 为 4）：
 
 ```ros
 /interface/set
@@ -437,7 +437,7 @@ Enable interface (tag is 4):
 .tag=4
 ```
 
-Client receives from the router an update for the `listen` command generated by a change made by the first `set` command (executed with tag 3):
+客户端从路由器收到 `listen` 命令的更新，该更新由第一条 `set` 命令（以 tag 3 执行）的更改生成：
 
 ```ros
 !re
@@ -451,21 +451,21 @@ Client receives from the router an update for the `listen` command generated by 
 .tag=2
 ```
 
-Followed by `done` for `enable` command (executed with tag 4):
+随后是 `enable` 命令（以 tag 4 执行）的 `done`：
 
 ```ros
 !done
 .tag=4
 ```
 
-Send a command to get interface list (tag is 5):
+发送命令以获取接口列表（tag 为 5）：
 
 ```ros
 /interface/getall
 .tag=5
 ```
 
-Client receives updates generated by a change made by the second `set` command (executed with tag 4):
+客户端接收由第二条 `set` 命令（以 tag 4 执行）所做更改生成的更新：
 
 ```ros
 !re
@@ -479,7 +479,7 @@ Client receives updates generated by a change made by the second `set` command (
 .tag=2
 ```
 
-Client receives replies to `getall` command (executed with tag 5):
+客户端接收对 `getall` 命令的回复（以 tag 5 执行）：
 
 ```ros
 !re
@@ -506,7 +506,7 @@ Client receives replies to `getall` command (executed with tag 5):
 .tag=5
 ```
 
-Stop listening - request to cancel command with tag 2, `cancel` itself uses tag 7:
+停止监听：请求取消 tag 为 2 的命令，`cancel` 本身使用 tag 7：
 
 ```ros
 /cancel
@@ -514,7 +514,7 @@ Stop listening - request to cancel command with tag 2, `cancel` itself uses tag 
 .tag=7
 ```
 
-`listen` command is interrupted (tag 2):
+`listen` 命令已中断（tag 2）：
 
 ```ros
 !trap
@@ -523,25 +523,25 @@ Stop listening - request to cancel command with tag 2, `cancel` itself uses tag 
 .tag=2
 ```
 
-`cancel` command is finished (tag 7):
+`cancel` 命令已完成（tag 7）：
 
 ```ros
 !done
 .tag=7
 ```
 
-`listen` command is finished (tag 2):
+`listen` 命令已完成（tag 2）：
 
 ```ros
 !done
 .tag=2
 ```
 
-## Example client
+## 示例客户端 {#example-client}
 
-A simple [API client in Python3](/docs/developer-guides/api/python3-example)
+一个简单的 [Python3 API 客户端](/docs/developer-guides/api/python3-example)
 
-Example output with the old login method:
+使用旧登录方法的示例输出：
 
 ```bash
 debian@localhost:~/api-test$ ./api.py 10.0.0.1 admin ''

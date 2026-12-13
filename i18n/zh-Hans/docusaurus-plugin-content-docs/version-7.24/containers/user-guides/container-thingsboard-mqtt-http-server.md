@@ -1,16 +1,17 @@
 ---
-title: "Container - ThingsBoard MQTT/HTTP server"
-description: 'This page introduces the container feature in MikroTik RouterOS, enabling users to run servers like ThingsBoard MQTT/HTTP IoT platform directly on the router. It explains how to configure container mode, networking interfaces (veth and bridge), NAT rules for outgoing traffic, and storage requirements. The guide emphasizes RAM/disk space considerations and provides examples for deploying ThingsBoard with'
+title: "Container - ThingsBoard MQTT/HTTP 服务器"
+description: "本页介绍 MikroTik RouterOS 中的 Container 功能，用户可直接在路由器上运行 ThingsBoard MQTT/HTTP IoT 平台等服务器。文中说明如何配置 Container 模式、网络接口（veth 与网桥）、出站流量的 NAT 规则以及存储需求。本指南强调 RAM 与磁盘空间的注意事项，并给出使用 ThingsBoard 进行部署的示例。"
 tags:
   - 'container'
   - 'thingsboard'
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-thingsboard-mqtt-http-server
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:17:48.459Z"
+translated_at: "2026-12-13T05:45:38.120Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "Container - ThingsBoard MQTT/HTTP 服务器"
 ---
 
 RouterOS 引入 Container 功能后，就可以在路由器内部运行各种服务器来执行各类任务。对于希望减少网络中设备数量的人来说，这一点尤为重要。与其在单独的设备或机器上运行服务器，何不在路由器内部运行？
@@ -252,14 +253,14 @@ Check your device access token by clicking on the device you've just created and
 /certificate/sign TBhttps
 ```
 
-Create a certificate for MQTT:
+为 MQTT 创建证书：
 
 ```ros
 /certificate/add name=TBmqtt common-name=172.18.0.2
 /certificate/sign TBmqtt
 ```
 
-Confirm that they were added with the help of the `/certificate/print` command:
+使用 `/certificate/print` 命令确认已添加：
 
 ```ros
 [admin@MikroTik] > /certificate/print
@@ -270,16 +271,16 @@ Columns: NAME, COMMON-NAME, FINGERPRINT
 1 KAT TBmqtt   172.18.0.2   ebf3ff5d03ed4cc73546e058da9bc414cdaf24ce45da29b203348045fbbd21ae
 ```
 
-Export the certificates using PKCS12 format and set up a password/passphrase for them:
+以 PKCS12 格式导出证书，并为其设置密码/口令：
 
 ```ros
 /certificate/export-certificate file-name=keystore export-passphrase=thingsboard_cert_password type=pkcs12 numbers=0
 /certificate/export-certificate file-name=mqttserver export-passphrase=thingsboard_mqttcert_password type=pkcs12 numbers=1
 ```
 
-Use your own `export-passphrase` and remember it.
+使用你自己的 `export-passphrase` 并牢记它。
 
-The output from the command above will create certificate files **keystore.p12** and **mqttserver.p12** that you can download from the "[File List](/docs/system-information-and-utilities/files)" menu:
+上述命令的输出将生成证书文件 **keystore.p12** 和 **mqttserver.p12**，可从“[File List](/docs/system-information-and-utilities/files)”菜单下载：
 
 ```ros
 [admin@MikroTik] > /file/print 
@@ -299,11 +300,11 @@ Columns: NAME, TYPE, SIZE, CREATION-TIME
 11  ThingsBoard          container store             2023-01-19 13:40:50
 ```
 
-Download both files from the router into any directory on your PC. For example, we've downloaded them into `C:\Users\Admin\Desktop\ThingsBoard` folder.
+将这两个文件从路由器下载到 PC 上的任意目录。例如，本示例已将它们下载到 `C:\Users\Admin\Desktop\ThingsBoard` 文件夹中。
 
-### Download the ThingsBoard's configuration file
+### 下载 ThingsBoard 的配置文件 {#download-the-thingsboards-configuration-file}
 
-Open your command terminal ("CMD", as Administrator, for Windows users, or "Linux Shell or Command Terminal" for Linux users) and navigate to the directory where the certificates are:
+打开命令行终端（Windows 用户请以管理员身份运行“CMD”，Linux 用户请打开“Linux Shell or Command Terminal”），并切换到证书所在的目录：
 
 ```powershell
 C:\Windows\System32>cd c:\Users\Admin\Desktop\ThingsBoard
@@ -318,7 +319,7 @@ Directory of C:\Users\Admin\Desktop\ThingsBoard
                2 Dir(s)  51 380 154 368 bytes free
 ```
 
-From this directory, you will need to connect to the router's IP via SFTP (which allows you to transfer files using SSH protocol, so you need to make sure that [SSH service](/docs/system-information-and-utilities/services) is enabled beforehand):
+在此目录下，需要通过 SFTP 连接到路由器的 IP（SFTP 允许使用 SSH 协议传输文件，因此请事先确认 [SSH 服务](/docs/system-information-and-utilities/services) 已启用）：
 
 ```powershell
 c:\Users\Admin\Desktop\ThingsBoard>sftp admin@192.168.88.1
@@ -330,7 +331,7 @@ Connected to 192.168.88.1.
 sftp>
 ```
 
-While the container is running, go to the ThingsBoard configuration file folder (use `dir` or `ls` command to see the content of the folder you are in and `cd` command to go to the folder of our choice). By default, it should be the folder with the "**thingsboard.yml**" configuration file in it. In our example, we could locate it under:
+在 Container 运行期间，进入 ThingsBoard 配置文件所在文件夹（使用 `dir` 或 `ls` 命令查看当前文件夹的内容，使用 `cd` 命令进入所需的文件夹）。默认情况下，该文件夹中应包含“**thingsboard.yml**”配置文件。在本示例中，该文件位于：
 
 ```powershell
 sftp> cd ThingsBoard/usr/share/thingsboard/conf
@@ -340,7 +341,7 @@ sftp> dir
 banner.txt          i18n                logback.xml         templates           thingsboard.conf    thingsboard.yml     
 ```
 
-Download the "**thingsboard.yml**" configuration using the `get` command. This will download the default ThingsBoard configuration file to your machine (to the directory from where you initiated SFTP):
+使用 `get` 命令下载“**thingsboard.yml**”配置。该命令会将默认的 ThingsBoard 配置文件下载到本机（即启动 SFTP 时所在的目录）：
 
 ```powershell
 sftp> get thingsboard.yml
@@ -360,17 +361,17 @@ c:\Users\Admin\Desktop\ThingsBoard>dir
                2 Dir(s)  50 901 626 880 bytes free
 ```
 
-### Alter the ThingsBoard's settings
+### 修改 ThingsBoard 的设置 {#alter-the-thingsboards-settings}
 
-Open "**thingsboard.yml**" via your preferred text editor (notepad or any other), and alter a few lines. You can backup this file and save it with a different name to have a copy of the default settings, in case of misconfiguration.
+使用常用的文本编辑器（notepad 或其他编辑器）打开“**thingsboard.yml**”，并修改若干行。可以备份该文件并以其他名称保存，以便在配置错误时保留一份默认设置的副本。
 
-#### HTTPS-related settings
+#### HTTPS 相关设置 {#https-related-settings}
 
-1. Enable SSL →  Change "SSL\_ENABLED:**false**" to "SSL\_ENABLED:**true**".
-2. Change credentials type → from "SSL\_CREDENTIALS\_TYPE:**PEM**" to "SSL\_CREDENTIALS\_TYPE:**KEYSTORE**".
-3. Change the path → from "SSL\_KEY\_STORE:**classpath:keystore/keystore.p12**" to "SSL\_KEY\_STORE:**keystore.p12**" (optional).
-4. Disable key alias setting → comment it → just put the "**#**" symbol in front of the `key_alias: "${SSL_KEY_ALIAS:tomcat}"` line.
-5. Input your own certificate password that was used in RouterOS → from "SSL\_KEY\_STORE\_PASSWORD:**thingsboard**" to "SSL\_KEY\_STORE\_PASSWORD:**thingsboard\_cert\_password**" and from "SSL\_KEY\_PASSWORD:**thingsboard**" to "SSL\_KEY\_PASSWORD:**thingsboard\_cert\_password**".
+1. 启用 SSL → 将“SSL\_ENABLED:**false**”改为“SSL\_ENABLED:**true**”。
+2. 更改凭据类型 → 将“SSL\_CREDENTIALS\_TYPE:**PEM**”改为“SSL\_CREDENTIALS\_TYPE:**KEYSTORE**”。
+3. 更改路径 → 将“SSL\_KEY\_STORE:**classpath:keystore/keystore.p12**”改为“SSL\_KEY\_STORE:**keystore.p12**”（可选）。
+4. 禁用密钥别名设置 → 将其注释掉 → 只需在 `key_alias: "${SSL_KEY_ALIAS:tomcat}"` 行前加上“**#**”符号。
+5. 输入你在 RouterOS 中使用的证书密码 → 将“SSL\_KEY\_STORE\_PASSWORD:**thingsboard**”改为“SSL\_KEY\_STORE\_PASSWORD:**thingsboard\_cert\_password**”，并将“SSL\_KEY\_PASSWORD:**thingsboard**”改为“SSL\_KEY\_PASSWORD:**thingsboard\_cert\_password**”。
 
 ```js
   ssl:
@@ -394,14 +395,14 @@ Open "**thingsboard.yml**" via your preferred text editor (notepad or any other)
         key_password: "${SSL_KEY_PASSWORD:thingsboard_cert_password}"
 ```
 
-#### MQTT-related settings
+#### MQTT 相关设置 {#mqtt-related-settings}
 
-1. Enable SSL →  Change "MQTT\_SSL\_ENABLED:**false**" to "MQTT\_SSL\_ENABLED:**true**";
-2. Change credential type → from "MQTT\_SSL\_CREDENTIALS\_TYPE:**PEM**" to "MQTT\_SSL\_CREDENTIALS\_TYPE:**KEYSTORE**";
-3. Change the type of key → from "MQTT\_SSL\_KEY\_STORE\_TYPE:**JKS**" to "MQTT\_SSL\_KEY\_STORE\_TYPE:**PKCS12**";
-4. Change the path (extension) → from "MQTT\_SSL\_KEY\_STORE:mqttserver**.jks**" to "MQTT\_SSL\_KEY\_STORE:mqttserver**.p12**".
-5. Disable key alias setting → comment it → just put the "**#**" symbol in front of the `key_alias: "${MQTT_SSL_KEY_ALIAS:}"` line;
-6. Input your own certificate password that was used in RouterOS → from "MQTT\_SSL\_KEY\_STORE\_PASSWORD:**server\_ks\_password**" to "MQTT\_SSL\_KEY\_STORE\_PASSWORD:**thingsboard\_mqttcert\_password**" and from "MQTT\_SSL\_KEY\_PASSWORD:**server\_key\_password**" to "MQTT\_SSL\_KEY\_PASSWORD:**thingsboard\_mqttcert\_password**".
+1. 启用 SSL → 将“MQTT\_SSL\_ENABLED:**false**”改为“MQTT\_SSL\_ENABLED:**true**”；
+2. 更改凭据类型 → 将“MQTT\_SSL\_CREDENTIALS\_TYPE:**PEM**”改为“MQTT\_SSL\_CREDENTIALS\_TYPE:**KEYSTORE**”；
+3. 更改密钥类型 → 将“MQTT\_SSL\_KEY\_STORE\_TYPE:**JKS**”改为“MQTT\_SSL\_KEY\_STORE\_TYPE:**PKCS12**”；
+4. 更改路径（扩展名）→ 将“MQTT\_SSL\_KEY\_STORE:mqttserver**.jks**”改为“MQTT\_SSL\_KEY\_STORE:mqttserver**.p12**”。
+5. 禁用密钥别名设置 → 将其注释掉 → 只需在 `key_alias: "${MQTT_SSL_KEY_ALIAS:}"` 行前添加“**#**”符号；
+6. 输入你在 RouterOS 中使用的证书密码 → 将“MQTT\_SSL\_KEY\_STORE\_PASSWORD:**server\_ks\_password**”改为“MQTT\_SSL\_KEY\_STORE\_PASSWORD:**thingsboard\_mqttcert\_password**”，并将“MQTT\_SSL\_KEY\_PASSWORD:**server\_key\_password**”改为“MQTT\_SSL\_KEY\_PASSWORD:**thingsboard\_mqttcert\_password**”。
 
 ```js
     ssl:
@@ -426,16 +427,16 @@ Open "**thingsboard.yml**" via your preferred text editor (notepad or any other)
 ```
 
 :::info
-Leave the rest of the settings at default value. Do not delete/change lines that are not shown in the examples above unless you know what you are doing.
+其余设置保留默认值。除非你明确知道这样做的后果，否则不要删除或更改上方示例中未显示的行。
 :::
 
 Apply the changes to the "**thingsboard.yml**" file (re-save it after editing).
 
-### Upload altered ThingsBoard configuration file
+### 上传修改后的 ThingsBoard 配置文件 {#upload-altered-thingsboard-configuration-file}
 
-All that is left is to overwrite the current configuration file with an altered file and upload both certificates.
+剩下的就是用修改后的文件覆盖当前配置文件，并上传两个证书。
 
-Once again, make sure your terminal is pointing to the right folder (where 3 files are located → both certificates and an altered "thingsboard.yml" file), and, from there, SFTP into the container's configuration file directory:
+请再次确认终端指向正确的文件夹（3 个文件所在位置 → 两个证书和修改后的“thingsboard.yml”文件），然后从该文件夹通过 SFTP 进入 Container 的配置文件目录：
 
 ```powershell
 c:\Users\Admin\Desktop\ThingsBoard>dir
@@ -456,7 +457,7 @@ sftp> dir
 banner.txt          i18n                logback.xml         templates           thingsboard.conf    thingsboard.yml     
 ```
 
-Upload these files with the help of the `put` command:
+使用 `put` 命令上传这些文件：
 
 ```powershell
 sftp> put thingsboard.yml
@@ -473,60 +474,60 @@ banner.txt          i18n                keystore.p12        logback.xml         
 thingsboard.conf    thingsboard.yml
 ```
 
-Restart the container:
+重启 Container：
 
 ```ros
 [admin@MikroTik] > /container/stop 0
 [admin@MikroTik] > /container/start 0
 ```
 
-Make sure to wait for the container to stop (`status=stopped` should be shown after using `/container/print` command) before initiating it again.
+确保在再次启动 Container 之前，等待其停止（使用 `/container/print` 命令后应显示 `status=stopped`）。
 
-### Confirm HTTPS access
+### 确认 HTTPS 访问 {#confirm-https-access}
 
-Now, you should be able to access [https://your\_IP:9090](https://192.168.88.1) (where the IP address is the address used in the DNAT rule):
+现在应能访问 [https://your\_IP:9090](https://192.168.88.1)（其中 IP 地址为 DNAT 规则中使用的地址）：
 
 ![](/img/c12800e16c69a30a.webp)
 
 :::info
-Since we are using a self-signed certificate that was not issued by a trusted authority, an error indicating that the connection is not secure might appear but you can view the certificate through the browser (confirm it is the one), accept the risk, and continue.
+由于使用的是自签名证书，而该证书并非由受信任的证书颁发机构签发，可能会出现提示连接不安全的错误；但你可以在浏览器中查看证书（确认是同一证书），接受风险并继续。
 :::
 
-### Confirm SSL MQTT connection
+### 确认 SSL MQTT 连接 {#confirm-ssl-mqtt-connection}
 
 :::info
-**Do not forget to alter the port forwarding rule** that is shown in the "Networking" section by changing **`dst-port`** and **`to-ports`** from 1883 (standard non-SSL MQTT port) **to 8883** (**SSL MQTT port**).
+**别忘了修改“Networking”部分所示的端口转发规则**，将 **`dst-port`** 和 **`to-ports`** 从 1883（标准非 SSL MQTT 端口）**改为 8883**（**SSL MQTT 端口**）。
 :::
 
-In this example, we will test a [one-way SSL communication access token scenario](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#one-way-ssl-communication-scenario).
+本示例将测试[单向 SSL 通信访问令牌场景](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#one-way-ssl-communication-scenario)。
 
-#### Testing with the device that is running the container
+#### 使用运行 Container 的设备进行测试 {#testing-with-the-device-that-is-running-the-container}
 
 :::info
-The MQTT certificate should already be installed into the device's system (because it is the device that generated it).
+MQTT 证书应已安装到设备系统中（因为该证书由设备自身生成）。
 :::
 
-Add MQTT broker:
+添加 MQTT 代理：
 
 ```ros
 /iot/mqtt/brokers/add name=tbssl address=172.18.0.2 port=8883 username=YOUR_TOKEN ssl=yes
 ```
 
-Publish a static test MQTT message in the JSON format:
+以 JSON 格式发布一条静态测试 MQTT 消息：
 
 ```ros
 /iot/mqtt/publish broker="tbssl" topic="v1/devices/me/telemetry" message="{\"test\":\"123\"}"
 ```
 
-Confirm that it was received by the MQTT broker:
+确认 MQTT 代理已收到：
 
 ![](/img/950e2b020d062eb0.webp)
 
-#### Testing with another device
+#### 使用另一台设备测试 {#testing-with-another-device}
 
-When you have two RouterOS devices, one that is running the container (and, in our example, is the same device that generated the certificate) and the other one that you wish to test the MQTT connection from (let's say, an [LTAP](https://mikrotik.com/product/ltap) or any other RouterOS device with IoT package installed) → you will need to import the certificate to the second device.
+当你有两台 RouterOS 设备时，一台运行 Container（在本示例中，就是生成证书的同一台设备），另一台是你希望用来测试 MQTT 连接的设备（例如 [LTAP](https://mikrotik.com/product/ltap) 或任何其他已安装 IoT 软件包的 RouterOS 设备）→ 你需要将证书导入第二台设备。
 
-Drag and drop the exported certificate (**mqttserver.p12**) into the device's "File List":
+将导出的证书（**mqttserver.p12**）拖放到设备的“File List”中：
 
 ```ros
 [admin@LTAP] > /file/print
@@ -539,22 +540,22 @@ Columns: NAME, TYPE, SIZE, CREATION-TIME
 [admin@LTAP] > 
 ```
 
-Import the certificate:
+导入证书：
 
 ```ros
 [admin@LTAP] > /certificate/import file-name=mqttserver.p12 passphrase=thingsboard_mqttcert_password
 ```
 
-Add MQTT broker, where the address is the IP address `dst-address` that is used in the TCP 8883 port-forwarding rule on the ThingsBoard-container router:
+添加 MQTT broker，其地址为 ThingsBoard-container 路由器上 TCP 8883 端口转发规则所使用的 IP 地址 `dst-address`：
 
 ```ros
 /iot/mqtt/brokers/add name=tbssl address=192.168.88.1 port=8883 username=YOUR_TOKEN ssl=yes
 ```
 
-Publish a static test MQTT message in the JSON format:
+以 JSON 格式发布一条静态测试 MQTT 消息：
 
 ```ros
 /iot/mqtt/publish broker="tbssl" topic="v1/devices/me/telemetry" message="{\"test\":\"123\"}"
 ```
 
-And confirm that the broker received it → under the "Latest Telemetry" section on ThingsBoard.
+并确认代理已收到 → 在 ThingsBoard 的“Latest Telemetry”部分中查看。

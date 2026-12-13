@@ -1,12 +1,12 @@
 ---
 title: "REST API"
-description: 'REST API with examples for developers.'
+description: "面向开发者的 REST API 示例。"
 tags:
   - 'api'
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/rest-api
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:17:48.459Z"
+translated_at: "2026-12-13T05:45:38.120Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -50,26 +50,26 @@ REST API 的身份验证使用 [HTTP Basic Auth](http://en.wikipedia.org/wiki/Ba
 
 服务器大体遵循 ECMA‑404 标准，并有以下说明：
 
-- In JSON replies all object values are encoded as strings, even if the underlying data is a number or a boolean.
-- The server also accepts numbers in octal format (begins with 0) and hexadecimal format (begins with 0x). If the numbers are sent in a string format, they are assumed to be in decimal format.
-- Numbers with exponents are not supported.
+- 在 JSON 响应中，所有对象值都编码为字符串，即使底层数据是数字或布尔值。
+- 服务器还接受八进制格式（以 0 开头）和十六进制格式（以 0x 开头）的数字。如果数字以字符串格式发送，则假定为十进制格式。
+- 不支持带指数的数字。
 
-## HTTP Methods
+## HTTP 方法 {#http-methods}
 
-The following table summarizes the supported HTTP methods
+下表汇总了支持的 HTTP 方法
 
-| HTTP Verb   | CRUD          | ROS    | Description                                             |
+| HTTP 方法   | CRUD          | ROS    | 说明                                             |
 |:--|:--|:--|:--|
-| GET         | Read          | print  | To get the records.                                     |
-| PATCH       | Update/Modify | set    | To update a single record.                              |
-| PUT         | Create        | add    | To create a new record.                                 |
-| DELETE      | Delete        | remove | To delete a single record.                              |
-| POST        |               |        | Universal method to get access to all console commands. |
+| GET         | 读取          | print  | 获取记录。                                     |
+| PATCH       | 更新/修改     | set    | 更新单条记录。                                 |
+| PUT         | 创建          | add    | 创建新记录。                                   |
+| DELETE      | 删除          | remove | 删除单条记录。                                 |
+| POST        |               |        | 访问所有控制台命令的通用方法。                 |
 
 ### GET
 
-This method allows getting the list of all records or a single record from the specified menu encoded in the URL.
-For example, get all IP addresses (equivalent to the `ip/address/print` CLI command):
+使用该方法可从 URL 中编码的指定菜单获取所有记录的列表或单条记录。
+例如，获取所有 IP 地址（等同于 `ip/address/print` CLI 命令）：
 
 ```sh
 $ curl -k -u admin: https://10.155.101.214/rest/ip/address
@@ -80,7 +80,7 @@ $ curl -k -u admin: https://10.155.101.214/rest/ip/address
 "dynamic":"false","interface":"ether3","invalid":"false","network":"10.0.0.0"}]
 ```
 
-Append an ID at the end of the URL to return a single record:
+在 URL 末尾追加 ID 以返回单条记录：
 
 ```sh
 $ curl -k -u admin: https://10.155.101.214/rest/ip/address/*1
@@ -89,13 +89,13 @@ $ curl -k -u admin: https://10.155.101.214/rest/ip/address/*1
 "dynamic":"false","interface":"ether2","invalid":"false","network":"10.0.0.0"}
 ```
 
-If the table contains named parameters, you can use the name instead of the ID; for example, to get **ether1**:
+如果表中包含命名参数，可使用名称代替 ID；例如，获取 **ether1**：
 
 ```sh
 curl -k -u admin: https://10.155.101.214/rest/interface/ether1
 ```
 
-You can also filter the output; for example, return only dynamic addresses that belong to the 10.155.101.0 network:
+也可以对输出进行过滤；例如，仅返回属于 10.155.101.0 网段的动态地址：
 
 ```sh
 $ curl -k -u admin: "https://10.155.101.214/rest/ip/address?network=10.155.101.0&dynamic=true"
@@ -104,7 +104,7 @@ $ curl -k -u admin: "https://10.155.101.214/rest/ip/address?network=10.155.101.0
 "dynamic":"true","interface":"sfp12","invalid":"false","network":"10.155.101.0"}]
 ```
 
-Another example returns only addresses on the "dummy" interface and with the comment "test":
+另一个示例仅返回 “dummy” 接口上、且注释为 “test” 的地址：
 
 ```sh
 $ curl -k -u admin: 'https://10.155.101.214/rest/ip/address?comment=test&interface=dummy'
@@ -113,7 +113,7 @@ $ curl -k -u admin: 'https://10.155.101.214/rest/ip/address?comment=test&interfa
 "disabled":"false","dynamic":"false","interface":"dummy","invalid":"false","network":"192.168.99.0"}]
 ```
 
-If you want to return only specific properties, you can use the `.proplist`, followed by the `=` character and a list of comma-separated properties. For example, to show only the address and if it's disabled:
+如果只想返回特定属性，可以使用 `.proplist`，后跟 `=` 字符以及逗号分隔的属性列表。例如，仅显示地址及其是否被禁用：
 
 ```sh
 $ curl -k -u admin: https://10.155.101.214/rest/ip/address?.proplist=address,disabled
@@ -123,7 +123,7 @@ $ curl -k -u admin: https://10.155.101.214/rest/ip/address?.proplist=address,dis
 
 ### PATCH
 
-Use this method to update a single record. Set the body of the PATCH request to a JSON object containing the fields and their new values. For example, add a comment:
+使用此方法更新单条记录。将 PATCH 请求的主体设置为包含各字段及其新值的 JSON 对象。例如，添加一条注释：
 
 ```sh
 $ curl -k -u admin: -X PATCH https://10.155.101.214/rest/ip/address/*3 \
@@ -133,14 +133,14 @@ $ curl -k -u admin: -X PATCH https://10.155.101.214/rest/ip/address/*3 \
 "disabled":"false","dynamic":"false","interface":"dummy","invalid":"false","network":"192.168.99.0"}
 ```
 
-In case of a successful update, the server returns the updated object with all its parameters.
+更新成功时，服务器返回更新后的对象及其全部参数。
 
 ### PUT
 
-This method creates a new record. Set the request body to a JSON object containing the parameters for the record. Only one record can be created per request.
+该方法用于创建一条新记录。将请求体设置为包含该记录参数的 JSON 对象。每次请求只能创建一条记录。
 
-In case of success, the server returns the created object with all its parameters.
-For example, add an IP address to a dummy interface:
+成功时，服务器返回已创建的对象及其全部参数。
+例如，向 dummy 接口添加一个 IP 地址：
 
 ```sh
 $ curl -k -u admin: -X PUT https://10.155.101.214/rest/ip/address \
@@ -152,7 +152,7 @@ $ curl -k -u admin: -X PUT https://10.155.101.214/rest/ip/address \
 
 ### DELETE
 
-Use this method to delete a record with a specified ID. If the deletion succeeds, the server responds with an empty body. For example, calling the same delete twice causes the router to return a `404` error on the second attempt:
+使用该方法删除指定 ID 的记录。删除成功时，服务器返回空的响应体。例如，对同一条记录调用两次 delete，路由器会在第二次尝试时返回 `404` 错误：
 
 ```sh
 $ curl -k -u admin: -X DELETE https://10.155.101.214/rest/ip/address/*9
@@ -162,38 +162,38 @@ $ curl -k -u admin: -X DELETE https://10.155.101.214/rest/ip/address/*9
 
 ### POST
 
-All [**API**](/docs/developer-guides/api) features are available via `POST`. Encode the command word in the URL and pass optional parameters as fields in a JSON object. For example, to change the password of the active user, send:
+所有 [**API**](/docs/developer-guides/api) 功能均可通过 `POST` 使用。将命令字编码到 URL 中，并将可选参数作为 JSON 对象的字段传递。例如，要更改活动用户的密码，请发送：
 
 ```
 POST https://router/rest/password
 {"old-password":"old","new-password":"N3w", "confirm-new-password":"N3w"}
 ```
 
-A REST response has the same structure as an API response:
+REST 响应的结构与 API 响应相同：
 
-- If the response contains `!re` sentences (records), the JSON reply will contain a list of objects.
-- If the `!done` sentence contains data, the JSON reply will contain an object with the data.
-- If there are no records or data in the `!done` sentence, the response will hold an empty list.
+- 如果响应包含 `!re` 语句（记录），JSON 回复将包含对象列表。
+- 如果 `!done` 语句包含数据，JSON 回复将包含带有该数据的对象。
+- 如果 `!done` 语句中没有记录或数据，响应将为空列表。
 
-There are two special keys: `.proplist` and `.query`, which are used with the `print` command word. Read more about APIs responses, prop lists, and queries in the [API](/docs/developer-guides/api) documentation.
+有两个特殊键：`.proplist` 和 `.query`，它们与 `print` 命令字配合使用。有关 API 响应、属性列表和查询的更多信息，请参阅 [API](/docs/developer-guides/api) 文档。
 
 #### Proplist
 
-Use the `.proplist` key to specify which properties to return. The value can be a single comma-separated string:
+使用 `.proplist` 键指定要返回的属性。该值可以是单个逗号分隔的字符串：
 
 ```
 POST https://router/rest/interface/print
 {".proplist":"name,type"}
 ```
 
-or a list of strings:
+也可以是字符串列表：
 
 ```
 POST https://router/rest/interface/print
 {".proplist":["name","type"]}
 ```
 
-For example, return address and interface properties from the `ip/address` menu:
+例如，从 `ip/address` 菜单返回 address 和 interface 属性：
 
 ```sh
 $ curl -k -u admin: -X POST https://10.155.101.214/rest/ip/address/print\
@@ -209,14 +209,14 @@ $ curl -k -u admin: -X POST https://10.155.101.214/rest/ip/address/print\
 
 #### Query
 
-The `.query` key is used to create a query stack. The value is a list of query words. For example:
+`.query` 键用于创建查询栈。该值为查询词列表。例如：
 
 ```
 POST https://router/rest/interface/print
 {".query":["type=ether","type=vlan","#|!"]}
 ```
 
-is equivalent to the **API** sentence:
+等同于 **API** 语句：
 
 ```
 /interface/print
@@ -225,7 +225,7 @@ is equivalent to the **API** sentence:
 ?#|!
 ```
 
-Example to combine `query` and `proplist`, to return `.id`, `address`, and `interface` properties for all dynamic records and records with the network 192.168.111.111
+下面的示例组合使用 `query` 和 `proplist`，为所有动态记录以及 network 为 192.168.111.111 的记录返回 `.id`、`address` 和 `interface` 属性。
 
 ```sh
 $ curl -k -u admin: -X POST https://10.155.101.214/rest/ip/address/print \
@@ -238,9 +238,9 @@ $ curl -k -u admin: -X POST https://10.155.101.214/rest/ip/address/print \
 
 #### Timeout
 
-If a command runs indefinitely, it will eventually time out and connection will be closed with an error. The current timeout interval is 60 seconds. To avoid timeout errors, add a parameter that would sufficiently limit the command execution time.
+如果命令无限期运行，最终会超时，连接将因错误而关闭。当前超时时间为 60 秒。为避免超时错误，请添加一个能充分限制命令执行时间的参数。
 
-For example, the ping command will exceed the timeout unless you add a count parameter to limit its execution:
+例如，除非添加 count 参数来限制执行时间，否则 ping 命令会超时：
 
 ```sh
 $ curl -k -u admin: -X POST https://10.155.101.214/rest/ping \
@@ -259,9 +259,9 @@ $ curl -k -u admin: -X POST https://10.155.101.214/rest/ping \
 {"avg-rtt":"461us","host":"10.155.101.1","max-rtt":"650us","min-rtt":"359us","packet-loss":"0","received":"4","sent":"4","seq":"3","size":"56","time":"359us","ttl":"64"}]
 ```
 
-For commands that accept a duration parameter, the REST timeout still applies. Even if a command is asked to run for an hour, it will terminate early and return an error.
+对于接受时长参数的命令，REST 超时仍然适用。即使命令被要求运行一小时，它也会提前终止并返回错误。
 
-For example, a bandwidth test tool can be limited by providing run duration less than a timeout value:
+例如，可以通过提供小于超时值的运行时长来限制带宽测试工具：
 
 ```sh
 $ curl -k -u admin: -X POST 'https://10.155.101.214/rest/tool/bandwidth-test' \
@@ -288,7 +288,7 @@ $ curl -k -u admin: -X POST 'https://10.155.101.214/rest/tool/bandwidth-test' \
 
 ## Errors
 
-An API call’s success or failure is indicated by the HTTP status code. On failure (400 or higher), the response body contains a JSON object with an error code, description, and optional details. For example, attempting to delete an interface returns
+API 调用的成功或失败由 HTTP 状态码指示。失败时（400 或更高），响应体包含一个 JSON 对象，其中带有错误码、描述和可选详情。例如，尝试删除接口会返回
 
 ```text
 {"error":406,"message":"Not Acceptable","detail":"no such command or directory (remove)"}
@@ -296,55 +296,55 @@ An API call’s success or failure is indicated by the HTTP status code. On fail
 
 ## Monitor
 
-The REST API does not support continuous commands such as `monitor`. Use the `monitor once` parameter to print a single result.
+REST API 不支持 `monitor` 等连续命令。使用 `monitor once` 参数打印单个结果。
 
-## Examples
+## 示例 {#examples}
 
-Below we have added a short collection of REST API calls you can make to your devices:
+下面列出了一些可对设备发起的 REST API 调用：
 
-Make a log entry:
+写入一条日志：
 
 ```bash
 curl -k -u <username>:<password> -X POST https://<ip-address>/rest/execute --data '{"script":"/log/info test"}' -H "content-type: application/json"
 ```
 
-Run a script:
+运行脚本：
 
 ```bash
 curl -k -u <username>:<password> https://<ip-address>/rest/system/script/run --data '{".id":"*1"}' -H "content-type: application/json"
 ```
 
-LTE monitor once:
+执行一次 LTE 监控：
 
 ```bash
 curl -k -u <username>:<password> https://<ip-address>/rest/interface/lte/monitor -d '{"numbers":"0", "once":""}' -H "content-type: application/json"
 ```
 
-Export device configuration:
+导出设备配置：
 
 ```bash
 curl -k -u <username>:<password> https://<ip-address>/rest/export --data '{"compact":"","file":"test.rsc"}' -H "content-type: application/json"
 ```
 
-Move a firewall entry (switch positions):
+移动防火墙条目（交换位置）：
 
 ```bash
 curl -k -u <username>:<password> -X POST https://<ip-address>/rest/ip/firewall/nat/move --data '{".id":"*9","destination":"*C"}' -H "content-type: application/json"
 ```
 
-LTE firmware update:
+LTE 固件更新：
 
 ```bash
 curl -k -u <username>:<password> -X POST 'https://<ip-address>/rest/interface/lte/firmware-upgrade'   --data '{"numbers":"lte2"}' -H "content-type: application/json"
 ```
 
-Get OIDs from `/system/resource` menu:
+从 `/system/resource` 菜单获取 OID：
 
 ```bash
 curl -k -u <username>:<password> -X POST https://<ip-address>/rest/system/resource/print --data '{"oid":""}' -H "content-type: application/json"
 ```
 
-Use `/tool/fetch` to run a REST API POST from one RouterOS device to another RouterOS device:
+使用 `/tool/fetch` 从一台 RouterOS 设备向另一台 RouterOS 设备发起 REST API POST 请求：
 
 ```ros
 /tool fetch http-method=post url="https://<ip-address>/rest/execute" \

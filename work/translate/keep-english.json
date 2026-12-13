@@ -4,8 +4,18 @@
  "blocks": [],
  "titles": [
   {
+   "key": "API",
+   "original": "API",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Bridge IGMP/MLD snooping",
    "original": "Bridge IGMP/MLD snooping",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Container",
+   "original": "Container",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -34,6 +44,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Flood Ping",
+   "original": "Flood Ping",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Loop Protect",
    "original": "Loop Protect",
    "reason": "model-kept-proper-noun"
@@ -56,6 +71,11 @@
   {
    "key": "RADIUS",
    "original": "RADIUS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "REST API",
+   "original": "REST API",
    "reason": "model-kept-proper-noun"
   },
   {

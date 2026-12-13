@@ -1,15 +1,16 @@
 ---
 title: "Container"
-description: 'This page documents MikroTik RouterOS container support, covering configuration, virtual interfaces, storage, and security considerations. It details properties like restart intervals, DNS settings, CPU allocation, and memory limits for running containerized services while warning of security risks.'
+description: "本页介绍 MikroTik RouterOS 的 Container 支持，涵盖配置、虚拟接口、存储和安全注意事项。文中详细说明 restart intervals、DNS 设置、CPU 分配和内存限制等属性，用于运行容器化服务，同时提示相关安全风险。"
 tags:
   - 'container'
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/containers
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:17:48.459Z"
+translated_at: "2026-12-13T05:45:38.120Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "Container"
 ---
 
 本节介绍 RouterOS 的 Container 支持，涵盖 Container 配置、虚拟以太网接口、存储和应用示例。可通过本节在 RouterOS 设备上运行受支持的容器化服务。
@@ -244,31 +245,31 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 
 有多种方式可在 RouterOS 设备上运行 Container 镜像。请查看以下示例。
 
-#### Option A: Get an image from an external library
+#### 选项 A：从外部库获取镜像 {#option-a-get-an-image-from-an-external-library}
 
-Set registry-url (for downloading containers from the Docker registry)  and set extract directory (tmpdir) to the attached USB media:
+设置 registry-url（用于从 Docker registry 下载 Container），并将解压目录（tmpdir）设置为已连接的 USB 存储设备：
 
 ```ros
 /container/config/set registry-url=https://registry-1.docker.io tmpdir=disk1/tmp
 ```
 
-pull an image:
+拉取镜像：
 
 ```ros
 /container/add remote-image=pihole/pihole interface=veth1 root-dir=disk1/images/pihole mountlists=MOUNT_PIHOLE_PIHOLE,MOUNT_PIHOLE_DNSMASQD envlist=ENV_PIHOLE name=pihole
 ```
 
-The image will be automatically pulled and extracted to root-dir. Status can be checked by using
+镜像将自动拉取并解压到 root-dir。可通过以下方式检查状态
 
 ```ros
 /container/print
 ```
 
-#### Option B: Import image from PC
+#### 选项 B：从 PC 导入镜像 {#option-b-import-image-from-pc}
 
-You can use your PC running either Docker or Podman to download your required container image and save it to an archive. We recommend using [Podman](https://podman.io/docs/installation) since it is easier to build and download containers for specific architectures using Podman.
+可使用运行 Docker 或 Podman 的 PC 下载所需的 Container 镜像，并将其保存到归档文件中。推荐使用 [Podman](https://podman.io/docs/installation)，因为使用 Podman 为特定架构构建和下载 Container 更为简便。
 
-1. Download your required image based on the architecture of your RouterOS device.  
+1. 根据 RouterOS 设备的架构下载所需的镜像。  
 
    ```routeros
    #For ARM64
@@ -281,39 +282,39 @@ You can use your PC running either Docker or Podman to download your required co
    podman pull --arch=amd64 docker.io/pihole/pihole
    ```
 
-2. Save the container image to an archive.  
+2. 将 Container 镜像保存到归档文件。  
 
    ```routeros
    podman save pihole > pihole.tar
    ```
 
-3. Upload the archive to your RouterOS device, for example:  
+3. 将归档文件上传到 RouterOS 设备，例如：  
 
    ```routeros
    rsync -av pihole.tar admin@192.168.88.1:/data/disk1/
    ```
 
    :::tip
-   You can also use Winbox to upload files!
+   也可以使用 Winbox 上传文件！
    :::
-4. Create a Container on your RouterOS device using the uploaded container image archive file.  
+4. 使用已上传的 Container 镜像归档文件，在 RouterOS 设备上创建 Container。  
 
    ```routeros
    /container/add file=disk1/pihole.tar interface=veth1 root-dir=disk1/pihole mountlists=MOUNT_PIHOLE_PIHOLE,MOUNT_PIHOLE_DNSMASQD envlist=ENV_PIHOLE name=pihole
    ```
 
-#### Option C: Build an image on PC
+#### 选项 C：在 PC 上构建镜像 {#option-c-build-an-image-on-pc}
 
-You can build your own Containers and use them on your RouterOS device. While you can build Containers using Docker, we recommend using [Podman](https://podman.io/docs/installation) since it is easier to build Containers for a specific architecture using Podman.
+你可以在 RouterOS 设备上构建并使用自己的 Container。虽然可以使用 Docker 构建 Container，但我们推荐使用 [Podman](https://podman.io/docs/installation)，因为用 Podman 为特定架构构建 Container 更加简单。
 
-1. Get source files for your required Container image, for example by using git.  
+1. 获取所需 Container 镜像的源文件，例如使用 git。  
 
    ```routeros
    git clone https://github.com/pi-hole/docker-pi-hole.git
    cd docker-pi-hole
    ```
 
-2. Build the Container image by specifying the Dockerfile or Containerfile and the target architecture.  
+2. 指定 Dockerfile 或 Containerfile 以及目标架构，构建 Container 镜像。  
 
    ```routeros
    #For ARM64
@@ -326,38 +327,38 @@ You can build your own Containers and use them on your RouterOS device. While yo
    podman build --platform linux/amd64 --tag pihole -f ./src/Dockerfile
    ```
 
-3. Save the container image to an archive.  
+3. 将 Container 镜像保存为归档文件。  
 
    ```routeros
    podman save pihole > pihole.tar
    ```
 
-4. Upload the archive to your RouterOS device, for example.  
+4. 将归档文件上传到 RouterOS 设备，例如。  
 
    ```routeros
    rsync -av pihole.tar admin@192.168.88.1:/data/disk1/
    ```
 
    :::tip
-   You can also use Winbox to upload files!
+   也可以使用 Winbox 上传文件！
    :::
-5. Create a Container on your RouterOS device using the uploaded container image archive file.  
+5. 使用已上传的容器镜像归档文件，在 RouterOS 设备上创建 Container。  
 
    ```routeros
    /container/add file=disk1/pihole.tar interface=veth1 root-dir=disk1/pihole mountlists=MOUNT_PIHOLE_PIHOLE,MOUNT_PIHOLE_DNSMASQD envlist=ENV_PIHOLE name=pihole
    ```
 
-##### Alternative: Using Docker to build Container images
+##### 替代方案：使用 Docker 构建 Container 镜像 {#alternative-using-docker-to-build-container-images}
 
-To use Dockerfile and make your own docker package - docker needs to be installed as well as buildx or another builder toolkit.
+要使用 Dockerfile 构建自己的 docker 软件包，需要安装 docker，以及 buildx 或其他构建工具。
 
-After installation check if extra architectures are available:
+安装完成后，检查是否可以使用额外的架构：
 
 ```bash
 docker buildx ls
 ```
 
-should return:
+应返回：
 
 ```bash
 NAME/NODE DRIVER/ENDPOINT STATUS  PLATFORMS
@@ -365,13 +366,13 @@ default * docker
   default default         running linux/amd64, linux/arm64, linux/riscv64, linux/ppc64le, linux/s390x, linux/386, linux/arm/v7, linux/arm/v6
 ```
 
-If not - install extra architectures:
+如果没有，请安装额外的架构：
 
 ```bash
 docker run --privileged --rm tonistiigi/binfmt --install all
 ```
 
-Pull or create your project with Dockerfile included  and build, extract image (adjust --platform if needed):
+拉取或创建包含 Dockerfile 的项目并构建，导出镜像（按需调整 --platform）：
 
 ```bash
 git clone https://github.com/pi-hole/docker-pi-hole.git
@@ -380,25 +381,25 @@ docker buildx build  --no-cache --platform arm64 --output=type=docker -t pihole 
 docker save pihole > pihole.tar
 ```
 
-Upload *pihole.tar* to your RouterOS device.
+将 *pihole.tar* 上传到 RouterOS 设备。
 
-Images and objects on the Linux system can be `pruned`
+Linux 系统上的镜像和对象可以被 `pruned`。
 
-Create a container from the tar image
+从 tar 镜像创建 Container。
 
 ```ros
 /container/add file=pihole.tar interface=veth1 mountlists=MOUNT_PIHOLE_PIHOLE,MOUNT_PIHOLE_DNSMASQD envlist=ENV_PIHOLE name=pihole
 ```
 
-### Networking examples
+### 网络示例 {#networking-examples}
 
-#### Bridge with NAT
+#### 带 NAT 的网桥 {#bridge-with-nat}
 
-In this networking setup, all Containers use the same veth interface and communicate with each other without any Firewall restrictions, but you need to forward ports in order to allow access to a Container's port.
+在此网络配置中，所有 Container 都使用同一个 veth 接口，彼此通信不受任何防火墙限制，但你需要转发端口，才能访问 Container 的端口。
 
-For example, a database Container needs to communicate with a web application Container; the web application needs the port `80` to be exposed to the world, but the database Container does not need any ports to be exposed to the world.
+例如，数据库 Container 需要与 Web 应用 Container 通信；Web 应用需要将端口 `80` 暴露给外部网络，而数据库 Container 则无需向外部网络暴露任何端口。
 
-- The network configuration:  
+- 网络配置：  
 
   ```routeros
   /interface/veth/add name=veth1 address=172.17.0.2/24 gateway=172.17.0.1
@@ -410,7 +411,7 @@ For example, a database Container needs to communicate with a web application Co
   add action=dst-nat chain=dstnat dst-address=192.168.88.1 dst-port=80 protocol=tcp to-addresses=172.17.0.2 to-ports=80
   ```
 
-- The database Container configuration:  
+- 数据库 Container 配置：  
 
   ```routeros
   /container/envs/add list=ENV_POSTGRES key=POSTGRES_DB value="webapp"
@@ -422,19 +423,19 @@ For example, a database Container needs to communicate with a web application Co
   /container/add remote-image=postgres:15 interface=veth1 root-dir=disk1/images/postgres mountlists=MOUNT_POSTGRES envlist=ENV_POSTGRES name=postgres start-on-boot=yes logging=yes
   ```
 
-- The webapp Container configuration:  
+- webapp Container 配置：  
 
   ```routeros
   /container/add remote-image=dpage/pgadmin4 interface=veth1 root-dir=disk1/images/pgadmin name=pgadmin start-on-boot=yes logging=yes
   ```
 
-In this example, the `pgadmin` port 80 is accessible to everyone, but the `postgres` port 5432 is not accessible to everyone; it can only be accessed through either `pgadmin` as `127.0.0.1` or through the RouterOS device running the Container as `172.17.0.2`.
+在此示例中，`pgadmin` 的 80 端口对所有人可访问，但 `postgres` 的 5432 端口并非对所有人可访问；只能通过作为 `127.0.0.1` 的 `pgadmin`，或通过以 `172.17.0.2` 运行 Container 的 RouterOS 设备访问。
 
-#### Isolated Containers
+#### 隔离 Container {#isolated-containers}
 
-In this networking setup, you have multiple Containers and you want to make sure that some of them can communicate without Firewall restrictions, but some need to be isolated from other Containers. For example, you might want to create two database Containers and isolate them.
+在此网络设置中，你有多个 Container，需要确保其中一些可以在不受防火墙限制的情况下通信，而另一些则要与其他 Container 隔离。例如，你可能想创建两个数据库 Container 并将它们隔离。
 
-- The network configuration.  
+- 网络配置。  
 
   ```routeros
   /interface/veth/add name=veth1 address=172.17.0.2/24 gateway=172.17.0.1
@@ -452,7 +453,7 @@ In this networking setup, you have multiple Containers and you want to make sure
   add action=dst-nat chain=dstnat dst-address=192.168.88.1 dst-port=82 protocol=tcp to-addresses=172.18.0.2 to-ports=80
   ```
 
-- The first and second database container configurations.  
+- 第一个和第二个数据库 Container 配置。  
 
   ```routeros
   /container/envs/add list=ENV_POSTGRES1 key=POSTGRES_DB value="webapp1"
@@ -474,7 +475,7 @@ In this networking setup, you have multiple Containers and you want to make sure
   /container/add remote-image=postgres:15 interface=veth2 root-dir=disk1/images/postgres2 mountlists=MOUNT_POSTGRES2 envlist=ENV_POSTGRES2 name=postgres2 start-on-boot=yes logging=yes
   ```
 
-- The first and second webapp container configurations.  
+- 第一个和第二个 webapp Container 配置。  
 
   ```routeros
   /container/add remote-image=dpage/pgadmin4 interface=veth1 root-dir=disk1/images/pgadmin1 name=pgadmin1 start-on-boot=yes logging=yes
@@ -484,42 +485,42 @@ In this networking setup, you have multiple Containers and you want to make sure
   /container/add remote-image=dpage/pgadmin4 interface=veth2 root-dir=disk1/images/pgadmin2 name=pgadmin2 start-on-boot=yes logging=yes
   ```
 
-In this example, `pgadmin1` is able to reach `postgres1`, but is not able to reach `postgres2`. Similarly, `pgadmin2` is able to reach `postgres2`, but is not able to reach `postgres1`.
+在此示例中，`pgadmin1` 可以访问 `postgres1`，但无法访问 `postgres2`。同样，`pgadmin2` 可以访问 `postgres2`，但无法访问 `postgres1`。
 
-#### Container in Layer2 network
+#### Layer2 网络中的 Container {#container-in-layer2-network}
 
-In this networking setup, your Container is directly attached to a Layer2 network with other physical network devices. This networking setup is equivalent to "host" networking mode on other Container engines such as Docker.
+在此网络配置中，你的 Container 直接接入 Layer2 网络，并与其他物理网络设备共处该网络。此网络配置等同于 Docker 等其他 Container 引擎上的“host”网络模式。
 
 :::danger
-In this networking setup, all the ports on your Container are exposed. This is considered insecure, but does slightly improve the Container's networking performance.
+在此网络配置中，Container 的所有端口均被暴露。这被视为不安全，但会略微提升 Container 的网络性能。
 :::
 
-- The networking configuration.  
+- 网络配置。  
 
   ```routeros
   /interface/veth/add name=veth1 address=192.168.88.2/24 gateway=192.168.88.1
   /interface/bridge/port/add bridge=bridge interface=veth1
   ```
 
-- In case your RouterOS device has services running on the same port, you need to disable them.  
+- 如果 RouterOS 设备在同一端口上运行了服务，需要禁用这些服务。  
 
   ```routeros
   /ip/service/disable [find where name=www]
   ```
 
-- The webapp configuration.  
+- webapp 配置。  
 
   ```routeros
   /container/add remote-image=dpage/pgadmin4 interface=veth1 root-dir=disk1/images/pgadmin name=pgadmin start-on-boot=yes logging=yes
   ```
 
-In this example, `pgadmin` Container does not need port forwarding, but all other ports that the Container is using are now accessible to others on the same Layer2 network. This type of setup should only be used when your application requires that the Container has an IP address in the same Layer2 network such as applications that use broadcast traffic for service discovery (in most cases such requirements can still be bypassed by using NAT).
+在此示例中，`pgadmin` Container 不需要端口转发，但 Container 正在使用的所有其他端口现在都可被同一 Layer2 网络中的其他设备访问。仅当应用要求 Container 在同一 Layer2 网络中拥有 IP 地址时才应使用此类设置，例如使用广播流量进行服务发现的应用（在大多数情况下，此类需求仍可通过使用 NAT 来绕过）。
 
-### IPv4 and IPv6 for Container
+### Container 的 IPv4 和 IPv6 {#ipv4-and-ipv6-for-container}
 
-In this networking setup your Container will be able to communicate over IPv4 and IPv6. The solution is based on the [Bridge with NAT](/docs/containers#bridge-with-nat) networking setup.
+在此网络设置中，Container 将能够通过 IPv4 和 IPv6 进行通信。该解决方案基于 [带 NAT 的网桥](/docs/containers#bridge-with-nat) 网络设置。
 
-- The network configuration.  
+- 网络配置。  
 
   ```routeros
   /ip/address
@@ -537,7 +538,7 @@ In this networking setup your Container will be able to communicate over IPv4 an
   /interface/bridge/port/add bridge=containers interface=veth1
   ```
 
-- The webapp container configuration.
+- webapp Container 配置。
 
   ```routeros
   /container/add remote-image=nginx interface=veth1 root-dir=disk1/images/nginx name=nginx start-on-boot=yes logging=yes
@@ -545,32 +546,32 @@ In this networking setup your Container will be able to communicate over IPv4 an
 
 ## Healthcheck
 
-Starting RouterOS 7.23 healthcheck support has been implemented in RouterOS.
-Healthcheck is a mechanism that helps verify that the application within the container is running correctly.
+从 RouterOS 7.23 开始，RouterOS 已支持健康检查（healthcheck）。
+健康检查是一种机制，用于帮助确认 Container 内的应用是否正常运行。
 
-Healthchecks rely on standard exit codes. The command used for the healthcheck should return 0 when the application is healthy and a non-zero exit code when it is unhealthy.
+健康检查依赖标准退出码。用于健康检查的命令在应用健康时应返回 0，在应用不健康时应返回非零退出码。
 
-In most cases, on containers running a web interface, a simple HTTP GET request to localhost is enough to verify if the application is responding properly.
+在大多数情况下，对于运行 Web 界面的 Container，只需向 localhost 发送一个简单的 HTTP GET 请求，即可确认应用是否正常响应。
 
 | Property | Description |
 | :-- | :-- |
-| **healthcheck-cmd** (*string*; *Default*:)| command used for healthcheck |
-| **healthcheck-interval** (*time*; *Default*: 00:00:30)| time interval in format HH:MM:SS |
-| **healthcheck-retries** (*int*; *Default*: 3)| in the case of a failed check - number of retries before container application is considered unhealthy|
-| **healthcheck-start-interval** (*time*; *Default*: 00:00:05)| time between healthchecks in the start period |
-| **healthcheck-start-period** (*time*; *Default*: 00:00:00) | provides time for the container to start. any failures within the start period will not be added to the retries counter|
-| **healthcheck-status** (*string*)| current health status of container. displays the current status of the application within the container as well as the output from the probe|
-| **healthcheck-timeout** (*time*; *Default*: 00:00:30)| if healthcheck probing takes longer than the specified period, the check will count as a fail |
+| **healthcheck-cmd** (*string*；*默认*：)| 用于健康检查的命令 |
+| **healthcheck-interval** (*time*；*默认*：00:00:30)| 时间间隔，格式为 HH:MM:SS |
+| **healthcheck-retries** (*int*；*默认*：3)| 检查失败时，在 Container 应用被判定为不健康之前重试的次数|
+| **healthcheck-start-interval** (*time*；*默认*：00:00:05)| 启动期内各次健康检查之间的时间 |
+| **healthcheck-start-period** (*time*；*默认*：00:00:00) | 为 Container 启动预留的时间。启动期内的任何失败都不会计入重试次数|
+| **healthcheck-status** (*string*)| Container 当前的健康状况。同时显示 Container 内应用的当前状态和探测输出|
+| **healthcheck-timeout** (*time*；*默认*：00:00:30)| 如果健康检查探测耗时超过指定时间，该次检查将被计为失败 |
 
-### Healthcheck example
+### 健康检查示例 {#healthcheck-example}
 
-For this example we will be setting up a HomeAssistant container and set up a simple healthcheck on it.
+本示例将搭建一个 HomeAssistant Container，并为其配置一个简单的健康检查。
 
-For a guide on setting up a HomeAssistant container, please refer to our [HomeAssistant setup guide](/docs/containers/user-guides/container-homeassistant)
+有关搭建 HomeAssistant Container 的指南，请参阅 [HomeAssistant 设置指南](/docs/containers/user-guides/container-homeassistant)
 
-To set up the E-mail tool. Please refer to our [E-mail documentation page](/docs/system-information-and-utilities/e-mail)
+要设置 E-mail 工具，请参阅我们的 [E-mail 文档页面](/docs/system-information-and-utilities/e-mail)
 
-1. Check your container name
+1. 检查 Container 名称
 
     ```ros
     [admin@ROSE] > container print 
@@ -580,14 +581,14 @@ To set up the E-mail tool. Please refer to our [E-mail documentation page](/docs
     1 S home-assistant  /nvme1/apps/home-assistant/home-assistant_root  veth-home-assistant                          0  2201.9MiB       471.9KiB   docker.io/homeassistant/home-assistant:latest
     ```
 
-2. After a container has been created, we can enable healthcheck on it by setting the healthcheck command. For this specific container. We can increase the healthcheck-interval as well as specify a start-period as HomeAssistant is a heavy container and may start slower on some devices.
+2. Container 创建完成后，我们可以通过设置 healthcheck 命令为其启用 healthcheck 功能。对于此特定 Container，我们可以增大 healthcheck-interval，并指定 start-period，因为 HomeAssistant 是一个资源占用较大的 Container，在某些设备上启动可能较慢。
 
     ```ros
     /container/set home-assistant healthcheck-cmd="curl -f http://localhost:8123" healthcheck-interval="00:01:00" healthcheck-start-period="00:02:00"
     ```
 
-    If successful and the container starts - you should see the container running with the "Healthy" status.
-    Additionally, the healthcheck-status field is populated with the current status of the container as well as the output from the curl command.
+    如果操作成功且 Container 启动，应看到 Container 以“Healthy”状态运行。
+    此外，healthcheck-status 字段会填入 Container 的当前状态以及 curl 命令的输出。
 
     ```ros
     [admin@ROSE] > container print proplist=name,healthcheck-status
@@ -599,9 +600,9 @@ To set up the E-mail tool. Please refer to our [E-mail documentation page](/docs
                                                               Dload  Upload   Total   Spent    Left  Speed     
     ```
 
-As an extra step, you can create a script that polls the container status and sends a notification to your e-mail if healthcheck fails and add a scheduler to run the script regularly.
+作为额外步骤，你可以创建一个脚本，用于轮询 Container 状态，并在 healthcheck 失败时向你的电子邮件发送通知，同时添加一个调度器来定期运行该脚本。
 
-1. Create the script:
+1. 创建脚本：
 
     ```ros
     /system script
@@ -628,28 +629,28 @@ As an extra step, you can create a script that polls the container status and se
     ```
 
     :::warning
-    Make sure to replace admin@example.com with your email.
+    确保将 admin@example.com 替换为你的电子邮件地址。
     :::
 
-2. Create the scheduler:
+2. 创建调度器：
 
     ```ros
     /system scheduler
     add interval=2m name=container-healthcheck-alert on-event="/system/script/run unhealthy-container-alert"
     ```
 
-## Tips and tricks
+## 提示与技巧 {#tips-and-tricks}
 
-- Containers use up a lot of disk space. USB/SATA, NVMe attached media is highly recommended. For devices with USB ports - USB to SATA adapters can be used with 2.5" drives - for extra storage and faster file operations.
-- RAM usage can be limited by using:
+- Container 会占用大量磁盘空间。强烈建议使用 USB/SATA、NVMe 连接的存储介质。对于带 USB 端口的设备，可将 USB 转 SATA 适配器与 2.5 英寸硬盘配合使用，以获得额外存储空间和更快的文件操作速度。
+- 可通过以下方式限制 RAM 使用量：
 
 ```ros
 /container/config/set memory-high=200M
 ```
 
-this will soft limit RAM usage - if RAM usage goes over the high boundary, the processes of the cgroup are throttled and put under heavy reclaim pressure.
+这会软限制 RAM 使用量：如果 RAM 使用量超过 high 边界，cgroup 的进程会被限流，并承受较大的回收压力。
 
-- For starting containers after a router reboot use the start-on-boot option (starting from 7.6beta6):
+- 要在路由器重启后启动 Container，请使用 start-on-boot 选项（从 7.6beta6 开始）：
 
   ```ros
   /container/print
@@ -665,48 +666,48 @@ this will soft limit RAM usage - if RAM usage goes over the high boundary, the p
   /container/shell 0
   ```
 
-- It's possible to set the container timeout in seconds, otherwise it will stay open indefinitely:
+- 可以设置 Container 超时时间（以秒为单位），否则它会无限期保持打开：
 
   ```ros
   /container/shell 0 timeout=120
   ```
 
-- Enable logging to get output from the container:
+- 启用日志记录以获取 Container 的输出：
 
   ```ros
   /container/set 0 logging=yes
   ```
 
-- Some containers will require additional privileges in order to be able to run properly:  
+- 某些 Container 需要额外权限才能正常运行：  
 
   ```routeros
   /container/set 0 user=0:0
   ```
 
-- You can execute commands inside a Container with a specific user and without invoking `/bin/sh`:  
+- 可以在 Container 内以指定用户执行命令，而无需调用 `/bin/sh`：  
 
   ```routeros
   /container/shell nextcloud user=www-data cmd="php /var/www/html/cron.php" no-sh
   ```
 
-- Starting from version 7.11beta5 multiple addresses and ipv6 addresses can be added:
+- 从 7.11beta5 版本开始，可添加多个地址和 ipv6 地址：
 
   ```ros
   /interface/veth/add address=172.17.0.3/16,fd8d:5ad2:24:2::2/64 gateway=172.17.0.1 gateway6=fd8d:5ad2:24:2::1
   ```
 
-- Active running /dev/ nodes to container:
+- Container 中正在运行的 /dev/ 节点：
 
   ```shell
   /dev/full	/dev/null	/dev/random		/dev/tty	/dev/urandom	/dev/zero	/dev/console	/dev/net/tun	/dev/kvm	/dev/fuse
   ```
 
-- Using the `Devices` parameter, it is possible to allow the serial terminal to be exposed to the container.
+- 使用 `Devices` 参数，可以允许将串行终端暴露给 Container。
 
 ```ros
 /container/set your-container devices=serial0:""
 ```
 
 :::info
-To allow the container to use the serial console port, you must first free the serial console used by RouterOS under `/system/console`
+要允许 Container 使用串口控制台端口，必须先释放 RouterOS 在 `/system/console` 下占用的串口控制台。
 :::
