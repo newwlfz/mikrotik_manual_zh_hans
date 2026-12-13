@@ -1,16 +1,17 @@
 ---
-title: "PFIFO,BFIFO"
-description: 'PFIFO and BFIFO are MikroTik RouterOS queue management strategies following FIFO principles, with PFIFO prioritizing packets by arrival order and BFIFO managing byte-based bandwidth allocation. Both ensure fairness but lack traffic prioritization, differing in queue size measurement and packet dropping behavior.'
+title: "PFIFO、BFIFO"
+description: "PFIFO 和 BFIFO 是遵循 FIFO 原则的 MikroTik RouterOS 队列管理策略：PFIFO 按到达顺序对数据包划分优先级，BFIFO 则管理基于字节的带宽分配。两者都能保证公平性，但均不具备流量优先级功能，区别在于队列大小的度量方式和数据包丢弃行为。"
 tags:
   - 'pfifo'
   - 'bfifo'
   - 'queues'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:42:56.286Z"
+translated_at: "2026-12-13T08:12:36.587Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "PFIFO、BFIFO"
 ---
 
 ## 概述 {#overview}
@@ -23,51 +24,51 @@ translation_source: "llm"
 
 ## PFIFO（数据包先进先出） {#pfifo-packet-first-in-first-out}
 
-### Description
+### 描述 {#description}
 
-PFIFO (Packet First-In, First-Out) is a queue management strategy that follows the basic queue logic. The main principle of PFIFO is that the first packet to arrive is the first packet to be transmitted out. This method is simple and straightforward, and ensures that no packet receives preferential treatment over the others.
+PFIFO（Packet First-In, First-Out，数据包先进先出）是一种遵循基本队列逻辑的队列管理策略。PFIFO 的主要原则是：最先到达的数据包最先被发送出去。该方法简单直接，可确保任何数据包都不会获得优于其他数据包的待遇。
 
-When packets enter the queue, they are placed at the end (tail) of the queue. As space becomes available for transmission, the packets at the front (head) of the queue are transmitted first. If the queue is full when a packet arrives, the packet is dropped or other policies are followed, depending on the overall queue management strategy in place.
+数据包进入队列时，会被放置在队列的末尾（尾部）。当有可用的发送空间时，位于队列前端（头部）的数据包会首先被发送。如果数据包到达时队列已满，则该数据包会被丢弃或执行其他策略，具体取决于所采用的整体队列管理策略。
 
 ### Characteristics
 
-- **Simplicity:** PFIFO is one of the simplest forms of queue management. It doesn't require complex algorithms or significant computational resources. This makes it easy to implement and understand.
-- **Fairness:** All packets are treated equally, regardless of their source, destination, or content. The first packet in is the first one out.
-- **No Prioritization:** There's no inherent capability to prioritize certain types of traffic over others. While this ensures fairness, it can be a drawback when dealing with different types of network traffic that might need prioritization.
+- **简单性：** PFIFO 是最简单的队列管理形式之一。它不需要复杂的算法或大量的计算资源，因此易于实现和理解。
+- **公平性：** 所有数据包都受到同等对待，无论其来源、目的地或内容如何。先进先出。
+- **无优先级：** 它本身不具备将某类流量置于其他流量之上的能力。虽然这保证了公平性，但在处理可能需要区分优先级的各类网络流量时，这也可能成为一个缺点。
 
-### Examples
+### 示例 {#examples}
 
-Imagine a line at the post office. Each person (packet) waiting in line represents a data packet waiting in the queue. The first person in line gets served first, then the next, and so on. If the post office is too busy and the line is full, any new person arriving would have to wait or leave (the packet is dropped).
+想象邮局里的一队人。排队等候的每个人（数据包）都代表一个在队列中等待的数据包。排在队伍最前面的人先得到服务，然后是下一个人，依此类推。如果邮局太忙且队伍已满，任何新到的人都必须等待或离开（数据包被丢弃）。
 
 ### Conclusion
 
-While PFIFO is simple and straightforward, its lack of traffic prioritization capabilities can be a downside, especially when managing network traffic that contains different types of data. In these situations, more complex queue management algorithms available in RouterOS, such as CAKE, FQ-CoDel, or PCQ, might be more suitable.
+PFIFO 简单直接，但缺少流量优先级能力可能是一个缺点，尤其是在管理包含不同类型数据的网络流量时。在这些情况下，RouterOS 中提供的更复杂的队列管理算法（例如 CAKE、FQ-CoDel 或 PCQ）可能更合适。
 
-## BFIFO (Byte First-In, First-Out)
+## BFIFO（字节先进先出） {#bfifo-byte-first-in-first-out}
 
-### Description
+### 描述 {#description-1}
 
-BFIFO (Byte First-In, First-Out) is another queue management strategy, similar to PFIFO in its principle of operation, but with a key difference: BFIFO operates based on the size of packets, or bytes, rather than on the number of packets.
+BFIFO（Byte First-In, First-Out，字节先进先出）是另一种队列管理策略，其工作原理与 PFIFO 类似，但有一个关键区别：BFIFO 依据数据包的大小（即字节数）运行，而不是依据数据包的数量。
 
-In a BFIFO system, when packets enter the queue, they are still placed at the end, and packets at the front are transmitted first. However, the queue size is calculated in bytes, not in the number of packets. When the queue reaches its maximum byte size, any new packets that arrive are dropped, or other policies are followed.
+在 BFIFO 系统中，数据包进入队列时仍被放置在队尾，队首的数据包优先发送。但是，队列大小按字节计算，而不是按数据包数量计算。当队列达到最大字节数时，新到达的数据包将被丢弃，或遵循其他策略。
 
 ### Characteristics
 
-- **Byte-Based:** Unlike PFIFO, BFIFO calculates the queue size based on bytes, which allows for more precise control of bandwidth usage.
-- **Fairness:** BFIFO also ensures fairness as it treats all packets equally, regardless of their source, destination, or content.
-- **No Prioritization:** Similar to PFIFO, there's no inherent capability in BFIFO to prioritize certain types of traffic over others.
+- **基于字节：** 与 PFIFO 不同，BFIFO 按字节计算队列大小，从而可以更精确地控制带宽使用。
+- **公平性：** BFIFO 同样保证公平性，它对所有数据包一视同仁，无论其来源、目的地址或内容如何。
+- **无优先级：** 与 PFIFO 类似，BFIFO 本身并不具备将某类流量优先于其他流量的能力。
 
-### Examples
+### 示例 {#examples-1}
 
-Consider a public bus as an example of a BFIFO system. The bus has a maximum capacity of passengers it can carry (similar to the byte size of the queue). Even if there is a line of people waiting (packets), if the bus is full, new passengers cannot get on (packets are dropped).
+以公共汽车为例来说明 BFIFO 系统。公共汽车有最大载客量（类似于队列的字节大小）。即使有人在排队等候（数据包），如果车已满，新乘客也无法上车（数据包被丢弃）。
 
-## Comparison: PFIFO vs. BFIFO
+## 对比：PFIFO 与 BFIFO {#comparison-pfifo-vs-bfifo}
 
-While both PFIFO and BFIFO are FIFO (First-In, First-Out) strategies and follow the basic queue logic, there are some differences:
+PFIFO 和 BFIFO 都是 FIFO（先进先出）策略，遵循基本的队列逻辑，但两者存在一些差异：
 
-- **Queue Size:** PFIFO considers the queue size in terms of the number of packets, while BFIFO calculates the queue size in bytes. This means that BFIFO takes into account the size of each packet, which can allow for more accurate control of bandwidth usage.
-- **Packet Dropping:** In PFIFO, packets are dropped when the queue is full in terms of the number of packets. In BFIFO, packets are dropped when the byte size of the queue is exceeded, even if this means dropping a packet that is larger than the remaining space in the queue.
-- **Fairness:** Both PFIFO and BFIFO are fair in terms of the order of packet transmission – the first in is the first out. However, in a situation where packets are of different sizes, PFIFO could lead to a situation where a large packet takes up a lot of resources but is treated the same as a smaller packet. On the other hand, BFIFO's byte-based approach can provide more balanced resource usage.
-- **Complexity:** Both strategies are simple compared to more complex queuing strategies that prioritize certain types of traffic. However, BFIFO is slightly more complex than PFIFO because it requires tracking the total size of all packets in the queue.
+- **队列大小：** PFIFO 以数据包数量衡量队列大小，而 BFIFO 以字节计算队列大小。这意味着 BFIFO 会考虑每个数据包的大小，从而更准确地控制带宽使用。
+- **数据包丢弃：** 在 PFIFO 中，当队列的数据包数量已满时丢弃数据包。在 BFIFO 中，当队列的字节大小超出限制时丢弃数据包，即使这意味着丢弃的数据包大于队列中的剩余空间。
+- **公平性：** 就数据包的发送顺序而言，PFIFO 和 BFIFO 都是公平的——先入先出。但是，在数据包大小不同的情况下，PFIFO 可能导致一个大数据包占用大量资源，却与小数据包受到同样的对待。而 BFIFO 基于字节的方式可实现更均衡的资源使用。
+- **复杂度：** 与按特定流量类型设置优先级的更复杂队列策略相比，这两种策略都很简单。不过，BFIFO 比 PFIFO 略复杂，因为它需要跟踪队列中所有数据包的总大小。
 
-Overall, the choice between PFIFO and BFIFO depends on the specific requirements of your network and the characteristics of your traffic.
+总体而言，选择 PFIFO 还是 BFIFO，取决于网络的具体需求以及流量的特征。

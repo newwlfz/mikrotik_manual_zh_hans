@@ -14,6 +14,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "CAKE",
+   "original": "CAKE",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Container",
    "original": "Container",
    "reason": "model-kept-proper-noun"
@@ -146,6 +151,11 @@
   {
    "key": "Traceroute",
    "original": "Traceroute",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "UPnP",
+   "original": "UPnP",
    "reason": "model-kept-proper-noun"
   },
   {

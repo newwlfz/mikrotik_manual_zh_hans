@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-13T07:42:56.527Z",
- "finished_at": "2026-12-13T08:11:18.126Z",
+ "started_at": "2026-12-13T08:12:36.789Z",
+ "finished_at": "2026-12-13T08:41:58.119Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 253,
- "translated_blocks": 243,
+ "translated": 267,
+ "translated_blocks": 250,
  "translated_titles": 7,
  "translated_sidebar_labels": 4,
  "translated_comments": 0,
- "llm_translated": 243,
- "tm_reused": 10,
- "pages": 37,
+ "llm_translated": 250,
+ "tm_reused": 17,
+ "pages": 35,
  "block_errors": [
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
@@ -36,14 +36,14 @@
    "sample": "**General client information:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
-   "reason": "not_translated",
-   "sample": "**Here are the necessary configuration options on your MikroTik router.**"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**User status information:**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "reason": "not_translated",
+   "sample": "**Here are the necessary configuration options on your MikroTik router.**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -61,9 +61,9 @@
    "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+   "reason": "not_translated",
+   "sample": "**MTU Change Example**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -71,14 +71,9 @@
    "sample": "### **Stop Accounting-Request packet**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
-   "sample": "**MTU Change Example**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
+   "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -88,12 +83,27 @@
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
-   "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
+   "sample": "## Port Isolation/Leakage"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "echo",
+   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
-   "sample": "## Port Isolation/Leakage"
+   "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "echo",
+   "sample": "- dst-port - src-port"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "not_translated",
+   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
@@ -106,9 +116,9 @@
    "sample": "**Static host properties**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
@@ -118,6 +128,11 @@
   {
    "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
+   "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
    "sample": "**Conditions part parameters**"
   },
   {
@@ -126,19 +141,14 @@
    "sample": "**Dynamic host properties (read-only)**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Action part parameters**"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
    "sample": "**Conditions part parameters**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
-   "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
+   "sample": "**Action part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
@@ -146,19 +156,14 @@
    "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "not_translated",
+   "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
    "sample": "**Action part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "not_translated",
-   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
@@ -166,19 +171,24 @@
    "sample": "**This example requires a group of switched ports. Assume that all ports used in"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+   "reason": "not_translated",
+   "sample": "**QoS configuration schemes**"
+  },
+  {
+   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
    "reason": "not_translated",
    "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
    "reason": "not_translated",
-   "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-   "reason": "not_translated",
-   "sample": "**QoS configuration schemes**"
+   "sample": "By default, credentials are (Username/Password):"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
@@ -186,9 +196,14 @@
    "sample": "**SW1**: due to it being the root bridge, it advertises a root path cost of 0 to"
   },
   {
-   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
+   "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
+   "reason": "not_translated",
+   "sample": "- **System Administrator**: sysadmin@thingsboard.org / sysadmin - **Tenant Admin"
+  },
+  {
+   "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
+   "reason": "not_translated",
+   "sample": "Name it, however you like, and click on \"**Add**\":"
   },
   {
    "file": "docs-7.24/developer-guides/api.md",
@@ -203,21 +218,6 @@
   {
    "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
    "reason": "not_translated",
-   "sample": "By default, credentials are (Username/Password):"
-  },
-  {
-   "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
-   "reason": "not_translated",
-   "sample": "- **System Administrator**: sysadmin@thingsboard.org / sysadmin - **Tenant Admin"
-  },
-  {
-   "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
-   "reason": "not_translated",
-   "sample": "Name it, however you like, and click on \"**Add**\":"
-  },
-  {
-   "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
-   "reason": "not_translated",
    "sample": "Check your device access token by clicking on the device you've just created and"
   },
   {
@@ -227,7 +227,7 @@
   },
   {
    "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
-   "reason": "echo",
+   "reason": "model-kept-english-after-retry",
    "sample": "- arp-ping - address - src-address - count - dscp - interface - interval - routi"
   },
   {
@@ -241,24 +241,14 @@
    "sample": "- **raw**: - prerouting - output - **filter**: - input - forward - output - **ma"
   },
   {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **use-ip-firewall** (*yes \\| no*; Def"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "not_translated",
-   "sample": "### VLAN Tunneling (QinQ)"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "| | | :-- | | <br/><code>#Layer 2 Access Switch - enabling RA guard on the main "
-  },
-  {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
    "reason": "not_translated",
    "sample": "**Bucket capacity = bucket-size \\* max-limit**"
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- **queue-type** - [队列](/docs/firewall-and-quality-of-service/queues/htb-hierarc"
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
@@ -267,13 +257,23 @@
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "structure",
+   "reason": "not_translated",
    "sample": "In this case, bucket-size=0.1, so bucket-capacity= 0.1 x 10M = 1M."
   },
   {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-size.md",
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
    "reason": "meta_reply",
-   "sample": "For a simplified visualization, let's assume we are processing data in steps and"
+   "sample": "MIR (parent) ≥ MIR(child1) & MIR (parent) ≥ MIR(child2) & ... & MIR (parent) ≥ M"
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-burst.md",
@@ -283,12 +283,12 @@
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-size.md",
    "reason": "not_translated",
-   "sample": "We will again use the same limit (**100 packets per step**)."
+   "sample": "For a simplified visualization, let's assume we are processing data in steps and"
   },
   {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-size.md",
    "reason": "not_translated",
-   "sample": "MIR (parent) ≥ MIR(child1) & MIR (parent) ≥ MIR(child2) & ... & MIR (parent) ≥ M"
+   "sample": "We will again use the same limit (**100 packets per step**)."
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
@@ -296,14 +296,29 @@
    "sample": "## CAKE (Common Applications Kept Enhanced)"
   },
   {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-types.md",
+   "reason": "not_translated",
+   "sample": "1. **BFIFO (Byte First-In, First-Out):**"
   },
   {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "file": "docs-7.24/firewall-and-quality-of-service/packet-flow-in-routeros.md",
+   "reason": "meta_reply",
+   "sample": ":::warning The connection is FastTracked until a connection is closed, timed out"
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
+   "reason": "not_translated",
+   "sample": "*In a network where voice traffic requires high priority, such as a VoIP system,"
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
+   "reason": "not_translated",
+   "sample": "1. **Network Control** (48-63): Highest priority, often used for critical networ"
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/user-guides/connection-rate.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+   "sample": "#### IP Firewall mangle"
   }
  ],
  "policy_bilingual": {},
@@ -344,13 +359,13 @@
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "heading": "VLAN Tunneling (QinQ)",
-   "reason": "not_translated"
-  },
-  {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
    "heading": "CAKE (Common Applications Kept Enhanced)",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/user-guides/connection-rate.md",
+   "heading": "IP Firewall mangle",
    "reason": "model-kept-english-after-retry"
   }
  ],
@@ -362,44 +377,44 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 1143,
+  "unchanged": 1151,
   "baselined": 0,
-  "created": 3765,
+  "created": 3758,
   "preserved": 0,
-  "stale": 1,
-  "rebuilt": 1,
+  "stale": 0,
+  "rebuilt": 0,
   "blocked": 0,
   "dirty": true,
-  "tmHits": 68,
+  "tmHits": 0,
   "reusedOverlay": 0,
   "pendingBlocks": 0,
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 59727,
-  "titles": 1373,
-  "labels": 420,
-  "descriptions": 1000,
-  "pages": 3651,
-  "units": 62520,
+  "blocks": 59460,
+  "titles": 1363,
+  "labels": 416,
+  "descriptions": 993,
+  "pages": 3649,
+  "units": 62232,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 366,
+    "titles": 364,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 334,
+    "titles": 332,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 9819,
-    "titles": 270,
-    "sidebar_labels": 179,
-    "descriptions": 260
+    "blocks": 9552,
+    "titles": 264,
+    "sidebar_labels": 175,
+    "descriptions": 253
    },
    "hardware": {
     "blocks": 13111,
@@ -10159,7 +10174,7 @@
     "section": "docs",
     "path": "firewall-and-quality-of-service/queues/queue-types/cake.md",
     "blocks": 70,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -10231,7 +10246,7 @@
     "section": "docs",
     "path": "firewall-and-quality-of-service/upnp.md",
     "blocks": 20,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21743,7 +21758,7 @@
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/queues/queue-types/cake.md",
     "blocks": 53,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21775,7 +21790,7 @@
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/upnp.md",
     "blocks": 20,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -24126,10 +24141,10 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
-    "blocks": 69,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -24142,7 +24157,7 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/queue-burst.md",
-    "blocks": 5,
+    "blocks": 2,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24158,47 +24173,31 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/queue-types/cake.md",
-    "blocks": 36,
-    "title": true,
+    "blocks": 3,
+    "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md",
-    "blocks": 18,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/queue-types.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues.md",
-    "blocks": 88,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/upnp.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/user-guides/bruteforce-prevention.md",
-    "blocks": 3,
+    "blocks": 58,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24206,7 +24205,7 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
-    "blocks": 43,
+    "blocks": 11,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24214,15 +24213,15 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/user-guides/connection-rate.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/user-guides/ddos-protection.md",
-    "blocks": 13,
+    "blocks": 1,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24230,7 +24229,7 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/user-guides/port-knocking.md",
-    "blocks": 19,
+    "blocks": 3,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -29640,9 +29639,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 214400,
-  "completion": 147590,
-  "calls": 169
+  "prompt": 215792,
+  "completion": 157421,
+  "calls": 174
  },
  "model": "subq-savant-1.4-free",
  "error": null
