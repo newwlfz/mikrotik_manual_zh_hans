@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/firewall
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "防火墙"
-translated_at: "2026-12-13T10:38:52.878Z"
+translated_at: "2026-12-13T11:07:46.798Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

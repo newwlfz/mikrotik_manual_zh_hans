@@ -6,7 +6,7 @@ tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/first-time-configuration
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T10:38:52.878Z"
+translated_at: "2026-12-13T11:07:46.798Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -444,7 +444,7 @@ RouterOS 内置多种故障排除工具，例如 ping、traceroute、torch、数
 
 ### ping 失败时如何排查 {#troubleshoot-if-ping-fails}
 
-The problem with the ping tool is that it says only that the destination is **unreachable**, but no more detailed information is available. Let's review the basic mistakes.
+`ping` 工具的问题在于，它只提示目标 **unreachable**，却不提供更详细的信息。下面回顾一些常见的错误。
 
 你的计算机已连接到 MikroTik 设备，但无法访问 [www.google.com](https://www.google.com)：
 

@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-13T11:28:31.318Z","entries":{"docs-7.24\u0000The problem with the ping tool is that it says only that the destination is **unreachable**, but no more detailed information is available. Let's review the basic mistakes.":"ping 工具的问题在于，它只提示目标 **unreachable**，却不提供更详细的信息。下面回顾一些常见的错误。"}}

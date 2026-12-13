@@ -6,7 +6,7 @@ tags:
   - 'chr'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/routeros-licensing/chr/chr-licensing
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T10:38:52.878Z"
+translated_at: "2026-12-13T11:07:46.798Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -222,11 +222,11 @@ level: p1
 
 如果有可用的**预付密钥**，可以用它们支付 CHR 许可证费用：
 
-1. Click **Pay using Prepaid key**.
+1. 点击 **Pay using Prepaid key**。
 
 ![Trial to Paid upgrade](/img/632dab99c602c771.png)
 
-1. If you don't have prepaid keys or prefer not to use them, click **Proceed to checkout**.
+1. 如果没有预付费密钥，或不想使用它们，请点击 **Proceed to checkout**。
 
 ### Payment Methods
 

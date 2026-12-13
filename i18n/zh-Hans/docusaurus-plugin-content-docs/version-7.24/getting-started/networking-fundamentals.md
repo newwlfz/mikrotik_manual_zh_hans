@@ -10,7 +10,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals
 captured_at: '2026-12-12T06:36:03.410Z'
 pagination_prev: null
-translated_at: "2026-12-13T10:38:52.878Z"
+translated_at: "2026-12-13T11:07:46.798Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -386,11 +386,11 @@ sequenceDiagram
 Note right of HostB: Established
 ```
 
-Now that we know how the **TCP** connection is established we need to understand how data transmission is managed and maintained.
+在了解了 **TCP** 连接是如何建立的之后，还需要理解数据传输是如何管理和维护的。
 
-Connection-oriented protocol services are often sending acknowledgments (ACKs) after successful delivery. After the packet with data is transmitted, the sender waits for acknowledgment from the receiver. If time expires and the sender did not receive **ACK**, a packet is retransmitted.
+面向连接的协议服务通常会在成功交付后发送确认（ACK）。携带数据的数据包发送之后，发送方会等待接收方的确认。如果超时且发送方未收到 **ACK**，该数据包将被重传。
 
-Let’s think about what happens when data-grams are sent out faster than the receiving device can process. The receiver stores them in memory called a buffer. But since buffer space is not unlimited, when its capacity is exceeded receiver starts to drop the frames. All dropped frames must be re-transmitted again which is the reason for low transmission performance.
+设想一下，当数据报的发送速度快于接收设备的处理能力时会发生什么。接收方会将其存储在称为缓冲区的内存中。但缓冲区空间并非无限，一旦超出其容量，接收方就会开始丢弃帧。所有被丢弃的帧都必须重新传输，这正是传输性能低下的原因。
 
 To address this problem, TCP uses a flow control protocol. The window mechanism is used to control the flow of the data. When a connection is established, the receiver specifies the window field in each TCP frame. Window size represents the amount of received data that the receiver is willing to store in the buffer. Window size (in bytes) is sent together with acknowledgments to the sender. So the size of the window controls how much information can be transmitted from one host to another without receiving an acknowledgment. The sender will send only the amount of bytes specified in window size and then will wait for acknowledgments with updated window size.
 
