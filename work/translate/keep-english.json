@@ -9,6 +9,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "ARP",
+   "original": "ARP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Bridge IGMP/MLD snooping",
    "original": "Bridge IGMP/MLD snooping",
    "reason": "model-kept-proper-noun"
@@ -161,6 +166,11 @@
   {
    "key": "PFIFO、BFIFO",
    "original": "PFIFO、BFIFO",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "PPP",
+   "original": "PPP",
    "reason": "model-kept-proper-noun"
   },
   {

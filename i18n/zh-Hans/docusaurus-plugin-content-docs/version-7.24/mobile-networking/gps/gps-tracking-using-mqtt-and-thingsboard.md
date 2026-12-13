@@ -1,16 +1,17 @@
 ---
-title: "GPS-tracking using MQTT and ThingsBoard"
-description: 'This page documents configuring GPS-tracking on MikroTik RouterOS using MQTT and ThingsBoard, detailing setup steps for GPS-enabled devices to send location data to a server. It covers broker configuration, device credential generation, and MQTT publish commands for both SSL and non-SSL setups.'
+title: "使用 MQTT 和 ThingsBoard 进行 GPS 跟踪"
+description: "本页介绍如何在 MikroTik RouterOS 上使用 MQTT 和 ThingsBoard 配置 GPS 跟踪，并详细说明支持 GPS 的设备向服务器发送位置数据的设置步骤。内容涵盖消息代理配置、设备凭据生成，以及适用于 SSL 和非 SSL 环境的 MQTT 发布命令。"
 tags:
   - 'mqtt'
   - 'thingsboard'
   - 'gps'
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:31:18.731Z"
+translated_at: "2026-12-13T20:07:27.085Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "使用 MQTT 和 ThingsBoard 进行 GPS 跟踪"
 ---
 
 许多 RouterOS 设备支持 [GPS](/docs/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard)。它使 RouterOS 能够确定其 GPS 接收器的精确位置。GPS 坐标将指示当前位置的纬度值和经度值（以及其他参数）。
@@ -168,18 +169,18 @@ ThingsBoard 支持通过[小部件](https://thingsboard.io/docs/user-guide/ui/wi
 
 ![](/img/37aa7ead6b186573.webp)
 
-Find the "**Maps**" bundle and click on the "**Add to dashboard**":
+找到“**Maps**”软件包，并点击“**添加到仪表板**”：
 
 ![](/img/6baa63ad7eaf37e5.webp)
 
-Select an existing dashboard or create a new one and name it however you like:
+选择一个现有仪表板，或新建一个并按喜好命名：
 
 ![](/img/d095d56ffccb51fd.webp)
 
-Run the script via the scheduler or manually and check the result:
+通过 scheduler 或手动运行脚本，然后检查结果：
 
 ![](/img/ccc0acdea12f403a.webp)
 
-Now, we can install it on a moving target and track its location:
+现在，可以将其安装到移动目标上并跟踪其位置：
 
 ![](/img/2225362d4a81fbe9.webp)

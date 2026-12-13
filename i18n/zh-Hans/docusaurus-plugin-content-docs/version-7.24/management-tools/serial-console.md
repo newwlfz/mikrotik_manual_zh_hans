@@ -7,7 +7,7 @@ tags:
   - 'rs232'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/serial-console
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:31:18.731Z"
+translated_at: "2026-12-13T20:07:27.085Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -28,7 +28,7 @@ Serial Console 功能用于配置直接访问的配置设施（显示器/键盘�
 
 ## 串行控制台连接 {#serial-console-connections}
 
-Serial communications between devices are done with RS232. It is one of the oldest and most widespread communication methods in the computer world. It was used for communication with the modems or other peripheral devices DTE/DCE. In the modern world, the main use of serial communication is DTE/DTE communication (Data Terminal Equipment) e.g. using a null-modem cable. There are several types of null modem cables and some of them may not work with RouterBoards at all.
+设备之间的串行通信通过 RS232 完成。它是计算机领域中最古老、应用最广泛的通信方式之一。它曾用于与调制解调器或其他 DTE/DCE 外围设备通信。在现代，串行通信的主要用途是 DTE/DTE 通信（数据终端设备），例如使用空调制解调器电缆。空调制解调器电缆有多种类型，其中一些可能完全无法与 RouterBoards 配合使用。
 
 ### 无握手信号的 Null Modem {#null-modem-without-handshake}
 
@@ -198,7 +198,7 @@ RouterOS 可通过 `/system/serial-terminal` 命令，与通过串口连接到�
 
 特殊登录可用于访问通过串行线缆连接的另一台设备（例如交换机）：打开 telnet/ssh 会话即可直接进入该设备（无需先登录 RouterOS）。
 
-For this demonstration we will use two RouterBoards and one PC.
+本演示将使用两台 RouterBoards 和一台 PC。
 
 ![](/img/060c953cc7f1d5cd.webp)
 

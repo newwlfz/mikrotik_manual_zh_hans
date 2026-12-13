@@ -1,11 +1,12 @@
 ---
-title: "BG77 modem AT commands"
+title: "BG77 调制解调器 AT 指令"
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/bg77-modem-at-commands
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:31:18.731Z"
+translated_at: "2026-12-13T20:07:27.085Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "BG77 调制解调器 AT 指令"
 ---
 
 #

@@ -1,15 +1,16 @@
 ---
-title: "MikroTik Connectivity"
-description: 'MikroTik Connectivity introduces an eSIM solution for seamless device connectivity without physical SIM swaps, featuring activation steps through the MikroTik account portal and RouterOS CLI/WinBox interfaces.'
+title: "MikroTik 连接性"
+description: "MikroTik Connectivity 推出 eSIM 解决方案，实现设备无缝连接，无需更换物理 SIM 卡，并提供通过 MikroTik 账户门户以及 RouterOS CLI/WinBox 接口进行激活的步骤。"
 tags:
   - 'esim'
   - 'connectivity'
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/mikrotik-connectivity
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:31:18.731Z"
+translated_at: "2026-12-13T20:07:27.085Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "MikroTik 连接性"
 ---
 
 ### 摘要 {#summary}
@@ -26,23 +27,23 @@ MikroTik Connectivity 是全新的内置 eSIM 解决方案，可确保您的设�
 
 ![](/img/7a833a6166f9b0dd.png)
 
-1) Choose a data plan and payment method that suits your needs. Then add it to the cart.
+1) 选择适合您的数据套餐和支付方式，然后将其加入购物车。
 
 ![](/img/c7f14ae2aa5edac1.png)
 
-1) Proceed with payment in the cart.
+1) 在购物车中继续付款。
 
 ![](/img/52d12f26caaa6a5c.png)
 
-1) Once payment is done go back to "My devices" and you will see that the subscription is now Active.
+1) 付款完成后，返回“My devices”，您将看到订阅现已处于 Active 状态。
 
 ![](/img/a266f451f8e08e2e.png)
 
 :::info
-MikroTik eSIM profiles are preloaded, so there’s no need for an internet connection during activation. The activation itself usually takes a few minutes, but in some cases it can take even a few hours.
+MikroTik eSIM 配置文件已预加载，因此激活期间无需连接互联网。激活本身通常只需几分钟，但在某些情况下甚至可能需要数小时。
 :::
 
-1) In RouterOS check that your device is set to use "esim" and the correct profile is active.  
+1) 在 RouterOS 中，检查设备是否已设置为使用“esim”，并确认正确的配置文件处于活动状态。  
   
 CLI:
 
@@ -62,17 +63,17 @@ Columns: INTERFACE, NAME, SPN, ICCID
 1   lte1       Profile 4  MikroTik  89358152000001349465
 ```
 
-In WinBox:
+在 WinBox 中：
 
- Go to Interfaces > LTE > Modem to select the esim SIM slot:
+ 转到 Interfaces > LTE > Modem，选择 esim SIM 卡槽：
 
 ![](/img/530500251b870002.png)
 
-Go to Interfaces > LTE > eSIM to check which is the active esim profile:
+转到 Interfaces > LTE > eSIM，查看哪个 esim 配置文件处于活动状态：
 
 ![](/img/b8d00f0482c880d6.png)
 
-If you need to change the Active profile, right click on the profile and select "Activate":
+如需更改 Active profile，请右键单击该 profile 并选择“Activate”：
 
 ![](/img/7ec165b963f9f2b8.png)
 
@@ -83,53 +84,53 @@ If you need to change the Active profile, right click on the profile and select 
 <details>
 <summary>Is the IP address assigned to my device a public IP address?</summary>
 
-No, the IP address is private. You can configure BTH to get access to your device remotely: [Back To Home（远程回家）](/docs/network-management/cloud/back-to-home)
+不，该 IP 地址为私有地址。您可以配置 BTH 以远程访问您的设备：[Back To Home（远程回家）](/docs/network-management/cloud/back-to-home)
 
 </details>
 
 <details>
 <summary>Is IPv6 also supported?</summary>
 
-Only IPv4 is supported.
+仅支持 IPv4。
 
 </details>
 
 <details>
 <summary>What Access Point Name (APN) should I configure?</summary>
 
-You can use the "use-network-apn=yes" option, or set the APN manually to "[mikrotik.net](http://mikrotik.net "http://mikrotik.net/")"
+您可以使用“use-network-apn=yes”选项，或手动将 APN 设置为“[mikrotik.net](http://mikrotik.net "http://mikrotik.net/")”
 
 </details>
 
 <details>
 <summary>Why is the latency higher when using MikroTik Connectivity compared to using my local operator’s SIM?</summary>
 
-MikroTik Connectivity works as a roaming service. It routes data through a set pool of PDN gateways that can be located in another country. The extra distance and additional network hop increase round‑trip time, so the latency appears higher than when you use local operators' service.
+MikroTik Connectivity 作为漫游服务运行。它通过一组可能位于其他国家的固定 PDN 网关来路由数据。额外的距离和额外的网络跳数会增加往返时间，因此与使用本地运营商服务时相比，延迟显得更高。
 
 </details>
 
 <details>
 <summary>Why is the download/upload speed lower when using MikroTik Connectivity compared to using my local operator’s SIM?</summary>
 
-MikroTik Connectivity works as a roaming service. It routes data through a set pool of PDN gateways that can be located in another country. The extra distance and additional network hop increase round‑trip time so the latency increases. Because of this higher latency, TCP performance is directly affected. TCP relies on acknowledgements to increase its congestion window and scale throughput. When the round-trip time becomes longer, acknowledgements take more time to return, the congestion window grows more slowly, and the achievable throughput decreases.
+MikroTik Connectivity 作为漫游服务运行。它通过一组可能位于其他国家的固定 PDN 网关来路由数据。额外的距离和额外的网络跳数会增加往返时间，因此延迟会增加。由于延迟更高，TCP 性能会受到直接影响。TCP 依靠确认报文来增大拥塞窗口并提升吞吐量。当往返时间变长时，确认报文返回需要更多时间，拥塞窗口增长得更慢，可达到的吞吐量下降。
 
 </details>
 
 <details>
 <summary>How do I pause, upgrade, or cancel my MikroTik Connectivity subscription?</summary>
 
-To manage your eSIM subscription plan, log into your **mikrotik.com** account and navigate to the **"My devices"** section. Search for your device's serial number and click on it.
+要管理 eSIM 订阅套餐，请登录 **mikrotik.com** 账户，然后转到 **“My devices”** 部分。搜索设备的序列号并单击它。
 
-From there, you have two ways to manage your plan:
+在此处，你可以通过两种方式管理套餐：
 
-* **Via the "Plan" tab:** Here you will find the option to **"Unsubscribe"** or upgrade by choosing a different data plan.
-* **Via the "Details" tab:** Go to the **"Status"** field, which allows you to switch between **Active**, **Pause data transfer**, or **Cancel subscription**.
+* **通过“Plan”选项卡：** 在此处可选择 **“Unsubscribe”**，或选择其他数据套餐进行升级。
+* **通过“Details”选项卡：** 转到 **“Status”** 字段，可在 **Active**、**Pause data transfer** 或 **Cancel subscription** 之间切换。
 
 </details>
 
 <details>
 <summary>Does MikroTik Connectivity subscription support SMS?</summary>
 
-No, the SMS service is not supported. MikroTik Connectivity eSIM subscriptions are data only.
+不支持 SMS 服务。MikroTik Connectivity eSIM 订阅仅提供数据服务。
 
 </details>

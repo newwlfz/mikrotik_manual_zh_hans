@@ -1,85 +1,87 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T193119Z-e713c7",
- "started_at": "2026-12-13T19:31:19.183Z",
- "started_ms": 1797190279183,
+ "run_id": "20261213T200727Z-43db3d",
+ "started_at": "2026-12-13T20:07:27.621Z",
+ "started_ms": 1797192447621,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797191779183,
- "deadline": "2026-12-13T19:56:19.183Z",
+ "deadline_ms": 1797193947621,
+ "deadline": "2026-12-13T20:32:27.621Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T19:55:19.183Z",
- "stopped_ms": 1797191719183,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-13T20:31:27.622Z",
+ "stopped_ms": 1797193887622,
+ "elapsed_ms": 1440001,
+ "headroom_ms": 59999,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "mobile-networking/lte-5g.md",
-  "page_index": 33
+  "file_rel": "network-management/cloud/back-to-home.md",
+  "page_index": 35
  },
  "completed": [
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/hardware/routerboard.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/internet-of-things/modbus.md",
-  "docs-7.24/bridging-and-switching.md",
-  "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/management-tools/serial-console.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/management-tools/ssh.md",
-  "docs-7.24/management-tools/webfig.md",
-  "docs-7.24/mobile-networking/dual-sim-application.md",
-  "docs-7.24/mobile-networking/gps/gps-tracking-using-http-post.md",
-  "docs-7.24/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
-  "docs-7.24/management-tools/winbox.md",
-  "docs-7.24/mobile-networking/gps.md",
-  "docs-7.24/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
-  "docs-7.24/mobile-networking/mikrotik-connectivity.md",
+  "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/management-tools/serial-console.md",
   "docs-7.24/mobile-networking/bg77-modem-at-commands.md",
-  "docs-7.24/mobile-networking/lte-5g.md"
+  "docs-7.24/management-tools/winbox.md",
+  "docs-7.24/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
+  "docs-7.24/mobile-networking/ppp.md",
+  "docs-7.24/mobile-networking.md",
+  "docs-7.24/mobile-networking/mikrotik-connectivity.md",
+  "docs-7.24/mobile-networking/sms.md",
+  "docs-7.24/network-management/arp.md",
+  "docs-7.24/network-management/cloud/communication-mikrotik-cloud-servers.md",
+  "docs-7.24/network-management/cloud/file-share.md",
+  "docs-7.24/network-management/cloud.md",
+  "docs-7.24/mobile-networking/lte-5g.md",
+  "docs-7.24/network-management/dhcp.md",
+  "docs-7.24/network-management/cloud/back-to-home.md"
  ],
- "completed_pages": 33,
+ "completed_pages": 35,
  "pending": {
-  "blocks": 54933,
-  "titles": 1197,
-  "labels": 319,
-  "descriptions": 883,
-  "pages": 3523,
-  "units": 57332,
+  "blocks": 54721,
+  "titles": 1185,
+  "labels": 313,
+  "descriptions": 874,
+  "pages": 3513,
+  "units": 57093,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 342,
+    "titles": 341,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 310,
+    "titles": 309,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 5025,
-    "titles": 143,
-    "sidebar_labels": 78,
-    "descriptions": 143
+    "blocks": 4813,
+    "titles": 133,
+    "sidebar_labels": 72,
+    "descriptions": 134
    },
    "hardware": {
     "blocks": 13111,
@@ -10919,7 +10921,7 @@
     "section": "docs",
     "path": "mobile-networking/ppp.md",
     "blocks": 15,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22447,7 +22449,7 @@
     "section": "docs-7.25",
     "path": "mobile-networking/ppp.md",
     "blocks": 15,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23758,7 +23760,7 @@
    {
     "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-    "blocks": 3,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23789,14 +23791,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "management-tools/serial-console.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "management-tools/winbox.md",
     "blocks": 2,
     "title": false,
@@ -23805,64 +23799,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "mobile-networking/bg77-modem-at-commands.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "mobile-networking/lte-5g.md",
-    "blocks": 149,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "mobile-networking/mikrotik-connectivity.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "mobile-networking/ppp.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "mobile-networking/sms.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "mobile-networking.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "network-management/arp.md",
-    "blocks": 28,
+    "blocks": 105,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23870,39 +23808,23 @@
    {
     "section": "docs-7.24",
     "path": "network-management/cloud/back-to-home.md",
-    "blocks": 37,
-    "title": true,
+    "blocks": 7,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "network-management/cloud/communication-mikrotik-cloud-servers.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "network-management/cloud/file-share.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "network-management/cloud.md",
-    "blocks": 48,
+    "blocks": 29,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "network-management/dhcp.md",
-    "blocks": 232,
+    "blocks": 227,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -28296,26 +28218,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 470,
-  "shard_entries": 10469,
-  "merged_entries": 10388
+  "shard_files": 477,
+  "shard_entries": 10695,
+  "merged_entries": 10614
  },
  "counts": {
-  "translated": 248,
-  "llm_translated": 237,
-  "tm_reused": 11,
-  "titles": 6,
-  "labels": 3,
+  "translated": 212,
+  "llm_translated": 205,
+  "tm_reused": 7,
+  "titles": 9,
+  "labels": 6,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T190023Z-4f404f",
+  "run_id": "20261213T193119Z-e713c7",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T19:00:23.174Z",
-  "finished_at": "2026-12-13T19:24:23.175Z",
+  "started_at": "2026-12-13T19:31:19.183Z",
+  "finished_at": "2026-12-13T19:55:19.183Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 338,
-  "tm_merged_entries": 10142
+  "translated": 248,
+  "tm_merged_entries": 10388
  }
 }

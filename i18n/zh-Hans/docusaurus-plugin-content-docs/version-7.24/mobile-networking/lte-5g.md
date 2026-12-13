@@ -7,7 +7,7 @@ tags:
   - 'apn'
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/lte-5g
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T19:31:18.731Z"
+translated_at: "2026-12-13T20:07:27.085Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -54,39 +54,39 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 
 **子菜单：** `/interface/lte/apn`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **add-default-route** (*yes \| no*) | Whether to add a default route to forward all traffic over the LTE interface. |
-| **apn** (*string*) | Service Provider's Access Point Name |
-| **authentication** (*pap \| chap \| none*; Default: **none**) | Allowed protocol to use for authentication |
-| **default-route-distance** (*integer*; Default: **2**) | Sets distance value applied to auto-created default route, if add-default-route is also selected. The LTE route by default has distance 2 to prefer wired routes over LTE |
-| **ip-type** (*auto \| ipv4 \| ipv4-ipv6 \| ipv6*; Default:auto ) | Requested PDN type |
-| **ipv6-interface** (; Default: ) | Interface on which to advertise IPv6 prefix |
-| **name** (*string*; Default: ) | APN profile name |
-| **number** (*integer*; Default: ) | APN profile number |
-| **passthrough-interface** (; Default: ) | Interface to passthrough IP configuration (activates passthrough) |
-| **passthrough-mac** (*MAC*; Default: **auto**) | If set to auto, then it will learn the MAC from the first packet |
-| **passthrough-subnet-selection** (*auto / p2p*; Default: **auto**) | "auto" selects the smallest possible subnet to be used for the passthrough interface. "p2p" sets the passthrough interface subnet as /32 and picks the gateway address from the 10.177.0.0/16 range. The gateway address stays the same until the apn configuration is changed. |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Password used if any of the authentication protocols are active |
-| **use-network-apn** (*yes \| no*; Default: **yes**) | Parameter is available starting from RouterOS v7 and used only for MBIM modems. If set to yes, uses the network provided APN. |
-| **use-peer-dns** (*yes \| no*; Default: **yes**) | If set to yes, uses the DNS received from the LTE interface |
-| **user** (*string*) | Username used if any of the authentication protocols are active |
+| **add-default-route**（*yes \| no*） | 是否添加默认路由，以通过 LTE 接口转发所有流量。 |
+| **apn**（*string*） | 服务提供商的接入点名称 |
+| **authentication**（*pap \| chap \| none*；默认：**none**） | 允许用于认证的协议 |
+| **default-route-distance**（*integer*；默认：**2**） | 设置应用于自动创建的默认路由的距离值（如果同时选择了 add-default-route）。默认情况下，LTE 路由的距离为 2，以便优先使用有线路由而非 LTE |
+| **ip-type**（*auto \| ipv4 \| ipv4-ipv6 \| ipv6*；默认：auto） | 请求的 PDN 类型 |
+| **ipv6-interface**（；默认：） | 用于通告 IPv6 前缀的接口 |
+| **name**（*string*；默认：） | APN 配置文件名称 |
+| **number**（*integer*；默认：） | APN 配置文件编号 |
+| **passthrough-interface**（；默认：） | 用于透传 IP 配置的接口（激活透传） |
+| **passthrough-mac**（*MAC*；默认：**auto**） | 如果设置为 auto，则从第一个数据包中学习 MAC 地址 |
+| **passthrough-subnet-selection**（*auto / p2p*；默认：**auto**） | “auto”会选择可用于透传接口的最小子网。“p2p”会将透传接口的子网设置为 /32，并从 10.177.0.0/16 范围中选择网关地址。网关地址保持不变，直到 apn 配置发生更改。 |
+| **password**（*string*；默认：） *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 任一认证协议处于活动状态时使用的密码 |
+| **use-network-apn**（*yes \| no*；默认：**yes**） | 该参数从 RouterOS v7 开始可用，且仅用于 MBIM 调制解调器。如果设置为 yes，则使用网络提供的 APN。 |
+| **use-peer-dns**（*yes \| no*；默认：**yes**） | 如果设置为 yes，则使用从 LTE 接口接收的 DNS |
+| **user**（*string*） | 任一认证协议处于活动状态时使用的用户名 |
 
-#### LTE settings
+#### LTE 设置 {#lte-settings}
 
-LTE and router-specific LTE settings. The menu is available starting from RouterOS v7.
+LTE 及路由器特定的 LTE 设置。该菜单从 RouterOS v7 开始可用。
 
-**Sub-menu:** `/interface/lte/settings`
+**子菜单：** `/interface/lte/settings`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **mode** (*auto \| mbim \| serial* / *user*; *Default: **auto***) | Operation mode setting. <br/><ul><li>auto - automatically selects the operation mode.</li><li>serial - provides only serial ports</li><li>mbim - switches modem into MBIM mode if possible</li><li>user - OS will not attempt to automatically switch the modem mode. (Available from RouterOS 7.16)</li></ul> |
-| **firmware-path** (*string*) | Firmware path in host OS. [Modem gobi firmware](/docs/mobile-networking/lte-5g#modem-fotadfota-downloads) |
-| **external-antenna** (*auto \| both \| div \| main \| none*; Default: **auto**) | This setting is only available for "Chateau" routers, except for Chateau 5G versions. <ul><li>auto - measures the signal levels on both internal and external antennas and selects the antennas with the best signal (RSRP).</li><li>both - both antennas are set to external</li><li>div - diversity antenna set to external</li><li>main - main antenna set to external</li><li>none - no external antenna selected (using internal antennas) </li></ul> |
-| **external-antenna-selected** () | This setting is only available for "Chateau" routers, except for Chateau 5G versions. Shows the currently selected antenna if "**external-antenna**" is set to "auto" |
-| **sim-slot** () | This setting is available for routers that have switchable SIM slots (LtAP, SXT). Selection options differ between products. |
-| **esim-channel** (*auto \| at;* Default: *auto*)  | Control channel to use for esim management |
-| **link-recovery-timer** (*integer* Default: *120* Range: *120..4294967295*)  | Time in seconds after which the lte interface will be reconfigured if it does not get to (R)running state |
+| **mode**（*auto \| mbim \| serial* / *user*；*默认：**auto***） | 操作模式设置。<br/><ul><li>auto - 自动选择操作模式。</li><li>serial - 仅提供串行端口</li><li>mbim - 如果可能，将调制解调器切换到 MBIM 模式</li><li>user - 操作系统不会尝试自动切换调制解调器模式（自 RouterOS 7.16 起可用）。</li></ul> |
+| **firmware-path**（*string*） | 主机操作系统中的固件路径。[gobi 调制解调器固件](/docs/mobile-networking/lte-5g#modem-fotadfota-downloads) |
+| **external-antenna**（*auto \| both \| div \| main \| none*；默认：**auto**） | 该设置仅适用于“Chateau”路由器，Chateau 5G 版本除外。<ul><li>auto - 测量内置天线和外置天线的信号电平，并选择信号最佳（RSRP）的天线。</li><li>both - 两根天线均设置为外置</li><li>div - 分集天线设置为外置</li><li>main - 主天线设置为外置</li><li>none - 未选择外置天线（使用内置天线）</li></ul> |
+| **external-antenna-selected** () | 该设置仅适用于“Chateau”路由器，Chateau 5G 版本除外。如果“**external-antenna**”设置为“auto”，则显示当前选择的天线。 |
+| **sim-slot** () | 该设置适用于具有可切换 SIM 插槽的路由器（LtAP、SXT）。选择项因产品而异。 |
+| **esim-channel**（*auto \| at;* 默认：*auto*） | 用于 eSIM 管理的控制信道 |
+| **link-recovery-timer**（*integer* 默认：*120* 范围：*120..4294967295*） | 时间（秒），超过该时间后，如果 LTE 接口未进入 (R)running 状态，将重新配置该接口。 |
 
 #### LTE eSIM
 
@@ -96,60 +96,60 @@ RouterOS version: 7.18+
 
 [MikroTips: How to activate your eSIM for the first time!](https://www.youtube.com/watch?v=v0WtU1xBB-Q)
 
-This menu contains commands related to eSIM ([embedded Subscriber Identification Module](http://en.wikipedia.org/wiki/ESIM)) provisioning and management using RouterOS built-in LPA (eSIM [Local Profile Assistant](http://en.wikipedia.org/wiki/Remote_SIM_provisioning)).
+本菜单包含与 eSIM（[嵌入式用户识别模块](http://en.wikipedia.org/wiki/ESIM)）配置和管理相关的命令，这些命令使用 RouterOS 内置的 LPA（eSIM [本地配置文件助理](http://en.wikipedia.org/wiki/Remote_SIM_provisioning)）。
 
-A single eSIM chip can store multiple eSIM profiles, the maximum profile count depends on the eSIM chip used.
+单个 eSIM 芯片可以存储多个 eSIM 配置文件，最大配置文件数量取决于所使用的 eSIM 芯片。
 
-RouterOS LPA supports:
+RouterOS LPA 支持：
 
-- AT modems whose firmware supports SIM low access commands (AT+CCHO; AT+CCHC; AT+CGLA).
-- MBIM modems which support SIM low level access service in its firmware (UUID\_SERVICE\_MS\_UICC).
+- 固件支持 SIM 底层访问命令（AT+CCHO；AT+CCHC；AT+CGLA）的 AT 调制解调器。
+- 固件支持 SIM 底层访问服务的 MBIM 调制解调器（UUID\_SERVICE\_MS\_UICC）。
 
-Other requirements:
+其他要求：
 
-- eSIM in SIM card form factor (physical eSIM) inserted in the RouterBoard SIM slot.
-- eSIM/eUICC is present on the modem (soldered chip) and the modem is set to use this slot.
-- Connectivity to eSIM SIM profile provider SM-DP+ provisioning server during provisioning and deletion of SIM profiles on the eSIM chip (for connectivity, you can use another eSIM profile or another WAN interface).
-- eSIM can be provisioned only if the active slot is eSIM.
-- Some devices have multiple SIM slots, and to use an eSIM, you need to switch the slot using the command "/interface/lte/settings/set sim-slot=esim".
+- 采用 SIM 卡外形的 eSIM（物理 eSIM）插入 RouterBoard SIM 卡槽。
+- 调制解调器上存在 eSIM/eUICC（焊接式芯片），且调制解调器已设置为使用该卡槽。
+- 在 eSIM 芯片上配置和删除 SIM 配置文件期间，需能够连接到 eSIM 的 SIM 配置文件提供商的 SM-DP+ 配置服务器（为建立连接，可使用其他 eSIM 配置文件或其他 WAN 接口）。
+- 仅当活动卡槽为 eSIM 时，才能配置 eSIM。
+- 部分设备有多个 SIM 卡槽；要使用 eSIM，需使用命令“/interface/lte/settings/set sim-slot=esim”切换卡槽。
 
-The command `/interface/lte/esim/esim-id [find /interface/lte]` can be used to check whether the modem supports SIM low access commands and eSIM presence.
+可使用命令 `/interface/lte/esim/esim-id [find /interface/lte]` 检查调制解调器是否支持 SIM 底层访问命令以及是否存在 eSIM。
 
-If a 3rd party modem with embedded eSIM chip is used, please consult the modem manual regarding AT commands needed to select the eSIM slot (AT!UIMS; AT+QUIMSLOT etc).
+如果使用内置 eSIM 芯片的第三方调制解调器，请参阅调制解调器手册，了解选择 eSIM 卡槽所需的 AT 命令（AT!UIMS；AT+QUIMSLOT 等）。
 
 **Commands**
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **deactivate** | Deactivate (disable) eSIM profile. <br/><br/><code>/interface/lte/esim/deactivate number=0</code><br/> |
-| **activate** | Activate (enable) eSIM profile. <br/><br/><code>/interface/lte/esim/activate number=0</code><br/> |
-| **delete** | Permanently delete eSIM profile from the eSIM card. <br/><br/><code>/interface/lte/esim/delete number=0</code><br/> |
-| **print** | List the eSIM profiles installed on the eSIM <br/><br/><code>/interface/lte/esim/print</code> |
-| **provision** | Provision new eSIM profile. The command takes four parameters: <br/><ul><li><strong>interface</strong> - the interface for which the eSIM profile will be enabled.</li><li><strong>matching-id</strong> - an activation code token. Example: matching-id=ABCD10EFGHI5KL6M</li><li><strong>sm-dp-plus</strong> - SM-DP+ server hostname</li><li><strong>confirmation-code </strong>- confirmation code (a one-time password that is required in some cases)</li><li><strong>activate</strong> - Activate the newly created profile after it is provisioned (yes&#124;no; default: <em>yes</em>) [<em>Available starting from 7.20beta6 version. Before 7.20beta6, profiles do not get activated by default after provisioning.</em>]</li><li><strong>force-confirmation</strong> - if set to <strong>yes</strong>, the command does not wait for user confirmation and automatically accepts the profile provision (yes&#124;no; default: <em>no</em>)</li></ul> Example eSIM LPA string decoded from QR: <strong>LPA:1$server.example.io$ABCD10EFGHI5KL6M</strong><br/><br/><code>/interface/lte/esim/provision interface=lte1 sm-dp-plus=server.example.io matching-id=ABCD10EFGHI5KL6M</code> |
-| **esim-id** | Query the eSIM ID. The command takes one parameter: <br/><ul><li><strong>interface</strong> - select the interface for which to query the eSIM ID.</li></ul><br/><br/><code>/interface/lte/esim/esim-id interface=lte1 eid: 8903302342630000000004181FFFFFFF</code><br/> |
-| **set-nickname** | Set a nickname for an eSIM profile. <br/><br/><code>/interface/lte/esim/set-nickname number=0 nickname=nickname1</code><br/> |
-| **refresh-profile-list** | Re-query the eSIM profile list. The command takes one parameter: <br/><ul><li><strong>interface</strong> - Select an interface for which the eSIM profiles will be re-queried.</li></ul> |
+| **deactivate** | 停用（禁用）eSIM 配置文件。 <br/><br/><code>/interface/lte/esim/deactivate number=0</code><br/> |
+| **activate** | 启用 eSIM 配置文件。 <br/><br/><code>/interface/lte/esim/activate number=0</code><br/> |
+| **delete** | 从 eSIM 卡中永久删除 eSIM 配置文件。 <br/><br/><code>/interface/lte/esim/delete number=0</code><br/> |
+| **print** | 列出 eSIM 上已安装的 eSIM 配置文件 <br/><br/><code>/interface/lte/esim/print</code> |
+| **provision** | 开通新的 eSIM 配置文件。该命令接受四个参数： <br/><ul><li><strong>interface</strong> - 将为其启用 eSIM 配置文件的接口。</li><li><strong>matching-id</strong> - 激活码令牌。示例：matching-id=ABCD10EFGHI5KL6M</li><li><strong>sm-dp-plus</strong> - SM-DP+ 服务器主机名</li><li><strong>confirmation-code </strong>- 确认码（某些情况下需要的一次性密码）</li><li><strong>activate</strong> - 配置文件开通后激活新创建的配置文件（yes&#124;no；默认：<em>yes</em>）[<em>自 7.20beta6 版本起可用。在 7.20beta6 之前，配置文件开通后默认不会被激活。</em>]</li><li><strong>force-confirmation</strong> - 若设为 <strong>yes</strong>，该命令不等待用户确认，自动接受配置文件开通（yes&#124;no；默认：<em>no</em>）</li></ul> 从二维码解码得到的 eSIM LPA 字符串示例：<strong>LPA:1$server.example.io$ABCD10EFGHI5KL6M</strong><br/><br/><code>/interface/lte/esim/provision interface=lte1 sm-dp-plus=server.example.io matching-id=ABCD10EFGHI5KL6M</code> |
+| **esim-id** | 查询 eSIM ID。该命令接受一个参数： <br/><ul><li><strong>interface</strong> - 选择要查询 eSIM ID 的接口。</li></ul><br/><br/><code>/interface/lte/esim/esim-id interface=lte1 eid: 8903302342630000000004181FFFFFFF</code><br/> |
+| **set-nickname** | 为 eSIM 配置文件设置昵称。 <br/><br/><code>/interface/lte/esim/set-nickname number=0 nickname=nickname1</code><br/> |
+| **refresh-profile-list** | 重新查询 eSIM 配置文件列表。该命令接受一个参数： <br/><ul><li><strong>interface</strong> - 选择要重新查询 eSIM 配置文件的接口。</li></ul> |
 
-##### Devices with built in eSIM chip (MikroTik Connectivity)
+##### 内置 eSIM 芯片的设备（MikroTik Connectivity） {#devices-with-built-in-esim-chip-mikrotik-connectivity}
 
 :::info
-These devices have pre-loaded MikroTik Connectivity eSIM profiles.
+这些设备预装了 MikroTik Connectivity eSIM 配置文件。
 https://mikrotik.com/connectivity
 :::
 
-| Device Model | Modem |
+| 设备型号 | 调制解调器 |
 | :-- | :-- |
 | S53UG+5HaxD2HaxD-TC&RG650E-EU | RG650E-EU |
 | ATLGM&RG520F-EU | RG520F-EU |
 | EC25-EU&KNe | EC25-EU |
 
-##### Modem eSIM management support table
+##### 调制解调器 eSIM 管理支持表 {#modem-esim-management-support-table}
 
 :::note
-\* These modems do not have eSIM built in. They require an external eSIM chip. For example, a physical eSIM card (eSIM in a standard SIM form factor).
+\* 这些调制解调器未内置 eSIM。它们需要外部 eSIM 芯片。例如，实体 eSIM 卡（采用标准 SIM 外形规格的 eSIM）。
 :::
 
-| Modem | Support | Comment |
+| 调制解调器 | 支持 | 备注 |
 | :-- | :-- | :-- |
 | EC200A-EU | yes\* |  |
 | EG06-A | yes\* |  |
@@ -159,15 +159,15 @@ https://mikrotik.com/connectivity
 | RG520F-EU | yes\* |  |
 | EP06-A | yes\* |  |
 | RG502Q-EA | yes\* |  |
-| FG621-EA | yes\* | Can't manage empty eSIM (no profiles) |
-| R11e-LTE6 | yes\* | Starting from firmware revision R11e-LTE6\_V039 |
+| FG621-EA | yes\* | 无法管理空 eSIM（无配置文件） |
+| R11e-LTE6 | yes\* | 从固件版本 R11e-LTE6\_V039 开始 |
 | R11e-LTE-US | no |  |
 | R11e-4G | no |  |
 | R11e-LTE | no |  |
 
 #### Scanner
 
-It is possible to scan LTE interfaces with `/interface/lte/scan` command. Example:
+可通过 `/interface/lte/scan` 命令扫描 LTE 接口。示例：
 
 ```ros
 [admin@MikroTik] > /interface/lte/scan duration=60 number=0
@@ -176,17 +176,17 @@ OPERATOR  MCC-MNC  RSSI    RSRP    RSRQ
 LMT         24701  -36dBm  -63dBm  -7dB
 ```
 
-Available properties:
+可用属性：
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **duration** (*integer*) | Duration of scan in seconds |
-| **freeze-frame-interval** (*integer*) | Time between data printout |
-| **number** (*integer*) | Interface number or name |
+| **duration** (*integer*) | 扫描持续时间（秒） |
+| **freeze-frame-interval** (*integer*) | 数据打印之间的时间间隔 |
+| **number** (*integer*) | 接口编号或名称 |
 
-#### Monitoring LTE details
+#### 监控 LTE 详细信息 {#monitoring-lte-details}
 
-You can monitor the LTE interface parameters with the CLI command: `/interface/lte/monitor`. It returns both cell‑level data (e.g., operator, cell ID, signal info) and modem metadata (firmware, model, SIM identifiers).
+你可以使用 CLI 命令 `/interface/lte/monitor` 监控 LTE 接口参数。该命令同时返回小区级数据（例如运营商、小区 ID、信号信息）和调制解调器元数据（固件、型号、SIM 标识符）。
 
 ```
 [admin@MikroTik] > /interface/lte/monitor lte1
@@ -214,11 +214,11 @@ You can monitor the LTE interface parameters with the CLI command: `/interface/l
               sinr: 6dB
 ```
 
-#### LTE interface capabilities
+#### LTE 接口能力 {#lte-interface-capabilities}
 
-You can check the lte interface capabilities with the `/interface/lte/show-capabilities` CLI command.
+你可以使用 `/interface/lte/show-capabilities` CLI 命令检查 LTE 接口能力。
 
-##### Example output
+##### 示例输出 {#example-output}
 
 ```
 [admin@MikroTik] > interface/lte/show-capabilities lte1
@@ -239,61 +239,61 @@ You can check the lte interface capabilities with the `/interface/lte/show-capab
     framed-route-apn: any
 ```
 
-| Capability | Description |
+| 功能 | 说明 |
 |------------|-------------|
-| **modem-bus-location** | Physical USB bus to which the LTE modem is connected |
-| **cell-scan** | `interface/lte/cell-monitor` command support |
-| **network-scan** | `interface/lte/scan` command support |
-| **roaming-barring** | Roaming barring support |
-| **apn-address-family** | IP families supported (IPv4, IPv6) |
-| **max-apn-count** | Maximum number of APN profiles that can be active simultaneously |
-| **rat-modes** | Supported Radio Access Technologies (GSM, 3G, LTE, 5G) |
-| **band-selection** | LTE/5G band set command support |
-| **lte-bands** | List of LTE bands the modem supports |
-| **nr-bands** | List of 5G bands the modem supports |
-| **passthrough** | LTE passthrough support |
-| **firmware-update** | `interface/lte/firmware-upgrade` support |
-| **lte-attach-config** | LTE attach apn configuration support (Sets the same APN as configured) |
-| **at-chat** | `interface/lte/at-chat` support |
-| **framed-route-apn** | Which APN supports framed routing (Routing behind) in multi apn setup|
+| **modem-bus-location** | LTE 调制解调器所连接的物理 USB 总线 |
+| **cell-scan** | 支持 `interface/lte/cell-monitor` 命令 |
+| **network-scan** | 支持 `interface/lte/scan` 命令 |
+| **roaming-barring** | 支持漫游禁止 |
+| **apn-address-family** | 支持的 IP 地址族（IPv4、IPv6） |
+| **max-apn-count** | 可同时激活的 APN 配置文件最大数量 |
+| **rat-modes** | 支持的无线接入技术（GSM、3G、LTE、5G） |
+| **band-selection** | 支持 LTE/5G 频段设置命令 |
+| **lte-bands** | 调制解调器支持的 LTE 频段列表 |
+| **nr-bands** | 调制解调器支持的 5G 频段列表 |
+| **passthrough** | 支持 LTE 直通 |
+| **firmware-update** | 支持 `interface/lte/firmware-upgrade` |
+| **lte-attach-config** | 支持 LTE 附着 APN 配置（设置与已配置相同的 APN） |
+| **at-chat** | 支持 `interface/lte/at-chat` |
+| **framed-route-apn** | 在多 APN 配置中，哪个 APN 支持帧路由（后置路由） |
 
-#### Modem firmware-upgrade command
+#### 调制解调器 firmware-upgrade 命令 {#modem-firmware-upgrade-command}
 
-The command allows to check and upgrade modem firmware if an update is available for supported MikroTik modems.
+该命令用于在支持的 MikroTik 调制解调器有可用更新时，检查并升级调制解调器固件。
 
-For firmware update availability check and installation, an active internet connection is required, depending on the modem internet connection can be provided using any  RouterOS  interface or modem interface (FOTA), please see table below regarding each modem's supported connection methods.
+检查并安装固件更新需要可用的互联网连接；视调制解调器而定，可通过任意 RouterOS 接口或调制解调器接口（FOTA）提供互联网连接。各调制解调器支持的连接方式请见下表。
 
-| Arguments / Properties | Description |
+| 参数 / 属性 | 说明 |
 | :-- | :-- |
-| **upgrade** (*yes \| no; Default: **no***) | Set command execution mode: <br/><ul><li><em>no</em> - displays current modem firmware version and shows latest available firmware version</li><li><em>yes</em> - performs firmware installation</li></ul> |
-| <strong>update-channel</strong> (<em>stable &#124; testing</em>; Default: <strong>stable</strong>) <br/> | Sets which firmware update channel is used: <br/><ul><li><em>stable</em> - firmware version for general use</li><li><em>testing</em> - early access/testing channel where modem firmware is published before releasing it in the stable channel</li></ul> Feature available from v7.17beta2. |
-| **firmware-file** (*string*; Default:"" ) | Allows the user to override firmware update source and perform an upgrade from a custom location (file, url) in environments where upgrade using an internet connection to MikroTik upgrade servers is not a viable option, eg private networks etc. |
+| **upgrade**（*yes \| no；默认：**no***） | 设置命令执行模式：<br/><ul><li><em>no</em> - 显示当前调制解调器固件版本，并显示可用的最新固件版本</li><li><em>yes</em> - 执行固件安装</li></ul> |
+| <strong>update-channel</strong>（<em>stable &#124; testing</em>；默认：<strong>stable</strong>）<br/> | 设置使用的固件更新通道：<br/><ul><li><em>stable</em> - 供一般使用的固件版本</li><li><em>testing</em> - 抢先体验/测试通道，调制解调器固件会在 stable 通道发布前先在此通道发布</li></ul> 该功能从 v7.17beta2 起可用。 |
+| **firmware-file**（*string*；默认：""） | 允许用户覆盖固件更新来源，并在无法通过互联网连接 MikroTik 升级服务器进行升级的环境中（例如专用网络等），从自定义位置（文件、URL）执行升级。 |
 
 :::warning
-Before attempting an LTE modem firmware upgrade - upgrade RouterOS version to the latest release [How To Upgrade RouterOS](/docs/getting-started/installation-and-upgrade/upgrade)
+在尝试升级 LTE 调制解调器固件之前，请先将 RouterOS 版本升级到最新版本 [如何升级 RouterOS](/docs/getting-started/installation-and-upgrade/upgrade)
 :::
 
-##### Modems with firmware update support and connectivity required
+##### 支持固件更新且需要连接的调制解调器 {#modems-with-firmware-update-support-and-connectivity-required}
 
-Use command ***`/interface/lte/monitor [find]` once*** to get the returned property "model" for installed modem model identification.
+使用命令 ***`/interface/lte/monitor [find]` once*** 获取返回的属性“model”，以识别已安装的调制解调器型号。
 
-| Modem | Required connectivity to MikroTik upgrade servers |
+| 调制解调器 | 连接 MikroTik 升级服务器所需的连接方式 |
 | :-- | :-- |
-| <strong>EC200A-EU</strong><br/> R11eL-EC200A-EU | Using the modem LTE interface Using any RouterOS interface (7.18beta1+) |
-| **EG06-A** | Using any RouterOS interface |
-| **EP06-A** | Using any RouterOS interface |
-| **EG12-EA** | Using any RouterOS interface |
-| **EG18-EA** | Using any RouterOS interface |
-| <strong>FG621-EA</strong><br/> R11eL-FG621-EA | Using any RouterOS interface |
-| **R11-LTE** | Using the modem LTE interface |
-| **R11e-4G** | Using any RouterOS interface |
-| **R11e-LTE6** | Using any RouterOS interface |
-| **RG502Q-EA** | Using any RouterOS interface |
-| **RG520F-EU** | Using any RouterOS interface |
+| <strong>EC200A-EU</strong><br/> R11eL-EC200A-EU | 使用调制解调器的 LTE 接口，或使用任意 RouterOS 接口（7.18beta1+） |
+| **EG06-A** | 使用任意 RouterOS 接口 |
+| **EP06-A** | 使用任意 RouterOS 接口 |
+| **EG12-EA** | 使用任意 RouterOS 接口 |
+| **EG18-EA** | 使用任意 RouterOS 接口 |
+| <strong>FG621-EA</strong><br/> R11eL-FG621-EA | 使用任意 RouterOS 接口 |
+| **R11-LTE** | 使用调制解调器的 LTE 接口 |
+| **R11e-4G** | 使用任意 RouterOS 接口 |
+| **R11e-LTE6** | 使用任意 RouterOS 接口 |
+| **RG502Q-EA** | 使用任意 RouterOS 接口 |
+| **RG520F-EU** | 使用任意 RouterOS 接口 |
 
-##### Modem firmware-upgrade command examples
+##### 调制解调器固件升级命令示例 {#modem-firmware-upgrade-command-examples}
 
-Check for new firmware update availability
+检查是否有可用的新固件更新
 
 ```ros
 [admin@D53G] > /interface/lte/firmware-upgrade lte1
@@ -301,7 +301,7 @@ Check for new firmware update availability
      latest: EG12EAPAR01A15M4G_01.201.01.201
 ```
 
-Check for new firmware update availability in the early access/testing channel
+在早期访问/测试通道中检查是否有可用的新固件更新
 
 ```ros
 [admin@D53G] > /interface/lte/firmware-upgrade lte1 update-channel=testing
@@ -309,20 +309,20 @@ Check for new firmware update availability in the early access/testing channel
      latest: EG12EAPAR01A15M4G_01.203.01.203
 ```
 
-Install the latest firmware
+安装最新固件
 
 ```ros
 [admin@D53G] > /interface/lte/firmware-upgrade lte1 upgrade=yes
 ```
 
-Install the latest firmware from the early access/testing channel
+从早期访问/测试通道安装最新固件
 
 ```ros
 [admin@D53G] > /interface/lte/firmware-upgrade lte1 upgrade=yes update-channel=testing
 ```
 
-Perform a firmware upgrade from a custom location (file or HTTP URL).
-The interface must be in R (running) or X (disabled) state before executing the `firmware-upgrade` command.
+从自定义位置（文件或 HTTP URL）执行固件升级。
+执行 `firmware-upgrade` 命令前，接口必须处于 R（running）或 X（disabled）状态。
 
 ```ros
 [admin@D53G] > /interface/lte/firmware-upgrade lte1 firmware-file=R11e-LTE6_V039_image upgrade=yes
@@ -330,7 +330,7 @@ The interface must be in R (running) or X (disabled) state before executing 
 [admin@D53G] > /interface/lte/firmware-upgrade lte1 firmware-file=http://firmwareserver.com/R11e-LTE6_V039_image upgrade=yes
 ```
 
-##### Modem FOTA/DFOTA Downloads
+##### 调制解调器 FOTA/DFOTA 下载 {#modem-fotadfota-downloads}
 
 Here are all the latest FW versions for our modems:
 https://box.mikrotik.com/d/bfa49081454e4da1972d/
