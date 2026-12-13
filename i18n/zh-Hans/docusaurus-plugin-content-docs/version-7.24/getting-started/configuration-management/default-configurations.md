@@ -7,7 +7,7 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:10:41.076Z"
+translated_at: "2026-12-13T09:40:18.989Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -171,9 +171,9 @@ WAN（网关）配置：
 带无线接口的桥接以太网。默认 IP 地址 192.168.88.1/24 设置在网桥接口上。有两种可选方案：CPE 和 AP。对于 CPE，无线接口设置为“station-bridge”模式；对于 AP，则使用“bridge”模式。W60G Bridge：此配置类型适用于具有 60 GHz 点对点链路的路由器。
 
 :::info
-PTP Bridge:
+PTP 网桥：
 
-\* Wireless and LAN interfaces are bridged;
+\* 无线和 LAN 接口已桥接；
 
 ### LAN 配置#### 登录 {#lan-configuration-2}
 - admin 用户受密码保护
@@ -188,7 +188,7 @@ PTP Bridge:
 :::info
 W60G Bridge:
 
- \* W60G and LAN interfaces are bridged;
+ \* W60G 和 LAN 接口已桥接；
 
 ### wlan60-1 配置- SSID: MikroTik; {#wlan60-1-configuration}
 - mode:station-bridge;
@@ -222,9 +222,9 @@ W60G Bridge:
 - CME
 
 :::info
-WISP Bridge:
+WISP 网桥：
 
- \* wireless and LAN interfaces are bridged;
+ \* 无线和 LAN 接口已桥接；
 
 ### wlan1 配置 {#wlan1-configuration-1}
 
@@ -288,16 +288,15 @@ WISP Bridge:
 
 ### LAN
 
-- IP on etherx: 192.168.88.1/24;
+- etherx 上的 IP：192.168.88.1/24;
 
-### Login {#login-7}
+### 登录 {#login-7}
 
-- admin has no password.
+- admin 没有密码。
 
 ### 配置预览 {#configuration-preview-1}
 
 [ccr.txt](pathname:///assets/234914117_ccr.txt)
-
 :::
 
 ## CAP

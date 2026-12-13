@@ -6,7 +6,7 @@ tags:
   - 'release-chains'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/upgrade
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:10:41.076Z"
+translated_at: "2026-12-13T09:40:18.989Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -33,15 +33,15 @@ RouterOS 版本通过多个“发布链”发布：Long term、Stable、Testing 
 
 在 QuickSet 或 System → Packages 菜单中点击 *Check for Updates* 按钮后，将打开 *Check for Updates* 窗口，显示当前变更日志或最新变更日志（如果存在较新版本）。如果有较新版本可用，将出现 *Download* 和 *Download&Install* 按钮。点击 *Download* 会下载最新版本（需要手动重启设备），而点击 *Download&Install* 会开始下载，并在下载成功后自动重启设备。
 
-The versions offered depend on the selected release channel. Not all versions may be available. It is not possible to upgrade from an older version to the latest version in one step when using the check-for-updates approach. For example, if running RouterOS v6.x, even when selecting the major release upgrade channel called "Upgrade", you will only see v7.12.1 as the available version. You must first upgrade to that intermediate version, and only then will newer releases be available in the channels. This intermediate step can be done using check for updates as well; you will simply need to repeat check for updates after the first update to the intermediate version.
+提供的版本取决于所选的发布通道。可能并非所有版本都可用。使用 check-for-updates 方式时，无法从较旧版本一步升级到最新版本。例如，如果运行的是 RouterOS v6.x，即使选择了名为“Upgrade”的大版本升级通道，可用版本也只会显示为 v7.12.1。必须先升级到该中间版本，之后通道中才会提供较新的版本。该中间步骤也可以通过 check for updates 完成；只需在首次更新到中间版本后重复执行 check for updates。
 
-If custom packages are installed, the downloader takes this into account and downloads all necessary packages.
+如果安装了自定义软件包，下载器会考虑这一点，并下载所有必需的软件包。
 
 :::warning
-It is strongly recommended to upgrade the bootloader after RouterOS update. To upgrade the bootloader, execute the [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) command in CLI, followed by a reboot. Alternatively, navigate to the GUI System → RouterBOARD menu and click the "Upgrade" button, then reboot the device.
+强烈建议在 RouterOS 更新后升级引导加载程序。要升级引导加载程序，请在 CLI 中执行 [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) 命令，然后重启。或者，进入 GUI 的 System → RouterBOARD 菜单，单击“Upgrade”按钮，然后重启设备。
 :::
 
-You can **automate** the upgrade process by running a script in the system scheduler. This script queries the MikroTik upgrade servers for new versions. If the response received says "New version is available", the script then issues the upgrade command below. Important note: this will not work, if you are running it for the first time on an older release. It might not see the latest versions as available, if you are running v6.x, you would first have to manually select the "Upgrade" channel to do a major release upgrade to v7.12.1 intermediate version, and only afterwards newer v7 releases will be visible in the upgrade channels.
+可在系统调度器中运行脚本，以**自动执行**升级过程。该脚本会向 MikroTik 升级服务器查询新版本。如果收到的响应为“New version is available”，脚本随后会执行下面的升级命令。重要提示：如果首次在较旧版本上运行此操作，将不会生效。它可能不会将最新版本视为可用版本；如果运行的是 v6.x，必须先手动选择“Upgrade”通道，以大版本升级方式升级到 v7.12.1 中间版本，之后升级通道中才会显示较新的 v7 版本。
 
 ```ros
 /system/package/update/check-for-updates
@@ -49,18 +49,18 @@ You can **automate** the upgrade process by running a script in the system sched
 :if ( [/system/package/update get status] = "New version is available") do={ /system/package/update/install }
 ```
 
-## Manual upgrade
+## 手动升级 {#manual-upgrade}
 
-You can upgrade RouterOS in the following ways:
+可通过以下方式升级 RouterOS：
 
-- WinBox – drag and drop files to the Files menu.
-- WebFig - upload files from the Files menu.
-- FTP - upload files to the root directory.
+- WinBox – 将文件拖放到 Files 菜单。
+- WebFig - 从 Files 菜单上传文件。
+- FTP - 将文件上传到根目录。
 
 :::warning
-It is strongly recommended to upgrade the bootloader after upgrading RouterOS. To upgrade the bootloader, execute the [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) command in CLI, followed by a reboot. Alternatively, navigate to the GUI System → RouterBOARD menu and click the "Upgrade" button, then reboot the device.
+强烈建议在升级 RouterOS 后升级 bootloader。要升级 bootloader，请在 CLI 中执行 [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) 命令，然后重启设备。或者，在 GUI 中导航到 System → RouterBOARD 菜单，点击“Upgrade”按钮，然后重启设备。
 
-**Warning:** RouterOS cannot be upgraded through a serial cable. Only [RouterBOOT](/docs/getting-started/installation-and-upgrade/routerboot#simple-upgrade) is upgradeable using this method.
+**警告：** 无法通过串口线升级 RouterOS。使用此方法仅可升级 [RouterBOOT](/docs/getting-started/installation-and-upgrade/routerboot#simple-upgrade)。
 :::
 
 ### Manual upgrade process

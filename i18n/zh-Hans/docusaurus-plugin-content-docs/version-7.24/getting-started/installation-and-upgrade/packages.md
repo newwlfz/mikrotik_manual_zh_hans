@@ -1,15 +1,16 @@
 ---
-title: "Packages"
-description: 'RouterOS organizes features into packages with .npk extensions, including the core routeros bundle and optional extras like Containers or The Dude. Wireless devices require specific packages depending on hardware, with installation methods including manual downloads and direct router updates.'
+title: "软件包"
+description: "RouterOS 以 .npk 扩展名的包形式组织功能，包括核心的 routeros 捆绑包，以及 Containers 或 The Dude 等可选附加组件。无线设备需根据硬件选择特定的包，安装方式包括手动下载和直接从路由器更新。"
 tags:
   - 'packages'
   - 'system-packages'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/packages
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:10:41.076Z"
+translated_at: "2026-12-13T09:40:18.989Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "软件包"
 ---
 
 ## 摘要 {#summary}
@@ -92,19 +93,19 @@ RouterOS 在最低限度下仅需系统包即可运行，但对于大多数设�
 | **wireless** (*arm, arm64, mipsbe, mmips, tile, ppc, x86, CHR*) | 用于管理 WiFi（最高 802.11ac）和 60GHz 无线接口的工具与驱动程序。此软件包在 7.12 及更早版本中捆绑于 RouterOS。从 7.13 开始，它成为单独的软件包。<br/> <strong>wireless</strong> 软件包与 <strong>wifi-qcom</strong> 和 <strong>wifi-qcom-ac</strong> 软件包冲突，二者不能同时处于活动状态。 |
 | **zerotier** (*arm, arm64*) | 启用 [ZeroTier](/docs/virtual-private-networks/zerotier) 功能。 |
 
-## Auto install
+## 自动安装 {#auto-install}
 
-You can also automatically install packages after uploading them to the router with FTP or SFTP. The package file must be named with the extension `*.auto.npk`. Once the file is uploaded, the router will automatically go into reboot to install the package. This can be useful for scripting and automation.
+还可以通过 FTP 或 SFTP 将软件包上传到路由器后自动安装。软件包文件的扩展名必须为 `*.auto.npk`。文件上传后，路由器将自动重启以安装软件包。这对于脚本和自动化很有用。
 
-The `.auto.npk` extension in the filename is mandatory for a package to be automatically installed.
+文件名中的 `.auto.npk` 扩展名是软件包自动安装所必需的。
 
-## Working with packages
+## 使用软件包 {#working-with-packages}
 
 ___
 
-### List packages
+### 列出软件包 {#list-packages}
 
-The *zerotier* package is disabled, but installed; the *iot* package is available on the server, but has not been downloaded to the router and enabled; the *dude* package is scheduled for uninstall.
+*zerotier* 软件包已禁用，但已安装；*iot* 软件包在服务器上可用，但尚未下载到路由器并启用；*dude* 软件包已计划卸载。
 
 ```ros
 /system/package/print 
@@ -123,7 +124,7 @@ Columns: NAME, VERSION, SCHEDULED, BUILD-TIME, SIZE
 9 XA ups                                                                             44.1KiB  
 ```
 
-### Install package
+### 安装软件包 {#install-package}
 
 ```ros
 /system/package/enable gps,zerotier,container
@@ -132,7 +133,7 @@ Apply scheduled changes and reboot device? [y/N]:
 
 ```
 
-### Uninstall package
+### 卸载软件包 {#uninstall-package}
 
 ```ros
 /system/package/uninstall gps,container;
@@ -140,7 +141,7 @@ Apply scheduled changes and reboot device? [y/N]:
 Apply scheduled changes and reboot device? [y/N]: 
 ```
 
-### Disable package
+### 禁用软件包 {#disable-package}
 
 ```ros
 /system/package/disable container; 
@@ -148,7 +149,7 @@ Apply scheduled changes and reboot device? [y/N]:
 Apply scheduled changes and reboot device? [y/N]:
 ```
 
-### Cancel the uninstall or disable action
+### 取消卸载或禁用操作 {#cancel-the-uninstall-or-disable-action}
 
 ```ros
 /system/package/unschedule container;

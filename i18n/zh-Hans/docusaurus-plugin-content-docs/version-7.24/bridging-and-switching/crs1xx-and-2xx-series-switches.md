@@ -7,7 +7,7 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/crs1xx-and-2xx-series-switches
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:10:41.076Z"
+translated_at: "2026-12-13T09:40:18.989Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -551,7 +551,7 @@ Cloud Router Switch 中的 Trunking 提供静态链路聚合组，并具备硬�
 :::
 
 :::danger
-Due to hardware limitations, it is not possible to match broadcast/multicast traffic on specific ports. You should use port isolation, drop traffic on ingress ports, or use VLAN filtering to prevent certain broadcast/multicast traffic from being forwarded.
+由于硬件限制，无法在特定端口上匹配 broadcast/multicast 流量。可使用 port isolation、在入方向端口上丢弃流量，或使用 VLAN filtering，以防止某些 broadcast/multicast 流量被转发。
 :::
 
 **子菜单：** `/interface/ethernet/switch/acl`

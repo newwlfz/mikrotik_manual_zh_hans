@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "Hotspot 自定义"
-translated_at: "2026-12-13T09:10:41.076Z"
+translated_at: "2026-12-13T09:40:18.989Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

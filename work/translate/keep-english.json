@@ -139,6 +139,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "RouterBOOT",
+   "original": "RouterBOOT",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "SNMP",
    "original": "SNMP",
    "reason": "model-kept-proper-noun"

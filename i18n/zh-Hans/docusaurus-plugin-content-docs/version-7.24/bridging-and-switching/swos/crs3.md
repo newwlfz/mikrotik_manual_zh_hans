@@ -3,7 +3,7 @@ title: "CRS3xx 和 CSS3xx 系列手册"
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/swos/crs3
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CRS3xx 和 CSS3xx 系列手册"
-translated_at: "2026-12-13T09:10:41.076Z"
+translated_at: "2026-12-13T09:40:18.989Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -60,9 +60,9 @@ SwOS 内置安全机制，可在指定的非信任接口上阻止未经授权或
 
 ![Swos system3 css326](/img/3ba4a76afdcc03bc.webp)
 
-* **Change Password**: Updates the device access keys.
-* **Backup Configuration**: Saves current settings to a local file.
-* **Restore Configuration**: Uploads and applies existing configuration states.
+* **Change Password**: 更新设备访问密钥。
+* **Backup Configuration**: 将当前设置保存到本地文件。
+* **Restore Configuration**: 上传并应用现有配置状态。
 
 ---
 
@@ -144,7 +144,7 @@ VLAN 路由规则将入口数据包分类行为与出口格式表分离。
 
 ![Swos strict vlans](/img/d34e6c2d13d78d19.webp)
 
-* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagged traffic.
+* **Default VLAN ID**: 设置分配给传入未标记流量的 Port VLAN ID（PVID）。
 
 ![Default vlan id](/img/1d9f62b52b3efa1f.webp)
 

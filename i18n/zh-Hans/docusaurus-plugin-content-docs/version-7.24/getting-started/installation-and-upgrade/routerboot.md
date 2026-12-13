@@ -1,13 +1,13 @@
 ---
 title: "RouterBOOT"
-description: 'RouterBOOT manages RouterOS startup on MikroTik hardware, featuring a main and backup loader with force-backup-booter option. The reset button has multiple functions including configuration reset, CAPs mode activation, and Netinstall server search. Serial console access is available for RouterBOARD devices with specific settings.'
+description: "RouterBOOT 负责管理 MikroTik 硬件上 RouterOS 的启动，包含主加载器和备份加载器，并提供 force-backup-booter 选项。reset 按钮具有多种功能，包括重置配置、激活 CAPs 模式以及搜索 Netinstall 服务器。RouterBOARD 设备可通过特定设置使用串口控制台访问。"
 tags:
   - 'routerboot'
   - 'configuration-management'
   - 'firmware-upgrade'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/routerboot
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:10:41.076Z"
+translated_at: "2026-12-13T09:40:18.989Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -114,7 +114,7 @@ your choice:
 | l | 擦除许可证 |  |
 | x | 退出设置 |  |
 
-Hitting the appropriate keyboard letter will give you a list of further options; they are shown below:
+按下对应的键盘字母将列出更多选项，如下所示：
 
 ```
 # d - boot delay:
@@ -248,12 +248,12 @@ Exit bios configuration menu and continues with system startup.
 
 ```
 
-### Simple Upgrade
+### 简单升级 {#simple-upgrade}
 
-RouterBOOT can be upgraded from RouterOS by:
+可通过 RouterOS 升级 RouterBOOT：
 
-- Run command *`/system/routerboard/upgrade`*.
-- Reboot your router to apply the upgrade (*`/system/reboot`*).
+- 运行命令 *`/system/routerboard/upgrade`*。
+- 重启路由器以应用升级（*`/system/reboot`*）。
 
 ```ros
 [admin@admin] > /system/routerboard/upgrade 
@@ -262,12 +262,12 @@ Do you really want to upgrade firmware? [y/n]
 ```
 
 :::warning
-Every ROS version has a new RouterBoot version included in it. Once you perform a ROS upgrade, we always recommend upgrading RouterBoot also.
+每个 ROS 版本都包含新的 RouterBoot 版本。执行 ROS 升级后，始终建议同时升级 RouterBoot。
 :::
 
-### Checking RouterBOOT version
+### 检查 RouterBOOT 版本 {#checking-routerboot-version}
 
-This command shows the current RouterBOOT version of your device and the available upgrade which is included in the *routeros-x.yy.npk* package, or if you uploaded a *\*.FWF* file corresponding to the device model:
+该命令显示设备当前的 RouterBOOT 版本，以及 *routeros-x.yy.npk* 包中包含的可用升级；如果你已上传与设备型号对应的 *\*.FWF* 文件，也会显示该文件中的可用升级：
 
 ```ros
 [admin@admin] >  /system/routerboard/print 
@@ -284,8 +284,8 @@ This command shows the current RouterBOOT version of your device and the availab
 
 ```
 
-In this case, you see, there is **a newer version** of the Bootloader firmware available already inside your current RouterOS version and it has been updated and requires a reboot.
+在这种情况下，可以看到当前 RouterOS 版本中已经提供了**较新版本**的 Bootloader 固件，并且该固件已更新，需要重启。
 
 :::warning
-A downgrade is also possible by uploading an \*.FWF file with an older version, which may be required for troubleshooting purposes when contacting MikroTik support.
+也可以通过上传旧版本的 \*.FWF 文件进行降级，在联系 MikroTik 支持进行故障排查时可能需要这样做。
 :::
