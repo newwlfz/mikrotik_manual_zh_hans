@@ -54,6 +54,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "DNS",
+   "original": "DNS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Dot1X",
    "original": "Dot1X",
    "reason": "model-kept-proper-noun"
@@ -96,6 +101,11 @@
   {
    "key": "LED",
    "original": "LED",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LTE/5G",
+   "original": "LTE/5G",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -164,6 +174,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Openflow",
+   "original": "Openflow",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "PFIFO、BFIFO",
    "original": "PFIFO、BFIFO",
    "reason": "model-kept-proper-noun"
@@ -224,8 +239,18 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "SOCKS",
+   "original": "SOCKS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "SSH",
    "original": "SSH",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Socksify",
+   "original": "Socksify",
    "reason": "model-kept-proper-noun"
   },
   {

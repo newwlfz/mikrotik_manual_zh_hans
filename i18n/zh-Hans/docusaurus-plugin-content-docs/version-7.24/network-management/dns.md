@@ -1,13 +1,13 @@
 ---
 title: "DNS"
-description: 'This page introduces DNS functionality in MikroTik RouterOS, explaining how to configure the router as a DNS cache or primary server with options for remote requests, caching policies, and dynamic server integration. It details configuration properties like cache size, TTL settings, and DNS over HTTPS (DoH) support.'
+description: "本页介绍 MikroTik RouterOS 中的 DNS 功能，说明如何将路由器配置为 DNS 缓存或主服务器，并提供远程请求、缓存策略和动态服务器集成等选项。页面还详细介绍了缓存大小、TTL 设置和 DNS over HTTPS（DoH）支持等配置属性。"
 tags:
   - 'dns'
   - 'doh'
   - 'adlist'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dns
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T20:38:43.104Z"
+translated_at: "2026-12-13T21:08:49.953Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -35,27 +35,27 @@ translation_source: "llm"
 
 DNS 功能用于为路由器自身以及连接到它的客户端提供域名解析。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **allow-remote-requests** (*yes* \| *no*; Default: **no**) | Specifies whether to allow router usage as a DNS cache for remote clients. Otherwise, only the router itself will use DNS configuration. |
-| **address-list-extra-time** *(time; Default: **0s**)* | Extra time added to TTL when creating an address list entry. |
-| **cache-max-ttl** (*time*; Default: **1w**) | Maximum time-to-live for cache records. In other words, cache records will expire unconditionally after cache-max-TTL time. Shorter TTLs received from DNS servers are respected. |
-| **cache-size** (*integer[64..4294967295]*; Default: **2048**) | Specifies the size of the DNS cache in KiB. |
-| **max-concurrent-queries** (*integer*; Default: **100**) | Specifies how many concurrent queries are allowed. |
-| **max-concurrent-tcp-sessions** (*integer*; Default: **20**) | Specifies how many concurrent TCP sessions are allowed. |
-| **max-udp-packet-size** (*integer [50..65507]*; Default: **4096**) | Maximum size of an allowed UDP packet. |
-| **mdns-repeat-ifaces** (*list of interfaces*; Default: ) | Once an interface in this list receives an mDNS packet, it will forward it to all other interfaces in this list. Only supports IPv4. |
-| **query-server-timeout** (*time*; Default: **2s**) | Specifies how long to wait for a query response from a server. |
-| **query-total-timeout** (*time*; Default: **10s**) | Specifies how long to wait for a query response in total. Note that this setting must be configured taking into account "query-server-timeout" and the number of used DNS servers. |
-| **servers** (*list of IPv4/IPv6 addresses@vrf*; Default: ) | List of DNS server IPv4/IPv6 addresses |
-| **cache-used** (*integer*) | Shows the currently used cache size in KiB |
-| **dynamic-server** (*IPv4/IPv6 list*) | List of dynamically added DNS servers from different services, for example, DHCP. |
-| **doh-max-concurrent-queries** (*integer*; Default: **50**) | Specifies how many DoH concurrent queries are allowed. |
-| **doh-max-server-connections** (*integer*; Default: **5**) | Specifies how many concurrent connections to the DoH server are allowed. |
-| **doh-timeout** (*time*; Default: **5s**) | Specifies how long to wait for a query response from the DoH server. |
-| **use-doh-server** (*string; Default: )* | Specifies which DoH server must be used for DNS queries. DoH functionality overrides "*servers*" usage if specified. The server must be specified with an "https://" prefix. Supports only one DoH server. |
-| **verify-doh-cert** (*yes* \| *no*; Default: **no**) | Specifies whether to validate the DoH server, when one is being used. Will use the "/certificate" list in order to verify server validity. |
-| **vrf** (vrf; Default: main) | Specifies the VRF that should use the DNS resolver. The DNS resolver processes only requests originating from the designated VRF or from the resolver itself. |
+| **allow-remote-requests** (*yes* \| *no*; Default: **no**) | 指定是否允许将路由器用作远程客户端的 DNS 缓存。否则，只有路由器本身会使用 DNS 配置。 |
+| **address-list-extra-time** *(time; Default: **0s**)* | 创建地址列表条目时额外增加到 TTL 的时长。 |
+| **cache-max-ttl** (*time*; Default: **1w**) | 缓存记录的最大生存时间。换言之，缓存记录在超过 cache-max-TTL 时长后将无条件过期。从 DNS 服务器收到的较短 TTL 仍会被遵循。 |
+| **cache-size** (*integer[64..4294967295]*; Default: **2048**) | 指定 DNS 缓存的大小，单位为 KiB。 |
+| **max-concurrent-queries** (*integer*; Default: **100**) | 指定允许的并发查询数。 |
+| **max-concurrent-tcp-sessions** (*integer*; Default: **20**) | 指定允许的并发 TCP 会话数。 |
+| **max-udp-packet-size** (*integer [50..65507]*; Default: **4096**) | 允许的 UDP 数据包的最大大小。 |
+| **mdns-repeat-ifaces** (*list of interfaces*; Default: ) | 此列表中的接口一旦收到 mDNS 数据包，就会将其转发到该列表中的所有其他接口。仅支持 IPv4。 |
+| **query-server-timeout** (*time*; Default: **2s**) | 指定等待服务器返回查询响应的时长。 |
+| **query-total-timeout** (*time*; Default: **10s**) | 指定等待查询响应的总时长。注意，配置此设置时必须考虑“query-server-timeout”以及所使用的 DNS 服务器数量。 |
+| **servers** (*list of IPv4/IPv6 addresses@vrf*; Default: ) | DNS 服务器的 IPv4/IPv6 地址列表 |
+| **cache-used** (*integer*) | 显示当前已使用的缓存大小，单位为 KiB |
+| **dynamic-server** (*IPv4/IPv6 list*) | 来自不同服务（例如 DHCP）的动态添加的 DNS 服务器列表。 |
+| **doh-max-concurrent-queries** (*integer*; Default: **50**) | 指定允许的 DoH 并发查询数。 |
+| **doh-max-server-connections** (*integer*; Default: **5**) | 指定允许的到 DoH 服务器的并发连接数。 |
+| **doh-timeout** (*time*; Default: **5s**) | 指定等待 DoH 服务器返回查询响应的时长。 |
+| **use-doh-server** (*string; Default: )* | 指定 DNS 查询必须使用哪个 DoH 服务器。如果指定了 DoH 功能，它将覆盖“*servers*”的使用。服务器必须以“https://”前缀指定。仅支持一个 DoH 服务器。 |
+| **verify-doh-cert** (*yes* \| *no*; Default: **no**) | 指定在使用 DoH 服务器时是否验证该服务器。将使用“/certificate”列表来验证服务器的有效性。 |
+| **vrf** (vrf; Default: main) | 指定应使用 DNS 解析器的 VRF。DNS 解析器只处理源自指定 VRF 或来自解析器本身的请求。 |
 
 ```text
 [admin@MikroTik] > ip dns print         
@@ -77,44 +77,43 @@ DNS 功能用于为路由器自身以及连接到它的客户端提供域名解�
                    cache-used: 48KiB
 ```
 
-Dynamic DNS servers are obtained from different facilities available in RouterOS, for example, DHCP client, VPN client, IPv6 Router Advertisements, etc.
+动态 DNS 服务器来自 RouterOS 中提供的不同功能，例如 DHCP Client、VPN 客户端、IPv6 Router Advertisements 等。
 
-Servers are processed in a queue order - static servers as an ordered list, dynamic servers as an ordered list. When the DNS cache has to send a request to the server, it tries servers one by one until one of them responds. After that this server is used for all types of DNS requests. The same server is used for any types of DNS requests, for example, A and AAAA types. If you use only dynamic servers, then the DNS returned results can change after reboot, because servers can be loaded into IP/DNS settings in a different order due to different speeds on how they are received from facilities mentioned above.
+服务器按队列顺序处理：静态服务器作为一个有序列表，动态服务器作为一个有序列表。当 DNS 缓存需要向服务器发送请求时，它会逐个尝试服务器，直到其中之一响应。此后，该服务器将用于所有类型的 DNS 请求。任何类型的 DNS 请求都使用同一台服务器，例如 A 和 AAAA 类型。如果只使用动态服务器，那么重启后 DNS 返回的结果可能会发生变化，因为从上述功能获取服务器的速度各不相同，服务器加载到 IP/DNS 设置中的顺序也可能不同。
 
-If at some point the server which was being used becomes unavailable and can not provide DNS answers, then the DNS cache restarts the DNS server lookup process and goes through the list of specified servers once more.
+如果某个时刻正在使用的服务器变得不可用，无法提供 DNS 应答，则 DNS 缓存会重新开始 DNS 服务器查找过程，并再次遍历指定的服务器列表。
 
-### DNS Cache
+### DNS 缓存 {#dns-cache}
 
-This menu provides two lists with DNS records stored on the server:
+此菜单提供两个列表，其中包含存储在服务器上的 DNS 记录：
 
-- *"*`/ip/dns/cache`*"*: this menu provides a list of cached DNS entries that RouterOS cache can reply with to client requests;
-- *"*`/ip/dns/cache/all`*"*: This menu provides a complete list of all cached DNS records stored including also, for example, PTR records.
+- *"*`/ip/dns/cache`*"*：此菜单提供已缓存的 DNS 条目列表，RouterOS 缓存可使用这些条目回复客户端请求；
+- *"*`/ip/dns/cache/all`*"*：此菜单提供所有已缓存 DNS 记录的完整列表，其中也包括例如 PTR 记录。
 
 :::tip
-You can empty the DNS cache with the command: `/ip/dns/cache/flush`.
-
+可使用以下命令清空 DNS 缓存：`/ip/dns/cache/flush`。
 :::
 
-### DNS Static
+### DNS 静态记录 {#dns-static}
 
-The MikroTik RouterOS DNS cache has an additional embedded DNS server feature that allows you to configure multiple types of DNS entries that can be used by the DNS clients using the router as their DNS server. This feature can also be used to provide false DNS information to your network clients. For example, it can resolve any DNS request for a certain set of domains (or for the whole Internet) to your own page.
+MikroTik RouterOS 的 DNS 缓存还附带一个内嵌 DNS 服务器功能，允许配置多种类型的 DNS 条目，供将路由器用作 DNS 服务器的 DNS 客户端使用。该功能还可用于向网络客户端提供虚假的 DNS 信息。例如，它可将针对某组域名（或整个互联网）的任意 DNS 请求解析到自己的页面。
 
 ```text
 [admin@MikroTik] /ip/dns/static/add name=www.mikrotik.com address=10.0.0.1
 
 ```
 
-The server is also capable of resolving DNS requests based on basic regular expressions so that multiple requests can be matched with the same entry. In case an entry does not conform to DNS naming standards, it is considered a regular expression. The list is ordered and checked from top to bottom. Regular expressions are checked first, then the plain records.
+该服务器还可基于基本正则表达式解析 DNS 请求，从而用同一条目匹配多个请求。如果某个条目不符合 DNS 命名规范，则将其视为正则表达式。该列表是有序的，并按从上到下的顺序检查：先检查正则表达式，再检查普通记录。
 
-Use regex to match DNS requests:
+使用正则表达式匹配 DNS 请求：
 
 ```text
 [admin@MikroTik] /ip/dns/static/add regexp=".*mikrotik.*" address=10.0.0.2
 ```
 
-If DNS static entries list matches the requested domain name, then the router will assume that this router is responsible for any type of DNS request for the particular name. For example, if there is only an "A" record in the list, but the router receives an "AAAA" request, then it will reply with an "A" record from the static list and will query the upstream server for the "AAAA" record. If a record exists, then the reply will be forwarded. If not, then the router will reply with an "ok" DNS reply without any records in it. If you want to override domain name records from the upstream server with unusable records, then you can, for example, add a static entry for the particular domain name and specify a dummy IPv6 address for it "::ffff".
+如果 DNS 静态条目列表与请求的域名匹配，则路由器将认为自身负责该特定名称的任意类型 DNS 请求。例如，如果列表中只有一条 “A” 记录，但路由器收到 “AAAA” 请求，则它会用静态列表中的 “A” 记录进行应答，并向上游服务器查询 “AAAA” 记录。若该记录存在，则转发应答；若不存在，则路由器会返回一个不含任何记录的 “ok” DNS 应答。如果希望用不可用的记录覆盖上游服务器的域名记录，则可以例如为特定域名添加一条静态条目，并为其指定一个虚拟的 IPv6 地址 “::ffff”。
 
-List all of the configured DNS entries as an ordered list:
+以有序列表形式列出所有已配置的 DNS 条目：
 
 ```text
 [admin@MikroTik] /ip/dns/static/print 
@@ -124,102 +123,95 @@ Columns: NAME, REGEXP, ADDRESS, TTL
 1                  [*mikrotik*]  10.0.0.2  1d
 ```
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (*IPv4/IPv6*) | The address that will be used for "A" or "AAAA" type records. |
-| **cname**(*string**)* | Alias name for a domain name. |
-| **forward-to** | The IP address of a domain name server to which a particular DNS request must be forwarded. |
-| **mx-exchange** (*string*) | The domain name of the MX server. |
-| **name** (*string)* | Domain name. |
-| **srv-port** (*integer*; Default: 0) | The TCP or UDP port on which the service is to be found. |
-| **srv-target** | The canonical hostname of the machine providing the service ends in a dot. |
-| **text** (*string**)* | Textual information about the domain name. |
-| **type**(*A* \| *AAAA* \| *CNAME* \| *FWD* \| *MX* \| *NS* \| *NXDOMAIN* \| *SRV* \| *TXT* ; Default: *A*) | Type of the DNS record. |
-| **address-list** (*string**)* | Name of the Firewall address list to which the address must be dynamically added when some request matches the entry. The entry will be removed from the address list when TTL expires. |
-| **comment**(*string**)* | Comment about the domain name record. |
-| **disabled** (*yes* \| *no*; Default: yes) | Whether the DNS record is active. |
-| **match-subdomain** (*yes* \| *no*; Default: no) | Whether the record will match requests for subdomains. |
-| **mx-preference** (*integer*; Default: 0) | Preference of the particular MX record. |
-| **ns**(*string*) | Name of the authoritative domain name server for the particular record. |
-| **regexp** (regex) | Regular expression against which domain names should be verified. |
-| **srv-priority** (*integer*; Default: 0) | Priority of the particular SRV record. |
-| **srv-weight** (*integer*; Default: 0) | Weight of the particular SRV record. |
-| **ttl** (*time*; Default: *24h*) | Maximum time-to-live for cached records. |
+| **address** (*IPv4/IPv6*) | 用于“A”或“AAAA”类型记录的地址。 |
+| **cname**(*string**)* | 域名的别名。 |
+| **forward-to** | 必须将特定 DNS 请求转发到的域名服务器的 IP 地址。 |
+| **mx-exchange** (*string*) | MX 服务器的域名。 |
+| **name** (*string)* | 域名。 |
+| **srv-port** (*integer*; 默认：0) | 提供服务所用的 TCP 或 UDP 端口。 |
+| **srv-target** | 提供服务的主机的规范主机名，以点号结尾。 |
+| **text** (*string**)* | 有关域名的文本信息。 |
+| **type**(*A* \| *AAAA* \| *CNAME* \| *FWD* \| *MX* \| *NS* \| *NXDOMAIN* \| *SRV* \| *TXT* ; 默认：*A*) | DNS 记录的类型。 |
+| **address-list** (*string**)* | 防火墙地址列表的名称，当某个请求匹配该条目时，地址会被动态添加到该列表。TTL 过期后，该条目将从地址列表中删除。 |
+| **comment**(*string**)* | 关于域名记录的注释。 |
+| **disabled** (*yes* \| *no*; 默认：yes) | DNS 记录是否处于活动状态。 |
+| **match-subdomain** (*yes* \| *no*; 默认：no) | 该记录是否匹配子域名的请求。 |
+| **mx-preference** (*integer*; 默认：0) | 特定 MX 记录的偏好值。 |
+| **ns**(*string*) | 特定记录的权威域名服务器名称。 |
+| **regexp** (regex) | 用于校验域名的正则表达式。 |
+| **srv-priority** (*integer*; 默认：0) | 特定 SRV 记录的优先级。 |
+| **srv-weight** (*integer*; 默认：0) | 特定 SRV 记录的权重。 |
+| **ttl** (*time*; 默认：*24h*) | 缓存记录的最长生存时间。 |
 
 :::info
-For each static A and AAAA record, in cache automatically is added a PTR record.
-
+对于每条静态 A 和 AAAA 记录，缓存中会自动添加一条 PTR 记录。
 :::
 
 :::warning
-Regexp is case-sensitive, but DNS requests are not case sensitive, so RouterOS converts DNS names to lowercase before matching any static entries. You should write regex only with lowercase letters. Regular expression matching is significantly slower than plain text entries, so it is advised to minimize the number of regular expression rules and optimize the expressions themselves.
-
+regexp 区分大小写，而 DNS 请求不区分大小写，因此 RouterOS 在匹配任何静态条目前会将 DNS 名称转换为小写。应仅使用小写字母编写正则表达式。正则表达式匹配明显慢于纯文本条目，因此建议尽量减少正则表达式规则的数量，并优化表达式本身。
 :::
 
 :::warning
-Be careful when you configure regex through mixed user interfaces - CLI and GUI. Adding the entry itself might require escape characters when added from CLI. It is recommended to add an entry and execute the print command in order to verify that regex was not changed during addition.
-
+通过混合用户界面（CLI 和 GUI）配置正则表达式时需谨慎。从 CLI 添加条目本身可能需要转义字符。建议先添加条目并执行 print 命令，以确认添加过程中正则表达式未被更改。
 :::
 
 ## DNS over HTTPS (DoH)
 
-RouterOS supports DNS over HTTPS (DoH). DoH uses the HTTPS protocol to send and receive DNS requests for better data integrity. The main goal is to provide privacy by eliminating "man-in-the-middle" attacks (MITM).
+RouterOS 支持 DNS over HTTPS（DoH）。DoH 使用 HTTPS 协议发送和接收 DNS 请求，以获得更好的数据完整性。其主要目标是通过消除“中间人”攻击（MITM）来提供隐私保护。
 
 [Video: DoH setup](http://youtube.com/watch?v=w4erB0VzyIE)
 
-Configure the DoH server:
+配置 DoH 服务器：
 
 ```ros
 /ip/dns/set use-doh-server=DoH_Server_Query_URL verify-doh-cert=yes
 ```
 
 :::info
-It is possible to use [built in certificate authorities store](/docs/authentication-authorization-accounting/certificates#built-in-trust-store-authorities) for DoH server certificate validation without need to manually import the relevant root certificate.
+可使用[内置证书颁发机构存储](/docs/authentication-authorization-accounting/certificates#built-in-trust-store-authorities)验证 DoH 服务器证书，无需手动导入相关的根证书。
 :::
 
 :::info
-Only one DoH server is supported.
-
+仅支持一个 DoH 服务器。
 :::
 
-Note that you need at least one regular DNS server configured for the router to resolve the DoH hostname itself.
+请注意，至少需要配置一个常规 DNS 服务器，供路由器解析 DoH 主机名本身。
 
 ```ros
 /ip/dns/set servers=1.1.1.1
 ```
 
-If you do not have any dynamic or static DNS server configured, add a static DNS entry for the DoH server domain name like this:
+如果未配置任何动态或静态 DNS 服务器，请为 DoH 服务器域名添加静态 DNS 条目，如下所示：
 
 ```ros
 /ip/dns/static/add address=IP_Address name=Domain_Name
 ```
 
 :::tip
-If a DoH server is being used (the DoH DNS name can be resolved) then it will be the only DNS service working at the time and standard DNS servers from the IP/DNS servers list will not be used.
-
+如果正在使用 DoH 服务器（DoH DNS 名称可解析），那么它将是当时唯一生效的 DNS 服务，IP/DNS servers 列表中的标准 DNS 服务器将不会被使用。
 :::
 
 :::tip
-If *`/certificate/settings/set` crl-use* is set to *yes,* RouterOS will check CRL for each certificate in a certificate chain, therefore, an entire certificate chain should be installed into a device - starting from Root CA, intermediate CAs (if there are any), and the certificate that is used for a specific service.
+如果 *`/certificate/settings/set` crl-use* 设置为 *yes*，RouterOS 将检查证书链中每个证书的 CRL，因此应将整个证书链安装到设备中——从根 CA 开始，经过中间 CA（如有），直到用于特定服务的证书。
 
-For example, Google DoH, Cloudflare, and OpenDNS full chains contain three certificates, NextDNS has four certificates.
-
+例如，Google DoH、Cloudflare 和 OpenDNS 的完整证书链包含三个证书，NextDNS 则包含四个证书。
 :::
 :::info
-The ARM64, x86, and CHR devices negotiate HTTP/2 when communicating with a DoH server. If the server supports it, the router uses HTTP/2 for DNS over HTTPS queries, providing improved multiplexing and reduced latency compared to HTTP/1.1. If either side lacks HTTP/2 support, the connection falls back to HTTP/1.1.
-
+ARM64、x86 和 CHR 设备在与 DoH 服务器通信时会协商使用 HTTP/2。如果服务器支持，路由器会对 DNS over HTTPS 查询使用 HTTP/2，与 HTTP/1.1 相比可提供更好的多路复用并降低延迟。如果任一端不支持 HTTP/2，连接将回退到 HTTP/1.1。
 :::
 
-### Known compatible/incompatible DoH services
+### 已知兼容/不兼容的 DoH 服务 {#known-compatibleincompatible-doh-services}
 
-#### Compatible DoH services
+#### 兼容的 DoH 服务 {#compatible-doh-services}
 
 - Cloudflare
 - Google
 - NextDNS
 - OpenDNS
 
-#### Incompatible DoH services
+#### 不兼容的 DoH 服务 {#incompatible-doh-services}
 
 - Mullvad
 - Yandex
@@ -228,43 +220,41 @@ The ARM64, x86, and CHR devices negotiate HTTP/2 when communicating with a DoH s
 
 ## Adlist
 
-Adlist is an integral component of network-level ad blocking, comprising a curated collection of domain names known for serving advertisements. This feature operates by utilizing Domain Name System (DNS) resolution to intercept A and AAAA requests to these domains. When a client device queries a DNS server for a domain listed on the adlist, the DNS resolution process is altered. Instead of returning the actual IP address of the ad-serving domain, the DNS server responds with the IP address 0.0.0.0. This effectively null-routes the request, as 0.0.0.0 is a non-routable meta-address used to denote an invalid, unknown, or non-applicable target. By redirecting ad-related requests in this manner, the adlist feature ensures that advertisement content is not loaded, enhancing network performance and improving the user experience by reducing unwanted ad traffic.
+Adlist 是网络级广告拦截的重要组成部分，包含一组经过筛选的域名，这些域名以投放广告而闻名。该功能通过利用域名系统（DNS）解析来拦截发往这些域名的 A 和 AAAA 请求。当客户端设备向 DNS 服务器查询 adlist 中列出的域名时，DNS 解析过程会发生改变。DNS 服务器不会返回广告投放域名的实际 IP 地址，而是响应 IP 地址 0.0.0.0。这实际上使该请求进入空路由，因为 0.0.0.0 是一个不可路由的元地址，用于表示无效、未知或不适用的目标。通过这种方式重定向与广告相关的请求，adlist 功能可确保广告内容不被加载，从而提升网络性能，并通过减少不需要的广告流量来改善用户体验。
 
 [Video: Adlist setup](http://youtube.com/watch?v=RMJnjyAOfLI)
 
 :::warning
-**Before configuring, increase the DNS cache as it's used to store adlist entries. If the limit is reached, an error in the DNS,error topic is printed "*adlist read: max cache size reached*"**
-
+**配置前，请增大 DNS 缓存，因为它用于存储 Adlist 条目。达到上限后，DNS,error 主题中会输出错误“*adlist read: max cache size reached*”**
 :::
 
 :::warning
-Adlist is stored on the device's internal memory. Ensure that there is enough free space to save the desired adlist.
-
+Adlist 存储在设备的内部存储器中。请确保有足够的可用空间来保存所需的 Adlist。
 :::
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| url | Used to specify the URL of an adlist. |
-| ssl-verify | Specifies whether to validate the SSL certificate of the Adlist URL server.   It will use the "/certificate" list to verify server validity. |
-| match-count | Count of matched DNS name requests. |
-| name-count | Count of DNS names imported from the Adlist. |
-| file | Used to specify a local file path from which to read adlist data. |
-| pause | Temporarily pause the use of all adlists. |
-| reload | Checks for updates for all lists, if updates are found, the list is updated, removing or adding entries as needed, the lists are not redownloaded in full when issuing a reload, instead only necessary updates are done. <br/><br/><strong>Important:</strong> It's not mandatory to use reload to update the lists, Adlist checks for new updates once every four hours. <br/><br/> |
+| url | 用于指定 Adlist 的 URL。 |
+| ssl-verify | 指定是否验证 Adlist URL 服务器的 SSL 证书。将使用“/certificate”列表验证服务器有效性。 |
+| match-count | 已匹配的 DNS 名称请求数。 |
+| name-count | 从 Adlist 导入的 DNS 名称数。 |
+| file | 用于指定读取 Adlist 数据的本地文件路径。 |
+| pause | 暂时暂停使用所有 Adlist。 |
+| reload | 检查所有列表的更新。如果发现更新，则更新列表，并根据需要删除或添加条目。发出 reload 时不会完整重新下载列表，而只会执行必要的更新。<br/><br/><strong>重要：</strong>并非必须使用 reload 更新列表，Adlist 每四小时检查一次是否有新更新。<br/><br/> |
 
-### Whitelist for Adlist
+### Adlist 白名单 {#whitelist-for-adlist}
 
-To exempt certain domains from Adlist, you need to create a static DNS FWD entry, for example, `/ip/dns/static/add name=bar.test type=FWD`, if such an entry is present, the query will be answered by the router if it has a relevant static DNS entry `/ip/dns/static/add name=bar.test type=A`, or alternatively, if no static rule is present, forwarded to the next DNS, either dynamic or one configured under `/ip/dns/set servers=`, FWD entries are supported by DoH as well.
+若要将某些域名从 Adlist 中豁免，需要创建静态 DNS FWD 条目，例如 `/ip/dns/static/add name=bar.test type=FWD`。如果存在此类条目，则当路由器具有相关的静态 DNS 条目 `/ip/dns/static/add name=bar.test type=A` 时，查询由路由器应答；或者，如果没有静态规则，则转发到下一个 DNS，该 DNS 可以是动态的，也可以是在 `/ip/dns/set servers=` 下配置的。DoH 同样支持 FWD 条目。
 
-### Configuration examples
+### 配置示例 {#configuration-examples}
 
-#### URL based adlist
+#### 基于 URL 的 adlist {#url-based-adlist}
 
 ```ros
 /ip/dns/adlist/add url=https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts ssl-verify=no
 ```
 
-To see how many domain names are present and matched, you can run:
+要查看存在并匹配的域名数量，可以运行：
 
 ```ros
 /ip/dns/adlist/print 
@@ -273,9 +263,9 @@ Flags: X - disabled
 
 ```
 
-#### Locally hosted adlist
+#### 本地托管的 adlist {#locally-hosted-adlist}
 
-To create your adlist, you can create a text file with the domains. Example:
+要创建 adlist，可以创建一个包含域名的文本文件。示例：
 
 ```
 0.0.0.0 example1.com
@@ -285,13 +275,12 @@ To create your adlist, you can create a text file with the domains. Example:
 ```
 
 :::info
-You can create the txt file on your PC, but it is also possible to create it in RouterOS, with the following commands
+你可以在 PC 上创建 txt 文件，但也可以在 RouterOS 中使用以下命令创建：
 
-"/file/add name=host.txt", and then you can run "/file/edit host.txt contents" after adding entries. Press "ctrl o" to save the entries.
-
+“/file/add name=host.txt”，然后添加条目后可以运行 “/file/edit host.txt contents”。按 “ctrl o” 保存条目。
 :::
 
-To add a file to adlist:
+要将文件添加到 adlist：
 
 ```ros
 /ip/dns/adlist/add file=host.txt
@@ -299,8 +288,7 @@ To add a file to adlist:
 ```
 
 :::info
-You can verify that the file is formatted correctly with `/ip/dns/adlist/print`, the results will show how many hostnames you have added, the hostname format must match the format given in the previous example.
-
+你可以使用 `/ip/dns/adlist/print` 验证文件格式是否正确，结果会显示已添加了多少个主机名；主机名格式必须与上一示例中给出的格式一致。
 :::
 
 ```ros
@@ -311,69 +299,67 @@ Flags: X - disabled
 
 ## Forwarders
 
-DNS Forwarders allows a user to configure a named DNS forwarder that can be used for static FWD entries as a *forward-to* value.
+DNS Forwarders 允许用户配置一个具名 DNS 转发器，可用作静态 FWD 条目的 *forward-to* 值。
 
-For each *Forwarder*, it is possible to configure multiple regular upstream and DoH servers. Configured *forwarder* servers will be used by round-robin algorithm - for each query, the next server will be used to resolve DNS name.
+每个 *Forwarder* 都可以配置多个常规上游服务器和 DoH 服务器。已配置的 *forwarder* 服务器将按轮询算法使用：对于每个查询，都会使用下一个服务器来解析 DNS 名称。
 
-### Forwarder configuration
+### Forwarder 配置 {#forwarder-configuration}
 
-In *`/ip/dns/forwarders`* section, *forwarders* can be added, modified or removed.
+在 *`/ip/dns/forwarders`* 部分中，可以添加、修改或删除 *forwarders*。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **name** (*string;* Default: ) | Forwarder name. |
-| **dns-servers** (*string*; Default: ) | An IP address or a DNS name of a domain name server. Can contain multiple records, for example, *dns-servers=1.1.1.1,8.8.8.8,local.dns* |
-| **doh-servers**(*string;* Default: ) | A URL of a DoH server. Can contain multiple records. |
-| **verify-doh-cert** (*yes* \| *no**;* Default: *yes*) | Specifies whether to validate the DoH server, when one is being used. It will use the "/certificate" list in order to verify server validity. |
+| **name**（*string；* 默认：） | Forwarder 名称。 |
+| **dns-servers**（*string*；默认：） | 域名服务器的 IP 地址或 DNS 名称。可包含多条记录，例如 *dns-servers=1.1.1.1,8.8.8.8,local.dns* |
+| **doh-servers**（*string；* 默认：） | DoH 服务器的 URL。可包含多条记录。 |
+| **verify-doh-cert**（*yes* \| *no**；* 默认：*yes*） | 指定在使用 DoH 服务器时是否验证该服务器。它会使用“/certificate”列表来验证服务器的有效性。 |
 
-### Configuration example
+### 配置示例 {#configuration-example}
 
-Configure/add a *forwarder*:
+配置/添加*转发器*：
 
 ```routeros
 /ip/dns/forwarders
 add dns-servers=1.1.1.1,local.dns doh-servers=https://dns.google/dns-query name=forwarder1
 ```
 
-Configure/add a static DNS FWD entry:
+配置/添加静态 DNS FWD 条目：
 
 ```routeros
 /ip/dns/static
 add forward-to=forwarder1 name=mikrotik.com type=FWD
 ```
 
-Now each time when a router receives a request to resolve [mikrotik.com](http://mikrotik.com), the request using a round-robin algorithm will be forwarded to *1.1.1.1*, *local.dns* or *Google DoH* server.
+现在，每当路由器收到解析 [mikrotik.com](http://mikrotik.com) 的请求时，该请求会使用轮询算法转发到 *1.1.1.1*、*local.dns* 或 *Google DoH* 服务器。
 
 ## mDNS
 
-RouterOS supports [Multicast DNS (mDNS)](https://datatracker.ietf.org/doc/html/rfc6762) for local network service discovery. By default, mDNS operates within a single subnet. The mDNS repeater feature allows extending mDNS functionality across different interfaces or VLANs using the "mdns-repeat-ifaces" property.
+RouterOS 支持 [Multicast DNS (mDNS)](https://datatracker.ietf.org/doc/html/rfc6762)，用于本地网络服务发现。默认情况下，mDNS 在单个子网内运行。mDNS 中继器功能允许通过“mdns-repeat-ifaces”属性将 mDNS 功能扩展到不同接口或 VLAN。
 
-### Impact of using mDNS Repeater
+### 使用 mDNS Repeater 的影响 {#impact-of-using-mdns-repeater}
 
-- Cross-Subnet Service Discovery: Devices on different subnets or VLANs can discover each other, enhancing the ability to find services (e.g., printers, file sharing).
-- Increased Network Traffic: mDNS repeater may increase multicast traffic, which could lead to congestion, especially in larger networks with many devices.
+- 跨子网服务发现：位于不同子网或 VLAN 的设备可以相互发现，从而更容易找到服务（例如打印机、文件共享）。
+- 网络流量增加：mDNS repeater 可能增加组播流量，在设备众多的大型网络中尤其容易导致拥塞。
 
-The mDNS repeater is commonly used with devices such as:
+mDNS repeater 常用于以下设备：
 
-- Apple Ecosystem (AirPrint, AirPlay).
-- Smart Home Devices (Thread, IoT).
-- Chromecast and Media Streaming.
-- Avahi (Linux/Unix).
+- Apple 生态（AirPrint、AirPlay）。
+- 智能家居设备（Thread、IoT）。
+- Chromecast 和媒体流播放。
+- Avahi（Linux/Unix）。
 
-To enable the mDNS repeater between interfaces, allowing devices connected to these interfaces to discover each other using mDNS, use the following command:
+要在接口之间启用 mDNS 中继，使连接到这些接口的设备能够通过 mDNS 相互发现，请使用以下命令：
 
 ```routeros
 /ip/dns/set mdns-repeat-ifaces=<interface1>,<interface2>
 ```
 
 :::info
-mDNS repeater requires multicast-capable interfaces (e.g., Ethernet, VLAN, bridge). Tunnel interfaces such as WireGuard are not supported.
+mDNS 中继需要支持组播的接口（例如 Ethernet、VLAN、bridge）。不支持 WireGuard 等隧道接口。
 
-Currently only IPv4 is supported.
-
+目前仅支持 IPv4。
 :::
 
 :::warning
-MikroTik mDNS Repeater is a local service intercepting multicast packets to rebroadcast them. It requires an "input" rule. mDNS multicast traffic does not traverse the "forward" chain. In case you have strict firewall rules protecting your router from local subnets, you must explicitly allow mDNS traffic before any drop - allowed to receive UDP port 5353 traffic on the "input" chain.
-
+MikroTik mDNS 中继是一项本地服务，会截获组播数据包并重新广播。它需要一条“input” 规则。mDNS 组播流量不会经过“forward” 链。如果防火墙规则较为严格，用于防止本地子网访问路由器，则必须在任何 drop 规则之前显式允许 mDNS 流量，即允许在“input” 链上接收 UDP 端口 5353 的流量。
 :::

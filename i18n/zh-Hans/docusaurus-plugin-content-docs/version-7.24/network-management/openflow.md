@@ -1,12 +1,12 @@
 ---
 title: "Openflow"
-description: 'RouterOS supports OpenFlow protocols 1.0 and 1.3 for SDN integration, enabling centralized traffic management via controller applications that access switch data paths. It includes basic statistics support and requires careful configuration to avoid disrupting regular networking when using OpenFlow-enabled interfaces.'
+description: "RouterOS 支持 OpenFlow 1.0 和 1.3 协议，用于 SDN 集成，可通过访问交换机数据路径的控制器应用实现集中式流量管理。它支持基本统计信息，并且在使用启用 OpenFlow 的接口时，需要谨慎配置，以免干扰常规网络。"
 tags:
   - 'openflow'
   - 'sdn'
 source: https://manual.mikrotik.com/docs/7.24/network-management/openflow
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T20:38:43.104Z"
+translated_at: "2026-12-13T21:08:49.953Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -201,7 +201,7 @@ Flags: I - inactive
 
 ```
 
-Statistics of the flows can be seen with the **`stats`** parameter:
+可以使用 **`stats`** 参数查看流的统计信息：
 
 ```routeros
 [admin@CCR2004_2XS_111] /openflow/flow>  print stats 
@@ -232,9 +232,9 @@ Columns: SWITCH, MATCH, BYTES, PACKETS, DURATION
 22 faucet   [ { inport=00000002 }; { ethsrc=dc2c6e46f893 }; { vlanvid=1064 } ]  10769      133  1m55s660ms
 ```
 
-## Statistics
+## 统计 {#statistics}
 
-Fastpath statistics can be seen from `/openflow/print fast-path`. We can see that in this example fast path is not functional due to the complexity of flows Faucet is installing.
+Fastpath 统计信息可从 `/openflow/print fast-path` 查看。从本例可以看出，由于 Faucet 正在安装的流较为复杂，快速路径无法正常工作。
 
 ```routeros
 [admin@CCR2004_2XS_111] /openflow> print fast-path 
@@ -242,7 +242,7 @@ Fastpath statistics can be seen from `/openflow/print fast-path`. We can see tha
     openflow-fast-path-bytes: 0 0
 ```
 
-Port statistics can be seen from the `/openflow/port` menu
+端口统计信息可从 `/openflow/port` 菜单查看
 
 ```routeros
 [admin@CCR2004_2XS_111] /openflow/port> print stats
@@ -254,100 +254,100 @@ Columns: INTERFACE, PORT-ID, RX-BYTES, TX-BYTES, RX-PACKETS, TX-PACKETS
 
 ## Reference
 
-### General
+### 常规 {#general}
 
-**Sub-menu:** `/openflow`
+**子菜单：** `/openflow`
 
-This menu lists the configuration of OpenFlow clients.
+此菜单列出 OpenFlow 客户端的配置。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **certificate** (*name*) | Name of the certificate from the certificate list. Used together with the `verify-peer` parameter. |
-| **controllers** (*list of [protocol/address/port]*) | Configuration of the connection to the controller. Supported protocols are **tcp** and **tls**. Example: tcp/1.2.3.4/6654 |
-| **datapath-id** (*number/mac*) | Datapath ID consisting of two parts (integer number [0..65535] and MAC address) separated by a slash. |
-| **name** (*string*) | Reference name of the entry |
+| **certificate** (*name*) | 证书列表中证书的名称。与 `verify-peer` 参数配合使用。 |
+| **controllers** (*list of [protocol/address/port]*) | 与控制器连接的配置。支持的协议为 **tcp** 和 **tls**。示例：tcp/1.2.3.4/6654 |
+| **datapath-id** (*number/mac*) | 数据路径 ID 由两部分组成（整数 [0..65535] 和 MAC 地址），两部分之间以斜杠分隔。 |
+| **name** (*string*) | 条目的引用名称 |
 | ****passive-port**** (*disabled \| integer [1..65535]*) |  |
-| **verify-peer** (*if-cert-present \| none \| required*) | Verify peer's identity using certificates |
-| ****version**** (*1 \| 1.3 \| default*) | Version of the OpenFlow standard to be used. |
+| **verify-peer** (*if-cert-present \| none \| required*) | 使用证书验证对端身份 |
+| ****version**** (*1 \| 1.3 \| default*) | 要使用的 OpenFlow 标准版本。 |
 
-#### Read-Only Parameters
+#### 只读参数 {#read-only-parameters}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **openflow-fast-path-bytes** (*integer*) | Number of bytes set to fastpath |
-| **openflow-fast-path-packets** (*integer*) | Number of packets sent to fastpath |
+| **openflow-fast-path-bytes** (*integer*) | 设置为 fastpath 的字节数 |
+| **openflow-fast-path-packets** (*integer*) | 发送到 fastpath 的数据包数 |
 
 ### Flows
 
-**Sub-menu:** `/openflow/flow`
+**子菜单：** `/openflow/flow`
 
-This menu lists installed flows responsible for packet forwarding between openflow ports.
+此菜单列出已安装的流，这些流负责在 openflow 端口之间转发数据包。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **actions** (*string*) | Action string |
-| **bytes** (*integer*) | Number of bytes matched by the rule |
+| **actions** (*string*) | 动作字符串 |
+| **bytes** (*integer*) | 该规则匹配的字节数 |
 | **duration** (*time*) |  |
 | **inactive** (*yes \| no*) |  |
-| **info** (*string*) | Info string |
-| **match** (*string*) | Matcher rule string |
-| **packets** (*integer*) | Number of packets matched by the rule |
-| **switch** (*name*) | Controller name that installed the rule |
-| **table-id** (*integer*) | ID of the table where the rule is located |
+| **info** (*string*) | 信息字符串 |
+| **match** (*string*) | 匹配器规则字符串 |
+| **packets** (*integer*) | 该规则匹配的数据包数 |
+| **switch** (*name*) | 安装该规则的控制器名称 |
+| **table-id** (*integer*) | 该规则所在表的 ID |
 | **version** (*integer*) |  |
 
 ### Groups
 
-**Sub-menu:** `/openflow/group`
+**子菜单：** `/openflow/group`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **bucket-count** () |  |
 | **bucket-stats** () |  |
 | **buckets** () |  |
-| **bytes** (*integer*) |  |
-| **duration** (*time*) |  |
-| **flow-count** (*integer*) |  |
-| **id** (*integer*) |  |
-| **inactive** (*yes \| no*) |  |
-| **packets** (*integer*) |  |
-| **switch** (*name*) |  |
+| **bytes**（*integer*） |  |
+| **duration**（*time*） |  |
+| **flow-count**（*integer*） |  |
+| **id**（*integer*） |  |
+| **inactive**（*yes \| no*） |  |
+| **packets**（*integer*） |  |
+| **switch**（*name*） |  |
 | **type** () |  |
 
 ### Meter
 
-**Sub-menu:** `/openflow/meter`
+**子菜单：** `/openflow/meter`
 
- The sub-menu displays installed traffic meters by the controller. Meters allow the rate-monitoring before the output and apply action instructions.
+ 该子菜单显示控制器已安装的流量计量表。计量表用于在输出前进行速率监控，并执行动作指令。
 
 | Property | Description |
 | :-- | :-- |
 | **band-count** () |  |
 | **bands** () |  |
-| **bytes** (*integer*) | Number of accounted bytes |
+| **bytes** (*integer*) | 已统计的字节数 |
 | **duration** (*time*) |  |
 | **id** (*integer*) |  |
 | **inactive** (*yes \| no*) |  |
-| **packets** (*integer*) | Number of accounted packets |
-| **switch** (*name*) | Controller name that installed the rule |
+| **packets** (*integer*) | 已统计的数据包数 |
+| **switch** (*name*) | 安装该规则的控制器名称 |
 
 ### Ports
 
-**Sub-menu:** `/openflow/port`
+**子菜单：** `/openflow/port`
 
-This menu lists the ports controlled by OpenFlow.
-
-| Property | Description |
-| :-- | :-- |
-| **interface** (*name*) | Name of the interface to be controlled by OpenFlow |
-| **port-id** (*integer*) | Port ID used to identify the interface in flow rules |
-| **switch** (*name*) | Name of the switch that will be able to control the port. |
-
-#### Read-Only Parameters
+该菜单列出由 OpenFlow 控制的端口。
 
 | Property | Description |
 | :-- | :-- |
-| **rx-bytes** (*integer*) | Amount of bytes received on the interface |
-| **rx-packets** (*integer*) | Number of packets received on the interface |
-| **tx-bytes** (*integer*) | Amount of bytes transmitted on the interface |
-| **tx-packets** (*integer*) | Number of packets transmitted on the interface |
+| **interface** (*name*) | 由 OpenFlow 控制的接口名称 |
+| **port-id** (*integer*) | 用于在流规则中标识该接口的端口 ID |
+| **switch** (*name*) | 能够控制该端口的交换机名称。 |
+
+#### 只读参数 {#read-only-parameters-1}
+
+| 属性 | 说明 |
+| :-- | :-- |
+| **rx-bytes** (*integer*) | 接口上接收的字节数 |
+| **rx-packets** (*integer*) | 接口上接收的数据包数 |
+| **tx-bytes** (*integer*) | 接口上发送的字节数 |
+| **tx-packets** (*integer*) | 接口上发送的数据包数 |
