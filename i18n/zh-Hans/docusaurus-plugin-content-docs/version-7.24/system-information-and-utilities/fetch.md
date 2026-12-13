@@ -1,11 +1,11 @@
 ---
 title: "Fetch"
-description: 'Fetch is a RouterOS utility for transferring files via HTTP, HTTPS, FTP, TFTP, and SFTP with configurable authentication, compression, redirects, and variable storage options. It supports both download/upload modes and VRF integration for targeted transfers.'
+description: "Fetch 是 RouterOS 的文件传输工具，可通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 传输文件，并支持可配置的身份验证、压缩、重定向和变量存储选项。它同时支持下载和上传模式，并集成 VRF 以实现定向传输。"
 tags:
   - 'fetch'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/fetch
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:07:17.937Z"
+translated_at: "2026-12-13T22:36:41.953Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -48,19 +48,19 @@ Fetch 是 RouterOS 的控制台工具，用于复制文件并执行基于 HTTP �
 
 ## 配置示例 {#configuration-examples}
 
-The following example shows how to copy the file with filename "conf.rsc" from a device with ip address 192.168.88.2 by FTP protocol and save it as a file with filename "123.rsc". User and password are needed to log in to the device.
+以下示例演示如何通过 FTP 协议从 IP 地址为 192.168.88.2 的设备复制文件名为“conf.rsc”的文件，并将其保存为文件名为“123.rsc”的文件。登录该设备需要用户名和密码。
 
 ```ros
 [admin@MikroTik] /tool> fetch address=192.168.88.2 src-path=conf.rsc user=admin mode=ftp password=123 dst-path=123.rsc port=21 host="" keep-result=yes
 ```
 
-Example to upload a file to another router:
+将文件上传到另一台路由器的示例：
 
 ```ros
 [admin@MikroTik] /tool> fetch address=192.168.88.2 src-path=conf.rsc user=admin mode=ftp password=123 dst-path=123.rsc upload=yes
 ```
 
-Another file download example that demonstrates the usage of the url property.
+另一个文件下载示例，演示 url 属性的用法。
 
 ```ros
 [admin@MikroTik] /> /tool/fetch url="https://www.mikrotik.com/img/netaddresses2.pdf" mode=http
@@ -72,13 +72,13 @@ Another file download example that demonstrates the usage of the url property.
  5 netaddresses2.pdf        .pdf file             11547                2010-06-01 11:59:51
 ```
 
-You can run /tool fetch through a specific VRF by appending the VRF name after an “@” symbol:
+可以通过在“@”符号后追加 VRF 名称，让 /tool fetch 在特定 VRF 中运行：
 
-* In the URL – ```url="http://192.168.88.2@vrf1/…"``` (works for HTTP/HTTPS, not for SFTP).
-* In the address property – ```address=192.168.88.2@vrf1```
-* As a separate address parameter –  ```address=@vrf1``` combined with a URL that supplies the IP.
+* 在 URL 中 – ```url="http://192.168.88.2@vrf1/…"```（适用于 HTTP/HTTPS，不适用于 SFTP）。
+* 在 address 属性中 – ```address=192.168.88.2@vrf1```
+* 作为单独的 address 参数 –  ```address=@vrf1```，与提供 IP 的 URL 组合使用。
 
-Address property can be combined with VRF and separated with "@" (`address=192.168.88.2@vrf1`) or simply as address parameter with "@" symbol before the VRF name as in the example (uses the address from the URL and combines it with the VRF name from the address parameter):
+address 属性可与 VRF 组合，并用“@”分隔（`address=192.168.88.2@vrf1`），也可直接作为 address 参数，在 VRF 名称前加上“@”符号，如示例所示（使用 URL 中的地址，并与 address 参数中的 VRF 名称组合）：
 
 ```ros
 [admin@MikroTik] /> /tool/fetch url="sftp://192.168.88.2" address=@test src-path=test.txt user=admin password="" upload=yes
@@ -86,15 +86,15 @@ Address property can be combined with VRF and separated with "@" (`address=192.1
   status: finished
 ```
 
-### Sending information to a remote host
+### 向远程主机发送信息 {#sending-information-to-a-remote-host}
 
-It is possible to use an HTTP POST request to send information to a remote server that is prepared to accept it. In the following example, we send geographic coordinates to a PHP page:
+可以使用 HTTP POST 请求向已准备好接收信息的远程服务器发送信息。以下示例将地理坐标发送到 PHP 页面：
 
 ```ros
 /tool/fetch http-method=post http-header-field="Content-Type:application/json" http-data="{\"lat\":\"56.12\",\"lon\":\"25.12\"}" url="https://testserver.lv/index.php"    
 ```
 
-In this example, the data is uploaded as a file. Important note, since variable data comes from a file, a file can only be up to 4KB in size. This is a limitation of RouterOS variables.
+在此示例中，数据以文件形式上传。重要提示：由于变量数据来自文件，文件大小最大只能为 4KB。这是 RouterOS 变量的限制。
 
 ```ros
 /export file=export.rsc
@@ -105,13 +105,13 @@ In this example, the data is uploaded as a file. Important note, since variable 
 /tool/fetch mode=https http-method=put http-data=$data url=$url
 ```
 
-### Return value to a variable
+### 将返回值保存到变量 {#return-value-to-a-variable}
 
-It is possible to save the result of the fetch command to a variable.
+可以将 Fetch 命令的结果保存到变量中。
 
 #### Example 1
 
-It's possible to trigger a certain action based on the result that an HTTP page returns. You can find a very simple example below that disables **ether2** whenever a PHP page returns "0":
+可以根据 HTTP 页面返回的结果触发特定操作。下面的示例非常简单：每当 PHP 页面返回“0”时，就会禁用 **ether2**：
 
 ```ros
 {
@@ -128,7 +128,7 @@ It's possible to trigger a certain action based on the result that an HTTP page 
 
 #### Example 2
 
-In case fetch fails, it is possible to access the error code ("code") and returned HTTP headers ("http-headers").
+如果 Fetch 失败，可以访问错误码（“code”）和返回的 HTTP 标头（“http-headers”）。
 
 ```ros
 :onerror err,attr in={ /tool/fetch http://127.0.0.1/error as-value} do={:put $err;:put ($attr->"code");:put ($attr->"http-headers")}

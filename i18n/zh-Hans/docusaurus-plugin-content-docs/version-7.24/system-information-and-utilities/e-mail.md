@@ -1,16 +1,17 @@
 ---
-title: "E-mail"
-description: 'The E-mail tool in RouterOS enables sending emails directly from the device using SMTP with plain authentication or TLS encryption, supporting scheduled backups and customizable email content. It allows configuration of SMTP servers, authentication details, encryption settings, and attachment handling through the `/tool/e-mail` submenu.'
+title: "电子邮件"
+description: "RouterOS 中的电子邮件工具支持通过 SMTP 使用明文认证或 TLS 加密直接从设备发送电子邮件，并支持定时备份和自定义邮件内容。通过 `/tool/e-mail` 子菜单，可以配置 SMTP 服务器、认证详细信息、加密设置和附件处理。"
 tags:
   - 'email'
   - 'smtp'
   - 'tls'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/e-mail
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:07:17.937Z"
+translated_at: "2026-12-13T22:36:41.953Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "电子邮件"
 ---
 
 E-mail 工具是 RouterOS 内置的实用工具，可让路由器直接从设备发送电子邮件。它可以按计划自动将配置备份和导出文件发送给网络管理员。
@@ -63,17 +64,17 @@ Send 命令包含以下参数：
 
 ---
 
-## Basic examples
+## 基本示例 {#basic-examples}
 
-**This example will show how to send an email with configuration export every 24 hours.**
+**本示例演示如何每 24 小时通过电子邮件发送一次配置导出。**
 
-1. Configure SMTP server.
+1. 配置 SMTP 服务器。
 
 ```ros
 [admin@MikroTik] /tool/e-mail> set server=10.1.1.1 port=25 from="router@mydomain.com"
 ```
 
-1. Add a new script named "export-send":
+1. 添加名为“export-send”的新脚本：
 
 ```ros
 /export file=export 
@@ -81,21 +82,21 @@ Send 命令包含以下参数：
 body="$[/system/clock/get date] configuration file" file=export.rsc
 ```
 
-1. Add scheduler to run our script.
+1. 添加调度器以运行脚本。
 
 ```ros
 /system/scheduler/add on-event="export-send" start-time=00:00:00 interval=24h
 ```
 
-**Send e-mail to a server using TLS/SSL encryption.**
+**使用 TLS/SSL 加密向服务器发送电子邮件。**
 
 :::info
-Google Mail does not allow third-party devices to authenticate using a standard Gmail password. An App password must be generated and used instead.
+Google Mail 不允许第三方设备使用标准 Gmail 密码进行身份验证。必须改为生成并使用应用专用密码。
 
-To generate an App password, navigate to **Security > How you sign in to Google**, enable 2-Step Verification, then generate an App password. Use the generated value in the `set password=mypassword` setting shown below.
+要生成应用专用密码，请转到 **Security > How you sign in to Google**，启用两步验证，然后生成应用专用密码。在下方所示的 `set password=mypassword` 设置中使用生成的值。
 :::
 
-1. Configure the client to connect to the correct server.
+1. 配置客户端以连接到正确的服务器。
 
 ```ros
 /tool/e-mail 
@@ -107,7 +108,7 @@ set user=myuser
 set password=mypassword
 ```
 
-1. Send an e-mail using the send command.
+1. 使用 send 命令发送电子邮件。
 
 ```ros
 /tool/e-mail/send to=myuser@anotherdomain.com subject="email test" body="email test" 

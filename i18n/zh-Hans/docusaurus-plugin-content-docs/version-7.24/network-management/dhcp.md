@@ -5,7 +5,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dhcp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:07:17.937Z"
+translated_at: "2026-12-13T22:36:41.953Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -452,118 +452,115 @@ DHCP Server 需要真实接口来接收原始以太网数据包。如果接口�
 
 ### DHCP Server 属性 {#dhcp-server-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **add-arp** (*yes \| no*; Default: **no**) | Whether to add a dynamic ARP entry. If set to **no** either ARP mode should be enabled on that interface or static ARP entries should be administratively defined in *`/ip/arp`* submenu. |
-| **add-dns-entries** (*yes \| no*; Default: **no**) | When set to **yes**, the DHCP server automatically creates dynamic DNS A records for each lease using the client's hostname. The hostname is taken from DHCP option 12 sent by the client. The resulting FQDN is formed by appending **add-dns-entries-suffix** (or the **domain** from the DHCP network configuration if no suffix is set) to the hostname. |
-| **add-dns-entries-suffix** (*string*; Default: **""**) | Suffix appended to the hostname when creating dynamic DNS entries. For example, if set to `example.lan` and the client hostname is `laptop`, the DNS entry `laptop.example.lan` will be created. If left empty, the **domain** value from the DHCP network configuration is used instead. |
-| **address-pool** (*string \| static-only*; Default: **static-only**) | IP pool, from which to take IP addresses for the clients. If set to **static-only**, then only the clients that have a static lease (added in the lease submenu) will be allowed. |
-| **allow-dual-stack-queue** (*yes \| no*; Default: **yes**) | Creates a single simple queue entry for both IPv4 and IPv6 addresses, and uses the MAC address and DUID for identification. Requires IPv6 DHCP Server to have this option enabled as well to work properly. |
-| **always-broadcast** (*yes \| no*; Default: **no**) | Changes whether to force broadcast DHCP replies: <br/><ul><li>no - replies are sent based on the client's broadcast flag. If the server sends three consecutive offers, the third and fourth offer will be sent as a broadcast;</li><li>yes - replies are always broadcasted even when the client has not specified the broadcast flag.</li></ul> |
-| **authoritative** (*after-10sec-delay \| after-2sec-delay \| yes \| no*; Default: **yes**) | Option changes the way a server responds to DHCP requests:<ul><li>yes - replies to clients' requests for an address that is not available from this server, DHCP server will send a negative acknowledgment (DHCPNAK);</li><li>no - DHCP server ignores clients' requests for addresses that are not available from this server;</li></ul><ul><li>after-10sec-delay - requests with "secs &lt; 10" will be processed as in "no" setting case and requests with "secs &gt;= 10" will be processed as in "yes" case;</li></ul><ul><li>after-2sec-delay - requests with "secs &lt; 2" will be processed as in "no" setting case and requests with "secs &gt;= 2" will be processed as in "yes" case;</li></ul><br/>If all requests with "secs &lt; x" should be ignored, then <strong>delay-threshold=x</strong> setting should be used. |
-| **bootp-lease-time** (*forever \| lease-time \| time*; Default: **forever**) | Accepts two predefined options or time value:<ul><li>forever - lease never expires</li><li>lease-time - use time from lease-time parameter</li></ul> |
-| **bootp-support** (*none \| static \| dynamic*; Default: **static**) | Support for BOOTP clients:<ul><li>none - do not respond to BOOTP requests</li><li>static - offer only static leases to BOOTP clients</li><li>dynamic - offer static and dynamic leases for BOOTP clients</li></ul> |
-| **client-mac-limit** (*integer \| unlimited*; Default: **unlimited**) | Specifies whether to limit a specific number of clients per single MAC address or leave unlimited. Note that this setting should not be used in relay setups. |
-| **conflict-detection** (*yes \| no*; Default: **yes**) | Allows disabling/enabling conflict detection. If the option is enabled, then whenever the server tries to assign a lease it will send ICMP and ARP messages to detect whether such an address in the network already exists. If any of the above get a reply address is considered already used. |
-| **delay-threshold** (*time \| none*; Default: **none**) | If the secs field in the DHCP packet is smaller than the delay threshold, then this packet is ignored. If set to **none** - there is no threshold (all DHCP packets are processed) |
-| **dhcp-option-set** (*name \| none*; Default: **none**) | Use a custom set of DHCP options defined in the option sets menu. |
-| **dynamic-lease-identifiers** (*list of client-id, client-mac, opt-82*; Default: **client-id,client-mac**) | Specifies which parameters to use and store when generating a dynamic DHCP lease. |
-| **insert-queue-before** (*bottom \| first \| name*; Default: **first**) | Specifies where to place dynamic simple queue entries for static DHCP leases with a rate-limit parameter set. |
-| **interface** (*string*; Default: ) | The interface on which the DHCP server will be running. |
-| **lease-script** (*string*; Default: **""**) | A script that will be executed after a lease is assigned or de-assigned. Internal "global" variables that can be used in the script:<ul><li>leaseBound - set to "1" if bound, otherwise set to "0"</li><li>leaseServerName - DHCP server name</li><li>leaseActMAC - active mac address</li><li>leaseActIP - active IP address</li><li>lease-agent-circuit-id - lease agent circuit ID</li><li>lease-agent-remote-id - lease agent remote ID</li><li>lease-hostname - client hostname</li><li>lease-options - array of options sent to client</li></ul> |
-| **lease-time** (*time*; Default: **30m**) | The time that a client may use the assigned address. The client will try to renew this address after half of this time and will request a new address after the time limit expires. |
-| **name** (*string*; Default: ) | Reference name |
-| **parent-queue** (*string \| none*; Default: **none**) | A dynamically created queue for this lease will be configured as a child queue of the specified parent queue. |
-| **relay** (*IP*; Default: **0.0.0.0**) | The IP address of the relay this DHCP server should process requests from:<ul><li>0.0.0.0 - the DHCP server will be used only for direct requests from clients (no DHCP relay allowed)</li><li>255.255.255.255 - the DHCP server should be used for any incoming request from a DHCP relay except for those, which are processed by another DHCP server that exists in the <code><code>/ip/dhcp-server</code></code> submenu.</li></ul> |
-| **server-address** (*IP*; Default: **0.0.0.0**) | The IP address of the server to use in the next step of the client's bootstrap process (for example, to assign a specific server address in case several addresses are assigned to the interface) |
-| **support-broadband-tr101** (*yes \| no*; Default: **no**) | Enables or disables the inclusion of additional Option 82 suboptions (e.g. 0x81 actual upstream, 0x82 actual downstream) in RADIUS Access-Request and Accounting-Request messages as described in RFC 4679 and Broadband Forum TR-101. <br/> When enabled, the DHCP server includes specific suboptions under DHCP Option 82 (Relay Agent Information) that are used by RADIUS servers to identify subscriber line parameters in broadband access networks, especially those based on DSL infrastructure. <br/> This property only has an effect when <code>use-radius</code> is set to <code>yes</code> or <code>accounting</code>. |
-| **use-framed-as-classless** (*yes \| no*; Default: **yes**) | Forward RADIUS Framed-Route as a DHCP Classless-Static-Route to DHCP-client. Whenever both Framed-Route and Classless-Static-Route are received, Classless-Static-Route is preferred. |
-| **use-radius** (*yes \| no \| accounting*; Default: **no**) | Whether to use RADIUS server:<ul><li>no - do not use RADIUS;</li><li>yes - use RADIUS for accounting and lease;</li><li>accounting - use RADIUS for accounting only.</li></ul> |
-| **use-reconfigure** (*yes \| no*; Default: **no**) | Allows the server to send Reconfigure (*forcerenew*) messages to clients, prompting them to renew their configuration without waiting for their lease to expire. |
-| **address-lists** (*string*; Default: **none**) | Address list to which the address will be added if the lease is bound. |
+| **add-arp** (*yes \| no*；默认值：**no**) | 是否添加动态 ARP 条目。如果设置为 **no**，则必须在该接口上启用某个 ARP 模式，或者在 *`/ip/arp`* 子菜单中以管理员方式定义静态 ARP 条目。 |
+| **add-dns-entries** (*yes \| no*；默认值：**no**) | 设置为 **yes** 时，DHCP Server 会使用客户端的主机名为每个租约自动创建动态 DNS A 记录。主机名取自客户端发送的 DHCP option 12。最终的 FQDN 由主机名追加 **add-dns-entries-suffix**（若未设置后缀，则使用 DHCP 网络配置中的 **domain**）构成。 |
+| **add-dns-entries-suffix** (*string*；默认值：**""**) | 创建动态 DNS 条目时追加到主机名后的后缀。例如，若设置为 `example.lan` 且客户端主机名为 `laptop`，则会创建 DNS 条目 `laptop.example.lan`。若留空，则改用 DHCP 网络配置中的 **domain** 值。 |
+| **address-pool** (*string \| static-only*；默认值：**static-only**) | IP 地址池，从中为客户端分配 IP 地址。如果设置为 **static-only**，则只允许拥有静态租约（在 lease 子菜单中添加）的客户端。 |
+| **allow-dual-stack-queue** (*yes \| no*；默认值：**yes**) | 为 IPv4 和 IPv6 地址创建单个 simple queue 条目，并使用 MAC 地址和 DUID 进行标识。需要 IPv6 DHCP Server 也启用此选项才能正常工作。 |
+| **always-broadcast** (*yes \| no*；默认值：**no**) | 更改是否强制以广播方式发送 DHCP 回复：<br/><ul><li>no - 根据客户端的广播标志发送回复。如果服务器连续发送三次 offer，则第三次和第四次 offer 将以广播方式发送；</li><li>yes - 即使客户端未指定广播标志，回复也始终以广播方式发送。</li></ul> |
+| **authoritative** (*after-10sec-delay \| after-2sec-delay \| yes \| no*；默认值：**yes**) | 该选项改变服务器响应 DHCP 请求的方式：<ul><li>yes - 对于客户端请求的、本服务器无法提供的地址，DHCP Server 将发送否定确认（DHCPNAK）；</li><li>no - DHCP Server 忽略客户端请求的、本服务器无法提供的地址；</li></ul><ul><li>after-10sec-delay - “secs &lt; 10”的请求按“no”设置的情况处理，“secs &gt;= 10”的请求按“yes”的情况处理；</li></ul><ul><li>after-2sec-delay - “secs &lt; 2”的请求按“no”设置的情况处理，“secs &gt;= 2”的请求按“yes”的情况处理；</li></ul><br/>如果需要忽略所有“secs &lt; x”的请求，则应使用 <strong>delay-threshold=x</strong> 设置。 |
+| **bootp-lease-time** (*forever \| lease-time \| time*；默认值：**forever**) | 接受两个预定义选项或时间值：<ul><li>forever - 租约永不过期</li><li>lease-time - 使用 lease-time 参数中的时间</li></ul> |
+| **bootp-support** (*none \| static \| dynamic*；默认值：**static**) | 对 BOOTP 客户端的支持：<ul><li>none - 不响应 BOOTP 请求</li><li>static - 仅向 BOOTP 客户端提供静态租约</li><li>dynamic - 为 BOOTP 客户端提供静态和动态租约</li></ul> |
+| **client-mac-limit** (*integer \| unlimited*；默认值：**unlimited**) | 指定是否限制每个 MAC 地址的客户端数量，或保持不限制。注意，此设置不应在 relay 部署中使用。 |
+| **conflict-detection** (*yes \| no*；默认值：**yes**) | 允许禁用/启用冲突检测。如果启用该选项，则每当服务器尝试分配租约时，都会发送 ICMP 和 ARP 消息以检测网络中是否已存在该地址。如果上述任一消息得到回复，则认为该地址已被使用。 |
+| **delay-threshold** (*time \| none*；默认值：**none**) | 如果 DHCP 数据包中的 secs 字段小于延迟阈值，则忽略该数据包。如果设置为 **none**，则没有阈值（处理所有 DHCP 数据包） |
+| **dhcp-option-set** (*name \| none*；默认值：**none**) | 使用在 option sets 菜单中定义的自定义 DHCP 选项集。 |
+| **dynamic-lease-identifiers** (*list of client-id, client-mac, opt-82*；默认值：**client-id,client-mac**) | 指定在生成动态 DHCP 租约时使用和存储哪些参数。 |
+| **insert-queue-before** (*bottom \| first \| name*；默认值：**first**) | 指定将设置了 rate-limit 参数的静态 DHCP 租约的动态 simple queue 条目放置在何处。 |
+| **interface** (*string*；默认值：) | 运行 DHCP Server 的接口。 |
+| **lease-script** (*string*；默认值：**""**) | 在分配或解除租约后执行的脚本。脚本中可使用的内部“全局”变量：<ul><li>leaseBound - 绑定为“1”，否则为“0”</li><li>leaseServerName - DHCP Server 名称</li><li>leaseActMAC - 活动 MAC 地址</li><li>leaseActIP - 活动 IP 地址</li><li>lease-agent-circuit-id - 租约代理 circuit ID</li><li>lease-agent-remote-id - 租约代理 remote ID</li><li>lease-hostname - 客户端主机名</li><li>lease-options - 发送给客户端的选项数组</li></ul> |
+| **lease-time** (*time*；默认值：**30m**) | 客户端可以使用所分配地址的时间。客户端将在此时间过半后尝试续约该地址，并在时间限制到期后请求新地址。 |
+| **name** (*string*；默认值：) | 引用名称 |
+| **parent-queue** (*string \| none*；默认值：**none**) | 为此租约动态创建的队列将配置为指定父队列的子队列。 |
+| **relay** (*IP*；默认值：**0.0.0.0**) | 此 DHCP Server 应处理其请求的 relay 的 IP 地址：<ul><li>0.0.0.0 - DHCP Server 仅用于客户端的直接请求（不允许 DHCP Relay）</li><li>255.255.255.255 - 除了由 <code><code>/ip/dhcp-server</code></code> 子菜单中存在的其他 DHCP Server 处理的请求外，DHCP Server 应用于来自 DHCP Relay 的任何传入请求。</li></ul> |
+| **server-address** (*IP*；默认值：**0.0.0.0**) | 在客户端引导过程的下一步中使用的服务器 IP 地址（例如，在接口分配了多个地址的情况下，指定特定的服务器地址） |
+| **support-broadband-tr101** (*yes \| no*；默认值：**no**) | 按照 RFC 4679 和 Broadband Forum TR-101 所述，启用或禁用将附加的 Option 82 子选项（例如 0x81 实际上行、0x82 实际下行）包含在 RADIUS Access-Request 和 Accounting-Request 消息中。<br/> 启用后，DHCP Server 会在 DHCP Option 82（Relay Agent Information）下包含特定子选项，供 RADIUS 服务器识别宽带接入网络（尤其是基于 DSL 基础设施的网络）中的用户线路参数。<br/> 此属性仅在 <code>use-radius</code> 设置为 <code>yes</code> 或 <code>accounting</code> 时生效。 |
+| **use-framed-as-classless** (*yes \| no*；默认值：**yes**) | 将 RADIUS Framed-Route 作为 DHCP Classless-Static-Route 转发给 DHCP 客户端。当同时收到 Framed-Route 和 Classless-Static-Route 时，优先使用 Classless-Static-Route。 |
+| **use-radius** (*yes \| no \| accounting*；默认值：**no**) | 是否使用 RADIUS 服务器：<ul><li>no - 不使用 RADIUS；</li><li>yes - 使用 RADIUS 进行计费和租约管理；</li><li>accounting - 仅使用 RADIUS 进行计费。</li></ul> |
+| **use-reconfigure** (*yes \| no*；默认值：**no**) | 允许服务器向客户端发送 Reconfigure（*forcerenew*）消息，提示客户端续约其配置而无需等待租约到期。 |
+| **address-lists** (*string*；默认值：**none**） | 租约绑定后要将地址添加到的地址列表。 |
 
-:::info[DNS zone requirement for dynamic DNS entries]
-When **add-dns-entries** is set to `yes`, the DHCP server creates a dynamic DNS record for each lease using the client's hostname. The domain used for these records is taken from the **add-dns-entries-suffix** parameter, or falls back to the **domain** value set in the DHCP network configuration (`/ip/dhcp-server/network`). This domain must already exist as a zone in the DNS static entries (`/ip/dns/static`) or be handled by the router's DNS service. The DHCP server does not create the parent zone automatically.
-
+:::info[动态 DNS 条目的 DNS 区域要求]
+当 **add-dns-entries** 设置为 `yes` 时，DHCP Server 会使用客户端的主机名为每个租约创建动态 DNS 记录。这些记录使用的域取自 **add-dns-entries-suffix** 参数，或回退到 DHCP 网络配置（`/ip/dhcp-server/network`）中设置的 **domain** 值。该域必须已在 DNS 静态条目（`/ip/dns/static`）中存在，或由路由器的 DNS 服务处理。DHCP Server 不会自动创建父区域。
 :::
 
 ### Leases
 
-**Sub-menu:** `/ip/dhcp-server/lease`
+**子菜单：** `/ip/dhcp-server/lease`
 
-The DHCP server lease submenu is used to monitor and manage server leases. The issued leases are shown here as dynamic entries. You can also add static leases to issue a specific IP address to a particular client (identified by MAC address).
+DHCP Server 租约子菜单用于监控和管理服务器租约。已发出的租约在此显示为动态条目。您也可以添加静态租约，为特定客户端（由 MAC 地址标识）分配特定的 IP 地址。
 
-Generally, the DHCP lease is allocated as follows:
+通常，DHCP 租约的分配过程如下：
 
-- An unused lease is in the "waiting" state.
-- If a client asks for an IP address, the server chooses one.
-- If the client receives a statically assigned address, the lease becomes offered, and then bound with the respective lease time.
-- If the client receives a dynamic address (taken from an IP address pool), the router sends a ping packet and waits for an answer for 0.5 seconds. During this time, the lease is marked testing.
-- In the case where the address does not respond, the lease becomes offered and then bound with the respective lease time.
-- In other cases, the lease becomes busy for the lease time (there is a command to retest all busy addresses), and the client's request remains unanswered (the client will try again shortly).
+- 未使用的租约处于“waiting”状态。
+- 当客户端请求 IP 地址时，服务器会选择一个地址。
+- 如果客户端获得静态分配的地址，租约将变为 offered，然后按相应的租约时间进入 bound 状态。
+- 如果客户端获得动态地址（从 IP 地址池中获取），路由器会发送一个 Ping 数据包，并等待应答 0.5 秒。在此期间，租约被标记为 testing。
+- 如果该地址无响应，租约将变为 offered，然后按相应的租约时间进入 bound 状态。
+- 在其他情况下，租约将在租约时间内处于 busy 状态（有命令可重新测试所有 busy 地址），而客户端请求仍得不到应答（客户端稍后会重试）。
 
-A client may free the leased address. The dynamic lease is removed, and the allocated address is returned to the address pool. But the static lease becomes busy until the client reacquires the address.
+客户端可以释放已租用的地址。动态租约会被移除，已分配的地址会返回地址池。但静态租约将变为 busy，直到客户端重新获取该地址。
 
 :::warning
-IP addresses assigned statically are not probed!
-
+静态分配的 IP 地址不会被探测！
 :::
 
 | Property | Description |
 | :-- | :-- |
-| **address** (*IP*; Default: **0.0.0.0**) | Specify IP address (or ip pool) for static lease. If set to **0.0.0.0** - a pool from the DHCP server will be used |
-| **address-lists** (*string*; Default: **none**) | Address list to which address will be added if the lease is bound. |
-| **agent-circuit-id** (*hex string;*Default **none***)* | If specified, value must match the Option 82 Agent Circuit ID suboption of the request. |
-| **agent-remote-id** (*hex string;*Default **none***)* | If specified, value must match the Option 82 Agent Remote ID suboption of the request. |
-| **allow-dual-stack-queue** (*yes \| no*; Default: **yes**) | Creates a single simple queue entry for both IPv4 and IPv6 addresses, and uses the MAC address and DUID for identification. Requires [IPv6 DHCP Server](/docs/network-management/dhcp#dhcpv6-server) to have this option enabled as well to work properly. |
-| **always-broadcast** (*yes \| no*; Default: **no**) | Changes whether to force broadcast DHCP replies: <br/><ul><li>no - replies are sent based on the client's broadcast flag. If the server sends three consecutive offers, the third and fourth offer will be sent as a broadcast;</li><li>yes - replies are always broadcasted even when the client has not specified the broadcast flag.</li></ul> |
-| **block-access** (*yes \| no*; Default: **no**) | Block access for this client |
-| **client-id** (*string*; Default: **none**) | If specified, must match the DHCP 'client identifier' option of the request |
-| **dhcp-option** (*string*; Default: **none**) | Add additional DHCP options from [option list](/docs/network-management/dhcp#dhcp-options-1). |
-| **dhcp-option-set** (*string*; Default: **none**) | Add an additional set of DHCP options. |
-| **insert-queue-before** (*bottom \| first \| name*; Default: **first**) | Specify where to place dynamic simple queue entries for static DHCP leases with rate-limit parameter set. |
-| **lease-time** (*time*; Default: **0s**) | Time that the client may use the address. If set to **0s** lease will never expire. |
-| **mac-address** (*MAC*; Default: **00:00:00:00:00:00**) | If specified, must match the MAC address of the client |
-| **parent-queue** (*string \| none*; Default: **none**) | A dynamically created queue for this lease will be configured as a child queue of the specified parent queue. |
-| **queue-type** (*default, ethernet-default, multi-queue-ethernet-default, pcq-download-default, synchronous-default, default-small, hotspot-default, only-hardware-queue, pcq-upload-default, wireless-default*) | Queue type that can be assigned to the specific lease |
-| **rate-limit** (*integer[/integer] [integer[/integer] [integer[/integer] [integer[/integer]]]];*; Default: ) | Adds a dynamic simple queue to limit IP's bandwidth to a specified rate. Requires the lease to be static. Format is: rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time]]]]. All rates should be numbers with optional 'k' (1,000s) or 'M' (1,000,000s). If tx-rate is not specified, rx-rate is used as tx-rate too. Same goes for tx-burst-rate and tx-burst-threshold and tx-burst-time. If both rx-burst-threshold and tx-burst-threshold are not specified (but burst-rate is specified), rx-rate and tx-rate are used as burst thresholds. If both rx-burst-time and tx-burst-time are not specified, 1s is used as default. |
-| ***routes*** ([dst-address/mask] [gateway] [distance]; Default: ***none***) | Routes that appear on the server when the client is connected. It is possible to specify multiple routes separated by commas. This setting will be ignored for OpenVPN. |
-| **server** (*string*) | Server name which serves this client |
-| **use-src-mac**(*yes \| no*; Default: **no**) | When this option is set, the server uses the source MAC address instead of the received CHADDR to assign the address. |
-| **status** (waiting \| testing \| declined \| offered \| bound \| authorizing \| conflict) | Shows the status of the DHCP <code>lease</code>: <ul><li><strong>waiting </strong>- waiting for static DHCP lease to get bound</li><li><strong>testing </strong>- checking for ARP conflicts</li><li><strong>declined </strong>- DHCP client replied with decline packet</li><li><strong>offered </strong>- server offered address to DHCP client, but did not yet receive DHCP request back</li><li><strong>bound </strong>- DHCP client accepted DHCP lease</li><li><strong>authorizing </strong>- communicating with RADIUS</li><li><strong>conflict </strong>- ARP conflict detected</li></ul> |
+| **address** (*IP*; Default: **0.0.0.0**) | 为静态租约指定 IP 地址（或 IP 地址池）。若设为 **0.0.0.0**，将使用 DHCP Server 的地址池 |
+| **address-lists** (*string*; Default: **none**) | 租约绑定后，地址将被添加到的地址列表。 |
+| **agent-circuit-id** (*hex string;*Default **none***)* | 若指定，其值必须与请求中的 Option 82 Agent Circuit ID 子选项匹配。 |
+| **agent-remote-id** (*hex string;*Default **none***)* | 若指定，其值必须与请求中的 Option 82 Agent Remote ID 子选项匹配。 |
+| **allow-dual-stack-queue** (*yes \| no*; Default: **yes**) | 为 IPv4 和 IPv6 地址创建单条 simple queue 条目，并使用 MAC 地址和 DUID 进行标识。需要 [IPv6 DHCP Server](/docs/network-management/dhcp#dhcpv6-server) 也启用此选项才能正常工作。 |
+| **always-broadcast** (*yes \| no*; Default: **no**) | 更改是否强制广播 DHCP 应答：<br/><ul><li>no - 根据客户端的广播标志发送应答。如果服务器连续发送三个 offer，则第三个和第四个 offer 将以广播方式发送；</li><li>yes - 即使客户端未设置广播标志，应答也始终以广播方式发送。</li></ul> |
+| **block-access** (*yes \| no*; Default: **no**) | 阻止此客户端访问 |
+| **client-id** (*string*; Default: **none**) | 若指定，必须与请求中的 DHCP “client identifier” 选项匹配 |
+| **dhcp-option** (*string*; Default: **none**) | 从 [选项列表](/docs/network-management/dhcp#dhcp-options-1) 添加额外的 DHCP 选项。 |
+| **dhcp-option-set** (*string*; Default: **none**) | 添加一组额外的 DHCP 选项。 |
+| **insert-queue-before** (*bottom \| first \| name*; Default: **first**) | 指定为设置了 rate-limit 参数的静态 DHCP 租约放置动态 simple queue 条目的位置。 |
+| **lease-time** (*time*; Default: **0s**) | 客户端可使用该地址的时间。若设为 **0s**，租约永不过期。 |
+| **mac-address** (*MAC*; Default: **00:00:00:00:00:00**) | 若指定，必须与客户端的 MAC 地址匹配 |
+| **parent-queue** (*string \| none*; Default: **none**) | 为此租约动态创建的队列将配置为指定父队列的子队列。 |
+| **queue-type** (*default, ethernet-default, multi-queue-ethernet-default, pcq-download-default, synchronous-default, default-small, hotspot-default, only-hardware-queue, pcq-upload-default, wireless-default*) | 可分配给特定租约的队列类型 |
+| **rate-limit** (*integer[/integer] [integer[/integer] [integer[/integer] [integer[/integer]]]];*; Default: ) | 添加一条动态 simple queue，将 IP 的带宽限制为指定速率。要求租约为静态。格式为：rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time]]]]。所有速率应为数字，可选用 'k'（1,000 倍）或 'M'（1,000,000 倍）。若未指定 tx-rate，则 rx-rate 也用作 tx-rate。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。若 rx-burst-threshold 和 tx-burst-threshold 均未指定（但已指定 burst-rate），则 rx-rate 和 tx-rate 用作突发阈值。若 rx-burst-time 和 tx-burst-time 均未指定，默认使用 1s。 |
+| ***routes*** ([dst-address/mask] [gateway] [distance]; Default: ***none***) | 客户端连接时在服务器上出现的路由。可以指定多条路由，以逗号分隔。此设置对 OpenVPN 将被忽略。 |
+| **server** (*string*) | 为此客户端提供服务的服务器名称 |
+| **use-src-mac**(*yes \| no*; Default: **no**) | 设置此选项后，服务器使用源 MAC 地址而非收到的 CHADDR 来分配地址。 |
+| **status** (waiting \| testing \| declined \| offered \| bound \| authorizing \| conflict) | 显示 DHCP <code>lease</code> 的状态：<ul><li><strong>waiting </strong>- 等待静态 DHCP 租约绑定</li><li><strong>testing </strong>- 检查 ARP 冲突</li><li><strong>declined </strong>- DHCP 客户端回复 decline 数据包</li><li><strong>offered </strong>- 服务器已向 DHCP 客户端提供地址，但尚未收到 DHCP 请求</li><li><strong>bound </strong>- DHCP 客户端已接受 DHCP 租约</li><li><strong>authorizing </strong>- 正在与 RADIUS 通信</li><li><strong>conflict </strong>- 检测到 ARP 冲突</li></ul> |
 
-#### Menu specific commands {#menu-specific-commands-2}
+#### 菜单特定命令 {#menu-specific-commands-2}
 
 |  |  |
 | :-- | :-- |
-| **check-status** (*id*) | Check the status of a given busy (status is conflict or declined) dynamic lease, and free it in case of no response |
-| **make-static** (*id*) | Convert a dynamic lease to a static one |
-| **send-reconfigure** (*id*) | Send Reconfigure (*forcerenew*) message |
+| **check-status** (*id*) | 检查指定繁忙（状态为 conflict 或 declined）动态租约的状态，并在无响应时释放该租约 |
+| **make-static** (*id*) | 将动态租约转换为静态租约 |
+| **send-reconfigure** (*id*) | 发送 Reconfigure（*forcerenew*）消息 |
 
-#### Store Configuration
+#### 存储配置 {#store-configuration}
 
-**Sub-menu:** `/ip/dhcp-server/config`
+**子菜单：** `/ip/dhcp-server/config`
 
-**Store Leases On Disk:** The configuration of how often the DHCP leases will be stored on disk. If they were saved on a disk on every lease change, a lot of disk writes would happen which is very bad for Compact Flash (especially if lease times are very short). To minimize writes on disk, all changes are saved on disk every store-leases-disk seconds. Additionally, leases are always stored on disk on graceful shutdown and reboot.
+**将租约存储到磁盘：** 该配置决定 DHCP 租约写入磁盘的频率。如果每次租约变更都将租约保存到磁盘，就会产生大量磁盘写入，这对 Compact Flash 非常不利（尤其是在租约时间非常短的情况下）。为尽量减少磁盘写入，所有变更每隔 store-leases-disk 秒保存到磁盘一次。此外，在正常关机或重启时，租约始终会保存到磁盘。
 
-Manual changes to leases - addition/removal of a static lease, removal of a dynamic lease - will cause changes to be pushed for this lease to storage.
+对租约的手动更改（添加/删除静态租约、删除动态租约）会触发将此租约的更改推送到存储。
 
-**Accounting:** The accounting parameter in the DHCP server configuration enables or disables accounting for DHCP leases. When accounting is enabled, the DHCP server logs information about IP address assignments and lease renewals. This information can be useful for tracking and monitoring network usage, analyzing traffic patterns, or generating reports on IP address allocations.
+**Accounting：** DHCP Server 配置中的 accounting 参数用于启用或禁用 DHCP 租约的计费。启用计费后，DHCP Server 会记录有关 IP 地址分配和租约续期的信息。这些信息可用于跟踪和监控网络使用情况、分析流量模式，或生成 IP 地址分配报告。
 
-**Interim-update:** The interim-update parameter determines whether the DHCP server sends periodic updates to the accounting server during a lease. These updates provide information about the lease duration, usage, and other relevant details. Enabling interim updates allows for more accurate tracking of lease activity.
+**Interim-update：** interim-update 参数决定 DHCP Server 是否在租约期间向计费服务器发送定期更新。这些更新包含租约时长、使用情况及其他相关信息。启用 interim-update 后，可以更准确地跟踪租约活动。
 
-**Radius-password:** The radius-password parameter is used to set the password for the RADIUS (Remote Authentication Dial-In User Service) server. RADIUS is a networking protocol commonly used for providing centralized authentication, authorization, and accounting for network access. When configuring the DHCP server to communicate with a RADIUS server for authentication or accounting purposes, you need to specify the correct password to establish a secure connection. This parameter ensures that the DHCP server can authenticate with the RADIUS server using the specified password.
+**Radius-password：** radius-password 参数用于设置 RADIUS（Remote Authentication Dial-In User Service）服务器的密码。RADIUS 是一种网络协议，通常用于为网络访问提供集中式认证、授权和计费。将 DHCP Server 配置为与 RADIUS 服务器通信以进行认证或计费时，需要指定正确的密码以建立安全连接。该参数确保 DHCP Server 能使用指定的密码与 RADIUS 服务器进行认证。
 
-#### Rate limiting
+#### 速率限制 {#rate-limiting}
 
-It is possible to set the bandwidth to a specific IPv4 address by using DHCPv4 leases. This can be done by setting a rate limit on the DHCPv4 lease itself, by doing this, a dynamic simple queue rule will be added for the IPv4 address that corresponds to the DHCPv4 lease. By using the *rate-limit* parameter, you can conveniently limit a user's bandwidth.
+可以通过 DHCPv4 租约为特定 IPv4 地址设置带宽。具体做法是在 DHCPv4 租约本身上设置速率限制；这样，系统会为与该 DHCPv4 租约对应的 IPv4 地址添加一条动态简单队列规则。使用 *rate-limit* 参数，可以方便地限制用户带宽。
 
 :::warning
-For any queues to work properly, the traffic must not be FastTracked, make sure your Firewall does not FastTrack traffic that you want to limit.
-
+为了让任何队列正常工作，流量不得经过 FastTrack；请确保防火墙不会对需要限制的流量执行 FastTrack。
 :::
 
-First, make the DHCPv4 lease static, otherwise, it will not be possible to set a rate limit for a DHCPv4 lease:
+首先，将 DHCPv4 租约设为静态，否则将无法为 DHCPv4 租约设置速率限制：
 
 ```ros
 [admin@MikroTik] > /ip/dhcp-server/lease/print 
@@ -579,7 +576,7 @@ Flags: X - disabled, R - radius, D - dynamic, B - blocked
  0   192.168.88.254        6C:3B:6B:7C:41:3E MikroTik                DHCPv4_Server                                 bound
 ```
 
-Then you can set a rate to a DHCPv4 lease that will create a new dynamic simple queue entry:
+然后，可以为 DHCPv4 租约设置速率，这将创建一个新的动态简单队列条目：
 
 ```ros
 [admin@MikroTik] > /ip/dhcp-server/lease/set 0 rate-limit=10M/10M
@@ -591,11 +588,10 @@ Flags: X - disabled, I - invalid, D - dynamic
 ```
 
 :::warning
-By default allow-dual-stack-queue is enabled; this will add a single dynamic simple queue entry for both DHCPv6 binding and DHCPv4 lease, without this option enabled, separate dynamic simple queue entries will be added for IPv6 and IPv4.
-
+默认情况下，allow-dual-stack-queue 处于启用状态；这会为 DHCPv6 绑定和 DHCPv4 租约添加一个动态简单队列条目；如果未启用该选项，则会为 IPv6 和 IPv4 分别添加动态简单队列条目。
 :::
 
-If *allow-dual-stack-queue* is enabled, then a single dynamic simple queue entry will be created containing both IPv4 and IPv6 addresses:
+如果启用了 *allow-dual-stack-queue*，则将创建一个同时包含 IPv4 和 IPv6 地址的动态简单队列条目：
 
 ```ros
 [admin@MikroTik] > /queue/simple/print 
@@ -606,30 +602,30 @@ Flags: X - disabled, I - invalid, D - dynamic
 
 ### Network
 
-**Sub-menu:** `/ip/dhcp-server/network`
+**子菜单：** `/ip/dhcp-server/network`
 
-## Properties {#properties-2}
+## 属性 {#properties-2}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (*IP/netmask*; Default: ) | The network DHCP server(s) will lease addresses from |
-| **boot-file-name** (*string*; Default: ) | Boot filename |
-| **caps-manager** (*string*; Default: ) | A comma-separated list of IP addresses for one or more CAPsMAN system managers. DHCP Option 138 (capwap) will be used. |
-| **dhcp-option** (*string*; Default: ) | Add additional DHCP options from the option list. |
-| **dhcp-option-set** (*string*; Default: ) | Add an additional set of DHCP options. |
-| **dns-none** (*yes \| no*; Default: **no**) | If set, then DHCP Server will not pass DNS servers configured on the router to the DHCP clients. |
-| **dns-server** (*string*; Default: ) | DNS servers that will be passed to DHCP clients. Two comma-separated DNS servers can be specified to be used by the DHCP client as primary and secondary DNS servers <br/> By default, if there are no DNS servers configured, then the router dynamic DNS Servers from IP&gt;DNS will be passed to DHCP clients, if there are no dynamic DNS servers configured, the router static DNS servers from IP&gt;DNS will be passed to DHCP clients. |
-| **domain** (*string*; Default: ) | The DHCP client will use this as the 'DNS domain' setting for the network adapter. |
-| **gateway** (*IP*; Default: **0.0.0.0**) | The default gateway to be used by DHCP Client. |
-| **netmask** (*integer: 0..32*; Default: **0**) | The actual network mask is to be used by the DHCP client. If set to '0' - netmask from network address will be used. |
-| **next-server** (*IP*; Default: ) | The IP address of the next server to use in bootstrap. |
-| **ntp-none** (*yes \| no*; Default: **no**) | If set, then DHCP Server will not pass NTP servers configured on the router to the DHCP clients. |
-| **ntp-server** (*IP*; Default: ) | The DHCP client will use these as the default NTP servers. Two comma-separated NTP servers can be specified to be used by the DHCP client as primary and secondary NTP servers |
-| **wins-server** (*IP*; Default: ) | The Windows DHCP client will use these as the default WINS servers. Two comma-separated WINS servers can be specified to be used by the DHCP client as primary and secondary WINS servers |
+| **address** (*IP/netmask*; Default: ) | DHCP Server 将从中租用地址的网络 |
+| **boot-file-name** (*string*; Default: ) | 引导文件名 |
+| **caps-manager** (*string*; Default: ) | 一个或多个 CAPsMAN 系统管理器的以逗号分隔的 IP 地址列表。将使用 DHCP Option 138（capwap）。 |
+| **dhcp-option** (*string*; Default: ) | 从选项列表中添加其他 DHCP 选项。 |
+| **dhcp-option-set** (*string*; Default: ) | 添加一组额外的 DHCP 选项。 |
+| **dns-none** (*yes \| no*; Default: **no**) | 如果设置，则 DHCP Server 不会将路由器上配置的 DNS 服务器传递给 DHCP Client。 |
+| **dns-server** (*string*; Default: ) | 将传递给 DHCP Client 的 DNS 服务器。可以指定两个以逗号分隔的 DNS 服务器，供 DHCP Client 用作主 DNS 服务器和辅助 DNS 服务器 <br/> 默认情况下，如果没有配置 DNS 服务器，则来自 IP&gt;DNS 的路由器动态 DNS 服务器将传递给 DHCP Client；如果没有配置动态 DNS 服务器，则来自 IP&gt;DNS 的路由器静态 DNS 服务器将传递给 DHCP Client。 |
+| **domain** (*string*; Default: ) | DHCP Client 会将其用作网络适配器的“DNS 域”设置。 |
+| **gateway** (*IP*; Default: **0.0.0.0**) | DHCP Client 使用的默认网关。 |
+| **netmask** (*integer: 0..32*; Default: **0**) | DHCP Client 使用的实际网络掩码。如果设置为“0”，则将使用网络地址中的网络掩码。 |
+| **next-server** (*IP*; Default: ) | 引导过程中使用的下一个服务器的 IP 地址。 |
+| **ntp-none** (*yes \| no*; Default: **no**) | 如果设置，则 DHCP Server 不会将路由器上配置的 NTP 服务器传递给 DHCP Client。 |
+| **ntp-server** (*IP*; Default: ) | DHCP Client 会将其用作默认 NTP 服务器。可以指定两个以逗号分隔的 NTP 服务器，供 DHCP Client 用作主 NTP 服务器和辅助 NTP 服务器 |
+| **wins-server** (*IP*; Default: ) | Windows DHCP Client 会将其用作默认 WINS 服务器。可以指定两个以逗号分隔的 WINS 服务器，供 DHCP Client 用作主 WINS 服务器和辅助 WINS 服务器 |
 
-### RADIUS Support
+### RADIUS 支持 {#radius-support}
 
-Since RouterOS v6.43, it is possible to use RADIUS to assign a rate limit per lease. To do so, you need to pass the Mikrotik-Rate-Limit attribute from your RADIUS Server for your lease. To achieve this you first need to set your DHCPv4 Server to use RADIUS for assigning leases. Below is an example of how to set it up:
+从 RouterOS v6.43 开始，可以使用 RADIUS 为每个租约分配速率限制。为此，需要从 RADIUS Server 为租约传递 Mikrotik-Rate-Limit 属性。要实现这一点，首先需要将 DHCPv4 Server 设置为使用 RADIUS 分配租约。以下是如何设置的示例：
 
 ```ros
 /radius
@@ -638,7 +634,7 @@ add address=10.0.0.1 secret=VERYsecret123 service=dhcp
 set dhcp1 use-radius=yes
 ```
 
-After that, you need to tell your RADIUS Server to pass the Mikrotik-Rate-Limit attribute. In case you are using FreeRADIUS with MySQL, then you need to add appropriate entries into **radcheck** and **radreply** tables for a MAC address that is being used for your DHCPv4 Client. Below is an example for table entries:
+之后，需要让 RADIUS Server 传递 Mikrotik-Rate-Limit 属性。如果使用 FreeRADIUS 和 MySQL，则需要为 DHCPv4 Client 使用的 MAC 地址向 **radcheck** 和 **radreply** 表中添加相应条目。以下是表条目示例：
 
 ```routeros
 INSERT INTO `radcheck` (`username`, `attribute`, `op`, `value`) VALUES
@@ -651,7 +647,7 @@ INSERT INTO `radreply` (`username`, `attribute`, `op`, `value`) VALUES
 
 ### Alerts
 
-To find any rogue DHCP servers as soon as they appear in your network, the DHCP Alert tool can be used. It will monitor the interface for all DHCP replies and check if this reply comes from a valid DHCP server. If a reply from an unknown DHCP server is detected, an alert gets triggered:
+要在非法 DHCP 服务器一出现在网络中时立即发现它们，可以使用 DHCP Alert 工具。该工具会监控接口上的所有 DHCP 应答，并检查该应答是否来自有效的 DHCP Server。如果检测到来自未知 DHCP Server 的应答，就会触发警报：
 
 ```ros
 [admin@MikroTik] /ip/dhcp-server/alert> /log/print
@@ -660,52 +656,51 @@ To find any rogue DHCP servers as soon as they appear in your network, the DHCP 
 [admin@MikroTik] /ip/dhcp-server/alert>
 ```
 
-When the system alerts about a rogue DHCP server, it can execute a custom script.
+当系统发出关于非法 DHCP 服务器的警报时，可以执行自定义脚本。
 
-As DHCP replies can be unicast, the rogue DHCP detector may not receive any offer to other DHCP clients at all. To deal with this, the rogue DHCP detector acts as a DHCP client as well - it sends out DHCP discover requests once a minute.
+由于 DHCP 应答可能是单播的，非法 DHCP 检测器可能完全接收不到发往其他 DHCP Client 的任何 offer。为应对此情况，非法 DHCP 检测器也会充当 DHCP Client：它每分钟发送一次 DHCP discover 请求。
 
 :::warning
-The DHCP alert is not recommended on devices that are configured as DHCP clients. Since the alert itself generates DHCP discovery packets, it can affect the operation of the DHCP client itself. Use this feature only on devices that are DHCP servers or use a static IP address.
-
+不建议在配置为 DHCP Client 的设备上使用 DHCP Alert。由于警报本身会生成 DHCP 发现数据包，因此可能影响 DHCP Client 自身的运行。仅在作为 DHCP Server 或使用静态 IP 地址的设备上使用此功能。
 :::
 
-**Sub-menu:** `/ip/dhcp-server/alert`
+**子菜单：** `/ip/dhcp-server/alert`
 
-## Properties {#properties-3}
+## 属性 {#properties-3}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **alert-timeout**(none \| time; Default: 1h) | Time after which the alert will be forgotten. If after that time the same server is detected, a new alert will be generated. If set to **none**, timeout will never expire. |
-| **interface** (*string*; Default: ) | Interface, on which to run rogue DHCP server finder. |
-| **on-alert** (*string*; Default: ) | Script to run when an unknown DHCP server is detected. |
-| **valid-server**(*string*; Default: ) | List of MAC addresses of valid DHCP servers. |
+| **alert-timeout**(none \| time; Default: 1h) | 超过该时间后，告警将被清除。若之后再次检测到同一服务器，将生成新的告警。若设置为 **none**，则超时永不过期。 |
+| **interface** (*string*; Default: ) | 用于运行非法 DHCP 服务器查找器的接口。 |
+| **on-alert** (*string*; Default: ) | 检测到未知 DHCP 服务器时运行的脚本。 |
+| **valid-server**(*string*; Default: ) | 有效 DHCP 服务器的 MAC 地址列表。 |
 
-## Read-only properties {#read-only-properties-2}
+## 只读属性 {#read-only-properties-2}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **unknown-server**(*string*) | List of MAC addresses of detected unknown DHCP servers. The server is removed from this list after alert-timeout. |
+| **unknown-server**(*string*) | 检测到的未知 DHCP Server 的 MAC 地址列表。alert-timeout 超时后，该服务器将从此列表中移除。 |
 
-## Menu specific commands {#menu-specific-commands-3}
+## 菜单专用命令 {#menu-specific-commands-3}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **reset-alert**(*id*) | Clear all alerts on an interface |
+| **reset-alert**(*id*) | 清除接口上的所有告警 |
 
-### DHCP Options {#dhcp-options-1}
+### DHCP 选项 {#dhcp-options-1}
 
-**Sub-menu:** `/ip/dhcp-server/option`
+**子菜单：** `/ip/dhcp-server/option`
 
-With the help of the DHCP Option list, it is possible to define additional custom options for DHCP Server to advertise. Option precedence is as follows:
+借助 DHCP Option 列表，可以为 DHCP Server 定义要通告的额外自定义选项。选项的优先级如下：
 
 - radius.
 - lease.
 - server.
 - network.
 
-This is the order in which the client option request will be filled.
+客户端选项请求将按此顺序填充。
 
-According to the DHCP protocol, a parameter is returned to the DHCP client only if it requests this parameter, specifying the respective code in the DHCP request Parameter-List (code 55) attribute. If the code is not included in the Parameter-List attribute, the DHCP server will not send it to the DHCP client, but **since RouterOS v7.1rc5 it is possible to force the DHCP option** from the server-side even if the DHCP-client does not request such a parameter:
+根据 DHCP 协议，只有当 DHCP 客户端请求某个参数，并在 DHCP 请求的 Parameter-List（代码 55）属性中指定相应代码时，该参数才会返回给 DHCP 客户端。如果该代码未包含在 Parameter-List 属性中，DHCP 服务器不会将其发送给 DHCP 客户端，但**自 RouterOS v7.1rc5 起，即使 DHCP 客户端未请求该参数，也可以从服务器端强制下发 DHCP 选项**：
 
 ```ros
 /ip/dhcp-server/option/set force=yes
@@ -713,17 +708,17 @@ According to the DHCP protocol, a parameter is returned to the DHCP client only 
 
 **Properties**
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **code** (*integer:1..254*; Default: ) | dhcp option code. All codes are available at '[link](http://www.iana.org/assignments/bootp-dhcp-parameters)'. |
-| **name** (*string*; Default: ) | Descriptive name of the option |
-| **value** (*string*; Default: ) | Parameter's value. Available data types for options are:<ul><li><ul><li>'test' -&gt; ASCII to Hex 0x74657374</li><li>'10.10.10.10' -&gt; Unicode IP to Hex 0x0a0a0a0a</li><li>s'10.10.10.10' -&gt; ASCII to hex 0x31302e31302e31302e3130</li><li>s'160' -&gt; ASCII to hex 0x313630</li><li>'10' -&gt; Decimal to Hex 0x0a</li><li>0x0a0a -&gt; No conversion</li><li>$(VARIABLE) -&gt; hardcoded values</li></ul></li></ul> RouterOS has predefined variables that can be used: <br/><ul><li>HOSTNAME - client hostname</li><li>RADIUS_MT_STR1 - from radius MT attr nr. 24</li><li>RADIUS_MT_STR2 - from radius MT attr nr. 25</li><li>REMOTE_ID - agent remote-id</li><li>NETWORK_GATEWAY - the first gateway from '<em><code>/ip/dhcp-server/network</code></em>', note that this option won't work if used from lease</li></ul> Now it is also possible to combine data types into one, for example: "0x01'vards'$(HOSTNAME)" <br/> For example, if HOSTNAME is 'kvm', then the raw value will be 0x0176617264736b766d. |
-| **raw-value** (*HEX string* ) | Read-only field which shows the raw DHCP option value (the format actually sent out) |
+| **code** (*integer:1..254*; Default: ) | DHCP 选项代码。所有代码见 '[链接](http://www.iana.org/assignments/bootp-dhcp-parameters)'。 |
+| **name** (*string*; Default: ) | 选项的描述性名称 |
+| **value** (*string*; Default: ) | 参数值。选项可用的数据类型包括：<ul><li><ul><li>'test' -&gt; ASCII 转十六进制 0x74657374</li><li>'10.10.10.10' -&gt; Unicode IP 转十六进制 0x0a0a0a0a</li><li>s'10.10.10.10' -&gt; ASCII 转十六进制 0x31302e31302e31302e3130</li><li>s'160' -&gt; ASCII 转十六进制 0x313630</li><li>'10' -&gt; 十进制转十六进制 0x0a</li><li>0x0a0a -&gt; 不转换</li><li>$(VARIABLE) -&gt; 硬编码值</li></ul></li></ul> RouterOS 预定义了一些可用的变量： <br/><ul><li>HOSTNAME - 客户端主机名</li><li>RADIUS_MT_STR1 - 来自 RADIUS MT 属性编号 24</li><li>RADIUS_MT_STR2 - 来自 RADIUS MT 属性编号 25</li><li>REMOTE_ID - 代理 remote-id</li><li>NETWORK_GATEWAY - 来自 '<em><code>/ip/dhcp-server/network</code></em>' 的第一个网关，请注意，该选项在 lease 中使用时不会生效</li></ul> 现在还可以将多种数据类型组合在一起，例如：“0x01'vards'$(HOSTNAME)” <br/> 例如，如果 HOSTNAME 为 'kvm'，则原始值为 0x0176617264736b766d。 |
+| **raw-value** (*HEX string* ) | 只读字段，用于显示 DHCP 选项的原始值（实际发送出去的格式） |
 | force  | |
 
-#### DHCP Option Sets
+#### DHCP 选项集 {#dhcp-option-sets}
 
-**Sub-menu:** `/ip/dhcp-server/option/sets`
+**子菜单：** `/ip/dhcp-server/option/sets`
 
 This menu allows combining multiple options in option sets, which later can be used to override the default DHCP server option set.
 
@@ -999,7 +994,7 @@ last-seen=16m13s
 | **make-static** () | Set dynamic binding as static. |
 | **send-reconfigure** (*id*) | Send a Reconfigure (*forcerenew*) message |
 
-#### Rate limiting
+#### Rate limiting {#rate-limiting-1}
 
 It is possible to set the bandwidth to a specific IPv6 address by using DHCPv6 bindings. This can be done by setting a rate limit on the DHCPv6 binding itself, by doing this, a dynamic simple queue rule will be added for the IPv6 address that corresponds to the DHCPv6 binding. By using the `rate-limit` parameter you can conveniently limit a user's bandwidth.
 
@@ -1051,7 +1046,7 @@ Flags: X - disabled, I - invalid, D - dynamic
 burst-limit=0/0 burst-threshold=0/0 burst-time=0s/0s bucket-size=0.1/0.1
 ```
 
-### RADIUS Support
+### RADIUS Support {#radius-support-1}
 
 Since RouterOS v6.43 it is possible to use RADIUS to assign a rate-limit per DHCPv6 binding. To do so you need to pass the Mikrotik-Rate-Limit attribute from your RADIUS Server for your DHCPv6 binding. To achieve this you first need to set your DHCPv6 Server to use RADIUS for assigning bindings. Below is an example of how to set it up:
 

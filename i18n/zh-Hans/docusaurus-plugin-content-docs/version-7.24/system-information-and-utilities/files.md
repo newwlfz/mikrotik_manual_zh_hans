@@ -1,16 +1,17 @@
 ---
-title: "Files"
-description: 'The File menu in MikroTik RouterOS allows managing user space files, including creating/editing/deleting files and directories, viewing package details for .npk files, and storing critical files in the ''flash'' directory to persist after reboot. It supports file size up to 60KB and provides warnings about RAM disk behavior, write-back caching, and compressed file storage.'
+title: "文件"
+description: "MikroTik RouterOS 中的 File 菜单用于管理用户空间文件，包括创建、编辑和删除文件与目录，查看 .npk 软件包详情，以及将关键文件存放在 ''flash'' 目录中以便重启后仍然保留。该功能支持最大 60KB 的文件，并会针对 RAM 磁盘行为、回写缓存和压缩文件存储给出提示。"
 tags:
   - 'file-management'
   - 'routeros-features'
   - 'storage'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/files
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:07:17.937Z"
+translated_at: "2026-12-13T22:36:41.953Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "文件"
 ---
 
 文件菜单显示路由器上的所有用户空间文件。可以新建文件或目录、编辑文件内容、删除文件或目录。如果上传了 RouterOS ".npk" 包，文件菜单还会显示该包的特定信息，例如架构、构建日期和时间等。
@@ -51,35 +52,35 @@ translation_source: "llm"
 
 ## 属性 {#properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **contents** (*string*; Default: ) | The actual content of the file |
-| <strong>creation-time</strong> (<em>time</em>) <br/><br/><strong>Warning:</strong> Until RouterOS 7.16 <br/> | A time when the file was created <br/> |
-| **last-modified** (*time*) | The time when the file was created or last modified. Introduced instead of <strong>creation-time</strong> in RouterOS 7.16. <br/> |
-| **name** (*string*) | Name of the file |
-| **package-architecture** (*string*) | Architecture that the package is built for. Applies only to RouterOS ".npk" files |
-| **package-built-time** (*string*) | A time when the package was built. Applies only to RouterOS ".npk" files |
-| **package-name** (*string*) | Name of the installable package. Applies only to RouterOS ".npk" files |
-| **package-version** (*string*) | A version of the installable package. Applies only to RouterOS ".npk" files |
-| **size** (*integer*) | File size in bytes |
-| **type** (*string*) | Type of the file. For folders, the file type is the *directory* |
+| **contents** （*string*；默认：） | 文件的实际内容 |
+| <strong>creation-time</strong> (<em>time</em>) <br/><br/><strong>警告：</strong> 在 RouterOS 7.16 之前 <br/> | 文件创建时间 <br/> |
+| **last-modified** (*time*) | 文件创建或最后修改的时间。在 RouterOS 7.16 中引入，用于替代 <strong>creation-time</strong>。 <br/> |
+| **name** (*string*) | 文件名称 |
+| **package-architecture** (*string*) | 软件包所针对的架构。仅适用于 RouterOS ".npk" 文件 |
+| **package-built-time** (*string*) | 软件包的构建时间。仅适用于 RouterOS ".npk" 文件 |
+| **package-name** (*string*) | 可安装软件包的名称。仅适用于 RouterOS ".npk" 文件 |
+| **package-version** (*string*) | 可安装软件包的版本。仅适用于 RouterOS ".npk" 文件 |
+| **size** (*integer*) | 文件大小，以字节为单位 |
+| **type** (*string*) | 文件类型。对于文件夹，文件类型为 *directory* |
 
-## File operations
+## 文件操作 {#file-operations}
 
-### Create new file or directory
+### 创建新文件或目录 {#create-new-file-or-directory}
 
-To create a new file or directory:
+要创建新文件或目录：
 
 ```ros
 [admin@MikroTik] > /file/add name=/flash/filename type=file           
 [admin@MikroTik] > file add name=/flash/directory_name type=directory 
 ```
 
-### Get or read file contents
+### 使用 get 或 read 获取文件内容 {#get-or-read-file-contents}
 
-Using the *get* command, it is possible to retrieve file contents only from files up to 60KB in size. For accessing contents of larger files, use the command *read*. The result is returned as an array.
+使用 *get* 命令时，仅能从不超过 60KB 的文件中获取文件内容。如需访问更大文件的内容，请使用 *read* 命令。结果以数组形式返回。
 
-For example:
+例如：
 
 ```routeros
 [admin@MikroTik] > :put [/file/get text.txt contents]
@@ -89,18 +90,18 @@ For example:
   data: 345
 ```
 
-#### Menu specific properties
+#### 菜单特定属性 {#menu-specific-properties}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **chunk-size** (*integer [1..32768]*; Default: ) | Chunk size that will be read from file |
-| **offset** (*integer;*Default:) | Specifies offset where to start reading file |
+| **chunk-size** (*integer [1..32768]*；默认值：) | 从文件读取的块大小 |
+| **offset** (*integer;*默认值：) | 指定开始读取文件时的偏移量 |
 
-### Head or tail a file
+### 查看文件头部或尾部 {#head-or-tail-a-file}
 
-Using head and tail functions you can output the first or the last n lines of file contents.
+使用 head 和 tail 函数，可以输出文件内容的前 n 行或后 n 行。
 
-For example:
+例如：
 
 ```routeros
 /file/head test.txt n=3 numbered 
@@ -109,18 +110,18 @@ For example:
  3: 3
 ```
 
-#### Menu specific properties
+#### 菜单专属属性 {#menu-specific-properties-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **n** (*integer [1..1000]*; Default: ) | Number of lines to be printed. |
-| **numbered** | The presence of the option in the command will add a line number in front of each line. |
+| **n** (*integer [1..1000]*; Default: ) | 要打印的行数。 |
+| **numbered** | 命令中包含该选项时，会在每一行前面添加行号。 |
 
-### Copy a file or directory
+### 复制文件或目录 {#copy-a-file-or-directory}
 
-Using a copy command you can clone a file or directory.
+使用 copy 命令可以克隆文件或目录。
 
-For example:
+例如：
 
 ```routeros
 /file/copy test1.txt name=dir1/test1copy.txt
