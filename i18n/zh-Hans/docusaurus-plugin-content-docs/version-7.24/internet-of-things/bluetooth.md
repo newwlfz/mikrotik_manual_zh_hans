@@ -1,16 +1,17 @@
 ---
-title: "Bluetooth"
-description: 'This page documents MikroTik RouterOS''s Bluetooth IoT functionality, covering Bluetooth channel structure, advertising packet formats, and configuration via the `/iot/bluetooth` submenu. It explains PDU types, antenna selection, and device naming for Bluetooth chip management, with requirements for the iot package or USB-Bluetooth dongle support.'
+title: "蓝牙"
+description: "本页介绍 MikroTik RouterOS 的蓝牙 IoT 功能，涵盖蓝牙通道结构、广播数据包格式，以及通过 `/iot/bluetooth` 子菜单进行的配置。文中说明了 PDU 类型、天线选择与用于蓝牙芯片管理的设备命名，并提出了对 iot 软件包或 USB-Bluetooth 适配器支持的要求。"
 tags:
   - 'bluetooth'
   - 'iot'
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:29:37.943Z"
+translated_at: "2026-12-13T18:00:20.659Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "蓝牙"
 ---
 
 本节介绍基于蓝牙的 IoT 示例。可用于配置蓝牙标签跟踪，并将采集的数据集成到 MQTT 和 ThingsBoard。
@@ -247,11 +248,11 @@ ICATES
 
 例如，如果扫描器间隔设置为 20ms，则表示只有在 20ms 之后，设备才会开始扫描队列中的下一个信道。如果扫描器窗口设置为 10ms，则表示设备仅在该 10ms 窗口内扫描每个信道。这意味着它将扫描信道 37 达 10ms（窗口时间），并在再过 10ms 后（20ms[interval]-10ms[window]）开始扫描下一个信道。扫描信道 38 将花费 10ms，再过 10ms 后，设备将开始扫描信道 39。
 
-The scanner will be able to capture both "extended" and "legacy" advertising types at the same time.
+扫描器可以同时捕获“extended”和“legacy”两种广播类型。
 
-### Advertising reports
+### 广播报告 {#advertising-reports}
 
-In this section, it is possible to monitor Bluetooth advertising reports (from the nearby broadcasters). The list is limited to 1024 entries (if the list gets full with 1024 entries, each new payload received will overwrite the "oldest" one). You can monitor advertising reports with the command:
+本节可监控蓝牙广播报告（来自附近的广播设备）。列表最多 1024 条（当列表被 1024 条填满后，每收到一个新的 payload 都会覆盖“最旧”的一条）。可使用以下命令监控广播报告：
 
 ```ros
 /iot/bluetooth/scanners/advertisements/print      
@@ -261,13 +262,13 @@ Columns: DEVICE, PDU-TYPE, TIME, ADDRESS-TYPE, ADDRESS, RSSI
  1  bt1  adv-noconn-ind  2021-07-28 09:30:56  random  0B:16:17:9E:7B:EF  -60dBm
 ```
 
-It is possible to set up a filter for the reports with the command:
+可使用以下命令为报告设置过滤器：
 
 ```ros
 /iot/bluetooth/scanners/advertisements/print where  
 ```
 
-For example, to print reports that are broadcasted by a specific Bluetooth address, use the command:
+例如，要打印由特定 Bluetooth 地址广播的报告，请使用以下命令：
 
 ```ros
 /iot/bluetooth/scanners/advertisements/print where address=XX:XX:XX:XX:XX:XX
@@ -278,7 +279,7 @@ For example, to print reports that are broadcasted by a specific Bluetooth addre
 82 bt1       adv-noconn-ind 2021-07-28 09:46:48 public XX:XX:XX:XX:XX:XX        -75dBm         30 02010...
 ```
 
-To show only advertising reports that have RSSI stronger than -30 dBm, use the command:
+要仅显示 RSSI 强于 -30 dBm 的广播报告，请使用以下命令：
 
 ```ros
 /iot/bluetooth/scanners/advertisements/print where rssi > -30
@@ -287,26 +288,26 @@ To show only advertising reports that have RSSI stronger than -30 dBm, use the c
 308 bt1            adv-noconn-ind 2021-07-29 10:11:31 public       2C:C8:1B:93:16:49        -26dBm         22 15ff4f09.>
 ```
 
-Possible filters (you can filter the list of advertising reports with the help of the following parameters):
+可用的过滤器（可以使用以下参数过滤广播报告列表）：
 
-| Filter | Description |
+| 过滤器 | 描述 |
 | :-- | :-- |
-| **address** | Bluetooth advertiser's address |
-| **address-type** | Advertiser's address type (for example, public or random) |
-| **data** | Advertisement data in hex format (AdvData payload) |
-| **device** | Bluetooth chip/interface name |
-| **epoch** | Milliseconds since Unix Epoch |
-| **filter-comment** | Comment of the matching whitelist filter |
-| **length** | Advertisement data length |
-| **pdu-type** | Advertisement PDU type |
-| **rssi** | Signal strength |
-| **time** | Time of the advertisement packet reception |
+| **address** | Bluetooth 广播方的地址 |
+| **address-type** | 广播方的地址类型（例如 public 或 random） |
+| **data** | 十六进制格式的广播数据（AdvData 载荷） |
+| **device** | Bluetooth 芯片/接口名称 |
+| **epoch** | 自 Unix 纪元以来的毫秒数 |
+| **filter-comment** | 匹配的白名单过滤器的注释 |
+| **length** | 广播数据长度 |
+| **pdu-type** | 广播 PDU 类型 |
+| **rssi** | 信号强度 |
+| **time** | 广播数据包的接收时间 |
 
 ### Whitelist
 
-In this tab, it is possible to configure a whitelist that is going to be used in the filter policy in the "Scanners" section. In other words, it is an option to specify which Bluetooth addresses are going to be scanned (displayed in the "Advertising reports").
+在此选项卡中，可以配置白名单，供“Scanners”部分的过滤策略使用。换言之，该选项用于指定要扫描（显示在“Advertising reports”中）的蓝牙地址。
 
-You can view the whitelisted entries with the command:
+使用以下命令查看白名单条目：
 
 ```ros
 /iot/bluetooth/whitelist/print
@@ -315,47 +316,47 @@ Columns: DEVICE, ADDRESS-TYPE, ADDRESS
 0 bt1     any           *:*:*:*:*:*
 ```
 
-You can add a new whitelist entry with the command:
+使用以下命令添加新的白名单条目：
 
 ```ros
 /iot/bluetooth/whitelist/add
 ```
 
-### Configurable properties
+### 可配置属性 {#configurable-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (*MAC address*; Default: ) | Advertiser's address |
-| **address-type** (*any \| public \| random*; Default:) | Advertiser's address type |
-| **comment**(*string*; Default: ) | Short description of the whitelisted entry |
-| **copy-from** | An option to copy an entry - for more information check the [console commands](/docs/developer-guides/scripting#common-commands) |
-| **device** (*bt1*; Default: ) | Select the Bluetooth interface/chip name |
-| **disabled** (*yes \| no*; Default: ) | An option to disable or to enable the entry |
+| **address**（*MAC address*；默认值：） | 广播方的地址 |
+| **address-type**（*any \| public \| random*；默认值：） | 广播方的地址类型 |
+| **comment**（*string*；默认值：） | 白名单条目的简短说明 |
+| **copy-from** | 用于复制条目的选项，详情请参阅[控制台命令](/docs/developer-guides/scripting#common-commands) |
+| **device**（*bt1*；默认值：） | 选择 Bluetooth 接口/芯片名称 |
+| **disabled**（*yes \| no*；默认值：） | 用于禁用或启用该条目的选项 |
 
 :::info
-Only 8 whitelisted entries can be added prior to the **7.14beta8** version.  
-Starting with the **7.14beta8** version, the whitelist is no longer limited to 8 entries and the address field supports asterisk wildcards.
+在 **7.14beta8** 版本之前，只能添加 8 个白名单条目。
+从 **7.14beta8** 版本开始，白名单不再限制为 8 个条目，并且 address 字段支持星号通配符。
 :::
 
-If, for example, you want to whitelist all MAC addresses that begin with the "DC:2C:..." octets, add an entry using wildcard asterisk characters:
+例如，要将所有以 “DC:2C:...” 字节开头的 MAC 地址加入白名单，可使用星号通配符添加条目：
 
 ```ros
 /iot/bluetooth/whitelist/add address=DC:2C:*:*:*:*
 ```
 
-Wildcard asterisk cannot be used in-between specific octets, like `AA:*:*:BB:*:*` (it is an invalid entry).
+通配星号不能用于具体字节之间，例如 `AA:*:*:BB:*:*`（这是无效条目）。
 
-Valid entries would be:
+有效条目如下：
 
 - `AA:BB:CC:DD:*:*`
 - `AA:BB:CC:DD:EE:*`
 - `AA:*:*:*:*:*`
 
-### Peripheral Devices
+### 外围设备 {#peripheral-devices}
 
-This section displays decoded Eddystone TLM, Eddystone UID, iBeacon and MikroTik Bluetooth payloads. If the "Peripheral Devices" capture other beacon types, they will not be decoded.
+本节显示解码后的 Eddystone TLM、Eddystone UID、iBeacon 和 MikroTik Bluetooth 有效载荷。如果“外围设备”捕获到其他信标类型，则不会对其进行解码。
 
-You can view a decoded list with a `print detail` command:
+可以使用 `print detail` 命令查看解码后的列表：
 
 ```ros
 /iot/bluetooth/peripheral-devices/print detail 
@@ -394,7 +395,7 @@ You can view a decoded list with a `print detail` command:
    last-seen=2023-08-22 11:20:11 beacon-types="" 
 ```
 
-You can filter the list, for example, based on the "address" of the device (knowing the MAC-address of the tag):
+可以过滤该列表，例如根据设备的“address”过滤（前提是已知标签的 MAC 地址）：
 
 ```ros
 /iot/bluetooth/peripheral-devices/print detail where address="DC:2C:6E:0F:C0:3E"
@@ -425,7 +426,7 @@ You can filter the list, for example, based on the "address" of the device (know
         mtik-flags: 
 ```
 
-Or, for example, filter the list based on the beacon type:
+或者，例如根据信标类型过滤列表：
 
 ```ros
 /iot/bluetooth/peripheral-devices/print detail where beacon-types=mikrotik 
@@ -442,13 +443,13 @@ Or, for example, filter the list based on the beacon type:
    mtik-temperature=25.832C mtik-battery=91% mtik-uptime=16752319s mtik-flags="" 
 ```
 
-Additionally, you have the option to set `persist=yes`, which will make sure that the device/tag stays on the list forever (because devices that stop broadcasting payloads will be timed out after one minute and removed from the list until new payloads start appearing in the air):
+此外，还可以设置 `persist=yes`，确保设备/标签一直保留在列表中（因为停止广播载荷的设备会在一分钟后超时并被移出列表，直到新的载荷开始出现在空中）：
 
 ```ros
 /iot/bluetooth/peripheral-devices/set persist=yes address="DC:2C:6E:0F:C0:3E"
 ```
 
-You can also set a name for the device, so you can more easily find it on the list, with the command:
+还可以通过以下命令为设备设置名称，以便在列表中更容易找到它：
 
 ```ros
 /iot/bluetooth/peripheral-devices/set name="my_tag" address="DC:2C:6E:0F:C0:3E"
@@ -456,9 +457,9 @@ You can also set a name for the device, so you can more easily find it on the li
 
 ### Decode-ad
 
-In this menu, you can decode static MikroTik, Eddystone TLM, Eddystone UID and iBeacon payloads.
+在此菜单中，可以解码静态 MikroTik、Eddystone TLM、Eddystone UID 和 iBeacon 载荷。
 
-To decode a payload, just input it into the "data" field:
+要解码载荷，只需将其输入到 “data” 字段中：
 
 ```ros
 /iot/bluetooth/decode-ad data=0201060303AAFE1116AAFE20000B6E158402353AF20238576B 

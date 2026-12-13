@@ -6,7 +6,7 @@ tags:
   - 'iot'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/gpio
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:29:37.943Z"
+translated_at: "2026-12-13T18:00:20.659Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -165,7 +165,7 @@ GPIO 实现的一个场景是使用数字输出引脚“控制其他继电器”
 
 #### 监控输入信号 {#monitoring-input-signal}
 
-Another scenario is to "monitor input signal" using the digital input pins. You need a script that will initiate e-mail notification or MQTT/HTTPS (fetch) publish whenever the "INPUT" value changes for the pin with the direction="input" (whenever the RouterOS device receives a signal "0 or 1" from another device connected to the pin).
+另一种场景是使用数字输入引脚来“监控输入信号”。你需要一个脚本，每当 direction="input" 的引脚的“INPUT”值发生变化时（即每当 RouterOS 设备从连接到该引脚的另一台设备接收到“0 或 1”信号时），该脚本便触发电子邮件通知或 MQTT/HTTPS（fetch）发布。
 
 *电子邮件通知脚本：*
 

@@ -1,16 +1,17 @@
 ---
-title: "General Properties"
-description: 'This page documents the configuration settings for setting up a LoRaWAN gateway on MikroTik RouterOS, including antenna gain, channel plans, server connections, and traffic forwarding rules. It explains how to enable the gateway, select frequency bands, configure LBT protocols, and manage channels through sub-menus like `/iot/lora` and `/iot/lora/channels`.'
+title: "常规属性"
+description: "本页说明在 MikroTik RouterOS 上设置 LoRaWAN 网关的配置项，包括天线增益、信道规划、服务器连接和流量转发规则。其中介绍如何启用网关、选择频段、配置 LBT 协议，并通过 `/iot/lora` 和 `/iot/lora/channels` 等子菜单管理信道。"
 tags:
   - 'lora'
   - 'iot-package'
   - 'sub-menu'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/lora/general-properties
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:29:37.943Z"
+translated_at: "2026-12-13T18:00:20.659Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "常规属性"
 ---
 
 凡带有支持 LTE 调制解调器的 miniPCI-e 插槽的 RouterBOARD，均可通过安装 **R11e-LR8** 或 **R11e-LR9** 卡用作 LoRaWAN 网关。支持 UDP 和 LNS（从 **v7.12rc1** 测试版本开始）两种协议。
@@ -126,90 +127,90 @@ Join EUI 菜单允许你指定 JOIN EUI 的黑名单或白名单范围：若为�
 
 **子菜单：** `/iot/lora/joineui`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **joineuis** (*string*; Default: ) | Defines a range of Join EUIs. |
-| **logging**(*yes \| no*; Default: no) | Enables additional logging for the filter feature. |
-| **name** (*string*; Default: ) | Defines the name for the range. |
-| **type** (blacklist \| whitelist; Default: whitelist) | Defines the type for the filter: <br/><ul><li>blacklist (if the range matches it blocks/drops packets)</li><li>whitelist (if the range matches it forwards the packets)</li></ul> |
+| **joineuis** (*string*; Default: ) | 定义 Join EUI 的范围。 |
+| **logging**(*yes \| no*; Default: no) | 为过滤功能启用额外日志记录。 |
+| **name** (*string*; Default: ) | 定义该范围的名称。 |
+| **type** (blacklist \| whitelist; Default: whitelist) | 定义过滤器类型：<br/><ul><li>blacklist（如果范围匹配，则阻止/丢弃数据包）</li><li>whitelist（如果范围匹配，则转发数据包）</li></ul> |
 
-An example of Join EUI would look like this **E0 E1 E2 01 02 03 04 05**. It consists of 8 octets in HEX format.
+Join EUI 的示例如下：**E0 E1 E2 01 02 03 04 05**。它由 8 个八位组组成，采用十六进制格式。
 
-To add a range that **blocks everything**, add a filter like this:
+要添加一个**阻止所有内容**的范围，请添加如下过滤器：
 
 ```ros
 /iot/lora/joineui/add name=block_all joineuis=0000000000000000-ffffffffffffffff type=blacklist logging=yes
 ```
 
-To allow a specific single Join EUI, add a filter like this:
+要允许特定的单个 Join EUI，请添加如下过滤器：
 
 ```ros
 /iot/lora/joineui/add name=allow_my_node joineuis=E0E1E20102030405-E0E1E20102030405 type=whitelist logging=yes
 ```
 
-Disable LoRa interface:
+禁用 LoRa 接口：
 
 ```ros
 /iot/lora/disable [find where ]
 ```
 
-Apply both ranges to the LoRa server you are using and enable the interface again:
+将两个范围都应用到正在使用的 LoRa 服务器上，然后再次启用该接口：
 
 ```ros
 /iot/lora/servers/set joineui=block_all,allow_my_node [find where address ~ "eu1.cloud.thethings.network"]
 /iot/lora/enable [find where ]
 ```
 
-As a result, we will only allow "JOIN EUI=**E0 E1 E2 01 02 03 04 05**" node payloads to be forwarded, while every single possible other JOIN EUI will be dropped by the blacklist rule.
+结果，只有“JOIN EUI=**E0 E1 E2 01 02 03 04 05**”的节点负载会被转发，而其他任何可能的 JOIN EUI 都会被黑名单规则丢弃。
 
-## Network ID
+## 网络 ID {#network-id}
 
-The gateway will forward to the server every single LoRaWAN payload it receives. That includes neighboring LoRaWAN nodes' payloads as well. It might not be ideal to forward everything, as, for example, it can increase the data amount used (and directly impact ISP plan cost).
+网关会将它收到的每一个 LoRaWAN 载荷都转发给服务器。这也包括邻近 LoRaWAN 节点的载荷。转发所有内容可能并不理想，例如，这会增加所使用的数据量（并直接影响 ISP 套餐费用）。
 
-The NetID menu allows you to specify a blacklisted or a whitelisted range of NetIDs that the gateway should forward (if it is "whitelisted") or should block (if it is "blacklisted"). After adding the list, make sure to apply it to the [server](/docs/internet-of-things/lora/general-properties#servers) settings.
+NetID 菜单可用于指定 NetID 的黑名单或白名单范围，网关应转发（若为“白名单”）或应阻止（若为“黑名单”）这些 NetID。添加列表后，请务必将其应用到[服务器](/docs/internet-of-things/lora/general-properties#servers)设置。
 
-The filters work using the following principle:
+过滤器按以下原则工作：
 
-1) By default, everything is allowed (unless whitelist/blacklist filters are added);
+1) 默认允许所有内容（除非添加了白名单/黑名单过滤器）；
 
-2) **If "blacklist" filter range is added**, and then a NetID of the packet matches the blacklisted range → **it is dropped**;
+2) **如果添加了“blacklist”过滤范围**，且数据包的 NetID 匹配黑名单中的范围 → **该数据包被丢弃**；
 
-3) **If "whitelist" filter range is added, it has priority over the "blacklisted" filters**. Meaning that if both "blacklist" and "whitelist" match the same NetID,  "whitelist" takes priority and the packet is forwarded.
+3) **如果添加了“whitelist”过滤范围，它的优先级高于“blacklist”过滤器**。也就是说，如果“blacklist”和“whitelist”同时匹配同一个 NetID，“whitelist”优先，数据包被转发。
 
-NetIDs define the ranges of Device Addresses (DevAddr) that were assigned to different operators/servers by the LoRaWAN Alliance. A list with most ranges can be found in the [TTN guide](https://www.thethingsnetwork.org/docs/lorawan/prefix-assignments/).
+NetID 定义了 LoRaWAN Alliance 分配给不同运营商/服务器的设备地址（DevAddr）范围。包含大部分范围的列表可参阅 [TTN 指南](https://www.thethingsnetwork.org/docs/lorawan/prefix-assignments/)。
 
-DevAddr is assigned to the LoRaWAN node by the LoRaWAN server after the communication with the server takes place. For example, [TTN](https://www.thethingsnetwork.org/) will assign your node an address from within the range 26000000 - 27FFFFFF. You can find it under the LoRaWAN server dashboard or using the RouterOS GUI, under the "Traffic" sub-menu (after "join-request" and "join-accept" communication takes place) in the Dev Addr column/field.
+DevAddr 在与服务器通信完成后由 LoRaWAN 服务器分配给 LoRaWAN 节点。例如，[TTN](https://www.thethingsnetwork.org/) 会从 26000000 - 27FFFFFF 范围内为你的节点分配一个地址。你可以在 LoRaWAN 服务器面板中找到它，或使用 RouterOS GUI，在“Traffic”子菜单下（“join-request”和“join-accept”通信完成后）的 Dev Addr 列/字段中查看。
 
-Let's say TTN assigned **26 1B D8 D1** Dev Addr to your node. Based on the [TTN guide](https://www.thethingsnetwork.org/docs/lorawan/prefix-assignments/), it falls under the 26000000 - 27FFFFFF DevAddr range and it belongs to the **000013 NetID**.
+假设 TTN 为你的节点分配了 **26 1B D8 D1** Dev Addr。根据 [TTN 指南](https://www.thethingsnetwork.org/docs/lorawan/prefix-assignments/)，它属于 26000000 - 27FFFFFF DevAddr 范围，并且属于 **000013 NetID**。
 
-**Sub-menu:** `/iot/lora/netid`
+**子菜单：** `/iot/lora/netid`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **netids** (*string*; Default: ) | Define the NetIDs |
-| **logging**(*yes \| no*; Default: no) | Enables additional logging for the filter feature. |
-| **name** (*string*; Default: ) | Define the name for the ID. |
-| **type** (blacklist \| whitelist; Default: whitelist) | Define the type for the filter: <br/><ul><li>blacklist (if the range matches, it blocks/drops packets)</li><li>whitelist (if the range matches, it forwards the packets)</li></ul> |
+| **netids**（*string*；默认：） | 定义 NetIDs |
+| **logging**（*yes \| no*；默认：no） | 为过滤功能启用额外日志记录。 |
+| **name**（*string*；默认：） | 定义 ID 的名称。 |
+| **type**（blacklist \| whitelist；默认：whitelist） | 定义过滤器的类型：<br/><ul><li>blacklist（如果范围匹配，则阻止/丢弃数据包）</li><li>whitelist（如果范围匹配，则转发数据包）</li></ul> |
 
-To add a filter that allows a specific NetID (in this example, **000013** NetID, which belongs to TTN), use the command:
+要添加允许特定 NetID 的过滤器（本例中为 **000013** NetID，它属于 TTN），请使用以下命令：
 
 ```ros
 /iot/lora/netid/add name=allow_TTN netids=000013-000013 type=whitelist
 ```
 
-To block all other NetIDs use `type=blacklist`:
+要阻止所有其他 NetID，请使用 `type=blacklist`：
 
 ```ros
 /iot/lora/netid/add name=block_all netids=000000-ffffff type=blacklist
 ```
 
-Disable LoRa interface:
+禁用 LoRa 接口：
 
 ```ros
 /iot/lora/disable [find where ]
 ```
 
-Apply both ranges to the LoRa server you are using and enable the interface again:
+将两个范围都应用到正在使用的 LoRa 服务器，然后再次启用接口：
 
 ```ros
 /iot/lora/servers/set netid=block_all,allow_TTN [find where address ~ "eu1.cloud.thethings.network"]
@@ -218,11 +219,11 @@ Apply both ranges to the LoRa server you are using and enable the interface agai
 
 ## Servers
 
-This section is used to add new or alter current server settings.
+本节用于添加新的服务器设置或更改当前服务器设置。
 
-**Sub-menu:** `/iot/lora/servers`
+**子菜单：** `/iot/lora/servers`
 
-There are a few predefined servers that can be used (it requires making a [The Things Network](https://thethingsnetwork.org) account to use them):
+有一些预定义的服务器可供使用（使用前需要注册一个 [The Things Network](https://thethingsnetwork.org) 账户）：
 
 ```ros
 [admin@MikroTik] /iot/lora/servers/print
@@ -236,45 +237,45 @@ Columns: NAME, UP-PORT, DOWN-PORT, ADDRESS
 5  TTN V3 (au1)         1700       1700  au1.cloud.thethings.network          
 ```
 
-Custom servers can be added as well. Data forwarding to multiple servers can work simultaneously if the first server does not change the "DevAddress" part of the packet and under the condition that all servers are able to decode the packet.
+也可以添加自定义服务器。如果第一个服务器不修改数据包的 "DevAddress" 部分，并且所有服务器都能解码该数据包，那么可以同时向多个服务器转发数据。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (*domain name or IP address*; Default: ) | Defines the LoRaWAN Network server address. |
-| **name** (*string*; Default: ) | Defines the server name. |
-| **protocol** (*UDP \| LNS \| CUPS*; Default: **UDP**) | Specifies whether to use UDP, LNS or CUPS protocol for the communication with the LoRaWAN server. |
-| **down-port** (*integer [0..65535]*; Default: **1700**) | Parameter that is used when UDP protocol is selected. Defines the port for down-link communication (from server to node) with the LoRaWAN Network server. Most of the known open source servers use port 1700 as default, but it can change if multiple servers are configured on the same machine. |
-| **up-port** (*integer [0..65535]*; Default: **1700**) | Parameter that is used when UDP protocol is selected. Defines the port for up-link communication (from node to server) with the LoRaWAN Network server. Most of the known open source servers use port 1700 as the default, but it can change if multiple servers are configured on the same machine. |
-| **netid**(*list of string*; Default: ) | Parameter that is used when UDP protocol is selected. Applies a filter to only send LoRaWAN payloads that match the Network ID (Net ID) filter configured. |
-| **joineui** (*list of string*; Default: ) | Parameter that is used when UDP protocol is selected. Applies a filter to only send LoRaWAN payloads that match the Join EUI filter configured. |
-| **port** (*integer [0..65535]*; Default: **8887**) | Parameter that is used when LNS or CUPS protocol is selected. For LNS, defines the WSS (WebSocket) port and, for CUPS, defines the HTTPS port. |
-| **key** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Parameter that is used when LNS or CUPS protocol is selected. Specifies the LoRa Basics Station LNS Authentication Key or CUPS API KEY (both generated on the server). |
-| **ssl** (*yes or no*; Default: no) | Parameter that is used when LNS or CUPS protocol is selected. Specifies whether to use or not to use SSL (if the server supports TLS server authentication). When this option is chosen, root SSL certificate(s) must be uploaded under the [certificates](/docs/authentication-authorization-accounting/certificates) menu. |
-| **certificate** (*list of string*; Default: **none**) | Parameter that is used when LNS or CUPS protocol is selected. Selects an uploaded client certificate (if the server awaits TLS client authentication). If TLS client authentication is not required by the server, use the default "**none**" setting. |
-| **interval**(*integer [0..65535]*; Default: ) | Parameter that is used when CUPS protocol is selected. Specifies the interval with which the LoRa Basics Station will query the CUPS server for configuration updates/changes. |
+| **address**（*域名或 IP 地址*；默认值：） | 定义 LoRaWAN 网络服务器的地址。 |
+| **name**（*字符串*；默认值：） | 定义服务器名称。 |
+| **protocol**（*UDP \| LNS \| CUPS*；默认值：**UDP**） | 指定与 LoRaWAN 服务器通信时使用 UDP、LNS 还是 CUPS 协议。 |
+| **down-port**（*整数 [0..65535]*；默认值：**1700**） | 选择 UDP 协议时使用的参数。定义与 LoRaWAN 网络服务器进行下行链路通信（从服务器到节点）的端口。大多数已知的开源服务器默认使用端口 1700，但如果在同一台机器上配置了多个服务器，该端口可能会变化。 |
+| **up-port**（*整数 [0..65535]*；默认值：**1700**） | 选择 UDP 协议时使用的参数。定义与 LoRaWAN 网络服务器进行上行链路通信（从节点到服务器）的端口。大多数已知的开源服务器默认使用端口 1700，但如果在同一台机器上配置了多个服务器，该端口可能会变化。 |
+| **netid**（*字符串列表*；默认值：） | 选择 UDP 协议时使用的参数。应用过滤，仅发送与所配置的网络 ID（Net ID）过滤条件匹配的 LoRaWAN 载荷。 |
+| **joineui**（*字符串列表*；默认值：） | 选择 UDP 协议时使用的参数。应用过滤，仅发送与所配置的 Join EUI 过滤条件匹配的 LoRaWAN 载荷。 |
+| **port**（*整数 [0..65535]*；默认值：**8887**） | 选择 LNS 或 CUPS 协议时使用的参数。对于 LNS，定义 WSS（WebSocket）端口；对于 CUPS，定义 HTTPS 端口。 |
+| **key**（*字符串*；默认值：）*[敏感参数](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 选择 LNS 或 CUPS 协议时使用的参数。指定 LoRa Basics Station LNS 认证密钥或 CUPS API 密钥（两者均在服务器上生成）。 |
+| **ssl**（*yes 或 no*；默认值：no） | 选择 LNS 或 CUPS 协议时使用的参数。指定是否使用 SSL（如果服务器支持 TLS 服务器认证）。选择该选项后，必须在 [certificates](/docs/authentication-authorization-accounting/certificates) 菜单下上传根 SSL 证书。 |
+| **certificate**（*字符串列表*；默认值：**none**） | 选择 LNS 或 CUPS 协议时使用的参数。选择已上传的客户端证书（如果服务器要求 TLS 客户端认证）。如果服务器不要求 TLS 客户端认证，请使用默认的 "**none**" 设置。 |
+| **interval**（*整数 [0..65535]*；默认值：） | 选择 CUPS 协议时使用的参数。指定 LoRa Basics Station 向 CUPS 服务器查询配置更新/变更的时间间隔。 |
 
-There are a few pre-configured The Things default servers. If you deleted one and want to recover default servers, you can use the command:
+有几个预配置的 The Things 默认服务器。如果删除了其中一个并希望恢复默认服务器，可以使用以下命令：
 
 ```ros
 /iot/lora/servers/reset-servers
 ```
 
 :::warning
-Please be warned that resetting servers will delete all previously configured servers as well, so make sure to "save" them beforehand.
+请注意，重置服务器将同时删除所有之前配置的服务器，因此请务必提前“保存”它们。
 :::
 
 ## Traffic
 
-This section displays LoRa payloads that were broadcasted by the surrounding nodes.
+本节显示周围节点广播的 LoRa 负载。
 
-**Sub-menu:** `/iot/lora/traffic`
+**子菜单：** `/iot/lora/traffic`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **options** | Allows to configure additional options for the traffic tab: <br/><ul><li>crc-errors (yes &#124; no) → Set to "no" to discard packets that have "crc error" status from appearing in the traffic tab;</li><li>pckt-limit (10...1024) → To limit traffic tab's log list.</li></ul> |
-| **clear** | To clear the list (to remove all entries). |
+| **options** | 用于配置 Traffic 选项卡的附加选项：<br/><ul><li>crc-errors (yes &#124; no) → 设置为“no”，以丢弃状态为“crc error”的数据包，使其不在 Traffic 选项卡中显示；</li><li>pckt-limit (10...1024) → 用于限制 Traffic 选项卡的日志列表。</li></ul> |
+| **clear** | 清空列表（删除所有条目）。 |
 
-To view the list, use the `print` command:
+要查看列表，请使用 `print` 命令：
 
 ```ros
 [admin@MikroTik] /iot/lora/traffic/print
@@ -287,17 +288,17 @@ Columns: TIME, GWID, MSGTYPE, DEVADDR, MVER, FCNT, CRC, TYPE, JOINEUI, DEVEUI
  4  2024-11-08 13:34:55  xxxxxxxxxxxxxxxx  Join-request                        LoRaWAN R1         Error  Rx  A1 AE B1 8A XX XX XX XX  F4 62 81 BE XX XX XX XX
 ```
 
-To clear the list (to remove all entries), issue the `clear` command:
+要清空列表（删除所有条目），请执行 `clear` 命令：
 
 ```ros
 [admin@MikroTik] /iot/lora/traffic/clear
 ```
 
-The Traffic tab displays "LoRa" payloads. As soon as the LoRa interface is enabled with the `/iot/lora/enable [find]` command, all the payloads from the list will be converted into TCP/UDP packets (depending on whether you use UDP 1700 or LNS/CUPS protocol) and forwarded to the configured server.
+Traffic 选项卡显示“LoRa”有效载荷。一旦使用 `/iot/lora/enable [find]` 命令启用 LoRa 接口，列表中的所有有效载荷都将转换为 TCP/UDP 数据包（取决于使用 UDP 1700 还是 LNS/CUPS 协议），并转发至已配置的服务器。
 
-If you do not wish to use LoRaWAN topology, and if you wish to forward "raw" LoRa payloads to your own server, you have an option to do so, using [MQTT](/docs/internet-of-things/mqtt) or [Fetch](/docs/system-information-and-utilities/fetch) to run the script with an interval of your choice to constantly send the data.
+如果不使用 LoRaWAN 拓扑，而是希望将“原始”LoRa 载荷转发到自己的服务器，也可以这样做：通过 [MQTT](/docs/internet-of-things/mqtt) 或 [Fetch](/docs/system-information-and-utilities/fetch) 按自选的时间间隔运行脚本，持续发送数据。
 
-A basic example (first step in the script) on how to convert traffic payloads into a variable called "traffic":
+一个基本示例（脚本的第一步），说明如何将流量载荷转换为名为“traffic”的变量：
 
 ```ros
 [admin@MikroTik] > :global traffic;:set traffic [/iot/lora/traffic/print as-value ];put $traffic 
@@ -308,19 +309,19 @@ in=1;mod=LoRa;msgtype=Proprietary;mver=RFU;rfchain=1;rssi=-116.00;rxcrc=3809;siz
 
 ## Debugging
 
-If you have issues with the connection, make sure to enable logs:
+如果连接出现问题，请确保启用日志：
 
 ```ros
 /system/logging/add topics=debug,lora
 ```
 
-This will enable debug logging and help you pinpoint where the potential issue could be. Logs can be viewed using:
+这会启用调试日志，并帮助你定位潜在问题的位置。可使用以下方式查看日志：
 
 ```ros
 /log/print
 ```
 
-A successful connection would look like this:
+连接成功后，输出应如下所示：
 
 ```ros
  13:50:33 lora,info gateway-0 forwarder started
@@ -332,4 +333,4 @@ A successful connection would look like this:
  13:50:52 lora,info gateway-0 forwarder is ready
 ```
 
-More logging information can be found in our [Log](/docs/diagnostics-monitoring-and-troubleshooting/log) guide.
+更多日志信息请参阅 [Log](/docs/diagnostics-monitoring-and-troubleshooting/log) 指南。

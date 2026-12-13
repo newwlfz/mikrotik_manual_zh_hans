@@ -1,12 +1,12 @@
 ---
 title: "ChirpStack"
-description: 'This page guides MikroTik RouterOS users through registering LoRaWAN gateways with ChiprStack open-source server.'
+description: "本页指导 MikroTik RouterOS 用户将 LoRaWAN 网关注册到 ChiprStack 开源服务器。"
 tags:
   - 'lora'
   - 'iot'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/lora/user-guides/chirpstack
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:29:37.943Z"
+translated_at: "2026-12-13T18:00:20.659Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -119,44 +119,44 @@ MikroTik **TG-LR** 标签的信息可在[此处](/hardware/tg-lr-setup-guide)找
 
 ![](/img/5763a995e012a6aa.png)
 
-### Create device
+### 创建设备 {#create-device}
 
-If you are using **TG-LR** MikroTik tags, find "**JoinEUI**", "**DevEUI**" and "**AppKey**" printed on the label within the package. If you are using another vendor sensors, find out what they are through the manufacturer.
+如果使用的是 **TG-LR** MikroTik 标签，请在包装内的标签上找到印有的“**JoinEUI**”、“**DevEUI**”和“**AppKey**”。如果使用的是其他厂商的传感器，请向制造商了解这些信息。
 
-Add a new ["Device"](https://www.chirpstack.io/docs/chirpstack/use/devices.html) under previously created "Application":
+在之前创建的“Application”下添加新的 ["Device"](https://www.chirpstack.io/docs/chirpstack/use/devices.html)：
 
 ![](/img/f31d2be1260d1519.png)
 
-Input "**Device EUI**", "**Join EUI**", select previously created "Device profile" and "Submit".
+输入“**Device EUI**”、“**Join EUI**”，选择之前创建的“Device profile”，然后单击“Submit”。
 
 Lastly:
 
 ![](/img/bbb6f789355f7d47.png)
 
-Input "**Application key**" and "Submit".
+**Application key** 和 “Submit”。
 
-### Power on the tag
+### 为标签上电 {#power-on-the-tag}
 
-Please check our full guide on the [TG-LR options](/hardware/tg-lr-setup-guide).
+请参阅 [TG-LR 选项](/hardware/tg-lr-setup-guide) 的完整指南。
 
-From the get-go, the tag will be in the "Shutdown" mode (sleeping).
+一开始，标签会处于 “Shutdown” 模式（休眠）。
 
-To activate it, check our [Quickstart Guide](/hardware/tg-lr-setup-guide#quickstart-guide), and simply hold the magnet against the reed switch for about ~1.5 seconds until you see x2 LED blinks (after which remove the magnet).
+要激活它，请参阅我们的[快速入门指南](/hardware/tg-lr-setup-guide#quickstart-guide)，只需将磁铁贴在干簧管上并保持约 1.5 秒，直到看到 LED 闪烁 2 次（随后移开磁铁）。
 
 :::info
-When using another vendor sensor, find out how to activate it.
+使用其他厂商的传感器时，请查明其激活方法。
 :::
 
-### Node registration verification
+### 节点注册验证 {#node-registration-verification}
 
-As soon as the node gets powered on, it should start attempting to join the network.
+节点通电后，应立即开始尝试加入网络。
 
-End device will send "Join-request" packet and will expect "Join-accept" in return.
+终端设备将发送“Join-request”数据包，并期望收到“Join-accept”作为响应。
 
-In RouterOS, you can see the exchange in the "**IoT>LoRa>Traffic**" tab:
+在 RouterOS 中，可以在“**IoT>LoRa>Traffic**”选项卡中查看该交互过程：
 
 ![](/img/ed9fe119970c72dd.png)
 
-On the portal, you should be able to confirm registration per the "LoRaWAN frames" tab:
+在门户上，应能根据“LoRaWAN frames”选项卡确认注册：
 
 ![](/img/c2c239739507bf4d.png)
