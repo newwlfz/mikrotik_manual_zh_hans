@@ -3,7 +3,7 @@ title: "CRS3xx 和 CSS3xx 系列手册"
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/swos/crs3
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CRS3xx 和 CSS3xx 系列手册"
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -72,7 +72,7 @@ Link 选项卡用于配置物理链路参数，并监控各接口的活动连接
 
 ![Swos link css326](/img/8dec2ad5f0c9b5e2.webp)
 
-* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiation, and control flow control pause frames.
+* **Link Profiles**：管理接口状态，切换速率/双工自动协商，并控制流控暂停帧。
 
 ---
 

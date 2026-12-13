@@ -6,7 +6,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/scripting
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -60,7 +60,7 @@ RouterOS CLI 使用以下命令语法：
 
 ### 物理行 {#physical-line}
 
-A physical line is a sequence of characters terminated by an end-of-line (**EOL**) sequence. Any of the standard platform line termination sequences can be used:
+物理行是由行尾（**EOL**）序列终止的字符序列。可使用任意标准平台的行终止序列：
 
 - **Unix**：ASCII LF；
 - **Windows**：ASCII CR LF；
@@ -732,7 +732,7 @@ Hello world !
 
 脚本语言还允许使用 `:parse` 命令间接创建函数。
 
-If the function contains a defined global variable that names match the name of the passed parameter, then the globally defined variable is ignored, for compatibility with scripts written for older versions. **Avoid using parameters with the same name as global variables.**
+如果函数中包含一个已定义的全局变量，且其名称与传入参数的名称相同，则为兼容为旧版本编写的脚本，将忽略该全局定义的变量。**避免使用与全局变量同名的参数。**
 
 例如：
 

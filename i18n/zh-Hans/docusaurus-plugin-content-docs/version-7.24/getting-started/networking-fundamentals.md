@@ -10,7 +10,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals
 captured_at: '2026-12-12T06:36:03.410Z'
 pagination_prev: null
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -373,7 +373,7 @@ MAC 表更新后，**Host A** 将所有发往 **Host D**（172.16.2.3）的数�
 
 面向连接的协议在建立正确的连接之前不会发送任何数据。每当发送设备尝试与远程节点建立连接时，**TCP** 都会使用多步握手过程。由此会创建一个端到端虚拟（逻辑）电路，并在其中使用流量控制和确认机制来保证可靠交付。TCP 有多种消息类型，用于连接的建立和终止过程。
 
-**Three-way handshake** process:
+**三次握手**过程：
 
 1. 需要初始化连接的 **HostA** 会向目标 **HostB** 发送 **SYN**（Synchronize）数据包，其中包含建议的初始序列号。
 2. 当 **HostB** 收到 **SYN** 消息后，会回复一个数据包，其中 TCP 首部中的 **SYN** 和 **ACK** 标志位均已置位（SYN-ACK）。
@@ -424,7 +424,7 @@ Note left of HostB: Buffer have been freed, continue...
 
 当数据传输完成、主机希望终止连接时，即启动终止过程。与通过 **三次握手** 建立 **TCP** 连接不同，连接终止采用 **四次挥手**。当双方都发送 **FIN**（finish，结束）并接收 **ACK**（Acknowledgment，确认），完成关闭流程后，连接即被终止。
 
-**Four-way** termination process:
+**四次挥手**终止过程：
 
 1. 需要终止连接的 **HostA** 发送带有 **FIN** 标志的特殊报文，表示其已完成数据发送。
 2. 接收到 **FIN** 报文段的 **HostB** 不会终止连接，而是进入“被动关闭”（CLOSE\_WAIT）状态，并将针对该 **FIN** 的 **ACK** 发回 **HostA**。如果 **HostB** 没有要向 **HostA** 发送的数据，它也会发送 **FIN** 报文。此时 **HostB** 进入 LAST\_ACK 状态。此时它不再接受来自 **HostA** 的数据，但仍可继续发送数据。

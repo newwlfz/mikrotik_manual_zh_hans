@@ -1,103 +1,105 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T150239Z-791bdd",
- "started_at": "2026-12-13T15:02:39.128Z",
- "started_ms": 1797174159128,
+ "run_id": "20261213T153057Z-06073c",
+ "started_at": "2026-12-13T15:30:57.392Z",
+ "started_ms": 1797175857392,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797175659128,
- "deadline": "2026-12-13T15:27:39.128Z",
+ "deadline_ms": 1797177357392,
+ "deadline": "2026-12-13T15:55:57.392Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T15:26:39.128Z",
- "stopped_ms": 1797175599128,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-13T15:55:00.423Z",
+ "stopped_ms": 1797177300423,
+ "elapsed_ms": 1443031,
+ "headroom_ms": 56969,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "hardware/poe-out.md",
-  "page_index": 47
+  "file_rel": "hardware/usb-features.md",
+  "page_index": 49
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
-  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
+  "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-size.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/queue-types.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/queue-types.md",
   "docs-7.24/firewall-and-quality-of-service/queues.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/getting-started/first-time-configuration.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/first-time-configuration.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/x86-installation.md",
   "docs-7.24/getting-started/manual-network-setup.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/getting-started/networking-fundamentals.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/x86-installation.md",
   "docs-7.24/getting-started/routeros-licensing/chr/chr-licensing.md",
   "docs-7.24/getting-started/routeros-licensing/mikrotik-hardware.md",
   "docs-7.24/hardware/disks.md",
   "docs-7.24/hardware/mtu-in-routeros.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/getting-started/routeros-licensing/x86.md",
-  "docs-7.24/hardware/ports.md",
   "docs-7.24/hardware/product-naming.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/hardware/s-plus-rj10-general-guidance.md",
+  "docs-7.24/hardware/try-before-rma.md",
   "docs-7.24/hardware/routerboard.md",
-  "docs-7.24/hardware/poe-out.md"
+  "docs-7.24/hardware.md",
+  "docs-7.24/hardware/peripherals.md",
+  "docs-7.24/hardware/poe-out.md",
+  "docs-7.24/high-availability-solutions/bonding.md",
+  "docs-7.24/hardware/usb-features.md"
  ],
- "completed_pages": 47,
+ "completed_pages": 49,
  "pending": {
-  "blocks": 57628,
-  "titles": 1300,
-  "labels": 363,
-  "descriptions": 937,
-  "pages": 3605,
-  "units": 60228,
+  "blocks": 57426,
+  "titles": 1291,
+  "labels": 358,
+  "descriptions": 931,
+  "pages": 3575,
+  "units": 60006,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 361,
+    "titles": 360,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 329,
+    "titles": 328,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 7720,
-    "titles": 207,
-    "sidebar_labels": 122,
-    "descriptions": 197
+    "blocks": 7518,
+    "titles": 201,
+    "sidebar_labels": 117,
+    "descriptions": 191
    },
    "hardware": {
     "blocks": 13111,
-    "titles": 261,
+    "titles": 260,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -10389,7 +10391,7 @@
     "section": "docs",
     "path": "hardware/routerboard.md",
     "blocks": 73,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21933,7 +21935,7 @@
     "section": "docs-7.25",
     "path": "hardware/routerboard.md",
     "blocks": 72,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23635,96 +23637,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "authentication-authorization-accounting/user-manager.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/l3-hardware-offloading.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
     "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/swos/crs3.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/swos/css610.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/swos/gpen21.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23747,16 +23661,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "developer-guides/scripting.md",
-    "blocks": 3,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23788,39 +23694,7 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/queues/queue-size.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/queues/queue-types/cake.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/queues/queue-types.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/queues.md",
-    "blocks": 1,
+    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23852,14 +23726,6 @@
    {
     "section": "docs-7.24",
     "path": "getting-started/configuration-management/routeros-configuration-reset.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/first-time-configuration.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -23883,14 +23749,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "getting-started/installation-and-upgrade/install/chr-installation.md",
     "blocks": 2,
     "title": false,
@@ -23899,128 +23757,32 @@
    },
    {
     "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/install/x86-installation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/manual-network-setup.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/networking-fundamentals.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/routeros-licensing/chr/chr-licensing.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/routeros-licensing/mikrotik-hardware.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/routeros-licensing/x86.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "hardware/disks.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "hardware/mtu-in-routeros.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "hardware/peripherals.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "hardware/poe-out.md",
-    "blocks": 49,
+    "blocks": 5,
     "title": true,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "hardware/product-naming.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.24",
     "path": "hardware/routerboard.md",
-    "blocks": 36,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "hardware/s-plus-rj10-general-guidance.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "hardware/try-before-rma.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "hardware/usb-features.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "hardware.md",
-    "blocks": 1,
+    "blocks": 6,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24028,7 +23790,7 @@
    {
     "section": "docs-7.24",
     "path": "high-availability-solutions/bonding.md",
-    "blocks": 48,
+    "blocks": 43,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -27101,7 +26863,7 @@
     "section": "hardware",
     "path": "routerboard/routerboard.md",
     "blocks": 1,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
@@ -28966,26 +28728,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 407,
-  "shard_entries": 7820,
-  "merged_entries": 7779
+  "shard_files": 418,
+  "shard_entries": 8028,
+  "merged_entries": 7983
  },
  "counts": {
-  "translated": 147,
-  "llm_translated": 136,
-  "tm_reused": 11,
-  "titles": 1,
-  "labels": 1,
+  "translated": 202,
+  "llm_translated": 198,
+  "tm_reused": 4,
+  "titles": 6,
+  "labels": 5,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T142648Z-bb0641",
+  "run_id": "20261213T150239Z-791bdd",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T14:26:48.401Z",
-  "finished_at": "2026-12-13T14:51:10.935Z",
+  "started_at": "2026-12-13T15:02:39.128Z",
+  "finished_at": "2026-12-13T15:26:39.128Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 7,
-  "tm_merged_entries": 7641
+  "translated": 147,
+  "tm_merged_entries": 7779
  }
 }

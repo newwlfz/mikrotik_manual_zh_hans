@@ -6,7 +6,7 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/l3-hardware-offloading
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -252,7 +252,7 @@ Monitor 的增强版本，为高级用户提供额外的遥测数据。Advanced 
 建议在更改接口的 MTU/L2MTU 值时禁用 `l3-hw-offloading`。
 :::
 
-**MTU Change Example**
+**MTU 更改示例**
 
 ```ros
 /interface/ethernet/switch/set 0 l3-hw-offloading=no

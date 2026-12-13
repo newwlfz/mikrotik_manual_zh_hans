@@ -7,7 +7,7 @@ tags:
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-thingsboard-mqtt-http-server
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -195,10 +195,10 @@ ThingsBoard 将借助[小部件](https://thingsboard.io/docs/user-guide/ui/widge
 
 ![](/img/12a1fc50b164a5ac.webp)
 
-By default, credentials are (Username/Password):
+默认情况下，凭据为（用户名/密码）：
 
-- **System Administrator**: sysadmin@thingsboard.org / sysadmin
-- **Tenant Administrator**: tenant@thingsboard.org / tenant
+- **系统管理员**：sysadmin@thingsboard.org / sysadmin
+- **租户管理员**：tenant@thingsboard.org / tenant
 
 登录提示应能确认服务器正在运行。
 
@@ -208,7 +208,7 @@ By default, credentials are (Username/Password):
 
 ![](/img/a0ac782ef9f067db.webp)
 
- Name it, however you like, and click on "**Add**":
+ 可任意命名，然后单击“**Add**”：
 
 ![](/img/2b65a6517ea2dacf.webp)
 

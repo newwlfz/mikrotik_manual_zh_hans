@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/hardware/mtu-in-routeros
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "RouterOS 中的 MTU"
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -48,7 +48,7 @@ L2MTU 表示该接口可发送的、不含 MAC 头的帧的最大大小。
 
 |  |  |
 | :-- | :-- |
-| **Model name** | **MTU description** |
+| **型号名称** | **MTU 说明** |
 | **RB SXT series, RB LHG, RB LDF, PL6411-2nD, PL7411-2nD, RB711 series, wAP R-2nD, RB912R-2nD-LTm (LtAP mini), RB Metal series, RB SXT Lite series, RB Groove series, Cube Lite60, LHG Lite60** | ether1:2028 |
 | **RB SXT G series, RB DynaDish, wAP ac, RB QRT series, RB711G series, RB911G, RB912UAG** | ether1:4076 |
 | **RB OmniTik series, RB750, RB750UP, RB751U-2HnD, RB951-2n** | ether1:4076; ether2-ether5:2028 |

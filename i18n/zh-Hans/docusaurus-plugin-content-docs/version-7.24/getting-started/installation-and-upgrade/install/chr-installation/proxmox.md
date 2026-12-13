@@ -7,7 +7,7 @@ tags:
   - 'kvm'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation/proxmox
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -107,7 +107,7 @@ qemu-img convert -f raw -O qcow2 chr.img vm-<VM_ID>-disk-1.qcow2
 
 CHR 也可以在 Proxmox 主机上通过 Bash 脚本部署。
 
-**What the script does:**
+**脚本的作用：**
 
 - 创建临时目录（/root/temp）。
 - 下载 CHR 镜像。

@@ -7,7 +7,7 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/radius
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -248,10 +248,10 @@ RouterOS 不支持 POD（Packet of Disconnect），即另一种执行与 Disconn
 
 以下是一些 Rate-Limit 示例：
 
-- **128k** - rx-rate=128000, tx-rate=128000 (no bursts).
-- **64k/128M** - rx-rate=64000, tx-rate=128000000.
-- **64k 256k** - rx/tx-rate=64000, rx/tx-burst-rate=256000, rx/tx-burst-threshold=64000, rx/tx-burst-time=1s.
-- **64k/64k 256k/256k 128k/128k 10/10** - rx/tx-rate=64000, rx/tx-burst-rate=256000, rx/tx-burst-threshold=128000, rx/tx-burst-time=10s.
+- **128k** - rx-rate=128000，tx-rate=128000（无突发）。
+- **64k/128M** - rx-rate=64000，tx-rate=128000000。
+- **64k 256k** - rx/tx-rate=64000，rx/tx-burst-rate=256000，rx/tx-burst-threshold=64000，rx/tx-burst-time=1s。
+- **64k/64k 256k/256k 128k/128k 10/10** - rx/tx-rate=64000，rx/tx-burst-rate=256000，rx/tx-burst-threshold=128000，rx/tx-burst-time=10s。
 
 ### Accounting-Request 数据包 {#accounting-request-packet}
 
@@ -278,13 +278,13 @@ Accounting-Request 携带与 Access-Request 相同的属性，另加以下属性
 RouterOS 中的 RADIUS 计费消息从客户端视角将 output 表示为流量；例如，对于 VPN 用户 “test”，output 即用户上传。
 :::
 
-### **Stop Accounting-Request packet**
+### **Stop Accounting-Request 数据包** {#stop-accounting-request-packet}
 
 除 Interim Update 数据包外，这些数据包还将包含：
 
 - **Acct-Terminate-Cause** - 会话终止原因（参见 RFC 2866 第 5.10 节）
   
-  ### **Change of Authorization**
+  ### **授权变更**
 
 RADIUS disconnect 和 Change of Authorization（依据 RFC3576）同样受支持。RADIUS 服务器发起的 CoA 请求可以更改以下属性：
 

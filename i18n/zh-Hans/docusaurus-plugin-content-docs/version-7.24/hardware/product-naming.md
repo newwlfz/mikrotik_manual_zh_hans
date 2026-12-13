@@ -1,23 +1,24 @@
 ---
-title: "Product Naming"
-description: 'MikroTik product naming follows a structured convention for RouterBOARD models, detailing board series, wired/wireless interfaces, CPU cores, and wireless features like bands and power levels to help users identify hardware specifications quickly.'
+title: "产品命名"
+description: "MikroTik 产品命名遵循 RouterBOARD 型号的结构化约定，详细说明板卡系列、有线/无线接口、CPU 核心以及频段和功率等级等无线特性，帮助用户快速识别硬件规格。"
 tags:
   - 'routerboard'
   - 'product-naming'
   - 'board-features'
 source: https://manual.mikrotik.com/docs/7.24/hardware/product-naming
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "产品命名"
 ---
 
 ## 简介 {#introduction}
 
 MikroTik 的产品命名乍看之下可能令人困惑，但所有产品代码都遵循一套合乎逻辑的命名规则。了解这一命名结构，有助于用户一眼识别出产品的关键特性和规格。本文档说明 MikroTik 产品代码中各个段落的含义，并提供示例，帮助你解读任何型号。
 
-### RouterBOARD (short version RB)
+### RouterBOARD（简称 RB） {#routerboard-short-version-rb}
 
 `<board name> <board features>-<built-in wireless> <wireless card features>-<connector type>-<enclosure type>`
 
@@ -223,4 +224,4 @@ CloudRouterSwitch（简称 CRS，RouterOS 设备）和 CloudSmartSwitch（简称
 
 - **内置无线网卡**：与 RouterBOARD 产品相同。
 
-- **enclosure type** - same as for RouterBOARD products.
+- **外壳类型**：与 RouterBOARD 产品相同。

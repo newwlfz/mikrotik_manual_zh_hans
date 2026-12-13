@@ -7,7 +7,7 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -496,7 +496,7 @@ User-Password=mypass620872
 
 ### 导出用户凭据 {#exporting-user-credentials}
 
-#### **Printable login credentials for a single user**
+#### **单个用户的可打印登录凭据** {#printable-login-credentials-for-a-single-user}
 
 要生成单个用户的可打印凭据卡，只需使用 *generate-voucher* 命令。指定用户的 RouterOS ID 编号，或使用 *find* 命令指定用户名。User Manager 的安装中已包含一个模板，可在设备的 Files 部分中找到。可根据需要自定义该模板。
 
@@ -657,7 +657,7 @@ set enabled=yes use-ipsec=required ipsec-secret=mySecret
 
 由于 User-Manager 支持 TOTP（基于时间的一次性密码），因此可以为不同服务设置所谓的 MFA 认证。下面介绍如何通过 User Manager（RADIUS）使用每 30 秒更改一次的基于时间的密码进行 RouterOS 用户认证。
 
-**Here are the necessary configuration options on your MikroTik router.**
+**以下是 MikroTik 路由器上所需的配置选项。**
 
 为 /user 菜单启用 RADIUS，并在 `/user/group` 菜单中设置 default-group。请注意，系统会先检查本地 /user 数据库，然后再联系 RADIUS。
 
@@ -671,7 +671,7 @@ set enabled=yes use-ipsec=required ipsec-secret=mySecret
 /radius/add address=127.0.0.1 service=login secret=mystrongsecret
 ```
 
-**Here are the configuration steps for User Manager**,
+**以下是 User Manager 的配置步骤**
 
 确保已将受管设备添加到 “Routers” 菜单中，
 

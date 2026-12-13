@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "Hotspot 自定义"
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -97,7 +97,7 @@ login
 
 **注意：** 部分变量使用硬编码的 http URL，如果使用的是 https，可以通过其他方式构造链接，例如对于 $link-status，可以使用 https://$(hostname)/$(target-dir)status
 
-**Common server variables:**
+**常用服务器变量：**
 
 - **hostname** - HotSpot Servlet 的 DNS 名称或 IP 地址（未提供 DNS 名称时）（“[hotspot.example.net](http://hotspot.example.net)”）。
 - **identity** - RouterOS 标识名称（“MikroTik”）。
@@ -115,7 +115,7 @@ login
 - **link-status** - 指向状态页面的链接（“[http://10.5.50.1/status](http://10.5.50.1/status)”）
 - **link-orig** - 请求的原始 URL（“[http://www.example.com/](http://www.example.com/)”）
 
-**General client information:**
+**常规客户端信息：**
 
 - **domain** - 用户的域名（“[example.com](http://example.com)”）。
 - **interface-name** - 物理 HotSpot 接口名称（对于网桥接口，将返回实际的网桥端口名称）。
@@ -127,7 +127,7 @@ login
 - **host-ip** - 来自 `/ip/hotspot/host` 表的客户端 IP 地址。
 - **vlan-id** - 表示客户端所连接的 VLAN 接口的 ID。
 
-**User status information:**
+**用户状态信息：**
 
 - **idle-timeout** - 空闲超时（"20m"，若无则为 ""）。
 - **idle-timeout-secs** - 以秒表示的空闲超时（"88"，若无此类超时则为 "0"）。
@@ -142,7 +142,7 @@ login
 - **uptime** - 当前会话的运行时间（"10h2m33s"）。
 - **uptime-secs** - 以秒表示的当前会话运行时间（"125"）。
 
-**Traffic counters, which are available only on the status page:**
+**流量计数器（仅在状态页面上可用）：**
 
 - **bytes-in** - 从用户接收的字节数（"15423"）。
 - **bytes-in-nice** - 从用户接收的字节数的友好显示形式（"15423"）。

@@ -6,7 +6,7 @@ tags:
   - 'power-over-ethernet'
 source: https://manual.mikrotik.com/docs/7.24/hardware/poe-out
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -268,106 +268,106 @@ LLDP 功率请求被拒绝的可能原因：
 
 #### 电源循环设置 {#power-cycle-settings}
 
-RouterOS provides a possibility to monitor PD using a ping, and power-cycle a PoE out port when the host does not respond. The power-cycle-ping feature can be enabled under the `/interface/ethernet/poe` menu.
+RouterOS 支持使用 Ping 监控 PD，并在主机无响应时对 PoE 输出端口执行断电重启。可在 `/interface/ethernet/poe` 菜单下启用 power-cycle-ping 功能。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **power-cycle-ping-enabled** (*yes \| no*; Default: **no**) | Enables ping watchdog, power-cycles port if a host does not respond to ICMP or MAC-Telnet packets. |
-| **power-cycle-ping-address** (*IPv4 \| IPv6 \| MAC*) | An address which will be monitored. Since RouterOS 6.46beta16, an active route towards PD is required in case an IP address is configured, so make sure PSE can reach the PD. In case the MAC address is specified, PSE will send MAC-Telnet ping requests only from a specified ethernet interface. When configuring a [bridge vlan-filtering](/docs/bridging-and-switching#bridge-vlan-filtering) or some way of [VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching), it is recommended to use the IP address for monitoring your PD. |
-| **power-cycle-ping-timeout** (*time: 0..1h*; Default: **5s**) | If the host does not respond for more than the timeout period of time, then PoE out port is switched off for 5s. |
-| **power-cycle-interval** (*time \| none*; Default: **none**) | Periodically power-cycles the PoE out port (switches the power off for 5s and then on again) every specified interval. Not related to the power-cycle-ping feature. |
+| **power-cycle-ping-enabled** (*yes \| no*；默认值：**no**) | 启用 Ping watchdog；如果主机不响应 ICMP 或 MAC-Telnet 数据包，则对端口执行断电重启。 |
+| **power-cycle-ping-address** (*IPv4 \| IPv6 \| MAC*) | 要监控的地址。自 RouterOS 6.46beta16 起，如果配置了 IP 地址，则需要有一条通往 PD 的活动路由，因此请确保 PSE 能够访问 PD。如果指定的是 MAC 地址，PSE 将仅从指定的以太网接口发送 MAC-Telnet Ping 请求。配置 [bridge vlan-filtering](/docs/bridging-and-switching#bridge-vlan-filtering) 或某种 [VLAN 交换](/docs/bridging-and-switching/user-guides/basic-vlan-switching) 方式时，建议使用 IP 地址监控 PD。 |
+| **power-cycle-ping-timeout** (*time: 0..1h*；默认值：**5s**) | 如果主机无响应的时长超过超时时间，则关闭 PoE 输出端口 5s。 |
+| **power-cycle-interval** (*time \| none*；默认值：**none**) | 按指定间隔定期对 PoE 输出端口执行断电重启（关闭电源 5s 后再重新开启）。与 power-cycle-ping 功能无关。 |
 
-If the power-cycle-ping feature is enabled, [monitoring](#monitoring) will also show the status of the monitored host and the time until the next power cycle.
+如果启用了 power-cycle-ping 功能，[监控](#monitoring)还会显示被监控主机的状态以及距离下一次断电重启的时间。
 
 ### LEDs
 
-Most devices indicate the PoE out state with one LED per port - the same LED can light up in different colors:
+大多数设备通过每端口一个 LED 指示 PoE 输出状态；同一 LED 可以以不同颜色点亮：
 
-| LED | PoE out state |
+| LED | PoE 输出状态 |
 | :-- | :-- |
-| Red | **Powered-on** - red regardless of voltage on models without voltage selection; on models with voltage selection and on 802.3bt models, the PD is powered with high voltage (802.3af/at) |
-| Green | **Powered-on**, PD uses low voltage (models with selectable voltage output) |
-| Purple | **Powered-on**, PD is powered with all 4 pairs (802.3bt) |
-| Blinking (any color) | **Short-circuit** or **overload** |
+| 红色 | **已通电**：在无电压选择的型号上，无论电压为何均显示红色；在具有电压选择的型号以及 802.3bt 型号上，PD 以高电压（802.3af/at）供电 |
+| 绿色 | **已通电**，PD 使用低电压（具有可选电压输出的型号） |
+| 紫色 | **已通电**，PD 由全部 4 对线对供电（802.3bt） |
+| 闪烁（任意颜色） | **短路**或**过载** |
 
-#### Model-specific LED behavior
+#### 特定型号的 LED 行为 {#model-specific-led-behavior}
 
-- [CRS112-8P-4S-IN](https://mikrotik.com/product/crs112_8p_4s_in), [netPower 16P](https://mikrotik.com/product/netpower_16p) - All PoE LEDs flashing: wrong voltage PSU plugged into one of the ports.
+- [CRS112-8P-4S-IN](https://mikrotik.com/product/crs112_8p_4s_in)、[netPower 16P](https://mikrotik.com/product/netpower_16p) - 所有 PoE LED 闪烁：其中一个端口插入了电压不正确的 PSU。
 
-### How it works
+### 工作原理 {#how-it-works}
 
-#### PoE out Modes
+#### PoE 输出模式 {#poe-out-modes}
 
-- **auto-on** - the board checks the resistance on the connected port and applies power only if it is in the range from 3kΩ to 26.5kΩ:
-  - when power is applied, the PSE continuously checks for overload and short circuit;
-  - if the cable is unplugged, the port returns to the detection state and remains off until a suitable PD is detected again.
-- **forced-on** - resistance detection is disabled and power is applied even without a cable attached:
-  - power is applied on the pairs depending on the configured `poe-out` state (`forced-on`, `forced-on-a` or `forced-on-bt`);
-  - the PSE still continuously checks for overload and short circuit;
-  - after the cable is unplugged, power remains enabled on the port.
-- **off** - PoE out on the port is turned off, no detection takes place, and the interface behaves like a simple Ethernet port.
+- **auto-on**：设备会检查所连接端口的电阻，仅当电阻处于 3kΩ 至 26.5kΩ 范围内时才供电：
+  - 供电后，PSE 会持续检查过载和短路情况；
+  - 如果拔掉网线，端口会返回检测状态并保持关闭，直到再次检测到合适的 PD。
+- **forced-on**：禁用电阻检测，即使未连接网线也会供电：
+  - 根据配置的 `poe-out` 状态（`forced-on`、`forced-on-a` 或 `forced-on-bt`），在相应的线对上供电；
+  - PSE 仍会持续检查过载和短路情况；
+  - 拔掉网线后，端口仍保持供电。
+- **off**：关闭端口上的 PoE 输出，不进行检测，接口的行为与普通 Ethernet 端口相同。
 
-#### PoE out limits
+#### PoE 输出限制 {#poe-out-limits}
 
-The following PoE out characteristics differ between PSE models - check the specification page of the device:
+以下 PoE 输出特性因 PSE 型号而异，请查看设备的规格页面：
 
-- **Port limit** - PoE out ports are limited by the maximum current which is supported at a particular voltage. The maximum current usually differs for low voltage devices (up to 30 V) and for high voltage devices.
-- **Total limit** - the PSE also has a total PoE out current limitation, which cannot be exceeded even if the individual port limit allows it. The total limit scope differs between models: on boards where the limit is per port group (for example, per 8-port section), power priorities also apply within that port group.
-- **Polarity** - most MikroTik PSEs use the same PoE out pin polarity, [Mode B](https://en.wikipedia.org/wiki/Power_over_Ethernet#Pinouts) - 4,5 (+) and 7,8 (-). PSEs with 802.3bt capable ports use both polarities: 1,2 (+) and 3,6 (-) as Mode A, and 4,5 (+) and 7,8 (-) as Mode B.
+- **端口限制** - PoE 输出端口受特定电压下所支持最大电流的限制。低压设备（最高 30 V）与高压设备的最大电流通常不同。
+- **总限制** - PSE 还有总 PoE 输出电流限制，即使单个端口限制允许，也不能超过该限制。总限制的作用范围因型号而异：在按端口组限制的板上（例如每 8 端口为一组），功率优先级也在该端口组内生效。
+- **极性** - 大多数 MikroTik PSE 使用相同的 PoE 输出引脚极性，[Mode B](https://en.wikipedia.org/wiki/Power_over_Ethernet#Pinouts) - 4,5 (+) 和 7,8 (-)。具有 802.3bt 能力端口的 PSE 使用两种极性：1,2 (+) 和 3,6 (-) 作为 Mode A，4,5 (+) 和 7,8 (-) 作为 Mode B。
 
-#### Safety
+#### 安全性 {#safety}
 
-PSE has the following safety features:
+PSE 具有以下安全特性：
 
-- **Compatibility detection** - in auto-on mode, the resistance on the port is checked first and power is applied only if it is within the allowed range of 3kΩ to 26.5kΩ. Non-standard PDs that are outside of this range are not powered.
-- **Overload protection** - while a PoE out port is powered on, it is constantly checked for overload. If an overload is detected, PoE out is turned off on the port to avoid damage to the PD or PSE, and powered on again after a few seconds to check if the situation has changed.
-- **Short circuit detection** - while power is applied on a PoE out port, the PSE continuously checks for a short circuit. If it is detected, power is turned off on that port to avoid additional damage to the PD and PSE, and the port continues to be checked until the environment returns to normal.
+- **兼容性检测** - 在 auto-on 模式下，首先检查端口上的电阻，只有当电阻处于 3kΩ 至 26.5kΩ 的允许范围内时才施加供电。超出该范围的非标准 PD 不会获得供电。
+- **过载保护** - PoE 输出端口供电期间，会持续检查是否过载。如果检测到过载，该端口的 PoE 输出会关闭，以避免损坏 PD 或 PSE，几秒后再次开启供电，以检查情况是否已改变。
+- **短路检测** - 在 PoE 输出端口施加供电期间，PSE 会持续检查是否短路。如果检测到短路，该端口会关闭供电，以避免对 PD 和 PSE 造成进一步损坏，并持续检查该端口，直到环境恢复正常。
 
-#### Model-specific features
+#### 型号特定功能 {#model-specific-features}
 
-Some PSEs have independent 8-port sections. On such devices PoE out works independently of RouterOS: you can reboot or upgrade RouterOS and the powered devices will not lose power. An exception is a PoE controller firmware upgrade, during which the power is interrupted - such upgrades are always mentioned in the RouterOS changelog.
+部分 PSE 具有独立的 8 端口分区。在此类设备上，PoE out 独立于 RouterOS 工作：可以重启或升级 RouterOS，而受电设备不会断电。例外情况是 PoE 控制器固件升级，在此期间供电会中断——此类升级始终会在 RouterOS 变更日志中说明。
 
-The way the PoE budget is defined also differs between models: on some devices the budget limit is set for the whole board, on others it is set per 8-port section. In the same way, PoE out priorities work within the scope of the budget: on boards with a per-section budget, priorities are applied per section, on boards with a board-wide budget, they are applied globally.
+PoE 预算的定义方式也因型号而异：部分设备的预算上限针对整块板设置，其他设备则按 8 端口分区设置。同样，PoE out 优先级在预算范围内生效：对于按分区设置预算的板卡，优先级按分区应用；对于采用整板预算的板卡，优先级则全局应用。
 
 ## PoE in
 
-MikroTik devices can also be powered over Ethernet themselves, acting as a PD (Powered Device). PoE in ports are managed in the same `/interface/ethernet/poe` menu and can be identified by `port-type: poe-in` in the monitor output.
+MikroTik 设备自身也可通过以太网供电，充当 PD（受电设备）。PoE in 端口在同一 `/interface/ethernet/poe` 菜单中管理，并可通过监控输出中的 `port-type: poe-in` 识别。
 
-### Configuration {#configuration-1}
+### 配置 {#configuration-1}
 
-PoE in related options are a part of the [Global Settings](#global-settings), for example:
+PoE in 相关选项是[全局设置](#global-settings)的一部分，例如：
 
-- **poe-in-max-power** - informs the device about the maximum power of the PoE injector (for example, 802.3bt) powering it, so the PoE out budget can be calculated correctly;
-- **ether1-poe-in-long-cable** - disables strict input/output current monitoring when the device is powered over a long cable.
+- **poe-in-max-power** - 告知设备为其供电的 PoE 注入器的最大功率（例如 802.3bt），以便正确计算 PoE 输出功率预算；
+- **ether1-poe-in-long-cable** - 当设备通过长电缆供电时，禁用严格的输入/输出电流监测。
 
-### Powering requirements
+### 供电要求 {#powering-requirements}
 
-When powering a device with PoE in, the power source must match the device input. Check the specification page of the device for the supported PoE in voltage range and standards:
+使用 PoE in 为设备供电时，电源必须与设备输入相匹配。请查阅设备规格页面，了解支持的 PoE in 电压范围和标准：
 
-- The PSU or PoE injector output voltage must be within the device input voltage range (for example, 8-30 V or 12-57 V on passive PoE models). Too low a voltage can prevent the device from starting or cause restarts under load, and too high a voltage can damage the device.
-- The power source must deliver enough power for the device itself and, if the device powers other equipment, for the PoE out budget as well - see [PoE out limits](#poe-out-limits) and the [settings](#global-settings) for how the budget is calculated.
-- Passive PoE in on MikroTik devices uses Mode B polarity (pins 4,5 (+) and 7,8 (-)), except devices with 802.3bt PoE in, which accept power over all four pairs.
-- Powering devices that support PoE out and 802.3bt (PoE++) PoE in with an 802.3af/at PSE or a passive 2-pair injector is not considered a valid power source: PoE out will not work and the monitor shows the `no-valid-PSU` status on the PoE out ports. Use an 802.3bt PSE or a 4-pair passive injector instead.
+- PSU 或 PoE 注入器的输出电压必须在设备的输入电压范围内（例如，无源 PoE 型号为 8-30 V 或 12-57 V）。电压过低可能导致设备无法启动，或在负载下重启；电压过高则可能损坏设备。
+- 电源必须为设备本身提供足够的功率；如果设备还为其他设备供电，则还必须为 PoE out 功率预算提供足够的功率 - 有关预算的计算方式，请参阅 [PoE out 限制](#poe-out-limits) 和 [设置](#global-settings)。
+- MikroTik 设备上的无源 PoE in 使用 Mode B 极性（引脚 4,5 (+) 和 7,8 (-)），但具有 802.3bt PoE in 的设备除外，这些设备可通过全部四对线接受供电。
+- 使用 802.3af/at PSE 或无源 2 对注入器为支持 PoE out 和 802.3bt (PoE++) PoE in 的设备供电，不视为有效的电源：PoE out 将无法工作，监控器会在 PoE out 端口上显示 `no-valid-PSU` 状态。请改用 802.3bt PSE 或 4 对无源注入器。
 
-When the device itself is powered with PoE and LLDP power negotiation is used (see [Neighbor Discovery](/docs/system-information-and-utilities/neighbor-discovery) `lldp-poe-power`), the device communicates its requested power to the upstream PSE, which approves power accordingly. If the approved power is below the requested power, the monitor displays the `power-limiting port` message (see [PoE in ports](#poe-in-ports)) and some PoE out ports may not be powered.
+当设备本身通过 PoE 供电并使用 LLDP 功率协商时（请参阅 [Neighbor Discovery](/docs/system-information-and-utilities/neighbor-discovery) 中的 `lldp-poe-power`），设备会将其请求的功率告知上游 PSE，由上游 PSE 据此批准功率。如果批准的功率低于请求的功率，监控器会显示 `power-limiting port` 消息（请参阅 [PoE in 端口](#poe-in-ports)），并且部分 PoE out 端口可能无法供电。
 
-## Examples
+## 示例 {#examples}
 
 ### PoE out
 
-#### Powering non-standard PDs (forced-on)
+#### 为非标准 PD 供电（forced-on） {#powering-non-standard-pds-forced-on}
 
-PDs that do not present the required resistance (3kΩ to 26.5kΩ) are not powered in `auto-on` mode. Power them with `forced-on` instead:
+对于未提供所需电阻（3kΩ 至 26.5kΩ）的 PD，在 `auto-on` 模式下不会供电。请改用 `forced-on` 为其供电：
 
 ```ros
 /interface/ethernet/poe set ether5 poe-out=forced-on
 ```
 
-On PSEs with 802.3bt, `forced-on-a` and `forced-on-bt` power the PD over pair A or all four pairs (CLI only, see [Port Settings](#port-settings)). To save power and improve safety, disable PoE out on unused ports with `poe-out=off`.
+在支持 802.3bt 的 PSE 上，`forced-on-a` 和 `forced-on-bt` 通过线对 A 或全部四对线为 PD 供电（仅限 CLI，请参阅[端口设置](#port-settings)）。为节省电量并提高安全性，请对未使用的端口使用 `poe-out=off` 禁用 PoE 输出。
 
-#### Port priorities
+#### 端口优先级 {#port-priorities}
 
-PoE out priorities define which ports lose power first when the total PoE out limit is reached. The priority of *0* is the highest, *99* is the lowest:
+PoE 输出优先级决定在达到 PoE 输出总限制时哪些端口先断电。*0* 为最高优先级，*99* 为最低优先级：
 
 ```ros
 /interface/ethernet/poe set ether2 poe-priority=10
@@ -376,29 +376,29 @@ PoE out priorities define which ports lose power first when the total PoE out li
 /interface/ethernet/poe set ether5 poe-priority=14
 ```
 
-If the total limit is exceeded, the port with the lowest priority is disabled first (ether5, then ether3). Disabled ports are re-checked every few seconds and powered up again in the reverse order once the budget allows it.
+如果超出总限制，则优先级最低的端口先被禁用（先 ether5，再 ether3）。被禁用的端口每隔几秒重新检查一次；一旦功率预算允许，就会按相反顺序重新供电。
 
-When several ports have the same priority, the port with the lowest port number is favored: with equal priorities on all ports, ether5 is disabled first, then ether4, then ether3.
+当多个端口具有相同优先级时，端口号最小的端口优先：如果所有端口优先级相同，则先禁用 ether5，再禁用 ether4，最后禁用 ether3。
 
-#### Scheduled power-cycle
+#### 定时断电重启 {#scheduled-power-cycle}
 
-Periodically power-cycle a PoE out port, for example, to reboot the connected device once a day, with [power-cycle-interval](#power-cycle-settings):
+使用 [power-cycle-interval](#power-cycle-settings) 定期对 PoE out 端口执行断电重启，例如每天重启一次所连接的设备：
 
 ```ros
 /interface/ethernet/poe set ether5 power-cycle-interval=1d
 ```
 
-#### Power-cycle watchdog (power-cycle-ping)
+#### 电源循环 Watchdog（power-cycle-ping） {#power-cycle-watchdog-power-cycle-ping}
 
-Monitor the connected PD and power-cycle the port when the host does not respond:
+监控所连接的 PD，并在主机无响应时对该端口执行断电重启：
 
 ```ros
 /interface/ethernet/poe set ether1 power-cycle-ping-enabled=yes power-cycle-ping-address=192.168.88.10 power-cycle-ping-timeout=30s
 ```
 
-The PD on ether1 is monitored with ICMP pings. If the host at 192.168.88.10 does not respond for more than 30s, PoE out on the port is switched off for 5s.
+使用 ICMP Ping 监控 ether1 上的 PD。如果 192.168.88.10 上的主机超过 30 秒无响应，则该端口的 PoE out 将关闭 5 秒。
 
-#### Monitoring PoE out
+#### 监控 PoE out {#monitoring-poe-out}
 
 ```ros
 /interface/ethernet/poe/monitor ether9
@@ -414,9 +414,9 @@ The PD on ether1 is monitored with ICMP pings. If the host at 192.168.88.10 does
   poe-out-power-pair: b
 ```
 
-#### Checking the power limits
+#### 检查功率限制 {#checking-the-power-limits}
 
-Review the PoE out budget and the read-only power limits of the device with the global settings:
+使用全局设置查看 PoE out 预算以及设备的只读功率限制：
 
 ```ros
 /interface/ethernet/poe settings print
@@ -431,7 +431,7 @@ Review the PoE out budget and the read-only power limits of the device with the 
        2pin-poe-out-max-power: 120W
 ```
 
-In this example, the board itself reserves 20 W and the total budget for PoE out is 240 W, 66 W of which is available when powered through the DC jack, or 120 W when powered through the 2-pin terminal.
+在本示例中，板卡自身预留 20 W，PoE out 的总预算为 240 W；其中 66 W 在通过 DC 插孔供电时可用，而通过 2 针端子供电时为 120 W。
 
 ### PoE in
 

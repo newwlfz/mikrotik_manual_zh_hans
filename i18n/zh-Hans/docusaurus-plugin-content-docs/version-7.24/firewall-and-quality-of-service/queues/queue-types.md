@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-types
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "队列类型"
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -24,7 +24,7 @@ translation_source: "llm"
 
 ## 队列类型概览 {#queue-types-at-a-glance}
 
-1. **BFIFO (Byte First-In, First-Out):**
+1. **BFIFO（字节先进先出）：**
 
     - **特性：** BFIFO 是一种简单的面向字节的排队规则，按数据包到达的顺序并依据其大小发送数据包。
     - **优点：** 数据包管理简单且公平。

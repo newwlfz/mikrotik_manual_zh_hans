@@ -6,7 +6,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/routeros-licensing/mikrotik-hardware
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "MikroTik 硬件许可"
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -118,30 +118,30 @@ Prepaid Key 是一种可提前为 MikroTik 产品购买的许可证类型。它�
 
 ## 如何将预付费密钥转换为 RouterOS 许可证密钥 {#how-to-convert-a-prepaid-key-to-a-routeros-license-key}
 
-1. **Purchase a RouterOS [Prepaid Key](#prepaid-key).**
+1. **购买 RouterOS [预付密钥](#prepaid-key)。**
 
    - 登录您的 [mikrotik.com](https://mikrotik.com) 账户。
    - 如果尚未购买 RouterOS 预付费密钥，请先购买。
 
-2. **Access the "Make a Key from Prepaid Key" Section.**
+2. **访问“Make a Key from Prepaid Key”部分。**
 
    - 在账户中前往“Make a key from prepaid key”部分。
 
-3. **Select and Convert the Prepaid Key.**
+3. **选择并转换预付密钥。**
 
    - 从列表中选择所需的 Prepaid Key。
    - 输入要升级许可证级别的路由器的 **Software ID**。
 
 ![](/img/e711992d34ff1204.png)
 
-1. **Generate the License Key.**
+4. **生成许可证密钥。**
 
    - 点击“Generate”。
    - 将显示确认消息：“已成功将预付费密钥转换为新许可证！”
 
 ![](/img/b2441fab5c176c43.png)
 
-1. **Apply the License Key.**
+1. **应用许可证密钥。**
 
    - 复制生成的许可证密钥。
    - 将其粘贴到设备中以应用许可证。
@@ -163,7 +163,7 @@ Prepaid Key 是一种可提前为 MikroTik 产品购买的许可证类型。它�
 不，替换密钥仅适用于 x86。
 
 :::warning
-*If the license was lost due to repairs that were not performed by a distributor under warranty, you will be required to purchase a new RouterOS license at full price.*
+*如果许可证因非由经销商在保修范围内执行的维修而丢失，则需以全价购买新的 RouterOS 许可证。*
 :::
 
 ## 使用许可证 {#using-the-license}

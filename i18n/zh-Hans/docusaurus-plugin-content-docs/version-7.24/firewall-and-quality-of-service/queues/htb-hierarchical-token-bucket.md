@@ -7,7 +7,7 @@ tags:
   - 'bandwidth-control'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -23,7 +23,7 @@ Token Bucket 算法基于一个类比：令牌桶中的令牌以字节表示，�
 
 如果桶被填满至容量，新到达的令牌将被丢弃。
 
-**Bucket capacity = bucket-size \* max-limit**
+**桶容量 = bucket-size \* max-limit**
 
 - **bucket size**（0..10，默认：0.1）
 
@@ -46,9 +46,9 @@ Token Bucket 算法基于一个类比：令牌桶中的令牌以字节表示，�
 
 任意时刻的最大令牌速率等于以下各值中的最高活跃值：
 
-- **limit-at** (*NUMBER/NUMBER*): guaranteed upload/download data rate to a target.
-- **max-limit** (*NUMBER/NUMBER*): maximal upload/download data rate that is allowed for a target.
-- **burst-limit** (*NUMBER/NUMBER*): maximal upload/download data rate that is allowed for a target while the 'burst' is active.
+- **limit-at** (*NUMBER/NUMBER*)：为目标保证的上传/下载数据速率。
+- **max-limit** (*NUMBER/NUMBER*)：允许目标使用的最大上传/下载数据速率。
+- **burst-limit** (*NUMBER/NUMBER*)：当 'burst' 激活时，允许目标使用的最大上传/下载数据速率。
 
 **burst-limit** 仅在 'burst' 处于允许状态时生效 - 更多信息见：[队列突发](/docs/firewall-and-quality-of-service/queues/queue-burst)
 

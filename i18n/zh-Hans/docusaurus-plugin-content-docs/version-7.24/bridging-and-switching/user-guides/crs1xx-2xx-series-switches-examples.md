@@ -7,7 +7,7 @@ tags:
   - 'management-access'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -683,7 +683,7 @@ Cloud Router Switches 使用端口级隔离配置文件实现 Private VLAN：
 - Community 0 端口 - 端口级隔离配置文件 2
 - Community X（X \<= 30）端口 - 端口级隔离配置文件 X
 
-**This example requires a group of switched ports. Assume that all ports used in this example are in one switch group.**
+**本示例需要一组交换端口。假设本示例中使用的所有端口都属于同一个交换机端口组。**
 
 ```ros
 /interface/bridge
@@ -773,7 +773,7 @@ add port-profile=2 protocol-type=dhcpv4 type=dst forwarding-type=bridged ports=e
 
 ---
 
-**QoS configuration schemes**
+**QoS 配置方案**
 
 基于 MAC 的流量调度与整形：[MAC address in UFDB] -> [QoS Group] -> [Priority] -> [Queue] -> [Shaper]
 

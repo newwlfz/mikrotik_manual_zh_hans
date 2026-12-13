@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management/routeros-configuration-reset
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "RouterOS 配置重置"
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -32,7 +32,7 @@ translation_source: "llm"
 
 如果仍可访问设备，可以直接从 RouterOS 恢复默认配置：
 
-- Run the following command in the terminal: **`/system/reset-configuration`**
+- 在终端中运行以下命令：**`/system/reset-configuration`**
 
 - 或者在 **[WinBox](/docs/management-tools/winbox)** 或 **[WebFig](/docs/management-tools/webfig)** 中导航到 **System → Reset Configuration**。
 

@@ -4,7 +4,7 @@ description: "MikroTik GPEN21 智能 PoE 供电注入器和中继器的 SwOS Lit
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/swos/gpen21
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "GPEN21 系列手册"
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -240,14 +240,14 @@ VLAN 配置示例取自 [CSS610 交换机用户手册](https://help.mikrotik.com
 
 ![Gpen21 hosts](/img/63754074b05b2fc7.webp)
 
-**Static host properties**
+**静态主机属性**
 
 | Property | Description |
 | --- | --- |
 | **Ports** | 数据包应转发到的端口 |
 | **MAC** | MAC 地址 |
 
-**Dynamic host properties (read-only)**
+**动态主机属性（只读）**
 
 | Property | Description |
 | --- | --- |
@@ -285,7 +285,7 @@ SwOS 支持 SNMP v1 和 v2c（对 GetRequest、GetNextRequest 和 GetBulkRequest
 
 ![Gpen21 acl](/img/c6424e2e468a15af.webp)
 
-**Conditions part parameters**
+**条件部分参数**
 
 | 属性 | 描述 |
 | --- | --- |
@@ -301,7 +301,7 @@ SwOS 支持 SNMP v1 和 v2c（对 GetRequest、GetNextRequest 和 GetBulkRequest
 | **Protocol** *(整数)* | IP 协议 |
 | **DSCP** | IP DSCP 字段 |
 
-**Action part parameters**
+**动作部分参数**
 
 | 属性 | 说明 |
 | --- | --- |

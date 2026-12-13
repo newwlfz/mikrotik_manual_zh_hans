@@ -6,7 +6,7 @@ tags:
   - 'chr'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/routeros-licensing/chr/chr-licensing
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -67,7 +67,7 @@ CHR 是 RouterOS 的一个版本，专为在虚拟机中运行而设计。它包
 2. 为每个虚拟机创建该镜像的独立副本。
 3. 在虚拟机监控程序或云平台中，将每个副本部署为独立的虚拟机。
 
-Ensure that copies are created **before** booting or registering the image.
+确保在启动或注册镜像**之前**创建副本。
 
 ## 永久许可证要求 {#perpetual-license-requirements}
 
@@ -77,7 +77,7 @@ Ensure that copies are created **before** booting or registering the image.
 
 ## IP/Cloud 要求 {#ipcloud-requirement}
 
-IP/Cloud functionality requires a **paid perpetual CHR license**.
+IP/Cloud 功能需要**付费的永久 CHR 许可证**。
 
 ## 许可证过期 {#expired-license}
 
@@ -331,7 +331,7 @@ P-Unlimited（perpetual-unlimited）许可证是当前可用的最高等级。�
 
 按照以下步骤转移许可证：
 
-1. **Register the new instance**
+1. **注册新实例**
 
   将新的 CHR 实例注册到旧 CHR 所在的同一 MikroTik 账户下。使用以下 CLI 命令：
 
@@ -339,11 +339,11 @@ P-Unlimited（perpetual-unlimited）许可证是当前可用的最高等级。�
    /system/license/renew
    ```
 
-1. **Verify both instances appear in your account**
+1. **确认两个实例均显示在您的账户中**
 
    确认旧 CHR 机器和新 CHR 机器在您的 MikroTik 账户的 **All CHR keys** 部分中均可见。
 
-2. **Initiate the transfer**
+2. **发起转移**
 
 - 前往账户的 **All CHR keys** 部分。
 
@@ -351,13 +351,13 @@ P-Unlimited（perpetual-unlimited）许可证是当前可用的最高等级。�
 
   - 对要转移的 System ID，点击 **Transfer** 按钮。
 
-1. **Select the target instance**
+1. **选择目标实例**
 
    从列表中选择要将许可证转移到的 System ID。
 
    ![Select target instance](/img/65c83e778685e8ae.png)
 
-2. **Confirm the transfer**
+2. **确认转移**
 
    单击 **Transfer subscription** 完成该过程。
 
@@ -367,7 +367,7 @@ P-Unlimited（perpetual-unlimited）许可证是当前可用的最高等级。�
 
 如果收到以下错误：
 :::danger
-*"This key is not eligible for transfer as there is no other valid CHR key that could be upgraded to the license level of this key."*
+*“此密钥不符合转移条件，因为不存在其他可升级到此密钥许可级别的有效 CHR 密钥。”*
 :::
 这意味着您的账户中没有处于试用模式的 CHR 实例来接收该许可证。
 

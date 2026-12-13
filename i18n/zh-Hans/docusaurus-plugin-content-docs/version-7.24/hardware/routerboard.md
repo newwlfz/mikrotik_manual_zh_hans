@@ -1,13 +1,13 @@
 ---
 title: "RouterBOARD"
-description: 'This page documents the `/system/routerboard` menu in MikroTik RouterOS, providing hardware and firmware information such as model, serial number, and current/upgrade firmware versions. It includes upgrade instructions for RouterBOOT firmware and settings to configure boot behavior at the hardware level.'
+description: "本页介绍 MikroTik RouterOS 中的 `/system/routerboard` 菜单，提供型号、序列号以及当前固件和可升级固件版本等硬件与固件信息。页面还包含 RouterBOOT 固件升级说明，以及在硬件层面配置启动行为的设置。"
 tags:
   - 'routerboard'
   - 'firmware-upgrades'
   - 'settings'
 source: https://manual.mikrotik.com/docs/7.24/hardware/routerboard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -269,46 +269,46 @@ Protected RouterBOOT 功能通过禁用 Etherboot 并限制对引导加载程序
 - LED 熄灭一秒
 - LED 点亮一秒
 
-### Support on Older MikroTik Hardware
+### 旧款 MikroTik 硬件上的支持 {#support-on-older-mikrotik-hardware}
 
-> **Important:** This section applies only to older devices that display the specific error message described below. Do not modify the bootloader unless instructed to do so by that message.
+> **重要：** 本节仅适用于显示下文所述特定错误消息的较旧设备。除非该消息要求，否则请勿修改引导程序。
 
-The Protected RouterBOOT feature is supported on all modern MikroTik devices. However, if you are using an older device whose factory firmware version is lower than **7.19.3**, you may see the following message when attempting to enable the feature:
+所有新款 MikroTik 设备均支持 Protected RouterBOOT 功能。但是，如果您使用的较旧设备出厂固件版本低于 **7.19.3**，在尝试启用该功能时可能会看到以下消息：
 
-> *"The 'protected routerboot' feature requires a backup-routerboot upgrade"*
+> *“'protected routerboot' 功能需要执行 backup-routerboot 升级”*
 
-If you see this message, follow the steps below.
+如果看到此消息，请按以下步骤操作。
 
-### RouterOS v7 — Upgrade Steps
+### RouterOS v7 — 升级步骤 {#routeros-v7--upgrade-steps}
 
-1. [Upgrade or downgrade](/docs/getting-started/installation-and-upgrade/upgrade#manual-upgrade) your device to RouterOS **7.19.3** specifically. You can find this release on the [MikroTik download page](https://mikrotik.com/download).
+1. 将设备[升级或降级](/docs/getting-started/installation-and-upgrade/upgrade#manual-upgrade)至 RouterOS **7.19.3** 这一特定版本。可在 [MikroTik 下载页面](https://mikrotik.com/download)找到该版本。
 
-2. Upgrade the RouterBOOT firmware by running `/system/routerboard/upgrade`, then reboot the device. After rebooting, verify that the **current-firmware** value shown in `/system/routerboard/print` matches the installed RouterOS version shown in `/system/resource/print` — both should be **7.19.3**.
+2. 运行 `/system/routerboard/upgrade` 升级 RouterBOOT 固件，然后重启设备。重启后，请确认 `/system/routerboard/print` 中显示的 **current-firmware** 值与 `/system/resource/print` 中显示的已安装 RouterOS 版本一致，两者均应为 **7.19.3**。
 
-3. Upload the [v7 universal package (all architectures)](https://box.mikrotik.com/f/991c3e94984c4e18b8d6/?dl=1) to the device and reboot again. This updates the **factory-firmware** version to **7.19.3**, which is required to enable the Protected RouterBOOT feature.
+3. 将 [v7 通用安装包（所有架构）](https://box.mikrotik.com/f/991c3e94984c4e18b8d6/?dl=1) 上传到设备，然后再次重启。这会将 **factory-firmware** 版本更新为 **7.19.3**，这是启用 Protected RouterBOOT 功能所必需的。
 
-4. Once the above steps are complete, you may upgrade the device to a newer RouterOS release.
+4. 上述步骤完成后，即可将设备升级到较新的 RouterOS 版本。
 
-### RouterOS v6 — Upgrade Steps
+### RouterOS v6 — 升级步骤 {#routeros-v6--upgrade-steps}
 
-If your device is running RouterOS **v6** and you encounter the same message, follow the same steps as above, with these differences:
+如果设备运行的是 RouterOS **v6**，并且遇到相同的提示信息，请按照上述步骤操作，区别如下：
 
-- Target version: **6.49.7** (instead of 7.19.3)
-- Use the [v6 universal package (all architectures)](https://box.mikrotik.com/f/b062a26b4bd34c55aa52/?dl=1) (instead of the v7 package)
+- 目标版本：**6.49.7**（而非 7.19.3）
+- 使用 [v6 通用软件包（所有架构）](https://box.mikrotik.com/f/b062a26b4bd34c55aa52/?dl=1)（而非 v7 软件包）
 
-## Mode and Reset Buttons
+## Mode 和 Reset 按钮 {#mode-and-reset-buttons}
 
-All MikroTik devices running RouterOS support additional functionality for the **Reset** button. Select RouterBOARD devices also include a **Mode** button, which can be configured to run a custom script when pressed.
+所有运行 RouterOS 的 MikroTik 设备均支持 **Reset** 按钮的附加功能。部分 RouterBOARD 设备还带有 **Mode** 按钮，可配置为在按下时运行自定义脚本。
 
 :::warning
-Scripts triggered by the Mode or Reset button run with the `ftp`, `reboot`, `read`, `write`, `test`, and `romon` policies. See [script permissions](/docs/developer-guides/scripting#script-permissions) for more information.
+由 Mode 或 Reset 按钮触发的脚本以 `ftp`、`reboot`、`read`、`write`、`test` 和 `romon` 策略运行。详情请参阅[脚本权限](/docs/developer-guides/scripting#script-permissions)。
 :::
 
 ---
 
-### Supported Devices (Mode Button)
+### 支持的设备（Mode 按钮） {#supported-devices-mode-button}
 
-The following devices support the Mode button:
+以下设备支持 Mode 按钮：
 
 - RBcAP-2nD (cAP)
 - RBcAPGi-5acD2nD (cAP ac)
@@ -339,23 +339,23 @@ The following devices support the Mode button:
 
 ---
 
-### Configuration Properties
+### 配置属性 {#configuration-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :--- | :--- |
-| **enabled** (*no \| yes*; Default: **no**) | Enables or disables the button functionality. |
-| **hold-time** (*time interval Min..Max*; Default: —) | Triggers the button action only when the button is held for a duration within the specified range. Both `Min` and `Max` accept values from `0s` to `1m`. *(Available from RouterOS 6.47beta60 and later.)* |
-| **on-event** (*string*; Default: —) | The name of the script to run when the button is pressed. The script must be created and named in the [Script](/docs/developer-guides/scripting) menu. |
+| **enabled**（*no \| yes*；默认值：**no**） | 启用或禁用按钮功能。 |
+| **hold-time**（*时间间隔 Min..Max*；默认值：—） | 仅当按钮按住的时长在指定范围内时，才触发按钮操作。`Min` 和 `Max` 均接受从 `0s` 到 `1m` 的值。*（自 RouterOS 6.47beta60 及更高版本起可用。）* |
+| **on-event**（*字符串*；默认值：—） | 按下按钮时要运行的脚本名称。该脚本必须在 [Script](/docs/developer-guides/scripting) 菜单中创建并命名。 |
 
 :::info
-The on-event script for the Mode, Reset, and WPS buttons is executed using `read,write,reboot,ftp,romon,test` permissions.
+Mode、Reset 和 WPS 按钮的 on-event 脚本使用 `read,write,reboot,ftp,romon,test` 权限执行。
 :::
 
 ---
 
-### Basic Mode Button Example
+### Mode 按钮基本示例 {#basic-mode-button-example}
 
-The following example creates a script and assigns it to the Mode button. When the button is pressed, a message is written to the system log.
+以下示例创建一个脚本并将其分配给 Mode 按钮。按下按钮时，一条消息会写入系统日志。
 
 ```ros
 /system/script/add name=test-mode-button source={:log info message=("mode button pressed");}
@@ -364,13 +364,13 @@ The following example creates a script and assigns it to the Mode button. When t
 
 ---
 
-### Using the Hold-Time Option (RouterOS 6.47 and Later)
+### 使用 Hold-Time 选项（RouterOS 6.47 及更高版本） {#using-the-hold-time-option-routeros-647-and-later}
 
 :::info
-The `hold-time` option and extended Reset button functionality were introduced in RouterOS 6.47.
+`hold-time` 选项和扩展的 Reset 按钮功能在 RouterOS 6.47 中引入。
 :::
 
-You can configure the button to trigger only when held for a specific duration. The example below activates the script when the Mode button is held for between 3 and 5 seconds:
+可将按钮配置为仅在按住指定时长时触发。下例在 Mode 按钮按住 3 至 5 秒时激活脚本：
 
 ```ros
 /system/script/add name=test-mode-button source={:log info message=("mode button pressed");}
@@ -379,9 +379,9 @@ You can configure the button to trigger only when held for a specific duration. 
 
 ---
 
-### Reset Button Configuration
+### Reset 按钮配置 {#reset-button-configuration}
 
-The Reset button is configured in the same way as the Mode button, but uses a different menu path: `/system/routerboard/reset-button`.
+Reset 按钮的配置方式与 Mode 按钮相同，但使用的菜单路径不同：`/system/routerboard/reset-button`。
 
 ```ros
 /system/script/add name=test-reset-button source={:log info message=("reset button pressed");}
@@ -390,9 +390,9 @@ The Reset button is configured in the same way as the Mode button, but uses a di
 
 ---
 
-### Example: Toggle LED Dark Mode with the Mode Button
+### 示例：使用 Mode 按钮切换 LED 深色模式 {#example-toggle-led-dark-mode-with-the-mode-button}
 
-The following script toggles [LED dark mode](/docs/hardware/leds#led-settings) on and off each time the Mode button is pressed:
+以下脚本在每次按下 Mode 按钮时切换 [LED 深色模式](/docs/hardware/leds#led-settings) 的开启与关闭：
 
 ```ros
 /system/script/add name=dark-mode source={
@@ -407,20 +407,20 @@ The following script toggles [LED dark mode](/docs/hardware/leds#led-settings) o
 
 ---
 
-### WPS Button (D53, C53, S53, and H53 Series)
+### WPS 按钮（D53、C53、S53 和 H53 系列） {#wps-button-d53-c53-s53-and-h53-series}
 
-RouterBoards in the D53, C53, S53, and H53 series include a configurable **WPS button**. It works the same way as the Mode and Reset buttons — it executes a script when pressed.
+D53、C53、S53 和 H53 系列的 RouterBoards 配备可配置的 **WPS 按钮**。其工作方式与 Mode 和 Reset 按钮相同：按下时执行脚本。
 
-**Basic WPS button example:**
+**WPS 按钮基本示例：**
 
 ```ros
 /system/script/add name=test-wps-button source={:log info message=("wps button pressed");}
 /system/routerboard/wps-button/set on-event=test-wps-button hold-time=0..10 enabled=yes
 ```
 
-**Trigger WPS pairing via the WPS button or Mode button:**
+**通过 WPS 按钮或 Mode 按钮触发 WPS 配对：**
 
-The script below initiates WPS push-button pairing on all active Wi-Fi access point interfaces. You can assign it to either the WPS button or the Mode button (or both).
+以下脚本会在所有活动 Wi-Fi 接入点接口上启动 WPS 按键配对。您可以将其分配给 WPS 按钮或 Mode 按钮（也可以同时分配给两者）。
 
 ```ros
 /system/script/add name=wps-accept source={

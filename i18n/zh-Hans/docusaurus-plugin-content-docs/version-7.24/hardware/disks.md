@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/hardware/disks
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "磁盘"
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -104,7 +104,7 @@ Columns: SLOT, MODEL, SERIAL, INTERFACE, SIZE, FREE, FS
  2 usb1                        disk               2022-03-07 14:05:16
 ```
 
-1. Formatting the disk, in either of the supported file-systems (ext4, fat32, exfat, xfs, btrfs).
+1. 格式化磁盘，可使用任一受支持的文件系统（ext4、fat32、exfat、xfs、btrfs）。
 
 ```ros
 [admin@MikroTik] > /disk/format usb1 file-system=ext4 mbr-partition-table=no

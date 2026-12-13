@@ -7,7 +7,7 @@ tags:
   - 'flow-isolation'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-types/cake
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -136,20 +136,20 @@ Diffserv（Differentiated Services，区分服务）是一种机制，用于根�
 2. **Best Effort：** 该优先级队列用于普通流量，阈值为 100%，平等对待所有剩余流量。
 3. **Voice**：该优先级队列涵盖 CS7、CS6、EF、VA 和 TOS4。其阈值为 25%，并采用缩短的 CoDel（Controlled Delay）间隔，为语音流量提供高优先级。
 
-*In a network where voice traffic requires high priority, such as a VoIP system, while other traffic falls into a general category, the "diffserv3" preset can ensure appropriate priority for voice packets while maintaining fairness for other traffic.*
+*在语音流量需要高优先级（例如 VoIP 系统）、而其他流量归入一般类别的网络中，“diffserv3” 预设可确保语音数据包获得适当的优先级，同时保持对其他流量的公平性。*
 
 **diffserv8**- 是更高级的专用 diffserv，包含 8 个流量等级：
 
 DiffServ8 中的 8 个类别根据其重要性映射到不同类型的网络流量，并使用十进制值表示区分服务代码点（DSCP）：
 
-1. **Network Control** (48-63): Highest priority, often used for critical network traffic like routing information.
-2. **Telephony** (46): Traffic sensitive to latency, such as VoIP.
-3. **Signaling** (32-39): Control signals for real-time applications.
-4. **Multimedia Conferencing** (24-31): Video conferencing traffic.
-5. **Real-time Interactive** (40-45): Interactive applications, such as gaming.
-6. **Multimedia Streaming** (16-23): Streaming video and audio.
-7. **Low Latency Data** (8-15): Traffic requiring low latency, like financial transactions.
-8. **Best Effort** (0-7): Default traffic class with no special priority.
+1. **网络控制**（48-63）：最高优先级，通常用于路由信息等关键网络流量。
+2. **电话**（46）：对时延敏感的流量，例如 VoIP。
+3. **信令**（32-39）：实时应用的控制信号。
+4. **多媒体会议**（24-31）：视频会议流量。
+5. **实时交互**（40-45）：交互式应用，例如游戏。
+6. **多媒体流**（16-23）：流式视频和音频。
+7. **低时延数据**（8-15）：需要低时延的流量，例如金融交易。
+8. **尽力而为**（0-7）：无特殊优先级的默认流量类别。
 
 ## Autorate Ingress
 

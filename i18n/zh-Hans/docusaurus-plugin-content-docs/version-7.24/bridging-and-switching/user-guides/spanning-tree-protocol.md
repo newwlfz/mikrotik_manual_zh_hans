@@ -7,7 +7,7 @@ tags:
   - 'rstp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/spanning-tree-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -203,7 +203,7 @@ RouterOS 允许将网桥优先级设置为 0 到 65535 之间的任意值。然�
 
 本示例说明根路径开销的工作方式。SW1 将成为根桥，因为它的优先级最低，为 0x1000。每台网桥都会计算到根桥的路径开销。计算根路径开销时，网桥会考虑其端口上配置的路径开销以及邻居网桥通告的根路径开销。
 
-**SW1**: due to it being the root bridge, it advertises a root path cost of 0 to its neighbors, even though it has a configured path cost of 10.
+**SW1**：由于它是根网桥，因此它向邻居通告的根路径开销为 0，尽管其配置的路径开销为 10。
 
 **SW2:****ether1** 的根路径开销为 0 + 25=**25**。在 **ether2** 路径上，开销将为 10+10+10+0=**30**
 

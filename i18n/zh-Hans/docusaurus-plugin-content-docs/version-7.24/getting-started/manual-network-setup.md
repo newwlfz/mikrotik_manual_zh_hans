@@ -5,7 +5,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/manual-network-setup
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -14,7 +14,7 @@ sidebar_label: "手动网络设置"
 
 大多数 MikroTik 路由器出厂时都带有[默认配置](/docs/getting-started/configuration-management/default-configurations)，其中已提供网桥、LAN IP 地址、DHCP Server 和基本防火墙。如果保留默认配置，可以跳过本页。
 
-Follow the steps below only if your device has **no default configuration**, or if you have reset it to a clean state.
+仅在设备**没有默认配置**，或已将其重置为初始状态时，才执行以下步骤。
 
 ## 从空白配置开始 {#start-from-a-clean-configuration}
 

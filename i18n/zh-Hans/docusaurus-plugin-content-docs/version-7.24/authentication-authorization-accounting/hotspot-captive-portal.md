@@ -7,7 +7,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -109,7 +109,7 @@ chain=srcnat action=masquerade src-address=10.5.50.0/24
 [admin@MikroTik] /ip/firewall/nat> 
 ```
 
-### **Parameters asked during the setup process**
+### **安装过程中询问的参数** {#parameters-asked-during-the-setup-process}
 
 | 参数 | 描述 |
 | :-- | :-- |

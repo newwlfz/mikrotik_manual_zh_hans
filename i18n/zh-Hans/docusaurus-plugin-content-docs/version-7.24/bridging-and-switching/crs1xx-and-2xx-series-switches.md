@@ -7,7 +7,7 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/crs1xx-and-2xx-series-switches
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -41,7 +41,7 @@ Cloud Router Switch 系列是高度集成的交换机，配备高性能 MIPS CPU
 
 |  |  |  |  |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| **Model** | **Switch Chip** | **CPU** | **Wireless** | **SFP+ port** | **Access Control List** | **Jumbo Frame (Bytes)** |
+| **型号** | **交换芯片** | **CPU** | **无线** | **SFP+ 端口** | **访问控制列表** | **巨型帧（字节）** |
 | **CRS105-5S-FB** | QCA-8511 | 400MHz | - | - | + | 9204 |
 | **CRS106-1C-5S** | QCA-8511 | 400MHz | - | - | + | 9204 |
 | **CRS112-8G-4S** | QCA-8511 | 400MHz | - | - | + | 9204 |
@@ -394,7 +394,7 @@ Protocol Based VLAN 表用于按端口为相关协议数据包分配 VID 和 QoS
 | **dst-port** (*port*) | 匹配的 1:1 VLAN 交换数据包的目标端口。 |
 | **service-vid** (*0..4095*; 默认：**0**) | 用于 1:1 VLAN 交换的匹配客户 VLAN ID。 |
 
-## Port Isolation/Leakage
+## 端口隔离/泄漏 {#port-isolationleakage}
 
 ---
 

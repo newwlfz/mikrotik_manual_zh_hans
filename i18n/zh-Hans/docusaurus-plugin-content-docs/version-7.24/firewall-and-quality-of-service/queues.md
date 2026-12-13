@@ -7,7 +7,7 @@ tags:
   - 'qos'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -110,12 +110,12 @@ Simple queue 的 target 根据 src 和 dst 地址匹配数据包。如果 src �
 
 *global-total* HTB 队列对应的选项如下：
 
-- **total-queue** (*SOMETHING/SOMETHING*): corresponds to **queue**.
-- **total-limit-at** (*NUMBER/NUMBER*): corresponds to **limit-at**.
-- **total-max-limit** (*NUMBER/NUMBER*): corresponds to **max-limit**.
-- **total-burst-limit** (*NUMBER/NUMBER*): corresponds to **burst-limit**.
-- **total-burst-time** (*TIME/TIME*): corresponds to **burst-time**.
-- **total-burst-threshold** (*NUMBER/NUMBER*): corresponds to **burst-threshold**.
+- **total-queue**（*SOMETHING/SOMETHING*）：对应 **queue**。
+- **total-limit-at**（*NUMBER/NUMBER*）：对应 **limit-at**。
+- **total-max-limit**（*NUMBER/NUMBER*）：对应 **max-limit**。
+- **total-burst-limit**（*NUMBER/NUMBER*）：对应 **burst-limit**。
+- **total-burst-time**（*TIME/TIME*）：对应 **burst-time**。
+- **total-burst-threshold**（*NUMBER/NUMBER*）：对应 **burst-threshold**。
 
 建议遵循以下做法：
 

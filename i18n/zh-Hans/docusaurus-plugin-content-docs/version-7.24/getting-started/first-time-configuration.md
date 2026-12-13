@@ -6,7 +6,7 @@ tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/first-time-configuration
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -207,9 +207,9 @@ Columns: INTERFACE, USE-PEER-DNS, ADD-DEFAULT-ROUTE, STATUS, ADDRESS
 
 如果 ISP 提供的网络设置固定不变，请使用此方式。ISP 会提供三个参数：
 
-- IP address: **`1.2.3.100/24`**
-- Gateway: **`1.2.3.1`**
-- DNS server: **`8.8.8.8`**
+- IP 地址：**`1.2.3.100/24`**
+- 网关：**`1.2.3.1`**
+- DNS 服务器：**`8.8.8.8`**
 
 将 IP 地址添加到 WAN 接口，使用网关创建默认路由，并设置 DNS 服务器：
 

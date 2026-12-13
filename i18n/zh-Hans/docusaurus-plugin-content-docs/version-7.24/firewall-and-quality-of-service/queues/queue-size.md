@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-size
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "队列大小"
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:30:57.057Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -44,7 +44,7 @@ translation_source: "llm"
 
 在每一步中，队列必须先发送之前各步已排队的数据包，然后才能发送当前步骤的数据包；这样才能保持正确的数据包顺序。
 
-We will again use the same limit (**100 packets per step**).
+再次使用相同的限制（**每步 100 个数据包**）。
 
 ![](/img/602cb27b0fe527ac.webp)
 
