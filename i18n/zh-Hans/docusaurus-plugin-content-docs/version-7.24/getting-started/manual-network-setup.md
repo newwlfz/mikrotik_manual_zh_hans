@@ -1,14 +1,15 @@
 ---
-title: "Manual Network Setup (No Default Configuration)"
-description: 'How to manually set up a MikroTik router that has no default configuration: reset to a clean state, create a bridge, assign a LAN IP address, and configure a DHCP server using CLI or WinBox/WebFig.'
+title: "手动网络设置（无默认配置）"
+description: "如何手动配置没有默认配置的 MikroTik 路由器：重置为初始状态、创建网桥、分配 LAN IP 地址，并使用 CLI 或 WinBox/WebFig 配置 DHCP Server。"
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/manual-network-setup
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:40:18.989Z"
+translated_at: "2026-12-13T10:10:09.430Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "手动网络设置"
 ---
 
 大多数 MikroTik 路由器出厂时都带有[默认配置](/docs/getting-started/configuration-management/default-configurations)，其中已提供网桥、LAN IP 地址、DHCP Server 和基本防火墙。如果保留默认配置，可以跳过本页。
@@ -36,16 +37,16 @@ Follow the steps below only if your device has **no default configuration**, or 
 
 ## 创建网桥并分配 IP 地址 {#create-a-bridge-and-assign-an-ip-address}
 
-Since a MAC connection can sometimes be unreliable, the first step is to enable IP connectivity. This involves three main tasks:
+由于 MAC 连接有时并不可靠，第一步是启用 IP 连通性。这包括三项主要任务：
 
-- Create a bridge interface and assign bridge ports
-- Assign an IP address to the bridge interface
-- Configure a DHCP server
+- 创建网桥接口并分配网桥端口
+- 为网桥接口分配 IP 地址
+- 配置 DHCP Server
 
 <Tabs>
 <TabItem value="cli" label="CLI" default>
 
-Create a bridge interface, add the desired Ethernet port as a bridge port, and assign the IP address to the bridge:
+创建网桥接口，将所需的以太网端口添加为网桥端口，并为网桥分配 IP 地址：
 
 ```ros
 /interface/bridge/add name=bridge1
@@ -56,8 +57,8 @@ Create a bridge interface, add the desired Ethernet port as a bridge port, and a
 </TabItem>
 <TabItem value="winbox" label="WinBox / WebFig">
 
-1. Open the **Bridge** window, ensuring the **Bridge** tab is selected.
-   - Click the <kbd>**New**</kbd> or <kbd>**+**</kbd> button to open a new dialog box. You can either enter a custom bridge name or retain the default **bridge1**, then click <kbd>**OK**</kbd> to proceed.
+1. 打开 **Bridge** 窗口，确保选中 **Bridge** 选项卡。
+   - 单击 <kbd>**New**</kbd> 或 <kbd>**+**</kbd> 按钮打开新对话框。可以输入自定义网桥名称，或保留默认的 **bridge1**，然后单击 <kbd>**OK**</kbd> 继续。
 
      ![](/img/5e212f2237271f88.png)
 2. Switch to the **Ports** tab and click the <kbd>**New**</kbd> or <kbd>**+**</kbd> button to open another dialog box.
@@ -75,12 +76,12 @@ Create a bridge interface, add the desired Ethernet port as a bridge port, and a
 </TabItem>
 </Tabs>
 
-## Set up a DHCP server
+## 配置 DHCP Server {#set-up-a-dhcp-server}
 
 <Tabs>
 <TabItem value="cli" label="CLI" default>
 
-To simplify and expedite this process, run the setup command. Most of the configuration options are automatically determined, so you simply need to press <kbd>Enter</kbd> to accept each value:
+为简化和加快此过程，请运行 setup 命令。大多数配置选项会自动确定，因此只需按 <kbd>Enter</kbd> 接受每个值：
 
 ```ros
 [admin@MikroTik] > ip dhcp-server/ setup [enter]
@@ -107,19 +108,19 @@ lease time: 1800 [enter]
 </TabItem>
 <TabItem value="winbox" label="WinBox / WebFig">
 
-The DHCP Server Setup wizard is also available in [WinBox](/docs/management-tools/winbox) and [WebFig](/docs/management-tools/webfig):
+DHCP Server Setup 向导也可在 [WinBox](/docs/management-tools/winbox) 和 [WebFig](/docs/management-tools/webfig) 中使用：
 
-- Navigate to the **IP → DHCP Server** window, ensuring the **DHCP** tab is selected.
-- Click the <kbd>**DHCP Setup**</kbd> button to open a new dialog.
+- 打开 **IP → DHCP Server** 窗口，确保选中 **DHCP** 选项卡。
+- 点击 <kbd>**DHCP Setup**</kbd> 按钮打开新对话框。
 
   ![](/img/bc007e09d5e538fa.png)
 
-- Select **bridge1** as the **DHCP Server Interface** and click <kbd>**Next**</kbd>.
-- Follow the wizard to complete the setup.
+- 选择 **bridge1** 作为 **DHCP Server Interface**，然后点击 <kbd>**Next**</kbd>。
+- 按照向导完成设置。
 
 </TabItem>
 </Tabs>
 
-Following these steps, the connected PC should obtain a dynamic IP address automatically. You can then close WinBox and reconnect to the router using the IP address **`192.168.88.1`**.
+完成上述步骤后，连接的 PC 应能自动获取动态 IP 地址。随后可以关闭 WinBox，使用 IP 地址 **`192.168.88.1`** 重新连接到路由器。
 
-When IP connectivity is working, continue with [Configuring the internet connection](/docs/getting-started/first-time-configuration#configuring-the-internet-connection-wan) and the rest of the first-time guide.
+IP 连接正常后，继续阅读[配置互联网连接](/docs/getting-started/first-time-configuration#configuring-the-internet-connection-wan)以及首次配置指南的其余部分。

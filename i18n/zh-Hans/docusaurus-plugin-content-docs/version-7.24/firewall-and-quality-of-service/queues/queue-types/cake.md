@@ -7,7 +7,7 @@ tags:
   - 'flow-isolation'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-types/cake
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:40:18.989Z"
+translated_at: "2026-12-13T10:10:09.430Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

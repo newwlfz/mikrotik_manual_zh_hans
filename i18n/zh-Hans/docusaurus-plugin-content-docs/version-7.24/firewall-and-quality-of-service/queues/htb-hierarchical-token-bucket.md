@@ -7,7 +7,7 @@ tags:
   - 'bandwidth-control'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:40:18.989Z"
+translated_at: "2026-12-13T10:10:09.430Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -77,7 +77,7 @@ add name=download parent=Local packet-mark=pc1_traffic max-limit=10M
 add name=upload parent=Public packet-mark=pc1_traffic max-limit=10M
 ```
 
-In this case, bucket-size=0.1, so bucket-capacity= 0.1 x 10M = 1M.
+此例中 bucket-size=0.1，因此桶容量 = 0.1 x 10M = 1M。
 
 如果桶已满（也就是说，客户端在一段时间内没有用满队列的容量），那么接下来的 1Mb 流量就可以不受限速地通过队列。
 

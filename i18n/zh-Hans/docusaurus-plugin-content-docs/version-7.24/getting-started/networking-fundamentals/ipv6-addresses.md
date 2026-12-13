@@ -7,7 +7,7 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals/ipv6-addresses
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T09:40:18.989Z"
+translated_at: "2026-12-13T10:10:09.430Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -37,7 +37,7 @@ IPv6 与 IPv4 地址的一个区别在于，IPv6 会为每个支持 IPv6 的活�
 
 IPv6 地址的表示方式与 IPv4 地址略有不同。对于 IPv6，128 位地址被划分为八个 16 位块，每个 16 位块转换为 4 位十六进制数，并用冒号分隔。所得的表示形式称为冒号十六进制。
 
-In the example below IPv6 address in binary format is converted to a colon-hexadecimal representation
+在以下示例中，将二进制格式的 IPv6 地址转换为冒号十六进制表示。
 
 ```
 0010000000000001 0000010001110000 0001111100001001 0000000100110001
@@ -48,23 +48,23 @@ In the example below IPv6 address in binary format is converted to a colon-hexad
 2001:0470:1f09:0131:0000:0000:0000:0009
 ```
 
-The IPv6 address can be further simplified by removing leading zeros in each block:
+还可以删除每个块中的前导零，进一步简化 IPv6 地址：
 
 ```
 2001:470:1f09:131:0:0:0:9
 ```
 
-As you can see IPv6 addresses can have long sequences of zeros. This contiguous sequence can be compressed to **::**
+如您所见，IPv6 地址可能包含很长的连续零序列。该连续序列可压缩为 **::**。
 
 ```
 2001:470:1f09:131::9
 ```
 
 :::note
-Zero compression can only be used once. Otherwise, you could not determine the number of 0 bits represented by each instance of a double-colon
+零压缩只能使用一次。否则，无法确定每个双冒号实例所代表的 0 位数。
 :::
 
-IPv6 prefix is written in **address/prefix-length** format. Compared to IPv4 decimal representation of a network mask cannot be used. Prefix examples:
+IPv6 前缀采用 **address/prefix-length** 格式书写。与 IPv4 不同，网络掩码不能使用十进制表示法。前缀示例如下：
 
 ```
 2001:470:1f09:131::/64
@@ -73,89 +73,89 @@ IPv6 prefix is written in **address/prefix-length** format. Compared to IPv4 dec
 2000::/3
 ```
 
-There are no **Broadcast addresses** in the IPv6 network, broadcast functionality was completely replaced with multicast.
+IPv6 网络中没有 **广播地址**，广播功能已被组播完全取代。
 
-### Unicast Addresses
+### 单播地址 {#unicast-addresses}
 
-Packets addressed to a unicast address are delivered only to a single interface. To this group belong:
+发往单播地址的数据包仅投递到单个接口。属于该组的有：
 
-- globally unique addresses and can be used to connect to addresses with global scope anywhere;
-- link-local addresses;
-- unique local addresses (ULA RFC4193)
-- site-local addresses (FEC0::/10) - deprecated;
-- special-purpose addresses;
-- compatibility addresses;
+- 全球唯一地址，可用于连接到任意位置具有全局范围的地址；
+- 链路本地地址；
+- 唯一本地地址（ULA RFC4193）
+- 站点本地地址（FEC0::/10）— 已弃用；
+- 特殊用途地址；
+- 兼容性地址；
 
 A global unicast address can be automatically assigned to the node by **Stateless Address auto-configuration.**
 
-### Link-local Address
+### 链路本地地址 {#link-local-address}
 
-A link-local address is required on every IPv6-enabled interface, applications may rely on the existence of a link-local address even when there is no IPv6 routing, that is why the link-local address is generated automatically for every active interface using its interface identifier (calculated EUI-64 from MAC address if present). The address prefix is always **FE80::/64** and IPv6 router never forwards link-local traffic beyond the link.
+每个启用 IPv6 的接口都必须具有链路本地地址；即使没有 IPv6 路由，应用程序也可能依赖链路本地地址的存在，因此每个活动接口都会使用其接口标识符（如果存在 MAC 地址，则根据该地址计算 EUI-64）自动生成链路本地地址。地址前缀始终为 **FE80::/64**，并且 IPv6 路由器绝不会将链路本地流量转发到链路之外。
 
-These addresses are comparable to the auto-configuration addresses 169.254.0.0/16 of IPv4.
+这些地址与 IPv4 的自动配置地址 169.254.0.0/16 类似。
 
-A link-local address is also required for IPv6 Neighbor Discovery processes.
+IPv6 Neighbor Discovery 进程也需要链路本地地址。
 
 :::info
-If the interface is set as a bridge port, an interface-specific link-local address is removed leaving only the bridge link-local address
+如果将接口设置为网桥端口，则会删除该接口专用的链路本地地址，仅保留网桥的链路本地地址。
 :::
 
-### Unique Local Address
+### 唯一本地地址 {#unique-local-address}
 
-Unique Local Address (ULA) is reserved for local use in the home and enterprise environments not routed in public address space and is equivalent to IPv4 private address ranges.
+唯一本地地址（Unique Local Address，ULA）保留供家庭和企业环境本地使用，不会在公共地址空间中路由，等效于 IPv4 私有地址范围。
 
-The reserved address range is **fc00::/7**
+保留的地址范围为 **fc00::/7**
 
-### Special Purpose Address
+### 特殊用途地址 {#special-purpose-address}
 
-| Address                          | Description                                                                                                                                           |
+| 地址 | 描述 |
 |:--|:--|
-| **Unspecified address (::/128)** | Never assigned to an interface or used as a destination address, used only to indicate the absence of an address. Equivalent to IPv4 0.0.0.0 address. |
-| **loopback address (::1/128)**   | Used to identify a loopback interface, enabling a node to send packets to itself. It is equivalent to the IPv4 loopback address of 127.0.0.1.         |
-| **2002::/16**                    | This prefix is used for 6to4 addressing. Here, an address from the IPv4 network 192.88.99.0/24 is also used.                                          |
-| **2001:db8::/32**                | Address range reserved for documentation. These should never be seen as the source or destination.                                                    |
-| **2001:0010::/28**               | Orchid fixed term experiment. Should not be seen as a source or destination                                                                           |
-| **2001:0002::/48**               | Used for benchmarking, should not be seen as source or destination                                                                                    |
-| **2001:0000::/32**               | Teredo                                                                                                                                                |
+| **未指定地址（::/128）** | 从不分配给接口，也不用作目标地址，仅用于表示地址缺失。等效于 IPv4 的 0.0.0.0 地址。 |
+| **环回地址（::1/128）** | 用于标识环回接口，使节点能够向自身发送数据包。等效于 IPv4 的环回地址 127.0.0.1。 |
+| **2002::/16** | 该前缀用于 6to4 寻址。此处还会使用 IPv4 网络 192.88.99.0/24 中的地址。 |
+| **2001:db8::/32** | 保留用于文档的地址范围。这些地址永远不应作为源地址或目标地址出现。 |
+| **2001:0010::/28** | Orchid 固定期限实验。不应作为源地址或目标地址出现 |
+| **2001:0002::/48** | 用于基准测试，不应作为源地址或目标地址出现 |
+| **2001:0000::/32** | Teredo |
 
-#### Compatibility Address
+#### 兼容地址 {#compatibility-address}
 
-| Address                     | Description                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 地址 | 描述 |
 |:--|:--|
-| **IPv4 compatible address** | used by dual-stack nodes that are communicating with IPv6 over an IPv4 infrastructure. When the IPv4-compatible address is used as an IPv6 destination, IPv6 traffic is automatically encapsulated with an IPv4 header and sent to the destination by using the IPv4 infrastructure. The address is written in the following format `::w.x.y.z`, where w.x.y.z is the dotted decimal representation of a public IPv4 address. |
-| **IPv4 mapped address**     | used to represent an IPv4-only node to an IPv6 node. It is used only for internal representation. The IPv4-mapped address is never used as a source or destination address for an IPv6 packet. The IPv6 protocol does not support the use of IPv4-mapped addresses. The address is written in the following format: `::ffff:w.x.y.z`, where `w.x.y.z` is the dotted-decimal representation of a public IPv4 address.          |
+| **IPv4 兼容地址** | 供通过 IPv4 基础设施进行 IPv6 通信的双栈节点使用。当 IPv4 兼容地址用作 IPv6 目的地址时，IPv6 流量会自动使用 IPv4 报头封装，并通过 IPv4 基础设施发送至目的地。该地址按以下格式书写：`::w.x.y.z`，其中 w.x.y.z 是公网 IPv4 地址的点分十进制表示。 |
+| **IPv4 映射地址** | 用于向 IPv6 节点表示仅支持 IPv4 的节点。它仅用于内部表示。IPv4 映射地址绝不会用作 IPv6 数据包的源地址或目的地址。IPv6 协议不支持使用 IPv4 映射地址。该地址按以下格式书写：`::ffff:w.x.y.z`，其中 `w.x.y.z` 是公网 IPv4 地址的点分十进制表示。 |
 
-### Multicast Address
+### 组播地址 {#multicast-address}
 
-The most important multicast aspects are:
+组播最重要的方面如下：
 
-- traffic is sent to a single address but is processed by multiple hosts;
-- group membership is dynamic, allowing hosts to join and leave the group at any time;
-- in IPv6, Multicast Listener Discovery (MLD) messages are used to determine group membership on a network segment, also known as a link or subnet;
-- a host can send traffic to the group's address without belonging to the corresponding group.
+- 流量发送到单个地址，但由多台主机处理；
+- 组成员关系是动态的，主机可以随时加入或离开组；
+- 在 IPv6 中，使用 Multicast Listener Discovery (MLD) 消息来确定网段（也称为链路或子网）上的组成员关系；
+- 主机可以向组的地址发送流量，而无需属于相应的组。
 
-A single IPv6 multicast address identifies each multicast group. Each group's reserved IPv6 address is shared by all host members of the group who listen and receive any IPv6 messages sent to the group's address.
+单个 IPv6 组播地址标识每个组播组。每个组保留的 IPv6 地址由该组的所有主机成员共享，这些成员监听并接收发送到该组地址的任何 IPv6 消息。
 
-The multicast address consists of the following parts:
+组播地址由以下部分组成：
 
-- The first 8 bits in the multicast address are always 1111 1111 (which is FF in hexadecimal format).
-- The flag uses the 9th to 12th bit and shows if this multicast address is predefined (well-known) or not. If it is well-known, all bits are 0s.
-- Scope ID indicates to which scope multicast address belongs, for example, Scope ID=2 is link-local scope.
-- The group ID is used to specify a multicast group. There are predefined group IDs, such as Group ID=1 - all nodes. Therefore, if the multicast address is ff02::1, that means Scope ID=2 and Group ID=1, indicating all nodes in link-local scope. This is analogous to broadcast on IPv4.
+- 组播地址中的前 8 位始终为 1111 1111（十六进制格式为 FF）。
+- flag 使用第 9 至第 12 位，表示该组播地址是否为预定义（well-known）地址。如果是 well-known 地址，则所有位均为 0。
+- Scope ID 表示组播地址所属的作用域，例如，Scope ID=2 为 link-local 作用域。
+- Group ID 用于指定组播组。存在预定义的组 ID，例如 Group ID=1 - all nodes。因此，如果组播地址为 ff02::1，则表示 Scope ID=2 且 Group ID=1，指示 link-local 作用域中的所有节点。这类似于 IPv4 中的广播。
 
-Here is the table of reserved IPV6 addresses for multicast:
+以下是用于组播的保留 IPv6 地址表：
 
-| Address               | Description                                                                                                                                                                                                                                                |
+| 地址 | 描述 |
 |:--|:--|
-| **FF02::1**           | The all-nodes address is used to reach all nodes on the same link.                                                                                                                                                                                         |
-| **FF02::2**           | The all-routers address is used to reach all routers on the same link.                                                                                                                                                                                     |
-| **FF02::5**           | The all-Open Shortest Path First (OSPF) router address is used to reach all OSPF routers on the same link.                                                                                                                                                 |
-| **FF02::6**           | The all-OSPF-designated router's address is used to reach all OSPF-designated routers on the same link.                                                                                                                                                    |
-| **FF02::1:FFXX:XXXX** | The solicited-node address is used in the address resolution process to resolve the IPv6 address of a link-local node to its link-layer address. The last 24 bits (XX:XXXX) of the solicited-node address are the last 24 bits of an IPv6 unicast address. |
+| **FF02::1** | 全节点地址用于到达同一链路上的所有节点。 |
+| **FF02::2** | 全路由器地址用于到达同一链路上的所有路由器。 |
+| **FF02::5** | 全 Open Shortest Path First（OSPF）路由器地址用于到达同一链路上的所有 OSPF 路由器。 |
+| **FF02::6** | 全 OSPF 指定路由器地址用于到达同一链路上的所有 OSPF 指定路由器。 |
+| **FF02::1:FFXX:XXXX** | 被请求节点地址用于地址解析过程，将链路本地节点的 IPv6 地址解析为其链路层地址。被请求节点地址的最后 24 位（XX:XXXX）是 IPv6 单播地址的最后 24 位。 |
 
-The following table is a partial list of IPv6 multicast addresses that are reserved for IPv6 multicasting and registered with the Internet Assigned Numbers Authority (IANA). For a complete list of assigned addresses read [IANA document.](https://www.iana.org/assignments/ipv6-multicast-addresses/ipv6-multicast-addresses.xhtml)
+下表是保留用于 IPv6 组播并在 Internet Assigned Numbers Authority（IANA）注册的 IPv6 组播地址的部分列表。有关已分配地址的完整列表，请阅读 [IANA 文档。](https://www.iana.org/assignments/ipv6-multicast-addresses/ipv6-multicast-addresses.xhtml)
 
-Multicast addresses can be used to discover nodes in a network. For example, discover all nodes
+组播地址可用于发现网络中的节点。例如，发现所有节点
 
 ```text
 mrz@bumba:/media/aaa/ver$ ping6 ff02::1%eth0
@@ -168,7 +168,7 @@ PING ff02::1%eth0(ff02::1) 56 data bytes
 64 bytes from fe80::20c:42ff:fe72:a1b0: icmp_seq=1 ttl=64 time=6.70 ms (DUP!)
 ```
 
-discover all routers
+发现所有路由器
 
 ```text
 mrz@bumba:/media/aaa/ver$ ping6 ff02::2%eth0
@@ -177,44 +177,44 @@ PING ff02::2%eth0(ff02::2) 56 data bytes
 64 bytes from fe80::20c:42ff:fe0d:2c38: icmp_seq=1 ttl=64 time=1.44 ms (DUP!)
 ```
 
-### Anycast Address
+### 任播地址 {#anycast-address}
 
-An anycast address is a new type of address incorporated in IPv6.
+任播地址是 IPv6 中引入的一种新型地址。
 
-Anycasting is a new networking paradigm supporting service-oriented Addresses where an identical address can be assigned to multiple nodes providing a specific service. An anycast packet (i.e., one with an anycast destination address) is delivered to one of these nodes with the same anycast address.
+任播是一种新的网络范式，用于支持面向服务的地址：同一地址可分配给提供特定服务的多个节点。任播数据包（即目的地址为任播地址的数据包）会被投递到具有同一任播地址的其中一个节点。
 
-An anycast address is not assigned a specific address range. It is assigned from the unicast address range.
+任播地址不分配特定的地址范围，而是从单播地址范围中分配。
 
-### Interface Identifier
+### 接口标识符 {#interface-identifier}
 
-The last 64 bits of an IPv6 address are the interface identifier that is unique to the 64-bit prefix of the IPv6 address. There are several ways how to determine interface identifier:
+IPv6 地址的最后 64 位是接口标识符，它在 IPv6 地址的 64 位前缀内唯一。确定接口标识符有多种方式：
 
-- EUI-64;
-- randomly generated to provide a level of anonymity;
-- manually configured.
+- EUI-64；
+- 随机生成，以提供一定程度的匿名性；
+- 手动配置。
 
 ### EUI-64
 
-Traditional interface identifiers for network adapters are 48-bit MAC addresses. This address consists of a 24-bit manufacturer ID and a 24-bit board ID.
+网络适配器的传统接口标识符是 48 位 MAC 地址。该地址由 24 位制造商 ID 和 24 位板卡 ID 组成。
 
-IEEE EUI-64 is a new standard for network interface addresses. The company ID is still 24 bits in length, but the extension ID is 40 bits, creating a much larger address space for network adapters.
+IEEE EUI-64 是网络接口地址的新标准。公司 ID 的长度仍为 24 位，但扩展 ID 为 40 位，从而为网络适配器提供了更大的地址空间。
 
-To create a EUI-64 address from the interface MAC address:
+要从接口 MAC 地址生成 EUI-64 地址：
 
-- 0xFFFE is inserted into the MAC address between the manufacturer ID and the board ID.
-- The seventh bit of the first byte is reversed.
+- 将 0xFFFE 插入 MAC 地址中制造商 ID 与板卡 ID 之间。
+- 将第一个字节的第 7 位取反。
 
-Let's make an example with the following MAC address 00:0C:42:28:79:45.
+以下面的 MAC 地址 00:0C:42:28:79:45 为例。
 
 ![](/img/f3620667a3db82e8.png)
 
-The image above illustrates the conversion process. When the result is converted to colon-hexadecimal notation, we get the interface identifier `20C:42FF:FE28:7945`. As a result, the corresponding link-local address is
+上图展示了转换过程。将结果转换为冒号十六进制表示法后，可得到接口标识符 `20C:42FF:FE28:7945`。因此，对应的链路本地地址为
 
 ```
 FE80::20C:42FF:FE28:7945/64
 ```
 
-In RouterOS, if the EUI-64 parameter of an address is configured, the last 64 bits of that address will be automatically generated and updated using interface identifier. The last bits must be configured to be zero for this case. Example:
+在 RouterOS 中，如果配置了地址的 EUI-64 参数，则该地址的最后 64 位将使用接口标识符自动生成并更新。在这种情况下，最后几位必须配置为零。示例：
 
 ```ros
 [admin@MikroTik] > ipv6 address add address=fc00:3::/64 interface=ether3 eui-64=yes
@@ -231,7 +231,7 @@ Flags: X - disabled, I - invalid, D - dynamic, G - global, L - link-local
 5  G fc00:3::1200:ff:fe00:1/64                   ether3                     yes
 ```
 
-### Configuring IPv6 Address
+### 配置 IPv6 地址 {#configuring-ipv6-address}
 
 This example shows how to set up simple addressing with global IPv6 addresses between two routers.
 

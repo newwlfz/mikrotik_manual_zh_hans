@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "配置管理"
-translated_at: "2026-12-13T09:40:18.989Z"
+translated_at: "2026-12-13T10:10:09.430Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
