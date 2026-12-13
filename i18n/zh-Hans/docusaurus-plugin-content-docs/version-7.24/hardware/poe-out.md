@@ -6,7 +6,7 @@ tags:
   - 'power-over-ethernet'
 source: https://manual.mikrotik.com/docs/7.24/hardware/poe-out
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T13:08:05.039Z"
+translated_at: "2026-12-13T14:26:48.006Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -51,15 +51,15 @@ PSE 和 PD 使用等级来协商可提供的功率大小：PD 上报自身等级
 
 ## 配置 {#configuration}
 
-PoE configuration is supported on all MikroTik devices with PoE interfaces. It can be edited from the RouterOS and SwOS interfaces.
+所有带 PoE 接口的 MikroTik 设备均支持 PoE 配置。可在 RouterOS 和 SwOS 接口中进行编辑。
 
 ### RouterOS
 
-**Sub-menu:** `/interface/ethernet/poe`
+**子菜单：** `/interface/ethernet/poe`
 
-#### Usage
+#### 用法 {#usage}
 
-RouterOS provides an option to configure and monitor PoE over Winbox, Webfig, and CLI. Basic commands using the CLI are
+RouterOS 提供了通过 Winbox、Webfig 和 CLI 配置和监控 PoE 的选项。使用 CLI 的基本命令如下
 
 | Property | Description |
 | :-- | :-- |

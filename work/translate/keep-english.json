@@ -64,6 +64,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "LED",
+   "original": "LED",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Layer7",
    "original": "Layer7",
    "reason": "model-kept-proper-noun"

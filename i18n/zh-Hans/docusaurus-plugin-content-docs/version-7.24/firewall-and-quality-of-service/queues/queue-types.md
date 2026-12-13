@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-types
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "队列类型"
-translated_at: "2026-12-13T13:57:13.981Z"
+translated_at: "2026-12-13T14:26:48.006Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

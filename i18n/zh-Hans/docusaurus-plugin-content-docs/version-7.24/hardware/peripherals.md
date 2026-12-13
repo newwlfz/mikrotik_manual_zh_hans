@@ -7,7 +7,7 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/7.24/hardware/peripherals
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T13:08:05.039Z"
+translated_at: "2026-12-13T14:26:48.006Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -26,14 +26,14 @@ RouterOS v7 支持以下蜂窝调制解调器：
   - RNDIS 类型 USB 接口
 - 已添加支持的第三方调制解调器（见下方调制解调器表）。
 
-## Please note
+## 请注意 {#please-note}
 
-- Not all modems are listed in the supported modem table. Some modems may work even if not listed because modem manufacturers often re-use the same hardware IDs, and vice versa.
-- Customized, localized, or locked units may have compatibility issues.
-- Third-party modems may require configuration adjustments before they can be used with RouterOS.
-- For mini-PCIe modems with a USB3.0 interface installed in a mini-PCIe slot with PCIe/USB2.0 support, the USB speed must be limited to USB2.0, or the mini-PCIe shared PCIe/USB3.0 pin must be isolated. See the picture below the table.
+- 并非所有调制解调器都列在受支持的调制解调器表中。某些调制解调器即使未列出也可能正常工作，因为调制解调器制造商经常会重复使用相同的硬件 ID，反之亦然。
+- 定制、本地化或锁定的设备可能存在兼容性问题。
+- 第三方调制解调器在用于 RouterOS 之前，可能需要进行配置调整。
+- 对于带 USB3.0 接口、安装在支持 PCIe/USB2.0 的 mini-PCIe 插槽中的 mini-PCIe 调制解调器，必须将 USB 速度限制为 USB2.0，或隔离 mini-PCIe 共享的 PCIe/USB3.0 引脚。参见表格下方的图片。
 
-## Cellular modems {#cellular-modems-1}
+## 蜂窝调制解调器 {#cellular-modems-1}
 
 | Model | vendor-id | device-id | Tested RouterOS version | Comments | Format |
 | :-- | :-- | :-- | :-- | :-- | :-- |
