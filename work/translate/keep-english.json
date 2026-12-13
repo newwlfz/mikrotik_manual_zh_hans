@@ -129,6 +129,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "PoE",
+   "original": "PoE",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Profiler",
    "original": "Profiler",
    "reason": "model-kept-proper-noun"

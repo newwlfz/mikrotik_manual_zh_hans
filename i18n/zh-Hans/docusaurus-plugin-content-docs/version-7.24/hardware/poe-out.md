@@ -1,12 +1,12 @@
 ---
 title: "PoE"
-description: 'This page documents PoE (Power over Ethernet) on MikroTik devices: supported standards and power classes, configuring and monitoring PoE out (PSE) and PoE in (PD) ports in RouterOS and SwOS, logging, warnings, examples and troubleshooting.'
+description: "本页介绍 MikroTik 设备上的 PoE（以太网供电）：支持的标准和功率等级，在 RouterOS 和 SwOS 中配置与监控 PoE out（PSE）和 PoE in（PD）端口，以及日志记录、警告、示例和故障排查。"
 tags:
   - 'poe'
   - 'power-over-ethernet'
 source: https://manual.mikrotik.com/docs/7.24/hardware/poe-out
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
+translated_at: "2026-12-13T15:59:39.321Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -435,29 +435,29 @@ PoE 输出优先级决定在达到 PoE 输出总限制时哪些端口先断电�
 
 ### PoE in
 
-When the device itself is powered with a PoE injector (for example, 802.3bt), declare the power of the injector with the [poe-in-max-power](#global-settings) global setting so the PoE out budget is calculated correctly:
+当设备本身由 PoE 注入器（例如 802.3bt）供电时，请通过 [poe-in-max-power](#global-settings) 全局设置声明注入器的功率，以便正确计算 PoE out 预算：
 
 ```ros
 /interface/ethernet/poe settings set poe-in-max-power=144
 ```
 
-## Troubleshooting
+## 故障排除 {#troubleshooting}
 
-If a PD does not power up or restarts unexpectedly when powered with PoE out, work through this checklist:
+如果 PD 在使用 PoE 输出供电时无法上电或意外重启，请按以下清单逐项排查：
 
-1. **Check the port status first.** Run `/interface/ethernet/poe/monitor` on the port - the value of `poe-out-status` usually points directly at the problem, for example `overload`, `short-circuit`, `voltage-too-low` or `no-valid-PSU`. See the full [status list](#poe-out-statuses).
-2. **Check the logs.** PoE state changes are recorded with the `poe-out` topic, see [Logging](#logging).
-3. **Try a different cable.** Use a short, good-quality patch cable directly at the PSE to rule out cabling problems.
-4. **Check the power supply of the PSE.** Review the limits with `/interface/ethernet/poe settings print`:
-   - The PSU must cover the power consumption of the PSE itself, all powered PDs, and about 10% of headroom.
-   - Too low an input voltage can cause the `voltage-too-low` status on the PDs (for example, with a long DC cable or an oversized load on the PSU).
-   - On boards with 802.3bt PoE in, make sure the device is powered from a valid power source, otherwise the `no-valid-PSU` status occurs and PoE out stays off - see [Powering requirements](#powering-requirements).
-5. **Check PD compatibility against its datasheet:**
-   - Check the specifications of the PSE and the PD together: a passive PoE in device (for example, with input up to 30 V) cannot be powered from a higher voltage source. On passive PSEs the PoE out voltage matches the PSE input voltage, so a PSE powered with a 48 V PSU also outputs 48 V on its PoE out ports - use a low voltage PSU or a PSE with selectable voltage output for low voltage PDs.
-   - The PD supported input voltage must match the PSE output voltage.
-   - Pin polarity differences (Mode A or reversed) between the PSE and the PD.
-6. **Try `forced-on`** for non-standard PDs, after verifying that the PD supports the PSE voltage and polarity (see [examples](#powering-non-standard-pds-forced-on)).
-7. **Update RouterOS.** PoE functionality receives regular fixes and updates, make sure you are running the latest [RouterOS version](https://mikrotik.com/download).
-8. **Isolate the PD.** Power it from a matching passive PoE injector. If it works from the injector but not from the PSE port, the problem is the port or its configuration.
+1. **首先检查端口状态。** 在该端口上运行 `/interface/ethernet/poe/monitor`，`poe-out-status` 的值通常能直接指出问题所在，例如 `overload`、`short-circuit`、`voltage-too-low` 或 `no-valid-PSU`。完整列表请参阅[状态列表](#poe-out-statuses)。
+2. **检查日志。** PoE 状态变化会以 `poe-out` 主题记录，请参阅[日志](#logging)。
+3. **尝试更换网线。** 在 PSE 处直接使用一根短的优质跳线，以排除布线问题。
+4. **检查 PSE 的电源。** 使用 `/interface/ethernet/poe settings print` 查看各项限制：
+   - PSU 必须能覆盖 PSE 自身的功耗、所有已供电 PD 的功耗，并留出约 10% 的余量。
+   - 输入电压过低会使 PD 出现 `voltage-too-low` 状态（例如 DC 线缆过长或 PSU 负载过大时）。
+   - 在支持 802.3bt PoE in 的板卡上，请确保设备由有效的电源供电，否则会出现 `no-valid-PSU` 状态且 PoE 输出保持关闭，请参阅[供电要求](#powering-requirements)。
+5. **对照 PD 的数据手册检查兼容性：**
+   - 将 PSE 与 PD 的规格一并核对：被动式 PoE 输入设备（例如输入电压最高 30 V）无法由更高电压的电源供电。在被动式 PSE 上，PoE 输出电压与 PSE 输入电压相同，因此使用 48 V PSU 供电的 PSE 也会在其 PoE 输出端口上输出 48 V，对于低压 PD，请使用低压 PSU 或具有可选输出电压的 PSE。
+   - PD 支持的输入电压必须与 PSE 输出电压匹配。
+   - PSE 与 PD 之间的引脚极性差异（Mode A 或反接）。
+6. **对非标准 PD 可尝试 `forced-on`**，但需先确认该 PD 支持 PSE 的电压和极性（请参阅[示例](#powering-non-standard-pds-forced-on)）。
+7. **更新 RouterOS。** PoE 功能会定期获得修复和更新，请确保运行的是最新的 [RouterOS 版本](https://mikrotik.com/download)。
+8. **隔离 PD。** 使用匹配的被动式 PoE 注入器为它供电。如果通过注入器可以正常工作，而通过 PSE 端口不行，则问题出在该端口或其配置上。
 
-If none of these steps solve the issue, collect the monitor output and logs, generate a [supout.rif file](/docs/cli-reference/system/sup-output), and contact MikroTik support.
+如果以上步骤都无法解决问题，请收集 monitor 的输出和日志，生成 [supout.rif 文件](/docs/cli-reference/system/sup-output)，并联系 MikroTik 支持。

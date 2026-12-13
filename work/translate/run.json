@@ -1,30 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-13T15:30:57.392Z",
- "finished_at": "2026-12-13T15:57:55.814Z",
+ "started_at": "2026-12-13T15:59:39.598Z",
+ "finished_at": "2026-12-13T16:28:35.951Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 202,
- "translated_blocks": 198,
- "translated_titles": 6,
- "translated_sidebar_labels": 5,
+ "translated": 447,
+ "translated_blocks": 427,
+ "translated_titles": 10,
+ "translated_sidebar_labels": 9,
  "translated_comments": 0,
- "llm_translated": 198,
- "tm_reused": 4,
- "pages": 49,
+ "llm_translated": 427,
+ "tm_reused": 20,
+ "pages": 32,
  "block_errors": [
-  {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
-  },
   {
    "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
    "reason": "model-kept-english-after-retry",
@@ -36,14 +26,24 @@
    "sample": "- `:put` - `/ip route get` - `find gateway=1.1.1.1`"
   },
   {
-   "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "echo",
+   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- arp-ping - address - src-address - count - dscp - interface - interval - routi"
+   "sample": "- dst-port - src-port"
   },
   {
    "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
    "reason": "model-kept-english-after-retry",
    "sample": "MIKROTIK-MIB MIB-2 HOST-RESOURCES-MIB IF-MIB IP-MIB IP-FORWARD-MIB IPV6-MIB BRID"
+  },
+  {
+   "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
+   "reason": "echo",
+   "sample": "- arp-ping - address - src-address - count - dscp - interface - interval - routi"
   },
   {
    "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
@@ -56,9 +56,9 @@
    "sample": "- **queue-type** - [队列](/docs/firewall-and-quality-of-service/queues/htb-hierarc"
   },
   {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "MIR (parent) ≥ MIR(child1) & MIR (parent) ≥ MIR(child2) & ... & MIR (parent) ≥ M"
+   "file": "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+   "reason": "echo",
+   "sample": "`/ip/firewall/layer7-protocol/add` name=pass regexp=\"^passphrase/$\" `/ip/firewal"
   },
   {
    "file": "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
@@ -66,9 +66,14 @@
    "sample": ":::tip[使用 FlashFig 批量配置] 如需大规模部署多台设备，请使用 FlashFig 工具： - [使用 FlashFig 批量配置 MikroT"
   },
   {
-   "file": "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "`/ip/firewall/layer7-protocol/add` name=pass regexp=\"^passphrase/$\" `/ip/firewal"
+   "sample": "MIR (parent) ≥ MIR(child1) & MIR (parent) ≥ MIR(child2) & ... & MIR (parent) ≥ M"
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
@@ -81,19 +86,9 @@
    "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
   },
   {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
-  },
-  {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- IDE - VMware Paravirtual SCSI - LSI Logic SAS - LSI Logic Parallel"
-  },
-  {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- IDE - SCSI"
   },
   {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
@@ -101,19 +96,24 @@
    "sample": "- https://kb.vmware.com/kb/1004099"
   },
   {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- IDE - SCSI"
+  },
+  {
    "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
    "sample": ":::info CPE 路由器模式： - \\* 无线接口连接至提供商网络（WAN 端口）； - \\* WAN 端口受防火墙保护且 DHCP Client 已启用"
   },
   {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-   "reason": "echo",
-   "sample": "- https://technet.microsoft.com/en-us/library/cc816585(v=ws.10).aspx#Anchor_2"
-  },
-  {
    "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
+  },
+  {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+   "reason": "echo",
+   "sample": "- https://technet.microsoft.com/en-us/library/cc816585(v=ws.10).aspx#Anchor_2"
   },
   {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
@@ -126,9 +126,19 @@
    "sample": "- Amazon Web Services (AWS) - Google Cloud Platform (GCP) - [Hetzner Cloud](/doc"
   },
   {
+   "file": "docs-7.24/hardware/peripherals.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- Samsung PM9A3 - Samsung PM983 - Micron 7300 series - Micron 7400 series - WD D"
+  },
+  {
    "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "echo",
+   "reason": "model-kept-english-after-retry",
    "sample": ":::info ### CPE RouterMode \\* 无线接口连接至提供商网络（WAN） 此处指的是 LTE 接口，而非无线接口。 \\* WAN 端口受防"
+  },
+  {
+   "file": "docs-7.24/hardware/routerboard.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- RBcAP-2nD (cAP) - RBcAPGi-5acD2nD (cAP ac) - RBwsAP5Hac2nD (wsAP ac lite) - RB"
   },
   {
    "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
@@ -151,18 +161,34 @@
    "sample": ":::info ### LAN - etherx 上的 IP：192.168.88.1/24; ### 登录 {#login-7} - admin 没有密码。 "
   },
   {
-   "file": "docs-7.24/hardware/routerboard.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- RBcAP-2nD (cAP) - RBcAPGi-5acD2nD (cAP ac) - RBwsAP5Hac2nD (wsAP ac lite) - RB"
+   "file": "docs-7.24/high-availability-solutions/load-balancing.md",
+   "reason": "length_ratio",
+   "sample": "There are two types of balancing methods:"
   },
   {
-   "file": "docs-7.24/hardware/peripherals.md",
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **use-ip-firewall** (*yes \\| no*; Def"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- Samsung PM9A3 - Samsung PM983 - Micron 7300 series - Micron 7400 series - WD D"
+   "sample": "| | | :-- | | <br/><code>#Layer 2 Access Switch - enabling RA guard on the main "
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "#### Tx Power"
   }
  ],
  "policy_bilingual": {},
- "heading_untranslated": [],
+ "heading_untranslated": [
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
+   "heading": "Tx Power",
+   "reason": "model-kept-english-after-retry"
+  }
+ ],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
@@ -171,9 +197,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 1214,
+  "unchanged": 1218,
   "baselined": 0,
-  "created": 3695,
+  "created": 3691,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -185,30 +211,30 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 57426,
-  "titles": 1291,
-  "labels": 358,
-  "descriptions": 931,
-  "pages": 3575,
-  "units": 60006,
+  "blocks": 56979,
+  "titles": 1279,
+  "labels": 349,
+  "descriptions": 922,
+  "pages": 3566,
+  "units": 59529,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 360,
+    "titles": 359,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 328,
+    "titles": 327,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 7518,
-    "titles": 201,
-    "sidebar_labels": 117,
-    "descriptions": 191
+    "blocks": 7071,
+    "titles": 191,
+    "sidebar_labels": 108,
+    "descriptions": 182
    },
    "hardware": {
     "blocks": 13111,
@@ -10480,7 +10506,7 @@
     "section": "docs",
     "path": "hardware/poe-out.md",
     "blocks": 111,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22024,7 +22050,7 @@
     "section": "docs-7.25",
     "path": "hardware/poe-out.md",
     "blocks": 111,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23759,7 +23785,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 3,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23878,14 +23904,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "hardware/poe-out.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "hardware/routerboard.md",
     "blocks": 1,
     "title": false,
@@ -23894,32 +23912,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "hardware/usb-features.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "high-availability-solutions/bonding.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "high-availability-solutions/load-balancing/failover-wan-backup.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "high-availability-solutions/load-balancing/per-connection-classifier.md",
-    "blocks": 30,
+    "blocks": 3,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23927,55 +23921,23 @@
    {
     "section": "docs-7.24",
     "path": "high-availability-solutions/load-balancing.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "high-availability-solutions/multi-chassis-link-aggregation-group.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "high-availability-solutions/user-guides/bonding-examples.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "high-availability-solutions/user-guides/vrrp-configuration-examples.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "high-availability-solutions/vrrp.md",
-    "blocks": 81,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "high-availability-solutions.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-    "blocks": 129,
+    "blocks": 23,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -23983,15 +23945,7 @@
    {
     "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
-    "blocks": 68,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag.md",
-    "blocks": 10,
+    "blocks": 16,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -23999,7 +23953,7 @@
    {
     "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-    "blocks": 81,
+    "blocks": 60,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -28841,9 +28795,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 156929,
-  "completion": 161351,
-  "calls": 123
+  "prompt": 237932,
+  "completion": 310620,
+  "calls": 196
  },
  "model": "subq-savant-1.4-free",
  "error": null

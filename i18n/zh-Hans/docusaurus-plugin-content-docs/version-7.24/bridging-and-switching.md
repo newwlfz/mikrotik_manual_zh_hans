@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:02:38.837Z"
+translated_at: "2026-12-13T15:59:39.321Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -1256,7 +1256,7 @@ add bridge=bridge1 tagged=sfp-sfpplus1 untagged=bridge1,ether2,ether3 vlan-ids=9
 如果不需要通过 IP 地址连接路由器/交换机，则可以跳过添加 IP 地址的步骤，因为通过二层协议（例如 MAC-telnet）连接路由器/交换机在两种情况下都能正常工作。
 :::
 
-### VLAN Tunneling (QinQ)
+### VLAN 隧道（QinQ） {#vlan-tunneling-qinq}
 
 自 RouterOS v6.43 起，RouterOS 网桥符合 IEEE 802.1ad，并且可以基于 Service VLAN ID（0x88a8）而非 Customer VLAN ID（0x8100）来过滤 VLAN ID。可以套用与 IEEE 802.1Q VLAN 过滤相同的原则（可沿用相同的设置示例）。下面是常见 **提供商网桥** 的拓扑：
 

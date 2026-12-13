@@ -1,15 +1,16 @@
 ---
-title: "USB Features"
-description: 'This page documents USB features in MikroTik RouterOS, including USB power reset functionality with configurable duration and bus selection, USB port type routing options (auto/USB-type-A/mini-PCIe), and micro USB host mode support for specific models, with warnings about device compatibility.'
+title: "USB 功能"
+description: "本页介绍 MikroTik RouterOS 中的 USB 功能，包括可配置持续时间和总线选择的 USB 电源复位功能、USB 端口类型路由选项（auto/USB-type-A/mini-PCIe），以及特定型号对 micro USB 主机模式的支持，并包含有关设备兼容性的警告。"
 tags:
   - 'usb'
   - 'power-management'
 source: https://manual.mikrotik.com/docs/7.24/hardware/usb-features
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
+translated_at: "2026-12-13T15:59:39.321Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "USB 功能"
 ---
 
 ## 摘要 {#summary}
@@ -77,30 +78,28 @@ RB2011 系列、CRS1xx 系列和 mAP 具有 micro USB 端口，当通过 USB OTG
 
 ## 可用属性 {#available-properties-2}
 
-- usb-mode (*automatic | force-host*; Default: "automatic") - Defines USB port mode.
+- usb-mode (*automatic | force-host*; Default: "automatic") - 定义 USB 端口模式。
 
 :::warning
 Warning
 
-On RB2011 and CRS1xx series boards USB devices may not work the first time they are plugged in. In such cases a power cycle (not reboot) is required.
-
+在 RB2011 和 CRS1xx 系列板上，USB 设备首次插入时可能无法工作。此时需要断电再上电（power cycle），而不是重启（reboot）。
 :::
 
-## RouterBoard USB Port Limitations
+## RouterBoard USB 端口限制 {#routerboard-usb-port-limitations}
 
-Some RouterBoard devices have notable USB port limitations.
+某些 RouterBoard 设备具有明显的 USB 端口限制。
 
-\* RB mAP 2n - does not support USB Power Reset  
-\* RB750UP - does not support USB Power Reset  
-\* RB751U-2HnD - does not support USB Power Reset  
-\* RB751G-2HnD - does not support USB Power Reset  
-\* RB411U - does not support USB Power Reset  
-\* RB411UAHR - does not support USB Power Reset and USB Powering ([USB power injector](https://mikrotik.com/product/5VUSB) is required)  
-\* RB433UAH - does not support USB Power Reset  
-\* RB435G - does not support USB Power Reset  
-\* RB493G - does not support USB Power Reset and USB Powering ([USB power injector](https://mikrotik.com/product/5VUSB) is required)
+\* RB mAP 2n - 不支持 USB Power Reset  
+\* RB750UP - 不支持 USB Power Reset  
+\* RB751U-2HnD - 不支持 USB Power Reset  
+\* RB751G-2HnD - 不支持 USB Power Reset  
+\* RB411U - 不支持 USB Power Reset  
+\* RB411UAHR - 不支持 USB Power Reset 和 USB Powering（需要 [USB 供电注入器](https://mikrotik.com/product/5VUSB)）  
+\* RB433UAH - 不支持 USB Power Reset  
+\* RB435G - 不支持 USB Power Reset  
+\* RB493G - 不支持 USB Power Reset 和 USB Powering（需要 [USB 供电注入器](https://mikrotik.com/product/5VUSB)）
 
 :::warning
-RouterOS does not support memory slots from USB modems.
-
+RouterOS 不支持 USB 调制解调器的内存插槽。
 :::
