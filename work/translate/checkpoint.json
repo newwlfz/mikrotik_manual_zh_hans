@@ -1,81 +1,107 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T042015Z-5d244d",
- "started_at": "2026-12-13T04:20:15.775Z",
- "started_ms": 1797135615775,
+ "run_id": "20261213T044959Z-f857b2",
+ "started_at": "2026-12-13T04:49:59.853Z",
+ "started_ms": 1797137399853,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797137115775,
- "deadline": "2026-12-13T04:45:15.775Z",
+ "deadline_ms": 1797138899853,
+ "deadline": "2026-12-13T05:14:59.853Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T04:44:35.042Z",
- "stopped_ms": 1797137075042,
- "elapsed_ms": 1459267,
- "headroom_ms": 40733,
+ "finished_at": "2026-12-13T05:14:13.950Z",
+ "stopped_ms": 1797138853950,
+ "elapsed_ms": 1454097,
+ "headroom_ms": 45903,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/tool/sniffer/packet.md",
-  "page_index": 47
+  "file_rel": "cli-reference/user-manager/router/reset-counters.md",
+  "page_index": 73
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/user-manager.md",
+  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/swos/css610.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
-  "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+  "docs-7.24/bridging-and-switching/swos/css610.md",
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/tool/e-mail.md",
-  "docs-7.24/cli-reference/tool/fetch.md",
-  "docs-7.24/cli-reference/tool/flood-ping.md",
-  "docs-7.24/cli-reference/tool/graphing/interface.md",
-  "docs-7.24/cli-reference/tool/graphing/queue.md",
-  "docs-7.24/cli-reference/tool/graphing/resource.md",
-  "docs-7.24/cli-reference/tool/graphing.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/cli-reference/tool/mac-scan.md",
-  "docs-7.24/cli-reference/tool/ip-scan.md",
-  "docs-7.24/cli-reference/tool/mac-server/ping.md",
-  "docs-7.24/cli-reference/tool/mac-server.md",
-  "docs-7.24/cli-reference/tool/mac-server/mac-winbox.md",
-  "docs-7.24/cli-reference/tool/mac-telnet.md",
-  "docs-7.24/cli-reference/tool/mac-server/sessions.md",
-  "docs-7.24/cli-reference/tool/ping-speed.md",
-  "docs-7.24/cli-reference/tool/ping.md",
-  "docs-7.24/cli-reference/tool/profile.md",
-  "docs-7.24/cli-reference/tool/romon/discover.md",
-  "docs-7.24/cli-reference/tool/netwatch.md",
-  "docs-7.24/cli-reference/tool/romon/port.md",
-  "docs-7.24/cli-reference/tool/romon.md",
-  "docs-7.24/cli-reference/tool/sms/send.md",
-  "docs-7.24/cli-reference/tool/sms/inbox.md",
-  "docs-7.24/cli-reference/tool/sms.md",
-  "docs-7.24/cli-reference/tool/romon/ping.md",
-  "docs-7.24/cli-reference/tool/sniffer/connection.md",
-  "docs-7.24/cli-reference/tool/romon/ssh.md",
-  "docs-7.24/cli-reference/tool/sniffer/host.md",
-  "docs-7.24/cli-reference/tool/sniffer/protocol.md",
-  "docs-7.24/cli-reference/tool/sniffer/save.md",
-  "docs-7.24/cli-reference/tool/sniffer/quick.md",
-  "docs-7.24/cli-reference/tool/sniffer/packet.md"
+  "docs-7.24/cli-reference/tool/sniffer/start.md",
+  "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+  "docs-7.24/cli-reference/tool/sniffer/stop.md",
+  "docs-7.24/cli-reference/tool/sniffer.md",
+  "docs-7.24/cli-reference/tool/speed-test.md",
+  "docs-7.24/cli-reference/tool/snmp-get.md",
+  "docs-7.24/cli-reference/tool/torch.md",
+  "docs-7.24/cli-reference/tool/snmp-walk.md",
+  "docs-7.24/cli-reference/tool/traceroute.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/packet-template.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/inject-pcap.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/port.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/inject.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/quick.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/raw-packet-template.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/stats/port.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/stats/latency-distribution.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/start.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/stats/stream.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/stop.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/stream.md",
+  "docs-7.24/cli-reference/tool/traffic-generator/stats/raw.md",
+  "docs-7.24/cli-reference/tool/traffic-generator.md",
+  "docs-7.24/cli-reference/tool/traffic-monitor.md",
+  "docs-7.24/cli-reference/tr069-client/reset-tr069-config.md",
+  "docs-7.24/cli-reference/tr069-client.md",
+  "docs-7.24/cli-reference/undo.md",
+  "docs-7.24/cli-reference/user/aaa.md",
+  "docs-7.24/cli-reference/user/active.md",
+  "docs-7.24/cli-reference/tool/wol.md",
+  "docs-7.24/cli-reference/user/expire-password.md",
+  "docs-7.24/cli-reference/user/group.md",
+  "docs-7.24/cli-reference/user/ssh-keys/import.md",
+  "docs-7.24/cli-reference/user/ssh-keys.md",
+  "docs-7.24/cli-reference/user/ssh-keys/private.md",
+  "docs-7.24/cli-reference/user/settings.md",
+  "docs-7.24/cli-reference/user-manager/advanced.md",
+  "docs-7.24/cli-reference/user-manager/attribute.md",
+  "docs-7.24/cli-reference/user/ssh-keys/private/import.md",
+  "docs-7.24/cli-reference/user-manager/database/migrate-legacy-db.md",
+  "docs-7.24/cli-reference/user-manager/database/save.md",
+  "docs-7.24/cli-reference/user-manager/database.md",
+  "docs-7.24/cli-reference/user-manager/database/optimize-db.md",
+  "docs-7.24/cli-reference/user-manager/generate-report.md",
+  "docs-7.24/cli-reference/user-manager/database/load.md",
+  "docs-7.24/cli-reference/user-manager/limitation.md",
+  "docs-7.24/cli-reference/user-manager/payment.md",
+  "docs-7.24/cli-reference/user-manager/monitor.md",
+  "docs-7.24/cli-reference/user-manager/profile.md",
+  "docs-7.24/cli-reference/user-manager/router.md",
+  "docs-7.24/cli-reference/user-manager/profile-limitation.md",
+  "docs-7.24/cli-reference/user-manager/router/monitor.md",
+  "docs-7.24/cli-reference/user-manager/session/close-session.md",
+  "docs-7.24/cli-reference/user-manager/session.md",
+  "docs-7.24/cli-reference/user-manager/user/add-batch-users.md",
+  "docs-7.24/cli-reference/user-manager/user/generate-voucher.md",
+  "docs-7.24/cli-reference/user-manager/user/group.md",
+  "docs-7.24/cli-reference/user-manager/user/monitor.md",
+  "docs-7.24/cli-reference/user-manager/router/reset-counters.md"
  ],
- "completed_pages": 47,
+ "completed_pages": 73,
  "pending": {
-  "blocks": 61728,
+  "blocks": 61669,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 3772,
-  "units": 64717,
+  "pages": 3714,
+  "units": 64658,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -90,7 +116,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 11820,
+    "blocks": 11761,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23763,367 +23789,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/tool/profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/romon/ssh.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sniffer/save.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sniffer/start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sniffer/stop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sniffer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/snmp-get.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/snmp-walk.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/speed-test.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/torch.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traceroute.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/inject-pcap.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/inject.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/packet-template.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/quick.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/raw-packet-template.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/stats/latency-distribution.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/stats/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/stats/raw.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/stats/stream.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/stop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator/stream.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-generator.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/traffic-monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/tool/wol.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tr069-client/reset-tr069-config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tr069-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/undo.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user/aaa.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user/active.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user/expire-password.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user/group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user/ssh-keys/import.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user/ssh-keys/private/import.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user/ssh-keys/private.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user/ssh-keys.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/advanced.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/attribute.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/database/load.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/database/migrate-legacy-db.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/database/optimize-db.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/database/save.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/database.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24140,110 +23806,6 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/user-manager/limitation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/payment.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/profile-limitation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/router/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/router/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/router.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/session/close-session.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/session.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/user/add-batch-users.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/user/generate-voucher.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/user/group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/user/monitor.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -30302,26 +29864,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 280,
-  "shard_entries": 3655,
-  "merged_entries": 3640
+  "shard_files": 290,
+  "shard_entries": 3711,
+  "merged_entries": 3696
  },
  "counts": {
-  "translated": 31,
-  "llm_translated": 31,
+  "translated": 56,
+  "llm_translated": 56,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T035137Z-4c1ff9",
+  "run_id": "20261213T042015Z-5d244d",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T03:51:37.521Z",
-  "finished_at": "2026-12-13T04:15:42.811Z",
+  "started_at": "2026-12-13T04:20:15.775Z",
+  "finished_at": "2026-12-13T04:44:35.042Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 41,
-  "tm_merged_entries": 3609
+  "translated": 31,
+  "tm_merged_entries": 3640
  }
 }
