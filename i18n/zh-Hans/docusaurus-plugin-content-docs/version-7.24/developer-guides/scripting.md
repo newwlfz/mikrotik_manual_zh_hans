@@ -6,7 +6,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/scripting
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:45:38.120Z"
+translated_at: "2026-12-13T06:13:20.119Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -527,11 +527,11 @@ add name=myLeaseScript policy=\
 }
 ```
 
-## Commands
+## 命令 {#commands}
 
-### Global commands
+### 全局命令 {#global-commands}
 
-Every global command should start with the **`:`** token; otherwise it is treated as a variable.
+每个全局命令都应从 **`:`** 符号开始；否则它会被当作变量处理。
 
 | Command         | Syntax     | Description          | Example                |
 |:--|:--|:--|:--|

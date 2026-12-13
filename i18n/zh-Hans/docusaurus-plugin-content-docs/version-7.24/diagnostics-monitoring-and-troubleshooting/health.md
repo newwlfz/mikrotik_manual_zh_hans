@@ -1,16 +1,17 @@
 ---
-title: "Health"
-description: 'This page documents MikroTik RouterOS hardware health monitoring features, detailing metrics like temperature, voltage, fan speed, and CPU status for supported devices. It includes CLI examples, warnings about device limitations, and fan control parameters based on PoE-out load or temperature thresholds.'
+title: "健康状态"
+description: "本页介绍 MikroTik RouterOS 的硬件健康监控功能，详细说明受支持设备上的温度、电压、风扇转速和 CPU 状态等指标。文中包含 CLI 示例、关于设备限制的警告，以及基于 PoE-out 负载或温度阈值的风扇控制参数。"
 tags:
   - 'system-health'
   - 'fan-control'
   - 'temperature'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/health
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:45:38.120Z"
+translated_at: "2026-12-13T06:13:20.119Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "健康状态"
 ---
 
 支持监控的硬件会显示不同的硬件状态信息，例如温度、电压、电流、风扇转速等。
@@ -73,53 +74,53 @@ Columns: NAME, VALUE, TYPE
 从 6.45.5 版本开始，风扇稳定性得到改进。
 :::
 
-There are three parameters that may affect fan behaviour: PoE-out consumption, SFP temperature and CPU temperature. As soon as one of the parameters exceeds the optimal value, the fans are started.
+有三个参数可能影响风扇运行：PoE-out 功耗、SFP 温度和 CPU 温度。只要其中一个参数超过最佳值，风扇就会启动。
 
-#### PoE-out consumption
+#### PoE-out 功耗 {#poe-out-consumption}
 
-If a device has PoE-out, then the fan RPM will change as described below:
+如果设备具有 PoE-out，则风扇 RPM 将按下表变化：
 
-| PoE-out load | RPM % of max FAN speed |
+| PoE-out 负载 | RPM 占最大风扇转速的百分比 |
 | :-- | :-- |
-| 0%..24% | FAN speed 0% |
-| 25%..46% | FAN speed 25% |
-| 47%..70% | FAN speed 50% |
-| 71%..92% | FAN speed 75% |
-| 93%.. | FAN speed 100% |
+| 0%..24% | 风扇转速 0% |
+| 25%..46% | 风扇转速 25% |
+| 47%..70% | 风扇转速 50% |
+| 71%..92% | 风扇转速 75% |
+| 93%.. | 风扇转速 100% |
 
-For devices with **PWM** fans, the speed will linearly increase or decrease from 9..88% (note: below 100W the fan RPM=0)
+对于配备 **PWM** 风扇的设备，转速将从 9..88% 线性升高或降低（注意：低于 100W 时风扇 RPM=0）
 
-#### Limited manual fan-control option
+#### 有限的手动风扇控制选项 {#limited-manual-fan-control-option}
 
 :::info
-Starting from RouterOS version 7.9 limited manual fan-control options have been added for CRS3xx, CRS5xx and CCR2xxx devices.
+从 RouterOS 7.9 版本开始，为 CRS3xx、CRS5xx 和 CCR2xxx 设备增加了有限的手动风扇控制选项。
 
-Starting from RouterOS version 7.14 limited manual fan-control is available for the CCR1036-8G-2S+-r2, CCR1036-12G-4S-r2 and CCR1016-12S-1S+-r2 devices.
+从 RouterOS 7.14 版本开始，CCR1036-8G-2S+-r2、CCR1036-12G-4S-r2 和 CCR1016-12S-1S+-r2 设备可支持有限的手动风扇控制。
 :::
 
-Fan behavior can be manipulated using the settings section of system health:
+风扇行为可通过 system health 的 settings 部分进行调整：
 
 ```
 /system/health/settings/set 
 ```
 
-Available properties are described below:
+可用属性说明如下：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **fan-full-speed-temp** (*integer* *[-273..65];* Default: **65**) | Sets the temperature value upon which the fan speed will be increased to the maximum possible rpm. <br/> Reads temperature from CPU, PHY, SWITCH and SFP and adjusts fan speed based on the component with the highest temperature. |
-| **fan-target-temp** (*integer* *[-273..65];* Default: **58**) | Sets the target temperature for the hottest component. Based on this setting, it adjusts fan behavior to hold temperatures in target range. |
-| **fan-min-speed-percent** (*integer* *[0..100];* Default: **depends on FAN controller**) | Sets the minimum percentage of fan speed thus not allowing fans to have a lower rpm than this value. **\*NOTE:** the default value may vary based on FAN controller chip and/or specific model requirements. From RouterOS version 7.14, the default value is set to **12**, and all previous versions have **0.** |
-| **fan-control-interval** (*integer* *[5..30];* Default: **30**) | Sets the actual temperature data read interval to get temperature values from CPU, PHY, SWITCH and SFP. <br/><strong>*NOTE:</strong> THIS SETTING DIRECTLY AFFECTS CPU USAGE |
-| **cpu-overtemp-check** *(yes \| no; Default: no)* | Enables/disables CPU overtemperature monitoring. <br/><em>(Available for ARM/ARM64 devices)</em> |
-| **cpu-overtemp-threshold** *(integer [0..105]; Default: 105)* | Maximum temperature before triggering an overtemperature protection. |
-| **cpu-overtemp-startup-delay** *(time; Default: 1m)* | Delay after startup before enabling overtemperature monitoring. |
+| **fan-full-speed-temp** (*integer* *[-273..65];* 默认值：**65**) | 设置风扇转速提升至最大可能 rpm 的温度值。<br/> 从 CPU、PHY、SWITCH 和 SFP 读取温度，并根据温度最高的组件调整风扇转速。 |
+| **fan-target-temp** (*integer* *[-273..65];* 默认值：**58**) | 设置最热组件的目标温度。风扇行为将依据该设置进行调整，以将温度保持在目标范围内。 |
+| **fan-min-speed-percent** (*integer* *[0..100];* 默认值：**取决于 FAN 控制器**) | 设置风扇转速的最低百分比，使风扇的 rpm 不会低于该值。**\*注意：**默认值可能因 FAN 控制器芯片和/或特定型号的要求而异。从 RouterOS 7.14 版本起，默认值设为 **12**，此前所有版本均为 **0**。 |
+| **fan-control-interval** (*integer* *[5..30];* 默认值：**30**) | 设置从 CPU、PHY、SWITCH 和 SFP 获取温度值的实际温度数据读取间隔。<br/><strong>*注意：</strong>此设置直接影响 CPU 使用率 |
+| **cpu-overtemp-check** *(yes \| no; 默认值：no)* | 启用/禁用 CPU 过温监控。<br/><em>（适用于 ARM/ARM64 设备）</em> |
+| **cpu-overtemp-threshold** *(integer [0..105]; 默认值：105)* | 触发过温保护前的最高温度。 |
+| **cpu-overtemp-startup-delay** *(time; 默认值：1m)* | 启动后启用过温监控前的延迟时间。 |
 
-#### Brief description of the fan-control
+#### 风扇控制简要说明 {#brief-description-of-the-fan-control}
 
-If at least one of the internal measured (CPU, SFP, Switch, Board etc.) temperatures exceeds **fan-target-temp**, the fans will start to spin. The higher the temperature, the faster the fans will spin. For devices with PWM fans, as the internal measured temperatures exceed **fan-target-temp**, the fans will linearly increase their RPM to try to keep the temperature at **fan-target-temp** if possible and will get to their Max RPM when the temperature is equal to or exceeds **fan-full-speed-temp**.  For devices with DC fans, as the internal measured temperatures exceed **fan-target-temp**, the fans will start spinning but at a higher minimum RPM by default. This may result in cooling the device to the point where the fans turn off completely if **fan-min-speed-percent** is set to **0%**, while with the default value of **12%** fans will never go to a full stop therefore reducing the noise and On/Off peaks that may occur. The temperature then may slowly increase to **fan-target-temp** and the fans will turn on again. Currently, there is one exception. The S+RJ10 modules have a temperature threshold of 65C before they trigger the fans. Since it's a higher temperature threshold, the fans will start spinning at a higher initial speed to cool the device. All the above mentioned functionality is directly related to the **fan-control-interval** parameter value as it will determine how often the FAN controller monitors all sensor data and triggers changes in fan-control.
+如果内部测得的温度（CPU、SFP、Switch、Board 等）中至少有一项超过 **fan-target-temp**，风扇就会开始转动。温度越高，风扇转速越快。对于配备 PWM 风扇的设备，当内部测得的温度超过 **fan-target-temp** 时，风扇会线性提高转速，尽可能将温度维持在 **fan-target-temp**；当温度等于或超过 **fan-full-speed-temp** 时，风扇将达到最大转速。对于配备 DC 风扇的设备，当内部测得的温度超过 **fan-target-temp** 时，风扇会开始转动，但默认以较高的最低转速运行。如果 **fan-min-speed-percent** 设为 **0%**，可能会将设备冷却到风扇完全停止的程度；而在默认值 **12%** 下，风扇永远不会完全停转，从而降低可能出现的噪声和启停峰值。随后温度可能缓慢回升至 **fan-target-temp**，风扇会再次启动。目前有一个例外：S+RJ10 模块的温度阈值为 65C，达到该温度后才会触发风扇。由于该温度阈值较高，风扇会以较高的初始转速启动来为设备降温。上述所有功能都与 **fan-control-interval** 参数值直接相关，因为它决定了 FAN 控制器多久监控一次所有传感器数据并触发风扇控制的变化。
 
 :::warning
-PWM and DC fans react to fan-control differently. While PWM fans will increase/decrease their RPM in a linear way the DC fans have only a few possible speed ratings at which they may operate.
-All readings are approximate and may not be 100% precise. Their purpose is to ~inform users about possible/upcoming failures.
+PWM 风扇和 DC 风扇对风扇控制的响应方式不同。PWM 风扇会线性地提高或降低转速，而 DC 风扇只能在少数几个转速档位上运行。
+所有读数均为近似值，可能并非 100% 精确。其用途是向用户提示可能发生或即将发生的故障。
 :::

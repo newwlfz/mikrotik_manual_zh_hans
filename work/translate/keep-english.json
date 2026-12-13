@@ -64,8 +64,18 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Netwatch",
+   "original": "Netwatch",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "PPP AAA",
    "original": "PPP AAA",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Ping",
+   "original": "Ping",
    "reason": "model-kept-proper-noun"
   },
   {

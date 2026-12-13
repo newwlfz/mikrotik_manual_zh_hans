@@ -7,7 +7,7 @@ tags:
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/7.24/containers/user-guides/container-thingsboard-mqtt-http-server
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:45:38.120Z"
+translated_at: "2026-12-13T06:13:20.119Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -430,7 +430,7 @@ c:\Users\Admin\Desktop\ThingsBoard>dir
 其余设置保留默认值。除非你明确知道这样做的后果，否则不要删除或更改上方示例中未显示的行。
 :::
 
-Apply the changes to the "**thingsboard.yml**" file (re-save it after editing).
+将更改应用到 "**thingsboard.yml**" 文件（编辑后请重新保存该文件）。
 
 ### 上传修改后的 ThingsBoard 配置文件 {#upload-altered-thingsboard-configuration-file}
 

@@ -7,7 +7,7 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:45:38.120Z"
+translated_at: "2026-12-13T06:13:20.119Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -653,7 +653,7 @@ set enabled=yes use-ipsec=required ipsec-secret=mySecret
 
 至此完成。路由器现在已准备好接受 L2TP/IPsec 连接，并交由内部 User Manager 进行认证。
 
-### Two factor authentication for RouterOS user login (MFA/2FA)
+### 用于 RouterOS 用户登录的双因素认证（MFA/2FA） {#two-factor-authentication-for-routeros-user-login-mfa2fa}
 
 由于 User-Manager 支持 TOTP（基于时间的一次性密码），因此可以为不同服务设置所谓的 MFA 认证。下面介绍如何通过 User Manager（RADIUS）使用每 30 秒更改一次的基于时间的密码进行 RouterOS 用户认证。
 

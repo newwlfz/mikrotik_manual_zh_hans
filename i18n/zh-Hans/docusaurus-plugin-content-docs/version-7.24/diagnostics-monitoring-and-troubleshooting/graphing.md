@@ -1,16 +1,17 @@
 ---
-title: "Graphing"
-description: 'Graphing is a RouterOS tool for monitoring CPU, memory, disk usage, and interface/queue traffic over time through visual graphs accessible via web browser or menu. Configuration options include data collection frequency, storage settings, and access permissions for specific IP ranges.'
+title: "图表"
+description: "Graphing 是 RouterOS 的一款工具，用于通过可视化图表随时间监控 CPU、内存、磁盘使用率以及接口/队列流量，图表可通过 Web 浏览器或菜单访问。配置选项包括数据采集频率、存储设置以及针对特定 IP 地址范围的访问权限。"
 tags:
   - 'graphing'
   - 'monitoring'
   - 'resource-usage'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/graphing
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:45:38.120Z"
+translated_at: "2026-12-13T06:13:20.119Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "图表"
 ---
 
 Graphing 是一种工具，用于随时间监控各种 RouterOS 参数，并将收集到的数据绘制成图表。
@@ -79,30 +80,30 @@ Graphing 工具可显示以下图形：
 | **store-on-disk**（*yes \| no*；默认：**yes**） | 定义是否将收集的信息存储在系统盘上。 |
 
 :::warning
-If a simple queue has target-address set to 0.0.0.0/0 everyone will be able to access queue graphs even if allow address is set to a specific address. This happens because by default queue graphs are accessible also from the target address.
+如果 simple queue 的 target-address 设置为 0.0.0.0/0，即使 allow address 设置为特定地址，所有人都能访问队列图表。这是因为默认情况下，队列图表也可从目标地址访问。
 :::
 
-### Resource graphing
+### 资源图表 {#resource-graphing}
 
-Sub-menu allows enabling graphing of system resources. Graphing collects data of:
+子菜单用于启用系统资源的图表功能。图表功能收集以下数据：
 
-- CPU usage
-- Memory usage
-- Disk usage
+- CPU 使用率
+- 内存使用量
+- 磁盘使用量
 
-**Sub-menu:** `/tool/graphing/resource`
+**子菜单：** `/tool/graphing/resource`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **allow-address** (*IP/IPv6 prefix*; Default: **0.0.0.0/0**) | IP address range that is allowed to access graphing information |
-| **comment** (*string*; Default: ) | Description of current entry |
-| **disabled** (*yes \| no*; Default: **no**) | Defines whether the item is used |
-| **store-on-disk** (*yes \| no*; Default: **yes**) | Defines whether to store collected information on the system drive |
+| **allow-address**（*IP/IPv6 前缀*；默认值：**0.0.0.0/0**） | 允许访问图形化信息的 IP 地址范围 |
+| **comment**（*字符串*；默认值：） | 当前条目的说明 |
+| **disabled**（*yes \| no*；默认值：**no**） | 定义是否使用该项 |
+| **store-on-disk**（*yes \| no*；默认值：**yes**） | 定义是否将收集的信息存储在系统磁盘上 |
 
-## Graphing in WinBox
+## 在 WinBox 中查看图表 {#graphing-in-winbox}
 
-Winbox allows viewing the same collected information as on the web page. Open the **Tools->Graphing** window. Double click on the entry of which you want to see graphs.
+Winbox 可以查看与网页上相同的已收集信息。打开 **Tools->Graphing** 窗口，双击要查看图表的条目。
 
-The image below shows WinBox graphs of memory usage:
+下图显示 WinBox 的内存使用情况图表：
 
 ![](/img/6dd203c558cbdb32.webp)

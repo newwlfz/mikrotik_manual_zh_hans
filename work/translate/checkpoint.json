@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T054538Z-f71051",
- "started_at": "2026-12-13T05:45:38.288Z",
- "started_ms": 1797140738288,
+ "run_id": "20261213T061320Z-e5bba3",
+ "started_at": "2026-12-13T06:13:20.358Z",
+ "started_ms": 1797142400358,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797142238288,
- "deadline": "2026-12-13T06:10:38.288Z",
+ "deadline_ms": 1797143900358,
+ "deadline": "2026-12-13T06:38:20.358Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T06:09:45.926Z",
- "stopped_ms": 1797142185926,
- "elapsed_ms": 1447638,
- "headroom_ms": 52362,
+ "finished_at": "2026-12-13T06:37:34.262Z",
+ "stopped_ms": 1797143854262,
+ "elapsed_ms": 1453904,
+ "headroom_ms": 46096,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "diagnostics-monitoring-and-troubleshooting/health.md",
-  "page_index": 32
+  "file_rel": "diagnostics-monitoring-and-troubleshooting/resource.md",
+  "page_index": 34
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
@@ -26,59 +26,61 @@
   "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
+  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
-  "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
+  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+  "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/containers/user-guides/container-freeradius-server.md",
-  "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
   "docs-7.24/containers.md",
+  "docs-7.24/developer-guides/api.md",
+  "docs-7.24/containers/apps/available-apps.md",
   "docs-7.24/developer-guides/rest-api.md",
   "docs-7.24/developer-guides/scripting/scripting-examples.md",
-  "docs-7.24/developer-guides.md",
-  "docs-7.24/developer-guides/api.md",
   "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/bandwidth-test.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/detect-internet.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/downgrading-routeros.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/flood-ping.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/dynamic-dns.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic.md",
+  "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/graphing.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ip-scan.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/health.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch.md",
   "docs-7.24/developer-guides/scripting.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/health.md"
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/netwatch.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/log.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/profiler.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/resource.md"
  ],
- "completed_pages": 32,
+ "completed_pages": 34,
  "pending": {
-  "blocks": 60633,
-  "titles": 1433,
-  "labels": 441,
-  "descriptions": 1033,
-  "pages": 3683,
-  "units": 63540,
+  "blocks": 60431,
+  "titles": 1421,
+  "labels": 435,
+  "descriptions": 1025,
+  "pages": 3674,
+  "units": 63312,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 379,
+    "titles": 377,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 347,
+    "titles": 345,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 10725,
-    "titles": 304,
-    "sidebar_labels": 200,
-    "descriptions": 293
+    "blocks": 10523,
+    "titles": 296,
+    "sidebar_labels": 194,
+    "descriptions": 285
    },
    "hardware": {
     "blocks": 13111,
@@ -9590,7 +9592,7 @@
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/netwatch.md",
     "blocks": 51,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -9606,7 +9608,7 @@
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/ping.md",
     "blocks": 51,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21190,7 +21192,7 @@
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/netwatch.md",
     "blocks": 53,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21206,7 +21208,7 @@
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/ping.md",
     "blocks": 51,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23645,7 +23647,7 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/user-manager.md",
-    "blocks": 4,
+    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23748,24 +23750,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "containers/apps/available-apps.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
-    "blocks": 5,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "containers.md",
-    "blocks": 1,
+    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23805,47 +23791,7 @@
    {
     "section": "docs-7.24",
     "path": "developer-guides/scripting.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/graphing.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/health.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/ip-scan.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch.md",
-    "blocks": 32,
+    "blocks": 51,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23853,23 +23799,7 @@
    {
     "section": "docs-7.24",
     "path": "diagnostics-monitoring-and-troubleshooting/log.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/netwatch.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
-    "blocks": 20,
+    "blocks": 26,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23877,15 +23807,15 @@
    {
     "section": "docs-7.24",
     "path": "diagnostics-monitoring-and-troubleshooting/ping.md",
-    "blocks": 13,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "diagnostics-monitoring-and-troubleshooting/profiler.md",
-    "blocks": 7,
+    "blocks": 3,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23893,7 +23823,7 @@
    {
     "section": "docs-7.24",
     "path": "diagnostics-monitoring-and-troubleshooting/resource.md",
-    "blocks": 41,
+    "blocks": 36,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -29575,26 +29505,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 304,
-  "shard_entries": 4740,
-  "merged_entries": 4709
+  "shard_files": 312,
+  "shard_entries": 4943,
+  "merged_entries": 4910
  },
  "counts": {
-  "translated": 522,
-  "llm_translated": 508,
-  "tm_reused": 14,
-  "titles": 13,
-  "labels": 10,
+  "translated": 200,
+  "llm_translated": 194,
+  "tm_reused": 6,
+  "titles": 8,
+  "labels": 6,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T051748Z-5eb996",
+  "run_id": "20261213T054538Z-f71051",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T05:17:48.624Z",
-  "finished_at": "2026-12-13T05:41:48.624Z",
+  "started_at": "2026-12-13T05:45:38.288Z",
+  "finished_at": "2026-12-13T06:09:45.926Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 512,
-  "tm_merged_entries": 4172
+  "translated": 522,
+  "tm_merged_entries": 4709
  }
 }

@@ -6,7 +6,7 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/containers
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:45:38.120Z"
+translated_at: "2026-12-13T06:13:20.119Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -660,7 +660,7 @@ Linux 系统上的镜像和对象可以被 `pruned`。
   /container/set 0 start-on-boot=yes
   ```
 
-- It is possible to get to a **running** container shell:
+可以进入 **正在运行** 的 Container shell：
 
   ```ros
   /container/shell 0
