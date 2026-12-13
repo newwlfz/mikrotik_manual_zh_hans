@@ -1,78 +1,90 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261212T233034Z-9f3fa7",
- "started_at": "2026-12-12T23:30:34.085Z",
- "started_ms": 1797118234085,
+ "run_id": "20261213T012434Z-bf77b7",
+ "started_at": "2026-12-13T01:24:34.412Z",
+ "started_ms": 1797125074412,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797119734085,
- "deadline": "2026-12-12T23:55:34.085Z",
+ "deadline_ms": 1797126574412,
+ "deadline": "2026-12-13T01:49:34.412Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-12T23:55:07.693Z",
- "stopped_ms": 1797119707693,
- "elapsed_ms": 1473608,
- "headroom_ms": 26392,
+ "finished_at": "2026-12-13T01:48:44.677Z",
+ "stopped_ms": 1797126524677,
+ "elapsed_ms": 1450265,
+ "headroom_ms": 49735,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "bridging-and-switching.md",
-  "page_index": 44
+  "file_rel": "cli-reference/routing/bgp/instance.md",
+  "page_index": 56
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
+  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
-  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/cli-reference/lcd/recalibrate.md",
+  "docs-7.24/cli-reference/openflow.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/lcd/show.md",
-  "docs-7.24/cli-reference/lcd/screen.md",
-  "docs-7.24/cli-reference/lcd/take-screenshot.md",
-  "docs-7.24/cli-reference/log.md",
-  "docs-7.24/cli-reference/lcd.md",
-  "docs-7.24/cli-reference/mpls/forwarding-table.md",
-  "docs-7.24/cli-reference/mpls/interface.md",
-  "docs-7.24/cli-reference/mpls/ldp/accept-filter.md",
-  "docs-7.24/cli-reference/mpls/ldp/interface.md",
-  "docs-7.24/cli-reference/mpls/ldp/advertise-filter.md",
-  "docs-7.24/cli-reference/mpls/ldp/neighbor.md",
-  "docs-7.24/cli-reference/mpls/ldp/local-mapping.md",
-  "docs-7.24/cli-reference/mpls/ldp.md",
-  "docs-7.24/cli-reference/mpls/ldp/remote-mapping.md",
-  "docs-7.24/cli-reference/mpls/mangle/reset-counters.md",
-  "docs-7.24/cli-reference/mpls/mangle/reset-counters-all.md",
-  "docs-7.24/cli-reference/mpls/mangle.md",
-  "docs-7.24/cli-reference/mpls/settings.md",
-  "docs-7.24/cli-reference/mpls/traffic-eng/flow.md",
-  "docs-7.24/cli-reference/mpls/traffic-eng/interface.md",
-  "docs-7.24/cli-reference/mpls/traffic-eng/path.md",
-  "docs-7.24/cli-reference/mpls/traffic-eng/tunnel.md",
-  "docs-7.24/cli-reference/mpls/traffic-eng.md",
-  "docs-7.24/cli-reference/mpls/traffic-eng/tunnel/reoptimize.md",
-  "docs-7.24/cli-reference/openflow/flow.md",
-  "docs-7.24/cli-reference/openflow/group.md",
-  "docs-7.24/cli-reference/openflow/meter.md",
-  "docs-7.24/cli-reference/openflow/port.md",
-  "docs-7.24/bridging-and-switching.md"
+  "docs-7.24/cli-reference/partitions/copy-to.md",
+  "docs-7.24/cli-reference/partitions/repartition.md",
+  "docs-7.24/cli-reference/partitions/restore-config-from.md",
+  "docs-7.24/cli-reference/partitions/activate.md",
+  "docs-7.24/cli-reference/password.md",
+  "docs-7.24/cli-reference/port/remote-access.md",
+  "docs-7.24/cli-reference/partitions.md",
+  "docs-7.24/cli-reference/partitions/save-config-to.md",
+  "docs-7.24/cli-reference/port.md",
+  "docs-7.24/cli-reference/ppp/aaa.md",
+  "docs-7.24/cli-reference/ppp/active.md",
+  "docs-7.24/cli-reference/ppp/l2tp-secret.md",
+  "docs-7.24/cli-reference/ppp/secret.md",
+  "docs-7.24/cli-reference/queue/interface.md",
+  "docs-7.24/cli-reference/ppp/profile.md",
+  "docs-7.24/cli-reference/queue/monitor.md",
+  "docs-7.24/cli-reference/queue/simple/reset-counters-all.md",
+  "docs-7.24/cli-reference/queue/simple/reset-counters.md",
+  "docs-7.24/cli-reference/queue/simple.md",
+  "docs-7.24/cli-reference/queue/tree/reset-counters-all.md",
+  "docs-7.24/cli-reference/queue/tree.md",
+  "docs-7.24/cli-reference/quit.md",
+  "docs-7.24/cli-reference/radius/incoming/reset-counters.md",
+  "docs-7.24/cli-reference/radius/incoming/monitor.md",
+  "docs-7.24/cli-reference/radius/incoming.md",
+  "docs-7.24/cli-reference/queue/tree/reset-counters.md",
+  "docs-7.24/cli-reference/radius/monitor.md",
+  "docs-7.24/cli-reference/radius.md",
+  "docs-7.24/cli-reference/root/terminal.md",
+  "docs-7.24/cli-reference/redo.md",
+  "docs-7.24/cli-reference/routing/bfd/authentication.md",
+  "docs-7.24/cli-reference/radius/reset-counters.md",
+  "docs-7.24/cli-reference/routing/bfd/configuration.md",
+  "docs-7.24/cli-reference/routing/bfd/session.md",
+  "docs-7.24/cli-reference/routing/bgp/advertisements.md",
+  "docs-7.24/cli-reference/routing/bgp/evpn.md",
+  "docs-7.24/cli-reference/queue/type.md",
+  "docs-7.24/cli-reference/routing/bgp/connection.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/cli-reference/routing/bgp/session/dump-saved-advertisements.md",
+  "docs-7.24/cli-reference/routing/bgp/instance.md"
  ],
- "completed_pages": 44,
+ "completed_pages": 56,
  "pending": {
-  "blocks": 62209,
+  "blocks": 62164,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4045,
-  "units": 65198,
+  "pages": 4006,
+  "units": 65153,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -87,7 +99,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12301,
+    "blocks": 12256,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23752,111 +23764,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/lcd/screen.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/openflow.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions/activate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions/copy-to.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions/repartition.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions/restore-config-from.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions/save-config-to.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/partitions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/password.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/port/remote-access.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ppp/aaa.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ppp/active.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ppp/l2tp-secret.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -23872,126 +23780,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/ppp/secret.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/simple/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/simple/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/simple.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/tree/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/tree/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/tree.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/type.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/quit.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/radius/incoming/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/radius/incoming/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/radius/incoming.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/radius/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/radius/reset-counters.md",
     "blocks": 1,
     "title": false,
@@ -24000,96 +23788,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/radius.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/redo.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/root/terminal.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bfd/authentication.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bfd/configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bfd/session.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/advertisements.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/connection.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/evpn.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/instance.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/routing/bgp/session/clear.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/session/dump-saved-advertisements.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -32483,26 +32183,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 216,
-  "shard_entries": 3192,
-  "merged_entries": 3177
+  "shard_files": 226,
+  "shard_entries": 3236,
+  "merged_entries": 3221
  },
  "counts": {
-  "translated": 38,
-  "llm_translated": 38,
+  "translated": 44,
+  "llm_translated": 44,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261212T230021Z-4f6038",
+  "run_id": "20261212T233034Z-9f3fa7",
   "locale": "zh-Hans",
-  "started_at": "2026-12-12T23:00:21.700Z",
-  "finished_at": "2026-12-12T23:24:22.172Z",
+  "started_at": "2026-12-12T23:30:34.085Z",
+  "finished_at": "2026-12-12T23:55:07.693Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 35,
-  "tm_merged_entries": 3139
+  "translated": 38,
+  "tm_merged_entries": 3177
  }
 }

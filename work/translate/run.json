@@ -1,39 +1,29 @@
 {
  "schema": 1,
- "started_at": "2026-12-12T23:30:34.085Z",
- "finished_at": "2026-12-12T23:59:53.445Z",
+ "started_at": "2026-12-13T01:24:34.412Z",
+ "finished_at": "2026-12-13T01:51:50.038Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 38,
- "translated_blocks": 38,
+ "translated": 44,
+ "translated_blocks": 44,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 38,
+ "llm_translated": 44,
  "tm_reused": 0,
- "pages": 44,
+ "pages": 56,
  "block_errors": [
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-   "reason": "not_translated",
-   "sample": "### **Parameters asked during the setup process**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
-   "reason": "not_translated",
-   "sample": "#### **Printable login credentials for a single user**"
-  },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**Common server variables:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "reason": "not_translated",
-   "sample": "### Two factor authentication for RouterOS user login (MFA/2FA)"
+   "sample": "### **Parameters asked during the setup process**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -41,14 +31,14 @@
    "sample": "**General client information:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
-   "reason": "not_translated",
-   "sample": "**Here are the necessary configuration options on your MikroTik router.**"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**User status information:**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "reason": "not_translated",
+   "sample": "#### **Printable login credentials for a single user**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -63,7 +53,17 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
-   "sample": "**Here are the configuration steps for User Manager**,"
+   "sample": "### Two factor authentication for RouterOS user login (MFA/2FA)"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "reason": "not_translated",
+   "sample": "**Here are the necessary configuration options on your MikroTik router.**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "not_translated",
+   "sample": "### **Stop Accounting-Request packet**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
@@ -73,12 +73,17 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
-   "sample": "### **Stop Accounting-Request packet**"
+   "sample": "### **Change of Authorization**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
    "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "reason": "not_translated",
+   "sample": "**Here are the configuration steps for User Manager**,"
   },
   {
    "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
@@ -91,11 +96,6 @@
    "sample": "## Port Isolation/Leakage"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "reason": "not_translated",
-   "sample": "### **Change of Authorization**"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- dst-port - src-port"
@@ -106,31 +106,6 @@
    "sample": ":::danger Due to hardware limitations, it is not possible to match broadcast/mul"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Static host properties**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Static host properties**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "not_translated",
-   "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
    "reason": "not_translated",
    "sample": "VLAN Hybrid ports can forward both tagged and untagged traffic. This configurati"
@@ -138,17 +113,22 @@
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
+   "sample": "**Static host properties**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
-   "sample": "**Action part parameters**"
+   "sample": "**Dynamic host properties (read-only)**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
-   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
+   "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Static host properties**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
@@ -156,14 +136,29 @@
    "sample": "**Conditions part parameters**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
-   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
+   "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
    "sample": "**Action part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "not_translated",
+   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -181,6 +176,11 @@
    "sample": "**QoS configuration schemes**"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+   "reason": "not_translated",
+   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
    "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
@@ -196,24 +196,24 @@
    "sample": "**SW1**: due to it being the root bridge, it advertises a root path cost of 0 to"
   },
   {
-   "file": "docs-7.24/cli-reference/lcd/screen.md",
-   "reason": "not_translated",
-   "sample": "## lcd/screen **Conditions:** !smips **Syscap:** lcd **Type:** Directory"
+   "file": "docs-7.24/cli-reference/partitions.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## partitions **Conditions:** !i386, !smips, !mmips **Syscap:** partitions **Typ"
   },
   {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **use-ip-firewall** (*yes \\| no*; Def"
+   "file": "docs-7.24/cli-reference/ppp/profile.md",
+   "reason": "not_translated",
+   "sample": "## ppp/profile **Type:** Directory"
   },
   {
-   "file": "docs-7.24/bridging-and-switching.md",
+   "file": "docs-7.24/cli-reference/radius/reset-counters.md",
    "reason": "not_translated",
-   "sample": "For example: hEX S, hAP ax lite, hEX Refresh, RBM33G, RB4011, RB1100AHx4. See [S"
+   "sample": "## radius/reset-counters **Type:** Command"
   },
   {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "not_translated",
-   "sample": "For example: RB3011, RB1100AHx2, RB850Gx2, cAP ac, wAP ac, Audience, mANTBox, CC"
+   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
   }
  ],
  "policy_bilingual": {},
@@ -239,13 +239,13 @@
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-   "heading": "Port Isolation/Leakage",
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "heading": "**Change of Authorization**",
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "heading": "**Change of Authorization**",
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "heading": "Port Isolation/Leakage",
    "reason": "not_translated"
   },
   {
@@ -254,8 +254,18 @@
    "reason": "model-kept-english-after-retry"
   },
   {
-   "file": "docs-7.24/cli-reference/lcd/screen.md",
-   "heading": "## lcd/screen",
+   "file": "docs-7.24/cli-reference/partitions.md",
+   "heading": "## partitions",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/cli-reference/ppp/profile.md",
+   "heading": "## ppp/profile",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs-7.24/cli-reference/radius/reset-counters.md",
+   "heading": "## radius/reset-counters",
    "reason": "not_translated"
   }
  ],
@@ -267,9 +277,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 715,
+  "unchanged": 744,
   "baselined": 0,
-  "created": 4194,
+  "created": 4165,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -281,12 +291,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 62209,
+  "blocks": 62164,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4045,
-  "units": 65198,
+  "pages": 4006,
+  "units": 65153,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -301,7 +311,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12301,
+    "blocks": 12256,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23966,111 +23976,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/lcd/screen.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/openflow.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions/activate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions/copy-to.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions/repartition.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions/restore-config-from.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions/save-config-to.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/partitions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/password.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/port/remote-access.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ppp/aaa.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ppp/active.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ppp/l2tp-secret.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -24086,126 +23992,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/ppp/secret.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/simple/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/simple/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/simple.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/tree/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/tree/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/tree.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/queue/type.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/quit.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/radius/incoming/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/radius/incoming/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/radius/incoming.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/radius/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/radius/reset-counters.md",
     "blocks": 1,
     "title": false,
@@ -24214,96 +24000,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/radius.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/redo.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/root/terminal.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bfd/authentication.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bfd/configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bfd/session.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/advertisements.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/connection.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/evpn.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/instance.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/routing/bgp/session/clear.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/session/dump-saved-advertisements.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -32697,9 +32395,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 108841,
-  "completion": 50549,
-  "calls": 91
+  "prompt": 119048,
+  "completion": 77403,
+  "calls": 104
  },
  "model": "subq-savant-1.4-free",
  "error": null
