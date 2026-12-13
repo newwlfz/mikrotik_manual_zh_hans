@@ -69,6 +69,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Device-mode",
+   "original": "Device-mode",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Dot1X",
    "original": "Dot1X",
    "reason": "model-kept-proper-noun"
@@ -181,6 +186,11 @@
   {
    "key": "NFS",
    "original": "NFS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "NTP",
+   "original": "NTP",
    "reason": "model-kept-proper-noun"
   },
   {

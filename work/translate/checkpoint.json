@@ -1,88 +1,81 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T223642Z-e36936",
- "started_at": "2026-12-13T22:36:42.288Z",
- "started_ms": 1797201402288,
+ "run_id": "20261213T231054Z-d235a5",
+ "started_at": "2026-12-13T23:10:54.563Z",
+ "started_ms": 1797203454563,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797202902288,
- "deadline": "2026-12-13T23:01:42.288Z",
+ "deadline_ms": 1797204954563,
+ "deadline": "2026-12-13T23:35:54.563Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T23:00:42.288Z",
- "stopped_ms": 1797202842288,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-13T23:34:56.473Z",
+ "stopped_ms": 1797204896473,
+ "elapsed_ms": 1441910,
+ "headroom_ms": 58090,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "system-information-and-utilities/precision-time-protocol.md",
-  "page_index": 36
+  "file_rel": "network-management/dhcp.md",
+  "page_index": 29
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/hardware/routerboard.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/bridging-and-switching.md",
-  "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/network-management/cloud.md",
-  "docs-7.24/management-tools/winbox.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/management-tools/winbox.md",
+  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
-  "docs-7.24/system-information-and-utilities/e-mail.md",
-  "docs-7.24/system-information-and-utilities/fetch.md",
-  "docs-7.24/system-information-and-utilities/identity.md",
-  "docs-7.24/system-information-and-utilities/files.md",
-  "docs-7.24/system-information-and-utilities/interface-lists.md",
-  "docs-7.24/system-information-and-utilities/ip-packing.md",
-  "docs-7.24/system-information-and-utilities/note.md",
-  "docs-7.24/system-information-and-utilities/partitions.md",
-  "docs-7.24/network-management/dhcp.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/system-information-and-utilities/device-mode.md",
   "docs-7.24/system-information-and-utilities/ntp.md",
+  "docs-7.24/system-information-and-utilities/precision-time-protocol.md",
   "docs-7.24/system-information-and-utilities/neighbor-discovery.md",
-  "docs-7.24/system-information-and-utilities/precision-time-protocol.md"
+  "docs-7.24/network-management/dhcp.md"
  ],
- "completed_pages": 36,
+ "completed_pages": 29,
  "pending": {
-  "blocks": 53730,
-  "titles": 1120,
+  "blocks": 53620,
+  "titles": 1116,
   "labels": 293,
-  "descriptions": 838,
-  "pages": 3479,
-  "units": 55981,
+  "descriptions": 836,
+  "pages": 3477,
+  "units": 55865,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 326,
+    "titles": 325,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 295,
+    "titles": 294,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 3822,
-    "titles": 97,
+    "blocks": 3712,
+    "titles": 95,
     "sidebar_labels": 52,
-    "descriptions": 98
+    "descriptions": 96
    },
    "hardware": {
     "blocks": 13111,
@@ -11322,7 +11315,7 @@
     "section": "docs",
     "path": "system-information-and-utilities/ntp.md",
     "blocks": 31,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22850,7 +22843,7 @@
     "section": "docs-7.25",
     "path": "system-information-and-utilities/ntp.md",
     "blocks": 31,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23801,7 +23794,7 @@
    {
     "section": "docs-7.24",
     "path": "network-management/dhcp.md",
-    "blocks": 108,
+    "blocks": 62,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23832,32 +23825,16 @@
    },
    {
     "section": "docs-7.24",
-    "path": "system-information-and-utilities/device-mode.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "system-information-and-utilities/neighbor-discovery.md",
-    "blocks": 7,
+    "blocks": 5,
     "title": true,
     "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "system-information-and-utilities/ntp.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "system-information-and-utilities/precision-time-protocol.md",
-    "blocks": 31,
+    "blocks": 7,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -27947,26 +27924,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 514,
-  "shard_entries": 11667,
-  "merged_entries": 11579
+  "shard_files": 521,
+  "shard_entries": 11775,
+  "merged_entries": 11686
  },
  "counts": {
-  "translated": 175,
-  "llm_translated": 155,
-  "tm_reused": 20,
-  "titles": 8,
-  "labels": 7,
+  "translated": 110,
+  "llm_translated": 104,
+  "tm_reused": 6,
+  "titles": 2,
+  "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T220718Z-d274f3",
+  "run_id": "20261213T223642Z-e36936",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T22:07:18.287Z",
-  "finished_at": "2026-12-13T22:31:18.287Z",
+  "started_at": "2026-12-13T22:36:42.288Z",
+  "finished_at": "2026-12-13T23:00:42.288Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 137,
-  "tm_merged_entries": 11405
+  "translated": 175,
+  "tm_merged_entries": 11579
  }
 }

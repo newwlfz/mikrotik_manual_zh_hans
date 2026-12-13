@@ -6,7 +6,7 @@ tags:
   - 'lldp'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/neighbor-discovery
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:36:41.953Z"
+translated_at: "2026-12-13T23:10:54.023Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -88,9 +88,9 @@ Columns: INTERFACE, ADDRESS4, ADDRESS6, MAC-ADDRESS, LLDP-CHASSIS-ID, LLDP-PORT-
 
 ## 发现配置 {#discovery-configuration}
 
-It is possible to change whether an interface participates in neighbor discovery or not using an Interface list. If the interface is included in the discovery interface list, it will send out basic information about the system and process received discovery packets broadcasted in the Layer2 network. Removing an interface from the interface list will disable both the discovery of neighbors on this interface and the possibility of discovering this device itself on that interface.
+可以使用接口列表来更改接口是否参与邻居发现。如果接口包含在发现接口列表中，它将发送系统的基本信息，并处理在二层网络中广播的已接收发现数据包。从接口列表中移除接口，将同时禁用该接口上的邻居发现，以及在该接口上发现本设备的可能性。
 
-**Sub-menu:** `/ip/neighbor/discovery-settings`
+**子菜单：** `/ip/neighbor/discovery-settings`
 
 | Property | Description |
 | :-- | :-- |

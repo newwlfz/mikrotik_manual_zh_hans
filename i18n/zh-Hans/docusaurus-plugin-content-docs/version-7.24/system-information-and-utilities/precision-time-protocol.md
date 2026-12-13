@@ -7,7 +7,7 @@ tags:
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/precision-time-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:36:41.953Z"
+translated_at: "2026-12-13T23:10:54.023Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -49,23 +49,23 @@ Mikrotik PTP 支持取决于硬件；请参阅[支持的设备](/docs/system-inf
 
 ## 配置 {#configuration}
 
-Configuring Precision Time Protocol (PTP) on MikroTik devices is a straightforward process. The primary steps involve creating a PTP profile and assigning the relevant ports to this profile for PTP operation.
+在 MikroTik 设备上配置 Precision Time Protocol（PTP）的过程很简单。主要步骤包括创建 PTP 配置文件，并将相关端口分配给该配置文件以用于 PTP 操作。
 
-#### Create a PTP Profile
+#### 创建 PTP 配置文件 {#create-a-ptp-profile}
 
-To create a PTP profile, use the following command. In this example, we use the 802.1as profile, but you can select from other available profiles as needed:
+要创建 PTP 配置文件，请使用以下命令。本示例使用 802.1as 配置文件，也可根据需要选择其他可用配置文件：
 
 ```ros
 /system/ptp/add name=ptp1 profile=802.1as
 ```
 
-To verify that the profile has been created successfully, execute:
+要验证配置文件是否已成功创建，请执行：
 
 ```routeros
 /system/ptp/print
 ```
 
-The output will display the created profile with its current settings:
+输出将显示所创建的配置文件及其当前设置：
 
 ```routeros
  Flags: I - inactive, X - disabled 
@@ -73,12 +73,12 @@ The output will display the created profile with its current settings:
 ```
 
 :::note
-By default, parameters for each profile are configured to "auto," which automatically selects the appropriate values based on the profile chosen. Before making manual adjustments, verify that the settings conform to relevant standards (e.g., ITU-T G.8275.1, IEEE 802.1as, SMPTE, AES67).
+默认情况下，每个配置文件的参数均设置为“auto”，该值会根据所选的配置文件自动选择相应值。手动调整前，请确认这些设置符合相关标准（例如 ITU-T G.8275.1、IEEE 802.1as、SMPTE、AES67）。
 :::
 
-#### Assign Ports to the PTP Profile
+#### 为 PTP 配置文件分配端口 {#assign-ports-to-the-ptp-profile}
 
-As the final step, assign the ports that will participate in PTP. For example, let's include a few sfp28 interfaces.  SFP28-12 is connected to the grandmaster clock, while SFP28-1 and SFP28-2 are connected to an ordinary clock/slave:
+作为最后一步，分配将参与 PTP 的端口。例如，加入几个 sfp28 接口。SFP28-12 连接到主时钟，而 SFP28-1 和 SFP28-2 连接到普通时钟/从时钟：
 
 ```ros
 /system/ptp/port/add interface=sfp28-1 ptp=ptp1
@@ -86,11 +86,11 @@ As the final step, assign the ports that will participate in PTP. For example, l
 /system/ptp/port/add interface=sfp28-12 ptp=ptp1
 ```
 
-#### PTP on VLAN Ports
+#### VLAN 端口上的 PTP {#ptp-on-vlan-ports}
 
-When PTP ports are also part of VLANs on your boundary clock device, you must add a bridge interface as an untagged port in the [Bridge VLAN Table](/docs/bridging-and-switching/user-guides/bridge-vlan-table) for every entry that includes a PTP port.
+当 PTP 端口同时也是边界时钟设备上 VLAN 的一部分时，对于每个包含 PTP 端口的条目，都必须在 [Bridge VLAN Table](/docs/bridging-and-switching/user-guides/bridge-vlan-table) 中把网桥接口添加为 untagged 端口。
 
-This is necessary because the bridge interface functions as a bridge port towards the CPU. Therefore, it must be included in the VLAN table along with the PTP ports ensuring that packets can be correctly received from the physical port and forwarded to the CPU via the bridge. Let's continue with our previous configuration to make this clearer:
+之所以需要这样做，是因为网桥接口充当通往 CPU 的网桥端口。因此，必须将其与 PTP 端口一起包含在 VLAN 表中，以确保数据包能够从物理端口正确接收，并通过网桥转发到 CPU。下面沿用之前的配置继续说明，以便更清楚地理解：
 
 ```routeros
 # Create a new bridge interface
@@ -106,14 +106,14 @@ This is necessary because the bridge interface functions as a bridge port toward
 ```
 
 :::note
-This applies to the IPv4 and L2-forwardable (01-1B-19-00-00-00) transport modes. The only exception is L2-non-forwardable (01-80-C2-00-00-0E), in which case there is no need to add a bridge interface as an untagged port in the Bridge VLAN Table.
+这适用于 IPv4 和 L2-forwardable（01-1B-19-00-00-00）两种传输模式。唯一的例外是 L2-non-forwardable（01-80-C2-00-00-0E），在这种情况下，无需在 Bridge VLAN Table 中将网桥接口添加为 untagged 端口。
 
-To check the default(auto) transport mode values for each profile, please refer to the ["General Properties](/docs/system-information-and-utilities/precision-time-protocol#general-properties)" section.
+要查看每个配置文件的 default(auto) 传输模式值，请参阅 [“常规属性”](/docs/system-information-and-utilities/precision-time-protocol#general-properties) 一节。
 :::
 
-#### PTP with IGMP Snooping
+#### PTP 与 IGMP Snooping {#ptp-with-igmp-snooping}
 
-If IGMP snooping is enabled on your bridge and VLANs are configured as shown in the previous example, you must manually add static Multicast Database (MDB) entries for each VLAN containing PTP ports that use **IPv4** (224.0.1.129) as their transport mode. This ensures proper forwarding of PTP multicast traffic.
+如果网桥已启用 IGMP snooping，并且按上一示例配置了 VLAN，则必须为每个包含 PTP 端口的 VLAN 手动添加静态组播数据库（MDB）条目，这些 PTP 端口使用 **IPv4**（224.0.1.129）作为传输模式。这样可以确保 PTP 组播流量正确转发。
 
 ```routeros
 /interface/bridge/mdb/add group=224.0.1.129 bridge=bridge1 ports=bridge1 vid=10
@@ -121,18 +121,18 @@ If IGMP snooping is enabled on your bridge and VLANs are configured as shown in 
 ```
 
 :::note
-Static MDB entries in PTP setup are only required when IGMP snooping is enabled alongside VLANs.
+仅当 IGMP snooping 与 VLAN 同时启用时，PTP 配置中才需要静态 MDB 条目。
 :::
 
-## Monitoring
+## 监控 {#monitoring}
 
-To monitor the status and performance of the PTP profile, use the following command:
+要监控 PTP 配置的状态和性能，请使用以下命令：
 
 ```ros
 /system/ptp/monitor 0
 ```
 
-The output will provide detailed information about the profile's operational status:
+输出将提供有关该配置运行状态的详细信息：
 
 ```routeros
 name: ptp1
@@ -151,38 +151,38 @@ hw-offset: -889419842 ns
 slave-port-delay: 306 ns
 ```
 
-This information includes critical details such as the clock IDs, priority values, and timing offsets, which are essential for monitoring the accuracy and synchronization of your PTP setup.
+该信息包括时钟 ID、优先级值和时间偏移等关键细节，这些对于监控 PTP 配置的准确性和同步至关重要。
 
-#### Monitor Properties
+#### 监控属性 {#monitor-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| <strong>clock-id:</strong> | Local clock identifier, used to uniquely identify the clock within the PTP network. |
-| <strong>priority1:</strong> | The priority parameter used in the election of the grandmaster clock. A lower value indicates higher priority. |
-| <strong>priority2:</strong> | The priority parameter used in the election of the backup grandmaster clock. A lower value indicates higher priority. |
+| <strong>clock-id:</strong> | 本地时钟标识符，用于在 PTP 网络中唯一标识该时钟。 |
+| <strong>priority1:</strong> | 用于选举最高级主时钟的优先级参数。值越低表示优先级越高。 |
+| <strong>priority2:</strong> | 用于选举备用最高级主时钟的优先级参数。值越低表示优先级越高。 |
 | <strong>i-am-gm:</strong> yes | no |
-| <strong>gm-clock-id:</strong> | Identifier of the grandmaster clock. This is the clock providing the primary time source. |
-| <strong>gm-priority1:</strong> | The <code>priority1</code> value of the grandmaster clock as seen from the slave device. |
-| <strong>gm-priority2:</strong> | The <code>priority2</code> value of the grandmaster clock as seen from the slave device. |
-| <strong>master-clock-id:</strong> | Identifier of the master clock in the PTP communication path. This may be a grandmaster clock or a boundary clock, depending on the network topology. |
-| <strong>slave-port:</strong> | The port on the device that is connected to the master or grandmaster clock. |
-| <strong>freq-drift:</strong> | The frequency drift between the master and slave clocks, measured in parts per billion (ppb). This indicates how much the slave clock's frequency deviates from the master clock's frequency. |
-| <strong>offset:</strong> | The time difference between the master and slave clocks, measured in nanoseconds (ns). This reflects the synchronization accuracy. |
-| <strong>hw-offset:</strong> | Offset difference from the hardware clock. |
-| <strong>slave-port-delay:</strong> | The time delay for packets traveling between two devices, measured in nanoseconds (ns). This delay can be influenced by the quality of cables and transceivers used in the network. |
-| <strong>name</strong> | Name of the PTP profile. |
+| <strong>gm-clock-id:</strong> | 最高级主时钟的标识符。该时钟提供主要时间源。 |
+| <strong>gm-priority1:</strong> | 从设备所见的最高级主时钟的 <code>priority1</code> 值。 |
+| <strong>gm-priority2:</strong> | 从设备所见的最高级主时钟的 <code>priority2</code> 值。 |
+| <strong>master-clock-id:</strong> | PTP 通信路径中主时钟的标识符。根据网络拓扑，它可以是最高级主时钟或边界时钟。 |
+| <strong>slave-port:</strong> | 设备上连接到主时钟或最高级主时钟的端口。 |
+| <strong>freq-drift:</strong> | 主时钟与从时钟之间的频率漂移，单位为十亿分之一（ppb）。这表示从时钟频率相对于主时钟频率的偏差程度。 |
+| <strong>offset:</strong> | 主时钟与从时钟之间的时间差，单位为纳秒（ns）。这反映同步精度。 |
+| <strong>hw-offset:</strong> | 相对于硬件时钟的偏移差。 |
+| <strong>slave-port-delay:</strong> | 数据包在两个设备之间传输的时间延迟，单位为纳秒（ns）。该延迟可能受网络中使用的线缆和收发器质量影响。 |
+| <strong>name</strong> | PTP 配置文件的名称。 |
 
-## Supported Devices
+## 支持的设备 {#supported-devices}
 
-- **CRS326-24G-2S+:** Supported only on Gigabit Ethernet ports.
-- **CRS328-24P-4S+:** Supported only on Gigabit Ethernet ports.
-- **CRS317-1G-16S+:** Supported on all ports.
-- **CRS326-24S+2Q+:** Supported on SFP+ and QSFP+ interfaces.
-- **CRS312-4C+8XG:** Supported on all ports.
-- **CRS318-16P-2S+:** Supported only on Gigabit Ethernet ports.
-- **CRS318-1Fi-15Fr-2S:** Supported only on Gigabit Ethernet ports.
+- **CRS326-24G-2S+:** 仅在千兆以太网端口上支持。
+- **CRS328-24P-4S+:** 仅在千兆以太网端口上支持。
+- **CRS317-1G-16S+:** 所有端口均支持。
+- **CRS326-24S+2Q+:** 在 SFP+ 和 QSFP+ 接口上支持。
+- **CRS312-4C+8XG:** 所有端口均支持。
+- **CRS318-16P-2S+:** 仅在千兆以太网端口上支持。
+- **CRS318-1Fi-15Fr-2S:** 仅在千兆以太网端口上支持。
 
-### PTP Support Added in RouterOS Version 7.16 and Later
+### RouterOS 7.16 及更高版本中新增的 PTP 支持 {#ptp-support-added-in-routeros-version-716-and-later}
 
 - **CCR2116-12G-4S+:** Supported on all ports.
 - **CCR2216-1G-12XS-2XQ:** Supported on all ports.

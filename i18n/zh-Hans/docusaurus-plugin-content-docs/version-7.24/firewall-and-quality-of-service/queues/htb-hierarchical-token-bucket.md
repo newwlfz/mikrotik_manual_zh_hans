@@ -7,7 +7,7 @@ tags:
   - 'bandwidth-control'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:36:41.953Z"
+translated_at: "2026-12-13T23:10:54.023Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -156,6 +156,8 @@ HTB 中的每个队列都有两个速率限制：
 CIR(parent)\* ≥ CIR(child1) +...+ CIR(childN)\* 若父级为主父级 CIR(parent)=MIR(parent)
 
 - 任何子级的最大速率必须小于或等于父级的最大速率。
+
+父 MIR 必须大于或等于每个子 MIR：
 
 MIR (parent) ≥ MIR(child1) & MIR (parent) ≥ MIR(child2) & ... & MIR (parent) ≥ MIR(childN)
 

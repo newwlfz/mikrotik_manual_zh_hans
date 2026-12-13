@@ -2,7 +2,7 @@
 title: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:36:41.953Z"
+translated_at: "2026-12-13T23:10:54.023Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -26,7 +26,7 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 下面展示了 MikroTik 格式的载荷示例：
 
 | 15ff4f09010032a500000000ffff `5019` bd5954000061 |
-| --- |
+| --- | --- |
 
 请注意，载荷中的所有多字节值均为小端序。因此，如果 #14 和 #15 八位组所表示的温度为“**50 19**” → 则需要调换八位组的位置，即 0x**1950**。
 

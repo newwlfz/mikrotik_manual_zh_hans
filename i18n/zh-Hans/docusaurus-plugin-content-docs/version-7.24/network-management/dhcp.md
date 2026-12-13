@@ -5,7 +5,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dhcp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:36:41.953Z"
+translated_at: "2026-12-13T23:10:54.023Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -720,18 +720,18 @@ INSERT INTO `radreply` (`username`, `attribute`, `op`, `value`) VALUES
 
 **子菜单：** `/ip/dhcp-server/option/sets`
 
-This menu allows combining multiple options in option sets, which later can be used to override the default DHCP server option set.
+该菜单允许将多个选项组合为选项集，之后可用选项集覆盖默认的 DHCP Server 选项集。
 
-#### Example
+#### 示例 {#example}
 
-**Classless Route**
+**无类路由**
 
-A classless route adds a specified route in the client's routing table. In our example, it will add:
+无类路由会在客户端的路由表中添加指定的路由。在本示例中，它将添加：
 
 - dst-address=160.0.0.0/24 gateway=10.1.101.1
 - dst-address=0.0.0.0/0 gateway=10.1.101.1
 
-According to RFC 3442: The first part is the netmask ("18" = netmask /24). The second part is the significant part of destination network ("A00000" = 160.0.0). The third part is the IP address of gateway ("0A016501" = 10.1.101.1). Then there are parts of the default route, destination netmask (0x00 = 0.0.0.0/0) followed by default route (0x0A016501 = 10.1.101.1)
+根据 RFC 3442：第一部分是子网掩码（“18” = 子网掩码 /24）。第二部分是目标网络的有效部分（“A00000” = 160.0.0）。第三部分是网关的 IP 地址（“0A016501” = 10.1.101.1）。然后是默认路由的各个部分：目标子网掩码（0x00 = 0.0.0.0/0），随后是默认路由（0x0A016501 = 10.1.101.1）
 
 ```ros
 /ip/dhcp-server/option
@@ -751,88 +751,86 @@ m - mme, B - blackhole, U - unreachable, P - prohibit
  1 ADS  160.0.0.0/24                       10.1.101.1         0
 ```
 
-A much more robust way would be to use built-in variables. The previous example can be rewritten as:
+更稳健的方式是使用内置变量。上一个示例可改写为：
 
 ```ros
 /ip/dhcp-server/option
 add name=classless code=121 value="0x18A00000\$(NETWORK_GATEWAY)0x00\$(NETWORK_GATEWAY)"
 ```
 
-**Auto proxy config**
+**自动代理配置**
 
 ```ros
 /ip/dhcp-server/option 
   add code=252 name=auto-proxy-config value="'https://autoconfig.something.lv/wpad.dat'"
 ```
 
-### Option matcher
+### 选项匹配器 {#option-matcher}
 
-The Option matcher allows identifying DHCP clients by any of the DHCP options and assigning an IP address from a specific IP pool.
+选项匹配器允许通过任意 DHCP 选项识别 DHCP Client，并从指定的 IP 地址池中分配 IP 地址。
 
-It is possible to perform `exact` (provided *value* should match exactly ) or  `substring` matching (will look for *value* match anywhere in the option string — it can match values at the start, middle, or end).
+可以进行 `exact` 匹配（提供的 *值* 应完全匹配）或 `substring` 匹配（将在选项字符串中的任意位置查找 *值* 匹配——它可以匹配开头、中间或末尾的值）。
 
-Substring matching is useful in cases where the value can change depending on the end device, for example, if the class-identifier sent by the device contains not only vendor information, but also the exact MAC or other additional information.
+当值可能因终端设备而异时，子字符串匹配很有用；例如，设备发送的 class-identifier 不仅包含厂商信息，还包含确切的 MAC 或其他附加信息。
 
 :::info
-It's possible to define two substring matches for the same option, for example, one that matches "ABC" and another one that matches "ABCDE". If there is a DHCP option with the value of "ABCDEF", both entries would match it, but the matcher that will get applied will be selected randomly.
-
+可以为同一个选项定义两个子字符串匹配，例如，一个匹配“ABC”，另一个匹配“ABCDE”。如果存在值为“ABCDEF”的 DHCP 选项，则两个条目都会与其匹配，但会随机选择实际应用的匹配器。
 :::
 
 :::warning
-Clients with a static lease will continue to receive their static address, even when matched by the option matcher.
-
+拥有静态租约的客户端即使被选项匹配器匹配，也仍会继续收到其静态地址。
 :::
 
 #### **Properties** {#properties-4}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address-pool** (*string \| static-only*; Default: **static-only**) | IP pool, from which to take IP addresses for the clients. If set to **static-only**, then only clients that have a static lease (added in the lease submenu) will be allowed. |
-| **code** (*integer:1..254*; Default: ) | DHCP option code. All codes are available at '[link](http://www.iana.org/assignments/bootp-dhcp-parameters)'. |
-| **comment** (*string*; Default: ) | Short description of the option matcher. |
-| **disabled** (*yes \| no*; Default: **no**) | Whether an item is disabled |
-| **matching-type** (*exact \| substring*; Default: ) | Matching method: <br/><ul><li><em>exact </em>- option should match exactly the <em>value;</em></li><li><em>substring </em>- <em>value </em>can match anywhere in the option string — at the start, middle, or end.</li></ul> |
-| **name** (*string*; Default: ) | Descriptive name for the option matcher. |
-| **option-set** (*name \| none*; Default: **none**) | A custom set of DHCP options defined in the Option Sets menu. |
-| **server** (*string* \| *all*; Default: ) | Server name which serves the option matcher. |
-| **value** (*string*; Default: ) | A value that will be searched for in the option. <br/> Available data types for value are: <br/><ul><li>string;</li><li>HEX.</li></ul> |
+| **address-pool** (*string \| static-only*; Default: **static-only**) | IP 地址池，从中为客户端分配 IP 地址。若设为 **static-only**，则仅允许具有静态租约（在 lease 子菜单中添加）的客户端。 |
+| **code** (*integer:1..254*; Default: ) | DHCP 选项代码。所有代码可在 '[link](http://www.iana.org/assignments/bootp-dhcp-parameters)' 中查询。 |
+| **comment** (*string*; Default: ) | 选项匹配器的简短描述。 |
+| **disabled** (*yes \| no*; Default: **no**) | 项目是否已禁用 |
+| **matching-type** (*exact \| substring*; Default: ) | 匹配方式：<br/><ul><li><em>exact </em>- 选项应与 <em>value </em>完全匹配；</li><li><em>substring </em>- <em>value </em>可匹配选项字符串中的任意位置：开头、中间或结尾。</li></ul> |
+| **name** (*string*; Default: ) | 选项匹配器的描述性名称。 |
+| **option-set** (*name \| none*; Default: **none**) | 在 Option Sets 菜单中定义的自定义 DHCP 选项集。 |
+| **server** (*string* \| *all*; Default: ) | 为选项匹配器提供服务的服务器名称。 |
+| **value** (*string*; Default: ) | 将在选项中搜索的值。<br/> value 可用的数据类型包括：<br/><ul><li>string；</li><li>HEX。</li></ul> |
 
-#### Option matcher examples
+#### 选项匹配器示例 {#option-matcher-examples}
 
-Match *dhcp1* server clients by *exact* Vendor class identifier (DHCP option 60) and assign an address from the *pool1*:
+通过精确匹配（*exact*）Vendor class identifier（DHCP 选项 60）来匹配 *dhcp1* 服务器的客户端，并从 *pool1* 中分配地址：
 
 ```ros
 /ip/dhcp-server/matcher
 add address-pool=pool1 code=60 matching-type=exact name=test1 server=dhcp1 value=android-dhcp-11
 ```
 
-Match clients on all DHCP servers by *exact* Client Id (DHCP option 61) configured as hex value and assign address from the *pool2*:
+通过精确匹配（*exact*）Client Id（DHCP 选项 61，以十六进制值配置）来匹配所有 DHCP 服务器上的客户端，并从 *pool2* 中分配地址：
 
 ```ros
 /ip/dhcp-server/matcher
 add address-pool=pool2 code=61 matching-type=exact name=test2 server=all value=0x016c3b6bed8364
 ```
 
-Match *dhcp2* server clients *partially* by Hostname (DHCP option 12) and assign an address from the *pool3*:
+按 Hostname（DHCP option 12）对 *dhcp2* 服务器的客户端进行*部分*匹配，并从 *pool3* 分配地址：
 
 ```ros
 /ip/dhcp-server/matcher
 add address-pool=pool3 code=12 matching-type=substring name=test3 server=dhcp2 value=MikroTik
 ```
 
-### Configuration Examples {#configuration-examples-2}
+### 配置示例 {#configuration-examples-2}
 
-#### Setup
+#### 设置 {#setup}
 
-To simply configure a DHCP server you can use a `setup` command.
+如需简单配置 DHCP Server，可使用 `setup` 命令。
 
-First, you configure an IP address on the interface:
+首先，在接口上配置 IP 地址：
 
 ```ros
 [admin@MikroTik] > /ip/address/add address=192.168.88.1/24 interface=ether3 disabled=no
 ```
 
-Then you use `setup`, a command which will automatically ask for necessary parameters:
+然后使用 `setup`，该命令会自动询问所需参数：
 
 ```ros
 [admin@MikroTik] > /ip/dhcp-server/setup 
@@ -856,31 +854,31 @@ Select lease time
 lease time: 10m
 ```
 
-That is all. You have configured an active DHCP server.
+至此完成。您已配置好一个运行中的 DHCP Server。
 
-#### Manual configuration
+#### 手动配置 {#manual-configuration}
 
-To configure the DHCP server manually to respond to local requests you have to configure the following:
+要手动配置 DHCP Server 以响应本地请求，需要配置以下内容：
 
-- An **IP pool** for addresses to be given out. Make sure that your gateway/DHCP server address is not part of the pool.
+- 用于分配地址的 **IP 地址池**。确保网关/DHCP Server 地址不在该地址池中。
 
 ```ros
 /ip/pool/add name=dhcp_pool0 ranges=192.168.88.2-192.168.88.254
 ```
 
-- A **network** indicating subnets that DHCP-server will lease addresses from, among other information, like a gateway, DNS-server, NTP-server, DHCP options, etc.
+- 一个 **网络**，用于指明 DHCP Server 将从中租用地址的子网，以及网关、DNS 服务器、NTP 服务器、DHCP 选项等其他信息。
 
 ```ros
 /ip/dhcp-server/network/add address=192.168.88.0/24 dns-server=192.168.88.1 gateway=192.168.88.1
 ```
 
-- In our case, the device itself is serving as the gateway, so we'll add the **address** to the bridge interface:
+- 本例中，设备本身充当网关，因此将 **地址** 添加到网桥接口：
 
 ```ros
 /ip/address/add address=192.168.88.1/24 interface=bridge1 network=192.168.88.0
 ```
 
-- And finally, add **DHCP Server**, here we will add the previously created address **pool**, and specify on which **interface** the DHCP server should work.
+最后，添加 **DHCP Server**，在这里我们将添加之前创建的地址 **pool**，并指定 DHCP 服务器应在哪个 **interface** 上工作。
 
 ```ros
 /ip/dhcp-server/add address-pool=dhcp_pool0 disabled=no interface=bridge1 name=dhcp1
@@ -888,79 +886,79 @@ To configure the DHCP server manually to respond to local requests you have to c
 
 ## DHCPv6 Server
 
-### Summary {#summary-3}
+### 摘要 {#summary-3}
 
-**Standards:** `RFC 3315, RFC 3633`
+**标准：** `RFC 3315, RFC 3633`
 
-A single DUID is used for client and server identification; only IAID will vary between clients corresponding to their assigned interface.
+客户端和服务器标识使用同一个 DUID；只有 IAID 会因客户端而异，对应各自分配的接口。
 
-Client binding creates a dynamic pool with a timeout set to binding's expiration time (note that now dynamic pools can have a timeout), which will be updated every time the binding gets renewed.
+客户端绑定会创建一个动态池，其超时时间设置为绑定的到期时间（注意，现在动态池可以具有超时时间），该超时时间会在每次绑定续约时更新。
 
-When a client is bound to a prefix, the DHCP server adds routing information to know how to reach the assigned prefix.
+当客户端绑定到某个前缀时，DHCP Server 会添加路由信息，以便知道如何到达所分配的前缀。
 
-### General
+### 常规 {#general}
 
-**Sub-menu:** `/ipv6/dhcp-server`
+**子菜单：** `/ipv6/dhcp-server`
 
-This sub-menu lists and allows configuring DHCP-PD servers.
+该子菜单列出 DHCP-PD 服务器，并支持对其进行配置。
 
-### DHCPv6 Server Properties
+### DHCPv6 Server 属性 {#dhcpv6-server-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address-pool** (*enum \| static-only*; Default: **static-only**) | [IPv6 pool](/docs/cli-reference/ipv6/pool), from which to take an IPv6 address for the clients, pool prefix-length must be specified as /128. |
-| **prefix-pool (*enum \| static-only*; Default: static-only)** | [IPv6 pool](/docs/cli-reference/ipv6/pool), from which to take IPv6 prefixes for the clients. |
-| ****allow-dual-stack-queue****(*yes \| no*; Default:****yes****) | Creates a single simple queue entry for both IPv4 and IPv6 addresses, and uses the MAC address and DUID for identification. Requires IPv6 DHCP Server to have this option enabled as well to work properly. |
-| **address-lists** (*string*; Default:) | Comma-separated list of address-lists. Address or prefix issued by the server will be added to these lists. |
-| **binding-script** (*string*; Default: ) | A script that will be executed after binding is assigned or de-assigned. Internal "global" variables that can be used in the script:<ul><li>bindingBound - set to "1" if bound, otherwise set to "0"</li><li>bindingServerName - dhcp server name</li><li>bindingDUID - DUID</li><li>bindingAddress - active address</li><li>bindingPrefix - active prefix</li></ul> |
-| **dhcp-option** (*string*; Default: **none**) | Adds additional DHCP options from [option list](/docs/network-management/dhcp#dhcp-options-1). |
-| **insert-queue-before** (*bottom \| first \| name*; Default: **first**) | Specifies where to place dynamic simple queue entries for static DHCP leases with a rate-limit parameter set. |
-| **parent-queue** (*string \| none*; Default: **none**) | A dynamically created queue for this lease will be configured as a child queue of the specified parent queue. |
-| **preference** (*integer [0..255]*; Default: 255) | Defines the server priority level in client selection when multiple servers respond. |
-| **disabled** (*yes \| no*; Default: **no**) | Whether the DHCP-PD server participates in the prefix assignment process. |
-| **interface** (*string*; Default: ) | The interface on which the server will be running. |
-| **lease-time** (*time*; Default: **3d**) | The time that a client may use the assigned address. The client will try to renew this address after half of this time and will request a new address after the time limit expires. |
-| **rapid-commit (**yes \| no; Default: **yes)** | Enables a two-message exchange (Solicit and Reply) for quicker client configuration by skipping the standard four-message process. |
-| ****route-distance****(*integer [0..255]*; Default:**1**) | Specifies the distance to set for dynamically installed routes towards DHCPv6 clients. |
-| **use-radius** (*yes \| no \| accounting*; Default: **no**) | Whether to use a RADIUS server:<ul><li>no - do not use RADIUS;</li><li>yes - use RADIUS for accounting and lease;</li><li>accounting - use RADIUS for accounting only.</li></ul> |
-| ****use-reconfigure****(*yes \| no*; Default: **no**) | Allows the server to send Reconfigure messages to clients, prompting them to renew or update their configuration without waiting for their lease to expire. |
-| **name** (*string*; Default: ) | Reference name |
-| **address-lists** (*string*; Default: **none**) | Address list to which the address will be added if the lease is bound. |
-| **ignore-ia-na-bindings** (*yes \| no*; Default: **no**) | Does not reply to DHCPv6 address requests and processes only prefixes. Without this setting, even if the server does not have address-pool configured, it has to respond to the client that there is no address available for the client. That can lead to the situation when DHCPv6 client requests address and prefix in a loop. |
+| **address-pool** (*enum \| static-only*; Default: **static-only**) | [IPv6 pool](/docs/cli-reference/ipv6/pool)，用于为客户端获取 IPv6 地址；pool 的 prefix-length 必须指定为 /128。 |
+| **prefix-pool (*enum \| static-only*; Default: static-only)** | [IPv6 pool](/docs/cli-reference/ipv6/pool)，用于为客户端获取 IPv6 前缀。 |
+| ****allow-dual-stack-queue****(*yes \| no*; Default:****yes****) | 为 IPv4 和 IPv6 地址创建单个 simple queue 条目，并使用 MAC 地址和 DUID 进行标识。需要 IPv6 DHCP Server 也启用此选项才能正常工作。 |
+| **address-lists** (*string*; Default:) | 以逗号分隔的 address-list 列表。服务器下发的地址或前缀将添加到这些列表中。 |
+| **binding-script** (*string*; Default: ) | 在绑定被分配或取消分配后执行的脚本。可在脚本中使用的内部“全局”变量：<ul><li>bindingBound - 如果已绑定则设为“1”，否则设为“0”</li><li>bindingServerName - dhcp server 名称</li><li>bindingDUID - DUID</li><li>bindingAddress - 活动地址</li><li>bindingPrefix - 活动前缀</li></ul> |
+| **dhcp-option** (*string*; Default: **none**) | 从[选项列表](/docs/network-management/dhcp#dhcp-options-1)中添加其他 DHCP 选项。 |
+| **insert-queue-before** (*bottom \| first \| name*; Default: **first**) | 指定将带有 rate-limit 参数的静态 DHCP 租约的动态 simple queue 条目放置在何处。 |
+| **parent-queue** (*string \| none*; Default: **none**) | 为此租约动态创建的队列将配置为指定父队列的子队列。 |
+| **preference** (*integer [0..255]*; Default: 255) | 定义多个服务器响应时客户端选择中的服务器优先级。 |
+| **disabled** (*yes \| no*; Default: **no**) | DHCP-PD 服务器是否参与前缀分配过程。 |
+| **interface** (*string*; Default: ) | 服务器运行所在的接口。 |
+| **lease-time** (*time*; Default: **3d**) | 客户端可使用所分配地址的时间。客户端将在该时间过半后尝试续租此地址，并在时间限制到期后请求新地址。 |
+| **rapid-commit (**yes \| no; Default: **yes)** | 启用双消息交换（Solicit 和 Reply），跳过标准的四消息过程，从而更快地完成客户端配置。 |
+| ****route-distance****(*integer [0..255]*; Default:**1**) | 指定为指向 DHCPv6 客户端的动态安装路由设置的距离。 |
+| **use-radius** (*yes \| no \| accounting*; Default: **no**) | 是否使用 RADIUS 服务器：<ul><li>no - 不使用 RADIUS；</li><li>yes - 将 RADIUS 用于计费和租约；</li><li>accounting - 仅将 RADIUS 用于计费。</li></ul> |
+| ****use-reconfigure****(*yes \| no*; Default: **no**) | 允许服务器向客户端发送 Reconfigure 消息，提示其续租或更新配置，而无需等待租约到期。 |
+| **name** (*string*; Default: ) | 引用名称 |
+| **address-lists** (*string*; Default: **none**) | 租约绑定后，地址将添加到的 address-list。 |
+| **ignore-ia-na-bindings** (*yes \| no*; Default: **no**) | 不回复 DHCPv6 地址请求，仅处理前缀。如果不设置此项，即使服务器未配置 address-pool，也必须向客户端回应没有可用地址。这可能导致 DHCPv6 客户端循环请求地址和前缀。 |
 
-#### Read-only Properties {#read-only-properties-3}
+#### 只读属性 {#read-only-properties-3}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | **dynamic** (*yes \| no*) |  |
 | **invalid** (*yes \| no*) |  |
 
 ### Bindings
 
-**Sub-menu:** `/ipv6/dhcp-server/binding`
+**子菜单：** `/ipv6/dhcp-server/binding`
 
-DUID is used only for dynamic bindings, so if it changes then the client will receive a different prefix than previously.
+DUID 仅用于动态绑定，因此一旦 DUID 发生变化，客户端将收到与之前不同的前缀。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **address** (*IPv6 prefix*; Default: ) | IPv6 prefix that will be assigned to the client |
-| **allow-dual-stack-queue** (*yes \| no*; Default: **yes**) | Creates a single simple queue entry for both IPv4 and IPv6 addresses, uses the MAC address and DUID for identification. Requires IPv4 DHCP Server to have this option enabled as well to work properly. |
-| **comment** (*string*; Default: ) | Short description of an item. |
-| **disabled** (*yes \| no*; Default: **no**) | Whether an item is disabled |
-| **dhcp-option** (*string*; Default: ) | Adds additional DHCP options from the option list. |
-| **life-time** (*time*; Default: **3d**) | The time period after which binding expires. |
-| **duid** (*hex string*; Default: ) | DUID value. Should be specified only in hexadecimal format. |
-| **iaid** (*integer [0..4294967295]*; Default: ) | Identity Association Identifier, part of the Client ID. |
-| **prefix-pool** (*string*; Default: ) | Prefix pool that is being advertised to the DHCPv6 Client. |
-| **rate-limit** (*integer[/integer] [integer[/integer] [integer[/integer] [integer[/integer]]]]*; Default: ) | Adds a dynamic simple queue to limit IP's bandwidth to a specified rate. Requires the lease to be static. Format is: rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time]]]]. All rates should be numbers with optional 'k' (1,000s) or 'M' (1,000,000s). If tx-rate is not specified, rx-rate is used as tx-rate too. Same goes for tx-burst-rate and tx-burst-threshold and tx-burst-time. If both rx-burst-threshold and tx-burst-threshold are not specified (but burst-rate is specified), rx-rate and tx-rate are used as burst thresholds. If both rx-burst-time and tx-burst-time are not specified, 1s is used as default. |
-| **server** (*string \| all*; Default: **all**) | Name of the server. If set to **all**, then binding applies to all created DHCP-PD servers. |
+| **address** (*IPv6 prefix*; Default: ) | 将分配给客户端的 IPv6 前缀 |
+| **allow-dual-stack-queue** (*yes \| no*; Default: **yes**) | 为 IPv4 和 IPv6 地址创建一个简单队列条目，使用 MAC 地址和 DUID 进行标识。需要 IPv4 DHCP Server 也启用此选项才能正常工作。 |
+| **comment** (*string*; Default: ) | 条目的简短描述。 |
+| **disabled** (*yes \| no*; Default: **no**) | 条目是否禁用 |
+| **dhcp-option** (*string*; Default: ) | 从选项列表中添加额外的 DHCP 选项。 |
+| **life-time** (*time*; Default: **3d**) | 经过该时间段后绑定过期。 |
+| **duid** (*hex string*; Default: ) | DUID 值。只能以十六进制格式指定。 |
+| **iaid** (*integer [0..4294967295]*; Default: ) | 身份关联标识符，客户端 ID 的一部分。 |
+| **prefix-pool** (*string*; Default: ) | 向 DHCPv6 客户端通告的前缀池。 |
+| **rate-limit** (*integer[/integer] [integer[/integer] [integer[/integer] [integer[/integer]]]]*; Default: ) | 添加一个动态简单队列，将 IP 的带宽限制为指定速率。要求租约为静态。格式为：rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time]]]]。所有速率均应为数字，可带可选的 'k'（千）或 'M'（百万）后缀。如果未指定 tx-rate，则 rx-rate 也用作 tx-rate。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。如果 rx-burst-threshold 和 tx-burst-threshold 均未指定（但指定了 burst-rate），则将 rx-rate 和 tx-rate 用作突发阈值。如果 rx-burst-time 和 tx-burst-time 均未指定，则默认使用 1s。 |
+| **server** (*string \| all*; Default: **all**) | 服务器名称。如果设置为 **all**，则绑定应用于所有已创建的 DHCP-PD 服务器。 |
 | ia-type  | |
 | address-lists  | |
 | insert-queue-before  | |
 | parent-queue  | |
 | queue-type  | |
 
-## Read-only properties {#read-only-properties-4}
+## 只读属性 {#read-only-properties-4}
 
 | Property | Description |
 | :-- | :-- |

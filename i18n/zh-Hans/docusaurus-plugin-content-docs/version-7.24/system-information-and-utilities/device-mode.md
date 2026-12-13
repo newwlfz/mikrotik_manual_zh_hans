@@ -1,11 +1,11 @@
 ---
 title: "Device-mode"
-description: 'The device-mode feature restricts router access and limits configuration options to enhance security, available in advanced, home, basic, or ros modes depending on device type and RouterOS version. Changes require physical confirmation via power cycle or button press, with limited update attempts to prevent unauthorized mode changes.'
+description: "Device-mode 功能可限制对路由器的访问并限制配置选项，以增强安全性；根据设备类型和 RouterOS 版本，可使用 advanced、home、basic 或 ros 模式。更改模式需要通过断电重启或按下按钮进行物理确认，且更新尝试次数有限，以防止未经授权的模式更改。"
 tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/device-mode
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:07:17.937Z"
+translated_at: "2026-12-13T23:10:54.023Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -87,7 +87,7 @@ translation_source: "llm"
 
 ## 可用的 device-mode 模式 {#available-device-mode-modes}
 
-There are four device modes available for configuration (mode=advanced is the default one), each mode has a subset of features that are not allowed when it is used. Note that there is no mode that has all features enabled. Certain features need to be enabled even if you have "advanced" mode enabled. ROSE device-mode is very similar to advanced mode, but it is made for RDS and similar devices with a wider option to use disks, therefore supporting container installations from the factory. See section "Feature clarification" for more details about what each option means. So, as per the below table it can be seen that "traffic-gen, container, partitions, routerboard" features are always disabled, unless specifically enabled by the admin user.
+共有四种可用于配置的设备模式（mode=advanced 为默认模式），每种模式都有一组在使用时不允许的功能。请注意，没有任何一种模式会启用所有功能。即使已启用“advanced”模式，某些功能仍需启用。ROSE device-mode 与 advanced 模式非常相似，但它是为 RDS 及类似设备而设计的，这类设备具有更广泛的磁盘使用选项，因此出厂即支持 container 安装。有关各选项含义的更多详细信息，请参阅“功能说明”一节。因此，从下表可以看出，“traffic-gen、container、partitions、routerboard”功能始终处于禁用状态，除非管理员用户明确启用。
 
 | **功能 / 属性** | **Home** | **Basic** | **Advanced** | **ROSE** |
 | :-- | :-- | :-- | :-- | :-- |
@@ -111,28 +111,28 @@ There are four device modes available for configuration (mode=advanced is the de
 | **Traffic Generator** (/tool/traffic-gen) | No | No | No | No |
 | **ZeroTier** (`zerotier`) | No | No | Yes | Yes |
 
-## List of available properties
+## 可用属性列表 {#list-of-available-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **scheduler, socks, fetch, pptp, l2tp, bandwidth-test, traffic-gen, sniffer, ipsec, romon, proxy, hotspot, smb, email, zerotier, container, install-any-version****, partitions, routerboard** (*yes \| no*) | The list of available features, which can be controlled with the **device-mode** option. See section "Feature clarification" for more details about what each option means. |
-| **activation-timeout** (default: **5m**); | The reset button or power off activation timeout can be set in the range 00:00:10 .. 1d00:00:00. If the reset button is not pressed (or cold reboot is not performed) during this interval, the update will be canceled. |
-| **flagging-enabled** (*yes \| no*; Default: **yes**) | The device will perform configuration analysis and if traces of suspicious code are found, flagged mode will be triggered, setting **flagged=yes**, enabling restrictions described in the **flagged=yes**. See the "[Flagged status](/docs/system-information-and-utilities/device-mode#flagged-status)" paragraph. |
-| **flagged** (*yes \| no*; Default: **no**) | RouterOS employs various mechanisms to detect tampering with its system files. If the system has detected unauthorized access to RouterOS, the status "flagged" is set to yes. If "flagged" is set to yes, for your safety, certain limitations are put in place. See the chapter below for more information. |
-| **mode:** (basic, home, advanced, ros; default: **advanced**); | Allows choosing from available modes that will limit device functionality. By default, <strong>advanced</strong> mode allows options except<strong>traffic-gen, container, partitions,</strong><strong>install-any-version</strong>**, routerboard.** So to use these features, you will need to turn it on by performing a device-mode update. <br/> By default, <strong>home</strong> mode disables the following features: <strong>scheduler, socks, fetch, bandwidth-test, traffic-gen, sniffer, romon, proxy, hotspot, email, zerotier, container,</strong><strong>install-any-version</strong>**, partitions, routerboard.** |
+| **scheduler, socks, fetch, pptp, l2tp, bandwidth-test, traffic-gen, sniffer, ipsec, romon, proxy, hotspot, smb, email, zerotier, container, install-any-version****, partitions, routerboard** (*yes \| no*) | 可用功能列表，可通过 **device-mode** 选项进行控制。有关各选项含义的更多详细信息，请参阅“功能说明”一节。 |
+| **activation-timeout** (default: **5m**); | 复位按钮或关机激活超时可设置为 00:00:10 .. 1d00:00:00 范围内的值。如果在此时间间隔内未按下复位按钮（或未执行冷重启），则更新将被取消。 |
+| **flagging-enabled** (*yes \| no*; Default: **yes**) | 设备将执行配置分析；如果发现可疑代码的痕迹，将触发 flagged 模式，设置 **flagged=yes**，并启用 **flagged=yes** 中所述的限制。请参阅“[已标记状态](/docs/system-information-and-utilities/device-mode#flagged-status)”段落。 |
+| **flagged** (*yes \| no*; Default: **no**) | RouterOS 采用多种机制来检测其系统文件是否被篡改。如果系统检测到对 RouterOS 的未经授权访问，状态“flagged”将设置为 yes。如果“flagged”设置为 yes，为保障安全，将实施某些限制。详情请参阅下文。 |
+| **mode:** (basic, home, advanced, ros; default: **advanced**); | 允许从可用模式中进行选择，这些模式将限制设备功能。默认情况下，<strong>advanced</strong> 模式允许除 <strong>traffic-gen, container, partitions,</strong><strong>install-any-version</strong>**, routerboard.** 之外的选项。因此，要使用这些功能，需要通过执行 device-mode 更新来启用它们。<br/> 默认情况下，<strong>home</strong> 模式禁用以下功能：<strong>scheduler, socks, fetch, bandwidth-test, traffic-gen, sniffer, romon, proxy, hotspot, email, zerotier, container,</strong><strong>install-any-version</strong>**, partitions, routerboard.** |
 
-More specific control over the available features is possible. Each of the features controlled by device-mode can be specifically turned on or off.
+可以对可用功能进行更具体的控制。device-mode 控制的每个功能都可以单独开启或关闭。
 
-For instance **scheduler** won't allow performing any action in the `/system/scheduler`. The used device-mode disables all listed features, for instance, if **mode**=home is used, but **zerotier** is required for your setup, a device-mode update `/system/device-mode/update` zerotier=yes will be required with physical access to the device to push the button or cut the power.
+例如，**scheduler** 不允许在 `/system/scheduler` 中执行任何操作。所使用的 device-mode 会禁用所有列出的功能，例如，如果使用 **mode**=home，但你的设置需要 **zerotier**，则需要通过物理接触设备来按下按钮或切断电源，以完成 device-mode 更新 `/system/device-mode/update` zerotier=yes。
 
-#### Advanced example of changing device-mode
+#### 更改 device-mode 的高级示例 {#advanced-example-of-changing-device-mode}
 
 ```ros
 [admin@MikroTik] > /system/device-mode/update mode=home email=yes
 [admin@MikroTik] > /system/device-mode/update mode=advanced zerotier=no
 ```
 
-If the update command specifies any of the mode parameters, this update replaces the entire device-mode configuration. In this case, all "per-feature" settings will be lost, except those specified with this command. For instance:
+如果 update 命令指定了任何 mode 参数，则此更新将替换整个 device-mode 配置。在这种情况下，除该命令指定的设置外，所有“per-feature”设置都将丢失。例如：
 
 ```ros
 [admin@MikroTik] > /system/device-mode/update mode=home email=yes fetch=yes
@@ -148,7 +148,7 @@ If the update command specifies any of the mode parameters, this update replaces
 
 ```
 
-We see that fetch = yes and email = yes are missing, as they were overridden with the mode change. However, specifying only "per-feature" settings will change only those:
+可以看到，fetch = yes 和 email = yes 缺失，因为它们被 mode 的更改覆盖了。但是，仅指定“per-feature”设置时，只会更改这些设置：
 
 ```ros
 [admin@MikroTik] > /system/device-mode/update hotspot=no
@@ -159,7 +159,7 @@ We see that fetch = yes and email = yes are missing, as they were overridden wit
   hotspot: no
 ```
 
-If the feature is disabled, an error message is displayed for interactive commands:
+如果功能已禁用，交互式命令会显示错误消息：
 
 ```ros
 [admin@MikroTik] > /system/device-mode/print config
@@ -170,7 +170,7 @@ If the feature is disabled, an error message is displayed for interactive comman
 failure: not allowed by device-mode
 ```
 
-However, it is possible to add the configuration to a disabled feature, but there will be a comment showing the disabled feature in the device-mode:
+不过，仍可将配置添加到已禁用的功能，但 device-mode 中会显示一条注释，指明该功能已禁用：
 
 ```ros
 [admin@MikroTik] > /ip/hotspot/add interface=ether1 
@@ -182,20 +182,20 @@ Columns: NAME, INTERFACE, PROFILE, IDLE-TIMEOUT
 0 X hotspot1  ether1     default  5m          
 ```
 
-## Feature clarification
+## 功能说明 {#feature-clarification}
 
-| Feature | Clarification of which menus become unavailable to change |
+| 功能 | 关于哪些菜单将不可更改的说明 |
 | :-- | :-- |
 | [bandwidth-test](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) | <em><code>/tool/bandwidth-test</code></em><em><code>/tool/bandwidth-server</code></em><br/><em><code>/tool/speed-test</code></em> |
-| [routerboard](/docs/hardware/routerboard) | *`/system/routerboard/settings`* (except auto-upgrade option) |
-| [container](/docs/containers) | all container functionality |
-| install-any-version | RouterOS will no longer allow you to install RouterOS version below versions listed under the "allowed-versions" attribute. |
+| [routerboard](/docs/hardware/routerboard) | *`/system/routerboard/settings`*（auto-upgrade 选项除外） |
+| [container](/docs/containers) | 所有 Container 功能 |
+| install-any-version | RouterOS 将不再允许安装低于“allowed-versions”属性所列版本的 RouterOS 版本。 |
 | [email](/docs/system-information-and-utilities/e-mail) | *`/tool/e-mail`* |
 | [fetch](/docs/system-information-and-utilities/fetch) | *`/tool/fetch`* |
 | [hotspot](/docs/authentication-authorization-accounting/hotspot-captive-portal) | *`/ip/hotspot`* |
 | [ipsec](/docs/virtual-private-networks/ipsec) | *`/ip/ipsec`* |
 | [l2tp](/docs/virtual-private-networks/l2tp) | <em><code>/interface/l2tp-server</code></em><br/><em><code>/interface/l2tp-client</code></em> |
-| [partitions](/docs/system-information-and-utilities/partitions) | <em>/partitions</em><br/> does not allow changing the count of partitions. If your router is unable to boot, it will still be able to boot into your other partitions. No restriction for crash recovery. |
+| [partitions](/docs/system-information-and-utilities/partitions) | <em>/partitions</em><br/> 不允许更改分区数量。如果路由器无法启动，仍可启动到其他分区。崩溃恢复不受限制。 |
 | [pptp](/docs/virtual-private-networks/pptp) | <em><code>/interface/pptp-server</code></em><br/><em><code>/interface/pptp-client</code></em> |
 | [proxy](/docs/network-management/proxy) | *`/ip/proxy`* |
 | [romon](/docs/management-tools/romon) | *`/tool/romon`* |
@@ -206,15 +206,15 @@ Columns: NAME, INTERFACE, PROFILE, IDLE-TIMEOUT
 | [traffic-gen](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) | <em><code>/tool/traffic-generator</code></em><br/><em><code>/tool/flood-ping</code></em><br/><em><code>/tool/ping-speed</code></em> |
 | [zerotier](/docs/virtual-private-networks/zerotier) | */zerotier* |
 
-## Allowed versions
+## 允许的版本 {#allowed-versions}
 
-Device mode lists in its parameters an argument called "allowed-versions". This is a list of versions which MikroTik considers as secure and which do not include any serious vulnerabilities which could be used by an attacker.
+Device mode 的参数列表中包含一个名为“allowed-versions”的参数。该列表由 MikroTik 认为安全、且不包含任何可被攻击者利用的严重漏洞的版本组成。
   
-This setting does not depend on the installed RouterOS version and works as a separate protection layer, in order to disallow an attacker to downgrade version step-by-step to reach any known vulnerable RouterOS release. When you upgrade RouterOS to a release where a newer "allowed-versions" list is available, the oldest list will be overwritten. If you downgrade RouterOS, "allowed-versions" list will not change and will remain updated to the latest list. The list is ignored, if device-mode "install-any-version" is enabled.
+此设置不依赖于已安装的 RouterOS 版本，而是作为单独的保护层运行，以防止攻击者逐步降级版本，从而触达任何已知存在漏洞的 RouterOS 版本。当您将 RouterOS 升级到提供较新“allowed-versions”列表的版本时，最旧的列表将被覆盖。如果降级 RouterOS，“allowed-versions”列表不会改变，并会保持为最新列表。如果 device-mode 的“install-any-version”已启用，则忽略该列表。
 
-## Flagged status
+## 标记状态 {#flagged-status}
 
-Along with the device-mode feature, RouterOS now can analyze the whole configuration at system startup, to determine if there are any signs of unauthorized access to your router. If suspicious configuration is detected, the suspicious configuration will be disabled and the **flagged** parameter will be set to "yes". The device now has a Flagged state and enforces certain limitations.
+除 device-mode 功能外，RouterOS 现在还可在系统启动时分析整个配置，以确定是否存在任何未经授权访问路由器的迹象。如果检测到可疑配置，该可疑配置将被禁用，并将 **flagged** 参数设置为“yes”。设备现在具有 Flagged 状态，并会实施某些限制。
 
 ```ros
 [admin@MikroTik] > /system/device-mode/print 
@@ -223,11 +223,11 @@ Along with the device-mode feature, RouterOS now can analyze the whole configura
 ...
 ```
 
-If the system has this flagged status, the current configuration works, but it is not possible to perform the following actions:
+如果系统处于该 flagged 状态，当前配置仍可正常工作，但无法执行以下操作：
   
-bandwidth-test, traffic-generator, sniffer, as well as configuration actions that enable or create new configuration entries (it will still be possible to disable or delete them) for the following programs: *system scheduler, SOCKS proxy, pptp, l2tp, ipsec, proxy, smb*.  
+bandwidth-test、traffic-generator、sniffer，以及为以下程序启用或创建新配置项的操作（仍可禁用或删除这些配置项）：*system scheduler、SOCKS proxy、pptp、l2tp、ipsec、proxy、smb*。  
   
-When performing the aforementioned actions while the router has the flagged state, you will receive an error message:
+当路由器处于 flagged 状态时执行上述操作，将收到错误消息：
 
 ```ros
 [admin@MikroTik] > /tool/sniffer/quick 
@@ -236,10 +236,10 @@ failure: configuration flagged, check all router configuration for unauthorized 
 failure: configuration flagged, check all router configuration for unauthorized changes and update device-mode
 ```
 
-To exit the flagged state, you must perform the command "/system/device-mode/update flagged=no". The system will ask you to either press a button, or issue a hard reboot (cut power physically or do a hard reboot of the virtual machine).
+要退出 flagged 状态，必须执行命令“/system/device-mode/update flagged=no”。系统将要求您按下按钮，或执行硬重启（物理断开电源，或对虚拟机执行硬重启）。
   
-**Important!** Although the system has disabled any malicious looking rules, which triggered the flagged state, it is crucial to inspect all of your configuration for other unknown things, before exiting the flagged state. If your system has been flagged, assume that your system has been compromised and do a full audit of all settings before re-enabling the system for use. After completing the audit, change all the system passwords and upgrade to the latest RouterOS version.
+**重要！** 尽管系统已禁用所有看似恶意的规则（这些规则触发了 flagged 状态），但在退出 flagged 状态之前，务必检查整个配置中是否存在其他未知内容。如果系统已被标记为 flagged，请假定系统已遭入侵，并在重新启用系统投入使用之前对所有设置进行全面审计。完成审计后，更改所有系统密码，并升级到最新的 RouterOS 版本。
 
 :::warning
-Starting from RouterOS version 7.17, device-mode restricts SwOS/RouterOS transition for dual-boot; in order to enable: `/system/device-mode/update` routerboard=yes
+从 RouterOS 7.17 版本开始，device-mode 会限制双系统的 SwOS/RouterOS 切换；如需启用：`/system/device-mode/update` routerboard=yes
 :::
