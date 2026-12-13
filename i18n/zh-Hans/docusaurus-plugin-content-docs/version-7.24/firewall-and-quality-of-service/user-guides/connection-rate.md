@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/user-guides/connection-rate
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "连接速率"
-translated_at: "2026-12-13T08:43:16.703Z"
+translated_at: "2026-12-13T09:10:41.076Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -73,7 +73,7 @@ add name=heavy_download parent=download limit-at=2M max-limit=6M packet-mark=hea
 
 请注意，一旦“重”连接的优先级较低且队列达到 max-limit，“重”连接就会降速，connection-rate 也会降低。这将导致其优先级变为更高，该连接在短时间内能够获得更多流量；当 connection-rate 再次升高时，又会再次导致优先级变为更低。为避免这种情况，必须确保“重”连接一经检测到，就始终标记为“重”连接。
 
-#### IP Firewall mangle
+#### IP 防火墙 mangle {#ip-firewall-mangle}
 
 该规则将确保“重”连接保持为“重”连接，并对其余连接使用默认连接标记：
 

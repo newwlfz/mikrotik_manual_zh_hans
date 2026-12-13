@@ -1,102 +1,103 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T084316Z-a21460",
- "started_at": "2026-12-13T08:43:16.905Z",
- "started_ms": 1797151396905,
+ "run_id": "20261213T091041Z-87ff06",
+ "started_at": "2026-12-13T09:10:41.311Z",
+ "started_ms": 1797153041311,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797152896905,
- "deadline": "2026-12-13T09:08:16.905Z",
+ "deadline_ms": 1797154541311,
+ "deadline": "2026-12-13T09:35:41.311Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T09:07:16.904Z",
- "stopped_ms": 1797152836904,
- "elapsed_ms": 1439999,
- "headroom_ms": 60001,
+ "finished_at": "2026-12-13T09:34:41.311Z",
+ "stopped_ms": 1797154481311,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "getting-started/configuration-management/default-configurations.md",
-  "page_index": 50
+  "file_rel": "getting-started/installation-and-upgrade/packages.md",
+  "page_index": 51
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
-  "docs-7.24/authentication-authorization-accounting/radius.md",
-  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
+  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
-  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/developer-guides/api.md",
-  "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
+  "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/firewall-and-quality-of-service/packet-flow-in-routeros.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/firewall-and-quality-of-service/firewall.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/queue-burst.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-size.md",
   "docs-7.24/bridging-and-switching.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-types.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/queue-burst.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/connection-rate.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/ddos-protection.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/firewall-and-quality-of-service.md",
-  "docs-7.24/getting-started/configuration-management/backup.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "docs-7.24/firewall-and-quality-of-service/queues.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/aws.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hetzner.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/getting-started/configuration-management.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
   "docs-7.24/getting-started/first-time-configuration.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/virtualbox.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md"
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/vultr.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/x86-installation.md",
+  "docs-7.24/getting-started/installation-and-upgrade/netinstall/netinstall-linux.md",
+  "docs-7.24/getting-started/installation-and-upgrade/netinstall/netinstall-package.md",
+  "docs-7.24/getting-started/installation-and-upgrade/netinstall.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/getting-started/installation-and-upgrade/upgrade-server.md",
+  "docs-7.24/getting-started/installation-and-upgrade/netinstall/netinstall-windows.md",
+  "docs-7.24/getting-started/installation-and-upgrade.md",
+  "docs-7.24/getting-started/installation-and-upgrade/routerboot.md",
+  "docs-7.24/getting-started/installation-and-upgrade/upgrade.md",
+  "docs-7.24/getting-started/installation-and-upgrade/packages.md"
  ],
- "completed_pages": 50,
+ "completed_pages": 51,
  "pending": {
-  "blocks": 59033,
-  "titles": 1345,
-  "labels": 399,
-  "descriptions": 976,
-  "pages": 3638,
-  "units": 61753,
+  "blocks": 58736,
+  "titles": 1330,
+  "labels": 388,
+  "descriptions": 963,
+  "pages": 3630,
+  "units": 61417,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 364,
+    "titles": 363,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 332,
+    "titles": 331,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 9125,
-    "titles": 246,
-    "sidebar_labels": 158,
-    "descriptions": 236
+    "blocks": 8828,
+    "titles": 233,
+    "sidebar_labels": 147,
+    "descriptions": 223
    },
    "hardware": {
     "blocks": 13111,
@@ -10152,7 +10153,7 @@
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/netinstall.md",
     "blocks": 20,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21696,7 +21697,7 @@
     "section": "docs-7.25",
     "path": "getting-started/installation-and-upgrade/netinstall.md",
     "blocks": 19,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23839,7 +23840,7 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/queue-size.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23863,14 +23864,6 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/user-guides/connection-rate.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -23895,10 +23888,10 @@
    {
     "section": "docs-7.24",
     "path": "getting-started/configuration-management/default-configurations.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 9,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -23919,10 +23912,10 @@
    {
     "section": "docs-7.24",
     "path": "getting-started/first-time-configuration.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -23944,78 +23937,30 @@
     "section": "docs-7.24",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/virtualbox.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/vultr.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "getting-started/installation-and-upgrade/install/chr-installation.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "getting-started/installation-and-upgrade/install/x86-installation.md",
-    "blocks": 17,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/netinstall/netinstall-linux.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/netinstall/netinstall-package.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/netinstall/netinstall-windows.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/netinstall.md",
-    "blocks": 19,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "getting-started/installation-and-upgrade/packages.md",
-    "blocks": 31,
+    "blocks": 10,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24023,23 +23968,15 @@
    {
     "section": "docs-7.24",
     "path": "getting-started/installation-and-upgrade/routerboot.md",
-    "blocks": 26,
+    "blocks": 9,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/upgrade-server.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "getting-started/installation-and-upgrade/upgrade.md",
-    "blocks": 37,
+    "blocks": 29,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24047,10 +23984,10 @@
    {
     "section": "docs-7.24",
     "path": "getting-started/installation-and-upgrade.md",
-    "blocks": 1,
-    "title": true,
+    "blocks": 0,
+    "title": false,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -29233,26 +29170,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 348,
-  "shard_entries": 6382,
-  "merged_entries": 6344
+  "shard_files": 356,
+  "shard_entries": 6708,
+  "merged_entries": 6668
  },
  "counts": {
-  "translated": 431,
-  "llm_translated": 425,
-  "tm_reused": 6,
-  "titles": 18,
-  "labels": 17,
+  "translated": 302,
+  "llm_translated": 288,
+  "tm_reused": 14,
+  "titles": 13,
+  "labels": 11,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T081236Z-7c8656",
+  "run_id": "20261213T084316Z-a21460",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T08:12:36.789Z",
-  "finished_at": "2026-12-13T08:36:36.789Z",
+  "started_at": "2026-12-13T08:43:16.905Z",
+  "finished_at": "2026-12-13T09:07:16.904Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 267,
-  "tm_merged_entries": 5881
+  "translated": 431,
+  "tm_merged_entries": 6344
  }
 }

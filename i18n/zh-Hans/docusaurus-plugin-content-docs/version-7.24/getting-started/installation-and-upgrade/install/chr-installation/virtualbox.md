@@ -1,16 +1,17 @@
 ---
-title: "CHR: VirtualBox Installation"
-description: 'This page provides a step-by-step guide for installing MikroTik RouterOS Cloud Hosted Router (CHR) in VirtualBox, covering VM creation, configuration, and initial setup with login instructions.'
+title: "CHR：VirtualBox 安装"
+description: "本页提供在 VirtualBox 中安装 MikroTik RouterOS Cloud Hosted Router (CHR) 的分步指南，涵盖虚拟机创建、配置以及带登录说明的初始设置。"
 tags:
   - 'virtualbox'
   - 'routeros-configuration'
   - 'network-adapters'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation/virtualbox
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:43:16.703Z"
+translated_at: "2026-12-13T09:10:41.076Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "CHR：VirtualBox 安装"
 ---
 
 ## CHR VirtualBox 安装视频 {#chr-virtualbox-installation-video}
@@ -42,72 +43,72 @@ translation_source: "llm"
 
 ## 步骤 2：配置内存大小 {#step-2-configure-memory-size}
 
-- Allocate at least **512 MB RAM** (RouterOS 7 minimum requirement)
-- Assign the desired number of CPUs
+- 至少分配 **512 MB RAM**（RouterOS 7 的最低要求）
+- 分配所需数量的 CPU
 
 ![](/img/4e95cf301fba533d.png)
 
-## Step 3: Add a Virtual Hard Disk
+## 第 3 步：添加虚拟硬盘 {#step-3-add-a-virtual-hard-disk}
 
-- Select **Use an Existing Virtual Hard Disk File**
-- Choose the downloaded `.vdi` image
+- 选择 **Use an Existing Virtual Hard Disk File**
+- 选择已下载的 `.vdi` 镜像
 
 ![](/img/dd215579bb02c177.png)
 
-Click **Finish** to create the VM.
+单击 **Finish** 创建虚拟机。
 
-## Step 4: Configure Virtual Machine Settings
+## 第 4 步：配置虚拟机设置 {#step-4-configure-virtual-machine-settings}
 
-Select the VM → click **Settings**
+选择虚拟机 → 点击 **Settings**
 
 ![](/img/0fc6a478e46dae13.png)
 
-### System
+### 系统 {#system}
 
-- Disable **Floppy** and **Optical** from boot order
+- 在启动顺序中禁用 **Floppy** 和 **Optical**
 
 ![](/img/10efb5ed4436b0bf.png)
 
 ### Processor
 
-- Set the desired number of CPUs
+- 设置所需的 CPU 数量
 
 ### Network
 
-- Adapter 1:
-  - Enable network adapter
-  - Attach to **Bridged Adapter** or **NAT** (depending on your setup)
+- 适配器 1：
+  - 启用网络适配器
+  - 连接到 **Bridged Adapter** 或 **NAT**（取决于你的配置）
 
 ![](/img/a9efaeab9a73ba15.png)
 
-## Step 5: Start the Virtual Machine
+## 步骤 5：启动虚拟机 {#step-5-start-the-virtual-machine}
 
-- Click **Start** to boot the VM
+- 点击 **Start** 启动虚拟机
 
 ![](/img/38b5dcfb21bfadc3.png)
 
-- Login credentials:
-  - Username: `admin`
-  - Password: *(empty, set immediately after first login)*
+- 登录凭据：
+  - 用户名：`admin`
+  - 密码：*（为空，首次登录后立即设置）*
 
 ![](/img/c90c90493a21cb3c.png)
 
 ## Congratulations
 
-You have successfully installed MikroTik CHR on VirtualBox.
+您已在 VirtualBox 上成功安装 MikroTik CHR。
 
-You can now proceed with initial RouterOS configuration using the console, WinBox, or WebFig.
+现在，您可以通过控制台、WinBox 或 WebFig 进行 RouterOS 的初始配置。
 
-## Supported Network and Disk Interfaces
+## 支持的网络与磁盘接口 {#supported-network-and-disk-interfaces}
 
-### Network Adapters
+### 网络适配器 {#network-adapters}
 
 - E1000
 - RTL8139
-- Virtio (paravirtual)
+- Virtio（半虚拟化）
 
-### Disk Controllers
+### 磁盘控制器 {#disk-controllers}
 
 - IDE
 
-> **Warning:** Avoid using the E1000 network adapter unless no better synthetic or paravirtualized option is available. Virtio provides better performance on VirtualBox.
+> **警告：** 除非没有更好的合成或半虚拟化选项，否则请避免使用 E1000 网络适配器。在 VirtualBox 上，Virtio 可提供更好的性能。

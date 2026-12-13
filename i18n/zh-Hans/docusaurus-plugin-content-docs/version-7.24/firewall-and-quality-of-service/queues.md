@@ -7,7 +7,7 @@ tags:
   - 'qos'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:43:16.703Z"
+translated_at: "2026-12-13T09:10:41.076Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -312,9 +312,9 @@ PCQ 参数：
 
 PCQ 的突发（burst）实现与 Simple Queues 和 Queue Tree 完全相同：
 
-- **pcq-burst-rate** (number): Maximal upload/download data rate which can be reached while the burst for substream is allowed.
-- **pcq-burst-threshold** (number): This is the value of the burst on/off switch.
-- **pcq-burst-time** (time): A period of time (in seconds) over which the average data rate is calculated. (This is NOT the time of the actual burst).
+- **pcq-burst-rate** (number)：允许子流突发时可达到的最大上传/下载数据速率。
+- **pcq-burst-threshold** (number)：这是突发开启/关闭开关的值。
+- **pcq-burst-time** (time)：用于计算平均数据速率的时间段（以秒为单位）。（这不是实际突发的时间。）
 
 PCQ 还允许将不同大小的 IPv4 和 IPv6 网络用作子流标识符。在此之前，它只能锁定到单个 IP 地址。这样做主要针对 IPv6：从 ISP 的角度看，客户以 /64 网络表示，而客户网络中的设备则为 /128。PCQ 可用于这两种场景以及更多场景。PCQ 参数：
 

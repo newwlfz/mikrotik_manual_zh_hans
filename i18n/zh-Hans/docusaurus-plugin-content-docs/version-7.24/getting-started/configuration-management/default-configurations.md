@@ -1,16 +1,17 @@
 ---
-title: "Default configurations"
-description: 'This page describes default configurations for various MikroTik RouterOS devices, including CPE routers, LTE CPE AP routers, and other interface types. It outlines specific settings for each configuration type, such as WAN/LAN interfaces, firewall rules, and DHCP configurations.'
+title: "默认配置"
+description: "本页介绍各种 MikroTik RouterOS 设备的默认配置，包括 CPE 路由器、LTE CPE AP 路由器和其他接口类型。文中概述了每种配置类型的具体设置，例如 WAN/LAN 接口、防火墙规则和 DHCP 配置。"
 tags:
   - 'cpe-router'
   - 'ap-router'
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:43:16.703Z"
+translated_at: "2026-12-13T09:10:41.076Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "默认配置"
 ---
 
 所有 MikroTik 设备都带有某种默认配置。根据板卡类型的不同，存在几种不同的配置：
@@ -67,10 +68,10 @@ LAN 配置：
 WAN（网关）配置：
 
 - gateway:wlan1 ;
-- ip4 firewall: enabled;
-- ip6 firewall: enabled;
-- NAT: enabled;
-- DHCP Client: enabled;
+- ip4 防火墙：已启用；
+- ip6 防火墙：已启用；
+- NAT：已启用；
+- DHCP Client：已启用；
 
 ## Login
 
@@ -96,11 +97,11 @@ WAN（网关）配置：
 
 ### CPE RouterMode
 
-\* wireless interface connected to provider's network (WAN)
+\* 无线接口连接至提供商网络（WAN）
 
-This refers to the LTE interface, not a wireless interface.
+此处指的是 LTE 接口，而非无线接口。
 
-\* WAN port is protected by the firewall and enabled DHCP client)
+\* WAN 端口受防火墙保护并已启用 DHCP Client）
 
 ### LAN 配置- IP 地址 192.168.188.1/24 设置在网桥（LAN 端口）上 {#lan-configuration}
 - DHCP Server：已启用；
@@ -139,9 +140,9 @@ This refers to the LTE interface, not a wireless interface.
 
 ### RouterMode
 
-\* WAN port is protected by firewall and enabled DHCP client
+\* WAN 端口受防火墙保护并已启用 DHCP Client
 
-\* Wireless and Ethernet interfaces (except WAN port/s) are part of the LAN bridge
+\* 无线接口和以太网接口（WAN 端口除外）属于 LAN 网桥
 
 ### LAN 配置- 网桥（LAN 端口）上已设置 IP 地址 192.168.88.1/24 {#lan-configuration-1}
 - DHCP Server: enabled;
@@ -163,72 +164,60 @@ This refers to the LTE interface, not a wireless interface.
 - admin 用户受密码保护### 配置 **预览**
 
 [RouterMode.txt](pathname:///assets/167706790_RouterMode.txt)
-
 :::
 
 ## PTP 网桥、W60G 网桥 {#ptp-bridge-w60g-bridge}
 
-Bridged Ethernet with a wireless interface. The default IP address 192.168.88.1/24 is set on the bridge interface. There are two possible options - CPE and AP. For CPE, the wireless interface is set in "station-bridge" mode, and for AP, "bridge" mode is used. W60G Bridge - This configuration type is applied to routers that have a 60 GHz point-to-point link.
+带无线接口的桥接以太网。默认 IP 地址 192.168.88.1/24 设置在网桥接口上。有两种可选方案：CPE 和 AP。对于 CPE，无线接口设置为“station-bridge”模式；对于 AP，则使用“bridge”模式。W60G Bridge：此配置类型适用于具有 60 GHz 点对点链路的路由器。
 
 :::info
 PTP Bridge:
 
 \* Wireless and LAN interfaces are bridged;
 
-### LAN Configuration {#lan-configuration-2}
-
-#### Login {#login-3}
-
-- admin user protected by a password
-
-Configuration **preview**:  
+### LAN 配置#### 登录 {#lan-configuration-2}
+- admin 用户受密码保护
+配置**预览**：  
 [PTP_Bridge.txt](pathname:///assets/167706792_PTP_Bridge.txt)
-
 :::
 
-List of routers using this type of configuration:
+使用此类配置的路由器列表：
 
-- DynaDish - as CPE
+- DynaDish - 用作 CPE
 
 :::info
 W60G Bridge:
 
  \* W60G and LAN interfaces are bridged;
 
-### wlan60-1 Configuration
-
-- SSID: MikroTik;
+### wlan60-1 配置- SSID: MikroTik; {#wlan60-1-configuration}
 - mode:station-bridge;
 - password: no;
-- The IP address 192.168.88.1/24 is set on the bridge
-
-#### Login {#login-4}
-
-- admin user protected by a password
-
-Configuration **preview**:  
+- IP 地址 192.168.88.1/24 已设置在网桥上
+#### 登录 {#login-4}
+- admin 用户受密码保护
+配置**预览**：  
 [W60G_Bridge.txt](pathname:///assets/167706793_W60G_Bridge.txt)
-
 :::
 
-## List of routers using this type of configuration
+## 使用此类配置的路由器列表 {#list-of-routers-using-this-type-of-configuration}
 
-- Cube, Cube Pro
-- nRAY, Dish
+- Cube、Cube Pro
+- nRAY、Dish
 - Wireless Wire kit
-- wAP 60G - with level3 license
+- wAP 60G - 附带 level3 许可证
 
-## WISP Bridge
+## WISP 网桥 {#wisp-bridge}
 
-The configuration is the same as PTP Bridge in AP mode, except that wireless mode is set to ap\_bridge for PTMP setups. The router can be accessed directly using a MAC address. If the device is connected to the network with an enabled DHCP server, a DHCP client configured on the bridge interface will get the IP address, that can be used to access the router.
+配置与 AP 模式下的 PTP 网桥相同，不同之处在于进行 PTMP 配置时无线模式设置为 ap\_bridge。可通过 MAC 地址直接访问路由器。如果设备连接到已启用 DHCP Server 的网络，则在网桥接口上配置的 DHCP Client 将获取 IP 地址，该地址可用于访问路由器。
 
-List of routers using this type of configuration:
+使用此类配置的路由器列表：
 
-- RB 911,912,921,922 - with Level4 license.
+- RB 911,912,921,922 - 含 Level4 许可证。
 - Groove A, RB 711 A
 - BaseBox, NetBox
 - mANTBox, NetMetal
-- wAP 60G AP - with level4 license.
+- wAP 60G AP - 含 level4 许可证。
 - LtAP
 - CME
 
@@ -237,7 +226,7 @@ WISP Bridge:
 
  \* wireless and LAN interfaces are bridged;
 
-### wlan1 Configuration {#wlan1-configuration-1}
+### wlan1 配置 {#wlan1-configuration-1}
 
 - mode: ap-bridge;
 - band: 2ghz-b/g/n;
@@ -247,7 +236,7 @@ WISP Bridge:
 - wpa2: no;
 - ht-extension:   20/40mhz-XX;
 
-### wlan2 Configuration
+### wlan2 配置 {#wlan2-configuration}
 
 - mode: ap-bridge;
 - band: 5ghz-a/n/ac;
@@ -257,47 +246,40 @@ WISP Bridge:
 - wpa2: no;
 - ht-extension:   20/40/80mhz-XXXX;
 
-### LAN Configuration {#lan-configuration-3}
-
-- DHCP Client: enabled on bridge (LAN port);
-
-### Login {#login-5}
-
-- admin user protected by a password
-
-Configuration **preview**:  
+### LAN 配置- DHCP Client：在网桥（LAN 端口）上启用； {#lan-configuration-3}
+### 登录 {#login-5}
+- admin 用户受密码保护
+配置**预览**：  
 [WISP_Bridge.txt](pathname:///assets/167706789_WISP_Bridge.txt)
-
 :::
 
-## Switch
+## 交换机 {#switch}
 
-This configuration utilizes switch chip features to configure a basic switch. All Ethernet ports are added to the switch group and the default IP address 192.168.88.1/24 is set on the bridge interface.
+该配置利用交换芯片功能配置一个基础交换机。所有以太网端口均加入交换机组，并在网桥接口上设置默认 IP 地址 192.168.88.1/24。
 
-List of routers using this type of configuration:
+使用此类配置的路由器列表：
 
 - FiberBox
-- CRS without wireless interface
+- 无无线接口的 CRS
 
 :::info
-Switch mode:
+交换机模式：
 
-- All interfaces switched;
+- 所有接口均处于交换状态；
 
-### Login {#login-6}
+### 登录 {#login-6}
 
-- admin user protected by a password
+- admin 用户受密码保护
 
-Configuration **preview**:  
+配置**预览**：  
 [switch.txt](pathname:///assets/234914118_switch.txt)
-
 :::
 
-## IP Only
+## 仅 IP {#ip-only}
 
-When no specific configuration is found, IP address 192.168.88.1/24 is set on ether1, or combo1, or sfp1.
+当未找到特定配置时，将在 ether1、combo1 或 sfp1 上设置 IP 地址 192.168.88.1/24。
 
-List of routers using this type of configuration:
+使用此类配置的路由器列表：
 
 - RB 411,433,435,493,800,M11,M33,1100
 - CCR, ROSE Data server
@@ -312,7 +294,7 @@ List of routers using this type of configuration:
 
 - admin has no password.
 
-### Configuration preview {#configuration-preview-1}
+### 配置预览 {#configuration-preview-1}
 
 [ccr.txt](pathname:///assets/234914117_ccr.txt)
 
@@ -320,8 +302,8 @@ List of routers using this type of configuration:
 
 ## CAP
 
-This type of configuration is used when a device needs to be used as a wireless client device controlled by [CAPsMAN](/docs/wireless/abgn/capsman).
+此类配置用于需要将设备作为由 [CAPsMAN](/docs/wireless/abgn/capsman) 控制的无线客户端设备使用的情况。
 
-When CAP default configuration is loaded, ether1 is considered a management port with a DHCP client configured. All other Ethernet interfaces are bridged, and wlan1 is set to be managed by CAPsMAN.
+加载 CAP 默认配置时，ether1 被视为管理端口，并已配置 DHCP Client。其他所有以太网接口均桥接，wlan1 则设置为由 CAPsMAN 管理。
 
-To load the CAP configuration refer to  [Reset Button manual](/docs/getting-started/configuration-management/routeros-configuration-reset).
+要加载 CAP 配置，请参阅[复位按钮手册](/docs/getting-started/configuration-management/routeros-configuration-reset)。

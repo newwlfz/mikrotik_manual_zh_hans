@@ -1,16 +1,17 @@
 ---
-title: "CHR: Proxmox VE Installation"
-description: 'This page provides an overview and detailed installation steps for deploying MikroTik Cloud Hosted Router (CHR) on Proxmox VE virtual environments, covering VM creation, image handling, and configuration methods.'
+title: "CHR：Proxmox VE 安装"
+description: "本页概述了在 Proxmox VE 虚拟环境中部署 MikroTik Cloud Hosted Router (CHR) 的概况和详细安装步骤，涵盖虚拟机创建、镜像处理以及配置方法。"
 tags:
   - 'proxmox'
   - 'chr'
   - 'kvm'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation/proxmox
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:43:16.703Z"
+translated_at: "2026-12-13T09:10:41.076Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "CHR：Proxmox VE 安装"
 ---
 
 ## 概述 {#overview}

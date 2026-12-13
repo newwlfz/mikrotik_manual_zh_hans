@@ -1,15 +1,16 @@
 ---
-title: "First Time Configuration"
-description: 'This page provides a step-by-step guide for first-time MikroTik RouterOS configuration, covering prerequisites, connection setup, and key concepts like DHCP, NAT, and firewall. It includes both WinBox graphical and CLI methods for new and advanced users.'
+title: "首次配置"
+description: "本页提供首次配置 MikroTik RouterOS 的分步指南，涵盖前提条件、连接设置以及 DHCP、NAT 和防火墙等关键概念。内容面向新用户和高级用户，同时介绍 WinBox 图形界面和 CLI 两种方法。"
 tags:
   - 'dhcp'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/first-time-configuration
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:43:16.703Z"
+translated_at: "2026-12-13T09:10:41.076Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "首次配置"
 ---
 
 ## 开始之前 {#before-you-begin}
@@ -45,7 +46,7 @@ translation_source: "llm"
 - **高级用户：** 可以使用代码块中显示的 CLI 命令
 
 :::tip
-After completing each major configuration section, it is recommended to create a backup of your settings.
+建议在完成每个主要配置部分后，备份您的设置。
 
 **CLI 方法：**
 
@@ -84,7 +85,7 @@ Internet ─── [ISP] ─── [ether1] MikroTik Router [ether2-ether5] ─�
 
 如果还没有 WinBox：
 
-**[Download WinBox](https://mt.lv/winbox)** for your operating system:
+**[下载 WinBox](https://mt.lv/winbox)** 适用于您的操作系统：
 
 可用软件包：
 
@@ -445,10 +446,10 @@ RouterOS 内置多种故障排除工具，例如 ping、traceroute、torch、数
 
 The problem with the ping tool is that it says only that the destination is **unreachable**, but no more detailed information is available. Let's review the basic mistakes.
 
-You cannot reach [www.google.com](https://www.google.com) from your computer which is connected to a MikroTik device:
+你的计算机已连接到 MikroTik 设备，但无法访问 [www.google.com](https://www.google.com)：
 
 ![](/img/b7cb6bca84393134.jpg)
 
 :::tip
-If you are not sure how exactly to configure your gateway device, please reach MikroTik's official [consultants](https://mikrotik.com/consultants) for configuration support.
+如果不确定如何准确配置网关设备，请联系 MikroTik 官方[顾问](https://mikrotik.com/consultants)获取配置支持。
 :::

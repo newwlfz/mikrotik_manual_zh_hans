@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-size
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "队列大小"
-translated_at: "2026-12-13T08:43:16.703Z"
+translated_at: "2026-12-13T09:10:41.076Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -22,7 +22,7 @@ translation_source: "llm"
 
 本示例旨在说明队列大小对由特定队列排队流量的影响。
 
-For a simplified visualization, let's assume we are processing data in steps and we know exactly how many packets will be received/transited in every step and there will be no dropped packet retransmission taking place.
+为简化说明，假设我们分步处理数据，并且确切知道每一步将接收或转发多少个数据包，且不会发生丢包重传。
 
 ![](/img/9846215d6f509cc9.webp)
 

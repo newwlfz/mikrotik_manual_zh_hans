@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-13T09:19:22.450Z","entries":{"docs-7.24\u0000For a simplified visualization, let's assume we are processing data in steps and we know exactly how many packets will be received/transited in every step and there will be no dropped packet retransmission taking place.":"为简化说明，假设我们分步处理数据，并且确切知道每一步将接收或转发多少个数据包，且不会发生丢包重传。"}}
