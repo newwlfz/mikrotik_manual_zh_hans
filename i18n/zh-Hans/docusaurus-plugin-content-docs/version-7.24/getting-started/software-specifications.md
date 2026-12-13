@@ -1,15 +1,16 @@
 ---
-title: "Software Specifications"
-description: 'This page outlines RouterOS software specifications covering hardware compatibility, installation methods, configuration tools, backup/restore capabilities, firewall features, routing protocols, and MPLS support for MikroTik devices.'
+title: "软件规格"
+description: "本页概述 RouterOS 软件规格，涵盖硬件兼容性、安装方法、配置工具、备份/恢复能力、防火墙功能、路由协议，以及对 MikroTik 设备的 MPLS 支持。"
 tags:
   - 'firewall'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/software-specifications
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T12:09:50.128Z"
+translated_at: "2026-12-13T13:08:05.039Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "软件规格"
 ---
 
 #### 硬件支持 {#hardware-support}
@@ -147,51 +148,51 @@ translation_source: "llm"
 - 访问控制列表。
 - 缓存列表。
 
-#### Tools
+#### 工具 {#tools}
 
-- Ping, traceroute
-- Bandwidth test, ping flood
-- Packet sniffer, torch
-- Telnet, ssh
-- E-mail and SMS sending tools
-- Automated script execution tools
+- Ping、traceroute
+- 带宽测试、ping flood
+- 数据包嗅探器、Torch
+- Telnet、ssh
+- 电子邮件和短信发送工具
+- 自动化脚本执行工具
 - CALEA
-- File Fetch tool
-- Advanced traffic generator
-- WoL (Wake on LAN) sending
+- 文件 Fetch 工具
+- 高级流量生成器
+- WoL（Wake on LAN）发送
 
-#### Other features
+#### 其他功能 {#other-features}
 
-- Samba support.
-- OpenFlow support.
-- Bridging – spanning tree protocol (STP, RSTP), bridge firewall and MAC natting.
-- Dynamic DNS update tool.
-- NTP client/server and synchronization with GPS system.
-- VRRP v2 and v3 support.
-- SNMP.
-- M3P - MikroTik Packet Packer Protocol for wireless links and Ethernet.
-- MNDP - MikroTik Neighbor Discovery Protocol, supports CDP (Cisco Discovery Protocol).
-- RADIUS authentication and accounting.
-- TFTP server.
-- Synchronous interface support (Farsync cards only) (Removed in v5.x).
-- Asynchronous – serial PPP dial-in/dial-out, dial on demand.
-- ISDN – dial-in/dial-out, 128K bundle support, Cisco HDLC, x75i, x75ui, x75bui line protocols, dial on demand.
+- 支持 Samba。
+- 支持 OpenFlow。
+- 网桥 – Spanning Tree Protocol（STP、RSTP）、网桥防火墙和 MAC NAT。
+- 动态 DNS 更新工具。
+- NTP 客户端/服务器以及与 GPS 系统同步。
+- 支持 VRRP v2 和 v3。
+- SNMP。
+- M3P - 用于无线链路和以太网的 MikroTik Packet Packer Protocol。
+- MNDP - MikroTik Neighbor Discovery Protocol，支持 CDP（Cisco Discovery Protocol）。
+- RADIUS 认证和计费。
+- TFTP 服务器。
+- 同步接口支持（仅限 Farsync 卡）（在 v5.x 中已移除）。
+- 异步 – 串口 PPP 拨入/拨出、按需拨号。
+- ISDN – 拨入/拨出、支持 128K 捆绑、Cisco HDLC、x75i、x75ui、x75bui 线路协议、按需拨号。
 
-#### Kernel version
+#### 内核版本 {#kernel-version}
 
-- RouterOS version 6.x uses 3.3.5
-- RouterOS version 7.x uses 5.6.3
+- RouterOS 6.x 版本使用 3.3.5
+- RouterOS 7.x 版本使用 5.6.3
 
-#### Supported Encryptions
+#### 支持的加密方式 {#supported-encryptions}
 
-RouterOS 7 is used for the management of network (telecommunication) devices.
+RouterOS 7 用于管理网络（电信）设备。
 
-- RouterOS 7 includes encryption features (components), intended for data (information) security, passed through telecommunication channels and device control channels.
-- All encryption features (components) are an integral part of RouterOS 7 and can not be changed by the end-users.
-- RouterOS 7 is intended for installation by end-users without significant support from the vendor.
-- RouterOS 7 uses the following security protocols.
+- RouterOS 7 包含加密功能（组件），用于保障通过电信通道和设备控制通道传输的数据（信息）安全。
+- 所有加密功能（组件）都是 RouterOS 7 不可分割的组成部分，最终用户无法更改。
+- RouterOS 7 面向最终用户自行安装，无需厂商提供大量支持。
+- RouterOS 7 使用以下安全协议。
 
-| Supported security protocol | Encryption algorithm | Maximum key length |
+| 支持的安全协议 | 加密算法 | 最大密钥长度 |
 | :-- | :-- | :-- |
 | <br/> IPSec | DES | 56 bit |
 |  | 3DES | 168 bit |
@@ -199,8 +200,8 @@ RouterOS 7 is used for the management of network (telecommunication) devices.
 |  | Blowfish | 448 bit |
 |  | Twofish | 256 bit |
 |  | Camellia | 128, 192, 256 bit |
-| PPTP (with MPPE) | RC4 | 128 bit |
-| L2TP (with MPPE) | RC4 | 128 bit |
+| PPTP（配合 MPPE） | RC4 | 128 bit |
+| L2TP（配合 MPPE） | RC4 | 128 bit |
 | SNMP | DES | 56 bit |
 |  | AES | 128 bit |
 | SSH | Blowfish | 128 bit |
@@ -208,7 +209,7 @@ RouterOS 7 is used for the management of network (telecommunication) devices.
 |  | AES | 128, 192, 256 bit |
 | SSTP | AES | 256 bit |
 |  | RC4 | 128 bit |
-| Used in WinBox connection (nameless) | AES | 128 bit |
+| 用于 WinBox 连接（未命名） | AES | 128 bit |
 | WEP | RC4 | 104 bit |
 | WPA-TKIP | RC4 | 128 bit |
 | WPA2-TKIP | RC4 | 128 bit |
@@ -217,6 +218,6 @@ RouterOS 7 is used for the management of network (telecommunication) devices.
 | WPA3 | AES | 128, 256 bit |
 | HTTPS | NULL, RC4, DES, DES40, 3DES, AES | 128, 192, 256 bit |
 
-## Related topics
+## 相关主题 {#related-topics}
 
 <DocCardList />

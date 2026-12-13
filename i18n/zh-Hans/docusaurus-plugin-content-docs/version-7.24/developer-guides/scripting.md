@@ -1,15 +1,16 @@
 ---
-title: "Scripting"
-description: 'RouterOS scripting enables automation through user-defined scripts triggered by events like system scheduling or traffic monitoring. Scripts use a command-line syntax with optional prefixes, named parameters, and physical line formatting, supporting both single-line and multi-line execution.'
+title: "脚本"
+description: "RouterOS 脚本功能通过用户定义的脚本实现自动化，这些脚本可由系统调度或流量监控等事件触发。脚本采用命令行语法，支持可选前缀、命名参数和物理行格式，既可单行执行，也可多行执行。"
 tags:
   - 'scripting'
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/scripting
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T12:38:02.423Z"
+translated_at: "2026-12-13T13:08:05.039Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "脚本"
 ---
 
 RouterOS 包含强大的脚本语言，可用于自动化维护任务。创建用户自定义脚本，并将其绑定到事件。
@@ -199,7 +200,7 @@ syntax error (line 1 column 7)
 ```
 
 :::danger
-Do not define a **global** variable inside a **local** scope.
+不要在 **local** 作用域内定义 **global** 变量。
 :::
 
 即使变量可以定义为全局变量，它也只在其作用域内可用，除非通过引用使其在作用域外可见。
@@ -655,21 +656,21 @@ Script Error: found 5 error(s) in import file
 
 可以同时指定多个参数，例如：`/ip route print count-only interval=1 where interface="ether1"`
 
-## Loops and conditional statements
+## 循环与条件语句 {#loops-and-conditional-statements}
 
 ### Loops
 
-| Command       | Syntax   | Description  |
+| 命令       | 语法   | 说明  |
 |:--|:--|:--|
-| **`do..while`** | `:do { <commands> } while=( <conditions> ); :while ( <conditions> ) do={ <commands> };` | Execute commands until a given condition is met. |
-| **`for`**       | `:for <var> from=<int> to=<int> step=<int> do={ <commands> }` | Execute commands over a given number of iterations |
-| **`foreach`**   | `:foreach <var> in=<array> do={ <commands> };` | Execute commands for each element in a list. |
+| **`do..while`** | `:do { <commands> } while=( <conditions> ); :while ( <conditions> ) do={ <commands> };` | 执行命令，直到满足给定条件。 |
+| **`for`**       | `:for <var> from=<int> to=<int> step=<int> do={ <commands> }` | 按给定的迭代次数执行命令 |
+| **`foreach`**   | `:foreach <var> in=<array> do={ <commands> };` | 为列表中的每个元素执行命令。 |
 
-### Conditional statement
+### 条件语句 {#conditional-statement}
 
-| Command   | Syntax | Description |
+| 命令   | 语法 | 说明 |
 |:--|:--|:--|
-| **`if`**    | `:if (<condition>) do={<commands>} else={<commands>}` | If a given condition is `true` then execute commands in the `do` block, otherwise execute commands in the `else` block (if specified). |
+| **`if`**    | `:if (<condition>) do={<commands>} else={<commands>}` | 如果给定条件为 `true`，则执行 `do` 块中的命令，否则执行 `else` 块中的命令（如果已指定）。 |
 
 Example:
 
@@ -682,12 +683,12 @@ Example:
 
 ## Functions
 
-Functions are defined similar to global variables, with `global` keyword followed by `do=` operator after which body is enclosed in curly braces (`{}`).
+函数的定义方式与全局变量类似：使用 `global` 关键字，后跟 `do=` 运算符，其主体用花括号（`{}`）括起来。
 
-There are two ways to pass arguments:
+传递参数有两种方式：
 
-- Pass arg with a specific name.
-- Pass value without arg name, in such case arg "1", "2" .. "n" is used to reference the value.
+- 使用特定名称传递 arg。
+- 不指定 arg 名称而直接传递值；此时，使用 arg “1”、“2” .. “n” 来引用该值。
 
 ```ros
 #define function and run it
@@ -706,7 +707,7 @@ arg a=this is arg a value
 arg '1'=this is arg1 value
 ```
 
-You can return a function value with the **`:return`** command.
+可以使用 **`:return`** 命令返回函数值。
 
 ```ros
 :global myFunc do={ :return ($a + $b)}
@@ -716,7 +717,7 @@ output:
 8
 ```
 
-You can even clone an existing script from the script environment and use it as a function.
+甚至可以从脚本环境中克隆现有脚本，并将其作为函数使用。
 
 ```ros
 #add script
@@ -729,11 +730,11 @@ output:
 Hello world !
 ```
 
-Scripting language allows to create functions indirectly as well by using `:parse` command.
+脚本语言还允许使用 `:parse` 命令间接创建函数。
 
 If the function contains a defined global variable that names match the name of the passed parameter, then the globally defined variable is ignored, for compatibility with scripts written for older versions. **Avoid using parameters with the same name as global variables.**
 
-For example:
+例如：
 
 ```ros
 :global my2 "123"
@@ -743,7 +744,7 @@ $myFunc my2=1234
 :put "global value $my2"
 ```
 
-The output will be:
+输出为：
 
 ```
 1234
@@ -752,7 +753,7 @@ global value 123
 
 ```
 
-To call one function from another (a nested function), declare its name as you would a variable:
+要从一个函数调用另一个函数（嵌套函数），请像声明变量一样声明其名称：
 
 ```ros
 :global funcA do={ :return 5 }
@@ -768,9 +769,9 @@ Output:
 9
 ```
 
-## Catch run-time errors
+## 捕获运行时错误 {#catch-run-time-errors}
 
-RouterOS scripting allows to catch runtime errors, which otherwise would exit script unexpectedly. For example, the `:resolve` command will throw an error and break the script if failed.
+RouterOS 脚本允许捕获运行时错误，否则脚本会意外退出。例如，如果 `:resolve` 命令失败，它将抛出错误并中断脚本。
 
 ```
 [admin@MikroTik] > { :put [:resolve www.example.com]; :put "lala";}
@@ -778,7 +779,7 @@ failure: dns name does not exist
 
 ```
 
-You can catch this error and proceed with the script:
+可以捕获该错误并继续执行脚本：
 
 ```ros
 :onerror e {:put [:resolve www.example.com]} do={:put "resolver failed"}
@@ -790,17 +791,17 @@ resolver failed
 print after failure
 ```
 
-## Operations with Arrays
+## 数组操作 {#operations-with-arrays}
 
-If a key name in an array contains any character other than a lowercase character, it should be put in quotes.
-For example:
+如果数组中的键名包含任何非小写字符，则应将其置于引号中。
+例如：
 
 ```ros
 [admin@ce0] > {:local a { "aX"=1; ay=2 }; :put ($a->"aX")}
 1
 ```
 
-`foreach` command can be used to loop through keys and elements:
+可以使用 `foreach` 命令遍历键和元素：
 
 ```ros
 [admin@ce0] > :foreach k,v in={2; "aX"=1; y=2; 5} do={:put ("$k=$v")}
@@ -811,7 +812,7 @@ aX=1
 y=2
 ```
 
-If the `foreach` command is invoked with a single argument, it returns the element value:
+如果以单个参数调用 `foreach` 命令，则返回元素的值：
 
 ```ros
 [admin@ce0] > :foreach v in={2; "aX"=1; y=2; 5} do={:put ("$v")}
@@ -822,9 +823,9 @@ If the `foreach` command is invoked with a single argument, it returns the eleme
 2
 ```
 
-If an array element has a key, those elements are sorted alphabetically; elements without keys are placed before keyed elements and retain their order (as illustrated in the previous example).
+如果数组元素具有键，则这些元素按字母顺序排序；不带键的元素排在带键元素之前，并保持其原有顺序（如上一示例所示）。
 
-It is possible to change the value of the single element using key name:
+可以使用键名更改单个元素的值：
 
 ```
 [admin@MikroTik] > :global a {x=1; y=2}
@@ -834,14 +835,14 @@ a={x=5; y=2}
 
 ```
 
-## Script permissions
+## 脚本权限 {#script-permissions}
 
-Depending on how a script is called, it may:
+脚本的调用方式不同，其行为可能也会不同：
 
-- Use its own permissions.
-- Inherit caller permissions.
+- 使用脚本自身的权限。
+- 继承调用者的权限。
 
-For example, consider a user with full permissions and a script with no permissions set:
+例如，假设有一个拥有完全权限的用户，以及一个未设置任何权限的脚本：
 
 ```
 /user/print
@@ -858,7 +859,7 @@ ce="/ip dhcp-client add interface=ether2; put \"Added DHCP client on ether2!\""
 
 ```
 
-Let's see what happens if we run the script with and without the `use-script-permissions` parameter:
+下面看看分别在使用和不使用 `use-script-permissions` 参数运行脚本时会发生什么：
 
 ```ros
 [admin@MikroTik] > system/script/run add-dhcp-no-perms  use-script-permissions
@@ -867,11 +868,11 @@ not enough permissions (9)
 Added DHCP client on ether2!
 ```
 
-Similarly, there are multiple ways to run a script with the scheduler. When the scheduler runs a script, it may execute with the scheduler's permissions.
+同样，使用 scheduler 运行脚本也有多种方式。当 scheduler 运行脚本时，该脚本可能会以 scheduler 的权限执行。
 
-You can call the script by name using the scheduler; this works the same way as `/system script run use-script-permissions`.
+可以通过 scheduler 按名称调用脚本；其工作方式与 `/system script run use-script-permissions` 相同。
 
-To demonstrate this, we create three schedulers, each configured to run the script in a different way:
+为演示这一点，创建三个 scheduler，分别配置为以不同方式运行该脚本：
 
 ```ros
 /system scheduler
@@ -880,9 +881,9 @@ add interval=10s name=run-script-direct on-event=add-dhcp-no-perms policy=ftp,re
 add interval=10s name=run-script-scheduler-perms on-event="/system script run add-dhcp-no-perms" policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon
 ```
 
-When all created schedulers execute the script, the logs will show that the two methods using `use-script-permissions` or calling the script by name fail due to insufficient permissions.
+当所有已创建的 scheduler 都执行该脚本时，日志将显示，使用 `use-script-permissions` 或按名称调用脚本这两种方法均因权限不足而失败。
 
-In contrast, `run-script-scheduler-perms` executes the script successfully, as it inherits the scheduler's permissions.
+相比之下，`run-script-scheduler-perms` 能够成功执行脚本，因为它继承了调度器的权限。
 
 ```ros
 /log print
@@ -895,7 +896,7 @@ In contrast, `run-script-scheduler-perms` executes the script successfully, as i
 
 A script with higher or more permissions than the user/scheduler cannot be run; use-script-permissions won’t override this.
 
-## See also
+## 另请参阅 {#see-also}
 
 - [Scripting Examples](/docs/developer-guides/scripting/scripting-examples)
 - [Scripting Tips and Tricks](/docs/developer-guides/scripting/scripting-tips-and-tricks)

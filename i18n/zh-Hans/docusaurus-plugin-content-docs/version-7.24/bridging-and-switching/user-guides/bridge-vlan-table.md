@@ -6,7 +6,7 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/bridge-vlan-table
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T12:38:02.423Z"
+translated_at: "2026-12-13T13:08:05.039Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -180,7 +180,7 @@ add address=192.168.99.2/24 interface=VLAN99
 ```
 
 :::warning
-Our access port (**ether3**) at this point expects tagged and untagged traffic at the same time; such a port is called a **hybrid port**.
+此时，我们的 access 端口（**ether3**）需要同时处理带标签和不带标签的流量；这类端口称为 **hybrid 端口**。
 :::
 
 此时，可以利用 `ingress-filtering` 和 `frame-type`。首先，重点来看 `frame-type`，它限制允许的数据包类型（带标签、不带标签、两者皆可）；但要让 `frame-type` 正常工作，必须启用 `ingress-filtering`，否则它不会生效。在本示例中，既希望通过 **ether3** 使用带标签流量（**VLAN99**）进行访问，又希望允许普通工作站访问网络，因此可以得出结论：该端口需要允许带标签和不带标签的数据包，而 **ether1** 和 **ether2** 应只接收特定类型的数据包；正因如此，可以增强网络的安全性。由于 **ether1** 是中继端口，它只应承载带标签的数据包，而 **ether2** 是接入端口，因此不应承载任何带标签的数据包；基于这些结论，可以丢弃无效数据包：

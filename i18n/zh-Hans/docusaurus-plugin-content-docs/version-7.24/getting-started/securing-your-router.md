@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/securing-your-router
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "保护路由器安全"
-translated_at: "2026-12-13T12:09:50.128Z"
+translated_at: "2026-12-13T13:08:05.039Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -86,7 +86,7 @@ RouterOS 内置了一些功能选项，可提供便捷的网络设备管理访�
 /tool/mac-server/ping/set enabled=no
 ```
 
-### Neighbor Discovery
+### 邻居发现 {#neighbor-discovery}
 
 MikroTik Neighbor Discovery 协议用于发现和识别网络中的其他 MikroTik 路由器。要在所有接口上禁用 Neighbor Discovery，请使用以下命令：
 

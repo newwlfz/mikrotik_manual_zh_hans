@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-13T13:12:29.209Z","entries":{"docs-7.24\u0000:::warning Our access port(**ether3**) at this point expects tagged and untagged traffic at the same time; such a port is called a **hybrid port**. :::":":::warning\n此时，我们的 access 端口（**ether3**）需要同时处理带标签和不带标签的流量；这类端口称为 **hybrid 端口**。\n:::"}}

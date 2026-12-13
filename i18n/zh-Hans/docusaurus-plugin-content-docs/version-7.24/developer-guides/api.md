@@ -6,7 +6,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/api
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T12:38:02.423Z"
+translated_at: "2026-12-13T13:08:05.039Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -33,10 +33,10 @@ translation_source: "llm"
 
 本次消息中没有包含需要翻译的文档内容，因此没有可输出的译文。请将完整的原文块（包括标题、列表、表格以及 MDX/HTML 标签）随下一条消息一并发送。
 
-- The first word must contain a *command word*.
-- The sentence must contain a *zero-length word* to terminate it.
-- The sentence can contain zero or more *attribute words*. The order of attribute words does not matter.
-- The sentence can contain zero or more *query words*. The order of query words is important.
+- 第一个词必须包含一个 *命令词*。
+- 句子必须包含一个 *零长度词* 才能终止。
+- 句子可以包含零个或多个 *属性词*。属性词的顺序无关紧要。
+- 句子可以包含零个或多个 *查询词*。查询词的顺序很重要。
 
 :::danger
 如果未提供零长度词，路由器将不会开始解析已发送的词，并会将之后的所有输入视为同一句子的一部分。

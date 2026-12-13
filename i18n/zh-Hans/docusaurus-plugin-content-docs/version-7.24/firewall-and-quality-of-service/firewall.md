@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/firewall
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "防火墙"
-translated_at: "2026-12-13T12:38:02.423Z"
+translated_at: "2026-12-13T13:08:05.039Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -67,23 +67,23 @@ add action=jump chain=input src-address=1.1.1.2/32 jump-target="mychain"
 
 每个防火墙模块都有自己预定义的链：
 
-- **raw**:
-  - prerouting
-  - output
-- **filter**:
-  - input
-  - forward
-  - output
-- **mangle**:
-  - prerouting
-  - input
-  - forward
-  - output
-  - postrouting
-- **nat**:
-  - srcnat
-  - dstnat
-  - input
-  - output
+- **raw**：
+  - prerouting（预路由）
+  - output（输出）
+- **filter**：
+  - input（输入）
+  - forward（转发）
+  - output（输出）
+- **mangle**：
+  - prerouting（预路由）
+  - input（输入）
+  - forward（转发）
+  - output（输出）
+  - postrouting（后路由）
+- **nat**：
+  - srcnat（源地址转换）
+  - dstnat（目的地址转换）
+  - input（输入）
+  - output（输出）
 
 RouterOS 中更详细的数据包处理过程请参见 [RouterOS 中的数据包流](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) 示意图。

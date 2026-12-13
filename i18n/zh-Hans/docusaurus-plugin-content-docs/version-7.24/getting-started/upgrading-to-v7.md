@@ -1,15 +1,16 @@
 ---
-title: "Upgrading to v7"
-description: 'This page outlines the steps and considerations for upgrading MikroTik RouterOS to version 7, detailing compatibility with features like BGP, OSPF, MPLS, and user manager settings. It highlights mandatory parameters for BGP connections, merged OSPF menus, and cautions about MPLS configuration backups.'
+title: "升级到 v7"
+description: "本页概述将 MikroTik RouterOS 升级到版本 7 的步骤与注意事项，并详细说明其与 BGP、OSPF、MPLS 及 User Manager 设置等功能的兼容性。文中重点介绍 BGP 连接的必需参数、合并后的 OSPF 菜单，并提示 MPLS 配置备份的相关注意事项。"
 tags:
   - 'bgp'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/upgrading-to-v7
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T12:09:50.128Z"
+translated_at: "2026-12-13T13:08:05.039Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "升级到 v7"
 ---
 
 ### 简介 {#introduction}
@@ -80,53 +81,53 @@ RouterOSv7 使用模板将接口与模板进行匹配，并应用所匹配模板
 
 ### MPLS
 
-Upgrade MPLS setups with caution, and make sure to back up the configuration before the upgrade.
+升级 MPLS 部署时请谨慎，并确保在升级前备份配置。
 
-### Routing filters
+### 路由过滤器 {#routing-filters}
 
-All supported options are upgraded without any issue, in the case of an unsupported option - an empty entry is created. The routing filter configuration is changed to a script-like configuration.
+所有受支持的选项均可顺利升级；对于不支持的选项，将创建一个空条目。路由过滤器配置将更改为类似脚本的配置。
 
-The rule now can have "if .. then" syntax to set parameters or apply actions based on conditions from the "if" statement.
+规则现在可以使用 “if .. then” 语法，根据 “if” 语句中的条件设置参数或执行操作。
 
-Multiple rules without action are stacked in a single rule and executed in order like a firewall, the reason is that the "set" parameter order is important, and writing one "set" per line allows for an easier understanding from top to bottom on what actions were applied.
+不带 action 的多条规则会堆叠到一条规则中，并像防火墙一样按顺序执行；这是因为 “set” 参数的顺序很重要，每行写一个 “set” 可以更易于自上而下理解已应用了哪些操作。
 
-More RouterOSv7 routing filter examples are [here](/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7#routing-filters).
+更多 RouterOSv7 路由过滤器示例请见[此处](/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7#routing-filters)。
 
 ### PIM-SM
 
-Upgrading RouterOS to v7 will not preserve PIM-related configuration. After the upgrade, multicast routing configuration will be available under the `/routing/pimsm` menu and an additional "multicast" package is not required anymore. More information is available [here](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm).
+将 RouterOS 升级到 v7 不会保留与 PIM 相关的配置。升级后，组播路由配置将在 `/routing/pimsm` 菜单下提供，且不再需要额外的 “multicast” 软件包。更多信息请见[此处](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm)。
 
 ### User Manager
 
-RouterOSv7 provides the new and redesigned implementation of User Manager, configuration is now integrated into RouterOS WinBox and console (WEB admin configuration interface is not available), more information is available [here](/docs/authentication-authorization-accounting/user-manager). Direct migration from the older User Manager is not possible, it is possible to migrate the older database from `/user-manager/database/migrate-legacy-db`. However, it might be a good idea to start configuration from scratch.
+RouterOSv7 提供了全新且经过重新设计的 User Manager 实现，配置现已集成到 RouterOS WinBox 和控制台（不提供 WEB 管理配置界面），更多信息请见[此处](/docs/authentication-authorization-accounting/user-manager)。无法直接从旧版 User Manager 迁移，但可以从 `/user-manager/database/migrate-legacy-db` 迁移旧数据库。不过，最好从头开始配置。
 
-### New features
+### 新功能 {#new-features}
 
-A New Kernel is implemented in RouterOSv7, which leads to performance changes due to route cache, as well as some tasks might require higher CPU and RAM usage for different processes.
+RouterOSv7 中实现了全新的内核，这会因路由缓存而带来性能变化，同时不同进程中的某些任务可能需要更高的 CPU 和 RAM 占用。
 
-- Completely new NTP client and server implementation.
-- Merged individual packages, only bundle and a few extra packages remain *(dropped support for LCD and KVM packages)*.
-- New Command Line Interface (CLI) style (RouterOS v6 commands are still supported).
-- Support for Let's Encrypt certificate generation.
-- Support for REST API.
-- Support for UEFI boot mode on x86.
-- CHR FastPath support for "vmxnet3" and "virtio-net" drivers.
-- Support for "Cake" and "FQ\_Codel" type queues.
-- Support for IPv6 NAT.
-- Support for Layer 3 hardware acceleration, QoS, and MLAG on MikroTik devices with Marvell Prestera switch.
-- Support for MBIM driver with basic functionality support for all modems with MBIM mode.
-- Support for VRRP grouping and connection tracking data synchronization between nodes.
-- Support for Virtual eXtensible Local Area Network (VXLAN).
-- Support for L2TPv3.
-- Support for OpenVPN UDP transport protocol.
-- Support for WireGuard.
-- Support for hardware offloaded VLAN filtering on RTL8367 (RB4011, RB100AHx4) and MT7621 (hEX, hEX S, RBM33G) switches.
-- Support for ZeroTier on ARM and ARM64 devices.
-- Support for CPU frequency scaling for x86 devices.
+- 全新的 NTP 客户端和服务器实现。
+- 合并了各个独立软件包，仅保留 bundle 和少数额外软件包 *（已放弃对 LCD 和 KVM 软件包的支持）*。
+- 全新的命令行界面（CLI）风格（仍支持 RouterOS v6 命令）。
+- 支持生成 Let's Encrypt 证书。
+- 支持 REST API。
+- 支持 x86 上的 UEFI 启动模式。
+- CHR FastPath 支持“vmxnet3”和“virtio-net”驱动程序。
+- 支持“Cake”和“FQ\_Codel”类型的队列。
+- 支持 IPv6 NAT。
+- 在配备 Marvell Prestera 交换机的 MikroTik 设备上支持三层硬件加速、QoS 和 MLAG。
+- 支持 MBIM 驱动程序，并为所有使用 MBIM 模式的调制解调器提供基本功能支持。
+- 支持 VRRP 分组以及节点之间的连接跟踪数据同步。
+- 支持虚拟可扩展局域网（VXLAN）。
+- 支持 L2TPv3。
+- 支持 OpenVPN UDP 传输协议。
+- 支持 WireGuard。
+- 在 RTL8367（RB4011、RB100AHx4）和 MT7621（hEX、hEX S、RBM33G）交换机上支持硬件卸载的 VLAN 过滤。
+- 在 ARM 和 ARM64 设备上支持 ZeroTier。
+- 支持 x86 设备的 CPU 频率调节。
 
-### Dropped support
+### 已取消的支持 {#dropped-support}
 
-In RouterOS v7, support has been dropped for:
+在 RouterOS v7 中，已不再支持以下内容：
 
-- LCD package
-- KVM package
+- LCD 软件包
+- KVM 软件包
