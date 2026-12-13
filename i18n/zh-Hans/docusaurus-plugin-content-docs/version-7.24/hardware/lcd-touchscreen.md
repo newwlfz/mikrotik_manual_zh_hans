@@ -1,16 +1,17 @@
 ---
-title: "LCD Touchscreen"
-description: 'The page documents the LCD touchscreen functionality on MikroTik RouterOS, covering configuration options like backlight timeout, color schemes, and screen defaults. It explains calibration procedures, screenshot capture, interface monitoring setup, and page-based graph displays for network statistics.'
+title: "LCD 触摸屏"
+description: "本页介绍 MikroTik RouterOS 上的 LCD 触摸屏功能，涵盖背光超时、配色方案和屏幕默认值等配置选项。页面说明了校准流程、屏幕截图、接口监控设置，以及用于显示网络统计信息的基于页面的图形。"
 tags:
   - 'lcd'
   - 'touchscreen'
   - 'configuration'
 source: https://manual.mikrotik.com/docs/7.24/hardware/lcd-touchscreen
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T13:08:05.039Z"
+translated_at: "2026-12-13T13:57:13.981Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "LCD 触摸屏"
 ---
 
 ## 摘要 {#summary}

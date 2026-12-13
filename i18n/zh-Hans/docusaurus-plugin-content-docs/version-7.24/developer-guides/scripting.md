@@ -6,7 +6,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/scripting
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T13:08:05.039Z"
+translated_at: "2026-12-13T13:57:13.981Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -894,7 +894,7 @@ add interval=10s name=run-script-scheduler-perms on-event="/system script run ad
  2025-07-22 18:11:25 system,info dhcp client added by scheduler:run-script-scheduler-perms/script:add-dhcp-no-perms (*7 = /ip dhcp-client add interface=ether2)
 ```
 
-A script with higher or more permissions than the user/scheduler cannot be run; use-script-permissions won’t override this.
+权限高于或多于用户/调度器的脚本无法运行；use-script-permissions 不会覆盖此限制。
 
 ## 另请参阅 {#see-also}
 

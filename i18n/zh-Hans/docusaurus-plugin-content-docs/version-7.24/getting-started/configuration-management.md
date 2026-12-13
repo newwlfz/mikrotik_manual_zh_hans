@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "配置管理"
-translated_at: "2026-12-13T13:08:05.039Z"
+translated_at: "2026-12-13T13:57:13.981Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -161,7 +161,7 @@ Export 命令不会导出系统用户密码、已安装的证书、SSH 密钥、
 
 ### 配置导出 {#configuration-export}
 
-The following command parameters are accepted:
+以下命令参数是可接受的：
 
 | 属性 | 说明 |
 | :-- | :-- |

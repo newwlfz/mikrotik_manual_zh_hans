@@ -10,7 +10,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals
 captured_at: '2026-12-12T06:36:03.410Z'
 pagination_prev: null
-translated_at: "2026-12-13T13:08:05.039Z"
+translated_at: "2026-12-13T13:57:13.981Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -422,7 +422,7 @@ Note left of HostB: Buffer have been freed, continue...
     HostB->>HostA: Ack window size=1
 ```
 
-When the data transmission is complete and the host wants to terminate the connection, the termination process is initiated. Unlike **TCP** Connection establishment, which uses a **three-way handshake**, connection termination uses a **four-way** handshake. A connection is terminated when both sides have finished the shutdown procedure by sending a **FIN** (finish) and receiving an **ACK** (Acknowledgment).
+当数据传输完成、主机希望终止连接时，即启动终止过程。与通过 **三次握手** 建立 **TCP** 连接不同，连接终止采用 **四次挥手**。当双方都发送 **FIN**（finish，结束）并接收 **ACK**（Acknowledgment，确认），完成关闭流程后，连接即被终止。
 
 **Four-way** termination process:
 

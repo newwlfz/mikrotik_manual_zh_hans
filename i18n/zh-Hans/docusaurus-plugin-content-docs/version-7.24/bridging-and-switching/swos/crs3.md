@@ -3,7 +3,7 @@ title: "CRS3xx 和 CSS3xx 系列手册"
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/swos/crs3
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CRS3xx 和 CSS3xx 系列手册"
-translated_at: "2026-12-13T13:08:05.039Z"
+translated_at: "2026-12-13T13:57:13.981Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -120,7 +120,7 @@ Link 选项卡用于配置物理链路参数，并监控各接口的活动连接
 
 ---
 
-## RSTP (Rapid Spanning Tree Protocol)
+## RSTP（快速 Spanning Tree Protocol） {#rstp-rapid-spanning-tree-protocol}
 
 提供环路避免架构和结构冗余参数。
 
