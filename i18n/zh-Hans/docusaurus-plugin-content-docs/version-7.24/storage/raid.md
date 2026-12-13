@@ -1,13 +1,13 @@
 ---
 title: "RAID"
-description: 'RAID technology in RouterOS enables data storage across multiple drives with improved performance and protection, supporting RAID levels 0,1,4,5,6, linear, and nested configurations. The page details properties like RAID type, chunk size, device count, and configuration examples for setting up RAID6.'
+description: "RouterOS 中的 RAID 技术可跨多块磁盘实现数据存储，并提升性能与数据保护能力，支持 RAID 级别 0、1、4、5、6、linear 及嵌套配置。本页详细说明 RAID type、chunk size、device count 等属性，并提供配置 RAID6 的示例。"
 tags:
   - 'raid'
   - 'storage'
   - 'configuration'
 source: https://manual.mikrotik.com/docs/7.24/storage/raid
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:38:06.969Z"
+translated_at: "2026-12-13T22:07:17.937Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -155,39 +155,39 @@ set from=<raidcheck@domain.tld> port=587 server=smtp.domain.com tls=starttls
 
 ### RAID 5
 
-Block-level data is striped evenly over the available disks. It can be recovered from 1 disk failure.
+块级数据均匀条带化分布在可用磁盘上。可从 1 块磁盘故障中恢复。
 
 ![](/img/46c04c532fbe4a91.webp)
 
 ### RAID 6
 
-Block-level data is striped evenly over the available disks. It can be recovered from 2 disk failures.
+块级数据均匀条带化分布在可用磁盘上。可从 2 块磁盘故障中恢复。
 
 ![](/img/f2a0c2f8196c22bb.webp)
 
 ### RAID Linear
 
-Data is appended over multiple disks combining them into a single large disk. Provides no redundancy and is limited to the single disk read/write speed.
+数据跨多块磁盘追加存储，合并为一块大磁盘。不提供冗余，且速度受限于单块磁盘的读写速度。
 
 ![](/img/41c81336094120e1.webp)
 
-### Nested RAID
+### 嵌套 RAID {#nested-raid}
 
-Combination of multiple RAID configurations into another RAID. For example RAID 10 (RAID 1+0) combines disk mirroring (RAID 1) and disk striping (RAID 0)
+将多种 RAID 配置组合为另一种 RAID。例如，RAID 10（RAID 1+0）将磁盘镜像（RAID 1）和磁盘条带化（RAID 0）组合在一起。
 
 ![](/img/62c05c74537f6e74.webp)
 
-#### Configuration example
+#### 配置示例 {#configuration-example}
 
-In this example I'm using 10 SSD drives and configuring in RAID (RAID 1+0)
+本示例使用 10 块 SSD 硬盘并以 RAID（RAID 1+0）进行配置
 
-Create a RAID 0 block
+创建 RAID 0 块
 
 ```ros
 add raid-device-count=5 raid-type=0 slot=raid10 type=raid
 ```
 
-Create five RAID 1 blocks, each containing 2 devices and add them to set the master-raid to the previously created RAID 0 block (name=raid10)
+创建五个 RAID 1 块，每个块包含 2 个设备，并将其添加，以将 master-raid 设置为之前创建的 RAID 0 块（name=raid10）
 
 ```ros
 add raid-device-count=2 raid-master=raid10 raid-role=0 raid-type=1 slot=raid0 type=raid
@@ -197,7 +197,7 @@ add raid-device-count=2 raid-master=raid10 raid-role=3 raid-type=1 slot=raid3 ty
 add raid-device-count=2 raid-master=raid10 raid-role=4 raid-type=1 slot=raid4 type=raid
 ```
 
-Add drives to each RAID block
+将硬盘添加到每个 RAID 块
 
 ```ros
 set nvme1 raid-master=raid0 raid-role=0
@@ -214,13 +214,13 @@ set nvme10 raid-master=raid4 raid-role=1
 
 ```
 
-After this format, the raid10 block
+完成此格式化后，raid10 块
 
 ```ros
 format raid10 file-system=ext4 
 ```
 
-After formatting you should see the free space and use the block
+格式化完成后，应能看到可用空间，并使用该块
 
 ```ros
 23 BM        type=raid slot="raid10" slot-default="" parent=none uuid="ec3344f4-1662-49ab-b899-db1aaa217b0f" fs=ext4 model="RAID0 striped" size=9 601 967 652 864 
@@ -228,6 +228,6 @@ After formatting you should see the free space and use the block
              iscsi-export=no nfs-sharing=no smb-sharing=no media-sharing=no media-interface=none 
 ```
 
-Based on this configuration you can modify the RAID 10 configuration to fit as many storage devices as you require.
+基于此配置，你可以修改 RAID 10 配置，以容纳所需的存储设备数量。
 
-Similarly it is possible to create other nested RAID configurations, keeping the same principle as showcased in the example.
+同样，也可以创建其他嵌套 RAID 配置，遵循示例中展示的相同原则。

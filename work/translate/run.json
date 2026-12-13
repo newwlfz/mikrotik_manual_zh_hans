@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-13T21:38:07.456Z",
- "finished_at": "2026-12-13T22:05:25.239Z",
+ "started_at": "2026-12-13T22:07:18.287Z",
+ "finished_at": "2026-12-13T22:35:12.655Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 298,
- "translated_blocks": 271,
- "translated_titles": 12,
- "translated_sidebar_labels": 7,
+ "translated": 137,
+ "translated_blocks": 123,
+ "translated_titles": 8,
+ "translated_sidebar_labels": 3,
  "translated_comments": 0,
- "llm_translated": 271,
- "tm_reused": 27,
- "pages": 41,
+ "llm_translated": 123,
+ "tm_reused": 14,
+ "pages": 38,
  "block_errors": [
   {
    "file": "docs-7.24/developer-guides/scripting.md",
@@ -31,11 +31,6 @@
    "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
   },
   {
-   "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- arp-ping - address - src-address - count - dscp - interface - interval - routi"
-  },
-  {
    "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
    "reason": "model-kept-english-after-retry",
    "sample": "MIKROTIK-MIB MIB-2 HOST-RESOURCES-MIB IF-MIB IP-MIB IP-FORWARD-MIB IPV6-MIB BRID"
@@ -46,6 +41,11 @@
    "sample": "- source.ip - source.port - destination.ip - destination.port - network.transpor"
   },
   {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- **queue-type** - [队列](/docs/firewall-and-quality-of-service/queues/htb-hierarc"
+  },
+  {
    "file": "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
    "reason": "model-kept-english-after-retry",
    "sample": "`/ip/firewall/layer7-protocol/add` name=pass regexp=\"^passphrase/$\" `/ip/firewal"
@@ -53,22 +53,12 @@
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- **queue-type** - [队列](/docs/firewall-and-quality-of-service/queues/htb-hierarc"
+   "sample": "MIR (parent) ≥ MIR(child1) & MIR (parent) ≥ MIR(child2) & ... & MIR (parent) ≥ M"
   },
   {
    "file": "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
    "reason": "model-kept-english-after-retry",
    "sample": ":::tip[使用 FlashFig 批量配置] 如需大规模部署多台设备，请使用 FlashFig 工具： - [使用 FlashFig 批量配置 MikroT"
-  },
-  {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "MIR (parent) ≥ MIR(child1) & MIR (parent) ≥ MIR(child2) & ... & MIR (parent) ≥ M"
-  },
-  {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
@@ -81,14 +71,14 @@
    "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
   },
   {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+  },
+  {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- IDE - VMware Paravirtual SCSI - LSI Logic SAS - LSI Logic Parallel"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **use-ip-firewall** (*yes \\| no*; Def"
   },
   {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
@@ -101,19 +91,29 @@
    "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
   },
   {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- Amazon Web Services (AWS) - Google Cloud Platform (GCP) - [Hetzner Cloud](/doc"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": ":::info CPE 路由器模式： - \\* 无线接口连接至提供商网络（WAN 端口）； - \\* WAN 端口受防火墙保护且 DHCP Client 已启用"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
+  },
+  {
    "file": "docs-7.24/hardware/routerboard.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- RBcAP-2nD (cAP) - RBcAPGi-5acD2nD (cAP ac) - RBwsAP5Hac2nD (wsAP ac lite) - RB"
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local broker \"tb\""
-  },
-  {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- Amazon Web Services (AWS) - Google Cloud Platform (GCP) - [Hetzner Cloud](/doc"
+   "sample": "> :local broker \"tb\""
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
@@ -132,8 +132,13 @@
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
+   "reason": "model-kept-english-after-retry",
    "sample": "> :local addressRegex \"DC:2C:6E:0F:C0:3D\""
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local advertisingDataRegex \"15ff4f09\""
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth.md",
@@ -143,17 +148,37 @@
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
    "reason": "not_translated",
+   "sample": "> :local rssiThreshold \"-40\""
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "> :local gwName \"KNOT\\_A\""
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local broker \"tb\""
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local topic \"v1/gateway/telemetry\""
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local addressRegex \"DC:2C:6E:0F:C0:3D\""
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
    "sample": "> :local advertisingDataRegex \"15ff4f09\""
   },
   {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info CPE 路由器模式： - \\* 无线接口连接至提供商网络（WAN 端口）； - \\* WAN 端口受防火墙保护且 DHCP Client 已启用"
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local rssiThreshold \"-40\""
   },
   {
    "file": "docs-7.24/internet-of-things/gpio.md",
@@ -162,23 +187,13 @@
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local rssiThreshold \"-40\""
+   "reason": "model-kept-english-after-retry",
+   "sample": "> :local gwName \"1\""
   },
   {
    "file": "docs-7.24/internet-of-things/modbus.md",
    "reason": "meta_reply",
    "sample": "**Sub-menu:** `/iot modbus security-rules`"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local gwName \"KNOT\\_A\""
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### CPE RouterMode \\* 无线接口连接至提供商网络（WAN） 此处指的是 LTE 接口，而非无线接口。 \\* WAN 端口受防"
   },
   {
    "file": "docs-7.24/management-tools/winbox.md",
@@ -191,24 +206,14 @@
    "sample": "On the right side is located:"
   },
   {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "> :local broker \"tb\""
-  },
-  {
    "file": "docs-7.24/network-management/cloud.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- download-file"
   },
   {
    "file": "docs-7.24/network-management/cloud.md",
-   "reason": "echo",
+   "reason": "model-kept-english-after-retry",
    "sample": "- remove-file"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local topic \"v1/gateway/telemetry\""
   },
   {
    "file": "docs-7.24/network-management/cloud.md",
@@ -216,34 +221,9 @@
    "sample": "- upload-file"
   },
   {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### RouterMode \\* WAN 端口受防火墙保护并已启用 DHCP Client \\* 无线接口和以太网接口（WAN 端口除外）属于"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "> :local addressRegex \"DC:2C:6E:0F:C0:3D\""
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local advertisingDataRegex \"15ff4f09\""
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info WISP 网桥： \\* 无线和 LAN 接口已桥接； ### wlan1 配置 {#wlan1-configuration-1} - mode:"
-  },
-  {
    "file": "docs-7.24/network-management/dns.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- Cloudflare - Google - NextDNS - OpenDNS"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local rssiThreshold \"-40\""
   },
   {
    "file": "docs-7.24/network-management/dns.md",
@@ -251,19 +231,14 @@
    "sample": "- Mullvad - Yandex - UncensoredDNS - Quad9"
   },
   {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local gwName \"1\""
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- RB 411,433,435,493,800,M11,M33,1100 - CCR, ROSE Data server"
-  },
-  {
    "file": "docs-7.24/network-management/openflow.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- OFPC\\_FLOW\\_STATS - OFPC\\_TABLE\\_STATS - OFPC\\_PORT\\_STATS - OFPC\\_GROUP\\_STAT"
+  },
+  {
+   "file": "docs-7.24/network-management/proxy.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk="
   },
   {
    "file": "docs-7.24/network-management/openflow.md",
@@ -271,9 +246,9 @@
    "sample": "- OFPC\\_IP\\_REASM - OFPC\\_QUEUE\\_STATS - OFPC\\_PORT\\_BLOCKED"
   },
   {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "file": "docs-7.24/network-management/proxy.md",
    "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### LAN - etherx 上的 IP：192.168.88.1/24; ### 登录 {#login-7} - admin 没有密码。 "
+   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk= - cache-path="
   },
   {
    "file": "docs-7.24/network-management/openflow.md",
@@ -286,14 +261,14 @@
    "sample": "- OFPT\\_SET\\_ASYNC - OFPAT\\_SET\\_NW\\_TTL - OFPAT\\_DEC\\_NW\\_TTL - OFPAT\\_COPY\\_TT"
   },
   {
-   "file": "docs-7.24/network-management/proxy.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk="
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "reason": "echo",
+   "sample": ":::info ### CPE RouterMode \\* 无线接口连接至提供商网络（WAN） 此处指的是 LTE 接口，而非无线接口。 \\* WAN 端口受防"
   },
   {
-   "file": "docs-7.24/network-management/proxy.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk= - cache-path="
+   "file": "docs-7.24/system-information-and-utilities/device-mode.md",
+   "reason": "structure",
+   "sample": "There are four device modes available for configuration (mode=advanced is the de"
   }
  ],
  "policy_bilingual": {},
@@ -306,9 +281,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 1295,
+  "unchanged": 1306,
   "baselined": 0,
-  "created": 3614,
+  "created": 3603,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -320,30 +295,30 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 54042,
-  "titles": 1148,
-  "labels": 303,
-  "descriptions": 854,
-  "pages": 3496,
-  "units": 56347,
+  "blocks": 53905,
+  "titles": 1130,
+  "labels": 300,
+  "descriptions": 846,
+  "pages": 3487,
+  "units": 56181,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 332,
+    "titles": 327,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 301,
+    "titles": 296,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 4134,
-    "titles": 113,
-    "sidebar_labels": 62,
-    "descriptions": 114
+    "blocks": 3997,
+    "titles": 105,
+    "sidebar_labels": 59,
+    "descriptions": 106
    },
    "hardware": {
     "blocks": 13111,
@@ -11423,7 +11398,7 @@
     "section": "docs",
     "path": "storage/nvme-over-tcp.md",
     "blocks": 34,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11447,7 +11422,7 @@
     "section": "docs",
     "path": "storage/raid.md",
     "blocks": 35,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11463,7 +11438,7 @@
     "section": "docs",
     "path": "storage/rsync.md",
     "blocks": 10,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11479,7 +11454,7 @@
     "section": "docs",
     "path": "storage/smb.md",
     "blocks": 23,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11495,7 +11470,7 @@
     "section": "docs",
     "path": "storage/tmpfs.md",
     "blocks": 37,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22951,7 +22926,7 @@
     "section": "docs-7.25",
     "path": "storage/nvme-over-tcp.md",
     "blocks": 31,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22975,7 +22950,7 @@
     "section": "docs-7.25",
     "path": "storage/raid.md",
     "blocks": 33,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22991,7 +22966,7 @@
     "section": "docs-7.25",
     "path": "storage/rsync.md",
     "blocks": 11,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23007,7 +22982,7 @@
     "section": "docs-7.25",
     "path": "storage/smb.md",
     "blocks": 25,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23023,7 +22998,7 @@
     "section": "docs-7.25",
     "path": "storage/tmpfs.md",
     "blocks": 37,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23917,14 +23892,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/ping.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "diagnostics-monitoring-and-troubleshooting/snmp.md",
     "blocks": 1,
     "title": false,
@@ -24070,7 +24037,7 @@
    {
     "section": "docs-7.24",
     "path": "network-management/dhcp.md",
-    "blocks": 174,
+    "blocks": 158,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -24101,72 +24068,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "storage/nvme-over-tcp.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage/raid.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage/rsync.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage/self-encrypting-drives.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage/smb.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage/tmpfs.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "system-information-and-utilities/clock.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "system-information-and-utilities/device-mode.md",
-    "blocks": 38,
+    "blocks": 23,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -24174,7 +24077,7 @@
    {
     "section": "docs-7.24",
     "path": "system-information-and-utilities/e-mail.md",
-    "blocks": 20,
+    "blocks": 9,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24182,7 +24085,7 @@
    {
     "section": "docs-7.24",
     "path": "system-information-and-utilities/fetch.md",
-    "blocks": 17,
+    "blocks": 13,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -24190,7 +24093,7 @@
    {
     "section": "docs-7.24",
     "path": "system-information-and-utilities/files.md",
-    "blocks": 21,
+    "blocks": 17,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -28344,9 +28247,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 241442,
-  "completion": 230002,
-  "calls": 202
+  "prompt": 164758,
+  "completion": 87668,
+  "calls": 138
  },
  "model": "subq-savant-1.4-free",
  "error": null

@@ -1,93 +1,90 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T213807Z-88710d",
- "started_at": "2026-12-13T21:38:07.456Z",
- "started_ms": 1797197887456,
+ "run_id": "20261213T220718Z-d274f3",
+ "started_at": "2026-12-13T22:07:18.287Z",
+ "started_ms": 1797199638287,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797199387456,
- "deadline": "2026-12-13T22:03:07.456Z",
+ "deadline_ms": 1797201138287,
+ "deadline": "2026-12-13T22:32:18.287Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T22:02:08.613Z",
- "stopped_ms": 1797199328613,
- "elapsed_ms": 1441157,
- "headroom_ms": 58843,
+ "finished_at": "2026-12-13T22:31:18.287Z",
+ "stopped_ms": 1797201078287,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "storage/nvme-over-tcp.md",
-  "page_index": 41
+  "file_rel": "system-information-and-utilities/device-mode.md",
+  "page_index": 38
  },
  "completed": [
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/hardware/routerboard.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+  "docs-7.24/hardware/routerboard.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/management-tools/winbox.md",
   "docs-7.24/network-management/cloud.md",
-  "docs-7.24/mobile-networking/lte-5g.md",
   "docs-7.24/network-management/dns.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/network-management/openflow.md",
-  "docs-7.24/storage/btrfs/maintenance.md",
-  "docs-7.24/storage/btrfs/snapshots.md",
-  "docs-7.24/storage/btrfs.md",
-  "docs-7.24/storage/dlna.md",
-  "docs-7.24/storage/btrfs/raid.md",
-  "docs-7.24/storage/encrypted-storage.md",
-  "docs-7.24/storage/iscsi.md",
-  "docs-7.24/storage/nfs.md",
-  "docs-7.24/storage/raid/hot-spare.md",
   "docs-7.24/network-management/proxy.md",
-  "docs-7.24/storage/raid/moving-array.md",
-  "docs-7.24/storage/ramdisk.md",
+  "docs-7.24/network-management/openflow.md",
+  "docs-7.24/storage/nvme-over-tcp.md",
   "docs-7.24/storage/raid.md",
+  "docs-7.24/storage/self-encrypting-drives.md",
+  "docs-7.24/storage/rsync.md",
+  "docs-7.24/storage/tmpfs.md",
+  "docs-7.24/storage/smb.md",
+  "docs-7.24/storage.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/storage/nvme-over-tcp.md"
+  "docs-7.24/system-information-and-utilities/clock.md",
+  "docs-7.24/system-information-and-utilities/e-mail.md",
+  "docs-7.24/system-information-and-utilities/files.md",
+  "docs-7.24/system-information-and-utilities/fetch.md",
+  "docs-7.24/system-information-and-utilities/device-mode.md"
  ],
- "completed_pages": 41,
+ "completed_pages": 38,
  "pending": {
-  "blocks": 54042,
-  "titles": 1148,
-  "labels": 303,
-  "descriptions": 854,
-  "pages": 3496,
-  "units": 56347,
+  "blocks": 53905,
+  "titles": 1130,
+  "labels": 300,
+  "descriptions": 846,
+  "pages": 3487,
+  "units": 56181,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 332,
+    "titles": 327,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 301,
+    "titles": 296,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 4134,
-    "titles": 113,
-    "sidebar_labels": 62,
-    "descriptions": 114
+    "blocks": 3997,
+    "titles": 105,
+    "sidebar_labels": 59,
+    "descriptions": 106
    },
    "hardware": {
     "blocks": 13111,
@@ -11167,7 +11164,7 @@
     "section": "docs",
     "path": "storage/nvme-over-tcp.md",
     "blocks": 34,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11191,7 +11188,7 @@
     "section": "docs",
     "path": "storage/raid.md",
     "blocks": 35,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11207,7 +11204,7 @@
     "section": "docs",
     "path": "storage/rsync.md",
     "blocks": 10,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11223,7 +11220,7 @@
     "section": "docs",
     "path": "storage/smb.md",
     "blocks": 23,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11239,7 +11236,7 @@
     "section": "docs",
     "path": "storage/tmpfs.md",
     "blocks": 37,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22695,7 +22692,7 @@
     "section": "docs-7.25",
     "path": "storage/nvme-over-tcp.md",
     "blocks": 31,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22719,7 +22716,7 @@
     "section": "docs-7.25",
     "path": "storage/raid.md",
     "blocks": 33,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22735,7 +22732,7 @@
     "section": "docs-7.25",
     "path": "storage/rsync.md",
     "blocks": 11,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22751,7 +22748,7 @@
     "section": "docs-7.25",
     "path": "storage/smb.md",
     "blocks": 25,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22767,7 +22764,7 @@
     "section": "docs-7.25",
     "path": "storage/tmpfs.md",
     "blocks": 37,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23661,14 +23658,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/ping.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "diagnostics-monitoring-and-troubleshooting/snmp.md",
     "blocks": 1,
     "title": false,
@@ -23814,7 +23803,7 @@
    {
     "section": "docs-7.24",
     "path": "network-management/dhcp.md",
-    "blocks": 174,
+    "blocks": 158,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23845,72 +23834,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "storage/nvme-over-tcp.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage/raid.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage/rsync.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage/self-encrypting-drives.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage/smb.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage/tmpfs.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "storage.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "system-information-and-utilities/clock.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "system-information-and-utilities/device-mode.md",
-    "blocks": 38,
+    "blocks": 23,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23918,7 +23843,7 @@
    {
     "section": "docs-7.24",
     "path": "system-information-and-utilities/e-mail.md",
-    "blocks": 20,
+    "blocks": 9,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23926,7 +23851,7 @@
    {
     "section": "docs-7.24",
     "path": "system-information-and-utilities/fetch.md",
-    "blocks": 17,
+    "blocks": 13,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23934,7 +23859,7 @@
    {
     "section": "docs-7.24",
     "path": "system-information-and-utilities/files.md",
-    "blocks": 21,
+    "blocks": 17,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -28088,26 +28013,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 497,
-  "shard_entries": 11358,
-  "merged_entries": 11272
+  "shard_files": 506,
+  "shard_entries": 11493,
+  "merged_entries": 11405
  },
  "counts": {
-  "translated": 298,
-  "llm_translated": 271,
-  "tm_reused": 27,
-  "titles": 12,
-  "labels": 7,
+  "translated": 137,
+  "llm_translated": 123,
+  "tm_reused": 14,
+  "titles": 8,
+  "labels": 3,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T210850Z-dd97c4",
+  "run_id": "20261213T213807Z-88710d",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T21:08:50.236Z",
-  "finished_at": "2026-12-13T21:32:56.704Z",
+  "started_at": "2026-12-13T21:38:07.456Z",
+  "finished_at": "2026-12-13T22:02:08.613Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 248,
-  "tm_merged_entries": 10986
+  "translated": 298,
+  "tm_merged_entries": 11272
  }
 }

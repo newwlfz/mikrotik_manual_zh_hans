@@ -6,7 +6,7 @@ tags:
   - 'ping'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/ping
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:38:06.969Z"
+translated_at: "2026-12-13T22:07:17.937Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -20,16 +20,7 @@ Ping 使用 Internet Control Message Protocol (ICMP) Echo 消息判断远程主�
 
 RouterOS Ping 工具允许配置各种附加参数，例如：
 
-- arp-ping
-- address
-- src-address
-- count
-- dscp
-- interface
-- interval
-- routing-table
-- size
-- ttl
+请提供需要翻译的 RouterOS 文档内容。
 
 先来看一个非常简单的示例：
 

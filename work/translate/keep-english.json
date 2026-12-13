@@ -179,6 +179,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "NVMe over TCP",
+   "original": "NVMe over TCP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Netinstall",
    "original": "Netinstall",
    "reason": "model-kept-proper-noun"
@@ -229,6 +234,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "RAID",
+   "original": "RAID",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "REST API",
    "original": "REST API",
    "reason": "model-kept-proper-noun"
@@ -251,6 +261,16 @@
   {
    "key": "RouterBOOT",
    "original": "RouterBOOT",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Rsync",
+   "original": "Rsync",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "SMB",
+   "original": "SMB",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -296,6 +316,11 @@
   {
    "key": "The Things Stack",
    "original": "The Things Stack",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Tmpfs",
+   "original": "Tmpfs",
    "reason": "model-kept-proper-noun"
   },
   {

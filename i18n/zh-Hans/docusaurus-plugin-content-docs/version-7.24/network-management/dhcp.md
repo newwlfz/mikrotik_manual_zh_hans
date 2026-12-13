@@ -5,7 +5,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dhcp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:38:06.969Z"
+translated_at: "2026-12-13T22:07:17.937Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -328,10 +328,10 @@ Flags: D - dynamic
 
 ![](/img/443bb0b3b79cfaa3.webp)
 
-- ISP is routing prefix 2001:DB8::/62 to the router R1.
-- Router R1 runs a DHCPv6 server to delegate /64 prefixes to the customer routers CE1 and CE2.
-- DHCP client on routers CE1 and CE2 receives a delegated /64 prefix from the DHCP server (R1).
-- Client routers use the received prefix to set up RA on the local interface.
+- ISP 将前缀 2001:DB8::/62 路由到路由器 R1。
+- 路由器 R1 运行 DHCPv6 server，向客户路由器 CE1 和 CE2 委派 /64 前缀。
+- 路由器 CE1 和 CE2 上的 DHCP client 从 DHCP server（R1）接收委派的 /64 前缀。
+- 客户端路由器使用接收到的前缀在本地接口上配置 RA。
 
 **Configuration**
 
@@ -367,11 +367,11 @@ add address=::1/64 from-pool=my-ipv6 interface=to-clients advertise=yes
 /ipv6/address/add address=::1/64 from-pool=my-ipv6 interface=to-clients advertise=yes
 ```
 
-**Check the status**
+**检查状态**
 
-After configuration is complete, we can verify that each CE router received its own prefix
+配置完成后，即可验证各 CE 路由器是否收到了各自的前缀。
 
-On the server:
+在服务器上：
 
 ```ros
 [admin@R1] /ipv6/dhcp-server/binding> print
@@ -381,7 +381,7 @@ On the server:
 2 D 2001:db8:2::/64 0019d1393535 565 server1 bound
 ```
 
-On client:
+在客户端上：
 
 ```ros
 [admin@CE1] /ipv6/dhcp-client> print 
@@ -395,7 +395,7 @@ Flags: D - dynamic
 0 D my-ipv6 2001:db8:1::/64 64
 ```
 
-We can also see that an IPv6 address was automatically added from the prefix pool:
+还可以看到，IPv6 地址已从前缀池自动添加：
 
 ```ros
 [admin@CE1] /ipv6/address> print 
@@ -404,7 +404,7 @@ Flags: X - disabled, I - invalid, D - dynamic, G - global, L - link-local
 ..
 ```
 
-And pool usage shows that 'Address' is allocating the pool
+池使用情况显示，“Address”正在分配该池
 
 ```ros
 [admin@CE1] /ipv6/pool/used> print
@@ -414,44 +414,43 @@ my-ipv6 2001:db8:1::/64 Address to-clients
 
 ## DHCP Server
 
-### Summary {#summary-2}
+### 摘要 {#summary-2}
 
-The DHCP (Dynamic Host Configuration Protocol) is used for the easy distribution of IP addresses in a network. The MikroTik RouterOS implementation includes both server and client parts and is compliant with RFC 2131.
+DHCP（动态主机配置协议）用于在网络中轻松分发 IP 地址。MikroTik RouterOS 的实现同时包含服务器端和客户端部分，并符合 RFC 2131。
 
-The router supports an individual server for each Ethernet-like interface. The MikroTik RouterOS DHCP server supports the basic functions of giving each requesting client an IP address/netmask lease, default gateway, domain name, DNS-server(s) and WINS-server(s) (for Windows clients) information (set up in the DHCP networks submenu).
+路由器支持为每个类似 Ethernet 的接口提供独立的服务器。MikroTik RouterOS DHCP Server 支持以下基本功能：为每个发出请求的 DHCP Client 分配 IP 地址/子网掩码租约、默认网关、域名、DNS 服务器和 WINS 服务器（供 Windows 客户端使用）信息（在 DHCP networks 子菜单中设置）。
 
-In order for the DHCP server to work, IP pools must also be configured (do not include the DHCP server's own IP address into the pool range) and the DHCP networks must also be configured.
+要使 DHCP Server 正常工作，还必须配置 IP 地址池（不要将 DHCP Server 自身的 IP 地址包含在地址池范围内），并且还必须配置 DHCP networks。
 
-It is also possible to hand out leases for DHCP clients using the RADIUS server; the supported parameters for a RADIUS server are as follows:
+也可以通过 RADIUS 服务器为 DHCP Client 分配租约；RADIUS 服务器支持的参数如下：
 
 #### Access-Request
 
-- NAS-Identifier - router identity.
-- NAS-IP-Address - IP address of the router itself.
-- NAS-Port - the ID of the interface where the DHCP server is configured. This value is the same as the IF-MIB::ifIndex.
-- NAS-Port-Id - the name of the interface where the DHCP server is configured.
-- NAS-Port-Type - Ethernet.
-- Calling-Station-Id - client identifier (active-client-id).
-- Framed-IP-Address - IP address of the client (active-address).
-- Called-Station-Id - the name of the DHCP server.
-- User-Name - MAC address of the client (active-mac-address).
-- Password - " ".
+- NAS-Identifier - 路由器标识。
+- NAS-IP-Address - 路由器自身的 IP 地址。
+- NAS-Port - 配置 DHCP Server 的接口 ID。该值与 IF-MIB::ifIndex 相同。
+- NAS-Port-Id - 配置 DHCP Server 的接口名称。
+- NAS-Port-Type - Ethernet。
+- Calling-Station-Id - 客户端标识（active-client-id）。
+- Framed-IP-Address - 客户端的 IP 地址（active-address）。
+- Called-Station-Id - DHCP Server 的名称。
+- User-Name - 客户端的 MAC 地址（active-mac-address）。
+- Password - " "。
 
 #### Access-Accept
 
-- Framed-IP-Address - IP address that will be assigned to a client.
-- Framed-Pool - IP pool from which to assign an IP address to a client.
-- Rate-Limit - Data rate limitation for DHCP clients. Format is: rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time][priority] [rx-rate-min[/tx-rate-min]]]]. All rates should be numbers with optional 'k' (1,000s) or 'M' (1,000,000s). If tx-rate is not specified, rx-rate is used as tx-rate too. Same goes for tx-burst-rate and tx-burst-threshold and tx-burst-time. If both rx-burst-threshold and tx-burst-threshold are not specified (but burst-rate is specified), rx-rate and tx-rate are used as burst thresholds. If both rx-burst-time and tx-burst-time are not specified, 1s is used as the default. Priority takes values 1..8, where 1 implies the highest priority, but 8 - the lowest. If rx-rate-min and tx-rate-min are not specified, rx-rate and tx-rate values are used. The rx-rate-min and tx-rate-min values cannot exceed rx-rate and tx-rate values.
-- Ascend-Data-Rate - TX/RX data rate limitation if multiple attributes are provided, the first limits the tx data rate, the second - the RX data rate. If used together with Ascend-Xmit-Rate, specifies the RX rate. 0 if unlimited.
-- Ascend-Xmit-Rate - tx data rate limitation. It may be used to specify the TX limit only instead of sending two sequential Ascend-Data-Rate attributes (in that case Ascend-Data-Rate will specify the receive rate). 0 if unlimited.
-- Session-Timeout - max lease time (lease-time).
+- Framed-IP-Address - 将分配给客户端的 IP 地址。
+- Framed-Pool - 用于向客户端分配 IP 地址的 IP 地址池。
+- Rate-Limit - DHCP 客户端的数据速率限制。格式为：rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time][priority] [rx-rate-min[/tx-rate-min]]]]。所有速率应为数字，可带 'k'（1,000）或 'M'（1,000,000）。如果未指定 tx-rate，则 rx-rate 也用作 tx-rate。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。如果 rx-burst-threshold 和 tx-burst-threshold 均未指定（但指定了 burst-rate），则使用 rx-rate 和 tx-rate 作为突发阈值。如果 rx-burst-time 和 tx-burst-time 均未指定，则默认使用 1s。priority 取值为 1..8，其中 1 表示最高优先级，8 表示最低优先级。如果未指定 rx-rate-min 和 tx-rate-min，则使用 rx-rate 和 tx-rate 的值。rx-rate-min 和 tx-rate-min 的值不能超过 rx-rate 和 tx-rate 的值。
+- Ascend-Data-Rate - TX/RX 数据速率限制。如果提供多个属性，第一个限制 tx 数据速率，第二个限制 RX 数据速率。如果与 Ascend-Xmit-Rate 一起使用，则指定 RX 速率。0 表示不限制。
+- Ascend-Xmit-Rate - tx 数据速率限制。它可用于仅指定 TX 限制，而不发送两个连续的 Ascend-Data-Rate 属性（此时 Ascend-Data-Rate 将指定接收速率）。0 表示不限制。
+- Session-Timeout - 最大租约时间（lease-time）。
 
 :::warning
-DHCP server requires a real interface to receive raw ethernet packets. If the interface is a Bridge interface, then the Bridge must have a real interface attached as a port to that bridge which will receive the raw ethernet packets. It cannot function correctly on a dummy (empty bridge) interface.
-
+DHCP Server 需要真实接口来接收原始以太网数据包。如果接口是 Bridge 接口，则该 Bridge 必须将一个真实接口作为端口连接到该 Bridge，以接收原始以太网数据包。它无法在虚拟（空 Bridge）接口上正常工作。
 :::
 
-### DHCP Server Properties
+### DHCP Server 属性 {#dhcp-server-properties}
 
 | Property | Description |
 | :-- | :-- |
