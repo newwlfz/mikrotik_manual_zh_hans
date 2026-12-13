@@ -1,16 +1,17 @@
 ---
-title: "IPv6 Addresses"
-description: 'This page introduces IPv6 addressing in MikroTik RouterOS, covering its benefits over IPv4, address types and syntax, simplified representation with zero compression, prefix notation, and the absence of broadcast addresses replaced by multicast.'
+title: "IPv6 地址"
+description: "本页介绍 MikroTik RouterOS 中的 IPv6 寻址，涵盖其相较于 IPv4 的优势、地址类型与语法、采用零压缩的简化表示法、前缀表示法，以及没有广播地址、改由组播取代的情况。"
 tags:
   - 'fundamentals'
   - 'ip'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals/ipv6-addresses
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T10:10:09.430Z"
+translated_at: "2026-12-13T10:38:52.878Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "IPv6 地址"
 ---
 
 互联网协议第 6 版（IPv6）是互联网协议（IP）的更新版本。最初预计它能在足够短的时间内取代 IPv4，但就目前来看，这两个版本似乎将在可预见的未来于互联网上共存。尽管如此，随着未分配的 IPv4 地址池耗尽之日临近，IPv6 正变得愈发重要。
@@ -233,7 +234,7 @@ Flags: X - disabled, I - invalid, D - dynamic, G - global, L - link-local
 
 ### 配置 IPv6 地址 {#configuring-ipv6-address}
 
-This example shows how to set up simple addressing with global IPv6 addresses between two routers.
+本示例展示如何在两台路由器之间使用全局 IPv6 地址进行简单的地址配置。
 
 R1 configuration:
 
@@ -249,7 +250,7 @@ R2 configuration:
 add address=2001:DB8::2/64 interface=ether1 advertise=no
 ```
 
-Check the address list:
+查看地址列表：
 
 ```text
 [admin@R1] /ipv6 address> print
@@ -259,9 +260,9 @@ Flags: X - disabled, I - invalid, D - dynamic, G - global, L - link-local
 3 DL fe80::219:d1ff:fe39:3535/64                           ether1        no
 ```
 
-Notice that our added address has a G flag indicating that this address can be globally routed. We also have a link-local address on the interface which is created automatically for every IPv6-capable interface.
+请注意，所添加的地址带有 G 标志，表示该地址可全局路由。接口上还有一个链路本地地址，该地址会为每个支持 IPv6 的接口自动创建。
 
-Test connectivity:
+测试连通性：
 
 ```text
 [admin@R1] /ipv6 address> /ping 2001:DB8::2
@@ -271,9 +272,9 @@ HOST                                     SIZE TTL TIME  STATUS
     sent=2 received=2 packet-loss=0% min-rtt=0ms avg-rtt=6ms max-rtt=12ms
 ```
 
-### SLAAC IPv6 Address
+### SLAAC IPv6 地址 {#slaac-ipv6-address}
 
-If under IPv6/Settings menu "accept-router-advertisements" option is enabled and the router receives a Router Advertisement packet, then the SLAAC IPv6 address will be automatically assigned to the interface on which the advertisements were received. This address will have DG flags meaning that the address is dynamic and global. Such addresses will show valid and lifetime parameters.
+在 IPv6/Settings 菜单下，如果启用了“accept-router-advertisements”选项，并且路由器收到 Router Advertisement 数据包，则 SLAAC IPv6 地址会自动分配给收到通告的接口。该地址带有 DG 标志，表示该地址是动态且全局的。此类地址将显示 valid 和 lifetime 参数。
 
 ```text
 [admin@R1] /ipv6/address/print detail where dynamic && global 
@@ -283,7 +284,7 @@ Flags: X - disabled, I - invalid, D - dynamic; G - global, L - link-local
       preferred=1w 
 ```
 
-If SLAAC addresses are accepted, then also dynamic route toward the Internet will be generated. It will also contain a few limitations if specified on the advertisement packet. For example, hop-limit and MTU. If multiple addresses are received on the same interface, then the lowest of the MTU values per interface will be used.
+如果接受 SLAAC 地址，则还会生成指向互联网的动态路由。如果通告数据包中指定了限制，该路由也会包含这些限制。例如 hop-limit 和 MTU。如果同一接口收到多个地址，则使用该接口上最小的 MTU 值。
 
 ```text
 [admin@R1] /routing/route/print detail where slaac 

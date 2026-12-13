@@ -10,7 +10,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals
 captured_at: '2026-12-12T06:36:03.410Z'
 pagination_prev: null
-translated_at: "2026-12-13T10:10:09.430Z"
+translated_at: "2026-12-13T10:38:52.878Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -112,33 +112,33 @@ IPv4 使用 4 字节地址，这些地址被划分为四个 8 位字段，称为
 
 - **网络地址** - 范围中的第一个地址用于标识网络（在本示例中，网络地址为 192.168.3.0）
 
-- **Broadcast address** - the last/highest address from the range ( in our example it is 192.168.3.255). Broadcast address is used to send the data to all possible destinations (**all-hosts broadcast**), which permits the sender to send the data only once, and all receivers receive a copy of it. In the IPv4 protocol, the address 255.255.255.255 is used for **local broadcast**. In addition, a directed (limited) broadcast can be made to network broadcast address.
-- **Unicast address** - all other addresses from the range can be used to identify specific host in the network (in our example range is from 1 to 254 for host identification).
+- **广播地址**：该范围中的最后一个/最高地址（在本示例中为 192.168.3.255）。广播地址用于将数据发送到所有可能的目标（**全主机广播**），这样发送方只需发送一次数据，所有接收方都会收到其副本。在 IPv4 协议中，地址 255.255.255.255 用于**本地广播**。此外，还可以向网络广播地址发起定向（受限）广播。
+- **单播地址**：该范围中的所有其他地址可用于标识网络中的特定主机（在本示例中，用于标识主机的地址范围为 1 到 254）。
 
-The same as in Ethernet protocol there is also a special address range for **multicast**. Multicast address is used to associate with a group of interested receivers. In IPv4, addresses `224.0.0.0` through `239.255.255.255` are designated as multicast addresses. The sender sends a single datagram from its unicast address to the multicast group address and the intermediary routers take care of making copies and sending them to all receivers that have joined the corresponding multicast group;
+与以太网协议一样，**组播**也有专门的地址范围。组播地址用于关联一组感兴趣的接收方。在 IPv4 中，地址 `224.0.0.0` 到 `239.255.255.255` 被指定为组播地址。发送方从其单播地址向组播组地址发送单个数据报，中间路由器负责制作副本并将其发送给所有已加入相应组播组的接收方；
 
-Logical IP network, unicast, broadcast and multicast visualization:
+逻辑 IP 网络、单播、广播和组播示意图：
 ![](/img/ae89b1af09de96ce.png)
 
-There are also address ranges reserved for a special purpose:
+此外，还有一些地址范围保留用于特殊用途：
 
-- [Private address range (RFC 1918)](https://tools.ietf.org/html/rfc1918), that should be used only in local networks and typically are dropped when forwarded to the internet:
-  - 10.0.0.0/8 - start: 10.0.0.0; end: 10.255.255.255
-  - 172.16.0.0/12 - start: 172.16.0.0; end:172.31.255.255
-  - 192.168.0.0/16 - start: 192.168.0.0; end: 192.168.255.255
+- [私有地址范围（RFC 1918）](https://tools.ietf.org/html/rfc1918)，仅应在本地网络中使用，通常在转发到互联网时会被丢弃：
+  - 10.0.0.0/8 - 起始：10.0.0.0；结束：10.255.255.255
+  - 172.16.0.0/12 - 起始：172.16.0.0；结束：172.31.255.255
+  - 192.168.0.0/16 - 起始：192.168.0.0；结束：192.168.255.255
 
-- 198.18.0.0/15 - benchmarking
-- 192.88.99.0/24 - 6to4 relay anycast address range
-- 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 - documentation
-- 169.254.0.0/16 - auto-configuration address range
+- 198.18.0.0/15 - 基准测试
+- 192.88.99.0/24 - 6to4 中继任播地址范围
+- 192.0.2.0/24、198.51.100.0/24、203.0.113.0/24 - 文档用途
+- 169.254.0.0/16 - 自动配置地址范围
 
-#### Point-to-point addressing
+#### 点对点寻址 {#point-to-point-addressing}
 
-Point-to-point addressing, as name implies, can be used to set layer3 network consisting of only two nodes. There are two ways to set such adressing:
+点对点寻址，顾名思义，可用于构建仅包含两个节点的三层网络。设置此类寻址有两种方式：
 
-- Use /31 address range
-- Use /32 addresses where the network address is set as remote node`s ip address.  
-  For example:
+- 使用 /31 地址范围
+- 当网络地址设置为对端节点的 IP 地址时，使用 /32 地址。  
+  例如：
 
   ```mermaid
   flowchart LR
@@ -151,9 +151,9 @@ Point-to-point addressing, as name implies, can be used to set layer3 network co
     style H2 text-align:left
   ```
 
-#### Address configuration
+#### 地址配置 {#address-configuration}
 
-Consider a setup where two routers are directly connected with the cable and we do not want to waste address space:
+考虑这样一种部署：两台路由器通过线缆直连，且不希望浪费地址空间：
 
 Router 1:
 
@@ -169,21 +169,21 @@ Router 2:
 add address=172.16.1.1/32 interface=ether1 network=10.1.1.1
 ```
 
-## ARP and Tying It All Together
+## ARP 与整体协同 {#arp-and-tying-it-all-together}
 
-Even though IP packets are addressed using IP addresses, hardware addresses must be used to actually transport data from one host to another.
+尽管 IP 数据包使用 IP 地址进行寻址，但实际在一台主机与另一台主机之间传输数据时，必须使用硬件地址。
 
-This brings us to **Address Resolution Protocol (ARP)** which is used for mapping the **IPv4** address of the host to the hardware address (MAC). **ARP** protocol is referenced in [RFC 826](https://tools.ietf.org/html/rfc826). It is a thing of the past which is eliminated by multicast for IPv6, however it will stay as long as IPv4 is in use.
+下面介绍 **Address Resolution Protocol (ARP)**，它用于将主机的 **IPv4** 地址映射到硬件地址（MAC）。**ARP** 协议在 [RFC 826](https://tools.ietf.org/html/rfc826) 中引用。它已是过去式，在 IPv6 中被多播取代，但只要 IPv4 仍在使用，它就会继续存在。
 
-Each network device has a table of currently used ARP entries. Normally the table is built dynamically, but to increase network security, it can be partially or completely built statically by means of adding static entries.
+每台网络设备都有一张表，其中记录当前使用的 ARP 表项。通常该表是动态生成的，但为了提高网络安全性，可以通过添加静态表项，将其部分或全部静态生成。
 
-When a host on the local area network wants to send an IP packet to another host in this network, it must look for the Ethernet MAC address of destination host in its ARP cache. If the destination host’s MAC address is not in the ARP table, then the ARP request is sent to find the device with a corresponding IP address. ARP sends a broadcast request message to all devices on the LAN by asking the devices with the specified IP address to reply with its MAC address. A device that recognizes the IP address as its own returns ARP response with its own MAC address:
+当局域网中的一台主机要向该网络中的另一台主机发送 IP 数据包时，它必须在其 ARP 缓存中查找目标主机的以太网 MAC 地址。如果目标主机的 MAC 地址不在 ARP 表中，则会发送 ARP 请求，以查找具有相应 IP 地址的设备。ARP 向局域网中的所有设备发送广播请求消息，要求具有指定 IP 地址的设备以其 MAC 地址进行应答。识别出该 IP 地址属于自己的设备会返回带有自身 MAC 地址的 ARP 响应：
 
 ![](/img/c1a293bbaaa090ff.jpg)
 
-Let's make a simple configuration and take a closer look at processes when **Host A** tries to ping **Host C**.
+进行简单配置，并仔细观察 **Host A** 尝试 ping **Host C** 时的处理过程。
 
-At first, we add IP addresses on **Host A**:
+首先，在 **Host A** 上添加 IP 地址：
 
 ```ros
 /ip address add address=10.155.101.225/24 interface=ether1
@@ -201,7 +201,7 @@ At first, we add IP addresses on **Host A**:
 /ip address add address=10.155.101.217/24 interface=ether1
 ```
 
-Let's run a packet sniffer that saves packet dump to the file and run the ping command on **Host A**:
+运行数据包嗅探器，将数据包转储保存到文件，然后在 **Host A** 上运行 ping 命令：
 
 ```ros
 /tool sniffer
@@ -211,15 +211,15 @@ Let's run a packet sniffer that saves packet dump to the file and run the ping c
 /tool sniffer stop
 ```
 
-Now you can download arp.pcap file from the router and open it in Wireshark for analyzing:
+现在，可以从路由器下载 arp.pcap 文件，并在 Wireshark 中打开进行分析：
 
 ![](/img/89cf3cd1daf79e24.png)
 
-- **Host A** sends **ARP** message asking who has "10.155.101.217"
-- **Host C** responds that 10.155.101.217 can be reached at 08:00:27:3C:79:3A MAC address
-- Both **Host A** and **Host C** now have updated their **ARP** tables and ICMP (ping) packets can be sent
+- **主机 A** 发送 **ARP** 消息，询问谁拥有“10.155.101.217”
+- **主机 C** 回应称，10.155.101.217 可通过 MAC 地址 08:00:27:3C:79:3A 访问
+- **主机 A** 和 **主机 C** 现在都已更新各自的 **ARP** 表，并且可以发送 ICMP（ping）数据包
 
-If you look at ARP tables of both hosts by running `/ip/arp/print`, you should be able to see relevant entries:
+通过运行 `/ip/arp/print` 查看两台主机的 ARP 表，应能看到相关条目：
 
 ```routeros
 [admin@host_a] /ip arp> print 
@@ -235,11 +235,11 @@ Columns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF, STATUS
  0 DC 10.155.101.225  08:00:27:85:69:B5 ether1        main  reachable
 ```
 
-There might be scenarios where different behavior is necessary. RouterOS allows configuring different modes for interfaces that support **ARP**:
+某些场景下可能需要不同的行为。RouterOS 允许为支持 **ARP** 的接口配置不同模式：
 
-- **Enabled** - ARPs will be discovered automatically and new dynamic entries will be added to the ARP table. This is a default mode for interfaces.
-- **Disabled** - If the ARP feature is turned off on the interface, then ARP requests from clients are not answered by the router. Therefore, static ARP entry should be added to the clients as well. For example,
-  Host A:
+- **Enabled** - ARP 会被自动发现，新的动态条目将添加到 ARP 表。这是接口的默认模式。
+- **Disabled** - 如果在接口上关闭 ARP 功能，则路由器不会应答来自客户端的 ARP 请求。因此，客户端也应添加静态 ARP 条目。例如，
+  主机 A：
 
   ```ros
   /interface/set ether1 arp=disabled
@@ -252,16 +252,16 @@ There might be scenarios where different behavior is necessary. RouterOS allows 
   /ip arp add mac-address=08:00:27:85:69:B5 address=10.155.101.225 interface=ether1
   ```
 
-- **Reply Only** - If the ARP property is set to `reply-only` on the interface, then the router only replies to ARP requests. Neighbour MAC addresses will be resolved using `/ip/arp` statically, but there will be no need to add the router's MAC address to other hosts' ARP tables like in the cases where ARP is disabled.
+- **仅回复** - 如果接口上的 ARP 属性设置为 `reply-only`，则路由器只应答 ARP 请求。邻居 MAC 地址将通过 `/ip/arp` 静态解析，但无需像禁用 ARP 时那样将路由器的 MAC 地址添加到其他主机的 ARP 表中。
 
-- **Proxy ARP** - A router with properly configured proxy ARP feature acts as a transparent proxy between directly connected networks. This behavior can be useful, for example, if you want to assign dial-in (PPP, PPPoE, PPTP) clients IP addresses from the same address space as used on the connected LAN.
+- **代理 ARP** - 正确配置代理 ARP 功能的路由器，可在直连网络之间充当透明代理。例如，如果需要为拨入（PPP、PPPoE、PPTP）客户端分配 IP 地址，且这些地址来自所连接 LAN 使用的同一地址空间，则此行为会很有用。
 
-- **Local Proxy ARP** - If the arp property is set to `local-proxy-arp` on an interface, then the router performs proxy ARP to/from this interface only. I.e. for traffic that comes in and goes out of the same interface. In a normal LAN, the default behavior is for two network hosts to communicate directly with each other, without involving the router.
-  The router will respond to all client hosts with the router's own interface MAC address instead of the other host's MAC address.
+- **本地代理 ARP** - 如果接口上的 arp 属性设置为 `local-proxy-arp`，则路由器仅针对该接口执行代理 ARP。也就是说，只处理从同一接口进入并离开的流量。在普通 LAN 中，默认行为是两台网络主机直接通信，不经过路由器。
+  路由器将使用自身接口的 MAC 地址（而非另一台主机的 MAC 地址）应答所有客户端主机。
 
-  E.g. If Host A (192.168.88.2/24) queries for the MAC address of Host B (192.168.88.3/24), the router would respond with its own MAC address. In other words, if local-proxy-arp is enabled, the router would assume responsibility for forwarding traffic between Host A 192.168.88.2 and Host B 192.168.88.3. All the ARP cache entries on Hosts A and B will reference the router's MAC address. In this case, the router is performing local-proxy-arp for the entire subnet 192.168.88.0/24.
+  例如，如果主机 A（192.168.88.2/24）查询主机 B（192.168.88.3/24）的 MAC 地址，路由器将以其自身 MAC 地址应答。换句话说，如果启用了 local-proxy-arp，路由器将负责在主机 A 192.168.88.2 和主机 B 192.168.88.3 之间转发流量。主机 A 和 B 上的所有 ARP 缓存条目都将引用路由器的 MAC 地址。在这种情况下，路由器正在为整个子网 192.168.88.0/24 执行 local-proxy-arp。
 
-  An example for RouterOS local-proxy-arp could be a bridge setup with a DHCP server and isolated bridge ports where hosts from the same subnet can reach each other only at Layer3 through bridge IP.
+  RouterOS local-proxy-arp 的一个示例可以是带有 DHCP Server 和隔离的网桥端口的网桥配置，其中同一子网中的主机只能通过网桥 IP 在三层上相互访问。
 
   ```ros
   /interface bridge
@@ -272,20 +272,20 @@ There might be scenarios where different behavior is necessary. RouterOS allows 
   add bridge=bridge1 horizon=1 interface=ether4
   ```
 
-  This technology is known by different names:
-  - In RFC 3069 it is called VLAN Aggregation;
-  - Cisco and Allied Telesis call it Private VLAN;
-  - Hewlett-Packard calls it Source-Port filtering or port-isolation;
-  - Ericsson calls it MAC-Forced Forwarding (RFC Draft).
+  这项技术有不同的名称：
+  - 在 RFC 3069 中称为 VLAN Aggregation；
+  - Cisco 和 Allied Telesis 称之为 Private VLAN；
+  - Hewlett-Packard 称之为 Source-Port filtering 或 port-isolation；
+  - Ericsson 称之为 MAC-Forced Forwarding（RFC Draft）。
 
-#### Proxy ARP Example
+#### 代理 ARP 示例 {#proxy-arp-example}
 
-Let's look at the example diagram.  
+请看示例图。  
 ![](/img/6656a080221d2bea.jpg)
 
-**Host A** (172.16.1.2) on Subnet A wants to send packets to **Host D** (172.16.2.3) on Subnet B. **Host A** has a /16 subnet mask which means that it believes that it is directly connected to all 172.16.0.0/16 network (the same LAN). It broadcasts on Subnet A to clarify the MAC address of **Host D**.
+**Host A**（172.16.1.2）位于子网 A，希望向子网 B 上的 **Host D**（172.16.2.3）发送数据包。**Host A** 的子网掩码为 /16，这意味着它认为自己直接连接到整个 172.16.0.0/16 网络（同一局域网）。它在子网 A 上广播，以获取 **Host D** 的 MAC 地址。
 
-Info from packet analyzer software:
+数据包分析软件提供的信息：
 
 ```text
  No.     Time   Source             Destination       Protocol  Info
@@ -311,15 +311,15 @@ Address Resolution Protocol (request)
     Target IP address: 173.16.2.3
 ```
 
-With this ARP request, **Host A** (172.16.1.2) is asking **Host D** (172.16.2.3) to send its MAC address.  Layer-2 broadcast means that frame will be sent to all hosts in the same layer-2 broadcast domain which includes the **ether0** interface of the router, but does not reach **Host D**, because router by default does not forward layer-2 broadcasts.
+在此 ARP 请求中，**Host A**（172.16.1.2）请求 **Host D**（172.16.2.3）发送其 MAC 地址。二层广播意味着该帧将发送到同一二层广播域中的所有主机，其中包括路由器的 **ether0** 接口，但不会到达 **Host D**，因为路由器默认不转发二层广播。
 
-To fix this problem we need to enable `proxy-arp` on ether0:
+要解决此问题，需要在 ether0 上启用 `proxy-arp`：
 
 ```ros
 /interface/ethernet set ether0 arp=proxy-arp
 ```
 
-Now, the router knows that the target address (172.16.2.3) is on another subnet and is reachable, it sends a unicast reply to **Host A** with its own **MAC** address. Basically, it is saying "send these packets to me, and I'll get it to where it needs to go."
+现在，路由器已知目标地址（172.16.2.3）位于另一个子网且可达，于是用它自己的 **MAC** 地址向 **Host A** 发送单播应答。实际上它是在说：“把这些数据包发给我，我会把它们送到该去的地方。”
 
 ```text
 No.     Time   Source            Destination         Protocol   Info
@@ -345,7 +345,7 @@ Address Resolution Protocol (reply)
    Target IP address: 172.16.1.2
 ```
 
-When Host A receives ARP response it updates its ARP table, as shown:
+当 Host A 收到 ARP 响应后，它会更新自己的 ARP 表，如下所示：
 
 ```text
 C:\Users\And>arp -a
@@ -356,27 +356,27 @@ Interface: 173.16.2.1 --- 0x8
   173.16.2.2            00-0c-42-52-2e-cf    dynamic
 ```
 
-After MAC table update, **Host A** forwards all the packets intended for **Host D** (172.16.2.3) directly to router interface ether0 (00:0c:42:52:2e:cf) and the router forwards packets to **Host D**. The ARP cache on the hosts in Subnet A is populated with the MAC address of the router for all the hosts on Subnet B. Hence, all packets destined to Subnet B are sent to the router. The router forwards those packets to the hosts in Subnet B.
+MAC 表更新后，**Host A** 将所有发往 **Host D**（172.16.2.3）的数据包直接转发到路由器接口 ether0（00:0c:42:52:2e:cf），再由路由器把数据包转发给 **Host D**。子网 A 中各主机的 ARP 缓存中，子网 B 所有主机的条目都填入路由器的 MAC 地址。因此，所有发往子网 B 的数据包都会先发送到路由器。路由器再将这些数据包转发给子网 B 中的主机。
 
-Multiple IP addresses by the host are mapped to a single MAC address when proxy ARP is used.
+使用代理 ARP 时，主机上的多个 IP 地址会映射到同一个 MAC 地址。
 
-## Transport Layer
+## 传输层 {#transport-layer}
 
-Protocols in this layer provide end-to-end communication services for applications. These protocols should ensure that packets arrive in sequence and without error, by swapping acknowledgments of data reception, and retransmitting lost packets.
+该层中的协议为应用程序提供端到端通信服务。这些协议应通过交换数据接收确认并重传丢失的数据包，确保数据包按序且无差错到达。
 
-The best known and widely used is **Transmission Control Protocol (TCP)**, which is used for connection-oriented transmission, it incorporates mechanisms for reliable data transmission.
+其中最著名且广泛使用的是 **Transmission Control Protocol (TCP)**，它用于面向连接的传输，并包含可靠数据传输机制。
 
-Connectionless **User Datagram Protocol (UDP)** is another common protocol used for simple data transmission.
+无连接的 **User Datagram Protocol (UDP)** 是另一种用于简单数据传输的常见协议。
 
-### TCP Protocol Operation
+### TCP 协议工作原理 {#tcp-protocol-operation}
 
-Connection-oriented protocol does not send any data until a proper connection is established. **TCP** uses multi-step handshake process whenever the transmitting device tries to establish a connection to the remote node. As a result end-to-end virtual (logical) circuit is created where flow control and acknowledgment for reliable delivery are used. TCP has several message types used in connection establishment and termination process.
+面向连接的协议在建立正确的连接之前不会发送任何数据。每当发送设备尝试与远程节点建立连接时，**TCP** 都会使用多步握手过程。由此会创建一个端到端虚拟（逻辑）电路，并在其中使用流量控制和确认机制来保证可靠交付。TCP 有多种消息类型，用于连接的建立和终止过程。
 
 **Three-way handshake** process:
 
-1. The **HostA** who needs to initialize a connection sends out an **SYN** (Synchronize) packet with a proposed initial sequence number to the destination **HostB**.
-2. When the **HostB** receives a **SYN** message, it replies with a packet where both **SYN** and **ACK** flags are set in the TCP header (SYN-ACK).
-3. When the **HostA** receives the SYN-ACK, it replies with the **ACK** (Acknowledgment) packet. **HostB** receives **ACK** and at this stage, the connection is **ESTABLISHED;**
+1. 需要初始化连接的 **HostA** 会向目标 **HostB** 发送 **SYN**（Synchronize）数据包，其中包含建议的初始序列号。
+2. 当 **HostB** 收到 **SYN** 消息后，会回复一个数据包，其中 TCP 首部中的 **SYN** 和 **ACK** 标志位均已置位（SYN-ACK）。
+3. 当 **HostA** 收到 SYN-ACK 后，会回复 **ACK**（Acknowledgment）数据包。**HostB** 收到 **ACK** 后，此时连接处于 **ESTABLISHED** 状态；
 
 ```mermaid
 sequenceDiagram

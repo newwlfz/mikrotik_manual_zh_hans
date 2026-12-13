@@ -7,7 +7,7 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/snmp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T10:10:09.430Z"
+translated_at: "2026-12-13T10:38:52.878Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -113,19 +113,19 @@ encryption-password: *****
 
 RouterOS 中使用的 MIB：
 
-- MIKROTIK-MIB
-- MIB-2
-- HOST-RESOURCES-MIB
-- IF-MIB
-- IP-MIB
-- IP-FORWARD-MIB
-- IPV6-MIB
-- BRIDGE-MIB
-- DHCP-SERVER-MIB
-- CISCO-AAA-SESSION-MIB
-- ENTITY-MIB
-- UPS-MIB
-- SQUID-MIB
+MIKROTIK-MIB
+MIB-2
+HOST-RESOURCES-MIB
+IF-MIB
+IP-MIB
+IP-FORWARD-MIB
+IPV6-MIB
+BRIDGE-MIB
+DHCP-SERVER-MIB
+CISCO-AAA-SESSION-MIB
+ENTITY-MIB
+UPS-MIB
+SQUID-MIB
 
 ## 对象标识符（OID） {#object-identifiers-oid}
 
