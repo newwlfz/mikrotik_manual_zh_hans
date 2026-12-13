@@ -1,80 +1,90 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T032026Z-5e90b3",
- "started_at": "2026-12-13T03:20:26.625Z",
- "started_ms": 1797132026625,
+ "run_id": "20261213T035137Z-4c1ff9",
+ "started_at": "2026-12-13T03:51:37.521Z",
+ "started_ms": 1797133897521,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797133526625,
- "deadline": "2026-12-13T03:45:26.625Z",
+ "deadline_ms": 1797135397521,
+ "deadline": "2026-12-13T04:16:37.521Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T03:44:45.555Z",
- "stopped_ms": 1797133485555,
- "elapsed_ms": 1458930,
- "headroom_ms": 41070,
+ "finished_at": "2026-12-13T04:15:42.811Z",
+ "stopped_ms": 1797135342811,
+ "elapsed_ms": 1445290,
+ "headroom_ms": 54710,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "bridging-and-switching.md",
-  "page_index": 46
+  "file_rel": "cli-reference/tool/e-mail/send.md",
+  "page_index": 56
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/authentication-authorization-accounting/user-manager.md",
-  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+  "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
-  "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/cli-reference/system/package/local-update/refresh.md",
-  "docs-7.24/cli-reference/system/package/local-update/update-package-source.md",
-  "docs-7.24/cli-reference/system/package/local-update.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/system/package/uninstall.md",
-  "docs-7.24/cli-reference/system/package/update/cancel.md",
-  "docs-7.24/cli-reference/system/package/unschedule.md",
-  "docs-7.24/cli-reference/system/package/update/check-for-updates.md",
-  "docs-7.24/cli-reference/system/package/update/download.md",
-  "docs-7.24/cli-reference/system/package/update.md",
-  "docs-7.24/cli-reference/system/package/update/install.md",
-  "docs-7.24/cli-reference/system/package.md",
-  "docs-7.24/cli-reference/system/ptp/monitor.md",
-  "docs-7.24/cli-reference/system/ptp/port.md",
-  "docs-7.24/cli-reference/system/reboot.md",
-  "docs-7.24/cli-reference/system/ptp/status.md",
-  "docs-7.24/cli-reference/system/ptp.md",
-  "docs-7.24/cli-reference/system/regulatory.md",
-  "docs-7.24/cli-reference/system/resource/cpu.md",
-  "docs-7.24/cli-reference/system/reset-configuration.md",
-  "docs-7.24/cli-reference/system/resource/hardware/authorize.md",
-  "docs-7.24/cli-reference/system/resource/hardware/usb-power-reset.md",
-  "docs-7.24/cli-reference/system/resource/hardware/usb-settings.md",
-  "docs-7.24/cli-reference/system/resource/hardware.md",
-  "docs-7.24/cli-reference/system/resource/irq.md",
-  "docs-7.24/cli-reference/system/resource/irq/rps.md",
-  "docs-7.24/cli-reference/system/resource/monitor.md",
-  "docs-7.24/cli-reference/system/routerboard/mode-button.md",
-  "docs-7.24/cli-reference/system/routerboard/reset-button.md",
-  "docs-7.24/cli-reference/system/routerboard/settings.md",
-  "docs-7.24/cli-reference/system/resource.md",
-  "docs-7.24/bridging-and-switching.md"
+  "docs-7.24/cli-reference/system/routerboard/upgrade.md",
+  "docs-7.24/cli-reference/system/routerboard/usb.md",
+  "docs-7.24/cli-reference/system/routerboard/usb/power-reset.md",
+  "docs-7.24/cli-reference/system/routerboard/wps-button.md",
+  "docs-7.24/cli-reference/system/rtrace/stop.md",
+  "docs-7.24/cli-reference/system/rtrace/start.md",
+  "docs-7.24/cli-reference/system/rtrace.md",
+  "docs-7.24/cli-reference/system/routerboard.md",
+  "docs-7.24/cli-reference/system/scheduler.md",
+  "docs-7.24/cli-reference/system/script/job.md",
+  "docs-7.24/cli-reference/system/script/environment.md",
+  "docs-7.24/cli-reference/system/script.md",
+  "docs-7.24/cli-reference/system/shutdown.md",
+  "docs-7.24/cli-reference/system/serial-terminal.md",
+  "docs-7.24/cli-reference/system/ssh-exec.md",
+  "docs-7.24/cli-reference/system/sup-output.md",
+  "docs-7.24/cli-reference/system/ssh.md",
+  "docs-7.24/cli-reference/system/swos/password.md",
+  "docs-7.24/cli-reference/system/swos/load-config.md",
+  "docs-7.24/cli-reference/system/swos/save-config.md",
+  "docs-7.24/cli-reference/system/swos/reset-config.md",
+  "docs-7.24/cli-reference/system/swos/upgrade.md",
+  "docs-7.24/cli-reference/system/telnet.md",
+  "docs-7.24/cli-reference/system/swos.md",
+  "docs-7.24/cli-reference/system/ups/beep.md",
+  "docs-7.24/cli-reference/system/ups/monitor.md",
+  "docs-7.24/cli-reference/system/ups/rtc.md",
+  "docs-7.24/cli-reference/system/ups.md",
+  "docs-7.24/cli-reference/system/ups/self-test.md",
+  "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/cli-reference/system/watchdog.md",
+  "docs-7.24/cli-reference/task/add.md",
+  "docs-7.24/cli-reference/task/next.md",
+  "docs-7.24/cli-reference/tool/bandwidth-server/session.md",
+  "docs-7.24/cli-reference/tool/bandwidth-server.md",
+  "docs-7.24/cli-reference/tool/bandwidth-test.md",
+  "docs-7.24/cli-reference/task.md",
+  "docs-7.24/cli-reference/tool/calea.md",
+  "docs-7.24/cli-reference/tool/dns-update.md",
+  "docs-7.24/cli-reference/task/terminate.md",
+  "docs-7.24/cli-reference/tool/e-mail/send.md"
  ],
- "completed_pages": 46,
+ "completed_pages": 56,
  "pending": {
-  "blocks": 61802,
+  "blocks": 61758,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 3844,
-  "units": 64791,
+  "pages": 3801,
+  "units": 64747,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -89,7 +99,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 11894,
+    "blocks": 11850,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23747,7 +23757,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 20,
+    "blocks": 19,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -23755,350 +23765,6 @@
    {
     "section": "docs-7.24",
     "path": "cli-reference/routing/bgp/session/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ptp/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/hardware/authorize.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/resource/irq.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/usb/power-reset.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/usb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard/wps-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/routerboard.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/rtrace/start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/rtrace/stop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/rtrace.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/scheduler.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/script/environment.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/script/job.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/script.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/serial-terminal.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/shutdown.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ssh-exec.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ssh.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/sup-output.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/swos/load-config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/swos/password.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/swos/reset-config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/swos/save-config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/swos/upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/swos.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/telnet.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ups/beep.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ups/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ups/rtc.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ups/self-test.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/ups.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/system/watchdog.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/task/add.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/task/next.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/task/terminate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/task.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/bandwidth-server/session.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/bandwidth-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/bandwidth-test.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/calea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/dns-update.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/e-mail/send.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -30877,26 +30543,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 263,
-  "shard_entries": 3583,
-  "merged_entries": 3568
+  "shard_files": 271,
+  "shard_entries": 3624,
+  "merged_entries": 3609
  },
  "counts": {
-  "translated": 68,
-  "llm_translated": 68,
+  "translated": 41,
+  "llm_translated": 41,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T025115Z-1ca63b",
+  "run_id": "20261213T032026Z-5e90b3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T02:51:15.488Z",
-  "finished_at": "2026-12-13T03:15:16.460Z",
+  "started_at": "2026-12-13T03:20:26.625Z",
+  "finished_at": "2026-12-13T03:44:45.555Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 86,
-  "tm_merged_entries": 3500
+  "translated": 68,
+  "tm_merged_entries": 3568
  }
 }

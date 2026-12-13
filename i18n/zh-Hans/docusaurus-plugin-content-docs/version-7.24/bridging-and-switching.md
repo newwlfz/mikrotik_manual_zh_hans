@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T03:20:26.367Z"
+translated_at: "2026-12-13T03:51:37.313Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -1073,7 +1073,7 @@ add bridge=bridge1 tagged=ether2,ether6,ether7 vlan-ids=400
 无需将接入端口添加为无标签端口，因为系统会将其作为无标签端口动态添加，并带有 `pvid` 中指定的 VLAN ID；只需将 Trunk 端口指定为带标签端口即可。所有设置了相同 `pvid` 的端口都将以单条条目添加为无标签端口。必须考虑到网桥本身也是一个端口，同样具有 `pvid` 值；这意味着对于具有相同 `pvid` 的端口，网桥端口也会被添加为无标签端口。可以通过以下方式规避此行为：为所有端口（包括 Trunk 端口和网桥本身）设置不同的 `pvid`，或者将 `frame-type` 设置为 `accept-only-vlan-tagged`。
 :::
 
-### VLAN Example - InterVLAN Routing by Bridge
+### VLAN 示例：通过网桥进行 InterVLAN 路由 {#vlan-example---intervlan-routing-by-bridge}
 
 ![vlan_routing](/img/f659d62947a98802.webp)
 
