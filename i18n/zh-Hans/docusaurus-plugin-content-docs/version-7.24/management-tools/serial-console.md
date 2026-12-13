@@ -1,16 +1,17 @@
 ---
-title: "Serial Console"
-description: 'The Serial Console and Terminal tools enable direct device communication via serial ports for initial or recovery configuration, supporting up to 132 devices. The page explains null-modem cable configurations for hardware flow control, including options without handshake and with partial or full handshake capabilities.'
+title: "串行控制台"
+description: "串行控制台和终端工具可通过串口实现设备直接通信，用于初始配置或恢复配置，最多支持 132 台设备。本页介绍用于硬件流控的 null-modem 线缆配置，包括无握手以及具有部分或完全握手能力的选项。"
 tags:
   - 'serial-console'
   - 'null-modem-cables'
   - 'rs232'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/serial-console
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:29:08.857Z"
+translated_at: "2026-12-13T19:00:22.695Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "串行控制台"
 ---
 
 Serial Console 和 Serial Terminal 是用于与通过串口互连的设备及其他系统进行通信的工具。串行终端可用于监控和配置许多设备，包括调制解调器、网络设备（包括 MikroTik 路由器），以及任何可连接到串行（异步）端口的设备。
@@ -23,31 +24,31 @@ Serial Console 功能用于配置直接访问的配置设施（显示器/键盘�
 - 通过串口监控气象报告设备。
 - 连接到需要通过串行连接进行监控和管理的高速微波调制解调器。
 
-With the serial-terminal feature of the MikroTik, up to 132 (and, maybe, even more) devices can be monitored and controlled.
+借助 MikroTik 的串行终端功能，最多可监控和控制 132 台（甚至更多）设备。
 
-## Serial Console Connections
+## 串行控制台连接 {#serial-console-connections}
 
 Serial communications between devices are done with RS232. It is one of the oldest and most widespread communication methods in the computer world. It was used for communication with the modems or other peripheral devices DTE/DCE. In the modern world, the main use of serial communication is DTE/DTE communication (Data Terminal Equipment) e.g. using a null-modem cable. There are several types of null modem cables and some of them may not work with RouterBoards at all.
 
-### Null Modem Without Handshake
+### 无握手信号的 Null Modem {#null-modem-without-handshake}
 
-This cable does not utilize handshake pins at all:
+此线缆完全不使用握手引脚：
 
-| Side1 (DB9f) | Side2 (DB9f) | Function |
+| Side1 (DB9f) | Side2 (DB9f) | 功能 |
 | --: | --: | :-- |
 | 2 | 3 | Rx ← Tx |
 | 3 | 2 | Tx → Rx |
 | 5 | 5 | GND |
 
-It allows data-only traffic on the cross-connected Rx/Tx lines. Hardware flow control is not possible with this type of cable. The only way to perform flow control is with software flow control using the XOFF and XON characters.
+它允许在交叉连接的 Rx/Tx 线路上传输纯数据。使用此类线缆无法实现硬件流控。执行流控的唯一方法是使用 XOFF 和 XON 字符进行软件流控。
 
-### Null Modem With Loopback Handshake
+### 带环回握手的零调制解调器 {#null-modem-with-loopback-handshake}
 
-The problem with the first cable is that when connected to a device on which hardware flow control is enabled, software may hang when checking modem signal lines.
+第一种线缆的问题在于：当连接到启用了硬件流控的设备时，软件在检查调制解调器信号线时可能会挂起。
 
-A Null modem cable with loopback handshake fixes the problem; its main purpose is to fool well-defined software into thinking there is handshaking available:
+带有环回握手的 Null modem 线缆可解决该问题；其主要用途是让按规范实现的软件误以为存在可用的握手信号：
 
-| Side1 (DB9f) | Side2 (DB9f) | Function |
+| Side1 (DB9f) | Side2 (DB9f) | 功能 |
 | :-- | :-- | :-- |
 | 2 | 3 | Rx ← Tx |
 | 3 | 2 | Tx → Rx |
@@ -57,15 +58,15 @@ A Null modem cable with loopback handshake fixes the problem; its main purpose i
 | 7+8 | - | RTS → CTS |
 | - | 7+8 | RTS → CTS |
 
-Hardware flow control is not possible with this cable. Also, if remote software does not send its own ready signal to DTR output, communication will hang.
+此线缆无法实现硬件流控。此外，如果远程软件不向 DTR 输出发送自身的就绪信号，通信将挂起。
 
-### Null Modem With Partial Handshake
+### 带部分握手的零调制解调器电缆 {#null-modem-with-partial-handshake}
 
-This cable can be used when flow control is enabled without being incompatible with the original way flow control was used with DTE/DCE communication.
+在启用流控制的情况下可以使用这种电缆，同时不会与 DTE/DCE 通信中原有的流控制使用方式不兼容。
 
-This type of cable is not recommended for use with RouterOS.
+不建议将此类电缆与 RouterOS 一起使用。
 
-| Side1 (DB9f) | Side2 (DB9f) | Function |
+| Side1 (DB9f) | Side2 (DB9f) | 功能 |
 | :-- | :-- | :-- |
 | 1 | 7+8 | RTS2 → CTS2 + CD1 |
 | 2 | 3 | Rx ← Tx |
@@ -75,11 +76,11 @@ This type of cable is not recommended for use with RouterOS.
 | 6 | 4 | DSR ← DTR |
 | 7+8 | 1 | RTS1 → CTS1 + CD2 |
 
-### Null Modem With Full Handshake
+### 带完整握手的空调制解调器 {#null-modem-with-full-handshake}
 
-Used with special software and should not be used with RouterOS.
+与专用软件配合使用，不应与 RouterOS 一起使用。
 
-| Side1 (DB9f) | Side2 (DB9f) | Function |
+| Side1 (DB9f) | Side2 (DB9f) | 功能 |
 | --: | --: | :-- |
 | 2 | 3 | Rx ← Tx |
 | 3 | 2 | Tx → Rx |
@@ -89,37 +90,37 @@ Used with special software and should not be used with RouterOS.
 | 7 | 8 | RTS → CTS |
 | 8 | 7 | CTS ← RTS |
 
-### Null Modem Compatibility
+### 空调制解调器兼容性 {#null-modem-compatibility}
 
-Summary tables below will allow you to choose the proper cable for your application.
+下面的汇总表可帮助您为应用选择合适的线缆。
 
-|  | No handshake | Loopback  handshake | Partial handshake | Full handshake |
+|  | 无握手 | 回环握手 | 部分握手 | 完全握手 |
 | :-- | :-- | :-- | :-- | :-- |
-| RouterBoards with limited port functionality | Y | Y | N\* | N |
-| RouterBoards  with full functionality | Y | Y | Y | N |
+| 端口功能受限的 RouterBoards | Y | Y | N\* | N |
+| 功能完整的 RouterBoards | Y | Y | Y | N |
 
-\* - may work only when hardware flow control is disabled
+\* - 仅在禁用硬件流控制时可能有效
 
-|  | No handshake | Loopback  handshake | Partial handshake | Full handshake |
+|  | 无握手 | 回环握手 | 部分握手 | 完全握手 |
 | :-- | :-- | :-- | :-- | :-- |
-| Software flow control only | Y | Y\* | Y\*\* | Y\*\* |
-| Low-speed DTE/DCE compatible hardware flow control | N | Y | Y\* | N |
-| High-speed DTE/DCE compatible hardware flow control | N | Y | Y\*\* | N |
-| High-speed communication using special software | N | N | Y\* | Y |
+| 仅软件流控制 | Y | Y\* | Y\*\* | Y\*\* |
+| 兼容低速 DTE/DCE 的硬件流控制 | N | Y | Y\* | N |
+| 兼容高速 DTE/DCE 的硬件流控制 | N | Y | Y\*\* | N |
+| 使用专用软件的高速通信 | N | N | Y\* | Y |
 
-\* - will work as an alternative
+* - 可作为替代方案使用
 
-\*\* - will work but is not recommended
+** - 可以使用，但不推荐
 
-### RJ45 Type Serial Port
+### RJ45 类型串口 {#rj45-type-serial-port}
 
-This type of port is used on RouterBOARD 2011, 3011, 4011, CCR1072, CCR1036 r2, CCR2xxx and CRS series devices, sometimes called "Cisco style" serial port.
+此类端口用于 RouterBOARD 2011、3011、4011、CCR1072、CCR1036 r2、CCR2xxx 和 CRS 系列设备，有时称为“Cisco 风格”串口。
 
-#### RJ45 to DB9 Cable Pinout
+#### RJ45 转 DB9 线缆引脚定义 {#rj45-to-db9-cable-pinout}
 
 ![](/img/3f6e76a55153f3e0.webp)
 
-| Signal | Console Port (DTE) RJ-45 | RJ-45 Rolled Cable RJ-45 Pin | Adapter DB-9 Pin | Adapter DB-25 Pin | Signal |
+| 信号 | 控制台端口 (DTE) RJ-45 | RJ-45 反转线 RJ-45 引脚 | 适配器 DB-9 引脚 | 适配器 DB-25 引脚 | 信号 |
 | :-- | --: | --: | --: | --: | :-- |
 | RTS | 1 | 8 | 8 | 5 | CTS |
 | DTR | 2 | 7 | 6 | 6 | DSR |
@@ -132,83 +133,82 @@ This type of port is used on RouterBOARD 2011, 3011, 4011, CCR1072, CCR1036 r2, 
 
 ### RB M33G Additional Serial Header
 
-For the RBM33G an additional serial header can be attached to GPIO pins U3\_RXD, GND, U3\_TXD, and 3V3
+对于 RBM33G，可将额外的串行排针连接到 GPIO 引脚 U3\_RXD、GND、U3\_TXD 和 3V3
 
 ### CCR Serial Header
 
-The Cloud Core Router series devices have a serial header on the PCB board, called J402 or 100
+Cloud Core Router 系列设备在 PCB 板上有一个串行排针，称为 J402 或 100
 
-Here is the pin-out of that connector:
+以下是该连接器的引脚定义：
 
 ![](/img/ca319263debe6708.webp)
 
-## Serial Terminal Usage
+## 串口终端用法 {#serial-terminal-usage}
 
-RouterOS allows communication with devices and other systems that are connected to the router via the serial port using a `/system/serial-terminal`  command. All keyboard input will be forwarded to the serial port and all data from the port is output to the connected device.
+RouterOS 可通过 `/system/serial-terminal` 命令，与通过串口连接到路由器的设备及其他系统进行通信。所有键盘输入都会转发到串口，来自串口的所有数据都会输出到所连接的设备。
 
-First, you have to have a free serial port. If the device has only one serial port (like all RouterBoards, WRAP/ALIX boards, etc.), you will have to disable the system console on this serial port to be able to use it as **Serial Terminal** for connection to other equipment (switches, modems, etc):
+首先，需要有一个空闲的串口。如果设备只有一个串口（例如所有 RouterBoards、WRAP/ALIX 板卡等），则必须禁用该串口上的系统控制台，才能将其用作 **串口终端** 来连接其他设备（交换机、调制解调器等）：
 
 ```ros
 /system/console/disable 0
 ```
 
-Be sure to just disable the console rather than removing it, as RouterOS will recreate the console after the next reboot when you actually remove it.
+务必只禁用控制台，而不要将其删除，因为如果真正删除它，RouterOS 会在下次重启后重新创建控制台。
 
 :::danger
-**Note that there are some caveats you should be aware of! Take your time understanding those limits to avoid strange things happening when connecting a device to a serial port on a RouterBoard:**
+**请注意，有一些注意事项需要了解！请花些时间理解这些限制，以避免将设备连接到 RouterBoard 上的串口时出现异常情况：**
 
-- By re-configuring port Serial0 on a RouterBoard as seen above, you will lose your serial console access to RouterOS. This means, that if you cannot access your RouterBoard over the network anymore, you might even have to reset the whole configuration of it to gain access again.
-- When rebooting a RouterBoard, the boot loader (RouterBOOT) will always use the serial console (Serial0 on RouterBoards) to send out some startup messages and offer access to the RouterBOOT menu.
+- 如上所述，将 RouterBoard 上的 Serial0 端口重新配置后，你将失去对 RouterOS 的串口控制台访问权限。这意味着，如果你无法再通过网络访问 RouterBoard，甚至可能需要重置其整个配置才能重新获得访问权限。
+- 重启 RouterBoard 时，引导加载程序（RouterBOOT）将始终使用串口控制台（RouterBoards 上的 Serial0）发送一些启动消息，并提供对 RouterBOOT 菜单的访问。
 
-  Having text coming out of the serial port to the connected device might confuse your attached device. Furthermore, in the standard config, you can enter the RouterBOOT menu by pressing **ANY** key. So if your serial device sends any character to the serial port of your RouterBoard during boot time, the RouterBoard will enter the RouterBOOT menu and will **NOT** boot RouterOS unless you manually intervene!
+  串口向所连接设备输出文本可能会使连接的设备产生混淆。此外，在标准配置中，按 **任意** 键即可进入 RouterBOOT 菜单。因此，如果串口设备在启动期间向 RouterBoard 的串口发送任何字符，RouterBoard 将进入 RouterBOOT 菜单，并且除非你手动干预，否则将 **不会** 启动 RouterOS！
 
-  You can reconfigure RouterBOOT to enter the RouterBOOT menu only when a <kbd>Delete</kbd> character is received - use this to reduce the chance of getting a router that's stuck when rebooting!
+  你可以重新配置 RouterBOOT，使其仅在收到 <kbd>Delete</kbd> 字符时才进入 RouterBOOT 菜单——利用这一点可降低重启时路由器卡住的可能性！
 
-  Or, if newer versions are used, the ["Silent boot"](/docs/getting-started/installation-and-upgrade/routerboot) feature can be used to suppress any output on the serial interface, including the removal of booting sounds.
-
+  或者，如果使用较新版本，可使用 ["Silent boot"](/docs/getting-started/installation-and-upgrade/routerboot) 功能来抑制串口上的所有输出，包括移除启动声音。
 :::
 
-Next, you will have to configure your serial port according to the serial port settings of the connected device. Using the following command you will set your serial port to 19200 Baud 8N1. What settings you need to use depends on the device you connect to:
+接下来，你需要根据所连接设备的串口设置来配置串口。使用以下命令，可将串口设置为 19200 Baud 8N1。具体需要使用哪些设置取决于你要连接的设备：
 
 ```ros
 /port/set serial0 baud-rate=19200 data-bits=8 parity=none stop-bits=1
 ```
 
-You can also try to let RouterOS guess the needed baud rate by setting
+你也可以尝试通过设置让 RouterOS 猜测所需的波特率
 
 ```ros
 /port/set serial0 baud-rate=auto
 ```
 
-Now's the time to connect your device if not already done. Usually, you will have to use a [null modem cable](#serial-console-connections) (the same thing as a cross-over-cable for Ethernet). Now we're ready to go:
+现在该连接设备了，如果还没有连接的话。通常需要使用 [null modem 线缆](#serial-console-connections)（等同于以太网的交叉线）。现在可以开始了：
 
 ```ros
 /system/serial-terminal serial0
 ```
 
-This will give you access to the device you connected to port Serial0. *<kbd>Control</kbd>+<kbd>A</kbd>* is the prefix key, which means that you will enter a small "menu". If you need to send the *<kbd>Control</kbd>+<kbd>A</kbd>* character to a remote device, press *<kbd>Control</kbd>+<kbd>A</kbd>* twice.
+这样就能访问连接到 Serial0 端口的设备。*<kbd>Control</kbd>+<kbd>A</kbd>* 是前缀键，也就是说你会进入一个小型“菜单”。如果需要向远端设备发送 *<kbd>Control</kbd>+<kbd>A</kbd>* 字符，请按两次 *<kbd>Control</kbd>+<kbd>A</kbd>*。
 
-If you want to exit the connection to the serial device, type *<kbd>Control</kbd>+<kbd>A</kbd>*, then ***Q***. This will return you to your RouterOS console.
+要退出与串口设备的连接，请键入 *<kbd>Control</kbd>+<kbd>A</kbd>*，然后按 ***Q***。这样就会返回到 RouterOS 控制台。
 
 :::danger
-Do not connect to devices at an incorrect speed and avoid dumping binary data.
+不要以错误的速度连接设备，并避免转储二进制数据。
 :::
 
-## Special Login
+## 特殊登录 {#special-login}
 
-Special login can be used to access another device (like a switch, for example) that is connected through a serial cable by opening a telnet/ssh session that will get you directly to this device (without having to log in to RouterOS first).
+特殊登录可用于访问通过串行线缆连接的另一台设备（例如交换机）：打开 telnet/ssh 会话即可直接进入该设备（无需先登录 RouterOS）。
 
 For this demonstration we will use two RouterBoards and one PC.
 
 ![](/img/060c953cc7f1d5cd.webp)
 
-Routers R1 and R2 are connected with a serial cable and a PC is connected to R1 via ethernet. Let's say we want to access router R2 via serial cable from our PC. To do this you have to set up a serial interface proxy on R1. It can be done by a feature called **special-login**.
+路由器 R1 和 R2 通过串行线缆连接，PC 通过以太网连接到 R1。假设要从 PC 经串行线缆访问路由器 R2。为此，需在 R1 上设置串行接口代理。可通过名为 **special-login** 的功能完成。
 
 :::info
-By default console is bound to serial port.
+默认情况下，控制台绑定到串口。
 :::
 
-The first task is to unbind console from serial simply by disabling the entry in `/system/console` menu:
+第一个任务是通过在 `/system/console` 菜单中禁用相应条目，解除控制台与串口的绑定：
 
 ```ros
 [admin@MikroTik] /system/console> print
@@ -217,7 +217,7 @@ Flags: X - disabled, U - used, F - free
  0 X serial0                                                                 vt102
 ```
 
-Next step is to add a new user, in this case *serial*, and bind it to the serial port
+下一步是添加一个新用户，本例中为 *serial*，并将其绑定到串口
 
 ```ros
 [admin@MikroTik] > /user/add name=serial group=full
@@ -228,7 +228,7 @@ Flags: X - disabled
  0   serial                                                                  serial0
 ```
 
-Now we are ready to access R2 from our PC.
+现在可以从我们的 PC 访问 R2 了。
 
 ```ros
 maris@bumba:/$ ssh serial@10.1.101.146
@@ -240,7 +240,7 @@ R2 Login:
 [admin@R2] >
 ```
 
-To exit the special login mode, press <kbd>Ctrl</kbd>+<kbd>A</kbd> and Q
+要退出特殊登录模式，请按 <kbd>Ctrl</kbd>+<kbd>A</kbd> 和 Q
 
 ```ros
 [admin@MikroTik] >
@@ -251,14 +251,14 @@ Connection to 10.1.101.146 closed.
 ```
 
 :::danger
-After router reboot and serial cable attached router may be stuck at the Bootloader main menu
+路由器重启并连接串口线后，可能会停留在 Bootloader 主菜单
 :::
 
-To fix this problem you need to allow access to the bootloader main menu from `<any>` key to `<delete>`:
+要解决此问题，需要将进入 Bootloader 主菜单的按键从 `<any>` 更改为 `<delete>`：
 
-- Enter bootloader menu.
-- Press 'k' for boot key options.
-- Press '2' to change key to `<delete>`.
+- 进入 Bootloader 菜单。
+- 按“k”查看启动键选项。
+- 按“2”将按键更改为 `<delete>`。
 
 ```
 What do you want to configure?

@@ -1,16 +1,17 @@
 ---
-title: "Quick Set"
-description: 'Quickset is a simplified configuration wizard for MikroTik routers, offering quick setup via HomeAP, CPE, CAP, and other modes for home or enterprise use. It includes wireless networking, internet connectivity, local network settings, VPN options, and system management in a single interface.'
+title: "快速设置"
+description: "Quickset 是面向 MikroTik 路由器的简化配置向导，提供 HomeAP、CPE、CAP 等多种模式，可快速完成家庭或企业场景的设置。它在单一界面中集成了无线网络、互联网连接、本地网络设置、VPN 选项和系统管理。"
 tags:
   - 'homeap'
   - 'quickset'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/quick-set
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:29:08.857Z"
+translated_at: "2026-12-13T19:00:22.695Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "快速设置"
 ---
 
 ### 摘要 {#summary}
@@ -60,40 +61,40 @@ Quickset 适用于所有出厂时带有某种默认配置的设备。没有默�
 
 #### 本地网络 {#local-network}
 
-- **IP address**: Mostly can stay at the default 192.168.88.1 unless your router is behind another router. To avoid an IP conflict, change to 192.168.89.1 or similar.
-- **Netmask**: In most situations you can leave 255.255.255.0.
-- **Bridge all LAN ports**: Allows your devices to communicate with each other, even if, say, your TV is connected via Ethernet LAN cable, but your PC is connected via WiFi.
-- **DHCP server**: Normally, you would want automatic IP address configuration in your home network, so leave the DHCP settings ON and on their defaults.
-- **NAT**: Turn this off ONLY if your ISP has provided a public IP address for both the router and the local network. If not, leave NAT on.
-- **UPnP**: This option enables automatic port forwarding ("opening ports to the local network" as some call it) for supported programs and devices, like your NAS disks and peer-to-peer utilities. Use with care, as this option can sometimes expose internal devices to the internet without your knowledge. Enable only if specifically needed.
+- **IP 地址**：多数情况下可保留默认值 192.168.88.1，除非你的路由器位于另一台路由器之后。为避免 IP 冲突，请改为 192.168.89.1 或类似地址。
+- **子网掩码**：大多数情况下可保留 255.255.255.0。
+- **桥接所有 LAN 端口**：允许你的设备相互通信；例如，即使电视通过以太网 LAN 网线连接，而 PC 通过 WiFi 连接，也能正常工作。
+- **DHCP server**：通常你会希望家庭网络自动配置 IP 地址，因此请让 DHCP 设置保持开启并使用默认值。
+- **NAT**：仅当你的 ISP 为路由器和本地网络都提供了公网 IP 地址时，才关闭此项。否则请保持 NAT 开启。
+- **UPnP**：此选项会为受支持的程序和设备（例如 NAS 磁盘和点对点工具）启用自动端口转发（也就是有些人所说的“向本地网络开放端口”）。请谨慎使用，因为此选项有时会在你不知情的情况下将内部设备暴露到互联网。仅在确有需要时启用。
 
 #### VPN
 
-If you want to access your local network (and your router) from the internet, use a secure VPN tunnel. This option gives you a domain name to connect to, and enables PPTP and L2TP/IPsec (the second one is recommended). The username is 'vpn' and you can specify your own password. All you need to do is enable it here, and then provide the address, username and password on your laptop or phone, and when connected to the VPN, you will have a securely encrypted connection to your home network. It is also useful when travelling - you will be able to browse the internet through a secure line, as if connecting from your home. This also helps to avoid geographical restrictions that are set up in some countries.
+如果你想从互联网访问本地网络（以及路由器），请使用安全的 VPN 隧道。此选项会提供一个用于连接的域名，并启用 PPTP 和 L2TP/IPsec（推荐使用后者）。用户名为“vpn”，你可以自行指定密码。你只需在此处启用它，然后在笔记本电脑或手机上填写地址、用户名和密码；连接到 VPN 后，你就能与家庭网络建立安全加密的连接。旅行时也很实用——你可以通过安全线路浏览互联网，就像从家中连接一样。这也有助于避开某些国家/地区设置的地理限制。
 
-#### System
+#### 系统 {#system}
 
-- **Check for updates**: Always make sure your device is up-to-date with this button. It checks if an updated RouterOS release is available, and installs it.
-- **Password**: It sets the password for the device config page itself. Make sure nobody can access your router config page and change the settings.
+- **检查更新**：请始终使用此按钮确保设备保持最新。它会检查是否有可用的 RouterOS 更新版本，并安装该更新。
+- **密码**：它用于设置设备配置页面本身的密码。请确保没有人能访问你的路由器配置页面并更改设置。
 
 ### FAQ
 
-#### Q: How is Quickset different from the Webfig tab, where a bunch of new menus appear?
+#### 问：Quickset 与 WebFig 选项卡有何不同？后者会出现大量新菜单。 {#q-how-is-quickset-different-from-the-webfig-tab-where-a-bunch-of-new-menus-appear}
 
-A: QuickSet is for new users who only need their device up and running in no time. It provides the most commonly used options in one place. If you need more options, do not use any QuickSet settings at all; click on "Webfig" to open the advanced configuration interface. The full functionality is unlocked.
+答：QuickSet 面向只需要让设备快速正常运行的新用户。它将最常用的选项集中在一处。如果需要更多选项，请不要使用任何 QuickSet 设置；单击“WebFig”打开高级配置界面。此时将解锁完整功能。
 
-#### Q: Can I use Quickset and Webfig together?
+#### 问：可以同时使用 Quickset 和 WebFig 吗？ {#q-can-i-use-quickset-and-webfig-together}
 
-A: If you are going to use Quickset, use only Quickset and vice versa. While settings that are not conflicting can be configured this way, it is not recommended to mix up these menus. What is the difference between Router and Bridge mode? Bridge mode adds all interfaces to the bridge, allowing forwarding of Layer2 packets (acts as a hub/switch). In Router mode, packets are forwarded in Layer3 by using IP addresses and IP routes (acts as a router).
+答：如果要使用 Quickset，请仅使用 Quickset，反之亦然。虽然通过这种方式可以配置互不冲突的设置，但不建议混用这些菜单。Router 模式与 Bridge 模式有什么区别？Bridge 模式会将所有接口添加到网桥中，从而允许转发二层数据包（相当于集线器/交换机）。在 Router 模式下，数据包通过 IP 地址和 IP 路由在三层转发（相当于路由器）。
 
-#### Q: In HomeAP mode, should the 2GHz and 5GHz network names be the same, or different?
+#### Q: 在 HomeAP 模式下，2GHz 和 5GHz 的网络名称应该相同还是不同？ {#q-in-homeap-mode-should-the-2ghz-and-5ghz-network-names-be-the-same-or-different}
 
-A: If you prefer that all your client devices, like TVs, phones, game consoles, would automatically select the best preferred network, set the names identical. If you would like to force a client device to use the faster 5GHz 802.11ac connection, set the names unique.
+A: 如果希望电视、手机、游戏主机等所有客户端设备自动选择最合适的网络，请将名称设置为相同。如果希望强制某台客户端设备使用更快的 5GHz 802.11ac 连接，请将名称设置为不同。
 
-#### Q: Can I create an AP without security settings - no password or connect to such AP while using QuickSet?
+#### Q: 使用 QuickSet 时，能否创建不带安全设置（无密码）的 AP，或连接到此类 AP？ {#q-can-i-create-an-ap-without-security-settings---no-password-or-connect-to-such-ap-while-using-quickset}
 
-A: QuickSet uses WPA2 pre-shared key by default. It means that the minimal password length is 8 symbols and the device can only connect to a WPA2 secured AP or serve as an AP itself. For configurations with no security settings, you need to configure them manually using WinBox, Webfig, or console.
+A: QuickSet 默认使用 WPA2 预共享密钥。这意味着密码的最小长度为 8 个字符，且设备只能连接到受 WPA2 保护的 AP，或自身作为 AP 运行。对于不带安全设置的配置，需要使用 WinBox、Webfig 或 console 手动配置。
 
-#### QuickSet interface
+#### QuickSet 接口 {#quickset-interface}
 
 ![Screenshot from 2026-04-28 11-14-11.png](/img/5211b87ad786380b.webp)

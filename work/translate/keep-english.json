@@ -189,6 +189,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "RoMON",
+   "original": "RoMON",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "RouterBOARD",
    "original": "RouterBOARD",
    "reason": "model-kept-proper-noun"
@@ -204,6 +209,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "SSH",
+   "original": "SSH",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Spanning Tree Protocol",
    "original": "Spanning Tree Protocol",
    "reason": "model-kept-proper-noun"
@@ -216,6 +226,11 @@
   {
    "key": "SwOS",
    "original": "SwOS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "TR-069",
+   "original": "TR-069",
    "reason": "model-kept-proper-noun"
   },
   {

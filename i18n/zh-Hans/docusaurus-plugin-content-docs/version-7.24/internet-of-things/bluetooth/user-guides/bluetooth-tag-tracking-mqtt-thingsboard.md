@@ -7,7 +7,7 @@ tags:
   - 'thingsboard'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:29:08.857Z"
+translated_at: "2026-12-13T19:00:22.695Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -572,7 +572,7 @@ Where:
 
 该脚本应显示在“System>Scripts>Script List”选项卡下，名称为“tracking”，也可通过命令 `/system/script/print` 查看。
 
-There are certain script lines that you need to pay attention to.
+请把需要处理的脚本行（或整段文档）发给我，并说明希望我怎么处理：翻译成简体中文、保留原样，还是逐行解释。收到内容后我会按文档的块结构原样保留代码行，只翻译其中的说明性文字。
 
 Broker 名称配置行，需要在此输入已设置的 MQTT broker 名称：
 

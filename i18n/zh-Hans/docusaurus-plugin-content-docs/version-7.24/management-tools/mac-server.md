@@ -1,16 +1,17 @@
 ---
-title: "MAC server"
-description: 'The MAC server section in RouterOS enables configuring MAC Telnet, WinBox, and Ping servers for router access without IP addresses. It allows restricting access to specific interfaces and provides tools to manage sessions, with examples showing how to enable/disable MAC Telnet and connect via client.'
+title: "MAC 服务器"
+description: "RouterOS 中的 MAC server 部分用于配置 MAC Telnet、WinBox 和 Ping 服务器，以便在没有 IP 地址的情况下访问路由器。它可以将访问限制在指定接口，并提供管理会话的工具；示例展示了如何启用/禁用 MAC Telnet 以及通过客户端进行连接。"
 tags:
   - 'mac-server'
   - 'mac-telnet'
   - 'mac-winbox'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/mac-server
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:29:08.857Z"
+translated_at: "2026-12-13T19:00:22.695Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "MAC 服务器"
 ---
 
 MAC server 小节可用于在 RouterOS 设备上配置 MAC Telnet Server、MAC WinBox Server 和 MAC Ping Server。
@@ -160,6 +161,5 @@ HOST                                    SIZE  TTL TIME  STATUS
 :::
 
 :::tip
-By default, a MAC ping attempts to reach the destination through all active interfaces. This can generate unwanted traffic and duplicate replies if the destination is reachable via multiple interfaces. To restrict a MAC ping to a specific interface, use the interface selector (append `%` followed by the interface name to the MAC address). For example: `/ping 00:11:22:33:44:55%ether1`
-
+默认情况下，MAC ping 会尝试通过所有活动接口到达目标。如果目标可通过多个接口到达，则可能产生不必要的流量和重复的应答。如需将 MAC ping 限制在特定接口，请使用接口选择器（在 MAC 地址后追加 `%`，再接接口名称）。例如：`/ping 00:11:22:33:44:55%ether1`
 :::

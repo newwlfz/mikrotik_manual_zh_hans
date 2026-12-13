@@ -1,85 +1,84 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T182909Z-e65d17",
- "started_at": "2026-12-13T18:29:09.231Z",
- "started_ms": 1797186549231,
+ "run_id": "20261213T190023Z-4f404f",
+ "started_at": "2026-12-13T19:00:23.174Z",
+ "started_ms": 1797188423174,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797188049231,
- "deadline": "2026-12-13T18:54:09.231Z",
+ "deadline_ms": 1797189923174,
+ "deadline": "2026-12-13T19:25:23.174Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T18:53:09.231Z",
- "stopped_ms": 1797187989231,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-13T19:24:23.175Z",
+ "stopped_ms": 1797189863175,
+ "elapsed_ms": 1440001,
+ "headroom_ms": 59999,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "management-tools/quick-set.md",
-  "page_index": 33
+  "file_rel": "management-tools/webfig.md",
+  "page_index": 32
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/hardware/routerboard.md",
   "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/hardware/routerboard.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/introduction.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/internet-of-things/wiliot.md",
-  "docs-7.24/management-tools/dude.md",
-  "docs-7.24/management-tools/branding.md",
-  "docs-7.24/management-tools/flashfig.md",
-  "docs-7.24/internet-of-things/mqtt.md",
-  "docs-7.24/management-tools/mikrotik-mobile-app.md",
-  "docs-7.24/management-tools/console.md",
   "docs-7.24/management-tools/mac-server.md",
-  "docs-7.24/management-tools/serial-console.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/management-tools/romon.md",
-  "docs-7.24/management-tools/quick-set.md"
+  "docs-7.24/management-tools/quick-set.md",
+  "docs-7.24/management-tools/ssh.md",
+  "docs-7.24/management-tools/serial-console.md",
+  "docs-7.24/management-tools.md",
+  "docs-7.24/management-tools/tr-069.md",
+  "docs-7.24/mobile-networking/bg77-modem-at-commands.md",
+  "docs-7.24/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
+  "docs-7.24/management-tools/winbox.md",
+  "docs-7.24/management-tools/webfig.md"
  ],
- "completed_pages": 33,
+ "completed_pages": 32,
  "pending": {
-  "blocks": 55519,
-  "titles": 1222,
-  "labels": 326,
-  "descriptions": 895,
-  "pages": 3534,
-  "units": 57962,
+  "blocks": 55181,
+  "titles": 1209,
+  "labels": 322,
+  "descriptions": 888,
+  "pages": 3529,
+  "units": 57600,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 348,
+    "titles": 345,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 316,
+    "titles": 313,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 5611,
-    "titles": 156,
-    "sidebar_labels": 85,
-    "descriptions": 155
+    "blocks": 5273,
+    "titles": 149,
+    "sidebar_labels": 81,
+    "descriptions": 148
    },
    "hardware": {
     "blocks": 13111,
@@ -10791,7 +10790,7 @@
     "section": "docs",
     "path": "management-tools/romon.md",
     "blocks": 33,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -10807,7 +10806,7 @@
     "section": "docs",
     "path": "management-tools/ssh.md",
     "blocks": 54,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -10815,7 +10814,7 @@
     "section": "docs",
     "path": "management-tools/tr-069.md",
     "blocks": 56,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22319,7 +22318,7 @@
     "section": "docs-7.25",
     "path": "management-tools/romon.md",
     "blocks": 30,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22335,7 +22334,7 @@
     "section": "docs-7.25",
     "path": "management-tools/ssh.md",
     "blocks": 52,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22343,7 +22342,7 @@
     "section": "docs-7.25",
     "path": "management-tools/tr-069.md",
     "blocks": 47,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23750,7 +23749,7 @@
    {
     "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-    "blocks": 13,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23789,56 +23788,24 @@
    },
    {
     "section": "docs-7.24",
-    "path": "management-tools/mac-server.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "management-tools/quick-set.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "management-tools/romon.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "management-tools/serial-console.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "management-tools/ssh.md",
-    "blocks": 52,
-    "title": true,
+    "blocks": 3,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "management-tools/tr-069.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "management-tools/webfig.md",
-    "blocks": 55,
+    "blocks": 3,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23846,23 +23813,15 @@
    {
     "section": "docs-7.24",
     "path": "management-tools/winbox.md",
-    "blocks": 110,
+    "blocks": 58,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "management-tools.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
-    "blocks": 51,
+    "blocks": 31,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -23870,7 +23829,7 @@
    {
     "section": "docs-7.24",
     "path": "mobile-networking/bg77-modem-at-commands.md",
-    "blocks": 66,
+    "blocks": 54,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -28384,26 +28343,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 459,
-  "shard_entries": 9880,
-  "merged_entries": 9800
+  "shard_files": 464,
+  "shard_entries": 10223,
+  "merged_entries": 10142
  },
  "counts": {
-  "translated": 309,
-  "llm_translated": 299,
-  "tm_reused": 10,
-  "titles": 8,
+  "translated": 338,
+  "llm_translated": 331,
+  "tm_reused": 7,
+  "titles": 7,
   "labels": 4,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T180021Z-5dbcf1",
+  "run_id": "20261213T182909Z-e65d17",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T18:00:21.029Z",
-  "finished_at": "2026-12-13T18:24:34.211Z",
+  "started_at": "2026-12-13T18:29:09.231Z",
+  "finished_at": "2026-12-13T18:53:09.231Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 351,
-  "tm_merged_entries": 9485
+  "translated": 309,
+  "tm_merged_entries": 9800
  }
 }

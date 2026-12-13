@@ -1,13 +1,13 @@
 ---
 title: "RoMON"
-description: 'RoMON is a Router Management Overlay Network that establishes an independent MAC layer network for secure router management, using EtherType 0x88bf and DST-MAC 01:80:c2:00:88:bf. It allows ports to participate with configurable IDs and costs, supports dynamic ACL rules for packet forwarding, and uses MD5 hashing'
+description: "RoMON 是一种路由器管理覆盖网络（Router Management Overlay Network），它通过 EtherType 0x88bf 和 DST-MAC 01:80:c2:00:88:bf 建立独立的 MAC 层网络，用于安全的路由器管理。它允许端口以可配置的 ID 和开销加入，支持用于数据包转发的动态 ACL 规则，并使用 MD5 哈希。"
 tags:
   - 'romon'
   - 'mac-layer'
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/romon
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:29:08.857Z"
+translated_at: "2026-12-13T19:00:22.695Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -31,17 +31,17 @@ RoMON 协议不提供加密服务。加密由“应用”层提供，例如使�
 
 ## 配置 {#configuration}
 
-In order for a device to participate in the RoMON network, the RoMON feature must be enabled and ports that participate in the RoMON network must be specified.
+设备要加入 RoMON 网络，必须启用 RoMON 功能，并指定加入 RoMON 网络的端口。
 
-**Sub-menu:** `/tool/romon`
+**子菜单：** `/tool/romon`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **enabled** (*yes \| no*; Default: **no**) | Disable or enable the RoMON feature. |
-| **id** (*MAC address*; Default: **00:00:00:00:00:00**) | MAC address to use as the ID of this router. |
-| **secrets** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | A list of global secrets used for RoMON message hashing. |
+| **enabled**（*yes \| no*；默认值：**no**） | 启用或禁用 RoMON 功能。 |
+| **id**（*MAC 地址*；默认值：**00:00:00:00:00:00**） | 用作此路由器 ID 的 MAC 地址。 |
+| **secrets**（*字符串*；默认值：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 RoMON 消息哈希的全局密钥列表。 |
 
-When RoMON is enabled without specifying an ID, the ID is automatically selected:
+启用 RoMON 但未指定 ID 时，将自动选择 ID：
 
 ```routeros
 [admin@MikroTik] /tool/romon> print 
@@ -51,42 +51,41 @@ When RoMON is enabled without specifying an ID, the ID is automatically selected
   current-id: DC:2C:6E:9E:11:27
 ```
 
-Ports that participate in the RoMON network are configured in the `/tool/romon/port` menu. The port list is a list of entries that match either a specific interface or interface-list. Each entry defines whether the matched interface is allowed or forbidden to participate in the RoMON network. If participation is allowed, the entry also specifies the port's cost.
+参与 RoMON 网络的端口在 `/tool/romon/port` 菜单中配置。端口列表由条目组成，每个条目匹配特定接口或 interface-list。每个条目定义匹配的接口是允许还是禁止参与 RoMON 网络。若允许参与，该条目还会指定端口的开销。
 
-**Sub-menu:** `/tool/romon/port`
+**子菜单：** `/tool/romon/port`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **comment** (*string*; Default: ) | Short description of the entry. |
-| **cost** (*integer: 0..4294967295*; Default: **100**) | Changes the port's cost. |
-| **disabled** (*yes \| no*; Default: **no**) | Changes whether the entry is disabled. |
-| **interface** (*name*; Default: ) | Interface name or interface-list used for RoMON. |
-| **secrets** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | List of individual port secrets used for RoMON message hashing. |
-| **forbid** (*yes \| no*; Default: **no**) | Changes whether the matched interface is allowed or forbidden to participate in the RoMON network.|
+| **comment**（*string*；默认值：） | 条目的简短说明。 |
+| **cost**（*integer: 0..4294967295*；默认值：**100**） | 更改端口的开销。 |
+| **disabled**（*yes \| no*；默认值：**no**） | 更改该条目是否禁用。 |
+| **interface**（*name*；默认值：） | 用于 RoMON 的接口名称或 interface-list。 |
+| **secrets**（*string*；默认值：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 RoMON 消息哈希的各个端口密钥列表。 |
+| **forbid**（*yes \| no*；默认值：**no**） | 更改匹配的接口是允许还是禁止参与 RoMON 网络。|
 
 :::info
-A default entry with the interface-list "all" is preconfigured. This means that when the RoMON service is enabled, all interfaces are allowed to participate in the RoMON network by default. This default entry cannot be removed or enabled/disabled, but you can still modify its `cost`, set it to `forbid` participation, or configure `secrets`.
-
+已预配置一个 interface-list 为“all”的默认条目。这意味着启用 RoMON 服务后，默认允许所有接口参与 RoMON 网络。该默认条目无法删除，也无法启用或禁用，但仍可修改其 `cost`、将其设置为 `forbid` 以禁止参与，或配置 `secrets`。
 :::
 
 ## Secrets
 
-RoMON protocol secrets are used for message authentication, integrity check and replay prevention by means of hashing message contents with MD5.
+RoMON 协议使用密钥（secret）进行消息认证、完整性校验和防重放，其做法是使用 MD5 对消息内容进行哈希。
 
-For each interface, if the interface-specific secret list is empty, a global secret list is used. When sending out, messages are hashed with the first secret in the list if the list is not empty and the first is not "empty secret" (empty string = ""), otherwise, messages are sent unhashed. When received, unhashed messages are only accepted if a secret list is empty or contains "empty secret", hashed messages are accepted if they are hashed with any of the secrets in the list.
+对每个接口，如果该接口专属的密钥列表为空，则使用全局密钥列表。发送时，若列表非空且第一项不是“空密钥”（空字符串 = ""），则使用列表中的第一个密钥对消息进行哈希；否则，消息以未哈希的形式发送。接收时，只有当密钥列表为空或包含“空密钥”时才接受未哈希的消息，而哈希消息只要是用列表中的任一密钥哈希的就会被接受。
 
-This design allows for the incremental introduction and/or change of secrets in-network without RoMON service interruption and can happen over RoMON itself, e.g.:
+这种设计允许在网络中逐步引入和/或更换密钥，而不会中断 RoMON 服务，并且该过程可以通过 RoMON 本身完成，例如：
 
-- Initially, all routers are without secrets.
-- Configure each router one by one with secrets="","mysecret" - this will make all routers still send unprotected frames, but they all will be ready to accept frames protected with the secret "mysecret".
-- Configure each router one by one with secrets="mysecret","" - this will make all routers use the secret "mysecret", but also still accept unprotected frames (from routers that have not yet been changed).
-- Configure each router with secrets="mysecret" - this will make all routers use the secret "mysecret" and also only accept frames protected with "mysecret".
+- 初始状态下，所有路由器都没有密钥。
+- 逐台将路由器配置为 secrets="","mysecret"：这会使所有路由器仍然发送未受保护的帧，但它们都已准备好接受使用密钥 "mysecret" 保护的帧。
+- 逐台将路由器配置为 secrets="mysecret",""：这会使所有路由器使用密钥 "mysecret"，但同时仍接受未受保护的帧（来自尚未修改的路由器）。
+- 将每台路由器配置为 secrets="mysecret"：这会使所有路由器使用密钥 "mysecret"，并且只接受使用 "mysecret" 保护的帧。
 
-Changing of a secret in a network should be performed in a similar fashion where for some time both secrets are in use in the network.
+在网络中更改密钥时，应采用类似的方式：在一段时间内，网络中同时使用新旧两个密钥。
 
-## Peer discovery
+## 对等体发现 {#peer-discovery}
 
-In order to discover all routers on the RoMON network the RoMON discover command must be used:
+要发现 RoMON 网络中的所有路由器，必须使用 RoMON discover 命令：
 
 ```ros
 [admin@MikroTik] > /tool/romon/discover 
@@ -103,17 +102,17 @@ A  E4:8D:8C:49:49:DB  200  1  E4:8D:8C:49:49:DB  1500  hAP        6.47beta7  RB9
 
 ```
 
-## Configuration Examples
+## 配置示例 {#configuration-examples}
 
-In order for a device to participate in the RoMON network, the RoMON feature must be enabled and ports that participate in the RoMON network must be specified.
+设备要加入 RoMON 网络，必须先启用 RoMON 功能，并指定参与 RoMON 网络的端口。
 
 ```ros
 /tool/romon/set enabled=yes secrets=testing
 ```
 
-Ports that participate in the RoMON network are configured in **the RoMON port** menu. The port list is a list of entries that match either a specific port or all ports and specifies if matching port(s) is forbidden to participate in the RoMON network and in case the port is allowed to participate in the RoMON network, the entry also specifies the port cost. Note that all specific port entries have higher priority than the wildcard entry with **interface=all**.
+参与 RoMON 网络的端口在 **RoMON port** 菜单中配置。端口列表由若干条目组成，每个条目匹配特定端口或所有端口，并指定匹配的端口是否被禁止加入 RoMON 网络；如果允许该端口加入 RoMON 网络，条目还会指定端口开销。请注意，所有特定端口条目的优先级都高于 **interface=all** 的通配条目。
 
-For example, the following list specifies that all ports participate in the RoMON network with cost 100 and the ether7 interface with cost 200:
+例如，以下列表指定所有端口以开销 100 加入 RoMON 网络，而 ether7 接口以开销 200 加入：
 
 ```ros
 [admin@MikroTik] > /tool/romon/port/print
@@ -124,13 +123,13 @@ Columns: INTERFACE, FORBID, COST
 1     ether7  no  200
 ```
 
-By default, one wildcard entry with **forbid=no** and **cost=100** is created.
+默认会创建一个 **forbid=no**、**cost=100** 的通配条目。
 
 ### Applications
 
-Multiple applications can be run over the RoMON network.
+多个应用可以在 RoMON 网络上运行。
 
-In order to test the reachability of a specific router on the RoMON network the RoMON ping command can be used:
+要测试 RoMON 网络中特定路由器的可达性，可以使用 RoMON ping 命令：
 
 ```ros
 [admin@MikroTik] > /tool/romon/ping id=6C:3B:6B:48:0E:8B count=5
@@ -143,20 +142,20 @@ In order to test the reachability of a specific router on the RoMON network the 
     sent=5 received=5 packet-loss=0% min-rtt=0ms avg-rtt=0ms max-rtt=1ms
 ```
 
-In order to establish a secure terminal connection to a router on a RoMON network the RoMON SSH command can be used:
+要建立到 RoMON 网络中路由器的安全终端连接，可以使用 RoMON SSH 命令：
 
 ```ros
 [admin@MikroTik] > /tool/romon/ssh 6C:3B:6B:48:0E:8B
 ```
 
-### Run RoMON in WinBox by using CLI
+### 在 WinBox 中使用 CLI 运行 RoMON {#run-romon-in-winbox-by-using-cli}
 
-In order to establish the RoMON session directly by using the command line on a computer, you must specify RoMON agents and desired router addresses. The RoMON agent must be saved on the Managed routers list in WinBox in order to make a successful connection:
+要在计算机上通过命令行直接建立 RoMON 会话，必须指定 RoMON 代理和所需的路由器地址。要成功连接，必须在 WinBox 的 Managed routers 列表中保存 RoMON 代理：
 
 ```ros
 winbox.exe --romon 192.168.88.1 6C:3B:6B:48:0E:8B admin ""
 ```
 
-### Connect to RoMON through WinBox GUI
+### 通过 WinBox 图形界面连接 RoMON {#connect-to-romon-through-winbox-gui}
 
-Watch a video [here.](https://www.youtube.com/watch?v=Peg6UcSJ_eA)
+观看视频[此处](https://www.youtube.com/watch?v=Peg6UcSJ_eA)。
