@@ -2,7 +2,7 @@
 title: "MikroTik Tag 通告格式"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:00:18.755Z"
+translated_at: "2026-12-13T17:29:37.943Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

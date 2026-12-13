@@ -54,6 +54,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "GPIO",
+   "original": "GPIO",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "HTB(Hierarchical Token Bucket)",
    "original": "HTB(Hierarchical Token Bucket)",
    "reason": "model-kept-proper-noun"

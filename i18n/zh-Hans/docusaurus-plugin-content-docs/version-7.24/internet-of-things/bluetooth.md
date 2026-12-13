@@ -7,7 +7,7 @@ tags:
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:00:18.755Z"
+translated_at: "2026-12-13T17:29:37.943Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -31,42 +31,42 @@ PDU Header 包含有关 PDU 类型的信息。根据类型的不同，载荷字�
 
 1 个八位组 = 1 个字节 = 8 位
 
-| Name | Length |
+| 名称 | 长度 |
 | :-- | :-- |
-| Preamble | 1 octet |
-| Access-Address | 4 octets |
-| PDU | <ul><li>PDU Header = 2 octets</li><li>PDU Payload = AdvA (6 octets)+AdvData (0...31 octets)</li></ul> |
-| CRC | 3 octets |
+| 前导码 | 1 个八位组 |
+| Access-Address | 4 个八位组 |
+| PDU | <ul><li>PDU Header = 2 个八位组</li><li>PDU Payload = AdvA（6 个八位组）+AdvData（0...31 个八位组）</li></ul> |
+| CRC | 3 个八位组 |
 
-There are different PDU types:
+PDU 类型有多种：
 
-- ADV\_IND (where payload consists of AdvA [6octets] + AdvData [0-31 octets] and which is used for connectable, scannable undirected advertising).
-- ADV\_NOCONN\_IND (where payload consists of AdvA [6octets] + AdvData [0-31 octets] and which is used for non-connectable, non-scannable undirected advertising).
-- ADV\_SCAN\_IND (where payload consists of AdvA [6octets] + AdvData [0-31 octets] and which is used for scannable, undirected advertising).
-- SCAN\_REQ (where payload consists of ScanA [6octets] + AdvA [6octets], where the ScanA field contains scanner's address and AdvA contains advertiser's address, and which is used for requesting SCAN\_RSP response).
-- SCAN\_RSP (where payload consists of AdvA [6octets] + ScanRspData [0-31 octets], where ScanRspData can contain any data from the advertiser's host and which is used to respond to a SCAN\_REQ request).
-- ADV\_DIRECT\_IND (where payload consists of AdvA [6octets] + TargetA [6octets], where TargetA is the device address field to which the PDU is addressed, and which is used for connectable, directed advertising).
-- Etc.
+- ADV\_IND（其负载由 AdvA [6 个八位组] + AdvData [0-31 个八位组] 组成，用于可连接、可扫描的非定向广播）。
+- ADV\_NOCONN\_IND（其负载由 AdvA [6 个八位组] + AdvData [0-31 个八位组] 组成，用于不可连接、不可扫描的非定向广播）。
+- ADV\_SCAN\_IND（其负载由 AdvA [6 个八位组] + AdvData [0-31 个八位组] 组成，用于可扫描的非定向广播）。
+- SCAN\_REQ（其负载由 ScanA [6 个八位组] + AdvA [6 个八位组] 组成，其中 ScanA 字段包含扫描器的地址，AdvA 包含广播器的地址，用于请求 SCAN\_RSP 响应）。
+- SCAN\_RSP（其负载由 AdvA [6 个八位组] + ScanRspData [0-31 个八位组] 组成，其中 ScanRspData 可包含来自广播器主机的任意数据，用于响应 SCAN\_REQ 请求）。
+- ADV\_DIRECT\_IND（其负载由 AdvA [6 个八位组] + TargetA [6 个八位组] 组成，其中 TargetA 是 PDU 所寻址的目标设备地址字段，用于可连接的定向广播）。
+- 等等。
 
-You can find more information about the packet structure over [here](https://www.bluetooth.com/specifications/specs/core-specification/) (Bluetooth specifications).
+有关数据包结构的更多信息，请参阅[此处](https://www.bluetooth.com/specifications/specs/core-specification/)（蓝牙规范）。
 
-The main application for the Bluetooth interface in RouterOS is to monitor Bluetooth advertising packets (scanner feature) that are broadcast by other devices (like for example, [Bluetooth tags](https://help.mikrotik.com/docs/display/UM/TG-BT5-IN)) or broadcast advertising packets (advertiser feature).
+RouterOS 中蓝牙接口的主要用途是监听其他设备（例如 [Bluetooth tags](https://help.mikrotik.com/docs/display/UM/TG-BT5-IN)）广播的蓝牙广播数据包（scanner 功能），或广播广播数据包（advertiser 功能）。
 
-## Configuration
+## 配置 {#configuration}
 
-**Sub-menu:** `/iot/bluetooth`
+**子菜单：** `/iot/bluetooth`
 
 :::info
-**iot** package is required for a device with a built-in Bluetooth chip, like the [KNOT](https://mikrotik.com/product/knot) or [KNOT Embedded LTE](https://mikrotik.com/product/knot_embedded_lte4).
+对于内置蓝牙芯片的设备（例如 [KNOT](https://mikrotik.com/product/knot) 或 [KNOT Embedded LTE](https://mikrotik.com/product/knot_embedded_lte4)），需要 **iot** 软件包。
 
-If your device is ARM, ARM64 architecture and it has a USB slot, the **iot-bt-extra** package can enable Bluetooth functionality via a USB-Bluetooth dongle. Not all Bluetooth adapters were tested. Adapters must support **LE 4.0+**. There is no "peripheral" list yet.
+如果您的设备为 ARM、ARM64 架构并带有 USB 插槽，可使用 **iot-bt-extra** 软件包，通过 USB 蓝牙适配器启用蓝牙功能。并非所有蓝牙适配器都经过测试。适配器必须支持 **LE 4.0+**。目前尚无“外设”列表。
 
-**Iot** package is available with RouterOS version 6.48.3. **Iot-bt-extra package** is available with RouterOS 7.18. You can get them from our [download page](https://mikrotik.com/download) - under "Extra packages".
+**Iot** 软件包在 RouterOS 6.48.3 版本中提供。**Iot-bt-extra** 软件包在 RouterOS 7.18 中提供。可从我们的[下载页面](https://mikrotik.com/download)的“Extra packages”下获取它们。
 :::
 
-### Devices
+### 设备 {#devices}
 
-In this menu you can check and set general Bluetooth chip parameters:
+在此菜单中，可以查看和设置蓝牙芯片的常规参数：
 
 ```ros
 /iot/bluetooth/print
@@ -76,17 +76,17 @@ Columns: NAME, PUBLIC-ADDRESS, RANDOM-STATIC-ADDRESS, ANTENNA
 /iot/bluetooth/set
 ```
 
-***note**:* Public address is the IEEE registered, permanent address. This address can not be changed. In the "print" example above, the device does not have a public address assigned (all octets are set to 0).
+***注意**：* 公共地址是 IEEE 注册的永久地址。该地址无法更改。在上面的 “print” 示例中，设备未分配公共地址（所有八位组均设为 0）。
 
-Configurable settings are shown below:
+可配置的设置如下所示：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **antenna** (*string*; Default: internal) | Choose whether to use an internal or an external Bluetooth antenna |
-| **name** (*string*; Default: ) | Descriptive name of Bluetooth chip/interface |
-| **random-static-address** (*MAC address*; Default: ) | A user-configurable address for the Bluetooth chip |
+| **antenna**（*string*；默认：internal） | 选择使用内置还是外置 Bluetooth 天线 |
+| **name**（*string*；默认：） | Bluetooth 芯片/接口的描述性名称 |
+| **random-static-address**（*MAC address*；默认：） | 用户可配置的 Bluetooth 芯片地址 |
 
-You can monitor chip stats with the command:
+可使用以下命令监控芯片统计信息：
 
 ```ros
 /iot/bluetooth/print stats
@@ -97,7 +97,7 @@ Columns: NAME, RX-BYTES, TX-BYTES, RX-ERRORS, TX-ERRORS, RX-EVT, TX-CMD, RX-ACL,
 
 ### Advertisers
 
-In this menu, it is possible to set up the Bluetooth chip to broadcast advertising packets. You can check and set advertiser settings with the commands:
+在此菜单中，可以配置 Bluetooth 芯片以广播数据包。可通过以下命令查看和设置广播参数：
 
 ```ros
 /iot/bluetooth/advertisers/print
@@ -110,28 +110,28 @@ Columns: DEVICE, MIN-INTERVAL, MAX-INTERVAL, OWN-ADDRESS-TYPE, CHANNEL-MAP, AD-S
 /iot/bluetooth/advertisers/set
 ```
 
-Configurable settings are shown below:
+可配置的设置如下所示：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **ad-structures** (*string*; Default: ) | Choose a pre-configured structure for the advertisement packets. For more information see the "AD structures" section. |
-| **channel-map** (*37 \| 38 \| 39*; Default: 37, 38, 39) | Channels used for advertising. |
-| **disabled** (*yes \| no*; Default: **yes**) | An option to disable or enable the Bluetooth chip to broadcast advertising packets. |
-| **max-interval** (*integer:*20..10240;** Default: **2560** **ms**) | The maximal interval for broadcasting advertising packets. |
-| **min-interval** (*integer:*20..10240;** Default: **1280 ms**) | The minimal interval for broadcasting advertising packets. |
-| **own-address-type** (*public \| random-static \| rpa-fallback-to-public \| rpa-fallback-to-random*; Default: **random-static**) | The MAC address that is going to be used in the advertising packet's payload: <br/><ul><li>public → To use the IEEE registered, permanent address.</li><li>random-static → To use a user-configurable address (will be changed on the next power-cycle).</li><li>rpa-fallback-to-public → To use a Resolvable Random Private Address (RPA) that can only be resolved if the receiver has our Identity Resolving Key (IRK). If RPA can not be generated, the public address will be used instead.</li><li>rpa-fallback-to-random → Same as "rpa-fallback-to-public" but if RPA can not be generated, the random-static address will be used instead.</li></ul> |
-| **phy** (*1M \| 2M \| CODED*; default: **1M**) | Set the "physical layer" for the device to use during advertising: <br/><ul><li>CODED → the lowest rate of 125 kbps = longer range;</li><li>1M → the standard rate of 1 Mbps = average range;</li><li>2M → the highest rate of 2 Mbps = short range;</li></ul><br/><strong>Important:</strong> CODED is only supported by <a href="https://mikrotik.com/product/knot_embedded_lte4" target="_blank" rel="noopener noreferrer">KNOT Embedded LTE</a>. <br/> |
-| **legacy** (*yes \| no*) | Set the advertising type → extended or legacy. <br/> When using <code>legacy=no</code>, AD structure length is extended up to 191 bytes. When using <code>legacy=yes</code>, AD structure length is limited to 31 bytes. <br/> Legacy advertising uses only the "primary" Bluetooth channel to advertise the payload. Extended advertising uses "primary" and "secondary" channels at the same time. <br/> |
+| **ad-structures** (*string*; Default: ) | 为广播数据包选择预配置的结构。详情请参阅“AD structures”一节。 |
+| **channel-map** (*37 \| 38 \| 39*; Default: 37, 38, 39) | 用于广播的信道。 |
+| **disabled** (*yes \| no*; Default: **yes**) | 用于禁用或启用 Bluetooth 芯片广播数据包的选项。 |
+| **max-interval** (*integer:*20..10240;** Default: **2560** **ms**) | 广播数据包的最大间隔。 |
+| **min-interval** (*integer:*20..10240;** Default: **1280 ms**) | 广播数据包的最小间隔。 |
+| **own-address-type** (*public \| random-static \| rpa-fallback-to-public \| rpa-fallback-to-random*; Default: **random-static**) | 将在广播数据包负载中使用的 MAC 地址： <br/><ul><li>public → 使用 IEEE 注册的永久地址。</li><li>random-static → 使用用户可配置的地址（将在下次断电重启后更改）。</li><li>rpa-fallback-to-public → 使用可解析随机私有地址（RPA），仅当接收方拥有我们的身份解析密钥（IRK）时才能解析。如果无法生成 RPA，则改用 public 地址。</li><li>rpa-fallback-to-random → 与“rpa-fallback-to-public”相同，但如果无法生成 RPA，则改用 random-static 地址。</li></ul> |
+| **phy** (*1M \| 2M \| CODED*; default: **1M**) | 设置设备在广播期间使用的“物理层”： <br/><ul><li>CODED → 最低速率 125 kbps = 更远距离；</li><li>1M → 标准速率 1 Mbps = 中等距离；</li><li>2M → 最高速率 2 Mbps = 短距离；</li></ul><br/><strong>重要：</strong>CODED 仅由 <a href="https://mikrotik.com/product/knot_embedded_lte4" target="_blank" rel="noopener noreferrer">KNOT Embedded LTE</a> 支持。 <br/> |
+| **legacy** (*yes \| no*) | 设置广播类型 → 扩展或传统。 <br/> 使用 <code>legacy=no</code> 时，AD 结构长度可扩展至 191 字节。使用 <code>legacy=yes</code> 时，AD 结构长度限制为 31 字节。 <br/> 传统广播仅使用“主”Bluetooth 信道广播负载。扩展广播同时使用“主”和“次”信道。 <br/> |
 
-***note**:* Advertising packets will be broadcasted each *min-interval* \<= **X** \<= *max-interval* milliseconds.
+***注意**：* 广播数据包将按 *min-interval* \<= **X** \<= *max-interval* 毫秒的间隔进行广播。
 
-### AD structures
+### AD 结构 {#ad-structures}
 
-This section allows you to define the payload for the advertising packets that are going to be broadcasted by the Bluetooth chip.
+本节用于定义蓝牙芯片将要广播的广播数据包的有效载荷。
 
-Currently, only 4 types are supported: 0x08 "Shortened Local Name"; 0x09 "Complete Local Name"; 0xFF "Manufacturer Specific Data"; "Service Data"
+目前仅支持 4 种类型：0x08“Shortened Local Name”；0x09“Complete Local Name”；0xFF“Manufacturer Specific Data”；“Service Data”
 
-You can check and set "AD structures" settings with the commands:
+可通过以下命令查看并设置“AD structures”：
 
 ```ros
 /iot/bluetooth/advertisers/ad-structures/print
@@ -141,62 +141,62 @@ Columns: NAME, TYPE, DATA
 /iot/bluetooth/advertisers/ad-structures/set 
 ```
 
-Configurable properties are shown below:
+可配置属性如下所示：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **data** (*string*; Default: ) | Defines advertising packet's AdvData part of the payload |
-| **name**(*string*; Default: ) | Descriptive name of AD structure |
-| **type** (complete-local-name \| manufacturer-data \| short-local-name \| service-data; Default: ) | An option to set AD structure's type: <br/><ul><li>0x08 "Shortened Local Name" (in "text" format)</li><li>0x09 "Complete Local Name" (in "text" format)</li><li>0xFF "Manufacturer Specific Data" (in "hex" format)</li><li>0x20 "Service Data 32-bit" (in "hex" format)</li></ul> |
+| **data** (*string*; Default: ) | 定义广播数据包载荷中的 AdvData 部分 |
+| **name**(*string*; Default: ) | AD 结构的描述性名称 |
+| **type** (complete-local-name \| manufacturer-data \| short-local-name \| service-data; Default: ) | 用于设置 AD 结构类型的选项：<br/><ul><li>0x08 “Shortened Local Name”（“text” 格式）</li><li>0x09 “Complete Local Name”（“text” 格式）</li><li>0xFF “Manufacturer Specific Data”（“hex” 格式）</li><li>0x20 “Service Data 32-bit”（“hex” 格式）</li></ul> |
 
-If, for example, the "Shortened Local Name" type is chosen and the "data" field is configured with "TEST" → the AdvData part of the payload is going to look like this:
+例如，若选择 “Shortened Local Name” 类型，并将 “data” 字段配置为 “TEST” → 载荷的 AdvData 部分将如下所示：
 
-05 08 54 45 53 54 (hexadecimal format)
+05 08 54 45 53 54（十六进制格式）
 
-, where the first octet (05) shows the number of bytes to follow (5 bytes) and the second octet (08) shows the type (Shortened Local Name). 3rd, 4th, 5th and 6th (etc.) octets are the "data" [54 (hex)=**T** (ASCII), 45 (hex)=**E** (ASCII), 53 (hex)=**S** (ASCII), 54 (hex)=**T** (ASCII)].
+，其中第一个八位组 (05) 表示后续字节数（5 字节），第二个八位组 (08) 表示类型（Shortened Local Name）。第 3、4、5 和 6（等）个八位组是“data” [54（十六进制）=**T**（ASCII），45（十六进制）=**E**（ASCII），53（十六进制）=**S**（ASCII），54（十六进制）=**T**（ASCII）]。
 
-The same applies to the "Complete Local Name" type. Only the second octet in the AdvData payload is going to differ and will be set to 09.
+“Complete Local Name”类型也是如此。仅 AdvData 载荷中的第二个八位组会不同，并将设置为 09。
 
-For the "Manufacturer Specific Data" type, you will need to configure the "data" field in the hexadecimal format. The second octet for this type is going to be set to FF.
+对于“Manufacturer Specific Data”类型，需以十六进制格式配置“data”字段。该类型的第二个八位组将设置为 FF。
 
 ### Connections
 
 :::info
-Available starting with v**7.12beta9**.
+自 v**7.12beta9** 起可用。
 :::
 
-Currently, only the `central` role is supported. `Peripheral device` role, `pairing` and `encryption` options are not supported.
+目前仅支持 `central` 角色。不支持 `Peripheral device` 角色以及 `pairing` 和 `encryption` 选项。
 
-Available sections are:
+可用部分如下：
 
-| Section | Description |
+| 部分 | 说明 |
 | :-- | :-- |
-| async-data | used to view subscribed data. |
-| characteristics | used to view all supported characteristics of the device. |
-| connect | used to connect to the device that is in the `connactable` state. |
-| disconnect | used to disconnect from the device. |
-| read | used to read characteristics values. |
-| write | used to write characteristics values. |
-| subscribe | used to subscribe to a characteristic value. |
-| unsubscribe | used to unsubscribe from a characteristic value. |
+| async-data | 用于查看已订阅的数据。 |
+| characteristics | 用于查看设备支持的所有特征。 |
+| connect | 用于连接处于 `connactable` 状态的设备。 |
+| disconnect | 用于断开与设备的连接。 |
+| read | 用于读取特征值。 |
+| write | 用于写入特征值。 |
+| subscribe | 用于订阅特征值。 |
+| unsubscribe | 用于取消订阅特征值。 |
 
-In order to connect to a Bluetooth device that is in the `connectable` state, use the command (where `pdev` is the device address):
+要连接处于 `connectable` 状态的 Bluetooth 设备，请使用以下命令（其中 `pdev` 是设备地址）：
 
 ```ros
 /iot/bluetooth/connections/connect pdev=DC:2C:6E:0F:C0:3D
 ```
 
 :::info
-To connect to TG-BT5-IN/OUT tags, make sure to put them into the `connectable` state by applying a magnet to the magnetic switch.
+连接 TG-BT5-IN/OUT 标签时，将磁铁靠近磁性开关，使其进入 `connectable` 状态。
 :::
 
-To view an already established connection:
+查看已建立的连接：
 
 ```ros
 /iot/bluetooth/connections/print
 ```
 
-To view device characteristics:
+查看设备特征：
 
 ```ros
 /iot/bluetooth/connections/characteristics/print
@@ -212,7 +212,7 @@ Columns: PDEV, NAME, UUID
 ...
 ```
 
-To read a specific characteristic, specify the `pdev` address and the `uuid`:
+读取特定特征时，请指定 `pdev` 地址和 `uuid`：
 
 ```ros
 /iot/bluetooth/connections/read pdev=DC:2C:6E:0F:C0:3D uuid=2a00
@@ -220,7 +220,7 @@ To read a specific characteristic, specify the `pdev` address and the `uuid`:
 
 ### Scanners
 
-In this menu, you can set up the scanner settings for the Bluetooth chip. When disabled, the device is no longer able to receive advertising reports. When enabled, you can monitor advertising reports in the "Advertising reports" tab (which will be explained later in the guide). You can check and set scanner settings with the commands:
+在此菜单中，可以设置蓝牙芯片的扫描器参数。禁用时，设备将无法再接收广播报告。启用后，可在“Advertising reports”选项卡中监控广播报告（本指南稍后将对此进行说明）。可使用以下命令查看和设置扫描器参数：
 
 ```ros
 /iot/bluetooth/scanners/print
@@ -232,20 +232,20 @@ ICATES
 /iot/bluetooth/scanners/set
 ```
 
-Configurable properties are shown below:
+可配置属性如下所示：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | An option to disable or enable the Bluetooth chip to receive advertising reports. |
-| **filter-duplicates** (keep-newest \| keep-oldest \| keep-unique \| off; Default: **off**) | An option to discard duplicate advertisements from the same advertiser: <br/><ul><li>keep-newest → Keeps the newest report (discards the oldest). Only the newest PDU from a single AdvA will be kept.</li><li>keep-oldest → Keeps the oldest report (discards the newest). Only the oldest PDU from a single AdvA will be kept. This type of PDU filtering happens at the controller level and as such it's the most efficient (energy/bandwidth-wise) method of duplicate filtering.</li><li>keep-unique → Only displays advertisements that have a unique payload. Meaning, if 1+ identical payloads (AdvData) are found, only the first payload is going to be displayed, while the "clones" are discarded/ignored.</li><li>off → Duplicates are not discarded. All PDUs with the same AdvA will be kept.</li></ul><br/><strong>Important:</strong> A duplicate advertising report is an advertising report sent from the same device address. The actual data ("AdvData" part of the payload) may change/differ and it is not considered significant when determining duplicate advertising reports. Meaning that, for example, if the Bluetooth interface receives 10 payloads (payload after payload with a 1-second interval) from the same tag: <br/><ul><li> if you are using the "keep-oldest" setting → Bluetooth interface will only display the first payload received (9 follow-up payloads will be filtered out) from that tag.<br/></li><li>if you are using the "keep-newest" setting → Bluetooth interface will only display the last payload received (each follow-up payload will rewrite the previous one) from that tag.</li></ul> |
-| **filter-policy** (default \| whitelist *\| no*; Default: **default**) | An option to set up a filtering policy (controller-level advertisement filtering): <br/><ul><li>default → When this policy is enabled, the scanner will only accept ADV_IND, ADV_NOCONN_IND, ADV_SCAN_IND, SCAN_RSP, and ADV_DIRECT_IND (where TargetA is the scanner's own Bluetooth address) PDU types.</li><li>whitelist → When this policy is enabled, the scanner will only accept ADV_IND, ADV_NOCONN_IND, ADV_SCAN_IND, SCAN_RSP PDU types that are broadcasted by the advertiser, whose address is configured in the "Whitelist" section, and ADV_DIRECT_IND type PDU (where TargetA is the scanner's own Bluetooth address).</li></ul> |
-| **interval** (*integer:3..10240*;** Default: **10 ms**) | Time after which the scanner will start scanning the next advertisement channel. |
-| **own-address-type** (*public \| random-static \| rpa-fallback-to-public \| rpa-fallback-to-random*; Default: **random-static**) | Address type used in scan requests (if active scanning type is used): <br/><ul><li>public → To use the IEEE registered, permanent address.</li><li>random-static → To use a user-configurable address (will be changed on the next power-cycle).</li><li>rpa-fallback-to-public → To use a Resolvable Random Private Address (RPA) that can only be resolved with our Identity Resolving Key (IRK). If RPA can not be generated, the public address will be used instead.</li><li>rpa-fallback-to-random → Same as "rpa-fallback-to-public" but if RPA can not be generated, the random-static address will be used instead.</li></ul> |
-| **type** (*active \| passive;* Default: **passive**) | Defines the scanner's type: <br/><ul><li>active → Scanner can send scan requests if it receives a scannable advertisement. The scanner can send a SCAN_REQ in order to acquire a SCAN_RSP response.</li><li>passive → Scanner will only listen for advertisements, no data (e.g. scan requests) will be sent.</li></ul> |
-| **window** (*integer:3..10240;* Default: **10 ms**) | The time that the scanner will spend scanning a single advertisement channel. |
-| **phy** (*1M \| 2M \| CODED*; default: **1M**) | Set the "physical layer" for the device to use during scanning: <br/><ul><li>CODED → the lowest rate of 125 kbps = longer range;</li><li>1M → standard rate of 1 Mbps = average range;</li><li>2M → the highest rate of 2 Mbps = short range;</li></ul><br/><strong>Important:</strong> CODED is only supported by <a href="https://mikrotik.com/product/knot_embedded_lte4" target="_blank" rel="noopener noreferrer">KNOT Embedded LTE</a>. <br/><br/> |
+| **disabled**（*yes \| no*；默认值：**no**） | 用于禁用或启用蓝牙芯片接收广播报告的选项。 |
+| **filter-duplicates**（keep-newest \| keep-oldest \| keep-unique \| off；默认值：**off**） | 用于丢弃来自同一广播者的重复广播的选项：<br/><ul><li>keep-newest → 保留最新的报告（丢弃最旧的）。对于单个 AdvA，仅保留最新的 PDU。</li><li>keep-oldest → 保留最旧的报告（丢弃最新的）。对于单个 AdvA，仅保留最旧的 PDU。此类 PDU 过滤在控制器层面进行，因此是最高效（在能耗/带宽方面）的重复过滤方法。</li><li>keep-unique → 仅显示具有唯一载荷的广播。也就是说，如果发现 1 个或更多相同的载荷（AdvData），则仅显示第一个载荷，而“克隆”载荷将被丢弃/忽略。</li><li>off → 不丢弃重复项。将保留所有具有相同 AdvA 的 PDU。</li></ul><br/><strong>重要：</strong>重复广播报告是指从同一设备地址发送的广播报告。实际数据（载荷中的“AdvData”部分）可能发生变化/不同，在判定重复广播报告时并不将其视为重要因素。也就是说，例如，如果蓝牙接口从同一标签接收到 10 个载荷（载荷逐个到达，间隔 1 秒）：<br/><ul><li> 如果使用“keep-oldest”设置 → 蓝牙接口将仅显示从该标签接收到的第一个载荷（后续 9 个载荷将被过滤掉）。<br/></li><li>如果使用“keep-newest”设置 → 蓝牙接口将仅显示从该标签接收到的最后一个载荷（每个后续载荷都会重写前一个载荷）。</li></ul> |
+| **filter-policy**（default \| whitelist *\| no*；默认值：**default**） | 用于设置过滤策略（控制器级广播过滤）的选项：<br/><ul><li>default → 启用此策略后，扫描器将仅接受 ADV_IND、ADV_NOCONN_IND、ADV_SCAN_IND、SCAN_RSP 和 ADV_DIRECT_IND（其中 TargetA 为扫描器自身的蓝牙地址）PDU 类型。</li><li>whitelist → 启用此策略后，扫描器将仅接受由地址已在“Whitelist”部分配置的广播者广播的 ADV_IND、ADV_NOCONN_IND、ADV_SCAN_IND、SCAN_RSP PDU 类型，以及 ADV_DIRECT_IND 类型 PDU（其中 TargetA 为扫描器自身的蓝牙地址）。</li></ul> |
+| **interval**（*integer:3..10240*；默认值：**10 ms**） | 扫描器开始扫描下一个广播信道之前的时间。 |
+| **own-address-type**（*public \| random-static \| rpa-fallback-to-public \| rpa-fallback-to-random*；默认值：**random-static**） | 扫描请求中使用的地址类型（如果使用主动扫描类型）：<br/><ul><li>public → 使用 IEEE 注册的永久地址。</li><li>random-static → 使用用户可配置的地址（将在下一次断电重启时更改）。</li><li>rpa-fallback-to-public → 使用可解析随机私有地址（RPA），该地址只能通过我们的身份解析密钥（IRK）解析。如果无法生成 RPA，则改用公共地址。</li><li>rpa-fallback-to-random → 与“rpa-fallback-to-public”相同，但如果无法生成 RPA，则改用 random-static 地址。</li></ul> |
+| **type**（*active \| passive*；默认值：**passive**） | 定义扫描器类型：<br/><ul><li>active → 如果接收到可扫描的广播，扫描器可发送扫描请求。扫描器可发送 SCAN_REQ 以获取 SCAN_RSP 响应。</li><li>passive → 扫描器仅监听广播，不发送任何数据（例如扫描请求）。</li></ul> |
+| **window**（*integer:3..10240*；默认值：**10 ms**） | 扫描器扫描单个广播信道所花费的时间。 |
+| **phy**（*1M \| 2M \| CODED*；默认值：**1M**） | 设置设备在扫描期间使用的“物理层”：<br/><ul><li>CODED → 最低速率 125 kbps = 更远的覆盖范围；</li><li>1M → 标准速率 1 Mbps = 中等覆盖范围；</li><li>2M → 最高速率 2 Mbps = 较短覆盖范围；</li></ul><br/><strong>重要：</strong>CODED 仅由 <a href="https://mikrotik.com/product/knot_embedded_lte4" target="_blank" rel="noopener noreferrer">KNOT Embedded LTE</a> 支持。 <br/><br/> |
 
-For example, if the scanner interval is set to 20ms, it means that only after 20ms, the device will begin scanning the next channel in line. If the scanner window is set to 10ms, it means that the device will scan each channel only during that 10ms window. This means it will scan channel 37 for 10ms (window time) and begin scanning the next channel after 10 more ms (20ms[interval]-10ms[window]). It will take 10ms to scan channel 38, and after 10 more ms, the device will begin scanning channel 39.
+例如，如果扫描器间隔设置为 20ms，则表示只有在 20ms 之后，设备才会开始扫描队列中的下一个信道。如果扫描器窗口设置为 10ms，则表示设备仅在该 10ms 窗口内扫描每个信道。这意味着它将扫描信道 37 达 10ms（窗口时间），并在再过 10ms 后（20ms[interval]-10ms[window]）开始扫描下一个信道。扫描信道 38 将花费 10ms，再过 10ms 后，设备将开始扫描信道 39。
 
 The scanner will be able to capture both "extended" and "legacy" advertising types at the same time.
 

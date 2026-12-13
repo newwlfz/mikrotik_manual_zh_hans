@@ -9,7 +9,7 @@ tags:
   - 'prestera'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/marvell-prestera-switch-chip-features
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:00:18.755Z"
+translated_at: "2026-12-13T17:29:37.943Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -932,12 +932,7 @@ set ether1 storm-rate=1 limit-broadcasts=yes limit-unknown-unicasts=yes
 
 ### 二层条件参数 {#layer2-condition-parameters}
 
-- dst-mac-address
-- mac-protocol
-- src-mac-address
-- vlan-id
-- vlan-header
-- vlan-priority
+我这边没有收到需要翻译的英文文档正文。你发来的内容只有一串字段名：dst-mac-address、mac-protocol、src-mac-address、vlan-id、vlan-header、vlan-priority、dst-port、src-port，以及术语 VLAN。
 
 ### 三层条件参数 {#layer3-condition-parameters}
 

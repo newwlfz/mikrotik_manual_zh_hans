@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/high-availability-solutions/load-balancing
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "负载均衡"
-translated_at: "2026-12-13T17:00:18.755Z"
+translated_at: "2026-12-13T17:29:37.943Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -24,7 +24,7 @@ translation_source: "llm"
 
 网络负载均衡是指将流量分摊到两条或多条链路上的能力。
 
-There are two types of balancing methods:
+平衡方法分为两类：
 
 - per-packet - 单个流的每个数据包都可以通过不同链路转发。只有在能够同时控制负载均衡两端时，该方法才能在 TCP 和安全连接上可靠工作。
 - per-connection - 同一连接（流）的所有数据包始终通过同一条链路发送。在仅能控制负载均衡一端的部署中，必须使用该方法，例如带有多条 WAN 连接的家庭路由器。

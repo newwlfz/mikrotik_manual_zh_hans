@@ -7,7 +7,7 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/7.24/hardware/peripherals
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:00:18.755Z"
+translated_at: "2026-12-13T17:29:37.943Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -233,8 +233,8 @@ RDS2216-2XG-4S+4XS-2XQ 支持任意容量的 U.2 SSD 硬盘，物理高度限制
 
 - Samsung PM9A3
 - Samsung PM983
-- Micron 7300 series
-- Micron 7400 series
+- Micron 7300 系列
+- Micron 7400 系列
 - WD DC SN640
 - Transcend UTE210T
 - Innodisk 4TG2-P

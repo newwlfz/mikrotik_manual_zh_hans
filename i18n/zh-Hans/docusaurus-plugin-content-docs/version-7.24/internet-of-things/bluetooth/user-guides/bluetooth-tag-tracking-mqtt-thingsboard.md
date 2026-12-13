@@ -1,16 +1,17 @@
 ---
-title: "Bluetooth tag-tracking using MQTT and ThingsBoard"
-description: 'This page documents Bluetooth tag-tracking using MikroTik RouterOS with MQTT and ThingsBoard, detailing how Bluetooth advertising packets are captured by KNOT devices, processed into MQTT messages, and visualized in ThingsBoard to track asset movements across multiple zones.'
+title: "使用 MQTT 和 ThingsBoard 进行蓝牙标签跟踪"
+description: "本页介绍如何使用 MikroTik RouterOS 结合 MQTT 和 ThingsBoard 进行蓝牙标签追踪，详细说明 KNOT 设备如何捕获蓝牙广播数据包、将其处理为 MQTT 消息，并在 ThingsBoard 中可视化，从而跨多个区域追踪资产移动。"
 tags:
   - 'bluetooth'
   - 'mqtt'
   - 'thingsboard'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:00:18.755Z"
+translated_at: "2026-12-13T17:29:37.943Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "使用 MQTT 和 ThingsBoard 进行蓝牙标签跟踪"
 ---
 
 RouterOS 中的蓝牙接口实现允许设备捕获通过 37、38 和 39 广播信道广播的蓝牙广播数据包。更多信息请参阅[此处指南](/docs/internet-of-things/bluetooth)。
@@ -593,13 +594,13 @@ RSSI 信号强度过滤选项。此过滤选项已在“[场景说明](#scenario
 
 >     :local rssiThreshold "-40"
 
-KNOT identifier line. You will need to change it for each unique KNOT. For example, ID your first KNOT as "1", your second KNOT as "2" and your third KNOT as "3":
+KNOT 标识符行。每个不同的 KNOT 都需要修改。例如，将第一个 KNOT 标识为“1”，第二个 KNOT 标识为“2”，第三个 KNOT 标识为“3”：
 
 > :local gwName "1"
 
-The rest of the script does not need to be changed/altered
+脚本的其余部分无需更改或修改
 
-How does the script work when you run it? The script "inspects" the "Advertising reports" tab (payload list tab) using the filters applied and structures a JSON message. An example of the JSON message would be:
+运行脚本时，它是如何工作的？该脚本使用已应用的过滤器“检查” “Advertising reports” 选项卡（载荷列表选项卡），并构造一条 JSON 消息。JSON 消息示例如下：
 
 ```
 {
@@ -631,19 +632,19 @@ How does the script work when you run it? The script "inspects" the "Advertising
 }
 ```
 
-The data is structured per the [ThingsBoard guide](https://thingsboard.io/docs/reference/gateway-mqtt-api/#telemetry-upload-api), where `2C:C8:1B:4B:BB:0A` and `DC:2C:6E:0F:C0:3D` are MAC addresses of tags that appeared in the KNOT's range, `ts` is the Unix timestamp of each payload broadcasted by the tag in milliseconds, `KNOT_X` indicates which specific KNOT has sent the message and `rssi` is the signal strength of each payload broadcasted by the tag in dBm.
+数据结构遵循 [ThingsBoard 指南](https://thingsboard.io/docs/reference/gateway-mqtt-api/#telemetry-upload-api)：其中 `2C:C8:1B:4B:BB:0A` 和 `DC:2C:6E:0F:C0:3D` 是出现在 KNOT 范围内的标签的 MAC 地址，`ts` 是标签广播的每个数据包的 Unix 时间戳（毫秒），`KNOT_X` 表示发送该消息的具体 KNOT，`rssi` 是标签广播的每个数据包的信号强度（dBm）。
 
-After the payload list is "searched" and the JSON message is structured, the Bluetooth interface payload list gets "cleaned" (or "flashed"), and the previously structured JSON message is sent to the ThingsBoard MQTT broker.
+在“搜索”载荷列表并构造 JSON 消息后，Bluetooth 接口的载荷列表会被“清理”（或“清空”），随后将先前构造的 JSON 消息发送到 ThingsBoard MQTT 消息代理。
 
-To run the script, use the command:
+要运行该脚本，请使用以下命令：
 
 ```ros
 /system/script/run tracking
 ```
 
-**Script that includes temperature data (optional)**
+**包含温度数据的脚本（可选）**
 
-In case you wish to add temperature reports to the structured message, use the script below:
+如果希望向结构化消息中添加温度报告，请使用以下脚本：
 
 ```ros
 /system/script/add dont-require-permissions=no name=tracking+temp owner=admin policy=\
@@ -764,7 +765,7 @@ In case you wish to add temperature reports to the structured message, use the s
     \n/iot/mqtt/publish broker=\"\$broker\" topic=\"\$topic\" message=\$message}"
 ```
 
-In this case, the JSON message would look like this:
+此时，JSON 消息将如下所示：
 
 ```
 {
@@ -797,13 +798,13 @@ In this case, the JSON message would look like this:
 ```
 
 :::note
-Because of the fact that floating point is not supported → every calculation after the decimal point will be "rounded up" to a whole number. This is why the script will calculate the temperature and acceleration values **scaled by 1000** (multiplied by **1000**).  
-So, if you see the temperature as **temp=24750**, the real temperature is **24.750 C**. To add a decimal point, you will need to do an additional result "translation" on the server side or with additional scripting on the RouterOS side, which will increase the CPU usage of the device.
+由于不支持浮点数 → 小数点后的每次计算都会“向上取整”为整数。因此，脚本计算温度值和加速度值时会**按 1000 缩放**（乘以 **1000**）。  
+所以，如果看到温度显示为 **temp=24750**，实际温度为 **24.750 C**。要添加小数点，需要在服务器端对结果进行额外的“转换”，或在 RouterOS 端使用额外的脚本，这会增加设备的 CPU 使用率。
 :::
 
-###### Script that includes GPS data (optional)
+###### 包含 GPS 数据的脚本（可选） {#script-that-includes-gps-data-optional}
 
-In case you also wish to include GPS data (longitude and latitude values from the KNOTs), use the script shown below:
+如果还需要包含 GPS 数据（来自 KNOTs 的经度和纬度值），请使用下方所示的脚本：
 
 ```ros
 /system/script/add dont-require-permissions=no name=tracking+gps+temp owner=admin policy=\
@@ -969,99 +970,99 @@ In case you also wish to include GPS data (longitude and latitude values from th
     \n/iot/mqtt/publish broker=\"\$broker\" topic=\"\$topic\" message=\$message}"
 ```
 
-This is where you need to keep in mind the [BG77 modem behavior](https://help.mikrotik.com/docs/display/UM/WWAN+and+GNSS+priority+automatization) → BG77 cellular modem (used in the KNOT) cannot be used to have a cellular CAT-M/NB-IoT ongoing connection and to obtain GPS coordinates at the same time.
+此时需要注意 [BG77 调制解调器行为](https://help.mikrotik.com/docs/display/UM/WWAN+and+GNSS+priority+automatization) → KNOT 中使用的 BG77 蜂窝调制解调器无法同时维持蜂窝 CAT-M/NB-IoT 连接并获取 GPS 坐标。
 
-When the script is run:
+运行脚本时：
 
-- PPP interface is disabled and the highest priority is set for GPS reception (while the cellular PPP interface is down) for 32 seconds (this time can be altered in the script).
-- (a) If the device managed to obtain a GPS latitude value during the configured 32 seconds (if the value obtained equals anything other than "none"), the script will structure a JSON message with captured latitude and longitude values, the script will set the highest priority for WWAN (change the priority from GPS to WWAN) and enable the PPP interface back (for internet access). After that, the script will send a GPS data JSON message via the first MQTT publish, and the script will run the Bluetooth part, where the Bluetooth data JSON message is structured and sent via the second MQTT publish (x2 MQTT messages are sent → GPS data MQTT message and Bluetooth data MQTT message).
-- (b) If the device fails to obtain a GPS latitude value during the 32-second interval (if the value obtained equals "none"), the script sets the highest priority for WWAN (changes the priority from GPS to WWAN), enables the PPP interface back (for internet access) and just processes the Bluetooth part, where the Bluetooth data JSON message is structured and sent via MQTT publish (basically, if GPS data could not be obtained, x1 MQTT message with Bluetooth data is sent).
+- 禁用 PPP 接口，并在蜂窝 PPP 接口处于 down 状态期间，将 GPS 接收设为最高优先级，持续 32 秒（该时间可在脚本中修改）。
+- (a) 如果设备在配置的 32 秒内成功获取 GPS 纬度值（如果获取到的值不是“none”），脚本将使用捕获到的纬度和经度值构造 JSON 消息，脚本会将 WWAN 设为最高优先级（将优先级从 GPS 改为 WWAN），并重新启用 PPP 接口（用于互联网访问）。之后，脚本将通过第一次 MQTT 发布发送 GPS 数据 JSON 消息，并运行 Bluetooth 部分；在该部分中构造 Bluetooth 数据 JSON 消息，并通过第二次 MQTT 发布发送（共发送 2 条 MQTT 消息 → GPS 数据 MQTT 消息和 Bluetooth 数据 MQTT 消息）。
+- (b) 如果设备在 32 秒间隔内未能获取 GPS 纬度值（如果获取到的值为“none”），脚本会将 WWAN 设为最高优先级（将优先级从 GPS 改为 WWAN），重新启用 PPP 接口（用于互联网访问），并且仅处理 Bluetooth 部分；在该部分中构造 Bluetooth 数据 JSON 消息，并通过 MQTT 发布发送（简言之，如果无法获取 GPS 数据，则发送 1 条包含 Bluetooth 数据的 MQTT 消息）。
 
-###### Scheduler {#scheduler-1}
+###### 调度器 {#scheduler-1}
 
-Apply a scheduler to the script, so that RouterOS periodically initiates the script by itself:
+为脚本应用调度器，使 RouterOS 定期自行启动该脚本：
 
 ```ros
 /system/scheduler/add name=bluetoothscheduler interval=50s on-event="/system/script/run tracking"
 ```
 
-You can set up shorter and longer intervals. If you want to send data more often, so that the data is "fresher" →  set up shorter time intervals (10-15 seconds). If you want to send fewer messages, less often → you can set up longer time intervals (30min+).
+可以设置更短或更长的时间间隔。如果希望更频繁地发送数据，让数据“更新鲜” → 请设置更短的时间间隔（10-15 秒）。如果希望发送更少的消息、降低发送频率 → 可以设置更长的时间间隔（30 分钟以上）。
 
-The JSON message structured using the script has a `ts` value (timestamp) assigned to each payload received. This means that **when the script is run**, for example, **every minute**, 1 tag is used and **the tag broadcasts** 1 payload every 10 seconds (that is **6 payloads per minute**) → ThingsBoard data (GUI) will be updated every minute, and every minute, 6 new entries will appear (each entry will indicate that it was received 10 seconds after the previous one). And if you send the message every 15 minutes when using 1 tag that is broadcasting a payload every 10 seconds (that is 6\*15=90 payloads per 15 minutes) → ThingsBoard data (GUI) will be updated every 15 minutes but 90 entries will appear.
+使用脚本构建的 JSON 消息中，每个接收到的有效载荷都会分配一个 `ts` 值（时间戳）。这意味着，**当脚本运行时**，例如**每分钟运行一次**，会使用 1 个标签，并且**该标签广播** 1 个有效载荷，每 10 秒一次（即**每分钟 6 个有效载荷**）→ ThingsBoard 数据（GUI）将每分钟更新一次，并且每分钟会出现 6 条新记录（每条记录都会表明它是在上一条之后 10 秒接收到的）。而如果在使用 1 个每 10 秒广播一次有效载荷的标签时，每 15 分钟发送一次消息（即每 15 分钟 6\*15=90 个有效载荷）→ ThingsBoard 数据（GUI）将每 15 分钟更新一次，但会出现 90 条记录。
 
-#### ThingsBoard data visualization and result verification {#thingsboard-data-visualization-and-result-verification-1}
+#### ThingsBoard 数据可视化与结果验证 {#thingsboard-data-visualization-and-result-verification-1}
 
-After you run the script with `/system/script/run tracking` or via a scheduler and refresh the GUI portal → all MAC addresses (tags) that are found in the JSON message will be made into new devices under the ThingsBoard GUI:
+使用 `/system/script/run tracking` 或通过 scheduler 运行脚本并刷新 GUI 门户后 → JSON 消息中找到的所有 MAC 地址（tags）都会在 ThingsBoard GUI 下创建为新设备：
 
 ![](/img/b85bc55bbf5af1aa.webp)
 
-To help you visualize the data, you can use the built-in [widgets](https://thingsboard.io/docs/user-guide/ui/widget-library/) or create your own one.
+为了帮助你可视化数据，你可以使用内置的 [小组件](https://thingsboard.io/docs/user-guide/ui/widget-library/) 或创建自己的小组件。
 
-Select the tag's MAC address from the list of devices, go to the "Latest telemetry" section, select KNOT IDs that you wish to monitor, and click on the "Show on widget" button:
+在设备列表中选择 tag 的 MAC 地址，转到“Latest telemetry”部分，选择要监控的 KNOT IDs，然后单击“Show on widget”按钮：
 
 ![](/img/2aba39a24468b22e.webp)
 
-Select a widget that you wish to use, for example, under the "Charts" bundle, "Timeseries Bar Chart" and click on "Add to dashboard":
+选择要使用的小组件，例如在“Charts”包下选择“Timeseries Bar Chart”，然后单击“Add to dashboard”：
 
 ![](/img/0eadc5f212d7258e.webp)
 
-Create a new dashboard and name it however you like. Click on "Add":
+创建一个新的仪表板，并随意命名。点击“Add”：
 
 ![](/img/4af97b4887f17f88.webp)
 
-Change the widget's "Timewindow" from "Realtime-last minute" (which is used by default) to "Realtime-last 5 hours" and disable "data aggregation function" (select "none"):
+将小组件的“Timewindow”从“Realtime-last minute”（默认使用）改为“Realtime-last 5 hours”，并禁用“data aggregation function”（选择“none”）：
 
 ![](/img/dd359217e9a9672c.webp)
 
-To help you better visualize the result, edit the widget and then edit each "KNOT\_X" parameter/key. Enable the "Show points" checkbox for each key:
+为了帮助你更好地可视化结果，请编辑该小组件，然后逐个编辑每个“KNOT\_X”参数/键。为每个键勾选“Show points”复选框：
 
 ![](/img/a3b7272e4807b355.webp)
 
-Check the ThingsBoard widget [guide](https://thingsboard.io/docs/user-guide/ui/chart-widget/#timeseries-bar-chart) for more options that you have.
+有关更多可用选项，请参阅 ThingsBoard 小组件[指南](https://thingsboard.io/docs/user-guide/ui/chart-widget/#timeseries-bar-chart)。
 
-The end result would look like this:
+最终结果如下所示：
 
 ![](/img/bc771871ad8da5bb.webp)
 
-Per the dashboard, we can tell that:
+根据仪表板可以看出：
 
-- From ~11:00 to ~11:30, our asset was inside KNOT\_1 Bluetooth range (inside warehouse #1).
-- From ~11:30 to ~11:35, our asset was relocated to the vehicle (KNOT\_2) that was parked near the warehouse (the tag was inside both KNOTs' ranges).
-- From ~11:35 to ~12:00, the tag was inside the truck (KNOT\_2) - traveling to another warehouse.
-- From ~12:00 to ~12:05, the asset was parked outside of warehouse #2, and it was inside both KNOT\_2 and KNOT\_3 ranges at the same time.
-- From ~12:05 to 12:30, our asset was stored inside warehouse #2 (KNOT\_3).
-- From ~12:30 onwards, the tag was on the road again, inside the truck (KNOT\_2).
+- 从约 11:00 到约 11:30，资产位于 KNOT\_1 的蓝牙范围内（1 号仓库内）。
+- 从约 11:30 到约 11:35，资产被转移到停在仓库附近的车辆（KNOT\_2）上（标签同时处于两个 KNOT 的范围内）。
+- 从约 11:35 到约 12:00，标签位于卡车（KNOT\_2）内，正前往另一个仓库。
+- 从约 12:00 到约 12:05，资产停放在 2 号仓库外，同时处于 KNOT\_2 和 KNOT\_3 的范围内。
+- 从约 12:05 到 12:30，资产存放在 2 号仓库（KNOT\_3）内。
+- 从约 12:30 起，标签再次上路，位于卡车（KNOT\_2）内。
 
-##### Temperature visualization (optional)
+##### 温度可视化（可选） {#temperature-visualization-optional}
 
-Select the tag's MAC address from the list of devices, go to the "Latest telemetry" section, check the `temp` parameter, and click on the "Show on widget" button:
+在设备列表中选择该标签的 MAC 地址，进入“Latest telemetry”部分，勾选 `temp` 参数，然后单击“Show on widget”按钮：
 
 ![](/img/9bab51d0ecf1d3f3.webp)
 
-Select a widget that you wish to use, for example under the "Charts" bundle, "Timeseries Line Chart". Click on "Add to dashboard", and choose the dashboard where you want to add the widget.
+选择一个你要使用的组件，例如在“Charts”包下的“Timeseries Line Chart”。点击“Add to dashboard”，然后选择要添加该组件的仪表板。
 
-The result would look like this:
+结果如下所示：
 
 ![](/img/d3abc7e9e479239e.webp)
 
-Now you have an additional graph that indicates how the tag's temperature changes during different time intervals.
+现在你多了一个图表，用于显示标签的温度在不同时间间隔内如何变化。
 
-##### GPS coordinate visualization (optional)
+##### GPS 坐标可视化（可选） {#gps-coordinate-visualization-optional}
 
-Per the script in the [Script that includes GPS data](#script-that-includes-gps-data-optional) section, the script sends x2 MQTT messages. Each message is sent to a different MQTT topic. The GPS coordinate message will be posted to a topic named "v1/devices/me/telemetry", while Bluetooth data will be posted to a topic named "v1/gateway/telemetry". Coordinates will be available to you under the ThingsBoard device list, under the specific gateway:
+根据[包含 GPS 数据的脚本](#script-that-includes-gps-data-optional)一节的说明，该脚本会发送 2 条 MQTT 消息。每条消息发送到不同的 MQTT 主题。GPS 坐标消息会发布到名为 "v1/devices/me/telemetry" 的主题，而蓝牙数据会发布到名为 "v1/gateway/telemetry" 的主题。你可以在 ThingsBoard 设备列表中的对应网关下查看坐标：
 
 ![](/img/60ce4ad341008aa9.webp)
 
-Check both "latitude" and "longitude" parameters, click on the "Show on widget button", set "Current bundle" to "Maps", and choose the "Route Map - OpenStreetMap" widget:
+同时检查 "latitude" 和 "longitude" 参数，点击 "Show on widget button"，将 "Current bundle" 设置为 "Maps"，然后选择 "Route Map - OpenStreetMap" 小组件：
 
 ![](/img/75eb9bc9563359ff.webp)
 
-To finish things up, click on the "Add to dashboard" button and choose the dashboard where you want the widget to be shown.
+最后，点击 "Add to dashboard" 按钮，选择要显示该小组件的仪表板。
 
-After adding 3 widgets into 1 dashboard (temperature line chart, Bluetooth reporter bar chart, and GPS coordinates map), you would get something similar to this:
+将 3 个小组件添加到 1 个仪表板（温度折线图、蓝牙上报柱状图和 GPS 坐标地图）后，你将看到类似下面的效果：
 
 ![](/img/c81d00920bd300cf.webp)
 
-- You will have a graph showing temperature changes (the tag's surrounding temperature).
-- You will have a chart that indicates which specific KNOT has sent the report that tells you in which KNOT's Bluetooth range the tag is currently in.
-- You will have a map that shows the GPS position of the KNOT.
+- 您将看到一个显示温度变化的图表（标签周围环境的温度）。
+- 您将看到一个图表，其中标明是哪个特定的 KNOT 发送了报告，该报告告知您标签当前位于哪个 KNOT 的蓝牙范围内。
+- 您将看到一张地图，显示 KNOT 的 GPS 位置。

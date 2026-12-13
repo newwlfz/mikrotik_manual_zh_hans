@@ -1,12 +1,13 @@
 ---
-title: "MQTT/HTTPS and AWS configuration"
-description: 'Forward MikroTik Bluetooth tag data to Amazon AWS using MQTT over HTTPS, covering AWS account setup, certificates, and broker configuration.'
+title: "MQTT/HTTPS 和 AWS 配置"
+description: "使用基于 HTTPS 的 MQTT 将 MikroTik 蓝牙标签数据转发到 Amazon AWS，涵盖 AWS 账户设置、证书和消息代理配置。"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T17:00:18.755Z"
+translated_at: "2026-12-13T17:29:37.943Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 ---
 
 ### 简介 {#introduction}
