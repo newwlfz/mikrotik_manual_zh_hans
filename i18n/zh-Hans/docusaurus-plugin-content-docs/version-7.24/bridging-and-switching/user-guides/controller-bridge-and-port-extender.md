@@ -7,11 +7,11 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/controller-bridge-and-port-extender
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T14:41:38.524Z"
+sidebar_label: "网桥控制器与端口扩展器"
+translated_at: "2026-12-13T07:42:56.286Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
-sidebar_label: "网桥控制器与端口扩展器"
+translation_source: "memory"
 ---
 
 :::danger
@@ -256,7 +256,7 @@ Controller Bridge 可在 port PoE 菜单中监控来自 Port Extenders 的 PoE-o
 
 ---
 
-以下介绍最常见的配置示例。为使 CB 和 PE 配置正常工作，需要启用网桥 VLAN 过滤，因此请务必先理解过滤原理：[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering)、[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)。
+以下介绍最常见的配置示例。为使 CB 和 PE 配置正常工作，需要启用网桥 VLAN 过滤，因此请务必先理解过滤原理：[网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering)、[网桥 VLAN 表](./bridge-vlan-table.md)。
 
 ### CB 和 PE 基本配置 {#basic-cb-and-pe-configuration}
 

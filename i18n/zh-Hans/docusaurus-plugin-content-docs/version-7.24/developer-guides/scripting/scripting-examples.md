@@ -6,7 +6,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/scripting/scripting-examples
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "脚本示例"
-translated_at: "2026-12-13T07:12:47.148Z"
+translated_at: "2026-12-13T07:42:56.286Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -250,7 +250,7 @@ add chain=forward dst-address-list=restricted action=drop
 
 该脚本要求文件中的条目采用以下格式：
 
-username,password,local\_address,remote\_address,profile,service
+用户名、密码、local_address、remote_address、profile、service
 
 例如：
 

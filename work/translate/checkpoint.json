@@ -1,86 +1,89 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T071247Z-f54255",
- "started_at": "2026-12-13T07:12:47.487Z",
- "started_ms": 1797145967487,
+ "run_id": "20261213T074256Z-fad7f4",
+ "started_at": "2026-12-13T07:42:56.527Z",
+ "started_ms": 1797147776527,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797147467487,
- "deadline": "2026-12-13T07:37:47.487Z",
+ "deadline_ms": 1797149276527,
+ "deadline": "2026-12-13T08:07:56.527Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T07:37:14.508Z",
- "stopped_ms": 1797147434508,
- "elapsed_ms": 1467021,
- "headroom_ms": 32979,
+ "finished_at": "2026-12-13T08:06:56.526Z",
+ "stopped_ms": 1797149216526,
+ "elapsed_ms": 1439999,
+ "headroom_ms": 60001,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "firewall-and-quality-of-service/firewall/nat.md",
-  "page_index": 34
+  "file_rel": "firewall-and-quality-of-service/queues/queue-burst.md",
+  "page_index": 37
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
-  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
-  "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/bridging-and-switching/user-guides/controller-bridge-and-port-extender.md",
   "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
-  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/developer-guides/rest-api.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/developer-guides/api.md",
-  "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
   "docs-7.24/developer-guides/scripting/scripting-examples.md",
+  "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
   "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/watchdog.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
-  "docs-7.24/firewall-and-quality-of-service/firewall/layer7.md",
   "docs-7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
-  "docs-7.24/firewall-and-quality-of-service/connection-tracking.md",
-  "docs-7.24/firewall-and-quality-of-service/firewall/mangle.md",
-  "docs-7.24/firewall-and-quality-of-service/firewall/filter.md",
   "docs-7.24/firewall-and-quality-of-service/firewall.md",
   "docs-7.24/firewall-and-quality-of-service/kid-control.md",
   "docs-7.24/firewall-and-quality-of-service/nat-pmp.md",
-  "docs-7.24/firewall-and-quality-of-service/firewall/nat.md"
+  "docs-7.24/firewall-and-quality-of-service/firewall/nat.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/pcq-example.md",
+  "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/queue-size.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/firewall-and-quality-of-service/packet-flow-in-routeros.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/queue-burst.md"
  ],
- "completed_pages": 34,
+ "completed_pages": 37,
  "pending": {
-  "blocks": 59979,
-  "titles": 1388,
-  "labels": 423,
-  "descriptions": 1006,
-  "pages": 3659,
-  "units": 62796,
+  "blocks": 59727,
+  "titles": 1373,
+  "labels": 420,
+  "descriptions": 1000,
+  "pages": 3651,
+  "units": 62520,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 370,
+    "titles": 366,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 338,
+    "titles": 334,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 10071,
-    "titles": 277,
-    "sidebar_labels": 182,
-    "descriptions": 266
+    "blocks": 9819,
+    "titles": 270,
+    "sidebar_labels": 179,
+    "descriptions": 260
    },
    "hardware": {
     "blocks": 13111,
@@ -9752,7 +9755,7 @@
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/nat.md",
     "blocks": 68,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -9776,7 +9779,7 @@
     "section": "docs",
     "path": "firewall-and-quality-of-service/kid-control.md",
     "blocks": 30,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -9784,7 +9787,7 @@
     "section": "docs",
     "path": "firewall-and-quality-of-service/nat-pmp.md",
     "blocks": 15,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -9800,7 +9803,7 @@
     "section": "docs",
     "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
     "blocks": 84,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21352,7 +21355,7 @@
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/firewall/nat.md",
     "blocks": 59,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21368,7 +21371,7 @@
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/kid-control.md",
     "blocks": 17,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21376,7 +21379,7 @@
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/nat-pmp.md",
     "blocks": 15,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21392,7 +21395,7 @@
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
     "blocks": 82,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23678,14 +23681,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "bridging-and-switching/switch-chip-features.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "bridging-and-switching/swos/crs3.md",
     "blocks": 4,
     "title": false,
@@ -23735,9 +23730,9 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": true,
+    "blocks": 3,
+    "title": false,
+    "sidebar_label": false,
     "description": false
    },
    {
@@ -23759,14 +23754,6 @@
    {
     "section": "docs-7.24",
     "path": "developer-guides/api.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "developer-guides/scripting/scripting-examples.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -23814,30 +23801,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/firewall/nat.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/firewall.md",
     "blocks": 1,
     "title": false,
@@ -23846,24 +23809,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/kid-control.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/nat-pmp.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
-    "blocks": 117,
+    "blocks": 69,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23871,23 +23818,15 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-    "blocks": 82,
-    "title": true,
+    "blocks": 7,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/queues/pcq-example.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/queue-burst.md",
-    "blocks": 14,
+    "blocks": 5,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23895,15 +23834,15 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/queue-size.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/queue-types/cake.md",
-    "blocks": 47,
+    "blocks": 36,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23911,7 +23850,7 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md",
-    "blocks": 23,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -29385,26 +29324,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 325,
-  "shard_entries": 5396,
-  "merged_entries": 5361
+  "shard_files": 333,
+  "shard_entries": 5651,
+  "merged_entries": 5615
  },
  "counts": {
-  "translated": 210,
-  "llm_translated": 199,
-  "tm_reused": 11,
-  "titles": 8,
-  "labels": 5,
+  "translated": 253,
+  "llm_translated": 243,
+  "tm_reused": 10,
+  "titles": 7,
+  "labels": 4,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T064212Z-8863e8",
+  "run_id": "20261213T071247Z-f54255",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T06:42:12.747Z",
-  "finished_at": "2026-12-13T07:06:12.747Z",
+  "started_at": "2026-12-13T07:12:47.487Z",
+  "finished_at": "2026-12-13T07:37:14.508Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 242,
-  "tm_merged_entries": 5148
+  "translated": 210,
+  "tm_merged_entries": 5361
  }
 }

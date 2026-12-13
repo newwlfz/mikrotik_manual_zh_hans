@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "常用防火墙匹配器与动作"
-translated_at: "2026-12-13T07:12:47.148Z"
+translated_at: "2026-12-13T07:42:56.286Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -58,7 +58,7 @@ Flags: X - disabled, I - invalid, D - dynamic
 
 ## 其他常用命令 {#other-useful-commands}
 
-By default print is equivalent to `print static` and shows only static rules.
+默认情况下，print 等同于 `print static`，仅显示静态规则。
 
 如需同时显示动态规则，请使用 `print all`。
 

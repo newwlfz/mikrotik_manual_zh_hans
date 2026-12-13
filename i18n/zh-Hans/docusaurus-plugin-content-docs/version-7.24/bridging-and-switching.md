@@ -1,15 +1,16 @@
 ---
-title: "Bridging and Switching"
+title: "桥接和交换"
 tags:
   - 'bridging'
   - 'stp'
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T05:17:48.459Z"
+translated_at: "2026-12-13T07:42:56.286Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "桥接和交换"
 ---
 
 ---
@@ -1665,100 +1666,100 @@ IPv6 RA Guard 的基本原理在逻辑上与 IPv4 中的 DHCP Snooping 完全相
 
 **子菜单：** `/interface/bridge/filter, /interface/bridge/nat`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **802.3-sap** (*integer*; Default: ) | DSAP (Destination Service Access Point) and SSAP (Source Service Access Point) are 2 one-byte fields, which identify the network protocol entities which use the link-layer service. These bytes are always equal. Two hexadecimal digits may be specified here to match an SAP byte. |
-| **802.3-type** (*integer*; Default: ) | Ethernet protocol type, placed after the IEEE 802.2 frame header. Works only if 802.3-sap is 0xAA (SNAP - Sub-Network Attachment Point header). For example, AppleTalk can be indicated by the SAP code of 0xAA followed by a SNAP type code of 0x809B. |
-| **action** (*accept \| drop \| jump \| log \| mark-packet \| passthrough \| return \| set-priority*; Default: ) | Action to take if the packet is matched by the rule:<ul><li>accept - accept the packet. The packet is not passed to the next firewall rule</li><li>drop - silently drop the packet</li><li>jump - jump to the user-defined chain specified by the value of <span className="ros-icon-success"><code>jump-target</code></span> parameter</li><li>log - add a message to the system log containing the following data: in-interface, out-interface, src-mac, protocol, src-ip:port-&gt;dst-ip:port and length of the packet. After the packet is matched it is passed to the next rule in the list, similar as <span className="ros-icon-success"><code>passthrough</code></span></li><li>mark-packet - place a mark specified by the new-packet-mark parameter on a packet that matches the rule</li><li>passthrough - if the packet is matched by the rule, increase counter and go to next rule (useful for statistics)</li><li>return - passes control back to the chain from where the jump took place</li><li>set-priority - set priority specified by the new-priority parameter on the packets sent out through a link that is capable of transporting priority (VLAN or WMM-enabled wireless interface). <a href="/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority" rel="nofollow">Read more</a></li></ul> |
-| **arp-dst-address** (*IP address*; Default: ) | ARP destination IP address. |
-| **arp-dst-mac-address** (*MAC address*; Default: ) | ARP destination MAC address. |
-| **arp-gratuitous** (*yes \| no*; Default: ) | Matches ARP gratuitous packets. |
-| **arp-hardware-type** (*integer*; Default: **1**) | ARP hardware type. This is normally Ethernet (Type 1). |
-| **arp-opcode** (*arp-nak \| drarp-error \| drarp-reply \| drarp-request \| inarp-reply \| inarp-request \| reply \| reply-reverse \| request \| request-reverse*; Default: ) | ARP opcode (packet type)<ul><li>arp-nak - negative ARP reply (rarely used, mostly in ATM networks)</li><li>drarp-error - Dynamic RARP error code, saying that an IP address for the given MAC address can not be allocated</li><li>drarp-reply - Dynamic RARP reply, with a temporary IP address assignment for a host</li><li>drarp-request - Dynamic RARP request to assign a temporary IP address for the given MAC address</li><li>inarp-reply - InverseARP Reply</li><li>inarp-request - InverseARP Request</li><li>reply - standard ARP reply with a MAC address</li><li>reply-reverse - reverse ARP (RARP) reply with an IP address assigned</li><li>request - standard ARP request to a known IP address to find out unknown MAC address</li><li>request-reverse - reverse ARP (RARP) request to a known MAC address to find out the unknown IP address (intended to be used by hosts to find out their own IP address, similarly to DHCP service)</li></ul> |
-| **arp-packet-type** (*integer 0..65535 \| hex 0x0000-0xffff*; Default: ) | ARP Packet Type. |
-| **arp-src-address** (*IP address*; Default: ) | ARP source IP address. |
-| **arp-src-mac-address** (*MAC addres*; Default: ) | ARP source MAC address. |
-| **chain** (*text*; Default: ) | Bridge firewall chain, which the filter is functioning in (either a built-in one, or a user-defined one). |
-| **dst-address** (*IP address*; Default: ) | Destination IP address (only if MAC protocol is set to IP). |
-| **dst-address6** (*IPv6 address*; Default: ) | Destination IPv6 address (only if MAC protocol is set to IPv6). |
-| **dst-mac-address** (*MAC address*; Default: ) | Destination MAC address. |
-| **dst-port** (*integer 0..65535*; Default: ) | Destination port number or range (only for TCP or UDP protocols). |
-| **in-bridge** (*name*; Default: ) | Bridge interface through which the packet is coming in. |
-| **in-bridge-list** (*name*; Default: ) | Set of bridge interfaces defined in interface list. Works the same as `in-bridge`. |
-| **in-interface** (*name*; Default: ) | Physical interface (i.e., bridge port) through which the packet is coming in. |
-| **in-interface-list** (*name*; Default: ) | Set of interfaces defined in interface list. Works the same as `in-interface`. |
-| **ingress-priority** (*integer 0..63*; Default: ) | Matches the priority of an ingress packet. Priority may be derived from VLAN, WMM, DSCP or MPLS EXP bit. [read more](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority) |
-| **ip-protocol** (*dccp \| ddp \| egp \| encap \| etherip \| ggp \| gre \| hmp \| icmp \| icmpv6 \| idpr-cmtp \| igmp \| ipencap \| ipip \| ipsec-ah \| ipsec-esp \| ipv6 \| ipv6-frag \| ipv6-nonxt \| ipv6-opts \| ipv6-route \| iso-tp4 \| l2tp \| ospf \| pim \| pup \| rdp \| rspf \| rsvp \| sctp \| st \| tcp \| udp \| udp-lite \| vmtp \| vrrp \| xns-idp \| xtp*; Default: ) | IP protocol (only if MAC protocol is set to IPv4)<ul><li>dccp - Datagram Congestion Control Protocol</li><li>ddp - Datagram Delivery Protocol</li><li>egp - Exterior Gateway Protocol</li><li>encap - Encapsulation Header</li><li>etherip - Ethernet-within-IP Encapsulation</li><li>ggp - Gateway-to-Gateway Protocol</li><li>gre - Generic Routing Encapsulation</li><li>hmp - Host Monitoring Protocol</li><li>icmp - IPv4 Internet Control Message Protocol</li><li>icmpv6 - IPv6 Internet Control Message Protocol</li><li>idpr-cmtp - Inter-Domain Policy Routing Control Message Transport Protocol</li><li>igmp - Internet Group Management Protocol</li><li>ipencap - IP in IP (encapsulation)</li><li>ipip - IP-within-IP Encapsulation Protocol</li><li>ipsec-ah - IPsec Authentication Header</li><li>ipsec-esp - IPsec Encapsulating Security Payload</li><li>ipv6 - Internet Protocol version 6</li><li>ipv6-frag - Fragment Header for IPv6</li><li>ipv6-nonxt - No Next Header for IPv6</li><li>ipv6-opts - Destination Options for IPv6</li><li>ipv6-route - Routing Header for IPv6</li><li>iso-tp4 - ISO Transport Protocol Class 4</li><li>l2tp - Layer Two Tunneling Protocol</li><li>ospf - Open Shortest Path First</li><li>pim - Protocol Independent Multicast</li><li>pup - PARC Universal Packet</li><li>rdp - Reliable Data Protocol</li><li>rspf - Radio Shortest Path First</li><li>rsvp - Reservation Protocol</li><li>sctp - Stream Control Transmission Protocol</li><li>st - Internet Stream Protocol</li><li>tcp - Transmission Control Protocol</li><li>udp - User Datagram Protocol</li><li>udp-lite - Lightweight User Datagram Protocol</li><li>vmtp - Versatile Message Transaction Protocol</li><li>vrrp - Virtual Router Redundancy Protocol</li><li>xns-idp - Xerox Network Systems Internet Datagram Protocol</li><li>xtp - Xpress Transport Protocol</li></ul> |
-| **jump-target** (*name*; Default: ) | If `action=jump` specified, then specifies the user-defined firewall chain to process the packet. |
-| **limit** (*integer/time,integer*; Default: ) | Matches packets up to a limited rate. A rule using this matcher will match until this limit is reached. <ul><li>count - maximum average packet rate, measured in packets per second (pps), unless followed by Time option</li><li>time - specifies the time interval over which the packet rate is measured</li><li>burst - number of packets to match in a burst</li></ul> |
-| **log**(*yes \| no; Default:***no**) | Add a message to the system log containing the following data: in-interface, out-interface, src-mac, dst-mac, eth-protocol, ip-protocol, src-ip:port->dst-ip:port, and length of the packet. |
-| **log-prefix** (*text*; Default: ) | Defines the prefix to be printed before the logging information. |
-| **mac-protocol** (*802.2 \| arp \| capsman \| dot1x \| homeplug-av \| ip \| ipv6 \| ipx \| lacp \| length \| lldp \| loop-protect \| macsec \| mpls-multicast \| mpls-unicast \| mvrp \| packing-compr \| packing-simple \| pppoe \| pppoe-discovery \| rarp \| romon \| service-vlan \| vlan \| integer 0..65535 \| hex 0x0000-0xffff*; Default: ) | Ethernet payload type (MAC-level protocol). To match protocol type for VLAN encapsulated frames (0x8100 or 0x88a8), a vlan-encap property should be used.<ul><li>802.2 - 802.2 Frames (0x0004)</li><li>arp - Address Resolution Protocol (0x0806)</li><li>homeplug-av - HomePlug AV MME (0x88E1)</li><li>ip - Internet Protocol version 4 (0x0800)</li><li>ipv6 - Internet Protocol Version 6 (0x86DD)</li><li>ipx - Internetwork Packet Exchange (0x8137)</li><li>length - Packets with length field (0x0000-0x05DC)</li><li>lldp - Link Layer Discovery Protocol (0x88CC)</li><li>loop-protect - Loop Protect Protocol (0x9003)</li><li>mpls-multicast - MPLS multicast (0x8848)</li><li>mpls-unicast - MPLS unicast (0x8847)</li><li>mvrp - Multiple VLAN Registration protocol (0x88F5)</li><li>packing-compr - Encapsulated packets with compressed <a href="/docs/system-information-and-utilities/ip-packing">IP packing</a> (0x9001)</li><li>packing-simple - Encapsulated packets with simple <a href="/docs/system-information-and-utilities/ip-packing">IP packing</a> (0x9000)</li><li>pppoe - PPPoE Session Stage (0x8864)</li><li>pppoe-discovery - PPPoE Discovery Stage (0x8863)</li><li>rarp - Reverse Address Resolution Protocol (0x8035)</li><li>service-vlan - Provider Bridging (IEEE 802.1ad) &amp; Shortest Path Bridging IEEE 802.1aq (0x88A8)</li><li>vlan - VLAN-tagged frame (IEEE 802.1Q) and Shortest Path Bridging IEEE 802.1aq with NNI compatibility (0x8100)</li></ul> |
-| **new-packet-mark** (*string*; Default: ) | Sets a new packet-mark value. |
-| **new-priority** (*integer \| from-ingress*; Default: ) | Sets a new priority for a packet. This can be the VLAN, WMM or MPLS EXP priority [Read more](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority). This property can also be used to set an internal priori |
-| **out-bridge** (*name*; Default: ) | Outgoing bridge interface. |
-| **out-bridge-list** (*name*; Default: ) | Set of bridge interfaces defined in interface list. Works the same as `out-bridge`. |
-| **out-interface** (*name*; Default: ) | Interface that the packet is leaving the bridge through. |
-| **out-interface-list** (*name*; Default: ) | Set of interfaces defined in [interface list](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters). Works the same as `out-interface`. |
-| **packet-mark** (*name*; Default: ) | Match packets with a certain packet mark. |
-| **packet-type** (*broadcast \| host \| multicast \| other-host*; Default: ) | MAC frame type:<ul><li>broadcast - broadcast MAC packet</li><li>host - packet is destined to the bridge itself</li><li>multicast - multicast MAC packet</li><li>other-host - packet is destined to some other unicast address, not to the bridge itself</li></ul> |
-| **src-address** (*IP address*; Default: ) | Source IP address (only if MAC protocol is set to IPv4). |
-| **src-address6** (*IPv6 address*; Default: ) | Source IPv6 address (only if MAC protocol is set to IPv6). |
-| **src-mac-address** (*MAC address*; Default: ) | Source MAC address. |
-| **src-port** (*integer 0..65535*; Default: ) | Source port number or range (only for TCP or UDP protocols). |
-| **stp-flags** (*topology-change \| topology-change-ack*; Default: ) | The BPDU (Bridge Protocol Data Unit) flags. Bridges exchange configuration messages named BPDU periodically for preventing loops<ul><li>topology-change - topology change flag is set when a bridge detects port state change, to force all other bridges to drop their host tables and recalculate network topology</li><li>topology-change-ack - topology change acknowledgment flag is sent in replies to the notification packets</li></ul> |
-| **stp-forward-delay** (*integer 0..65535*; Default: ) | Forward delay timer. |
-| **stp-hello-time** (*integer 0..65535*; Default: ) | STP hello packets time. |
-| **stp-max-age** (*integer 0..65535*; Default: ) | Maximal STP message age. |
-| **stp-msg-age** (*integer 0..65535*; Default: ) | STP message age. |
-| **stp-port** (*integer 0..65535*; Default: ) | STP port identifier. |
-| **stp-root-address** (*MAC address*; Default: ) | Root bridge MAC address. |
-| **stp-root-cost** (*integer 0..65535*; Default: ) | Root bridge cost. |
-| **stp-root-priority** (*integer 0..65535*; Default: ) | Root bridge priority. |
-| **stp-sender-address** (*MAC address*; Default: ) | STP message sender MAC address. |
-| **stp-sender-priority** (*integer 0..65535*; Default: ) | STP sender priority. |
-| **stp-type** (*config \| tcn*; Default: ) | The BPDU type:<ul><li>config - configuration BPDU</li><li>tcn - topology change notification</li></ul> |
-| **tls-host** (*string*; Default: ) | Allows matching https traffic based on TLS SNI hostname. Accepts [GLOB syntax](https://en.wikipedia.org/wiki/Glob_(programming)) for wildcard matching. Note that the matcher will not be able to match the hostname if the TLS handshake frame is fragmented into multiple TCP segments (packets). |
-| **vlan-encap** (*802.2 \| arp \| ip \| ipv6 \| ipx \| length \| mpls-multicast \| mpls-unicast \| pppoe \| pppoe-discovery \| rarp \| vlan \| integer 0..65535 \| hex 0x0000-0xffff*; Default: ) | Matches the MAC protocol type encapsulated in the VLAN frame. |
-| **vlan-id** (*integer 0..4095*; Default: ) | Matches the VLAN identifier field. |
-| **vlan-priority** (*integer 0..7*; Default: ) | Matches the VLAN priority (priority code point) |
+| **802.3-sap** (*integer*；默认值：) | DSAP（Destination Service Access Point，目的服务访问点）和 SSAP（Source Service Access Point，源服务访问点）是两个一字节字段，用于标识使用链路层服务的网络协议实体。这两个字节始终相同。此处可指定两位十六进制数字以匹配 SAP 字节。 |
+| **802.3-type** (*integer*；默认值：) | 以太网协议类型，位于 IEEE 802.2 帧头之后。仅当 802.3-sap 为 0xAA（SNAP - Sub-Network Attachment Point 头）时有效。例如，AppleTalk 可以用 SAP 代码 0xAA 后跟 SNAP 类型代码 0x809B 表示。 |
+| **action** (*accept \| drop \| jump \| log \| mark-packet \| passthrough \| return \| set-priority*；默认值：) | 当数据包与规则匹配时执行的操作：<ul><li>accept - 接受该数据包。数据包不会传递给下一条防火墙规则</li><li>drop - 静默丢弃该数据包</li><li>jump - 跳转到由 <span className="ros-icon-success"><code>jump-target</code></span> 参数值指定的用户自定义链</li><li>log - 向系统日志添加一条消息，包含以下数据：in-interface、out-interface、src-mac、protocol、src-ip:port-&gt;dst-ip:port 以及数据包长度。数据包匹配后会被传递给列表中的下一条规则，类似于 <span className="ros-icon-success"><code>passthrough</code></span></li><li>mark-packet - 在与规则匹配的数据包上放置由 new-packet-mark 参数指定的标记</li><li>passthrough - 如果数据包与规则匹配，则增加计数器并转到下一条规则（适用于统计）</li><li>return - 将控制权交回执行跳转的链</li><li>set-priority - 对通过支持优先级传输的链路（VLAN 或支持 WMM 的无线接口）发出的数据包，设置由 new-priority 参数指定的优先级。<a href="/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority" rel="nofollow">详情请参阅</a></li></ul> |
+| **arp-dst-address** (*IP address*；默认值：) | ARP 目的 IP 地址。 |
+| **arp-dst-mac-address** (*MAC address*；默认值：) | ARP 目的 MAC 地址。 |
+| **arp-gratuitous** (*yes \| no*；默认值：) | 匹配 ARP 免费数据包。 |
+| **arp-hardware-type** (*integer*；默认值：**1**) | ARP 硬件类型。通常为以太网（类型 1）。 |
+| **arp-opcode** (*arp-nak \| drarp-error \| drarp-reply \| drarp-request \| inarp-reply \| inarp-request \| reply \| reply-reverse \| request \| request-reverse*；默认值：) | ARP 操作码（数据包类型）<ul><li>arp-nak - ARP 否定应答（很少使用，主要用于 ATM 网络）</li><li>drarp-error - 动态 RARP 错误代码，表示无法为给定 MAC 地址分配 IP 地址</li><li>drarp-reply - 动态 RARP 应答，为主机分配临时 IP 地址</li><li>drarp-request - 动态 RARP 请求，为给定 MAC 地址分配临时 IP 地址</li><li>inarp-reply - InverseARP 应答</li><li>inarp-request - InverseARP 请求</li><li>reply - 带 MAC 地址的标准 ARP 应答</li><li>reply-reverse - 反向 ARP（RARP）应答，分配 IP 地址</li><li>request - 向已知 IP 地址发送的标准 ARP 请求，用于查找未知 MAC 地址</li><li>request-reverse - 向已知 MAC 地址发送的反向 ARP（RARP）请求，用于查找未知 IP 地址（旨在供主机查找自身 IP 地址，类似于 DHCP 服务）</li></ul> |
+| **arp-packet-type** (*integer 0..65535 \| hex 0x0000-0xffff*；默认值：) | ARP 数据包类型。 |
+| **arp-src-address** (*IP address*；默认值：) | ARP 源 IP 地址。 |
+| **arp-src-mac-address** (*MAC addres*；默认值：) | ARP 源 MAC 地址。 |
+| **chain** (*text*；默认值：) | 过滤器所作用的网桥防火墙链（内置链或用户自定义链）。 |
+| **dst-address** (*IP address*；默认值：) | 目的 IP 地址（仅当 MAC 协议设置为 IP 时）。 |
+| **dst-address6** (*IPv6 address*；默认值：) | 目的 IPv6 地址（仅当 MAC 协议设置为 IPv6 时）。 |
+| **dst-mac-address** (*MAC address*；默认值：) | 目的 MAC 地址。 |
+| **dst-port** (*integer 0..65535*；默认值：) | 目的端口号或范围（仅适用于 TCP 或 UDP 协议）。 |
+| **in-bridge** (*name*；默认值：) | 数据包进入所经过的网桥接口。 |
+| **in-bridge-list** (*name*；默认值：) | 接口列表中定义的网桥接口集合。作用与 `in-bridge` 相同。 |
+| **in-interface** (*name*；默认值：) | 数据包进入所经过的物理接口（即网桥端口）。 |
+| **in-interface-list** (*name*；默认值：) | 接口列表中定义的接口集合。作用与 `in-interface` 相同。 |
+| **ingress-priority** (*integer 0..63*；默认值：) | 匹配入向数据包的优先级。优先级可能来自 VLAN、WMM、DSCP 或 MPLS EXP 位。[详情请参阅](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority) |
+| **ip-protocol** (*dccp \| ddp \| egp \| encap \| etherip \| ggp \| gre \| hmp \| icmp \| icmpv6 \| idpr-cmtp \| igmp \| ipencap \| ipip \| ipsec-ah \| ipsec-esp \| ipv6 \| ipv6-frag \| ipv6-nonxt \| ipv6-opts \| ipv6-route \| iso-tp4 \| l2tp \| ospf \| pim \| pup \| rdp \| rspf \| rsvp \| sctp \| st \| tcp \| udp \| udp-lite \| vmtp \| vrrp \| xns-idp \| xtp*；默认值：) | IP 协议（仅当 MAC 协议设置为 IPv4 时）<ul><li>dccp - 数据报拥塞控制协议</li><li>ddp - 数据报传递协议</li><li>egp - 外部网关协议</li><li>encap - 封装头</li><li>etherip - 以太网封装于 IP</li><li>ggp - 网关到网关协议</li><li>gre - 通用路由封装</li><li>hmp - 主机监视协议</li><li>icmp - IPv4 互联网控制消息协议</li><li>icmpv6 - IPv6 互联网控制消息协议</li><li>idpr-cmtp - 域间策略路由控制消息传输协议</li><li>igmp - 互联网组管理协议</li><li>ipencap - IP 中的 IP（封装）</li><li>ipip - IP 中 IP 封装协议</li><li>ipsec-ah - IPsec 认证头</li><li>ipsec-esp - IPsec 封装安全载荷</li><li>ipv6 - 互联网协议第 6 版</li><li>ipv6-frag - IPv6 分片头</li><li>ipv6-nonxt - IPv6 无下一包头</li><li>ipv6-opts - IPv6 目的选项</li><li>ipv6-route - IPv6 路由头</li><li>iso-tp4 - ISO 传输协议第 4 类</li><li>l2tp - 第二层隧道协议</li><li>ospf - 开放最短路径优先</li><li>pim - 协议无关组播</li><li>pup - PARC 通用数据包协议</li><li>rdp - 可靠数据协议</li><li>rspf - 无线最短路径优先</li><li>rsvp - 资源预留协议</li><li>sctp - 流控制传输协议</li><li>st - 互联网流协议</li><li>tcp - 传输控制协议</li><li>udp - 用户数据报协议</li><li>udp-lite - 轻量级用户数据报协议</li><li>vmtp - 通用消息事务协议</li><li>vrrp - 虚拟路由冗余协议</li><li>xns-idp - Xerox 网络系统互联网数据报协议</li><li>xtp - Xpress 传输协议</li></ul> |
+| **jump-target** (*name*；默认值：) | 如果指定了 `action=jump`，则指定用于处理数据包的用户自定义防火墙链。 |
+| **limit** (*integer/time,integer*；默认值：) | 以限定速率匹配数据包。使用该匹配器的规则会一直匹配，直到达到该限制。<ul><li>count - 最大平均数据包速率，以每秒数据包数（pps）为单位，除非后跟 Time 选项</li><li>time - 指定测量数据包速率的时间间隔</li><li>burst - 突发时匹配的数据包数量</li></ul> |
+| **log**(*yes \| no；默认值：**no**) | 向系统日志添加一条消息，包含以下数据：in-interface、out-interface、src-mac、dst-mac、eth-protocol、ip-protocol、src-ip:port->dst-ip:port 以及数据包长度。 |
+| **log-prefix** (*text*；默认值：) | 定义日志信息之前打印的前缀。 |
+| **mac-protocol** (*802.2 \| arp \| capsman \| dot1x \| homeplug-av \| ip \| ipv6 \| ipx \| lacp \| length \| lldp \| loop-protect \| macsec \| mpls-multicast \| mpls-unicast \| mvrp \| packing-compr \| packing-simple \| pppoe \| pppoe-discovery \| rarp \| romon \| service-vlan \| vlan \| integer 0..65535 \| hex 0x0000-0xffff*；默认值：) | 以太网载荷类型（MAC 层协议）。要匹配 VLAN 封装帧（0x8100 或 0x88a8）的协议类型，应使用 vlan-encap 属性。<ul><li>802.2 - 802.2 帧（0x0004）</li><li>arp - 地址解析协议（0x0806）</li><li>homeplug-av - HomePlug AV MME（0x88E1）</li><li>ip - 互联网协议第 4 版（0x0800）</li><li>ipv6 - 互联网协议第 6 版（0x86DD）</li><li>ipx - 网间数据包交换（0x8137）</li><li>length - 带长度字段的数据包（0x0000-0x05DC）</li><li>lldp - 链路层发现协议（0x88CC）</li><li>loop-protect - Loop Protect 协议（0x9003）</li><li>mpls-multicast - MPLS 组播（0x8848）</li><li>mpls-unicast - MPLS 单播（0x8847）</li><li>mvrp - 多 VLAN 注册协议（0x88F5）</li><li>packing-compr - 使用压缩 <a href="/docs/system-information-and-utilities/ip-packing">IP packing</a> 的封装数据包（0x9001）</li><li>packing-simple - 使用简单 <a href="/docs/system-information-and-utilities/ip-packing">IP packing</a> 的封装数据包（0x9000）</li><li>pppoe - PPPoE 会话阶段（0x8864）</li><li>pppoe-discovery - PPPoE 发现阶段（0x8863）</li><li>rarp - 反向地址解析协议（0x8035）</li><li>service-vlan - 运营商桥接（IEEE 802.1ad）与最短路径桥接 IEEE 802.1aq（0x88A8）</li><li>vlan - VLAN 标记帧（IEEE 802.1Q）与具有 NNI 兼容性的最短路径桥接 IEEE 802.1aq（0x8100）</li></ul> |
+| **new-packet-mark** (*string*；默认值：) | 设置新的数据包标记值。 |
+| **new-priority** (*integer \| from-ingress*；默认值：) | 为数据包设置新的优先级。可以是 VLAN、WMM 或 MPLS EXP 优先级 [详情请参阅](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)。该属性也可用于设置内部优先级 |
+| **out-bridge** (*name*；默认值：) | 出向网桥接口。 |
+| **out-bridge-list** (*name*；默认值：) | 接口列表中定义的网桥接口集合。作用与 `out-bridge` 相同。 |
+| **out-interface** (*name*；默认值：) | 数据包离开网桥所经过的接口。 |
+| **out-interface-list** (*name*；默认值：) | [接口列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)中定义的接口集合。作用与 `out-interface` 相同。 |
+| **packet-mark** (*name*；默认值：) | 匹配具有特定数据包标记的数据包。 |
+| **packet-type** (*broadcast \| host \| multicast \| other-host*；默认值：) | MAC 帧类型：<ul><li>broadcast - 广播 MAC 数据包</li><li>host - 数据包的目的地是网桥本身</li><li>multicast - 组播 MAC 数据包</li><li>other-host - 数据包的目的地是其他单播地址，而不是网桥本身</li></ul> |
+| **src-address** (*IP address*；默认值：) | 源 IP 地址（仅当 MAC 协议设置为 IPv4 时）。 |
+| **src-address6** (*IPv6 address*；默认值：) | 源 IPv6 地址（仅当 MAC 协议设置为 IPv6 时）。 |
+| **src-mac-address** (*MAC address*；默认值：) | 源 MAC 地址。 |
+| **src-port** (*integer 0..65535*；默认值：) | 源端口号或范围（仅适用于 TCP 或 UDP 协议）。 |
+| **stp-flags** (*topology-change \| topology-change-ack*；默认值：) | BPDU（Bridge Protocol Data Unit，网桥协议数据单元）标志。网桥定期交换名为 BPDU 的配置消息以防止环路<ul><li>topology-change - 当网桥检测到端口状态变化时设置拓扑变化标志，以强制所有其他网桥丢弃其主机表并重新计算网络拓扑</li><li>topology-change-ack - 在通知数据包的应答中发送拓扑变化确认标志</li></ul> |
+| **stp-forward-delay** (*integer 0..65535*；默认值：) | 转发延迟计时器。 |
+| **stp-hello-time** (*integer 0..65535*；默认值：) | STP hello 数据包时间。 |
+| **stp-max-age** (*integer 0..65535*；默认值：) | STP 消息最大存活时间。 |
+| **stp-msg-age** (*integer 0..65535*；默认值：) | STP 消息存活时间。 |
+| **stp-port** (*integer 0..65535*；默认值：) | STP 端口标识符。 |
+| **stp-root-address** (*MAC address*；默认值：) | 根网桥 MAC 地址。 |
+| **stp-root-cost** (*integer 0..65535*；默认值：) | 根网桥开销。 |
+| **stp-root-priority** (*integer 0..65535*；默认值：) | 根网桥优先级。 |
+| **stp-sender-address** (*MAC address*；默认值：) | STP 消息发送方 MAC 地址。 |
+| **stp-sender-priority** (*integer 0..65535*；默认值：) | STP 发送方优先级。 |
+| **stp-type** (*config \| tcn*；默认值：) | BPDU 类型：<ul><li>config - 配置 BPDU</li><li>tcn - 拓扑变化通知</li></ul> |
+| **tls-host** (*string*；默认值：) | 允许基于 TLS SNI 主机名匹配 https 流量。支持 [GLOB 语法](https://en.wikipedia.org/wiki/Glob_(programming)) 进行通配符匹配。请注意，如果 TLS 握手帧被分片到多个 TCP 段（数据包）中，匹配器将无法匹配主机名。 |
+| **vlan-encap** (*802.2 \| arp \| ip \| ipv6 \| ipx \| length \| mpls-multicast \| mpls-unicast \| pppoe \| pppoe-discovery \| rarp \| vlan \| integer 0..65535 \| hex 0x0000-0xffff*；默认值：) | 匹配封装在 VLAN 帧中的 MAC 协议类型。 |
+| **vlan-id** (*integer 0..4095*；默认值：) | 匹配 VLAN 标识符字段。 |
+| **vlan-priority** (*integer 0..7*；默认值：) | 匹配 VLAN 优先级（优先级代码点）。 |
 
 Footnotes:
 
-- STP matchers are only valid if the destination MAC address is `01:80:C2:00:00:00/FF:FF:FF:FF:FF:FF` (Bridge Group address), also STP should be enabled.
+- STP 匹配器仅在目的 MAC 地址为 `01:80:C2:00:00:00/FF:FF:FF:FF:FF:FF`（网桥组地址）时有效，同时应启用 STP。
 
-- ARP matchers are only valid if mac-protocol is `arp` or `rarp`.
+- ARP 匹配器仅在 mac-protocol 为 `arp` 或 `rarp` 时有效。
 
-- VLAN matchers are only valid for `0x8100` or `0x88a8` ethernet protocols.
+- VLAN 匹配器仅对 `0x8100` 或 `0x88a8` 以太网协议有效。
 
-- IP or IPv6 related matchers are only valid if mac-protocol is either set to `ip` or `ipv6`.
+- IP 或 IPv6 相关匹配器仅在 mac-protocol 设置为 `ip` 或 `ipv6` 时有效。
 
-- 802.3 matchers are only consulted if the actual frame is compliant with IEEE 802.2 and IEEE 802.3 standards. These matchers are ignored for other packets.
+- 仅当实际帧符合 IEEE 802.2 和 IEEE 802.3 标准时，才会使用 802.3 匹配器。其他数据包会忽略这些匹配器。
 
-### Bridge Packet Filter
+### 网桥数据包过滤 {#bridge-packet-filter}
 
-This section describes specific bridge filter options.
+本节介绍网桥过滤器的特定选项。
 
-**Sub-menu:** `/interface/bridge/filter`
+**子菜单：** `/interface/bridge/filter`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **action** (*accept \| drop \| jump \| log \| mark-packet \| passthrough \| return \| set-priority*; Default: **accept**) | Action to take if the packet is matched by the rule:<ul><li>accept - accept the packet. No action, i.e., the packet is passed through without undertaking any action, and no more rules are processed in the relevant list/chain</li><li>drop - silently drop the packet (without sending the ICMP reject message)</li><li>jump - jump to the chain specified by the value of the jump-target argument</li><li>log - add a message to the system log containing the following data: in-interface, out-interface, src-mac, dst-mac, eth-proto, protocol, src-ip:port-&gt;dst-ip:port and length of the packet. After the packet is matched it is passed to the next rule in the list, similar to passthrough</li><li>mark - mark the packet to use the mark later</li><li>passthrough - ignore this rule and go on to the next one. Acts the same way as a disabled rule, except for the ability to count packets</li><li>return - return to the previous chain, from where the jump took place</li><li>set-priority - set priority specified by the new-priority parameter on the packets sent out through a link that is capable of transporting priority (VLAN or WMM-enabled wireless interface). <a href="/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority" rel="nofollow">Read more</a></li></ul> |
+| **action**（*accept \| drop \| jump \| log \| mark-packet \| passthrough \| return \| set-priority*；默认值：**accept**） | 数据包与规则匹配时执行的操作：<ul><li>accept - 接受该数据包。不执行任何操作，即数据包直接通过而不做任何处理，并且在相关列表/链中不再处理后续规则</li><li>drop - 静默丢弃该数据包（不发送 ICMP reject 消息）</li><li>jump - 跳转到 jump-target 参数值所指定的链</li><li>log - 向系统日志添加一条消息，其中包含以下数据：in-interface、out-interface、src-mac、dst-mac、eth-proto、protocol、src-ip:port-&gt;dst-ip:port 以及数据包长度。数据包匹配后会被传递给列表中的下一条规则，类似 passthrough</li><li>mark - 标记该数据包，以便稍后使用该标记</li><li>passthrough - 忽略此规则并继续处理下一条规则。其行为与已禁用的规则相同，区别在于可以统计数据包</li><li>return - 返回到发生跳转的上一个链</li><li>set-priority - 对通过可传输优先级的链路（VLAN 或启用了 WMM 的无线接口）发出的数据包，设置由 new-priority 参数指定的优先级。<a href="/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority" rel="nofollow">了解更多</a></li></ul> |
 
-### Bridge NAT
+### 网桥 NAT {#bridge-nat}
 
-This section describes specific bridge NAT options.
+本节介绍网桥 NAT 的特定选项。
 
-**Sub-menu:** `/interface/bridge/nat`
+**子菜单：** `/interface/bridge/nat`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **action** (*accept \| drop \| jump \| mark-packet \| redirect \| set-priority \| arp-reply \| dst-nat \| log \| passthrough \| return \| src-nat*; Default: **accept**) | Action to take if the packet is matched by the rule:<ul><li>accept - accept the packet. No action, i.e., the packet is passed through without undertaking any action, and no more rules are processed in the relevant list/chain</li><li>arp-reply - send a reply to an ARP request (any other packets will be ignored by this rule) with the specified MAC address (only valid in dstnat chain)</li><li>drop - silently drop the packet (without sending the ICMP reject message)</li><li>dst-nat - change the destination MAC address of a packet (only valid in dstnat chain)</li><li>jump - jump to the chain specified by the value of the jump-target argument</li><li>log - log the packet</li><li>mark - mark the packet to use the mark later</li><li>passthrough - ignore this rule and go on to the next one. Acts the same way as a disabled rule, except for the ability to count packets</li><li>redirect - redirect the packet to the bridge itself (only valid in dstnat chain)</li><li>return - return to the previous chain, from where the jump took place</li><li>set-priority - set the priority specified by the new-priority parameter on the packets sent out through a link that is capable of transporting priority (VLAN or WMM-enabled wireless interface). <a href="/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority" rel="nofollow">Read more</a></li><li>src-nat - change the source MAC address of a packet (only valid in srcnat chain)</li></ul> |
-| **to-arp-reply-mac-address** (*MAC address*; Default: ) | Source MAC address to put in the Ethernet frame and the ARP payload, when `action=arp-reply` is selected |
-| **to-dst-mac-address** (*MAC address*; Default: ) | Destination MAC address to put in Ethernet frames, when `action=dst-nat` is selected |
-| **to-src-mac-address** (*MAC address*; Default: ) | Source MAC address to put in Ethernet frames, when `action=src-nat` is selected |
+| **action** (*accept \| drop \| jump \| mark-packet \| redirect \| set-priority \| arp-reply \| dst-nat \| log \| passthrough \| return \| src-nat*; 默认: **accept**) | 当数据包匹配该规则时执行的操作：<ul><li>accept - 接受数据包。不执行操作，即数据包直接通过而不采取任何操作，并且不再处理相关列表/链中的后续规则</li><li>arp-reply - 使用指定的 MAC 地址发送对 ARP 请求的应答（此规则将忽略其他任何数据包）（仅在 dstnat 链中有效）</li><li>drop - 静默丢弃数据包（不发送 ICMP 拒绝消息）</li><li>dst-nat - 更改数据包的目标 MAC 地址（仅在 dstnat 链中有效）</li><li>jump - 跳转到由 jump-target 参数值指定的链</li><li>log - 记录数据包日志</li><li>mark - 标记数据包，以便稍后使用该标记</li><li>passthrough - 忽略此规则并继续执行下一条规则。行为与禁用规则相同，区别在于仍可统计数据包</li><li>redirect - 将数据包重定向到网桥自身（仅在 dstnat 链中有效）</li><li>return - 返回到发生跳转的上一个链</li><li>set-priority - 在通过支持传输优先级的链路（VLAN 或启用了 WMM 的无线接口）发出的数据包上，设置由 new-priority 参数指定的优先级。<a href="/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority" rel="nofollow">了解更多</a></li><li>src-nat - 更改数据包的源 MAC 地址（仅在 srcnat 链中有效）</li></ul> |
+| **to-arp-reply-mac-address** (*MAC 地址*; 默认: ) | 当选择 `action=arp-reply` 时，放入以太网帧和 ARP 负载中的源 MAC 地址 |
+| **to-dst-mac-address** (*MAC 地址*; 默认: ) | 当选择 `action=dst-nat` 时，放入以太网帧的目标 MAC 地址 |
+| **to-src-mac-address** (*MAC 地址*; 默认: ) | 当选择 `action=src-nat` 时，放入以太网帧的源 MAC 地址 |
 
-## See also
+## 另请参阅 {#see-also}
 
 ---
 

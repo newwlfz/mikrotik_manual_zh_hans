@@ -49,6 +49,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "HTB(Hierarchical Token Bucket)",
+   "original": "HTB(Hierarchical Token Bucket)",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Kid Control",
+   "original": "Kid Control",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Layer7",
    "original": "Layer7",
    "reason": "model-kept-proper-noun"
@@ -71,6 +81,16 @@
   {
    "key": "Mangle",
    "original": "Mangle",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "NAT",
+   "original": "NAT",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "NAT-PMP",
+   "original": "NAT-PMP",
    "reason": "model-kept-proper-noun"
   },
   {

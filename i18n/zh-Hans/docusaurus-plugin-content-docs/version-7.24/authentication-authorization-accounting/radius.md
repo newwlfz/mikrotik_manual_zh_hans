@@ -7,7 +7,7 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/radius
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:12:47.148Z"
+translated_at: "2026-12-13T07:42:56.286Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

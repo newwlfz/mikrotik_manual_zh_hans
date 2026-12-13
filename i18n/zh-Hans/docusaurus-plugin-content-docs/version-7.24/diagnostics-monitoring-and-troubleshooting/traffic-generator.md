@@ -6,7 +6,7 @@ tags:
   - 'packet-generation'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/traffic-generator
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:12:47.148Z"
+translated_at: "2026-12-13T07:42:56.286Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -134,7 +134,7 @@ Traffic Generator 的用法与 [bandwidth test](/docs/diagnostics-monitoring-and
 
 **子菜单：** `/tool/traffic-generator/stats/latency-distribution`
 
-This sub-menu shows how many packets are received in a specific latency range. The latency range can be viewed by streams or by sequences (for example, **print stream-num=3**, **print seq=10**)
+此子菜单显示在特定延迟范围内接收到的数据包数量。延迟范围可按流或按序列查看（例如 **print stream-num=3**、**print seq=10**）
 
 以下是延迟图的示例输出：
 
@@ -374,7 +374,7 @@ add disabled=no interface=ether2 name=port0
 add disabled=no interface=ether3 name=port1
 ```
 
-To construct the actual packet that will be generated, packet-template is used.
+要构造实际生成的数据包，需使用 packet-template。
 
 ```ros
 /tool/traffic-generator/packet-template

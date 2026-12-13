@@ -7,7 +7,7 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/switch-chip-features
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:12:47.148Z"
+translated_at: "2026-12-13T07:42:56.286Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -622,7 +622,7 @@ set ether5 vlan-mode=secure vlan-header=always-strip default-vlan-id=400
 
 ### VLAN 示例 2（中继端口和混合端口） {#vlan-example-2-trunk-and-hybrid-ports}
 
-VLAN Hybrid ports can forward both tagged and untagged traffic. This configuration is supported only by some Gigabit switch chips (**QCA8337, Atheros8327**).
+VLAN Hybrid 端口可同时转发 tagged 和 untagged 流量。该配置仅受部分千兆交换机芯片（**QCA8337, Atheros8327**）支持。
 
 ![Hybrid Ports](/img/238fa201dac1535f.webp)
 

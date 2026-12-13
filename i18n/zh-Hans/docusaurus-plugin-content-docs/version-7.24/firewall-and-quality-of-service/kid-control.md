@@ -1,11 +1,11 @@
 ---
 title: "Kid Control"
-description: 'Kid Control is a RouterOS feature allowing parental control over LAN devices by setting daily internet access schedules, bandwidth limits, and device-specific restrictions through profiles and firewall rules.'
+description: "Kid Control 是 RouterOS 的一项功能，可通过配置文件和防火墙规则对 LAN 设备进行家长控制：设置每日上网时段、带宽限制以及针对特定设备的限制。"
 tags:
   - 'kid-control'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/kid-control
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:12:47.148Z"
+translated_at: "2026-12-13T07:42:56.286Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -91,7 +91,7 @@ Flags: X - disabled, D - dynamic, B - blocked, L - limited, I - inactive
  1 BI Mobile-phone                                                                                                               30s         0bps      0bps    3438.1KiB       8.9KiB
 ```
 
-It is also possible to **pause** Internet access for the created kids; it will restrict all access until **resume** is used, which will continue with configured settings:
+也可以为已创建的儿童用户 **暂停** 互联网访问；这会限制所有访问，直到使用 **恢复** 为止，之后将按已配置的设置继续：
 
 ```ros
 [admin@MikroTik] > /ip/kid-control/pause Peter 

@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-13T07:47:11.376Z","entries":{"docs-7.24\u0000VLAN Hybrid ports can forward both tagged and untagged traffic. This configuration is supported only by some Gigabit switch chips(**QCA8337, Atheros8327**).":"VLAN Hybrid 端口可同时转发 tagged 和 untagged 流量。该配置仅受部分千兆交换机芯片（**QCA8337, Atheros8327**）支持。"}}

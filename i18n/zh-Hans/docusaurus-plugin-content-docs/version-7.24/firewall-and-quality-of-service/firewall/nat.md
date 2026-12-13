@@ -1,13 +1,13 @@
 ---
 title: "NAT"
-description: 'NAT in MikroTik RouterOS enables IPv4 address translation between private and public networks, supporting both source NAT (masquerading) for hiding internal IPs and destination NAT for redirecting external traffic to specific internal devices. The documentation explains configuration rules, types of NAT, and troubleshooting tips for connection tracking issues.'
+description: "MikroTik RouterOS 中的 NAT 用于在私有网络与公共网络之间进行 IPv4 地址转换，既支持用于隐藏内部 IP 的源 NAT（masquerading），也支持用于将外部流量重定向到特定内部设备的目的 NAT。本文档介绍了配置规则、NAT 的类型以及连接跟踪问题的排查技巧。"
 tags:
   - 'nat'
   - 'source-nat'
   - 'destination-nat'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/firewall/nat
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:12:47.148Z"
+translated_at: "2026-12-13T07:42:56.286Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -80,25 +80,25 @@ NAT 有两种类型：
 - 来自每个已清除（先前经过 masquerade）的连接的下一个数据包会以 *new* 状态进入防火墙；并且，如果主接口尚未恢复，该数据包将通过备用路由（如果有）发出，从而创建一个新的 masquerade 连接。
 - 主链路恢复，路由重新走主链路，因此属于现有连接的数据包会经主接口发送而不再经过 masquerade，从而将本地 IP 泄露到公网。
 
-To work around this situation, a **blackhole** route can be created as an alternative to the route that might disappear on disconnect.
+为规避这种情况，可以创建一条 **blackhole** 路由，用以替代在断开连接时可能消失的路由。
 
-Hosts behind a NAT-enabled router do not have true end-to-end connectivity. Therefore, some Internet protocols might not work in scenarios with NAT. Services that require the initiation of a TCP connection from outside the private network or stateless protocols such as UDP can be disrupted.
+位于启用 NAT 的路由器之后的主机不具备真正的端到端连通性。因此，在存在 NAT 的场景中，部分互联网协议可能无法正常工作。需要从私有网络外部发起 TCP 连接的服务，或无状态协议（如 UDP），都可能受到影响。
 
-To overcome these limitations, RouterOS includes a number of so-called NAT helpers that enable NAT traversal for various protocols.
+为克服这些限制，RouterOS 内置了许多所谓的 NAT helpers，可为各种协议实现 NAT 穿越。
 
 :::tip
-Though Source NAT and masquerading perform the same fundamental function: mapping one address space into another one, the details differ slightly. Most noticeably, masquerading chooses the source IP address for the outbound packet from the IP bound to the interface through which the packet will exit.
+尽管 Source NAT 与 masquerading 执行相同的基本功能：将一个地址空间映射到另一个地址空间，但具体细节略有不同。最明显的是，masquerading 会从数据包出口接口所绑定的 IP 地址中，为出站数据包选择源 IP 地址。
 :::
 
 #### CGNAT (NAT444)
 
 ![](/img/835ed7e13ebaaa1f.webp)
 
-To combat IPv4 address exhaustion, RFC 6598 was deployed. The idea is to use the shared 100.64.0.0/10 address space inside the carrier's network and perform NAT on the carrier's edge router to a single public IP or public IP range.
+为应对 IPv4 地址枯竭，部署了 RFC 6598。其思路是在运营商网络内部使用共享的 100.64.0.0/10 地址空间，并在运营商的边缘路由器上执行 NAT，转换为单个公网 IP 或公网 IP 段。
 
-Because of the nature of such a setup, it is also called NAT444, as opposed to a NAT44 network for a 'normal' NAT environment. Three different IPv4 address spaces are involved.
+由于此类部署的特性，它也被称为 NAT444，以区别于“普通”NAT 环境下的 NAT44 网络。其中涉及三个不同的 IPv4 地址空间。
 
-CGNAT configuration on RouterOS does not differ from any other regular source NAT configuration:
+在 RouterOS 上配置 CGNAT 与任何其他常规源 NAT 配置并无不同：
 
 ```ros
 /ip/firewall/nat
@@ -107,19 +107,19 @@ CGNAT configuration on RouterOS does not differ from any other regular source NA
 
 Where:
 
-- 2.2.2.2 - public IP address.
-- public\_if - interface on the provider's edge router connected to the internet.
+- 2.2.2.2 - 公网 IP 地址。
+- public\_if - 运营商边缘路由器上连接互联网的接口。
 
-The advantage of NAT444 is obvious: fewer public IPv4 addresses are used. But this technique comes with major drawbacks:
+NAT444 的优势显而易见：使用的公共 IPv4 地址更少。但该技术也存在重大缺点：
 
-- The service provider router performing CGNAT needs to maintain a state table for all the address translations: this requires a lot of memory and CPU resources.
-- Console gaming problems. Some games fail when two subscribers using the same outside public IPv4 address try to connect to each other.
-- Tracking users for legal reasons means extra logging, as multiple households go behind one public address.
-- Anything requiring incoming connections is broken. While this already was the case with regular NAT, end-users could usually still set up port forwarding on their NAT router. CGNAT makes this impossible. This means no web servers can be hosted here, and IP Phones cannot receive incoming calls by default either.
-- Some web servers only allow a maximum number of connections from the same public IP address, as a means to counter DoS attacks like SYN floods. Using CGNAT, this limit is reached more often and some services may be of poor quality.
-- 6to4 requires globally reachable addresses and will not work in networks that employ addresses with a limited topological span.
+- 执行 CGNAT 的服务提供商路由器需要为所有地址转换维护状态表：这会占用大量内存和 CPU 资源。
+- 主机游戏问题。当两个使用同一外部公共 IPv4 地址的用户尝试互相连接时，某些游戏会失败。
+- 出于法律原因跟踪用户意味着需要额外记录日志，因为多个家庭共用一个公共地址。
+- 任何需要入站连接的功能都会失效。虽然普通 NAT 下已是如此，但最终用户通常仍可在其 NAT 路由器上设置端口转发。CGNAT 使这不再可能。这意味着此处无法托管 Web 服务器，且 IP 电话默认也无法接听呼入电话。
+- 一些 Web 服务器只允许来自同一公共 IP 地址的最大连接数，以此抵御 SYN floods 等 DoS 攻击。使用 CGNAT 时，该限制会更频繁地达到，某些服务的质量可能较差。
+- 6to4 需要全球可达的地址，在采用拓扑范围受限地址的网络中无法工作。
 
-Packets with Shared Address Space source or destination addresses MUST NOT be forwarded across Service Provider boundaries. Service Providers MUST filter such packets on ingress links. In RouterOS this can be easily done with firewall filters on edge routers:
+具有共享地址空间源地址或目的地址的数据包不得跨服务提供商边界转发。服务提供商必须在入站链路上过滤此类数据包。在 RouterOS 中，可通过边缘路由器上的防火墙过滤器轻松实现：
 
 ```ros
 /ip/firewall/filter
@@ -130,22 +130,22 @@ Packets with Shared Address Space source or destination addresses MUST NOT be fo
  add chain=forward dst-address=100.64.0.0/10 action=drop out-interface=<public_if>
 ```
 
-Service providers may be required to log mapped addresses, in a large CGN deployed network which may be a problem. Fortunately, RFC 7422 suggests a way to manage CGN translations in such a way as to significantly reduce the amount of logging required while providing traceability for abuse response.
+服务提供商可能被要求记录映射地址，而在大型 CGN 部署网络中，这可能是个问题。幸运的是，RFC 7422 提出了一种管理 CGN 转换的方法，可显著减少所需的日志记录量，同时为滥用响应提供可追溯性。
 
-RFC states that instead of logging each connection, CGNs could deterministically map customer private addresses (received on the customer-facing interface of the CGN, a.k.a. internal side) to public addresses extended with port ranges.
+RFC 规定，CGN 不必记录每个连接，而是可以确定性地将客户私有地址（在 CGN 面向客户的接口上收到，又称内部侧）映射到扩展了端口范围的公共地址。
 
-That means that separate NAT rules have to be added to achieve individual mappings such as the ones seen in the example below:
+这意味着必须添加单独的 NAT 规则来实现各个映射，如下例所示：
 
 |  |  |
 | :-- | :-- |
-| **Inside IP** | **Outside IP/Port range** |
+| **内部 IP** | **外部 IP/端口范围** |
 | 100.64.0.1 | 2.2.2.2:5000-5199 |
 | 100.64.0.2 | 2.2.2.2:5200-5399 |
 | 100.64.0.3 | 2.2.2.2:5400-5599 |
 | 100.64.0.4 | 2.2.2.2:5600-5799 |
 | 100.64.0.5 | 2.2.2.2:5800-5999 |
 
-Instead of writing the rules by hand, it is suggested to use a script instead. The following example could be adapted to any requirements of your setup.
+建议改用脚本，而不是手动编写规则。以下示例可适配您环境中的任何需求。
 
 ```ros
 {
@@ -186,9 +186,9 @@ Instead of writing the rules by hand, it is suggested to use a script instead. T
 }
 ```
 
-The six local values can be adjusted, and the script can be either simply pasted in the terminal or it can be stored in the system script section, in case the configuration needs to be regenerated later.
+六个本地值均可调整。脚本既可以直接粘贴到终端中，也可以保存在系统的脚本（Script）部分，以便日后需要重新生成配置时使用。
 
-After execution, you should get a set of rules:
+执行后，应得到一组规则：
 
 ```ros
 [admin@MikroTik] > ip firewall nat print
@@ -246,57 +246,57 @@ Flags: X - disabled, I - invalid; D - dynamic
 
 #### Hairpin NAT
 
-Hairpin network address translation (*NAT Loopback*) is where a device on the LAN can access another machine on the LAN via the public IP address of the gateway router.
+发夹网络地址转换（*NAT Loopback*）指的是 LAN 中的设备通过网关路由器的公网 IP 地址访问 LAN 中的另一台主机。
 
 ![](/img/6cea619bfc3c118c.webp)
 
-In the above example, the gateway router has the following `dst-nat` configuration rule:
+在上面的示例中，网关路由器具有以下 `dst-nat` 配置规则：
 
 ```ros
 /ip/firewall/nat/add chain=dstnat action=dst-nat dst-address=172.16.16.1 dst-port=443 to-addresses=10.0.0.3 to-ports=443 protocol=tcp
 ```
 
-When a user from the PC at home establishes a connection to the web server, the router performs DST NAT as configured:
+当家庭 PC 上的用户与 Web 服务器建立连接时，路由器按配置执行 DST NAT：
 
-1. The client sends a packet with a source IP address of 192.168.88.1 to a destination IP address of 172.16.16.1 on port 443 to request some web resources.
-2. The router destination NATs the packet to 10.0.0.3 and replaces the destination IP address in the packet accordingly. The source IP address stays the same: 192.168.88.1.
-3. The server replies to the client's request and the reply packet has a source IP address of 10.0.0.3 and a destination IP address of 192.168.88.1.
-4. The router determines that the packet is part of a previous connection and undoes the destination NAT, and puts the original destination IP address into the source IP address field. The destination IP address is 192.168.88.1, and the source IP address is 172.16.16.1.
-5. The client receives the reply packet it expects, and the connection is established.
+1. 客户端发送一个数据包，其源 IP 地址为 192.168.88.1，目的 IP 地址为 172.16.16.1，端口为 443，以请求一些 Web 资源。
+2. 路由器对该数据包执行目的 NAT，将其目的地址转换为 10.0.0.3，并相应替换数据包中的目的 IP 地址。源 IP 地址保持不变：192.168.88.1。
+3. 服务器对客户端的请求作出应答，应答数据包的源 IP 地址为 10.0.0.3，目的 IP 地址为 192.168.88.1。
+4. 路由器判断该数据包属于之前的连接，撤销目的 NAT，并将原始目的 IP 地址写入源 IP 地址字段。目的 IP 地址为 192.168.88.1，源 IP 地址为 172.16.16.1。
+5. 客户端收到其期望的应答数据包，连接建立。
 
 ![](/img/8e40bd6d38f0e7d5.webp)
 
-But there will be a **problem** when a client on the same network as the web server requests a connection to the web server's **public** IP address:
+但当与 Web 服务器处于同一网络的客户端请求连接到 Web 服务器的**公网** IP 地址时，会出现一个**问题**：
 
-1. The client sends a packet with a source IP address of 10.0.0.2 to a destination IP address of 172.16.16.1 on port 443 to request some web resources.
-2. The router destination NATs the packet to 10.0.0.3 and replaces the destination IP address in the packet accordingly. The source IP address stays the same: 10.0.0.2.
-3. The server replies to the client's request. However, the source IP address of the request is on the same subnet as the web server. The web server does not send the reply back to the router but sends it back directly to 10.0.0.2 with a source IP address in the reply of 10.0.0.3.
-4. The client receives the reply packet, but it discards it because it expects a packet back from 172.16.16.1, and not from 10.0.0.3.
+1. 客户端发送一个数据包，其源 IP 地址为 10.0.0.2，目的 IP 地址为 172.16.16.1，端口为 443，以请求一些 Web 资源。
+2. 路由器对该数据包执行目的 NAT，将其目的地址转换为 10.0.0.3，并相应替换数据包中的目的 IP 地址。源 IP 地址保持不变：10.0.0.2。
+3. 服务器对客户端的请求作出应答。然而，该请求的源 IP 地址与 Web 服务器处于同一子网。Web 服务器不会将应答发回路由器，而是直接发回 10.0.0.2，且应答中的源 IP 地址为 10.0.0.3。
+4. 客户端收到该应答数据包，但将其丢弃，因为它期望收到来自 172.16.16.1 的数据包，而不是来自 10.0.0.3 的数据包。
 
-To resolve this issue, we will configure a new *src-nat* rule (the hairpin NAT rule) as follows:
+要解决此问题，将按如下方式配置一条新的 *src-nat* 规则（即 hairpin NAT 规则）：
 
 ```ros
 /ip/firewall/nat
 add action=masquerade chain=srcnat dst-address=10.0.0.3 out-interface=LAN protocol=tcp src-address=10.0.0.0/24
 ```
 
-After configuring the rule above:
+配置上述规则后：
 
-1. The client sends a packet with a source IP address of 10.0.0.2 to a destination IP address of 172.16.16.1 on port 443 to request some web resources.
-2. The router destination NATs the packet to 10.0.0.3 and replaces the destination IP address in the packet accordingly. It also source NATs the packet and replaces the source IP address in the packet with the IP address on its LAN interface. The destination IP address is 10.0.0.3, and the source IP address is 10.0.0.1.
-3. The web server replies to the request and sends the reply with a source IP address of 10.0.0.3 back to the router's LAN interface IP address of 10.0.0.1.
-4. The router determines that the packet is part of a previous connection and undoes both the source and destination NAT and puts the original destination IP address of 172.16.16.1 into the source IP address field and the original source IP address of 10.0.0.2 into the destination IP address field.
+1. 客户端向目的 IP 地址 172.16.16.1 的 443 端口发送一个源 IP 地址为 10.0.0.2 的数据包，以请求某些 Web 资源。
+2. 路由器对数据包执行目的 NAT，将其转换为 10.0.0.3，并相应地替换数据包中的目的 IP 地址。同时，路由器对数据包执行源 NAT，并用其 LAN 接口上的 IP 地址替换数据包中的源 IP 地址。此时目的 IP 地址为 10.0.0.3，源 IP 地址为 10.0.0.1。
+3. Web 服务器响应该请求，并将源 IP 地址为 10.0.0.3 的应答发送回路由器 LAN 接口的 IP 地址 10.0.0.1。
+4. 路由器判断该数据包属于先前的连接，于是撤销源 NAT 和目的 NAT 转换，并将原始目的 IP 地址 172.16.16.1 填入源 IP 地址字段，将原始源 IP 地址 10.0.0.2 填入目的 IP 地址字段。
 
 ### Endpoint-Independent NAT
 
-Endpoint-independent NAT creates a mapping in the source NAT and uses the same mapping for all subsequent packets with the same source IP and port. This mapping is created with the following rule:
+端点无关 NAT 会在源 NAT 中创建映射，并对所有源 IP 和端口相同的后续数据包使用同一映射。该映射通过以下规则创建：
 
 ```ros
 /ip/firewall/nat
 add action=endpoint-independent-nat chain=srcnat out-interface=WAN protocol=udp
 ```
 
-This mapping allows running source-independent filtering, which allows forwarding packets from any source from WAN to the mapped internal IP and port. The following rule enables filtering:
+目标 NAT 映射允许执行源无关过滤，从而可将来自任意源的数据包从 WAN 转发到映射的内部 IP 和端口。以下规则启用过滤：
 
 ```ros
 /ip/firewall/nat
@@ -304,38 +304,38 @@ add action=endpoint-independent-nat chain=dstnat in-interface=WAN protocol=udp
 ```
 
 :::danger
-Endpoint-independent NAT works only with the UDP protocol.
+端点无关 NAT 仅适用于 UDP 协议。
 :::
 
-Additionally, endpoint-independent-nat can take a few other parameters:
+此外，endpoint-independent-nat 还可接受其他几个参数：
 
-- `randomize-port` - randomize which public port connections will be mapped to.
+- `randomize-port` - 随机化连接将映射到的公网端口。
 
-More info [RFC 5128](https://www.ietf.org/rfc/rfc5128.txt) section 2.2.3 and 2.2.5
+更多信息请参阅 [RFC 5128](https://www.ietf.org/rfc/rfc5128.txt) 第 2.2.3 节和第 2.2.5 节
 
-## NAT Helpers
+## NAT 助手 {#nat-helpers}
 
-Hosts behind a NAT-enabled router do not have true end-to-end connectivity. Therefore, some Internet protocols might not work in scenarios with NAT. To overcome these limitations RouterOS includes a number of NAT helpers that enable NAT traversal for various protocols.
+位于启用 NAT 的路由器后面的主机不具备真正的端到端连通性。因此，某些 Internet 协议在 NAT 场景中可能无法正常工作。为克服这些限制，RouterOS 内置了多个 NAT 助手，可为各种协议实现 NAT 穿越。
 
-Nat helpers can be managed from the `/ip/firewall/service-ports` menu.
+NAT 助手可通过 `/ip/firewall/service-ports` 菜单管理。
 
-List of available nat helpers:
+可用的 NAT 助手列表：
 
-| Helper | Description |
+| 助手 | 说明 |
 | :-- | :-- |
-| **FTP** | FTP service helper |
-| **H323** | H323 service helper |
-| **IRC** | IRC service helper |
-| **PPTP** | PPTP (GRE) tunneling helper |
-| **UDPLITE** | UDP-Lite service helper |
-| **DCCP** | DCCP service helper |
-| **SCTP** | SCTP service helper |
-| **SIP** | SIP helper. Additional options: `sip-direct-media` allows redirecting the RTP media stream to go directly from the caller to the callee. The default value is `yes`. `sip-timeout` allows adjusting TTL of SIP UDP connections. Default: 1 hour. In some setups, you have to reduce that. |
-| **TFTP** | TFTP service helper |
-| **RTSP** | RTSP service helper |
+| **FTP** | FTP 服务助手 |
+| **H323** | H323 服务助手 |
+| **IRC** | IRC 服务助手 |
+| **PPTP** | PPTP (GRE) 隧道助手 |
+| **UDPLITE** | UDP-Lite 服务助手 |
+| **DCCP** | DCCP 服务助手 |
+| **SCTP** | SCTP 服务助手 |
+| **SIP** | SIP 助手。附加选项：`sip-direct-media` 允许将 RTP 媒体流重定向为直接从主叫方发送到被叫方。默认值为 `yes`。`sip-timeout` 允许调整 SIP UDP 连接的 TTL。默认值：1 小时。在某些环境中，需要减小该值。 |
+| **TFTP** | TFTP 服务助手 |
+| **RTSP** | RTSP 服务助手 |
 
 :::warning
-If connection tracking is not enabled then firewall service ports will be shown as inactive
+如果未启用连接跟踪，防火墙服务端口将显示为不活动。
 
-**Warning:** **udplite**, **dccp**, and **sctp** are built-in services of the connection tracking. Since these are not separately loaded modules, they cannot be disabled separately; they are disabled together with the connection tracking.
+**警告：** **udplite**、**dccp** 和 **sctp** 是连接跟踪的内置服务。由于它们不是单独加载的模块，因此无法单独禁用；它们会随连接跟踪一起被禁用。
 :::
