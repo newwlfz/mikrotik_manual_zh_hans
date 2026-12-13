@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T03:51:37.313Z"
+translated_at: "2026-12-13T05:17:48.459Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -1663,7 +1663,7 @@ IPv6 RA Guard 的基本原理在逻辑上与 IPv4 中的 DHCP Snooping 完全相
 
 本节介绍网桥防火墙的通用属性。nat 和 filter 规则之间存在差异的部分参数将在后续章节中说明。
 
-**Sub-menu:** `/interface/bridge/filter, /interface/bridge/nat`
+**子菜单：** `/interface/bridge/filter, /interface/bridge/nat`
 
 | Property | Description |
 | :-- | :-- |

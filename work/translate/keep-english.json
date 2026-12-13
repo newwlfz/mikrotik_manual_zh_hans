@@ -9,6 +9,26 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Container - HAProxy",
+   "original": "Container - HAProxy",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Container - HomeAssistant",
+   "original": "Container - HomeAssistant",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Container - Matrix(Synapse)",
+   "original": "Container - Matrix(Synapse)",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Container - Postgres",
+   "original": "Container - Postgres",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Dot1X",
    "original": "Dot1X",
    "reason": "model-kept-proper-noun"
@@ -46,6 +66,11 @@
   {
    "key": "SwOS",
    "original": "SwOS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "VETH",
+   "original": "VETH",
    "reason": "model-kept-proper-noun"
   },
   {

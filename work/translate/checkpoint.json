@@ -1,125 +1,94 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T044959Z-f857b2",
- "started_at": "2026-12-13T04:49:59.853Z",
- "started_ms": 1797137399853,
+ "run_id": "20261213T051748Z-5eb996",
+ "started_at": "2026-12-13T05:17:48.624Z",
+ "started_ms": 1797139068624,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797138899853,
- "deadline": "2026-12-13T05:14:59.853Z",
+ "deadline_ms": 1797140568624,
+ "deadline": "2026-12-13T05:42:48.624Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T05:14:13.950Z",
- "stopped_ms": 1797138853950,
- "elapsed_ms": 1454097,
- "headroom_ms": 45903,
+ "finished_at": "2026-12-13T05:41:48.624Z",
+ "stopped_ms": 1797140508624,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/user-manager/router/reset-counters.md",
-  "page_index": 73
+  "file_rel": "developer-guides/api.md",
+  "page_index": 42
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
+  "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
-  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
-  "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+  "docs-7.24/bridging-and-switching/swos/crs3.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/cli-reference/tool/sniffer/start.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/tool/sniffer/stop.md",
-  "docs-7.24/cli-reference/tool/sniffer.md",
-  "docs-7.24/cli-reference/tool/speed-test.md",
-  "docs-7.24/cli-reference/tool/snmp-get.md",
-  "docs-7.24/cli-reference/tool/torch.md",
-  "docs-7.24/cli-reference/tool/snmp-walk.md",
-  "docs-7.24/cli-reference/tool/traceroute.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/packet-template.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/inject-pcap.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/port.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/inject.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/quick.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/raw-packet-template.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/stats/port.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/stats/latency-distribution.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/start.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/stats/stream.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/stop.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/stream.md",
-  "docs-7.24/cli-reference/tool/traffic-generator/stats/raw.md",
-  "docs-7.24/cli-reference/tool/traffic-generator.md",
-  "docs-7.24/cli-reference/tool/traffic-monitor.md",
-  "docs-7.24/cli-reference/tr069-client/reset-tr069-config.md",
-  "docs-7.24/cli-reference/tr069-client.md",
-  "docs-7.24/cli-reference/undo.md",
-  "docs-7.24/cli-reference/user/aaa.md",
-  "docs-7.24/cli-reference/user/active.md",
-  "docs-7.24/cli-reference/tool/wol.md",
-  "docs-7.24/cli-reference/user/expire-password.md",
-  "docs-7.24/cli-reference/user/group.md",
-  "docs-7.24/cli-reference/user/ssh-keys/import.md",
-  "docs-7.24/cli-reference/user/ssh-keys.md",
-  "docs-7.24/cli-reference/user/ssh-keys/private.md",
-  "docs-7.24/cli-reference/user/settings.md",
-  "docs-7.24/cli-reference/user-manager/advanced.md",
-  "docs-7.24/cli-reference/user-manager/attribute.md",
-  "docs-7.24/cli-reference/user/ssh-keys/private/import.md",
-  "docs-7.24/cli-reference/user-manager/database/migrate-legacy-db.md",
-  "docs-7.24/cli-reference/user-manager/database/save.md",
-  "docs-7.24/cli-reference/user-manager/database.md",
-  "docs-7.24/cli-reference/user-manager/database/optimize-db.md",
-  "docs-7.24/cli-reference/user-manager/generate-report.md",
-  "docs-7.24/cli-reference/user-manager/database/load.md",
-  "docs-7.24/cli-reference/user-manager/limitation.md",
-  "docs-7.24/cli-reference/user-manager/payment.md",
-  "docs-7.24/cli-reference/user-manager/monitor.md",
-  "docs-7.24/cli-reference/user-manager/profile.md",
-  "docs-7.24/cli-reference/user-manager/router.md",
-  "docs-7.24/cli-reference/user-manager/profile-limitation.md",
-  "docs-7.24/cli-reference/user-manager/router/monitor.md",
-  "docs-7.24/cli-reference/user-manager/session/close-session.md",
-  "docs-7.24/cli-reference/user-manager/session.md",
-  "docs-7.24/cli-reference/user-manager/user/add-batch-users.md",
-  "docs-7.24/cli-reference/user-manager/user/generate-voucher.md",
-  "docs-7.24/cli-reference/user-manager/user/group.md",
-  "docs-7.24/cli-reference/user-manager/user/monitor.md",
-  "docs-7.24/cli-reference/user-manager/router/reset-counters.md"
+  "docs-7.24/cli-reference/user-manager/user-profile.md",
+  "docs-7.24/cli-reference/user-manager.md",
+  "docs-7.24/cli-reference/user-manager/user-profile/activate-user-profile.md",
+  "docs-7.24/cli-reference/user-manager/user.md",
+  "docs-7.24/cli-reference/user.md",
+  "docs-7.24/cli-reference/zerotier/controller/member.md",
+  "docs-7.24/cli-reference/zerotier/controller.md",
+  "docs-7.24/cli-reference/zerotier/interface.md",
+  "docs-7.24/cli-reference/zerotier.md",
+  "docs-7.24/cli-reference/zerotier/peer/hint.md",
+  "docs-7.24/cli-reference/zerotier/peer.md",
+  "docs-7.24/cli-reference.md",
+  "docs-7.24/containers/apps/available-apps.md",
+  "docs-7.24/containers/user-guides/container-haproxy.md",
+  "docs-7.24/containers/apps.md",
+  "docs-7.24/containers/user-guides/container-homeassistant.md",
+  "docs-7.24/containers/user-guides/container-freeradius-server.md",
+  "docs-7.24/containers/user-guides/container-matrix-synapse.md",
+  "docs-7.24/containers/user-guides/container-postgres.md",
+  "docs-7.24/containers/veth.md",
+  "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/developer-guides/api/python3-example.md",
+  "docs-7.24/containers/user-guides/container-mosquitto-mqtt-server.md",
+  "docs-7.24/containers.md",
+  "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
+  "docs-7.24/developer-guides/rest-api.md",
+  "docs-7.24/developer-guides/api.md"
  ],
- "completed_pages": 73,
+ "completed_pages": 42,
  "pending": {
-  "blocks": 61669,
-  "titles": 1475,
-  "labels": 457,
-  "descriptions": 1057,
-  "pages": 3714,
-  "units": 64658,
+  "blocks": 61155,
+  "titles": 1454,
+  "labels": 451,
+  "descriptions": 1046,
+  "pages": 3691,
+  "units": 64106,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 388,
+    "titles": 383,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 356,
+    "titles": 351,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 11761,
-    "titles": 328,
-    "sidebar_labels": 216,
-    "descriptions": 317
+    "blocks": 11247,
+    "titles": 317,
+    "sidebar_labels": 210,
+    "descriptions": 306
    },
    "hardware": {
     "blocks": 13111,
@@ -9399,7 +9368,7 @@
     "section": "docs",
     "path": "containers/user-guides/container-haproxy.md",
     "blocks": 40,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -9407,7 +9376,7 @@
     "section": "docs",
     "path": "containers/user-guides/container-homeassistant.md",
     "blocks": 31,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -9415,7 +9384,7 @@
     "section": "docs",
     "path": "containers/user-guides/container-matrix-synapse.md",
     "blocks": 54,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -9431,7 +9400,7 @@
     "section": "docs",
     "path": "containers/user-guides/container-postgres.md",
     "blocks": 34,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -9455,7 +9424,7 @@
     "section": "docs",
     "path": "containers/veth.md",
     "blocks": 20,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21015,7 +20984,7 @@
     "section": "docs-7.25",
     "path": "containers/user-guides/container-haproxy.md",
     "blocks": 20,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21023,7 +20992,7 @@
     "section": "docs-7.25",
     "path": "containers/user-guides/container-homeassistant.md",
     "blocks": 34,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21031,7 +21000,7 @@
     "section": "docs-7.25",
     "path": "containers/user-guides/container-matrix-synapse.md",
     "blocks": 58,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21047,7 +21016,7 @@
     "section": "docs-7.25",
     "path": "containers/user-guides/container-postgres.md",
     "blocks": 32,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21063,7 +21032,7 @@
     "section": "docs-7.25",
     "path": "containers/veth.md",
     "blocks": 20,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23774,7 +23743,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 19,
+    "blocks": 18,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -23789,216 +23758,32 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/tool/wol.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/generate-report.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/limitation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/user-profile/activate-user-profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/user-profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager/user.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user-manager.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/user.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/zerotier/controller/member.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/zerotier/controller.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/zerotier/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/zerotier/peer/hint.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/zerotier/peer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/zerotier.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "containers/apps/available-apps.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "containers/apps.md",
-    "blocks": 77,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "containers/user-guides/container-freeradius-server.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "containers/user-guides/container-haproxy.md",
-    "blocks": 20,
-    "title": true,
+    "blocks": 2,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "containers/user-guides/container-homeassistant.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "containers/user-guides/container-matrix-synapse.md",
-    "blocks": 58,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "containers/user-guides/container-mosquitto-mqtt-server.md",
-    "blocks": 71,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "containers/user-guides/container-postgres.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
-    "blocks": 108,
+    "blocks": 47,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "containers/veth.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.24",
     "path": "containers.md",
-    "blocks": 126,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "developer-guides/api/python3-example.md",
-    "blocks": 2,
+    "blocks": 81,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24006,7 +23791,7 @@
    {
     "section": "docs-7.24",
     "path": "developer-guides/api.md",
-    "blocks": 89,
+    "blocks": 74,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -24014,7 +23799,7 @@
    {
     "section": "docs-7.24",
     "path": "developer-guides/rest-api.md",
-    "blocks": 53,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -29864,26 +29649,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 290,
-  "shard_entries": 3711,
-  "merged_entries": 3696
+  "shard_files": 298,
+  "shard_entries": 4203,
+  "merged_entries": 4172
  },
  "counts": {
-  "translated": 56,
-  "llm_translated": 56,
-  "tm_reused": 0,
-  "titles": 0,
-  "labels": 0,
+  "translated": 512,
+  "llm_translated": 496,
+  "tm_reused": 16,
+  "titles": 11,
+  "labels": 6,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T042015Z-5d244d",
+  "run_id": "20261213T044959Z-f857b2",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T04:20:15.775Z",
-  "finished_at": "2026-12-13T04:44:35.042Z",
+  "started_at": "2026-12-13T04:49:59.853Z",
+  "finished_at": "2026-12-13T05:14:13.950Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 31,
-  "tm_merged_entries": 3640
+  "translated": 56,
+  "tm_merged_entries": 3696
  }
 }
