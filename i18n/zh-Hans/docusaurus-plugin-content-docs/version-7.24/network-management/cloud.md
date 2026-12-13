@@ -7,7 +7,7 @@ tags:
   - 'backup'
 source: https://manual.mikrotik.com/docs/7.24/network-management/cloud
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T20:07:27.085Z"
+translated_at: "2026-12-13T20:38:43.104Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -107,13 +107,13 @@ DDNS 或动态 DNS 是一项定期更新 A 记录的 IPv4 地址和 AAAA 记录�
 
 ### 备份 {#backup}
 
-It is possible to store your device's [backup](/docs/getting-started/configuration-management/backup) on MikroTik's Cloud server. The backup service allows you to upload an encrypted backup file, download it and apply the backup file to your device as long as your device is able to reach MikroTik's Cloud server. Below you can find operation details that are relevant to the IP/Cloud's backup service:
+你可以将设备的[备份](/docs/getting-started/configuration-management/backup)存储在 MikroTik 的 Cloud 服务器上。只要设备能够访问 MikroTik 的 Cloud 服务器，备份服务就允许你上传加密的备份文件、下载该文件，并将备份文件应用到设备。以下是与 IP/Cloud 备份服务相关的操作详情：
 
-- 1 free backup slot for each device.
-- Allowed backup size: 15MB.
-- Sends encrypted packets to **cloud2.mikrotik.com** using UDP/15252 and TCP/15252 ports.
+- 每台设备 1 个免费备份槽位。
+- 允许的备份大小：15MB。
+- 使用 UDP/15252 和 TCP/15252 端口将加密数据包发送至 **cloud2.mikrotik.com**。
 
-To create a new backup and upload it to the MikroTik's Cloud server:
+要创建新备份并将其上传到 MikroTik 的 Cloud 服务器：
 
 ```ros
 [admin@MikroTik] > /system/backup/cloud/upload-file action=create-and-upload password=test123!!!
@@ -122,10 +122,10 @@ To create a new backup and upload it to the MikroTik's Cloud server:
 ```
 
 :::warning
-The `create-and-upload` action command will create a new system's backup file, encrypt the backup file with AES using the provided password and upload it. For the `upload` action command the password property has no effect since the `upload` action command uploads only already created system's backup files.
+`create-and-upload` 操作命令将创建新的系统备份文件，使用所提供的 password 通过 AES 加密该备份文件并上传。对于 `upload` 操作命令，password 属性不起作用，因为 `upload` 操作命令仅上传已创建的系统备份文件。
 :::
 
-To download the uploaded backup file and save it to the device's memory:
+要将上传的备份文件下载并保存到设备内存中：
 
 ```ros
 [admin@MikroTik] > /system/backup/cloud/download-file action=download number=0
@@ -134,22 +134,22 @@ To download the uploaded backup file and save it to the device's memory:
 ```
 
 :::warning
-**Warning:** The secret-download-key is a unique identifier that can be used to download your encrypted backup to your other devices. Since you can download your encrypted backup from any location and any device by using the secret-download-key, you should try to keep this identifier a secret. The downloaded backup is still encrypted using AES; nevertheless, make sure you are using a strong password!
+**警告：** secret-download-key 是唯一标识符，可用于将加密备份下载到其他设备。由于可以通过 secret-download-key 从任意位置和任意设备下载加密备份，因此请尽量对该标识符保密。下载的备份仍使用 AES 加密；不过，请确保使用强密码！
 :::
 
-To remove the uploaded backup:
+要删除已上传的备份：
 
 ```ros
 /system/backup/cloud/remove-file number=0
 ```
 
-To replace an existing file with a new backup file, use the following command:
+要使用新的备份文件替换现有文件，请使用以下命令：
 
 ```ros
 /system/backup/cloud/upload-file action=create-and-upload replace=_your_previously_created_backup_file_ password=test123!!!
 ```
 
-To upload an existing backup file (created previously):
+上传现有的备份文件（此前已创建）：
 
 ```ros
 [admin@MikroTik] > /system/backup/save encryption=aes-sha256 name=old_backup password=test123!!!
@@ -159,24 +159,24 @@ To upload an existing backup file (created previously):
 ```
 
 :::warning
-Make sure that the backup was encrypted using AES, otherwise, the IP/Cloud will reject the backup upload. Since there is only 1 free backup slot per device, you need to remove the existing backup before uploading a new one.
+确保备份已使用 AES 加密，否则 IP/Cloud 将拒绝该备份上传。由于每台设备只有 1 个空闲备份槽位，上传新备份前需先删除现有备份。
 :::
 
 ### Back to Home
 
-For more info about the Back to Home (BTH) service, see the separate [documentation page](/docs/network-management/cloud/back-to-home).
+有关 Back To Home（BTH）服务的更多信息，请参阅单独的[文档页面](/docs/network-management/cloud/back-to-home)。
 
-### File share
+### 文件共享 {#file-share}
 
-For more info about File Share service, see the separate [documentation page](/docs/network-management/cloud/file-share).
+有关 File Share 服务的更多信息，请参阅单独的[文档页面](/docs/network-management/cloud/file-share)。
 
-### Relay service
+### 中继服务 {#relay-service}
 
-Back to home and File Share both partially rely on the MikroTik cloud relay service. All transmissions through the relay service are end-to-end encrypted, the relay is purely to facilitate connection and is designed to never require decryption of user data or metadata. See respective manuals for details on how each service uses the relay.
+Back to home 和 File Share 均部分依赖 MikroTik 云中继服务。通过该中继服务的所有传输都经过端到端加密；中继仅用于促成连接，其设计宗旨是从不要求解密用户数据或元数据。关于各项服务如何使用中继，请参阅各自的手册。
 
-## Properties
+## 属性 {#properties}
 
-**Sub-menu:** `/ip/cloud`
+**子菜单：** `/ip/cloud`
 
 | Property | Description |
 | :-- | :-- |

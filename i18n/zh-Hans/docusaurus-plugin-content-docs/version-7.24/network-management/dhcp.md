@@ -5,7 +5,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dhcp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T20:07:27.085Z"
+translated_at: "2026-12-13T20:38:43.104Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -23,35 +23,35 @@ MikroTik RouterOS DHCP Client 可在任意类似以太网的接口上启用。�
 
 RouterOS DHCP Client 请求以下选项：
 
-- Option 1 - Subnet Mask.
-- Option 3 - Gateway Addresses.
-- Option 6 - DNS Server Addresses.
-- Option 15 - Domain Name.
-- Option 33 - Static Routes.
-- Option 42 - NTP Server Addresses.
-- Option 43 - Vendor Specific Information.
-- Option 121 - Classless Static Routes.
-- Option 138 - CAPWAP Access Controller Addresses.
+- Option 1 - 子网掩码。
+- Option 3 - 网关地址。
+- Option 6 - DNS 服务器地址。
+- Option 15 - 域名。
+- Option 33 - 静态路由。
+- Option 42 - NTP 服务器地址。
+- Option 43 - 厂商特定信息。
+- Option 121 - 无类别静态路由。
+- Option 138 - CAPWAP 访问控制器地址。
 
-### DHCP Options
+### DHCP 选项 {#dhcp-options}
 
-The DHCP client has the possibility to set up options that are sent to the DHCP server, for example, hostname and MAC address. The syntax is the same as for DHCP server options.
+DHCP Client 可以设置发送给 DHCP Server 的选项，例如主机名和 MAC 地址。语法与 DHCP Server 选项相同。
 
-Currently, there are three variables that can be used in options:
+目前，选项中有三个变量可用：
 
-- HOSTNAME.
-- CLIENT\_MAC - client interface MAC address.
-- CLIENT\_DUID - client DUID of the router, same as used for the DHCPv6 client. In conformance with RFC4361.
+- HOSTNAME。
+- CLIENT\_MAC - 客户端接口 MAC 地址。
+- CLIENT\_DUID - 路由器的客户端 DUID，与 DHCPv6 客户端所用的相同。符合 RFC4361。
 
-DHCP client default options include these default options:
+DHCP Client 的默认选项包括以下内容：
 
-| Name | code | value |
+| 名称 | 代码 | 值 |
 | :-- | --: | :-- |
 | clientid\_duid | 61 | 0xff$(CLIENT\_DUID) |
 | clientid | 61 | 0x01$(CLIENT\_MAC) |
 | hostname | 12 | $(HOSTNAME) |
 
-### Properties
+### 属性 {#properties}
 
 | Property | Description |
 | :-- | :-- |
@@ -222,7 +222,7 @@ Now we can further extend the script, to check if the address already exists, an
 
 DHCP-client in RouterOS is capable of being a DHCPv6-client and DHCP-PD client. So it is able to get a prefix from the DHCP-PD server as well as the DHCPv6 stateful address from the DHCPv6 server.
 
-### Properties
+### Properties {#properties-1}
 
 | Property | Description |
 | :-- | :-- |
@@ -611,7 +611,7 @@ Flags: X - disabled, I - invalid, D - dynamic
 
 **Sub-menu:** `/ip/dhcp-server/network`
 
-## Properties
+## Properties {#properties-2}
 
 | Property | Description |
 | :-- | :-- |
@@ -674,7 +674,7 @@ The DHCP alert is not recommended on devices that are configured as DHCP clients
 
 **Sub-menu:** `/ip/dhcp-server/alert`
 
-## Properties
+## Properties {#properties-3}
 
 | Property | Description |
 | :-- | :-- |
@@ -695,7 +695,7 @@ The DHCP alert is not recommended on devices that are configured as DHCP clients
 | :-- | :-- |
 | **reset-alert**(*id*) | Clear all alerts on an interface |
 
-### DHCP Options
+### DHCP Options {#dhcp-options-1}
 
 **Sub-menu:** `/ip/dhcp-server/option`
 
@@ -791,7 +791,7 @@ Clients with a static lease will continue to receive their static address, even 
 
 :::
 
-#### **Properties**
+#### **Properties** {#properties-4}
 
 | Property | Description |
 | :-- | :-- |
@@ -1243,7 +1243,7 @@ The purpose of the DHCP relay is to act as a proxy between DHCP clients and the 
 
 DHCP relay does not choose a particular DHCP server in the DHCP-server list; it just sends the incoming request to all the listed servers.
 
-### Properties
+### Properties {#properties-5}
 
 | Property | Description |
 | :-- | :-- |
@@ -1399,7 +1399,7 @@ add action=dst-nat chain=dstnat dst-address=192.168.1.1 dst-port=67 in-interface
 
 DHCPv6 Relay in RouterOS acts as an intermediary that forwards DHCPv6 client solicitations received on a local interface to a remote DHCPv6 server. The relay adds a Hop‑By‑Hop option containing its own link‑local address, enabling the server to know the client’s network location. Responses from the server are returned to the relay, which removes the Hop‑By‑Hop option and delivers the reply to the originating client. This allows a single DHCPv6 server to service multiple subnets without being directly connected to each, while preserving proper address assignment and prefix delegation. The relay requires IPv6 forwarding to be enabled and appropriate firewall allowances for UDP ports 546 (client) and 547 (server).
 
-### Properties
+### Properties {#properties-6}
 
 | Property | Description |
 | :-- | :-- |

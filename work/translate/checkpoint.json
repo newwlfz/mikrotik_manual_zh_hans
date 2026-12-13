@@ -1,69 +1,62 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T200727Z-43db3d",
- "started_at": "2026-12-13T20:07:27.621Z",
- "started_ms": 1797192447621,
+ "run_id": "20261213T203843Z-878c63",
+ "started_at": "2026-12-13T20:38:43.568Z",
+ "started_ms": 1797194323568,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797193947621,
- "deadline": "2026-12-13T20:32:27.621Z",
+ "deadline_ms": 1797195823568,
+ "deadline": "2026-12-13T21:03:43.568Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T20:31:27.622Z",
- "stopped_ms": 1797193887622,
+ "finished_at": "2026-12-13T21:02:43.569Z",
+ "stopped_ms": 1797195763569,
  "elapsed_ms": 1440001,
  "headroom_ms": 59999,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "network-management/cloud/back-to-home.md",
-  "page_index": 35
+  "file_rel": "mobile-networking/lte-5g.md",
+  "page_index": 28
  },
  "completed": [
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/hardware/routerboard.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.24/hardware/routerboard.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/internet-of-things/modbus.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/management-tools/serial-console.md",
-  "docs-7.24/mobile-networking/bg77-modem-at-commands.md",
+  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/management-tools/winbox.md",
-  "docs-7.24/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
-  "docs-7.24/mobile-networking/ppp.md",
-  "docs-7.24/mobile-networking.md",
-  "docs-7.24/mobile-networking/mikrotik-connectivity.md",
-  "docs-7.24/mobile-networking/sms.md",
-  "docs-7.24/network-management/arp.md",
-  "docs-7.24/network-management/cloud/communication-mikrotik-cloud-servers.md",
-  "docs-7.24/network-management/cloud/file-share.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/network-management/cloud/back-to-home.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/network-management/cloud.md",
-  "docs-7.24/mobile-networking/lte-5g.md",
+  "docs-7.24/network-management/openflow.md",
+  "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/network-management/cloud/back-to-home.md"
+  "docs-7.24/mobile-networking/lte-5g.md"
  ],
- "completed_pages": 35,
+ "completed_pages": 28,
  "pending": {
-  "blocks": 54721,
+  "blocks": 54588,
   "titles": 1185,
   "labels": 313,
-  "descriptions": 874,
-  "pages": 3513,
-  "units": 57093,
+  "descriptions": 873,
+  "pages": 3512,
+  "units": 56959,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -78,10 +71,10 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 4813,
+    "blocks": 4680,
     "titles": 133,
     "sidebar_labels": 72,
-    "descriptions": 134
+    "descriptions": 133
    },
    "hardware": {
     "blocks": 13111,
@@ -23800,23 +23793,15 @@
    {
     "section": "docs-7.24",
     "path": "mobile-networking/lte-5g.md",
-    "blocks": 105,
+    "blocks": 29,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "network-management/cloud/back-to-home.md",
-    "blocks": 7,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "network-management/cloud.md",
-    "blocks": 29,
+    "blocks": 12,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -23824,7 +23809,7 @@
    {
     "section": "docs-7.24",
     "path": "network-management/dhcp.md",
-    "blocks": 227,
+    "blocks": 219,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23832,7 +23817,7 @@
    {
     "section": "docs-7.24",
     "path": "network-management/dns.md",
-    "blocks": 72,
+    "blocks": 63,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23840,7 +23825,7 @@
    {
     "section": "docs-7.24",
     "path": "network-management/openflow.md",
-    "blocks": 43,
+    "blocks": 27,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -28218,26 +28203,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 477,
-  "shard_entries": 10695,
-  "merged_entries": 10614
+  "shard_files": 482,
+  "shard_entries": 10822,
+  "merged_entries": 10741
  },
  "counts": {
-  "translated": 212,
-  "llm_translated": 205,
+  "translated": 133,
+  "llm_translated": 126,
   "tm_reused": 7,
-  "titles": 9,
-  "labels": 6,
+  "titles": 0,
+  "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T193119Z-e713c7",
+  "run_id": "20261213T200727Z-43db3d",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T19:31:19.183Z",
-  "finished_at": "2026-12-13T19:55:19.183Z",
+  "started_at": "2026-12-13T20:07:27.621Z",
+  "finished_at": "2026-12-13T20:31:27.622Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 248,
-  "tm_merged_entries": 10388
+  "translated": 212,
+  "tm_merged_entries": 10614
  }
 }
