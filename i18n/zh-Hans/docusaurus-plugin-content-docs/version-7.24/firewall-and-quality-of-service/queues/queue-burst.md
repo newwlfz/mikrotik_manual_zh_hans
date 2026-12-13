@@ -7,7 +7,7 @@ tags:
   - 'traffic-management'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-burst
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T11:39:08.886Z"
+translated_at: "2026-12-13T12:09:50.128Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -30,7 +30,7 @@ burst 机制很简单：如果允许 burst，则 **max-limit** 值会被 **burst
 
 ## 示例 {#example}
 
-Values: **limit-at=1M** , **max-limit=2M** , **burst-threshold=1500k** , **burst-limit=4M**
+值： **limit-at=1M** , **max-limit=2M** , **burst-threshold=1500k** , **burst-limit=4M**
 
 客户端将尝试下载两个 4MB（32Mb）的数据块，第一次下载从第 0 秒开始，第二次下载从第 17 秒开始。上一分钟没有流量经过。
 

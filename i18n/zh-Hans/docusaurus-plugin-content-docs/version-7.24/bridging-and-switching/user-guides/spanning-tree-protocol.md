@@ -7,7 +7,7 @@ tags:
   - 'rstp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/user-guides/spanning-tree-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T11:39:08.886Z"
+translated_at: "2026-12-13T12:09:50.128Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -132,12 +132,12 @@ STP 和快速 STP 广泛应用于许多网络，但由于 RSTP 的优势，几�
 
 创建网桥或向网桥添加端口时，RouterOS 会分配以下默认值：
 
-- Default bridge priority: **32768** / **0x8000**
-- Default bridge port path cost: **based on interface speed**
-- Default bridge port priority: **0x80**
-- BPDU message age increment: **1**
-- HelloTime: **2**
-- Default max message age: **20**
+- 默认 bridge priority：**32768** / **0x8000**
+- 默认 bridge port path cost：**基于接口速率**
+- 默认 bridge port priority：**0x80**
+- BPDU message age 增量：**1**
+- HelloTime：**2**
+- 默认 max message age：**20**
 
 网桥接口设置 `port-cost-mode` 会更改桥接端口的 `path-cost` 和 `internal-path-cost` 模式，并采用基于接口速率的自动值。该设置不会影响手动配置了 `path-cost` 或 `internal-path-cost` 属性的桥接端口。以下示例说明了特定数据速率对应的路径开销（中间速率按比例计算）：
 

@@ -1,15 +1,16 @@
 ---
-title: "CHR: Licensing"
-description: 'CHR offers four license levels—Free, P1 (Perpetual-1), P10 (Perpetual-10), and P-Unlimited—with trial periods available for paid options. Licenses are perpetual, tied to the CHR system ID, and require periodic renewal via MikroTik account server. Trial licenses can be upgraded before expiration, while expired instances'
+title: "CHR：授权"
+description: "CHR 提供四个许可证级别：Free、P1（Perpetual-1）、P10（Perpetual-10）和 P-Unlimited，付费选项可享试用期。许可证为永久有效，与 CHR 系统 ID 绑定，并需通过 MikroTik 账户服务器定期续期。试用许可证可在到期前升级，而已过期的实例"
 tags:
   - 'licensing'
   - 'chr'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/routeros-licensing/chr/chr-licensing
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T11:07:46.798Z"
+translated_at: "2026-12-13T12:09:50.128Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "CHR：授权"
 ---
 
 ## 概述 {#overview}
@@ -228,111 +229,111 @@ level: p1
 
 1. 如果没有预付费密钥，或不想使用它们，请点击 **Proceed to checkout**。
 
-### Payment Methods
+### 支付方式 {#payment-methods}
 
-You can pay using either:
+您可以使用以下任一方式付款：
 
-- Credit card (CC).
-- PayPal.
+- 信用卡 (CC)。
+- PayPal。
 
 ![Trial to Paid upgrade](/img/96c08bb88da550cb.png)
 
-## Upgrading a Perpetual License Level
+## 升级永久许可证等级 {#upgrading-a-perpetual-license-level}
 
-### Prerequisites
+### 前提条件 {#prerequisites}
 
-Before starting the upgrade, ensure you have:
+在开始升级前，请确保您已具备：
 
-- A valid MikroTik.com account (username and password).
-- The desired license level Prepaid key you want to acquire purchased.
+- 有效的 MikroTik.com 账户（用户名和密码）。
+- 已购买所需 license level 的 Prepaid key。
 
 :::warning
-If you want to upgrade a perpetual license to a higher level, transfer the existing license to another CHR instance first. This prevents the license from being lost during the upgrade process.
+如果要将永久许可证升级到更高级别，请先将现有许可证转移到另一个 CHR 实例。这样可以防止许可证在升级过程中丢失。
 :::
 
-You can upgrade your Cloud Hosted Router (CHR) **perpetual** license to a higher level. The following upgrades are supported:
+你可以将 Cloud Hosted Router（CHR）的 **perpetual** 许可证升级到更高等级。支持以下升级：
 
-- **P1 → P10** or **P1 → P-Unlimited**.
-- **P10 → P-Unlimited**.
+- **P1 → P10** 或 **P1 → P-Unlimited**。
+- **P10 → P-Unlimited**。
 
-When you purchase an upgrade at full price, your previous license remains available for use on your account.
+以全价购买升级后，原有许可证仍可在你的账户中使用。
 
 :::info
-The P-Unlimited (perpetual-unlimited) license is the highest tier available. It allows CHR to run indefinitely with no enforced limitations.
+P-Unlimited（perpetual-unlimited）许可证是当前可用的最高等级。它允许 CHR 无限期运行，且不受强制限制。
 :::
 
-### Upgrading the Paid Perpetual CHR License Level
+### 升级付费永久 CHR 许可证级别 {#upgrading-the-paid-perpetual-chr-license-level}
 
-1. Log in to your MikroTik account and navigate to **All CHR keys**.
-2. Select the CHR instance you want to upgrade.
-3. Click **Upgrade**.
+1. 登录 MikroTik 账户并前往 **All CHR keys**。
+2. 选择要升级的 CHR 实例。
+3. 点击 **Upgrade**。
 
     ![License Upgrade Level](/img/21542650d93ae02a.png)
 
-4. Choose the desired license level (P10 or P-Unlimited) and click **Upgrade**.
+4. 选择所需的许可证级别（P10 或 P-Unlimited），然后点击 **Upgrade**。
 
     ![License Upgrade Level Select target](/img/b39f329808146f9b.png)
 
-5. Select a payment option:
+5. 选择支付方式：
 
-- **Pay using Prepaid key** — if you have prepaid keys(s) available
+- **使用预付费密钥支付** — 如果您有可用的预付费密钥
 
     ![License Upgrade Level](/img/f36142266c66ad06.png)
 
-- **Proceed to checkout** — if you prefer to pay another way
+- **继续结账** — 如果您希望改用其他付款方式
 
     ![License Upgrade Level](/img/c7085a9318d31441.png)
 
-1. Choose your payment method:
+1. 选择支付方式：
 
-- Credit card (CC).
-- PayPal.
-    ![License Upgrade Level](/img/552157a8db4dc24d.png)
+- 信用卡（CC）。
+- PayPal。
+    ![许可证升级级别](/img/552157a8db4dc24d.png)
 
-1. Complete the payment process.
+1. 完成支付流程。
 
-Your CHR license will be upgraded to the selected level, and your previous license will remain available on your account for future use.
+您的 CHR 许可证将升级到所选级别，之前的许可证仍会保留在您的账户中，以备日后使用。
 
 :::warning
-You can upgrade to any license tier except *p-unlimited*. This tier represents the highest available level and cannot be upgraded further.
+除 *p-unlimited* 外，您可以升级到任何许可证层级。该层级代表可用的最高级别，无法再升级。
 :::
 
-## License Transfer
+## 许可证转移 {#license-transfer}
 
-Each Cloud Hosted Router (CHR) installation is tied directly to your MikroTik account. You can transfer a perpetual license to another CHR instance, provided both instances are registered under the **same** account.
+每个 Cloud Hosted Router (CHR) 安装都直接绑定到您的 MikroTik 账户。您可以将永久许可证转移到另一个 CHR 实例，前提是两个实例都注册在**同一**账户下。
 
-### Transfer Restrictions
+### 转移限制 {#transfer-restrictions}
 
-| License Type | Transferable? | Notes |
+| 许可证类型 | 是否可转移？ | 说明 |
 |---|---|---|
-| Perpetual license | Yes | Only to another CHR instance under the **same** account |
-| Prepaid key (purchased) | Yes | Can be transferred to a different account via "Transfer prepaid keys" |
-| Prepaid key (from Training) | No | These keys are not transferable |
+| 永久许可证 | 是 | 仅可转移到**同一**账户下的另一个 CHR 实例 |
+| 预付费密钥（已购买） | 是 | 可通过“Transfer prepaid keys”转移到其他账户 |
+| 预付费密钥（来自培训） | 否 | 这些密钥不可转移 |
 
 :::warning
-It is not possible to transfer the Perpetual license to an expired instance. To license an expired CHR instance a Prepaid key must be used.
+无法将永久许可证转移到已过期的实例。要为已过期的 CHR 实例授权，必须使用预付费密钥。
 :::
 
 :::info
-The instance from which the license was transferred will retain the same license level but with a **Limited upgrades** (expired) status. It will continue to operate at that license level, however, RouterOS upgrades will no longer be available.
+转移许可证所依据的实例将保留相同的许可证级别，但状态会变为 **Limited upgrades**（已过期）。该实例仍会以该许可证级别运行，但将无法再获得 RouterOS 升级。
 :::
 
-### Prerequisites: Required CHR Instances
+### 前提条件：所需的 CHR 实例 {#prerequisites-required-chr-instances}
 
-Before transferring a perpetual license, you must have:
+转移永久许可证之前，必须具备：
 
-- The original CHR instance with the license you want to transfer from.
-- A target CHR instance registered under the **same** MikroTik account.
+- 拥有要从中转移许可证的原始 CHR 实例。
+- 一个注册在 **同一** MikroTik 账户下的目标 CHR 实例。
 
-If you do not have a second CHR instance, create one first, then add it to your account.
+如果没有第二个 CHR 实例，请先创建一个，然后将其添加到您的账户。
 
-### Transferring a License
+### 转移许可证 {#transferring-a-license}
 
-Follow these steps to transfer your license:
+按照以下步骤转移许可证：
 
 1. **Register the new instance**
 
-  Register the new CHR instance under the same MikroTik account where your old CHR is registered. Use the CLI command:
+  将新的 CHR 实例注册到旧 CHR 所在的同一 MikroTik 账户下。使用以下 CLI 命令：
 
    ```
    /system/license/renew
@@ -340,70 +341,70 @@ Follow these steps to transfer your license:
 
 1. **Verify both instances appear in your account**
 
-   Confirm that both the old and new CHR machines are visible in the **All CHR keys** section of your MikroTik account.
+   确认旧 CHR 机器和新 CHR 机器在您的 MikroTik 账户的 **All CHR keys** 部分中均可见。
 
 2. **Initiate the transfer**
 
-- Go to your account's **All CHR keys** section.
+- 前往账户的 **All CHR keys** 部分。
 
     ![Transfer button location](/img/058eb33e404b299c.png)
 
-  - Click the **Transfer** button for the System ID you want to transfer.
+  - 对要转移的 System ID，点击 **Transfer** 按钮。
 
 1. **Select the target instance**
 
-   Choose the System ID you are transferring the license to from the list.
+   从列表中选择要将许可证转移到的 System ID。
 
    ![Select target instance](/img/65c83e778685e8ae.png)
 
 2. **Confirm the transfer**
 
-   Click **Transfer subscription** to complete the process.
+   单击 **Transfer subscription** 完成该过程。
 
    ![Confirm transfer](/img/d24a244f88c412dd.png)
 
-### Troubleshooting Transfer Errors
+### 转移错误故障排除 {#troubleshooting-transfer-errors}
 
-If you receive the error:
+如果收到以下错误：
 :::danger
 *"This key is not eligible for transfer as there is no other valid CHR key that could be upgraded to the license level of this key."*
 :::
-It means you don't have a CHR instance in Trial mode to receive the license.
+这意味着您的账户中没有处于试用模式的 CHR 实例来接收该许可证。
 
 :::tip
-**Solution:** Create a new CHR instance and add it to your account. Once added, you can transfer the existing license to the new instance.
+**解决方法：** 创建一个新的 CHR 实例并将其添加到您的账户。添加后，即可将现有许可证转移到该新实例。
 :::
 
-## License Renewal
+## 许可证续期 {#license-renewal}
 
-CHR licenses require periodic communication with the MikroTik license server to maintain license validity.
+CHR 许可需要定期与 MikroTik 许可服务器通信，以保持许可有效。
 
-In the **System > License** menu, the router displays two important timestamps:
+在 **System > License** 菜单中，路由器会显示两个重要的时间戳：
 
-- **next-renewal-at** — the next time the router will attempt to contact the MikroTik license server.
-- **deadline-at** — the latest time by which successful communication with the license server must occur.
+- **next-renewal-at** — 路由器下次尝试联系 MikroTik 许可服务器的时间。
+- **deadline-at** — 必须在此时间之前成功与许可服务器完成通信。
 
-The CHR instance communicates with the license server at:
+CHR 实例与许可服务器通信的地址为：
 
 `licence.mikrotik.com`
 
-### Renewal Process
+### 续订流程 {#renewal-process}
 
-- After the **next-renewal-at** time passes, the router attempts license renewal once every hour.
-- Renewal attempts continue until the server responds successfully.
+- **next-renewal-at** 时间过后，路由器每小时尝试续订许可证一次。
+- 续订尝试会持续进行，直到服务器成功响应。
 
-### License Expiration
+### 许可证过期 {#license-expiration}
 
-If the router cannot contact the license server before the **deadline-at** time:
+如果路由器在 **deadline-at** 时间之前无法联系许可证服务器：
 
-- The license enters an expired state.
-- RouterOS upgrades are no longer allowed.
-- Package changes (enable/disable/install/remove) are no longer allowed.
-- The router continues operating with the current license level.
+- 许可证进入过期状态。
+- 不再允许升级 RouterOS。
+- 不再允许更改软件包（启用/禁用/安装/移除）。
+- 路由器继续以当前许可证级别运行。
 
-### Successful Renewal
+### 成功续订 {#successful-renewal}
 
-After successful communication with the license server:
+与许可证服务器成功通信后：
 
-- The **next-renewal-at** timestamp is updated.
-- The **deadline-at** timestamp is updated.
+- **next-renewal-at** 时间戳会更新。
+- **deadline-at** 时间戳会更新。

@@ -1,6 +1,6 @@
 ---
-title: "Networking Fundamentals"
-description: 'This page introduces networking fundamentals in MikroTik RouterOS, covering the OSI and TCP/IP models, their layers, protocols, and Ethernet communication details including MAC addresses and frame forwarding types.'
+title: "网络基础"
+description: "本页介绍 MikroTik RouterOS 中的网络基础知识，涵盖 OSI 和 TCP/IP 模型及其分层、协议，以及 Ethernet 通信细节，包括 MAC 地址和帧转发类型。"
 tags:
   - 'osi'
   - 'fundamentals'
@@ -10,10 +10,11 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals
 captured_at: '2026-12-12T06:36:03.410Z'
 pagination_prev: null
-translated_at: "2026-12-13T11:07:46.798Z"
+translated_at: "2026-12-13T12:09:50.128Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "网络基础"
 ---
 
 计算机网络由许多不同的组件和协议协同工作而成。为了理解节点到节点通信是如何发生的，我们先来了解 **OSI 模型** 和 **TCP/IP 模型**。这两种模型都有助于直观展示节点之间的通信是如何进行的。
@@ -392,16 +393,16 @@ Note right of HostB: Established
 
 设想一下，当数据报的发送速度快于接收设备的处理能力时会发生什么。接收方会将其存储在称为缓冲区的内存中。但缓冲区空间并非无限，一旦超出其容量，接收方就会开始丢弃帧。所有被丢弃的帧都必须重新传输，这正是传输性能低下的原因。
 
-To address this problem, TCP uses a flow control protocol. The window mechanism is used to control the flow of the data. When a connection is established, the receiver specifies the window field in each TCP frame. Window size represents the amount of received data that the receiver is willing to store in the buffer. Window size (in bytes) is sent together with acknowledgments to the sender. So the size of the window controls how much information can be transmitted from one host to another without receiving an acknowledgment. The sender will send only the amount of bytes specified in window size and then will wait for acknowledgments with updated window size.
+为解决该问题，TCP 使用流量控制协议。窗口机制用于控制数据流。建立连接时，接收方会在每个 TCP 帧中指定窗口字段。窗口大小表示接收方愿意在缓冲区中存储的已接收数据量。窗口大小（以字节为单位）会随确认一起发送给发送方。因此，窗口大小决定了在未收到确认的情况下，可以从一台主机向另一台主机传输多少信息。发送方只发送窗口大小所指定的字节数，然后等待带有更新后窗口大小的确认。
 
-If the receiving application can process data as quickly as it arrives from the sender, then the receiver will send a positive window advertisement (increase the size of the window) with each acknowledgment. It works until the sender becomes faster than the receiver and incoming data will eventually fill the receiver's buffer, causing the receiver to advertise acknowledgment with a zero window. A sender that receives a zero window advertisement must stop transmit until it receives a positive window.  Let's take a look at the illustrated windowing process:
+如果接收端应用处理数据的速度能跟得上数据从发送方到达的速度，那么接收方会在每次确认时发送正的窗口通告（增大窗口大小）。这一机制会一直有效，直到发送方变得比接收方更快，传入的数据最终填满接收方的缓冲区，使接收方通告带零窗口的确认。收到零窗口通告的发送方必须停止传输，直到收到正的窗口。下面来看图示的窗口过程：
 
-1. The **HostA** starts to transmit with a window size of 1000, one 1000byte frame is transmitted.
-2. Receiver **HostB** returns **ACK** with window size to increase to 2000.
-3. The **HostA** receives **ACK** and transmits two frames (1000 bytes each).
-4. After that, the receiver advertises an initial window size to 3000. Now sender transmits three frames and waits for an acknowledgement.
-5. The first three segments fill the receiver's buffer faster than the receiving application can process the data, so the advertised window size reaches zero indicating that it is necessary to wait before further transmission is possible.
-6. The size of the window and how fast to increase or decrease the window size is available in various TCP congestion avoidance algorithms such as Reno, Vegas, Tahoe, etc.
+1. **HostA** 以窗口大小 1000 开始传输，发送一个 1000 字节的帧。
+2. 接收方 **HostB** 返回 **ACK**，并将窗口大小增大到 2000。
+3. **HostA** 收到 **ACK** 后，传输两个帧（每个 1000 字节）。
+4. 之后，接收方通告初始窗口大小为 3000。此时发送方传输三个帧，并等待确认。
+5. 前三个段填充接收方缓冲区的速度快于接收端应用处理数据的速度，因此通告的窗口大小降至零，表示在继续传输之前必须等待。
+6. 窗口大小以及窗口增大或减小的速度，可在各种 TCP 拥塞避免算法（如 Reno、Vegas、Tahoe 等）中了解。
 
 ```mermaid
 sequenceDiagram
@@ -425,10 +426,10 @@ When the data transmission is complete and the host wants to terminate the conne
 
 **Four-way** termination process:
 
-1. The **HostA**, who needs to terminate the connection, sends a special message with the **FIN** flag, indicating that it has finished sending the data.
-2. The **HostB**, who receives the **FIN** segment, does not terminate the connection but enters into a "passive close" (CLOSE\_WAIT) state and sends the **ACK** for the **FIN** back to the **HostA**. If **HostB** does not have any data to transmit to the **HostA** it will also send the **FIN** message. Now the **HostB** enters into LAST\_ACK state. At this point it will no longer accept data from **HostA**, but can continue to transmit data.
-3. When the **HostA** receives the last **FIN** from the **HostB**, it enters a (TIME\_WAIT) state, and sends an **ACK** back to the **HostB**.
-4. **HostB** gets the **ACK** from the **HostA** and connection is terminated.
+1. 需要终止连接的 **HostA** 发送带有 **FIN** 标志的特殊报文，表示其已完成数据发送。
+2. 接收到 **FIN** 报文段的 **HostB** 不会终止连接，而是进入“被动关闭”（CLOSE\_WAIT）状态，并将针对该 **FIN** 的 **ACK** 发回 **HostA**。如果 **HostB** 没有要向 **HostA** 发送的数据，它也会发送 **FIN** 报文。此时 **HostB** 进入 LAST\_ACK 状态。此时它不再接受来自 **HostA** 的数据，但仍可继续发送数据。
+3. 当 **HostA** 收到来自 **HostB** 的最后一个 **FIN** 时，会进入 TIME\_WAIT 状态，并向 **HostB** 发回 **ACK**。
+4. **HostB** 收到来自 **HostA** 的 **ACK** 后，连接即被终止。
 
 ```mermaid
 sequenceDiagram
@@ -441,7 +442,7 @@ Note right of HostB: LAST_ACK
 Note right of HostB: Terminated
 ```
 
-## See more
+## 另请参阅 {#see-more}
 
-- [RFC 6890](https://tools.ietf.org/html/rfc6890) - list of all reserved IPv4 and IPv6 address ranges
+- [RFC 6890](https://tools.ietf.org/html/rfc6890) - 所有保留的 IPv4 和 IPv6 地址范围列表
 - [RFC 3069](https://tools.ietf.org/html/rfc3069)
