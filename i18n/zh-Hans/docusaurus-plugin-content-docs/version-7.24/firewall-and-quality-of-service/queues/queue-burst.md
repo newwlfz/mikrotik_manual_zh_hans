@@ -1,16 +1,17 @@
 ---
-title: "Queue Burst"
-description: 'Queue Burst feature allows temporary bandwidth bursts beyond configured limits when average traffic stays below a threshold, using burst-limit and burst-time parameters to control the burst duration and size.'
+title: "队列突发"
+description: "当平均流量低于阈值时，Queue Burst 功能允许临时突发超过配置限制的带宽，并使用 burst-limit 和 burst-time 参数控制突发的持续时间和大小。"
 tags:
   - 'queue-burst'
   - 'qos'
   - 'traffic-management'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-burst
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:12:36.587Z"
+translated_at: "2026-12-13T08:43:16.703Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "队列突发"
 ---
 
 ## 简介 {#introduction}
@@ -84,68 +85,68 @@ Values: **limit-at=1M** , **max-limit=2M** , **burst-threshold=1500k** , **burst
 
 如果将 burst-time 减小到 8 秒，可以看到在这种情况下，突发只出现在下载开始时。平均速率每 1/16 个 burst time 计算一次，因此本例中每 0.5 秒计算一次。
 
-| Time | average-rate | burst | actual-rate |
+| 时间 | average-rate | burst | actual-rate |
 | --: | :-- | :-- | :-- |
-| 0 | (0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0)/8=0Kbps | average-rate < burst-threshold → Burst is allowed | 4Mbps (2Mb per 0.5s) |
-| 0.5 | (0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+2)/8=250Kbps | average-rate < burst-threshold → Burst is allowed | 4Mbps (2Mb per 0.5s) |
-| 1 | (0+0+0+0+0+0+0+0+0+0+0+0+0+0+2+2)/8=500Kbps | average-rate < burst-threshold → Burst is allowed | 4Mbps (2Mb per 0.5s) |
-| 1.5 | (0+0+0+0+0+0+0+0+0+0+0+0+0+2+2+2)/8=750Kbps | average-rate < burst-threshold → Burst is allowed | 4Mbps (2Mb per 0.5s) |
-| 2 | (0+0+0+0+0+0+0+0+0+0+0+0+2+2+2+2)/8=1000Kbps | average-rate < burst-threshold → Burst is allowed | 4Mbps (2Mb per 0.5s) |
-| 2.5 | (0+0+0+0+0+0+0+0+0+0+0+2+2+2+2+2)/8=1250Kbps | average-rate < burst-threshold → Burst is allowed | 4Mbps (2Mb per 0.5s) |
-| 3 | (0+0+0+0+0+0+0+0+0+0+2+2+2+2+2+2)/8=1500Kbps | average-rate = burst-threshold → Burst is **not** allowed | **2Mbps** (1Mb per 0.5s) |
-| 3.5 | (0+0+0+0+0+0+0+0+0+2+2+2+2+2+2+1)/8=1625Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 4 | (0+0+0+0+0+0+0+0+2+2+2+2+2+2+1+1)/8=1750Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 4.5 | (0+0+0+0+0+0+0+2+2+2+2+2+2+1+1+1)/8=1875Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 5 | (0+0+0+0+0+0+2+2+2+2+2+2+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 5.5 | (0+0+0+0+0+2+2+2+2+2+2+1+1+1+1+1)/8=2125Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 6 | (0+0+0+0+2+2+2+2+2+2+1+1+1+1+1+1)/8=2250Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 6.5 | (0+0+0+2+2+2+2+2+2+1+1+1+1+1+1+1)/8=2375Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 7 | (0+0+2+2+2+2+2+2+1+1+1+1+1+1+1+1)/8=2500Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 7.5 | (0+2+2+2+2+2+2+1+1+1+1+1+1+1+1+1)/8=2625Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 8 | (2+2+2+2+2+2+1+1+1+1+1+1+1+1+1+1)/8=2750Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 8.5 | (2+2+2+2+2+1+1+1+1+1+1+1+1+1+1+1)/8=2625Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 9 | (2+2+2+2+1+1+1+1+1+1+1+1+1+1+1+1)/8=2500Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 9.5 | (2+2+2+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2375Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 10 | (2+2+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2250Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 10.5 | (2+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2125Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 11 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 11.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 12 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 12.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 13 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | **0Mbps** (0Mb per 0.5s) |
-| 13.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+0)/8=1875Kbps | average-rate > burst-threshold → Burst is not allowed | 0Mbps (0Mb per 0.5s) |
-| 14 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+0+0)/8=1750Kbps | average-rate > burst-threshold → Burst is not allowed | 0Mbps (0Mb per 0.5s) |
-| 14.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+0+0+0)/8=1625Kbps | average-rate > burst-threshold → Burst is not allowed | 0Mbps (0Mb per 0.5s) |
-| 15 | (1+1+1+1+1+1+1+1+1+1+1+1+0+0+0+0)/8=1500Kbps | average-rate > burst-threshold → Burst is not allowed | 0Mbps (0Mb per 0.5s) |
-| 15.5 | (1+1+1+1+1+1+1+1+1+1+1+0+0+0+0+0)/8=1375Kbps | average-rate < burst-threshold → Burst **is** allowed | 0Mbps (0Mb per 0.5s) |
-| 16 | (1+1+1+1+1+1+1+1+1+1+0+0+0+0+0+0)/8=1250Kbps | average-rate < burst-threshold → Burst is allowed | 0Mbps (0Mb per 0.5s) |
-| 16.5 | (1+1+1+1+1+1+1+1+1+0+0+0+0+0+0+0)/8=1125Kbps | average-rate < burst-threshold → Burst is allowed | 0Mbps (0Mb per 0.5s) |
-| 17 | (1+1+1+1+1+1+1+1+0+0+0+0+0+0+0+0)/8=1000Kbps | average-rate < burst-threshold → Burst is allowed | **2Mbps** (1Mb per 0.5s) |
-| 17.5 | (1+1+1+1+1+1+1+0+0+0+0+0+0+0+0+1)/8=1000Kbps | average-rate < burst-threshold → Burst is allowed | **4Mbps** (2Mb per 0.5s) |
-| 18 | (1+1+1+1+1+1+0+0+0+0+0+0+0+0+1+2)/8=1125Kbps | average-rate < burst-threshold → Burst is allowed | 4Mbps (2Mb per 0.5s) |
-| 18.5 | (1+1+1+1+1+0+0+0+0+0+0+0+0+1+2+2)/8=1250Kbps | average-rate < burst-threshold → Burst is allowed | 4Mbps (2Mb per 0.5s) |
-| 19 | (1+1+1+1+0+0+0+0+0+0+0+0+1+2+2+2)/8=1375Kbps | average-rate < burst-threshold → Burst is allowed | 4Mbps (2Mb per 0.5s) |
-| 19.5 | (1+1+1+0+0+0+0+0+0+0+0+1+2+2+2+2)/8=1500Kbps | average-rate = burst-threshold → Burst is **not** allowed | 2Mbps (1Mb per 0.5s) |
-| 20 | (1+1+0+0+0+0+0+0+0+0+1+2+2+2+2+1)/8=1500Kbps | average-rate = burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 20.5 | (1+0+0+0+0+0+0+0+0+1+2+2+2+2+1+1)/8=1500Kbps | average-rate = burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 21 | (0+0+0+0+0+0+0+0+1+2+2+2+2+1+1+1)/8=1500Kbps | average-rate = burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 21.5 | (0+0+0+0+0+0+0+1+2+2+2+2+1+1+1+1)/8=1625Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 22 | (0+0+0+0+0+0+1+2+2+2+2+1+1+1+1+1)/8=1750Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 22.5 | (0+0+0+0+0+1+2+2+2+2+1+1+1+1+1+1)/8=1875Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 23 | (0+0+0+0+1+2+2+2+2+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 23.5 | (0+0+0+1+2+2+2+2+1+1+1+1+1+1+1+1)/8=2125Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 24 | (0+0+1+2+2+2+2+1+1+1+1+1+1+1+1+1)/8=2250Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 24.5 | (0+1+2+2+2+2+1+1+1+1+1+1+1+1+1+1)/8=2375Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 25 | (1+2+2+2+2+1+1+1+1+1+1+1+1+1+1+1)/8=2500Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 25.5 | (2+2+2+2+1+1+1+1+1+1+1+1+1+1+1+1)/8=2500Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 26 | (2+2+2+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2375Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 26.5 | (2+2+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2250Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 27 | (2+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2125Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 27.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 28 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 28.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 29 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 29.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 30 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 2Mbps (1Mb per 0.5s) |
-| 30.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → Burst is not allowed | 0Mbps (0Mb per 0.5s) |
-| 31 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+0)/8=1875Kbps | average-rate > burst-threshold → Burst is not allowed | 0Mbps (0Mb per 0.5s) |
+| 0 | (0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0)/8=0Kbps | average-rate < burst-threshold → 允许突发 | 4Mbps（每 0.5s 2Mb） |
+| 0.5 | (0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+2)/8=250Kbps | average-rate < burst-threshold → 允许突发 | 4Mbps（每 0.5s 2Mb） |
+| 1 | (0+0+0+0+0+0+0+0+0+0+0+0+0+0+2+2)/8=500Kbps | average-rate < burst-threshold → 允许突发 | 4Mbps（每 0.5s 2Mb） |
+| 1.5 | (0+0+0+0+0+0+0+0+0+0+0+0+0+2+2+2)/8=750Kbps | average-rate < burst-threshold → 允许突发 | 4Mbps（每 0.5s 2Mb） |
+| 2 | (0+0+0+0+0+0+0+0+0+0+0+0+2+2+2+2)/8=1000Kbps | average-rate < burst-threshold → 允许突发 | 4Mbps（每 0.5s 2Mb） |
+| 2.5 | (0+0+0+0+0+0+0+0+0+0+0+2+2+2+2+2)/8=1250Kbps | average-rate < burst-threshold → 允许突发 | 4Mbps（每 0.5s 2Mb） |
+| 3 | (0+0+0+0+0+0+0+0+0+0+2+2+2+2+2+2)/8=1500Kbps | average-rate = burst-threshold → **不**允许突发 | **2Mbps**（每 0.5s 1Mb） |
+| 3.5 | (0+0+0+0+0+0+0+0+0+2+2+2+2+2+2+1)/8=1625Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 4 | (0+0+0+0+0+0+0+0+2+2+2+2+2+2+1+1)/8=1750Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 4.5 | (0+0+0+0+0+0+0+2+2+2+2+2+2+1+1+1)/8=1875Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 5 | (0+0+0+0+0+0+2+2+2+2+2+2+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 5.5 | (0+0+0+0+0+2+2+2+2+2+2+1+1+1+1+1)/8=2125Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 6 | (0+0+0+0+2+2+2+2+2+2+1+1+1+1+1+1)/8=2250Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 6.5 | (0+0+0+2+2+2+2+2+2+1+1+1+1+1+1+1)/8=2375Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 7 | (0+0+2+2+2+2+2+2+1+1+1+1+1+1+1+1)/8=2500Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 7.5 | (0+2+2+2+2+2+2+1+1+1+1+1+1+1+1+1)/8=2625Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 8 | (2+2+2+2+2+2+1+1+1+1+1+1+1+1+1+1)/8=2750Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 8.5 | (2+2+2+2+2+1+1+1+1+1+1+1+1+1+1+1)/8=2625Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 9 | (2+2+2+2+1+1+1+1+1+1+1+1+1+1+1+1)/8=2500Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 9.5 | (2+2+2+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2375Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 10 | (2+2+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2250Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 10.5 | (2+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2125Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 11 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 11.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 12 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 12.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 13 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | **0Mbps**（每 0.5s 0Mb） |
+| 13.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+0)/8=1875Kbps | average-rate > burst-threshold → 不允许突发 | 0Mbps（每 0.5s 0Mb） |
+| 14 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+0+0)/8=1750Kbps | average-rate > burst-threshold → 不允许突发 | 0Mbps（每 0.5s 0Mb） |
+| 14.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+0+0+0)/8=1625Kbps | average-rate > burst-threshold → 不允许突发 | 0Mbps（每 0.5s 0Mb） |
+| 15 | (1+1+1+1+1+1+1+1+1+1+1+1+0+0+0+0)/8=1500Kbps | average-rate > burst-threshold → 不允许突发 | 0Mbps（每 0.5s 0Mb） |
+| 15.5 | (1+1+1+1+1+1+1+1+1+1+1+0+0+0+0+0)/8=1375Kbps | average-rate < burst-threshold → **允许**突发 | 0Mbps（每 0.5s 0Mb） |
+| 16 | (1+1+1+1+1+1+1+1+1+1+0+0+0+0+0+0)/8=1250Kbps | average-rate < burst-threshold → 允许突发 | 0Mbps（每 0.5s 0Mb） |
+| 16.5 | (1+1+1+1+1+1+1+1+1+0+0+0+0+0+0+0)/8=1125Kbps | average-rate < burst-threshold → 允许突发 | 0Mbps（每 0.5s 0Mb） |
+| 17 | (1+1+1+1+1+1+1+1+0+0+0+0+0+0+0+0)/8=1000Kbps | average-rate < burst-threshold → 允许突发 | **2Mbps**（每 0.5s 1Mb） |
+| 17.5 | (1+1+1+1+1+1+1+0+0+0+0+0+0+0+0+1)/8=1000Kbps | average-rate < burst-threshold → 允许突发 | **4Mbps**（每 0.5s 2Mb） |
+| 18 | (1+1+1+1+1+1+0+0+0+0+0+0+0+0+1+2)/8=1125Kbps | average-rate < burst-threshold → 允许突发 | 4Mbps（每 0.5s 2Mb） |
+| 18.5 | (1+1+1+1+1+0+0+0+0+0+0+0+0+1+2+2)/8=1250Kbps | average-rate < burst-threshold → 允许突发 | 4Mbps（每 0.5s 2Mb） |
+| 19 | (1+1+1+1+0+0+0+0+0+0+0+0+1+2+2+2)/8=1375Kbps | average-rate < burst-threshold → 允许突发 | 4Mbps（每 0.5s 2Mb） |
+| 19.5 | (1+1+1+0+0+0+0+0+0+0+0+1+2+2+2+2)/8=1500Kbps | average-rate = burst-threshold → **不**允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 20 | (1+1+0+0+0+0+0+0+0+0+1+2+2+2+2+1)/8=1500Kbps | average-rate = burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 20.5 | (1+0+0+0+0+0+0+0+0+1+2+2+2+2+1+1)/8=1500Kbps | average-rate = burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 21 | (0+0+0+0+0+0+0+0+1+2+2+2+2+1+1+1)/8=1500Kbps | average-rate = burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 21.5 | (0+0+0+0+0+0+0+1+2+2+2+2+1+1+1+1)/8=1625Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 22 | (0+0+0+0+0+0+1+2+2+2+2+1+1+1+1+1)/8=1750Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 22.5 | (0+0+0+0+0+1+2+2+2+2+1+1+1+1+1+1)/8=1875Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 23 | (0+0+0+0+1+2+2+2+2+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 23.5 | (0+0+0+1+2+2+2+2+1+1+1+1+1+1+1+1)/8=2125Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 24 | (0+0+1+2+2+2+2+1+1+1+1+1+1+1+1+1)/8=2250Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 24.5 | (0+1+2+2+2+2+1+1+1+1+1+1+1+1+1+1)/8=2375Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 25 | (1+2+2+2+2+1+1+1+1+1+1+1+1+1+1+1)/8=2500Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 25.5 | (2+2+2+2+1+1+1+1+1+1+1+1+1+1+1+1)/8=2500Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 26 | (2+2+2+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2375Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 26.5 | (2+2+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2250Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 27 | (2+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2125Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 27.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 28 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 28.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 29 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 29.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 30 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 2Mbps（每 0.5s 1Mb） |
+| 30.5 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+1)/8=2000Kbps | average-rate > burst-threshold → 不允许突发 | 0Mbps（每 0.5s 0Mb） |
+| 31 | (1+1+1+1+1+1+1+1+1+1+1+1+1+1+1+0)/8=1875Kbps | average-rate > burst-threshold → 不允许突发 | 0Mbps（每 0.5s 0Mb） |

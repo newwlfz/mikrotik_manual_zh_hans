@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-13T08:49:46.833Z","entries":{"docs-7.24\u0000:::warning The connection is FastTracked until a connection is closed, timed out or the router is rebooted. :::":":::warning\n在连接关闭、超时或路由器重启之前，该连接会一直处于 FastTracked 状态。\n:::"}}

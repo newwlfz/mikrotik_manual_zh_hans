@@ -1,16 +1,17 @@
 ---
-title: "Queues"
-description: 'This page introduces MikroTik RouterOS queueing and bandwidth management, covering HTB, PCQ, burst behavior, and queue types for traffic shaping. It explains how to configure simple and advanced queues using `/queue/simple` and `/queue/tree`, with details on rate limiting principles, CIR/MIR definitions, and warnings about queue order and target matching.'
+title: "队列"
+description: "本页介绍 MikroTik RouterOS 的队列与带宽管理，涵盖 HTB、PCQ、突发行为以及用于流量整形的队列类型。说明如何使用 `/queue/simple` 和 `/queue/tree` 配置简单队列和高级队列，并详细介绍限速原理、CIR/MIR 的定义，以及有关队列顺序和目标匹配的注意事项。"
 tags:
   - 'queues'
   - 'htb'
   - 'qos'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:12:36.587Z"
+translated_at: "2026-12-13T08:43:16.703Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "队列"
 ---
 
 本节介绍 RouterOS 的队列和带宽管理。可使用本节配置 HTB、PCQ、突发行为、队列大小以及用于流量整形的队列类型。
@@ -107,7 +108,7 @@ Simple queue 的 target 根据 src 和 dst 地址匹配数据包。如果 src �
 - **burst-time**（*TIME/TIME*）：用于计算平均上传/下载数据速率的时间段，以秒为单位。（这不是实际突发的时间。）
 - **burst-threshold**（*NUMBER/NUMBER*）：当平均数据速率低于此值时，允许突发；一旦平均数据速率达到此值，即禁止突发。（基本上这是突发的开/关切换。）为获得最佳突发行为，此值应高于 **limit-at** 值并低于 **max-limit** 值。
 
-And corresponding options for *global-total* HTB queue:
+*global-total* HTB 队列对应的选项如下：
 
 - **total-queue** (*SOMETHING/SOMETHING*): corresponds to **queue**.
 - **total-limit-at** (*NUMBER/NUMBER*): corresponds to **limit-at**.
@@ -116,62 +117,62 @@ And corresponding options for *global-total* HTB queue:
 - **total-burst-time** (*TIME/TIME*): corresponds to **burst-time**.
 - **total-burst-threshold** (*NUMBER/NUMBER*): corresponds to **burst-threshold**.
 
-Good practice suggests that:
+建议遵循以下做法：
 
-Sum of children's limit-at values must be less than or equal to max-limit of the parent. Every child's max-limit must be less than max-limit of the parent. This way you will leave some traffic for the other child queues, and they will be able to get traffic without fighting for it with other child queues.
+各子队列的 limit-at 之和必须小于或等于父队列的 max-limit。每个子队列的 max-limit 必须小于父队列的 max-limit。这样可为其他子队列保留一部分流量，使其无需与其他子队列争抢即可获得流量。
 
-#### Statistics
+#### 统计信息 {#statistics}
 
-- **rate** (read-only/read-only) : Average queue passing data rate in bytes per second.
-- **packet-rate** (read-only/read-only) : Average queue passing data rate in packets per second.
-- **bytes** (read-only/read-only) : Number of bytes processed by this queue.
-- **packets** (read-only/read-only) : Number of packets processed by this queue.
-- **queued-bytes** (read-only/read-only) : Number of bytes waiting in the queue.
-- **queued-packets** (read-only/read-only) : Number of packets waiting in the queue.
-- **dropped** (read-only/read-only) : Number of dropped packets.
-- **borrows** (read-only/read-only) : Packets that passed queue over its "limit-at" value (and were unused and taken away from other queues).
-- **lends** (read-only/read-only) : Packets that passed queue below its "limit-at" value OR if queue is a parent - sum of all child borrowed packets.
-- **pcq-queues** (read-only/read-only) : Number of PCQ substreams, if queue type is PCQ.
+- **rate** (read-only/read-only)：队列的平均通过速率，单位为字节每秒。
+- **packet-rate** (read-only/read-only)：队列的平均通过速率，单位为数据包每秒。
+- **bytes** (read-only/read-only)：该队列已处理的字节数。
+- **packets** (read-only/read-only)：该队列已处理的数据包数。
+- **queued-bytes** (read-only/read-only)：队列中等待的字节数。
+- **queued-packets** (read-only/read-only)：队列中等待的数据包数。
+- **dropped** (read-only/read-only)：已丢弃的数据包数。
+- **borrows** (read-only/read-only)：以超过 “limit-at” 值通过队列的数据包（这些数据包未被使用，并从其他队列中取走）。
+- **lends** (read-only/read-only)：以低于 “limit-at” 值通过队列的数据包；若该队列为父队列，则为所有子队列借用数据包之和。
+- **pcq-queues** (read-only/read-only)：PCQ 子流数量（当队列类型为 PCQ 时）。
 
-And corresponding options for *global-total* HTB queue:
+以及 *global-total* HTB 队列的对应选项：
 
-- **total-rate** (read-only): corresponds to *rate*.
-- **total-packet-rate** (read-only): corresponds to *packet-rate*.
-- **total-bytes** (read-only): corresponds to *bytes*.
-- **total-packets** (read-only): corresponds to *packets*.
-- **total-queued-bytes** (read-only): corresponds to *queued-bytes*.
-- **total-queued-packets** (read-only): corresponds to *queued-packets*.
-- **total-dropped** (read-only): corresponds to *dropped*.
-- **total-lends** (read-only): corresponds to *lends*.
-- **total-borrows** (read-only): corresponds to *borrows*.
-- **total-pcq-queues** (read-only): corresponds to *pcq-queues*.
+- **total-rate** (read-only)：对应 *rate*。
+- **total-packet-rate** (read-only)：对应 *packet-rate*。
+- **total-bytes** (read-only)：对应 *bytes*。
+- **total-packets** (read-only)：对应 *packets*。
+- **total-queued-bytes** (read-only)：对应 *queued-bytes*。
+- **total-queued-packets** (read-only)：对应 *queued-packets*。
+- **total-dropped** (read-only)：对应 *dropped*。
+- **total-lends** (read-only)：对应 *lends*。
+- **total-borrows** (read-only)：对应 *borrows*。
+- **total-pcq-queues** (read-only)：对应 *pcq-queues*。
 
-### Configuration example
+### 配置示例 {#configuration-example}
 
-In the following example, we have one SOHO device with two connected units PC and Server.
+在以下示例中，有一台 SOHO 设备，连接了 PC 和服务器两台设备。
 
 ![](/img/df7f01e5e41c5241.jpg)
 
-We have a 15 Mbps connection available from an ISP in this case. We want to be sure the server receives enough traffic, so we will configure a simple queue with a *limit-at* parameter to guarantee the server receives 5Mbps:
+此场景中，ISP 提供了 15 Mbps 的可用连接。为确保服务器获得足够的流量，需配置一个带 *limit-at* 参数的简单队列，以保证服务器获得 5 Mbps：
 
 ```ros
 /queue/simple
 add limit-at=5M/5M max-limit=15M/15M name=queue1 target=192.168.88.251/32
 ```
 
-That is all. The server will get 5 Mbps of traffic rate regardless of other traffic flows. If you are using the default configuration, be sure the FastTrack rule is disabled for this particular traffic, otherwise, it will bypass Simple Queues and they will not work.
+以上即为全部配置。无论其他流量如何，服务器的流量速率都将保持在 5 Mbps。如果使用默认配置，请确保针对此特定流量禁用 FastTrack 规则，否则流量会绕过 Simple Queues，导致队列无法生效。
 
-## Queue Tree
+## 队列树 {#queue-tree}
 
-**Sub-menu:** `/queue/tree`
+**子菜单：** `/queue/tree`
 
-The queue tree creates only a one-directional queue in one of the HTBs. It is also the only way to add a queue on a separate interface. This way it is possible to ease mangle configuration - you don't need separate marks for download and upload - only the upload will get to the Public interface and only the download will get to a Private interface. The main difference from Simple Queues is that the Queue tree is not ordered - all traffic passes it together.
+队列树只会在其中一个 HTB 中创建单向队列。它也是在独立接口上添加队列的唯一方式。这样可以简化 Mangle 配置：无需为下载和上传分别设置标记，只有上传流量会进入公网接口，只有下载流量会进入私网接口。与简单队列的主要区别在于，队列树不进行排序，所有流量会一并通过它。
 
-### Configuration example
+### 配置示例 {#configuration-example-1}
 
-In the following example, we will mark all the packets coming from preconfigured *in-interface-list=LAN* and will limit the traffic with a queue tree based on these packet marks.
+在以下示例中，将标记所有来自预配置 *in-interface-list=LAN* 的数据包，并使用基于这些数据包标记的队列树限制流量。
 
-Let's create a firewall address-list:
+创建防火墙 address-list：
 
 ```ros
 [admin@MikroTik] > /ip/firewall/address-list
@@ -197,21 +198,21 @@ Flags: X - disabled, D - dynamic
 
 ```
 
-Mark packets with firewall mangle facility:
+使用防火墙 mangle 功能标记数据包：
 
 ```ros
 [admin@MikroTik] > /ip/firewall/mangle
 add action=mark-packet chain=forward dst-address-list=Youtube in-interface-list=LAN new-packet-mark=pmark-Youtube passthrough=yes
 ```
 
-Configure the queue tree based on previously marked packets:
+基于先前标记的数据包配置队列树：
 
 ```ros
 [admin@MikroTik] /queue/tree
 add max-limit=5M name=Limiting-Youtube packet-mark=pmark-Youtube parent=global
 ```
 
-Check Queue tree stats to be sure traffic is matched:
+检查 Queue tree 统计信息，确保流量已匹配：
 
 ```ros
 [admin@MikroTik] > queue tree print stats
@@ -219,13 +220,13 @@ Flags: X - disabled, I - invalid
  0   name="Limiting-Youtube" parent=global packet-mark=pmark-Youtube rate=0 packet-rate=0 queued-bytes=0 queued-packets=0 bytes=67887 packets=355 dropped=0 
 ```
 
-## Queue Types
+## 队列类型 {#queue-types}
 
-**Sub-menu:** `/queue/type`
+**子菜单：** `/queue/type`
 
-This sub-menu lists by default created queue types and allows the addition of new user-specific ones.
+该子菜单列出默认创建的队列类型，并允许添加新的用户自定义队列类型。
 
-By default, RouterOS creates the following pre-defined queue types:
+默认情况下，RouterOS 会创建以下预定义队列类型：
 
 ```ros
 [admin@MikroTik] > /queue/type/print
@@ -253,140 +254,138 @@ Flags: * - default
  9 * name="default-small" kind=pfifo pfifo-limit=10
 ```
 
-All MikroTik products have the default queue type "**only-hardware-queue"** with "kind=none". "only-hardware-queue" leaves the interface with only a hardware transmit descriptor ring buffer which acts as a queue in itself. Usually, at least 100 packets can be queued for transmit in the transmit descriptor ring buffer. Transmit descriptor ring buffer size and the number of packets that can be queued in it vary for different types of ethernet MACs. Having no software queue is especially beneficial on SMP systems because it removes the requirement to synchronize access to it from different CPUs/cores which is resource-intensive. Having the possibility to set "only-hardware-queue" requires support in an ethernet driver so it is available only for some ethernet interfaces mostly found on RouterBOARDs.
+所有 MikroTik 产品均具有默认队列类型 "**only-hardware-queue"**，并带有 "kind=none"。"only-hardware-queue" 使接口仅保留一个硬件发送描述符环形缓冲区，该缓冲区本身即充当队列。通常，发送描述符环形缓冲区中至少可将 100 个数据包排队等待发送。发送描述符环形缓冲区的大小以及可在其中排队的数据包数量因以太网 MAC 类型而异。在 SMP 系统上，没有软件队列尤其有利，因为这样就无需同步不同 CPU/核心对它的访问，而这是资源消耗很大的操作。要设置 "only-hardware-queue"，需要以太网驱动提供支持，因此该队列类型仅适用于某些以太网接口，这些接口大多位于 RouterBOARD 上。
 
-A **"multi-queue-ethernet-default"** can be beneficial on SMP systems with ethernet interfaces that have support for multiple transmit queues and have Linux driver support for multiple transmit queues. By having one software queue for each hardware queue there might be less time spent on synchronizing access to them.
+在 SMP 系统上，如果以太网接口支持多个发送队列，并且 Linux 驱动也支持多个发送队列，那么 **"multi-queue-ethernet-default"** 可能是有益的。通过为每个硬件队列设置一个软件队列，用于同步访问它们的时间可能会减少。
 
 :::warning
-The improvement from only-hardware-queue and multi-queue-ethernet-default is present only when there is no `/queue/tree` entry with a particular interface as a parent.
-
+仅当不存在以特定接口为父级的 `/queue/tree` 条目时，only-hardware-queue 和 multi-queue-ethernet-default 带来的改进才会生效。
 :::
 
 ### Kinds
 
-Queue kinds are packet processing algorithms. Kind describes which packet will be transmitted next in the line. RouterOS supports the following Queueing kinds:
+队列类型是数据包处理算法。类型决定队列中下一个传输哪个数据包。RouterOS 支持以下队列类型：
 
-- FIFO (BFIFO, PFIFO, MQ PFIFO)
+- FIFO（BFIFO、PFIFO、MQ PFIFO）
 - RED
 - SFQ
 - PCQ
 
 #### FIFO
 
-These kinds are based on the FIFO algorithm (First-In-First-Out). The difference between **PFIFO** and **BFIFO** is that one is measured in packets and the other one in bytes. These queues use **pfifo-limit** and **bfifo-limit** parameters.
+这些类型基于 FIFO 算法（先进先出）。**PFIFO** 与 **BFIFO** 的区别在于，前者以数据包为单位计量，后者以字节为单位计量。这些队列使用 **pfifo-limit** 和 **bfifo-limit** 参数。
 
-Every packet that cannot be enqueued (if the queue is full) is dropped. Large queue sizes can increase latency but utilize the channel better.
+每个无法入队的数据包（队列已满时）都会被丢弃。较大的队列会增加延迟，但能更好地利用信道。
 
-**MQ-PFIFO** is *pfifo* with support for multiple transmit queues. This queue is beneficial on SMP systems with ethernet interfaces that have support for multiple transmit queues and have Linux driver support for multiple transmit queues (mostly on x86 platforms). This kind uses the **mq-pfifo-limit** parameter.
+**MQ-PFIFO** 是支持多个发送队列的 *pfifo*。在具有支持多个发送队列的以太网接口、并且 Linux 驱动程序支持多个发送队列的 SMP 系统上，这种队列很有优势（主要在 x86 平台上）。该类型使用 **mq-pfifo-limit** 参数。
 
 #### RED
 
-Random Early Drop is a queuing mechanism that tries to avoid network congestion by controlling the average queue size. The average queue size is compared to two thresholds: a minimum (min<sub>th</sub>) and a maximum (max<sub>th</sub>) threshold. If the average queue size (avg<sub>q</sub>) is less than the minimum threshold, no packets are dropped. When the average queue size is greater than the maximum threshold, all incoming packets are dropped. But if the average queue size is between the minimum and maximum thresholds, packets are randomly dropped with probability P<sub>d</sub>, where probability is exactly a function of the average queue size: P<sub>d</sub> = P<sub>max</sub>(avg<sub>q</sub> – min<sub>th</sub>)/ (max<sub>th</sub> - min<sub>th</sub>). If the average queue grows, the probability of dropping incoming packets grows too. P<sub>max</sub> is a ratio, which can adjust the packet discarding probability abruptness, (the simplest case P<sub>max</sub> can be equal to one). The 8.2 diagram shows the packet drop probability in the RED algorithm.
+随机早期丢弃（Random Early Drop，RED）是一种队列机制，它试图通过控制平均队列长度来避免网络拥塞。平均队列长度与两个阈值进行比较：最小阈值（min<sub>th</sub>）和最大阈值（max<sub>th</sub>）。如果平均队列长度（avg<sub>q</sub>）小于最小阈值，则不丢弃任何数据包。当平均队列长度大于最大阈值时，所有进入的数据包都会被丢弃。但如果平均队列长度介于最小阈值和最大阈值之间，则按概率 P<sub>d</sub> 随机丢弃数据包，其中该概率恰好是平均队列长度的函数：P<sub>d</sub> = P<sub>max</sub>(avg<sub>q</sub> – min<sub>th</sub>)/ (max<sub>th</sub> - min<sub>th</sub>)。如果平均队列增长，丢弃进入数据包的概率也随之增长。P<sub>max</sub> 是一个比例，可以调节丢弃数据包概率的陡峭程度（最简单的情况下 P<sub>max</sub> 可以等于 1）。图 8.2 展示了 RED 算法中的数据包丢弃概率。
 
 ![](/img/70b89eafe9395bb5.webp)
 
 #### SFQ
 
-Stochastic Fairness Queuing (SFQ) is ensured by hashing and round-robin algorithms. SFQ is called "Stochastic" because it does not really allocate a queue for each flow; it has an algorithm that divides traffic over a limited number of queues (1024) using a hashing algorithm.
+随机公平队列（Stochastic Fairness Queuing，SFQ）通过哈希和轮询算法来保证。SFQ 之所以称为“随机（Stochastic）”，是因为它并非真正为每个流分配一个队列；它有一个算法，使用哈希算法将流量划分到有限数量的队列（1024 个）中。
 
-Traffic flow may be uniquely identified by 4 options (*src-address, dst-address, src-port,* and *dst-port*), so these parameters are used by the SFQ hashing algorithm to classify packets into one of 1024 possible sub-streams. Then the round-robin algorithm will start to distribute available bandwidth to all sub-streams, on each round giving **sfq-allot** bytes of traffic. The whole SFQ queue can contain 128 packets and there are 1024 sub-streams available. The 8.3 diagram shows the SFQ operation:
+流量可以通过 4 个选项（*src-address、dst-address、src-port* 和 *dst-port*）唯一标识，因此 SFQ 哈希算法使用这些参数将数据包归类到 1024 个可能的子流之一。然后，轮询算法开始将可用带宽分配给所有子流，每轮分配 **sfq-allot** 字节的流量。整个 SFQ 队列可容纳 128 个数据包，并且有 1024 个子流可用。图 8.3 展示了 SFQ 的工作过程：
 
 ![](/img/d7a57b8def263041.webp)
 
 #### PCQ
 
-The PCQ algorithm is very simple - at first, it uses selected classifiers to distinguish one sub-stream from another, then applies individual FIFO queue size and limitation on every sub-stream, then groups all sub-streams together and applies global queue size and limitation.
+PCQ 算法非常简单：首先，它使用选定的分类器区分各个子流，然后对每个子流应用各自的 FIFO 队列大小和限制，最后将所有子流合并为一组，并应用全局队列大小和限制。
 
-PCQ parameters:
+PCQ 参数：
 
-- **pcq-classifier** (dst-address | dst-port | src-address | src-port; default: "") : Selection of sub-stream identifiers.
-- **pcq-rate** (number): Maximal available data rate of each sub-stream.
-- **pcq-limit** (number): Queue size of a single sub-stream (in KiB).
-- **pcq-total-limit** (number): Maximum amount of queued data in all sub-streams (in KiB).
+- **pcq-classifier**（dst-address | dst-port | src-address | src-port；默认：""）：用于选择子流标识符。
+- **pcq-rate**（number）：每个子流的最大可用数据速率。
+- **pcq-limit**（number）：单个子流的队列大小（单位：KiB）。
+- **pcq-total-limit**（number）：所有子流中排队数据的最大总量（单位：KiB）。
 
- It is possible to assign a speed limitation to sub-streams with the **pcq-rate** option. If "pcq-rate=0", sub-streams will divide available traffic equally.
+ 可通过 **pcq-rate** 选项为子流设置速度限制。如果“pcq-rate=0”，子流将平均分配可用流量。
 
 ![](/img/9063cae055390196.webp)
 
-For example, instead of having 100 queues with 1000kbps limitation for download, we can have one PCQ queue with 100 sub-streams.
+例如，与其使用 100 个限速 1000kbps 的下载队列，不如使用一个包含 100 个子流的 PCQ 队列。
 
-PCQ has a burst implementation identical to Simple Queues and Queue Tree:
+PCQ 的突发（burst）实现与 Simple Queues 和 Queue Tree 完全相同：
 
 - **pcq-burst-rate** (number): Maximal upload/download data rate which can be reached while the burst for substream is allowed.
 - **pcq-burst-threshold** (number): This is the value of the burst on/off switch.
 - **pcq-burst-time** (time): A period of time (in seconds) over which the average data rate is calculated. (This is NOT the time of the actual burst).
 
-PCQ also allows using different-sized IPv4 and IPv6 networks as sub-stream identifiers. Before it was locked to a single IP address. This is done mainly for IPv6 as customers from an ISP point of view will be represented by a /64 network, but devices in the customer's network will be /128. PCQ can be used for both of these scenarios and more. PCQ parameters:
+PCQ 还允许将不同大小的 IPv4 和 IPv6 网络用作子流标识符。在此之前，它只能锁定到单个 IP 地址。这样做主要针对 IPv6：从 ISP 的角度看，客户以 /64 网络表示，而客户网络中的设备则为 /128。PCQ 可用于这两种场景以及更多场景。PCQ 参数：
 
-- **pcq-dst-address-mask** (number): the size of the IPv4 network that will be used as a dst-address sub-stream identifier.
-- **pcq-src-address-mask** (number): the size of the IPv4 network that will be used as an src-address sub-stream identifier.
-- **pcq-dst-address6-mask** (number): the size of the IPv6 network that will be used as a dst-address sub-stream identifier.
-- **pcq-src-address6-mask** (number): the size of the IPv6 network that will be used as an src-address sub-stream identifier.
+- **pcq-dst-address-mask**（数字）：将用作 dst-address 子流标识符的 IPv4 网络大小。
+- **pcq-src-address-mask**（数字）：将用作 src-address 子流标识符的 IPv4 网络大小。
+- **pcq-dst-address6-mask**（数字）：将用作 dst-address 子流标识符的 IPv6 网络大小。
+- **pcq-src-address6-mask**（数字）：将用作 src-address 子流标识符的 IPv6 网络大小。
 
 :::info
-The following queue kinds CoDel, FQ-Codel, and CAKE available since RouterOS version 7.1beta3.
-
+以下队列类型 CoDel、FQ-Codel 和 CAKE 自 RouterOS 7.1beta3 版本起可用。
 :::
 
 #### CoDel
 
-CoDel (Controlled-Delay Active Queue Management) algorithm uses the local minimum queue as a measure of the persistent queue; similarly, it uses a minimum delay parameter as a measure of the standing queue delay. Queue size is calculated using packet residence time in the queue.
+CoDel（Controlled-Delay Active Queue Management，受控延迟主动队列管理）算法使用本地最小队列作为持续队列的度量；类似地，它使用最小延迟参数作为排队延迟的度量。队列大小根据数据包在队列中的驻留时间计算。
 
 **Properties**
 
-| **Property** | **Description** |
+| **属性** | **说明** |
 | :-- | :-- |
-| **codel-ce-threshold** (*default*: ) | Marks packets above a configured threshold with ECN. |
-| **codel-ecn** (*default*: **no**) | An option is used to mark packets instead of dropping them. |
-| **codel-interval** (*default*: **100ms**) | Interval should be set on the order of the worst-case RTT through the bottleneck, giving endpoints sufficient time to react. |
-| **codel-limit** (*default*: **1000**) | Queue limit. When the limit is reached, incoming packets are dropped. |
-| **codel-target** (*default*: **5ms**) | Represents an acceptable minimum persistent queue delay. |
+| **codel-ce-threshold**（*默认*：） | 使用 ECN 标记超过配置阈值的数据包。 |
+| **codel-ecn**（*默认*：**no**） | 该选项用于标记数据包，而不是丢弃它们。 |
+| **codel-interval**（*默认*：**100ms**） | 该间隔应设置为与通过瓶颈的最坏情况 RTT 同一量级，以便端点有足够时间响应。 |
+| **codel-limit**（*默认*：**1000**） | 队列限制。达到该限制时，入站数据包会被丢弃。 |
+| **codel-target**（*默认*：**5ms**） | 表示可接受的最小持续队列延迟。 |
 
 #### FQ-Codel
 
-CoDel - Fair Queuing (FQ) with Controlled Delay (CoDel) uses a randomly determined model to classify incoming packets into different flows and is used to provide a fair share of the bandwidth to all the flows using the queue. Each flow is managed using the CoDel queuing discipline which internally uses a FIFO algorithm.
+CoDel - 带受控延迟（CoDel）的公平队列（FQ）使用随机确定的模型将入站数据包分类到不同的流中，并为使用该队列的所有流提供公平的带宽份额。每条流都通过 CoDel 队列规则管理，该规则内部使用 FIFO 算法。
 
 **Properties**
 
-| **Property** | **Description** |
+| **属性** | **说明** |
 | :-- | :-- |
-| **fq-codel-ce-threshold** (*default*: ) | Marks packets above a configured threshold with ECN. |
-| **fq-codel-ecn** (*default*: **yes**) | An option is used to mark packets instead of dropping them. |
-| **fq-codel-flows** (default: **1024**) | The number of flows into which the incoming packets are classified. |
-| **fq-codel-interval** (*default*: **100ms**) | Interval should be set on the order of the worst-case RTT through the bottleneck giving endpoints sufficient time to react. |
-| **fq-codel-limit** (*default*: **10240**) | Queue limit. When the limit is reached, incoming packets are dropped. |
-| **fq-codel-memlimit** (default: **32.0MiB**) | The total number of bytes that can be queued in this FQ-CoDel instance. Will be enforced from the *fq-codel-limit* parameter. |
-| **fq-codel-quantum** (*default*: **1514**) | The number of bytes used as 'deficit' in the fair queuing algorithm. Default (1514 bytes) corresponds to the Ethernet MTU plus the hardware header length of 14 bytes. |
-| **fq-codel-target** (*default*: **5ms**) | Represents an acceptable minimum persistent queue delay. |
+| **fq-codel-ce-threshold** (*default*: ) | 使用 ECN 标记超过配置阈值的数据包。 |
+| **fq-codel-ecn** (*default*: **yes**) | 该选项用于标记数据包而不是丢弃它们。 |
+| **fq-codel-flows** (default: **1024**) | 入站数据包被分类到的流数量。 |
+| **fq-codel-interval** (*default*: **100ms**) | 间隔应按通过瓶颈的最坏情况 RTT 量级设置，使端点有足够时间做出反应。 |
+| **fq-codel-limit** (*default*: **10240**) | 队列上限。达到上限时，入站数据包将被丢弃。 |
+| **fq-codel-memlimit** (default: **32.0MiB**) | 此 FQ-CoDel 实例中可排队的字节总数。该限制由 *fq-codel-limit* 参数强制执行。 |
+| **fq-codel-quantum** (*default*: **1514**) | 公平队列算法中用作“赤字”的字节数。默认值（1514 字节）对应以太网 MTU 加上 14 字节的硬件头长度。 |
+| **fq-codel-target** (*default*: **5ms**) | 表示可接受的最小持续队列延迟。 |
 
 #### CAKE
 
-CAKE - Common Applications Kept Enhanced (CAKE), implemented as a *queue discipline* (qdisc) for the Linux kernel, uses COBALT (AQM algorithm combining Codel and BLUE) and a variant of DRR++ for flow isolation. In other words, Cake’s fundamental design goal is user-friendliness. All settings are optional; the default settings are chosen to be practical in most common deployments. In most cases, the configuration requires only a bandwidth parameter to get useful results.
+CAKE - 常用应用增强（Common Applications Kept Enhanced，CAKE）作为 Linux 内核的*队列规则*（qdisc）实现，使用 COBALT（结合 Codel 和 BLUE 的 AQM 算法）以及 DRR++ 的变体进行流隔离。换言之，Cake 的根本设计目标是用户友好。所有设置均为可选项；默认设置经过挑选，适用于大多数常见部署。在多数情况下，只需配置带宽参数即可获得有用的结果。
 
 **Properties**
 
-| **Property** | **Description** |
+| **属性** | **说明** |
 | :-- | :-- |
 | **cake-ack-filter** *(default:* **none** ) |  |
-| **cake-atm** *(default:* ) | Compensates for ATM cell framing, which is normally found on ADSL links. |
-| **cake-autorate-ingress** *(yes/no, default:* ) | Automatic capacity estimation based on traffic arriving at this qdisc. This is most likely to be useful with cellular links, which tend to change quality randomly.  The Bandwidth Limit parameter can be used in conjunction with it to specify an initial estimate. The shaper will periodically be set to a bandwidth slightly below the estimated rate.  This estimator cannot estimate the bandwidth of links downstream of itself. |
-| **cake-bandwidth** *(default:* ) | Sets the shaper bandwidth. |
-| **cake-diffserv** *(default:* **diffserv3**) | CAKE can divide traffic into "tins" based on the Diffserv field: <br/><ul><li><strong>diffserv4</strong> Provides a general-purpose Diffserv implementation with four tins: Bulk (CS1), 6.25% threshold, generally low priority. Best Effort (general), 100% threshold. Video (AF4x, AF3x, CS3, AF2x, CS2, TOS4, TOS1), 50% threshold. Voice (CS7, CS6, EF, VA, CS5, CS4), 25% threshold.</li><li><strong>diffserv3 </strong>(default) Provides a simple, general-purpose Diffserv implementation with three tins: Bulk (CS1), 6.25% threshold, generally low priority. Best Effort (general), 100% threshold. Voice (CS7, CS6, EF, VA, TOS4), 25% threshold, reduced Codel interval.</li></ul> |
-| **cake-flowmode** *(dsthost/dual-dsthost/dual-srchost/flowblind/flows/hosts/srchost/triple-isolate, default:* **triple-isolate**) | <ul><li><strong>flowblind</strong> - Disables flow isolation; all traffic passes through a single queue for each tin.</li><li><strong>srchost</strong> - Flows are defined only by source address. </li><li><strong>dsthost</strong> Flows are defined only by destination address. </li><li><strong>hosts</strong> - Flows are defined by source-destination host pairs. This is host isolation, rather than flow isolation.</li><li><strong>flows</strong> - Flows are defined by the entire 5-tuple of source address, a destination address, transport protocol, source port, and destination port. This is the type of flow isolation performed by SFQ and fq_codel.</li><li><strong>dual-srchost</strong> Flows are defined by the 5-tuple, and fairness is applied first over source addresses, then over individual flows. Good for use on egress traffic from a LAN to the internet, where it'll prevent any LAN host from monopolizing the uplink, regardless of the number of flows they use.</li><li><strong>dual-dsthost</strong> Flows are defined by the 5-tuple, and fairness is applied first over destination addresses, then over individual flows. Good for use on ingress traffic to a LAN from the internet, where it'll prevent any LAN host from monopolizing the downlink, regardless of the number of flows they use.</li><li><strong>triple-isolate </strong>- Flows are defined by the 5-tuple, and fairness is applied over source <em>and</em> destination addresses intelligently (ie. not merely by host-pairs), and also over individual flows.</li><li><strong>nat</strong> Instructs Cake to perform a NAT lookup before applying flow-isolation rules, to determine the true addresses and port numbers of the packet, to improve fairness between hosts "inside" the NAT. This has no practical effect in "flowblind" or "flows" modes, or if NAT is performed on a different host.</li><li><strong>nonat </strong>(default) Cake will not perform a NAT lookup. Flow isolation will be performed using the addresses and port numbers directly visible to the interface Cake is attached to.</li></ul> |
-| **cake-memlimit** *(default:* ) | Limit the memory consumed by Cake to LIMIT bytes. By default, the limit is calculated based on the bandwidth and RTT settings. |
-| **cake-mpu** *( -64 ... 256, default:* ) | Rounds each packet (including overhead) up to a minimum length BYTES. |
-| **cake-nat** *(default:* **no)** | Instructs Cake to perform a NAT lookup before applying a flow-isolation rule. |
-| **cake-overhead** *( -64 ... 256, default:* ) | Adds BYTES to the size of each packet. BYTES may be negative. |
+| **cake-atm** *(default:* ) | 补偿 ATM 信元成帧开销，该开销通常见于 ADSL 链路。 |
+| **cake-autorate-ingress** *(yes/no, default:* ) | 基于到达此 qdisc 的流量自动估算容量。这在蜂窝链路上最可能有用，因为蜂窝链路的质量往往随机变化。可结合 Bandwidth Limit 参数使用，以指定初始估算值。整形器会定期设置为略低于估算速率的带宽。此估算器无法估算其自身下游链路的带宽。 |
+| **cake-bandwidth** *(default:* ) | 设置整形器带宽。 |
+| **cake-diffserv** *(default:* **diffserv3**) | CAKE 可根据 Diffserv 字段将流量划分到不同的“tin”中： <br/><ul><li><strong>diffserv4</strong> 提供通用的 Diffserv 实现，包含四个 tin：Bulk（CS1），阈值 6.25%，通常为低优先级。Best Effort（通用），阈值 100%。Video（AF4x、AF3x、CS3、AF2x、CS2、TOS4、TOS1），阈值 50%。Voice（CS7、CS6、EF、VA、CS5、CS4），阈值 25%。</li><li><strong>diffserv3 </strong>（默认）提供简单的通用 Diffserv 实现，包含三个 tin：Bulk（CS1），阈值 6.25%，通常为低优先级。Best Effort（通用），阈值 100%。Voice（CS7、CS6、EF、VA、TOS4），阈值 25%，缩短的 Codel 间隔。</li></ul> |
+| **cake-flowmode** *(dsthost/dual-dsthost/dual-srchost/flowblind/flows/hosts/srchost/triple-isolate, default:* **triple-isolate**) | <ul><li><strong>flowblind</strong> - 禁用流隔离；所有流量都经过每个 tin 的单一队列。</li><li><strong>srchost</strong> - 仅按源地址定义流。 </li><li><strong>dsthost</strong> 仅按目的地址定义流。 </li><li><strong>hosts</strong> - 按源-目的主机对定义流。这是主机隔离，而不是流隔离。</li><li><strong>flows</strong> - 按源地址、目的地址、传输协议、源端口和目的端口组成的完整 5 元组定义流。这是 SFQ 和 fq_codel 所执行的流隔离类型。</li><li><strong>dual-srchost</strong> 按 5 元组定义流，并首先在源地址之间、然后在各条流之间应用公平性。适用于从 LAN 到互联网的出站流量，可防止任何 LAN 主机独占上行链路，无论其使用多少条流。</li><li><strong>dual-dsthost</strong> 按 5 元组定义流，并首先在目的地址之间、然后在各条流之间应用公平性。适用于从互联网到 LAN 的入站流量，可防止任何 LAN 主机独占下行链路，无论其使用多少条流。</li><li><strong>triple-isolate </strong> - 按 5 元组定义流，并智能地在源<em>和</em>目的地址之间（即不只是主机对之间）以及各条流之间应用公平性。</li><li><strong>nat</strong> 指示 Cake 在应用流隔离规则之前执行 NAT 查找，以确定数据包的真实地址和端口号，从而改善 NAT“内部”主机之间的公平性。在“flowblind”或“flows”模式下，或在其他主机上执行 NAT 时，此项没有实际效果。</li><li><strong>nonat </strong>（默认）Cake 不执行 NAT 查找。流隔离将使用 Cake 所连接接口直接可见的地址和端口号执行。</li></ul> |
+| **cake-memlimit** *(default:* ) | 将 Cake 消耗的内存限制为 LIMIT 字节。默认情况下，该限制根据带宽和 RTT 设置计算。 |
+| **cake-mpu** *( -64 ... 256, default:* ) | 将每个数据包（包括开销）向上取整到最小长度 BYTES。 |
+| **cake-nat** *(default:* **no)** | 指示 Cake 在应用流隔离规则之前执行 NAT 查找。 |
+| **cake-overhead** *( -64 ... 256, default:* ) | 为每个数据包的大小增加 BYTES。BYTES 可以为负值。 |
 | **cake-overhead-scheme** *(default:* ) |  |
-| **cake-rtt** *(default:* **100ms** ) | Manually specify an RTT. The default 100ms is suitable for most Internet traffic. |
-| **cake-rtt-scheme** *(datacentre/internet/interplanetary/lan/metro/none/oceanic/regional/satellite, default:* ) | <ul><li><strong>datacentre</strong> - For extremely high-performance 10GigE+ networks only. Equivalent to <strong>RTT 100us.</strong></li><li><strong>lan</strong> - For pure Ethernet (not Wi-Fi) networks, at home or in the office. Don't use this when shaping for an Internet access link. Equivalent to <strong>RTT 1ms.</strong></li><li><strong>metro</strong> - For traffic mostly within a single city. Equivalent to <strong>RTT</strong><strong>10ms.</strong><strong>regional</strong> For traffic mostly within a European-sized country. Equivalent to <strong>RTT 30ms.</strong></li><li><strong>internet </strong>(default) This is suitable for most Internet traffic. Equivalent to <strong>RTT 100ms.</strong></li><li><strong>oceanic</strong> - For Internet traffic with generally above-average latency, such as that suffered by Australasian residents. Equivalent to <strong>RTT 300ms.</strong></li><li><strong>satellite</strong> - For traffic via geostationary satellites. Equivalent to <strong>RTT</strong><strong>1000ms.</strong></li><li><strong>interplanetary</strong> - So named because Jupiter is about 1 light-hour from Earth. Use this to (almost) completely disable AQM actions. Equivalent to <strong>RTT 3600s.</strong></li></ul> |
-| **cake-wash** *(default:* **no** ) | Apply the wash option to clear all extra DiffServ (but not ECN bits), after priority queuing has taken place. |
+| **cake-rtt** *(default:* **100ms** ) | 手动指定 RTT。默认的 100ms 适用于大多数互联网流量。 |
+| **cake-rtt-scheme** *(datacentre/internet/interplanetary/lan/metro/none/oceanic/regional/satellite, default:* ) | <ul><li><strong>datacentre</strong> - 仅适用于性能极高的 10GigE+ 网络。等效于 <strong>RTT 100us.</strong></li><li><strong>lan</strong> - 适用于家庭或办公室中的纯以太网（非 Wi-Fi）网络。在为互联网接入链路整形时不要使用此项。等效于 <strong>RTT 1ms.</strong></li><li><strong>metro</strong> - 适用于主要在一个城市内的流量。等效于 <strong>RTT</strong><strong>10ms.</strong><strong>regional</strong> 适用于主要在一个欧洲国家范围内的流量。等效于 <strong>RTT 30ms.</strong></li><li><strong>internet </strong>（默认）适用于大多数互联网流量。等效于 <strong>RTT 100ms.</strong></li><li><strong>oceanic</strong> - 适用于延迟通常高于平均水平的互联网流量，例如澳大拉西亚居民所经历的延迟。等效于 <strong>RTT 300ms.</strong></li><li><strong>satellite</strong> - 适用于经地球同步卫星的流量。等效于 <strong>RTT</strong><strong>1000ms.</strong></li><li><strong>interplanetary</strong> - 之所以这样命名，是因为木星距地球约 1 光时。使用此项可（几乎）完全禁用 AQM 操作。等效于 <strong>RTT 3600s.</strong></li></ul> |
+| **cake-wash** *(default:* **no** ) | 在优先级排队完成后，应用 wash 选项清除所有额外的 DiffServ（但不包括 ECN 位）。 |
 
-## Interface Queue
+## 接口队列 {#interface-queue}
 
-**Sub-menu:** `/queue/interface`
+**子菜单：** `/queue/interface`
 
-Before sending data over an interface, it is processed by the queue. This sub-menu lists all available interfaces in RouterOS and allows changing queue type for a particular interface. The list is generated automatically.
+数据通过接口发送之前，会先由队列处理。该子菜单列出 RouterOS 中所有可用的接口，并允许更改特定接口的队列类型。该列表会自动生成。
 
 ```ros
 [admin@MikroTik] > /queue/interface/print
@@ -407,12 +406,12 @@ Columns: INTERFACE, QUEUE, ACTIVE-QUEUE
 12 wlan2 wireless-default wireless-default 
 ```
 
-## Queue load visualization in GUI
+## GUI 中的队列负载可视化 {#queue-load-visualization-in-gui}
 
-In Winbox and Webfig, a green, yellow, or red icon visualizes each Simple and Tree queue usage based on max-limit.
+在 WinBox 和 WebFig 中，绿色、黄色或红色图标会直观显示每个 Simple 和 Tree 队列基于 max-limit 的使用率。
 
 |  |  |
 | :-- | :-- |
-| ![](/img/1f52670cd4d93071.png)  | 0% - 50% of max-limit used |
-| ![](/img/f8e7c3da41d98ac0.png)  | >50% - 75% of max-limit used |
-| ![](/img/30756a75a5193bf3.png)  | >75% - 100% of max-limit used |
+| ![](/img/1f52670cd4d93071.png)  | 已使用 max-limit 的 0% - 50% |
+| ![](/img/f8e7c3da41d98ac0.png)  | 已使用 max-limit 的 >50% - 75% |
+| ![](/img/30756a75a5193bf3.png)  | 已使用 max-limit 的 >75% - 100% |

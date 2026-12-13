@@ -1,14 +1,15 @@
 ---
-title: "Building Advanced Firewall"
-description: 'This page guides building an advanced firewall on MikroTik RouterOS by configuring interface lists, filtering rules for IPv4 and IPv6, accepting ICMP/DHCPv6 while blocking invalid addresses, and managing traffic flows between WAN and LAN interfaces.'
+title: "构建高级防火墙"
+description: "本页指导如何在 MikroTik RouterOS 上构建高级防火墙：配置接口列表、IPv4 和 IPv6 的过滤规则、接受 ICMP/DHCPv6 并阻止无效地址，以及管理 WAN 与 LAN 接口之间的流量。"
 tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/user-guides/building-advanced-firewall
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:12:36.587Z"
+translated_at: "2026-12-13T08:43:16.703Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "构建高级防火墙"
 ---
 
 基于前面已介绍的内容，接下来构建一个高级防火墙。本示例将尽可能多地实现防火墙功能，以演示这些功能的工作方式以及何时应正确使用它们。
@@ -218,7 +219,7 @@ add action=accept chain=prerouting comment="defconf: accept local traffic betwee
 add action=drop chain=prerouting comment="defconf: drop the rest"
 ```
 
-Notice that we used some optional chains, the first **TCP** chain to drop **TCP** packets known to be *invalid.*
+注意，这里使用了一些可选的链：第一个 **TCP** 链用于丢弃已知为*无效*的 **TCP** 数据包。
 
 ```ros
 /ip/firewall/raw
@@ -232,7 +233,7 @@ add action=drop chain=bad_tcp comment=defconf protocol=tcp tcp-flags=rst,urg
 add action=drop chain=bad_tcp comment="defconf: TCP port 0 drop" port=0 protocol=tcp
 ```
 
-And another chain for **ICMP**. Note that if you want a very strict firewall then such strict **ICMP** filtering can be used, but in most cases, it is not necessary and simply adds more load on the router's CPU. ICMP rate limit in most cases is also unnecessary since the Linux kernel is already limiting ICMP packets to 100pps.
+还有一个用于 **ICMP** 的链。请注意，如果需要非常严格的防火墙，可以使用这种严格的 **ICMP** 过滤，但大多数情况下没有必要，只会增加路由器 CPU 的负载。大多数情况下也不需要限制 ICMP 速率，因为 Linux 内核已经将 ICMP 数据包限制在 100pps。
 
 ```ros
 /ip/firewall/raw
@@ -247,9 +248,9 @@ add action=accept chain=icmp4 comment="defconf: time exceeded " icmp-options=11:
 add action=drop chain=icmp4 comment="defconf: drop other icmp" protocol=icmp
 ```
 
-### IPv6 Address Lists
+### IPv6 地址列表 {#ipv6-address-lists}
 
-#### List of IPv6 addresses that should be dropped instantly
+#### 应立即丢弃的 IPv6 地址列表 {#list-of-ipv6-addresses-that-should-be-dropped-instantly}
 
 ```ros
 /ipv6/firewall/address-list
@@ -261,7 +262,7 @@ add address=2001:10::/28 comment="defconf: RFC6890 orchid" list=bad_ipv6
 add address=::/96 comment="defconf: ipv4 compat" list=bad_ipv6
 ```
 
-#### List of IPv6 addresses that are not globally routable
+#### 不可全局路由的 IPv6 地址列表 {#list-of-ipv6-addresses-that-are-not-globally-routable}
 
 ```ros
 /ipv6/firewall/address-list
@@ -271,13 +272,13 @@ add address=2001:2::/48 comment="defconf: RFC6890 Benchmark" list=not_global_ipv
 add address=fc00::/7 comment="defconf: RFC6890 Unique-Local" list=not_global_ipv6
 ```
 
-#### List of addresses as an invalid destination address
+#### 作为无效目标地址的地址列表 {#list-of-addresses-as-an-invalid-destination-address}
 
 ```ros
 /ipv6/firewall/address-list/add address=::/128 comment="defconf: unspecified" list=bad_dst_ipv6
 ```
 
-#### List of addresses as an invalid source address
+#### 作为无效源地址的地址列表 {#list-of-addresses-as-an-invalid-source-address}
 
 ```ros
 /ipv6/firewall/address-list
@@ -285,17 +286,17 @@ add address=fc00::/7 comment="defconf: RFC6890 Unique-Local" list=not_global_ipv
   add address=ff00::/8  comment="defconf: multicast" list=bad_src_ipv6
 ```
 
-### IPv6 RAW Rules
+### IPv6 RAW 规则 {#ipv6-raw-rules}
 
-Raw IPv6 rules will perform the following actions:
+RAW IPv6 规则将执行以下操作：
 
-- **Add a disabled accept rule** - can be used to quickly disable RAW filtering without disabling all RAW rules.
-- **Drop** packets that use bogon IPs.
-- **Drop** from invalid SRC and DST IPs.
-- **Drop** globally unroutable IPs coming from WAN.
-- **Drop** bad ICMP.
-- **Accept** everything else coming from WAN and LAN.
-- **Drop** everything else, to make sure that any newly added interface (like PPPoE connection to service provider) is protected against accidental misconfiguration.
+- **添加一条禁用的 accept 规则**：可用于快速禁用 RAW 过滤，而无需禁用所有 RAW 规则。
+- **Drop** 使用 bogon IP 的数据包。
+- **Drop** 来自无效 SRC 和 DST IP 的数据包。
+- **Drop** 来自 WAN 的全局不可路由 IP。
+- **Drop** 错误的 ICMP。
+- **Accept** 来自 WAN 和 LAN 的其他所有流量。
+- **Drop** 其他所有流量，以确保任何新增接口（例如到服务提供商的 PPPoE 连接）免受意外错误配置的影响。
 
 ```ros
 /ipv6/firewall/raw
@@ -314,7 +315,7 @@ add action=accept chain=prerouting comment="defconf: accept everything else from
 add action=drop chain=prerouting comment="defconf: drop the rest"
 ```
 
-Notice that the optional **ICMP** chain was used. If you want a very strict firewall then such strict **ICMP** filtering can be used, but in most cases, it is not necessary and simply adds more load on the router's CPU. An ICMP rate limit in most cases is also unnecessary since the Linux kernel is already limiting ICMP packets to 100pps.
+请注意，此处使用了可选的 **ICMP** 链。如果需要非常严格的防火墙，则可以使用这种严格的 **ICMP** 过滤，但在大多数情况下没有必要，只会增加路由器 CPU 的负载。大多数情况下也不需要 ICMP 速率限制，因为 Linux 内核已将 ICMP 数据包限制为 100pps。
 
 ```ros
 /ipv6/firewall/raw

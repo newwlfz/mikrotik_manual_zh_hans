@@ -1,16 +1,17 @@
 ---
-title: "DDoS Protection"
-description: 'This page explains MikroTik RouterOS DDoS protection configuration, covering firewall rules for detecting and blocking various attack types like HTTP floods, SYN floods, and DNS amplification. It includes detailed configuration examples for address lists, firewall chains, and specific TCP SYN cookie settings to mitigate DoS/DDoS attacks.'
+title: "DDoS 防护"
+description: "本页说明 MikroTik RouterOS 的 DDoS 防护配置，涵盖用于检测和阻断 HTTP 洪水、SYN 洪水、DNS 放大等各种攻击类型的防火墙规则。文中还给出了地址列表、防火墙链以及特定 TCP SYN cookie 设置的详细配置示例，以缓解 DoS/DDoS 攻击。"
 tags:
   - 'firewall'
   - 'ddos'
   - 'syn-flood'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/user-guides/ddos-protection
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:12:36.587Z"
+translated_at: "2026-12-13T08:43:16.703Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "DDoS 防护"
 ---
 
 拒绝服务（DoS）或分布式拒绝服务（DDoS）攻击是一种恶意尝试，旨在通过海量互联网流量压垮目标或其周边基础设施，从而扰乱目标服务器、服务或网络的正常流量。DDoS 攻击有多种类型，例如 HTTP 洪水攻击、SYN 洪水攻击、DNS 放大攻击等。
@@ -82,7 +83,7 @@ SYN 泛洪是一种 DoS 攻击形式，攻击者向目标系统连续发送 SYN 
 
 ### SYN-ACK Flood
 
-A SYN-ACK flood is an attack method that involves sending a target server spoofed SYN-ACK packets at a high rate. The server requires significant resources to process such packets out-of-order (not in accordance with the normal SYN, SYN-ACK, ACK TCP three-way handshake mechanism). It can become so busy handling the attack traffic, that it cannot handle legitimate traffic and hence the attackers achieve a DoS/DDoS condition. In RouterOS, we can configure similar rules from the previously mentioned example, but more specifically for SYN-ACK flood:
+SYN-ACK 泛洪是一种攻击方法，它会以高速率向目标服务器发送伪造的 SYN-ACK 数据包。服务器需要大量资源来处理这些乱序的数据包（不符合正常的 SYN、SYN-ACK、ACK TCP 三次握手机制）。服务器可能因忙于处理攻击流量而无法处理合法流量，从而使攻击者达成 DoS/DDoS 状态。在 RouterOS 中，可以从前面提到的示例配置类似的规则，但更具体地针对 SYN-ACK 泛洪：
 
 ```ros
 /ip/firewall/filter/add action=return chain=detect-ddos dst-limit=32,32,src-and-dst-addresses/10s protocol=tcp tcp-flags=syn,ack

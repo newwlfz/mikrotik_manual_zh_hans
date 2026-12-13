@@ -7,7 +7,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:12:36.587Z"
+translated_at: "2026-12-13T08:43:16.703Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

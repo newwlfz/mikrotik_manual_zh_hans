@@ -1,16 +1,17 @@
 ---
-title: "Port knocking"
-description: 'Port knocking is a security method to protect public IP addresses by requiring a specific sequence of port connections before granting access. The documentation provides setup examples, including firewall rule configurations for adding IPs to trusted lists and blocking suspicious ports, with warnings about resource usage.'
+title: "端口敲门"
+description: "Port knocking 是一种安全方法，通过要求按特定顺序进行端口连接后再授予访问权限，从而保护公网 IP 地址。文档提供了配置示例，包括用于将 IP 添加到信任列表以及阻止可疑端口的防火墙规则配置，并附有关于资源占用的警告。"
 tags:
   - 'firewall'
   - 'port-knocking'
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/user-guides/port-knocking
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:12:36.587Z"
+translated_at: "2026-12-13T08:43:16.703Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "端口敲门"
 ---
 
 所有可用的公网 IP 地址都会不断被机器人程序以及 shodan.io 等服务进行端口扫描，任何人都可能利用这些信息实施暴力破解攻击并执行任何已知漏洞利用。端口敲门是一种经济高效的防御方式：不暴露任何端口，仅监听连接尝试；如果按正确的端口连接尝试顺序进行，客户端便被视为安全，并加入绕过 WAN 防火墙规则的安全地址列表。
@@ -86,7 +87,7 @@ Layer7 规则非常消耗资源。除非你清楚自己在做什么，否则不�
 <details>
 <summary>Click to open code block</summary>
 
-Then create a layer7 regex check that can be requested on the knock rule.
+然后创建一个 Layer7 正则表达式检查，以便在 knock 规则中调用。
 
 `/ip/firewall/layer7-protocol/add` name=pass regexp="^passphrase/$"
 `/ip/firewall/filter`
@@ -95,5 +96,5 @@ add action=add-src-to-address-list address-list=888 address-list-timeout=30s cha
 </details>
 
 :::warning
-For an additional security layer see the Bruteforce prevention article: [Bruteforce prevention](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)
+如需额外的安全防护层，请参阅暴力破解防护一文：[暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)
 :::

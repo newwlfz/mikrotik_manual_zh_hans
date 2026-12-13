@@ -6,7 +6,7 @@ tags:
   - 'packet-flow'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/packet-flow-in-routeros
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T08:12:36.587Z"
+translated_at: "2026-12-13T08:43:16.703Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -531,7 +531,7 @@ FastTrack 只能在主路由表中处理数据包，因此系统管理员有责�
 只要至少有一个由 FastTrack 处理的连接跟踪条目，这些规则就会出现，并在最后一个由 FastTrack 处理的连接于连接表中超时后消失。
 
 :::warning
-The connection is FastTracked until a connection is closed, timed out or the router is rebooted.
+在连接关闭、超时或路由器重启之前，该连接会一直处于 FastTracked 状态。
 :::
 
 #### 配置示例:将特定主机排除在 FastTrack 之外 {#configuration-example-excluding-specific-host-from-being-fast-tracked}
