@@ -7,7 +7,7 @@ tags:
   - 'qos'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T14:26:48.006Z"
+translated_at: "2026-12-13T15:02:38.837Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

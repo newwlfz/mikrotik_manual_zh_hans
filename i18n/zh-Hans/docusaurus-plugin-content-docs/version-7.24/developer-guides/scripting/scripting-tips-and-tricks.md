@@ -6,7 +6,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/scripting/scripting-tips-and-tricks
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "脚本技巧与窍门"
-translated_at: "2026-12-13T14:26:48.006Z"
+translated_at: "2026-12-13T15:02:38.837Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -228,7 +228,7 @@ array value is: cccc;ddddd
 
 ```
 
-## Get/Set unnamed elements in an array
+## 获取或设置数组中的未命名元素 {#getset-unnamed-elements-in-an-array}
 
 假设有一个包含三个元素的数组 `{ "el1"; "el2"; "el3" }`。可以使用 `pick` 命令选取元素，但更好的方式是按索引直接访问元素：
 

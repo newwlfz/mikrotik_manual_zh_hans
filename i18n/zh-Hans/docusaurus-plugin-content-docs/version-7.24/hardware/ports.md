@@ -1,16 +1,17 @@
 ---
-title: "Ports"
-description: 'This page documents MikroTik RouterOS port configuration options, covering serial and USB ports for initial setup, 3G modem connections, remote access via RFC 2217, and detailed port properties like baud rate, flow control, and stop bits.'
+title: "端口"
+description: "本页介绍 MikroTik RouterOS 的端口配置选项，涵盖用于初始设置的串口和 USB 端口、3G 调制解调器连接、通过 RFC 2217 进行远程访问，以及波特率、流控制和停止位等详细的端口属性。"
 tags:
   - 'serial-port'
   - 'baud-rate'
   - 'remote-access'
 source: https://manual.mikrotik.com/docs/7.24/hardware/ports
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T13:08:05.039Z"
+translated_at: "2026-12-13T15:02:38.837Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "端口"
 ---
 
 ## 摘要 {#summary}
@@ -85,21 +86,21 @@ Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 
 | Property | Description |
 | :-- | :-- |
-| **allowed-addresses** (*IP address range*; Default: **0.0.0.0/0**) | Range of IP addresses allowed to access port remotely. |
-| **channel** (*integer [0..4294967295]*; Default: **0**) | Port channel that will be used. If the port has only one channel then the channel number should always be **0**. |
+| **allowed-addresses** (*IP address range*; Default: **0.0.0.0/0**) | 允许远程访问端口的 IP 地址范围。 |
+| **channel** (*integer [0..4294967295]*; Default: **0**) | 将使用的端口通道。如果端口只有一个通道，则通道号应始终为 **0**。 |
 | **disabled** (*yes \| no*; Default: **no**) |  |
-| **local-address** (*IP address*; Default: ) | IP address used as source address. |
-| **log-file** (*string*; Default: **""**) | Name of the file, where communication will be logged. By default logging is disabled. |
-| **port** (*string*; Default: ) | Name of the port from the Port list. |
-| **protocol** (*raw \| rfc2217*; Default: **rfc2217**) | RFC 2217 defines a protocol to transfer data from/to a serial device over TCP. If set to **raw**, then data is sent to serial as is. |
-| **tcp-port** (*integer [0..65535]*; Default: **0**) | TCP port on which to listen for incoming connections. |
+| **local-address** (*IP address*; Default: ) | 用作源地址的 IP 地址。 |
+| **log-file** (*string*; Default: **""**) | 记录通信日志的文件名。默认禁用日志记录。 |
+| **port** (*string*; Default: ) | Port 列表中端口的名称。 |
+| **protocol** (*raw \| rfc2217*; Default: **rfc2217**) | RFC 2217 定义了一种通过 TCP 与串行设备之间传输数据的协议。如果设置为 **raw**，则数据按原样发送到串口。 |
+| **tcp-port** (*integer [0..65535]*; Default: **0**) | 用于监听传入连接的 TCP 端口。 |
 
-## Read-only properties {#read-only-properties-1}
+## 只读属性 {#read-only-properties-1}
 
 | Property | Description |
 | :-- | :-- |
-| **active** (*yes \| no*) | Whether remote access is active and ready to accept a connection. |
-| **busy** (*yes \| no*) | Whether the port is currently busy. |
+| **active** (*yes \| no*) | 远程访问是否已启用并准备好接受连接。 |
+| **busy** (*yes \| no*) | 端口当前是否繁忙。 |
 | **inactive** (*yes \| no*) |  |
-| **logging-active** (*yes \| no*) | Whether logging to file is currently running |
-| **remote-address** (*IP address*) | IP address of the remote location that is currently connected. |
+| **logging-active** (*yes \| no*) | 当前是否正在将日志写入文件 |
+| **remote-address** (*IP address*) | 当前已连接的远程位置的 IP 地址。 |

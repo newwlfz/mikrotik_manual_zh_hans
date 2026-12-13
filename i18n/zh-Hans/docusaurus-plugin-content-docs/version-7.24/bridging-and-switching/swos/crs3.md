@@ -3,7 +3,7 @@ title: "CRS3xx 和 CSS3xx 系列手册"
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/swos/crs3
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CRS3xx 和 CSS3xx 系列手册"
-translated_at: "2026-12-13T14:26:48.006Z"
+translated_at: "2026-12-13T15:02:38.837Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

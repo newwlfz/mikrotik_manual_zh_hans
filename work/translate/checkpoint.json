@@ -1,78 +1,81 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T142648Z-bb0641",
- "started_at": "2026-12-13T14:26:48.401Z",
- "started_ms": 1797172008401,
+ "run_id": "20261213T150239Z-791bdd",
+ "started_at": "2026-12-13T15:02:39.128Z",
+ "started_ms": 1797174159128,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797173508401,
- "deadline": "2026-12-13T14:51:48.401Z",
+ "deadline_ms": 1797175659128,
+ "deadline": "2026-12-13T15:27:39.128Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T14:51:10.935Z",
- "stopped_ms": 1797173470935,
- "elapsed_ms": 1462534,
- "headroom_ms": 37466,
+ "finished_at": "2026-12-13T15:26:39.128Z",
+ "stopped_ms": 1797175599128,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "hardware/peripherals.md",
-  "page_index": 44
+  "file_rel": "hardware/poe-out.md",
+  "page_index": 47
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/user-manager.md",
+  "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+  "docs-7.24/bridging-and-switching/swos/css610.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
-  "docs-7.24/bridging-and-switching/swos/css610.md",
+  "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
   "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
-  "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-size.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-types.md",
   "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/firewall-and-quality-of-service/queues.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/bridging-and-switching.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/first-time-configuration.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/x86-installation.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/getting-started/manual-network-setup.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/getting-started/networking-fundamentals.md",
-  "docs-7.24/getting-started/routeros-licensing/mikrotik-hardware.md",
   "docs-7.24/getting-started/routeros-licensing/chr/chr-licensing.md",
-  "docs-7.24/hardware/leds.md",
+  "docs-7.24/getting-started/routeros-licensing/mikrotik-hardware.md",
   "docs-7.24/hardware/disks.md",
-  "docs-7.24/getting-started/routeros-licensing/x86.md",
   "docs-7.24/hardware/mtu-in-routeros.md",
-  "docs-7.24/hardware/poe-out.md",
-  "docs-7.24/hardware/peripherals.md"
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/getting-started/routeros-licensing/x86.md",
+  "docs-7.24/hardware/ports.md",
+  "docs-7.24/hardware/product-naming.md",
+  "docs-7.24/hardware/s-plus-rj10-general-guidance.md",
+  "docs-7.24/hardware/routerboard.md",
+  "docs-7.24/hardware/poe-out.md"
  ],
- "completed_pages": 44,
+ "completed_pages": 47,
  "pending": {
-  "blocks": 57775,
-  "titles": 1301,
-  "labels": 364,
-  "descriptions": 938,
-  "pages": 3607,
-  "units": 60378,
+  "blocks": 57628,
+  "titles": 1300,
+  "labels": 363,
+  "descriptions": 937,
+  "pages": 3605,
+  "units": 60228,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -87,10 +90,10 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 7867,
-    "titles": 208,
-    "sidebar_labels": 123,
-    "descriptions": 198
+    "blocks": 7720,
+    "titles": 207,
+    "sidebar_labels": 122,
+    "descriptions": 197
    },
    "hardware": {
     "blocks": 13111,
@@ -23752,14 +23755,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "developer-guides/scripting/scripting-tips-and-tricks.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "developer-guides/scripting.md",
     "blocks": 3,
     "title": false,
@@ -23977,23 +23972,15 @@
    {
     "section": "docs-7.24",
     "path": "hardware/poe-out.md",
-    "blocks": 91,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "hardware/ports.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "hardware/product-naming.md",
-    "blocks": 40,
+    "blocks": 2,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24001,7 +23988,7 @@
    {
     "section": "docs-7.24",
     "path": "hardware/routerboard.md",
-    "blocks": 95,
+    "blocks": 36,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -24009,7 +23996,7 @@
    {
     "section": "docs-7.24",
     "path": "hardware/s-plus-rj10-general-guidance.md",
-    "blocks": 12,
+    "blocks": 8,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -28979,26 +28966,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 403,
-  "shard_entries": 7681,
-  "merged_entries": 7641
+  "shard_files": 407,
+  "shard_entries": 7820,
+  "merged_entries": 7779
  },
  "counts": {
-  "translated": 7,
-  "llm_translated": 6,
-  "tm_reused": 1,
+  "translated": 147,
+  "llm_translated": 136,
+  "tm_reused": 11,
   "titles": 1,
-  "labels": 0,
+  "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T135714Z-898b34",
+  "run_id": "20261213T142648Z-bb0641",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T13:57:14.416Z",
-  "finished_at": "2026-12-13T14:21:38.738Z",
+  "started_at": "2026-12-13T14:26:48.401Z",
+  "finished_at": "2026-12-13T14:51:10.935Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 4,
-  "tm_merged_entries": 7635
+  "translated": 7,
+  "tm_merged_entries": 7641
  }
 }
