@@ -1,25 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-13T01:24:34.412Z",
- "finished_at": "2026-12-13T01:51:50.038Z",
+ "started_at": "2026-12-13T01:53:18.256Z",
+ "finished_at": "2026-12-13T02:19:43.010Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 44,
- "translated_blocks": 44,
+ "translated": 167,
+ "translated_blocks": 165,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 44,
- "tm_reused": 0,
- "pages": 56,
+ "llm_translated": 165,
+ "tm_reused": 2,
+ "pages": 78,
  "block_errors": [
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-   "reason": "not_translated",
-   "sample": "**Common server variables:**"
-  },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "reason": "not_translated",
@@ -28,12 +23,7 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
-   "sample": "**General client information:**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-   "reason": "not_translated",
-   "sample": "**User status information:**"
+   "sample": "**Common server variables:**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
@@ -43,12 +33,7 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
-   "sample": "**Traffic counters, which are available only on the status page:**"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
-   "reason": "not_translated",
-   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
+   "sample": "**General client information:**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
@@ -56,9 +41,29 @@
    "sample": "### Two factor authentication for RouterOS user login (MFA/2FA)"
   },
   {
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
+   "reason": "not_translated",
+   "sample": "**User status information:**"
+  },
+  {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
    "sample": "**Here are the necessary configuration options on your MikroTik router.**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
+   "reason": "not_translated",
+   "sample": "**Traffic counters, which are available only on the status page:**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
+   "reason": "not_translated",
+   "sample": "**Here are the configuration steps for User Manager**,"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "reason": "not_translated",
+   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -71,6 +76,11 @@
    "sample": "**MTU Change Example**"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+  },
+  {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
    "sample": "### **Change of Authorization**"
@@ -81,14 +91,14 @@
    "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
-   "reason": "not_translated",
-   "sample": "**Here are the configuration steps for User Manager**,"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+   "sample": "- dst-port - src-port"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Static host properties**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
@@ -96,14 +106,14 @@
    "sample": "## Port Isolation/Leakage"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Dynamic host properties (read-only)**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
-   "sample": ":::danger Due to hardware limitations, it is not possible to match broadcast/mul"
+   "sample": "**Conditions part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
@@ -111,14 +121,14 @@
    "sample": "VLAN Hybrid ports can forward both tagged and untagged traffic. This configurati"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
-   "sample": "**Static host properties**"
+   "sample": "**Action part parameters**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
    "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
+   "sample": ":::danger Due to hardware limitations, it is not possible to match broadcast/mul"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -126,34 +136,9 @@
    "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
    "sample": "**Static host properties**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Action part parameters**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Action part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -161,9 +146,9 @@
    "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Dynamic host properties (read-only)**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
@@ -176,9 +161,19 @@
    "sample": "**QoS configuration schemes**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
-   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
+   "sample": "**Conditions part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
@@ -186,9 +181,19 @@
    "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+   "reason": "not_translated",
+   "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
    "reason": "not_translated",
    "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
+  },
+  {
+   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
@@ -196,24 +201,29 @@
    "sample": "**SW1**: due to it being the root bridge, it advertises a root path cost of 0 to"
   },
   {
-   "file": "docs-7.24/cli-reference/partitions.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## partitions **Conditions:** !i386, !smips, !mmips **Syscap:** partitions **Typ"
-  },
-  {
-   "file": "docs-7.24/cli-reference/ppp/profile.md",
+   "file": "docs-7.24/cli-reference/routing/bgp/session/resend.md",
    "reason": "not_translated",
-   "sample": "## ppp/profile **Type:** Directory"
+   "sample": "## routing/bgp/session/resend **Conditions:** !smips **Type:** Command"
   },
   {
-   "file": "docs-7.24/cli-reference/radius/reset-counters.md",
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **use-ip-firewall** (*yes \\| no*; Def"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching.md",
    "reason": "not_translated",
-   "sample": "## radius/reset-counters **Type:** Command"
+   "sample": "For example: hEX S, hAP ax lite, hEX Refresh, RBM33G, RB4011, RB1100AHx4. See [S"
   },
   {
-   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "meta_reply",
+   "sample": "### VLAN Example - InterVLAN Routing by Bridge"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "not_translated",
+   "sample": "### VLAN Tunneling (QinQ)"
   }
  ],
  "policy_bilingual": {},
@@ -254,18 +264,18 @@
    "reason": "model-kept-english-after-retry"
   },
   {
-   "file": "docs-7.24/cli-reference/partitions.md",
-   "heading": "## partitions",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.24/cli-reference/ppp/profile.md",
-   "heading": "## ppp/profile",
+   "file": "docs-7.24/cli-reference/routing/bgp/session/resend.md",
+   "heading": "## routing/bgp/session/resend",
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/cli-reference/radius/reset-counters.md",
-   "heading": "## radius/reset-counters",
+   "file": "docs-7.24/bridging-and-switching.md",
+   "heading": "VLAN Example - InterVLAN Routing by Bridge",
+   "reason": "meta_reply"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "heading": "VLAN Tunneling (QinQ)",
    "reason": "not_translated"
   }
  ],
@@ -277,9 +287,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 744,
+  "unchanged": 786,
   "baselined": 0,
-  "created": 4165,
+  "created": 4123,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -291,12 +301,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 62164,
+  "blocks": 61994,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 4006,
-  "units": 65153,
+  "pages": 3942,
+  "units": 64983,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -311,7 +321,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 12256,
+    "blocks": 12086,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23969,33 +23979,9 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 170,
+    "blocks": 96,
     "title": true,
     "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/partitions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/ppp/profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/radius/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
     "description": false
    },
    {
@@ -24008,495 +23994,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/session/refresh.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/routing/bgp/session/resend.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/session/stop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/session.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/template.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/vpls.md",
-    "blocks": 5,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/vpn.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/discourse.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/fantasy.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/filter/chain.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/filter/community-ext-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/filter/community-large-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/filter/community-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/filter/filter-wizard.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/filter/num-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/filter/rule.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/filter/select-rule.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/filter/sync.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/filter/test-as-path-regexp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/gmp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/id.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/igmp-proxy/interface.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/igmp-proxy/mfc.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/igmp-proxy.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/isis/instance.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/isis/interface-template.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/isis/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/isis/lsp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/isis/neighbor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/nexthop/dump-dot.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/nexthop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/ospf/area/range.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/ospf/area.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/ospf/instance.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/ospf/interface-template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/ospf/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/ospf/lsa.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/ospf/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/ospf/static-neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/bsr/candidate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/bsr/rp-candidate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/bsr/rp-set.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/bsr.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/igmp-interface-template.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/instance.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/interface-template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/static-rp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/uib-g.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm/uib-sg.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/pimsm.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/rip/instance.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/rip/interface-template.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/rip/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/rip/keys.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/rip/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/rip/static-neighbor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/route.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/rpki/rpki-check.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/rpki/rpki-query.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -32395,9 +31893,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 119048,
-  "completion": 77403,
-  "calls": 104
+  "prompt": 195357,
+  "completion": 152739,
+  "calls": 169
  },
  "model": "subq-savant-1.4-free",
  "error": null
