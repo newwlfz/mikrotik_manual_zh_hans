@@ -1,15 +1,16 @@
 ---
-title: "Traffic Generator"
-description: 'Traffic Generator is a MikroTik RouterOS tool for evaluating device performance by generating and sending raw packets over ports, collecting latency, jitter, throughput, and packet loss data. It supports advanced features like OOO detection and PCAP injection, with configurable properties and commands for quick setup.'
+title: "流量生成器"
+description: "Traffic Generator 是 MikroTik RouterOS 的一款工具，通过在各端口上生成并发送原始数据包来评估设备性能，并采集延迟、抖动、吞吐量和丢包数据。它支持 OOO 检测和 PCAP 注入等高级功能，并提供可配置的属性与命令，便于快速完成设置。"
 tags:
   - 'traffic-generator'
   - 'packet-generation'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/traffic-generator
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:42:12.400Z"
+translated_at: "2026-12-13T07:12:47.148Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "流量生成器"
 ---
 
 Traffic Generator 是一种工具，可用于评估 DUT（被测设备）或 SUT（被测系统）的性能。
@@ -105,37 +106,37 @@ Traffic Generator 的用法与 [bandwidth test](/docs/diagnostics-monitoring-and
 
 **子菜单：** `/tool/traffic-generator/port`
 
-This menu allows configuring ports that will be associated with a specific interface and will be used to receive/send generated packets.
+此菜单用于配置将关联到特定接口的端口，这些端口用于接收和发送生成的数据包。
 
 **Properties**
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Whether the port is disabled and does not participate in receiving/sending the packets |
-| **name** (*string*; Default: ) | Descriptive name of the port |
-| **interface** (*string*; Default: ) | Name of the interface associated with the port. |
+| **disabled** (*yes \| no*；默认值：**no**) | 端口是否已禁用并且不参与数据包的接收/发送 |
+| **name** (*string*；默认值：) | 端口的描述性名称 |
+| **interface** (*string*；默认值：) | 与该端口关联的接口名称。 |
 
-### Read-Only Properties {#read-only-properties-1}
+### 只读属性 {#read-only-properties-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **dynamic** (*yes \| no*) | Whether the port configuration is generated automatically. |
-| **first-header** (*ip \| mac \| raw \| udp \| vlan*) | Shows the suggested first header for packets to be sent out of the specified interface. This information can be used when creating packet templates. |
-| **inactive** (*yes \| no*) | Whether the port is inactive and can't participate in tx/rx of the packets. |
+| **dynamic** (*yes \| no*) | 端口配置是否自动生成。 |
+| **first-header** (*ip \| mac \| raw \| udp \| vlan*) | 显示从指定接口发出的数据包所建议的第一报头。创建数据包模板时可以使用此信息。 |
+| **inactive** (*yes \| no*) | 端口是否处于非活动状态并且无法参与数据包的 tx/rx。 |
 
-## Stats
+## 统计信息 {#stats}
 
-**Sub-menu:** `/tool/traffic-generator/stats`
+**子菜单：** `/tool/traffic-generator/stats`
 
-If the traffic generator is not running in **quick** mode then all statistics about the test are stored in this menu.
+如果流量生成器未以 **quick** 模式运行，则测试的所有统计信息都存储在此菜单中。
 
-### Latency Distribution
+### 延迟分布 {#latency-distribution}
 
-**Sub-menu:** `/tool/traffic-generator/stats/latency-distribution`
+**子菜单：** `/tool/traffic-generator/stats/latency-distribution`
 
 This sub-menu shows how many packets are received in a specific latency range. The latency range can be viewed by streams or by sequences (for example, **print stream-num=3**, **print seq=10**)
 
-Here is an example output of the latency graph:
+以下是延迟图的示例输出：
 
 ```ros
 [admin@test-host] /tool/traffic-generator/stats/latency-distribution> print            
@@ -207,20 +208,20 @@ Here is an example output of the latency graph:
 64 0-993us             1 221 523       18.54%
 ```
 
-## Properties {#properties-1}
+## 属性 {#properties-1}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **count** (*integer*) | Number of packets in the current latency range |
-| **graph** (*string*) | graphical representation of share |
-| **latency** (*string*) | latency range |
-| **share** (*percent*) | Percentage of packets falling in this latency range. |
+| **count** (*integer*) | 当前延迟范围内的数据包数量 |
+| **graph** (*string*) | 占比的图形表示 |
+| **latency** (*string*) | 延迟范围 |
+| **share** (*percent*) | 落入此延迟范围的数据包百分比。 |
 
-### Stream Stats
+### 流统计 {#stream-stats}
 
-**Sub-menu:** `/tool/traffic-generator/stats/stream`
+**子菜单：** `/tool/traffic-generator/stats/stream`
 
-This sub-menu stores statistics sorted by streams. Output is the same as in **quick** mode.
+该子菜单按流存储统计数据。输出与 **quick** 模式相同。
 
 ```ros
 [admin@test-host] /tool/traffic-generator/stats/stream> print 
@@ -243,11 +244,11 @@ This sub-menu stores statistics sorted by streams. Output is the same as in **qu
 65 TOT    TOT     1 827 881 1009.6...     1 527 584 843.8Mbps       300 297 165.8Mbps
 ```
 
-### Port Stats
+### 端口统计 {#port-stats}
 
-**Sub-menu:** `/tool/traffic-generator/stats/port`
+**子菜单：** `/tool/traffic-generator/stats/port`
 
-This sub-menu stores statistics sorted by rx/tx ports.
+该子菜单按 rx/tx 端口存储统计数据。
 
 ```ros
 [admin@test-host] /tool/traffic-generator/stats/port> print 
@@ -263,11 +264,11 @@ This sub-menu stores statistics sorted by rx/tx ports.
  8 3      TOT                     0              0      0bps        87 080 1010.1...        72 806
 ```
 
-### Raw Stats
+### 原始统计 {#raw-stats}
 
-**Sub-menu:** `/tool/traffic-generator/stats/raw`
+**子菜单：** `/tool/traffic-generator/stats/raw`
 
-This sub-menu stores raw statistics data.
+该子菜单用于存储原始统计数据。
 
 ```ros
 [admin@test-host] /tool/traffic-generator/stats/raw> print 
@@ -287,35 +288,35 @@ This sub-menu stores raw statistics data.
 
 ## Streams
 
-### Properties {#properties-2}
+### 属性 {#properties-2}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **disabled** (*yes \| no*; Default: **no**) | Whether the stream is disabled |
-| **mbps** (*integer [0..4294967295]*; Default: **0**) | Value in Megabits per second that the stream will try to generate. |
-| **name** (*string*; Default: ) | Descriptive name of the stream. |
-| **num** (*integer [0..15]*; Default: **0**) |  |
-| **packet-size** (*integer[1..65535] [-integer[1..65535]]*; Default: **0**) | Generated size of the packets in bytes. Can be set as the range for random packet size generation. |
-| **port** (*string*; Default: ) | Name of the port from the Port menu that will be used to transmit packets. |
-| **pps** (*integer [0..4294967295]*; Default: **0**) | Packets per second that the stream will try to generate. |
-| **tx-template** (*string*; Default: ) | Name of the packet template from packet-template or raw-packet-template menus used as the packet content source. |
+| **disabled** (*yes \| no*；默认值：**no**) | 是否禁用该数据流 |
+| **mbps** (*integer [0..4294967295]*；默认值：**0**） | 数据流将尝试生成的速率，单位为兆比特每秒。 |
+| **name** (*string*；默认值： ) | 数据流的描述性名称。 |
+| **num** (*integer [0..15]*；默认值：**0**) |  |
+| **packet-size** (*integer[1..65535] [-integer[1..65535]]*；默认值：**0**) | 生成的数据包大小，单位为字节。可设置为范围，用于随机生成数据包大小。 |
+| **port** (*string*；默认值： ) | 来自 Port 菜单的端口名称，用于发送数据包。 |
+| **pps** (*integer [0..4294967295]*；默认值：**0**) | 数据流将尝试生成的数据包每秒速率。 |
+| **tx-template** (*string*；默认值： ) | 来自 packet-template 或 raw-packet-template 菜单的数据包模板名称，用作数据包内容来源。 |
 
-## Configuration Examples
+## 配置示例 {#configuration-examples}
 
-### IPsec tunnel performance test
+### IPsec 隧道性能测试 {#ipsec-tunnel-performance-test}
 
-Consider the following test setup
+考虑以下测试环境。
 
 ![](/img/5bae37f27f75c657.webp)
 
-System Under Test (SUT) consists of two routers connected to a traffic generator server. The connection between both SUT routers is IPSec encrypted.
+被测系统（SUT）由两台路由器组成，这两台路由器均连接到一台流量发生器服务器。两台 SUT 路由器之间的连接采用 IPsec 加密。
 
-The traffic generator will run two streams:
+流量发生器将运行两条流：
 
-- In a direction from 1.1.1.0/24 network to 2.2.2.0/24 network.
-- In a direction from 2.2.2.0/24 network to 1.1.1.0/24 network.
+- 从 1.1.1.0/24 网络到 2.2.2.0/24 网络的方向。
+- 从 2.2.2.0/24 网络到 1.1.1.0/24 网络的方向。
 
-#### R1 routing and IPsec setup
+#### R1 路由和 IPsec 配置 {#r1-routing-and-ipsec-setup}
 
 ```ros
 /ip/address
@@ -336,7 +337,7 @@ add sa-src-address=192.168.33.1 sa-dst-address=192.168.33.2 \
     src-address=1.1.1.0/24 dst-address=2.2.2.0/24 tunnel=yes
 ```
 
-#### R2 routing and IPsec setup
+#### R2 路由和 IPsec 配置 {#r2-routing-and-ipsec-setup}
 
 ```ros
 /ip/address
@@ -357,7 +358,7 @@ add sa-src-address=192.168.33.2 sa-dst-address=192.168.33.1 \
     src-address=2.2.2.0/24 dst-address=1.1.1.0/24 tunnel=yes
 ```
 
-#### Traffic generator server setup
+#### 流量生成器服务器配置 {#traffic-generator-server-setup}
 
 ```ros
 /ip/address
@@ -365,7 +366,7 @@ add address=1.1.1.1/24 interface=ether2
 add address=2.2.2.1/24 interface=ether3
 ```
 
-First, we will define which ports will be used as traffic generator tx/rx ports.
+首先，定义哪些端口将用作流量生成器的 tx/rx 端口。
 
 ```ros
 /tool/traffic-generator/port
@@ -383,9 +384,9 @@ add header-stack=mac,ip,udp ip-dst=1.1.1.1/32 ip-gateway=2.2.2.2 ip-src=2.2.2.1/
     name=routing-2 port=port1
 ```
 
-Notice that mac addresses were not specified since the template generator can assume the next-hop mac address automatically by sending ARP messages. Since we are doing routing and the destination IP is not directly reachable, we have set **the ip-gateway** parameter to determine the next-hop mac-address.
+请注意，此处未指定 MAC 地址，因为模板生成器可以通过发送 ARP 报文自动推断下一跳 MAC 地址。由于采用路由方式，目的 IP 无法直接到达，因此设置了 **ip-gateway** 参数以确定下一跳 MAC 地址。
 
-When running **print** you can see all assumed (detected) values including MAC addresses.
+运行 **print** 时，可以看到所有推断（检测）出的值，包括 MAC 地址。
 
 ```ros
 [admin@test-host] /tool/traffic-generator/packet-template> print 
@@ -404,13 +405,13 @@ When running **print** you can see all assumed (detected) values including MAC a
    assumed-udp-dst-port=200 ip-gateway=2.2.2.2 data=uninitialized data-byte=0
 ```
 
-For example, if any router in SUT were to change, the assumed mac-addresses would not be updated automatically. To update packet templates, simply issue the command:
+例如，如果 SUT 中的任何路由器发生变更，所假定的 mac-addresses 将不会自动更新。要更新数据包模板，只需执行以下命令：
 
 ```ros
 /tool/traffic-generator/packet-template/set [find]
 ```
 
-The last part is to configure streams
+最后一部分是配置流。
 
 ```ros
 /tool/traffic-generator/stream
@@ -420,9 +421,9 @@ add disabled=no mbps=500 name=str3 id=4 packet-size=1450 port=port1 pps=0 \
     tx-template=routing-2
 ```
 
-Notice that each stream has a unique **id** value. This value identifies stream packets, otherwise, the traffic generator will not work.
+请注意，每个流都有一个唯一的 **id** 值。该值用于标识流的数据包，否则流量生成器将无法工作。
 
-Now we are ready to run the test. In this case, **quick** mode will be used:
+现在可以运行测试了。本例中将使用 **quick** 模式：
 
 ```ros
 [admin@test-host] /tool/traffic-generator> quick mbps=450
@@ -449,4 +450,4 @@ TOT    4       1 645 464 454.4Mbps     1 626 896 449.3Mbps       627 480        
 TOT    TOT     3 290 932 908.9Mbps     3 195 097 882.4Mbps       907 654        95 835  26.4Mbps
 ```
 
-Stats show throughput of each stream and total throughput of both streams, Out-of-order packet count, Loss rate, latency, and jitter.
+统计信息显示每个流的吞吐量、两个流的总吞吐量、乱序数据包数、丢包率、延迟和抖动。

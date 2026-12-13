@@ -49,6 +49,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Layer7",
+   "original": "Layer7",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Loop Protect",
    "original": "Loop Protect",
    "reason": "model-kept-proper-noun"
@@ -61,6 +66,11 @@
   {
    "key": "MACsec",
    "original": "MACsec",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Mangle",
+   "original": "Mangle",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -131,6 +141,11 @@
   {
    "key": "VXLAN",
    "original": "VXLAN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Watchdog",
+   "original": "Watchdog",
    "reason": "model-kept-proper-noun"
   }
  ],

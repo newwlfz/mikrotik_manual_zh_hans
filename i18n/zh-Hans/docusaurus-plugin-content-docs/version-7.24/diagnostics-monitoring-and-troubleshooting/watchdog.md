@@ -1,11 +1,11 @@
 ---
 title: "Watchdog"
-description: 'The Watchdog page in RouterOS configuration allows setting up system reboots triggered by unresponsive IP addresses or software lockups, with options for ping monitoring and automatic support output file generation via email.'
+description: "RouterOS 配置中的 Watchdog 页面可用于设置由无响应的 IP 地址或软件锁死触发的系统重启，并提供 Ping 监控和通过电子邮件自动生成支持输出文件的选项。"
 tags:
   - 'watchdog'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/watchdog
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:42:12.400Z"
+translated_at: "2026-12-13T07:12:47.148Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -40,7 +40,7 @@ translation_source: "llm"
 
 ## 快速示例 {#quick-example}
 
-To make the system generate a support output file and send it automatically to support@example.com through the 192.0.2.1 in case of a software crash:
+要使系统在软件崩溃时生成支持输出文件，并通过 192.0.2.1 自动发送到 support@example.com：
 
 ```ros
 [admin@MikroTik] /system/watchdog/set auto-send-supout=yes \

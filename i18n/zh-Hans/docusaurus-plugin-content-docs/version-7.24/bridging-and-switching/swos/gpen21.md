@@ -4,7 +4,7 @@ description: "MikroTik GPEN21 智能 PoE 供电注入器和中继器的 SwOS Lit
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/swos/gpen21
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "GPEN21 系列手册"
-translated_at: "2026-12-13T06:42:12.400Z"
+translated_at: "2026-12-13T07:12:47.148Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

@@ -6,7 +6,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/rest-api
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:42:12.400Z"
+translated_at: "2026-12-13T07:12:47.148Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -19,7 +19,7 @@ translation_source: "llm"
 
 当 `www-ssl` 服务运行中（HTTPS 访问）时，可以连接到：
 
-- `https://<router_IP>/rest`
+`https://<router_IP>/rest`
 
 当 `www` 服务运行（HTTP 访问）时，可连接到：
 

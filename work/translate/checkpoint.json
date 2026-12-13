@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T064212Z-8863e8",
- "started_at": "2026-12-13T06:42:12.747Z",
- "started_ms": 1797144132747,
+ "run_id": "20261213T071247Z-f54255",
+ "started_at": "2026-12-13T07:12:47.487Z",
+ "started_ms": 1797145967487,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797145632747,
- "deadline": "2026-12-13T07:07:12.747Z",
+ "deadline_ms": 1797147467487,
+ "deadline": "2026-12-13T07:37:47.487Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T07:06:12.747Z",
- "stopped_ms": 1797145572747,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-13T07:37:14.508Z",
+ "stopped_ms": 1797147434508,
+ "elapsed_ms": 1467021,
+ "headroom_ms": 32979,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
-  "page_index": 35
+  "file_rel": "firewall-and-quality-of-service/firewall/nat.md",
+  "page_index": 34
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
@@ -25,63 +25,62 @@
   "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.24/authentication-authorization-accounting/radius.md",
-  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
+  "docs-7.24/bridging-and-switching/swos/gpen21.md",
   "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
+  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/developer-guides/api.md",
   "docs-7.24/developer-guides/rest-api.md",
-  "docs-7.24/developer-guides/scripting/scripting-examples.md",
+  "docs-7.24/developer-guides/api.md",
   "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
+  "docs-7.24/developer-guides/scripting/scripting-examples.md",
   "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/profiler.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/resource.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/log.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/speed-test.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/torch.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traceroute.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow.md",
-  "docs-7.24/firewall-and-quality-of-service/firewall/address-lists.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/watchdog.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
+  "docs-7.24/firewall-and-quality-of-service/firewall/layer7.md",
+  "docs-7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
   "docs-7.24/firewall-and-quality-of-service/connection-tracking.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-generator.md"
+  "docs-7.24/firewall-and-quality-of-service/firewall/mangle.md",
+  "docs-7.24/firewall-and-quality-of-service/firewall/filter.md",
+  "docs-7.24/firewall-and-quality-of-service/firewall.md",
+  "docs-7.24/firewall-and-quality-of-service/kid-control.md",
+  "docs-7.24/firewall-and-quality-of-service/nat-pmp.md",
+  "docs-7.24/firewall-and-quality-of-service/firewall/nat.md"
  ],
- "completed_pages": 35,
+ "completed_pages": 34,
  "pending": {
-  "blocks": 60189,
-  "titles": 1402,
-  "labels": 429,
-  "descriptions": 1014,
-  "pages": 3666,
-  "units": 63034,
+  "blocks": 59979,
+  "titles": 1388,
+  "labels": 423,
+  "descriptions": 1006,
+  "pages": 3659,
+  "units": 62796,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 373,
+    "titles": 370,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 341,
+    "titles": 338,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 10281,
-    "titles": 285,
-    "sidebar_labels": 188,
-    "descriptions": 274
+    "blocks": 10071,
+    "titles": 277,
+    "sidebar_labels": 182,
+    "descriptions": 266
    },
    "hardware": {
     "blocks": 13111,
@@ -9689,7 +9688,7 @@
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/watchdog.md",
     "blocks": 25,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -9737,7 +9736,7 @@
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/layer7.md",
     "blocks": 26,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -9745,7 +9744,7 @@
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/mangle.md",
     "blocks": 29,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21289,7 +21288,7 @@
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/watchdog.md",
     "blocks": 25,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21337,7 +21336,7 @@
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/firewall/layer7.md",
     "blocks": 17,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21345,7 +21344,7 @@
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/firewall/mangle.md",
     "blocks": 11,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23767,14 +23766,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "developer-guides/rest-api.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "developer-guides/scripting/scripting-examples.md",
     "blocks": 1,
     "title": false,
@@ -23824,71 +23815,23 @@
    {
     "section": "docs-7.24",
     "path": "diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/watchdog.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/connection-tracking.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/firewall/address-lists.md",
-    "blocks": 0,
+    "blocks": 2,
     "title": false,
-    "sidebar_label": true,
+    "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/firewall/filter.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/firewall/layer7.md",
-    "blocks": 17,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/firewall/mangle.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/firewall/nat.md",
-    "blocks": 59,
+    "blocks": 39,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23896,15 +23839,15 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/firewall.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/kid-control.md",
-    "blocks": 17,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23912,7 +23855,7 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/nat-pmp.md",
-    "blocks": 20,
+    "blocks": 16,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -29442,26 +29385,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 319,
-  "shard_entries": 5181,
-  "merged_entries": 5148
+  "shard_files": 325,
+  "shard_entries": 5396,
+  "merged_entries": 5361
  },
  "counts": {
-  "translated": 242,
-  "llm_translated": 222,
-  "tm_reused": 20,
-  "titles": 11,
-  "labels": 6,
+  "translated": 210,
+  "llm_translated": 199,
+  "tm_reused": 11,
+  "titles": 8,
+  "labels": 5,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T061320Z-e5bba3",
+  "run_id": "20261213T064212Z-8863e8",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T06:13:20.358Z",
-  "finished_at": "2026-12-13T06:37:34.262Z",
+  "started_at": "2026-12-13T06:42:12.747Z",
+  "finished_at": "2026-12-13T07:06:12.747Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 200,
-  "tm_merged_entries": 4910
+  "translated": 242,
+  "tm_merged_entries": 5148
  }
 }

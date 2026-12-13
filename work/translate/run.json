@@ -1,29 +1,29 @@
 {
  "schema": 1,
- "started_at": "2026-12-13T06:42:12.747Z",
- "finished_at": "2026-12-13T07:10:51.827Z",
+ "started_at": "2026-12-13T07:12:47.487Z",
+ "finished_at": "2026-12-13T07:41:11.601Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 242,
- "translated_blocks": 222,
- "translated_titles": 11,
- "translated_sidebar_labels": 6,
+ "translated": 210,
+ "translated_blocks": 199,
+ "translated_titles": 8,
+ "translated_sidebar_labels": 5,
  "translated_comments": 0,
- "llm_translated": 222,
- "tm_reused": 20,
- "pages": 35,
+ "llm_translated": 199,
+ "tm_reused": 11,
+ "pages": 34,
  "block_errors": [
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-   "reason": "not_translated",
-   "sample": "**Common server variables:**"
-  },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "reason": "not_translated",
    "sample": "### **Parameters asked during the setup process**"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
+   "reason": "not_translated",
+   "sample": "**Common server variables:**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
@@ -41,19 +41,14 @@
    "sample": "#### **Printable login credentials for a single user**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-   "reason": "not_translated",
-   "sample": "**Traffic counters, which are available only on the status page:**"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
    "sample": "**Here are the necessary configuration options on your MikroTik router.**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
+   "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
-   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
+   "sample": "**Traffic counters, which are available only on the status page:**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
@@ -63,7 +58,12 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
-   "sample": "### **Stop Accounting-Request packet**"
+   "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+   "reason": "not_translated",
+   "sample": "**MTU Change Example**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
@@ -71,9 +71,14 @@
    "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+   "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
-   "sample": "**MTU Change Example**"
+   "sample": "### **Stop Accounting-Request packet**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
@@ -88,7 +93,7 @@
   {
    "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+   "sample": "- dst-port - src-port"
   },
   {
    "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
@@ -96,19 +101,9 @@
    "sample": ":::danger Due to hardware limitations, it is not possible to match broadcast/mul"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
    "sample": "**Static host properties**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
@@ -116,12 +111,7 @@
    "sample": "**Static host properties**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
-   "reason": "not_translated",
-   "sample": "VLAN Hybrid ports can forward both tagged and untagged traffic. This configurati"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
    "sample": "**Dynamic host properties (read-only)**"
   },
@@ -131,9 +121,9 @@
    "sample": "* **Change Password**: Updates the device access keys. * **Backup Configuration*"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
+   "sample": "**Dynamic host properties (read-only)**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
@@ -141,19 +131,34 @@
    "sample": "**Conditions part parameters**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Action part parameters**"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
-   "sample": "**Action part parameters**"
+   "sample": "**Conditions part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
+   "reason": "not_translated",
+   "sample": "VLAN Hybrid ports can forward both tagged and untagged traffic. This configurati"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "reason": "not_translated",
    "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
@@ -167,8 +172,8 @@
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
+   "reason": "not_translated",
+   "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
@@ -176,19 +181,14 @@
    "sample": ":::warning Our access port (**ether3**) at this point expects tagged and untagge"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "not_translated",
-   "sample": "* **Default VLAN ID**: Sets the Port VLAN ID (PVID) assigned to incoming untagge"
+   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
    "reason": "not_translated",
    "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
-  },
-  {
-   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
@@ -206,19 +206,9 @@
    "sample": "- The first word must contain a *command word*. - The sentence must contain a *z"
   },
   {
-   "file": "docs-7.24/developer-guides/rest-api.md",
-   "reason": "echo",
-   "sample": "- `https://<router_IP>/rest`"
-  },
-  {
    "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
    "reason": "not_translated",
    "sample": "- **System Administrator**: sysadmin@thingsboard.org / sysadmin - **Tenant Admin"
-  },
-  {
-   "file": "docs-7.24/developer-guides/scripting/scripting-examples.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "username,password,local\\_address,remote\\_address,profile,service"
   },
   {
    "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
@@ -231,13 +221,18 @@
    "sample": "## Get/Set unnamed elements in an array"
   },
   {
+   "file": "docs-7.24/developer-guides/scripting/scripting-examples.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "username,password,local\\_address,remote\\_address,profile,service"
+  },
+  {
    "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
    "reason": "not_translated",
    "sample": "Check your device access token by clicking on the device you've just created and"
   },
   {
    "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
-   "reason": "echo",
+   "reason": "model-kept-english-after-retry",
    "sample": "- arp-ping - address - src-address - count - dscp - interface - interval - routi"
   },
   {
@@ -251,14 +246,24 @@
    "sample": "- source.ip - source.port - destination.ip - destination.port - network.transpor"
   },
   {
-   "file": "docs-7.24/firewall-and-quality-of-service/connection-tracking.md",
-   "reason": "echo",
-   "sample": "- NAT - Firewall: - connection-bytes - connection-mark - connection-type - conne"
+   "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
+   "reason": "not_translated",
+   "sample": "This sub-menu shows how many packets are received in a specific latency range. T"
   },
   {
    "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
+   "reason": "structure",
+   "sample": "To construct the actual packet that will be generated, packet-template is used."
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
+   "reason": "structure",
+   "sample": "By default print is equivalent to `print static` and shows only static rules."
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/firewall.md",
    "reason": "not_translated",
-   "sample": "This menu allows configuring ports that will be associated with a specific inter"
+   "sample": "- **raw**: - prerouting - output - **filter**: - input - forward - output - **ma"
   }
  ],
  "policy_bilingual": {},
@@ -307,9 +312,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 1125,
+  "unchanged": 1136,
   "baselined": 0,
-  "created": 3784,
+  "created": 3773,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -321,30 +326,30 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 60189,
-  "titles": 1402,
-  "labels": 429,
-  "descriptions": 1014,
-  "pages": 3666,
-  "units": 63034,
+  "blocks": 59979,
+  "titles": 1388,
+  "labels": 423,
+  "descriptions": 1006,
+  "pages": 3659,
+  "units": 62796,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 373,
+    "titles": 370,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 341,
+    "titles": 338,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 10281,
-    "titles": 285,
-    "sidebar_labels": 188,
-    "descriptions": 274
+    "blocks": 10071,
+    "titles": 277,
+    "sidebar_labels": 182,
+    "descriptions": 266
    },
    "hardware": {
     "blocks": 13111,
@@ -9952,7 +9957,7 @@
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/watchdog.md",
     "blocks": 25,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -10000,7 +10005,7 @@
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/layer7.md",
     "blocks": 26,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -10008,7 +10013,7 @@
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/mangle.md",
     "blocks": 29,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21552,7 +21557,7 @@
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/watchdog.md",
     "blocks": 25,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21600,7 +21605,7 @@
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/firewall/layer7.md",
     "blocks": 17,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -21608,7 +21613,7 @@
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/firewall/mangle.md",
     "blocks": 11,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -24030,14 +24035,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "developer-guides/rest-api.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "developer-guides/scripting/scripting-examples.md",
     "blocks": 1,
     "title": false,
@@ -24087,71 +24084,23 @@
    {
     "section": "docs-7.24",
     "path": "diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/watchdog.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/connection-tracking.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/firewall/address-lists.md",
-    "blocks": 0,
+    "blocks": 2,
     "title": false,
-    "sidebar_label": true,
+    "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/firewall/filter.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/firewall/layer7.md",
-    "blocks": 17,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/firewall/mangle.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/firewall/nat.md",
-    "blocks": 59,
+    "blocks": 39,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -24159,15 +24108,15 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/firewall.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/kid-control.md",
-    "blocks": 17,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -24175,7 +24124,7 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/nat-pmp.md",
-    "blocks": 20,
+    "blocks": 16,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -29705,9 +29654,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 212215,
-  "completion": 196219,
-  "calls": 170
+  "prompt": 195370,
+  "completion": 171374,
+  "calls": 158
  },
  "model": "subq-savant-1.4-free",
  "error": null
