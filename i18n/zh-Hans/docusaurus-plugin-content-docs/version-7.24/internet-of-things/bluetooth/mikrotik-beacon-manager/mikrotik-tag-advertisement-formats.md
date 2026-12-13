@@ -2,7 +2,7 @@
 title: "MikroTik Tag advertisement formats"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:59:39.321Z"
+translated_at: "2026-12-13T16:30:16.705Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -70,95 +70,95 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
 
 在“Secret”部分中，有 7 个 `flags`（第 24 个八位组）：
 
-- `FLAG_REED_SWITCH` (1st bit - if set to 1, shows that the reed switch was closed at the moment of advertising)
-- `FLAG_ACCEL_TILT` (2nd bit - if set to 1, shows that the advertisement was sent by tilting the device)
-- `FLAG_ACCEL_FREE_FALL` (3d bit - if set to 1, shows that the advertisement was sent by dropping the device)
-- `FLAG_IMPACT_X` (4th bit - if set to 1, shows that there was an impact on the x-axis at the moment of advertising)
-- `FLAG_IMPACT_Y` (5th bit - if set to 1, shows that there was an impact on the y-axis at the moment of advertising)
-- `FLAG_IMPACT_Z` (6th bit - if set to 1, shows that there was an impact on the z-axis at the moment of advertising)
-- `FLAG_ACCEL_DISABLED` (7th bit - if set to 1, shows that acceleromater was disabled)
-For example, if you see that the 24st octet of the hex message is "02" (when converting the value "02" from **hexadecimal** to **binary** it is "0010" → 2nd bit is set to 1) → it means that the device was tilted. If you see "04" (**hex** "04" to **bin** is "0100" → 3d bit is set to 1) → it means that the device was dropped (freefalling triggered). If you see "38" (**hex** to **bin** it is "00111000" → 4th, 5th, and 6th bits are set to 1) →  it means that when the advertisement was sent, the accelerometer detected an impact/wake-up on all 3 x/y/z-axis.
+- `FLAG_REED_SWITCH`（第 1 位 - 若置为 1，表示广播时磁簧开关处于闭合状态）
+- `FLAG_ACCEL_TILT`（第 2 位 - 若置为 1，表示该广播是通过倾斜设备发送的）
+- `FLAG_ACCEL_FREE_FALL`（第 3 位 - 若置为 1，表示该广播是通过让设备跌落发送的）
+- `FLAG_IMPACT_X`（第 4 位 - 若置为 1，表示广播时 x 轴受到冲击）
+- `FLAG_IMPACT_Y`（第 5 位 - 若置为 1，表示广播时 y 轴受到冲击）
+- `FLAG_IMPACT_Z`（第 6 位 - 若置为 1，表示广播时 z 轴受到冲击）
+- `FLAG_ACCEL_DISABLED`（第 7 位 - 若置为 1，表示加速度计已被禁用）
+例如，若十六进制消息的第 24 个八位组为 “02”（将 “02” 从**十六进制**转换为**二进制**为 “0010” → 第 2 位置为 1），则说明设备发生了倾斜。若为 “04”（**十六进制** “04” 转**二进制**为 “0100” → 第 3 位置为 1），则说明设备发生了跌落（触发自由落体）。若为 “38”（**十六进制**转**二进制**为 “00111000” → 第 4、5、6 位均置为 1），则说明发送广播时，加速度计在 x/y/z 三个轴上都检测到冲击/唤醒。
 
-More examples (for 24 octet's value):
+更多示例（针对 24 个八位字节的取值）：
 
-- "08" is the impact on just the x-axis;
-- "18" is the impact on the x and y-axis;
-- "28" is the impact on the x and z-axis;
-- "10" is the impact on just the y-axis;
-- "30" is the impact on y and z-axis;
-- "20" is the impact on just the z-axis.
-- "40" indicates disabled accelerometer.
+- “08” 表示仅 x 轴方向的影响；
+- “18” 表示 x 轴和 y 轴方向的影响；
+- “28” 表示 x 轴和 z 轴方向的影响；
+- “10” 表示仅 y 轴方向的影响；
+- “30” 表示 y 轴和 z 轴方向的影响；
+- “20” 表示仅 z 轴方向的影响。
+- “40” 表示加速度计已禁用。
 
-### MikroTik PDU Payload structure
+### MikroTik PDU 载荷结构 {#mikrotik-pdu-payload-structure}
 
-| Octet | Value | | |
+| 八位组 | 值 | | |
 | --- | --- | --- | --- |
-| 0 | 02 | Flags | length of the flags field |
-| 1 | 01 | Flags | type of the flags field |
-| 2 | 06 | Flags | data of the flags field |
-| 3 | 15 | Length | length of the payload |
-| 4 | FF | Type | manufacturer specific data |
+| 0 | 02 | Flags | Flags 字段的长度 |
+| 1 | 01 | Flags | Flags 字段的类型 |
+| 2 | 06 | Flags | Flags 字段的数据 |
+| 3 | 15 | Length | 载荷的长度 |
+| 4 | FF | Type | 厂商自定义数据 |
 | 5 | 4F | Company identifier | MikroTik |
 | 6 | 09 | Company identifier | MikroTik |
-| 7 | 01 | Version | the version of this advertisement structure |
-| 8 | 00 | UserData | user-configured part of the payload |
-| 9 | xx* | Secret | secret: salt |
-| 10 | xx* | Secret | secret: salt |
-| 11 | xx* | Secret | secret: acceleration on the X-axis |
-| 12 | xx* | Secret | secret: acceleration on the X-axis |
-| 13 | xx* | Secret | secret: acceleration on the Y-axis |
-| 14 | xx* | Secret | secret: acceleration on the Y-axis |
-| 15 | xx* | Secret | secret: acceleration on the Z-axis |
-| 16 | xx* | Secret | secret: acceleration on the Z-axis |
-| 17 | xx* | Secret | secret: temperature |
-| 18 | xx* | Secret | secret: temperature |
-| 19 | xx* | Secret | secret: uptime |
-| 20 | xx* | Secret | secret: uptime |
-| 21 | xx* | Secret | secret: uptime |
-| 22 | xx* | Secret | secret: uptime |
-| 23 | 00 | Secret | secret: flags |
-| 24 | xx* | Secret | secret: batteryPercentage |
+| 7 | 01 | Version | 该广播结构的版本 |
+| 8 | 00 | UserData | 载荷中由用户配置的部分 |
+| 9 | xx* | Secret | 密钥：salt |
+| 10 | xx* | Secret | 密钥：salt |
+| 11 | xx* | Secret | 密钥：X 轴加速度 |
+| 12 | xx* | Secret | 密钥：X 轴加速度 |
+| 13 | xx* | Secret | 密钥：Y 轴加速度 |
+| 14 | xx* | Secret | 密钥：Y 轴加速度 |
+| 15 | xx* | Secret | 密钥：Z 轴加速度 |
+| 16 | xx* | Secret | 密钥：Z 轴加速度 |
+| 17 | xx* | Secret | 密钥：温度 |
+| 18 | xx* | Secret | 密钥：温度 |
+| 19 | xx* | Secret | 密钥：运行时间 |
+| 20 | xx* | Secret | 密钥：运行时间 |
+| 21 | xx* | Secret | 密钥：运行时间 |
+| 22 | xx* | Secret | 密钥：运行时间 |
+| 23 | 00 | Secret | 密钥：flags |
+| 24 | xx* | Secret | 密钥：batteryPercentage |
 
-\* - can vary
+\* - 可变
 
-#### Example
+#### 示例 {#example}
 
-An example of the payload configured in MikroTik's format (non-encrypted) would be:
+以 MikroTik 格式配置的载荷（未加密）示例如下：
 
 | 02010615ff4f090100cea6000000000200a01c91085700005f |
 | --- |
 
-**020106** (first 3 octets) → Flags field's length, type and data.
+**020106**（前 3 个八位组）→ Flags 字段的长度、类型和数据。
 
-**15ff4f09** (4th, 5th, 6th and 7th octets) → Length (0x15 **hex-to-dec** is 21). Type (0xff). Company identifier (0x4f09).
+**15ff4f09**（第 4、5、6 和 7 个八位组）→ 长度（0x15 **十六进制转十进制** 为 21）。类型（0xff）。公司标识符（0x4f09）。
 
-**01** (8th octet)  →  Current version of the payload's structure. Should be the same for every payload (constant data).
+**01**（第 8 个八位字节）→ 负载结构的当前版本。每个负载都应该是相同的（常量数据）。
 
-**00** (9th octet) → Indicates that the payload is not encrypted. "01" would mean it is encrypted.
+**00**（第 9 个八位字节）→ 表示负载未加密。“01”则表示已加密。
 
-**cea6** (10th and 11th octets) → Salt. Each new payload should have a different salt value generated. You can use this value to check whether the identical payloads are encrypted differently. **The value itself does not contain any useful information**. If you see that the salt value is identical for two payloads received during different time intervals, it would mean that the two payloads received are exactly identical. You can calculate the salt value using the same principle that applies to the uptime calculation - see below.
+**cea6**（第 10 和第 11 个八位字节）→ 盐值。每个新负载都应生成不同的盐值。可用该值检查相同的负载是否以不同方式加密。**该值本身不包含任何有用信息**。如果在不同时间间隔收到的两个负载的盐值相同，说明这两个负载完全相同。可按照与运行时间计算相同的原理计算盐值——见下文。
 
-**0000**(12th and 13th octets) → acceleration on the X-axis at the moment of the broadcast = **0 m/s<sup>2</sup>**. Check acceleration calculation for the Z-axis below.
+**0000**（第 12 和第 13 个八位字节）→ 广播时刻 X 轴的加速度 = **0 m/s<sup>2</sup>**。Z 轴的加速度计算请见下文。
 
-**0000** (14th and 15th octets) → acceleration on the Y-axis at the moment of the broadcast = **0 m/s<sup>2</sup>**. Check acceleration calculation for the Z-axis below.
+**0000**（第 14 和第 15 个八位组）→ 广播时刻 Y 轴加速度 = **0 m/s<sup>2</sup>**。下文的 Z 轴加速度计算可作参考。
 
-**0200** (16th and 17th octets) → acceleration on the Z-axis at the moment of the broadcast = **0.0078 m/s<sup>2</sup>**. To get the decimal value out of the hex format you will need to follow the steps:
+**0200**（第 16 和第 17 个八位组）→ 广播时刻 Z 轴加速度 = **0.0078 m/s<sup>2</sup>**。要从十六进制格式中得出十进制值，请按以下步骤操作：
 
-- As noted before, multi-byte values are in little-endian and that means, to calculate the realm value, you will need to switch octets places (switch octets order). So the first step is to swap places for the values from 0x**0200** to 0x**0002**. 0x**0002** converted from **hexadecimal** to **decimal** is **02**.
-- Keep in mind that acceleration is in signed 8.8 fixed point format (two's complement) and that means that you basically need to divide the result by "256". The second step is to divide the value by 256 → (0x**0002** **hex** or **02** **dec**)/256 = 0.0078 m/s<sup>2</sup>.
-- The same calculation principle applies to the acceleration for the X and Y-axis. In our example, they just happen to be 0 → 0x0000/256=0.
+- 如前所述，多字节值为小端序，这意味着要计算实际值，需要交换八位组的位置（交换八位组顺序）。因此第一步是把 0x**0200** 的值交换为 0x**0002**。0x**0002** 从**十六进制**转换为**十进制**的结果为 **02**。
+- 请注意，加速度采用有符号 8.8 定点格式（二进制补码），因此实际上需要将结果除以 “256”。第二步是将该值除以 256 →（0x**0002** **hex** 或 **02** **dec**）/256 = 0.0078 m/s<sup>2</sup>。
+- X 轴和 Y 轴的加速度也适用相同的计算原理。在本例中，它们恰好为 0 → 0x0000/256=0。
 
-**a01c** (18th and 19th octets) → temperature detected by the tag in Celsius = **28.625 C**. Temperature is in little-endian (as it is a multi-byte value) and it is in **signed 16-bit integer [twos complement] 8.8 fixed point format**, so the same "formula" applies here as well:
-0x1ca0/256=28.625 C.
+**a01c**（第 18 和第 19 个八位组）→ 标签检测到的温度（摄氏度）= **28.625 C**。温度采用小端序（因为它是多字节值），并且为**有符号 16 位整数[二进制补码] 8.8 定点格式**，因此这里同样适用该 “公式”：
+0x1ca0/256=28.625 C。
 
-**91085700**(20th, 21st, 22nd, 23d octets) → tag's uptime in seconds = **5703825 s**. 0x91085700 is in little-endian, so just swap the octets to 0x00570891 and the result is 5703825 in decimal. That is 1584.395833 hours or 66-day uptime.
+**91085700**（第 20、21、22、23 个字节）→ 标签运行时间（秒）= **5703825 s**。0x91085700 采用小端序，因此只需将字节交换为 0x00570891，十进制结果即为 5703825。也就是 1584.395833 小时，即 66 天的运行时间。
 
-**00** (24th octet) → trigger (flag) that sent the payload. If it is "**00**" it means that no trigger was detected and that it is just a periodically broadcasted payload (based on the advertisement interval configured for the tag). If the value would be "**04**" it would mean that the device was dropped (freefalling triggered). You can find more information on the "flags" and the "Secret" section above in the **packet structure** section.
+**00**（第 24 个字节）→ 发送该载荷的触发器（标志）。如果为“**00**”，表示未检测到触发器，该载荷只是周期性广播的载荷（取决于为标签配置的广播间隔）。如果值为“**04**”，则表示设备发生了跌落（触发了自由落体）。有关“flags”和“Secret”的更多信息，请参阅上文的**数据包结构**部分。
 
-**5f** (25th octet) → battery percentage of the tag = **95 %**. 0x**5f** from hex to dec is 95.
+**5f**（第 25 个字节）→ 标签的电池电量百分比 = **95 %**。0x**5f** 从十六进制转换为十进制为 95。
 
 :::info
-Starting with v**7.11**, you can use the Peripheral Device section or/and Decode-ad feature to view decoded values!
+从 v**7.11** 开始，您可以使用 Peripheral Device 部分和/或 Decode-ad 功能查看解码后的值！
 :::
 
 ```
@@ -292,17 +292,17 @@ Add a new script under the "**System>Scripts**" tab and import the script there 
 }
 ```
 
-The only line that you need to alter is the:
+唯一需要修改的行是：
 
 ```
 :local addressRegex "2C:C8:1B:4B:BB:0A"
 ```
 
-line, where you need to input the MAC address of the tag.
+即需要填入 tag 的 MAC 地址的那一行。
 
-Save the script with whichever name you like, for example, **decode**.
+以任意名称保存脚本，例如 **decode**。
 
-Run the script via the command line interface ("**New Terminal**" button in Winbox/Webfig):
+通过命令行界面运行脚本（Winbox/Webfig 中的“**New Terminal**”按钮）：
 
 ```ros
 [admin@MikroTik] > system script run decode
@@ -311,30 +311,30 @@ Run the script via the command line interface ("**New Terminal**" button in Winb
 2: address=2C:C8:1B:4B:BB:0A ts=1662553446351 rssi=-37 version=1 encrypted=0 salt=37822 accelX=-15 accelY=35 accelZ=15 temp=25550 uptime=1046189 flags="" bat=99
 ```
 
-As you can see from the example above, the script will "translate" all payloads from a **hexadecimal** format to a **decimal** format and print them into the terminal.
+如上面的示例所示，该脚本会将所有载荷从**十六进制**格式“转换”为**十进制**格式，并打印到终端中。
 
-You can also alter the script further to structure a message out of the "already decoded" values and post it to an EMAIL, MQTT, or HTTP server of your choice **but!** please keep in mind that it might load the device more. So you need to test the performance when running the script. It will be easier on RouterOS resources when the decoding is done on the server side.
+还可以进一步修改脚本，将“已解码”的值组织成一条消息，并发送到自选的 EMAIL、MQTT 或 HTTP 服务器，**但是！**请注意，这可能会增加设备负载。因此，运行脚本时需要测试性能。若在服务器端完成解码，对 RouterOS 资源的占用会更少。
 :::info
-Because of the fact that floating point is not supported → every calculation behind a decimal point will be "rounded up" to a whole number. This is why the script will calculate the temperature and acceleration values **scaled by 1000** (multiplied by **1000**).
-So, if you see the temperature as **temp=25546**, the real temperature is **25.546 C** (25546/1000) and if you see **accelZ=15**, the real acceleration against the z-axis will be **0.015 m/s<sup>2</sup>** (15/1000).
+由于不支持浮点数 → 小数点后的每次计算都会“取整”为整数。这就是脚本计算温度和加速度值时**按 1000 缩放**（乘以 **1000**）的原因。
+因此，如果看到温度显示为 **temp=25546**，实际温度为 **25.546 C**（25546/1000）；如果看到 **accelZ=15**，则 z 轴方向的实际加速度为 **0.015 m/s<sup>2</sup>**（15/1000）。
 :::
 
-## iBeacon packet structure
+## iBeacon 数据包结构 {#ibeacon-packet-structure}
 
-iBeacon is one of the supported advertising packet types. You can find more information about the protocol following the [link](https://en.wikipedia.org/wiki/IBeacon).
+iBeacon 是支持的广播数据包类型之一。有关该协议的更多信息，请参阅[链接](https://en.wikipedia.org/wiki/IBeacon)。
 
-The PDU Payload, in this case, consists of "AdvA" (that is 6 octets long) and "AdvData" (a field that contains data information) fields. Legacy Bluetooth devices can only support 31 byte-long beacon messages. UUID is 16 byte-long (MikroTik default UID=b2b98de4-c81c-47c2-b14e-791b3e5587ec).
+在这种情况下，PDU Payload 由“AdvA”（长度为 6 个八位组）和“AdvData”（包含数据信息的字段）字段组成。旧版 Bluetooth 设备仅支持 31 字节长的信标消息。UUID 长度为 16 字节（MikroTik 默认 UID=b2b98de4-c81c-47c2-b14e-791b3e5587ec）。
 
-"AdvData" field structure:
+“AdvData”字段结构：
 
-| Property | Description | |
+| 属性 | 描述 | |
 | --- | --- | --- |
-| Flags | Flags field's length, type and data. Is used to "tell" surrounding scanners in which state the device is in. | 3 octets (<code>020106</code>): <br/><ul><li> 1st octet - length </li><li> 2nd octet - type </li><li> 3d octet - data </li></ul> |
-| ManufacturerData | company identifier | 4 octets (`1aff4c00`) |
-| BeaconType | a secondary identifier | 1 octet (const) |
-| RemainingDataLength | defines the remaining length for the payload in bytes | 1 octet (const) |
-| UserData | user-configured part of the payload | <ul><li> Proximity UUID (universally unique identifier) = 16 octets (uint) </li><li> Major Number (specific group identifier) = 2 octets (uint) </li><li> Minor Number (specific beacon identifier) = 2 octets (uint) </li></ul> |
-| TxPower | indicates the signal strength at one meter from the device | 1 octet (int) |
+| Flags | Flags 字段的长度、类型和数据。用于向周围扫描器“告知”设备处于何种状态。 | 3 个八位组（<code>020106</code>）：<br/><ul><li> 第 1 个八位组 - 长度 </li><li> 第 2 个八位组 - 类型 </li><li> 第 3 个八位组 - 数据 </li></ul> |
+| ManufacturerData | 公司标识符 | 4 个八位组（`1aff4c00`） |
+| BeaconType | 二级标识符 | 1 个八位组（const） |
+| RemainingDataLength | 定义载荷的剩余长度（以字节为单位） | 1 个八位组（const） |
+| UserData | 载荷中由用户配置的部分 | <ul><li> Proximity UUID（通用唯一标识符）= 16 个八位组（uint） </li><li> Major Number（特定组标识符）= 2 个八位组（uint） </li><li> Minor Number（特定信标标识符）= 2 个八位组（uint） </li></ul> |
+| TxPower | 表示距设备一米处的信号强度 | 1 个八位组（int） |
 
 ### iBeacon PDU Payload structure
 

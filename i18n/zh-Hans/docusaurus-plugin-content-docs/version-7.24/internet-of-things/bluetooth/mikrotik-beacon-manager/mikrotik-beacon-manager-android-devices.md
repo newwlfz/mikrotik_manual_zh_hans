@@ -1,11 +1,12 @@
 ---
-title: "MikroTik Beacon Manager for Android devices"
+title: "适用于 Android 设备的 MikroTik Beacon Manager"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:59:39.321Z"
+translated_at: "2026-12-13T16:30:16.705Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "适用于 Android 设备的 MikroTik Beacon Manager"
 ---
 
 ##
@@ -279,7 +280,7 @@ TG-BT5-IN 型号没有温度传感器！
 
 可在 -10°C...+10°C 之间变化。应用于原始温度测量值的偏移量，单位为百分之一摄氏度。
 
-#### Tx Power
+#### 发射功率 {#tx-power}
 
 ![](/img/f41c183a7fd2b7d4.webp)
 
@@ -351,25 +352,25 @@ TG-BT5-IN 型号没有温度传感器！
 
 ![](/img/8c9c6e6aba6f4ac5.webp)
 
-#### Factory sleep
+#### 出厂休眠 {#factory-sleep}
 
-This option can initiate factory sleep mode for the tag:
+该选项可为标签启动出厂休眠模式：
 
 ![](/img/09bb3ed977d0102d.webp)
 
-#### Upgrade Firmware
+#### 升级固件 {#upgrade-firmware}
 
-This menu allows you to upgrade the tag's firmware version:
+此菜单用于升级 Tag 的固件版本：
 
 ![](/img/df88c003a9455902.webp)
 
-##### Automatic upgrade
+##### 自动升级 {#automatic-upgrade}
 
-Click "Download and install" and wait for the device to reboot.
+点击“Download and install”，等待设备重启。
 
-##### Manual upgrade
+##### 手动升级 {#manual-upgrade}
 
-In order to manually download the tag's firmware file, navigate to https://download.mikrotik.com/firmware/bt-tag/latest. It will allow you to download the "latest" file which can be opened in a notepad or any other text editor. The content of the file will indicate the latest available TG-BT5-XX versions:
+要手动下载 tag 的固件文件，请访问 https://download.mikrotik.com/firmware/bt-tag/latest。该页面允许你下载 “latest” 文件，可用记事本或任意其他文本编辑器打开。文件内容会列出最新的可用 TG-BT5-XX 版本：
 
 ```
 2.3.1 1638358509
@@ -387,51 +388,51 @@ caf3e333721852077945c8a766db32ee5e478f1e7844dcb3e0e3d700dbab009f bt-tag_IN_applo
 caf3e333721852077945c8a766db32ee5e478f1e7844dcb3e0e3d700dbab009f bt-tag_OUT_apploader_3.2.3-000.gbl
 ```
 
-Double-check current tag's firwmare version using the app:
+请使用 app 再次确认当前 tag 的固件版本：
 
 ![](/img/14a184e0b741ea78.webp)
 
-Knowing, that the tag, for example, is the **TG-BT5-IN** model and that the current version is **1.6.1-000**, we can conclude that the latest release is "bt-tag_IN_app_2.3.1-000.gbl".
+已知该 tag 例如为 **TG-BT5-IN** 型号，且当前版本为 **1.6.1-000**，即可推断最新发布版本为 “bt-tag_IN_app_2.3.1-000.gbl”。
 
-Please note, that for the majority of the tags, the firmware version will be 1.6.1-**0rr** (instead of 1.6.1-**000**). You will need to use the x.x.x-**0rr** file instead.
+请注意，对于大多数 tag，固件版本会显示为 1.6.1-**0rr**（而不是 1.6.1-**000**）。此时你需要改用 x.x.x-**0rr** 文件。
 
-To download the actual firmware file, change the "latest" part of the link to "bt-tag_IN_app_2.3.1-000.gbl".
+要下载实际的固件文件，请将链接中的“latest”部分改为“bt-tag_IN_app_2.3.1-000.gbl”。
 
-So, in case your current version is, for example, "1.6.1-000" (TG-BT5-IN tag), the firmware can be downloaded using the link:
+因此，如果当前版本为“1.6.1-000”（TG-BT5-IN 标签），可通过以下链接下载固件：
 
 https://download.mikrotik.com/firmware/bt-tag/bt-tag_IN_app_2.3.1-000.gbl
 
-In case your current version is, for example, "1.6.1-0rr" (TG-BT5-OUT tag), the firmware can be downloaded using the link:
+如果当前版本为“1.6.1-0rr”（TG-BT5-OUT 标签），可通过以下链接下载固件：
 
 https://download.mikrotik.com/firmware/bt-tag/bt-tag_OUT_app_2.3.1-0rr.gbl
 
-##### Upgrade settings
+##### 升级设置 {#upgrade-settings}
 
 :::warning
-**If you have issues with the tag's update, where the tag stays in the OTA/update mode → try enabling "Reliable write"!**
+**如果标签更新时出现问题，即标签一直停留在 OTA/update 模式 → 请尝试启用“Reliable write”！**
 
-When the tag is "stuck" in the OTA/upgrade mode, there are two scenarios that can happen:
-a) The Beacon Manager tag list will still show the tag on the list but there will be no indication that the tag is "configurable". You are still able to click on the tag in the list (even without the "gear" icon present) and surf its settings without activating the magnetic switch;
+当标签“卡在”OTA/upgrade 模式时，可能出现两种情况：
+a) Beacon Manager 标签列表仍会显示该标签，但不会提示该标签“可配置”。即使没有“齿轮”图标，你仍可在列表中点击该标签，并在不激活磁开关的情况下查看其设置；
 
-b) The tag might disappear from the list of manageable tags. In that case, try to manually add the tag using QR code reader function and approve the "configuration".
+b) 该标签可能会从可管理标签列表中消失。此时，请尝试使用 QR 码读取功能手动添加该标签，并批准该“配置”。
 :::
 
-To enter the additional upgrade setting menu, click on the "Upgrade settings" button:
+要进入附加升级设置菜单，请点击“Upgrade settings”按钮：
 
 ![](/img/5932d0f0e68843b5.webp)
 
-This will allow you to alter the "Reliable write" configuration:
+这样即可修改“Reliable write”配置：
 
 ![](/img/e7f10488893d6926.webp)
 
-When enabled, the checkbox allows you to make the Bluetooth upgrade process "slower" but more "reliable" (where additional exchange and verification steps take place between the phone and the tag).
+启用后，该复选框可使 Bluetooth 升级过程“更慢”但“更可靠”（此时手机与标签之间会进行额外的交换和验证步骤）。
 
 ### Import/Export
 
-In the right upper corner of the screen, you have an option to import/export current settings:
+在屏幕右上角，可以选择导入/导出当前设置：
 
 ![](/img/06e3cc23cc4cd1b4.webp)
 
-If you press the export button, the app will open the phone's file menu, where you can name the configuration file and save it.
+按下导出按钮后，应用会打开手机的文件菜单，你可以在其中命名配置文件并保存。
 
-If you press the import button, the app will open the phone's file menu, where you can select the configuration file and apply it.
+按下导入按钮后，应用会打开手机的文件菜单，你可以在其中选择配置文件并应用。

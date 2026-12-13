@@ -1,84 +1,79 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T155939Z-f7985a",
- "started_at": "2026-12-13T15:59:39.598Z",
- "started_ms": 1797177579598,
+ "run_id": "20261213T163017Z-f384bb",
+ "started_at": "2026-12-13T16:30:17.009Z",
+ "started_ms": 1797179417009,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797179079598,
- "deadline": "2026-12-13T16:24:39.598Z",
+ "deadline_ms": 1797180917009,
+ "deadline": "2026-12-13T16:55:17.009Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T16:23:39.597Z",
- "stopped_ms": 1797179019597,
- "elapsed_ms": 1439999,
- "headroom_ms": 60001,
+ "finished_at": "2026-12-13T16:54:17.009Z",
+ "stopped_ms": 1797180857009,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "high-availability-solutions/vrrp.md",
-  "page_index": 32
+  "file_rel": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
+  "page_index": 27
  },
  "completed": [
-  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/hardware/peripherals.md",
   "docs-7.24/hardware/routerboard.md",
-  "docs-7.24/hardware/poe-out.md",
-  "docs-7.24/hardware/usb-features.md",
-  "docs-7.24/high-availability-solutions/load-balancing/failover-wan-backup.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/high-availability-solutions/load-balancing.md",
-  "docs-7.24/bridging-and-switching.md",
-  "docs-7.24/high-availability-solutions/user-guides/bonding-examples.md",
-  "docs-7.24/high-availability-solutions/load-balancing/per-connection-classifier.md",
-  "docs-7.24/high-availability-solutions/user-guides/vrrp-configuration-examples.md",
-  "docs-7.24/high-availability-solutions.md",
-  "docs-7.24/high-availability-solutions/multi-chassis-link-aggregation-group.md",
-  "docs-7.24/high-availability-solutions/bonding.md",
-  "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag.md",
+  "docs-7.24/high-availability-solutions/vrrp.md",
   "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
   "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-  "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-  "docs-7.24/high-availability-solutions/vrrp.md"
+  "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
+  "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md"
  ],
- "completed_pages": 32,
+ "completed_pages": 27,
  "pending": {
-  "blocks": 56979,
-  "titles": 1279,
-  "labels": 349,
-  "descriptions": 922,
-  "pages": 3566,
-  "units": 59529,
+  "blocks": 56741,
+  "titles": 1269,
+  "labels": 345,
+  "descriptions": 920,
+  "pages": 3561,
+  "units": 59275,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 359,
+    "titles": 357,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 327,
+    "titles": 325,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 7071,
-    "titles": 191,
-    "sidebar_labels": 108,
-    "descriptions": 182
+    "blocks": 6833,
+    "titles": 185,
+    "sidebar_labels": 104,
+    "descriptions": 180
    },
    "hardware": {
     "blocks": 13111,
@@ -10470,7 +10465,7 @@
     "section": "docs",
     "path": "high-availability-solutions/vrrp.md",
     "blocks": 69,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -10518,7 +10513,7 @@
     "section": "docs",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager.md",
     "blocks": 1,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22014,7 +22009,7 @@
     "section": "docs-7.25",
     "path": "high-availability-solutions/vrrp.md",
     "blocks": 78,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22062,7 +22057,7 @@
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager.md",
     "blocks": 1,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23725,7 +23720,7 @@
    {
     "section": "docs-7.24",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23772,48 +23767,16 @@
    },
    {
     "section": "docs-7.24",
-    "path": "high-availability-solutions/vrrp.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-    "blocks": 60,
+    "blocks": 26,
     "title": true,
     "sidebar_label": true,
     "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
    },
    {
     "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-    "blocks": 163,
+    "blocks": 120,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23821,23 +23784,15 @@
    {
     "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-    "blocks": 49,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": true,
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
-    "blocks": 59,
+    "blocks": 34,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -23845,7 +23800,7 @@
    {
     "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
-    "blocks": 55,
+    "blocks": 50,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -28639,26 +28594,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 426,
-  "shard_entries": 8464,
-  "merged_entries": 8416
+  "shard_files": 432,
+  "shard_entries": 8701,
+  "merged_entries": 8651
  },
  "counts": {
-  "translated": 447,
-  "llm_translated": 427,
-  "tm_reused": 20,
-  "titles": 10,
-  "labels": 9,
+  "translated": 239,
+  "llm_translated": 230,
+  "tm_reused": 9,
+  "titles": 6,
+  "labels": 4,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T153057Z-06073c",
+  "run_id": "20261213T155939Z-f7985a",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T15:30:57.392Z",
-  "finished_at": "2026-12-13T15:55:00.423Z",
+  "started_at": "2026-12-13T15:59:39.598Z",
+  "finished_at": "2026-12-13T16:23:39.597Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 202,
-  "tm_merged_entries": 7983
+  "translated": 447,
+  "tm_merged_entries": 8416
  }
 }

@@ -94,6 +94,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "MikroTik Beacon Manager",
+   "original": "MikroTik Beacon Manager",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "NAT",
    "original": "NAT",
    "reason": "model-kept-proper-noun"
@@ -201,6 +206,11 @@
   {
    "key": "VLAN",
    "original": "VLAN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "VRRP",
+   "original": "VRRP",
    "reason": "model-kept-proper-noun"
   },
   {

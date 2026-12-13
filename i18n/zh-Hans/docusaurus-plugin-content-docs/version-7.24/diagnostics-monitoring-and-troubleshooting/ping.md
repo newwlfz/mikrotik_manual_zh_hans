@@ -6,7 +6,7 @@ tags:
   - 'ping'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/ping
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:59:39.321Z"
+translated_at: "2026-12-13T16:30:16.705Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

@@ -1,11 +1,12 @@
 ---
-title: "MikroTik Beacon Manager for iOS devices"
+title: "MikroTik Beacon Manager（适用于 iOS 设备）"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:59:39.321Z"
+translated_at: "2026-12-13T16:30:16.705Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "MikroTik Beacon Manager（适用于 iOS 设备）"
 ---
 
 ##
@@ -158,52 +159,52 @@ TG-BT5-IN 型号没有温度传感器！
 
 本节可用于配置标签的“Tx power level”。
 
-#### Tx power level
+#### 发射功率级别 {#tx-power-level}
 
 ![](/img/0c8f0f4875b2a82e.webp)
 
-The transmit power level in decibel-milliwatts. Can vary between -28dBm...6dBm. Tx Power is simply used to increase/decrease transmit power of the tag.
+发射功率电平，单位为 dBm（分贝毫瓦）。可在 -28dBm...6dBm 之间变化。Tx Power 仅用于增大或减小标签的发射功率。
 
-### "Advertismenet" settings
+### “Advertismenet” 设置 {#advertismenet-settings}
 
-In advertising mode, the tag broadcasts information about itself in Bluetooth advertising packets. Information depends on the advertising packet type (the type can be changed in the settings).
+在广播模式下，标签通过蓝牙广播数据包广播自身的信息。具体信息取决于广播数据包的类型（该类型可在设置中更改）。
 
-At the moment, these are all the supported types:
+目前支持的类型如下：
 
-MikroTik, [Eddystone-TLM](https://play.google.com/store/apps/details?id=com.mikrotik.android.bt5&hl=en_US&gl=US&pli=1), [Eddystone-UID](https://github.com/google/eddystone/tree/master/eddystone-uid) and [iBeacon](https://developer.apple.com/ibeacon/).
+MikroTik、[Eddystone-TLM](https://play.google.com/store/apps/details?id=com.mikrotik.android.bt5&hl=en_US&gl=US&pli=1)、[Eddystone-UID](https://github.com/google/eddystone/tree/master/eddystone-uid) 和 [iBeacon](https://developer.apple.com/ibeacon/)。
 
-Eddystone-TLM, Eddystone-UID and iBeacon formats have an option to configure 4 parameters. MikroTik format has an option to configure an additional parameter called "encrypt packets":
+Eddystone-TLM、Eddystone-UID 和 iBeacon 格式可配置 4 个参数。MikroTik 格式还可配置一个名为“encrypt packets”的附加参数：
 
 ![](/img/331b16485e7ad4b4.webp)
 
-Once the checkbox "Enable advertising" is enabled, you will be able to configure the following parameters:
+启用“Enable advertising”复选框后，即可配置以下参数：
 
-| Property | Description |
+| 属性 | 说明 |
 | --- | --- |
-| Advertisement interval (20ms...10s or disable) | the interval in milliseconds after which an advertisement packet will be broadcasted by the tag |
-| Freefall detection (on/off) | whether to send an advertisement packet when the accelerometer (the tag) detects a freefall trigger |
-| Tilt detection (on/off) | whether to send an advertisement when the accelerometer (the tag) detects a tilt trigger |
-| Impact detection (on/off) | whether to send an advertisement when the accelerometer (the tag) detects an impact/wake up trigger |
-| Encrypt packets (on/off) - only available for MikroTik format | whether to encrypt acceleration, temperature, uptime, trigger action, and battery percentage parameters in the hex payload |
+| Advertisement interval (20ms...10s or disable) | 标签发送广播数据包的间隔，单位为毫秒 |
+| Freefall detection (on/off) | 当加速度计（标签）检测到自由落体触发时，是否发送广播数据包 |
+| Tilt detection (on/off) | 当加速度计（标签）检测到倾斜触发时，是否发送广播 |
+| Impact detection (on/off) | 当加速度计（标签）检测到撞击/唤醒触发时，是否发送广播 |
+| Encrypt packets (on/off) ——仅适用于 MikroTik 格式 | 是否加密十六进制有效载荷中的加速度、温度、运行时间、触发动作和电池百分比参数 |
 
-- When you have only advertisement interval configured without any triggers enabled - advertisement packets will be broadcasted based on the interval time set (each **x** seconds).
-- When the tilt trigger is enabled and the device is tilted - the advertisement packet will be broadcasted immediately.
-- When the freefall trigger is enabled and freefall is detected, as soon as the tag detects the freefalling condition -  the packet is sent.
-- When the impact trigger is enabled and the device is pushed/moved - the advertisement packet is sent at once.
-- When encrypt parameter is enabled, the hex payload data (like acceleration, temperature, uptime, trigger action, and battery percentage) is encrypted with a private key. This key is known only to the tag's owner (it is obtained with the purchase).
+- 当仅配置了 advertisement interval 而未启用任何触发器时，advertisement 数据包将按设定的间隔时间广播（每 **x** 秒一次）。
+- 启用 tilt 触发器且设备处于倾斜状态时，advertisement 数据包将立即广播。
+- 启用 freefall 触发器并检测到自由落体时，标签一旦检测到自由落体状态，数据包即被发送。
+- 启用 impact 触发器且设备被推动或移动时，advertisement 数据包立即发送。
+- 启用 encrypt 参数后，hex 负载数据（如加速度、温度、运行时间、触发器动作和电池电量百分比）将使用私钥加密。该密钥仅标签所有者知晓（在购买时获得）。
 
-### "System" settings
+### “System”设置 {#system-settings}
 
-The system section allows you to reset the tag's settings and put the tag into a factory sleep mode.
+system 部分可用于重置标签的设置，并将标签置于出厂休眠模式。
 
-#### Reset device
+#### 重置设备 {#reset-device}
 
-This option puts the tag into advertising mode (to close the settings):
+此选项将标签置于广播模式（以关闭设置）：
 
 ![](/img/d1044761869223cf.webp)
 
-#### Factory sleep
+#### 出厂休眠 {#factory-sleep}
 
-The option sets the device into a factory sleep mode:
+该选项将设备设置为出厂休眠模式：
 
 ![](/img/5931ae603b3e6e17.webp)
