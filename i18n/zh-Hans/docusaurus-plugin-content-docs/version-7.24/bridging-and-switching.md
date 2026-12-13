@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:00:20.659Z"
+translated_at: "2026-12-13T18:29:08.857Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -1607,7 +1607,7 @@ RA guard 功能用于丢弃到达用户指定为不受信任的网桥端口且�
 
 |  |
 | :-- |
-| <br/><code>#Layer 2 Access Switch - enabling RA guard on the main bridge</code><br/><code>/interface/bridge</code><br/><code>add name=bridge</code><br/><code>/interface/bridge</code><br/><code>set [find where name="bridge"] ra-guard=yes</code><br/><code>/interface/bridge/port</code><br/><code>add bridge=bridge interface=etherUplink Trusted RA=yes</code><br/><code>add bridge=bridge interface=etherX</code><br/><code>add bridge=bridge interface=etherY</code><br/><code>add bridge=bridge interface=etherZ</code><br/> |
+| <br/><code>#二层接入交换机 - 在主网桥上启用 RA guard</code><br/><code>/interface/bridge</code><br/><code>add name=bridge</code><br/><code>/interface/bridge</code><br/><code>set [find where name="bridge"] ra-guard=yes</code><br/><code>/interface/bridge/port</code><br/><code>add bridge=bridge interface=etherUplink Trusted RA=yes</code><br/><code>add bridge=bridge interface=etherX</code><br/><code>add bridge=bridge interface=etherY</code><br/><code>add bridge=bridge interface=etherZ</code><br/> |
 
 ### 问题：为什么需要它？ {#the-problem-why-is-this-needed}
 

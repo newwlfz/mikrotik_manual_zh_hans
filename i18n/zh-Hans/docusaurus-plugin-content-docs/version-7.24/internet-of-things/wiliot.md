@@ -1,13 +1,13 @@
 ---
 title: "Wiliot"
-description: 'Wiliot is an IoT company offering battery-free Bluetooth tags that broadcast telemetry data, requiring MikroTik RouterOS devices with Bluetooth support for gateway and bridge modes. The documentation guides users through registering MikroTik boards as Wiliot gateways, including API token setup and MQTT connection establishment.'
+description: "Wiliot 是一家物联网公司，提供无电池蓝牙标签，用于广播遥测数据；网关模式和桥接模式需要支持蓝牙的 MikroTik RouterOS 设备。本文档指导用户将 MikroTik 板卡注册为 Wiliot 网关，包括设置 API 令牌和建立 MQTT 连接。"
 tags:
   - 'wiliot'
   - 'mqtt'
   - 'bluetooth'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/wiliot
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:00:20.659Z"
+translated_at: "2026-12-13T18:29:08.857Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -102,45 +102,45 @@ Wiliot `bridge` 模式负责通过该频率提供能量，并保持 IoT Pixels �
                 features: gateway               
 ```
 
- Gateway status should change from "pre-registered" to "approved" (or/and to "online") on the Wiliot platform → [https://platform.wiliot.com/edge/gateways](https://platform.wiliot.com/edge/gateways)
+ 在 Wiliot 平台上，网关状态应从“pre-registered”变为“approved”（和/或变为“online”）→ [https://platform.wiliot.com/edge/gateways](https://platform.wiliot.com/edge/gateways)
 
-### Step #2, Adding IoT Pixel (label)
+### 步骤 #2：添加 IoT Pixel（标签） {#step-2-adding-iot-pixel-label}
 
-#### On the Wiliot portal {#on-the-wiliot-portal-1}
+#### 在 Wiliot 门户上 {#on-the-wiliot-portal-1}
 
-- Login to the Wiliot platform and navigate to the "Category" tab → [https://platform.wiliot.com/categories](https://platform.wiliot.com/categories). Add a new "Category" ("Add new"). Name it and select a required category type.
-- Navigate to the "Pixels" tab → [https://platform.wiliot.com/edge/pixels](https://platform.wiliot.com/edge/pixels). Check the "ID" of your label. Labels should be already assigned to your account.
-- Go to "Assets" tab → [https://platform.wiliot.com/assets](https://platform.wiliot.com/assets). Create a new asset ("Add New"). Select/link the asset to the previously created "Category", enter "Asset ID" (or generate a random one) and select pixel's ID from the list.
-- By clicking on the created "asset" entry (once the label is energized and gateway is ready), you will be able to see label's readings (temperature, etc.).
+- 登录 Wiliot 平台并转到“Category”选项卡 → [https://platform.wiliot.com/categories](https://platform.wiliot.com/categories)。添加新的“Category”（“Add new”）。为其命名并选择所需的类别类型。
+- 转到“Pixels”选项卡 → [https://platform.wiliot.com/edge/pixels](https://platform.wiliot.com/edge/pixels)。检查标签的“ID”。标签应已分配到您的账户。
+- 转到“Assets”选项卡 → [https://platform.wiliot.com/assets](https://platform.wiliot.com/assets)。创建新资产（“Add New”）。将资产选择/关联到先前创建的“Category”，输入“Asset ID”（或生成随机 ID），然后从列表中选择 pixel 的 ID。
+- 单击已创建的“asset”条目（在标签通电且网关就绪后），即可查看标签的读数（温度等）。
 
-## RouterOS settings
+## RouterOS 设置 {#routeros-settings}
 
-**Sub-menu:** `/iot/wiliot`
+**子菜单：** `/iot/wiliot`
 
-***note**:* **iot** package is required.
+***注意**：* 需要 **iot** 软件包。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **configuration** | General Wiliot gateway/bridge settings. |
-| **servers** | MQTT server configuration. |
-| **bluetooth traffic** | Bluetooth traffic menu. |
-| **mqtt traffic** | MQTT traffic menu. |
+| **configuration** | Wiliot 网关/网桥的常规设置。 |
+| **servers** | MQTT 服务器配置。 |
+| **bluetooth traffic** | Bluetooth 流量菜单。 |
+| **mqtt traffic** | MQTT 流量菜单。 |
 
-### Configuration (General options)
+### Configuration（常规选项） {#configuration-general-options}
 
-To enable the configuration, use the command:
+要启用配置，请使用以下命令：
 
 ```routeros
 /iot/wiliot/enable
 ```
 
-To disable it:
+要禁用配置，请使用以下命令：
 
 ```routeros
 /iot/wiliot/disable
 ```
 
-To clear (purge) MQTT connection/authentication data (only usable when "disabled"):
+清除（清空）MQTT 连接/认证数据（仅在 “disabled” 时可用）：
 
 ```routeros
 /iot/wiliot/disable
@@ -148,10 +148,10 @@ To clear (purge) MQTT connection/authentication data (only usable when "disabled
 ```
 
 :::info
-After "clearing" the configuration, you will have to delete the gateway ([https://platform.wiliot.com/edge/gateways](https://platform.wiliot.com/edge/gateways)) and re-register the gateway anew ([https://deployment-tool.wiliot.com/](https://deployment-tool.wiliot.com/)).
+“清除”配置后，需要删除网关（[https://platform.wiliot.com/edge/gateways](https://platform.wiliot.com/edge/gateways)）并重新注册网关（[https://deployment-tool.wiliot.com/](https://deployment-tool.wiliot.com/)）。
 :::
 
-Configuration properties can be applied using the "set" command (only usable when "disabled"):
+可使用 “set” 命令应用配置属性（仅在 “disabled” 时可用）：
 
 ```routeros
 /iot/wiliot/set
@@ -163,31 +163,31 @@ Example:
 /iot/wiliot/set features=gateway
 ```
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **advertiser** (Default: bt1) | Select Bluetooth interface which will be used for advertising (relaying commands obtained from the MQTT server). |
-| **scanner** (Default: bt1) | Select Bluetooth interface which will be used for scanning (capturing Pixel's payloads). |
-| **spoof-gps** (*yes \| no*; Default: no) | Choose whether to use manual GPS coordinates, which are going to be delivered to the server. |
-| **lat** (Default: ) | Set GPS latitude value to be included during connection with the server when using "spoof-gps". |
-| **long** (Default: ) | Set GPS longitude value to be included during connection with the server when using "spoof-gps". |
-| **features** (*gateway \| bridge* ; Default: ) | Select a role for the device: <br/><ul><li><strong>gateway</strong>. In this mode, the device establishes MQTT connection with the server and forwards scanner's captured IoT Pixel beacons to it. It also advertises commands to the nearby bridges received from the subscribed topic.</li><li><strong>bridge</strong>. In this mode, the device energizes surrounding IoT Pixels (powering them up).</li></ul><br/><strong>Caution:</strong><code>bridge</code> mode is not implemented yet. <br/> |
-| **server**(Default: ) | Set the server for the MQTT connection. |
+| **advertiser**（默认值：bt1） | 选择用于广播的 Bluetooth 接口（转发从 MQTT 服务器获取的命令）。 |
+| **scanner**（默认值：bt1） | 选择用于扫描（捕获 Pixel 的载荷）的 Bluetooth 接口。 |
+| **spoof-gps**（*yes \| no*；默认值：no） | 选择是否使用手动 GPS 坐标，该坐标将被发送到服务器。 |
+| **lat**（默认值：） | 设置使用 “spoof-gps” 时与服务器建立连接期间要包含的 GPS 纬度值。 |
+| **long**（默认值：） | 设置使用 “spoof-gps” 时与服务器建立连接期间要包含的 GPS 经度值。 |
+| **features**（*gateway \| bridge*；默认值：） | 为设备选择角色：<br/><ul><li><strong>gateway</strong>。在此模式下，设备与服务器建立 MQTT 连接，并将扫描器捕获的 IoT Pixel 信标转发给服务器。它还会向附近的网桥广播从所订阅主题收到的命令。</li><li><strong>bridge</strong>。在此模式下，设备为周围的 IoT Pixel 供电（为其上电）。</li></ul><br/><strong>注意：</strong><code>bridge</code> 模式尚未实现。 <br/> |
+| **server**（默认值：） | 设置用于 MQTT 连接的服务器。 |
 
 ### Servers
 
-To change MQTT server's settings:
+更改 MQTT 服务器的设置：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (Default: ) | IP/domain name address of the MQTT server. |
-| **certificate** (Default: ) | Specify certificate to be used for the SSL MQTT connection if required by the server. |
-| **name** (Default: ) | Server's name. |
-| **port** (Default: ) | TCP port used by the MQTT server. |
-| **ssl** (yes \| no; Default: ) | To enable SSL communication with the server. |
+| **address**（默认：） | MQTT 服务器的 IP/域名地址。 |
+| **certificate**（默认：） | 如果服务器要求，请指定用于 SSL MQTT 连接的证书。 |
+| **name**（默认：） | 服务器名称。 |
+| **port**（默认：） | MQTT 服务器使用的 TCP 端口。 |
+| **ssl**（yes \| no；默认：） | 启用与服务器的 SSL 通信。 |
 
-### Bluetooth traffic
+### Bluetooth 流量 {#bluetooth-traffic}
 
-Displays nearby IoT Pixel raw data:
+显示附近 IoT Pixel 的原始数据：
 
 ```routeros
 /iot/wiliot/bluetooth-traffic/print 
@@ -204,9 +204,9 @@ Columns: TIME, ADDRESS, RSSI, PAYLOAD
  4  2026-01-07  E9:B7:32:XX:XX:XX  -33dBm  1E 16 C6 FC 03 00 3C FC AC 9A 1B 9A BD 2C DE B7 02 FF 7C 03 C7 28 BD AB 20 1B 91 89 B9 ED 88
 ```
 
-### MQTT traffic
+### MQTT 流量 {#mqtt-traffic}
 
-Displays MQTT traffic:
+显示 MQTT 流量：
 
 ```routeros
 /iot/wiliot/mqtt-traffic/print
@@ -218,14 +218,14 @@ Displays MQTT traffic:
 
 ### Debugging
 
-You can enable "wiliot" debug logging, using the command:
+可使用以下命令启用 “wiliot” 调试日志：
 
 ```routeros
 /system/logging
 add topics=wiliot
 ```
 
-As a result, you should see more detailed entries in the logs (`/log/print` command):
+因此，在日志（`/log/print` 命令）中应能看到更详细的条目：
 
 ```routeros
  2026-02-12 12:04:54 wiliot,debug [CFG] authorizing...
@@ -243,11 +243,11 @@ As a result, you should see more detailed entries in the logs (`/log/print` comm
  2026-02-12 12:04:56 wiliot,debug [CFG] active
 ```
 
-### Certificates
+### 证书 {#certificates}
 
-Wiliot functionality initiates HTTP posts using [/tool/fetch](/docs/system-information-and-utilities/fetch) and establishes an MQTT connection using [/mqtt](/docs/internet-of-things/mqtt). Both HTTP and MQTT require SSL certificates. RouterOS has a "builtin trust store" which contains all the required certificates from the get-go.
+Wiliot 功能使用 [/tool/fetch](/docs/system-information-and-utilities/fetch) 发起 HTTP POST 请求，并使用 [/mqtt](/docs/internet-of-things/mqtt) 建立 MQTT 连接。HTTP 和 MQTT 均需要 SSL 证书。RouterOS 具有“内置信任存储”，其中已包含所有必需的证书。
 
-**[By default](/docs/authentication-authorization-accounting/certificates#settings),** "**all**" **services should be allowed to use the built-in certificate store**, so you do not have to do anything. However, if you decide to restrict that (if you decide not to allow "all" services to have access to the "store"), for "wiliot" to work, you need to enable "wiliot", "mqtt" and "fetch" services (or disable builtin-trust-store and upload certificates manually):
+**[默认情况下](/docs/authentication-authorization-accounting/certificates#settings)，**“**all**” **服务应被允许使用内置证书存储**，因此无需执行任何操作。但是，如果你决定限制该设置（如果你决定不允许“all”服务访问“存储”），则为了使“wiliot”正常工作，你需要启用“wiliot”、“mqtt”和“fetch”服务（或禁用 builtin-trust-store 并手动上传证书）：
 
 ```routeros
 [admin@MikroTik] > /certificate/settings/print

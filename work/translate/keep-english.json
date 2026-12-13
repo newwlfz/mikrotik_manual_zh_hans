@@ -54,6 +54,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Dude",
+   "original": "Dude",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "FlashFig",
+   "original": "FlashFig",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Flood Ping",
    "original": "Flood Ping",
    "reason": "model-kept-proper-noun"
@@ -101,6 +111,11 @@
   {
    "key": "MACsec",
    "original": "MACsec",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "MQTT",
+   "original": "MQTT",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -246,6 +261,11 @@
   {
    "key": "Watchdog",
    "original": "Watchdog",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Wiliot",
+   "original": "Wiliot",
    "reason": "model-kept-proper-noun"
   }
  ],

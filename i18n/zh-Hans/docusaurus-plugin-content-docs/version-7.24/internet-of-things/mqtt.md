@@ -1,13 +1,13 @@
 ---
 title: "MQTT"
-description: 'This page documents MQTT integration in MikroTik RouterOS, covering publisher/subscriber workflows for IoT platforms like Kaa and ThingsBoard. It explains MQTT protocol basics, RouterOS capabilities as an MQTT broker/client, and provides configuration examples for AWS/Azure cloud platforms.'
+description: "本页介绍 MikroTik RouterOS 中的 MQTT 集成，涵盖面向 Kaa 和 ThingsBoard 等 IoT 平台的发布者/订阅者工作流程。文档说明了 MQTT 协议基础知识、RouterOS 作为 MQTT broker/client 的能力，并提供了面向 AWS/Azure 云平台的配置示例。"
 tags:
   - 'mqtt'
   - 'iot'
   - 'publish-subscribe'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/mqtt
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T18:00:20.659Z"
+translated_at: "2026-12-13T18:29:08.857Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -117,105 +117,105 @@ IoT 软件包在 RouterOS 6.48.3 版本中提供。可从[下载页面](https://
 
 **子菜单：** `/iot/mqtt/disconnect`
 
-To disconnect from the MQTT broker, issue the command:
+要从 MQTT 代理断开连接，请执行以下命令：
 
 ```ros
 /iot/mqtt/disconnect broker="broker"
 ```
 
-To confirm that the broker was disconnected, issue the command below and it should indicate "**connected=no**":
+要确认已从代理断开连接，请执行以下命令，应显示“**connected=no**”：
 
 ```ros
 /iot/mqtt/brokers/print            
  0 name="broker" address="192.168.88.33" port=1883 ssl=no client-id="test-client" auto-connect=no keep-alive=60 connected=no 
 ```
 
-### Publish
+### 发布 {#publish}
 
-**Sub-menu:** `/iot/mqtt/publish`
+**子菜单：** `/iot/mqtt/publish`
 
-The Publish menu is used to send MQTT messages to the MQTT broker.
+Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
 
 | Property | Description |
 | :-- | :-- |
-| **broker** (*string*; Default: ) | Select the broker, where to publish the message. |
-| **disconnect-after** (*yes \| no*; Default: **no**) | Parameter that ensures that the connection with the broker will be automatically disconnected after the publish message is sent. |
-| **force** (*yes \| no*; Default: **yes**) | If set to "yes", when the connection with the broker is not yet established ("**connected=no**"), and the message is attempted to be published, RouterOS will try to establish an MQTT connection with the specified broker first and then publish the message. If set to "no", RouterOS will not be able to send the message, unless the connection is already established beforehand ("**connected=yes**"). |
-| **message** (*string*; Default: ) | The message that you wish to publish to the broker. |
-| **qos** (*integer:*0..2**; Default: **0**) | Quality of service parameter, as defined by the broker. <br/><ul><li>qos=0 → the message will be received at most once (the message gets sent...fire and forget);</li><li>qos=1 → the message will be received at least once (the message gets sent until the publisher receives a confirmation packet <code>PUBACK</code> from the broker);</li><li>qos=2 → the message will be received exactly once (the message gets sent and a 4 way packet exchange happens to ensure it is delivered once);</li></ul> |
-| **retain** (*yes \| no*; Default: **no**) | Whether to retain the message or to discard it if no one is subscribed to the topic. This parameter is defined by the broker. <br/> Retained messages are saved on the broker and are automatically sent to the new subscribers (by the broker). |
-| **topic** (*string*; Default: ) | Topic, as defined by the broker. |
+| **broker** (*string*; Default: ) | 选择 broker，即消息发布的目标位置。 |
+| **disconnect-after** (*yes \| no*; Default: **no**) | 该参数确保发布的消息发送后，与 broker 的连接自动断开。 |
+| **force** (*yes \| no*; Default: **yes**) | 若设为 “yes”，当与 broker 的连接尚未建立（“**connected=no**”）且尝试发布消息时，RouterOS 会先尝试与指定的 broker 建立 MQTT 连接，然后再发布消息。若设为 “no”，除非连接事先已建立（“**connected=yes**”），否则 RouterOS 无法发送该消息。 |
+| **message** (*string*; Default: ) | 希望发布到 broker 的消息。 |
+| **qos** (*integer*: 0..2; Default: **0**) | 服务质量参数，由 broker 定义。 <br/><ul><li>qos=0 → 消息最多被接收一次（消息发出后即不再关心结果，fire and forget）；</li><li>qos=1 → 消息至少被接收一次（消息会持续发送，直到发布者从 broker 收到确认数据包 <code>PUBACK</code>）；</li><li>qos=2 → 消息恰好被接收一次（消息发出后经过四次数据包交互，以确保只投递一次）；</li></ul> |
+| **retain** (*yes \| no*; Default: **no**) | 在无人订阅该主题时，是保留消息还是丢弃消息。该参数由 broker 定义。 <br/> 保留消息保存在 broker 上，并由 broker 自动发送给新的订阅者。 |
+| **topic** (*string*; Default: ) | 主题，由 broker 定义。 |
 
-An example of publishing the message:
+发布消息的示例：
 
 ```ros
 /iot/mqtt/publish message="test-message" broker="broker" topic="my/test/topic"
 ```
 
-### Subscribe
+### 订阅 {#subscribe}
 
-**Sub-menu:** `/iot/mqtt/subscribe`
+**子菜单：** `/iot/mqtt/subscribe`
 
 :::info
-Please remember that if you have an on-going connection with the broker (the connection is in the "**connected=yes**" status) and you subscribe to the topic via that broker, you have to re-establish the connection!
+请记住，如果与 broker 的连接仍在进行中（连接状态为“**connected=yes**”），且你通过该 broker 订阅主题，则必须重新建立连接！
 :::
 
-This menu is used to subscribe to MQTT topics from the broker.
+该菜单用于从 broker 订阅 MQTT 主题。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **broker** (*string*; Default: ) | Select the broker to subscribe to. |
-| **force** (*yes \| no*; Default: **yes**) | If set to "yes", when the connection with the broker is not yet established ("**connected=no**"), and subscription is attempted, RouterOS will try to establish an MQTT connection with the specified broker first and then subscribe to the topic. If set to "no", RouterOS will not be able to subscribe to the topic, unless the connection is already established beforehand ("**connected=yes**"). |
-| **qos** (*integer:*0..2**; Default: **0**) | Quality of service parameter, as defined by the broker. |
-| **topic** (*string*; Default: ) | Topic, as defined by the broker, to subscribe to. |
+| **broker** (*string*; Default: ) | 选择要订阅的 broker。 |
+| **force** (*yes \| no*; Default: **yes**) | 如果设置为“yes”，当与 broker 的连接尚未建立（“**connected=no**”）并尝试订阅时，RouterOS 会先尝试与指定的 broker 建立 MQTT 连接，然后订阅该主题。如果设置为“no”，除非事先已建立连接（“**connected=yes**”），否则 RouterOS 将无法订阅该主题。 |
+| **qos** (*integer:*0..2**; Default: **0**) | 服务质量参数，由 broker 定义。 |
+| **topic** (*string*; Default: ) | 要订阅的主题，由 broker 定义。 |
 
-#### An example of a subscription
+#### 订阅示例 {#an-example-of-a-subscription}
 
 ```ros
 /iot/mqtt/subscribe broker="broker" topic="my/test/topic"
 ```
 
-Wildcard (single level "**+**" and multi-level "**#**") subscriptions are also supported (RouterOS **does not allow publishing** to wildcard topics **but allows subscribing** to them):
+也支持通配符订阅（单级通配符 “**+**” 和多级通配符 “**#**”）（RouterOS **不允许向通配符主题发布消息，但允许订阅**此类主题）：
 
 ```ros
 /iot/mqtt/subscribe broker="broker" topic="my/test/#"
 /iot/mqtt/subscribe broker="broker" topic="my/test/+"
 ```
 
-This means that if you subscribe to `topic="my/test/#"`, you will be able to receive messages published to any topic that begins with the pattern before the wildcard symbol "#" (e.g., `"my/test/topic"`, `"my/test/topic/something"`).
+这意味着，如果订阅 `topic="my/test/#"`，就能收到发布到任何以通配符符号 “#” 之前那段模式开头的主题的消息（例如 `"my/test/topic"`、`"my/test/topic/something"`）。
 
-And, if you subscribe to `topic="my/test/+"`, you will be able to receive messages published on the topic +1 level (e.g., `"my/test/topic"`, `"my/test/something"`).
+同样，如果订阅 `topic="my/test/+"`，就能收到发布到 +1 级主题上的消息（例如 `"my/test/topic"`、`"my/test/something"`）。
 
-### Subscriptions
+### 订阅 {#subscriptions}
 
-**Sub-menu:** `/iot/mqtt/subscriptions`
+**子菜单：** `/iot/mqtt/subscriptions`
 
-This section is used to manage already-added subscriptions (that were previously added via the [Subscribe](/docs/internet-of-things/mqtt#subscribe) section).
+本节用于管理已添加的订阅（此前通过 [Subscribe](/docs/internet-of-things/mqtt#subscribe) 一节添加）。
 
-It has the same properties as the [Subscribe](/docs/internet-of-things/mqtt#subscribe) section.
+其属性与 [Subscribe](/docs/internet-of-things/mqtt#subscribe) 一节相同。
 
 :::info
-Starting with **v7.12beta9**, this menu allows you to add the "**on-message**" setting to your subscriptions.
+从 **v7.12beta9** 开始，此菜单允许你为订阅添加“**on-message**”设置。
 :::
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **on-message** (*string*; Default: ) | Configure a [script](/docs/developer-guides/scripting) that will be automatically initiated/run whenever a new message is received in the subscribed topic. |
+| **on-message**（*string*；默认值：） | 配置一个[脚本](/docs/developer-guides/scripting)，当订阅的主题中收到新消息时，该脚本将自动启动/运行。 |
 
-To check already subscribed topics, issue the command:
+要检查已订阅的主题，请执行以下命令：
 
 ```ros
 /iot/mqtt/subscriptions/print
 0 broker=broker topic="my/test/topic" qos=0
 ```
 
-After you publish a test message as shown in the **Publish** section above:
+按上文 **发布** 部分所示发布测试消息后：
 
 ```ros
 /iot/mqtt/publish message="test-message" broker="broker" topic="my/test/topic"
 ```
 
-You should be able to check the received message under:
+你应当可以在以下位置查看接收到的消息：
 
 ```ros
 /iot/mqtt/subscriptions/recv/print
@@ -223,38 +223,37 @@ You should be able to check the received message under:
 ```
 
 :::info
-The received message list is limited to 1024 entries, after which, older entries will get overwritten with the new ones.
+接收到的消息列表最多保留 1024 个条目，超过后，较旧的条目将被新条目覆盖。
 :::
 
-To clear stored messages, issue the command:
+要清除已存储的消息，请执行以下命令：
 
 ```ros
 /iot/mqtt/subscriptions/recv/clear
 ```
 
-To run a [script](/docs/developer-guides/scripting) (for example, a basic "log" script) whenever any new message appears in the subscribed topic, you can use the `on-message` feature:
+要在订阅的主题中出现任何新消息时运行[脚本](/docs/developer-guides/scripting)（例如一个基本的“log”脚本），可以使用 `on-message` 功能：
 
 ```ros
 /iot/mqtt/subscriptions/set on-message={:log info "Got data {$msgData} from topic {$msgTopic}"} broker=broker 0
 ```
 
-The script can use **$msgData** and **$msgTopic** variables. **$msgData** defines the MQTT message that was published and **$msgTopic** defines the MQTT topic where the message was published. Both variables are automatically generated when a new message appears.
+脚本可以使用 **$msgData** 和 **$msgTopic** 变量。**$msgData** 表示已发布的 MQTT 消息，**$msgTopic** 表示该消息发布到的 MQTT 主题。当有新消息出现时，这两个变量会自动生成。
 
 :::note
 
-- **$msgData** and **$msgTopic** variables will not work when used in the "**System>Script**" section-created scripts, meaning, they will not work inside "/iot/mqtt/subscriptions/set **on-message=\{`/system/script/run` x}**" added scripts. Both variables will work only when they are used inside the "**on-message=\{}**" written script, like, for example, "**on-message=\{:log info "Got data \{$msgData} from topic \{$msgTopic}"}**".
-- The same applies to [global](/docs/developer-guides/scripting#scopes) variable usage. If there are global variables that are "generated" using other scripts (variables that appear under the System>Script>Environment section), they will not work inside the "on-message" script.
-
+- **$msgData** 和 **$msgTopic** 变量在“**System>Script**”中创建的脚本里不会生效，也就是说，它们不会在通过“/iot/mqtt/subscriptions/set **on-message=\{`/system/script/run` x}**”添加的脚本中生效。这两个变量仅在“**on-message=\{}**”中编写的脚本内使用时才会生效，例如“**on-message=\{:log info "Got data \{$msgData} from topic \{$msgTopic}"}**”。
+- 对 [global](/docs/developer-guides/scripting#scopes) 变量的使用也是如此。如果某些全局变量是由其他脚本“生成”的（即出现在 System>Script>Environment 下的变量），它们在“on-message”脚本中也不会生效。
 :::
 
-After you publish a new MQTT message to the subscribed topic, a new log entry should appear:
+向已订阅的主题发布新的 MQTT 消息后，应出现一条新的日志记录：
 
 ```ros
 /log/print
 10:19:15 script,info Got data {test-message} from topic {my/test/topic}
 ```
 
-A second example shows how to run a script whenever a specific message (keywords from the message) appears. To achieve a scenario where we want to run a script only when the MQTT message has specific content or a keyword, we can utilize the **if** [condition statement](/docs/developer-guides/scripting#conditional-statement):
+第二个示例演示如何在出现特定消息（消息中的关键字）时运行脚本。若要在 MQTT 消息包含特定内容或关键字时才运行脚本，可以使用 **if** [条件语句](/docs/developer-guides/scripting#conditional-statement)：
 
 ```ros
 /iot/mqtt/subscriptions/set 0 on-message={:if ($msgData~"\\{\"test\":\"123\"\\}") do={:log info "Got data {$msgData} from topic {$msgTopic}"}}
@@ -266,21 +265,21 @@ Or:
 /iot/mqtt/subscriptions/set 0 on-message={:if ($msgData~"test") do={:log info "Got data {$msgData} from topic {$msgTopic}"}}
 ```
 
-As a result, on every received MQTT message, the script will check whether the if condition is true. If it is true (if **$msgData** contains the JSON string **\{"test":"123"}**or if **$msgData** contains the string "**test**"), the log entry will be generated. Otherwise, nothing will happen.
+因此，每收到一条 MQTT 消息，脚本都会检查 if 条件是否为真。如果为真（即 **$msgData** 包含 JSON 字符串 **\{"test":"123"}**，或 **$msgData** 包含字符串“**test**”），就会生成日志条目。否则不会发生任何事。
 
-Meaning, the script will be run only when you publish a message like this:
+这意味着，仅当您发布如下消息时，脚本才会运行：
 
 ```ros
 /iot/mqtt/publish broker=broker topic="my/test/topic" message="{\"test\":\"123\"}"
 ```
 
-When you receive a message from a topic that falls under multiple subscriptions with `on-message` configuration, only **x1** `on-message` script will be run. RouterOS will choose which `on-message` script to run using the following logic/priority:
+当从同时属于多个配置了 `on-message` 的订阅的主题收到消息时，只会运行 **1 个** `on-message` 脚本。RouterOS 将按以下逻辑/优先级选择要运行哪个 `on-message` 脚本：
 
-1. If the topic configured for the subscription is an exact match → the first priority.
-2. If the topic name is not an exact match (wildcard is used) → the second priority is for single level wildcard topics.
-3. If the topic does not fall under the single level wildcard category → the third priority is for multi-level wildcard topics based on the topic level.
+1. 如果为订阅配置的主题精确匹配 → 第一优先级。
+2. 如果主题名称不是精确匹配（使用了通配符）→ 第二优先级用于单层通配符主题。
+3. 如果主题不属于单层通配符类别 → 第三优先级用于按主题层级划分的多层通配符主题。
 
-An example:
+示例：
 
 ```ros
 /iot/mqtt/subscriptions/print
@@ -293,34 +292,34 @@ An example:
  3 broker=broker topic="some/thing/#" qos=0 on-message="/system/script/run script4"   
 ```
 
-When you publish the data to `some/sort/of/topic`, script1 will be initiated because the topic is an exact match.
+将数据发布到 `some/sort/of/topic` 时，将启动 script1，因为该主题完全匹配。
 
-When you publish the data to `some/sort/of/thing`, script3 will be initiated → because it falls under the single 1v1 wildcard topic name.
+将数据发布到 `some/sort/of/thing` 时，将启动 script3 → 因为它属于单层 1v1 通配符主题名称。
 
-When you publish the data to `some/name`, script2 will be initiated →  because it falls under the multi-level wildcard topic name.
+将数据发布到 `some/name` 时，将启动 script2 → 因为它属于多级通配符主题名称。
 
-When you publish the data to `some/thing/else`, script 4 will be initiated → because it falls under the multi-level wildcard topic name (even though it is also matched by `some/#` wildcard, it is one level closer to the `some/thing/#` entry).
+当向 `some/thing/else` 发布数据时，脚本 4 将被触发 → 因为它落在多级通配符主题名下（尽管它也会被 `some/#` 通配符匹配，但它距离 `some/thing/#` 条目更近一级）。
 
-### Unsubscribe
+### 取消订阅 {#unsubscribe}
 
-**Sub-menu:** `/iot/mqtt/unsubscribe`
+**子菜单：** `/iot/mqtt/unsubscribe`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **broker** (*string*; Default: ) | Select the broker to unsubscribe from. |
-| **topic** (*string*; Default: ) | Select a topic, as defined by the broker, to unsubscribe from. |
+| **broker**（*字符串*；默认值：） | 选择要取消订阅的 broker。 |
+| **topic**（*字符串*；默认值：） | 选择要取消订阅的主题（由 broker 定义）。 |
 
-An example of unsubscribing from the broker and the topic is shown below:
+以下示例展示了如何从 broker 和主题取消订阅：
 
 ```ros
 /iot/mqtt/unsubscribe broker="broker" topic="my/test/topic"
 ```
 
-## Publishing RouterOS statistics using scripts
+## 使用脚本发布 RouterOS 统计信息 {#publishing-routeros-statistics-using-scripts}
 
-You can also use [scripts](/docs/developer-guides/scripting) to structure MQTT messages that contain RouterOS statistics. Then, you can apply the [scheduler](/docs/system-information-and-utilities/scheduler) to run the script whenever you like.
+还可以使用[脚本](/docs/developer-guides/scripting)来构建包含 RouterOS 统计信息的 MQTT 消息。然后，可使用 [scheduler](/docs/system-information-and-utilities/scheduler) 随时运行该脚本。
 
-For example, you can run a script like [mqttpublish.rsc](pathname:///assets/200573055_mqttpublish.rsc) (copy the content of the RouterOS code shown below into a new terminal and press <kbd>Enter</kbd>):
+例如，可以运行类似 [mqttpublish.rsc](pathname:///assets/200573055_mqttpublish.rsc) 的脚本（将下方显示的 RouterOS 代码内容复制到新终端中，然后按 <kbd>Enter</kbd>）：
 
 ```ros
 /system/script/add dont-require-permissions=no name=mqttpublish owner=admin policy=\
@@ -365,7 +364,7 @@ For example, you can run a script like [mqttpublish.rsc](pathname:///assets/2005
     \n:put (\"[*] Done\")"
 ```
 
-The script collects the data from the RouterOS (model name, serial number, RouterOS version, current CPU, used memory, free memory, and uptime) and publishes the message (the data) to the broker in the JSON format:
+脚本从 RouterOS 收集数据（型号名称、序列号、RouterOS 版本、当前 CPU、已用内存、空闲内存和运行时间），并以 JSON 格式将消息（数据）发布到消息代理：
 
 ```ros
 /system/script/run mqttpublish
@@ -376,7 +375,7 @@ The script collects the data from the RouterOS (model name, serial number, Route
 [*] Done
 ```
 
-You can subscribe to the topic to check the results:
+可以订阅该主题以查看结果：
 
 ```ros
 /iot/mqtt/subscriptions/recv/print
@@ -385,4 +384,4 @@ You can subscribe to the topic to check the results:
    time=2023-05-22 17:03:52 
 ```
 
-Do not forget to change the "Configuration" part of the script (topic and the broker) based on your settings.
+不要忘记根据你的设置修改脚本中的“Configuration”部分（主题和消息代理）。

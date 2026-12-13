@@ -1,85 +1,85 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T180021Z-5dbcf1",
- "started_at": "2026-12-13T18:00:21.029Z",
- "started_ms": 1797184821029,
+ "run_id": "20261213T182909Z-e65d17",
+ "started_at": "2026-12-13T18:29:09.231Z",
+ "started_ms": 1797186549231,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797186321029,
- "deadline": "2026-12-13T18:25:21.029Z",
+ "deadline_ms": 1797188049231,
+ "deadline": "2026-12-13T18:54:09.231Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T18:24:34.211Z",
- "stopped_ms": 1797186274211,
- "elapsed_ms": 1453182,
- "headroom_ms": 46818,
+ "finished_at": "2026-12-13T18:53:09.231Z",
+ "stopped_ms": 1797187989231,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "internet-of-things/wiliot.md",
+  "file_rel": "management-tools/quick-set.md",
   "page_index": 33
  },
  "completed": [
-  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/hardware/routerboard.md",
-  "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/bridging-and-switching.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/internet-of-things/bluetooth.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/internet-of-things/lora/user-guides.md",
-  "docs-7.24/internet-of-things/lora/user-guides/chirpstack.md",
-  "docs-7.24/internet-of-things/lora.md",
-  "docs-7.24/internet-of-things/lora/general-properties.md",
-  "docs-7.24/internet-of-things/lora/user-guides/the-things-stack.md",
-  "docs-7.24/internet-of-things/modbus.md",
-  "docs-7.24/internet-of-things/mqtt/kaa-iot-setup.md",
-  "docs-7.24/internet-of-things.md",
-  "docs-7.24/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
-  "docs-7.24/internet-of-things/mqtt.md",
   "docs-7.24/introduction.md",
-  "docs-7.24/internet-of-things/wiliot.md"
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/internet-of-things/wiliot.md",
+  "docs-7.24/management-tools/dude.md",
+  "docs-7.24/management-tools/branding.md",
+  "docs-7.24/management-tools/flashfig.md",
+  "docs-7.24/internet-of-things/mqtt.md",
+  "docs-7.24/management-tools/mikrotik-mobile-app.md",
+  "docs-7.24/management-tools/console.md",
+  "docs-7.24/management-tools/mac-server.md",
+  "docs-7.24/management-tools/serial-console.md",
+  "docs-7.24/management-tools/romon.md",
+  "docs-7.24/management-tools/quick-set.md"
  ],
  "completed_pages": 33,
  "pending": {
-  "blocks": 55828,
-  "titles": 1238,
-  "labels": 330,
-  "descriptions": 903,
-  "pages": 3542,
-  "units": 58299,
+  "blocks": 55519,
+  "titles": 1222,
+  "labels": 326,
+  "descriptions": 895,
+  "pages": 3534,
+  "units": 57962,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 352,
+    "titles": 348,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 320,
+    "titles": 316,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 5920,
-    "titles": 164,
-    "sidebar_labels": 89,
-    "descriptions": 163
+    "blocks": 5611,
+    "titles": 156,
+    "sidebar_labels": 85,
+    "descriptions": 155
    },
    "hardware": {
     "blocks": 13111,
@@ -10687,7 +10687,7 @@
     "section": "docs",
     "path": "internet-of-things/mqtt.md",
     "blocks": 73,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -10695,7 +10695,7 @@
     "section": "docs",
     "path": "internet-of-things/wiliot.md",
     "blocks": 46,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -10751,7 +10751,7 @@
     "section": "docs",
     "path": "management-tools/dude.md",
     "blocks": 4,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -10759,7 +10759,7 @@
     "section": "docs",
     "path": "management-tools/flashfig.md",
     "blocks": 43,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22231,7 +22231,7 @@
     "section": "docs-7.25",
     "path": "internet-of-things/mqtt.md",
     "blocks": 73,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22239,7 +22239,7 @@
     "section": "docs-7.25",
     "path": "internet-of-things/wiliot.md",
     "blocks": 46,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22279,7 +22279,7 @@
     "section": "docs-7.25",
     "path": "management-tools/dude.md",
     "blocks": 1,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22287,7 +22287,7 @@
     "section": "docs-7.25",
     "path": "management-tools/flashfig.md",
     "blocks": 42,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23630,7 +23630,7 @@
    {
     "section": "docs-7.24",
     "path": "bridging-and-switching.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23750,7 +23750,7 @@
    {
     "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-    "blocks": 14,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23789,72 +23789,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "internet-of-things/mqtt.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/wiliot.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "introduction.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "management-tools/branding.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "management-tools/console.md",
-    "blocks": 86,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "management-tools/dude.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "management-tools/flashfig.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "management-tools/mac-server.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "management-tools/mikrotik-mobile-app.md",
-    "blocks": 7,
+    "blocks": 1,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23862,7 +23798,7 @@
    {
     "section": "docs-7.24",
     "path": "management-tools/quick-set.md",
-    "blocks": 24,
+    "blocks": 13,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23870,7 +23806,7 @@
    {
     "section": "docs-7.24",
     "path": "management-tools/romon.md",
-    "blocks": 33,
+    "blocks": 27,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23878,7 +23814,7 @@
    {
     "section": "docs-7.24",
     "path": "management-tools/serial-console.md",
-    "blocks": 60,
+    "blocks": 56,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -28448,26 +28384,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 452,
-  "shard_entries": 9565,
-  "merged_entries": 9485
+  "shard_files": 459,
+  "shard_entries": 9880,
+  "merged_entries": 9800
  },
  "counts": {
-  "translated": 351,
-  "llm_translated": 336,
-  "tm_reused": 15,
-  "titles": 10,
-  "labels": 5,
+  "translated": 309,
+  "llm_translated": 299,
+  "tm_reused": 10,
+  "titles": 8,
+  "labels": 4,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T172938Z-600d1e",
+  "run_id": "20261213T180021Z-5dbcf1",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T17:29:38.313Z",
-  "finished_at": "2026-12-13T17:53:51.044Z",
+  "started_at": "2026-12-13T18:00:21.029Z",
+  "finished_at": "2026-12-13T18:24:34.211Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 296,
-  "tm_merged_entries": 9154
+  "translated": 351,
+  "tm_merged_entries": 9485
  }
 }

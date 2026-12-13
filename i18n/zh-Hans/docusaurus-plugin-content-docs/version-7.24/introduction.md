@@ -1,15 +1,16 @@
 ---
-title: "Introduction"
-description: 'MikroTik RouterOS is a powerful network operating system for MikroTik devices, offering routing, firewalling, VPN, wireless management, QoS, automation, and monitoring tools in one platform for network building and operation.'
+title: "简介"
+description: "MikroTik RouterOS 是适用于 MikroTik 设备的强大网络操作系统，在同一平台上提供路由、防火墙、VPN、无线管理、QoS、自动化和监控工具，用于网络的构建与运行。"
 tags:
   - 'cli-reference'
 source: https://manual.mikrotik.com/docs/7.24/introduction
 captured_at: '2026-12-12T06:36:03.410Z'
 pagination_prev: null
-translated_at: "2026-12-13T18:00:20.659Z"
+translated_at: "2026-12-13T18:29:08.857Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "简介"
 ---
 
 MikroTik RouterOS 是为 MikroTik 路由器、交换机和无线设备提供支持的网络操作系统。它将路由、防火墙、VPN、无线管理、服务质量、自动化和监控工具集成于单一平台，用于构建和运维各种规模的网络。
@@ -31,39 +32,39 @@ MikroTik RouterOS 是为 MikroTik 路由器、交换机和无线设备提供支�
 
 您可以通过多种方式查找内容：
 
-- **Search.** The search box indexes the full text of every page. It is the fastest route when you know a keyword, a command, or a property name.
-- **Sidebar and breadcrumbs.** Browse the sidebar to explore a topic, and read the breadcrumb trail at the top of each page to see where you are in the structure.
-- **In-page contents.** The list on the right side of a page links to the headings on that page, so you can jump straight to the part you need on longer articles.
-- **Version selector.** The version dropdown in the top navigation lets you choose which release of the documentation to read when more than one version is published.
+- **搜索。** 搜索框会为每个页面的全文建立索引。当你已知关键词、命令或属性名时，它是最快的途径。
+- **侧边栏和面包屑导航。** 通过侧边栏浏览主题，并查看每个页面顶部的面包屑导航，以了解自己当前在结构中的位置。
+- **页内目录。** 页面右侧的列表会链接到该页面中的各个标题，因此在较长的文章中可以直接跳转到需要的部分。
+- **版本选择器。** 顶部导航中的版本下拉菜单可让你在发布了多个版本时，选择要阅读的文档版本。
 
-## The CLI Reference
+## CLI 参考 {#the-cli-reference}
 
-The [CLI Reference](/docs/cli-reference) documents RouterOS command menus and properties by console path. Look up a feature by its menu, for example `/ip/address` or `/routing/bgp`, to find the available commands, the configuration objects, and every property with its type and default.
+[CLI 参考](/docs/cli-reference) 按控制台路径整理 RouterOS 的命令菜单和属性。按菜单查找功能，例如 `/ip/address` 或 `/routing/bgp`，即可找到可用的命令、配置对象，以及每个属性及其类型和默认值。
 
-This section is generated automatically from the RouterOS system itself rather than written by hand. The menus, commands, and argument types are extracted from the software, so the reference tracks what the system actually exposes. Each parameter lists an argument type, and the legend that explains those types is on the CLI Reference start page. Because the section is generated, look things up by console path and rely on search instead of expecting a hand-edited article for every topic.
+本节内容由 RouterOS 系统本身自动生成，而非手工编写。菜单、命令和参数类型均从软件中提取，因此该参考反映系统实际提供的内容。每个参数都会列出参数类型，解释这些类型的图例位于 CLI 参考起始页。由于本节是自动生成的，请按控制台路径查找内容并善用搜索，不要指望每个主题都有手工编辑的文章。
 
-## Release notes and documentation updates
+## 发行说明和文档更新 {#release-notes-and-documentation-updates}
 
-Two separate sections track how things change over time:
+以下两个独立部分记录随时间发生的变化：
 
-- **[Docs Changes](/changelog/)** — dated summaries of what changed in the manual, with links to the affected pages. Check here to see what was added, corrected, or reorganized since your last visit.
-- **[Product news](/blog/)** — MikroTik product announcements and newsletters.
+- **[文档变更](/changelog/)** — 按日期汇总手册中的变更，并附有受影响页面的链接。查看此处可了解自上次访问以来新增、更正或重新组织的内容。
+- **[产品新闻](/blog/)** — MikroTik 产品公告和新闻简报。
 
-## Reporting mistakes and suggesting improvements
+## 报告错误并提出改进建议 {#reporting-mistakes-and-suggesting-improvements}
 
-If you find an error, an outdated instruction, or a gap in a page, tell us. Send an email to [support@mikrotik.com](mailto:support@mikrotik.com) with the address of the page and a short description of the problem. Include the exact wording you expected to see when you can, because it makes the correction faster. Clear reports about a single page are the most effective way to improve the manual for everyone.
+如果发现错误、过时的说明或页面缺失，请告知我们。请将页面地址和问题的简要描述通过电子邮件发送至 [support@mikrotik.com](mailto:support@mikrotik.com)。如有可能，请附上你期望看到的确切措辞，这样可以更快完成更正。针对单个页面的清晰报告，是改善所有人使用体验最有效的方式。
 
-## Machine-readable access for AI tools
+## 面向 AI 工具的机器可读访问 {#machine-readable-access-for-ai-tools}
 
-The whole manual is published in plain formats so it can be read by retrieval pipelines, assistants, and other automated tools, not only in a browser.
+整本手册以纯文本格式发布，因此不仅可以在浏览器中阅读，还可以供检索流水线、助手和其他自动化工具读取。
 
-The available endpoints are:
+可用的端点如下：
 
-| Endpoint | Purpose |
+| 端点 | 用途 |
 | --- | --- |
-| [`/llms.txt`](pathname:///llms.txt) | An index of every page, with a short description and a link for each. It follows the [llms.txt convention](https://llmstxt.org) and is meant as an entry point a tool reads first to discover what exists. |
-| [`/llms-full.txt`](pathname:///llms-full.txt) | The entire manual concatenated into one plain-text file, intended for bulk ingestion or loading a full local copy. |
-| Per-page Markdown | The raw source of any page. Append `.md` to a documentation address, for example [`/docs/introduction.md`](pathname:///docs/introduction.md), to fetch the Markdown behind it. |
-| [`/sitemap.xml`](pathname:///sitemap.xml) | A standard sitemap that lists every page for crawlers and indexers. The site `robots.txt` permits standard and AI crawlers. |
+| [`/llms.txt`](pathname:///llms.txt) | 每个页面的索引，包含简短描述和链接。它遵循 [llms.txt 约定](https://llmstxt.org)，旨在作为工具的入口点，工具会首先读取它以发现有哪些内容。 |
+| [`/llms-full.txt`](pathname:///llms-full.txt) | 整本手册拼接成一个纯文本文件，适用于批量摄取或加载完整的本地副本。 |
+| 逐页 Markdown | 任意页面的原始源文件。在文档地址后追加 `.md`，例如 [`/docs/introduction.md`](pathname:///docs/introduction.md)，即可获取其背后的 Markdown。 |
+| [`/sitemap.xml`](pathname:///sitemap.xml) | 标准站点地图，为爬虫和索引器列出每个页面。站点 `robots.txt` 允许标准爬虫和 AI 爬虫。 |
 
-A common pattern is to read `/llms.txt` first to find the relevant pages, then fetch the individual `.md` pages you need for detail. When you want the complete corpus in one piece, load `/llms-full.txt` instead. These files are regenerated on every build, so they stay in step with the published pages.
+常见做法是先读取 `/llms.txt` 找到相关页面，然后获取所需的各个 `.md` 页面以了解详情。如果需要一次性获取完整语料，则改为加载 `/llms-full.txt`。这些文件在每次构建时都会重新生成，因此与已发布的页面保持同步。
