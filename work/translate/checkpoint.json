@@ -1,90 +1,81 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T035137Z-4c1ff9",
- "started_at": "2026-12-13T03:51:37.521Z",
- "started_ms": 1797133897521,
+ "run_id": "20261213T042015Z-5d244d",
+ "started_at": "2026-12-13T04:20:15.775Z",
+ "started_ms": 1797135615775,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797135397521,
- "deadline": "2026-12-13T04:16:37.521Z",
+ "deadline_ms": 1797137115775,
+ "deadline": "2026-12-13T04:45:15.775Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T04:15:42.811Z",
- "stopped_ms": 1797135342811,
- "elapsed_ms": 1445290,
- "headroom_ms": 54710,
+ "finished_at": "2026-12-13T04:44:35.042Z",
+ "stopped_ms": 1797137075042,
+ "elapsed_ms": 1459267,
+ "headroom_ms": 40733,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "cli-reference/tool/e-mail/send.md",
-  "page_index": 56
+  "file_rel": "cli-reference/tool/sniffer/packet.md",
+  "page_index": 47
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
   "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs-7.24/authentication-authorization-accounting/user-manager.md",
   "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
+  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-  "docs-7.24/authentication-authorization-accounting/radius.md",
   "docs-7.24/bridging-and-switching/switch-chip-features.md",
-  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
   "docs-7.24/bridging-and-switching/swos/css610.md",
   "docs-7.24/bridging-and-switching/swos/gpen21.md",
-  "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
   "docs-7.24/bridging-and-switching/swos/crs3.md",
-  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/bridging-and-switching/user-guides/bridge-vlan-table.md",
+  "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
   "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs-7.24/cli-reference/system/routerboard/upgrade.md",
-  "docs-7.24/cli-reference/system/routerboard/usb.md",
-  "docs-7.24/cli-reference/system/routerboard/usb/power-reset.md",
-  "docs-7.24/cli-reference/system/routerboard/wps-button.md",
-  "docs-7.24/cli-reference/system/rtrace/stop.md",
-  "docs-7.24/cli-reference/system/rtrace/start.md",
-  "docs-7.24/cli-reference/system/rtrace.md",
-  "docs-7.24/cli-reference/system/routerboard.md",
-  "docs-7.24/cli-reference/system/scheduler.md",
-  "docs-7.24/cli-reference/system/script/job.md",
-  "docs-7.24/cli-reference/system/script/environment.md",
-  "docs-7.24/cli-reference/system/script.md",
-  "docs-7.24/cli-reference/system/shutdown.md",
-  "docs-7.24/cli-reference/system/serial-terminal.md",
-  "docs-7.24/cli-reference/system/ssh-exec.md",
-  "docs-7.24/cli-reference/system/sup-output.md",
-  "docs-7.24/cli-reference/system/ssh.md",
-  "docs-7.24/cli-reference/system/swos/password.md",
-  "docs-7.24/cli-reference/system/swos/load-config.md",
-  "docs-7.24/cli-reference/system/swos/save-config.md",
-  "docs-7.24/cli-reference/system/swos/reset-config.md",
-  "docs-7.24/cli-reference/system/swos/upgrade.md",
-  "docs-7.24/cli-reference/system/telnet.md",
-  "docs-7.24/cli-reference/system/swos.md",
-  "docs-7.24/cli-reference/system/ups/beep.md",
-  "docs-7.24/cli-reference/system/ups/monitor.md",
-  "docs-7.24/cli-reference/system/ups/rtc.md",
-  "docs-7.24/cli-reference/system/ups.md",
-  "docs-7.24/cli-reference/system/ups/self-test.md",
-  "docs-7.24/bridging-and-switching.md",
-  "docs-7.24/cli-reference/system/watchdog.md",
-  "docs-7.24/cli-reference/task/add.md",
-  "docs-7.24/cli-reference/task/next.md",
-  "docs-7.24/cli-reference/tool/bandwidth-server/session.md",
-  "docs-7.24/cli-reference/tool/bandwidth-server.md",
-  "docs-7.24/cli-reference/tool/bandwidth-test.md",
-  "docs-7.24/cli-reference/task.md",
-  "docs-7.24/cli-reference/tool/calea.md",
-  "docs-7.24/cli-reference/tool/dns-update.md",
-  "docs-7.24/cli-reference/task/terminate.md",
-  "docs-7.24/cli-reference/tool/e-mail/send.md"
+  "docs-7.24/cli-reference/tool/e-mail.md",
+  "docs-7.24/cli-reference/tool/fetch.md",
+  "docs-7.24/cli-reference/tool/flood-ping.md",
+  "docs-7.24/cli-reference/tool/graphing/interface.md",
+  "docs-7.24/cli-reference/tool/graphing/queue.md",
+  "docs-7.24/cli-reference/tool/graphing/resource.md",
+  "docs-7.24/cli-reference/tool/graphing.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/cli-reference/tool/mac-scan.md",
+  "docs-7.24/cli-reference/tool/ip-scan.md",
+  "docs-7.24/cli-reference/tool/mac-server/ping.md",
+  "docs-7.24/cli-reference/tool/mac-server.md",
+  "docs-7.24/cli-reference/tool/mac-server/mac-winbox.md",
+  "docs-7.24/cli-reference/tool/mac-telnet.md",
+  "docs-7.24/cli-reference/tool/mac-server/sessions.md",
+  "docs-7.24/cli-reference/tool/ping-speed.md",
+  "docs-7.24/cli-reference/tool/ping.md",
+  "docs-7.24/cli-reference/tool/profile.md",
+  "docs-7.24/cli-reference/tool/romon/discover.md",
+  "docs-7.24/cli-reference/tool/netwatch.md",
+  "docs-7.24/cli-reference/tool/romon/port.md",
+  "docs-7.24/cli-reference/tool/romon.md",
+  "docs-7.24/cli-reference/tool/sms/send.md",
+  "docs-7.24/cli-reference/tool/sms/inbox.md",
+  "docs-7.24/cli-reference/tool/sms.md",
+  "docs-7.24/cli-reference/tool/romon/ping.md",
+  "docs-7.24/cli-reference/tool/sniffer/connection.md",
+  "docs-7.24/cli-reference/tool/romon/ssh.md",
+  "docs-7.24/cli-reference/tool/sniffer/host.md",
+  "docs-7.24/cli-reference/tool/sniffer/protocol.md",
+  "docs-7.24/cli-reference/tool/sniffer/save.md",
+  "docs-7.24/cli-reference/tool/sniffer/quick.md",
+  "docs-7.24/cli-reference/tool/sniffer/packet.md"
  ],
- "completed_pages": 56,
+ "completed_pages": 47,
  "pending": {
-  "blocks": 61758,
+  "blocks": 61728,
   "titles": 1475,
   "labels": 457,
   "descriptions": 1057,
-  "pages": 3801,
-  "units": 64747,
+  "pages": 3772,
+  "units": 64717,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -99,7 +90,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 11850,
+    "blocks": 11820,
     "titles": 328,
     "sidebar_labels": 216,
     "descriptions": 317
@@ -23772,142 +23763,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/tool/e-mail.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/fetch.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/flood-ping.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/graphing/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/graphing/queue.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/graphing/resource.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/graphing.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/ip-scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/mac-scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/mac-server/mac-winbox.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/mac-server/ping.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/mac-server/sessions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/mac-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/mac-telnet.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/netwatch.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/ping-speed.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/ping.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/tool/profile.md",
     "blocks": 1,
     "title": false,
@@ -23916,103 +23771,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "cli-reference/tool/romon/discover.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/romon/ping.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/romon/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/tool/romon/ssh.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/romon.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sms/inbox.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sms/send.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sms.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sniffer/connection.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sniffer/host.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sniffer/packet.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sniffer/protocol.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/tool/sniffer/quick.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -30543,26 +30302,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 271,
-  "shard_entries": 3624,
-  "merged_entries": 3609
+  "shard_files": 280,
+  "shard_entries": 3655,
+  "merged_entries": 3640
  },
  "counts": {
-  "translated": 41,
-  "llm_translated": 41,
+  "translated": 31,
+  "llm_translated": 31,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T032026Z-5e90b3",
+  "run_id": "20261213T035137Z-4c1ff9",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T03:20:26.625Z",
-  "finished_at": "2026-12-13T03:44:45.555Z",
+  "started_at": "2026-12-13T03:51:37.521Z",
+  "finished_at": "2026-12-13T04:15:42.811Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 68,
-  "tm_merged_entries": 3568
+  "translated": 41,
+  "tm_merged_entries": 3609
  }
 }
