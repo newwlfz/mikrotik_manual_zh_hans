@@ -1,15 +1,16 @@
 ---
-title: "Log"
-description: 'This section provides an overview of MikroTik RouterOS logging capabilities, covering how to view and filter log messages in real-time using the `/log` menu, along with detailed configuration options for forwarding logs to external systems via `/system/logging`.'
+title: "日志"
+description: "本节概述 MikroTik RouterOS 的日志功能，介绍如何使用 `/log` 菜单实时查看和筛选日志消息，以及通过 `/system/logging` 将日志转发到外部系统的详细配置选项。"
 tags:
   - 'logging'
   - 'system-management'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/log
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:13:20.119Z"
+translated_at: "2026-12-13T06:42:12.400Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "日志"
 ---
 
 本节介绍日志导出和集成示例。可通过本节将 RouterOS 日志转发到 Elasticsearch 等外部系统。
@@ -75,61 +76,61 @@ sep/15 12:42:55 system,info,account user admin logged out from 10.1.101.212 via 
 
 **子菜单：** `/system/logging`
 
-| Property | Description |
+| 属性 | 说明 |
 | :--- | :--- |
-| **action** (*name*; Default: **memory**) | Specifies one of the system default actions or a user-defined action listed in the actions menu. |
-| **prefix** (*string*; Default: none) | Prefix added at the beginning of log messages. |
-| **regex** (*string*; Default: none) | Regular expression used to match log messages. <br/>If the regex does not match, the action is not performed, <br/>even if the topic is configured for logging. |
-| <strong>topics</strong> (<em>account, acme-client, amt, async, backup, bfd, <br/>bgp, bridge, calc, caps, certificate, clock, container, <br/>critical, ddns, debug, dhcp, discover, disk, dns, dot1x, <br/>dude, e-mail, error, event, evpn, fetch, firewall, gps, <br/>gsm, health, hotspot, igmp-proxy, info, interface, ipsec, <br/>iscsi, isdn, isis, kvm, l2tp, lora, ldp, lte, manager, mme, <br/>mpls, mqtt, mvrp, natpmp, netwatch, ntp, ospf, ovpn, <br/>packet, pim, poe-in, poe-out, ppp, pppoe, pptp, ptp, <br/>queue, radvd, radius, raw, read, rip, route, rpki, rproxy, <br/>rsvp, script, sertcp, simulator, smb, snmp, socksify, ssh, <br/>ssld, sstp, state, store, stp, system, telephony, tftp, <br/>timer, tr069, update, upnp, ups, vpls, vrrp, warning, <br/>watchdog, web-proxy, wiliot, wireguard, wireless, write, zerotier</em>; Default: <strong>info</strong>) | Logs all messages that match the specified topic or list of topics.<br/>Use the <strong>!</strong> character before a topic to exclude matching messages. <br/>For example, to log NTP debug messages without packet details:<br/><br/><code>/system/logging/add topics=ntp,debug,!packet</code> |
+| **action** (*name*; 默认：**memory**) | 指定系统默认动作或 actions 菜单中列出的用户自定义动作。 |
+| **prefix** (*string*; 默认：none) | 添加到日志消息开头的前缀。 |
+| **regex** (*string*; 默认：none) | 用于匹配日志消息的正则表达式。<br/>如果正则表达式不匹配，则不执行该动作，<br/>即使已为该主题配置日志记录。 |
+| <strong>topics</strong> (<em>account, acme-client, amt, async, backup, bfd, <br/>bgp, bridge, calc, caps, certificate, clock, container, <br/>critical, ddns, debug, dhcp, discover, disk, dns, dot1x, <br/>dude, e-mail, error, event, evpn, fetch, firewall, gps, <br/>gsm, health, hotspot, igmp-proxy, info, interface, ipsec, <br/>iscsi, isdn, isis, kvm, l2tp, lora, ldp, lte, manager, mme, <br/>mpls, mqtt, mvrp, natpmp, netwatch, ntp, ospf, ovpn, <br/>packet, pim, poe-in, poe-out, ppp, pppoe, pptp, ptp, <br/>queue, radvd, radius, raw, read, rip, route, rpki, rproxy, <br/>rsvp, script, sertcp, simulator, smb, snmp, socksify, ssh, <br/>ssld, sstp, state, store, stp, system, telephony, tftp, <br/>timer, tr069, update, upnp, ups, vpls, vrrp, warning, <br/>watchdog, web-proxy, wiliot, wireguard, wireless, write, zerotier</em>; 默认：<strong>info</strong>) | 记录所有匹配指定主题或主题列表的消息。<br/>在主题前使用 <strong>!</strong> 字符可排除匹配的消息。<br/>例如，要记录不含数据包详细信息的 NTP 调试消息：<br/><br/><code>/system/logging/add topics=ntp,debug,!packet</code> |
 
 ### Actions
 
-**Sub-menu:** `/system/logging/action`
+**子菜单：** `/system/logging/action`
 
-| Property | Description |
+| 属性 | 说明 |
 | :--- | :--- |
-| **add-topics-string** (*yes\|no*; Default: **no**) |  |
-| **cef-event-delimiter** (string; Default: **\r\n**) | option helps remote syslog to distinguish between individual events within a sent batch |
-| **check-certificate** (*yes\|no*; Default: no) | Whether to check the server certificate when using TLS type of logging for remote action. |
-| **disk-file-count** (*integer [1..65535]*; Default: **2**) | specifies the number of files used to store log messages, applicable only if action=disk |
-| **disk-file-name** (*string*; Default: **log**) | name of the file used to store log messages, applicable only if action=disk |
-| **disk-lines-per-file** (*integer [1..65535]*; Default: **100**) | specifies the maximum size of the file in lines, applicable only if action=disk |
-| **disk-stop-on-full** (*yes\|no*; Default: **no**) | whether to stop saving log messages to disk after the specified disk-lines-per-file and disk-file-count number is reached, applicable only if action=disk |
-| **email-cc (*string*; Default: )** | email address where logs are sent as CC, applicable only if action=email |
-| **email-start-tls** (*yes \| no*; Default: **no**) | Whether to use tls when sending email, applicable only if action=email |
-| **email-to** (*string*; Default: ) | email address where logs are sent, applicable only if action=email |
-| **memory-lines** (*integer [1..65535]*; Default: **1000**) | number of records in local memory buffer, applicable only if action=memory |
-| **memory-stop-on-full** (*yes\|no*; Default: **no**) | whether to stop saving log messages in local buffer after the specified memory-lines number is reached |
-| **name** (*string*; Default: ) | name of an action. When target=memory, this name also serves as the identifier for a specific memory buffer. Multiple actions with target=memory can be created, each storing logs in its own separate buffer. |
-| **remember** (*yes\|no*; Default: ) | whether to keep log messages, which have not yet been displayed in console, applicable if action=echo |
-| **remote-log-format** (*cef, default, syslog*; Default: **default**) | Format for logs to be sent to remote instance: <br/><ul><li>cef - logs are sent in CEF format;</li><li>default - logs are sent as it is;</li><li>syslog - logs are sent in BSD-syslog format</li></ul> |
-| **remote-port** (*integer [1..65535]*; Default: **514**) | Remote logging server's UDP port (address is configured via the **remote** property). |
-| **remote-protocol** (*tcp / udp / tls*; Default: **udp**) | protocol for remote logging messages, TCP and TLS only work with CEF remote-log-format, for syslog it will always use UDP, even if TCP / TLS is set |
+| **add-topics-string** (*yes\|no*; 默认：**no**) |  |
+| **cef-event-delimiter** (string; 默认：**\r\n**) | 该选项有助于远程 syslog 区分所发送批次中的各个事件 |
+| **check-certificate** (*yes\|no*; 默认：no) | 使用 TLS 类型的日志记录执行远程动作时，是否检查服务器证书。 |
+| **disk-file-count** (*integer [1..65535]*; 默认：**2**) | 指定用于存储日志消息的文件数量，仅在 action=disk 时适用 |
+| **disk-file-name** (*string*; 默认：**log**) | 用于存储日志消息的文件名，仅在 action=disk 时适用 |
+| **disk-lines-per-file** (*integer [1..65535]*; 默认：**100**) | 指定文件的最大行数，仅在 action=disk 时适用 |
+| **disk-stop-on-full** (*yes\|no*; 默认：**no**) | 达到指定的 disk-lines-per-file 和 disk-file-count 数量后，是否停止将日志消息保存到磁盘，仅在 action=disk 时适用 |
+| **email-cc (*string*; 默认：)** | 作为抄送（CC）发送日志的电子邮件地址，仅在 action=email 时适用 |
+| **email-start-tls** (*yes \| no*; 默认：**no**) | 发送电子邮件时是否使用 TLS，仅在 action=email 时适用 |
+| **email-to** (*string*; 默认：) | 日志发送到的电子邮件地址，仅在 action=email 时适用 |
+| **memory-lines** (*integer [1..65535]*; 默认：**1000**) | 本地内存缓冲区中的记录数，仅在 action=memory 时适用 |
+| **memory-stop-on-full** (*yes\|no*; 默认：**no**) | 达到指定的 memory-lines 数量后，是否停止将日志消息保存到本地缓冲区 |
+| **name** (*string*; 默认：) | 动作的名称。当 target=memory 时，此名称也用作特定内存缓冲区的标识符。可以创建多个 target=memory 的动作，每个动作将日志存储在自己的独立缓冲区中。 |
+| **remember** (*yes\|no*; 默认：) | 是否保留尚未在控制台中显示的日志消息，在 action=echo 时适用 |
+| **remote-log-format** (*cef, default, syslog*; 默认：**default**) | 发送到远程实例的日志格式：<br/><ul><li>cef - 日志以 CEF 格式发送；</li><li>default - 日志按原样发送；</li><li>syslog - 日志以 BSD-syslog 格式发送</li></ul> |
+| **remote-port** (*integer [1..65535]*; 默认：**514**) | 远程日志服务器的 UDP 端口（地址通过 **remote** 属性配置）。 |
+| **remote-protocol** (*tcp / udp / tls*; 默认：**udp**) | 远程日志消息的协议。TCP 和 TLS 仅适用于 CEF remote-log-format；对于 syslog，即使设置了 TCP / TLS，也将始终使用 UDP |
 | **script** |  |
-| **src-address** (*IP address*; Default: **0.0.0.0**) | source address used when sending packets to remote server |
-| **syslog-facility** (*auth, authpriv, cron, daemon, ftp, kern, local0, local1, local2, local3, local4, local5, local6, local7, lpr, mail, news, ntp, syslog, user, uucp*; Default: **daemon**) |  |
-| **syslog-severity** (*alert, auto, critical, debug, emergency, error, info, notice, warning*; Default: **auto**) | Severity level indicator defined in RFC 3164:<ul class="bullets"><li>Emergency: system is unusable</li><li>Alert: action must be taken immediately</li><li>Critical: critical conditions</li><li>Error: error conditions</li><li>Warning: warning conditions</li><li>Notice: normal but significant condition</li><li>Informational: informational messages</li><li>Debug: debug-level messages</li></ul> |
-| **syslog-time-format** (*bsd-syslog, iso8601*; Default: **bsd-syslog**) | Time log format for messages |
-| **target** (*disk, echo, email, memory, remote, script*; Default: **memory**) | Storage facility or target of log messages<ul class="bullets"><li>disk - logs are saved to the hard drive</li><li>echo - logs are displayed on the console screen</li><li>email - logs are sent by email</li><li>memory - logs are stored in local memory buffer or multiple separate buffers (RAM files). </li><li>remote - logs are sent to remote host</li><li>script - executes a script from /system/script/ when a log message matches the rule. The script receives two variables: topics (log topic string) and message (log message content).</li></ul> |
-| **vrf** (*name*; Default: **main**) | Set VRF on which the remote logging is making outgoing connections, applicable only if target=remote. The setting is available since RouterOS version 7.19. |
+| **src-address** (*IP address*; 默认：**0.0.0.0**) | 向远程服务器发送数据包时使用的源地址 |
+| **syslog-facility** (*auth, authpriv, cron, daemon, ftp, kern, local0, local1, local2, local3, local4, local5, local6, local7, lpr, mail, news, ntp, syslog, user, uucp*; 默认：**daemon**) |  |
+| **syslog-severity** (*alert, auto, critical, debug, emergency, error, info, notice, warning*; 默认：**auto**) | RFC 3164 中定义的严重性级别指示符：<ul class="bullets"><li>Emergency：系统不可用</li><li>Alert：必须立即采取措施</li><li>Critical：严重状况</li><li>Error：错误状况</li><li>Warning：警告状况</li><li>Notice：正常但重要的情况</li><li>Informational：信息性消息</li><li>Debug：调试级别消息</li></ul> |
+| **syslog-time-format** (*bsd-syslog, iso8601*; 默认：**bsd-syslog**) | 日志消息的时间格式 |
+| **target** (*disk, echo, email, memory, remote, script*; 默认：**memory**) | 日志消息的存储设施或目标：<ul class="bullets"><li>disk - 日志保存到硬盘</li><li>echo - 日志显示在控制台屏幕上</li><li>email - 日志通过电子邮件发送</li><li>memory - 日志存储在本地内存缓冲区或多个独立缓冲区（RAM 文件）中。 </li><li>remote - 日志发送到远程主机</li><li>script - 当日志消息匹配规则时，从 /system/script/ 执行脚本。脚本接收两个变量：topics（日志主题字符串）和 message（日志消息内容）。</li></ul> |
+| **vrf** (*name*; 默认：**main**) | 设置远程日志建立传出连接所使用的 VRF，仅在 target=remote 时适用。该设置自 RouterOS 7.19 版本起可用。 |
 
-### Create separate memory logging buffers
+### 创建独立的内存日志缓冲区 {#create-separate-memory-logging-buffers}
 
-Just like having different text files for different notes, these separate memory buffers allow you to direct specific types of log messages (based on topics) into distinct storage areas in memory.
+就像为不同笔记使用不同的文本文件一样，这些独立的内存缓冲区允许你按主题将特定类型的日志消息定向到内存中的不同存储区域。
 
-- **Isolation:** Logs sent to `buffer_A` are completely separate from logs sent to `buffer_B`.
-- **Independent Viewing:** You can view the contents of just one buffer at a time using `/log/print where buffer=buffer_name`.
-- **Targeted Clearing:** You can clear the contents of one specific buffer using `/system/logging/action/clear action=buffer_name` without affecting the logs stored in any other memory buffer.
+- **隔离：** 发送到 `buffer_A` 的日志与发送到 `buffer_B` 的日志完全隔离。
+- **独立查看：** 使用 `/log/print where buffer=buffer_name` 每次只能查看一个缓冲区的内容。
+- **定向清除：** 使用 `/system/logging/action/clear action=buffer_name` 清除特定缓冲区的内容，而不影响其他内存缓冲区中存储的日志。
 
-This provides much better organization and control over logs stored in memory, especially for debugging or monitoring, without mixing them all into the single default memory log.
+这样可以大幅改善对内存中日志的组织和控制，特别是在调试或监控时，而无需将所有日志混入单一的默认内存日志。
 
-**Sub-menu:** `/system/logging/action/clear`
+**子菜单：** `/system/logging/action/clear`
 
-Starting from 7.20\_ab244, memory logs (target=memory) can be cleared with command: **`/system/logging/action/clear` action=\<`logging` action name>**  
+从 7.20\_ab244 开始，可使用以下命令清除内存日志（target=memory）：**`/system/logging/action/clear` action=\<`logging` action name>**  
   
 Topics
 
- Each log entry has a topic which describes the origin of the log message. There can be more than one topic assigned to the log message. For example, OSPF debug logs have four different topics: route, ospf, debug and raw.
+ 每条日志条目都有一个主题，用于描述日志消息的来源。一条日志消息可以分配多个主题。例如，OSPF 调试日志有四个不同的主题：route、ospf、debug 和 raw。
 
 ```ros
 11:11:43 route,ospf,debug SEND: Hello Packet 10.255.255.1 -> 224.0.0.5 on lo0 
@@ -139,95 +140,95 @@ Topics
 11:11:43 route,ospf,debug,raw 00 00 00 28 0A FF FF 01 00 00 00 00 
 ```
 
-#### List of Facility independent topics
+#### 与 Facility 无关的主题列表 {#list-of-facility-independent-topics}
 
 | Topic | Description |
 | :-- | :-- |
-| **critical** | Log entries marked as critical; these log entries are printed to the console each time you log in. |
-| **debug** | Debug log entries |
-| **error** | Error messages |
-| **info** | Informative log entry |
-| **packet** | Log entry that shows contents from a received/sent packet |
-| **raw** | Log entry that shows raw contents of a received/sent packet |
-| **warning** | Warning message. |
+| **critical** | 标记为 critical 的日志条目；每次登录时，这些日志条目都会打印到控制台。 |
+| **debug** | 调试日志条目 |
+| **error** | 错误消息 |
+| **info** | 信息性日志条目 |
+| **packet** | 显示接收/发送数据包内容的日志条目 |
+| **raw** | 显示接收/发送数据包原始内容的日志条目 |
+| **warning** | 警告消息。 |
 
-#### Topics used by various RouterOS facilities
+#### RouterOS 各功能使用的主题 {#topics-used-by-various-routeros-facilities}
 
-| Topic | Description |
+| 主题 | 说明 |
 | :-- | :-- |
-| **account** | Log messages generated by accounting facility. |
-| **async** | Log messages generated by asynchronous devices |
-| **backup** | Log messages generated by backup creation facility. |
-| **bfd** | Log messages generated by BFD protocol |
-| **bgp** | Log messages generated by BGP protocol |
-| **calc** | Routing calculation log messages. |
-| **caps** | CAPsMAN wireless device management |
-| **certificate** | Security certificate |
-| **clock** | Log messages generated by Clock, IP Cloud time changes. |
-| **dns** | Name server lookup related information |
-| **ddns** | Log messages generated by Dynamic DNS tool |
-| **dude** | Messages related to the Dude server package and The Dude tool |
-| **dhcp** | DHCP client, server and relay log messages |
-| **e-mail** | Messages generated by e-mail tool. |
-| **event** | Log message generated at a routing event. For example, new route has been installed in the routing table. |
-| **firewall** | Firewall log messages generated when **action=log** is set in firewall rule |
-| **gsm** | Log messages generated by GSM devices |
-| **hotspot** | Hotspot related log entries |
-| **igmp-proxy** | IGMP Proxy related log entries |
-| **ipsec** | IPSec log entries |
+| **account** | 计费功能生成的日志消息。 |
+| **async** | 异步设备生成的日志消息 |
+| **backup** | 备份创建功能生成的日志消息。 |
+| **bfd** | BFD 协议生成的日志消息 |
+| **bgp** | BGP 协议生成的日志消息 |
+| **calc** | 路由计算日志消息。 |
+| **caps** | CAPsMAN 无线设备管理 |
+| **certificate** | 安全证书 |
+| **clock** | 由 Clock 和 IP Cloud 时间变更生成的日志消息。 |
+| **dns** | 名称服务器查询相关信息 |
+| **ddns** | Dynamic DNS 工具生成的日志消息 |
+| **dude** | 与 Dude 服务器软件包和 The Dude 工具相关的消息 |
+| **dhcp** | DHCP 客户端、服务器和中继的日志消息 |
+| **e-mail** | 电子邮件工具生成的消息。 |
+| **event** | 路由事件发生时生成的日志消息。例如，新路由已安装到路由表中。 |
+| **firewall** | 在防火墙规则中设置 **action=log** 时生成的防火墙日志消息 |
+| **gsm** | GSM 设备生成的日志消息 |
+| **hotspot** | 与 Hotspot 相关的日志条目 |
+| **igmp-proxy** | 与 IGMP Proxy 相关的日志条目 |
+| **ipsec** | IPsec 日志条目 |
 | **iscsi** |  |
 | **isdn** |  |
 | **interface** |  |
-| **kvm** | Messages related to the KVM virtual machine functionality |
-| **l2tp** | Log entries generated by L2TP client and server |
-| **lte** | Messages related to the LTE/4G modem configuration |
-| **ldp** | LDP protocol related messages |
-| **manager** | User Manager log messages. |
-| **mme** | MME routing protocol messages |
-| **mpls** | MPLS messages |
-| **ntp** | sNTP client generated log entries |
-| **ospf** | OSPF routing protocol messages |
-| **ovpn** | OpenVPN tunnel messages |
-| **pim** | Multicast PIM-SM related messages |
-| **ppp** | ppp facility messages |
-| **pppoe** | PPPoE server/client related messages |
-| **pptp** | PPTP server/client related messages |
-| **radius** | Log entries generated by RADIUS Client |
-| **radvd** | IPv6 radv daemon log messages. |
-| **read** | SMS tool messages |
-| **rip** | RIP routing protocol messages |
-| **route** | Routing facility log entries |
-| **rsvp** | Resource Reservation Protocol generated messages. |
-| **script** | Log entries generated from scripts |
-| **sertcp** | Log messages related to the facility responsible for "/port remote-access" |
+| **kvm** | 与 KVM 虚拟机功能相关的消息 |
+| **l2tp** | L2TP 客户端和服务器生成的日志条目 |
+| **lte** | 与 LTE/4G 调制解调器配置相关的消息 |
+| **ldp** | 与 LDP 协议相关的消息 |
+| **manager** | User Manager 日志消息。 |
+| **mme** | MME 路由协议消息 |
+| **mpls** | MPLS 消息 |
+| **ntp** | sNTP 客户端生成的日志条目 |
+| **ospf** | OSPF 路由协议消息 |
+| **ovpn** | OpenVPN 隧道消息 |
+| **pim** | 与组播 PIM-SM 相关的消息 |
+| **ppp** | ppp 功能消息 |
+| **pppoe** | 与 PPPoE 服务器和客户端相关的消息 |
+| **pptp** | 与 PPTP 服务器和客户端相关的消息 |
+| **radius** | RADIUS 客户端生成的日志条目 |
+| **radvd** | IPv6 radv 守护进程日志消息。 |
+| **read** | SMS 工具消息 |
+| **rip** | RIP 路由协议消息 |
+| **route** | 路由功能日志条目 |
+| **rsvp** | Resource Reservation Protocol 生成的消息。 |
+| **script** | 脚本生成的日志条目 |
+| **sertcp** | 与负责“/port remote-access”的功能相关的日志消息 |
 | **simulator** |  |
-| **state** | DHCP Client and routing state messages. |
-| **store** | Log entries generated by Store facility |
-| **smb** | Messages related to the SMB file sharing system |
-| **snmp** | Messages related to Simple network management protocol (SNMP) configuration |
-| **system** | Generic system messages |
-| **telephony** | *Obsolete! Previously used by the IP telephony package* |
-| **tftp** | TFTP server generated messages |
-| **timer** | Log messages that are related to timers used in RouterOS. For example bgp keepalive logs<br/><br/><code>12:41:40 route,bgp,debug,timer KeepaliveTimer expired</code><br/><code>12:41:40 route,bgp,debug,timer RemoteAddress=2001:470:1f09:131::1</code><br/> |
-| **ups** | Messages generated by UPS monitoring tool |
-| **vrrp** | Messages generated by VRRP |
-| **watchdog** | Watchdog generated log entries |
-| **web-proxy** | Log messages generated by web proxy |
-| **wireless** | Wireless log entries. |
-| **write** | SMS tool messages. |
+| **state** | DHCP Client 和路由状态消息。 |
+| **store** | Store 功能生成的日志条目 |
+| **smb** | 与 SMB 文件共享系统相关的消息 |
+| **snmp** | 与 Simple network management protocol（SNMP）配置相关的消息 |
+| **system** | 通用系统消息 |
+| **telephony** | *已过时！此前由 IP 电话软件包使用* |
+| **tftp** | TFTP 服务器生成的消息 |
+| **timer** | 与 RouterOS 中使用的定时器相关的日志消息。例如 BGP keepalive 日志<br/><br/><code>12:41:40 route,bgp,debug,timer KeepaliveTimer expired</code><br/><code>12:41:40 route,bgp,debug,timer RemoteAddress=2001:470:1f09:131::1</code><br/> |
+| **ups** | UPS 监控工具生成的消息 |
+| **vrrp** | VRRP 生成的消息 |
+| **watchdog** | Watchdog 生成的日志条目 |
+| **web-proxy** | Web Proxy 生成的日志消息 |
+| **wireless** | 无线日志条目。 |
+| **write** | SMS 工具消息。 |
 
-## Examples
+## 示例 {#examples}
 
-### Create separate memory logging buffers
+### 创建独立的内存日志缓冲区 {#create-separate-memory-logging-buffers-1}
 
-Create new memory logging buffers, which will store specified logs separately from default memory logs.
+创建新的内存日志缓冲区，用于将指定日志与默认内存日志分开存储。
 
 ```ros
 /system/logging/action/add name=dhcpMemoryLog target=memory memory-lines=300
 /system/logging/action/add name=wirelessLog target=memory memory-lines=500
 ```
 
-Assign topics to created buffers. This rule sends all DHCP logs to dhcpMemoryLog, and wireless logs to wirelessLog buffer.
+为创建的缓冲区分配主题。该规则将所有 DHCP 日志发送到 dhcpMemoryLog，并将无线日志发送到 wirelessLog 缓冲区。
 
 ```ros
 /system/logging/add topics=dhcp action=dhcpMemoryLog
@@ -246,36 +247,36 @@ Assign topics to created buffers. This rule sends all DHCP logs to dhcpMemoryLog
 /system/logging/action/clear action=dhcpMemoryLog
 ```
 
-### Logging to file
+### 日志写入文件 {#logging-to-file}
 
-To log everything to a file, add a new log action:
+要将所有内容记录到文件，请添加新的日志动作：
 
 ```ros
 /system/logging/action/add name=file target=disk disk-file-name=log
 ```
 
-and then make everything log using this new action:
+然后使用这个新动作记录所有内容：
 
 ```ros
 /system/logging/add action=file
 ```
 
-You can log only errors there by issuing the command:
+可以通过执行以下命令仅记录错误：
 
 ```ros
 /system/logging/add topics=error action=file 
 ```
 
-This will log into files **log.0.txt** and **log.1.txt**.
+日志将写入 **log.0.txt** 和 **log.1.txt** 文件。
 
-You can specify the maximum size of the file in lines by specifying *disk-lines-per-file*. **\<file>.0.txt** is the active file where new logs are going to be appended and once its size will reach the maximum it will become **\<file>.1.txt**, and new empty **\<file>.0.txt** will be created.
+你可以通过指定 *disk-lines-per-file* 来设置文件的最大行数。**\<file>.0.txt** 是活动文件，新日志将追加写入其中；当其大小达到上限时，它会变为 **\<file>.1.txt**，并创建新的空文件 **\<file>.0.txt**。
 
-You can log into USB flashes or into *MicroSD/CF* (on Routerboards) by specifying its directory name before file name. For example, if you have accessible usb flash as **usb1** directory under */files*, you should issue the following command:
+你也可以在文件名前指定目录名，从而将日志写入 USB 闪存或 *MicroSD/CF*（在 RouterBOARD 上）。例如，如果在 */files* 下有一个可访问的 USB 闪存目录 **usb1**，应执行以下命令：
 
 ```ros
 /system/logging/action/add name=usb target=disk disk-file-name=usb1/log
 ```
 
 :::warning
-Logging entries from files will be stored back in memory after reboot.
+重启后，来自文件的日志条目会被存回内存。
 :::

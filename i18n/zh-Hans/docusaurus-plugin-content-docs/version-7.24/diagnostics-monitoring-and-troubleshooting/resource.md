@@ -1,16 +1,17 @@
 ---
-title: "Resource"
-description: 'The Resource menu in RouterOS provides overview of system statistics including uptime, memory, disk usage, and hardware details like CPU model and frequency. It also offers submenus for detailed per-CPU usage, IRQ, and disk statistics.'
+title: "资源"
+description: "RouterOS 中的 Resource 菜单提供系统统计信息概览，包括运行时间、内存、磁盘使用情况，以及 CPU 型号和频率等硬件详情。它还提供子菜单，用于查看详细的单 CPU 使用率、IRQ 和磁盘统计信息。"
 tags:
   - 'system-resource'
   - 'cpu'
   - 'hardware'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/resource
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:13:20.119Z"
+translated_at: "2026-12-13T06:42:12.400Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "资源"
 ---
 
 ### 常规 {#general}
@@ -46,32 +47,32 @@ translation_source: "llm"
 
 所有属性均为只读。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **architecture-name** (*string*) | CPU architecture |
-| **bad-blocks** (*percent*) | Shows percentage of bad blocks on the NAND. |
-| **board-name** (*string*) | RouterBOARD model name |
-| **build-time**(*string*) | Installed RouterOS version build-time |
-| **cpu** (*string*) | CPU model that is on the board |
-| **cpu-count** (*integer*) | Number of CPUs present on the system. Each core is a separate CPU, Intel HT is also a separate CPU. |
-| **cpu-frequency** (*string*) | Current CPU frequency |
-| **cpu-load** (*percent*) | Percentage of used CPU resources. Combines all CPUs. Per-core CPU usage can be seen in [CPU submenu](#cpu) |
-| **factory-software**(*string*) | Minimal RouterOS version |
-| **free-hdd-space** (*string*) | Free space on hard drive or NAND |
-| **free-memory** (*string*) | The unused amount of RAM |
-| **platform** (*string*) | Platform name |
-| **total-hdd-space** (*string*) | Size of the hard drive or NAND |
-| **total-memory** (*string*) | Amount of installed RAM |
-| **uptime** (*time*) | Time interval passed since boot-up |
-| **version** (*string*) | Installed RouterOS version number |
-| **write-sect-since-reboot** (*integer*) | The number of sector writes in HDD or NAND since the router was last rebooted |
-| **write-sect-total** (*integer*) | The number of sector writes in total |
+| **architecture-name** (*string*) | CPU 架构 |
+| **bad-blocks** (*percent*) | 显示 NAND 上坏块的百分比。 |
+| **board-name** (*string*) | RouterBOARD 型号名称 |
+| **build-time**(*string*) | 已安装 RouterOS 版本的构建时间 |
+| **cpu** (*string*) | 主板上搭载的 CPU 型号 |
+| **cpu-count** (*integer*) | 系统中存在的 CPU 数量。每个核心都是一个独立的 CPU，Intel HT 也是独立的 CPU。 |
+| **cpu-frequency** (*string*) | 当前 CPU 频率 |
+| **cpu-load** (*percent*) | 已用 CPU 资源的百分比。合并所有 CPU。各核心 CPU 使用率可在 [CPU 子菜单](#cpu) 中查看 |
+| **factory-software**(*string*) | 最低 RouterOS 版本 |
+| **free-hdd-space** (*string*) | 硬盘或 NAND 上的可用空间 |
+| **free-memory** (*string*) | 未使用的 RAM 容量 |
+| **platform** (*string*) | 平台名称 |
+| **total-hdd-space** (*string*) | 硬盘或 NAND 的大小 |
+| **total-memory** (*string*) | 已安装的 RAM 容量 |
+| **uptime** (*time*) | 自启动以来经过的时间间隔 |
+| **version** (*string*) | 已安装的 RouterOS 版本号 |
+| **write-sect-since-reboot** (*integer*) | 自路由器上次重启以来 HDD 或 NAND 的扇区写入次数 |
+| **write-sect-total** (*integer*) | 扇区写入总次数 |
 
 ### CPU
 
-**Sub-menu:** `/system/resource/cpu`
+**子菜单：** `/system/resource/cpu`
 
-This submenu shows per-cpu usage, as well as IRQ and Disk usage.
+该子菜单显示各 CPU 的使用率，以及 IRQ 和磁盘使用率。
 
 ```ros
 [admin@RB1100test] /system/resource/cpu> print 
@@ -81,60 +82,60 @@ CPU LOAD IRQ DISK
 
 ```
 
-## Properties
+## 属性 {#properties}
 
-### Read-only properties
+### 只读属性 {#read-only-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **cpu** (*integer*) | Identification number of the CPU whose usage is shown. |
-| **load** (*percent*) | CPU usage in percent |
-| **irq** (*percent*) | IRQ usage in percent |
-| **disk** (*percent*) | Disk usage in percent |
+| **cpu** (*integer*) | 显示使用率的 CPU 标识号。 |
+| **load** (*percent*) | CPU 使用率（百分比） |
+| **irq** (*percent*) | IRQ 使用率（百分比） |
+| **disk** (*percent*) | 磁盘使用率（百分比） |
 
 ### IRQ
 
-**Sub-menu:** `/system/resource/irq`
+**子菜单：** `/system/resource/irq`
 
-The menu shows all used IRQs on the router. It is possible to set up [IRQ load balancing](#irq) on multicore systems by assigning an IRQ to a specific core. IRQ assignments are done by hardware and cannot be changed from RouterOS. For example, if all Ethernets are assigned to one IRQ, then you have to deal with hardware: upgrade motherboard's BIOS, reassign IRQs manually in BIOS, if none of the above helps then change the hardware.
+该菜单显示路由器上所有已使用的 IRQ。在多核系统中，可以通过将 IRQ 分配给特定核心来设置 [IRQ 负载均衡](#irq)。IRQ 分配由硬件完成，无法从 RouterOS 更改。例如，如果所有 Ethernet 接口都分配给同一个 IRQ，则必须从硬件入手：升级主板的 BIOS，在 BIOS 中手动重新分配 IRQ；如果上述方法均无效，则更换硬件。
 
-#### Properties
+#### 属性 {#properties-1}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **cpu** (*auto \| integer*; Default: ) | Specifies which CPU is assigned to the IRQ.<ul><li><strong>auto</strong> - picks a CPU based on the number of interrupts. Uses <a href="https://docs.kernel.org/networking/napi.html" rel="nofollow">NAPI</a> to optimize interrupts.</li></ul> |
+| **cpu** (*auto \| integer*; Default: ) | 指定分配给该 IRQ 的 CPU。<ul><li><strong>auto</strong> - 根据中断数量选择 CPU。使用 <a href="https://docs.kernel.org/networking/napi.html" rel="nofollow">NAPI</a> 优化中断。</li></ul> |
 
-**Read-only properties**
+**只读属性**
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **active-cpu** (*integer*) | Shows active CPU in multicore systems. |
-| **count** (*integer*) | The number of interrupts. On ethernet interfaces interrupt=packet. |
-| **irq** (*integer*) | IRQ identification number |
-| **users** (*string*) | Process assigned to IRQ |
+| **active-cpu** (*integer*) | 显示多核系统中处于活动状态的 CPU。 |
+| **count** (*integer*) | 中断的数量。在以太网接口上，interrupt=packet。 |
+| **irq** (*integer*) | IRQ 标识号 |
+| **users** (*string*) | 分配给该 IRQ 的进程 |
 
 ### RPS
 
-**Sub-menu:** `/system/resource/irq/rps`
+**子菜单：** `/system/resource/irq/rps`
 
-Receive Packet Steering (RPS) is similar to Receive Side Scaling (RSS) in that it is used to direct packets to specific CPUs for processing. However, RPS is implemented at the software level, and helps to prevent the hardware queue of a single network interface card from becoming a bottleneck in network traffic.  
+Receive Packet Steering（RPS）与 Receive Side Scaling（RSS）类似，都是用于将数据包定向到特定的 CPU 进行处理。不过，RPS 是在软件层面实现的，它有助于避免单个网卡的硬件队列成为网络流量的瓶颈。  
   
-RPS is useful when packets require additional processing that uses a relatively large amount of CPU time, such as PPP tunnel termination, VPLS, or firewall processing. The CPU resources spent by RPS on classifying and forwarding packets to another CPU are then outweighed by the additional processing required. Unfortunately, RPS cannot always replace several lines in Ethernet drivers, as forwarding packets to another CPU is expensive in itself.
+当数据包需要额外处理且这类处理占用较多的 CPU 时间时（例如 PPP 隧道终结、VPLS 或防火墙处理），RPS 就很有用。此时，RPS 在将数据包分类并转发到另一个 CPU 上所消耗的 CPU 资源，会被所需的额外处理所抵消。遗憾的是，RPS 并不能总是替代以太网驱动程序中的若干代码行，因为将数据包转发到另一个 CPU 本身开销就很大。
   
-For network devices with multiple queues, there is typically no benefit to configuring both RPS and RSS, as RSS is configured to map a CPU to each receive queue by default. However, RPS may still be beneficial if there are fewer hardware queues than CPUs, depending on the traffic handled by the device.
+对于具有多个队列的网络设备，通常没有必要同时配置 RPS 和 RSS，因为默认情况下 RSS 会将每个接收队列映射到一个 CPU。不过，如果硬件队列数少于 CPU 数，RPS 仍可能带来好处，具体取决于设备所处理的数据流量。
 
-#### Properties
+#### 属性 {#properties-2}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **disable***(number)* | Disable RPS for selected entries |
-| **edit** *(number)* | Edit properties of an existing entry |
-| **enable** *(number)* | Enable RPS for selected entries |
-| **reset***(number)* | Reset properties to default values |
+| **disable***(number)* | 为所选条目禁用 RPS |
+| **edit** *(number)* | 编辑现有条目的属性 |
+| **enable** *(number)* | 为所选条目启用 RPS |
+| **reset***(number)* | 将属性重置为默认值 |
 
 ### **Hardware**
 
-Shows detected hardware devices connected via PCI, USB, or SCSI buses.
+显示通过 PCI、USB 或 SCSI 总线连接的已检测硬件设备。
 
 Flags:
 
@@ -142,62 +143,62 @@ Flags:
 I - inactive   Device is present but not active
 ```
 
-**Sub-menu:** `/system/resource/hardware`
+**子菜单：** `/system/resource/hardware`
 
-#### Properties
+#### 属性 {#properties-3}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **location** (*string*) | Device location in system topology |
-| **parent** (*enum*) | Parent bus or controller |
-| **type** (usb\|pci\|scsi\|serial) | Bus type of the device |
-| **vendor** (*string*) | Device vendor name |
-| **name** (*string*) | Device name or model |
-| **serial-number** (*string*) | Device serial number |
-| **vendor-id**(string) | Vendor identifier (VID) |
-| **device-id** (string) | Device identifier (PID / Device ID) |
-| **speed** (*string*) | Negotiated device speed |
-| **ports***(number)* | Number of ports provided by the device |
-| **usb-version** (*string*) | Supported USB version |
-| **owner** (*string*) | Subsystem or driver owning the device |
-| **device-path** (*string*) | Device path from root bus to endpoint |
+| **location** (*string*) | 设备在系统拓扑中的位置 |
+| **parent** (*enum*) | 父总线或控制器 |
+| **type** (usb\|pci\|scsi\|serial) | 设备的总线类型 |
+| **vendor** (*string*) | 设备厂商名称 |
+| **name** (*string*) | 设备名称或型号 |
+| **serial-number** (*string*) | 设备序列号 |
+| **vendor-id**(string) | 厂商标识符（VID） |
+| **device-id** (string) | 设备标识符（PID / Device ID） |
+| **speed** (*string*) | 协商后的设备速率 |
+| **ports***(number)* | 设备提供的端口数量 |
+| **usb-version** (*string*) | 支持的 USB 版本 |
+| **owner** (*string*) | 拥有该设备的子系统或驱动 |
+| **device-path** (*string*) | 从根总线到端点的设备路径 |
 
-**Read-only properties**
+**只读属性**
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **category** (*string*) | Device category |
-| **irq** (*number*) | Assigned interrupt number |
+| **category** (*string*) | 设备类别 |
+| **irq** (*number*) | 分配的中断号 |
 
-### Device authorization
+### 设备授权 {#device-authorization}
 
-Controls the authorization state of a hardware device.
+控制硬件设备的授权状态。
 
-**Sub-menu:** `/system/resource/hardware/authorize`
+**子菜单：** `/system/resource/hardware/authorize`
 
-#### Properties
+#### 属性 {#properties-4}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **allow** (*yes\|no*) | Enable or disable USB device authorization |
+| **allow** (*yes\|no*) | 启用或禁用 USB 设备授权 |
 
-### Global USB subsystem settings
+### 全局 USB 子系统设置 {#global-usb-subsystem-settings}
 
-**Sub-menu:** `/system/resource/hardware/usb-settings`
+**子菜单：** `/system/resource/hardware/usb-settings`
 
-#### Properties
+#### 属性 {#properties-5}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **authorization** (*yes\|no*) | Enable or disable USB device authorization |
+| **authorization** (*yes\|no*) | 启用或禁用 USB 设备授权 |
 | **numbers** (*number*) |  |
 
-**Sub-menu:** `/system/resource/hardware/usb-power-reset`
+**子菜单：** `/system/resource/hardware/usb-power-reset`
 
-#### Properties
+#### 属性 {#properties-6}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **duration** (time) | Power-off duration before re-enabling USB |
-| **bus**(number) | USB bus number |
-| **slot**(number) | USB port/slot number on the bus |
+| **duration**（时间） | 重新启用 USB 前的断电时长 |
+| **bus**（数字） | USB 总线编号 |
+| **slot**（数字） | 总线上的 USB 端口/插槽编号 |

@@ -1,12 +1,12 @@
 ---
 title: "Profiler"
-description: 'The Profiler tool in RouterOS displays CPU usage for each process, helping identify resource-intensive processes. It supports per-core monitoring and classifies CPU usage by process type for efficient debugging.'
+description: "RouterOS 中的 Profiler 工具显示每个进程的 CPU 使用率，有助于识别资源占用高的进程。它支持按核心监控，并按进程类型对 CPU 使用率进行分类，便于高效调试。"
 tags:
   - 'cpu-usage'
   - 'profiler'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/profiler
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T06:13:20.119Z"
+translated_at: "2026-12-13T06:42:12.400Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -26,7 +26,7 @@ Profiler 工具显示 RouterOS 中每个正在运行的进程的 CPU 使用率�
 - total - 此值用于显示所有核心使用率的总和。
 - all - 此值用于分别显示每个可用核心的 CPU 使用率。
 
-In the following example we will take a look at both predefined values:
+以下示例将查看这两个预定义值：
 
 ```ros
 [admin@MikroTik] > /tool/profile cpu=all 
@@ -54,83 +54,83 @@ bridging         all        0%
 
 ## Classifiers
 
-RouterOS processes are classified by type and the CPU usage for each type is displayed separately for ease of debugging.
+RouterOS 进程按类型分类，为便于调试，每种类型的 CPU 使用率分别显示。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| backup | Backup service |
-| bfd | BFD service |
-| bgp | BGP service |
-| bridging | Bridging service |
-| btest | Bandwidth test. |
-| certificate | Certificate service |
-| console | Console |
-| container | combined container usage |
-| dhcp | DHCP-Server and DHCP-Client services |
-| disk | storage-related services |
-| dns | DNS-related services |
-| dude | The Dude package services |
-| e-mail | e-mail tool |
-| encrypting | encrypting processes |
+| backup | 备份服务 |
+| bfd | BFD 服务 |
+| bgp | BGP 服务 |
+| bridging | 桥接服务 |
+| btest | 带宽测试。 |
+| certificate | 证书服务 |
+| console | 控制台 |
+| container | Container 合计使用量 |
+| dhcp | DHCP 服务器和 DHCP 客户端服务 |
+| disk | 存储相关服务 |
+| dns | DNS 相关服务 |
+| dude | Dude 软件包服务 |
+| e-mail | 电子邮件工具 |
+| encrypting | 加密进程 |
 | eoip | EoIP |
-| ethernet | Ethernet-related properties like link speed, auto-negotiation, duplex mode, monitor transceiver diagnostic information, etc. |
-| fetcher | Fetch tool |
-| fileman | File manager |
-| firewall | Firewall-related processes |
-| firewall-mgmt | Firewall Management: Filtering, NAT, Mangle |
-| flash | storage-related services |
-| ftp | FTP Service |
-| gps | GPS Service |
-| graphing | Graphing tool |
+| ethernet | 与 Ethernet 相关的属性，如链路速度、自动协商、双工模式、监控收发器诊断信息等 |
+| fetcher | Fetch 工具 |
+| fileman | 文件管理器 |
+| firewall | 防火墙相关进程 |
+| firewall-mgmt | 防火墙管理：过滤、NAT、Mangle |
+| flash | 存储相关服务 |
+| ftp | FTP 服务 |
+| gps | GPS 服务 |
+| graphing | 绘图工具 |
 | gre | GRE |
-| health | system monitoring, system health |
-| hotspot | Hotspot service |
-| idle | Free CPU resources |
-| igmp-proxy | IGMP Proxy service |
-| internet-detect | Detect Internet tool |
-| ip-pool | IP Pool service |
-| ipsec | IPsec service:  xfrm -  set of statistics showing numbers of packets dropped by the transformation code and why.  drivers/crypto - drivers that provide access to the hardware cryptographic accelerators. ipsec - processes that relate to the Internet Key Exchange (IKE) protocols, Authentication Header (AH), Encapsulating Security Payload (ESP). |
-| kvm | KVM virtual machine functionality |
-| l7-matcher | L7 matcher |
-| lcd | LCD Interfaces system |
+| health | 系统监控、系统健康状态 |
+| hotspot | Hotspot 服务 |
+| idle | 空闲 CPU 资源 |
+| igmp-proxy | IGMP Proxy 服务 |
+| internet-detect | Internet 检测工具 |
+| ip-pool | IP 地址池服务 |
+| ipsec | IPsec 服务：xfrm - 一组统计数据，显示被转换代码丢弃的数据包数量及原因。drivers/crypto - 提供硬件加密加速器访问的驱动程序。ipsec - 与 Internet Key Exchange (IKE) 协议、Authentication Header (AH)、Encapsulating Security Payload (ESP) 相关的进程。 |
+| kvm | KVM 虚拟机功能 |
+| l7-matcher | L7 匹配器 |
+| lcd | LCD 接口系统 |
 | ldp | Label Distribution Protocol (LDP) |
-| logging | Logging system |
-| management | different subsystems: scheduler, networking, file management, etc. |
-| mpls | MPLS-related features |
-| neighbour-discovery | Neighbour discovery service |
-| networking | common set of services included in the networking |
-| ntp | NTP service |
-| ospf | OSPF service |
-| ovpn | OVPN service |
+| logging | 日志系统 |
+| management | 不同子系统：调度器、网络、文件管理等 |
+| mpls | MPLS 相关功能 |
+| neighbour-discovery | 邻居发现服务 |
+| networking | 网络功能中包含的通用服务集 |
+| ntp | NTP 服务 |
+| ospf | OSPF 服务 |
+| ovpn | OVPN 服务 |
 | pim | Protocol Independent Multicast |
-| profiling | Profiler service |
-| queue-mgmt | Queues: Simple queues, Queue tree, Queue types |
-| queuing | Intermediate Queuing |
-| radius | RADIUS service |
-| radv | IPv6 radv daemon log messages service |
-| remote-access | accessing the device directly without logging into RouterOS |
+| profiling | Profiler 服务 |
+| queue-mgmt | 队列：简单队列、队列树、队列类型 |
+| queuing | 中间队列 |
+| radius | RADIUS 服务 |
+| radv | IPv6 radv 守护进程日志消息服务 |
+| remote-access | 无需登录 RouterOS 即可直接访问设备 |
 | rip | Routing Information Protocol |
-| routing | Routing-related services |
-| serial | serial console and terminal tool |
-| sniffing | packet Sniffer tool |
+| routing | 路由相关服务 |
+| serial | 串行控制台和终端工具 |
+| sniffing | 数据包嗅探工具 |
 | snmp | SNMP |
 | socks | Socket Secure |
-| spi | storage-related services |
-| ssh | SSH Server |
+| spi | 存储相关服务 |
+| ssh | SSH 服务器 |
 | ssl | SSL |
-| supout.rif | supout.rif file generation |
-| telnet | Telnet service |
-| tftp | TFTP service |
-| traffic-accounting | Traffic-Flow log system |
-| traffic-flow | Traffic-Flow system |
-| unclassified | processes or services that are not defined by this classifier |
-| upnp | UPnP protocol |
-| usb | USB features |
-| user-manager | User Manager service |
+| supout.rif | 生成 supout.rif 文件 |
+| telnet | Telnet 服务 |
+| tftp | TFTP 服务 |
+| traffic-accounting | Traffic-Flow 日志系统 |
+| traffic-flow | Traffic-Flow 系统 |
+| unclassified | 未由此分类器定义的进程或服务 |
+| upnp | UPnP 协议 |
+| usb | USB 功能 |
+| user-manager | User Manager 服务 |
 | vrrp | VRRP |
 | web-proxy | Web Proxy |
 | winbox | Winbox |
 | wireguard | Wireguard |
-| wireless | common set of services using Wireless systems |
-| www | Webfig HTTP service |
+| wireless | 使用 Wireless 系统的通用服务集 |
+| www | Webfig HTTP 服务 |
 | zerotier | ZeroTier |

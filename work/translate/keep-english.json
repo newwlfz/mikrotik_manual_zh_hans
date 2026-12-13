@@ -79,6 +79,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Profiler",
+   "original": "Profiler",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "RADIUS",
    "original": "RADIUS",
    "reason": "model-kept-proper-noun"
@@ -89,6 +94,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "SNMP",
+   "original": "SNMP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Spanning Tree Protocol",
    "original": "Spanning Tree Protocol",
    "reason": "model-kept-proper-noun"
@@ -96,6 +106,16 @@
   {
    "key": "SwOS",
    "original": "SwOS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Torch",
+   "original": "Torch",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Traceroute",
+   "original": "Traceroute",
    "reason": "model-kept-proper-noun"
   },
   {
