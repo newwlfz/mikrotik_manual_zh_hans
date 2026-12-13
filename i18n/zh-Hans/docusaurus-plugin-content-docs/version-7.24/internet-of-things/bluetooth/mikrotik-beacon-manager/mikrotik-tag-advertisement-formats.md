@@ -1,11 +1,12 @@
 ---
-title: "MikroTik Tag advertisement formats"
+title: "MikroTik Tag 通告格式"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T16:30:16.705Z"
+translated_at: "2026-12-13T17:00:18.755Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "MikroTik Tag 通告格式"
 ---
 
 ##
@@ -126,7 +127,7 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
 以 MikroTik 格式配置的载荷（未加密）示例如下：
 
 | 02010615ff4f090100cea6000000000200a01c91085700005f |
-| --- |
+| --- | --- |
 
 **020106**（前 3 个八位组）→ Flags 字段的长度、类型和数据。
 
@@ -336,19 +337,19 @@ iBeacon 是支持的广播数据包类型之一。有关该协议的更多信息
 | UserData | 载荷中由用户配置的部分 | <ul><li> Proximity UUID（通用唯一标识符）= 16 个八位组（uint） </li><li> Major Number（特定组标识符）= 2 个八位组（uint） </li><li> Minor Number（特定信标标识符）= 2 个八位组（uint） </li></ul> |
 | TxPower | 表示距设备一米处的信号强度 | 1 个八位组（int） |
 
-### iBeacon PDU Payload structure
+### iBeacon PDU 载荷结构 {#ibeacon-pdu-payload-structure}
 
-| Octet | Value | | |
+| 八位组 | 值 | | |
 | --- | --- | --- | --- |
-| 0 | 02 | Flags | length of the flags field |
-| 1 | 01 | Flags | type of the flags field |
-| 2 | 06 | Flags | data of the flags field |
-| 3 | 1a | ManufacturerData | company identifier |
-| 4 | ff | ManufacturerData | company identifier |
-| 5 | 4c | ManufacturerData | company identifier |
-| 6 | 00 | ManufacturerData | company identifier |
-| 7 | 02 | BeaconType | a secondary identifier |
-| 8 | 15 | RemainingDataLength | defines the remaining length for the payload in bytes |
+| 0 | 02 | Flags | Flags 字段的长度 |
+| 1 | 01 | Flags | Flags 字段的类型 |
+| 2 | 06 | Flags | Flags 字段的数据 |
+| 3 | 1a | ManufacturerData | 公司标识符 |
+| 4 | ff | ManufacturerData | 公司标识符 |
+| 5 | 4c | ManufacturerData | 公司标识符 |
+| 6 | 00 | ManufacturerData | 公司标识符 |
+| 7 | 02 | BeaconType | 次级标识符 |
+| 8 | 15 | RemainingDataLength | 定义载荷剩余部分的长度（字节） |
 | 9 | xx* | UserData | Proximity UUID |
 | 10 | xx* | UserData | Proximity UUID |
 | 11 | xx* | UserData | Proximity UUID |
@@ -369,31 +370,31 @@ iBeacon 是支持的广播数据包类型之一。有关该协议的更多信息
 | 26 | xx* | UserData | Major Number |
 | 27 | xx* | UserData | Minor Number |
 | 28 | xx* | UserData | Minor Number |
-| 29 | xx* | TxPower | indicates the signal strength at one meter from the device |
+| 29 | xx* | TxPower | 表示距设备一米处的信号强度 |
 
-\* - can vary
+\* - 可变
 
-## Eddystone-TLM packet structure
+## Eddystone-TLM 数据包结构 {#eddystone-tlm-packet-structure}
 
-Eddystone-TLM is one of the supported advertising packet types. You can find more information about the protocol following the [link](https://github.com/google/eddystone/blob/master/eddystone-tlm/tlm-plain.md).
+Eddystone-TLM 是受支持的广播数据包类型之一。有关该协议的更多信息，请参阅[链接](https://github.com/google/eddystone/blob/master/eddystone-tlm/tlm-plain.md)。
 
-The PDU Payload, in this case, consists of "AdvA" (that is 6 octets long) and "AdvData" (a field that contains data information) fields. MikroTik default CompleteUUID=03 03 aa fe; ServiceData=11 16 aa fe.
+在此情况下，PDU 载荷由“AdvA”（长度为 6 个字节）和“AdvData”（包含数据信息的字段）这两个字段组成。MikroTik 的默认值为 CompleteUUID=03 03 aa fe；ServiceData=11 16 aa fe。
 
-"AdvData" field structure:
+“AdvData”字段结构：
 
-| Property | Description | |
+| 属性 | 说明 | |
 | --- | --- | --- |
-| Flags | Flags field's length, type and data. Is used to "tell" surrounding scanners in which state the device is in. | 3 octets (<code>020106</code>): <br/><ul><li> 1st octet - length </li><li> 2nd octet - type </li><li> 3d octet - data </li></ul> |
-| CommonPayload | part of the advertisement payload that is common for all Eddystone's frame types | <ul><li> CompleteUUID (universally unique identifier) = 4 octets (const) </li><li> ServiceData (<em>16 bit UUID</em> data type) = 4 octets (const) </li><li> FrameType (Value = <code>0x20</code>) = 1 octet (const) </li></ul> |
-| TlmPayload | Eddystone-TLM frame payload | <ul><li> Version (TLM version) = 1 octet (const) </li><li> BatteryVoltageMv (Battery voltage, 1 mV/bit) = 2 octets (uint) </li><li> TemperatureC (Beacon temperature in Celsius) = 2 octets (int) </li><li> AdvertisementCount (Advertising PDU count) = 4 octets (uint) </li><li> UptimeCounter (Time since power-on or reboot) = 4 octets (uint) </li></ul> |
+| Flags | Flags 字段的长度、类型和数据。用于“告知”周围的扫描器设备当前处于何种状态。 | 3 个八位组（<code>020106</code>）：<br/><ul><li> 第 1 个八位组 - 长度 </li><li> 第 2 个八位组 - 类型 </li><li> 第 3 个八位组 - 数据 </li></ul> |
+| CommonPayload | 所有 Eddystone 帧类型共有的广播载荷部分 | <ul><li> CompleteUUID（通用唯一标识符）= 4 个八位组（常量） </li><li> ServiceData（<em>16 位 UUID</em> 数据类型）= 4 个八位组（常量） </li><li> FrameType（值 = <code>0x20</code>）= 1 个八位组（常量） </li></ul> |
+| TlmPayload | Eddystone-TLM 帧载荷 | <ul><li> Version（TLM 版本）= 1 个八位组（常量） </li><li> BatteryVoltageMv（电池电压，1 mV/位）= 2 个八位组（uint） </li><li> TemperatureC（信标温度，单位摄氏度）= 2 个八位组（int） </li><li> AdvertisementCount（广播 PDU 计数）= 4 个八位组（uint） </li><li> UptimeCounter（自开机或重启以来的时间）= 4 个八位组（uint） </li></ul> |
 
-### Eddystone-TLM PDU Payload structure
+### Eddystone-TLM PDU 载荷结构 {#eddystone-tlm-pdu-payload-structure}
 
-| Octet | Value | | |
+| 八位组 | 值 | | |
 | --- | --- | --- | --- |
-| 0 | 02 | Flags | length of the flags field |
-| 1 | 01 | Flags | type of the flags field |
-| 2 | 06 | Flags | data of the flags field |
+| 0 | 02 | Flags | flags 字段的长度 |
+| 1 | 01 | Flags | flags 字段的类型 |
+| 2 | 06 | Flags | flags 字段的数据 |
 | 3 | 03 | CommonPayload | CompleteUUID |
 | 4 | 03 | CommonPayload | CompleteUUID |
 | 5 | aa | CommonPayload | CompleteUUID |
@@ -417,29 +418,29 @@ The PDU Payload, in this case, consists of "AdvA" (that is 6 octets long) and "A
 | 23 | xx* | TlmPayload | UptimeCounter |
 | 24 | xx* | TlmPayload | UptimeCounter |
 
-\* - can vary
+\* - 可变
 
-## Eddystone-UID packet structure
+## Eddystone-UID 数据包结构 {#eddystone-uid-packet-structure}
 
-Eddystone-UID is one of the supported advertising packet types. You can find more information about the protocol following the [link](https://github.com/google/eddystone/blob/master/eddystone-uid/README.md).
+Eddystone-UID 是支持的广播数据包类型之一。有关该协议的更多信息，请参阅[链接](https://github.com/google/eddystone/blob/master/eddystone-uid/README.md)。
 
-The PDU Payload, in this case, consists of "AdvA" (that is 6 octets long) and "AdvData" (a field that contains data information) fields. MikroTik default CompleteUUID=03 03 aa fe; ServiceData=17 16 aa fe.
+此处的 PDU Payload 由“AdvA”（长度为 6 个八位字节）和“AdvData”（包含数据信息的字段）两个字段组成。MikroTik 默认值为 CompleteUUID=03 03 aa fe; ServiceData=17 16 aa fe。
 
-"AdvData" field structure:
+“AdvData”字段结构：
 
-| Property | Description | |
+| 属性 | 说明 | |
 | --- | --- | --- |
-| Flags | Flags field's length, type and data. Is used to "tell" surrounding scanners in which state the device is in. | 3 octets (<code>020106</code>): <ul><li> 1st octet - length </li><li> 2nd octet - type </li><li> 3d octet - data </li></ul> |
-| CommonPayload | part of the advertisement payload that is common for all Eddystone's frame types | <ul><li> CompleteUUID (universally unique identifier) = 4 octets (const) </li><li> ServiceData (<em>16 bit UUID</em> data type) = 4 octets (const) </li><li> FrameType (value = <code>0x00</code>) = 1 octet (const) </li></ul> |
-| UidPayload | Eddystone-UID frame payload | <ul><li> Ranging Data (calibrated Tx power at 0 m) = 1 octet (int) </li><li> Nspace (unique self-assigned beacon ID namespace) = 10 octets (uint) </li><li> Instance (unique ID within the namespace) = 6 octets (uint) </li><li> RFU1 (reserved for future use, value=<code>0x00</code>) = 1 octet (const) </li><li> RFU2 (reserved for future use, value=<code>0x00</code>) = 1 octet (const) </li></ul> |
+| Flags | Flags 字段的长度、类型和数据。用于向周围的扫描器“告知”设备当前所处的状态。 | 3 个八位字节（<code>020106</code>）： <ul><li> 第 1 个八位字节：长度 </li><li> 第 2 个八位字节：类型 </li><li> 第 3 个八位字节：数据 </li></ul> |
+| CommonPayload | Eddystone 所有帧类型共用的广播载荷部分 | <ul><li> CompleteUUID（通用唯一标识符）= 4 个八位字节（const） </li><li> ServiceData（<em>16 位 UUID</em> 数据类型）= 4 个八位字节（const） </li><li> FrameType（值 = <code>0x00</code>）= 1 个八位字节（const） </li></ul> |
+| UidPayload | Eddystone-UID 帧载荷 | <ul><li> Ranging Data（在 0 m 处校准的 Tx 功率）= 1 个八位字节（int） </li><li> Nspace（唯一自行分配的信标 ID 命名空间）= 10 个八位字节（uint） </li><li> Instance（命名空间内的唯一 ID）= 6 个八位字节（uint） </li><li> RFU1（保留供将来使用，值=<code>0x00</code>）= 1 个八位字节（const） </li><li> RFU2（保留供将来使用，值=<code>0x00</code>）= 1 个八位字节（const） </li></ul> |
 
-### Eddystone-UID PDU Payload structure
+### Eddystone-UID PDU 载荷结构 {#eddystone-uid-pdu-payload-structure}
 
-| Octet | Value | | |
+| 八位字节 | 值 | | |
 | --- | --- | --- | --- |
-| 0 | 02 | Flags | length of the flags field |
-| 1 | 01 | Flags | type of the flags field |
-| 2 | 06 | Flags | data of the flags field |
+| 0 | 02 | Flags | Flags 字段的长度 |
+| 1 | 01 | Flags | Flags 字段的类型 |
+| 2 | 06 | Flags | Flags 字段的数据 |
 | 3 | 03 | CommonPayload | CompleteUUID |
 | 4 | 03 | CommonPayload | CompleteUUID |
 | 5 | aa | CommonPayload | CompleteUUID |
@@ -469,28 +470,28 @@ The PDU Payload, in this case, consists of "AdvA" (that is 6 octets long) and "A
 | 29 | 00 | UidPayload | RFU1 |
 | 30 | 00 | UidPayload | RFU2 |
 
-\* - can vary
+\* - 可变
 
-## Device Name
+## 设备名称 {#device-name}
 
-When enabled, the tag will broadcast a short payload which contains configured "Device Name".
+启用后，该标签将广播一个简短负载，其中包含已配置的“Device Name”。
 
-| Property | Description | |
+| 属性 | 描述 | |
 | --- | --- | --- |
-| Flags | Flags field's length, type and data. Is used to "tell" surrounding scanners in which state the device is in. | 3 octets (<code>020106</code>): <ul><li> 1st octet - length </li><li> 2nd octet - type </li><li> 3d octet - data </li></ul> |
-| Complette Local Name | part of the advertisement payload, which contains Local Name information. | <ul><li> Length = 1 octet </li><li> AD type = 1 octet </li><li> Name bytes = x octets. </li></ul> |
+| Flags | Flags 字段的长度、类型和数据。用于向周围的扫描器“告知”设备当前处于何种状态。 | 3 个八位组（<code>020106</code>）：<ul><li> 第 1 个八位组 - 长度 </li><li> 第 2 个八位组 - 类型 </li><li> 第 3 个八位组 - 数据 </li></ul> |
+| Complette Local Name | 广播负载的一部分，包含本地名称信息。 | <ul><li> 长度 = 1 个八位组 </li><li> AD 类型 = 1 个八位组 </li><li> 名称字节 = x 个八位组。 </li></ul> |
 
-### Device Name PDU Payload structure
+### Device Name PDU 负载结构 {#device-name-pdu-payload-structure}
 
-If we configure "Device Name" to be "TG-BT5-OUT":
+如果将“Device Name”配置为“TG-BT5-OUT”：
 
-| Octet | Value | | |
+| 字节 | 值 | | |
 | --- | --- | --- | --- |
-| 0 | 02 | Flags | length of the flags field |
-| 1 | 01 | Flags | type of the flags field |
-| 2 | 06 | Flags | data of the flags field |
-| 3 | 0b | Length | Length byte |
-| 4 | 09 | AD Type | Complete Local Name type byte |
+| 0 | 02 | Flags | Flags 字段的长度 |
+| 1 | 01 | Flags | Flags 字段的类型 |
+| 2 | 06 | Flags | Flags 字段的数据 |
+| 3 | 0b | Length | 长度字节 |
+| 4 | 09 | AD Type | Complete Local Name 类型字节 |
 | 5 | 54 | Name byte #1 | ASCII "T" |
 | 6 | 47 | Name byte #2 | ASCII "G" |
 | 7 | 2d | Name byte #3 | ASCII "-" |

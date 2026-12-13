@@ -1,11 +1,12 @@
 ---
-title: "IFTTT app notifications on BLE tag appearance in KNOT's range"
+title: "KNOT 范围内出现 BLE 标签时的 IFTTT 应用通知"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T16:30:16.705Z"
+translated_at: "2026-12-13T17:00:18.755Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "KNOT 范围内出现 BLE 标签时的 IFTTT 应用通知"
 ---
 
 ### 简介 {#introduction}
@@ -69,32 +70,32 @@ KNOT 会按计划运行脚本（间隔由你选择）。脚本根据在其中配
 
 在此特定用例中，KNOT 将检查所接收 Bluetooth 载荷的时间，因此标签配置为哪种数据包类型并不重要。
 
-The only important setting is "Advertisement interval". Make sure that this parameter is configured.
+唯一重要的设置是“Advertisement interval”。确保已配置此参数。
 
-Or you can **just leave the tag in its default settings** without changing anything.
+或者，您可以**直接让标签保持默认设置**，无需更改任何内容。
 
-### RouterOS configuration
+### RouterOS 配置 {#routeros-configuration}
 
 :::info
-Note that **iot** package is required. You can get it from our [download page](https://mikrotik.com/download).
+注意，需要 **iot** 软件包。可从[下载页面](https://mikrotik.com/download)获取。
 :::
-Make sure you have configured internet access so that the KNOT is able to reach IFTTT webhooks.
+请确保已配置互联网访问，以便 KNOT 能够访问 IFTTT webhooks。
 
-#### Bluetooth Scanner
+#### 蓝牙扫描器 {#bluetooth-scanner}
 
-Navigate to **IoT>Bluetooth>Scanners**. Make sure to enable the scanner in case it is disabled and then, edit the scanner settings:
+导航到 **IoT>Bluetooth>Scanners**。如果扫描器已禁用，请务必先启用它，然后编辑扫描器设置：
 
 ![](/img/6ee0035443c5a8b8.webp)
 
-Select **Filter duplicates**=**keep-newest**.
+选择 **Filter duplicates**=**keep-newest**。
 
-The **keep-newest** setting will make sure that only the latest reports are kept under the "Advertising reports" section. A new packet captured by the scanner (for each individual MAC address) will overwrite an older packet.
+**keep-newest** 设置可确保仅在“Advertising reports”部分保留最新报告。扫描器捕获的新数据包（针对每个单独的 MAC 地址）将覆盖旧数据包。
 
-#### Script
+#### 脚本 {#script}
 
-Navigate to **System>Scripts** menu and add a new script there.
+导航到 **System>Scripts** 菜单，并在其中添加一个新脚本。
 
-You can copy the script below. Copy the script below into a "notepad" and copy it again into the script "**Source:**" field.
+你可以复制下面的脚本。将下面的脚本复制到“记事本”中，然后再复制到脚本的“**Source:**”字段中。
 
 ```ros
 #### User params
@@ -153,64 +154,64 @@ You can copy the script below. Copy the script below into a "notepad" and copy i
 }
 ```
 
-There are 3 lines that need to be taken into account (in the **### User parameters** part of the script).
+需要注意 3 行（位于脚本的 **### User parameters** 部分）。
 
-1) MAC address line:
+1) MAC 地址行：
 
 ```
 :local addressRegex "DC:2C:6E:91:D6:F3"
 ```
 
-the line above, where you need to input the MAC address of the tag (you can find the MAC address of the tag printed on the tag's label).
+即上面这一行，需要在此处输入标签的 MAC 地址（标签的 MAC 地址印在标签的贴纸上）。
 
-1) Not in range notification URL line:
+1) 超出范围通知 URL 行：
 
 ```
 :local urlNotInRange "https://maker.ifttt.com/trigger/{The_tag_is_NOT_in_range}/json/with/key/-xxxx"
 ```
 
-the line, where you need to input the URL that was generated for you by the IFTTT service. The URL should look like this → `https://maker.ifttt.com/trigger/{event}/json/with/key/-xxxxx`. Change the `{event}` part of the URL to the `Event Name` that was chosen in the IFTTT portal when creating an applet and change the -**xxxxx** part of the URL to the key that was generated for you by the IFTTT portal.
+在这一行中，输入由 IFTTT 服务为你生成的 URL。该 URL 应如下所示 → `https://maker.ifttt.com/trigger/{event}/json/with/key/-xxxxx`。将 URL 中的 `{event}` 部分改为在 IFTTT 门户中创建 applet 时选择的 `Event Name`，并将 URL 中的 -**xxxxx** 部分改为由 IFTTT 门户为你生成的密钥。
 
-1) In range notification URL line:
+1) 在范围内通知 URL 行中：
 
 ```
 :local urlInRange "https://maker.ifttt.com/trigger/{The_tag_IS_within_range}/json/with/key/-xxxx"
 ```
 
-the line, where you need to input the URL that was generated for you by the IFTTT service. The URL should look like this → `https://maker.ifttt.com/trigger/{event}/json/with/key/-xxxxx`. Change the `{event}` part of the URL to the second `Event Name` that was chosen in the IFTTT portal when creating your second applet and change the -**xxxxx** part of the URL to the key that was generated for you by the IFTTT portal.
+在这一行中，输入由 IFTTT 服务为你生成的 URL。该 URL 应如下所示 → `https://maker.ifttt.com/trigger/{event}/json/with/key/-xxxxx`。将 URL 中的 `{event}` 部分改为在 IFTTT 门户中创建第二个 applet 时选择的第二个 `Event Name`，并将 URL 中的 -**xxxxx** 部分改为由 IFTTT 门户为你生成的密钥。
 
-Name the script, for example, **ifttt** and save it ("Apply" and "OK").
+例如，将脚本命名为 **ifttt**，然后保存（“Apply”和“OK”）。
 
-**How is the script going to work?**
+**脚本将如何运行？**
 
-We apply a scheduler to the script and the script will run with a set interval. Scheduler settings will be shown later in the guide.
+为脚本应用调度器后，脚本将按设定的间隔运行。调度器设置将在本指南后面展示。
 
-The **###Time** part of the script takes **/system clock** time and calculates "**epoch**" time. When we have an "**epoch**" value for our current **/system clock** time, we can then subtract 1 minute from it. Having the "subtracted minute" epoch time value will help the script compare the packet's reception time against it to see whether the packet is 1+ minute(s) late or whether it is within a 1-minute interval of the current time.
+脚本的 **###Time** 部分获取 **/system clock** 时间并计算“**epoch**”时间。获得当前 **/system clock** 时间的“**epoch**”值后，即可从中减去 1 分钟。“减去一分钟”后的 epoch 时间值可帮助脚本将数据包的接收时间与之比较，从而判断数据包是延迟 1 分钟以上，还是处于当前时间的 1 分钟区间内。
 
-In case the tag's moved out of range (the packet is older than 1 minute) → the KNOT will send an HTTP post to the IFTTT webhook (with the "**Event Name**" that it is outside of range) and **System>Log** that event.
+如果标签移出范围（数据包的时间已超过 1 分钟）→ KNOT 将向 IFTTT webhook 发送 HTTP post（带有表示超出范围的“**Event Name**”），并在 **System>Log** 中记录该事件。
 
-In case the tag's payload is received and it is not older than 1 minute → the KNOT will send an HTTP post to the IFTTT webhook (with the "**Event Name**" that it is in the range) and **System>Log** that.
+如果收到标签的有效载荷，且其时间不超过 1 分钟 → KNOT 将向 IFTTT webhook 发送 HTTP POST 请求（带有表示处于范围内的“**Event Name**”），并在 **System>Log** 中记录该操作。
 
-The "counter" parameter will make sure that you are not spammed notifications every time the script is run by the scheduler and that will make sure that you only receive x1 notification when the tag moves into the range and x1 notification when the tag moves out of range.
+“counter” 参数可确保调度器每次运行脚本时不会重复发送通知，并确保标签进入范围时只收到 1 条通知，标签离开范围时也只收到 1 条通知。
 
-#### Scheduler
+#### 调度器 {#scheduler}
 
-Navigate to the **System>Scheduler** and add a new scheduler there.
+转到 **System>Scheduler**，并在其中添加新的调度任务。
 
-Name it, for example, **scheduler1**, and apply an interval with which you want the KNOT to check for the packet.
+将其命名为，例如 **scheduler1**，然后应用一个间隔，即希望 KNOT 检查数据包的间隔。
 
 ![](/img/d6caa5f3fcc3d481.webp)
 
-Add a line "/system script run **ifttt**" (where **ifttt** is the name of the script created) in the "**On Event:**" field, click on "**Apply**" and "**OK**".
+在“**On Event:**”字段中添加一行“/system script run **ifttt**”（其中 **ifttt** 是所创建脚本的名称），然后单击“**Apply**”和“**OK**”。
 
-### Result verification
+### 验证结果 {#result-verification}
 
-Make sure you are logged into the IFTTT app on your phone.
+确保已在手机上登录 IFTTT 应用。
 
-Position the tag within the KNOTs Bluetooth range and you should get a notification once the scheduler runs the script, like so:
+将标签放置在 KNOTs 的 Bluetooth 范围内，调度器运行脚本后，您应会收到通知，如下所示：
 
 ![](/img/8d9d97307880d8f5.webp)
 
-Move the tag outside of KNOTs range (wait for 1 minute) and you will get another notification:
+将标签移出 KNOTs 的范围（等待 1 分钟），您将收到另一条通知：
 
 ![](/img/2e5a381d4487a412.webp)

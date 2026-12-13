@@ -3,7 +3,7 @@ title: "MikroTik BLE tag 加速度计触发时的电子邮件通知"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "MikroTik BLE tag 加速度计触发时的电子邮件通知"
-translated_at: "2026-12-13T16:30:16.705Z"
+translated_at: "2026-12-13T17:00:18.755Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -238,7 +238,7 @@ $messageS
 脚本名称可任意指定，例如 **triggernotification**。点击 **Apply** 和 **OK**。
 
 :::info
-AdditionallyIn this example, we are specifically showcasing an e-mail notification scenario. **But!** in case you want to use other methods for sending a notification, you can just alter the line below:
+另外，本示例专门演示电子邮件通知场景。**但是！** 如果希望使用其他方式发送通知，只需修改下面这一行：
 
 ```
 :if ($21st="not00") do={/tool e-mail send to=$emailaddress subject="$emailsubject" body="$message"}
@@ -375,7 +375,7 @@ AdditionallyIn this example, we are specifically showcasing an e-mail notificati
 
 启动脚本 **(b)** 时，RouterOS 会检查每个已接收/已存储的 Bluetooth 有效载荷，如果在该有效载荷的列表中发现任何触发器 → 就会构建并发送一封电子邮件。与脚本 **(a)** 相比，该电子邮件包含的信息会更详细一些。在这种情况下，邮件会指出每个有效载荷的接收时间。
 
-#### Scheduler
+#### 调度器 {#scheduler}
 
 要自动化该流程，请在 **System>Scheduler** 选项卡下新增一个 scheduler：
 

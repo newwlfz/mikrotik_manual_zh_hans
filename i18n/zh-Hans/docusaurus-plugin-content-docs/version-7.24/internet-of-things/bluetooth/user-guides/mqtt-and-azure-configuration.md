@@ -1,12 +1,13 @@
 ---
-title: "MQTT and Azure configuration"
-description: 'Publish MikroTik MQTT data to Microsoft Azure IoT, covering Azure account setup, device credentials, and MQTT broker configuration.'
+title: "MQTT 和 Azure 配置"
+description: "将 MikroTik MQTT 数据发布到 Microsoft Azure IoT，涵盖 Azure 账户设置、设备凭据和 MQTT 代理配置。"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T16:30:16.705Z"
+translated_at: "2026-12-13T17:00:18.755Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "MQTT 和 Azure 配置"
 ---
 
 ### 简介 {#introduction}
@@ -19,108 +20,108 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
 
 ### Azure 配置 {#azure-configuration}
 
-Once you have a subscription setup (Azure Portal>All Services>Subscriptions), you will need to configure a resource group, an IoT hub, a certificate, and a device.
+订阅设置完成后（Azure Portal>All Services>Subscriptions），还需配置资源组、IoT hub、证书和设备。
 
-#### Resource Group
+#### 资源组 {#resource-group}
 
-Go to All Services>Resource groups and create one.
+前往 All Services>Resource groups 并创建一个资源组。
 
 ![](/img/49ca1fcea673b94e.png)
 
-Link your IoT Hub to the previously created resource group. Do not forget to check/set up "Networking" (Network connectivity) and Management (a [subscription tier](https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-scaling)) tabs.
+将 IoT Hub 关联到之前创建的资源组。不要忘记检查/设置“Networking”（网络连接）和 Management（[订阅层](https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-scaling)）选项卡。
 
-You can find more information over [here](https://learn.microsoft.com/en-us/azure/iot-hub/iot-concepts-and-iot-hub).
+更多信息请参阅[此处](https://learn.microsoft.com/en-us/azure/iot-hub/iot-concepts-and-iot-hub)。
 
 #### IoT Hub
 
-Navigate to All services>IoT Hub and create one.
+导航到 All services>IoT Hub 并创建一个。
 
 ![](/img/488293d4d2aa6e3b.png)
 
-Link your IoT Hub to the previously created resource group. Do not forget to check/set up "Networking" (Network connectivity) and Management (a subscription tier) tabs.
+将 IoT Hub 关联到之前创建的资源组。不要忘记检查/设置“Networking”（网络连接）和 Management（订阅层级）选项卡。
 
-You can find more information over here.
+更多信息请参阅此处。
 
-#### Certificates
+#### 证书 {#certificates}
 
-In this example, we will be focusing on [X.509 CA-signed](https://learn.microsoft.com/en-us/azure/iot-edge/how-to-authenticate-downstream-device?view=iotedge-2020-11#x509-ca-signed-authentication) authentication.
+本示例重点介绍 [X.509 CA 签名](https://learn.microsoft.com/en-us/azure/iot-edge/how-to-authenticate-downstream-device?view=iotedge-2020-11#x509-ca-signed-authentication) 身份验证。
 
-You can use [Microsoft-supplied scripts](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows)) or [open SSL](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows) to generate test certificates.
+可以使用 [Microsoft 提供的脚本](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows)) 或 [open SSL](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows) 生成测试证书。
 
-After generating RootCA, go to IoT Hub>Certificates and add the certificate there:
+生成 RootCA 后，进入 IoT Hub>Certificates 并在其中添加该证书：
 
 ![](/img/4e87fb5da7e31a84.webp)
 
-After successfully adding RootCA, you will need to [prove possession](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows) (verify it).
+成功添加 RootCA 后，需要[证明拥有权](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows)（对其进行验证）。
 
-It is well described and shown in the [tutorial (step 3)](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-3---prove-possession) if you are using scripts or [tutorial (step 7)](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-7---demonstrate-proof-of-possession) if you are using open ssl.
+如果使用脚本，[教程（步骤 3）](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-3---prove-possession) 中有详细说明和演示；如果使用 open ssl，请参阅[教程（步骤 7）](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-7---demonstrate-proof-of-possession)。
 
-Once the certificate is successfully verified, you will need to create the [device certificate](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-4---create-a-new-device) (or follow this [link](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-8---create-a-device-in-your-iot-hub) if you are using open ssl).
+证书验证成功后，需要创建[设备证书](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-4---create-a-new-device)（如果使用 open ssl，请访问此[链接](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-8---create-a-device-in-your-iot-hub)）。
 
-#### Devices
+#### 设备 {#devices}
 
-Navigate to your IoT Hub>IoT Devices and add a new device:
+导航到 IoT Hub>IoT Devices 并添加新设备：
 
 ![](/img/da21843851a2de33.webp)
 
-Pay attention to the "Device ID" field. The Device ID should match the "Common name" for the device certificate.
+注意 “Device ID” 字段。Device ID 应与设备证书的 “Common name” 一致。
 
-Chose `Authentication type=X.509 CA Signed` and save the setting.
+选择 `Authentication type=X.509 CA Signed` 并保存设置。
 
-You can now generate the last required certificate - the [device certificate](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-4---create-a-new-device) (or follow this [link](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-8---create-a-device-in-your-iot-hub) if you are using open ssl).
+现在可以生成最后一个所需的证书：[设备证书](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-4---create-a-new-device)（如果使用的是 open ssl，可参阅此[链接](https://learn.microsoft.com/en-us/azure/iot-hub/tutorial-x509-test-certs?tabs=windows#step-8---create-a-device-in-your-iot-hub)）。
 
-With this, the Azure part of the configuration is complete.
+至此，Azure 部分的配置已完成。
 
-### RouterOS configuration
+### RouterOS 配置 {#routeros-configuration}
 
 :::info
-In order to configure MQTT, make sure that **iot** package is installed beforehand.
+要配置 MQTT，请先确保已安装 **iot** 软件包。
 :::
-In our example, we are using [KNOT](https://mikrotik.com/product/knot) as a gateway and a script (created specifically for the KNOT) to publish the data. In your specific application scenario, you can use any RouterOS device (with iot package installed) to post any data that you need.
+本示例使用 [KNOT](https://mikrotik.com/product/knot) 作为网关，并通过专门为 KNOT 创建的脚本发布数据。在实际应用场景中，你可以使用任意已安装 iot 软件包的 RouterOS 设备发布所需数据。
 
-#### Certificates
+#### 证书 {#certificates-1}
 
-Since we are using an SSL connection, we will require the previously generated device certificate and its private key. We will also be using [Baltimore CyberTrust Root certificate](https://learn.microsoft.com/en-us/azure/security/fundamentals/azure-certificate-authority-details?tabs=root-and-subordinate-cas-list).
+由于使用 SSL 连接，需要用到之前生成的设备证书及其私钥。同时还将使用 [Baltimore CyberTrust Root 证书](https://learn.microsoft.com/en-us/azure/security/fundamentals/azure-certificate-authority-details?tabs=root-and-subordinate-cas-list)。
 
-Go to the "Files" menu and add there the following certificates - *Baltimore CyberTrust Root certificate, previously generated device certificate, and its private key*.
+转到“Files”菜单，并在其中添加以下证书：*Baltimore CyberTrust Root certificate、先前生成的设备证书及其私钥*。
 
 ![](/img/436f4a58da3dbccc.webp)
 
-Go to System>Certificates and import all 3 files (via the "Import" button - one by one):
+转到 System>Certificates，并导入全部 3 个文件（通过“Import”按钮逐个导入）：
 
 ![](/img/7063592cc6f64e86.webp)
 
 :::info
-*Double-check that the "Common Name" matches the Device ID that was configured for the device on the Azure portal. In our case, the Device ID is "testor" and it matches the "Common Name" field.*
+*请再次确认“Common Name”是否与在 Azure 门户上为设备配置的 Device ID 一致。在本例中，Device ID 为“testor”，并且与“Common Name”字段匹配。*
 :::
-Make sure that both certificates are trusted (T) and that the private key (K) was added to the device certificate.
+确保两个证书均受信任（T），并且私钥（K）已添加到设备证书中。
 
 #### MQTT Broker
 
-Navigate to IoT>MQTT and add a new broker ("+" button):
+导航至 IoT>MQTT，并添加新的 broker（“+”按钮）：
 
 ![](/img/49a6543b8655b546.webp)
 
-- Name the broker in the "Name" field (for example, **Azure**).
-- Type in/paste Azure hostname address into the "Address" field (you can find the hostname in the IoT Hub>Overview menu):
+- 在“Name”字段中为 broker 命名（例如 **Azure**）。
+- 在“Address”字段中输入/粘贴 Azure 主机名地址（可在 IoT Hub>Overview 菜单中找到该主机名）：
 
 ![](/img/f1970f1b2c9d830e.webp)
 
-- Configure the port used by the broker in the "Port" field and enable SSL via SSL checkbox (Azure, in this case, uses **8883** and, since we use certificates, it requires to **enable SSL**).
-- The "Username" field should be configured the following way - `{iothubhostname}/{device_id}/?api-version=2018-06-30`, where `{iothubhostname}` is the hostname for your IoT hub and `{device_id}` is the Device ID that was set up on the Azure portal (same as the "Common Name" for the certificate and in our example, it is "testor").
-- "Password" field is not required in this scenario (this configuration depends on the broker's settings - skip this field).
-- "Client Id" should be the same as the Device's ID (in our example, **testor**).
-- Since SSL is used, the certificate must be selected in the "Certificate" field (select the device certificate).
+- 在“Port”字段中配置 broker 使用的端口，并通过 SSL 复选框启用 SSL（本例中 Azure 使用 **8883**，且由于使用证书，因此需要**启用 SSL**）。
+- “Username”字段应按以下方式配置：`{iothubhostname}/{device_id}/?api-version=2018-06-30`，其中 `{iothubhostname}` 是 IoT Hub 的主机名，`{device_id}` 是在 Azure 门户中设置的 Device ID（与证书的“Common Name”相同，在本例中为“testor”）。
+- 本场景中不需要“Password”字段（此配置取决于 broker 的设置，请跳过该字段）。
+- “Client Id”应与设备的 ID 相同（在本例中为 **testor**）。
+- 由于使用了 SSL，因此必须在“Certificate”字段中选择证书（选择设备证书）。
 
-You can find more information about the required settings over [here](https://learn.microsoft.com/en-us/azure/iot-hub/iot-mqtt-connect-to-iot-hub#using-the-mqtt-protocol-directly-as-a-device).
+有关所需设置的更多信息，请参阅[此处](https://learn.microsoft.com/en-us/azure/iot-hub/iot-mqtt-connect-to-iot-hub#using-the-mqtt-protocol-directly-as-a-device)。
 
-Click on "Apply" and "OK" to finish setting up the broker.
+单击“Apply”和“OK”，完成 broker 配置。
 
-#### MQTT Publish with a script
+#### 使用脚本发布 MQTT 消息 {#mqtt-publish-with-a-script}
 
-In order to publish data from the Bluetooth tag (in our example, TG-BT5-IN) to Azure, we will be using the script. Script example is shown below.
+为了把蓝牙标签（本例中为 TG-BT5-IN）的数据发布到 Azure，需要使用脚本。脚本示例如下。
 
-Every line that begins with the symbol `#` is instructional and it describes the parameter that is going to be configured below the line. Change the parameters within quotation marks `""` that would apply to your specific case.
+以符号 `#` 开头的每一行均为说明内容，用于描述将在该行下方配置的参数。请修改引号 `""` 内适用于您具体情况的参数。
 
 ```ros
 ## Required packages: iot
@@ -258,42 +259,42 @@ Every line that begins with the symbol `#` is instructional and it describes the
 :put ("[*] Done")
 ```
 
-2 script lines should be taken into account:
+应考虑 2 行脚本：
 
 ```
 :local broker "Azure"
 ```
 
-line, where you should specify the broker's name within the quotation marks `""` (in our example, **Azure**).
+行：在引号 `""` 内指定消息代理的名称（在本示例中为 **Azure**）。
 
 ```
 :local topic "devices/testor/messages/events/"
 ```
 
-line, where you should specify the correct topic within the quotation marks `""`. The topic `devices/{device_id}/messages/events/` is used for publishing by Azure by default (as described in the manual [here](https://learn.microsoft.com/en-us/azure/iot-hub/iot-mqtt-connect-to-iot-hub#for-azure-iot-tools)). Do not forget to change the `{device_id}` part to the "Device ID" that was configured on your Azure portal.
+行：在引号 `""` 内指定正确的主题。Azure 默认使用主题 `devices/{device_id}/messages/events/` 进行发布（如手册[此处](https://learn.microsoft.com/en-us/azure/iot-hub/iot-mqtt-connect-to-iot-hub#for-azure-iot-tools)所述）。不要忘记将 `{device_id}` 部分改为在 Azure 门户中配置的“Device ID”。
 
-The rest of the script configuration depends on the overall requirements. The script explains which exact parameters are configured to be published.
+脚本配置的其余部分取决于整体需求。脚本中说明了配置为发布的具体参数。
 
-Navigate to System>Scripts, add a new script there, and paste the script that is shown above (name it, for example, script1).
+转到 System>Scripts，在其中新增脚本，并粘贴上方显示的脚本（例如命名为 script1）。
 
-To run the script, you can use the command line:
+要运行脚本，可以使用命令行：
 
 ```
 /system script run script1
 ```
 
-### Verification
+### 验证 {#verification}
 
-There are many different ways to view the received/published message on the Azure portal. Please check Azure tutorials on the options you have.
+在 Azure 门户中查看已接收/已发布消息有多种不同方式。请查阅 Azure 教程了解可用选项。
 
-In our example, we will verify the results using the [Visual Studio Code program](https://code.visualstudio.com/).
+在本示例中，我们将使用 [Visual Studio Code 程序](https://code.visualstudio.com/) 验证结果。
 
-Download the program and connect it to your [IoT Hub](https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.azure-iot-toolkit).
+下载该程序，并将其连接到你的 [IoT Hub](https://marketplace.visualstudio.com/items?itemName=vsciot-vscode.azure-iot-toolkit)。
 
-Once the IoT Hub is added, you can start monitoring the endpoint:
+添加 IoT Hub 后，即可开始监控端点：
 
 ![](/img/da76f9f1ace22e06.webp)
 
-And you can view published messages in the "OUTPUT" section as shown in the screenshot below:
+如下方截图所示，你可以在“OUTPUT”部分查看已发布的消息：
 
 ![](/img/a5d4b0d6ff3c1a13.webp)
