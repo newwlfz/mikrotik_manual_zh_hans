@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-13T11:07:47.192Z",
- "finished_at": "2026-12-13T11:37:07.980Z",
+ "started_at": "2026-12-13T11:39:09.298Z",
+ "finished_at": "2026-12-13T12:08:01.832Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 6,
- "translated_blocks": 6,
+ "translated": 1,
+ "translated_blocks": 1,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 6,
+ "llm_translated": 1,
  "tm_reused": 0,
- "pages": 43,
+ "pages": 40,
  "block_errors": [
   {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
@@ -41,11 +41,6 @@
    "sample": "**User status information:**"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
-   "reason": "not_translated",
-   "sample": "**Here are the necessary configuration options on your MikroTik router.**"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
    "reason": "not_translated",
    "sample": "**Traffic counters, which are available only on the status page:**"
@@ -53,22 +48,7 @@
   {
    "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
-   "sample": "**Here are the configuration steps for User Manager**,"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-   "reason": "not_translated",
-   "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
-   "reason": "not_translated",
-   "sample": "**MTU Change Example**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-   "reason": "not_translated",
-   "sample": "## Port Isolation/Leakage"
+   "sample": "**Here are the necessary configuration options on your MikroTik router.**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -76,39 +56,19 @@
    "sample": "- **128k** - rx-rate=128000, tx-rate=128000 (no bursts). - **64k/128M** - rx-rat"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Static host properties**"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
-   "reason": "not_translated",
-   "sample": "**Dynamic host properties (read-only)**"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "reason": "not_translated",
    "sample": "### **Stop Accounting-Request packet**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "file": "docs-7.24/authentication-authorization-accounting/user-manager.md",
    "reason": "not_translated",
-   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
+   "sample": "**Here are the configuration steps for User Manager**,"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "file": "docs-7.24/bridging-and-switching/l3-hardware-offloading.md",
    "reason": "not_translated",
-   "sample": "**Conditions part parameters**"
+   "sample": "**MTU Change Example**"
   },
   {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
@@ -116,6 +76,26 @@
    "sample": "### **Change of Authorization**"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "reason": "not_translated",
+   "sample": "| | | | | | | | | :-- | :-- | :-- | :-- | :-- | :-- | :-- | | **Model** | **Swit"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-mac-address - mac-protocol - src-mac-address - vlan-id - vlan-header - vla"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "reason": "not_translated",
+   "sample": "## Port Isolation/Leakage"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-port - src-port"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
    "sample": "**Static host properties**"
@@ -123,12 +103,12 @@
   {
    "file": "docs-7.24/bridging-and-switching/swos/css610.md",
    "reason": "not_translated",
-   "sample": "**Action part parameters**"
+   "sample": "**Static host properties**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
+   "reason": "not_translated",
+   "sample": "* **Link Profiles**: Manage interface states, toggle speed/duplex auto-negotiati"
   },
   {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
@@ -136,9 +116,34 @@
    "sample": "**Dynamic host properties (read-only)**"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Dynamic host properties (read-only)**"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
    "reason": "not_translated",
    "sample": "**Conditions part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Conditions part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## RSTP (Rapid Spanning Tree Protocol)"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/css610.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
+   "reason": "not_translated",
+   "sample": "**Action part parameters**"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
@@ -156,19 +161,9 @@
    "sample": "**QoS configuration schemes**"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/swos/gpen21.md",
-   "reason": "not_translated",
-   "sample": "**Action part parameters**"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
    "reason": "not_translated",
    "sample": "- Default bridge priority: **32768** / **0x8000** - Default bridge port path cos"
-  },
-  {
-   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
   },
   {
    "file": "docs-7.24/bridging-and-switching/user-guides/spanning-tree-protocol.md",
@@ -176,14 +171,9 @@
    "sample": "**SW1**: due to it being the root bridge, it advertises a root path cost of 0 to"
   },
   {
-   "file": "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
-   "reason": "not_translated",
-   "sample": "## Get/Set unnamed elements in an array"
-  },
-  {
-   "file": "docs-7.24/developer-guides/api.md",
-   "reason": "not_translated",
-   "sample": "- The first word must contain a *command word*. - The sentence must contain a *z"
+   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
   },
   {
    "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
@@ -196,9 +186,9 @@
    "sample": "- **System Administrator**: sysadmin@thingsboard.org / sysadmin - **Tenant Admin"
   },
   {
-   "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- arp-ping - address - src-address - count - dscp - interface - interval - routi"
+   "file": "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
+   "reason": "not_translated",
+   "sample": "## Get/Set unnamed elements in an array"
   },
   {
    "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
@@ -206,29 +196,24 @@
    "sample": "Name it, however you like, and click on \"**Add**\":"
   },
   {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **use-ip-firewall** (*yes \\| no*; Def"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
+   "file": "docs-7.24/developer-guides/api.md",
    "reason": "not_translated",
-   "sample": "### VLAN Tunneling (QinQ)"
-  },
-  {
-   "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "MIKROTIK-MIB MIB-2 HOST-RESOURCES-MIB IF-MIB IP-MIB IP-FORWARD-MIB IPV6-MIB BRID"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "| | | :-- | | <br/><code>#Layer 2 Access Switch - enabling RA guard on the main "
+   "sample": "- The first word must contain a *command word*. - The sentence must contain a *z"
   },
   {
    "file": "docs-7.24/containers/user-guides/container-thingsboard-mqtt-http-server.md",
    "reason": "not_translated",
    "sample": "Check your device access token by clicking on the device you've just created and"
+  },
+  {
+   "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
+   "reason": "echo",
+   "sample": "- arp-ping - address - src-address - count - dscp - interface - interval - routi"
+  },
+  {
+   "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "MIKROTIK-MIB MIB-2 HOST-RESOURCES-MIB IF-MIB IP-MIB IP-FORWARD-MIB IPV6-MIB BRID"
   },
   {
    "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
@@ -247,13 +232,8 @@
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
+   "reason": "echo",
    "sample": "- **queue-type** - [队列](/docs/firewall-and-quality-of-service/queues/htb-hierarc"
-  },
-  {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-size.md",
-   "reason": "not_translated",
-   "sample": "We will again use the same limit (**100 packets per step**)."
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
@@ -271,29 +251,34 @@
    "sample": "MIR (parent) ≥ MIR(child1) & MIR (parent) ≥ MIR(child2) & ... & MIR (parent) ≥ M"
   },
   {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-size.md",
+   "reason": "not_translated",
+   "sample": "We will again use the same limit (**100 packets per step**)."
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+  },
+  {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
    "reason": "not_translated",
    "sample": "*In a network where voice traffic requires high priority, such as a VoIP system,"
   },
   {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
+   "reason": "not_translated",
+   "sample": "1. **Network Control** (48-63): Highest priority, often used for critical networ"
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-types.md",
    "reason": "not_translated",
    "sample": "1. **BFIFO (Byte First-In, First-Out):**"
-  },
-  {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
-  },
-  {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/queue-types/cake.md",
-   "reason": "not_translated",
-   "sample": "1. **Network Control** (48-63): Highest priority, often used for critical networ"
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues.md",
@@ -316,14 +301,14 @@
    "sample": "- Run the following command in the terminal: **`/system/reset-configuration`**"
   },
   {
-   "file": "docs-7.24/getting-started/configuration-management.md",
-   "reason": "length_ratio",
-   "sample": "The following command parameters are accepted:"
-  },
-  {
    "file": "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
    "reason": "meta_reply",
    "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management.md",
+   "reason": "length_ratio",
+   "sample": "The following command parameters are accepted:"
   },
   {
    "file": "docs-7.24/getting-started/first-time-configuration.md",
@@ -336,24 +321,24 @@
    "sample": "- IDE - VMware Paravirtual SCSI - LSI Logic SAS - LSI Logic Parallel"
   },
   {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- IDE - SCSI"
+  },
+  {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
    "reason": "echo",
    "sample": "- https://kb.vmware.com/kb/1004099"
   },
   {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- IDE - SCSI"
+   "reason": "echo",
+   "sample": "- https://technet.microsoft.com/en-us/library/cc816585(v=ws.10).aspx#Anchor_2"
   },
   {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
    "reason": "not_translated",
    "sample": "**What the script does:**"
-  },
-  {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-   "reason": "echo",
-   "sample": "- https://technet.microsoft.com/en-us/library/cc816585(v=ws.10).aspx#Anchor_2"
   },
   {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
@@ -379,26 +364,6 @@
    "file": "docs-7.24/getting-started/manual-network-setup.md",
    "reason": "not_translated",
    "sample": "Follow the steps below only if your device has **no default configuration**, or "
-  },
-  {
-   "file": "docs-7.24/getting-started/networking-fundamentals/ipv6-addresses.md",
-   "reason": "not_translated",
-   "sample": "A global unicast address can be automatically assigned to the node by **Stateles"
-  },
-  {
-   "file": "docs-7.24/getting-started/networking-fundamentals.md",
-   "reason": "not_translated",
-   "sample": "**Three-way handshake** process:"
-  },
-  {
-   "file": "docs-7.24/getting-started/routeros-licensing/chr/chr-licensing.md",
-   "reason": "not_translated",
-   "sample": "Ensure that copies are created **before** booting or registering the image."
-  },
-  {
-   "file": "docs-7.24/getting-started/routeros-licensing/chr/chr-licensing.md",
-   "reason": "not_translated",
-   "sample": "IP/Cloud functionality requires a **paid perpetual CHR license**."
   }
  ],
  "policy_bilingual": {},
@@ -414,11 +379,6 @@
    "reason": "not_translated"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
-   "heading": "Port Isolation/Leakage",
-   "reason": "not_translated"
-  },
-  {
    "file": "docs-7.24/authentication-authorization-accounting/radius.md",
    "heading": "**Stop Accounting-Request packet**",
    "reason": "not_translated"
@@ -429,6 +389,11 @@
    "reason": "not_translated"
   },
   {
+   "file": "docs-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "heading": "Port Isolation/Leakage",
+   "reason": "not_translated"
+  },
+  {
    "file": "docs-7.24/bridging-and-switching/swos/crs3.md",
    "heading": "RSTP (Rapid Spanning Tree Protocol)",
    "reason": "model-kept-english-after-retry"
@@ -436,11 +401,6 @@
   {
    "file": "docs-7.24/developer-guides/scripting/scripting-tips-and-tricks.md",
    "heading": "Get/Set unnamed elements in an array",
-   "reason": "not_translated"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "heading": "VLAN Tunneling (QinQ)",
    "reason": "not_translated"
   }
  ],
@@ -466,12 +426,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 58328,
+  "blocks": 58327,
   "titles": 1320,
   "labels": 380,
   "descriptions": 955,
-  "pages": 3625,
-  "units": 60983,
+  "pages": 3624,
+  "units": 60982,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -486,7 +446,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 8420,
+    "blocks": 8419,
     "titles": 225,
     "sidebar_labels": 139,
     "descriptions": 215
@@ -24367,14 +24327,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "getting-started/networking-fundamentals/ipv6-addresses.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "getting-started/networking-fundamentals.md",
     "blocks": 9,
     "title": true,
@@ -29522,9 +29474,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 147721,
-  "completion": 66533,
-  "calls": 122
+  "prompt": 135234,
+  "completion": 36672,
+  "calls": 113
  },
  "model": "subq-savant-1.4-free",
  "error": null

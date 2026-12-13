@@ -7,7 +7,7 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/networking-fundamentals/ipv6-addresses
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T11:07:46.798Z"
+translated_at: "2026-12-13T11:39:08.886Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -87,7 +87,7 @@ IPv6 网络中没有 **广播地址**，广播功能已被组播完全取代。
 - 特殊用途地址；
 - 兼容性地址；
 
-A global unicast address can be automatically assigned to the node by **Stateless Address auto-configuration.**
+可通过 **Stateless Address auto-configuration** 为节点自动分配全局单播地址。
 
 ### 链路本地地址 {#link-local-address}
 
