@@ -8,7 +8,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/evpn
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:45:15.804Z"
+translated_at: "2026-12-14T01:15:24.423Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -45,18 +45,18 @@ EVPN 有五种路由类型：
 
 数据平面封装由封装扩展团体值定义：
 
-- 8 - VXLAN (currently only one supported by ROS)
+- 8 - VXLAN（目前 ROS 仅支持这一种）
 - 9 - NVGRE
 - 10 - MPLS
 - 11 - MPLSoGRE
 
-There are two methods for supporting inter-subnet routing with EVPN: symmetric and asymmetric integrated routing and bridging (IRB). The main difference between the two methods is that the symmetric method supports both routing and bridged on both the ingress and egress VTEPs, where the asymmetric method supports routing on the ingress, but only bridging on the egress. Symmetric IRB requires a [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) instance for the L3VNI.
+使用 EVPN 支持子网间路由有两种方法：对称集成路由与桥接（IRB）和非对称集成路由与桥接（IRB）。两种方法的主要区别在于，对称方法在入口和出口 VTEP 上同时支持路由和桥接，而非对称方法在入口 VTEP 上支持路由，但在出口 VTEP 上仅支持桥接。对称 IRB 需要为 L3VNI 提供一个 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 实例。
 
-## Route list
+## 路由列表 {#route-list}
 
-RouterOS will show local and received EVPN routes in the [`/routing/route`](/docs/cli-reference/routing/route) list
+RouterOS 将在 [`/routing/route`](/docs/cli-reference/routing/route) 列表中显示本地和接收到的 EVPN 路由
 
-Locally generated routes will have the **e-evpn** flag. For example:
+本地生成的路由将带有 **e-evpn** 标志。例如：
 
 ```routeros
 [admin@ros_leaf_3] /routing/route> print where evpn
@@ -69,7 +69,7 @@ e [203.0.255.133:4]imet:0|203.0.255.133           203.0.255.133  evpn       200 
 
 ```
 
-EVPN data is encoded in `dst-address` parameter:
+EVPN 数据编码在 `dst-address` 参数中：
 
 ```
     Dst [rd]type:x|y
@@ -80,11 +80,11 @@ EVPN data is encoded in `dst-address` parameter:
 
 ```
 
-## Configuration Examples
+## 配置示例 {#configuration-examples}
 
-### Basic Configuration Example
+### 基本配置示例 {#basic-configuration-example}
 
-Basic Layer2 EVPN Vxlan configuration:
+二层 EVPN VXLAN 基础配置：
 
 ```routeros
 /interface/bridge
@@ -108,30 +108,30 @@ add afi=evpn instance=evpn-inst local.address=203.0.113.1 .role=ebgp multihop=ye
 add instance=evpn-inst name=bgp-evpn-1o vni=100040
 ```
 
-For simple setups with only one VNI, there is no need to set a route distinguisher or [`import.route-targets`](/docs/cli-reference/routing/bgp/vpn#import.route-targets)/[`export.route-targets`](/docs/cli-reference/routing/bgp/vpn#export.route-targets).
+对于仅有一个 VNI 的简单部署，无需设置路由区分符或 [`import.route-targets`](/docs/cli-reference/routing/bgp/vpn#import.route-targets)/[`export.route-targets`](/docs/cli-reference/routing/bgp/vpn#export.route-targets)。
 
 :::info
-When [RTs](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target#route-targets) or [RD](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target#route-distinguisher) are not specified, values are derived automatically. Route targets are set to `<PE ASN>:<VNI>`, route distinguishers `<PE address>:<num derived from config id>`).
+当未指定 [RTs](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target#route-targets) 或 [RD](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target#route-distinguisher) 时，值会自动推导。路由目标设置为 `<PE ASN>:<VNI>`，路由区分符为 `<PE address>:<num derived from config id>`）。
 :::
 
-EVPN configuration is directly mapped to VXLAN configurations with matching VNIs
+EVPN 配置直接映射到具有匹配 VNI 的 VXLAN 配置。
 
-### Bridged EVPN VXLAN Overlay with Arista's Eos and ROS
+### 基于 Arista Eos 与 ROS 的桥接 EVPN VXLAN Overlay {#bridged-evpn-vxlan-overlay-with-aristas-eos-and-ros}
 
-#### Topology
+#### 拓扑 {#topology}
 
 For this example we will use the following topology:
 
 ![](/img/63c06c8d554b8099.jpg#gh-light-mode-only)
 ![](/img/f73b2ee3f50a5d80.png#gh-dark-mode-only)
 
-- 203.0.255.0/24 address range is used for loopback addresses
-- Subnets from the 172.16.0.0/16 range are used for underlay connectivity of leaf and spine routers
-- Subnets from the 192.168.0.0/16 range are used for host addressing on VLANs.
+- 203.0.255.0/24 地址段用于环回地址
+- 172.16.0.0/16 范围内的子网用于 leaf 和 spine 路由器的 underlay 连接
+- 192.168.0.0/16 范围内的子网用于 VLAN 上的主机地址分配。
 
-#### Underlay Configuration
+#### 底层配置 {#underlay-configuration}
 
-Underlay connectivity depends on the existing network; it can use eBGP, [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links), ISIS, or even static routing. In this example we use OSPF as the underlay routing protocol to advertise routes for loopback interface addresses.
+底层连通性取决于现有网络；可使用 eBGP、[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links)、ISIS，甚至静态路由。本示例使用 OSPF 作为底层路由协议，以通告环回接口地址的路由。
 
 **Ros\_Spine**
 
@@ -191,11 +191,11 @@ router ospf 100
 
 #### BGP EVPN Overlay
 
-For the [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp) overlay we use [`multihop`](/docs/cli-reference/routing/bgp/connection#multihop) eBGP with loopback addresses.
+对于 [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp) 覆盖网络，使用带环回地址的 [`multihop`](/docs/cli-reference/routing/bgp/connection#multihop) eBGP。
 
-To simplify configuration, use a BGP [`/routing/bgp/template`](/docs/cli-reference/routing/bgp/template) to set common parameters and configure the [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection) to listen on the entire loopback address range. This approach scales well: adding more leaf routers requires no changes on the spine routers.
+为简化配置，可使用 BGP [`/routing/bgp/template`](/docs/cli-reference/routing/bgp/template) 设置通用参数，并配置 [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection) 监听整个环回地址范围。该方法的扩展性良好：增加更多 Leaf 路由器无需在 Spine 路由器上做任何更改。
 
-Also it is recommended to set [`nexthop-choice`](/docs/user-guides/routing-and-networking-protocols/unicast/bgp) to propagate especially if there is more than one spine. In case if iBGP is used as overlay then spines should be route reflectors and nexthop propagation is happening by default.
+此外，建议将 [`nexthop-choice`](/docs/user-guides/routing-and-networking-protocols/unicast/bgp) 设置为 propagate，尤其是在有多个 Spine 时。如果使用 iBGP 作为覆盖网络，则 Spine 应作为路由反射器，并且默认会进行下一跳传播。
 
 **Ros\_Spine** — [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance)
 
@@ -209,7 +209,7 @@ add instance=bgp-instance-1 local.address=203.0.255.138 .role=ebgp name=evpn_lea
     203.0.255.0/24 templates=default
 ```
 
-**Ros\_Leaf\_3** — [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance), [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection)
+**Ros\_Leaf\_3** — [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance)、[`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection)
 
 ```routeros
 /routing/bgp/instance
@@ -237,9 +237,9 @@ router bgp 65005
 !
 ```
 
-##### Verify BGP Connectivity
+##### 验证 BGP 连通性 {#verify-bgp-connectivity}
 
-Check the [`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session) to verify the BGP peering status.
+检查 [`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session)，以验证 BGP 对等体状态。
 
 **Eos\_Leaf**
 
@@ -267,13 +267,13 @@ Flags: E - established
      multihop=yes hold-time=3m keepalive-time=1m uptime=1s620ms last-started=2025-05-29 11:01:38 prefix-count=0
 ```
 
-#### VXLAN and EVPN configuration
+#### VXLAN 和 EVPN 配置 {#vxlan-and-evpn-configuration}
 
 **Ros\_Leaf\_3**
 
-Just for demonstration purposes, on RouterOS leaf we will be sending vlan tagged traffic to the host.
+仅用于演示：在 RouterOS leaf 上向主机发送带 VLAN 标记的流量。
 
-VXLAN learning should be disabled as we are using [BGP EVPN](/docs/cli-reference/routing/bgp/evpn) for discovery. The EVPN configuration is done under [`/routing/bgp/evpn`](/docs/cli-reference/routing/bgp/evpn) menu.
+应禁用 VXLAN 学习，因为发现过程使用 [BGP EVPN](/docs/cli-reference/routing/bgp/evpn)。EVPN 配置在 [`/routing/bgp/evpn`](/docs/cli-reference/routing/bgp/evpn) 菜单下完成。
 
 ```routeros
 /interface/bridge
@@ -290,7 +290,7 @@ add disabled=no export.route-targets=1010:1010 import.route-targets=1010:1010 in
 
 **Eos\_Leaf**
 
-On the Arista router we are setting vlan trunk, untagged traffic will be sent to the host
+在 Arista 路由器上配置 VLAN trunk，未标记流量将发送到主机
 
 ```
 vlan 10
@@ -329,9 +329,9 @@ add interface=ether2 name=vlan10 vlan-id=10
 add address=192.168.10.129/24 interface=vlan10
 ```
 
-#### Validate L2VPN Service
+#### 验证 L2VPN 服务 {#validate-l2vpn-service}
 
-Let's verify that **IMET** routes are present on the leaf routers and that **VTEPs** are discovered.
+验证叶路由器上存在 **IMET** 路由，并确认已发现 **VTEPs**。
 
 ```routeros
 [admin@ros_leaf_3] /routing/route> print where dst-address~"imet"
@@ -348,7 +348,7 @@ Columns: INTERFACE, REMOTE-IP
 0 D vxlan1     203.0.255.128
 ```
 
-On Arista:
+在 Arista 上：
 
 ```
 localhost#show bgp evpn route-type imet
@@ -392,7 +392,7 @@ VLANS                            Ip Address
 
 ```
 
-At this point we can try to ping **host\_3** from **host\_1**:
+此时，可以尝试从 **host\_1** 对 **host\_3** 执行 ping：
 
 ```routeros
 [admin@host_1] /interface> print
@@ -414,11 +414,11 @@ At this point we can try to ping **host\_3** from **host\_1**:
 1 R ether2  ether           1500  0C:74:39:88:00:01
 ```
 
-Now we should be able to see that EVPN is used to learn remote MAC addresses by looking at MACIP routes.
+现在，通过查看 MACIP 路由，应该能够看到 EVPN 被用于学习远端 MAC 地址。
 
-If we look at routes on **ros\_leaf**, we can see that router 203.0.255.128 sent the macip route for 0C:74:39:88:00:01 mac address which is the **host\_1** mac address located behind **eos\_leaf**.
+如果查看 **ros\_leaf** 上的路由，可以看到路由器 203.0.255.128 发送了 0C:74:39:88:00:01 MAC 地址的 macip 路由，而该 MAC 地址是位于 **eos\_leaf** 后面的 **host\_1** 的 MAC 地址。
 
-Eos also sends MAC/IP binding which is used for arp/nd suppression. Unfortunately at the time of writing this article RouterOS does not have this functionality.
+Eos 还会发送 MAC/IP 绑定，用于 arp/nd suppression。遗憾的是，在撰写本文时，RouterOS 尚不具备此功能。
 
 ```routeros
 [admin@ros_leaf_3] /routing/route> print where dst-address~"macip"
@@ -430,7 +430,7 @@ Ab [203.0.255.128:1010]macip:0|0C:74:39:88:00:01                 203.0.255.128  
 Ab [203.0.255.128:1010]macip:0|0C:74:39:88:00:01|192.168.10.129  203.0.255.128  evpn        20     40            30  172.16.3.1%ether10
 ```
 
-Arista allows additionally to see remotely learned mac addresses in "vxlan mac table" and "vlan mac-address table" includes local mac addresses as well:
+Arista 还允许在“vxlan mac table”中查看远程学习到的 MAC 地址，并且“vlan mac-address table”也包含本地 MAC 地址：
 
 ```
 localhost#show bgp evpn route-type mac-ip detail
@@ -485,22 +485,22 @@ Vlan    Mac Address       Type        Ports
 Total Mac Addresses for this criterion: 0
 ```
 
-### Bridged EVPN Overlay with Arista ESI LAG
+### 使用 Arista ESI LAG 的桥接 EVPN Overlay {#bridged-evpn-overlay-with-arista-esi-lag}
 
-**ESI-LAG** (Ethernet Segment Identifier - Link Aggregation) or **EVPN-LAG**  is a networking concept that enables multihoming using **EVPN** (Ethernet Virtual Private Network) technology, where client devices (like access switches) can connect to core devices (like distribution switches) through multiple links, forming a logical **LAG** interface.
+**ESI-LAG**（以太网段标识符 - 链路聚合）或 **EVPN-LAG** 是一种网络概念，它使用 **EVPN**（以太网虚拟专用网络）技术实现多归属：客户端设备（如接入交换机）可通过多条链路连接到核心设备（如汇聚交换机），形成一个逻辑 **LAG** 接口。
 
-#### Topology
+#### 拓扑 {#topology-1}
 
-Let's extend the topology from the previous example. **Host\_2** is a RouterOS device with **LACP** enabled on links connecting to two Arista leafs, forming an active‑active multihoming setup.
+在上一示例的基础上扩展拓扑。**Host\_2** 是一台 RouterOS 设备，其在连接两台 Arista 叶交换机的链路上启用了 **LACP**，形成双活多归部署。
 
 ![](/img/f668d4d418b4df89.jpg#gh-light-mode-only)
 ![](/img/cab72d55ae5e371e.png#gh-dark-mode-only)
 
-#### Configuration Prerequisities
+#### 配置前提条件 {#configuration-prerequisities}
 
-For details on setting up the underlay and EVPN overlay, refer to the example above. This section focuses on ESI LAG configuration and validation.
+有关设置底层网络和 EVPN 叠加网络的详细信息，请参阅上面的示例。本节重点介绍 ESI LAG 的配置与验证。
 
-#### Port Channel configuration
+#### 端口通道配置 {#port-channel-configuration}
 
 Assuming that the underlay and overlay are configured and running, proceed to port‑channel configuration on the Arista switches:
 

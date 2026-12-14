@@ -1,15 +1,16 @@
 ---
-title: "Peering Sessions"
-description: 'Introduction on how to establish BGP sessions.'
+title: "对等会话"
+description: "介绍如何建立 BGP 会话。"
 tags:
   - 'routing'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:45:15.804Z"
+translated_at: "2026-12-14T01:15:24.423Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "对等会话"
 ---
 
 **eBGP** 会话用于在自治系统（AS）之间交换路由信息。通常，eBGP 会话建立在网络出口点处的直连物理或逻辑网络（单跳链路）上；使用默认参数时，如果对端相隔多跳，将无法建立连接。  
@@ -144,10 +145,10 @@ Flags: E - established
 
 RouterOS 能够动态建立 BGP 会话，无需接口上存在全局 IPv6 地址，也无需指定远端链路本地地址（BGP Unnumbered 连接）。该机制依赖 IPv6 邻居发现（[RFC 4861](https://datatracker.ietf.org/doc/html/rfc4861)）获取邻居的链路本地地址，并依赖 [RFC5549](https://datatracker.ietf.org/doc/html/rfc5549) 通告带 IPv6 下一跳的 IPv4 NLRI。
 
-An unnumbered connection is configured if [`remote.address`](/docs/cli-reference/routing/bgp/connection#remote.address) is empty and [`local.address`](/docs/cli-reference/routing/bgp/connection#local.address) is an interface. In this mode, only one connection per interface is accepted.
-It is useful in setups with a lot of point-to-point links, for example, if eBGP is used as an EVPN underlay.
+当 [`remote.address`](/docs/cli-reference/routing/bgp/connection#remote.address) 为空且 [`local.address`](/docs/cli-reference/routing/bgp/connection#local.address) 为接口时，配置的是无编号连接。在此模式下，每个接口只接受一个连接。
+在包含大量点对点链路的部署中，这很有用，例如将 eBGP 用作 EVPN 底层网络时。
 
-For a router without configured global addresses to send replies for RAs, apply the following ND config:
+对于未配置全局地址来发送 RA 响应的路由器，请应用以下 ND 配置：
 
 ```ros
 /ipv6/nd/prefix/add prefix=none interface=sfp-sfpplus1
@@ -161,7 +162,7 @@ Columns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF
 0 DR fe80::de2c:6eff:fec5:a7ff  DC:2C:6E:C5:A7:FF  sfp-sfpplus1  main
 ```
 
-Add the unnumbered connection config:
+添加无编号连接配置：
 
 ```ros
 /routing bgp connection
@@ -187,23 +188,23 @@ Flags: E - ESTABLISHED
      multihop=yes hold-time=3m keepalive-time=1m uptime=3d14h20m55s640ms last-started=2026-02-12 18:26:59 prefix-count=0 
 ```
 
-### Dynamic sessions
+### 动态会话 {#dynamic-sessions}
 
-BGP peer configuration can be quite complex and not very scalable; for example, hub-and-spoke setups or iBGP route reflector setups.
+BGP 对等体配置可能相当复杂，且可扩展性不佳，例如中心辐射式结构或 iBGP 路由反射器结构。
 
-Let's say we have a setup with a route reflector where two peers are connected. To simplify the configuration and make it scalable, we will utilize a BGP template to set common parameters and configure the connection to listen on a loopback address range, which will allow us to add more peers without any configuration on the route reflector.
+假设有一个路由反射器连接了两个对等体的环境。为简化配置并提高可扩展性，我们将使用 BGP 模板设置公共参数，并配置连接监听环回地址范围，这样便无需在路由反射器上做任何配置即可添加更多对等体。
 
 ![](/img/1e7153e081012e2a.jpg#gh-light-mode-only)
 ![](/img/06064657f8d95d19.png#gh-dark-mode-only)
 
 **Prerequisites**
 
-- IP connectivity on interfaces
-- Configured and running OSPF on interfaces
+- 接口上的 IP 连通性
+- 在接口上配置并运行 OSPF
 
-**Route reflector**
+**路由反射器**
 
-Before configuring BGP, we need to add a loopback address and enable OSPF to distribute the loopback route:
+配置 BGP 前，需要添加环回地址并启用 OSPF 以分发环回路由：
 
 ```routeros
 /ip address
@@ -211,7 +212,7 @@ add address=203.0.255.1 interface=lo
 /routing ospf interface-template add interfaces=lo area=backbone passive
 ```
 
-Next create a BGP template with common parameters and a BGP session to listen on our loopback (203.0.255.0/24) address range:
+接下来，创建带通用参数的 BGP 模板，并创建 BGP 会话以监听环回地址范围（203.0.255.0/24）：
 
 ```routeros
 /routing bgp instance
@@ -223,7 +224,7 @@ add instance=bgp_inst local.address=203.0.255.1 .role=ibgp-rr name=rr remote.add
     203.0.255.0/24 templates=default listen=yes
 ```
 
-To add a new BGP peer, create an IP connection between the peer and the route reflector, and configure BGP to connect to the reflector's loopback address:
+要添加新的 BGP 对等体，请在对等体与路由反射器之间创建 IP 连接，并配置 BGP 连接到反射器的环回地址：
 
 **Peer_1**
 
@@ -264,4 +265,4 @@ add as=65000 name=bgp_inst
 add instance=bgp_inst local.role=ibgp name=to_rr remote.address=203.0.255.1
 ```
 
-For further use cases, see EVPN, where this method is used in the [EVPN Overlay](/docs/user-guides/routing-and-networking-protocols/unicast/evpn#bgp-evpn-overlay) setup.
+更多用例请参阅 EVPN，该方法用于 [EVPN Overlay](/docs/user-guides/routing-and-networking-protocols/unicast/evpn#bgp-evpn-overlay) 配置。

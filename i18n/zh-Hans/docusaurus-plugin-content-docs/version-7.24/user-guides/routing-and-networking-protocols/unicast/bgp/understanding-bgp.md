@@ -1,15 +1,16 @@
 ---
-title: "Understanding BGP"
-description: 'Overview of BGP protocol basics.'
+title: "深入理解 BGP"
+description: "BGP 协议基础概述。"
 tags:
   - 'routing'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:45:15.804Z"
+translated_at: "2026-12-14T01:15:24.423Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "深入理解 BGP"
 ---
 
 **Border Gateway Protocol**（**BGP**）是一种外部网关协议（**EGP**）。它允许你建立域间动态路由系统。当网络拓扑发生变化时，该系统会自动更新 BGP 路由器上的路由表。
@@ -81,72 +82,72 @@ BGP 路由器首次通告路由时，会指定其来源，并写入 **ORIGIN** �
 
 BGP 路由器可以从多个提供商接收全局路由表的多份副本，但默认情况下 BGP 只能有一条最佳路径。为选择最佳路由，BGP 使用 **最佳路径选择算法**。
 
-The route is evaluated by the algorithm only if it is valid. In general, the route is considered valid if:
+只有当路由有效时，算法才会对其进行评估。通常，满足以下条件时，该路由被视为有效：
 
-- The **NEXT_HOP** of the route is valid and reachable
-- The **AS_PATH** received from external peers does not contain the local AS
-- The route is not rejected by [routing filters](/docs/cli-reference/routing/filter/rule)
+- 路由的 **NEXT_HOP** 有效且可达
+- 从外部对等体收到的 **AS_PATH** 不包含本地 AS
+- 该路由未被[路由过滤器](/docs/cli-reference/routing/filter/rule)拒绝
 
-For more information read [nexthop selection and validation](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection).
+更多信息请参阅 [下一跳选择与验证](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection)。
 
-The best path algorithm also compares routes received only by a **single BGP instance**. Routes installed by different BGP instances are compared by the general algorithm; i.e., route distances are compared, and the route with a lower distance is preferred.
+最佳路径算法还会比较仅由**单个 BGP 实例**收到的路由。由不同 BGP 实例安装的路由由通用算法进行比较；即比较路由距离，距离较小的路由优先。
 
-If all the criteria are met, then the following actions take place:
+如果满足所有条件，则执行以下操作：
 
-1. The first path received is automatically considered the 'best path'. Any further received paths are compared to the first received to determine if the new path is better.
-2. Prefer the path with the highest **WEIGHT**.
-   This parameter is not a part of the BGP standard, it is invented to quickly locally select the best route. A parameter is local to the router (assigned with routing filters in the BGP input) and cannot be advertised. A route without assigned WEIGHT has a default value of 0.
-3. Prefer the path with the highest **LOCAL_PREF**.
-   This attribute is used only within an AS. A path without the LOCAL_PREF attribute has a value of 100 by default.
-4. Prefer the path with the shortest **AS_PATH** (skipped if [`ignore-as-path-len`](/docs/cli-reference/routing/bgp/instance#ignore-as-path-len) is set to **yes**).  
-   Each **AS_SET** counts as 1, regardless of the set size. The **AS_CONFED_SEQUENCE** and **AS_CONFED_SET** are not included in the **AS_PATH** length.
-5. ~~Prefer the path that was locally originated via aggregate or BGP network~~
-6. Prefer the path with the lowest [**ORIGIN** type](#route-origin).
+1. 收到的第一条路径自动被视为“最佳路径”。后续收到的路径会与第一条收到的路径进行比较，以判断新路径是否更优。
+2. 优先选择 **WEIGHT** 最高的路径。
+   该参数不属于 BGP 标准，而是为了在本地快速选择最佳路由而引入的。该参数仅在本路由器有效（在 BGP 输入中通过路由过滤器分配），并且无法对外通告。未分配 WEIGHT 的路由默认值为 0。
+3. 优先选择 **LOCAL_PREF** 最高的路径。
+   该属性仅在 AS 内使用。没有 LOCAL_PREF 属性的路径默认值为 100。
+4. 优先选择 **AS_PATH** 最短的路径（如果 [`ignore-as-path-len`](/docs/cli-reference/routing/bgp/instance#ignore-as-path-len) 设置为 **yes**，则跳过此项）。  
+   无论集合大小如何，每个 **AS_SET** 都计为 1。**AS_CONFED_SEQUENCE** 和 **AS_CONFED_SET** 不计入 **AS_PATH** 长度。
+5. ~~优先选择通过聚合或 BGP 网络在本地产生的路径~~
+6. 优先选择 [**ORIGIN** 类型](#route-origin) 最低的路径。
 
-   Interior Gateway Protocol (IGP) is lower than Exterior Gateway Protocol (EGP), and EGP is lower than INCOMPLETE.
+   Interior Gateway Protocol（IGP）的优先级低于 Exterior Gateway Protocol（EGP），而 EGP 的优先级低于 INCOMPLETE。
 
-   In other words, **IGP < EGP < INCOMPLETE**.
-7. Prefer the path with the lowest **multi-exit discriminator** (MED).
+   换言之，**IGP < EGP < INCOMPLETE**。
+7. 优先选择 **多出口鉴别器**（MED）最低的路径。
 
-   The router compares the MED attribute only for paths that have the same neighboring (leftmost) AS. Confederations are not considered when determining the neighboring AS.  
-   Paths without an explicit MED value are treated with a MED of 0.
-8. Prefer **eBGP** over **iBGP** paths.
-9. If `multipath` is enabled, break here and consider paths equal. This will install BGP [ECMP](/docs/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes) routes.
-10. Prefer the lowest **IGP metric**.
-11. Prefer the route that comes from the BGP router with the lowest [**router ID**](/docs/cli-reference/routing/bgp/instance#router-id). If a route carries the **ORIGINATOR_ID** attribute, then the **ORIGINATOR_ID** is used instead of the router ID.
-12. Prefer the route with the shortest **route reflection cluster list**. Routes without a cluster list are considered to have a cluster list of length 0.
-13. Prefer the path that comes from the lowest neighbor address.
+   路由器仅对具有相同相邻（最左侧）AS 的路径比较 MED 属性。确定相邻 AS 时不考虑联盟。  
+   没有显式 MED 值的路径按 MED 值为 0 处理。
+8. 优先选择 **eBGP** 路径，而非 **iBGP** 路径。
+9. 如果启用了 `multipath`，则在此处停止比较，并将路径视为相等。这会安装 BGP [ECMP](/docs/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes) 路由。
+10. 优先选择 **IGP 度量值** 最低的路径。
+11. 优先选择来自 [**路由器 ID**](/docs/cli-reference/routing/bgp/instance#router-id) 最低的 BGP 路由器的路由。如果路由带有 **ORIGINATOR_ID** 属性，则使用 **ORIGINATOR_ID** 代替路由器 ID。
+12. 优先选择 **路由反射簇列表** 最短的路由。没有簇列表的路由视为其簇列表长度为 0。
+13. 优先选择来自邻居地址最小的路径。
 
-## Multiple instances
+## 多实例 {#multiple-instances}
 
-There might be a need to run multiple instances of BGP for instance‑dependent features like Layer3 VPN and [EVPN](/docs/user-guides/routing-and-networking-protocols/unicast/evpn). RouterOS allows you to add more than one instance in the [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance) menu.
+可能需要为依赖实例的功能（例如 Layer3 VPN 和 [EVPN](/docs/user-guides/routing-and-networking-protocols/unicast/evpn)）运行多个 BGP 实例。RouterOS 允许在 [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance) 菜单中添加多个实例。
 
-Keep in mind that [best path selection](#best-path-selection) does not work on routes from different instances. Also, the default redistribution policy does not redistribute BGP routes received from sessions that do not belong to the same instance. In such cases, set [`output.redistribute`](/docs/cli-reference/routing/bgp/connection#output.redistribute)`=bgp` if such redistribution is needed.
+请注意，[最佳路径选择](#best-path-selection) 不适用于来自不同实例的路由。此外，默认重分发策略不会重分发从不属于同一实例的会话接收的 BGP 路由。在这种情况下，如果需要此类重分发，请设置 [`output.redistribute`](/docs/cli-reference/routing/bgp/connection#output.redistribute)`=bgp`。
 
-## Supported standards
+## 支持的标准 {#supported-standards}
 
 - [RFC 4271](https://tools.ietf.org/html/rfc4271) Border Gateway Protocol 4
-- [RFC 4456](https://tools.ietf.org/html/rfc4456) BGP Route Reflection
-- [RFC 5065](https://tools.ietf.org/html/rfc5065) Autonomous System Confederations for BGP
-- [RFC 1997](https://tools.ietf.org/html/rfc1997) BGP Communities Attribute
-- [RFC 8092](https://tools.ietf.org/html/rfc8092) BGP Large Communities
-- [RFC 4360](https://tools.ietf.org/html/rfc4360), [5668](https://tools.ietf.org/html/rfc5668) BGP Extended Communities
-- [RFC 2385](https://tools.ietf.org/html/rfc2385) TCP MD5 Authentication for BGPv4
-- [RFC 5492](https://tools.ietf.org/html/rfc5492) Capabilities Advertisement with BGP-4
-- [RFC 2918](https://tools.ietf.org/html/rfc2918) Route Refresh Capability
-- [RFC 4760](https://tools.ietf.org/html/rfc4760) Multiprotocol Extensions for BGP-4
-- [RFC 2545](https://tools.ietf.org/html/rfc2545) Use of BGP-4 Multiprotocol Extensions for IPv6 Inter-Domain Routing
-- [RFC 4893](https://tools.ietf.org/html/rfc4893) BGP Support for Four-octet AS Number Space
-- [RFC 4364](https://tools.ietf.org/html/rfc4364) BGP/MPLS IP Virtual Private Networks (VPNs)
-- [RFC 4761](https://tools.ietf.org/html/rfc4761) Virtual Private LAN Service (VPLS) Using BGP for Auto-Discovery and Signalling
-- draft-ietf-l2vpn-signaling-08 Cisco VPLS BGP-based auto-discovery
-- [RFC 6286](https://tools.ietf.org/html/rfc6286) AS-wide Unique BGP Identifier for BGP-4
-- [RFC 4273](https://tools.ietf.org/html/rfc4273) SNMP peer table monitoring (OID 1.3.6.1.2.1.15.3.1) (IPv4 only)
-- [RFC 6793](https://www.rfc-editor.org/rfc/rfc6793) 4-byte ASN support and Aggregator attribute.
-- [RFC 4486](https://datatracker.ietf.org/doc/html/rfc4486) Subcodes for BGP Cease Notification Message
-- [RFC 4659](https://datatracker.ietf.org/doc/html/rfc4659) MPLS VPN Extension for IPv6
-- [RFC 8950](https://datatracker.ietf.org/doc/html/rfc8950) Advertising IPv4 Network Layer Reachability Information (NLRI) with an IPv6 Next Hop
-- [RFC 6811](https://datatracker.ietf.org/doc/html/rfc6811) BGP Prefix Origin Validation
-- [RFC 6996](https://www.rfc-editor.org/rfc/rfc6996.html) Autonomous System (AS) Reservation for Private Use
-- [RFC 9234](https://datatracker.ietf.org/doc/rfc9234/) Route Leak Prevention and Detection Using Roles in UPDATE and OPEN Messages
-- [RFC 5549](https://datatracker.ietf.org/doc/html/rfc5549) Advertising IPv4 Network Layer Reachability Information with an IPv6 Next Hop
+- [RFC 4456](https://tools.ietf.org/html/rfc4456) BGP 路由反射
+- [RFC 5065](https://tools.ietf.org/html/rfc5065) 用于 BGP 的自治系统联盟
+- [RFC 1997](https://tools.ietf.org/html/rfc1997) BGP 团体属性
+- [RFC 8092](https://tools.ietf.org/html/rfc8092) BGP 大型团体
+- [RFC 4360](https://tools.ietf.org/html/rfc4360)、[5668](https://tools.ietf.org/html/rfc5668) BGP 扩展团体
+- [RFC 2385](https://tools.ietf.org/html/rfc2385) BGPv4 的 TCP MD5 认证
+- [RFC 5492](https://tools.ietf.org/html/rfc5492) 使用 BGP-4 的能力通告
+- [RFC 2918](https://tools.ietf.org/html/rfc2918) 路由刷新能力
+- [RFC 4760](https://tools.ietf.org/html/rfc4760) BGP-4 的多协议扩展
+- [RFC 2545](https://tools.ietf.org/html/rfc2545) 将 BGP-4 多协议扩展用于 IPv6 域间路由
+- [RFC 4893](https://tools.ietf.org/html/rfc4893) BGP 对四字节 AS 号空间的支持
+- [RFC 4364](https://tools.ietf.org/html/rfc4364) BGP/MPLS IP 虚拟专用网络（VPN）
+- [RFC 4761](https://tools.ietf.org/html/rfc4761) 使用 BGP 进行自动发现和信令的虚拟专用局域网服务（VPLS）
+- draft-ietf-l2vpn-signaling-08 Cisco VPLS 基于 BGP 的自动发现
+- [RFC 6286](https://tools.ietf.org/html/rfc6286) BGP-4 的全 AS 唯一 BGP 标识符
+- [RFC 4273](https://tools.ietf.org/html/rfc4273) SNMP 对等体表监控（OID 1.3.6.1.2.1.15.3.1）（仅 IPv4）
+- [RFC 6793](https://www.rfc-editor.org/rfc/rfc6793) 4 字节 ASN 支持和 Aggregator 属性。
+- [RFC 4486](https://datatracker.ietf.org/doc/html/rfc4486) BGP Cease 通知消息的子代码
+- [RFC 4659](https://datatracker.ietf.org/doc/html/rfc4659) IPv6 的 MPLS VPN 扩展
+- [RFC 8950](https://datatracker.ietf.org/doc/html/rfc8950) 使用 IPv6 下一跳通告 IPv4 网络层可达信息（NLRI）
+- [RFC 6811](https://datatracker.ietf.org/doc/html/rfc6811) BGP 前缀源验证
+- [RFC 6996](https://www.rfc-editor.org/rfc/rfc6996.html) 为私有用途保留自治系统（AS）
+- [RFC 9234](https://datatracker.ietf.org/doc/rfc9234/) 在 UPDATE 和 OPEN 消息中使用角色进行路由泄漏预防和检测
+- [RFC 5549](https://datatracker.ietf.org/doc/html/rfc5549) 使用 IPv6 下一跳通告 IPv4 网络层可达信息

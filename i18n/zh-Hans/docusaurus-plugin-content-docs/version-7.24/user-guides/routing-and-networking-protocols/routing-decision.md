@@ -1,14 +1,15 @@
 ---
-title: "Routing Decision"
-description: 'Routing decision in MikroTik RouterOS involves selecting paths for packet transmission using FIB and RIB tables, managing connected networks, default routes, and hardware offloading for efficient packet forwarding.'
+title: "路由决策"
+description: "在 MikroTik RouterOS 中，路由决策涉及使用 FIB 和 RIB 表为数据包传输选择路径，管理直连网络、默认路由以及硬件卸载，从而实现高效的数据包转发。"
 tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/routing-decision
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:45:15.804Z"
+translated_at: "2026-12-14T01:15:24.423Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "路由决策"
 ---
 
 路由是在网络中为将数据包从一台主机移动到另一台主机而选择路径的过程。路径选择也称为路由决策，它依赖于路由信息表。该表包含路由条目，每个条目指定一个目的地以及用于到达该目的地的下一跳。当数据包从一个网段传递到另一个网段时，就发生一次*跳*。
@@ -315,23 +316,23 @@ FIB（Forwarding Information Base，转发信息库）包含数据包转发所�
 
 当转发决策使用额外信息（例如数据包的源地址）时，称为**策略路由**。策略路由通过一组策略路由规则实现，这些规则根据数据包的目的地址、源地址、源接口和路由标记（可由防火墙 Mangle 规则修改）选择不同的路由表。
 
-### Routing table lookup
+### 路由表查找 {#routing-table-lookup}
 
-FIB uses the following information from the packet to determine its destination:
+FIB 使用数据包中的以下信息来确定其目的地：
 
-* source address
-* destination address
-* source interface
-* routing mark
+* 源地址
+* 目的地址
+* 源接口
+* 路由标记
 
-Possible routing decisions are:
+可能的路由决策包括：
 
-* receive packet locally
-* discard the packet (either silently or by sending an ICMP message to the sender of the packet)
-* send the packet to a specific IP address on a specific interface
+* 本地接收数据包
+* 丢弃该数据包（可以静默丢弃，也可以向发送方发送 ICMP 消息）
+* 将数据包发送到特定接口上的特定 IP 地址
 
-Routing decision actions are determined by policy rules defined in [/routing/settings](/docs/cli-reference/routing/settings) via the `policy-rules` parameter.  
-By default:
+路由决策操作由 [/routing/settings](/docs/cli-reference/routing/settings) 中通过 `policy-rules` 参数定义的策略规则决定。  
+默认情况下：
 
 ```ros
 [admin@CCR2004_2S+_107] /routing/settings> print 
@@ -347,16 +348,16 @@ By default:
                                main  
  ```
 
-* Look up the destination in the routing table marked by mangle rule.
-* If interface belongs to a VRF or packet was steered to a VRF, then try to lookup in the VRF table.
-* If VRF lookup fails reject the packet.
-* Check that the packet has to be locally delivered (the destination address is the address of the router).
-* process user defined [routing rules](/docs/cli-reference/routing/rule) (from "user" chain)
-* Look up the destination in the `main` routing table.
+* 在由 Mangle 规则标记的路由表中查找目标地址。
+* 如果接口属于 VRF，或者数据包被引导到 VRF，则尝试在 VRF 表中查找。
+* 如果 VRF 查找失败，则拒绝该数据包。
+* 检查数据包是否必须本地递送（目标地址为路由器的地址）。
+* 处理用户定义的 [路由规则](/docs/cli-reference/routing/rule)（来自 “user” 链）
+* 在 `main` 路由表中查找目标地址。
 
-Depending on the complexity of required tasks, you can change the order of default rules or fine tune the setup by adding your custom rules.
+根据所需任务的复杂程度，可以更改默认规则的顺序，或通过添加自定义规则来微调设置。
 
-For example, if destination 1.2.3.4 must be resolved only in the `other_table` and additionaly you intend to use mangle, then add your routing rule and move mangle action below your custom rule:
+例如，如果目标地址 1.2.3.4 只能在 `other_table` 中解析，并且你还打算使用 mangle，那么请添加路由规则，并将 mangle 动作移到自定义规则下方：
 
 ```ros
 [admin@r1] /routing/settings> set policy-rules=vrf-lookup,vrf-unreach,local,user,mangle,main
@@ -366,22 +367,22 @@ Flags: X - disabled, I - inactive; * - default
  0    dst-address=1.2.3.4 action=lookup-only-in-table table=other_table 
  ```
 
-If a rule has action:
+如果规则具有以下动作：
 
-* `drop` or `unreachable`, then it is returned as a result of the routing decision process.
-* `lookup` then the destination address of the packet is looked up in the routing table that is specified in the rule. If the lookup fails (no route matches the destination address of the packet), then FIB proceeds to the next rule.
-* `lookup-only-in-table` is similar to `lookup` except that lookup fails if none of the routes in the table matches the packet.
+* `drop` 或 `unreachable`：将其作为路由决策过程的结果返回。
+* `lookup`：在规则指定的路由表中查找数据包的目标地址。如果查找失败（没有路由匹配数据包的目标地址），则 FIB 继续处理下一条规则。
+* `lookup-only-in-table`：与 `lookup` 类似，区别在于如果表中没有任何路由匹配该数据包，则查找失败。
 
 Otherwise:
 
-* If the type of the route is blackhole, then return this action as the routing decision result.
-* If this is a connected route or route with an interface as the gateway value, then return this interface and the destination address of the packet as the routing decision result.
-* If this route has an IP address as the value of the gateway, then return this address and associated interface as the routing decision result.
-* If this route has multiple values of nexthop, then pick one of them in a round-robin fashion based on configured [hash policy](#multipath-ecmp-routes).
+* 如果路由类型为 blackhole，则将该动作作为路由决策结果返回。
+* 如果这是 connected 路由，或网关值为接口的路由，则将该接口和数据包的目标地址作为路由决策结果返回。
+* 如果该路由的网关值为 IP 地址，则将该地址和关联接口作为路由决策结果返回。
+* 如果该路由有多个 nexthop 值，则根据配置的 [哈希策略](#multipath-ecmp-routes) 以轮询方式选择其中一个。
 
-Keep in mind that setting an interface as a gateway for static routes in general is not a good idea. Interface gateways are useful only in two scenarios:
+通常不建议将接口设置为静态路由的网关。接口网关仅适用于两种场景：
 
-* on point-to-point type interfaces;
-* on interfaces where the destination address is directly connected.
+* 点对点类型的接口；
+* 目的地址为直连地址的接口。
 
-If the routing decision returns an interface and the destination address of the packet as the result on a broadcast network, the router will try to resolve the packet's destination address over the interface by sending ARP probes. If none of the hosts in the same broadcast domain has the IP address, forwarding will fail, so such gateways cannot be used to route packets whose destination is multiple hops away.
+如果路由决策返回一个接口以及数据包的目的地址（在广播网络中），路由器会尝试通过该接口发送 ARP 探测来解析数据包的目的地址。如果同一广播域内没有任何主机拥有该 IP 地址，转发就会失败，因此此类网关无法用于路由目的地址位于多跳之外的数据包。
