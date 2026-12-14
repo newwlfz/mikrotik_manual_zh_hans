@@ -1,39 +1,39 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T170425Z-8e0e7c",
- "started_at": "2026-12-14T17:04:25.859Z",
- "started_ms": 1797267865859,
+ "run_id": "20261214T173729Z-43b320",
+ "started_at": "2026-12-14T17:37:29.678Z",
+ "started_ms": 1797269849678,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797269365859,
- "deadline": "2026-12-14T17:29:25.859Z",
+ "deadline_ms": 1797271349678,
+ "deadline": "2026-12-14T18:02:29.678Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T17:28:46.912Z",
- "stopped_ms": 1797269326912,
- "elapsed_ms": 1461053,
- "headroom_ms": 38947,
+ "finished_at": "2026-12-14T18:01:42.553Z",
+ "stopped_ms": 1797271302553,
+ "elapsed_ms": 1452875,
+ "headroom_ms": 47125,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "page_index": 37
+  "file_rel": "cli-reference/caps-man/rates.md",
+  "page_index": 58
  },
  "completed": [
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
@@ -45,27 +45,48 @@
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
+  "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/virtual-private-networks/pppoe.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
-  "docs-7.25/cli-reference/caps-man/access-list.md",
-  "docs-7.25/cli-reference/caps-man/actual-interface-configuration.md",
-  "docs-7.25/cli-reference/caps-man/channel.md",
+  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.25/cli-reference/caps-man/configuration.md",
+  "docs-7.25/cli-reference/caps-man/datapath.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
+  "docs-7.25/cli-reference/caps-man/interface/possible-channels.md",
+  "docs-7.25/cli-reference/caps-man/interface/reselect-channel.md",
+  "docs-7.25/cli-reference/caps-man/interface/scan.md",
+  "docs-7.25/cli-reference/caps-man/interface.md",
+  "docs-7.25/cli-reference/caps-man/manager/interface.md",
+  "docs-7.25/cli-reference/caps-man/manager.md",
+  "docs-7.25/cli-reference/caps-man/interface/hw-info.md",
+  "docs-7.25/cli-reference/caps-man/provisioning.md",
+  "docs-7.25/cli-reference/caps-man/radio/provision.md",
+  "docs-7.25/cli-reference/caps-man/radio.md",
+  "docs-7.25/cli-reference/caps-man/radio/hw-info.md",
+  "docs-7.25/cli-reference/caps-man/registration-table.md",
+  "docs-7.25/cli-reference/caps-man/remote-cap/provision.md",
+  "docs-7.25/cli-reference/caps-man/remote-cap/set-identity.md",
+  "docs-7.25/cli-reference/caps-man/remote-cap/upgrade.md",
+  "docs-7.25/cli-reference/caps-man/remote-cap.md",
+  "docs-7.25/cli-reference/caps-man/security.md",
+  "docs-7.25/cli-reference/certificate/acme-renew.md",
+  "docs-7.25/cli-reference/certificate/add-acme.md",
+  "docs-7.25/cli-reference/certificate/add-scep.md",
+  "docs-7.25/cli-reference/certificate/builtin.md",
+  "docs-7.25/cli-reference/certificate/card-reinstall.md",
+  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
+  "docs-7.25/cli-reference/caps-man/rates.md"
  ],
- "completed_pages": 37,
+ "completed_pages": 58,
  "pending": {
-  "blocks": 47965,
+  "blocks": 47939,
   "titles": 927,
   "labels": 221,
   "descriptions": 712,
-  "pages": 3343,
-  "units": 49825,
+  "pages": 3318,
+  "units": 49799,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -74,7 +95,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 14232,
+    "blocks": 14206,
     "titles": 233,
     "sidebar_labels": 219,
     "descriptions": 325
@@ -12237,206 +12258,6 @@
     "blocks": 302,
     "title": true,
     "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/datapath.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/interface/hw-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/interface/possible-channels.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/interface/reselect-channel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/interface/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/manager/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/manager.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/provisioning.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/radio/hw-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/radio/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/radio.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/rates.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/registration-table.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/remote-cap/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/remote-cap/set-identity.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/remote-cap/upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/remote-cap.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/security.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/acme-renew.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/add-acme.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/add-scep.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/builtin.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/card-reinstall.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
     "description": false
    },
    {
@@ -26860,26 +26681,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 650,
-  "shard_entries": 17249,
-  "merged_entries": 17109
+  "shard_files": 655,
+  "shard_entries": 17275,
+  "merged_entries": 17135
  },
  "counts": {
-  "translated": 106,
-  "llm_translated": 1,
-  "tm_reused": 105,
+  "translated": 128,
+  "llm_translated": 5,
+  "tm_reused": 123,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T163239Z-a98557",
+  "run_id": "20261214T170425Z-8e0e7c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T16:32:39.981Z",
-  "finished_at": "2026-12-14T16:56:53.828Z",
+  "started_at": "2026-12-14T17:04:25.859Z",
+  "finished_at": "2026-12-14T17:28:46.912Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 186,
-  "tm_merged_entries": 17105
+  "translated": 106,
+  "tm_merged_entries": 17109
  }
 }
