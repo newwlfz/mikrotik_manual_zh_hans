@@ -7,7 +7,7 @@ tags:
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/ipsec
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:59:31.160Z"
+translated_at: "2026-12-14T03:30:40.001Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -192,372 +192,372 @@ RouterOS ESP 支持各种加密和认证算法。
 
 ### 硬件加速 {#hardware-acceleration}
 
-Hardware acceleration allows performing a faster encryption process by using a built-in encryption engine inside the CPU.
+硬件加速通过使用 CPU 内置的加密引擎，加快加密处理速度。
 
-A list of devices with hardware acceleration is available [here](https://mikrotik.com/products?filter&s=c&f=%5B%22ipsec%22%5D)
+支持硬件加速的设备列表见[此处](https://mikrotik.com/products?filter&s=c&f=%5B%22ipsec%22%5D)
 
 <WideTable>
 
-| CPU | DES and 3DES |  |  |  | AES-CBC |  |  |  | AES-CTR |  |  |  | AES-GCM |  |  |  |
+| CPU | DES 和 3DES |  |  |  | AES-CBC |  |  |  | AES-CTR |  |  |  | AES-GCM |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 |  | MD5 | SHA1 | SHA256 | SHA512 | MD5 | SHA1 | SHA256 | SHA512 | MD5 | SHA1 | SHA256 | SHA512 | MD5 | SHA1 | SHA256 | SHA512 |
-| 88F7040 | no | yes | yes | yes | no | yes | yes | yes | no | yes | yes | yes | no | yes | yes | yes |
-| AL21400 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| AL32400 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| AL52400 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| AL73400 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| IPQ-4018 / IPQ-4019 | no | yes | yes | no | no | yes\* | yes\* | no | no | yes\* | yes\* | no | no | no | no | no |
-| IPQ-5018 | yes | yes | yes | no | yes | yes | yes | no | yes | yes | yes | no | no | no | no | no |
-| IPQ-6010 | no | no | no | no | no | yes | yes | yes | no | yes | yes | yes | no | yes | yes | yes |
-| IPQ-8064 | no | yes | yes | no | no | yes\* | yes\* | no | no | yes\* | yes\* | no | no | no | no | no |
-| IPQ-8072 | no | no | no | no | no | yes | yes | yes | no | yes | yes | yes | no | yes | yes | yes |
-| MT7621A | yes\*\*\*\* | yes\*\*\*\* | yes\*\*\*\* | no | yes | yes | yes | no | no | no | no | no | no | no | no | no |
-| EN7562CT | yes\*\*\*\* | yes\*\*\*\* | yes\*\*\*\* | no | yes | yes | yes | no | yes | yes | yes | no | no | no | no | no |
-| P1023NSN5CFB | no | no | no | no | yes\*\* | yes\*\* | yes\*\* | yes\*\* | no | no | no | no | no | no | no | no |
-| P202ASSE2KFB | yes | yes | yes | no | yes | yes | yes | yes | no | no | no | no | no | no | no | no |
-| PPC460GT | no | no | no | no | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | no | no | no | no |
-| TLR4 (TILE) | yes | yes | yes | no | yes | yes | yes | no | yes | yes | yes | no | no | no | no | no |
-| x86 (AES-NI) | no | no | no | no | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* | yes\*\*\* |
+| 88F7040 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 |
+| AL21400 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 |
+| AL32400 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 |
+| AL52400 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 |
+| AL73400 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 | 是 |
+| IPQ-4018 / IPQ-4019 | 否 | 是 | 是 | 否 | 否 | 是\* | 是\* | 否 | 否 | 是\* | 是\* | 否 | 否 | 否 | 否 | 否 |
+| IPQ-5018 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 否 | 否 | 否 | 否 |
+| IPQ-6010 | 否 | 否 | 否 | 否 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 |
+| IPQ-8064 | 否 | 是 | 是 | 否 | 否 | 是\* | 是\* | 否 | 否 | 是\* | 是\* | 否 | 否 | 否 | 否 | 否 |
+| IPQ-8072 | 否 | 否 | 否 | 否 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 |
+| MT7621A | 是\*\*\*\* | 是\*\*\*\* | 是\*\*\*\* | 否 | 是 | 是 | 是 | 否 | 否 | 否 | 否 | 否 | 否 | 否 | 否 | 否 |
+| EN7562CT | 是\*\*\*\* | 是\*\*\*\* | 是\*\*\*\* | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 否 | 否 | 否 | 否 |
+| P1023NSN5CFB | 否 | 否 | 否 | 否 | 是\*\* | 是\*\* | 是\*\* | 是\*\* | 否 | 否 | 否 | 否 | 否 | 否 | 否 | 否 |
+| P202ASSE2KFB | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 是 | 否 | 否 | 否 | 否 | 否 | 否 | 否 | 否 |
+| PPC460GT | 否 | 否 | 否 | 否 | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 否 | 否 | 否 | 否 |
+| TLR4 (TILE) | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 否 | 否 | 否 | 否 |
+| x86 (AES-NI) | 否 | 否 | 否 | 否 | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* | 是\*\*\* |
 
 </WideTable>
 
-\* supported only for 128 bit and 256 bit key sizes
+\* 仅支持 128 位和 256 位密钥长度。
 
-\*\* Only manufactured since 2016, serial numbers that begin with numbers 5 and 7
+\*\* 仅限 2016 年起生产的设备，即序列号以数字 5 和 7 开头的设备
 
-\*\*\* AES-CBC and AES-CTR encryption only is accelerated, hashing done in software
+\*\*\* 仅加速 AES-CBC 和 AES-CTR 加密，哈希运算由软件完成
 
-\*\*\*\* DES is not supported, only 3DES and/or AES-CBC
+\*\*\*\* 不支持 DES，仅支持 3DES 和/或 AES-CBC
 
-IPsec throughput results of various encryption and hash algorithm combinations are published on the [MikroTik products page](https://mikrotik.com/products).
+各种加密与哈希算法组合的 IPsec 吞吐量结果发布在 [MikroTik 产品页面](https://mikrotik.com/products) 上。
 
 ## Policies
 
-The policy table is used to determine whether security settings should be applied to a packet.
+策略表用于确定是否应将安全设置应用于数据包。
 
-## Properties
+## 属性 {#properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **action** (*discard \| encrypt \| none*; Default: **encrypt**) | Specifies what to do with the packet matched by the policy.<ul><li>none - pass the packet unchanged.</li><li>discard - drop the packet.</li><li>encrypt - apply transformations specified in this policy and its SA.</li></ul> |
-| **comment** (*string*; Default: ) | Short description of the policy. |
-| **disabled** (*yes \| no*; Default: **no**) | Whether a policy is used to match packets. |
-| **dst-address** (*IP/IPv6 prefix*; Default: **0.0.0.0/32**) | Destination address to be matched in packets. Applicable when tunnel mode (tunnel=yes) or template (template=yes) is used. |
-| **dst-port** (*integer:0..65535 \| any*; Default: **any**) | Destination port to be matched in packets. If set to any all ports will be matched. |
-| **group** (*string*; Default: **default**) | Name of the policy group to which this template is assigned. |
-| **ipsec-protocols** (*ah \| esp*; Default: **esp**) | Specifies what combination of Authentication Header and Encapsulating Security Payload protocols you want to apply to matched traffic. |
-| **level** (*require \| unique \| use*; Default: **require**) | Specifies what to do if some of the SAs for this policy cannot be found:<ul><li>use - skip this transform, do not drop the packet, and do not acquire SA from IKE daemon;</li><li>require - drop the packet and acquire SA;</li><li>unique - drop the packet and acquire a unique SA that is only used with this particular policy. It is used in setups where multiple clients can sit behind one public IP address (clients behind NAT).</li></ul> |
-| **peer** (*string*; Default: ) | Name of the peer on which the policy applies. |
-| **proposal** (*string*; Default: **default**) | Name of the proposal template that will be sent by IKE daemon to establish SAs for this policy. |
-| **protocol** (*all \| egp \| ggp\| icmp \| igmp \| ...*; Default: **all**) | IP packet protocol to match. |
-| **src-address** (*ip/ipv6 prefix*; Default: **0.0.0.0/32**) | Source address to be matched in packets. Applicable when tunnel mode (tunnel=yes) or template (template=yes) is used. |
-| **src-port** (*any \| integer:0..65535*; Default: **any**) | Source port to be matched in packets. If set to any all ports will be matched. |
-| **template** (*yes \| no*; Default: **no**) | Creates a template and assigns it to a specified policy group. Following parameters are used by template: <br/><ul><li>group - name of the policy group to which this template is assigned;</li><li>src-address, dst-address - Requested subnet must match in both directions(for example 0.0.0.0/0 to allow all);</li><li>protocol - protocol to match, if set to all, then any protocol is accepted;</li><li>proposal - SA parameters used for this template;</li><li>level - useful when unique is required in setups with multiple clients behind NAT.</li></ul> |
-| **tunnel** (*yes \| no*; Default: **no**) | Specifies whether to use tunnel mode. |
+| **action** (*discard \| encrypt \| none*; Default: **encrypt**) | 指定对策略所匹配的数据包执行的操作。<ul><li>none - 原样放行数据包。</li><li>discard - 丢弃数据包。</li><li>encrypt - 应用此策略及其 SA 中指定的转换。</li></ul> |
+| **comment** (*string*; Default: ) | 策略的简短说明。 |
+| **disabled** (*yes \| no*; Default: **no**) | 策略是否用于匹配数据包。 |
+| **dst-address** (*IP/IPv6 prefix*; Default: **0.0.0.0/32**) | 数据包中要匹配的目标地址。在隧道模式（tunnel=yes）或模板（template=yes）下适用。 |
+| **dst-port** (*integer:0..65535 \| any*; Default: **any**) | 数据包中要匹配的目标端口。若设为 any，则匹配所有端口。 |
+| **group** (*string*; Default: **default**) | 此模板所属策略组的名称。 |
+| **ipsec-protocols** (*ah \| esp*; Default: **esp**) | 指定对匹配的流量应用 Authentication Header 和 Encapsulating Security Payload 协议的哪种组合。 |
+| **level** (*require \| unique \| use*; Default: **require**) | 指定当找不到此策略的部分 SA 时应执行的操作：<ul><li>use - 跳过此转换，不丢弃数据包，也不从 IKE 守护进程获取 SA；</li><li>require - 丢弃数据包并获取 SA；</li><li>unique - 丢弃数据包并获取一个仅用于此特定策略的唯一 SA。当多个客户端位于同一公网 IP 地址之后（NAT 后的客户端）时使用。</li></ul> |
+| **peer** (*string*; Default: ) | 此策略所应用的 peer 名称。 |
+| **proposal** (*string*; Default: **default**) | IKE 守护进程为建立此策略的 SA 而发送的 proposal 模板名称。 |
+| **protocol** (*all \| egp \| ggp\| icmp \| igmp \| ...*; Default: **all**) | 要匹配的 IP 数据包协议。 |
+| **src-address** (*ip/ipv6 prefix*; Default: **0.0.0.0/32**) | 数据包中要匹配的源地址。在隧道模式（tunnel=yes）或模板（template=yes）下适用。 |
+| **src-port** (*any \| integer:0..65535*; Default: **any**) | 数据包中要匹配的源端口。若设为 any，则匹配所有端口。 |
+| **template** (*yes \| no*; Default: **no**) | 创建模板并将其分配给指定的策略组。模板使用以下参数： <br/><ul><li>group - 此模板所属策略组的名称；</li><li>src-address、dst-address - 请求的子网必须在两个方向上均匹配（例如 0.0.0.0/0 表示允许全部）；</li><li>protocol - 要匹配的协议，若设为 all，则接受任何协议；</li><li>proposal - 此模板使用的 SA 参数；</li><li>level - 在多个客户端位于 NAT 之后的场景中需要 unique 时很有用。</li></ul> |
+| **tunnel** (*yes \| no*; Default: **no**) | 指定是否使用隧道模式。 |
 
-## Read-only properties
+## 只读属性 {#read-only-properties}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **active** (*yes \| no*) | Whether this policy is currently in use. |
-| **default** (*yes \| no*) | Whether this is a default system entry. |
-| **dynamic** (*yes \| no*) | Whether this is a dynamically added or generated entry. |
-| **invalid** (*yes \| no*) | Whether this policy is invalid - the possible cause is a duplicate policy with the same src-address and dst-address. |
-| **ph2-count** (*integer*) | A number of active phase 2 sessions associated with the policy. |
-| **ph2-state** (*expired \| no-phase2 \| established*) | Indication of the progress of key establishment. |
-| **sa-dst-address** (*ip/ipv6 address*; Default: **::**) | SA destination IP/IPv6 address (remote peer). |
-| **sa-src-address** (*ip/ipv6 address*; Default: **::**) | SA source IP/IPv6 address (local peer). |
+| **active** (*yes \| no*) | 该策略当前是否处于使用状态。 |
+| **default** (*yes \| no*) | 是否为默认系统条目。 |
+| **dynamic** (*yes \| no*) | 是否为动态添加或生成的条目。 |
+| **invalid** (*yes \| no*) | 该策略是否无效，可能原因是存在具有相同 src-address 和 dst-address 的重复策略。 |
+| **ph2-count** (*integer*) | 与该策略关联的活跃第 2 阶段会话数。 |
+| **ph2-state** (*expired \| no-phase2 \| established*) | 密钥建立进度的指示。 |
+| **sa-dst-address** (*ip/ipv6 address*; 默认值：**::**) | SA 目的 IP/IPv6 地址（远程对等体）。 |
+| **sa-src-address** (*ip/ipv6 address*; 默认值：**::**) | SA 源 IP/IPv6 地址（本地对等体）。 |
 
 :::info
-Policy order is important. It works similarly to firewall filters where policies are executed from top to bottom (priority parameter is removed).
+策略顺序很重要。其工作方式类似于防火墙过滤器：策略从上到下执行（priority 参数已被移除）。
 
-All packets are IPIP encapsulated in tunnel mode, and their new IP header's src-address and dst-address are set to sa-src-address and sa-dst-address values of this policy. If you do not use tunnel mode (i.e., you use transport mode), then only packets whose source and destination addresses are the same as sa-src-address and sa-dst-address can be processed by this policy. Transport mode can only work with packets that originate at and are destined for IPsec peers (hosts that established security associations). To encrypt traffic between networks (or a network and a host) you have to use tunnel mode.
+在隧道模式下，所有数据包都会进行 IPIP 封装，其新的 IP 头中的 src-address 和 dst-address 会被设置为该策略的 sa-src-address 和 sa-dst-address 值。如果不使用隧道模式（即使用传输模式），则只有源地址和目的地址分别与 sa-src-address 和 sa-dst-address 相同的数据包才能由该策略处理。传输模式只能处理由 IPsec 对等体（即建立了安全关联的主机）发起并以其为目的地的数据包。要加密网络之间（或网络与主机之间）的流量，必须使用隧道模式。
 :::
 
-### Statistics
+### 统计信息 {#statistics}
 
-This menu shows various IPsec statistics and errors.
+此菜单显示各种 IPsec 统计信息和错误。
 
-#### Read-only properties
+#### 只读属性 {#read-only-properties-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **in-errors** (*integer*) | All inbound errors that are not matched by other counters. |
-| **in-buffer-errors** (*integer*) | No free buffer. |
-| **in-header-errors** (*integer*) | Header error. |
-| **in-no-states** (*integer*) | No state is found i.e., either inbound SPI, address, or IPsec protocol at SA is wrong. |
-| **in-state-protocol-errors** (*integer*) | Transformation protocol-specific error, for example, SA key is wrong or hardware accelerator is unable to handle the number of packets. |
-| **in-state-mode-errors** (*integer*) | Transformation mode-specific error. |
-| **in-state-sequence-errors** (*integer*) | A sequence number is out of a window. |
-| **in-state-expired** (*integer*) | The state is expired. |
-| **in-state-mismatches** (*integer*) | The state has a mismatched option, for example, the UDP encapsulation type is mismatched. |
-| **in-state-invalid** (*integer*) | The state is invalid. |
-| **in-template-mismatches** (*integer*) | No matching template for states, e.g., inbound SAs are correct but the SP rule is wrong. A possible cause is a mismatched sa-source or sa-destination address. |
-| **in-no-policies** (*integer*) | No policy is found for states, e.g., inbound SAs are correct but no SP is found. |
-| **in-policy-blocked** (*integer*) | Policy discards. |
-| **in-policy-errors** (*integer*) | Policy errors. |
-| **out-errors** (*integer*) | All outbound errors that are not matched by other counters. |
-| **out-bundle-errors** (*integer*) | Bundle generation error. |
-| **out-bundle-check-errors** (*integer*) | Bundle check error. |
-| **out-no-states** (*integer*) | No state is found. |
-| **out-state-protocol-errors** (*integer*) | Transformation protocol-specific error. |
-| **out-state-mode-errors** (*integer*) | Transformation mode-specific error. |
-| **out-state-sequence-errors** (*integer*) | Sequence errors, for example, sequence number overflow. |
-| **out-state-expired** (*integer*) | The state is expired. |
-| **out-policy-blocked** (*integer*) | Policy discards. |
-| **out-policy-dead** (*integer*) | The policy is dead. |
-| **out-policy-errors** (*integer*) | Policy error. |
+| **in-errors**（*整数*） | 所有未被其他计数器统计的入站错误。 |
+| **in-buffer-errors**（*整数*） | 无空闲缓冲区。 |
+| **in-header-errors**（*整数*） | 头部错误。 |
+| **in-no-states**（*整数*） | 未找到状态，即入站 SPI、地址或 SA 上的 IPsec 协议有误。 |
+| **in-state-protocol-errors**（*整数*） | 转换协议特定的错误，例如 SA 密钥错误或硬件加速器无法处理该数量的数据包。 |
+| **in-state-mode-errors**（*整数*） | 转换模式特定的错误。 |
+| **in-state-sequence-errors**（*整数*） | 序列号超出窗口范围。 |
+| **in-state-expired**（*整数*） | 状态已过期。 |
+| **in-state-mismatches**（*整数*） | 状态存在不匹配的选项，例如 UDP 封装类型不匹配。 |
+| **in-state-invalid**（*整数*） | 状态无效。 |
+| **in-template-mismatches**（*整数*） | 未找到与状态匹配的模板，例如入站 SA 正确，但 SP 规则错误。可能的原因是 sa-source 或 sa-destination 地址不匹配。 |
+| **in-no-policies**（*整数*） | 未找到与状态匹配的策略，例如入站 SA 正确，但未找到 SP。 |
+| **in-policy-blocked**（*整数*） | 策略丢弃。 |
+| **in-policy-errors**（*整数*） | 策略错误。 |
+| **out-errors**（*整数*） | 所有未被其他计数器统计的出站错误。 |
+| **out-bundle-errors**（*整数*） | 捆绑包生成错误。 |
+| **out-bundle-check-errors**（*整数*） | 捆绑包检查错误。 |
+| **out-no-states**（*整数*） | 未找到状态。 |
+| **out-state-protocol-errors**（*整数*） | 转换协议特定的错误。 |
+| **out-state-mode-errors**（*整数*） | 转换模式特定的错误。 |
+| **out-state-sequence-errors**（*整数*） | 序列错误，例如序列号溢出。 |
+| **out-state-expired**（*整数*） | 状态已过期。 |
+| **out-policy-blocked**（*整数*） | 策略丢弃。 |
+| **out-policy-dead**（*整数*） | 策略已失效。 |
+| **out-policy-errors**（*整数*） | 策略错误。 |
 
 ## Proposals
 
-Proposal information that will be sent by IKE daemons to establish SAs for certain policies.
+IKE 守护进程为特定策略建立 SA 时将发送的提议信息。
 
-### Properties
+### 属性 {#properties-1}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **auth-algorithms** (*md5\|null\|sha1\|sha256\|sha512*; Default: **sha1**) | Allowed algorithms for authorization. SHA (Secure Hash Algorithm) is stronger but slower. MD5 uses a 128-bit key, SHA1 uses a 160-bit key. |
-| **comment** (*string*; Default: ) |  |
-| **disabled** (*yes \| no*; Default: **no**) | Whether an item is disabled. |
-| **enc-algorithms** (*null\|des\|3des\|aes-128-cbc\|aes-128-ctr\|aes-128-gcm\|aes-192-cbc\|aes-192-ctr\|aes-192-gcm\|aes-256-cbc\|aes-256-ctr\|aes-256-gcm\|blowfish\|camellia-128\|camellia-192\|camellia-256\|twofish*; Default: **aes-256-cbc,aes-192-cbc,aes-128-cbc**) | Allowed algorithms and key lengths to use for SAs. |
-| **lifetime** (*time*; Default: **30m**) | How long to use SA before throwing it out. |
-| **name** (*string*; Default: ) |  |
-| **pfs-group** (*ecp256 \| ecp384 \| ecp521 \| modp768 \| modp1024 \| modp1536 \| modp2048 \| modp3072 \| modp4096 \| modp6144 \| modp8192 \| none*; Default: **modp1024**) | The Diffie-Hellman group used for Perfect Forward Secrecy. |
+| **auth-algorithms** (*md5\|null\|sha1\|sha256\|sha512*; 默认值：**sha1**) | 授权允许使用的算法。SHA（安全哈希算法）更强但更慢。MD5 使用 128 位密钥，SHA1 使用 160 位密钥。 |
+| **comment** (*string*; 默认值： ) |  |
+| **disabled** (*yes \| no*; 默认值：**no**) | 该项是否已禁用。 |
+| **enc-algorithms** (*null\|des\|3des\|aes-128-cbc\|aes-128-ctr\|aes-128-gcm\|aes-192-cbc\|aes-192-ctr\|aes-192-gcm\|aes-256-cbc\|aes-256-ctr\|aes-256-gcm\|blowfish\|camellia-128\|camellia-192\|camellia-256\|twofish*; 默认值：**aes-256-cbc,aes-192-cbc,aes-128-cbc**) | SA 允许使用的算法和密钥长度。 |
+| **lifetime** (*time*; 默认值：**30m**) | SA 使用多长时间后丢弃。 |
+| **name** (*string*; 默认值： ) |  |
+| **pfs-group** (*ecp256 \| ecp384 \| ecp521 \| modp768 \| modp1024 \| modp1536 \| modp2048 \| modp3072 \| modp4096 \| modp6144 \| modp8192 \| none*; 默认值：**modp1024**) | 用于完美前向保密的 Diffie-Hellman 组。 |
 
-### Read-only properties
+### 只读属性 {#read-only-properties-2}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **default** (*yes \| no*) | Whether this is a default system entry. |
+| **default** (*yes \| no*) | 是否为默认系统条目。 |
 
 ## Groups
 
-In this menu, it is possible to create additional policy groups used by policy templates.
+在此菜单中，可以创建供策略模板使用的其他策略组。
 
-### Properties
+### 属性 {#properties-2}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **name** (*string*; Default: ) |  |
 | **comment** (*string*; Default: ) |  |
 
 ## Peers
 
-Peer configuration settings are used to establish connections between IKE daemons. This connection then will be used to negotiate keys and algorithms for SAs. Exchange mode is the only unique identifier between the peers, meaning that there can be multiple peer configurations with the same remote-address as long as a different exchange-mode is used.
+对等体配置设置用于在 IKE 守护进程之间建立连接。随后该连接将用于为 SA 协商密钥和算法。Exchange mode 是对等体之间唯一的标识符，这意味着只要使用不同的 exchange-mode，就可以存在多个 remote-address 相同的对等体配置。
 
-## Properties
+## 属性 {#properties-3}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (*IP/IPv6 Prefix*; Default: **0.0.0.0/0**) | If the remote peer's address matches this prefix, then the peer configuration is used in authentication and establishment of **Phase 1**. If several peer's addresses match several configuration entries, the most specific one (i.e. the one with the largest netmask) will be used. |
-| **comment** (*string*; Default: ) | Short description of the peer. |
-| **disabled** (*yes \| no*; Default: **no**) | Whether the peer is used to match remote peer's prefix. |
-| **exchange-mode** (*aggressive \| base \| main \| ike2*; Default: **main**) | Different ISAKMP phase 1 exchange modes according to RFC [2408](https://datatracker.ietf.org/doc/html/rfc2408#section-4.1). The **main** mode relaxes rfc2409 section 5.4, to allow pre-shared-key authentication in the main mode. ike2 mode enables Ikev2 RFC 7296. Parameters that are ignored by IKEv2 proposal-check, compatibility-options, lifebytes, dpd-maximum-failures, nat-traversal. |
-| **local-address** (*IP/IPv6 Address*; Default: ) | Router's local address on which Phase 1 should be bound to. |
-| **name** (*string*; Default: ) |  |
-| **passive** (*yes \| no*; Default: **no**) | When a passive mode is enabled will wait for a remote peer to initiate an IKE connection. The enabled passive mode also indicates that the peer is an xauth responder, and disabled passive mode - xauth initiator. When a passive mode is a disabled peer will try to establish not only phase1 but also phase2 automatically, if policies are configured or created during the phase1. |
-| **port** (*integer:0..65535*; Default: **500**) | Communication port used (when a router is an initiator) to connect to the remote peer in cases where remote peer uses the non-default port. |
-| **profile** (*string*; Default: **default**) | Name of the profile template that will be used during IKE negotiation. |
-| **send-initial-contact** (*yes \| no*; Default: **yes**) | Specifies whether to send an "initial contact" IKE packet or wait for the remote side, this packet should trigger the removal of old peer SAs for the current source address. Usually, in road warrior setups clients are initiators and this parameter should be set to no. Initial contact is not sent if modecfg or xauth is enabled for ikev1. |
+| **address** (*IP/IPv6 Prefix*; 默认值：**0.0.0.0/0**) | 如果远端对等体的地址与此前缀匹配，则使用该对等体配置进行身份验证并建立 **Phase 1**。如果多个对等体地址与多个配置项匹配，将使用最具体的一项（即网络掩码最长的一项）。 |
+| **comment** (*string*; 默认值：) | 对等体的简短描述。 |
+| **disabled** (*yes \| no*; 默认值：**no**) | 该对等体是否用于匹配远端对等体的前缀。 |
+| **exchange-mode** (*aggressive \| base \| main \| ike2*; 默认值：**main**) | 根据 RFC [2408](https://datatracker.ietf.org/doc/html/rfc2408#section-4.1) 定义的不同 ISAKMP Phase 1 交换模式。**main** 模式放宽了 RFC 2409 第 5.4 节的要求，以允许在 main 模式下进行预共享密钥身份验证。ike2 模式启用 IKEv2（RFC 7296）。被 IKEv2 忽略的参数：proposal-check、compatibility-options、lifebytes、dpd-maximum-failures、nat-traversal。 |
+| **local-address** (*IP/IPv6 Address*; 默认值：) | 路由器上用于绑定 Phase 1 的本地地址。 |
+| **name** (*string*; 默认值：) |  |
+| **passive** (*yes \| no*; 默认值：**no**) | 启用被动模式后，将等待远端对等体发起 IKE 连接。启用被动模式还表示该对等体是 xauth 响应方，而禁用被动模式则表示它是 xauth 发起方。禁用被动模式时，如果策略已配置或在 Phase 1 期间创建，对等体会尝试自动建立 Phase 1 以及 Phase 2。 |
+| **port** (*integer:0..65535*; 默认值：**500**) | 当远端对等体使用非默认端口时，用于（路由器作为发起方时）连接远端对等体的通信端口。 |
+| **profile** (*string*; 默认值：**default**) | 在 IKE 协商期间使用的 profile 模板名称。 |
+| **send-initial-contact** (*yes \| no*; 默认值：**yes**) | 指定是发送“initial contact”IKE 数据包，还是等待远端；该数据包应触发删除当前源地址的旧对等体 SA。通常在 road warrior 部署中，客户端是发起方，此参数应设置为 no。如果为 ikev1 启用了 modecfg 或 xauth，则不会发送 initial contact。 |
 
-## Read-only properties
+## 只读属性 {#read-only-properties-3}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **dynamic** (*yes \| no*) | Whether this is a dynamically added entry by a different service (e.g., L2TP). |
-| **responder** (*yes \| no*) | Whether this peer will act as a responder only (listen to incoming requests) and not initiate a connection. |
+| **dynamic** (*yes \| no*) | 该条目是否由其他服务（例如 L2TP）动态添加。 |
+| **responder** (*yes \| no*) | 该对端是否仅作为响应方（监听传入请求），而不主动发起连接。 |
 
 ### Profiles
 
-Profiles define a set of parameters that will be used for IKE negotiation during Phase 1. These parameters may be common with other peer configurations.
+配置文件定义了一组参数，这些参数将在第 1 阶段用于 IKE 协商。这些参数可能与其他对端配置共用。
 
-## Properties
+## 属性 {#properties-4}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **dh-group** (*modp768 \| modp1024  \| modp1536 \| modp2048 \| modp3072 \| modp4096 \| modp6144 \| modp8192 \| ecp256 \| ecp384 \| ecp521*; Default: **modp1024,modp2048**) | Diffie-Hellman group (cipher strength) |
-| **dpd-interval** (*time \| disable-dpd*; Default: **2m**) | Dead peer detection interval. If set to disable-dpd, dead peer detection will not be used. |
-| **dpd-maximum-failures** (*integer: 1..100*; Default: **5**) | Maximum count of failures until the peer is considered to be dead. Applicable if DPD is enabled. |
-| **enc-algorithm** (*3des \| aes-128 \| aes-192 \| aes-256 \| blowfish \| camellia-128 \| camellia-192 \| camellia-256 \| des*; Default: **aes-128**) | List of encryption algorithms that will be used by the peer. |
-| **hash-algorithm** (*md5 \| sha1 \| sha256 \| sha512*; Default: **sha1**) | Hashing algorithm. SHA (Secure Hash Algorithm) is stronger, but slower. MD5 uses a 128-bit key, sha1 uses a 160-bit key. |
-| **lifebytes** (*Integer: 0..4294967295*; Default: **0**) | Phase 1 lifebytes is used only as an administrative value which is added to the proposal. Used in cases where the remote peer requires a specific lifebytes value to establish phase 1. |
-| **lifetime** (*time*; Default: **1d**) | Phase 1 lifetime: specifies how long the SA will be valid. |
+| **dh-group** (*modp768 \| modp1024  \| modp1536 \| modp2048 \| modp3072 \| modp4096 \| modp6144 \| modp8192 \| ecp256 \| ecp384 \| ecp521*; Default: **modp1024,modp2048**) | Diffie-Hellman 组（加密强度） |
+| **dpd-interval** (*time \| disable-dpd*; Default: **2m**) | 对端失效检测间隔。若设置为 disable-dpd，则不使用对端失效检测。 |
+| **dpd-maximum-failures** (*integer: 1..100*; Default: **5**) | 在对端被判定为失效之前的最大失败次数。仅在启用 DPD 时适用。 |
+| **enc-algorithm** (*3des \| aes-128 \| aes-192 \| aes-256 \| blowfish \| camellia-128 \| camellia-192 \| camellia-256 \| des*; Default: **aes-128**) | 对端将使用的加密算法列表。 |
+| **hash-algorithm** (*md5 \| sha1 \| sha256 \| sha512*; Default: **sha1**) | 哈希算法。SHA（Secure Hash Algorithm）更强，但速度更慢。MD5 使用 128 位密钥，sha1 使用 160 位密钥。 |
+| **lifebytes** (*Integer: 0..4294967295*; Default: **0**) | 阶段 1 的 lifebytes 仅作为管理值使用，该值会被添加到提议中。适用于远程对端要求特定 lifebytes 值才能建立阶段 1 的情况。 |
+| **lifetime** (*time*; Default: **1d**) | 阶段 1 生命周期：指定 SA 的有效时长。 |
 | **name** (*string*; Default: ) |  |
-| **nat-traversal** (*yes \| no*; Default: **yes**) | Use Linux NAT-T mechanism to solve IPsec incompatibility with NAT routers between IPsec peers. This can only be used with the ESP protocol (AH is not supported by design, as it signs the complete packet, including the IP header, which is changed by NAT, rendering the AH signature invalid). The method encapsulates IPsec ESP traffic into UDP streams in order to overcome some minor issues that make ESP incompatible with NAT. |
-| **proposal-check** (*claim \| exact \| obey \| strict*; Default: **obey**) | Phase 2 lifetime check logic:<ul><li>claim - take the shortest of proposed and configured lifetimes and notify the initiator about it</li><li>exact - require lifetimes to be the same</li><li>obey - accept whatever is sent by an initiator</li><li>strict - if the proposed lifetime is longer than the default then reject the proposal otherwise accept a proposed lifetime</li></ul> |
+| **nat-traversal** (*yes \| no*; Default: **yes**) | 使用 Linux NAT-T 机制解决 IPsec 对端之间存在 NAT 路由器时的 IPsec 不兼容问题。该选项只能与 ESP 协议配合使用（AH 在设计上不受支持，因为它会签署整个数据包，包括 IP 头，而 IP 头会被 NAT 修改，从而使 AH 签名失效）。该方法将 IPsec ESP 流量封装到 UDP 流中，以克服导致 ESP 与 NAT 不兼容的一些小问题。 |
+| **proposal-check** (*claim \| exact \| obey \| strict*; Default: **obey**) | 阶段 2 生命周期检查逻辑：<ul><li>claim - 取提议的生命周期与配置的生命周期中最短的一个，并通知发起方</li><li>exact - 要求生命周期完全相同</li><li>obey - 接受发起方发送的任何内容</li><li>strict - 如果提议的生命周期长于默认值，则拒绝该提议，否则接受提议的生命周期</li></ul> |
 
 ## Identities
 
-Identities are configuration parameters that are specific to the remote peer. The main purpose of identity is to handle authentication and verify the peer's integrity.
+identity 是特定于远程对端的配置参数。identity 的主要用途是处理认证并验证对端的完整性。
 
-### Properties
+### 属性 {#properties-5}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **auth-method** (*digital-signature \| eap \| eap-radius \| pre-shared-key \| pre-shared-key-xauth \| rsa-key \| rsa-signature-hybrid*; Default: **pre-shared-key**) | Authentication method:<ul><li>digital-signature - authenticate using a pair of RSA certificates;</li><li>eap - IKEv2 EAP authentication for the initiator (peer with a netmask of /32). Must be used together with eap-methods;</li><li>eap-radius - IKEv2 EAP RADIUS passthrough authentication for the responder (RFC 3579). A server certificate in this case is required. If a server certificate is not specified then only clients supporting EAP-only (RFC 5998) will be able to connect. Note that the EAP method should be compatible with EAP-only;</li><li>pre-shared-key - authenticate by a password (pre-shared secret) string shared between the peers (not recommended since an offline attack on the pre-shared key is possible);</li><li>rsa-key - authenticate using an RSA key imported in the keys menu. Only supported in IKEv1;</li><li>pre-shared-key-xauth - authenticate by a password (pre-shared secret) string shared between the peers + XAuth username and password. Only supported in IKEv1;</li><li>rsa-signature-hybrid - responder certificate authentication with initiator XAuth. Only supported in IKEv1.</li></ul> |
-| **certificate** (*string*; Default: ) | Name of a certificate listed in System/Certificates (signing packets; the certificate must have the private key). Applicable if digital signature authentication method (auth-method=digital-signature) or EAP (auth-method=eap) is used. |
-| **comment** (*string*; Default: ) | Short description of the identity. |
-| **disabled** (*yes \| no*; Default: **no**) | Whether the identity is used to match remote peers. |
-| **eap-methods** (*eap-mschapv2 \| eap-peap \| eap-tls \| eap-ttls*; Default: **eap-tls**) | All EAP methods require a whole certificate chain including intermediate and root CA certificates to be present in System/Certificates menu. Also, the username and password (if required by the authentication server) must be specified. Multiple EAP methods may be specified and will be used in a specified order. Currently supported EAP methods:<ul><li>eap-mschapv2;</li><li>eap-peap - also known as PEAPv0/EAP-MSCHAPv2;</li><li>eap-tls - requires additional client certificate specified under certificate parameter;</li><li>eap-ttls.</li></ul> |
-| **generate-policy** (*no \| port-override \| port-strict*; Default: **no**) | Allow this peer to establish SA for non-existing policies. Such policies are created dynamically for the lifetime of SA. Automatic policies allow, for example, to create IPsec secured L2TP tunnels, or any other setup where remote peer's IP address is not known at the configuration time.<ul><li>no - do not generate policies;</li><li>port-override - generate policies and force policy to use <strong>any</strong> port (old behavior);</li><li>port-strict - use ports from peer's proposal, which should match peer's policy.</li></ul> |
-| **key** (*string*; Default: ) | Name of the private key from the keys menu. Applicable if RSA key authentication method (auth-method=rsa-key) is used. |
-| **match-by** (*remote-id \| certificate*; Default: **remote-id**) | Defines the logic used for peer's identity validation.<ul><li>remote-id - will verify the peer's ID according to remote-id setting.</li><li>certificate will verify the peer's certificate with what is specified under remote-certificate setting.</li></ul> |
-| **mode-config** (*none \| \*request-only \| string*; Default: **none**) | Name of the configuration parameters from mode-config menu. When the parameter is set mode-config is enabled. |
-| **my-id** (*auto \| address \| fqdn \| user-fqdn \| key-id*; Default: **auto**) | On the initiator, this controls what ID_i is sent to the responder. On the responder, this controls what ID_r is sent to the initiator. In IKEv2, the responder also expects this ID in received ID_r from the initiator.<ul><li>auto - tries to use correct ID automatically: IP for pre-shared key, SAN (DN if not present) for certificate based connections;</li><li>address - IP address is used as ID;</li><li>dn - the binary Distinguished Encoding Rules (DER) encoding of an ASN.1 X.500 Distinguished Name;</li><li>fqdn - fully qualified domain name;</li><li>key-id - use the specified key ID for the identity;</li><li>user fqdn - specifies a fully-qualified username string, for example, "<a href="mailto:user@domain.com" target="_blank" rel="noopener noreferrer">user@domain.com</a>".</li></ul> |
-| **notrack-chain** (*string*; Default: ) | Adds IP/Firewall/Raw rules matching IPsec policy to a specified chain. Use together with generate-policy. |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | XAuth or EAP password. Applicable if pre-shared key with XAuth authentication method (auth-method=pre-shared-key-xauth) or EAP (auth-method=eap) is used. |
-| **peer** (*string*; Default: ) | Name of the peer on which the identity applies. |
-| **policy-template-group** (*none \| string*; Default: **default**) | If generate-policy is enabled, traffic selectors are checked against templates from the same group. If none of the templates match, Phase 2 SA will not be established. |
-| **remote-certificate** (*string*; Default: ) | Name of a certificate (listed in System/Certificates) for authenticating the remote side (validating packets; no private key required). If a remote-certificate is not specified then the received certificate from a remote peer is used and checked against the CA in the certificate menu. A proper CA must be imported in a certificate store. If remote-certificate and match-by=certificate are specified, only the specific client certificate will be matched. Applicable if digital signature authentication method (auth-method=digital-signature) is used. |
-| **remote-id** (*auto \| fqdn \| user-fqdn \| key-id \| ignore*; Default: **auto**) | This parameter controls what ID value to expect from the remote peer. Note that all types except for ignore will verify remote peer's ID with a received certificate. In case the peer sends the certificate name as its ID, it is checked against the certificate, else the ID is checked against Subject Alt. Name.<ul><li>auto - accept all IDs;</li><li>address - IP address is used as ID;</li><li>dn - the binary Distinguished Encoding Rules (DER) encoding of an ASN.1 X.500 Distinguished Name;</li><li>fqdn - fully qualified domain name. Only supported in IKEv2;</li><li>user fqdn - a fully-qualified username string, for example, "<a href="mailto:user@domain.com" target="_blank" rel="noopener noreferrer">user@domain.com</a>". Only supported in IKEv2;</li><li>key-id - specific key ID for the identity. Only supported in IKEv2;</li><li>ignore - do not verify received ID with certificate (dangerous).</li></ul> * Wildcard key ID matching <strong>is not supported</strong>, for example remote-id="key-id:CN=*.domain.com" |
-| **remote-key** (*string*; Default: ) | Name of the public key from the keys menu. Applicable if RSA key authentication method (auth-method=rsa-key) is used. |
-| **secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Secret string. If it starts with '0x', it is parsed as a hexadecimal value. Applicable if pre-shared key authentication method (auth-method=pre-shared-key or auth-method=pre-shared-key-xauth) is used. |
-| **username** (*string*; Default: ) | XAuth or EAP username. Applicable if pre-shared key with XAuth authentication method (auth-method=pre-shared-key-xauth) or EAP (auth-method=eap) is used. |
+| **auth-method** (*digital-signature \| eap \| eap-radius \| pre-shared-key \| pre-shared-key-xauth \| rsa-key \| rsa-signature-hybrid*; Default: **pre-shared-key**) | 认证方法：<ul><li>digital-signature：使用一对 RSA 证书进行认证；</li><li>eap：用于发起方的 IKEv2 EAP 认证（子网掩码为 /32 的对端）。必须与 eap-methods 一起使用；</li><li>eap-radius：用于响应方的 IKEv2 EAP RADIUS 透传认证（RFC 3579）。这种情况下需要服务器证书。如果未指定服务器证书，则只有支持 EAP-only（RFC 5998）的客户端才能连接。请注意，EAP 方法应与 EAP-only 兼容；</li><li>pre-shared-key：通过对端之间共享的密码（预共享密钥）字符串进行认证（由于可能对预共享密钥进行离线攻击，因此不建议使用）；</li><li>rsa-key：使用在 keys 菜单中导入的 RSA 密钥进行认证。仅支持 IKEv1；</li><li>pre-shared-key-xauth：通过对端之间共享的密码（预共享密钥）字符串以及 XAuth 用户名和密码进行认证。仅支持 IKEv1；</li><li>rsa-signature-hybrid：使用发起方 XAuth 进行响应方证书认证。仅支持 IKEv1。</li></ul> |
+| **certificate** (*string*; Default: ) | System/Certificates 中列出的证书名称（用于对数据包签名；证书必须包含私钥）。适用于使用数字签名认证方法（auth-method=digital-signature）或 EAP（auth-method=eap）的情况。 |
+| **comment** (*string*; Default: ) | 身份的简短描述。 |
+| **disabled** (*yes \| no*; Default: **no**) | 该身份是否用于匹配远端对端。 |
+| **eap-methods** (*eap-mschapv2 \| eap-peap \| eap-tls \| eap-ttls*; Default: **eap-tls**) | 所有 EAP 方法都要求 System/Certificates 菜单中存在完整的证书链，包括中间 CA 证书和根 CA 证书。此外，还必须指定用户名和密码（如果认证服务器要求）。可以指定多个 EAP 方法，并将按指定顺序使用。当前支持的 EAP 方法：<ul><li>eap-mschapv2；</li><li>eap-peap：也称为 PEAPv0/EAP-MSCHAPv2；</li><li>eap-tls：要求在 certificate 参数下指定额外的客户端证书；</li><li>eap-ttls。</li></ul> |
+| **generate-policy** (*no \| port-override \| port-strict*; Default: **no**) | 允许此对端为非现有策略建立 SA。此类策略会在 SA 生命周期内动态创建。自动策略例如允许创建受 IPsec 保护的 L2TP 隧道，或任何在配置时不知道远端对端 IP 地址的其他设置。<ul><li>no：不生成策略；</li><li>port-override：生成策略并强制策略使用<strong>任意</strong>端口（旧行为）；</li><li>port-strict：使用对端提议中的端口，这些端口应与对端策略匹配。</li></ul> |
+| **key** (*string*; Default: ) | keys 菜单中的私钥名称。适用于使用 RSA 密钥认证方法（auth-method=rsa-key）的情况。 |
+| **match-by** (*remote-id \| certificate*; Default: **remote-id**) | 定义用于对端身份验证的逻辑。<ul><li>remote-id：将根据 remote-id 设置验证对端的 ID。</li><li>certificate 将使用 remote-certificate 设置中指定的内容验证对端证书。</li></ul> |
+| **mode-config** (*none \| \*request-only \| string*; Default: **none**) | mode-config 菜单中的配置参数名称。设置该参数后，将启用 mode-config。 |
+| **my-id** (*auto \| address \| fqdn \| user-fqdn \| key-id*; Default: **auto**) | 在发起方上，此参数控制发送给响应方的 ID_i。在响应方上，此参数控制发送给发起方的 ID_r。在 IKEv2 中，响应方还期望从发起方收到的 ID_r 中包含此 ID。<ul><li>auto：尝试自动使用正确的 ID：预共享密钥使用 IP，基于证书的连接使用 SAN（如果不存在则使用 DN）；</li><li>address：使用 IP 地址作为 ID；</li><li>dn：ASN.1 X.500 可分辨名称的二进制可分辨编码规则（DER）编码；</li><li>fqdn：完全限定域名；</li><li>key-id：为身份使用指定的密钥 ID；</li><li>user fqdn：指定完全限定用户名字符串，例如“<a href="mailto:user@domain.com" target="_blank" rel="noopener noreferrer">user@domain.com</a>”。</li></ul> |
+| **notrack-chain** (*string*; Default: ) | 将与 IPsec 策略匹配的 IP/Firewall/Raw 规则添加到指定链。请与 generate-policy 一起使用。 |
+| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | XAuth 或 EAP 密码。适用于使用带 XAuth 的预共享密钥认证方法（auth-method=pre-shared-key-xauth）或 EAP（auth-method=eap）的情况。 |
+| **peer** (*string*; Default: ) | 该身份适用的对端名称。 |
+| **policy-template-group** (*none \| string*; Default: **default**) | 如果启用了 generate-policy，则会根据同一组中的模板检查流量选择器。如果没有任何模板匹配，则不会建立第 2 阶段 SA。 |
+| **remote-certificate** (*string*; Default: ) | System/Certificates 中列出的证书名称，用于对远端进行认证（验证数据包；无需私钥）。如果未指定 remote-certificate，则使用从远端对端收到的证书，并将其与证书菜单中的 CA 进行核对。必须在证书存储中导入正确的 CA。如果指定了 remote-certificate 和 match-by=certificate，则只会匹配特定的客户端证书。适用于使用数字签名认证方法（auth-method=digital-signature）的情况。 |
+| **remote-id** (*auto \| fqdn \| user-fqdn \| key-id \| ignore*; Default: **auto**) | 此参数控制期望从远端对端收到什么 ID 值。请注意，除 ignore 外，所有类型都会使用收到的证书验证远端对端的 ID。如果对端将其证书名称作为 ID 发送，则会将该 ID 与证书进行核对；否则将 ID 与主题备用名称进行核对。<ul><li>auto：接受所有 ID；</li><li>address：使用 IP 地址作为 ID；</li><li>dn：ASN.1 X.500 可分辨名称的二进制可分辨编码规则（DER）编码；</li><li>fqdn：完全限定域名。仅支持 IKEv2；</li><li>user fqdn：完全限定用户名字符串，例如“<a href="mailto:user@domain.com" target="_blank" rel="noopener noreferrer">user@domain.com</a>”。仅支持 IKEv2；</li><li>key-id：用于该身份的特定密钥 ID。仅支持 IKEv2；</li><li>ignore：不使用证书验证收到的 ID（危险）。</li></ul> * 通配符密钥 ID 匹配<strong>不受支持</strong>，例如 remote-id="key-id:CN=*.domain.com" |
+| **remote-key** (*string*; Default: ) | keys 菜单中的公钥名称。适用于使用 RSA 密钥认证方法（auth-method=rsa-key）的情况。 |
+| **secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 密钥字符串。如果以 '0x' 开头，则将其解析为十六进制值。适用于使用预共享密钥认证方法（auth-method=pre-shared-key 或 auth-method=pre-shared-key-xauth）的情况。 |
+| **username** (*string*; Default: ) | XAuth 或 EAP 用户名。适用于使用带 XAuth 的预共享密钥认证方法（auth-method=pre-shared-key-xauth）或 EAP（auth-method=eap）的情况。 |
 
-### Read only properties
+### 只读属性 {#read-only-properties-4}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **dynamic** (*yes \| no*) | Whether this is a dynamically added entry by a different service (e.g L2TP). |
+| **dynamic** (*yes \| no*) | 该条目是否由其他服务（例如 L2TP）动态添加。 |
 
-## Active Peers
+## 活跃对等端 {#active-peers}
 
-This menu provides various statistics about remote peers that currently have established a phase 1 connection.
+此菜单提供有关当前已建立第 1 阶段连接的远程对等体的各种统计信息。
 
-### Read only properties
+### 只读属性 {#read-only-properties-5}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **dynamic-address** (*ip/ipv6 address*) | Dynamically assigned IP address by mode config |
-| **last-seen** (*time*) | Duration since the last message received by this peer. |
-| **local-address** (*ip/ipv6 address*) | Local address on the router used by this peer. |
-| **natt-peer** (*yes \| no*) | Whether NAT-T is used for this peer. |
-| **ph2-total** (*integer*) | The total number of active IPsec security associations. |
-| **remote-address** (*ip/ipv6 address*) | The remote peer's ip/ipv6 address. |
-| **responder** (*yes \| no*) | Whether the connection is initiated by a remote peer. |
-| **rx-bytes** (*integer*) | The total number of bytes received from this peer. |
-| **rx-packets** (*integer*) | The total number of packets received from this peer. |
-| **side** (*initiator \| responder*) | Shows which side initiated the Phase1 negotiation. |
-| **state** (*string*) | State of phase 1 negotiation with the peer. For example, when phase1 and phase 2 are negotiated it will show the state "established". |
-| **tx-bytes** (*integer*) | The total number of bytes transmitted to this peer. |
-| **tx-packets** (*integer*) | The total number of packets transmitted to this peer. |
-| **uptime** (*time*) | How long peers are in an established state. |
+| **dynamic-address** (*ip/ipv6 address*) | 由模式配置动态分配的 IP 地址 |
+| **last-seen** (*time*) | 自该对等体上次收到消息以来的时长。 |
+| **local-address** (*ip/ipv6 address*) | 此对等体使用的路由器本地地址。 |
+| **natt-peer** (*yes \| no*) | 此对等体是否使用 NAT-T。 |
+| **ph2-total** (*integer*) | 活动 IPsec 安全关联的总数。 |
+| **remote-address** (*ip/ipv6 address*) | 远程对等体的 ip/ipv6 地址。 |
+| **responder** (*yes \| no*) | 连接是否由远程对等体发起。 |
+| **rx-bytes** (*integer*) | 从此对等体接收的总字节数。 |
+| **rx-packets** (*integer*) | 从此对等体接收的总数据包数。 |
+| **side** (*initiator \| responder*) | 显示哪一侧发起了阶段 1 协商。 |
+| **state** (*string*) | 与对等体进行阶段 1 协商的状态。例如，当阶段 1 和阶段 2 完成协商后，将显示“established”状态。 |
+| **tx-bytes** (*integer*) | 向此对等体发送的总字节数。 |
+| **tx-packets** (*integer*) | 向此对等体发送的总数据包数。 |
+| **uptime** (*time*) | 对等体处于已建立状态的时长。 |
 
-### Commands
+### 命令 {#commands}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **kill-connections** () | Manually disconnects all remote peers. |
+| **kill-connections** () | 手动断开所有远程对等体。 |
 
-## Mode configs
+## 模式配置 {#mode-configs}
 
-ISAKMP and IKEv2 configuration attributes are configured in this menu.
+ISAKMP 和 IKEv2 的配置属性在此菜单中配置。
 
-### Properties
+### 属性 {#properties-6}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **address** (*none \| string*; Default: ) | Single IP address for the initiator instead of specifying a whole address pool. |
-| **address-pool** (*none \| string*; Default: ) | Name of the address pool from which the responder will try to assign an address if mode-config is enabled. |
-| **address-prefix-length** (*integer [1..32]*; Default: ) | Prefix length (netmask) of the assigned address from the pool. |
+| **address** (*none \| string*; Default: ) | 用于发起方的单个 IP 地址，而不是指定整个地址池。 |
+| **address-pool** (*none \| string*; Default: ) | 地址池的名称；启用 mode-config 时，响应方将尝试从该地址池分配地址。 |
+| **address-prefix-length** (*integer [1..32]*; Default: ) | 从地址池分配的地址的前缀长度（子网掩码）。 |
 | **comment** (*string*; Default: ) |  |
 | **name** (*string*; Default: ) |  |
-| **responder** (*yes \| no*; Default: **no**) | Specifies whether the configuration will work as an initiator (client) or responder (server). The initiator will request mode-config parameters from the responder. |
-| **split-dns** (*list of DNS names*; Default: ) | List of DNS names that will be resolved using a system-dns=yes or static-dns= setting. |
-| **split-include** (*list of IP prefix*; Default: ) | List of subnets in CIDR format, which will be tunneled. Subnets will be sent to the peer using the CISCO UNITY extension. A remote peer will create specific dynamic policies. |
-| **src-address-list** (*address list*; Default: ) | Specifying an address list will generate dynamic source NAT rules. This parameter is only available with responder=no. A roadWarrior client with NAT |
-| **static-dns** (*list of IP*; Default: ) | Manually specified DNS server IP addresses to be sent to the client. |
-| **system-dns** (*yes \| no*; Default: ) | When this option is enabled, DNS addresses will be taken from `/ip/dns`. |
+| **responder** (*yes \| no*; Default: **no**) | 指定该配置将作为发起方（客户端）还是响应方（服务器）工作。发起方将从响应方请求 mode-config 参数。 |
+| **split-dns** (*list of DNS names*; Default: ) | 将使用 system-dns=yes 或 static-dns= 设置解析的 DNS 名称列表。 |
+| **split-include** (*list of IP prefix*; Default: ) | 以 CIDR 格式表示的子网列表，这些子网将通过隧道传输。子网将使用 CISCO UNITY 扩展发送给对端。远程对端将创建特定的动态策略。 |
+| **src-address-list** (*address list*; Default: ) | 指定地址列表将生成动态源 NAT 规则。该参数仅在 responder=no 时可用。使用 NAT 的 roadWarrior 客户端 |
+| **static-dns** (*list of IP*; Default: ) | 手动指定要发送给客户端的 DNS 服务器 IP 地址。 |
+| **system-dns** (*yes \| no*; Default: ) | 启用该选项后，DNS 地址将从 `/ip/dns` 获取。 |
 
-### Read-only properties
+### 只读属性 {#read-only-properties-6}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **default** (*yes \| no*) | Whether this is a default system entry. |
+| **default** (*yes \| no*) | 是否为系统默认条目。 |
 
 :::warning
-Not all IKE implementations support multiple split networks provided by the split-include option.
+并非所有 IKE 实现都支持 split-include 选项提供的多个拆分网络。
 
-**Warning:** If the RouterOS client is the initiator, it will always send the CISCO UNITY extension, and RouterOS supports only split-include from this extension.
+**警告：** 如果 RouterOS 客户端是发起方，它将始终发送 CISCO UNITY 扩展，而 RouterOS 从该扩展中仅支持 split-include。
 
-Both attributes Cisco Unity Split DNS (attribute type 28675) and RFC8598 (attribute type 25) are supported, ROS will respond to these attributes but only as a responder.
+Cisco Unity Split DNS（属性类型 28675）和 RFC8598（属性类型 25）这两个属性均受支持，ROS 会响应这些属性，但仅作为响应方。
 
-**Warning:** It is not possible to use system-dns and static-dns at the same time; ROS can use only one DNS.
+**警告：** 不能同时使用 system-dns 和 static-dns；ROS 只能使用一个 DNS。
 :::
 
-## Installed SAs
+## 已安装的 SA {#installed-sas}
 
-This menu provides information about installed security associations including the keys.
+该菜单提供已安装的安全关联的信息，包括密钥。
 
-### Read-only properties
+### 只读属性 {#read-only-properties-7}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **AH** (*yes \| no*) | Whether AH protocol is used by this SA. |
-| **ESP** (*yes \| no*) | Whether ESP protocol is used by this SA. |
-| **add-lifetime** (*time/time*) | Added lifetime for the SA in the format soft/hard:<ul><li>soft - time period after which IKE will try to establish a new SA;</li><li>hard - time period after which the SA is deleted.</li></ul> |
-| **addtime** (*time*) | Date and time when this SA was added. |
-| **auth-algorithm** (*md5 \| null \| sha1 \| ...*) | Currently used authentication algorithm. |
-| **auth-key** (*string*) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Used authentication key. |
-| **current-bytes** (*64-bit integer*) | The number of bytes seen by this SA. |
-| **dst-address** (*IP*) | The destination address of this SA. |
-| **enc-algorithm** (*des \| 3des \| aes-cbc \| ...*) | Currently used encryption algorithm. |
-| **enc-key** (*string*) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Used encryption key. |
-| **enc-key-size** (*number*) | Used encryption key length. |
-| **expires-in** (*time*) | Time left until rekeying. |
-| **hw-aead** (*yes \| no*) | Whether this SA is hardware accelerated. |
-| **replay** (*integer*) | Size of replay window in packets. |
-| **spi** (*string*) | Security Parameter Index identification tag. |
-| **src-address** (*IP*) | The source address of this SA. |
-| **state** (*string*) | Shows the current state of the SA ("mature", "dying", etc). |
+| **AH** (*yes \| no*) | 此 SA 是否使用 AH 协议。 |
+| **ESP** (*yes \| no*) | 此 SA 是否使用 ESP 协议。 |
+| **add-lifetime** (*time/time*) | SA 的附加生命周期，格式为 soft/hard：<ul><li>soft：在此时段后，IKE 将尝试建立新的 SA；</li><li>hard：在此时段后，SA 将被删除。</li></ul> |
+| **addtime** (*time*) | 添加此 SA 的日期和时间。 |
+| **auth-algorithm** (*md5 \| null \| sha1 \| ...*) | 当前使用的认证算法。 |
+| **auth-key** (*string*) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 使用的认证密钥。 |
+| **current-bytes** (*64-bit integer*) | 此 SA 已处理的字节数。 |
+| **dst-address** (*IP*) | 此 SA 的目标地址。 |
+| **enc-algorithm** (*des \| 3des \| aes-cbc \| ...*) | 当前使用的加密算法。 |
+| **enc-key** (*string*) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 使用的加密密钥。 |
+| **enc-key-size** (*number*) | 使用的加密密钥长度。 |
+| **expires-in** (*time*) | 距重新生成密钥的剩余时间。 |
+| **hw-aead** (*yes \| no*) | 此 SA 是否启用硬件加速。 |
+| **replay** (*integer*) | 重放窗口的大小（以数据包计）。 |
+| **spi** (*string*) | 安全参数索引（SPI）标识标签。 |
+| **src-address** (*IP*) | 此 SA 的源地址。 |
+| **state** (*string*) | 显示 SA 的当前状态（“mature”、“dying”等）。 |
 
-### Commands
+### 命令 {#commands-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **flush** () | Manually removes all installed security associations. |
+| **flush** () | 手动删除所有已安装的安全关联。 |
 
 ## Keys
 
-This menu lists all imported public and private keys that can be used for peer authentication. The menu has several commands to work with keys.
+此菜单列出所有已导入的、可用于对等端身份验证的公钥和私钥。该菜单提供若干用于处理密钥的命令。
 
-### Properties
+### 属性 {#properties-7}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **name** (*string*; Default: ) |  |
 
-### Read-only properties
+### 只读属性 {#read-only-properties-8}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **key-size** (*1024 \| 2048 \| 4096*) | Size of this key. |
-| **private-key** (*yes \| no*) | Whether this is a private key. |
-| **rsa** (*yes \| no*) | Whether this is an RSA key. |
+| **key-size** (*1024 \| 2048 \| 4096*) | 该密钥的大小。 |
+| **private-key** (*yes \| no*) | 是否为私钥。 |
+| **rsa** (*yes \| no*) | 是否为 RSA 密钥。 |
 
-### Commands
+### 命令 {#commands-2}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **export-pub-key** (*file-name; key*) | Export public key to file from one of the existing private keys. |
-| **generate-key** (*key-size; name*) | Generate a private key. Takes two parameters, name of the newly generated key and key size 1024,2048 and 4096. |
-| **import** (*file-name; name*) | Import key from file. |
+| **export-pub-key** (*file-name; key*) | 从现有的私钥中导出公钥到文件。 |
+| **generate-key** (*key-size; name*) | 生成私钥。需要两个参数：新生成密钥的名称和密钥长度 1024、2048 和 4096。 |
+| **import** (*file-name; name*) | 从文件导入密钥。 |
 
-## Settings
+## 设置 {#settings}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **accounting** (*yes \| no*; Default: ) | Whether to send RADIUS accounting requests to a RADIUS server. Applicable if EAP Radius (auth-method=eap-radius) or pre-shared key with XAuth authentication method (auth-method=pre-shared-key-xauth) is used. |
-| **interim-update** (*time*; Default: ) | The interval between each consecutive RADIUS accounting Interim update. Accounting must be enabled. |
-| **xauth-use-radius** (*yes \| no*; Default: ) | Whether to use Radius client for XAuth users or not.  The property is only applicable to peers using the **IKEv1** exchange mode. |
+| **accounting**（*yes \| no*；默认：） | 是否向 RADIUS 服务器发送 RADIUS 计费请求。在使用 EAP Radius（auth-method=eap-radius）或带 XAuth 认证方式的预共享密钥（auth-method=pre-shared-key-xauth）时适用。 |
+| **interim-update**（*time*；默认：） | 连续两次 RADIUS 计费临时更新之间的间隔。必须启用计费。 |
+| **xauth-use-radius**（*yes \| no*；默认：） | 是否为 XAuth 用户使用 RADIUS 客户端。该属性仅适用于使用 **IKEv1** 交换模式的对等体。 |
 
-### RoadWarrior client with NAT
+### 带 NAT 的 RoadWarrior 客户端 {#roadwarrior-client-with-nat}
 
-Consider the setup as illustrated below. RouterOS acts as a RoadWarrior client connected to Office allowing access to its internal resources.
+考虑如下图所示的设置。RouterOS 作为 RoadWarrior 客户端连接到办公网络，从而允许访问其内部资源。
 
 ![](/img/dc6b627dbef3d1f7.webp)
 
-A tunnel is established, a local mode-config IP address is received and a set of dynamic policies is generated.
+建立隧道，接收本地 mode-config IP 地址，并生成一组动态策略。
 
 ```ros
 [admin@mikrotik] > ip ipsec policy print 
@@ -573,19 +573,19 @@ action=encrypt level=unique ipsec-protocols=esp tunnel=yes sa-src-address=10.155
 sa-dst-address=10.155.107.9 proposal=default ph2-count=1 
 ```
 
-Currently, only packets with a source address of 192.168.77.254/32 will match the IPsec policies. For a local network to be able to reach remote subnets, it is necessary to change the source address of local hosts to the dynamically assigned mode config IP address. It is possible to generate source NAT rules dynamically. This can be done by creating a new address list that contains all local networks that the NAT rule should be applied to. In our case, it is 192.168.88.0/24.
+目前，只有源地址为 192.168.77.254/32 的数据包才会匹配 IPsec 策略。为使本地网络能够访问远程子网，需要将本地主机的源地址改为动态分配的 mode config IP 地址。可以动态生成源 NAT 规则。具体做法是创建一个新的地址列表，其中包含需要应用该 NAT 规则的所有本地网络。在本例中为 192.168.88.0/24。
 
 ```ros
 /ip/firewall/address-list/add address=192.168.88.0/24 list=local-RW
 ```
 
-By specifying the address list under the mode-config initiator configuration, a set of source NAT rules will be dynamically generated.
+在 mode-config initiator 配置中指定该地址列表后，系统将动态生成一组源 NAT 规则。
 
 ```ros
 /ip/ipsec/mode-config/set [ find name="request-only" ] src-address-list=local-RW
 ```
 
-When the IPsec tunnel is established, we can see the dynamically created source NAT rules for each network. Now every host in 192.168.88.0/24 is able to access Office's internal resources.
+IPsec 隧道建立后，可以看到为每个网络动态创建的源 NAT 规则。现在 192.168.88.0/24 中的每台主机都能访问 Office 的内部资源。
 
 ```ros
 [admin@mikrotik] > ip firewall nat print 
@@ -597,52 +597,52 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 dst-address=192.168.55.0
 chain=srcnat action=src-nat to-addresses=192.168.77.254 dst-address=10.5.8.0/24 src-address-list=local-RW
 ```
 
-### Allow only IPsec encapsulated traffic
+### 仅允许 IPsec 封装的流量 {#allow-only-ipsec-encapsulated-traffic}
 
-There are some scenarios where for security reasons you would like to drop access from/to specific networks if incoming/outgoing packets are not encrypted. For example, if we have an L2TP/IPsec setup we would want to drop nonencrypted L2TP connection attempts.
+在某些场景中，出于安全原因，如果传入/传出数据包未加密，您可能希望丢弃来自/发往特定网络的访问。例如，在 L2TP/IPsec 部署中，可丢弃未加密的 L2TP 连接尝试。
 
-There are several ways to achieve this:
+有以下几种方式可以实现：
 
-- Using an IPsec policy matcher in firewall.
-- Using a generic IPsec policy with action set to **drop** and lower priority (can be used in Road Warrior setups where dynamic policies are generated).
-- By setting DSCP or priority in mangle and matching the same values in firewall after decapsulation.
+- 在防火墙中使用 IPsec 策略匹配器。
+- 使用通用 IPsec 策略，将 action 设置为 **drop** 并降低优先级（可用于动态策略生成的 Road Warrior 场景）。
+- 在 mangle 中设置 DSCP 或优先级，并在解封装后于防火墙中匹配相同的值。
 
-#### IPsec policy matcher
+#### IPsec 策略匹配器 {#ipsec-policy-matcher}
 
-Let's set up an IPsec policy matcher to accept all packets that match any of the IPsec policies and drop the rest:
+设置 IPsec policy matcher，使其接受与任一 IPsec policy 匹配的所有数据包，并丢弃其余数据包：
 
 ```ros
 add chain=input comment="ipsec policy matcher" in-interface=WAN ipsec-policy=in,ipsec
 add action=drop chain=input comment="drop all" in-interface=WAN log=yes
 ```
 
-IPsec policy matcher takes two parameters **direction, policy**. We used incoming direction and IPsec policy. IPsec policy option allows us to inspect packets after decapsulation, so for example, if we want to allow only GRE encapsulated packets from a specific source address and drop the rest we could set up the following rules:
+IPsec policy matcher 接受两个参数：**direction、policy**。这里使用了 incoming 方向和 IPsec policy。IPsec policy 选项允许在解封装后检查数据包，因此，例如，如果只想允许来自特定源地址的 GRE 封装数据包并丢弃其余数据包，可以设置以下规则：
 
 ```ros
 add chain=input comment="ipsec policy matcher" in-interface=WAN ipsec-policy=in,ipsec protocol=gre src-address=192.168.33.1
 add action=drop chain=input comment="drop all" in-interface=WAN log=yes
 ```
 
-For L2TP, the rule set would be:
+对于 L2TP，规则集如下：
 
 ```ros
 add chain=input comment="ipsec policy matcher" in-interface=WAN ipsec-policy=in,ipsec protocol=udp dst-port=1701
 add action=drop chain=input protocol=udp dst-port=1701 comment="drop l2tp" in-interface=WAN log=yes
 ```
 
-#### Using generic IPsec policy
+#### 使用通用 IPsec policy {#using-generic-ipsec-policy}
 
-The trick of this method is to add a default policy with an action drop. Let's assume we are running an L2TP/IPsec server on a public 1.1.1.1 address and we want to drop all non-encrypted L2TP:
+此方法的诀窍在于添加一条动作为 drop 的默认策略。假设在公网地址 1.1.1.1 上运行 L2TP/IPsec 服务器，并希望丢弃所有未加密的 L2TP：
 
 ```ros
 /ip/ipsec/policy
 add src-address=1.1.1.1 dst-address=0.0.0.0/0 sa-src-address=1.1.1.1 protocol=udp src-port=1701 tunnel=yes action=discard
 ```
 
-Now the router will drop any L2TP unencrypted incoming traffic, but after a successful L2TP/IPsec connection, a dynamic policy is created with higher priority than on the default static rule, and packets matching that dynamic rule can be forwarded.
+这样，路由器便会丢弃所有未加密的 L2TP 入站流量；但在 L2TP/IPsec 连接成功后，会创建一条优先级高于默认静态规则的动态策略，匹配该动态规则的数据包即可被转发。
 
 :::warning
-Policy order is important! For this to work, make sure the static drop policy is below the dynamic policies. Move it below the policy template if necessary.
+策略顺序很重要！为使此方法生效，请确保静态 drop 策略位于动态策略下方。如有必要，请将其移至策略模板下方。
 :::
 
 ```ros
@@ -662,13 +662,13 @@ ipsec-protocols=esp tunnel=yes sa-src-address=1.1.1.1
 sa-dst-address=0.0.0.0 proposal=default manual-sa=none
 ```
 
-### Manually specifying local-address parameter under Peer configuration
+### 在 Peer 配置中手动指定 local-address 参数 {#manually-specifying-local-address-parameter-under-peer-configuration}
 
-#### Using different routing table
+#### 使用不同的路由表 {#using-different-routing-table}
 
-IPsec, as any other service in RouterOS, uses the main routing table regardless of what local-address parameter is used for Peer configuration. It is necessary to apply routing marks to both IKE and IPSec traffic.
+IPsec 与 RouterOS 中的其他服务一样，无论 Peer 配置中使用了哪个 local-address 参数，都使用主路由表。必须为 IKE 和 IPsec 流量都添加路由标记。
 
-Consider the following example. There are two default routes - one in the main routing table and another in the routing table "backup". It is necessary to use the backup link for the IPsec site-to-site tunnel.
+以下示例包含两条默认路由：一条位于主路由表，另一条位于 “backup” 路由表。此时需要使用备份链路承载 IPsec 站点到站点隧道。
 
 ```ros
 [admin@pair_r1] > /ip/route/print detail 
@@ -690,7 +690,7 @@ Flags: X - disabled, I - invalid, D - dynamic
 1 chain=srcnat action=masquerade out-interface=ether2 log=no log-prefix="" 
 ```
 
-IPsec peer and policy configurations, as well as the NAT bypass rule for IPsec tunnel traffic, are created using the backup link's source address.
+IPsec peer 与 policy 配置，以及用于 IPsec 隧道流量的 NAT bypass 规则，均使用备份链路的源地址创建。
 
 ```ros
 /ip/ipsec/peer
@@ -701,7 +701,7 @@ add sa-src-address=10.155.107.8 src-address=192.168.1.0/24 dst-address=172.16.0.
 add action=accept chain=srcnat src-address=192.168.1.0/24 dst-address=172.16.0.0/24 place-before=0
 ```
 
-Currently, we see "phase1 negotiation failed due to time up" errors in the log. It is because IPsec tries to reach the remote peer using the main routing table with an incorrect source address. It is necessary to mark UDP/500, UDP/4500, and ipsec-esp packets using Mangle:
+目前，日志中会出现“phase1 negotiation failed due to time up”错误。这是因为 IPsec 尝试使用主路由表并携带错误的源地址连接远端对等体。需要使用 Mangle 标记 UDP/500、UDP/4500 和 ipsec-esp 数据包：
 
 ```ros
 /ip/firewall/mangle
@@ -710,9 +710,9 @@ add action=mark-connection chain=output connection-mark=no-mark dst-address=10.1
 add action=mark-routing chain=output connection-mark=ipsec new-routing-mark=backup passthrough=no
 ```
 
-#### Using the same routing table with multiple IP addresses
+#### 多个 IP 地址共用同一路由表 {#using-the-same-routing-table-with-multiple-ip-addresses}
 
-Consider the following example. There are multiple IP addresses from the same subnet on the public interface. Masquerade rule is configured on out-interface. It is necessary to use one of the IP addresses explicitly.
+请看以下示例。公网接口上存在同一子网的多个 IP 地址。Masquerade 规则配置在 out-interface 上。此时需要显式使用其中一个 IP 地址。
 
 ```ros
 [admin@pair_r1] > /ip/address/print 
@@ -735,7 +735,7 @@ Flags: X - disabled, I - invalid, D - dynamic
 0 chain=srcnat action=masquerade out-interface=ether1 log=no log-prefix="" 
 ```
 
-IPsec peer and policy configurations are created using one of the public IP addresses.
+IPsec 对等体和策略配置使用其中一个公网 IP 地址创建。
 
 ```ros
 /ip/ipsec/peer
@@ -746,24 +746,24 @@ add sa-src-address=172.22.2.3 src-address=192.168.1.0/24 dst-address=172.16.0.0/
 add action=accept chain=srcnat src-address=192.168.1.0/24 dst-address=172.16.0.0/24 place-before=0
 ```
 
-Currently, the phase 1 connection uses a different source address than we specified, and "phase1 negotiation failed due to time up" errors are shown in the logs. This is because masquerade is changing the source address of the connection to match the pref-src address of the connected route. The solution is to exclude connections from the public IP address from being masqueraded.
+目前，阶段 1 连接使用的源地址与我们指定的不同，并且日志中会出现 “phase1 negotiation failed due to time up” 错误。这是因为 masquerade 正在更改该连接的源地址，使其与已连接路由的 pref-src 地址匹配。解决方法是将来自公网 IP 地址的连接排除在 masquerade 之外。
 
 ```ros
 /ip/firewall/nat
 add action=accept chain=srcnat protocol=udp src-port=500,4500 place-before=0
 ```
 
-## Application examples
+## 应用示例 {#application-examples}
 
-### Site to Site IPsec (IKEv1) tunnel
+### 站点到站点 IPsec（IKEv1）隧道 {#site-to-site-ipsec-ikev1-tunnel}
 
-Consider the setup as illustrated below. Two remote office routers are connected to the internet and office workstations are behind NAT. Each office has its own local subnet, 10.1.202.0/24 for Office1 and 10.1.101.0/24 for Office2. Both remote offices need secure tunnels to local networks behind the routers.
+以下图所示的设置为例。两台远程办公室路由器连接到互联网，办公室工作站位于 NAT 之后。每个办公室都有自己的本地子网：Office1 为 10.1.202.0/24，Office2 为 10.1.101.0/24。两个远程办公室都需要通过安全隧道连接到路由器后方的本地网络。
 
 ![](/img/e82d4ebd9d1188e7.webp)
 
-#### **Site 1 configuration**
+#### **站点 1 配置** {#site-1-configuration}
 
-Start off by creating a new Phase 1 profile and Phase 2 proposal entries using stronger or weaker encryption parameters that suit your needs. It is advised to create separate entries for each menu so that they are unique for each peer in case it is necessary to adjust any of the settings in the future. These parameters must match between the sites or else the connection will not establish.
+首先，使用适合您需求的更强或更弱的加密参数，创建新的 Phase 1 profile 和 Phase 2 proposal 条目。建议为每个菜单创建单独的条目，以便这些条目对每个 peer 都是唯一的，以防将来需要调整任何设置。这些参数必须在各站点之间保持一致，否则连接将无法建立。
 
 ```ros
 /ip/ipsec/profile
@@ -772,14 +772,14 @@ add dh-group=modp2048 enc-algorithm=aes-128 name=ike1-site2
 add enc-algorithms=aes-128-cbc name=ike1-site2 pfs-group=modp2048
 ```
 
-Continue by configuring a peer. Specify the address of the remote router. This address should be reachable through UDP/500 and UDP/4500 ports, so make sure appropriate actions are taken regarding the router's firewall. Specify the name for this peer as well as the newly created profile.
+接下来配置 peer。指定远程路由器的地址。该地址应可通过 UDP/500 和 UDP/4500 端口访问，因此请确保针对路由器防火墙采取适当的操作。指定此 peer 的名称以及新建的 profile。
 
 ```ros
 /ip/ipsec/peer
 add address=192.168.80.1/32 name=ike1-site2 profile=ike1-site2
 ```
 
-The next step is to create an identity. For a basic pre-shared key secured tunnel, there is nothing much to set except for a **strong** secret and the peer to which this identity applies.
+下一步是创建 identity。对于基本的预共享密钥保护的隧道，除了 **强** secret 和此 identity 所适用的 peer 之外，没有太多需要设置的内容。
 
 ```ros
 /ip/ipsec/identity
@@ -787,19 +787,19 @@ add peer=ike1-site2 secret=thisisnotasecurepsk
 ```
 
 :::danger
-If security matters, consider using IKEv2 and a different auth-method.
+如果安全很重要，请考虑使用 IKEv2 和不同的 auth-method。
 :::
 
-Lastly, create a policy that controls the networks/hosts between which traffic should be encrypted.
+最后，创建策略，用于控制哪些网络/主机之间的流量应被加密。
 
 ```ros
 /ip/ipsec/policy
 add src-address=10.1.202.0/24 src-port=any dst-address=10.1.101.0/24 dst-port=any tunnel=yes action=encrypt proposal=ike1-site2 peer=ike1-site2
 ```
 
-#### **Site 2 configuration**
+#### **站点 2 配置** {#site-2-configuration}
 
-Office 2 configuration is almost identical to Office 1 with proper IP address configuration. Start off by creating a new Phase 1 profile and Phase 2 proposal entries:
+办公室 2 的配置与办公室 1 几乎相同，只需正确配置 IP 地址。首先创建新的 Phase 1 配置文件和 Phase 2 提议条目：
 
 ```ros
 /ip/ipsec/profile
@@ -808,7 +808,7 @@ add dh-group=modp2048 enc-algorithm=aes-128 name=ike1-site1
 add enc-algorithms=aes-128-cbc name=ike1-site1 pfs-group=modp2048
 ```
 
-Next is the peer and identity:
+接下来是 peer 和 identity：
 
 ```ros
 /ip/ipsec/peer
@@ -817,14 +817,14 @@ add address=192.168.90.1/32 name=ike1-site1 profile=ike1-site1
 add peer=ike1-site1 secret=thisisnotasecurepsk
 ```
 
-When it is done, create a policy:
+完成后，创建 policy：
 
 ```ros
 /ip/ipsec/policy
 add src-address=10.1.101.0/24 src-port=any dst-address=10.1.202.0/24 dst-port=any tunnel=yes action=encrypt proposal=ike1-site1 peer=ike1-site1
 ```
 
-At this point, the tunnel should be established and two IPsec Security Associations should be created on both routers:
+此时，隧道应已建立，并且两台路由器上都应已创建两个 IPsec 安全关联：
 
 ```ros
 /ip/ipsec
@@ -832,20 +832,20 @@ active-peers print
 installed-sa print
 ```
 
-#### **NAT and Fasttrack Bypass**
+#### **NAT 和 Fasttrack 绕过** {#nat-and-fasttrack-bypass}
 
-At this point if you try to send traffic over the IPsec tunnel, it will not work; packets will be lost. This is because both routers have NAT rules (masquerade) that are changing source addresses before a packet is encrypted. A router is unable to encrypt the packet because the source address does not match the address specified in the policy configuration. For more information see the IPsec packet flow example.
+此时，如果尝试通过 IPsec 隧道发送流量，将无法正常工作；数据包会丢失。这是因为两台路由器都配置了 NAT 规则（masquerade），这些规则会在数据包加密前修改源地址。由于源地址与策略配置中指定的地址不匹配，路由器无法加密该数据包。详情请参阅 IPsec 数据包流示例。
 
-To fix this we need to set up an IP/Firewall/NAT bypass rule.
+要解决此问题，需要在 IP/Firewall/NAT 中设置一条 bypass 规则。
 
-Office 1 router:
+办公室 1 路由器：
 
 ```ros
 /ip/firewall/nat
 add chain=srcnat action=accept place-before=0 src-address=10.1.202.0/24 dst-address=10.1.101.0/24
 ```
 
-Office 2 router:
+办公室 2 路由器：
 
 ```ros
 /ip/firewall/nat
@@ -853,12 +853,12 @@ add chain=srcnat action=accept place-before=0 src-address=10.1.101.0/24 dst-addr
 ```
 
 :::warning
-If you previously tried to establish an IP connection before the NAT bypass rule was added, you have to clear the existing connection from the connection table or restart both routers.
+如果之前在尚未添加 NAT 旁路规则时就尝试建立 IP 连接，则必须从连接表中清除现有连接，或重启两台路由器。
 :::
 
-It is very important that the bypass rule is placed at the top of all other NAT rules.
+旁路规则必须放在所有其他 NAT 规则的最前面，这一点非常重要。
 
-Another issue is if you have IP/Fasttrack enabled, the packet bypasses IPsec policies. So we need to add an accept rule before FastTrack.
+另一个问题是，如果启用了 IP/Fasttrack，数据包会绕过 IPsec 策略。因此，需要在 FastTrack 之前添加一条 accept 规则。
 
 ```ros
 /ip/firewall/filter
@@ -868,9 +868,9 @@ add chain=forward action=accept place-before=1
 src-address=10.1.202.0/24 dst-address=10.1.101.0/24 connection-state=established,related
 ```
 
-However, this can add a significant load to the router's CPU if there are a fair number of tunnels and significant traffic on each tunnel.
+不过，如果隧道数量较多，且每条隧道上的流量都很大，这可能会显著增加路由器 CPU 的负载。
 
-The solution is to use IP/Firewall/Raw to bypass connection tracking, thereby eliminating the need for filter rules listed above and reducing the load on CPU by approximately 30%.
+解决方案是使用 IP/Firewall/Raw 绕过连接跟踪，从而无需上述过滤规则，并将 CPU 负载降低约 30%。
 
 ```ros
 /ip/firewall/raw
@@ -878,15 +878,15 @@ add action=notrack chain=prerouting src-address=10.1.101.0/24 dst-address=10.1.2
 add action=notrack chain=prerouting src-address=10.1.202.0/24 dst-address=10.1.101.0/24
 ```
 
-### Site to Site GRE tunnel over IPsec (IKEv2) using DNS
+### 使用 DNS 的 IPsec（IKEv2）站点到站点 GRE 隧道 {#site-to-site-gre-tunnel-over-ipsec-ikev2-using-dns}
 
-This example explains how it is possible to establish a secure and encrypted GRE tunnel between two RouterOS devices when one or both sites do not have a static IP address. Before making this configuration possible, it is necessary to have a DNS name assigned to one of the devices which will act as a responder (server). For simplicity, we will use the RouterOS built-in DDNS service IP/Cloud.
+本示例说明：当一个或两个站点都没有静态 IP 地址时，如何在两台 RouterOS 设备之间建立安全且加密的 GRE 隧道。在进行此配置之前，需要为其中一台将充当响应方（服务器）的设备分配 DNS 名称。为简单起见，这里使用 RouterOS 内置的 DDNS 服务 IP/Cloud。
 
 ![](/img/a4224852afe39ede.webp)
 
-#### Site 1 (server) configuration
+#### 站点 1（服务器）配置 {#site-1-server-configuration}
 
-This is the side that will listen for incoming connections and act as a responder. We will use mode config to provide an IP address for the second site, but first, create a loopback (blank) bridge and assign an IP address to it that will be used later for GRE tunnel establishment.
+这是将监听传入连接并充当响应方的一端。我们将使用 mode config 为第二个站点提供 IP 地址，但首先请创建一个 loopback（空白）网桥，并为其分配一个稍后用于建立 GRE 隧道的 IP 地址。
 
 ```ros
 /interface/bridge 
@@ -895,7 +895,7 @@ add name=loopback
 add address=192.168.99.1 interface=loopback
 ```
 
-Continuing with the IPsec configuration, start off by creating a new Phase 1 profile and Phase 2 proposal entries using stronger or weaker encryption parameters that suit your needs. Note that this configuration example will listen for all incoming IKEv2 requests, meaning the profile configuration will be shared between all other configurations (e.g. RoadWarrior).
+继续配置 IPsec，首先创建新的 Phase 1 配置文件和 Phase 2 提议条目，并使用适合您需求的更强或更弱的加密参数。请注意，此配置示例将监听所有传入的 IKEv2 请求，这意味着该配置文件的设置将与其他所有配置（例如 RoadWarrior）共享。
 
 ```ros
 /ip/ipsec/profile
@@ -904,14 +904,14 @@ add dh-group=ecp256,modp2048,modp1024 enc-algorithm=aes-256,aes-192,aes-128 name
 add auth-algorithms=null enc-algorithms=aes-128-gcm name=ike2-gre pfs-group=none
 ```
 
-Next, create a new mode config entry with responder=yes. This will provide an IP configuration for the other site as well as the host (loopback address) for policy generation.
+接下来，创建一个包含 responder=yes 的新 mode config 条目。这将为另一个站点提供 IP 配置，并为策略生成提供主机（loopback 地址）。
 
 ```ros
 /ip/ipsec/mode-config
 add address=192.168.99.2 address-prefix-length=32 name=ike2-gre split-include=192.168.99.1/32 system-dns=no
 ```
 
-It is advised to create a new policy group to separate this configuration from any existing or future IPsec configuration.
+建议创建一个新的策略组，以将此配置与任何现有或将来的 IPsec 配置分开。
 
 ```ros
 /ip/ipsec/policy/group

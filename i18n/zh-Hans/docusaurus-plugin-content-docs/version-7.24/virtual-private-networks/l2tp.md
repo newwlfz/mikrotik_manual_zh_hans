@@ -1,13 +1,13 @@
 ---
 title: "L2TP"
-description: 'This page documents MikroTik RouterOS L2TP configuration, covering client and server setup with properties like authentication methods, MTU/MRRU settings, IPsec integration, and dynamic interface management for Layer Two Tunneling Protocol scenarios.'
+description: "本页介绍 MikroTik RouterOS L2TP 配置，涵盖客户端和服务器设置，涉及身份验证方法、MTU/MRRU 设置、IPsec 集成以及 Layer Two Tunneling Protocol 场景中的动态接口管理等属性。"
 tags:
   - 'l2tp'
   - 'ppp'
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/l2tp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:59:31.160Z"
+translated_at: "2026-12-14T03:30:40.001Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -68,52 +68,52 @@ L2TP 不为隧道流量提供加密机制。可使用 IPsec 提供额外的安�
 - 静态接口由管理员手动添加，适用于需要引用为特定用户创建的特定接口名称（在防火墙规则或其他位置）的场景。
 - 动态接口会在用户连接且其用户名不匹配任何现有静态条目时自动添加到该列表中（或者在该条目已处于活动状态的情况下，因为同一个名称无法引用两个独立的隧道接口）。
 
-Dynamic interfaces appear when a user connects and disappear once the user disconnects, so it is impossible to reference the tunnel created for that user in the router configuration (for example, in the firewall), so if you need persistent rules for that user, create a static entry for him/her. Otherwise, it is safe to use a dynamic configuration.
+用户在连接时会创建动态接口，断开连接后接口随即消失，因此无法在路由器配置（例如防火墙）中引用为该用户创建的隧道。如果需要为该用户保留持久规则，请为其创建静态条目。否则，使用动态配置是安全的。
 
 :::warning
-In both cases PPP users must be configured properly - static entries do not replace PPP configuration.
+无论哪种情况，都必须正确配置 PPP 用户：静态条目不能替代 PPP 配置。
 :::
 
-### Properties {#properties-1}
+### 属性 {#properties-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **authentication** (*pap \| chap \| mschap1 \| mschap2*; Default: **mschap1,mschap2**) | Authentication methods that the server will accept. |
-| **default-profile** (*name*; Default: **default-encryption**) | default profile to use |
-| **enabled** (*yes \| no*; Default: **no**) | Defines whether the L2TP server is enabled or not. |
-| **max-mru** (*integer*; Default: **1450**) | Maximum Receive Unit. Max packet size that L2TP interface will be able to receive without packet fragmentation. |
-| **keepalive-timeout** (*integer*; Default: **30**) | If the server during keepalive-timeout period does not receive any packets, it will send keepalive packets every second, five times. If the server still does not receive any response from the client, then the client will be disconnected after 5 seconds. Logs will show 5x "LCP missed echo reply" messages and then disconnect. |
-| **max-mtu** (*integer*; Default: **1450**) | Maximum Transmission Unit. Max packet size that L2TP interface will be able to send without packet fragmentation. |
-| **use-ipsec** (*no \| yes \| require*; Default: **no**) | When this option is enabled, dynamic IPSec peer configuration is added to suit most of the L2TP road-warrior setups. When require is selected, the server will accept only those L2TP connection attempts that were encapsulated in the IPSec tunnel. |
-| **ipsec-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Preshared key used when use-ipsec is enabled |
-| **accept-proto-version** ( all *\|* l2tpv2 *\|* l2tpv3; Default: **all** ) cli-only | Specify protocol version. |
-| **accept-pseudowire-type** ( all *\|* ether *\|* ppp; Default: **all** ) | Set the pseudowire signaling protocol for a specific pseudowire type. |
-| **allow-fast-path** (*no \| yes*; Default: **no** ) | To forward packets without additional processing in the Linux kernel. |
-| **caller-id-type** ( ip-address *\|* number; Default: **ip-address**) | If the same source IP address is used for multiple clients, set the id type to number. |
-| **max-sessions** ( unlimited / number; Default: **unlimited** ) | Set the number of needed sessions. |
-| **one-session-per-host**( *no \| yes*; Default: **no** ) | To allow one session per host. |
-| **l2tpv3-circuit-id** (Default: ) | Set the virtual circuit identifier to bind one end of the L2TPv3 control channel. |
-| **l2tpv3-cookie-length** (0 *\|* 4-bytes *\|* 8-bytes; Default: **0** ) | Configures an L2TP pseudowire static session cookie. |
-| **l2tpv3-digest-hash** ( md5 *\|* none *\|* sha1; Default: **md5** ) | Specifies which hash function to use. |
-| **l2tpv3-ether-interface-list** (Default: ) | Set your interface list for example the default ones- all, dynamic, none, static. |
-| **mrru** (*disabled \| integer*; Default: **disabled**) | Maximum packet size that can be received on the link. If a packet is bigger than tunnel MTU, it will be split into multiple packets, allowing full size IP or Ethernet packets to be sent over the tunnel. |
+| **authentication** (*pap \| chap \| mschap1 \| mschap2*; Default: **mschap1,mschap2**) | 服务器接受的认证方式。 |
+| **default-profile** (*name*; Default: **default-encryption**) | 要使用的默认配置文件。 |
+| **enabled** (*yes \| no*; Default: **no**) | 指定是否启用 L2TP 服务器。 |
+| **max-mru** (*integer*; Default: **1450**) | 最大接收单元。L2TP 接口在不进行数据包分片的情况下能够接收的最大数据包大小。 |
+| **keepalive-timeout** (*integer*; Default: **30**) | 如果在 keepalive-timeout 周期内服务器未收到任何数据包，它将每秒发送一次 keepalive 数据包，共五次。如果服务器仍未收到客户端的任何响应，则客户端将在 5 秒后断开连接。日志将显示 5 条“LCP missed echo reply”消息，然后断开连接。 |
+| **max-mtu** (*integer*; Default: **1450**) | 最大传输单元。L2TP 接口在不进行数据包分片的情况下能够发送的最大数据包大小。 |
+| **use-ipsec** (*no \| yes \| require*; Default: **no**) | 启用该选项后，将添加动态 IPsec 对端配置，以适应大多数 L2TP 移动办公场景。选择 require 时，服务器仅接受封装在 IPsec 隧道中的 L2TP 连接尝试。 |
+| **ipsec-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 启用 use-ipsec 时使用的预共享密钥。 |
+| **accept-proto-version** ( all *\|* l2tpv2 *\|* l2tpv3; Default: **all** ) cli-only | 指定协议版本。 |
+| **accept-pseudowire-type** ( all *\|* ether *\|* ppp; Default: **all** ) | 为特定的伪线类型设置伪线信令协议。 |
+| **allow-fast-path** (*no \| yes*; Default: **no** ) | 在 Linux 内核中转发数据包而不进行额外处理。 |
+| **caller-id-type** ( ip-address *\|* number; Default: **ip-address**) | 如果多个客户端使用相同的源 IP 地址，请将 id 类型设置为 number。 |
+| **max-sessions** ( unlimited / number; Default: **unlimited** ) | 设置所需的会话数。 |
+| **one-session-per-host**( *no \| yes*; Default: **no** ) | 允许每个主机使用一个会话。 |
+| **l2tpv3-circuit-id** (Default: ) | 设置虚拟电路标识符，以绑定 L2TPv3 控制通道的一端。 |
+| **l2tpv3-cookie-length** (0 *\|* 4-bytes *\|* 8-bytes; Default: **0** ) | 配置 L2TP 伪线静态会话 cookie。 |
+| **l2tpv3-digest-hash** ( md5 *\|* none *\|* sha1; Default: **md5** ) | 指定要使用的哈希函数。 |
+| **l2tpv3-ether-interface-list** (Default: ) | 设置接口列表，例如默认的 all、dynamic、none、static。 |
+| **mrru** (*disabled \| integer*; Default: **disabled**) | 链路上能够接收的最大数据包大小。如果数据包大于隧道 MTU，它将被拆分为多个数据包，从而允许通过隧道发送完整大小的 IP 或以太网数据包。 |
 
-## Quick Example
+## 快速示例 {#quick-example}
 
 ![](/img/f2cf148d94cfeff8.webp)
 
-### L2TP Server {#l2tp-server-1}
+### L2TP 服务器 {#l2tp-server-1}
 
-On the server side we will enable L2TP-server and create a PPP profile for a particular user:
+在服务器端启用 L2TP-server，并为特定用户创建 PPP 配置文件：
 
 ```ros
 [admin@MikroTik] > /interface/l2tp-server/server/set enabled=yes
 [admin@MikroTik] > /ppp/secret/add local-address=10.0.0.2 name=MT-User password=StrongPass profile=default-encryption remote-address=10.0.0.1 service=l2tp
 ```
 
-### L2TP Client {#l2tp-client-1}
+### L2TP 客户端 {#l2tp-client-1}
 
-L2TP client setup in RouterOS is very simple.  In the following example, we already have a preconfigured 3 unit setup. We will take a more detailed look at how to set up an L2TP client with username "MT-User", password "StrongPass" and server 192.168.51.3:
+在 RouterOS 中配置 L2TP 客户端非常简单。在以下示例中，已有预先配置好的 3 台设备。下面详细介绍如何配置用户名为“MT-User”、密码为“StrongPass”、服务器为 192.168.51.3 的 L2TP 客户端：
 
 ```ros
 [admin@MikroTik] > /interface/l2tp-client \
@@ -127,45 +127,45 @@ allow-fast-path=no add-default-route=no dial-on-demand=no allow=pap,chap,mschap1
 
 ## L2TP Ether
 
-## Overview
+## 概述 {#overview}
 
-Layer 2 Tunnel Protocol Version 3 (L2TPv3) is defined by [RFC 3931](https://tools.ietf.org/html/rfc3931) from the Internet Engineering Task Force (IETF). It introduces various improvements to the original L2TP, allowing the encapsulation of Layer 2 (L2) payloads within L2TP. More precisely, L2TPv3 outlines the protocol for tunnelling Layer 2 payloads across an IP core network using L2 virtual private networks (VPNs).
+Layer 2 Tunnel Protocol Version 3（L2TPv3）由互联网工程任务组（IETF）的 [RFC 3931](https://tools.ietf.org/html/rfc3931) 定义。它对原始 L2TP 进行了多项改进，允许在 L2TP 内封装二层（L2）载荷。更准确地说，L2TPv3 描述了使用 L2 虚拟专用网络（VPN）在 IP 核心网络上通过隧道传输二层载荷的协议。
 
-To establish an **L2TP Ether** tunnel, the **L2TP Ether interface** must be created on the **client side**, while the **L2TP server** must be enabled on the **remote (server) side**. Once both sides are configured correctly, a **dynamic interface** is automatically created between them, forming a transparent Layer 2 connection across the IP network.
+要建立 **L2TP Ether** 隧道，必须在**客户端**创建 **L2TP Ether 接口**，同时在**远程（服务器）端**启用 **L2TP 服务器**。两侧均正确配置后，它们之间会自动创建一个**动态接口**，从而跨 IP 网络形成透明的二层连接。
 
 ---
 
-##### **Server Side (L2TP Server)**
+##### **服务器端（L2TP 服务器）** {#server-side-l2tp-server}
 
 `/interface/l2tp-server/server/set enabled=yes`
 
-##### **Client Side (L2TP Ether Interface)**
+##### **客户端（L2TP Ether 接口）** {#client-side-l2tp-ether-interface}
 
 `/interface/l2tp-ether/add` connect-to=1.1.1.1 disabled=no
 
-## Properties {#properties-2}
+## 属性 {#properties-2}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **connect-to** ( *IP*; Default: ) | Remote address of L2TP server. <br/> |
-| **comment** ( *string*; Default: ) | Short description of the tunnel. |
-| **disabled** ( *yes \| no*; Default: **yes**) | Enables/disables tunnel. |
-| **mac-address** ( string; Default: **auto**) | Set desired mac address of interface. |
-| **unmanaged-mode** ( *yes \| no*; Default: **no**) | Sets unmanaged mode active. The configuration for additional settings will be possible, such as: **peer-cookie, send-cookie, local-tunnel-id, local-session-id, remote-tunnel-id, remote-session-id, local-address.** |
-| **local-tunnel-id ( string; Default: disabled)** | Sets the value for local-tunnel-id; an integer is required. |
-| **local-session-id ( string; Default: disabled)** | Sets the value for local-session-id; an integer is required. |
-| **remote-tunnel-id (** string; Default: **disabled)** | Sets the value for remote-tunnel-id; an integer is required. |
-| **remote-session-id (** string; Default: **disabled)** | Sets the value for remote-session-id; an integer is required. |
-| **peer-cookie (** string; Default: **disabled)** | Sets optional peer cookie. To enable the cookie, enter the remote cookie value (8 or 16 character hex string value expected); to disable, leave empty. |
-| **send-cookie (** string; Default: **disabled)** | Sets optional cookie. To enable the cookie, enter the remote cookie value (8 or 16 character hex string value expected); to disable, leave empty. |
-| **mtu** (*auto*; Default: **1420**) | Maximum Transmission Unit. Max packet size that L2TP interface will be able to send without packet fragmentation. |
-| **name** (*string*; Default: ) | Descriptive name of the interface. |
-| **local-address** (*IP address*; Default: ) | Set local address for **unmanaged** mode. |
-| **use-ipsec** (*yes \| no*; Default: **no**) | When this option is enabled, dynamic IPSec peer configuration and policy are added to encapsulate L2TP connection into IPSec tunnel. |
-| **allow-fast-path** (*yes \| no*; Default: **no** ) | Allows forwarding packets without additional processing in the Linux kernel. |
-| **l2tp-proto-version** ( *l2tpv3-ip \| l2tpv3-udp* ; Default: ***l2tpv3-udp***) | Specifies protocol version. |
-| **cookie-length** ( 0 *\| 4-bytes \| 8-bytes* ; Default:  **0** ) | Configures an L2TPv3 pseudowire static session cookie. |
-| **digest-hash** (*md5 \| none \| sha1* ; Default: **md5** ) | Specifies which hash function to be used. |
-| **use-l2-specific-sublayer** ( *yes \| no*; Default: **no**) | Enables L2TPv3 ethernet pseudowire level 2 default sublayer. |
-| **circuit-id** | Sets the virtual circuit identifier to bind one end of the L2TPv3 control channel. This works as an identifier for each redundant pseudowire. |
-| **ipsec-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Preshared key used when use-ipsec is enabled. |
+| **connect-to** ( *IP*; Default: ) | L2TP 服务器的远程地址。<br/> |
+| **comment** ( *string*; Default: ) | 隧道的简短描述。 |
+| **disabled** ( *yes \| no*; Default: **yes**) | 启用/禁用隧道。 |
+| **mac-address** ( string; Default: **auto**) | 设置接口所需的 MAC 地址。 |
+| **unmanaged-mode** ( *yes \| no*; Default: **no**) | 启用 unmanaged 模式。启用后可配置其他附加设置，例如：**peer-cookie、send-cookie、local-tunnel-id、local-session-id、remote-tunnel-id、remote-session-id、local-address。** |
+| **local-tunnel-id ( string; Default: disabled)** | 设置 local-tunnel-id 的值；需要整数。 |
+| **local-session-id ( string; Default: disabled)** | 设置 local-session-id 的值；需要整数。 |
+| **remote-tunnel-id (** string; Default: **disabled)** | 设置 remote-tunnel-id 的值；需要整数。 |
+| **remote-session-id (** string; Default: **disabled)** | 设置 remote-session-id 的值；需要整数。 |
+| **peer-cookie (** string; Default: **disabled)** | 设置可选的 peer cookie。要启用 cookie，请输入远程 cookie 值（应为 8 或 16 个字符的十六进制字符串）；要禁用，请留空。 |
+| **send-cookie (** string; Default: **disabled)** | 设置可选的 cookie。要启用 cookie，请输入远程 cookie 值（应为 8 或 16 个字符的十六进制字符串）；要禁用，请留空。 |
+| **mtu** (*auto*; Default: **1420**) | 最大传输单元。L2TP 接口在不进行数据包分片的情况下能够发送的最大数据包大小。 |
+| **name** (*string*; Default: ) | 接口的描述性名称。 |
+| **local-address** (*IP address*; Default: ) | 为 **unmanaged** 模式设置本地地址。 |
+| **use-ipsec** (*yes \| no*; Default: **no**) | 启用该选项后，将添加动态 IPsec 对等体配置和策略，以将 L2TP 连接封装到 IPsec 隧道中。 |
+| **allow-fast-path** (*yes \| no*; Default: **no** ) | 允许在 Linux 内核中转发数据包而无需额外处理。 |
+| **l2tp-proto-version** ( *l2tpv3-ip \| l2tpv3-udp* ; Default: ***l2tpv3-udp***) | 指定协议版本。 |
+| **cookie-length** ( 0 *\| 4-bytes \| 8-bytes* ; Default:  **0** ) | 配置 L2TPv3 伪线静态会话 cookie。 |
+| **digest-hash** (*md5 \| none \| sha1* ; Default: **md5** ) | 指定要使用的哈希函数。 |
+| **use-l2-specific-sublayer** ( *yes \| no*; Default: **no**) | 启用 L2TPv3 以太网伪线二层默认子层。 |
+| **circuit-id** | 设置虚拟电路标识符，以绑定 L2TPv3 控制通道的一端。它可作为每个冗余伪线的标识符。 |
+| **ipsec-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 启用 use-ipsec 时使用的预共享密钥。 |

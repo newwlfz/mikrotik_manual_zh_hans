@@ -1,12 +1,12 @@
 ---
 title: "VRF"
-description: 'RouterOS enables creating multiple Virtual Routing and Forwarding (VRF) instances for BGP-based MPLS VPNs, allowing separate routing tables and IP prefix isolation. VRF configurations are managed via the `/ip/vrf` menu, with routing table mappings created automatically. Each VRF supports up to 1024 instances and requires explicit service configuration for VRF-aware'
+description: "RouterOS 支持为基于 BGP 的 MPLS VPN 创建多个虚拟路由转发（VRF）实例，从而可使用独立的路由表并实现 IP 前缀隔离。VRF 配置通过 `/ip/vrf` 菜单管理，路由表映射会自动创建。每个 VRF 最多支持 1024 个实例，并且需要为 VRF-aware 显式配置服务"
 tags:
   - 'routing'
   - 'vrf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/vrf
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:59:31.160Z"
+translated_at: "2026-12-14T03:30:40.001Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -108,12 +108,12 @@ Columns: NAME, PORT, CERTIFICATE, VRF
 
 以下是支持的服务列表。
 
-| Service | Support | Comment |
+| 服务 | 支持 | 备注 |
 |---|---|---|
 | **[BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp)** | + | <code>/routing/bgp/template add name=bgp-template1 vrf=vrf1</code><br/><code>/routing/bgp/vpls add name=bgp-vpls1 site-id=10 vrf=vrf1</code><br/><code>/routing/bgp/vpn add label-allocation-policy=per-vrf vrf=vrf1</code> |
-| **[E-mail](/docs/system-information-and-utilities/e-mail)** | + | `/tool/e-mail set address=192.168.88.1 vrf=vrf1` |
-| **[IP Services](/docs/system-information-and-utilities/services)** | + | VRF is supported for <code>telnet</code>, <code>www</code>, <code>ssh</code>, <code>www-ssl</code>, <code>api</code>, <code>winbox</code>, <code>api-ssl</code> services. The <code>ftp</code> service does not support changing the VRF.<br/><code>/ip/service/set telnet vrf=vrf1</code> |
-| **[L2TP Client](/docs/virtual-private-networks/l2tp)** | + | `/interface/l2tp-client add connect-to=192.168.88.1@vrf1 name=l2tp-out1 user=l2tp-client` |
+| **[电子邮件](/docs/system-information-and-utilities/e-mail)** | + | `/tool/e-mail set address=192.168.88.1 vrf=vrf1` |
+| **[IP 服务](/docs/system-information-and-utilities/services)** | + | 以下服务支持 VRF：<code>telnet</code>、<code>www</code>、<code>ssh</code>、<code>www-ssl</code>、<code>api</code>、<code>winbox</code>、<code>api-ssl</code>。<code>ftp</code> 服务不支持更改 VRF。<br/><code>/ip/service/set telnet vrf=vrf1</code> |
+| **[L2TP 客户端](/docs/virtual-private-networks/l2tp)** | + | `/interface/l2tp-client add connect-to=192.168.88.1@vrf1 name=l2tp-out1 user=l2tp-client` |
 | **[MPLS](/docs/user-guides/routing-and-networking-protocols/mpls)** | + | `/mpls/ldp/add vrf=vrf1` |
 | **[Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch)** | + | `/tool/netwatch/add host=192.168.88.1@vrf1` |
 | **[NTP](/docs/system-information-and-utilities/ntp)** | + | <code>/system/ntp/client/set vrf=vrf1</code><br/><code>/system/ntp/server/set vrf=vrf1</code> |
@@ -131,9 +131,9 @@ Columns: NAME, PORT, CERTIFICATE, VRF
 | **[L2TP-ether](/docs/virtual-private-networks/l2tp#l2tp-ether)** | + | `/interface/l2tp-ether/add connect-to=192.168.2.2@vrf` |
 | **[VXLAN](/docs/bridging-and-switching/vxlan)** | + | `/interface/vxlan/add vni=10 vtep-vrf=vrf1` |
 | **[Fetch](/docs/system-information-and-utilities/fetch)** | + | `/tool/fetch address=10.155.28.236@vrf1 mode=ftp src-path=my_file.pcap user=admin password=""` |
-| **[DNS](/docs/network-management/dns)** | + <br/> Starting from RouterOS v7.21 | Specifies in which VRF the router will listen for DNS queries.<br/><code>/ip/dns/set vrf=vrf1</code><br/>Specifies which VRF is used to contact upstream servers.<br/><code>/ip/dns/set servers=8.8.8.8@vrf1</code> |
-| **[DHCP-Relay](/docs/network-management/dhcp)** | + <br/> Starting from RouterOS v7.15 | <code>/ip/dhcp-relay/set dhcp-server-vrf=vrf1</code><br/><em>If the DHCP client is in the same VRF, a special parameter in the "ip dhcp-relay" configuration is not needed.</em> |
-| **[Remote logging](/docs/diagnostics-monitoring-and-troubleshooting/log)** | + <br/> Starting from RouterOS v7.19 | `/system/logging/action add name=remote1 remote=192.168.1.1 target=remote vrf=vrf1` |
+| **[DNS](/docs/network-management/dns)** | + <br/> 从 RouterOS v7.21 开始 | 指定路由器在哪个 VRF 中监听 DNS 查询。<br/><code>/ip/dns/set vrf=vrf1</code><br/>指定用于联系上游服务器的 VRF。<br/><code>/ip/dns/set servers=8.8.8.8@vrf1</code> |
+| **[DHCP 中继](/docs/network-management/dhcp)** | + <br/> 从 RouterOS v7.15 开始 | <code>/ip/dhcp-relay/set dhcp-server-vrf=vrf1</code><br/><em>如果 DHCP 客户端位于同一 VRF 中，则无需在“ip dhcp-relay”配置中使用特殊参数。</em> |
+| **[远程日志](/docs/diagnostics-monitoring-and-troubleshooting/log)** | + <br/> 从 RouterOS v7.19 开始 | `/system/logging/action add name=remote1 remote=192.168.1.1 target=remote vrf=vrf1` |
 
 ## 防火墙中的 VRF 接口 {#vrf-interfaces-in-firewall}
 
@@ -828,9 +828,9 @@ B - blackhole, U - unreachable, P - prohibit
 
 路由 10.1.1.0/24 是从远程 BGP 对等体收到的，并且已安装到两张 VRF 路由表中。
 
-The routes 10.3.3.0/24 and 10.4.4.0/24 are also installed in both VRF routing tables. Each is a connected route in one table and a BGP route in another table. This has nothing to do with their being advertised with BGP. They are simply "advertised" to the local VPNv4 route table and locally reimported after that. Import and export **route-targets** determine in which tables they will end up.
+10.3.3.0/24 和 10.4.4.0/24 这两条路由也安装到了两个 VRF 路由表中。其中每一条在一个表中是直连路由，在另一个表中是 BGP 路由。这与它们是否通过 BGP 通告无关。它们只是被“通告”到本地 VPNv4 路由表，随后又在本地重新导入。导入和导出 **route-targets** 决定了它们最终会进入哪些表。
 
-This is evident from their attributes — they do not have the usual BGP properties (route 10.4.4.0/24).
+这从它们的属性中可以明显看出——路由 10.4.4.0/24 不具备通常的 BGP 属性。
 
 ```ros
 [admin@PE2] /routing/route> print detail where routing-table=cust-one
@@ -838,9 +838,9 @@ This is evident from their attributes — they do not have the usual BGP propert
 
 ```
 
-### Unique RD Per-Site vs Unique RD Per-Customer
+### 每站点唯一 RD 与每客户唯一 RD {#unique-rd-per-site-vs-unique-rd-per-customer}
 
-Consider a BGP VPN setup where two CUST_A sites announce the same network (111.12.0.0/24).
+假设一个 BGP VPN 配置场景，其中两个 CUST_A 站点宣告同一个网络（111.12.0.0/24）。
 
 ```mermaid
 graph LR
@@ -856,12 +856,12 @@ graph LR
     PE1 --- PE2
 ```
 
-There are two ways to handle setups like this:
+处理此类配置有两种方式：
 
-- Per-customer (CUST_A VPN on Router 1 has the same [route distinguisher](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target) (let's assume RD=1:1) as CUST_A VPN on Router 2).
-- Per-site (each CUST_A site has a unique Route Distinguisher).
+- 按客户（Router 1 上的 CUST_A VPN 与 Router 2 上的 CUST_A VPN 使用相同的[路由标识符](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target)（假设 RD=1:1））。
+- 按站点（每个 CUST_A 站点使用唯一的路由标识符）。
 
-In the first case, CUST_A sites on Router1 have exported the VPNv4 route and advertise it to the remote PE.
+在第一种情况下，Router1 上的 CUST_A 站点已导出 VPNv4 路由，并将其通告给远端 PE。
 
 ```routeros
  Ay   afi=vpnv4 contribution=active dst-address=111.12.0.0/24&1:1 routing-table=main label=16 gateway=vrf-dummy@vrfTest
@@ -870,7 +870,7 @@ In the first case, CUST_A sites on Router1 have exported the VPNv4 route and adv
        debug.fwp-ptr=0x20302600
 ```
 
-CUST_A site on Router2 also exports a VPNv4 route and has received a VPNv4 route from another site as well:
+Router2 上的 CUST_A 站点还导出了一条 VPNv4 路由，并且也收到了来自另一个站点的一条 VPNv4 路由：
 
 ```routeros
  Ab + afi=vpnv4 contribution=active dst-address=111.12.0.0/24&1:1 routing-table=main label=16 gateway=111.11.0.2
@@ -884,15 +884,15 @@ CUST_A site on Router2 also exports a VPNv4 route and has received a VPNv4 route
        debug.fwp-ptr=0x20342540
 ```
 
-RouterOS advertises only one best route. In case of ECMP, by default it picks the first one from the list, which happens to be a BGP VPNv4 route received from the remote site, and the remote site will not get the second route. This leads to a situation where one site has two redundant routes in the VRF but the other site does not. On the site where the VRF does not have the installed VPN route and the local route becomes inactive, BGP needs to send a withdraw, recalculate the main table, receive an update from the remote site, and import the new best route into CUST_A VRF, leading to slower convergence.
+RouterOS 只通告一条最佳路由。在 ECMP 情况下，它默认从列表中选择第一条，而这条恰好是从远端站点收到的 BGP VPNv4 路由，因此远端站点不会收到第二条路由。这会导致一个站点的 VRF 中有两条冗余路由，而另一个站点没有。在 VRF 中没有已安装的 VPN 路由且本地路由变为非活动状态的站点上，BGP 需要发送撤销消息、重新计算主表、从远端站点接收更新，并将新的最佳路由导入 CUST_A VRF，从而导致收敛变慢。
 
-This behavior can be changed with [route selection filters](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering), but it is outside the scope of this example.
+可以通过[路由选择过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)改变此行为，但这不在本示例的范围内。
 
-A similar situation occurs if the route exported to VPNv4 is also a BGP route received from the customer CE-PE session, except that instead of ECMP, the BGP best-path selection process is applied to VPNv4 routes and only one best route is selected.
+如果导出到 VPNv4 的路由同时也是从客户 CE-PE 会话收到的 BGP 路由，则会出现类似情况，只不过此时不采用 ECMP，而是对 VPNv4 路由执行 BGP 最佳路径选择过程，并且只选择一条最佳路由。
 
-If a unique route distinguisher is assigned per site (for example, 1.1.1.1:1 on the first site and 1.1.1.2:1 on the second site), VPNv4 routes are no longer subject to selection because they are now considered unique destinations, and both are imported into the VRF.
+如果为每个站点分配唯一的路由区分符（例如，第一个站点为 1.1.1.1:1，第二个站点为 1.1.1.2:1），则 VPNv4 路由不再参与选择，因为它们现在被视为唯一目的地，并且两者都会导入 VRF。
 
-**CUST_A on Router1**
+**Router1 上的 CUST_A**
 
 ```routeros
 [admin@CCR2004_2XS_111] /routing/route> print detail
@@ -913,7 +913,7 @@ If a unique route distinguisher is assigned per site (for example, 1.1.1.1:1 on 
   D y  111.12.0.0/24       111.11.0.1         vrfTest             200
 ```
 
-**CUST_A on Router2**
+**Router2 上的 CUST_A**
 
 ```routeros
 [admin@CCR2004_2XS_111] /routing/route> print detail
@@ -934,10 +934,10 @@ If a unique route distinguisher is assigned per site (for example, 1.1.1.1:1 on 
  D y 111.12.0.0/24       111.11.0.2         vrfTest             200
 ```
 
-In this case, compared to the previous setup, when a local route from any of the sites becomes inactive, the switch to an alternative route happens immediately.
+在这种情况下，与之前的配置相比，当任意站点的本地路由变为非活动状态时，会立即切换到备用路由。
 
 ## References
 
 [RFC 4364: BGP/MPLS IP Virtual Private Networks (VPNs)](http://www.ietf.org/rfc/rfc4364.txt)
 
-MPLS Fundamentals, chapter 7, *Luc De Ghein*, Cisco Press 2006
+MPLS 基础，第 7 章，*Luc De Ghein*，Cisco Press 2006

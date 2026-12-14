@@ -169,6 +169,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "L2TP",
+   "original": "L2TP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "LDP",
    "original": "LDP",
    "reason": "model-kept-proper-noun"
@@ -274,6 +279,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "OpenVPN",
+   "original": "OpenVPN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Openflow",
    "original": "Openflow",
    "reason": "model-kept-proper-noun"
@@ -296,6 +306,11 @@
   {
    "key": "PPP AAA",
    "original": "PPP AAA",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "PPTP",
+   "original": "PPTP",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -389,6 +404,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "SSTP",
+   "original": "SSTP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Socksify",
    "original": "Socksify",
    "reason": "model-kept-proper-noun"
@@ -461,6 +481,11 @@
   {
    "key": "VPLS",
    "original": "VPLS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "VRF",
+   "original": "VRF",
    "reason": "model-kept-proper-noun"
   },
   {

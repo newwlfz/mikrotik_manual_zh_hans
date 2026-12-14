@@ -1,12 +1,12 @@
 ---
 title: "OpenVPN"
-description: 'OpenVPN is a secure VPN protocol offering Layer 2/3 tunneling, IPv4/IPv6 support, and flexible transport protocols (UDP/TCP). It supports client-server deployments with configurable authentication, encryption ciphers, and route management. OpenVPN on RouterOS has limitations like missing LZO compression and NCP autonegotiation, while offering TLS-based authentication and importable'
+description: "OpenVPN 是一种安全的 VPN 协议，提供二层/三层隧道、IPv4/IPv6 支持以及灵活的传输协议（UDP/TCP）。它支持客户端/服务器部署，可配置认证方式、加密算法和路由管理。RouterOS 上的 OpenVPN 存在一些限制，例如缺少 LZO 压缩和 NCP 自动协商，但同时提供基于 TLS 的认证和可导入的"
 tags:
   - 'openvpn'
   - 'tls'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/openvpn
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:59:31.160Z"
+translated_at: "2026-12-14T03:30:40.001Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -20,52 +20,52 @@ OpenVPN 可用于多个平台，包括 Linux、Windows、macOS 和其他操作�
 
 OpenVPN 可通过用户数据报协议（UDP）或传输控制协议（TCP）运行，便于管理员选择最适合其网络需求的传输协议。多个 VPN 会话可复用一个 TCP 或 UDP 端口。
 
-OpenVPN can also operate through HTTP and SOCKS proxy servers, which may be useful in network environments with restricted outbound connectivity. Its flexibility, strong cryptographic support, and broad platform compatibility make OpenVPN a commonly deployed VPN solution.
+OpenVPN 还可通过 HTTP 和 SOCKS 代理服务器运行，这在出站连接受限的网络环境中可能很有用。OpenVPN 灵活性高、加密支持强大且平台兼容性广泛，因此是一种常用的 VPN 解决方案。
 
 ## Limitations
 
-ROS has its own OpenVPN implementation, but not all OpenVPN features are supported, and not all unsupported features are listed. Currently, notable unsupported OpenVPN features include:
+ROS 有自己的 OpenVPN 实现，但并非支持所有 OpenVPN 功能，也并非所有不受支持的功能都会列出。目前，值得注意的不受支持的 OpenVPN 功能包括：
 
-- LZO compression. \*\*DEPRECATED\*\* Compression is generally not recommended. VPN tunnels that use compression are vulnerable to the VORACLE attack.
-- NCP autonegotiation. The cipher must be specified in the `.ovpn` file when connecting to an ROS OpenVPN server.
+- LZO 压缩。\*\*DEPRECATED\*\* 通常不建议使用压缩。使用压缩的 VPN 隧道容易受到 VORACLE 攻击。
+- NCP 自动协商。连接到 ROS OpenVPN 服务器时，必须在 `.ovpn` 文件中指定加密算法。
 
-OpenVPN usernames are limited to 27 characters, and passwords are limited to 233 characters. The password limit was increased to 1000 characters starting from version `7.18_ab253`.
+OpenVPN 用户名限制为 27 个字符，密码限制为 233 个字符。从版本 `7.18_ab253` 开始，密码限制已提高到 1000 个字符。
 
-## OVPN Client
+## OVPN 客户端 {#ovpn-client}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **add-default-route** (*yes* \| *no*; Default: **no**) | Whether to add OVPN remote address as a default route. |
-| **auth** (*md5* \| *sha1* \| *null* \| *sha256* \| *sha512*; Default: **sha1**) | Allowed authentication methods. |
-| **certificate** (*string* \| *none*; Default: **none**) | Name of the client certificate |
-| **cipher** (*null* \| *aes128-cbc* \| *aes128-gcm* \| *aes192-cbc* \| *aes192-gcm* \| *aes256-cbc* \| *aes256-gcm* \| *blowfish128*; Default: **blowfish128**) | Allowed ciphers. In order to use GCM type ciphers, the "auth" parameter must be set to "null", because GCM cipher is also responsible for "auth", if used. |
-| **comment** (*string*; Default: ) | Descriptive name of an item |
-| **connect-to** (*IP\|IPv6*; Default: ) | Remote address of the OVPN server. |
-| **disabled** (*yes* \| *no*; Default: **yes**) | Whether the interface is disabled or not. By default it is disabled. |
-| **mac-address** (*MAC*; Default: ) | MAC address of OVPN interface. Will be automatically generated if not specified. |
-| **max-mtu** (*integer*; Default: **1500**) | Maximum Transmission Unit. Max packet size that the OVPN interface will be able to send without packet fragmentation. |
-| **mode** (*ip* \| *ethernet*; Default: **ip**) | Layer3 or layer2 tunnel mode (alternatively tun, tap) |
-| **name** (*string*; Default: ) | Descriptive name of the interface. |
-| **password** (*string*; Default: **""**) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Password used for authentication. The value of the password should not be longer than 1000 chars. |
-| **port** (*integer*; Default: **1194**) | Port to connect to. |
-| **profile** (*name*; Default: **default**) | Specifies which PPP profile configuration will be used when establishing the tunnel. |
-| **protocol** (*tcp*\| *udp*; Default: **tcp**) | Indicates the protocol to use when connecting with the remote endpoint. |
-| **verify-server-certificate**(*yes* \| *no*; Default: **no**) | Checks the certificate's CN or SAN against the "connect-to" parameter. The IP or hostname must be present in the server's certificate. |
-| **tls-version** (*any*\|*only-1.2*; Default: **any**) | Specifies which TLS versions to allow |
-| **use-peer-dns**(*yes* \| *no*; Default: **no**) | Whether to add DNS servers provided by the OVPN server to IP/DNS configuration. |
-| **route-nopull** (*yes* \| *no*; Default: **no**) | Specifies whether to allow the OVPN server to add routes to the OVPN client instance routing table. |
-| **user** (*string*; Default: ) | User name used for authentication. |
+| **add-default-route** (*yes* \| *no*; Default: **no**) | 是否将 OVPN 远端地址添加为默认路由。 |
+| **auth** (*md5* \| *sha1* \| *null* \| *sha256* \| *sha512*; Default: **sha1**) | 允许的认证方法。 |
+| **certificate** (*string* \| *none*; Default: **none**) | 客户端证书的名称。 |
+| **cipher** (*null* \| *aes128-cbc* \| *aes128-gcm* \| *aes192-cbc* \| *aes192-gcm* \| *aes256-cbc* \| *aes256-gcm* \| *blowfish128*; Default: **blowfish128**) | 允许的加密算法。要使用 GCM 类型的加密算法，必须将“auth”参数设置为“null”，因为使用 GCM 加密算法时，它还负责“auth”。 |
+| **comment** (*string*; Default: ) | 条目的描述性名称。 |
+| **connect-to** (*IP\|IPv6*; Default: ) | OVPN 服务器的远端地址。 |
+| **disabled** (*yes* \| *no*; Default: **yes**) | 接口是否被禁用。默认处于禁用状态。 |
+| **mac-address** (*MAC*; Default: ) | OVPN 接口的 MAC 地址。未指定时将自动生成。 |
+| **max-mtu** (*integer*; Default: **1500**) | 最大传输单元。OVPN 接口在不进行数据包分片的情况下能够发送的最大数据包大小。 |
+| **mode** (*ip* \| *ethernet*; Default: **ip**) | 三层或二层隧道模式（也可称为 tun、tap）。 |
+| **name** (*string*; Default: ) | 接口的描述性名称。 |
+| **password** (*string*; Default: **""**) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于认证的密码。密码长度不应超过 1000 个字符。 |
+| **port** (*integer*; Default: **1194**) | 要连接的端口。 |
+| **profile** (*name*; Default: **default**) | 指定建立隧道时使用哪个 PPP 配置文件。 |
+| **protocol** (*tcp*\| *udp*; Default: **tcp**) | 指示与远端端点建立连接时使用的协议。 |
+| **verify-server-certificate**(*yes* \| *no*; Default: **no**) | 将证书的 CN 或 SAN 与“connect-to”参数进行核对。IP 或主机名必须存在于服务器的证书中。 |
+| **tls-version** (*any*\|*only-1.2*; Default: **any**) | 指定允许使用的 TLS 版本。 |
+| **use-peer-dns**(*yes* \| *no*; Default: **no**) | 是否将 OVPN 服务器提供的 DNS 服务器添加到 IP/DNS 配置中。 |
+| **route-nopull** (*yes* \| *no*; Default: **no**) | 指定是否允许 OVPN 服务器向 OVPN 客户端实例的路由表添加路由。 |
+| **user** (*string*; Default: ) | 用于认证的用户名。 |
 
-It is also possible to import the OVPN client configuration from a `.ovpn` configuration file. This file is usually provided by the OVPN server and already contains the required configuration, so only a few parameters need to be configured manually.
+也可以从 `.ovpn` 配置文件导入 OVPN 客户端配置。该文件通常由 OVPN 服务器提供，并且已经包含所需的配置，因此只需手动配置少量参数。
 
 ```ros
 /interface/ovpn-client/import-ovpn-configuration ovpn-password=securepassword \
 key-passphrase=certificatekeypassphrase ovpn-user=myuserid skip-cert-import=no 
 ```
 
-OVPN client supports TLS authentication. The `tls-auth` configuration can only be added by importing a `.ovpn` configuration file. Using `tls-auth` requires generating a shared secret key, which must be included in the client `.ovpn` configuration file.
+OVPN 客户端支持 TLS 认证。只能通过导入 `.ovpn` 配置文件来添加 `tls-auth` 配置。使用 `tls-auth` 需要生成共享密钥，该密钥必须包含在客户端的 `.ovpn` 配置文件中。
 
-ROS client requires a username and password. Authentication is managed by the server side. If the server supports TLS authentication, the username is ignored.
+ROS 客户端需要用户名和密码。认证由服务器端管理。如果服务器支持 TLS 认证，则用户名将被忽略。
 
 ```ros
 key-direction 1
@@ -84,69 +84,69 @@ key-direction 1
 
 ## Tls-crypt, tls-crypt v2
 
-To improve TLS authentication, `tls-crypt` support was added in version `7.17rc3`.
+为改进 TLS 认证，自版本 `7.17rc3` 起增加了对 `tls-crypt` 的支持。
 
-`tls-crypt` and `tls-crypt v2` are supported only by the OVPN client with the following settings:
+仅 OVPN 客户端在以下设置下支持 `tls-crypt` 和 `tls-crypt v2`：
 
-- `auth SHA256` and no `key-direction` in the server configuration;
-- `auth SHA256` and `key-direction 1` in the client configuration are required for authentication to work.
+- 服务器配置中使用 `auth SHA256`，且没有 `key-direction`；
+- 要使认证正常工作，客户端配置中必须包含 `auth SHA256` 和 `key-direction 1`。
 
-## Example configuration files
+## 示例配置文件 {#example-configuration-files}
 
 [client-1.ovpn](pathname:///assets/291241994_client-1.ovpn)
 [server-1.conf](pathname:///assets/291241995_server-1.conf)
 
-## OVPN Server
+## OVPN 服务器 {#ovpn-server}
 
-**Sub-menu:** `/interface/ovpn-server`
+**子菜单：** `/interface/ovpn-server`
 
-An interface is created for each tunnel established to the specified server. There are two types of interfaces in the OVPN server configuration:
+每建立一条到指定服务器的隧道，就会创建一个接口。OVPN 服务器配置中的接口分为两类：
 
-- Static interfaces are added administratively when there is a need to reference a specific interface name (for example, in firewall rules or elsewhere) created for a particular user.
-- Dynamic interfaces are added to this list automatically whenever a user connects and their username does not match any existing static entry, or if the matching static entry is already active, since two separate tunnel interfaces cannot use the same name.
+- 静态接口由管理员添加，适用于需要引用为特定用户创建的某个接口名称的场景（例如在防火墙规则或其他位置）。
+- 每当用户连接且其用户名不匹配任何现有静态条目，或匹配的静态条目已处于活动状态时，动态接口会自动添加到此列表，因为两个独立的隧道接口不能使用同一名称。
 
-Dynamic interfaces appear when a user connects and disappear after the user disconnects. Because of this, it is not possible to reference the tunnel created for that user in router configuration (for example, in firewall rules). If persistent rules are required for a user, create a static entry. Otherwise, dynamic configuration is sufficient.
+动态接口在用户连接时出现，并在用户断开连接后消失。因此，无法在路由器配置中引用为该用户创建的隧道（例如在防火墙规则中）。如果需要为用户设置持久规则，请创建静态条目。否则，动态配置即可。
 
 :::warning
-After upgrading to version `7.17`, the OVPN server receives its own configuration due to multiple server support.
+升级到版本 `7.17` 后，由于支持多个服务器，OVPN 服务器会获得自己的配置。
 
-A disabled OVPN server with an assigned MAC address appears in the configuration:
+配置中会出现一个已分配 MAC 地址且处于禁用状态的 OVPN 服务器：
 `/interface/ovpn-server/server/add mac-address=99:99:99:99:99:99 name=ovpn-server1`
 
-**Warning:** In both cases, PPP users must be configured properly. Static entries do not replace PPP configuration.
+**警告：** 无论哪种情况，都必须正确配置 PPP 用户。静态条目不能替代 PPP 配置。
 :::
 
-### Server Configuration
+### 服务器配置 {#server-configuration}
 
-#### Properties
+#### 属性 {#properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **auth** (*md5* \| *sha1* \| *null* \| *sha256* \| *sha512*; Default: **sha1,md5,sha256,sha512**) | Authentication methods that the server will accept. |
-| **certificate** (*name* \| *none*; Default: **none**) | Name of the certificate that the OVPN server will use. |
-| **cipher** (*null* \| *aes128-cbc* \| *aes128-gcm* \| *aes192-cbc* \| *aes192-gcm* \| *aes256-cbc* \| *aes256-gcm* \| *blowfish128*; Default: **aes128-cbc,blowfish128**) | Allowed ciphers. |
-| **default-profile** (*name*; Default: **default**) | Default profile to use. |
-| **disabled** (*yes* \| *no*; Default: **yes**) | Defines whether the OVPN server is enabled or not. |
-| **protocol (*tcp*\| *udp*; Default: tcp)** | Indicates the protocol to use when connecting with the remote endpoint. |
-| **keepalive-timeout** (*integer* \| *disabled*; Default: **60**) | Defines the time period (in seconds) after which the router is starting to send keepalive packets every second. If no traffic and no keepalive responses have come for that period of time (i.e. 2 \* keepalive-timeout), the not responding client is proclaimed disconnected |
-| **mac-address** (*MAC*; Default: ) | Automatically generated MAC address of the server. |
-| **max-mtu** (*integer*; Default: **1500**) | Maximum Transmission Unit. Max packet size that the OVPN interface will be able to send without packet fragmentation. |
-| **mode** (*ip* \| *ethernet*; Default: **ip**) | Layer3 or layer2 tunnel mode (alternatively tun, tap) |
-| **name** *(string)* | Name of the server |
-| **netmask** (*integer*; Default: **24**) | Subnet mask to be applied to the client. |
-| **port** (*integer*; Default: **1194**) | Port to run the server on. |
-| **require-client-certificate** (*yes* \| *no*; Default: **no**) | If set to yes, then the server checks whether the client's certificate belongs to the same certificate chain. |
-| **redirect-gateway** (*def1* \| *disabled* \| *ipv6;* Default: **disabled**) | Specifies what kind of routes the OVPN client must add to the routing table. <br/><code>def1</code> – Use this flag to override the default gateway by using 0.0.0.0/1 and 128.0.0.0/1 rather than 0.0.0.0/0. This has the benefit of overriding but not wiping out the original default gateway. <code>disabled</code> - Do not send redirect-gateway flags to the OVPN client. <code>ipv6</code> - Redirect IPv6 routing into the tunnel on the client side. This works similarly to the def1 flag, that is, more specific IPv6 routes are added (2000::/4 and 3000::/4), covering the whole IPv6 unicast space. |
-| **enable-tun-ipv6** (y*es* \| *no;* Default: **no**) | Specifies if IPv6 IP tunneling mode should be possible with this OVPN server. |
-| **ipv6-prefix-len** (*integer;* Default: **64**) | Length of IPv6 prefix for IPv6 address which will be used when generating the OVPN interface on the server side. |
-| **reneg-sec** (*integer;* Default: **3600)** | Key renegotiation seconds, the time the server periodically renegotiates the secret key for the data channel. |
-| **push-routes** (*string*; Default: ) | Push route support is added in 7.14, the maximum of possible input is limited to 1400 characters or 37 pushed routes. IPv6 support added in 7.21\_ab220. |
-| **tls-version** (any\| *only-1.2 ;* Default: **any** ) | TLS protocol setting. |
-| **tun-server-ipv6** (*IPv6 prefix;* Default: **::**) | IPv6 prefix address which will be used when generating the OVPN interface on the server side. |
-| **user-auth-method** (*mschap2 \| pap ; Default **pap***) | By default pap authentication method is used, if preferred server authentication with chap challenge set mschap2 in server settings. |
-| **vrf** () | VRF in which to listen for connection attempts |
+| **auth** (*md5* \| *sha1* \| *null* \| *sha256* \| *sha512*; Default: **sha1,md5,sha256,sha512**) | 服务器将接受的身份验证方法。 |
+| **certificate** (*name* \| *none*; Default: **none**) | OVPN 服务器将使用的证书名称。 |
+| **cipher** (*null* \| *aes128-cbc* \| *aes128-gcm* \| *aes192-cbc* \| *aes192-gcm* \| *aes256-cbc* \| *aes256-gcm* \| *blowfish128*; Default: **aes128-cbc,blowfish128**) | 允许的加密算法。 |
+| **default-profile** (*name*; Default: **default**) | 要使用的默认配置。 |
+| **disabled** (*yes* \| *no*; Default: **yes**) | 定义 OVPN 服务器是否启用。 |
+| **protocol (*tcp*\| *udp*; Default: tcp)** | 指定与远端连接时使用的协议。 |
+| **keepalive-timeout** (*integer* \| *disabled*; Default: **60**) | 定义时间段（以秒为单位），超过该时间后路由器开始每秒发送 keepalive 数据包。如果在该时间段内（即 2 \* keepalive-timeout）既没有流量也没有 keepalive 响应，则无响应的客户端被宣告为断开连接 |
+| **mac-address** (*MAC*; Default: ) | 服务器自动生成的 MAC 地址。 |
+| **max-mtu** (*integer*; Default: **1500**) | 最大传输单元。OVPN 接口在不进行数据包分片的情况下能够发送的最大数据包大小。 |
+| **mode** (*ip* \| *ethernet*; Default: **ip**) | 三层或二层隧道模式（也可称为 tun、tap） |
+| **name** *(string)* | 服务器名称 |
+| **netmask** (*integer*; Default: **24**) | 应用于客户端的子网掩码。 |
+| **port** (*integer*; Default: **1194**) | 运行服务器的端口。 |
+| **require-client-certificate** (*yes* \| *no*; Default: **no**) | 如果设为 yes，则服务器会检查客户端证书是否属于同一证书链。 |
+| **redirect-gateway** (*def1* \| *disabled* \| *ipv6;* Default: **disabled**) | 指定 OVPN 客户端必须向路由表添加何种路由。<br/><code>def1</code> – 使用此标志可通过 0.0.0.0/1 和 128.0.0.0/1 而非 0.0.0.0/0 覆盖默认网关。这样做的好处是覆盖原有默认网关而不将其清除。<code>disabled</code> - 不向 OVPN 客户端发送 redirect-gateway 标志。<code>ipv6</code> - 在客户端侧将 IPv6 路由重定向到隧道中。其工作方式与 def1 标志类似，即添加更具体的 IPv6 路由（2000::/4 和 3000::/4），覆盖整个 IPv6 单播空间。 |
+| **enable-tun-ipv6** (y*es* \| *no;* Default: **no**) | 指定此 OVPN 服务器是否应支持 IPv6 IP 隧道模式。 |
+| **ipv6-prefix-len** (*integer;* Default: **64**) | 在服务器侧生成 OVPN 接口时将使用的 IPv6 地址的 IPv6 前缀长度。 |
+| **reneg-sec** (*integer;* Default: **3600)** | 密钥重新协商秒数，即服务器为数据通道定期重新协商密钥的时间。 |
+| **push-routes** (*string*; Default: ) | push route 支持在 7.14 中添加，最大可输入内容限制为 1400 个字符或 37 条推送路由。IPv6 支持在 7.21\_ab220 中添加。 |
+| **tls-version** (any\| *only-1.2 ;* Default: **any** ) | TLS 协议设置。 |
+| **tun-server-ipv6** (*IPv6 prefix;* Default: **::**) | 在服务器侧生成 OVPN 接口时将使用的 IPv6 前缀地址。 |
+| **user-auth-method** (*mschap2 \| pap ; Default **pap***) | 默认使用 pap 身份验证方法；如果希望服务器使用 chap 质询进行身份验证，请在服务器设置中设置 mschap2。 |
+| **vrf** () | 用于侦听连接尝试的 VRF |
 
-It is also possible to prepare a `.ovpn` file for the OVPN client, which can be easily imported on the end device. **The server must have the required client certificate option enabled for export to work.**
+也可以为 OVPN 客户端准备 `.ovpn` 文件，该文件可轻松导入终端设备。**要使导出正常工作，服务器必须启用所需的客户端证书选项。**
 
 ```ros
 /interface/ovpn-server/server/export-client-configuration ca-certificate=ca.crt  client-certificate=cert_e
@@ -154,26 +154,26 @@ xport_rw-client.crt  client-cert-key=cert_export_rw-client.key server-address=1.
 ```
 
 :::info
-It is very important that the router date is within the validity period of the installed certificate. To avoid certificate verification issues, enable **NTP** date synchronization on both the server and the client.
+路由器的日期处于所安装证书的有效期内，这一点非常重要。为避免证书验证问题，请在服务器和客户端上都启用 **NTP** 时间同步。
 :::
 
-## Example
+## 示例 {#example}
 
-### Setup Overview
+### 设置概览 {#setup-overview}
 
 ![](/img/0b0a9eebe9f16be2.webp)
 
-Assume that the office public IP address is `2.2.2.2`, and two remote OVPN clients need access to the `10.5.8.20` host and the `192.168.55.0/24` network located behind the office gateway.
+假设办公室公网 IP 地址为 `2.2.2.2`，并且两个远程 OVPN 客户端需要访问位于办公室网关之后的 `10.5.8.20` 主机和 `192.168.55.0/24` 网络。
 
-### Creating Certificates
+### 创建证书 {#creating-certificates}
 
-All certificates can be created on the RouterOS server using the certificate manager. [See example >>](/docs/authentication-authorization-accounting/certificates)
+所有证书均可使用证书管理器在 RouterOS 服务器上创建。[参见示例 >>](/docs/authentication-authorization-accounting/certificates)
 
-For the simplest setup, only an OVPN server certificate is required.
+最简单的设置只需要 OVPN 服务器证书。
 
-### Server Config
+### 服务器配置 {#server-config}
 
-The first step is to create an IP pool from which client addresses will be assigned, and then create user accounts.
+第一步是创建用于分配客户端地址的 IP 地址池，然后创建用户账户。
 
 ```ros
 /ip/pool/add name=ovpn-pool range=192.168.77.2-192.168.77.254
@@ -184,15 +184,15 @@ add name=client1 password=123 profile=ovpn
 add name=client2 password=234 profile=ovpn
 ```
 
-Assume that the server certificate has already been created and is named `server`.
+假设服务器证书已创建，且名称为 `server`。
 
 ```ros
 /interface/ovpn-server/server/add disabled=no certificate=server name=myServer
 ```
 
-### Client Config
+### 客户端配置 {#client-config}
 
-Manually add which networks you want to access over the tunnel.
+手动添加希望通过隧道访问的网络。
 
 ```ros
 /interface/ovpn-client
@@ -203,18 +203,18 @@ add dst-address=192.168.55.0/24 gateway=ovpn-client1
 /ip/firewall/nat/add chain=srcnat action=masquerade out-interface=ovpn-client1
 ```
 
-### Push Route
+### 推送路由 {#push-route}
 
-Push route support was added in version `7.14`. The maximum input is limited to \*\*1400\*\* characters or 37 routes. IPv6 support was added in version `7.21_ab220`.  
-Example: `route network/IP [netmask] [gateway] [metric]`.
+推送路由支持已在 `7.14` 版本中添加。最大输入限制为 \*\*1400\*\* 个字符或 37 条路由。IPv6 支持已在 `7.21_ab220` 版本中添加。  
+示例：`route network/IP [netmask] [gateway] [metric]`。
 
 ```ros
 /interface/ovpn-server/server/set 0 push-routes-ipv6="fdaa::/64,2001:db8::/32"
 ```
 
-### VRF support
+### VRF 支持 {#vrf-support}
 
-Support starting from \*\*version 7.17\*\* was added, and several configuration changes were introduced. If you are using the latest version, refer to this example:
+自 **7.17 版本** 起提供支持，并引入了若干配置变更。如果使用的是最新版本，请参阅以下示例：
 
 ```ros
       /interface/ovpn-server/server
