@@ -104,6 +104,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "EVPN",
+   "original": "EVPN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Fetch",
    "original": "Fetch",
    "reason": "model-kept-proper-noun"
@@ -249,6 +254,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "OSPF",
+   "original": "OSPF",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Openflow",
    "original": "Openflow",
    "reason": "model-kept-proper-noun"
@@ -306,6 +316,16 @@
   {
    "key": "REST API",
    "original": "REST API",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RIP",
+   "original": "RIP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RPKI",
+   "original": "RPKI",
    "reason": "model-kept-proper-noun"
   },
   {

@@ -1,15 +1,16 @@
 ---
-title: "Routing Table Calculation"
-description: 'Basic understanding of shortest path calculation.'
+title: "路由表计算"
+description: "基本了解最短路径计算。"
 tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T01:15:24.423Z"
+translated_at: "2026-12-14T01:46:50.787Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "路由表计算"
 ---
 
 链路状态数据库描述了路由器，以及互连这些路由器并可用于转发的链路。它还包含每条链路的开销（度量值）。该度量值用于计算通往目标网络的最短路径。
@@ -26,9 +27,9 @@ add interfaces=ether2 cost=100 area=backbone_v2
 
 OSPF 路由器使用 Dijkstra 的最短路径优先（SPF）算法来计算最短路径。该算法将路由器置于树的根节点，并根据到达目标所需的累计开销计算到每个目标的最短路径。尽管所有路由器都使用相同的链路状态数据库，但每台路由器都会计算自己的树。
 
-## SPT Calculation
+## SPT 计算 {#spt-calculation}
 
-Assume the following network. The network consists of 4 routers. OSPF costs for outgoing interfaces are shown near the line representing the link. To build the shortest-path tree for router R1, make R1 the root and calculate the smallest cost for each destination.
+假设有以下网络。该网络由 4 台路由器组成。出接口的 OSPF 开销显示在代表链路的线路附近。要为路由器 R1 构建最短路径树，请将 R1 作为根，并计算每个目的地的最小开销。
 
 ```mermaid
 graph LR
@@ -56,7 +57,7 @@ graph LR
     classDef N1,N2,N3 stroke:#4682b4,stroke-width:3px,rx:50%,ry:30%
 ```
 
-Multiple shortest paths have been found to the 172.16.1.0 network. This allows load balancing of the traffic to the destination. Such routes are known as [equal-cost multipath (ECMP)](/docs/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes). After the shortest-path tree is built, the router builds the routing table accordingly. Networks are reached according to the cost calculated in the tree.
+已找到到达 172.16.1.0 网络的多条最短路径。这允许对发往目的地的流量进行负载均衡。此类路由称为[等价多路径（ECMP）](/docs/user-guides/routing-and-networking-protocols/routing-decision#multipath-ecmp-routes)。构建最短路径树后，路由器会相应地构建路由表。各网络根据树中计算出的开销到达。
 
 ```mermaid
 graph 
@@ -94,35 +95,35 @@ graph
     classDef N1,N2,N3 stroke:#4682b4,stroke-width:3px,rx:50%,ry:30%
 ```
 
-The routing table calculation looks simple; however, when some of the OSPF extensions are used or OSPF areas are calculated, the routing calculation gets more complicated.
+路由表计算看起来很简单；然而，当使用某些 OSPF 扩展或计算 OSPF 区域时，路由计算会变得更加复杂。
 
-## Forwarding Address
+## 转发地址 {#forwarding-address}
 
-An OSPF router can set the **forwarding-address** to something other than itself, indicating an alternate next-hop is possible. In most cases, the forwarding address is set to **0.0.0.0**, which suggests the route is reachable only by using the advertising router.
+OSPF 路由器可以将 **forwarding-address** 设置为自身以外的地址，表示可能使用其他下一跳。大多数情况下，转发地址被设置为 **0.0.0.0**，这意味着只能通过发布该路由的路由器才能到达该路由。
 
-The forwarding address is set in the LSA if the following conditions are met:
+当满足以下条件时，LSA 中会设置转发地址：
 
-- OSPF must be enabled on the next-hop interface.
-- The next-hop address falls into the network provided by OSPF networks.
+- 下一跳接口上必须启用 OSPF。
+- 下一跳地址必须落在 OSPF networks 所涵盖的网络范围内。
 
-A router receiving such an LSA can use a forwarding address if OSPF is able to resolve the forwarding address. If the forwarding address is not resolved directly, the router sets the next-hop for the forwarding address from the LSA as a gateway. If the forwarding address is not resolved at all, the gateway will be the originator-id. Resolution happens only by using OSPF instance routes, not the whole routing table.
+接收到此类 LSA 的路由器，如果 OSPF 能够解析转发地址，就可以使用该转发地址。如果转发地址无法被直接解析，路由器会将 LSA 中转发地址的下一跳设置为网关。如果转发地址完全无法解析，则网关将使用 originator-id。解析仅通过 OSPF 实例路由进行，而不使用整个路由表。
 
-Consider the following example setup:
+考虑以下示例环境：
 
 ![](/img/2071a998272aed8b.jpg#gh-light-mode-only)
 ![](/img/4ae83be109501252.png#gh-dark-mode-only)
 
-Router **R1** has a static route to the external network _192.168.0.0/24_. OSPF is running between R1, R2, and R3, and the static route is distributed across the OSPF network.
+路由器 **R1** 到外部网络 _192.168.0.0/24_ 有一条静态路由。OSPF 在 R1、R2 和 R3 之间运行，该静态路由被分发到 OSPF 网络中。
 
-The problem in such a setup is obvious. R2 cannot reach the external network directly. Traffic to the LAN network from **R2** will be forwarded over router **R1**, but the network diagram shows **R2** can directly reach the router connected to the LAN network.
+这种环境中的问题显而易见。R2 无法直接到达外部网络。从 **R2** 发往 LAN 网络的流量将经由路由器 **R1** 转发，但网络图显示 **R2** 可以直接到达连接 LAN 网络的路由器。
 
-Knowing the forwarding address conditions, you can make router **R1** set the forwarding address. Add the 10.1.101.0/24 network to the OSPF networks in router **R1**'s configuration:
+了解转发地址的条件后，您可以让路由器 **R1** 设置转发地址。将 10.1.101.0/24 网络添加到路由器 **R1** 配置中的 OSPF 网络：
 
 ```ros
 /routing/ospf/interface-template add area=backbone_v2 networks=10.1.101.0/24
 ```
 
-Now verify the forwarding address works:
+现在验证转发地址是否生效：
 
 ```ros
 [admin@r2] /ip/route> print where dst-address=192.168.0.0/24
@@ -133,7 +134,7 @@ DAo 192.168.0.0/24    10.1.101.1%ether1       110
 
 ```
 
-On all OSPF routers, you will see the LSA set with a forwarding address other than 0.0.0.0.
+在所有 OSPF 路由器上，您会看到 LSA 中设置的转发地址不是 0.0.0.0。
 
 ```ros
 [admin@r2] /routing/ospf/lsa> print where id=192.168.0.0
@@ -149,5 +150,5 @@ Flags: S - self-originated, F - flushing, W - wraparound; D - dynamic
 ```
 
 :::tip
-OSPF adjacency between routers in the 10.1.101.0/24 network is not required.
+10.1.101.0/24 网络中的路由器之间不需要建立 OSPF 邻接关系。
 :::

@@ -1,15 +1,16 @@
 ---
-title: "Neighbor Relationship"
-description: 'Introduction on how neighbor relationships and adjacencies are formed.'
+title: "邻居关系"
+description: "介绍邻居关系和邻接关系是如何形成的。"
 tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T01:15:24.423Z"
+translated_at: "2026-12-14T01:46:50.787Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "邻居关系"
 ---
 
 OSPF 是一种链路状态协议，它将路由器接口视为一条 OSPF 链路。每当启动 OSPF 时，它都会将所有链路的状态添加到本地**链路状态数据库**中。
@@ -154,46 +155,46 @@ Point-to-MultiPoint 将网络视为点对点链路的集合。
 
 按设计，PTMP 网络不具备广播能力，因此 OSPF 邻居必须首先通过配置来发现，这一点与 NBMA 网络相同。所有通信都通过在邻居之间直接发送单播数据包来完成。在 RouterOS 中，静态邻居配置在 [`/routing/ospf/static-neighbor`](/docs/cli-reference/routing/ospf/static-neighbor) 菜单中进行设置。点对多点子网上不选举指定路由器（DR）和备份指定路由器（BDR）。
 
-For PTMP networks with broadcast support, a hybrid type named "ptmp-broadcast" can be used. This network type uses multicast Hellos to discover neighbors automatically and detect bidirectional communication between neighbors. After neighbor detection, "ptmp-broadcast" sends unicast packets directly to the discovered neighbors. This mode is compatible with the RouterOS v6 "ptmp" type.
+对于支持广播的 PTMP 网络，可以使用名为“ptmp-broadcast”的混合类型。该网络类型使用组播 Hello 报文自动发现邻居，并检测邻居之间的双向通信。完成邻居检测后，“ptmp-broadcast”直接向已发现的邻居发送单播数据包。该模式与 RouterOS v6 的“ptmp”类型兼容。
 
-## Master-Slave Relation
+## Master-Slave 关系 {#master-slave-relation}
 
-Before database synchronization can begin, a hierarchical order for exchanging information must be established to determine which router sends **Database Descriptor** (**DD**) packets first (**Master**). The master router is the one with the higher Router ID. This is a router [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority)-based relation for arranging the exchange of data between neighbors, and it does not affect DR/BDR election (the **DR** does not always have to be the **Master**).
+在开始数据库同步之前，必须先建立用于交换信息的分层顺序，以确定哪台路由器先发送 **Database Descriptor**（**DD**）数据包（**Master**）。Master 路由器是 Router ID 较大的路由器。这是一种基于路由器 [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority) 的关系，用于安排邻居之间的数据交换，不影响 DR/BDR 选举（**DR** 不必始终是 **Master**）。
 
-## Database Synchronization
+## 数据库同步 {#database-synchronization}
 
-Link-state database synchronization between OSPF routers is very important. Unsynchronized databases can lead to incorrectly calculated routing tables which could cause routing loops or black holes.
+OSPF 路由器之间的链路状态数据库同步非常重要。数据库不同步可能导致路由表计算错误，从而造成路由环路或黑洞。
 
-OSPF uses two types of database synchronization:
+OSPF 使用两种数据库同步方式：
 
-- Initial database synchronization.
-- Reliable flooding.
+- 初始数据库同步。
+- 可靠泛洪。
 
-When the connection between two neighbors first comes up, *initial database synchronization* occurs. OSPF uses explicit database download when neighbor connections first come up. This procedure is called **Database exchange**. Instead of sending the entire database, the OSPF router sends only its LSA headers in a sequence of OSPF **Database Description (DD)** packets. The router will send the next DD packet only when the previous packet is acknowledged. When an entire sequence of DD packets has been received, the router knows which LSAs it does not have and which LSAs are more recent. The router then sends **Link-State Request (LSR)** packets requesting desired LSAs, and the neighbor responds by flooding LSAs in **Link-State Update (LSU)** packets. After all the updates are received, neighbors are said to be **fully adjacent**.
+当两个邻居之间的连接首次建立时，会发生*初始数据库同步*。OSPF 在邻居连接首次建立时使用显式数据库下载。此过程称为 **Database exchange**。OSPF 路由器不是发送整个数据库，而是在一系列 OSPF **Database Description (DD)** 数据包中仅发送其 LSA 头部。路由器只有在前一个数据包被确认后才会发送下一个 DD 数据包。当收到完整的 DD 数据包序列后，路由器便知道哪些 LSA 自己没有，哪些 LSA 较新。随后，路由器发送 **Link-State Request (LSR)** 数据包请求所需的 LSA，邻居则通过在 **Link-State Update (LSU)** 数据包中泛洪 LSA 来响应。收到所有更新后，邻居即被称为 **fully adjacent**。
 
-Reliable flooding is another database synchronization method. This method is used when adjacencies are already established and the OSPF router must inform other routers about LSA changes. When the OSPF router receives such a Link State Update, it installs a new LSA in the link-state database, sends an acknowledgment packet back to the sender, repackages the LSA in a new LSU, and sends it out to all interfaces except the receiving interface.
+可靠泛洪是另一种数据库同步方法。该方法用于邻接关系已建立，且 OSPF 路由器必须将 LSA 变更通知其他路由器的情况。当 OSPF 路由器收到这样的 Link State Update 时，会将新的 LSA 安装到链路状态数据库中，向发送方回送确认数据包，将 LSA 重新封装到新的 LSU 中，并发送到除接收接口外的所有接口。
 
-OSPF determines if LSAs are up to date by comparing sequence numbers. Sequence numbers start with 0x80000001. The larger the number, the more recent the LSA is. A sequence number is incremented each time the record is flooded, and the neighbor receiving the update resets the Maximum age timer. LSAs are refreshed every 30 minutes, but without a refresh, an LSA remains in the database for the maximum age of 60 minutes.
+OSPF 通过比较序列号来判断 LSA 是否为最新。序列号从 0x80000001 开始。数值越大，LSA 越新。每次泛洪该记录时，序列号都会递增，收到该更新的邻居会重置最大老化计时器。LSA 每 30 分钟刷新一次；若未刷新，LSA 将在数据库中保留至最大老化时间 60 分钟。
 
-Databases are not always synchronized between all OSPF neighbors. OSPF decides whether databases must be synchronized depending on the network segment. For example, on point-to-point links, databases are always synchronized between routers. On Ethernet networks, databases are synchronized between certain neighbor pairs.
+OSPF 邻居之间的数据库并不总是同步的。OSPF 根据网段决定数据库是否必须同步。例如，在点对点链路上，路由器之间的数据库始终同步。在以太网上，数据库仅在特定邻居对之间同步。
 
-### Synchronization on Broadcast Subnets
+### 广播子网上的同步 {#synchronization-on-broadcast-subnets}
 
-On the broadcast segment, n\*(n-1)/2 neighbor relations exist. A huge amount of Link State Updates and Acknowledgments would be sent over the subnet if the OSPF router tries to synchronize with each OSPF router on the subnet.
+在广播网段上，存在 n\*(n-1)/2 个邻居关系。如果 OSPF 路由器尝试与子网上的每台 OSPF 路由器同步，则会有大量链路状态更新和确认通过该子网发送。
 
 ![](/img/008a6e7ffc3d37e4.jpg#gh-light-mode-only)
 ![](/img/dd4660348bc6d495.png#gh-dark-mode-only)
 
-This problem is solved by electing one **Designated Router** and one **Backup Designated Router** for each broadcast subnet. All other routers synchronize and form adjacencies only with those two elected routers. This approach reduces the number of adjacencies from n\*(n-1)/2 to only 2n-3.
+通过为每个广播子网选举一个 **指定路由器** 和一个 **备用指定路由器**，可解决此问题。所有其他路由器仅与这两个被选举出的路由器同步并建立邻接关系。此方法将邻接关系数量从 n\*(n-1)/2 减少到仅 2n-3。
 
-The image on the right illustrates adjacency formations on broadcast subnets. R1 is the Designated Router and R2 is the Backup Designated Router. For example, if R3 wants to flood Link State Update (LSU) to both R1 and R2, the router sends LSU to the IP multicast address **AllDRouters** (224.0.0.6) and only DR and BDR listen to this multicast address. Then the Designated Router sends LSU addressed to AllSPFRouters, updating the rest of the routers.
+右图展示了广播子网上的邻接关系形成过程。R1 是指定路由器，R2 是备用指定路由器。例如，如果 R3 要向 R1 和 R2 泛洪链路状态更新（LSU），该路由器会将 LSU 发送到 IP 组播地址 **AllDRouters**（224.0.0.6），而只有 DR 和 BDR 侦听此组播地址。随后，指定路由器发送发往 AllSPFRouters 的 LSU，以更新其余路由器。
 
-#### DR Election
+#### DR 选举 {#dr-election}
 
-DR and BDR routers are elected from data received in the Hello packet. The first OSPF router on a subnet is always elected as the Designated Router. When a second router is added, it becomes the Backup Designated Router. When an existing DR or BDR fails, a new DR or BDR is elected based on the configured router [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority). The router with the highest priority becomes the new DR or BDR.
+DR 和 BDR 路由器根据 Hello 数据包中收到的数据进行选举。子网上的第一台 OSPF 路由器始终被选举为指定路由器（DR）。当加入第二台路由器时，它成为备份指定路由器（BDR）。当现有的 DR 或 BDR 失效时，将根据配置的路由器 [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority) 选举新的 DR 或 BDR。优先级最高的路由器成为新的 DR 或 BDR。
 
-Being a Designated Router or Backup Designated Router consumes additional resources. If Router Priority is set to 0, the router does not participate in the election process. This is important when certain slower routers cannot be DR or BDR.
+担任指定路由器或备份指定路由器会消耗额外的资源。如果将 Router Priority 设置为 0，该路由器不参与选举过程。当某些较慢的路由器无法成为 DR 或 BDR 时，这一点很重要。
 
-### Synchronization on NBMA Subnets
+### NBMA 子网上的同步 {#synchronization-on-nbma-subnets}
 
-Database synchronization on NBMA networks is similar to synchronization on broadcast networks. DR and BDR are elected. Databases are initially exchanged only with DR and BDR routers, and flooding always goes through the DR. The only difference is that Link State Updates must be replicated and sent to each adjacent router separately.
+NBMA 网络上的数据库同步与广播网络上的同步类似。会选举 DR 和 BDR。数据库最初仅与 DR 和 BDR 路由器交换，洪泛始终经过 DR。唯一的区别是，链路状态更新必须复制并分别发送到每台相邻路由器。

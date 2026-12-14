@@ -1,15 +1,16 @@
 ---
-title: "Areas and Virtual Links"
-description: 'Understand the concept of OSPF areas and virtual links.'
+title: "区域与虚拟链路"
+description: "理解 OSPF 区域和虚链路的概念。"
 tags:
   - 'routing'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T01:15:24.423Z"
+translated_at: "2026-12-14T01:46:50.787Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "区域与虚拟链路"
 ---
 
 OSPF 的一个显著特点是能够将一个 AS 划分为多个路由区域，每个区域都有自己的一组邻居。设想一个包含 300 多台路由器且彼此之间存在多条链路的大型网络。每当链路发生抖动或网络中发生其他拓扑变化时，该变化都会被泛洪到网络中的所有 OSPF 设备。这会给网络带来沉重负载，甚至导致服务中断，因为对于如此规模的网络，[网络收敛](/docs/user-guides/routing-and-networking-protocols/routing-decision) 可能需要一些时间。
@@ -238,68 +239,68 @@ Type 1 外部路径始终优先于 Type 2 外部路径。当所有路径均为 T
 
 外部路由可通过多种方式导入，并按下列顺序处理：
 
-- Select routes that match the [`redistribute`](/docs/cli-reference/routing/ospf/instance#redistribute) or [`originate-default`](/docs/cli-reference/routing/ospf/instance#originate-default) instance parameter.
-- If an output routing filter chain is specified:
-  - If the [`redistribute`](/docs/cli-reference/routing/ospf/instance#redistribute) or [`originate-default`](/docs/cli-reference/routing/ospf/instance#originate-default) parameter was used, process only selected routes.
-  - Otherwise, process all active routes.
-- Process selected routes in the [`out-filter-select`](/docs/cli-reference/routing/ospf/instance#out-filter-select).
+- 选择匹配 [`redistribute`](/docs/cli-reference/routing/ospf/instance#redistribute) 或 [`originate-default`](/docs/cli-reference/routing/ospf/instance#originate-default) 实例参数的路由。
+- 如果指定了输出路由过滤链：
+  - 如果使用了 [`redistribute`](/docs/cli-reference/routing/ospf/instance#redistribute) 或 [`originate-default`](/docs/cli-reference/routing/ospf/instance#originate-default) 参数，则仅处理选中的路由。
+  - 否则，处理所有活动路由。
+- 在 [`out-filter-select`](/docs/cli-reference/routing/ospf/instance#out-filter-select) 中处理选中的路由。
 
-A [routing filter](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering) is still necessary to set route cost and type (when needed).
+仍然需要[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)来设置路由开销和类型（在需要时）。
 
-The configuration example picks and redistributes all static and RIP routes:
+以下配置示例选择并重分发所有静态路由和 RIP 路由：
 
 ```ros
 /routing/ospf/instance
 add name=v2inst version=2 router-id=1.2.3.4 redistribute=static,rip
 ```
 
-Redistribution of the default route is a special case where the `originate-default` parameter should be used:
+重分发默认路由是一种特殊情况，此时应使用 `originate-default` 参数：
 
 ```ros
 /routing/ospf/instance
 set v2inst originate-default=if-installed
 ```
 
-When redistribution is controlled by the `originate-default` and `redistribute` parameters, it introduces some corner cases for default route filtering.
+当重分发由 `originate-default` 和 `redistribute` 参数控制时，会为默认路由过滤引入一些边界情况。
 
-- If `redistribute` is enabled, pick all routes matching the redistribute parameters.
-- If `originate-default=never`, a default route will be rejected.
-- Run selected routes (or all routes if the redistribute parameter is not set) through [`out-filter-select`](/docs/cli-reference/routing/ospf/instance#out-filter-select) (if configured).
-- Run selected routes through [`out-filter-chain`](/docs/cli-reference/routing/ospf/instance#out-filter-chain) (if configured). See [`/routing/filter`](/docs/cli-reference/routing/filter/chain) for the routing filter reference.
-- If [`originate-default`](/docs/cli-reference/routing/ospf/instance#originate-default) is set to `always` or `if-installed`:
-  - OSPF creates a fake default route without attributes.
-  - Run this route through [`out-filter-chain`](/docs/cli-reference/routing/ospf/instance#out-filter-chain) where attributes can be applied, but the action is ignored (always accept).
+- 如果启用了 `redistribute`，则选取所有匹配 redistribute 参数的路由。
+- 如果 `originate-default=never`，则默认路由将被拒绝。
+- 将选中的路由（如果未设置 redistribute 参数，则为所有路由）交由 [`out-filter-select`](/docs/cli-reference/routing/ospf/instance#out-filter-select) 处理（如果已配置）。
+- 将选中的路由交由 [`out-filter-chain`](/docs/cli-reference/routing/ospf/instance#out-filter-chain) 处理（如果已配置）。路由过滤器参考请参阅 [`/routing/filter`](/docs/cli-reference/routing/filter/chain)。
+- 如果 [`originate-default`](/docs/cli-reference/routing/ospf/instance#originate-default) 设置为 `always` 或 `if-installed`：
+  - OSPF 会创建一个不带属性的伪默认路由。
+  - 将这条路由交由 [`out-filter-chain`](/docs/cli-reference/routing/ospf/instance#out-filter-chain) 处理，可在其中应用属性，但该操作会被忽略（始终接受）。
 
-For a complete list of redistribution values, see [`/routing/ospf/instance`](/docs/cli-reference/routing/ospf/instance).
+有关重分发值的完整列表，请参阅 [`/routing/ospf/instance`](/docs/cli-reference/routing/ospf/instance)。
 
-## Route Summarization
+## 路由汇总 {#route-summarization}
 
-Route summarization is a consolidation of multiple routes into one single advertisement. It is done at the area boundaries (Area Border Routers).
+路由汇总是指将多条路由合并为一条通告。该操作在区域边界（区域边界路由器，ABR）上完成。
 
-You should summarize in the direction of the backbone. That way, the backbone receives all the aggregated routes and injects them into other areas already summarized. Two types of summarization exist: inter-area and external route summarization.
+应朝骨干区域方向进行汇总。这样，骨干区域会接收所有聚合后的路由，并将其以汇总后的形式注入其他区域。汇总分为两种类型：区域间汇总和外部路由汇总。
 
-Inter-area route summarization works on area boundaries (ABRs). It does not apply to external routes injected into OSPF by using redistribution. By default, the ABR creates a summary LSA for each route in a specific area and advertises it in adjacent areas.
+区域间路由汇总作用于区域边界（ABR）。它不适用于通过重分发注入 OSPF 的外部路由。默认情况下，ABR 会为特定区域中的每条路由创建一个汇总 LSA，并在相邻区域中通告该 LSA。
 
-Ranges allow creating only one summary LSA for multiple routes and sending only a single advertisement into adjacent areas, or suppressing advertisements altogether.
+范围允许为多条路由仅创建一个汇总 LSA，并向相邻区域只发送一条通告，或完全抑制通告。
 
-If a range is configured with the [`advertise`](/docs/cli-reference/routing/ospf/instance) parameter, a single summary LSA is advertised for each range if the specific area has any routes under the range. Otherwise (when the `advertise` parameter is disabled), no summary LSAs are created and advertised outside area boundaries.
+如果为某个范围配置了 [`advertise`](/docs/cli-reference/routing/ospf/instance) 参数，那么只要特定区域在该范围下存在任何路由，就会为该范围通告一条汇总 LSA。否则（当 `advertise` 参数被禁用时），不会创建汇总 LSA，也不会在区域边界之外通告。
 
-Inter-area route summarization can be configured from the [`/routing/ospf/area/range`](/docs/cli-reference/routing/ospf/area/range) menu.
+区域间路由汇总可在 [`/routing/ospf/area/range`](/docs/cli-reference/routing/ospf/area/range) 菜单中配置。
 
-Consider two areas, backbone and area1. Area1 has several /24 routes from the 10.0.0.0/16 range, and you do not have to flood the backbone area with each /24 subnet when it can be summarized. On the router connecting area1 with the backbone, you can set up the area range:
+以两个区域为例：骨干区域和 area1。area1 中有若干条来自 10.0.0.0/16 范围的 /24 路由，既然可以汇总，就不必把每条 /24 子网都泛洪到骨干区域。在连接 area1 与骨干区域的路由器上，可以设置区域范围：
 
 ```ros
 /routing/ospf/area/range
 add prefix=10.0.0.0/16 area=area1 advertise=yes cost=10
 ```
 
-See [`/routing/ospf/area/range`](/docs/cli-reference/routing/ospf/area/range) for the [`advertise`](/docs/cli-reference/routing/ospf/instance) and [`cost`](/docs/cli-reference/routing/ospf/interface-template#cost) parameter references.
+[`advertise`](/docs/cli-reference/routing/ospf/instance) 和 [`cost`](/docs/cli-reference/routing/ospf/interface-template#cost) 参数说明请参阅 [`/routing/ospf/area/range`](/docs/cli-reference/routing/ospf/area/range)。
 
 :::info
-For an active range (i.e. one that has at least one OSPF route from the specified area falling under it), a route with the type 'blackhole' is created and installed in the routing table.
+对于活动范围（即其下至少有一条来自指定区域的 OSPF 路由的范围），将创建类型为 'blackhole' 的路由并安装到路由表中。
 :::
 
-External route summarization can be achieved by using [routing filters](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering). Consider the same example as the previous one, except area1 has redistributed /24 routes from other protocols. To send a single summarized LSA, add a [blackhole route](/docs/cli-reference/ip/route) and configure an appropriate [`/routing/filter/rule`](/docs/cli-reference/routing/filter/chain) to accept only the summarized route:
+外部路由汇总可通过使用[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)实现。沿用上一个示例，但 area1 已重分发来自其他协议的 /24 路由。要发送单个汇总 LSA，请添加[黑洞路由](/docs/cli-reference/ip/route)并配置适当的 [`/routing/filter/rule`](/docs/cli-reference/routing/filter/chain)，以仅接受汇总后的路由：
 
 ```ros
 /ip/route/add dst-address=10.0.0.0/16 blackhole
@@ -309,38 +310,38 @@ set v2inst out-filter-chain=ospf_out
 add chain=ospf_out rule="if (dst == 10.0.0.0/16) {accept} else {reject}"
 ```
 
-## Virtual Link
+## 虚拟链路 {#virtual-link}
 
-All OSPF areas must be attached to the backbone area, but sometimes the physical connection is not possible. To overcome this limitation, areas can be attached logically by using **virtual links**.
+所有 OSPF 区域都必须连接到骨干区域，但有时物理连接不可行。为克服此限制，可通过 **虚拟链路** 在逻辑上连接区域。
 
-There are two common scenarios when virtual links can be used:
+使用虚拟链路的两种常见场景：
 
-- To glue together the fragmented backbone area.
-- To connect a remote area without a direct connection to the backbone.
+- 将分段的骨干区域连接起来。
+- 连接与骨干区域没有直接连接的远程区域。
 
-### Partitioned Backbone
+### 骨干区域分区 {#partitioned-backbone}
 
-OSPF allows linking of discontinuous parts of the backbone area by using virtual links. This might be required when two separate OSPF networks are merged into one large network. Virtual links can be configured between separate ABRs touching the backbone area from each side and having a common area.
+OSPF 允许通过虚拟链路连接骨干区域中不连续的部分。当两个独立的 OSPF 网络合并为一个大型网络时，可能需要这样做。可以在多个独立的 ABR 之间配置虚拟链路，这些 ABR 从各自一侧连接骨干区域，并且具有一个共同区域。
 
 ![](/img/ef8fd4be4ae15662.jpg#gh-light-mode-only)
 ![](/img/618a626465d2c05c.png#gh-dark-mode-only)
 
-The additional area could be created to become a transit area when a common area does not exist. It is illustrated in the previous image.
+当不存在公共区域时，可以创建额外的区域作为传输区域。如上图所示。
 
-Virtual links are not required for non-backbone areas when they get partitioned. OSPF does not actively attempt to repair area partitions. Each component simply becomes a separate area when an area becomes partitioned. The backbone performs routing between the new areas. Some destinations are reachable through **intra-area** routing. The area partition requires **inter-area** routing.
+非骨干区域发生分区时，不需要为其配置虚链路。OSPF 不会主动尝试修复区域分区。区域发生分区后，每个组成部分都会成为一个独立的区域。由骨干区域负责在新区域之间进行路由。某些目的地可通过**区域内**路由到达，而区域分区则需要**区域间**路由。
 
-However, to maintain full routing after the partition, an address range must not be split across multiple components of the area partition. Consider using [BFD](/docs/user-guides/routing-and-networking-protocols/unicast/bfd) for faster failure detection on virtual links.
+但是，要在分区后保持完整的路由，地址范围不得跨越区域分区的多个组成部分。建议在虚链路上使用 [BFD](/docs/user-guides/routing-and-networking-protocols/unicast/bfd)，以便更快地检测故障。
 
-### No Physical Connection to a Backbone
+### 与骨干区域没有物理连接 {#no-physical-connection-to-a-backbone}
 
-An area might not have a physical connection to the backbone. A virtual link provides a logical path to the backbone for the disconnected area. A link must be established between two ABRs sharing a common area, with one ABR connected to the backbone.
+区域可能没有到骨干区域的物理连接。虚链路为断开连接的区域提供一条通往骨干区域的逻辑路径。必须在共享同一区域的两个 ABR 之间建立链路，并且其中一个 ABR 要连接到骨干区域。
 
 ![](/img/e642c0bd34f2b743.jpg#gh-light-mode-only)
 ![](/img/2a58e5cf11fcca93.png#gh-dark-mode-only)
 
-Both R1 and R2 are ABRs, and R1 is connected to the backbone area. Area2 will be used as a **transit area**, and R1 is the **entry point** into the backbone area. A virtual link must be configured on both routers.
+R1 和 R2 都是 ABR，并且 R1 连接到骨干区域。Area2 将用作**传输区域**，R1 是进入骨干区域的**入口点**。必须在两台路由器上配置虚链路。
 
-Add virtual link configuration in the [`/routing/ospf/interface`](/docs/cli-reference/routing/ospf/interface) menu. The [`vlink-transit-area`](/docs/cli-reference/routing/ospf/interface#vlink-transit-area) and [`vlink-neighbor-id`](/docs/cli-reference/routing/ospf/interface#vlink-neighbor-id) parameters must be configured on both routers. The configuration based on the diagram is as follows:
+在 [`/routing/ospf/interface`](/docs/cli-reference/routing/ospf/interface) 菜单中添加虚链路配置。必须在两台路由器上配置 [`vlink-transit-area`](/docs/cli-reference/routing/ospf/interface#vlink-transit-area) 和 [`vlink-neighbor-id`](/docs/cli-reference/routing/ospf/interface#vlink-neighbor-id) 参数。基于该拓扑图的配置如下：
 
 R1:
 

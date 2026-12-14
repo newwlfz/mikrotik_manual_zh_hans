@@ -1,88 +1,92 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T011524Z-c39a3b",
- "started_at": "2026-12-14T01:15:24.981Z",
- "started_ms": 1797210924981,
+ "run_id": "20261214T014651Z-49a6d7",
+ "started_at": "2026-12-14T01:46:51.320Z",
+ "started_ms": 1797212811320,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797212424981,
- "deadline": "2026-12-14T01:40:24.981Z",
+ "deadline_ms": 1797214311320,
+ "deadline": "2026-12-14T02:11:51.320Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T01:39:24.982Z",
- "stopped_ms": 1797212364982,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-14T02:10:51.320Z",
+ "stopped_ms": 1797214251320,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
-  "page_index": 36
+  "file_rel": "user-guides/routing-and-networking-protocols/vrf.md",
+  "page_index": 40
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/developer-guides/scripting.md",
-  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/hardware/routerboard.md",
-  "docs-7.24/internet-of-things/bluetooth.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-  "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/management-tools/winbox.md",
   "docs-7.24/network-management/cloud.md",
-  "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/network-management/dns.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/network-management/proxy.md",
-  "docs-7.24/network-management/openflow.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/system-information-and-utilities/neighbor-discovery.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/routing-decision.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/ospf/faq.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/is-is.md",
+  "docs-7.24/network-management/dhcp.md",
+  "docs-7.24/network-management/proxy.md",
+  "docs-7.24/network-management/dns.md",
+  "docs-7.24/network-management/openflow.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md"
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/ospf.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/rip.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/rpki.md",
+  "docs-7.24/user-guides.md",
+  "docs-7.24/virtual-private-networks/eoip.md",
+  "docs-7.24/virtual-private-networks/6to4.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/vrf.md"
  ],
- "completed_pages": 36,
+ "completed_pages": 40,
  "pending": {
-  "blocks": 52744,
-  "titles": 1056,
-  "labels": 276,
-  "descriptions": 803,
-  "pages": 3445,
-  "units": 54879,
+  "blocks": 52630,
+  "titles": 1038,
+  "labels": 271,
+  "descriptions": 793,
+  "pages": 3436,
+  "units": 54732,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 312,
+    "titles": 308,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 280,
+    "titles": 276,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 2836,
-    "titles": 62,
-    "sidebar_labels": 35,
-    "descriptions": 63
+    "blocks": 2722,
+    "titles": 52,
+    "sidebar_labels": 30,
+    "descriptions": 53
    },
    "hardware": {
     "blocks": 13111,
@@ -11578,7 +11582,7 @@
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
     "blocks": 95,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11634,7 +11638,7 @@
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/ospf.md",
     "blocks": 46,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11642,7 +11646,7 @@
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
     "blocks": 52,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11650,7 +11654,7 @@
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/rpki.md",
     "blocks": 54,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23106,7 +23110,7 @@
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
     "blocks": 68,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23162,7 +23166,7 @@
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/ospf.md",
     "blocks": 0,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23170,7 +23174,7 @@
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
     "blocks": 2,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23178,7 +23182,7 @@
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/rpki.md",
     "blocks": 8,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23833,71 +23837,15 @@
    {
     "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
-    "blocks": 18,
-    "title": true,
+    "blocks": 10,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/rpki.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast.md",
-    "blocks": 1,
+    "blocks": 5,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23905,23 +23853,7 @@
    {
     "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 92,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides.md",
-    "blocks": 1,
+    "blocks": 76,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23929,7 +23861,7 @@
    {
     "section": "docs-7.24",
     "path": "virtual-private-networks/6to4.md",
-    "blocks": 25,
+    "blocks": 23,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -23937,7 +23869,7 @@
    {
     "section": "docs-7.24",
     "path": "virtual-private-networks/eoip.md",
-    "blocks": 25,
+    "blocks": 21,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -27675,26 +27607,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 547,
-  "shard_entries": 12683,
-  "merged_entries": 12593
+  "shard_files": 551,
+  "shard_entries": 12815,
+  "merged_entries": 12725
  },
  "counts": {
-  "translated": 181,
-  "llm_translated": 176,
-  "tm_reused": 5,
-  "titles": 5,
-  "labels": 3,
+  "translated": 116,
+  "llm_translated": 113,
+  "tm_reused": 3,
+  "titles": 10,
+  "labels": 5,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T004516Z-003da5",
+  "run_id": "20261214T011524Z-c39a3b",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T00:45:16.240Z",
-  "finished_at": "2026-12-14T01:09:16.240Z",
+  "started_at": "2026-12-14T01:15:24.981Z",
+  "finished_at": "2026-12-14T01:39:24.982Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 262,
-  "tm_merged_entries": 12408
+  "translated": 181,
+  "tm_merged_entries": 12593
  }
 }

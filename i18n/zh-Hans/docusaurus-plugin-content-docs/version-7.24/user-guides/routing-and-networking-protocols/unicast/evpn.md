@@ -1,6 +1,6 @@
 ---
 title: "EVPN"
-description: 'This page introduces EVPN technology for Layer 2 and 3 VPN services, detailing BGP control planes, MPLS/VXLAN encapsulations, and EVPN route types (Type-1 to Type-5). It explains NVO terminology like NVE, VNI, and MAC-VRF, describes BUM traffic handling via ingress replication, and outlines symmetric/asymmetric IR'
+description: "本页介绍用于二层和三层 VPN 服务的 EVPN 技术，详细说明 BGP 控制平面、MPLS/VXLAN 封装以及 EVPN 路由类型（Type-1 至 Type-5）。文中解释 NVE、VNI 和 MAC-VRF 等 NVO 术语，描述通过入口复制处理 BUM 流量的方式，并概述对称/非对称 IR。"
 tags:
   - 'bgp'
   - 'evpn'
@@ -8,7 +8,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/evpn
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T01:15:24.423Z"
+translated_at: "2026-12-14T01:46:50.787Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -120,7 +120,7 @@ EVPN 配置直接映射到具有匹配 VNI 的 VXLAN 配置。
 
 #### 拓扑 {#topology}
 
-For this example we will use the following topology:
+本示例将使用以下拓扑：
 
 ![](/img/63c06c8d554b8099.jpg#gh-light-mode-only)
 ![](/img/f73b2ee3f50a5d80.png#gh-dark-mode-only)
@@ -153,7 +153,7 @@ add area=evpn-underlay-bb disabled=no networks=172.16.0.0/16
 add area=evpn-underlay-bb disabled=no interfaces=lo passive
 ```
 
-**Ros\_Leaf\_3**
+**Ros\_Leaf_3**
 
 ```routeros
 /ip/address
@@ -253,7 +253,7 @@ Neighbor               AS Session State AFI/SAFI                AFI/SAFI State  
 203.0.255.138       65000 Established   L2VPN EVPN              Negotiated              6          6
 ```
 
-**Ros\_Leaf\_3**
+**Ros\_Leaf_3**
 
 ```routeros
 [admin@ros_leaf_3] /routing/bgp/session> print
@@ -502,9 +502,9 @@ Total Mac Addresses for this criterion: 0
 
 #### 端口通道配置 {#port-channel-configuration}
 
-Assuming that the underlay and overlay are configured and running, proceed to port‑channel configuration on the Arista switches:
+假设 underlay 和 overlay 已配置并正常运行，继续在 Arista 交换机上配置端口通道：
 
-**leaf\_2** and **leaf\_4** config is exactly the same
+**leaf\_2** 和 **leaf\_4** 的配置完全相同
 
 ```
 interface Port-Channel3
@@ -532,9 +532,9 @@ add interface=bond1 mtu=1496 name=vlan10 vlan-id=10
 add address=192.168.10.130/24 interface=vlan10
 ```
 
-#### Validate setup
+#### 验证设置 {#validate-setup}
 
-Now if we look at evpn routes we should see some new route types. Both Arista switches are advertising Type-1 AD routes and Type-4 Ethernet Segment (ES) routes to discover multihoming VTEPs
+现在查看 evpn routes，应能看到一些新的路由类型。两台 Arista 交换机都在通告 Type-1 AD 路由和 Type-4 Ethernet Segment（ES）路由，用于发现多归属 VTEP。
 
 ```routeros
 [admin@gns3_spine1_ros] /routing/route>  print where afi=evpn dst-address~"(ad|es)"
@@ -551,7 +551,7 @@ Ab [203.0.255.134:1010]ad:0|00:00:00:00:00:00:03:33:33:33           203.0.255.13
 
 ```
 
-If we check both Eos leafs, we will see that designated forwarder 203.0.255.127 (**eos\_leaf\_4**) is selected:
+检查两台 Eos leaf 交换机，可以看到指定转发器 203.0.255.127（**eos\_leaf\_4**）已被选中：
 
 ```
 eos_leaf_2#show bgp evpn instance vlan 10
@@ -576,7 +576,7 @@ EVPN instance: VLAN 10
 
 ```
 
-Let's suspend the link from **host2** to **eos\_leaf\_4** and observe the result:
+挂起从 **host2** 到 **eos\_leaf\_4** 的链路并观察结果：
 
 ```
 eos_leaf_2#show bgp evpn instance vlan 10
@@ -618,4 +618,4 @@ Ab [203.0.255.134:1010]ad:0|00:00:00:00:00:00:03:33:33:33           203.0.255.13
     7 192.168.10.132                             56  64 2ms31us
 ```
 
-**eos\_leaf\_2** became forwarder, **eos\_leaf\_4** withdraw  ES and AD routes and traffic switched to other LACP link.
+**eos\_leaf\_2** 成为转发者，**eos\_leaf\_4** 撤销 ES 和 AD 路由，流量切换到另一条 LACP 链路。
