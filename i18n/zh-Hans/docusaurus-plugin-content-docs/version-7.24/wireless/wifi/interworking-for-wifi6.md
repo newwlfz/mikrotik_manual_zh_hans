@@ -1,16 +1,17 @@
 ---
-title: "Interworking for WiFi6"
-description: 'This page documents MikroTik RouterOS''s Interworking for WiFi6, enabling secure network discovery and access point selection via IEEE 802.11u/Hotspot 2.0 standards. It explains configuration methods, interworking profile settings, and ANQP elements for enhanced client device communication with access points.'
+title: "WiFi6 互通"
+description: "本页介绍 MikroTik RouterOS 面向 WiFi6 的 Interworking 功能，该功能通过 IEEE 802.11u/Hotspot 2.0 标准实现安全的网络发现与接入点选择。文中说明配置方法、Interworking 配置项设置以及 ANQP 元素，以增强客户端设备与接入点之间的通信。"
 tags:
   - 'wifi'
   - 'interworking'
   - 'hotspot-20'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi/interworking-for-wifi6
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T08:08:18.642Z"
+translated_at: "2026-12-14T08:42:55.395Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "WiFi6 互通"
 ---
 
 ## Interworking
@@ -220,14 +221,14 @@ set [ find default-name=wifi1 ] configuration.country=Latvia .mode=ap .ssid=Orio
 确保已配置正确的国家配置文件。本示例使用 “wifi1”，但同样的命令也适用于其他接口。
 
 :::info
-NAS-id that's used by Orion to differentiate networks is equal to the system identity. To adjust the nas-id, you can do "/system/identity/set name=exampleName".
+Orion 用于区分网络的 NAS-id 与 system identity 相同。要调整 nas-id，可执行“/system/identity/set name=exampleName”。
 :::
 
-## Troubleshooting
+## 故障排除 {#troubleshooting}
 
-To check the status of RADIUS messages, you can use the radius menu.  
+要检查 RADIUS 消息的状态，可以使用 radius 菜单。  
 ![](/img/69cd6d8993c7246c.webp)  
-Or alternatively via the command line run "/radius/monitor X", X being the numerical ID, you can see the IDs with `/radius/print`.  
-For more information, additional logging can be configured under "/system/logging/add topics=radius,debug,packet". You can view results under ["/log"](/docs/diagnostics-monitoring-and-troubleshooting/log).
+或者，也可以在命令行中运行 "/radius/monitor X"，其中 X 为数字 ID，可通过 `/radius/print` 查看这些 ID。  
+如需了解更多信息，可在 "/system/logging/add topics=radius,debug,packet" 下配置额外的日志记录。可在 ["/log"](/docs/diagnostics-monitoring-and-troubleshooting/log) 中查看结果。
 
-To view active wireless connections check the WiFi registration table (*`/interface/wifi/registration-table/print`*).
+要查看活动的无线连接，请检查 WiFi 注册表（*`/interface/wifi/registration-table/print`*）。
