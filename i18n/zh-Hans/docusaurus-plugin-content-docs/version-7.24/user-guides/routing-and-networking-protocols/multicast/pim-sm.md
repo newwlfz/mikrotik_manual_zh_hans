@@ -1,13 +1,13 @@
 ---
 title: "PIM-SM"
-description: 'This page introduces IP Multicast and Protocol Independent Multicast - Sparse Mode (PIM-SM) in MikroTik RouterOS, explaining how it enables efficient data sharing across networks. It covers basic PIM-SM configuration for multicast routing between separate interfaces, including interface setup, PIM instance creation, and IGMP integration.'
+description: "本页介绍 MikroTik RouterOS 中的 IP Multicast 和 Protocol Independent Multicast - Sparse Mode（PIM-SM），说明其如何实现跨网络的高效数据共享。内容涵盖用于在不同接口之间进行组播路由的 PIM-SM 基础配置，包括接口设置、创建 PIM 实例以及集成 IGMP。"
 tags:
   - 'pim-sm'
   - 'igmp'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/multicast/pim-sm
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:15:52.874Z"
+translated_at: "2026-12-14T00:45:15.804Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -81,9 +81,9 @@ add address=192.168.20.10/24 interface=ether1 network=192.168.20.0
 add disabled=no groups=229.1.1.2 interfaces=ether1
 ```
 
-To verify whether multicast traffic is being properly routed, monitor the received packet counters on the client interface or use tools like [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) or a [Packet Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer).
+要验证组播流量是否被正确路由，请监控客户端接口上的接收数据包计数器，或使用 [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) 或 [Packet Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 等工具。
 
-It is also possible to monitor active multicast groups on the router:
+也可以在路由器上监控活动的组播组：
 
 ```ros
 /routing/pimsm/uib-g/print
@@ -99,13 +99,13 @@ Columns: INSTANCE, GROUP, SOURCE
 
 ```
 
-## Multicast routing with static RP
+## 使用静态 RP 的组播路由 {#multicast-routing-with-static-rp}
 
-In the upcoming example, we'll be working with multiple PIM routers, as shown in the diagram below. PIM-SM uses shared trees, and to make this work, we need to designate a specific node as the multicast root distribution point. In PIM, this router is called the Rendezvous Point, or RP. There are various methods for selecting an RP in PIM, such as the Bootstrap Router (BSR) method. However, for this example, we'll be using a straightforward approach known as static RP configuration. This means that the administrator can manually specify one or more RPs for specific multicast groups.
+在接下来的示例中，将使用多台 PIM 路由器，如下图所示。PIM-SM 使用共享树，为实现这一点，需要指定一个特定节点作为组播根分发点。在 PIM 中，该路由器称为汇聚点（Rendezvous Point），即 RP。在 PIM 中选择 RP 有多种方法，例如自举路由器（Bootstrap Router，BSR）方法。不过，本示例将采用一种简单直接的方法，即静态 RP 配置。这意味着管理员可以为特定的组播组手动指定一个或多个 RP。
 
 ![](/img/456509a833c70101.webp)
 
-To get started, we'll need to configure IP addresses and set up unicast routing. In this example, we'll use OSPF to exchange routing information between the routers. See more details about [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf).
+首先，需要配置 IP 地址并设置单播路由。在本示例中，使用 OSPF 在路由器之间交换路由信息。更多详情请参阅 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)。
 
 ```ros
 # R1 Rendezvous Point:
@@ -145,7 +145,7 @@ add disabled=no instance=ospf-instance-1 name=ospf-area-1
 add area=ospf-area-1 disabled=no interfaces=lo,ether1,ether12
 ```
 
-As in the previous example with a single router, we need to configure the PIM instance and add the necessary interfaces on all routers.
+与前面单路由器的示例一样，需要在所有路由器上配置 PIM 实例并添加必要的接口。
 
 ```ros
 # R1 Rendezvous Point:
@@ -172,7 +172,7 @@ add instance=pimsm-instance-1 interfaces=ether12
 
 ```
 
-Now, let's take a look at our PIM neighbors and their current statuses. On R1, there are two neighbors, while on R2 and R3, there's only one neighbor each.
+现在查看 PIM 邻居及其当前状态。R1 上有两个邻居，而 R2 和 R3 上各只有一个邻居。
 
 ```ros
 # R1 Rendezvous Point:
@@ -199,7 +199,7 @@ Columns: INSTANCE, ADDRESS, PRIORITY
 
 ```
 
-Finally, we will select one router to act as our Rendezvous Point (RP). We will configure the R1 loopback IP address on all PIM routers. It's important to ensure that each router has the correct routing information to reach the R1 loopback address.
+最后，选择一台路由器作为汇集点（Rendezvous Point，RP）。在所有 PIM 路由器上配置 R1 环回接口的 IP 地址。务必确保每台路由器都有到达 R1 环回地址的正确路由信息。
 
 ```ros
 # R1 Rendezvous Point:

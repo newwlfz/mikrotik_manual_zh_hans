@@ -7,7 +7,7 @@ tags:
   - 'bandwidth-control'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:15:52.874Z"
+translated_at: "2026-12-14T00:45:15.804Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -159,7 +159,7 @@ CIR(parent)\* ≥ CIR(child1) +...+ CIR(childN)\* 若父级为主父级 CIR(pare
 
 父 MIR 必须大于或等于每个子 MIR：
 
-MIR (parent) ≥ MIR(child1) & MIR (parent) ≥ MIR(child2) & ... & MIR (parent) ≥ MIR(childN)
+MIR（父级）≥ MIR（child1）且 MIR（父级）≥ MIR（child2）且 … 且 MIR（父级）≥ MIR（childN）
 
 # WinBox 中的队列颜色 {#queue-colors-in-winbox}
 

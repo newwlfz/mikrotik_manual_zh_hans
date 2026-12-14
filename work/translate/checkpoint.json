@@ -1,35 +1,34 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T001553Z-791797",
- "started_at": "2026-12-14T00:15:53.376Z",
- "started_ms": 1797207353376,
+ "run_id": "20261214T004516Z-003da5",
+ "started_at": "2026-12-14T00:45:16.240Z",
+ "started_ms": 1797209116240,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797208853376,
- "deadline": "2026-12-14T00:40:53.376Z",
+ "deadline_ms": 1797210616240,
+ "deadline": "2026-12-14T01:10:16.240Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T00:39:53.376Z",
- "stopped_ms": 1797208793376,
+ "finished_at": "2026-12-14T01:09:16.240Z",
+ "stopped_ms": 1797210556240,
  "elapsed_ms": 1440000,
  "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "user-guides/routing-and-networking-protocols/multicast/pim-sm.md",
-  "page_index": 38
+  "file_rel": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "page_index": 40
  },
  "completed": [
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/hardware/routerboard.md",
@@ -37,54 +36,57 @@
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/management-tools/winbox.md",
-  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/network-management/dns.md",
+  "docs-7.24/network-management/cloud.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/network-management/openflow.md",
   "docs-7.24/network-management/proxy.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/mpls/vpls.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/mpls/ldp.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/multicast/group-management-protocol.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/multicast/igmp-proxy.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/mpls.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/multicast.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
+  "docs-7.24/network-management/dns.md",
+  "docs-7.24/network-management/openflow.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/multicast/pim-sm.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/policy-routing.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/multicast/pim-sm.md"
+  "docs-7.24/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md",
+  "docs-7.24/system-information-and-utilities/neighbor-discovery.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/bgp/faq.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/bfd.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/bgp.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/routing-decision.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md"
  ],
- "completed_pages": 38,
+ "completed_pages": 40,
  "pending": {
-  "blocks": 53187,
-  "titles": 1078,
-  "labels": 284,
-  "descriptions": 817,
-  "pages": 3460,
-  "units": 55366,
+  "blocks": 52925,
+  "titles": 1063,
+  "labels": 279,
+  "descriptions": 808,
+  "pages": 3451,
+  "units": 55075,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 316,
+    "titles": 313,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 284,
+    "titles": 281,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 3279,
-    "titles": 76,
-    "sidebar_labels": 43,
-    "descriptions": 77
+    "blocks": 3017,
+    "titles": 67,
+    "sidebar_labels": 38,
+    "descriptions": 68
    },
    "hardware": {
     "blocks": 13111,
@@ -11468,7 +11470,7 @@
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/multicast/pim-sm.md",
     "blocks": 42,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11524,7 +11526,7 @@
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/bfd.md",
     "blocks": 49,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11572,7 +11574,7 @@
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/bgp.md",
     "blocks": 3,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22996,7 +22998,7 @@
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/multicast/pim-sm.md",
     "blocks": 20,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23052,7 +23054,7 @@
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/bfd.md",
     "blocks": 19,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23100,7 +23102,7 @@
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/bgp.md",
     "blocks": 0,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23675,7 +23677,7 @@
    {
     "section": "docs-7.24",
     "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-    "blocks": 4,
+    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23842,72 +23844,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/multicast/pim-sm.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/policy-routing.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
-    "blocks": 87,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bfd.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/faq.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md",
-    "blocks": 5,
+    "blocks": 15,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23915,7 +23853,7 @@
    {
     "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
-    "blocks": 40,
+    "blocks": 12,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23923,23 +23861,15 @@
    {
     "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md",
-    "blocks": 38,
+    "blocks": 14,
     "title": true,
     "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
-    "blocks": 68,
+    "blocks": 60,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -27797,26 +27727,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 535,
-  "shard_entries": 12218,
-  "merged_entries": 12129
+  "shard_files": 542,
+  "shard_entries": 12498,
+  "merged_entries": 12408
  },
  "counts": {
-  "translated": 168,
-  "llm_translated": 165,
-  "tm_reused": 3,
-  "titles": 8,
-  "labels": 3,
+  "translated": 262,
+  "llm_translated": 260,
+  "tm_reused": 2,
+  "titles": 9,
+  "labels": 5,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T234609Z-81f6b0",
+  "run_id": "20261214T001553Z-791797",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T23:46:09.829Z",
-  "finished_at": "2026-12-14T00:10:31.829Z",
+  "started_at": "2026-12-14T00:15:53.376Z",
+  "finished_at": "2026-12-14T00:39:53.376Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 266,
-  "tm_merged_entries": 11950
+  "translated": 168,
+  "tm_merged_entries": 12129
  }
 }

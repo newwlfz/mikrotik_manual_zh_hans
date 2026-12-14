@@ -1,15 +1,16 @@
 ---
-title: "Policy Routing"
-description: 'Policy routing in RouterOS allows steering traffic based on criteria to specific gateways, using custom routing tables and rules. It supports dynamic routing decisions with firewall mangle marking or basic routing rule configurations for traffic control.'
+title: "策略路由"
+description: "RouterOS 中的策略路由允许根据条件将流量引导至特定网关，并使用自定义路由表和规则。它支持通过防火墙 Mangle 标记或基本路由规则配置做出动态路由决策，以实现流量控制。"
 tags:
   - 'routing'
   - 'policy-routing'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/policy-routing
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:15:52.874Z"
+translated_at: "2026-12-14T00:45:15.804Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "策略路由"
 ---
 
 策略路由将匹配条件的流量引导至指定网关。使用它可强制选定的客户或协议（例如 HTTP 流量）始终使用特定网关。它还可以让本地和海外流量通过不同的网关进行路由。
@@ -76,34 +77,34 @@ H - hw-offloaded; + - ecmp
 
 上述配置还不够。你需要一种强制流量使用新表的方法。RouterOS 提供两种选项：
 
-- firewall mangle - gives more control over the criteria used to steer traffic, such as per connection or per packet balancing. For examples, see [Firewall Marking](/docs/firewall-and-quality-of-service/firewall/mangle).
-- routing rules - a basic set of parameters for quickly steering traffic. This example uses routing rules.
+- 防火墙 Mangle：可以更精细地控制用于引导流量的条件，例如按连接或按数据包进行均衡。示例请参阅[防火墙标记](/docs/firewall-and-quality-of-service/firewall/mangle)。
+- 路由规则：一组基本参数，用于快速引导流量。此示例使用路由规则。
 
-Do not use both methods at the same time unless necessary. If mangle and routing rules are used together, mangle by default has higher priority. If mangle-marked traffic can be resolved in the table, routing rules never see that traffic. The order of execution can be [changed](/docs/user-guides/routing-and-networking-protocols/routing-decision#routing-table-lookup).
+不要同时使用这两种方法，除非确有必要。如果同时使用 Mangle 和路由规则，则默认情况下 Mangle 的优先级更高。如果经 Mangle 标记的流量能在路由表中解析，则路由规则不会处理该流量。执行顺序可以[更改](/docs/user-guides/routing-and-networking-protocols/routing-decision#routing-table-lookup)。
 
 :::warning
-Routing table count is limited to 4096 unique tables.
+路由表数量限制为 4096 个唯一表。
 :::
 
-## Routing Rules
+## 路由规则 {#routing-rules}
 
-Routing rules steer traffic based on basic parameters such as source address, destination address, in-interface, and others.
+路由规则根据源地址、目标地址、in-interface 等基本参数引导流量。
 
-In this example, select traffic destined for 8.8.8.8 and prevent fallback to the **main** table:
+在此示例中，选择发往 8.8.8.8 的流量，并阻止其回退到 **main** 表：
 
 ```ros
 /routing/rule/add dst-address=8.8.8.8 action=lookup-only-in-table table=myTable
 ```
 
-If a customer is connected to ether4 and only that customer should route 8.8.8.8 to a specific gateway, use this rule:
+如果某个客户连接在 ether4 上，且只有该客户应将 8.8.8.8 路由到特定网关，请使用以下规则：
 
 ```ros
 /routing/rule/add dst-address=8.8.8.8 action=lookup-only-in-table table=myTable interface=ether4
 ```
 
-If the gateway used in the table goes down, the lookup fails and the destination becomes unreachable. In active-backup setups, allow traffic to fall back to the **main** table by changing the action from `lookup-only-in-table` to `lookup`.
+如果表中使用的网关不可用，查找就会失败，目标将变为不可达。在 active-backup 设置中，将操作从 `lookup-only-in-table` 改为 `lookup`，即可允许流量回退到 **main** 表。
 
-Routing rules can also act as a basic firewall. For example, to block a customer on ether4 from accessing 192.168.1.0/24:
+路由规则也可以充当基本的防火墙。例如，要阻止 ether4 上的客户访问 192.168.1.0/24：
 
 ```ros
 /routing/rule/add dst-address=192.168.1.0/24 interface=ether4 action=drop

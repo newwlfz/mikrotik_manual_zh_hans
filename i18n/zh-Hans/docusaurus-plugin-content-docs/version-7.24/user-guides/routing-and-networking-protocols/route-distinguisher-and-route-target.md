@@ -1,16 +1,17 @@
 ---
-title: "Route Distinguisher and Route Target"
-description: 'Route Distinguisher (RD) adds unique prefixes to customer addresses for VRF differentiation, while Route Targets control BGP routing information exchange between instances.'
+title: "路由区分符和路由目标"
+description: "Route Distinguisher（RD）为客户地址添加唯一前缀，以便区分 VRF；而 Route Targets 控制实例之间的 BGP 路由信息交换。"
 tags:
   - 'bgp'
   - 'routing'
   - 'vrf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:15:52.874Z"
+translated_at: "2026-12-14T00:45:15.804Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "路由区分符和路由目标"
 ---
 
 ## Route Distinguisher

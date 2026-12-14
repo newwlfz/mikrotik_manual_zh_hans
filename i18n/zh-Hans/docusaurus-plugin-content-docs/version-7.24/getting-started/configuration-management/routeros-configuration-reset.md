@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management/routeros-configuration-reset
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "RouterOS 配置重置"
-translated_at: "2026-12-14T00:15:52.874Z"
+translated_at: "2026-12-14T00:45:15.804Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

@@ -1,16 +1,17 @@
 ---
-title: "Route Selection and Filtering"
-description: 'Route filtering in MikroTik RouterOS uses script-like syntax to match prefixes and modify routing distances based on conditions, with properties categorized as readable or readable/writable for matchers and actions.'
+title: "路由选择与过滤"
+description: "在 MikroTik RouterOS 中，路由过滤使用类似脚本的语法来匹配前缀，并根据条件修改路由距离；对于匹配器和动作，属性分为可读或可读/可写。"
 tags:
   - 'routing-filtering'
   - 'route-selection'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/route-selection-and-filtering
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T00:15:52.874Z"
+translated_at: "2026-12-14T00:45:15.804Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "路由选择与过滤"
 ---
 
 ## 路由过滤 {#route-filtering}
@@ -31,12 +32,12 @@ translation_source: "llm"
 if ( [matchers] ) { [actions] } else { [actions] }
 ```
 
-There are two types of properties:
+属性有两种类型：
 
-- Only readable — properties whose values are read-only and cannot be rewritten. They can be used only by matchers.
-- Readable/writable — properties whose values are readable and writable. They can be used by filter actions and by matchers.
+- 仅可读——属性值为只读，无法改写。这类属性只能由匹配器使用。
+- 可读/可写——属性值既可读取也可写入。这类属性可供过滤动作和匹配器使用。
 
-For numeric properties only, readable properties can be matched by other readable properties or by constant values with boolean operators.
+仅对于数值属性，可读属性可通过其他可读属性或带布尔运算符的常量值进行匹配。
 
 ```text
 [matchers]:
@@ -46,202 +47,202 @@ For numeric properties only, readable properties can be matched by other readabl
 [action] [prop writeable] [value]
 ```
 
-You do not need a boolean operator if the matcher has only one possible operation.
+如果匹配器只有一种可能的操作，则无需使用布尔运算符。
 
-Example without a boolean operator:
+不带布尔运算符的示例：
 
 ```text
 if ( protocol connected ) { accept }
 ```
 
-Example with boolean operator:
+带布尔运算符的示例：
 
 ```text
 if ( bgp-med < 30 ) { accept }
 ```
 
-With readable flag properties, the matcher does not require a boolean operator or a value.
+对于可读的标志属性，匹配器不需要布尔运算符或值。
 
 ```text
 if ( ospf-dn ) { reject }
 ```
 
 :::info
-The default action of the routing filter chain is `reject`.
+路由过滤链的默认操作是 `reject`。
 :::
 
-#### Only Readable Properties
+#### 只读属性 {#only-readable-properties}
 
-| Property | Type | Description |
+| 属性 | 类型 | 描述 |
 | :-- | :-- | :-- |
-| ***Numeric properties*** |  |  |
-| `dst-len` |  | Destination prefix length |
-| `bgp-path-len` |  | The current length of the BGP AS-PATH |
-| `bgp-input-local-as` |  | AS number of the local peer to which the prefix was sent |
-| `bgp-input-remote-as` |  | AS number of the remote peer from which the prefix was received |
-| `bgp-output-local-as` |  | AS number of the peer that will advertise the prefix |
-| `bgp-output-remote-as` |  | AS number of the peer to which the prefix will be advertised |
-| `ospf-metric` |  | Current OSPF metric |
-| `ospf-tag` |  | Current OSPF tag |
-| `rip-metric` |  | Current RIP metric |
-| `rip-tag` |  | Current RIP tag |
-| ***Flag properties*** |  |  |
-| `active` |  | indicates whether the route is active |
+| ***数值属性*** |  |  |
+| `dst-len` |  | 目标前缀长度 |
+| `bgp-path-len` |  | BGP AS-PATH 的当前长度 |
+| `bgp-input-local-as` |  | 该前缀所发送到的本地对等体的 AS 号 |
+| `bgp-input-remote-as` |  | 接收该前缀的远端对等体的 AS 号 |
+| `bgp-output-local-as` |  | 将要通告该前缀的对等体的 AS 号 |
+| `bgp-output-remote-as` |  | 该前缀将要通告到的对等体的 AS 号 |
+| `ospf-metric` |  | 当前 OSPF 度量值 |
+| `ospf-tag` |  | 当前 OSPF 标记 |
+| `rip-metric` |  | 当前 RIP 度量值 |
+| `rip-tag` |  | 当前 RIP 标记 |
+| ***标志属性*** |  |  |
+| `active` |  | 指示该路由是否为活动状态 |
 | `bgp-atomic-aggregate` |  |  |
-| `bgp-communities-empty` |  | indicates if the BGP Communities attribute is empty |
-| `bgp-ext-communities-empty` |  | indicates if the BGP Extended Communities attribute is empty |
-| `bgp-large-communities-empty` |  | indicates if the BGP Large Communities attribute is empty |
-| `bgp-network` |  | Indicates if the prefix is originated from BGP networks |
-| `ospf-dn` |  | Indicates if the OSPF route has the DN bit set. |
-| ***Prefix properties*** |  |  |
-| `dst` |  | Destination |
-| `ospf-fwd` |  | Current OSPF forwarding address |
-| `bgp-input-local-addr` |  | The IP address of the local peer to which the prefix was sent |
-| `bgp-input-remote-addr` |  | The IP address of the remote peer from which the prefix was received |
-| `bgp-output-local-addr` |  | The IP address of the peer that will advertise the prefix |
-| `bgp-output-remote-addr` |  | The IP address of the peer to which the prefix will be advertised |
-| Other Properties |  |  |
-| `afi` | `ipv4 \| ipv6 \| l2vpn \| l2vpn-cisco \| vpnv4 \| vpnv6` | The address family of the route. |
-| `bgp-as-path` | `numeric_regexp` | AS path [regexp matching](#as-path-regexp-matching) |
-| `bgp-as-path-slow-legacy` | `string_regexp` | **Deprecated**. Extremely slow old-style AS path matching. This parameter should be used only as a temporary matcher while migrating from an old ROS v6 config. [Read more>>](#as-path-regexp-matching) |
+| `bgp-communities-empty` |  | 指示 BGP Communities 属性是否为空 |
+| `bgp-ext-communities-empty` |  | 指示 BGP Extended Communities 属性是否为空 |
+| `bgp-large-communities-empty` |  | 指示 BGP Large Communities 属性是否为空 |
+| `bgp-network` |  | 指示该前缀是否源自 BGP 网络 |
+| `ospf-dn` |  | 指示该 OSPF 路由是否设置了 DN 位。 |
+| ***前缀属性*** |  |  |
+| `dst` |  | 目标 |
+| `ospf-fwd` |  | 当前 OSPF 转发地址 |
+| `bgp-input-local-addr` |  | 该前缀所发送到的本地对等体的 IP 地址 |
+| `bgp-input-remote-addr` |  | 接收该前缀的远端对等体的 IP 地址 |
+| `bgp-output-local-addr` |  | 将要通告该前缀的对等体的 IP 地址 |
+| `bgp-output-remote-addr` |  | 该前缀将要通告到的对等体的 IP 地址 |
+| 其他属性 |  |  |
+| `afi` | `ipv4 \| ipv6 \| l2vpn \| l2vpn-cisco \| vpnv4 \| vpnv6` | 路由的地址族。 |
+| `bgp-as-path` | `numeric_regexp` | AS 路径 [正则表达式匹配](#as-path-regexp-matching) |
+| `bgp-as-path-slow-legacy` | `string_regexp` | **已弃用**。极慢的旧式 AS 路径匹配。该参数仅应在从旧版 ROS v6 配置迁移时作为临时匹配器使用。[了解更多>>](#as-path-regexp-matching) |
 | `chain` | `chain_name` |  |
-| `origin` | `string` | Match route's origin instance, for example, it can match routes imported from a specific OSPF instance: `if (origin <instance_name>) {}` |
-| `ospf-type` | `ext1 \| ext2 \| inter \| intra \| nssa1 \| nssa2` | Type of the OSPF route: <br/><ul><li>ext1 - external (Type 5 LSA) with type1 metric</li><li>ext2 - external (Type 5 LSA) with type2 metric</li><li>inter - inter-area-route (Type 3 LSA)</li><li>intra - intra-area-route (Type 1/2 LSA)</li><li>nssa1 - Type 7 LSA with type1 metric</li><li>nssa2 - Type 7 LSA with type2 metric</li></ul> |
-| `protocol` | `bgp \| connected \| dhcp \| fantasy \| modem \| ospf \| rip \| static \| slaac \| vpn` | Protocol type from which the route was imported. |
-| `rpki` | `invalid \| unknown \| valid \| unverified` | [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) validation status of the prefix |
-| `rtab` | `routing_table_name` | Name of the routing table the route was imported from |
-| `vrf` | `vrf_name` | Name of the VRF the route was imported from |
+| `origin` | `string` | 匹配路由的来源实例，例如，它可以匹配从特定 OSPF 实例导入的路由：`if (origin <instance_name>) {}` |
+| `ospf-type` | `ext1 \| ext2 \| inter \| intra \| nssa1 \| nssa2` | OSPF 路由的类型：<br/><ul><li>ext1 - 外部路由（Type 5 LSA），使用 type1 度量值</li><li>ext2 - 外部路由（Type 5 LSA），使用 type2 度量值</li><li>inter - 区域间路由（Type 3 LSA）</li><li>intra - 区域内路由（Type 1/2 LSA）</li><li>nssa1 - Type 7 LSA，使用 type1 度量值</li><li>nssa2 - Type 7 LSA，使用 type2 度量值</li></ul> |
+| `protocol` | `bgp \| connected \| dhcp \| fantasy \| modem \| ospf \| rip \| static \| slaac \| vpn` | 导入该路由的协议类型。 |
+| `rpki` | `invalid \| unknown \| valid \| unverified` | 该前缀的 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 验证状态 |
+| `rtab` | `routing_table_name` | 导入该路由的路由表的名称 |
+| `vrf` | `vrf_name` | 导入该路由的 VRF 的名称 |
 
-#### Writeable Properties
+#### 可写属性 {#writeable-properties}
 
-| Property | Type | Description |
+| 属性 | 类型 | 描述 |
 | :-- | :-- | :-- |
-| ***Numeric properties*** |  |  |
-| `distance` |  | route distance |
+| ***数值属性*** |  |  |
+| `distance` |  | 路由距离 |
 | `scope` |  |  |
-| `scope-target` |  | target scope |
-| `bgp-weight` |  | BGP WEIGHT attribute |
-| `bgp-med` |  | BGP MED attribute is local to the router. It is also used in the output of iBGP peers. |
-| `bgp-out-med` |  | BGP MED attribute to be sent to a remote peer. Should be used in the output chain of eBGP peers. |
-| `bgp-local-pref` |  | BGP LOCALPREF attribute |
+| `scope-target` |  | 目标作用域 |
+| `bgp-weight` |  | BGP WEIGHT 属性 |
+| `bgp-med` |  | BGP MED 属性仅在本路由器本地有效，同时也用于 iBGP 对等体的输出。 |
+| `bgp-out-med` |  | 要发送给远端对等体的 BGP MED 属性。应在 eBGP 对等体的输出链中使用。 |
+| `bgp-local-pref` |  | BGP LOCALPREF 属性 |
 | `bgp-igp-metric` |  | BGP IGP METRIC |
-| `bgp-path-peer-prepend` |  | Prepend last received remote peer's ASN. If the prefix is originated from the router, then this parameter will not do anything on the router's output, because ASN does not exist yet. <br/><br/> If used as a matcher in BGP input, it is possible to filter prefixes exceeding a certain number of prepends. For example, if a remote peer prepends its ASN 5 times, but we want to allow max 4 times prepended ASN, then we can use: <code>if (bgp-path-peer-prepend &gt; 4) &#123;reject&#125;</code><br/><br/> This parameter also overrides any prepends received from the remote peer, for example, if the remote peer prepended its AS 3 times, we can remove this prepend by setting <code>bgp-path-peer-prepend 1</code> in BGP input |
-| `bgp-path-prepend` |  | Prepend router's ASN, should be used in BGP output. |
-| `ospf-ext-metric` |  | OSPF External route metric |
-| `ospf-ext-tag` |  | OSPF external route tag |
-| `rip-ext-metric` |  | RIP External route metric |
-| `rip-ext-tag` |  | RIP External route tag |
-| ***Flag properties*** |  |  |
-| `ospf-ext-dn` |  | DN bit for external OSPF routes |
-| `blackhole` |  | Blackhole route |
-| `suppress-hw-offload` |  | Whether to [suppress L3 HW offloading](/docs/bridging-and-switching/l3-hardware-offloading#suppressing-hw-offload) |
+| `bgp-path-peer-prepend` |  | 前置最后收到的远端对等体的 ASN。如果该前缀源自本路由器，则该参数在路由器的输出中不会产生任何效果，因为此时 ASN 尚不存在。<br/><br/> 如果在 BGP 输入中用作匹配器，可以过滤掉前置次数超过一定数量的前缀。例如，如果远端对等体将其 ASN 前置了 5 次，而我们希望最多允许前置 4 次，则可以使用：<code>if (bgp-path-peer-prepend &gt; 4) &#123;reject&#125;</code><br/><br/> 该参数还会覆盖从远端对等体收到的任何前置，例如，如果远端对等体将其 AS 前置了 3 次，我们可以在 BGP 输入中设置 <code>bgp-path-peer-prepend 1</code> 来移除此前置 |
+| `bgp-path-prepend` |  | 前置本路由器的 ASN，应在 BGP 输出中使用。 |
+| `ospf-ext-metric` |  | OSPF 外部路由度量值 |
+| `ospf-ext-tag` |  | OSPF 外部路由标记 |
+| `rip-ext-metric` |  | RIP 外部路由度量值 |
+| `rip-ext-tag` |  | RIP 外部路由标记 |
+| ***标志属性*** |  |  |
+| `ospf-ext-dn` |  | 外部 OSPF 路由的 DN 位 |
+| `blackhole` |  | 黑洞路由 |
+| `suppress-hw-offload` |  | 是否[抑制 L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading#suppressing-hw-offload) |
 | `use-te-nexthop` |  |  |
-| ***Other properties*** |  |  |
-| `gw` | `ipv4/6 address` | IPv4/IPv6 address or interface name. In the case of BGP output, a gateway can be adjusted in the following setups: <br/><ul><li>is a BGP reflector</li><li>nexthop-choice is set to propagate</li><li>is not eBGP and nexthop-choice=force-self is not set.</li></ul> |
-| `gw-ll` | `ipv6 address` | ipv6 link local nexthop attribute. In the case of BGP output, a gateway can be adjusted in the following setups: <br/><ul><li>is a BGP reflector</li><li>nexthop-choice is set to propagate</li><li>is not eBGP and <code>nexthop-choice=force-self</code> is not set.</li></ul> |
-| `gw-interface` | `interface_name` | The interface part of the gateway. Should be used if it is required to attach a specific interface for next-hop, like (`1.2.3.4%ether1`) |
+| ***其他属性*** |  |  |
+| `gw` | `ipv4/6 address` | IPv4/IPv6 地址或接口名称。在 BGP 输出的情况下，网关可在以下情形中被调整：<br/><ul><li>是 BGP 反射器</li><li>nexthop-choice 设置为 propagate</li><li>不是 eBGP 且未设置 nexthop-choice=force-self。</li></ul> |
+| `gw-ll` | `ipv6 address` | IPv6 链路本地下一跳属性。在 BGP 输出的情况下，网关可在以下情形中被调整：<br/><ul><li>是 BGP 反射器</li><li>nexthop-choice 设置为 propagate</li><li>不是 eBGP 且未设置 <code>nexthop-choice=force-self</code>。</li></ul> |
+| `gw-interface` | `interface_name` | 网关的接口部分。当需要为下一跳绑定特定接口时应使用，例如（`1.2.3.4%ether1`） |
 | `gw-check` | `none \| arp \| icmp \| bfd \| bfd-mh` |  |
 | `pref-src` | `ipv4/6 address` |  |
 | `bgp-origin` | `igp \| egp \| incomplete` |  |
-| `ospf-ext-fwd` | `ipv4/6 address` | Forwarding address of External OSPF route |
-| `ospf-ext-type` | `type1 \| type2` | OSPF External route type |
+| `ospf-ext-fwd` | `ipv4/6 address` | 外部 OSPF 路由的转发地址 |
+| `ospf-ext-type` | `type1 \| type2` | OSPF 外部路由类型 |
 | `comment` | `string` |  |
-| `bgp-communities` | `inline_community_set \| community_list_name` | BGP Communities attribute is defined in [RFC 1997](https://tools.ietf.org/html/rfc1997). Each community is 32-bit in size. |
-| `bgp-ext-communities` | `inline_ext_community_set \| ext_community_list_name` | BGP Extended Communities attribute is defined in <a href="https://tools.ietf.org/html/rfc4360" target="_blank" rel="noopener noreferrer">RFC 4360</a>. RouterOS parses <code>site-of-origin</code> (prefixed with <code>soo:</code>) and <code>route-target</code> (prefixed with <code>rt:</code>) extended communities.<br/> For example, <br/><code>set bgp-ext-communities rt:1111:2.3.4.5;</code><br/> It is possible to set/match RAW extended community value in 64-bit hex, for example, <br/><code>set bgp-ext-communities 0x.........;</code> |
-| `bgp-large-communities` | `inline_large_community_set \| large_community_list_name` | BGP Large Communities attribute is defined in [RFC 8092](https://datatracker.ietf.org/doc/html/rfc8092). Suitable for use with all ASNs including 32-bit ASNs. Each community is 12-bytes in length and consists of 3 parts: `global_admin:local_part_1:local_part_2`. |
+| `bgp-communities` | `inline_community_set \| community_list_name` | BGP Communities 属性定义于 [RFC 1997](https://tools.ietf.org/html/rfc1997)。每个 community 的长度为 32 位。 |
+| `bgp-ext-communities` | `inline_ext_community_set \| ext_community_list_name` | BGP Extended Communities 属性定义于 <a href="https://tools.ietf.org/html/rfc4360" target="_blank" rel="noopener noreferrer">RFC 4360</a>。RouterOS 会解析 <code>site-of-origin</code>（以 <code>soo:</code> 为前缀）和 <code>route-target</code>（以 <code>rt:</code> 为前缀）扩展 community。<br/> 例如，<br/><code>set bgp-ext-communities rt:1111:2.3.4.5;</code><br/> 也可以以 64 位十六进制设置/匹配 RAW 扩展 community 值，例如，<br/><code>set bgp-ext-communities 0x.........;</code> |
+| `bgp-large-communities` | `inline_large_community_set \| large_community_list_name` | BGP Large Communities 属性定义于 [RFC 8092](https://datatracker.ietf.org/doc/html/rfc8092)。适用于所有 ASN，包括 32 位 ASN。每个 community 长度为 12 字节，由 3 部分组成：`global_admin:local_part_1:local_part_2`。 |
 
-#### Commands
+#### 命令 {#commands}
 
-| Command | Params | Description |
+| 命令 | 参数 | 说明 |
 | :-- | :-- | :-- |
-| `accept` |  | accept matched prefix and stop processing the chain. |
-| `reject` |  | reject matched prefix and stop processing the chain, the prefix will be stored in the memory as "filtered" and will not be a candidate to be selected as the best path. |
-| `return` |  | return to the parent chain |
-| `jump` | `jump chain_name` | jump to a specified chain |
-| `unset` | `unset prop_name` | used to unset the value of the following properties: `pref-src, bgp-med, bgp-out-med, bgp-local-pref` |
-| `append` |  | append at the end of the list or string. Following property values can be appended: `bgp-communities, bgp-ext-communities, bgp-large-communities, comment` |
-| `filter` |  | Inverse of the delete action (Delete everything except the specified values). Values of the following properties can be filtered: `bgp-communities, bgp-ext-communities, bgp-large-communities` |
-| `delete` |  | Delete the value of the specified property. Values of the following properties can be deleted: `bgp-communities, bgp-ext-communities, bgp-large-communities` |
-| `set` | `prop_writeable value` | The command is used to set a new value to writeable properties. Value can be set from other readable properties of matching types. For numeric properties, it is possible to prefix the value with +/- which will increment or decrement the current property value by a given amount. For example, `set bgp-local-pref +1` will increment the current LOCAL\_PREF by one, or extract the value from another readable num property, `set distance +ospf-ext-metric` |
-| `rpki-verify` | `rpki_group_name` | Enable [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) verification in the current chain from the specified RPKI group. |
+| `accept` |  | 接受匹配的前缀并停止处理该链。 |
+| `reject` |  | 拒绝匹配的前缀并停止处理该链，该前缀将在内存中存储为“filtered”，并且不会成为最佳路径的候选。 |
+| `return` |  | 返回父链。 |
+| `jump` | `jump chain_name` | 跳转到指定链。 |
+| `unset` | `unset prop_name` | 用于取消设置以下属性的值：`pref-src, bgp-med, bgp-out-med, bgp-local-pref`。 |
+| `append` |  | 追加到列表或字符串的末尾。可追加以下属性值：`bgp-communities, bgp-ext-communities, bgp-large-communities, comment`。 |
+| `filter` |  | 删除操作的逆操作（删除除指定值以外的所有内容）。可过滤以下属性的值：`bgp-communities, bgp-ext-communities, bgp-large-communities`。 |
+| `delete` |  | 删除指定属性的值。可删除以下属性的值：`bgp-communities, bgp-ext-communities, bgp-large-communities`。 |
+| `set` | `prop_writeable value` | 该命令用于为可写属性设置新值。值可来自类型匹配的其他可读属性。对于数值属性，可以在值前添加 +/-，从而按给定数量递增或递减当前属性值。例如，`set bgp-local-pref +1` 会将当前 LOCAL\_PREF 递增 1，或使用 `set distance +ospf-ext-metric` 从另一个可读的数值属性中提取值。 |
+| `rpki-verify` | `rpki_group_name` | 在当前链中启用来自指定 RPKI 组的 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 验证。 |
 
 #### Operators
 
-##### Matcher Operators
+##### 匹配运算符 {#matcher-operators}
 
-| Operator | Description | Example |
+| 运算符 | 说明 | 示例 |
 | :-- | :-- | :-- |
-| `&&` | Logical AND operator | `if (dst in 192.168.0.0/16 && dst-len in 16-32) {reject;}` |
-| `\|\|` | Logical OR operator | `if (dst in 192.168.0.0/16 \|\| dst-len in 16-32) {reject;}` |
-| `not` | Logical NOT operator | `if (not bgp-network) {reject; }` |
+| `&&` | 逻辑与运算符 | `if (dst in 192.168.0.0/16 && dst-len in 16-32) {reject;}` |
+| `\|\|` | 逻辑或运算符 | `if (dst in 192.168.0.0/16 \|\| dst-len in 16-32) {reject;}` |
+| `not` | 逻辑非运算符 | `if (not bgp-network) {reject; }` |
 
-##### Num Prop Operators
+##### 数值属性运算符 {#num-prop-operators}
 
-| Operator | Description |
+| 运算符 | 说明 |
 | :-- | :-- |
-| `in` | returns true if the value is in the provided numeric range. Numeric range can be written in the following formats: `{int..int}`, `{int-int}` |
-| `==` | returns true if numeric values are equal |
-| `!=` | returns true if numeric values are not equal |
-| `>` | returns true if the left numeric value is greater than the right numeric value |
-| `<` | returns true if the left numeric value is less than the right numeric value |
-| `>=` | returns true if the left numeric value is greater than or equal to the right numeric value |
-| `<=` | returns true if the left numeric value is less than or equal to the right numeric value |
+| `in` | 如果值位于提供的数值范围内，则返回 true。数值范围可采用以下格式：`{int..int}`、`{int-int}` |
+| `==` | 如果数值相等，则返回 true |
+| `!=` | 如果数值不相等，则返回 true |
+| `>` | 如果左侧数值大于右侧数值，则返回 true |
+| `<` | 如果左侧数值小于右侧数值，则返回 true |
+| `>=` | 如果左侧数值大于或等于右侧数值，则返回 true |
+| `<=` | 如果左侧数值小于或等于右侧数值，则返回 true |
 
-##### Prefix Operators
+##### 前缀运算符 {#prefix-operators}
 
-| Operator | Description |
+| 运算符 | 说明 |
 | :-- | :-- |
-| `in` | Returns true if the prefix is the subnet of the provided network. If an operator is used to match prefixes from the address list (e.g `dst in list_name`), then it will match only the exact prefix. |
-| `!=` | Returns true if the prefix is not equal to the provided value |
-| `==` | Returns true if the prefix is equal to the provided value |
+| `in` | 如果前缀是所提供网络的子网，则返回 true。如果使用运算符匹配地址列表中的前缀（例如 `dst in list_name`），则仅匹配完全一致的前缀。 |
+| `!=` | 如果前缀不等于提供的值，则返回 true |
+| `==` | 如果前缀等于提供的值，则返回 true |
 
 :::info
-Address lists by design are matching host addresses which means that it will match also  /32 prefix that belongs to any range from the address list. The workaround to exclude /32  prefixes from being advertised is to use dst-len `if (dst in list_name && dst-len < 32) {}`
+地址列表按设计用于匹配主机地址，这意味着它也会匹配属于地址列表中任意范围的 /32 前缀。要排除 /32 前缀使其不被通告，变通方法是使用 dst-len `if (dst in list_name && dst-len < 32) {}`
 :::
 
-##### BGP Community Operators
+##### BGP 团体操作符 {#bgp-community-operators}
 
-| Operator | Description | Example |
+| 操作符 | 说明 | 示例 |
 | :-- | :-- | :-- |
-| `equal` | returns true if the provided communities are equal to the route's property value |  |
-| `equal-list` | returns true if communities from the provided `community-list` are equal to the route's property value |  |
-| `any` | returns true if the route's property value contains at least one of the provided communities |  |
-| `any-list` | returns true if the route's property value contains at least one community from the provided list |  |
-| `includes` | returns true if the route's property value includes specified communities |  |
-| `includes-list` | returns true if the route's property value includes all communities from the specified `communities-list` |  |
-| `subset` | returns true if the route's community subset matches communities from the list | `1:1,3:3` will match `1:1,2:2,3:3` |
-| `subset-list` | the same as `subset`, but matches communities from the community list. |  |
-| `any-regexp` | the same as `any`, but matched by regexp |  |
-| `subset-regexp` | the same as `subset`, but matched by regexp |  |
+| `equal` | 如果提供的团体与路由的属性值相等，则返回 true |  |
+| `equal-list` | 如果提供的 `community-list` 中的团体与路由的属性值相等，则返回 true |  |
+| `any` | 如果路由的属性值包含至少一个提供的团体，则返回 true |  |
+| `any-list` | 如果路由的属性值包含提供的列表中的至少一个团体，则返回 true |  |
+| `includes` | 如果路由的属性值包含指定的团体，则返回 true |  |
+| `includes-list` | 如果路由的属性值包含指定的 `communities-list` 中的所有团体，则返回 true |  |
+| `subset` | 如果路由的团体子集与列表中的团体匹配，则返回 true | `1:1,3:3` 将匹配 `1:1,2:2,3:3` |
+| `subset-list` | 与 `subset` 相同，但匹配团体列表中的团体。 |  |
+| `any-regexp` | 与 `any` 相同，但按正则表达式匹配 |  |
+| `subset-regexp` | 与 `subset` 相同，但按正则表达式匹配 |  |
 
-##### String Operators
+##### 字符串操作符 {#string-operators}
 
-| Operator | Description |
+| 运算符 | 说明 |
 | :-- | :-- |
-| `find` | Check if the provided substring is part of the property value |
-| `regexp` | Match the string regexp of the property value |
+| `find` | 检查提供的子字符串是否为属性值的一部分 |
+| `regexp` | 使用正则表达式匹配属性值 |
 
-### Deleting BGP Communities
+### 删除 BGP 团体 {#deleting-bgp-communities}
 
-Routing filters allow clearing BGP communities by using the `delete` command. The `delete` command accepts several parameters based on the type of community:
+路由过滤器允许使用 `delete` 命令清除 BGP 团体。`delete` 命令根据团体类型接受多个参数：
 
-- **communities**:
-  - `wk` - Will match and remove well-known communities.
-  - `other` - Will match and remove other communities that are not well known.
-  - `regexp` - regexp pattern to match communities that should be deleted.
-  - `<community-list name>` - Deletes communities from specified `community-list`.
-- **ext-communities**:
-  - `rt` - Will match and remove **RouteTarget**.
-  - `soo` - Will match and remove **Site-of-Origin**.
-  - `other` - Will match and remove other ext communities that are not **RT** or **SOO**.
-  - `regexp` - regexp pattern to match ext communities that should be deleted.
-  - `<community-ext-list name>` - Deletes communities from specified `community-ext-list`.
-- **large-communities**:
-  - `all` - Removes everything.
-  - `regexp` - regexp pattern to match large communities that should be deleted.
-  - `<community-large-list name>` - Deletes large communities from specified `community-large-list`.
+- **communities**：
+  - `wk`：将匹配并删除公认团体。
+  - `other`：将匹配并删除其他非公认团体。
+  - `regexp`：用于匹配应删除团体的正则表达式模式。
+  - `<community-list name>`：从指定的 `community-list` 中删除团体。
+- **ext-communities**：
+  - `rt`：将匹配并删除 **RouteTarget**。
+  - `soo`：将匹配并删除 **Site-of-Origin**。
+  - `other`：将匹配并删除不属于 **RT** 或 **SOO** 的其他扩展团体。
+  - `regexp`：用于匹配应删除扩展团体的正则表达式模式。
+  - `<community-ext-list name>`：从指定的 `community-ext-list` 中删除团体。
+- **large-communities**：
+  - `all`：删除所有内容。
+  - `regexp`：用于匹配应删除大型团体的正则表达式模式。
+  - `<community-large-list name>`：从指定的 `community-large-list` 中删除大型团体。
 
-It is possible to specify multiple community types, for example delete all SOOs, other types of ext communities and specific RTs from the community-ext list:
+可以指定多个 community 类型，例如从 community-ext 列表中删除所有 SOO、其他类型的 ext community 以及特定的 RT：
 
 ```ros
 /routing/filter/community-ext-list
@@ -250,43 +251,43 @@ add list=myRTList communities="rt:1.1.1.1:222"
 add chain=myChain rule="delete bgp-ext-communities soo,other,myRTList;"
 ```
 
-### AS-PATH Regexp Matching
+### AS-PATH 正则表达式匹配 {#as-path-regexp-matching}
 
-An AS path is the sequence of autonomous system numbers (ASNs). For example, the AS path `123 456 789` means the route originated from AS 789 and traversed AS 456 before reaching the destination. To apply routing policies, match specific AS numbers or sets of AS numbers in the AS path by using a regular expression (regexp).
+AS 路径是自治系统号（ASN）的序列。例如，AS 路径 `123 456 789` 表示该路由源自 AS 789，并在到达目的地之前经过了 AS 456。要应用路由策略，可使用正则表达式（regexp）匹配 AS 路径中的特定 AS 号或 AS 号集合。
 
-There are two common ways to work with AS path data:
+处理 AS 路径数据有两种常见方式：
 
-- Convert the whole AS path to a string and let regexp operate on the string (ROS v6 or Cisco style).
-- Let regexp operate on each AS path entry as a number (ROS v7, Juniper style).
+- 将整个 AS path 转换为字符串，让 regexp 对该字符串进行操作（ROS v6 或 Cisco 风格）。
+- 让 regexp 将每个 AS path 条目作为数字进行操作（ROS v7、Juniper 风格）。
 
-The first method matches per character. The second method matches per AS number. The second method is faster and uses fewer resources than the string matching approach.
+第一种方法按字符匹配。第二种方法按 AS 号匹配。第二种方法比字符串匹配方式更快，且占用资源更少。
 
-This change requires administrators to use new regexp strategies. Old regexp patterns from RouterOS v6 cannot be copied and pasted directly because they can cause syntax errors or unexpected results.
+此变更要求管理员采用新的 regexp 策略。RouterOS v6 的旧 regexp 模式不能直接复制粘贴，否则可能导致语法错误或意外结果。
 
-Take this basic AS path filter rule:
+以这条基本的 AS path 过滤规则为例：
 
 ```ros
 /routing/filter/rule
 add chain=myChain rule="if (bgp-as-path .1234.) {accept}"
 ```
 
-This regexp pattern matches ASN 1234 anywhere in the middle of the AS path. With old style string matching method, the same pattern matches any AS path that contains an ASN with at least six characters and the substring `1234`. An equivalent old style pattern is `._1234_.`.
+该正则表达式模式会匹配 AS 路径中间任意位置的 ASN 1234。使用旧式字符串匹配方法时，同一模式会匹配任何这样的 AS 路径：其中包含至少六个字符的 ASN，并包含子串 `1234`。等效的旧式模式为 `._1234_.`。
 
-For example, the old string style pattern `1234[5-9]` matches 12345 through 12349 anywhere in the string. That yields matches such as `12345 3434` and `11 9123467 22`. With new style matcher, the same pattern matches an AS path containing the exact ASN 1234 followed by an ASN from 5 to 9, such as `1234 7 111` or `111 1234 5 222`. It does not match `12345 3434`.
+例如，旧式字符串模式 `1234[5-9]` 会在字符串中的任意位置匹配 12345 到 12349。因此会得到 `12345 3434` 和 `11 9123467 22` 等匹配结果。使用新式匹配器时，同一模式会匹配这样的 AS 路径：其中包含精确的 ASN 1234，后跟一个 5 到 9 的 ASN，例如 `1234 7 111` 或 `111 1234 5 222`。它不会匹配 `12345 3434`。
 
 :::danger
-Copying regexp patterns between implementations can produce unexpected or dangerous results.
+在不同实现之间复制正则表达式模式可能会产生意外或危险的结果。
 
-Do not copy Regex patterns directly from ROS v6 or Cisco configurations, they are not directly compatible. It can lead to unexpected or even dangerous configurations in some scenarios.
+请勿直接从 ROS v6 或 Cisco 配置中复制正则表达式模式，它们并不直接兼容。在某些场景下，这可能导致意外甚至危险的配置。
 :::
 
 :::info
-The AS-Path parameter must exist for the regexp matcher to be applied. This means that it is not possible to match a non-existent (empty) AS-Path with a regular expression, aka `^$`. `bgp-path-len` should be used instead.
+必须存在 AS-Path 参数，才能应用正则表达式匹配器。这意味着无法用正则表达式匹配不存在（空）的 AS-Path，即 `^$`。应改用 `bgp-path-len`。
 :::
 
-#### Regex Testing Tool
+#### 正则表达式测试工具 {#regex-testing-tool}
 
-RouterOS has a built-in regexp checking tool to help administrators validate regexps. This tool also supports num-list values so you can test a regexp against any AS path before applying it to routing filters.
+RouterOS 内置了正则表达式检查工具，可帮助管理员验证正则表达式。该工具还支持 num-list 值，因此可以在将正则表达式应用于路由过滤器之前，先针对任意 AS 路径进行测试。
 
 ```ros
 /routing/filter/num-list/add list=test range=100-1500
@@ -294,31 +295,31 @@ RouterOS has a built-in regexp checking tool to help administrators validate reg
 /routing/filter/test-as-path-regexp regexp="[[:test:]]5678\$" as-path="1234,5678"
 ```
 
-#### Supported Operators
+#### 支持的运算符 {#supported-operators}
 
-| Operator | Description | Example | Example Explained | Example Matches |
+| 运算符 | 说明 | 示例 | 示例说明 | 匹配结果 |
 | :-- | :-- | :-- | :-- | :-- |
-| `^` | Represents the beginning of the path | `^1234` | will match an AS-path starting with ASN 1234 |  |
-| `$` | Represents the end of the path | `1234$` | will match the AS-path of origin ASN 1234 |  |
-| `*` | Zero or more occurrences of the listed ASN | `^1234*$` | will match a Null as-path or an as-path where ASN 1234 may or may not appear multiple times | <strong>Match:</strong><br/> 1234 <br/> 1234 1234 1234 <br/> Null path <br/><strong>No Match:</strong><br/> 1234 5678 |
-| `+` | One or more occurrences of the listed ASN | `1234+` | will match an AS-path where ASN 1234 appears at least once | <strong>Match:</strong><br/> 1234 <br/> 3 1234 6 <br/><strong>No match:</strong><br/> 12345 678 |
-| `?` | Zero or one occurrence of the listed ASN | `^1234? 5678` | will match an AS-path that may or may not start with ASN 1234 appearing once. | <strong>Match</strong>: <br/> 5678 <br/> 1234 5678 <br/><strong>No match:</strong><br/> 1234 1234 5678 <br/> 12345 5678 |
-| `.` | One occurrence of any ASN | `^.$` | will match any AS-path with the length of one. | <strong>Match:</strong><br/> 12345 <br/> 45678 <br/><strong>No match:</strong><br/> 1234 5678 |
-| `\|` | Match one of two ASNs on each side | `^(1234\|5678)` | will match an AS-path starting with ASN 1234 or 5678 | <strong>Match</strong>: <br/> 1234 <br/> 5678 <br/> 1234 5678 <br/><strong>No Match:</strong><br/> 91011 |
-| <code>[ ]</code><br/><code>[^ ]</code> | Represents the set of AS numbers where one AS number from the list must match. <br/> Use ^ after opening the bracket to negate the set. <br/> It is also possible to reference the pre-defined num-lists from <a href="#community-and-num-lists">num-list</a> with [[:numset_name:]] | `^[1234 5678 1-100]` | will match the AS-path that starts with 1234 or 5678 or from the range of 1 to 100 | <strong>Match:</strong><br/> 1234 <br/> 99 <br/> 5678 <br/><strong>No Match:</strong><br/> 101 |
-| `()` | Group of regexp terms to match | `^(1234$\|5678)` | will match an AS-path that starts and ends with 1234 or an AS-path that starts with 5678 | <strong>Match:</strong><br/> 1234 <br/> 5678 9999 <br/><strong>No Match:</strong><br/> 1234 5678 |
+| `^` | 表示路径的开头 | `^1234` | 将匹配以 ASN 1234 开头的 AS 路径 |  |
+| `$` | 表示路径的结尾 | `1234$` | 将匹配起源 ASN 为 1234 的 AS 路径 |  |
+| `*` | 所列 ASN 出现零次或多次 | `^1234*$` | 将匹配空 AS 路径，或 ASN 1234 可能出现多次也可能不出现的 AS 路径 | <strong>匹配：</strong><br/> 1234 <br/> 1234 1234 1234 <br/> 空路径 <br/><strong>不匹配：</strong><br/> 1234 5678 |
+| `+` | 所列 ASN 出现一次或多次 | `1234+` | 将匹配 ASN 1234 至少出现一次的 AS 路径 | <strong>匹配：</strong><br/> 1234 <br/> 3 1234 6 <br/><strong>不匹配：</strong><br/> 12345 678 |
+| `?` | 所列 ASN 出现零次或一次 | `^1234? 5678` | 将匹配以 ASN 1234 开头（出现一次）或不以 ASN 1234 开头的 AS 路径 | <strong>匹配</strong>： <br/> 5678 <br/> 1234 5678 <br/><strong>不匹配：</strong><br/> 1234 1234 5678 <br/> 12345 5678 |
+| `.` | 任意 ASN 出现一次 | `^.$` | 将匹配长度为 1 的任意 AS 路径。 | <strong>匹配：</strong><br/> 12345 <br/> 45678 <br/><strong>不匹配：</strong><br/> 1234 5678 |
+| `\|` | 匹配两侧两个 ASN 中的任意一个 | `^(1234\|5678)` | 将匹配以 ASN 1234 或 5678 开头的 AS 路径 | <strong>匹配</strong>： <br/> 1234 <br/> 5678 <br/> 1234 5678 <br/><strong>不匹配：</strong><br/> 91011 |
+| <code>[ ]</code><br/><code>[^ ]</code> | 表示 AS 编号集合，必须匹配其中的一个 AS 编号。<br/> 在左方括号后使用 ^ 可对集合取反。<br/> 还可以通过 [[:numset_name:]] 引用 <a href="#community-and-num-lists">num-list</a> 中预定义的 num-list。 | `^[1234 5678 1-100]` | 将匹配起始 ASN 为 1234、5678 或 1 到 100 范围内任意值的 AS 路径 | <strong>匹配：</strong><br/> 1234 <br/> 99 <br/> 5678 <br/><strong>不匹配：</strong><br/> 101 |
+| `()` | 用于匹配的正则表达式项分组 | `^(1234$\|5678)` | 将匹配以 1234 开头并以 1234 结尾的 AS 路径，或以 5678 开头的 AS 路径 | <strong>匹配：</strong><br/> 1234 <br/> 5678 9999 <br/><strong>不匹配：</strong><br/> 1234 5678 |
 
 :::warning
-Repetition ranges {} are not supported.
+不支持重复范围 {}。
 :::
 
-### Community and Num Lists
+### 团体与数字列表 {#community-and-num-lists}
 
-A list of commonly used numbers can be configured from the `/routing/filter/num-list` menu. These lists of numbers can be used in the filter rules to simplify the filter setup process.
+常用数字列表可在 `/routing/filter/num-list` 菜单中配置。这些数字列表可用于过滤规则，以简化过滤器配置过程。
 
-In a similar manner, you are allowed to also define community, extended community, and large community lists. Community sets can be used for matching, appending, and setting.
+以类似方式，还可以定义团体、扩展团体和大团体列表。团体集合可用于匹配、追加和设置。
 
-For example, match communities from the list and clear the attribute:
+例如，从列表中匹配 communities 并清除该属性：
 
 ```ros
 /routing/filter/community-list
@@ -328,11 +329,11 @@ add communities=111:222 list=myCommunityList
 add chain=myChain rule="if (bgp-communities equal-list myCommunityList) {delete bgp-communities wk,other; accept;}"
 ```
 
-## Route Selection
+## 路由选择 {#route-selection}
 
-Route selection rules control how output routes are selected from available candidate routes. By default, if no selection rules are set, output selects the best route.
+路由选择规则控制如何从可用候选路由中选择输出路由。默认情况下，如果未设置任何选择规则，输出会选择最佳路由。
 
-The following routing table shows two candidate routes and one best route. By default, when BGP selects a route to send out, it chooses the active route.
+下表显示了两条候选路由和一条最佳路由。默认情况下，当 BGP 选择要发送的路由时，会选择活跃路由。
 
 ```text
 [admin@4] /routing/route> print where dst-address=1.0.0.0/24
@@ -344,11 +345,11 @@ Ab 1.0.0.0/24   10.155.101.232  ip4        20     40            30  10.155.109.2
  b 1.0.0.0/24   10.155.101.231  ip4        20     40            30  10.155.109.254%ether1
 ```
 
-If you need a preference for routes that are not active, use selection rules.
+如果需要为未激活的路由设置优先级，请使用选择规则。
 
-Selection rules in RouterOS are configured from the `/routing/filter/select-rule` menu.
+RouterOS 中的选择规则在 `/routing/filter/select-rule` 菜单中配置。
 
-Select rules can also call routing filters so routes are selected by filter rules. For example, to mimic the default output selection, use this rule set:
+选择规则也可以调用路由过滤器，从而按过滤器规则选择路由。例如，要模拟默认的输出选择，请使用以下规则集：
 
 ```ros
 /routing/filter/rule
@@ -358,17 +359,17 @@ add chain=get_active rule="if (active) {accept}"
 add chain=my_select_chain do-where=get_active
 ```
 
-Select rules can be also used to limit how many additional paths to pick for BGP Add-path, for example max 3 paths:
+选择规则还可用于限制为 BGP Add-path 选择多少条额外路径，例如最多 3 条路径：
 
 ```ros
 /routing/filter/select-rule add chain=select-for-addpath do-take=3
 ```
 
-## Routing Filter Wizard
+## 路由过滤向导 {#routing-filter-wizard}
 
-Because writing filter rules in script-like syntax is more complex, routing filter wizard that generates filter rules with ROSv6-like syntax was introduced.
+由于使用类似脚本的语法编写过滤规则较为复杂，因此引入了路由过滤向导，用于生成采用类似 ROSv6 语法的过滤规则。
 
-Quick demonstration:
+快速演示：
 
 ```routeros
 [admin@CCR2004_2XS_111] /routing/filter> filter-wizard <tab>
@@ -388,9 +389,9 @@ Flags: X - disabled, I - inactive
      chain=vpn-in rule="if (afi vpnv4) { set bgp-ext-communities rt:2:2; accept; }"
 ```
 
-The filter wizard adds rules at the end of the list and gives them the comment `added by filter-wizard`.
+过滤向导会将规则添加到列表末尾，并为其添加注释 `added by filter-wizard`。
 
-Errors returned when you try to add a filter with unacceptable values are printed in the CLI and logged in the system log with the `route,error` topic.
+当尝试添加含不可接受值的过滤器时，返回的错误会打印在 CLI 中，并以 `route,error` 主题记录到系统日志。
 
 ```routeros
 [admin@CCR2004_2XS_111] /routing/filter> filter-wizard action=accept chain=vpn-in afi=vpnv4 match-chain=vpn-in

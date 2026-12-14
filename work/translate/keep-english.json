@@ -14,6 +14,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "BFD",
+   "original": "BFD",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "BGP",
+   "original": "BGP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Bridge IGMP/MLD snooping",
    "original": "Bridge IGMP/MLD snooping",
    "reason": "model-kept-proper-noun"
@@ -241,6 +251,11 @@
   {
    "key": "PFIFO、BFIFO",
    "original": "PFIFO、BFIFO",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "PIM-SM",
+   "original": "PIM-SM",
    "reason": "model-kept-proper-noun"
   },
   {
