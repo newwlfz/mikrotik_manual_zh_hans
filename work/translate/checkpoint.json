@@ -1,72 +1,76 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T064212Z-90a931",
- "started_at": "2026-12-14T06:42:12.438Z",
- "started_ms": 1797230532438,
+ "run_id": "20261214T071149Z-d224ed",
+ "started_at": "2026-12-14T07:11:49.122Z",
+ "started_ms": 1797232309122,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797232032438,
- "deadline": "2026-12-14T07:07:12.438Z",
+ "deadline_ms": 1797233809122,
+ "deadline": "2026-12-14T07:36:49.122Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T07:06:17.956Z",
- "stopped_ms": 1797231977956,
- "elapsed_ms": 1445518,
- "headroom_ms": 54482,
+ "finished_at": "2026-12-14T07:35:49.122Z",
+ "stopped_ms": 1797233749122,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "wireless/abgn/wireless-troubleshooting.md",
-  "page_index": 38
+  "file_rel": "wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
+  "page_index": 42
  },
  "completed": [
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
-  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/management-tools/winbox.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/virtual-private-networks/sstp.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/wireless/abgn/interworking-profiles.md",
-  "docs-7.24/wireless/abgn/nv2.md",
-  "docs-7.24/wireless/abgn/spectral-scan.md",
-  "docs-7.24/wireless/abgn.md",
-  "docs-7.24/wireless/user-guides/enterprise-wireless-security-user.md",
-  "docs-7.24/wireless/user-guides.md",
-  "docs-7.24/wireless/w60g/distance-guide.md",
+  "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.24/virtual-private-networks/pppoe.md",
+  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/capsman.md",
+  "docs-7.24/wireless/w60g/fail-over-ptp-cli-example.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-  "docs-7.24/wireless/abgn/wireless-troubleshooting.md"
+  "docs-7.24/wireless/w60g/fail-over-ptmp-cli-example.md",
+  "docs-7.24/wireless/w60g/ptp-cli-example.md",
+  "docs-7.24/wireless/w60g/ptp-gui-example.md",
+  "docs-7.24/wireless/w60g/fail-over-ptp-gui-example.md",
+  "docs-7.24/wireless/wifi/capsman.md",
+  "docs-7.24/wireless/w60g.md",
+  "docs-7.24/wireless/wifi/configuring-repeater.md",
+  "docs-7.24/wireless/wifi/configuring-outdoor-cpe-to-ap-links.md"
  ],
- "completed_pages": 38,
+ "completed_pages": 42,
  "pending": {
-  "blocks": 51104,
-  "titles": 974,
-  "labels": 255,
-  "descriptions": 759,
-  "pages": 3405,
-  "units": 53092,
+  "blocks": 50814,
+  "titles": 966,
+  "labels": 249,
+  "descriptions": 752,
+  "pages": 3399,
+  "units": 52781,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -76,15 +80,15 @@
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 260,
+    "titles": 259,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 1196,
-    "titles": 19,
-    "sidebar_labels": 14,
-    "descriptions": 19
+    "blocks": 906,
+    "titles": 12,
+    "sidebar_labels": 8,
+    "descriptions": 12
    },
    "hardware": {
     "blocks": 13111,
@@ -23412,7 +23416,7 @@
     "section": "docs-7.25",
     "path": "wireless/abgn/capsman.md",
     "blocks": 65,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23699,7 +23703,7 @@
    {
     "section": "docs-7.24",
     "path": "getting-started/configuration-management/default-configurations.md",
-    "blocks": 6,
+    "blocks": 5,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23874,14 +23878,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "wireless/abgn/capsman.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
     "blocks": 245,
     "title": true,
@@ -23899,55 +23895,15 @@
    {
     "section": "docs-7.24",
     "path": "wireless/user-guides/wireless-station-modes.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/w60g/fail-over-ptmp-cli-example.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/w60g/fail-over-ptp-cli-example.md",
-    "blocks": 30,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/w60g/fail-over-ptp-gui-example.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/w60g/ptp-cli-example.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/w60g/ptp-gui-example.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "wireless/w60g.md",
-    "blocks": 78,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23955,7 +23911,7 @@
    {
     "section": "docs-7.24",
     "path": "wireless/wifi/capsman.md",
-    "blocks": 48,
+    "blocks": 28,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23963,7 +23919,7 @@
    {
     "section": "docs-7.24",
     "path": "wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
-    "blocks": 44,
+    "blocks": 20,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23971,7 +23927,7 @@
    {
     "section": "docs-7.24",
     "path": "wireless/wifi/configuring-repeater.md",
-    "blocks": 32,
+    "blocks": 12,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -27357,26 +27313,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 590,
-  "shard_entries": 14315,
-  "merged_entries": 14218
+  "shard_files": 597,
+  "shard_entries": 14633,
+  "merged_entries": 14528
  },
  "counts": {
-  "translated": 114,
-  "llm_translated": 113,
-  "tm_reused": 1,
-  "titles": 7,
-  "labels": 5,
+  "translated": 391,
+  "llm_translated": 334,
+  "tm_reused": 57,
+  "titles": 8,
+  "labels": 7,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T061347Z-c3a3d8",
+  "run_id": "20261214T064212Z-90a931",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T06:13:47.610Z",
-  "finished_at": "2026-12-14T06:37:47.610Z",
+  "started_at": "2026-12-14T06:42:12.438Z",
+  "finished_at": "2026-12-14T07:06:17.956Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 39,
-  "tm_merged_entries": 14091
+  "translated": 114,
+  "tm_merged_entries": 14218
  }
 }

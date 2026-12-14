@@ -49,6 +49,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "CAPsMAN",
+   "original": "CAPsMAN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "ChirpStack",
    "original": "ChirpStack",
    "reason": "model-kept-proper-noun"

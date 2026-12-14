@@ -1,16 +1,17 @@
 ---
-title: "Wireless Station Modes"
-description: 'This page describes MikroTik RouterOS wireless station modes, explaining their differences in L2 address handling and suitability for bridging. It covers standard station mode, station-wds for WDS connections, and pseudobridge modes, along with applicability matrices and protocol support details.'
+title: "无线 Station 模式"
+description: "本页介绍 MikroTik RouterOS 的无线站点模式，说明这些模式在 L2 地址处理方式及桥接适用性方面的差异。内容涵盖标准 station 模式、用于 WDS 连接的 station-wds，以及 pseudobridge 模式，并包含适用性矩阵和协议支持详情。"
 tags:
   - 'station-modes'
   - 'l2-bridging'
   - 'wireless-protocols'
 source: https://manual.mikrotik.com/docs/7.24/wireless/user-guides/wireless-station-modes
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T06:42:12.084Z"
+translated_at: "2026-12-14T07:11:48.711Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "无线 Station 模式"
 ---
 
 ## 概述 {#overview}
@@ -80,33 +81,33 @@ translation_source: "llm"
 
 ## 模式 *station-wds* {#mode-station-wds}
 
-This mode works only with RouterOS APs. As a result of negotiating a connection, a separate WDS interface is created on the AP for the given station. This interface can be thought of as a point-to-point connection between the AP and the given station - whatever is sent out the WDS interface is delivered to the station (and only to the particular station) and whatever the station sends to the AP is received from the WDS interface (and not subject to forwarding between AP clients), preserving L2 addresses.
+该模式仅适用于 RouterOS AP。协商连接后，AP 上会为指定 station 创建一个单独的 WDS 接口。可将该接口视为 AP 与指定 station 之间的点对点连接：从 WDS 接口发送出去的任何内容都会送达该 station（且仅送达该特定 station），而 station 发送给 AP 的任何内容都从 WDS 接口接收（不经过 AP 客户端之间的转发），并保留 L2 地址。
 
-This mode is supported for all wireless protocols except when 802.11 protocol is used in connection to a non-RouterOS device. The mode uses *4 address* frame format when used with 802.11 protocol, for other protocols (such as nstreme or nv2), protocol internal means are used.
+除 802.11 协议连接非 RouterOS 设备的情况外，该模式支持所有无线协议。与 802.11 协议一起使用时，该模式采用 *4 address* 帧格式；对于其他协议（如 nstreme 或 nv2），则使用协议内部机制。
 
-This mode is safe to use for L2 bridging and gives most administrative control on the AP by means of a separate WDS interface, for example, use of bridge firewall, RSTP for loop detection and avoidance, etc.
+该模式可安全用于 L2 桥接，并通过单独的 WDS 接口在 AP 上提供最大程度的管理控制，例如使用网桥防火墙、通过 RSTP 进行环路检测与避免等。
 
-With station-wds mode, it is not possible to connect to CAPsMAN controlled CAP.
+在 station-wds 模式下，无法连接到由 CAPsMAN 控制的 CAP。
 
-## Mode *station-pseudobridge*
+## 模式 *station-pseudobridge* {#mode-station-pseudobridge}
 
-From the wireless connection point of view, this mode is the same as standard station mode. It has limited support for L2 bridging by means of some services implemented in station:
+从无线连接的角度来看，该模式与标准 station 模式相同。它通过 station 中实现的某些服务，对 L2 桥接提供有限支持：
 
-- MAC address translation for IPv4 packets - the station maintains an IPv4-to-MAC mapping table and replaces the source MAC address with its own address when sending a frame to the AP (in order to be able to use *3 address* frame format), and replaces the destination MAC address with the address from the mapping table for frames received from the AP. IPv4-to-MAC mappings are built also for VLAN encapsulated frames.
-- Single MAC address translation for the rest of the protocols - the station learns the source MAC address from the first forwarded non-IPv4 frame and uses it as the default for reverse translation - this MAC address is used to replace the destination MAC address for frames received from the AP if IPv4-to-MAC mapping can not be performed (e.g. - non-IPv4 frame or missing mapping).
+- IPv4 数据包的 MAC 地址转换：station 维护一张 IPv4 到 MAC 的映射表，并在向 AP 发送帧时用自身地址替换源 MAC 地址（以便能够使用 *3 地址* 帧格式）；对于从 AP 接收的帧，则用映射表中的地址替换目的 MAC 地址。对于 VLAN 封装的帧，也会建立 IPv4 到 MAC 映射。
+- 其余协议采用单一 MAC 地址转换：station 从首个转发的非 IPv4 帧中学习源 MAC 地址，并将其作为反向转换的默认地址；如果无法执行 IPv4 到 MAC 映射（例如非 IPv4 帧或缺少映射），则使用该 MAC 地址替换从 AP 接收的帧的目的 MAC 地址。
 
-This mode is limited to complete L2 bridging of data to a single device connected to the station (by means of single MAC address translation) and some support for IPv4 frame bridging - bridging of non-IP protocols to more than one device will not work. Also MAC address translation limits access to the station device from the AP side to IPv4-based access - the rest of the protocols will be translated by single MAC address translation and will not be received by the station itself.
+该模式仅限于对连接到 station 的单个设备进行完整的 L2 数据桥接（通过单一 MAC 地址转换），并提供一定的 IPv4 帧桥接支持；将非 IP 协议桥接到多个设备将无法正常工作。此外，MAC 地址转换会将从 AP 侧对 station 设备的访问限制为基于 IPv4 的访问；其余协议将由单一 MAC 地址转换处理，station 自身不会接收它们。
 
-This mode is available for all protocols except nv2 and ***should be avoided when possible***. The usage of this mode can only be justified if the AP does not support a better mode for L2 bridging (e.g. when a non-RouterOS AP is used) or if only one end-user device must be connected to the network by means of a station device.
+该模式适用于除 nv2 之外的所有协议，并且***应尽可能避免使用***。只有在 AP 不支持更好的 L2 桥接模式（例如使用非 RouterOS 的 AP），或仅有一个终端用户设备必须通过 station 设备连接到网络时，才有理由使用该模式。
 
-## Mode *station-pseudobridge-clone*
+## *station-pseudobridge-clone* 模式 {#mode-station-pseudobridge-clone}
 
-This mode is the same as *station-pseudobridge* mode, except that it connects to the AP using a "cloned" MAC address - that is either the address configured in the **station-bridge-clone-mac** parameter (if configured) or the source address of the first forwarded frame. This essentially appears on the AP as if an end-user device connected to the station connected to the AP.
+该模式与 *station-pseudobridge* 模式相同，区别在于它使用“克隆”的 MAC 地址连接到 AP；该地址要么是 **station-bridge-clone-mac** 参数中配置的地址（如果已配置），要么是首个转发帧的源地址。在 AP 看来，这实质上就如同一个连接到 station 的终端用户设备连接到了 AP。
 
-## Mode *station-bridge*
+## *station-bridge* 模式 {#mode-station-bridge}
 
-This mode works only with RouterOS APs and provides support for transparent protocol-independent L2 bridging on the station device. RouterOS AP accepts clients in *station-bridge* mode when enabled using the **bridge-mode** parameter. In this mode, the AP maintains a forwarding table with information on which MAC addresses are reachable over which station device.
+该模式仅适用于 RouterOS AP，可在 station 设备上支持与协议无关的透明 L2 桥接。通过 **bridge-mode** 参数启用后，RouterOS AP 可接受处于 *station-bridge* 模式的客户端。在此模式下，AP 维护一张转发表，其中记录哪些 MAC 地址可通过哪个 station 设备访问。
 
-This mode is MikroTik proprietary and cannot be used to connect to other brands of devices.
+该模式为 MikroTik 专有模式，不能用于连接其他品牌的设备。
 
-This mode is safe to use for L2 bridging and is the preferred mode unless there are specific reasons to use *station-wds* mode. With station-bridge mode, it is not possible to connect to a CAPsMAN-controlled CAP.
+该模式可安全用于 L2 桥接，除非有特定理由需要使用 *station-wds* 模式，否则它是首选模式。在 station-bridge 模式下，无法连接到由 CAPsMAN 控制的 CAP。

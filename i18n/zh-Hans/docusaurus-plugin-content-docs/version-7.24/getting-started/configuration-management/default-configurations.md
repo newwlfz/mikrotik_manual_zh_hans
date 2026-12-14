@@ -7,7 +7,7 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T06:42:12.084Z"
+translated_at: "2026-12-14T07:11:48.711Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -51,13 +51,13 @@ CPE 路由器模式：
 
 wlan1 配置：
 
-- mode: station;
-- band: 2ghz-b/g/n;
-- tx-chains: 0;1;
-- rx-chains: 0;1;
-- installation: outdoor;
-- wpa2: no;
-- ht-extension: 20/40mhz-XX;
+- mode：station；
+- band：2ghz-b/g/n；
+- tx-chains：0;1；
+- rx-chains：0;1；
+- installation：室外；
+- wpa2：否；
+- ht-extension：20/40mhz-XX；
 
 LAN 配置：
 
