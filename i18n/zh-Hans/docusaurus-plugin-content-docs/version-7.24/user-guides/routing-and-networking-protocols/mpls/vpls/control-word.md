@@ -1,6 +1,6 @@
 ---
 title: "Control Word"
-description: 'VPLS uses Control Words (CW) for packet fragmentation and reassembly in RouterOS, adding 4-byte overhead to handle L2MTU limitations. CW fields include flags, fragmentation indicators, length, and sequence numbers for packet tracking, with usage controlled by the `use-control-word` parameter.'
+description: "VPLS 在 RouterOS 中使用 Control Word（CW）进行数据包分片和重组，会增加 4 字节开销以应对 L2MTU 限制。CW 字段包括标志、分片指示符、长度和用于跟踪数据包的序列号，其使用由 `use-control-word` 参数控制。"
 tags:
   - 'vpls'
   - 'mpls'
@@ -8,7 +8,7 @@ tags:
   - 'fragmentation'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/mpls/vpls/control-word
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:46:09.377Z"
+translated_at: "2026-12-14T00:15:52.874Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -35,10 +35,10 @@ CW 的使用由 VPLS 配置中的 `use-control-word` 参数控制。
 
 可以看到，**Control Word** 分为 5 个字段：
 
-- 0000 - 4-bit identifies that the packet is PW (not IP).
-- Flags - 4bits.
-- Frag - 2bits value that indicates payload fragmentation.
-- Len - 6bits.
-- Seq - 16bits sequence number used to detect packet loss / misordering.
+- 0000 - 4 位，用于标识该数据包为 PW（而非 IP）。
+- Flags - 4 位。
+- Frag - 2 位，表示载荷分片。
+- Len - 6 位。
+- Seq - 16 位序列号，用于检测数据包丢失 / 乱序。
 
-According to RFC, generation and processing of sequence numbers are optional.
+根据 RFC，序列号的生成与处理均为可选。

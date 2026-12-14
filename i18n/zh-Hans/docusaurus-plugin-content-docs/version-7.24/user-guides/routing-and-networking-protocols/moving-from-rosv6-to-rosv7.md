@@ -1,6 +1,6 @@
 ---
-title: "Moving from ROSv6 to ROSv7"
-description: 'This page documents the transition from RouterOS v6 to v7, highlighting key changes such as increased routing table limits, new `/routing/table` and `/routing/rule` menus, improved route processing speed, and differences in policy routing. It includes examples for configuring custom routing tables, multi-WAN setups, and troubleshooting mangle rule conflicts.'
+title: "从 ROSv6 迁移到 ROSv7"
+description: "本页介绍从 RouterOS v6 到 v7 的过渡，重点说明主要变化：路由表上限提高、新增 `/routing/table` 和 `/routing/rule` 菜单、路由处理速度提升，以及策略路由方面的差异。文中还包含配置自定义路由表、多 WAN 部署和排查 Mangle 规则冲突的示例。"
 tags:
   - 'ospf'
   - 'bgp'
@@ -8,10 +8,11 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:46:09.377Z"
+translated_at: "2026-12-14T00:15:52.874Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "从 ROSv6 迁移到 ROSv7"
 ---
 
 默认情况下，所有路由都会像以前一样添加到“main”路由表。从配置角度来看，最大的区别在于路由表上限提高、路由表监控方式不同，以及路由如何添加到特定路由表（请参阅下一个示例）。
@@ -156,19 +157,19 @@ set v2inst out-filter-chain=ospf_out redistribute=static
 
 先从 Template 开始。它包含所有与 BGP 协议相关的配置选项。它可以作为动态对等体的模板，也可用于将类似配置应用到一组对等体。请注意，这与 Cisco 设备上的对等体组不同：在 Cisco 设备上，组不仅仅是共同配置。
 
-By default, there is a default template that requires you to set your own AS.
+默认情况下，有一个默认模板，你需要自行设置 AS。
 
 ```ros
 /routing/bgp/template/set default as=65533
 ```
 
 :::info
-Starting from v7.1beta4, template parameters are exposed in the "connection" configuration. This means that the template is not mandatory anymore, allowing for an easier basic BGP connection setup, similar to what it was in ROSv6.
+从 v7.1beta4 开始，模板参数会显示在“connection”配置中。这意味着模板不再是必需的，从而可以更轻松地完成基本 BGP 连接设置，与 ROSv6 中的情况类似。
 :::
 
-Most of the parameters are similar to ROSv6 except that some are grouped in the output and input sections making the config more readable and easier to understand whether the option is applied on input or output. If you are familiar with CapsMan, then the syntax is the same, for example, to specify the output selection chain you set `output.filter-chain=myBgpChain`.
+大多数参数与 ROSv6 类似，不同之处在于部分参数被归入 output 和 input 部分，使配置更易读，也更容易理解该选项是应用于 input 还是 output。如果你熟悉 CapsMan，那么语法是相同的，例如，要指定输出选择链，可设置 `output.filter-chain=myBgpChain`。
 
-You can even inherit template parameters from another template, for example:
+你甚至可以从另一个模板继承模板参数，例如：
 
 ```ros
 /routing/bgp/template
@@ -176,36 +177,36 @@ add name=myAsTemplate as=65500 output.filter-chain=myAsFilter
 set default template=myAsTemplate
 ```
 
-Another important aspect of the new routing configuration is the global Router ID, which sets router-id and groups peers in one instance. RouterOS adds a default ID which picks instance-id from any interface's highest IP. The default BGP template by default is set to use the "default" ID.
-If for any reason you need to tweak or add new instances, it can be done in the `/routing/id` menu.
+新路由配置的另一个重要方面是全局 Router ID，它用于设置 router-id，并将对等体归组到同一个实例中。RouterOS 会添加一个默认 ID，该 ID 从任意接口的最高 IP 中选取 instance-id。默认 BGP 模板默认设置为使用 “default” ID。
+如果出于任何原因需要调整或添加新实例，可以在 `/routing/id` 菜单中完成。
 
-Very interesting parameters are **`input.``affinity`** `and` **`output.affinity`**; they allow control over which process input and output of the active session will be processed:
+非常值得关注的参数是 **`input.``affinity`** `and` **`output.affinity`**；它们可控制活动会话的输入和输出由哪个进程处理：
 
-- **alone** - input and output of each session are processed in its own process, most likely the best option when there are a lot of cores and a lot of peers.
-- **afi, instance, vrf, remote-as** - Try to run input/output of a new session in a process with similar parameters.
-- **main** - Run input/output in the main process (could potentially increase performance on single-core even possibly on multicore devices with a small amount of cores).
-- **input** - Run output in the same process as input (can be set only for output affinity).
+- **alone**：每个会话的输入和输出都在其各自的进程中处理，当核心和对等体数量很多时，这很可能就是最佳选项。
+- **afi, instance, vrf, remote-as**：尝试在具有相似参数的进程中运行新会话的输入/输出。
+- **main**：在主进程中运行输入/输出（在单核设备上可能提升性能，甚至在核心数较少的多核设备上也可能提升性能）。
+- **input**：在与输入相同的进程中运行输出（仅可为 output affinity 设置）。
 
-Now that we have parameters set for the template we can add BGP connections. A minimal set of parameters is `remote.address`, `template, connect`, `listen` and `local.role`
+现在已为模板设置好参数，可以添加 BGP 连接了。最小参数集为 `remote.address`、`template, connect`、`listen` 和 `local.role`
 
-Connect and listen parameters specify whether peers will try to connect and listen to a remote address or just connect or just listen. It is possible that in setups where a peer uses the multi-hop connection, `local.address` must be configured too (as it was with `update-source` in ROSv6).
+connect 和 listen 参数用于指定对等体是尝试连接并监听远端地址，还是仅连接或仅监听。在对等体使用多跳连接的部署中，可能还需要配置 `local.address`（与 ROSv6 中的 `update-source` 相同）。
 
 :::warning
-It is not mandatory to specify a remote AS number. ROS v7 can determine the remote ASN from an open message. You should specify the remote AS only when you want to accept a connection from that specific AS.
+不必指定远端 AS 号。ROS v7 可以从 open 报文中确定远端 ASN。仅当需要接受来自特定 AS 的连接时，才应指定远端 AS。
 :::
 
-Peer role is now a mandatory parameter. For basic setups, you can just use ibgp, ebgp (more information on available roles can be found in the corresponding [RFC draft]( https://datatracker.ietf.org/doc/draft-ietf-idr-bgp-open-policy/?include_text=1)). Keep in mind that at the moment capabilities, communities, and filtering described in the draft are not implemented.
+peer role 现在是必选参数。对于基本配置，直接使用 ibgp、ebgp 即可（可用角色的更多信息请参阅相应的 [RFC 草案]( https://datatracker.ietf.org/doc/draft-ietf-idr-bgp-open-policy/?include_text=1)）。请注意，目前草案中所述的能力、团体和过滤功能尚未实现。
 
-Very basic iBGP setup to listen on the whole local network for connections:
+用于监听整个本地网络连接的最基本 iBGP 配置：
 
 ```ros
 /routing/bgp/connection
 add remote.address=10.155.101.0/24 listen=yes template=default local.role=ibgp
 ```
 
-Now you can monitor the status of all connected and disconnected peers from `/routing/bgp/session` menu.
+现在，可以从 `/routing/bgp/session` 菜单监控所有已连接和已断开对等体的状态。
 
-Other great debugging information on all routing processes can be monitored from the `/routing/stats` menu
+还可以从 `/routing/stats` 菜单监控所有路由进程的其他重要调试信息。
 
 ```text
 [admin@v7_ccr_bgp] /routing/stats/process> print interval=1
@@ -229,11 +230,11 @@ BGP Output 10.155.101.217 >
 -- [Q quit|D dump|C-z pause|right]
 ```
 
-Route filtering differs a bit from ROSv6. In the BGP template, you can now specify output.filter-chain, output.filter-select, input.filter as well as several input.accept-\* options.
+路由过滤与 ROSv6 略有不同。在 BGP 模板中，现在可以指定 output.filter-chain、output.filter-select、input.filter，以及多个 input.accept-\* 选项。
 
-Now input.accept-\* allows filtering incoming messages directly before they are even parsed and stored in memory, that way significantly reducing memory usage. The regular input filter chain can only reject prefixes, which means that it will still eat memory and will be visible in the `/routing/route` table as "not active, filtered".
+现在，input.accept-\* 允许在传入消息甚至尚未被解析并存入内存之前直接对其进行过滤，从而显著降低内存占用。常规输入过滤链只能拒绝前缀，这意味着它仍会占用内存，并会在 `/routing/route` 表中显示为“not active, filtered”。
 
-A very basic example of a BGP input filter to accept prefixes from 192.168.0.0/16 subnet without modifying any attributes. For other prefixes subtract 1 from the received local pref value and set IGP metric to value from OSPF ext. Additionally, we will accept only specific prefixes from the address list to reduce memory usage.
+这是一个非常基础的 BGP 输入过滤器示例，用于接受来自 192.168.0.0/16 子网的前缀，且不修改任何属性。对于其他前缀，将接收到的 local pref 值减 1，并将 IGP 度量值设置为来自 OSPF ext 的值。此外，仅接受地址列表中的特定前缀，以减少内存占用。
 
 ```ros
 /ip/firewall/address-list
@@ -253,22 +254,22 @@ add chain=bgp_in rule="set bgp-local-pref -1; set bgp-igp-metric ospf-ext-metric
 ```
 
 :::danger
-If the routing filter chain is not specified, BGP will try to advertise every active route it can find in the routing table
+如果未指定路由过滤链，BGP 会尝试通告它在路由表中能找到的每条活动路由
 :::
 
 :::info
-The default action of the routing filter chain is `reject`.
+路由过滤链的默认操作是 `reject`。
 :::
 
-### Monitoring Advertisements
+### 监控通告 {#monitoring-advertisements}
 
-RouterOS v7 by default disables monitoring of the BGP output. This allows significantly reducing resource usage on setups with large routing tables.
+RouterOS v7 默认禁用对 BGP 输出的监控。这可以显著降低大型路由表环境中的资源占用。
 
-To be able to see output advertisements several steps should be taken:
+要查看输出通告，需要执行以下步骤：
 
-- Enable "output.keep-sent-attributes" in the BGP connection configuration.
-- Run "dump-saved-advertisements" from the BGP session menu.
-- View saved output from the `/routing/stats/pcap` menu.
+- 在 BGP 连接配置中启用“output.keep-sent-attributes”。
+- 从 BGP 会话菜单中运行“dump-saved-advertisements”。
+- 从 `/routing/stats/pcap` 菜单查看已保存的输出。
 
 ```ros
 [admin@arm-bgp] /routing/bgp/connection>  set 0 output.keep-sent-attributes=yes
@@ -288,15 +289,15 @@ Flags: E - established
 
 ### Networks
 
-Lastly, you might notice that the **`network`** menu is missing and are probably wondering how to advertise your own networks. Now networks are added to the firewall address-list and referenced in the BGP configuration.
-The following is the ROSv6 network configuration:
+最后，您可能会注意到 **`network`** 菜单已缺失，并可能想知道如何通告自己的网络。现在，网络会被添加到防火墙 address-list，并在 BGP 配置中引用。
+以下是 ROSv6 的网络配置：
 
 ```ros
 /routing bgp network add network=192.168.0.0/24 synchronize=yes
 /ip route add dst-address=192.168.0.0/24 type=blackhole
 ```
 
-would translate to v7 as:
+转换为 v7 后如下：
 
 ```ros
 /ip/firewall/address-list
@@ -309,40 +310,40 @@ add dst-address=192.168.0.0/24 blackhole
 set peer_name output.network=bgp-networks
 ```
 
-It is also possible to automatically create a blackhole route for each BGP network:
+也可以为每个 BGP 网络自动创建黑洞路由：
 
 ```ros
 /routing/bgp/connection
 set peer_name output.network-blackhole=yes
 ```
 
-There is more configuration to be done when adding just one network, but it offers simplicity when you have to deal with a large number of networks. v7 even allows specifying for each BGP connection its own set of networks.
+仅添加一个网络时，需要做的配置更多，但在需要处理大量网络时，这种方式更简单。v7 甚至允许为每个 BGP 连接指定各自的网络集合。
 
 :::warning
-In v7 it is not possible to turn off synchronization with IGP routes (the network will be advertised only if the corresponding IGP route is present in the routing table).
+在 v7 中无法关闭与 IGP 路由的同步（仅当路由表中存在对应的 IGP 路由时，才会通告该网络）。
 :::
 
-## Routing Filters
+## 路由过滤器 {#routing-filters}
 
-Starting from ROSv7.1beta4, the routing filter configuration is changed to a script-like configuration. The rule now can have "if .. then" syntax to set parameters or apply actions based on conditions from the "if" statement.
+从 ROSv7.1beta4 开始，路由过滤器配置改为类似脚本的配置。规则现在可以使用“if .. then”语法，根据“if”语句中的条件设置参数或执行动作。
 
-Multiple rules without action are stacked in a single rule and executed in order like a firewall, the reason is that the "set" parameter order is important and writing one "set" per line allows for an easier understanding from top to bottom on what actions were applied.
+多个不带动作的规则会叠加成一条规则，并像防火墙一样按顺序执行；这是因为“set”参数的顺序很重要，每行写一个“set”可以更便于自上而下理解应用了哪些动作。
 
-For example, matching a static default route and applying action accept can be written in one config rule:
+例如，匹配一条静态默认路由并应用 accept 动作，可以写为一条配置规则：
 
 ```ros
 /routing/filter/rule
 add chain=ospf_in rule="if (dst==0.0.0.0/0 && protocol static) { accept }"
 ```
 
-For example, the ROSv6 rule `/routing/filter/add chain=ospf_in prefix=172.16.0.0/16 prefix-length=24 protocol=static action=accept` converted to ROSv7 would be:
+例如，将 ROSv6 规则 `/routing/filter/add chain=ospf_in prefix=172.16.0.0/16 prefix-length=24 protocol=static action=accept` 转换为 ROSv7 后如下：
 
 ```ros
 /routing/filter/rule
 add chain=ospf_in rule="if (dst in 172.16.0.0/16 && dst-len==24 && protocol static) { accept }"
 ```
 
-Another example is to match prefixes from the 172.16.0.0/16 range with prefix length equal to 24 and set BGP med and prepend values
+另一个示例是匹配 172.16.0.0/16 范围中前缀长度为 24 的前缀，并设置 BGP med 与 prepend 值。
 
 ```ros
 /routing/filter/rule
@@ -350,21 +351,21 @@ add chain=BGP_OUT rule="if (dst-len==24 && dst in 172.16.0.0/16) { \n
     set bgp-med 20; set bgp-path-prepend 2; accept }"
 ```
 
-It is also possible to match a prefix length range like this
+也可以像这样匹配前缀长度范围。
 
 ```ros
 /routing/filter/rule
 add chain=BGP_OUT rule="if (dst-len>13 && dst-len<31 && dst in 172.16.0.0/16) { accept }"
 ```
 
-Filter rules now can be used to match or set communities,  large communities, and extended communities from the community list:
+过滤规则现在可用于从 community 列表中匹配或设置 communities、large communities 和 extended communities：
 
 ```ros
 /routing/filter/rule
 add chain=bgp_in rule="set bgp-large-communities 200001:200001:10 "
 ```
 
-If there are a lot of community sets that need to be applied in multiple rules, then it is possible to define community sets and use them to match or set:
+如果需要将大量团体集合应用于多条规则，则可以定义团体集合，并将其用于匹配或设置：
 
 ```ros
 /routing/filter/large-community-set
@@ -374,7 +375,7 @@ add set=myLargeComSet communities=200001:200001:10
 add chain=bgp_in rule="append bgp-large-communities myLargeComSet "
 ```
 
-Since route-target is encoded in the extended community attribute to change or match RT you need to operate on the extended community attribute, for example:
+由于 route-target 编码在扩展团体属性中，要更改或匹配 RT，需要操作扩展团体属性，例如：
 
 ```ros
 /routing/filter/rule
@@ -383,28 +384,28 @@ add chain=bgp_in rule="set bgp-ext-communities rt:327824:20 "
 
 ## RPKI
 
-RouterOS implements an RTR client. You connect to the server which will send route validity information. This information then can be used to validate routes in route filters against a group with "rpki-validate" and further in filters "match-rpki" can be used to match the exact state.
+RouterOS 实现了 RTR 客户端。连接到服务器，该服务器将发送路由有效性信息。随后，该信息可用于在路由过滤器中使用“rpki-validate”针对组验证路由，还可进一步在过滤器中使用“match-rpki”匹配确切状态。
 
-For more info refer to the [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) documentation.
+更多信息请参阅 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 文档。
 
-## RIP Configuration
+## RIP 配置 {#rip-configuration}
 
-To start RIP, the instance should be configured. There you should select which routes will be redistributed by RIP and if it will redistribute the default route.
+要启动 RIP，应先配置实例。在其中选择 RIP 将重分发哪些路由，以及是否重分发默认路由。
 
 ```ros
 /routing/rip/instance
 add name=instance1 originate-default=never redistribute=connected,static
 ```
 
-Then the interface-template should be configured. There is no need to define networks in ROS version 7 as it was in version 6.
+然后配置 interface-template。在 ROS 版本 7 中，不再像版本 6 那样需要定义网络。
 
 ```ros
 /routing/rip/interface-template
 add interfaces=ether1 instance=instance1
 ```
 
-Now the basic configuration is completed on one router. The RIP neighbor router should be configured in a similar way.
+现在一台路由器上的基本配置已完成。RIP 邻居路由器应按类似方式配置。
 
-In ROS v7 the neighbors will appear only when there are routes to be sent and/or to be received.
+在 ROS v7 中，仅当存在要发送和/或接收的路由时，邻居才会出现。
 
-Prefix lists from ROSv6 are deprecated, now all the filtering must be done by the routing filters.
+ROSv6 中的前缀列表已弃用，现在所有过滤都必须由路由过滤器完成。

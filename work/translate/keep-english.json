@@ -64,6 +64,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Control Word",
+   "original": "Control Word",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "DHCP",
    "original": "DHCP",
    "reason": "model-kept-proper-noun"
@@ -119,8 +124,18 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "IGMP Proxy",
+   "original": "IGMP Proxy",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Kid Control",
    "original": "Kid Control",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LDP",
+   "original": "LDP",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -156,6 +171,11 @@
   {
    "key": "MACsec",
    "original": "MACsec",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "MPLS",
+   "original": "MPLS",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -381,6 +401,11 @@
   {
    "key": "VLAN",
    "original": "VLAN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "VPLS",
+   "original": "VPLS",
    "reason": "model-kept-proper-noun"
   },
   {

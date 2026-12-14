@@ -1,12 +1,12 @@
 ---
 title: "LDP"
-description: 'This page introduces MikroTik RouterOS''s Label Distribution Protocol (LDP) for establishing IPv4/IPv6 Label Switched Paths (LSPs), detailing prerequisites like loopback IP addresses and IP connectivity, along with an example setup for four routers.'
+description: "本页介绍 MikroTik RouterOS 的 Label Distribution Protocol（LDP），用于建立 IPv4/IPv6 Label Switched Paths（LSPs），并详述环回 IP 地址和 IP 连通性等前提条件，以及四台路由器的示例配置。"
 tags:
   - 'mpls'
   - 'ldp'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/mpls/ldp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:46:09.377Z"
+translated_at: "2026-12-14T00:15:52.874Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -325,11 +325,11 @@ Columns: LABEL, VRF, PREFIX, NEXTHOPS
 
 ## 在 MPLS 网络中使用 traceroute {#using-traceroute-in-mpls-networks}
 
-RFC4950 introduces extensions to the ICMP protocol for MPLS. The basic idea is that some ICMP messages may carry an MPLS "label stack object" (a list of labels that were on the packet when it caused a particular ICMP message). ICMP messages of interest for MPLS are Time Exceeded and Fragmentation Needed.
+RFC4950 为 MPLS 引入了 ICMP 协议扩展。其基本思想是：某些 ICMP 消息可以携带 MPLS“标签栈对象”，即引发特定 ICMP 消息的数据包当时所携带的标签列表。与 MPLS 相关的 ICMP 消息是 Time Exceeded 和 Fragmentation Needed。
 
-An MPLS label carries not only a label value, but also a TTL field. When imposing a label on an IP packet, MPLS TTL is set to the value in the IP header. When the last label is removed from the IP packet, IP TTL is set to the value in MPLS TTL. Therefore, an MPLS switching network can be diagnosed by means of a traceroute tool that supports the MPLS extension.
+MPLS 标签不仅携带标签值，还携带 TTL 字段。为 IP 数据包压入标签时，MPLS TTL 设置为 IP 首部中的值；当从 IP 数据包中移除最后一个标签时，IP TTL 设置为 MPLS TTL 的值。因此，可以借助支持 MPLS 扩展的 traceroute 工具诊断 MPLS 交换网络。
 
-For example, the traceroute from R1 to R4 looks like this:
+例如，从 R1 到 R4 的 traceroute 结果如下：
 
 ```text
 [admin@R1] /mpls/ldp/neighbor> /tool/traceroute 111.111.111.4 src-address=111.111.111.1
@@ -340,23 +340,23 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV, STATUS
 3  111.111.111.4  0%       2  0.5ms  0.5  0.5   0.5          0 
 ```
 
-Traceroute results show MPLS labels on the packet when it produced ICMP Time Exceeded. The above means that when R3 received a packet with MPLS TTL 1, it had label 19 on it. This matches the advertised label by R3 for 111.111.111.4. In the same way, R2 observed label 19 on the packet on the next traceroute iteration - R2 switched label 19 to label 19, as explained above. R4 received a packet without labels - R3 did penultimate hop popping as explained above.
+Traceroute 结果显示了产生 ICMP Time Exceeded 时数据包上的 MPLS 标签。上述内容表明：当 R3 收到 MPLS TTL 为 1 的数据包时，该数据包带有标签 19。这与 R3 为 111.111.111.4 通告的标签相符。同样，在下一轮 traceroute 迭代中，R2 在数据包上观察到标签 19，即 R2 将标签 19 交换为标签 19，如上所述。R4 收到的数据包不带标签，即 R3 执行了倒数第二跳弹出（penultimate hop popping），如上所述。
 
-### Drawbacks of using traceroute in MPLS network
+### 在 MPLS 网络中使用 traceroute 的缺点 {#drawbacks-of-using-traceroute-in-mpls-network}
 
-#### Label switching ICMP errors
+#### 标签交换 ICMP 错误 {#label-switching-icmp-errors}
 
-One of the drawbacks of using traceroute in MPLS networks is the way MPLS handles produced ICMP errors. In IP networks, ICMP errors are simply routed back to the source of the packet that caused the error. In an MPLS network, it is possible that a router that produces an error message does not even have a route to the source of the IP packet (for example, in the case of asymmetric label switching paths or some kind of MPLS tunneling, e.g. to transport MPLS VPN traffic).
+在 MPLS 网络中使用 traceroute 的缺点之一是 MPLS 处理所产生的 ICMP 错误的方式。在 IP 网络中，ICMP 错误只会被路由回导致该错误的数据包的源地址。在 MPLS 网络中，产生错误消息的路由器甚至可能没有通往该 IP 数据包源地址的路由（例如，在非对称标签交换路径或某种 MPLS 隧道的情况下，例如用于传输 MPLS VPN 流量）。
 
-Due to this, produced ICMP errors are not routed to the source of the packet that caused the error but switched further along the label switching path, assuming that when the label switching path endpoint receives an ICMP error, it will know how to properly route it back to the source.
+因此，所产生的 ICMP 错误不会被路由到导致该错误的数据包的源地址，而是沿着标签交换路径继续交换，前提是标签交换路径端点收到 ICMP 错误时，将知道如何正确地将其路由回源地址。
 
-This causes the situation that traceroute in an MPLS network can not be used the same way as in an IP network - to determine the failure point in the network. If the label switched path is broken anywhere in the middle, no ICMP replies will come back, because they will not make it to the far endpoint of the label switching path.
+这会导致在 MPLS 网络中无法像在 IP 网络中那样使用 Traceroute，即无法用它确定网络中的故障点。如果标签交换路径在中间任意位置中断，就不会有 ICMP 回应返回，因为这些回应无法到达标签交换路径的远端端点。
 
-#### Penultimate hop popping and traceroute source address
+#### 倒数第二跳弹出与 Traceroute 源地址 {#penultimate-hop-popping-and-traceroute-source-address}
 
-A thorough understanding of penultimate hop behavior and routing is necessary to understand and avoid problems that penultimate hop popping causes for traceroute.
+要理解并避免倒数第二跳弹出给 Traceroute 带来的问题，必须深入理解倒数第二跳的行为和路由。
 
-In the example setup, a regular traceroute from R5 to R1 would yield the following results:
+在示例配置中，从 R5 到 R1 执行常规 Traceroute 将得到以下结果：
 
 ```
 [admin@R5] > /tool/traceroute 9.9.9.1
@@ -368,7 +368,7 @@ In the example setup, a regular traceroute from R5 to R1 would yield the followi
 
 ```
 
-compared to:
+对比：
 
 ```
 [admin@R5] > /tool/traceroute 9.9.9.1 src-address=9.9.9.5
@@ -381,7 +381,7 @@ compared to:
 
 ```
 
-The reason why the first traceroute does not get a response from R3 is that by default traceroute on R5 uses source address 4.4.4.5 for its probes because it is the preferred source for a route over which the next-hop to 9.9.9.1/32 is reachable:
+第一次 Traceroute 未收到 R3 响应的原因是，默认情况下 R5 上的 Traceroute 使用源地址 4.4.4.5 发送其探测报文，因为对于通往 9.9.9.1/32 下一跳的可达路由而言，该地址是首选源地址：
 
 ```
 [admin@R5] > /ip/route/print
@@ -397,9 +397,9 @@ B - blackhole, U - unreachable, P - prohibit
 
 ```
 
-When the first traceroute probe is transmitted (source: 4.4.4.5, destination 9.9.9.1), R3 drops it and produces an ICMP error message (source 4.4.4.3, destination 4.4.4.5) that is switched all the way to R1. R1 then sends an ICMP error back - it gets switched along the label switching path to 4.4.4.5.
+当第一个 Traceroute 探测报文发出时（源：4.4.4.5，目的：9.9.9.1），R3 会将其丢弃，并生成 ICMP 错误消息（源：4.4.4.3，目的：4.4.4.5），该消息被交换转发一直到 R1。随后 R1 发回 ICMP 错误，该错误沿标签交换路径交换至 4.4.4.5。
 
-R2 is the penultimate hop popping router for network 4.4.4.0/24 because 4.4.4.0/24 is directly connected to R3. Therefore R2 removes the last label and sends an ICMP error to R3 unlabelled:
+R2 是网络 4.4.4.0/24 的倒数第二跳弹出路由器，因为 4.4.4.0/24 直连到 R3。因此，R2 移除最后一个标签，并向 R3 发送无标签的 ICMP 错误：
 
 ```
 [admin@R2] > /mpls/forwarding-table/print
@@ -410,7 +410,7 @@ R2 is the penultimate hop popping router for network 4.4.4.0/24 because 4.4.4.0/
 
 ```
 
-R3 drops the received IP packet because it receives a packet with its own address as a source address. ICMP errors produced by following probes come back correctly because R3 receives unlabelled packets with source addresses 2.2.2.2 and 9.9.9.1, which are acceptable to a router.
+R3 丢弃收到的 IP 数据包，因为它收到一个以自身地址为源地址的数据包。后续探测产生的 ICMP 错误能够正确返回，因为 R3 收到的是源地址为 2.2.2.2 和 9.9.9.1 的无标签数据包，而路由器可以接受这些地址。
 
 Command:
 
@@ -420,37 +420,37 @@ Command:
 
 ```
 
-produces expected results, because the source address of traceroute probes is 9.9.9.5. When ICMP errors are traveling back from R1 to R5, the penultimate hop popping for the 9.9.9.5/32 network happens at R3, therefore it never gets to route a packet with its own address as a source address.
+可产生预期结果，因为 traceroute 探测的源地址是 9.9.9.5。当 ICMP 错误从 R1 返回 R5 时，9.9.9.5/32 网络的倒数第二跳弹出发生在 R3，因此它永远不会路由以自身地址为源地址的数据包。
 
-## Optimizing label distribution
+## 优化标签分发 {#optimizing-label-distribution}
 
-### Label binding filtering
+### 标签绑定过滤 {#label-binding-filtering}
 
-During the implementation of the given example setup, it has become clear that not all label bindings are necessary. For example, there is no need to exchange IP route label bindings between R1 and R3 or R2 and R4, as there is no chance they will ever be used. Also, if the given network core is providing connectivity only for the mentioned customer ethernet segments, there is no real use to distribute labels for networks that connect routers between themselves. The only routes that matter are /32 routes to endpoints or attached customer networks.
+在实施上述示例设置的过程中可以明确，并非所有标签绑定都是必要的。例如，无需在 R1 与 R3 或 R2 与 R4 之间交换 IP 路由标签绑定，因为这些绑定不可能被用到。此外，如果给定的网络核心仅用于为前述客户以太网段提供连通性，那么为连接各路由器之间的网络分发标签并没有实际用途。真正重要的路由只有指向端点或所连接客户网络的 /32 路由。
 
-Label binding filtering can be used to distribute only specified sets of labels to reduce resource usage and network load.
+可使用标签绑定过滤来仅分发指定的标签集，以降低资源占用和网络负载。
 
-There are 2 types of label binding filters:
+标签绑定过滤器有 2 种类型：
 
-- Which label bindings should be advertised to LDP neighbors, configured in the `/mpls/ldp/advertise-filter` menu.
-- Which label bindings should be accepted from LDP neighbors, configured in the `/mpls/ldp/accept-filter` menu.
+- 应向 LDP 邻居通告哪些标签绑定，在 `/mpls/ldp/advertise-filter` 菜单中配置。
+- 应从 LDP 邻居接受哪些标签绑定，在 `/mpls/ldp/accept-filter` 菜单中配置。
 
-Filters are organized in the ordered list, specifying prefixes that must include the prefix that is tested against the filter and neighbor (or wildcard).
+过滤器按有序列表组织，其中指定的前缀必须包含针对过滤器和邻居（或通配符）进行测试的前缀。
 
-In the given example setup, all routers can be configured so that they advertise labels only for routes that allow reaching the endpoints of tunnels. For this, 2 advertise filters need to be configured on all routers:
+在给定的示例设置中，可将所有路由器配置为仅对能够到达隧道端点的路由通告标签。为此，需要在所有路由器上配置 2 个 advertise 过滤器：
 
 ```ros
 /mpls/ldp/advertise-filter/add prefix=111.111.111.0/24 advertise=yes
 /mpls/ldp/advertise-filter/add prefix=0.0.0.0/0 advertise=no
 ```
 
-This filter causes routers to advertise only bindings for routes that are included by the 111.111.111.0/24 prefix which covers loopbacks (111.111.111.1/32, 111.111.111.2/32, etc.) The second rule is necessary because the default filter results when no rule matches are to allow the action in question.
+该过滤器使路由器仅通告被 111.111.111.0/24 前缀所包含的路由的绑定，该前缀涵盖环回地址（111.111.111.1/32、111.111.111.2/32 等）。第二条规则是必需的，因为在没有规则匹配时，默认过滤结果是允许该操作。
 
-In the given setup there is no need to set up an accept filter because by convention introduced by the 2 abovementioned rules no LDP router will distribute unnecessary bindings.
+在给定设置中，无需设置 accept 过滤器，因为按照上述 2 条规则引入的约定，任何 LDP 路由器都不会分发不必要的绑定。
 
-Note that filter changes do not affect existing mappings, so to take the filter into effect, connections between neighbors need to be reset, either by removing neighbors from the LDP neighbor table or by restarting the LDP instance.
+注意，过滤器更改不会影响现有映射；因此要使过滤器生效，需要重置邻居之间的连接：可以从 LDP 邻居表中删除邻居，或重启 LDP 实例。
 
-So on R2, for example, we get:
+因此在 R2 上，例如，会得到：
 
 ```text
 [admin@R2] /mpls/ldp/remote-mapping> print 
@@ -467,11 +467,11 @@ Columns: VRF, DST-ADDRESS, NEXTHOP, LABEL, PEER
 7 ID main  111.111.111.4              18         111.111.111.1:0
 ```
 
-## LDP on Ipv6 and Dual-Stack links
+## IPv6 和双栈链路上的 LDP {#ldp-on-ipv6-and-dual-stack-links}
 
-RouterOS implements RFC 7552 to support LDP on dual-stack links.
+RouterOS 实现 RFC 7552，以支持双栈链路上的 LDP。
 
-Supported AFIs can be selected by LDP instance, as well as explicitly configured per LDP interface.
+支持的 AFI 既可以按 LDP 实例选择，也可以针对每个 LDP 接口显式配置。
 
 ```ros
 /mpls/ldp
@@ -481,52 +481,52 @@ add interface=ether2 afi=ip
 add interface=ether3 afi=ipv6
 ```
 
-The example above enables the LDP instance to use IPv4 and IPv6 address families and sets the preference to IPv6 with the `preferred-afi` parameter. LDP interface configuration on the other hand explicitly sets that **ether2** supports only IPv4 and **ether3** supports only IPv6.
+上面的示例通过 `preferred-afi` 参数使 LDP 实例可以使用 IPv4 和 IPv6 地址族，并将首选地址族设为 IPv6。而 LDP 接口配置则显式指定 **ether2** 仅支持 IPv4，**ether3** 仅支持 IPv6。
 
-The main question is how AFI is selected when there is a mix of different AFIs and what if one of the supported AFIs flaps.
+主要问题在于：当不同的 AFI 混合存在时，AFI 是如何选择的；以及当某个受支持的 AFI 发生震荡时又会怎样。
 
-The logic behind sending hellos is as follows:
+发送 hello 报文的逻辑如下：
 
-- If an interface has only one AFI:
-  - Dual-stack element is not sent.
-  - Sends hello only if there is an IP address on the interface from the corresponding AFI.
-- If an interface has both AFIs:
-  - Dual-stack element is always sent and contains the value from preferred-afi.
-  - Sends hellos on each AFI if a corresponding address is present on the interface.
+- 如果接口只有一个 AFI：
+  - 不发送双栈元素。
+  - 仅当接口上存在对应 AFI 的 IP 地址时才发送 hello。
+- 如果接口同时具有两个 AFI：
+  - 始终发送双栈元素，并包含来自 preferred-afi 的值。
+  - 如果接口上存在对应地址，则分别在每个 AFI 上发送 hello。
 
-From all received hellos, the peer determines which AFI to use for connection and for which AFIs to bind and send labels. For LDP to be able to use a specific AFI, receiving a hello for that specific AFI is mandatory. The Hello packet contains the transport address necessary for proper LDP operation. By comparing received AFI addresses, the active/passive role is determined.
+对端根据收到的所有 hello 确定用于连接的 AFI，以及要在哪些 AFI 上绑定并发送标签。LDP 要使用特定 AFI，必须收到针对该 AFI 的 hello。Hello 数据包包含 LDP 正常运行所需的传输地址。通过比较收到的 AFI 地址，确定主动/被动角色。
 
-The logic behind receiving and processing hellos is as follows:
+接收和处理 hello 的逻辑如下：
 
-- If the LDP instance has only one AFI (it means that all interfaces can have only that specific AFI operational):
-  - Drop hellos from AFIs that are not supported.
-  - Ignore/forget the dual-stack element for the hello packet.
-  - The role is determined only for this one specific AFI.
-  - Labels are sent only for this one specific AFI.
-- If the LDP instance has both AFIs (interfaces can have different combinations of supported AFIs):
-  - Drop hellos from AFIs that are not configured as supported on the interface.
-  - Ignore/forget the dual-stack element (preference is not taken into account) for hello packets, if an interface has only one supported AFI.
-  - Drop the hello if the received preference in the dual-stack element does not match the configured `preferred-afi`.
+- 如果 LDP 实例只有一个 AFI（即所有接口上只能运行该特定 AFI）：
+  - 丢弃来自不受支持的 AFI 的 hello。
+  - 忽略/遗忘 hello 数据包中的双栈元素。
+  - 仅针对这一个特定 AFI 确定角色。
+  - 仅针对这一个特定 AFI 发送标签。
+- 如果 LDP 实例同时具有两个 AFI（接口可以具有不同的受支持 AFI 组合）：
+  - 丢弃那些在接口上未配置为受支持的 AFI 发来的 hello。
+  - 如果接口只有一个受支持的 AFI，则忽略/遗忘 hello 数据包中的双栈元素（不考虑优先级）。
+  - 如果双栈元素中收到的优先级与配置的 `preferred-afi` 不匹配，则丢弃该 hello。
 
-If there are changes in hello packets, the existing session is terminated only if the address family used by labels is changed, otherwise, the session is preserved.
+如果 hello 数据包发生变化，则仅在标签使用的地址族发生变化时终止现有会话，否则保留会话。
 
-The dual-stack element in hello packets is set only if an interface is determined to be dual-stack compatible:
+仅当接口被判定为双栈兼容时，才会设置 hello 数据包中的双栈元素：
 
-- Normally such an interface should be able to receive hellos from both AFIs:
-  - Before proceeding LDP should wait for a hello from the preferred AFI.
-  - If hello is received only from one AFI:
-    - If hello from the preferred AFI is not received then it is considered an error.
-    - Otherwise, wait for missing hello for x seconds (x = 3 \* hello-interval):
-      - If the missing hello appears within a time interval consider the peer to be dual-stack.
-      - If the missing hello did not appear, then consider the peer to be single-stack.
-      - If the missing hello appeared after the time interval then restart the session.
-- The dual-stack element indicates that LDP wants to distribute labels for both AFIs.
+- 通常，此类接口应能够接收来自两个 AFI 的 hello：
+  - 在继续处理之前，LDP 应等待来自首选 AFI 的 hello。
+  - 如果仅从一个 AFI 收到 hello：
+    - 如果未收到来自首选 AFI 的 hello，则视为错误。
+    - 否则，等待缺失的 hello x 秒（x = 3 \* hello-interval）：
+      - 如果缺失的 hello 在该时间间隔内出现，则认为对端为双栈。
+      - 如果缺失的 hello 未出现，则认为对端为单栈。
+      - 如果缺失的 hello 在该时间间隔之后出现，则重启会话。
+- 双栈元素表示 LDP 希望为两个 AFI 分发标签。
 
-In summary, the following combinations of AFIs and dual-stack element (ds6) are possible assuming that preferred-afi=ipv6:
+综上所述，假设 preferred-afi=ipv6，以下 AFI 与双栈元素（ds6）的组合是可能的：
 
-1. ipv4 - wait X seconds, if no changes, then use the IPv4 LDP session and distribute IPv4 labels.
-2. ipv4+ds6 - wait for IPv6 hello, the dual-stack element indicates that there should be IPv6.
-3. ipv6 - wait X seconds, if no changes, then use the IPv6 LDP session and distribute IPv6 labels.
-4. ipv6+ds6 - use IPv6 LDP session and distribute IPv6 labels.
-5. ipv4,ipv6 - use IPv6 LDP session and distribute IPv4 and IPv6 labels.
-6. ipv4,ipv6+ds6 - use IPv6 LDP session and distribute IPv4 and IPv6 labels.
+1. ipv4 - 等待 X 秒，如果无变化，则使用 IPv4 LDP 会话并分发 IPv4 标签。
+2. ipv4+ds6 - 等待 IPv6 hello，双栈元素表示应存在 IPv6。
+3. ipv6 - 等待 X 秒，如果无变化，则使用 IPv6 LDP 会话并分发 IPv6 标签。
+4. ipv6+ds6 - 使用 IPv6 LDP 会话并分发 IPv6 标签。
+5. ipv4,ipv6 - 使用 IPv6 LDP 会话并分发 IPv4 和 IPv6 标签。
+6. ipv4,ipv6+ds6 - 使用 IPv6 LDP 会话并分发 IPv4 和 IPv6 标签。
