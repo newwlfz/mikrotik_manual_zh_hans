@@ -8,7 +8,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/evpn
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T19:05:35.972Z"
+translated_at: "2026-12-14T19:37:00.713Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -219,7 +219,7 @@ add afi=evpn instance=bgp-instance-1 local.address=203.0.255.133 .role=ebgp mult
     203.0.255.138
 ```
 
-**Eos\_Leaf**
+**Eos_Leaf**
 
 ```
 service routing protocols model multi-agent
@@ -241,7 +241,7 @@ router bgp 65005
 
 检查 [`/routing/bgp/session`](/docs/cli-reference/routing/bgp/session)，以验证 BGP 对等体状态。
 
-**Eos\_Leaf**
+**Eos_Leaf**
 
 ```
 localhost#show bgp summary
@@ -253,7 +253,7 @@ Neighbor               AS Session State AFI/SAFI                AFI/SAFI State  
 203.0.255.138       65000 Established   L2VPN EVPN              Negotiated              6          6
 ```
 
-**Ros\_Leaf\_3**
+**Ros_Leaf_3**
 
 ```routeros
 [admin@ros_leaf_3] /routing/bgp/session> print
@@ -269,7 +269,7 @@ Flags: E - established
 
 #### VXLAN 和 EVPN 配置 {#vxlan-and-evpn-configuration}
 
-**Ros\_Leaf_3**
+**Ros_Leaf_3**
 
 仅用于演示：在 RouterOS leaf 上向主机发送带 VLAN 标记的流量。
 
