@@ -1,39 +1,39 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T153359Z-0ab927",
- "started_at": "2026-12-14T15:33:59.105Z",
- "started_ms": 1797262439105,
+ "run_id": "20261214T160214Z-75ca30",
+ "started_at": "2026-12-14T16:02:14.125Z",
+ "started_ms": 1797264134125,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797263939105,
- "deadline": "2026-12-14T15:58:59.105Z",
+ "deadline_ms": 1797265634125,
+ "deadline": "2026-12-14T16:27:14.125Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T15:58:08.182Z",
- "stopped_ms": 1797263888182,
- "elapsed_ms": 1449077,
- "headroom_ms": 50923,
+ "finished_at": "2026-12-14T16:26:14.125Z",
+ "stopped_ms": 1797265574125,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "bridging-and-switching/switch-chip-features.md",
-  "page_index": 49
+  "file_rel": "bridging-and-switching/vxlan.md",
+  "page_index": 42
  },
  "completed": [
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/gpio.md",
@@ -43,41 +43,34 @@
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
-  "docs-7.24/virtual-private-networks/sstp.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
+  "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.24/virtual-private-networks/pppoe.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
-  "docs-7.25/bridging-and-switching/l3-hardware-offloading.md",
-  "docs-7.25/authentication-authorization-accounting/user.md",
-  "docs-7.25/bridging-and-switching/swos/crs3.md",
-  "docs-7.25/bridging-and-switching/quality-of-service.md",
-  "docs-7.25/bridging-and-switching/swos/css106.md",
-  "docs-7.25/bridging-and-switching/swos/css610.md",
-  "docs-7.25/bridging-and-switching/swos/gpen21.md",
-  "docs-7.25/bridging-and-switching/swos.md",
-  "docs-7.25/bridging-and-switching/swos/troubleshooting.md",
-  "docs-7.25/bridging-and-switching/user-guides/basic-vlan-switching.md",
+  "docs-7.24/virtual-private-networks/pppoe.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "docs-7.25/bridging-and-switching/user-guides/bridge-vlan-table.md",
-  "docs-7.25/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-  "docs-7.25/bridging-and-switching/user-guides/loop-protect.md",
-  "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.25/bridging-and-switching/user-guides/spanning-tree-protocol.md",
+  "docs-7.25/bridging-and-switching/switch-chip-features.md",
+  "docs-7.25/bridging-and-switching/user-guides/wmm-and-vlan-priority.md",
+  "docs-7.25/bridging-and-switching/user-guides/wireless-vlan-trunk.md",
+  "docs-7.25/bridging-and-switching/user-guides.md",
   "docs-7.25/bridging-and-switching/user-guides/layer2-misconfiguration.md",
-  "docs-7.25/bridging-and-switching/switch-chip-features.md"
+  "docs-7.25/bridging-and-switching/vlan.md",
+  "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.25/bridging-and-switching/vxlan.md"
  ],
- "completed_pages": 49,
+ "completed_pages": 42,
  "pending": {
-  "blocks": 48499,
-  "titles": 933,
-  "labels": 227,
-  "descriptions": 721,
-  "pages": 3366,
-  "units": 50380,
+  "blocks": 48054,
+  "titles": 928,
+  "labels": 223,
+  "descriptions": 715,
+  "pages": 3361,
+  "units": 49920,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -86,10 +79,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 14765,
-    "titles": 239,
-    "sidebar_labels": 225,
-    "descriptions": 334
+    "blocks": 14320,
+    "titles": 234,
+    "sidebar_labels": 221,
+    "descriptions": 328
    },
    "docs-7.24": {
     "blocks": 414,
@@ -12230,15 +12223,7 @@
    {
     "section": "docs-7.25",
     "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-    "blocks": 80,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "bridging-and-switching/switch-chip-features.md",
-    "blocks": 41,
+    "blocks": 28,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12254,47 +12239,15 @@
    {
     "section": "docs-7.25",
     "path": "bridging-and-switching/user-guides/layer2-misconfiguration.md",
-    "blocks": 137,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 120,
+    "blocks": 0,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "bridging-and-switching/user-guides/wireless-vlan-trunk.md",
-    "blocks": 16,
-    "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "bridging-and-switching/user-guides/wmm-and-vlan-priority.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "bridging-and-switching/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "bridging-and-switching/vlan.md",
-    "blocks": 39,
+    "blocks": 20,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12302,7 +12255,7 @@
    {
     "section": "docs-7.25",
     "path": "bridging-and-switching/vxlan.md",
-    "blocks": 35,
+    "blocks": 16,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -27056,26 +27009,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 639,
-  "shard_entries": 16797,
-  "merged_entries": 16666
+  "shard_files": 643,
+  "shard_entries": 17161,
+  "merged_entries": 17023
  },
  "counts": {
-  "translated": 1111,
-  "llm_translated": 67,
-  "tm_reused": 1044,
-  "titles": 12,
-  "labels": 12,
+  "translated": 547,
+  "llm_translated": 20,
+  "tm_reused": 527,
+  "titles": 6,
+  "labels": 5,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T150254Z-0b4615",
+  "run_id": "20261214T153359Z-0ab927",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T15:02:54.108Z",
-  "finished_at": "2026-12-14T15:26:54.108Z",
+  "started_at": "2026-12-14T15:33:59.105Z",
+  "finished_at": "2026-12-14T15:58:08.182Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 193,
-  "tm_merged_entries": 15780
+  "translated": 1111,
+  "tm_merged_entries": 16666
  }
 }

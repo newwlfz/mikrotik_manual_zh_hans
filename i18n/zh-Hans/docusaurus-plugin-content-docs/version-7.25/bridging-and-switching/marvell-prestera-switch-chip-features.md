@@ -9,7 +9,7 @@ tags:
   - 'prestera'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/marvell-prestera-switch-chip-features
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T15:33:58.663Z"
+translated_at: "2026-12-14T16:02:13.534Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -696,7 +696,7 @@ set switch1 mirror-source=ether2 mirror-target=ether3
 
 #### 基于 VLAN 的镜像 {#vlan-based-mirroring}
 
-Using ACL rules, it is possible to mirror packets from multiple interfaces using the `ports` setting. Additionally, you can specify more detailed criteria such as VLAN ID, MAC/IP address or TCP/UDP port. Only **ingress** packets are mirrored to the `mirror-target` interface. This example will mirror incoming VLAN 11 traffic from the **ether2** interface, and send copies to the **ether3** interface. To use an ACL rule with a `vlan-id` matcher, you need to have [bridge vlan-filtering](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) enabled.
+使用 ACL 规则，可通过 `ports` 设置镜像多个接口的数据包。还可指定 VLAN ID、MAC/IP 地址或 TCP/UDP 端口等更详细的条件。仅将 **ingress** 数据包镜像到 `mirror-target` 接口。本示例将镜像 **ether2** 接口上入站的 VLAN 11 流量，并将副本发送到 **ether3** 接口。要使用带 `vlan-id` 匹配条件的 ACL 规则，需启用 [bridge vlan-filtering](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering)。
 
 ```ros
 /interface/bridge
@@ -707,9 +707,9 @@ set switch1 mirror-target=ether3
 add mirror=yes ports=ether1 switch=switch1 vlan-id=11
 ```
 
-#### MAC Based Mirroring
+#### 基于 MAC 的镜像 {#mac-based-mirroring}
 
-This example will mirror incoming traffic with 64:D1:54:D9:27:E6 MAC destination or source address from the **ether1** interface, and send copies to the **ether3** interface.
+本示例将镜像来自 **ether1** 接口、MAC 目的地址或源地址为 64:D1:54:D9:27:E6 的传入流量，并将副本发送到 **ether3** 接口。
 
 ```ros
 /interface/ethernet/switch
@@ -719,9 +719,9 @@ add mirror=yes ports=ether1 switch=switch1 dst-mac-address=64:D1:54:D9:27:E6/FF:
 add mirror=yes ports=ether1 switch=switch1 src-mac-address=64:D1:54:D9:27:E6/FF:FF:FF:FF:FF:FF
 ```
 
-#### IP Based Mirroring
+#### 基于 IP 的镜像 {#ip-based-mirroring}
 
-This example will mirror incoming traffic with IP destination or source address 192.168.88.0/24 from the **ether1** interface, and send copies to the **ether3** interface.
+此示例将镜像来自 **ether1** 接口、IP 目标地址或源地址为 192.168.88.0/24 的入站流量，并将副本发送至 **ether3** 接口。
 
 ```ros
 /interface/ethernet/switch
@@ -731,11 +731,11 @@ add mirror=yes ports=ether1 switch=switch1 src-address=192.168.88.0/24
 add mirror=yes ports=ether1 switch=switch1 dst-address=192.168.88.0/24
 ```
 
-There are other options as well, check the [ACL section](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl) to find out all possible parameters that can be used to match packets.
+还有其他选项。参阅 [ACL 章节](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl)，了解可用于匹配数据包的所有参数。
 
-#### Remote Switch Port Analyzer
+#### 远程交换机端口分析器 {#remote-switch-port-analyzer}
 
-This example will mirror incoming and outgoing traffic from the **ether2** interface, copies will be encapsulated in 802.1Q VLAN using the 999 as VLAN ID, and packets will be sent to the **ether3** interface. If the original traffic is already VLAN tagged, RSPAN will add another layer of VLAN tagging as an outer tag. This results in the mirrored traffic being tagged twice. If the `mirror-target` port is included in a vlan-filtering bridge, it is not required to make the interface a tagged VLAN member under the `/interface/bridge/vlan` menu for the RSPAN.
+此示例将镜像来自 **ether2** 接口的入站和出站流量，副本将使用 999 作为 VLAN ID 封装到 802.1Q VLAN 中，数据包将发送至 **ether3** 接口。如果原始流量已带 VLAN 标签，RSPAN 将再添加一层 VLAN 标签作为外层标签。这会导致镜像流量被打上两次标签。如果 `mirror-target` 端口包含在 vlan-filtering 网桥中，则对于 RSPAN，无需在 `/interface/bridge/vlan` 菜单下将该接口设为带标签的 VLAN 成员。
 
 ```ros
 /interface/ethernet/switch/port
@@ -744,51 +744,51 @@ set ether2 mirror-egress=yes mirror-ingress=yes
 set switch1 mirror-target=ether3 rspan=yes rspan-egress-vlan-id=999 rspan-ingress-vlan-id=999
 ```
 
-### Property Reference
+### 属性参考 {#property-reference}
 
-**Sub-menu:** `/interface/ethernet/switch`
+**子菜单：** `/interface/ethernet/switch`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **mirror-target** (*cpu \| name \| none*; Default: **none**) | Selects a single mirroring target port. Packets from `mirror-egress` and `mirror-ingress` (`/interface/ethernet/switch/port`) and mirror (`/interface/ethernet/switch/rule`) will be sent to the selected port. |
-| **rspan** (*no \| yes*; Default: **no**) | Enables the Remote Switch Port Analyzer (RSPAN) feature on `mirror-target`. Traffic marked for ingress or egress mirroring is carried over a specified remote analyzer VLAN - `rspan-egress-vlan-id` and `rspan-ingress-vlan-id`. |
-| **rspan-egress-vlan-id** (*integer: 1..4095*; Default: **1**) | Selects the VLAN ID for marked egress traffic. Only applies when `rspan` is enabled. |
-| **rspan-ingress-vlan-id** (*integer: 1..4095*; Default: **1**) | Selects the VLAN ID for marked ingress traffic. Only applies when `rspan` is enabled. |
+| **mirror-target**（*cpu \| name \| none*；默认值：**none**） | 选择单个镜像目标端口。来自 `mirror-egress` 和 `mirror-ingress`（`/interface/ethernet/switch/port`）以及 mirror（`/interface/ethernet/switch/rule`）的数据包将发送到所选端口。 |
+| **rspan**（*no \| yes*；默认值：**no**） | 在 `mirror-target` 上启用远程交换机端口分析器（RSPAN）功能。标记为入方向或出方向镜像的流量通过指定的远程分析器 VLAN 传输，即 `rspan-egress-vlan-id` 和 `rspan-ingress-vlan-id`。 |
+| **rspan-egress-vlan-id**（*integer: 1..4095*；默认值：**1**） | 选择已标记出方向流量的 VLAN ID。仅在启用 `rspan` 时适用。 |
+| **rspan-ingress-vlan-id**（*integer: 1..4095*；默认值：**1**） | 选择已标记入方向流量的 VLAN ID。仅在启用 `rspan` 时适用。 |
 
-**Sub-menu:** `/interface/ethernet/switch/port`
+**子菜单：** `/interface/ethernet/switch/port`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **mirror-egress** (*no \| yes*; Default: **no**) | Whether to send an egress packet copy to the `mirror-target` port. |
-| **mirror-ingress** (*no \| yes*; Default: **no**) | Whether to send an ingress packet copy to the `mirror-target` port. |
+| **mirror-egress**（*no \| yes*；默认值：**no**） | 是否将出方向数据包副本发送到 `mirror-target` 端口。 |
+| **mirror-ingress**（*no \| yes*；默认值：**no**） | 是否将入方向数据包副本发送到 `mirror-target` 端口。 |
 
-**Sub-menu:** `/interface/ethernet/switch/rule`
+**子菜单：** `/interface/ethernet/switch/rule`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **mirror** (*no \| yes*; Default: **no**) | Whether to send a packet copy to `mirror-target` port. |
+| **mirror**（*no \| yes*；默认值：**no**） | 是否将数据包副本发送到 `mirror-target` 端口。 |
 
-## Traffic Shaping
+## 流量整形 {#traffic-shaping}
 
 ---
 
-It is possible to limit ingress traffic that matches certain parameters with ACL rules and it is possible to limit ingress/egress traffic per port basis. The policer is used for ingress traffic, the shaper is used for egress traffic. The ingress policer controls the received traffic with packet drops. Everything that exceeds the defined limit will get dropped. This can affect the TCP congestion control mechanism on end hosts and achieved bandwidth can actually be less than defined. The egress shaper tries to queue packets that exceed the limit instead of dropping them. Eventually, it will also drop packets when the output queue gets full; however, it should allow utilizing the defined throughput better.
+可以使用 ACL 规则限制匹配特定参数的入站流量，也可以按端口限制入站/出站流量。监管器用于入站流量，整形器用于出站流量。入站监管器通过丢弃数据包来控制接收的流量。所有超过所定义限制的流量都将被丢弃。这可能影响终端主机上的 TCP 拥塞控制机制，实际达到的带宽可能低于所定义的带宽。出站整形器会尝试将超过限制的数据包排队，而不是将其丢弃。最终，当输出队列满时，它也会丢弃数据包；不过，它应能更好地利用所定义的吞吐量。
 
-### Port-based traffic police and shaper
+### 基于端口的流量监管器与整形器 {#port-based-traffic-police-and-shaper}
 
 ```ros
 /interface/ethernet/switch/port
 set ether1 ingress-rate=10M egress-rate=5M
 ```
 
-### MAC-based traffic policer
+### 基于 MAC 的流量监管器 {#mac-based-traffic-policer}
 
 ```ros
 /interface/ethernet/switch/rule
 add ports=ether1 switch=switch1 src-mac-address=64:D1:54:D9:27:E6/FF:FF:FF:FF:FF:FF rate=10M
 ```
 
-### VLAN-based traffic policer
+### 基于 VLAN 的流量监管器 {#vlan-based-traffic-policer}
 
 ```ros
 /interface/bridge
@@ -798,54 +798,54 @@ add ports=ether1 switch=switch1 vlan-id=11 rate=10M
 ```
 
 :::danger
-By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#management-access-configuration).
+启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置[管理端口](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#management-access-configuration)。
 :::
 
-### Protocol-based traffic policer
+### 基于协议的流量监管器 {#protocol-based-traffic-policer}
 
 ```ros
 /interface/ethernet/switch/rule
 add ports=ether1 switch=switch1 mac-protocol=ipx rate=10M
 ```
 
-There are other options as well, check the [ACL section](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl) to find out all possible parameters that can be used to match packets.
+还有其他选项。参阅 [ACL 章节](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl)，了解可用于匹配数据包的全部参数。
 
 :::warning
-The Switch Rule table is used for QoS functionality. See [this table](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models) on how many rules each device supports.
+Switch Rule 表用于 QoS 功能。有关每台设备支持的规则数量，请参阅[此表](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models)。
 :::
 
 :::danger
-Due to hardware limitations, the `egress-rate` and `storm-rate` settings do not work correctly on 10Gbps switch ports when they are linked at 10/100Mbps, 1/2.5/5Gbps. This applies to 98DX224S, 98DX226S, 98DX2528, 98DX3236 switch chips.
+由于硬件限制，当 10Gbps 交换机端口以 10/100Mbps、1/2.5/5Gbps 速率连接时，`egress-rate` 和 `storm-rate` 设置在这些端口上无法正常工作。此限制适用于 98DX224S、98DX226S、98DX2528、98DX3236 交换芯片。
 :::
 
-## Traffic Storm Control
+## 流量风暴控制 {#traffic-storm-control}
 
 ---
 
-Since RouterOS v6.42 it is possible to enable traffic storm control. A traffic storm can emerge when certain frames are continuously flooded on the network. Storm control settings are generally configured on non-uplink ports to restrict incoming storm traffic on those specific ports. This helps safeguard the entire switch and its connected ports by minimizing the impact of traffic storms across the network.
+自 RouterOS v6.42 起，可以启用流量风暴控制。当某些帧在网络中持续泛洪时，就可能出现流量风暴。风暴控制设置通常配置在非上行端口上，以限制这些特定端口上的入站风暴流量。通过最大限度地降低流量风暴对整个网络的影响，这有助于保护整个交换机及其连接的端口。
 
-For example, if a network loop has been created and no loop avoidance mechanisms are used (e.g. [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol)), broadcast or multicast frames can quickly overwhelm the network, causing degraded network performance or even complete network breakdown. Using MikroTik devices with a Marvell Prestera switch, it is possible to limit broadcast, unknown multicast and unknown unicast traffic. Unknown unicast traffic is considered when a switch does not contain a host entry for the destined MAC address. Unknown multicast traffic is considered when a switch does not contain a multicast group entry in the `/interface/bridge/mdb` menu. Storm control settings should be applied to ingress ports; the egress traffic will be limited.
+例如，若已形成网络环路且未使用环路避免机制（例如 [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol)），广播或多播帧会迅速泛滥，导致网络性能下降，甚至完全瘫痪。使用配备 Marvell Prestera 交换芯片的 MikroTik 设备，可以限制广播、未知多播和未知单播流量。当交换机中未包含目的 MAC 地址的主机条目时，该流量视为未知单播流量。当交换机中未包含 `/interface/bridge/mdb` 菜单中的多播组条目时，该流量视为未知多播流量。风暴控制设置应应用于入站端口；出站流量将被限制。
 
 ![Traffic Storm](/img/f275b4060eca4083.webp)
 
 :::warning
-The storm control parameter is specified as a percentage (%) of the link speed. If your link speed is 1Gbps, then specifying `storm-rate` as `10` will allow only 100Mbps of broadcast, unknown multicast and/or unknown unicast traffic to be forwarded.
+风暴控制参数以链路速度的百分比（%）指定。如果链路速度为 1Gbps，则将 `storm-rate` 指定为 `10` 时，仅允许转发 100Mbps 的广播、未知组播和/或未知单播流量。
 :::
 
-**Sub-menu:** `/interface/ethernet/switch/port`
+**子菜单：** `/interface/ethernet/switch/port`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **limit-broadcasts** (*yes \| no*; Default: **yes**) | Limit broadcast traffic on a switch port. |
-| **limit-unknown-multicasts** (*yes \| no*; Default: **no**) | Limit unknown multicast traffic on a switch port. |
-| **limit-unknown-unicasts** (*yes \| no*; Default: **no**) | Limit unknown unicast traffic on a switch port. |
-| **storm-rate** (*integer 0..100*; Default: **100**) | Amount of broadcast, unknown multicast and/or unknown unicast traffic is limited to a percentage of the link speed. |
+| **limit-broadcasts** (*yes \| no*; 默认：**yes**) | 限制交换机端口上的广播流量。 |
+| **limit-unknown-multicasts** (*yes \| no*; 默认：**no**) | 限制交换机端口上的未知组播流量。 |
+| **limit-unknown-unicasts** (*yes \| no*; 默认：**no**) | 限制交换机端口上的未知单播流量。 |
+| **storm-rate** (*integer 0..100*; 默认：**100**) | 将广播、未知组播和/或未知单播流量限制为链路速率的百分比。 |
 
 :::danger
-Devices with 98DX224S, 98DX226S, 98DX2528, 98DX3236 switch chip cannot distinguish unknown multicast traffic from all multicast traffic. For example, CRS326-24G-2S+ will limit all multicast traffic when `limit-unknown-multicasts` and `storm-rate` are used. For other devices, for example, CRS317-1G-16S+, the `limit-unknown-multicasts` parameter will limit only unknown multicast traffic (addresses that are not present in `/interface/bridge/mdb).`
+配备 98DX224S、98DX226S、98DX2528、98DX3236 交换机芯片的设备无法区分未知组播流量与所有组播流量。例如，当使用 `limit-unknown-multicasts` 和 `storm-rate` 时，CRS326-24G-2S+ 将限制所有组播流量。对于其他设备，例如 CRS317-1G-16S+，`limit-unknown-multicasts` 参数将仅限制未知组播流量（即地址不在 `/interface/bridge/mdb).` 中）
 :::
 
-For example, to limit 1% (10Mbps) of broadcast and unknown unicast traffic on ether1 (1Gbps), use the following commands:
+例如，要将 ether1（1Gbps）上的广播和未知单播流量限制为 1%（10Mbps），请使用以下命令：
 
 ```ros
 /interface/ethernet/switch/port
@@ -853,105 +853,100 @@ set ether1 storm-rate=1 limit-broadcasts=yes limit-unknown-unicasts=yes
 ```
 
 :::warning
-Due to hardware limitations, the `egress-rate` and `storm-rate` settings do not work correctly on 10Gbps switch ports when they are linked at 10/100Mbps, 1/2.5/5Gbps. This applies to 98DX224S, 98DX226S, 98DX2528, 98DX3236 switch chips.
+由于硬件限制，当 10Gbps 交换机端口的链路速率为 10/100Mbps、1/2.5/5Gbps 时，`egress-rate` 和 `storm-rate` 设置无法正常工作。这适用于 98DX224S、98DX226S、98DX2528、98DX3236 交换机芯片。
 :::
 
-## MPLS hardware offloading
+## MPLS 硬件卸载 {#mpls-hardware-offloading}
 
 ---
 
-Since RouterOS v6.41 it is possible to offload certain MPLS functions to the switch chip. The switch must be a (P)rovider router in a PE-P-PE setup in order to achieve hardware offloading. A setup example can be found in the [LDP example setup](/docs/user-guides/routing-and-networking-protocols/mpls/ldp#example-setup). The hardware offloading will only take place when LDP interfaces are configured as physical switch interfaces (e.g. Ethernet, SFP, SFP+).
+从 RouterOS v6.41 起，可以将某些 MPLS 功能卸载到交换芯片。为实现硬件卸载，交换机在 PE-P-PE 组网中必须充当 P（Provider）路由器。配置示例请参阅 [LDP 配置示例](/docs/user-guides/routing-and-networking-protocols/mpls/ldp#example-setup)。仅当 LDP 接口配置为交换机物理接口（例如 Ethernet、SFP、SFP+）时，才会进行硬件卸载。
 
 :::warning
-Currently only `CRS317-1G-16S+` and `CRS309-1G-8S+` using RouterOS v6.41 and newer are capable of hardware offloading certain MPLS functions. `CRS317-1G-16S+` and `CRS309-1G-8S+` built-in switch chips are not capable of popping MPLS labels from packets, in a PE-P-PE setup you either have to use explicit null or disable TTL propagation in the MPLS network to achieve hardware offloading.
+目前，仅使用 RouterOS v6.41 及更新版本的 `CRS317-1G-16S+` 和 `CRS309-1G-8S+` 能够对某些 MPLS 功能进行硬件卸载。`CRS317-1G-16S+` 和 `CRS309-1G-8S+` 的内置交换芯片无法从数据包中弹出 MPLS 标签；在 PE-P-PE 组网中，要实现硬件卸载，必须使用 explicit null，或者在 MPLS 网络中禁用 TTL 传播。
 
-**Caution:** The MPLS hardware offloading has been removed since RouterOS v7.
+**注意：** 自 RouterOS v7 起，已移除 MPLS 硬件卸载。
 :::
 
-## Switch Rules (ACL)
+## 交换机规则（ACL） {#switch-rules-acl}
 
 ---
 
-An Access Control List contains ingress policy engines and egress policy engines. See [this table](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models) on how many rules each device supports. It is an advanced tool for wire-speed packet filtering, forwarding and modifying based on Layer2, Layer3 and Layer4 protocol header field conditions.
+访问控制列表（ACL）包含入方向策略引擎和出方向策略引擎。有关每台设备支持多少条规则，请参阅[此表](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models)。它是一款高级工具，可基于二层、三层和四层协议头字段条件，以线速进行数据包过滤、转发和修改。
 
-ACL rules are checked for each received packet until a match has been found. If there are multiple rules that can match, then only the first rule will be triggered. A rule without any action parameters is a rule to accept the packet.
+对每个收到的数据包都会逐条检查 ACL 规则，直到找到匹配项。如果有多条规则都可能匹配，则只会触发第一条规则。不带任何动作参数的规则即为接受该数据包的规则。
 
-Enabling features such as IGMP snooping, DHCP snooping, RoMON, PTP, or loop-protect can automatically create dynamic ACL rules. These rules should be considered when adding new ACL entries. Use the `place-before` property when creating a new rule, or the `move` command to adjust the ACL rule order.
+启用 IGMP snooping、DHCP snooping、RoMON、PTP 或 loop-protect 等功能时，可能会自动创建动态 ACL 规则。添加新的 ACL 条目时应考虑这些规则。创建新规则时可使用 `place-before` 属性，或使用 `move` 命令调整 ACL 规则的顺序。
 
 :::warning
-It is not required to set `mac-protocol` to a certain IP version when using L3 or L4 matchers, however, it is recommended to set the `mac-protocol=ip` or `mac-protocol=ipv6`  when filtering any IP packets.
+使用三层或四层匹配器时，并不需要将 `mac-protocol` 设置为特定的 IP 版本，但在过滤任何 IP 数据包时，建议设置 `mac-protocol=ip` 或 `mac-protocol=ipv6`。
 :::
 
 :::danger
-Then switch ACL rules are modified (e.g. added, removed, disabled, enabled, or moved), the existing switch rules will be inactive for a short time. This can cause some packet leakage during the ACL rule modifications.
+当交换机的 ACL 规则被修改（例如添加、删除、禁用、启用或移动）时，现有的交换机规则会在短时间内失效。这可能导致在修改 ACL 规则期间出现部分数据包泄漏。
 :::
 
-**Sub-menu:** `/interface/ethernet/switch/rule`
+**子菜单：** `/interface/ethernet/switch/rule`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **copy-to-cpu** (*no \| yes*; Default: **no**) | Clones the matching packet and sends it to the CPU. |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables the ACL entry. |
-| **dscp** (*0..63*) | Matching the DSCP field of the packet (only applies to IPv4 packets). |
-| **dst-address** (*IP address/Mask*) | Matching destination IPv4 address and mask. If `mac-protocol=arp` is specified, matches the destination IP in ARP packets. Without `mac-protocol`, matches only IPv4 packets. |
-| **dst-address6** (*IPv6 address/Mask*) | Matching destination IPv6 address and mask. |
-| **dst-mac-address** (*MAC address/Mask*) | Matching destination MAC address and mask. |
-| **dst-port** (*0..65535*) | Matching destination protocol port number (applies to IPv4 and IPv6 packets if `mac-protocol` is not specified). |
-| **flow-label** (*0..1048575*) | Matching IPv6 flow label. |
-| **mac-protocol** (*802.2 \| arp \| capsman \| dot1x \| homeplug-av \| ip \| ipv6 \| ipx \| lacp \| lldp \| loop-protect \| macsec \| mpls-multicast \| mpls-unicast \| mvrp \| packing-compr \| packing-simple \| pppoe \| pppoe-discovery \| rarp \| romon \| service-vlan \| vlan \| or 0..65535 \| or 0x0000-0xffff*) | Matching a particular MAC protocol specified by protocol name or number |
-| **mirror** (*no \| yes*) | Clones the matching packet and sends it to the mirror-target port. |
-| **new-dst-ports** (*ports \| bond \| all*) | Changes the destination port to the specified value: <br/><ul><li>If the setting is left empty (e.g. <code>new-dst-ports=""</code>), the packet will be dropped;</li><li>If a port or <a href="/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding" rel="nofollow"> hardware-offloaded bonding </a>interface is specified, the packet will be redirected to that port. Only a single port or bond interface is supported;</li><li>if you use the <code>all</code> argument, packet will be allowed to pass through to the egress processing without being dropped;</li><li>If this parameter is not used, the packet will be accepted as is.</li></ul> |
-| **new-vlan-id** (*0..4095*) | Changes the VLAN ID to the specified value. Requires `vlan-filtering=yes`. |
-| **new-vlan-priority** (*0..7*) | Changes the VLAN priority (priority code point). Requires `vlan-filtering=yes`. |
-| **new-vrf** (*vrf name*) | Assigns ingress traffic to a specified VRF. Requires [hardware-offloaded VRF](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-feature-support) support on the switch chip. On VRF-unaware switches (98DX3xxx and 98DX2xxx series), setting `new-vrf` to anything other than `main` will be treated as `redirect-to-cpu=yes`. |
-| **ports** (*ports \| bond*) | Matching switch interfaces where the rule will apply to incoming traffic. Multiple ports and [hardware-offloaded bonding](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding) interfaces can be selected. Note that the `switch1-cpu` port cannot be selected. If `ports` property is left empty, the rule will apply to all switch interfaces. |
-| **protocol** (*dccp \| ddp \| egp \| encap \| etherip \| ggp \| gre \| hmp \| icmp \| icmpv6 \| idpr-cmtp \| igmp \| ipencap \| ipip \| ipsec-ah \| ipsec-esp \| ipv6 \| ipv6-frag \| ipv6-nonxt \| ipv6-opts \| ipv6-route \| iso-tp4 \| l2tp \| ospf \| pim \| pup \| rdp \| rspf \| rsvp \| sctp \| st \| tcp \| udp \| udp-lite \| vmtp \| vrrp \| xns-idp \| xtp \| or 0..255*) | Matching a particular IP protocol specified by protocol name or number. Only applies to IPv4 packets if `mac-protocol` is not specified. To match certain IPv6 protocols, use the `mac-protocol=ipv6` setting. |
-| **rate** (*0..4294967295*) | Sets ingress traffic limitation (bits per second) for matched traffic. |
-| **redirect-to-cpu** (*no \| yes*) | Changes the destination port of a matching packet to the CPU. |
-| **src-address** (*IP address/Mask*) | Matching source IPv4 address and mask. If `mac-protocol=arp` is specified, matches the source IP in ARP packets. Without `mac-protocol`, matches only IPv4 packets. |
-| **src-address6** (*IPv6 address/Mask*) | Matching source IPv6 address and mask. |
-| **src-mac-address** (*MAC address/Mask*) | Matching source MAC address and mask. |
-| **src-port** (*0..65535*) | Matching source protocol port number (applies to IPv4 and IPv6 packets if `mac-protocol` is not specified). |
-| **switch** (*switch group*) | Matching switch group on which the rule will apply. |
-| **traffic-class** (*0..255*) | Matching IPv6 traffic class. |
-| **vlan-id** (*0..4095*) | Matching VLAN ID. Requires `vlan-filtering=yes`. |
-| **vlan-header** (*not-present \| present*) | Matching VLAN header, whether the VLAN header is present or not. Requires `vlan-filtering=yes`. |
-| **vlan-priority** (*0..7*) | Matching VLAN priority (priority code point). |
+| **copy-to-cpu** (*no \| yes*; 默认： **no**) | 复制匹配的数据包并将其发送到 CPU。 |
+| **disabled** (*yes \| no*; 默认： **no**) | 启用或禁用该 ACL 条目。 |
+| **dscp** (*0..63*) | 匹配数据包的 DSCP 字段（仅适用于 IPv4 数据包）。 |
+| **dst-address** (*IP 地址/掩码*) | 匹配目标 IPv4 地址和掩码。如果指定了 `mac-protocol=arp`，则匹配 ARP 数据包中的目标 IP。未指定 `mac-protocol` 时，仅匹配 IPv4 数据包。 |
+| **dst-address6** (*IPv6 地址/掩码*) | 匹配目标 IPv6 地址和掩码。 |
+| **dst-mac-address** (*MAC 地址/掩码*) | 匹配目标 MAC 地址和掩码。 |
+| **dst-port** (*0..65535*) | 匹配目标协议端口号（如果未指定 `mac-protocol`，则适用于 IPv4 和 IPv6 数据包）。 |
+| **flow-label** (*0..1048575*) | 匹配 IPv6 流标签。 |
+| **mac-protocol** (*802.2 \| arp \| capsman \| dot1x \| homeplug-av \| ip \| ipv6 \| ipx \| lacp \| lldp \| loop-protect \| macsec \| mpls-multicast \| mpls-unicast \| mvrp \| packing-compr \| packing-simple \| pppoe \| pppoe-discovery \| rarp \| romon \| service-vlan \| vlan \| 或 0..65535 \| 或 0x0000-0xffff*) | 匹配通过协议名称或编号指定的特定 MAC 协议。 |
+| **mirror** (*no \| yes*) | 复制匹配的数据包并将其发送到 mirror-target 端口。 |
+| **new-dst-ports** (*ports \| bond \| all*) | 将目标端口更改为指定的值：<br/><ul><li>如果将设置留空（例如 <code>new-dst-ports=""</code>），数据包将被丢弃；</li><li>如果指定了端口或 <a href="/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding" rel="nofollow"> 硬件卸载 bonding </a>接口，数据包将被重定向到该端口。仅支持单个端口或 bond 接口；</li><li>如果使用 <code>all</code> 参数，数据包将可通过出口处理，而不被丢弃；</li><li>如果未使用该参数，数据包将按原样接受。</li></ul> |
+| **new-vlan-id** (*0..4095*) | 将 VLAN ID 更改为指定的值。需要 `vlan-filtering=yes`。 |
+| **new-vlan-priority** (*0..7*) | 更改 VLAN 优先级（优先级代码点）。需要 `vlan-filtering=yes`。 |
+| **new-vrf** (*vrf 名称*) | 将入口流量分配到指定的 VRF。需要交换芯片支持 [硬件卸载 VRF](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-feature-support)。在不支持 VRF 的交换机（98DX3xxx 和 98DX2xxx 系列）上，将 `new-vrf` 设置为 `main` 以外的值将被视为 `redirect-to-cpu=yes`。 |
+| **ports** (*ports \| bond*) | 匹配该规则将应用于入口流量的交换机接口。可以选择多个端口和 [硬件卸载 bonding](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding) 接口。请注意，不能选择 `switch1-cpu` 端口。如果 `ports` 属性留空，该规则将应用于所有交换机接口。 |
+| **protocol** (*dccp \| ddp \| egp \| encap \| etherip \| ggp \| gre \| hmp \| icmp \| icmpv6 \| idpr-cmtp \| igmp \| ipencap \| ipip \| ipsec-ah \| ipsec-esp \| ipv6 \| ipv6-frag \| ipv6-nonxt \| ipv6-opts \| ipv6-route \| iso-tp4 \| l2tp \| ospf \| pim \| pup \| rdp \| rspf \| rsvp \| sctp \| st \| tcp \| udp \| udp-lite \| vmtp \| vrrp \| xns-idp \| xtp \| 或 0..255*) | 匹配通过协议名称或编号指定的特定 IP 协议。仅在未指定 `mac-protocol` 时适用于 IPv4 数据包。如需匹配某些 IPv6 协议，请使用 `mac-protocol=ipv6` 设置。 |
+| **rate** (*0..4294967295*) | 设置匹配流量的入口流量限制（比特每秒）。 |
+| **redirect-to-cpu** (*no \| yes*) | 将匹配数据包的目标端口更改为 CPU。 |
+| **src-address** (*IP 地址/掩码*) | 匹配源 IPv4 地址和掩码。如果指定了 `mac-protocol=arp`，则匹配 ARP 数据包中的源 IP。未指定 `mac-protocol` 时，仅匹配 IPv4 数据包。 |
+| **src-address6** (*IPv6 地址/掩码*) | 匹配源 IPv6 地址和掩码。 |
+| **src-mac-address** (*MAC 地址/掩码*) | 匹配源 MAC 地址和掩码。 |
+| **src-port** (*0..65535*) | 匹配源协议端口号（如果未指定 `mac-protocol`，则适用于 IPv4 和 IPv6 数据包）。 |
+| **switch** (*交换机组*) | 匹配应用该规则的交换机组。 |
+| **traffic-class** (*0..255*) | 匹配 IPv6 流量类别。 |
+| **vlan-id** (*0..4095*) | 匹配 VLAN ID。需要 `vlan-filtering=yes`。 |
+| **vlan-header** (*not-present \| present*) | 匹配 VLAN 头，判断 VLAN 头是否存在。需要 `vlan-filtering=yes`。 |
+| **vlan-priority** (*0..7*) | 匹配 VLAN 优先级（优先级代码点）。 |
 
-### Action parameters
+### 操作参数 {#action-parameters}
 
 - copy-to-cpu
 - redirect-to-cpu
 - mirror
-- new-dst-ports (can be used to drop packets)
+- new-dst-ports（可用于丢弃数据包）
 - new-vlan-id
 - new-vlan-priority
 - new-vrf
 - rate
 
-### Layer2 condition parameters
+### 二层条件参数 {#layer2-condition-parameters}
 
-- dst-mac-address
-- mac-protocol
-- src-mac-address
-- vlan-id
-- vlan-header
-- vlan-priority
+我这边没有收到需要翻译的英文文档正文。你发来的内容只有一串字段名：dst-mac-address、mac-protocol、src-mac-address、vlan-id、vlan-header、vlan-priority、dst-port、src-port，以及术语 VLAN。
 
-### Layer3 condition parameters
+### 三层条件参数 {#layer3-condition-parameters}
 
 - dscp
 - protocol
-- IPv4 conditions:
+- IPv4 条件：
   - dst-address
   - src-address
-- IPv6 conditions:
+- IPv6 条件：
   - dst-address6
   - flow-label
   - src-address6
   - traffic-class
 
-### Layer4 condition parameters
+### 四层条件参数 {#layer4-condition-parameters}
 
 - dst-port
 - src-port

@@ -1,16 +1,17 @@
 ---
-title: "Layer2 misconfiguration"
-description: 'This page addresses Layer2 misconfigurations in MikroTik RouterOS, focusing on issues like improper bridge setups with hardware offloading and port isolation. It explains symptoms such as low throughput, high CPU usage, and incorrect hardware offloading flags, along with solutions for devices that lack port isolation support.'
+title: "Layer2 配置错误"
+description: "本页介绍 MikroTik RouterOS 中二层（Layer2）配置错误，重点讨论硬件卸载下网桥配置不当以及端口隔离等问题。文中说明吞吐量低、CPU 占用率高、硬件卸载标志不正确等症状，并针对不支持端口隔离的设备给出解决方案。"
 tags:
   - 'bridging'
   - 'hardware-offloading'
   - 'mac-learning'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/user-guides/layer2-misconfiguration
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T15:33:58.663Z"
+translated_at: "2026-12-14T16:02:13.534Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "Layer2 配置错误"
 ---
 
 ---
@@ -317,20 +318,20 @@ add bridge=bridge1 tagged=ether1 untagged=ether2 vlan-ids=99
 ```
 
 :::danger
-By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides#management-access-configuration).
+启用 `vlan-filtering` 后，发往 CPU 的流量将被过滤掉。启用 VLAN 过滤前，请确保已设置 [管理端口](/docs/user-guides#management-access-configuration)。
 :::
 
-## Bridged VLAN on physical interfaces
+## 物理接口上的桥接 VLAN {#bridged-vlan-on-physical-interfaces}
 
 ---
 
-A very similar case to [VLAN on a bridge in a bridge](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#vlan-on-a-bridge-in-a-bridge): consider the following scenario. You have a couple of switches in your network and you are using VLANs to isolate certain Layer2 domains and connect these switches to a router that assigns addresses and routes the traffic to the world. For redundancy, you connect all switches directly to the router and have enabled RSTP, but to be able to set up DHCP Server you decide that you can create a VLAN interface for each VLAN on each physical interface that is connected to a switch and add these VLAN interfaces in a bridge. A network diagram can be found below:
+与 [网桥中的网桥上的 VLAN](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#vlan-on-a-bridge-in-a-bridge) 非常相似的案例：请考虑以下场景。网络中有几台交换机，使用 VLAN 隔离特定的 Layer2 域，并将这些交换机连接到一台路由器，该路由器分配地址并将流量路由到外部网络。为实现冗余，将所有交换机直接连接到路由器并启用 RSTP，但为了能够配置 DHCP Server，决定在每个连接交换机的物理接口上为每个 VLAN 创建 VLAN 接口，并将这些 VLAN 接口加入网桥。网络拓扑图如下：
 
 ![Bridged VLANs](/img/3cff20b2aa3e5fb4.webp)
 
-### Configuration {#configuration-6}
+### 配置 {#configuration-6}
 
-Only the router part is relevant to this case, switch configuration doesn't really matter as long as ports are switched. Router configuration can be found below:
+本案例仅涉及路由器部分；只要端口已完成交换，交换机配置并不重要。路由器配置如下：
 
 ```ros
 /interface/bridge
@@ -348,9 +349,9 @@ add bridge=bridge20 interface=ether1_v20
 add bridge=bridge20 interface=ether2_v20
 ```
 
-### Problem {#problem-6}
+### 问题 {#problem-6}
 
-You might notice that the network is having some weird delays or even the network is unresponsive. You might notice that there is a loop detected (packet received with own MAC address) and some traffic is being generated out of nowhere. The problem occurs because a broadcast packet that is coming from either one of the VLAN interfaces created on the **Router** will be sent out the physical interface, the packet will be forwarded through the physical interface, through a switch and will be received back on a different physical interface, in this case, broadcast packets sent out **ether1\_v10** will be received on **ether2**, the packet will be captured by **ether2\_v10**, which is bridged with **ether1\_v10** and will get forwarded again via the same path (loop). (R)STP might not always detect this loop since (R)STP is not aware of any VLANs. A loop does not exist with untagged traffic, but exists with tagged traffic. In this scenario, it is quite obvious to spot the loop, but in more complex setups it is not always easy to detect the network design flaw. Sometimes this network design flaw might go unnoticed for a very long time if your network does not use broadcast traffic, usually, [Neighbor Discovery Protocol](/docs/system-information-and-utilities/neighbor-discovery) is broadcasting packets from the VLAN interface and will usually trigger a loop detection in such a setup. Sometimes it is useful to capture the packet that triggered a loop detection, this can be done by using a sniffer and analyzing the packet capture file:
+网络出现异常延迟，甚至无响应。可能会检测到环路（数据包接收到自身 MAC 地址），并产生来源不明的流量。问题源于：从 **Router** 上创建的任一 VLAN 接口发出的广播数据包会经物理接口发出，经交换机转发后，又被另一物理接口接收。在本例中，从 **ether1\_v10** 发出的广播数据包会被 **ether2** 接收，并被 **ether2\_v10** 捕获；由于 **ether2\_v10** 与 **ether1\_v10** 已桥接，该数据包会沿相同路径再次转发，从而形成环路。(R)STP 不一定能检测到此环路，因为 (R)STP 不感知任何 VLAN。未标记流量不存在环路，但带标记流量存在环路。在此场景中，很容易发现环路，但在更复杂的部署中，不一定容易发现网络设计缺陷。如果网络未使用广播流量，该网络设计缺陷有时可能长时间未被发现。通常，[Neighbor Discovery Protocol](/docs/system-information-and-utilities/neighbor-discovery) 会从 VLAN 接口广播数据包，并通常会在此类部署中触发环路检测。有时捕获触发环路检测的数据包很有帮助，可使用嗅探器捕获数据包并分析数据包捕获文件：
 
 ```ros
 /tool/sniffer
@@ -358,7 +359,7 @@ set filter-mac-address=4C:5E:0C:4D:12:44/FF:FF:FF:FF:FF:FF \
 filter-interface=ether1 filter-direction=rx file-name=loop_packet.pcap
 ```
 
-Or a more convenient way using logging:
+或者使用日志的一种更便捷方式：
 
 ```ros
 /interface/bridge/filter
@@ -366,19 +367,19 @@ add action=log chain=forward src-mac-address=4C:5E:0C:4D:12:44/FF:FF:FF:FF:FF:FF
 add action=log chain=input src-mac-address=4C:5E:0C:4D:12:44/FF:FF:FF:FF:FF:FF
 ```
 
-### Symptoms {#symptoms-6}
+### 症状 {#symptoms-6}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- Port blocked by (R)STP.
-- Loops in the network.
-- Low throughput.
-- Port flapping.
-- Network inaccessible.
+- 端口被 (R)STP 阻塞。
+- 网络中存在环路。
+- 吞吐量低。
+- 端口抖动。
+- 网络不可达。
 
-### Solution {#solution-6}
+### 解决方案 {#solution-6}
 
-A solution is to use bridge VLAN filtering in order to make all bridges compatible with IEEE 802.1W and IEEE 802.1Q.
+一种解决方案是使用网桥 VLAN 过滤，使所有网桥兼容 IEEE 802.1W 和 IEEE 802.1Q。
 
 ```ros
 /interface/bridge
@@ -395,16 +396,16 @@ add name=vlan20 interface=bridge vlan-id=20
 ```
 
 :::danger
-By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides#management-access-configuration).
+启用 `vlan-filtering` 后，将过滤发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置[管理端口](/docs/user-guides#management-access-configuration)。
 :::
 
-## Bridged VLAN
+## 桥接 VLAN {#bridged-vlan}
 
 ---
 
-A more simplified scenario of [Bridged VLAN on physical interfaces](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridged-vlan-on-physical-interfaces), but in this case, you simply want to bridge two or more VLANs together that are created on different physical interfaces. This is a very common type of setup that deserves a separate article since misconfiguring this type of setup has caused multiple network failures. This type of setup is also used for VLAN translation.
+这是 [物理接口上的桥接 VLAN](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridged-vlan-on-physical-interfaces) 的简化场景，但在此场景中仅需将创建在不同物理接口上的两个或多个 VLAN 桥接在一起。该配置十分常见，值得单独成文，因为错误配置曾导致多次网络故障。该配置也可用于 VLAN 转换。
 
-### Configuration {#configuration-7}
+### 配置 {#configuration-7}
 
 ```ros
 /interface/vlan
@@ -417,28 +418,28 @@ add bridge=bridge1 interface=ether1_v10
 add bridge=bridge1 interface=ether2_v10
 ```
 
-### Problem {#problem-7}
+### 问题 {#problem-7}
 
-You may notice that certain parts of the network are not accessible and/or certain links keep flapping. This is due to (R)STP. This type of configuration forces the device to send out tagged BPDUs that might not be supported by other devices, including RouterOS. Since a device receives a malformed packet (tagged BPDUs should not exist in your network when running (R)STP, which violates IEEE 802.1W and IEEE 802.1Q), the device will not interpret the packet correctly and can have unexpected behavior.
+你可能会发现网络的某些部分无法访问，和/或某些链路持续抖动。这是由 (R)STP 导致的。此类配置会强制设备发送带标签的 BPDU，而其他设备（包括 RouterOS）可能不支持这些 BPDU。由于设备收到的是畸形数据包（运行 (R)STP 时，网络中不应存在带标签的 BPDU，这违反了 IEEE 802.1W 和 IEEE 802.1Q），设备将无法正确解析该数据包，并可能出现异常行为。
 
-### Symptoms {#symptoms-7}
+### 症状 {#symptoms-7}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- Port blocked by (R)STP.
-- Port flapping.
-- Network inaccessible.
+- 端口被 (R)STP 阻塞。
+- 端口抖动。
+- 网络无法访问。
 
-### Solution {#solution-7}
+### 解决方案 {#solution-7}
 
-The easiest solution is to simply disable (R)STP on the bridge:
+最简单的解决方案是直接在网桥上禁用 (R)STP：
 
 ```ros
 /interface/bridge
 set bridge1 protocol-mode=none
 ```
 
-Though it is still recommended to rewrite your configuration to use bridge VLAN filtering:
+不过，仍建议重写配置，改用网桥 VLAN 过滤：
 
 ```ros
 /interface/bridge
@@ -451,16 +452,16 @@ add bridge=bridge1 tagged=ether1,ether2 vlan-ids=10
 ```
 
 :::danger
-By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/user-guides#management-access-configuration).
+启用 `vlan-filtering` 后，将过滤发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置[管理端口](/docs/user-guides#management-access-configuration)。
 :::
 
-## Bridge VLAN filtering without hardware offloading
+## 未启用硬件卸载的网桥 VLAN 过滤 {#bridge-vlan-filtering-without-hardware-offloading}
 
 ---
 
-Consider the following scenario: you found out about the new bridge VLAN filtering feature and you decided to change the configuration on your device. You have a very simple trunk/access port setup and you like the concept of bridge VLAN filtering.
+设想以下场景：你了解了新的网桥 VLAN 过滤功能，并决定更改设备上的配置。你的 trunk/access 端口设置非常简单，并且你认同网桥 VLAN 过滤这一理念。
 
-### Configuration {#configuration-8}
+### 配置 {#configuration-8}
 
 ```ros
 /interface/bridge
@@ -476,33 +477,33 @@ add bridge=bridge1 tagged=ether1 untagged=ether3 vlan-ids=30
 add bridge=bridge1 tagged=ether1 untagged=ether4 vlan-ids=40
 ```
 
-### Problem {#problem-8}
+### 问题 {#problem-8}
 
-For example, you use this configuration on a CRS1xx/CRS2xx series device and you start to notice that the CPU usage is very high and when running a performance test to check the network's throughput, you notice that the total throughput is only a fraction of the wire-speed performance that it should easily reach. The cause of the problem is that not all devices support bridge VLAN filtering on a hardware level. All devices are able to be configured with bridge VLAN filtering, but only a few of them will be able to offload the traffic to the switch chip. If an improper configuration method is used on a device with a built-in switch chip, then the CPU will be used to forward the traffic.
+例如，您在 CRS1xx/CRS2xx 系列设备上使用此配置，并开始注意到 CPU 占用率非常高；而在运行性能测试以检查网络吞吐量时，您会发现总吞吐量仅为线速性能的一小部分，而设备本应轻松达到线速性能。问题的原因在于，并非所有设备都在硬件层面支持网桥 VLAN 过滤。所有设备都可以配置网桥 VLAN 过滤，但只有少数设备能够将流量卸载到交换芯片。如果在带有内置交换芯片的设备上使用了不正确的配置方法，则 CPU 将用于转发流量。
 
-### Symptoms {#symptoms-8}
+### 症状 {#symptoms-8}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- Missing "H" flag on bridge ports.
-- Low throughput.
-- High CPU usage.
+- 网桥端口缺少 “H” 标志。
+- 吞吐量低。
+- CPU 占用率高。
 
-### Solution {#solution-8}
+### 解决方案 {#solution-8}
 
-Before using bridge VLAN filtering, check if your device supports it at the hardware level. A table with compatibility can be found at the [Bridge Hardware Offloading](/docs/user-guides#bridge-hardware-offloading) section. Each type of device currently requires a different configuration method. Below is a list of which configuration should be used on a device in order to use the benefits of hardware offloading:
+使用网桥 VLAN 过滤之前，请检查设备是否在硬件层面支持该功能。兼容性表见 [网桥硬件卸载](/docs/user-guides#bridge-hardware-offloading) 部分。目前，各类设备需要使用不同的配置方法。以下列表说明各类设备应使用哪种配置，以充分利用硬件卸载的优势：
 
 - [MikroTik devices with Marvell Prestera switch](/docs/bridging-and-switching#bridge-vlan-filtering)
 - [CRS1xx/CRS2xx series devices](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples#vlan)
 - [Other devices with a switch chip](/docs/bridging-and-switching/switch-chip-features#setup-examples)
 
-## VLAN filtering with multiple switch chips
+## 多交换芯片的 VLAN 过滤 {#vlan-filtering-with-multiple-switch-chips}
 
 ---
 
-Consider the following scenario: you have a device with two or more switch chips and you have decided to use a single bridge and set up VLAN filtering (by using the `/interface/ethernet/switch` menu) on a hardware level to be able to reach wire-speed performance on your network. This is very relevant for RB2011 and RB3011 series devices. In this example, let's assume that you want to have a single trunk port and all other ports are access ports, for example, **ether10** is our trunk port and **ether1-ether9** are our access ports.
+考虑以下场景：您有一台带有两个或更多交换芯片的设备，并决定使用单个网桥，在硬件层面设置 VLAN 过滤（通过 `/interface/ethernet/switch` 菜单），以便网络达到线速性能。这对 RB2011 和 RB3011 系列设备非常重要。在此示例中，假设您希望只有一个 trunk 端口，其余所有端口都是 access 端口，例如，**ether10** 是 trunk 端口，**ether1-ether9** 是 access 端口。
 
-### Configuration {#configuration-9}
+### 配置 {#configuration-9}
 
 ```ros
 /interface/bridge
@@ -529,22 +530,22 @@ add ports=ether1,ether2,ether3,ether4,ether5,switch1-cpu switch=switch1 vlan-id=
 add ports=ether6,ether7,ether8,ether9,ether10,switch2-cpu switch=switch2 vlan-id=10
 ```
 
-### Problem {#problem-9}
+### 问题 {#problem-9}
 
-After running a few tests you might notice that packets from **ether6-ether10** are forwarded as expected, but packets from **ether1-ether5** are not always forwarded correctly (especially through the trunk port). The most noticeable issue would be that packets from **ether1-ether5** through **ether10** are simply dropped. This is because these ports are located on a different switch chip. This means that VLAN filtering is not possible on a hardware level since the switch chip is not aware of the VLAN table's contents on a different switch chip. Packets that are being forwarded between ports that are located on different switch chips are also processed by the CPU, which means you won't be able to achieve wire-speed performance.
+运行几项测试后，您可能会发现，来自 **ether6-ether10** 的数据包会按预期转发，但来自 **ether1-ether5** 的数据包并不总能正确转发（尤其是通过 trunk 端口时）。最明显的问题是，来自 **ether1-ether5**、经过 **ether10** 的数据包会被直接丢弃。这是因为这些端口位于另一块交换芯片上。这意味着无法在硬件层面进行 VLAN 过滤，因为交换芯片无法感知另一块交换芯片上的 VLAN 表内容。位于不同交换芯片上的端口之间转发的数据包也会由 CPU 处理，这意味着您将无法获得线速性能。
 
-### Symptoms {#symptoms-9}
+### 症状 {#symptoms-9}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- Packets being dropped.
-- Low throughput.
+- 数据包被丢弃。
+- 吞吐量低。
 
-### Solution {#solution-9}
+### 解决方案 {#solution-9}
 
-The proper solution is to take into account this hardware design and plan your network topology accordingly. To solve this issue you must create two separate bridges and configure VLAN filtering on each switch chip. This limits the possibility to forward packets between switch chips, though it is possible to configure routing between both bridges (if devices that are connected on each switch chip are using different network subnets).
+正确的解决方案是考虑这种硬件设计，并据此规划网络拓扑。要解决此问题，必须创建两个独立的网桥，并在每个交换芯片上配置 VLAN 过滤。这会限制在交换芯片之间转发数据包的能力，不过仍可在两个网桥之间配置路由（前提是连接在各交换芯片上的设备使用不同的网络子网）。
 
-There is a way to configure the device to have all ports switch together and yet be able to use VLAN filtering on a hardware level, though this solution has some caveats. The idea is to sacrifice a single Ethernet port on each switch chip that will act as a trunk port to forward packets between switch chips, this can be done by plugging an Ethernet cable between both switch chips, for example, let's plug in an Ethernet cable between **ether5** and **ether6** then reconfigure your device assuming that these ports are trunk ports:
+有一种方法可以将设备配置为所有端口都在同一个交换结构中转发，同时仍能在硬件层面使用 VLAN 过滤，不过该方案存在一些注意事项。其思路是在每个交换芯片上牺牲一个以太网端口，将其作为 trunk 端口，用于在交换芯片之间转发数据包；这可以通过在两个交换芯片之间连接以太网线来实现。例如，在 **ether5** 和 **ether6** 之间接入以太网线，然后假定这些端口为 trunk 端口，重新配置设备：
 
 ```ros
 /interface/bridge/port
@@ -568,22 +569,22 @@ add ports=ether6,ether7,ether8,ether9,ether10,switch2-cpu switch=switch2 vlan-id
 ```
 
 :::warning
-For 100Mbps switch chips, use `default-vlan-id=0` instead of `default-vlan-id=auto`
+对于 100Mbps 交换芯片，请使用 `default-vlan-id=0`，而不是 `default-vlan-id=auto`
 :::
 
-## VLAN filtering with simplified bridge VLAN table
+## 使用简化网桥 VLAN 表进行 VLAN 过滤 {#vlan-filtering-with-simplified-bridge-vlan-table}
 
 ---
 
 :::info
-This issue has been resolved since **RouterOS v7.15**. Dynamic VLANs are now always created as separate entries and no longer merge with statically configured ones.
+该问题自 **RouterOS v7.15** 起已解决。动态 VLAN 现在始终作为单独条目创建，不再与静态配置的条目合并。
 :::
 
-You need to create a network setup where multiple clients are connected to separate access ports and isolated by different VLANs. This traffic should be tagged and sent to the appropriate trunk port. Access ports are configured using a pvid property. As the trunk port is used on both VLANs, you decide to simplify configuration by adding a single bridge VLAN table entry and separating VLANs by a comma. This is especially useful when tagged trunk ports are used across large numbers of VLANs or even certain VLAN ranges (e.g. vlan-id=100-200). See the network diagram and configuration below.
+你需要创建这样一种网络配置：多个客户端连接到各自独立的接入端口，并通过不同的 VLAN 相互隔离。这些流量应打上标签，并发送到相应的干道端口。接入端口通过 pvid 属性进行配置。由于干道端口同时用于两个 VLAN，你决定简化配置：只添加一条网桥 VLAN 表项，并用逗号分隔 VLAN。当带标签的干道端口用于大量 VLAN 甚至特定 VLAN 范围（例如 vlan-id=100-200）时，这尤其有用。请参阅下面的网络拓扑图和配置。
 
 ![Switch Multiple Untagged](/img/3205c6726f791982.webp)
 
-### Configuration {#configuration-10}
+### 配置 {#configuration-10}
 
 ```ros
 /interface/bridge
@@ -596,9 +597,9 @@ add bridge=bridge1 interface=ether4 pvid=20
 add bridge=bridge1 tagged=ether2 vlan-ids=10,20
 ```
 
-### Problem {#problem-10}
+### 问题 {#problem-10}
 
-Traffic is correctly forwarded and tagged from access ports to trunk port, but you might notice that some broadcast or multicast packets are actually flooded between both untagged access ports, although they should be on different VLANs. Furthermore, broadcast and multicast traffic from the tagged port is also flooded to both access ports. This might raise some security concerns as traffic from different networks can be sniffed. When you look at the bridge VLAN table, you notice that a single entry has been created for VLANs 10 and 20, and both untagged ports are part of the same VLAN group.
+流量能够正确地从接入端口转发到干道端口并打上标签，但你可能会注意到，一些广播或多播数据包实际上会在两个未打标签的接入端口之间泛洪，尽管它们应属于不同的 VLAN。此外，来自带标签端口的广播和多播流量也会泛洪到两个接入端口。这可能会引发安全方面的担忧，因为不同网络的流量可能被嗅探。查看网桥 VLAN 表时，你会发现已为 VLAN 10 和 20 创建了一条表项，并且两个未打标签端口都属于同一个 VLAN 组。
 
 ```ros
 [admin@SW1] /interface/bridge/vlan/print where tagged=ether2
@@ -609,14 +610,14 @@ Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
                  20                  ether4     
 ```
 
-### Symptoms {#symptoms-10}
+### 症状 {#symptoms-10}
 
-- Traffic is flooded between different VLANs
-- Red warning: `port with pvid added to untagged group which might cause problems, consider adding a separate VLAN entry`
+- 不同 VLAN 之间发生流量泛洪
+- 红色警告：`port with pvid added to untagged group which might cause problems, consider adding a separate VLAN entry`
 
-### Solution {#solution-10}
+### 解决方案 {#solution-10}
 
-When access ports have been configured using the pvid property, they get dynamically added to the appropriate VLAN entry. After creating a static VLAN entry with multiple VLANs or a VLAN range, the untagged access port with a matching pvid also gets included in the same VLAN group or range. It might be useful to define a large number of VLANs using a single configuration line, but extra caution should be taken when access ports are configured. For this example, separate VLAN entries should be created:
+使用 pvid 属性配置接入端口后，这些端口会被动态添加到相应的 VLAN 条目中。创建包含多个 VLAN 或 VLAN 范围的静态 VLAN 条目后，具有匹配 pvid 的未标记接入端口也会被包含在同一 VLAN 组或范围中。使用单行配置定义大量 VLAN 可能很有用，但在配置接入端口时应格外谨慎。在本示例中，应创建单独的 VLAN 条目：
 
 ```ros
 /interface/bridge/vlan
@@ -628,9 +629,9 @@ add bridge=bridge1 tagged=ether2 untagged=ether4 vlan-ids=20
 
 ---
 
-Consider the following scenario: you have created a bridge, added a few interfaces to it and created a VLAN interface on top of the bridge interface, but you need to increase the MTU size on the VLAN interface in order to receive larger packets.
+考虑以下场景：已创建网桥，向其中添加了若干接口，并在网桥接口上创建了 VLAN 接口，但需要增大 VLAN 接口的 MTU，以便接收更大的数据包。
 
-### Configuration {#configuration-11}
+### 配置 {#configuration-11}
 
 ```ros
 /interface/bridge
@@ -642,19 +643,19 @@ add bridge=bridge1 interface=ether2
 add interface=bridge1 name=VLAN99 vlan-id=99
 ```
 
-### Problem {#problem-11}
+### 问题 {#problem-11}
 
-As soon as you try to increase the MTU size on the VLAN interface, you receive an error that RouterOS **Could not set MTU**. This can happen when you are trying to set MTU larger than the L2MTU. In this case, you need to increase the L2MTU size on all slave interfaces, which will update the L2MTU size on the bridge interface. After this has been done, you will be able to set a larger MTU on the VLAN interface. The same principle applies to bond interfaces. You can increase the MTU on interfaces like VLAN, MPLS, VPLS, Bonding and other interfaces only when all physical slave interfaces have the proper L2MTU set.
+一旦尝试增大 VLAN 接口的 MTU，就会收到 RouterOS 报错 **Could not set MTU**。当尝试设置的 MTU 大于 L2MTU 时，就可能出现此错误。此时，需要增大所有从接口的 L2MTU，这会更新网桥接口的 L2MTU。完成此操作后，即可在 VLAN 接口上设置更大的 MTU。同一原则也适用于 bond 接口。仅当所有物理从接口都设置了正确的 L2MTU 时，才能增大 VLAN、MPLS、VPLS、Bonding 及其他接口的 MTU。
 
-### Symptoms {#symptoms-11}
+### 症状 {#symptoms-11}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- Cannot change MTU.
+- 无法更改 MTU。
 
-### Solution {#solution-11}
+### 解决方案 {#solution-11}
 
-Increase the L2MTU on slave interfaces before changing the MTU on a master interface.
+在更改主接口的 MTU 之前，先在从接口上增大 L2MTU。
 
 ```ros
 /interface/ethernet
@@ -667,13 +668,13 @@ set VLAN99 mtu=9000
 
 ---
 
-Consider the following scenario: you have multiple devices in your network. Most of them are used as a switch/bridge in your network, and there are certain endpoints that are supposed to receive and process traffic. To decrease the overhead in your network, you have decided to increase the MTU size, so you set a larger MTU size on both endpoints, but you start to notice that some packets are being dropped.
+考虑以下场景：网络中有多台设备。其中大多数设备用作网络中的交换机/网桥，还有一些端点需要接收并处理流量。为了降低网络开销，你决定增大 MTU，于是在两个端点上设置了更大的 MTU，但开始注意到部分数据包被丢弃。
 
 ![MTU Issues](/img/e87e9a6138906e63.webp)
 
-### Configuration {#configuration-12}
+### 配置 {#configuration-12}
 
-In this case, both endpoints can be any type of device, we will assume that they are both Linux servers that are supposed to transfer a large amount of data. In such a scenario, you would have probably set interface MTU to 9000 on **ServerA** and **ServerB** and on your **Switch** you have probably set something similar to this:
+在这种情况下，两个端点可以是任意类型的设备；这里假设它们都是用于传输大量数据的 Linux 服务器。在这种场景下，你很可能已经在 **ServerA** 和 **ServerB** 上把接口 MTU 设置为 9000，并在 **Switch** 上设置了类似以下内容：
 
 ```ros
 /interface/bridge
@@ -683,49 +684,49 @@ add interface=ether1 bridge=bridge1
 add interface=ether2 bridge=bridge1
 ```
 
-### Problem {#problem-12}
+### 问题 {#problem-12}
 
-This is a very simple problem, but in larger networks, it can be hard to detect. For instance, ping might be working since a generic ping packet will be 70 bytes long (14 bytes for Ethernet header, 20 bytes for IPv4 header, 8 bytes for ICMP header, 28 bytes for ICMP payload), but data transfer might not work properly. The reason why some packets might not get forwarded is that MikroTik devices running RouterOS by default have the MTU set to 1500 and L2MTU set to something around 1580 bytes (depending on the device), but the Ethernet interface will silently drop anything that does not fit into the L2MTU size. Note that the L2MTU parameter is not relevant to x86 or CHR devices. For a device that is only supposed to forward packets, there is no need to increase the MTU size; it is only required to increase the L2MTU size. RouterOS will not allow you to increase the MTU size larger than the L2MTU size. If you require the packet to be received on the interface and the device needs to process this packet rather than just forwarding it, for example, in the case of routing, then it is required to increase the L2MTU and the MTU size, but you can leave the MTU size on the interface to the default value if you are using only IP traffic (that supports packet fragmentation) and don't mind that packets are being fragmented. You can use the ping utility to make sure that all devices are able to forward jumbo frames:
+这个问题看似简单，但在大型网络中却很难察觉。例如，ping 可能工作正常，因为一个普通的 ping 数据包长度为 70 字节（14 字节以太网帧头、20 字节 IPv4 帧头、8 字节 ICMP 帧头和 28 字节 ICMP 载荷），但数据传输却可能无法正常工作。某些数据包之所以无法被转发，是因为运行 RouterOS 的 MikroTik 设备默认将 MTU 设为 1500，将 L2MTU 设为 1580 字节左右（具体取决于设备），而以太网接口会静默丢弃任何超出 L2MTU 大小的内容。请注意，L2MTU 参数与 x86 或 CHR 设备无关。对于仅用于转发数据包的设备，无需增大 MTU，只需增大 L2MTU 即可。RouterOS 不允许将 MTU 设置为大于 L2MTU。如果接口需要接收数据包，并且设备需要处理该数据包而不是仅仅转发它，例如在路由的情况下，则必须同时增大 L2MTU 和 MTU，但如果仅使用 IP 流量（支持数据包分片）并且不介意数据包被分片，也可以将接口的 MTU 保留为默认值。可以使用 ping 工具确认所有设备都能转发巨型帧：
 
 ```ros
 /ping 192.168.88.1 size=9000 do-not-fragment
 ```
 
-Remember that the L2MTU and MTU size needs to be larger than or equal to the ping packet size on the device from which and to which you are sending a ping packet since ping (ICMP) is IP traffic that is sent out from an interface over Layer3.
+请记住，发送和接收 ping 数据包的设备上的 L2MTU 和 MTU 必须大于或等于 ping 数据包的大小，因为 ping（ICMP）是通过三层从接口发出的 IP 流量。
 
-### Symptoms {#symptoms-12}
+### 症状 {#symptoms-12}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- Web pages are not able to load up, but ping works properly.
-- Tunnels dropping traffic.
-- Specific protocols are broken.
-- Large packet loss.
+- 网页无法打开，但 Ping 正常。
+- 隧道丢弃流量。
+- 特定协议出现故障。
+- 大量丢包。
 
-### Solution {#solution-12}
+### 解决方案 {#solution-12}
 
-Increase the L2MTU size on your **Switch**:
+在**交换机**上增加 L2MTU 大小：
 
 ```ros
 /interface/ethernet
 set ether1,ether2 l2mtu=9000
 ```
 
-In case your traffic is encapsulated (VLAN, VPN, MPLS, VPLS, or other), then you might need to consider setting an even larger L2MTU size. In this scenario, it is not needed to increase the MTU size for the reason described above.
+如果流量经过封装（VLAN、VPN、MPLS、VPLS 或其他），则可能需要考虑设置更大的 L2MTU 大小。在这种情况下，由于上述原因，不需要增加 MTU 大小。
 
 :::warning
-Full frame MTU is not the same as L2MTU. L2MTU size does not include the Ethernet header (14 bytes) and the CRC checksum (FCS) field. The FCS field is stripped by the Ethernet driver and RouterOS will never show the extra 4 bytes to any packet. For example, if you set MTU and L2MTU to 9000, then the full-frame MTU is 9014 bytes long. This can also be observed when sniffing packets with "`/tool/sniffer/quick"` command.
+完整帧 MTU 与 L2MTU 并不相同。L2MTU 大小不包括以太网头部（14 字节）和 CRC 校验和（FCS）字段。FCS 字段由以太网驱动程序剥离，RouterOS 永远不会向任何数据包显示额外的 4 字节。例如，如果将 MTU 和 L2MTU 设置为 9000，则完整帧 MTU 长度为 9014 字节。使用 "`/tool/sniffer/quick"` 命令嗅探数据包时也可以观察到这一点。
 :::
 
-## Bridge and reserved MAC addresses
+## 网桥和保留的 MAC 地址 {#bridge-and-reserved-mac-addresses}
 
 ---
 
-Consider the following scenario: you want to transparently bridge two network segments together, either those are tunnel interfaces like EoIP, Wireless interfaces, Ethernet interface, or any other kind of interfaces that can be added to a bridge. Such a setup allows you to seamlessly connect two devices together like there was only a physical cable between them. This is sometimes called a **transparent bridge** from **DeviceA** to **DeviceB**.
+设想以下场景：需要将两个网段透明地桥接在一起，这些网段可以是 EoIP 等隧道接口、无线接口、以太网接口，或任何其他可加入网桥的接口类型。这种设置可将两台设备无缝连接起来，就像它们之间只有一根物理网线。有时将从 **DeviceA** 到 **DeviceB** 的这种连接称为**透明网桥**。
 
-### Configuration {#configuration-13}
+### 配置 {#configuration-13}
 
-For both devices **DeviceA** and **DeviceB** there should be a very similar configuration.
+**DeviceA** 和 **DeviceB** 两台设备应采用基本相同的配置。
 
 ```ros
 /interface/bridge
@@ -735,21 +736,21 @@ add interface=ether1 bridge=bridge1
 add interface=eoip1 bridge=bridge1
 ```
 
-### Problem {#problem-13}
+### 问题 {#problem-13}
 
-Both devices are able to communicate with each other, but some protocols do not work properly. The reason is that as soon as you use any STP variant (STP, RSTP, MSTP), you make the bridge compliant with IEEE 802.1D and IEEE 802.1Q. These standards recommend that packets that are destined to **01:80:C2:00:00:0X** should **NOT** be forwarded. In cases where there are only 2 ports added to a bridge, (R/M)STP should not be used since a loop cannot occur from 2 interfaces and if a loop does occur, the cause is elsewhere and should be fixed on a different bridge. Since (R/M)STP is not needed in transparent bridge setups, it can be disabled. As soon as (R/M)STP is disabled, the RouterOS bridge is not compliant with IEEE 802.1D and IEEE 802.1Q and therefore will forward packets that are destined to **01:80:C2:00:00:0X**.
+两台设备能够相互通信，但某些协议无法正常工作。原因是，一旦使用任意 STP 变体（STP、RSTP、MSTP），网桥就会符合 IEEE 802.1D 和 IEEE 802.1Q。这些标准建议，目的地址为 **01:80:C2:00:00:0X** 的数据包**不应**被转发。当网桥中只添加了 2 个端口时，不应使用 (R/M)STP，因为 2 个接口不会形成环路；如果确实出现环路，原因在别处，应在其他网桥上解决。由于透明网桥配置中不需要 (R/M)STP，因此可以将其禁用。一旦禁用 (R/M)STP，RouterOS 网桥就不再符合 IEEE 802.1D 和 IEEE 802.1Q，因此会转发目的地址为 **01:80:C2:00:00:0X** 的数据包。
 
-### Symptoms {#symptoms-13}
+### 症状 {#symptoms-13}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- LLDP neighbors not showing up.
-- 802.1x authentication (dot1x) not working.
-- LACP interface not passing traffic.
+- 未显示 LLDP 邻居。
+- 802.1x 认证（dot1x）无法正常工作。
+- LACP 接口不转发流量。
 
-### Solution {#solution-13}
+### 解决方案 {#solution-13}
 
-It is possible to partly disable compliance with IEEE 802.1D and IEEE 802.1Q; this can be done by changing the bridge protocol mode.
+可以部分禁用对 IEEE 802.1D 和 IEEE 802.1Q 的兼容性；可通过更改网桥协议模式来实现。
 
 ```ros
 /interface/bridge
@@ -757,20 +758,20 @@ set bridge1 protocol-mode=none
 ```
 
 :::danger
-The IEEE 802.1x standard is meant to be used between a switch and a client directly. If it is possible to connect a device between the switch and the client, then this creates a security threat. For this reason, it is not recommended to disable compliance with IEEE 802.1D and IEEE 802.1Q, but rather to design a proper network topology.
+IEEE 802.1x 标准旨在直接用于交换机和客户端之间。如果可以在交换机和客户端之间接入设备，就会造成安全威胁。因此，不建议禁用对 IEEE 802.1D 和 IEEE 802.1Q 的兼容性，而应设计合理的网络拓扑。
 :::
 
-## Bonding between Wireless links
+## 无线链路之间的绑定 {#bonding-between-wireless-links}
 
 ---
 
-Consider the following scenario: you have set up multiple Wireless links and to achieve maximum throughput and yet to achieve redundancy you have decided to place Ethernet interfaces into a bond and depending on the traffic that is being forwarded you have chosen a certain bonding mode. This scenario can be applied to any case where a bonding interface is created between links that are not directly connected to each other.
+考虑以下场景：您已建立多条无线链路，为了在获得最大吞吐量的同时实现冗余，决定将 Ethernet 接口加入 bond，并根据转发的流量选择了特定的 bonding 模式。该场景适用于在彼此不直接相连的链路之间创建 bonding 接口的任何情况。
 
 ![LACP over WLAN](/img/2de2fccfd3fb0dad.webp)
 
-### Configuration {#configuration-14}
+### 配置 {#configuration-14}
 
-The following configuration is relevant to **R1** and **R2**:
+以下配置适用于 **R1** 和 **R2**：
 
 ```ros
 /interface/bonding
@@ -779,7 +780,7 @@ add mode=802.3ad name=bond1 slaves=ether1,ether2 transmit-hash-policy=layer-2-an
 add address=192.168.1.X/24 interface=bond1
 ```
 
-The following configuration is relevant to **AP1**, **AP2**, **ST1,** and **ST2**, where **X** corresponds to an IP address for each device.
+以下配置适用于 **AP1**、**AP2**、**ST1** 和 **ST2**，其中 **X** 对应各设备的 IP 地址。
 
 ```ros
 /interface/bridge
@@ -791,20 +792,20 @@ add interface=wlan1 bridge=bridge1
 add address=192.168.1.X/24 interface=bridge1
 ```
 
-### Problem {#problem-14}
+### 问题 {#problem-14}
 
-While traffic is being forwarded properly between **R1** and **R2**, load balancing, link failover are working properly as well, but devices between **R1** and **R2** are not always accessible or some of them are completely inaccessible (in most cases **AP2** and **ST2** are inaccessible). After examining the problem you might notice that packets do not always get forwarded over the required bonding slave and as a result, are never received by the device you are trying to access. This is a network design and bonding protocol limitation. As soon as a packet needs to be sent out through a bonding interface (in this case you might be trying to send ICMP packets to **AP2** or **ST2**), the bonding interface will create a hash based on the selected bonding mode and transmit-hash-policy and will select an interface, through which to send the packet out, regardless of whether the destination is only reachable through a certain interface. Some devices will be accessible because the generated hash matches the interface, on which the device is located, but it might not choose the needed interface as well, which will result in an inaccessible device. Only broadcast bonding mode does not have this kind of protocol limitation, but this bonding mode has a very limited use case.
+流量在 **R1** 和 **R2** 之间正常转发，负载均衡和链路故障切换也正常工作，但 **R1** 和 **R2** 之间的设备并非始终可访问，或者其中一些设备完全无法访问（大多数情况下 **AP2** 和 **ST2** 无法访问）。排查该问题后，你可能会发现数据包并不总是通过所需的 bonding slave 转发，因此你尝试访问的设备始终收不到这些数据包。这是网络设计和 bonding 协议的限制。一旦数据包需要通过 bonding 接口发出（此时你可能正在尝试向 **AP2** 或 **ST2** 发送 ICMP 数据包），bonding 接口就会根据所选的 bonding 模式和 transmit-hash-policy 生成哈希，并选择一个接口将数据包发出，而不管目标是否只能通过某个特定接口到达。有些设备可以访问，是因为生成的哈希与设备所在接口匹配，但也可能未选择所需接口，从而导致设备无法访问。只有 broadcast bonding 模式没有此类协议限制，但这种 bonding 模式的适用场景非常有限。
 
-### Symptoms {#symptoms-14}
+### 症状 {#symptoms-14}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- Limited connectivity
-- Unstable links (in case of balance-rr)
+- 连接受限
+- 链路不稳定（使用 balance-rr 时）
 
-### Solution {#solution-14}
+### 解决方案 {#solution-14}
 
-Bonding interfaces are not supposed to be connected using indirect links, but it is still possible to create a workaround. The idea behind this workaround is to find a way to bypass packets being sent out using the bonding interface. There are multiple ways to force a packet not to be sent out using the bonding interface, but essentially the solution is to create new interfaces on top of physical interfaces and add these newly created interfaces to a bond instead of the physical interfaces. One way to achieve this is to create EoIP tunnels on each physical interface, but that creates a huge overhead and will reduce overall throughput. You should create a VLAN interface on top of each physical interface instead. This creates a much smaller overhead and will not impact overall performance noticeably. Here is an example of how **R1** and **R2** should be reconfigured:
+不应使用间接链路连接 bonding 接口，但仍可以设法变通。该变通方案的核心思路是找到一种方法，绕过通过 bonding 接口发出的数据包。强制数据包不通过 bonding 接口发出有多种方式，但本质上解决方案都是在物理接口之上创建新的接口，并将这些新建接口而非物理接口加入 bond。实现这一点的一种方式是在每个物理接口上创建 EoIP 隧道，但这样做开销巨大，会降低整体吞吐量。你应当在每个物理接口之上创建 VLAN 接口。这样做开销小得多，并且不会明显影响整体性能。以下是 **R1** 和 **R2** 应如何重新配置的示例：
 
 ```ros
 /interface/vlan
@@ -818,58 +819,58 @@ add address=192.168.11.X/24 interface=ether1
 add address=192.168.22.X/24 interface=ether2
 ```
 
-**AP1** and **ST1** only need updated IP addresses to the correct subnet:
+**AP1** 和 **ST1** 只需将 IP 地址更新为正确的子网：
 
 ```ros
 /ip/address
 add address=192.168.11.X/24 interface=bridge1
 ```
 
-The same changes must be applied to **AP2** and **ST2** (make sure to use the correct subnet):
+必须对 **AP2** 和 **ST2** 做同样的修改（确保使用正确的子网）：
 
 ```ros
 /ip/address
 add address=192.168.22.X/24 interface=bridge1
 ```
 
-With this approach, you create the least overhead and the fewest configuration changes are required.
+采用这种方法，开销最小，所需的配置修改也最少。
 
 :::warning
-LACP (802.3ad) is not meant to be used in setups, where devices' bonding slaves are not directly connected, in this case, it is not recommended to use LACP if there are Wireless links between both routers. LACP requires both bonding slaves to be at the same link speeds, Wireless links can change their rates at any time, which will decrease overall performance and stability. Other bonding modes should be used instead.
+LACP（802.3ad）不适用于设备的 bonding 从属接口并非直连的部署场景；在这种情况下，如果两台路由器之间存在无线链路，则不建议使用 LACP。LACP 要求两个 bonding 从属接口的链路速率相同，而无线链路的速率可能随时变化，这会降低整体性能和稳定性。应改用其他 bonding 模式。
 :::
 
-## Bandwidth testing
+## 带宽测试 {#bandwidth-testing}
 
 ---
 
-Consider the following scenario: you set up a link between two devices. This can be any link, an Ethernet cable, a wireless link, a tunnel or any other connection. You decide that you want to test the link's bandwidth, but for convenience reasons, you decide to start testing the link with the same devices that are running the link.
+考虑以下场景：在两台设备之间建立链路。该链路可以是任意类型的链路，例如以太网线缆、无线链路、隧道或其他连接。你决定测试该链路的带宽，但为了方便，决定直接使用运行该链路的设备开始测试。
 
 ![Bad Bandwidth Setup](/img/590e348e86dd552a.webp)
 
-### Problem {#problem-15}
+### 问题 {#problem-15}
 
-As soon as you start [Bandwidth test](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) or [Traffic generator](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) you notice that the throughput is much smaller than expected. For very powerful routers, which should be able to forward many Gigabits per second (Gbps), you notice that only a few Gigabits per second get forwarded. The reason why this is happening is because of the testing method you are using. You should never test throughput on a router while using the same router for generating traffic because you are adding an additional load on the CPU that reduces the total throughput.
+启动 [Bandwidth test](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) 或 [Traffic generator](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) 后，你会发现吞吐量远低于预期。对于性能强劲、本应能够转发数 Gbps 的路由器，你却只看到几 Gbps 的转发量。出现这一现象的原因在于你所使用的测试方法。切勿在同一台路由器上既生成流量又测试吞吐量，因为这会额外增加 CPU 负载，从而降低总吞吐量。
 
-### Symptoms {#symptoms-15}
+### 症状 {#symptoms-15}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- Low throughput.
-- High CPU usage.
+- 吞吐量低。
+- CPU 占用率高。
 
-### Solution {#solution-15}
+### 解决方案 {#solution-15}
 
-Use a proper testing method. Don't use Bandwidth-test to test large capacity links and don't run any tool that generates traffic on the same device you are testing. Design your network properly so you can attach devices that will generate and receive traffic on both ends. If you are familiar with **Iperf**, then this concept should be clear. Remember that in the real world, a router or a switch does not generate large amounts of traffic (at least it shouldn't, otherwise, it might indicate an existing security issue), a server/client generates the traffic while a router/switch forwards the traffic (and does some manipulations to the traffic in appropriate cases).
+采用合适的测试方法。不要使用 Bandwidth-test 测试大容量链路，也不要在被测设备上运行任何会产生流量的工具。合理设计网络，以便在两端接入能够产生和接收流量的设备。如果你熟悉 **Iperf**，那么这个概念应该很清晰。请记住，在实际环境中，路由器或交换机不会产生大量流量（至少不应如此，否则可能表明存在已有的安全问题），流量由服务器/客户端产生，而路由器/交换机负责转发流量（并在适当情况下对流量进行处理）。
 
 ![Good Bandwidth Setup](/img/94426a9891add21a.webp)
 
-## Bridge split-horizon usage
+## 网桥 split-horizon 用法 {#bridge-split-horizon-usage}
 
 ---
 
-Consider the following scenario: you have a bridge and you need to isolate certain bridge ports from each other. There are options to use a built-in switch chip to isolate certain ports on certain switch chips, you can use bridge firewall rules to prevent certain ports from being able to send any traffic to other ports, you can isolate ports in a PVLAN type of setup using port isolation, but there is also a software-based solution to use bridge split-horizon (which disables hardware offloading on all switch chips).
+设想以下场景：你有一个网桥，并且需要将某些网桥端口彼此隔离。可以选择使用内置交换芯片来隔离某些交换芯片上的特定端口；可以使用网桥防火墙规则阻止某些端口向其他端口发送任何流量；可以在 PVLAN 类型的设置中使用端口隔离来隔离端口；此外，还有一种基于软件的解决方案，即使用网桥 split-horizon（这会禁用所有交换芯片上的硬件卸载）。
 
-### Configuration {#configuration-15}
+### 配置 {#configuration-15}
 
 ```ros
 /interface/bridge
@@ -881,19 +882,19 @@ add bridge=bridge1 horizon=3 hw=no interface=ether3
 add bridge=bridge1 horizon=4 hw=no interface=ether4
 ```
 
-### Problem {#problem-16}
+### 问题 {#problem-16}
 
-After setting the bridge split-horizon on each port, you start to notice that ports are still able to send data to each other. The reason for this is the misuse of bridge split-horizon. A bridge port is only not able to communicate with ports that are in the same horizon, for example, horizon=1 is not able to communicate with horizon=1, but is able to communicate with horizon=2, horizon=3, and so on.
+在每个端口上设置 bridge split-horizon 后，你会发现端口之间仍然能够相互发送数据。原因在于 bridge split-horizon 使用不当。网桥端口仅无法与处于同一 horizon 的端口通信；例如，horizon=1 无法与 horizon=1 通信，但可以与 horizon=2、horizon=3 等通信。
 
-### Symptoms {#symptoms-16}
+### 症状 {#symptoms-16}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- Traffic is being forwarded on different bridge split-horizons.
+流量正在不同的网桥 split-horizon 上转发。
 
-### Solution {#solution-16}
+### 解决方案 {#solution-16}
 
-Set a proper value as the bridge split-horizon. In case you want to isolate ports from each other (a common scenario for PPPoE setups) and each port is only able to communicate with the bridge itself, then all ports must be in the same bridge split-horizon.
+为 bridge split-horizon 设置合适的值。如果需要将各端口相互隔离（这是 PPPoE 场景中的常见需求），并且每个端口只能与网桥本身通信，那么所有端口必须处于同一个 bridge split-horizon。
 
 ```ros
 /interface/bridge/port
@@ -901,30 +902,30 @@ set [f] horizon=1
 ```
 
 :::warning
-Setting all bridge ports in the same bridge split-horizon will result in traffic only being able to reach the bridge interface itself, then packets can only be routed. This is useful when you want other devices to filter out certain traffic. Similar behavior can be achieved using bridge filter rules.
+将同一网桥的所有网桥端口设置为相同的 split-horizon 值后，流量将只能到达网桥接口本身，随后数据包只能被路由。当您希望其他设备过滤掉特定流量时，此设置很有用。类似行为可通过网桥过滤规则实现。
 :::
 
-## Unsupported SFP modules
+## 不支持的 SFP 模块 {#unsupported-sfp-modules}
 
 ---
 
-Consider the following scenario: you have decided to use optical fiber cables to connect your devices together by using SFP or SFP+ optical modules, but for convenience reasons, you have decided to use SFP optical modules that were available.
+考虑以下场景：你已决定使用光纤线缆，通过 SFP 或 SFP+ 光模块将设备连接在一起，但为了方便，你决定使用现有的 SFP 光模块。
 
-### Problem {#problem-17}
+### 问题 {#problem-17}
 
-As soon as you configure your devices to have connectivity on the ports that are using these SFP optical modules, you might notice that the link is either working properly or experiencing random connectivity issues. There are many vendors that manufacture SFP optical modules, but not all vendors strictly follow SFP MSA, SFF, and IEEE 802.3 standards, which can lead to unpredictable compatibility issues, which is a very common issue when using not well-known or unsupported SFP optical modules in MikroTik devices.
+将设备配置为在使用这些 SFP 光模块的端口上具备连通性后，您可能会发现链路要么正常工作，要么出现随机的连接问题。生产 SFP 光模块的厂商很多，但并非所有厂商都严格遵循 SFP MSA、SFF 和 IEEE 802.3 标准，这可能导致不可预期的兼容性问题——在 MikroTik 设备中使用不知名或不受支持的 SFP 光模块时，这是非常常见的问题。
 
-### Symptoms {#symptoms-17}
+### 症状 {#symptoms-17}
 
-Below is a list of possible symptoms that might be a result of this kind of misconfiguration:
+以下是可能由这类错误配置引起的一些症状：
 
-- SFP interface does not link up.
-- Random packet drop.
-- Unstable link (flapping).
-- SFP module is not running after a reboot.
-- SFP module is not running after a power-cycle.
-- SFP module is running only on one side.
+- SFP 接口无法建立链路。
+- 随机丢包。
+- 链路不稳定（振荡）。
+- 重启后 SFP 模块不工作。
+- 断电重启后 SFP 模块不工作。
+- SFP 模块仅在单侧工作。
 
-### Solution {#solution-17}
+### 解决方案 {#solution-17}
 
-You should only use supported SFP modules. Always check the [SFP compatibility table](/docs/wired-connections/mikrotik-wired-interface-compatibility) if you are intending to use SFP modules manufactured by MikroTik. There are other SFP modules that do work with MikroTik devices as well. Check the [Supported peripherals table](/docs/hardware/peripherals#sfp-modules) to find other SFP modules that have been confirmed to work with MikroTik devices. Some unsupported modules might not be working properly at certain speeds and with auto-negotiation. You might want to try to disable it and manually set a link speed.
+请仅使用受支持的 SFP 模块。如果打算使用 MikroTik 制造的 SFP 模块，请务必查阅 [SFP 兼容性表](/docs/wired-connections/mikrotik-wired-interface-compatibility)。也有一些其他厂商的 SFP 模块可与 MikroTik 设备配合使用。请查阅 [受支持的外设表](/docs/hardware/peripherals#sfp-modules)，以找到其他已确认可与 MikroTik 设备配合使用的 SFP 模块。部分不受支持的模块在特定速率下以及启用自动协商时可能无法正常工作。可以尝试禁用自动协商并手动设置链路速率。

@@ -1,16 +1,17 @@
 ---
-title: "Switch Chip Features"
-description: 'This page introduces MikroTik RouterOS switch chip features, detailing supported functionalities like Port Switching and Mirroring across various models, along with limitations in bandwidth controls and VLAN configurations.'
+title: "交换芯片功能"
+description: "本页介绍 MikroTik RouterOS 的交换芯片功能，详述各型号所支持的 Port Switching 和 Mirroring 等功能，以及带宽控制和 VLAN 配置方面的限制。"
 tags:
   - 'switch-chip'
   - 'port-mirroring'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/switch-chip-features
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T15:33:58.663Z"
+translated_at: "2026-12-14T16:02:13.534Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "其他交换芯片功能"
 ---
 
 ---
@@ -588,10 +589,10 @@ add bridge=bridge1 interface=ether5 hw=yes
 ```
 
 :::warning
-By default, the bridge interface is configured with `protocol-mode` set to `rstp`. For some devices, this can disable hardware offloading because specific switch chips do not support this feature. See the [Bridge Hardware Offloading](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading) section with supported features.
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，由于特定交换芯片不支持该功能，此设置可能会禁用硬件加速。请参阅 [网桥硬件加速](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading) 章节了解支持的功能。
 :::
 
-Add VLAN table entries to allow frames with specific VLAN IDs between ports:
+添加 VLAN 表项，以允许带有特定 VLAN ID 的帧在端口之间传输：
 
 ```ros
 /interface/ethernet/switch/vlan
@@ -600,7 +601,7 @@ add ports=ether2,ether4 switch=switch1 vlan-id=300
 add ports=ether2,ether5 switch=switch1 vlan-id=400
 ```
 
-Assign `vlan-mode` and `vlan-header` mode for each port and also `default-vlan-id` on ingress for each access port:
+为每个端口设置 `vlan-mode` 和 `vlan-header` 模式，并为每个接入端口设置入方向的 `default-vlan-id`：
 
 ```ros
 /interface/ethernet/switch/port
@@ -610,22 +611,22 @@ set ether4 vlan-mode=secure vlan-header=always-strip default-vlan-id=300
 set ether5 vlan-mode=secure vlan-header=always-strip default-vlan-id=400
 ```
 
-- Setting `vlan-mode=secure` ensures strict use of the VLAN table.
-- Setting `vlan-header=always-strip` for access ports removes the VLAN header from the frame when it leaves the switch chip.
-- Setting `vlan-header=add-if-missing` for trunk port adds VLAN header to untagged frames.
-- `default-vlan-id` specifies what VLAN ID is added for untagged ingress traffic of the access port.
+- 设置 `vlan-mode=secure` 可确保严格使用 VLAN 表。
+- 为接入端口设置 `vlan-header=always-strip` 后，当帧离开交换芯片时会移除 VLAN 标签。
+- 为中继端口设置 `vlan-header=add-if-missing` 后，会为未打标签的帧添加 VLAN 标签。
+- `default-vlan-id` 指定为接入端口的未打标签入站流量添加哪个 VLAN ID。
 
 :::warning
-On **QCA8337** and **Atheros8327** switch chips, a default `vlan-header=leave-as-is` property should be used. The switch chip will determine which ports are access ports by using the `default-vlan-id` property. The `default-vlan-id` should only be used on access/hybrid ports to specify which VLAN the untagged ingress traffic is assigned to.
+在 **QCA8337** 和 **Atheros8327** 交换芯片上，应使用默认的 `vlan-header=leave-as-is` 属性。交换芯片将通过 `default-vlan-id` 属性确定哪些端口是接入端口。`default-vlan-id` 仅应在接入/混合端口上使用，以指定未打标签的入站流量分配到哪个 VLAN。
 :::
 
-### VLAN Example 2 (Trunk and Hybrid Ports)
+### VLAN 示例 2（中继端口和混合端口） {#vlan-example-2-trunk-and-hybrid-ports}
 
-VLAN Hybrid ports can forward both tagged and untagged traffic. This configuration is supported only by some Gigabit switch chips (**QCA8337, Atheros8327**).
+VLAN Hybrid 端口可同时转发 tagged 和 untagged 流量。该配置仅受部分千兆交换机芯片（**QCA8337, Atheros8327**）支持。
 
 ![Hybrid Ports](/img/238fa201dac1535f.webp)
 
-Switch together the required ports:
+将所需端口组合到同一交换机中：
 
 ```ros
 /interface/bridge
@@ -638,10 +639,10 @@ add bridge=bridge1 interface=ether5 hw=yes
 ```
 
 :::warning
-By default, the bridge interface is configured with `protocol-mode` set to `rstp`. For some devices, this can disable hardware offloading because specific switch chips do not support this feature. See the [Bridge Hardware Offloading](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading) section with supported features.
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，这可能会禁用硬件卸载，因为特定交换机芯片不支持该功能。有关支持的功能，请参阅 [网桥硬件卸载](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading) 章节。
 :::
 
-Add VLAN table entries to allow frames with specific VLAN IDs between ports.
+添加 VLAN 表条目，以允许带有特定 VLAN ID 的帧在端口之间通过。
 
 ```ros
 /interface/ethernet/switch/vlan
@@ -650,7 +651,7 @@ add ports=ether2,ether3,ether4,ether5 switch=switch1 vlan-id=300
 add ports=ether2,ether3,ether4,ether5 switch=switch1 vlan-id=400
 ```
 
-In the switch port menu set `vlan-mode` on all ports and also `default-vlan-id` on planned hybrid ports:
+在 switch port 菜单中，为所有端口设置 `vlan-mode`，同时为计划用作 hybrid 的端口设置 `default-vlan-id`：
 
 ```ros
 /interface/ethernet/switch/port
@@ -660,13 +661,13 @@ set ether4 vlan-mode=secure vlan-header=leave-as-is default-vlan-id=300
 set ether5 vlan-mode=secure vlan-header=leave-as-is default-vlan-id=400
 ```
 
-- `vlan-mode=secure` will ensure strict use of the VLAN table.
-- `default-vlan-id` will define VLAN for untagged ingress traffic on the port.
-- In QCA8337 and Atheros8327 chips when `vlan-mode=secure` is used, it ignores switch port `vlan-header` options. VLAN table entries handle all the egress tagging/untagging and work as `vlan-header=leave-as-is` on all ports. It means what comes in tagged, goes out tagged as well, only `default-vlan-id` frames are untagged at the egress port.
+- `vlan-mode=secure` 可确保严格使用 VLAN 表。
+- `default-vlan-id` 用于定义端口上未标记入站流量的 VLAN。
+- 在 QCA8337 和 Atheros8327 芯片中，使用 `vlan-mode=secure` 时会忽略交换机端口的 `vlan-header` 选项。VLAN 表条目负责所有出站流量的 VLAN 标记/取消标记，并在所有端口上等同于 `vlan-header=leave-as-is`。这意味着带标记进入的流量也会带标记发出，只有 `default-vlan-id` 帧在出站端口上不带标记。
 
-### Management access configuration
+### 管理访问配置 {#management-access-configuration}
 
-In these examples, there will be shown examples for multiple scenarios, but each of these scenarios requires you to have switched ports. Below you can find how to switch multiple ports:
+以下示例展示了多种场景，但每种场景都要求已配置交换端口。下面介绍如何配置多个交换端口：
 
 ```ros
 /interface/bridge
@@ -677,10 +678,10 @@ add interface=ether2 bridge=bridge1 hw=yes
 ```
 
 :::warning
-By default, the bridge interface is configured with `protocol-mode` set to `rstp`. For some devices, this can disable hardware offloading because specific switch chips do not support this feature. See the [Bridge Hardware Offloading](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading) section with supported features.
+默认情况下，网桥接口的 `protocol-mode` 设置为 `rstp`。对于某些设备，这可能导致硬件卸载被禁用，因为特定交换芯片不支持该功能。请参阅 [网桥硬件卸载](/docs/bridging-and-switching/switch-chip-features#bridge-hardware-offloading) 一节，了解支持的功能。
 :::
 
-In these examples, it will be assumed that **ether1** is the trunk port and **ether2** is the access port, for configuration as follows:
+在这些示例中，假定 **ether1** 为 trunk 端口，**ether2** 为 access 端口，配置如下：
 
 ```ros
 /interface/ethernet/switch/port
@@ -692,7 +693,7 @@ add ports=ether1,ether2,switch1-cpu switch=switch1 vlan-id=100
 
 #### Tagged
 
-To make the device accessible only from a certain VLAN, you need to create a new VLAN interface on the bridge interface and assign an IP address to it:
+若要使设备只能从特定 VLAN 访问，需要在网桥接口上创建新的 VLAN 接口，并为其分配 IP 地址：
 
 ```ros
 /interface/vlan
@@ -701,7 +702,7 @@ add name=MGMT vlan-id=99 interface=bridge1
 add address=192.168.99.1/24 interface=MGMT
 ```
 
-Specify from which interfaces it is allowed to access the device:
+指定允许从哪些接口访问设备：
 
 ```ros
 /interface/ethernet/switch/vlan
@@ -709,10 +710,10 @@ add ports=ether1,switch1-cpu switch=switch1 vlan-id=99
 ```
 
 :::warning
-Only specify trunk ports in this VLAN table entry. It is not possible to allow access to the CPU with tagged traffic through an access port since the access port will tag all ingress traffic with the specified `default-vlan-id` value.
+在此 VLAN 表项中仅指定 trunk 端口。无法通过 access 端口允许带标签的流量访问 CPU，因为 access 端口会使用指定的 `default-vlan-id` 值为所有入站流量打上标签。
 :::
 
-When the VLAN table is configured, you can enable `vlan-mode=secure` to limit access to the CPU:
+配置 VLAN 表后，可以启用 `vlan-mode=secure` 来限制对 CPU 的访问：
 
 ```ros
 /interface/ethernet/switch/port
@@ -723,7 +724,7 @@ set switch1-cpu vlan-header=leave-as-is vlan-mode=secure
 
 #### Untagged
 
-To make the device accessible from the access port, create a VLAN interface with the same VLAN ID as set in `default-vlan-id`, for example, VLAN 100, and add an IP address to it:
+要使设备可从 access 端口访问，请创建一个 VLAN 接口，其 VLAN ID 与 `default-vlan-id` 中设置的值相同（例如 VLAN 100），并为其添加 IP 地址：
 
 ```ros
 /interface/vlan
@@ -732,7 +733,7 @@ add name=VLAN100 vlan-id=100 interface=bridge1
 add address=192.168.100.1/24 interface=VLAN100
 ```
 
-Specify which access (untagged) ports are allowed to access the CPU:
+指定允许访问 CPU 的 access（untagged）端口：
 
 ```ros
 /interface/ethernet/switch/vlan
@@ -740,10 +741,10 @@ add ports=ether1,ether2,switch1-cpu switch=switch1 vlan-id=100
 ```
 
 :::danger
-Most commonly an access (untagged) port is accompanied by a trunk (tagged) port. In case of untagged access to the CPU, you are forced to specify both the access port and the trunk port. This gives access to the CPU from the trunk port as well. This is not always desired and a Firewall might be required on top of VLAN filtering.
+最常见的情况是 access（untagged）端口伴随一个 trunk（tagged）端口。在对 CPU 进行 untagged 访问时，必须同时指定 access 端口和 trunk 端口。这样也会从 trunk 端口获得对 CPU 的访问权限。这并非总是所需，可能需要在 VLAN filtering 之上配置 Firewall。
 :::
 
-When the VLAN table is configured, you can enable `vlan-mode=secure` to limit access to the CPU:
+配置 VLAN 表后，可以启用 `vlan-mode=secure` 来限制对 CPU 的访问：
 
 ```ros
 /interface/ethernet/switch/port
@@ -753,26 +754,26 @@ set switch1-cpu vlan-header=leave-as-is vlan-mode=secure
 ```
 
 :::warning
-To set up the management port using untagged traffic on a device with the **Atheros7240** switch chip, you will need to set `vlan-header=add-if-missing` for the CPU port.
+要在使用 **Atheros7240** 交换芯片的设备上通过未标记流量设置管理端口，需要为 CPU 端口设置 `vlan-header=add-if-missing`。
 :::
 
-#### Untagged from tagged port
+#### 从带标签端口使用未标记流量 {#untagged-from-tagged-port}
 
-It is possible to allow access to the device from the trunk (tagged) port with untagged traffic. To do so, assign an IP address to the bridge interface:
+可以通过未标记流量从 trunk（带标签）端口访问设备。为此，请为网桥接口分配 IP 地址：
 
 ```ros
 /ip/address
 add address=10.0.0.1/24 interface=bridge1
 ```
 
-Specify which ports are allowed to access the CPU. Use the `vlan-id` that is used in `default-vlan-id` for switch-cpu and trunk ports, by default it is set to 0 or 1.
+指定允许访问 CPU 的端口。对于 switch-cpu 和 trunk 端口，请使用 `default-vlan-id` 中所用的 `vlan-id`；默认情况下，该值设置为 0 或 1。
 
 ```ros
 /interface/ethernet/switch/vlan
 add ports=ether1,switch1-cpu switch=switch1 vlan-id=1
 ```
 
-When the VLAN table is configured, you can enable `vlan-mode=secure` to limit access to the CPU:
+配置 VLAN 表后，可以启用 `vlan-mode=secure` 来限制对 CPU 的访问：
 
 ```ros
 /interface/ethernet/switch/port
@@ -781,16 +782,16 @@ set switch1-cpu default-vlan-id=1 vlan-header=leave-as-is vlan-mode=secure
 ```
 
 :::warning
-This configuration example is not possible for devices with the **Atheros8316** and **Atheros7240** switch chips. For devices with **QCA8337** and **Atheros8327** switch chips, it is possible to use any other `default-vlan-id` as long as it stays the same on switch-cpu and trunk ports. For devices with **Atheros8227** switch chip, only `default-vlan-id=0` can be used and the trunk port must use `vlan-header=leave-as-is`.
+此配置示例不适用于配备 **Atheros8316** 和 **Atheros7240** 交换芯片的设备。对于配备 **QCA8337** 和 **Atheros8327** 交换芯片的设备，可以使用任何其他 `default-vlan-id`，只要它在 switch-cpu 和 trunk 端口上保持一致。对于配备 **Atheros8227** 交换芯片的设备，只能使用 `default-vlan-id=0`，并且 trunk 端口必须使用 `vlan-header=leave-as-is`。
 :::
 
-### Inter-VLAN routing
+### VLAN 间路由 {#inter-vlan-routing}
 
-Many MikroTik devices come with a built-in switch chip that can be used to greatly improve overall throughput when configured properly. Devices with a switch chip can be used as a router and a switch at the same time. This gives you the possibility to use a single device instead of multiple devices for your network.
+许多 MikroTik 设备内置交换芯片，配置得当可大幅提升整体吞吐量。配备交换芯片的设备可同时用作路由器和交换机。这样，你的网络便可使用单台设备，而无需使用多台设备。
 
 ![Switch Router](/img/b6d5d8808c9eda44.webp)
 
-For this type of setup to work, you must switch all required ports together
+要使此类配置生效，必须将所有必需的端口放在同一个交换机组中
 
 ```ros
 /interface/bridge
@@ -800,7 +801,7 @@ add bridge=bridge1 interface=ether2 hw=yes
 add bridge=bridge1 interface=ether3 hw=yes
 ```
 
-Create a VLAN interface for each VLAN ID and assign an IP address to it:
+为每个 VLAN ID 创建 VLAN 接口，并为其分配 IP 地址：
 
 ```ros
 /interface/vlan
@@ -811,7 +812,7 @@ add address=192.168.10.1/24 interface=VLAN10
 add address=192.168.20.1/24 interface=VLAN20
 ```
 
-Setup a DHCP Server for each VLAN:
+为每个 VLAN 设置 DHCP Server：
 
 ```ros
 /ip/pool
@@ -825,14 +826,14 @@ add address=192.168.10.0/24 dns-server=8.8.8.8 gateway=192.168.10.1
 add address=192.168.20.0/24 dns-server=8.8.8.8 gateway=192.168.20.1
 ```
 
-Enable NAT on the device:
+在设备上启用 NAT：
 
 ```ros
 /ip/firewall/nat
 add action=masquerade chain=srcnat out-interface=ether1
 ```
 
-Add each port to the VLAN table and allow these ports to access the CPU to make DHCP and routing work:
+将每个端口添加到 VLAN 表中，并允许这些端口访问 CPU，以使 DHCP 和路由正常工作：
 
 ```ros
 /interface/ethernet/switch/vlan
@@ -840,7 +841,7 @@ add independent-learning=yes ports=ether2,switch1-cpu switch=switch1 vlan-id=10
 add independent-learning=yes ports=ether3,switch1-cpu switch=switch1 vlan-id=20
 ```
 
-Specify each port to be an access port, and enable secure VLAN mode on each port and on the switch1-cpu port:
+将每个端口指定为 access 端口，并在每个端口以及 switch1-cpu 端口上启用 secure VLAN 模式：
 
 ```ros
 /interface/ethernet/switch/port
@@ -850,10 +851,10 @@ set switch1-cpu vlan-mode=secure
 ```
 
 :::warning
-On **QCA8337** and **Atheros8327** switch chips, a default `vlan-header=leave-as-is` property should be used. The switch chip will determine which ports are access ports by using the `default-vlan-id` property. The `default-vlan-id` should only be used on access/hybrid ports to specify which VLAN the untagged ingress traffic is assigned to.
+在 **QCA8337** 和 **Atheros8327** 交换芯片上，应使用默认的 `vlan-header=leave-as-is` 属性。交换芯片将通过 `default-vlan-id` 属性确定哪些端口是接入端口。`default-vlan-id` 仅应在接入/混合端口上使用，以指定未打标签的入站流量分配到哪个 VLAN。
 :::
 
-If your device has a switch rule table, then you can limit access between VLANs on a hardware level. As soon as you add an IP address on the VLAN interface, you enable inter-VLAN routing, but this can be limited on a hardware level while preserving DHCP Server and other router-related services. To do so, use these ACL rules. With this type of configuration, you can achieve isolated port groups using VLANs.
+如果设备具有交换机规则表，就可以在硬件层面限制 VLAN 之间的访问。一旦在 VLAN 接口上添加 IP 地址，就会启用 VLAN 间路由，但可以在保留 DHCP Server 和其他路由器相关服务的同时，在硬件层面加以限制。为此，请使用以下 ACL 规则。通过此类配置，可以使用 VLAN 实现隔离的端口组。
 
 ```ros
 /interface/ethernet/switch/rule
@@ -861,7 +862,7 @@ add dst-address=192.168.20.0/24 new-dst-ports="" ports=ether2 switch=switch1
 add dst-address=192.168.10.0/24 new-dst-ports="" ports=ether3 switch=switch1
 ```
 
-## See also
+## 另请参阅 {#see-also}
 
 - [Switch Router](/docs/bridging-and-switching/switch-chip-features#inter-vlan-routing)
 - [Basic VLAN Switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching)
