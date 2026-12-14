@@ -159,6 +159,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "IPsec",
+   "original": "IPsec",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "IS-IS",
    "original": "IS-IS",
    "reason": "model-kept-proper-noun"
@@ -309,8 +314,18 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "PPPoE",
+   "original": "PPPoE",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "PPTP",
    "original": "PPTP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "PWR Line",
+   "original": "PWR Line",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -521,6 +536,16 @@
   {
    "key": "WinBox",
    "original": "WinBox",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "WireGuard",
+   "original": "WireGuard",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "ZeroTier",
+   "original": "ZeroTier",
    "reason": "model-kept-proper-noun"
   },
   {

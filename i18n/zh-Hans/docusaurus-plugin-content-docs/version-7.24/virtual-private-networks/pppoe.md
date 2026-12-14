@@ -1,13 +1,13 @@
 ---
 title: "PPPoE"
-description: 'PPPoE enables IPv6 prefix delegation over PPP and MLPPP across Ethernet links, supporting both client-to-server and server-to-client configurations. It operates in discovery and session phases, with LCP/CHAP authentication and IPCP for IP address assignment. MTU considerations ensure proper encapsulation, while client properties like authentication methods and demand dialing enhance flexibility.'
+description: "PPPoE 可在以太网链路上通过 PPP 和 MLPPP 实现 IPv6 前缀委派，支持客户端到服务器和服务器到客户端两种配置。它运行于发现阶段和会话阶段，采用 LCP/CHAP 认证，并通过 IPCP 分配 IP 地址。考虑 MTU 可确保封装正确，而认证方法、按需拨号等客户端属性可提升灵活性。"
 tags:
   - 'pppoe'
   - 'discovery-phase'
   - 'mtu'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/pppoe
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T03:30:40.001Z"
+translated_at: "2026-12-14T04:00:57.402Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -174,14 +174,14 @@ PPPoE 服务器（访问集中器）可为每个接口支持多个服务器，�
 指定 MRRU 意味着在单条链路上启用 MP（Multilink PPP）。该协议用于将大数据包拆分为较小的数据包。MRRU 固定为 1614。该设置有助于克服 PathMTU 发现失败的问题。MP 设置应在两端对等体上均启用。
 
 :::warning
-The default *keepalive-timeout* value of 10s is OK in most cases. If you set it to 0, the router will not disconnect clients until they explicitly log out or the router is restarted. To resolve this problem, the one-session-per-host property can be used.
+*keepalive-timeout* 的默认值 10s 在大多数情况下没有问题。如果将其设为 0，路由器将不会断开客户端，除非客户端显式注销或路由器重启。要解决此问题，可以使用 one-session-per-host 属性。
 :::
 
-## Quick Example
+## 快速示例 {#quick-example}
 
-### PPPoE Client {#pppoe-client-1}
+### PPPoE 客户端 {#pppoe-client-1}
 
-To configure MikroTik RouterOS to be a PPPoE client, just add a PPPoE-client with the following parameters as in the example:
+要将 MikroTik RouterOS 配置为 PPPoE 客户端，只需按示例添加一个 PPPoE-client 并设置以下参数：
 
 ```ros
 [admin@MikroTik] > interface pppoe-client add interface=ether2 password=StrongPass service-name=pppoeservice name=PPPoE-Out disabled=no user=MT-User
@@ -192,14 +192,14 @@ Flags: X - disabled, I - invalid, R - running
       add-default-route=no dial-on-demand=no use-peer-dns=no allow=pap,chap,mschap1,mschap2
 ```
 
-### PPPoE Server {#pppoe-server-1}
+### PPPoE 服务器 {#pppoe-server-1}
 
-To configure MikroTik RouterOS to be an Access Concentrator (PPPoE Server):
+要将 MikroTik RouterOS 配置为接入集中器（PPPoE 服务器）：
 
-- add an IP address pool for the clients from 10.0.0.2-10.0.0.5.
-- add a PPP profile.
-- add a PPP secret (username/password).
-- add the PPPoE server itself.
+- 为客户端添加 IP 地址池，范围为 10.0.0.2-10.0.0.5。
+- 添加 PPP 配置文件。
+- 添加 PPP 密钥（用户名/密码）。
+- 添加 PPPoE 服务器本身。
 
 ```ros
 [admin@MikroTik] > /ip/pool
@@ -212,6 +212,6 @@ add name=MT-User password=StrongPass profile=for-pppoe service=pppoe
 add default-profile=for-pppoe disabled=no interface=ether3 service-name=pppoeservice
 ```
 
-## Notes
+## 备注 {#notes}
 
-It's not recommended to use a large amount of pppoe-clients on one device.
+不建议在一台设备上使用大量 pppoe-clients。

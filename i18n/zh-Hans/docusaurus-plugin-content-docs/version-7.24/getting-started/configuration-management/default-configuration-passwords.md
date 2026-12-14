@@ -4,7 +4,7 @@ description: "查找刚出厂或完全重置后的 MikroTik RouterOS 设备的�
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management/default-configuration-passwords
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "默认配置密码"
-translated_at: "2026-12-14T03:30:40.001Z"
+translated_at: "2026-12-14T04:00:57.402Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

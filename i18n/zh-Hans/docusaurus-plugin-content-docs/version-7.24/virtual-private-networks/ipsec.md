@@ -1,13 +1,13 @@
 ---
 title: "IPsec"
-description: 'This section covers IPsec examples and integrations. Use it to configure IKEv2, pre-shared-key and post-quantum key workflows, and third-party VPN connectivity.'
+description: "本节介绍 IPsec 示例与集成。可用于配置 IKEv2、预共享密钥和后量子密钥工作流程，以及第三方 VPN 连接。"
 tags:
   - 'ipsec'
   - 'ike'
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/ipsec
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T03:30:40.001Z"
+translated_at: "2026-12-14T04:00:57.402Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -918,37 +918,37 @@ add address=192.168.99.2 address-prefix-length=32 name=ike2-gre split-include=19
 add name=ike2-gre
 ```
 
-Now it is time to set up a new policy template that will match the remote peers' new dynamic address and the loopback address.
+现在设置新的策略模板，使其匹配远程对等体的新动态地址和环回地址。
 
 ```ros
 /ip/ipsec/policy
 add dst-address=192.168.99.2/32 group=ike2-gre proposal=ike2-gre src-address=192.168.99.1/32 template=yes
 ```
 
-The next step is to create a peer configuration that will listen to all IKEv2 requests. If you already have such an entry, you can skip this step.
+下一步是创建对等体配置，用于监听所有 IKEv2 请求。如果已有此类条目，可跳过此步骤。
 
 ```ros
 /ip/ipsec/peer
 add exchange-mode=ike2 name=ike2 passive=yes profile=ike2
 ```
 
-Lastly, set up an identity that will match our remote peer by pre-shared-key authentication with a specific secret.
+最后，设置一个身份，通过使用特定密钥的 pre-shared-key 认证来匹配远程对等体。
 
 ```ros
 /ip/ipsec/identity
 add generate-policy=port-strict mode-config=ike2-gre peer=ike2 policy-template-group=ike2-gre secret=test
 ```
 
-The server side is now configured and listening to all IKEv2 requests. Please make sure the firewall is not blocking the UDP/4500 port.
+服务器端现已配置完成，并正在监听所有 IKEv2 请求。请确保防火墙未阻止 UDP/4500 端口。
 
-The last step is to create the GRE interface itself. This can also be done later when an IPsec connection is established from the client-side.
+最后一步是创建 GRE 接口本身。也可以在之后从客户端建立 IPsec 连接时再进行此操作。
 
 ```ros
 /interface/gre
 add local-address=192.168.99.1 name=gre-tunnel1 remote-address=192.168.99.2
 ```
 
-Configure IP address and route to remote network through GRE interface.
+配置 IP 地址以及经由 GRE 接口到远程网络的路由。
 
 ```ros
 /ip/address
@@ -957,9 +957,9 @@ add address=172.16.1.1/30 interface=gre-tunnel1
 add dst-address=10.1.202.0/24 gateway=172.16.1.2
 ```
 
-#### Site 2 (client) configuration
+#### Site 2（客户端）配置 {#site-2-client-configuration}
 
-Similarly to server configuration, start off by creating a new Phase 1 profile and a Phase 2 proposal configuration. Since this site will be the initiator, we can use a more specific profile configuration to control which exact encryption parameters are used, just make sure they overlap with what is configured on the server-side.
+与服务器配置类似，首先创建新的阶段 1 配置文件和阶段 2 提议配置。由于此站点将作为发起方，可以使用更具体的配置文件配置来控制具体使用哪些加密参数，只需确保这些参数与服务器端配置的参数有重叠即可。
 
 ```ros
 /ip/ipsec/profile
@@ -968,42 +968,42 @@ add dh-group=ecp256 enc-algorithm=aes-256 name=ike2-gre
 add auth-algorithms=null enc-algorithms=aes-128-gcm name=ike2-gre pfs-group=none
 ```
 
-Next, create a new mode config entry with responder=no. This will make sure the peer requests IP and split-network configuration from the server.
+接下来，创建一个新的 mode config 条目，并设置 responder=no。这样可以确保对端向服务器请求 IP 和 split-network 配置。
 
 ```ros
 /ip/ipsec/mode-config
 add name=ike2-gre responder=no
 ```
 
-It is also advised to create a new policy group to separate this configuration from any existing or future IPsec configuration.
+还建议创建一个新的策略组，将此配置与任何现有或将来的 IPsec 配置隔离开。
 
 ```ros
 /ip/ipsec/policy/group
 add name=ike2-gre
 ```
 
-Create a new policy template on the client-side as well.
+同样在客户端侧创建一个新的策略模板。
 
 ```ros
 /ip/ipsec/policy
 add dst-address=192.168.99.1/32 group=ike2-gre proposal=ike2-gre src-address=192.168.99.2/32 template=yes
 ```
 
-Move on to peer configuration. Now we can specify the DNS name for the server under the address parameter. Obviously, you can use an IP address as well.
+接下来配置对端。现在可以在 address 参数下为服务器指定 DNS 名称。当然，也可以使用 IP 地址。
 
 ```ros
 /ip/ipsec/peer
 add address=n.mynetname.net exchange-mode=ike2 name=p1.ez profile=ike2-gre
 ```
 
-Lastly, create an identity for our newly created peers.
+最后，为新建的对等体创建身份。
 
 ```ros
 /ip/ipsec/identity
 add generate-policy=port-strict mode-config=ike2-gre peer=p1.ez policy-template-group=ike2-gre secret=test
 ```
 
-If everything was done properly, there should be a new dynamic policy present.
+如果一切操作正确，应会出现一条新的动态策略。
 
 ```ros
 /ip/ipsec/policy/print 
@@ -1016,14 +1016,14 @@ Flags: T - template, X - disabled, D - dynamic, I - invalid, A - active, * - def
 tunnel=yes sa-src-address=192.168.90.1 sa-dst-address=(current IP of n.mynetname.net) proposal=ike2-gre ph2-count=1 
 ```
 
-A secure tunnel is now established between both sites which will encrypt all traffic between 192.168.99.2 \<=> 192.168.99.1 addresses. We can use these addresses to create a GRE tunnel.
+现在两个站点之间已建立安全隧道，该隧道将加密 192.168.99.2 \<=> 192.168.99.1 地址之间的所有流量。可以使用这些地址创建 GRE 隧道。
 
 ```ros
 /interface/gre
 add local-address=192.168.99.2 name=gre-tunnel1 remote-address=192.168.99.1
 ```
 
-Configure an IP address and route to the remote network through the GRE interface.
+通过 GRE 接口配置 IP 地址和到远程网络的路由。
 
 ```ros
 /ip/address
@@ -1032,21 +1032,21 @@ add address=172.16.1.2/30 interface=gre-tunnel1
 add dst-address=10.1.101.0/24 gateway=172.16.1.1
 ```
 
-### Road Warrior setup using IKEv2 with RSA authentication
+### 使用 IKEv2 和 RSA 认证配置 Road Warrior {#road-warrior-setup-using-ikev2-with-rsa-authentication}
 
-This example explains how to establish a secure IPsec connection between a device connected to the Internet (road warrior client) and a device running RouterOS acting as a server.
+本示例说明如何在连接到互联网的设备（Road Warrior 客户端）与运行 RouterOS 并充当服务器的设备之间建立安全的 IPsec 连接。
 
 ![](/img/15261a1aca9285d4.webp)
 
-#### RouterOS server configuration
+#### RouterOS 服务器配置 {#routeros-server-configuration}
 
-Before configuring IPsec, it is required to set up certificates. It is possible to use a separate Certificate Authority for certificate management; however, in this example, self-signed certificates are generated in the RouterOS System/Certificates menu. Some certificate requirements should be met to connect various devices to the server:
+在配置 IPsec 之前，需要先设置证书。可以使用单独的证书颁发机构来管理证书；但在本示例中，自签名证书是在 RouterOS 的 System/Certificates 菜单中生成的。要将各种设备连接到服务器，应满足一些证书要求：
 
-- Common name should contain IP or DNS name of the server.
-- SAN (subject alternative name) should have IP or DNS name of the server.
-- EKU (extended key usage) tls-server and tls-client are required.
+- Common name 中应包含服务器的 IP 或 DNS 名称。
+- SAN（subject alternative name）中应包含服务器的 IP 或 DNS 名称。
+- EKU（extended key usage）需要包含 tls-server 和 tls-client。
 
-Considering all requirements above, generate CA and server certificates:
+综合考虑上述所有要求，生成 CA 和服务器证书：
 
 ```ros
 /certificate
@@ -1056,7 +1056,7 @@ add common-name=2.2.2.2 subject-alt-name=IP:2.2.2.2 key-usage=tls-server name=se
 sign server1 ca=ca
 ```
 
-Now that valid certificates are created on the router, add a new Phase 1 profile and Phase 2 proposal entries with pfs-group=none:
+现在路由器上已创建有效证书，接下来添加新的 Phase 1 profile 和 Phase 2 proposal 条目，并设置 pfs-group=none：
 
 ```ros
 /ip/ipsec/profile
@@ -1065,7 +1065,7 @@ add name=ike2
 add name=ike2 pfs-group=none
 ```
 
-Mode config is used for address distribution from IP/Pools:
+Mode config 用于从 IP/Pools 分配地址：
 
 ```ros
 /ip/pool
@@ -1074,7 +1074,7 @@ add name=ike2-pool ranges=192.168.77.2-192.168.77.254
 add address-pool=ike2-pool address-prefix-length=32 name=ike2-conf
 ```
 
-Since the policy template must be adjusted to allow only specific network policies, it is advised to create a separate policy group and template.
+由于必须调整策略模板以仅允许特定的网络策略，建议创建单独的策略组和模板。
 
 ```ros
 /ip/ipsec/policy/group
@@ -1083,16 +1083,16 @@ add name=ike2-policies
 add dst-address=192.168.77.0/24 group=ike2-policies proposal=ike2 src-address=0.0.0.0/0 template=yes
 ```
 
-Create a new IPsec peer entry that will listen to all incoming IKEv2 requests.
+创建一个新的 IPsec 对等体条目，用于监听所有传入的 IKEv2 请求。
 
 ```ros
 /ip/ipsec/peer
 add exchange-mode=ike2 name=ike2 passive=yes profile=ike2
 ```
 
-##### Identity configuration
+##### Identity 配置 {#identity-configuration}
 
-The identity menu allows matching specific remote peers and assign different configurations for each one of them. First, create a default identity that will accept all peers, but will verify the peer's identity with its certificate.
+Identity 菜单允许匹配特定的远程对等体，并为每个对等体分配不同的配置。首先，创建一个默认 identity，使其接受所有对等体，但会使用对等体的证书验证其身份。
 
 ```ros
 /ip/ipsec/identity
@@ -1100,42 +1100,42 @@ add auth-method=digital-signature certificate=server1 generate-policy=port-stric
 ```
 
 :::warning
-If the peer's ID (ID\_i) does not match the certificate it sends, the identity lookup will fail. See remote-id in the identities section.
+如果对端的 ID（ID\_i）与其发送的证书不匹配，身份查找将失败。请参阅 identities 部分中的 remote-id。
 :::
 
-For example, we want to assign a different mode config for user "A", who uses certificate "rw-client1" to authenticate itself to the server. First of all, make sure a new mode config is created and ready to be applied to the specific user.
+例如，需要为用户“A”分配不同的 mode config，该用户使用证书“rw-client1”向服务器验证自身身份。首先，请确保已创建新的 mode config，并已准备好将其应用到该特定用户。
 
 ```ros
 /ip/ipsec/mode-config
 add address=192.168.66.2 address-prefix-length=32 name=usr_A split-include=192.168.55.0/24 system-dns=no
 ```
 
-It is possible to apply this configuration for user "A" by using the match-by=certificate parameter and specifying his certificate with remote-certificate.
+使用 match-by=certificate 参数并通过 remote-certificate 指定其证书，即可为用户“A”应用此配置。
 
 ```ros
 /ip/ipsec/identity
 add auth-method=digital-signature certificate=server1 generate-policy=port-strict match-by=certificate mode-config=usr_A peer=ike2 policy-template-group=ike2-policies remote-certificate=rw-client1
 ```
 
-##### (Optional) Split tunnel configuration
+##### （可选）拆分隧道配置 {#optional-split-tunnel-configuration}
 
-Split tunneling is a method that allows road warrior clients to only access a specific secured network and at the same time send the rest of the traffic based on their internal routing table (as opposed to sending all traffic over the tunnel). To configure split tunneling, changes to mode config parameters are needed.
+拆分隧道是一种方法，允许 road warrior 客户端仅访问特定的受保护网络，同时根据其内部路由表发送其余流量（而不是通过隧道发送所有流量）。要配置拆分隧道，需要更改 mode config 参数。
 
-For example, we will allow our road warrior clients to only access the 10.5.8.0/24 network.
+例如，仅允许 road warrior 客户端访问 10.5.8.0/24 网络。
 
 ```ros
 /ip/ipsec/mode-conf
 set [find name="rw-conf"] split-include=10.5.8.0/24
 ```
 
-It is also possible to send a specific DNS server for the client to use. By default, system-dns=yes is used, which sends DNS servers that are configured on the router itself in IP/DNS. We can force the client to use a different DNS server by using the static-dns parameter.
+也可以为客户端指定要使用的特定 DNS 服务器。默认使用 system-dns=yes，即发送路由器自身在 IP/DNS 中配置的 DNS 服务器。通过 static-dns 参数，可以强制客户端使用不同的 DNS 服务器。
 
 ```ros
 /ip/ipsec/mode-conf
 set [find name="rw-conf"] system-dns=no static-dns=10.5.8.1
 ```
 
-While it is possible to adjust the IPsec policy template to only allow road warrior clients to generate policies to the network configured by the split-include parameter, this can cause compatibility issues with different vendor implementations (see known limitations). Instead of adjusting the policy template, allow access to a secured network in the IP/Firewall/Filter and drop everything else.
+虽然可以调整 IPsec 策略模板，仅允许 road warrior 客户端生成指向 split-include 参数所配置网络的策略，但这可能导致与不同厂商实现之间的兼容性问题（请参阅已知限制）。与其调整策略模板，不如在 IP/Firewall/Filter 中允许访问受保护网络，并丢弃其他所有流量。
 
 ```ros
 /ip/firewall/filter
@@ -1143,12 +1143,12 @@ add action=drop chain=forward src-address=192.168.77.0/24 dst-address=!10.5.8.0/
 ```
 
 :::warning
-Split networking is not a security measure. The client (initiator) can still request a different Phase 2 traffic selector.
+分离网络并非安全措施。客户端（发起方）仍可请求不同的 Phase 2 流量选择器。
 :::
 
-##### Generating client certificates
+##### 生成客户端证书 {#generating-client-certificates}
 
-To generate a new certificate for the client and sign it with a previously created CA.
+为客户端生成新证书，并使用之前创建的 CA 对其进行签名。
 
 ```ros
 /certificate
@@ -1156,25 +1156,25 @@ add common-name=rw-client1 name=rw-client1 key-usage=tls-client
 sign rw-client1 ca=ca
 ```
 
-**PKCS12 format** is accepted by most client implementations, so when exporting the certificate, make sure PKCS12 is specified.
+**PKCS12 格式**受大多数客户端实现支持，因此导出证书时，请确保指定 PKCS12。
 
 ```ros
 /certificate
 export-certificate rw-client1 export-passphrase=1234567890 type=pkcs12
 ```
 
-A file named *cert\_export\_rw-client1.p12* is now located in the router's System/File section. This file should be securely transported to the client's device.
+名为 *cert\_export\_rw-client1.p12* 的文件现位于路由器的 System/File 菜单中。该文件应安全地传输到客户端设备。
 
-Typically a PKCS12 bundle also contains a CA certificate, but some vendors may not install this CA, so a self-signed CA certificate must be exported separately using PEM format.
+通常，PKCS12 捆绑包中还包含 CA 证书，但某些厂商可能不会安装该 CA，因此必须使用 PEM 格式单独导出自签名 CA 证书。
 
 ```ros
 /certificate
 export-certificate ca type=pem
 ```
 
-A file named *cert\_export\_ca.crt* is now located in the router's System/File section. This file should also be securely transported to the client's device.
+名为 *cert\_export\_ca.crt* 的文件现位于路由器的 System/File 菜单中。该文件同样应安全地传输到客户端设备。
 
-**PEM** is another certificate format for use in client software that does not support PKCS12. The principle is pretty much the same.
+**PEM** 是另一种证书格式，供不支持 PKCS12 的客户端软件使用。其原理基本相同。
 
 ```ros
 /certificate
@@ -1182,37 +1182,37 @@ export-certificate ca
 export-certificate rw-client1 export-passphrase=1234567890
 ```
 
-Three files are now located in the router's Files section: *cert\_export\_ca.crt*, *cert\_export\_rw-client1.crt* and *cert\_export\_rw-client1.key* which should be securely transported to the client device.
+现在路由器 Files 部分中有三个文件：*cert\_export\_ca.crt*、*cert\_export\_rw-client1.crt* 和 *cert\_export\_rw-client1.key*，应将这些文件安全地传输到客户端设备。
 
-##### Known limitations
+##### 已知限制 {#known-limitations}
 
-Here is a list of known limitations by popular client software IKEv2 implementations.
+以下列出常见客户端软件 IKEv2 实现中的已知限制。
 
-- Windows will always ignore networks received by split-include and request policy with destination 0.0.0.0/0 (TSr). When IPsec-SA is generated, Windows requests DHCP option 249 to which RouterOS will respond with configured split-include networks automatically.
+- Windows 始终会忽略通过 split-include 接收的网络，并请求目标为 0.0.0.0/0（TSr）的策略。生成 IPsec-SA 时，Windows 会请求 DHCP option 249，RouterOS 将自动以已配置的 split-include 网络进行响应。
 
-- Both Apple macOS and iOS will only accept the first split-include network.
+- Apple macOS 和 iOS 均只接受第一个 split-include 网络。
 
-- Both Apple macOS and iOS will use the DNS servers from system-dns and static-dns parameters only when 0.0.0.0/0 split-include is used.
+- 仅当使用 0.0.0.0/0 split-include 时，Apple macOS 和 iOS 才会使用 system-dns 和 static-dns 参数中的 DNS 服务器。
 
-- While some implementations can make use of a different PFS group for phase 2, it is advised to use pfs-group=none under proposals to avoid any compatibility issues.
+- 尽管某些实现可在阶段 2 使用不同的 PFS 组，但建议在 proposals 下使用 pfs-group=none，以避免任何兼容性问题。
 
-#### RouterOS client configuration
+#### RouterOS 客户端配置 {#routeros-client-configuration}
 
-Import a PKCS12 format certificate in RouterOS.
+在 RouterOS 中导入 PKCS12 格式的证书。
 
 ```ros
 /certificate/import file-name=cert_export_RouterOS_client.p12 passphrase=1234567890
 ```
 
-There should now be the self-signed CA certificate and the client certificate in the Certificate menu. Find out the name of the client certificate.
+此时 Certificate 菜单中应当已有自签名 CA 证书和客户端证书。查看客户端证书的名称。
 
 ```ros
 /certificate/print
 ```
 
-**cert\_export\_RouterOS\_client.p12\_0** is the client certificate.
+**cert\_export\_RouterOS\_client.p12\_0** 即为客户端证书。
 
-It is advised to create a separate Phase 1 profile and Phase 2 proposal configurations to not interfere with any existing IPsec configuration.
+建议单独创建 Phase 1 profile 和 Phase 2 proposal 配置，以免干扰任何现有的 IPsec 配置。
 
 ```ros
 /ip/ipsec/profile
@@ -1221,7 +1221,7 @@ add name=ike2-rw
 add name=ike2-rw pfs-group=none
 ```
 
-While it is possible to use the default policy template for policy generation, it is better to create a new policy group and template to separate this configuration from any other IPsec configuration.
+虽然可以使用默认策略模板生成策略，但建议创建新的策略组和模板，以将此配置与其他任何 IPsec 配置隔离开来。
 
 ```ros
 /ip/ipsec/policy/group
@@ -1230,14 +1230,14 @@ add name=ike2-rw
 add group=ike2-rw proposal=ike2-rw template=yes
 ```
 
-Create a new mode config entry with responder=no that will request configuration parameters from the server.
+创建一个新的 mode config 条目，设置 responder=no，用于从服务器请求配置参数。
 
 ```ros
 /ip/ipsec/mode-config
 add name=ike2-rw responder=no
 ```
 
-Lastly, create peer and identity configurations.
+最后，创建 peer 和 identity 配置。
 
 ```ros
 /ip/ipsec/peer
@@ -1246,7 +1246,7 @@ add address=2.2.2.2/32 exchange-mode=ike2 name=ike2-rw-client
 add auth-method=digital-signature certificate=cert_export_RouterOS_client.p12_0 generate-policy=port-strict mode-config=ike2-rw peer=ike2-rw-client policy-template-group=ike2-rw
 ```
 
-Verify that the connection is successfully established.
+验证连接是否已成功建立。
 
 ```ros
 /ip/ipsec
@@ -1256,25 +1256,25 @@ installed-sa print
 
 ##### Enabling dynamic source NAT rule generation
 
-If we look at the generated dynamic policies, we see that only traffic with a specific (received by mode config) source address will be sent through the tunnel. But a router in most cases will need to route a specific device or network through the tunnel. In such a case, we can use source NAT to change the source address of packets to match the mode config address. Since the mode config address is dynamic, it is impossible to create a static source NAT rule. In RouterOS, it is possible to generate dynamic source NAT rules for mode config clients.
+查看生成的动态策略可以发现，只有源地址为特定地址（由 mode config 获取）的流量才会通过隧道发送。但在大多数情况下，路由器需要让特定设备或网络的流量通过隧道转发。此时，可以使用源 NAT 将数据包的源地址转换为与 mode config 地址一致。由于 mode config 地址是动态的，因此无法创建静态的源 NAT 规则。在 RouterOS 中，可以为 mode config 客户端生成动态的源 NAT 规则。
 
 ![](/img/f2c4abd8b00ecd03.webp)
 
-For example, we have a local network 192.168.88.0/24 behind the router and we want all traffic from this network to be sent over the tunnel. First of all, we have to make a new IP/Firewall/Address list which consists of our local network.
+例如，路由器后方有一个本地网络 192.168.88.0/24，我们希望该网络的所有流量都通过隧道发送。首先，需要新建一个 IP/Firewall/Address list，并将本地网络加入其中。
 
 ```ros
 /ip/firewall/address-list
 add address=192.168.88.0/24 list=local
 ```
 
-When it is done, we can assign the newly created IP/Firewall/Address list to the mode config configuration.
+完成后，即可将新建的 IP/Firewall/Address list 指定给 mode config 配置。
 
 ```ros
 /ip/ipsec/mode-config
 set [ find name=ike2-rw ] src-address-list=local
 ```
 
-Verify the correct source NAT rule is dynamically generated when the tunnel is established.
+验证隧道建立时会动态生成正确的源 NAT 规则。
 
 ```ros
 [admin@MikroTik] > /ip/firewall/nat/print 
@@ -1284,20 +1284,20 @@ chain=srcnat action=src-nat to-addresses=192.168.77.254 src-address-list=local d
 ```
 
 :::danger
-Make sure the dynamic mode config address is not a part of a local network.
+确保动态模式配置地址不属于本地网络。
 :::
 
-#### Windows client configuration
+#### Windows 客户端配置 {#windows-client-configuration}
 
-Open the PKCS12 format certificate file on the Windows computer. Install the certificate by following the instructions. Make sure you select the Local Machine store location.![](/img/7f0720a59f02c365.webp) You can now proceed to Network and Internet settings -> VPN and add a new configuration. Fill in the Connection name, Server name, or address parameters. Select IKEv2 under VPN type. When it is done, it is necessary to select "Use machine certificates". This can be done in Network and Sharing Center by clicking the Properties menu for the VPN connection. The setting is located under the Security tab.
+在 Windows 计算机上打开 PKCS12 格式的证书文件。按照说明安装证书。确保选择 Local Machine 存储位置。![](/img/7f0720a59f02c365.webp) 现在可以转到 Network and Internet settings -> VPN 并添加新配置。填写 Connection name、Server name 或 address 参数。在 VPN type 下选择 IKEv2。完成后，需要选择“Use machine certificates”。可以在 Network and Sharing Center 中单击该 VPN 连接的 Properties 菜单来完成。该设置位于 Security 选项卡下。
 
 ![](/img/d60e9d2292526217.webp)
 
-Currently, Windows 10 is compatible with the following Phase 1 (profiles) and Phase 2 (proposals) proposal sets:
+目前，Windows 10 兼容以下第 1 阶段（配置文件）和第 2 阶段（提议）提议集：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA1 | 3DES | modp1024 |
 | SHA256 | 3DES | modp1024 |
 | SHA1 | AES-128-CBC | modp1024 |
@@ -1311,86 +1311,86 @@ Currently, Windows 10 is compatible with the following Phase 1 (profiles) and Ph
 | SHA1 | AES-256-GCM | modp1024 |
 | SHA256 | AES-256-GCM | modp1024 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | SHA1 | AES-256-CBC | none |
 | SHA1 | AES-128-CBC | none |
 | SHA1 | 3DES | none |
 | SHA1 | DES | none |
 | SHA1 | none | none |
 
-#### macOS client configuration
+#### macOS 客户端配置 {#macos-client-configuration}
 
-Open the PKCS12 format certificate file on the macOS computer and install the certificate in the "System" keychain. It is necessary to mark the CA certificate as trusted manually since it is self-signed. Locate the certificate in the macOS Keychain Access app under the System tab and mark it as Always Trust.
+在 macOS 计算机上打开 PKCS12 格式的证书文件，并将证书安装到“System”钥匙串中。由于 CA 证书为自签名证书，必须手动将其标记为受信任。在 macOS 的 Keychain Access 应用中，于“System”标签页下找到该证书，并将其标记为“Always Trust”。
 
 ![](/img/ae8f9610163925e0.webp)
 
-You can now proceed to System Preferences -> Network and add a new configuration by clicking the + button. Select Interface: VPN, VPN Type: IKEv2 and name your connection. Remote ID must be set equal to the common-name or subjAltName of the server's certificate. Local ID can be left blank. Under Authentication Settings select None and choose the client certificate. You can now test the connectivity.
+现在，前往 System Preferences -> Network，然后单击 + 按钮添加新配置。选择 Interface: VPN、VPN Type: IKEv2，并为连接命名。Remote ID 必须设置为服务器证书的 common-name 或 subjAltName。Local ID 可以留空。在 Authentication Settings 下选择 None，并选择客户端证书。现在可以测试连通性。
 
 ![](/img/98ab138f5ea6d75a.webp)
 
-Currently, macOS is compatible with the following Phase 1 ( profiles) and Phase 2 ( proposals) proposal sets:
+目前，macOS 兼容以下阶段 1（配置文件）和阶段 2（提议）提议集：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA256 | AES-256-CBC | modp2048 |
 | SHA256 | AES-256-CBC | ecp256 |
 | SHA256 | AES-256-CBC | modp1536 |
 | SHA1 | AES-128-CBC | modp1024 |
 | SHA1 | 3DES | modp1024 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | SHA256 | AES-256-CBC | none |
 | SHA1 | AES-128-CBC | none |
 | SHA1 | 3DES | none |
 
-#### iOS client configuration
+#### iOS 客户端配置 {#ios-client-configuration}
 
-Typically, a PKCS12 bundle also contains a CA certificate, but iOS does not install this CA, so a self-signed CA certificate must be installed separately using PEM format. Open these files on the iOS device and install both certificates by following the instructions. It is necessary to mark the self-signed CA certificate as trusted on the iOS device. This can be done in the Settings -> General -> About -> Certificate Trust Settings menu. When it is done, check whether both certificates are marked as "verified" under the Settings -> General -> Profiles menu.
+通常，PKCS12 捆绑包中还包含一个 CA 证书，但 iOS 不会安装该 CA，因此必须使用 PEM 格式单独安装自签名 CA 证书。在 iOS 设备上打开这些文件，并按照说明安装这两个证书。必须在 iOS 设备上将自签名 CA 证书标记为受信任。此操作可在 Settings -> General -> About -> Certificate Trust Settings 菜单中完成。完成后，请在 Settings -> General -> Profiles 菜单下检查这两个证书是否都标记为“verified”。
 
 ![](/img/b5ea33be6cc87db1.webp)
 
-You can now proceed to Settings -> General -> VPN menu and add a new configuration. Remote ID must be set equal to common-name or subjAltName of the server's certificate. Local ID can be left blank.
+现在可以进入 Settings -> General -> VPN 菜单并添加新配置。Remote ID 必须设置为等于服务器证书的 common-name 或 subjAltName。Local ID 可以留空。
 
 ![](/img/a0ba071bd82f918b.webp)
 
-Currently, iOS is compatible with the following Phase 1 (profiles) and Phase 2 (proposals) proposal sets:
+目前，iOS 兼容以下 Phase 1（profiles）和 Phase 2（proposals）提议集：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA256 | AES-256-CBC | modp2048 |
 | SHA256 | AES-256-CBC | ecp256 |
 | SHA256 | AES-256-CBC | modp1536 |
 | SHA1 | AES-128-CBC | modp1024 |
 | SHA1 | 3DES | modp1024 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | SHA256 | AES-256-CBC | none |
 | SHA1 | AES-128-CBC | none |
 | SHA1 | 3DES | none |
 
 :::warning
-If you are connected to the VPN over WiFi, the iOS device can go into sleep mode and disconnect from the network.
+如果通过 WiFi 连接 VPN，iOS 设备可能会进入睡眠模式并断开与网络的连接。
 :::
 
-#### Android (strongSwan) client configuration
+#### Android（strongSwan）客户端配置 {#android-strongswan-client-configuration}
 
-Currently, there is no IKEv2 native support in Android, however, it is possible to use strongSwan from the Google Play Store which brings IKEv2 to Android. StrongSwan accepts PKCS12 format certificates, so before setting up the VPN connection in strongSwan, make sure you download the PKCS12 bundle to your Android device. When it is done, create a new VPN profile in strongSwan, type in the server IP, and choose "IKEv2 Certificate" as VPN Type. When selecting a User certificate, press Install and follow the certificate extraction procedure by specifying the PKCS12 bundle. Save the profile and test the connection by pressing on the VPN profile.
+目前，Android 原生并不支持 IKEv2，但可以使用 Google Play Store 中的 strongSwan，为 Android 带来 IKEv2 支持。strongSwan 接受 PKCS12 格式的证书，因此在 strongSwan 中建立 VPN 连接之前，请先将 PKCS12 证书包下载到 Android 设备上。完成后，在 strongSwan 中新建 VPN 配置文件，输入服务器 IP，并选择“IKEv2 Certificate”作为 VPN Type。选择用户证书时，点击 Install，并按照证书提取流程指定 PKCS12 证书包。保存配置文件，然后点击该 VPN 配置文件测试连接。
 
 ![](/img/f1154362a91b750c.webp)
 
-It is possible to specify custom encryption settings in strongSwan by ticking the "Show advanced settings" checkbox. Currently, strongSwan by default is compatible with the following Phase 1 (profiles) and Phase 2 (proposals) proposal sets:
+勾选“Show advanced settings”复选框，即可在 strongSwan 中自定义加密设置。目前，strongSwan 默认兼容以下阶段 1（profiles）和阶段 2（proposals）提议集：
 
-| Phase 1 |  |  |
+| 阶段 1 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | DH Group |
+| 哈希算法 | 加密算法 | DH 组 |
 | SHA\* | AES-\*-CBC | modp2048 |
 | SHA\* | AES-\*-CBC | ecp256 |
 | SHA\* | AES-\*-CBC | ecp384 |
@@ -1408,9 +1408,9 @@ It is possible to specify custom encryption settings in strongSwan by ticking th
 | SHA\* | AES-\*-GCM | modp6144 |
 | SHA\* | AES-\*-GCM | modp8192 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
-| Hash Algorithm | Encryption Algorithm | PFS Group |
+| 哈希算法 | 加密算法 | PFS 组 |
 | none | AES-256-GCM | none |
 | none | AES-128-GCM | none |
 | SHA256 | AES-256-CBC | none |
@@ -1423,17 +1423,17 @@ It is possible to specify custom encryption settings in strongSwan by ticking th
 | SHA512 | AES-128-CBC | none |
 | SHA1 | AES-128-CBC | none |
 
-#### Linux (strongSwan) client configuration
+#### Linux（strongSwan）客户端配置 {#linux-strongswan-client-configuration}
 
-Download the PKCS12 certificate bundle and move it to the `/etc/ipsec`.d/private directory.
+下载 PKCS12 证书包，并将其移动到 `/etc/ipsec`.d/private 目录。
 
-Add the exported passphrase for the private key to the `/etc/ipsec`.secrets file where "strongSwan\_client.p12" is the file name and "1234567890" is the passphrase.
+将导出的私钥密码短语添加到 `/etc/ipsec`.secrets 文件，其中 “strongSwan\_client.p12” 为文件名，“1234567890” 为密码短语。
 
 ```bash
 : P12 strongSwan_client.p12 "1234567890"
 ```
 
-Add a new connection to the `/etc/ipsec`.conf file
+在 `/etc/ipsec`.conf 文件中添加新连接。
 
 ```bash
 conn "ikev2"
@@ -1449,78 +1449,78 @@ rightsubnet=0.0.0.0/0
 auto=add
 ```
 
-You can now restart (or start) the ipsec daemon and initialize the connection.
+现在可以重启（或启动）IPsec 守护进程并初始化连接。
 
 ```bash
 ipsec restart
 ipsec up ikev2
 ```
 
-### Road Warrior setup using IKEv2 with EAP-MSCHAPv2 authentication handled by User Manager (RouterOS v7)
+### 使用 IKEv2 并由 User Manager 处理 EAP-MSCHAPv2 认证的 Road Warrior 设置（RouterOS v7） {#road-warrior-setup-using-ikev2-with-eap-mschapv2-authentication-handled-by-user-manager-routeros-v7}
 
-This example explains how to establish a secure IPsec connection between a device connected to the Internet (road warrior client) and a device running RouterOS acting as an IKEv2 server and User Manager. It is possible to run User Manager on a separate device in the network, however in this example both User Manager and IKEv2 server will be configured on the same device (Office).
+本示例说明如何在连接到 Internet 的设备（Road Warrior 客户端）与运行 RouterOS、充当 IKEv2 服务器和 User Manager 的设备之间建立安全的 IPsec 连接。User Manager 也可以运行在网络中的独立设备上，但本示例将 User Manager 和 IKEv2 服务器配置在同一台设备（Office）上。
 
 ![](/img/15261a1aca9285d4.webp)
 
-#### RouterOS server configuration
+#### RouterOS 服务器配置 {#routeros-server-configuration-1}
 
-##### Requirements
+##### 前提条件 {#requirements}
 
-For this setup to work there are several prerequisites for the router:
+要使此设置正常工作，路由器需要满足以下几个前提条件：
 
-1. Router's IP address should have a valid public DNS record - IP Cloud could be used to achieve this.
-2. Router should be reachable through port TCP/80 over the Internet - if the server is behind NAT, port forwarding should be configured.
-3. User Manager package should be installed on the router.
+1. 路由器的 IP 地址应具有有效的公共 DNS 记录，可通过 IP Cloud 实现。
+2. 路由器应可通过互联网上的 TCP/80 端口访问；如果服务器位于 NAT 之后，则应配置端口转发。
+3. 路由器上应安装 User Manager 软件包。
 
-##### Generating Let's Encrypt certificate
+##### 生成 Let's Encrypt 证书 {#generating-lets-encrypt-certificate}
 
-During the EAP-MSCHAPv2 authentication, TLS handshake has to take place, which means the server has to have a certificate that can be validated by the client. To simplify this step, we will use a Let's Encrypt certificate which can be validated by most operating systems without any intervention by the user. To generate the certificate, simply enable an SSL certificate under the Certificates menu. By default the command uses the dynamic DNS record provided by IP Cloud, however a custom DNS name can also be specified. Note that the DNS record should point to the router.
+在 EAP-MSCHAPv2 认证过程中，必须进行 TLS 握手，这意味着服务器必须拥有客户端可验证的证书。为简化此步骤，将使用 Let's Encrypt 证书，大多数操作系统无需用户干预即可验证该证书。要生成证书，只需在 Certificates 菜单下启用 SSL 证书即可。默认情况下，该命令使用 IP Cloud 提供的动态 DNS 记录，但也可以指定自定义 DNS 名称。请注意，该 DNS 记录应指向路由器。
 
 ```ros
 /certificate/enable-ssl-certificate
 ```
 
-If the certificate generation succeeded, you should see the Let's Encrypt certificate installed under the Certificates menu.
+如果证书生成成功，你应能在 Certificates 菜单下看到已安装的 Let's Encrypt 证书。
 
 ```ros
 /certificate/print detail where name~"letsencrypt"
 ```
 
-##### Configuring User Manager
+##### 配置 User Manager {#configuring-user-manager}
 
-First of all, allow receiving RADIUS requests from the localhost (the router itself):
+首先，允许从 localhost（即路由器本身）接收 RADIUS 请求：
 
 ```ros
 /user-manager/router
 add address=127.0.0.1 comment=localhost name=local shared-secret=test
 ```
 
-Enable the User Manager and specify the Let's Encrypt certificate (replace the name of the certificate with the one installed on your device) that will be used to authenticate the users.
+启用 User Manager，并指定用于认证用户的 Let's Encrypt 证书（将证书名称替换为你设备上已安装的证书）。
 
 ```ros
 /user-manager
 set certificate="letsencrypt_2021-04-09T07:10:55Z" enabled=yes
 ```
 
-Lastly add users and their credentials that clients will use to authenticate to the server.
+最后，添加用户及其凭据，客户端将使用这些凭据向服务器进行身份验证。
 
 ```ros
 /user-manager/user
 add name=user1 password=password
 ```
 
-##### Configuring RADIUS client
+##### 配置 RADIUS 客户端 {#configuring-radius-client}
 
-For the router to use a RADIUS server for user authentication, it is required to add a new RADIUS client that has the same shared secret that we already configured on User Manager.
+要使路由器使用 RADIUS 服务器进行用户身份验证，必须添加新的 RADIUS 客户端，并使其共享密钥与已在 User Manager 上配置的共享密钥相同。
 
 ```ros
 /radius
 add address=127.0.0.1 secret=test service=ipsec
 ```
 
-##### IPsec (IKEv2) server configuration
+##### IPsec（IKEv2）服务器配置 {#ipsec-ikev2-server-configuration}
 
-Add a new Phase 1 profile and Phase 2 proposal entries with pfs-group=none:
+添加新的 Phase 1 配置文件和 Phase 2 提议条目，使用 pfs-group=none：
 
 ```ros
 /ip/ipsec/profile
@@ -1529,7 +1529,7 @@ add name=ike2
 add name=ike2 pfs-group=none
 ```
 
-Mode config is used for address distribution from IP/Pools.
+Mode config 用于从 IP/Pools 分配地址。
 
 ```ros
 /ip/pool
@@ -1538,7 +1538,7 @@ add name=ike2-pool ranges=192.168.77.2-192.168.77.254
 add address-pool=ike2-pool address-prefix-length=32 name=ike2-conf
 ```
 
-Since the policy template must be adjusted to allow only specific network policies, it is advised to create a separate policy group and template.
+由于必须调整策略模板，使其仅允许特定的网络策略，建议创建单独的策略组和模板。
 
 ```ros
 /ip/ipsec/policy/group
@@ -1547,14 +1547,14 @@ add name=ike2-policies
 add dst-address=192.168.77.0/24 group=ike2-policies proposal=ike2 src-address=0.0.0.0/0 template=yes
 ```
 
-Create a new IPsec peer entry which will listen to all incoming IKEv2 requests.
+创建新的 IPsec 对等体条目，用于监听所有传入的 IKEv2 请求。
 
 ```ros
 /ip/ipsec/peer
 add exchange-mode=ike2 name=ike2 passive=yes profile=ike2
 ```
 
-Lastly, create a new IPsec identity entry that will match all clients trying to authenticate with EAP. Note that the generated Let's Encrypt certificate must be specified.
+最后，创建一个新的 IPsec 身份条目，用于匹配所有尝试使用 EAP 认证的客户端。请注意，必须指定生成的 Let's Encrypt 证书。
 
 ```ros
 /ip/ipsec/identity
@@ -1562,18 +1562,18 @@ add auth-method=eap-radius certificate="letsencrypt_2021-04-09T07:10:55Z" genera
 policy-template-group=ike2-policies
 ```
 
-##### (Optional) Split tunnel configuration
+##### （可选）拆分隧道配置 {#optional-split-tunnel-configuration-1}
 
-Split tunneling is a method that allows road warrior clients to only access a specific secured network and at the same time send the rest of the traffic based on their internal routing table (as opposed to sending all traffic over the tunnel). To configure split tunneling, changes to mode config parameters are needed.
+拆分隧道是一种方法，允许远程接入客户端仅访问特定的受保护网络，同时根据其内部路由表发送其余流量（而不是通过隧道发送所有流量）。要配置拆分隧道，需要更改 mode config 参数。
 
-For example, we will allow our road warrior clients to only access the 10.5.8.0/24 network.
+例如，我们将仅允许远程接入客户端访问 10.5.8.0/24 网络。
 
 ```ros
 /ip/ipsec/mode-conf
 set [find name="rw-conf"] split-include=10.5.8.0/24
 ```
 
-It is also possible to send a specific DNS server for the client to use. By default, system-dns=yes is used, which sends DNS servers that are configured on the router itself in IP/DNS. We can force the client to use a different DNS server by using the static-dns parameter.
+也可以向客户端发送指定的 DNS 服务器供其使用。默认使用 system-dns=yes，即发送路由器自身在 IP/DNS 中配置的 DNS 服务器。通过 static-dns 参数，可以强制客户端使用其他 DNS 服务器。
 
 ```ros
 /ip/ipsec/mode-conf
@@ -1581,12 +1581,12 @@ set [find name="rw-conf"] system-dns=no static-dns=10.5.8.1
 ```
 
 :::warning
-Split networking is not a security measure. The client (initiator) can still request a different Phase 2 traffic selector.
+拆分网络并非安全措施。客户端（发起方）仍可请求不同的 Phase 2 流量选择器。
 :::
 
-##### (Optional) Assigning static IP address to user
+##### （可选）为用户分配静态 IP 地址 {#optional-assigning-static-ip-address-to-user}
 
-A static IP address can be assigned to any user by use of the RADIUS Framed-IP-Address attribute.
+通过 RADIUS Framed-IP-Address 属性，可以为任意用户分配静态 IP 地址。
 
 ```ros
 /user-manager/user
@@ -1594,34 +1594,34 @@ set [find name="user1"] attributes=Framed-IP-Address:192.168.77.100 shared-users
 ```
 
 :::danger
-To avoid any conflicts, the static IP address should be excluded from the IP pool of other users, and shared-users should be set to 1 for the specific user.
+为避免冲突，应从其他用户的 IP 池中排除该静态 IP 地址，并针对特定用户将 shared-users 设置为 1。
 :::
 
-##### (Optional) Accounting configuration
+#####（可选）计费配置
 
-To keep track of every user's uptime, download and upload statistics, RADIUS accounting can be used. By default RADIUS accounting is already enabled for IPsec, but it is advised to configure the Interim Update timer that sends statistics to the RADIUS server regularly. If the router will handle a lot of simultaneous sessions, it is advised to increase the update timer to avoid increased CPU usage.
+要跟踪每个用户的上线时长以及下载和上传统计信息，可以使用 RADIUS 计费。默认情况下，IPsec 已启用 RADIUS 计费，但建议配置 Interim Update 定时器，以便定期向 RADIUS 服务器发送统计信息。如果路由器需要处理大量并发会话，建议增大更新定时器的值，以避免 CPU 占用升高。
 
 ```ros
 /ip/ipsec/settings
 set interim-update=1m
 ```
 
-### Basic L2TP/IPsec setup
+### L2TP/IPsec 基本设置 {#basic-l2tpipsec-setup}
 
-This example demonstrates how to easily set up an L2TP/IPsec server on RouterOS for road warrior connections (works with Windows, Android, iOS, macOS, and other vendor L2TP/IPsec implementations).
+本示例演示如何在 RouterOS 上轻松搭建用于漫游客户端（road warrior）连接的 L2TP/IPsec 服务器（适用于 Windows、Android、iOS、macOS 以及其他厂商的 L2TP/IPsec 实现）。
 
-#### RouterOS server configuration
+#### RouterOS 服务器配置 {#routeros-server-configuration-2}
 
-The first step is to enable the L2TP server:
+第一步是启用 L2TP 服务器：
 
 ```ros
 /interface/l2tp-server/server
 set enabled=yes use-ipsec=required ipsec-secret=mySecret default-profile=default
 ```
 
-use-ipsec is set to **required** to make sure that only IPsec encapsulated L2TP connections are accepted.
+use-ipsec 设置为 **required**，以确保只接受经 IPsec 封装的 L2TP 连接。
 
-Now what it does is enable an L2TP server and create a dynamic IPsec peer with a specified secret.
+其作用是启用 L2TP 服务器，并使用指定的密钥创建动态 IPsec 对等体。
 
 ```ros
 [admin@MikroTik] /ip/ipsec/peer> print 
@@ -1633,10 +1633,10 @@ dh-group=modp1024 lifetime=1d dpd-interval=2m dpd-maximum-failures=5
 ```
 
 :::warning
-Care must be taken if a static IPsec peer configuration exists.
+如果存在静态 IPsec 对等体配置，必须谨慎操作。
 :::
 
-The next step is to create a VPN pool and add some users.
+下一步是创建 VPN 地址池并添加一些用户。
 
 ```ros
 /ip/pool/add name=vpn-pool range=192.168.99.2-192.168.99.100
@@ -1649,11 +1649,11 @@ add name=user1 password=123
 add name=user2 password=234
 ```
 
-Now the router is ready to accept L2TP/IPsec client connections.
+现在路由器已准备好接受 L2TP/IPsec 客户端连接。
 
-#### RouterOS client configuration
+#### RouterOS 客户端配置 {#routeros-client-configuration-1}
 
-For RouterOS to work as an L2TP/IPsec client, it is as simple as adding a new L2TP client.
+要让 RouterOS 作为 L2TP/IPsec 客户端工作，只需添加一个新的 L2TP 客户端即可。
 
 ```ros
 /interface/l2tp-client
@@ -1661,11 +1661,11 @@ add connect-to=1.1.1.1 disabled=no ipsec-secret=mySecret name=l2tp-out1 \
 password=123 use-ipsec=yes user=user1
 ```
 
-It will automatically create dynamic IPsec peer and policy configurations.
+它将自动创建动态的 IPsec 对等体和策略配置。
 
 ### Troubleshooting/FAQ
 
-#### Phase 1 Failed to get a valid proposal
+#### 阶段 1 无法获取有效的提议 {#phase-1-failed-to-get-a-valid-proposal}
 
 ```ros
 [admin@MikroTik] /log> print
@@ -1677,7 +1677,7 @@ It will automatically create dynamic IPsec peer and policy configurations.
 (..)
 ```
 
-Peers are unable to negotiate encryption parameters causing the connection to drop. To solve this issue, enable IPSec debug logs and find out which parameters are proposed by the remote peer, and adjust the configuration accordingly.
+对等体无法协商加密参数，导致连接断开。要解决此问题，请启用 IPsec 调试日志，查明远端对等体提议了哪些参数，并相应调整配置。
 
 ```ros
 [admin@MikroTik] /system/logging> add topics=ipsec,!debug
@@ -1699,32 +1699,32 @@ Peers are unable to negotiate encryption parameters causing the connection to dr
 (..)
 ```
 
-In this example, the remote end requires SHA1 to be used as a hash algorithm, but MD5 is configured on the local router. The Setting before the colon symbol (:) is configured on the local side, the parameter after the colon symbol (:) is configured on the remote side.
+在本示例中，远端要求使用 SHA1 作为哈希算法，但本地路由器上配置的是 MD5。冒号（:）之前的设置项在本地侧配置，冒号（:）之后的参数在远端侧配置。
 
-#### "phase1 negotiation failed due to time up" what does it mean?
+#### “phase1 negotiation failed due to time up” 是什么意思？ {#phase1-negotiation-failed-due-to-time-up-what-does-it-mean}
 
-There are communication problems between the peers. Possible causes include - misconfigured Phase 1 IP addresses; firewall blocking UDP ports 500 and 4500; NAT between peers not properly translating IPsec negotiation packets. This error message can also appear when a local-address parameter is not used properly. More information is available here.
+对等体之间存在通信问题。可能的原因包括：Phase 1 IP 地址配置错误；防火墙阻止 UDP 端口 500 和 4500；对等体之间的 NAT 未正确转换 IPsec 协商数据包。当 local-address 参数使用不当时，也会出现此错误消息。更多信息可在此处获取。
 
-#### Random packet drops or connections over the tunnel are very slow, enabling packet sniffer/torch fixes the problem?
+#### 隧道上出现随机丢包或连接非常缓慢，启用数据包嗅探器/Torch 后问题就解决了？ {#random-packet-drops-or-connections-over-the-tunnel-are-very-slow-enabling-packet-sniffertorch-fixes-the-problem}
 
-The problem is that before encapsulation packets are sent to Fasttrack/FastPath, thus bypassing IPsec policy checking. The solution is to exclude traffic that needs to be encapsulated/decapsulated from Fasttrack.
+问题在于，数据包在封装前会被发送到 Fasttrack/FastPath，从而绕过 IPsec 策略检查。解决方法是将需要封装/解封装的数据流量从 Fasttrack 中排除。
 
-#### How to enable ike2?
+#### 如何启用 ike2？ {#how-to-enable-ike2}
 
-For basic configuration, enabling ike2 is very simple. Just change exchange-mode in peer settings to ike2.
+对于基本配置，启用 ike2 非常简单。只需在 peer 设置中将 exchange-mode 改为 ike2。
 
-#### fatal NO-PROPOSAL-CHOSEN notify message?
+#### fatal NO-PROPOSAL-CHOSEN notify 消息？ {#fatal-no-proposal-chosen-notify-message}
 
-Remote peer sent a notify that it cannot accept proposed algorithms, to find the exact cause of the problem, look at remote peer's debug logs or configuration and verify that both client and server have the same set of algorithms.
+远程对端发送了一条 notify，表示其无法接受所提议的算法。要查明问题的确切原因，请查看远程对端的调试日志或配置，并确认客户端和服务器使用相同的算法集合。
 
-#### I can ping only in one direction?
+#### 我只能单向 ping 通？ {#i-can-ping-only-in-one-direction}
 
-A typical problem in such cases is a strict firewall: firewall rules allow the creation of new connections only in one direction. The solution is to recheck firewall rules, or explicitly accept all traffic that should be encapsulated/decapsulated.
+此类情况下的典型问题是防火墙规则过于严格：防火墙规则只允许在一个方向上建立新连接。解决方法是重新检查防火墙规则，或显式接受所有需要封装/解封装的流量。
 
-#### Can I allow only encrypted traffic?
+#### 能否仅允许加密流量？ {#can-i-allow-only-encrypted-traffic}
 
-Yes, you can, see "Allow only IPsec encapsulated traffic" examples.
+可以，请参阅“仅允许 IPsec 封装的流量”示例。
 
-#### I enable IKEv2 REAUTH on StrongSwan and got the error 'initiator did not reauthenticate as requested'
+#### 在 StrongSwan 上启用 IKEv2 REAUTH 后出现错误 'initiator did not reauthenticate as requested' {#i-enable-ikev2-reauth-on-strongswan-and-got-the-error-initiator-did-not-reauthenticate-as-requested}
 
-RouterOS does not support rfc4478, reauth must be disabled on StrongSwan.
+RouterOS 不支持 rfc4478，必须在 StrongSwan 上禁用 reauth。

@@ -1,12 +1,12 @@
 ---
 title: "ZeroTier"
-description: 'ZeroTier is a network virtualization engine for MikroTik RouterOS that enables secure, cross-network device connectivity via Ethernet virtualization and cryptographic peer-to-peer networks. It supports gaming, LAN access, NAT traversal, and remote Pi-Hole management while requiring proper UDP port configuration, NAT type selection, and minimal NAT layers for reliable connections.'
+description: "ZeroTier 是面向 MikroTik RouterOS 的网络虚拟化引擎，通过以太网虚拟化和加密点对点网络实现安全的跨网络设备连接。它支持游戏、LAN 访问、NAT 穿透和远程 Pi-Hole 管理，同时需要正确配置 UDP 端口、选择 NAT 类型并尽量减少 NAT 层级，以确保连接可靠。"
 tags:
   - 'zerotier'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/zerotier
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T03:30:40.001Z"
+translated_at: "2026-12-14T04:00:57.402Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -89,15 +89,15 @@ device-mode 可能会阻止 ZeroTier 功能。配置 ZeroTier 之前，请确保
    0 R zerotier1  42:AC:0D:0F:C6:F6  1d71939404912b40  modest_metcalfe  OK   
    ```
 
-6. Now you might need to allow connections from the ZeroTier interface to your router, and **optionally**, to your other LAN interfaces:
+6. 现在，你可能需要允许从 ZeroTier 接口访问路由器，并且**有选择地**允许访问其他 LAN 接口：
 
    ```ros
    /ip/firewall/filter/add action=accept chain=forward in-interface=zerotier1 place-before=0
    /ip/firewall/filter/add action=accept chain=input in-interface=zerotier1 place-before=0
    ```
 
-7. Install a ZeroTier client on your smartphone or computer, follow the ZeroTier manual on how to connect to the same network from there.
-8. If **"****Access Control"** is set to **"Private"**, you must authorize nodes before they become members:  
+7. 在智能手机或计算机上安装 ZeroTier 客户端，然后按照 ZeroTier 手册的说明，从该设备连接到同一网络。
+8. 如果 **“Access Control”（访问控制）** 设置为 **“Private”（私有）**，则必须先授权节点，节点才能成为成员：  
    ![](/img/b58464df52d7e227.webp)
 
 9. ```ros
@@ -116,14 +116,14 @@ device-mode 可能会阻止 ZeroTier 功能。配置 ZeroTier 之前，请确保
    ```
 
 :::tip
-You should specify routes to specific internal subnets in the [ZeroTier cloud console](https://my.zerotier.com/), to make sure you can access those networks when connecting from other devices.
+建议在 [ZeroTier 云端控制台](https://my.zerotier.com/) 中为特定的内部子网指定路由，以确保从其他设备连接时能够访问这些网络。
 :::
 
 ### Peer
 
-**Sub-menu:** `/zerotier/peer`
+**子菜单：** `/zerotier/peer`
 
-ZeroTier's peer is an informative section with a list of nodes that your node knows about. Nodes can not talk to each other unless they are joined and authorized on the same network.
+ZeroTier 的 peer 是一个信息性部分，包含你的节点已知的节点列表。除非节点加入同一网络并在该网络中获得授权，否则节点之间无法相互通信。
 
 ```ros
 [admin@Home] > `/zerotier/peer/print` 
@@ -138,71 +138,71 @@ Columns: INSTANCE, ZT-ADDRESS, LATENCY, ROLE, PATH
 
 # Parameters
 
-**Sub-menu:** `/zerotier`
+**子菜单：** `/zerotier`
 
-| Property                                                                                                                                          | Description                                                                                                 |
+| 属性 | 说明 |
 |:--|:--|
-| **name**(*string*; default: **zt1**)                                                                                                              | Instance name.                                                                                              |
-| **port** (*number;*default: **9993**)                                                                                                             | Port number the instance listens to.                                                                         |
-| **identity** (*string*; default) *[sensitive](https://help.MikroTik.com/docs/spaces/ROS/pages/380076066/List+of+menus+with+sensitive+parameters)* | Instance 40-bit unique address.                                                                             |
-| **interface** (string; default: **all)**                                                                                                          | List of interfaces that are used in order to discover ZeroTier peers, by using ARP and IP type connections. |
-| **route-distance** (number; default: **1** )                                                                                                      | Route distance for routes obtained from planet/moon servers.                                                |
+| **name**(*string*; 默认：**zt1**) | 实例名称。 |
+| **port** (*number;*默认：**9993**) | 实例监听的端口号。 |
+| **identity** (*string*; 默认) *[敏感](https://help.MikroTik.com/docs/spaces/ROS/pages/380076066/List+of+menus+with+sensitive+parameters)* | 实例的 40 位唯一地址。 |
+| **interface** (string; 默认：**all)** | 用于发现 ZeroTier 对等节点的接口列表，发现过程使用 ARP 和 IP 类型连接。 |
+| **route-distance** (number; 默认：**1** ) | 从 planet/moon 服务器获取的路由的距离值。 |
 
 ```ros
 [admin@MikroTik] > zerotier/interface/
 ```
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | <strong>allow-default</strong> (*string; yes | no)* |
 | <strong>allow-global</strong>(*string; yes | no)* |
 | <strong>allow-managed</strong>(*string; yes | no)* |
-| <strong>arp-timeout</strong> ( <em>number</em>; default: <strong>auto</strong>) | ARP timeout value. |
-| <strong>comment</strong> (<em>string</em>; Default: ) | Descriptive comment for the interface. |
-| <strong>copy-from</strong> | Allows copying existing interface configuration. |
+| <strong>arp-timeout</strong> ( <em>number</em>; 默认：<strong>auto</strong>) | ARP 超时值。 |
+| <strong>comment</strong> (<em>string</em>; 默认：) | 接口的描述性注释。 |
+| <strong>copy-from</strong> | 允许复制现有接口配置。 |
 | <strong>disable-running-check</strong>(*string; yes | no)* |
-| <strong>instance</strong>(<em>string</em>; Default:<strong>zt1</strong>) | ZeroTier instance name. |
-| <strong>name</strong>(<em>string</em>; default: <strong>zerotier1</strong>) | A short name. |
-| <strong>network</strong>(<em>string</em>; Default) | 16-digit network ID. |
+| <strong>instance</strong>(<em>string</em>; 默认：<strong>zt1</strong>) | ZeroTier 实例名称。 |
+| <strong>name</strong>(<em>string</em>; 默认：<strong>zerotier1</strong>) | 简短名称。 |
+| <strong>network</strong>(<em>string</em>; 默认) | 16 位网络 ID。 |
 
 # Controller
 
-RouterOS implements ZeroTier functionality in the role of a node where most of the network configuration must be done on the ZeroTier webpage dashboard. However, in situations where you would prefer to do all the configuration on your own device, RouterOS offers to host your own controller.
+RouterOS 以节点身份实现 ZeroTier 功能，此时大部分网络配置必须在 ZeroTier 网页仪表板上完成。不过，如果希望在自己的设备上完成全部配置，RouterOS 也支持托管你自己的控制器。
 
-A common misunderstanding is to conflate network controllers with root servers (planet and moons). Root servers are connection facilitators that operate at the **[VL1 level](https://docs.zerotier.com/zerotier/manual/#2networkhypervisoroverviewaname2a)**. Network controllers are configuration managers and certificate authorities that belong to the **[VL2 level](https://docs.zerotier.com/zerotier/manual/#22vl2theethernetvirtualizationlayeraname2_2a).** Generally, root servers don’t join or control virtual networks and network controllers are not root servers, though it is possible to have a node do both.
+一个常见的误解是将网络控制器与根服务器（planet 和 moons）混为一谈。根服务器是 **[VL1 层](https://docs.zerotier.com/zerotier/manual/#2networkhypervisoroverviewaname2a)** 的连接协调器。网络控制器是配置管理器和证书颁发机构，属于 **[VL2 层](https://docs.zerotier.com/zerotier/manual/#22vl2theethernetvirtualizationlayeraname2_2a)。** 通常，根服务器不加入也不控制虚拟网络，网络控制器也不是根服务器，不过同一个节点可以同时承担这两种角色。
 
-**Sub-menu:** `/zerotier/controller`
+**子菜单：** `/zerotier/controller`
 
-Every ZeroTier instance has a self-hosting network controller that can be used to host virtual networks. A controller is responsible for admitting members to the network, and issuing default configuration information including certificates. Controllers can in theory host up to 2^24 networks and serve many millions of devices (or more), but we recommend spreading large numbers of networks across many controllers for load balancing and fault tolerance reasons.
+每个 ZeroTier 实例都有一个自托管网络控制器，可用于托管虚拟网络。控制器负责接纳网络成员，并签发包括证书在内的默认配置信息。理论上，控制器最多可托管 2^24 个网络，并为数百万台（甚至更多）设备提供服务，但出于负载均衡和容错考虑，建议将大量网络分散到多个控制器上。
 
 ## Parameters
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | <strong>broadcast</strong> *( yes | no; Default: <strong>yes</strong>)* |
-| <strong>comment</strong> (<em>string</em>; Default: ) | Descriptive comment for the controller. |
-| <strong>copy-from</strong> (<em>string</em>; Default: ) <br/> | Copies an existing item. It takes default values of a new item's properties from another item. If you do not want to make an exact copy, you can specify new values for some properties. When copying items that have names, you will usually have to give a new name to a copy. |
-| <strong>instance</strong> (<em>string</em>; Default: <strong>zt1</strong>) | ZeroTier instance name. |
-| <strong>ip-range</strong> (<em>IP</em>; Default: ) | IP range, <em>for example, 172.16.16.1-172.16.16.254.</em> |
+| <strong>comment</strong> (<em>string</em>; Default: ) | 控制器的描述性注释。 |
+| <strong>copy-from</strong> (<em>string</em>; Default: ) <br/> | 复制现有条目。新条目的属性默认值取自另一条目。如果不需要进行完全复制，可以为部分属性指定新值。复制带名称的条目时，通常需要为副本指定新名称。 |
+| <strong>instance</strong> (<em>string</em>; Default: <strong>zt1</strong>) | ZeroTier 实例名称。 |
+| <strong>ip-range</strong> (<em>IP</em>; Default: ) | IP 范围，<em>例如，172.16.16.1-172.16.16.254。</em> |
 | <strong>ip6-6plane</strong> *( yes | no; Default: <strong>no</strong>)* |
 | <strong>ip6-rfc4193</strong> *( yes | no; Default: <strong>no</strong>)* |
-| <strong>ip6-range</strong> (<em>IPv6</em>; Default: ) | IPv6 range, <em>for example fd00:feed:feed:beef::-fd00:feed:feed:beef:ffff:ffff:ffff:ffff.</em> |
-| <strong>mtu</strong><em>(integer;</em> Default: <strong>2800</strong>) | Network MTU. |
-| <strong>multicast-limit</strong> (<em>integer</em>: Default: <strong>32</strong>) | Maximum recipients for a multicast packet. |
-| <strong>name</strong> (<em>string</em>; Default: ) | A short name for this controller. |
-| <strong>network</strong> (<em>string</em>; Default) | 16-digit network ID. |
+| <strong>ip6-range</strong> (<em>IPv6</em>; Default: ) | IPv6 范围，<em>例如，fd00:feed:feed:beef::-fd00:feed:feed:beef:ffff:ffff:ffff:ffff。</em> |
+| <strong>mtu</strong><em>(integer;</em> Default: <strong>2800</strong>) | 网络 MTU。 |
+| <strong>multicast-limit</strong> (<em>integer</em>: Default: <strong>32</strong>) | 多播数据包的最大接收者数。 |
+| <strong>name</strong> (<em>string</em>; Default: ) | 此控制器的短名称。 |
+| <strong>network</strong> (<em>string</em>; Default) | 16 位网络 ID。 |
 | <strong>private</strong> *( yes | no; Default: <strong>yes</strong>)* |
-| <strong>routes</strong> (<em>IP@GW</em>; Default: ) | Push routes in the following format: <em>Routes ::= Route[,Routes]</em><em>Route ::= Dst[@Gw]</em> |
+| <strong>routes</strong> (<em>IP@GW</em>; Default: ) | 按以下格式推送路由：<em>Routes ::= Route[,Routes]</em><em>Route ::= Dst[@Gw]</em> |
 
-## Configuration example {#configuration-example-1}
+## 配置示例 {#configuration-example-1}
 
-In the following example, we will use the RouterOS built-in ZeroTier controller to send our new network hosts appropriate certificates, credentials, and configuration information. The controller will operate from the "RouterOS Home" device and we will join 3 units to our network: mobile phone, laptop, RouterOS Office device, but theoretically, you can join up to 100 devices in one network.
+在以下示例中，我们将使用 RouterOS 内置的 ZeroTier 控制器，为新加入网络的主机发送相应的证书、凭据和配置信息。控制器将在“RouterOS Home”设备上运行，我们会将 3 台设备加入网络：手机、笔记本电脑和 RouterOS Office 设备；不过理论上，一个网络最多可加入 100 台设备。
 
 ![](/img/a615ed03be4e8fb8.webp)
 
-### RouterOS Home
+### RouterOS 主页 {#routeros-home}
 
-First, we enable the default instance which operates at the **VL1** level :
+首先，启用默认实例，该实例在 **VL1** 层级运行：
 
 ```ros
 [admin@Home] /zerotier> print
@@ -212,9 +212,9 @@ Columns: NAME, PORT, IDENTITY.PUBLIC
 0 zt1   9993  879c0b5265:0:d5fd2d17805e011d9b93ce8779385e427c8f405e520eea9284809d8444de0335a817xxb21aa4ba153bfbc229ca34d94e08de96d925a4aaa19b252da546693a28
 ```
 
-Now we create a new network via the controller section which will operate at the **VL2** level. Each network has its own controller and each network ID is generated from the controller address and controller ID combination.
+接下来，通过 controller 部分创建一个新网络，该网络将在 **VL2** 层级运行。每个网络都有自己的 controller，并且每个网络 ID 都由 controller 地址和 controller ID 的组合生成。
 
-Note that we use the ***private=yes*** option for a more secure network:
+注意，为获得更安全的网络，这里使用了 ***private=yes*** 选项：
 
 ```ros
 [admin@Home] /zerotier> controller/add name=ZT-private instance=zt1 ip-range=172.27.27.10-172.27.27.20 private=yes routes=172.27.27.0/24
@@ -224,7 +224,7 @@ Columns: INSTANCE, NAME, NETWORK, PRIVATE
 0 zt1       ZT-private  879c0b5265a99e4b  yes
 ```
 
-Add our new network under the interface section:
+在接口部分下添加新网络：
 
 ```ros
 [admin@Home] /zerotier> interface/add network=879c0b5265a99e4b name=myZeroTier instance=zt1 
@@ -234,9 +234,9 @@ Columns: NAME, MAC-ADDRESS, NETWORK, STATUS
 0 myZeroTier  4A:19:35:6E:00:6E  879c0b5265a99e4b  ACCESS_DENIED
 ```
 
-Each new peer asks for a controller to join the network, in this situation, we have *ACCESS\_DENIED* status and we have to authorize a new peer, that is because we used the **private=yes** option.
+每个新对等节点都会向控制器请求加入网络。在这种情况下，会出现 *ACCESS\_DENIED* 状态，并且必须授权新的对等节点，这是因为使用了 **private=yes** 选项。
 
-After authorization, each member in the network receives information from the controller about new peers and approval they can exchange packets with them:
+授权后，网络中的每个成员都会从控制器收到有关新对等节点及批准的信息，之后便可与其交换数据包：
 
 ```ros
 [admin@Home] /zerotier> controller/member/print
@@ -246,7 +246,7 @@ Columns: NETWORK, ZT-ADDRESS
 [admin@Home] /zerotier> controller/member/set 0 authorized=yes
 ```
 
-## Verify newly configured IP address and route
+## 验证新配置的 IP 地址和路由 {#verify-newly-configured-ip-address-and-route}
 
 ```ros
 [admin@Home] /zerotier> `/ip/address/print` where interface~"Zero"
@@ -264,7 +264,7 @@ DAc 172.27.27.0/24  myZeroTier         0
 
 ### RouterOS Office
 
-Configuration on the Office device. We will enable the default instance and ask a controller to join the *879c0b5265a99e4b* network:
+在 Office 设备上进行配置。我们将启用默认实例，并请求控制器加入 *879c0b5265a99e4b* 网络：
 
 ```ros
 [admin@office] /zerotier> interface/add network=879c0b5265a99e4b instance=zt1 name=ZT-interface 
@@ -274,7 +274,7 @@ Columns: NAME, MAC-ADDRESS, NETWORK, STATUS
 0 ZT-interface  4A:40:1C:38:97:BA  879c0b5265a99e4b  ACCESS_DENIED
 ```
 
-As previously, because our network is private, we have to authorize a new peer via "RouterOS home device". After that verify from controller received IP address and route:
+如前所述，由于网络为私有网络，必须通过“RouterOS 家庭设备”授权新的对等节点。之后在控制器上确认收到的 IP 地址和路由：
 
 ```ros
 [admin@Home] /zerotier> controller/member/print
@@ -296,7 +296,7 @@ Columns: NETWORK, ZT-ADDRESS, IP-ADDRESS, LAST-SEEN
 3 A  ZT-private  deba5dc5b1  172.27.27.13  4s55ms 
 ```
 
-Verify via ZeroTier obtained IP address and route:
+验证通过 ZeroTier 获取的 IP 地址和路由：
 
 ```ros
 [admin@office] /zerotier> `/ip/address/print` where interface~"ZT"
@@ -312,16 +312,16 @@ Columns: DST-ADDRESS, GATEWAY, DISTANCE
 DAc 172.27.27.0/24  ZT-interface         0
 ```
 
-### Other devices
+### 其他设备 {#other-devices}
 
-[Download the ZeroTier app](https://www.zerotier.com/download/) for your mobile phone or computer and join your newly created network:
+为手机或电脑[下载 ZeroTier 应用](https://www.zerotier.com/download/)，并加入新建的网络：
 
-1) Via our Laptop ZeroTier application we join the *879c0b5265a99e4b* network;
+1) 通过笔记本电脑上的 ZeroTier 应用加入 *879c0b5265a99e4b* 网络；
 
-2) User Zerotier mobile app to join the *879c0b5265a99e4b*network;
+2) 使用 ZeroTier 移动应用加入 *879c0b5265a99e4b* 网络；
 
 :::warning
-Also all other new hosts you have to authorize under the */zerotier/controller/member/* section.
+此外，所有其他新主机都需要在 */zerotier/controller/member/* 下授权。
 :::
 
 ![](/img/3028aaa4ec6e1981.webp)

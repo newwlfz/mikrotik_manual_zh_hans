@@ -1,12 +1,12 @@
 ---
 title: "WireGuard"
-description: 'WireGuard is a modern VPN solution offering fast, secure encryption across platforms with detailed configuration options including private/public keys, VRF routing, and peer management for establishing encrypted tunnels between devices.'
+description: "WireGuard 是一种现代 VPN 解决方案，可在各平台提供快速、安全的加密，并提供详细的配置选项，包括私钥/公钥、VRF 路由和对等体管理，用于在设备之间建立加密隧道。"
 tags:
   - 'wireguard'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/wireguard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T03:30:40.001Z"
+translated_at: "2026-12-14T04:00:57.402Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -29,15 +29,15 @@ WireGuard 是一种极为简单却又快速、现代的 VPN，采用最先进的
 ### `The vrf` 参数在 WireGuard 上下文中的说明 {#the-vrf-parameter-in-wireguard-context}
 
 :::info
-The `vrf` parameter does **not** apply to the WireGuard interface itself (e.g., `wg0`, `wg1`), but rather to the **UDP socket** used for transporting encrypted packets.
+`vrf` 参数**不**适用于 WireGuard 接口本身（例如 `wg0`、`wg1`），而是适用于传输加密数据包所用的 **UDP 套接字**。
 
-There are two distinct layers in WireGuard operation:
+WireGuard 的工作分为两个不同的层：
 
-1. **WireGuard interface** — this is the virtual network device through which *plain* (unencrypted) packets flow. These packets are encrypted and sent out through the UDP socket, or decrypted when they come in from it.
-2. **UDP sockets** — these handle the *encrypted* traffic: receiving encrypted packets from the network and sending encrypted packets out.
+1. **WireGuard 接口**——这是承载*明文*（未加密）数据包的虚拟网络设备。这些数据包会被加密并通过 UDP 套接字发送出去，或者在从 UDP 套接字传入时被解密。
+2. **UDP 套接字**——负责处理*加密*流量：从网络接收加密数据包，并将加密数据包发送出去。
 
-The `vrf` parameter is relevant to **the UDP socket layer** (case 2). It specifies **which routing table (VRF)** the socket should use to determine how encrypted packets are sent or received.  
-This ensures that encrypted traffic follows the correct routing path and uses the proper source IP, preventing issues where packets might otherwise go out via the wrong interface or route.  
+`vrf` 参数与 **UDP 套接字层**（第 2 种情况）相关。它指定套接字应使用**哪个路由表（VRF）**来决定加密数据包如何发送或接收。  
+这可确保加密流量遵循正确的路由路径并使用正确的源 IP，从而避免出现数据包经由错误的接口或路由发出的问题。  
 
 #### 示例> 假设接口 `eth1` 属于 VRF `foo`。 {#example}
 > 如果希望 WireGuard 通过 `eth1` 发送和接收加密数据包，应使用 `vrf=foo` 配置 WireGuard。  
@@ -361,17 +361,17 @@ Endpoint = example.com:13231
 
 保存并激活
 
-## Multi-WAN setup
+## 多 WAN 设置 {#multi-wan-setup}
 
-For WireGuard there is no server-client relationship, both ends can serve as an endpoint and both ends are streaming UDP handshake messages to each other if they have endpoints defined in their configurations (this is not always the case, as you can enable "responder" option in the peer settings, which will allow you to emulate server-client behavior, as "server" peer will only reply to the handshake messages from "client" peers and will not stream the handshake messages by itself).  
-Because of the nature described above of the tunnel establishment, handshake messages from different endpoints of the WireGuard tunnel are treated as two separate connections.  
-We need to take this into account for the setups with multiple paths to the "client" peer, as this can cause the "server" to reply to the "client" not via incoming route but via some other route, depending on the setup.  
-Further you can see a configuration example on how to address this behavior and ensure that the "server" uses incoming route to reply back to the "client".
+WireGuard 并不存在服务器与客户端之间的关系，两端都可以充当端点；如果两端在各自的配置中定义了端点，两端都会向对方持续发送 UDP 握手消息（情况并非总是如此，因为可以在对端设置中启用“responder” 选项，从而模拟服务器与客户端的行为：此时“服务器”对端只会回复来自“客户端”对端的握手消息，而不会主动发送握手消息）。  
+由于上述隧道建立过程的特点，WireGuard 隧道不同端点的握手消息会被视为两个独立的连接。  
+在多条路径通往“客户端”对端的设置中，需要考虑这一点，因为根据具体设置，这可能导致“服务器”不通过入站路由，而是通过其他路由回复“客户端”。  
+下文给出了一个配置示例，说明如何应对这种行为，并确保“服务器”使用入站路由回复“客户端”。
 
-### Configuration example
+### 配置示例 {#configuration-example}
 
-This example does not include WireGuard interface configuration as it is applicable to both [RoadWarrior](/docs/virtual-private-networks/wireguard#roadwarrior-wireguard-tunnel) and [Site to Site](/docs/virtual-private-networks/wireguard#site-to-site-wireguard-tunnel) setups with two WAN connections such as [PCC](/docs/high-availability-solutions/load-balancing/per-connection-classifier) setup.  
-For these rules to work as intended, you need to enable the "responder" option in WireGuard peer settings, as the "server" could send handshakes via the incorrect interface because routing was not marked.
+本示例不包含 WireGuard 接口配置，因为它同时适用于具有两条 WAN 连接的 [RoadWarrior](/docs/virtual-private-networks/wireguard#roadwarrior-wireguard-tunnel) 和 [Site to Site](/docs/virtual-private-networks/wireguard#site-to-site-wireguard-tunnel) 设置，例如 [PCC](/docs/high-availability-solutions/load-balancing/per-connection-classifier) 配置。  
+要使这些规则按预期生效，需在 WireGuard 对等端设置中启用“responder”选项，因为路由未被标记时，“服务器”可能通过错误的接口发送握手。
 
 ```ros
 /ip/firewall/mangle 
@@ -387,21 +387,21 @@ add action=masquerade chain=srcnat log=yes out-interface=ether2 comment="ensure 
 add action=masquerade chain=srcnat log=yes out-interface=ether3 comment="ensure that packet has source IP of WAN3 interface"
 ```
 
-The first mangle rule is used to catch the source IP address by matching the destination port of the incoming WireGuard handshake and add it to the list which further will be used as a way to mark the outgoing WireGuard handshake. The timeout is used to ensure that in the future the same source IP address can establish a WireGuard tunnel using a different WAN interface.  
-The second mangle rule marks connections which are further used to mark routing and also ensures that the mark stays on the connection after the IP address is gone from the address list and the tunnel is established.  
-The third mangle rule is used to force the packet to use the correct routing table for the second WAN interface.  
-The last NAT rule is required to ensure that the packet is sent out with the correct source IP, as it is not adjusted by the mangle rules and if not implemented, the packet could have a different source IP depending on the setup.
-As you can see, the rules are duplicated for WAN3, to ensure that the WAN3 interface is also usable with WireGuard.  
+第一条 mangle 规则通过匹配传入 WireGuard 握手的目标端口来捕获源 IP 地址，并将其加入列表；该列表随后用于标记传出的 WireGuard 握手。timeout 用于确保将来同一源 IP 地址可以使用不同的 WAN 接口建立 WireGuard 隧道。  
+第二条 mangle 规则标记连接，这些连接随后用于标记路由，并确保在 IP 地址从地址列表中移除且隧道建立后，标记仍保留在连接上。  
+第三条 mangle 规则用于强制数据包使用第二个 WAN 接口对应的正确路由表。  
+最后一条 NAT 规则用于确保数据包以正确的源 IP 发送出去，因为 mangle 规则不会调整它；如果未配置该规则，数据包可能会因具体设置不同而带有不同的源 IP。  
+如您所见，这些规则针对 WAN3 进行了重复配置，以确保 WAN3 接口也可用于 WireGuard。  
   
-This rule set ensures that WireGuard tunnel is established on the interface that received the incoming handshake.
+该规则集确保 WireGuard 隧道建立在接收到传入握手的接口上。
 
-## 2FA setup
+## 2FA 设置 {#2fa-setup}
 
-[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) services can be bound to WireGuard interfaces in RouterOSv7. This allows administrators to combine WireGuard’s high-performance encryption with the HotSpot’s captive portal features, supporting additional user-level authentication via local database, User Manager, or RADIUS, and the OTP feature allows strengthening security even more.
+在 RouterOSv7 中，[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 服务可以绑定到 WireGuard 接口。管理员因此可以将 WireGuard 的高性能加密与 HotSpot 的强制门户功能结合起来，并通过本地数据库、User Manager 或 RADIUS 支持额外的用户级认证，而 OTP 功能则可以进一步增强安全性。
 
-### Configuration example
+### 配置示例 {#configuration-example-1}
 
-Make sure the Wireguard interface is configured on your device:
+确保设备上的 Wireguard 接口已配置：
 
 ```routeros
 /interface/wireguard> print 
@@ -410,7 +410,7 @@ Flags: X - DISABLED; R - RUNNING
       public-key="MikroTikMikroTikMikroTik=" 
 ```
 
-Set up HotSpot on Wireguard interface:
+在 Wireguard 接口上配置 HotSpot：
 
 ```routeros
 /ip/hotspot> setup 
@@ -423,14 +423,14 @@ or
 *Supported from 7.22
 ```
 
-After HotSpot setup, once a Wireguard peer is connected, additional login to the portal will be required to proceed. Regular HotSpot username/password authorization could be used. For better security it is possible to utilize `/ip/hotspot/user` otp-password or `/user-manager/user` totp-password field. Add user with totp-secret:
+完成 HotSpot 设置后，一旦 Wireguard 对端连接成功，需额外登录门户才能继续。可使用常规的 HotSpot 用户名/密码认证。为提高安全性，可以使用 `/ip/hotspot/user` 的 otp-password 或 `/user-manager/user` 的 totp-password 字段。添加带 totp-secret 的用户：
 
 ```routeros
 /ip/hotspot/user/add name=peer1 totp-secret=HVR4CFHAFOWFGGFAGSA5JVTIMMPG6GMT
 ```
 
-You can find multiple open-source totp generator tools that can provide you with an appropriate key and necessary options to import it into your "authenticator" app.
+你可以找到多种开源的 totp 生成器工具，它们能为你提供合适的密钥和必要选项，以便将其导入“authenticator”应用。
 
-Once setup is complete, launch Wireguard on your device, and after successful authorization by the Wireguard/HotSpot server, HotSpot login page will be prompted and you will need to enter the HotSpot username and totp 6-symbol password (that is changing once in 30 seconds) from the "authenticator" app.
+设置完成后，在设备上启动 Wireguard。Wireguard/HotSpot 服务器授权成功后，系统将提示打开 HotSpot 登录页面，此时需要输入 HotSpot 用户名，以及来自“authenticator”应用的 totp 6 位密码（该密码每 30 秒变化一次）。
 
-It is strongly recommended to use an HTTPS login page for HotSpot, and make sure the Wireguard peer has an option to verify the login page certificate.
+强烈建议为 HotSpot 使用 HTTPS 登录页面，并确保 Wireguard 对等端具有验证该登录页面证书的选项。
