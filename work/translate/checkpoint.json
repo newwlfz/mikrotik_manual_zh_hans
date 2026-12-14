@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T022300Z-689da6",
- "started_at": "2026-12-14T02:23:00.410Z",
- "started_ms": 1797214980410,
+ "run_id": "20261214T025931Z-7fb8f1",
+ "started_at": "2026-12-14T02:59:31.707Z",
+ "started_ms": 1797217171707,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797216480410,
- "deadline": "2026-12-14T02:48:00.410Z",
+ "deadline_ms": 1797218671707,
+ "deadline": "2026-12-14T03:24:31.707Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T02:47:00.411Z",
- "stopped_ms": 1797216420411,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-14T03:23:31.707Z",
+ "stopped_ms": 1797218611707,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "virtual-private-networks/ipip.md",
-  "page_index": 33
+  "file_rel": "virtual-private-networks/l2tp.md",
+  "page_index": 36
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
@@ -29,57 +29,60 @@
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+  "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/hardware/routerboard.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/internet-of-things/modbus.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/management-tools/winbox.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/virtual-private-networks/gre.md",
-  "docs-7.24/virtual-private-networks/6to4.md",
   "docs-7.24/virtual-private-networks/eoip.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.24/virtual-private-networks/ipip.md",
   "docs-7.24/virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-  "docs-7.24/virtual-private-networks/ipip.md"
+  "docs-7.24/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md",
+  "docs-7.24/virtual-private-networks/openvpn.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/vrf.md",
+  "docs-7.24/virtual-private-networks/ipsec.md",
+  "docs-7.24/virtual-private-networks/l2tp.md"
  ],
- "completed_pages": 33,
+ "completed_pages": 36,
  "pending": {
-  "blocks": 52523,
-  "titles": 1034,
-  "labels": 270,
-  "descriptions": 790,
-  "pages": 3433,
-  "units": 54617,
+  "blocks": 52325,
+  "titles": 1025,
+  "labels": 267,
+  "descriptions": 785,
+  "pages": 3429,
+  "units": 54402,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 307,
+    "titles": 305,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 275,
+    "titles": 273,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 2615,
-    "titles": 50,
-    "sidebar_labels": 29,
-    "descriptions": 50
+    "blocks": 2417,
+    "titles": 45,
+    "sidebar_labels": 26,
+    "descriptions": 45
    },
    "hardware": {
     "blocks": 13111,
@@ -11695,7 +11698,7 @@
     "section": "docs",
     "path": "virtual-private-networks/eoip.md",
     "blocks": 42,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11711,7 +11714,7 @@
     "section": "docs",
     "path": "virtual-private-networks/ipip.md",
     "blocks": 56,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23223,7 +23226,7 @@
     "section": "docs-7.25",
     "path": "virtual-private-networks/eoip.md",
     "blocks": 24,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23239,7 +23242,7 @@
     "section": "docs-7.25",
     "path": "virtual-private-networks/ipip.md",
     "blocks": 11,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23838,7 +23841,7 @@
    {
     "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 76,
+    "blocks": 17,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23847,54 +23850,22 @@
     "section": "docs-7.24",
     "path": "virtual-private-networks/eoip.md",
     "blocks": 1,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "virtual-private-networks/ipip.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "virtual-private-networks/ipsec.md",
-    "blocks": 331,
+    "blocks": 279,
     "title": true,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md",
-    "blocks": 17,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.24",
     "path": "virtual-private-networks/l2tp.md",
-    "blocks": 29,
+    "blocks": 17,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23902,7 +23873,7 @@
    {
     "section": "docs-7.24",
     "path": "virtual-private-networks/openvpn.md",
-    "blocks": 44,
+    "blocks": 40,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -27576,26 +27547,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 555,
-  "shard_entries": 12916,
-  "merged_entries": 12826
+  "shard_files": 560,
+  "shard_entries": 13117,
+  "merged_entries": 13027
  },
  "counts": {
-  "translated": 108,
-  "llm_translated": 99,
-  "tm_reused": 9,
-  "titles": 2,
-  "labels": 1,
+  "translated": 199,
+  "llm_translated": 194,
+  "tm_reused": 5,
+  "titles": 5,
+  "labels": 3,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T014651Z-49a6d7",
+  "run_id": "20261214T022300Z-689da6",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T01:46:51.320Z",
-  "finished_at": "2026-12-14T02:10:51.320Z",
+  "started_at": "2026-12-14T02:23:00.410Z",
+  "finished_at": "2026-12-14T02:47:00.411Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 116,
-  "tm_merged_entries": 12725
+  "translated": 108,
+  "tm_merged_entries": 12826
  }
 }

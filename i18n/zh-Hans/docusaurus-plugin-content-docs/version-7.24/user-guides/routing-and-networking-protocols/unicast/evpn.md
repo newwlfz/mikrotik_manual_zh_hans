@@ -8,7 +8,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/evpn
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:22:59.878Z"
+translated_at: "2026-12-14T02:59:31.160Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -253,7 +253,7 @@ Neighbor               AS Session State AFI/SAFI                AFI/SAFI State  
 203.0.255.138       65000 Established   L2VPN EVPN              Negotiated              6          6
 ```
 
-**Ros\_Leaf_3**
+**Ros\_Leaf\_3**
 
 ```routeros
 [admin@ros_leaf_3] /routing/bgp/session> print

@@ -109,6 +109,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "EoIP",
+   "original": "EoIP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Fetch",
    "original": "Fetch",
    "reason": "model-kept-proper-noun"
@@ -146,6 +151,11 @@
   {
    "key": "IGMP Proxy",
    "original": "IGMP Proxy",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "IPIP",
+   "original": "IPIP",
    "reason": "model-kept-proper-noun"
   },
   {

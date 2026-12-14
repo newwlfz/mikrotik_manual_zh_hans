@@ -1,12 +1,12 @@
 ---
 title: "IPIP"
-description: 'IPIP (IP-in-IP) is a tunneling protocol in RouterOS for secure point-to-point connections over IP networks, supporting IPv4 encapsulation and interoperability with other platforms. It offers basic configuration options like MTU, keepalive, and DSCP settings, with warnings about lack of encryption.'
+description: "IPIP（IP-in-IP）是 RouterOS 中的一种隧道协议，用于在 IP 网络上建立安全的点对点连接，支持 IPv4 封装以及与其他平台的互操作。它提供 MTU、keepalive 和 DSCP 设置等基本配置选项，并会警告缺少加密的风险。"
 tags:
   - 'ip'
   - 'tunnel'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/ipip
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:22:59.878Z"
+translated_at: "2026-12-14T02:59:31.160Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -42,13 +42,13 @@ IPIP 的典型用例包括：通过互联网为私有网络建立隧道、在远
 
 ## 示例 {#example}
 
- Suppose we want to add an IPIP tunnel between routers R1 and R2:
+ 假设需要在路由器 R1 和 R2 之间添加一条 IPIP 隧道：
 
 ![](/img/8a32f4a39173d818.webp)
 
-At first, we need to configure IPIP interfaces and then add IP addresses to them.
+首先需要配置 IPIP 接口，然后为这些接口添加 IP 地址。
   
-The configuration for router **R1** is as follows:
+路由器 **R1** 的配置如下：
 
 ```ros
 [admin@MikroTik] /interface/ipip> add
@@ -63,7 +63,7 @@ Flags: X - disabled, R - running
 [admin@MikroTik] /interface/ipip> /ip/address/add address=1.1.1.1/24 interface=ipip1
 ```
 
-The configuration of the **R2** is shown below:
+**R2** 的配置如下所示：
 
 ```ros
 [admin@MikroTik] /interface/ipip> add local-address=22.63.11.6 remote-address=10.
@@ -77,7 +77,7 @@ Flags: X - disabled, R - running
 [admin@MikroTik] /interface/ipip> /ip/address/add address=1.1.1.2/24 interface=ipip1
 ```
 
-Now both routers can ping each other:
+现在两台路由器可以互相 ping 通：
 
 ```ros
 [admin@MikroTik] /interface/ipip> /ping 1.1.1.2

@@ -1,16 +1,17 @@
 ---
-title: "IKEv2 EAP between NordVPN and RouterOS"
-description: 'This page guides users through configuring an IKEv2 secured tunnel to NordVPN servers using EAP authentication in RouterOS v6.45+, covering root CA installation, server hostname lookup, IPsec tunnel setup with Phase 1/2 profiles and policies, mode configuration for EAP authentication, and peer/identity credential setup.'
+title: "NordVPN 与 RouterOS 之间的 IKEv2 EAP"
+description: "本页引导用户在 RouterOS v6.45+ 中使用 EAP 认证，配置连接到 NordVPN 服务器的 IKEv2 安全隧道，内容涵盖根 CA 证书安装、服务器主机名查询、通过 Phase 1/2 配置文件与策略进行 IPsec 隧道设置、EAP 认证的模式配置，以及对端与身份凭据设置。"
 tags:
   - 'ikev2'
   - 'ipsec'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:22:59.878Z"
+translated_at: "2026-12-14T02:59:31.160Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "NordVPN 与 RouterOS 之间的 IKEv2 EAP"
 ---
 
 从 RouterOS v6.45 开始，可以使用 EAP 认证与 NordVPN 服务器建立 IKEv2 安全隧道。本页介绍如何配置。
@@ -73,7 +74,7 @@ add name=NordVPN responder=no
 
 ```
 
-Lastly, create peer and identity configurations. Specify your NordVPN credentials in the username and password parameters.
+最后，创建 peer 和 identity 配置。在 username 和 password 参数中指定 NordVPN 凭据。
 
 ```
 /ip/ipsec/peer
@@ -139,11 +140,11 @@ Warning
 **重要：**也可以组合两个选项（1 和 2），以仅允许特定本地地址/网络访问特定地址。
 :::
 
-#### Option 2: Accessing certain addresses over the tunnel
+#### 选项 2：通过隧道访问特定地址 {#option-2-accessing-certain-addresses-over-the-tunnel}
 
-It is also possible to send only specific traffic over the tunnel by using the connection-mark parameter in the Mangle firewall. It works similarly to Option 1 - a dynamic NAT rule is generated based on the configured connection-mark parameter under mode config.
+还可以通过在 Mangle 防火墙中使用 connection-mark 参数，仅通过隧道发送特定流量。其工作方式与选项 1 类似：在 mode config 下，根据已配置的 connection-mark 参数生成动态 NAT 规则。
 
-First of all, set the connection-mark under your mode config configuration.
+首先，在 mode config 配置中设置 connection-mark。
 
 ```
 /ip/ipsec/mode-config
@@ -151,7 +152,7 @@ set [ find name=NordVPN ] connection-mark=NordVPN
 
 ```
 
-When it is done, a NAT rule is generated with the dynamic address provided by the server:
+完成后，会使用服务器提供的动态地址生成一条 NAT 规则：
 
 ```
 [admin@MikroTik] > /ip/firewall/nat/print 
@@ -161,9 +162,9 @@ Flags: X - disabled, I - invalid, D - dynamic
 
 ```
 
-After that, it is possible to apply this connection-mark to any traffic using the Mangle firewall. In this example, access to [mikrotik.com](http://mikrotik.com) and 8.8.8.8 is granted over the tunnel.
+之后，就可以通过 Mangle 防火墙将此 connection-mark 应用于任意流量。在本示例中，通过隧道允许访问 [mikrotik.com](http://mikrotik.com) 和 8.8.8.8。
 
-Create a new address list:
+创建新的地址列表：
 
 ```
 /ip/firewall/address-list
@@ -172,7 +173,7 @@ add address=8.8.8.8 list=VPN
 
 ```
 
-Apply connection-mark to traffic matching the created address list:
+将 connection-mark 应用于与所创建地址列表匹配的流量：
 
 ```
 /ip/firewall/mangle
@@ -181,5 +182,5 @@ add action=mark-connection chain=prerouting dst-address-list=VPN new-connection-
 ```
 
 :::info
-It is also possible to combine both options (1 and 2) to allow access to specific addresses only for specific local addresses/networks
+也可以将两种方式（1 和 2）组合使用，以便仅对特定的本地地址/网络开放特定地址的访问
 :::

@@ -6,7 +6,7 @@ tags:
   - 'vrf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/vrf
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T01:46:50.787Z"
+translated_at: "2026-12-14T02:59:31.160Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -104,9 +104,9 @@ Columns: NAME, PORT, CERTIFICATE, VRF
 
 ## 支持的服务 {#supported-services}
 
-Different services can be placed in a specific VRF where the service listens for incoming or creates outgoing connections. By default, all services use the `main` table, but you can change this with a separate `vrf` parameter or by specifying the VRF name separated by "@" at the end of the IP address.
+可以将不同的服务放入特定的 VRF，服务在该 VRF 中侦听传入连接或发起传出连接。默认情况下，所有服务都使用 `main` 表，但你可以通过单独的 `vrf` 参数，或在 IP 地址末尾用“@”分隔指定 VRF 名称来更改。
 
-Below is the list of supported services.
+以下是支持的服务列表。
 
 | Service | Support | Comment |
 |---|---|---|
@@ -135,20 +135,20 @@ Below is the list of supported services.
 | **[DHCP-Relay](/docs/network-management/dhcp)** | + <br/> Starting from RouterOS v7.15 | <code>/ip/dhcp-relay/set dhcp-server-vrf=vrf1</code><br/><em>If the DHCP client is in the same VRF, a special parameter in the "ip dhcp-relay" configuration is not needed.</em> |
 | **[Remote logging](/docs/diagnostics-monitoring-and-troubleshooting/log)** | + <br/> Starting from RouterOS v7.19 | `/system/logging/action add name=remote1 remote=192.168.1.1 target=remote vrf=vrf1` |
 
-## VRF interfaces in firewall
+## 防火墙中的 VRF 接口 {#vrf-interfaces-in-firewall}
 
 :::warning
-Before RouterOS v7.14, firewall filter rules with the property in/out-interface would apply to interfaces within a VRF instance. Starting from RouterOS v7.14, these rules no longer target individual interfaces within a VRF, but rather the VRF interface as a whole.
+在 RouterOS v7.14 之前，带有 in/out-interface 属性的防火墙过滤规则会作用于 VRF 实例内的接口。从 RouterOS v7.14 开始，这些规则不再针对 VRF 内的单个接口，而是针对整个 VRF 接口。
 :::
 
-Starting from RouterOS v7.14, when interfaces are added to a VRF, a virtual VRF interface is created automatically. To match traffic that belongs to a VRF interface, use the VRF virtual interface in firewall filters, for example:
+从 RouterOS v7.14 开始，将接口添加到 VRF 时，会自动创建一个虚拟 VRF 接口。要匹配属于 VRF 接口的流量，请在防火墙过滤器中使用 VRF 虚拟接口，例如：
 
 ```ros
 /ip/vrf/add interfaces=ether5 name=vrf5
 /ip/firewall/filter/add chain=input in-interface=vrf5 action=accept
 ```
 
-If several interfaces belong to one VRF but you need to match only one of these interfaces, use connection marks. For example:
+如果多个接口属于同一个 VRF，但只需匹配其中一个接口，请使用连接标记。例如：
 
 ```ros
 /ip/vrf/add interfaces=ether15,ether16 name=vrf1516
@@ -158,11 +158,11 @@ add action=mark-connection chain=prerouting connection-state=new in-interface=et
 add action=accept chain=input connection-mark=input_allow
 ```
 
-## Examples
+## 示例 {#examples}
 
-### Simple VRF-Lite Setup
+### 简单的 VRF-Lite 配置 {#simple-vrf-lite-setup}
 
-Consider a setup where two customer VRFs require access to the internet:
+考虑一个需要两个客户 VRF 访问互联网的配置：
 
 ```ros
 /ip/address
@@ -187,8 +187,8 @@ add gateway=172.16.1.1@main routing-table=cust_b
 /ip/firewall/nat/add chain=srcnat out-interface=public action=masquerade
 ```
 
-It can be necessary to ensure that packets arriving on the "public" interface reach the correct VRF.
-This can be solved by marking new connections originating from the VRF customers and steering the traffic by routing marks of incoming packets on the "public" interface.
+可能需要确保到达“public”接口的数据包进入正确的 VRF。
+这可以通过标记源自 VRF 客户的新连接，并根据“public”接口上入站数据包的路由标记来引导流量来解决。
 
 ```ros
 # mark new customer connections
@@ -206,20 +206,20 @@ add action=mark-routing chain=prerouting connection-mark=cust_b_conn \
     in-interface=public new-routing-mark=cust_b
 ```
 
-### Static Inter-VRF Routes
+### 静态 Inter-VRF 路由 {#static-inter-vrf-routes}
 
-In general, you should exchange all routes between VRFs by using [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp) local import and export functionality. If that is not sufficient, use static routes to achieve this so-called route leaking.
+通常，应使用 [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp) 的本地导入和导出功能在 VRF 之间交换所有路由。如果这还不够，请使用静态路由来实现所谓的路由泄漏。
 
-You can install a route with a gateway in a different routing table than the route itself in two ways.
+可以通过两种方式安装一条路由，使其网关位于与该路由本身不同的路由表中。
 
-The first way is to explicitly specify the routing table in the gateway field when adding a route. This is only possible when leaking a route and gateway from the "main" routing table to a different routing table (VRF). Example:
+第一种方式是在添加路由时，在网关字段中显式指定路由表。只有在将路由和网关从“main”路由表泄漏到其他路由表（VRF）时，才可以这样做。示例：
 
 ```ros
 # add route to 5.5.5.0/24 in 'vrf1' routing table with gateway in the main routing table
 add dst-address=5.5.5.0/24 gateway=10.3.0.1@main routing-table=vrf1
 ```
 
-The second way is to explicitly specify the interface in the gateway field. The interface specified can belong to a VRF instance. Example:
+第二种方式是在网关字段中显式指定接口。指定的接口可以属于某个 VRF 实例。示例：
 
 ```ros
 # add route to 5.5.5.0/24 in the main routing table with gateway at 'ether2' VRF interface
@@ -228,16 +228,16 @@ add dst-address=5.5.5.0/24 gateway=10.3.0.1%ether2 routing-table=main
 add dst-address=5.5.5.0/24 gateway=ptp-link-1 routing-table=main
 ```
 
-As observed, two variations are possible — specifying the gateway as *ip\_address%interface* or simply specifying an *interface*. Use the first for broadcast interfaces in most cases. Use the second for point-to-point interfaces, and also for broadcast interfaces if the route is a connected route in some VRF. For example, if you have an address `1.2.3.4/24` on interface *ether2* that is put in a VRF, a connected route to `1.2.3.0/24` exists in that VRF's routing table. It is acceptable to add a static route `1.2.3.0/24` in a different routing table with an interface-only gateway, even though *ether2* is a broadcast interface:
+如前所述，有两种写法：将网关指定为 *ip\_address%interface*，或仅指定 *interface*。大多数情况下，广播接口使用第一种。点对点接口使用第二种；如果路由是某个 VRF 中的直连路由，广播接口也使用第二种。例如，如果 *ether2* 接口上配置了地址 `1.2.3.4/24`，且该接口被放入某个 VRF，那么该 VRF 的路由表中就会存在指向 `1.2.3.0/24` 的直连路由。即使 *ether2* 是广播接口，也可以在其他路由表中添加一条仅以接口为网关的静态路由 `1.2.3.0/24`：
 
 ```ros
 add dst-address=1.2.3.0/24 gateway=ether2 routing-table=main
 
 ```
 
-### Static VRF-Lite Connected Route Leaking
+### 静态 VRF-Lite 直连路由泄漏 {#static-vrf-lite-connected-route-leaking}
 
-Sometimes it is necessary to access directly connected resources from another VRF. In this example, two connected networks each reside in their own VRF, and you want to allow client1 to access client2.
+有时需要从另一个 VRF 访问直连资源。在本例中，两个直连网络各自位于自己的 VRF 中，而您希望允许 client1 访问 client2。
 
 ```mermaid
 graph LR
@@ -265,7 +265,7 @@ add name=vrfTest2 interface=sfp-sfpplus2 place-before 0
 
 ```
 
-A connected network is reachable on a specific VRF by setting the gateway to "interface@vrf".
+将网关设置为“interface@vrf”，即可在特定 VRF 上访问对应的直连网络。
 
 ```ros
 # add vrf routes
@@ -275,7 +275,7 @@ add dst-address=10.12.0.0/24 gateway="sfp-sfpplus2@vrfTest2" routing-table=vrfTe
 
 ```
 
-**Verify routes and reachability**
+**验证路由与可达性**
 
 ```text
 [admin@CCR2004_2XS] /ip/route> print detail
@@ -306,10 +306,10 @@ c - connect, s - static, r - rip, b - bgp, o - ospf, i - is-is, d - dhcp, v - vp
 ```
 
 :::warning
-Trying to leak overlapping networks does not work.
+尝试泄漏重叠网络不可行。
 :::
 
-**Accessing the router's local address in another VRF**
+**在另一个 VRF 中访问路由器的本地地址**
 
 ```text
 [admin@cl2] > /ping 10.11.0.1 src-address=10.12.0.2
@@ -320,7 +320,7 @@ Trying to leak overlapping networks does not work.
 
 ```
 
-The approach with "interface@vrf" gateways works only when the router is forwarding packets. To access local VRF addresses, you need to route to the VRF interface.
+使用“interface@vrf”网关的方法仅在路由器转发数据包时有效。要访问本地 VRF 地址，需要路由到 VRF 接口。
 
 ```ros
 # add vrf routes
@@ -339,9 +339,9 @@ add dst-address=10.12.0.0/24 gateway=vrfTest2@vrfTest2 routing-table=vrfTest1
 
 ```
 
-### Dynamic VRF-Lite Route Leaking
+### 动态 VRF-Lite 路由泄漏 {#dynamic-vrf-lite-route-leaking}
 
-With large enough setups, static route leaking is not sufficient. Consider the same setup as in the static route leaking example plus IPv6 addresses, just for demonstration.
+在规模足够大的环境中，静态路由泄漏并不够用。仅作演示，考虑与静态路由泄漏示例相同的设置，并额外加入 IPv6 地址。
 
 ```ros
 /ip/address
@@ -359,7 +359,7 @@ add address=2001:2::1 advertise=no interface=sfp-sfpplus2
 
 ```
 
-You can use [BGP VPN](/docs/cli-reference/routing/bgp/vpn) to leak local routes without actually establishing a BGP session.
+可使用 [BGP VPN](/docs/cli-reference/routing/bgp/vpn) 泄漏本地路由，而无需实际建立 BGP 会话。
 
 ```ros
 /routing/bgp/vpn
@@ -370,10 +370,10 @@ add export.redistribute=connected .route-targets=1:2 import.route-targets=1:1 la
 ```
 
 :::warning
-Be careful with import/export route targets. If not set up properly, local VRF routes from the same VRF will be imported.
+请谨慎处理 import/export 路由目标。如果设置不当，同一 VRF 的本地 VRF 路由将被导入。
 :::
 
-The connected routes between VRFs are now exchanged.
+VRF 之间的直连路由现在会被交换。
 
 ```text
 [admin@CCR2004_2XS] > /routing/route/print where dst-address in 111.0.0.0/8 && afi=ip4
@@ -395,7 +395,7 @@ The connected routes between VRFs are now exchanged.
 
 ```
 
-And IPv6 too:
+IPv6 也是如此：
 
 ```text
 [admin@CCR2004_2XS] /routing/route> print detail where dst-address in 2001::/8 && afi=ip6
@@ -417,17 +417,17 @@ And IPv6 too:
 
 ```
 
-### Dynamic VRF-Lite Route Leaking (Old Workaround)
+### 动态 VRF-Lite 路由泄漏（旧版变通方案） {#dynamic-vrf-lite-route-leaking-old-workaround}
 
-Before RouterOS v7.14, no mechanism existed to leak routes from one VRF instance to another on the same router.
+在 RouterOS v7.14 之前，同一台路由器上无法将一个 VRF 实例的路由泄漏到另一个 VRF 实例。
 
-As a workaround, it was possible to create a tunnel between two locally configured loopback addresses and assign each tunnel endpoint to its own VRF. Dynamic routing protocols or static routes could then leak routes between both VRFs.
+作为一种变通方法，可以在两个本地配置的环回地址之间创建隧道，并将每个隧道端点分配到各自的 VRF。随后，动态路由协议或静态路由就可以在两个 VRF 之间泄漏路由。
 
-The downside of this approach is that a tunnel must be created between each pair of VRFs where routes should be leaked (creating a full mesh), which significantly complicates the configuration even with just a few VRFs, let alone more complex setups.
+这种方法的缺点是，必须在每一对需要泄漏路由的 VRF 之间创建隧道（即形成全互联），这会显著增加配置的复杂度，即使只有少量 VRF 也是如此，更不用说更复杂的部署了。
 
-For example, leaking routes between 5 VRFs requires n × (n − 1) / 2 connections, which results in a setup with 20 tunnel endpoints and 20 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) instances on one router.
+例如，在 5 个 VRF 之间泄漏路由需要 n × (n − 1) / 2 条连接，最终会在一台路由器上形成包含 20 个隧道端点和 20 个 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 实例的部署。
 
-Example configuration with two VRFs:
+包含两个 VRF 的示例配置：
 
 ```ros
 /interface/bridge
@@ -495,13 +495,13 @@ Columns: DST-ADDRESS, GATEWAY, DISTANCE
 
 ```
 
-### The Simplest MPLS VPN Setup
+### 最简单的 MPLS VPN 配置 {#the-simplest-mpls-vpn-setup}
 
 ![](/img/3f688e0f046ec833.png)
 
-In this example, a rudimentary [MPLS](/docs/user-guides/routing-and-networking-protocols/mpls) backbone (consisting of two Provider Edge (PE) routers PE1 and PE2) is created and configured to forward traffic between Customer Edge (CE) routers CE1 and CE2 belonging to the *cust-one* VPN.
+在此示例中，创建一个最基础的 [MPLS](/docs/user-guides/routing-and-networking-protocols/mpls) 骨干网（由两台提供商边缘（PE）路由器 PE1 和 PE2 组成），并将其配置为在属于 *cust-one* VPN 的客户边缘（CE）路由器 CE1 和 CE2 之间转发流量。
 
-**CE1 Router**
+**CE1 路由器**
 
 ```ros
 /ip/address/add address=10.1.1.1/24 interface=ether1
@@ -509,14 +509,14 @@ In this example, a rudimentary [MPLS](/docs/user-guides/routing-and-networking-p
 /ip/route/add dst-address=10.3.3.0/24 gateway=10.1.1.2
 ```
 
-**CE2 Router**
+**CE2 路由器**
 
 ```ros
 /ip/address/add address=10.3.3.4/24 interface=ether1
 /ip/route/add dst-address=10.1.1.0/24 gateway=10.3.3.3
 ```
 
-**PE1 Router**
+**PE1 路由器**
 
 ```ros
 /interface/bridge/add name=lobridge
@@ -543,7 +543,7 @@ add template=default remote.address=10.5.5.3 address-families=vpnv4 local.addres
 /ip/route/add dst-address=10.5.5.3/32 gateway=10.2.2.3
 ```
 
-**PE2 Router (Cisco)**
+**PE2 路由器（Cisco）**
 
 ```
 ip vrf cust-one
@@ -583,7 +583,7 @@ ip route 10.5.5.2 255.255.255.255 10.2.2.2
 
 **Results**
 
-Check that VPNv4 route redistribution is working:
+检查 VPNv4 路由重分发是否正常工作：
 
 ```ros
 [admin@PE1] /routing/route> print detail where afi="vpn4"
@@ -603,7 +603,7 @@ H - hw-offloaded; + - ecmp, B - blackhole
 
 ```
 
-Check that 10.3.3.0 is installed in IP routes, in the cust-one route table:
+检查 10.3.3.0 是否已安装到 IP 路由中，即 cust-one 路由表中：
 
 ```ros
 [admin@PE1] > /ip/route/print where routing-table="cust-one"
@@ -614,7 +614,7 @@ Columns: DST-ADDRESS, GATEWAY, DISTANCE
 1 ADb 10.3.3.0/24 10.5.5.3              20
 ```
 
-A closer look at the IP routes in the cust-one VRF shows that the 10.1.1.0/24 IP prefix is a connected route on an interface configured to belong to the cust-one VRF. The 10.3.3.0/24 IP prefix was advertised with BGP as a VPNv4 route from PE2 and is imported into this VRF routing table, because the configured `import.route-targets` matched the BGP extended communities attribute it was advertised with.
+仔细查看 cust-one VRF 中的 IP 路由可以发现，10.1.1.0/24 IP 前缀是某个接口上的直连路由，而该接口已配置为属于 cust-one VRF。10.3.3.0/24 IP 前缀由 PE2 通过 BGP 以 VPNv4 路由的形式通告，并被导入此 VRF 路由表，因为所配置的 `import.route-targets` 与其通告时使用的 BGP 扩展团体属性相匹配。
 
 ```ros
 [admin@PE1] /routing/route> print detail where routing-table="cust-one"
@@ -654,7 +654,7 @@ H - hw-offloaded; + - ecmp, B - blackhole
 
 ```
 
-The same for Cisco:
+Cisco 同理：
 
 ```
 PE2#show ip bgp vpnv4 all
@@ -684,7 +684,7 @@ B 10.1.1.0 [200/0] via 10.5.5.2, 00:05:33
 C 10.3.3.0 is directly connected, FastEthernet1/0
 ```
 
-You should now be able to ping from CE1 to CE2 and vice versa.
+现在应能从 CE1 向 CE2 执行 ping，反之亦然。
 
 ```ros
 [admin@CE1] > /ping 10.3.3.4
@@ -696,30 +696,30 @@ You should now be able to ping from CE1 to CE2 and vice versa.
 round-trip min/avg/max = 13/14.5/18 ms
 ```
 
-### A More Complicated Setup (Changes Only)
+### 更复杂的配置（仅显示更改） {#a-more-complicated-setup-changes-only}
 
 ![](/img/505a7163a17212aa.png)
 
-As opposed to the simplest setup, this example has two customers: cust-one and cust-two.
+与最简单的配置不同，本示例有两个客户：cust-one 和 cust-two。
 
-Two VPNs are configured for them — cust-one and cust-two — and all routes are exchanged between them (this is also called "route leaking").
+为它们配置了两个 VPN——cust-one 和 cust-two——并在两者之间交换所有路由（这也称为“路由泄漏”）。
 
-This is not the most typical setup, because routes are usually not exchanged between different customers. By default, access from one VRF site to a different VRF site in another VPN is prevented (this is the "Private" aspect of VPNs). Separate routing provides privacy and is also required to solve the problem of overlapping IP network prefixes. Route exchange is in direct conflict with these two requirements but can sometimes be needed (for example, as a temporary solution when two customers are migrating to a single network infrastructure).
+这并不是最常见的配置，因为通常不会在不同客户之间交换路由。默认情况下，会阻止从一个 VRF 站点访问另一个 VPN 中的不同 VRF 站点（这是 VPN 的“私有”特性）。独立路由可提供私密性，同时也是解决 IP 网络前缀重叠问题所必需的。路由交换与这两项要求直接冲突，但有时可能是必需的（例如，当两个客户迁移到同一网络基础设施时，作为一种临时解决方案）。
 
-**CE1 Router, *cust-one***
+**CE1 路由器，*cust-one***
 
 ```ros
 /ip/route/add dst-address=10.4.4.0/24 gateway=10.1.1.2
 ```
 
-**CE2 Router, *cust-one***
+**CE2 路由器，*cust-one***
 
 ```ros
 /ip/route/add dst-address=10.4.4.0/24 gateway=10.3.3.3
 
 ```
 
-**CE1 Router, *cust-two***
+**CE1 路由器，*cust-two***
 
 ```ros
 /ip/address/add address=10.4.4.5 interface=ether1
@@ -727,7 +727,7 @@ This is not the most typical setup, because routes are usually not exchanged bet
 /ip/route/add dst-address=10.3.3.0/24 gateway=10.3.3.3
 ```
 
-**PE1 Router**
+**PE1 路由器**
 
 ```ros
 # replace the old BGP VPN with this:
@@ -740,7 +740,7 @@ add vrf=cust-one \
 
 ```
 
-**PE2 Router (Cisco)**
+**PE2 路由器（Cisco）**
 
 ```
 ip vrf cust-one
@@ -767,9 +767,9 @@ redistribute connected
 exit-address-family
 ```
 
-### Variation: Replace the Cisco With Another MikroTik
+### 变体：用另一台 MikroTik 替换 Cisco {#variation-replace-the-cisco-with-another-mikrotik}
 
-**PE2 MikroTik configuration**
+**PE2 MikroTik 配置**
 
 ```ros
 /interface/bridge/add name=lobridge
@@ -807,7 +807,7 @@ add template=default remote.address=10.5.5.2 address-families=vpnv4 local.addres
 
 **Results**
 
-The output of `/ip/route/print` is interesting enough to deserve detailed observation.
+`/ip/route/print` 的输出很有意思，值得详细观察。
 
 ```ros
 [admin@PE2] /ip/route> print
@@ -826,7 +826,7 @@ B - blackhole, U - unreachable, P - prohibit
 8 ADC 10.5.5.3/32 10.5.5.3 lobridge 0
 ```
 
-The route 10.1.1.0/24 was received from a remote BGP peer and is installed in both VRF routing tables.
+路由 10.1.1.0/24 是从远程 BGP 对等体收到的，并且已安装到两张 VRF 路由表中。
 
 The routes 10.3.3.0/24 and 10.4.4.0/24 are also installed in both VRF routing tables. Each is a connected route in one table and a BGP route in another table. This has nothing to do with their being advertised with BGP. They are simply "advertised" to the local VPNv4 route table and locally reimported after that. Import and export **route-targets** determine in which tables they will end up.
 

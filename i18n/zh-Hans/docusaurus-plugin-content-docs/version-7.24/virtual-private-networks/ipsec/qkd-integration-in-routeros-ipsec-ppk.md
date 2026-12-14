@@ -1,16 +1,17 @@
 ---
-title: "QKD Integration in RouterOS IPsec (PPK)"
-description: 'This page introduces RouterOS IPsec''s Post-Quantum Pre-shared Key (PPK) feature, detailing its integration with Quantum Key Distribution (QKD), supported key sources (static, PSK, QKD), security recommendations, and a two-device setup example.'
+title: "RouterOS IPsec（PPK）中的 QKD 集成"
+description: "本页介绍 RouterOS IPsec 的后量子预共享密钥（PPK）功能，详细说明其与量子密钥分发（QKD）的集成、支持的密钥来源（static、PSK、QKD）、安全建议，以及双设备配置示例。"
 tags:
   - 'ipsec'
   - 'qkd'
   - 'ppk'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:22:59.878Z"
+translated_at: "2026-12-14T02:59:31.160Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "RouterOS IPsec（PPK）中的 QKD 集成"
 ---
 
 ### 1. Introduction
@@ -52,22 +53,22 @@ RouterOS 支持三种 PPK 来源：
 | PSK | 一次性动态生成的预共享密钥。可选择仅用于初始 IKE SA（`psk-ike-initial`）。 |
 | QKD | 从 QKD 服务器动态拉取密钥，使用后即被消耗。 |
 
-### 3. Security Recommendations
+### 3. 安全建议 {#3-security-recommendations}
 
-- All PPK keys should meet RFC 8784 recommendations: ≥256 bits of entropy.
-- Static PPK keys improve post-quantum protection if sufficiently long, but re-use reduces security.
-- Dynamic keys (PSK/QKD) offer stronger security since they are one-time use. Synchronization failure may cause key desynchronization.
+- 所有 PPK 密钥都应满足 RFC 8784 的建议：熵不少于 256 位。
+- 静态 PPK 密钥在足够长时可提升抗量子保护，但重复使用会降低安全性。
+- 动态密钥（PSK/QKD）为一次性使用，因此安全性更强。同步失败可能导致密钥失步。
 
-### 4. Two-Device Setup Overview
+### 4. 双设备配置概览 {#4-two-device-setup-overview}
 
-This manual focuses on a minimal setup with two devices:
+本手册聚焦于两台设备的最小化配置：
 
-| Role | Device | Function |
+| 角色 | 设备 | 功能 |
 | :-- | :-- | :-- |
-| Server | RouterOS | Hosts an IPsec tunnel; provides a QKD/PPK key |
-| Client | ROS/LibreSwan | Connects to the server using QKD/PPK |
+| 服务器 | RouterOS | 托管 IPsec 隧道；提供 QKD/PPK 密钥 |
+| 客户端 | ROS/LibreSwan | 使用 QKD/PPK 连接到服务器 |
 
-The RouterOS server may act as a QKD client to a KME, so no third device is required.
+RouterOS 服务器可以作为 KME 的 QKD 客户端，因此不需要第三台设备。
 
 ```routeros
 # Example of pushing a configuration to a remote peer (IPsec)
@@ -77,14 +78,14 @@ add address=192.168.88.1/32 name=Server exchange-mode=ike2
 set [ find default=yes ] auth-algorithms=sha256 enc-algorithms=aes-256-gcm
 ```
 
-### 5. Configuration Objects
+### 5. 配置对象 {#5-configuration-objects}
 
 #### 5.1 Certificates
 
-QKD requires:
+QKD 需要：
 
-- CA certificate (to validate the server).
-- SAE client certificate (for authentication to the QKD server).
+- CA 证书（用于验证服务器）。
+- SAE 客户端证书（用于向 QKD 服务器进行身份验证）。
 
 ```
 /certificate/import file-name=ca.crt.pem
@@ -93,21 +94,21 @@ QKD requires:
 
 ```
 
-#### 5.2 PSK Example
+#### 5.2 PSK 示例 {#52-psk-example}
 
-Generate one-time PSKs for PPK use:
+生成用于 PPK 的一次性 PSK：
 
 ```
 /ip/ipsec/key/psk/generate count=10 key-size=32
 
 ```
 
-- **count** → number of PSKs to generate.
-- **key-size** → size of each key in bytes (32 bytes = 256 bits).
+- **count** → 要生成的 PSK 数量。
+- **key-size** → 每个密钥的大小，以字节为单位（32 字节 = 256 位）。
 
-#### 5.3 QKD Key Manager
+#### 5.3 QKD 密钥管理器 {#53-qkd-key-manager}
 
-RouterOS server can act as a QKD client:
+RouterOS 服务器可充当 QKD 客户端：
 
 ```
 /ip/ipsec/key/qkd/set address=10.2.3.4:8020 \
@@ -119,17 +120,17 @@ RouterOS server can act as a QKD client:
 
 ```
 
-Parameter descriptions:
+参数说明：
 
-| Parameter | Description |
+| 参数 | 说明 |
 | :-- | :-- |
-| cache-size | Number of keys IPsec will prefetch from the QKD server. |
-| cache-state | Current number of keys cached and available. |
-| key-size | Requested size of each key in bytes (e.g., 32 bytes = 256 bits). |
-| kme-id | Used for certificate validation. If not specified, the KME identity will not be validated. |
-| peer-sae-id | Identifier for the peer SAE. |
+| cache-size | IPsec 将从 QKD 服务器预取的密钥数量。 |
+| cache-state | 当前已缓存且可用的密钥数量。 |
+| key-size | 每个密钥的请求大小，以字节为单位（例如，32 字节 = 256 位）。 |
+| kme-id | 用于证书验证。如果未指定，则不会验证 KME 身份。 |
+| peer-sae-id | 对端 SAE 的标识符。 |
 
-#### 5.4 Profiles and Peers
+#### 5.4 配置文件和对等体 {#54-profiles-and-peers}
 
 ```
 /ip/ipsec/profile/add name=qkd-profile ppk=qkd
@@ -139,16 +140,16 @@ Parameter descriptions:
 
 ```
 
-PPK options for profiles:
+配置文件的 PPK 选项：
 
-| Option | Description |
+| 选项 | 说明 |
 | :-- | :-- |
-| no | PPK disabled. |
-| psk | One-time PSK used for IKE and ESP rekey. |
-| psk-ike-initial | PSK used only for the initial IKE SA (renamed from `psk-ike-only`). |
-| qkd | Keys retrieved from a QKD server. |
+| no | PPK 已禁用。 |
+| psk | 用于 IKE 和 ESP 密钥更新的一次性 PSK。 |
+| psk-ike-initial | 仅用于初始 IKE SA 的 PSK（由 `psk-ike-only` 重命名而来）。 |
+| qkd | 从 QKD 服务器获取的密钥。 |
 
-#### 5.5 Proposal / Policy
+#### 5.5 提议 / 策略 {#55-proposal--policy}
 
 ```
 /ip/ipsec/proposal/add name=qkd-proposal auth-algorithms=sha256 \
@@ -160,22 +161,22 @@ PPK options for profiles:
 
 ### 6. Behaviour
 
-- Dynamic keys: Pulled from `/ip/ipsec/key/psk/` or QKD server, consumed once, then deleted.
-- Static key: Configured per peer, used repeatedly.
-- One-time dynamic keys ensure the strongest protection but require synchronization.
-- Static fallback guarantees tunnel establishment but should be long enough (≥256 bits entropy).
-- PPK usage can optionally be restricted to IKE SA only (`psk-ike-initial`) to reduce key consumption.
+- 动态密钥：从 `/ip/ipsec/key/psk/` 或 QKD 服务器获取，使用一次后即删除。
+- 静态密钥：按对等体配置，可重复使用。
+- 一次性动态密钥可提供最强保护，但需要同步。
+- 静态回退可确保隧道建立，但密钥应足够长（≥256 位熵）。
+- 可选将 PPK 的使用限制为仅 IKE SA（`psk-ike-initial`），以减少密钥消耗。
 
-### 7. Debugging and Troubleshooting
+### 7. 调试与故障排除 {#7-debugging-and-troubleshooting}
 
-To verify QKD integration and key retrieval, enable IPsec debug logging:
+要验证 QKD 集成和密钥获取，请启用 IPsec 调试日志记录：
 
 ```
 /system/logging/add topics=ipsec,debug action=memory
 
 ```
 
-Sample debug output showing QKD key retrieval:
+显示 QKD 密钥获取的调试输出示例：
 
 ```
 2025-10-11 17:32:38 ipsec,debug,packet POST
@@ -186,11 +187,11 @@ Sample debug output showing QKD key retrieval:
 2025-10-11 17:32:38 ipsec,debug,packet qkd: add to cache key 37f4c842-dd82-4c49-8dfc-52a3793e5331: 9bf24
 ```
 
-If keys are not being added to the cache, check network connectivity to the KME, certificate validation, and correct `kme-id` and `peer-sae-id` configuration.
+如果密钥未添加到缓存，请检查与 KME 的网络连通性、证书验证，以及 `kme-id` 和 `peer-sae-id` 配置是否正确。
 
-### 8. Example Export (Two-Device Setup)
+### 8. 示例导出（双设备配置） {#8-example-export-two-device-setup}
 
-#### RouterOS Server
+#### RouterOS 服务器 {#routeros-server}
 
 ```
 /ip/ipsec/key/qkd
@@ -204,7 +205,7 @@ set address=10.2.3.4:8020 cache-size=1 certificate=sae-server key-size=32 \
 
 ```
 
-#### Client Device
+#### 客户端设备 {#client-device}
 
 ```
 /ip/ipsec/key/qkd
@@ -220,35 +221,35 @@ set address=10.2.3.4:8020 cache-size=1 certificate=sae-client key-size=32 \
 
 ### 9. References
 
-- IETF Draft: IKEv2 Post-Quantum PPK: [https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/)
+- IETF 草案：IKEv2 Post-Quantum PPK：[https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/)
 - [https://datatracker.ietf.org/doc/html/rfc9867](https://datatracker.ietf.org/doc/html/rfc9867)
 
-### Notes
+### 备注 {#notes}
 
-#### QKD as a Distribution Mechanism
+#### QKD 作为分发机制 {#qkd-as-a-distribution-mechanism}
 
-- QKD in RouterOS is not a new encryption method itself - it’s a **key distribution mechanism**.
-- It provides dynamically generated keys via the **Key Management Entity (KME)**, which both peers retrieve securely.
+- RouterOS 中的 QKD 本身并不是一种新的加密方法，而是一种**密钥分发机制**。
+- 它通过**密钥管理实体（KME）**提供动态生成的密钥，双方对等体均可安全地获取这些密钥。
 
-#### Dynamic vs Static Sources
+#### 动态源与静态源 {#dynamic-vs-static-sources}
 
-- *Dynamic sources*: QKD-distributed keys, one-time PSKs from `/ip/ipsec/key/psk/`.
-- *Static sources*: Per-peer configured static PPK secret.
-- Recommendation: prefer **dynamic keys** for long-term security; keep a **static fallback** to prevent tunnel drops if dynamic keys run out.
+- *动态源*：由 QKD 分发的密钥，以及来自 `/ip/ipsec/key/psk/` 的一次性 PSK。
+- *静态源*：按对等体配置的静态 PPK 密钥。
+- 建议：为保障长期安全性，优先使用**动态密钥**；同时保留**静态备用密钥**，以防动态密钥耗尽时隧道中断。
 
-#### Security Guidelines (RFC 8784)
+#### 安全指南（RFC 8784） {#security-guidelines-rfc-8784}
 
-- Post-quantum preshared keys should contain **at least 256 bits of entropy** to provide 128-bit post-quantum security.
-- Using only one static key for IKE SA protection is possible, but carries risk if reused.
+- 后量子预共享密钥应包含**至少 256 位熵**，以提供 128 位后量子安全性。
+- 仅使用一个静态密钥来保护 IKE SA 是可行的，但重复使用时会带来风险。
 
-#### Operational Considerations
+#### 运维注意事项 {#operational-considerations}
 
-- **Key exhaustion**: one-time PSKs are consumed quickly during aggressive rekeying (IKE + ESP). QKD avoids this by continuously providing fresh keys.
-- **Hub-and-spoke topologies**: dynamic PSKs need peer association to avoid desynchronization between spokes.
-- **Fallback behavior**: ensure the system can gracefully switch to static PPK if dynamic keys are unavailable.
+- **密钥耗尽**：在频繁的密钥重协商（IKE + ESP）过程中，一次性 PSK 会被迅速消耗。QKD 通过持续提供新密钥来避免这一问题。
+- **Hub-and-spoke 拓扑**：动态 PSK 需要与对端关联，以避免各分支节点之间失去同步。
+- **回退行为**：确保在动态密钥不可用时，系统能够平稳切换到静态 PPK。
 
-#### Compatibility Notes
+#### 兼容性说明 {#compatibility-notes}
 
-- **RouterOS - RouterOS**: supports both PSK and QKD PPK.
-- **RouterOS - LibreSwan**: works with static PPK; dynamic PSK may require custom builds.
-- **RouterOS - StrongSwan**: requires adaptation, as identifiers differ between draft versions.
+- **RouterOS - RouterOS**：同时支持 PSK 和 QKD PPK。
+- **RouterOS - LibreSwan**：可与静态 PPK 配合使用；动态 PSK 可能需要自定义构建。
+- **RouterOS - StrongSwan**：需要进行适配，因为不同草案版本之间的标识符有所不同。

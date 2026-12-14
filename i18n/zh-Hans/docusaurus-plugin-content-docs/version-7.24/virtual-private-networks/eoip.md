@@ -1,12 +1,12 @@
 ---
 title: "EoIP"
-description: 'Ethernet over IP (EoIP) Tunneling in MikroTik RouterOS creates secure Layer 2 bridges over IP networks using GRE encapsulation, supporting flexible topologies like LAN extension and encrypted connections with IPsec.'
+description: "MikroTik RouterOS 中的 Ethernet over IP（EoIP）隧道通过 GRE 封装在 IP 网络上创建安全的二层网桥，支持 LAN 扩展以及使用 IPsec 的加密连接等灵活拓扑。"
 tags:
   - 'eoip'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/eoip
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:22:59.878Z"
+translated_at: "2026-12-14T02:59:31.160Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
