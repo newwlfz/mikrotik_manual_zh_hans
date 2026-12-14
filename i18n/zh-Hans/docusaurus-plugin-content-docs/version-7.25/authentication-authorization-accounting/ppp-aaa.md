@@ -1,13 +1,13 @@
 ---
 title: "PPP AAA"
-description: 'MikroTik RouterOS PPP AAA functionality provides authentication, authorization, and accounting with local and RADIUS support. PPP profiles define default settings for user access records, including bridge configurations, rate limiting, and security options like encryption and compression.'
+description: "MikroTik RouterOS PPP AAA 功能通过本地和 RADIUS 支持提供身份验证、授权和计费。PPP 配置文件为用户访问记录定义默认设置，包括网桥配置、速率限制以及加密和压缩等安全选项。"
 tags:
   - 'ppp'
   - 'aaa'
   - 'radius'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/ppp-aaa
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T13:01:00.499Z"
+translated_at: "2026-12-14T14:31:44.398Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -127,40 +127,40 @@ PPP 用户数据库存储 PPP 用户的访问记录，并为每个用户分配 P
 
 ## 属性 {#properties-2}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (*IP address*) | The IP address the client got from the server |
-| **bytes** (*integer*) | Number of bytes transferred through this connection. The first figure represents the amount of transmitted traffic from the router's point of view, while the second one shows the amount of received traffic. |
-| **caller-id** (*string*) | For  [PPTP](/docs/virtual-private-networks/pptp) and  [L2TP](/docs/virtual-private-networks/l2tp) it is the IP address the client connected from. For  [PPPoE](/docs/virtual-private-networks/pppoe), it is the MAC address the client connected from. |
-| **encoding** (*string*) | Shows encryption and encoding (separated with '/' if asymmetric) being used in this connection |
-| **limit-bytes-in** (*integer*) | The maximum number of bytes the user is allowed to send to the router. |
-| **limit-bytes-out** (*integer*) | The maximum number of bytes the user is allowed to send to the client. |
-| **name** (*string*) | User name supplied at the authentication stage |
-| **packets** (*integer/integer*) | Number of packets transferred through this connection. The first figure represents the amount of transmitted traffic from the router's point of view, while the second one shows the amount of received traffic |
-| **service** (*async \| isdn \| l2tp \| pppoe \| pptp \| ovpn \| sstp*) | Type of service the user is using. |
-| **session-id** (*string*) | Shows the unique client identifier. |
-| **uptime** (*time*) | User's uptime |
+| **address** (*IP address*) | 客户端从服务器获取的 IP 地址 |
+| **bytes** (*integer*) | 通过此连接传输的字节数。第一个数值表示从路由器角度看发送的流量，第二个数值表示接收的流量。 |
+| **caller-id** (*string*) | 对于 [PPTP](/docs/virtual-private-networks/pptp) 和 [L2TP](/docs/virtual-private-networks/l2tp)，它表示客户端连接时所使用的 IP 地址。对于 [PPPoE](/docs/virtual-private-networks/pppoe)，它表示客户端连接时所使用的 MAC 地址。 |
+| **encoding** (*string*) | 显示此连接中使用的加密和编码（非对称时以“/”分隔） |
+| **limit-bytes-in** (*integer*) | 允许用户发送到路由器的最大字节数。 |
+| **limit-bytes-out** (*integer*) | 允许用户发送到客户端的最大字节数。 |
+| **name** (*string*) | 在认证阶段提供的用户名 |
+| **packets** (*integer/integer*) | 通过此连接传输的数据包数量。第一个数值表示从路由器角度看发送的流量，第二个数值表示接收的流量 |
+| **service** (*async \| isdn \| l2tp \| pppoe \| pptp \| ovpn \| sstp*) | 用户正在使用的服务类型。 |
+| **session-id** (*string*) | 显示唯一的客户端标识符。 |
+| **uptime** (*time*) | 用户在线时间 |
 
-## Remote AAA
+## 远程 AAA {#remote-aaa}
 
-**Sub-menu:** `/ppp/aaa`
+**子菜单：** `/ppp/aaa`
 
-Settings in this submenu allow setting RADIUS accounting and authentication. Note that the RADIUS user database is consulted only if the required username is not found in the local user database.
+此子菜单中的设置可用于配置 RADIUS 计费和认证。请注意，仅当本地用户数据库中不存在所需的用户名时，才会查询 RADIUS 用户数据库。
 
-## Properties {#properties-3}
+## 属性 {#properties-3}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **accounting** (*yes \| no*; Default: **yes**) | Enable RADIUS accounting |
-| **interim-update** (*time*; Default: **0s**) | Interim-Update time interval |
-| **use-radius** (*yes \| no*; Default: **no**) | Enable user authentication via RADIUS. If an entry in the local secret database is not found, then the client will be authenticated via RADIUS. |
-| **enable-ipv6-accounting** (*yes \| no*; Default: **no**) | Enable IPv6 separate accounting. PPP service counts Layer2, IPv4 and IPv6 data all together when reporting network usage statistics to the RADIUS server by default. If it is required to differentiate between IPv4 and IPv6 traffic, then this option can be enabled. Prerequisites for it to work are that the prefix must be assigned to the client through PPP service and also rate-limit must be provided. Dynamically created queue statistics will be used as counters for IPv6 data, which then will be included in accounting packets as separate IPv6 statistics attributes. This will not work for prefixes assigned by a dynamically created DHCPv6 server due to the provided prefix pool or PPP/Profile configuration. Then prefix assignment is handled by DHCP service, not PPP, thus accounting can not be managed by PPP service. |
+| **accounting**（*yes \| no*；默认值：**yes**） | 启用 RADIUS 计费 |
+| **interim-update**（*time*；默认值：**0s**） | Interim-Update 时间间隔 |
+| **use-radius**（*yes \| no*；默认值：**no**） | 启用通过 RADIUS 进行的用户认证。如果本地密钥数据库中不存在相应条目，则客户端将通过 RADIUS 进行认证。 |
+| **enable-ipv6-accounting**（*yes \| no*；默认值：**no**） | 启用 IPv6 独立计费。默认情况下，PPP 服务向 RADIUS 服务器报告网络使用统计信息时，会合并统计 Layer2、IPv4 和 IPv6 数据。如果需要区分 IPv4 和 IPv6 流量，则可启用此选项。要使其生效，前提是必须通过 PPP 服务向客户端分配前缀，并且必须提供 rate-limit。动态创建的队列统计信息将用作 IPv6 数据的计数器，这些统计信息随后将作为单独的 IPv6 统计属性包含在计费数据包中。对于由动态创建的 DHCPv6 server 分配的前缀，此功能将无法生效，原因在于前缀来自所提供的前缀池或 PPP/Profile 配置。此时，前缀分配由 DHCP 服务处理，而不是 PPP，因此 PPP 服务无法管理计费。 |
 
-## Examples
+## 示例 {#examples}
 
-#### Add new profile
+#### 添加新配置文件 {#add-new-profile}
 
-To add the profile ex that assigns the router itself the 10.0.0.1 address, and the addresses from the ex pool to the clients, filtering traffic coming from clients through mypppclients chain:
+要添加配置文件 ex，让路由器自身获得 10.0.0.1 地址，并把 ex 地址池中的地址分配给客户端，同时通过 mypppclients 链过滤来自客户端的流量：
 
 ```ros
 [admin@rb13] /ppp/profile> add name=ex local-address=10.0.0.1 remote-address=ex incoming-filter=mypppclients
@@ -176,9 +176,9 @@ Flags: * - default
 [admin@rb13] /ppp/profile>
 ```
 
-#### Add new user
+#### 添加新用户 {#add-new-user}
 
-To add the user "ex" with password "lkjrht" and profile "ex" available for PPTP service only, enter the following command:
+要添加用户“ex”（密码为“lkjrht”，配置文件为“ex”，且仅可用于 PPTP 服务），请输入以下命令：
 
 ```ros
 [admin@rb13] /ppp/secret> add name=ex password=lkjrht service=pptp profile=ex

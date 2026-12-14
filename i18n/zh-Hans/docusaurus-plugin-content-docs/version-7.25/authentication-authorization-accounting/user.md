@@ -7,7 +7,7 @@ tags:
   - 'user-groups'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/user
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T13:01:00.499Z"
+translated_at: "2026-12-14T14:31:44.398Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -33,33 +33,33 @@ translation_source: "llm"
 
 未列出的策略会从该组中撤销。密码可包含任意字符，包括空格和 UTF-8 字符。添加用户时，password 参数为必填项；显式设置为空密码（`password=""`）允许使用空密码登录。
 
-Set `address` to an IP prefix to allow the user to log in only from matching source addresses:
+将 `address` 设置为 IP 前缀，使用户只能从匹配的源地址登录：
 
 ```ros
 /user/set john address=192.168.88.0/24
 ```
 
-User names accept letters, digits and the characters `_` `.` `#` `-` `@`, must end with a letter or a digit, and cannot start with `.` or `-`.
+用户名可包含字母、数字以及字符 `_` `.` `#` `-` `@`，必须以字母或数字结尾，且不能以 `.` 或 `-` 开头。
 
-For all user properties, see [`/user`](/docs/cli-reference/user) in the CLI reference.
+有关全部用户属性，请参阅 CLI 参考中的 [`/user`](/docs/cli-reference/user)。
 
-## Change a password
+## 更改密码 {#change-a-password}
 
-Users change their own password with the `/password` command, in interactive mode or in one line:
+用户使用 `/password` 命令修改自己的密码，可在交互模式下修改，也可在一行命令中完成：
 
 ```ros
 /password old-password=StrongPass123! new-password=NewStrongPass456 confirm-new-password=NewStrongPass456
 ```
 
-The user's group must include the `password` policy, otherwise the command fails with "not enough permissions".
+用户所属的用户组必须包含 `password` 策略，否则命令会失败并提示“not enough permissions”。
 
-An administrator changes another user's password with `/user/set`:
+管理员使用 `/user/set` 修改其他用户的密码：
 
 ```ros
 /user/set john password="NewStrongPass456"
 ```
 
-To force a user to set a new password at the next login, expire the current password:
+如需强制用户在下次登录时设置新密码，请将当前密码设为过期：
 
 ```ros
 /user/expire-password john
@@ -73,15 +73,15 @@ Columns: NAME, GROUP, ADDRESS, INACTIVITY-POLICY
 2 E john  managers  192.168.88.0/24  none
 ```
 
-At the next interactive login the router asks the user for a new password; a new password set by an administrator also clears the `E` flag.
+下次交互式登录时，路由器会要求用户设置新密码；管理员设置的新密码也会清除 `E` 标志。
 
-Require stronger passwords with the complexity settings in [`/user/settings`](/docs/cli-reference/user/settings): `minimum-password-length` and `minimum-categories` (how many of the groups digits, lowercase letters, uppercase letters and symbols the password must contain).
+通过 [`/user/settings`](/docs/cli-reference/user/settings) 中的复杂度设置强制使用更强的密码：`minimum-password-length` 和 `minimum-categories`（即密码必须包含数字、小写字母、大写字母和符号中的多少组）。
 
-## User groups
+## 用户组 {#user-groups}
 
-Groups assign access rights to users. The full list of policies and what each one grants is in [`/user/group`](/docs/cli-reference/user/group).
+组用于向用户分配访问权限。完整的策略列表及每项策略授予的权限请参阅 [`/user/group`](/docs/cli-reference/user/group)。
 
-RouterOS has three default groups which cannot be deleted:
+RouterOS 有三个无法删除的默认用户组：
 
 ```ros
 [admin@MikroTik] > /user/group/print
@@ -99,27 +99,27 @@ RouterOS has three default groups which cannot be deleted:
 ```
 
 :::warning
-Even the `read` group includes the `reboot` and `sensitive` policies. Do not give it to untrusted users; create a custom group with only the policies they need instead.
+即使是 `read` 用户组也包含 `reboot` 和 `sensitive` 策略。不要将其分配给不受信任的用户；而应创建一个仅包含其所需策略的自定义用户组。
 :::
 
-The exclamation mark `!` in front of a policy revokes it from the group.
+在策略前加上感叹号 `!`，会从用户组中撤销该策略。
 
-## Lock or close inactive sessions
+## 锁定或关闭非活动会话 {#lock-or-close-inactive-sessions}
 
-Set `inactivity-timeout` (range 1 minute to 24 hours) and `inactivity-policy` on a user to handle idle console sessions:
+为用户设置 `inactivity-timeout`（范围为 1 分钟至 24 小时）和 `inactivity-policy`，以处理空闲的控制台会话：
 
-- `logout` closes the idle session with the message "`<name>` was logged out due to inactivity".
-- `lockscreen` locks the session and asks for the user's password to resume it; <kbd>Control</kbd>+<kbd>D</kbd> closes the locked session.
+- `logout` 会关闭空闲会话，并显示消息“`<name>` was logged out due to inactivity”。
+- `lockscreen` 会锁定会话，并要求输入用户密码才能恢复；<kbd>Control</kbd>+<kbd>D</kbd> 会关闭已锁定的会话。
 
-## SSH keys
+## SSH 密钥 {#ssh-keys}
 
-The `/user/ssh-keys` menu stores public SSH keys assigned to users, and `/user/ssh-keys/private` stores the private keys that identify the router itself when it connects to other devices with SSH, for example with `/system/ssh` or `/tool/fetch`.
+`/user/ssh-keys` 菜单存储分配给用户的 SSH 公钥，而 `/user/ssh-keys/private` 存储用于标识路由器自身的私钥；当路由器通过 SSH 连接其他设备时（例如使用 `/system/ssh` 或 `/tool/fetch`）会使用这些私钥。
 
 :::warning
-When a user has an SSH key assigned, SSH no longer accepts password authentication for that user. See the [SSH](/docs/management-tools/ssh) page for the supported configurations.
+当为用户分配了 SSH 密钥后，SSH 将不再接受该用户的密码认证。支持的配置请参阅 [SSH](/docs/management-tools/ssh) 页面。
 :::
 
-Upload the key file to the router and import it for a user:
+将密钥文件上传到路由器，然后为用户导入：
 
 ```ros
 /user/ssh-keys/import public-key-file=mykey.pub user=john info="john laptop"
@@ -132,23 +132,23 @@ Columns: USER, KEY-TYPE, BITS, INFO
 1  john  ed25519    256  john laptop
 ```
 
-Public key import accepts OpenSSH one-line, PKCS#1 PEM (`BEGIN RSA PUBLIC KEY`) and PKCS#8/SPKI PEM (`BEGIN PUBLIC KEY`) files. You can also paste an OpenSSH-format key directly with `/user/ssh-keys/add key="ssh-ed25519 AAAA..." user=john`; a comment at the end of the key string becomes the key's `info`.
+公钥导入支持 OpenSSH 单行格式、PKCS#1 PEM（`BEGIN RSA PUBLIC KEY`）和 PKCS#8/SPKI PEM（`BEGIN PUBLIC KEY`）文件。也可以直接使用 `/user/ssh-keys/add key="ssh-ed25519 AAAA..." user=john` 粘贴 OpenSSH 格式的密钥；密钥字符串末尾的注释将成为该密钥的 `info`。
 
-Private key import accepts PKCS#1 PEM (`BEGIN RSA PRIVATE KEY`) and PKCS#8 files, plain (`BEGIN PRIVATE KEY`) and encrypted (`BEGIN ENCRYPTED PRIVATE KEY`, requires the `passphrase` argument):
+私钥导入支持 PKCS#1 PEM（`BEGIN RSA PRIVATE KEY`）和 PKCS#8 文件，后者包括明文（`BEGIN PRIVATE KEY`）和加密（`BEGIN ENCRYPTED PRIVATE KEY`，需要 `passphrase` 参数）：
 
 ```ros
 /user/ssh-keys/private/import private-key-file=routerkey.pem user=john passphrase=keypass
 ```
 
-OpenSSH-format private keys (`BEGIN OPENSSH PRIVATE KEY`) are not accepted. For all properties, see [`/user/ssh-keys`](/docs/cli-reference/user/ssh-keys) and [`/user/ssh-keys/private`](/docs/cli-reference/user/ssh-keys/private) in the CLI reference.
+OpenSSH 格式的私钥（`BEGIN OPENSSH PRIVATE KEY`）不被接受。有关所有属性，请参阅 CLI 参考中的 [`/user/ssh-keys`](/docs/cli-reference/user/ssh-keys) 和 [`/user/ssh-keys/private`](/docs/cli-reference/user/ssh-keys/private)。
 
 :::info
-RSA keys with a weak public exponent (7 or lower) continue to work, but are flagged with the comment `key uses insecure RSA public exponent!` in the print output of `/user/ssh-keys` and `/user/ssh-keys/private`. Replace such a key pair with a stronger one.
+公钥指数较弱（7 或更低）的 RSA 密钥仍可继续使用，但会在 `/user/ssh-keys` 和 `/user/ssh-keys/private` 的 print 输出中显示 `key uses insecure RSA public exponent!` 注释标记。请将此类密钥对替换为更强的密钥对。
 :::
 
-## RADIUS authentication
+## RADIUS 认证 {#radius-authentication}
 
-Router user remote AAA authenticates management logins against a RADIUS server and sends it accounting records. Configure the RADIUS client first: add a [`/radius`](/docs/cli-reference/radius) entry with `service=login`, then enable [`/user/aaa`](/docs/cli-reference/user/aaa). For the RADIUS server, any RouterOS with the [User Manager](/docs/authentication-authorization-accounting/user-manager) package works:
+路由器用户的远程 AAA 会通过 RADIUS 服务器对管理登录进行认证，并向其发送计费记录。请先配置 RADIUS 客户端：添加一个带有 `service=login` 的 [`/radius`](/docs/cli-reference/radius) 条目，然后启用 [`/user/aaa`](/docs/cli-reference/user/aaa)。对于 RADIUS 服务器，任何装有 [User Manager](/docs/authentication-authorization-accounting/user-manager) 软件包的 RouterOS 均可使用：
 
 ```ros
 # on the RADIUS server
@@ -161,13 +161,13 @@ Router user remote AAA authenticates management logins against a RADIUS server a
 /user/aaa/set use-radius=yes
 ```
 
-User Manager allows one concurrent login per user by default (`shared-users`); a second login with the same name is refused while the first session is active.
+User Manager 默认允许每个用户一个并发登录（`shared-users`）；当第一个会话处于活动状态时，使用相同名称的第二次登录会被拒绝。
 
-RADIUS is consulted only for user names that do not exist in the local user database; a local user with the same name always takes precedence. RADIUS-authenticated users get `default-group` (`read` by default), unless the server sends a `Mikrotik-Group` attribute naming a different local group (in User Manager, set it on the user with `attributes="Mikrotik-Group:full"`). Groups listed in `exclude-groups` are never accepted from the server and the user gets `default-group` instead.
+仅当用户名不存在于本地用户数据库时，才会查询 RADIUS；同名的本地用户始终优先。通过 RADIUS 认证的用户会获得 `default-group`（默认为 `read`），除非服务器发送的 `Mikrotik-Group` 属性指定了其他本地组（在 User Manager 中，请在用户上设置 `attributes="Mikrotik-Group:full"`）。`exclude-groups` 中列出的组绝不会从服务器接受，用户将改为获得 `default-group`。
 
-Active RADIUS-authenticated sessions show the `R` (radius) flag in `/user/active/print`.
+活动的 RADIUS 认证会话会在 `/user/active/print` 中显示 `R`（radius）标志。
 
-## Monitor active sessions
+## 监控活动会话 {#monitor-active-sessions}
 
 `/user/active/print` shows the connected management sessions:
 

@@ -1,16 +1,17 @@
 ---
-title: "User Manager"
-description: 'User Manager in RouterOS provides centralized RADIUS authentication and authorization for services like DHCP, Hotspot, and PPP with support for multiple authentication methods. It includes customizable RADIUS attributes for tunnel configurations and session management, with licensing affecting active sessions.'
+title: "用户管理器"
+description: "RouterOS 中的 User Manager 为 DHCP、Hotspot 和 PPP 等服务提供集中式 RADIUS 认证与授权，并支持多种认证方式。它包含用于隧道配置和会话管理的可自定义 RADIUS 属性，且许可会影响活动会话。"
 tags:
   - 'radius'
   - 'authentication'
   - 'authorization'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T13:01:00.499Z"
+translated_at: "2026-12-14T14:31:44.398Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "用户管理器"
 ---
 
 ## 概述 {#overview}
@@ -297,131 +298,131 @@ Profile-Limitations 表将 Limitations 与 Profiles 关联起来，并定义其�
 
 **Properties**
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **accounting-port** (*integer*; Default: **1813**) | Port to listen for RADIUS accounting requests. |
-| **authentication-port**(*integer*; Default: **1812**) | Port to listen for RADIUS authentication requests. |
-| ***certificate*** (*certificate*; Default: ) | [Certificate from certificate store](/docs/authentication-authorization-accounting/certificates) for use in EAP TLS-type authentication methods. |
-| ***enabled*** (*yes \| no*; Default: **no**) | Whether the User Manager functionality is enabled. |
-| **radsec-certificate**(certificate; Default:) | [Certificate from certificate store](/docs/authentication-authorization-accounting/certificates) for use with RadSec protocol. |
-| **use-profiles**(*yes \| no*; Default: **no**) | Whether to use **Profiles** and **Limitations**. When set to *no,* only **User** configuration is required to run User Manager. |
+| **accounting-port**（*integer*；默认值：**1813**） | 用于监听 RADIUS 计费请求的端口。 |
+| **authentication-port**（*integer*；默认值：**1812**） | 用于监听 RADIUS 认证请求的端口。 |
+| ***certificate***（*certificate*；默认值：） | [证书存储中的证书](/docs/authentication-authorization-accounting/certificates)，用于 EAP TLS 类型的认证方式。 |
+| ***enabled***（*yes \| no*；默认值：**no**） | 是否启用 User Manager 功能。 |
+| **radsec-certificate**（certificate；默认值：） | [证书存储中的证书](/docs/authentication-authorization-accounting/certificates)，用于 RadSec 协议。 |
+| **use-profiles**（*yes \| no*；默认值：**no**） | 是否使用 **Profiles** 和 **Limitations**。设置为 *no* 时，运行 User Manager 只需配置 **User**。 |
 
 ### Advanced
 
-**Sub-menu:** `/user-manager/advanced`
+**子菜单：** `/user-manager/advanced`
 
 **Properties**
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **paypal-allow** (*yes \| no*; Default: **no**) | Whether to enable PayPal functionality for User Manager. |
-| **paypal-currency** (*string*; Default: **USD**) | The currency related to the *price* setting in which users will be billed. |
-| **paypal-password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | The password of your PayPal API account. |
-| **paypal-signature** (*string*; Default: ) | The signature of your PayPal API account. |
-| **paypal-use-sandbox** (*yes \| no*; Default: **no**) | Whether to use PayPal's sandbox environment for testing purposes. |
-| **paypal-user** (*string*; Default: ) | The username of your PayPal API account. |
-| **web-private-password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Password for accessing the */um/PRIVATE/* section over HTTP. |
-| **web-private-username** (*string*; Default: ) | Username for accessing the */um/PRIVATE/* section over HTTP. |
+| **paypal-allow**（*yes \| no*；默认：**no**） | 是否为 User Manager 启用 PayPal 功能。 |
+| **paypal-currency**（*string*；默认：**USD**） | 与 *price* 设置相关的货币，用户将按此货币计费。 |
+| **paypal-password**（*string*；默认：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | PayPal API 账户的密码。 |
+| **paypal-signature**（*string*；默认：） | PayPal API 账户的签名。 |
+| **paypal-use-sandbox**（*yes \| no*；默认：**no**） | 是否使用 PayPal 的沙盒环境进行测试。 |
+| **paypal-user**（*string*；默认：） | PayPal API 账户的用户名。 |
+| **web-private-password**（*string*；默认：） *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于通过 HTTP 访问 */um/PRIVATE/* 区域的密码。 |
+| **web-private-username**（*string*；默认：） | 用于通过 HTTP 访问 */um/PRIVATE/* 区域的用户名。 |
 
 ## Users
 
-**Sub-menu:** `/user-manager/user`
+**子菜单：** `/user-manager/user`
 
-### Properties {#properties-5}
+### 属性 {#properties-5}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **attributes** (*array of attributes*; Default: ) | Custom set of **Attributes** with their values that will additionally be added to Access-Accept messages. |
-| **caller-id**(*string*; Default: ) | Allow user's authentication with a specific *Calling-Station-Id* value. |
-| **comment** (*string*; Default: ) | Short description of the user. |
-| **disabled** (*yes \| no*; Default: **no**) | Controls whether the user can be used or not. |
-| **group** (*group*; Default: **default**) | Name of the **Group** the user is associated to. |
-| **name** (*string*; Default: ) | Username for session authentication. |
-| **otp-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | A one-time password token that is attached to the password. |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | The password of the user for session authentication. |
-| **shared-users** (*integer \| unlimited*; Default: **1**) | The total number of sessions the user can simultaneously establish. |
+| **attributes**（*array of attributes*；默认值：） | 自定义的一组 **Attributes** 及其值，这些属性将额外添加到 Access-Accept 报文中。 |
+| **caller-id**（*string*；默认值：） | 允许用户使用特定的 *Calling-Station-Id* 值进行认证。 |
+| **comment**（*string*；默认值：） | 用户的简短说明。 |
+| **disabled**（*yes \| no*；默认值：**no**） | 控制该用户是否可用。 |
+| **group**（*group*；默认值：**default**） | 该用户所关联的 **Group** 名称。 |
+| **name**（*string*；默认值：） | 用于会话认证的用户名。 |
+| **otp-secret**（*string*；默认值：）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 附加到密码上的一次性密码令牌。 |
+| **password**（*string*；默认值：）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于会话认证的用户密码。 |
+| **shared-users**（*integer \| unlimited*；默认值：**1**） | 该用户可同时建立的会话总数。 |
 
-### Commands {#commands-2}
+### 命令 {#commands-2}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **add-batch-users** () | The command can generate multiple user accounts based on various parameters. |
-| **generate-voucher** () | Generates a file based on *voucher-template* that can be presented to the end user. |
-| **monitor** () | Shows total statistics for a user. Stats include *total-uptime*, *total-download*, *total-upload*, *active-sessions*, *actual-profile*, *attributes-details*. |
+| **add-batch-users**（） | 该命令可根据各种参数生成多个用户账户。 |
+| **generate-voucher**（） | 根据 *voucher-template* 生成文件，该文件可呈现给最终用户。 |
+| **monitor**（） | 显示某个用户的总体统计数据。统计项包括 *total-uptime*、*total-download*、*total-upload*、*active-sessions*、*actual-profile*、*attributes-details*。 |
 
-## User Groups
+## 用户组 {#user-groups}
 
-**Sub-menu:** `/user-manager/user/group`
+**子菜单：** `/user-manager/user/group`
 
-User groups define common characteristics of multiple users such as allowed authentication methods and RADIUS attributes. There are two groups already present in User Manager called *default* and *default-anonymous*.
+用户组用于定义多个用户的共同特征，例如允许的认证方式和 RADIUS 属性。User Manager 中已预置两个组，分别为 *default* 和 *default-anonymous*。
 
-### Properties {#properties-6}
+### 属性 {#properties-6}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **attributes** (*array of attributes*; Default: ) | Custom set of **Attributes** with their values that will additionally be added to Access-Accept messages for users in this group. |
-| **comment** (*string*; Default: ) | Short description of the group. |
-| **inner-auths** (*list of auths*; Default: ) | List of allowed authentication methods for tunneled (outer) authentication methods. Supported inner authentication methods - *ttls-pap*, *ttls-chap*, *ttls-mschap1*, *ttls-mschap2*, *peap-mschap2*. |
-| **name** (*string*; Default: ) | Unique name of the group. |
-| **outer-auths** (*list of auths*; Default: ) | List of allowed authentication methods. Supported outer authentication methods - *pap*, *chap*, *mschap1*, *mschap2*, *eap-tls*, *eap-ttls*, *eap-peap*, *eap-mschap2*. |
+| **attributes**（*属性数组*；默认值：） | 自定义的 **Attributes** 集合及其值，这些内容会额外添加到该组用户的 Access-Accept 消息中。 |
+| **comment**（*字符串*；默认值：） | 该组的简短描述。 |
+| **inner-auths**（*认证方式列表*；默认值：） | 隧道（外部）认证方式所允许的认证方式列表。支持的内层认证方式：*ttls-pap*、*ttls-chap*、*ttls-mschap1*、*ttls-mschap2*、*peap-mschap2*。 |
+| **name**（*字符串*；默认值：） | 该组的唯一名称。 |
+| **outer-auths**（*认证方式列表*；默认值：） | 允许的认证方式列表。支持的外部认证方式：*pap*、*chap*、*mschap1*、*mschap2*、*eap-tls*、*eap-ttls*、*eap-peap*、*eap-mschap2*。 |
 
-## User Profiles
+## 用户配置文件 {#user-profiles}
 
-**Sub-menu:** `/user-manager/user-profile`
+**子菜单：** `/user-manager/user-profile`
 
-This menu assigns users a profile and tracks the status of the profile. A single user can have multiple profiles assigned; however, only one can be used at the same time. A user will seamlessly be switched to the next profile when the currently active profile expires without dropping the user's session.
+该菜单为用户分配配置文件并跟踪配置文件的状态。单个用户可分配多个配置文件；但同一时间只能使用一个。当前活动配置文件过期时，用户将无缝切换到下一个配置文件，而不会断开用户会话。
 
-### Properties {#properties-7}
+### 属性 {#properties-7}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **profile** (*profile*; Default: ) | Name of the profile to assign to a user. |
-| **user**(*user*; Default: ) | Name of the user to use a particular profile. |
+| **profile** (*profile*; Default: ) | 要分配给用户的 profile 的名称。 |
+| **user**(*user*; Default: ) | 要使用特定 profile 的用户的名称。 |
 
-### Read-only properties {#read-only-properties-1}
+### 只读属性 {#read-only-properties-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **end-time** (*datetime*) | Date and time the **User Profile** will expire. |
-| **state** (*running active* \| running \| *used*) | The current state of the **User Profile**. *Running active -* a currently used profile by the user. *Running* - a profile is ready to be used. *Used* - an expired profile that can no longer be activated. |
+| **end-time** (*datetime*) | **User Profile** 的过期日期和时间。 |
+| **state** (*running active* \| running \| *used*) | **User Profile** 的当前状态。*Running active* - 用户当前正在使用的配置。*Running* - 配置已就绪，可供使用。*Used* - 已过期且无法再激活的配置。 |
 
-### Commands {#commands-3}
+### 命令 {#commands-3}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **activate-user-profile** () | Makes a **User Profile** entry active immediately. |
+| **activate-user-profile** () | 立即激活 **User Profile** 条目。 |
 
-## WEB Interface
+## WEB 界面 {#web-interface}
 
-Each user has access to his personal profile using a WEB interface. The WEB interface can be accessed by adding the "/um/" directory to the router's IP or domain, for example, `http://example.com/um/`. Note that the WEB interface is affected by IP Services "www" and "www-ssl". The WEB interface can be customized using CSS, JavaScript, and HTML.
+每个用户都可以通过 WEB 界面访问自己的个人资料。在路由器的 IP 地址或域名后添加“/um/”目录即可访问 WEB 界面，例如 `http://example.com/um/`。请注意，WEB 界面受 IP Services 中“www”和“www-ssl”的影响。WEB 界面可使用 CSS、JavaScript 和 HTML 进行自定义。
 
-### Customizable file reference
+### 可自定义文件参考 {#customizable-file-reference}
 
-| File | Description |
+| 文件 | 说明 |
 | :-- | :-- |
-| **css/login.css** | Cascading style sheet file used in the login prompt page. |
-| **css/user.css** | Cascading style sheet file used in user's profile page. |
-| **img/PayPal\_mark\_37x23.gif** | PayPal logo image. |
-| **img/ajax-loader.gif** | Loading gif while processing page switching. |
-| **img/mikrotik\_logo.png** | MikroTik logo that is displayed on all pages. |
-| **js/generic.js** | Javascript file used on all pages. |
-| **js/login.js** | Javascript file used in the login prompt page. |
-| **js/user.js** | Javascript file used in user's profile page. |
-| **user/login\_dynamic.html** | Layout of the login prompt page. |
-| **user/user\_dynamic.html** | Layout of the user's profile page. |
+| **css/login.css** | 登录提示页面使用的层叠样式表文件。 |
+| **css/user.css** | 用户资料页面使用的层叠样式表文件。 |
+| **img/PayPal\_mark\_37x23.gif** | PayPal 标志图像。 |
+| **img/ajax-loader.gif** | 处理页面切换时显示的加载 GIF。 |
+| **img/mikrotik\_logo.png** | 在所有页面上显示的 MikroTik 标志。 |
+| **js/generic.js** | 所有页面使用的 JavaScript 文件。 |
+| **js/login.js** | 登录提示页面使用的 JavaScript 文件。 |
+| **js/user.js** | 用户资料页面使用的 JavaScript 文件。 |
+| **user/login\_dynamic.html** | 登录提示页面的布局。 |
+| **user/user\_dynamic.html** | 用户资料页面的布局。 |
 
-## Application Guides
+## 应用指南 {#application-guides}
 
-### Batch user creation
+### 批量创建用户 {#batch-user-creation}
 
-It is possible to create multiple new users with randomly generated usernames and passwords. For example, the following command will generate 3 new users with 6 lowercase symbols as the username and 6 lowercase letters, uppercase letters, and numbers as the password.
+可以创建多个新用户，其用户名和密码随机生成。例如，以下命令将生成 3 个新用户，用户名为 6 个小写符号，密码为 6 个小写字母、大写字母和数字。
 
 ```ros
 /user-manager/user
 add-batch-users number-of-users=3 password-characters=lowercase,numbers,uppercase password-length=6 username-characters=lowercase username-length=6
 ```
 
-The command-generated users can be seen by printing the users table:
+打印用户表即可查看命令生成的用户：
 
 ```ros
 /user-manager/user/print 
@@ -434,22 +435,22 @@ Flags: X - disabled
 
 ```
 
-### Providing NAS with custom RADIUS attributes
+### 为 NAS 提供自定义 RADIUS 属性 {#providing-nas-with-custom-radius-attributes}
 
-It is possible to send additional RADIUS attributes during the authentication process to provide NAS with custom information about the session, such as what IP address should be assigned to the supplicant or what address pool to use for address assignment.
+在认证过程中可以发送额外的 RADIUS 属性，向 NAS 提供有关会话的自定义信息，例如应为申请者分配哪个 IP 地址，或使用哪个地址池进行地址分配。
 
-#### Static IP address for a user
+#### 为用户分配静态 IP 地址 {#static-ip-address-for-a-user}
 
-To assign the end user a static IP address, the *Framed-IP-Address* attribute can be used. When using static IP address allocation, *shared-sessions* must be set to 1 to prevent cases when a user has multiple simultaneous sessions, but there is only one IP address. For example:
+要为终端用户分配静态 IP 地址，可以使用 *Framed-IP-Address* 属性。使用静态 IP 地址分配时，必须将 *shared-sessions* 设置为 1，以避免出现用户有多个并发会话但只有一个 IP 地址的情况。例如：
 
 ```ros
 /user-manager/user
 set [find name=username] shared-users=1 attributes=Framed-IP-Address:192.168.1.4
 ```
 
-#### Specifying address pool for a group of users
+#### 为一组用户指定地址池 {#specifying-address-pool-for-a-group-of-users}
 
-We can group up multiple similar users and assign RADIUS attributes to all of them at once. First of all, create a new group:
+可以将多个相似的用户分组，并一次性为所有这些用户分配 RADIUS 属性。首先，创建一个新组：
 
 ```ros
 /user-manager/user/group
@@ -457,25 +458,24 @@ add name=location1 outer-auths=chap,eap-mschap2,eap-peap,eap-tls,eap-ttls,mschap
 inner-auths=peap-mschap2,ttls-chap,ttls-mschap1,ttls-mschap2,ttls-pap attributes=Framed-Pool:pool1
 ```
 
-The next step is to assign a user to the group:
+下一步是将用户分配到该组：
 
 ```ros
 /user-manager/user
  set [find name=username] group=location1
 ```
 
-In this case, an IP address from *pool1* will be assigned to the user upon authentication - make sure *pool1* is created on the NAS device.
+在这种情况下，用户通过认证后，将从 *pool1* 中为其分配一个 IP 地址。请确保已在 NAS 设备上创建 *pool1*。
 
-### Using TOTP (time-based one-time password) for user authentication
+### 使用 TOTP（基于时间的一次性密码）进行用户认证 {#using-totp-time-based-one-time-password-for-user-authentication}
 
-User Manager supports time-based authentication token addition to the user's password field that is regenerated every 30 seconds.
+User Manager 支持向用户密码字段添加基于时间的认证令牌，该令牌每 30 秒重新生成。
 
 :::danger
-OTP depends on the clock, so make sure time settings are configured correctly.
-
+OTP 依赖时钟，因此请确保时间设置已正确配置。
 :::
 
-TOTP works by having a shared secret on the supplicant (client) and the authentication server (User Manager). To configure TOTP on RouterOS, simply set the *otp-secret* for the user. For example:
+TOTP 的工作原理是在请求方（客户端）与认证服务器（User Manager）之间共享密钥。要在 RouterOS 上配置 TOTP，只需为用户设置 *otp-secret*。例如：
 
 ```ros
 /user-manager/user
@@ -483,56 +483,55 @@ set [find name=username] password=mypass otp-secret=mysecret
 
 ```
 
-To calculate the TOTP token on the supplicant side, many widely available applications can be used, for example, Google Authenticator or [https://totp.app/](https://totp.app/). Adding mysecret to the TOTP token generator will provide a new unique 6-digit code that must be added to the user password.
+要在请求方计算 TOTP 令牌，可使用许多广泛可用的应用程序，例如 Google Authenticator 或 [https://totp.app/](https://totp.app/)。将 mysecret 添加到 TOTP 令牌生成器后，会生成一个新的唯一 6 位代码，该代码必须添加到用户密码中。
 
 ![](/img/41241175d691e7c4.webp)
 
-The following example will accept the user's authentication with a calculated TOTP token added to the common password until a new TOTP token is generated.
+以下示例会在通用密码后附加计算得到的 TOTP 令牌来接受用户认证，直到生成新的 TOTP 令牌为止。
 
 ```text
 User-Name=username
 User-Password=mypass620872
 ```
 
-### Exporting user credentials
+### 导出用户凭据 {#exporting-user-credentials}
 
-#### **Printable login credentials for a single user**
+#### **单个用户的可打印登录凭据** {#printable-login-credentials-for-a-single-user}
 
-To generate a single user's printable voucher card, simply use the *generate-voucher* command. Specify the RouterOS ID number of the user or use the *find* command to specify a username. A template is already included in User Manager's installation available in the Files section of your device. You can customize the template for your needs.
+要生成单个用户的可打印凭据卡，只需使用 *generate-voucher* 命令。指定用户的 RouterOS ID 编号，或使用 *find* 命令指定用户名。User Manager 的安装中已包含一个模板，可在设备的 Files 部分中找到。可根据需要自定义该模板。
 
 ```ros
 /user-manager/user
 generate-voucher voucher-template=printable_vouchers.html [find where name=username]
 ```
 
-The generated voucher card is available by accessing the router using a WEB browser and navigating to */um/PRIVATE/GENERATED/vouchers/gen\_printable\_vouchers.html*
+通过 Web 浏览器访问路由器并导航到 */um/PRIVATE/GENERATED/vouchers/gen\_printable\_vouchers.html*，即可获取生成的 voucher 卡。
 
-By default, the printable card looks like this:
+默认情况下，可打印卡片如下所示：
 
 ![](/img/f77afb5d13302de9.webp)
 
 :::warning
-To access the PRIVATE path of the /um/ directory by the WEB browser, *private-username* and *private-password* must be configured. See **Settings** section.
-
+要通过 Web 浏览器访问 /um/ 目录的 PRIVATE 路径，必须配置 *private-username* 和 *private-password*。请参阅 **设置** 部分。
 :::
 
-It is possible to use different variables when generating vouchers. Currently, supported variables are:
+生成 voucher 时可以使用不同的变量。目前支持的变量如下：
 
-$(username) - Represents the User Manager username  
-$(password) - Password of the username  
-$(userprofname) - Profile that is active for the particular user  
-$(userprofendtime) - Profile validity end time if specified
+$(username) - 表示 User Manager 用户名  
+$(password) - 该用户名的密码  
+$(userprofname) - 该用户当前启用的配置文件  
+$(userprofendtime) - 若已指定，配置文件的失效时间
 
-#### Multiple user credential export
+#### 多用户凭据导出 {#multiple-user-credential-export}
 
-It is possible to generate a CSV or XML file with multiple or all user credentials at once by using the *export.xml* or *export.csv* as a *voucher-template*.
+通过将 *export.xml* 或 *export.csv* 用作 *voucher-template*，可以一次性生成包含多个或全部用户凭据的 CSV 或 XML 文件。
 
 ```ros
 /user-manager/user
 generate-voucher voucher-template=export.xml [find]
 ```
 
-The command generates an XML file *um5files/PRIVATE/GENERATED/vouchers/gen\_export.xml* which can either be accessible by the WEB browser or by any other file access tools.
+该命令会生成 XML 文件 *um5files/PRIVATE/GENERATED/vouchers/gen\_export.xml*，可通过 Web 浏览器或任何其他文件访问工具访问。
 
 ```text
 <?xml version="1.0" encoding="UTF-8"?>
@@ -557,78 +556,78 @@ The command generates an XML file *um5files/PRIVATE/GENERATED/vouchers/gen\_expo
 </users>
 ```
 
-### Generating usage report
+### 生成使用报告 {#generating-usage-report}
 
-In cases where presentable network usage information is required by company's billing or legal team, an automated session export can be created using the *generate-report* command. The command requires an input of the report template - an example of the template is available in *um5files/PRIVATE/TEMPLATES/reports/report\_default.html*. Example of the report generation:
+当公司的计费或法务团队需要可展示的网络使用信息时，可使用 *generate-report* 命令创建自动化会话导出。该命令要求输入报告模板，模板示例位于 *um5files/PRIVATE/TEMPLATES/reports/report\_default.html*。报告生成示例如下：
 
 ```ros
 /user-manager
 generate-report report-template=report_default.html columns=username,uptime,download,upload
 ```
 
-The generated report is available by accessing the router using a WEB browser and navigating to */um/PRIVATE/GENERATED/reports/gen\_report\_default.html*
+使用 WEB 浏览器访问路由器并导航到 */um/PRIVATE/GENERATED/reports/gen\_report\_default.html*，即可查看生成的报告。
 
 *![](/img/1a6f9e70c884c21f.webp)*
 
-### Purchasing a profile
+### 购买配置文件 {#purchasing-a-profile}
 
-After logging into the user's private profile by accessing the router's */um/* directory using a WEB browser, for example, http://example.com/um/, he will be able to see all available **Profiles** in the respective menu. Profiles that have specified *price* values will have a *Buy this Profile* button available.
+通过 WEB 浏览器访问路由器的 */um/* 目录（例如 http://example.com/um/）登录到用户的私有配置页面后，用户即可在相应菜单中看到所有可用的 **Profiles**。已指定 *price* 值的 Profile 会带有 *Buy this Profile* 按钮。
 
 ![](/img/a947415d24d11d74.webp)
 
-After pressing the *Buy this Profile* button, the user will be asked to choose from available transaction service providers (currently only PayPal is available) and later redirected to PayPal's payment processing page.
+按下 *Buy this Profile* 按钮后，系统会要求用户从可用的交易服务提供商中选择（目前仅支持 PayPal），随后跳转到 PayPal 的支付处理页面。
 
 ![](/img/368b0af05bc7f389.webp)
 
-When the payment is completed, the User Manager will ask PayPal to approve the transaction. After approval, the profile is assigned to the user and is ready to use.![](/img/39c330686cc9db0e.webp)
+支付完成后，User Manager 会请求 PayPal 确认该交易。确认之后，Profile 即分配给该用户，可以立即使用。![](/img/39c330686cc9db0e.webp)
 
-### Migrating from RouterOS v6
+### 从 RouterOS v6 迁移 {#migrating-from-routeros-v6}
 
-When you upgrade your User Manager router from RouterOS v6 to the v7, the new User Manager will work with new database files and configuration. To continue using the old user, router, profile, etc. configuration, you must manually execute the migrate command. To do so you must have files from the old User Manager server folder "user-manager" present. The folder can be renamed, but all the contents from the old installation must be transferred to the new v7 installation (you can move the old configuration from one router to another router with v7, but you must copy the "user-manager" folder). After that, all you need to do is execute this command - `/user-manager/database/migrate-legacy-db database-path=<path_to_old_user_manager_folder>`.
+将 User Manager 路由器从 RouterOS v6 升级到 v7 后，新的 User Manager 将使用新的数据库文件和配置。要继续使用旧的用户、路由器、配置文件等配置，必须手动执行 migrate 命令。为此，旧 User Manager 服务器文件夹 “user-manager” 中的文件必须存在。该文件夹可以重命名，但必须将旧安装中的所有内容传输到新的 v7 安装中（可以将旧配置从一台路由器移动到另一台运行 v7 的路由器，但必须复制 “user-manager” 文件夹）。之后，只需执行以下命令：`/user-manager/database/migrate-legacy-db database-path=<path_to_old_user_manager_folder>`。
 
-The import process will try to convert such configuration - users, profiles, user-profiles, limitations, profile-limitations, user-counters, routers, and sessions.
+导入过程将尝试转换以下配置：users、profiles、user-profiles、limitations、profile-limitations、user-counters、routers 和 sessions。
 
-## Application Examples
+## 应用示例 {#application-examples}
 
-### Basic L2TP/IPsec server with User Manager authentication
+### 使用 User Manager 认证的基础 L2TP/IPsec 服务器 {#basic-l2tpipsec-server-with-user-manager-authentication}
 
 ![](/img/5cb98b1471afb086.webp)
 
-#### User Manager configuration
+#### User Manager 配置 {#user-manager-configuration}
 
-Start off by enabling User Manager functionality.
+首先，启用 User Manager 功能。
 
 ```ros
 /user-manager
 set enabled=yes
 ```
 
-Allow receiving RADIUS requests from localhost (the router itself).
+允许从 localhost（即路由器本身）接收 RADIUS 请求。
 
 ```ros
 /user-manager/router
 add address=127.0.0.1 comment=localhost name=local shared-secret=test
 ```
 
-Next, add users and their credentials that clients will use to authenticate to the server.
+接下来，添加用户及其凭据，客户端将使用这些凭据向服务器进行认证。
 
 ```ros
 /user-manager/user
 add name=user1 password=password
 ```
 
-#### Configuring RADIUS client
+#### 配置 RADIUS 客户端 {#configuring-radius-client}
 
-For the router to use the RADIUS server for user authentication, it is required to add a new RADIUS client that has the same shared secret that we already configured on User Manager.
+要让路由器使用 RADIUS 服务器进行用户认证，需要添加一个新的 RADIUS 客户端，其共享密钥须与已在 User Manager 上配置的密钥相同。
 
 ```ros
 /radius
 add address=127.0.0.1 secret=test service=ipsec
 ```
 
-#### L2TP/IPsec server configuration
+#### L2TP/IPsec 服务器配置 {#l2tpipsec-server-configuration}
 
-Configure the IP pool from which IP addresses will be assigned to the users and assign it to the PPP Profile.
+配置用于向用户分配 IP 地址的 IP 池，并将其指定给 PPP Profile。
 
 ```ros
 /ip/pool
@@ -638,59 +637,59 @@ add name=vpn-pool range=192.168.99.2-192.168.99.100
 set default-encryption local-address=192.168.99.1 remote-address=vpn-pool
 ```
 
-Enable the use of RADIUS for PPP authentication.
+启用 RADIUS 用于 PPP 认证。
 
 ```ros
 /ppp/aaa
 set use-radius=yes
 ```
 
-Enable the L2TP server with IPsec encryption.
+启用带 IPsec 加密的 L2TP 服务器。
 
 ```ros
 /interface/l2tp-server/server
 set enabled=yes use-ipsec=required ipsec-secret=mySecret
 ```
 
-That is it. Your router is now ready to accept L2TP/IPsec connections and authenticate them to the internal User Manager.
+至此完成。路由器现在已准备好接受 L2TP/IPsec 连接，并交由内部 User Manager 进行认证。
 
-### Two factor authentication for RouterOS user login (MFA/2FA)
+### 用于 RouterOS 用户登录的双因素认证（MFA/2FA） {#two-factor-authentication-for-routeros-user-login-mfa2fa}
 
-As User-Manager supports TOTP (time-based-one-time password), it is possible to setup so-called MFA authentication for different services. Here we will look into RouterOS user authentication over User Manager (radius) with time-based password that is changed every 30 seconds.
+由于 User-Manager 支持 TOTP（基于时间的一次性密码），因此可以为不同服务设置所谓的 MFA 认证。下面介绍如何通过 User Manager（RADIUS）使用每 30 秒更改一次的基于时间的密码进行 RouterOS 用户认证。
 
-**Here are the necessary configuration options on your MikroTik router.**
+**以下是 MikroTik 路由器上所需的配置选项。**
 
-Enable use of RADIUS for /user menu, and set default-group from `/user/group` menu. Keep in mind that local /user database is checked first, and then RADIUS is contacted.
+为 /user 菜单启用 RADIUS，并在 `/user/group` 菜单中设置 default-group。请注意，系统会先检查本地 /user 数据库，然后再联系 RADIUS。
 
 ```
 /user/aaa/set use-radius=yes default-group=full
 ```
 
-Enable the radius client for the login service. As we run User Manager on the same router, 127.0.0.1 is used,
+为登录服务启用 RADIUS 客户端。由于 User Manager 运行在同一台路由器上，因此使用 127.0.0.1，
 
 ```
 /radius/add address=127.0.0.1 service=login secret=mystrongsecret
 ```
 
-**Here are the configuration steps for User Manager**,
+**以下是 User Manager 的配置步骤**
 
-Make sure you have added your managed devices to the "Routers" menu,
+确保已将受管设备添加到 “Routers” 菜单中，
 
 ```
 /user-manager/router/add name=myrouter address=127.0.0.1 shared-secret=mystrongsecret
 ```
 
-Add a user to the User-Manager user table with OTP secret parameter. A few more steps are required for proper OTP configuration.  
-Pick an OTP-secret name and convert it to base32 format (there are plenty of online converters from utf-8 to base32 format). For my configuration, I use "mysupersecret", which in base32 would be NV4XG5LQMVZHGZLDOJSXI===
+在 User-Manager 用户表中添加用户，并设置 OTP secret 参数。要正确配置 OTP，还需完成几个步骤。  
+选择一个 OTP secret 名称并将其转换为 base32 格式（网上有很多从 utf-8 转换为 base32 格式的在线转换工具）。本配置中使用 “mysupersecret”，其 base32 格式为 NV4XG5LQMVZHGZLDOJSXI===
 
 ```
 /user-manager/user/add name=mikrotik password=mysuperpassword otp-secret="NV4XG5LQMVZHGZLDOJSXI==="
 ```
 
-Note that in your favorite authenticator app, you will need to set this key for the user manually "NV4XG5LQMVZHGZLDOJSXI===", when adding a new time password instance.
+请注意，在常用的身份验证器应用中，添加新的时间密码实例时，需要手动为用户设置该密钥 “NV4XG5LQMVZHGZLDOJSXI===”。
 
-To login to your MikroTik device, open Winbox/Console and connect to your router address, and use login:mikrotik and password:mysuperpasswordxxxxxx, where xxxxxx is a 6 digit code from your favorite authentication app.
+要登录 MikroTik 设备，请打开 Winbox/Console 并连接到路由器地址，然后使用 login:mikrotik 和 password:mysuperpasswordxxxxxx，其中 xxxxxx 是来自常用身份验证应用的 6 位验证码。
 
-The password is changed every 30 seconds and it is available from your favorite app.
+密码每 30 秒更改一次，可从常用应用中获取。
 
 ![](/img/73454df958b000d2.jpg)

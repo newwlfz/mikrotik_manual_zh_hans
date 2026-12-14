@@ -1,16 +1,17 @@
 ---
-title: "HotSpot - Captive portal"
-description: 'The MikroTik HotSpot Gateway enables client authentication for public networks with features like DHCP address pools, multiple authentication methods, and walled-garden access. It requires IPv4 and has specific routing limitations, with configuration examples provided for setup.'
+title: "HotSpot - 强制门户"
+description: "MikroTik HotSpot 网关为公共网络提供客户端认证，具备 DHCP 地址池、多种认证方式和 walled-garden 访问等功能。该网关需要 IPv4，并存在特定的路由限制；文档中提供了配置示例以供设置参考。"
 tags:
   - 'hotspot'
   - 'firewall'
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T13:01:00.499Z"
+translated_at: "2026-12-14T14:31:44.398Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "HotSpot - 强制门户"
 ---
 
 MikroTik HotSpot 网关在客户端访问公共网络之前为其提供认证。
