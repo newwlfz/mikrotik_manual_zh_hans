@@ -1,0 +1,9 @@
+{
+  "observed_at": "2026-12-14T12:10:25.559Z",
+  "status": 429,
+  "retry_after_ms": 8000,
+  "limit": null,
+  "remaining": null,
+  "reset_epoch": null,
+  "request_id": null
+}
