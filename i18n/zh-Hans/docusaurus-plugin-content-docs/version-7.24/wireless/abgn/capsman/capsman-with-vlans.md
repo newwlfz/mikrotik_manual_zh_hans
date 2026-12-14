@@ -1,16 +1,17 @@
 ---
-title: "CAPsMAN with VLANs"
-description: 'This page explains configuring CAPsMAN with VLANs in MikroTik RouterOS, enabling centralized wireless management and VLAN tagging for different client groups. It covers Local Forwarding Mode setup, provisioning rules, DHCP configuration, and VLAN filtering on switches.'
+title: "CAPsMAN 与 VLAN"
+description: "本页介绍如何在 MikroTik RouterOS 中使用 CAPsMAN 配置 VLAN，实现对无线设备的集中管理，并为不同客户端组打上 VLAN 标记。内容涵盖本地转发模式（Local Forwarding Mode）的设置、provisioning 规则、DHCP 配置以及交换机上的 VLAN 过滤。"
 tags:
   - 'capsman'
   - 'vlan'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/capsman/capsman-with-vlans
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T04:00:57.402Z"
+translated_at: "2026-12-14T04:36:41.178Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "CAPsMAN 与 VLAN"
 ---
 
 ## 摘要 {#summary}
@@ -85,9 +86,9 @@ add address=192.168.20.0/24 dns-server=8.8.8.8 gateway=192.168.20.1
 
 ### 交换机 {#switch}
 
-In this example, we are going to be using [Bridge VLAN Filtering](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports) to filter unknown VLANs and to assign other devices to the same networks. Some devices are capable of offloading this to the built-in switch chip, check the [Basic VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching) guide to see how to configure it on different types of devices.
+在本示例中，将使用 [网桥 VLAN 过滤](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports) 来过滤未知 VLAN，并将其他设备分配到相同网络。部分设备可将此操作卸载到内置交换芯片；如需了解在不同类型设备上的配置方法，请参阅 [基础 VLAN 交换](/docs/bridging-and-switching/user-guides/basic-vlan-switching) 指南。
 
-- Setup Bridge VLAN Filtering:
+- 配置网桥 VLAN 过滤：
 
 ```
 /interface/bridge
@@ -104,12 +105,12 @@ add bridge=bridge1 tagged=ether1,ether2,ether3 untagged=ether5 vlan-ids=20
 ```
 
 :::info
-In this example, untagged traffic is going to be used to communicate between CAPs and CAPsMAN Router. By default, if PVID is not changed, untagged traffic is going to be forwarded between ports that have the same PVID value set (including the default PVID).
+在本示例中，CAPs 与 CAPsMAN 路由器之间将使用未标记流量进行通信。默认情况下，如果未更改 PVID，未标记流量将在设置了相同 PVID 值的端口之间转发（包括默认 PVID）。
 :::
 
 ### CAPs
 
-- Create a bridge and assign a port to it, which is connected to the CAPsMAN Router:
+- 创建网桥并为其分配一个端口，该端口连接到 CAPsMAN 路由器：
 
 ```
 /interface/bridge
@@ -118,14 +119,14 @@ add name=bridge1
 add bridge=bridge1 interface=ether1
 ```
 
-- Enable CAP mode on the AP, and make sure you specify to use the newly created bridge:
+- 在 AP 上启用 CAP 模式，并确保指定使用新建的网桥：
 
 ```
 /interface/wireless/cap
 set bridge=bridge1 discovery-interfaces=bridge1 enabled=yes interfaces=wlan1
 ```
 
-- After CAPs are successfully connected to the CAPsMAN Router, the wlan1 (SSID **WiFi\_WORK**) and a newly created virtual wlan5 (SSID **WiFi\_GUEST**) interfaces get dynamically added as bridge ports. The VLAN is assigned for a wireless interface and as a result, all data coming from wireless gets tagged and only data with this tag will be sent out over wireless. Bridge vlan-filtering can be disabled if additional VLAN managing and controlling is not needed. The associated VLAN can be seen with the port VLAN ID (PVID) property:
+- CAP 成功连接到 CAPsMAN 路由器后，wlan1（SSID **WiFi\_WORK**）和新建的虚拟 wlan5（SSID **WiFi\_GUEST**）接口会动态添加为网桥端口。VLAN 会分配给无线接口，因此来自无线的所有数据都会被打上标签，并且只有带有该标签的数据才会通过无线发送出去。如果不需要额外的 VLAN 管理和控制，可以禁用网桥的 vlan-filtering。关联的 VLAN 可通过端口 VLAN ID（PVID）属性查看：
 
 ```
 [admin@CAP_1] /interface/bridge/port/pr
@@ -136,17 +137,17 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
  2  D  wlan5                         bridge1                         20     0x80         10                 10       none
 ```
 
-That is it! Connect Wireless clients to your APs and check connectivity.
+完成！将无线客户端连接到 AP，并检查连通性。
 
-## Using CAPsMAN Forwarding Mode
+## 使用 CAPsMAN 转发模式 {#using-capsman-forwarding-mode}
 
 ![](/img/f246b0cbdbda83ed.webp)
 
-In CAPsMAN Forwarding Mode all traffic that is coming from a CAP is encapsulated with a special CAPsMAN header, which can only be removed by a CAPsMAN router. This means that a switch will not be able to distinguish the VLAN ID set by the CAP since the VLAN tag is also going to be encapsulated. This mode limits the possibility to divert traffic in Layer2 networks, but gives you the possibility to forward traffic from each CAP over Layer3 networks for a distant CAPsMAN router to process the traffic. This mode is useful when you want to control multiple CAPs in remote locations, but want to use a central gateway.
+在 CAPsMAN 转发模式下，来自 CAP 的所有流量都会用特殊的 CAPsMAN 头部进行封装，而该头部只能由 CAPsMAN 路由器移除。这意味着交换机无法区分由 CAP 设置的 VLAN ID，因为 VLAN 标签同样会被封装。该模式限制了在二层网络中分流流量的可能，但允许你通过三层网络转发来自各个 CAP 的流量，交由远端的 CAPsMAN 路由器处理。当你需要控制多个位于远程位置的 CAP，又想使用集中式网关时，该模式很有用。
 
-### CAPsMAN router {#capsman-router-1}
+### CAPsMAN 路由器 {#capsman-router-1}
 
-- Set up Bridge VLAN filtering to limit interfaces to appropriate VLANs:
+- 配置 Bridge VLAN filtering，将接口限制到相应的 VLAN：
 
 ```
 /interface/bridge
@@ -160,10 +161,10 @@ add bridge=bridge1 tagged=bridge1 untagged=ether2 vlan-ids=20
 ```
 
 :::info
- CAPsMAN will attach CAP interfaces to the bridge and will automatically add appropriate entries to the bridge VLAN table.
+ CAPsMAN 会将 CAP 接口挂接到网桥，并自动向网桥 VLAN 表添加相应的表项。
 :::
 
-- Create appropriate CAP configurations for each VLAN:
+- 为每个 VLAN 创建相应的 CAP 配置：
 
 ```
 /caps-man/configuration
@@ -173,7 +174,7 @@ add country=latvia datapath.bridge=bridge1 datapath.vlan-id=20 datapath.vlan-mod
     security.passphrase=secret_guest_password ssid=WiFi_GUEST
 ```
 
-- We are going to create a single CAPsMAN provisioning rule to create the **WiFi\_WORK** and the **WiFi\_GUEST** SSIDs on a single device, each connected CAP is going to create these SSIDs automatically
+创建一条 CAPsMAN provisioning 规则，在单个设备上创建 **WiFi\_WORK** 和 **WiFi\_GUEST** 两个 SSID，每个已连接的 CAP 都会自动创建这些 SSID。
 
 ```
 /caps-man/provisioning
@@ -181,10 +182,10 @@ add action=create-dynamic-enabled master-configuration=Config_WORK slave-configu
 ```
 
 :::info
-You can create even more Virtual APs by adding multiple slave-configurations. That requires multiple CAPsMAN configurations that were created earlier.
+通过添加多个 slave-configurations，可以创建更多虚拟 AP。这需要多个先前创建的 CAPsMAN 配置。
 :::
 
-- For security reasons, limit the CAPsMAN to interfaces to which CAPs are going to be connected:
+出于安全考虑，请将 CAPsMAN 限制为 CAPs 将要连接的接口：
 
 ```
 /caps-man/manager/interface
@@ -193,14 +194,14 @@ add disabled=no interface=ether3
 add disabled=no interface=ether4
 ```
 
-- Enable the CAPsMAN manager:
+- 启用 CAPsMAN 管理器：
 
 ```
 /caps-man/manager
 set enabled=yes
 ```
 
-- Setup DHCP Server for each VLAN:
+- 为每个 VLAN 配置 DHCP Server：
 
 ```
 /interface/vlan
@@ -222,14 +223,14 @@ add address=192.168.20.0/24 dns-server=8.8.8.8 gateway=192.168.20.1
 
 ### CAPs
 
-- Enable CAP mode on each AP, specify which interface is connected to the CAPsMAN router:
+- 在每个 AP 上启用 CAP 模式，并指定哪个接口连接到 CAPsMAN 路由器：
 
 ```
 /interface/wireless/cap
 set discovery-interfaces=ether1 enabled=yes interfaces=wlan1
 ```
 
-- After CAPs are successfully connected to the CAPsMAN Router, two CAP interfaces will be dynamically created on the CAPsMAN Router. Both of these interfaces will get dynamically added as bridge ports on the same CAPsMAN Router due to explicitly selecting the bridge interface with datapath.bridge=bridge1 and using the default CAPsMAN Forwarding Mode datapath.local-forwarding=no. Because of using a bridge with vlan-filtering enabled, both CAP interfaces will also show up in a bridge VLAN table:
+- CAP 成功连接到 CAPsMAN 路由器后，CAPsMAN 路由器上将动态创建两个 CAP 接口。由于通过 datapath.bridge=bridge1 显式选择了网桥接口，并使用默认的 CAPsMAN 转发模式 datapath.local-forwarding=no，这两个接口都会在同一台 CAPsMAN 路由器上被动态添加为网桥端口。由于使用了启用了 vlan-filtering 的网桥，两个 CAP 接口也会显示在网桥 VLAN 表中：
 
 ```
 [admin@CAPsMAN_Router] /interface/bridge/port/print
@@ -247,21 +248,21 @@ Flags: X - disabled, D - dynamic
  2   bridge1                        20        cap17                                  ether2  
 ```
 
-That is it! Connect Wireless clients to your APs and check connectivity.
+就这样！将无线客户端连接到 AP，并检查连通性。
 
-## Case studies
+## 案例研究 {#case-studies}
 
-### Without Virtual APs
+### 不使用 Virtual AP {#without-virtual-aps}
 
-Not everyone wants to create Virtual APs since that does decrease the total throughput. If you want to use multiple devices to create multiple SSIDs, then it is possible to assign a certain configuration to a CAP based on its identity. To achieve this you should use CAPsMAN provisioning rules along with RegEx expressions. In this example we are going to assign the **Config\_WORK** configuration to CAPs that have an identity set to "'**AP\_WORK\_\***" and we are going to assign the **Config\_GUEST** configuration to CAPs that have an identity set to "**AP\_GUEST\_\***". To do this, you simply need to change the CAPsMAN provisioning rules.
+并非所有人都希望创建 Virtual AP，因为这会降低总吞吐量。如果要用多台设备创建多个 SSID，可以根据 CAP 的 identity 为其分配特定配置。为此，应使用 CAPsMAN provisioning 规则并结合 RegEx 表达式。在本示例中，将把 **Config\_WORK** 配置分配给 identity 设置为 "'**AP\_WORK\_\***" 的 CAP，并把 **Config\_GUEST** 配置分配给 identity 设置为 "**AP\_GUEST\_\***" 的 CAP。为此，只需更改 CAPsMAN provisioning 规则。
 
-- Remove any existing provisioning rules:
+- 删除所有现有的 provisioning 规则：
 
 ```
 /caps-man/provisioning/remove [f]
 ```
 
-- Create new provisioning rules that will assign appropriate configuration to a CAP based on its identity:
+创建新的 provisioning 规则，以便根据 CAP 的 identity 为其分配合适的配置：
 
 ```
 /caps-man/provisioning
@@ -270,5 +271,5 @@ add action=create-dynamic-enabled identity-regexp=^AP_WORK_ master-configuration
 ```
 
 :::note
-Don't forget to set a proper identity on the CAPs since CAPsMAN is going to assign appropriate configuration on the APs based on its identity.
+请勿忘记在 CAP 上设置合适的 identity，因为 CAPsMAN 会根据该 identity 为 AP 分配合适的配置。
 :::

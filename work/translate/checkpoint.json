@@ -1,76 +1,71 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T040057Z-093cc3",
- "started_at": "2026-12-14T04:00:57.770Z",
- "started_ms": 1797220857770,
+ "run_id": "20261214T043641Z-611a98",
+ "started_at": "2026-12-14T04:36:41.659Z",
+ "started_ms": 1797223001659,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797222357770,
- "deadline": "2026-12-14T04:25:57.770Z",
+ "deadline_ms": 1797224501659,
+ "deadline": "2026-12-14T05:01:41.659Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T04:25:18.349Z",
- "stopped_ms": 1797222318349,
- "elapsed_ms": 1460579,
- "headroom_ms": 39421,
+ "finished_at": "2026-12-14T05:00:41.658Z",
+ "stopped_ms": 1797224441658,
+ "elapsed_ms": 1439999,
+ "headroom_ms": 60001,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "wired-connections/ethernet.md",
-  "page_index": 42
+  "file_rel": "wireless/abgn/capsman.md",
+  "page_index": 37
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/hardware/routerboard.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/bridging-and-switching.md",
+  "docs-7.24/hardware/routerboard.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
+  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/management-tools/winbox.md",
   "docs-7.24/network-management/cloud.md",
+  "docs-7.24/management-tools/winbox.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/virtual-private-networks/eoip.md",
-  "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/network-management/openflow.md",
+  "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/virtual-private-networks/sstp.md",
-  "docs-7.24/virtual-private-networks/wireguard.md",
-  "docs-7.24/virtual-private-networks.md",
-  "docs-7.24/virtual-private-networks/pppoe.md",
-  "docs-7.24/virtual-private-networks/zerotier.md",
-  "docs-7.24/wired-connections/pwr-line.md",
-  "docs-7.24/wired-connections.md",
-  "docs-7.24/virtual-private-networks/ipsec.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/wireless/abgn/capsman/capsman-with-vlans.md",
+  "docs-7.24/wired-connections/ethernet.md",
   "docs-7.24/wireless/abgn/capsman/ap-controller-capsman.md",
-  "docs-7.24/wired-connections/ethernet.md"
+  "docs-7.24/wireless/abgn/hwmpplus-mesh.md",
+  "docs-7.24/virtual-private-networks/pppoe.md",
+  "docs-7.24/wireless/abgn/capsman.md"
  ],
- "completed_pages": 42,
+ "completed_pages": 37,
  "pending": {
-  "blocks": 51530,
-  "titles": 990,
-  "labels": 262,
-  "descriptions": 770,
-  "pages": 3419,
-  "units": 53552,
+  "blocks": 51408,
+  "titles": 988,
+  "labels": 261,
+  "descriptions": 768,
+  "pages": 3417,
+  "units": 53425,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -85,10 +80,10 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 1622,
-    "titles": 30,
-    "sidebar_labels": 21,
-    "descriptions": 30
+    "blocks": 1500,
+    "titles": 28,
+    "sidebar_labels": 20,
+    "descriptions": 28
    },
    "hardware": {
     "blocks": 13111,
@@ -23886,14 +23881,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "wired-connections/ethernet.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "wired-connections/mikrotik-wired-interface-compatibility.md",
     "blocks": 2,
     "title": false,
@@ -23903,15 +23890,7 @@
    {
     "section": "docs-7.24",
     "path": "wireless/abgn/capsman/ap-controller-capsman.md",
-    "blocks": 127,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/abgn/capsman/capsman-with-vlans.md",
-    "blocks": 27,
+    "blocks": 89,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23919,7 +23898,7 @@
    {
     "section": "docs-7.24",
     "path": "wireless/abgn/capsman.md",
-    "blocks": 65,
+    "blocks": 40,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -23927,7 +23906,7 @@
    {
     "section": "docs-7.24",
     "path": "wireless/abgn/hwmpplus-mesh.md",
-    "blocks": 84,
+    "blocks": 73,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -27473,26 +27452,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 571,
-  "shard_entries": 13856,
-  "merged_entries": 13759
+  "shard_files": 575,
+  "shard_entries": 13972,
+  "merged_entries": 13875
  },
  "counts": {
-  "translated": 404,
-  "llm_translated": 387,
-  "tm_reused": 17,
-  "titles": 8,
-  "labels": 3,
+  "translated": 123,
+  "llm_translated": 114,
+  "tm_reused": 9,
+  "titles": 2,
+  "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T033040Z-d25520",
+  "run_id": "20261214T040057Z-093cc3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T03:30:40.448Z",
-  "finished_at": "2026-12-14T03:54:40.448Z",
+  "started_at": "2026-12-14T04:00:57.770Z",
+  "finished_at": "2026-12-14T04:25:18.349Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 393,
-  "tm_merged_entries": 13381
+  "translated": 404,
+  "tm_merged_entries": 13759
  }
 }

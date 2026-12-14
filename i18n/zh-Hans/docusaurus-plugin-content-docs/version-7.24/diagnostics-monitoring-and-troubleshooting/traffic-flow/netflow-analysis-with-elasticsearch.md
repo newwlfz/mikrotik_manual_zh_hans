@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "使用 Elasticsearch 进行 NetFlow 分析"
-translated_at: "2026-12-14T04:00:57.402Z"
+translated_at: "2026-12-14T04:36:41.178Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

@@ -1,16 +1,17 @@
 ---
-title: "Ethernet"
-description: 'MikroTik RouterOS supports diverse Ethernet interfaces from 10Mbps to 100Gbps, including copper and fiber options with combo interfaces. It enables control over link speed, duplex mode, auto-negotiation, and SFP/QSFP interface configuration with manual advertise settings for precise link mode specification.'
+title: "以太网"
+description: "MikroTik RouterOS 支持从 10Mbps 到 100Gbps 的多种以太网接口，包括铜缆和光纤选项以及 combo 接口。它可用于控制链路速率、双工模式、自动协商，并可通过手动 advertise 设置配置 SFP/QSFP 接口，以精确指定链路模式。"
 tags:
   - 'ethernet'
   - 'auto-negotiation'
   - 'link-modes'
 source: https://manual.mikrotik.com/docs/7.24/wired-connections/ethernet
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T04:00:57.402Z"
+translated_at: "2026-12-14T04:36:41.178Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "以太网"
 ---
 
 MikroTik RouterOS 支持多种类型的以太网接口，涵盖铜双绞线上的 10Mbps 至 10Gbps 以太网、1Gbps、10Gbps、25Gbps 的 SFP/SFP+/SFP28 接口，以及 40Gbps、100Gbps、200Gbps、400Gbps 的 QSFP+/QSFP28/QSFP56/QSFP56-DD 接口。某些 RouterBoard 设备配备 combo 接口，该接口同时包含两种接口类型（例如双绞线以太网和 SFP/SFP+ 接口），允许选择最合适的选项或创建物理链路故障切换。通过 RouterOS，可以控制链路速率、自动协商、双工模式等各种以太网相关属性，监控收发器诊断信息，并查看大量以太网相关统计信息。
@@ -242,74 +243,74 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
 
 **只读属性**
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **running** (*yes \| no*) | Whether the interface is running. Note that some interfaces do not have running check and they are always reported as "running". |
-| **slave** (*yes \| no*) | Whether the interface is configured as a slave of another interface (for example [Bonding](/docs/high-availability-solutions/bonding) or [Bridge](/docs/bridging-and-switching) |
-| **switch** (*integer*) | ID to which the switch chip interface belongs. |
+| **running** (*yes \| no*) | 接口是否正在运行。注意，某些接口没有 running 检查，它们始终报告为“running”。 |
+| **slave** (*yes \| no*) | 接口是否配置为另一个接口的从属接口（例如 [Bonding](/docs/high-availability-solutions/bonding) 或 [Bridge](/docs/bridging-and-switching)） |
+| **switch** (*integer*) | 交换机芯片接口所属的 ID。 |
 
-## Menu specific commands
+## 菜单专用命令 {#menu-specific-commands}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **blink** (*[id, name]*) | Blink Ethernet leds |
-| **monitor** (*[id, name]*) | Monitor ethernet status. [Read more](/docs/wired-connections/ethernet#monitor). |
-| **reset-counters** (*[id, name]*) | Reset stats counters. [Read more](/docs/wired-connections/ethernet#stats). |
-| **reset-mac-address** (*[id, name]*) | Reset MAC address to manufacturer's default. |
-| **cable-test** (*string*) | Shows detected problems with cable pairs. [`Read More`](/docs/wired-connections/ethernet#detect-cable-problems). |
+| **blink**（*[id, name]*） | 使以太网 LED 闪烁 |
+| **monitor**（*[id, name]*） | 监控以太网状态。[了解更多](/docs/wired-connections/ethernet#monitor)。 |
+| **reset-counters**（*[id, name]*） | 重置统计计数器。[了解更多](/docs/wired-connections/ethernet#stats)。 |
+| **reset-mac-address**（*[id, name]*） | 将 MAC 地址重置为厂商默认值。 |
+| **cable-test**（*string*） | 显示检测到的线对问题。[`Read More`](/docs/wired-connections/ethernet#detect-cable-problems)。 |
 
 ## Monitor
 
-To print out the current link rate and other Ethernet-related properties or to see detailed diagnostic information for transceivers, use the `/interface/ethernet/monitor` command. The provided information can differ for different interface types (e.g. Ethernet over twisted pair or SFP interface) or for different transceivers (e.g. SFP and QSFP).
+要查看当前链路速率及其他以太网相关属性，或查看收发器的详细诊断信息，请使用 `/interface/ethernet/monitor` 命令。不同类型接口（例如双绞线以太网接口或 SFP 接口）或不同收发器（例如 SFP 和 QSFP）显示的信息可能有所不同。
 
-### Properties {#properties-1}
+### 属性 {#properties-1}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **advertising** (since RouterOS v7.12: *10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4*) (older RouterOS: *10M-full \| 10M-half \| 100M-full \| 100M-half \| 1000M-full \| 1000M-half \| 2500M-full \| 5000M-full \| 10000M-full*) | Advertised link modes only apply when auto-negotiation is enabled |
-| **auto-negotiation** (*disabled \| done \| failed \| incomplete*) | Current auto-negotiation status:<ul><li>disabled - negotiation disabled</li><li>done - negotiation completed</li><li>failed - negotiation failed</li><li>incomplete - negotiation not completed yet</li></ul> |
-| **default-cable-settings** (*short \| standard*) | Default cable length setting (only applicable to NS DP83815/6 cards)<ul><li>short - supports short cables</li><li>standard - supports standard cables</li></ul> |
-| **fec** (*fec74 \| fec91 \| off*) | Current FEC mode. |
-| **full-duplex** (*yes \| no*) | Whether transmission of data occurs in two directions simultaneously |
-| **link-partner-advertising** (since RouterOS v7.12: *10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4*) (older RouterOS: *10M-full \| 10M-half \| 100M-full \| 100M-half \| 1000M-full \| 1000M-half \| 2500M-full \| 5000M-full \| 10000M-full*) | Link partner advertised link modes only apply when auto-negotiation is enabled |
-| **rate** (*10Mbps \| 100Mbps \| 1Gbps \| 2.5Gbps \| 5Gbps \| 10Gbps \| 25Gbps \| 40Gbps \| 50Gbps \| 100Gbps \| 200Gbps \| 400Gbps*) | Actual data rate of the connection. |
-| **status** (*link-ok \| no-link \| unknown*) | Current link status of an interface<ul><li>link-ok - the card is connected to the network</li><li>no-link - the card is not connected to the network</li><li>unknown - the connection is not recognized (if the card does not report connection status)</li></ul> |
-| **tx-flow-control** (*yes \| no*) | Whether TX flow control is used |
-| **rx-flow-control** (*yes \| no*) | Whether RX flow control is used |
-| **combo-state** (*copper \| sfp*) | Used combo-mode for combo interfaces |
-| **sfp-module-present** (*yes \| no*) | Whether a transceiver is in the cage |
-| **sfp-rx-loss** (*yes \| no*) | Whether a receiver signal is lost |
-| **sfp-tx-fault** (*yes \| no*) | Whether a transceiver transmitter is in fault state |
-| **sfp-type** (*SFP/SFP+/SFP28/SFP56 \| DWDM-SFP/SFP+ \| QSFP \| QSFP+ \| QSFP28/QSFP56 \| QSFPDD*) | Used transceiver type |
-| **sfp-cmis-revision** *(string)* | Transceiver CMIS revision number |
-| **sfp-connector-type** (*SC \| LC \| optical-pigtail \| copper-pigtail \| multifiber-parallel-optic-1x12 \| multifiber-parallel-optic-1x16 \| no-separable-connector \| RJ45*) | Used transceiver connector type |
-| **sfp-link-length-9um** (*m*) | Transceiver supported link length for single mode 9/125um fiber |
-| **sfp-link-length-sm** *(km)* | Transceiver supported link length for single mode fiber |
-| **sfp-link-length-om3** *(m)* | Transceiver supported link length for multi mode (OM3) |
-| **sfp-link-length-om4** *(m)* | Transceiver supported link length for multi mode (OM4) |
-| **sfp-link-length-om5** *(m)* | Transceiver supported link length for multi mode (OM5) |
-| **sfp-link-length-om2** *(m)* | Transceiver supported link length for multi mode 50/125um fiber (OM2) |
-| **sfp-link-length-om1** *(m)* | Transceiver supported link length for multi mode 62.5/125um fiber (OM1) |
-| **sfp-link-length-copper** *(m)* | Supported link length of copper transceiver |
-| **sfp-vendor-name** (*string*) | Transceiver manufacturer |
-| **sfp-vendor-part-number** (*string*) | Transceiver part number |
-| **sfp-vendor-revision** (*string*) | Transceiver revision number |
-| **sfp-vendor-serial** (*string*) | Transceiver serial number |
-| **sfp-manufacturing-date** (*date*) | Transceiver manufacturing date |
-| **sfp-power-class** *(string)* | Transceiver power class |
-| **sfp-max-power** *(W)* | Transceiver maximum power consumption |
-| **sfp-wavelength** (*nm*) | Transceiver transmitter optical signal wavelength |
-| **sfp-temperature***(C)* | Transceiver temperature |
-| **sfp-supply-voltage** *(V)* | Transceiver supply voltage |
-| **sfp-tx-bias-current** *(mA)* | Transceiver Tx bias current |
-| **sfp-tx-power** *(dBm)* | Transceiver transmitted optical power |
-| **sfp-rx-power** *(dBm)* | Transceiver received optical power |
-| **sfp-supported**(*10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4 \| 50G-baseSR-LR \| 50G-baseCR \| 100G-baseSR2-LR2 \| 100G-baseCR2 \| 200G-baseSR4-LR4 \| 200G-baseCR4 \| 400G-baseSR8-LR8 \| 400G-baseCR8*) | Module supported link modes. This property only applies to certain devices. |
-| **supported** (*10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4 \| 50G-baseSR-LR \| 50G-baseCR \| 100G-baseSR2-LR2 \| 100G-baseCR2 \| 200G-baseSR4-LR4 \| 200G-baseCR4 \| 400G-baseSR8-LR8 \| 400G-baseCR8*) | Shows the supported interface hardware link mode capabilities. |
-| **eeprom-checksum** *(good \| bad)* | Whether EEPROM checksum is correct |
-| **eeprom** *(hex dump)* | Raw EEPROM of the transceiver |
+| **advertising** (since RouterOS v7.12: *10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4*) (older RouterOS: *10M-full \| 10M-half \| 100M-full \| 100M-half \| 1000M-full \| 1000M-half \| 2500M-full \| 5000M-full \| 10000M-full*) | 仅在启用 auto-negotiation 时，通告的链路模式才适用 |
+| **auto-negotiation** (*disabled \| done \| failed \| incomplete*) | 当前 auto-negotiation 状态：<ul><li>disabled - 已禁用协商</li><li>done - 协商已完成</li><li>failed - 协商失败</li><li>incomplete - 协商尚未完成</li></ul> |
+| **default-cable-settings** (*short \| standard*) | 默认线缆长度设置（仅适用于 NS DP83815/6 网卡）<ul><li>short - 支持短线缆</li><li>standard - 支持标准线缆</li></ul> |
+| **fec** (*fec74 \| fec91 \| off*) | 当前 FEC 模式。 |
+| **full-duplex** (*yes \| no*) | 数据是否双向同时传输 |
+| **link-partner-advertising** (since RouterOS v7.12: *10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4*) (older RouterOS: *10M-full \| 10M-half \| 100M-full \| 100M-half \| 1000M-full \| 1000M-half \| 2500M-full \| 5000M-full \| 10000M-full*) | 仅在启用 auto-negotiation 时，链路对端通告的链路模式才适用 |
+| **rate** (*10Mbps \| 100Mbps \| 1Gbps \| 2.5Gbps \| 5Gbps \| 10Gbps \| 25Gbps \| 40Gbps \| 50Gbps \| 100Gbps \| 200Gbps \| 400Gbps*) | 连接的实际数据速率。 |
+| **status** (*link-ok \| no-link \| unknown*) | 接口的当前链路状态<ul><li>link-ok - 网卡已连接到网络</li><li>no-link - 网卡未连接到网络</li><li>unknown - 无法识别连接状态（网卡不上报连接状态时）</li></ul> |
+| **tx-flow-control** (*yes \| no*) | 是否使用 TX 流控 |
+| **rx-flow-control** (*yes \| no*) | 是否使用 RX 流控 |
+| **combo-state** (*copper \| sfp*) | combo 接口使用的 combo 模式 |
+| **sfp-module-present** (*yes \| no*) | 笼内是否有收发器 |
+| **sfp-rx-loss** (*yes \| no*) | 是否丢失接收信号 |
+| **sfp-tx-fault** (*yes \| no*) | 收发器发送端是否处于故障状态 |
+| **sfp-type** (*SFP/SFP+/SFP28/SFP56 \| DWDM-SFP/SFP+ \| QSFP \| QSFP+ \| QSFP28/QSFP56 \| QSFPDD*) | 使用的收发器类型 |
+| **sfp-cmis-revision** *(string)* | 收发器 CMIS 修订号 |
+| **sfp-connector-type** (*SC \| LC \| optical-pigtail \| copper-pigtail \| multifiber-parallel-optic-1x12 \| multifiber-parallel-optic-1x16 \| no-separable-connector \| RJ45*) | 使用的收发器连接器类型 |
+| **sfp-link-length-9um** (*m*) | 收发器支持的单模 9/125um 光纤链路长度 |
+| **sfp-link-length-sm** *(km)* | 收发器支持的单模光纤链路长度 |
+| **sfp-link-length-om3** *(m)* | 收发器支持的多模（OM3）链路长度 |
+| **sfp-link-length-om4** *(m)* | 收发器支持的多模（OM4）链路长度 |
+| **sfp-link-length-om5** *(m)* | 收发器支持的多模（OM5）链路长度 |
+| **sfp-link-length-om2** *(m)* | 收发器支持的多模 50/125um 光纤（OM2）链路长度 |
+| **sfp-link-length-om1** *(m)* | 收发器支持的多模 62.5/125um 光纤（OM1）链路长度 |
+| **sfp-link-length-copper** *(m)* | 铜缆收发器支持的链路长度 |
+| **sfp-vendor-name** (*string*) | 收发器制造商 |
+| **sfp-vendor-part-number** (*string*) | 收发器部件号 |
+| **sfp-vendor-revision** (*string*) | 收发器修订号 |
+| **sfp-vendor-serial** (*string*) | 收发器序列号 |
+| **sfp-manufacturing-date** (*date*) | 收发器生产日期 |
+| **sfp-power-class** *(string)* | 收发器功率等级 |
+| **sfp-max-power** *(W)* | 收发器最大功耗 |
+| **sfp-wavelength** (*nm*) | 收发器发送端光信号波长 |
+| **sfp-temperature***(C)* | 收发器温度 |
+| **sfp-supply-voltage** *(V)* | 收发器供电电压 |
+| **sfp-tx-bias-current** *(mA)* | 收发器 TX 偏置电流 |
+| **sfp-tx-power** *(dBm)* | 收发器发送光功率 |
+| **sfp-rx-power** *(dBm)* | 收发器接收光功率 |
+| **sfp-supported**(*10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4 \| 50G-baseSR-LR \| 50G-baseCR \| 100G-baseSR2-LR2 \| 100G-baseCR2 \| 200G-baseSR4-LR4 \| 200G-baseCR4 \| 400G-baseSR8-LR8 \| 400G-baseCR8*) | 模块支持的链路模式。此属性仅适用于部分设备。 |
+| **supported** (*10M-baseT-half \| 10M-baseT-full\| 100M-baseT-half \| 100M-baseT-full \| 1G-baseT-half \| 1G-baseT-full \| 1G-baseX \| 2.5G-baseT \| 2.5G-baseX \| 5G-baseT \| 10G-baseT \| 10G-baseSR-LR \| 10G-baseCR \| 40G-baseSR4-LR4 \| 40G-baseCR4 \| 25G-baseSR-LR \| 25G-baseCR \| 50G-baseSR2-LR2 \| 50G-baseCR2 \| 100G-baseSR4-LR4 \| 100G-baseCR4 \| 50G-baseSR-LR \| 50G-baseCR \| 100G-baseSR2-LR2 \| 100G-baseCR2 \| 200G-baseSR4-LR4 \| 200G-baseCR4 \| 400G-baseSR8-LR8 \| 400G-baseCR8*) | 显示接口硬件支持的链路模式能力。 |
+| **eeprom-checksum** *(good \| bad)* | EEPROM 校验和是否正确 |
+| **eeprom** *(hex dump)* | 收发器的原始 EEPROM |
 
-Example output of an Ethernet status:
+以太网状态示例输出：
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/monitor ether2 
@@ -325,7 +326,7 @@ Example output of an Ethernet status:
   link-partner-advertising: 10M-baseT-half,10M-baseT-full,100M-baseT-half,100M-baseT-full,1G-baseT-half,1G-baseT-full
 ```
 
-Example output of an SFP status:
+SFP 状态示例输出：
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/monitor sfp3
@@ -377,17 +378,17 @@ Example output of an SFP status:
 
 ```
 
-## Detect Cable Problems
+## 检测线缆问题 {#detect-cable-problems}
 
-A cable test can detect problems or measure the approximate cable length if the cable is unplugged on the other end and there is, therefore, "no-link". RouterOS will show:
+如果电缆另一端未插接，因而处于“no-link”状态，电缆测试可以检测问题或测量大致电缆长度。RouterOS 将显示：
 
-- which cable pair is damaged
-- the distance to the problem
-- how exactly the cable is broken - short-circuited or open-circuited
+- 哪一对电缆线对损坏
+- 到问题点的距离
+- 电缆具体如何损坏——短路还是断路
 
-This also works if the other end is simply unplugged - in that case, the total cable length will be shown.
+如果另一端只是未插接，这也同样有效——在这种情况下，将显示电缆总长度。
 
-Here is an example output:
+以下是一个示例输出：
 
 ```ros
 [admin@CCR] > interface ethernet cable-test ether2 
@@ -396,11 +397,11 @@ status: no-link
 cable-pairs: open:4,open:4,open:4,open:4
 ```
 
-In the above example, the cable is not shorted but “open” at 4 meters distance; all cable pairs are equally faulty at the same distance from the switch chip.
+在上面的示例中，线缆并未短路，而是在 4 米处“开路”；所有线缆对在距交换芯片相同距离处均存在相同故障。
 
-Currently `cable-test` is implemented on the following devices:
+目前，`cable-test` 已在以下设备上实现：
 
-| Devices |  |  |
+| 设备 |  |  |
 | :-- | :-- | :-- |
 | CCR1xxx series | RB952Ui-5ac2nD | RBLHGG-5acD |
 | CRS1xx series | RB962UiGS-5HacT2HnT | RB5009 series (eth1) |
@@ -418,96 +419,96 @@ Currently `cable-test` is implemented on the following devices:
 | RB941-2nD | RBLDFG-5acD |  |
 
 :::warning
-Currently `cable-test` is not supported on Combo ports.
+目前，Combo 端口不支持 `cable-test`。
 :::
 
-## Stats
+## 统计信息 {#stats}
 
-Using the `/interface/ethernet/print stats` command, it is possible to see a wide range of Ethernet-related statistics. The list of statistics can differ between RouterBoard devices due to different Ethernet drivers. The list below contains all available counters across all RouterBoard devices. Most of the Ethernet statistics can be remotely monitored using [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp) and MIKROTIK-MIB.
+使用 `/interface/ethernet/print stats` 命令，可以查看各种与以太网相关的统计信息。由于以太网驱动不同，RouterBoard 设备之间的统计信息列表可能有所差异。下表列出了所有 RouterBoard 设备上可用的全部计数器。大多数以太网统计信息可通过 [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp) 和 MIKROTIK-MIB 远程监控。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **driver-rx-byte** (*integer*) | Total count of received bytes on device CPU |
-| **driver-rx-packet** (*integer*) | Total count of received packets on device CPU |
-| **driver-tx-byte** (*integer*) | Total count of transmitted bytes by device CPU |
-| **driver-tx-packet** (*integer*) | Total count of transmitted packets by device CPU |
-| **fc-fec-block-corrected** (*integer*) | Total count of FC-FEC corrected blocks. Applies only when fec74 mode is used. |
-| **fc-fec-block-uncorrected** (*integer*) | Total count of FC-FEC uncorrected blocks. Applies only when fec74 mode is used. |
-| **fc-fec-rx-block** (*integer*) | Total count of FC-FEC received blocks. Applies only when fec74 mode is used. |
-| **rs-fec-corrected** (*integer*) | Total count of RS-FEC corrected codewords. Applies only when fec91 mode is used. |
-| **rs-fec-symbol-error** (*integer*) | Total count of RS-FEC symbol errors. Applies only when fec91 mode is used. |
-| **rs-fec-uncorrected** (*integer*) | Total count of RS-FEC uncorrected codewords. Applies only when fec91 mode is used. |
-| **rx-64** (*integer*) | Total count of received 64 byte frames |
-| **rx-65-127** (*integer*) | Total count of received 65 to 127 byte frames |
-| **rx-128-255** (*integer*) | Total count of received 128 to 255 byte frames |
-| **rx-256-511** (*integer*) | Total count of received 256 to 511 byte frames |
-| **rx-512-1023** (*integer*) | Total count of received 512 to 1023 byte frames |
-| **rx-1024-1518** (*integer*) | Total count of received 1024 to 1518 byte frames |
-| **rx-1519-max** (*integer*) | Total count of received frames larger than 1519 bytes |
-| **rx-align-error** (*integer*) | Total count of received align error events - packets where bits are not aligned along octet boundaries |
-| **rx-broadcast** (*integer*) | Total count of received broadcast frames |
-| **rx-bytes** (*integer*) | Total count of received bytes |
-| **rx-carrier-error** (*integer*) | Total count of received frames with carrier sense error |
-| **rx-code-error** (*integer*) | Total count of received frames with code error |
-| **rx-control** (*integer*) | Total count of received control or pause frames |
-| **rx-error-events** (*integer*) | Total count of received frames with the active error event |
-| **rx-fcs-error** (*integer*) | Total count of received frames with incorrect checksum |
-| **rx-fragment** (*integer*) | Total count of received fragmented frames (not related to IP fragmentation) |
-| **rx-ip-header-checksum-error** (*integer*) | Total count of received frames with IP header checksum error |
-| **rx-jabber** (*integer*) | Total count of received jabbed packets - a packet that is transmitted longer than the maximum packet length |
-| **rx-length-error** (*integer*) | Total count of received frames with frame length error |
-| **rx-multicast** (*integer*) | Total count of received multicast frames |
-| **rx-overflow** (*integer*) | Total count of received overflowed frames that can be caused when device resources are insufficient to receive a certain frame |
-| **rx-pause** (*integer*) | Total count of received pause frames |
-| **rx-runt** (*integer*) | Total count of received frames shorter than the minimum 64 bytes, usually caused by collisions |
-| **rx-tcp-checksum-error** (*integer*) | Total count of received frames with TCP header checksum error |
-| **rx-too-long** (*integer*) | Total count of received frames that were larger than the maximum supported frame size by the network device, see the max-l2mtu property |
-| **rx-too-short** (*integer*) | Total count of received frames shorter than the minimum 64 bytes |
-| **rx-udp-checksum-error** (*integer*) | Total count of received frames with UDP header checksum error |
-| **rx-unicast** (*integer*) | Total count of received unicast frames |
-| **rx-unknown-op** (*integer*) | Total count of received frames with unknown Ethernet protocol |
-| **tx-64** (*integer*) | Total count of transmitted 64 byte frames |
-| **tx-65-127** (*integer*) | Total count of transmitted 65 to 127 byte frames |
-| **tx-128-255** (*integer*) | Total count of transmitted 128 to 255 byte frames |
-| **tx-256-511** (*integer*) | Total count of transmitted 256 to 511 byte frames |
-| **tx-512-1023** (*integer*) | Total count of transmitted 512 to 1023 byte frames |
-| **tx-1024-1518** (*integer*) | Total count of transmitted 1024 to 1518 byte frames |
-| **tx-1519-max** (*integer*) | Total count of transmitted frames larger than 1519 bytes |
-| **tx-align-error** (*integer*) | Total count of transmitted align error events - packets where bits are not aligned along octet boundaries |
-| **tx-broadcast** (*integer*) | Total count of transmitted broadcast frames |
-| **tx-bytes** (*integer*) | Total count of transmitted bytes |
-| **tx-collision** (*integer*) | Total count of transmitted frames that made collisions |
-| **tx-control** (*integer*) | Total count of transmitted control or pause frames |
-| **tx-deferred** (*integer*) | Total count of transmitted frames that were delayed on their first transmit attempt due to already busy medium |
-| **tx-drop** (*integer*) | Total count of transmitted frames that were dropped due to the already full output queue |
-| **tx-excessive-collision** (*integer*) | Total count of transmitted frames that already made multiple collisions and never got successfully transmitted |
-| **tx-excessive-deferred** (*integer*) | Total count of transmitted frames that were deferred for an excessive period of time due to an already busy medium |
-| **tx-fcs-error** (*integer*) | Total count of transmitted frames with incorrect checksum |
-| **tx-fragment** (*integer*) | Total count of transmitted fragmented frames (not related to IP fragmentation) |
-| **tx-carrier-sense-error** (*integer*) | Total count of transmitted frames with carrier sense error |
-| **tx-late-collision** (*integer*) | Total count of transmitted frames that made a collision after being already halfway transmitted |
-| **tx-multicast** (*integer*) | Total count of transmitted multicast frames |
-| **tx-multiple-collision** (*integer*) | Total count of transmitted frames that made more than one collision and were subsequently transmitted successfully |
-| **tx-overflow** (*integer*) | Total count of transmitted overflowed frames |
-| **tx-pause** (*integer*) | Total count of transmitted pause frames |
-| **tx-all-queue-drop-byte** (*integer*) | Total count of transmitted bytes dropped by all output queues |
-| **tx-all-queue-drop-packet** (*integer*) | Total count of transmitted packets dropped by all output queues |
-| **tx-queueX-byte** (*integer*) | Total count of transmitted bytes on a certain queue, the **X** should be replaced with a queue number |
-| **tx-queueX-packet** (*integer*) | Total count of transmitted frames on a certain queue, the **X** should be replaced with a queue number |
-| **tx-runt** (*integer*) | Total count of transmitted frames shorter than the minimum 64 bytes, usually caused by collisions |
-| **tx-too-short** (*integer*) | Total count of transmitted frames shorter than the minimum 64 bytes |
-| **tx-rx-64** (*integer*) | Total count of transmitted and received 64 byte frames |
-| **tx-rx-64-127** (*integer*) | Total count of transmitted and received 64 to 127 byte frames |
-| **tx-rx-128-255** (*integer*) | Total count of transmitted and received 128 to 255 byte frames |
-| **tx-rx-256-511** (*integer*) | Total count of transmitted and received 256 to 511 byte frames |
-| **tx-rx-512-1023** (*integer*) | Total count of transmitted and received 512 to 1023 byte frames |
-| **tx-rx-1024-max** (*integer*) | Total count of transmitted and received frames larger than 1024 bytes |
-| **tx-single-collision** (*integer*) | Total count of transmitted frames that made only a single collision and were subsequently transmitted successfully |
-| **tx-too-long** (*integer*) | Total count of transmitted packets that were larger than the maximum packet size |
-| **tx-underrun** (*integer*) | Total count of underrun frames which can be caused when device resources are insufficient to transmit a certain frame |
-| **tx-unicast** (*integer*) | Total count of transmitted unicast frames |
+| **driver-rx-byte** (*integer*) | 设备 CPU 接收到的字节总数 |
+| **driver-rx-packet** (*integer*) | 设备 CPU 接收到的数据包总数 |
+| **driver-tx-byte** (*integer*) | 设备 CPU 发送的字节总数 |
+| **driver-tx-packet** (*integer*) | 设备 CPU 发送的数据包总数 |
+| **fc-fec-block-corrected** (*integer*) | FC-FEC 纠正块总数。仅在使用 fec74 模式时适用。 |
+| **fc-fec-block-uncorrected** (*integer*) | FC-FEC 未纠正块总数。仅在使用 fec74 模式时适用。 |
+| **fc-fec-rx-block** (*integer*) | FC-FEC 接收块总数。仅在使用 fec74 模式时适用。 |
+| **rs-fec-corrected** (*integer*) | RS-FEC 纠正码字总数。仅在使用 fec91 模式时适用。 |
+| **rs-fec-symbol-error** (*integer*) | RS-FEC 符号错误总数。仅在使用 fec91 模式时适用。 |
+| **rs-fec-uncorrected** (*integer*) | RS-FEC 未纠正码字总数。仅在使用 fec91 模式时适用。 |
+| **rx-64** (*integer*) | 接收到的 64 字节帧总数 |
+| **rx-65-127** (*integer*) | 接收到的 65 至 127 字节帧总数 |
+| **rx-128-255** (*integer*) | 接收到的 128 至 255 字节帧总数 |
+| **rx-256-511** (*integer*) | 接收到的 256 至 511 字节帧总数 |
+| **rx-512-1023** (*integer*) | 接收到的 512 至 1023 字节帧总数 |
+| **rx-1024-1518** (*integer*) | 接收到的 1024 至 1518 字节帧总数 |
+| **rx-1519-max** (*integer*) | 接收到的大于 1519 字节的帧总数 |
+| **rx-align-error** (*integer*) | 接收到的对齐错误事件总数 - 位未按八位组边界对齐的数据包 |
+| **rx-broadcast** (*integer*) | 接收到的广播帧总数 |
+| **rx-bytes** (*integer*) | 接收到的字节总数 |
+| **rx-carrier-error** (*integer*) | 接收到的带载波侦听错误的帧总数 |
+| **rx-code-error** (*integer*) | 接收到的带编码错误的帧总数 |
+| **rx-control** (*integer*) | 接收到的控制帧或暂停帧总数 |
+| **rx-error-events** (*integer*) | 接收到的带活动错误事件的帧总数 |
+| **rx-fcs-error** (*integer*) | 接收到的校验和错误的帧总数 |
+| **rx-fragment** (*integer*) | 接收到的分片帧总数（与 IP 分片无关） |
+| **rx-ip-header-checksum-error** (*integer*) | 接收到的 IP 头校验和错误的帧总数 |
+| **rx-jabber** (*integer*) | 接收到的超长包总数 - 传输长度超过最大数据包长度的数据包 |
+| **rx-length-error** (*integer*) | 接收到的帧长度错误的帧总数 |
+| **rx-multicast** (*integer*) | 接收到的组播帧总数 |
+| **rx-overflow** (*integer*) | 接收到的溢出帧总数，当设备资源不足以接收某个帧时可能发生 |
+| **rx-pause** (*integer*) | 接收到的暂停帧总数 |
+| **rx-runt** (*integer*) | 接收到的短于最小 64 字节的帧总数，通常由冲突引起 |
+| **rx-tcp-checksum-error** (*integer*) | 接收到的 TCP 头校验和错误的帧总数 |
+| **rx-too-long** (*integer*) | 接收到的超过网络设备支持的最大帧大小的帧总数，请参阅 max-l2mtu 属性 |
+| **rx-too-short** (*integer*) | 接收到的短于最小 64 字节的帧总数 |
+| **rx-udp-checksum-error** (*integer*) | 接收到的 UDP 头校验和错误的帧总数 |
+| **rx-unicast** (*integer*) | 接收到的单播帧总数 |
+| **rx-unknown-op** (*integer*) | 接收到的未知以太网协议的帧总数 |
+| **tx-64** (*integer*) | 发送的 64 字节帧总数 |
+| **tx-65-127** (*integer*) | 发送的 65 至 127 字节帧总数 |
+| **tx-128-255** (*integer*) | 发送的 128 至 255 字节帧总数 |
+| **tx-256-511** (*integer*) | 发送的 256 至 511 字节帧总数 |
+| **tx-512-1023** (*integer*) | 发送的 512 至 1023 字节帧总数 |
+| **tx-1024-1518** (*integer*) | 发送的 1024 至 1518 字节帧总数 |
+| **tx-1519-max** (*integer*) | 发送的大于 1519 字节的帧总数 |
+| **tx-align-error** (*integer*) | 发送的对齐错误事件总数 - 位未按八位组边界对齐的数据包 |
+| **tx-broadcast** (*integer*) | 发送的广播帧总数 |
+| **tx-bytes** (*integer*) | 发送的字节总数 |
+| **tx-collision** (*integer*) | 发生冲突的发送帧总数 |
+| **tx-control** (*integer*) | 发送的控制帧或暂停帧总数 |
+| **tx-deferred** (*integer*) | 由于介质已被占用而在首次发送尝试时延迟的发送帧总数 |
+| **tx-drop** (*integer*) | 由于输出队列已满而被丢弃的发送帧总数 |
+| **tx-excessive-collision** (*integer*) | 已发生多次冲突且始终未能成功发送的发送帧总数 |
+| **tx-excessive-deferred** (*integer*) | 由于介质已被占用而延迟过长时间的发送帧总数 |
+| **tx-fcs-error** (*integer*) | 发送的校验和错误的帧总数 |
+| **tx-fragment** (*integer*) | 发送的分片帧总数（与 IP 分片无关） |
+| **tx-carrier-sense-error** (*integer*) | 发送的带载波侦听错误的帧总数 |
+| **tx-late-collision** (*integer*) | 在已发送一半之后发生冲突的发送帧总数 |
+| **tx-multicast** (*integer*) | 发送的组播帧总数 |
+| **tx-multiple-collision** (*integer*) | 发生一次以上冲突并随后成功发送的帧总数 |
+| **tx-overflow** (*integer*) | 发送的溢出帧总数 |
+| **tx-pause** (*integer*) | 发送的暂停帧总数 |
+| **tx-all-queue-drop-byte** (*integer*) | 被所有输出队列丢弃的发送字节总数 |
+| **tx-all-queue-drop-packet** (*integer*) | 被所有输出队列丢弃的发送数据包总数 |
+| **tx-queueX-byte** (*integer*) | 某个队列上的发送字节总数，**X** 应替换为队列编号 |
+| **tx-queueX-packet** (*integer*) | 某个队列上的发送帧总数，**X** 应替换为队列编号 |
+| **tx-runt** (*integer*) | 发送的短于最小 64 字节的帧总数，通常由冲突引起 |
+| **tx-too-short** (*integer*) | 发送的短于最小 64 字节的帧总数 |
+| **tx-rx-64** (*integer*) | 发送和接收的 64 字节帧总数 |
+| **tx-rx-64-127** (*integer*) | 发送和接收的 64 至 127 字节帧总数 |
+| **tx-rx-128-255** (*integer*) | 发送和接收的 128 至 255 字节帧总数 |
+| **tx-rx-256-511** (*integer*) | 发送和接收的 256 至 511 字节帧总数 |
+| **tx-rx-512-1023** (*integer*) | 发送和接收的 512 至 1023 字节帧总数 |
+| **tx-rx-1024-max** (*integer*) | 发送和接收的大于 1024 字节的帧总数 |
+| **tx-single-collision** (*integer*) | 仅发生一次冲突并随后成功发送的帧总数 |
+| **tx-too-long** (*integer*) | 发送的超过最大数据包长度的数据包总数 |
+| **tx-underrun** (*integer*) | 欠载运行帧总数，当设备资源不足以发送某个帧时可能发生 |
+| **tx-unicast** (*integer*) | 发送的单播帧总数 |
 
-For example, the output of Ethernet stats on the hAP ac2 device:
+例如，hAP ac2 设备上的以太网统计信息输出：
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/print stats
