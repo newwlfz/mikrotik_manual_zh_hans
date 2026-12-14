@@ -1,13 +1,13 @@
 ---
 title: "Wi-Fi 6 / 7 (802.11ax/be)"
-description: 'This page introduces the WiFi configuration menu in RouterOS, covering basic setup for password-protected and OWE transition mode access points. It explains configuration profiles, security settings, and includes examples for resetting configurations.'
+description: "本页介绍 RouterOS 中的 WiFi 配置菜单，涵盖受密码保护的接入点和 OWE 过渡模式接入点的基本设置。文中说明了配置模板与安全设置，并包含重置配置的示例。"
 tags:
   - 'wifi'
   - 'configuration-profiles'
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T09:44:49.658Z"
+translated_at: "2026-12-14T10:12:59.177Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -777,61 +777,61 @@ scan 命令接受与 frequency-scan 命令相同的全部参数。
 
 ### WPS
 
-`/interface/wifi/wps-client/wifi` 
-Command parameters:
+`/interface/wifi/wps-client/wifi`
+命令参数：
 
-| Parameters | Description |
+| 参数 | 说明 |
 | :-- | :-- |
-| **duration** (*time interval*) | Length of time after which the command will time out if no AP is found. Unlimited by default. |
-| **interval** (*time interval; default: **1s***) | Time interval at which to update command output. Default: 1s. |
-| **mac-address** (*MAC*; *default*: **none**) | Only attempt connecting to the AP with the specified MAC (BSSID). |
-| **number** (*string; default: **none***) | Name or internal id of the interface with which to attempt a connection. |
-| **ssid** (*string; default: **none***) | Only attempt to connect to APs with the specified SSID. |
+| **duration**（*时间间隔*） | 若未找到 AP，命令在多长时间后超时。默认无限制。 |
+| **interval**（*时间间隔*；默认：**1s**） | 更新命令输出的时间间隔。默认值：1s。 |
+| **mac-address**（*MAC*；默认：**none**） | 仅尝试连接具有指定 MAC（BSSID）的 AP。 |
+| **number**（*字符串*；默认：**none**） | 用于尝试连接的接口名称或内部 ID。 |
+| **ssid**（*字符串*；默认：**none**） | 仅尝试连接具有指定 SSID 的 AP。 |
 
 ### Radios
 
-Information about the capabilities of each radio can be gained by running the `/interface/wifi/radio/print detail` command.
+通过运行 `/interface/wifi/radio/print detail` 命令，可获取每个射频支持的功能信息。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **2g-channels** (*list of integers*) | Frequencies supported in the 2.4GHz band. |
-| **5g-channels** (*list of integers*) | Frequencies supported in the 5GHz band. |
-| **6g-channels** (*list of integers*) | Frequencies supported in the 6GHz band. |
-| **bands** (*list of strings*) | Supported frequency bands, wireless standards, and channel widths. |
-| **ciphers** (*list of strings*) | Supported encryption ciphers. |
-| **countries** (*list of strings*) | Regulatory domains supported by the interface. |
-| **hw-caps** (*list of strings*) | Additional supported features (e.g. sniffer, qos-classifier-dscp). |
-| **hw-type** (*string*) | Radio hardware model number. |
-| **max-interfaces** (*integer*) | Maximum number of logical interfaces. |
-| **max-peers** (*integer*) | Maximum number of associated peers (connected stations). |
-| **max-station-interfaces** (*integer*) | Maximum number of logical interfaces in station mode. |
-| **max-vlans** (*integer*) | Maximum number of different per-user VLANs. |
-| **min-antenna-gain** (*integer*) | Minimum antenna gain permitted for the interface. |
-| **ml-group** (*MAC address*) | Radios with a common ML (multi-link) group can be configured to take advantage of multi-link operation. |
-| **phy-id** (*string*) | A unique identifier. |
-| **radio-mac** (*MAC*) | MAC address of the radio interface. Can be used to match radios to interface configurations. |
-| **rx-chains** (*list of integers*) | IDs for radio chains available for receiving radio signals. |
-| **tx-chains** (*list of integers*) | IDs for radio chains available for transmitting radio signals. |
+| **2g-channels**（*整数列表*） | 2.4GHz 频段支持的频率。 |
+| **5g-channels**（*整数列表*） | 5GHz 频段支持的频率。 |
+| **6g-channels**（*整数列表*） | 6GHz 频段支持的频率。 |
+| **bands**（*字符串列表*） | 支持的频段、无线标准和信道宽度。 |
+| **ciphers**（*字符串列表*） | 支持的加密套件。 |
+| **countries**（*字符串列表*） | 接口支持的监管域。 |
+| **hw-caps**（*字符串列表*） | 额外支持的功能（例如 sniffer、qos-classifier-dscp）。 |
+| **hw-type**（*字符串*） | 射频硬件型号。 |
+| **max-interfaces**（*整数*） | 逻辑接口的最大数量。 |
+| **max-peers**（*整数*） | 关联对等端（已连接站点）的最大数量。 |
+| **max-station-interfaces**（*整数*） | 站点模式下逻辑接口的最大数量。 |
+| **max-vlans**（*整数*） | 每用户不同 VLAN 的最大数量。 |
+| **min-antenna-gain**（*整数*） | 接口允许的最小天线增益。 |
+| **ml-group**（*MAC 地址*） | 具有相同 ML（多链路）组的射频可进行配置，以利用多链路操作。 |
+| **phy-id**（*字符串*） | 唯一标识符。 |
+| **radio-mac**（*MAC*） | 射频接口的 MAC 地址。可用于将射频与接口配置进行匹配。 |
+| **rx-chains**（*整数列表*） | 可用于接收无线电信号的射频链 ID。 |
+| **tx-chains**（*整数列表*） | 可用于发送无线电信号的射频链 ID。 |
 
-### Registration table {#registration-table-1}
+### 注册表 {#registration-table-1}
 
-The registration table contains read-only information about associated wireless devices.
+注册表包含有关已关联无线设备的只读信息。
 
-| Parameter | Description |
+| 参数 | 说明 |
 | :-- | :-- |
-| **authorized** (*boolean*) (A) | True when the peer has successfully authenticated. |
-| **auth-type** (*string*) | Authentication type used for the particular client. |
-| **band** (*string*) | Band on which particular router is communicating with the AP. |
-| **bytes** (*list of integers*) | Number of bytes in packets transmitted to a peer and received from it. |
-| **interface** (*string*) | Name of the interface, which was used to associate with the peer. |
-| **last-activity**(time) | last interface data tx/rx activity |
-| **mac-address** (*MAC*) | The MAC address of the peer. |
-| **packets** (*list of integers*) | Number of packets transmitted to a peer and received from it. |
-| **tx-bits-per-second** (*integer*) | Rate of transmitted data to peer per second. |
-| **rx-bits-per-second** (*integer*) | Rate of received data from peer per second. |
-| **rx-rate** *(string*) | Bitrate of received transmissions from peer. |
-| **signal** (*integer*) | Strength of signal received from the peer (in dBm). |
-| **ssid** *(string*) | The SSID on which the client is connected. |
-| **tx-rate** (*string*) | Bitrate used for transmitting to the peer. |
-| **uptime** (*time interval*) | Time since association. |
-| **vlan-id** (*integer*) | VLAN which is assigned by AP or RADIUS for the particular peer traffic. |
+| **authorized** (*boolean*) (A) | 当对等端已成功通过认证时为 True。 |
+| **auth-type** (*string*) | 特定客户端使用的认证类型。 |
+| **band** (*string*) | 特定路由器与 AP 通信所使用的频段。 |
+| **bytes** (*list of integers*) | 发送至对等端以及从对等端接收的数据包字节数。 |
+| **interface** (*string*) | 用于与对等端建立关联的接口名称。 |
+| **last-activity**(time) | 接口数据最近一次发送/接收活动。 |
+| **mac-address** (*MAC*) | 对等端的 MAC 地址。 |
+| **packets** (*list of integers*) | 发送至对等端以及从对等端接收的数据包数量。 |
+| **tx-bits-per-second** (*integer*) | 每秒向对等端发送的数据速率。 |
+| **rx-bits-per-second** (*integer*) | 每秒从对等端接收的数据速率。 |
+| **rx-rate** *(string*) | 从对等端接收传输的比特率。 |
+| **signal** (*integer*) | 从对等端接收的信号强度（单位为 dBm）。 |
+| **ssid** *(string*) | 客户端所连接的 SSID。 |
+| **tx-rate** (*string*) | 用于向对等端发送数据的比特率。 |
+| **uptime** (*time interval*) | 自关联以来的时间。 |
+| **vlan-id** (*integer*) | 由 AP 或 RADIUS 为该对等端流量分配的 VLAN。 |

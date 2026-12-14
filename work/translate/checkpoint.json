@@ -1,44 +1,43 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T094450Z-22f413",
- "started_at": "2026-12-14T09:44:50.078Z",
- "started_ms": 1797241490078,
+ "run_id": "20261214T101259Z-8f770e",
+ "started_at": "2026-12-14T10:12:59.689Z",
+ "started_ms": 1797243179689,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797242990078,
- "deadline": "2026-12-14T10:09:50.078Z",
+ "deadline_ms": 1797244679689,
+ "deadline": "2026-12-14T10:37:59.689Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T10:08:50.078Z",
- "stopped_ms": 1797242930078,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-14T10:36:59.690Z",
+ "stopped_ms": 1797244619690,
+ "elapsed_ms": 1440001,
+ "headroom_ms": 59999,
  "cursor": {
-  "section": "docs-7.24",
-  "file_rel": "wireless/wifi.md",
-  "page_index": 33
+  "section": "docs-7.25",
+  "file_rel": "authentication-authorization-accounting/dot1x.md",
+  "page_index": 39
  },
  "completed": [
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/internet-of-things/modbus.md",
-  "docs-7.24/network-management/cloud.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
@@ -48,20 +47,27 @@
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/virtual-private-networks/sstp.md",
-  "docs-7.24/wireless/abgn/capsman/ap-controller-capsman.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/capsman/ap-controller-capsman.md",
   "docs-7.24/wireless/w60g.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-  "docs-7.24/wireless/wifi.md"
+  "docs-7.24/virtual-private-networks/pppoe.md",
+  "docs-7.24/wireless/wifi.md",
+  "docs-7.25/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
+  "docs-7.25/authentication-authorization-accounting/hotspot-captive-portal.md",
+  "docs-7.25/authentication-authorization-accounting/ppp-aaa.md",
+  "docs-7.25/authentication-authorization-accounting/certificates.md",
+  "docs-7.25/authentication-authorization-accounting/dot1x.md"
  ],
- "completed_pages": 33,
+ "completed_pages": 39,
  "pending": {
-  "blocks": 50331,
-  "titles": 951,
-  "labels": 243,
-  "descriptions": 743,
-  "pages": 3392,
-  "units": 52268,
+  "blocks": 50135,
+  "titles": 948,
+  "labels": 242,
+  "descriptions": 741,
+  "pages": 3390,
+  "units": 52066,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -70,16 +76,16 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 16588,
-    "titles": 256,
-    "sidebar_labels": 241,
-    "descriptions": 355
+    "blocks": 16399,
+    "titles": 254,
+    "sidebar_labels": 240,
+    "descriptions": 354
    },
    "docs-7.24": {
-    "blocks": 423,
-    "titles": 3,
+    "blocks": 416,
+    "titles": 2,
     "sidebar_labels": 2,
-    "descriptions": 3
+    "descriptions": 2
    },
    "hardware": {
     "blocks": 13111,
@@ -12214,7 +12220,7 @@
    {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 78,
+    "blocks": 50,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12222,23 +12228,15 @@
    {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/dot1x.md",
-    "blocks": 42,
+    "blocks": 34,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.25",
-    "path": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-    "blocks": 127,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 70,
+    "blocks": 53,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12246,7 +12244,7 @@
    {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/ppp-aaa.md",
-    "blocks": 37,
+    "blocks": 28,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -23607,7 +23605,7 @@
     "section": "docs-7.25",
     "path": "wireless/wifi.md",
     "blocks": 162,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23898,14 +23896,6 @@
     "title": false,
     "sidebar_label": false,
     "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/wifi.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
    },
    {
     "section": "hardware",
@@ -27248,26 +27238,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 612,
-  "shard_entries": 15093,
-  "merged_entries": 14981
+  "shard_files": 615,
+  "shard_entries": 15289,
+  "merged_entries": 15175
  },
  "counts": {
-  "translated": 114,
-  "llm_translated": 12,
-  "tm_reused": 102,
-  "titles": 1,
-  "labels": 1,
+  "translated": 298,
+  "llm_translated": 13,
+  "tm_reused": 285,
+  "titles": 3,
+  "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T091733Z-bd8b49",
+  "run_id": "20261214T094450Z-22f413",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T09:17:33.478Z",
-  "finished_at": "2026-12-14T09:41:33.479Z",
+  "started_at": "2026-12-14T09:44:50.078Z",
+  "finished_at": "2026-12-14T10:08:50.078Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 133,
-  "tm_merged_entries": 14969
+  "translated": 114,
+  "tm_merged_entries": 14981
  }
 }
