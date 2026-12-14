@@ -1,11 +1,11 @@
 ---
 title: "DHCP"
-description: 'The MikroTik RouterOS documentation page describes the DHCP client functionality, explaining how to configure and manage IP address assignment via DHCP. It covers client properties such as default route handling, DNS/NTP integration, and VLAN priority settings, along with read-only status indicators like assigned IP addresses and DHCP server details.'
+description: "MikroTik RouterOS 文档页面介绍了 DHCP Client 功能，说明如何通过 DHCP 配置和管理 IP 地址分配。内容涵盖 DHCP Client 属性，例如默认路由处理、DNS/NTP 集成和 VLAN 优先级设置，以及只读状态指示项，例如已分配的 IP 地址和 DHCP Server 详细信息。"
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dhcp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:10:54.023Z"
+translated_at: "2026-12-13T23:46:09.377Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -693,10 +693,10 @@ INSERT INTO `radreply` (`username`, `attribute`, `op`, `value`) VALUES
 
 借助 DHCP Option 列表，可以为 DHCP Server 定义要通告的额外自定义选项。选项的优先级如下：
 
-- radius.
-- lease.
-- server.
-- network.
+- RADIUS。
+- 租约。
+- 服务器。
+- 网络。
 
 客户端选项请求将按此顺序填充。
 
@@ -960,19 +960,19 @@ DUID 仅用于动态绑定，因此一旦 DUID 发生变化，客户端将收到
 
 ## 只读属性 {#read-only-properties-4}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| <strong>dynamic</strong> (<em>yes &#124; no</em>) | Whether an item is dynamically created. |
-| <strong>expires-after</strong> (<em>time</em>) | The time period after which binding expires. |
-| <strong>last-seen</strong> (<em>time</em>) | Time period since the client was last seen. |
-| <strong>status</strong> (<em>waiting &#124; offered &#124; bound</em>) | Three status values are possible:<ul><li><strong>waiting</strong> - Shown for static bindings if it is not used. For dynamic bindings this status is shown if it was used previously. The server will wait 10 minutes to allow an old client to get this binding, otherwise binding will be cleared and prefix will be offered to other clients.</li><li><strong>offered</strong> - if a <strong>solicit</strong> message was received, and the server responded with <strong>advertise</strong> a message, but the <strong>request</strong> was not received. During this state client has 2 minutes to get this binding, otherwise, it is freed or changes status to <strong>waiting</strong> for static bindings.</li><li><strong>bound</strong> - currently bound.</li></ul> |
-| <strong>reconfigure-key</strong> (string) | Reconfiguration authentication key |
-| <strong>reconfigure-last-sent</strong>(integer) | Count of sent Reconfigure (<em>forcerenew</em>) messages |
+| <strong>dynamic</strong>（<em>yes &#124; no</em>） | 条目是否为动态创建。 |
+| <strong>expires-after</strong>（<em>time</em>） | 绑定过期所需的时间段。 |
+| <strong>last-seen</strong>（<em>time</em>） | 自上次看到客户端以来经过的时间段。 |
+| <strong>status</strong>（<em>waiting &#124; offered &#124; bound</em>） | 可能有三种状态值：<ul><li><strong>waiting</strong> - 对于静态绑定，如果未使用则显示。对于动态绑定，如果之前使用过则显示此状态。服务器将等待 10 分钟，以便旧客户端获取该绑定，否则将清除绑定，并将前缀提供给其他客户端。</li><li><strong>offered</strong> - 如果收到了 <strong>solicit</strong> 消息，并且服务器以 <strong>advertise</strong> 消息响应，但未收到 <strong>request</strong>。在此状态下，客户端有 2 分钟时间获取该绑定，否则该绑定将被释放；对于静态绑定，状态将变为 <strong>waiting</strong>。</li><li><strong>bound</strong> - 当前已绑定。</li></ul> |
+| <strong>reconfigure-key</strong>（string） | 重新配置认证密钥 |
+| <strong>reconfigure-last-sent</strong>(integer) | 已发送的 Reconfigure（<em>forcerenew</em>）消息数 |
 | <strong>reconfigure-status</strong> |  |
 | active-server |  |
 | client-address |  |
-| For example, dynamically assigned /62 prefix |  |
-For example, dynamically assigned /62 prefix
+| 例如，动态分配的 /62 前缀 |  |
+例如，动态分配的 /62 前缀
 
 ```ros
 [admin@RB493G] /ipv6/dhcp-server/binding> print detail
@@ -985,23 +985,22 @@ server=local-dhcp life-time=3d status=bound expires-after=2d23h43m47s
 last-seen=16m13s
 ```
 
-## Menu specific commands {#menu-specific-commands-4}
+## 菜单专用命令 {#menu-specific-commands-4}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **make-static** () | Set dynamic binding as static. |
-| **send-reconfigure** (*id*) | Send a Reconfigure (*forcerenew*) message |
+| **make-static** () | 将动态绑定设为静态。 |
+| **send-reconfigure** (*id*) | 发送 Reconfigure（*forcerenew*）消息 |
 
-#### Rate limiting {#rate-limiting-1}
+#### 速率限制 {#rate-limiting-1}
 
-It is possible to set the bandwidth to a specific IPv6 address by using DHCPv6 bindings. This can be done by setting a rate limit on the DHCPv6 binding itself, by doing this, a dynamic simple queue rule will be added for the IPv6 address that corresponds to the DHCPv6 binding. By using the `rate-limit` parameter you can conveniently limit a user's bandwidth.
+使用 DHCPv6 binding 可以为特定的 IPv6 地址设置带宽。具体做法是在该 DHCPv6 binding 上设置速率限制，这样就会为与该 DHCPv6 binding 对应的 IPv6 地址添加一条动态的 simple queue 规则。通过 `rate-limit` 参数，可以方便地限制用户的带宽。
 
 :::warning
-For any queues to work properly, the traffic must not be FastTracked, make sure your Firewall does not FastTrack traffic that you want to limit.
-
+为了让任何队列正常工作，流量不得经过 FastTrack；请确保防火墙不会对需要限制的流量执行 FastTrack。
 :::
 
-First, make the DHCPv6 binding static; otherwise, it will not be possible to set a rate limit to a DHCPv6 binding:
+首先，将 DHCPv6 绑定设为静态；否则，将无法为 DHCPv6 绑定设置速率限制：
 
 ```ros
 [admin@MikroTik] > /ipv6/dhcp-server/binding/print 
@@ -1018,7 +1017,7 @@ Flags: X - disabled, D - dynamic
 
 ```
 
-Then you can set a rate to a DHCPv6 binding that will create a new dynamic simple queue entry:
+然后，可以为 DHCPv6 绑定设置速率，这会创建一个新的动态简单队列条目：
 
 ```ros
 [admin@MikroTik] > /ipv6/dhcp-server/binding/set 0 rate-limit=10M/10 
@@ -1030,11 +1029,10 @@ burst-threshold=0/0 burst-time=0s/0s bucket-size=0.1/0.1
 ```
 
 :::warning
-By default `allow-dual-stack-queue` is enabled; this will add a single dynamic simple queue entry for both DHCPv6 binding and DHCPv4 lease. Without this option enabled, separate dynamic simple queue entries will be added for IPv6 and IPv4.
-
+默认情况下，`allow-dual-stack-queue` 处于启用状态；这会为 DHCPv6 绑定和 DHCPv4 租约添加一条动态简单队列条目。未启用该选项时，将为 IPv6 和 IPv4 分别添加独立的动态简单队列条目。
 :::
 
-If `allow-dual-stack-queue` is enabled, then a single dynamic simple queue entry will be created containing both IPv4 and IPv6 addresses:
+如果启用了 `allow-dual-stack-queue`，则会创建一条同时包含 IPv4 和 IPv6 地址的动态简单队列条目：
 
 ```ros
 [admin@MikroTik] > /queue/simple/print 
@@ -1044,9 +1042,9 @@ Flags: X - disabled, I - invalid, D - dynamic
 burst-limit=0/0 burst-threshold=0/0 burst-time=0s/0s bucket-size=0.1/0.1
 ```
 
-### RADIUS Support {#radius-support-1}
+### RADIUS 支持 {#radius-support-1}
 
-Since RouterOS v6.43 it is possible to use RADIUS to assign a rate-limit per DHCPv6 binding. To do so you need to pass the Mikrotik-Rate-Limit attribute from your RADIUS Server for your DHCPv6 binding. To achieve this you first need to set your DHCPv6 Server to use RADIUS for assigning bindings. Below is an example of how to set it up:
+从 RouterOS v6.43 起，可以使用 RADIUS 为每个 DHCPv6 绑定分配 rate-limit。为此，需要通过 RADIUS 服务器为 DHCPv6 绑定传递 Mikrotik-Rate-Limit 属性。要实现这一点，首先需要将 DHCPv6 Server 设置为使用 RADIUS 分配绑定。以下是设置示例：
 
 ```ros
 /radius 
@@ -1055,7 +1053,7 @@ add address=10.0.0.1 secret=VERYsecret123 service=dhcp
 set dhcp1 use-radius=yes
 ```
 
-After that, you need to tell your RADIUS Server to pass the Mikrotik-Rate-Limit attribute. In case you are using FreeRADIUS with MySQL, then you need to add appropriate entries into **radcheck** and **radreply** tables for a MAC address that is being used for your DHCPv6 Client. Below is an example for table entries:
+之后，需要让 RADIUS 服务器传递 Mikrotik-Rate-Limit 属性。如果使用 FreeRADIUS 搭配 MySQL，则需要针对 DHCPv6 Client 正在使用的 MAC 地址，在 **radcheck** 和 **radreply** 表中添加相应的条目。以下是表条目示例：
 
 ```ros
 INSERT INTO `radcheck` (`username`, `attribute`, `op`, `value`) VALUES 
@@ -1066,39 +1064,37 @@ INSERT INTO `radcheck` (`username`, `attribute`, `op`, `value`) VALUES
 ```
 
 :::warning
-By default allow-dual-stack-queue is enabled and will add a single dynamic queue entry if the MAC address from the IPv4 lease (or DUID, if the DHCPv4 Client supports `Node-specific Client Identifiers` from RFC4361), but DUID from DHCPv6 Client is not always based on the MAC address from the interface on which the DHCPv6 client is running, DUID is generated on a per-device basis. For this reason, a single dynamic queue entry might not be created, separate dynamic queue entries might be created instead.
-
+默认情况下，allow-dual-stack-queue 处于启用状态；如果 IPv4 租约的 MAC 地址（或 DUID，前提是 DHCPv4 Client 支持 RFC4361 中的 `Node-specific Client Identifiers`）匹配，则会添加单个动态队列条目。但 DHCPv6 Client 的 DUID 并不总是基于 DHCPv6 Client 所运行接口的 MAC 地址，DUID 是按设备生成的。因此，可能不会创建单个动态队列条目，而是会创建独立的动态队列条目。
 :::
 
-### Configuration Example
+### 配置示例 {#configuration-example}
 
 #### Enabling IPv6 Prefix delegation
 
-Let's consider that we already have a running DHCP server.
+假设已有正在运行的 DHCP server。
 
-To enable IPv6 prefix delegation, first, we need to create an address pool:
+要启用 IPv6 前缀委派，首先需要创建一个地址池：
 
 ```ros
 /ipv6/pool/add name=myPool prefix=2001:db8:7501::/60 prefix-length=62
 
 ```
 
-Notice that prefix-length is 62 bits, which means that clients will receive /62 prefixes from the /60 pool.
+注意，prefix-length 为 62 位，这意味着客户端将从 /60 地址池中收到 /62 前缀。
 
-The next step is to enable DHCP-PD:
+下一步是启用 DHCP-PD：
 
 ```ros
 /ipv6/dhcp-server/add name=myServer prefix-pool=myPool interface=local
 ```
 
-To test our server we will set up wide-dhcpv6 on an Ubuntu machine:
+为测试服务器，将在 Ubuntu 机器上配置 wide-dhcpv6：
 
-- Install wide-dhcpv6-client.
-- Edit "/etc/wide-dhcpv6/dhcp6c.conf" as above.
+- 安装 wide-dhcpv6-client。
+- 按上述内容编辑“/etc/wide-dhcpv6/dhcp6c.conf”。
 
 :::tip
-You can also use RouterOS as a DHCP-PD client.
-
+也可以将 RouterOS 用作 DHCP-PD 客户端。
 :::
 
 ```ros
@@ -1114,13 +1110,13 @@ sla-len 2;
 };
 ```
 
-- Run DHCP-PD client.
+- 运行 DHCP-PD 客户端。
 
 ```ros
 sudo dhcp6c -d -D -f eth2
 ```
 
-- Verify that the prefix was added to the:
+- 验证前缀已添加到以下位置：
 
 ```ros
 mrz@bumba:/media/aaa$ ip -6 addr
@@ -1132,7 +1128,7 @@ mrz@bumba:/media/aaa$ ip -6 addr
  valid_lft forever preferred_lft forever
 ```
 
-- You can make the binding to a specific client static so that it always receives the same prefix.
+- 可以将特定客户端的绑定设为静态，使其始终收到相同的前缀。
 
 ```ros
 [admin@RB493G] /ipv6/dhcp-server/binding> print 
@@ -1141,7 +1137,7 @@ Flags: X - disabled, D - dynamic
 [admin@RB493G] /ipv6/dhcp-server/binding> make-static 0
 ```
 
-- DHCP-PD also installs a route to the assigned prefix into the IPv6 routing table:
+- DHCP-PD 还会将指向已分配前缀的路由安装到 IPv6 路由表中：
 
 ```ros
 [admin@RB493G] /ipv6/route> print
@@ -1153,7 +1149,7 @@ Flags: X - disabled, D - dynamic
 
 #### Enabling IPv6 Address delegation
 
-Address delegation on the DHCPv6 server side works almost in the exact same way as when you configure a prefix server. The only difference is that you must specify in the configuration address-pool instead of prefix-pool and the pool used for this server must be defined to use /128 prefix-length. Of course, you can create a server which only assigns static addresses and skip using the pool.
+DHCPv6 服务器端的地址委派工作方式与配置前缀服务器时几乎完全相同。唯一的区别在于，配置时必须指定 address-pool 而不是 prefix-pool，并且用于该服务器的地址池必须定义为使用 /128 前缀长度。当然，也可以创建仅分配静态地址的服务器，并跳过使用地址池。
 
 ```ros
 [admin@MikroTik] > /ipv6/pool/print detail 
@@ -1167,7 +1163,7 @@ Flags: D - dynamic; X - disabled, I - invalid
       address-lists="" duid="0x00030001b813f4840556" 
 ```
 
-This configuration is already enough to work with DHCPv6 clients such as, for example, a RouterOS client.
+此配置已足以与 DHCPv6 客户端（例如 RouterOS 客户端）配合工作。
 
 ```ros
 [admin@MikroTik] > /ipv6/dhcp-client/print detail 
@@ -1180,7 +1176,7 @@ Flags: D - dynamic; X - disabled, I - invalid
       address=2001:db8:7501::, 2d23h59m51s
 ```
 
-However, usually end-devices such as computers do not know if their network is managed by a DHCP server or not. That is why DHCPv6 server configuration is combined with SLAAC functionality. You can even avoid using SLAAC in order to advertise a prefix for local network devices, all you need to do is advertise the "managed-address-configuration" option to your network devices.
+不过，计算机等终端设备通常并不知道自己的网络是否由 DHCP Server 管理。因此，DHCPv6 Server 配置会与 SLAAC 功能结合使用。你甚至可以避免使用 SLAAC 来为本地网络设备通告前缀，只需向网络设备通告“managed-address-configuration”选项即可。
 
 ```ros
 [admin@MikroTik] > /ipv6/nd/print detail 
@@ -1196,9 +1192,9 @@ Flags: X - disabled, I - invalid; D - dynamic
       autonomous=yes valid-lifetime=4w2d preferred-lifetime=1w 
 ```
 
-Now, for example, your computer which will be connected to the router ether2 interface will receive an advertisement message from RouterOS ND configuration stating that this network is using "managed-address-configuration" which normally on end user devices will enable a DHCPv6 client requesting an IPv6 address.
+现在，例如，将连接到路由器 ether2 接口的计算机将收到来自 RouterOS ND 配置的通告消息，其中指出该网络正在使用“managed-address-configuration”，而在终端用户设备上，这通常会启用请求 IPv6 地址的 DHCPv6 客户端。
 
-Full configuration backup from the server with several comments is provided here.
+此处提供了该服务器的完整配置备份，并附有若干注释。
 
 ```ros
 #Address pool to be used for 'bridge', must have prefix-length 128
@@ -1219,46 +1215,45 @@ add interface=bridge
 ```
 
 :::warning
-Server configuration might vary based on operating systems used by clients. For example, macOS will get an address on initialisation with such configuration but might not renew the lease after sleep, if the prefix is set to "none", since macOS does not use DHCPv6 client without a SLAAC address. Other clients might also need the "autonomous" option to be set to "no" in order to trigger DHCPv6 client usage. This is just a configuration example - settings might need adjustments depending on client devices.
-
+服务器配置可能因客户端使用的操作系统而异。例如，使用此类配置时，macOS 会在初始化时获取地址，但如果前缀设置为“none”，则可能在休眠后不会续租，因为 macOS 在没有 SLAAC 地址时不使用 DHCPv6 客户端。其他客户端可能还需要将“autonomous”选项设置为“no”，才能触发 DHCPv6 客户端的使用。这只是一个配置示例，具体设置可能需要根据客户端设备进行调整。
 :::
 
 ## DHCP Relay
 
-### Summary {#summary-4}
+### 摘要 {#summary-4}
 
-**Sub-menu:** `/ip/dhcp-relay`
+**子菜单：** `/ip/dhcp-relay`
 
-The purpose of the DHCP relay is to act as a proxy between DHCP clients and the DHCP server. It is useful in networks where the DHCP server is not on the same broadcast domain as the DHCP client.
+DHCP Relay 的作用是在 DHCP Client 和 DHCP Server 之间充当代理。当 DHCP Server 与 DHCP Client 不在同一广播域时，该功能很有用。
 
-DHCP relay does not choose a particular DHCP server in the DHCP-server list; it just sends the incoming request to all the listed servers.
+DHCP Relay 不会在 DHCP Server 列表中选择特定的 DHCP Server；它只是将传入的请求发送到所有列出的服务器。
 
-### Properties {#properties-5}
+### 属性 {#properties-5}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **add-relay-info** (*yes \| no*; Default: **no**) | Adds DHCP relay agent information if enabled according to RFC 3046. Agent Circuit ID Sub-option contains mac address of an interface, Agent Remote ID Sub-option contains MAC address of the client from which the request was received. |
-| **delay-threshold** (*time \| none*; Default: **none**) | If the secs field in the DHCP packet is smaller than delay-threshold, then this packet is ignored |
-| **dhcp-server** (IPv4 address [IPv4]*; Default: ) | List of DHCP servers' IP addresses which the DHCP requests should be forwarded to |
-| **interface** (interface; Default: ) | Interface name the DHCP relay will be working on. |
-| **local-address** (*IP*; Default: **0.0.0.0**) | The unique IP address of this DHCP relay needed for the DHCP server to distinguish relays. If set to **0.0.0.0** - the IP address will be chosen automatically from addresses that are assigned to an interface a relay is running on |
-| **relay-info-remote-id** (*string*; Default: ) | The specified string will be used to construct Option 82 instead of client's MAC address. Option 82 consists of: interface from which packets were received + client mac address or **relay-info-remote-id** |
-| **name** (*string*; Default: ) | Descriptive name for the relay |
-| **local-address-as-src-ip(**yes \| no; Default: **no**) | Use local address as source address for Discover/Request packets sent to the DHCP server |
-| **disabled** (yes \| no; Default: no) | Whether the relay is disabled or not. By default, it is not disabled |
-| **dhcp-server-vrf**(vrf; Default: main) | Specifies the VRF on which the DHCP relay should operate. |
+| **add-relay-info** (*yes \| no*; Default: **no**) | 如果启用，则根据 RFC 3046 添加 DHCP Relay 代理信息。Agent Circuit ID Sub-option 包含接口的 MAC 地址，Agent Remote ID Sub-option 包含接收请求的客户端的 MAC 地址。 |
+| **delay-threshold** (*time \| none*; Default: **none**) | 如果 DHCP 数据包中的 secs 字段小于 delay-threshold，则忽略该数据包。 |
+| **dhcp-server** (IPv4 address [IPv4]*; Default: ) | DHCP 请求应转发到的 DHCP Server 的 IP 地址列表。 |
+| **interface** (interface; Default: ) | DHCP Relay 将工作的接口名称。 |
+| **local-address** (*IP*; Default: **0.0.0.0**) | 此 DHCP Relay 的唯一 IP 地址，DHCP Server 需要该地址来区分各中继。如果设置为 **0.0.0.0**，则会从分配给中继所运行接口的地址中自动选择 IP 地址。 |
+| **relay-info-remote-id** (*string*; Default: ) | 指定的字符串将用于构造 Option 82，而不是客户端的 MAC 地址。Option 82 由以下内容组成：接收数据包的接口 + 客户端 MAC 地址或 **relay-info-remote-id**。 |
+| **name** (*string*; Default: ) | 中继的描述性名称。 |
+| **local-address-as-src-ip(**yes \| no; Default: **no**) | 使用本地地址作为发送到 DHCP Server 的 Discover/Request 数据包的源地址。 |
+| **disabled** (yes \| no; Default: no) | 中继是否已禁用。默认情况下，中继未禁用。 |
+| **dhcp-server-vrf**(vrf; Default: main) | 指定 DHCP Relay 应在其上运行的 VRF。 |
 
-### Configuration Example
+### 配置示例 {#configuration-example-1}
 
-Let us consider that you have several IP networks 'behind' other routers, but you want to keep all DHCP servers on a single router. To do this, you need a DHCP relay on your network which will relay DHCP requests from clients to the DHCP server.
+假设有多个 IP 网络位于其他路由器“后面”，但你希望将所有 DHCP 服务器都放在单一路由器上。为此，需要在网络中部署 DHCP Relay，由它把客户端的 DHCP 请求中继到 DHCP 服务器。
 
-This example will show you how to configure a DHCP server and a DHCP relay that serves 2 IP networks - 192.168.1.0/24 and 192.168.2.0/24 that are behind a router DHCP-Relay.
+本示例演示如何配置 DHCP Server 和 DHCP Relay，使其服务于位于 DHCP-Relay 路由器后面的 2 个 IP 网络：192.168.1.0/24 和 192.168.2.0/24。
 
 ![](/img/84cd8b761999e3b8.webp)
 
-## IP Address Configuration
+## IP 地址配置 {#ip-address-configuration}
 
-IP addresses of DHCP-Server:
+DHCP-Server 的 IP 地址：
 
 ```ros
 [admin@DHCP-Server] /ip/address> print
@@ -1269,7 +1264,7 @@ Flags: X - disabled, I - invalid, D - dynamic
 [admin@DHCP-Server] /ip/address>
 ```
 
-IP addresses of DHCP-Relay:
+DHCP-Relay 的 IP 地址：
 
 ```ros
 [admin@DHCP-Relay] /ip/address> print
@@ -1281,9 +1276,9 @@ Flags: X - disabled, I - invalid, D - dynamic
 [admin@DHCP-Relay] /ip/address>
 ```
 
-## DHCP Server Setup
+## DHCP Server 设置 {#dhcp-server-setup}
 
-To set up 2 DHCP Servers on the DHCP-Server router add 2 pools. For networks 192.168.1.0/24 and 192.168.2.0:
+要在 DHCP-Server 路由器上设置 2 个 DHCP Server，请添加 2 个地址池。对于网络 192.168.1.0/24 和 192.168.2.0：
 
 ```ros
 /ip/pool/add name=Local1-Pool ranges=192.168.1.11-192.168.1.100
@@ -1295,7 +1290,7 @@ To set up 2 DHCP Servers on the DHCP-Server router add 2 pools. For networks 192
 [admin@DHCP-Server] /ip/pool>
 ```
 
-Create DHCP Servers:
+创建 DHCP Server：
 
 ```ros
 /ip/dhcp-server/add interface=To-DHCP-Relay relay=192.168.1.1 \
@@ -1310,7 +1305,7 @@ Flags: X - disabled, I - invalid
 [admin@DHCP-Server] /ip/dhcp-server>
 ```
 
-Configure respective networks:
+配置相应的网络：
 
 ```ros
 /ip/dhcp-server/network/add address=192.168.1.0/24 gateway=192.168.1.1 \
@@ -1324,9 +1319,9 @@ Configure respective networks:
 [admin@DHCP-Server] /ip/dhcp-server/network>
 ```
 
-## DHCP Relay Config
+## DHCP Relay 配置 {#dhcp-relay-config}
 
-Configuration of DHCP-Server is done. Now let's configure DHCP-Relay:
+DHCP-Server 的配置已完成。现在配置 DHCP-Relay：
 
 ```ros
 /ip/dhcp-relay/add name=Local1-Relay interface=Local1 \
@@ -1341,9 +1336,9 @@ Flags: X - disabled, I - invalid
 [admin@DHCP-Relay] /ip/dhcp-relay>
 ```
 
-### DHCP Relay with VRF (introduced in 7.15)
+### 使用 VRF 的 DHCP Relay（7.15 引入） {#dhcp-relay-with-vrf-introduced-in-715}
 
-Let's take the previous setup but we'll consider that the interface to the DHCP server and interfaces to DHCP clients are added in a VRF:
+沿用之前的设置，但这里假设连接 DHCP Server 的接口和连接 DHCP Client 的接口都已加入 VRF：
 
 ```ros
 /ip/vrf
@@ -1352,13 +1347,13 @@ add interfaces=Local2 name=vrf2
 add interfaces=Local1 name=vrf1
 ```
 
-In the DHCP-relay configuration dhcp-server-vrf should be added:
+在 DHCP-relay 配置中，应添加 dhcp-server-vrf：
 
 ```ros
 /ip/dhcp-relay/set dhcp-server-vrf=vrf_server numbers=0,1
 ```
 
-Due to VRF configuration there are several routing-tables - we should add additional routes:
+由于 VRF 配置存在多个 routing-tables，因此应添加额外的路由：
 
 ```ros
 /ip/route
@@ -1371,7 +1366,7 @@ add disabled=no distance=1 dst-address=192.168.2.0/24 gateway=Local2@vrf2 pref-s
     target-scope=10
 ```
 
-To achieve successful DHCP-server - DHCP-relay communication we should add NAT rules:
+为实现 DHCP Server 与 DHCP-relay 之间的成功通信，应添加 NAT 规则：
 
 ```ros
 /ip/firewall/nat
@@ -1383,22 +1378,22 @@ add action=dst-nat chain=dstnat dst-address=192.168.1.1 dst-port=67 in-interface
 
 ## DHCPv6 Relay
 
-### Summary {#summary-5}
+### 摘要 {#summary-5}
 
-**Sub-menu:** `/ipv6/dhcp-relay`
+**子菜单：** `/ipv6/dhcp-relay`
 
-DHCPv6 Relay in RouterOS acts as an intermediary that forwards DHCPv6 client solicitations received on a local interface to a remote DHCPv6 server. The relay adds a Hop‑By‑Hop option containing its own link‑local address, enabling the server to know the client’s network location. Responses from the server are returned to the relay, which removes the Hop‑By‑Hop option and delivers the reply to the originating client. This allows a single DHCPv6 server to service multiple subnets without being directly connected to each, while preserving proper address assignment and prefix delegation. The relay requires IPv6 forwarding to be enabled and appropriate firewall allowances for UDP ports 546 (client) and 547 (server).
+RouterOS 中的 DHCPv6 中继充当中间设备，将本地接口上收到的 DHCPv6 客户端请求转发给远程 DHCPv6 服务器。中继会添加一个包含自身链路本地地址的 Hop‑By‑Hop 选项，使服务器能够确定客户端所在的网络位置。服务器返回的响应会送回中继，中继会移除 Hop‑By‑Hop 选项，并将应答投递给发起请求的客户端。这样，单台 DHCPv6 服务器无需直接连接到每个子网，即可为多个子网提供服务，同时保持正确的地址分配和前缀委派。该中继要求启用 IPv6 转发，并在防火墙中为 UDP 端口 546（客户端）和 547（服务器）配置适当的放行规则。
 
-### Properties {#properties-6}
+### 属性 {#properties-6}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **comment** (*string*; Default: ) | Descriptive name of an item. |
-| **delay-threshold** (*time \| none*; Default: **none**) | If the secs field in the DHCP packet is smaller than delay-threshold, then this packet is ignored. |
-| **dhcp-server** (*IPv6 address [IPv6]%interface*; Default: ) | A list of DHCP server IP addresses to which DHCP requests should be forwarded (optionally, the interface can also be specified together with the IPv6 address). |
-| **interface** (*interface*; Default: ) | Interface name the DHCP relay will be working on. |
-| **name** (*string*; Default: ) | Descriptive name for the relay |
-| **dhcp-options**(*DHCPv6 option*; Default: **client\_mac**) | A list of DHCPv6 options to be inserted by the relay into forwarded DHCPv6 packets. By default, relay inserts option 79. |
-| **disabled** (*yes \| no*; Default: no) | Whether the relay is disabled or not. By default, it is not disabled. |
-| **link-address**(*IPv6 address [IPv6]*; Default: :: ) | An IPv6 address that may be used by the server to identify the link on which the client is located. |
-| **store-relayed-bindings**(*yes \| no*; Default: **no**) | Inspects relayed DHCP advertisements and stores assigned prefixes. Should be used, for example, to avoid loss of routing information on relay reboot. By default, it is disabled. |
+| **comment**（*string*；默认值：） | 条目的描述性名称。 |
+| **delay-threshold**（*time \| none*；默认值：**none**） | 如果 DHCP 数据包中的 secs 字段小于 delay-threshold，则忽略该数据包。 |
+| **dhcp-server**（*IPv6 address [IPv6]%interface*；默认值：） | DHCP 请求应转发到的 DHCP Server IP 地址列表（可选，还可将接口与 IPv6 地址一同指定）。 |
+| **interface**（*interface*；默认值：） | DHCP Relay 将使用的接口名称。 |
+| **name**（*string*；默认值：） | 中继的描述性名称。 |
+| **dhcp-options**（*DHCPv6 option*；默认值：**client\_mac**） | 由中继插入到转发的 DHCPv6 数据包中的 DHCPv6 选项列表。默认情况下，中继插入选项 79。 |
+| **disabled**（*yes \| no*；默认值：no） | 中继是否已禁用。默认未禁用。 |
+| **link-address**（*IPv6 address [IPv6]*；默认值：::） | 服务器可用于标识客户端所在链路的 IPv6 地址。 |
+| **store-relayed-bindings**（*yes \| no*；默认值：**no**） | 检查中继的 DHCP 通告并存储已分配的前缀。例如，可避免中继重启时丢失路由信息。默认禁用。 |

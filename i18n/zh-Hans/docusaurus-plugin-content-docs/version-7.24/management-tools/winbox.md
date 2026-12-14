@@ -7,7 +7,7 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/winbox
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:10:54.023Z"
+translated_at: "2026-12-13T23:46:09.377Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -197,7 +197,7 @@ WinBox 界面经过设计，对大多数用户而言足够直观。界面由以�
 
 有关安全模式和撤销已执行操作的更多信息，请参阅[本文](/docs/getting-started/configuration-management)。
 
-On the right side is located:
+位于右侧的是：
 
 - 指示 WinBox 会话是否使用加密的指示器。
 - 以绿色条形显示的 WinBox 流量指示器。

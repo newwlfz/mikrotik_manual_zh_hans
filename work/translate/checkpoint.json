@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261213T231054Z-d235a5",
- "started_at": "2026-12-13T23:10:54.563Z",
- "started_ms": 1797203454563,
+ "run_id": "20261213T234609Z-81f6b0",
+ "started_at": "2026-12-13T23:46:09.829Z",
+ "started_ms": 1797205569829,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797204954563,
- "deadline": "2026-12-13T23:35:54.563Z",
+ "deadline_ms": 1797207069829,
+ "deadline": "2026-12-14T00:11:09.829Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-13T23:34:56.473Z",
- "stopped_ms": 1797204896473,
- "elapsed_ms": 1441910,
- "headroom_ms": 58090,
+ "finished_at": "2026-12-14T00:10:31.829Z",
+ "stopped_ms": 1797207031829,
+ "elapsed_ms": 1462000,
+ "headroom_ms": 38000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "network-management/dhcp.md",
-  "page_index": 29
+  "file_rel": "user-guides/routing-and-networking-protocols/mpls/ldp.md",
+  "page_index": 39
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
@@ -25,57 +25,67 @@
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/hardware/routerboard.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/management-tools/winbox.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
-  "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/system-information-and-utilities/device-mode.md",
-  "docs-7.24/system-information-and-utilities/ntp.md",
+  "docs-7.24/network-management/proxy.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/system-information-and-utilities/precision-time-protocol.md",
+  "docs-7.24/system-information-and-utilities/scheduler.md",
+  "docs-7.24/system-information-and-utilities/tftp.md",
+  "docs-7.24/system-information-and-utilities/services.md",
+  "docs-7.24/system-information-and-utilities/wake-on-lan.md",
+  "docs-7.24/system-information-and-utilities.md",
+  "docs-7.24/network-management/dhcp.md",
+  "docs-7.24/system-information-and-utilities/ups.md",
   "docs-7.24/system-information-and-utilities/neighbor-discovery.md",
-  "docs-7.24/network-management/dhcp.md"
+  "docs-7.24/user-guides/routing-and-networking-protocols/mpls/traffic-eng.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/mpls/ldp.md"
  ],
- "completed_pages": 29,
+ "completed_pages": 39,
  "pending": {
-  "blocks": 53620,
-  "titles": 1116,
-  "labels": 293,
-  "descriptions": 836,
-  "pages": 3477,
-  "units": 55865,
+  "blocks": 53355,
+  "titles": 1095,
+  "labels": 287,
+  "descriptions": 825,
+  "pages": 3468,
+  "units": 55562,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 325,
+    "titles": 320,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 294,
+    "titles": 289,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 3712,
-    "titles": 95,
-    "sidebar_labels": 52,
-    "descriptions": 96
+    "blocks": 3447,
+    "titles": 84,
+    "sidebar_labels": 46,
+    "descriptions": 85
    },
    "hardware": {
     "blocks": 13111,
@@ -11019,7 +11029,7 @@
     "section": "docs",
     "path": "network-management/dhcp.md",
     "blocks": 30,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11331,7 +11341,7 @@
     "section": "docs",
     "path": "system-information-and-utilities/precision-time-protocol.md",
     "blocks": 32,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11355,7 +11365,7 @@
     "section": "docs",
     "path": "system-information-and-utilities/tftp.md",
     "blocks": 36,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11363,7 +11373,7 @@
     "section": "docs",
     "path": "system-information-and-utilities/ups.md",
     "blocks": 48,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11371,7 +11381,7 @@
     "section": "docs",
     "path": "system-information-and-utilities/wake-on-lan.md",
     "blocks": 23,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22547,7 +22557,7 @@
     "section": "docs-7.25",
     "path": "network-management/dhcp.md",
     "blocks": 30,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22859,7 +22869,7 @@
     "section": "docs-7.25",
     "path": "system-information-and-utilities/precision-time-protocol.md",
     "blocks": 38,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22883,7 +22893,7 @@
     "section": "docs-7.25",
     "path": "system-information-and-utilities/tftp.md",
     "blocks": 36,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22891,7 +22901,7 @@
     "section": "docs-7.25",
     "path": "system-information-and-utilities/ups.md",
     "blocks": 26,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -22899,7 +22909,7 @@
     "section": "docs-7.25",
     "path": "system-information-and-utilities/wake-on-lan.md",
     "blocks": 23,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23778,7 +23788,7 @@
    {
     "section": "docs-7.24",
     "path": "management-tools/winbox.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -23794,10 +23804,10 @@
    {
     "section": "docs-7.24",
     "path": "network-management/dhcp.md",
-    "blocks": 62,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -23826,79 +23836,15 @@
    {
     "section": "docs-7.24",
     "path": "system-information-and-utilities/neighbor-discovery.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "system-information-and-utilities/precision-time-protocol.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "system-information-and-utilities/scheduler.md",
-    "blocks": 17,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "system-information-and-utilities/services.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "system-information-and-utilities/tftp.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "system-information-and-utilities/ups.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "system-information-and-utilities/wake-on-lan.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "system-information-and-utilities.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
-    "blocks": 74,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md",
-    "blocks": 22,
+    "blocks": 46,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23906,23 +23852,15 @@
    {
     "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/mpls/ldp.md",
-    "blocks": 81,
+    "blocks": 45,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/mpls/traffic-eng.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md",
-    "blocks": 10,
+    "blocks": 2,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -27924,26 +27862,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 521,
-  "shard_entries": 11775,
-  "merged_entries": 11686
+  "shard_files": 530,
+  "shard_entries": 12039,
+  "merged_entries": 11950
  },
  "counts": {
-  "translated": 110,
-  "llm_translated": 104,
-  "tm_reused": 6,
-  "titles": 2,
-  "labels": 0,
+  "translated": 266,
+  "llm_translated": 241,
+  "tm_reused": 25,
+  "titles": 11,
+  "labels": 6,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261213T223642Z-e36936",
+  "run_id": "20261213T231054Z-d235a5",
   "locale": "zh-Hans",
-  "started_at": "2026-12-13T22:36:42.288Z",
-  "finished_at": "2026-12-13T23:00:42.288Z",
+  "started_at": "2026-12-13T23:10:54.563Z",
+  "finished_at": "2026-12-13T23:34:56.473Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 175,
-  "tm_merged_entries": 11579
+  "translated": 110,
+  "tm_merged_entries": 11686
  }
 }

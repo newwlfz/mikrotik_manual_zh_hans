@@ -1,13 +1,13 @@
 ---
 title: "Precision Time Protocol"
-description: 'MikroTik RouterOS documentation introduces Precision Time Protocol (PTP) for sub-microsecond clock synchronization across networks, supporting IEEE 1588-2008 with hardware timestamping and multiple profile options including 802.1AS, AES67, G.8275.1, and SMPTE for specialized industries.'
+description: "MikroTik RouterOS 文档介绍了用于跨网络实现亚微秒级时钟同步的 Precision Time Protocol（PTP），支持 IEEE 1588-2008，并提供硬件时间戳和多种配置文件选项，包括面向专业行业的 802.1AS、AES67、G.8275.1 和 SMPTE。"
 tags:
   - 'ptp'
   - 'precision-time-protocol'
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/precision-time-protocol
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:10:54.023Z"
+translated_at: "2026-12-13T23:46:09.377Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -184,25 +184,25 @@ slave-port-delay: 306 ns
 
 ### RouterOS 7.16 及更高版本中新增的 PTP 支持 {#ptp-support-added-in-routeros-version-716-and-later}
 
-- **CCR2116-12G-4S+:** Supported on all ports.
-- **CCR2216-1G-12XS-2XQ:** Supported on all ports.
-- **CRS518-16XS-2XQ:** Supported on all ports.
-- **CRS504-4XQ:** Supported on all ports.
-- **CRS510-8XS-2XQ:** Supported on all ports.
-- **CRS520-4XS-16XQ:** Supported on all ports.
+- **CCR2116-12G-4S+:** 所有端口均支持。
+- **CCR2216-1G-12XS-2XQ:** 所有端口均支持。
+- **CRS518-16XS-2XQ:** 所有端口均支持。
+- **CRS504-4XQ:** 所有端口均支持。
+- **CRS510-8XS-2XQ:** 所有端口均支持。
+- **CRS520-4XS-16XQ:** 所有端口均支持。
 
-### PTP Support Added in RouterOS Version 7.17 and Later
+### RouterOS 7.17 及更高版本新增的 PTP 支持 {#ptp-support-added-in-routeros-version-717-and-later}
 
-- **CRS320-8P-8B-4S+RM:** Supported only on Gigabit Ethernet ports.
-- **CRS326-4C+20G+2Q+:** Supported on all ports.
+- **CRS320-8P-8B-4S+RM:** 仅在千兆以太网端口上支持。
+- **CRS326-4C+20G+2Q+:** 所有端口均支持。
 
-### PTP Support Added in RouterOS Version 7.20 and Later
+### RouterOS 7.20 及更高版本新增的 PTP 支持 {#ptp-support-added-in-routeros-version-720-and-later}
 
-- **RDS2216-2XG-4S+4XS-2XQ:** Supported on all ports.
+- **RDS2216-2XG-4S+4XS-2XQ：** 所有端口均支持。
 
 :::info
-Devices not listed in this section do not support Precision Time Protocol.
+本节未列出的设备不支持 Precision Time Protocol。
 :::
 :::info
-The MGMT (management) port is not supported for PTP on any device. "All ports" refers to all data interfaces, excluding the MGMT port.
+任何设备均不支持在 MGMT（管理）端口上使用 PTP。“所有端口”指所有数据接口，不包括 MGMT 端口。
 :::

@@ -64,6 +64,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "DHCP",
+   "original": "DHCP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "DNS",
    "original": "DNS",
    "reason": "model-kept-proper-noun"
@@ -239,6 +244,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Precision Time Protocol",
+   "original": "Precision Time Protocol",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Profiler",
    "original": "Profiler",
    "reason": "model-kept-proper-noun"
@@ -324,6 +334,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "TFTP",
+   "original": "TFTP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "TR-069",
    "original": "TR-069",
    "reason": "model-kept-proper-noun"
@@ -349,6 +364,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "UPS",
+   "original": "UPS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "UPnP",
    "original": "UPnP",
    "reason": "model-kept-proper-noun"
@@ -371,6 +391,11 @@
   {
    "key": "VXLAN",
    "original": "VXLAN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Wake on LAN",
+   "original": "Wake on LAN",
    "reason": "model-kept-proper-noun"
   },
   {

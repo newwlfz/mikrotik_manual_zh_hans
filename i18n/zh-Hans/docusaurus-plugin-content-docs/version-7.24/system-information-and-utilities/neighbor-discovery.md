@@ -1,15 +1,16 @@
 ---
-title: "Neighbor discovery"
-description: 'Neighbor discovery protocols enable detection of devices using MNDP, CDP, or LLDP in Layer2 domains, displaying connected neighbors'' IP/MAC addresses and interfaces. Configuration options include protocol selection, discovery interval adjustments, and LLDP TLVs for QoS and VLAN sharing.'
+title: "邻居发现"
+description: "邻居发现协议可在二层域中检测使用 MNDP、CDP 或 LLDP 的设备，并显示已连接邻居的 IP/MAC 地址和接口。配置选项包括协议选择、发现间隔调整，以及用于 QoS 和 VLAN 共享的 LLDP TLV。"
 tags:
   - 'neighbor-discovery'
   - 'lldp'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/neighbor-discovery
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:10:54.023Z"
+translated_at: "2026-12-13T23:46:09.377Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "邻居发现"
 ---
 
 邻居发现协议支持在二层广播域中发现与 MNDP（MikroTik Neighbor Discovery Protocol）、CDP（Cisco Discovery Protocol）或 LLDP（Link Layer Discovery Protocol）兼容的设备。这些协议可用于绘制网络拓扑。
@@ -106,7 +107,7 @@ Columns: INTERFACE, ADDRESS4, ADDRESS6, MAC-ADDRESS, LLDP-CHASSIS-ID, LLDP-PORT-
 | **mode** (*rx-only \| tx-only \| tx-and-rx*; Default: **tx-and-rx**) | Selects the neighbor discovery packet sending and receiving mode. The setting is available since RouterOS version 7.7. |
 | **protocol** (*cdp \| lldp \| mndp*; Default: **cdp,lldp,mndp**) | List of used discovery protocols. |
 
-Since RouterOS v6.44, neighbor discovery works on individual slave interfaces. Whenever a master interface (e.g. bonding or bridge) is included in the discovery interface list, all its slave interfaces will automatically participate in neighbor discovery. It is possible to allow neighbor discovery only on some slave interfaces. To do that, include the particular slave interface in the list and make sure that the master interface is not included.
+自 RouterOS v6.44 起，邻居发现在各个从接口上独立工作。当主接口（例如 bonding 或 bridge）包含在发现接口列表中时，其所有从接口都会自动参与邻居发现。也可以仅允许部分从接口进行邻居发现。为此，请将特定从接口加入列表，并确保主接口不在列表中。
 
 ```ros
 /interface/bonding
@@ -119,7 +120,7 @@ add interface=ether5 list=only-ether5
 set discover-interface-list=only-ether5
 ```
 
-Now the neighbor list shows a master interface and an actual slave interface on which a discovery message was received.
+现在邻居列表会显示主接口以及实际接收到发现消息的从接口。
 
 ```ros
 [admin@R2] > ip neighbor print
@@ -130,24 +131,24 @@ Now the neighbor list shows a master interface and an actual slave interface on 
 
 ## LLDP
 
-Depending on RouterOS configuration, different type-length-values (TLVs) can be sent in the LLDP message. This includes:
+根据 RouterOS 配置，LLDP 消息中可以发送不同的 TLV（type-length-value）。包括：
 
-- Chassis ID (MAC address).
-- Port ID (interface name).
-- Time To Live.
-- System Name (system identity).
-- System Description (platform - MikroTik, software version - RouterOS version,  hardware name - RouterBoard name).
-- Management Address (all IP addresses configured on the port).
-- System Capabilities (enabled system capabilities, e.g. bridge or router).
-- Port Description (combined interface name like "bridge/ether1" if the sending interface is part of bridge or bond, or interface name the same as Port ID).
-- IEEE 802.1 Port VLAN ID.
-- IEEE 802.1 Port And Protocol VLAN ID.
-- IEEE 802.1 VLAN Name.
-- IEEE 802.3 MAC/PHY Configuration/Status.
-- IEEE 802.3 Power Via MDI.
-- IEEE 802.3 Maximum Frame Size.
-- LLDP-MED Media Capabilities (list of MED capabilities).
-- LLDP-MED Network Policy (assigned VLAN ID for voice traffic).
-- LLDP-MED Extended Power via MDI.
-- Port Extension (Port Extender and Controller Bridge advertisement).
-- End of LLDPDU.
+- Chassis ID（MAC 地址）。
+- Port ID（接口名称）。
+- Time To Live。
+- System Name（系统标识）。
+- System Description（平台：MikroTik，软件版本：RouterOS 版本，硬件名称：RouterBoard 名称）。
+- Management Address（端口上配置的所有 IP 地址）。
+- System Capabilities（已启用的系统能力，例如网桥或路由器）。
+- Port Description（若发送接口属于网桥或 bond，则为组合接口名称，如“bridge/ether1”；否则为与 Port ID 相同的接口名称）。
+- IEEE 802.1 Port VLAN ID。
+- IEEE 802.1 Port And Protocol VLAN ID。
+- IEEE 802.1 VLAN Name。
+- IEEE 802.3 MAC/PHY Configuration/Status。
+- IEEE 802.3 Power Via MDI。
+- IEEE 802.3 Maximum Frame Size。
+- LLDP-MED Media Capabilities（MED 能力列表）。
+- LLDP-MED Network Policy（为语音流量分配的 VLAN ID）。
+- LLDP-MED Extended Power via MDI。
+- Port Extension（Port Extender 和 Controller Bridge 通告）。
+- End of LLDPDU。
