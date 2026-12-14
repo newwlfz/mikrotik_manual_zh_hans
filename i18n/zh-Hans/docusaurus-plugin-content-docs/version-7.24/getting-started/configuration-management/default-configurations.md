@@ -7,7 +7,7 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T01:46:50.787Z"
+translated_at: "2026-12-14T02:22:59.878Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -148,13 +148,13 @@ WAN（网关）配置：
 - DHCP Server: enabled;
 - DNS: enabled;### wlan1 配置
 
-- mode: ap-bridge;
-- band: 2ghz-b/g/n;
-- tx-chains: 0;1;
-- rx-chains: 0;1;
-- installation: indoor;
-- wpa2: no;
-- ht-extension: 20/40mhz-XX;
+- mode：ap-bridge；
+- band：2ghz-b/g/n；
+- tx-chains：0;1；
+- rx-chains：0;1；
+- installation：室内；
+- wpa2：否；
+- ht-extension：20/40mhz-XX；
 
 ### WAN（网关）配置- ip4 防火墙：已启用； {#wlan1-configuration}
 - ip6 防火墙：已启用；
@@ -282,7 +282,7 @@ WISP 网桥：
 使用此类配置的路由器列表：
 
 - RB 411,433,435,493,800,M11,M33,1100
-- CCR, ROSE Data server
+- CCR、ROSE 数据服务器
 
 :::info
 

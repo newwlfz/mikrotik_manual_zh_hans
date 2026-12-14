@@ -134,6 +134,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "GRE",
+   "original": "GRE",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "HTB(Hierarchical Token Bucket)",
    "original": "HTB(Hierarchical Token Bucket)",
    "reason": "model-kept-proper-noun"

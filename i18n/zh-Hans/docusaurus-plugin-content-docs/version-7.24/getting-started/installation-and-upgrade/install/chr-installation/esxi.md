@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CHR：VMWare ESXi 安装"
-translated_at: "2026-12-14T01:46:50.787Z"
+translated_at: "2026-12-14T02:22:59.878Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
