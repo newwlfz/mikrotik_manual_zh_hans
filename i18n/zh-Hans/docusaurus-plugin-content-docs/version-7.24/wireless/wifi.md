@@ -7,7 +7,7 @@ tags:
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T07:39:57.582Z"
+translated_at: "2026-12-14T08:08:18.642Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -204,39 +204,39 @@ add datapath.bridge=bridge1 disabled=no mlo=yes mode=ap security.authentication-
 
 `/interface/wifi/network/radio` 下的各射频设置：
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **labels** (*object*) | Matches the radio config to physical radios with the given labels. |
-| **extra-labels** (*multi string*) | Additional labels for matching, extending the primary `labels` field. |
-| **disabled** (*no* \| *yes; default: **no***) | Whether the radio entry is disabled. |
+| **labels** (*object*) | 按指定的标签将无线电配置与物理无线电匹配。 |
+| **extra-labels** (*multi string*) | 用于匹配的附加标签，是对主 `labels` 字段的扩展。 |
+| **disabled** (*no* \| *yes; default: **no***) | 该无线电条目是否被禁用。 |
 
-Radio parameters (country, band, frequency, width, chains, power, etc.) use the same properties described in [Channel Properties](#channel-properties) and [Configuration Properties](#configuration-properties).
+无线电参数（country、band、frequency、width、chains、power 等）使用 [Channel Properties](#channel-properties) 和 [Configuration Properties](#configuration-properties) 中所述的相同属性。
 
-## Access List
+## 访问列表 {#access-list}
 
-The access list provides multiple ways of filtering and managing wireless connections.
+访问列表提供多种过滤和管理无线连接的方式。
 
-RouterOS will check each new connection to see if its parameters match the parameters specified in any access list rule.
+RouterOS 会检查每个新连接，判断其参数是否与任一访问列表规则中指定的参数匹配。
 
-The rules are checked in the order they appear in the list. Only management actions specified in the first matching rule are applied to each connection.
+规则按其在列表中的顺序依次检查。每个连接仅应用第一条匹配规则中指定的管理操作。
 
-Connections, which have been accepted by an access list rule, will be periodically checked, to see if they remain within the permitted **time, days** and **signal-range**. If they do not, they will be terminated.
+已被某条访问列表规则接受的连接会被定期检查，确认其是否仍处于允许的 **time、days** 和 **signal-range** 范围内。若不符合，连接将被终止。
 
 :::warning
-Take care when writing access list rules which reject clients. After being repeatedly rejected by an AP, a client device may start avoiding it. The VLAN ID can't be set by the access list to wifi-qcom-ac interface's clients, without configuring the pvid value for the interface first.
+编写拒绝客户端的访问列表规则时请务必小心。客户端设备在被 AP 反复拒绝后，可能会开始避开该 AP。对于 wifi-qcom-ac 接口的客户端，如果未先为该接口配置 pvid 值，则无法通过访问列表设置 VLAN ID。
 :::
 
-The access list has two kinds of parameters - [filtering](#access-list), and [action](#access-list). Filtering properties are only used for matching clients, to whom the access list rule should be applied to. Action parameters can change connection parameters for that specific client and potentially overriding its default connection parameters with ones specified in the access list rule.
+访问列表有两类参数：[过滤](#access-list-1)和[动作](#access-list-1)。过滤属性仅用于匹配客户端，即该访问列表规则应应用于哪些客户端。动作参数可以更改该特定客户端的连接参数，并可能用访问列表规则中指定的参数覆盖其默认连接参数。
 
-### MAC address authentication
+### MAC 地址认证 {#mac-address-authentication}
 
-Implemented through the **query-radius** action, MAC address authentication is a way to implement a centralized whitelist of client MAC addresses using a RADIUS server.
+通过 **query-radius** 动作实现，MAC 地址认证是一种使用 RADIUS 服务器实现客户端 MAC 地址集中式白名单的方式。
 
-When a client device tries to associate with an AP, which is configured to perform MAC address authentication, the AP will send an access-request message to a RADIUS server with the device's MAC address as the user name and an empty password. If the RADIUS server answers with access-accept to such a request, the AP proceeds with whatever regular authentication procedure (passphrase or EAP authentication) is configured for the interface.
+当客户端设备尝试关联到 AP 时，如果该 AP 配置为执行 MAC 地址认证，AP 会将设备的 MAC 地址作为用户名、空密码，向 RADIUS 服务器发送 access-request 消息。如果 RADIUS 服务器对此类请求返回 access-accept，则 AP 继续执行该接口所配置的常规认证流程（passphrase 或 EAP 认证）。
 
-### Access rule examples
+### 访问规则示例 {#access-rule-examples}
 
-Only accept connections to guest network from nearby devices during business hours:
+仅在营业时间接受附近设备连接到访客网络：
 
 ```ros
 /interface/wifi/access-list/print detail
@@ -246,7 +246,7 @@ Flags: X - disabled
  1   ssid-regexp="MikroTik Guest" action=reject 
 ```
 
-Reject connections from locally-administered ('anonymous'/'randomized') MAC addresses:
+拒绝来自 locally-administered（'anonymous'/'randomized'）MAC 地址的连接：
 
 ```ros
 /interface/wifi/access-list/print detail
@@ -254,47 +254,47 @@ Flags: X - disabled
  0   mac-address=02:00:00:00:00:00 mac-address-mask=02:00:00:00:00:00 action=reject
 ```
 
-Assigning a different passphrase for a specific client can be useful, if you need to provide wireless access to a client, but don't want to share your wireless password, or don't want to create a separate SSID. When the matching client connects to this network, the access list will make that client use a different password instead of using the password defined in the interface configuration. Just make sure that the specific client doesn't get matched by a more generic access list rule first.
+为特定客户端分配不同的 passphrase 会很有用：如果需要为客户端提供无线接入，但不想共享无线密码，或者不想创建单独的 SSID。当匹配的客户端连接到该网络时，访问列表会让该客户端使用不同的密码，而不是使用接口配置中定义的密码。只需确保该特定客户端不会被更通用的访问列表规则优先匹配。
 
-Or reject all unknown MAC addresses, can be added as an ultimate rule, at the end of the access list. - If you want to allow only specific clients on the network, make sure to also add a reject rule at the end of the access-list, as there is no implicit reject rule by default.
+或者拒绝所有未知 MAC 地址，可以作为最终规则添加到访问列表末尾。 - 如果只想允许特定客户端接入网络，请务必在 access-list 末尾也添加一条 reject 规则，因为默认情况下不存在隐式 reject 规则。
 
 ```ros
 /interface/wifi/access-list
 add action=accept disabled=no mac-address=22:F9:70:E5:D2:8E interface=wifi1 passphrase=StrongPassword
 ```
 
-## Frequency scan
+## 频率扫描 {#frequency-scan}
 
-The `/interface/wifi/frequency-scan wifi1` command provides information about RF conditions on available channels that can be obtained by running the frequency-scan command. Used to approximate the spectrum usage, it can be useful to find less crowded frequencies.
+`/interface/wifi/frequency-scan wifi1` 命令可提供有关可用信道上 RF 条件的信息，这些信息可通过运行 frequency-scan 命令获得。该命令用于估算频谱使用情况，有助于找到较不拥挤的频率。
 
 ![](/img/b57fb1af479c697c.png)
 
 :::info
-Running a frequency scan will disconnect all connected clients, or if the interface is in station mode, it will disconnect from the AP.
+运行频率扫描将断开所有已连接的客户端；如果接口处于 station 模式，则会断开与 AP 的连接。
 :::
 
-## Scan command
+## 扫描命令 {#scan-command}
 
-The `/interface/wifi/scan` command will scan for access points and print out information about any APs it detects. It doesn't show the frequency usage, per channel, but it will reveal all access points that are transmitting. You can use the "connect" button to initiate a connection to a specific AP.
+`/interface/wifi/scan` 命令会扫描接入点，并输出检测到的所有 AP 的信息。它不会显示每个信道的频率占用情况，但会列出所有正在发送信号的接入点。可以使用“connect”按钮连接到指定的 AP。
 
 The scan command takes all the same parameters as the frequency-scan command.
 ![](/img/296804ab8faca3df.png)
 
 ## Sniffer
 
-The sniffer command enables monitor mode on a wireless interface. This turns the interface into a passive receiver for all WiFi transmissions.  
-The command continuously prints out information on received packets and can save them locally to a pcap file or stream them using the TZSP protocol.
+sniffer 命令会在无线接口上启用监控模式。这会将接口变为所有 WiFi 传输的被动接收器。
+该命令会持续输出接收到的数据包信息，并可将其本地保存为 pcap 文件，或使用 TZSP 协议进行流式传输。
 
-The sniffer will operate on whichever channel is configured for the chosen interface.
+sniffer 将在所选接口配置的信道上运行。
 
 ![](/img/0ecc1c29a0286bab.png)
 
-## Spectral scan
+## 频谱扫描 {#spectral-scan}
 
-The spectral scan can scan frequencies supported by your wifi interface, and plot them directly in the console.
+频谱扫描可扫描 WiFi 接口支持的频率，并直接在控制台中绘制这些频率。
 
 :::info
-Spectral scan is supported only by the wifi-qcom driver; it is not supported by the wifi-qcom-ac driver.
+Spectral scan 仅受 wifi-qcom 驱动支持；wifi-qcom-ac 驱动不支持。
 :::
 
 ```ros
@@ -303,33 +303,33 @@ Spectral scan is supported only by the wifi-qcom driver; it is not supported by 
 
 ![](/img/cb53652d1a12ce6b.png)
 
-This command continuously monitors spectral data. This command uses the same data source as `spectral-history`, and shares many parameters.
+该命令持续监控频谱数据。此命令使用与 `spectral-history` 相同的数据源，并共享许多参数。
 
-To use spectral scan, you must use the `range=` attribute.
+要使用 spectral scan，必须使用 `range=` 属性。
 
-Each line displays one spectrogram bucket -- frequency, magnitude (dBm), peak, and a character graphic bar. A bar shows power value with ':' characters and average peak hold with '.' characters.
+每一行显示一个频谱图区块 -- 频率、幅度（dBm）、峰值和字符图形条。条形图用 ':' 字符显示功率值，用 '.' 字符显示平均峰值保持。
 
-`data` - min/max/avg, by default average is used for data. The average should be used in most scenarios, but in some cases "min" can be useful to check if there are any frequencies that have a constant signal output on them. Max represents the strongest signal that was detected during the interval of the scan, similar to the peak.  
-`duration` - terminate command after a specified time. Default is indefinite;  
-`freeze-frame-interval` - Time interval at which to update command output  
-`interval` - interval of how often to update the primary data values, not peak  
-`peak-mode` - avg/max/disabled - peak reflects the strongest signal over peak-hold-duration. By default "avg" is used. It is the average of max values over "peak-hold-duration". If "max" is used, then the highest value will be shown until the next "peak-hold-duration" update.  
-`peak-hold-duration` - changes the peak hold duration used by peak-mode, by default 5 seconds.  
-`range` - scan specific range, required;  
-`resolution` - frequency step for spectral scan  
+`data` - min/max/avg，默认情况下使用平均值。大多数场景下应使用平均值，但在某些情况下，“min” 可用于检查是否存在持续输出恒定信号的频率。Max 表示扫描区间内检测到的最强信号，类似于峰值。  
+`duration` - 在指定时间后终止命令。默认值为无限期；  
+`freeze-frame-interval` - 更新命令输出的时间间隔  
+`interval` - 更新主数据值（而非峰值）的间隔  
+`peak-mode` - avg/max/disabled - 峰值反映 peak-hold-duration 期间的最强信号。默认使用 “avg”。它是在 “peak-hold-duration” 期间内 max 值的平均值。如果使用 “max”，则显示最高值，直到下一次 “peak-hold-duration” 更新。  
+`peak-hold-duration` - 更改 peak-mode 使用的峰值保持时长，默认 5 秒。  
+`range` - 扫描特定范围，必填；  
+`resolution` - 频谱扫描的频率步进  
 `show-interference` - yes/no
 
-Possible types of classified interference:
+已分类干扰的可能类型：
 
-- Microwave oven (`MWO`).
-- Continuous Wave (`CW`).
-- WLAN (Wideband) (`WIFI`).
-- Cordless phone 2.4 (`CORDLESS24`).
-- Cordless phone 5 (`CORDLESS5`).
-- Bluetooth (`BLUETOOTH`).
-- Frequency hopping spread spectrum (`FHSS`).
+- 微波炉（`MWO`）。
+- 连续波（`CW`）。
+- WLAN（宽带）（`WIFI`）。
+- 无绳电话 2.4（`CORDLESS24`）。
+- 无绳电话 5（`CORDLESS5`）。
+- 蓝牙（`BLUETOOTH`）。
+- 跳频扩频（`FHSS`）。
 
-## Spectral history
+## 频谱历史 {#spectral-history}
 
 ```ros
 /interface/wifi/spectral-history <wifi interface name> range=
@@ -337,29 +337,29 @@ Possible types of classified interference:
 
 ![](/img/407c01ab7a981996.png)
 
-Plots a spectrogram. Power values that fall in different ranges are printed as different colored characters with the same foreground and background color, so it is possible to copy and paste the terminal output of this command.
+绘制频谱图。落在不同范围内的功率值会以不同颜色的字符打印，且字符的前景色和背景色相同，因此可以复制并粘贴该命令的终端输出。
 
-`data` - min/max/avg, by default average is used for data. The average should be used in most scenarios, but in some cases "min" can be useful to check if there are any frequencies that have a constant signal output on them. Max will show the strongest signal that was detected, instead of the average signal.  
-`interv` - interval of how often to update the data values;  
-`interval` - interval at which spectrogram lines are printed;  
-`duration` - terminate command after a specified time. Default is indefinite;  
-`range` - scan a specific range, required;  
-`resolution` - frequency step;  
+`data` - min/max/avg，默认情况下对数据使用 average。多数场景应使用 average，但在某些情况下，“min”可用于检查是否存在其上具有恒定信号输出的频率。Max 将显示检测到的最强信号，而不是平均信号。  
+`interv` - 更新数据值的间隔；  
+`interval` - 打印频谱图行的间隔；  
+`duration` - 在指定时间后终止命令。默认值为无限期；  
+`range` - 扫描特定范围，必填；  
+`resolution` - 频率步长；  
 `show-interference` - yes/no
 
-Possible types of classified interference:
+已分类干扰的可能类型：
 
-- Microwave oven (`O`).
-- Continuous Wave (`C`).
-- WLAN (Wideband)  (`W`).
-- Cordless phone 2.4 (`T`).
-- Cordless phone 5 (`T`).
-- Bluetooth (`BB`).
-- Frequency hopping spread spectrum (`F`).
+- 微波炉（`O`）。
+- 连续波（`C`）。
+- WLAN（宽带）（`W`）。
+- 无绳电话 2.4（`T`）。
+- 无绳电话 5（`T`）。
+- Bluetooth（`BB`）。
+- 跳频扩频（`F`）。
 
 ## WPS
 
-### WPS client
+### WPS 客户端 {#wps-client}
 
 The wps-client command enables obtaining authentication information from a WPS-enabled AP.
 
@@ -367,9 +367,9 @@ The wps-client command enables obtaining authentication information from a WPS-e
 /interface/wifi/wps-client/wifi1
 ```
 
-### WPS server
+### WPS 服务器 {#wps-server}
 
-An AP can be made to accept WPS authentication by a client device for 2 minutes by running the following command.
+执行以下命令，可使 AP 在 2 分钟内接受客户端设备的 WPS 认证。
 
 ```ros
 /interface/wifi/wps-push-button wifi1
@@ -377,7 +377,7 @@ An AP can be made to accept WPS authentication by a client device for 2 minutes 
 
 ## Radios
 
-Information about the capabilities of each radio can be gained by running the `/interface/wifi/radio/print detail` command.  It can be useful to see what bands are supported by the interface and what channels can be selected. The country profile that is applied to the interface will influence the results.
+运行 `/interface/wifi/radio/print detail` 命令可获取每个 radio 的能力信息。查看接口支持哪些频段以及可选择哪些信道会很有用。应用于接口的国家/地区配置文件会影响结果。
 
 ```ros
 /interface/wifi/radio/print detail 
@@ -396,19 +396,19 @@ Flags: L - local
      current-gopclasses=115,116,128,117,118,119,120,121,122,123 current-max-reg-power=30 
 ```
 
-While Radio information gives us information about supported channel width, it is also possible to deduce this information from the product page. To do so, you need to check the following parameters: **number of chains**, **max data rate**. Once you know these parameters, you need to check the modulation and coding scheme (MCS) table, for example, here: [https://mcsindex.com/](https://mcsindex.com/).
+虽然 Radio 信息提供了有关所支持信道宽度的信息，但也可以从产品页面推断出该信息。为此，需要检查以下参数：**链数**、**最大数据速率**。了解这些参数后，需要查看调制与编码策略（MCS）表，例如：[https://mcsindex.com/](https://mcsindex.com/)。
 
-If we take hAP ax <sup>2</sup>, as an example, we can see that the number of chains is 2, and the max data rate is 1200 - 1201 in the MCS table. In the MCS table we need to find the entry for 2 spatial streams - chains, and the respective data rate, which in this case shows us that 80MHz is the maximum supported channel width.
+以 hAP ax <sup>2</sup> 为例，可以看到链数为 2，而在 MCS 表中的最大数据速率为 1200 - 1201。在 MCS 表中，需要找到 2 个空间流（链）对应的条目以及相应的数据速率，在本例中这表明 80MHz 是所支持的最大信道宽度。
 
-## Registration table
+## 注册表 {#registration-table}
 
-`/interface/wifi/registration-table/` displays a list of connected wireless clients and detailed information about them.
+`/interface/wifi/registration-table/` 显示已连接的无线客户端列表及其详细信息。
 
 ![](/img/0a33a5fa049e4b23.png)
 
 ### De-authentication
 
-Wireless peers can be manually de-authenticated (forcing re-association) by removing them from the registration table.
+可通过从注册表中移除无线对端来手动取消其认证（强制重新关联）。
 
 ```ros
 /interface/wifi/registration-table/remove [find where mac-address=02:01:02:03:04:05]
@@ -416,86 +416,86 @@ Wireless peers can be manually de-authenticated (forcing re-association) by remo
 
 ## WiFi CAPsMAN
 
-CAPsMAN (Controlled Access Point system Manager) for the new WiFi menu lets you apply wireless settings to many MikroTik WiFi APs from a central controller. See the dedicated page: [WiFi CAPsMAN](/docs/wireless/capsman).
+新版 WiFi 菜单的 CAPsMAN（Controlled Access Point system Manager，受控接入点系统管理器）可从中央控制器向多台 MikroTik WiFi AP 应用无线设置。详情请参阅专门页面：[WiFi CAPsMAN](/docs/wireless/capsman)。
 
-## Advanced examples
+## 高级示例 {#advanced-examples}
 
 [Enterprise wireless security with User Manager v5](/docs/wireless/user-guides/enterprise-wireless-security-user)
 
-## Replacing 'wireless' package
+## 替换 'wireless' 软件包 {#replacing-wireless-package}
 
-Some MikroTik Wi-Fi 5 APs, which ship with their interfaces managed by the 'wireless' menu, can replace the 'wireless' package with the 'wifi-qcom-ac' package to make their interfaces compatible with the 'wifi' menu instead.
+部分 MikroTik Wi-Fi 5 AP 的接口由 'wireless' 菜单管理，这类设备可将 'wireless' 软件包替换为 'wifi-qcom-ac' 软件包，使接口改由 'wifi' 菜单管理。
 
-To do this, it is necessary to uninstall the 'wireless' package, then install 'wifi-qcom-**ac**'.
+操作方法：先卸载 'wireless' 软件包，再安装 'wifi-qcom-**ac**'。
 
 :::info
-Please note that "wifi-qcom-ac" drivers are much more resource-heavy. You will have less available RAM when using the new package and that is something to keep in mind.
+请注意，"wifi-qcom-ac" 驱动占用的资源要多得多。使用新软件包时可用 RAM 会减少，这一点需留意。
 :::
 
 ### Compatibility
 
-The wifi-qcom-**ac** package includes alternative drivers for IPQ4018/4019 and QCA9984 radios that make them compatible with the WiFi configuration menu. For possible wifi-qcom-ac/wifi-qcom/wireless package combinations, please see the package types section [here](/docs).
+wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的替代驱动程序，使其兼容 WiFi 配置菜单。有关可能的 wifi-qcom-ac/wifi-qcom/wireless 软件包组合，请参阅[此处](/docs)的软件包类型部分。
 
-As a rule of thumb, the package is compatible with 802.11ac products, which have an ARM CPU. It is NOT compatible with any of our 802.11ac products which have a MIPS CPU.
+一般来说，该软件包兼容配备 ARM CPU 的 802.11ac 产品。它不兼容我们任何配备 MIPS CPU 的 802.11ac 产品。
 
-| Compatibility | Devices |
+| 兼容性 | 设备 |
 | :-- | :-- |
-| Compatible | Audience, Audience LTE kit, Chateau (all variants of D53), hAP ac<sup>2</sup>, hAP ac<sup>3</sup>, cAP ac, cAP XL ac, LDF 5 ac, LHG XL 5 ac, LHG XL 52 ac, NetMetal ac<sup>2</sup>, mANTBox 52 15s, wAP ac (RBwAPG-5HacD2HnD), SXTsq 5 ac |
-| Incompatible | RB4011iGS+5HacQ2HnD-IN (no support for the 2.4GHz interface), Cube 60Pro ac (no support for the 60GHz interface), wAP ac (RBwAPG-5HacT2HnD) and **all other devices with a MIPSBE CPU** |
+| 兼容 | Audience、Audience LTE kit、Chateau（D53 的所有型号）、hAP ac<sup>2</sup>、hAP ac<sup>3</sup>、cAP ac、cAP XL ac、LDF 5 ac、LHG XL 5 ac、LHG XL 52 ac、NetMetal ac<sup>2</sup>、mANTBox 52 15s、wAP ac（RBwAPG-5HacD2HnD）、SXTsq 5 ac |
+| 不兼容 | RB4011iGS+5HacQ2HnD-IN（不支持 2.4GHz 接口）、Cube 60Pro ac（不支持 60GHz 接口）、wAP ac（RBwAPG-5HacT2HnD）以及 **所有其他配备 MIPSBE CPU 的设备** |
 
 ### Benefits
 
-- WPA3 authentication and OWE (opportunistic wireless encryption).
-- 802.11w standard management frame protection.
-- 802.11r/k/v.
-- MU-MIMO and beamforming.
-- 400Mb/s maximum data rate in the 2.4GHz band for IPQ4019 interfaces.
+- WPA3 认证和 OWE（机会性无线加密）。
+- 802.11w 标准管理帧保护。
+- 802.11r/k/v。
+- MU-MIMO 和波束成形。
+- IPQ4019 接口在 2.4GHz 频段的最大数据速率为 400Mb/s。
 
 :::info
-These benefits apply both to the wifi-qcom and wifi-qcom-ac packages.
+这些优势同时适用于 wifi-qcom 和 wifi-qcom-ac 软件包。
 :::
 
-### Lost features
+### 失去的功能 {#lost-features}
 
-The following notable features are lost when running 802.11ac products with drivers that are compatible with the 'wifi' management interface:
+使用与 'wifi' 管理接口兼容的驱动程序运行 802.11ac 产品时，将失去以下值得注意的功能：
 
-- Nstreme and Nv2 wireless protocols.
-- VLAN configuration in the wireless settings (Per-interface VLANs can be configured in bridge settings).
-- Compatibility with station-bridging as implemented in the 'wireless' package. Station-bridge only works between the same type of drivers. WiFi to WiFi, and [Wireless](/docs) to Wireless.
+- Nstreme 和 Nv2 无线协议。
+- 无线设置中的 VLAN 配置（按接口的 VLAN 可在网桥设置中配置）。
+- 与 'wireless' 软件包中实现的 station-bridging 的兼容性。Station-bridge 仅在同类型驱动程序之间工作。WiFi 与 WiFi 之间，以及 [Wireless](/docs) 与 Wireless 之间。
 
-## Property Reference
+## 属性参考 {#property-reference}
 
-### AAA properties
+### AAA 属性 {#aaa-properties}
 
-Properties in this category configure an access point's interaction with AAA (RADIUS) servers.
+此类别中的属性用于配置接入点与 AAA（RADIUS）服务器的交互。
 
-Certain parameters in the table below take *format-string* as their value. In a *format-string*, certain characters are interpreted in the following way:
+下表中的某些参数以 *format-string* 作为其值。在 *format-string* 中，某些字符按以下方式解释：
 
-| Character | Interpretation |
+| 字符 | 解释 |
 | :-- | :-- |
-| a | Hexadecimal character making up the MAC address of the client device in lowercase |
-| A | Hexadecimal character making up the MAC address of the client device in upper case |
-| i | Hexadecimal character making up the MAC address of the AP's interface in lowercase |
-| I (capital 'i') | Hexadecimal character making up the MAC address of the AP's interface in upper case |
-| N | The entire name of the AP's interface (e.g. 'wifi1') |
-| S | The entire SSID |
+| a | 构成客户端设备 MAC 地址的小写十六进制字符 |
+| A | 构成客户端设备 MAC 地址的大写十六进制字符 |
+| i | 构成 AP 接口 MAC 地址的小写十六进制字符 |
+| I（大写“i”） | 构成 AP 接口 MAC 地址的大写十六进制字符 |
+| N | AP 接口的完整名称（例如 'wifi1'） |
+| S | 完整的 SSID |
 
-All other characters are used without interpreting them in any way. For examples, see default values.
+所有其他字符均按原样使用，不作任何解释。示例请参阅默认值。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **called-format** (*format-string*; *Default: **II-II-II-II-II-II:S**)* | Format for the value of the Called-Station-Id RADIUS attribute, in AP's messages to RADIUS servers. |
-| **calling-format** (*format-string*; *Default: **AA:AA:AA:AA:AA:AA**)* | Format for the value of the Calling-Station-Id RADIUS attribute, in AP's messages to RADIUS servers. |
-| **interim-update** (*time interval; Default: ****5m****)* | Interval at which to send interim updates about traffic accounting to the RADIUS server. |
-| **mac-caching** (*time interval;* *Default: **disabled**)* | Length of time to cache RADIUS server replies, when MAC address authentication is enabled. This resolves issues with client device authentication timing out due to comparatively high latency of RADIUS server replies. |
-| **name** (*string*; *Default: **no**)* | A unique name for the AAA profile. |
-| **nas-identifier** (*string*) | Value of the NAS-Identifier attribute, in AP's messages to RADIUS servers. Defaults to the host name of the device (/system/identity). |
-| **password-format** (*format-string*) | Format for the value to use in calculating the value of the User-Password attribute in AP's messages to RADIUS servers when performing MAC address authentication. <br/> Default value: "" (an empty string). |
-| **username-format** (*format-string*; *Default: **AA:AA:AA:AA:AA:AA**)* | Format for the value of the User-Name attribute in AP's messages to RADIUS servers when performing MAC address authentication. |
+| **called-format**（*format-string*；默认：**II-II-II-II-II-II:S**） | AP 发往 RADIUS 服务器的消息中，Called-Station-Id RADIUS 属性值的格式。 |
+| **calling-format**（*format-string*；默认：**AA:AA:AA:AA:AA:AA**） | AP 发往 RADIUS 服务器的消息中，Calling-Station-Id RADIUS 属性值的格式。 |
+| **interim-update**（*time interval*；默认：**5m**） | 向 RADIUS 服务器发送流量计费中间更新的间隔。 |
+| **mac-caching**（*time interval*；默认：**disabled**） | 启用 MAC 地址认证时，缓存 RADIUS 服务器应答的时长。由于 RADIUS 服务器应答延迟相对较高，客户端设备认证可能超时；此设置可解决该问题。 |
+| **name**（*string*；默认：**no**） | AAA 配置文件的唯一名称。 |
+| **nas-identifier**（*string*） | AP 发往 RADIUS 服务器的消息中，NAS-Identifier 属性的值。默认为设备的主机名（/system/identity）。 |
+| **password-format**（*format-string*） | 执行 MAC 地址认证时，用于计算 AP 发往 RADIUS 服务器的消息中 User-Password 属性值的格式。 <br/> 默认值：""（空字符串）。 |
+| **username-format**（*format-string*；默认：**AA:AA:AA:AA:AA:AA**） | 执行 MAC 地址认证时，AP 发往 RADIUS 服务器的消息中 User-Name 属性值的格式。 |
 
-### Channel properties
+### 信道属性 {#channel-properties}
 
-Properties in this category specify the desired radio channel.
+此类属性用于指定所需的无线信道。
 
 | Property | Description |
 | :-- | :-- |
@@ -683,7 +683,7 @@ The value in `transition-time` defines for how long the client device can stay a
 | **radio-mac** (*MAC*) | The MAC address of the associated radio. |
 | **running** (*boolean*) (R) | True, when an interface has established a link to another device. <br/> If <em>disable-running-check</em> is set to 'yes', true whenever the interface is not disabled. |
 
-### Access List
+### Access List {#access-list-1}
 
 Filtering parameters:
 
@@ -708,7 +708,7 @@ Action parameters:
 | **radius-accounting** (*no* \| *yes; *default: **none***)* | Override the default RADIUS accounting policy with the given value. |
 | **vlan-id** (*none* \| *integer 1..4095; *default: **none***)* | Assign the given [VLAN ID](/docs/wireless#datapath-properties) to matched clients. |
 
-### Frequency scan
+### Frequency scan {#frequency-scan-1}
 
 Information about RF conditions on available channels can be obtained by running the frequency-scan command. 
 Command parameters:
@@ -746,7 +746,7 @@ Output parameters:
 | **filter-type** (*bss \| frequency \| stas*) | bss - list of active APs and their parameters. <br/> frequency - list of station and AP count per scanned frequency <br/> stas - a detailed list of stations on each scanned frequency <br/> If filter-type is unspecified, all types will be returned. |
 | **freeze-frame-interval** (*time interval; default: **1s**)* | Time interval at which to update command output. |
 
-### Scan command
+### Scan command {#scan-command-1}
 
 The `/interface/wifi/scan` command will scan for access points and print out information about any APs it detects.
 The scan command takes all the same parameters as the frequency-scan command.
@@ -814,7 +814,7 @@ Information about the capabilities of each radio can be gained by running the `/
 | **rx-chains** (*list of integers*) | IDs for radio chains available for receiving radio signals. |
 | **tx-chains** (*list of integers*) | IDs for radio chains available for transmitting radio signals. |
 
-### Registration table
+### Registration table {#registration-table-1}
 
 The registration table contains read-only information about associated wireless devices.
 

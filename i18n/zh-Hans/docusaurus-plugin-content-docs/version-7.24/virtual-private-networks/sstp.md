@@ -7,7 +7,7 @@ tags:
   - 'tls'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/sstp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T07:39:57.582Z"
+translated_at: "2026-12-14T08:08:18.642Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

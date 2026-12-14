@@ -1,14 +1,15 @@
 ---
-title: "Wireless"
-description: 'This section introduces MikroTik RouterOS wireless configuration, covering package selection for different CPU types and frequency bands (2.4GHz, 5GHz, 60GHz), use cases for home access points and industrial links, and considerations like client count and range optimization.'
+title: "无线"
+description: "本节介绍 MikroTik RouterOS 的无线配置，涵盖针对不同 CPU 类型和频段（2.4GHz、5GHz、60GHz）的软件包选择、家庭接入点与工业链路的应用场景，以及客户端数量和覆盖范围优化等注意事项。"
 tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/7.24/wireless
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T07:39:57.582Z"
+translated_at: "2026-12-14T08:08:18.642Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "无线"
 ---
 
 本节将介绍 802.11 无线协议的配置以及最佳使用示例。
@@ -84,57 +85,57 @@ MikroTik 提供的路由器，其接口覆盖 3 个频段：2.4GHz、5GHz 和 60
 
 #### 60GHz
 
-Currently, there are very few client devices (phones, laptops) that support the 60GHz band. However, it offers cutting-edge solutions for industrial links. For example, if you have 2 points that must be connected at distances up to 1500 meters you will get a 1 Gbps duplex link. For example, one of the MikroTik products is called the *Wireless Wire* because it provides the same speed as a 1Gbps wired connection, but you will need a clear line of sight to establish the link.
+目前，支持 60GHz 频段的客户端设备（手机、笔记本电脑）非常少。不过，该频段为工业链路提供了前沿解决方案。例如，如果两个点必须在最远 1500 米的距离上连接，则可获得 1 Gbps 全双工链路。例如，MikroTik 有一款产品名为 *Wireless Wire*，因为它提供与 1Gbps 有线连接相同的速度，但建立链路需要无遮挡的视距。
 
 ---
 
-### Use case
+### 使用场景 {#use-case}
 
-RouterOS software on MikroTik devices provides broad and coherent configuration possibilities. RouterOS software allows you to use MikroTik devices in many ways, for example, if needed, a "home access point" device can be easily reconfigured to act as a client or form a point-to-point link, if needed. The "home AP" is simply the default configuration, but it can be changed to whatever configuration you wish. That being said, it is best to use hardware for its intended purpose.
+MikroTik 设备上的 RouterOS 软件提供广泛且一致的配置能力。RouterOS 软件让您可以多种方式使用 MikroTik 设备，例如，如有需要，“家庭接入点”设备可以轻松重新配置为客户端，或在需要时组成点对点链路。“家庭 AP”只是默认配置，但可以更改为您想要的任何配置。话虽如此，最好按硬件的预期用途使用硬件。
 
-#### Home AP for phones and laptops
+#### 面向手机和笔记本电脑的家庭 AP {#home-ap-for-phones-and-laptops}
 
-Before you determine the most optimal choice for your setup, you should answer questions like how many clients you want to connect, what range you should cover and what speeds you want to get.
+在为你的设置确定最优方案之前，应先回答以下问题：要连接多少客户端、需要覆盖多大范围，以及希望达到多高速度。
 
-#### Client count
+#### 客户端数量 {#client-count}
 
-More connected clients mean higher latency and smaller throughput. We recommend 20-50 clients per interface to reach the peak performance, depending on conditions, the number of clients can go up to 100 and still work stably. If clients need high throughput or data traffic is time sensitive it is advised to plan fewer clients per access point. Often it is beneficial to choose simpler access points but place them more densely.
+连接的客户端越多，延迟越高，吞吐量越低。为达到峰值性能，建议每个接口接入 20-50 个客户端；视具体条件而定，客户端数量最多可达到 100 个并仍能稳定工作。如果客户端需要高吞吐量，或数据流量具有时间敏感性，建议为每个接入点规划较少的客户端。通常，选择更简单的接入点但更密集地部署它们会更有益。
 
 #### Range
 
-The range of wireless connections depends on many conditions. Some of those are antenna gain, transmit power of the router and the client device, interference from other devices, obstacles (walls, metal objects), router placement. An important factor to note is that all involved devices affect the achievable distance, meaning that no matter how strong and sensitive your AP is, a small phone will be limited by its own transmit power and sensitivity. One device is unable to cover large areas if the client devices are mobile phones. Usually, only a few hundred meters can be achieved and more AP devices are required to cover bigger areas.
+无线连接的覆盖范围取决于多种条件，其中包括天线增益、路由器和客户端设备的发射功率、其他设备的干扰、障碍物（墙壁、金属物体）以及路由器的摆放位置。需要注意的一个重要因素是，所有涉及的设备都会影响可达到的距离；也就是说，无论你的 AP 多强、多灵敏，小型手机仍会受到自身发射功率和灵敏度的限制。如果客户端设备是手机，单个设备无法覆盖较大区域。通常只能覆盖几百米，要覆盖更大区域则需要更多 AP 设备。
 
-- **Antenna gain** is measured in dBi and determines how narrow the beam is. The radiation pattern of 0 dBi (practically impossible) is of the shape of a sphere, 1.5 dBi - 5 dBi radiates to all directions almost equally but has some dents and sides where the signal will be stronger. > 9 dBi has an obvious directional radiation pattern. Antennas with higher antenna gain if properly positioned will reach further in the necessary direction.
-- **Transmit power** measured in dBm or mW determines signal strength that is coming out of a wireless interface. Mobile devices usually have low transmit power to save battery power. Even if, for example, the phone reports an OK received signal strength, the router may receive a weak signal from the phone.
+- **天线增益**以 dBi 为单位测量，决定波束的窄度。0 dBi（实际上不可能）的辐射方向图呈球形；1.5 dBi - 5 dBi 几乎向各个方向均匀辐射，但存在一些凹陷和侧面，信号在这些位置更强。> 9 dBi 具有明显的定向辐射方向图。天线增益更高的天线，如果位置摆放得当，将在所需方向上覆盖更远。
+- **发射功率**以 dBm 或 mW 为单位测量，决定无线接口发出的信号强度。移动设备通常发射功率较低，以节省电量。例如，即使手机报告接收信号强度良好，路由器也可能从手机收到较弱的信号。
 
-- **Interference** from other devices increases the noise floor and it gets harder for the router to distinguish signal from noise, therefore, the signal must be stronger and the client closer to the access point. Access points in the same frequency occupy the same air time decreasing throughput and increasing latency.
+- 来自其他设备的**干扰**会抬高噪声底，路由器更难从噪声中区分信号，因此信号必须更强，客户端也必须更靠近接入点。同一频率上的接入点占用相同的空口时间，会降低吞吐量并增加延迟。
 
-- Some **objects** decrease (attenuate) signal strength while others reflect the signal. Usually, in buildings, you have to keep in mind walls and their thickness, floor, and ceiling, metallic objects. Glass and wood also attenuate the signal.
+- 某些**物体**会削弱（衰减）信号强度，另一些则会反射信号。在建筑物中，通常需要考虑墙壁及其厚度、地板和天花板、金属物体。玻璃和木材也会衰减信号。
 
-- **Placement** of access point also affects range. The access point shouldn't be covered by metallic objects or surfaces so the signal can have space to spread.
+- 接入点的**位置**也会影响覆盖范围。接入点不应被金属物体或表面遮挡，以便信号有空间传播。
 
 #### Speed
 
-If speed is important, then you should choose a 5GHz wireless router with 802.11 ac support.
+如果速度很重要，则应选择支持 802.11 ac 的 5GHz 无线路由器。
 
-### For other wireless antennas to connect (CPE to AP)
+### 连接其他无线天线（CPE 到 AP）{#for-other-wireless-antennas-to-connect-cpe-to-ap}
 
-Often it is necessary to connect two or more points, such as connecting buildings on campus or connecting client homes to the network, or establishing a long link. MikroTik provides solutions in these situations too. In order to choose, you must know the distance, whether you have to connect two points (point to point - PtP) or multiple points (point to multipoint - PtMP) and what speeds you need.
+经常需要连接两个或多个点，例如连接园区内的建筑、将客户端家庭接入网络，或建立长距离链路。MikroTik 在这些场景中同样提供解决方案。选择设备时，必须了解距离、需要连接两个点（点对点 - PtP）还是多个点（点对多点 - PtMP），以及所需的速率。
 
 #### Distance
 
-Because in these situations we are dealing with directional antennas and big distances, you must keep in mind that alignment and line of sight are crucial. For small distances up to 1500 meters, we advise using 60 GHz devices which will provide stability and great speed. Also, in small distances, 2.4 GHz or 5 GHz devices with small antenna gain will do just fine, although you won't get such speeds as with 60 GHz devices. For longer links antenna gain and transmit power should be taken into consideration. Higher signal strength will allow higher data rates which mean higher throughput. Choose your frequency wisely to escape interference with other wireless links. Keep in mind that in cities even above the roof there often is interference from neighboring 2.4 GHz and 5 GHz links.
+由于这些场景涉及定向天线和较远距离，必须牢记对准和视距至关重要。对于 1500 米以内的小距离，建议使用 60 GHz 设备，可获得稳定性和出色的速度。在小距离场景中，使用天线增益较小的 2.4 GHz 或 5 GHz 设备也完全够用，尽管速度不及 60 GHz 设备。对于更长的链路，应考虑天线增益和发射功率。更高的信号强度可支持更高的数据速率，即更高的吞吐量。请明智地选择频率，以避免与其他无线链路产生干扰。请注意，在城市中，即使位于屋顶之上，也常常受到邻近 2.4 GHz 和 5 GHz 链路的干扰。
 
-#### PtP or PtMP
+#### PtP 或 PtMP {#ptp-or-ptmp}
 
-PtP and PtMP links differ in some areas. For PtMP you most probably will want an antenna with a wider beam also called - a sector antenna. Such an antenna covers a wider angle but also has less gain, therefore, less distance. Also in PtMP the access point must have at least level 4 RouterOS software license. Clients or devices that are connected to the access point and devices in a PtP link can have license level 3 and narrower beamwidth.
+PtP 和 PtMP 链路在某些方面有所不同。对于 PtMP，你很可能需要波束更宽的天线，也称为扇形天线。这种天线覆盖的角度更大，但增益也更低，因此传输距离更短。此外，在 PtMP 中，接入点必须至少拥有 license level 4 的 RouterOS 软件许可证。连接到接入点的客户端或设备以及 PtP 链路中的设备可以拥有 license level 3 和更窄的波束宽度。
 
 #### Speed
 
-For higher speeds in short links, you must choose 60 GHz devices, for longer distances - 5GHz ac devices.
+对于短距离链路中的更高速率，你必须选择 60 GHz 设备；对于更长距离，则选择 5GHz ac 设备。
 
 ---
 
 #### Note
 
-For controlling large networks of access points you can use CAPsMAN — a controller that provisions many access points from one place. Use the controller that matches your devices' menu: [WiFi CAPsMAN](/docs/wifi/capsman) for `/interface/wifi` devices (`wifi-qcom` / `wifi-qcom-ac`), or [CAPsMAN](/docs/wireless/abgn/capsman) for legacy `/interface/wireless` devices. For controlling hundreds of access points, we advise using our CCR series devices. For controlling thousands of access points you might want to try using CHR or an x86 machine.
+要控制大型接入点网络，可以使用 CAPsMAN —— 一个可以从一处配置众多接入点的控制器。请使用与设备菜单相匹配的控制器：对于 `/interface/wifi` 设备（`wifi-qcom` / `wifi-qcom-ac`），使用 [WiFi CAPsMAN](/docs/wifi/capsman)；对于旧版 `/interface/wireless` 设备，使用 [CAPsMAN](/docs/wireless/abgn/capsman)。要控制数百个接入点，我们建议使用 CCR 系列设备。要控制数千个接入点，你可以尝试使用 CHR 或 x86 机器。

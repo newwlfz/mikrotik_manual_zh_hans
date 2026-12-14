@@ -1,16 +1,17 @@
 ---
-title: "Configuring standalone access point"
-description: 'This guide provides instructions for configuring standalone access points (APs) using MikroTik RouterOS''s wifi-qcom package, detailing setup steps for 2.4/5 GHz networks, antenna selection, and bridge configurations while warning against limitations in roaming without CAPSMAN management.'
+title: "配置独立接入点"
+description: "本指南介绍如何使用 MikroTik RouterOS 的 wifi-qcom 软件包配置独立接入点（AP），详细说明 2.4/5 GHz 网络的设置步骤、天线选择以及网桥配置，同时提醒注意在无 CAPSMAN 管理时漫游方面的局限性。"
 tags:
   - 'wifi'
   - 'access-point'
   - 'ssid'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi/configuring-standalone-access-point
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T07:39:57.582Z"
+translated_at: "2026-12-14T08:08:18.642Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "配置独立接入点"
 ---
 
 **软件包：** `wifi-qcom`
@@ -174,14 +175,14 @@ add auto-mac=no comment=defconf name=bridge
 add interface=all bridge=bridge 
 ```
 
-And ensure that the bridge is listed as a "LAN" interface (`/interface list member add comment=defconf interface=bridge list=LAN`), so that the firewall rules do not block access to the AP's management:
+并确保网桥被列为“LAN”接口（`/interface list member add comment=defconf interface=bridge list=LAN`），以免防火墙规则阻止对 AP 的管理访问：
 
 ```ros
 /interface/list/member
 add comment=defconf interface=bridge list=LAN
 ```
 
-That is, of course, if you have proper firewall and access restrictions added on the main router. Otherwise, restrict it.
+当然，前提是您已在主路由器上添加了适当的防火墙和访问限制。否则，请对其进行限制。
 
 ### DHCP
 
@@ -190,10 +191,10 @@ That is, of course, if you have proper firewall and access restrictions added on
 add interface=bridge
 ```
 
-Apply [DHCP-client](/docs/network-management/dhcp#configuration-examples) on top of the bridge interface, so that the AP itself and all its connected clients get IP addresses from the main router.
+在网桥接口上配置 [DHCP-client](/docs/network-management/dhcp#configuration-examples)，使 AP 本身及其所有连接的客户端都从主路由器获取 IP 地址。
 
-Disable [DHCP-server](/docs/network-management/dhcp#dhcp-server) functionality.
+禁用 [DHCP-server](/docs/network-management/dhcp#dhcp-server) 功能。
 
 ### Address
 
-Remove/disable the default configuration bridge-assigned [IP Address](/docs/getting-started/networking-fundamentals#address-configuration), in case your router's network uses the same subnet, so that it does not "conflict" with the gateway IP.
+如果路由器网络使用同一子网，请删除或禁用默认配置中由网桥分配的 [IP 地址](/docs/getting-started/networking-fundamentals#address-configuration)，以免其与网关 IP 发生“冲突”。

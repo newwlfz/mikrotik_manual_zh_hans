@@ -7,7 +7,7 @@ tags:
   - 'hotspot-20'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi/interworking-for-wifi6
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T07:39:57.582Z"
+translated_at: "2026-12-14T08:08:18.642Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -58,23 +58,23 @@ Access network query protocol（接入网络查询协议，ANQP）。探测响�
 
 | Property | Description |
 | :-- | :-- |
-| **3gpp-raw** (*octet string in hex*; Default: ) | Cellular network advertisement information - country and network codes. This helps Hotspot 2.0 clients in the selection of an Access Point to access 3GPP network. Please see 3GPP TS 24.302. (Annex H) for a format of this field. This value is sent in ANQP response if queried. |
-| **3gpp-info**(*number/number*; Default: ) | Cellular network advertisement information - country and network codes. This helps Hotspot 2.0 clients in the selection of an Access Point to access 3GPP network.  Written as "mcc/mnc". Multiple mcc/mnc pairs can be defined, by separating them with a comma. |
-| **authentication-types** (*dns-redirection:`url` \| https-redirection:`url` \| online-enrollment:`url` \| terms-and-conditions:`url`*; Default: ) | This property is only effective when asra is set to <code>yes</code>. Value of <code>url</code> is optional and not needed if <code>dns-redirection</code> or <code>online-enrollment</code> is selected. To set the value of <code>url</code> to empty string use double quotes. For example:<br/><code>authentication-types=online-enrollment:""</code><br/> |
-| **connection-capabilities** (*number:number:closed\|open\|unknown*; Default: ) | This option allows providing information about the allowed IP protocols and ports. This information can be provided in ANQP response. The first number represents the IP protocol number, the second number represents a port number.<ul><li><code>closed</code> - set if protocol and port combination is not allowed;</li><li><code>open</code> - set if protocol and port combination is allowed;</li><li><code>unknown</code> - set if protocol and port combination is either open or closed.</li></ul> Example: <br/><code>connection-capabilities=6:80:open,17:5060:closed</code><br/><br/> Setting such a value on an Access Point informs the Wireless client, which is connecting to the Access Point, that HTTP (6 - TCP, 80 - HTTP) is allowed and VoIP (17 - UDP; 5060 - VoIP) is not allowed. <br/>This property does not restrict or allow usage of these protocols and ports, it only gives information to the station device which is connecting to the Access Point. |
-| **domain-names** (*list of strings*; Default: ) | None or more fully qualified domain names (FQDN) that indicate the entity operating the Hotspot. A station that is connecting to the Access Point can request this ANQP property and check if there is a suffix match with any of the domain names it has credentials to. |
-| **ipv4-availability** (*double-nated \| not-available \| port-restricted \| port-restricted-double-nated \| port-restricted-single-nated \| public \| single-nated \| unknown*; Default: **not-available**) | Information about what IPv4 address and access are available.<ul><li><code>not-available</code> - Address type not available;</li><li><code>public</code> - public IPv4 address available;</li><li><code>port-restricted</code> - port-restricted IPv4 address available;</li><li><code>single-nated</code> - single NATed private IPv4 address available;</li><li><code>double-nated</code> - double NATed private IPv4 address available;</li><li><code>port-restricted-single-nated</code> -port-restricted IPv4 address and single NATed IPv4 address available;</li><li><code>port-restricted-double-nated</code> - port-restricted IPv4 address and double NATed IPv4 address available;</li><li><code>unknown</code> - availability of the address type is not known.</li></ul> |
-| **ipv6-availability** (*available \| not-available \| unknown*; Default: **not-available**) | Information about what IPv6 address and access are available.<ul><li><code>not-available</code> - Address type not available;</li><li><code>available</code> - address type available;</li><li><code>unknown</code> - availability of the address type is not known.</li></ul> |
-| **realms** (*string:eap-sim\|eap-aka\|eap-tls\|not-specified*; Default: ) | Information about supported realms and the corresponding EAP method.<br/><code>realms=example.com:eap-tls,foo.ba:not-specified</code><br/> |
-| **realms-raw** (*octet string in hex*; Default: ) | Set NAI Realm ANQP-element manually. |
-| **roaming-ois** (*octet string in hex*; Default: ) | Organization identifier (OI) usually is a 24-bit unique identifier like organizationally unique identifier (OUI) or company identifier (CID). In some cases, OI is longer for example OUI-36. A subscription service provider (SSP) can be specified by its OI. roaming-ois property can contain zero or more SSP OIs whose networks are accessible via this AP. Multiple OI values can be specified as comma-separated hex strings. For example: <br/><code>roaming-ois=f4f5e8f5f4,baa2D00100,baa2d00000</code><br/> |
-| **venue-names** (*string:lang*; Default: ) | Venue name can be used to provide additional info on the venue. It can help the client to choose a proper Access Point. The Venue-names parameter consists of zero or more pairs that contain Venue Name and Language Code: <br/><code>venue-names=CoffeeShop:eng,TiendaDeCafe:es</code><br/><br/>The Language Code field value is a two or three-character language code selected from ISO-639. |
+| **3gpp-raw** (*octet string in hex*; Default: ) | 蜂窝网络通告信息：国家和网络代码。这有助于 Hotspot 2.0 客户端选择接入点以接入 3GPP 网络。有关该字段的格式，请参阅 3GPP TS 24.302（附录 H）。查询时，该值会在 ANQP 响应中发送。 |
+| **3gpp-info**(*number/number*; Default: ) | 蜂窝网络通告信息：国家和网络代码。这有助于 Hotspot 2.0 客户端选择接入点以接入 3GPP 网络。格式为“mcc/mnc”。可用逗号分隔来定义多个 mcc/mnc 对。 |
+| **authentication-types** (*dns-redirection:`url` \| https-redirection:`url` \| online-enrollment:`url` \| terms-and-conditions:`url`*; Default: ) | 仅当 asra 设置为 <code>yes</code> 时该属性才生效。<code>url</code> 的值是可选的，如果选择了 <code>dns-redirection</code> 或 <code>online-enrollment</code>，则无需设置。要将 <code>url</code> 的值设置为空字符串，请使用双引号。例如：<br/><code>authentication-types=online-enrollment:""</code><br/> |
+| **connection-capabilities** (*number:number:closed\|open\|unknown*; Default: ) | 该选项用于提供有关允许的 IP 协议和端口的信息。该信息可在 ANQP 响应中提供。第一个数字表示 IP 协议号，第二个数字表示端口号。<ul><li><code>closed</code> - 协议和端口组合不被允许时设置；</li><li><code>open</code> - 协议和端口组合被允许时设置；</li><li><code>unknown</code> - 协议和端口组合为允许或不允许时设置。</li></ul> 例如：<br/><code>connection-capabilities=6:80:open,17:5060:closed</code><br/><br/> 在接入点上设置这样的值，可告知正在连接该接入点的无线客户端：HTTP（6 - TCP，80 - HTTP）被允许，而 VoIP（17 - UDP；5060 - VoIP）不被允许。<br/>该属性不会限制或允许这些协议和端口的使用，它只是向正在连接接入点的站点设备提供信息。 |
+| **domain-names** (*list of strings*; Default: ) | 零个或多个完全限定域名（FQDN），用于指示运营该 Hotspot 的实体。正在连接接入点的站点可以请求该 ANQP 属性，并检查其拥有凭据的域名中是否存在后缀匹配。 |
+| **ipv4-availability** (*double-nated \| not-available \| port-restricted \| port-restricted-double-nated \| port-restricted-single-nated \| public \| single-nated \| unknown*; Default: **not-available**) | 有关可用的 IPv4 地址及接入方式的信息。<ul><li><code>not-available</code> - 地址类型不可用；</li><li><code>public</code> - 公网 IPv4 地址可用；</li><li><code>port-restricted</code> - 端口受限的 IPv4 地址可用；</li><li><code>single-nated</code> - 单重 NAT 的私有 IPv4 地址可用；</li><li><code>double-nated</code> - 双重 NAT 的私有 IPv4 地址可用；</li><li><code>port-restricted-single-nated</code> - 端口受限的 IPv4 地址和单重 NAT 的 IPv4 地址可用；</li><li><code>port-restricted-double-nated</code> - 端口受限的 IPv4 地址和双重 NAT 的 IPv4 地址可用；</li><li><code>unknown</code> - 地址类型的可用性未知。</li></ul> |
+| **ipv6-availability** (*available \| not-available \| unknown*; Default: **not-available**) | 有关可用的 IPv6 地址及接入方式的信息。<ul><li><code>not-available</code> - 地址类型不可用；</li><li><code>available</code> - 地址类型可用；</li><li><code>unknown</code> - 地址类型的可用性未知。</li></ul> |
+| **realms** (*string:eap-sim\|eap-aka\|eap-tls\|not-specified*; Default: ) | 有关支持的 realm 及对应 EAP 方法的信息。<br/><code>realms=example.com:eap-tls,foo.ba:not-specified</code><br/> |
+| **realms-raw** (*octet string in hex*; Default: ) | 手动设置 NAI Realm ANQP 元素。 |
+| **roaming-ois** (*octet string in hex*; Default: ) | 组织标识符（OI）通常是 24 位的唯一标识符，例如组织唯一标识符（OUI）或公司标识符（CID）。在某些情况下，OI 会更长，例如 OUI-36。订阅服务提供商（SSP）可通过其 OI 指定。roaming-ois 属性可包含零个或多个 SSP OI，其网络可通过该 AP 访问。多个 OI 值可用逗号分隔的十六进制字符串指定。例如： <br/><code>roaming-ois=f4f5e8f5f4,baa2D00100,baa2d00000</code><br/> |
+| **venue-names** (*string:lang*; Default: ) | 场所名称可用于提供有关场所的附加信息。它有助于客户端选择合适的接入点。Venue-names 参数由零个或多个包含场所名称和语言代码的对组成： <br/><code>venue-names=CoffeeShop:eng,TiendaDeCafe:es</code><br/><br/>Language Code 字段的值是从 ISO-639 中选择的两到三个字符的语言代码。 |
 
-#### Realms raw
+#### Realms 原始数据 {#realms-raw}
 
-**realms-raw** - list of strings with hex values. Each string specifies the contents of "NAI Realm Tuple", excluding the "NAI Realm Data Field Length" field.
+**realms-raw** - 十六进制值字符串列表。每个字符串指定 “NAI Realm Tuple” 的内容，不包含 “NAI Realm Data Field Length” 字段。
 
-Each hex encoded string must consist of the following fields:
+每个十六进制编码的字符串必须由以下字段组成：
 
 ```
 - NAI Realm Encoding (1 byte)
@@ -84,7 +84,7 @@ Each hex encoded string must consist of the following fields:
 - EAP Method Tuples (variable)
 ```
 
-For example, the value "00045465737401020d00" decodes as:
+例如，值“00045465737401020d00”解码为：
 
 ```
 - NAI Realm Encoding: 0 (rfc4282)
@@ -95,50 +95,50 @@ For example, the value "00045465737401020d00" decodes as:
 - EAP Method Tuple: TLS, no EAP method parameters
 ```
 
-Note that setting "realms-raw=00045465737401020d00" produces the same advertisement contents as setting "realms=Test:eap-tls".
+注意，设置“realms-raw=00045465737401020d00”与设置“realms=Test:eap-tls”生成的通告内容相同。
 
-Refer to 802.11-2016, section 9.4.5.10 for full NAI Realm encoding.
+有关完整的 NAI Realm 编码，请参阅 802.11-2016 第 9.4.5.10 节。
 
-### Hotspot 2.0 ANQP elements
+### Hotspot 2.0 ANQP 元素 {#hotspot-20-anqp-elements}
 
-Hotspot 2.0 specification introduced some additional ANQP elements. These elements use an ANQP vendor specific element ID. Here are the available properties to change these elements.
+Hotspot 2.0 规范引入了一些额外的 ANQP 元素。这些元素使用 ANQP 厂商特定元素 ID。以下是可用于更改这些元素的属性。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **hotspot20** (*yes \| no*; Default: **yes**) | Indicates Hotspot 2.0 capability of the Access Point. |
-| **hotspot20-dgaf** (*yes \| no*; Default: **yes**) | Downstream Group-Addressed Forwarding (DGAF). Sets value of DGAF bit to indicate whether multicast and broadcast frames to clients are disabled or enabled.<ul><li><code>yes</code> - multicast and broadcast frames to clients are enabled;</li><li><code>no</code> - multicast and broadcast frames to clients are disabled.</li></ul>To disable multicast and broadcast frames set <code>multicast-helper=full</code>. |
-| **operational-classes** (*list of numbers*; Default: ) | Information about other available bands of the same ESS. |
-| **operator-names** (*string:lang*; Default: ) | Set operator name. Language must be specified for each operator name entry. Operator-names parameter consists of zero or more duple that contain Operator Name and Language Code: <br/><code>operator-names=BestOperator:eng,MejorOperador:es</code><br/><br/>The Language Code field value is a two or three-character language code selected from ISO-639. |
-| **wan-at-capacity** (*yes \| no*; Default: **no**) | Whether the Access Point or the network is at its max capacity. If set to `yes` no additional mobile devices will be permitted to associate to the AP. |
-| **wan-downlink** (*number*; Default: **0**) | The downlink speed of the WAN connection set in kbps. If the downlink speed is not known, set to 0. |
-| **wan-downlink-load** (*number*; Default: **0**) | The downlink load of the WAN connection measured over <code>wan-measurement-duration</code>. Values from 0 to 255.<ul><li><code>0</code> - unknown;</li><li><code>255</code> - 100%.</li></ul> |
-| **wan-measurement-duration** (*number*; Default: **0**) | Duration during which wan-downlink-load and <code>wan-uplink-load</code> are measured. Value is a numeric value from 0 to 65535 representing tenths of seconds.<ul><li><code>0</code> - not measured;</li><li><code>10</code> - 1 second;</li><li><code>65535</code> - 1 hour 49 minutes or more.</li></ul> |
-| **wan-status** (*down \| reserved \| test \| up*; Default: **reserved**) | Information about the status of the Access Point's WAN connection. The value `reserved` is not used. |
-| **wan-symmetric** (*yes \| no*; Default: **no**) | Whether the WAN link is symmetric (upload and download speeds are the same) or not. |
-| **wan-uplink** (*number*; Default: **0**) | The uplink speed of the WAN connection set in kbps. If the uplink speed is not known, set to 0. |
-| **wan-uplink-load** (*number*; Default: **0**) | The uplink load of the WAN connection measured over wan-measurement-duration. Values from 0 to 255.<ul><li><code>0</code> - unknown;</li><li><code>255</code> - 100%.</li></ul> |
+| **hotspot20**（*yes \| no*；默认：**yes**） | 指示接入点的 Hotspot 2.0 能力。 |
+| **hotspot20-dgaf**（*yes \| no*；默认：**yes**） | 下行组寻址转发（DGAF）。设置 DGAF 位的值，以指示发往客户端的组播和广播帧是禁用还是启用。<ul><li><code>yes</code> - 启用发往客户端的组播和广播帧；</li><li><code>no</code> - 禁用发往客户端的组播和广播帧。</li></ul>要禁用组播和广播帧，请设置 <code>multicast-helper=full</code>。 |
+| **operational-classes**（*list of numbers*；默认：） | 有关同一 ESS 的其他可用频段的信息。 |
+| **operator-names**（*string:lang*；默认：） | 设置运营商名称。必须为每个运营商名称条目指定语言。operator-names 参数由零个或多个包含运营商名称和语言代码的二元组组成：<br/><code>operator-names=BestOperator:eng,MejorOperador:es</code><br/><br/>语言代码字段值是从 ISO-639 中选择的两位或三位字符的语言代码。 |
+| **wan-at-capacity**（*yes \| no*；默认：**no**） | 接入点或网络是否已达到最大容量。如果设置为 `yes`，则不允许其他移动设备关联到 AP。 |
+| **wan-downlink**（*number*；默认：**0**） | WAN 连接的下行速度，单位为 kbps。如果下行速度未知，请设置为 0。 |
+| **wan-downlink-load**（*number*；默认：**0**） | 在 <code>wan-measurement-duration</code> 内测得的 WAN 连接下行负载。取值范围为 0 到 255。<ul><li><code>0</code> - 未知；</li><li><code>255</code> - 100%。</li></ul> |
+| **wan-measurement-duration**（*number*；默认：**0**） | 测量 wan-downlink-load 和 <code>wan-uplink-load</code> 的持续时间。值为 0 到 65535 的数字，表示十分之一秒。<ul><li><code>0</code> - 未测量；</li><li><code>10</code> - 1 秒；</li><li><code>65535</code> - 1 小时 49 分钟或更长。</li></ul> |
+| **wan-status**（*down \| reserved \| test \| up*；默认：**reserved**） | 有关接入点 WAN 连接状态的信息。不使用 `reserved` 值。 |
+| **wan-symmetric**（*yes \| no*；默认：**no**） | WAN 链路是否对称（上行和下行速度相同）。 |
+| **wan-uplink**（*number*；默认：**0**） | WAN 连接的上行速度，单位为 kbps。如果上行速度未知，请设置为 0。 |
+| **wan-uplink-load**（*number*；默认：**0**） | 在 wan-measurement-duration 内测得的 WAN 连接上行负载。取值范围为 0 到 255。<ul><li><code>0</code> - 未知；</li><li><code>255</code> - 100%。</li></ul> |
 
-### Other Properties
+### 其他属性 {#other-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **comment** (*string*; Default: ) | Short description of the profile |
-| **name** (*string*; Default: ) | Name of the Interworking profile. |
+| **comment** (*string*；默认：) | 配置文件的简短说明 |
+| **name** (*string*；默认：) | Interworking 配置文件的名称。 |
 
-## Configuration guide using native RadSec and Orion Wifi
+## 使用原生 RadSec 和 Orion Wifi 的配置指南 {#configuration-guide-using-native-radsec-and-orion-wifi}
 
-This guide describes how to set up your MikroTik devices so you can use them with RadSec proxy and Orion Wifi, though the main configuration steps remain the same and will work with different providers as well.
+本指南介绍如何设置 MikroTik 设备，以便将其与 RadSec 代理和 Orion Wifi 配合使用；主要配置步骤保持不变，同样适用于其他服务商。
 
-It is important to set up a secure RADIUS connection between the wireless LAN controller and Orion Wifi.  
-Orion Wifi uses RADIUS over TLS (RadSec) to ensure end-to-end encryption of AAA traffic.
+必须在无线局域网控制器与 Orion Wifi 之间建立安全的 RADIUS 连接。  
+Orion Wifi 使用 RADIUS over TLS（RadSec）来确保 AAA 流量的端到端加密。
 
-### Import RadSec certificates
+### 导入 RadSec 证书 {#import-radsec-certificates}
 
-In this step, we will import RadSec certificates you should have downloaded from the Orion (from the Orion portal, in the "Manage" tab, under "RadSec Certificates" > "Download Orion Certificates" > "Generate Client Certificate Bundle").
+在此步骤中，将导入您应已从 Orion 下载的 RadSec 证书（在 Orion 门户的“Manage”选项卡中，位于“RadSec Certificates” > “Download Orion Certificates” > “Generate Client Certificate Bundle”下）。
 
-1) Drag and drop certificates into WinBox or use FTP/SFTP to upload them into the router instead.
+1) 将证书拖放到 WinBox 中，或改用 FTP/SFTP 将其上传到路由器。
 
-Ensure that you have all 3 certificate files in the file system (with the `/file/print` command):
+确保文件系统中包含全部 3 个证书文件（可使用 `/file/print` 命令查看）：
 
 ```ros
 [admin@MikroTik] > /file/print
@@ -149,27 +149,27 @@ Columns: NAME, TYPE, SIZE, LAST-MODIFIED
 2 cert.pem                  .pem file  895       2025-08-19 15:01:54
 ```
 
-1) Import certificate files 1 by 1.
+1) 逐个导入证书文件。
 
-Start with the RadSec CA certificate:
+首先导入 RadSec CA 证书：
 
 ```ros
 /certificate/import file-name=bw.radsec.cacert.pem passphrase=""
 ```
 
- Then, import client certificate (which the AP will use for RadSec connection):
+ 然后，导入客户端证书（AP 将使用该证书进行 RadSec 连接）：
 
 ```ros
 /certificate/import file-name=cert.pem passphrase=""
 ```
 
-Lastly, import client certificate's key:
+最后，导入客户端证书的密钥：
 
 ```ros
 /certificate/import file-name=key.pem passphrase=""
 ```
 
-Once certificates are imported, they should look like this (CA RadSec certificate should be trusted, while client/AP certificate should be flagged "Trusted" and "Private-Key"):
+证书导入后，应如下所示（CA RadSec 证书应为受信任状态，而客户端/AP 证书应标记为“Trusted”和“Private-Key”）：
 
 ```ros
 [admin@MikroTik] > /certificate/print
@@ -180,25 +180,25 @@ Columns: NAME, COMMON-NAME, SUBJECT-ALT-NAME, SKID
 1 KT cert.pem_0              xxxxx.yyyyyyyyyyyyyyyyyyy.orion.area120.com  DNS:xxxxx.yyyyyyyyyyyyyyyyyyy.orion.area120.com                                          
 ```
 
-### Configure Radius client
+### 配置 Radius 客户端 {#configure-radius-client}
 
-Configure RadSec client:
+配置 RadSec 客户端：
 
 ```ros
 /radius
 add address=216.239.32.91 certificate=cert.pem_0 protocol=radsec radsec-timeout=1s500ms service=wireless
 ```
 
-### Setup WiFi interfaces
+### 设置 WiFi 接口 {#setup-wifi-interfaces}
 
-1) Create a wireless security profile that would perform 802.1x authentication:
+1) 创建用于执行 802.1x 认证的无线安全配置文件：
 
 ```ros
 /interface/wifi/security
 add authentication-types=wpa2-eap disabled=no eap-accounting=yes management-protection=allowed name=orion_password_profile wps=disable
 ```
 
-1) Configure interworking profile (hotspot 2.0):
+1) 配置 interworking 配置文件（hotspot 2.0）：
 
 ```ros
 /interface/wifi/interworking
@@ -207,17 +207,17 @@ add disabled=no domain-names=orion.area120.com hotspot20=yes hotspot20-dgaf=yes 
 ```
 
 :::warning
-Pay special attention to "wan-downlink" and "wan-uplink", in this scenario the value of "50" is used as a placeholder, make sure to adjust the values according to your setup, some client devices use it to evaluate if they should join the network. Set “venue” – venue type, ”venue-names” and other attributes as applicable. “domain-names” should be of the hotspot 2.0 Operator.
+特别注意 “wan-downlink” 和 “wan-uplink”：本场景中 “50” 仅作占位符，请务必根据实际环境调整这些值，部分客户端设备会用它判断是否应加入网络。按需设置 “venue”（场馆类型）、“venue-names” 以及其他适用属性。“domain-names” 应为 hotspot 2.0 运营商的域名。
 :::
 
-1) Configure SSID + apply security and interworking profiles to the interface:
+1) 配置 SSID，并为接口应用安全与 interworking 配置文件：
 
 ```ros
 /interface/wifi
 set [ find default-name=wifi1 ] configuration.country=Latvia .mode=ap .ssid=Orion disabled=no interworking=interworking security=orion_password_profile
 ```
 
-Make sure the correct country profile is configured. In this example, we are using “wifi1”, but the same command would work with other interfaces.
+确保已配置正确的国家配置文件。本示例使用 “wifi1”，但同样的命令也适用于其他接口。
 
 :::info
 NAS-id that's used by Orion to differentiate networks is equal to the system identity. To adjust the nas-id, you can do "/system/identity/set name=exampleName".
