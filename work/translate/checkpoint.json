@@ -1,68 +1,71 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T110059Z-c39d77",
- "started_at": "2026-12-14T11:00:59.095Z",
- "started_ms": 1797246059095,
+ "run_id": "20261214T112901Z-f83475",
+ "started_at": "2026-12-14T11:29:01.254Z",
+ "started_ms": 1797247741254,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797247559095,
- "deadline": "2026-12-14T11:25:59.095Z",
+ "deadline_ms": 1797249241254,
+ "deadline": "2026-12-14T11:54:01.254Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T11:24:59.096Z",
- "stopped_ms": 1797247499096,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-14T11:53:02.762Z",
+ "stopped_ms": 1797249182762,
+ "elapsed_ms": 1441508,
+ "headroom_ms": 58492,
  "cursor": {
-  "section": "docs-7.24",
-  "file_rel": "virtual-private-networks/pppoe.md",
-  "page_index": 34
+  "section": "docs-7.25",
+  "file_rel": "authentication-authorization-accounting/ppp-aaa.md",
+  "page_index": 37
  },
  "completed": [
-  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/bridging-and-switching.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dhcp.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/network-management/dns.md",
-  "docs-7.24/network-management/openflow.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/network-management/proxy.md",
+  "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/capsman/ap-controller-capsman.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
-  "docs-7.24/virtual-private-networks/pppoe.md"
+  "docs-7.24/virtual-private-networks/pppoe.md",
+  "docs-7.25/authentication-authorization-accounting/certificates.md",
+  "docs-7.25/authentication-authorization-accounting/dot1x.md",
+  "docs-7.25/authentication-authorization-accounting/radius.md",
+  "docs-7.25/authentication-authorization-accounting/hotspot-captive-portal.md",
+  "docs-7.25/authentication-authorization-accounting/ppp-aaa.md"
  ],
- "completed_pages": 34,
+ "completed_pages": 37,
  "pending": {
-  "blocks": 50134,
-  "titles": 948,
-  "labels": 242,
-  "descriptions": 741,
-  "pages": 3389,
-  "units": 52065,
+  "blocks": 49999,
+  "titles": 947,
+  "labels": 241,
+  "descriptions": 739,
+  "pages": 3387,
+  "units": 51926,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -71,10 +74,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 16399,
-    "titles": 254,
-    "sidebar_labels": 240,
-    "descriptions": 354
+    "blocks": 16264,
+    "titles": 253,
+    "sidebar_labels": 239,
+    "descriptions": 352
    },
    "docs-7.24": {
     "blocks": 415,
@@ -12214,24 +12217,8 @@
    },
    {
     "section": "docs-7.25",
-    "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "authentication-authorization-accounting/dot1x.md",
-    "blocks": 34,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 53,
+    "blocks": 20,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12239,7 +12226,7 @@
    {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/ppp-aaa.md",
-    "blocks": 28,
+    "blocks": 18,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12247,7 +12234,7 @@
    {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 58,
+    "blocks": 50,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -27225,26 +27212,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 616,
-  "shard_entries": 15292,
-  "merged_entries": 15176
+  "shard_files": 620,
+  "shard_entries": 15427,
+  "merged_entries": 15309
  },
  "counts": {
-  "translated": 103,
-  "llm_translated": 1,
-  "tm_reused": 102,
-  "titles": 1,
-  "labels": 1,
+  "translated": 237,
+  "llm_translated": 16,
+  "tm_reused": 221,
+  "titles": 2,
+  "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T101259Z-8f770e",
+  "run_id": "20261214T110059Z-c39d77",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T10:12:59.689Z",
-  "finished_at": "2026-12-14T10:36:59.690Z",
+  "started_at": "2026-12-14T11:00:59.095Z",
+  "finished_at": "2026-12-14T11:24:59.096Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 298,
-  "tm_merged_entries": 15175
+  "translated": 103,
+  "tm_merged_entries": 15176
  }
 }

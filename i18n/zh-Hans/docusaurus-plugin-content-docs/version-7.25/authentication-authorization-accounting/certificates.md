@@ -1,6 +1,6 @@
 ---
-title: "Certificates"
-description: 'This page documents the Certificate management menu in MikroTik RouterOS, covering certificate template creation, configuration properties such as key size and usage, and certificate management including ACME client integration.'
+title: "证书"
+description: "本页说明 MikroTik RouterOS 中的 Certificate management 菜单，涵盖证书模板创建、密钥大小和用途等配置属性，以及包含 ACME 客户端集成在内的证书管理。"
 tags:
   - 'certificate'
   - 'crl'
@@ -8,10 +8,11 @@ tags:
   - 'letsencrypt'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/certificates
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T10:12:59.177Z"
+translated_at: "2026-12-14T11:29:00.716Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "证书"
 ---
 
 ## 概述 {#overview}
@@ -184,13 +185,13 @@ Columns: NAME, TYPE, SIZE, CREATION-TIME
 
 支持 PEM、DER、CRT、PKCS12 格式。PKCS12 导入支持 AES 和 3DES 解密。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **name** (*string* Default: **file-name\_number**) | A certificate name that will be shown in the certificate manager |
-| **file-name** (*string*) | A file name that will be imported |
-| **passphrase** (*string* Default: **none**) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | File passphrase if there is one |
-| **trusted** (*yes \| no* Default: yes) | Adds *trusted* flag for the imported certificate |
-| **trust-store**(*all* \| *capsman* \| *dns* \| *email* \| *ipsec* \| *mqtt* \| *openflow* \| *radius* \| *sstp* \| *userman* \| *www* \| *api* \| *container* \| *dot1x* \| *fetch* \| *lora* \| *netwatch* \| *ovpn* \| *tr069* \| *wpa-eap* \| *wiliot* \| *logging*  Default: **all**) | Specify the service which can use a specific certificate for certificate verification or trust-chain creation (www, sstp). |
+| **name** (*string* Default: **file-name\_number**) | 证书名称，将显示在证书管理器中 |
+| **file-name** (*string*) | 要导入的文件名 |
+| **passphrase** (*string* Default: **none**) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 文件口令（如有） |
+| **trusted** (*yes \| no* Default: yes) | 为导入的证书添加 *trusted* 标记 |
+| **trust-store**(*all* \| *capsman* \| *dns* \| *email* \| *ipsec* \| *mqtt* \| *openflow* \| *radius* \| *sstp* \| *userman* \| *www* \| *api* \| *container* \| *dot1x* \| *fetch* \| *lora* \| *netwatch* \| *ovpn* \| *tr069* \| *wpa-eap* \| *wiliot* \| *logging*  Default: **all**) | 指定可使用特定证书进行证书验证或信任链创建的服务（www、sstp）。 |
 
 ```ros
 [admin@MikroTik] > /certificate/import file-name=certificate_file_name name=name_example passphrase=file_passphrase
@@ -209,156 +210,156 @@ Columns: NAME, COMMON-NAME
 ```
 
 :::info
-Certificates with a weak RSA public exponent (7 or lower) continue to work, but are flagged with the comment `key uses insecure RSA public exponent!` in the print output of `/certificate/print`. Replace such a certificate with one that uses a stronger key.
+具有较弱 RSA 公钥指数（7 或更低）的证书仍可继续使用，但会在 `/certificate/print` 的打印输出中带有 `key uses insecure RSA public exponent!` 注释标记。请使用更强密钥的证书替换此类证书。
 :::
 
 ### CRL
 
-RouterOS supports Certificate Revocation List (CRL) checking.
+RouterOS 支持证书吊销列表（CRL）检查。
 
-By default, CRL is not utilized, and certificates are not verified for revocation status.
+默认情况下，不使用 CRL，也不验证证书的吊销状态。
 
-Enable `crl-use=yes` in [certificate setting](#settings) to have the system verify every certificate in a chain against its CRL, and set `crl-download=yes` to let RouterOS automatically download and update CRLs.
+在[证书设置](#settings)中启用 `crl-use=yes`，使系统对链中的每个证书按其 CRL 进行验证；并设置 `crl-download=yes`，让 RouterOS 自动下载并更新 CRL。
 
-CRL can be added manually by providing the CRL URL, or dynamically when importing a certificate that contains a CRL Distribution Point.
+CRL 可通过提供 CRL URL 手动添加，也可在导入包含 CRL 分发点的证书时动态添加。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **akid** (*string*) | CRL authority ID |
-| **cert**(*string*) | Certificate (from certificate store) from which the CRL Distribution Point was added |
-| **dynamic** (*flag*) | If CRL is dynamically added |
-| **expired** (*flag*) | If CRL is expired |
-| **fingerprint** (*string*) | CRL fingerprint |
-| **Invalid** (*flag*) | If CRL is invalid (not updated) |
-| **last-update** (*date*) | Date and time of last CRL update |
-| **next-update** (*date*) | Date and time of next CRL update |
-| **num** (*integer*) | CRL number |
-| **removed** (*integer*) | Count of revoced certificates |
-| **signature** (*string*) | CRL signature |
+| **akid** (*string*) | CRL 颁发机构 ID |
+| **cert**(*string*) | 从中添加 CRL 分发点的证书（来自证书存储） |
+| **dynamic** (*flag*) | CRL 是否动态添加 |
+| **expired** (*flag*) | CRL 是否已过期 |
+| **fingerprint** (*string*) | CRL 指纹 |
+| **Invalid** (*flag*) | CRL 是否无效（未更新） |
+| **last-update** (*date*) | 上次 CRL 更新的日期和时间 |
+| **next-update** (*date*) | 下次 CRL 更新的日期和时间 |
+| **num** (*integer*) | CRL 编号 |
+| **removed** (*integer*) | 已吊销证书的数量 |
+| **signature** (*string*) | CRL 签名 |
 | **url** (*string*) | CRL URL |
-| **num** (*integer*) | CRL number |
+| **num** (*integer*) | CRL 编号 |
 
-### Settings
+### 设置 {#settings}
 
-`/certificate/settings` allows configuring [Certificate Revocation List](#crl) and [built-in trust store](#built-in-trust-store-authorities) settings.
+`/certificate/settings` 用于配置[证书吊销列表](#crl)和[内置信任存储](#built-in-trust-store-authorities)的设置。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **builtin-trust-store** (*all* \| *default* \| *capsman* \| *dns* \| *email* \| *ipsec* \| *mqtt* \| *openflow* \| *radius* \| *sstp* \| *userman* \| *www* \| *api* \| *container* \| *dot1x* \| *fetch* \| *lora* \| *netwatch* \| *ovpn* \| *tr069* \| *wpa-eap* \| *wiliot* \| *logging* \| *untrusted* Default: **default**) | Services that can use <a href="#built-in-trust-store-authorities">built-in trust store authorities</a> for certificate verification. <br/> The current defaults: <ul><li>fetch</li><li>mqtt</li><li>email</li><li>netwatch</li><li>container</li><li>lora</li><li>dns</li><li>www</li><li>reverse-proxy</li></ul> |
-| **crl-download** (*yes \| no* Default: **no**) | Whether to automatically download/update CRL |
-| **crl-store** (*ram \| system* Default: **ram**) | Where to store downloaded CRL information <br/> CRL will be automatically renewed every hour for certificates which have "trusted=yes" using http protocol (ldap and ftp are currently unsupported) |
-| **crl-use** (*yes \| no* Default: **no**) | Whether to use CRL |
+| **builtin-trust-store** (*all* \| *default* \| *capsman* \| *dns* \| *email* \| *ipsec* \| *mqtt* \| *openflow* \| *radius* \| *sstp* \| *userman* \| *www* \| *api* \| *container* \| *dot1x* \| *fetch* \| *lora* \| *netwatch* \| *ovpn* \| *tr069* \| *wpa-eap* \| *wiliot* \| *logging* \| *untrusted* 默认值：**default**) | 可用于证书验证、且能使用<a href="#built-in-trust-store-authorities">内置信任存储证书颁发机构</a>的服务。 <br/> 当前默认值： <ul><li>fetch</li><li>mqtt</li><li>email</li><li>netwatch</li><li>container</li><li>lora</li><li>dns</li><li>www</li><li>reverse-proxy</li></ul> |
+| **crl-download** (*yes \| no* 默认值：**no**) | 是否自动下载/更新 CRL |
+| **crl-store** (*ram \| system* 默认值：**ram**) | 存储已下载的 CRL 信息的位置 <br/> 对于具有“trusted=yes”的证书，CRL 将每小时使用 HTTP 协议自动续订（目前不支持 ldap 和 ftp） |
+| **crl-use** (*yes \| no* 默认值：**no**) | 是否使用 CRL |
 
 :::warning
-If *`/certificate/settings/set crl-use`* is set to *`yes`*, RouterOS will check CRL for each certificate in a certificate chain, therefore, an entire certificate chain should be installed into a device - starting from Root CA, intermediate CAs (if there are such), and certificate that is used for a specific service.
+如果将 *`/certificate/settings/set crl-use`* 设置为 *`yes`*，RouterOS 将检查证书链中每张证书的 CRL，因此，应将整条证书链安装到设备中，从根 CA、中间 CA（如果有）开始，一直到特定服务所使用的证书。
 :::
 
-An [example](http://youtube.com/watch?v=q9oMO3_jvBU) on importing a root certificate.
+关于导入根证书的[示例](http://youtube.com/watch?v=q9oMO3_jvBU)。
 
-## ACME client
+## ACME 客户端 {#acme-client}
 
-The ACME client automates the acquisition and renewal of multiple TLS certificates via ACME.
+ACME 客户端通过 ACME 自动完成多个 TLS 证书的获取与续订。
 
-To add a new ACME client via CLI, use the command `/certificate/add-acme`.
+要通过 CLI 添加新的 ACME 客户端，请使用命令 `/certificate/add-acme`。
 
-Existing ACME clients appear in the Certificates view and are marked with the `a` (acme-manage) flag.
+现有 ACME 客户端会显示在 Certificates 视图中，并带有 `a`（acme-manage）标志。
 
-Domain names must resolve to the router, and TCP port 80 must be accessible from the WAN (the HTTP-01 challenge is used). For an IP Cloud `<id>.sn.mynetname.net` domain name, the DNS-01 challenge is used instead.
+域名必须解析到路由器，并且 TCP 端口 80 必须可从 WAN 访问（使用 HTTP-01 质询）。对于 IP Cloud `<id>.sn.mynetname.net` 域名，则改用 DNS-01 质询。
 
-Certificates are automatically renewed when 80% of their validity period has elapsed.
+证书在有效期已过 80% 时会自动续期。
 
-If the certificate is not retrieved during the initial setup, a new ACME client must be added.
+如果在初始设置期间未获取证书，则必须添加新的 ACME 客户端。
 
-### Properties
+### 属性 {#properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **directory-url** (*string*) | ACME directory URL |
-| **domain-names** (*string*) | comma-separated list of domain names |
-| **eab-hmac-key** (*string*) | HMAC key for ACME External Account Binding |
-| **eab-kid** (*string*) | Key identifier |
-| **name** (*string*) | ACME client name |
+| **directory-url** (*string*) | ACME 目录 URL |
+| **domain-names** (*string*) | 以逗号分隔的域名列表 |
+| **eab-hmac-key** (*string*) | 用于 ACME 外部账户绑定（External Account Binding）的 HMAC 密钥 |
+| **eab-kid** (*string*) | 密钥标识符 |
+| **name** (*string*) | ACME 客户端名称 |
 
-### Manual ACME renewal
+### 手动 ACME 续期 {#manual-acme-renewal}
 
-To manually trigger ACME certificate renewal:
+手动触发 ACME 证书续期：
 
 ```ros
 /certificate/acme-renew [name]
 ```
 
-For example:
+例如：
 
 ```ros
 /certificate/acme-renew numbers=0
 ```
 
-### Let's Encrypt certificate
+### Let's Encrypt 证书 {#lets-encrypt-certificate}
 
-To retrieve a Let's Encrypt certificate with automatic certificate renewal, you must manually provide a domain name with the `domain-names` parameter:
+如需获取 Let's Encrypt 证书并自动续期，必须通过 `domain-names` 参数手动提供域名：
 
 ```ros
 /certificate/add-acme domain-names=router.example.com
 ```
 
-To generate a Let's Encrypt certificate for an [IP Cloud](/docs/network-management/cloud#ddns) name (for example, `example.sn.mynetname.net`), provide the `dns-name` from the `/ip/cloud` menu as the domain name, or read it inline with `[/ip/cloud/get dns-name]`:
+要为 [IP Cloud](/docs/network-management/cloud#ddns) 名称（例如 `example.sn.mynetname.net`）生成 Let's Encrypt 证书，请将 `/ip/cloud` 菜单中的 `dns-name` 作为域名提供，或使用 `[/ip/cloud/get dns-name]` 内联读取：
 
 ```ros
 /certificate/add-acme domain-names=[/ip/cloud/get dns-name]
 ```
 
 :::info
-The Let's Encrypt directory is used if `directory-url` is not provided.
+如果未提供 `directory-url`，则使用 Let's Encrypt 目录。
 :::
 
 :::note
-A certificate cannot be removed while its update is in progress. If an ACME certificate fails to renew and remains in an error state, the `remove` command fails with `cannot remove certificate while acme update is in progress`. Restart the router, and remove the certificate afterwards.
+证书更新进行中时无法删除证书。如果 ACME 证书续期失败并一直处于错误状态，`remove` 命令会失败并提示 `cannot remove certificate while acme update is in progress`。请重启路由器，然后再删除该证书。
 :::
 
 ## SCEP
 
-SCEP is using the HTTP protocol and base64 encoded GET requests. Most of the requests are without authentication and cipher, however, important ones can be protected if necessary (ciphered or signed using a received public key).
+SCEP 使用 HTTP 协议和 base64 编码的 GET 请求。大多数请求不带认证和加密，但必要时可以保护重要的请求（使用收到的公钥进行加密或签名）。
 
-SCEP client in RouterOS will:
+RouterOS 中的 SCEP 客户端将：
 
-- Get CA certificate from CA server or RA (if used).
-- User should compare the fingerprint of the CA certificate or if it comes from the right server.
-- Generate a self-signed certificate with a temporary key.
-- Send a certificate request to the server.
-- If the server responds with status x, then the client keeps requesting until the server sends an error or approval.
+- 从 CA 服务器或 RA（如使用）获取 CA 证书。
+- 用户应比对 CA 证书的指纹，或确认其是否来自正确的服务器。
+- 使用临时密钥生成自签名证书。
+- 向服务器发送证书请求。
+- 如果服务器以状态 x 响应，客户端会持续请求，直到服务器返回错误或批准。
 
-The SCEP server supports the issuance of one certificate only. RouterOS also supports renew and next-ca options:
+SCEP 服务器仅支持签发一个证书。RouterOS 还支持 renew 和 next-ca 选项：
 
-- renew - the possibility to renew the old certificate automatically with the same CA.
-- next-ca - the possibility to change the current CA certificate to the new one.
+- renew：使用同一 CA 自动续订旧证书的功能。
+- next-ca：将当前 CA 证书更换为新 CA 证书的功能。
 
-The client polls the server for any changes, if the server advertises that the next-ca is available, then the client may request the next CA or wait until the CA almost expires and then request the next-ca.
+客户端会轮询服务器以获取任何更改；如果服务器通告 next-ca 可用，则客户端可以请求下一个 CA，或等到 CA 即将过期时再请求 next-ca。
 
-The RouterOS client by default will try to use POST, AES, and SHA256 if the server advertises that. If the above algorithms are not supported, then the client will try to use 3DES, DES and SHA1, MD5.
+默认情况下，如果服务器通告支持这些算法，RouterOS 客户端会尝试使用 POST、AES 和 SHA256。如果上述算法不受支持，则客户端会尝试使用 3DES、DES 和 SHA1、MD5。
 
 :::warning
-The SCEP client supports only RSA keys.
+SCEP 客户端仅支持 RSA 密钥。
 :::
 
-SCEP certificates are renewed when 3/4 of their validity time has passed.
+SCEP 证书在其有效期过去 3/4 后续订。
 
-## Built-in trust store authorities
+## 内置信任存储证书颁发机构 {#built-in-trust-store-authorities}
 
-RouterOS contains a list of built-in root certificate authorities that specific services can use for host certificate verification.
+RouterOS 包含一个内置根证书颁发机构列表，特定服务可使用这些机构进行主机证书验证。
 
-SMIPS devices have a [reduced built-in CA trust store](#smips-built-in-cas).
+SMIPS 设备具有[精简的内置 CA 信任存储](#smips-built-in-cas)。
 
-The list of services that can use built-in root certificate authorities can be found in the [Settings](#settings) section.
+可使用内置根证书颁发机构的服务列表见[设置](#settings)章节。
 
-It is possible to use [DoH](/docs/network-management/dns) with certificate validation without the need to manually import the relevant root certificate.
+无需手动导入相关根证书，即可使用带证书验证的 [DoH](/docs/network-management/dns)。
 
-The list of built-in root certificate authorities is accessible in System → Certificates → Built In CA, or at `/certificate/builtin/`.
+内置根证书颁发机构列表可在 System → Certificates → Built In CA 中查看，也可通过 `/certificate/builtin/` 访问。
 
-### List of built-in CAs
+### 内置 CA 列表 {#list-of-built-in-cas}
 
-The following list of built-in CAs is available on all architectures except SMIPS.
+以下内置 CA 列表适用于除 SMIPS 之外的所有架构。
 
-| Organization | Common Name | Subject ID |
+| 组织 | 通用名称 | 主体 ID |
 | :-- | :-- | :-- |
 | Amazon | Amazon Root CA 1 | `8418CC8534ECBC0C94942E08599CC7B2104E0A08` |
 | DigiCert Inc | DigiCert Assured ID Root CA | `45EBA2AFF492CB82312D518BA7A7219DF36DC80F` |
@@ -388,11 +389,11 @@ The following list of built-in CAs is available on all architectures except SMIP
 | ISRG | Root YE | `A3C8265A8EA14CD03563FC9B23C83AAE56F34F56` |
 | ISRG | Root YR | `DEE75B60D0226D40287D3F0D01FEA4B552B45194` |
 
-### SMIPS built-in CAs
+### SMIPS 内置 CA {#smips-built-in-cas}
 
-SMIPS devices have a reduced built-in CA trust store:
+SMIPS 设备具有精简的内置 CA 信任存储：
 
-| Organization | Common Name | Subject ID |
+| 组织 | 通用名称 | 主体 ID |
 | :-- | :-- | :-- |
 | DigiCert Inc | DigiCert Global Root G2 | `4E2254201895E6E36EE60FFAFAB912ED06178F39` |
 | Internet Security Research Group | ISRG Root X1 | `79B459E67BB6E5E40173800888C81A58F6E99B6E` |

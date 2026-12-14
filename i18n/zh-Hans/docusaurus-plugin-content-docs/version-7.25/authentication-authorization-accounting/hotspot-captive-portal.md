@@ -7,7 +7,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T10:12:59.177Z"
+translated_at: "2026-12-14T11:29:00.716Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -148,170 +148,170 @@ chain=srcnat action=masquerade src-address=10.5.50.0/24
 
 ## HotSpot 配置文件 {#hotspot-profile}
 
-This submenu contains a list of HotSpot server profiles. There may be various different HotSpot systems, defined as Server Profiles, on the same gateway machine. One or more interfaces can be grouped into one server profile. There are very few settings for the servers on particular interfaces - most of the configuration is set in the server profiles. For example, it is possible to make a completely different set of servlet pages for each server profile, and define different RADIUS servers for authentication.
+此子菜单包含 HotSpot 服务器配置文件的列表。同一台网关设备上可以有多个不同的 HotSpot 系统，它们以服务器配置文件（Server Profile）的形式定义。一个或多个接口可以归入同一个服务器配置文件。针对特定接口的服务器设置非常少——大部分配置都在服务器配置文件中进行。例如，可以为每个服务器配置文件设置完全不同的 servlet 页面集，并为认证定义不同的 RADIUS 服务器。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **dns-name** (*string*; Default: **""**) | DNS name of the HotSpot server. This is the DNS name used as the name of the HotSpot server (i.e., it appears as the location of the login page). This name will automatically be added as a static DNS entry in the DNS cache. |
-| **hotspot-address** (*IP*; Default: **0.0.0.0**) | IP address of HotSpot service. |
-| **html-directory** (*string*; Default: **hotspot**) | Directory name in which HotSpot HTML pages are stored (by default *hotspot* directory). It is possible to specify a different directory with modified HTML pages. To change the HotSpot login page, get HotSpot files from your router, change and upload them back to the same location. Full path must be typed in the html-directory field, including "/flash/(hotspot\_dir)" |
-| **html-directory-override** (*string*; Default: **none**) | Alternative path for HotSpot HTML files. It should be used only when customized HotSpot HTML files are stored on external storage. |
-| **http-cookie-lifetime** (*time*; Default: **3d**) | HTTP cookie validity time, the option is related to *cookie* HotSpot login method |
-| **http-proxy** (*IP:Port*; Default: **0.0.0.0:0**) | Address and port of the proxy server for HotSpot service, when the default value is used all requests are resolved by the local `/ip/proxy` |
-| **https-redirect** (*yes \| no*; Default: **yes**) | Whether to redirect the unauthenticated user to the HotSpot login page, if the user is visiting an https:// url. Since the certificate domain name will mismatch, often this leads to errors, so you can set this parameter to "no" and all https requests will simply be rejected and user will have to visit an http page. |
-| **login-by** (*cookie\|http-chap\|http-pap\|https\|mac\|trial\|mac-cookie*; Default: **http-chap, cookie**) | The HotSpot authentication method used<ul><li><strong>mac-cookie</strong> - enables login by mac cookie method</li><li><strong>cookie</strong> - may only be used with another HTTP authentication method. HTTP cookie is generated, when the user authenticates in HotSpot for the first time. User is not asked for the login/password and is authenticated automatically, until <em>cookie-lifetime</em> is active</li><li><strong>http-chap</strong> - login/password is required for the user to authenticate in HotSpot. CHAP challenge-response method with MD5 hashing algorithm is used for protecting passwords.</li><li><strong>http-pap</strong> - login/password is required for user to authenticate in HotSpot. Username and password are sent over network in plain text.</li><li><strong>https</strong> - login/password is required for user to authenticate in HotSpot. Client login/password exchange between client and server is encrypted with SSL tunnel. </li><li><strong>mac</strong> - client is authenticated without asking for a login form. Client MAC-address is added to <code>/ip/hotspot/user</code> database, client is authenticated as soon as connected to the HotSpot</li><li><strong>trial</strong> - client is allowed to use the internet without HotSpot login for the specified amount of time</li></ul> |
-| **mac-auth-password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Used together with MAC authentication, the field is used to specify password for the users to be authenticated by their MAC addresses. The following option is required, when a specific RADIUS server rejects authentication for the clients with a blank password |
-| **name** (*string*; Default: ) | Descriptive name of the profile |
-| **nas-port-type** (*string*; Default: **wireless-802.11**) | NAS-Port-Type value to be sent to RADIUS server, NAS-Port-Type values are described in the RADIUS RFC 2865. This optional value attribute indicates the type of the physical port of the HotSpot server. |
-| **radius-accounting** (*yes \| no*; Default: **yes**) | Send RADIUS server accounting information for each user, when yes is used |
-| **radius-default-domain** (*string*; Default: ) | Default domain to use for RADIUS requests. Allows using separate RADIUS server per *`/ip/hotspot/profile`*. If used, same domain name should be specified under /radius domain value. |
-| **radius-interim-update** (*time \| received*; Default: **received**) | How often to send accounting updates. When *received* is set, interim-time from the RADIUS server is used. **0s** is the same as *received*. |
-| **radius-location-name** (*string*; Default: ) | RADIUS-Location-Id to be sent to RADIUS server. Used to identify location of the HotSpot server during the communication with RADIUS server. Value is optional and used together with RADIUS server. |
-| **radius-mac-format** (*"XX XX XX XX XX XX"\|XX:XX:XX:XX:XX:XX\|XXXXXX-XXXXXX\|XXXXXXXXXXXX\|XX-XX-XX-XX-XX-XX\|XXXX:XXXX:XXXX\|XXXXXX:XXXXXX*; Default: **XX:XX:XX:XX:XX:XX**) | Option to set format of user mac-address, that is sent to RADIUS server during AAA session. |
-| **rate-limit** (*string*; Default: **""**) | Rate limitation in the form of **rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time]]]] [priority] [rx-rate-min[/tx-rate-min]]** from the point of view of the router (so "rx" is client upload, and "tx" is client download). All rates should be numbers with optional 'k' (1,000s) or 'M' (1,000,000s). If tx-rate is not specified, rx-rate is as tx-rate too. Same goes for tx-burst-rate and tx-burst-threshold and tx-burst-time. If both rx-burst-threshold and tx-burst-threshold are not specified (but burst-rate is specified), rx-rate and tx-rate are used as burst thresholds. If both rx-burst-time and tx-burst-time are not specified, 1s is used as the default. rx-rate-min and tx-rate min are the values of limit-at properties |
-| **smtp-server** (*IP*; Default: **0.0.0.0**) | SMTP server address to be used to redirect HotSpot users' SMTP requests. |
-| **split-user-domain** (*yes \| no*; Default: **no**) | Split username from domain name when the username is given in "user@domain" or in "domain\user" format from RADIUS server |
-| **ssl-certificate** (*string \| none*; Default: **none**) | Name of the SSL certificate on the router to use only for HTTPS authentication. |
-| **trial-uptime** (*time/time*; Default: **30m/1d**) | Used only with *trial* authentication method. First time value specifies how long trial user identified by MAC address can use access to public networks without HotSpot authentication. Second time value specifies the amount of time, that has to pass until the user is allowed to use trial again. |
-| **trial-user-profile** (*string*; Default: **default**) | Specifies **HotSpot user profile** for trial users. |
-| **use-radius** (*yes \| no*; Default: **no**) | Use RADIUS to authenticate HotSpot users. |
+| **dns-name** (*string*; Default: **""**) | HotSpot 服务器的 DNS 名称。该 DNS 名称用作 HotSpot 服务器的名称（即显示为登录页面的位置）。此名称会自动作为静态 DNS 条目添加到 DNS 缓存中。 |
+| **hotspot-address** (*IP*; Default: **0.0.0.0**) | HotSpot 服务的 IP 地址。 |
+| **html-directory** (*string*; Default: **hotspot**) | 存放 HotSpot HTML 页面的目录名（默认为 *hotspot* 目录）。可以指定包含已修改 HTML 页面的其他目录。要更改 HotSpot 登录页面，请从路由器获取 HotSpot 文件，修改后再上传回同一位置。必须在 html-directory 字段中输入完整路径，包括 "/flash/(hotspot\_dir)" |
+| **html-directory-override** (*string*; Default: **none**) | HotSpot HTML 文件的备用路径。仅当自定义的 HotSpot HTML 文件存放在外部存储设备上时才应使用。 |
+| **http-cookie-lifetime** (*time*; Default: **3d**) | HTTP cookie 的有效期，该选项与 *cookie* HotSpot 登录方式相关。 |
+| **http-proxy** (*IP:Port*; Default: **0.0.0.0:0**) | HotSpot 服务所用代理服务器的地址和端口；使用默认值时，所有请求都由本地 `/ip/proxy` 解析。 |
+| **https-redirect** (*yes \| no*; Default: **yes**) | 当用户访问 https:// URL 时，是否将未认证用户重定向到 HotSpot 登录页面。由于证书域名不匹配，这通常会导致错误，因此可将此参数设为“no”，此时所有 https 请求都会被直接拒绝，用户必须访问 http 页面。 |
+| **login-by** (*cookie\|http-chap\|http-pap\|https\|mac\|trial\|mac-cookie*; Default: **http-chap, cookie**) | 所使用的 HotSpot 认证方式<ul><li><strong>mac-cookie</strong> - 启用 mac cookie 登录方式</li><li><strong>cookie</strong> - 只能与另一种 HTTP 认证方式配合使用。用户首次在 HotSpot 中认证时会生成 HTTP cookie。不再要求用户输入登录名/密码，而是自动进行认证，直至 <em>cookie-lifetime</em> 到期</li><li><strong>http-chap</strong> - 用户在 HotSpot 中认证时需要登录名/密码。使用采用 MD5 哈希算法的 CHAP 质询-响应方法来保护密码。</li><li><strong>http-pap</strong> - 用户在 HotSpot 中认证时需要登录名/密码。用户名和密码以明文形式在网络上传输。</li><li><strong>https</strong> - 用户在 HotSpot 中认证时需要登录名/密码。客户端与服务器之间的登录名/密码交换通过 SSL 隧道加密。 </li><li><strong>mac</strong> - 客户端无需填写登录表单即可完成认证。客户端的 MAC 地址会被添加到 <code>/ip/hotspot/user</code> 数据库中，客户端一连接到 HotSpot 即完成认证</li><li><strong>trial</strong> - 允许客户端在指定时间内无需 HotSpot 登录即可使用互联网</li></ul> |
+| **mac-auth-password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 与 MAC 认证配合使用，该字段用于指定通过 MAC 地址认证的用户的密码。当特定 RADIUS 服务器拒绝密码为空的客户端认证时，需要设置此选项。 |
+| **name** (*string*; Default: ) | 配置文件的描述性名称 |
+| **nas-port-type** (*string*; Default: **wireless-802.11**) | 发送到 RADIUS 服务器的 NAS-Port-Type 值，NAS-Port-Type 的取值在 RADIUS RFC 2865 中描述。该可选值属性表示 HotSpot 服务器物理端口的类型。 |
+| **radius-accounting** (*yes \| no*; Default: **yes**) | 为 yes 时，为每个用户发送 RADIUS 服务器计费信息 |
+| **radius-default-domain** (*string*; Default: ) | 用于 RADIUS 请求的默认域。允许为每个 *`/ip/hotspot/profile`* 使用单独的 RADIUS 服务器。如果使用，应在 /radius 的 domain 值中指定相同的域名。 |
+| **radius-interim-update** (*time \| received*; Default: **received**) | 发送计费更新的频率。设置为 *received* 时，使用 RADIUS 服务器提供的 interim-time。**0s** 等同于 *received*。 |
+| **radius-location-name** (*string*; Default: ) | 发送到 RADIUS 服务器的 RADIUS-Location-Id。用于在与 RADIUS 服务器通信期间标识 HotSpot 服务器的位置。该值是可选的，并与 RADIUS 服务器配合使用。 |
+| **radius-mac-format** (*"XX XX XX XX XX XX"\|XX:XX:XX:XX:XX:XX\|XXXXXX-XXXXXX\|XXXXXXXXXXXX\|XX-XX-XX-XX-XX-XX\|XXXX:XXXX:XXXX\|XXXXXX:XXXXXX*; Default: **XX:XX:XX:XX:XX:XX**) | 用于设置用户 mac-address 格式的选项，该地址在 AAA 会话期间发送到 RADIUS 服务器。 |
+| **rate-limit** (*string*; Default: **""**) | 从路由器角度看的限速，格式为 **rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time]]]] [priority] [rx-rate-min[/tx-rate-min]]**（因此“rx”是客户端上传，“tx”是客户端下载）。所有速率都应为数字，可带 'k'（1,000 倍）或 'M'（1,000,000 倍）。如果未指定 tx-rate，则 rx-rate 也作为 tx-rate 使用。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。如果 rx-burst-threshold 和 tx-burst-threshold 均未指定（但指定了 burst-rate），则使用 rx-rate 和 tx-rate 作为突发阈值。如果 rx-burst-time 和 tx-burst-time 均未指定，则默认使用 1s。rx-rate-min 和 tx-rate min 是 limit-at 属性的值 |
+| **smtp-server** (*IP*; Default: **0.0.0.0**) | 用于重定向 HotSpot 用户 SMTP 请求的 SMTP 服务器地址。 |
+| **split-user-domain** (*yes \| no*; Default: **no**) | 当 RADIUS 服务器以“user@domain”或“domain\user”格式提供用户名时，将用户名与域名分离 |
+| **ssl-certificate** (*string \| none*; Default: **none**) | 路由器上 SSL 证书的名称，仅用于 HTTPS 认证。 |
+| **trial-uptime** (*time/time*; Default: **30m/1d**) | 仅与 *trial* 认证方式一起使用。第一个时间值指定由 MAC 地址标识的试用用户可以在没有 HotSpot 认证的情况下访问公共网络多长时间。第二个时间值指定必须经过多长时间，用户才被允许再次使用试用功能。 |
+| **trial-user-profile** (*string*; Default: **default**) | 为试用用户指定 **HotSpot 用户配置文件**。 |
+| **use-radius** (*yes \| no*; Default: **no**) | 使用 RADIUS 认证 HotSpot 用户。 |
 
-## HotSpot User Profiles
+## HotSpot 用户配置 {#hotspot-user-profiles}
 
-**Sub-menu:** `/ip/hotspot/user/profile`
+**子菜单：** `/ip/hotspot/user/profile`
 
-User profile menu is used for common HotSpot client settings. Profiles are like User groups with the same set of settings, rate-limit, filter chain name, etc.
+用户配置菜单用于设置 HotSpot 客户端的通用参数。配置类似于用户组，具有相同的设置集合、速率限制、过滤链名称等。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **add-mac-cookie** (*yes\|no*; Default: **yes**) | Allows adding a mac cookie for users. |
-| **address-list** (*string*; Default: ) | Name of the address list in which the user's IP address will be added. Useful to mark traffic per user group for queue tree configurations. |
-| **address-pool** (*string \|none*; Default: **none**) | IP pool name from which the user will get an IP. When the user has improper network settings configuration on the computer, the HotSpot server makes a translation and assigns the correct IP address from the pool instead of the incorrect one |
-| **advertise** (*yes \| no*; Default: **no**) | Enable forced advertisement popups. After a certain interval, a specific web-page is being displayed for HotSpot users. The advertisement page might be blocked by browser popup blockers. |
-| **advertise-interval** (*time[,time[,..]]*; Default: **30m,10m**) | Set of intervals between advertisement popups. After the list is done, the last value is used for all further advertisements, 10 minutes |
-| **advertise-timeout** (*time \| immediately \| never*; Default: **1m**) | How long the advertisement is shown, before blocking network access for the HotSpot client. Connection to the Internet is not allowed when the advertisement is not shown. |
-| **advertise-url** (*string[,string[,..]]*; Default: ) | List of URLs that are shown for advertisement popups. After the last URL is used, the list starts from the beginning. |
-| **idle-timeout** (*time \| none*; Default: **none**) | Maximal period of inactivity for authorized HotSpot clients. The timer counts when there is no traffic coming from that client and going through the router, for example, the computer is switched off. The user is logged out, dropped from the host list, and the address used by the user is freed when the timeout is reached. |
-| **incoming-filter** (*string*; Default: ) | Name of the firewall chain applied to incoming packets from the users of this profile. A jump rule is required from the built-in chain (input, forward, output) to chain=hotspot |
-| **incoming-packet-mark** (*string*; Default: ) | Packet mark put on incoming packets from every user of this profile |
-| **keepalive-timeout** (*time \| none*; Default: ) | Keepalive timeout for authorized HotSpot clients. Used to detect that the computer of the client is alive and reachable. The user is logged out when the timeout value is reached |
-| **mac-cookie-timeout** (*time*; Default: **3d**) | Selects the mac-cookie timeout from the last login or logout. |
-| **name** (*string*; Default: ) | Descriptive name of the profile |
-| **on-login** (*string*; Default: **""**) | Script name to be executed when the user logs in to the HotSpot from the particular profile. It is possible to get the username from internal <strong>user</strong> and <strong>interface</strong> variables. For example, <em>:log info "User $user logged in!"</em>. If the HotSpot is set on a bridge interface, then the <strong>interface</strong> variable will show the bridge as the actual interface unless <strong>use-ip-firewall</strong> is set in the bridge settings. List of available variables: <br/><ul><li>$user</li><li>$username (alternative var name for $user)</li><li>$address</li><li>$"mac-address"</li><li>$interface</li></ul> |
-| **on-logout** (*string*; Default: **""**) | Script name to be executed when the user logs out from the HotSpot. It is possible to get the username from internal <strong>user</strong> and <strong>interface</strong> variables. For example, <em>:log info "User $user logged in!"</em> . If the HotSpot is set on a bridge interface, then the <strong>interface</strong> variable will show the bridge as the actual interface unless <strong>use-ip-firewall</strong> is set in the bridge settings. List of available variables: <br/><ul><li>$user</li><li>$username (alternative var name for $user)</li><li>$address</li><li>$"mac-address"</li><li>$interface</li><li>$cause</li></ul> Starting with v6.34rc11 some additional variables are available: <br/><ul><li>$uptime-secs - final session time in seconds</li><li>$bytes-in - bytes uploaded</li><li>$bytes-out - bytes downloaded</li><li>$bytes-total - bytes up + bytes down</li><li>$packets-in - packets uploaded</li><li>$packets-out - packets downloaded</li><li>$packets-total - packets up + packets down</li></ul> |
-| **open-status-page** (*always \| http-login*; Default: **always**) | Option to show status page for a user authenticated with the mac login method. For example, to show advertisement on the status page (alogin.html)<ul><li><strong>http-login</strong> - open the status page only for HTTP login (includes cookie and HTTPS)</li><li><strong>always</strong> - open the HTTP status page in case of mac login as well</li></ul> |
-| **outgoing-filter** (*string*; Default: ) | Name of the firewall chain applied to outgoing packets from the users of this profile. A jump rule is required from the built-in chain (input, forward, output) to chain=hotspot |
-| **outgoing-packet-mark** (*string*; Default: ) | Packet mark put on outgoing packets from every user of this profile |
-| **rate-limit** (*string*; Default: **""**) | A simple dynamic queue is created for the user once the user logs in to the HotSpot. Rate-limitation is configured in the following form **[rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]]**. For example, to set 1M download, 512k upload for the client, rate-limit=512k/1M |
-| **session-timeout** (*time*; Default: **0s**) | Allowed session time for the client. After this time, the user is logged out unconditionally |
-| **shared-users** (*integer*; Default: **1**) | Allowed number of simultaneously logged-in users with the same HotSpot username |
-| **status-autorefresh** (*time \| none*; Default: **none**) | HotSpot status page autorefresh interval |
-| **transparent-proxy** (*yes \|*; Default: **yes**) | Use a transparent HTTP proxy for the authorized users of this profile |
+| **add-mac-cookie**（*yes\|no*；默认值：**yes**） | 允许为用户添加 mac cookie。 |
+| **address-list**（*string*；默认值：） | 用户 IP 地址将被添加到的地址列表名称。便于按用户组标记流量，用于 queue tree 配置。 |
+| **address-pool**（*string \|none*；默认值：**none**） | 用户从中获取 IP 的 IP 地址池名称。当计算机上的网络设置配置不正确时，HotSpot 服务器会进行转换，并从地址池中分配正确的 IP 地址，而不是错误的地址。 |
+| **advertise**（*yes \| no*；默认值：**no**） | 启用强制广告弹窗。经过一定时间间隔后，会向 HotSpot 用户显示特定网页。广告页面可能会被浏览器的弹窗拦截功能阻止。 |
+| **advertise-interval**（*time[,time[,..]]*；默认值：**30m,10m**） | 广告弹窗之间的时间间隔集合。列表用完后，后续所有广告都使用最后一个值，即 10 分钟。 |
+| **advertise-timeout**（*time \| immediately \| never*；默认值：**1m**） | 广告显示多长时间，之后将阻止 HotSpot 客户端的网络访问。未显示广告时，不允许连接到互联网。 |
+| **advertise-url**（*string[,string[,..]]*；默认值：） | 用于广告弹窗显示的 URL 列表。最后一个 URL 使用完毕后，列表从头开始。 |
+| **idle-timeout**（*time \| none*；默认值：**none**） | 已授权 HotSpot 客户端的最长空闲时间。当客户端没有流量经过路由器时（例如计算机关闭）计时器开始计时。达到超时时间后，用户将被注销、从主机列表中移除，并释放该用户使用的地址。 |
+| **incoming-filter**（*string*；默认值：） | 应用于此配置文件用户传入数据包的防火墙链名称。需要一条从内置链（input、forward、output）到 chain=hotspot 的 jump 规则 |
+| **incoming-packet-mark**（*string*；默认值：） | 为来自此配置文件每个用户的传入数据包添加的数据包标记 |
+| **keepalive-timeout**（*time \| none*；默认值：） | 已授权 HotSpot 客户端的保活超时。用于检测客户端计算机是否在线且可达。达到超时值后，用户将被注销 |
+| **mac-cookie-timeout**（*time*；默认值：**3d**） | 从上次登录或注销起计算 mac-cookie 超时。 |
+| **name**（*string*；默认值：） | 配置文件的描述性名称 |
+| **on-login**（*string*；默认值：**""**） | 当用户从该特定配置文件登录 HotSpot 时要执行的脚本名称。可以从内部 <strong>user</strong> 和 <strong>interface</strong> 变量中获取用户名。例如：<em>:log info "User $user logged in!"</em>。如果 HotSpot 设置在网桥接口上，那么除非在网桥设置中设置了 <strong>use-ip-firewall</strong>，否则 <strong>interface</strong> 变量将把网桥显示为实际接口。可用变量列表：<br/><ul><li>$user</li><li>$username（$user 的替代变量名）</li><li>$address</li><li>$"mac-address"</li><li>$interface</li></ul> |
+| **on-logout**（*string*；默认值：**""**） | 当用户从 HotSpot 注销时要执行的脚本名称。可以从内部 <strong>user</strong> 和 <strong>interface</strong> 变量中获取用户名。例如：<em>:log info "User $user logged in!"</em>。如果 HotSpot 设置在网桥接口上，那么除非在网桥设置中设置了 <strong>use-ip-firewall</strong>，否则 <strong>interface</strong> 变量将把网桥显示为实际接口。可用变量列表：<br/><ul><li>$user</li><li>$username（$user 的替代变量名）</li><li>$address</li><li>$"mac-address"</li><li>$interface</li><li>$cause</li></ul> 从 v6.34rc11 开始，还提供一些附加变量：<br/><ul><li>$uptime-secs：最终会话时间（秒）</li><li>$bytes-in：上传字节数</li><li>$bytes-out：下载字节数</li><li>$bytes-total：上传字节数 + 下载字节数</li><li>$packets-in：上传数据包数</li><li>$packets-out：下载数据包数</li><li>$packets-total：上传数据包数 + 下载数据包数</li></ul> |
+| **open-status-page**（*always \| http-login*；默认值：**always**） | 为使用 mac 登录方式认证的用户显示状态页面的选项。例如，在状态页面（alogin.html）上显示广告<ul><li><strong>http-login</strong>：仅对 HTTP 登录（包括 cookie 和 HTTPS）打开状态页面</li><li><strong>always</strong>：在 mac 登录时也打开 HTTP 状态页面</li></ul> |
+| **outgoing-filter**（*string*；默认值：） | 应用于此配置文件用户传出数据包的防火墙链名称。需要一条从内置链（input、forward、output）到 chain=hotspot 的 jump 规则 |
+| **outgoing-packet-mark**（*string*；默认值：） | 为来自此配置文件每个用户的传出数据包添加的数据包标记 |
+| **rate-limit**（*string*；默认值：**""**） | 用户登录 HotSpot 后，将为其创建一个简单的动态队列。限速按以下格式配置：**[rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]]**。例如，要为客户端设置 1M 下载、512k 上传，可配置 rate-limit=512k/1M |
+| **session-timeout**（*time*；默认值：**0s**） | 客户端允许的会话时间。超过此时间后，用户将被无条件注销 |
+| **shared-users**（*integer*；默认值：**1**） | 允许使用同一 HotSpot 用户名同时登录的用户数 |
+| **status-autorefresh**（*time \| none*；默认值：**none**） | HotSpot 状态页面自动刷新间隔 |
+| **transparent-proxy**（*yes \|*；默认值：**yes**） | 为此配置文件的已授权用户使用透明 HTTP 代理 |
 
-## HotSpot Users
+## HotSpot 用户 {#hotspot-users}
 
-This is the menu, where client's user/password information is actually added. Additional configuration options for HotSpot users are configured here as well.
+此菜单实际用于添加客户端的用户/密码信息。HotSpot 用户的其他配置选项也在此处配置。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (*IP*; Default: **0.0.0.0**) | IP address, when specified, the client will get the address from the HotSpot one-to-one NAT translations. Address does not restrict HotSpot login only from this address |
-| **comment** (*string*; Default: ) | descriptive information for the HotSpot user. It might be used for scripts to change parameters for specific clients |
-| **email** (*string*; Default: ) | HotSpot client's e-mail, informational value for the HotSpot user |
-| **limit-bytes-in** (*integer*; Default: **0**) | Maximal amount of bytes that can be received from the user. The user is disconnected from HotSpot after the limit is reached. |
-| **limit-bytes-out** (*integer*; Default: **0**) | Maximal amount of bytes that can be transmitted from the user. The user is disconnected from HotSpot after the limit is reached. |
-| **limit-bytes-total** (*integer*; Default: **0**) | (limit-bytes-in+limit-bytes-out). The user is disconnected from HotSpot after the limit is reached. |
-| **limit-uptime** (*time*; Default: **0**) | Uptime limit for the HotSpot client. The user is disconnected from HotSpot as soon as the uptime is reached. |
-| **mac-address** (*MAC*; Default: **00:00:00:00:00:00**) | The client is allowed to log in only from the specified MAC-address. If the value is *00:00:00:00:00:00*, any mac address is allowed. |
-| **name** (*string*; Default: ) | HotSpot login page username. When MAC-address authentication is used, the name is configured as the client's MAC-address |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | User password |
-| **profile** (*string*; Default: **default**) | User profile configured in *`/ip/hotspot/user/profile`* |
-| **routes** (*string*; Default: ) | Routes added to HotSpot gateway when the client is connected. The route format is **dst-address gateway metric** (for example, *192.168.1.0/24 192.168.0.1 1*) |
-| **server** (*string \| all*; Default: **all**) | HotSpot server's name to which the user is allowed to log in |
-| **otp-secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | A one-time password token that is used for HotSpot user authorization. It could be used as a separate "password" for HotSpot user authentication. |
+| **address** (*IP*；默认：**0.0.0.0**) | IP 地址。指定后，客户端将从 HotSpot 的一对一 NAT 转换中获取该地址。该地址并不限制客户端只能从此地址登录 HotSpot |
+| **comment** (*string*；默认：空) | HotSpot 用户的描述性信息。脚本可用其为特定客户端更改参数 |
+| **email** (*string*；默认：空) | HotSpot 客户端的电子邮件，为 HotSpot 用户提供参考信息 |
+| **limit-bytes-in** (*integer*；默认：**0**) | 可从该用户接收的最大字节数。达到该限制后，用户将与 HotSpot 断开连接。 |
+| **limit-bytes-out** (*integer*；默认：**0**) | 可从该用户传输的最大字节数。达到该限制后，用户将与 HotSpot 断开连接。 |
+| **limit-bytes-total** (*integer*；默认：**0**) | （limit-bytes-in+limit-bytes-out）。达到该限制后，用户将与 HotSpot 断开连接。 |
+| **limit-uptime** (*time*；默认：**0**) | HotSpot 客户端的在线时长限制。达到该时长后，用户将立即与 HotSpot 断开连接。 |
+| **mac-address** (*MAC*；默认：**00:00:00:00:00:00**) | 仅允许客户端从指定的 MAC 地址登录。如果值为 *00:00:00:00:00:00*，则允许任意 MAC 地址。 |
+| **name** (*string*；默认：空) | HotSpot 登录页面的用户名。使用 MAC 地址认证时，该名称配置为客户端的 MAC 地址 |
+| **password** (*string*；默认：空) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用户密码 |
+| **profile** (*string*；默认：**default**) | 在 *`/ip/hotspot/user/profile`* 中配置的用户配置 |
+| **routes** (*string*；默认：空) | 客户端连接时添加到 HotSpot 网关的路由。路由格式为 **dst-address gateway metric**（例如 *192.168.1.0/24 192.168.0.1 1*） |
+| **server** (*string \| all*；默认：**all**) | 允许用户登录的 HotSpot 服务器名称 |
+| **otp-secret** (*string*；默认：空) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 HotSpot 用户授权的一次性密码令牌。它可作为单独的“密码”用于 HotSpot 用户认证。 |
 
-## Read-only properties
+## 只读属性 {#read-only-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bytes-in** (*integer*) | Total amount of data bytes received from the client. |
-| **bytes-out** (*integer*) | Total amount of data bytes sent to the client. |
-| **packets-in** (*integer*) | Total number of packets received from the client. |
-| **packets-out** (*integer*) | Total number of packets sent to the client. |
-| **uptime** (*time*) | Current session duration since the client was authenticated. |
+| **bytes-in** (*integer*) | 从客户端接收的数据字节总数。 |
+| **bytes-out** (*integer*) | 发送到客户端的数据字节总数。 |
+| **packets-in** (*integer*) | 从客户端接收的数据包总数。 |
+| **packets-out** (*integer*) | 发送到客户端的数据包总数。 |
+| **uptime** (*time*) | 自客户端通过认证以来的当前会话时长。 |
 
-## HotSpot Active
+## HotSpot 活动 {#hotspot-active}
 
-**Sub-menu:** `/ip/hotspot/active`
+**子菜单：** `/ip/hotspot/active`
 
-HotSpot active menu shows all clients authenticated in HotSpot, the menu is informational (read-only). It is not possible to change anything here, except the user can be logged out with the remove command.
+HotSpot active 菜单显示所有在 HotSpot 中通过认证的客户端，该菜单仅供查看（只读）。此处无法更改任何内容，只能使用 remove 命令将用户注销。
 
-| Parameters | Description |
+| 参数 | 说明 |
 | :-- | :-- |
-| **server** (read-only; name) | HotSpot server name client is logged in |
-| **user** (read-only; name) | name of the HotSpot user |
-| **domain** (read-only; text) | the domain of the user (if split from the username), the parameter is used only with RADIUS authentication |
-| **address** (read-only; IP address) | The IP address of the HotSpot user |
-| **mac-address** (read-only; MAC-address) | MAC-address of the HotSpot user |
-| **login-by** (read-only; multiple-choice: cookie **/** http-chap **/** http-pap **/** https **/** mac **/** mac-cookie **/** trial) | the authentication method used by the HotSpot client |
-| **uptime** (read-only; time) | current session time of the user, it is showing how long the user has been logged in |
-| **idle-time** (read-only; time) | the amount of time the user has been idle |
-| **session-time-left** (read-only; time) | the exact value of session-time, that is applied for the user. Value shows how long user is allowed to be online to be logged off automatically by **uptime** reached |
-| **idle-timeout** (read-only; time) | the exact value of the user's idle-timeout |
-| **keepalive-timeout** (read-only; time) | the exact value of the keepalive-timeout, that is applied for the user. Value shows how long the host can stay out of reach to be removed from the HotSpot |
-| **limit-bytes-in** (read-only; integer) | value shows how many bytes received from the client, the option is active when the appropriate parameter is configured for HotSpot user |
-| **limit-bytes-out** (read-only; integer) | value shows how many bytes sent to the client, the option is active when the appropriate parameter is configured for HotSpot user |
-| **limit-bytes-total** (read-only; integer) | value shows how many bytes total were sent/received from the client, the option is active when the appropriate parameter is configured for HotSpot user |
+| **server**（只读；名称） | 客户端登录的 HotSpot 服务器名称 |
+| **user**（只读；名称） | HotSpot 用户的名称 |
+| **domain**（只读；文本） | 用户的域（如果从用户名中拆分），该参数仅在使用 RADIUS 认证时使用 |
+| **address**（只读；IP 地址） | HotSpot 用户的 IP 地址 |
+| **mac-address**（只读；MAC 地址） | HotSpot 用户的 MAC 地址 |
+| **login-by**（只读；多选：cookie **/** http-chap **/** http-pap **/** https **/** mac **/** mac-cookie **/** trial） | HotSpot 客户端使用的认证方式 |
+| **uptime**（只读；时间） | 用户当前会话时间，显示用户已登录的时长 |
+| **idle-time**（只读；时间） | 用户处于空闲状态的时间 |
+| **session-time-left**（只读；时间） | 为该用户应用的 session-time 精确值。该值显示用户允许多久保持在线；当 **uptime** 达到后会自动注销 |
+| **idle-timeout**（只读；时间） | 用户的 idle-timeout 精确值 |
+| **keepalive-timeout**（只读；时间） | 为该用户应用的 keepalive-timeout 精确值。该值显示主机在多长时间无响应后会被从 HotSpot 中移除 |
+| **limit-bytes-in**（只读；整数） | 该值显示从客户端接收的字节数，当为 HotSpot 用户配置了相应参数时该选项生效 |
+| **limit-bytes-out**（只读；整数） | 该值显示发送给客户端的字节数，当为 HotSpot 用户配置了相应参数时该选项生效 |
+| **limit-bytes-total**（只读；整数） | 该值显示与客户端之间发送/接收的总字节数，当为 HotSpot 用户配置了相应参数时该选项生效 |
 
-## HotSpot Host
+## HotSpot 主机 {#hotspot-host}
 
-**Sub-menu:** `/ip/hotspot/host`
+**子菜单：** `/ip/hotspot/host`
 
-The host table lists all computers connected to the HotSpot server. The host table is informational and it is not possible to change any value there:
+主机表列出所有连接到 HotSpot 服务器的计算机。主机表仅用于提供信息，无法在其中更改任何值：
 
-| Parameters | Description |
+| 参数 | 说明 |
 | :-- | :-- |
-| **mac-address** (read-only; MAC-address) | HotSpot user MAC-address |
-| **address** (read-only; IP address) | HotSpot client's original IP address |
-| **to-address** (read-only; IP address) | The new client address assigned by HotSpot might be the same as the original **address** |
-| **server** (read-only; name) | HotSpot server name the client is connected to |
-| **bridge-port** (read-only; name) | *`/interface/bridge/port`* the client is connected to, value is unknown when HotSpot is not configured on the bridge |
-| **uptime** (read-only; time) | value shows how long the user is online (connected to the HotSpot) |
-| **idle-time** (read-only; time) | time the user has been idle |
-| **idle-timeout** (read-only; time) | value of the client idle-timeout (unauthorized client) |
-| **keepalive-timeout** (read-only; time) | keepalive-timeout value of the unauthorized client |
-| **bytes-in** (read-only; integer) | amount of bytes received from an unauthorized client |
-| **packet-in** (read-only; integer) | amount of packets received from an unauthorized client |
-| **bytes-out** (read-only; integer) | amount of bytes sent to an unauthorized client |
-| **packet-out** (read-only; integer) | amount of packets sent to an unauthorized client |
+| **mac-address**（只读；MAC 地址） | HotSpot 用户的 MAC 地址 |
+| **address**（只读；IP 地址） | HotSpot 客户端的原始 IP 地址 |
+| **to-address**（只读；IP 地址） | 由 HotSpot 分配的新客户端地址，可能与原始 **address** 相同 |
+| **server**（只读；名称） | 客户端所连接的 HotSpot 服务器名称 |
+| **bridge-port**（只读；名称） | 客户端所连接的 *`/interface/bridge/port`*；当 HotSpot 未配置在网桥上时，该值未知 |
+| **uptime**（只读；时间） | 该值表示用户在线（已连接到 HotSpot）的时长 |
+| **idle-time**（只读；时间） | 用户处于空闲状态的时长 |
+| **idle-timeout**（只读；时间） | 客户端 idle-timeout 的值（未授权客户端） |
+| **keepalive-timeout**（只读；时间） | 未授权客户端的 keepalive-timeout 值 |
+| **bytes-in**（只读；整数） | 从未授权客户端接收的字节数 |
+| **packet-in**（只读；整数） | 从未授权客户端接收的数据包数 |
+| **bytes-out**（只读；整数） | 发送给未授权客户端的字节数 |
+| **packet-out**（只读；整数） | 发送给未授权客户端的数据包数 |
 
-## HotSpot walled-garden
+## HotSpot 围墙花园 {#hotspot-walled-garden}
 
-A Walled garden is a system which allows unauthorized use of some resources, but requires authorization to access other resources. This is useful, for example, to give access to some general information about the HotSpot service provider or billing options.
+围墙花园（Walled garden）是一种允许未授权使用部分资源、但访问其他资源仍需授权的系统。例如，可用于提供 HotSpot 服务提供商的一般信息或计费选项。
 
-The menu only manages Walled Garden for HTTP and HTTPs protocols. Other protocols can also be included in Walled Garden, but that is configured elsewhere (in `/ip/hotspot/walled-garden/ip`).
+该菜单仅管理 HTTP 和 HTTPs 协议的围墙花园。其他协议也可纳入围墙花园，但需在其他位置配置（在 `/ip/hotspot/walled-garden/ip` 中）。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **action** (*allow \| deny*; Default: **allow**) | Action to perform, when packet matches the rule<ul><li><strong>allow</strong> - allow access to the web-page without authorization</li><li><strong>deny</strong> - authorization is required to access the web-page</li></ul> |
-| **server** (*string*; Default: ) | Name of the HotSpot server the rule is applied to. |
-| **src-address** (*IP*; Default: ) | Source address of the user, usually the IP address of the HotSpot client |
-| **method** (*string*; Default: ) | HTTP method of the request |
-| **dst-host** (*string*; Default: ) | Domain name of the destination web-server |
-| **dst-port** (*integer*; Default: ) | TCP port number the client sends request to |
-| **path** (*string*; Default: ) | The path of the request. Path comes after '''http://dst\_host' |
+| **action** (*allow \| deny*；默认：**allow**) | 当数据包匹配规则时执行的操作<ul><li><strong>allow</strong> - 允许未经授权访问网页</li><li><strong>deny</strong> - 访问网页需要授权</li></ul> |
+| **server** (*string*；默认：) | 规则所应用于的 HotSpot 服务器名称。 |
+| **src-address** (*IP*；默认：) | 用户的源地址，通常为 HotSpot 客户端的 IP 地址 |
+| **method** (*string*；默认：) | 请求的 HTTP 方法 |
+| **dst-host** (*string*；默认：) | 目标 Web 服务器的域名 |
+| **dst-port** (*integer*；默认：) | 客户端向其发送请求的 TCP 端口号 |
+| **path** (*string*；默认：) | 请求的路径。路径位于 '''http://dst\_host' 之后 |
 
-# Read-only properties
+# 只读属性 {#read-only-properties-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | **dst-address** (*IP*) |  |
 | **hits** (*integer*) |  |
 
-Wildcard properties (dst-host and path) match a complete string (i.e., they will not match "[example.com](http://example.com)" if they are set to "example"). Available wildcards are '\*' (match any number of any characters) and '?' (match any one character). Regular expressions are also accepted here, but if the property should be treated as a regular expression, it should start with a colon (':'). To show that no symbols are allowed before the given pattern, we use the ^ symbol at the beginning of the pattern. To specify that no symbols are allowed after the given pattern, we use the $ symbol at the end of the pattern.
+通配符属性（dst-host 和 path）匹配完整字符串（例如，如果将它们设置为“example”，则不会匹配“[example.com](http://example.com)”）。可用的通配符为 '\*'（匹配任意数量的任意字符）和 '?'（匹配任意单个字符）。此处也接受正则表达式，但如果应将属性视为正则表达式，则它应以冒号（':'）开头。为表明给定模式之前不允许出现任何符号，可在模式开头使用 ^ 符号。为指定给定模式之后不允许出现任何符号，可在模式末尾使用 $ 符号。
 
-### Example {#example-1}
+### 示例 {#example-1}
 
-To only permit bypassed access in the walled garden to "[www.example.com/test](http://www.example.com/test)" but not to "[www.example.com/test/test.php](http://www.example.com/test/test.php)" :
+若要在 Walled Garden 中仅允许绕过认证访问 “[www.example.com/test](http://www.example.com/test)”，而不允许访问 “[www.example.com/test/test.php](http://www.example.com/test/test.php)”：
 
 ```
 /ip/hotspot/walled-garden
@@ -320,25 +320,25 @@ add dst-host=:^www.example.com path=":/test\$"
 
 ## HotSpot walled-garden ip
 
-To bypass HotSpot authentication for other protocols and different src/dst addresses (or address-lists). Used for different services (Winbox, SSH, Telnet, SIP, etc.)
+为其他协议以及不同的源/目标地址（或地址列表）绕过 HotSpot 认证。用于不同的服务（Winbox、SSH、Telnet、SIP 等）。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **action** (*accept \|drop\|reject*; Default: **allow**) | Action to perform, when the packet matches the rule<ul><li><strong>allow</strong> - allow access to the opened service without authorization</li><li><strong>drop</strong> - the authorization is required to access the service</li><li><strong>reject</strong> - the authorization is required to access the service, when the service is accessed, an ICMP reject message host-unreachable will be generated</li></ul> |
-| **server** (*string*; Default: ) | Name of the HotSpot server, rule is applied to. |
-| **src-address** (*IP*; Default: ) | Source address of the user, usually the IP address of the HotSpot client |
-| **dst-address** (*IP*; Default: ) | Destination IP address, the IP address of the WEB-server. Ignored if **dst-host** is already specified. |
-| **src-address-list** (*string*; Default: ) | Source address list name |
-| **dst-address-list** (*string*; Default: ) | Destination address list. Ignored if **dst-host** is already specified. |
-| **dst-host** (*string*; Default: ) | Domain name of the destination web-server. When this parameter is specified, a dynamic entry is added to Walled Garden |
-| **dst-port** (*integer*; Default: ) | TCP port number, client sends request to |
-| **protocol** (*integer \| string*; Default: ) | IP protocol |
+| **action** (*accept \|drop\|reject*; Default: **allow**) | 当数据包匹配规则时执行的操作<ul><li><strong>allow</strong> - 允许无需授权访问已开放的服务</li><li><strong>drop</strong> - 需要授权才能访问该服务</li><li><strong>reject</strong> - 需要授权才能访问该服务；访问该服务时，将生成 ICMP 拒绝消息 host-unreachable</li></ul> |
+| **server** (*string*; Default: ) | HotSpot 服务器的名称，规则将应用于该服务器。 |
+| **src-address** (*IP*; Default: ) | 用户的源地址，通常是 HotSpot 客户端的 IP 地址 |
+| **dst-address** (*IP*; Default: ) | 目标 IP 地址，即 Web 服务器的 IP 地址。如果已指定 **dst-host**，则忽略此项。 |
+| **src-address-list** (*string*; Default: ) | 源地址列表名称 |
+| **dst-address-list** (*string*; Default: ) | 目标地址列表。如果已指定 **dst-host**，则忽略此项。 |
+| **dst-host** (*string*; Default: ) | 目标 Web 服务器的域名。指定此参数后，会向 Walled Garden 添加一条动态条目 |
+| **dst-port** (*integer*; Default: ) | 客户端向其发送请求的 TCP 端口号 |
+| **protocol** (*integer \| string*; Default: ) | IP 协议 |
 
-## IP Binding
+## IP 绑定 {#ip-binding}
 
-**Sub-menu:** `/ip/hotspot/ip-binding`
+**子菜单：** `/ip/hotspot/ip-binding`
 
-IP-Binding HotSpot menu allows the setup of static One-to-One NAT translations, allows bypassing specific HotSpot clients without any authentication, and also allows blocking specific hosts and subnets from the HotSpot network
+HotSpot 的 IP-Binding 菜单可用于设置静态一对一 NAT 转换，可使特定 HotSpot 客户端无需任何认证即可直接通过，还可阻止特定主机和子网接入 HotSpot 网络
 
 | Property | Description |
 | :-- | :-- |

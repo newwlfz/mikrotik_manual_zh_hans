@@ -7,7 +7,7 @@ tags:
   - 'radius'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/ppp-aaa
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T10:12:59.177Z"
+translated_at: "2026-12-14T11:29:00.716Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -31,49 +31,49 @@ PPP 配置文件用于为存储在 `/ppp/secret` 子菜单下的用户接入记�
 
 ### 属性 {#properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address-list** (*string*; Default: ) | [Address list](/docs/firewall-and-quality-of-service/firewall/address-lists)  name to which ppp assigned (on server) or received (on client) address will be added. |
-| **remote-ipv6-prefix-reuse** (*no \| yes*; Default: **no**) | If "remote-ipv6-prefix-pool" is specified and includes a single "/64" prefix, then prefix can be used only for a single PPP client for RADVD configuration. When this option is set to value "yes", the same prefix can be reused among all the clients using this PPP profile. |
-| **bridge** (*string*; Default: ) | Name of the  [bridge](/docs/bridging-and-switching)  interface to which the ppp interface will be added as a slave port. Both tunnel endpoints (server and client) must be in the bridge to make this work, see more details in the bridging manual. |
-| **bridge-horizon** (*integer 0..429496729*; Default: ) | Used split-horizon value for the dynamically created bridge port. Can be used to prevent bridging loops and isolate traffic. Set the same value for a group of ports, to prevent them from sending data to ports with the same horizon value. |
-| **bridge-learning** (*default \| no \| yes*; Default: **default**) | Changes MAC learning behavior on the dynamically created bridge port:<ul><li>yes - enables MAC learning</li><li>no - disables MAC learning</li><li>default - derive this value from the interface default profile; same as yes if this is the interface default profile</li></ul> |
-| **bridge-path-cost** (*integer 1..200000000*; Default: ) | Used path cost for the dynamically created bridge port, used by STP/RSTP to determine the best path, used by MSTR to determine the best path between regions. This property has no effect when a bridge protocol-mode is set to none. |
-| **bridge-port-priority** (*integer 0..240*; Default: ) | Used priority for the dynamically created bridge port, used by STP/RSTP to determine the root port, used by MSTP to determine the root port between regions. This property has no effect when a bridge protocol-mode is set to none. |
-| **bridge-port-vid** (*integer 1..4094*; Default: **1**) | Used to assign PVID parameter for dynamically created interface. This property only has an effect when bridge vlan-filtering is set to yes. |
-| **bridge-port-trusted**(*no \| yes*;Default: **no**) | Used to set the dynamically created interface as DHCP trusted. |
-| **change-tcp-mss** (*yes \| no \| default*; Default: **no**) | Modifies connection MSS settings (applies only for IPv4):<ul><li>yes - adjust connection MSS value</li><li>no - do not adjust connection MSS value</li><li>default - derive this value from the interface default profile; same as no if this is the interface default profile</li></ul> |
-| **comment** (*string*; Default: ) | Profile comment |
-| **dhcpv6-lease-time** (*string*; Default: ) | Lease time can be set starting from 7.20ab202, by default the time is set to 1d. |
-| **dhcpv6-pd-pool** (*string*; Default: ) | Name of the  [IPv6 pool](/docs/cli-reference/ipv6/pool)  which will be used by dynamically created  [DHCPv6 server](/docs/network-management/dhcp/dhcpv6-server)  when client connects.  [`Read more >>`](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp) |
-| **dhcpv6-use-radius** (*no \| yes*; Default: **no**) | Specifies value for "use-radius" option selected for dynamically generated DHCPv6 PD servers. |
-| **dns-server** (*IP*; Default: ) | IP address of the DNS server that is supplied to PPP clients |
-| **idle-timeout** (*time*; Default: ) | Specifies the amount of time after which the link will be terminated if there is no activity present. Timeout is not set by default |
-| **incoming-filter** (*string*; Default: ) | Firewall chain name for incoming packets. The specified chain gets control of each packet coming from the client. The ppp chain should be manually added and rules with action=jump jump-target=ppp should be added to other relevant chains for this feature to work. For more information look at the Examples section. |
-| **insert-queue-before** (*bottom \| first \| queue name* ; Default: ) | Inserts new queue as the last, first, or before a specified queue |
-| **interface-list** (*interface list name*; Default: ) | Specifies interface list to which profile interfaces will be added |
-| **local-address** (*IP address \| pool*; Default: ) | Tunnel address or name of the  [pool](/docs/cli-reference/ip/pool) from which the address is assigned to ppp interface locally |
-| **name** (*string*; Default: ) | PPP profile name |
-| **on-up** (*script*; Default: ) | Execute script on the user login-event. These are available variables that are accessible for the event script:<ul><li>user</li><li>local-address</li><li>remote-address</li><li>caller-id</li><li>called-id</li><li>interface</li></ul> The <em>interface</em> variable will return interface id value, not interface name. |
-| **on-down** (*script*; Default: ) | Execute script on the user logging off. See ***on-up*** for more details |
-| **only-one** (*yes \| no \| default*; Default: **default**) | Defines whether a user is allowed to have more than one ppp session at a time<ul><li>yes - a user is not allowed to have more than one ppp session at a time</li><li>no - the user is allowed to have more than one ppp session at a time</li><li>default - derive this value from the interface default profile; same as no if this is the interface default profile</li></ul> |
-| **outgoing-filter** (*string*; Default: ) | Firewall chain name for outgoing packets. The specified chain gets control for each packet going to the client. The PPP chain should be manually added and rules with action=jump jump-target=ppp should be added to other relevant chains for this feature to work. For more information look at the Examples section. |
-| **parent-queue** (*none* \| *queue name*; Default: ) | Specifies parent queue |
-| **queue-type** (*default \| ethernet-default \| wireless-default \| synchronous-default \|* *hotspot-default \| pcq-upload-default \| pcq-download-default \| only-hardware-queue \| multi-queue-ethernet-default \| default-small \| custom queue type name* ; Default: ) | Specifies queue type. Starting from 7.19 it is possible to specify queue type for rx/tx separately for clients "upload" and "download". Use / to configure separate queue type, first is rx queue type, and then tx queue type. |
-| **rate-limit** (*string*; Default: ) | Rate limitation in the form of **rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]]** from the point of view of the router (so "rx" is client upload, and "tx" is client download). All rates are measured in bits per second, unless followed by an optional 'k' suffix (kilobits per second) or 'M' suffix (megabits per second). If tx-rate is not specified, rx-rate serves as tx-rate too. The same applies to tx-burst-rate, tx-burst-threshold and tx-burst-time. If both rx-burst-threshold and tx-burst-threshold are not specified (but burst-rate is specified), rx-rate and tx-rate are used as burst thresholds. If both rx-burst-time and tx-burst-time are not specified, 1s is used as default. Priority takes values 1..8, where 1 implies the highest priority, but 8 - the lowest. If rx-rate-min and tx-rate-min are not specified rx-rate and tx-rate values are used. The rx-rate-min and tx-rate-min values can not exceed rx-rate and tx-rate values. |
-| **remote-address** (*IP*; Default: ) | Tunnel address or name of the  [pool](/docs/cli-reference/ip/pool)  from which address is assigned to the remote ppp interface. |
-| **remote-ipv6-prefix-pool** (*string \| none*; Default: **none**) | Assign a prefix from the IPv6 pool to the client and install the corresponding IPv6 route. |
-| **session-timeout** (*time*; Default: ) | Maximum time the connection can stay up. By default, no time limit is set. |
-| **use-compression** (*yes \| no \| default*; Default: **default**) | Specifies whether to use data compression or not.<ul><li>yes - enable data compression</li><li>no - disable data compression</li><li>default - derive this value from the interface default profile; same as no if this is the interface default profile</li></ul>This setting does not affect OVPN tunnels. |
-| **use-encryption** (*yes \| no \| default \| require*; Default: **default**) | Specifies whether to use data encryption or not.<ul><li>yes - enable data encryption</li><li>no - disable data encryption</li><li>default - derive this value from the interface default profile; same as no if this is the interface default profile</li><li>require - explicitly requires encryption</li></ul>This setting does not work on OVPN and SSTP tunnels. |
-| **use-ipv6** (*yes \| no \| default \| require*; Default: **default**) | Specifies whether to allow IPv6. By default, it is enabled if IPv6 package is installed.<ul><li>yes - enable IPv6 support</li><li>no - disable IPv6 support</li><li>default - derive this value from the interface default profile; same as no if this is the interface default profile</li><li>require - explicitly requires IPv6 support</li></ul> |
-| **use-mpls** (*yes \| no \| default \| require*; Default: **default**) | Specifies whether to allow MPLS over PPP.<ul><li>yes - enable MPLS support</li><li>no - disable MPLS support</li><li>default - derive this value from the interface default profile; same as no if this is the interface default profile</li><li>require - explicitly requires MPLS support</li></ul> |
-| **use-upnp** (*yes \| no \| default*; Default: **default**) | Specifies whether to allow UPnP:<ul><li>yes - enable UPnP.</li><li>no - disable UPnP.</li><li>default - derive this value from the interface default profile; same as no if this is the interface default profile.</li></ul> |
-| **wins-server** (*IP address*; Default: ) | IP address of the WINS server to supply to Windows clients |
+| **address-list** (*string*; Default: ) | [Address list](/docs/firewall-and-quality-of-service/firewall/address-lists) 名称，ppp 分配的地址（在服务器上）或接收的地址（在客户端上）将添加到该地址列表。 |
+| **remote-ipv6-prefix-reuse** (*no \| yes*; Default: **no**) | 如果指定了“remote-ipv6-prefix-pool”并且其中包含单个“/64”前缀，则该前缀只能用于单个 PPP 客户端进行 RADVD 配置。当此选项设置为“yes”时，同一前缀可在此 PPP 配置文件的所有客户端之间复用。 |
+| **bridge** (*string*; Default: ) | [网桥](/docs/bridging-and-switching) 接口的名称，ppp 接口将作为从端口添加到该网桥。隧道两端（服务器和客户端）都必须位于该网桥中才能正常工作，详情请参阅网桥手册。 |
+| **bridge-horizon** (*integer 0..429496729*; Default: ) | 用于动态创建的网桥端口的 split-horizon 值。可用于防止网桥环路并隔离流量。为一组端口设置相同的值，以防止它们向具有相同 horizon 值的端口发送数据。 |
+| **bridge-learning** (*default \| no \| yes*; Default: **default**) | 更改动态创建的网桥端口上的 MAC 学习行为：<ul><li>yes - 启用 MAC 学习</li><li>no - 禁用 MAC 学习</li><li>default - 从接口默认配置文件中派生此值；如果这是接口默认配置文件，则与 yes 相同</li></ul> |
+| **bridge-path-cost** (*integer 1..200000000*; Default: ) | 用于动态创建的网桥端口的路径开销，STP/RSTP 用它确定最佳路径，MSTR 用它确定区域之间的最佳路径。当网桥的 protocol-mode 设置为 none 时，此属性无效。 |
+| **bridge-port-priority** (*integer 0..240*; Default: ) | 用于动态创建的网桥端口的优先级，STP/RSTP 用它确定根端口，MSTP 用它确定区域之间的根端口。当网桥的 protocol-mode 设置为 none 时，此属性无效。 |
+| **bridge-port-vid** (*integer 1..4094*; Default: **1**) | 用于为动态创建的接口分配 PVID 参数。仅当网桥的 vlan-filtering 设置为 yes 时，此属性才生效。 |
+| **bridge-port-trusted**(*no \| yes*;Default: **no**) | 用于将动态创建的接口设置为 DHCP 受信任接口。 |
+| **change-tcp-mss** (*yes \| no \| default*; Default: **no**) | 修改连接的 MSS 设置（仅适用于 IPv4）：<ul><li>yes - 调整连接的 MSS 值</li><li>no - 不调整连接的 MSS 值</li><li>default - 从接口默认配置文件中派生此值；如果这是接口默认配置文件，则与 no 相同</li></ul> |
+| **comment** (*string*; Default: ) | 配置文件注释 |
+| **dhcpv6-lease-time** (*string*; Default: ) | 租约时间可从 7.20ab202 起设置，默认时间为 1d。 |
+| **dhcpv6-pd-pool** (*string*; Default: ) | [IPv6 pool](/docs/cli-reference/ipv6/pool) 的名称，客户端连接时动态创建的 [DHCPv6 server](/docs/network-management/dhcp/dhcpv6-server) 将使用该地址池。 [`Read more >>`](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp) |
+| **dhcpv6-use-radius** (*no \| yes*; Default: **no**) | 指定为动态生成的 DHCPv6 PD 服务器所选的“use-radius”选项的值。 |
+| **dns-server** (*IP*; Default: ) | 提供给 PPP 客户端的 DNS 服务器的 IP 地址 |
+| **idle-timeout** (*time*; Default: ) | 指定在无活动的情况下，经过多长时间后终止链路。默认不设置超时 |
+| **incoming-filter** (*string*; Default: ) | 用于入站数据包的防火墙链名称。指定的链将控制来自客户端的每个数据包。应手动添加 ppp 链，并将 action=jump jump-target=ppp 的规则添加到其他相关链，此功能才能生效。详情请参阅“示例”部分。 |
+| **insert-queue-before** (*bottom \| first \| queue name* ; Default: ) | 将新队列插入为最后一个、第一个，或插入到指定队列之前 |
+| **interface-list** (*interface list name*; Default: ) | 指定要将配置文件接口添加到的接口列表 |
+| **local-address** (*IP address \| pool*; Default: ) | 隧道地址，或 [pool](/docs/cli-reference/ip/pool) 的名称，将从中为本地 ppp 接口分配地址 |
+| **name** (*string*; Default: ) | PPP 配置文件名称 |
+| **on-up** (*script*; Default: ) | 在用户登录事件时执行脚本。以下变量可供事件脚本访问：<ul><li>user</li><li>local-address</li><li>remote-address</li><li>caller-id</li><li>called-id</li><li>interface</li></ul> <em>interface</em> 变量将返回接口 ID 值，而不是接口名称。 |
+| **on-down** (*script*; Default: ) | 在用户注销时执行脚本。详情请参阅 ***on-up*** |
+| **only-one** (*yes \| no \| default*; Default: **default**) | 定义是否允许用户同时拥有多个 ppp 会话<ul><li>yes - 不允许用户同时拥有多个 ppp 会话</li><li>no - 允许用户同时拥有多个 ppp 会话</li><li>default - 从接口默认配置文件中派生此值；如果这是接口默认配置文件，则与 no 相同</li></ul> |
+| **outgoing-filter** (*string*; Default: ) | 用于出站数据包的防火墙链名称。指定的链将控制发往客户端的每个数据包。应手动添加 PPP 链，并将 action=jump jump-target=ppp 的规则添加到其他相关链，此功能才能生效。详情请参阅“示例”部分。 |
+| **parent-queue** (*none* \| *queue name*; Default: ) | 指定父队列 |
+| **queue-type** (*default \| ethernet-default \| wireless-default \| synchronous-default \|* *hotspot-default \| pcq-upload-default \| pcq-download-default \| only-hardware-queue \| multi-queue-ethernet-default \| default-small \| custom queue type name* ; Default: ) | 指定队列类型。从 7.19 起，可以为客户端的“upload”和“download”分别指定 rx/tx 队列类型。使用 / 配置单独的队列类型，第一个是 rx 队列类型，然后是 tx 队列类型。 |
+| **rate-limit** (*string*; Default: ) | 以 **rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]]** 形式表示的速率限制，从路由器的角度而言（因此“rx”是客户端上传，“tx”是客户端下载）。所有速率均以比特每秒为单位，除非带有可选的 'k' 后缀（千比特每秒）或 'M' 后缀（兆比特每秒）。如果未指定 tx-rate，则 rx-rate 也用作 tx-rate。这同样适用于 tx-burst-rate、tx-burst-threshold 和 tx-burst-time。如果 rx-burst-threshold 和 tx-burst-threshold 均未指定（但指定了 burst-rate），则使用 rx-rate 和 tx-rate 作为突发阈值。如果 rx-burst-time 和 tx-burst-time 均未指定，则默认使用 1s。Priority 取值为 1..8，其中 1 表示最高优先级，8 表示最低优先级。如果未指定 rx-rate-min 和 tx-rate-min，则使用 rx-rate 和 tx-rate 的值。rx-rate-min 和 tx-rate-min 的值不能超过 rx-rate 和 tx-rate 的值。 |
+| **remote-address** (*IP*; Default: ) | 隧道地址，或 [pool](/docs/cli-reference/ip/pool) 的名称，将从中为远程 ppp 接口分配地址。 |
+| **remote-ipv6-prefix-pool** (*string \| none*; Default: **none**) | 从 IPv6 地址池向客户端分配前缀，并安装相应的 IPv6 路由。 |
+| **session-timeout** (*time*; Default: ) | 连接可以保持的最长时间。默认不设置时间限制。 |
+| **use-compression** (*yes \| no \| default*; Default: **default**) | 指定是否使用数据压缩。<ul><li>yes - 启用数据压缩</li><li>no - 禁用数据压缩</li><li>default - 从接口默认配置文件中派生此值；如果这是接口默认配置文件，则与 no 相同</li></ul>此设置不影响 OVPN 隧道。 |
+| **use-encryption** (*yes \| no \| default \| require*; Default: **default**) | 指定是否使用数据加密。<ul><li>yes - 启用数据加密</li><li>no - 禁用数据加密</li><li>default - 从接口默认配置文件中派生此值；如果这是接口默认配置文件，则与 no 相同</li><li>require - 显式要求加密</li></ul>此设置对 OVPN 和 SSTP 隧道无效。 |
+| **use-ipv6** (*yes \| no \| default \| require*; Default: **default**) | 指定是否允许 IPv6。默认情况下，如果安装了 IPv6 软件包，则启用。<ul><li>yes - 启用 IPv6 支持</li><li>no - 禁用 IPv6 支持</li><li>default - 从接口默认配置文件中派生此值；如果这是接口默认配置文件，则与 no 相同</li><li>require - 显式要求 IPv6 支持</li></ul> |
+| **use-mpls** (*yes \| no \| default \| require*; Default: **default**) | 指定是否允许在 PPP 上使用 MPLS。<ul><li>yes - 启用 MPLS 支持</li><li>no - 禁用 MPLS 支持</li><li>default - 从接口默认配置文件中派生此值；如果这是接口默认配置文件，则与 no 相同</li><li>require - 显式要求 MPLS 支持</li></ul> |
+| **use-upnp** (*yes \| no \| default*; Default: **default**) | 指定是否允许 UPnP：<ul><li>yes - 启用 UPnP。</li><li>no - 禁用 UPnP。</li><li>default - 从接口默认配置文件中派生此值；如果这是接口默认配置文件，则与 no 相同。</li></ul> |
+| **wins-server** (*IP address*; Default: ) | 提供给 Windows 客户端的 WINS 服务器的 IP 地址 |
 
-### Notes
+### 备注 {#notes}
 
-The two default profiles cannot be removed:
+两个默认配置无法删除：
 
 ```ros
 [admin@rb13] /ppp/profile> print
@@ -85,19 +85,19 @@ Flags: * - default
 [admin@rb13] /ppp/profile>
 ```
 
-*incoming-filter* and *outgoing-filter* arguments add dynamic jump rules to chain *ppp*, where the jump-target argument will be equal to the *incoming-filter* or *outgoing-filter* argument in the profile. Therefore, chain *ppp* should be manually added before changing these arguments.
+*incoming-filter* 和 *outgoing-filter* 参数会向链 *ppp* 添加动态跳转规则，其中 jump-target 参数将等于配置文件中的 *incoming-filter* 或 *outgoing-filter* 参数。因此，在更改这些参数之前，应手动添加链 *ppp*。
 
-Only-one parameter is ignored if RADIUS authentication is used.
+如果使用 RADIUS 认证，则忽略 only-one 参数。
 
-PPP tunnels use LCP protocol for MTU negotiation, it happens right when connection is established. Framed MTU attribute is not supported, as it is sent only after authentication with Radius.
+PPP 隧道使用 LCP 协议进行 MTU 协商，该过程在连接建立时立即发生。不支持 Framed MTU 属性，因为它仅在通过 Radius 认证后才发送。
 
-## User Database
+## 用户数据库 {#user-database}
 
-**Sub-menu:** `/ppp/secret`
+**子菜单：** `/ppp/secret`
 
-PPP User Database stores PPP user access records with PPP user profile assigned to each user.
+PPP 用户数据库存储 PPP 用户的访问记录，并为每个用户分配 PPP 用户配置文件。
 
-## Properties {#properties-1}
+## 属性 {#properties-1}
 
 | Property | Description |
 | :-- | :-- |
