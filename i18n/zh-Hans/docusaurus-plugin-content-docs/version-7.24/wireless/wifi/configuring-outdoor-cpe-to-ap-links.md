@@ -1,15 +1,16 @@
 ---
-title: "Configuring outdoor CPE to AP links"
-description: 'Guide for configuring outdoor CPE-to-AP Wi-Fi links using MikroTik RouterOS''s `wifi-qcom` package, covering frequency selection, country regulations, AP mode setup, security, and distance considerations for long-range connections.'
+title: "配置室外 CPE 至 AP 链路"
+description: "本指南介绍如何使用 MikroTik RouterOS 的 `wifi-qcom` 软件包配置室外 CPE 到 AP 的 Wi-Fi 链路，涵盖频率选择、国家/地区法规、AP 模式设置、安全性以及远距离连接的距离考量。"
 tags:
   - 'wifi'
   - 'ap-configuration'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi/configuring-outdoor-cpe-to-ap-links
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T07:11:48.711Z"
+translated_at: "2026-12-14T07:39:57.582Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "配置室外 CPE 至 AP 链路"
 ---
 
 **软件包：** `wifi-qcom`
@@ -94,78 +95,78 @@ set [ find default-name=wifi1 ] channel.frequency=5500 configuration.country=Lat
 
 #### Scenario #2
 
-In case you want to have the AP itself act as a DHCP-server for stations:
+如果希望由 AP 自身为站点充当 DHCP 服务器：
 
 ![](/img/9114f213f2546935.webp)
 
-1. Configure an ethernet port as an uplink/WAN port, i.e. set up a [DHCP-client](/docs/network-management/dhcp#dhcp-client) or [static IP](/docs/getting-started/networking-fundamentals#address-configuration) for the ethernet interface, set up a default [route](/docs/user-guides/routing-and-networking-protocols/routing-decision) and categorize the port as a "WAN" port in the [interface list](/docs/system-information-and-utilities/interface-lists) settings.
-2. Set up a [DHCP-server](/docs/network-management/dhcp#dhcp-server) on top of the WiFi interface (or on top of the bridge, which WiFi port is a part of) and add a respective  [IP address](/docs/getting-started/networking-fundamentals#address-configuration) to that interface.
+1. 将以太网端口配置为上行链路/WAN 端口，即为以太网接口设置 [DHCP-client](/docs/network-management/dhcp#dhcp-client) 或 [静态 IP](/docs/getting-started/networking-fundamentals#address-configuration)，设置默认[路由](/docs/user-guides/routing-and-networking-protocols/routing-decision)，并在 [interface list](/docs/system-information-and-utilities/interface-lists) 设置中将该端口归类为“WAN”端口。
+2. 在 WiFi 接口（或 WiFi 端口所属的网桥）上设置 [DHCP-server](/docs/network-management/dhcp#dhcp-server)，并为该接口添加相应的 [IP 地址](/docs/getting-started/networking-fundamentals#address-configuration)。
 
-## Station setup
+## 站点设置 {#station-setup}
 
-### WiFi interface configuration {#wifi-interface-configuration-1}
+### WiFi 接口配置 {#wifi-interface-configuration-1}
 
-To configure station mode, run the command:
+配置 station 模式时，请运行以下命令：
 
 ```ros
 /interface/wifi
 set [ find default-name=wifi1 ] channel.frequency=5500 configuration.country=Latvia .mode=station .ssid=input_your_SSID_here security.authentication-types=wpa2-psk .passphrase=input_your_password_here
 ```
 
-- `channel.frequency` → selects a frequency channel, which the AP uses. You can skip this if you want to use "automatic" channel selection.
-- `configuration.country` → applies the country profile, so that the device follows output power regulations.
-- `.mode=station` → sets the WiFi interface to operate in "station" mode.
-- `.ssid=input_your_SSID_here` → input the SSID name that the AP is broadcasting.
-- `security.authentication-types=wpa2-psk` → specifies which authentication types to support.
-- `.passphrase=input_your_password_here` → set the password which the AP expects.
+- `channel.frequency` → 选择 AP 使用的频率信道。如果希望使用“automatic”信道选择，可以跳过此项。
+- `configuration.country` → 应用国家配置，使设备遵循发射功率法规。
+- `.mode=station` → 将 WiFi 接口设置为在“station”模式下运行。
+- `.ssid=input_your_SSID_here` → 输入 AP 正在广播的 SSID 名称。
+- `security.authentication-types=wpa2-psk` → 指定要支持的认证类型。
+- `.passphrase=input_your_password_here` → 设置 AP 要求的密码。
 
 :::warning
-There is a "distance" parameter that you have to configure additionally if your link is longer than 2km. This parameter does not work for `wifi-qcom-ac` drivers.
+如果链路长度超过 2km，则还必须额外配置“distance”参数。该参数对 `wifi-qcom-ac` 驱动程序无效。
 :::
 
-- `configuration.distance=distance_in_km` → Sets maximum link distance in kilometers. The value should reflect the distance to the AP or station that is furthest from the device. An unconfigured value allows usage of 2 km links.
+- `configuration.distance=distance_in_km` → 设置最大链路距离，单位为千米。该值应反映设备到最远 AP 或 station 的距离。未配置该值时，可使用 2 km 的链路。
 
-### Other settings to consider {#other-settings-to-consider-1}
+### 其他需要考虑的设置 {#other-settings-to-consider-1}
 
 #### Scenario #1
 
-Scenario where station's WiFi interface is categorized as a "WAN" interface, which allows station's clients to stay hidden behind [NAT](/docs/firewall-and-quality-of-service/firewall/nat). This is a factory configuration applied to most CPE devices.
+场景：将 Station 的 WiFi 接口归类为“WAN”接口，从而使 Station 的客户端隐藏在 [NAT](/docs/firewall-and-quality-of-service/firewall/nat) 之后。这是应用于大多数 CPE 设备的出厂配置。
 
-An example of such a topology:
+此类拓扑的示例：
 
 ![](/img/f962c200f2e841f3.webp)
 
-This type of setup requires the CPE to have:
+这种部署要求 CPE 具备：
 
-1. The WiFi interface categorized as "WAN" port in the [interface list members](/docs/system-information-and-utilities/interface-lists) menu.
-2. a [DHCP-server](/docs/network-management/dhcp#dhcp-server) running on the "other/ethernet" interfaces (it is suggested to ensure that AP's DHCP server and Station's DHCP server networks do not use the same subnet, as it can lead to layer3/routing issues).
-3. a [DHCP-client](/docs/network-management/dhcp#dhcp-client) or a [static IP](/docs/getting-started/networking-fundamentals#address-configuration) applied to the WiFi interface and a [default route](/docs/user-guides/routing-and-networking-protocols/routing-decision) configured.
-4. [`mode=station`](/docs/wireless/user-guides/wireless-station-modes#mode-station) configured in the WiFi settings.
+1. 在 [interface list members](/docs/system-information-and-utilities/interface-lists) 菜单中，将 WiFi 接口归类为“WAN”端口。
+2. 在“other/ethernet”接口上运行 [DHCP-server](/docs/network-management/dhcp#dhcp-server)（建议确保 AP 的 DHCP server 与 Station 的 DHCP server 网络不使用同一子网，否则可能导致三层/路由问题）。
+3. 为 WiFi 接口配置 [DHCP-client](/docs/network-management/dhcp#dhcp-client) 或 [静态 IP](/docs/getting-started/networking-fundamentals#address-configuration)，并配置[默认路由](/docs/user-guides/routing-and-networking-protocols/routing-decision)。
+4. 在 WiFi 设置中配置 [`mode=station`](/docs/wireless/user-guides/wireless-station-modes#mode-station)。
 
 #### Scenario #2
 
-Scenario where you can bridge station's ports, so that the CPE itself and all CPE's clients obtain DHCP addresses from the AP.
+在该场景中，可以桥接 station 的端口，从而使 CPE 本身以及 CPE 的所有客户端都从 AP 获取 DHCP 地址。
 
-An example of such a topology:
+此类拓扑的示例如下：
 
 ![](/img/3ede6b8ead1ad35b.webp)
 
-This type of setup requires the CPE to have:
+此类设置要求 CPE 满足以下条件：
 
-1. All ports (WiFi and Ethernet) are added into the same [bridge interface](/docs/bridging-and-switching#example).
-2. The bridge is categorized as a "LAN" interface in the [interface list members](/docs/system-information-and-utilities/interface-lists) menu.
-3. A [DHCP-server](/docs/network-management/dhcp#dhcp-server) is disabled.
-4. A [DHCP-client](/docs/network-management/dhcp#dhcp-client) or a [static IP](/docs/getting-started/networking-fundamentals#address-configuration) is applied to the bridge interface.
-5. [`mode=station-bridge`](/docs/wireless/user-guides/wireless-station-modes#mode-station-bridge) is configured in the WiFi settings:
+1. 将所有端口（WiFi 和 Ethernet）加入同一个[网桥接口](/docs/bridging-and-switching#example)。
+2. 在[接口列表成员](/docs/system-information-and-utilities/interface-lists)菜单中，将网桥归类为“LAN”接口。
+3. 禁用 [DHCP-server](/docs/network-management/dhcp#dhcp-server)。
+4. 在网桥接口上应用 [DHCP-client](/docs/network-management/dhcp#dhcp-client) 或 [静态 IP](/docs/getting-started/networking-fundamentals#address-configuration)。
+5. 在 WiFi 设置中配置 [`mode=station-bridge`](/docs/wireless/user-guides/wireless-station-modes#mode-station-bridge)：
 
 ```ros
 /interface/wifi
 set [ find default-name=wifi1 ] configuration.mode=station-bridge
 ```
 
-## Verification
+## 验证 {#verification}
 
-On a successful connection, both the AP and the Station should display a new entry in the "Registration" table:
+连接成功后，AP 和 Station 均应在“Registration”表中显示一条新条目：
 
 ```ros
 /interface/wifi/registration-table/print
@@ -175,7 +176,7 @@ Columns: INTERFACE, SSID, MAC-ADDRESS, UPTIME, LAST-ACTIVITY, SIGNAL, AUTH-TYPE,
 0 A wifi1      input_SSID  XX:YY:ZZ:AA:30:6E  6h24m21s  0ms            -72     wpa2-psk   5ghz-ax
 ```
 
-You can also check, via the CPE, whether it properly sees/recognizes the AP using the "scan" command:
+还可通过 CPE 使用“scan”命令检查其是否能正确发现/识别 AP：
 
 ```ros
 /interface/wifi/scan [find where name=wifi1]

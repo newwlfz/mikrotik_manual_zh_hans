@@ -534,6 +534,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "W60G",
+   "original": "W60G",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Wake on LAN",
    "original": "Wake on LAN",
    "reason": "model-kept-proper-noun"
@@ -546,6 +551,16 @@
   {
    "key": "WebFig",
    "original": "WebFig",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Wi-Fi 5(802.11ac)",
+   "original": "Wi-Fi 5(802.11ac)",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "WiFi CAPsMAN",
+   "original": "WiFi CAPsMAN",
    "reason": "model-kept-proper-noun"
   },
   {

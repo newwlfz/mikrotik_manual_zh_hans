@@ -1,13 +1,13 @@
 ---
 title: "WiFi CAPsMAN"
-description: 'WiFi CAPsMAN (Controlled Access Point system Manager) for the wifi-qcom / wifi-qcom-ac packages centralizes management of multiple WiFi access points. Covers CAP discovery, radio provisioning, datapath/forwarding modes, VLAN and OWE examples, and the CAPsMAN/CAP/provisioning property reference.'
+description: "用于 wifi-qcom / wifi-qcom-ac 软件包的 WiFi CAPsMAN（受控接入点系统管理器）可集中管理多个 WiFi 接入点。内容涵盖 CAP 发现、射频配置、datapath/转发模式、VLAN 和 OWE 示例，以及 CAPsMAN/CAP/provisioning 属性参考。"
 tags:
   - 'wifi'
   - 'caps-man'
   - 'capsman'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi/capsman
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T07:11:48.711Z"
+translated_at: "2026-12-14T07:39:57.582Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -84,17 +84,17 @@ Datapath 设置控制与数据转发相关的方面。在 CAPsMAN 上，datapath
 - CAPsMAN 转发模式（`traffic-processing=on-capsman`），CAP 将无线接收到的所有数据发送给 CAPsMAN，并且仅发送从 CAPsMAN 接收到的无线数据。
 
 :::info
-CAPsMAN forwarding is only possible starting with **7.21beta2** version. **On older versions, only CAP forwarding is supported.**
+从 **7.21beta2** 版本开始，才支持 CAPsMAN 转发。**在旧版本中，仅支持 CAP 转发。**
 
-CAPsMAN forwarding is not supported by **wifi-qcom-ac** devices (wifi-qcom-ac drivers only **support** **local forwarding**).
+**wifi-qcom-ac** 设备不支持 CAPsMAN 转发（wifi-qcom-ac 驱动仅**支持** **本地转发**）。
 :::
 
-### CAPsMAN - CAP simple configuration example
+### CAPsMAN - CAP 简单配置示例 {#capsman---cap-simple-configuration-example}
 
-CAPsMAN in WiFi uses the same menu as a regular WiFi interface, meaning when you pass configuration to CAPs, you have to use the same configuration, security, channel configuration, etc. as you would for regular WiFi interfaces.
+WiFi 中的 CAPsMAN 与普通 WiFi 接口使用相同的菜单，也就是说，向 CAPs 传递配置时，必须使用与普通 WiFi 接口相同的配置、安全、信道配置等。
 
 :::info
-You can configure sub-configuration menus, directly under `/interface/wifi/configuration` or reference previously created profiles in the main configuration profile
+可直接在 `/interface/wifi/configuration` 下配置子配置菜单，或在主配置文件中引用之前创建的配置文件
 :::
 
 #### CAPsMAN
@@ -132,21 +132,21 @@ set ca-certificate=auto enabled=yes
 ```
 
 :::warning
-If the CAP is hAP ax<sup>2</sup> or hAP ax<sup>3</sup>, it is strongly recommended to enable RSTP in the bridge configuration, on the CAP
+如果 CAP 是 hAP ax<sup>2</sup> 或 hAP ax<sup>3</sup>，强烈建议在 CAP 上的网桥配置中启用 RSTP。
 
-configuration.manager should only be set on the CAP device itself, don't pass it to the CAP or configuration profile that you provision.
+configuration.manager 只应在 CAP 设备本身上设置，请勿将其传递给所下发的 CAP 或配置配置文件。
 :::
 
 :::info
-The interface that should act as CAP needs additional configuration under `/interface/wifi/set wifi1 configuration.manager=`
+应充当 CAP 的接口需要在 `/interface/wifi/set wifi1 configuration.manager=` 下进行额外配置。
 :::
 
-### CAPsMAN - CAP VLAN configuration example
+### CAPsMAN - CAP VLAN 配置示例 {#capsman---cap-vlan-configuration-example}
 
-In this example, we will assign VLAN10 to our main SSID, and will add VLAN20 for the guest network, ether5 from CAPsMAN is connected to CAP.
+本示例中，将 VLAN10 分配给主 SSID，并为访客网络添加 VLAN20；CAPsMAN 上的 ether5 连接到 CAP。
 
 :::info
-CAPs using "wifi-qcom" package can get "vlan-id" via Datapath from CAPsMAN, CAPs using "wifi-qcom-ac" package will need to use the configuration provided at the end of this example.
+使用 “wifi-qcom” 软件包的 CAP 可以通过 CAPsMAN 的 Datapath 获取 “vlan-id”；使用 “wifi-qcom-ac” 软件包的 CAP 则需要使用本示例末尾提供的配置。
 :::
 
 #### CAPsMAN
@@ -199,7 +199,7 @@ add address=192.168.20.0/24 gateway=192.168.20.1
 set name=cAP_Controller
 ```
 
-#### CAP using "wifi-qcom" package
+#### 使用 “wifi-qcom” 软件包的 CAP {#cap-using-wifi-qcom-package}
 
 ```ros
 /interface/bridge
@@ -221,7 +221,7 @@ set discovery-interfaces=bridgeLocal enabled=yes slaves-datapath=capdp
 add interface=bridgeLocal disabled=no
 ```
 
-#### CAP using "wifi-qcom-ac" package
+#### 使用 “wifi-qcom-ac” 软件包的 CAP {#cap-using-wifi-qcom-ac-package}
 
 ```ros
 /interface/bridge
@@ -247,10 +247,10 @@ set discovery-interfaces=bridgeLocal enabled=yes slaves-static=yes
 ```
 
 :::info
-Check the dynamically created interface and assign the PVID to the appropriate one. Make sure not to use `/interface/bridge/port/add bridge=bridgeLocal interface=all`, as this will prevent you from applying PVIDs to wifi interfaces.
+检查动态创建的接口，并将 PVID 分配给相应的接口。请勿使用 `/interface/bridge/port/add bridge=bridgeLocal interface=all`，否则将无法为 wifi 接口应用 PVID。
 :::
 
-Additionally, the configuration below has to be added to the **CAPsMAN configuration**:
+此外，还需将以下配置添加到 **CAPsMAN 配置**中：
 
 ```ros
 /interface/wifi/datapath
@@ -264,12 +264,12 @@ add action=create-dynamic-enabled master-configuration=MAIN_AC slave-configurati
 ```
 
 :::info
-Passing datapaths "MAIN/GUEST" from the start of the example to "wifi-qcom-ac" CAP would be a misconfiguration, make sure to use datapath without "vlan-id" specified to such devices.
+将示例开头的 datapath “MAIN/GUEST” 传给 “wifi-qcom-ac” CAP 会造成配置错误，请确保对此类设备使用未指定 “vlan-id” 的 datapath。
 
-With wifi-qcom-ac drivers, datapath setting on the CAPSMAN is not needed. The example, simply, showcases that "vlan-id" must be omitted.
+使用 wifi-qcom-ac 驱动时，无需在 CAPSMAN 上设置 datapath。该示例只是说明必须省略 “vlan-id”。
 :::
 
-### CAPsMAN - OWE configuration example
+### CAPsMAN - OWE 配置示例 {#capsman---owe-configuration-example}
 
 #### CAPsMAN
 
@@ -292,75 +292,75 @@ set ca-certificate=auto enabled=yes
 /interface/wifi/set wifi1,wifi2 configuration.manager=capsman-or-local
 ```
 
-## Property reference
+## 属性参考 {#property-reference}
 
-### CAPsMAN Global Configuration
+### CAPsMAN 全局配置 {#capsman-global-configuration}
 
-Menu: `/interface/wifi/capsman`
+菜单：`/interface/wifi/capsman`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **ca-certificate** (*auto \| certificate name*) | Device CA certificate, CAPsMAN server requires a certificate, certificate on CAP is optional. |
-| **certificate** (*auto \| certificate name \| none*; Default: **none**) | Device certificate |
-| **enabled** *(no* \| *yes*) | Disable or enable CAPsMAN functionality |
-| **package-path** (*string*) | Folder location for the RouterOS packages. For example, use "/upgrade" to specify the upgrade folder from the files section. If an empty string is set, CAPsMAN can use built-in RouterOS packages. Note that in this case only CAPs with the same architecture as CAPsMAN will be upgraded. |
-| **require-peer-certificate** (*yes \| no; Default: **no**)* | Require all connecting CAPs to have a valid certificate |
-| **upgrade-policy** *(none \| require-same-version \| suggest-same-upgrade; Default: **none**)* | Upgrade policy options <br/><ul><li>none - do not perform upgrade</li><li>require-same-version - CAPsMAN suggests upgrading the CAP RouterOS version and, if it fails, it will not provision the CAP. (Manual provision is still possible)</li><li>suggest-same-version - CAPsMAN suggests upgrading the CAP RouterOS version and if it fails, it will still be provisioned</li></ul> |
-| **interfaces** *(all \| interface name \| none; Default: **all**)* | Interfaces on which CAPsMAN will listen for layer 2 CAP connections |
+| **ca-certificate** (*auto \| certificate name*) | 设备 CA 证书。CAPsMAN 服务器需要证书，CAP 上的证书为可选。 |
+| **certificate** (*auto \| certificate name \| none*; Default: **none**) | 设备证书 |
+| **enabled** *(no* \| *yes*) | 禁用或启用 CAPsMAN 功能 |
+| **package-path** (*string*) | RouterOS 软件包所在的文件夹位置。例如，使用“/upgrade”指定文件区域中的升级文件夹。如果设置为空字符串，CAPsMAN 可以使用 RouterOS 内置软件包。请注意，在这种情况下，只有与 CAPsMAN 架构相同的 CAP 才会升级。 |
+| **require-peer-certificate** (*yes \| no; Default: **no**)* | 要求所有连接的 CAP 均持有有效证书 |
+| **upgrade-policy** *(none \| require-same-version \| suggest-same-upgrade; Default: **none**)* | 升级策略选项 <br/><ul><li>none：不执行升级</li><li>require-same-version：CAPsMAN 建议升级 CAP 的 RouterOS 版本；如果升级失败，则不会配置该 CAP。（仍可手动配置）</li><li>suggest-same-version：CAPsMAN 建议升级 CAP 的 RouterOS 版本；如果升级失败，仍会进行配置</li></ul> |
+| **interfaces** *(all \| interface name \| none; Default: **all**)* | CAPsMAN 用于监听二层 CAP 连接的接口 |
 
-### CAPsMAN Provisioning
+### CAPsMAN 配置 {#capsman-provisioning}
 
-Provisioning rules for matching radios are configured in `/interface/wifi/provisioning/` menu:
+匹配无线射频的配置规则在 `/interface/wifi/provisioning/` 菜单中设置：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **action** (*create-disabled \| create-enabled \| create-dynamic-enabled \| none; Default: **none**)* | Action to take if rule matches are specified by the following settings:<ul><li><strong>create-disabled</strong> - create disabled static interfaces for radio. I.e., the interfaces will be bound to the radio, but the radio will not be operational until the interface is manually enabled;</li><li><strong>create-enabled</strong> - create enabled static interfaces. I.e., the interfaces will be bound to the radio and the radio will be operational;</li><li><strong>create-dynamic-enabled</strong> - create enabled dynamic interfaces. I.e., the interfaces will be bound to the radio, and the radio will be operational;</li><li><strong>none</strong> - do nothing, leaves radio in the non-provisioned state;</li></ul> The basic difference between enabled and dynamic-enabled, is that dynamic interfaces can't be manually edited to override settings and can't be referenced in firewall or other menus, since they will be recreated. In both cases any <code>/interface/wifi/configuration</code> changes will be pushed to CAP automatically. |
-| **comment** (*string*) | Short description of the Provisioning rule |
-| **common-name-regexp** (*string*) | Regular expression to match radios by common name. Each CAP's common name identifier can be found under `/interface/wifi/radio` as value "REMOTE-CAP-NAME" |
-| **supported-bands** (*2ghz-ax \| 2ghz-be \| 2ghz-g \| 2ghz-n \| 5ghz-a \| 5ghz-ac \| 5ghz-ax \| 5ghz-be \| 5ghz-n \| 60ghz-ad \| 6ghz-ax \| 6ghz-be*) | Match radios by supported wireless modes. This parameter accepts one or more bands as a comma-separated list (for example, *supported-bands=5ghz-ac,5ghz-ax*). When multiple bands are specified, the device must support all listed bands for the match to succeed and for the defined configuration to be applied. |
-| **supported-hw-caps** (*beacon-protection \| channel-switch \| hw-protection-mode \| mlo \| qos-qualifier \| sniffer \| spectral*) | Matches radios by their supported additional features, as reported in the *hw-caps* field under `/interface/wifi/radio`. Accepts one or more comma-separated values. A radio must support all listed capabilities to match this provisioning rule. |
-| **identity-regexp** (*string*) | Regular expression to match radios by router identity |
-| **address-ranges** (*IpAddressRange[,IpAddressRanges] max 100x*;) | Match CAPs with IPs within the configured address range. Will only work for CAPs that joined CAPsMAN using IP, not MAC address. |
-| **master-configuration** (*string*) | If **action** specifies to create interfaces, then a new master interface with its configuration set to this configuration profile will be created |
-| **multi-link-mode** (*all \| auto \| disabled \| master; Default: **disabled**)* | Controls MLO (Multi-Link Operation) behavior during provisioning.<ul><li><strong>all</strong> or <strong>auto</strong> - CAPsMAN will automatically assign the provisioned WiFi interfaces as affiliated links of an MLD interface. If a matching MLD interface does not already exist, one will be created using the corresponding configuration. This applies to both master and slave interfaces;</li><li><strong>disabled</strong> - no MLD interface is created or assigned during provisioning;</li><li><strong>master</strong> - same behavior as <strong>all</strong> or <strong>auto</strong>, but only the master interface is added as an affiliated MLD link;</li></ul> |
-| **name-format** (*string*) | Base string to use when constructing names of provisioned interfaces. Each new interface will be created by taking the base string and appending a number to the end of it. A number will only be appended if the string is not unique. <br/> If included in the string, the character sequence <strong>%I</strong> will be replaced by the system identity of the cAP, <strong>%C</strong> will be replaced with the cAP's TLS certificate's Common Name, <strong>%R</strong>, or <strong>%r</strong> for lowercase, will be replaced with the CAP's radio MAC <br/> Default: "cap-wifi" |
-| **slave-name-format** (*string*) | Base string to use when constructing names of virtual interfaces. Each new interface will be created by taking the base string and appending a number to the end of it. A number will only be appended if the string is not unique. <br/> If included in the string, the character sequence <strong>%v</strong> will be replaced with "virtual", the character sequence <strong>%m</strong> will be replaced with the name of the master interface, if included in the string, the character sequence <strong>%I</strong> will be replaced by the system identity of the cAP, <strong>%C</strong> will be replaced with the cAP's TLS certificate's Common Name, <strong>%R</strong>, or <strong>%r</strong> for lowercase, will be replaced with the CAP's radio MAC <br/> Default: "<em>master-interface-name</em>-virtual" |
-| **radio-mac** (*MAC address*) | MAC address of radio to be matched. No default value. |
-| **slave-configurations** (*string*) | If the **action** specifies to create interfaces, then a new slave interface for each configuration profile in this list is created. |
-| **disabled** (*yes* *\| no*) | Specifies if the provision rule is disabled. |
+| **action** (*create-disabled \| create-enabled \| create-dynamic-enabled \| none; Default: **none**)* | 当规则匹配时执行的操作，由以下设置指定：<ul><li><strong>create-disabled</strong> - 为射频创建已禁用的静态接口。即接口将绑定到射频，但在手动启用接口之前，射频不会运行；</li><li><strong>create-enabled</strong> - 创建已启用的静态接口。即接口将绑定到射频，且射频将可工作；</li><li><strong>create-dynamic-enabled</strong> - 创建已启用的动态接口。即接口将绑定到射频，且射频将可工作；</li><li><strong>none</strong> - 不执行任何操作，使射频保持未预配状态；</li></ul> enabled 与 dynamic-enabled 的基本区别在于，动态接口无法手动编辑以覆盖设置，也无法在防火墙或其他菜单中引用，因为它们会被重新创建。无论哪种情况，任何 <code>/interface/wifi/configuration</code> 的更改都会自动推送到 CAP。 |
+| **comment** (*string*) | 预配规则的简短说明 |
+| **common-name-regexp** (*string*) | 用于按通用名称匹配射频的正则表达式。每个 CAP 的通用名称标识可在 `/interface/wifi/radio` 下作为值 "REMOTE-CAP-NAME" 找到 |
+| **supported-bands** (*2ghz-ax \| 2ghz-be \| 2ghz-g \| 2ghz-n \| 5ghz-a \| 5ghz-ac \| 5ghz-ax \| 5ghz-be \| 5ghz-n \| 60ghz-ad \| 6ghz-ax \| 6ghz-be*) | 按支持的无线模式匹配射频。此参数接受一个或多个频段，以逗号分隔的列表表示（例如 *supported-bands=5ghz-ac,5ghz-ax*）。指定多个频段时，设备必须支持所有列出的频段，匹配才能成功，定义的配置才会被应用。 |
+| **supported-hw-caps** (*beacon-protection \| channel-switch \| hw-protection-mode \| mlo \| qos-qualifier \| sniffer \| spectral*) | 按射频支持的附加功能进行匹配，这些功能由 `/interface/wifi/radio` 下的 *hw-caps* 字段报告。接受一个或多个逗号分隔的值。射频必须支持所有列出的能力，才能匹配此预配规则。 |
+| **identity-regexp** (*string*) | 用于按路由器身份匹配射频的正则表达式 |
+| **address-ranges** (*IpAddressRange[,IpAddressRanges] max 100x*;) | 匹配 IP 位于所配置地址范围内的 CAP。仅适用于通过 IP（而非 MAC 地址）加入 CAPsMAN 的 CAP。 |
+| **master-configuration** (*string*) | 如果 **action** 指定创建接口，则会创建一个新的主接口，其配置设置为此配置方案 |
+| **multi-link-mode** (*all \| auto \| disabled \| master; Default: **disabled**)* | 控制预配期间的 MLO（多链路操作）行为。<ul><li><strong>all</strong> 或 <strong>auto</strong> - CAPsMAN 会自动将预配的 WiFi 接口分配为 MLD 接口的关联链路。如果尚不存在匹配的 MLD 接口，则会使用相应配置创建一个。这适用于主接口和从接口；</li><li><strong>disabled</strong> - 预配期间不创建或分配 MLD 接口；</li><li><strong>master</strong> - 行为与 <strong>all</strong> 或 <strong>auto</strong> 相同，但仅将主接口添加为关联的 MLD 链路；</li></ul> |
+| **name-format** (*string*) | 用于构造已预配接口名称的基础字符串。每个新接口都将通过取基础字符串并在其末尾追加数字来创建。仅当字符串不唯一时才会追加数字。 <br/> 如果字符串中包含字符序列 <strong>%I</strong>，它将被替换为 cAP 的系统身份，<strong>%C</strong> 将被替换为 cAP 的 TLS 证书的通用名称，<strong>%R</strong>（或小写的 <strong>%r</strong>）将被替换为 CAP 的射频 MAC <br/> 默认值："cap-wifi" |
+| **slave-name-format** (*string*) | 用于构造虚拟接口名称的基础字符串。每个新接口都将通过取基础字符串并在其末尾追加数字来创建。仅当字符串不唯一时才会追加数字。 <br/> 如果字符串中包含字符序列 <strong>%v</strong>，它将被替换为 "virtual"；如果包含字符序列 <strong>%m</strong>，它将被替换为主接口的名称；如果包含字符序列 <strong>%I</strong>，它将被替换为 cAP 的系统身份，<strong>%C</strong> 将被替换为 cAP 的 TLS 证书的通用名称，<strong>%R</strong>（或小写的 <strong>%r</strong>）将被替换为 CAP 的射频 MAC <br/> 默认值："<em>master-interface-name</em>-virtual" |
+| **radio-mac** (*MAC address*) | 要匹配的射频的 MAC 地址。无默认值。 |
+| **slave-configurations** (*string*) | 如果 **action** 指定创建接口，则会为此列表中的每个配置方案创建一个新的从接口。 |
+| **disabled** (*yes* *\| no*) | 指定是否禁用预配规则。 |
 
-### CAP configuration
+### CAP 配置 {#cap-configuration}
 
-Menu: `/interface/wifi/cap`
+菜单：`/interface/wifi/cap`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **caps-man-addresses** *(list of IP addresses or host names; Default:*  \_capsman.\_tcp.lan) | List of comma-separated Manager IP addresses or host names that CAP will attempt to contact during discovery |
-| **caps-man-names** () | An ordered list of CAPs Manager names that the CAP will connect to, if empty - CAP does not check Manager name |
-| **discovery-interfaces** (*list of interfaces*) | List of interfaces over which CAP should attempt to discover the Manager |
-| **lock-to-caps-man** (*yes \| no; Default: **no***) | Sets if CAP should lock to the first CAPsMAN it connects to. |
-| **slaves-static** (*yes \| no; Default: **no***) | Creates Static Virtual Interfaces and allows the possibility to assign IP configuration to those interfaces. MAC address is used to remember each static-interface when applying the configuration from the CAPsMAN. |
-| **mld-static** (*yes \| no; Default: **no***) | When set to yes, MLD interfaces created on cAP by CAPsMAN ar static; otherwise, they are dynamic. Static interfaces have persistent internal IDs and can be manually manipulated, added to bridges, referenced in firewall rules etc. Dynamic interfaces do not persist between reboots. They should be assigned an appopriate datapath profile. |
-| **caps-man-certificate-common-names** () | List of Manager certificate CommonNames that CAP will connect to, if empty - CAP does not check Manager certificate CommonName |
-| **certificate** () | Certificate to use for authenticating |
-| **enabled** (*yes \| no; Default: **no***) | Disable or enable the CAP feature |
-| **current-caps-man-address** () | Shows currently used CAPsMAN address |
-| **current-caps-man-identity** () | Shows currently used CAPsMAN identity |
-| **slaves-datapath** *(datapath profile)* | Datapath profile to apply to the slave interfaces. Primarily used to designate a bridge that slave interfaces are automatically added to on the CAP. Required when using local forwarding (*traffic-processing=on-cap*), since in that mode all routing and forwarding decisions are made by the CAP itself — CAPsMAN does not include those interfaces in its own bridge, so a datapath must be set either here or manually on the CAP. |
-| **mld-datapath** *(datapath profile)* | Datapath profile to apply to the MLD interfaces created by CAPsMAN. Determines how traffic is forwarded on the MLD interface, including which bridge it is added to and whether forwarding is handled locally on the CAP or centrally by CAPsMAN. Has effect only when MLD is in use. |
+| **caps-man-addresses** *（IP 地址或主机名列表；默认值：*  \_capsman.\_tcp.lan） | 以逗号分隔的 Manager IP 地址或主机名列表，CAP 在发现过程中将尝试联系这些地址或主机名 |
+| **caps-man-names** () | CAP 将连接的有序 CAPs Manager 名称列表；如果为空，CAP 不检查 Manager 名称 |
+| **discovery-interfaces** *（接口列表）* | CAP 应在其上尝试发现 Manager 的接口列表 |
+| **lock-to-caps-man** (*yes \| no; 默认值：**no***) | 设置 CAP 是否锁定到其连接的第一个 CAPsMAN。 |
+| **slaves-static** (*yes \| no; 默认值：**no***) | 创建静态虚拟接口，并允许为这些接口分配 IP 配置。在应用来自 CAPsMAN 的配置时，使用 MAC 地址记住每个静态接口。 |
+| **mld-static** (*yes \| no; 默认值：**no***) | 设置为 yes 时，由 CAPsMAN 在 cAP 上创建的 MLD 接口为静态；否则为动态。静态接口具有持久的内部 ID，可以手动操作、添加到网桥、在防火墙规则中引用等。动态接口在重启后不会保留。应为它们分配适当的 datapath 配置文件。 |
+| **caps-man-certificate-common-names** () | CAP 将连接的 Manager 证书 CommonName 列表；如果为空，CAP 不检查 Manager 证书 CommonName |
+| **certificate** () | 用于认证的证书 |
+| **enabled** (*yes \| no; 默认值：**no***) | 禁用或启用 CAP 功能 |
+| **current-caps-man-address** () | 显示当前使用的 CAPsMAN 地址 |
+| **current-caps-man-identity** () | 显示当前使用的 CAPsMAN 标识 |
+| **slaves-datapath** *(datapath 配置文件)* | 应用于从接口的 datapath 配置文件。主要用于指定一个网桥，从接口会在 CAP 上自动添加到该网桥。使用本地转发（*traffic-processing=on-cap*）时必须设置，因为在该模式下所有路由和转发决策都由 CAP 本身做出，CAPsMAN 不会将这些接口包含在其自身的网桥中，因此必须在此处或在 CAP 上手动设置 datapath。 |
+| **mld-datapath** *(datapath 配置文件)* | 应用于由 CAPsMAN 创建的 MLD 接口的 datapath 配置文件。决定 MLD 接口上流量的转发方式，包括该接口添加到哪个网桥，以及转发是在 CAP 上本地处理还是由 CAPsMAN 集中处理。仅在 MLD 使用时生效。 |
 
-### Remote CAP
+### 远程 CAP {#remote-cap}
 
-Information about the remote CAPs can be seen by running the `/interface/wifi/capsman/remote-cap/print detail` command.
+运行 `/interface/wifi/capsman/remote-cap/print detail` 命令可以查看远程 CAP 的信息。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address**(*IP address/MAC address%interface*) | IP address of CAP or MAC address used to connect to CAPsMAN |
-| **identity** (*list of integers*) | Configured system identity of CAP |
-| **board-name** (*string*) | Describes the model name |
-| **serial** (*string*) | The serial number of CAP |
-| **version** (*string*) | RouterOS version of CAP |
-| **base-mac** (*MAC address*) | Base-MAC provided by CAP in the form: '[XX:XX:XX:XX:XX:XX]' |
-| **common-name** (*string*) | Common name of the CAP |
-| **connected-time** (*time*) | Time interval passed since the CAP connected to CAPsMAN |
-| **uptime** (*time*) | Time interval passed since boot-up |
+| **address**(*IP address/MAC address%interface*) | CAP 的 IP 地址，或用于连接 CAPsMAN 的 MAC 地址 |
+| **identity** (*list of integers*) | CAP 已配置的系统标识 |
+| **board-name** (*string*) | 描述型号名称 |
+| **serial** (*string*) | CAP 的序列号 |
+| **version** (*string*) | CAP 的 RouterOS 版本 |
+| **base-mac** (*MAC address*) | CAP 提供的 Base-MAC，格式为：'[XX:XX:XX:XX:XX:XX]' |
+| **common-name** (*string*) | CAP 的通用名称 |
+| **connected-time** (*time*) | 自 CAP 连接到 CAPsMAN 以来经过的时间间隔 |
+| **uptime** (*time*) | 自启动以来经过的时间间隔 |

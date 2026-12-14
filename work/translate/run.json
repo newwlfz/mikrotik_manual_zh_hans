@@ -1,29 +1,34 @@
 {
  "schema": 1,
- "started_at": "2026-12-14T07:11:49.122Z",
- "finished_at": "2026-12-14T07:38:26.909Z",
+ "started_at": "2026-12-14T07:39:58.010Z",
+ "finished_at": "2026-12-14T08:06:47.942Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 391,
- "translated_blocks": 334,
- "translated_titles": 8,
- "translated_sidebar_labels": 7,
+ "translated": 407,
+ "translated_blocks": 281,
+ "translated_titles": 7,
+ "translated_sidebar_labels": 4,
  "translated_comments": 0,
- "llm_translated": 334,
- "tm_reused": 57,
+ "llm_translated": 281,
+ "tm_reused": 126,
  "pages": 42,
  "block_errors": [
+  {
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- dst-port - src-port"
+  },
   {
    "file": "docs-7.24/developer-guides/scripting.md",
    "reason": "echo",
    "sample": "- `:put` - `/ip route get` - `find gateway=1.1.1.1`"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
+   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
   },
   {
    "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
@@ -36,24 +41,19 @@
    "sample": "- source.ip - source.port - destination.ip - destination.port - network.transpor"
   },
   {
-   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
-  },
-  {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- **queue-type** - [队列](/docs/firewall-and-quality-of-service/queues/htb-hierarc"
   },
   {
-   "file": "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "`/ip/firewall/layer7-protocol/add` name=pass regexp=\"^passphrase/$\" `/ip/firewal"
-  },
-  {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+  },
+  {
+   "file": "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "`/ip/firewall/layer7-protocol/add` name=pass regexp=\"^passphrase/$\" `/ip/firewal"
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
@@ -76,11 +76,6 @@
    "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
   },
   {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- IDE - VMware Paravirtual SCSI - LSI Logic SAS - LSI Logic Parallel"
-  },
-  {
    "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
@@ -96,14 +91,14 @@
    "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
   },
   {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- IDE - VMware Paravirtual SCSI - LSI Logic SAS - LSI Logic Parallel"
+  },
+  {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
    "reason": "not_translated",
    "sample": "> :local broker \"tb\""
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### CPE RouterMode \\* 无线接口连接至提供商网络（WAN） 此处指的是 LTE 接口，而非无线接口。 \\* WAN 端口受防"
   },
   {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
@@ -117,7 +112,7 @@
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
+   "reason": "model-kept-english-after-retry",
    "sample": "> :local addressRegex \"DC:2C:6E:0F:C0:3D\""
   },
   {
@@ -131,14 +126,34 @@
    "sample": "- `AA:BB:CC:DD:*:*` - `AA:BB:CC:DD:EE:*` - `AA:*:*:*:*:*`"
   },
   {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local advertisingDataRegex \"15ff4f09\""
+  },
+  {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
    "reason": "length_ratio",
    "sample": "Negative temperature:"
   },
   {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "> :local advertisingDataRegex \"15ff4f09\""
+   "sample": ":::info ### CPE RouterMode \\* 无线接口连接至提供商网络（WAN） 此处指的是 LTE 接口，而非无线接口。 \\* WAN 端口受防"
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local rssiThreshold \"-40\""
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local gwName \"KNOT\\_A\""
+  },
+  {
+   "file": "docs-7.24/internet-of-things/gpio.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": ":::info [KNOT](https://help.mikrotik.com/docs/spaces/UM/pages/41680915/RB924i-2n"
   },
   {
    "file": "docs-7.24/internet-of-things/modbus.md",
@@ -148,12 +163,7 @@
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
    "reason": "not_translated",
-   "sample": "> :local rssiThreshold \"-40\""
-  },
-  {
-   "file": "docs-7.24/internet-of-things/gpio.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info [KNOT](https://help.mikrotik.com/docs/spaces/UM/pages/41680915/RB924i-2n"
+   "sample": "> :local broker \"tb\""
   },
   {
    "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
@@ -163,7 +173,7 @@
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
    "reason": "not_translated",
-   "sample": "> :local gwName \"KNOT\\_A\""
+   "sample": "> :local topic \"v1/gateway/telemetry\""
   },
   {
    "file": "docs-7.24/network-management/cloud.md",
@@ -183,7 +193,7 @@
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
    "reason": "not_translated",
-   "sample": "> :local broker \"tb\""
+   "sample": "> :local addressRegex \"DC:2C:6E:0F:C0:3D\""
   },
   {
    "file": "docs-7.24/network-management/cloud.md",
@@ -193,12 +203,7 @@
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
    "reason": "not_translated",
-   "sample": "> :local topic \"v1/gateway/telemetry\""
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info WISP 网桥： \\* 无线和 LAN 接口已桥接； ### wlan1 配置 {#wlan1-configuration-1} - mode:"
+   "sample": "> :local advertisingDataRegex \"15ff4f09\""
   },
   {
    "file": "docs-7.24/network-management/dns.md",
@@ -206,14 +211,24 @@
    "sample": "- Cloudflare - Google - NextDNS - OpenDNS"
   },
   {
+   "file": "docs-7.24/network-management/dns.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- Mullvad - Yandex - UncensoredDNS - Quad9"
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local rssiThreshold \"-40\""
+  },
+  {
    "file": "docs-7.24/network-management/openflow.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- OFPC\\_FLOW\\_STATS - OFPC\\_TABLE\\_STATS - OFPC\\_PORT\\_STATS - OFPC\\_GROUP\\_STAT"
   },
   {
-   "file": "docs-7.24/network-management/dns.md",
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- Mullvad - Yandex - UncensoredDNS - Quad9"
+   "sample": ":::info ### LAN - etherx 上的 IP：192.168.88.1/24; ### 登录 {#login-7} - admin 没有密码。 "
   },
   {
    "file": "docs-7.24/network-management/openflow.md",
@@ -223,12 +238,7 @@
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
    "reason": "not_translated",
-   "sample": "> :local addressRegex \"DC:2C:6E:0F:C0:3D\""
-  },
-  {
-   "file": "docs-7.24/network-management/proxy.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk="
+   "sample": "> :local gwName \"1\""
   },
   {
    "file": "docs-7.24/network-management/openflow.md",
@@ -238,47 +248,7 @@
   {
    "file": "docs-7.24/network-management/proxy.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk= - cache-path="
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local advertisingDataRegex \"15ff4f09\""
-  },
-  {
-   "file": "docs-7.24/network-management/openflow.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- OFPT\\_SET\\_ASYNC - OFPAT\\_SET\\_NW\\_TTL - OFPAT\\_DEC\\_NW\\_TTL - OFPAT\\_COPY\\_TT"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local rssiThreshold \"-40\""
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### LAN - etherx 上的 IP：192.168.88.1/24; ### 登录 {#login-7} - admin 没有密码。 "
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Ros\\_Spine**"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local gwName \"1\""
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Ros\\_Leaf_3**"
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Eos\\_Leaf**"
+   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk="
   },
   {
    "file": "docs-7.24/virtual-private-networks/l2tp.md",
@@ -286,9 +256,19 @@
    "sample": "`/interface/l2tp-ether/add` connect-to=1.1.1.1 disabled=no"
   },
   {
+   "file": "docs-7.24/network-management/proxy.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk= - cache-path="
+  },
+  {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "**Ros\\_Spine** — [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/insta"
+   "sample": "**Ros\\_Spine**"
+  },
+  {
+   "file": "docs-7.24/network-management/openflow.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- OFPT\\_SET\\_ASYNC - OFPAT\\_SET\\_NW\\_TTL - OFPAT\\_DEC\\_NW\\_TTL - OFPAT\\_COPY\\_TT"
   },
   {
    "file": "docs-7.24/virtual-private-networks/openvpn.md",
@@ -298,7 +278,17 @@
   {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
    "reason": "model-kept-english-after-retry",
+   "sample": "**Ros\\_Leaf_3**"
+  },
+  {
+   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+   "reason": "model-kept-english-after-retry",
    "sample": "**Eos\\_Leaf**"
+  },
+  {
+   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "**Ros\\_Spine** — [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/insta"
   },
   {
    "file": "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
@@ -306,6 +296,16 @@
    "sample": "- CCR1016-12S-1S+ - CRS212-1G-10S-1S+"
   },
   {
+   "file": "docs-7.24/virtual-private-networks/sstp.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": ":::warning 从 v5.0beta2 开始，SSTP 无需证书即可运行，并可使用任何可用的认证类型。此功能仅在两台 MikroTik 路由器之间有效，因"
+  },
+  {
+   "file": "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
+   "reason": "echo",
+   "sample": "- XS+31LC10D - XS+2733LC15D"
+  },
+  {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
    "reason": "model-kept-english-after-retry",
    "sample": "**Eos\\_Leaf**"
@@ -313,22 +313,22 @@
   {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "**Ros\\_Leaf\\_3**"
+   "sample": "**Eos\\_Leaf**"
   },
   {
-   "file": "docs-7.24/virtual-private-networks/sstp.md",
+   "file": "docs-7.24/wireless/abgn/capsman/ap-controller-capsman.md",
    "reason": "model-kept-english-after-retry",
-   "sample": ":::warning 从 v5.0beta2 开始，SSTP 无需证书即可运行，并可使用任何可用的认证类型。此功能仅在两台 MikroTik 路由器之间有效，因"
+   "sample": "- interface passphrase - interface->security passphrase - interface->configurati"
+  },
+  {
+   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "**Ros\\_Leaf\\_3**"
   },
   {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
    "reason": "model-kept-english-after-retry",
    "sample": "**Ros\\_Leaf_3**"
-  },
-  {
-   "file": "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
-   "reason": "echo",
-   "sample": "- XS+31LC10D - XS+2733LC15D"
   },
   {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
@@ -346,11 +346,6 @@
    "sample": "| Property | Description | | :-- | :-- | | **accept-untagged** (*yes \\| no*; Def"
   },
   {
-   "file": "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-   "reason": "structure",
-   "sample": "If the client does not support Extended NSS and can only perform 2x2 transmissio"
-  },
-  {
    "file": "docs-7.24/wireless/user-guides/wireless-station-modes.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | 802.11 | ROS 802.11 `wireless` | nstreme `wireless` | nv2 `wireless` | ROS 8"
@@ -359,6 +354,11 @@
    "file": "docs-7.24/wireless/w60g.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- Wireless Wire kit - wAP 60G - SXTsq60 Lite60 - wAP 60G AP"
+  },
+  {
+   "file": "docs-7.24/wireless/w60g.md",
+   "reason": "not_translated",
+   "sample": "- Wireless Wire Dish"
   }
  ],
  "policy_bilingual": {},
@@ -377,9 +377,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 1403,
+  "unchanged": 1412,
   "baselined": 0,
-  "created": 3506,
+  "created": 3497,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -391,30 +391,30 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 50814,
-  "titles": 966,
-  "labels": 249,
-  "descriptions": 752,
-  "pages": 3399,
-  "units": 52781,
+  "blocks": 50509,
+  "titles": 954,
+  "labels": 246,
+  "descriptions": 746,
+  "pages": 3395,
+  "units": 52455,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 293,
+    "titles": 290,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 259,
+    "titles": 256,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 906,
-    "titles": 12,
-    "sidebar_labels": 8,
-    "descriptions": 12
+    "blocks": 601,
+    "titles": 6,
+    "sidebar_labels": 5,
+    "descriptions": 6
    },
    "hardware": {
     "blocks": 13111,
@@ -12414,7 +12414,7 @@
     "section": "docs",
     "path": "wireless/w60g.md",
     "blocks": 78,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12430,7 +12430,7 @@
     "section": "docs",
     "path": "wireless/wifi/capsman.md",
     "blocks": 55,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12526,7 +12526,7 @@
     "section": "docs",
     "path": "wireless/wifi-ac.md",
     "blocks": 11,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23886,7 +23886,7 @@
     "section": "docs-7.25",
     "path": "wireless/w60g.md",
     "blocks": 78,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23894,7 +23894,7 @@
     "section": "docs-7.25",
     "path": "wireless/wifi/capsman.md",
     "blocks": 48,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23934,7 +23934,7 @@
     "section": "docs-7.25",
     "path": "wireless/wifi-ac.md",
     "blocks": 11,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -24029,7 +24029,7 @@
    {
     "section": "docs-7.24",
     "path": "getting-started/configuration-management/default-configurations.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -24197,10 +24197,10 @@
    {
     "section": "docs-7.24",
     "path": "wireless/abgn/capsman/ap-controller-capsman.md",
-    "blocks": 86,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -24229,39 +24229,15 @@
    {
     "section": "docs-7.24",
     "path": "wireless/w60g.md",
-    "blocks": 49,
-    "title": true,
+    "blocks": 2,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/wifi/capsman.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/wifi/configuring-repeater.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.24",
     "path": "wireless/wifi/configuring-standalone-access-point.md",
-    "blocks": 39,
+    "blocks": 5,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -24269,23 +24245,15 @@
    {
     "section": "docs-7.24",
     "path": "wireless/wifi/interworking-for-wifi6.md",
-    "blocks": 48,
+    "blocks": 36,
     "title": true,
     "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "wireless/wifi-ac.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "wireless/wifi.md",
-    "blocks": 160,
+    "blocks": 124,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -24293,7 +24261,7 @@
    {
     "section": "docs-7.24",
     "path": "wireless.md",
-    "blocks": 40,
+    "blocks": 20,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -27639,9 +27607,9 @@
  },
  "pending_comments": 254,
  "tokens": {
-  "prompt": 267427,
-  "completion": 338928,
-  "calls": 216
+  "prompt": 258460,
+  "completion": 329380,
+  "calls": 209
  },
  "model": "subq-savant-1.4-free",
  "error": null

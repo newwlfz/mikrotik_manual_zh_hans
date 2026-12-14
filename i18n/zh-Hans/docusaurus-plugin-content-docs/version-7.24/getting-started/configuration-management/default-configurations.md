@@ -7,7 +7,7 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.24/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T07:11:48.711Z"
+translated_at: "2026-12-14T07:39:57.582Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -228,23 +228,23 @@ WISP 网桥：
 
 ### wlan1 配置 {#wlan1-configuration-1}
 
-- mode: ap-bridge;
-- band: 2ghz-b/g/n;
-- tx-chains: 0;1;
-- rx-chains: 0;1;
-- installation:   outdoor;
-- wpa2: no;
-- ht-extension:   20/40mhz-XX;
+- mode：ap-bridge；
+- band：2ghz-b/g/n；
+- tx-chains：0;1；
+- rx-chains：0;1；
+- installation：室外；
+- wpa2：否；
+- ht-extension：20/40mhz-XX；
 
 ### wlan2 配置 {#wlan2-configuration}
 
-- mode: ap-bridge;
-- band: 5ghz-a/n/ac;
-- tx-chains: 0;1;
-- rx-chains: 0;1;
-- installation:   outdoor;
-- wpa2: no;
-- ht-extension:   20/40/80mhz-XXXX;
+- mode：ap-bridge；
+- band：5ghz-a/n/ac；
+- tx-chains：0;1；
+- rx-chains：0;1；
+- installation：室外；
+- wpa2：否；
+- ht-extension：20/40/80mhz-XXXX；
 
 ### LAN 配置- DHCP Client：在网桥（LAN 端口）上启用； {#lan-configuration-3}
 ### 登录 {#login-5}

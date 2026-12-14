@@ -1,16 +1,17 @@
 ---
-title: "Configuring a wireless repeater"
-description: 'This guide explains how to configure a wireless repeater using MikroTik RouterOS''s wifi-qcom package, detailing setup steps for dual-band interfaces (2.4 GHz and 5 GHz), SSID management, security settings, and troubleshooting considerations like roaming behavior and distance limitations.'
+title: "配置无线中继器"
+description: "本指南介绍如何使用 MikroTik RouterOS 的 wifi-qcom 软件包配置无线中继，详细说明双频接口（2.4 GHz 和 5 GHz）的设置步骤、SSID 管理、安全设置，以及漫游行为和距离限制等故障排查注意事项。"
 tags:
   - 'wifi'
   - 'repeater'
   - 'station-mode'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi/configuring-repeater
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T07:11:48.711Z"
+translated_at: "2026-12-14T07:39:57.582Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "配置无线中继器"
 ---
 
 **软件包：** `wifi-qcom`
@@ -122,35 +123,35 @@ set [ find default-name=wifi2 ] configuration.mode=station-bridge .ssid=router.s
 set [ find default-name=wifi1 ] configuration.mode=ap configuration.country=Latvia .ssid=router.ssid.5 disabled=no security.authentication-types=wpa2-psk .passphrase=router.password
 ```
 
-- `configuration.mode=ap` → configures interface to work in "access point" mode.
-- `configuration.country=Latvia` → selects your actual country, so that you do not break any regulations (your country "laws"). Different country profiles have different allowed output powers per different frequency ranges.
-- `ssid=router.ssid.5` → configures wireless network name (SSID), which the repeater needs to re-broadcast. It can be the same network name as the main router uses, or it can be a different name. For testing, better use a "unique" name so you can differentiate networks. For "client roaming" to happen, use the exact same WiFi name from the router settings.
-- `security.authentication-types=wpa2-psk` → selects which authentication types to use. For "client roaming" to happen, use the exact same authentication type from the router settings.
-- `passphrase=router.password` → sets the password from the repeater's WiFi network. For "client roaming" to happen, use the exact same password from the router settings.
+- `configuration.mode=ap` → 将接口配置为在“接入点”模式下工作。
+- `configuration.country=Latvia` → 选择实际所在的国家/地区，以免违反相关法规（本国的“法律”）。不同国家/地区的配置文件在不同频率范围内允许的输出功率不同。
+- `ssid=router.ssid.5` → 配置无线网络名称（SSID），中继器需要重新广播该名称。它可以与主路由器使用的网络名称相同，也可以使用不同的名称。测试时最好使用“唯一”的名称，以便区分各个网络。若要实现“客户端漫游”，请使用路由器设置中完全相同的 WiFi 名称。
+- `security.authentication-types=wpa2-psk` → 选择要使用的认证类型。若要实现“客户端漫游”，请使用路由器设置中完全相同的认证类型。
+- `passphrase=router.password` → 设置中继器 WiFi 网络的密码。若要实现“客户端漫游”，请使用路由器设置中完全相同的密码。
 
-### Optional step - adding virtual interface
+### 可选步骤 - 添加虚拟接口 {#optional-step---adding-virtual-interface}
 
-In case you want to make the extender re-broadcast wireless networks using both frequencies (e.g. `wifi2` is reserved for `mode=station-bridge`, and you are left only with `wifi1` for `mode=ap`), create a virtual interface on top of the `station` interface:
+如果希望扩展器使用两个频率重新广播无线网络（例如 `wifi2` 保留给 `mode=station-bridge`，只剩下 `wifi1` 用于 `mode=ap`），请在 `station` 接口之上创建虚拟接口：
 
 ```ros
 /interface/wifi
 add configuration.mode=ap .ssid=router.ssid.2 disabled=no master-interface=wifi2 name=wifi3 security.authentication-types=wpa2-psk .passphrase=router.password
 ```
 
-- `configuration.mode=ap` → Ensures that it will act as an "access point" interface.
-- `ssid=router.ssid.2` → Configures the wireless network name (SSID), which the repeater needs to re-broadcast. For "client roaming" to happen, use the exact same WiFi name from the router settings.
-- `master-interface=wifi2` → Specify which interface to "base" the "virtual" interface on (specify on-top of which interface to create it). Select the interface, which is used as a `station` interface.
-- `name=wifi3` → Name the virtual interface.
-- `security.authentication-types=wpa2-psk` → Select which authentication types to use. For "client roaming" to happen, use the exact same authentication type from the router settings.
-- `passphrase=router.password` → Sets the password from the repeater's WiFi network. For "client roaming" to happen, use the exact same password from the router settings.
+- `configuration.mode=ap` → 确保其作为“接入点”接口工作。
+- `ssid=router.ssid.2` → 配置无线网络名称（SSID），中继器需要重新广播该名称。若要实现“客户端漫游”，请使用路由器设置中完全相同的 WiFi 名称。
+- `master-interface=wifi2` → 指定“虚拟”接口所“依附”的接口（即指定在哪个接口之上创建）。选择用作 `station` 接口的那个接口。
+- `name=wifi3` → 为虚拟接口命名。
+- `security.authentication-types=wpa2-psk` → 选择要使用的认证类型。若要实现“客户端漫游”，请使用路由器设置中完全相同的认证类型。
+- `passphrase=router.password` → 设置中继器 WiFi 网络的密码。若要实现“客户端漫游”，请使用路由器设置中完全相同的密码。
 
 :::info
-The virtual interface will use the exact same frequency channel, which is used by the `station` interface to connect to the router. The Wi-Fi frequency channel for this interface can not be changed.
+虚拟接口将使用与 `station` 接口连接路由器时完全相同的频率信道。该接口的 Wi-Fi 频率信道无法更改。
 :::
 
-### Bridging and listing
+### 桥接与列表 {#bridging-and-listing}
 
-[Bridge all ports](/docs/bridging-and-switching#example-1) (Ethernet, Wi-Fi and virtual Wi-Fi interfaces):
+[将所有端口加入网桥](/docs/bridging-and-switching#example-1)（Ethernet、Wi-Fi 和虚拟 Wi-Fi 接口）：
 
 ```ros
 /interface/bridge
@@ -159,14 +160,14 @@ add auto-mac=no comment=defconf name=bridge
 add interface=all bridge=bridge 
 ```
 
-And ensure that the bridge is listed as a "LAN" interface (`/interface list member add comment=defconf interface=bridge list=LAN`), so that the firewall rules do not block access to extender's management:
+并确保网桥被列为“LAN”接口（`/interface list member add comment=defconf interface=bridge list=LAN`），以免防火墙规则阻止对扩展器管理的访问：
 
 ```ros
 /interface/list/member
 add comment=defconf interface=bridge list=LAN
 ```
 
-That is, of course, if you have proper firewall and access restrictions added on the main router. Otherwise, restrict it.
+当然，前提是您已在主路由器上添加了适当的防火墙和访问限制。否则，请对其进行限制。
 
 ### DHCP
 
@@ -175,10 +176,10 @@ That is, of course, if you have proper firewall and access restrictions added on
 add interface=bridge
 ```
 
-Apply [DHCP-client](/docs/network-management/dhcp#configuration-examples) on top of the bridge interface, so that the repeater itself and all its connected clients get IP addresses from the main router.
+在网桥接口上应用 [DHCP-client](/docs/network-management/dhcp#configuration-examples)，使中继器本身及其连接的所有客户端都从主路由器获取 IP 地址。
 
-Disable [DHCP-server](/docs/network-management/dhcp#dhcp-server) functionality.
+禁用 [DHCP-server](/docs/network-management/dhcp#dhcp-server) 功能。
 
 ### Address
 
-Remove/disable default configuration bridge's assigned [IP Address](/docs/getting-started/networking-fundamentals#address-configuration), in case your router's network uses the same subnet, so that it does not "conflict" with the gateway IP.
+如果您的路由器网络使用相同的子网，请删除或禁用默认配置网桥所分配的 [IP Address](/docs/getting-started/networking-fundamentals#address-configuration)，以免它与网关 IP 发生“冲突”。
