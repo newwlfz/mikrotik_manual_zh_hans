@@ -4,6 +4,11 @@
  "blocks": [],
  "titles": [
   {
+   "key": "802.11 a/b/g/n",
+   "original": "802.11 a/b/g/n",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "API",
    "original": "API",
    "reason": "model-kept-proper-noun"
@@ -281,6 +286,11 @@
   {
    "key": "Netwatch",
    "original": "Netwatch",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Nv2",
+   "original": "Nv2",
    "reason": "model-kept-proper-noun"
   },
   {

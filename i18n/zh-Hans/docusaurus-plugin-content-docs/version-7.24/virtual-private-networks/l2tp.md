@@ -7,7 +7,7 @@ tags:
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/l2tp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T06:13:47.018Z"
+translated_at: "2026-12-14T06:42:12.084Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

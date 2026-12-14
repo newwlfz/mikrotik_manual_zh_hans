@@ -1,13 +1,13 @@
 ---
 title: "Nv2"
-description: 'Nv2 is a MikroTik proprietary wireless protocol using TDMA for efficient media access in PtMP networks, supporting both Atheros 802.11n and legacy devices without hardware upgrades. It offers dynamic rate selection, QoS, encryption, RADIUS auth, and synchronization features but is incompatible with other wireless protocols.'
+description: "Nv2 是 MikroTik 专有的无线协议，在 PtMP 网络中利用 TDMA 实现高效的介质访问，同时支持 Atheros 802.11n 和传统设备，无需升级硬件。它具备动态速率选择、QoS、加密、RADIUS 认证和同步等功能，但与其他无线协议不兼容。"
 tags:
   - 'nv2'
   - 'tdma'
   - 'qos'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/nv2
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T05:44:35.541Z"
+translated_at: "2026-12-14T06:42:12.084Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -197,50 +197,50 @@ Nv2 网络中的 QoS 策略由 AP 控制，客户端从 AP 沿用该策略。在
 
 ### Nv2-qos=default
 
-In this mode the outgoing frame is first inspected by the built-in QoS policy algorithm that selects the queue based on packet type and size. If built-in rules do not match, the queue is selected based on the frame priority field, as in **Nv2-qos=frame-priority** mode.
+在此模式下，出站帧首先由内置 QoS 策略算法检查，该算法根据数据包类型和大小选择队列。如果内置规则不匹配，则根据帧优先级字段选择队列，与 **Nv2-qos=frame-priority** 模式相同。
 
 ### Nv2-qos=frame-priority
 
-In this mode the QoS queue is selected based on the frame priority field. Note that the frame priority field is not some field in headers and therefore it is valid only while the packet is processed by the given device. The frame priority field must be set either explicitly by firewall rules or implicitly from the ingress priority by the frame forwarding process, for example, from MPLS EXP bits. For more information on the frame priority field see:
+在此模式下，QoS 队列根据帧优先级字段选择。请注意，帧优先级字段并不是报头中的某个字段，因此仅在数据包由给定设备处理期间有效。帧优先级字段必须由防火墙规则显式设置，或由帧转发过程根据入站优先级隐式设置，例如根据 MPLS EXP 位设置。有关帧优先级字段的更多信息，请参阅：
 
 * [EXP bit and MPLS Queuing](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing)
 * [WMM and VLAN priority](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)
 
-Queue is selected based on frame priority according to 802.1D recommended user priority to traffic class mapping. Mapping depends on the number of available queues (**Nv2-queue-count** parameter). For example, if the number of queues is 4, mapping is as follows (pay attention to how this mapping resembles mapping used by WMM):
+队列根据帧优先级选择，映射遵循 802.1D 建议的用户优先级到流量类别映射。映射取决于可用队列数（**Nv2-queue-count** 参数）。例如，如果队列数为 4，则映射如下（请注意此映射与 WMM 所用映射的相似之处）：
 
-* Priority 0,3 -> queue 0.
-* Priority 1,2 -> queue 1.
-* Priority 4,5 -> queue 2.
-* Priority 6,7 -> queue 3.
+* 优先级 0,3 -> 队列 0。
+* 优先级 1,2 -> 队列 1。
+* 优先级 4,5 -> 队列 2。
+* 优先级 6,7 -> 队列 3。
 
-If the number of queues is 2 (default), mapping is as follows:
+如果队列数为 2（默认），则映射如下：
 
-* priority 0,1,2,3 -> queue 0.
-* priority 4,5,6,7 -> queue 1.
+* 优先级 0、1、2、3 -> 队列 0。
+* 优先级 4、5、6、7 -> 队列 1。
 
-If the number of queues is 8 (maximum possible), mapping is as follows:
+如果队列数为 8（最大可能值），则映射如下：
 
-* Priority 1 -> queue 0.
-* Priority 2 -> queue 1.
-* Priority 0 -> queue 2.
-* Priority 3 -> queue 3.
-* Priority 4 -> queue 4.
-* Priority 5 -> queue 5.
-* Priority 6 -> queue 6.
-* Priority 7 -> queue 7.
+* 优先级 1 -> 队列 0。
+* 优先级 2 -> 队列 1。
+* 优先级 0 -> 队列 2。
+* 优先级 3 -> 队列 3。
+* 优先级 4 -> 队列 4。
+* 优先级 5 -> 队列 5。
+* 优先级 6 -> 队列 6。
+* 优先级 7 -> 队列 7。
 
-For other mappings, discussion on the rationale for these mappings and recommended practices please see 802.1D-2004.
+关于其他映射、这些映射的理由以及推荐做法，请参阅 802.1D-2004。
 
-## Security in Nv2 network
+## Nv2 网络中的安全性 {#security-in-nv2-network}
 
-Nv2 security implementation has the following features:
+Nv2 的安全性实现具有以下特性：
 
-* Hardware accelerated data encryption using AES-CCM with 128 bit keys.
-* 4-way handshake for key management (similar to that of 802.11i).
-* Preshared key authentication method (similar to that of 802.11i).
-* Periodically updated group keys (used for broadcast and multicast data).
+* 使用 AES-CCM 与 128 位密钥的硬件加速数据加密。
+* 用于密钥管理的 4 次握手（类似 802.11i）。
+* 预共享密钥认证方式（类似 802.11i）。
+* 定期更新组密钥（用于广播和组播数据）。
 
-Being a proprietary protocol, Nv2 does not use security mechanisms of 802.11, therefore security configuration is different. An interface using Nv2 protocol ignores **security-profile** setting. Instead, security is configured by the following interface settings:
+Nv2 属于专有协议，不使用 802.11 的安全机制，因此安全配置方式有所不同。使用 Nv2 协议的接口会忽略 **security-profile** 设置，安全改由以下接口设置来配置：
 
-* **Nv2-security** - this setting enables/disables use of security in the Nv2 network. Note that when security is enabled on the AP, it will not accept clients with disabled security. In the same way clients with enabled security will not connect to unsecure APs.
-* **Nv2-preshared-key** - preshared key to use for authentication. Data encryption keys are derived from the preshared key during the 4-way handshake. The preshared key must be the same in order for 2 devices to establish a connection. If the preshared key differs, the connection will time out because the remote party will not be able to correctly interpret key exchange messages.
+* **Nv2-security** - 该设置用于启用/禁用 Nv2 网络中的安全功能。请注意，当 AP 上启用了安全功能时，它不会接受已禁用安全功能的客户端。同样，已启用安全功能的客户端也不会连接到不安全的 AP。
+* **Nv2-preshared-key** - 用于认证的预共享密钥。数据加密密钥在 4-way handshake 期间由预共享密钥派生。两 台设备要建立连接，预共享密钥必须相同。如果预共享密钥不同，连接将会超时，因为对端无法正确解析密钥交换消息。

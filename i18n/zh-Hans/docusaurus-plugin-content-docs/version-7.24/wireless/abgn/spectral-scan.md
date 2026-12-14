@@ -1,5 +1,5 @@
 ---
-title: "Spectral scan"
+title: "频谱扫描"
 description: "MikroTik RouterOS 中的 Spectral Scan 功能支持对无线频谱活动进行持续监控和可视化，包括利用 10MHz 增量的频谱快照在 2.4GHz 和 5GHz 频段上检测干扰，同时提供控制台命令用于详细分析，并可与 The Dude 网络监控工具集成。"
 tags:
   - 'spectral-scan'
@@ -7,10 +7,11 @@ tags:
   - 'monitoring'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/spectral-scan
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T05:44:35.541Z"
+translated_at: "2026-12-14T06:42:12.084Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "频谱扫描"
 ---
 
 频谱扫描可以扫描无线网卡支持的所有频率，并直接在控制台中绘制。具体的频率跨度取决于网卡。r52n 上允许的范围：[4790; 6085]、[2182; 2549]。
@@ -65,12 +66,12 @@ translation_source: "llm"
 
 可能归类的干扰类型：
 
-- Bluetooth-headset
-- Bluetooth-stereo
-- cordless-phone
-- microwave-oven
+- 蓝牙耳机
+- 蓝牙立体声
+- 无绳电话
+- 微波炉
 - CWA
-- video-bridge
+- 视频桥接
 - wifi
 
 ## The Dude

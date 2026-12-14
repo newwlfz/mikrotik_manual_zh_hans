@@ -1,16 +1,17 @@
 ---
-title: "Interworking Profiles"
-description: 'This page describes MikroTik RouterOS interworking profiles for wireless networks, enabling devices to exchange information via IEEE 802.11u and Hotspot 2.0 standards. It details configuration properties like network types, ANQP elements, and venue information to enhance client device selection and security.'
+title: "互通配置文件"
+description: "本页介绍用于无线网络的 MikroTik RouterOS 互通配置文件，使设备能够通过 IEEE 802.11u 和 Hotspot 2.0 标准交换信息。文中详细说明网络类型、ANQP 元素和场所信息等配置属性，以提升客户端设备的选择效果和安全性。"
 tags:
   - 'interworking'
   - 'hotspot-20'
   - 'anqp'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/interworking-profiles
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T06:13:47.018Z"
+translated_at: "2026-12-14T06:42:12.084Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "互通配置文件"
 ---
 
 ## Interworking

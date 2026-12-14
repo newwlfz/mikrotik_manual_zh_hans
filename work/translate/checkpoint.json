@@ -1,83 +1,90 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T061347Z-c3a3d8",
- "started_at": "2026-12-14T06:13:47.610Z",
- "started_ms": 1797228827610,
+ "run_id": "20261214T064212Z-90a931",
+ "started_at": "2026-12-14T06:42:12.438Z",
+ "started_ms": 1797230532438,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797230327610,
- "deadline": "2026-12-14T06:38:47.610Z",
+ "deadline_ms": 1797232032438,
+ "deadline": "2026-12-14T07:07:12.438Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T06:37:47.610Z",
- "stopped_ms": 1797230267610,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-14T07:06:17.956Z",
+ "stopped_ms": 1797231977956,
+ "elapsed_ms": 1445518,
+ "headroom_ms": 54482,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "wireless/abgn/interworking-profiles.md",
-  "page_index": 31
+  "file_rel": "wireless/abgn/wireless-troubleshooting.md",
+  "page_index": 38
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/hardware/routerboard.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/internet-of-things/modbus.md",
-  "docs-7.24/management-tools/winbox.md",
-  "docs-7.24/network-management/cloud.md",
-  "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/network-management/dns.md",
   "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/management-tools/winbox.md",
+  "docs-7.24/network-management/dhcp.md",
+  "docs-7.24/network-management/cloud.md",
+  "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
-  "docs-7.24/virtual-private-networks/eoip.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/virtual-private-networks/sstp.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.24/wireless/abgn/interworking-profiles.md"
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/wireless/abgn/interworking-profiles.md",
+  "docs-7.24/wireless/abgn/nv2.md",
+  "docs-7.24/wireless/abgn/spectral-scan.md",
+  "docs-7.24/wireless/abgn.md",
+  "docs-7.24/wireless/user-guides/enterprise-wireless-security-user.md",
+  "docs-7.24/wireless/user-guides.md",
+  "docs-7.24/wireless/w60g/distance-guide.md",
+  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
+  "docs-7.24/wireless/abgn/wireless-troubleshooting.md"
  ],
- "completed_pages": 31,
+ "completed_pages": 38,
  "pending": {
-  "blocks": 51182,
-  "titles": 985,
-  "labels": 260,
-  "descriptions": 765,
-  "pages": 3413,
-  "units": 53192,
+  "blocks": 51104,
+  "titles": 974,
+  "labels": 255,
+  "descriptions": 759,
+  "pages": 3405,
+  "units": 53092,
   "bySection": {
    "docs": {
     "blocks": 18749,
-    "titles": 295,
+    "titles": 293,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
     "blocks": 16588,
-    "titles": 262,
+    "titles": 260,
     "sidebar_labels": 241,
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 1274,
-    "titles": 26,
-    "sidebar_labels": 19,
-    "descriptions": 25
+    "blocks": 1196,
+    "titles": 19,
+    "sidebar_labels": 14,
+    "descriptions": 19
    },
    "hardware": {
     "blocks": 13111,
@@ -11957,7 +11964,7 @@
     "section": "docs",
     "path": "wireless/abgn/nv2.md",
     "blocks": 64,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11997,7 +12004,7 @@
     "section": "docs",
     "path": "wireless/abgn.md",
     "blocks": 5,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23429,7 +23436,7 @@
     "section": "docs-7.25",
     "path": "wireless/abgn/nv2.md",
     "blocks": 65,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23469,7 +23476,7 @@
     "section": "docs-7.25",
     "path": "wireless/abgn.md",
     "blocks": 3,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -23771,14 +23778,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "management-tools/winbox.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "network-management/cloud.md",
     "blocks": 3,
     "title": false,
@@ -23883,30 +23882,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "wireless/abgn/interworking-profiles.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/abgn/nv2.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/abgn/spectral-scan.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
     "blocks": 245,
     "title": true,
@@ -23923,40 +23898,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "wireless/abgn.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/user-guides/enterprise-wireless-security-user.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
     "path": "wireless/user-guides/wireless-station-modes.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/w60g/distance-guide.md",
-    "blocks": 2,
+    "blocks": 16,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -27414,26 +27357,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 584,
-  "shard_entries": 14188,
-  "merged_entries": 14091
+  "shard_files": 590,
+  "shard_entries": 14315,
+  "merged_entries": 14218
  },
  "counts": {
-  "translated": 39,
-  "llm_translated": 38,
+  "translated": 114,
+  "llm_translated": 113,
   "tm_reused": 1,
-  "titles": 0,
-  "labels": 0,
+  "titles": 7,
+  "labels": 5,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T054436Z-30a4e0",
+  "run_id": "20261214T061347Z-c3a3d8",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T05:44:36.015Z",
-  "finished_at": "2026-12-14T06:08:36.016Z",
+  "started_at": "2026-12-14T06:13:47.610Z",
+  "finished_at": "2026-12-14T06:37:47.610Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 56,
-  "tm_merged_entries": 14062
+  "translated": 39,
+  "tm_merged_entries": 14091
  }
 }

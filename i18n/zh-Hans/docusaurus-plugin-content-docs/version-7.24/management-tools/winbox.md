@@ -7,7 +7,7 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.24/management-tools/winbox
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T06:13:47.018Z"
+translated_at: "2026-12-14T06:42:12.084Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -150,7 +150,7 @@ WinBox 支持 IPv6 连接。要连接到路由器的 IPv6 地址，必须将该�
 
 连接到链路本地地址时，必须在 % 之后输入接口索引：
 
-[0:a00:27ff:fe70::e88c%2]
+请把需要翻译的 RouterOS 文档内容发给我，我会按简体中文（中国大陆）的技术文档风格翻译。
 
 当需要将 WinBox 连接到非默认端口时，端口号设置在方括号之后：
 
