@@ -7,7 +7,7 @@ tags:
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T08:42:55.395Z"
+translated_at: "2026-12-14T09:17:33.073Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -511,202 +511,201 @@ wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的�
 
 ### 配置属性 {#configuration-properties}
 
-This section includes properties relating to the operation of the interface and the associated radio.
+本节包含与接口及相关射频的运行有关的属性。
+
+| 属性 | 说明 |
+| :-- | :-- |
+| **antenna-gain**（*整数 0..30*） | 覆盖默认的天线增益。每个射频的 <em>主</em>接口会为使用同一射频的所有接口设置天线增益。 <br/> 该设置无法将天线增益覆盖为低于射频的最小天线增益。无默认值。 <br/> |
+| **beacon-interval**（*时间间隔 100ms..1s；默认：**100ms***） | AP 信标帧之间的间隔。 <br/><br/>🛈 <strong>重要：</strong>802.11 标准以<em>时间单位</em>（1 TU = 1.024 ms）定义信标间隔。每配置 1 ms，实际信标间隔即为 1 TU。 <br/><br/>⚠️ <strong>警告：</strong>在同一射频上运行的每个 AP（即主 AP 及其所有“虚拟”/“从”AP）必须使用相同的信标间隔。 <br/> |
+| **chains**（*整数列表 0..7*） | 用于接收信号的[射频链](https://en.wikipedia.org/wiki/RF_chain)。默认为对应射频硬件可用的所有链。 |
+| **country**（*国家名称；默认：**Latvia***） | 确定对接口施加哪些监管域限制。 <br/><br/>⚠️ <strong>警告：</strong>必须正确设置该值，以符合当地法规并确保与其他设备的互操作性。 <br/><br/>在受控环境中，或您在所在地区拥有特殊使用许可时，可以选择 <code>country=Superchannel</code>（使用该国家配置时，路由器的 Tx 输出功率不受软件限制，路由器将输出其硬件芯片允许的最大功率，除非手动配置了 <code>tx-power</code> 将其调低）。对 <strong>wifi-qcom-ac</strong> 驱动无效。 |
+| **distance** () | 最大链路距离（千米），远距离室外链路需要设置。该值应反映到距离设备最远的 AP 或 station 的距离。未配置时允许使用 2 km 链路。 <br/><br/>⚠️ <strong>警告：</strong><code>distance</code> 不被 wifi-qcom-ac 软件包使用。将 <code>distance</code> 设置为高于实际所需值可能会对吞吐量和延迟产生不利影响。 <br/> |
+| **dtim-period**（*整数 1..255；默认：**1***） | DTIM 是信标帧的一部分，用于通知节能（休眠）的 station 有即将到来的组播和广播流量。 <br/> 当有处于省电模式的客户端设备连接到 AP 时，该设置配置发送组播或广播流量的周期。以信标间隔的倍数表示（例如，使用默认值 <code>dtim-period=1</code> 和 <code>beacon-interval=100ms</code> 时，每 1 x 100 ms = 100 ms 发送一次）。 <br/> 较高的值使客户端设备节省更多能量，但会增加网络延迟。较低的值使客户端更频繁地唤醒，消耗更多能量。 |
+| **hide-ssid**（*no \| yes；默认：**no***） | <ul><li><em>yes</em> - AP 不在信标帧中包含其 SSID，也不回复带有广播 SSID 的探测请求。</li><li><em>no</em> - AP 在信标帧中包含其 SSID，并回复带有广播 SSID 的探测请求。</li></ul> |
+| **hw-protection-mode**（*cts-to-self* \| none \| *rts-cts*） | 为减少帧冲突，可以使用： <br/><ul><li><em>cts-to-self</em> - 接口在发送 MPDU 前向自身地址发送 CTS 帧（以通知附近设备暂停相互抢占信道）；</li><li><em>none </em> - 接口不使用任何硬件保护机制；</li><li><em>rts-cts -</em> 接口在每个 MPDU 前发送 RTS 帧（RTS 之后是接收方发送的 CTS，随后才进行通信 - RTS 和 CTS 帧都能让其他设备暂停发送）；</li></ul> 默认（未设置）：接口在重传 MPDU 前发送 RTS 帧。 |
+| **installation**（*indoor*\|*outdoor*；*默认*：**indoor**） | 安装在室外的设备将避免使用仅限室内的无线信道。 |
+| **manager**（*capsman* \|*capsman-or-local* \| *local*；默认：**local**） | capsman - 接口将仅充当 CAP；<strong>不应</strong>通过 provisioning 规则将此选项传递给 CAP <br/> capsman-or-local - 接口将通过 CAPsMAN 获取配置，或者如果未启用 <code>/interface/wifi/cap</code>，则使用自身配置。 <br/> local - 接口不会联系 CAPsMAN 以获取配置。 |
+| **max-clients**（*整数 1..1000；默认：**1000***） | 关联客户端的最大数量。 |
+| **mode**（*ap* \| *station*） | 接口工作模式 <br/><ul><li><em>ap</em>（默认）- 接口作为接入点运行</li><li><em>station</em> - 接口作为客户端设备，扫描通告所配置 SSID 的接入点</li><li>station-bridge - 接口作为客户端设备并支持 4 地址帧格式，从而可将接口用作网桥端口</li><li>station-pseudobridge - 接口跟踪出站 IP 连接，并执行类似于 IP 伪装工作方式的 MAC 地址转换</li></ul><br/>🛈 <strong>重要：</strong>“wifi”的 station-bridge 模式与运行旧版“wireless”软件包的 AP 不兼容，反之亦然。 <br/><br/> |
+| **multicast-enhance**（*enabled*\| *disabled；默认：**disabled***） | 启用 multicast-enhance 功能后，AP 会将每个组播寻址的 IP 或 IPv6 数据包转换为多个单播寻址帧，分别发往每个已连接的 station。这可能提高链路吞吐量和可靠性，因为与组播帧不同，单播会被 station 确认，并以更高的数据速率发送。 |
+| **qos-classifier**（*dscp-high-3-bits*\| *priority；默认：**priority***） | 指定要遵循的 WMM 规则集。AP 和客户端根据分配给数据包的优先级（依据 WMM 规范）对数据包进行分类 → 1,2 - background；0,3 - best effort；4,5 - video；6,7 - voice。“更优”的接入类别获得信道访问权的概率更高（例如，当信道变为“空闲”后，语音帧的“退避”时间更短，从而确保它们比“较差”类别的帧更有可能被优先发送）。 <br/><ul><li>dscp-high-3-bits - 接口将使用等于 IP DSCP 字段最高 3 位值的 WMM 优先级发送数据包</li><li>priority - 接口将使用由 IP 防火墙或网桥过滤器设置的 WMM 优先级发送数据包<br/></li></ul><br/>🛈 <strong>重要：</strong>802.11ac 无线芯片组不支持 dscp-high-3-bits 分类器模式。对于 802.11ac 接口，请参阅<a href="/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority#set-vlan-or-wmm-priority-from-dscp">由优先级确定 DSCP</a>。 <br/><br/> |
+| **ssid**（*字符串；默认：**no***） | 无线网络的名称，即 (E)SSID。 |
+| **station-roaming**（*no \| yes；默认：**no***） | 运行在 station 或 station-bridge 模式的 Wifi 接口会定期扫描可漫游的候选 AP。到 AP 的信号越弱，扫描越频繁。如果找到信号更好的 AP，station 将漫游到该 AP。支持 FT，并且如果启用了 `steering.wnm`，station 将响应 BSS Transition Request。 |
+| **tx-chains**（*整数列表 0..7*） | 用于发送信号的[射频链](https://en.wikipedia.org/wiki/RF_chain)。默认为对应射频硬件可用的所有链。 |
+| **tx-power**（*整数 0..40*） | 接口发射功率（单位为 dBm）的限制。不能用于将功率设置为超过监管配置所施加的限制。默认未设置。 |
+
+### Datapath 属性 {#datapath-properties}
+
+与无线客户端设备之间的数据包转发相关的参数。
 
 | Property | Description |
 | :-- | :-- |
-| **antenna-gain** (*integer 0..30*) | Overrides the default antenna gain. The <em>master</em> interface of each radio sets the antenna gain for every interface which uses the same radio. <br/> This setting cannot override the antenna gain to be lower than the minimum antenna gain of a radio. No default value. <br/> |
-| **beacon-interval** (*time interval 100ms..1s; default: **100ms***) | Interval between beacon frames of an AP. <br/><br/>🛈 <strong>Important:</strong> The 802.11 standard defines beacon interval in terms of <em>time units</em> (1 TU = 1.024 ms). The actual interval between beacons will be 1 TU for every 1 ms configured. <br/><br/>⚠️ <strong>Warning:</strong> Every AP running on the same radio (i.e. a master AP and all its 'virtual'/'slave' APs) must use the same beacon interval. <br/> |
-| **chains** (*list of integer 0..7* ) | [Radio chains](https://en.wikipedia.org/wiki/RF_chain) to use for receiving signals. Defaults to all chains available to the corresponding radio hardware. |
-| **country** (*name of a country; default: **Latvia***) | Determines which regulatory domain restrictions are applied to an interface. <br/><br/>⚠️ <strong>Warning:</strong> It is important to set this value correctly to comply with local regulations and ensure interoperability with other devices. <br/><br/>In a controlled environment or if you have a special permission to use it in your region, you can select <code>country=Superchannel</code> (with this country profile, router's Tx output power will not be restricted by the software, and the router will output as much power as its hardware chip allows, unless manual <code>tx-power</code> is configured to lower it). Does not work for <strong>wifi-qcom-ac</strong> drivers. |
-| **distance** () | Maximum link distance in kilometers, needs to be set for long-range outdoor links. The value should reflect the distance to the AP or station that is furthest from the device. Unconfigured value allows usage of 2 km links. <br/><br/>⚠️ <strong>Warning:</strong><code>distance</code> is not used by the wifi-qcom-ac package. Setting <code>distance</code> above the actual needed value can have detrimental effects on throughput and latency. <br/> |
-| **dtim-period** (*integer 1..255; default: **1***) | DTIM is a part of the beacon frame that informs power saving (sleeping) stations about incoming multicast and broadcast traffic. <br/> The setting configures a period at which to transmit multicast or broadcast traffic, when there are client devices in power save mode connected to the AP. Expressed as a multiple of the beacon interval (e.g. with default values <code>dtim-period=1</code> and <code>beacon-interval=100ms</code>, it is sent every 1 x 100 ms = 100 ms). <br/> Higher values enable client devices to save more energy, but increase network latency. Lower values enable clients to wake up more often, using more energy. |
-| **hide-ssid** (*no \| yes; default: **no***) | <ul><li><em>yes</em> - AP does not include its SSID in beacon frames, and does not reply to probe requests that have broadcast SSID.</li><li><em>no</em> - AP includes its SSID in the beacon frames, and replies to probe requests that have broadcast SSID.</li></ul> |
-| **hw-protection-mode** (*cts-to-self* \| none \| *rts-cts)* | To reduce frame collisions, you can use: <br/><ul><li><em>cts-to-self</em> - Interface sends CTS frame to own address before transmitting an MPDU (to notify nearby devices to hold off talking over each other);</li><li><em>none </em> - Interface does not use any hardware protection mechanism;</li><li><em>rts-cts -</em> Interface sends an RTS frame before each MPDU (RTS is followed by a CTS from a receiver and the communication happens after that - both RTS and CTS frames can hold off other devices);</li></ul> Default (unset): interface sends RTS frames before re-transmitted MPDUs. |
-| **installation** (*indoor*\|*outdoor*; *default*: **indoor**) | Devices installed outdoors will avoid use of indoor-only radio channels. |
-| **manager** (*capsman* \|*capsman-or-local* \| *local*; default: **local**) | capsman - the interface will act as CAP only; this option should <strong>not</strong> be passed via provisioning rules to the CAP <br/> capsman-or-local - the interface will get configuration via CAPsMAN or use its own, if <code>/interface/wifi/cap</code> is not enabled. <br/> local - interface won't contact CAPsMAN in order to get configuration. |
-| **max-clients** (*integer 1..1000; default: **1000**)* | Maximum number of associated clients. |
-| **mode** (*ap* \| *station*) | Interface operation mode <br/><ul><li><em>ap</em> (default) - interface operates as an access point</li><li><em>station</em> - interface acts as a client device, scanning for access points advertising the configured SSID</li><li>station-bridge - interface acts as a client device and enables support for a 4-address frame format, so that the interface can be used as a bridge port</li><li>station-pseudobridge - the interface keeps track of outgoing IP connections and performs MAC address translation similarly to how IP masquerading works</li></ul><br/>🛈 <strong>Important:</strong> The 'wifi' station-bridge mode is incompatible with APs running the older 'wireless' package and vice versa. <br/><br/> |
-| **multicast-enhance** (*enabled*\| *disabled; default: **disabled***) | With the multicast-enhance feature enabled, an AP will convert every multicast-addressed IP or IPv6 packet into multiple unicast-addressed frames for each connected station. This may improve link throughput and reliability since, unlike multicast frames, unicasts are acknowledged by stations and transmitted using a higher data rate. |
-| **qos-classifier** (*dscp-high-3-bits*\| *priority; default: **priority***) | Specify which WMM ruleset to follow. APs and clients classify packets based on the priority assigned to them (as per WMM specification) → 1,2 - background; 0,3 - best effort; 4,5 - video; 6,7 - voice. "Better" access category has a higher probability of getting access to medium (e.g. voice frames will have a shorter "back off" time after medium becomes "idle", ensuring that they are more likely to be sent out sooner than "worse" category frames). <br/><ul><li>dscp-high-3-bits - interface will transmit data packets using a WMM priority equal to the value of the 3 most significant bits of the IP DSCP field</li><li>priority - interface will transmit data packets using a WMM priority equal to that set by IP firewall or bridge filter<br/></li></ul><br/>🛈 <strong>Important:</strong> 802.11ac wireless chipsets do not support the dscp-high-3-bits classifier mode. For 802.11ac interfaces, please see <a href="/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority#set-vlan-or-wmm-priority-from-dscp">DSCP from priority</a>. <br/><br/> |
-| **ssid** *(string; default: **no**)* | The name of the wireless network, aka the (E)SSID. |
-| **station-roaming** *(no \| yes; Default: **no**)* | The Wifi interface running in station or station-bridge mode will periodically scan for AP candidates to roam to. The weaker the signal to the AP is, the more often the scan will be performed. If an AP with a better signal is found, the station will roam to it. FT is supported, and the station will respond to BSS Transition Request if `steering.wnm` is enabled. |
-| **tx-chains** (*list of integer 0..7*) | [Radio chains](https://en.wikipedia.org/wiki/RF_chain) to use for transmitting signals. Defaults to all chains available to the corresponding radio hardware. |
-| **tx-power** (*integer 0..40*) | A limit on the transmit power (in dBm) of the interface. Can not be used to set power above limits imposed by the regulatory profile. Unset by default. |
+| **bridge** (*bridge interface*) | 要将接口作为网桥端口添加到的网桥接口。虚拟（“从属”）接口默认会添加到与其对应的主接口相同的网桥（如果存在）。主接口默认不会添加到任何网桥。 |
+| **bridge-cost** (*integer; default: **10***) | 作为网桥端口添加时使用的网桥端口开销。 |
+| **bridge-horizon** (*none* \| *integer; default: **none**)* | 作为网桥端口添加时使用的网桥 horizon 值。 |
+| **client-isolation** (*no* \| *yes; default: **no***) | 确定连接到此接口的客户端设备是否（默认）与其他设备隔离。可使用访问列表规则按客户端覆盖此策略，因此一个 AP 可以同时存在隔离和非隔离客户端。来自隔离客户端的流量不会转发给其他客户端，来自非隔离客户端的单播流量也不会转发给隔离客户端。 |
+| **interface-list** (*interface list; default: **no***) | 要将接口作为成员添加到的列表。 |
+| **traffic-processing** (*on-cap \| on-capsman \| on-capsman-secure*) | 🛈 <strong>Important:</strong> 此设置仅在 <strong>7.21beta2</strong> 及更高版本中可用。 <br/><ul><li><code>on-cap</code>：CAP 自身负责处理所有 WiFi 流量（与任何独立 AP 相同）；</li><li><code>on-capsman</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的伪隧道，由 CAPsMAN 负责 CAP 的流量处理；</li><li><code>on-capsman-secure</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的加密伪隧道，由 CAPsMAN 负责 CAP 的流量处理。</li></ul><br/> 🛈 <strong>Important:</strong> 使用 <code>traffic-processing=on-capsman</code> 设置时请注意，由于 CAP 的所有 WiFi 流量现在都由 CAPsMAN 处理（被推送到 CAPsMAN），这会增加 CAPsMAN 的资源消耗（CPU 和 RAM 占用）。 <br/><br/> |
+| **vlan-id** (none \| integer 1..4095; default: **none**) | 为连接到此接口的客户端设备分配的默认 VLAN ID（仅与处于 AP 模式的接口相关）。为客户端分配 VLAN ID 后，来自该客户端的流量会自动打上该 ID 标签，且只有带此 ID 标签的数据包才会转发给该客户端。 <br/><br/> ⚠️ <strong>Warning:</strong> 802.11ac 芯片组不支持此类 VLAN 标记，但可以在网桥设置中将其<a href="/docs/bridging-and-switching#vlan-example-trunk-and-access-ports">配置</a>为 VLAN 接入端口。 <br/> |
 
-### Datapath properties
+### 安全属性 {#security-properties}
 
-Parameters relating to forwarding packets to and from wireless client devices.
+与身份验证相关的参数。
 
 | Property | Description |
 | :-- | :-- |
-| **bridge** (*bridge interface*) | Bridge interface to add interface to, as a bridge port. Virtual ('slave') interfaces are by default added to the same bridge, if any, as the corresponding master interface. Master interfaces are not by default added to any bridge. |
-| **bridge-cost** (*integer; default: **10***) | Bridge port cost to use when adding as bridge port. |
-| **bridge-horizon** (*none* \| *integer; default: **none**)* | Bridge horizon to use when adding as bridge port. |
-| **client-isolation** (*no* \| *yes; default: **no***) | Determines whether client devices connecting to this interface are (by default) isolated from others or not. This policy can be overridden on a per-client basis using access list rules, so an AP can have a mixture of isolated and non-isolated clients. Traffic from an isolated client will not be forwarded to other clients and unicast traffic from a non-isolated client will not be forwarded to an isolated one. |
-| **interface-list** (*interface list; default: **no***) | List to which to add the interface as a member. |
-| **traffic-processing** (*on-cap \| on-capsman \| on-capsman-secure*) | 🛈 <strong>Important:</strong> This setting is only available starting with <strong>7.21beta2</strong> version. <br/><ul><li><code>on-cap</code>, will make it so that the CAP itself is responsible for handling all WiFi traffic (same as any standalone AP would);</li><li><code>on-capsman</code>, will make it so that the CAP's WiFi traffic is forwarded to a pseudo-tunnel to the CAPSMAN and the CAPsMAN becomes responsible for CAP's traffic handling;</li><li><code>on-capsman-secure</code>, will make it so that the CAP's WiFi traffic is forwarded to an encrypted pseudo-tunnel to the CAPSMAN and the CAPsMAN becomes responsible for CAP's traffic handling.</li></ul><br/> 🛈 <strong>Important:</strong> When using <code>traffic-processing=on-capsman</code> setting, be aware that since all the CAP's WiFi traffic now gets handled by the CAPsMAN (gets pushed into the CAPsMAN), it will increase CAPSMAN's resource consumption (CPU and RAM usage). <br/><br/> |
-| **vlan-id** (none \| integer 1..4095; default: **none**) | Default VLAN ID to assign to client devices connecting to this interface (only relevant to interfaces in AP mode). When a client is assigned a VLAN ID, traffic coming from the client is automatically tagged with the ID and only packets tagged with this ID are forwarded to the client. <br/><br/> ⚠️ <strong>Warning:</strong> 802.11ac chipsets do not support this type of VLAN tagging, but they can be <a href="/docs/bridging-and-switching#vlan-example-trunk-and-access-ports">configured</a> as VLAN access ports in bridge settings. <br/> |
+| **authentication-types** (*list of wpa-psk, wpa2-psk, wpa2-psk-sha2, wpa-eap, wpa2-eap, wpa3-psk, owe, wpa3-eap, wpa3-eap-192*) | 要在接口上启用的身份验证类型。 <br/> 默认值为空列表（不进行身份验证，即开放网络）。 <br/> 配置口令会向默认列表添加 <em>wpa2-psk</em> 身份验证方法（如果接口为 AP），或同时添加 <em>wpa-psk</em> 和 <em>wpa2-psk</em>（如果接口为 station）。 <br/> 配置 <em>eap-username</em> 和 <em>eap-password</em> 会向默认列表添加 <em>wpa-eap and wpa2-eap</em> 身份验证方法。 |
+| **beacon-protection** (*disabled*\| *enabled*) | 是否启用 beacon 完整性保护。支持情况取决于 'beacon-protection' 射频能力。 <br/> 对于 802.11be 接口默认启用。 |
+| **connect-group** ( *string*) | 同一 connect group 内的 AP 不允许存在多于 1 个具有相同 MAC 地址的客户端设备。这是为了防止恶意的已授权用户截获发往其他用户的流量（“MacStealer”攻击），或通过伪造受害者的 MAC 地址实施拒绝服务攻击。 <br/> 对具有重复 MAC 地址的新连接的处理方式取决于所涉 AP 接口的 connect-priority。 <br/> 默认情况下，所有 AP 都被分配相同的 connect-group。 |
+| **connect-priority** (accept-priority/hold-priority (*integers*)) | 如果客户端设备的 MAC 地址与另一 AP 上另一活动连接的 MAC 地址相同，这些参数决定如何处理该连接。 <br/>如果（AP2 的 accept-priority）&lt;（AP1 的 hold-priority），则连接到 AP2 会导致客户端从 AP1 被断开。<br/> 如果（AP2 的 accept-priority）=（AP1 的 hold-priority），则仅当无法再通过 AP1 访问该 MAC 地址时才允许连接到 AP2。<br/> 如果（AP2 的 accept-priority）&gt;（AP1 的 hold-priority），则不会接受连接到 AP2。 <br/><br/> 如果省略，hold-priority 与 accept-priority 相同。默认情况下，执行用户身份验证的 AP 比开放 AP 具有更高的优先级（整数值更小）。 |
+| **dh-groups** (*list of 19, 20, 21*) | 在 SAE（WPA3）身份验证中使用的[椭圆曲线密码学组](http://www.iana.org/assignments/ipsec-registry/ipsec-registry.xhtml#ipsec-registry-10)标识符。 |
+| **disable-pmkid** (*no* \| *yes; default: **no***) | 对于处于 AP 模式的接口，禁止在 EAPOL 帧中包含 PMKID。禁用 PMKID 可能导致使用它的客户端设备出现兼容性问题。<ul><li><em>yes</em> - 不在 EAPOL 帧中包含 PMKID。</li><li><em>no</em> - 在 EAPOL 帧中包含 PMKID。</li></ul> |
+| **eap-accounting** (*no* \| *yes; default: **no***) | 为通过 EAP 身份验证的对端向 RADIUS 服务器发送计费信息。 <br/><br/>⚠️ <strong>Warning:</strong> 与 EAP 相关的属性仅与处于 station 模式的接口相关。AP 将 EAP 身份验证委托（透传）给 RADIUS 服务器。 <br/> |
+| **eap-anonymous-identity** (*string; default: **none***) | 用于 EAP 外部身份验证的可选匿名身份。 |
+| **eap-certificate-mode** (*dont-verify-certificate* \| *no-certificates* \| *verify-certificate* \| *verify-certificate-with-crl; default: **dont-verify-certificate***) | 处理 RADIUS 服务器 TLS 证书的策略。 <br/><ul><li>verify-certificate - 要求服务器具有有效证书。检查该证书是否由受信任的证书颁发机构签名。</li><li>dont-verify-certificate - 不对证书执行任何检查。</li><li>no-certificates - 尝试通过执行匿名 Diffie-Hellman 密钥交换来建立 TLS 隧道。在 RADIUS 服务器完全没有证书时使用。</li><li>verify-certificate-with-crl - 与 <em>verify-certificate</em> 相同，但还会通过检查证书吊销列表来验证证书是否有效。</li></ul> |
+| **eap-methods** (*list of* *peap, tls, ttls*) | 用于身份验证的 EAP 方法。默认为所有支持的方法。 |
+| **eap-password** (*string; default: **none***) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 在所选的 EAP 方法需要时使用的密码。 |
+| **eap-tls-certificate** (*certificate; *default: **none***)* | 在所选的 EAP 身份验证方法需要时，要使用的设备证书存储中的证书名称或 ID。 |
+| **eap-username** (*string; *default: **none***)* | 在所选的 EAP 方法需要时使用的用户名。 <br/><br/>⚠️ <strong>Caution:</strong> 配置加密算法时请务必小心。 <br/> 所有客户端设备都必须支持 AP 所使用的组加密算法才能连接，并且如果单播加密算法列表包含某些客户端设备（尤其是 Intel® 8260）不支持的算法，这些设备也会连接失败。 <br/> |
+| **encryption** (*list of  ccmp, ccmp-256, gcmp, gcmp-256, tkip; default: **ccmp***) | 用于加密单播流量所支持的加密算法列表。 <br/> 默认为 <em>ccmp</em>。 <br/><br/>⚠️ <strong>Warning:</strong> 要使客户端设备能够在 2 个 AP 之间成功漫游，这些 AP 必须由同一 RouterOS 实例管理。有关如何集中管理多个 AP 的信息，请参阅 <a href="/docs/wireless/wifi/capsman">CAPsMAN</a><br/> |
+| **ft** (*no \| yes: default: **no***) | 是否启用 802.11r 快速 BSS 切换（漫游）。 |
+| **ft-mobility-domain** (*integer 0..65535; default: **44484 (0xADC4)***) | 快速 BSS 切换的移动域 ID。 |
+| **ft-nas-identifier** (string of *2..96 hex characters*) | 快速 BSS 切换 PMK-R0 密钥持有者标识符。默认值：接口的 MAC 地址。 |
+| **ft-over-ds** (*no* \| *yes; *default: **no****) | 是否启用通过 DS（分布式系统）进行的快速 BSS 切换。 |
+| **ft-preserve-vlanid** (*no* \| *yes* ) | <ul><li>no - 当客户端通过 802.11r 快速 BSS 切换连接到此 AP 时，会根据接入和/或接口设置为其分配 VLAN ID</li><li>yes（默认）- 当客户端通过 802.11r 快速 BSS 切换连接到此 AP 时，会保留其在初始身份验证期间分配的 VLAN ID</li></ul> 当依赖 RADIUS 服务器为用户分配 VLAN ID 时，默认行为至关重要，因为 RADIUS 服务器仅用于初始身份验证。 |
+| **ft-r0-key-lifetime** (*time interval 1s..6w3d12h15m; Default: **600000s (~7 days)***) | 快速 BSS 切换 PMK-R0 加密密钥的生命周期。 |
+| **ft-reassociation-deadline** (*time interval 0..70s; default: **20s***) | 快速 BSS 切换的重关联期限。 |
+| **group-encryption** (*ccmp* \| *ccmp-256* \| *gcmp* \| *gcmp-256* \| *tkip; default: **ccmp***) | 用于加密组播流量的加密算法。 |
+| **group-key-update** (*time interval; default: **24 hours***) | 组临时密钥（用于加密广播流量的密钥）的更新间隔。 |
+| **management-encryption** (*cmac* \| *cmac-256* \| *gmac* \| *gmac-256; default: **cmac***) | 用于加密受保护管理帧的加密算法。 |
+| **management-protection** (*allowed* \| *disabled* \| *required*) | 是否使用 802.11w 管理帧保护。<strong>与标准 wireless 软件包中的管理帧保护不兼容</strong>。 <br/> 默认值取决于所选的身份验证类型。WPA2 允许使用管理帧保护，WPA3 则要求使用。 |
+| **multi-passphrase-group** (*string*) | 要使用的 `/interface/wifi/security/multi-passphrase/` 组名称。在安全配置文件中只能定义一个组。 |
+| **owe-transition-interface** (*interface* \| *auto*) | 在 OWE 过渡模式下运行时，要作为匹配 AP 通告其 MAC 地址和 SSID 的接口名称。 <br/> 将值设为 'auto' 会使 RouterOS 尝试自动匹配同一射频上的开放 AP 和 OWE AP。 <br/> 在设置提供 OWE、同时又要兼容不支持该标准的旧设备的开放 AP 时必需。请参阅<a href="#basic-configuration">上文的配置示例</a>。 |
+| **passphrase** (*string of up to 63 characters*) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 PSK 身份验证类型的口令。默认为空字符串 - ""。 <br/> WPA-PSK 和 WPA2-PSK 身份验证至少需要 8 个字符，而 WPA3-PSK 没有最小口令长度限制。 |
+| **sae-anti-clogging-threshold** (*disabled* \| *integer; default: **5***) | 由于 SAE（WPA3）关联会大量占用 CPU 资源，用伪造的身份验证请求淹没 AP 就构成了一种可行的拒绝服务攻击。 <br/> 此参数通过指定正在进行中的 SAE 身份验证阈值来缓解此类攻击：达到阈值时，AP 会开始要求客户端设备在其身份验证请求中包含绑定到其 MAC 地址的 cookie。之后，AP 只处理包含有效 cookie 的身份验证请求。 |
+| **sae-max-failure-rate** (*disabled* \| *integer; default: **40***) | 每分钟失败的 SAE（WPA3）关联速率，达到该值时 AP 将停止处理新的关联请求。 |
+| **sae-pwe** (*both* \| *hash-to-element* \| *hunting-and-pecking; default: **both***) | 用于推导 SAE 密码元素所支持的方法。 |
+| **wps** (*disabled* \| *push-button; default: **push-button***) | <ul><li><em>push-button</em> - 调用 'wps-push-button' 命令后，AP 将在 2 分钟内接受 WPS 身份验证。物理 WPS 按钮功能尚未实现。</li><li><em>disabled </em>- AP 将不接受 WPS 身份验证</li></ul> |
 
-### Security Properties
-
-Parameters relating to authentication.
-
-| Property | Description |
-| :-- | :-- |
-| **authentication-types** (*list of wpa-psk, wpa2-psk, wpa2-psk-sha2, wpa-eap, wpa2-eap, wpa3-psk, owe, wpa3-eap, wpa3-eap-192*) | Authentication types to enable on the interface. <br/> The default value is an empty list (no authentication, an open network). <br/> Configuring a passphrase adds to the default list the <em>wpa2-psk</em> authentication method (if the interface is an AP) or both <em>wpa-psk</em> and <em>wpa2-psk</em> (if the interface is a station). <br/> Configuring an <em>eap-username</em> and an <em>eap-password</em> adds to the default list the <em>wpa-eap and wpa2-eap</em> authentication methods. |
-| **beacon-protection** (*disabled*\| *enabled*) | Whether to enable beacon integrity protection. Support depends on 'beacon-protection' radio capability. <br/> Enabled by default for 802.11be interfaces. |
-| **connect-group** ( *string*) | APs within the same connect group do not allow more than 1 client device with the same MAC address. This is to prevent malicious authorized users from intercepting traffic intended for other users ('MacStealer' attack) or performing a denial of service attack by spoofing the MAC address of a victim. <br/> Handling of new connections with duplicate MAC addresses depends on the connect-priority of AP interfaces involved. <br/> By default, all APs are assigned the same connect-group. |
-| **connect-priority** (accept-priority/hold-priority (*integers*)) | These parameters determine how a connection is handled if the MAC address of the client device is the same as that of another active connection to another AP. <br/>If (accept-priority of AP2) &lt; (hold-priority of AP1), a connection to AP2 will cause the client to be dropped from AP1.<br/> If (accept-priority of AP2) = (hold-priority of AP1), a connection to AP2 will be allowed only if the MAC address can no longer be reached via AP1.<br/> If (accept-priority of AP2) &gt; (hold-priority of AP1), a connection to AP2 will not be accepted. <br/><br/> If omitted, hold-priority is the same as accept-priority. By default, APs, which perform user authentication, have higher priority (lower integer value), than open APs. |
-| **dh-groups** (*list of 19, 20, 21*) | Identifiers of [elliptic curve cryptography groups](http://www.iana.org/assignments/ipsec-registry/ipsec-registry.xhtml#ipsec-registry-10) to use in SAE (WPA3) authentication. |
-| **disable-pmkid** (*no* \| *yes; default: **no***) | For interfaces in AP mode, disables inclusion of a PMKID in EAPOL frames. Disabling PMKID can cause compatibility issues with client devices that make use of it.<ul><li><em>yes</em> - Do not include PMKID in EAPOL frames.</li><li><em>no</em> - Include PMKID in EAPOL frames.</li></ul> |
-| **eap-accounting** (*no* \| *yes; default: **no***) | Send accounting information to RADIUS server for EAP-authenticated peers. <br/><br/>⚠️ <strong>Warning:</strong> Properties related to EAP are only relevant to interfaces in station mode. APs delegate (passthrough) EAP authentication to the RADIUS server. <br/> |
-| **eap-anonymous-identity** (*string; default: **none***) | Optional anonymous identity for EAP outer authentication. |
-| **eap-certificate-mode** (*dont-verify-certificate* \| *no-certificates* \| *verify-certificate* \| *verify-certificate-with-crl; default: **dont-verify-certificate***) | Policy for handling the TLS certificate of the RADIUS server. <br/><ul><li>verify-certificate - require server to have a valid certificate. Check that it is signed by a trusted certificate authority.</li><li>dont-verify-certificate - Do not perform any checks on the certificate.</li><li>no-certificates - Attempt to establish the TLS tunnel by performing anonymous Diffie-Hellman key exchange. To be used if the RADIUS server has no certificate at all.</li><li>verify-certificate-with-crl - Same as <em>verify-certificate,</em> but also checks if the certificate is valid by checking the Certificate Revocation List.</li></ul> |
-| **eap-methods** (*list of* *peap, tls, ttls*) | EAP methods to consider for authentication. Defaults to all supported methods. |
-| **eap-password** (*string; default: **none***) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Password to use, when the chosen EAP method requires one. |
-| **eap-tls-certificate** (*certificate; *default: **none***)* | Name or id of a certificate in the device's certificate store to use, when the chosen EAP authentication method requires one. |
-| **eap-username** (*string; *default: **none***)* | Username to use when the chosen EAP method requires one. <br/><br/>⚠️ <strong>Caution:</strong> Take care when configuring encryption ciphers. <br/> All client devices MUST support the group encryption cipher used by the AP to connect, and some client devices (notably, Intel® 8260) will also fail to connect if the list of unicast ciphers includes any they don't support. <br/> |
-| **encryption** (*list of  ccmp, ccmp-256, gcmp, gcmp-256, tkip; default: **ccmp***) | A list of ciphers to support for encrypting unicast traffic. <br/> Defaults to <em>ccmp</em>. <br/><br/>⚠️ <strong>Warning:</strong> For a client device to successfully roam between 2 APs, the APs need to be managed by the same instance of RouterOS. For information on how to centrally manage multiple APs, see <a href="/docs/wireless/wifi/capsman">CAPsMAN</a><br/> |
-| **ft** (*no \| yes: default: **no***) | Whether to enable 802.11r fast BSS transitions (roaming). |
-| **ft-mobility-domain** (*integer 0..65535; default: **44484 (0xADC4)***) | The fast BSS transition mobility domain ID. |
-| **ft-nas-identifier** (string of *2..96 hex characters*) | Fast BSS transition PMK-R0 key holder identifier. Default: MAC address of the interface. |
-| **ft-over-ds** (*no* \| *yes; *default: **no****) | Whether to enable fast BSS transitions over DS (distributed system). |
-| **ft-preserve-vlanid** (*no* \| *yes* ) | <ul><li>no - when a client connects to this AP via 802.11r fast BSS transition, it is assigned a VLAN ID according to the access and/or interface settings</li><li>yes (default) - when a client connects to this AP via 802.11r fast BSS transition, it retains the VLAN ID, which it was assigned during initial authentication</li></ul> The default behavior is essential when relying on a RADIUS server to assign VLAN IDs to users, since a RADIUS server is only used for initial authentication. |
-| **ft-r0-key-lifetime** (*time interval 1s..6w3d12h15m; Default: **600000s (~7 days)***) | Lifetime of the fast BSS transition PMK-R0 encryption key. |
-| **ft-reassociation-deadline** (*time interval 0..70s; default: **20s***) | Fast BSS transition reassociation deadline. |
-| **group-encryption** (*ccmp* \| *ccmp-256* \| *gcmp* \| *gcmp-256* \| *tkip; default: **ccmp***) | Cipher to use for encrypting multicast traffic. |
-| **group-key-update** (*time interval; default: **24 hours***) | The interval at which the group temporal key (key for encrypting broadcast traffic) is renewed. |
-| **management-encryption** (*cmac* \| *cmac-256* \| *gmac* \| *gmac-256; default: **cmac***) | Cipher to use for encrypting protected management frames. |
-| **management-protection** (*allowed* \| *disabled* \| *required*) | Whether to use 802.11w management frame protection. <strong>Incompatible with management frame protection in standard wireless package</strong>. <br/> The default value depends on the value of the selected authentication type. WPA2 allows the use of management protection, WPA3 requires it. |
-| **multi-passphrase-group** (*string*) | Name of `/interface/wifi/security/multi-passphrase/` group that will be used. Only a single group can be defined under the security profile. |
-| **owe-transition-interface** (*interface* \| *auto*) | Name of an interface whose MAC address and SSID to advertise as the matching AP when running in OWE transition mode. <br/> Setting the value to 'auto' will make RouterOS try to automatically match open and OWE APs on the same radio. <br/> Required for setting up open APs that offer OWE, but also work with older devices that don't support the standard. See <a href="#basic-configuration">configuration example above</a>. |
-| **passphrase** (*string of up to 63 characters*) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | The passphrase to use for PSK authentication types. Defaults to an empty string - "". <br/> WPA-PSK and WPA2-PSK authentication requires a minimum of 8 chars, while WPA3-PSK does not have a minimum passphrase length. |
-| **sae-anti-clogging-threshold** (*disabled* \| *integer; default: **5***) | Due to SAE (WPA3) associations being CPU resource intensive, overwhelming an AP with bogus authentication requests makes for a feasible denial-of-service attack. <br/> This parameter provides a way to mitigate such attacks by specifying a threshold of in-progress SAE authentications, at which the AP will start requesting that client devices include a cookie bound to their MAC address in their authentication requests. It will then only process authentication requests that contain valid cookies. |
-| **sae-max-failure-rate** (*disabled* \| *integer; default: **40***) | Rate of failed SAE (WPA3) associations per minute, at which the AP will stop processing new association requests. |
-| **sae-pwe** (*both* \| *hash-to-element* \| *hunting-and-pecking; default: **both***) | Methods to support for deriving SAE password element. |
-| **wps** (*disabled* \| *push-button; default: **push-button***) | <ul><li><em>push-button</em> - AP will accept WPS authentication for 2 minutes after the 'wps-push-button' command is called. Physical WPS button functionality is not yet implemented.</li><li><em>disabled </em>- AP will not accept WPS authentication</li></ul> |
-
-### Security multi-passphrase properties
+### 安全 multi-passphrase 属性 {#security-multi-passphrase-properties}
 
 `/interface/wifi/security/multi-passphrase`
 
-`multi-passphrase` allows the use of PPSK - private pre-shared keys.
-It can be used by creating an access list entry and setting `multi-passphrase-group` name, or by assigning the group to a security profile that the interface uses.
+`multi-passphrase` 允许使用 PPSK，即私有预共享密钥。可通过创建 access list 条目并设置 `multi-passphrase-group` 名称来使用，也可将该组分配给接口所使用的安全配置文件。
 
-The total limit of supported passphrases is 10000. The limit is shared between all interfaces. When the interface has an associated multi-passphrase group, upon being enabled it will start caching all passphrases from the specified group. While caching is taking place, the authentication will be slower. Once caching is completed, there will be no perceptible added delay due to the use of a multi-passphrase group.
+支持的密码短语总数上限为 10000。该上限由所有接口共用。当接口关联了 multi-passphrase 组时，接口启用后会开始缓存指定组中的全部密码短语。缓存进行期间，认证速度会变慢。缓存完成后，使用 multi-passphrase 组不会再带来可察觉的额外延迟。
 
-If an access-list is used to apply `multi-passphrase-group`, the caching will start upon the first match for the group, and will continue until a match for the passphrase is found.
+如果通过 access-list 应用 `multi-passphrase-group`，则缓存会在首次匹配到该组时开始，并持续到匹配到密码短语为止。
 
-If there are thousands of entries for possible passphrases under a single group - it might take a few minutes for caching to complete, depending on device configuration and model.
+如果单个 group 下有数千条可能的 passphrase 条目，缓存完成可能需要几分钟，具体取决于设备配置和型号。
 
 :::info
-multi-passphrase is not supported for the WPA3-PSK authentication type.
+WPA3-PSK 认证类型不支持 multi-passphrase。
 :::
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **group** (*string*) | assigning the group to a security profile or an access list will enable use of all passphrases defined under it |
-| **passphrase** (*string of up to 63 characters*) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | The passphrase to use for PSK authentication types. Multiple users can use the same passphrase. <br/> Not compatible with WPA3-PSK. |
-| **vlan-id** (*integer 0..4095; Default: **none***) | vlan-id that will be assigned to clients using this passphrase <br/><br/> ⚠️ <strong>Caution:</strong> Only supported on wifi-qcom interfaces. If wifi-qcom-ac AP has a client that uses a passphrase with an associated vlan-id, the client will not be able to join. |
-| **expires** (*date and time*; "YYYY-MM-DD HH:SS") | The expiration date and time for the passphrase specified in this entry doesn't affect the whole group. Once the date is reached, existing clients using this passphrase will be disconnected, and new clients will not be able to connect using it. If not set, the passphrase can be used indefinitely. |
-| **isolation** (*yes* \| *no*; Default: **no**) | Determines whether the client device using this passphrase is isolated from other clients on the AP. Traffic from an isolated client will not be forwarded to other clients and unicast traffic from a non-isolated client will not be forwarded to an isolated one. |
-| **disabled** (*yes* \| *no*; Default: **no**) |  |
+| **group**（*string*） | 将 group 分配给安全配置文件或访问列表，即可使用其下定义的所有 passphrase |
+| **passphrase**（*最长 63 个字符的字符串*）*[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于 PSK 认证类型的 passphrase。多个用户可使用相同的 passphrase。<br/> 与 WPA3-PSK 不兼容。 |
+| **vlan-id**（*整数 0..4095；默认：**none***） | 将分配给使用此 passphrase 的客户端的 vlan-id <br/><br/> ⚠️ <strong>注意：</strong>仅在 wifi-qcom 接口上受支持。如果 wifi-qcom-ac AP 的客户端使用带关联 vlan-id 的 passphrase，该客户端将无法加入。 |
+| **expires**（*日期和时间*；“YYYY-MM-DD HH:SS”） | 此条目中指定的 passphrase 的过期日期和时间不会影响整个 group。到期后，使用该 passphrase 的现有客户端将被断开，新客户端也将无法使用它连接。如果未设置，则该 passphrase 可无限期使用。 |
+| **isolation**（*yes* \| *no*；默认：**no**） | 确定使用该 passphrase 的客户端设备是否与 AP 上的其他客户端隔离。来自隔离客户端的流量不会转发给其他客户端，来自非隔离客户端的单播流量也不会转发给隔离客户端。 |
+| **disabled**（*yes* \| *no*；默认：**no**） |  |
 
-### Steering properties
+### Steering 属性 {#steering-properties}
 
 :::info
-Unsolicited 802.11v BSS transition management request functionality is supported starting with 7.21.
+自 7.21 起，支持非请求的 802.11v BSS 转换管理请求功能。
 :::
 
-Properties in this category govern mechanisms for advertising potential roaming candidates to client devices.
+此类属性控制向客户端设备通告潜在漫游候选的机制。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **2g-probe-delay**(*no* \| *yes*; Default: *no*) | If <br/><ol><li>This property is set to <em>yes </em>on a 2.4GHz AP and</li><li>said AP is in a steering neighbor group with at least one 5GHz AP then</li></ol> the 2.4GHz AP will forego responding to the first 3 probe requests from each client in a 60 second interval which have a signal-to-noise ratio of &gt; 35 dB. <br/> |
-| **neighbor-group** (*string*) | When sending neighbor reports and BSS transition management requests, an AP will list all other APs within its neighbor group as potential roaming candidates. <br/> By default, a dynamic neighbor group is created for each set of APs with the same SSID and authentication settings. APs operating in the 5GHz band are indicated to be preferable to ones operating in the 2.4GHz band. <br/> A dynamic neighbor group will not be created if EAP is used; it needs to be defined manually. <br/><br/> |
-| **rrm** (*no* \| *yes; Default: **yes***) | Enables sending of 802.11k neighbor reports. <br/> The client may request the "neighbor report" from the AP, when the device wants to "explore/map" its surroundings (the client device can store the report, and it can use it to roam at once or later). |
-| **transition-threshold** (*integer; Default: **-80***) | Sets an RSSI threshold for sending unsolicited 802.11v BSS transition management requests. If the client device sits "below" the configured threshold for the duration of `transition-threshold-time`, it gets marked as a "transition candidate". |
-| **transition-threshold-time** (*time interval; Default: **10***) | Defines a time, in seconds, for how long the client device can sit "below" the configured `transition-threshold` value, to be marked as "transition candidate". |
-| **transition-request-period** (*time interval; Default: **30***) | Defines an interval in seconds, using which, the AP will send unsolicited 802.11v BSS transition management requests to the client device, if it is a "transition candidate". <br/> E.g., using the default value (30s), a request will be sent to the client every 30 seconds for <code>transition-request-count</code> number of total requests. |
-| **transition-request-count** (*count, unlimited; Default: **3***) | Defines how many unsolicited 802.11v BSS transition management requests should be sent out to the client marked as a "transition candidate". One request is sent out immediately after the client gets "transition candidate" status ("-1" count), and the remaining "count" will be sent every <code>transition-request-period</code>. <br/> E.g., using the default value (3), the 1st request gets sent when a client gets "transition candidate" status; the second request gets sent after <code>transition-request-period</code> seconds and the third (last one), after another <code>transition-request-period</code>. <br/> Set to <code>unlimited</code> if you want to send requests without a count limit. |
-| **transition-time** (*time interval, immediate \| unlimited; Default: **unlimited***) | Defines the time, for how long the client device can be a "transition candidate" before it gets forcefully deauthenticated. It can be a <code>time interval</code> in seconds (to deauthenticate the client after the time, which starts running/counting as soon as the device becomes a "transition candidate", expires), it can be <code>immediate</code> (to instantly deauthenticate the client after it becomes a "transition candidate") or <code>unlimited</code> (to never force the client and to continue sending transition requests for the <code>transition-request-count</code> amount, every <code>transition-request-period</code> seconds). <br/><br/>🛈 <strong>Important:</strong> Note that with <code>transition-time=immediate</code>, <code>transition-request-period</code> and <code>transition-request-count</code> become useless, as the client will get deauthenticated instantly after <code>transition-threshold-time</code>. <br/><br/> |
-| **wnm** (*no* \| *yes; Default: **yes***) | Enables sending of solicited 802.11v BSS transition management requests. <br/> A client may request a "roaming suggestion" packet that contains "neighbor list", to help the device switch APs. The client device may accept the suggestion and roam at once, or it can ignore the suggestion and keep its current connection. |
+| **2g-probe-delay**(*no* \| *yes*; Default: *no*) | 如果 <br/><ol><li>在 2.4GHz AP 上将该属性设置为 <em>yes</em>，并且</li><li>该 AP 与至少一个 5GHz AP 位于同一引导邻居组中，</li></ol> 则该 2.4GHz AP 将放弃响应每个客户端在 60 秒间隔内、信噪比 &gt; 35 dB 的前 3 个探测请求。 <br/> |
+| **neighbor-group** (*string*) | 发送邻居报告和 BSS 转换管理请求时，AP 会将其邻居组内的所有其他 AP 列为潜在的漫游候选。 <br/> 默认情况下，会为每一组具有相同 SSID 和认证设置的 AP 创建动态邻居组。工作在 5GHz 频段的 AP 会被标记为优先于工作在 2.4GHz 频段的 AP。 <br/> 如果使用 EAP，则不会创建动态邻居组，需要手动定义。 <br/><br/> |
+| **rrm** (*no* \| *yes; Default: **yes***) | 启用 802.11k 邻居报告的发送。 <br/> 当设备希望“探测/绘制”其周围环境时，客户端可以向 AP 请求“邻居报告”（客户端设备可以保存该报告，并在当下或之后据此漫游）。 |
+| **transition-threshold** (*integer; Default: **-80***) | 设置发送非请求的 802.11v BSS 转换管理请求的 RSSI 阈值。如果客户端设备在 `transition-threshold-time` 时长内持续“低于”配置的阈值，则会被标记为“转换候选”。 |
+| **transition-threshold-time** (*time interval; Default: **10***) | 定义客户端设备持续“低于”配置的 `transition-threshold` 值多久（以秒计）后会被标记为“转换候选”。 |
+| **transition-request-period** (*time interval; Default: **30***) | 定义时间间隔（以秒计）：如果客户端设备是“转换候选”，AP 将按此间隔向其发送非请求的 802.11v BSS 转换管理请求。 <br/> 例如，使用默认值（30 秒）时，每隔 30 秒向客户端发送一个请求，共发送 <code>transition-request-count</code> 个请求。 |
+| **transition-request-count** (*count, unlimited; Default: **3***) | 定义应向被标记为“转换候选”的客户端发送多少个非请求的 802.11v BSS 转换管理请求。客户端获得“转换候选”状态后，会立即发送一个请求（“-1”计数），其余的“计数”则每隔 <code>transition-request-period</code> 发送一次。 <br/> 例如，使用默认值（3）时，客户端获得“转换候选”状态时发送第 1 个请求；<code>transition-request-period</code> 秒后发送第 2 个请求，再经过一个 <code>transition-request-period</code> 后发送第 3 个（最后一个）请求。 <br/> 如果希望不限请求数量，请设置为 <code>unlimited</code>。 |
+| **transition-time** (*time interval, immediate \| unlimited; Default: **unlimited***) | 定义客户端设备在被强制解除认证前可以保持“转换候选”状态的时长。它可以是 <code>time interval</code>（以秒计：一旦设备成为“转换候选”即开始计时，时间到后对客户端解除认证）、<code>immediate</code>（客户端成为“转换候选”后立即解除认证）或 <code>unlimited</code>（从不强制客户端，而是每隔 <code>transition-request-period</code> 秒持续发送 <code>transition-request-count</code> 数量的转换请求）。 <br/><br/>🛈 <strong>重要：</strong>请注意，当 <code>transition-time=immediate</code> 时，<code>transition-request-period</code> 和 <code>transition-request-count</code> 将失去作用，因为客户端在 <code>transition-threshold-time</code> 后会立即被解除认证。 <br/><br/> |
+| **wnm** (*no* \| *yes; Default: **yes***) | 启用发送客户端所请求的 802.11v BSS 转换管理请求。 <br/> 客户端可以请求包含“邻居列表”的“漫游建议”数据包，以帮助设备切换 AP。客户端设备可以接受该建议并立即漫游，也可以忽略该建议并保持当前连接。 |
 
 :::info
-Please understand that **the client can ignore BSS transition management requests**. BSS transition request is a "suggestion" for the client to look for other-better signal APs. After receiving the transition request, it is 100% up to the client to decide whether it wants to switch APs or whether it wants to stay connected to the current AP.
+请注意，**客户端可以忽略 BSS 转换管理请求**。BSS 转换请求只是给客户端的一个“建议”，让其寻找信号更好的其他 AP。收到转换请求后，完全由客户端决定是切换 AP 还是保持与当前 AP 的连接。
 :::
 
 :::info
-**Solicited 802.11v BSS transition management request behaviour:**
+**主动请求的 802.11v BSS 转换管理请求行为：**
 
-A solicited 802.11v BSS transition management packet is sent to the client, per the client's own request. The client device "asks" the AP to provide a "roaming suggestion" (with a "neighbor list") and the AP responds with a transition request (containing the "neighbor list").
+主动请求的 802.11v BSS 转换管理数据包会应客户端自身请求发送给客户端。客户端设备“请求” AP 提供“漫游建议”（附带“邻居列表”），AP 则响应一个转换请求（其中包含“邻居列表”）。
 :::
 
 :::info
-**Unsolicited 802.11v BSS transition management request behaviour:**
+**未经请求的 802.11v BSS 转换管理请求行为：**
 
-An unsolicited 802.11v request is sent to the client, without waiting for the client to request it. The request gets sent, even if the client was not asking for it.
+未经请求的 802.11v 请求会在不等待客户端发起请求的情况下发送给客户端。即使客户端并未请求，该请求也会发送。
 
-If the client's signal gets below `transition-threshold` (default value: -80 dBm) for longer than `transition-threshold-time` (default value: 10 s), then the client gets marked as a "transition candidate". If the client's signal gets above the `transition-threshold`, then the client's "transition candidate" status gets removed.
+如果客户端的信号低于 `transition-threshold`（默认值：-80 dBm）且持续时间超过 `transition-threshold-time`（默认值：10 s），则客户端会被标记为“转换候选者”。如果客户端的信号高于 `transition-threshold`，则移除客户端的“转换候选者”状态。
 
-If the client is a "transition candidate", then it will start receiving **unsolicited 802.11v BSS transition management request** packets (packets "suggesting" to move to other nearby APs). The first such packet will be sent immediately after the client's status changes to the "transition candidate", and the follow-up packets will be sent every `transition-request-period` (default value: 30 s). The `transition-request-count` (default value: 3) number of transition requests will be sent out in total, after which, the AP will stop suggesting the transition (unless `transition-request-count=unlimited` is configured, which makes the AP send out requests non-stop, one request every `transition-request-period`). After the `transition-request-count` number runs out, the client will get the next transition request either after the client requests it itself, or after the client gets unmarked and marked as a "transition candidate" again.
+如果客户端是“转换候选者”，则会开始接收**未经请求的 802.11v BSS 转换管理请求**数据包（这些数据包“建议”客户端迁移到附近的其他 AP）。第一个此类数据包会在客户端状态变为“转换候选者”后立即发送，后续数据包则每隔 `transition-request-period`（默认值：30 s）发送一次。总共会发送 `transition-request-count`（默认值：3）个转换请求，之后 AP 将停止建议转换（除非配置了 `transition-request-count=unlimited`，这会使 AP 不间断地发送请求，每隔 `transition-request-period` 发送一个请求）。`transition-request-count` 指定的数量用完后，客户端只有在自身发起请求后，或者在取消标记并再次被标记为“转换候选者”后，才会收到下一个转换请求。
 
-The value in `transition-time` defines for how long the client device can stay as a "transition candidate", before it gets forcefully disconnected. Possible `transition-time` values: **unlimited** (to continue sending transition requests using `transition-request-period` for the amount of `transition-request-count` and to never forcefully deauthenticate the client), **configurable time** in seconds (to continue sending transition requests using the `transition-request-period` interval and `transition-request-count` number, and then to disconnect the client after the configured `transition-time` has run out), and **immediate** (to send a transition request to the client, when it becomes a "transition candidate", and to instantly disconnect it).
+`transition-time` 的值定义客户端设备在被强制断开之前，可以作为“转换候选者”保持多久。`transition-time` 的可能值：**unlimited**（按照 `transition-request-count` 的数量，使用 `transition-request-period` 继续发送转换请求，并且永不强制对客户端执行去认证）、以秒为单位的 **configurable time**（使用 `transition-request-period` 间隔和 `transition-request-count` 数量继续发送转换请求，然后在配置的 `transition-time` 用完后断开客户端），以及 **immediate**（当客户端成为“转换候选者”时，向客户端发送转换请求，并立即断开它）。
 :::
 
-### Miscellaneous properties
+### 其他属性 {#miscellaneous-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **arp** (*disabled* \| *enabled* \| *local-proxy-arp*  \| *proxy-arp* \| *reply-only; default: **enabled**)* | Address Resolution Protocol mode:<ul><li><em>disabled</em> - the interface will not use ARP</li><li><em>enabled</em> - the interface will use ARP</li><li><em>local-proxy-arp</em> - the router performs proxy ARP on the interface and sends replies to the same interface</li><li><em>proxy-arp</em> - the router performs proxy ARP on the interface and sends replies to other interfaces</li><li><em>reply-only</em> - the interface will only reply to requests originated from matching IP address/MAC address combinations which are entered as static entries in the <a href="/docs/network-management/arp"> ARP</a> table. No dynamic entries will be automatically stored in the ARP table. Therefore for communications to be successful, a valid static entry must already exist.</li></ul> |
-| **arp-timeout** (*time interval* \| *'auto'; default: **30s***) | Determines how long a dynamically added ARP table entry is considered valid since the last packet was received from the respective IP address. Value *auto* equals the value of*arp-timeout* in*`/ip/settings`*, which defaults to 30s. |
-| **disable-running-check** *(no* \| *yes; default: **no***) | <ul><li><em>yes</em> - interface's <em>r</em><em>unning </em>property will be true whenever the interface is not disabled</li><li><em>no</em> - interface's <em>running</em> property will only be true when it has established a link to another device</li></ul> |
+| **arp** (*disabled* \| *enabled* \| *local-proxy-arp*  \| *proxy-arp* \| *reply-only; default: **enabled**)* | Address Resolution Protocol 模式：<ul><li><em>disabled</em>：接口将不使用 ARP</li><li><em>enabled</em>：接口将使用 ARP</li><li><em>local-proxy-arp</em>：路由器在接口上执行代理 ARP，并向同一接口发送应答</li><li><em>proxy-arp</em>：路由器在接口上执行代理 ARP，并向其他接口发送应答</li><li><em>reply-only</em>：接口仅应答来自匹配 IP 地址/MAC 地址组合的请求，这些组合以静态条目形式录入 <a href="/docs/network-management/arp"> ARP</a> 表。动态条目不会自动存储到 ARP 表中。因此，要使通信成功，必须已存在有效的静态条目。</li></ul> |
+| **arp-timeout** (*time interval* \| *'auto'; default: **30s***) | 确定动态添加的 ARP 表条目自上次从相应 IP 地址收到数据包以来被视为有效的时长。值 *auto* 等于 *`/ip/settings`* 中的 *arp-timeout* 值，该值默认为 30s。 |
+| **disable-running-check** *(no* \| *yes; default: **no***) | <ul><li><em>yes</em>：只要接口未禁用，接口的 <em>r</em><em>unning </em>属性就为 true</li><li><em>no</em>：仅当接口已与另一台设备建立链路时，接口的 <em>running</em> 属性才为 true</li></ul> |
 | **disabled** *(no \| yes; default: **yes**)* |  |
-| **mac-address** (*MAC*) | MAC address (BSSID) to use for an interface. <br/> Hardware interfaces default to the MAC address of the associated radio interface. <br/> Default MAC addresses for virtual interfaces are generated by <br/><ol><li>Taking the MAC address of the associated master interface</li><li>Setting the second-least-significant bit of the first octet to 1, resulting in a <a href="https://en.wikipedia.org/wiki/MAC_address#Ranges_of_group_and_locally_administered_addresses" rel="nofollow">locally administered MAC address</a></li><li>If needed, incrementing the last octet of the address to ensure it doesn't overlap with the address of another interface on the device</li></ol> |
-| **mtu** *(integer [32..2290]; Default: **1500**)* | Layer 3 Maximum transmission unit. |
-| **mld-interface** (*interface; default: **none***) | Specifies the affiliated MLD (Multi-Link Device) interface. When two or more wifi interfaces are assigned the same MLD interface (e.g. *mld-interface=mld1*), they operate together as a single logical AP MLD, enabling Multi-Link Operation (MLO). The MLD interface is the logical data forwarding point — traffic is handled at the MLD interface level rather than on the individual affiliated WiFi interfaces. All affiliated WiFi interfaces must share the same SSID, and all participating radios must belong to the same device. MLO requires compatible Wi-Fi 7 (802.11be) hardware. |
-| **mld-name** (*string*) | A unique identifier that designates this interface as an MLD interface. Must be unique and explicitly set when creating an MLD interface manually. |
-| **l2mtu** *(integer [32..2290]; Default: **2290**)* | Layer 2 Maximum transmission unit. |
-| **master-interface** (*interface; default: **none***) | Multiple interface configurations can be run simultaneously on every wireless radio. <br/> Only one of them determines the radio's state (whether it is enabled, what frequency it's using, etc). This 'master' interface is <em>bound</em> to a radio with the corresponding <em>radio-mac.</em><br/> To create additional ('virtual') interface configurations on a radio, they need to be <em>bound</em> to the corresponding master interface. |
-| **name** (*string*) | A name for the interface. Defaults to *wifiN*, where *N* is the lowest integer that has not yet been used for naming an interface. |
+| **mac-address** (*MAC*) | 用于接口的 MAC 地址（BSSID）。<br/> 硬件接口默认使用关联无线接口的 MAC 地址。<br/> 虚拟接口的默认 MAC 地址通过以下方式生成：<br/><ol><li>取关联主接口的 MAC 地址</li><li>将第一个八位组的次低有效位设置为 1，从而得到<a href="https://en.wikipedia.org/wiki/MAC_address#Ranges_of_group_and_locally_administered_addresses" rel="nofollow">本地管理 MAC 地址</a></li><li>如有必要，递增地址的最后一个八位组，以确保其不与设备上另一个接口的地址重叠</li></ol> |
+| **mtu** *(integer [32..2290]; Default: **1500**)* | 第 3 层最大传输单元。 |
+| **mld-interface** (*interface; default: **none***) | 指定所属的 MLD（Multi-Link Device）接口。当两个或更多 Wi-Fi 接口被分配到同一个 MLD 接口（例如 *mld-interface=mld1*）时，它们会作为单个逻辑 AP MLD 协同工作，从而启用多链路操作（MLO）。MLD 接口是逻辑数据转发点——流量在 MLD 接口层面处理，而不是在各个关联的 Wi-Fi 接口上处理。所有关联的 Wi-Fi 接口必须共享同一 SSID，并且所有参与的射频必须属于同一设备。MLO 需要兼容的 Wi-Fi 7 (802.11be) 硬件。 |
+| **mld-name** (*string*) | 用于将此接口指定为 MLD 接口的唯一标识符。手动创建 MLD 接口时，必须显式设置且保持唯一。 |
+| **l2mtu** *(integer [32..2290]; Default: **2290**)* | 第 2 层最大传输单元。 |
+| **master-interface** (*interface; default: **none***) | 每个无线射频上都可以同时运行多个接口配置。<br/> 其中只有一个配置决定射频的状态（是否启用、使用哪个频率等）。此“主”接口<em>绑定</em>到具有对应 <em>radio-mac.</em> 的射频。<br/> 要在射频上创建额外的（“虚拟”）接口配置，需要将它们<em>绑定</em>到对应的主接口。 |
+| **name** (*string*) | 接口的名称。默认为 *wifiN*，其中 *N* 是尚未用于命名接口的最小整数。 |
 
-### Read-only properties
+### 只读属性 {#read-only-properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bound** (*boolean*) (B) | True for <em>master</em> interfaces that are currently available for WiFi manager. <br/> True for a virtual interface (configurations linked to a master interface) when both the interface itself and its master interface are not disabled and the <em>master</em> interface has a bound flag. |
-| **cap** (string) | Shows information about a CAP device if this router is a CAPsMAN and interface does not belong to the device itself, but a CAPsMAN-controlled CAP device. |
-| **default-name** (*string*) | The default name for an interface. |
-| **inactive** (*boolean*) (I) | False for interfaces in AP mode when they've selected a channel for operation (i.e. configuration has been successfully applied). <br/> False for interfaces in station mode when they've connected to an AP (i.e. configuration has been successfully applied, and an AP with matching settings has been found). <br/> True otherwise. |
-| **master** (*boolean*) (M) | True for physical interfaces on the router itself or detected CAP if running as CAPsMAN. <br/> False for virtual interfaces. |
-| **radio-mac** (*MAC*) | The MAC address of the associated radio. |
-| **running** (*boolean*) (R) | True, when an interface has established a link to another device. <br/> If <em>disable-running-check</em> is set to 'yes', true whenever the interface is not disabled. |
+| **bound** (*boolean*) (B) | 对于当前可供 WiFi manager 使用的 <em>master</em> 接口，为 True。<br/>对于虚拟接口（配置关联到 master 接口），当接口本身及其 master 接口均未禁用，且 <em>master</em> 接口具有 bound 标志时，为 True。 |
+| **cap** (string) | 如果此路由器是 CAPsMAN，且接口不属于本设备本身，而属于受 CAPsMAN 控制的 CAP 设备，则显示该 CAP 设备的信息。 |
+| **default-name** (*string*) | 接口的默认名称。 |
+| **inactive** (*boolean*) (I) | 对于处于 AP 模式的接口，当其已选择用于工作的信道时（即配置已成功应用），为 False。<br/>对于处于 station 模式的接口，当其已连接到 AP 时（即配置已成功应用，并且已找到设置匹配的 AP），为 False。<br/>其他情况下为 True。 |
+| **master** (*boolean*) (M) | 对于路由器自身的物理接口，或在作为 CAPsMAN 运行时检测到的 CAP，为 True。<br/>对于虚拟接口，为 False。 |
+| **radio-mac** (*MAC*) | 关联射频的 MAC 地址。 |
+| **running** (*boolean*) (R) | 当接口已与其他设备建立链路时，为 True。<br/>如果 <em>disable-running-check</em> 设置为 'yes'，则只要接口未禁用，就为 true。 |
 
-### Access List {#access-list-1}
+### 访问列表 {#access-list-1}
 
-Filtering parameters:
+过滤参数：
 
-| Parameter | Description |
+| 参数 | 描述 |
 | :-- | :-- |
-| **interface** (*interface* \| *interface-list* \| *any; default: **any***) | Match if the connection takes place on the specified interface or an interface belonging to a specified list. |
-| **mac-address** (*MAC address; default: **none***) | Match if the client device has the specified MAC address. |
-| **mac-address-mask** (*MAC address*) | Modifies the <strong>mac-address</strong> parameter to match if it is equal to the result of performing a bit-wise AND operation on the client MAC address and the given address mask. <br/> Default: FF:FF:FF:FF:FF:FF (i.e. client's MAC address must match value of <strong>mac-address</strong> exactly) |
-| **signal-range** (*min..max*) | Match if the strength of the received signal from the client device is within the given range. Allowed values: '-120..120' |
-| **ssid-regexp** (*regex*) | Match if the given regular expression matches the SSID. |
-| **time** (*start-end,days*) | Match during the specified time of day and (optionally) days of the week. Allowed values: 0s-1d |
-| **multi-passphrase-group** (*string*) | Name of `/interface/wifi/security/multi-passphrase/` group that will be used. Only a single group can be set under one access list entry. |
+| **interface** (*interface* \| *interface-list* \| *any; default: **any***) | 当连接发生在指定接口或属于指定列表的接口上时匹配。 |
+| **mac-address** (*MAC address; default: **none***) | 当客户端设备具有指定的 MAC 地址时匹配。 |
+| **mac-address-mask** (*MAC address*) | 修改 <strong>mac-address</strong> 参数，使其在等于客户端 MAC 地址与给定地址掩码执行按位 AND 运算的结果时匹配。<br/> 默认值：FF:FF:FF:FF:FF:FF（即客户端 MAC 地址必须与 <strong>mac-address</strong> 的值完全匹配） |
+| **signal-range** (*min..max*) | 当来自客户端设备的接收信号强度处于给定范围内时匹配。允许值：'-120..120' |
+| **ssid-regexp** (*regex*) | 当给定正则表达式与 SSID 相匹配时匹配。 |
+| **time** (*start-end,days*) | 在指定的每日时间段和（可选的）星期几内匹配。允许值：0s-1d |
+| **multi-passphrase-group** (*string*) | 将要使用的 `/interface/wifi/security/multi-passphrase/` 组的名称。一个访问列表条目下只能设置一个组。 |
 
-Action parameters:
+动作参数：
 
-| Parameter | Description |
+| 参数 | 描述 |
 | :-- | :-- |
-| **allow-signal-out-of-range** *(time period \| always; default: **0s**)* | The length of time which a connected peer's signal strength is allowed to be outside the range required by the <strong>signal-range</strong> parameter, before it is disconnected. <br/> If the value is set to 'always', peer signal strength is only checked during association. |
-| **action** (*accept* \| *reject* \| *query-radius; default: **accept***) | Whether to authorize a connection <br/><ul><li><em>accept</em> - connection is allowed</li><li><em>reject</em> - connection is not allowed</li><li><em>query-radius</em> - connection is allowed if MAC address authentication of the client's MAC address succeeds</li></ul> |
-| **client-isolation** (*no* \| *yes; default: **none***) | Whether to [isolate](/docs/wireless#datapath-properties) the client from others connected to the same AP. |
-| **passphrase** (*string; *default: **none***) [sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Override the default passphrase with the given value. |
-| **radius-accounting** (*no* \| *yes; *default: **none***)* | Override the default RADIUS accounting policy with the given value. |
-| **vlan-id** (*none* \| *integer 1..4095; *default: **none***)* | Assign the given [VLAN ID](/docs/wireless#datapath-properties) to matched clients. |
+| **allow-signal-out-of-range** *(time period \| always; default: **0s**)* | 已连接对等端的信号强度在断开连接之前，允许超出 <strong>signal-range</strong> 参数所要求范围的时间长度。<br/> 如果该值设置为 'always'，则仅在关联期间检查对端信号强度。 |
+| **action** (*accept* \| *reject* \| *query-radius; default: **accept***) | 是否授权连接 <br/><ul><li><em>accept</em> - 允许连接</li><li><em>reject</em> - 不允许连接</li><li><em>query-radius</em> - 如果对客户端的 MAC 地址进行 MAC 地址认证成功，则允许连接</li></ul> |
+| **client-isolation** (*no* \| *yes; default: **none***) | 是否将客户端与连接到同一 AP 的其他客户端 [isolate](/docs/wireless#datapath-properties)。 |
+| **passphrase** (*string; *default: **none***) [sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 使用给定值覆盖默认密码短语。 |
+| **radius-accounting** (*no* \| *yes; *default: **none***)* | 使用给定值覆盖默认的 RADIUS 计费策略。 |
+| **vlan-id** (*none* \| *integer 1..4095; *default: **none***)* | 为匹配的客户端分配给定的 [VLAN ID](/docs/wireless#datapath-properties)。 |
 
 ### Frequency scan {#frequency-scan-1}
 
