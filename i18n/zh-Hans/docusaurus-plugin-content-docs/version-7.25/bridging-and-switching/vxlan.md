@@ -1,11 +1,11 @@
 ---
 title: "VXLAN"
-description: 'This page documents MikroTik RouterOS''s VXLAN implementation, covering its purpose in expanding VLAN IDs, configuration options for VXLAN interfaces and VTEPs, and forwarding table monitoring. It details settings like MTU, VNI, ARP handling, and multicast group management for Layer 2 overlays over UDP.'
+description: "本页介绍 MikroTik RouterOS 的 VXLAN 实现，涵盖其扩展 VLAN ID 的用途、VXLAN 接口与 VTEP 的配置选项，以及转发表监控。文中详细说明 MTU、VNI、ARP 处理、组播组管理等设置，适用于基于 UDP 的二层覆盖网络。"
 tags:
   - 'vxlan'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/vxlan
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T16:02:13.534Z"
+translated_at: "2026-12-14T16:32:39.431Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -119,41 +119,41 @@ add interface=vxlan1 remote-ip=192.168.20.20
 
 ---
 
-Starting from RouterOS version 7.18, initial support for hardware-offloaded VXLAN was introduced. This makes the offloaded VXLAN data plane possible, supporting encapsulation and decapsulation, and allowing for static one-to-one VLAN-to-VXLAN mappings within a vlan-filtering bridge. Refer to the [L3HW Device Support](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support) documentation for a list of compatible devices.
+自 RouterOS 7.18 版本起，引入了对硬件卸载 VXLAN 的初步支持。由此实现了 VXLAN 数据平面的硬件卸载，支持封装与解封装，并允许在启用 VLAN 过滤的网桥内进行 VLAN 到 VXLAN 的静态一对一映射。有关兼容设备的列表，请参阅 [L3HW 设备支持](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support) 文档。
 
-At this point, some known features are not yet implemented.
+目前，部分已知功能尚未实现。
 
-### Underlay (routing encapsulated VXLAN packets)
+### Underlay（路由封装的 VXLAN 数据包） {#underlay-routing-encapsulated-vxlan-packets}
 
-1. VTEPs are not supported over ECMP.
+1. 不支持在 ECMP 上使用 VTEP。
 
-2. VTEPs are not supported over bond, bridge, VLAN interfaces (only stand-alone routed Ethernet interfaces are supported).
+2. 不支持在 bond、bridge、VLAN 接口上使用 VTEP（仅支持独立的路由以太网接口）。
 
-3. VTEPs are not supported over multicast.
+3. 不支持在组播上使用 VTEPs。
 
-4. VTEPs cannot operate within VRFs.
+4. VTEPs 无法在 VRFs 中运行。
 
-5. VTEPs are not supported with IPv6.
+5. VTEPs 不支持 IPv6。
 
-### Overlay (forwarding between Ethernet and VXLAN)
+### 叠加网络（以太网与 VXLAN 之间的转发） {#overlay-forwarding-between-ethernet-and-vxlan}
 
-1. Routing between different VXLAN VNIs is not supported.
+1. 不支持不同 VXLAN VNI 之间的路由。
 
-2. VTEPs are isolated, and there is no mechanism to control "horizon" between them.
+2. VTEPs 相互隔离，且没有机制控制彼此之间的“horizon”。
 
-3. Bridged VXLAN interfaces do not support IGMP snooping. When snooping is enabled, MDB entries on VXLAN are not offloaded, and multicast traffic gets restricted between Ethernet and VXLAN.
+3. 桥接的 VXLAN 接口不支持 IGMP snooping。启用 snooping 时，VXLAN 上的 MDB 条目不会卸载，且 Ethernet 与 VXLAN 之间的多播流量受限。
 
-4. Bridged VXLAN interfaces are not supported by MLAG.
+4. 桥接的 VXLAN 接口不支持 MLAG。
 
-### Basic configuration example
+### 基本配置示例 {#basic-configuration-example}
 
-In this example, static routing is used to reach remote VTEPs, but dynamic routing protocols like OSPF or BGP could also be used. The upstream interface has a higher MTU to support large packets and VXLAN encapsulation. Below is a network topology overview:
+在此示例中，使用静态路由访问远程 VTEP，但也可以使用 OSPF 或 BGP 等动态路由协议。上游接口具有更高的 MTU，以支持大数据包和 VXLAN 封装。以下是网络拓扑概览：
 
-**sfp-sfpplus1** - upstream (underlay) interface  
-**sfp-sfpplus3** - bridged port for untagged VLAN 10  
-**sfp-sfpplus4** - bridged port for untagged VLAN 20  
-**vxlan-10010** - overlay port for untagged VLAN 10  
-**vxlan-10020** - overlay port for untagged VLAN 20
+**sfp-sfpplus1** - 上游（underlay）接口  
+**sfp-sfpplus3** - 用于未标记 VLAN 10 的桥接端口  
+**sfp-sfpplus4** - 用于未标记 VLAN 20 的桥接端口  
+**vxlan-10010** - 用于未标记 VLAN 10 的 overlay 端口  
+**vxlan-10020** - 用于未标记 VLAN 20 的 overlay 端口
 
 ```routeros
 /interface/bridge

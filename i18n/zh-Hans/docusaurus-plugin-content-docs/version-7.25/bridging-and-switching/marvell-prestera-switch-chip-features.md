@@ -1,6 +1,6 @@
 ---
-title: "Marvell Prestera switch chip features"
-description: 'MikroTik devices with Marvell Prestera switch chip offer high-performance Layer 2 and Layer 3 features including advanced forwarding, routing offloading, VLAN support, QoS, mirroring, and PTP synchronization for precise timekeeping.'
+title: "Marvell Prestera 交换机芯片功能"
+description: "搭载 Marvell Prestera 交换芯片的 MikroTik 设备提供高性能的二层和三层功能，包括高级转发、路由卸载、VLAN 支持、QoS、镜像以及用于精确计时的 PTP 同步。"
 tags:
   - 'crs3xx'
   - 'crs5xx'
@@ -9,10 +9,11 @@ tags:
   - 'prestera'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/marvell-prestera-switch-chip-features
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T16:02:13.534Z"
+translated_at: "2026-12-14T16:32:39.431Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "Marvell Prestera 交换机芯片功能"
 ---
 
 ---
@@ -952,17 +953,17 @@ set ether1 storm-rate=1 limit-broadcasts=yes limit-unknown-unicasts=yes
 - src-port
 
 :::warning
-For VLAN-related matchers or VLAN-related action parameters to work, you need to enable `vlan-filtering` on the bridge interface and make sure that hardware offloading is enabled on those ports, otherwise, these parameters will not have any effect.
+要使与 VLAN 相关的匹配器或 VLAN 相关的动作参数生效，需要在网桥接口上启用 `vlan-filtering`，并确保在这些端口上启用了硬件卸载，否则这些参数将不会生效。
 :::
 :::warning
-When bridge interface `ether-type` is set to `0x8100`, then VLAN-related ACL rules are relevant to frames tagged using regular/customer VLAN (TPID 0x8100); this includes `vlan-id` and `new-vlan-id`. When bridge interface `ether-type` is set to `0x88a8`, then ACL rules are relevant to frames tagged with 802.1ad service tag (TPID 0x88a8).
+当网桥接口的 `ether-type` 设置为 `0x8100` 时，与 VLAN 相关的 ACL 规则作用于使用常规/客户 VLAN（TPID 0x8100）标记的帧；这包括 `vlan-id` 和 `new-vlan-id`。当网桥接口的 `ether-type` 设置为 `0x88a8` 时，ACL 规则作用于带有 802.1ad 服务标签（TPID 0x88a8）标记的帧。
 :::
 
-### Rule counters
+### 规则计数器 {#rule-counters}
 
-Each ACL rule counts the number of packets and bytes it has matched. These counters allow verifying whether a rule is working as expected and how much traffic it handles.
+每条 ACL 规则都会统计其匹配的数据包数和字节数。通过这些计数器，可验证规则是否按预期工作，以及处理了多少流量。
 
-Counters are not displayed by the default `print` command, use `print stats` in the `/interface/ethernet/switch/rule` menu to display them:
+默认的 `print` 命令不显示计数器。在 `/interface/ethernet/switch/rule` 菜单中使用 `print stats` 可显示计数器：
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/switch/rule/print stats
@@ -974,21 +975,21 @@ Columns: SWITCH, COPY-TO-CPU, REDIRECT-TO-CPU, BYTES, PACKETS
 1 switch1  no           no                   0        0
 ```
 
-In this example, the first rule has matched 366 packets (68716 bytes), while the second rule has not matched any traffic yet.
+在本例中，第一条规则已匹配 366 个数据包（68716 字节），而第二条规则尚未匹配任何流量。
 
-Use the `reset-counters` command to clear the counters of selected rules, or `reset-counters [find]` to clear the counters of all rules at once:
+使用 `reset-counters` 命令清除所选规则的计数器，或使用 `reset-counters [find]` 一次性清除所有规则的计数器：
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/switch/rule/reset-counters 0
 ```
 
-## Port Security
+## 端口安全 {#port-security}
 
 ---
 
-It is possible to limit allowed MAC addresses on a single switch port. For example, to allow the 64:D1:54:81:EF:8E MAC address on a switch port, start by switching multiple ports together. In this example, 64:D1:54:81:EF:8E is going to be located behind **ether1**.
+可以限制单个交换机端口上允许的 MAC 地址。例如，要在交换机端口上允许 MAC 地址 64:D1:54:81:EF:8E，首先将多个端口加入同一个交换组。在本例中，64:D1:54:81:EF:8E 将位于 **ether1** 之后。
 
-Create an ACL rule to allow the given MAC address and drop all other traffic on **ether1** (for ingress traffic):
+创建一条 ACL 规则，以允许指定的 MAC 地址并丢弃 **ether1** 上的所有其他流量（针对入站流量）：
 
 ```ros
 /interface/ethernet/switch/rule
@@ -996,8 +997,7 @@ add ports=ether1 src-mac-address=64:D1:54:81:EF:8E/FF:FF:FF:FF:FF:FF switch=swit
 add new-dst-ports="" ports=ether1 switch=switch1
 ```
 
-Egress traffic can still contain information that should not reach devices with unknown MAC addresses.  
-Assuming the ports are switched, disable MAC learning and disable unknown unicast flooding on **ether1**:
+出站流量仍可能包含不应到达 MAC 地址未知的设备的信息。假设这些端口已加入交换组，请禁用 MAC 学习，并在 **ether1** 上禁用未知单播泛洪：
 
 ```ros
 /interface/bridge
@@ -1007,7 +1007,7 @@ add bridge=bridge1 interface=ether1 hw=yes learn=no unknown-unicast-flood=no
 add bridge=bridge1 interface=ether2 hw=yes
 ```
 
-With MAC learning disabled, you need to add a static host entry for 64:D1:54:81:EF:8E (for egress traffic):
+禁用 MAC 学习后，需要为 64:D1:54:81:EF:8E 添加静态主机条目（针对出站流量）：
 
 ```ros
 /interface/bridge/host
@@ -1015,61 +1015,61 @@ add bridge=bridge1 interface=ether1 mac-address=64:D1:54:81:EF:8E
 ```
 
 :::warning
-Broadcast and multicast traffic will still be sent out from **ether1**. You can use the `broadcast-flood` and `unknown-multicast-flood` parameters to prevent it. Note that some solutions might depend on these settings, such as streaming protocols and DHCP.
+广播和多播流量仍会从 **ether1** 发出。可以使用 `broadcast-flood` 和 `unknown-multicast-flood` 参数阻止。注意，某些方案可能依赖这些设置，例如流媒体协议和 DHCP。
 :::
 
-## Dual Boot
+## 双启动 {#dual-boot}
 
 ---
 
-The “dual boot” feature allows you to choose which operating system you prefer to use on CRS3xx series switches, RouterOS or SwOS. The Device operating system could be changed using:
+“双启动”功能允许你在 CRS3xx 系列交换机上选择要使用的操作系统：RouterOS 或 SwOS。可通过以下方式更改设备的操作系统：
 
-- Command-line (`/system/routerboard/settings/set boot-os=swos`)
+- 命令行（`/system/routerboard/settings/set boot-os=swos`）
 - Winbox
 - Webfig
-- Serial Console
+- 串口控制台
 
-More details about SwOS are described here: [SwOS manual](https://help.mikrotik.com/docs/display/SWOS/SwOS).
+有关 SwOS 的更多详细信息，请参阅：[SwOS 手册](https://help.mikrotik.com/docs/display/SWOS/SwOS)。
 
 :::warning
-To check if a model supports booting into SwOS, refer to the [SwOS Model table](https://help.mikrotik.com/docs/spaces/SWOS/pages/76415036/CRS3xx+and+CSS3xx+series+Manual#CRS3xxandCSS3xxseriesManual-Models) and the product page under Specifications "Operating System".
+要检查某个型号是否支持启动进入 SwOS，请参阅 [SwOS 型号表](https://help.mikrotik.com/docs/spaces/SWOS/pages/76415036/CRS3xx+and+CSS3xx+series+Manual#CRS3xxandCSS3xxseriesManual-Models) 以及 Specifications 下“Operating System”对应的产品页面。
 :::
 
-## Configuring SwOS using RouterOS
+## 使用 RouterOS 配置 SwOS {#configuring-swos-using-routeros}
 
 ---
 
-Since RouterOS 6.43 it is possible to load, save and reset SwOS configuration, as well as upgrade SwOS and set an IP address for the CRS3xx series switches by using RouterOS:
+自 RouterOS 6.43 起，可以通过 RouterOS 加载、保存和重置 SwOS 配置，升级 SwOS，并为 CRS3xx 系列交换机设置 IP 地址：
 
-- Save configuration with `/system/swos/save-config`.
-
-:::warning
-The configuration will be saved on the same device with `swos.config` as a filename. Make sure you download the file from your device since the configuration file will be removed after a reboot.
-:::
-
-- Load configuration with `/system/swos/load-config`.
-- Change password with `/system/swos/password`.
-- Reset configuration with `/system/swos/reset-config`.
-- Upgrade SwOS from RouterOS using `/system/swos/upgrade`.
+- 使用 `/system/swos/save-config` 保存配置。
 
 :::warning
-The upgrade command will automatically install the latest available SwOS primary backup version, make sure that your device has access to the Internet in order for the upgrade process to work properly. When the device is booted into SwOS, the version number will include the letter "p", indicating a primary backup version. You can then install the latest available SwOS secondary main version from the SwOS "Upgrade" menu.
+配置将以 `swos.config` 为文件名保存在同一设备上。请确保从设备下载该文件，因为重启后配置文件将被删除。
+:::
+
+- 使用 `/system/swos/load-config` 加载配置。
+- 使用 `/system/swos/password` 更改密码。
+- 使用 `/system/swos/reset-config` 重置配置。
+- 在 RouterOS 中使用 `/system/swos/upgrade` 升级 SwOS。
+
+:::warning
+升级命令将自动安装最新可用的 SwOS 主备份版本。请确保设备可访问 Internet，以便升级过程正常进行。当设备启动进入 SwOS 时，版本号将包含字母“p”，表示这是主备份版本。随后，你可以通过 SwOS 的“Upgrade”菜单安装最新可用的 SwOS 次主版本。
 :::
 
 :::warning
-Starting from RouterOS version 7.17, device-mode restricts SwOS/RouterOS transition for dual-boot; in order to enable: `/system/device-mode/update` routerboard=yes
+从 RouterOS 7.17 版本开始，device-mode 会限制双系统的 SwOS/RouterOS 切换；如需启用：`/system/device-mode/update` routerboard=yes
 :::
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address-acquisition-mode** (*dhcp-only \| dhcp-with-fallback \| static*; Default: **dhcp-with-fallback**) | Changes address acquisition method: dhcp-only - uses only a DHCP client to acquire an address <br/> dhcp-with-fallback - for the first 10 seconds, it will try to acquire an address using a DHCP client. If the request is unsuccessful, then the address falls back to static as defined by the static-ip-address property <br/> static - the address is set as defined by the static-ip-address property |
-| **allow-from** (*IP/Mask*; Default: **0.0.0.0/0**) | IP address or a network from which the switch is accessible. By default, the switch is accessible by any IP address. |
-| **allow-from-ports** (*name*; Default: ) | List of switch ports from which the device is accessible. By default, all ports are allowed to access the switch |
-| **allow-from-vlan** (*integer: 0..4094*; Default: **0**) | VLAN ID from which the device is accessible. By default, all VLANs are allowed |
-| **identity** (*name*; Default: **Mikrotik**) | Name of the switch (used for the Mikrotik Neighbor Discovery protocol) |
-| **static-ip-address** (*IP*; Default: **192.168.88.1**) | IP address of the switch in case the address-acquisition-mode is either set to dhcp-with-fallback or static. By setting a static IP address, the address acquisition process does not change, which is DHCP with fallback by default. This means that the configured static IP address will become active only when there are going to be no DHCP servers in the same broadcast domain |
+| **address-acquisition-mode**（*dhcp-only \| dhcp-with-fallback \| static*；默认：**dhcp-with-fallback**） | 更改地址获取方式：dhcp-only - 仅使用 DHCP 客户端获取地址 <br/> dhcp-with-fallback - 在前 10 秒内，将尝试使用 DHCP 客户端获取地址。如果请求不成功，则地址回退为 static-ip-address 属性所定义的静态地址 <br/> static - 地址按 static-ip-address 属性的定义进行设置 |
+| **allow-from**（*IP/Mask*；默认：**0.0.0.0/0**） | 可访问交换机的 IP 地址或网络。默认情况下，可通过任意 IP 地址访问交换机。 |
+| **allow-from-ports**（*name*；默认：） | 可访问设备的交换机端口列表。默认情况下，允许所有端口访问交换机 |
+| **allow-from-vlan**（*integer: 0..4094*；默认：**0**） | 可访问设备的 VLAN ID。默认情况下，允许所有 VLAN |
+| **identity**（*name*；默认：**Mikrotik**） | 交换机名称（用于 Mikrotik Neighbor Discovery 协议） |
+| **static-ip-address**（*IP*；默认：**192.168.88.1**） | 当 address-acquisition-mode 设置为 dhcp-with-fallback 或 static 时，交换机的 IP 地址。设置静态 IP 地址并不会改变地址获取过程，该过程默认为带回退的 DHCP。这意味着，只有在同一广播域中没有 DHCP 服务器时，所配置的静态 IP 地址才会生效 |
 
-## See also
+## 另请参阅 {#see-also}
 
 [Basic VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching)
 
