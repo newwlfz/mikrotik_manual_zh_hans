@@ -7,7 +7,7 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/user-guides/port-knocking
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T20:43:45.184Z"
+translated_at: "2026-12-14T21:14:44.580Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
