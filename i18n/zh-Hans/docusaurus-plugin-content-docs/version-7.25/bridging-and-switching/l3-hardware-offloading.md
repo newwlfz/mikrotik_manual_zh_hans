@@ -1,15 +1,16 @@
 ---
-title: "L3 Hardware Offloading"
-description: 'L3 Hardware Offloading enables routing at wire speed by offloading CPU-intensive tasks to the switch chip. This page details how to configure L3HW for entire switches, individual ports, and global settings like IPv6 support and FastTrack offloading, with warnings about potential impacts on existing connections.'
+title: "L3 硬件卸载"
+description: "L3 硬件卸载通过将 CPU 密集型任务卸载到交换芯片，实现线速路由。本页详细介绍如何为整个交换机、单个端口以及 IPv6 支持和 FastTrack 卸载等全局设置配置 L3HW，并警告可能对现有连接造成的影响。"
 tags:
   - 'l3hw'
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/l3-hardware-offloading
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T15:02:53.485Z"
+translated_at: "2026-12-14T15:33:58.663Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "L3 硬件卸载"
 ---
 
 **三层硬件卸载**（**L3HW**，也称为 IP 交换或硬件路由）可将部分路由器功能卸载到交换芯片上。这样在路由数据包时可达到线速，而仅靠 CPU 根本无法实现。

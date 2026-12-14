@@ -1,16 +1,17 @@
 ---
-title: "User"
-description: 'RouterOS user management: local user database, user groups and policies, password complexity and expiry, session inactivity handling, SSH key authentication, and RADIUS authentication and accounting for management logins.'
+title: "用户"
+description: "RouterOS 用户管理：本地用户数据库、用户组和策略、密码复杂度与过期、会话不活动处理、SSH 密钥认证，以及管理登录的 RADIUS 认证与计帐。"
 tags:
   - 'user-management'
   - 'radius'
   - 'user-groups'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/user
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T15:02:53.485Z"
+translated_at: "2026-12-14T15:33:58.663Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "用户"
 ---
 
 `/user` 中的路由器用户功能用于管理通过管理工具访问路由器的账户：WinBox、WebFig、通过 SSH 或 Telnet 访问的控制台、API 和 REST API。RouterOS 使用本地用户数据库或 RADIUS 服务器对用户进行认证。每个用户只能属于一个用户组，该组的策略定义用户可在路由器上执行的操作。有关加固建议（每位管理员独立账户、密钥登录、服务限制），请参阅[保护路由器](/docs/getting-started/securing-your-router)。

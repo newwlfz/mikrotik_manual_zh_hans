@@ -9,7 +9,7 @@ tags:
   - 'prestera'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/marvell-prestera-switch-chip-features
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T15:02:53.485Z"
+translated_at: "2026-12-14T15:33:58.663Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -123,30 +123,30 @@ translation_source: "llm"
 
 ### VLAN 过滤 {#vlan-filtering}
 
-Detailed architectural concepts and configuration steps are covered in the main [Bridge VLAN Filtering](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) section.
+有关详细架构概念和配置步骤，请参阅主 [网桥 VLAN 过滤](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) 章节。
 
-#### Supported VLAN Implementations
+#### 支持的 VLAN 实现 {#supported-vlan-implementations}
 
-Depending on your network design, you can implement several hardware-offloaded VLAN topologies:
+根据网络设计，您可以实现多种硬件卸载的 VLAN 拓扑：
 
-- **Port-Based VLAN:** See the step-by-step configuration guide in the [Bridge VLAN Filtering](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) section.
-- **Protocol-Based VLAN:** Configured via the switch rule table to map specific network protocols.
-- **MAC-Based VLAN:** Maps specific source MAC addresses to a designated VLAN ID.
+- **基于端口的 VLAN：** 详细分步配置指南请参阅 [网桥 VLAN 过滤](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) 章节。
+- **基于协议的 VLAN：** 通过交换机规则表配置，将特定网络协议映射到 VLAN。
+- **基于 MAC 的 VLAN：** 将特定的源 MAC 地址映射到指定的 VLAN ID。
 
 ---
 
-### MAC-Based VLAN Configuration
+### 基于 MAC 的 VLAN 配置 {#mac-based-vlan-configuration}
 
-:::warning Hardware & Forwarding Restrictions
+:::warning 硬件和转发限制
 
-- **Rule Capacity:** This functionality utilizes the hardware Switch Rule table. Refer to the [Switch Chip Model Capacity Table](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models) to verify how many rules your specific device supports.
-- **CPU Forwarding Limitation:** MAC-based VLANs apply strictly to traffic switched between hardware ports. If a packet is routed or forwarded to the CPU, the bridge port's default `pvid` is enforced instead of the `new-vlan-id` action defined in your ACL rules.
-- **DHCP Conflict:** MAC-based VLAN matching will fail to process DHCP packets if `dhcp-snooping=yes` is enabled on the bridge.
+- **规则容量：** 该功能使用硬件交换规则表。请参阅 [交换芯片型号容量表](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models)，确认具体设备支持的规则数量。
+- **CPU 转发限制：** 基于 MAC 的 VLAN 仅适用于硬件端口之间交换的流量。如果数据包被路由或转发至 CPU，则强制使用网桥端口的默认 `pvid`，而非 ACL 规则中定义的 `new-vlan-id` 操作。
+- **DHCP 冲突：** 如果网桥上启用了 `dhcp-snooping=yes`，基于 MAC 的 VLAN 匹配将无法处理 DHCP 数据包。
 :::
 
-#### Configuration Example
+#### 配置示例 {#configuration-example}
 
-Enable switching on ports by creating a bridge with enabled hw-offloading:
+通过创建启用了 hw-offloading 的网桥，在端口上启用交换功能：
 
 ```ros
 /interface/bridge
@@ -156,14 +156,14 @@ add bridge=bridge1 interface=ether2 hw=yes
 add bridge=bridge1 interface=ether7 hw=yes
 ```
 
-Add VLANs in the Bridge VLAN table and specify ports:
+在 Bridge VLAN 表中添加 VLAN 并指定端口：
 
 ```ros
 /interface/bridge/vlan
 add bridge=bridge1 tagged=ether2 untagged=ether7 vlan-ids=200,300,400
 ```
 
-Add Switch rules which assign VLAN id based on MAC address:
+添加 Switch rules，根据 MAC 地址分配 VLAN id：
 
 ```ros
 /interface/ethernet/switch/rule
@@ -172,17 +172,16 @@ add switch=switch1 ports=ether7 src-mac-address=84:37:62:DF:04:20/FF:FF:FF:FF:FF
 add switch=switch1 ports=ether7 src-mac-address=E7:16:34:A1:CD:18/FF:FF:FF:FF:FF:FF new-vlan-id=400
 ```
 
-#### Protocol Based VLAN
+#### 基于协议的 VLAN {#protocol-based-vlan}
 
 :::warning
 
-- The Switch Rule table is used for Protocol Based VLAN functionality, see [this table](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models) on how many rules each device supports.
-- Protocol-based VLANs will only work properly between switch ports and not between switch ports and CPU. When a packet is being forwarded to the CPU, the `pvid` property for the bridge port will always be used instead of `new-vlan-id` from ACL rules.
-- Protocol-based VLANs will not work for DHCP packets when DHCP snooping is enabled.
-
+- Switch Rule 表用于基于协议的 VLAN 功能，具体每台设备支持的规则数量请参阅 [该表](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models)。
+- 基于协议的 VLAN 仅在交换机端口之间正常工作，在交换机端口与 CPU 之间不工作。当数据包转发到 CPU 时，始终使用网桥端口的 `pvid` 属性，而不使用 ACL 规则中的 `new-vlan-id`。
+- 启用 DHCP snooping 时，基于协议的 VLAN 对 DHCP 数据包不工作。
 :::
 
-Enable switching on ports by creating a bridge with enabled hw-offloading:
+通过创建启用了 hw-offloading 的网桥，在端口上启用交换功能：
 
 ```ros
 /interface/bridge
@@ -194,7 +193,7 @@ add bridge=bridge1 interface=ether7 hw=yes
 add bridge=bridge1 interface=ether8 hw=yes
 ```
 
-Add VLANs in the Bridge VLAN table and specify ports:
+在 Bridge VLAN 表中添加 VLAN 并指定端口：
 
 ```ros
 /interface/bridge/vlan
@@ -203,7 +202,7 @@ add bridge=bridge1 tagged=ether2 untagged=ether7 vlan-ids=300
 add bridge=bridge1 tagged=ether2 untagged=ether8 vlan-ids=400
 ```
 
-Add Switch rules which assign VLAN ID based on MAC protocol:
+添加 Switch 规则，按 MAC 协议分配 VLAN ID：
 
 ```ros
 /interface/ethernet/switch/rule
@@ -212,19 +211,19 @@ add mac-protocol=ipx new-vlan-id=300 ports=ether7 switch=switch1
 add mac-protocol=0x80F3 new-vlan-id=400 ports=ether8 switch=switch1
 ```
 
-#### VLAN Tunneling (Q-in-Q)
+#### VLAN 隧道（Q-in-Q） {#vlan-tunneling-q-in-q}
 
-Since RouterOS v6.43, it is possible to use a provider bridge (IEEE 802.1ad) and Tag Stacking VLAN filtering, and hardware offloading at the same time. The configuration is described in the [Bridge VLAN Tunneling (Q-in-Q)](/docs/bridging-and-switching/vlan#q-in-q) section.
+自 RouterOS v6.43 起，可同时使用 provider bridge（IEEE 802.1ad）、Tag Stacking VLAN 过滤和硬件卸载。配置说明见 [网桥 VLAN 隧道（Q-in-Q）](/docs/bridging-and-switching/vlan#q-in-q) 一节。
 
 :::danger
-Devices with the switch chip Marvell-98DX3257 (e.g. CRS354 series) do not support VLAN filtering on 1Gbps Ethernet interfaces for other VLAN types (`0x88a8` and `0x9100`).
+配备 Marvell-98DX3257 交换芯片的设备（例如 CRS354 系列）不支持在 1Gbps 以太网接口上对其他 VLAN 类型（`0x88a8` 和 `0x9100`）进行 VLAN 过滤。
 :::
 
-### Ingress VLAN translation
+### 入口 VLAN 转换 {#ingress-vlan-translation}
 
-It is possible to translate a certain VLAN ID to a different VLAN ID using ACL rules on an ingress port. In this example we create two ACL rules, allowing bidirectional communication. This can be done by doing the following.
+可以借助入口端口上的 ACL 规则，将特定 VLAN ID 转换为另一个 VLAN ID。本示例创建两条 ACL 规则，以允许双向通信。可通过以下操作完成。
 
-Create a new bridge and add ports to it with hardware offloading:
+创建新网桥，并在启用硬件卸载的情况下向其中添加端口：
 
 ```ros
 /interface/bridge
@@ -234,7 +233,7 @@ add interface=ether1 bridge=bridge1 hw=yes
 add interface=ether2 bridge=bridge1 hw=yes
 ```
 
-Add ACL rules to translate a VLAN ID in each direction:
+为每个方向添加 ACL 规则以转换 VLAN ID：
 
 ```ros
 /interface/ethernet/switch/rule
@@ -242,7 +241,7 @@ add new-dst-ports=ether2 new-vlan-id=20 ports=ether1 switch=switch1 vlan-id=10
 add new-dst-ports=ether1 new-vlan-id=10 ports=ether2 switch=switch1 vlan-id=20
 ```
 
-Add both VLAN IDs to the bridge VLAN table:
+将两个 VLAN ID 都添加到网桥 VLAN 表：
 
 ```ros
 /interface/bridge/vlan
@@ -250,38 +249,38 @@ add bridge=bridge1 tagged=ether1 vlan-ids=10
 add bridge=bridge1 tagged=ether2 vlan-ids=20
 ```
 
-Enable bridge VLAN filtering:
+启用网桥 VLAN 过滤：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
 :::warning
-Bidirectional communication is limited only between two switch ports. Translating VLAN ID between more ports can cause traffic flooding or incorrect forwarding between the same VLAN ports.
+双向通信仅限于两个交换机端口之间。在多个端口之间转换 VLAN ID 可能导致同一 VLAN 端口之间出现流量泛洪或错误转发。
 
-**Caution:** By enabling `vlan-filtering` you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a [Management port](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#management-access-configuration).
+**注意：** 启用 `vlan-filtering` 后，将过滤以 CPU 为目标地址的流量。启用 VLAN 过滤前，请确保已设置 [管理端口](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#management-access-configuration)。
 :::
 
 ## (R/M)STP
 
 ---
 
-MikroTik devices with a Marvell Prestera switch are capable of running STP, RSTP, and MSTP on a hardware level. For more detailed information, you should check out the [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol) manual page and for relevant configuration/monitoring options see the [Bridging and Switching](/docs) page.
+配备 Marvell Prestera 交换芯片的 MikroTik 设备可在硬件层面运行 STP、RSTP 和 MSTP。有关详细信息，请参阅 [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol) 手册页面；有关配置和监控选项，请参阅 [桥接和交换](/docs) 页面。
 
 ## Bonding
 
 ---
 
-MikroTik devices with Marvell Prestera switch support hardware offloading with bonding interfaces. Only `802.3ad` (LACP), `balance-xor` (static LAG) and `active-backup` bonding modes are hardware offloaded; other bonding modes will use the CPU's resources. You can find more information about the bonding interfaces in the [Bonding Interface](/docs/high-availability-solutions/bonding) section.
+配备 Marvell Prestera 交换芯片的 MikroTik 设备支持 Bonding 接口硬件卸载。仅 `802.3ad` (LACP)、`balance-xor` (static LAG) 和 `active-backup` Bonding 模式支持硬件卸载；其他 Bonding 模式将使用 CPU 资源。有关 Bonding 接口的详细信息，请参阅 [Bonding 接口](/docs/high-availability-solutions/bonding) 章节。
 
-To create a hardware offloaded bonding interface, you must create a bonding interface with a supported bonding mode:
+要创建硬件卸载的 bonding 接口，必须使用受支持的 bonding 模式创建 bonding 接口：
 
 ```ros
 /interface/bonding
 add mode=802.3ad name=bond1 slaves=ether1,ether2
 ```
 
-This interface can be added to a bridge alongside other interfaces:
+该接口可以与其他接口一起添加到网桥中：
 
 ```ros
 /interface/bridge
@@ -293,10 +292,10 @@ add bridge=bridge interface=ether4 hw=yes
 ```
 
 :::warning
-Do not add interfaces to a bridge that are already in a bond, RouterOS will not allow you to add an interface to a bridge that is already a slave port for bonding.
+不要将已在 bond 中的接口添加到网桥，RouterOS 不允许将已经是 bonding 从端口的接口添加到网桥。
 :::
 
-Make sure that the bonding interface is hardware offloaded by checking the "H" flag:
+检查“H”标志，确认 bonding 接口已启用硬件卸载：
 
 ```text
 /interface/bridge/port/print 
@@ -308,35 +307,35 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 ```
 
 :::warning
-With HW-offloaded bonding interfaces, the built-in switch chip will always use Layer2+Layer3+Layer4 for a transmit hash policy; changing the transmit hash policy manually will have no effect.
+对于硬件卸载的 bonding 接口，内置交换芯片将始终使用 Layer2+Layer3+Layer4 作为传输哈希策略；手动更改传输哈希策略将不会生效。
 :::
 
-### Configuration example - VLANs with bonds
+### 配置示例 - 带 bond 的 VLAN {#configuration-example---vlans-with-bonds}
 
-This section will show how to configure multiple switches to use bonding interfaces and port-based VLANs, and it will also show a working example with a DHCP-Server, inter-VLAN routing, management IP, and invalid VLAN filtering configuration.
+本节介绍如何配置多台交换机以使用 bonding 接口和基于端口的 VLAN，并给出一个可用的示例，其中包含 DHCP-Server、VLAN 间路由、管理 IP 以及无效的 VLAN 过滤配置。
 
-For this network topology, we will be using two CRS326-24G-2S+, one CRS317-1G-16S+, and one CCR1072-1G-8S+.
+此网络拓扑使用两台 CRS326-24G-2S+、一台 CRS317-1G-16S+ 和一台 CCR1072-1G-8S+。
 
 ![CRS3xx VLANs with Bonds](/img/4664a0d68abb9987.webp)
 
-In this setup, SwitchA and SwitchC will tag all traffic from ports ether1-ether8 to VLAN ID 10, ether9-ether16 to VLAN ID 20, and ether17-ether24 to VLAN ID 30. Management will only be possible if a user is connecting with tagged traffic with VLAN ID 99 from ether1 on SwitchA or SwitchB. Connecting to all devices will also be possible from the router using tagged traffic with VLAN ID 99. The SFP+ ports in this setup are going to be used as VLAN trunk ports while being in a bond to create a LAG interface.
+在此设置中，SwitchA 和 SwitchC 会将来自端口 ether1-ether8 的所有流量标记为 VLAN ID 10，将 ether9-ether16 标记为 VLAN ID 20，并将 ether17-ether24 标记为 VLAN ID 30。仅当用户从 SwitchA 或 SwitchB 的 ether1 使用带 VLAN ID 99 标记的流量进行连接时，才能进行管理。也可以从路由器使用带 VLAN ID 99 标记的流量连接到所有设备。此设置中的 SFP+ 端口将在 bond 中用作 VLAN trunk 端口，以创建 LAG 接口。
 
-#### Configure bonding
+#### 配置 bonding {#configure-bonding}
 
-Bonding interfaces are used when a larger amount of bandwidth is required. This is done by creating a link aggregation group, which also provides hardware automatic failover and load balancing for switches. By adding two 10Gbps interfaces to bonding, you can increase the theoretical bandwidth limit to 20Gbps. Make sure that all bonded interfaces are linked to the same speed rates.
+当需要更大的带宽时，可使用 bonding 接口。其做法是创建链路聚合组，该聚合组还能为交换机提供硬件自动故障切换和负载均衡。将两个 10Gbps 接口加入 bonding，即可把理论带宽上限提升到 20Gbps。请确保所有加入 bonding 的接口都连接到相同的速率。
 
 :::info
-When using the hardware-offloaded bridge, the switch aggregates traffic using the built-in switch chip without using CPU resources.
+使用硬件卸载的网桥时，交换机会通过内置交换芯片聚合流量，而不消耗 CPU 资源。
 :::
 
-To create a 20Gbps bonding interface from sfp-sfpplus1 and sfp-sfpplus2 between SwitchA and SwitchB and between SwitchC and SwitchB, use these commands on **SwitchA** and **SwitchC**:
+要在 SwitchA 与 SwitchB 之间、SwitchC 与 SwitchB 之间，使用 sfp-sfpplus1 和 sfp-sfpplus2 创建 20Gbps 的 bonding 接口，请在 **SwitchA** 和 **SwitchC** 上执行以下命令：
 
 ```ros
 /interface/bonding
 add mode=802.3ad name=bond_1-2 slaves=sfp-sfpplus1,sfp-sfpplus2
 ```
 
-To create a 40Gbps bonding interface between SwitchB and the Router and a 20Gbps bonding interface between SwitchA and SwitchC, use these commands on **SwitchB**:
+要在 SwitchB 与 Router 之间创建 40Gbps 的 bonding 接口，并在 SwitchA 与 SwitchC 之间创建 20Gbps 的 bonding 接口，请在 **SwitchB** 上执行以下命令：
 
 ```ros
 /interface/bonding
@@ -345,7 +344,7 @@ add mode=802.3ad name=bond_3-4 slaves=sfp-sfpplus3,sfp-sfpplus4
 add mode=802.3ad name=bond_5-6-7-8 slaves=sfp-sfpplus5,sfp-sfpplus6,sfp-sfpplus7,sfp-sfpplus8
 ```
 
-In our case the Router needs a software-based bonding interface. Use these commands on the **Router**:
+在本例中，Router 需要一个基于软件的 bonding 接口。在 **Router** 上使用以下命令：
 
 ```ros
 /interface/bonding
@@ -353,12 +352,12 @@ add mode=802.3ad name=bond_1-2-3-4 slaves=sfp-sfpplus1,sfp-sfpplus2,sfp-sfpplus3
 ```
 
 :::info
-Interface bonding does not create an interface with a larger link speed. Interface bonding creates a virtual interface that can load balance traffic over multiple interfaces. More details can be found on the [LAG interfaces and load balancing](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#lag-interfaces-and-load-balancing) page.
+接口绑定不会创建链路速率更高的接口。接口绑定创建虚拟接口，可在多个接口上负载均衡流量。详情请参阅 [LAG 接口与负载均衡](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#lag-interfaces-and-load-balancing) 页面。
 :::
 
-#### Configure port switching
+#### 配置端口交换 {#configure-port-switching}
 
-All switches in this setup require that all used ports are switched together. For bonding, you should add the bonding interface as a bridge port, instead of individual bonding ports. Use these commands on **SwitchA** and **SwitchC**:
+此方案中的所有交换机均要求将所用端口一起交换。进行 bonding 时，应将 bonding 接口作为网桥端口添加，而不是添加各个 bonding 端口。在 **SwitchA** 和 **SwitchC** 上使用以下命令：
 
 ```ros
 /interface/bridge
@@ -391,7 +390,7 @@ add bridge=bridge interface=ether24 pvid=30
 add bridge=bridge interface=bond_1-2
 ```
 
-Add all bonding interfaces to a single bridge on SwitchB by using these commands on **SwitchB**:
+在 SwitchB 上使用以下命令，将所有 bonding 接口添加到 **SwitchB** 上的同一个网桥中：
 
 ```ros
 /interface/bridge
@@ -402,41 +401,41 @@ add bridge=bridge interface=bond_3-4
 add bridge=bridge interface=bond_5-6-7-8
 ```
 
-#### Configure management IP
+#### 配置管理 IP {#configure-management-ip}
 
-It is very useful to create a management interface and assign an IP address to it to preserve access to the switch. This is also very useful when updating your switches since such traffic to the switch will be blocked when enabling invalid VLAN filtering.
+创建管理接口并为其分配 IP 地址以保留对交换机的访问权限，这非常有用。更新交换机时这同样非常有用，因为启用无效的 VLAN 过滤后，发往交换机的此类流量将被阻断。
 
-Create a routable VLAN interface on **SwitchA**, **SwitchB,** and **SwitchC**:
+在 **SwitchA**、**SwitchB** 和 **SwitchC** 上创建可路由的 VLAN 接口：
 
 ```ros
 /interface/vlan
 add interface=bridge name=MGMT vlan-id=99
 ```
 
-The Router needs a routable VLAN interface to be created on the bonding interface. Use these commands to create a VLAN interface on the **Router**:
+需要在 bonding 接口上为 Router 创建可路由的 VLAN 接口。使用以下命令在 **Router** 上创建 VLAN 接口：
 
 ```ros
 /interface/vlan
 add interface=bond_1-2-3-4 name=MGMT vlan-id=99
 ```
 
-For this guide, we are going to use these addresses for each device:
+本指南中，各设备使用以下地址：
 
-| Device | Address |
+| 设备 | 地址 |
 | :-- | :-- |
 | Router | 192.168.99.1 |
 | SwitchA | 192.168.99.2 |
 | SwitchB | 192.168.99.3 |
 | SwitchC | 192.168.99.4 |
 
-Add an IP address for each switch device on the VLAN interface (change X to the appropriate number):
+在 VLAN 接口上为每台交换机设备添加 IP 地址（将 X 替换为相应数字）：
 
 ```ros
 /ip/address
 add address=192.168.99.X/24 interface=MGMT
 ```
 
-Do not forget to add the default gateway and specify a DNS server on the switch devices:
+不要忘记在交换机设备上添加默认网关并指定 DNS 服务器：
 
 ```ros
 /ip/route
@@ -445,23 +444,23 @@ add gateway=192.168.99.1
 set servers=192.168.99.1
 ```
 
-Add the IP address on the **Router**:
+在 **Router** 上添加 IP 地址：
 
 ```ros
 /ip/address
 add address=192.168.99.1/24 interface=MGMT
 ```
 
-#### Configure invalid VLAN filtering
+#### 配置无效 VLAN 过滤 {#configure-invalid-vlan-filtering}
 
-Since most ports on SwitchA and SwitchC are going to be access ports, you can set all ports to accept only certain types of packets, in this case, we will want SwitchA and SwitchC to only accept untagged packets. Use these commands on **SwitchA** and **SwitchC**:
+由于 SwitchA 和 SwitchC 上的大多数端口都将用作接入端口，因此可以将所有端口设置为仅接受特定类型的数据包；在本例中，我们希望 SwitchA 和 SwitchC 仅接受未标记的数据包。在 **SwitchA** 和 **SwitchC** 上使用以下命令：
 
 ```ros
 /interface/bridge/port
 set [ find ] frame-types=admit-only-untagged-and-priority-tagged
 ```
 
-There is an exception for frame types on SwitchA and SwitchC. In this setup, access to the management is required from ether1 and bonding interfaces. They require that tagged traffic can be forwarded. Use these commands on **SwitchA** and **SwitchC**:
+SwitchA 和 SwitchC 上的帧类型有一个例外。在此设置中，需要从 ether1 和 bonding 接口进行管理访问。这些接口要求能够转发带标签的流量。在 **SwitchA** 和 **SwitchC** 上使用以下命令：
 
 ```ros
 /interface/bridge/port
@@ -469,20 +468,20 @@ set [find where interface=ether1] frame-types=admit-all
 set [find where interface=bond_1-2] frame-types=admit-only-vlan-tagged
 ```
 
-On SwitchB only tagged packets should be forwarded, use these commands on **SwitchB**:
+在 SwitchB 上只应转发带标签的数据包，请在 **SwitchB** 上使用以下命令：
 
 ```ros
 /interface/bridge/port
 set [ find ] frame-types=admit-only-vlan-tagged
 ```
 
-An optional step is to set `frame-types=admit-only-vlan-tagged` on the bridge interface to disable the default untagged VLAN 1 (`pvid=1`). We are using the tagged VLAN on the bridge for management access, so there is no need to accept untagged traffic on the bridge. Use these commands on **SwitchA**, **SwitchB** and **SwitchC**:
+可选步骤：在网桥接口上设置 `frame-types=admit-only-vlan-tagged`，以禁用默认的未标记 VLAN 1（`pvid=1`）。由于在网桥上使用带标签的 VLAN 进行管理访问，因此网桥上无需接受未标记的流量。在 **SwitchA**、**SwitchB** 和 **SwitchC** 上使用以下命令：
 
 ```ros
 /interface/bridge/set [find name=bridge] frame-types=admit-only-vlan-tagged
 ```
 
-It is required to set up a bridge VLAN table. In this network setup, we need to allow VLAN 10 on ether1-ether8, VLAN 20 on ether9-ether16, VLAN 30 on ether17-ether24, VLAN 10,20,30,99 on bond\_1-2, and a special case for ether1 to allow forwarding of VLAN 99 on SwitchA and SwitchC. Use these commands on **SwitchA** and **SwitchC**:
+需要设置网桥 VLAN 表。在此网络设置中，需要在 ether1-ether8 上允许 VLAN 10，在 ether9-ether16 上允许 VLAN 20，在 ether17-ether24 上允许 VLAN 30，在 bond\_1-2 上允许 VLAN 10、20、30、99，并对 ether1 做特殊处理，以在 SwitchA 和 SwitchC 上允许转发 VLAN 99。在 **SwitchA** 和 **SwitchC** 上使用以下命令：
 
 ```ros
 /interface/bridge/vlan
@@ -493,10 +492,10 @@ add bridge=bridge tagged=bridge,bond_1-2,ether1 vlan-ids=99
 ```
 
 :::warning
-Bridge ports with `frame-types` set to `admit-all` or `admit-only-untagged-and-priority-tagged` will be automatically added as untagged ports for the `pvid` VLAN.
+当 `frame-types` 设置为 `admit-all` 或 `admit-only-untagged-and-priority-tagged` 时，网桥端口将自动作为 `pvid` VLAN 的未标记端口添加。
 :::
 
-Similarly, it is required to set up a bridge VLAN table for SwitchB. Use these commands on **SwitchB**:
+同样，需要为 SwitchB 设置网桥 VLAN 表。在 **SwitchB** 上使用以下命令：
 
 ```ros
 /interface/bridge/vlan
@@ -504,7 +503,7 @@ add bridge=bridge tagged=bond_1-2,bond_3-4,bond_5-6-7-8 vlan-ids=10,20,30
 add bridge=bridge tagged=bond_1-2,bond_3-4,bond_5-6-7-8,bridge vlan-ids=99
 ```
 
-When everything is configured, VLAN filtering can be enabled. Use these commands on **SwitchA**, **SwitchB,** and **SwitchC**:
+全部配置完成后，即可启用 VLAN 过滤。在 **SwitchA**、**SwitchB,** 和 **SwitchC** 上使用以下命令：
 
 ```ros
 /interface/bridge
@@ -512,18 +511,18 @@ set bridge vlan-filtering=yes
 ```
 
 :::danger
-Double-check if port-based VLANs are set up properly. If a mistake is made, you might lose access to the switch, and connectivity can only be regained by resetting the configuration or by using the serial console.
+请仔细检查基于端口的 VLAN 是否已正确设置。如果出现错误，可能会失去对交换机的访问权限，此时只能通过重置配置或使用串口控制台来恢复连接。
 :::
 
 :::note
-VLAN filtering is described in greater detail in the [Bridge VLAN Filtering](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) section.
+有关 VLAN 过滤的详细说明，请参阅 [网桥 VLAN 过滤](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) 部分。
 :::
 
-#### Configure InterVLAN routing
+#### 配置 InterVLAN 路由 {#configure-intervlan-routing}
 
-To create InterVLAN routing, the VLAN interface for each customer VLAN ID must be created on the router and must have an IP address assigned to it. The VLAN interface must be created on the bonding interface created previously.
+要创建 InterVLAN 路由，必须在路由器上为每个客户 VLAN ID 创建 VLAN 接口，并为其分配 IP 地址。VLAN 接口必须创建在之前创建的 bonding 接口上。
 
-Use these commands on the **Router**:
+在 **路由器** 上使用以下命令：
 
 ```ros
 /interface/vlan
@@ -537,18 +536,18 @@ add address=192.168.30.1/24 interface=VLAN30
 ```
 
 :::info
-These commands are required for a DHCP Server setup. If inter-VLAN routing is not desired but a DHCP Server on a single router is required, use [Firewall Filter](/docs/firewall-and-quality-of-service/firewall/filter) rules to block communication between different subnets.
+以下命令是配置 DHCP Server 所必需的。如不需要进行 VLAN 间路由，但需要在单台路由器上配置 DHCP Server，请使用 [防火墙过滤](/docs/firewall-and-quality-of-service/firewall/filter) 规则阻止不同子网之间的通信。
 :::
 
 :::note
-Since RouterOS v7, it is possible to route traffic using L3 HW offloading on supported hardware. See more details in the [L3 Hardware Offloading](/docs/bridging-and-switching/l3-hardware-offloading) section.
+从 RouterOS v7 开始，支持的硬件可以使用 L3 硬件卸载路由流量。详情请参阅 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading) 部分。
 :::
 
-#### Configure DHCP server
+#### 配置 DHCP Server {#configure-dhcp-server}
 
-To get the DHCP-Server working for each VLAN ID, the server must be set up on the previously created VLAN interfaces (one server for each VLAN ID). Preferably, each VLAN ID should have its own subnet and its own IP pool. A DNS Server could be specified as the router's IP address for a particular VLAN ID, or a global DNS Server could be used, but this address must be reachable.
+要使 DHCP Server 对每个 VLAN ID 正常工作，必须在先前创建的 VLAN 接口上配置该服务器（每个 VLAN ID 对应一个服务器）。最好让每个 VLAN ID 都有独立的子网和独立的 IP 地址池。对于特定 VLAN ID，可以将 DNS 服务器指定为路由器的 IP 地址，也可以使用全局 DNS 服务器，但该地址必须可达。
 
-To set up the DHCP-Server, use these commands on the **Router**:
+要设置 DHCP 服务器，请在**路由器**上使用以下命令：
 
 ```ros
 /ip/pool
@@ -565,7 +564,7 @@ add address=192.168.20.0/24 dns-server=192.168.20.1 gateway=192.168.20.1
 add address=192.168.30.0/24 dns-server=192.168.30.1 gateway=192.168.30.1
 ```
 
-In case the router's DNS Server is being used, don't forget to allow remote requests and make sure DNS Servers are configured on the router. Use these commands on the **Router**:
+如果正在使用路由器的 DNS 服务器，请不要忘记允许远程请求，并确保已在路由器上配置 DNS 服务器。请在**路由器**上使用以下命令：
 
 ```ros
 /ip/dns
@@ -573,21 +572,21 @@ set allow-remote-requests=yes servers=8.8.8.8
 ```
 
 :::danger
-Make sure to secure your local DNS Server with Firewall from the outside when using `allow-remote-requests` set to `yes` since your DNS Server can be used for DDoS attacks if it is accessible from the Internet by anyone.
+当 `allow-remote-requests` 设置为 `yes` 时，请务必使用防火墙保护本地 DNS 服务器免受外部访问，因为如果任何人都能从互联网访问你的 DNS 服务器，它就可能被用于 DDoS 攻击。
 :::
 
-Don't forget to create NAT, assuming that sfp-sfpplus8 is used as a WAN port, use these commands on the **Router**:
+不要忘记创建 NAT；假设 sfp-sfpplus8 用作 WAN 端口，请在**路由器**上使用以下命令：
 
 ```ros
 /ip/firewall/nat
 add action=masquerade chain=srcnat out-interface=sfp-sfpplus8
 ```
 
-#### Configure jumbo frames
+#### 配置巨型帧 {#configure-jumbo-frames}
 
-One can increase the total throughput in such a setup by enabling jumbo frames. This reduces the packet overhead by increasing the Maximum Transmission Unit (MTU). If a device in your network does not support jumbo frames, then it will not benefit from a larger MTU. Usually, the whole network does not support jumbo frames, but you can still benefit when sending data between devices that support jumbo frames, including all switches in the path.
+在此类部署中，启用巨型帧可以提高总吞吐量。它通过增大最大传输单元（MTU）来减少数据包开销。如果网络中的某台设备不支持巨型帧，那么它将无法从更大的 MTU 中获益。通常，并非整个网络都支持巨型帧，但在支持巨型帧的设备之间发送数据时仍可获益，包括路径中的所有交换机。
 
-In this case, if clients behind SwitchA and the client behind SwitchC support jumbo frames, then enabling jumbo frames will be beneficial. Before enabling jumbo frames, determine the MAX-L2MTU by using this command:
+在这种情况下，如果位于 SwitchA 后方的客户端和位于 SwitchC 后方的客户端支持巨型帧，则启用巨型帧会有益。启用巨型帧之前，请使用以下命令确定 MAX-L2MTU：
 
 ```ros
 [admin@SwitchA] > interface print 
@@ -599,10 +598,10 @@ Columns: NAME, TYPE, ACTUAL-MTU, L2MTU, MAX-L2MTU, MAC-ADDRESS
 ```
 
 :::info
-More information can be found in the [MTU manual](/docs/hardware/mtu-in-routeros) page.
+更多信息请参阅 [MTU 手册](/docs/hardware/mtu-in-routeros) 页面。
 :::
 
-When MAX-L2MTU is determined, choose the MTU size depending on the traffic on your network, and use this command on **SwitchA**, **SwitchB,** and **SwitchC**:
+确定 MAX-L2MTU 后，请根据网络流量选择 MTU 大小，并在 **SwitchA**、**SwitchB** 和 **SwitchC** 上使用以下命令：
 
 ```ros
 /interface/ethernet
@@ -610,78 +609,78 @@ set [ find ] l2mtu=10218 mtu=10218
 ```
 
 :::info
-Don't forget to change the MTU on your client devices too, otherwise, the above-mentioned settings will not have any effect.
+请勿忘记同时修改客户端设备上的 MTU，否则上述设置将不会生效。
 :::
 
-## Multi-chassis Link Aggregation Group
+## 多机箱链路聚合组 {#multi-chassis-link-aggregation-group}
 
 ---
 
-MLAG (Multi-chassis Link Aggregation Group) implementation in RouterOS allows configuring LACP bonds on two separate devices, while the client device believes it is connected to the same machine. This provides a physical redundancy in case of switch failure. MikroTik devices with a Marvell Prestera switch can be configured with hardware offloaded MLAG. Read [here](/docs/high-availability-solutions/multi-chassis-link-aggregation-group) for more information.
+RouterOS 中 MLAG（Multi-chassis Link Aggregation Group）的实现允许在两台独立设备上配置 LACP 链路捆绑，而客户端设备认为其连接至同一台机器。该实现可在交换机发生故障时提供物理冗余。配备 Marvell Prestera 交换芯片的 MikroTik 设备可配置硬件卸载的 MLAG。更多信息请参阅[此处](/docs/high-availability-solutions/multi-chassis-link-aggregation-group)。
 
-## L3 Hardware Offloading
-
----
-
-Layer3 hardware offloading (otherwise known as IP switching or HW routing) will allow offloading some of the router features onto the switch chip. This allows reaching wire speeds when routing packets, which simply would not be possible with the CPU.
-
-Offloaded feature set depends on the used chipset. Read [here](/docs/bridging-and-switching/l3-hardware-offloading) for more info.
-
-## Port isolation
+## L3 硬件卸载 {#l3-hardware-offloading}
 
 ---
 
-Since RouterOS v6.43 it is possible to create a Private VLAN setup, an example can be found in the [Switch chip port isolation](/docs/bridging-and-switching/switch-chip-features#port-isolation) manual page. Hardware offloaded bonding interfaces are not included in the switch port-isolation menu, but it is still possible to configure port-isolation individually on each secondary interface of the bonding.
+三层硬件卸载（也称为 IP 交换或硬件路由）可将部分路由器功能卸载到交换芯片，从而在路由数据包时达到线速，而仅靠 CPU 无法实现这一点。
+
+卸载功能集取决于所用芯片组。详情请参阅[此处](/docs/bridging-and-switching/l3-hardware-offloading)。
+
+## 端口隔离 {#port-isolation}
+
+---
+
+自 RouterOS v6.43 起，可创建 Private VLAN 配置。示例见 [交换芯片端口隔离](/docs/bridging-and-switching/switch-chip-features#port-isolation) 手册页面。硬件卸载的 bonding 接口未包含在 switch port-isolation 菜单中，但仍可分别在 bonding 的每个 secondary 接口上配置 port-isolation。
 
 :::warning
-Port isolation can be used with vlan-filtering bridge and it is possible to isolate ports that are members of the same VLAN. The isolation works per-port; it is not possible to isolate ports per-VLAN.
+端口隔离可与启用 vlan-filtering 的网桥配合使用，并可隔离属于同一 VLAN 的端口。隔离按端口生效；无法按 VLAN 隔离端口。
 :::
 
 ## IGMP/MLD Snooping
 
 ---
 
-MikroTik devices with Marvell Prestera switch are capable of using IGMP/MLD Snooping on a hardware level. To see more detailed information, you should check out the [IGMP/MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping) manual page.
+搭载 Marvell Prestera 交换芯片的 MikroTik 设备支持在硬件层面使用 IGMP/MLD Snooping。详细信息请参阅 [IGMP/MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping) 手册页面。
 
-## DHCP Snooping and DHCP Option 82
+## DHCP Snooping 和 DHCP Option 82 {#dhcp-snooping-and-dhcp-option-82}
 
 ---
 
-MikroTik devices with a Marvell Prestera switch are capable of using DHCP Snooping with custom Option 82 (Circuit ID, Remote ID) on a hardware level. The switch will create a dynamic ACL rule to capture the DHCP packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [DHCP Snooping and DHCP Option 82](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#dhcp-snooping-and-dhcp-option-82) manual page.
+配备 Marvell Prestera 交换芯片的 MikroTik 设备支持在硬件层面使用带自定义 Option 82（Circuit ID、Remote ID）的 DHCP Snooping。该交换芯片将创建动态 ACL 规则以捕获 DHCP 数据包，并将其重定向到主 CPU 进行后续处理。详情请参阅 [DHCP Snooping and DHCP Option 82](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#dhcp-snooping-and-dhcp-option-82) 手册页面。
 
 :::info
-Starting from RouterOS v7.17, DHCP snooping is supported with hardware offloading bonding interfaces.
+从 RouterOS v7.17 开始，支持在启用硬件卸载的 bonding 接口上使用 DHCP snooping。
 :::
 
-## DHCPv6 Snooping and DHCP Option 18, Option 37
+## DHCPv6 Snooping 和 DHCP Option 18、Option 37 {#dhcpv6-snooping-and-dhcp-option-18-option-37}
 
 ---
 
-MikroTik devices with Marvell Prestera switch are capable of using DHCPv6 Snooping with custom Option 18 (Interface ID) and Option 37 (Remote ID) on a hardware level since RouterOS v7.23. The switch will create a dynamic ACL rule to capture the DHCPv6 packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [DHCPv6 Snooping / DHCPv6 Shield](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#dhcpv6-snooping--dhcpv6-shield) manual page.
+自 RouterOS v7.23 起，搭载 Marvell Prestera 交换芯片的 MikroTik 设备可在硬件层面使用带自定义 Option 18 (Interface ID) 和 Option 37 (Remote ID) 的 DHCPv6 Snooping。交换芯片将创建动态 ACL 规则，捕获 DHCPv6 数据包并将其重定向到主 CPU 进行进一步处理。详情请参阅 [DHCPv6 Snooping / DHCPv6 Shield](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#dhcpv6-snooping--dhcpv6-shield) 手册页。
 
 ## RA Guard
 
 ---
 
-MikroTik devices with a Marvell Prestera switch are capable of using RA Guard on a hardware level since RouterOS v7.22. The switch will create a dynamic ACL rule to capture the relevant IPv6 packets and redirect them to the main CPU for further processing. To see more detailed information, please visit the [RA Guard](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#ra-guard) manual page.
+自 RouterOS v7.22 起，搭载 Marvell Prestera 交换芯片的 MikroTik 设备可在硬件层面使用 RA Guard。交换芯片将创建动态 ACL 规则，捕获相关 IPv6 数据包并将其重定向到主 CPU 进行进一步处理。详情请参阅 [RA Guard](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#ra-guard) 手册页。
 
 ## Mirroring
 
 ---
 
-Mirroring is a function that allows a network switch to duplicate all the data passing through it and send a copy to another specified port, known as the `mirror-target`. This feature is useful for setting up a tap device, which allows for analyzing network traffic using a separate device. You can set up mirroring in a simple way by designating source ports (see `mirror-egress` and `mirror-ingress` in `/interface/ethernet/switch/port`), or you can configure more advanced mirroring based on different criteria (see `mirror` in `/interface/ethernet/switch/rule`).
+镜像是一项功能，允许网络交换机复制流经它的所有数据，并将副本发送到另一个指定端口，即 `mirror-target`。该功能在配置 tap 设备时很有用，可借助单独的设备分析网络流量。您可以通过指定源端口来简单地配置镜像（参见 `/interface/ethernet/switch/port` 中的 `mirror-egress` 和 `mirror-ingress`），也可以根据不同条件配置更高级的镜像（参见 `/interface/ethernet/switch/rule` 中的 `mirror`）。
 
-It is important to note that the `mirror-target` port must be on the same switch. You can check the device block diagram or navigate to the `/interface/ethernet` menu to identify which interfaces are connected where. When setting up the configuration, it is not mandatory to add the `mirror-target` interface to the same hardware offloaded bridge where the source ports are set up. The `mirror-target` port can be a standalone interface (not configured as a bridge port), or it can be within a bridge setup. When using the `mirror-target` with a bridge, note that data and mirrored traffic may both travel on the same LAN. In such cases, consider employing RSPAN (Remote Switch Port Analyzer), where mirrored traffic is encapsulated into a separate VLAN before being transmitted over the network.
+需要注意的是，`mirror-target` 端口必须位于同一台交换机上。您可以查看设备框图，或进入 `/interface/ethernet` 菜单，确认各接口的连接位置。配置时，不必将 `mirror-target` 接口添加到源端口所在的同一硬件卸载网桥中。`mirror-target` 端口可以是独立接口（未配置为网桥端口），也可以位于网桥配置中。在网桥中使用 `mirror-target` 时，请注意数据和镜像流量可能在同一 LAN 上传输。此时，可考虑使用 RSPAN（Remote Switch Port Analyzer），将镜像流量封装到单独的 VLAN 中，再通过网络传输。
 
-Additionally, you can set the `mirror-target` port to a special value "cpu", which means that the copied packets will be sent to the switch chip's CPU port.
+此外，还可以将 `mirror-target` 端口设置为特殊值“cpu”，表示复制的数据包将被发送到交换芯片的 CPU 端口。
 
-### Configuration examples
+### 配置示例 {#configuration-examples}
 
 ---
 
-#### Port Based Mirroring
+#### 基于端口的镜像 {#port-based-mirroring}
 
-Starting from RouterOS version 7.15, it is possible to configure multiple source ports and selectively choose whether to mirror incoming traffic, outgoing traffic, or both. In this example, both incoming and outgoing traffic from the **ether2** interface will be copied and sent to the **ether3** interface for monitoring or analysis.
+从 RouterOS 7.15 版本开始，可以配置多个源端口，并有选择地决定是镜像入站流量、出站流量，还是两者都镜像。在本示例中，**ether2** 接口的入站和出站流量都会被复制并发送到 **ether3** 接口，以便进行监控或分析。
 
 ```ros
 # Since RouterOS v7.15
@@ -695,7 +694,7 @@ set switch1 mirror-target=ether3
 set switch1 mirror-source=ether2 mirror-target=ether3
 ```
 
-#### VLAN Based Mirroring
+#### 基于 VLAN 的镜像 {#vlan-based-mirroring}
 
 Using ACL rules, it is possible to mirror packets from multiple interfaces using the `ports` setting. Additionally, you can specify more detailed criteria such as VLAN ID, MAC/IP address or TCP/UDP port. Only **ingress** packets are mirrored to the `mirror-target` interface. This example will mirror incoming VLAN 11 traffic from the **ether2** interface, and send copies to the **ether3** interface. To use an ACL rule with a `vlan-id` matcher, you need to have [bridge vlan-filtering](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bridge-vlan-filtering) enabled.
 

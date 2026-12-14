@@ -8,7 +8,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/evpn
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T15:02:53.485Z"
+translated_at: "2026-12-14T15:33:58.663Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -133,7 +133,7 @@ EVPN 配置直接映射到具有匹配 VNI 的 VXLAN 配置。
 
 底层连通性取决于现有网络；可使用 eBGP、[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links)、ISIS，甚至静态路由。本示例使用 OSPF 作为底层路由协议，以通告环回接口地址的路由。
 
-**Ros\_Spine**
+**Ros_Spine**
 
 ```routeros
 /ip/address
@@ -153,7 +153,7 @@ add area=evpn-underlay-bb disabled=no networks=172.16.0.0/16
 add area=evpn-underlay-bb disabled=no interfaces=lo passive
 ```
 
-**Ros\_Leaf_3**
+**Ros_Leaf_3**
 
 ```routeros
 /ip/address
@@ -169,7 +169,7 @@ add area=evpn-underlay-bb disabled=no networks=172.16.0.0/16
 add area=evpn-underlay-bb disabled=no interfaces=lo passive
 ```
 
-**Eos\_Leaf**
+**Eos_Leaf**
 
 ```
 interface Ethernet1
@@ -197,7 +197,7 @@ router ospf 100
 
 此外，建议将 [`nexthop-choice`](/docs/user-guides/routing-and-networking-protocols/unicast/bgp) 设置为 propagate，尤其是在有多个 Spine 时。如果使用 iBGP 作为覆盖网络，则 Spine 应作为路由反射器，并且默认会进行下一跳传播。
 
-**Ros\_Spine** — [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance)
+**Ros_Spine** — [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instance)
 
 ```routeros
 /routing/bgp/instance

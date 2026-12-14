@@ -7,7 +7,7 @@ tags:
   - 'caching'
 source: https://manual.mikrotik.com/docs/7.24/network-management/proxy
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T15:02:53.485Z"
+translated_at: "2026-12-14T15:33:58.663Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
