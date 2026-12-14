@@ -7,7 +7,7 @@ tags:
   - 'dtls'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/capsman/ap-controller-capsman
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T10:12:59.177Z"
+translated_at: "2026-12-14T11:00:58.474Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -234,10 +234,10 @@ AP 的 CAP 行为在 `/interface/wireless/cap` 菜单中配置。在该菜单中
 
 例如，当需要查找特定接口要使用的 WPA2 口令时，会查询以下位置，并且第一个配置了 WPA2 口令的位置将指定有效口令。“->”表示引用设置配置文件（如果已配置）：
 
-- interface passphrase
-- interface->security passphrase
-- interface->configuration passphrase
-- interface->configuration->security passphrase
+- 接口密码短语
+- 接口->安全密码短语
+- 接口->配置密码短语
+- 接口->配置->安全密码短语
 
 CAPsMAN 上有 2 种接口：“master”和“slave”。master 接口保存实际无线接口（radio）的配置，而 slave 接口链接到 master 接口，用于保存 Virtual-AP（支持多个 SSID）的配置。有些设置仅对 master 接口有意义，主要是与硬件设置相关的设置，例如无线信道设置。请注意，无线接口要接受客户端，必须启用其 master 接口。只有在 slave 接口已启用且 master 接口也已启用时，slave 接口才能正常工作。
 
