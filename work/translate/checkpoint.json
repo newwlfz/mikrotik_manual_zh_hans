@@ -1,41 +1,41 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T163239Z-a98557",
- "started_at": "2026-12-14T16:32:39.981Z",
- "started_ms": 1797265959981,
+ "run_id": "20261214T170425Z-8e0e7c",
+ "started_at": "2026-12-14T17:04:25.859Z",
+ "started_ms": 1797267865859,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797267459981,
- "deadline": "2026-12-14T16:57:39.981Z",
+ "deadline_ms": 1797269365859,
+ "deadline": "2026-12-14T17:29:25.859Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T16:56:53.828Z",
- "stopped_ms": 1797267413828,
- "elapsed_ms": 1453847,
- "headroom_ms": 46153,
+ "finished_at": "2026-12-14T17:28:46.912Z",
+ "stopped_ms": 1797269326912,
+ "elapsed_ms": 1461053,
+ "headroom_ms": 38947,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "bridging-and-switching.md",
-  "page_index": 48
+  "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
+  "page_index": 37
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-  "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/cloud.md",
@@ -52,31 +52,20 @@
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
-  "docs-7.25/bridging-and-switching/vlan.md",
-  "docs-7.25/bridging-and-switching/vxlan.md",
+  "docs-7.25/cli-reference/caps-man/access-list.md",
+  "docs-7.25/cli-reference/caps-man/actual-interface-configuration.md",
+  "docs-7.25/cli-reference/caps-man/channel.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/app/network.md",
-  "docs-7.25/cli-reference/app/remove.md",
-  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "docs-7.25/cli-reference/app/settings.md",
-  "docs-7.25/cli-reference/app/setup.md",
-  "docs-7.25/cli-reference/app/restart.md",
-  "docs-7.25/cli-reference/app/update.md",
-  "docs-7.25/cli-reference/beep.md",
-  "docs-7.25/cli-reference/blink.md",
-  "docs-7.25/cli-reference/caps-man/aaa.md",
-  "docs-7.25/cli-reference/app.md",
-  "docs-7.25/cli-reference/app/cleanup.md",
-  "docs-7.25/bridging-and-switching.md"
+  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
  ],
- "completed_pages": 48,
+ "completed_pages": 37,
  "pending": {
-  "blocks": 47970,
+  "blocks": 47965,
   "titles": 927,
   "labels": 221,
   "descriptions": 712,
-  "pages": 3348,
-  "units": 49830,
+  "pages": 3343,
+  "units": 49825,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -85,13 +74,13 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 14236,
+    "blocks": 14232,
     "titles": 233,
     "sidebar_labels": 219,
     "descriptions": 325
    },
    "docs-7.24": {
-    "blocks": 414,
+    "blocks": 413,
     "titles": 2,
     "sidebar_labels": 2,
     "descriptions": 2
@@ -12252,38 +12241,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/app/cleanup.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/access-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/actual-interface-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/caps-man/channel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/caps-man/configuration.md",
     "blocks": 1,
     "title": false,
@@ -23516,14 +23473,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "virtual-private-networks/pppoe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "virtual-private-networks/sstp.md",
     "blocks": 1,
     "title": false,
@@ -26911,26 +26860,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 647,
-  "shard_entries": 17245,
-  "merged_entries": 17105
+  "shard_files": 650,
+  "shard_entries": 17249,
+  "merged_entries": 17109
  },
  "counts": {
-  "translated": 186,
-  "llm_translated": 12,
-  "tm_reused": 174,
-  "titles": 2,
-  "labels": 2,
+  "translated": 106,
+  "llm_translated": 1,
+  "tm_reused": 105,
+  "titles": 1,
+  "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T160214Z-75ca30",
+  "run_id": "20261214T163239Z-a98557",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T16:02:14.125Z",
-  "finished_at": "2026-12-14T16:26:14.125Z",
+  "started_at": "2026-12-14T16:32:39.981Z",
+  "finished_at": "2026-12-14T16:56:53.828Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 547,
-  "tm_merged_entries": 17023
+  "translated": 186,
+  "tm_merged_entries": 17105
  }
 }
