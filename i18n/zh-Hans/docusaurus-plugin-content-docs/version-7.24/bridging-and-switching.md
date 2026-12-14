@@ -6,9 +6,9 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T14:31:44.398Z"
+translated_at: "2026-12-14T15:02:53.485Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
 sidebar_label: "桥接和交换"
 ---
@@ -269,17 +269,17 @@ add bridge=bridge1 interface=ether2
 
 **子菜单：** `/interface/bridge/settings`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **use-ip-firewall** (*yes \| no*; Default: **no**) | Direct bridged traffic to <a href="/docs/firewall-and-quality-of-service/firewall">IP/IPv6 firewall</a> (prerouting, forward, and postrouting sections of IP/IPv6 routing, see more details on <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#flow-of-bridged-packet">Packet Flow</a> article). Below are some use cases when this setting can be enabled to accomplish certain tasks: <br/><ul><li>In case you want to assign <a href="/docs/firewall-and-quality-of-service/queues#simple-queue" rel="nofollow">Simple Queues</a> or global <a href="/docs/firewall-and-quality-of-service/queues#queue-tree" rel="nofollow">Queue Tree</a> for traffic flowing through bridged ports.</li><li>In case you want to use IP/IPv6 firewall capabilities for traffic flowing through bridged ports, which would normally bypass IP/IPv6 firewall.</li></ul><br/><strong>Caution:</strong> Enabling the <code>use-ip-firewall</code> feature will turn off bridge <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path">Fast Path</a>, which in turn affects the ability to <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fasttrack">fasttrack</a> connections going over that bridge. And because this setting introduces additional processing steps (prerouting, forward and postrouting chains), it will increase CPU usage even more when forwarding packets. <br/><strong>Routed traffic</strong>, including traffic from VLAN interfaces (e.g., <code>/interface/vlan</code> created on the bridge), <strong>is already processed by the IP firewall</strong>. In such cases, enabling this setting has no additional effect. <br/> |
-| **use-ip-firewall-for-pppoe** (*yes \| no*; Default: **no**) | Direct bridged un-encrypted PPPoE encapsulated traffic to IP/IPv6 firewall. This property only has an effect when `use-ip-firewall` is set to `yes`. |
-| **use-ip-firewall-for-vlan** (*yes \| no*; Default: **no**) | Direct bridged VLAN tagged traffic to IP/IPv6 firewall. This property only has an effect when <code>use-ip-firewall</code> is set to <span className="ros-icon-success"><code>yes</code></span>. <br/> If you need to use the IP/IPv6 firewall and bridge <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> is enabled (which involves VLAN tag handling), then you should also enable <code>use-ip-firewall-for-vlan=yes</code>. <br/> When this setting is enabled and packets are routed between VLAN interfaces (e.g., <code>/interface/vlan</code>), the <code>in-interface</code> in the IP firewall's <strong>prerouting</strong> chain will match the bridge interface instead of the individual VLAN interface. |
-| **allow-fast-path** (*yes \| no*; Default: **yes**) | Whether to enable a bridge Fast Path globally. |
-| **bridge-fast-path-active** (*yes \| no*; Default: *)* | Shows whether a bridge Fast Path is active globally. Fast Path status per bridge interface is not displayed. |
-| **bridge-fast-path-packets** (*integer*; Default: *)* | Shows packet count forwarded by bridge Fast Path. |
-| **bridge-fast-path-bytes** (*integer*; Default: *)* | Shows byte count forwarded by bridge Fast Path. |
-| **bridge-fast-forward-packets** (*integer*; Default: *)* | Shows packet count forwarded by bridge Fast Forward. |
-| **bridge-fast-forward-bytes** (*integer*; Default: *)* | Shows byte count forwarded by bridge Fast Forward. |
+| **use-ip-firewall** (*yes \| no*；默认： **no**) | 将网桥转发的流量定向到 <a href="/docs/firewall-and-quality-of-service/firewall">IP/IPv6 防火墙</a>（请参阅 <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#flow-of-bridged-packet">数据包流</a> 文章，了解 IP/IPv6 路由的 prerouting、forward 和 postrouting 章节的详细信息）。以下为启用该设置可完成特定任务的若干使用场景：<br/><ul><li>如需为流经网桥端口的流量分配 <a href="/docs/firewall-and-quality-of-service/queues#simple-queue" rel="nofollow">简单队列</a> 或全局 <a href="/docs/firewall-and-quality-of-service/queues#queue-tree" rel="nofollow">队列树</a> 时。</li><li>如需对流经网桥端口的流量使用 IP/IPv6 防火墙功能，而该流量通常会绕过 IP/IPv6 防火墙时。</li></ul><br/><strong>注意：</strong>启用 <code>use-ip-firewall</code> 功能将关闭网桥 <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path">Fast Path</a>，进而影响通过该网桥传输的连接的 <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fasttrack">fasttrack</a> 能力。由于该设置会引入额外的处理步骤（prerouting、forward 和 postrouting 链），转发数据包时 CPU 使用率将进一步上升。<br/><strong>路由流量</strong>，包括来自 VLAN 接口的流量（例如在网桥上创建的 <code>/interface/vlan</code>），<strong>已由 IP 防火墙处理</strong>。在这种情况下，启用该设置无额外效果。<br/> |
+| **use-ip-firewall-for-pppoe** (*yes \| no*；默认： **no**) | 将网桥转发的未加密 PPPoE 封装流量定向到 IP/IPv6 防火墙。仅当 `use-ip-firewall` 设置为 `yes` 时，该属性才生效。 |
+| **use-ip-firewall-for-vlan** (*yes \| no*；默认： **no**) | 将网桥转发的带 VLAN 标签的流量定向到 IP/IPv6 防火墙。仅当 <code>use-ip-firewall</code> 设置为 <span className="ros-icon-success"><code>yes</code></span> 时，该属性才生效。<br/>如需使用 IP/IPv6 防火墙，并且网桥的 <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> 已启用（该功能涉及 VLAN 标签处理），则还应启用 <code>use-ip-firewall-for-vlan=yes</code>。<br/>启用该设置后，当数据包在 VLAN 接口之间路由时（例如 <code>/interface/vlan</code>），IP 防火墙中的 <code>in-interface</code>（<strong>prerouting</strong> 链）将匹配网桥接口，而不是单个 VLAN 接口。 |
+| **allow-fast-path** (*yes \| no*；默认： **yes**) | 是否全局启用网桥 Fast Path。 |
+| **bridge-fast-path-active** (*yes \| no*；默认： *)* | 显示网桥 Fast Path 是否全局处于活动状态。不显示每个网桥接口的 Fast Path 状态。 |
+| **bridge-fast-path-packets** (*integer*；默认： *)* | 显示网桥 Fast Path 转发的数据包数量。 |
+| **bridge-fast-path-bytes** (*integer*；默认： *)* | 显示网桥 Fast Path 转发的字节数。 |
+| **bridge-fast-forward-packets** (*integer*；默认： *)* | 显示网桥 Fast Forward 转发的数据包数量。 |
+| **bridge-fast-forward-bytes** (*integer*；默认： *)* | 显示网桥 Fast Forward 转发的字节数。 |
 
 :::warning
 如果要将 Simple Queues 或全局 Queue Tree 分配给由网桥转发的流量，则需要启用 `use-ip-firewall` 属性。如果不使用该属性，网桥流量将永远不会到达 postrouting 链。Simple Queues 和全局 Queue Tree 工作在 postrouting 链中。要为网桥中的 VLAN 或 PPPoE 流量分配 Simple Queues 或全局 Queue Tree，还应启用相应的属性。

@@ -6,9 +6,9 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/l3-hardware-offloading
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T14:31:44.398Z"
+translated_at: "2026-12-14T15:02:53.485Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
 ---
 
@@ -536,65 +536,64 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 
 ### 尝试卸载 slow-path 连接 {#trying-to-offload-slow-path-connections}
 
-Using certain configurations (e.g. enabling bridge "**use-ip-firewall**" setting, creating bridge nat/filter rules) or running specific features like sniffer or torch can disable RouterOS [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path), which will affect the ability to properly FastTrack and HW offload connections. If HW offloaded Fasttrack is required, make sure that there are no settings that disable the FastPath and verify that connections are getting the "H" flag or use the L3HW [monitor](/docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor) command to see the number of HW offloaded connections.
+某些配置（例如启用网桥的 “**use-ip-firewall**” 设置、创建网桥 nat/filter 规则），或运行 sniffer 或 Torch 等特定功能，可能会禁用 RouterOS [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path)，从而影响 FastTrack 和 HW offload 连接的正常执行。如果需要 HW 卸载的 Fasttrack，请确保不存在禁用 FastPath 的设置，并确认连接获得 “H” 标志，或使用 L3HW [monitor](/docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor) 命令查看 HW 卸载连接的数量。
 
-## L3HW Feature Support
+## L3HW 功能支持 {#l3hw-feature-support}
 
-- **HW** - The feature is supported and offloaded to the hardware.
-- **CPU** - The feature is supported but performed by software (CPU).
-- **N/A** - The feature is not available together with L3HW. Layer 3 hardware offloading must be completely disabled (**switch** `l3-hw-offloading=no`) to make this feature work.
-- **FW** - The feature requires `l3-hw-offloading=no` for a given **switch port**. On the **switch** level, `l3-hw-offloading=yes`.
+- **HW** - 该功能受支持并卸载到硬件。
+- **CPU** - 该功能受支持，但由软件（CPU）执行。
+- **N/A** - 该功能不能与 L3HW 同时使用。必须完全禁用三层硬件卸载（**switch** `l3-hw-offloading=no`）才能使该功能生效。
+- **FW** - 该功能要求给定的 **switch 端口** 使用 `l3-hw-offloading=no`。在 **switch** 级别，使用 `l3-hw-offloading=yes`。
 
-| Feature | Support | Comments | Release |
+| 功能 | 支持 | 备注 | 发布版本 |
 | :-- | :-- | :-- | :-- |
-| IPv4 Unicast Routing | **HW** |  | 7.1 |
-| IPv6 Unicast Routing | **HW** | <br/><code>/interface/ethernet/switch/l3hw-settings/set ipv6-hw=yes</code><br/> | 7.6 |
-| IPv4 Multicast Routing | **CPU** |  |  |
-| IPv6 Multicast Routing | **CPU** |  |  |
-| ECMP | **HW** | Multipath routing. L3HW uses the switch chip's own ECMP hash mask, which includes L4 ports for TCP/UDP; the configured hash policy is ignored for hardware-forwarded ECMP. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) caches routes by L3. | 7.1 |
-| Blackholes | **HW** | <br/><code>/ip/route/add dst-address=10.0.99.0/24 blackhole</code><br/> | 7.1 |
-| `gateway=<interface_name>` | **CPU/HW** | <br/><code>/ip/route/add dst-address=10.0.0.0/24 gateway=ether1</code><br/><br/> This works only for directly connected networks. Since HW does not know how to send ARP requests, CPU sends an ARP request and waits for a reply to find out the DST MAC address on the first received packet of the connection that matches a DST IP address. After DST MAC is determined, HW entry is added and all further packets will be processed by the switch chip. | 7.1 |
-| Bridge | **HW** | Routing from/to [hardware-offloaded bridge](/docs/bridging-and-switching/l3-hardware-offloading#bridge-hardware-offloading) interface. | 7.1 |
-| VLAN | **HW** | Routing between VLAN interfaces that are created on hardware-offloaded bridge interface with <a href="/docs/bridging-and-switching#bridge-vlan-filtering">vlan-filtering</a>. <br/><br/>On <a href="#crs8xx-switch-98dx7xxx-series">98DX7xxx</a> switches, also between VLAN interfaces created directly on Ethernet switch ports. <br/><br/><code>/interface/vlan</code><br/> | 7.1 |
-| Bonding | **HW** | Routing between bonding interfaces. <br/><br/><code>/interface/bonding</code><br/><br/> Only <code>802.3ad</code> and <code>balance-xor</code> bonding modes are hardware offloaded. | 7.1 |
-| IPv4 Firewall | **FW** | Users must choose either HW-accelerated routing or firewall. Firewall rules get processed by the CPU. ***Fasttrack*** connections get offloaded to HW. | 7.1 |
-| IPv4 NAT | **FW** | NAT rules applied to the offloaded ***Fasttrack*** connections get processed by HW too. | 7.1 |
+| IPv4 单播路由 | **HW** |  | 7.1 |
+| IPv6 单播路由 | **HW** | <br/><code>/interface/ethernet/switch/l3hw-settings/set ipv6-hw=yes</code><br/> | 7.6 |
+| IPv4 多播路由 | **CPU** |  |  |
+| IPv6 多播路由 | **CPU** |  |  |
+| ECMP | **HW** | 多路径路由。L3HW 使用交换芯片自带的 ECMP 哈希掩码，该掩码包括用于 TCP/UDP 的 L4 端口；对于硬件转发的 ECMP，将忽略已配置的哈希策略。经 FastTrack 加速的连接遵循内核 FIB 查询，并可能选择不同的下一跳。[FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 按 L3 缓存路由。 | 7.1 |
+| 黑洞路由 | **HW** | <br/><code>/ip/route/add dst-address=10.0.99.0/24 blackhole</code><br/> | 7.1 |
+| `gateway=<interface_name>` | **CPU/HW** | <br/><code>/ip/route/add dst-address=10.0.0.0/24 gateway=ether1</code><br/><br/> 该功能仅适用于直连网络。由于 HW 不会发送 ARP 请求，CPU 发送 ARP 请求并等待回复，以在与目标 IP 地址匹配的连接的第一个接收数据包上确定 DST MAC 地址。DST MAC 地址确定后，添加 HW 条目，后续所有数据包均由交换芯片处理。 | 7.1 |
+| 网桥 | **HW** | 从/至 [硬件加速网桥](/docs/bridging-and-switching/l3-hardware-offloading#bridge-hardware-offloading) 接口进行路由。 | 7.1 |
+| VLAN | **HW** | 在启用 <a href="/docs/bridging-and-switching#bridge-vlan-filtering">vlan-filtering</a> 的硬件加速网桥接口上创建的 VLAN 接口之间进行路由。<br/><br/>在 <a href="#crs8xx-switch-98dx7xxx-series">98DX7xxx</a> 交换机上，也支持在直接创建于以太网交换端口上的 VLAN 接口之间进行路由。<br/><br/><code>/interface/vlan</code><br/> | 7.1 |
+| 绑定 | **HW** | 在绑定接口之间进行路由。<br/><br/><code>/interface/bonding</code><br/><br/> 仅 <code>802.3ad</code> 和 <code>balance-xor</code> 绑定模式支持硬件加速。 | 7.1 |
+| IPv4 防火墙 | **FW** | 用户必须在 HW 加速路由和防火墙之间二选一。防火墙规则由 CPU 处理。***Fasttrack*** 连接卸载到 HW 进行处理。 | 7.1 |
+| IPv4 NAT | **FW** | 应用于经硬件加速的 ***Fasttrack*** 连接的 NAT 规则也由 HW 处理。 | 7.1 |
 | MLAG | **N/A** |  |  |
-| VRF | **HW** | [Hardware-offloaded VRF](#hardware-offloaded-vrf). |  |
+| VRF | **HW** | [硬件加速 VRF](#hardware-offloaded-vrf)。 |  |
 | VRRP | **N/A** |  |  |
-| Traffic-Flow | **N/A** | L3HW offloaded traffic is not reported through [Traffic Flow](/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow). |  |
-| VXLAN | **HW** | Support for hardware-offloaded <a href="/docs/bridging-and-switching/vxlan">VXLAN</a> data plane, VXLAN encapsulation and decapsulation. This allows for static one-to-one VLAN-to-VXLAN mappings within a vlan-filtering bridge. At this point, some known features are not yet implemented. <br/><strong>Underlay (routing encapsulated VXLAN packets):</strong><br/> 1. VTEPs are not supported over ECMP <br/> 2. VTEPs are not supported over bond, bridge, VLAN interfaces (only stand-alone routed Ethernet interfaces are supported) <br/> 3. VTEPs are not supported over multicast <br/> 4. VXLAN hardware offloading is limited to the <code>main</code> routing table. VTEPs cannot operate within VRFs. <br/> 5. VTEPs are not supported with IPv6 <br/><strong>Overlay (forwarding between Ethernet and VXLAN):</strong><br/> 1. VLAN tagging over VXLAN is not supported <br/> 2. Routing between different VXLAN VNIs is not supported <br/> 3. VTEPs are isolated, and there is no mechanism to control "horizon" between them. <br/> 4. Bridged VXLAN interfaces do not support IGMP snooping. When snooping is enabled, MDB entries on VXLAN are not offloaded, and multicast traffic gets restricted between Ethernet and VXLAN. <br/> 5. Bridged VXLAN interfaces are not supported by MLAG. <br/><br/><code>/interface/vxlan</code><br/> | 7.18 |
-| MTU | **HW** | The hardware supports up to 8 MTU profiles. | 7.1 |
-| QinQ Routing | **CPU** | Stacked routable VLAN interfaces will lose L3HW offloading, while routable VLAN interfaces created directly on the bridge interface can still use HW offloading. |  |
-| IPv4 routes with IPv6 nexthops or vice versa | **N/A** |  |  |
+| Traffic-Flow | **N/A** | L3HW 加速的流量不会通过 [Traffic Flow](/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow) 上报。 |  |
+| VXLAN | **HW** | 支持硬件加速的 <a href="/docs/bridging-and-switching/vxlan">VXLAN</a> 数据平面，以及 VXLAN 封装和解封装。这样可在启用 vlan-filtering 的网桥内实现静态的一对一 VLAN 到 VXLAN 映射。目前，某些已知功能尚未实现。<br/><strong>Underlay（路由封装后的 VXLAN 数据包）：</strong><br/> 1. 不支持通过 ECMP 使用 VTEPs <br/> 2. 不支持在 bond、网桥和 VLAN 接口上使用 VTEPs（仅支持独立的路由以太网接口） <br/> 3. 不支持通过多播使用 VTEPs <br/> 4. VXLAN 硬件加速仅限于 <code>main</code> 路由表。VTEPs 无法在 VRF 中运行。 <br/> 5. 不支持 IPv6 的 VTEPs <br/><strong>Overlay（在以太网和 VXLAN 之间转发）：</strong><br/> 1. 不支持通过 VXLAN 进行 VLAN 标记 <br/> 2. 不支持在不同的 VXLAN VNI 之间进行路由 <br/> 3. VTEPs 彼此隔离，且无法控制它们之间的 “horizon”。 <br/> 4. 网桥模式的 VXLAN 接口不支持 IGMP snooping。启用 snooping 时，VXLAN 上的 MDB 条目不会进行硬件加速，多播流量在以太网和 VXLAN 之间受到限制。 <br/> 5. MLAG 不支持网桥模式的 VXLAN 接口。 <br/><br/><code>/interface/vxlan</code><br/> | 7.18 |
+| MTU | **HW** | 硬件最多支持 8 个 MTU 配置。 | 7.1 |
+| QinQ 路由 | **CPU** | 堆叠的可路由 VLAN 接口将失去 L3HW 硬件加速，而直接创建在网桥接口上的可路由 VLAN 接口仍可使用 HW 加速。 |  |
+| 具有 IPv6 下一跳的 IPv4 路由或情况相反 | **N/A** |  |  |
 
 :::warning
-Mixing hardware-forwarded and FastTrack/CPU-forwarded packets of the same flow can select different ECMP nexthops, causing asymmetric routing and connection resets.
+同一流中混合硬件转发的数据包和 FastTrack/CPU 转发的数据包，可能会选择不同的 ECMP 下一跳，从而导致非对称路由和连接重置。
 :::
 
-Only the devices listed in the table below support L3 HW Offloading.
+仅下表列出的设备支持 L3 HW Offloading。
 
-## L3HW Device Support
+## L3HW 设备支持 {#l3hw-device-support}
 
-Only the devices listed in the table below support L3 HW Offloading.
+仅下表列出的设备支持 L3 HW Offloading。
 
 ### CRS3xx: Switch 98DX3xxx and 98DX2xxx Series
 
-The devices below are based on **Marvell **98DX224S, 98DX226S****, **98DX2528,** or **98DX3236** switch chip models.
+以下设备基于 **Marvell **98DX224S, 98DX226S****、**98DX2528,** 或 **98DX3236** 交换芯片型号。
 
 :::info
-The **98DX3255** and **98DX3257** models are exceptions, which have a feature set of the 98DX8xxx rather than the 98DX3xxx series.
+**98DX3255** 和 **98DX3257** 型号是例外，其功能集属于 98DX8xxx 系列，而非 98DX3xxx 系列。
 
-**Caution:** Below are some important features that these devices are missing when compared to other switch models:
+**注意：** 与其他交换型号相比，这些设备缺少以下一些重要功能：
 
-- Fasttrack and NAT connection offloading
-- per-VLAN packet and byte counters
-- VXLAN offloading
-- hardware-offloaded VRF.
-
+- Fasttrack 和 NAT 连接卸载
+- 按 VLAN 的数据包和字节计数器
+- VXLAN 卸载
+- 硬件卸载的 VRF。
 :::
 
-| Switch Chip | Models | IPv4 Route Prefixes <sup>1</sup> | IPv6 Route Prefixes <sup>2</sup> | Nexthops | ECMP paths per prefix <sup>3</sup> |
+| 交换芯片 | 型号 | IPv4 路由前缀 <sup>1</sup> | IPv6 路由前缀 <sup>2</sup> | 下一跳 | 每个前缀的 ECMP 路径数 <sup>3</sup> |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | **98DX3236** | CRS305-1G-4S+IN <br/> CRS326-24G-2S+ (RM/IN) <br/> CRS328-24P-4S+RM <br/> CRS328-4C-20S-4S+RM | 13312 | 3328 | 4K | 8 |
 | **98DX226S** | CRS305-1G-4S+OUT (FiberBox Plus) <br/> CRS310-1G-5S-4S+ (netFiber 9/IN) <br/> CRS310-8G+2S+IN <br/> CRS318-16P-2S+OUT (netPower 16P) <br/> CRS320-8P-8B-4S+RM <br/> CRS418-8P-8G-2S+RM <br/> CRS418-8P-8G-2S+5axQ2axQ-RM | 13312 | 3328 | 4K | 8 |
@@ -607,27 +606,27 @@ The **98DX3255** and **98DX3257** models are exceptions, which have a feature se
 <sup>2</sup> IPv4 and IPv6 routing tables share the same hardware memory.  
 <sup>3</sup> If a route has more paths than the hardware ECMP limit (X), only the first X paths get offloaded.
 
-#### Partial offloading
+#### 部分卸载 {#partial-offloading}
 
-In the case of **98DX3xxx**, **98DX2xxx** switch chip series, it is quite simple: one RouterOS route entry (/ip/route/) reflects into one HW IPv4 route prefix entry. Connected hosts (/32 routes) also occupy the same table. As long as the total number of routes ("/ip/route/print count-only") + connected host count ("/ip/arp/print count-only where status=reachable or status=stale"), does not exceed **13312 (13k)**, everything gets offloaded. Exceeding the number, routes with *shorter* prefixes stay on the CPU.
+对于 **98DX3xxx**、**98DX2xxx** 交换芯片系列，情况非常简单：一条 RouterOS 路由条目（/ip/route/）会映射为一条硬件 IPv4 路由前缀条目。已连接主机（/32 路由）也占用同一张表。只要路由总数（“/ip/route/print count-only”）与已连接主机数（“/ip/arp/print count-only where status=reachable or status=stale”）之和不超过 **13312 (13k)**，所有条目都会被卸载。超过该数量后，前缀*较短*的路由将保留在 CPU 上。
 
 ### CCR2xxx, CRS3xx, CRS5xx: Switch 98DX8xxx and 98DX4xxx Series
 
-The devices below are based on **Marvell 98DX8xxx**, **98DX4xxx** switch chips, or **98DX325x** model.
+以下设备基于 **Marvell 98DX8xxx**、**98DX4xxx** 交换芯片或 **98DX325x** 型号。
 
 <WideTable>
 
-| Switch Chip | Models | IPv4 Routes <sup>1</sup> | IPv4 Hosts <sup>5</sup> | IPv6 Routes <sup>1</sup> | IPv6 Hosts <sup>5</sup> | Nexthops | IPv4 Fasttrack connections <sup>2, 3, 4</sup> | IPv4 NAT entries <sup>2, 4</sup> | IPv4 Fasttrack/NAT, VXLAN offloading Per-VLAN packet/byte counters |
+| 交换机芯片 | 型号 | IPv4 路由 <sup>1</sup> | IPv4 主机 <sup>5</sup> | IPv6 路由 <sup>1</sup> | IPv6 主机 <sup>5</sup> | 下一跳 | IPv4 Fasttrack 连接 <sup>2, 3, 4</sup> | IPv4 NAT 条目 <sup>2, 4</sup> | IPv4 Fasttrack/NAT、VXLAN 卸载，以及每个 VLAN 的数据包/字节计数器 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **98DX8208** | CRS309-1G-8S+IN | up to 36K | up to 16K | up to 6K | up to 12K | 8K | 4.5K | 3.9K | + |
-| **98DX8212** | CRS312-4C+8XG-RM | up to 36K | up to 16K | up to 6K | up to 12K | 8K | 2.25K | 2.25K | + |
-| **98DX8216** | CRS317-1G-16S+RM | up to 240K | up to 64K | up to 40K | up to 48K | 8K | 4.5K | 4K | + |
-| **98DX8332** | CRS326-24S+2Q+RM <br/> CRS326-4C+20G+2Q+RM | up to 36K | up to 16K | up to 6K | up to 12K | 8K | 2.25K | 2.25K | + |
-| **98DX3257** <sup>6</sup> | CRS354-48G-4S+2Q+RM <br/> CRS354-48P-4S+2Q+RM | up to 36K | up to 16K | up to 6K | up to 12K | 8K | 2.25K | 2.25K | + |
-| **98DX4310** | CRS504-4XQ (IN/OUT) <br/> CRS510-8XS-2XQ-IN <br/> RDS2216-2XG-4S+4XS-2XQ | up to 120K | up to 64K | up to 20K | up to 48K | 8K | 4.5K | 4K | + |
-| **98CX8410** | CRS520-4XS-16XQ-RM | up to 240K | up to 64K | up to 40K | up to 48K | 8K | 4.5K | 4K | + |
-| **98DX3255** <sup>6</sup> | CCR2116-12G-4S+ | up to 36K | up to 16K | up to 6K | up to 12K | 8K | 2.25K | 2.25K | + |
-| **98DX8525** | CCR2216-1G-12XS-2XQ <br/> CRS518-16XS-2XQ-RM | up to 120K | up to 64K | up to 20K | up to 48K | 8K | 4.5K | 4K | + |
+| **98DX8208** | CRS309-1G-8S+IN | 最高 36K | 最高 16K | 最高 6K | 最高 12K | 8K | 4.5K | 3.9K | + |
+| **98DX8212** | CRS312-4C+8XG-RM | 最高 36K | 最高 16K | 最高 6K | 最高 12K | 8K | 2.25K | 2.25K | + |
+| **98DX8216** | CRS317-1G-16S+RM | 最高 240K | 最高 64K | 最高 40K | 最高 48K | 8K | 4.5K | 4K | + |
+| **98DX8332** | CRS326-24S+2Q+RM <br/> CRS326-4C+20G+2Q+RM | 最高 36K | 最高 16K | 最高 6K | 最高 12K | 8K | 2.25K | 2.25K | + |
+| **98DX3257** <sup>6</sup> | CRS354-48G-4S+2Q+RM <br/> CRS354-48P-4S+2Q+RM | 最高 36K | 最高 16K | 最高 6K | 最高 12K | 8K | 2.25K | 2.25K | + |
+| **98DX4310** | CRS504-4XQ (IN/OUT) <br/> CRS510-8XS-2XQ-IN <br/> RDS2216-2XG-4S+4XS-2XQ | 最高 120K | 最高 64K | 最高 20K | 最高 48K | 8K | 4.5K | 4K | + |
+| **98CX8410** | CRS520-4XS-16XQ-RM | 最高 240K | 最高 64K | 最高 40K | 最高 48K | 8K | 4.5K | 4K | + |
+| **98DX3255** <sup>6</sup> | CCR2116-12G-4S+ | 最高 36K | 最高 16K | 最高 6K | 最高 12K | 8K | 2.25K | 2.25K | + |
+| **98DX8525** | CCR2216-1G-12XS-2XQ <br/> CRS518-16XS-2XQ-RM | 最高 120K | 最高 64K | 最高 20K | 最高 48K | 8K | 4.5K | 4K | + |
 
 </WideTable>
 
@@ -638,13 +637,13 @@ The devices below are based on **Marvell 98DX8xxx**, **98DX4xxx** switch chips, 
 <sup>5</sup> DX4000/DX8000 switch chips store directly connected hosts, IPv4 /32, and IPv6 /128 route entries in the FDB table rather than the routing table. The HW memory is shared between regular FDB L2 entries (MAC), IPv4, and IPv6 addresses. The number of hosts is also limited by max-neighbor-entries in [IP Settings](/docs/cli-reference/ip/settings) / [IPv6 Settings](/docs/cli-reference/ipv6/settings).  
 <sup>6</sup> The switch chip has a feature set of the DX8000 series.
 
-#### Partial offloading
+#### 部分卸载 {#partial-offloading-1}
 
-The **98DX8xxx**, **98DX4xxx** have entirely different routing tables. Instead of prefixes, we have to offload route indexes. The entire IPv4 address range (same for IPv6) must be indexed, i.e., 0.0.0.0 - 255.255.255.255. Adding new route entries causes an index rebuild, increasing hardware memory by 0-5 entries depending on the complexity of the routing table. That's why no exact numbers are given. For example, some routing tables containing 240K entries can be fully offloaded to CRS317 HW, while others with 160K entries barely fit. And you will never know until you try.
+**98DX8xxx**、**98DX4xxx** 采用完全不同的路由表。这里不再使用前缀，而是必须卸载路由索引。必须为整个 IPv4 地址范围（IPv6 同理）建立索引，即 0.0.0.0 - 255.255.255.255。添加新的路由条目会触发索引重建，并根据路由表的复杂度增加 0-5 个条目的硬件内存占用。因此未给出确切数字。例如，某些包含 240K 条目的路由表可以完全卸载到 CRS317 HW，而另一些包含 160K 条目的路由表则勉强容纳。只有实际尝试后才能确定。
 
-When indexing the entire IP address range (0.0.0.0 - 255.255.255.255), you can offload as many routes as needed, as long as you also have a default route (0.0.0.0/0) using the same next-hop.
+为整个 IP 地址范围（0.0.0.0 - 255.255.255.255）建立索引时，只要同时存在使用同一下一跳的默认路由（0.0.0.0/0），就可以按需卸载任意数量的路由。
 
-For example, on a CCR2216 router around 950k routes with a /30 prefix are created, all using the same next-hop along with a default route. As a result, all routes were offloaded, while the lpm-usage remained minimal.
+例如，在 CCR2216 路由器上，会创建约 95 万条带有 /30 前缀的路由，它们都使用相同的 next-hop 以及一条默认路由。结果，所有路由都被卸载，而 lpm-usage 仍保持最低。
 
 ```routeros
 [admin@MikroTik] > /interface/ethernet/switch/l3hw-settings/advanced/monitor 
@@ -695,7 +694,7 @@ For example, on a CCR2216 router around 950k routes with a /30 prefix are create
                 nat-usage:      0
 ```
 
-However, if there are "gaps" in the address range, such as not using a default route or having multiple next-hops, this consumes HW table. When the routing HW table gets full, only routes with longer subnet prefixes are offloaded (/30, /29, /28, etc.) while the CPU processes the shorter prefixes. Here is what happens when the default route gets disabled or different next-hops are used: only 37k routes with a /30 prefix fit in the HW table. This is the worst-case scenario for the CCR2216.
+然而，如果地址范围中存在“空隙”，例如未使用默认路由或存在多个 next-hop，就会消耗硬件表资源。当路由硬件表被占满时，只会卸载具有较长子网前缀的路由（/30、/29、/28 等），而较短前缀由 CPU 处理。以下是默认路由被禁用或使用不同 next-hop 时会发生的情况：硬件表中只能容纳 3.7 万条带有 /30 前缀的路由。这是 CCR2216 的最坏情况。
 
 ```routeros
 [admin@MikroTik] > /interface/ethernet/switch/l3hw-settings/advanced/monitor 
@@ -746,30 +745,29 @@ However, if there are "gaps" in the address range, such as not using a default r
                 nat-usage:      0
 ```
 
-In many cases, the default behavior "offloading only routes with longer subnet prefixes" is not optimal, especially if the ratio of CPU-handled routes to HW-offloaded routes is too high. When this happens, the chances of a packet being hardware-forwarded drop significantly.
+在许多情况下，默认行为“仅卸载具有较长子网前缀的路由”并非最优，尤其是当由 CPU 处理的路由与硬件卸载的路由之比过高时。发生这种情况时，数据包被硬件转发的概率会显著下降。
 
-If HW memory is insufficient and partial offloading occurs, a better approach for you as a network administrator would be to offload only the routes that carry the most traffic while keeping less demanding routes on the CPU, and not letting the partial offloading happen.
+如果硬件内存不足且发生部分卸载，那么作为网络管理员，更好的做法是仅卸载承载流量最多的路由，将负载较低的路由保留在 CPU 上，并避免发生部分卸载。
 
-Fortunately, there are several ways to manage this. There is per-switch-port and static route suppression, and [filtering dynamic routes using a wide range of attributes](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering). One example is to use as-path to filter most demanding prefixes (Google, Meta), while all other routes get L3HW suppressed.
+可以通过多种方式管理这一点。可以按交换机端口进行抑制，也可以抑制静态路由，还可以[使用多种属性过滤动态路由](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)。一种示例是使用 as-path 过滤最占资源的前缀（Google、Meta），而其他所有路由则由 L3HW 抑制。
 
 ### CRS8xx: Switch 98DX7xxx Series
 
-The devices below are based on **Marvell 98DX7xxx** switch chip models.
+以下设备基于 **Marvell 98DX7xxx** 交换芯片型号。
 
 :::danger
-The software support for the following features is still in development and not available yet:
+以下功能的软件支持仍在开发中，尚未提供：
 
-- FastTrack and NAT connection offloading
-- VXLAN offloading
-
+- FastTrack 和 NAT 连接卸载
+- VXLAN 卸载
 :::
 
 <WideTable>
 
-| Switch Chip | Models | IPv4 Routes <sup>1</sup> | IPv4 Hosts <sup>2</sup> | IPv6 Routes <sup>1</sup> | IPv6 Hosts <sup>2</sup> | Nexthops | IPv4 Fasttrack connections | IPv4 NAT entries | VXLAN offloading | Per-VLAN packet/byte counters |
+| 交换芯片 | 型号 | IPv4 路由 <sup>1</sup> | IPv4 主机 <sup>2</sup> | IPv6 路由 <sup>1</sup> | IPv6 主机 <sup>2</sup> | 下一跳 | IPv4 Fasttrack 连接数 | IPv4 NAT 表项 | VXLAN 卸载 | 每 VLAN 数据包/字节计数器 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **98DX7335** | CRS812-8DS-2DQ-2DDQ-RM | up to 240K | up to 64K | up to 40K | up to 48K | 16K | to be announced | to be announced | to be announced | + |
-| **98DX7335** | CRS804-4DDQ-hRM | up to 240K | up to 64K | up to 40K | up to 48K | 16K | to be announced | to be announced | to be announced | + |
+| **98DX7335** | CRS812-8DS-2DQ-2DDQ-RM | 最高 240K | 最高 64K | 最高 40K | 最高 48K | 16K | 待公布 | 待公布 | 待公布 | + |
+| **98DX7335** | CRS804-4DDQ-hRM | 最高 240K | 最高 64K | 最高 40K | 最高 48K | 16K | 待公布 | 待公布 | 待公布 | + |
 
 </WideTable>
 

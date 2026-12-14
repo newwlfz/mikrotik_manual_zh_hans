@@ -8,9 +8,9 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/unicast/evpn
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T14:31:44.398Z"
+translated_at: "2026-12-14T15:02:53.485Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
 ---
 
@@ -288,7 +288,7 @@ add address=192.168.10.133/24 interface=bridge1
 add disabled=no export.route-targets=1010:1010 import.route-targets=1010:1010 instance=bgp-instance-1 name=bgp-evpn-1 vni=1010
 ```
 
-**Eos\_Leaf**
+**Eos_Leaf**
 
 在 Arista 路由器上配置 VLAN trunk，未标记流量将发送到主机
 
@@ -521,7 +521,7 @@ interface Ethernet2
    channel-group 3 mode active
 ```
 
-**ros\_host\_2**
+**ros_host_2**
 
 ```routeros
 /interface/bonding

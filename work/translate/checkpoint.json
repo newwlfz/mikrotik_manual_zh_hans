@@ -1,45 +1,45 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T143144Z-45aba8",
- "started_at": "2026-12-14T14:31:44.952Z",
- "started_ms": 1797258704952,
+ "run_id": "20261214T150254Z-0b4615",
+ "started_at": "2026-12-14T15:02:54.108Z",
+ "started_ms": 1797260574108,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797260204952,
- "deadline": "2026-12-14T14:56:44.952Z",
+ "deadline_ms": 1797262074108,
+ "deadline": "2026-12-14T15:27:54.108Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T14:55:44.952Z",
- "stopped_ms": 1797260144952,
+ "finished_at": "2026-12-14T15:26:54.108Z",
+ "stopped_ms": 1797262014108,
  "elapsed_ms": 1440000,
  "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "page_index": 42
+  "file_rel": "bridging-and-switching/l3-hardware-offloading.md",
+  "page_index": 38
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/developer-guides/scripting.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
+  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/network-management/cloud.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
@@ -47,30 +47,26 @@
   "docs-7.24/virtual-private-networks/openvpn.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/virtual-private-networks/sstp.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
+  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/virtual-private-networks/pppoe.md",
-  "docs-7.25/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs-7.25/authentication-authorization-accounting.md",
-  "docs-7.25/authentication-authorization-accounting/ppp-aaa.md",
-  "docs-7.25/authentication-authorization-accounting/user-manager.md",
-  "docs-7.25/bridging-and-switching/macsec.md",
-  "docs-7.25/authentication-authorization-accounting/user.md",
-  "docs-7.25/bridging-and-switching/l3-hardware-offloading.md",
   "docs-7.25/bridging-and-switching/macvlan.md",
-  "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md"
+  "docs-7.25/authentication-authorization-accounting/user.md",
+  "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.25/bridging-and-switching/quality-of-service.md",
+  "docs-7.25/bridging-and-switching/l3-hardware-offloading.md"
  ],
- "completed_pages": 42,
+ "completed_pages": 38,
  "pending": {
-  "blocks": 49593,
+  "blocks": 49504,
   "titles": 944,
   "labels": 238,
-  "descriptions": 733,
-  "pages": 3381,
-  "units": 51508,
+  "descriptions": 732,
+  "pages": 3379,
+  "units": 51418,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -79,13 +75,13 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 15858,
+    "blocks": 15770,
     "titles": 250,
     "sidebar_labels": 236,
-    "descriptions": 346
+    "descriptions": 345
    },
    "docs-7.24": {
-    "blocks": 415,
+    "blocks": 414,
     "titles": 2,
     "sidebar_labels": 2,
     "descriptions": 2
@@ -12223,7 +12219,7 @@
    {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/user.md",
-    "blocks": 10,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12231,23 +12227,15 @@
    {
     "section": "docs-7.25",
     "path": "bridging-and-switching/l3-hardware-offloading.md",
-    "blocks": 26,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.25",
-    "path": "bridging-and-switching/macvlan.md",
-    "blocks": 0,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-    "blocks": 193,
+    "blocks": 185,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12255,7 +12243,7 @@
    {
     "section": "docs-7.25",
     "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 124,
+    "blocks": 80,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -23566,14 +23554,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "bridging-and-switching.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "cli-reference/routing/bgp/session/clear.md",
     "blocks": 1,
     "title": false,
@@ -27169,26 +27149,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 629,
-  "shard_entries": 15817,
-  "merged_entries": 15692
+  "shard_files": 633,
+  "shard_entries": 15907,
+  "merged_entries": 15780
  },
  "counts": {
-  "translated": 381,
-  "llm_translated": 57,
-  "tm_reused": 324,
-  "titles": 4,
-  "labels": 4,
+  "translated": 193,
+  "llm_translated": 20,
+  "tm_reused": 173,
+  "titles": 1,
+  "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T133042Z-e3d8d2",
+  "run_id": "20261214T143144Z-45aba8",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T13:30:42.996Z",
-  "finished_at": "2026-12-14T13:54:42.996Z",
+  "started_at": "2026-12-14T14:31:44.952Z",
+  "finished_at": "2026-12-14T14:55:44.952Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 102,
-  "tm_merged_entries": 15425
+  "translated": 381,
+  "tm_merged_entries": 15692
  }
 }

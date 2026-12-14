@@ -1,6 +1,6 @@
 ---
 title: "MACVLAN"
-description: 'MACVLAN allows creating multiple virtual network interfaces with unique MAC addresses on a physical interface, enabling efficient IP address management and distinct PPPoE connections. It operates at the MAC level without VLAN tagging but has limitations like restricted packet reception and requires careful configuration for bridging scenarios.'
+description: "MACVLAN 允许在一个物理接口上创建多个具有唯一 MAC 地址的虚拟网络接口，从而实现高效的 IP 地址管理和独立的 PPPoE 连接。它在 MAC 层工作，不使用 VLAN 标记，但也存在一些限制，例如数据包接收受限，并且在网桥场景中需要谨慎配置。"
 tags:
   - 'macvlan'
   - 'arp'
@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-14T14:31:44.398Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 MACVLAN 可用于创建多个虚拟网络接口，每个接口都拥有各自唯一的媒体访问控制（MAC）地址，并依附于物理网络接口。该技术用于满足特定的网络需求，例如获取多个 IP 地址，或从单个物理以太网接口建立不同的 PPPoE 客户端连接，同时使用不同的 MAC 地址。与依赖带有 VLAN 标识的以太网帧的传统 [VLAN](/docs/bridging-and-switching/vlan)（虚拟局域网）接口不同，MACVLAN 在 MAC 地址层面工作，因此是特定网络场景下通用且高效的解决方案。

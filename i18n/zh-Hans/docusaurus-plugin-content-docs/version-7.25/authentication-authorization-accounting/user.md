@@ -7,9 +7,9 @@ tags:
   - 'user-groups'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/user
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T14:31:44.398Z"
+translated_at: "2026-12-14T15:02:53.485Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
 ---
 
@@ -169,7 +169,7 @@ User Manager 默认允许每个用户一个并发登录（`shared-users`）；�
 
 ## 监控活动会话 {#monitor-active-sessions}
 
-`/user/active/print` shows the connected management sessions:
+`/user/active/print` 显示已连接的管理会话：
 
 ```ros
 [admin@MikroTik] > /user/active/print
@@ -179,29 +179,29 @@ Columns: WHEN, NAME, ADDRESS, VIA
 0 R 2026-09-25 09:32:20  john-remote  192.168.88.17  ssh
 ```
 
-Close a session with `/user/active/remove`:
+使用 `/user/active/remove` 关闭会话：
 
 ```ros
 /user/active/remove [find name=john-remote]
 ```
 
-For the session properties, including the `M` (by-romon) flag and the full `via` list, see [`/user/active`](/docs/cli-reference/user/active).
+有关会话属性，包括 `M`（by-romon）标志和完整的 `via` 列表，请参阅 [`/user/active`](/docs/cli-reference/user/active)。
 
-## Technical details
+## 技术细节 {#technical-details}
 
-### Expired password flow
+### 过期密码流程 {#expired-password-flow}
 
-`/user/expire-password` sets the `E` flag on the user. At the next interactive login the router prints "Change your password (Ctrl-C to skip)", then asks for "new password" and "repeat new password"; a mismatch prints "New passwords do not match!" and the prompt repeats. Pressing <kbd>Control</kbd>+<kbd>C</kbd> skips the change. Non-interactive sessions (command execution over SSH) are not prompted. Setting a new password for the user clears the flag.
+`/user/expire-password` 设置用户的 `E` 标志。下次交互登录时，路由器会显示“Change your password (Ctrl-C to skip)”，随后提示输入“new password”和“repeat new password”；两次输入不一致时会显示“New passwords do not match!”，并重复提示。按下 <kbd>Control</kbd>+<kbd>C</kbd> 可跳过更改。非交互会话（通过 SSH 执行命令）不会收到提示。为该用户设置新密码会清除该标志。
 
-### RADIUS authentication and accounting
+### RADIUS 认证和计费 {#radius-authentication-and-accounting}
 
-- Password logins forwarded to RADIUS are authenticated with MS-CHAPv2 (the Access-Request carries `MS-CHAP-Challenge` and `MS-CHAP2-Response`).
-- With `accounting=yes` the router sends an Accounting-Request (Start) at login and (Stop) at logout; `interim-update` sets the interval for Interim-Update messages while a session is active. Management session accounting carries no bandwidth counters.
-- The `radius` log topic shows the exact attributes exchanged: `/system/logging/add topics=radius`.
+- 转发到 RADIUS 的密码登录通过 MS-CHAPv2 进行认证（Access-Request 携带 `MS-CHAP-Challenge` 和 `MS-CHAP2-Response`）。
+- 启用 `accounting=yes` 后，路由器在登录时发送 Accounting-Request（Start），在退出登录时发送 Accounting-Request（Stop）；`interim-update` 设置会话活动期间发送 Interim-Update 消息的间隔。管理会话的计费数据不包含带宽计数器。
+- `radius` 日志主题显示交换的确切属性：`/system/logging/add topics=radius`。
 
-## Read more
+## 阅读更多 {#read-more}
 
-- [`/user`](/docs/cli-reference/user), [`/user/settings`](/docs/cli-reference/user/settings), [`/user/group`](/docs/cli-reference/user/group), [`/user/active`](/docs/cli-reference/user/active), [`/user/aaa`](/docs/cli-reference/user/aaa), [`/user/ssh-keys`](/docs/cli-reference/user/ssh-keys) in the CLI reference
-- [RADIUS client](/docs/authentication-authorization-accounting/radius)
+- [`/user`](/docs/cli-reference/user)、[`/user/settings`](/docs/cli-reference/user/settings)、[`/user/group`](/docs/cli-reference/user/group)、[`/user/active`](/docs/cli-reference/user/active)、[`/user/aaa`](/docs/cli-reference/user/aaa)、[`/user/ssh-keys`](/docs/cli-reference/user/ssh-keys) 在 CLI 参考中
+- [RADIUS 客户端](/docs/authentication-authorization-accounting/radius)
 - [User Manager](/docs/authentication-authorization-accounting/user-manager)
 - [SSH](/docs/management-tools/ssh)
