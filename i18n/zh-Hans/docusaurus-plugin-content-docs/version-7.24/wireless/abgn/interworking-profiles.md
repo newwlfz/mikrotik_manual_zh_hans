@@ -7,7 +7,7 @@ tags:
   - 'anqp'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/interworking-profiles
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T05:44:35.541Z"
+translated_at: "2026-12-14T06:13:47.018Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -63,7 +63,7 @@ Access network query protocol（接入网络查询协议，ANQP）。探测响�
 | **roaming-ois** (*十六进制八位字节串*；默认值：) | 组织标识符（OI）通常是 24 位唯一标识符，例如组织唯一标识符（OUI）或公司标识符（CID）。在某些情况下，OI 会更长，例如 OUI-36。订阅服务提供商（SSP）可通过其 OI 来指定。roaming-ois 属性可包含零个或多个 SSP 的 OI，这些 SSP 的网络可通过该 AP 访问。OI 的长度应指定在 OI 本身之前。例如，要设置 E4-8D-8C 和 6C-3B-6B：<br/><code>roaming-ois=03E48D8C036C3B6B</code> |
 | **venue-names** (*string:lang*；默认值：) | 场所名称可用于提供关于场所的附加信息。它可以帮助客户端选择合适的接入点。Venue-names 参数由零个或多个包含场所名称和语言代码的二元组组成：<br/><code>venue-names=CoffeeShop:eng,TiendaDeCafe:es</code><br/><br/>Language Code 字段的值是从 ISO-639 中选择的两字符或三字符语言代码。 |
 
-#### Realms raw
+#### Realms 原始数据 {#realms-raw}
 
 **realms-raw** - 十六进制值字符串列表。每个字符串指定“NAI Realm Tuple”的内容，不包括“NAI Realm Data Field Length”字段。
 
@@ -142,21 +142,21 @@ Orion Wifi 使用 RADIUS over TLS（RadSec）来确保 AAA 流量的端到端加
 
 ![](/img/2b9f3644dbfb3754.webp)
 
-Once certificates are imported, they should look like this:
+导入证书后，它们应如下所示：
 
 ![](/img/008d1c527283a5f9.webp)
 
-1) Configure the Radius client:
+1) 配置 Radius 客户端：
 
 ![](/img/c4e4a528043cd9a8.webp)
 
-Command line equivalent:
+等效命令行：
 
 ```
 /radius/add address=216.239.32.91 certificate=cert.pem_0 protocol=radsec service=wireless timeout=1s500ms
 ```
 
-1) Create a wireless security profile that performs 802.1x authentication:
+1) 创建执行 802.1x 认证的无线安全配置文件：
 
 ![](/img/6a844b5ed2cbd001.webp)
 
@@ -164,25 +164,25 @@ Command line equivalent:
 
 ![](/img/ba985a4fbb9fdfd3.webp)
 
-The Command line equivalent is:
+等效命令行如下：
 
 ```
 /interface/wireless/security-profiles/add authentication-types=wpa2-eap management-protection=allowed mode=dynamic-keys name=dot1x_profile supplicant-identity="" radius-eap-accounting=yes eap-methods=passthrough
 ```
 
-1) The next step is configuring the wireless interface and assigning the created security profile. Press “Advanced mode” to see all the options:
+1) 下一步是配置无线接口并分配已创建的安全配置文件。点击“Advanced mode”查看所有选项：
 
 ![](/img/6b80df698a47676c.webp)
 
-The command line equivalent is:
+等效命令行如下：
 
 ```
 /interface/wireless/set [ find default-name=wlan1 ] mode=ap-bridge security-profile=dot1x_profile wps-mode=disabled
 ```
 
-Make sure the correct country profile is configured. In this example, we are using “wlan1”, but the same command would work with other interfaces, or as `/interface/wireless/set wlan1`.
+确保已配置正确的国家/地区配置文件。本示例使用“wlan1”，但同一命令也适用于其他接口，或写作 `/interface/wireless/set wlan1`。
 
-1) Configure interworking settings (hotspot 2.0):
+1) 配置 interworking 设置（hotspot 2.0）：
 
 ![](/img/d8b8c002900a5610.webp)
 
@@ -190,51 +190,51 @@ Make sure the correct country profile is configured. In this example, we are usi
 
 ![](/img/42cd3e6d600d6811.webp)
 
-Command line equivalent:
+命令行等效方式：
 
 ```
 /interface/wireless/interworking-profile/add domain-names=orion.area120.com ipv4-availability=public name=Orion_MikroTik network-type=public-chargeable operator-names=Orion:eng realms=orion.area120.com:eap-tls roaming-ois=f4f5e8f5f4,baa2D00100,baa2d00000 venue=business-unspecified venue-names=Orion:eng wan-downlink=50 wan-uplink=50 wan-status=up
 ```
 
 :::warning
-Pay special attention to "wan-downlink" and "wan-uplink", in this scenario the value of "50" is used as a placeholder, make sure to adjust the values according to your setup. Some client devices use it to evaluate if they should join the network. Set “venue” – venue type, ”venue-names” and other attributes as applicable. “domain-names” should be of the hotspot 2.0 Operator.
+请特别注意 “wan-downlink” 和 “wan-uplink”；本场景中 “50” 仅用作占位值，请务必根据实际环境调整这些值。部分客户端设备会用它来判断是否应加入网络。请按需设置 “venue”（场地类型）、“venue-names” 及其他属性。“domain-names” 应为 hotspot 2.0 运营商的域名。
 :::
 
-1) Assign the interworking profile to the interface:
+1) 为接口分配 interworking profile：
 
 ![](/img/9fd765802020f3be.webp)
 
-The command-line equivalent is:
+等效命令行如下：
 
 ```
 /interface/wireless/set wlan1 interworking-profile=Orion_MikroTik
 ```
 
-If you don't see the interworking-profile field, press "Advanced mode".
+如果未显示 interworking-profile 字段，请按“Advanced mode”。
 
-Note: NAS-id that's used by Orion to differentiate networks is equal to system identity, to adjust the nas-id, you can do `/system/identity/set name=exampleName`.
+注意：Orion 用于区分网络的 NAS-id 等于 system identity，如需调整 nas-id，可执行 `/system/identity/set name=exampleName`。
 
-## Configuration guide using RadSec proxy and Orion Wifi
+## 使用 RadSec 代理和 Orion Wifi 的配置指南 {#configuration-guide-using-radsec-proxy-and-orion-wifi}
 
-This guide describes how to set up your MikroTik devices so you can use them with a RadSec proxy and Orion Wifi, though the main configuration steps remain the same and will work with different providers as well:
-This guide assumes that you have configured a radsecproxy with Orion Wifi credentials. Make sure to use the latest long-term or stable RouterOS releases.  
+本指南介绍如何设置 MikroTik 设备，以便将其与 RadSec 代理和 Orion Wifi 配合使用；不过主要配置步骤保持不变，也同样适用于不同的提供商：
+本指南假设您已使用 Orion Wifi 凭据完成 radsecproxy 配置。请确保使用最新的 long-term 或 stable RouterOS 版本。  
   
-It is important to set up a secure RADIUS connection between the wireless LAN controller and Orion Wifi.  
-Orion Wifi uses RADIUS over TLS (RadSec) to ensure end-to-end encryption of AAA traffic. This guide is made for scenarios where the RouterOS access point redirects AAA traffic to a RadSec proxy (radsecproxy) before the traffic is sent over the internet.
+在无线局域网控制器和 Orion Wifi 之间建立安全的 RADIUS 连接非常重要。  
+Orion Wifi 使用 RADIUS over TLS（RadSec）确保 AAA 流量的端到端加密。本指南适用于 RouterOS 接入点在流量通过互联网发送之前，将 AAA 流量重定向到 RadSec 代理（radsecproxy）的场景。
 
-1) Configure the Radius client that points to radsecproxy:
+1) 配置指向 radsecproxy 的 RADIUS 客户端：
 
 ![](/img/3db4b81f657ab534.webp)
 
-The command line equivalent is:
+等效命令行如下：
 
 ```
 /radius/add address=192.168.88.233 secret=yourSecret service=wireless timeout=1s500ms
 ```
 
-The secret should match the one configured on the radsecproxy. In this example, “192.168.88.233” is a virtual machine running the proxy.
+密钥应与 radsecproxy 上配置的密钥一致。在本示例中，“192.168.88.233”是运行代理的虚拟机。
 
-1) Create a wireless security profile that would perform 802.1x authentication:
+1) 创建用于执行 802.1x 认证的无线安全配置文件：
 
 ![](/img/6a844b5ed2cbd001.webp)
 
@@ -242,25 +242,25 @@ The secret should match the one configured on the radsecproxy. In this example, 
 
 ![](/img/ba985a4fbb9fdfd3.webp)
 
-The Command line equivalent is:
+等效命令行如下：
 
 ```
 /interface/wireless/security-profiles/add authentication-types=wpa2-eap management-protection=allowed mode=dynamic-keys name=dot1x_profile supplicant-identity="" radius-eap-accounting=yes eap-methods=passthrough
 ```
 
-1) The next step is configuring the wireless interface and assigning the created security profile. Press “Advanced mode” to see all the options:
+1) 下一步是配置无线接口并分配已创建的安全配置文件。单击“Advanced mode”以查看所有选项：
 
 ![](/img/6b80df698a47676c.webp)
 
-The command line equivalent is:
+等效命令行如下：
 
 ```
 /interface/wireless/set [ find default-name=wlan1 ] mode=ap-bridge security-profile=dot1x_profile wps-mode=disabled
 ```
 
-Make sure the correct country profile is configured. In this example, we are using “wlan1”, but the same command would work with other interfaces, or as `/interface/wireless/set wlan1`.
+请确保已配置正确的国家配置文件。本示例使用“wlan1”，但同一命令也适用于其他接口，或可写作 `/interface/wireless/set wlan1`。
 
-1) Configure interworking settings (hotspot 2.0):
+1) 配置 interworking 设置（hotspot 2.0）：
 
 ![](/img/d8b8c002900a5610.webp)
 
@@ -268,37 +268,37 @@ Make sure the correct country profile is configured. In this example, we are usi
 
 ![](/img/42cd3e6d600d6811.webp)
 
-Command line equivalent:
+等效命令行：
 
 ```
 /interface/wireless/interworking-profile/add domain-names=orion.area120.com ipv4-availability=public name=Orion_MikroTik network-type=public-chargeable operator-names=Orion:eng realms=orion.area120.com:eap-tls roaming-ois=f4f5e8f5f4,baa2D00100,baa2d00000 venue=business-unspecified venue-names=Orion:eng wan-downlink=50 wan-uplink=50 wan-status=up
 ```
 
 :::warning
-Be sure to specify some value in "wan-downlink" and "wan-uplink", in this scenario the value of "50" is used as a placeholder, some client devices use it to evaluate, if they should join the network. Set “venue” – venue type, ”venue-names” and other attributes as applicable. “domain-names” should be of the hotspot 2.0 Operator.
+请确保在 "wan-downlink" 和 "wan-uplink" 中指定某个值；在本场景中，"50" 仅用作占位值，部分客户端设备会用它来判断是否应加入网络。根据需要设置“venue”（场所类型）、“venue-names”及其他属性。“domain-names”应为 hotspot 2.0 运营商的值。
 :::
 
-1) Assign the interworking profile to the interface:
+1) 将 interworking 配置文件分配到接口：
 
 ![](/img/9fd765802020f3be.webp)
 
-This step can also be done with the following command:
+此步骤也可通过以下命令完成：
 
 ```
 /interface/wireless/set wlan1 interworking-profile=Orion_MikroTik
 ```
 
-If the radsecproxy is working, then clients with the appropriate Hotspot profile installed should be able to connect.
+如果 radsecproxy 工作正常，那么安装了相应 Hotspot 配置文件的客户端应该能够连接。
 
-Note: NAS-id that's used by Orion to differentiate networks is equal to system identity. To adjust the nas-id, you can do `/system/identity/set name=exampleName`.
+注意：Orion 用于区分网络的 NAS-id 等于 system identity。要调整 nas-id，可以执行 `/system/identity/set name=exampleName`。
 
-## Troubleshooting
+## 故障排除 {#troubleshooting}
 
-To check the status of RADIUS messages, you can use the radius menu.  
+要检查 RADIUS 消息的状态，可以使用 radius 菜单。  
 ![](/img/69cd6d8993c7246c.webp)  
-Or alternatively, via the command line, run `/radius/monitor X`, X being the numerical ID. You can see the IDs with `/radius/print`.  
-For more information, additional logging can be configured under `/system/logging/add topics=radius,debug,packet`. You can view results under [`/log`](/docs/diagnostics-monitoring-and-troubleshooting/log).
+或者，也可以通过命令行运行 `/radius/monitor X`，其中 X 为数字 ID。可以使用 `/radius/print` 查看这些 ID。  
+更多信息：可以在 `/system/logging/add topics=radius,debug,packet` 下配置额外的日志记录。可在 [`/log`](/docs/diagnostics-monitoring-and-troubleshooting/log) 中查看结果。
 
-To view active wireless connections check the wireless registration table `/interface/wireless/registration-table/print`:
+要查看活动的无线连接，请查看无线注册表 `/interface/wireless/registration-table/print`：
 
 ![](/img/ac8d84eba6b9b178.webp)

@@ -1,70 +1,65 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T054436Z-30a4e0",
- "started_at": "2026-12-14T05:44:36.015Z",
- "started_ms": 1797227076015,
+ "run_id": "20261214T061347Z-c3a3d8",
+ "started_at": "2026-12-14T06:13:47.610Z",
+ "started_ms": 1797228827610,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797228576015,
- "deadline": "2026-12-14T06:09:36.015Z",
+ "deadline_ms": 1797230327610,
+ "deadline": "2026-12-14T06:38:47.610Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T06:08:36.016Z",
- "stopped_ms": 1797228516016,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-14T06:37:47.610Z",
+ "stopped_ms": 1797230267610,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.24",
-  "file_rel": "wireless/abgn/wireless-interface.md",
-  "page_index": 36
+  "file_rel": "wireless/abgn/interworking-profiles.md",
+  "page_index": 31
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/bridging-and-switching.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/hardware/routerboard.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/management-tools/winbox.md",
-  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/dns.md",
+  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/proxy.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/eoip.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/virtual-private-networks/sstp.md",
-  "docs-7.24/wireless/abgn/vlans-on-wireless.md",
-  "docs-7.24/wireless/abgn/spectral-scan.md",
-  "docs-7.24/wireless/abgn/interworking-profiles.md",
-  "docs-7.24/wireless/abgn/nv2.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md"
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.24/wireless/abgn/interworking-profiles.md"
  ],
- "completed_pages": 36,
+ "completed_pages": 31,
  "pending": {
-  "blocks": 51221,
+  "blocks": 51182,
   "titles": 985,
   "labels": 260,
   "descriptions": 765,
-  "pages": 3415,
-  "units": 53231,
+  "pages": 3413,
+  "units": 53192,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -79,7 +74,7 @@
     "descriptions": 355
    },
    "docs-7.24": {
-    "blocks": 1313,
+    "blocks": 1274,
     "titles": 26,
     "sidebar_labels": 19,
     "descriptions": 25
@@ -23736,14 +23731,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "hardware/routerboard.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
     "blocks": 12,
     "title": false,
@@ -23840,14 +23827,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "virtual-private-networks/eoip.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "virtual-private-networks/l2tp.md",
     "blocks": 1,
     "title": false,
@@ -23905,7 +23884,7 @@
    {
     "section": "docs-7.24",
     "path": "wireless/abgn/interworking-profiles.md",
-    "blocks": 37,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -27435,26 +27414,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 581,
-  "shard_entries": 14159,
-  "merged_entries": 14062
+  "shard_files": 584,
+  "shard_entries": 14188,
+  "merged_entries": 14091
  },
  "counts": {
-  "translated": 56,
-  "llm_translated": 53,
-  "tm_reused": 3,
-  "titles": 1,
-  "labels": 1,
+  "translated": 39,
+  "llm_translated": 38,
+  "tm_reused": 1,
+  "titles": 0,
+  "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T051213Z-c7c114",
+  "run_id": "20261214T054436Z-30a4e0",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T05:12:13.648Z",
-  "finished_at": "2026-12-14T05:36:13.648Z",
+  "started_at": "2026-12-14T05:44:36.015Z",
+  "finished_at": "2026-12-14T06:08:36.016Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 131,
-  "tm_merged_entries": 14005
+  "translated": 56,
+  "tm_merged_entries": 14062
  }
 }

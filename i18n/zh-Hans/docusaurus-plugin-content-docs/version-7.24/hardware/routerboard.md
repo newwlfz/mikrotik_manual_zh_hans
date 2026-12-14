@@ -7,7 +7,7 @@ tags:
   - 'settings'
 source: https://manual.mikrotik.com/docs/7.24/hardware/routerboard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T05:44:35.541Z"
+translated_at: "2026-12-14T06:13:47.018Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -315,10 +315,10 @@ Protected RouterBOOT 功能通过禁用 Etherboot 并限制对引导加载程序
 - RBwsAP5Hac2nD (wsAP ac lite)
 - RB750Gr3 (hEX)
 - RB760iGS (hEX S)
-- RB912R-2nD (LtAP mini, LtAP mini LTE/4G kit)
+- RB912R-2nD (LtAP mini、LtAP mini LTE/4G 套件)
 - RBD52G-5HacD2HnD (hAP ac²)
-- RBLHGR (LHG LTE/4G kit)
-- RBSXTR (SXT LTE/4G kit)
+- RBLHGR (LHG LTE/4G 套件)
+- RBSXTR (SXT LTE/4G 套件)
 - CRS328-4C-20S-4S+RM
 - CRS328-24P-4S+RM
 - CCR1016-12G r2

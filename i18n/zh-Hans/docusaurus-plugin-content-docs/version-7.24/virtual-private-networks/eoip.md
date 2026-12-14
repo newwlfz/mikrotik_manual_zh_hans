@@ -6,7 +6,7 @@ tags:
   - 'bridging'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/eoip
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T05:44:35.541Z"
+translated_at: "2026-12-14T06:13:47.018Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -68,7 +68,7 @@ EoIP 隧道至少增加 42 字节开销（8 字节 GRE + 14 字节 Ethernet + 20
 
 众所周知，无线站点无法桥接；为克服此限制（不涉及 WDS），将在无线链路上创建 EoIP 隧道，并将其与连接本地网络的接口进行桥接。
 
-We will not cover wireless configuration in this example, let's assume that the wireless link is already established.
+本示例不涉及无线配置，这里假定无线链路已经建立。
 
 首先，在 AP 上创建 EoIP 隧道：
 
