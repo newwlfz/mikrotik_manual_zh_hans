@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/wired-connections/mikrotik-wired-interface-compatibility
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "MikroTik 有线接口兼容性"
-translated_at: "2026-12-14T04:36:41.178Z"
+translated_at: "2026-12-14T05:12:13.248Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

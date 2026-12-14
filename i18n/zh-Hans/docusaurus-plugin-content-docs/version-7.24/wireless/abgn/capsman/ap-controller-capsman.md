@@ -7,7 +7,7 @@ tags:
   - 'dtls'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/capsman/ap-controller-capsman
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T04:36:41.178Z"
+translated_at: "2026-12-14T05:12:13.248Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -220,7 +220,7 @@ AP 的 CAP 行为在 `/interface/wireless/cap` 菜单中配置。在该菜单中
 
 许多无线接口设置可以归入命名组（“配置模板”），以简化配置复用。例如，可在“配置模板”中设置通用配置，随后让多个接口引用该模板。同时，任何模板设置都可直接在接口配置中覆盖，以获得最大灵活性。
 
-Currently there are the following setting groups:
+目前有以下设置分组：
 
 - channel - 与信道相关的设置，例如频率和带宽。
 - datapath - 与数据转发相关的设置，例如应将特定接口作为端口自动添加到哪个网桥。
@@ -337,9 +337,9 @@ Flags: M - master, D - dynamic, B - bound, X - disabled, I - inactive, R - runni
 
 ```
 
-### Master Configuration Profiles
+### 主配置模板 {#master-configuration-profiles}
 
-Configuration profiles permit pre-defined 'top level' master settings to be applied to CAP radios being provisioned.
+配置模板允许将预定义的“顶层”主设置应用到正在配置的 CAP 无线设备。
 
 Configuration Profiles are configured in the `/caps-man/configuration` menu:
 
