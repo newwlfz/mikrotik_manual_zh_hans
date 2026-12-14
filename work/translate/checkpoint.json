@@ -1,28 +1,28 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T173729Z-43b320",
- "started_at": "2026-12-14T17:37:29.678Z",
- "started_ms": 1797269849678,
+ "run_id": "20261214T180626Z-1e1b53",
+ "started_at": "2026-12-14T18:06:26.731Z",
+ "started_ms": 1797271586731,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797271349678,
- "deadline": "2026-12-14T18:02:29.678Z",
+ "deadline_ms": 1797273086731,
+ "deadline": "2026-12-14T18:31:26.731Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T18:01:42.553Z",
- "stopped_ms": 1797271302553,
- "elapsed_ms": 1452875,
- "headroom_ms": 47125,
+ "finished_at": "2026-12-14T18:30:44.419Z",
+ "stopped_ms": 1797273044419,
+ "elapsed_ms": 1457688,
+ "headroom_ms": 42312,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "cli-reference/caps-man/rates.md",
-  "page_index": 58
+  "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
+  "page_index": 54
  },
  "completed": [
-  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
@@ -32,8 +32,8 @@
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
@@ -43,50 +43,46 @@
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
-  "docs-7.24/virtual-private-networks/openvpn.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/virtual-private-networks/openvpn.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/w60g.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.25/cli-reference/caps-man/configuration.md",
-  "docs-7.25/cli-reference/caps-man/datapath.md",
+  "docs-7.24/wireless/w60g.md",
+  "docs-7.25/cli-reference/certificate/card-verify.md",
+  "docs-7.25/cli-reference/certificate/create-certificate-request.md",
+  "docs-7.25/cli-reference/certificate/crl/download.md",
+  "docs-7.25/cli-reference/certificate/crl/flush.md",
+  "docs-7.25/cli-reference/certificate/crl.md",
+  "docs-7.25/cli-reference/certificate/enable-ssl-certificate.md",
+  "docs-7.25/cli-reference/certificate/export-certificate.md",
+  "docs-7.25/cli-reference/certificate/import.md",
+  "docs-7.25/cli-reference/certificate/issued-revoke.md",
+  "docs-7.25/cli-reference/certificate/scep-renew.md",
+  "docs-7.25/cli-reference/certificate/scep-server/otp/generate.md",
+  "docs-7.25/cli-reference/certificate/scep-server/otp.md",
+  "docs-7.25/cli-reference/certificate/scep-server/ra/renew.md",
+  "docs-7.25/cli-reference/certificate/scep-server/ra.md",
+  "docs-7.25/cli-reference/certificate/scep-server/requests/grant.md",
+  "docs-7.25/cli-reference/certificate/scep-server/requests.md",
+  "docs-7.25/cli-reference/certificate/scep-server.md",
+  "docs-7.25/cli-reference/certificate/settings.md",
+  "docs-7.25/cli-reference/certificate/sign-certificate-request.md",
+  "docs-7.25/cli-reference/certificate/sign.md",
+  "docs-7.25/cli-reference/certificate.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/caps-man/interface/possible-channels.md",
-  "docs-7.25/cli-reference/caps-man/interface/reselect-channel.md",
-  "docs-7.25/cli-reference/caps-man/interface/scan.md",
-  "docs-7.25/cli-reference/caps-man/interface.md",
-  "docs-7.25/cli-reference/caps-man/manager/interface.md",
-  "docs-7.25/cli-reference/caps-man/manager.md",
-  "docs-7.25/cli-reference/caps-man/interface/hw-info.md",
-  "docs-7.25/cli-reference/caps-man/provisioning.md",
-  "docs-7.25/cli-reference/caps-man/radio/provision.md",
-  "docs-7.25/cli-reference/caps-man/radio.md",
-  "docs-7.25/cli-reference/caps-man/radio/hw-info.md",
-  "docs-7.25/cli-reference/caps-man/registration-table.md",
-  "docs-7.25/cli-reference/caps-man/remote-cap/provision.md",
-  "docs-7.25/cli-reference/caps-man/remote-cap/set-identity.md",
-  "docs-7.25/cli-reference/caps-man/remote-cap/upgrade.md",
-  "docs-7.25/cli-reference/caps-man/remote-cap.md",
-  "docs-7.25/cli-reference/caps-man/security.md",
-  "docs-7.25/cli-reference/certificate/acme-renew.md",
-  "docs-7.25/cli-reference/certificate/add-acme.md",
-  "docs-7.25/cli-reference/certificate/add-scep.md",
-  "docs-7.25/cli-reference/certificate/builtin.md",
-  "docs-7.25/cli-reference/certificate/card-reinstall.md",
-  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "docs-7.25/cli-reference/caps-man/rates.md"
+  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
  ],
- "completed_pages": 58,
+ "completed_pages": 54,
  "pending": {
-  "blocks": 47939,
+  "blocks": 47918,
   "titles": 927,
   "labels": 221,
   "descriptions": 712,
-  "pages": 3318,
-  "units": 49799,
+  "pages": 3297,
+  "units": 49778,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -95,7 +91,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 14206,
+    "blocks": 14185,
     "titles": 233,
     "sidebar_labels": 219,
     "descriptions": 325
@@ -12258,174 +12254,6 @@
     "blocks": 302,
     "title": true,
     "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/card-verify.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/create-certificate-request.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/crl/download.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/crl/flush.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/crl.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/enable-ssl-certificate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/export-certificate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/import.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/issued-revoke.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/scep-renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/scep-server/otp/generate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/scep-server/otp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/scep-server/ra/renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/scep-server/ra.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/scep-server/requests/grant.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/scep-server/requests.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/scep-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/sign-certificate-request.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate/sign.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/certificate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
     "description": false
    },
    {
@@ -26681,26 +26509,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 655,
-  "shard_entries": 17275,
-  "merged_entries": 17135
+  "shard_files": 659,
+  "shard_entries": 17296,
+  "merged_entries": 17156
  },
  "counts": {
-  "translated": 128,
-  "llm_translated": 5,
-  "tm_reused": 123,
+  "translated": 123,
+  "llm_translated": 1,
+  "tm_reused": 122,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T170425Z-8e0e7c",
+  "run_id": "20261214T173729Z-43b320",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T17:04:25.859Z",
-  "finished_at": "2026-12-14T17:28:46.912Z",
+  "started_at": "2026-12-14T17:37:29.678Z",
+  "finished_at": "2026-12-14T18:01:42.553Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 106,
-  "tm_merged_entries": 17109
+  "translated": 128,
+  "tm_merged_entries": 17135
  }
 }
