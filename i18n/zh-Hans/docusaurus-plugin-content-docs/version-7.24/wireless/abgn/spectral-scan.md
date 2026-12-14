@@ -1,13 +1,13 @@
 ---
 title: "Spectral scan"
-description: 'The Spectral Scan feature in MikroTik RouterOS allows continuous monitoring and visualization of wireless spectrum activity, including interference detection across 2.4GHz and 5GHz bands using spectral snapshots with 10MHz increments, while offering console commands for detailed analysis and integration with The Dude network monitoring tool.'
+description: "MikroTik RouterOS 中的 Spectral Scan 功能支持对无线频谱活动进行持续监控和可视化，包括利用 10MHz 增量的频谱快照在 2.4GHz 和 5GHz 频段上检测干扰，同时提供控制台命令用于详细分析，并可与 The Dude 网络监控工具集成。"
 tags:
   - 'spectral-scan'
   - 'wireless'
   - 'monitoring'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/spectral-scan
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T05:12:13.248Z"
+translated_at: "2026-12-14T05:44:35.541Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -49,7 +49,7 @@ translation_source: "llm"
 
 - *audible=yes* -- 每打印一行就播放该行。行与行之间有短暂的静音。每行从左到右播放，频率越高，对应频谱图中的值越高。
 
-### Spectral Scan
+### 频谱扫描 {#spectral-scan}
 
 ![](/img/9b8c8528563f6d4e.webp)
 
@@ -57,13 +57,13 @@ translation_source: "llm"
  /interface/wireless/spectral-scan <wireless interface name> 
 ```
 
-Continuously monitors spectral data. This command uses the same data source as 'spectral-history', and thus shares many parameters.
+持续监控频谱数据。该命令使用与 'spectral-history' 相同的数据源，因此共享许多参数。
 
-Each line displays one spectrogram bucket -- frequency, the numeric value of average power, and a character graphic bar. A bar shows average power value with ':' characters and average peak hold with '.' characters. Maximum is displayed as a lone floating ':' character.
+每行显示一个频谱图数据桶——频率、平均功率的数值以及字符图形条。条形图用 ':' 字符表示平均功率值，用 '.' 字符表示平均峰值保持。最大值显示为单独浮动的 ':' 字符。
 
-- *show-interference* -- adds a column that shows detected interference sources;
+- *show-interference*：添加一列，显示检测到的干扰源；
 
-Types of possibly classified interference:
+可能归类的干扰类型：
 
 - Bluetooth-headset
 - Bluetooth-stereo
@@ -75,12 +75,12 @@ Types of possibly classified interference:
 
 ## The Dude
 
-The Dude is a free network monitoring and management program by MikroTik. You [can download it here](http://www.mikrotik.com/thedude.php).
+The Dude 是 MikroTik 提供的免费网络监控与管理程序。你[可在此处下载](http://www.mikrotik.com/thedude.php)。
 
-The Dude has a built-in capability to run graphical Spectral Scan from any of your RouterOS devices with a supported wireless card. Simply select this device in your Dude map, right click and choose Tools -> Spectral Scan.
+The Dude 内置一项功能：可在任意一台配备受支持无线网卡的 RouterOS 设备上运行图形化 Spectral Scan。只需在 Dude 地图中选择该设备，右键单击并选择 Tools -> Spectral Scan。
 
 ![](/img/dba8dc30746d8cee.webp)
 
-This will bring up the Spectral Scan GUI with various options and different view modes:
+这将打开 Spectral Scan GUI，其中包含各种选项和不同的视图模式：
 
 ![](/img/1f9413c23ef2332d.webp)

@@ -1,16 +1,17 @@
 ---
-title: "VLANs on Wireless"
-description: 'This page explains how to configure VLANs on MikroTik RouterOS wireless interfaces, enabling Layer2 segmentation between different Virtual APs and networks. It includes setup examples for isolating Guest and Work APs using VLAN interfaces, bridge configurations with VLAN filtering, and security profile setups.'
+title: "无线网络上的 VLAN"
+description: "本页说明如何在 MikroTik RouterOS 无线接口上配置 VLAN，从而在不同的 Virtual AP 与网络之间实现二层隔离。其中包含使用 VLAN 接口隔离 Guest AP 和 Work AP 的配置示例、带 VLAN filtering 的网桥配置，以及 security profile 的设置。"
 tags:
   - 'vlan'
   - 'bridge-vlan-filtering'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/vlans-on-wireless
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T05:12:13.248Z"
+translated_at: "2026-12-14T05:44:35.541Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "无线网络上的 VLAN"
 ---
 
 ## 摘要 {#summary}
@@ -54,9 +55,9 @@ add disabled=no master-interface=wlan1 name=wlan2 security-profile=vlan222 ssid=
 务必将 wlan1,wlan2 的 vlan-mode 设置为“use-tag”。
 :::
 
-- Create a bridge with *vlan-filtering=yes*;
-- Add necessary bridge ports;
-- Add *tagged* interfaces under the *interface bridge vlan* section with correct *vlan-ids*:
+- 创建启用 *vlan-filtering=yes* 的网桥；
+- 添加必要的网桥端口；
+- 在 *interface bridge vlan* 下添加 *tagged* 接口，并配置正确的 *vlan-ids*：
 
 ```ros
 /interface/bridge
@@ -72,17 +73,17 @@ add bridge=bridge1 tagged=ether2,wlan2 vlan-ids=222
 ```
 
 :::warning
-Some devices have a built-in switch chip that can switch packets between Ethernet ports with wire-speed performance. Bridge VLAN filtering disables [hardware offloading](/docs/bridging-and-switching#bridge-hardware-offloading) for certain devices, which will prevent packets from being switched. This does not affect Wireless interfaces as traffic through them cannot be offloaded to the switch chip either way.
+部分设备内置交换芯片，可在以太网端口之间以线速转发数据包。网桥 VLAN 过滤会禁用某些设备的[硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)，从而导致数据包无法被交换。这不影响无线接口，因为无论是否启用过滤，经过无线接口的流量都无法卸载到交换芯片。
 :::
 
 :::tip
-VLAN filtering is not required in this setup, but is highly recommended due to security reasons. Without VLAN filtering it is possible to forward unknown VLAN IDs in certain scenarios. Disabling VLAN filtering does have performance benefits.
+此设置中不需要 VLAN 过滤，但出于安全考虑，强烈建议启用。如果不启用 VLAN 过滤，在某些场景下转发未知 VLAN ID 是可能的。禁用 VLAN 过滤确实有性能优势。
 :::
 
 ### R3
 
-- Add an IP address on the wlan1 interface;
-- Create a wireless security-profile compatible with R2 wlan1:
+- 在 wlan1 接口上添加 IP 地址；
+- 创建与 R2 wlan1 兼容的无线安全配置文件：
 
 ```ros
 /ip/address
@@ -94,8 +95,8 @@ set [ find default-name=wlan1 ] disabled=no mode=station security-profile=vlan11
 
 ### R4
 
-- Add an IP address on wlan1 interface;
-- Create a wireless security-profile compatible with R2 wlan2:
+- 在 wlan1 接口上添加 IP 地址；
+- 创建与 R2 wlan2 兼容的 wireless security-profile：
 
 ```ros
 /ip/address

@@ -7,7 +7,7 @@ tags:
   - 'qos'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/nv2
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T05:12:13.248Z"
+translated_at: "2026-12-14T05:44:35.541Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -107,59 +107,59 @@ Nv2 与 Nstreme 的主要区别：
 
 以下设置对 Nv2 AP 和 Nv2 客户端均很重要：
 
-* **Nv2-security** - specifies Nv2 security mode, for more details see [Security in Nv2 network](#security-in-nv2-network).
-* **Nv2-preshared-key** - specifies a preshared key to be used, for more details see [Security in Nv2 network](#security-in-nv2-network).
-* **nv2-sync-secret** - specifies a secret key for use in the Nv2 synchronization. The secret should match on Master and Slave devices in order to establish the synced state.
+* **Nv2-security**：指定 Nv2 安全模式，详情请参阅 [Nv2 网络中的安全](#security-in-nv2-network)。
+* **Nv2-preshared-key**：指定要使用的预共享密钥，详情请参阅 [Nv2 网络中的安全](#security-in-nv2-network)。
+* **nv2-sync-secret**：指定用于 Nv2 同步的密钥。Master 和 Slave 设备上的密钥应一致，以建立同步状态。
 
-## Migrating to Nv2
+## 迁移到 Nv2 {#migrating-to-nv2}
 
-Using **wireless-protocol** setting makes migration or evaluation of Nv2 protocol in existing networks really simple and reduces downtime as much as possible. These are the recommended steps:
+使用 **wireless-protocol** 设置可使现有网络中 Nv2 协议的迁移或评估变得非常简单，并尽可能减少停机时间。推荐步骤如下：
 
-* Upgrade AP to a version that supports Nv2, but do not enable Nv2 on AP yet.
-* Upgrade clients to a version that supports Nv2.
-* Configure all clients with **wireless-protocol=Nv2-nstreme-802.11**. Clients will still connect to AP using the protocol that was used previously, because AP is not changed over to Nv2 yet.
-* Configure Nv2 related settings on AP.
-* If it is necessary to use data encryption and secure authentication, configure Nv2 security related settings on AP and clients (refer to [Security in Nv2 network](#security-in-nv2-network)).
-* Set **wireless-protocol=Nv2** on AP. This will make the AP change to Nv2 protocol. Clients should now connect using Nv2 protocol.
-* In case of some trouble you can easily switch back to previous protocol by simply changing it back to whatever was used before on the AP.
-* Fine tune Nv2 related settings to get acceptable latency and throughput.
-* Implement a QoS policy for maximum performance.
+* 将 AP 升级到支持 Nv2 的版本，但暂时不要在 AP 上启用 Nv2。
+* 将客户端升级到支持 Nv2 的版本。
+* 将所有客户端配置为 **wireless-protocol=Nv2-nstreme-802.11**。客户端仍会使用之前所用的协议连接到 AP，因为 AP 尚未切换到 Nv2。
+* 在 AP 上配置与 Nv2 相关的设置。
+* 如果需要使用数据加密和安全认证，请在 AP 和客户端上配置与 Nv2 安全相关的设置（请参阅 [Nv2 网络中的安全](#security-in-nv2-network)）。
+* 在 AP 上设置 **wireless-protocol=Nv2**。这会使 AP 切换到 Nv2 协议。客户端现在应使用 Nv2 协议连接。
+* 如果遇到问题，只需将其改回 AP 之前使用的协议，即可轻松切换回原协议。
+* 微调与 Nv2 相关的设置，以获得可接受的延迟和吞吐量。
+* 实施 QoS 策略以获得最佳性能。
 
-The basic troubleshooting guide:
+基本故障排查指南：
 
-* Clients have trouble connecting or disconnect with "ranging timeout" error - check that **Nv2-cell-radius** setting is set appropriately.
-* Unexpectedly low throughput on long distance links although signal and rate are fine - try to increase **tdma-period-size** setting.
+* 客户端连接困难，或因 “ranging timeout” 错误而断开连接：检查 **Nv2-cell-radius** 设置是否配置得当。
+* 长距离链路信号和速率正常，吞吐量却意外偏低：尝试增大 **tdma-period-size** 设置。
 
-## Nv2 AP Synchronization
+## Nv2 AP 同步 {#nv2-ap-synchronization}
 
-This feature will let multiple MikroTik Nv2 APs on the same location coexist in a better fashion by reducing the interference between each other. This feature will synchronize the transmit/receive time windows of APs on the same frequency, so that all synced MikroTik Nv2 APs transmit/receive at the same time. That allows reusing the same wireless frequency on the location for multiple APs giving more flexibility in frequency planning.
+该功能可减少相互之间的干扰，使同一地点上的多个 MikroTik Nv2 AP 更好地共存。该功能会同步同一频率上各 AP 的发送/接收时间窗口，从而使所有已同步的 MikroTik Nv2 AP 在同一时间发送/接收。这样，同一地点上的多个 AP 便可复用同一无线频率，为频率规划提供更大的灵活性。
 
-To make Nv2 synced setup:
+要进行 Nv2 同步设置：
 
-* For Nv2 Synchronization a Master Nv2 AP should be chosen and "nv2-mode=sync-master" should be specified together with "nv2-sync-secret".
-* For Nv2 Slave APs the same wireless frequency as Master AP should be used and "nv2-mode=sync-slave" should be specified with the same "nv2-sync-secret" as in the Master AP configuration.
-* When Master AP is enabled Slave APs will try to start searching for Master AP by matching it against specified "nv2-sync-secret".
-* After Master AP is found the Slave AP will calculate the distance to the Master AP as it is possible that Master AP is located not at the same location.
-* Then Slave AP starts operating as an AP and it adapts the period size and downlink ratio from the synced Master AP.
-* In addition after the Slave AP is operational other Slave APs can use this Slave AP to sync with.
-* Slave AP periodically listens for the Master AP and checks if the "nv2-sync-secret" still matches and adapts the parameters again. If Master AP interface is disabled/enabled all the Slaves will also be disabled and will start the synchronization process from the beginning.
-* If Master AP stops working Slave APs will also stop working as they do not have sync information.
+* 进行 Nv2 同步时，应选择一个 Master Nv2 AP，并在指定 "nv2-mode=sync-master" 的同时指定 "nv2-sync-secret"。
+* 对于 Nv2 Slave AP，应使用与 Master AP 相同的无线频率，并指定 "nv2-mode=sync-slave"，且 "nv2-sync-secret" 与 Master AP 配置中的相同。
+* 启用 Master AP 后，Slave AP 将尝试通过指定的 "nv2-sync-secret" 匹配并搜索 Master AP。
+* 找到 Master AP 后，Slave AP 会计算到 Master AP 的距离，因为 Master AP 可能并不在同一位置。
+* 随后 Slave AP 开始作为 AP 运行，并从已同步的 Master AP 调整周期大小和下行链路比例。
+* 此外，Slave AP 开始工作后，其他 Slave AP 可以使用该 Slave AP 进行同步。
+* Slave AP 会定期侦听 Master AP，检查 "nv2-sync-secret" 是否仍然匹配，并再次调整参数。如果禁用/启用 Master AP 接口，所有 Slave 也会被禁用，并从头开始同步过程。
+* 如果 Master AP 停止工作，Slave AP 也会停止工作，因为它们没有同步信息。
 
-### Configuration example
+### 配置示例 {#configuration-example}
 
-Master AP:
+主 AP：
 
 ```
  /interface/wireless/set wlan1 mode=ap-bridge ssid=Sector1 frequency=5220 nv2-mode=sync-master nv2-preshared-key=clients1 nv2-sync-secret=Tower1
 ```
 
-Slave AP:
+从 AP：
 
 ```
  /interface/wireless/set wlan1 mode=ap-bridge ssid=Sector2 frequency=5220 nv2-mode=sync-slave nv2-preshared-key=clients2 nv2-sync-secret=Tower1
 ```
 
-Monitor interface on the Slave AP:
+从 AP 上的监控接口：
 
 ```
 [admin@SlaveAP] /interface/wireless> monitor wlan1
@@ -176,24 +176,24 @@ Monitor interface on the Slave AP:
   nv2-sync-downlink-ratio: 50
 ```
 
-Debug logs on the Master AP:
+主 AP 上的调试日志：
 
 ```
  09:22:08 wireless,debug wlan1: 4C:5E:0C:57:85:BE attempts to sync
 ```
 
-Debug logs on the Slave AP:
+从属 AP 上的调试日志：
 
 ```
 09:22:08 wireless,debug wlan1: attempting to sync to 4C:5E:0C:57:84:38 
 09:22:09 wireless,debug wlan1: synced to 4C:5E:0C:57:84:38 
 ```
 
-## QoS in Nv2 network
+## Nv2 网络中的 QoS {#qos-in-nv2-network}
 
-QoS in Nv2 is implemented by means of a variable number of priority queues. A queue is considered for transmission based on the rule recommended by 802.1D-2004 - only if all higher priority queues are empty. In practice this means that at first all frames from the queue with higher priority will be sent, and only then the next queue is considered. Therefore QoS policy must be designed with care so that higher priority queues do not make lower priority queues starve.
+Nv2 中的 QoS 通过可变数量的优先级队列实现。队列是否参与传输依据 802.1D-2004 推荐的规则判断：仅当所有更高优先级的队列为空时，才考虑该队列。实际效果是，首先发送高优先级队列中的所有帧，然后才考虑下一个队列。因此，设计 QoS 策略时必须谨慎，避免高优先级队列导致低优先级队列长期得不到传输机会。
 
-QoS policy in an Nv2 network is controlled by the AP, clients adapt the policy from the AP. On the AP QoS policy is configured with **Nv2-queue-count** and **Nv2-qos** parameters. **Nv2-queue-count** parameter specifies the number of priority queues used. Mapping of frames to queues is controlled by the **Nv2-qos** parameter.
+Nv2 网络中的 QoS 策略由 AP 控制，客户端从 AP 沿用该策略。在 AP 上，QoS 策略通过 **Nv2-queue-count** 和 **Nv2-qos** 参数配置。**Nv2-queue-count** 参数指定所使用的优先级队列数量。帧到队列的映射由 **Nv2-qos** 参数控制。
 
 ### Nv2-qos=default
 
