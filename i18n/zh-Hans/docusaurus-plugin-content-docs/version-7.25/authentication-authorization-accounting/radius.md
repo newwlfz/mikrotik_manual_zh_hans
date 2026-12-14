@@ -1,13 +1,13 @@
 ---
 title: "RADIUS"
-description: 'RADIUS enables centralized authentication and accounting for PPP, HotSpot, and other services in MikroTik RouterOS by connecting to a RADIUS server via UDP or RadSec protocol, with configurable ports, shared secrets, and service-specific settings.'
+description: "RADIUS 通过 UDP 或 RadSec 协议连接 RADIUS 服务器，为 MikroTik RouterOS 中的 PPP、HotSpot 和其他服务提供集中式认证与计费，并支持配置端口、共享密钥和各服务专属设置。"
 tags:
   - 'radius'
   - 'authentication'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/radius
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T11:29:00.716Z"
+translated_at: "2026-12-14T13:01:00.499Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -31,43 +31,41 @@ RADIUS 是 Remote Authentication Dial-In User Service 的缩写，它是一种�
 
 ### 属性 {#properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **accounting-backup** (*yes \| no*; Default: **no**) | Whether the configuration is for the backup RADIUS server |
-| **accounting-port** (*integer [1..65535]*; Default: **1813**) | RADIUS server port used for accounting |
-| **address** (*IPv4/IPv6 address*; Default: **0.0.0.0**) | IPv4 or IPv6 address of RADIUS server. <br/> The following formats are accepted: <br/> - <em>ipv4</em> - <em>ipv4</em><code>@</code><em>vrf</em> - <em>ipv6</em> - <em>ipv6</em><code>@</code><em>vrf</em> |
-| **authentication-port** (*integer [1..65535]*; Default: **1812**) | RADIUS server port used for authentication. |
-| **called-id** (*string*; Default: ) | Value depends on Point-to-Point protocol: PPPoE - service name, PPTP - server's IP address, L2TP - server's IP address. |
-| **certificate** (*string*; Default: ) | [Certificate from certificate store](/docs/authentication-authorization-accounting/certificates) to use for communicating with RADIUS Server with RadSec enabled. |
+| **accounting-backup** (*yes \| no*; Default: **no**) | 该配置是否用于备用 RADIUS 服务器 |
+| **accounting-port** (*integer [1..65535]*; Default: **1813**) | 用于计费的 RADIUS 服务器端口 |
+| **address** (*IPv4/IPv6 address*; Default: **0.0.0.0**) | RADIUS 服务器的 IPv4 或 IPv6 地址。<br/> 接受以下格式：<br/> - <em>ipv4</em> - <em>ipv4</em><code>@</code><em>vrf</em> - <em>ipv6</em> - <em>ipv6</em><code>@</code><em>vrf</em> |
+| **authentication-port** (*integer [1..65535]*; Default: **1812**) | 用于认证的 RADIUS 服务器端口。 |
+| **called-id** (*string*; Default: ) | 该值取决于点对点协议：PPPoE - 服务名，PPTP - 服务器 IP 地址，L2TP - 服务器 IP 地址。 |
+| **certificate** (*string*; Default: ) | [证书存储中的证书](/docs/authentication-authorization-accounting/certificates)，用于在启用 RadSec 时与 RADIUS 服务器通信。 |
 | **comment** (*string*; Default: ) |  |
 | **disabled** (*yes \| no*; Default: **no**) |  |
-| **domain** (*string*; Default: ) | Microsoft Windows domain of client passed to RADIUS servers that require domain validation. |
-| **protocol** (*radsec \| udp*; Default: **udp**) | Specifies the protocol to use when communicating with the RADIUS Server. |
-| **radsec-timeout**(*time,* Default: **3300ms**) | Timeout after which the request should be resent over RadSec protocol. |
-| **require-message-auth** (*no \| yes-for-request-resp* Default: **yes-for-request-resp**) | Specifies if Message-Authenticator attributes are required. |
-| **realm** (*string*; Default: ) | Explicitly stated realm (user domain), so the users do not have to provide proper ISP domain name in the user name. |
-| **secret** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | The shared secret used to access the RADIUS server. |
-| **service** (*ppp\|login\|hotspot\|wireless\|dhcp\|ipsec\|dot1x*; Default: ) | Router services that will use this RADIUS server:<ul><li>hotspot - HotSpot authentication service</li><li>login - router's local user authentication</li><li>ppp - Point-to-Point clients authentication</li><li>wireless - wireless client authentication</li><li>dhcp - DHCP protocol client authentication (client's MAC address is sent as User-Name)</li><li>ipsec - ipsec client authentication</li><li>dot1x - dot1x authentication</li></ul> |
-| **src-address** (*ipv4/ipv6 address*; Default: **0.0.0.0**) | Source IP/IPv6 address of the packets sent to the RADIUS server |
-| **timeout** (*time*; Default: **1100ms**) | Timeout after which the request should be resent. |
+| **domain** (*string*; Default: ) | 客户端的 Microsoft Windows 域，传递给要求进行域验证的 RADIUS 服务器。 |
+| **protocol** (*radsec \| udp*; Default: **udp**) | 指定与 RADIUS 服务器通信时使用的协议。 |
+| **radsec-timeout**(*time,* Default: **3300ms**) | 超时时间，超过该时间后应通过 RadSec 协议重新发送请求。 |
+| **require-message-auth** (*no \| yes-for-request-resp* Default: **yes-for-request-resp**) | 指定是否需要 Message-Authenticator 属性。 |
+| **realm** (*string*; Default: ) | 显式声明的 realm（用户域），这样用户就不必在用户名中提供正确的 ISP 域名。 |
+| **secret** (*string*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于访问 RADIUS 服务器的共享密钥。 |
+| **service** (*ppp\|login\|hotspot\|wireless\|dhcp\|ipsec\|dot1x*; Default: ) | 将使用此 RADIUS 服务器的路由器服务：<ul><li>hotspot - HotSpot 认证服务</li><li>login - 路由器本地用户认证</li><li>ppp - 点对点客户端认证</li><li>wireless - 无线客户端认证</li><li>dhcp - DHCP 协议客户端认证（客户端的 MAC 地址作为 User-Name 发送）</li><li>ipsec - ipsec 客户端认证</li><li>dot1x - dot1x 认证</li></ul> |
+| **src-address** (*ipv4/ipv6 address*; Default: **0.0.0.0**) | 发送到 RADIUS 服务器的数据包的源 IP/IPv6 地址 |
+| **timeout** (*time*; Default: **1100ms**) | 超时时间，超过该时间后应重新发送请求。 |
 
 :::warning
-When the RADIUS server is authenticating the user with CHAP, MS-CHAPv1, MS-CHAPv2, it is not using a shared secret; the secret is used only in the authentication reply, and the router (RADIUS client) verifies it.So if you have the wrong shared secret, the RADIUS server will accept a request, but the router won't accept the reply. You can see that with the "*`/radius/monitor`*" command, the "bad-replies" number should increase whenever somebody tries to connect.
-
+当 RADIUS 服务器使用 CHAP、MS-CHAPv1、MS-CHAPv2 对用户进行身份验证时，并不使用共享密钥；共享密钥仅用于身份验证应答，由路由器（RADIUS 客户端）进行校验。因此，如果共享密钥有误，RADIUS 服务器会接受请求，但路由器不会接受应答。可通过“*`/radius/monitor`*”命令查看，每当有人尝试连接时，“bad-replies”数值应会增加。
 :::
 
 :::danger
-If RadSec is enabled, make sure your RADIUS Server is using "**radsec**" as the shared secret, otherwise, the RADIUS Server will not be able to decrypt data correctly (unprintable characters).With RadSec, RouterOS forces the shared secret to "radsec" regardless of what has been set manually.For more details see RFC6614.
-
+如果启用了 RadSec，请确保 RADIUS 服务器使用“**radsec**”作为共享密钥，否则 RADIUS 服务器将无法正确解密数据（出现不可打印字符）。使用 RadSec 时，无论手动设置了什么，RouterOS 都会强制将共享密钥设为“radsec”。详情请参阅 RFC6614。
 :::
 
 :::info
-If RadSec is used, RouterOS will override to use TCP port 2083
+如果使用 RadSec，RouterOS 将强制使用 TCP 端口 2083
 :::
 
-### Example
+### 示例 {#example}
 
-To set up a RADIUS Client for HotSpot and PPP services that will authenticate against a RADIUS Server (10.0.0.3), you need to do the following:
+要为 HotSpot 和 PPP 服务设置 RADIUS 客户端，并使其通过 RADIUS 服务器（10.0.0.3）进行认证，请执行以下操作：
 
 ```ros
 [admin@MikroTik] > /radius/add service=hotspot,ppp address=10.0.0.3 secret=ex
@@ -77,7 +75,7 @@ Flags: X - disabled
 0 ppp,hotspot 
 ```
 
-To set up a RADIUS Client with RadSec, you need to do the following:
+要使用 RadSec 设置 RADIUS 客户端，请执行以下操作：
 
 ```ros
 [admin@MikroTik] > /radius/add service=hotspot,ppp address=10.0.0.3 secret=radsec protocol=radsec certificate=client.crt
@@ -88,11 +86,10 @@ Flags: X - disabled
 ```
 
 :::warning
-Make sure the specified certificate is trusted and common-name verification on both ends will work properly.
-
+请确保指定的证书受信任，并且两端的 common-name 验证能够正常工作。
 :::
 
-Here is a trivial example of certificates that can be used for RADIUS RadSec configuration:
+以下是一个简单示例，说明可用于 RADIUS RadSec 配置的证书：
 
 ```ros
 On server:
@@ -120,7 +117,7 @@ On client:
 #After that when RADIUS client tries to connect to the server you should see on status fileld: status="TLS connected".
 ```
 
-To view RADIUS Client statistics, you need to do the following:
+要查看 RADIUS Client 统计信息，请执行以下操作：
 
 ```ros
 [admin@MikroTik] > /radius/monitor 0
@@ -134,171 +131,169 @@ bad-replies: 0
 last-request-rtt: 0s
 ```
 
-Make sure you enable RADIUS authentication for the desired services:
+确保为所需的服务启用 RADIUS 认证：
 
 ```ros
 /ppp/aaa/set use-radius=yes
 /ip/hotspot/profile/set default use-radius=yes
 ```
 
-## Connection Terminating from RADIUS
+## 从 RADIUS 终止的连接 {#connection-terminating-from-radius}
 
-**Sub-menu:** `/radius/incoming`
+**子菜单：** `/radius/incoming`
 
-This facility supports unsolicited messages sent from the RADIUS server. Unsolicited messages extend RADIUS protocol commands that allow terminating a session that has already been connected from the RADIUS server. For this purpose, DM (Disconnect-Messages) is used. Disconnect messages cause a user session to be terminated immediately.
+此功能支持由 RADIUS 服务器发送的未经请求的消息。未经请求的消息扩展了 RADIUS 协议命令，这些命令允许终止已通过 RADIUS 服务器连接的会话。为此，使用 DM（Disconnect-Messages）。断开消息会立即终止用户会话。
 
 :::warning
-RouterOS doesn't support POD (Packet of Disconnect), the other RADIUS access request packet that performs a similar function to Disconnect Messages
-
+RouterOS 不支持 POD（Packet of Disconnect），即另一种执行与 Disconnect Messages 类似功能的 RADIUS 访问请求数据包
 :::
 
-### Properties {#properties-1}
+### 属性 {#properties-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **accept** (*yes \| no*; Default: **no**) | Whether to accept unsolicited messages |
-| **port** (*integer*; Default: **1700**) | The port number to listen for the requests on |
-| **vrf** (*VRF name*; default value: **main**) | Set VRF on which the service is listening for incoming connections |
+| **accept**（*yes \| no*；默认：**no**） | 是否接受未经请求的消息 |
+| **port**（*integer*；默认：**1700**） | 用于监听请求的端口号 |
+| **vrf**（*VRF 名称*；默认值：**main**） | 设置服务监听传入连接所用的 VRF |
 
-## Supported RADIUS Attributes
+## 支持的 RADIUS 属性 {#supported-radius-attributes}
 
-Here you can download the [RADIUS reference dictionary.txt](pathname:///assets/319783010_RADIUS_reference_dictionary.txt), that includes all supported RADIUS attributes by MikroTik device. This file is designed for FreeRADIUS, but may also be used by other RADIUS servers. Note, it may conflict with the default configuration file of your RADIUS server. Correct the configuration, not the dictionary, as no other attributes are supported by MikroTik RouterOS. There is also the [MikroTik Vendor attributes.txt](pathname:///assets/319783011_MikroTik_Vendor_attributes.txt) that can be included in an existing dictionary to support MikroTik vendor-specific attributes.
+可在此下载 [RADIUS reference dictionary.txt](pathname:///assets/319783010_RADIUS_reference_dictionary.txt)，其中包含 MikroTik 设备支持的所有 RADIUS 属性。该文件面向 FreeRADIUS 设计，但也可用于其他 RADIUS 服务器。注意，它可能与 RADIUS 服务器的默认配置文件冲突。请修正配置而非字典，因为 MikroTik RouterOS 不支持其他属性。此外还有 [MikroTik Vendor attributes.txt](pathname:///assets/319783011_MikroTik_Vendor_attributes.txt)，可将其包含在现有字典中，以支持 MikroTik 厂商特定属性。
 
-Below you will find a description about attributes and how they are used on MikroTik devices during communication with RADIUS.
+以下介绍属性及其在 MikroTik 设备与 RADIUS 通信过程中的使用方式。
 
 ### Definitions
 
-- **PPPs** - PPP, PPTP, PPPoE
-- **default configuration** - settings in default profile (for PPPs) or HotSpot server settings (for HotSpot)
+- **PPPs** - PPP、PPTP、PPPoE
+- **默认配置** - 默认 profile 中的设置（用于 PPP），或 HotSpot 服务器设置（用于 HotSpot）
 
-### Access-Request packet
+### Access-Request 数据包 {#access-request-packet}
 
-- **Service-Type** - Always is "Framed" (only for PPPs).
-- **Framed-Protocol** - Always is "PPP" (only for PPPs).
-- **NAS-Identifier** - Router's identity name.
-- **NAS-IP-Address** - IP address of the router itself.
-- **NAS-Port** - This Attribute indicates the physical port number of the NAS which is authenticating the user.
-- **Acct-Session-Id** - Unique session ID. The first two symbols of session ID represent service (PPP, Hotspot, etc.). The next symbol is incremented on each reboot. The last group of symbols is incremented on each new session. This means, that you can not get the same ID for 1 million re-connects on the same boot for the same RADIUS type service. If you lose the session stop message and RADIUS server does still keep the session open, but then receives another session start message, then it must be aware that the stop message was lost, close the old session and start a new session.
-- **NAS-Port-Type** - Async PPP - "Async"; PPTP and L2TP - "Virtual"; PPPoE - "Ethernet"; ISDN - "ISDN Sync"; HotSpot - "Ethernet | Cable | Wireless-802.11" (according to the value of the nas-port-type parameter in `/ip/hotspot/profile`).
-- **Calling-Station-Id** - PPPoE and HotSpot- client MAC address in capital letters; PPTP and L2TP - client public IP address.
-- **Called-Station-Id** - PPPoE - service name; PPTP and L2TP - server IP address; HotSpot - name of the HotSpot server.
-- **NAS-Port-Id** - Async PPP - serial port name; PPPoE - ethernet interface name on which server is running; HotSpot - name of the physical HotSpot interface (if bridged, the bridge port name is shown here); not present for ISDN, PPTP and L2TP.
-- **Framed-IP-Address** - IP address of HotSpot client after Universal Client translation.
-- **Mikrotik-Host-IP** - IP address of HotSpot client before Universal Client translation (the original IP address of the client).
-- **User-Name** - Client login name.
-- **MS-CHAP-Domain** - User domain, if present.
-- **Mikrotik-Realm** - If it is set in /radius menu, it is included in every RADIUS request as the Mikrotik-Realm attribute. If it is not set, the same value is sent as in the MS-CHAP-Domain attribute (if MS-CHAP-Domain is missing, Realm is not included either).
-- **WISPr-Location-ID** - Text string specified in the radius-location-id property of the HotSpot server.
-- **WISPr-Location-Name** - Text string specified in the radius-location-name property of the HotSpot server.
-- **WISPr-Logoff-URL** - Full link to the logout page (for example, **[](http://10.48.0.1/lv/logout)**).
+- **Service-Type** - 始终为 “Framed”（仅用于 PPP）。
+- **Framed-Protocol** - 始终为 “PPP”（仅用于 PPP）。
+- **NAS-Identifier** - 路由器的 identity 名称。
+- **NAS-IP-Address** - 路由器自身的 IP 地址。
+- **NAS-Port** - 该属性表示正在对用户进行认证的 NAS 的物理端口号。
+- **Acct-Session-Id** - 唯一的会话 ID。会话 ID 的前两个符号表示服务类型（PPP、Hotspot 等）。下一个符号在每次重启时递增。最后一组符号在每次新建会话时递增。这意味着，对于同一 RADIUS 类型的服务，在同一次启动中即使重连一百万次，也无法得到相同的 ID。如果 session stop 消息丢失，而 RADIUS 服务器仍保持该会话打开，但随后又收到另一条 session start 消息，那么它必须意识到 stop 消息已丢失，关闭旧会话并开始新会话。
+- **NAS-Port-Type** - Async PPP - “Async”；PPTP 和 L2TP - “Virtual”；PPPoE - “Ethernet”；ISDN - “ISDN Sync”；HotSpot - “Ethernet | Cable | Wireless-802.11”（取决于 `/ip/hotspot/profile` 中 nas-port-type 参数的值）。
+- **Calling-Station-Id** - PPPoE 和 HotSpot - 大写字母形式的客户端 MAC 地址；PPTP 和 L2TP - 客户端公网 IP 地址。
+- **Called-Station-Id** - PPPoE - 服务名；PPTP 和 L2TP - 服务器 IP 地址；HotSpot - HotSpot 服务器名称。
+- **NAS-Port-Id** - Async PPP - 串口名称；PPPoE - 服务器运行所在的以太网接口名称；HotSpot - 物理 HotSpot 接口名称（如果已桥接，此处显示网桥端口名称）；ISDN、PPTP 和 L2TP 无此属性。
+- **Framed-IP-Address** - Universal Client 转换后 HotSpot 客户端的 IP 地址。
+- **Mikrotik-Host-IP** - Universal Client 转换前 HotSpot 客户端的 IP 地址（客户端的原始 IP 地址）。
+- **User-Name** - 客户端登录名。
+- **MS-CHAP-Domain** - 用户域（如果存在）。
+- **Mikrotik-Realm** - 如果在 /radius 菜单中设置了该项，则会作为 Mikrotik-Realm 属性包含在每一个 RADIUS 请求中。如果未设置，则发送与 MS-CHAP-Domain 属性相同的值（如果缺少 MS-CHAP-Domain，则也不包含 Realm）。
+- **WISPr-Location-ID** - 在 HotSpot 服务器的 radius-location-id 属性中指定的文本字符串。
+- **WISPr-Location-Name** - 在 HotSpot 服务器的 radius-location-name 属性中指定的文本字符串。
+- **WISPr-Logoff-URL** - 注销页面的完整链接（例如，**[](http://10.48.0.1/lv/logout)**）。
 
-Depending on authentication methods (NOTE: HotSpot uses CHAP by default and may also use PAP if unencrypted passwords are enabled, it cannot use MSCHAP):
+具体取决于认证方式（注意：HotSpot 默认使用 CHAP，如果启用了未加密密码，也可能使用 PAP，但不能使用 MSCHAP）：
 
-- **User-Password** - Encrypted password (used with PAP authentication).
-- **CHAP-Password**, **CHAP-Challenge** - Encrypted password and challenge (used with CHAP authentication).
-- **MS-CHAP-Response**, MS-CHAP-Challenge - Encrypted password and challenge (used with MS-CHAPv1 authentication).
-- **MS-CHAP2-Response**, **MS-CHAP-Challenge** - Encrypted password and challenge (used with MS-CHAPv2 authentication).
+- **User-Password** - 加密密码（用于 PAP 认证）。
+- **CHAP-Password**、**CHAP-Challenge** - 加密密码和挑战值（用于 CHAP 认证）。
+- **MS-CHAP-Response**、MS-CHAP-Challenge - 加密密码和挑战值（用于 MS-CHAPv1 认证）。
+- **MS-CHAP2-Response**、**MS-CHAP-Challenge** - 加密密码和挑战值（用于 MS-CHAPv2 认证）。
 
-### Access-Accepts packet
+### Access-Accepts 数据包 {#access-accepts-packet}
 
-- **Framed-IP-Address** - IP address given to the client. If the address belongs to 127.0.0.0/8 or 224.0.0.0/3 networks, IP pool is used from the default profile to allocate a client IP address. If Framed-IP-Address is specified, Framed-Pool is ignored.
-- **Framed-IP-Netmask** - Client netmask. PPPs - if specified, a route will be created to the network Framed-IP-Address belongs to via the Framed-IP-Address gateway; HotSpot - ignored by HotSpot.
-- **Framed-Pool** - IP pool name (on the router) from which to get an IP address for the client. If Framed-IP-Address is specified, this attribute is ignored.
-- **Framed-IPv6-Prefix** - IPv6 prefix assigned to the client.
-- **Mikrotik-Delegated-IPv6-Pool** - IPv6 pool used for Prefix Delegation.
-- **Delegated-IPv6-Prefix** - IPv6 Prefix.
-- **Delegated-IPv6-Prefix-Pool** - IPv6 Prefix pool used for Prefix Delegation.
+- **Framed-IP-Address** - 分配给客户端的 IP 地址。如果该地址属于 127.0.0.0/8 或 224.0.0.0/3 网段，则使用默认配置文件中的 IP 地址池为客户端分配 IP 地址。如果指定了 Framed-IP-Address，则忽略 Framed-Pool。
+- **Framed-IP-Netmask** - 客户端子网掩码。PPPs - 如果指定，则通过 Framed-IP-Address 网关创建到 Framed-IP-Address 所属网络的路由；HotSpot - HotSpot 会忽略此项。
+- **Framed-Pool** - IP 地址池名称（在路由器上），用于从中获取客户端的 IP 地址。如果指定了 Framed-IP-Address，则忽略此属性。
+- **Framed-IPv6-Prefix** - 分配给客户端的 IPv6 前缀。
+- **Mikrotik-Delegated-IPv6-Pool** - 用于前缀委派的 IPv6 地址池。
+- **Delegated-IPv6-Prefix** - IPv6 前缀。
+- **Delegated-IPv6-Prefix-Pool** - 用于前缀委派的 IPv6 前缀池。
 
-NOTE: if Framed-IP-Address or Framed-Pool is specified, it overrides remote-address in the default configuration.
+注意：如果指定了 Framed-IP-Address 或 Framed-Pool，则它会覆盖默认配置中的 remote-address。
 
-- **Idle-Timeout** - Overrides idle-timeout in the default configuration.
-- **Session-Timeout** - Overrides session-timeout in the default configuration.
-- **Port-Limit** - Maximal number of simultaneous connections using the same username (overrides the shared-users property of the HotSpot user profile).
-- **Class** - Cookie. Will be included in Accounting-Request unchanged.
-- **Framed-Route** - Routes to add on the server. Format is specified in RFC 2865 (Ch. 5.22). Can be specified as many times as needed.
-- **Filter-Id** - Firewall filter chain name. It is used to make a dynamic firewall rule. Firewall chain name can have suffix .in or .out, that will install rule only for incoming or outgoing traffic. Multiple Filter-id can be provided, but only last ones for incoming and outgoing are used. For PPPs - filter rules in ppp chain that will jump to the specified chain, if a packet has come to/from the client (that means that you should first create a ppp chain and make jump rules that would put actual traffic to this chain). The same applies for HotSpot, but the rules will be created in hotspot chain.
-- **Mikrotik-Mark-Id** - Firewall mangle chain name (HotSpot only). The MikroTik RADIUS client upon receiving this attribute creates a dynamic firewall mangle rule with action=jump chain=hotspot and jump-target equal to the attribute value. Mangle chain name can have suffixes .in or .out, that will install rule only for incoming or outgoing traffic. Multiple Mark-id attributes can be provided, but only last ones for incoming and outgoing is used.
-- **Acct-Interim-Interval** - Interim-update for RADIUS client. PPP - if 0 uses the one specified in RADIUS client. HotSpot - only respected if radius-interim-update=received in HotSpot server profile.
-- **MS-MPPE-Encryption-Policy** - Require-encryption property (PPPs only).
-- **MS-MPPE-Encryption-Types** - Use-encryption property. Non-zero value means to use encryption (PPPs only).
-- **Ascend-Data-Rate** - Tx/rx data rate limitation if multiple attributes are provided, first limits tx data rate, second - rx data rate. If used together with Ascend-Xmit-Rate, specifies rx rate. 0 if unlimited. Ignored if Rate-Limit attribute is present.
-- **Ascend-Xmit-Rate** - Tx data rate limitation. It may be used to specify tx limit only instead of sending two sequential Ascend-Data-Rate attributes (in that case Ascend-Data-Rate will specify the receive rate). 0 if unlimited. Ignored if Rate-Limit attribute is present.
-- **MS-CHAP2-Success** - Auth. response if MS-CHAPv2 was used (for PPPs only).
-- **MS-MPPE-Send-Key, MS-MPPE-Recv-Key** - Encryption keys for encrypted PPPs provided by RADIUS server only if MS-CHAPv2 was used as authentication (for PPPs only).
-- **Ascend-Client-Gateway** - Client gateway for DHCP-pool HotSpot login method (HotSpot only).
-- **Mikrotik-Recv-Limit** - Total receive limit in bytes for the client.
-- **Mikrotik-Recv-Limit-Gigawords** - 4G (2^32) bytes of total receive limit (bits 32..63, when bits 0..31 are delivered in Mikrotik-Recv-Limit).
-- **Mikrotik-Xmit-Limit** - Total transmit limit in bytes for the client.
-- **Mikrotik-Xmit-Limit-Gigawords** - 4G (2^32) bytes of total transmit limit (bits 32..63, when bits 0..31 are delivered in Mikrotik-Xmit-Limit).
-- **Mikrotik-Wireless-Forward** - Does not forward the client's frames back to the wireless infrastructure if this attribute is set to "0" (Wireless only).
-- **Mikrotik-Wireless-Skip-Dot1x** - Disables 802.1x authentication for the particular wireless client if set to non-zero value (Wireless only).
-- **Mikrotik-Wireless-Enc-Algo** - WEP encryption algorithm: 0 - no encryption, 1 - 40-bit WEP, 2 - 104-bit WEP (Wireless only).
-- **Mikrotik-Wireless-Enc-Key** - WEP encryption key for the client (Wireless only).
-- **Mikrotik-Wireless-VLANID** - VLAN ID for the client (Wireless only).
-- **Mikrotik-Wireless-VLANID-type** - VLAN ID type for the client. 0 - 802.1q tag and 1 - 802.1ad tag (Wireless only).
-- **Mikrotik-Switching-Filter** - Allows creating dynamic switch rules, when authenticating clients with dot1x server.
-- **Mikrotik-Rate-Limit** - Datarate limitation for clients. Format is: rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]] from the point of view of the router (so "rx" is client upload, and "tx" is client download). All rates should be numbers with optional 'k' (1,000s) or 'M' (1,000,000s). If tx-rate is not specified, rx-rate is as tx-rate too. Same goes for tx-burst-rate and tx-burst-threshold and tx-burst-time. If both rx-burst-threshold and tx-burst-threshold are not specified (but burst-rate is specified), rx-rate and tx-rate are used as burst thresholds. If both rx-burst-time and tx-burst-time are not specified, 1s is used as default. Priority takes values 1..8, where 1 implies the highest priority, but 8 - the lowest. If rx-rate-min and tx-rate-min are not specified rx-rate and tx-rate values are used. The rx-rate-min and tx-rate-min values can not exceed rx-rate and tx-rate values.
-- **Mikrotik-Group** - Router local user group name (defined in `/user/group`) for local users; HotSpot default profile for HotSpot users; PPP default profile name for PPP users.
-- **Mikrotik-Advertise-URL** - URL of the page with advertisements that should be displayed to clients. If this attribute is specified, advertisements are enabled automatically, including transparent proxy, even if they were explicitly disabled in the corresponding user profile. Multiple attribute instances may be sent by RADIUS server to specify additional URLs which are chosen in round robin fashion.
-- **Mikrotik-Advertise-Interval** - Time interval between two adjacent advertisements. Multiple attribute instances may be sent by RADIUS server to specify additional intervals. All interval values are treated as a list and are taken one-by-one for each successful advertisement. If end of list is reached, the last value is continued to be used.
-- **WISPr-Redirection-URL** - URL, which the clients will be redirected to after successful login.
-- **WISPr-Bandwidth-Min-Up** - Minimal datarate (CIR) provided for the client upload.
-- **WISPr-Bandwidth-Min-Down** - Minimal datarate (CIR) provided for the client download.
-- **WISPr-Bandwidth-Max-Up** - Maximal datarate (MIR) provided for the client upload.
-- **WISPr-Bandwidth-Max-Down** - Maximal datarate (MIR) provided for the client download.
-- **WISPr-Session-Terminate-Time** - Time, when the user should be disconnected; in "YYYY-MM-DDThh:mm:ssTZD" form, where Y - year; M - month; D - day; T - separator symbol (must be written between date and time); h - hour (in 24 hour format); m - minute; s - second; TZD - time zone in one of these forms: "+hh:mm", "+hhmm", "-hh:mm", "-hhmm".
+- **Idle-Timeout** - 覆盖默认配置中的 idle-timeout。
+- **Session-Timeout** - 覆盖默认配置中的 session-timeout。
+- **Port-Limit** - 使用同一用户名的最大并发连接数（覆盖 HotSpot 用户配置文件的 shared-users 属性）。
+- **Class** - Cookie。将原样包含在 Accounting-Request 中。
+- **Framed-Route** - 要在服务器上添加的路由。格式在 RFC 2865（第 5.22 章）中规定。可按需指定多次。
+- **Filter-Id** - 防火墙过滤链名称。用于生成动态防火墙规则。防火墙链名称可带 .in 或 .out 后缀，此时规则仅对进入或发出的流量安装。可提供多个 Filter-id，但只使用进入和发出的最后一个。对于 PPP：ppp 链中的过滤规则会在数据包到达客户端或来自客户端时跳转到指定的链（这意味着应先创建 ppp 链，并创建跳转规则将实际流量放入该链）。HotSpot 同理，但规则将创建在 hotspot 链中。
+- **Mikrotik-Mark-Id** - 防火墙 mangle 链名称（仅 HotSpot）。MikroTik RADIUS 客户端收到该属性后会创建一条动态防火墙 mangle 规则，action=jump、chain=hotspot，jump-target 等于该属性值。Mangle 链名称可带 .in 或 .out 后缀，此时规则仅对进入或发出的流量安装。可提供多个 Mark-id 属性，但只使用进入和发出的最后一个。
+- **Acct-Interim-Interval** - RADIUS 客户端的中间更新。PPP：若为 0，则使用 RADIUS 客户端中指定的值。HotSpot：仅当 HotSpot 服务器配置文件中 radius-interim-update=received 时才生效。
+- **MS-MPPE-Encryption-Policy** - Require-encryption 属性（仅 PPP）。
+- **MS-MPPE-Encryption-Types** - Use-encryption 属性。非零值表示使用加密（仅 PPP）。
+- **Ascend-Data-Rate** - 发送/接收数据速率限制：若提供多个属性，第一个限制发送数据速率，第二个限制接收数据速率。若与 Ascend-Xmit-Rate 一起使用，则指定接收速率。0 表示不限速。若存在 Rate-Limit 属性则忽略。
+- **Ascend-Xmit-Rate** - 发送数据速率限制。可用于仅指定发送限制，而不发送两个连续的 Ascend-Data-Rate 属性（此时 Ascend-Data-Rate 将指定接收速率）。0 表示不限速。若存在 Rate-Limit 属性则忽略。
+- **MS-CHAP2-Success** - 使用 MS-CHAPv2 时的认证响应（仅 PPP）。
+- **MS-MPPE-Send-Key, MS-MPPE-Recv-Key** - 加密 PPP 的加密密钥，仅当使用 MS-CHAPv2 进行认证时由 RADIUS 服务器提供（仅 PPP）。
+- **Ascend-Client-Gateway** - 用于 DHCP-pool HotSpot 登录方式的客户端网关（仅 HotSpot）。
+- **Mikrotik-Recv-Limit** - 客户端的总接收限制，单位为字节。
+- **Mikrotik-Recv-Limit-Gigawords** - 总接收限制的 4G（2^32）字节部分（第 32..63 位，第 0..31 位在 Mikrotik-Recv-Limit 中给出）。
+- **Mikrotik-Xmit-Limit** - 客户端的总发送限制，单位为字节。
+- **Mikrotik-Xmit-Limit-Gigawords** - 总发送限制的 4G（2^32）字节部分（第 32..63 位，第 0..31 位在 Mikrotik-Xmit-Limit 中给出）。
+- **Mikrotik-Wireless-Forward** - 若该属性设为 "0"，则不将客户端的帧转发回无线基础设施（仅无线）。
+- **Mikrotik-Wireless-Skip-Dot1x** - 若设为非零值，则对特定无线客户端禁用 802.1x 认证（仅无线）。
+- **Mikrotik-Wireless-Enc-Algo** - WEP 加密算法：0 - 不加密，1 - 40 位 WEP，2 - 104 位 WEP（仅无线）。
+- **Mikrotik-Wireless-Enc-Key** - 客户端的 WEP 加密密钥（仅无线）。
+- **Mikrotik-Wireless-VLANID** - 客户端的 VLAN ID（仅无线）。
+- **Mikrotik-Wireless-VLANID-type** - 客户端的 VLAN ID 类型。0 - 802.1q 标签，1 - 802.1ad 标签（仅无线）。
+- **Mikrotik-Switching-Filter** - 在使用 dot1x 服务器认证客户端时，允许创建动态交换规则。
+- **Mikrotik-Rate-Limit** - 客户端的数据速率限制。格式为：rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time] [priority] [rx-rate-min[/tx-rate-min]]]]，从路由器的角度出发（因此 "rx" 是客户端上传，"tx" 是客户端下载）。所有速率都应为数字，可带 'k'（1,000）或 'M'（1,000,000）。若未指定 tx-rate，则 tx-rate 与 rx-rate 相同。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。若 rx-burst-threshold 和 tx-burst-threshold 均未指定（但指定了 burst-rate），则使用 rx-rate 和 tx-rate 作为突发阈值。若 rx-burst-time 和 tx-burst-time 均未指定，则默认使用 1s。Priority 取值为 1..8，其中 1 表示最高优先级，8 表示最低。若未指定 rx-rate-min 和 tx-rate-min，则使用 rx-rate 和 tx-rate 的值。rx-rate-min 和 tx-rate-min 的值不能超过 rx-rate 和 tx-rate 的值。
+- **Mikrotik-Group** - 本地用户的 RouterOS 本地用户组名称（在 `/user/group` 中定义）；HotSpot 用户的 HotSpot 默认配置文件；PPP 用户的 PPP 默认配置文件名称。
+- **Mikrotik-Advertise-URL** - 应向客户端展示的广告页面 URL。若指定了该属性，则自动启用广告（包括透明代理），即使在相应用户配置文件中已显式禁用。RADIUS 服务器可发送多个属性实例以指定其他 URL，这些 URL 按轮询方式选取。
+- **Mikrotik-Advertise-Interval** - 相邻两次广告之间的时间间隔。RADIUS 服务器可发送多个属性实例以指定其他间隔。所有间隔值被视为一个列表，每次成功展示广告后依次取用一个。若到达列表末尾，则继续使用最后一个值。
+- **WISPr-Redirection-URL** - 客户端登录成功后将重定向到的 URL。
+- **WISPr-Bandwidth-Min-Up** - 为客户端上传提供的最小数据速率（CIR）。
+- **WISPr-Bandwidth-Min-Down** - 为客户端下载提供的最小数据速率（CIR）。
+- **WISPr-Bandwidth-Max-Up** - 为客户端上传提供的最大数据速率（MIR）。
+- **WISPr-Bandwidth-Max-Down** - 为客户端下载提供的最大数据速率（MIR）。
+- **WISPr-Session-Terminate-Time** - 应断开用户连接的时间；格式为 "YYYY-MM-DDThh:mm:ssTZD"，其中 Y - 年；M - 月；D - 日；T - 分隔符（必须写在日期与时间之间）；h - 小时（24 小时制）；m - 分钟；s - 秒；TZD - 时区，为以下形式之一："+hh:mm"、"+hhmm"、"-hh:mm"、"-hhmm"。
 
-The received attributes override the default ones (set in the default profile), but if an attribute is not received from the RADIUS server, the default one is to be used.  Rate-Limit takes precedence over all other ways to specify data rate for the client. Ascend data rate attributes are considered second; and WISPr attributes take the last precedence.
+收到的属性会覆盖默认属性（在默认配置文件中设置），但若未从 RADIUS 服务器收到某个属性，则使用默认值。Rate-Limit 优先于所有其他为客户端指定数据速率的方式。Ascend 数据速率属性次之；WISPr 属性的优先级最低。
 
-Here are some Rate-Limit examples:
+以下是一些 Rate-Limit 示例：
 
-- **128k** - rx-rate=128000, tx-rate=128000 (no bursts).
-- **64k/128M** - rx-rate=64000, tx-rate=128000000.
-- **64k 256k** - rx/tx-rate=64000, rx/tx-burst-rate=256000, rx/tx-burst-threshold=64000, rx/tx-burst-time=1s.
-- **64k/64k 256k/256k 128k/128k 10/10** - rx/tx-rate=64000, rx/tx-burst-rate=256000, rx/tx-burst-threshold=128000, rx/tx-burst-time=10s.
+- **128k** - rx-rate=128000，tx-rate=128000（无突发）。
+- **64k/128M** - rx-rate=64000，tx-rate=128000000。
+- **64k 256k** - rx/tx-rate=64000，rx/tx-burst-rate=256000，rx/tx-burst-threshold=64000，rx/tx-burst-time=1s。
+- **64k/64k 256k/256k 128k/128k 10/10** - rx/tx-rate=64000，rx/tx-burst-rate=256000，rx/tx-burst-threshold=128000，rx/tx-burst-time=10s。
 
-### Accounting-Request packet
+### Accounting-Request 数据包 {#accounting-request-packet}
 
-The accounting request carries the same attributes as Access Request, plus these ones:
+Accounting-Request 携带与 Access-Request 相同的属性，另加以下属性：
 
-- **Acct-Status-Type** - Start, Stop, or Interim-Update.
-- **Acct-Authentic** - Either authenticated by RADIUS or Local authority (PPPs only).
-- **Class** - RADIUS server cookie, as received in Access-Accept.
-- **Acct-Delay-Time** - How long the router tries to send this Accounting-Request packet.
+- **Acct-Status-Type** - Start、Stop 或 Interim-Update。
+- **Acct-Authentic** - 由 RADIUS 或 Local authority 认证（仅适用于 PPP）。
+- **Class** - RADIUS 服务器 Cookie，即在 Access-Accept 中收到的内容。
+- **Acct-Delay-Time** - 路由器尝试发送此 Accounting-Request 数据包所持续的时间。
 
-### Stop and Interim-Update Accounting-Request packet
+### Stop 和 Interim-Update Accounting-Request 数据包 {#stop-and-interim-update-accounting-request-packet}
 
-In addition to the accounting start request, the following messages will contain the following attributes:
+除计费开始请求外，以下消息还将包含以下属性：
 
-- **Acct-Session-Time** - Connection uptime in seconds.
-- **Acct-Input-Octets** - Bytes received from the client.
-- **Acct-Input-Gigawords** - 4G (2^32) bytes received from the client (bits 32..63, when bits 0..31 are delivered in Acct-Input-Octets).
-- **Acct-Input-Packets** - Number of packets received from the client.
-- **Acct-Output-Octets** - Bytes sent to the client.
-- **Acct-Output-Gigawords** - 4G (2^32) bytes sent to the client (bits 32..63, when bits 0..31 are delivered in Acct-Output-Octets).
-- **Acct-Output-Packets** - Number of packets sent to the client.
+- **Acct-Session-Time**：连接在线时长，单位为秒。
+- **Acct-Input-Octets**：从客户端接收的字节数。
+- **Acct-Input-Gigawords**：从客户端接收的 4G（2^32）字节数（第 32..63 位，当第 0..31 位由 Acct-Input-Octets 提供时）。
+- **Acct-Input-Packets**：从客户端接收的数据包数。
+- **Acct-Output-Octets**：发送给客户端的字节数。
+- **Acct-Output-Gigawords**：发送给客户端的 4G（2^32）字节数（第 32..63 位，当第 0..31 位由 Acct-Output-Octets 提供时）。
+- **Acct-Output-Packets**：发送给客户端的数据包数。
 
 :::warning
-RADIUS accounting messages in RouterOS represent output as traffic from the client point of view, for example, for VPN user "test" output is user upload.
-
+RouterOS 中的 RADIUS 计费消息从客户端视角将 output 表示为流量；例如，对于 VPN 用户 “test”，output 即用户上传。
 :::
 
-### **Stop Accounting-Request packet**
+### **Stop Accounting-Request 数据包** {#stop-accounting-request-packet}
 
-These packets will, in addition to the Interim Update packets, have:
+除 Interim Update 数据包外，这些数据包还将包含：
 
-- **Acct-Terminate-Cause** - session termination cause (see RFC 2866 ch. 5.10)
+- **Acct-Terminate-Cause** - 会话终止原因（参见 RFC 2866 第 5.10 节）
   
-  ### **Change of Authorization**
+  ### **授权变更**
 
-RADIUS disconnect and Change of Authorization (according to RFC3576) are supported as well. These attributes may be changed by a CoA request from the RADIUS server:
+RADIUS disconnect 和 Change of Authorization（依据 RFC3576）同样受支持。RADIUS 服务器发起的 CoA 请求可以更改以下属性：
 
 - **Mikrotik-Group**
 - **Mikrotik-Recv-Limit**
 - **Mikrotik-Xmit-Limit**
 - **Mikrotik-Rate-Limit**
-- **Ascend-Data-Rate** (only if Mikrotik-Rate-Limit is not present)
-- **Ascend-XMit-Rate** (only if Mikrotik-Rate-Limit is not present)
+- **Ascend-Data-Rate** (仅当不存在 Mikrotik-Rate-Limit 时)
+- **Ascend-XMit-Rate** (仅当不存在 Mikrotik-Rate-Limit 时)
 - **Mikrotik-Mark-Id**
 - **Filter-Id**
 - **Mikrotik-Advertise-Url**
@@ -307,11 +302,11 @@ RADIUS disconnect and Change of Authorization (according to RFC3576) are support
 - **Idle-Timeout**
 - **Port-Limit**
 
-Note that it is not possible to change the IP address, the pool or routes that way - for such changes a user must be disconnected first.
+请注意，无法通过这种方式更改 IP 地址、地址池或路由；进行此类更改前，必须先断开用户连接。
 
-## MikroTik Specific RADIUS Attribute Numeric Values
+## MikroTik 专用 RADIUS 属性数值 {#mikrotik-specific-radius-attribute-numeric-values}
 
-| Name | VendorID | Value | RFC |
+| 名称 | VendorID | 值 | RFC |
 | :-- | :-- | :-- | :-- |
 | <strong>MIKROTIK_RECV_LIMIT</strong> | 14988 | 1 |  |
 | <strong>MIKROTIK_XMIT_LIMIT</strong> | 14988 | 2 |  |
@@ -344,9 +339,9 @@ Note that it is not possible to change the IP address, the pool or routes that w
 | <strong>MIKROTIK_WIRELESS_MAXSIGNAL</strong> | 14988 | 29 |  |
 | <strong>Mikrotik-Switching-Filter</strong> | 14988 | 30 |  |
 
-## All Supported Attribute Numeric Values
+## 所有支持的属性数值 {#all-supported-attribute-numeric-values}
 
-| Name                                   | VendorID | Value | RFC                           |
+| 名称                                   | VendorID | 值 | RFC                           |
 |:-- |:-- | --:|:-- |
 | **Acct-Authentic**                     |          | 45    | RFC 2866                      |
 | **Acct-Delay-Time**                    |          | 41    | RFC 2866                      |

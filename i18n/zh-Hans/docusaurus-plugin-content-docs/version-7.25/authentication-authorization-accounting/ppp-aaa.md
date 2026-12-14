@@ -7,7 +7,7 @@ tags:
   - 'radius'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/ppp-aaa
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T11:29:00.716Z"
+translated_at: "2026-12-14T13:01:00.499Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -99,33 +99,33 @@ PPP 用户数据库存储 PPP 用户的访问记录，并为每个用户分配 P
 
 ## 属性 {#properties-1}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **caller-id** (*string*; Default: ) | For  [PPTP](/docs/virtual-private-networks/pptp)  and  [L2TP](/docs/virtual-private-networks/l2tp)  it is the IP address a client must connect from. For [PPPoE](/docs/virtual-private-networks/pppoe) it is the MAC address (written in CAPITAL letters) a client must connect from. For ISDN it is the caller's number (that may or may not be provided by the operator) the client may dial in from |
-| **comment** (*string*; Default: ) | Short description of the user. |
-| **disabled** (*yes \| no*; Default: **no**) | Whether secret will be used. |
-| **limit-bytes-in** (*integer*; Default: **0**) | The maximum amount of bytes for a session that the client can upload. |
-| **limit-bytes-out** (*integer*; Default: **0**) | The maximum amount of bytes for a session that the client can download. |
-| **local-address** (*IP address*; Default: ) | IP address that will be set locally on the ppp interface. |
-| **name** (*string*; Default: ) | Name used for authentication |
-| **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Password used for authentication |
-| **profile** (*string*; Default: **default**) | Which [user profile](#user-profiles) to use |
-| **remote-address** (*IP*; Default: ) | IP address that will be assigned to the remote ppp interface. |
-| **remote-ipv6-prefix** (*IPv6 prefix*; Default: ) | IPv6 prefix assigned to the ppp client. Prefix is added to  [ND prefix list](/docs/system-information-and-utilities/neighbor-discovery) enabling [stateless](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery#stateless-address-autoconfiguration) address auto-configuration on the ppp interface. |
-| **routes** (*string*; Default: ) | Routes that appear on the server when the client is connected. The route format is: dst-address gateway metric (for example, 10.1.0.0/ 24 10.0.0.1 1). Other syntax is not acceptable since it can be represented incorrectly. Several routes may be specified and separated with commas. This parameter will be ignored for [OpenVPN](/docs/virtual-private-networks/openvpn). |
-| **service** (*any \| async \| isdn \| l2tp \| pppoe \| pptp \| ovpn \| sstp*; Default: **any**) | Specifies the services that a particular user will be able to use. |
+| **caller-id** (*string*; Default: ) | 对于 [PPTP](/docs/virtual-private-networks/pptp) 和 [L2TP](/docs/virtual-private-networks/l2tp)，它表示客户端必须从其连接的 IP 地址。对于 [PPPoE](/docs/virtual-private-networks/pppoe)，它表示客户端必须从其连接的 MAC 地址（以大写字母书写）。对于 ISDN，它是主叫号码（可能由运营商提供，也可能不提供），客户端可通过该号码拨入 |
+| **comment** (*string*; Default: ) | 用户的简短说明。 |
+| **disabled** (*yes \| no*; Default: **no**) | 是否使用此 secret。 |
+| **limit-bytes-in** (*integer*; Default: **0**) | 客户端在一个会话中可上传的最大字节数。 |
+| **limit-bytes-out** (*integer*; Default: **0**) | 客户端在一个会话中可下载的最大字节数。 |
+| **local-address** (*IP address*; Default: ) | 将在 ppp 接口上本地设置的 IP 地址。 |
+| **name** (*string*; Default: ) | 用于认证的名称 |
+| **password** (*string*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 用于认证的密码 |
+| **profile** (*string*; Default: **default**) | 要使用的[用户配置文件](#user-profiles) |
+| **remote-address** (*IP*; Default: ) | 将分配给远程 ppp 接口的 IP 地址。 |
+| **remote-ipv6-prefix** (*IPv6 prefix*; Default: ) | 分配给 ppp 客户端的 IPv6 前缀。该前缀会添加到 [ND 前缀列表](/docs/system-information-and-utilities/neighbor-discovery)，从而在 ppp 接口上启用[无状态](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery#stateless-address-autoconfiguration)地址自动配置。 |
+| **routes** (*string*; Default: ) | 客户端连接时在服务器上显示的路由。路由格式为：dst-address gateway metric（例如，10.1.0.0/ 24 10.0.0.1 1）。其他语法不可接受，因为可能表示不正确。可以指定多条路由，并用逗号分隔。对于 [OpenVPN](/docs/virtual-private-networks/openvpn)，将忽略此参数。 |
+| **service** (*any \| async \| isdn \| l2tp \| pppoe \| pptp \| ovpn \| sstp*; Default: **any**) | 指定特定用户能够使用的服务。 |
 
-## Active Users
+## 活动用户 {#active-users}
 
-**Sub-menu:** `/ppp/active`
+**子菜单：** `/ppp/active`
 
-This submenu allows monitoring active (connected) users.
+该子菜单用于监控活动（已连接）用户。
 
-The `/ppp/active/print` command will show all currently connected users.
+`/ppp/active/print` 命令将显示所有当前已连接的用户。
 
-The `/ppp/active/print stats` command will show received/sent bytes and packets
+该 `/ppp/active/print stats` 命令将显示接收/发送的字节数和数据包数
 
-## Properties {#properties-2}
+## 属性 {#properties-2}
 
 | Property | Description |
 | :-- | :-- |

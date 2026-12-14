@@ -7,7 +7,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T11:29:00.716Z"
+translated_at: "2026-12-14T13:01:00.499Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -340,70 +340,70 @@ add dst-host=:^www.example.com path=":/test\$"
 
 HotSpot 的 IP-Binding 菜单可用于设置静态一对一 NAT 转换，可使特定 HotSpot 客户端无需任何认证即可直接通过，还可阻止特定主机和子网接入 HotSpot 网络
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (*IP Range*; Default: **""**) | The original IP address of the client |
-| **mac-address** (*MAC*; Default: **""**) | MAC address of the client |
-| **server** (*string \| all*; Default: **"all"**) | Name of the HotSpot server.<ul><li><strong>all</strong> - will be applied to all HotSpot servers</li></ul> |
-| **to-address** (*IP*; Default: **""**) | New IP address of the client, translation occurs on the router (client does not know anything about the translation) |
-| **type** (*blocked \| bypassed \| regular*; Default: **""**) | Type of the IP-binding action<ul><li><strong>regular</strong> - performs One-to-One NAT according to the rule, translates the <strong>address</strong> to <strong>to-address</strong></li><li><strong>bypassed</strong> - performs the translation, but excludes the client from login to the HotSpot</li><li><strong>blocked</strong> - translation is not performed and packets from a host are dropped</li></ul> |
+| **address**（*IP Range*；默认：**""**） | 客户端的原始 IP 地址 |
+| **mac-address**（*MAC*；默认：**""**） | 客户端的 MAC 地址 |
+| **server**（*string \| all*；默认：**"all"**） | HotSpot 服务器名称。<ul><li><strong>all</strong> - 将应用于所有 HotSpot 服务器</li></ul> |
+| **to-address**（*IP*；默认：**""**） | 客户端的新 IP 地址，转换在路由器上进行（客户端不会察觉该转换） |
+| **type**（*blocked \| bypassed \| regular*；默认：**""**） | IP 绑定操作的类型<ul><li><strong>regular</strong> - 按照规则执行 One-to-One NAT，将 <strong>address</strong> 转换为 <strong>to-address</strong></li><li><strong>bypassed</strong> - 执行转换，但将该客户端排除在 HotSpot 登录之外</li><li><strong>blocked</strong> - 不执行转换，并丢弃来自该主机的数据包</li></ul> |
 
-## Cookies
+## Cookie（小型文本文件） {#cookies}
 
-The menu contains all cookies sent to the HotSpot clients, which are authorized by the cookie method. All the entries are read-only.
+该菜单包含所有发送给 HotSpot 客户端的 cookie，这些客户端通过 cookie 方法获得授权。所有条目均为只读。
 
-**Sub-menu:** `/ip/hotspot/cookie`
+**子菜单：** `/ip/hotspot/cookie`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **domain** (*string*) | The domain name (if split from the username) |
-| **expires-in** (*time*) | How long the cookie is valid |
-| **mac-address** (*MAC*) | Client's MAC-address |
-| **user** (*string*) | HotSpot username |
+| **domain** (*string*) | 域名（若从用户名中拆分） |
+| **expires-in** (*time*) | cookie 有效期 |
+| **mac-address** (*MAC*) | 客户端的 MAC 地址 |
+| **user** (*string*) | HotSpot 用户名 |
 
 ## MAC Cookie
 
-MAC cookie is a HotSpot feature, designed to improve accessibility for smartphones, laptops and other mobile devices.
+MAC cookie 是 HotSpot 的一项功能，旨在改善智能手机、笔记本电脑和其他移动设备的可访问性。
 
-When the MAC cookie feature is enabled (**login-by**=mac-cookie, **add-mac-cookie**=yes set in user profile), the following actions are taken:
+启用 MAC cookie 功能后（在用户配置文件中设置 **login-by**=mac-cookie、**add-mac-cookie**=yes），将执行以下操作：
 
-- **First successful login**. Mac cookie keeps a record of username and password for the MAC address if there is only one host with such a MAC. Cookie timeout is set to a value equal to mac-cookie-timeout.
-- **New host appears**. HotSpot checks if there is a mac cookie record for the MAC address and logs in the host using the recorded username and password. If there is more than one host with the same MAC address, the user will not be logged in and the MAC cookie record for this address will be deleted.
+- **首次成功登录**。如果只有一个主机使用该 MAC 地址，MAC cookie 会为该 MAC 地址保留用户名和密码记录。Cookie 超时时间设置为等于 mac-cookie-timeout 的值。
+- **出现新主机**。HotSpot 会检查该 MAC 地址是否存在 MAC cookie 记录，并使用记录的用户名和密码登录该主机。如果同一 MAC 地址对应多个主机，则不会登录该用户，并且会删除该地址的 MAC cookie 记录。
 
-When **a user logs out** mac cookie is removed in the following cases:
+当**用户注销**时，mac cookie 会在以下情况下被删除：
 
-- user-request - User clicked on the logout button.
-- admin-reset - Disconnected from the radius server or the user is removed from the HotSpot active menu.
-- nas-request - Traffic limit reached.
-- session-timeout.
+- user-request - 用户点击了注销按钮。
+- admin-reset - 与 RADIUS 服务器断开连接，或用户已从 HotSpot active 菜单中移除。
+- nas-request - 达到流量限制。
+- session-timeout。
 
-To debug problems with mac-cookies you will need to enable HotSpot debug logs and look for reasons why mac-cookie login didn't work for a certain host.
+要调试 mac-cookies 相关问题，需要启用 HotSpot 调试日志，并查找某台主机的 mac-cookie 登录失败的原因。
 
-### Reasons when mac cookie is removed by server
+### 服务器删除 mac cookie 的原因 {#reasons-when-mac-cookie-is-removed-by-server}
 
 - `/ip/hotspot/cookie/remove [number]`.
-- Radius server sends Disconnect-Request.
-- End-User has logged out himself via HotSpot status page.
-- End user has reached his data cap ("traffic limit reached").
-- Session-Timeout.
-- If mac-cookie login fails.
-- If the server detects that in the host table there is more than one entry with the same mac-address.
+- RADIUS 服务器发送 Disconnect-Request。
+- 最终用户已通过 HotSpot 状态页面自行注销。
+- 最终用户已达到其数据上限（“已达到流量限制”）。
+- Session-Timeout。
+- 如果 mac-cookie 登录失败。
+- 如果服务器检测到主机表中存在多个具有相同 mac-address 的条目。
 
-### Properties of the HotSpot API JSON (RFC 7710)
+### HotSpot API JSON (RFC 7710) 的属性 {#properties-of-the-hotspot-api-json-rfc-7710}
 
-Based on the `api.json` template provided in the documentation, here are the descriptions for each property used to communicate captive portal status to client devices:
+基于文档中提供的 `api.json` 模板，以下是用于向客户端设备传达强制门户状态的各属性说明：
 
-- **captive**: A boolean value (`true` or `false`) that informs the client device whether it is currently restricted by the captive portal. If the user is already authenticated, it returns `false`.
-- **user-portal-url**: The specific URL where the user can access the login page or manage their current session. In MikroTik RouterOS, this is dynamically populated by the `$(link-login-only)` variable.
-- **seconds-remaining**: (Optional) An integer representing the number of seconds left before the current session expires. This is only included if a session timeout is configured.
-- **bytes-remaining**: (Optional) An integer representing the remaining data quota in bytes available to the user. This is only included if data limits are applied to the HotSpot user.
-- **can-extend-session**: A boolean value indicating whether the user has the ability to extend their current session or purchase/request more time/data via the portal.
+- **captive**：布尔值（`true` 或 `false`），用于告知客户端设备当前是否受强制门户限制。如果用户已通过认证，则返回 `false`。
+- **user-portal-url**：用户可访问登录页面或管理当前会话的具体 URL。在 MikroTik RouterOS 中，该值由 `$(link-login-only)` 变量动态填充。
+- **seconds-remaining**：（可选）整数，表示当前会话到期前剩余的秒数。仅在配置了会话超时时才会包含此值。
+- **bytes-remaining**：（可选）整数，表示用户可用的剩余数据配额（以字节为单位）。仅在为 HotSpot 用户应用了数据限制时才会包含此值。
+- **can-extend-session**：布尔值，表示用户能否延长当前会话，或通过门户购买/请求更多时间/数据。
 
-## Load balancing with mangle on HotSpot server
+## 在 HotSpot 服务器上使用 mangle 进行负载均衡 {#load-balancing-with-mangle-on-hotspot-server}
 
-In a multi-uplink HotSpot setup (for example, [PCC](/docs/high-availability-solutions/load-balancing/per-connection-classifier), default routing often might fail to work as expected because the router prioritises mangle rules over the local destination check.
+在多上行链路 HotSpot 环境中（例如 [PCC](/docs/high-availability-solutions/load-balancing/per-connection-classifier)），默认路由常常无法按预期工作，因为路由器会优先处理 mangle 规则，而不是本地目的地检查。
 
-To fix this, ensure traffic destined for the HotSpot server is routed via the **local** table before the **mangle** chain is evaluated. You can achieve this by:
+要解决此问题，请确保发往 HotSpot 服务器的流量在评估 **mangle** 链之前，通过 **local** 表进行路由。可通过以下方式实现：
 
-1. Adjusting the "`/routing/settings"` ([Routing table lookup](/docs/user-guides/routing-and-networking-protocols/routing-decision#routing-table-lookup).
-2. Or, adding specific "`/routing/rule"` entries to force the HotSpot server's traffic to use the local table first (including HTTP 80 traffic which is used to detect the HotSpot server).
+1. 调整 "`/routing/settings"`（[路由表查找](/docs/user-guides/routing-and-networking-protocols/routing-decision#routing-table-lookup)）。
+2. 或者，添加特定的 "`/routing/rule"` 条目，强制 HotSpot 服务器的流量优先使用 local 表（包括用于检测 HotSpot 服务器的 HTTP 80 流量）。
