@@ -2,7 +2,7 @@
 title: "ingress-vlan-translation"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T14:58:56.614Z"
+translated_at: "2026-12-15T15:28:39.004Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
