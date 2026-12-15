@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:31:19.241Z"
+translated_at: "2026-12-15T01:59:12.863Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -827,7 +827,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：RB3011、RB1100AHx2、RB850Gx2、cAP ac、wAP ac、Audience、mANTBox、CCR1009。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| Feature | HW Offload |
+| 功能 | HW Offload |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | DHCP Snooping¹ | ✓ |
@@ -842,13 +842,13 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Feature does not work properly in VLAN switching setups.
+¹ 在 VLAN 交换配置中，该功能无法正常工作。
 
 ### Atheros8227, Atheros7240
 
-For example: hAP lite, hEX lite, PowerBox, wsAP ac lite, RBmAP2nD. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
+例如：hAP lite、hEX lite、PowerBox、wsAP ac lite、RBmAP2nD。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| Feature | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✗ |
@@ -865,7 +865,7 @@ For example: hAP lite, hEX lite, PowerBox, wsAP ac lite, RBmAP2nD. See [Switch C
 
 ### IPQ-PPE, QCA8386, PIPE 98PX1012
 
-For example: hAP ax series, cAP ax, Chateau ax series, hAP be³ Media, CCR2004-1G-12S+2XS. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
+例如：hAP ax 系列、cAP ax、Chateau ax 系列、hAP be³ Media、CCR2004-1G-12S+2XS。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
 | Feature | HW Offload |
 | :-- | :--: |
