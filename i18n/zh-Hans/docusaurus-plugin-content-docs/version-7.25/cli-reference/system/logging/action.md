@@ -2,7 +2,7 @@
 title: "action"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/logging/action
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T21:17:38.691Z"
+translated_at: "2026-12-15T21:45:56.639Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -13,7 +13,7 @@ translation_source: "llm"
 ## system/logging/action 
 **类型：** 目录
 
-Actions that store or send the messages selected by the rules in [`/system/logging`](/docs/cli-reference/system). The default actions are `memory` (the buffer `/log` shows), `disk` (files named `log`), `echo` (open terminal sessions) and `remote` (a syslog server, with no address set). Each memory action keeps its own buffer, which [`clear`](/docs/cli-reference/system/logging/action/clear) empties. See [Log](/docs/diagnostics-monitoring-and-troubleshooting/log).
+用于存储或发送 [`/system/logging`](/docs/cli-reference/system) 中规则所选消息的动作。默认动作为 `memory`（`/log` 显示的缓冲区）、`disk`（名为 `log` 的文件）、`echo`（已打开的终端会话）和 `remote`（syslog 服务器，未设置地址）。每个 memory 动作都有各自的缓冲区，[`clear`](/docs/cli-reference/system/logging/action/clear) 可清空该缓冲区。详情请参阅 [日志](/docs/diagnostics-monitoring-and-troubleshooting/log)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">One of the default actions: `memory`, `disk`, `echo` and `remote`.</ArgTableRow>

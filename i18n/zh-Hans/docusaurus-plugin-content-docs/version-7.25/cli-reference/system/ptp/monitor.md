@@ -1,0 +1,32 @@
+---
+title: "monitor"
+source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/ptp/monitor
+captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-15T21:45:56.639Z"
+translation_provider: "opencode-go"
+translation_model: "muse-ember-1.1-free"
+translation_source: "llm"
+---
+
+-----------
+
+## system/ptp/monitor 
+**Conditions:** !smips
+**系统能力：** ptp
+**类型：** Command
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="name" typ="string"></ArgTableRow>
+<ArgTableRow arg="clock-id" typ="string"></ArgTableRow>
+<ArgTableRow arg="priority1" typ="num"></ArgTableRow>
+<ArgTableRow arg="priority2" typ="num"></ArgTableRow>
+<ArgTableRow arg="i-am-gm" typ="bool"></ArgTableRow>
+<ArgTableRow arg="gm-clock-id" typ="string"></ArgTableRow>
+<ArgTableRow arg="gm-priority1" typ="num"></ArgTableRow>
+<ArgTableRow arg="gm-priority2" typ="num"></ArgTableRow>
+<ArgTableRow arg="master-clock-id" typ="string"></ArgTableRow>
+<ArgTableRow arg="slave-port" typ="iface_enum"></ArgTableRow>
+<ArgTableRow arg="freq-drift" typ="num"></ArgTableRow>
+<ArgTableRow arg="offset" typ="num"></ArgTableRow>
+<ArgTableRow arg="slave-port-delay" typ="num"></ArgTableRow>
+</ArgTable>
