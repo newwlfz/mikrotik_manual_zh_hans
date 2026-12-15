@@ -1,0 +1,43 @@
+---
+title: "scan"
+source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/wireless/scan
+captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-15T08:49:41.252Z"
+translation_provider: "opencode-go"
+translation_model: "muse-ember-1.1-free"
+translation_source: "tm"
+---
+
+-----------
+
+## interface/wireless/scan
+**软件包：** wireless-rep
+**类型：** 命令
+
+<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTableRow arg="A" typ="active"></ArgTableRow>
+<ArgTableRow arg="P" typ="privacy"></ArgTableRow>
+<ArgTableRow arg="R" typ="routeros-network"></ArgTableRow>
+<ArgTableRow arg="N" typ="nstreme"></ArgTableRow>
+<ArgTableRow arg="T" typ="tdma"></ArgTableRow>
+<ArgTableRow arg="W" typ="wds"></ArgTableRow>
+<ArgTableRow arg="B" typ="bridge"></ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="background" typ="bool"></ArgTableRow>
+<ArgTableRow arg="save-file" typ="string"></ArgTableRow>
+<ArgTableRow arg="rounds" typ="num"></ArgTableRow>
+<ArgTableRow arg="passive" typ="bool"></ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="address" typ="macAddr"></ArgTableRow>
+<ArgTableRow arg="ssid" typ="string"></ArgTableRow>
+<ArgTableRow arg="channel" typ="string"></ArgTableRow>
+<ArgTableRow arg="sig" typ="num"></ArgTableRow>
+<ArgTableRow arg="nf" typ="num"></ArgTableRow>
+<ArgTableRow arg="snr" typ="num"></ArgTableRow>
+<ArgTableRow arg="radio-name" typ="string"></ArgTableRow>
+<ArgTableRow arg="routeros-version" typ="string"></ArgTableRow>
+</ArgTable>
