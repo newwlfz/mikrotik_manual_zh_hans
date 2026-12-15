@@ -6,7 +6,7 @@ tags:
   - 'sdn'
 source: https://manual.mikrotik.com/docs/7.24/network-management/openflow
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-15T22:13:56.282Z"
+translated_at: "2026-12-15T22:42:33.223Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
