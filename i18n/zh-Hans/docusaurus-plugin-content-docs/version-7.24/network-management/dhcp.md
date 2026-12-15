@@ -5,7 +5,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dhcp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-15T14:30:49.030Z"
+translated_at: "2026-12-15T14:58:56.614Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
