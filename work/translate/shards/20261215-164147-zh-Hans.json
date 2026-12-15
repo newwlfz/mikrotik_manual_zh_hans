@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-15T16:41:47.244Z","entries":{"docs-7.25\u0000## ipv6/dhcp-server/binding/make-static **Type:** Command":"## ipv6/dhcp-server/binding/make-static\n**类型：** 命令","docs-7.25\u0000Converts a dynamic binding into a static binding, so the client keeps its prefix or address.":"将动态绑定转换为静态绑定，使客户端保持其前缀或地址。"}}
