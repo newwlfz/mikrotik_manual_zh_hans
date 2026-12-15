@@ -1,78 +1,88 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261215T182333Z-79e277",
- "started_at": "2026-12-15T18:23:33.331Z",
- "started_ms": 1797359013331,
+ "run_id": "20261215T185328Z-1e7090",
+ "started_at": "2026-12-15T18:53:28.708Z",
+ "started_ms": 1797360808708,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797360513331,
- "deadline": "2026-12-15T18:48:33.331Z",
+ "deadline_ms": 1797362308708,
+ "deadline": "2026-12-15T19:18:28.708Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-15T18:47:39.849Z",
- "stopped_ms": 1797360459849,
- "elapsed_ms": 1446518,
- "headroom_ms": 53482,
+ "finished_at": "2026-12-15T19:17:38.271Z",
+ "stopped_ms": 1797362258271,
+ "elapsed_ms": 1449563,
+ "headroom_ms": 50437,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "page_index": 44
+  "file_rel": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
+  "page_index": 54
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/cloud.md",
+  "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
-  "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/network-management/openflow.md",
-  "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
+  "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/sstp.md",
-  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-  "docs-7.24/wireless/w60g.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.25/cli-reference/partitions/activate.md",
-  "docs-7.25/cli-reference/partitions/copy-to.md",
-  "docs-7.25/cli-reference/partitions/repartition.md",
-  "docs-7.25/cli-reference/partitions/restore-config-from.md",
-  "docs-7.25/cli-reference/partitions/save-config-to.md",
+  "docs-7.24/wireless/w60g.md",
+  "docs-7.25/cli-reference/ppp/l2tp-secret.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/password.md",
-  "docs-7.25/cli-reference/port/remote-access.md",
-  "docs-7.25/cli-reference/port.md",
-  "docs-7.25/cli-reference/ppp/aaa.md",
-  "docs-7.25/cli-reference/ppp/active.md",
-  "docs-7.25/cli-reference/partitions.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
+  "docs-7.25/cli-reference/ppp/secret.md",
+  "docs-7.25/cli-reference/queue/interface.md",
+  "docs-7.25/cli-reference/queue/monitor.md",
+  "docs-7.25/cli-reference/queue/simple/reset-counters-all.md",
+  "docs-7.25/cli-reference/queue/simple/reset-counters.md",
+  "docs-7.25/cli-reference/queue/simple.md",
+  "docs-7.25/cli-reference/queue/tree/reset-counters-all.md",
+  "docs-7.25/cli-reference/queue/tree/reset-counters.md",
+  "docs-7.25/cli-reference/queue/tree.md",
+  "docs-7.25/cli-reference/queue/type.md",
+  "docs-7.25/cli-reference/quit.md",
+  "docs-7.25/cli-reference/radius/incoming/monitor.md",
+  "docs-7.25/cli-reference/radius/incoming/reset-counters.md",
+  "docs-7.25/cli-reference/radius/incoming.md",
+  "docs-7.25/cli-reference/radius/monitor.md",
+  "docs-7.25/cli-reference/radius/reset-counters.md",
+  "docs-7.25/cli-reference/radius.md",
+  "docs-7.25/cli-reference/redo.md",
+  "docs-7.25/cli-reference/root/terminal.md",
+  "docs-7.25/cli-reference/ppp/profile.md",
+  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md"
  ],
- "completed_pages": 44,
+ "completed_pages": 54,
  "pending": {
-  "blocks": 46705,
+  "blocks": 46684,
   "titles": 926,
   "labels": 220,
   "descriptions": 712,
-  "pages": 2633,
-  "units": 48563,
+  "pages": 2612,
+  "units": 48542,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -81,7 +91,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 12973,
+    "blocks": 12952,
     "titles": 232,
     "sidebar_labels": 218,
     "descriptions": 325
@@ -12248,174 +12258,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/ppp/l2tp-secret.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ppp/profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ppp/secret.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/queue/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/queue/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/queue/simple/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/queue/simple/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/queue/simple.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/queue/tree/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/queue/tree/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/queue/tree.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/queue/type.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/quit.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/radius/incoming/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/radius/incoming/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/radius/incoming.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/radius/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/radius/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/radius.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/redo.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/root/terminal.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/routing/bfd/authentication.md",
     "blocks": 1,
     "title": false,
@@ -21187,26 +21029,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 856,
-  "shard_entries": 18501,
-  "merged_entries": 18341
+  "shard_files": 861,
+  "shard_entries": 18522,
+  "merged_entries": 18362
  },
  "counts": {
-  "translated": 113,
-  "llm_translated": 1,
-  "tm_reused": 112,
+  "translated": 123,
+  "llm_translated": 2,
+  "tm_reused": 121,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261215T175302Z-a418d7",
+  "run_id": "20261215T182333Z-79e277",
   "locale": "zh-Hans",
-  "started_at": "2026-12-15T17:53:02.047Z",
-  "finished_at": "2026-12-15T18:17:26.333Z",
+  "started_at": "2026-12-15T18:23:33.331Z",
+  "finished_at": "2026-12-15T18:47:39.849Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 115,
-  "tm_merged_entries": 18330
+  "translated": 113,
+  "tm_merged_entries": 18341
  }
 }
