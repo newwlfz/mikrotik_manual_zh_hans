@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T01:01:40.064Z"
+translated_at: "2026-12-15T01:31:19.241Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -785,7 +785,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：hEX S、hAP ax lite、hEX Refresh、RBM33G、RB4011、RB1100AHx4。请参阅 [交换芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| Feature | HW Offload |
+| 功能 | HW Offload |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
@@ -800,13 +800,13 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Does not support `ether-type=0x88a8` or `ether-type=0x9100` (only default `ether-type=0x8100` is supported). No `tag-stacking=yes` support. Using these features disables HW offload.
+¹ 不支持 `ether-type=0x88a8` 或 `ether-type=0x9100`（仅支持默认的 `ether-type=0x8100`）。不支持 `tag-stacking=yes`。使用这些功能会禁用 HW offload。
 
 ### CRS1xx/CRS2xx series
 
-For example: CRS105, CRS106, CRS109, CRS112, CRS125, CRS210, CRS212, CRS226. See [CRS1xx/2xx series switches](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples).
+例如：CRS105，CRS106，CRS109，CRS112，CRS125，CRS210，CRS212，CRS226。参阅 [CRS1xx/2xx 系列交换机](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)。
 
-| Feature | HW Offload |
+| 功能 | HW Offload |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | IGMP Snooping¹ | ✓ |
@@ -821,11 +821,11 @@ For example: CRS105, CRS106, CRS109, CRS112, CRS125, CRS210, CRS212, CRS226. See
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Feature does not work properly in VLAN switching setups.
+¹ 在 VLAN 交换配置中，该功能无法正常工作。
 
 ### QCA8337, Atheros8327, Atheros8316
 
-For example: RB3011, RB1100AHx2, RB850Gx2, cAP ac, wAP ac, Audience, mANTBox, CCR1009. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
+例如：RB3011、RB1100AHx2、RB850Gx2、cAP ac、wAP ac、Audience、mANTBox、CCR1009。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
 | Feature | HW Offload |
 | :-- | :--: |
