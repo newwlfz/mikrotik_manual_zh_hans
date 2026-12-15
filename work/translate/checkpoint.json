@@ -1,79 +1,79 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261215T062137Z-2728f9",
- "started_at": "2026-12-15T06:21:37.297Z",
- "started_ms": 1797315697297,
+ "run_id": "20261215T065056Z-1e70ac",
+ "started_at": "2026-12-15T06:50:56.861Z",
+ "started_ms": 1797317456861,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797317197297,
- "deadline": "2026-12-15T06:46:37.297Z",
+ "deadline_ms": 1797318956861,
+ "deadline": "2026-12-15T07:15:56.861Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-15T06:45:45.912Z",
- "stopped_ms": 1797317145912,
- "elapsed_ms": 1448615,
- "headroom_ms": 51385,
+ "finished_at": "2026-12-15T07:15:00.615Z",
+ "stopped_ms": 1797318900615,
+ "elapsed_ms": 1443754,
+ "headroom_ms": 56246,
  "cursor": {
   "section": "docs-7.25",
   "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
   "page_index": 45
  },
  "completed": [
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
-  "docs-7.24/network-management/proxy.md",
+  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/openflow.md",
+  "docs-7.24/network-management/proxy.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/wireless/w60g.md",
-  "docs-7.25/cli-reference/interface/wifi/devel.md",
-  "docs-7.25/cli-reference/interface/wifi/flat-snoop.md",
-  "docs-7.25/cli-reference/interface/wifi/frequency-scan.md",
-  "docs-7.25/cli-reference/interface/wifi/interworking.md",
-  "docs-7.25/cli-reference/interface/wifi/liberate.md",
-  "docs-7.25/cli-reference/interface/wifi/monitor.md",
-  "docs-7.25/cli-reference/interface/wifi/network/radio.md",
-  "docs-7.25/cli-reference/interface/wifi/network.md",
-  "docs-7.25/cli-reference/interface/wifi/provisioning.md",
-  "docs-7.25/cli-reference/interface/wifi/radio/provision.md",
-  "docs-7.25/cli-reference/interface/wifi/radio/reg-info.md",
+  "docs-7.25/cli-reference/interface/wifi/radio/settings.md",
+  "docs-7.25/cli-reference/interface/wifi/radio.md",
+  "docs-7.25/cli-reference/interface/wifi/registration-table.md",
+  "docs-7.25/cli-reference/interface/wifi/reset-mac-address.md",
+  "docs-7.25/cli-reference/interface/wifi/roam.md",
+  "docs-7.25/cli-reference/interface/wifi/scan.md",
+  "docs-7.25/cli-reference/interface/wifi/security/multi-passphrase.md",
+  "docs-7.25/cli-reference/interface/wifi/security.md",
+  "docs-7.25/cli-reference/interface/wifi/sniffer.md",
+  "docs-7.25/cli-reference/interface/wifi/spectral-scan.md",
+  "docs-7.25/cli-reference/interface/wifi/steering/neighbor-group.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
  ],
  "completed_pages": 45,
  "pending": {
-  "blocks": 47227,
+  "blocks": 47216,
   "titles": 926,
   "labels": 220,
   "descriptions": 712,
-  "pages": 3006,
-  "units": 49085,
+  "pages": 2995,
+  "units": 49074,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -82,7 +82,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 13494,
+    "blocks": 13483,
     "titles": 232,
     "sidebar_labels": 218,
     "descriptions": 325
@@ -12249,94 +12249,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/radio/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/radio.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/registration-table.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/roam.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/security/multi-passphrase.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/security.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/sniffer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/spectral-scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/wifi/steering/neighbor-group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/interface/wifi/steering.md",
     "blocks": 1,
     "title": false,
@@ -24172,9 +24084,9 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 751,
-  "shard_entries": 17971,
-  "merged_entries": 17819
+  "shard_files": 754,
+  "shard_entries": 17982,
+  "merged_entries": 17830
  },
  "counts": {
   "translated": 113,
@@ -24185,13 +24097,13 @@
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261215T055121Z-89b387",
+  "run_id": "20261215T062137Z-2728f9",
   "locale": "zh-Hans",
-  "started_at": "2026-12-15T05:51:21.833Z",
-  "finished_at": "2026-12-15T06:15:43.024Z",
+  "started_at": "2026-12-15T06:21:37.297Z",
+  "finished_at": "2026-12-15T06:45:45.912Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 108,
-  "tm_merged_entries": 17808
+  "translated": 113,
+  "tm_merged_entries": 17819
  }
 }
