@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T00:32:47.386Z"
+translated_at: "2026-12-15T01:01:40.064Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -762,7 +762,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：RB5009 系列、L009 系列、CCR2004-16G-2S+。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| Feature | HW Offload |
+| 功能 | HW Offload |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
@@ -777,13 +777,13 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | MLAG | ✗ |
 | Horizon | ✗ |
 
-¹ Does not support `ether-type=0x88a8` or `ether-type=0x9100` (only default `ether-type=0x8100` is supported). No `tag-stacking=yes` support. Using these features disables HW offload.  
-² No QinQ support, only the first VLAN tag is parsed. Double-tagged DHCP or IGMP packets may be processed incorrectly.  
-³ Only `mode=802.3ad` (LACP), `mode=balance-xor` (static LAG) and `mode=active-backup` bonding interfaces are hardware offloaded. Other modes do not support HW offloading. Limited to Layer2 transmit hash, changing transmit hash policy has no effect.
+¹ 不支持 `ether-type=0x88a8` 或 `ether-type=0x9100`（仅支持默认的 `ether-type=0x8100`）。不支持 `tag-stacking=yes`。使用这些功能会禁用硬件卸载。  
+² 不支持 QinQ，仅解析第一个 VLAN 标签。带双标签的 DHCP 或 IGMP 数据包可能会被错误处理。  
+³ 仅 `mode=802.3ad`（LACP）、`mode=balance-xor`（静态 LAG）和 `mode=active-backup` bonding 接口支持硬件卸载。其他模式不支持硬件卸载。仅限于 Layer2 发送哈希，更改发送哈希策略不会产生任何效果。
 
 ### MT7621, MT7531, EN7523, RTL8367
 
-For example: hEX S, hAP ax lite, hEX Refresh, RBM33G, RB4011, RB1100AHx4. See [Switch Chip Features](/docs/bridging-and-switching/switch-chip-features).
+例如：hEX S、hAP ax lite、hEX Refresh、RBM33G、RB4011、RB1100AHx4。请参阅 [交换芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
 | Feature | HW Offload |
 | :-- | :--: |

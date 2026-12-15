@@ -2,7 +2,7 @@
 title: "ingress-vlan-translation"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T00:32:47.386Z"
+translated_at: "2026-12-15T01:01:40.064Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -59,5 +59,5 @@ Below is a table of traffic that triggers a rule that has a certain VLAN format 
 | **untagged-or-tagged** | Accepts:Untagged trafficTagged trafficTagged traffic with priority set |
 
 :::danger
-If `VLAN-format` is set to `any`, then `customer-vid``/``service-vid` set to `0` will trigger the switch rule with VLAN 0 traffic. In this case, the switch rule will be looking for untagged traffic or traffic with a VLAN 0 tag, and only `untagged-or-tagged` will filter out VLAN 0 traffic.
+如果将 `VLAN-format` 设置为 `any`，那么将 `customer-vid``/``service-vid` 设置为 `0` 会以 VLAN 0 流量触发交换规则。此时，交换规则会查找未标记流量或带有 VLAN 0 标记的流量，并且只有 `untagged-or-tagged` 会过滤掉 VLAN 0 流量。
 :::
