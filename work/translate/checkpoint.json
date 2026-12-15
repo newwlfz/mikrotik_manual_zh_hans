@@ -1,44 +1,44 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261215T192239Z-81354c",
- "started_at": "2026-12-15T19:22:39.317Z",
- "started_ms": 1797362559317,
+ "run_id": "20261215T195054Z-915a4e",
+ "started_at": "2026-12-15T19:50:54.335Z",
+ "started_ms": 1797364254335,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797364059317,
- "deadline": "2026-12-15T19:47:39.317Z",
+ "deadline_ms": 1797365754335,
+ "deadline": "2026-12-15T20:15:54.335Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-15T19:46:55.677Z",
- "stopped_ms": 1797364015677,
- "elapsed_ms": 1456360,
- "headroom_ms": 43640,
+ "finished_at": "2026-12-15T20:14:55.513Z",
+ "stopped_ms": 1797365695513,
+ "elapsed_ms": 1441178,
+ "headroom_ms": 58822,
  "cursor": {
   "section": "docs-7.25",
   "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "page_index": 62
+  "page_index": 67
  },
  "completed": [
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/cloud.md",
+  "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
@@ -48,49 +48,54 @@
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.24/wireless/w60g.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-  "docs-7.25/cli-reference/routing/bfd/authentication.md",
-  "docs-7.25/cli-reference/routing/bfd/configuration.md",
-  "docs-7.25/cli-reference/routing/bfd/session.md",
-  "docs-7.25/cli-reference/routing/bgp/advertisements.md",
-  "docs-7.25/cli-reference/routing/bgp/connection.md",
-  "docs-7.25/cli-reference/routing/bgp/evpn.md",
-  "docs-7.25/cli-reference/routing/bgp/instance.md",
+  "docs-7.24/wireless/w60g.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/routing/bgp/session/dump-saved-advertisements.md",
-  "docs-7.25/cli-reference/routing/bgp/session/refresh.md",
+  "docs-7.25/cli-reference/routing/gmp.md",
+  "docs-7.25/cli-reference/routing/id.md",
+  "docs-7.25/cli-reference/routing/igmp-proxy/interface.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.25/cli-reference/routing/bgp/session/stop.md",
-  "docs-7.25/cli-reference/routing/bgp/session.md",
-  "docs-7.25/cli-reference/routing/bgp/template.md",
-  "docs-7.25/cli-reference/routing/bgp/vpls.md",
-  "docs-7.25/cli-reference/routing/bgp/vpn.md",
-  "docs-7.25/cli-reference/routing/bgp.md",
-  "docs-7.25/cli-reference/routing/discourse.md",
-  "docs-7.25/cli-reference/routing/fantasy.md",
-  "docs-7.25/cli-reference/routing/filter/chain.md",
-  "docs-7.25/cli-reference/routing/filter/community-ext-list.md",
-  "docs-7.25/cli-reference/routing/filter/community-large-list.md",
-  "docs-7.25/cli-reference/routing/filter/community-list.md",
-  "docs-7.25/cli-reference/routing/filter/filter-wizard.md",
-  "docs-7.25/cli-reference/routing/filter/num-list.md",
-  "docs-7.25/cli-reference/routing/filter/rule.md",
-  "docs-7.25/cli-reference/routing/filter/select-rule.md",
-  "docs-7.25/cli-reference/routing/filter/sync.md",
-  "docs-7.25/cli-reference/routing/filter/test-as-path-regexp.md",
+  "docs-7.25/cli-reference/routing/igmp-proxy.md",
+  "docs-7.25/cli-reference/routing/isis/instance.md",
+  "docs-7.25/cli-reference/routing/isis/interface-template.md",
+  "docs-7.25/cli-reference/routing/isis/interface.md",
+  "docs-7.25/cli-reference/routing/isis/lsp.md",
+  "docs-7.25/cli-reference/routing/isis/neighbor.md",
+  "docs-7.25/cli-reference/routing/nexthop/dump-dot.md",
+  "docs-7.25/cli-reference/routing/nexthop.md",
+  "docs-7.25/cli-reference/routing/ospf/area/range.md",
+  "docs-7.25/cli-reference/routing/ospf/area.md",
+  "docs-7.25/cli-reference/routing/ospf/instance.md",
+  "docs-7.25/cli-reference/routing/ospf/interface-template.md",
+  "docs-7.25/cli-reference/routing/ospf/interface.md",
+  "docs-7.25/cli-reference/routing/ospf/lsa.md",
+  "docs-7.25/cli-reference/routing/ospf/neighbor.md",
+  "docs-7.25/cli-reference/routing/ospf/static-neighbor.md",
+  "docs-7.25/cli-reference/routing/pimsm/bsr/candidate.md",
+  "docs-7.25/cli-reference/routing/pimsm/bsr/rp-candidate.md",
+  "docs-7.25/cli-reference/routing/pimsm/bsr/rp-set.md",
+  "docs-7.25/cli-reference/routing/pimsm/bsr.md",
+  "docs-7.25/cli-reference/routing/pimsm/igmp-interface-template.md",
+  "docs-7.25/cli-reference/routing/pimsm/instance.md",
+  "docs-7.25/cli-reference/routing/pimsm/interface-template.md",
+  "docs-7.25/cli-reference/routing/pimsm/interface.md",
+  "docs-7.25/cli-reference/routing/pimsm/neighbor.md",
+  "docs-7.25/cli-reference/routing/pimsm/static-rp.md",
+  "docs-7.25/cli-reference/routing/pimsm/uib-g.md",
+  "docs-7.25/cli-reference/routing/pimsm/uib-sg.md",
+  "docs-7.25/cli-reference/routing/pimsm.md",
+  "docs-7.25/cli-reference/routing/igmp-proxy/mfc.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "docs-7.25/cli-reference/routing/bgp/session/resend.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
  ],
- "completed_pages": 62,
+ "completed_pages": 67,
  "pending": {
-  "blocks": 46639,
+  "blocks": 46592,
   "titles": 926,
   "labels": 220,
   "descriptions": 712,
-  "pages": 2584,
-  "units": 48497,
+  "pages": 2551,
+  "units": 48450,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -99,7 +104,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 12907,
+    "blocks": 12860,
     "titles": 232,
     "sidebar_labels": 218,
     "descriptions": 325
@@ -12274,270 +12279,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/routing/gmp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/id.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/igmp-proxy/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/igmp-proxy/mfc.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/igmp-proxy.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/isis/instance.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/isis/interface-template.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/isis/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/isis/lsp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/isis/neighbor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/nexthop/dump-dot.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/nexthop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/ospf/area/range.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/ospf/area.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/ospf/instance.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/ospf/interface-template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/ospf/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/ospf/lsa.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/ospf/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/ospf/static-neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/bsr/candidate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/bsr/rp-candidate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/bsr/rp-set.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/bsr.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/igmp-interface-template.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/instance.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/interface-template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/static-rp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/uib-g.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm/uib-sg.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/pimsm.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/routing/rip/instance.md",
     "blocks": 2,
     "title": false,
@@ -20813,26 +20554,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 867,
-  "shard_entries": 18567,
-  "merged_entries": 18407
+  "shard_files": 872,
+  "shard_entries": 18614,
+  "merged_entries": 18454
  },
  "counts": {
-  "translated": 147,
+  "translated": 149,
   "llm_translated": 1,
-  "tm_reused": 146,
+  "tm_reused": 148,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261215T185328Z-1e7090",
+  "run_id": "20261215T192239Z-81354c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-15T18:53:28.708Z",
-  "finished_at": "2026-12-15T19:17:38.271Z",
+  "started_at": "2026-12-15T19:22:39.317Z",
+  "finished_at": "2026-12-15T19:46:55.677Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 123,
-  "tm_merged_entries": 18362
+  "translated": 147,
+  "tm_merged_entries": 18407
  }
 }
