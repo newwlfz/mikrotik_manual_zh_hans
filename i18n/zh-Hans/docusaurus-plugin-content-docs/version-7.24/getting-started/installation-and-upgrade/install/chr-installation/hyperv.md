@@ -4,7 +4,7 @@ description: "本页介绍如何在 Microsoft Hyper-V 上安装 MikroTik RouterO
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CHR：Hyper-V 安装"
-translated_at: "2026-12-15T03:53:23.001Z"
+translated_at: "2026-12-15T04:22:46.218Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
