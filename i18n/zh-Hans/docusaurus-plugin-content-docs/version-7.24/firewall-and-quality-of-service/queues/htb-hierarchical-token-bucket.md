@@ -7,7 +7,7 @@ tags:
   - 'bandwidth-control'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-15T01:59:12.863Z"
+translated_at: "2026-12-15T02:27:47.223Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
