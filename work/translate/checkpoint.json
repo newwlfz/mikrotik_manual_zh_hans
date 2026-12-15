@@ -1,73 +1,76 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T230304Z-138c00",
- "started_at": "2026-12-14T23:03:04.497Z",
- "started_ms": 1797289384497,
+ "run_id": "20261214T233437Z-6d12a5",
+ "started_at": "2026-12-14T23:34:37.564Z",
+ "started_ms": 1797291277564,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797290884497,
- "deadline": "2026-12-14T23:28:04.497Z",
+ "deadline_ms": 1797292777564,
+ "deadline": "2026-12-14T23:59:37.564Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T23:27:19.179Z",
- "stopped_ms": 1797290839179,
- "elapsed_ms": 1454682,
- "headroom_ms": 45318,
+ "finished_at": "2026-12-14T23:58:47.165Z",
+ "stopped_ms": 1797292727165,
+ "elapsed_ms": 1449601,
+ "headroom_ms": 50399,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "bridging-and-switching.md",
-  "page_index": 39
+  "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
+  "page_index": 42
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/cloud.md",
+  "docs-7.24/network-management/dhcp.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/wireless/w60g.md",
-  "docs-7.25/cli-reference/interface/bridge/msti.md",
-  "docs-7.25/cli-reference/interface/bridge/nat/reset-counters-all.md",
-  "docs-7.25/cli-reference/interface/bridge/nat/reset-counters.md",
-  "docs-7.25/cli-reference/interface/bridge/nat.md",
-  "docs-7.25/cli-reference/interface/bridge/port/monitor.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.25/cli-reference/interface/bridge/port/mst-override/monitor.md",
+  "docs-7.25/cli-reference/interface/bridge/port/mst-override.md",
+  "docs-7.25/cli-reference/interface/bridge/port.md",
+  "docs-7.25/cli-reference/interface/bridge/settings.md",
+  "docs-7.25/cli-reference/interface/bridge/vlan/mvrp.md",
+  "docs-7.25/cli-reference/interface/bridge/vlan.md",
+  "docs-7.25/cli-reference/interface/bridge.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "docs-7.25/bridging-and-switching.md"
+  "docs-7.25/cli-reference/interface/detect-internet/state.md",
+  "docs-7.25/bridging-and-switching.md",
+  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
  ],
- "completed_pages": 39,
+ "completed_pages": 42,
  "pending": {
-  "blocks": 47795,
+  "blocks": 47782,
   "titles": 927,
   "labels": 221,
   "descriptions": 712,
-  "pages": 3199,
-  "units": 49655,
+  "pages": 3191,
+  "units": 49642,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -76,7 +79,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 14062,
+    "blocks": 14049,
     "titles": 233,
     "sidebar_labels": 219,
     "descriptions": 325
@@ -12236,73 +12239,9 @@
    {
     "section": "docs-7.25",
     "path": "bridging-and-switching.md",
-    "blocks": 286,
+    "blocks": 282,
     "title": true,
     "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/bridge/port/mst-override/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/bridge/port/mst-override.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/bridge/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/bridge/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/bridge/vlan/mvrp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/bridge/vlan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/bridge.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/detect-internet/state.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
     "description": false
    },
    {
@@ -25710,26 +25649,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 688,
-  "shard_entries": 17421,
-  "merged_entries": 17276
+  "shard_files": 692,
+  "shard_entries": 17434,
+  "merged_entries": 17289
  },
  "counts": {
-  "translated": 123,
-  "llm_translated": 1,
-  "tm_reused": 122,
+  "translated": 115,
+  "llm_translated": 5,
+  "tm_reused": 110,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T220310Z-66ddeb",
+  "run_id": "20261214T230304Z-138c00",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T22:03:10.687Z",
-  "finished_at": "2026-12-14T22:27:10.687Z",
+  "started_at": "2026-12-14T23:03:04.497Z",
+  "finished_at": "2026-12-14T23:27:19.179Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 102,
-  "tm_merged_entries": 17258
+  "translated": 123,
+  "tm_merged_entries": 17276
  }
 }

@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/getting-started/installation-and-upgrade/install/chr-installation
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "CHR：安装"
-translated_at: "2026-12-14T23:03:03.815Z"
+translated_at: "2026-12-14T23:34:36.889Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"

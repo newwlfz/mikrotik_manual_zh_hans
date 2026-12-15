@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T23:03:03.815Z"
+translated_at: "2026-12-14T23:34:36.889Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -174,9 +174,9 @@ RouterOS 的网桥不支持 PVST 及其变体。PVST BPDU（MAC 目的地址为 
 更改默认的 (R/M)STP 功能时请务必小心；请确保您了解 STP 和 BPDU 的工作原理。配置不当的 (R/M)STP 可能导致意外行为。
 :::
 
-#### Create Edge Ports and Enable BPDU Guard
+#### 创建边缘端口并启用 BPDU Guard {#create-edge-ports-and-enable-bpdu-guard}
 
-Edge ports connect to end devices that do not participate in STP, such as workstations or routers. Setting `edge=yes` allows the port to skip the STP listening and learning states and transition directly to the forwarding state. To protect the network from an unauthorized bridge or switch connected to an edge port, also enable `bpdu-guard=yes`.
+边缘端口连接不参与 STP 的终端设备，例如工作站或路由器。设置 `edge=yes` 后，端口可跳过 STP 的 listening 和 learning 状态，并直接进入 forwarding 状态。为保护网络免受连接到边缘端口的未经授权的网桥或交换机的影响，还应启用 `bpdu-guard=yes`。
 
 ```ros
 /interface/bridge
@@ -186,13 +186,13 @@ add bridge=bridge1 interface=ether1 edge=yes bpdu-guard=yes
 add bridge=bridge1 interface=ether2
 ```
 
-When a protected port receives a BPDU, the bridge port becomes inactive and the following log entry is added:
+当受保护端口收到 BPDU 时，网桥端口变为 inactive 状态，并添加以下日志条目：
 
 ```text
 2026-09-21 13:46:30 bridge,stp,warning bpdu-guard disabling ether1 due to received bpdu
 ```
 
-The port remains inactive until it is manually re-enabled. Print the bridge port table to view the `I` (inactive) flag and the explanatory BPDU Guard comment:
+该端口保持 inactive 状态，直至手动重新启用。打印网桥端口表，以查看 `I`（inactive）标志和 BPDU Guard 说明性注释：
 
 ```ros
 [admin@MikroTik] /interface/bridge/port/print
