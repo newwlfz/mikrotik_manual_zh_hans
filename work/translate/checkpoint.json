@@ -1,78 +1,100 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261215T204711Z-7450d3",
- "started_at": "2026-12-15T20:47:11.483Z",
- "started_ms": 1797367631483,
+ "run_id": "20261215T211739Z-5d5033",
+ "started_at": "2026-12-15T21:17:39.190Z",
+ "started_ms": 1797369459190,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797369131483,
- "deadline": "2026-12-15T21:12:11.483Z",
+ "deadline_ms": 1797370959190,
+ "deadline": "2026-12-15T21:42:39.190Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-15T21:11:20.721Z",
- "stopped_ms": 1797369080721,
- "elapsed_ms": 1449238,
- "headroom_ms": 50762,
+ "finished_at": "2026-12-15T21:41:46.050Z",
+ "stopped_ms": 1797370906050,
+ "elapsed_ms": 1446860,
+ "headroom_ms": 53140,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "page_index": 44
+  "file_rel": "cli-reference/system/ntp/monitor-peers.md",
+  "page_index": 66
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-  "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/internet-of-things/bluetooth.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
-  "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
+  "docs-7.24/network-management/proxy.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
-  "docs-7.24/virtual-private-networks/sstp.md",
-  "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
+  "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/system/check-disk.md",
-  "docs-7.25/cli-reference/system/check-installation.md",
+  "docs-7.25/cli-reference/system/default-configuration.md",
+  "docs-7.25/cli-reference/system/device-mode/update.md",
+  "docs-7.25/cli-reference/system/device-mode.md",
+  "docs-7.25/cli-reference/system/gps/monitor.md",
+  "docs-7.25/cli-reference/system/gps.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.25/cli-reference/system/clock/manual.md",
-  "docs-7.25/cli-reference/system/console/screen.md",
-  "docs-7.25/cli-reference/system/console.md",
-  "docs-7.25/cli-reference/system/default-configuration/caps-mode-script.md",
-  "docs-7.25/cli-reference/system/default-configuration/custom-script.md",
-  "docs-7.25/cli-reference/system/default-configuration/script.md",
-  "docs-7.25/cli-reference/system/clock.md",
-  "docs-7.25/cli-reference/system/default-configuration/wps-sync-mode-script.md",
+  "docs-7.25/cli-reference/system/health/settings.md",
+  "docs-7.25/cli-reference/system/health.md",
+  "docs-7.25/cli-reference/system/history.md",
+  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
+  "docs-7.25/cli-reference/system/keymat-provider/qkd-get-key-with-ids.md",
+  "docs-7.25/cli-reference/system/keymat-provider/qkd-get-key.md",
+  "docs-7.25/cli-reference/system/keymat-provider/qkd-get-status.md",
+  "docs-7.25/cli-reference/system/identity.md",
+  "docs-7.25/cli-reference/system/leds/settings.md",
+  "docs-7.25/cli-reference/system/leds.md",
+  "docs-7.25/cli-reference/system/keymat-provider.md",
+  "docs-7.25/cli-reference/system/license/generate-new-id.md",
+  "docs-7.25/cli-reference/system/license/renew.md",
+  "docs-7.25/cli-reference/system/license.md",
+  "docs-7.25/cli-reference/system/license/output.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
+  "docs-7.25/cli-reference/system/health/settings/detect-fans.md",
+  "docs-7.25/cli-reference/system/logging/action/clear.md",
+  "docs-7.25/cli-reference/system/note.md",
+  "docs-7.25/cli-reference/system/logging/action.md",
+  "docs-7.25/cli-reference/system/logging.md",
+  "docs-7.25/cli-reference/system/ntp/client/servers.md",
+  "docs-7.25/cli-reference/system/ntp/key.md",
+  "docs-7.25/cli-reference/system/ntp/server.md",
+  "docs-7.25/cli-reference/system/package/apply-changes.md",
+  "docs-7.25/cli-reference/system/ntp/client/reset-freq-drift.md",
+  "docs-7.25/cli-reference/system/package/disable.md",
+  "docs-7.25/cli-reference/system/ntp/client.md",
+  "docs-7.25/cli-reference/system/ntp/monitor-peers.md"
  ],
- "completed_pages": 44,
+ "completed_pages": 66,
  "pending": {
-  "blocks": 46535,
+  "blocks": 46487,
   "titles": 926,
   "labels": 220,
   "descriptions": 712,
-  "pages": 2510,
-  "units": 48393,
+  "pages": 2479,
+  "units": 48345,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -81,7 +103,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 12803,
+    "blocks": 12755,
     "titles": 232,
     "sidebar_labels": 218,
     "descriptions": 325
@@ -12256,256 +12278,8 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/system/default-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/device-mode/update.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/device-mode.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/gps/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/gps.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/health/settings/detect-fans.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/health/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/health.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/history.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/identity.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/keymat-provider/qkd-get-key-with-ids.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/keymat-provider/qkd-get-key.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/keymat-provider/qkd-get-status.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/keymat-provider.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/leds/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/leds.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/license/generate-new-id.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/license/output.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/license/renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/license.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/logging/action/clear.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/system/logging/action.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/logging.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/note.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/ntp/client/reset-freq-drift.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/ntp/client/servers.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/ntp/client.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/ntp/key.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/ntp/monitor-peers.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/ntp/server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/package/apply-changes.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/system/package/disable.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -20203,26 +19977,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 881,
-  "shard_entries": 18671,
-  "merged_entries": 18511
+  "shard_files": 887,
+  "shard_entries": 18719,
+  "merged_entries": 18559
  },
  "counts": {
-  "translated": 115,
-  "llm_translated": 3,
-  "tm_reused": 112,
+  "translated": 150,
+  "llm_translated": 16,
+  "tm_reused": 134,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261215T201900Z-7c23cc",
+  "run_id": "20261215T204711Z-7450d3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-15T20:19:00.657Z",
-  "finished_at": "2026-12-15T20:43:08.257Z",
+  "started_at": "2026-12-15T20:47:11.483Z",
+  "finished_at": "2026-12-15T21:11:20.721Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 146,
-  "tm_merged_entries": 18498
+  "translated": 115,
+  "tm_merged_entries": 18511
  }
 }
