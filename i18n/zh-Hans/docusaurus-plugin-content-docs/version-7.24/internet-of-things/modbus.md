@@ -2,7 +2,7 @@
 title: "Modbus"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/modbus
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-15T02:27:47.223Z"
+translated_at: "2026-12-15T02:55:47.322Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"

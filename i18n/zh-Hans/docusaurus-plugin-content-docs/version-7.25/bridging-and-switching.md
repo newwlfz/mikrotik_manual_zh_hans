@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T02:27:47.223Z"
+translated_at: "2026-12-15T02:55:47.322Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -1578,35 +1578,35 @@ DHCP snooping 绑定数据库是由网桥生成的运行时表，用于存储连
 DHCPv4 snooping 绑定表的当前实现基于现有的 `/interface/bridge/host` 表构建。相关 DHCP 信息从经过网桥的 DHCP 报文中获取。
 
 :::danger
-The DHCP snooping binding table is cleared whenever the bridge interface configuration is changed, including enabling the `arp-inspection` or `ip-source-guard` features. As a result, IPv4 and ARP traffic on untrusted ports is interrupted until clients obtain or renew their DHCP leases. To repopulate the binding table more quickly, disable and re-enable the untrusted Ethernet interfaces or reboot the switch.
+每当更改网桥接口配置时，DHCP snooping 绑定表就会被清空，包括启用 `arp-inspection` 或 `ip-source-guard` 功能时。因此，不受信任端口上的 IPv4 和 ARP 流量会中断，直至客户端获取或续订 DHCP 租约。若要更快重新填充绑定表，请禁用并重新启用不受信任的 Ethernet 接口，或重启交换机。
 :::
 
-The current status of the DHCP client is indicated by the `dhcpv4-status`. The possible status values are as follows: `searching`, `requesting`, `bound`, `renewing`, `rebinding`, `expired`, and `relay-agent`. The last one can appear only when a DHCP request message is received from a DHCP client hiding behind a relay agent.
+DHCP Client 的当前状态由 `dhcpv4-status` 指示。可能的状态值如下：`searching`、`requesting`、`bound`、`renewing`、`rebinding`、`expired` 和 `relay-agent`。最后一个状态仅当从隐藏于中继代理之后的 DHCP Client 收到 DHCP 请求报文时才会出现。
 
-The `dhcpv4-ip` shows the IP addresses granted by DHCP servers, while the `dhcpv4-server-id` column indicates the server ID. The `dhcpv4-expires-after` column shows the time left till the end of the current lease period provided by the DHCP server to a client.
+`dhcpv4-ip` 显示 DHCP 服务器授予的 IP 地址，而 `dhcpv4-server-id` 列表示服务器 ID。`dhcpv4-expires-after` 列显示 DHCP 服务器向客户端提供的当前租约期剩余时间，直至租约期结束。
 
-When VLAN filtering is enabled on the bridge each host is identified not only by its MAC address, but by a pair MAC - VLAN ID.
+在网桥上启用 VLAN 过滤后，每台主机不仅通过其 MAC 地址识别，还通过 MAC - VLAN ID 对识别。
 
-The active DHCP binding table entries in Winbox:
+Winbox 中的活动 DHCP 绑定表项：
 
 ![FDB with DHCP binding table in Winbox](/img/a51a51d564206202.png)
 
-The active DHCP binding table entries in console:
+控制台中的活动 DHCP 绑定表项：
 
 ![FDB with DHCP binding table in console](/img/509a91e9576f9771.png)
 
-### ARP Inspection and IP Source Guard
+### ARP Inspection 和 IP Source Guard {#arp-inspection-and-ip-source-guard}
 
-ARP Inspection and IP Source Guard are Layer 2 security features that use the DHCP snooping binding table to prevent address spoofing attacks. ARP Inspection validates ARP packets against the binding database, dropping any that do not match. IP Source Guard validates the source IP address of IPv4 packets, dropping those not found in a binding entry for the ingress port. On trusted ports, all ARP packets and IP traffic are forwarded without verification.
+ARP Inspection 和 IP Source Guard 是 Layer 2 安全功能，使用 DHCP snooping 绑定表防止地址欺骗攻击。ARP Inspection 根据绑定数据库验证 ARP 数据包，不匹配的数据包将被丢弃。IP Source Guard 验证 IPv4 数据包的源 IP 地址，若在入站端口的绑定条目中未找到，则丢弃该数据包。在受信任端口上，所有 ARP 数据包和 IP 流量均不经验证直接转发。
 
-First, enable DHCP snooping on the bridge and mark the ports connected to your DHCP server as trusted:
+首先，在网桥上启用 DHCP snooping，并将连接到 DHCP Server 的端口标记为受信任：
 
 ```ros
 /interface/bridge/set [find name="bridge1"] dhcp-snooping=yes
 /interface/bridge/port/set [find interface=ether1] trusted=yes
 ```
 
-Enable ARP inspection and designate trusted ARP ports:
+启用 ARP Inspection，并指定受信任的 ARP 端口：
 
 ```ros
 /interface/bridge/set [find name="bridge1"] arp-inspection=yes
