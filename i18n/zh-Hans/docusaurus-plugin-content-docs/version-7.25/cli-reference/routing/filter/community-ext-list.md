@@ -1,0 +1,30 @@
+---
+title: "community-ext-list"
+source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/filter/community-ext-list
+captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-15T19:22:38.834Z"
+translation_provider: "opencode-go"
+translation_model: "muse-ember-1.1-free"
+translation_source: "tm"
+---
+
+-----------
+
+## routing/filter/community-ext-list 
+**类型：** 目录
+
+<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="list" typ="enum" mandatory="1">Reference name.</ArgTableRow>
+<ArgTableRow arg="communities" typ="object">
+List of extended communities expressed as a **raw** integer value or in the typed format: `type:value`, where type can be:
+- `rt` - route-target
+- `soo` -  site of origin.
+
+The value depends on the type.
+</ArgTableRow>
+<ArgTableRow arg="regexp" typ="string">Regexp matcher to match communities. The community set with only the regexp parameter cannot be used to append/delete communities.</ArgTableRow>
+</ArgTable>
