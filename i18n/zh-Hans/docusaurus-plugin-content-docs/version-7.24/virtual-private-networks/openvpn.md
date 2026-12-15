@@ -6,7 +6,7 @@ tags:
   - 'tls'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/openvpn
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-15T16:25:01.593Z"
+translated_at: "2026-12-15T16:54:16.866Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -82,7 +82,7 @@ key-direction 1
 7.17beta5 added support to allow non-null auth in gcm mode.
 ```
 
-## Tls-crypt, tls-crypt v2
+## Tls-crypt, tls-crypt v2 加密配置选项说明 {#tls-crypt-tls-crypt-v2}
 
 为改进 TLS 认证，自版本 `7.17rc3` 起增加了对 `tls-crypt` 的支持。
 
