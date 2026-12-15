@@ -7,7 +7,7 @@ tags:
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-15T13:33:27.554Z"
+translated_at: "2026-12-15T14:02:55.657Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
