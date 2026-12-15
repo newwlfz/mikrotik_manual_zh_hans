@@ -1,15 +1,16 @@
 ---
-title: "Bridging and Switching"
+title: "网桥和交换"
 tags:
   - 'bridging'
   - 'stp'
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T03:23:42.100Z"
+translated_at: "2026-12-15T03:53:23.001Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "网桥和交换"
 ---
 
 ---
