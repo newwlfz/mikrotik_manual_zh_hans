@@ -1,96 +1,100 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261215T140256Z-0a1a3a",
- "started_at": "2026-12-15T14:02:56.167Z",
- "started_ms": 1797343376167,
+ "run_id": "20261215T143049Z-883845",
+ "started_at": "2026-12-15T14:30:49.520Z",
+ "started_ms": 1797345049520,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797344876167,
- "deadline": "2026-12-15T14:27:56.167Z",
+ "deadline_ms": 1797346549520,
+ "deadline": "2026-12-15T14:55:49.520Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-15T14:27:01.487Z",
- "stopped_ms": 1797344821487,
- "elapsed_ms": 1445320,
- "headroom_ms": 54680,
+ "finished_at": "2026-12-15T14:54:49.520Z",
+ "stopped_ms": 1797346489520,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "page_index": 62
+  "file_rel": "cli-reference/ip/media.md",
+  "page_index": 66
  },
  "completed": [
-  "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
-  "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
-  "docs-7.24/virtual-private-networks/sstp.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
+  "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-  "docs-7.24/wireless/w60g.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.25/cli-reference/ip/firewall/connection/tracking.md",
-  "docs-7.25/cli-reference/ip/firewall/connection.md",
+  "docs-7.24/wireless/w60g.md",
+  "docs-7.25/cli-reference/ip/hotspot/user.md",
+  "docs-7.25/cli-reference/ip/hotspot/walled-garden/ip.md",
+  "docs-7.25/cli-reference/ip/hotspot/walled-garden/reset-counters-all.md",
+  "docs-7.25/cli-reference/ip/hotspot/walled-garden/reset-counters.md",
+  "docs-7.25/cli-reference/ip/hotspot/walled-garden.md",
+  "docs-7.25/cli-reference/ip/hotspot.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/ip/firewall/filter/reset-counters.md",
-  "docs-7.25/cli-reference/ip/firewall/filter.md",
-  "docs-7.25/cli-reference/ip/firewall/layer7-protocol.md",
-  "docs-7.25/cli-reference/ip/firewall/mangle/reset-counters-all.md",
-  "docs-7.25/cli-reference/ip/firewall/mangle/reset-counters.md",
-  "docs-7.25/cli-reference/ip/firewall/mangle.md",
-  "docs-7.25/cli-reference/ip/firewall/nat/reset-counters-all.md",
-  "docs-7.25/cli-reference/ip/firewall/nat/reset-counters.md",
-  "docs-7.25/cli-reference/ip/firewall/nat.md",
-  "docs-7.25/cli-reference/ip/firewall/raw/reset-counters-all.md",
-  "docs-7.25/cli-reference/ip/firewall/raw/reset-counters.md",
-  "docs-7.25/cli-reference/ip/firewall/raw.md",
-  "docs-7.25/cli-reference/ip/firewall/service-port.md",
-  "docs-7.25/cli-reference/ip/hotspot/active/login.md",
-  "docs-7.25/cli-reference/ip/hotspot/active.md",
-  "docs-7.25/cli-reference/ip/hotspot/cookie.md",
-  "docs-7.25/cli-reference/ip/hotspot/host/make-binding.md",
-  "docs-7.25/cli-reference/ip/hotspot/host.md",
-  "docs-7.25/cli-reference/ip/hotspot/ip-binding.md",
-  "docs-7.25/cli-reference/ip/hotspot/profile.md",
-  "docs-7.25/cli-reference/ip/hotspot/reset-html.md",
-  "docs-7.25/cli-reference/ip/hotspot/service-port.md",
-  "docs-7.25/cli-reference/ip/firewall/filter/reset-counters-all.md",
-  "docs-7.25/cli-reference/ip/hotspot/user/profile.md",
-  "docs-7.25/cli-reference/ip/hotspot/user/reset-counters.md",
-  "docs-7.25/cli-reference/ip/hotspot/setup.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
+  "docs-7.25/cli-reference/ip/ipsec/active-peers.md",
+  "docs-7.25/cli-reference/ip/ipsec/identity.md",
+  "docs-7.25/cli-reference/ip/ipsec/active-peers/kill-connections.md",
+  "docs-7.25/cli-reference/ip/ipsec/installed-sa.md",
+  "docs-7.25/cli-reference/ip/ipsec/key/psk/generate.md",
+  "docs-7.25/cli-reference/ip/ipsec/key/psk.md",
+  "docs-7.25/cli-reference/ip/ipsec/installed-sa/flush.md",
+  "docs-7.25/cli-reference/ip/ipsec/key/rsa/export-pub-key.md",
+  "docs-7.25/cli-reference/ip/ipsec/key/rsa/generate-key.md",
+  "docs-7.25/cli-reference/ip/ipsec/key/rsa.md",
+  "docs-7.25/cli-reference/ip/ipsec/key/rsa/import.md",
+  "docs-7.25/cli-reference/ip/ipsec/key.md",
+  "docs-7.25/cli-reference/ip/ipsec/mode-config.md",
+  "docs-7.25/cli-reference/ip/ipsec/peer.md",
+  "docs-7.25/cli-reference/ip/ipsec/policy.md",
+  "docs-7.25/cli-reference/ip/ipsec/policy/group.md",
+  "docs-7.25/cli-reference/ip/ipsec/proposal.md",
+  "docs-7.25/cli-reference/ip/ipsec/settings.md",
+  "docs-7.25/cli-reference/ip/ipsec/statistics.md",
+  "docs-7.25/cli-reference/ip/kid-control/device/reset-counters.md",
+  "docs-7.25/cli-reference/ip/kid-control/device.md",
+  "docs-7.25/cli-reference/ip/kid-control/pause.md",
+  "docs-7.25/cli-reference/ip/kid-control/resume.md",
+  "docs-7.25/cli-reference/ip/kid-control.md",
+  "docs-7.25/cli-reference/ip/media/settings.md",
+  "docs-7.25/cli-reference/ip/ipsec/profile.md",
+  "docs-7.25/cli-reference/ip/nat-pmp/interfaces.md",
+  "docs-7.25/cli-reference/ip/media.md"
  ],
- "completed_pages": 62,
+ "completed_pages": 66,
  "pending": {
-  "blocks": 46985,
+  "blocks": 46928,
   "titles": 926,
   "labels": 220,
   "descriptions": 712,
-  "pages": 2808,
-  "units": 48843,
+  "pages": 2774,
+  "units": 48786,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -99,7 +103,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 13252,
+    "blocks": 13195,
     "titles": 232,
     "sidebar_labels": 218,
     "descriptions": 325
@@ -12266,278 +12270,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/ip/hotspot/user.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/hotspot/walled-garden/ip.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/hotspot/walled-garden/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/hotspot/walled-garden/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/hotspot/walled-garden.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/hotspot.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/active-peers/kill-connections.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/active-peers.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/identity.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/installed-sa/flush.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/installed-sa.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/key/psk/generate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/key/psk.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/key/rsa/export-pub-key.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/key/rsa/generate-key.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/key/rsa/import.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/key/rsa.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/key.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/mode-config.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/peer.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/policy/group.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/policy.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/proposal.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/ipsec/statistics.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/kid-control/device/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/kid-control/device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/kid-control/pause.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/kid-control/resume.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/kid-control.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/media/settings.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/media.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/ip/nat-pmp/interfaces.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/ip/nat-pmp.md",
     "blocks": 2,
     "title": false,
@@ -22605,26 +22337,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 808,
-  "shard_entries": 18215,
-  "merged_entries": 18061
+  "shard_files": 815,
+  "shard_entries": 18274,
+  "merged_entries": 18118
  },
  "counts": {
-  "translated": 130,
-  "llm_translated": 2,
-  "tm_reused": 128,
+  "translated": 159,
+  "llm_translated": 16,
+  "tm_reused": 143,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261215T133328Z-d23a1a",
+  "run_id": "20261215T140256Z-0a1a3a",
   "locale": "zh-Hans",
-  "started_at": "2026-12-15T13:33:28.233Z",
-  "finished_at": "2026-12-15T13:57:34.055Z",
+  "started_at": "2026-12-15T14:02:56.167Z",
+  "finished_at": "2026-12-15T14:27:01.487Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 123,
-  "tm_merged_entries": 18033
+  "translated": 130,
+  "tm_merged_entries": 18061
  }
 }
