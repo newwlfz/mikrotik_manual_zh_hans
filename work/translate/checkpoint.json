@@ -1,47 +1,47 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261215T091851Z-56e270",
- "started_at": "2026-12-15T09:18:51.316Z",
- "started_ms": 1797326331316,
+ "run_id": "20261215T094917Z-7ae139",
+ "started_at": "2026-12-15T09:49:17.837Z",
+ "started_ms": 1797328157837,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797327831316,
- "deadline": "2026-12-15T09:43:51.316Z",
+ "deadline_ms": 1797329657837,
+ "deadline": "2026-12-15T10:14:17.837Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-15T09:43:14.062Z",
- "stopped_ms": 1797327794062,
- "elapsed_ms": 1462746,
- "headroom_ms": 37254,
+ "finished_at": "2026-12-15T10:13:34.928Z",
+ "stopped_ms": 1797329614928,
+ "elapsed_ms": 1457091,
+ "headroom_ms": 42909,
  "cursor": {
   "section": "docs-7.25",
   "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "page_index": 37
+  "page_index": 41
  },
  "completed": [
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/modbus.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/cloud.md",
+  "docs-7.24/network-management/dhcp.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/network-management/dns.md",
-  "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
+  "docs-7.24/network-management/proxy.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
@@ -49,23 +49,27 @@
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-  "docs-7.24/wireless/w60g.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.25/cli-reference/interface/wireless.md",
-  "docs-7.25/cli-reference/interface/xfrm.md",
-  "docs-7.25/cli-reference/interface.md",
+  "docs-7.24/wireless/w60g.md",
+  "docs-7.25/cli-reference/iot/bluetooth/advertisers/ad-structures.md",
+  "docs-7.25/cli-reference/iot/bluetooth/advertisers.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.25/cli-reference/iot/bluetooth/connections/async-data.md",
+  "docs-7.25/cli-reference/iot/bluetooth/connections/characteristics.md",
+  "docs-7.25/cli-reference/iot/bluetooth/connections/connect.md",
+  "docs-7.25/cli-reference/iot/bluetooth/connections/disconnect.md",
+  "docs-7.25/cli-reference/iot/bluetooth/connections/async-data/clear.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
  ],
- "completed_pages": 37,
+ "completed_pages": 41,
  "pending": {
-  "blocks": 47158,
+  "blocks": 47151,
   "titles": 926,
   "labels": 220,
   "descriptions": 712,
-  "pages": 2941,
-  "units": 49016,
+  "pages": 2934,
+  "units": 49009,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -74,7 +78,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 13425,
+    "blocks": 13418,
     "titles": 232,
     "sidebar_labels": 218,
     "descriptions": 325
@@ -12241,62 +12245,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/iot/bluetooth/advertisers/ad-structures.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/iot/bluetooth/advertisers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/iot/bluetooth/connections/async-data/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/iot/bluetooth/connections/async-data.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/iot/bluetooth/connections/characteristics.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/iot/bluetooth/connections/connect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/iot/bluetooth/connections/disconnect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/iot/bluetooth/connections/read.md",
     "blocks": 1,
     "title": false,
@@ -23644,26 +23592,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 771,
-  "shard_entries": 18040,
-  "merged_entries": 17888
+  "shard_files": 774,
+  "shard_entries": 18047,
+  "merged_entries": 17895
  },
  "counts": {
-  "translated": 107,
-  "llm_translated": 3,
-  "tm_reused": 104,
+  "translated": 109,
+  "llm_translated": 1,
+  "tm_reused": 108,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261215T084941Z-ceab83",
+  "run_id": "20261215T091851Z-56e270",
   "locale": "zh-Hans",
-  "started_at": "2026-12-15T08:49:41.888Z",
-  "finished_at": "2026-12-15T09:13:47.372Z",
+  "started_at": "2026-12-15T09:18:51.316Z",
+  "finished_at": "2026-12-15T09:43:14.062Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 118,
-  "tm_merged_entries": 17883
+  "translated": 107,
+  "tm_merged_entries": 17888
  }
 }
