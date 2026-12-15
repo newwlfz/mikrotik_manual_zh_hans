@@ -9,7 +9,7 @@ tags:
   - 'prestera'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/marvell-prestera-switch-chip-features
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-15T05:51:21.130Z"
+translated_at: "2026-12-15T06:21:36.681Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
