@@ -1,0 +1,25 @@
+---
+title: "sup-output"
+source: https://manual.mikrotik.com/docs/7.25/cli-reference/system/sup-output
+captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-15T22:13:56.282Z"
+translation_provider: "opencode-go"
+translation_model: "muse-ember-1.1-free"
+translation_source: "llm"
+---
+
+-----------
+
+## system/sup-output
+**类型：** 命令
+
+创建技术支持输出文件（`supout.rif`），即路由器的诊断快照，供 MikroTik 技术支持使用，并在 `created` 中显示进度。该文件为编码格式，可在您的 MikroTik 账户中使用 Supout.rif 查看器打开。参阅 [Supout.rif](/docs/getting-started/supout-rif)。
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="name" typ="string">Name of the file, or a path such as `usb1/supout` to write it into a folder. RouterOS adds the `.rif` extension when the name has none, so `supout.rif` also writes `supout.rif`. Default: supout.</ArgTableRow>
+<ArgTableRow arg="output-width" typ="num" unset="1">Width of the command outputs in the file. Use a larger value, for example `300`, when the viewer shows the outputs cut or wrapped.</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="created" typ="num">Progress of the file in percent, from the start up to `100%`.</ArgTableRow>
+</ArgTable>
