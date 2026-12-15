@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T23:34:36.889Z"
+translated_at: "2026-12-15T00:03:57.928Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -204,7 +204,7 @@ Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6, TR
 1  H ether2     bridge1  yes  none     no       no          no              no           no          no          auto  auto               1  admit-all
 ```
 
-Remove the unauthorized bridge or correct the BPDU source first. After the port is re-enabled, the inactive flag and BPDU Guard comment are cleared:
+先移除未授权的网桥，或更正 BPDU 源。端口重新启用后，inactive 标志和 BPDU Guard 注释将被清除：
 
 ```ros
 [admin@MikroTik] /interface/bridge/port/disable [find interface=ether1]
@@ -219,7 +219,7 @@ Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6, TR
 
 #### Enable Root Guard
 
-Root Guard is a spanning tree security feature that prevents a port from becoming the root port, thereby protecting the active spanning tree topology from being influenced by external bridges. In this example, **ether1** is configured with `restricted-role=yes`. This setting prevents the port from becoming the root port for the CIST or any MSTI, regardless of its best spanning tree priority vector. Such a port will be selected as an Alternate Port (in discarding state) and will remain in that state as long as it continues to receive superior BPDUs. It will automatically transition to the forwarding state when it no longer detects a superior root path. Network administrators may enable this setting to safeguard against external bridges influencing the active spanning tree.
+Root Guard 是一种生成树安全功能，可防止端口成为根端口，从而保护活动生成树拓扑不受外部网桥影响。在本示例中，**ether1** 配置了 `restricted-role=yes`。无论该端口的最佳生成树优先级向量如何，此设置都会阻止它成为 CIST 或任何 MSTI 的根端口。此类端口将被选为 Alternate Port（处于 discarding 状态），并且只要持续收到更优的 BPDU，就会保持该状态。当它不再检测到更优的根路径时，将自动转换为 forwarding 状态。网络管理员可以启用此设置，以防止外部网桥影响活动生成树。
 
 ```ros
 /interface/bridge
@@ -257,84 +257,84 @@ add bridge=bridge1 interface=ether2
         registered-vlan-ids:                          
 ```
 
-## Bridge Settings
+## 网桥设置 {#bridge-settings}
 
 ---
 
-Under the bridge settings menu, it is possible to control certain features for all bridge interfaces and monitor global bridge counters.
+在网桥设置菜单中，可以控制所有网桥接口的某些功能，并监控全局网桥计数器。
 
-**Sub-menu:** `/interface/bridge/settings`
+**子菜单：** `/interface/bridge/settings`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **use-ip-firewall** (*yes \| no*; Default: **no**) | Direct bridged traffic to <a href="/docs/firewall-and-quality-of-service/firewall">IP/IPv6 firewall</a> (prerouting, forward, and postrouting sections of IP/IPv6 routing, see more details on <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#flow-of-bridged-packet">Packet Flow</a> article). Below are some use cases when this setting can be enabled to accomplish certain tasks: <br/><ul><li>In case you want to assign <a href="/docs/firewall-and-quality-of-service/queues#simple-queue" rel="nofollow">Simple Queues</a> or global <a href="/docs/firewall-and-quality-of-service/queues#queue-tree" rel="nofollow">Queue Tree</a> for traffic flowing through bridged ports.</li><li>In case you want to use IP/IPv6 firewall capabilities for traffic flowing through bridged ports, which would normally bypass IP/IPv6 firewall.</li></ul><br/><strong>Caution:</strong> Enabling the <code>use-ip-firewall</code> feature will turn off bridge <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path">Fast Path</a>, which in turn affects the ability to <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fasttrack">fasttrack</a> connections going over that bridge. And because this setting introduces additional processing steps (prerouting, forward and postrouting chains), it will increase CPU usage even more when forwarding packets. <br/><strong>Routed traffic</strong>, including traffic from VLAN interfaces (e.g., <code>/interface/vlan</code> created on the bridge), <strong>is already processed by the IP firewall</strong>. In such cases, enabling this setting has no additional effect. <br/> |
-| **use-ip-firewall-for-pppoe** (*yes \| no*; Default: **no**) | Direct bridged un-encrypted PPPoE encapsulated traffic to IP/IPv6 firewall. This property only has an effect when `use-ip-firewall` is set to `yes`. |
-| **use-ip-firewall-for-vlan** (*yes \| no*; Default: **no**) | Direct bridged VLAN tagged traffic to IP/IPv6 firewall. This property only has an effect when <code>use-ip-firewall</code> is set to <span className="ros-icon-success"><code>yes</code></span>. <br/> If you need to use the IP/IPv6 firewall and bridge <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> is enabled (which involves VLAN tag handling), then you should also enable <code>use-ip-firewall-for-vlan=yes</code>. <br/> When this setting is enabled and packets are routed between VLAN interfaces (e.g., <code>/interface/vlan</code>), the <code>in-interface</code> in the IP firewall's <strong>prerouting</strong> chain will match the bridge interface instead of the individual VLAN interface. |
-| **allow-fast-path** (*yes \| no*; Default: **yes**) | Whether to enable a bridge Fast Path globally. |
-| **bridge-fast-path-active** (*yes \| no*; Default: *)* | Shows whether a bridge Fast Path is active globally. Fast Path status per bridge interface is not displayed. |
-| **bridge-fast-path-packets** (*integer*; Default: *)* | Shows packet count forwarded by bridge Fast Path. |
-| **bridge-fast-path-bytes** (*integer*; Default: *)* | Shows byte count forwarded by bridge Fast Path. |
-| **bridge-fast-forward-packets** (*integer*; Default: *)* | Shows packet count forwarded by bridge Fast Forward. |
-| **bridge-fast-forward-bytes** (*integer*; Default: *)* | Shows byte count forwarded by bridge Fast Forward. |
+| **use-ip-firewall** (*yes \| no*；默认： **no**) | 将网桥转发的流量定向到 <a href="/docs/firewall-and-quality-of-service/firewall">IP/IPv6 防火墙</a>（请参阅 <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#flow-of-bridged-packet">数据包流</a> 文章，了解 IP/IPv6 路由的 prerouting、forward 和 postrouting 章节的详细信息）。以下为启用该设置可完成特定任务的若干使用场景：<br/><ul><li>如需为流经网桥端口的流量分配 <a href="/docs/firewall-and-quality-of-service/queues#simple-queue" rel="nofollow">简单队列</a> 或全局 <a href="/docs/firewall-and-quality-of-service/queues#queue-tree" rel="nofollow">队列树</a> 时。</li><li>如需对流经网桥端口的流量使用 IP/IPv6 防火墙功能，而该流量通常会绕过 IP/IPv6 防火墙时。</li></ul><br/><strong>注意：</strong>启用 <code>use-ip-firewall</code> 功能将关闭网桥 <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path">Fast Path</a>，进而影响通过该网桥传输的连接的 <a href="/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fasttrack">fasttrack</a> 能力。由于该设置会引入额外的处理步骤（prerouting、forward 和 postrouting 链），转发数据包时 CPU 使用率将进一步上升。<br/><strong>路由流量</strong>，包括来自 VLAN 接口的流量（例如在网桥上创建的 <code>/interface/vlan</code>），<strong>已由 IP 防火墙处理</strong>。在这种情况下，启用该设置无额外效果。<br/> |
+| **use-ip-firewall-for-pppoe** (*yes \| no*；默认： **no**) | 将网桥转发的未加密 PPPoE 封装流量定向到 IP/IPv6 防火墙。仅当 `use-ip-firewall` 设置为 `yes` 时，该属性才生效。 |
+| **use-ip-firewall-for-vlan** (*yes \| no*；默认： **no**) | 将网桥转发的带 VLAN 标签的流量定向到 IP/IPv6 防火墙。仅当 <code>use-ip-firewall</code> 设置为 <span className="ros-icon-success"><code>yes</code></span> 时，该属性才生效。<br/>如需使用 IP/IPv6 防火墙，并且网桥的 <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> 已启用（该功能涉及 VLAN 标签处理），则还应启用 <code>use-ip-firewall-for-vlan=yes</code>。<br/>启用该设置后，当数据包在 VLAN 接口之间路由时（例如 <code>/interface/vlan</code>），IP 防火墙中的 <code>in-interface</code>（<strong>prerouting</strong> 链）将匹配网桥接口，而不是单个 VLAN 接口。 |
+| **allow-fast-path** (*yes \| no*；默认： **yes**) | 是否全局启用网桥 Fast Path。 |
+| **bridge-fast-path-active** (*yes \| no*；默认： *)* | 显示网桥 Fast Path 是否全局处于活动状态。不显示每个网桥接口的 Fast Path 状态。 |
+| **bridge-fast-path-packets** (*integer*；默认： *)* | 显示网桥 Fast Path 转发的数据包数量。 |
+| **bridge-fast-path-bytes** (*integer*；默认： *)* | 显示网桥 Fast Path 转发的字节数。 |
+| **bridge-fast-forward-packets** (*integer*；默认： *)* | 显示网桥 Fast Forward 转发的数据包数量。 |
+| **bridge-fast-forward-bytes** (*integer*；默认： *)* | 显示网桥 Fast Forward 转发的字节数。 |
 
 :::warning
-In case you want to assign Simple Queues or global Queue Trees to traffic that is being forwarded by a bridge, then you need to enable the `use-ip-firewall` property. Without using this property the bridge traffic will never reach the postrouting chain. Simple Queues and global Queue Trees are working in the postrouting chain. To assign Simple Queues or global Queue Trees for VLAN or PPPoE traffic in a bridge you should enable the appropriate properties as well.
+如果要将 Simple Queues 或全局 Queue Tree 分配给由网桥转发的流量，则需要启用 `use-ip-firewall` 属性。如果不使用该属性，网桥流量将永远不会到达 postrouting 链。Simple Queues 和全局 Queue Tree 工作在 postrouting 链中。要为网桥中的 VLAN 或 PPPoE 流量分配 Simple Queues 或全局 Queue Tree，还应启用相应的属性。
 :::
 
-## Port Settings
+## 端口设置 {#port-settings}
 
 ---
 
-The Port submenu is used to add interfaces in a particular bridge.
+Port 子菜单用于向特定网桥中添加接口。
 
-**Sub-menu:** `/interface/bridge/port`
+**子菜单：** `/interface/bridge/port`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **auto-isolate** (*yes \| no*; Default: **no**) | When enabled, it prevents a port from moving from discarding state into forwarding state if no BPDUs are received from the neighboring bridge. The port will change into a forwarding state only when a BPDU is received. This property only has an effect when `protocol-mode` is set to `rstp` or `mstp` and `edge` is set to `no`. |
-| **bpdu-guard** (*yes \| no*; Default: **no**) | Enables or disables the BPDU Guard feature on a port. This feature puts the port in a disabled role if it receives a BPDU and requires the port to be manually disabled and enabled if a BPDU is received. It should be used to prevent a bridge from BPDU-related attacks. This property has no effect when `protocol-mode` is set to `none`. |
-| **bridge** (*name*; Default: **none**) | The bridge interface where the respective interface is grouped. |
-| **broadcast-flood** (*yes \| no*; Default: **yes**) | When enabled, the bridge floods broadcast traffic to all bridge egress ports. When disabled, the bridge drops broadcast traffic on egress ports. It can be used to filter all broadcast traffic on an egress port. Broadcast traffic is considered as traffic that uses **FF:FF:FF:FF:FF:FF** as the destination MAC address. Such traffic is crucial for many protocols such as DHCP, ARP, NDP, BOOTP (Netinstall), and others. This option does not limit traffic flood to the CPU. |
-| **edge** (*auto \| no \| no-discover \| yes \| yes-discover*; Default: **auto**) | Set a port as an edge port or a non-edge port, or enable edge discovery. Edge ports are connected to a LAN that has no other bridges attached. An edge port will skip the learning and the listening states in STP and will transition directly to the forwarding state. This reduces the STP initialization time. If the port is configured to discover an edge port, then as soon as the bridge detects a BPDU coming to an edge port, the port becomes a non-edge port. This property has no effect when <code>protocol-mode</code> is set to <code>none</code>.<ul><li><span className="ros-icon-success"><code>no</code></span> - non-edge port with disabled discovery. It will participate in learning and listening states in STP. It will not transition to the forwarding state until it exchanges BPDUs and reaches agreement with the connected bridge. If no BPDU is received, the port may remain in a non-forwarding state indefinitely.</li><li><span className="ros-icon-success"><code>no-discover</code></span> - non-edge port with enabled discovery. It will participate in learning and listening states in STP. A port can become an edge port if no BPDU is received.</li><li><span className="ros-icon-success"><code>yes</code></span> - edge port without discovery. It will transition directly to forwarding state.</li><li><span className="ros-icon-success"><code>yes-discover</code></span> - edge port with enabled discovery. It will transition directly to forwarding state.</li><li><span className="ros-icon-success"><code>auto</code></span> - same as <span className="ros-icon-success"><code>no-discover</code></span>, but will additionally detect if a bridge port is a Wireless interface with disabled bridge-mode. Such an interface will be automatically set as an edge port without discovery.</li></ul> |
-| **fast-leave** (*yes \| no*; Default: **no**) | Enables the IGMP/MLD fast leave feature on the bridge port. The bridge will stop forwarding multicast traffic to a bridge port when an IGMP/MLD leave message is received. This property only has an effect when `igmp-snooping` is set to `yes`. |
-| **frame-types** (*admit-all \| admit-only-untagged-and-priority-tagged \| admit-only-vlan-tagged*; Default: **admit-all**) | Specifies allowed ingress frame types on a bridge port. This property only has an effect when `vlan-filtering` is set to `yes`. |
-| **ingress-filtering** (*yes \| no*; Default: **yes**) | Enables or disables VLAN ingress filtering, which checks if the ingress port is a member of the received VLAN ID in the bridge VLAN table. Should be used with `frame-types` to specify if the ingress traffic should be tagged or untagged. This property only has an effect when `vlan-filtering` is set to `yes`. The setting is enabled by default since RouterOS v7. |
-| **learn** (*auto \| no \| yes*; Default: **auto**) | Changes MAC learning behavior on a bridge port<ul><li><span className="ros-icon-success"><code>yes</code></span> - enables MAC learning</li><li><span className="ros-icon-success"><code>no</code></span> - disables MAC learning</li><li><span className="ros-icon-success"><code>auto</code></span> - detects if the bridge port is a Wireless interface and uses a Wireless registration table instead of MAC learning, will use the Wireless registration table if the Wireless interface is set to one of <span className="ros-icon-success"><code>ap-bridge</code></span>, <span className="ros-icon-success"><code>bridge</code></span>, <span className="ros-icon-success"><code>wds-slave</code></span> mode and bridge mode for the Wireless interface is disabled.</li></ul> |
-| **multicast-router** (*disabled \| permanent \| temporary-query*; Default: **temporary-query**) | A multicast router port is a port where a multicast router or querier is connected. On this port, unregistered multicast streams and IGMP/MLD membership reports will be sent. This setting changes the state of the multicast router for bridge ports. This property can be used to send IGMP/MLD membership reports to certain bridge ports for further multicast routing or proxying. This property only has an effect when <code>igmp-snooping</code> is set to <span className="ros-icon-success"><code>yes</code></span>.<ul><li><span className="ros-icon-success"><code>disabled</code></span> - disabled multicast router state on the bridge port. Unregistered multicast and IGMP/MLD membership reports are not sent to the bridge port regardless of what is connected to it.</li><li><span className="ros-icon-success"><code>permanent</code></span> - enabled multicast router state on the bridge port. Unregistered multicast and IGMP/MLD membership reports are sent to the bridge port regardless of what is connected to it.</li><li><span className="ros-icon-success"><code>temporary-query</code></span> - automatically detect multicast router state on the bridge port using IGMP/MLD queries.</li></ul> |
-| **horizon** (*integer 0..429496729*; Default: **none**) | Use split horizon bridging to prevent bridging loops. Set the same value for a group of ports, to prevent them from sending data to ports with the same horizon value. Split horizon is a software feature that disables hardware offloading. |
-| **hw** (*yes \| no*; Default: **yes**) | Allows enabling or disabling [hardware offloading](/docs/bridging-and-switching#bridge-hardware-offloading) on interfaces capable of HW offloading. For software interfaces like [EoIP](/docs/virtual-private-networks/eoip) or [VLAN](/docs/vlan), this setting is ignored and has no effect. Certain bridge or port functions can automatically disable HW offloading, use the `print` command to see whether the "H" flag is active. |
-| **internal-path-cost** (*integer: 1..200000000*; Default: ) | Path cost to the interface for MSTI0 inside a region. If not manually configured, the bridge automatically determines the internal-path-cost based on the interface speed and the <code>port-cost-mode</code> setting. To revert to the automatic determination and remove any manually applied value, simply use an exclamation mark before the <code>internal-path-cost</code> property. This property only has an effect when <code>protocol-mode</code> is set to <code>mstp</code>. <br/><code>/interface/bridge/port/set [find interface=sfp28-1] !internal-path-cost</code> Use <a href="/docs/bridging-and-switching#bridge-port-monitoring">port monitor</a> to observe the applied internal-path-cost. <br/> |
-| **interface** (*name*; Default: **none**) | Name of the interface or interface list. |
-| **path-cost** (*integer: 1..200000000*; Default: ) | Path cost to the interface, used by STP and RSTP to determine the best path, and used by MSTP to determine the best path between regions. If not manually configured, the bridge automatically determines the path-cost based on the interface speed and the <code>port-cost-mode</code> setting. To revert to the automatic determination and remove any manually applied value, simply use an exclamation mark before the <code>path-cost</code> property. This property has no effect when <code>protocol-mode</code> is set to <code>none</code>. <br/><code>/interface/bridge/port/set [find interface=sfp28-1] !path-cost</code> Use <a href="/docs/bridging-and-switching#bridge-port-monitoring">port monitor</a> to observe the applied path-cost. <br/> |
-| **point-to-point** (*auto \| yes \| no*; Default: **auto**) | Specifies if a bridge port is connected to a bridge using a point-to-point link for faster convergence in case of failure. By setting this property to `yes`, you are forcing the link to be a point-to-point link, which will skip the checking mechanism, which detects and waits for BPDUs from other devices on this single link. By setting this property to `no`, you are expecting that a link can receive BPDUs from multiple devices. By setting the property to `yes`, you are significantly improving (R/M)STP convergence time. In general, you should only set this property to `no` if it is possible that another device can be connected to a link. This is mostly relevant to Wireless mediums and Ethernet hubs. If the Ethernet link is full-duplex, `auto` enables point-to-point functionality. This property has no effect when `protocol-mode` is set to `none`. |
-| **priority** (*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*; Default: **0x80**) | The priority of the interface, used by STP to determine the root port, used by MSTP to determine the root port between regions. Must be set in steps of 16 (0x10). |
-| **pvid** (*integer 1..4094*; Default: **1**) | Port VLAN ID (pvid) specifies which VLAN the untagged ingress traffic is assigned to. This property only has an effect when `vlan-filtering` is set to `yes`. |
-| **restricted-role** (*yes \| no*; Default: **no**) | Enables or disables the restricted role on a port. When enabled, it prevents the port from becoming the root port for the CIST or any MSTI, regardless of its best spanning tree priority vector. Such a port will be selected as an Alternate Port (discarding state) and remains so as long as it continues to receive superior BPDUs. It will automatically transition to the forwarding state when it no longer detects a superior root path. Network administrators may enable this setting to safeguard against external bridges influencing the active spanning tree, a feature also known as root-guard or root-protection. This property has an effect when `protocol-mode` is set to `stp`, `rstp`, or `mstp` (support for STP and RSTP is available since RouterOS v7.14). |
-| **restricted-tcn** (*yes \| no*; Default: **no**) | Enables or disables topology change notification (TCN) handling on a port. When enabled, it causes the port not to propagate received topology change notifications to other ports, and any changes caused by the port itself do not result in topology change notification to other ports. This parameter is disabled by default. It can be set by a network administrator to prevent external bridges from causing MAC address flushing in the local network. This property has an effect when `protocol-mode` is set to `stp`, `rstp`, or `mstp` (support for STP and RSTP is available since RouterOS v7.14). |
-| **tag-stacking** (*yes \| no*; Default: **no**) | Forces all packets to be treated as untagged packets. Packets on the ingress port will be tagged with another VLAN tag regardless of whether a VLAN tag already exists. Packets will be tagged with a VLAN ID that matches the `pvid`value and will use EtherType that is specified in `ether-type`. This property only has an effect when `vlan-filtering` is set to `yes`. |
-| **trusted** (*yes \| no*; Default: **no**) | When enabled, it allows forwarding DHCP packets towards the DHCP server through this port. Mainly used to prevent unauthorized servers from providing malicious information for users. This property only has an effect when `dhcp-snooping` is set to `yes`. |
-| **trusted-arp** (*yes \| no*; Default: **no**) | When enabled, ARP packets arriving on this port are forwarded without validation against the DHCP snooping binding database. When disabled, ARP packets arriving on this port are validated against the DHCP snooping binding database and packets whose sender MAC–IP pair does not match a binding entry are dropped. This property only has an effect when `arp-inspection` is set to `yes`. |
-| **trusted-dhcpv6** (*yes \| no*; Default: **no**) | When enabled, it allows forwarding DHCPv6 packets towards the DHCP server through this port. Mainly used to prevent unauthorized servers from providing malicious information for users. This property only has an effect when `dhcpv6-snooping` is set to `yes`. |
-| **trusted-ra** (*yes \| no*; Default: **no**) | Specifies whether the port is permitted to forward IPv6 Router Advertisement messages; set to **yes** for ports connected to legitimate routers and **no** to block unauthorized sources. This property only has an effect when `ra-guard` is set to `yes`. |
-| **unknown-multicast-flood** (*yes \| no*; Default: **yes**) | Changes the multicast flood option on the bridge port and only controls the egress traffic. When enabled, the bridge allows flooding multicast packets to the specified bridge port, but when disabled, the bridge restricts multicast traffic from being flooded to the specified bridge port. The setting affects all multicast traffic. This includes non-IP, IPv4, IPv6 and the link-local multicast ranges (e.g. 224.0.0.0/24 and ff02::1). <br/> Note that when <code>igmp-snooping</code> is enabled and an IGMP/MLD querier is detected, the bridge will automatically restrict unknown IP multicast from being flooded, so the setting is not mandatory for IGMP/MLD snooping setups. <br/> When using this setting together with <code>igmp-snooping</code>, the only multicast traffic that is allowed on the bridge port is the known multicast from the MDB table. |
-| **unknown-unicast-flood** (*yes \| no*; Default: **yes**) | Changes the unknown unicast flood option on the bridge port and only controls the egress traffic. When enabled, the bridge allows flooding unknown unicast packets to the specified bridge port, but when disabled, the bridge restricts unknown unicast traffic from being flooded to the specified bridge port. <br/> If a MAC address is not learned in the host table, then the traffic is considered unknown unicast traffic and will be flooded to all ports. MAC address is learned as soon as a packet on a bridge port is received and the source MAC address is added to the bridge host table. Since it is required for the bridge to receive at least one packet on the bridge port to learn the MAC address, it is recommended to use static bridge host entries to avoid packets being dropped until the MAC address has been learned. |
+| **auto-isolate** (*yes \| no*；默认：**no**) | 启用后，如果未收到来自相邻网桥的 BPDU，则阻止端口从丢弃状态进入转发状态。仅在收到 BPDU 时，端口才变为转发状态。仅当 `protocol-mode` 设置为 `rstp` 或 `mstp` 且 `edge` 设置为 `no` 时，该属性才生效。 |
+| **bpdu-guard** (*yes \| no*；默认：**no**) | 在端口上启用或禁用 BPDU Guard 功能。如果端口收到 BPDU，该功能会将端口置于禁用角色，并要求手动禁用和启用端口。应使用该功能防止网桥遭受与 BPDU 相关的攻击。当 `protocol-mode` 设置为 `none` 时，该属性不生效。 |
+| **bridge** (*name*；默认：**none**) | 对应接口归属的网桥接口。 |
+| **broadcast-flood** (*yes \| no*；默认：**yes**) | 启用时，网桥将广播流量泛洪至所有网桥出口端口。禁用时，网桥在出口端口丢弃广播流量。可用于过滤出口端口上的所有广播流量。广播流量是指目标 MAC 地址为 **FF:FF:FF:FF:FF:FF** 的流量。此类流量对 DHCP、ARP、NDP、BOOTP（Netinstall）等多种协议至关重要。该选项不会限制发往 CPU 的流量泛洪。 |
+| **edge** (*auto \| no \| no-discover \| yes \| yes-discover*；默认：**auto**) | 将端口设置为边缘端口或非边缘端口，或启用边缘端口发现。边缘端口连接至未连接其他网桥的 LAN。边缘端口在 STP 中跳过学习和侦听状态，并直接进入转发状态。这可缩短 STP 初始化时间。如果端口配置为发现边缘端口，一旦网桥检测到边缘端口收到 BPDU，该端口即成为非边缘端口。当 <code>protocol-mode</code> 设置为 <code>none</code> 时，该属性不生效。<ul><li><span className="ros-icon-success"><code>no</code></span> - 禁用发现的非边缘端口。参与 STP 的学习和侦听状态。在与连接的网桥交换 BPDU 并达成一致之前，不会进入转发状态。如果未收到 BPDU，端口可能无限期保持非转发状态。</li><li><span className="ros-icon-success"><code>no-discover</code></span> - 启用发现的非边缘端口。参与 STP 的学习和侦听状态。如果未收到 BPDU，端口可成为边缘端口。</li><li><span className="ros-icon-success"><code>yes</code></span> - 未启用发现的边缘端口。直接进入转发状态。</li><li><span className="ros-icon-success"><code>yes-discover</code></span> - 启用发现的边缘端口。直接进入转发状态。</li><li><span className="ros-icon-success"><code>auto</code></span> - 与 <span className="ros-icon-success"><code>no-discover</code></span> 相同，但还会检测网桥端口是否为已禁用 bridge-mode 的 Wireless 接口。此类接口将自动设置为未启用发现的边缘端口。</li></ul> |
+| **fast-leave** (*yes \| no*；默认：**no**) | 在网桥端口上启用 IGMP/MLD 快速离开功能。收到 IGMP/MLD 离开消息时，网桥停止向该网桥端口转发组播流量。仅当 `igmp-snooping` 设置为 `yes` 时，该属性才生效。 |
+| **frame-types** (*admit-all \| admit-only-untagged-and-priority-tagged \| admit-only-vlan-tagged*；默认：**admit-all**) | 指定网桥端口上允许的入站帧类型。仅当 `vlan-filtering` 设置为 `yes` 时，该属性才生效。 |
+| **ingress-filtering** (*yes \| no*；默认：**yes**) | 启用或禁用 VLAN 入站过滤。该功能检查入站端口在网桥 VLAN 表中是否为所接收 VLAN ID 的成员。应与 `frame-types` 一起使用，以指定入站流量应为已标记还是未标记。仅当 `vlan-filtering` 设置为 `yes` 时，该属性才生效。自 RouterOS v7 起，该设置默认启用。 |
+| **learn** (*auto \| no \| yes*；默认：**auto**) | 更改网桥端口上的 MAC 学习行为<ul><li><span className="ros-icon-success"><code>yes</code></span> - 启用 MAC 学习</li><li><span className="ros-icon-success"><code>no</code></span> - 禁用 MAC 学习</li><li><span className="ros-icon-success"><code>auto</code></span> - 检测网桥端口是否为 Wireless 接口，并使用 Wireless 注册表代替 MAC 学习；如果 Wireless 接口设置为 <span className="ros-icon-success"><code>ap-bridge</code></span>、<span className="ros-icon-success"><code>bridge</code></span>、<span className="ros-icon-success"><code>wds-slave</code></span> 模式之一，且 Wireless 接口的网桥模式已禁用，则使用 Wireless 注册表。</li></ul> |
+| **multicast-router** (*disabled \| permanent \| temporary-query*；默认：**temporary-query**) | 组播路由器端口是连接组播路由器或查询器的端口。在该端口上发送未注册组播流和 IGMP/MLD 成员报告。该设置更改网桥端口的组播路由器状态。该属性可用于将 IGMP/MLD 成员报告发送至特定网桥端口，以进行后续组播路由或代理。仅当 <code>igmp-snooping</code> 设置为 <span className="ros-icon-success"><code>yes</code></span> 时，该属性才生效。<ul><li><span className="ros-icon-success"><code>disabled</code></span> - 网桥端口的组播路由器状态为禁用。无论连接到该端口的是什么，都不会向该网桥端口发送未注册组播和 IGMP/MLD 成员报告。</li><li><span className="ros-icon-success"><code>permanent</code></span> - 网桥端口的组播路由器状态为启用。无论连接到该端口的是什么，都向该网桥端口发送未注册组播和 IGMP/MLD 成员报告。</li><li><span className="ros-icon-success"><code>temporary-query</code></span> - 使用 IGMP/MLD 查询自动检测网桥端口的组播路由器状态。</li></ul> |
+| **horizon** (*integer 0..429496729*；默认：**none**) | 使用水平分割网桥功能防止网桥环路。为一组端口设置相同的值，以防止它们将数据发送至具有相同 horizon 值的端口。水平分割是软件功能，会禁用硬件卸载。 |
+| **hw** (*yes \| no*；默认：**yes**) | 允许在支持 HW 卸载的接口上启用或禁用[硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)。对于 [EoIP](/docs/virtual-private-networks/eoip) 或 [VLAN](/docs/vlan) 等软件接口，该设置会被忽略且不生效。某些网桥或端口功能可自动禁用 HW 卸载；使用 `print` 命令查看 “H” 标志是否处于活动状态。 |
+| **internal-path-cost** (*integer: 1..200000000*；默认： ) | 区域内 MSTI0 到该接口的路径成本。如果未手动配置，网桥会根据接口速率和 <code>port-cost-mode</code> 设置自动确定 internal-path-cost。要恢复自动确定并删除任何手动应用的值，只需在 <code>internal-path-cost</code> 属性前使用感叹号。仅当 <code>protocol-mode</code> 设置为 <code>mstp</code> 时，该属性才生效。<br/><code>/interface/bridge/port/set [find interface=sfp28-1] !internal-path-cost</code> 使用 <a href="/docs/bridging-and-switching#bridge-port-monitoring">端口监控</a> 查看已应用的 internal-path-cost。<br/> |
+| **interface** (*name*；默认：**none**) | 接口或接口列表的名称。 |
+| **path-cost** (*integer: 1..200000000*；默认： ) | 到该接口的路径成本。STP 和 RSTP 使用该成本确定最佳路径，MSTP 使用该成本确定区域间的最佳路径。如果未手动配置，网桥会根据接口速率和 <code>port-cost-mode</code> 设置自动确定 path-cost。要恢复自动确定并删除任何手动应用的值，只需在 <code>path-cost</code> 属性前使用感叹号。当 <code>protocol-mode</code> 设置为 <code>none</code> 时，该属性不生效。<br/><code>/interface/bridge/port/set [find interface=sfp28-1] !path-cost</code> 使用 <a href="/docs/bridging-and-switching#bridge-port-monitoring">端口监控</a> 查看已应用的 path-cost。<br/> |
+| **point-to-point** (*auto \| yes \| no*；默认：**auto**) | 指定网桥端口是否通过点到点链路连接至网桥，以在发生故障时更快收敛。将该属性设置为 `yes` 后，链路强制为点到点链路，并跳过检查机制；该机制检测并等待此单条链路上其他设备的 BPDU。将该属性设置为 `no` 表示预期链路会收到来自多个设备的 BPDU。将该属性设置为 `yes` 可显著改善 (R/M)STP 收敛时间。一般仅在链路可能连接其他设备时才将该属性设置为 `no`。这主要与 Wireless 介质和以太网集线器有关。如果以太网链路为全双工，`auto` 会启用点到点功能。当 `protocol-mode` 设置为 `none` 时，该属性不生效。 |
+| **priority** (*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*；默认：**0x80**) | 接口优先级。STP 使用该优先级确定根端口，MSTP 使用该优先级确定区域间的根端口。必须以 16（0x10）的步长设置。 |
+| **pvid** (*integer 1..4094*；默认：**1**) | 端口 VLAN ID（pvid）指定未标记入站流量所归属的 VLAN。仅当 `vlan-filtering` 设置为 `yes` 时，该属性才生效。 |
+| **restricted-role** (*yes \| no*；默认：**no**) | 在端口上启用或禁用受限角色。启用后，无论其最佳生成树优先级向量如何，都阻止端口成为 CIST 或任何 MSTI 的根端口。此类端口将被选为 Alternate Port（丢弃状态），并在持续收到更优 BPDU 时保持该状态。当不再检测到更优根路径时，端口将自动进入转发状态。网络管理员可启用该设置，防止外部网桥影响活动生成树；该功能也称为 root-guard 或 root-protection。仅当 `protocol-mode` 设置为 `stp`、`rstp` 或 `mstp` 时，该属性才生效（自 RouterOS v7.14 起支持 STP 和 RSTP）。 |
+| **restricted-tcn** (*yes \| no*；默认：**no**) | 在端口上启用或禁用拓扑变化通知（TCN）处理。启用后，端口不会将收到的拓扑变化通知传播至其他端口，并且端口自身引起的任何变化也不会向其他端口发送拓扑变化通知。该参数默认禁用。网络管理员可设置该参数，防止外部网桥导致本地网络中的 MAC 地址冲刷。仅当 `protocol-mode` 设置为 `stp`、`rstp` 或 `mstp` 时，该属性才生效（自 RouterOS v7.14 起支持 STP 和 RSTP）。 |
+| **tag-stacking** (*yes \| no*；默认：**no**) | 强制将所有数据包视为未标记数据包。无论入站端口上的数据包是否已有 VLAN 标记，都会为其添加另一个 VLAN 标记。数据包将标记为与 `pvid` 值匹配的 VLAN ID，并使用 `ether-type` 中指定的 EtherType。仅当 `vlan-filtering` 设置为 `yes` 时，该属性才生效。 |
+| **trusted** (*yes \| no*；默认：**no**) | 启用时，允许通过该端口将 DHCP 数据包转发至 DHCP Server。主要用于防止未经授权的服务器向用户提供恶意信息。仅当 `dhcp-snooping` 设置为 `yes` 时，该属性才生效。 |
+| **trusted-arp** (*yes \| no*；默认：**no**) | 启用时，到达该端口的 ARP 数据包在不与 DHCP snooping 绑定数据库进行校验的情况下转发。禁用时，将到达该端口的 ARP 数据包与 DHCP snooping 绑定数据库进行校验，并丢弃发送方 MAC–IP 对与绑定项不匹配的数据包。仅当 `arp-inspection` 设置为 `yes` 时，该属性才生效。 |
+| **trusted-dhcpv6** (*yes \| no*；默认：**no**) | 启用时，允许通过该端口将 DHCPv6 数据包转发至 DHCP Server。主要用于防止未经授权的服务器向用户提供恶意信息。仅当 `dhcpv6-snooping` 设置为 `yes` 时，该属性才生效。 |
+| **trusted-ra** (*yes \| no*；默认：**no**) | 指定是否允许端口转发 IPv6 Router Advertisement 消息；连接至合法路由器的端口设置为 **yes**，阻止未经授权来源的端口设置为 **no**。仅当 `ra-guard` 设置为 `yes` 时，该属性才生效。 |
+| **unknown-multicast-flood** (*yes \| no*；默认：**yes**) | 更改网桥端口的组播泛洪选项，且仅控制出口流量。启用时，网桥允许将组播数据包泛洪至指定网桥端口；禁用时，网桥限制将组播流量泛洪至指定网桥端口。该设置影响所有组播流量，包括非 IP、IPv4、IPv6 以及链路本地组播范围（例如 224.0.0.0/24 和 ff02::1）。<br/> 注意，当 <code>igmp-snooping</code> 启用且检测到 IGMP/MLD 查询器时，网桥将自动限制未知 IP 组播泛洪，因此 IGMP/MLD snooping 配置不强制要求该设置。<br/> 与 <code>igmp-snooping</code> 一起使用该设置时，网桥端口上唯一允许的组播流量是 MDB 表中的已知组播。 |
+| **unknown-unicast-flood** (*yes \| no*；默认：**yes**) | 更改网桥端口的未知单播泛洪选项，且仅控制出口流量。启用时，网桥允许将未知单播数据包泛洪至指定网桥端口；禁用时，网桥限制将未知单播流量泛洪至指定网桥端口。<br/> 如果主机表中未学习到某个 MAC 地址，则该流量被视为未知单播流量，并泛洪至所有端口。一旦收到网桥端口上的数据包，源 MAC 地址即被添加到网桥主机表，MAC 地址学习过程随即完成。由于网桥必须至少在网桥端口上收到一个数据包才能学习 MAC 地址，建议使用静态网桥主机项，避免在 MAC 地址学习完成前数据包被丢弃。 |
 
 :::info
-RouterOS can handle a maximum of 1024 bridged interfaces per bridge; this limit is fixed and cannot be modified. If you try to add more interfaces as bridge ports, it may lead to unpredictable behavior.
+RouterOS 每个网桥最多可处理 1024 个桥接接口；该上限是固定的，无法修改。如果尝试将更多接口添加为网桥端口，可能会导致不可预测的行为。
 :::
 
-### Example {#example-1}
+### 示例 {#example-1}
 
-This example demonstrates how to add Ethernet ports to an existing bridge interface to create a simple Layer 2 switching setup. By adding **ether1** and **ether2** to **bridge1**, these physical ports become part of a single switched network segment, allowing devices connected to either port to communicate with each other as if they were on the same LAN.
+此示例演示如何将以太网端口添加到现有网桥接口，以创建简单的二层交换配置。将 **ether1** 和 **ether2** 添加到 **bridge1** 后，这些物理端口便成为同一交换网段的一部分，连接到任一端口的设备可以像在同一 LAN 中一样相互通信。
 
-First, add each port to the bridge interface:
+首先，将各端口添加到网桥接口：
 
 ```ros
 [admin@MikroTik] /interface/bridge/port/add bridge=bridge1 interface=ether1
 [admin@MikroTik] /interface/bridge/port/add bridge=bridge1 interface=ether2
 ```
 
-Verify the configuration by displaying the bridge port table:
+通过显示网桥端口表来验证配置：
 
 ```ros
 [admin@MikroTik] /interface/bridge/port/print
@@ -344,11 +344,11 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
  1     ether2          bridge1      yes  200     0x80         10                 10       none
 ```
 
-The output confirms both ports are now bridged together. The **H** flag indicates that hardware offloading is active, meaning the switch chip is handling packet forwarding for optimal performance. Each port is assigned a default PVID (Port VLAN ID) of 100 and 200 respectively, and both use the standard STP priority of 0x80.
+输出结果确认两个端口现已桥接在一起。**H** 标志表示硬件卸载已启用，即由交换芯片负责转发数据包，以获得最佳性能。每个端口的默认 PVID（端口 VLAN ID）分别为 100 和 200，且均使用标准 STP 优先级 0x80。
 
-### Interface Lists
+### 接口列表 {#interface-lists}
 
-Starting with RouterOS v6.41, interface lists can be added as bridge ports and sorted. Interface lists simplify firewall rule configuration by grouping multiple interfaces together. The following example demonstrates how to add an interface list to a bridge:
+从 RouterOS v6.41 开始，接口列表可以作为网桥端口添加并进行排序。接口列表将多个接口分组，从而简化防火墙规则的配置。以下示例演示如何将接口列表添加到网桥：
 
 ```ros
 /interface/list
@@ -364,7 +364,7 @@ add bridge=bridge1 interface=LAN1
 add bridge=bridge1 interface=LAN2
 ```
 
-When interface lists are added to a bridge, the individual ports from those lists appear as dynamic ports entries:
+将接口列表添加到网桥后，列表中的各个端口会显示为动态端口条目：
 
 ```ros
 [admin@MikroTik] /interface/bridge/port> pr
@@ -378,7 +378,7 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
  5  D  ether4          bridge1      yes    1     0x80         10                 10       none
 ```
 
-The order in which interface lists appear can be rearranged using the `move` command. The second parameter specifies the position before which the selected interface list should be placed. The following example demonstrates how to sort interface lists:
+可以使用 `move` 命令重新排列接口列表的显示顺序。第二个参数指定所选接口列表应放置在其之前的位置。以下示例演示如何对接口列表进行排序：
 
 ```ros
 [admin@MikroTik] > /interface/bridge/port/move 3 0
@@ -394,16 +394,16 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 ```
 
 :::warning
-When using the `move` command, the second parameter represents the "before id" position, which determines where the selected interface list will be moved. If the first interface list is moved to the position of the second interface list, the command has no effect since the first list would already be positioned before the second list.
+使用 `move` 命令时，第二个参数表示“before id”位置，它决定了所选接口列表将被移动到何处。如果将第一个接口列表移动到第二个接口列表的位置，该命令不会产生任何效果，因为第一个列表本来就已经位于第二个列表之前。
 :::
 
-### Interface Lists in VLAN Table
+### VLAN 表中的接口列表 {#interface-lists-in-vlan-table}
 
-Starting from RouterOS version 7.17, you can use interface lists for the `tagged` and `untagged` properties in the bridge VLAN table. This enhancement allows for more flexible VLAN assignment to ports by simply modifying the interface list members, rather than updating each bridge VLAN entry individually.
+从 RouterOS 7.17 开始，网桥 VLAN 表中的 `tagged` 和 `untagged` 属性可以使用接口列表。该增强功能让 VLAN 到端口的分配更加灵活：只需修改接口列表成员，而无需逐一更新每个网桥 VLAN 条目。
 
-If different interface lists are specified for the `tagged` and `untagged` settings, and there is overlap between the interface members, the `untagged` list takes priority. You can check the current interface configuration using the `current-tagged` and `current-untagged` properties with the `print` command.
+如果为 `tagged` 和 `untagged` 指定了不同的接口列表，且接口成员之间存在重叠，则 `untagged` 列表优先。可以使用 `print` 命令，通过 `current-tagged` 和 `current-untagged` 属性查看当前接口配置。
 
-The following example demonstrates how new interfaces can be added to existing interface lists, automatically updating the bridge port and VLAN table without directly modifying settings in those menus:
+以下示例演示如何将新接口添加到现有接口列表，从而自动更新网桥端口和 VLAN 表，而无需直接修改这些菜单中的设置：
 
 ```ros
 /interface/list
@@ -484,44 +484,44 @@ Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
                        sfp-sfpplus2                    
 ```
 
-### Bridge Port Monitoring
+### 网桥端口监控 {#bridge-port-monitoring}
 
-To monitor the current status of bridge ports, use the `monitor` command.
+要监控网桥端口的当前状态，请使用 `monitor` 命令。
 
-**Sub-menu:** `/interface/bridge/port/monitor`
+**子菜单：** `/interface/bridge/port/monitor`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **actual-path-cost** (*integer: 1..200000000*) | Shows the actual port path-cost. Either manually applied or automatically determined based on the interface speed and the `port-cost-mode` setting. |
-| **declared-vlan-ids** (*integer 1..4094*) | VLANs declared by the interface via [MVRP Protocol](/docs/bridging-and-switching#mvrp). |
-| **designated-bridge-id** (*priority.MAC address*) | Shows the designated bridge identifier, as determined from the port's priority vector. |
-| **designated-cost** (*integer*) | Shows the designated root-path-cost, as determined from the port's priority vector. |
-| **designated-internal-cost** (*integer*) | Shows the designated internal-root-path-cost, as determined from the port's priority vector. |
-| **designated-message-age**(*time)* | Shows the designated message age, as determined from the port's priority vector. |
-| **designated-max-age** (*time)* | Shows the designated max age, as determined from the port's priority vector. The BPDU packet can pass as many bridges as specified in the `max-message-age` parameter. |
-| **designated-port-id** (*priority*.*integer*) | Shows the designated port identifier, as determined from the port's priority vector. |
-| **designated-remaining-hops** (*integer*) | Shows the designated remaining hops, as determined from the port's priority vector. Number of hops that a packet is allowed to traverse before reaching its destination. |
-| **discard-transitions** (*integer*) | Counter, registering how often port transitions into discarding state. |
-| **edge-port** (*yes \| no*) | Whether the port is an edge port or not. |
-| **edge-port-discovery** (*yes \| no*) | Whether the port is set to automatically detect edge ports. |
-| **external-fdb** (*yes \| no*) | Whether the registration table is used instead of a forwarding database. |
-| **forwarding** (*yes \| no*) | Shows if the port is not blocked by (R/M)STP. |
-| **forward-transitions** (*integer*) | Counter, registering how often port transitions into forwarding state |
-| **hw-offload-group** (*switchX*) | Switch chip used by the port. |
-| **interface** (*name*) | Interface name. |
-| **last-topology-change** (*time)* | Last topology change timer, records time since the last change. |
-| **learning** (*yes \| no*) | Shows whether the port is capable of learning MAC addresses. |
-| **multicast-router** (*yes \| no*) | Shows if a multicast router is detected on the port. Monitoring value appears only when `igmp-snooping` is enabled. |
-| **registered-vlan-ids** (*integer 1..4094*) | VLANs where the interface is registered via [MVRP Protocol](/docs/bridging-and-switching#mvrp). |
-| **port-id** (*priority*.*integer*) | In Spanning Tree Protocol each port has a unique Port Identifier. Priority[hex] + port number. |
-| **point-to-point-port** (*yes \| no*) | Whether the port is connected to a bridge port using full-duplex (yes) or half-duplex (no). |
-| **role** (*designated \| root-port \| alternate \| backup \| disabled*) | (R/M)STP algorithm assigned port role: <br/><ul><li><span className="ros-icon-success"><code>disabled-port</code></span> - disabled or inactive port.</li><li><span className="ros-icon-success"><code>root-port</code></span> - port that is facing towards the root bridge and has the best (lowest cost) path to the root bridge. Only one root port is elected per bridge (except the root bridge itself).</li><li><span className="ros-icon-success"><code>alternative-port</code></span> - port that is facing towards the root bridge, but is not going to forward traffic. Port provides a backup path to the root bridge if the current root port fails.</li><li><span className="ros-icon-success"><code>designated-port</code></span> - port that is facing away from the root bridge and forwards traffic away from the root bridge to downstream devices.</li><li><span className="ros-icon-success"><code>backup-port</code></span> - port that is facing away from the root bridge, but is going to forward traffic. Port that serves as a backup for a designated port on the same segment.</li></ul> In RouterOS, the <strong>role</strong> monitoring property displays RSTP roles, such as <code>alternate-port</code> and <code>backup-port</code>, even when STP mode is enabled. While this is technically incorrect, it does not affect the operation of STP. This is because STP treats all blocked ports the same, without differentiating their purpose (e.g., as potential backup paths). The displayed roles are simply a reflection of RSTP functionality and have no practical impact when STP is in use. See more details on <a href="/docs/bridging-and-switching/user-guides/spanning-tree-protocol#stp-and-rstp">STP and RSTP page</a>. |
-| **root-path-cost** (*integer*) | The total cost of the path to the root-bridge. |
-| **sending-rstp** (*yes \| no*) | Whether the port is using RSTP or MSTP BPDU types. A port will transit to STP type when RSTP/MSTP enabled port receives an STP BPDU. This setting **does not** indicate whether the BPDUs are actually sent. |
-| **status** (*in-bridge \| inactive*) | Port status:<ul><li><span className="ros-icon-success"><code>in-bridge</code></span> - port is enabled</li><li><span className="ros-icon-success"><code>inactive</code></span> - port is disabled.</li></ul> |
-| **tx-rx-bpdu** (*integer*) | Sent/received bpdu messages counter. |
-| **tx-rx-tc** (*integer*) | Topology change messages transmitted/received. |
-| **topology-changes** (*integer*) | Topology change counter. |
+| **actual-path-cost** (*integer: 1..200000000*) | 显示实际端口路径开销。该值可手动设置，也可根据接口速率和 `port-cost-mode` 设置自动确定。 |
+| **declared-vlan-ids** (*integer 1..4094*) | 接口通过 [MVRP Protocol](/docs/bridging-and-switching#mvrp) 声明的 VLAN。 |
+| **designated-bridge-id** (*priority.MAC address*) | 显示指定桥标识符，该值由端口的优先级向量确定。 |
+| **designated-cost** (*integer*) | 显示指定根路径开销，该值由端口的优先级向量确定。 |
+| **designated-internal-cost** (*integer*) | 显示指定内部根路径开销，该值由端口的优先级向量确定。 |
+| **designated-message-age**(*time)* | 显示指定消息年龄，该值由端口的优先级向量确定。 |
+| **designated-max-age** (*time)* | 显示指定最大年龄，该值由端口的优先级向量确定。BPDU 数据包可通过的网桥数量由 `max-message-age` 参数指定。 |
+| **designated-port-id** (*priority*.*integer*) | 显示指定端口标识符，该值由端口的优先级向量确定。 |
+| **designated-remaining-hops** (*integer*) | 显示指定剩余跳数，该值由端口的优先级向量确定。表示数据包在到达目的地之前允许经过的跳数。 |
+| **discard-transitions** (*integer*) | 计数器，记录端口进入丢弃状态的次数。 |
+| **edge-port** (*yes \| no*) | 端口是否为边缘端口。 |
+| **edge-port-discovery** (*yes \| no*) | 端口是否设置为自动检测边缘端口。 |
+| **external-fdb** (*yes \| no*) | 是否使用注册表代替转发数据库。 |
+| **forwarding** (*yes \| no*) | 显示端口是否未被 (R/M)STP 阻塞。 |
+| **forward-transitions** (*integer*) | 计数器，记录端口进入转发状态的次数。 |
+| **hw-offload-group** (*switchX*) | 端口使用的交换芯片。 |
+| **interface** (*name*) | 接口名称。 |
+| **last-topology-change** (*time)* | 最近拓扑变化计时器，记录自上次变化以来经过的时间。 |
+| **learning** (*yes \| no*) | 显示端口是否能够学习 MAC 地址。 |
+| **multicast-router** (*yes \| no*) | 显示端口上是否检测到组播路由器。仅当启用 `igmp-snooping` 时才显示该监控值。 |
+| **registered-vlan-ids** (*integer 1..4094*) | 接口通过 [MVRP Protocol](/docs/bridging-and-switching#mvrp) 注册的 VLAN。 |
+| **port-id** (*priority*.*integer*) | 在 Spanning Tree Protocol 中，每个端口都有唯一的端口标识符。优先级[十六进制] + 端口号。 |
+| **point-to-point-port** (*yes \| no*) | 端口是否以全双工（yes）或半双工（no）方式连接到网桥端口。 |
+| **role** (*designated \| root-port \| alternate \| backup \| disabled*) | (R/M)STP 算法分配的端口角色： <br/><ul><li><span className="ros-icon-success"><code>disabled-port</code></span> - 已禁用或未激活的端口。</li><li><span className="ros-icon-success"><code>root-port</code></span> - 朝向根桥且具有通往根桥的最佳（最低开销）路径的端口。每个网桥仅选举一个根端口（根桥本身除外）。</li><li><span className="ros-icon-success"><code>alternative-port</code></span> - 朝向根桥但不会转发流量的端口。如果当前根端口发生故障，该端口提供通往根桥的备用路径。</li><li><span className="ros-icon-success"><code>designated-port</code></span> - 背向根桥并将流量从根桥转发到下游设备的端口。</li><li><span className="ros-icon-success"><code>backup-port</code></span> - 背向根桥但会转发流量的端口。该端口在同一网段上作为指定端口的备用。</li></ul> 在 RouterOS 中，<strong>role</strong> 监控属性即使启用了 STP 模式也会显示 RSTP 角色，例如 <code>alternate-port</code> 和 <code>backup-port</code>。虽然这在技术上并不正确，但不会影响 STP 的运行。这是因为 STP 对所有阻塞端口的处理方式相同，不区分其用途（例如作为潜在的备用路径）。显示的角色只是 RSTP 功能的反映，在使用 STP 时没有实际影响。详情请参阅 <a href="/docs/bridging-and-switching/user-guides/spanning-tree-protocol#stp-and-rstp">STP 和 RSTP 页面</a>。 |
+| **root-path-cost** (*integer*) | 通往根桥的路径总开销。 |
+| **sending-rstp** (*yes \| no*) | 端口是否使用 RSTP 或 MSTP BPDU 类型。当启用了 RSTP/MSTP 的端口收到 STP BPDU 时，端口将转换为 STP 类型。此设置**并不**表示 BPDU 是否实际发送。 |
+| **status** (*in-bridge \| inactive*) | 端口状态：<ul><li><span className="ros-icon-success"><code>in-bridge</code></span> - 端口已启用</li><li><span className="ros-icon-success"><code>inactive</code></span> - 端口已禁用。</li></ul> |
+| **tx-rx-bpdu** (*integer*) | BPDU 消息发送/接收计数器。 |
+| **tx-rx-tc** (*integer*) | 已发送/接收的拓扑变化消息。 |
+| **topology-changes** (*integer*) | 拓扑变化计数器。 |
 
 ```ros
 [admin@MikroTik] /interface/bridge/port/monitor [find interface=ether1] 
@@ -554,28 +554,28 @@ To monitor the current status of bridge ports, use the `monitor` command.
         registered-vlan-ids: 1                       
 ```
 
-## Hosts Table
+## 主机表 {#hosts-table}
 
 ---
 
-The hosts table displays MAC addresses that have been learned on a bridge interface. This table also shows various flags that provide additional information about each host entry. Access the hosts table through the `/interface/bridge/host` submenu.
+主机表显示已在网桥接口上学习到的 MAC 地址。该表还显示各种标志，这些标志提供有关每个主机条目的附加信息。通过 `/interface/bridge/host` 子菜单访问主机表。
 
-**Sub-menu:** `/interface/bridge/host`
+**子菜单：** `/interface/bridge/host`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge** (*read-only: name*) | The bridge to which the host entry belongs |
-| **disabled** (*read-only: flag*) | Indicates whether the static host entry is disabled |
-| **dynamic** (*read-only: flag*) | Indicates whether the host was dynamically learned |
-| **external** (*read-only: flag*) | Indicates whether the host was learned from an external table, such as a switch chip or Wireless registration table. Static host entries added on hardware-offloaded bridge ports do not display this flag |
-| **invalid** (*read-only: flag*) | Indicates whether the host entry is invalid. This flag may appear for statically configured hosts on an interface that has been removed |
-| **local** (*read-only: flag*) | Indicates whether the host entry was created from the bridge itself, which displays all local interfaces |
-| **mac-address** (*read-only: MAC address*) | The MAC address of the host |
-| **on-interface** (*read-only: name*) | The bridge port to which the host is connected |
+| **bridge**（*只读：name*） | 主机条目所属的网桥 |
+| **disabled**（*只读：flag*） | 表示静态主机条目是否已禁用 |
+| **dynamic**（*只读：flag*） | 表示主机是否为动态学习 |
+| **external**（*只读：flag*） | 表示主机是否从外部表学习，例如交换芯片或 Wireless 注册表。在硬件卸载的桥接端口上添加的静态主机条目不显示此标志 |
+| **invalid**（*只读：flag*） | 表示主机条目是否无效。对于已移除接口上的静态配置主机，可能出现此标志 |
+| **local**（*只读：flag*） | 表示主机条目是否由网桥自身创建，这会显示所有本地接口 |
+| **mac-address**（*只读：MAC address*） | 主机的 MAC 地址 |
+| **on-interface**（*只读：name*） | 主机连接的桥接端口 |
 
-### Monitoring
+### 监控 {#monitoring}
 
-To view the active hosts table, use the `print` command. The table displays all MAC addresses that have been learned on the bridge interface, along with flags indicators and connection details.
+要查看活动主机表，请使用 `print` 命令。该表显示已在网桥接口上学习到的所有 MAC 地址，以及标志指示和连接详情。
 
 ```ros
 [admin@MikroTik] /interface/bridge/host/print
@@ -587,55 +587,55 @@ Flags: X - disabled, I - invalid, D - dynamic, L - local, E - external
 3   DL  CC:2D:E0:E4:B3:39      ether2                  bridge1
 ```
 
-The output shows:
+输出如下：
 
-- **D** flag: Dynamically learned MAC addresses
-- **DL** flag: Local interface MAC addresses (the bridge itself and its ports interfaces)
-- **VID**: VLAN ID associated with the host entry
-- **ON-INTERFACE**: The bridge port where the host was learned
-- **BRIDGE**: The bridge interface the host belongs to
+- **D** 标志：动态学习到的 MAC 地址
+- **DL** 标志：本地接口 MAC 地址（网桥本身及其端口接口）
+- **VID**：与主机条目关联的 VLAN ID
+- **ON-INTERFACE**：学习到该主机的网桥端口
+- **BRIDGE**：该主机所属的网桥接口
 
-### Static Entries
+### 静态条目 {#static-entries}
 
-The bridge host table supports static MAC address entries configuration. Static entries is useful in two primary scenarios: directing specific traffic through a designated port, and securing device resources by disabling dynamic MAC learning while relying solely on pre-configured static entries.
+网桥主机表支持静态 MAC 地址条目配置。静态条目适用于两个主要场景：将特定流量引导至指定端口，以及通过禁用动态 MAC 学习并仅依赖预配置的静态条目来保障设备资源安全。
 
-The following table lists all configurable parameters for static MAC address entries:
+下表列出了静态 MAC 地址条目的所有可配置参数：
 
-**Sub-menu:** `/interface/bridge/host`
+**子菜单：** `/interface/bridge/host`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge** (*name*; Default: **none**) | The bridge interface to which the MAC address is assigned. |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables the static MAC address entry. |
-| **interface** (*name*; Default: **none**) | Name of the interface where the MAC address traffic is forwarded. |
-| **mac-address** (*MAC address*; Default: ) | The MAC address to be added to the host table statically. |
-| **vid** (*integer: 1..4094*; Default: ) | VLAN ID associated with the static MAC address entry. |
+| **bridge**（*name*；默认值：**none**） | 该 MAC 地址分配到的网桥接口。 |
+| **disabled**（*yes \| no*；默认值：**no**） | 启用或禁用静态 MAC 地址条目。 |
+| **interface**（*name*；默认值：**none**） | 该 MAC 地址流量转发到的接口名称。 |
+| **mac-address**（*MAC address*；默认值：） | 要以静态方式添加到主机表的 MAC 地址。 |
+| **vid**（*integer: 1..4094*；默认值：） | 与该静态 MAC 地址条目关联的 VLAN ID。 |
 
-**Example:** To forward all traffic destined for MAC address **4C:5E:0C:4D:12:43** exclusively through **ether2**, use the following command:
+**示例：** 要将目标 MAC 地址为 **4C:5E:0C:4D:12:43** 的全部流量仅通过 **ether2** 转发，请使用以下命令：
 
 ```ros
 /interface/bridge/host
 add bridge=bridge1 interface=ether2 mac-address=4C:5E:0C:4D:12:43
 ```
 
-## Multicast Table
+## 组播表 {#multicast-table}
 
 ---
 
-The Multicast Table displays multicast group membership information learned through IGMP/MLD snooping. When IGMP/MLD snooping is enabled on a bridge, the device actively monitors IGMP/MLD network communications to build a Multicast Database (MDB) of active multicast groups and their subscribed ports members. The bridge then uses this information to intelligently forward multicast traffic only to ports where interested receivers devices are connected, rather than flooding all ports with multicast traffic.
+组播表显示通过 IGMP/MLD 监听学习到的组播组成员信息。在网桥上启用 IGMP/MLD 监听后，设备会主动监视 IGMP/MLD 网络通信，以构建由活动组播组及其订阅端口成员组成的组播数据库（MDB）。随后，网桥利用这些信息，将组播流量智能地仅转发到连接了感兴趣接收设备的端口，而不是把组播流量泛洪到所有端口。
 
-Note that packets addressed to link-local multicast groups 224.0.0.0/24 and ff02::1 are exceptions to this behavior - these addresses are always flooded to all ports and VLANs without restriction, as they are used for network protocol operations.
+请注意，发往链路本地组播组 224.0.0.0/24 和 ff02::1 的数据包是该行为的例外——这些地址始终无限制地泛洪到所有端口和 VLAN，因为它们用于网络协议操作。
 
-To view the current multicast database entries table, use the `print` command in the multicast database submenu.
+要查看当前多播数据库条目表，请在 multicast database 子菜单中执行 `print` 命令。
 
-**Sub-menu:** `/interface/bridge/mdb`
+**子菜单：** `/interface/bridge/mdb`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| <strong>bridge</strong> (<em>read-only: name</em>) | Shows the bridge interface the entry belongs to. |
-| <strong>group</strong> (*read-only:*ipv4 | ipv6 |
-| <strong>on-interface</strong> (<em>read-only: name</em>) | Shows the bridge ports which are subscribed to the multicast group. |
-| <strong>vid</strong> (<em>read-only: integer</em>) | Shows the VLAN ID for the multicast group, only applies when <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> is enabled. |
+| <strong>bridge</strong>（<em>只读：name</em>） | 显示该条目所属的网桥接口。 |
+| <strong>group</strong>（*只读：*ipv4 | ipv6 |
+| <strong>on-interface</strong>（<em>只读：name</em>） | 显示已加入该组播组的网桥端口。 |
+| <strong>vid</strong>（<em>只读：integer</em>） | 显示该组播组的 VLAN ID，仅当启用 <span className="ros-background-accent-green-bolder"><code>vlan-filtering</code></span> 时适用。 |
 
 ```ros
 [admin@MikroTik] /interface/bridge/mdb/print 
@@ -655,28 +655,28 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
                              ether4           
 ```
 
-### Static entries
+### 静态条目 {#static-entries-1}
 
-Since RouterOS version 7.7, it is possible to create static MDB entries for IPv4 and IPv6 multicast groups.
+自 RouterOS 7.7 版本起，可以为 IPv4 和 IPv6 组播组创建静态 MDB 条目。
 
-**Sub-menu:** `/interface/bridge/mdb`
+**子菜单：** `/interface/bridge/mdb`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **bridge** (*name*; Default: ) | The bridge interface to which the MDB entry is going to be assigned. |
-| **disabled** (*yes \| no*; Default: **no**) | Disables or enables the static MDB entry. |
-| **group** (*ipv4 \| ipv6 \| MAC address*; Default: ) | The IPv4, IPv6 or MAC multicast address. Static entries for link-local multicast groups 224.0.0.0/24 and ff02::1 cannot be created, as these packets are always flooded on all ports and VLANs. |
-| **interface** (*name*; Default: ) | The list of bridge ports to which the multicast group will be forwarded. |
-| **vid** (*integer: 1..4094*; Default: ) | The VLAN ID on which the MDB entry will be created only applies when `vlan-filtering` is enabled. When VLAN ID is not specified, the entry will work in shared-VLAN mode and dynamically apply to all defined VLAN IDs for particular ports. |
+| **bridge**（*name*；默认：） | 将分配该 MDB 条目的网桥接口。 |
+| **disabled**（*yes \| no*；默认：**no**） | 禁用或启用该静态 MDB 条目。 |
+| **group**（*ipv4 \| ipv6 \| MAC address*；默认：） | IPv4、IPv6 或 MAC 组播地址。无法为链路本地组播组 224.0.0.0/24 和 ff02::1 创建静态条目，因为这些数据包始终会在所有端口和 VLAN 上泛洪。 |
+| **interface**（*name*；默认：） | 组播组将被转发到的网桥端口列表。 |
+| **vid**（*integer: 1..4094*；默认：） | 创建 MDB 条目所用的 VLAN ID，仅在启用 `vlan-filtering` 时生效。未指定 VLAN ID 时，该条目将以共享 VLAN 模式工作，并动态应用于特定端口的所有已定义 VLAN ID。 |
 
-For example, to create a static MDB entry for multicast group 229.10.10.10 on ports ether2 and ether3 on VLAN 10, use the command below:
+例如，要在 VLAN 10 的端口 ether2 和 ether3 上为组播组 229.10.10.10 创建静态 MDB 条目，请使用以下命令：
 
 ```ros
 /interface/bridge/mdb
 add bridge=bridge1 group=229.10.10.10 interface=ether2,ether3 vid=10
 ```
 
-Verify the results with the `print` command:
+使用 `print` 命令验证结果：
 
 ```ros
 [admin@MikroTik] > /interface/bridge/mdb/print where group=229.10.10.10
@@ -686,7 +686,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
                       ether3   
 ```
 
-In case a certain IPv6 multicast group does not need to be snooped and it is desired for it to be flooded on all ports and VLANs, it is possible to create a static MDB entry on all VLANs and ports, including the bridge interface itself. Use the command below to create a static MDB entry for multicast group ff02::2 on all VLANs and ports (modify the `ports` setting for your particular setup):
+如果某个 IPv6 组播组不需要被侦听，并且希望将其泛洪到所有端口和 VLAN，则可以在所有 VLAN 和端口（包括网桥接口本身）上创建静态 MDB 条目。使用以下命令为组播组 ff02::2 在所有 VLAN 和端口上创建静态 MDB 条目（请根据实际环境修改 `ports` 设置）：
 
 ```ros
 /interface/bridge/mdb
@@ -711,24 +711,24 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
                    ether3     
 ```
 
-## Bridge Hardware Offloading
+## 网桥硬件卸载 {#bridge-hardware-offloading}
 
 ---
 
-It is possible to switch multiple ports together if a device has a built-in switch chip. While a bridge is a software feature that will consume CPU's resources, the bridge hardware offloading will allow you to use the built-in switch chip to forward packets at wire speed. This allows you to achieve higher throughput if configured correctly.
+如果设备带有内置交换芯片，就可以将多个端口组合在一起进行交换。网桥是一种会消耗 CPU 资源的软件功能，而网桥硬件卸载允许使用内置交换芯片以线速转发数据包。配置正确时，这有助于实现更高的吞吐量。
 
 ![HWoffloading_diagram](/img/8d426fcfc1794e99.webp)
 
-A packet that is received by one of the ports always passes through the switch logic first. Switch logic decides which ports the packet should be going to - usually based on the destination MAC address. Hardware-forwarded packets will not be visible to RouterOS (only statistics will show that a packet has passed through). This is because the packet was already processed by the switch chip and never reached the CPU.
+从某个端口接收到的数据包总是先经过交换逻辑。交换逻辑决定数据包应发往哪些端口，通常依据目的 MAC 地址。硬件转发的数据包在 RouterOS 中不可见（只有统计信息会显示数据包已通过）。这是因为数据包已由交换芯片处理，从未到达 CPU。
 
-Packets can be forwarded to the CPU via the switch CPU port for management access, routing, firewall rules, or traffic control. This requires configuration specific to your device and use case. Check the manual page for your specific device:
+数据包可通过交换机 CPU 端口转发到 CPU，用于管理访问、路由、防火墙规则或流量控制。这需要根据具体设备和应用场景进行配置。请查阅具体设备的手册页面：
 
 - [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)
 - [CRS1xx/2xx series switches](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)
 - [Non-CRS series switches](/docs/bridging-and-switching/switch-chip-features)
 
 :::danger
-Certain bridge and Ethernet port properties are directly related to switch chip settings. Changing such properties can trigger a **switch chip reset**, temporarily disabling all Ethernet ports. This must be taken into account whenever changing properties in production environments. Such properties include DHCP Snooping, IGMP Snooping, VLAN filtering, L2MTU, Flow Control, and others. The exact settings that can trigger a switch chip reset depend on the device's model.
+某些网桥和以太网端口属性与交换芯片设置直接相关。更改此类属性可能会触发 **交换芯片复位**，暂时禁用所有以太网端口。在生产环境中更改属性时，务必考虑这一点。此类属性包括 DHCP Snooping、IGMP Snooping、VLAN filtering、L2MTU、Flow Control 等。可触发交换芯片复位的具体设置取决于设备型号。
 :::
 
 :::warning

@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261214T233437Z-6d12a5",
- "started_at": "2026-12-14T23:34:37.564Z",
- "started_ms": 1797291277564,
+ "run_id": "20261215T000358Z-0301ad",
+ "started_at": "2026-12-15T00:03:58.504Z",
+ "started_ms": 1797293038504,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797292777564,
- "deadline": "2026-12-14T23:59:37.564Z",
+ "deadline_ms": 1797294538504,
+ "deadline": "2026-12-15T00:28:58.504Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-14T23:58:47.165Z",
- "stopped_ms": 1797292727165,
- "elapsed_ms": 1449601,
- "headroom_ms": 50399,
+ "finished_at": "2026-12-15T00:27:59.418Z",
+ "stopped_ms": 1797294479418,
+ "elapsed_ms": 1440914,
+ "headroom_ms": 59086,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "page_index": 42
+  "file_rel": "bridging-and-switching.md",
+  "page_index": 52
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
@@ -26,24 +26,24 @@
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/virtual-private-networks/openvpn.md",
   "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
@@ -51,26 +51,36 @@
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.25/cli-reference/interface/bridge/port/mst-override/monitor.md",
-  "docs-7.25/cli-reference/interface/bridge/port/mst-override.md",
-  "docs-7.25/cli-reference/interface/bridge/port.md",
-  "docs-7.25/cli-reference/interface/bridge/settings.md",
-  "docs-7.25/cli-reference/interface/bridge/vlan/mvrp.md",
-  "docs-7.25/cli-reference/interface/bridge/vlan.md",
-  "docs-7.25/cli-reference/interface/bridge.md",
+  "docs-7.25/cli-reference/interface/detect-internet.md",
+  "docs-7.25/cli-reference/interface/dot1x/client.md",
+  "docs-7.25/cli-reference/interface/dot1x/server/active.md",
+  "docs-7.25/cli-reference/interface/dot1x/server/state.md",
+  "docs-7.25/cli-reference/interface/dot1x/server.md",
+  "docs-7.25/cli-reference/interface/dot1x.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/interface/detect-internet/state.md",
-  "docs-7.25/bridging-and-switching.md",
-  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md"
+  "docs-7.25/cli-reference/interface/eoip.md",
+  "docs-7.25/cli-reference/interface/ethernet/blink.md",
+  "docs-7.25/cli-reference/interface/ethernet/cable-test.md",
+  "docs-7.25/cli-reference/interface/ethernet/monitor.md",
+  "docs-7.25/cli-reference/interface/ethernet/poe/monitor.md",
+  "docs-7.25/cli-reference/interface/ethernet/poe/power-cycle.md",
+  "docs-7.25/cli-reference/interface/ethernet/poe/settings.md",
+  "docs-7.25/cli-reference/interface/ethernet/poe.md",
+  "docs-7.25/cli-reference/interface/ethernet/pon.md",
+  "docs-7.25/cli-reference/interface/ethernet/reset-counters.md",
+  "docs-7.25/cli-reference/interface/ethernet/reset-mac-address.md",
+  "docs-7.25/cli-reference/interface/eoipv6.md",
+  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
+  "docs-7.25/bridging-and-switching.md"
  ],
- "completed_pages": 42,
+ "completed_pages": 52,
  "pending": {
-  "blocks": 47782,
+  "blocks": 47699,
   "titles": 927,
   "labels": 221,
   "descriptions": 712,
-  "pages": 3191,
-  "units": 49642,
+  "pages": 3173,
+  "units": 49559,
   "bySection": {
    "docs": {
     "blocks": 18749,
@@ -79,7 +89,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 14049,
+    "blocks": 13966,
     "titles": 233,
     "sidebar_labels": 219,
     "descriptions": 325
@@ -12239,153 +12249,9 @@
    {
     "section": "docs-7.25",
     "path": "bridging-and-switching.md",
-    "blocks": 282,
+    "blocks": 220,
     "title": true,
     "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/detect-internet.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/dot1x/client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/dot1x/server/active.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/dot1x/server/state.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/dot1x/server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/dot1x.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/eoip.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/eoipv6.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/cable-test.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/poe/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/poe/power-cycle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/poe/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/poe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/pon.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
     "description": false
    },
    {
@@ -25649,26 +25515,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 692,
-  "shard_entries": 17434,
-  "merged_entries": 17289
+  "shard_files": 697,
+  "shard_entries": 17508,
+  "merged_entries": 17362
  },
  "counts": {
-  "translated": 115,
-  "llm_translated": 5,
-  "tm_reused": 110,
+  "translated": 185,
+  "llm_translated": 6,
+  "tm_reused": 179,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261214T230304Z-138c00",
+  "run_id": "20261214T233437Z-6d12a5",
   "locale": "zh-Hans",
-  "started_at": "2026-12-14T23:03:04.497Z",
-  "finished_at": "2026-12-14T23:27:19.179Z",
+  "started_at": "2026-12-14T23:34:37.564Z",
+  "finished_at": "2026-12-14T23:58:47.165Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 123,
-  "tm_merged_entries": 17276
+  "translated": 115,
+  "tm_merged_entries": 17289
  }
 }
