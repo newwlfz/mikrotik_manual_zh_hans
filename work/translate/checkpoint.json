@@ -1,91 +1,98 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261216T021151Z-48862c",
- "started_at": "2026-12-16T02:11:51.270Z",
- "started_ms": 1797387111270,
+ "run_id": "20261216T024014Z-341615",
+ "started_at": "2026-12-16T02:40:14.729Z",
+ "started_ms": 1797388814729,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797388611270,
- "deadline": "2026-12-16T02:36:51.270Z",
+ "deadline_ms": 1797390314729,
+ "deadline": "2026-12-16T03:05:14.729Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-16T02:36:04.348Z",
- "stopped_ms": 1797388564348,
- "elapsed_ms": 1453078,
- "headroom_ms": 46922,
+ "finished_at": "2026-12-16T03:04:14.730Z",
+ "stopped_ms": 1797390254730,
+ "elapsed_ms": 1440001,
+ "headroom_ms": 59999,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "cli-reference/user/ssh-keys/private.md",
-  "page_index": 57
+  "file_rel": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
+  "page_index": 64
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/internet-of-things/bluetooth.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dhcp.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
-  "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
-  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/wireless/w60g.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.25/cli-reference/user-manager/router/reset-counters.md",
+  "docs-7.25/cli-reference/user-manager/router.md",
+  "docs-7.25/cli-reference/user-manager/session/close-session.md",
+  "docs-7.25/cli-reference/user-manager/session.md",
+  "docs-7.25/cli-reference/user-manager/user/add-batch-users.md",
+  "docs-7.25/cli-reference/user-manager/user/generate-voucher.md",
+  "docs-7.25/cli-reference/user-manager/user/group.md",
+  "docs-7.25/cli-reference/user-manager/user/monitor.md",
+  "docs-7.25/cli-reference/user-manager/user-profile/activate-user-profile.md",
+  "docs-7.25/cli-reference/user-manager/user-profile.md",
+  "docs-7.25/cli-reference/user-manager/user.md",
+  "docs-7.25/cli-reference/user-manager.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.25/cli-reference/user/aaa.md",
-  "docs-7.25/cli-reference/user/active.md",
+  "docs-7.25/cli-reference/zerotier/controller/member.md",
+  "docs-7.25/cli-reference/user.md",
+  "docs-7.25/cli-reference/zerotier/interface.md",
+  "docs-7.25/cli-reference/zerotier/peer/hint.md",
+  "docs-7.25/cli-reference/zerotier/peer.md",
+  "docs-7.25/cli-reference/zerotier/controller.md",
+  "docs-7.25/cli-reference/zerotier.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "docs-7.25/cli-reference/user/expire-password.md",
-  "docs-7.25/cli-reference/user/group.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "docs-7.25/cli-reference/user/settings.md",
-  "docs-7.25/cli-reference/user/ssh-keys/private/import.md",
-  "docs-7.25/cli-reference/user-manager/advanced.md",
-  "docs-7.25/cli-reference/user-manager/attribute.md",
-  "docs-7.25/cli-reference/user-manager/database/load.md",
-  "docs-7.25/cli-reference/user-manager/database/migrate-legacy-db.md",
-  "docs-7.25/cli-reference/user-manager/database/optimize-db.md",
-  "docs-7.25/cli-reference/user-manager/database/save.md",
-  "docs-7.25/cli-reference/user-manager/database.md",
-  "docs-7.25/cli-reference/user/ssh-keys/import.md",
-  "docs-7.25/cli-reference/user-manager/generate-report.md",
-  "docs-7.25/cli-reference/user-manager/monitor.md",
-  "docs-7.25/cli-reference/user-manager/payment.md",
-  "docs-7.25/cli-reference/user-manager/profile-limitation.md",
-  "docs-7.25/cli-reference/user-manager/profile.md",
-  "docs-7.25/cli-reference/user-manager/router/monitor.md",
-  "docs-7.25/cli-reference/user-manager/limitation.md",
-  "docs-7.25/cli-reference/user/ssh-keys.md",
-  "docs-7.25/cli-reference/user/ssh-keys/private.md"
+  "docs-7.25/cli-reference.md",
+  "docs-7.25/containers/user-guides/container-freeradius-server.md",
+  "docs-7.25/containers/apps/available-apps.md",
+  "docs-7.25/containers/user-guides/container-haproxy.md",
+  "docs-7.25/containers/user-guides/container-homeassistant.md",
+  "docs-7.25/containers/user-guides/container-matrix-synapse.md",
+  "docs-7.25/containers/user-guides/container-postgres.md",
+  "docs-7.25/containers/apps.md",
+  "docs-7.25/containers/user-guides/container-mosquitto-mqtt-server.md",
+  "docs-7.25/containers/user-guides/claire-homeassistant.md",
+  "docs-7.25/containers/user-guides/container-thingsboard-mqtt-http-server.md"
  ],
- "completed_pages": 57,
+ "completed_pages": 64,
  "pending": {
-  "blocks": 46296,
-  "titles": 926,
-  "labels": 220,
-  "descriptions": 712,
-  "pages": 2320,
-  "units": 48154,
+  "blocks": 45876,
+  "titles": 923,
+  "labels": 217,
+  "descriptions": 704,
+  "pages": 2295,
+  "units": 47720,
   "bySection": {
    "docs": {
     "blocks": 18784,
@@ -94,10 +101,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 12529,
-    "titles": 232,
-    "sidebar_labels": 218,
-    "descriptions": 325
+    "blocks": 12109,
+    "titles": 229,
+    "sidebar_labels": 215,
+    "descriptions": 317
    },
    "docs-7.24": {
     "blocks": 412,
@@ -12269,176 +12276,16 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/user-manager/router/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/router.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/session/close-session.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/session.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/user/add-batch-users.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/user/generate-voucher.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/user/group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/user/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/user-profile/activate-user-profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/user-profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/user.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/zerotier/controller/member.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/zerotier/controller.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/zerotier/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/zerotier/peer/hint.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/zerotier/peer.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/zerotier.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "containers/apps/available-apps.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "containers/apps.md",
-    "blocks": 101,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12446,63 +12293,23 @@
    {
     "section": "docs-7.25",
     "path": "containers/user-guides/claire-homeassistant.md",
-    "blocks": 31,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/user-guides/container-freeradius-server.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/user-guides/container-haproxy.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/user-guides/container-homeassistant.md",
-    "blocks": 34,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/user-guides/container-matrix-synapse.md",
-    "blocks": 58,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "containers/user-guides/container-mosquitto-mqtt-server.md",
-    "blocks": 71,
+    "blocks": 29,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/user-guides/container-postgres.md",
-    "blocks": 32,
-    "title": false,
-    "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
-    "blocks": 108,
+    "blocks": 94,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -18696,26 +18503,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 925,
-  "shard_entries": 18950,
-  "merged_entries": 18784
+  "shard_files": 932,
+  "shard_entries": 19338,
+  "merged_entries": 19167
  },
  "counts": {
-  "translated": 134,
-  "llm_translated": 11,
-  "tm_reused": 123,
-  "titles": 1,
-  "labels": 1,
+  "translated": 522,
+  "llm_translated": 96,
+  "tm_reused": 426,
+  "titles": 4,
+  "labels": 4,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261216T014139Z-49d0db",
+  "run_id": "20261216T021151Z-48862c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-16T01:41:39.741Z",
-  "finished_at": "2026-12-16T02:06:10.460Z",
+  "started_at": "2026-12-16T02:11:51.270Z",
+  "finished_at": "2026-12-16T02:36:04.348Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 109,
-  "tm_merged_entries": 18752
+  "translated": 134,
+  "tm_merged_entries": 18784
  }
 }
