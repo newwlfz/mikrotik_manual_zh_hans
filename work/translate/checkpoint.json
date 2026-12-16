@@ -1,27 +1,27 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261216T014139Z-49d0db",
- "started_at": "2026-12-16T01:41:39.741Z",
- "started_ms": 1797385299741,
+ "run_id": "20261216T021151Z-48862c",
+ "started_at": "2026-12-16T02:11:51.270Z",
+ "started_ms": 1797387111270,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797386799741,
- "deadline": "2026-12-16T02:06:39.741Z",
+ "deadline_ms": 1797388611270,
+ "deadline": "2026-12-16T02:36:51.270Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-16T02:06:10.460Z",
- "stopped_ms": 1797386770460,
- "elapsed_ms": 1470719,
- "headroom_ms": 29281,
+ "finished_at": "2026-12-16T02:36:04.348Z",
+ "stopped_ms": 1797388564348,
+ "elapsed_ms": 1453078,
+ "headroom_ms": 46922,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "page_index": 39
+  "file_rel": "cli-reference/user/ssh-keys/private.md",
+  "page_index": 57
  },
  "completed": [
-  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
@@ -29,12 +29,12 @@
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dhcp.md",
@@ -47,27 +47,45 @@
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/tool/traffic-monitor.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.25/cli-reference/tool/wol.md",
-  "docs-7.25/cli-reference/tr069-client.md",
-  "docs-7.25/cli-reference/undo.md",
-  "docs-7.25/cli-reference/tr069-client/reset-tr069-config.md",
+  "docs-7.25/cli-reference/user/aaa.md",
+  "docs-7.25/cli-reference/user/active.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md"
+  "docs-7.25/cli-reference/user/expire-password.md",
+  "docs-7.25/cli-reference/user/group.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
+  "docs-7.25/cli-reference/user/settings.md",
+  "docs-7.25/cli-reference/user/ssh-keys/private/import.md",
+  "docs-7.25/cli-reference/user-manager/advanced.md",
+  "docs-7.25/cli-reference/user-manager/attribute.md",
+  "docs-7.25/cli-reference/user-manager/database/load.md",
+  "docs-7.25/cli-reference/user-manager/database/migrate-legacy-db.md",
+  "docs-7.25/cli-reference/user-manager/database/optimize-db.md",
+  "docs-7.25/cli-reference/user-manager/database/save.md",
+  "docs-7.25/cli-reference/user-manager/database.md",
+  "docs-7.25/cli-reference/user/ssh-keys/import.md",
+  "docs-7.25/cli-reference/user-manager/generate-report.md",
+  "docs-7.25/cli-reference/user-manager/monitor.md",
+  "docs-7.25/cli-reference/user-manager/payment.md",
+  "docs-7.25/cli-reference/user-manager/profile-limitation.md",
+  "docs-7.25/cli-reference/user-manager/profile.md",
+  "docs-7.25/cli-reference/user-manager/router/monitor.md",
+  "docs-7.25/cli-reference/user-manager/limitation.md",
+  "docs-7.25/cli-reference/user/ssh-keys.md",
+  "docs-7.25/cli-reference/user/ssh-keys/private.md"
  ],
- "completed_pages": 39,
+ "completed_pages": 57,
  "pending": {
-  "blocks": 46328,
+  "blocks": 46296,
   "titles": 926,
   "labels": 220,
   "descriptions": 712,
-  "pages": 2343,
-  "units": 48186,
+  "pages": 2320,
+  "units": 48154,
   "bySection": {
    "docs": {
     "blocks": 18784,
@@ -76,7 +94,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 12561,
+    "blocks": 12529,
     "titles": 232,
     "sidebar_labels": 218,
     "descriptions": 325
@@ -12251,190 +12269,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/user/aaa.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user/active.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user/expire-password.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user/group.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user/settings.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user/ssh-keys/import.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user/ssh-keys/private/import.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user/ssh-keys/private.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user/ssh-keys.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/advanced.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/attribute.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/database/load.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/database/migrate-legacy-db.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/database/optimize-db.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/database/save.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/database.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/generate-report.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/limitation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/payment.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/profile-limitation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/profile.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/user-manager/router/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/user-manager/router/reset-counters.md",
     "blocks": 1,
     "title": false,
@@ -18862,26 +18696,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 919,
-  "shard_entries": 18916,
-  "merged_entries": 18752
+  "shard_files": 925,
+  "shard_entries": 18950,
+  "merged_entries": 18784
  },
  "counts": {
-  "translated": 109,
-  "llm_translated": 2,
-  "tm_reused": 107,
+  "translated": 134,
+  "llm_translated": 11,
+  "tm_reused": 123,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261216T011111Z-cf302a",
+  "run_id": "20261216T014139Z-49d0db",
   "locale": "zh-Hans",
-  "started_at": "2026-12-16T01:11:11.915Z",
-  "finished_at": "2026-12-16T01:35:20.359Z",
+  "started_at": "2026-12-16T01:41:39.741Z",
+  "finished_at": "2026-12-16T02:06:10.460Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 108,
-  "tm_merged_entries": 18745
+  "translated": 109,
+  "tm_merged_entries": 18752
  }
 }
