@@ -1,40 +1,40 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261216T011111Z-cf302a",
- "started_at": "2026-12-16T01:11:11.915Z",
- "started_ms": 1797383471915,
+ "run_id": "20261216T014139Z-49d0db",
+ "started_at": "2026-12-16T01:41:39.741Z",
+ "started_ms": 1797385299741,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797384971915,
- "deadline": "2026-12-16T01:36:11.915Z",
+ "deadline_ms": 1797386799741,
+ "deadline": "2026-12-16T02:06:39.741Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-16T01:35:20.359Z",
- "stopped_ms": 1797384920359,
- "elapsed_ms": 1448444,
- "headroom_ms": 51556,
+ "finished_at": "2026-12-16T02:06:10.460Z",
+ "stopped_ms": 1797386770460,
+ "elapsed_ms": 1470719,
+ "headroom_ms": 29281,
  "cursor": {
   "section": "docs-7.25",
   "file_rel": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "page_index": 40
+  "page_index": 39
  },
  "completed": [
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dhcp.md",
@@ -46,29 +46,28 @@
   "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-  "docs-7.24/wireless/w60g.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/wireless/w60g.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/tool/traffic-generator/stats/port.md",
+  "docs-7.25/cli-reference/tool/traffic-monitor.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.25/cli-reference/tool/traffic-generator/stats/stream.md",
-  "docs-7.25/cli-reference/tool/traffic-generator/stop.md",
-  "docs-7.25/cli-reference/tool/traffic-generator/stream.md",
-  "docs-7.25/cli-reference/tool/traffic-generator.md",
-  "docs-7.25/cli-reference/tool/traffic-generator/stats/raw.md",
+  "docs-7.25/cli-reference/tool/wol.md",
+  "docs-7.25/cli-reference/tr069-client.md",
+  "docs-7.25/cli-reference/undo.md",
+  "docs-7.25/cli-reference/tr069-client/reset-tr069-config.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md"
  ],
- "completed_pages": 40,
+ "completed_pages": 39,
  "pending": {
-  "blocks": 46335,
+  "blocks": 46328,
   "titles": 926,
   "labels": 220,
   "descriptions": 712,
-  "pages": 2348,
-  "units": 48193,
+  "pages": 2343,
+  "units": 48186,
   "bySection": {
    "docs": {
     "blocks": 18784,
@@ -77,7 +76,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 12568,
+    "blocks": 12561,
     "titles": 232,
     "sidebar_labels": 218,
     "descriptions": 325
@@ -12252,46 +12251,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/tool/traffic-monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/tool/wol.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/tr069-client/reset-tr069-config.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/tr069-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/undo.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/user/aaa.md",
     "blocks": 2,
     "title": false,
@@ -18903,26 +18862,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 917,
-  "shard_entries": 18909,
-  "merged_entries": 18745
+  "shard_files": 919,
+  "shard_entries": 18916,
+  "merged_entries": 18752
  },
  "counts": {
-  "translated": 108,
-  "llm_translated": 1,
+  "translated": 109,
+  "llm_translated": 2,
   "tm_reused": 107,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261216T004159Z-7f5a54",
+  "run_id": "20261216T011111Z-cf302a",
   "locale": "zh-Hans",
-  "started_at": "2026-12-16T00:41:59.750Z",
-  "finished_at": "2026-12-16T01:06:12.172Z",
+  "started_at": "2026-12-16T01:11:11.915Z",
+  "finished_at": "2026-12-16T01:35:20.359Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 126,
-  "tm_merged_entries": 18739
+  "translated": 108,
+  "tm_merged_entries": 18745
  }
 }
