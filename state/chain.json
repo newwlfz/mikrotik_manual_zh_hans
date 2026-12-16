@@ -1,33 +1,29 @@
 {
   "schema": 1,
-  "next_attempt": 1797463234459,
+  "next_attempt": 1797465211057,
   "pending": 43276,
   "halted": false,
   "consecutive_429": 1,
   "consecutive_stalls": 1,
   "last_dispatch": 0,
-  "updated_at": "2026-12-16T23:19:32.725Z",
+  "updated_at": "2026-12-16T23:43:31.057Z",
   "state_recovered": false,
-  "llm_error": "429",
-  "last_outcome": "rate_limited",
-  "preflight_failure": null,
-  "preflight_retryable": false,
+  "llm_error": null,
+  "last_outcome": "retryable",
+  "preflight_failure": "timeout",
+  "preflight_retryable": true,
   "quota": {
-    "observed_at": "2026-12-16T23:13:53.403Z",
+    "observed_at": "2026-12-16T23:42:33.384Z",
     "reset_epoch": null,
-    "retry_after_ms": 11000,
+    "retry_after_ms": 8000,
     "status": 429
   },
-  "llm_config": null,
+  "llm_config": {
+    "model": "subq-savant-1.4-free",
+    "base_url": "https://opencode.ai/inference/go/v1",
+    "timeout_ms": 120000
+  },
   "history": [
-    {
-      "at": "2026-12-16T00:41:05.599Z",
-      "pending": 48482,
-      "llm_error": null,
-      "next_attempt": 0,
-      "preflight_failure": null,
-      "outcome": "pass"
-    },
     {
       "at": "2026-12-16T01:10:07.560Z",
       "pending": 48458,
@@ -179,6 +175,14 @@
       "next_attempt": 1797463234459,
       "preflight_failure": null,
       "outcome": "rate_limited"
+    },
+    {
+      "at": "2026-12-16T23:43:31.057Z",
+      "pending": 43276,
+      "llm_error": null,
+      "next_attempt": 1797465211057,
+      "preflight_failure": "timeout",
+      "outcome": "retryable"
     }
   ]
 }
