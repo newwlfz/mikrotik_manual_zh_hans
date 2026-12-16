@@ -1,12 +1,12 @@
 ---
 title: "Torch"
-description: 'Torch shows the traffic that passes one interface right now, grouped into flows by address, protocol, port and DSCP, with the rate in each direction. Find the host that uses the bandwidth, watch one protocol or port, check VLAN tags and DSCP marking, see traffic that the firewall drops, and see which CPU handles it.'
+description: "Torch 显示当前通过一个接口的流量，按地址、协议、端口和 DSCP 分组为流，并显示每个方向的速率。找到占用带宽的主机，监控某个协议或端口，检查 VLAN 标签和 DSCP 标记，查看防火墙丢弃的流量，并查看哪个 CPU 处理该流量。"
 tags:
   - 'traffic-monitoring'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/torch
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T04:04:47.348Z"
+translated_at: "2026-12-16T04:34:40.398Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -93,7 +93,7 @@ VLAN-ID  MAC-PROTOCOL  IP-PROTOCOL  DSCP  SRC-ADDRESS   DST-ADDRESS   TX        
 
 第一行带有 VLAN 99 标签，并标记了 DSCP 46；第二行不带标签。`vlan-id=99` 或 `dscp=46` 仅显示匹配的流。在 VLAN 接口本身，数据帧已不带标签，因此该处不会出现 `VLAN-ID` 列。对于不带标签的设备，例如网桥端口上的电话，请监视网桥，并按该电话的地址过滤，例如 `src-address=192.168.88.30/32`。
 
-The DSCP value is part of a flow, so when the two directions of a conversation are marked differently, they show as two rows: one with only `RX` and one with only `TX`. Here the requests arrive with DSCP 46 and the answers leave with DSCP 0:
+DSCP 值是流的组成部分，因此当会话的两个方向标记不同时，会显示为两行：一行仅包含 `RX`，另一行仅包含 `TX`。本例中，请求到达时 DSCP 为 46，响应发出时 DSCP 为 0：
 
 ```ros
 /tool/torch ether1
@@ -106,11 +106,11 @@ ip            icmp            0  203.0.113.1  203.0.113.2  165.6kbps  0bps      
 ip            icmp           46  203.0.113.1  203.0.113.2  0bps       165.6kbps           0          50
 ```
 
-Torch does not show the VLAN priority (PCP) of the frames; use the [packet sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) to check it.
+Torch 不显示帧的 VLAN 优先级（PCP）；使用 [数据包嗅探器](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 查看。
 
-## See traffic that the firewall drops
+## 查看防火墙丢弃的流量 {#see-traffic-that-the-firewall-drops}
 
-Torch counts packets before the firewall, so it shows traffic that a firewall rule drops. In this example, a rule in the input chain drops the pings from 192.168.88.21:
+Torch 在防火墙之前统计数据包，因此会显示防火墙规则丢弃的流量。本例中，input 链中的一条规则会丢弃来自 192.168.88.21 的 Ping 请求：
 
 ```ros
 /tool/torch bridge src-address=192.168.88.21/32
@@ -122,11 +122,11 @@ MAC-PROTOCOL  IP-PROTOCOL  DSCP  SRC-ADDRESS    DST-ADDRESS   TX    RX         T
 ip            icmp            0  192.168.88.21  192.168.88.1  0bps  197.3kbps           0          48
 ```
 
-The requests arrive (`RX`), and the router sends nothing back (`TX` is 0). The same picture, with traffic in one direction only, also shows a connection whose replies take another path or never come, so check the counters of the rule itself to confirm that it drops the traffic: `/ip/firewall/filter/print stats` (see [Filter](/docs/firewall-and-quality-of-service/firewall/filter)).
+请求到达（`RX`），路由器未返回任何数据（`TX` 为 0）。仅单向有流量时出现相同现象，也可能是回复经另一路径返回或从未返回，因此请检查规则本身的计数器，确认该规则正在丢弃流量：`/ip/firewall/filter/print stats`（见 [Filter](/docs/firewall-and-quality-of-service/firewall/filter)）。
 
-## See which CPU handles the traffic
+## 查看哪个 CPU 处理流量 {#see-which-cpu-handles-the-traffic}
 
-On routers with several CPUs, `cpu=any` adds a `CPU` column, with one row for each CPU that handled packets of a flow. Use it to see whether one heavy flow keeps a single CPU busy:
+在具有多个 CPU 的路由器上，`cpu=any` 会添加 `CPU` 列，并为处理某条流的数据包的每个 CPU 显示一行。使用该列可查看单个大流量流是否使某个 CPU 持续繁忙：
 
 ```ros
 /tool/torch bridge cpu=any
@@ -141,22 +141,22 @@ CPU  MAC-PROTOCOL  IP-PROTOCOL  DSCP  SRC-ADDRESS    DST-ADDRESS   TX         RX
   3  ip            icmp            0  192.168.88.20  192.168.88.1  186.5kbps  0bps               23           0
 ```
 
-Here the router's pings to 192.168.88.20 leave from CPUs 0, 1 and 3, and the replies are received on CPU 0.
+此处路由器向 192.168.88.20 发送的 Ping 经 CPU 0、1 和 3 发出，回复在 CPU 0 上接收。
 
-## Technical details
+## 技术细节 {#technical-details}
 
 ### Fast path
 
-While Torch runs, the router turns IP fast path and FastTrack off for all traffic, not only on the watched interface. Both come back on when Torch stops.
+Torch 运行期间，路由器将对所有流量关闭 IP fast path 和 FastTrack，而不仅仅是被监控接口上的流量。Torch 停止后，两者将恢复启用。
 
-### Traffic that Torch does not see
+### Torch 无法查看的流量 {#traffic-that-torch-does-not-see}
 
-Torch sees the packets that reach the router's CPU on the watched interface:
+Torch 只能查看到达路由器 CPU 并经过被监控接口的数据包：
 
-- On a bridge with hardware offloading, the switch chip forwards traffic between ports without the CPU, so Torch does not see it. Unknown unicast, broadcast and some multicast traffic still reach the CPU and remain visible. See [Packet flow with hardware offloading and MAC learning](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#packet-flow-with-hardware-offloading-and-mac-learning).
-- With [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading), routed traffic that the switch chip forwards does not reach the CPU either.
-- Unicast traffic between wireless clients with client-to-client forwarding enabled is not visible to Torch.
+- 在启用硬件卸载的网桥上，交换芯片不经过 CPU 即可转发各端口之间的流量，因此 Torch 无法查看该流量。未知单播、广播及部分组播流量仍会到达 CPU，因此仍可查看。参阅 [硬件卸载与 MAC 学习时的数据包流向](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#packet-flow-with-hardware-offloading-and-mac-learning)。
+- 使用 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading) 时，交换芯片转发的路由流量同样不会到达 CPU。
+- 启用 client-to-client forwarding 后，无线客户端之间的单播流量对 Torch 不可见。
 
-Torch shows protocols and IP addresses, not MAC addresses. To find the MAC address of a host, see its lease in the [DHCP server](/docs/network-management/dhcp/server#leases).
+Torch 显示协议和 IP 地址，不显示 MAC 地址。要查找主机的 MAC 地址，请查看其在 [DHCP Server](/docs/network-management/dhcp/server#leases) 中的租约。
 
-For all parameters, see [`/tool/torch`](/docs/cli-reference/tool/torch) in the CLI reference.
+所有参数请参阅 CLI 参考中的 [`/tool/torch`](/docs/cli-reference/tool/torch)。

@@ -1,16 +1,17 @@
 ---
-title: "Log"
-description: 'RouterOS logs system events in topics; rules in /system/logging send them to memory, a disk, the console, a syslog server (UDP, TCP or TLS; syslog or CEF format), email or a script. Read the log with /log/print.'
+title: "日志"
+description: "RouterOS 按主题记录系统事件；/system/logging 中的规则将日志发送至内存、磁盘、控制台、syslog 服务器（UDP、TCP 或 TLS；syslog 或 CEF 格式）、电子邮件或脚本。使用 /log/print 查看日志。"
 tags:
   - 'logging'
   - 'syslog'
   - 'system-management'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/log
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T04:04:47.348Z"
+translated_at: "2026-12-16T04:34:40.398Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "日志"
 ---
 
 RouterOS 将事件写入系统日志：登录和登录失败、配置更改及更改者、接口的启用和停用、DHCP 租约、协议状态变化和错误。每条记录包含时间、一个或多个主题和一条消息，主题表明记录的来源和重要程度（例如 `dhcp,info` 或 `system,error,critical`）。
@@ -397,9 +398,9 @@ BSD 时间不包含年份和时区，因此服务器使用自身的时间。路�
 
 ## 技术细节 {#technical-details}
 
-### Message formats
+### 消息格式 {#message-formats}
 
-The same login failure, as the server receives it in each `remote-log-format` (with `syslog-time-format=bsd-syslog` and the identity `MikroTik`):
+服务器在每种 `remote-log-format` 下接收到的同一次登录失败记录（使用 `syslog-time-format=bsd-syslog`，标识为 `MikroTik`）：
 
 ```text
 system,error,critical login failure for user guest from 192.168.88.17 via ssh
@@ -407,20 +408,20 @@ system,error,critical login failure for user guest from 192.168.88.17 via ssh
 Oct  2 17:36:35 MikroTik CEF:0|MikroTik|hAP ax^2|7.25beta5|10|system,error,critical|High|dvchost=MikroTik dvc=192.168.88.36 msg=login failure for user guest from 192.168.88.17 via ssh app=ssh duser=guest outcome=failure src=192.168.88.17
 ```
 
-- The `syslog` format carries no tag field; the message follows the identity.
-- With `syslog-severity=auto`, the severity comes from the topics: `debug` 7, `info` 6, `warning` 4, `error` 3. An entry with both `error` and `critical`, as in the example, gets 3, so a server filter for severity `crit` misses login failures. The priority is the facility times 8 plus the severity: `daemon` (3) and `error` (3) give `<27>`.
-- The CEF header holds the board name, the RouterOS version, an event class number, the topics and a severity (`Low` for `info` and `debug`, `Medium` for `warning`, `High` for `error`). `dvchost` is the identity, `dvc` an address of the router, `msg` the message, and the extra fields of the entry follow. Firewall entries carry the chain, the log prefix, the interfaces, the addresses and the protocol. `=` and `\` in values are escaped as `\=` and `\\`. Each CEF message ends with `cef-event-delimiter` (`\r\n` by default).
+- `syslog` 格式无 tag 字段；消息紧接标识之后。
+- 当 `syslog-severity=auto` 时，严重程度根据主题确定：`debug` 为 7，`info` 为 6，`warning` 为 4，`error` 为 3。示例中同时包含 `error` 和 `critical` 的条目取值为 3，因此服务器按严重程度 `crit` 过滤时将漏掉登录失败记录。优先级计算方式为 facility 乘以 8 再加上严重程度：`daemon`（3）与 `error`（3）对应 `<27>`。
+- CEF 标头包含板名、RouterOS 版本、事件类编号、主题和严重程度（`info` 和 `debug` 对应 `Low`，`warning` 对应 `Medium`，`error` 对应 `High`）。`dvchost` 为标识，`dvc` 为路由器地址，`msg` 为消息，其后为条目的附加字段。防火墙条目包含链、日志前缀、接口、地址和协议。值中的 `=` 和 `\` 分别转义为 `\=` 和 `\\`。每条 CEF 消息以 `cef-event-delimiter` 结尾（默认为 `\r\n`）。
 
-### TCP and TLS
+### TCP 和 TLS {#tcp-and-tls}
 
-- UDP sends one datagram per entry. TCP and TLS keep one connection per server address and port, shared by all actions that send there.
-- While a TCP or TLS server is unreachable, the router keeps the entries in one buffer for all remote actions and retries the connection. The buffer is lost on reboot.
-- While the server is unreachable, up to 1000 entries wait in memory; when the buffer is full, newer entries are dropped.
-- CEF messages end with the delimiter; `default` and `syslog` messages follow each other in the stream without one.
-- `check-certificate=yes` checks the server certificate against the trusted certificates in `/certificate`, not the name in it. The router offers TLS 1.2.
+- UDP 每条日志条目发送一个数据报。TCP 和 TLS 按服务器地址和端口各保持一个连接，由所有向该地址发送的操作共享。
+- TCP 或 TLS 服务器不可达时，路由器将所有远程操作的日志条目保存在同一个缓冲区中，并重试连接。路由器重启后，缓冲区内容丢失。
+- 服务器不可达时，最多 1000 条条目保留在内存中；缓冲区已满时，丢弃较新的条目。
+- CEF 消息以定界符结尾；`default` 和 `syslog` 消息在数据流中连续发送，中间没有定界符。
+- `check-certificate=yes` 根据 `/certificate` 中受信任的证书校验服务器证书，而不校验证书中的名称。路由器提供 TLS 1.2。
 
-### Disk files
+### 磁盘文件 {#disk-files}
 
-Each line in the files starts with the date in its own format, `Oct/02/2026 16:49:36`, followed by the topics and the message. `/system/logging/action/clear` empties memory actions only; on a disk action, it fails with `cleanup not supported on this target`.
+每个文件的每一行均以其自身格式的日期 `Oct/02/2026 16:49:36` 开头，后接主题和消息。`/system/logging/action/clear` 仅清空内存操作；在磁盘操作上执行时失败，并返回 `cleanup not supported on this target`。
 
-For all parameters, see the [`/system/logging`](/docs/cli-reference/system/logging) and [`/system/logging/action`](/docs/cli-reference/system/logging/action) CLI reference, and [`/log`](/docs/cli-reference/log) for the entries.
+所有参数请参阅 [`/system/logging`](/docs/cli-reference/system/logging) 和 [`/system/logging/action`](/docs/cli-reference/system/logging/action) CLI 参考，日志条目请参阅 [`/log`](/docs/cli-reference/log)。

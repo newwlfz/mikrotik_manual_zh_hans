@@ -1,11 +1,11 @@
 ---
 title: "Traceroute"
-description: 'The RouterOS traceroute tool: list the routers on the path to a host, read the per-hop loss and round-trip statistics, find where a path breaks, loops or is filtered, and trace from a VRF or a chosen source address.'
+description: "RouterOS traceroute 工具：列出通往主机的路径上的路由器，读取每跳丢包和往返统计信息，定位路径中断、形成环路或被过滤的位置，并从 VRF 或指定的源地址进行跟踪。"
 tags:
   - 'traceroute'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/traceroute
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T04:04:47.348Z"
+translated_at: "2026-12-16T04:34:40.398Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -19,7 +19,7 @@ RouterOS 以 ICMP 回显请求作为探测，最远探测 30 跳。一轮完成�
 
 ## 追踪到主机的路径 {#trace-the-path-to-a-host}
 
-To trace the path to a server, with three rounds of probes:
+跟踪到服务器的路径，共进行三轮探测：
 
 ```ros
 /tool/traceroute 198.51.100.10 count=3
@@ -33,18 +33,18 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
 2  198.51.100.10  0%       3  0.5ms  0.5  0.5   0.5          0
 ```
 
-The packets pass two routers, 203.0.113.1 and 203.0.113.6, before they reach the server. The `#` column starts at 0, so row 0 is the first hop. The table updates in place after every round. The columns are:
+数据包经过 203.0.113.1 和 203.0.113.6 两台路由器后到达服务器。`#` 列从 0 开始，因此第 0 行是第一跳。每轮探测后，表格原位更新。各列说明如下：
 
-- `ADDRESS` - The address of the router that answered for this hop: the address it sends its answer from, usually the address of its interface towards you.
-- `LOSS` - The share of the probes to this hop that got no answer.
-- `SENT` - The number of probes sent to this hop.
-- `LAST`, `AVG`, `BEST`, `WORST` - The round-trip time of the last answer, and the average, shortest and longest round-trip time, in milliseconds. `LAST` shows `timeout` when the last probe got no answer.
-- `STD-DEV` - The standard deviation of the round-trip times, in milliseconds: how much they vary from round to round.
-- `STATUS` - Shown when a hop answers with an error instead of time exceeded, for example because a firewall rejects the traffic.
+- `ADDRESS` - 响应此跳的路由器地址：路由器发送响应时使用的地址，通常为其面向源端的接口地址。
+- `LOSS` - 此跳探测中未获得响应的探测占比。
+- `SENT` - 向此跳发送的探测数量。
+- `LAST`, `AVG`, `BEST`, `WORST` - 最后一次响应的往返时间，以及往返时间的平均值、最短值和最长值，单位为毫秒。当最后一次探测未获得响应时，`LAST` 显示 `timeout`。
+- `STD-DEV` - 往返时间的标准差，单位为毫秒：表示各轮次之间的变化幅度。
+- `STATUS` - 当某一跳以错误响应而非时间过期响应时显示此列，例如防火墙拒绝流量时。
 
-## Show host names
+## 显示主机名 {#show-host-names}
 
-With `use-dns=yes`, traceroute shows the host name of each hop instead of its address. The router looks the names up with reverse DNS queries through its own [DNS resolver](/docs/network-management/dns), so a hop without a reverse DNS record keeps its address. The destination can also be a host name:
+使用 `use-dns=yes` 时，traceroute 显示每一跳的主机名，而不是其地址。路由器通过其自身的 [DNS 解析器](/docs/network-management/dns) 发送反向 DNS 查询来查找名称，因此没有反向 DNS 记录的跳仍保留其地址。目标也可以是主机名：
 
 ```ros
 /tool/traceroute server.example.com count=3 use-dns=yes
@@ -58,13 +58,13 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
 2  server.example.com.     0%       3  0.6ms  0.6  0.5   0.7    0.1
 ```
 
-Names can show which network or location a router belongs to.
+名称可以显示路由器所属的网络或位置。
 
-## Find where the path breaks
+## 查找路径中断的位置 {#find-where-the-path-breaks}
 
-When a host does not answer, traceroute shows how far the packets get. Each of the following outputs shows one typical result.
+当主机不响应时，traceroute 显示数据包到达的距离。以下每个输出都显示一种典型结果。
 
-### Hops stop answering
+### 跳点停止响应 {#hops-stop-answering}
 
 ```ros
 /tool/traceroute 198.51.100.10 count=1 max-hops=4
@@ -79,11 +79,11 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
 3               100%     1  timeout
 ```
 
-The first router answers, and nothing after it does. The problem is after the last hop that answers: a link that is down, a missing route, a missing route back to your address (for example when you trace with `src-address` set to a LAN address that the remote network does not route back), or a firewall that drops the packets without an answer. Check the router 203.0.113.1: its route to the destination and the link to its next hop. Without `max-hops`, the trace continues with timeouts up to 30 hops.
+第一台路由器有响应，但其后无任何响应。问题位于最后一个有响应的跳点之后：链路中断、缺少路由、缺少返回您地址的路由（例如，跟踪时将 `src-address` 设置为远程网络不回程路由的 LAN 地址），或防火墙丢弃数据包且不回复。检查路由器 203.0.113.1：查看其到目的地的路由及其到下一跳的链路。未设置 `max-hops` 时，跟踪会持续显示超时，直至 30 跳为止。
 
-The same output appears when every router on the path answers but the destination itself drops ICMP echo requests: the rows after the last router stay empty. [Ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) the destination, or use [ARP ping](/docs/diagnostics-monitoring-and-troubleshooting/ping#find-a-host-that-does-not-answer-ping) when it is on a directly connected subnet.
+当路径中每台路由器均有响应，但目的地本身丢弃 ICMP echo 请求时，也会出现相同输出：最后一个路由器之后的行均为空。对目的地执行 [Ping](/docs/diagnostics-monitoring-and-troubleshooting/ping)，或在其位于直连子网时使用 [ARP ping](/docs/diagnostics-monitoring-and-troubleshooting/ping#find-a-host-that-does-not-answer-ping)。
 
-### A router rejects the traffic
+### 路由器拒绝流量 {#a-router-rejects-the-traffic}
 
 ```ros
 /tool/traceroute 198.51.100.10 count=1
@@ -97,9 +97,9 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV, STATUS
 2               0%       0  0ms
 ```
 
-The router 203.0.113.1 answers the second probe with an error instead of forwarding it, and the trace ends there; the empty row after it is the hop the probes did not reach. `host unreachable from 203.0.113.1` means that the router cannot deliver the packet to the host; a firewall rule that rejects packets with `reject-with=icmp-host-unreachable` gives the same answer. `network unreachable from 203.0.113.1` means that the router has no route to the destination network, or that a firewall rule rejects the packet with the default `reject` action. `packet filtered from 203.0.113.1` means that a firewall on the router rejects the packet as administratively prohibited (`reject-with=icmp-admin-prohibited`); [ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) shows the same answer as `admin prohibited`.
+路由器 203.0.113.1 对第二个探测返回错误响应，而不是转发数据包，跟踪至此结束；其后的空行表示探测未到达的跳数。`host unreachable from 203.0.113.1` 表示路由器无法将数据包投递到主机；防火墙规则以 `reject-with=icmp-host-unreachable` 拒绝数据包时返回相同响应。`network unreachable from 203.0.113.1` 表示路由器没有到目标网络的路由，或防火墙规则以默认 `reject` 动作拒绝数据包。`packet filtered from 203.0.113.1` 表示路由器上的防火墙以“管理禁止”方式拒绝数据包（`reject-with=icmp-admin-prohibited`）；[ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) 显示相同响应 `admin prohibited`。
 
-### The same routers repeat
+### 同一路由器重复出现 {#the-same-routers-repeat}
 
 ```ros
 /tool/traceroute 198.51.100.10 count=1 max-hops=8
@@ -118,11 +118,11 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
 7  203.0.113.6  0%       1  0.8ms  0.8  0.8   0.8          0
 ```
 
-Two routers alternate: a routing loop. Each of them routes the destination to the other, so the packets go back and forth until their TTL runs out. Check the routes to the destination on both routers. A [ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) to the destination then reports `TTL exceeded` from one of the routers instead of a reply.
+两台路由器交替转发，形成路由环路。每台路由器都将目标路由指向另一台路由器，数据包来回转发，直至 TTL 耗尽。检查两台路由器上到目标的路由。向目标执行 [ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) 时，返回其中一台路由器发出的 `TTL exceeded`，而不是回复。
 
-The router 203.0.113.1 receives the looping packets from 203.0.113.6 on a different interface than the probes that come from you, but it answers every time from its address towards you.
+路由器 203.0.113.1 从 203.0.113.6 接收环路数据包的接口，与接收你的探测的接口不同，但每次都从自身地址向你返回响应。
 
-### One hop shows loss, later hops do not
+### 某一跳显示丢包，后续各跳未丢包 {#one-hop-shows-loss-later-hops-do-not}
 
 ```ros
 /tool/traceroute 198.51.100.10 count=10
@@ -136,15 +136,15 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
 2  198.51.100.10  0%      10  0.8ms    0.8  0.5   0.8    0.1
 ```
 
-The router 203.0.113.6 answered only one probe of ten, but every probe to the server, which passes through the same router, got an answer. Many routers limit how often they send time exceeded messages, or give them a low priority, so loss that does not continue to the later hops is not packet loss on the path. Real packet loss starts at one hop and shows on every hop after it. A router that never sends time exceeded messages shows as a hop with 100% loss and no address between hops that answer.
+路由器 203.0.113.6 在 10 个探测请求中仅响应 1 个，但发送到服务器的每个探测请求（路径经同一路由器）均收到响应。许多路由器限制发送超时消息的频率，或为其设置较低优先级，因此，未持续到后续各跳的丢包并非路径中的数据包丢失。真实的数据包丢失从某一跳开始，并出现在其后的每一跳。从不发送超时消息的路由器显示为丢包率 100% 的一跳，其前后有响应的跳之间没有地址。
 
-### Round-trip times grow
+### 往返时延增大 {#round-trip-times-grow}
 
-The round-trip time of a hop includes the way back from that router to you. A time that rises at one hop and stays higher at every later hop points to a slow, long or congested link before that hop. A high time or a large `STD-DEV` at one hop only, with normal times after it, means that this router is slow to answer, not that traffic through it is slow.
+某一跳的往返时延包含从该路由器返回的路径时延。若时延在某一跳升高，并在后续每一跳均保持较高水平，则表明该跳之前的链路速度慢、距离长或存在拥塞。若仅某一跳的时延较高或 `STD-DEV` 较大，且其后时延正常，则表明该路由器响应较慢，并非经过该路由器的流量较慢。
 
-## Find the hop with the smaller MTU
+## 查找 MTU 较小的一跳 {#find-the-hop-with-the-smaller-mtu}
 
-With `do-not-fragment` and a large `size`, the probes cannot be fragmented, and the router that must forward them over a link with a smaller MTU answers with an error instead:
+当设置 `do-not-fragment` 且 `size` 较大时，探测数据包无法分片；需经 MTU 较小的链路转发这些数据包的路由器将返回错误：
 
 ```ros
 /tool/traceroute 198.51.100.10 size=1500 do-not-fragment count=1
@@ -159,27 +159,27 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV, STATUS
 3               0%       0  0ms
 ```
 
-The router 203.0.113.6 has the smaller link. To find the MTU of the path, see [Find the path MTU](/docs/diagnostics-monitoring-and-troubleshooting/ping#find-the-path-mtu) on the ping page.
+路由器 203.0.113.6 的链路 MTU 较小。查找路径的 MTU，请参阅 ping 页面中的 [查找路径 MTU](/docs/diagnostics-monitoring-and-troubleshooting/ping#find-the-path-mtu)。
 
-## Trace from a VRF or a specific source
+## 从 VRF 或指定源地址跟踪 {#trace-from-a-vrf-or-a-specific-source}
 
-By default, traceroute sends the probes by the main routing table, from the address of the outgoing interface. On a provider router, a customer's network is often in a [VRF](/docs/user-guides/routing-and-networking-protocols/vrf); `vrf` traces the path the customer's traffic takes:
+默认情况下，Traceroute 通过主路由表，从出口接口的地址发送探测包。在运营商路由器上，客户网络通常位于 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 中；`vrf` 可跟踪客户流量的路径：
 
 ```ros
 /tool/traceroute 198.51.100.10 vrf=customer1
 ```
 
-`vrf` accepts only VRFs. A routing table created for policy routing is not a VRF, and the command refuses it.
+`vrf` 仅接受 VRF。为策略路由创建的路由表不是 VRF，该命令会拒绝该路由表。
 
-To trace the path as traffic from a particular network sees it, for example from the LAN address instead of the WAN address, set the source address of the probes. [Routing rules](/docs/user-guides/routing-and-networking-protocols/policy-routing) that match the source address apply to the probes too, so `src-address` also traces the path of a policy-routing table:
+若要跟踪特定网络流量所看到的路径，例如从 LAN 地址而非 WAN 地址发送，请设置探测包的源地址。与源地址匹配的[路由规则](/docs/user-guides/routing-and-networking-protocols/policy-routing)同样适用于探测包，因此 `src-address` 也可跟踪策略路由表的路径：
 
 ```ros
 /tool/traceroute 198.51.100.10 src-address=192.168.88.1
 ```
 
-`interface` sends the probes out of one interface. When no route through that interface covers the destination, the router treats the destination as directly connected there and sends ARP requests for it, so the trace only times out.
+`interface` 通过某个接口发送探测包。当不存在经该接口到达目标的路由时，路由器将目标视为该接口上的直连目标，并为该目标发送 ARP 请求，因此跟踪只会超时。
 
-## Technical details
+## 技术细节 {#technical-details}
 
 ### Probes
 
@@ -188,8 +188,8 @@ To trace the path as traffic from a particular network sees it, for example from
 - A round ends when the destination answers, when a router answers with a destination unreachable message, or after `max-hops` probes, 30 by default. The next round starts when the round is done, at the earliest one second after the previous round started.
 - With `protocol=udp`, the probes are UDP datagrams to `port`, 33434 by default. The destination port is the same for every probe; the source port changes from hop to hop. The destination answers with an ICMP port unreachable message instead of an echo reply.
 
-### Host names in WinBox and WebFig
+### WinBox 和 WebFig 中的主机名 {#host-names-in-winbox-and-webfig}
 
-When you enter a host name in Tools > Traceroute in WinBox 4 or in WebFig, the router resolves the name with its own [DNS resolver](/docs/network-management/dns). WinBox 3 resolves the name on the computer it runs on.
+在 WinBox 4 或 WebFig 的 Tools > Traceroute 中输入主机名时，路由器使用自身的 [DNS 解析器](/docs/network-management/dns) 解析该名称。WinBox 3 在运行所在计算机上解析该名称。
 
-For all parameters, see [`/tool/traceroute`](/docs/cli-reference/tool/traceroute) in the CLI reference.
+有关所有参数，请参阅 CLI 参考中的 [`/tool/traceroute`](/docs/cli-reference/tool/traceroute)。

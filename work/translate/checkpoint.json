@@ -1,77 +1,91 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261216T040448Z-2b2301",
- "started_at": "2026-12-16T04:04:48.080Z",
- "started_ms": 1797393888080,
+ "run_id": "20261216T043440Z-0bd0f0",
+ "started_at": "2026-12-16T04:34:40.990Z",
+ "started_ms": 1797395680990,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797395388080,
- "deadline": "2026-12-16T04:29:48.080Z",
+ "deadline_ms": 1797397180990,
+ "deadline": "2026-12-16T04:59:40.990Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-16T04:28:48.081Z",
- "stopped_ms": 1797395328081,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-16T04:58:58.127Z",
+ "stopped_ms": 1797397138127,
+ "elapsed_ms": 1457137,
+ "headroom_ms": 42863,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "diagnostics-monitoring-and-troubleshooting/log.md",
-  "page_index": 43
+  "file_rel": "firewall-and-quality-of-service/nat-pmp.md",
+  "page_index": 57
  },
  "completed": [
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/bluetooth.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/dns.md",
-  "docs-7.24/network-management/cloud.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-  "docs-7.24/wireless/w60g.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.24/wireless/w60g.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.25/developer-guides/scripting.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
+  "docs-7.25/developer-guides/scripting.md",
   "docs-7.25/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/log.md",
   "docs-7.25/containers/apps/available-apps.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/ping.md",
   "docs-7.25/diagnostics-monitoring-and-troubleshooting/speed-test.md",
   "docs-7.25/diagnostics-monitoring-and-troubleshooting/torch.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/traffic-flow.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting.md",
+  "docs-7.25/firewall-and-quality-of-service/connection-tracking.md",
+  "docs-7.25/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
+  "docs-7.25/firewall-and-quality-of-service/firewall/filter.md",
+  "docs-7.25/firewall-and-quality-of-service/firewall/layer7.md",
+  "docs-7.25/firewall-and-quality-of-service/firewall/mangle.md",
+  "docs-7.25/firewall-and-quality-of-service/firewall/nat.md",
+  "docs-7.25/firewall-and-quality-of-service/firewall.md",
+  "docs-7.25/firewall-and-quality-of-service/kid-control.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/watchdog.md",
+  "docs-7.25/firewall-and-quality-of-service/packet-flow-in-routeros.md",
+  "docs-7.25/firewall-and-quality-of-service/firewall/address-lists.md",
   "docs-7.25/diagnostics-monitoring-and-troubleshooting/traceroute.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/log.md"
+  "docs-7.25/firewall-and-quality-of-service/nat-pmp.md"
  ],
- "completed_pages": 43,
+ "completed_pages": 57,
  "pending": {
-  "blocks": 44521,
-  "titles": 902,
-  "labels": 195,
-  "descriptions": 675,
-  "pages": 2267,
-  "units": 46293,
+  "blocks": 43942,
+  "titles": 891,
+  "labels": 184,
+  "descriptions": 657,
+  "pages": 2251,
+  "units": 45674,
   "bySection": {
    "docs": {
     "blocks": 18784,
@@ -80,10 +94,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 10754,
-    "titles": 208,
-    "sidebar_labels": 193,
-    "descriptions": 288
+    "blocks": 10175,
+    "titles": 197,
+    "sidebar_labels": 182,
+    "descriptions": 270
    },
    "docs-7.24": {
     "blocks": 412,
@@ -12271,14 +12285,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/log.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/snmp.md",
     "blocks": 1,
     "title": false,
@@ -12287,154 +12293,34 @@
    },
    {
     "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/speed-test.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/torch.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/traceroute.md",
-    "blocks": 33,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/traffic-flow.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
-    "blocks": 65,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/watchdog.md",
-    "blocks": 25,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "firewall-and-quality-of-service/connection-tracking.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/firewall/address-lists.md",
-    "blocks": 43,
+    "blocks": 23,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "firewall-and-quality-of-service/firewall/filter.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "firewall-and-quality-of-service/firewall/layer7.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "firewall-and-quality-of-service/firewall/mangle.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "firewall-and-quality-of-service/firewall/nat.md",
-    "blocks": 59,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "firewall-and-quality-of-service/firewall.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "firewall-and-quality-of-service/kid-control.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "firewall-and-quality-of-service/nat-pmp.md",
-    "blocks": 15,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
-    "blocks": 117,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
@@ -18258,26 +18144,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 946,
-  "shard_entries": 20639,
-  "merged_entries": 20458
+  "shard_files": 952,
+  "shard_entries": 21199,
+  "merged_entries": 21008
  },
  "counts": {
-  "translated": 220,
-  "llm_translated": 110,
-  "tm_reused": 110,
-  "titles": 2,
-  "labels": 2,
+  "translated": 681,
+  "llm_translated": 122,
+  "tm_reused": 559,
+  "titles": 12,
+  "labels": 12,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261216T033619Z-a58ddd",
+  "run_id": "20261216T040448Z-2b2301",
   "locale": "zh-Hans",
-  "started_at": "2026-12-16T03:36:19.889Z",
-  "finished_at": "2026-12-16T04:00:38.476Z",
+  "started_at": "2026-12-16T04:04:48.080Z",
+  "finished_at": "2026-12-16T04:28:48.081Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 581,
-  "tm_merged_entries": 20346
+  "translated": 220,
+  "tm_merged_entries": 20458
  }
 }
