@@ -1,16 +1,17 @@
 ---
-title: "Default configurations"
-description: 'This page describes default configurations for various MikroTik RouterOS devices, including CPE routers, LTE CPE AP routers, and other interface types. It outlines specific settings for each configuration type, such as WAN/LAN interfaces, firewall rules, and DHCP configurations.'
+title: "默认配置"
+description: "本页介绍各种 MikroTik RouterOS 设备的默认配置，包括 CPE 路由器、LTE CPE AP 路由器和其他接口类型。文中概述了每种配置类型的具体设置，例如 WAN/LAN 接口、防火墙规则和 DHCP 配置。"
 tags:
   - 'cpe-router'
   - 'ap-router'
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:57:27.900Z"
+translated_at: "2026-12-16T07:26:45.393Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "默认配置"
 ---
 
 所有 MikroTik 设备都带有某种默认配置。根据板卡类型，配置有数种：
@@ -300,58 +301,57 @@ Ethernet 与无线接口桥接。在网桥接口上设置 IP 地址 192.168.88.1
 
 - admin 用户受密码保护
 
-**Configuration preview**:  
+**配置预览**：  
 [WISP_Bridge.txt](pathname:///assets/167706789_WISP_Bridge.txt)
 
-## Switch
+## 交换机 {#switch}
 ---
 
-This configuration uses switch chip features to configure a basic switch. All Ethernet ports are added to the switch group and IP address 192.168.88.1/24 is set on the bridge interface.
+该配置使用交换芯片功能配置基本交换机。所有以太网端口已加入交换组，IP 地址 192.168.88.1/24 已设置在网桥接口上。
 
-List of routers using this type of configuration:
+使用此类配置的路由器列表：
 
 - FiberBox
-- CRS without wireless interface
+- 无无线接口的 CRS
 
-**Switch Mode**
+**交换模式**
 
-- All interfaces are switched;
+- 所有接口均已交换；
 
 **Login**
 
-- admin user is protected by a password
+- admin 用户受密码保护
 
-**Configuration preview**:  
+**配置预览**：  
 [switch.txt](pathname:///assets/234914118_switch.txt)
 
-## IP Only
+## 仅 IP {#ip-only}
 ---
 
-When no specific configuration is found, IP address 192.168.88.1/24 is set on ether1, or combo1, or sfp1.
+当未找到特定配置时，将在 ether1、combo1 或 sfp1 上设置 IP 地址 192.168.88.1/24。
 
-List of routers using this type of configuration:
+使用此类配置的路由器列表：
 
 - RB 411,433,435,493,800,M11,M33,1100
-- CCR, ROSE Data server
+- CCR、ROSE 数据服务器
 
 **LAN**
 
 |  |  |
 | :-- | :-- |
-| *IP on etherx* | 192.168.88.1/24 |
+| *etherx 上的 IP* | 192.168.88.1/24 |
 
 **Login**
 
-- admin user has no password.
+- admin 用户没有密码。
 
-**Configuration preview**:  
+**配置预览**：  
 [ccr.txt](pathname:///assets/234914117_ccr.txt)
 
 ## CAP
----
 
-This configuration type is used when a device needs to operate as a wireless client device controlled by [CAPsMAN](/docs/wireless/abgn/capsman).
+当设备需要作为受 [CAPsMAN](/docs/wireless/abgn/capsman) 控制的无线客户端设备运行时，使用该配置类型。
 
-When the CAP default configuration is loaded, ether1 is the management port with a DHCP client configured. All other Ethernet interfaces are bridged, and wlan1 is managed by CAPsMAN.
+加载 CAP 默认配置后，ether1 为已配置 DHCP Client 的管理端口。其他所有以太网接口均桥接在一起，wlan1 由 CAPsMAN 管理。
 
-To load the CAP configuration, refer to [Reset Button manual](/docs/getting-started/configuration-management/routeros-configuration-reset).
+要加载 CAP 配置，请参阅 [复位按钮手册](/docs/getting-started/configuration-management/routeros-configuration-reset)。

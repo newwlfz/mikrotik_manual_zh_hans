@@ -1,83 +1,90 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261216T065728Z-30bb28",
- "started_at": "2026-12-16T06:57:28.557Z",
- "started_ms": 1797404248557,
+ "run_id": "20261216T072645Z-efef5a",
+ "started_at": "2026-12-16T07:26:45.959Z",
+ "started_ms": 1797406005959,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797405748557,
- "deadline": "2026-12-16T07:22:28.557Z",
+ "deadline_ms": 1797407505959,
+ "deadline": "2026-12-16T07:51:45.959Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-16T07:21:28.557Z",
- "stopped_ms": 1797405688557,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-16T07:50:51.312Z",
+ "stopped_ms": 1797407451312,
+ "elapsed_ms": 1445353,
+ "headroom_ms": 54647,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "getting-started/networking-fundamentals/ipv6-addresses.md",
-  "page_index": 49
+  "file_rel": "getting-started/software-specifications.md",
+  "page_index": 56
  },
  "completed": [
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dhcp.md",
+  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/virtual-private-networks/sstp.md",
-  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
+  "docs-7.24/virtual-private-networks/sstp.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
   "docs-7.25/developer-guides/scripting.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
   "docs-7.25/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.25/diagnostics-monitoring-and-troubleshooting/snmp.md",
-  "docs-7.25/containers/apps/available-apps.md",
+  "docs-7.25/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.25/getting-started/configuration-management/default-configuration-passwords.md",
   "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.25/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.25/getting-started/manual-network-setup.md",
-  "docs-7.25/getting-started/networking-fundamentals/ipv6-neighbor-discovery.md",
+  "docs-7.25/getting-started/networking-fundamentals/ipv6-addresses.md",
   "docs-7.25/getting-started/configuration-management/default-configurations.md",
+  "docs-7.25/getting-started/networking-fundamentals/ipv6-neighbor-discovery.md",
   "docs-7.25/getting-started/installation-and-upgrade/upgrade.md",
-  "docs-7.25/getting-started/networking-fundamentals/ipv6-addresses.md"
+  "docs-7.25/getting-started/routeros-licensing/mikrotik-hardware.md",
+  "docs-7.25/getting-started/routeros-licensing/chr.md",
+  "docs-7.25/getting-started/routeros-licensing.md",
+  "docs-7.25/getting-started/networking-fundamentals.md",
+  "docs-7.25/getting-started/software-specifications/feature-support-based-on-architecture.md",
+  "docs-7.25/getting-started/securing-your-router.md",
+  "docs-7.25/getting-started/routeros-licensing/chr/chr-licensing.md",
+  "docs-7.25/getting-started/routeros-licensing/x86.md",
+  "docs-7.25/getting-started/software-specifications.md"
  ],
- "completed_pages": 49,
+ "completed_pages": 56,
  "pending": {
-  "blocks": 42632,
-  "titles": 855,
-  "labels": 149,
-  "descriptions": 615,
-  "pages": 2214,
-  "units": 44251,
+  "blocks": 42171,
+  "titles": 845,
+  "labels": 139,
+  "descriptions": 605,
+  "pages": 2205,
+  "units": 43760,
   "bySection": {
    "docs": {
     "blocks": 18784,
@@ -86,10 +93,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 8865,
-    "titles": 161,
-    "sidebar_labels": 147,
-    "descriptions": 228
+    "blocks": 8404,
+    "titles": 151,
+    "sidebar_labels": 137,
+    "descriptions": 218
    },
    "docs-7.24": {
     "blocks": 412,
@@ -12310,10 +12317,10 @@
    {
     "section": "docs-7.25",
     "path": "getting-started/configuration-management/default-configurations.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 5,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.25",
@@ -12349,56 +12356,8 @@
    },
    {
     "section": "docs-7.25",
-    "path": "getting-started/installation-and-upgrade/upgrade.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/networking-fundamentals/ipv6-addresses.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/networking-fundamentals/ipv6-neighbor-discovery.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/networking-fundamentals.md",
-    "blocks": 86,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "getting-started/routeros-licensing/chr/chr-licensing.md",
-    "blocks": 137,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/routeros-licensing/chr.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/routeros-licensing/mikrotik-hardware.md",
-    "blocks": 53,
+    "blocks": 11,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12406,31 +12365,7 @@
    {
     "section": "docs-7.25",
     "path": "getting-started/routeros-licensing/x86.md",
-    "blocks": 96,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/routeros-licensing.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/securing-your-router.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/software-specifications/feature-support-based-on-architecture.md",
-    "blocks": 5,
+    "blocks": 35,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12438,7 +12373,7 @@
    {
     "section": "docs-7.25",
     "path": "getting-started/software-specifications.md",
-    "blocks": 32,
+    "blocks": 28,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -17840,26 +17775,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 969,
-  "shard_entries": 22471,
-  "merged_entries": 22270
+  "shard_files": 973,
+  "shard_entries": 22905,
+  "merged_entries": 22702
  },
  "counts": {
-  "translated": 208,
-  "llm_translated": 20,
-  "tm_reused": 188,
-  "titles": 2,
-  "labels": 2,
+  "translated": 563,
+  "llm_translated": 129,
+  "tm_reused": 434,
+  "titles": 11,
+  "labels": 11,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261216T062832Z-0218e8",
+  "run_id": "20261216T065728Z-30bb28",
   "locale": "zh-Hans",
-  "started_at": "2026-12-16T06:28:32.858Z",
-  "finished_at": "2026-12-16T06:52:52.272Z",
+  "started_at": "2026-12-16T06:57:28.557Z",
+  "finished_at": "2026-12-16T07:21:28.557Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 259,
-  "tm_merged_entries": 22167
+  "translated": 208,
+  "tm_merged_entries": 22270
  }
 }

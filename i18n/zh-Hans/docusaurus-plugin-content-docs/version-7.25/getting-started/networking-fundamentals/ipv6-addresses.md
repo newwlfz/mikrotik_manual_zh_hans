@@ -1,16 +1,17 @@
 ---
-title: "IPv6 Addresses"
-description: 'This page introduces IPv6 addressing in MikroTik RouterOS, covering its benefits over IPv4, address types and syntax, simplified representation with zero compression, prefix notation, and the absence of broadcast addresses replaced by multicast.'
+title: "IPv6 地址"
+description: "本页介绍 MikroTik RouterOS 中的 IPv6 寻址，涵盖其相较于 IPv4 的优势、地址类型与语法、采用零压缩的简化表示法、前缀表示法，以及没有广播地址、改由组播取代的情况。"
 tags:
   - 'fundamentals'
   - 'ip'
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/networking-fundamentals/ipv6-addresses
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:57:27.900Z"
+translated_at: "2026-12-16T07:26:45.393Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "IPv6 地址"
 ---
 
 Internet Protocol version 6 (IPv6) 是 Internet Protocol (IP) 的新版本。IPv6 最初预计将在较短时间内取代 IPv4，但从目前情况看，这两个版本将在可预见的未来于互联网共存。尽管如此，随着未分配的 IPv4 地址池耗尽的日期临近，IPv6 愈发重要。

@@ -1,16 +1,17 @@
 ---
-title: "IPv6 Neighbor Discovery"
-description: 'RouterOS supports IPv6 Neighbor Discovery and stateless address autoconfiguration by using RADVD, adhering to RFC 4861 and 4862. It enables hosts to automatically configure IPv6 addresses through Router Advertisements, with states including tentative, preferred, deprecated, and invalid. Neighbor Discovery replaces IPv4 ARP and other protocols, facilitating router discovery'
+title: "IPv6 邻居发现"
+description: "RouterOS 支持 IPv6 Neighbor Discovery 和无状态地址自动配置，采用 RADVD，并遵循 RFC 4861 和 RFC 4862。主机可通过 Router Advertisements 自动配置 IPv6 地址，其状态包括 tentative、preferred、deprecated 和 invalid。Neighbor Discovery 取代 IPv4 ARP 和其他协议，便于进行路由器发现。"
 tags:
   - 'ipv6'
   - 'neighbor-discovery'
   - 'radvd'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/networking-fundamentals/ipv6-neighbor-discovery
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:57:27.900Z"
+translated_at: "2026-12-16T07:26:45.393Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "IPv6 邻居发现"
 ---
 
 RouterOS 通过 Router Advertisement Daemon（RADVD）支持 IPv6 邻居发现和无状态地址自动配置。
@@ -64,7 +65,7 @@ RouterOS 使用 RADVD 定期向同一链路上的所有节点通告该链路的�
 - ***`deprecated`*** - 地址仍然有效，但不用于新连接。
 - ***`invalid`*** - 节点无法再收发单播流量。地址在有效生存期到期后进入无效状态。
 
-The following diagram illustrates the relation between states and lifetimes:
+下图显示了状态与生命周期之间的关系：
 
 ```mermaid
 %%{init: {"sequence": {"mirrorActors": false, "messageAlign": "left"}}}%%
@@ -78,37 +79,37 @@ sequenceDiagram
     Tentative->>Deprecated: Valid lifetime
 ```
 
-## Neighbor discovery
+## 邻居发现 {#neighbor-discovery}
 
-Neighbor Discovery (ND) uses messages and processes to determine relationships between neighboring nodes. Compared to IPv4, ND replaces Address Resolution Protocol (ARP), ICMP Router Discovery, and ICMP Redirect while providing additional functionality.
+邻居发现（ND）通过消息和处理过程来确定相邻节点之间的关系。与 IPv4 相比，ND 取代了地址解析协议（ARP）、ICMP Router Discovery 和 ICMP Redirect，同时提供了额外的功能。
 
-Hosts use ND to:
+主机使用 ND 来：
 
-- Discover neighboring routers.
-- Discover addresses, address prefixes, and other configuration parameters.
+- 发现相邻路由器。
+- 发现地址、地址前缀和其他配置参数。
 
-Routers use ND to:
+路由器使用 ND 来：
 
-- Advertise their presence, host configuration parameters, and on-link prefixes.
-- Inform hosts of a better next-hop address for a specific destination.
+- 通告自身的存在、主机配置参数以及 on-link 前缀。
+- 告知主机某个特定目的地的更优下一跳地址。
 
-Nodes use ND to:
+节点使用 ND 来：
 
-- Resolve the link-layer address of a neighboring node to which an IPv6 packet is being forwarded and determine when that address changes.
-- Determine whether IPv6 packets can be sent to and received from a neighbor.
+- 解析正在转发 IPv6 数据包的相邻节点的链路层地址，并确定该地址何时发生变化。
+- 确定能否向邻居发送 IPv6 数据包以及能否从邻居接收 IPv6 数据包。
 
-RFC 4861 defines five ND message types: Router Solicitation (RS), Router Advertisement (RA), Neighbor Solicitation (NS), Neighbor Advertisement (NA), and Redirect. Adding an interface to [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) activates only the router-side messages:
+RFC 4861 定义了五种 ND 消息类型：Router Solicitation (RS)、Router Advertisement (RA)、Neighbor Solicitation (NS)、Neighbor Advertisement (NA) 和 Redirect。将接口添加到 [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 后，仅激活路由器侧消息：
 
-- Router Solicitation (RS) – The router listens for an RS sent by hosts and replies with a Router Advertisement.
-- Router Advertisement (RA) – The router sends periodic unsolicited RAs and also responds to any RS it receives. The content of the RA (prefixes, flag bitmaps, lifetime, MTU, timer values) is taken from the per‑interface [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) settings and any [`/ipv6/nd/prefix`](/docs/cli-reference/ipv6/nd/prefix) entries.
-- Neighbor Solicitation (NS) – The router replies with a Neighbor Advertisement when it receives an NS for any of its own addresses on that interface (link‑local, SLAAC, or static). This also covers Duplicate Address Detection (DAD) for the router's own address.
-- Neighbor Advertisement (NA) – Sent in response to an NS (as above). Unsolicited NAs are not sent unless explicitly enabled.
+- Router Solicitation (RS) – 路由器监听主机发送的 RS，并回复 Router Advertisement。
+- Router Advertisement (RA) – 路由器定期发送非请求 RA，并响应收到的任何 RS。RA 内容（前缀、标志位图、生命周期、MTU、定时器值）取自每个接口的 [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 设置和任意 [`/ipv6/nd/prefix`](/docs/cli-reference/ipv6/nd/prefix) 条目。
+- Neighbor Solicitation (NS) – 当路由器收到指向该接口上其任一自身地址（链路本地、SLAAC 或静态地址）的 NS 时，回复 Neighbor Advertisement。这也涵盖路由器自身地址的 Duplicate Address Detection (DAD)。
+- Neighbor Advertisement (NA) – 响应 NS 时发送（如上）。除非显式启用，否则不发送非请求 NA。
 
-Host‑to‑host NS/NA between end devices is handled automatically by the host stack and is not controlled by the [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) menu. Redirect generation is optional and disabled by default (`redirect=no`).
+终端设备之间的主机到主机 NS/NA 由主机协议栈自动处理，不受 [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 菜单控制。Redirect 生成为可选项，默认禁用（`redirect=no`）。
 
-## Examples
+## 示例 {#examples}
 
-#### Stateless autoconfiguration example
+#### 无状态自动配置示例 {#stateless-autoconfiguration-example}
 
 ```ros
 [admin@MikroTik] > ipv6 address print
@@ -118,7 +119,7 @@ Flags: X - disabled, I - invalid, D - dynamic, G - global, L - link-local
 
 ```
 
-In this example, the [`advertise`](/docs/cli-reference/ipv6/address#advertise_) flag is enabled, which indicates that a dynamic [`/ipv6/nd/prefix`](/docs/cli-reference/ipv6/nd/prefix) entry was added.
+在本示例中，已启用 [`advertise`](/docs/cli-reference/ipv6/address#advertise_) 标志，这表示已添加动态 [`/ipv6/nd/prefix`](/docs/cli-reference/ipv6/nd/prefix) 条目。
 
 ```ros
 [admin@MikroTik] > /ipv6/nd/prefix/print
@@ -127,7 +128,7 @@ Flags: X - disabled, I - invalid, D - dynamic
  valid-lifetime=4w2d preferred-lifetime=1w
 ```
 
-On a host that is directly attached to the router, we see that an address was added. The address consists of the prefix part (first 64 bits) that takes the prefix from the prefix advertisement, and the host part (last 64 bits) that is automatically generated from the local MAC address:
+在直接连接到路由器的宿主机上，可以看到已添加一个地址。该地址由前缀部分（前 64 位，取自前缀通告）和主机部分（后 64 位，由本地 MAC 地址自动生成）组成：
 
 ```ros
 atis@atis-desktop:~$ ip -6 addr
@@ -141,25 +142,25 @@ inet6 fe80::21a:4dff:fe56:1f4d/64 scope link
 valid_lft forever preferred_lft forever
 ```
 
-The host has received the *2001:db8::/64* prefix from the router and configured an address with it.
+该主机已从路由器收到 *2001:db8::/64* 前缀，并使用该前缀配置了地址。
 
-You can also redistribute [DNS](/docs/network-management/dns) server information by using RADVD:
+还可以使用 RADVD 重新分发 [DNS](/docs/network-management/dns) 服务器信息：
 
 ```ros
 [admin@MikroTik] > /ipv6/nd/set [find where interface=all] dns=2001:db8::2 advertise-dns=yes
 ```
 
-Or you can distribute your own router LL IPv6 address as DNS server and use router itself as DNS cache:
+或者，也可以将路由器自身的 LL IPv6 地址作为 DNS 服务器分发，并使用路由器本身作为 DNS 缓存：
 
 ```ros
 [admin@MikroTik] > /ipv6/nd/set [find where interface=all] advertise-dns=self
 ```
 
-If you advertise specific servers, then every RA also includes the router's own LL address as DNS server, but as an already expired server. This is necessary to invalidate this server, if it was used before (if you changed settings between self and yes options). Any client which properly handles RA DNS ignores this server or invalidates the existing server, if it was the router itself.
+若通告特定服务器，则每个 RA 还会将路由器自身的 LL 地址作为 DNS 服务器包含在内，但该服务器已过期。这样做是为了使该服务器失效，前提是此前已使用该服务器（即在 self 和 yes 选项之间更改设置时）。正确处理 RA DNS 的客户端会忽略该服务器；若现有服务器为路由器本身，则使其失效。
 
-You need client-side software with Router Advertisement DNS support to use the advertised DNS information.
+要使用通告的 DNS 信息，客户端需要具备支持 Router Advertisement DNS 的客户端软件。
 
-On Ubuntu/Debian Linux distributions you can install the **rdnssd** package which is capable of receiving the advertised DNS addresses.
+在 Ubuntu/Debian Linux 发行版上，可以安装 **rdnssd** 软件包，它能够接收所通告的 DNS 地址。
 
 ```ros
 mrz@bumba:/$ sudo apt-get install rdnssd

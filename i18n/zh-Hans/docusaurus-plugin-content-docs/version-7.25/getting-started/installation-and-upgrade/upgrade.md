@@ -1,15 +1,16 @@
 ---
-title: "Upgrade"
-description: 'This page documents RouterOS upgrade procedures for MikroTik devices, covering automatic updates with release chains (Long term, Stable, Testing, Development), manual upgrades through WinBox/WebFig/FTP, and bootloader upgrade recommendations. It explains version numbering conventions, update workflows, and troubleshooting warnings for critical security steps.'
+title: "升级"
+description: "本页面介绍 MikroTik 设备的 RouterOS 升级流程，涵盖带发布通道（Long term、Stable、Testing、Development）的自动更新、通过 WinBox/WebFig/FTP 进行的手动升级，以及 bootloader 升级建议。该页面说明版本编号规则、更新流程，以及关键安全步骤的故障排查警告。"
 tags:
   - 'upgrade'
   - 'release-chains'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/upgrade
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:57:27.900Z"
+translated_at: "2026-12-16T07:26:45.393Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "升级"
 ---
 
 MikroTik 设备已预装 RouterOS，通常无需安装，仅在裸机 x86 PC 或采用 CHR 映像的虚拟机上安装 RouterOS 时除外。已安装 RouterOS 的设备升级过程简单直接。
@@ -104,24 +105,24 @@ Connected to 159.148.147.251
 
 ### 手动升级过程 {#manual-upgrade-process}
 
-- Visit [www.mikrotik.com](http://www.mikrotik.com) and navigate to the Software page, then choose the architecture of the system you have RouterOS installed on (system architecture can be found in the System → Resource section).
-- Download the **routeros *(main)*** and extra packages that are installed on the device.
-- Upload packages to the device with one of the methods listed above.
+- 访问 [www.mikrotik.com](http://www.mikrotik.com) 并进入软件页面，然后选择已安装 RouterOS 的系统架构（系统架构可在 System → Resource 中查看）。
+- 下载设备上已安装的 **routeros *(main)*** 和附加软件包。
+- 使用上文列出的方法之一将软件包上传到设备。
 
-If you need to skip some specific package upgrade or a package file is no longer available, then use [`/system/package/update/install ignore-missing`](/docs/cli-reference/system/package/update/install) to skip missing packages.
+如果需要跳过某个特定软件包的升级，或某个软件包文件已不可用，请使用 [`/system/package/update/install ignore-missing`](/docs/cli-reference/system/package/update/install) 跳过缺失的软件包。
 
-#### Using WinBox
+#### 使用 WinBox {#using-winbox}
 
-Choose your system type and download the upgrade package. Connect to your router with WinBox. Select the downloaded file with your mouse and drag it to the Files menu. If some files are already present, make sure to put the package in the root menu, not inside the hotspot folder! The upload will start.
+选择系统类型并下载升级包。使用 WinBox 连接路由器。用鼠标选中已下载的文件，将其拖动到 Files 菜单。若已存在其他文件，请确保将升级包放入根目录，而非 hotspot 文件夹内！上传随即开始。
 
 <center>![](/img/0dc7b4abcd83694c.webp)</center>
 
-After it finishes, reboot the device. The new version number will be seen in the WinBox title and in the Packages menu.
+上传完成后，重启设备。新版本号会显示在 WinBox 标题栏和 Packages 菜单中。
 
-#### Using S/FTP
+#### 使用 S/FTP {#using-sftp}
 
-- Open an S/FTP client, select the package, and upload it to your router.
-- You can check if the file is successfully transferred onto the router (optional).
+- 打开 S/FTP 客户端，选择该软件包并上传到路由器。
+- 可检查文件是否已成功传输到路由器（可选）。
 
 ```ros
 [admin@MikroTik] >/file/print
@@ -132,7 +133,7 @@ Columns: NAME, TYPE, SIZE, CREATION-TIME
 2  ramdisk               directory           1970-01-01 03:00:24
 ```
 
-- Reboot the device for the upgrade to begin.
+- 重启设备以开始升级。
 
 ```ros
 [admin@MikroTik] >/system/reboot
@@ -140,52 +141,52 @@ Reboot, yes? [y/N]: y
 
 ```
 
-- After the reboot, your router will be up to date, and you can check it in this menu:
+- 重启后，路由器将更新至最新版本，可在该菜单中查看：
 
 ```ros
 /system/package/print
 
 ```
 
-- If your router did not upgrade correctly, make sure you check the **log**
+- 如果路由器升级不成功，请检查 **日志**。
 
 ```ros
 /log/print without-paging
 
 ```
 
-## RouterOS local upgrade
+## RouterOS 本地升级 {#routeros-local-upgrade}
 
-You can upgrade one or multiple MikroTik routers within your local network by using [`/system/package/local-update`](/docs/cli-reference/system/package/local-update) tool on one device which has all needed packages. Here is a simple example with 3 routers (the same method works on networks with any number of routers):
+在已包含全部所需软件包的一台设备上使用 [`/system/package/local-update`](/docs/cli-reference/system/package/local-update) 工具，即可升级本地网络中的一台或多台 MikroTik 路由器。下面以 3 台路由器为例进行说明（该方法同样适用于任意数量路由器的网络）：
 
-- Place needed packages under the Files menu, on your main router:
+- 在主路由器上，将所需软件包放到 Files 菜单下：
 
 <center>![](/img/33416bc0f10bc51a.webp)</center>
 
-**Optional:** you can set a mirror device between the main ones. If not needed, skip this step:
+**可选：** 可在主设备之间设置一台镜像设备。如不需要，可跳过此步骤：
 
-- Choose Local Package Sources and enable Mirror device. Set Primary Server (10.155.136.50) where the packages are located. The Check Interval **minimum** setting can be set to 00:07:12, at which the device will connect by using WinBox to a main device and check for packages.  
-  If new packages are available, it will begin to download. The download process is slow and may require some time when many files are used. In case of some failures, download will resume on next Check.
+- 选择 Local Package Sources 并启用 Mirror device。将 Primary Server（10.155.136.50）设置为软件包所在位置。将 Check Interval 的 **minimum** 设置为 00:07:12，设备将使用 WinBox 连接到主设备并检查软件包。  
+  如有新的软件包可用，设备将开始下载。下载过程较慢，文件较多时可能需要一定时间。如出现下载失败，将在下次 Check 时继续下载。
 
 <center>![](/img/19a7104b3178b5ef.webp)</center>
 
-- A new `packs` folder is created, where the mirror device will store packages:
+- 将创建新的 `packs` 文件夹，镜像设备会在其中存储软件包：
 
 <center>![](/img/f4440913970c962d.webp)</center>
 
-- Add a new package source on the device which will be updated, in this example we use mirror device 10.155.136.71:
+- 在将要更新的设备上添加新的软件包源，本示例使用镜像设备 10.155.136.71：
 
 <center>![](/img/5f508bcb1902b63e.webp)</center>
 
-- When you select **Refresh** in the Local Update packages tab, the device in WinBox will connect to the source and check if there are new packages.
+- 在 Local Update packages 选项卡中选择 **Refresh** 后，WinBox 中的设备将连接到源并检查是否有新软件包。
 
 <center>![](/img/b1034914a72f4b14.webp)</center>
 
-- Choose packages and select **Download**. After download completes, reboot the device.
+- 选择软件包，然后选择 **Download**。下载完成后，重启设备。
 
 <center>![](/img/0f893624b863b331.webp)</center>
 
-- Use `/system/package/local-update/refresh` to automate this in your scripts. The Fetch tool can be used to download packages from our web page, for example:
+- 在脚本中使用 `/system/package/local-update/refresh` 实现自动化。可以使用 Fetch 工具从网页下载软件包，例如：
 
 ```ros
 /tool/fetch url=https://download.mikrotik.com/routeros/7.16.1/routeros-7.16.1-arm.npk
