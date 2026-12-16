@@ -5,7 +5,7 @@ tags:
   - 'traceroute'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/traceroute
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-16T05:03:03.322Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -183,10 +183,10 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV, STATUS
 
 ### Probes
 
-- The probes are ICMP echo requests. `size` is the size of the whole IP packet: the default of 28 bytes is an IPv4 header and an ICMP header without any payload.
-- The first probe of a round has TTL 1, and each next probe one more. A probe waits up to `timeout`, 1 second by default, for its answer; the next probe is sent as soon as the answer arrives or the timeout expires.
-- A round ends when the destination answers, when a router answers with a destination unreachable message, or after `max-hops` probes, 30 by default. The next round starts when the round is done, at the earliest one second after the previous round started.
-- With `protocol=udp`, the probes are UDP datagrams to `port`, 33434 by default. The destination port is the same for every probe; the source port changes from hop to hop. The destination answers with an ICMP port unreachable message instead of an echo reply.
+- 探测数据包为 ICMP 回显请求。`size` 是整个 IP 数据包的大小：默认值 28 字节由 IPv4 报头和 ICMP 报头组成，不含数据载荷。
+- 每轮的第一个探测数据包的 TTL 为 1，后续每个探测数据包的 TTL 依次增加 1。每个探测数据包等待应答的时间最长为 `timeout`，默认为 1 秒；应答到达或超时到期后，立即发送下一个探测数据包。
+- 当目的主机应答、路由器应答目标不可达消息，或已发送 `max-hops` 个探测数据包（默认为 30）时，本轮结束。下一轮在本轮结束后开始，但最早在上一轮开始 1 秒后开始。
+- 当 `protocol=udp` 时，探测数据包为发送至 `port` 的 UDP 数据报，该端口默认为 33434。每个探测数据包的目的端口保持不变，源端口逐跳变化。目的主机以 ICMP 端口不可达消息应答，而非回显应答。
 
 ### WinBox 和 WebFig 中的主机名 {#host-names-in-winbox-and-webfig}
 

@@ -7,7 +7,7 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.24/diagnostics-monitoring-and-troubleshooting/snmp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-16T05:03:03.322Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"

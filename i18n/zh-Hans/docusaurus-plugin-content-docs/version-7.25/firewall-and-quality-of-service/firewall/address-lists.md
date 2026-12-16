@@ -1,11 +1,11 @@
 ---
 title: "Address lists"
-description: 'Address lists group IP addresses, prefixes, ranges and DNS names under one name for firewall rules. Entries can be static, added by rules with a timeout, or resolved from names.'
+description: "地址列表将 IP 地址、前缀、范围和 DNS 名称归入同一名称下，供防火墙规则使用。条目可以是静态条目、由带超时的规则添加的条目，或从名称解析得到的条目。"
 tags:
   - 'address-lists'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/firewall/address-lists
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-16T05:03:03.322Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -117,29 +117,29 @@ Columns: LIST, ADDRESS, CREATION-TIME, TIMEOUT
 
 对于仅在多次尝试后才将主机加入列表的规则，请参阅 [SSH 暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention) 和 [端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking)，后者仅在一系列秘密的连接尝试后才打开端口。
 
-## View, remove and export entries
+## 查看、移除和导出条目 {#view-remove-and-export-entries}
 
-Show a list, or only count its entries:
+显示列表，或仅统计其条目数：
 
 ```ros
 /ip/firewall/address-list/print where list=port-scanners
 /ip/firewall/address-list/print count-only where list=port-scanners
 ```
 
-Remove one entry:
+移除单个条目：
 
 ```ros
 /ip/firewall/address-list
 remove [find list=port-scanners address=198.51.100.23]
 ```
 
-To copy a list to another router, export it to a file. Write `file=` before `where`, because `where` takes the rest of the command line as its condition. With `file=` after it, the export prints to the terminal and writes no file.
+要将列表复制到另一台路由器，请将其导出到文件。将 `file=` 写在 `where` 之前，因为 `where` 会把命令行剩余部分作为条件。如果 `file=` 写在其后，导出内容只会打印到终端，而不会写入文件。
 
 ```ros
 /ip/firewall/address-list/export file=blocked where list=blocked
 ```
 
-The file `blocked.rsc` holds the static entries of the list. Dynamic entries are not exported.
+文件 `blocked.rsc` 包含该列表的静态条目。动态条目不会被导出。
 
 ```ros
 /ip firewall address-list
@@ -148,72 +148,72 @@ add address=203.0.113.0/24 comment="Abuse reports" disabled=no dynamic=no \
 add address=198.51.100.7 disabled=no dynamic=no list=blocked
 ```
 
-Copy the file to the other router, with **Files** in WinBox (see [Manage files in WinBox](/docs/system-information-and-utilities/files#manage-files-in-winbox)) or with `scp`, and import it:
+使用 WinBox 中的 **Files**（参见 [在 WinBox 中管理文件](/docs/system-information-and-utilities/files#manage-files-in-winbox)）或使用 `scp`，将该文件复制到另一台路由器，然后导入：
 
 ```ros
 /import blocked.rsc
 ```
 
-The file holds only the entries: add the drop rule on the other router as well. The import stops at the first address that is already in the list, with `failure: already have such entry`. To update the list on the other router later, remove its entries first (the list holds no DNS names) and import the new file:
+该文件仅包含条目：同时在另一台路由器上添加 drop 规则。导入在遇到列表中已存在的首个地址时停止，并显示 `failure: already have such entry`。以后如需更新另一台路由器上的列表，先删除其条目（该列表不包含 DNS 名称），然后导入新文件：
 
 ```ros
 /ip/firewall/address-list/remove [find list=blocked]
 /import blocked.rsc
 ```
 
-To empty a list that holds a DNS name, remove it in two steps:
+要清空包含 DNS 名称的列表，请分两步删除：
 
 ```ros
 /ip/firewall/address-list/remove [find list=trusted !dynamic]
 /ip/firewall/address-list/remove [find list=trusted]
 ```
 
-The first command removes the static entries; removing the name also removes the addresses it resolved to. The second removes the dynamic entries that rules added. A single `remove [find list=trusted]` also selects the name's addresses, and it stops with `no such item` after the name is gone.
+第一条命令删除静态条目；删除名称时，还会删除其解析到的地址。第二条命令删除规则添加的动态条目。单条 `remove [find list=trusted]` 命令同样会选中该名称的地址，并在名称删除后因 `no such item` 而停止。
 
-## How entries behave
+## 条目的行为 {#how-entries-behave}
 
-### Static and dynamic entries
+### 静态条目和动态条目 {#static-and-dynamic-entries}
 
-| How the entry is created | Flag | Saved in the configuration and export | After a reboot |
+| 条目的创建方式 | 标志 | 是否保存到配置和导出 | 重启后 |
 | :-- | :-- | :-- | :-- |
-| `add` without `timeout` | | Yes | Kept |
-| A rule with `address-list-timeout=none-static` | | Yes | Kept |
-| `add` with `timeout` or `dynamic=yes` | `D` | No | Gone |
-| A rule with a time or `address-list-timeout=none-dynamic` | `D` | No | Gone |
-| An address resolved from a DNS name | `D` | No, the name entry is | The name entry is kept |
+| 不带 `timeout` 的 `add` | | 是 | 保留 |
+| 带 `address-list-timeout=none-static` 的规则 | | 是 | 保留 |
+| 带 `timeout` 或 `dynamic=yes` 的 `add` | `D` | 否 | 消失 |
+| 带时间值或 `address-list-timeout=none-dynamic` 的规则 | `D` | 否 | 消失 |
+| 从 DNS 名称解析的地址 | `D` | 否，名称条目会保存 | 名称条目保留 |
 
-Static entries keep their `creation-time` after a reboot. The entries that DNS and the DHCP server add are dynamic too.
+静态条目在重启后仍保留其 `creation-time`。DNS 和 DHCP Server 添加的条目也是动态条目。
 
 ### Timeouts
 
-The longest timeout is `35w3d13h13m56s`. A longer one fails with `value of timeout is out of range (00:00:00 .. 35w3d13:13:56)`.
+最长超时时间为 `35w3d13h13m56s`。设置更长的值会返回错误 `value of timeout is out of range (00:00:00 .. 35w3d13:13:56)`。
 
-When a rule matches an address that is already in the list, it resets the entry's timeout. When the address is already a static entry in that list, the entry stays static and gets no timeout.
+若规则匹配的地址已在列表中，则重置该条目的超时时间。若该地址已是列表中的静态条目，则该条目保持静态且不设置超时时间。
 
-### Addresses, prefixes and ranges
+### 地址、前缀和范围 {#addresses-prefixes-and-ranges}
 
-- An address with a prefix length is stored as its network: `203.0.113.77/24` becomes `203.0.113.0/24`.
-- An IPv4 range that is exactly one prefix is stored as that prefix: `198.51.100.0-198.51.100.255` becomes `198.51.100.0/24`. Other ranges stay ranges, for example `198.51.100.10-198.51.100.20`.
-- An entry that is already in the list is refused with `failure: already have such entry`. Overlapping entries are accepted, for example a /24 and an address inside it.
-- IPv6 lists take addresses and prefixes, but no ranges: `failure: 2001:db8::1-2001:db8::5 is not a valid dns name`. An IPv6 address without a prefix length is stored as a /128.
+- 带有前缀长度的地址按其网络地址存储：`203.0.113.77/24` 转换为 `203.0.113.0/24`。
+- 恰好对应一个前缀的 IPv4 地址范围按该前缀存储：`198.51.100.0-198.51.100.255` 转换为 `198.51.100.0/24`。其他范围保持为范围，例如 `198.51.100.10-198.51.100.20`。
+- 已存在于列表中的条目将被拒绝，并返回 `failure: already have such entry`。重叠条目会被接受，例如 /24 前缀与其内部的地址。
+- IPv6 列表接受地址和前缀，但不接受范围：`failure: 2001:db8::1-2001:db8::5 is not a valid dns name`。未指定前缀长度的 IPv6 地址按 /128 存储。
 
 :::note
-Anything that is not a valid address is stored as a DNS name, without an error. A range written in short form, such as `203.0.113.1-254`, becomes a name that never resolves, and the entry matches nothing. Write ranges in full: `203.0.113.1-203.0.113.254`.
+任何无效地址都会存储为 DNS 名称，且不会返回错误。简写范围（例如 `203.0.113.1-254`）会转换为一个永远无法解析的名称，该条目不会匹配任何地址。范围须完整书写：`203.0.113.1-203.0.113.254`。
 :::
 
-### Domain names
+### 域名 {#domain-names}
 
-- The router resolves the name with its own DNS settings (`/ip/dns`) and adds one dynamic entry for each address in the answer, with the name as the comment. IPv4 lists get the A records, IPv6 lists the AAAA records.
-- The dynamic entries show no timeout. When the DNS record expires, the router resolves the name again: addresses that changed are replaced, the others stay.
-- The list holds whatever the router's DNS server answers. A filtering DNS server that answers `0.0.0.0` for a name puts `0.0.0.0` in the list. A device that asks another DNS server can get other addresses for the same name.
-- Names served by CDNs or by round-robin DNS can return different addresses on each query, so a list built from the name can miss addresses that devices use. When the devices use the router as their DNS server, a static DNS `FWD` entry with `address-list` adds exactly the addresses the router answers them (see [Use domain names in firewall rules](/docs/network-management/dns#use-domain-names-in-firewall-rules)).
-- An entry that holds a name shows the name in `ADDRESS`. When the name resolves, dynamic entries with the name as their comment follow it. A name entry without them does not resolve, which is how a short range that became a name shows up.
-- Removing the name entry removes the addresses it resolved to.
+- 路由器使用自身的 DNS 设置（`/ip/dns`）解析名称，并为每个应答地址添加一个动态条目，注释中填写该名称。IPv4 列表获取 A 记录，IPv6 列表获取 AAAA 记录。
+- 动态条目不显示超时时间。DNS 记录过期后，路由器会再次解析该名称：发生变化的地址将被替换，其他地址保持不变。
+- 列表保存路由器 DNS 服务器返回的内容。过滤 DNS 服务器对某个名称返回 `0.0.0.0` 时，列表中将包含 `0.0.0.0`。向其他 DNS 服务器查询的设备可能获取同一名称的其他地址。
+- 由 CDN 提供服务或使用轮询 DNS 的名称在每次查询时可能返回不同的地址，因此根据名称构建的列表可能遗漏设备使用的地址。当设备将路由器用作 DNS 服务器时，带有 `address-list` 的静态 DNS `FWD` 条目会恰好添加路由器返回给设备的地址（参见[在防火墙规则中使用域名](/docs/network-management/dns#use-domain-names-in-firewall-rules)）。
+- 包含名称的条目会在 `ADDRESS` 中显示该名称。名称可解析时，其后会出现注释为该名称的动态条目。名称条目没有这些动态条目即表示无法解析；简写范围转换为名称后正是这种情况。
+- 删除名称条目会同时删除其解析得到的地址。
 
-## Other features that add entries
+## 其他添加条目的功能 {#other-features-that-add-entries}
 
-- DNS: a static DNS entry with `address-list` adds the addresses the router answers for the name, see [Use domain names in firewall rules](/docs/network-management/dns#use-domain-names-in-firewall-rules).
-- DHCP server: `address-lists` on the server or on a lease adds the address of a bound lease, see [`/ip/dhcp-server`](/docs/cli-reference/ip/dhcp-server) and [`/ip/dhcp-server/lease`](/docs/cli-reference/ip/dhcp-server/lease).
-- PPP: `address-list` in a PPP profile adds the address the server assigns or the client receives, see [User profiles](/docs/authentication-authorization-accounting/ppp-aaa#user-profiles).
+- DNS：带有 `address-list` 的静态 DNS 条目会添加路由器为该名称应答的地址，请参阅[在防火墙规则中使用域名](/docs/network-management/dns#use-domain-names-in-firewall-rules)。
+- DHCP server：服务器或租约上的 `address-lists` 会添加已绑定租约的地址，请参阅 [`/ip/dhcp-server`](/docs/cli-reference/ip/dhcp-server) 和 [`/ip/dhcp-server/lease`](/docs/cli-reference/ip/dhcp-server/lease)。
+- PPP：PPP 配置文件中的 `address-list` 会添加服务器分配的地址或客户端接收的地址，请参阅[用户配置文件](/docs/authentication-authorization-accounting/ppp-aaa#user-profiles)。
 
-For all parameters, see the CLI reference for [`/ip/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list) and [`/ipv6/firewall/address-list`](/docs/cli-reference/ipv6/firewall/address-list).
+有关所有参数，请参阅 [`/ip/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list) 和 [`/ipv6/firewall/address-list`](/docs/cli-reference/ipv6/firewall/address-list) 的 CLI 参考。

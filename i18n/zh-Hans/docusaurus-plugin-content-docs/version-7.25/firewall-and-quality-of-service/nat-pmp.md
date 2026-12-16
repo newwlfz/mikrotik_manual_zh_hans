@@ -1,11 +1,11 @@
 ---
 title: "NAT-PMP"
-description: 'NAT-PMP lets LAN clients learn the router''s external IPv4 address and request port mappings, so applications accept incoming connections behind NAT without manual port forwarding. Covers enabling the RouterOS NAT-PMP service and assigning external and internal interfaces.'
+description: "NAT-PMP 使 LAN 客户端能够获取路由器的外部 IPv4 地址并请求端口映射，从而应用无需手动进行端口转发，即可在 NAT 后接收传入连接。本文介绍如何启用 RouterOS NAT-PMP 服务，并分配外部接口与内部接口。"
 tags:
   - 'nat-pmp'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/nat-pmp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T04:34:40.398Z"
+translated_at: "2026-12-16T05:03:03.322Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -51,6 +51,6 @@ NAT Port Mapping Protocol（NAT-PMP，[RFC 6886](https://www.rfc-editor.org/rfc/
 
 ### 映射生命周期 {#mapping-lifetime}
 
-Per RFC 6886: a client requests a mapping with a lifetime in seconds (the recommended value is two hours), the gateway can grant a shorter lifetime, and the client renews the mapping halfway to its expiry. A mapping with an expired lifetime is removed automatically, and sending a request with a lifetime of 0 removes the client's mapping immediately.
+根据 RFC 6886：客户端请求以秒为单位的生存期所对应的映射（推荐值为两小时），网关可以授予更短的生存期，客户端在映射有效期过半时续订该映射。生存期已到期的映射将自动删除，发送生存期为 0 的请求将立即删除客户端的映射。
 
-For all properties, see [`/ip/nat-pmp`](/docs/cli-reference/ip/nat-pmp) and [`/ip/nat-pmp/interfaces`](/hardware/interfaces) in the CLI reference.
+所有属性请参阅 CLI 参考中的 [`/ip/nat-pmp`](/docs/cli-reference/ip/nat-pmp) 和 [`/ip/nat-pmp/interfaces`](/hardware/interfaces)。

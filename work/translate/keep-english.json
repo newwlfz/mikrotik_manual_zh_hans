@@ -314,6 +314,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "PFIFO,BFIFO",
+   "original": "PFIFO,BFIFO",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "PFIFO、BFIFO",
    "original": "PFIFO、BFIFO",
    "reason": "model-kept-proper-noun"
