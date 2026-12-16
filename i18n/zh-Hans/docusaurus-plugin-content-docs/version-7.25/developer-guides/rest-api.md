@@ -1,13 +1,13 @@
 ---
 title: "REST API"
-description: 'RouterOS REST API: enable HTTPS access with a least-privilege user, read and change the configuration with GET, PUT, PATCH and DELETE, run any console command with POST, work within the 60-second limit and per-user sessions, and build scripts, integrations and dashboards on it.'
+description: "RouterOS REST API：使用最小权限用户启用 HTTPS 访问，使用 GET、PUT、PATCH 和 DELETE 读取和修改配置，使用 POST 运行任意控制台命令，遵守 60 秒限制和按用户划分的会话规则，并在此基础上构建脚本、集成和仪表板。"
 tags:
   - 'api'
   - 'management'
   - 'rest-api'
 source: https://manual.mikrotik.com/docs/7.25/developer-guides/rest-api
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:08:17.167Z"
+translated_at: "2026-12-16T03:36:19.340Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -391,9 +391,9 @@ curl --cacert rest-ca.crt -u admin -X PUT \
 {".id":"*3C","address":"203.0.113.45","comment":"reported by IDS","creation-time":"2026-09-28 16:48:57","disabled":"false","dynamic":"true","list":"blocked","timeout":"1d"}
 ```
 
-The router removes the entry when the timeout ends; to unblock the address earlier, `DELETE` the entry's URL (`/rest/ip/firewall/address-list/*3C`). Adding an address that is already in the list fails with `400` and `failure: already have such entry`.
+超时到期时，路由器将删除该条目；如需提前解除对该地址的阻止，请对该条目的 URL 发送 `DELETE` 请求（`/rest/ip/firewall/address-list/*3C`）。添加已在列表中的地址会失败，并返回 `400` 和 `failure: already have such entry`。
 
-The list blocks nothing by itself: a firewall rule drops its addresses. Add the rule once, in a terminal on the router. A rule in the `raw` table handles packets before connection tracking, so it drops the blocked addresses early, for traffic to the router and through it. `in-interface-list=WAN` limits it to packets from the internet, so a wrong report cannot cut off your LAN:
+列表本身不阻止任何流量：防火墙规则负责丢弃其中列出的地址。仅需在路由器终端中添加一次该规则。`raw` 表中的规则在连接跟踪之前处理数据包，因此会更早丢弃被阻止的地址，并适用于发往路由器以及经由路由器转发的流量。`in-interface-list=WAN` 将此规则限制为来自互联网的数据包，因此误报不会导致局域网中断：
 
 ```ros
 /ip/firewall/raw/add chain=prerouting action=drop \
@@ -401,9 +401,9 @@ The list blocks nothing by itself: a firewall rule drops its addresses. Add the 
     comment="drop blocked addresses"
 ```
 
-A blocked address cannot reach the router or the network behind it from the internet for the whole timeout, so check what the reporting system sends before you automate it. See [Address lists](/docs/firewall-and-quality-of-service/firewall/address-lists).
+被阻止的地址在整个超时时间内无法从互联网访问路由器或其后方网络，因此在将其自动化之前，请先检查报告系统发送的内容。参见[地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)。
 
-Another RouterOS device can send such a request with `/tool/fetch`; this one adds an entry without a timeout. The calling router needs `rest-ca.crt` imported (`/certificate/import`) to check the certificate; without it, the fetch fails with `no trusted CA certificate found`:
+另一台 RouterOS 设备可以使用 `/tool/fetch` 发送此类请求；此请求添加的条目没有超时限制。发起请求的路由器需要导入 `rest-ca.crt`（`/certificate/import`）以检查证书；如果没有该证书，Fetch 将失败并返回 `no trusted CA certificate found`：
 
 ```ros
 /tool/fetch url="https://192.168.88.1/rest/ip/firewall/address-list" \
@@ -413,9 +413,9 @@ Another RouterOS device can send such a request with `/tool/fetch`; this one add
     user=admin password="<password>" output=user
 ```
 
-### Save the configuration to a server
+### 将配置保存到服务器 {#save-the-configuration-to-a-server}
 
-`export` with `file` writes the configuration to a file on the router. `/file/read` returns up to 32768 bytes per request from `offset`, so a backup server can collect the file and delete it from the router. The user needs `read,write,ftp,test,api,rest-api`. In the following commands, `jq` takes the file content out of the JSON reply:
+使用 `file` 的 `export` 将配置写入路由器上的文件。`/file/read` 每次请求从 `offset` 开始最多返回 32768 字节，因此备份服务器可收集该文件并将其从路由器中删除。该用户需要 `read,write,ftp,test,api,rest-api` 权限。在以下命令中，`jq` 从 JSON 回复中提取文件内容：
 
 ```bash
 curl --cacert rest-ca.crt -u admin -X POST \
@@ -430,13 +430,13 @@ curl --cacert rest-ca.crt -u admin -X DELETE \
     https://192.168.88.1/rest/file/backup.rsc
 ```
 
-For a file larger than 32768 bytes, repeat the read with `offset` increased by the number of bytes received, until the reply holds no data (`[{"data":""}]` at the end of the file; an offset past the end fails with `failure: chunk out of file bounds`). See [`/file/read`](/docs/cli-reference/file/read).
+对于大于 32768 字节的文件，请重复读取，并将 `offset` 增加已接收的字节数，直到回复不包含数据（文件末尾为 `[{"data":""}]`；偏移超出文件末尾时将报错 `failure: chunk out of file bounds`）。请参阅 [`/file/read`](/docs/cli-reference/file/read)。
 
-The export leaves out passwords and private keys. To include them, add `"show-sensitive":""` and give the user the `sensitive` policy as well; without that policy the file still leaves them out. Keep such a file as safe as the router's password. For a binary backup of the whole configuration, see [Backup](/docs/getting-started/configuration-management/backup).
+导出会排除密码和私钥。如需包含这些内容，请添加 `"show-sensitive":""`，并同时为该用户授予 `sensitive` 策略；没有该策略时，文件中仍会排除这些内容。请像保护路由器密码一样保护此类文件。要以二进制格式备份整个配置，请参阅 [备份](/docs/getting-started/configuration-management/backup)。
 
-### Run a script and write to the log
+### 运行脚本并写入日志 {#run-a-script-and-write-to-the-log}
 
-To run a script from `/system/script`, name it (or give its ID) in `.id`:
+如需运行 `/system/script` 中的脚本，请在其 `.id` 中指定名称（或提供 ID）：
 
 ```bash
 curl --cacert rest-ca.crt -u admin -X POST \
@@ -444,7 +444,7 @@ curl --cacert rest-ca.crt -u admin -X POST \
     -H "Content-Type: application/json" --data '{".id":"daily-report"}'
 ```
 
-`/execute` runs console commands given as a script. Without `as-string`, it starts the script as a job and returns the job ID; with `as-string`, it waits and returns the script's output:
+`/execute` 运行以脚本形式给定的控制台命令。未使用 `as-string` 时，该命令以作业形式启动脚本并返回作业 ID；使用 `as-string` 时，该命令等待执行完成并返回脚本输出：
 
 ```bash
 curl --cacert rest-ca.crt -u admin -X POST \
@@ -462,9 +462,9 @@ curl --cacert rest-ca.crt -u admin -X POST \
 {"ret":"2026-09-28"}
 ```
 
-### Check for RouterOS updates
+### 检查 RouterOS 更新 {#check-for-routeros-updates}
 
-`check-for-updates` asks the update server for the latest version of the router's channel. Without `once`, the reply lists the progress until the check ends, and the last record holds `status` and `latest-version`:
+`check-for-updates` 向更新服务器查询路由器所在频道的最新版本。不带 `once` 时，响应会持续列出进度，直至检查结束；最后一条记录包含 `status` 和 `latest-version`：
 
 ```bash
 curl --cacert rest-ca.crt -u admin -X POST \
@@ -472,9 +472,9 @@ curl --cacert rest-ca.crt -u admin -X POST \
     -H "Content-Type: application/json" --data '{}'
 ```
 
-### Move a firewall rule
+### 移动防火墙规则 {#move-a-firewall-rule}
 
-`move` places a rule before another one, like in the console:
+`move` 可将一条规则移动到另一条规则之前，操作与控制台相同：
 
 ```bash
 curl --cacert rest-ca.crt -u admin -X POST \
@@ -483,11 +483,11 @@ curl --cacert rest-ca.crt -u admin -X POST \
     --data '{".id":"*9","destination":"*C"}'
 ```
 
-To create a rule at a position, add `place-before` with the ID of the rule that must follow it to the `PUT` body.
+如需在指定位置创建规则，请在 `PUT` 请求体中添加 `place-before`，其值为紧随其后的规则的 ID。
 
-### Read SNMP OIDs
+### 读取 SNMP OID {#read-snmp-oids}
 
-`print` with `oid` returns the SNMP OID of each property that has one, instead of its value:
+带 `oid` 的 `print` 返回每个具有 SNMP OID 的属性的 OID，而非其值：
 
 ```bash
 curl --cacert rest-ca.crt -u monitoring -X POST \
@@ -499,9 +499,9 @@ curl --cacert rest-ca.crt -u monitoring -X POST \
 [{"build-time":".1.3.6.1.4.1.14988.1.1.7.6.0","cpu-frequency":".1.3.6.1.4.1.14988.1.1.3.14.0","total-memory":".1.3.6.1.2.1.25.2.3.1.5.65536","uptime":".1.3.6.1.2.1.1.3.0"}]
 ```
 
-### Read interface traffic in Python
+### 在 Python 中读取接口流量 {#read-interface-traffic-in-python}
 
-The following Python program uses the `requests` library to print the current traffic of every Ethernet interface that has a link. `json=` sends the body as JSON with the `Content-Type` header, and the session reuses one connection for both requests:
+以下 Python 程序使用 `requests` 库打印每个已建立链路的以太网接口的当前流量。`json=` 以 JSON 形式发送请求体并设置 `Content-Type` 标头，会话在两个请求中复用同一连接：
 
 ```python
 
@@ -536,19 +536,19 @@ for port in traffic.json():
 ether2: rx 0.1 Mbit/s, tx 0.0 Mbit/s
 ```
 
-For the binary [API](/docs/developer-guides/api), see the [Python 3 example](/docs/developer-guides/api/python3-example).
+有关二进制 [API](/docs/developer-guides/api)，请参阅 [Python 3 示例](/docs/developer-guides/api/python3-example)。
 
-## Build a dashboard or integration
+## 构建仪表板或集成 {#build-a-dashboard-or-integration}
 
-A web dashboard, a status page or an integration with another system can read the router through the REST API, and an AI assistant can write such a tool from this page and the CLI reference: give it the addresses of this page and of the CLI reference pages of the menus the tool uses. Give the assistant, or keep in mind when you write it yourself:
+Web 仪表板、状态页面或与其他系统的集成可通过 REST API 读取路由器，AI 助手可根据本页面和 CLI 参考编写此类工具：将本页面及该工具所用菜单的 CLI 参考页面地址提供给 AI 助手。自行编写时，也请注意以下事项：
 
-- **A backend for the REST calls.** The router sends no CORS headers and answers `OPTIONS` preflight requests with `503`, so a web page served from another address cannot call the REST API from the browser. Let a small server-side program (the dashboard's backend or a proxy) send the requests. It also keeps the router's password out of the browser.
-- **A read-only user.** Create a group with `read,api,rest-api`, as in [Create a REST user](#create-a-rest-user), and a separate user for the dashboard, and set the user's `address` to the address of the backend. A dashboard that only reads cannot change the configuration, even with a mistake in its code.
-- **No administrator password for the assistant.** Do not give an AI assistant, or code it writes, the `admin` credentials. Give the generated code the read-only user, and add write access only for the actions the tool really needs.
-- **Its own user, and short requests.** Requests of one user run one at a time, so a dashboard that polls many values at once waits for each. Use `monitor` commands with `once`, `ping` with `count`, and `.proplist` to keep replies small.
-- **Strings in replies.** Every value arrives as a string: convert numbers before calculating. Traffic rates are in bits per second, memory and disk sizes in bytes, `cpu-load` in percent, and durations such as `uptime` in the RouterOS format, for example `1d7h44m20s`.
-- **One connection.** Reuse an HTTP connection (keep-alive) for the polls to save the TCP and TLS setup. The router keeps the user's login for 10 minutes on any connection, so frequent polls do not log in every time.
-- **The menus and parameters.** The [CLI reference](/docs/cli-reference) describes every menu and parameter. The router also describes itself through `/console/inspect`, which lists the commands and parameters of a menu:
+- **REST 调用使用后端。**路由器不发送任何 CORS 响应头，且对 `OPTIONS` 预检请求返回 `503`，因此从其他地址提供的网页无法在浏览器中调用 REST API。应由小型服务器端程序（如仪表板后端或代理）发送请求。这样也可避免路由器密码出现在浏览器中。
+- **使用只读用户。**按 [创建 REST 用户](#create-a-rest-user) 中的说明，使用 `read,api,rest-api` 创建一个组，并为仪表板创建一个单独的用户，再将该用户的 `address` 设置为后端的地址。仅执行读取操作的仪表板即使代码出错也无法更改配置。
+- **不向助手提供管理员密码。**不要向 AI 助手或其编写的代码提供 `admin` 凭据。应向生成的代码提供只读用户，并且仅为该工具实际需要的操作添加写入权限。
+- **使用独立用户和短请求。**同一用户的请求一次只能处理一个，因此同时轮询多个值的仪表板必须逐项等待响应。使用带 `once` 的 `monitor` 命令、带 `count` 的 `ping` 以及 `.proplist`，以保持响应简短。
+- **响应中的字符串。**所有值均以字符串形式返回：计算前先转换数值。流量速率以比特每秒为单位，内存和磁盘容量以字节为单位，`cpu-load` 以百分比为单位，`uptime` 等持续时间的格式为 RouterOS 格式，例如 `1d7h44m20s`。
+- **使用单个连接。**重复使用 HTTP 连接（keep-alive）进行轮询，以节省 TCP 和 TLS 的建立开销。路由器会在任意连接上保留用户登录状态 10 分钟，因此频繁轮询无需每次都重新登录。
+- **菜单和参数。** [CLI 参考](/docs/cli-reference) 说明了每个菜单和参数。路由器还可通过 `/console/inspect` 说明自身，该命令会列出某个菜单的命令和参数：
 
 ```bash
 curl --cacert rest-ca.crt -u monitoring -X POST \
@@ -562,61 +562,61 @@ curl --cacert rest-ca.crt -u monitoring -X POST \
 [{"name":"add","node-type":"cmd"},{"name":"address","node-type":"arg"},{"name":"broadcast","node-type":"arg"},{"name":"comment","node-type":"arg"},{"name":"copy-from","node-type":"arg"},{"name":"disabled","node-type":"arg"},{"name":"interface","node-type":"arg"},{"name":"netmask","node-type":"arg"},{"name":"network","node-type":"arg"}]
 ```
 
-Before you run code that an assistant wrote against a production router, test it with the read-only user or on a test router.
+在生产路由器上运行助手编写的代码之前，请先使用只读用户或测试路由器进行测试。
 
-## Troubleshoot REST requests
+## 排查 REST 请求故障 {#troubleshoot-rest-requests}
 
-The HTTP status code shows whether a request succeeded. On failure (400 or higher), the body is a JSON object with the code in `error`, its description in `message` and, for most errors, the router's reason in `detail`. For example, `POST /rest/interface/remove` with `{".id":"ether1"}` fails because `/interface` has no `remove` command:
+HTTP 状态码表示请求是否成功。当请求失败（状态码为 400 或更高）时，响应正文为 JSON 对象，其中 `error` 为代码，`message` 为说明，大多数错误还包含路由器给出的原因 `detail`。例如，`POST /rest/interface/remove` 附带 `{".id":"ether1"}` 时失败，因为 `/interface` 没有 `remove` 命令：
 
 ```json
 {"detail":"no such command or directory (remove)","error":400,"message":"Bad Request"}
 ```
 
-| Reply | Cause |
+| 响应 | 原因 |
 | :-- | :-- |
-| `401 Unauthorized` | Wrong username or password, the group has no `rest-api` policy, or the user's `address` does not allow the client. |
-| `500`, `std failure: not allowed (9)` | The group has `rest-api` but no `api` policy. |
-| `500`, `not enough permissions (9)` | The group lacks the policy for the command, for example `write` for a change or `test` for `ping`. |
-| `400`, `missing or invalid resource identifier` | The router could not apply `PATCH` or `DELETE` to a record: no record ID in the URL (for example `PATCH` on a menu without records; use `POST` with `set`), a record that cannot be removed (an Ethernet interface), a value the router refused, or a user without the `write` policy. |
-| `400`, `no such command or directory (x)` | The menu, command or record name `x` does not exist. |
-| `400`, `no such command` | The command does not exist in the menu, or `GET` was sent to a command. |
-| `400`, `no such command prefix` | The URL has a percent-encoded `*` (`%2A`) in an ID. |
-| `400`, `unknown parameter x`, `invalid value for argument x`, `missing =x=`, `failure: ...` | The console refused the parameters; the detail is the console's error message. |
-| `400`, `Failed to parse json` | The body is not valid JSON, or a number has an exponent. |
-| `400`, `Session closed` | The command ran for 60 seconds, or the request waited behind a request of the same user that did. See [Keep commands within 60 seconds](#keep-commands-within-60-seconds). |
-| `403 Forbidden` (HTML page) | The REST API is turned off for this protocol (`rest-plain` or `rest-secure` in `/ip/service/webserver`). |
-| `404 Not Found` | No record has this ID. |
-| `415 Unsupported Media Type` | The request has a body but no `Content-Type: application/json` header. |
-| Connection reset | The client address is not in the service's `available-from`. |
-| TLS or certificate error | The client does not trust the certificate, the URL names the router differently from the certificate, or `www-ssl` has no certificate. |
+| `401 Unauthorized` | 用户名或密码错误，该组没有 `rest-api` 策略，或用户的 `address` 不允许该客户端访问。 |
+| `500`, `std failure: not allowed (9)` | 该组有 `rest-api` 策略，但没有 `api` 策略。 |
+| `500`, `not enough permissions (9)` | 该组缺少命令所需的策略，例如更改需要 `write` 策略，`ping` 需要 `test` 策略。 |
+| `400`, `missing or invalid resource identifier` | 路由器无法对记录应用 `PATCH` 或 `DELETE`：URL 中没有记录 ID（例如对没有记录的菜单使用 `PATCH`；请使用带 `set` 的 `POST`），记录无法删除（以太网接口），路由器拒绝了某个值，或用户没有 `write` 策略。 |
+| `400`, `no such command or directory (x)` | 菜单、命令或记录名称 `x` 不存在。 |
+| `400`, `no such command` | 菜单中不存在该命令，或向命令发送了 `GET`。 |
+| `400`, `no such command prefix` | URL 的 ID 中包含百分比编码的 `*`（`%2A`）。 |
+| `400`, `unknown parameter x`, `invalid value for argument x`, `missing =x=`, `failure: ...` | 控制台拒绝了这些参数；详情为控制台的错误消息。 |
+| `400`, `Failed to parse json` | 消息体不是有效的 JSON，或数字包含指数。 |
+| `400`, `Session closed` | 命令运行了 60 秒，或请求排在同一用户的某个运行了 60 秒的请求之后。参阅 [将命令执行时间控制在 60 秒内](#keep-commands-within-60-seconds)。 |
+| `403 Forbidden`（HTML 页面） | 该协议的 REST API 已关闭（`/ip/service/webserver` 中的 `rest-plain` 或 `rest-secure`）。 |
+| `404 Not Found` | 没有记录具有此 ID。 |
+| `415 Unsupported Media Type` | 该请求包含消息体，但没有 `Content-Type: application/json` 请求头。 |
+| 连接重置 | 客户端地址不在该服务的 `available-from` 中。 |
+| TLS 或证书错误 | 客户端不信任该证书，URL 中的路由器名称与证书中的名称不同，或 `www-ssl` 没有证书。 |
 
-The log records REST logins in the `account` topic: `user monitoring logged in from 192.168.88.10 via rest-api`, followed by a login `via api`. A group without the `api` policy logs `login failure for user monitoring via api` after the REST login:
+日志在 `account` 主题中记录 REST 登录：`user monitoring logged in from 192.168.88.10 via rest-api`，随后记录 `via api` 登录。没有 `api` 策略的用户组在 REST 登录后记录 `login failure for user monitoring via api`：
 
 ```ros
 /log/print where topics~"account"
 ```
 
-`/user/active` lists each REST login twice: once `via rest-api` with the client address, and once `via api` without an address.
+`/user/active` 将每个 REST 登录列出两次：一次为带客户端地址的 `via rest-api`，一次为不带地址的 `via api`。
 
-## Technical details
+## 技术细节 {#technical-details}
 
 ### Sessions
 
-- The REST server logs in to the API with the user's credentials and keeps that login for 10 minutes. Requests in that time use it, whether they come over one HTTP connection or several; the next request after the 10 minutes logs in again.
-- A change to the user with `/user/set` (password, `disabled`, `address`) or `/user/remove` applies to the next request. A change to the group's policies applies when the login is renewed, up to 10 minutes later.
-- The requests of one user run one at a time; requests of different users run in parallel.
+- REST 服务器使用用户的凭据登录 API，并保持该登录状态 10 分钟。该时间内的请求使用此登录状态，无论请求通过一个还是多个 HTTP 连接发送；10 分钟后的下一个请求将重新登录。
+- 通过 `/user/set`（password、`disabled`、`address`）或 `/user/remove` 对用户所做的更改将对下一个请求生效。对用户所属组策略的更改将在登录续期时生效，续期最迟在 10 分钟后进行。
+- 同一用户的请求逐个运行；不同用户的请求并行运行。
 
-### JSON format
+### JSON 格式 {#json-format}
 
-The router broadly follows the ECMA-404 JSON standard:
+路由器大致遵循 ECMA-404 JSON 标准：
 
-- Replies encode every value as a string, even when the property holds a number or a boolean.
-- A JSON number in a request can be octal (leading `0`, `010` is 8) or hexadecimal (`0x` prefix). A number with an exponent (`2e0`) is refused with `Failed to parse json`.
-- A number sent as a string is read the way the console reads it: `"5"` is 5 and `"0x4"` is 4.
+- 响应将每个值编码为字符串，即使该属性为数字或布尔值。
+- 请求中的 JSON 数字可以是八进制（前导 `0`，`010` 为 8）或十六进制（`0x` 前缀）。带指数的数字（`2e0`）将因 `Failed to parse json` 被拒绝。
+- 以字符串发送的数字按控制台的读取方式解析：`"5"` 为 5 和 `"0x4"` 为 4。
 
 ### HTTP
 
-- The router uses HTTP/1.1 and keeps connections open (keep-alive), which saves the TCP and TLS setup of the next request.
-- A request without credentials gets `401` with `WWW-Authenticate: Basic`.
-- `PUT` answers `201 Created` with the new record's URL in the `Location` header, for example `Location: https://192.168.88.1/rest/ip/address/*18`. `DELETE` answers `204 No Content`.
-- Error replies of the REST API are JSON objects; a part of the web server turned off in `/ip/service/webserver` answers with an HTML `403` page.
+- 路由器使用 HTTP/1.1 并保持连接打开（keep-alive），从而省去下一次请求时的 TCP 和 TLS 建立过程。
+- 未提供凭据的请求会收到 `401` 以及 `WWW-Authenticate: Basic`。
+- `PUT` 返回 `201 Created`，并在 `Location` 头中包含新记录的 URL，例如 `Location: https://192.168.88.1/rest/ip/address/*18`。`DELETE` 返回 `204 No Content`。
+- REST API 的错误响应为 JSON 对象；若 Web 服务器的某部分在 `/ip/service/webserver` 中被关闭，则返回 HTML `403` 页面。

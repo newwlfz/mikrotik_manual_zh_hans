@@ -1,15 +1,16 @@
 ---
-title: "Detect Internet"
-description: 'Detect Internet gives each watched interface a state (lan, wan, internet and others) from its link, its routes and MikroTik cloud reachability, and keeps interface lists up to date with the result.'
+title: "检测互联网"
+description: "Detect Internet 根据各接口的链路、路由和 MikroTik 云可达性，为每个受监控接口确定状态（lan、wan、internet 等），并根据检测结果更新接口列表。"
 tags:
   - 'detnet'
   - 'detect-internet'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/detect-internet
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:08:17.167Z"
+translated_at: "2026-12-16T03:36:19.340Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "检测互联网"
 ---
 
 Detect Internet 监视 `detect-interface-list` 中的接口，并为每个接口确定状态：链路是否建立、路由器到 Internet 的路由是否经过该接口、MikroTik 云服务器是否可通过该接口应答。Detect Internet 会将每个接口加入您指定的 LAN、WAN 或 Internet 接口列表，从而使使用这些列表的设置和脚本随接口的当前状态变化。
@@ -117,18 +118,18 @@ Detect Internet 显示路由器活动路由使用的接口，而不是每条线�
 
 列表中每个动态成员的注释均注明将其添加的状态：`LAN detected`、`WAN detected` 或 `INTERNET detected`。
 
-### Settings changes
+### 设置更改 {#settings-changes}
 
-A change of the Detect Internet settings checks all watched interfaces again. Each interface shows `unknown` for a few seconds and then its state.
+更改 Detect Internet 设置后，将重新检测所有受监控的接口。每个接口在数秒内显示 `unknown`，随后显示其状态。
 
-## Turn it off
+## 关闭该功能 {#turn-it-off}
 
-Stop watching the interfaces:
+停止监控接口：
 
 ```ros
 /interface/detect-internet/set detect-interface-list=none
 ```
 
-This also removes the dynamic members from the lists. With no interfaces to watch, Detect Internet no longer contacts the cloud server.
+该操作还会删除列表中的动态成员。没有待监测的接口时，Detect Internet 不再连接云服务器。
 
-For all parameters, see the CLI reference for [`/interface/detect-internet`](/docs/cli-reference/interface/detect-internet) and [`/interface/detect-internet/state`](/docs/cli-reference/interface/detect-internet/state).
+所有参数详情请参阅 [`/interface/detect-internet`](/docs/cli-reference/interface/detect-internet) 和 [`/interface/detect-internet/state`](/docs/cli-reference/interface/detect-internet/state) 的 CLI 参考。

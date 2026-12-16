@@ -1,6 +1,6 @@
 ---
-title: "Bandwidth test"
-description: 'The bandwidth test measures TCP or UDP throughput between two MikroTik routers: the client in /tool/bandwidth-test sends to or receives from the bandwidth test server of the other router. It covers prerequisites, tests at a fixed or the maximum rate, reading the results and securing the server.'
+title: "带宽测试"
+description: "带宽测试用于测量两台 MikroTik 路由器之间的 TCP 或 UDP 吞吐量：/tool/bandwidth-test 中的客户端向另一台路由器的带宽测试服务器发送数据或从该服务器接收数据。本文涵盖前提条件、固定速率或最大速率测试、结果解读和服务器安全加固。"
 tags:
   - 'bandwidth'
   - 'throughput'
@@ -8,10 +8,11 @@ tags:
   - 'udp'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/bandwidth-test
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:08:17.167Z"
+translated_at: "2026-12-16T03:36:19.340Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "带宽测试"
 ---
 
 带宽测试用于测量两个 MikroTik 路由器之间的吞吐量。一台路由器上的客户端（`/tool/bandwidth-test`）连接到另一台路由器的带宽测试服务器（`/tool/bandwidth-server`），发送或接收 TCP 或 UDP 流量，并每秒显示一次速率。使用该功能可检查无线或 WAN 链路，或查找路径上的瓶颈。
@@ -183,9 +184,9 @@ TCP 显示 TCP 应用在该路径上可获得的速率：当数据包丢失或�
 /tool/bandwidth-server/set enabled=no
 ```
 
-`max-sessions` limits how many tests run at once (100 by default), whatever their number of connections. A single test cannot use more connections than `max-sessions` either, so keep it at or above the clients' `connection-count`.
+`max-sessions` 限制同时运行的测试数量（默认 100），与每个测试的连接数无关。单个测试使用的连接数也不能超过 `max-sessions`，因此该值应等于或大于客户端的 `connection-count`。
 
-The server lists the running tests in `/tool/bandwidth-server/session`, from the server's view (`send` means that the server sends):
+服务器在 `/tool/bandwidth-server/session` 中列出正在运行的测试（从服务器视角看，`send` 表示服务器发送）：
 
 ```ros
 [admin@MikroTik] > /tool/bandwidth-server/session/print \
@@ -195,25 +196,25 @@ Columns: PROTOCOL, DIRECTION, USER, TX-CURRENT, RX-CURRENT
 0  tcp       both       admin  624.1Mbps   917.2Mbps
 ```
 
-## Troubleshoot
+## 故障排查 {#troubleshoot}
 
-| Status or symptom | Cause and fix |
+| 状态或现象 | 原因和解决方法 |
 | :-- | :-- |
-| `authentication failed` | Wrong user or password, or no user when the server has `authenticate=yes`. The user must exist on the server, in a group with both the `test` and `winbox` policies (`/user/group/print` on the server). |
-| `can not connect` | The server is off or not reachable on TCP port 2000, the client is not in `allowed-addresses4`/`allowed-addresses6`, or the server already runs `max-sessions` tests. |
-| `disconnected` | The connection was lost during the test, or the test uses more connections than the server's `max-sessions`. |
-| `not allowed by device-mode` | Device mode on the router that runs the test has `bandwidth-test: no`. |
-| A UDP `receive` test shows 0 bps. | The server's UDP packets do not reach the client: the client is behind NAT or a firewall. Use TCP, or allow UDP from the server. UDP `transmit` tests work from behind NAT. |
-| The result is lower than the link speed, with a CPU load near 100%. | The router limits the test; test through the router instead (see Test a router's forwarding capacity). |
+| `authentication failed` | 用户名或密码错误，或者服务器设置 `authenticate=yes` 时未指定用户。该用户必须在服务器上存在，并位于同时具有 `test` 和 `winbox` 策略的用户组中（在服务器上执行 `/user/group/print`）。 |
+| `can not connect` | 服务器已关机或在 TCP 端口 2000 上不可达，客户端不在 `allowed-addresses4`/`allowed-addresses6` 中，或者服务器已运行 `max-sessions` 个测试。 |
+| `disconnected` | 测试期间连接丢失，或者测试使用的连接数多于服务器的 `max-sessions`。 |
+| `not allowed by device-mode` | 运行该测试的路由器上的 Device-mode 中设置了 `bandwidth-test: no`。 |
+| UDP `receive` 测试显示 0 bps。 | 服务器的 UDP 数据包无法到达客户端：客户端位于 NAT 或防火墙之后。使用 TCP，或允许来自服务器的 UDP 流量。UDP `transmit` 测试在 NAT 之后也能正常工作。 |
+| 结果低于链路速率，且 CPU 负载接近 100%。 | 路由器限制了测试；改为经路由器转发进行测试（参见“测试路由器的转发能力”）。 |
 
-## Technical details
+## 技术细节 {#technical-details}
 
-### Ports and connections
+### 端口和连接 {#ports-and-connections}
 
-The client opens a TCP connection to port 2000 of the server (the `btest` service in `/ip/service`), logs in and exchanges the results over it. UDP test data uses ports from `allocate-udp-ports-from` (2000 by default) upward on both routers: the server one port per test, the client one port per stream. Each router takes free ports, so the numbers move up while other tests run. TCP tests use `connection-count` TCP connections to port 2000. The server shows IPv4 clients in IPv4-mapped IPv6 form (the IPv4 address after `::ffff:`), for example `::ffff:192.0.2.1`.
+客户端向服务器的 2000 端口建立 TCP 连接（`/ip/service` 中的 `btest` 服务），登录后通过该连接交换测试结果。UDP 测试数据在两台路由器上均使用从 `allocate-udp-ports-from`（默认 2000）开始向上分配的端口：服务器端每个测试使用一个端口，客户端每个数据流使用一个端口。每台路由器都选用空闲端口，因此在其他测试运行期间，端口号会不断增大。TCP 测试使用 `connection-count` 个 TCP 连接连接到 2000 端口。服务器以 IPv4 映射 IPv6 形式显示 IPv4 客户端（`::ffff:` 之后的 IPv4 地址），例如 `::ffff:192.0.2.1`。
 
-### Packet size and counting
+### 数据包大小和计数 {#packet-size-and-counting}
 
-`local-udp-tx-size` and `remote-udp-tx-size` set the IP packet size: 1500 bytes is 1472 bytes of UDP data. The UDP rate counts the IP packets, the TCP rate the TCP data. Interface counters also include the Ethernet header, so they show slightly more than the test.
+`local-udp-tx-size` 和 `remote-udp-tx-size` 设置 IP 数据包大小：1500 bytes 为 1472 bytes 的 UDP 数据。UDP 速率统计 IP 数据包，TCP 速率统计 TCP 数据。接口计数器还包含 Ethernet 报头，因此显示数值略大于测试数值。
 
-For all parameters, see the [`/tool/bandwidth-test`](/docs/cli-reference/tool/bandwidth-test), [`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server) and [`/tool/bandwidth-server/session`](/docs/cli-reference/tool/bandwidth-server/session) CLI reference.
+所有参数请参阅 [`/tool/bandwidth-test`](/docs/cli-reference/tool/bandwidth-test)、[`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server) 和 [`/tool/bandwidth-server/session`](/docs/cli-reference/tool/bandwidth-server/session) 的 CLI 参考。

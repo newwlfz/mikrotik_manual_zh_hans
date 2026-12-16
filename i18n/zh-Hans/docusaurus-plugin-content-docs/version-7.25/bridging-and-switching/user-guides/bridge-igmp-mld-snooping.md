@@ -7,7 +7,7 @@ tags:
   - 'sdvoe'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:08:17.167Z"
+translated_at: "2026-12-16T03:36:19.340Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
