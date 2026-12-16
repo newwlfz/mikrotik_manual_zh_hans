@@ -1,14 +1,15 @@
 ---
-title: "Netinstall package"
-description: 'This page documents the RouterOS Netinstall package, which allows reinstalling RouterOS on MikroTik devices remotely from another router running RouterOS 7.24beta1 or newer, covering prerequisites, the /tool/netinstall menus and parameters, caching, and a Preboot Etherboot recovery use case.'
+title: "Netinstall 软件包"
+description: "本页介绍 RouterOS Netinstall 软件包：该软件包支持从运行 RouterOS 7.24beta1 或更高版本的另一个路由器，远程在 MikroTik 设备上重新安装 RouterOS；内容涵盖前提条件、`/tool/netinstall` 菜单和参数、缓存，以及 Preboot Etherboot 恢复用例。"
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/netinstall/netinstall-package
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:00:35.220Z"
+translated_at: "2026-12-16T06:28:32.172Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "Netinstall 软件包"
 ---
 
 **Netinstall 软件包**是一个额外的软件包，适用于所有运行 RouterOS 7.24beta1 及更高版本的设备，并且适用于除 SMIPS 以外的所有架构。
@@ -113,21 +114,21 @@ translation_source: "llm"
 
 ## 使用场景 {#use-cases}
 
-The **Netinstall package** can be used within the [Preboot Etherboot](/docs/hardware/routerboard#preboot-etherboot) for the scenario when one of the MikroTik routers with a Netinstall package installed is dedicated for remote recovery purposes.
-Set the `preboot-etherboot-server=ip_address` of the Netinstall server and reinstall the RouterOS remotely in case of any issues with a target device.
-When using `preboot-etherboot-server`, configure an appropriate **IP range** on the Netinstall server to handle the Etherboot requests.
+**Netinstall 软件包** 可在 [Preboot Etherboot](/docs/hardware/routerboard#preboot-etherboot) 中使用，适用于将一台安装了 Netinstall 软件包的 MikroTik 路由器专用于远程恢复的场景。
+设置 Netinstall 服务器的 `preboot-etherboot-server=ip_address`，目标设备出现任何问题时可远程重新安装 RouterOS。
+使用 `preboot-etherboot-server` 时，在 Netinstall 服务器上配置适当的 **IP 地址范围**，以处理 Etherboot 请求。
 
 :::danger
-Remember to disable or strictly filter the rules created not to unintentionally reinstall the system on each reboot.
+切记禁用或严格过滤已创建的规则，以免在每次重启时意外重新安装系统。
 :::
 
-### Netinstall package Example
+### Netinstall 软件包示例 {#netinstall-package-example}
 
 ```bash
 [admin@MikroTik] /tool/netinstall/add interface=bridge1 keep-old-configuration=no apply-default-configuration=yes auto-reboot=reboot mac-address=01:23:45:67:89:BB extra-packages=wifi-qcom,container version=7.23.1 ip-range=192.168.88.10-192.168.88.20
 ```
 
-Verify the cached packages:
+验证缓存的软件包：
 
 ```bash
 [admin@MikroTik] /tool/netinstall/cache/print 
@@ -139,7 +140,7 @@ Columns: PATH, URL, STATUS
 3  NetinstallCache/wifi-qcom-7.23.1-arm64.npk  https://upgrade.mikrotik.com/routeros/7.23.1/wifi-qcom-7.23.1-arm64.npk  downloaded
 ```
 
-Check the device state after installation:
+安装后检查设备状态：
 
 ```bash
 [admin@MikroTik] /tool/netinstall/devices/print 
@@ -150,19 +151,19 @@ Columns: MAC-ADDRESS, INTERFACE, STATE, LAST-STATE-UPDATE, EXTRA-PACKAGES, VERSI
                                                               wifi-qcom 
 ```
 
-### Netinstall package FlashFig Example
+### Netinstall 软件包 FlashFig 示例 {#netinstall-package-flashfig-example}
 
-The Netinstall package includes FlashFig functionality, making the batch configuration process much simpler.
-A common setup uses a PoE switch with bridged ports.
+Netinstall 软件包包含 FlashFig 功能，批量配置过程因此大幅简化。
+常见组网使用带桥接端口的 PoE 交换机。
 
 :::warning
-Set the bridge `protocol-mode=none` or `/interface/bridge/port set 0,1... edge=yes`.
+将网桥设置为 `protocol-mode=none`，或执行 `/interface/bridge/port set 0,1... edge=yes`。
 :::
 
-The physical setup:
+物理组网：
 
-- Connect the **Netinstall server** (Router1, ether2) to a port on the PoE switch.
-- Connect the **target device** to another port on the same PoE switch.
+- 将 **Netinstall 服务器**（Router1，ether2）连接到 PoE 交换机的一个端口。
+- 将 **目标设备** 连接到同一 PoE 交换机的另一个端口。
 
 ```bash
 [admin@MikroTik] /tool/netinstall/devices/print 
@@ -173,5 +174,5 @@ Columns: MAC-ADDRESS, INTERFACE, STATE, LAST-STATE-UPDATE, MODEL, AUTO-REBOOT
 ```
 
 :::tip
-Looking for a different installation method? See the [**Windows**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows) or [**Linux**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux) instructions.
+寻找其他安装方法？请参阅 [**Windows**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows) 或 [**Linux**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux) 说明。
 :::

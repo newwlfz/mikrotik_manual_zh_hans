@@ -1,14 +1,15 @@
 ---
-title: "Netinstall for Windows"
-description: 'This page explains how to install or reinstall RouterOS on MikroTik devices using the Netinstall utility on Windows, covering prerequisites, network preparation with a static IP, booting the device in Etherboot mode, installation parameters, and post-installation steps.'
+title: "Windows 版 Netinstall"
+description: "本页介绍如何在 Windows 上使用 Netinstall 工具在 MikroTik 设备上安装或重新安装 RouterOS，涵盖前提条件、使用静态 IP 进行网络准备、以 Etherboot 模式启动设备、安装参数以及安装后步骤。"
 tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/netinstall/netinstall-windows
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:00:35.220Z"
+translated_at: "2026-12-16T06:28:32.172Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "Windows 版 Netinstall"
 ---
 
 本指南介绍如何在 Windows 计算机上使用 Netinstall 工具，将 RouterOS 安装到 MikroTik 设备上。
@@ -119,56 +120,56 @@ Netinstall 也可以在本地网络中运行。在这种情况下，可以跳过
 1. 使用以太网线将设备直接连接到计算机（中间不要经过任何其他设备）。
 2. 将以太网线插入设备的 **Ether1** 端口或标有 **BOOT** 的端口。
    :::danger
-   Some computers (especially USB Ethernet adapters) may create extra link flaps, causing Netinstall to fail to detect a device in Etherboot mode. If this occurs, use a switch between your device and computer, or use a RouterOS-powered router in bridge mode. If using a router in bridge mode, disable any DHCP client on the bridge interface and disable the [Detect Internet](/docs/diagnostics-monitoring-and-troubleshooting/detect-internet) feature.
+   某些计算机（尤其是 USB 以太网适配器）可能会产生额外的链路抖动，导致 Netinstall 无法检测到处于 Etherboot 模式的设备。如出现该情况，请在设备和计算机之间使用交换机，或使用运行 RouterOS 的路由器并将其设置为网桥模式。如使用网桥模式的路由器，请禁用网桥接口上的任何 DHCP Client，并禁用 [Detect Internet](/docs/diagnostics-monitoring-and-troubleshooting/detect-internet) 功能。
 
-   Netinstall uses BOOTP packets, which use the same port numbers as DHCP packets. If using a switch, ensure the bridge port is not blocked by other network devices. If you have DHCP snooping enabled, enable "trusted" on the bridge port facing the Netinstall PC.
+   Netinstall 使用 BOOTP 数据包，其端口号与 DHCP 数据包相同。如使用交换机，请确保网桥端口未被其他网络设备阻塞。如已启用 DHCP snooping，请在面向 Netinstall PC 的网桥端口上启用 “trusted”。
    :::
 
-3. Power up your device and put it into Etherboot mode.
+3. 启动设备并使其进入 Etherboot 模式。
 
-## Install RouterOS
+## 安装 RouterOS {#install-routeros}
 
-1. Wait for the device to appear in Netinstall.
+1. 等待设备出现在 Netinstall 中。
 
-2. Select the device and click **Browse**. Navigate to your RouterOS packages location and press **OK**.
+2. 选择该设备并单击 **Browse**。转到 RouterOS 软件包所在位置，然后按 **OK**。
 
    ![](/img/cdce5835cc961661.png)
 
-3. The **"Keep old configuration"** process downloads the configuration database from the router, reinstalls the router (including disk formatting), and uploads the configuration back. This process applies only to the configuration itself and does not affect files, including databases like User Manager database, Dude database, and others.
+3. **“Keep old configuration”** 过程会从路由器下载配置数据库，重新安装路由器（包括格式化磁盘），然后将配置上传回去。该过程仅适用于配置本身，不会影响文件，包括 User Manager 数据库、Dude 数据库等。
 
    ![](/img/3c8668518faad329.png)
 
-4. The **"Keep branding"** option allows you to retain the device's already installed branding package without reinstalling it using Netinstall.
+4. **“Keep branding”** 选项允许保留设备已安装的 branding 包，而无需使用 Netinstall 重新安装该包。
 
    ![](/img/a9503edb1445efa4.png)
 
    :::tip
-   When using the **Configure script** option, it is recommended to introduce a [delay](/docs/getting-started/configuration-management#startup-delay) before configuration execution.
+   使用 **Configure script** 选项时，建议在配置执行前添加[延迟](/docs/getting-started/configuration-management#startup-delay)。
    :::
 
-5. Select your desired RouterOS packages and press **Install**.
+5. 选择所需的 RouterOS 软件包，然后按 **Install**。
 
    ![](/img/0965aedf27576b5a.png)
 
-6. Wait for the installation to complete. Depending on the Netinstall version and device, a manual reboot may be required.
+6. 等待安装完成。取决于 Netinstall 版本和设备，可能需要手动重启。
 
    ![](/img/d57d515d46955d0e.png)
    :::warning
-   If you downloaded RouterOS packages for multiple architectures, Netinstall will only display the appropriate architecture packages for your device after selecting it. Unsupported packages will not appear in the window.
+   如果下载了适用于多种架构的 RouterOS 软件包，Netinstall 只会在选择设备后显示适合该设备架构的软件包。不受支持的软件包不会显示在窗口中。
 
-   If the installation does not start (progress bar not moving or no status shown), try closing and reopening Netinstall, or put the device into Etherboot mode again. If the issue persists, try using Netinstall on a different computer.
+   如果安装未启动（进度条不动或未显示状态），请尝试关闭并重新打开 Netinstall，或再次将设备置于 Etherboot 模式。如果问题仍然存在，请尝试在另一台计算机上使用 Netinstall。
    :::
 
 ## Post-Installation
 
-After using Netinstall, the device resets to defaults (unless you specified not to apply the default configuration or Keep old configuration). For security reasons, some devices are not accessible through the **Ether1** port when using the default configuration. See [Default configuration](/docs/getting-started/configuration-management/default-configurations) for details.
+使用 Netinstall 后，设备将恢复为默认配置（除非您已选择不应用默认配置或保留旧配置）。出于安全原因，某些设备在默认配置下无法通过 **Ether1** 端口访问。详情请参阅 [默认配置](/docs/getting-started/configuration-management/default-configurations)。
 
-## Complete Setup
+## 完成设置 {#complete-setup}
 
-Your device is now ready. Configure your device as needed and reconnect it to your network.
+设备现已就绪。请按需配置设备，然后将其重新连接到网络。
 
 [First Time Configuration](/docs/getting-started/first-time-configuration)
 
 :::tip
-Looking for a different installation method? See the [**Linux**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux) or [**Netinstall Package**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package) instructions.
+需要其他安装方法？请参阅 [**Linux**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux) 或 [**Netinstall Package**](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package) 说明。
 :::

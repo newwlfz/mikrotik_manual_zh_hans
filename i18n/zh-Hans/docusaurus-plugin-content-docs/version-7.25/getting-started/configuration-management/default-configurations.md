@@ -7,7 +7,7 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:00:35.220Z"
+translated_at: "2026-12-16T06:28:32.172Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -118,10 +118,10 @@ translation_source: "llm"
 
 |  |  |
 | :-- | :-- |
-| *gateway* | lte1 |
-| *ip4 firewall* | enabled |
-| *ip6 firewall* | enabled |
-| *NAT* | enabled |
+| *网关* | lte1 |
+| *ip4 防火墙* | 已启用 |
+| *ip6 防火墙* | 已启用 |
+| *NAT* | 已启用 |
 
 **Login**
 
@@ -188,77 +188,77 @@ translation_source: "llm"
 
 **Login**
 
-- admin user is protected by a password
+- admin 用户受密码保护
 
-**Configuration preview**:  
+**配置预览**：  
 [RouterMode.txt](pathname:///assets/167706790_RouterMode.txt)
 
-## PTP Bridge
+## PTP 网桥 {#ptp-bridge}
 ---
 
-Ethernet is bridged with a wireless interface. IP address 192.168.88.1/24 is set on the bridge interface. There are two options - CPE and AP. For CPE, the wireless interface uses "station-bridge" mode, and for AP, it uses "bridge" mode.
+Ethernet 与无线接口桥接。在网桥接口上设置 IP 地址 192.168.88.1/24。有两种选项：CPE 和 AP。对于 CPE，无线接口使用“station-bridge”模式；对于 AP，则使用“bridge”模式。
 
-List of routers using this type of configuration:
+使用此类配置的路由器列表：
 
-- DynaDish - as CPE
+- DynaDish - 用作 CPE
 
-**PTP Bridge Mode**
+**PTP 网桥模式**
 
-- Wireless and LAN interfaces are bridged;
+- 无线和 LAN 接口已桥接；
 
-**LAN Configuration:**
+**LAN 配置：**
 
 **Login**
 
-- admin user is protected by a password
+- admin 用户受密码保护
 
-**Configuration preview**:  
+**配置预览**：  
 [PTP_Bridge.txt](pathname:///assets/167706792_PTP_Bridge.txt)
 
-## W60G Bridge
+## W60G 网桥 {#w60g-bridge}
 ---
 
-This configuration type is applied to routers that have a 60 GHz point-to-point link.
+该配置类型适用于具有 60 GHz 点对点链路的路由器。
 
-List of routers using this type of configuration:
+使用此类配置的路由器列表：
 
-- Cube, Cube Pro
-- nRAY, Dish
+- Cube、Cube Pro
+- nRAY、Dish
 - Wireless Wire kit
-- wAP 60G - with level3 license
+- wAP 60G - 附带 level3 许可证
 
-**W60G Bridge Mode**
+**W60G 网桥模式**
 
-- W60G and LAN interfaces are bridged;
+- W60G 和 LAN 接口已桥接；
 
-**wlan60-1 Configuration**
+**wlan60-1 配置**
 
 |  |  |
 | :-- | :-- |
 | *SSID* | MikroTik |
 | *mode* | station-bridge |
 | *password* | no |
-| *IP address* | 192.168.88.1/24 is set on the bridge |
+| *IP 地址* | 192.168.88.1/24 设置在网桥上 |
 
 **Login**
 
-- admin user is protected by a password
+- admin 用户受密码保护
 
-**Configuration preview**:  
+**配置预览**：  
 [W60G_Bridge.txt](pathname:///assets/167706793_W60G_Bridge.txt)
 
-## WISP Bridge
+## WISP 网桥 {#wisp-bridge}
 ---
 
-The configuration matches PTP Bridge in AP mode, except that wireless mode is set to ap\_bridge for PTMP setups. You can access the router directly by using a MAC address. If the device is connected to a network with an enabled DHCP server, a DHCP client configured on the bridge interface gets an IP address that you can use to access the router.
+该配置与 AP 模式下的 PTP Bridge 配置相同，不同之处在于 PTMP 部署时无线模式设置为 ap\_bridge。可使用 MAC 地址直接访问路由器。如果设备连接到已启用 DHCP Server 的网络，则在网桥接口上配置的 DHCP Client 将获取 IP 地址，可使用该 IP 地址访问路由器。
 
-List of routers using this type of configuration:
+使用此类配置的路由器列表：
 
-- RB 911,912,921,922 - with Level4 license.
+- RB 911,912,921,922 - 含 Level4 许可证。
 - Groove A, RB 711 A
 - BaseBox, NetBox
 - mANTBox, NetMetal
-- wAP 60G AP - with level4 license.
+- wAP 60G AP - 含 level4 许可证。
 - LtAP
 - CME
 
