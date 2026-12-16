@@ -16981,7 +16981,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "da7dfdf6a93f6dd4906c5ca6e67f7e9a5fc4793d79458f340758ed0b9ebba8d3",
-   "mdx_checked_sha256": "da7dfdf6a93f6dd4906c5ca6e67f7e9a5fc4793d79458f340758ed0b9ebba8d3"
+   "mdx_checked_sha256": "da7dfdf6a93f6dd4906c5ca6e67f7e9a5fc4793d79458f340758ed0b9ebba8d3",
+   "fence_checked_sha256": "da7dfdf6a93f6dd4906c5ca6e67f7e9a5fc4793d79458f340758ed0b9ebba8d3"
   },
   "versioned_docs/version-7.25/bridging-and-switching/user-guides/bridge-vlan-table.md": {
    "section": "docs-7.25",
@@ -47122,5 +47123,5 @@
    "source_blocks": "0de17bbcd39dbf61cb3f91d52c6766fce2ff75aef8c95076c2da5e4338f80dc92523263fb781ef555cbc9b8c722c4d4ca65be6c03e536b98b1caa9bdda3bf031707344600ae44ecdfbb50b65dbb81d7fcf5b70cdb5544b251ab120d2"
   }
  },
- "generated_at": "2026-12-16T23:07:27+00:00"
+ "generated_at": "2026-12-16T23:13:53+00:00"
 }
