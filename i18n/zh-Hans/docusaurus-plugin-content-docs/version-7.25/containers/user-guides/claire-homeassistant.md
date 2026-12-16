@@ -1,5 +1,5 @@
 ---
-title: "Pair Claire with Home Assistant on hAP be³ Media"
+title: "将 Claire 与 hAP be³ Media 上的 Home Assistant 配对"
 description: "在 hAP be³ Media 上安装支持 Thread 的 Home Assistant 应用，并使用 Home Assistant Companion 应用配对 Claire 空气质量传感器。"
 tags:
   - 'container'
@@ -8,10 +8,11 @@ tags:
   - 'thread'
 source: https://manual.mikrotik.com/docs/7.25/containers/user-guides/claire-homeassistant
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T02:40:14.265Z"
+translated_at: "2026-12-16T03:08:17.167Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "Claire 和 Home Assistant"
 ---
 
 将 Claire 或 Claire Lite 空气质量传感器与 **hAP be³ Media** 上的 Home Assistant 配对，即可在手机或网页浏览器中查看传感器读数，并将其用于自动化和警报。

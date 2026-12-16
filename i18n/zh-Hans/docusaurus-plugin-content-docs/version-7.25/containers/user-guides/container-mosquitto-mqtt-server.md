@@ -1,15 +1,16 @@
 ---
-title: "Container - mosquitto MQTT server"
-description: 'This page introduces using MikroTik RouterOS containers to run an eclipse-mosquitto MQTT server for IoT applications, detailing container setup steps including networking, environment variables, and mounts with SSL support warnings.'
+title: "Container - mosquitto MQTT 服务器"
+description: "本页介绍如何使用 MikroTik RouterOS Container 运行面向 IoT 应用的 eclipse-mosquitto MQTT 服务器，并详细说明 Container 的设置步骤，包括网络配置、环境变量和挂载，以及有关 SSL 支持的警告。"
 tags:
   - 'mqtt'
   - 'container'
 source: https://manual.mikrotik.com/docs/7.25/containers/user-guides/container-mosquitto-mqtt-server
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T02:40:14.265Z"
+translated_at: "2026-12-16T03:08:17.167Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "Container - mosquitto MQTT 服务器"
 ---
 
 ## 简介 {#introduction}
@@ -205,7 +206,7 @@ mosquitto.conf                                                                  
 /container/start 0
 ```
 
-If you have enabled container logging, you would see something like this in the [Logs](/docs/diagnostics-monitoring-and-troubleshooting/log)  section:
+如果已启用 Container 日志记录，则在 [日志](/docs/diagnostics-monitoring-and-troubleshooting/log) 部分会看到类似内容：
 
 ```text
  12:12:46 container,info,debug 1707214366: mosquitto version 2.0.18 starting
@@ -215,31 +216,31 @@ If you have enabled container logging, you would see something like this in the 
  12:12:46 container,info,debug 1707214366: mosquitto version 2.0.18 running
 ```
 
-## MQTT publish and subscribe
+## MQTT 发布和订阅 {#mqtt-publish-and-subscribe}
 
-**Sub-menu:** `/iot/mqtt`
+**子菜单：** `/iot/mqtt`
 
-***note**:* The **iot** package is required.
+***注意**：* 需要 **iot** 软件包。
 
-Add an MQTT broker:
+添加 MQTT 代理：
 
 ```ros
 /iot/mqtt/brokers/add name=mosquitto username=test address=172.19.0.2
 ```
 
-Subscribe to the MQTT broker and the required topic:
+订阅 MQTT 代理和所需主题：
 
 ```ros
 /iot/mqtt/subscribe broker=mosquitto topic=test/topic
 ```
 
-Publish a static MQTT message:
+发布静态 MQTT 消息：
 
 ```ros
 /iot/mqtt/publish broker="mosquitto" topic="test/topic" message="{\"test\":\"123\"}"
 ```
 
-Check subscriptions for received messages:
+检查订阅以查看收到的消息：
 
 ```ros
 /iot/mqtt/subscriptions/recv/print
@@ -247,7 +248,7 @@ Check subscriptions for received messages:
    time=2023-07-12 10:01:40 
 ```
 
-You can also check the container logs (if enabled), to confirm the mosquitto is operational:
+还可查看 Container 日志（若已启用），以确认 mosquitto 运行正常：
 
 ```text
  12:47:28 container,info,debug 1675421248: New connection from 172.19.0.1:42240 on port 1883.
@@ -257,17 +258,17 @@ You can also check the container logs (if enabled), to confirm the mosquitto is 
 
 ## SSL MQTT
 
-Using **non-SSL MQTT** for a production environment **is not secure**. One can easily [capture/sniff](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) the packet exchange between the broker and the publisher and, as a result, will be able to obtain user credentials and other sensitive information.
+在生产环境中使用 **non-SSL MQTT** **不安全**。可以轻松[捕获/嗅探](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) broker 与 publisher 之间的数据包交换，从而获取用户凭据和其他敏感信息。
 
-To increase security, use SSL MQTT.
+为提高安全性，请使用 SSL MQTT。
 
-The first step is to generate the certificates. In this example, we will use a simple Root CA scenario (with no device/client certificate requirement).
+第一步是生成证书。本示例使用简单的 Root CA 场景（无需设备/客户端证书）。
 
-Use the official [mosquitto-tls user guide](https://mosquitto.org/man/mosquitto-tls-7.html) for the step-by-step.
+分步操作请参阅官方 [mosquitto-tls 用户指南](https://mosquitto.org/man/mosquitto-tls-7.html)。
 
-### Server configuration
+### 服务器配置 {#server-configuration}
 
-You should have generated ca.crt (Certificate Authority file), server.crt (server certificate) and server.key (server's key):
+您应已生成 ca.crt（证书颁发机构文件）、server.crt（服务器证书）和 server.key（服务器密钥）：
 
 ```powershell
 C:\Users\Administrator\Desktop\Container>dir
@@ -285,7 +286,7 @@ C:\Users\Administrator\Desktop\Container>dir
                2 Dir(s)  52,401,184,768 bytes free
 ```
 
-Open the mounted "**mosquitto.conf**" via your preferred text editor (notepad or any other), and just overwrite it with the lines shown below:
+使用您常用的文本编辑器（notepad 或任意其他编辑器）打开已挂载的“**mosquitto.conf**”，并用下方列出的行覆盖其内容：
 
 ```text
 tls_version tlsv1.2
@@ -296,21 +297,20 @@ keyfile /mosquitto/config/server.key
 certfile /mosquitto/config/server.crt
 ```
 
-- **tls\_version** line sets minimal TLS version.
-- **port 8883** will make the installation listen for incoming network connection on the specified port.
-- **allow\_anonymous true** determines whether clients that connect without providing a username are allowed to connect.
+- **tls\_version** 行用于设置最低 TLS 版本。
+- **port 8883** 将使该安装实例监听指定端口上的传入网络连接。
+- **allow\_anonymous true** 决定是否允许客户端在不提供用户名的情况下连接。
 
 :::warning
 
-We are using a basic SSL configuration for testing purposes. **allow\_anonymous true** is not a secure setting for the production environment.
-
+此处使用基础 SSL 配置仅用于测试。**allow\_anonymous true** 不是生产环境的安全设置。
 :::
 
-- **cafile /mosquitto/config/ca.crt** line specifies a path to the CA certificate file.
-- **keyfile /mosquitto/config/server.key** line specifies a path to the server key file.
-- **certfile /mosquitto/config/server.crt** line specifies a path to the server certificate file.
+- **cafile /mosquitto/config/ca.crt** 行指定 CA 证书文件的路径。
+- **keyfile /mosquitto/config/server.key** 行指定服务器密钥文件的路径。
+- **certfile /mosquitto/config/server.crt** 行指定服务器证书文件的路径。
 
-Upload the certificate files and an updated SSL-ready mosquitto.conf file into the mounted folder "**mosquitto\_mounted**":
+将证书文件和更新后且支持 SSL 的 mosquitto.conf 文件上传到挂载文件夹“**mosquitto\_mounted**”中：
 
 ```powershell
 C:\Users\Administrator\Desktop\Container>sftp admin@192.168.88.1
@@ -334,14 +334,14 @@ Uploading mosquitto.conf to /mosquitto_mounted/mosquitto.conf
 mosquitto.conf                                                                        100%  162    32.2KB/s   00:00
 ```
 
-Restart the container:
+重启 Container：
 
 ```ros
 [admin@MikroTik] > /container/stop 0
 [admin@MikroTik] > /container/start 0
 ```
 
-Confirm that the broker listens on port 8883 using the logs:
+通过日志确认 broker 监听端口 8883：
 
 ```text
  11:20:41 container,info,debug 1689160841: mosquitto version 2.0.15 starting
@@ -352,9 +352,9 @@ Confirm that the broker listens on port 8883 using the logs:
  11:22:24 system,info,account user admin logged in from 10.5.217.34 via local
 ```
 
-### Testing the connection
+### 测试连接 {#testing-the-connection}
 
-Upload the CA certificate (**ca.crt**) into RouterOS, into the device's "File List":
+将 CA 证书（**ca.crt**）上传到 RouterOS 设备的“File List”中：
 
 ```ros
 /file/print
@@ -369,31 +369,31 @@ Columns: NAME, TYPE, SIZE, CREATION-TIME
 6  ca.crt              .crt file        1322  2023-07-12 11:28:23
 ```
 
-Import the certificate:
+导入证书：
 
 ```ros
 /certificate/import file-name=ca.crt passphrase=""
 ```
 
-Add MQTT broker for SSL connection:
+为 SSL 连接添加 MQTT 代理：
 
 ```ros
 /iot/mqtt/brokers/add name=mosquittoSSL username=test address=172.19.0.2 port=8883 ssl=yes
 ```
 
-Subscribe to the MQTT broker and the required topic:
+订阅 MQTT 代理和所需主题：
 
 ```ros
 /iot/mqtt/subscribe broker=mosquittoSSL topic=test/topic
 ```
 
-Publish a static MQTT message:
+发布静态 MQTT 消息：
 
 ```ros
 /iot/mqtt/publish broker="mosquittoSSL" topic="test/topic" message="{\"test\":\"123\"}"
 ```
 
-Check subscriptions for received messages:
+检查订阅以查看收到的消息：
 
 ```ros
 /iot/mqtt/subscriptions/recv/print

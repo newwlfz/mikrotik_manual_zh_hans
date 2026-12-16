@@ -1,16 +1,17 @@
 ---
-title: "Apps"
-description: 'The Apps menu provides a catalog of pre-configured applications deployable via containers, with automatic RouterOS configuration and support for multiple container registries. It requires Container package installation, physical access for initial setup, and includes security considerations such as certificate verification and hardware device management.'
+title: "应用"
+description: "Apps 菜单提供预配置应用目录，这些应用可通过 Container 部署，具备 RouterOS 自动配置能力，并支持多个 Container 镜像仓库。使用前需安装 Container 软件包，初始设置需要物理访问；同时还需考虑证书验证、硬件设备管理等安全事项。"
 tags:
   - 'container'
   - 'apps'
   - 'security'
 source: https://manual.mikrotik.com/docs/7.25/containers/apps
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T02:40:14.265Z"
+translated_at: "2026-12-16T03:08:17.167Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "应用"
 ---
 
 #### 摘要 {#summary}

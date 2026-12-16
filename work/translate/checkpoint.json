@@ -1,44 +1,44 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261216T024014Z-341615",
- "started_at": "2026-12-16T02:40:14.729Z",
- "started_ms": 1797388814729,
+ "run_id": "20261216T030817Z-facdb5",
+ "started_at": "2026-12-16T03:08:17.737Z",
+ "started_ms": 1797390497737,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797390314729,
- "deadline": "2026-12-16T03:05:14.729Z",
+ "deadline_ms": 1797391997737,
+ "deadline": "2026-12-16T03:33:17.737Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-16T03:04:14.730Z",
- "stopped_ms": 1797390254730,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-16T03:32:27.448Z",
+ "stopped_ms": 1797391947448,
+ "elapsed_ms": 1449711,
+ "headroom_ms": 50289,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
-  "page_index": 64
+  "file_rel": "diagnostics-monitoring-and-troubleshooting/bandwidth-test.md",
+  "page_index": 51
  },
  "completed": [
-  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/developer-guides/scripting.md",
+  "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.24/internet-of-things/bluetooth.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
-  "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/network-management/cloud.md",
+  "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
@@ -51,48 +51,35 @@
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.24/wireless/w60g.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/user-manager/router/reset-counters.md",
-  "docs-7.25/cli-reference/user-manager/router.md",
-  "docs-7.25/cli-reference/user-manager/session/close-session.md",
-  "docs-7.25/cli-reference/user-manager/session.md",
-  "docs-7.25/cli-reference/user-manager/user/add-batch-users.md",
-  "docs-7.25/cli-reference/user-manager/user/generate-voucher.md",
-  "docs-7.25/cli-reference/user-manager/user/group.md",
-  "docs-7.25/cli-reference/user-manager/user/monitor.md",
-  "docs-7.25/cli-reference/user-manager/user-profile/activate-user-profile.md",
-  "docs-7.25/cli-reference/user-manager/user-profile.md",
-  "docs-7.25/cli-reference/user-manager/user.md",
-  "docs-7.25/cli-reference/user-manager.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.25/cli-reference/zerotier/controller/member.md",
-  "docs-7.25/cli-reference/user.md",
-  "docs-7.25/cli-reference/zerotier/interface.md",
-  "docs-7.25/cli-reference/zerotier/peer/hint.md",
-  "docs-7.25/cli-reference/zerotier/peer.md",
-  "docs-7.25/cli-reference/zerotier/controller.md",
-  "docs-7.25/cli-reference/zerotier.md",
-  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "docs-7.25/cli-reference.md",
-  "docs-7.25/containers/user-guides/container-freeradius-server.md",
-  "docs-7.25/containers/apps/available-apps.md",
-  "docs-7.25/containers/user-guides/container-haproxy.md",
-  "docs-7.25/containers/user-guides/container-homeassistant.md",
-  "docs-7.25/containers/user-guides/container-matrix-synapse.md",
-  "docs-7.25/containers/user-guides/container-postgres.md",
   "docs-7.25/containers/apps.md",
+  "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
   "docs-7.25/containers/user-guides/container-mosquitto-mqtt-server.md",
   "docs-7.25/containers/user-guides/claire-homeassistant.md",
-  "docs-7.25/containers/user-guides/container-thingsboard-mqtt-http-server.md"
+  "docs-7.25/containers/user-guides/container-thingsboard-mqtt-http-server.md",
+  "docs-7.25/developer-guides/api/python3-example.md",
+  "docs-7.25/developer-guides/api.md",
+  "docs-7.25/containers/veth.md",
+  "docs-7.25/developer-guides/scripting/scripting-examples.md",
+  "docs-7.25/developer-guides/scripting/scripting-tips-and-tricks.md",
+  "docs-7.25/containers/apps/available-apps.md",
+  "docs-7.25/developer-guides.md",
+  "docs-7.25/developer-guides/scripting.md",
+  "docs-7.25/containers.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/downgrading-routeros.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/detect-internet.md",
+  "docs-7.25/developer-guides/rest-api.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/bandwidth-test.md"
  ],
- "completed_pages": 64,
+ "completed_pages": 51,
  "pending": {
-  "blocks": 45876,
-  "titles": 923,
-  "labels": 217,
-  "descriptions": 704,
-  "pages": 2295,
-  "units": 47720,
+  "blocks": 45118,
+  "titles": 913,
+  "labels": 206,
+  "descriptions": 692,
+  "pages": 2283,
+  "units": 46929,
   "bySection": {
    "docs": {
     "blocks": 18784,
@@ -101,10 +88,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 12109,
-    "titles": 229,
-    "sidebar_labels": 215,
-    "descriptions": 317
+    "blocks": 11351,
+    "titles": 219,
+    "sidebar_labels": 204,
+    "descriptions": 305
    },
    "docs-7.24": {
     "blocks": 412,
@@ -12284,112 +12271,24 @@
    },
    {
     "section": "docs-7.25",
-    "path": "containers/apps.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/user-guides/claire-homeassistant.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/user-guides/container-mosquitto-mqtt-server.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
-    "blocks": 94,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/veth.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers.md",
-    "blocks": 150,
-    "title": false,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "developer-guides/api/python3-example.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "developer-guides/api.md",
-    "blocks": 89,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "developer-guides/rest-api.md",
-    "blocks": 100,
+    "blocks": 36,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "developer-guides/scripting/scripting-examples.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "developer-guides/scripting/scripting-tips-and-tricks.md",
-    "blocks": 65,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "developer-guides/scripting.md",
-    "blocks": 135,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "developer-guides.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/bandwidth-test.md",
-    "blocks": 42,
+    "blocks": 10,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12397,15 +12296,7 @@
    {
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/detect-internet.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/downgrading-routeros.md",
-    "blocks": 8,
+    "blocks": 6,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -18503,26 +18394,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 932,
-  "shard_entries": 19338,
-  "merged_entries": 19167
+  "shard_files": 937,
+  "shard_entries": 20070,
+  "merged_entries": 19895
  },
  "counts": {
-  "translated": 522,
-  "llm_translated": 96,
-  "tm_reused": 426,
-  "titles": 4,
-  "labels": 4,
+  "translated": 860,
+  "llm_translated": 193,
+  "tm_reused": 667,
+  "titles": 11,
+  "labels": 12,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261216T021151Z-48862c",
+  "run_id": "20261216T024014Z-341615",
   "locale": "zh-Hans",
-  "started_at": "2026-12-16T02:11:51.270Z",
-  "finished_at": "2026-12-16T02:36:04.348Z",
+  "started_at": "2026-12-16T02:40:14.729Z",
+  "finished_at": "2026-12-16T03:04:14.730Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 134,
-  "tm_merged_entries": 18784
+  "translated": 522,
+  "tm_merged_entries": 19167
  }
 }

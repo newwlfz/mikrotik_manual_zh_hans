@@ -7,7 +7,7 @@ tags:
   - 'adlist'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dns
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-16T02:40:14.265Z"
+translated_at: "2026-12-16T03:08:17.167Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
