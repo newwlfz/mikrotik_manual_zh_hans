@@ -6,7 +6,7 @@ tags:
   - 'release-chains'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/upgrade
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:28:32.172Z"
+translated_at: "2026-12-16T06:57:27.900Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -37,24 +37,24 @@ RouterOS 版本通过多个“发布链”发布：Long term、Stable、Testing 
 
 如果安装了自定义软件包，下载器会考虑这一点，并下载所有必需的软件包。
 
-### Check for Updates settings
+### 检查更新设置 {#check-for-updates-settings}
 
-The connection to the MikroTik download server can be fine-tuned in the System → Packages → Check for Updates window, or with the [`/system/package/update/set`](/docs/cli-reference/system/package/update) command:
+在 System → Packages → Check for Updates 窗口中，或使用 [`/system/package/update/set`](/docs/cli-reference/system/package/update) 命令，可对 MikroTik 下载服务器连接进行微调：
 
-- **Channel**: Upgrade channel to use when checking for new versions. The [release chains](#version-numbering) are described in the Version numbering section.
-- **Mode**: Protocol for connecting to the MikroTik download server. Use `http` only if your network blocks HTTPS. HTTPS is recommended.
-- **IP version**: IP version preference for connecting to the MikroTik download server.
-- **Check certificate**: Whether and how to validate the server SSL certificate. Always use `yes` to ensure a secure connection. `yes-without-crl` can be used to skip CRL validation.
+- **Channel**：检查新版本时使用的升级通道。[发布系列](#version-numbering) 在版本编号一节中说明。
+- **Mode**：连接到 MikroTik 下载服务器的协议。仅当网络阻止 HTTPS 时使用 `http`。建议使用 HTTPS。
+- **IP version**：连接到 MikroTik 下载服务器时优先使用的 IP 版本。
+- **Check certificate**：是否以及如何验证服务器 SSL 证书。始终使用 `yes` 以确保安全连接。使用 `yes-without-crl` 可跳过 CRL 验证。
 
 ```ros
 /system/package/update/set channel=stable mode=https ip-version=auto check-certificate=yes
 ```
 
 :::warning
-It is strongly recommended to upgrade the bootloader after RouterOS update. To upgrade the bootloader, execute the [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) command in CLI, followed by a reboot. Alternatively, navigate to the GUI System → RouterBOARD menu and select the "Upgrade" button, then reboot the device.
+强烈建议在 RouterOS 更新后升级 bootloader。要升级 bootloader，请在 CLI 中执行 [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) 命令，然后重新启动。或者，打开 GUI 中的 System → RouterBOARD 菜单，选择“Upgrade”按钮，然后重新启动设备。
 :::
 
-You can **automate** the upgrade process by running a script in the system scheduler. This script queries the MikroTik upgrade servers for new versions. If the response received says "New version is available", the script then issues the upgrade command below. This will not work if you are running it for the first time on an older release. It might not see the latest versions as available, if you are running v6.x, you would first have to manually select the "Upgrade" channel to do a major release upgrade to v7.12.1 intermediate version, and only afterwards newer v7 releases will be visible in the upgrade channels.
+通过在系统计划任务中运行脚本，可以**自动化**升级过程。该脚本向 MikroTik 升级服务器查询新版本。如果收到的响应为“New version is available”，该脚本将执行下方的升级命令。如果在旧版本上首次运行该脚本，则不会生效，此时可能无法检测到最新版本可用。若运行 v6.x，必须先手动选择“Upgrade”频道，执行主要版本升级至 v7.12.1 中间版本，之后才能在升级频道中看到更新的 v7 版本。
 
 ```ros
 /system/package/update/check-for-updates
@@ -62,25 +62,25 @@ You can **automate** the upgrade process by running a script in the system sched
 :if ( [/system/package/update get status] = "New version is available") do={ /system/package/update/install }
 ```
 
-### Troubleshooting
+### 故障排查 {#troubleshooting}
 
-If the device does not detect an available upgrade, verify that it can resolve and reach the upgrade server.
+如果设备未检测到可用的升级，请确认其能够解析并访问升级服务器。
 
 ```ros
 :put [:resolve upgrade.mikrotik.com]
 ```
 
-The result should be `159.148.147.251`. If the address does not resolve or resolves to a different IP, review your DNS settings. See the [DNS](/docs/network-management/dns) article for more information.
+结果应为 `159.148.147.251`。如果该地址无法解析或解析为其他 IP，请检查 DNS 设置。有关详细信息，请参阅 [DNS](/docs/network-management/dns) 文章。
 
-Once DNS resolution is confirmed, verify that the device can reach the server:
+确认 DNS 解析后，验证设备能否访问服务器：
 
 ```ros
 /tool/ping address=159.148.147.251
 ```
 
-If the ping fails, check your firewall rules, routing, or upstream connectivity.
+如果 Ping 失败，检查防火墙规则、路由或上行连通性。
 
-Once the IP connectivity is confirmed working, verify that 443 port is reachable:
+确认 IP 连通性正常后，验证 443 端口是否可达：
 
 ```ros
 [admin@MikroTik] > /system/telnet 159.148.147.251 port=443
@@ -88,21 +88,21 @@ Connecting to 159.148.147.251
 Connected to 159.148.147.251
 ```
 
-## Manual upgrade
+## 手动升级 {#manual-upgrade}
 
-You can upgrade RouterOS in the following ways:
+可通过以下方式升级 RouterOS：
 
-- WinBox – drag and drop files to the Files menu.
-- WebFig - upload files from the Files menu.
-- FTP - upload files to the root directory.
+- WinBox – 将文件拖放到 Files 菜单。
+- WebFig - 从 Files 菜单上传文件。
+- FTP - 将文件上传到根目录。
 
 :::warning
-It is strongly recommended to upgrade the bootloader after upgrading RouterOS. To upgrade the bootloader, execute the [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) command in CLI, followed by a reboot. Alternatively, navigate to the GUI System → RouterBOARD menu and select the "Upgrade" button, then reboot the device.
+强烈建议在升级 RouterOS 后升级引导程序。在 CLI 中执行 [`/system/routerboard/upgrade`](/docs/cli-reference/system/routerboard/upgrade) 命令，然后重新启动设备。或者，在 GUI 中进入 System → RouterBOARD 菜单，选择 “Upgrade” 按钮，然后重新启动设备。
 
-**Warning:** RouterOS cannot be upgraded through a serial cable. Only [RouterBOOT](/docs/getting-started/installation-and-upgrade/routerboot#simple-upgrade) is upgradeable with this method.
+**警告**：不能通过串口线缆升级 RouterOS。仅 [RouterBOOT](/docs/getting-started/installation-and-upgrade/routerboot#simple-upgrade) 可通过该方法升级。
 :::
 
-### Manual upgrade process
+### 手动升级过程 {#manual-upgrade-process}
 
 - Visit [www.mikrotik.com](http://www.mikrotik.com) and navigate to the Software page, then choose the architecture of the system you have RouterOS installed on (system architecture can be found in the System → Resource section).
 - Download the **routeros *(main)*** and extra packages that are installed on the device.

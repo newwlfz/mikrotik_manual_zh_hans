@@ -7,7 +7,7 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:28:32.172Z"
+translated_at: "2026-12-16T06:57:27.900Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -262,11 +262,11 @@ Ethernet 与无线接口桥接。在网桥接口上设置 IP 地址 192.168.88.1
 - LtAP
 - CME
 
-**WISP Bridge Mode**
+**WISP 网桥模式**
 
-- wireless and LAN interfaces are bridged;
+- 无线和 LAN 接口已桥接；
 
-**wlan1 Configuration**
+**wlan1 配置**
 
 |  |  |
 | :-- | :-- |
@@ -278,7 +278,7 @@ Ethernet 与无线接口桥接。在网桥接口上设置 IP 地址 192.168.88.1
 | *wpa2* | no |
 | *ht-extension* | 20/40mhz-XX |
 
-**wlan2 Configuration**
+**wlan2 配置**
 
 |  |  |
 | :-- | :-- |
@@ -290,15 +290,15 @@ Ethernet 与无线接口桥接。在网桥接口上设置 IP 地址 192.168.88.1
 | *wpa2* | no |
 | *ht-extension* | 20/40/80mhz-XXXX |
 
-**LAN Configuration:**
+**LAN 配置：**
 
 |  |  |
 | :-- | :-- |
-| *DHCP Client* | enabled on bridge (LAN port) |
+| *DHCP Client* | 在网桥（LAN 端口）上启用 |
 
 **Login**
 
-- admin user is protected by a password
+- admin 用户受密码保护
 
 **Configuration preview**:  
 [WISP_Bridge.txt](pathname:///assets/167706789_WISP_Bridge.txt)

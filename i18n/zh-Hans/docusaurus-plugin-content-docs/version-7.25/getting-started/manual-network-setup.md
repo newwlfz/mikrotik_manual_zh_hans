@@ -1,14 +1,15 @@
 ---
-title: "Manual Network Setup (No Default Configuration)"
-description: 'How to manually set up a MikroTik router that has no default configuration: reset to a clean state, create a bridge, assign a LAN IP address, and configure a DHCP server using CLI or WinBox/WebFig.'
+title: "手动网络设置（无默认配置）"
+description: "如何手动配置没有默认配置的 MikroTik 路由器：重置为初始状态、创建网桥、分配 LAN IP 地址，并使用 CLI 或 WinBox/WebFig 配置 DHCP Server。"
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/manual-network-setup
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T06:28:32.172Z"
+translated_at: "2026-12-16T06:57:27.900Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "手动网络设置"
 ---
 
 大多数 MikroTik 路由器随附[默认配置](/docs/getting-started/configuration-management/default-configurations)，该配置已提供网桥、LAN IP 地址、DHCP Server 和基本防火墙。若保留默认配置，可跳过本页。
@@ -122,4 +123,4 @@ DHCP Server Setup 向导也可在 [WinBox](/docs/management-tools/winbox) 和 [W
 
 完成上述步骤后，连接的 PC 应能自动获取动态 IP 地址。随后可以关闭 WinBox，使用 IP 地址 **`192.168.88.1`** 重新连接到路由器。
 
-When IP connectivity is working, continue with [Configuring the internet connection](/docs/getting-started/first-time-configuration#configuring-the-internet-connection-wan) and the rest of the first-time guide.
+IP 连接正常后，继续阅读[配置互联网连接](/docs/getting-started/first-time-configuration#configuring-the-internet-connection-wan)以及首次配置指南的其余部分。

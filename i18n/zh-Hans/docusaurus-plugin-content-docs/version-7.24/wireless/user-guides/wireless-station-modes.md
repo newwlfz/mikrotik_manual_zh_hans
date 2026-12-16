@@ -7,7 +7,7 @@ tags:
   - 'wireless-protocols'
 source: https://manual.mikrotik.com/docs/7.24/wireless/user-guides/wireless-station-modes
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-16T06:28:32.172Z"
+translated_at: "2026-12-16T06:57:27.900Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
