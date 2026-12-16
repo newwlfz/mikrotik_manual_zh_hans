@@ -1,41 +1,41 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261216T072645Z-efef5a",
- "started_at": "2026-12-16T07:26:45.959Z",
- "started_ms": 1797406005959,
+ "run_id": "20261216T075446Z-3d9fac",
+ "started_at": "2026-12-16T07:54:46.202Z",
+ "started_ms": 1797407686202,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797407505959,
- "deadline": "2026-12-16T07:51:45.959Z",
+ "deadline_ms": 1797409186202,
+ "deadline": "2026-12-16T08:19:46.202Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-16T07:50:51.312Z",
- "stopped_ms": 1797407451312,
- "elapsed_ms": 1445353,
- "headroom_ms": 54647,
+ "finished_at": "2026-12-16T08:18:51.768Z",
+ "stopped_ms": 1797409131768,
+ "elapsed_ms": 1445566,
+ "headroom_ms": 54434,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "getting-started/software-specifications.md",
-  "page_index": 56
+  "file_rel": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
+  "page_index": 69
  },
  "completed": [
-  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
+  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-  "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
+  "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/cloud.md",
@@ -45,46 +45,59 @@
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/virtual-private-networks/sstp.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-  "docs-7.24/wireless/w60g.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.24/wireless/w60g.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.25/developer-guides/scripting.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/snmp.md",
-  "docs-7.25/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-  "docs-7.25/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.25/getting-started/networking-fundamentals/ipv6-addresses.md",
-  "docs-7.25/getting-started/configuration-management/default-configurations.md",
-  "docs-7.25/getting-started/networking-fundamentals/ipv6-neighbor-discovery.md",
-  "docs-7.25/getting-started/installation-and-upgrade/upgrade.md",
-  "docs-7.25/getting-started/routeros-licensing/mikrotik-hardware.md",
-  "docs-7.25/getting-started/routeros-licensing/chr.md",
-  "docs-7.25/getting-started/routeros-licensing.md",
-  "docs-7.25/getting-started/networking-fundamentals.md",
-  "docs-7.25/getting-started/software-specifications/feature-support-based-on-architecture.md",
-  "docs-7.25/getting-started/securing-your-router.md",
-  "docs-7.25/getting-started/routeros-licensing/chr/chr-licensing.md",
-  "docs-7.25/getting-started/routeros-licensing/x86.md",
-  "docs-7.25/getting-started/software-specifications.md"
+  "docs-7.25/getting-started/upgrading-to-v7.md",
+  "docs-7.25/getting-started.md",
+  "docs-7.25/hardware/grounding.md",
+  "docs-7.25/hardware/lcd-touchscreen.md",
+  "docs-7.25/hardware/peripherals.md",
+  "docs-7.25/hardware/poe-out.md",
+  "docs-7.25/hardware/ports.md",
+  "docs-7.25/hardware/leds.md",
+  "docs-7.25/hardware/mtu-in-routeros.md",
+  "docs-7.25/hardware/product-naming.md",
+  "docs-7.25/hardware/routerboard.md",
+  "docs-7.25/hardware/s-plus-rj10-general-guidance.md",
+  "docs-7.25/hardware.md",
+  "docs-7.25/high-availability-solutions/bonding.md",
+  "docs-7.25/high-availability-solutions/load-balancing/failover-wan-backup.md",
+  "docs-7.25/hardware/try-before-rma.md",
+  "docs-7.25/hardware/usb-features.md",
+  "docs-7.25/high-availability-solutions/multi-chassis-link-aggregation-group.md",
+  "docs-7.25/high-availability-solutions/user-guides/bonding-examples.md",
+  "docs-7.25/high-availability-solutions/load-balancing/per-connection-classifier.md",
+  "docs-7.25/high-availability-solutions/load-balancing.md",
+  "docs-7.25/high-availability-solutions.md",
+  "docs-7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
+  "docs-7.25/high-availability-solutions/user-guides/vrrp-configuration-examples.md",
+  "docs-7.25/high-availability-solutions/vrrp.md",
+  "docs-7.25/internet-of-things/bluetooth/mikrotik-beacon-manager.md",
+  "docs-7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
+  "docs-7.25/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
+  "docs-7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
+  "docs-7.25/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
+  "docs-7.25/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
+  "docs-7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag.md",
+  "docs-7.25/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.25/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
+  "docs-7.25/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md"
  ],
- "completed_pages": 56,
+ "completed_pages": 69,
  "pending": {
-  "blocks": 42171,
+  "blocks": 41413,
   "titles": 845,
   "labels": 139,
-  "descriptions": 605,
-  "pages": 2205,
-  "units": 43760,
+  "descriptions": 589,
+  "pages": 2204,
+  "units": 42986,
   "bySection": {
    "docs": {
     "blocks": 18784,
@@ -93,10 +106,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 8404,
+    "blocks": 7646,
     "titles": 151,
     "sidebar_labels": 137,
-    "descriptions": 218
+    "descriptions": 202
    },
    "docs-7.24": {
     "blocks": 412,
@@ -12389,7 +12402,7 @@
    {
     "section": "docs-7.25",
     "path": "getting-started/upgrading-to-v7.md",
-    "blocks": 30,
+    "blocks": 28,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12397,7 +12410,7 @@
    {
     "section": "docs-7.25",
     "path": "getting-started.md",
-    "blocks": 5,
+    "blocks": 1,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12421,39 +12434,39 @@
    {
     "section": "docs-7.25",
     "path": "hardware/grounding.md",
-    "blocks": 10,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "hardware/lcd-touchscreen.md",
-    "blocks": 55,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "hardware/leds.md",
-    "blocks": 28,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "hardware/mtu-in-routeros.md",
-    "blocks": 43,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "hardware/peripherals.md",
-    "blocks": 17,
+    "blocks": 6,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12461,7 +12474,7 @@
    {
     "section": "docs-7.25",
     "path": "hardware/poe-out.md",
-    "blocks": 111,
+    "blocks": 90,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12469,23 +12482,23 @@
    {
     "section": "docs-7.25",
     "path": "hardware/ports.md",
-    "blocks": 22,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "hardware/product-naming.md",
-    "blocks": 40,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "hardware/routerboard.md",
-    "blocks": 72,
+    "blocks": 70,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12493,7 +12506,7 @@
    {
     "section": "docs-7.25",
     "path": "hardware/s-plus-rj10-general-guidance.md",
-    "blocks": 12,
+    "blocks": 6,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12501,7 +12514,7 @@
    {
     "section": "docs-7.25",
     "path": "hardware/try-before-rma.md",
-    "blocks": 8,
+    "blocks": 6,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12509,23 +12522,23 @@
    {
     "section": "docs-7.25",
     "path": "hardware/usb-features.md",
-    "blocks": 27,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "hardware.md",
-    "blocks": 1,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "high-availability-solutions/bonding.md",
-    "blocks": 43,
+    "blocks": 41,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12533,31 +12546,31 @@
    {
     "section": "docs-7.25",
     "path": "high-availability-solutions/load-balancing/failover-wan-backup.md",
-    "blocks": 14,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "high-availability-solutions/load-balancing/per-connection-classifier.md",
-    "blocks": 30,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "high-availability-solutions/load-balancing.md",
-    "blocks": 10,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "high-availability-solutions/multi-chassis-link-aggregation-group.md",
-    "blocks": 37,
+    "blocks": 33,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12565,23 +12578,23 @@
    {
     "section": "docs-7.25",
     "path": "high-availability-solutions/user-guides/bonding-examples.md",
-    "blocks": 14,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "high-availability-solutions/user-guides/vrrp-configuration-examples.md",
-    "blocks": 22,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "high-availability-solutions/vrrp.md",
-    "blocks": 78,
+    "blocks": 18,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12589,15 +12602,15 @@
    {
     "section": "docs-7.25",
     "path": "high-availability-solutions.md",
-    "blocks": 1,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-    "blocks": 129,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -12605,7 +12618,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
-    "blocks": 68,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -12613,7 +12626,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag.md",
-    "blocks": 10,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -12621,18 +12634,10 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-    "blocks": 81,
+    "blocks": 52,
     "title": true,
     "sidebar_label": true,
     "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
    },
    {
     "section": "docs-7.25",
@@ -12645,7 +12650,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-    "blocks": 49,
+    "blocks": 47,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -12653,7 +12658,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
-    "blocks": 39,
+    "blocks": 13,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -12661,7 +12666,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
-    "blocks": 59,
+    "blocks": 56,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -12669,15 +12674,15 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
-    "blocks": 55,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-    "blocks": 61,
+    "blocks": 59,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12685,7 +12690,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-    "blocks": 66,
+    "blocks": 64,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -17775,26 +17780,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 973,
-  "shard_entries": 22905,
-  "merged_entries": 22702
+  "shard_files": 980,
+  "shard_entries": 23581,
+  "merged_entries": 23376
  },
  "counts": {
-  "translated": 563,
-  "llm_translated": 129,
-  "tm_reused": 434,
-  "titles": 11,
-  "labels": 11,
+  "translated": 860,
+  "llm_translated": 0,
+  "tm_reused": 860,
+  "titles": 1,
+  "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261216T065728Z-30bb28",
+  "run_id": "20261216T072645Z-efef5a",
   "locale": "zh-Hans",
-  "started_at": "2026-12-16T06:57:28.557Z",
-  "finished_at": "2026-12-16T07:21:28.557Z",
+  "started_at": "2026-12-16T07:26:45.959Z",
+  "finished_at": "2026-12-16T07:50:51.312Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 208,
-  "tm_merged_entries": 22270
+  "translated": 563,
+  "tm_merged_entries": 22702
  }
 }
