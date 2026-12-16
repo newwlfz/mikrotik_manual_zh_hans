@@ -1,15 +1,16 @@
 ---
-title: "Packet Sniffer"
-description: 'The RouterOS packet sniffer: capture packets on the router, filter them, watch them live in the console, save them to a pcapng file for Wireshark or stream them to a PC over TZSP, and know what the sniffer cannot see.'
+title: "数据包嗅探器"
+description: "RouterOS 数据包嗅探器：在路由器上捕获数据包，过滤数据包，在控制台中实时查看，将数据包保存为供 Wireshark 使用的 pcapng 文件，或通过 TZSP 将其流式传输到 PC，并了解嗅探器无法看到的内容。"
 tags:
   - 'packet-sniffer'
   - 'filtering'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/packet-sniffer
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:36:19.340Z"
+translated_at: "2026-12-16T04:04:47.348Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "数据包嗅探器"
 ---
 
 数据包嗅探器会捕获路由器接收、发送和转发的数据包。使用该工具可诊断网络问题：设备是否发送了请求并获得响应、哪些数据包到达某个接口，以及某种协议的交互过程是怎样的。可在控制台中实时查看数据包，将数据包保存到文件供 [Wireshark](https://www.wireshark.org/) 使用，或在捕获期间将其流式传输到 PC。
@@ -131,16 +132,16 @@ Columns: SRC-ADDRESS, DST-ADDRESS, BYTES, RESENDS, MSS
 
 所有设置请参阅 CLI 参考中的 [`/tool/sniffer`](/docs/cli-reference/tool/sniffer)。
 
-## What the sniffer sees
+## sniffer 的可见范围 {#what-the-sniffer-sees}
 
-- The sniffer captures received packets before the firewall and NAT, and sent packets after them. It shows packets that the firewall then drops, as received only, and it shows the addresses and ports as they are on the wire.
-- While the sniffer runs, the router turns off IPv4 [fast path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path), and with it FastTrack, so forwarded traffic takes more CPU.
-- Packets that a bridge forwards in hardware (hardware offloading) never reach the router's CPU and are not captured; flooded packets, such as broadcast, multicast and unknown unicast, can be.
-- Unicast traffic between wireless clients with client-to-client forwarding does not pass the sniffer.
-- Packets of the [traffic generator](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) are not visible on the same interface unless its `fast-path` parameter is set.
+- sniffer 在防火墙和 NAT 之前捕获接收到的数据包，在防火墙和 NAT 之后捕获发送的数据包。对于随后被防火墙丢弃的数据包，仅显示接收方向的数据包，并按线路上的实际值显示地址和端口。
+- sniffer 运行期间，路由器会关闭 IPv4 [快速路径](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path)，同时关闭 FastTrack，因此转发流量会占用更多 CPU。
+- 网桥以硬件方式转发的数据包（硬件卸载）不会到达路由器的 CPU，因此无法捕获；但泛洪数据包（例如广播、组播和未知单播）可以捕获。
+- 在启用 client-to-client forwarding 时，无线客户端之间的单播流量不会经过 sniffer。
+- 除非设置了 `fast-path` 参数，否则在同一接口上看不到 [流量生成器](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) 的数据包。
 
-## Technical details
+## 技术细节 {#technical-details}
 
-- The packet list shows the time in seconds since the start of the capture, with microseconds.
-- `save` and `file-name` write pcapng files from RouterOS 7.20; earlier versions wrote pcap. The traffic generator's `inject-pcap` reads pcapng files from RouterOS 7.21.
-- The TZSP stream uses TZSP version 1 with Ethernet encapsulation and carries each captured frame complete.
+- 数据包列表显示自捕获开始以来的时间，单位为秒，并精确到微秒。
+- `save` 和 `file-name` 自 RouterOS 7.20 起写入 pcapng 文件；较早版本写入 pcap。流量生成器的 `inject-pcap` 自 RouterOS 7.21 起读取 pcapng 文件。
+- TZSP 数据流使用带 Ethernet 封装的 TZSP 版本 1，并完整承载每个捕获的帧。

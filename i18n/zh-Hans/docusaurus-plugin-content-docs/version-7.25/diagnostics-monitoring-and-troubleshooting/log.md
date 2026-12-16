@@ -7,7 +7,7 @@ tags:
   - 'system-management'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/log
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:36:19.340Z"
+translated_at: "2026-12-16T04:04:47.348Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -186,15 +186,15 @@ BSD 时间不包含年份和时区，因此服务器使用自身的时间。路�
 
 通过 UDP 传输时，服务器不可达期间的条目将丢失。使用 `remote-protocol=tcp` 或 `tls` 时，连接中断期间，路由器会在内存中保留所有远程操作合计最多 1000 条条目，连接恢复后发送这些条目；缓冲区满时，将丢弃更新的条目，重启后缓冲区内容将丢失。在 TCP 和 TLS 上使用 `remote-log-format=cef`：CEF 条目以分隔符（`cef-event-delimiter`）结尾，而 `default` 和 `syslog` 条目在数据流中连续出现且没有分隔符，因此大多数服务器无法判断一条条目的结束位置。
 
-Use `src-address` to choose the source address, and `vrf` when the server is reachable through a [VRF](/docs/user-guides/routing-and-networking-protocols/vrf).
+使用 `src-address` 选择源地址，在服务器通过 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 可达时使用 `vrf`。
 
-The following guides set up Elasticsearch to receive and analyze RouterOS logs:
+以下指南介绍如何配置 Elasticsearch 以接收和分析 RouterOS 日志：
 
 <DocCardList />
 
-### Send the log over TLS
+### 通过 TLS 发送日志 {#send-the-log-over-tls}
 
-To encrypt the log, use `remote-protocol=tls`. To check the server certificate, import the certificate of the CA that signed it and set `check-certificate=yes`. Without `check-certificate=yes`, the router encrypts the connection but accepts any certificate:
+要加密日志，请使用 `remote-protocol=tls`。要验证服务器证书，请导入签发该证书的 CA 的证书，并设置 `check-certificate=yes`。未设置 `check-certificate=yes` 时，路由器会加密连接，但接受任何证书：
 
 ```ros
 /certificate/import file-name=syslog-ca.pem name=syslog-ca \
@@ -208,15 +208,15 @@ To encrypt the log, use `remote-protocol=tls`. To check the server certificate, 
 /system/logging/add topics=critical action=siem
 ```
 
-When the certificate cannot be verified, the router sends nothing, retries, and logs an `ssld,error` entry that ends with `ssl: no trusted CA certificate found`.
+无法验证证书时，路由器不发送任何内容，重试，并记录一条 `ssld,error` 日志，内容以 `ssl: no trusted CA certificate found` 结尾。
 
-`check-certificate=yes` checks that a trusted certificate signed the server certificate. It does not compare the name in the certificate with the server address, so any certificate from a trusted CA passes: trust only the CA of your log servers, or import the server's own certificate. The router does not present a client certificate.
+`check-certificate=yes` 用于检查服务器证书是否由受信任证书签名。该设置不会将证书中的名称与服务器地址进行比较，因此来自受信任 CA 的任何证书均可通过：仅信任日志服务器的 CA，或导入服务器自身的证书。路由器不会提供客户端证书。
 
-Actions that send to the same server address and port share one connection. Give them the same `remote-protocol` and `check-certificate`.
+发送至同一服务器地址和端口的操作共用同一连接。为这些操作设置相同的 `remote-protocol` 和 `check-certificate`。
 
-## Email log messages
+## 电子邮件日志消息 {#email-log-messages}
 
-The `email` target sends one email for each entry, with the topics and the message as the subject and the text. It uses the server, port, TLS mode and sender of `/tool/e-mail`, so configure that first (see [Email](/docs/system-information-and-utilities/e-mail)). For example, to get an email for every critical entry, such as a login failure, a reboot by the watchdog or a clock correction:
+`email` 目标会为每条记录发送一封电子邮件，将主题和消息分别用作邮件主题和正文。该目标使用 `/tool/e-mail` 的服务器、端口、TLS 模式和发件人，因此先配置这些设置（请参阅 [电子邮件](/docs/system-information-and-utilities/e-mail)）。例如，如需为每条严重记录发送电子邮件（例如登录失败、Watchdog 重启或时钟校正）：
 
 ```ros
 /system/logging/action/add name=mail target=email \
@@ -224,19 +224,19 @@ The `email` target sends one email for each entry, with the topics and the messa
 /system/logging/add topics=critical action=mail
 ```
 
-To get an email for failed logins only, add a `regex` that the message must match; `^` means that the message starts with the text:
+如仅需为登录失败发送电子邮件，添加一个消息必须匹配的 `regex`；`^` 表示消息以该文本开头：
 
 ```ros
 /system/logging/add topics=critical regex="^login failure" action=mail
 ```
 
-`email-cc` adds more recipients. Each email sent is logged as `e-mail,info sent <topics message> to: <address>`. Choose the topics carefully: every entry sends an email, so a password-guessing attack sends hundreds. Stop such attacks with the firewall instead (see [SSH brute-force protection](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)).
+`email-cc` 添加更多收件人。每封发送的电子邮件均记录为 `e-mail,info sent <topics message> to: <address>`。谨慎选择主题：每条记录都会发送一封电子邮件，因此密码猜测攻击可能发送数百封电子邮件。使用防火墙阻止此类攻击（请参阅 [SSH 暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)）。
 
-## Run a script on a log message
+## 根据日志消息运行脚本 {#run-a-script-on-a-log-message}
 
-The `script` target runs a script from `/system/script` for the entries its rule matches. The script gets the entry in two variables: `$topics` (for example `system,error,critical`) and `$message`. Entries that match while the script is still running are skipped, and entries that the script logs itself do not start it again.
+`script` 目标用于对规则匹配的条目运行 `/system/script` 中的脚本。该脚本通过两个变量获取条目：`$topics`（例如 `system,error,critical`）和 `$message`。脚本运行期间匹配的条目会被跳过，脚本自身记录的条目也不会再次触发运行。
 
-For example, to collect the source addresses of failed logins in an address list, for any service (SSH, WinBox, WebFig, API). An address stays in the list for a day after its last failed login:
+例如，收集任意服务（SSH、WinBox、WebFig、API）登录失败的源地址并存入地址列表。地址在其最后一次登录失败后在列表中保留一天：
 
 ```ros
 /system/script/add name=login-failure source={
@@ -254,148 +254,148 @@ For example, to collect the source addresses of failed logins in an address list
     action=loginfailure
 ```
 
-The rule's `regex` limits the script to entries such as `login failure for user admin from 192.168.88.17 via ssh`. The user name in the message comes from the client and can contain spaces and the word `from`, so the script takes the address after the last ` from `, which the router writes itself. The list does nothing by itself: use it in a firewall rule (see [Address lists](/docs/firewall-and-quality-of-service/firewall/address-lists)), and exempt your own management addresses, so that a mistyped password cannot lock you out.
+规则的 `regex` 将脚本限定为仅处理如下条目：`login failure for user admin from 192.168.88.17 via ssh`。消息中的用户名来自客户端，可能包含空格和单词 `from`，因此脚本会取最后一个 ` from ` 之后的地址，该地址由路由器写入。该列表本身不起任何作用：将其用于防火墙规则（参阅 [地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)），并将自身的管理地址排除在外，以免输错密码导致无法登录。
 
-## How rules match entries
+## 规则如何匹配条目 {#how-rules-match-entries}
 
-A rule passes an entry to its action when all of these are true:
+当以下条件全部成立时，规则将条目传递给其动作：
 
-- The entry has every topic listed in `topics`, and none of the topics listed with `!`. `topics=script,warning` matches `script,warning` entries, not every `script` entry and every `warning` entry.
-- The message matches `regex`, when the rule has one. The regular expression also sees the entry's extra fields after the message, so `$` does not match the end of a login entry's message.
-- The rule is enabled.
+- 该条目包含 `topics` 中列出的每个主题，且不包含以 `!` 列出的任何主题。`topics=script,warning` 匹配 `script,warning` 条目，而不是每个 `script` 条目和每个 `warning` 条目。
+- 消息与 `regex` 匹配（当规则设置了该项时）。正则表达式还可匹配消息之后的条目额外字段，因此 `$` 不匹配登录条目消息的末尾。
+- 该规则已启用。
 
-A rule without `topics` matches every entry, debug messages included.
+未设置 `topics` 的规则匹配每个条目，包括调试消息。
 
-Every matching rule passes its own copy, so one entry can go to memory, a disk and a syslog server at the same time. When two rules pass the same entry to the same action, the action stores it once.
+每条匹配规则都会传递各自的副本，因此同一条目可以同时进入内存、磁盘和 syslog 服务器。当两条规则将同一条目传递给同一动作时，该动作仅存储一次。
 
-`prefix` adds text in front of the message for that rule's action: `prefix=core1` stores and sends `core1: <message>`. Use it to tell routers apart on a shared syslog server.
+`prefix` 在该规则的操作对应的消息前添加文本：`prefix=core1` 存储并发送 `core1: <message>`。在共享 syslog 服务器上，可用它区分各路由器。
 
-When you change or disable the only rule that uses a memory action, the action's buffer is emptied. Changing the action itself, or one of several rules that use it, keeps the entries.
+修改或禁用唯一使用内存操作的规则时，该操作的缓冲区将清空。修改操作本身，或修改使用该操作的多条规则中的一条时，条目将保留。
 
-## Topics
+## 主题 {#topics}
 
-Each entry has one or more topics. Usually one names the feature that wrote the entry and one gives its importance, and some features add more. A login failure has the topics `system,error,critical`; SSH debug messages have `ssh,debug`, and their packet dumps `ssh,debug,packet`.
+每条条目包含一个或多个主题。通常，一个主题指明写入该条目的功能，另一个主题指明其重要性，部分功能还会添加其他主题。登录失败的主题是 `system,error,critical`；SSH 调试消息的主题是 `ssh,debug`，其数据包转储的主题是 `ssh,debug,packet`。
 
-### Importance topics
+### 重要级别主题 {#importance-topics}
 
-| Topic | Entries |
+| 主题 | 条目 |
 | :-- | :-- |
-| `critical` | Events that need attention, such as login failures, reboots by the watchdog and clock corrections. The default rule prints them on the console. |
-| `error` | Errors. |
-| `warning` | Warnings. |
-| `info` | Informational entries, such as logins, configuration changes and link state changes. |
-| `debug` | Detailed messages for troubleshooting, logged only when a rule asks for them. |
-| `packet` | Contents of a sent or received packet, decoded. |
-| `raw` | Raw contents, for example a packet as hex or the AT commands exchanged with an LTE modem. |
+| `critical` | 需要关注的事件，例如登录失败、Watchdog 重启和时钟校正。默认规则将其输出到控制台。 |
+| `error` | 错误。 |
+| `warning` | 警告。 |
+| `info` | 信息条目，例如登录、配置更改和链路状态更改。 |
+| `debug` | 用于故障排查的详细信息，仅当规则要求时才记录。 |
+| `packet` | 发送或接收的数据包的已解码内容。 |
+| `raw` | 原始内容，例如十六进制形式的数据包或与 LTE 调制解调器交换的 AT 命令。 |
 
-### Feature topics
+### 功能主题 {#feature-topics}
 
-| Topic | Entries |
+| 主题 | 条目 |
 | :-- | :-- |
-| `account` | Logins and logouts of users. |
-| `acme-client` | The ACME client that gets certificates. |
-| `async` | The command channel of LTE modems. |
-| `backup` | Backup creation. |
-| `bfd` | BFD. |
-| `bgp` | BGP. |
-| `bridge` | Bridges. |
-| `calc` | Route calculation. |
-| `caps` | CAPsMAN and CAPs. |
-| `certificate` | Certificates. |
-| `clock` | Clock changes, for example by NTP or IP Cloud. |
-| `container` | Containers. |
-| `ddns` | Dynamic DNS. |
-| `dhcp` | DHCP clients, servers and relays. |
-| `discover` | Neighbor discovery. |
-| `disk` | Disks. |
-| `dns` | DNS. |
-| `dot1x` | 802.1X authentication. |
-| `dude` | The Dude. |
-| `e-mail` | The email tool (`/tool/e-mail`). |
-| `event` | Events, for example a route installed in the routing table or a message from an LTE modem. |
-| `evpn` | EVPN. |
-| `fetch` | The fetch tool. |
-| `firewall` | Firewall rules with `action=log` or `log=yes`, with their `log-prefix`. |
-| `gps` | GPS. |
-| `gsm` | GSM modems and the SMS tool. |
-| `health` | Health monitoring (voltage, temperature, fans). |
-| `hotspot` | HotSpot. |
-| `igmp-proxy` | IGMP proxy. |
-| `interface` | Interfaces, for example link up and link down. |
-| `ipsec` | IPsec. |
-| `iscsi` | iSCSI. |
-| `isis` | IS-IS. |
-| `kvm` | Virtual machines (KVM). |
-| `l2tp` | L2TP clients and servers. |
-| `ldp` | LDP. |
-| `lora` | LoRa. |
-| `lte` | LTE and 5G modems. |
-| `manager` | User Manager. |
-| `mpls` | MPLS. |
-| `mqtt` | MQTT. |
-| `mvrp` | MVRP. |
-| `natpmp` | NAT-PMP. |
-| `netwatch` | Netwatch. |
-| `ntp` | The NTP client and server. |
-| `ospf` | OSPF. |
-| `ovpn` | OpenVPN. |
-| `pim` | PIM-SM. |
-| `poe-in` | PoE input. |
-| `poe-out` | PoE output. |
-| `pon` | PON SFP modules. |
-| `ppp` | PPP. |
-| `pppoe` | PPPoE clients and servers. |
-| `pptp` | PPTP clients and servers. |
-| `ptp` | Precision Time Protocol. |
-| `queue` | Queues. |
-| `radius` | The RADIUS client. |
-| `radvd` | IPv6 router advertisements. |
-| `rip` | RIP. |
-| `route` | Routing. |
-| `rpki` | RPKI. |
-| `rproxy` | The reverse proxy. |
-| `rsvp` | RSVP. |
-| `script` | Scripts (`:log`) and the `/log/info` and related commands. |
-| `sertcp` | Serial port remote access (`/port/remote-access`). |
-| `smb` | The SMB server. |
-| `snmp` | SNMP. |
-| `socksify` | Socksify. |
-| `ssh` | The SSH server and client. |
-| `ssld` | TLS connections of RouterOS features, for example a server certificate that cannot be verified. |
-| `sstp` | SSTP clients and servers. |
-| `stp` | Spanning tree. |
-| `system` | System messages, for example reboots and configuration changes. |
-| `tftp` | The TFTP server. |
-| `timer` | Timers, for example BGP keepalive timers. |
-| `tr069` | The TR-069 client. |
-| `update` | Package updates. |
-| `upnp` | UPnP. |
-| `ups` | UPS monitoring. |
-| `vpls` | VPLS. |
-| `vrrp` | VRRP. |
-| `watchdog` | The watchdog. |
-| `web-proxy` | The web proxy. |
-| `wiliot` | Wiliot. |
-| `wireguard` | WireGuard. |
-| `wireless` | Wireless interfaces. |
-| `zerotier` | ZeroTier. |
+| `account` | 用户登录和退出。 |
+| `acme-client` | 获取证书的 ACME 客户端。 |
+| `async` | LTE 调制解调器的命令通道。 |
+| `backup` | 备份创建。 |
+| `bfd` | BFD。 |
+| `bgp` | BGP。 |
+| `bridge` | 网桥。 |
+| `calc` | 路由计算。 |
+| `caps` | CAPsMAN 和 CAPs。 |
+| `certificate` | 证书。 |
+| `clock` | 时钟更改，例如 NTP 或 IP Cloud 引起的更改。 |
+| `container` | Container。 |
+| `ddns` | 动态 DNS。 |
+| `dhcp` | DHCP 客户端、服务器和中继。 |
+| `discover` | 邻居发现。 |
+| `disk` | 磁盘。 |
+| `dns` | DNS。 |
+| `dot1x` | 802.1X 身份验证。 |
+| `dude` | Dude。 |
+| `e-mail` | 电子邮件工具（`/tool/e-mail`）。 |
+| `event` | 事件，例如在路由表中安装的路由或来自 LTE 调制解调器的消息。 |
+| `evpn` | EVPN。 |
+| `fetch` | Fetch 工具。 |
+| `firewall` | 带有 `action=log` 或 `log=yes` 的防火墙规则及其 `log-prefix`。 |
+| `gps` | GPS。 |
+| `gsm` | GSM 调制解调器和 SMS 工具。 |
+| `health` | 健康监控（电压、温度、风扇）。 |
+| `hotspot` | HotSpot。 |
+| `igmp-proxy` | IGMP Proxy。 |
+| `interface` | 接口，例如链路建立和链路中断。 |
+| `ipsec` | IPsec。 |
+| `iscsi` | iSCSI。 |
+| `isis` | IS-IS。 |
+| `kvm` | 虚拟机（KVM）。 |
+| `l2tp` | L2TP 客户端和服务器。 |
+| `ldp` | LDP。 |
+| `lora` | Lora。 |
+| `lte` | LTE 和 5G 调制解调器。 |
+| `manager` | User Manager。 |
+| `mpls` | MPLS。 |
+| `mqtt` | MQTT。 |
+| `mvrp` | MVRP。 |
+| `natpmp` | NAT-PMP。 |
+| `netwatch` | Netwatch。 |
+| `ntp` | NTP 客户端和服务器。 |
+| `ospf` | OSPF。 |
+| `ovpn` | OpenVPN。 |
+| `pim` | PIM-SM。 |
+| `poe-in` | PoE 输入。 |
+| `poe-out` | PoE 输出。 |
+| `pon` | PON SFP 模块。 |
+| `ppp` | PPP。 |
+| `pppoe` | PPPoE 客户端和服务器。 |
+| `pptp` | PPTP 客户端和服务器。 |
+| `ptp` | 精密时间协议。 |
+| `queue` | 队列。 |
+| `radius` | RADIUS 客户端。 |
+| `radvd` | IPv6 路由器通告。 |
+| `rip` | RIP。 |
+| `route` | 路由。 |
+| `rpki` | RPKI。 |
+| `rproxy` | 反向代理。 |
+| `rsvp` | RSVP。 |
+| `script` | 脚本（`:log`）以及 `/log/info` 和相关命令。 |
+| `sertcp` | 串行端口远程访问（`/port/remote-access`）。 |
+| `smb` | SMB 服务器。 |
+| `snmp` | SNMP。 |
+| `socksify` | Socksify。 |
+| `ssh` | SSH 服务器和客户端。 |
+| `ssld` | RouterOS 功能的 TLS 连接，例如无法验证的服务器证书。 |
+| `sstp` | SSTP 客户端和服务器。 |
+| `stp` | 生成树。 |
+| `system` | 系统消息，例如重启和配置更改。 |
+| `tftp` | TFTP 服务器。 |
+| `timer` | 定时器，例如 BGP 保活定时器。 |
+| `tr069` | TR-069 客户端。 |
+| `update` | 软件包更新。 |
+| `upnp` | UPnP。 |
+| `ups` | UPS 监控。 |
+| `vpls` | VPLS。 |
+| `vrrp` | VRRP。 |
+| `watchdog` | Watchdog。 |
+| `web-proxy` | Web 代理。 |
+| `wiliot` | Wiliot。 |
+| `wireguard` | WireGuard。 |
+| `wireless` | 无线接口。 |
+| `zerotier` | ZeroTier。 |
 
-The router also lists the topics `amt`, `isdn`, `mme`, `read`, `simulator`, `state`, `store`, `telephony` and `write`, and `netinstall` with the `option` package.
+该路由器还列出 `amt`、`isdn`、`mme`、`read`、`simulator`、`state`、`store`、`telephony` 和 `write` 主题，以及附带 `option` 软件包的 `netinstall`。
 
-## Troubleshoot
+## 故障排查 {#troubleshoot}
 
-| Problem | Cause and fix |
+| 问题 | 原因和解决方法 |
 | :-- | :-- |
-| The syslog server receives nothing. | The default `remote` action has `remote=0.0.0.0`; set the server address. Check that a rule passes entries to the action: a rule with several topics needs all of them. Check that the router reaches the server from `src-address` and in `vrf`, and that the server accepts the protocol and port. |
-| TLS logging sends nothing. | Look for `ssld,error` entries. `no trusted CA certificate found` means that the CA certificate of the server is not imported or not trusted. |
-| The server shows several entries as one. | Over TCP and TLS, `default` and `syslog` entries have no delimiter; use `remote-log-format=cef`. |
-| Entries show several times in `/log/print`. | Several actions store them; filter with `where buffer=memory`. |
-| The log is empty after a reboot. | Memory actions do not survive a reboot; log to a disk or a syslog server. |
-| A memory buffer emptied itself. | The only rule that uses it was changed or disabled. |
-| `bad disk file name` | The folder in `disk-file-name` does not exist. |
-| `action name can contain only letters and numbers` | Action names cannot contain `-`, `_` or other characters. |
+| syslog 服务器未收到任何内容。 | 默认 `remote` 动作的 `remote=0.0.0.0`；请设置服务器地址。检查是否有规则将条目传递给该动作：包含多个主题的规则必须包含全部主题。检查路由器能否从 `src-address` 在 `vrf` 中到达服务器，且服务器是否允许该协议和端口。 |
+| TLS 日志未发送任何内容。 | 查找 `ssld,error` 条目。`no trusted CA certificate found` 表示服务器的 CA 证书未导入或不受信任。 |
+| 服务器将多个条目显示为一条。 | 通过 TCP 和 TLS 发送时，`default` 和 `syslog` 条目没有分隔符；请使用 `remote-log-format=cef`。 |
+| 条目在 `/log/print` 中重复显示多次。 | 多个动作会存储这些条目；请使用 `where buffer=memory` 筛选。 |
+| 重启后日志为空。 | 内存动作在重启后不会保留；请将日志记录到磁盘或 syslog 服务器。 |
+| 某个内存缓冲区被清空。 | 使用该缓冲区的唯一规则已被更改或禁用。 |
+| `bad disk file name` | `disk-file-name` 中的文件夹不存在。 |
+| `action name can contain only letters and numbers` | 动作名称不能包含 `-`、`_` 或其他字符。 |
 
-## Technical details
+## 技术细节 {#technical-details}
 
 ### Message formats
 

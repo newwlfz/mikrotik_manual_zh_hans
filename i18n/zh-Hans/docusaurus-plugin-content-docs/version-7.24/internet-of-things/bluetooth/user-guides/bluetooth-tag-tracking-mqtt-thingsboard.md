@@ -7,7 +7,7 @@ tags:
   - 'thingsboard'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-16T03:36:19.340Z"
+translated_at: "2026-12-16T04:04:47.348Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"

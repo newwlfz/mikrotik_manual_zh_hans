@@ -1,88 +1,77 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261216T033619Z-a58ddd",
- "started_at": "2026-12-16T03:36:19.889Z",
- "started_ms": 1797392179889,
+ "run_id": "20261216T040448Z-2b2301",
+ "started_at": "2026-12-16T04:04:48.080Z",
+ "started_ms": 1797393888080,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797393679889,
- "deadline": "2026-12-16T04:01:19.889Z",
+ "deadline_ms": 1797395388080,
+ "deadline": "2026-12-16T04:29:48.080Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-16T04:00:38.476Z",
- "stopped_ms": 1797393638476,
- "elapsed_ms": 1458587,
- "headroom_ms": 41413,
+ "finished_at": "2026-12-16T04:28:48.081Z",
+ "stopped_ms": 1797395328081,
+ "elapsed_ms": 1440001,
+ "headroom_ms": 59999,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
-  "page_index": 54
+  "file_rel": "diagnostics-monitoring-and-troubleshooting/log.md",
+  "page_index": 43
  },
  "completed": [
-  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
   "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/modbus.md",
   "docs-7.24/internet-of-things/gpio.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/network-management/dhcp.md",
-  "docs-7.24/network-management/cloud.md",
   "docs-7.24/network-management/dns.md",
+  "docs-7.24/network-management/cloud.md",
+  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/network-management/proxy.md",
   "docs-7.24/network-management/openflow.md",
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
+  "docs-7.25/developer-guides/scripting.md",
   "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "docs-7.25/developer-guides/scripting.md",
-  "docs-7.25/containers/apps/available-apps.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/detect-internet.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/bandwidth-test.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/flood-ping.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/health.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/dynamic-dns.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch.md",
-  "docs-7.25/developer-guides/rest-api.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/netwatch.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/graphing.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/ip-scan.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/profiler.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/resource.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
   "docs-7.25/diagnostics-monitoring-and-troubleshooting/snmp.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/log.md",
+  "docs-7.25/containers/apps/available-apps.md",
   "docs-7.25/diagnostics-monitoring-and-troubleshooting/ping.md",
-  "docs-7.25/diagnostics-monitoring-and-troubleshooting/packet-sniffer.md"
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/speed-test.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/torch.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/traceroute.md",
+  "docs-7.25/diagnostics-monitoring-and-troubleshooting/log.md"
  ],
- "completed_pages": 54,
+ "completed_pages": 43,
  "pending": {
-  "blocks": 44639,
-  "titles": 903,
-  "labels": 196,
-  "descriptions": 677,
-  "pages": 2269,
-  "units": 46415,
+  "blocks": 44521,
+  "titles": 902,
+  "labels": 195,
+  "descriptions": 675,
+  "pages": 2267,
+  "units": 46293,
   "bySection": {
    "docs": {
     "blocks": 18784,
@@ -91,10 +80,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 10872,
-    "titles": 209,
-    "sidebar_labels": 194,
-    "descriptions": 290
+    "blocks": 10754,
+    "titles": 208,
+    "sidebar_labels": 193,
+    "descriptions": 288
    },
    "docs-7.24": {
     "blocks": 412,
@@ -12283,25 +12272,9 @@
    {
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/log.md",
-    "blocks": 40,
+    "blocks": 8,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/ping.md",
-    "blocks": 31,
-    "title": false,
-    "sidebar_label": false,
     "description": true
    },
    {
@@ -12315,7 +12288,7 @@
    {
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/speed-test.md",
-    "blocks": 34,
+    "blocks": 7,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12323,7 +12296,7 @@
    {
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/torch.md",
-    "blocks": 35,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12331,7 +12304,7 @@
    {
     "section": "docs-7.25",
     "path": "diagnostics-monitoring-and-troubleshooting/traceroute.md",
-    "blocks": 37,
+    "blocks": 33,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -18285,26 +18258,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 943,
-  "shard_entries": 20527,
-  "merged_entries": 20346
+  "shard_files": 946,
+  "shard_entries": 20639,
+  "merged_entries": 20458
  },
  "counts": {
-  "translated": 581,
-  "llm_translated": 241,
-  "tm_reused": 340,
-  "titles": 11,
-  "labels": 11,
+  "translated": 220,
+  "llm_translated": 110,
+  "tm_reused": 110,
+  "titles": 2,
+  "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261216T030817Z-facdb5",
+  "run_id": "20261216T033619Z-a58ddd",
   "locale": "zh-Hans",
-  "started_at": "2026-12-16T03:08:17.737Z",
-  "finished_at": "2026-12-16T03:32:27.448Z",
+  "started_at": "2026-12-16T03:36:19.889Z",
+  "finished_at": "2026-12-16T04:00:38.476Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 860,
-  "tm_merged_entries": 19895
+  "translated": 581,
+  "tm_merged_entries": 20346
  }
 }

@@ -1,12 +1,12 @@
 ---
 title: "Ping"
-description: 'The RouterOS ping tool: check that a host or the internet is reachable, read the status of each reply, find the path MTU, ping from a chosen address, interface or VRF, reach hosts that block ICMP with ARP and ND ping, discover IPv6 hosts, ping MAC addresses and use ping in scripts.'
+description: "RouterOS Ping 工具：检查主机或互联网是否可达，读取每条回复的状态，查找路径 MTU，从指定地址、接口或 VRF 进行 Ping，使用 ARP 和 ND Ping 访问屏蔽 ICMP 的主机，发现 IPv6 主机，Ping MAC 地址，并在脚本中使用 Ping。"
 tags:
   - 'icmp'
   - 'ping'
 source: https://manual.mikrotik.com/docs/7.25/diagnostics-monitoring-and-troubleshooting/ping
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T03:36:19.340Z"
+translated_at: "2026-12-16T04:04:47.348Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -138,19 +138,19 @@ Ping 检查主机是否应答，以及应答耗时。路由器向主机发送 In
 /ping 192.168.2.10 src-address=192.168.88.1 count=3
 ```
 
-`interface=` sets the interface the requests leave through. When no route through that interface covers the destination, the router treats the destination as directly connected there and sends ARP requests for it. ARP ping, ND ping to a global address and pings to IPv6 link-local addresses need `interface=`.
+`interface=` 设置请求发出的接口。当不存在经该接口到达目的地的路由时，路由器将目的地视为与该接口直连，并为其发送 ARP 请求。ARP Ping、向全局地址发送的 ND Ping 以及向 IPv6 链路本地地址发送的 Ping 需要设置 `interface=`。
 
-`vrf=` sends the ping in a [VRF](/docs/user-guides/routing-and-networking-protocols/vrf):
+`vrf=` 在 [VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 中发送 Ping：
 
 ```ros
 /ping 10.0.0.1 vrf=customer1 count=3
 ```
 
-Only VRFs are accepted. A routing table that exists for policy routing is not a VRF, and the ping is refused with `input does not match any value of vrf`. To test such a table, set `src-address` to an address that a [routing rule](/docs/user-guides/routing-and-networking-protocols/policy-routing) sends to that table: the rules apply to the router's own pings.
+仅接受 VRF。用于策略路由的路由表不是 VRF，Ping 将被拒绝，并提示 `input does not match any value of vrf`。测试此类路由表时，请将 `src-address` 设置为经某条[路由规则](/docs/user-guides/routing-and-networking-protocols/policy-routing)指向该路由表的地址：这些规则适用于路由器自身的 Ping 请求。
 
-## Find a host that does not answer ping
+## 查找不响应 Ping 的主机 {#find-a-host-that-does-not-answer-ping}
 
-Many hosts drop ICMP echo requests, for example computers with their firewall turned on, so a working host can look like it is down:
+许多主机会丢弃 ICMP echo 请求，例如启用防火墙的计算机，因此正常工作的主机可能看起来处于离线状态：
 
 ```ros
 /ping 192.168.88.20 count=2
@@ -163,7 +163,7 @@ Many hosts drop ICMP echo requests, for example computers with their firewall tu
     sent=2 received=0 packet-loss=100%
 ```
 
-A host on the same subnet as the router must still answer ARP, or it cannot receive any traffic. With `arp-ping=yes`, the router sends ARP requests instead of ICMP echo requests, and `HOST` shows the MAC address of the host that answered. ARP ping works for IPv4 addresses on a directly connected subnet and needs `interface=`, the interface that has the router's address on that subnet (`bridge` in the default configuration); without it, the ping fails with `interface needs to be specified for arp ping`.
+与路由器位于同一子网的主机必须响应 ARP，否则无法接收任何流量。使用 `arp-ping=yes` 时，路由器发送 ARP 请求，而不是 ICMP echo 请求，`HOST` 显示应答主机的 MAC 地址。ARP Ping 适用于直接连接子网上的 IPv4 地址，并且需要指定 `interface=`，即该子网中配置有路由器地址的接口（默认配置为 `bridge`）；未指定该参数时，Ping 将失败并显示 `interface needs to be specified for arp ping`。
 
 ```ros
 /ping 192.168.88.20 arp-ping=yes interface=bridge count=2
@@ -176,9 +176,9 @@ A host on the same subnet as the router must still answer ARP, or it cannot rece
     sent=2 received=2 packet-loss=0% min-rtt=346us avg-rtt=366us max-rtt=386us
 ```
 
-To find out which device has that MAC address, look it up in the [DHCP server leases](/docs/network-management/dhcp/server#leases) or on the device's label.
+要确定哪个设备具有该 MAC 地址，可在 [DHCP Server 租约](/docs/network-management/dhcp/server#leases) 中查找，或查看设备标签。
 
-For IPv6, `nd-ping=yes` does the same with Neighbor Discovery: the router sends Neighbor Solicitations (NS) instead of ICMPv6 echo requests and counts a Neighbor Advertisement (NA) as a reply. It confirms that a host is present and that Neighbor Discovery works, even when ICMPv6 echo is filtered or turned off on the host. ND ping works only for addresses on a directly connected IPv6 subnet; an address on another subnet returns a `no route to host` error. A global address needs `interface=`, otherwise the ping fails with `interface needs to be specified for ND ping`; a link-local address carries the interface in its `%interface` suffix:
+对于 IPv6，`nd-ping=yes` 通过 Neighbor Discovery 实现相同功能：路由器发送 Neighbor Solicitations（NS）而不是 ICMPv6 echo 请求，并将 Neighbor Advertisement（NA）视为回复。该操作可确认主机在线且 Neighbor Discovery 正常工作，即使 ICMPv6 echo 在主机上被过滤或关闭。ND Ping 仅适用于直接连接的 IPv6 子网上的地址；其他子网上的地址将返回 `no route to host` 错误。全局地址需要 `interface=`，否则 Ping 将失败并显示 `interface needs to be specified for ND ping`；链路本地地址在 `%interface` 后缀中指定接口：
 
 ```ros
 /ping fe80::fc14:80ff:febe:475b%ether1 nd-ping=yes count=2
@@ -195,11 +195,11 @@ For IPv6, `nd-ping=yes` does the same with Neighbor Discovery: the router sends 
 /ping 2001:db8:0:1::2 nd-ping=yes interface=ether1
 ```
 
-In WinBox, Tools > Ping has an ND Ping checkbox next to ARP Ping, with an interface selector.
+WinBox 的 Tools > Ping 中，ARP Ping 旁有 ND Ping 复选框和接口选择器。
 
-## Discover IPv6 hosts on a link
+## 发现链路上的 IPv6 主机 {#discover-ipv6-hosts-on-a-link}
 
-Most IPv6 hosts answer an echo request sent to the all-nodes multicast address `ff02::1`; hosts whose firewall drops such requests do not. Ping it on an interface to list the IPv6 hosts on that link:
+大多数 IPv6 主机都会响应发送到全节点多播地址 `ff02::1` 的回显请求；防火墙丢弃此类请求的主机则不会。在某个接口上对该地址执行 Ping，即可列出该链路上的 IPv6 主机：
 
 ```ros
 /ping ff02::1%ether1 count=2
@@ -212,17 +212,17 @@ Most IPv6 hosts answer an echo request sent to the all-nodes multicast address `
     sent=1 received=2 packet-loss=-100% min-rtt=395us avg-rtt=741us max-rtt=1ms87us
 ```
 
-All hosts answer the same request, so several rows share one `SEQ`, and the list includes the router's own address on that interface. Each answer counts toward `count` and toward the summary line, which therefore shows more replies than requests.
+所有主机都响应同一请求，因此多行共用同一个 `SEQ`，并且列表中包括路由器在该接口上的自身地址。每个应答都计入 `count` 和汇总行，因此汇总行显示的应答数多于请求数。
 
-## Ping a MAC address
+## Ping MAC 地址 {#ping-a-mac-address}
 
-MAC ping reaches a MikroTik device by its MAC address, without IP configuration, on the same layer-2 segment. The target answers when its MAC ping server is enabled, which it is by default (see [MAC server](/docs/management-tools/mac-server)):
+MAC ping 可通过 MAC 地址在同一 layer-2 网段内访问 MikroTik 设备，无需配置 IP。当目标的 MAC ping 服务器启用时，目标会作出回复；该服务器默认启用（见 [MAC server](/docs/management-tools/mac-server)）：
 
 ```ros
 /tool/mac-server/ping/set enabled=yes
 ```
 
-Ping the MAC address and name the interface after `%`:
+对 MAC 地址进行 Ping，并在 `%` 后指定接口：
 
 ```ros
 /ping FE:14:80:BE:47:5B%ether1 count=2
@@ -235,11 +235,11 @@ Ping the MAC address and name the interface after `%`:
     sent=2 received=2 packet-loss=0% min-rtt=579us avg-rtt=677us max-rtt=775us
 ```
 
-Without the `%interface` suffix, the router sends each request out of every interface. This adds traffic to all of them and returns duplicate replies when the target is reachable through more than one.
+不带 `%interface` 后缀时，路由器会通过每个接口发送每个请求。这会增加所有接口的流量；当目标可通过多个接口到达时，会返回重复的回复。
 
-## Use ping in a script
+## 在脚本中使用 ping {#use-ping-in-a-script}
 
-In a script, ping returns the number of replies it received:
+在脚本中，ping 返回接收到的回复数量：
 
 ```ros
 :if ([/ping 198.51.100.10 count=3] = 0) do={
@@ -247,30 +247,30 @@ In a script, ping returns the number of replies it received:
 }
 ```
 
-When the address is a name that does not resolve, ping fails with `resolve failed` and stops the script; put it in `:do { ... } on-error={ ... }` to handle that case. To run the check regularly, add the script to the [scheduler](/docs/system-information-and-utilities/scheduler).
+当地址为无法解析的名称时，ping 将以 `resolve failed` 失败并停止执行脚本；请将其置于 `:do { ... } on-error={ ... }` 中处理该情况。如需定期运行该检查，请将脚本添加到 [scheduler](/docs/system-information-and-utilities/scheduler)。
 
-With `as-value`, ping returns one entry per reply, with the `host`, `seq`, `size`, `ttl` and `time` of the reply, or its `status` when it failed. To watch a host continuously and run scripts when it goes down or comes back, use [Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch) instead of a scheduled ping.
+使用 `as-value` 时，ping 为每次回复返回一个条目，其中包含回复的 `host`、`seq`、`size`、`ttl` 和 `time`，或在失败时包含其 `status`。如需持续监控主机，并在其断开或恢复时运行脚本，请使用 [Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch) 代替定时 ping 检查。
 
-## Technical details
+## 技术细节 {#technical-details}
 
-### Packet size
+### 数据包大小 {#packet-size}
 
-`size` sets the size of the whole packet, IP header included: 28 to 65535 bytes for IPv4 and 48 to 65535 bytes for IPv6 (a smaller IPv6 size fails with `packet size is too small`), 56 by default. A packet larger than the MTU of the outgoing interface is fragmented, unless `do-not-fragment` is set. The `SIZE` column shows the size of the received packet, which for an error message from a router is the size of that message (576 and 84 in the examples on this page).
+`size` 设置整个数据包的大小，包括 IP 头：IPv4 为 28 到 65535 字节，IPv6 为 48 到 65535 字节（IPv6 大小更小会报错 `packet size is too small`），默认值为 56。大于出接口 MTU 的数据包会被分片，除非设置了 `do-not-fragment`。`SIZE` 列显示接收到的数据包的大小；对于路由器返回的错误消息，显示的是该消息的大小（本页示例中为 576 和 84）。
 
-### Interval and count
+### 间隔和计数 {#interval-and-count}
 
-The router sends one request per `interval`, 10 ms to 5 s, 1 s by default. A reply that arrives later than `interval` counts as a timeout, so on links with long round-trip times, such as satellite or congested mobile links, raise `interval` above the round-trip time. Without `count`, it sends requests until you stop it.
+路由器每 `interval` 发送一个请求，范围为 10 ms 到 5 s，默认值为 1 s。晚于 `interval` 到达的回复计为超时，因此在往返时延较长的链路（如卫星链路或拥塞的移动链路）上，应将 `interval` 提高到大于往返时延。未设置 `count` 时，路由器将持续发送请求，直至你停止该操作。
 
-### TTL and hop limit
+### TTL 和跳数限制 {#ttl-and-hop-limit}
 
-`ttl` sets the TTL of IPv4 requests and the hop limit of IPv6 requests, 1 to 255. Without it, IPv4 requests leave with TTL 255 and IPv6 requests with hop limit 64.
+`ttl` 设置 IPv4 请求的 TTL 和 IPv6 请求的跳数限制，范围为 1 到 255。未设置该参数时，IPv4 请求以 TTL 255 发送，IPv6 请求以跳数限制 64 发送。
 
 ### DSCP
 
-`dscp` sets the Differentiated Services Code Point in the IP header of the requests, 0 to 63. `dscp=46` (Expedited Forwarding) gives a ToS byte of `0xb8`. Use it to check how the path treats traffic of a QoS class.
+`dscp` 设置请求 IP 头中的差分服务代码点，范围为 0 到 63。`dscp=46`（Expedited Forwarding）生成的 ToS 字节为 `0xb8`。使用该参数可检查路径如何处理某个 QoS 类别的流量。
 
-### Link-local addresses
+### 链路本地地址 {#link-local-addresses}
 
-An IPv6 link-local address (`fe80::/10`) exists on every link, so it needs the interface as a suffix: `fe80::1%ether1`.
+IPv6 链路本地地址（`fe80::/10`）存在于每条链路上，因此需要将接口作为后缀：`fe80::1%ether1`。
 
-For all parameters, see the [`/tool/ping` CLI reference](/docs/cli-reference/tool/ping).
+所有参数请参阅 [`/tool/ping` CLI 参考](/docs/cli-reference/tool/ping)。
