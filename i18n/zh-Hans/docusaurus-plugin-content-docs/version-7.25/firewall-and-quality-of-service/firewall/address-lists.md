@@ -1,14 +1,15 @@
 ---
-title: "Address lists"
+title: "地址列表"
 description: "地址列表将 IP 地址、前缀、范围和 DNS 名称归入同一名称下，供防火墙规则使用。条目可以是静态条目、由带超时的规则添加的条目，或从名称解析得到的条目。"
 tags:
   - 'address-lists'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/firewall/address-lists
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T05:03:03.322Z"
+translated_at: "2026-12-16T05:31:34.796Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "地址列表"
 ---
 
 地址列表是按名称命名的 IP 地址和前缀集合，对于 IPv4 还包括地址范围。Filter、NAT、mangle 和 raw 规则通过 `src-address-list` 和 `dst-address-list` 匹配地址列表，在名称前使用 `!` 可匹配不在列表中的所有地址。一条规则即可覆盖多个地址；修改列表（而非规则）即可更改其适用对象。

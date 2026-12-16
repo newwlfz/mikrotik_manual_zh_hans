@@ -1,13 +1,13 @@
 ---
 title: "CAKE"
-description: 'CAKE (Common Applications Kept Enhanced) is an advanced queue management algorithm for RouterOS that optimizes network traffic handling through bandwidth shaping, flow isolation, and RTT-based congestion control. It supports Diffserv prioritization, ACK filtering, NAT handling, and various overhead compensation schemes for different link technologies.'
+description: "CAKE（Common Applications Kept Enhanced）是 RouterOS 的一种高级队列管理算法，通过带宽整形、流隔离和基于 RTT 的拥塞控制来优化网络流量处理。它支持 Diffserv 优先级、ACK 过滤、NAT 处理，以及适用于不同链路技术的多种开销补偿方案。"
 tags:
   - 'cake'
   - 'diffserv'
   - 'flow-isolation'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/queues/queue-types/cake
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T05:03:03.322Z"
+translated_at: "2026-12-16T05:31:34.796Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -99,88 +99,88 @@ CAKE 需要了解每个数据包在瓶颈链路上占用的时间。CAKE 可见�
 
 优先使用与瓶颈技术匹配的 `cake-overhead-scheme`。该方案会设置相关开销、最小数据包单位（MPU）以及 ATM 或 PTM 补偿。仅在封装已知且没有匹配的预设方案时使用手动值。
 
-| Scheme | Behavior |
+| 方案 | 行为 |
 | :-- | :-- |
-| `raw` | Disables overhead compensation. Use it when the packet size visible to CAKE already represents the unit used by the bottleneck. |
-| `convervative` | Deliberately overestimates unknown overhead. It is equivalent to 48 bytes of overhead with ATM compensation. RouterOS uses the spelling `convervative` for this value. |
-| `ethernet` | Accounts for the Ethernet preamble, inter-frame gap, and frame check sequence. It is equivalent to 38 bytes of overhead, an MPU of 84 bytes, and no ATM or PTM compensation. |
-| `via-ethernet` | Adjusts another scheme when CAKE receives a complete Ethernet frame instead of a raw IP packet. Use it only as a modifier with the applicable base scheme. |
-| `ether-vlan` | Adds 4 bytes for an IEEE 802.1Q VLAN header. Combine it with the applicable base scheme. |
-| `docsis` | Matches the Ethernet frame size used by DOCSIS head-end shaping and metering. It is equivalent to 18 bytes of overhead, an MPU of 64 bytes, and no ATM or PTM compensation. |
-| ADSL schemes | Select `ipoa-vcmux`, `ipoa-llcsnap`, `bridged-vcmux`, `bridged-llcsnap`, `pppoa-vcmux`, `pppoa-llc`, `pppoe-vcmux`, or `pppoe-llcsnap` to match the encapsulation. These schemes include ATM cell compensation. |
-| `pppoe-ptm` or `bridged-ptm` | Select the matching VDSL2 encapsulation. These schemes include PTM compensation. |
+| `raw` | 禁用开销补偿。当 CAKE 可见的数据包大小已代表瓶颈所使用的单元时，使用该方案。 |
+| `convervative` | 刻意高估未知开销。相当于使用 ATM 补偿时开销为 48 字节。RouterOS 对该值使用拼写 `convervative`。 |
+| `ethernet` | 计入以太网前导码、帧间隙和帧校验序列。相当于开销 38 字节、MPU 84 字节，且不使用 ATM 或 PTM 补偿。 |
+| `via-ethernet` | 当 CAKE 接收完整以太网帧而非原始 IP 数据包时，调整其他方案。仅将其作为修饰符与适用的基础方案配合使用。 |
+| `ether-vlan` | 为 IEEE 802.1Q VLAN 报头增加 4 字节。与适用的基础方案配合使用。 |
+| `docsis` | 匹配 DOCSIS 前端整形和计量所使用的以太网帧大小。相当于开销 18 字节、MPU 64 字节，且不使用 ATM 或 PTM 补偿。 |
+| ADSL 方案 | 选择 `ipoa-vcmux`、`ipoa-llcsnap`、`bridged-vcmux`、`bridged-llcsnap`、`pppoa-vcmux`、`pppoa-llc`、`pppoe-vcmux` 或 `pppoe-llcsnap` 以匹配封装方式。这些方案包含 ATM 信元补偿。 |
+| `pppoe-ptm` 或 `bridged-ptm` | 选择匹配的 VDSL2 封装方式。这些方案包含 PTM 补偿。 |
 
-For manual configuration, `cake-overhead` accepts values from -64 to 256 bytes. `cake-mpu` accepts values from 0 to 256 bytes and cannot be negative. Set `cake-atm=atm` for ATM cell framing or `cake-atm=ptm` for PTM encoding.
+手动配置时，`cake-overhead` 的取值范围为 -64 到 256 字节。`cake-mpu` 的取值范围为 0 到 256 字节，不能为负数。使用 ATM 信元成帧时设置 `cake-atm=atm`，使用 PTM 编码时设置 `cake-atm=ptm`。
 
-## RTT Schemes
+## RTT 方案 {#rtt-schemes}
 
-The CAKE queue discipline uses the round-trip time (RTT) to tune its active queue management parameters. Keep the default `internet` scheme unless the typical traffic RTT is known. A shorter scheme reacts more quickly, but a value below the actual path RTT can reduce the throughput of long-lived flows, especially on low-rate links. The setting does not need to match every flow exactly; actual RTTs within approximately one order of magnitude generally work well.
+CAKE 队列调度机制使用往返时延（RTT）来调整其主动队列管理参数。除非已知典型流量 RTT，否则保持默认的 `internet` 方案不变。较短的方案响应更快，但若取值低于实际路径 RTT，可能降低长流的吞吐率，尤其在低速率链路上。该设置无需与每个流量精确匹配；实际 RTT 在大约一个数量级范围内通常效果良好。
 
-Use `metro` rather than `lan` for most local networks. The aggressive time constants of `lan` can signal congestion prematurely, reduce throughput, and leave too little queued traffic for the fairness logic. Reserve it for controlled, pure Ethernet networks; do not use it when shaping an Internet access link.
+大多数局域网应使用 `metro`，而不是 `lan`。`lan` 的激进时间常数可能过早发出拥塞信号、降低吞吐率，并使留给公平逻辑的排队流量过少。将该方案仅保留用于受控的纯以太网网络；对 Internet 接入链路进行整形时，不要使用该方案。
 
-Here are the RTT settings you can use, what they mean, and when you might use them:
+以下是可用的 RTT 设置、它们的含义以及适用场景：
 
-1. `cake-rtt`: Manually specifies the RTT, for example, `cake-rtt=100ms`.
-2. `cake-rtt-scheme=datacentre`: Assumes an RTT of 100 microseconds. Use it only for extremely high-performance data-center networks.
-3. `cake-rtt-scheme=lan`: Assumes an RTT of 1 millisecond. Use it only for controlled, pure Ethernet networks, not for an Internet access link.
-4. `cake-rtt-scheme=metro`: Assumes an RTT of 10 milliseconds. Use it for most local networks or traffic within a single city.
-5. `cake-rtt-scheme=regional`: Assumes an RTT of 30 milliseconds. Use it for traffic within a region or country.
-6. `cake-rtt-scheme=internet`: Assumes an RTT of 100 milliseconds. This is suitable for typical Internet traffic.
-7. `cake-rtt-scheme=oceanic`: Assumes an RTT of 300 milliseconds. Use it for Internet traffic with consistently above-average latency.
-8. `cake-rtt-scheme=satellite`: Assumes an RTT of 1000 milliseconds. Use it for geostationary satellite paths.
-9. `cake-rtt-scheme=interplanetary`: Assumes an RTT of 3600 seconds and almost completely disables Active Queue Management (AQM) actions. It is not intended for ordinary network configurations.
+1. `cake-rtt`：手动指定 RTT，例如 `cake-rtt=100ms`。
+2. `cake-rtt-scheme=datacentre`：假定 RTT 为 100 微秒。仅用于性能极高的数据中心网络。
+3. `cake-rtt-scheme=lan`：假定 RTT 为 1 毫秒。仅用于受控的纯以太网网络，不要用于 Internet 接入链路。
+4. `cake-rtt-scheme=metro`：假定 RTT 为 10 毫秒。适用于大多数本地网络或单个城市内的流量。
+5. `cake-rtt-scheme=regional`：假定 RTT 为 30 毫秒。适用于同一区域或同一国家内的流量。
+6. `cake-rtt-scheme=internet`：假定 RTT 为 100 毫秒。适用于典型 Internet 流量。
+7. `cake-rtt-scheme=oceanic`：假定 RTT 为 300 毫秒。适用于延迟持续高于平均水平的 Internet 流量。
+8. `cake-rtt-scheme=satellite`：假定 RTT 为 1000 毫秒。适用于地球静止卫星链路。
+9. `cake-rtt-scheme=interplanetary`：假定 RTT 为 3600 秒，几乎完全禁用主动队列管理（AQM）操作。不适用于普通网络配置。
 
-For satellite and other high-delay links, set the measured RTT when the preset does not match the path. The presets are starting points rather than measurements.
+对于卫星和其他高延迟链路，如果预设值与实际路径不匹配，请设置实测 RTT。预设值只是起点，不是实测结果。
 
-## Flow isolation
+## 流隔离 {#flow-isolation}
 
-CAKE identifies flows by the source and destination addresses, transport protocol, and source and destination ports. It places flows into separate queues and schedules them fairly. Sparse, low-rate flows can then remain responsive when bulk flows use the same link.
+CAKE 根据源地址、目标地址、传输协议、源端口和目标端口识别流。它将流分别放入独立队列并公平调度。这样，稀疏的低速率流在与批量流共用同一链路时仍可保持快速响应。
 
-- `cake-flowmode=triple-isolate`: Applies fairness between source hosts, destination hosts, and individual flows. This is the default and the recommended starting point for a typical gateway.
-- `cake-flowmode=dual-srchost`: Applies fairness between source hosts, then between each host's flows. Use it when the source addresses identify the subscribers or devices to balance.
-- `cake-flowmode=dual-dsthost`: Applies fairness between destination hosts, then between each host's flows. Use it when the destination addresses identify the subscribers or devices to balance.
-- `cake-flowmode=srchost`: Applies fairness only between source addresses.
-- `cake-flowmode=dsthost`: Applies fairness only between destination addresses.
-- `cake-flowmode=hosts`: Applies fairness between source and destination host pairs.
-- `cake-flowmode=flows`: Applies fairness only between complete five-tuple flows.
-- `cake-flowmode=flowblind`: Disables flow isolation and places all traffic for each tin in one queue.
+- `cake-flowmode=triple-isolate`：在源主机、目的主机和各个流之间应用公平队列机制。该模式为默认模式，也是典型网关的推荐起始配置。
+- `cake-flowmode=dual-srchost`：先在源主机之间应用公平队列机制，再在每台主机的各个流之间应用。当源地址用于标识需要均衡的用户或设备时，使用此模式。
+- `cake-flowmode=dual-dsthost`：先在目的主机之间应用公平队列机制，再在每台主机的各个流之间应用。当目的地址用于标识需要均衡的用户或设备时，使用此模式。
+- `cake-flowmode=srchost`：仅在源地址之间应用公平队列机制。
+- `cake-flowmode=dsthost`：仅在目的地址之间应用公平队列机制。
+- `cake-flowmode=hosts`：在源主机和目的主机组成的每对主机之间应用公平队列机制。
+- `cake-flowmode=flows`：仅在完整的五元组流之间应用公平队列机制。
+- `cake-flowmode=flowblind`：禁用流隔离，并将每个 tin 的全部流量放入单个队列。
 
-When the router performs NAT, set `cake-nat=yes` so CAKE can isolate the internal addresses and ports. Keep `triple-isolate` unless the topology requires a specific directional mode. The commonly copied combination of `dual-srchost` for upload and `dual-dsthost` for download is mainly useful when CAKE can already see the required host addresses without a NAT lookup. The NAT lookup has no effect when another device performs NAT or when hardware-offloaded traffic bypasses CAKE.
+当路由器执行 NAT 时，设置 `cake-nat=yes`，以便 CAKE 隔离内部地址和端口。保持使用 `triple-isolate`，除非拓扑需要特定的单向模式。常见的 `dual-srchost` 用于上行、`dual-dsthost` 用于下行的组合，主要适用于 CAKE 无需执行 NAT 查找即可看到所需主机地址的情况。当其他设备执行 NAT，或经硬件卸载的流量绕过 CAKE 时，NAT 查找无效。
 
-## ACK filter
+## ACK 过滤 {#ack-filter}
 
-ACK filtering removes redundant TCP acknowledgment packets before they consume capacity on a narrow transmit link. Start with `cake-ack-filter=filter`; use `cake-ack-filter=aggressive` only after testing shows that the additional filtering does not reduce TCP performance. Set `cake-ack-filter=none` to disable it.
+ACK 过滤可移除冗余的 TCP 确认数据包，避免其消耗窄发送链路的容量。从 `cake-ack-filter=filter` 开始使用；仅当测试表明额外过滤不会降低 TCP 性能时，才使用 `cake-ack-filter=aggressive`。设置 `cake-ack-filter=none` 以禁用该功能。
 
-Enable ACK filtering only on the transmit queue for the slower side of a highly asymmetric connection. It becomes relevant when the download/upload ratio exceeds approximately 10:1. Do not enable it on the receive queue: ACK packets normally do not accumulate there, and the filter consumes additional CPU.
+仅在高度不对称连接较慢侧的发送队列上启用 ACK 过滤。当下载/上传比超过约 10:1 时，该功能才有意义。不要在接收队列上启用：ACK 数据包通常不会在接收队列中堆积，且过滤器会消耗额外的 CPU。
 
-ACK filtering cannot inspect ACK packets inside encrypted traffic, such as a WireGuard or IPsec tunnel. Apply it where the plain TCP ACK packets are visible.
+ACK 过滤无法检查加密流量中的 ACK 数据包，例如 WireGuard 或 IPsec 隧道。应在明文 TCP ACK 数据包可见的位置应用。
 
 ## DiffServ
 
-Differentiated Services (DiffServ) classifies packets by their Differentiated Services Code Point (DSCP) and places them into CAKE traffic classes called tins. CAKE applies soft priority between tins: every tin receives service and can borrow unused capacity. The percentage thresholds are not fixed bandwidth limits. For example, Best Effort can use 100% of the link when the other tins are idle.
+差分服务（Differentiated Services，DiffServ）根据差分服务代码点（Differentiated Services Code Point，DSCP）对数据包进行分类，并将数据包放入称为 tin 的 CAKE 流量类别中。CAKE 在 tin 之间应用软优先级：每个 tin 都能得到服务，并且可以借用未使用容量。百分比阈值并非固定的带宽上限。例如，其他 tin 空闲时，Best Effort 可使用链路带宽的 100%。
 
-- `cake-diffserv=diffserv3` (default): Provides Bulk (CS1 and LE), Best Effort (general traffic), and Voice (CS7, CS6, EF, VA, and TOS4) tins. Their thresholds are 6.25%, 100%, and 25%. Voice uses a shorter CoDel interval.
-- `cake-diffserv=diffserv4`: Provides Bulk (CS1 and LE), Best Effort (general traffic), Video (AF4x, AF3x, CS3, AF2x, CS2, TOS4, and TOS1), and Voice (CS7, CS6, EF, VA, CS5, and CS4) tins. Their thresholds are 6.25%, 100%, 50%, and 25%.
-- `cake-diffserv=diffserv8`: Provides eight tins for networks with a deliberate, detailed DSCP policy.
-- `cake-diffserv=besteffort`: Disables priority queuing and places all traffic in one tin. Use this when DSCP markings are absent or must not affect scheduling.
-- `cake-diffserv=precedence`: Uses the legacy IP precedence interpretation. Avoid this mode on new configurations.
+- `cake-diffserv=diffserv3`（默认）：提供 Bulk（CS1 和 LE）、Best Effort（一般流量）和 Voice（CS7、CS6、EF、VA 和 TOS4）tin。阈值分别为 6.25%、100% 和 25%。Voice 使用较短的 CoDel 间隔。
+- `cake-diffserv=diffserv4`：提供 Bulk（CS1 和 LE）、Best Effort（一般流量）、Video（AF4x、AF3x、CS3、AF2x、CS2、TOS4 和 TOS1）和 Voice（CS7、CS6、EF、VA、CS5 和 CS4）tin。阈值分别为 6.25%、100%、50% 和 25%。
+- `cake-diffserv=diffserv8`：为具有详细 DSCP 策略的网络提供八个 tin。
+- `cake-diffserv=besteffort`：禁用优先级队列，并将所有流量放入单个 tin。在没有 DSCP 标记或不应让 DSCP 标记影响调度时使用该模式。
+- `cake-diffserv=precedence`：使用旧版 IP precedence 解释方式。新建配置时应避免该模式。
 
-CAKE does not create trustworthy classifications by itself. Use the DiffServ modes only when you trust the received DSCP markings or set them with a consistent local policy. Incorrect high-priority markings can give traffic unintended service.
+CAKE 本身不生成可信的分类。仅在信任收到的 DSCP 标记，或按一致的本地策略设置标记时使用 DiffServ 模式。不正确的高优先级标记可能使流量获得非预期的服务。
 
 ## Wash
 
-The `cake-wash=yes` option clears DSCP markings after CAKE uses them for its priority decision. It does not clear Explicit Congestion Notification (ECN) bits.
+`cake-wash=yes` 选项在 CAKE 根据 DSCP 标记作出优先级决策后清除这些标记。该选项不清除显式拥塞通知（ECN）位。
 
-Enable `cake-wash=yes` at a DiffServ domain boundary when the next network must not inherit the existing DSCP policy. If inbound markings are not trusted and should not affect scheduling, use `cake-diffserv=besteffort`; adding `cake-wash=yes` also clears those markings before forwarding the packets.
+在 DiffServ 域边界处启用 `cake-wash=yes`，即下一个网络不应沿用现有的 DSCP 策略。如果入站标记不可信且不应影响调度，则使用 `cake-diffserv=besteffort`；同时指定 `cake-wash=yes` 后，还会在转发数据包前清除这些标记。
 
 ## Autorate ingress
 
-The `cake-autorate-ingress` option estimates capacity from the arrival times of ingress packets and adjusts CAKE's internal shaper. An optional `cake-bandwidth` value supplies its initial estimate.
+`cake-autorate-ingress` 选项根据入站数据包的到达时间估算容量，并调整 CAKE 的内部整形器。可选的 `cake-bandwidth` 值用于提供其初始估算值。
 
-The estimator observes only traffic arriving at this CAKE instance. It cannot measure a bottleneck farther downstream, and it must receive enough traffic before it can increase its estimate. Links with large or rapid capacity changes, such as LTE and 5G, can therefore produce unstable or unexpectedly low rates.
+该估算器仅观察到达此 CAKE 实例的流量。它无法测量下游更远位置的瓶颈，并且必须接收足够流量后才能提高估算值。因此，容量变化幅度大或变化迅速的链路（例如 LTE 和 5G）可能导致速率不稳定或意外偏低。
 
 :::warning
-Test `cake-autorate-ingress` on the actual link before production use. It is CAKE's built-in estimator and is not the same as external adaptive-rate implementations that continuously measure delay and update the shaper. Use a fixed rate below the reliable link capacity when predictable latency and throughput are more important than following every capacity change.
+在投入生产使用前，请在实际链路上测试 `cake-autorate-ingress`。它是 CAKE 的内置估算器，与持续测量延迟并更新整形器的外部自适应速率实现不同。当可预测的延迟和吞吐量比跟随每一次容量变化更重要时，请使用低于可靠链路容量的固定速率。
 :::
 
-Do not enable `cake-autorate-ingress` when HTB is intended to control the rate. The option changes CAKE's shaper, not the HTB `max-limit`.
+当意图由 HTB 控制速率时，请勿启用 `cake-autorate-ingress`。该选项更改的是 CAKE 的整形器，而不是 HTB 的 `max-limit`。

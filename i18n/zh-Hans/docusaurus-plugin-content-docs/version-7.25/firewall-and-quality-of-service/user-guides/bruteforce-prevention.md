@@ -1,6 +1,6 @@
 ---
 title: "SSH brute-force protection"
-description: 'Protect an internet-facing SSH service on RouterOS with firewall rules that count new connections per source address and block a source that opens too many in a short time. Covers what to do before exposing SSH, placing the rules in the default firewall, exempting trusted addresses, IPv6, checking and unblocking, and how many password guesses the rules still allow.'
+description: "通过防火墙规则保护 RouterOS 上面向互联网的 SSH 服务，该规则按源地址统计新连接，并阻止短时间内建立过多连接的源地址。本文涵盖将 SSH 对外开放前的准备事项、在默认防火墙中放置规则、豁免受信任地址、IPv6、检查与解除阻止，以及这些规则仍允许的密码猜测次数。"
 tags:
   - 'ssh'
   - 'bruteforce-prevention'
@@ -8,7 +8,7 @@ tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/user-guides/bruteforce-prevention
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T05:03:03.322Z"
+translated_at: "2026-12-16T05:31:34.796Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
@@ -22,25 +22,25 @@ translation_source: "llm"
 
 速率限制只能减慢攻击者。以下措施可以直接消除风险；在将 SSH 开放至互联网之前，请考虑这些措施：
 
-- Reach the router through a VPN, for example [WireGuard](/docs/virtual-private-networks/wireguard), and keep SSH closed on the WAN side.
-- Allow SSH only from the addresses you manage the router from, as described in [Securing your router](/docs/getting-started/securing-your-router#opening-management-access-from-wan-advanced).
-- Log in with [SSH keys](/docs/management-tools/ssh#log-in-with-a-public-key) and turn off password logins with `/ip/ssh/set password-authentication=no`. Password guessing then has nothing to find. With the default setting, `yes-if-no-key`, only users without a key can log in with a password.
-- Hide the port behind [port knocking](/docs/firewall-and-quality-of-service/user-guides/port-knocking), so that SSH opens only for a client that knows the knock sequence.
+- 通过 VPN 访问路由器，例如使用 [WireGuard](/docs/virtual-private-networks/wireguard)，并在 WAN 侧保持 SSH 关闭。
+- 仅允许从用于管理路由器的地址通过 SSH 访问，具体见 [保护路由器安全](/docs/getting-started/securing-your-router#opening-management-access-from-wan-advanced)。
+- 使用 [SSH 密钥](/docs/management-tools/ssh#log-in-with-a-public-key) 登录，并通过 `/ip/ssh/set password-authentication=no` 关闭密码登录。这样密码猜测无从下手。默认设置为 `yes-if-no-key` 时，仅未配置密钥的用户可使用密码登录。
+- 通过 [端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking) 隐藏端口，使 SSH 仅向知道敲门序列的客户端开放。
 
-Use the rules on this page when SSH must stay reachable from the internet, or as an extra layer on top of these measures.
+当 SSH 必须保持可从互联网访问时，或作为上述措施之外的额外防护层时，请使用本页的规则。
 
-## Block sources that open repeated SSH connections
+## 阻断重复建立 SSH 连接的源地址 {#block-sources-that-open-repeated-ssh-connections}
 
-The rules move a source address through three address lists, one stage per new SSH connection, and put it on a blacklist at the fourth connection:
+这些规则将源地址依次移入三个地址列表，每次新的 SSH 连接对应一个阶段，并在第四次连接时将其加入黑名单：
 
-| Connection from the source | Condition | Result |
+| 源地址的连接 | 条件 | 结果 |
 |---|---|---|
-| First | None | Added to `connection1` for 5 minutes |
-| Second | Within 5 minutes of the previous connection | Added to `connection2` for 15 minutes |
-| Third | Within 15 minutes of the previous connection | Added to `connection3` for 1 hour |
-| Fourth | Within 1 hour of the previous connection | Added to `bruteforce_blacklist` for 1 day, connection dropped |
+| 第一次 | 无 | 添加到 `connection1`，有效期 5 分钟 |
+| 第二次 | 在上一次连接后 5 分钟内 | 添加到 `connection2`，有效期 15 分钟 |
+| 第三次 | 在上一次连接后 15 分钟内 | 添加到 `connection3`，有效期 1 小时 |
+| 第四次 | 在上一次连接后 1 小时内 | 添加到 `bruteforce_blacklist`，有效期 1 天，连接被丢弃 |
 
-The example assumes the default configuration: the internet-facing interfaces are in the `WAN` interface list, and the input chain ends with the rule `defconf: drop all not coming from LAN`. The rules must come before that rule, otherwise connections from the WAN side never reach them; `place-before` puts each rule there:
+示例假定使用默认配置：面向互联网的接口位于 `WAN` 接口列表中，input 链以规则 `defconf: drop all not coming from LAN` 结尾。规则必须位于该规则之前，否则来自 WAN 的连接将无法到达这些规则；`place-before` 可将每条规则放置在该位置：
 
 ```ros
 /ip/firewall/filter
@@ -79,22 +79,22 @@ add chain=input action=drop \
     place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-How the rules work:
+规则的工作原理：
 
-- The first four rules only add the source to a list; `add-src-to-address-list` does not stop the packet, so it continues to the next rule. The rules are in reverse order, so each connection moves the source one stage further.
-- The `accept` rule lets the connection through unless the source is on the blacklist, and the last rule drops it. Without the last rule, a blacklisted connection continues down the chain, and on a firewall that does not drop it later, the blacklist blocks nothing.
-- The rules count new connections (`connection-state=new`). A session that is already open stays open, because the default configuration accepts established connections earlier in the chain.
-- `in-interface-list=WAN` keeps the rules away from connections from your LAN.
-- If SSH listens on a different port, change `dst-port` in every rule.
-- If a command fails with `no such item`, the router has no rule with the `defconf: drop all not coming from LAN` comment. On a router without the default firewall, leave out `place-before`, or place the rules before your own drop rule.
+- 前四条规则仅将源地址添加到列表；`add-src-to-address-list` 不会阻止数据包，因此数据包继续进入下一条规则。规则采用逆序排列，每次连接都会使源地址前进一个阶段。
+- 除非源地址位于黑名单中，否则 `accept` 规则允许该连接通过；最后一条规则则丢弃该连接。如果没有最后一条规则，已列入黑名单的连接将继续沿链向下处理，而在后续不丢弃它的防火墙上，黑名单不会阻止任何连接。
+- 这些规则统计新建连接（`connection-state=new`）。已打开的会话保持打开状态，因为默认配置已在链的靠前位置接受已建立的连接。
+- `in-interface-list=WAN` 可避免这些规则处理来自 LAN 的连接。
+- 如果 SSH 监听其他端口，请修改每条规则中的 `dst-port`。
+- 如果命令失败并返回 `no such item`，说明路由器中不存在带 `defconf: drop all not coming from LAN` 注释的规则。在没有默认防火墙的路由器上，请省略 `place-before`，或将规则放在自己的丢弃规则之前。
 
 :::warning
-You can block yourself. The rules count connections, not failed logins: successful logins count too, and a successful login does not remove the source from the lists. An SSH session, a file copy with `scp` and a second session can be enough when a script or backup tool adds one more connection, and that address is then blocked for a day. Exempt the addresses you manage the router from, as described in the next section.
+您可能会封锁自身地址。该规则统计连接数，而非登录失败次数：成功登录同样计入计数，成功登录也不会将源地址从列表中移除。当脚本或备份工具再增加一个连接时，一个 SSH 会话、一次使用 `scp` 的文件复制和第二个会话已足以使该地址被封锁一天。将管理路由器的源地址加入豁免，具体方法见下一节。
 :::
 
-### Exempt trusted addresses
+### 豁免受信任的地址 {#exempt-trusted-addresses}
 
-Accept SSH from trusted addresses before the counting rules. The list name `secured` is the one the [port knocking](/docs/firewall-and-quality-of-service/user-guides/port-knocking) example uses for clients that knocked correctly, so its accept rule already exempts those clients when it comes before these rules. Add fixed addresses to the same list:
+在计数规则之前，接受来自受信任地址的 SSH 连接。列表名称 `secured` 是[端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking)示例中为正确敲门客户端所用的名称，因此，当其接受规则位于这些规则之前时，该规则已将这些客户端豁免。将固定地址添加到同一列表：
 
 ```ros
 /ip/firewall/address-list/add list=secured address=198.51.100.7 \
@@ -107,45 +107,45 @@ Accept SSH from trusted addresses before the counting rules. The list name `secu
 
 ### IPv6
 
-These rules apply to IPv4. When SSH is reachable over IPv6, add the same rules to `/ipv6/firewall/filter`, before the rule that drops IPv6 input from outside the LAN.
+这些规则适用于 IPv4。当可通过 IPv6 访问 SSH 时，将相同规则添加到 `/ipv6/firewall/filter`，并置于丢弃来自 LAN 外部的 IPv6 输入的规则之前。
 
-## Check and unblock
+## 检查和解除封锁 {#check-and-unblock}
 
-List the sources the rules are tracking, with the time left for each entry, and see how many packets reached each rule:
+列出规则正在跟踪的源地址及各条目的剩余时间，并查看有多少数据包命中每个规则：
 
 ```ros
 /ip/firewall/address-list/print where list~"^connection|^bruteforce"
 /ip/firewall/filter/print stats where comment~"SSH brute force"
 ```
 
-Failed logins appear in the log as `login failure for user <name> from <address> via ssh`:
+登录失败会记录在日志中，形式为 `login failure for user <name> from <address> via ssh`：
 
 ```ros
 /log/print where message~"login failure"
 ```
 
-A blocked address stays blocked until it has not tried to connect for a day: new connection attempts from a blacklisted source renew its entry. To unblock an address, remove its entries from all four lists, for example from the console or from another address:
+被封锁的地址将保持封锁状态，持续至其未尝试连接满一天为止：来自黑名单源地址的新连接尝试会续订其条目。要解除某地址的封锁，请从全部四个列表中删除其条目，例如在控制台中操作，或从其他地址操作：
 
 ```ros
 /ip/firewall/address-list/remove \
     [find list~"^connection|^bruteforce" address=203.0.113.10]
 ```
 
-## How many guesses the rules allow
+## 规则允许的密码猜测次数 {#how-many-guesses-the-rules-allow}
 
-The RouterOS SSH server accepts up to nine password attempts on one connection before it closes the connection. With the timeouts of the example:
+RouterOS SSH 服务器在同一连接上最多接受 9 次密码尝试，之后关闭该连接。使用示例中的超时设置：
 
-- A source that connects quickly gets three connections, up to 27 password guesses, before it is blocked for a day.
-- A source that waits more than 5 minutes between connections never leaves the first stage and is never blocked: up to 9 guesses every 5 minutes, about 2,600 guesses per day.
+- 快速连接的来源可以建立 3 个连接，最多尝试 27 次密码，之后被封禁一整天。
+- 在各次连接之间等待超过 5 分钟的来源永远不会进入第一阶段，也永远不会被封禁：每 5 分钟最多尝试 9 次，每天约 2,600 次。
 
-The growing timeouts are what makes the rules effective. If all three lists used a 1-minute timeout, a source could open three connections every minute without being blocked, up to 27 guesses per minute. To slow down a patient attacker further, raise the timeout of `connection1`: with 30 minutes, the limit falls to 9 guesses every 30 minutes. A longer first stage also makes it easier to block yourself.
+递增的超时时间使这些规则有效。如果 3 个列表都使用 1 分钟超时，来源每分钟可以打开 3 个连接而不被封禁，每分钟最多可猜测 27 次。为进一步减缓有耐心的攻击者，提高 `connection1` 的超时时间：设置为 30 分钟时，限制将降为每 30 分钟 9 次。第一阶段持续时间更长，也更容易封禁自己。
 
-Even with these rules, a weak password can be guessed over time. Keys or long, unique passwords remain the real protection.
+即使遵循这些规则，弱密码最终仍可能被猜出。密钥或长且唯一的密码才是真正的防护手段。
 
-## Related topics
+## 相关主题 {#related-topics}
 
-- [DDoS protection](/docs/firewall-and-quality-of-service/user-guides/ddos-protection) uses the same address-list technique with `dst-limit` to detect floods of new connections towards hosts behind the router.
-- [Port knocking](/docs/firewall-and-quality-of-service/user-guides/port-knocking) keeps SSH closed until a client sends the right sequence of connection attempts.
-- The [connection rate](/docs/firewall-and-quality-of-service/user-guides/connection-rate) matcher measures the throughput of a single connection; it does not count connections.
+- [DDoS 防护](/docs/firewall-and-quality-of-service/user-guides/ddos-protection) 使用相同的 address-list 技术并结合 `dst-limit`，检测针对路由器后方主机的新建连接泛洪。
+- [端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking) 保持 SSH 关闭，直到客户端发送正确的连接尝试序列。
+- [连接速率](/docs/firewall-and-quality-of-service/user-guides/connection-rate) 匹配器测量单个连接的吞吐量；它不统计连接数。
 
-For all rule properties, see [`/ip/firewall/filter`](/docs/cli-reference/ip/firewall/filter) and [`/ip/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list) in the CLI reference.
+所有规则属性请参阅 CLI 参考中的 [`/ip/firewall/filter`](/docs/cli-reference/ip/firewall/filter) 和 [`/ip/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list)。
