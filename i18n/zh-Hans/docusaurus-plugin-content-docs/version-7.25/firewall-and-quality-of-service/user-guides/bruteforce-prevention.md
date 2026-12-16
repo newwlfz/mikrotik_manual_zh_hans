@@ -1,5 +1,5 @@
 ---
-title: "SSH brute-force protection"
+title: "SSH 暴力破解防护"
 description: "通过防火墙规则保护 RouterOS 上面向互联网的 SSH 服务，该规则按源地址统计新连接，并阻止短时间内建立过多连接的源地址。本文涵盖将 SSH 对外开放前的准备事项、在默认防火墙中放置规则、豁免受信任地址、IPv6、检查与解除阻止，以及这些规则仍允许的密码猜测次数。"
 tags:
   - 'ssh'
@@ -8,10 +8,11 @@ tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/user-guides/bruteforce-prevention
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T05:31:34.796Z"
+translated_at: "2026-12-16T06:00:35.220Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "SSH 暴力破解防护"
 ---
 
 每个公网 IP 地址都会持续收到自动登录尝试。RouterOS 会延迟对每次登录失败的响应，以减慢猜测速度，但不会阻止源地址。如果路由器上的 SSH 可从互联网访问，bot 就可以无限期地猜测密码。

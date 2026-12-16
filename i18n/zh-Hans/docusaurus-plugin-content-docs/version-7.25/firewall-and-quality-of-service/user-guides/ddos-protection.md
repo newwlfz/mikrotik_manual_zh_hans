@@ -1,16 +1,17 @@
 ---
-title: "DDoS protection"
-description: 'Limit denial-of-service attacks with RouterOS firewall rules: count new connections per source and destination with dst-limit, put pairs that exceed the rate on address lists and drop them in the raw table. Covers how the detection works, its limits, protecting the router itself, SYN floods with TCP SYN cookies and why SYN-ACK floods are dropped as invalid.'
+title: "DDoS 防护"
+description: "使用 RouterOS 防火墙规则限制拒绝服务攻击：使用 dst-limit 按源地址与目标地址统计新连接，将速率超限的组合加入地址列表，并在 raw 表中丢弃。内容包括检测原理与局限性、保护路由器自身的方法、利用 TCP SYN cookies 应对 SYN 泛洪攻击，以及 SYN-ACK 泛洪攻击被作为 invalid 丢弃的原因。"
 tags:
   - 'firewall'
   - 'ddos'
   - 'syn-flood'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/user-guides/ddos-protection
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T05:31:34.796Z"
+translated_at: "2026-12-16T06:00:35.220Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "DDoS 防护"
 ---
 
 拒绝服务（DoS）攻击或分布式拒绝服务（DDoS）攻击是一种恶意行为：攻击者以大量 Internet 流量淹没目标或其周边基础设施，从而中断目标服务器、服务或网络的正常流量。DDoS 攻击有多种类型，例如 HTTP 泛洪、SYN 泛洪和 DNS 放大。
@@ -106,14 +107,14 @@ RouterOS 随后在套接字的 SYN backlog 队列溢出时发送 SYN cookies。S
 
 ## SYN-ACK 泛洪攻击 {#syn-ack-floods}
 
-A SYN-ACK flood is an attack method that involves sending a target server spoofed SYN-ACK packets at a high rate. The server requires significant resources to process such packets out-of-order (outside the usual SYN, SYN-ACK, ACK TCP three-way handshake). It can become so busy handling the attack traffic that it cannot handle legitimate traffic, and the attackers achieve a DoS/DDoS condition.
+SYN-ACK 洪水攻击是向目标服务器以高速率发送伪造 SYN-ACK 数据包的攻击方式。服务器处理此类乱序数据包（不在常规 SYN、SYN-ACK、ACK TCP 三次握手内）需要大量资源。服务器可能忙于处理攻击流量而无法处理合法流量，攻击者从而实现 DoS/DDoS 状态。
 
-A SYN-ACK that belongs to no tracked connection has `connection-state=invalid`, also with `loose-tcp-tracking=yes`, the default. Such packets never reach the `detect-ddos` chain, which only sees new connections. The default configuration drops invalid packets in the input and forward chains; keep those rules to stop SYN-ACK floods.
+不属于任何已跟踪连接的 SYN-ACK 数据包的状态为 `connection-state=invalid`，在默认的 `loose-tcp-tracking=yes` 下也是如此。此类数据包不会到达 `detect-ddos` 链，因为该链仅能看到新连接。默认配置会在 input 和 forward 链中丢弃无效数据包；保留这些规则即可阻止 SYN-ACK 洪水攻击。
 
-## Related topics
+## 相关主题 {#related-topics}
 
-- [SSH brute-force protection](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention) uses address lists in the same way to protect the router's own SSH service against password guessing.
-- [Port knocking](/docs/firewall-and-quality-of-service/user-guides/port-knocking) keeps management ports closed until a client sends the right sequence of connection attempts.
-- [Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking) explains the connection states the rules match on.
+- [SSH 防暴力破解](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention) 通过地址列表采用相同方式，保护路由器自身的 SSH 服务免受密码猜测攻击。
+- [端口敲门](/docs/firewall-and-quality-of-service/user-guides/port-knocking) 在客户端发送正确的连接尝试序列之前，保持管理端口关闭。
+- [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking) 说明规则所匹配的连接状态。
 
-For all rule properties, see [`/ip/firewall/filter`](/docs/cli-reference/ip/firewall/filter), [`/ip/firewall/raw`](/docs/cli-reference/ip/firewall/raw) and [`/ip/settings`](/docs/cli-reference/ip/settings) in the CLI reference.
+所有规则属性，请参阅 CLI 参考中的 [`/ip/firewall/filter`](/docs/cli-reference/ip/firewall/filter)、[`/ip/firewall/raw`](/docs/cli-reference/ip/firewall/raw) 和 [`/ip/settings`](/docs/cli-reference/ip/settings)。

@@ -1,16 +1,17 @@
 ---
-title: "Port knocking"
-description: 'Port knocking keeps the management ports of a RouterOS router closed until a client connects to a secret sequence of ports; the firewall then adds the client to a trusted address list. Covers the knock rules in the default firewall, knocking from a client, a blacklist against port scans, a passphrase knock with layer 7, and checking the lists.'
+title: "端口敲门"
+description: "端口敲门使 RouterOS 路由器的管理端口保持关闭，直到客户端按秘密端口序列发起连接；随后防火墙将该客户端加入受信任地址列表。本文包括默认防火墙中的敲门规则、客户端敲门、针对端口扫描的黑名单、使用 layer 7 的口令敲门，以及如何检查列表。"
 tags:
   - 'firewall'
   - 'port-knocking'
   - 'security'
 source: https://manual.mikrotik.com/docs/7.25/firewall-and-quality-of-service/user-guides/port-knocking
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T05:31:34.796Z"
+translated_at: "2026-12-16T06:00:35.220Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
+sidebar_label: "端口敲门"
 ---
 
 每个公网 IP 地址都会被机器人和 Shodan 等服务持续扫描，任何人都可以利用扫描结果针对开放端口尝试暴力破解攻击或已知漏洞利用。端口敲击则保持端口关闭：路由器仅监视对一组秘密端口序列的连接尝试。按正确顺序敲击正确端口的客户端会被加入 `secured` 地址列表，防火墙会接受其连接。
@@ -104,7 +105,7 @@ add chain=input action=add-src-to-address-list \
 
 ## 为每次敲门使用密码短语 {#use-a-passphrase-for-each-knock}
 
-You can go further and require a passphrase with a knock. A layer 7 protocol entry matches the passphrase in the packet payload, and a UDP knock rule requires it. Use the UDP rule instead of the first TCP knock:
+还可以进一步要求敲门时提供口令。Layer 7 协议条目匹配数据包载荷中的口令，UDP 敲门规则要求提供该口令。使用 UDP 规则替代第一个 TCP 敲门：
 
 ```ros
 /ip/firewall/layer7-protocol/add name=pass regexp="^passphrase\$"
@@ -116,7 +117,7 @@ You can go further and require a passphrase with a knock. A layer 7 protocol ent
 /ip/firewall/filter/remove [find comment="Port knocking: first knock"]
 ```
 
-The `$` in the regular expression must be escaped as `\$`, otherwise RouterOS reads it as the start of a variable name; the stored expression is `^passphrase$`. The expression matches only the exact payload: a wrong passphrase or a trailing newline does not count. Send the passphrase without a newline, with `printf` or `echo -n`, then knock on the other ports:
+正则表达式中的 `$` 必须转义为 `\$`，否则 RouterOS 会将其视为变量名的开头；存储的表达式为 `^passphrase$`。该表达式仅匹配完全一致的载荷：口令错误或末尾带有换行符均不匹配。使用 `printf` 或 `echo -n` 发送不带换行符的口令，然后再敲其他端口：
 
 ```bash
 printf 'passphrase' | nc -u -w1 203.0.113.1 888
@@ -124,19 +125,19 @@ for x in 555 222; do nmap -p $x -Pn 203.0.113.1; done
 ```
 
 :::warning
-Layer 7 rules are very resource-intensive. Do not use them unless you know what you are doing.
+Layer 7 规则非常消耗资源。除非明确了解其影响，否则不要使用。
 :::
 
-## Check the lists
+## 检查列表 {#check-the-lists}
 
-See which addresses are in the middle of a knock sequence, which are trusted and which are blocked, with the time left for each entry:
+查看处于敲击序列中间阶段的地址、已受信任的地址和已封锁的地址，并查看每个条目的剩余时间：
 
 ```ros
 /ip/firewall/address-list/print \
     where list~"^(888|555|secured|blacklist)\$"
 ```
 
-To unblock an address, remove it from the blacklist:
+要解除地址封锁，将该地址从黑名单中删除：
 
 ```ros
 /ip/firewall/address-list/remove \
@@ -145,11 +146,11 @@ To unblock an address, remove it from the blacklist:
 
 ## IPv6
 
-These rules apply to IPv4. When the router is reachable over IPv6, add the TCP knock rules to `/ipv6/firewall/filter` in the same way, before the rule that drops IPv6 input from outside the LAN.
+以下规则适用于 IPv4。当路由器可通过 IPv6 访问时，以相同方式将 TCP 敲击规则添加到 `/ipv6/firewall/filter`，并置于丢弃来自 LAN 外部的 IPv6 输入的规则之前。
 
-## Related topics
+## 相关主题 {#related-topics}
 
-- [SSH brute-force protection](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention) limits repeated SSH connections from one address and uses the same `secured` list to exempt clients that knocked correctly.
-- [DDoS protection](/docs/firewall-and-quality-of-service/user-guides/ddos-protection) detects floods of new connections towards hosts behind the router.
+- [SSH 暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention) 限制来自同一地址的重复 SSH 连接，并使用同一 `secured` 列表豁免已正确完成端口敲门的客户端。
+- [DDoS 防护](/docs/firewall-and-quality-of-service/user-guides/ddos-protection) 检测针对路由器后主机的新建连接泛洪。
 
-For all rule properties, see [`/ip/firewall/filter`](/docs/cli-reference/ip/firewall/filter), [`/ip/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list) and [`/ip/firewall/layer7-protocol`](/docs/cli-reference/ip/firewall/layer7-protocol) in the CLI reference.
+有关所有规则属性，请参阅 CLI 参考中的 [`/ip/firewall/filter`](/docs/cli-reference/ip/firewall/filter)、[`/ip/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list) 和 [`/ip/firewall/layer7-protocol`](/docs/cli-reference/ip/firewall/layer7-protocol)。
