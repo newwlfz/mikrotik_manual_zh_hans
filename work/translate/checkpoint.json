@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261215T234115Z-f35974",
- "started_at": "2026-12-15T23:41:15.248Z",
- "started_ms": 1797378075248,
+ "run_id": "20261216T001144Z-e40679",
+ "started_at": "2026-12-16T00:11:44.646Z",
+ "started_ms": 1797379904646,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797379575248,
- "deadline": "2026-12-16T00:06:15.248Z",
+ "deadline_ms": 1797381404646,
+ "deadline": "2026-12-16T00:36:44.646Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-16T00:05:27.955Z",
- "stopped_ms": 1797379527955,
- "elapsed_ms": 1452707,
- "headroom_ms": 47293,
+ "finished_at": "2026-12-16T00:36:11.215Z",
+ "stopped_ms": 1797381371215,
+ "elapsed_ms": 1466569,
+ "headroom_ms": 33431,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "page_index": 43
+  "file_rel": "cli-reference/tool/sniffer/protocol.md",
+  "page_index": 42
  },
  "completed": [
   "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
@@ -25,17 +25,17 @@
   "docs-7.24/cli-reference/routing/bgp/session/clear.md",
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
   "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+  "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/getting-started/configuration-management/default-configurations.md",
-  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.24/internet-of-things/bluetooth.md",
   "docs-7.24/internet-of-things/modbus.md",
+  "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dhcp.md",
   "docs-7.24/network-management/cloud.md",
@@ -45,33 +45,32 @@
   "docs-7.24/virtual-private-networks/l2tp.md",
   "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
   "docs-7.24/virtual-private-networks/sstp.md",
-  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
+  "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
   "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs-7.25/cli-reference/tool/netwatch.md",
-  "docs-7.25/cli-reference/tool/ping-speed.md",
+  "docs-7.25/cli-reference/tool/sms/inbox.md",
+  "docs-7.25/cli-reference/tool/sms/send.md",
+  "docs-7.25/cli-reference/tool/sms.md",
   "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-  "docs-7.25/cli-reference/tool/ping.md",
-  "docs-7.25/cli-reference/tool/romon/discover.md",
-  "docs-7.25/cli-reference/tool/romon/ping.md",
-  "docs-7.25/cli-reference/tool/profile.md",
-  "docs-7.25/cli-reference/tool/romon/port.md",
-  "docs-7.25/cli-reference/tool/romon.md",
-  "docs-7.25/cli-reference/tool/romon/ssh.md",
+  "docs-7.25/cli-reference/tool/sniffer/connection.md",
+  "docs-7.25/cli-reference/tool/sniffer/host.md",
+  "docs-7.25/cli-reference/tool/sniffer/packet.md",
   "docs-7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md"
+  "docs-7.25/cli-reference/tool/sniffer/quick.md",
+  "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
+  "docs-7.25/cli-reference/tool/sniffer/protocol.md"
  ],
- "completed_pages": 43,
+ "completed_pages": 42,
  "pending": {
-  "blocks": 46378,
+  "blocks": 46365,
   "titles": 926,
   "labels": 220,
   "descriptions": 712,
-  "pages": 2379,
-  "units": 48236,
+  "pages": 2371,
+  "units": 48223,
   "bySection": {
    "docs": {
     "blocks": 18784,
@@ -80,7 +79,7 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 12611,
+    "blocks": 12598,
     "titles": 232,
     "sidebar_labels": 218,
     "descriptions": 325
@@ -12255,70 +12254,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/tool/sms/inbox.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/tool/sms/send.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/tool/sms.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/tool/sniffer/connection.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/tool/sniffer/host.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/tool/sniffer/packet.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/tool/sniffer/protocol.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/tool/sniffer/quick.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/tool/sniffer/save.md",
     "blocks": 2,
     "title": false,
@@ -19154,26 +19089,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 908,
-  "shard_entries": 18866,
-  "merged_entries": 18702
+  "shard_files": 911,
+  "shard_entries": 18879,
+  "merged_entries": 18715
  },
  "counts": {
-  "translated": 113,
-  "llm_translated": 4,
-  "tm_reused": 109,
+  "translated": 115,
+  "llm_translated": 5,
+  "tm_reused": 110,
   "titles": 1,
   "labels": 1,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261215T231302Z-834f51",
+  "run_id": "20261215T234115Z-f35974",
   "locale": "zh-Hans",
-  "started_at": "2026-12-15T23:13:02.668Z",
-  "finished_at": "2026-12-15T23:37:09.427Z",
+  "started_at": "2026-12-15T23:41:15.248Z",
+  "finished_at": "2026-12-16T00:05:27.955Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 147,
-  "tm_merged_entries": 18691
+  "translated": 113,
+  "tm_merged_entries": 18702
  }
 }

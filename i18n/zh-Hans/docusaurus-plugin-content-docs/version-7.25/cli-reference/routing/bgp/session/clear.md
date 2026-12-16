@@ -2,7 +2,7 @@
 title: "clear"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/bgp/session/clear
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T23:41:14.504Z"
+translated_at: "2026-12-16T00:11:43.925Z"
 translation_provider: "opencode-go"
 translation_model: "muse-ember-1.1-free"
 translation_source: "llm"
