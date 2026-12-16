@@ -7,9 +7,9 @@ tags:
   - 'sdvoe'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/user-guides/bridge-igmp-mld-snooping
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-16T22:36:29.799Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
 ---
 
@@ -189,7 +189,7 @@ add bridge=bridge1 interface=ether4
 add bridge=bridge1 interface=ether5
 ```
 
-The basic IGMP snooping configuration is finished. Use "`/interface/bridge/mdb/print"` command to monitor the active multicast groups. If necessary, you can configure an IP address and [DHCP server](/docs/network-management/dhcp/server#configuration-examples) on the same bridge interface.
+使用 "`/interface/bridge/mdb/print"` 命令监控活动的组播组。如有必要，可以在同一网桥接口上配置 IP 地址和 [DHCP server](/docs/network-management/dhcp/server#configuration-examples)。
 
 ### 使用 VLAN 的 IGMP snooping 配置 {#igmp-snooping-configuration-with-vlans}
 

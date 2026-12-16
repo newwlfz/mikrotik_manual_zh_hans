@@ -7,9 +7,9 @@ tags:
   - 'backup'
 source: https://manual.mikrotik.com/docs/7.24/network-management/cloud
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-16T22:36:29.799Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
 sidebar_label: "云"
 ---
@@ -204,7 +204,7 @@ Back to home 和 File Share 均部分依赖 MikroTik 云中继服务。通过该
 
 以下是与该特定命令相关的命令和属性，其他属性不会生效：
 
-- download-file
+- download-file：下载文件
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -212,13 +212,13 @@ Back to home 和 File Share 均部分依赖 MikroTik 云中继服务。通过该
 | **number** (*integer*) | 指定 MikroTik Cloud 服务器上的备份槽位。空闲备份槽位始终位于 `0th` 槽位。 |
 | **secret-download-key** (*string*) | 可用于下载已上传备份文件的唯一标识符。下载已上传的备份文件时，无需使用上传该备份时所使用的同一设备。在将备份部署到新设备时很有用。 |
 
-- remove-file
+- remove-file：删除文件
 
 | 属性 | 描述 |
 | :-- | :-- |
 | **number** (*integer*) | 删除指定备份槽位中的备份文件。空闲的备份槽位始终位于 `0th` 槽位。 |
 
-- upload-file
+- upload-file：上传文件
 
 | 属性 | 描述 |
 | :-- | :-- |
