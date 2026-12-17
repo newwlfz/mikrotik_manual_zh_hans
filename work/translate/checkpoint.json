@@ -1,54 +1,62 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T210911Z-d7301e",
- "started_at": "2026-12-17T21:09:11.767Z",
- "started_ms": 1797541751767,
+ "run_id": "20261217T213932Z-f39592",
+ "started_at": "2026-12-17T21:39:32.605Z",
+ "started_ms": 1797543572605,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797543251767,
- "deadline": "2026-12-17T21:34:11.767Z",
+ "deadline_ms": 1797545072605,
+ "deadline": "2026-12-17T22:04:32.605Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T21:33:15.509Z",
- "stopped_ms": 1797543195509,
- "elapsed_ms": 1443742,
- "headroom_ms": 56258,
+ "finished_at": "2026-12-17T22:03:32.605Z",
+ "stopped_ms": 1797545012605,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 17
+  "page_index": 25
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/interface/bridge/filter/reset-counters-all.md",
-  "docs/cli-reference/interface/bridge/filter/reset-counters.md",
-  "docs/cli-reference/interface/bridge/filter.md",
-  "docs/cli-reference/interface/bridge/host.md",
-  "docs/cli-reference/interface/bridge/mdb.md",
-  "docs/cli-reference/interface/bridge/monitor.md",
-  "docs/cli-reference/interface/bridge/msti/monitor.md",
-  "docs/cli-reference/interface/bridge/msti.md",
-  "docs/cli-reference/interface/bridge/nat/reset-counters-all.md",
-  "docs/cli-reference/interface/bridge/nat/reset-counters.md",
-  "docs/cli-reference/interface/bridge/nat.md",
-  "docs/cli-reference/interface/bridge/port/monitor.md",
-  "docs/cli-reference/interface/bridge/port/mst-override/monitor.md",
-  "docs/cli-reference/interface/bridge/port/mst-override.md",
+  "docs/cli-reference/interface/bridge/port.md",
+  "docs/cli-reference/interface/bridge/settings.md",
+  "docs/cli-reference/interface/bridge/vlan/mvrp.md",
+  "docs/cli-reference/interface/bridge/vlan.md",
+  "docs/cli-reference/interface/bridge.md",
+  "docs/cli-reference/interface/detect-internet/state.md",
+  "docs/cli-reference/interface/detect-internet.md",
+  "docs/cli-reference/interface/dot1x/server/active.md",
+  "docs/cli-reference/interface/dot1x/server/state.md",
+  "docs/cli-reference/interface/dot1x.md",
+  "docs/cli-reference/interface/eoip.md",
+  "docs/cli-reference/interface/eoipv6.md",
+  "docs/cli-reference/interface/ethernet/blink.md",
+  "docs/cli-reference/interface/ethernet/cable-test.md",
+  "docs/cli-reference/interface/ethernet/monitor.md",
+  "docs/cli-reference/interface/ethernet/poe/monitor.md",
+  "docs/cli-reference/interface/ethernet/poe/power-cycle.md",
+  "docs/cli-reference/interface/ethernet/poe/settings.md",
+  "docs/cli-reference/interface/ethernet/poe.md",
+  "docs/cli-reference/interface/dot1x/server.md",
+  "docs/cli-reference/interface/ethernet/pon/monitor.md",
+  "docs/cli-reference/interface/dot1x/client.md",
   "docs/cli-reference/compare-versions.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 25,
  "pending": {
-  "blocks": 28909,
+  "blocks": 28878,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1702,
-  "units": 29929,
+  "pages": 1680,
+  "units": 29898,
   "bySection": {
    "docs": {
-    "blocks": 14930,
+    "blocks": 14899,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -94,182 +102,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/vlan/mvrp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/vlan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/detect-internet/state.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/detect-internet.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/dot1x/client.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/dot1x/server/active.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/dot1x/server/state.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/dot1x/server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/dot1x.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/eoip.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/eoipv6.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/cable-test.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/poe/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/poe/power-cycle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/poe/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/poe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/pon/monitor.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -13712,26 +13544,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1164,
-  "shard_entries": 33319,
-  "merged_entries": 32995
+  "shard_files": 1169,
+  "shard_entries": 33348,
+  "merged_entries": 33024
  },
  "counts": {
-  "translated": 210,
-  "llm_translated": 0,
-  "tm_reused": 210,
+  "translated": 227,
+  "llm_translated": 5,
+  "tm_reused": 222,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T203815Z-e9d6bb",
+  "run_id": "20261217T210911Z-d7301e",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T20:38:15.061Z",
-  "finished_at": "2026-12-17T21:02:26.635Z",
+  "started_at": "2026-12-17T21:09:11.767Z",
+  "finished_at": "2026-12-17T21:33:15.509Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 217,
-  "tm_merged_entries": 32981
+  "translated": 210,
+  "tm_merged_entries": 32995
  }
 }
