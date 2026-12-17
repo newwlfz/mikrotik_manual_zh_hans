@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T20:10:01.712Z",
- "finished_at": "2026-12-17T20:36:22.013Z",
+ "started_at": "2026-12-17T20:38:15.061Z",
+ "finished_at": "2026-12-17T21:06:32.180Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 224,
- "translated_blocks": 0,
+ "translated": 217,
+ "translated_blocks": 1,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 224,
- "pages": 28,
+ "llm_translated": 1,
+ "tm_reused": 216,
+ "pages": 17,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3023,
+  "unchanged": 3048,
   "baselined": 0,
-  "created": 1886,
+  "created": 1861,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28944,
+  "blocks": 28923,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1730,
-  "units": 29964,
+  "pages": 1716,
+  "units": 29943,
   "bySection": {
    "docs": {
-    "blocks": 14965,
+    "blocks": 14944,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,118 +99,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file/rsync-daemon.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file/sync/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file/sync.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file/tail.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/import.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/6to4.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bonding/monitor-slaves.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bonding/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bonding.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/calea/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/calea/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/calea.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -13941,9 +13829,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 4796,
-  "completion": 341,
-  "calls": 4
+  "prompt": 5880,
+  "completion": 1082,
+  "calls": 5
  },
  "model": "subq-savant-1.4-free",
  "error": null

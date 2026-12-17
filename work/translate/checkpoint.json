@@ -1,65 +1,54 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T201001Z-25cf96",
- "started_at": "2026-12-17T20:10:01.712Z",
- "started_ms": 1797538201712,
+ "run_id": "20261217T203815Z-e9d6bb",
+ "started_at": "2026-12-17T20:38:15.061Z",
+ "started_ms": 1797539895061,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797539701712,
- "deadline": "2026-12-17T20:35:01.712Z",
+ "deadline_ms": 1797541395061,
+ "deadline": "2026-12-17T21:03:15.061Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T20:34:10.236Z",
- "stopped_ms": 1797539650236,
- "elapsed_ms": 1448524,
- "headroom_ms": 51476,
+ "finished_at": "2026-12-17T21:02:26.635Z",
+ "stopped_ms": 1797541346635,
+ "elapsed_ms": 1451574,
+ "headroom_ms": 48426,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 28
+  "page_index": 17
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/dude/device.md",
-  "docs/cli-reference/dude/export-db.md",
-  "docs/cli-reference/dude/import-db.md",
-  "docs/cli-reference/dude/notification.md",
-  "docs/cli-reference/dude/probe.md",
-  "docs/cli-reference/dude/ros/address.md",
-  "docs/cli-reference/dude/ros/arp.md",
-  "docs/cli-reference/dude/ros/health.md",
-  "docs/cli-reference/dude/ros/interface.md",
-  "docs/cli-reference/dude/ros/lease.md",
-  "docs/cli-reference/dude/ros/neighbor.md",
-  "docs/cli-reference/dude/ros/queue.md",
-  "docs/cli-reference/dude/ros/registration-table.md",
-  "docs/cli-reference/dude/ros/resource.md",
-  "docs/cli-reference/dude/ros/route.md",
-  "docs/cli-reference/dude/ros/routerboard.md",
-  "docs/cli-reference/dude/ros.md",
-  "docs/cli-reference/dude/service.md",
-  "docs/cli-reference/dude/settings.md",
-  "docs/cli-reference/dude/vacuum-db.md",
-  "docs/cli-reference/dude.md",
-  "docs/cli-reference/environment.md",
-  "docs/cli-reference/file/copy.md",
-  "docs/cli-reference/file/head.md",
-  "docs/cli-reference/file/read.md",
+  "docs/cli-reference/file/rsync-daemon.md",
+  "docs/cli-reference/file/sync/monitor.md",
+  "docs/cli-reference/file/sync.md",
+  "docs/cli-reference/file/tail.md",
+  "docs/cli-reference/file.md",
+  "docs/cli-reference/interface/6to4.md",
+  "docs/cli-reference/interface/blink.md",
+  "docs/cli-reference/interface/bonding/monitor-slaves.md",
+  "docs/cli-reference/interface/bonding/monitor.md",
+  "docs/cli-reference/interface/bonding.md",
+  "docs/cli-reference/interface/bridge/calea/reset-counters-all.md",
+  "docs/cli-reference/interface/bridge/calea/reset-counters.md",
+  "docs/cli-reference/interface/bridge/calea.md",
+  "docs/cli-reference/import.md",
   "docs/cli-reference/compare-versions.md"
  ],
- "completed_pages": 28,
+ "completed_pages": 17,
  "pending": {
-  "blocks": 28944,
+  "blocks": 28923,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1730,
-  "units": 29964,
+  "pages": 1716,
+  "units": 29943,
   "bySection": {
    "docs": {
-    "blocks": 14965,
+    "blocks": 14944,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -105,118 +94,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file/rsync-daemon.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file/sync/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file/sync.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file/tail.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/file.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/import.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/6to4.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bonding/monitor-slaves.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bonding/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bonding.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/calea/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/calea/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/calea.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -13947,26 +13824,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1155,
-  "shard_entries": 33284,
-  "merged_entries": 32960
+  "shard_files": 1160,
+  "shard_entries": 33305,
+  "merged_entries": 32981
  },
  "counts": {
-  "translated": 224,
-  "llm_translated": 0,
-  "tm_reused": 224,
+  "translated": 217,
+  "llm_translated": 1,
+  "tm_reused": 216,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T194055Z-ce252d",
+  "run_id": "20261217T201001Z-25cf96",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T19:40:55.479Z",
-  "finished_at": "2026-12-17T20:05:10.991Z",
+  "started_at": "2026-12-17T20:10:01.712Z",
+  "finished_at": "2026-12-17T20:34:10.236Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 215,
-  "tm_merged_entries": 32932
+  "translated": 224,
+  "tm_merged_entries": 32960
  }
 }
