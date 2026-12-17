@@ -1,16 +1,17 @@
 ---
-title: "DLNA Media Server"
-description: 'The DLNA media server shares video, music and picture files from a disk folder with TVs, phones and players on one interface. It covers limiting a server to one device, the servers that disk sharing creates, and how players find the server.'
+title: "DLNA 媒体服务器"
+description: "DLNA 媒体服务器通过一个接口，与电视、手机和播放器共享磁盘文件夹中的视频、音乐和图片文件。内容涵盖将服务器限制到单台设备、磁盘共享所创建的服务器，以及播放器如何发现服务器。"
 tags:
   - 'dlna'
   - 'media-server'
   - 'upnp'
 source: https://manual.mikrotik.com/docs/7.25/storage/dlna
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:14:39.054Z"
+translated_at: "2026-12-17T08:43:47.904Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "DLNA 媒体服务器"
 ---
 
 DLNA（Digital Living Network Alliance）是一组网络协议，设备通过它共享视频、照片和音乐等数字媒体。DLNA 基于 UPnP（Universal Plug and Play），后者为设备提供发现和控制能力：设备通过 SSDP（Simple Service Discovery Protocol）相互发现，通过 SOAP（Simple Object Access Protocol）交换控制消息，并用 XML 描述自身及其服务。
@@ -94,67 +95,67 @@ RouterOS 还会自行添加媒体服务器：
 - 对于 `/disk` 中 `media-sharing=yes` 的磁盘。
 - 当 `/disk/settings` 中 `auto-media-sharing=yes` 时，针对每个新磁盘和 [tmpfs](/docs/storage/tmpfs#check-what-the-folder-shares) 文件夹。例如，hAP ax² 的默认配置会设置 `auto-media-sharing=yes` 和 `auto-media-interface=bridge`。
 
-Such a server is a dynamic entry (flag `D`) on the interface from `media-interface` (or `auto-media-interface`), named after the router identity and the disk slot, for example `MikroTik usb1 media`. Its `allowed-ip` is `0.0.0.0`, so every device on that interface can read the disk's media files. A dynamic server cannot be edited or removed. To limit it, stop the media sharing of the disk and add a static server.
+此类服务器是来自 `media-interface`（或 `auto-media-interface`）的接口上的动态条目（标志 `D`），以路由器身份和磁盘插槽命名，例如 `MikroTik usb1 media`。其 `allowed-ip` 为 `0.0.0.0`，因此该接口上的每台设备都能读取磁盘的媒体文件。动态服务器无法编辑或删除。若要限制它，请停止该磁盘的媒体共享，并添加静态服务器。
 
-To stop the server of one disk:
+要停止某个磁盘的服务器：
 
 ```ros
 /disk/set usb1 media-sharing=no
 ```
 
-To stop the automatic servers for disks you add later:
+要停止针对稍后添加的磁盘的自动服务器：
 
 ```ros
 /disk/settings/set auto-media-sharing=no
 ```
 
-The same settings also share disks over SMB, to the `guest` user without a password (see [Tmpfs](/docs/storage/tmpfs#check-what-the-folder-shares)). To stop that for one disk, and for disks you add later:
+相同的设置还会通过 SMB 将磁盘共享给 `guest` 用户，且无需密码（请参阅 [Tmpfs](/docs/storage/tmpfs#check-what-the-folder-shares)）。要停止单个磁盘以及稍后添加的磁盘的这种共享：
 
 ```ros
 /disk/set usb1 smb-sharing=no
 /disk/settings/set auto-smb-sharing=no
 ```
 
-## Check and troubleshoot
+## 检查与故障排除 {#check-and-troubleshoot}
 
-First check that a server exists and runs. `/ip/media/print` shows the state of each server in `STATUS`:
+首先检查服务器是否存在并运行。`/ip/media/print` 会在 `STATUS` 中显示每个服务器的状态：
 
-- `Running` - the server announces itself and serves files.
-- `Error, can't find directory` - the folder in `path` does not exist. Check the disk slot and the folder name in `/file/print`.
+- `Running` - 服务器通告自身并提供文件。
+- `Error, can't find directory` - `path` 中的文件夹不存在。请检查磁盘插槽和 `/file/print` 中的文件夹名称。
 
-While a server runs, `/ip/service/print` shows its dynamic `upnp` listeners on UDP port 1900 and TCP port 2828. To test the server from a computer, use a player such as VLC, which lists UPnP media servers in its local network section.
+服务器运行期间，`/ip/service/print` 会显示其在 UDP 端口 1900 和 TCP 端口 2828 上的动态 `upnp` 监听器。要从计算机测试服务器，可使用 VLC 等播放器，它会在“本地网络”部分列出 UPnP 媒体服务器。
 
-When a player does not list the server:
+当播放器未列出服务器时：
 
-- The player must be on the server's `interface`. Players in another subnet or VLAN cannot discover the server, because the SSDP discovery messages stay in one network. Add a second server with the same `path` on that interface.
-- The firewall of the router must accept UDP port 1900 and TCP port 2828 from the players. The default firewall accepts all traffic from the LAN.
-- `allowed-ip` or `allowed-hostname` must match the player. A device they do not match sees nothing.
-- Open the player's list of servers again, or restart the player, so that it searches for servers again.
+- 播放器必须位于服务器的 `interface` 上。处于其他子网或 VLAN 的播放器无法发现服务器，因为 SSDP 发现消息只在同一网络内传播。在该接口上添加一个使用相同 `path` 的第二个服务器。
+- 路由器的防火墙必须允许来自播放器的 UDP 端口 1900 和 TCP 端口 2828。默认防火墙允许来自 LAN 的所有流量。
+- `allowed-ip` 或 `allowed-hostname` 必须与播放器匹配。不匹配的设备看不到任何内容。
+- 再次打开播放器的服务器列表，或重启播放器，使其重新搜索服务器。
 
-When a file is missing from the list, check that it is a video, music or picture file with a lower-case extension. Other files are not listed.
+当列表中没有某个文件时，请检查该文件是否为扩展名为小写的视频、音乐或图片文件。其他文件不会列出。
 
-## Technical details
+## 技术细节 {#technical-details}
 
 ### Discovery
 
-The server announces itself with SSDP `NOTIFY` messages to the UPnP multicast group `239.255.255.250:1900`, as a `urn:schemas-upnp-org:device:MediaServer:1` device with the `ContentDirectory:1` and `ConnectionManager:1` services. It also answers the `M-SEARCH` requests players send to find servers. The messages carry `CACHE-CONTROL: max-age=3600` and the address of the server description, for example `LOCATION: http://192.168.88.1:2828/mediaserver_description-1.xml`. The number in the file name differs for each server entry.
+服务器通过 SSDP `NOTIFY` 消息向 UPnP 组播组 `239.255.255.250:1900` 通告自身，声明为 `urn:schemas-upnp-org:device:MediaServer:1` 设备，并带有 `ContentDirectory:1` 和 `ConnectionManager:1` 服务。它还会应答播放器为查找服务器而发出的 `M-SEARCH` 请求。这些消息携带 `CACHE-CONTROL: max-age=3600` 以及服务器描述的地址，例如 `LOCATION: http://192.168.88.1:2828/mediaserver_description-1.xml`。文件名中的数字对每个服务器条目各不相同。
 
 ### Content
 
-Players browse the folders through the ContentDirectory service and download the files over HTTP from TCP port 2828. Each folder is a container, and each media file an item with its media type, for example `video/mp4`, `audio/mpeg` or `image/jpeg`. A subtitle file is an extra `text/srt` resource of its video.
+播放器通过 ContentDirectory 服务浏览文件夹，并通过 TCP 端口 2828 以 HTTP 下载文件。每个文件夹是一个 container，每个媒体文件是一个 item，带有各自的媒体类型，例如 `video/mp4`、`audio/mpeg` 或 `image/jpeg`。字幕文件是其视频的一个额外的 `text/srt` 资源。
 
 ### Thumbnails
 
-`/ip/media/settings` sets the cover pictures of folders:
+`/ip/media/settings` 设置文件夹的封面图片：
 
 ```ros
 /ip/media/settings/set thumbnails=folder.jpg
 ```
 
-A file named `folder.jpg` is then no longer listed as a picture, and becomes the cover picture of the other files in its folder. `thumbnails` takes a comma-separated list of file names.
+此后，名为 `folder.jpg` 的文件不再作为图片列出，而是成为其所在文件夹中其他文件的封面图片。`thumbnails` 接受以逗号分隔的文件名列表。
 
-### Interface binding
+### 接口绑定 {#interface-binding}
 
-A server serves requests that arrive on its interface, also from devices in another subnet whose traffic is routed to the router through that interface. The listeners accept connections on every interface, but a request for the server that arrives on another interface gets an HTTP 404 error, whichever router address it uses. The firewall is what keeps the WAN out: the default firewall drops input from the WAN.
+服务器处理到达其接口的请求，也包括来自其他子网、且流量经该接口路由到路由器的设备的请求。监听器接受所有接口上的连接，但若请求经由其他接口到达服务器，则无论使用哪个路由器地址，都会返回 HTTP 404 错误。防火墙负责阻止 WAN 流量：默认防火墙会丢弃来自 WAN 的输入。
 
-For all parameters, see the CLI reference for [`/ip/media`](/docs/cli-reference/ip/media) and [`/ip/media/settings`](/docs/cli-reference/ip/media/settings).
+有关所有参数的说明，请参阅 [`/ip/media`](/docs/cli-reference/ip/media) 和 [`/ip/media/settings`](/docs/cli-reference/ip/media/settings) 的 CLI 参考。

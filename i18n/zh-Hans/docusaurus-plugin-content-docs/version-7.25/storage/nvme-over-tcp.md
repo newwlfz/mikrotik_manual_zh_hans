@@ -1,13 +1,13 @@
 ---
 title: "NVMe over TCP"
-description: 'NVMe over TCP enables network-attached NVMe storage access for both initiators and targets, with configurable IP addresses, ports, and host-based access control. Examples show mounting a disk from a RouterOS client to a server, including Linux client setup steps.'
+description: "NVMe over TCP 可为发起端和目标端提供网络附加 NVMe 存储访问，并支持可配置的 IP 地址、端口和基于主机的访问控制。示例演示如何从 RouterOS 客户端向服务器挂载磁盘，包括 Linux 客户端设置步骤。"
 tags:
   - 'nvme'
   - 'storage'
   - 'tcp'
 source: https://manual.mikrotik.com/docs/7.25/storage/nvme-over-tcp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:14:39.054Z"
+translated_at: "2026-12-17T08:43:47.904Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

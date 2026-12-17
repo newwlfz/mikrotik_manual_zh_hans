@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 translated_at: "2026-12-17T08:14:39.054Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 **REST API** 通常指通过 HTTP 协议、在一组预定义的面向资源的 URL 上访问的 **API**。
@@ -162,7 +162,7 @@ $ curl -k -u admin: -X DELETE https://10.155.101.214/rest/ip/address/*9
 
 ### POST
 
-All [**API**](/docs/developer-guides/api) features are available via `POST`. Encode the command word in the URL and pass optional parameters as fields in a JSON object. For example, to change the password of the active user, send:
+所有 [**API**](/docs/developer-guides/api) 功能均可通过 `POST` 使用。将命令字编码到 URL 中，并将可选参数作为 JSON 对象的字段传递。例如，要更改活动用户的密码，请发送：
 
 ```
 POST https://router/rest/password

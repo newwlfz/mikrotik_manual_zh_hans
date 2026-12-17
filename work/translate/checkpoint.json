@@ -1,72 +1,69 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T081439Z-b89794",
- "started_at": "2026-12-17T08:14:39.781Z",
- "started_ms": 1797495279781,
+ "run_id": "20261217T084348Z-4cfcd5",
+ "started_at": "2026-12-17T08:43:48.833Z",
+ "started_ms": 1797497028833,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797496779781,
- "deadline": "2026-12-17T08:39:39.781Z",
+ "deadline_ms": 1797498528833,
+ "deadline": "2026-12-17T09:08:48.833Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T08:38:58.764Z",
- "stopped_ms": 1797496738764,
- "elapsed_ms": 1458983,
- "headroom_ms": 41017,
+ "finished_at": "2026-12-17T09:07:48.834Z",
+ "stopped_ms": 1797498468834,
+ "elapsed_ms": 1440001,
+ "headroom_ms": 59999,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "storage/nvme-over-tcp.md",
-  "page_index": 23
+  "file_rel": "system-information-and-utilities/device-mode.md",
+  "page_index": 20
  },
  "completed": [
-  "docs-7.24/virtual-private-networks/wireguard.md",
-  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/developer-guides/rest-api.md",
-  "docs-7.25/network-management/openflow.md",
-  "docs-7.25/network-management/dhcp.md",
-  "docs-7.25/network-management/proxy/reverse-proxy.md",
-  "docs-7.25/network-management/proxy.md",
-  "docs-7.25/network-management/dhcp/server.md",
-  "docs-7.25/network-management/dns.md",
-  "docs-7.25/network-management.md",
-  "docs-7.25/network-management/socks/socksify.md",
-  "docs-7.25/network-management/socks.md",
-  "docs-7.25/storage/btrfs/maintenance.md",
-  "docs-7.25/storage/btrfs/snapshots.md",
-  "docs-7.25/storage/btrfs.md",
-  "docs-7.25/storage/encrypted-storage.md",
-  "docs-7.25/network-management/proxy/web-proxy.md",
-  "docs-7.25/storage/nfs.md",
-  "docs-7.25/storage/iscsi.md",
-  "docs-7.25/storage/raid/hot-spare.md",
-  "docs-7.25/storage/btrfs/raid.md",
+  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.25/storage/nvme-over-tcp.md",
+  "docs-7.25/storage/raid.md",
+  "docs-7.25/storage/raid/moving-array.md",
+  "docs-7.25/storage/self-encrypting-drives.md",
   "docs-7.25/storage/dlna.md",
-  "docs-7.25/storage/nvme-over-tcp.md"
+  "docs-7.25/storage/ramdisk.md",
+  "docs-7.25/storage/rsync.md",
+  "docs-7.25/storage/sshfs.md",
+  "docs-7.25/storage/smb.md",
+  "docs-7.25/storage.md",
+  "docs-7.25/storage/tmpfs.md",
+  "docs-7.25/system-information-and-utilities/clock.md",
+  "docs-7.25/system-information-and-utilities/e-mail.md",
+  "docs-7.25/system-information-and-utilities/files.md",
+  "docs-7.25/system-information-and-utilities/fetch.md",
+  "docs-7.25/system-information-and-utilities/ip-packing.md",
+  "docs-7.25/system-information-and-utilities/identity.md",
+  "docs-7.25/system-information-and-utilities/device-mode.md"
  ],
- "completed_pages": 23,
+ "completed_pages": 20,
  "pending": {
-  "blocks": 35683,
-  "titles": 758,
-  "labels": 67,
-  "descriptions": 504,
-  "pages": 2050,
-  "units": 37012,
+  "blocks": 35365,
+  "titles": 749,
+  "labels": 60,
+  "descriptions": 490,
+  "pages": 2036,
+  "units": 36664,
   "bySection": {
    "docs": {
     "blocks": 18113,
-    "titles": 284,
+    "titles": 283,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 3893,
-    "titles": 70,
-    "sidebar_labels": 65,
-    "descriptions": 117
+    "blocks": 3576,
+    "titles": 62,
+    "sidebar_labels": 58,
+    "descriptions": 103
    },
    "docs-7.24": {
-    "blocks": 304,
+    "blocks": 303,
     "titles": 2,
     "sidebar_labels": 2,
     "descriptions": 2
@@ -11213,7 +11210,7 @@
     "section": "docs",
     "path": "storage/sshfs.md",
     "blocks": 8,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12203,112 +12200,8 @@
    },
    {
     "section": "docs-7.25",
-    "path": "storage/dlna.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/nvme-over-tcp.md",
-    "blocks": 0,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/raid/moving-array.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/raid.md",
-    "blocks": 31,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/ramdisk.md",
-    "blocks": 14,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/rsync.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/self-encrypting-drives.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/smb.md",
-    "blocks": 21,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/sshfs.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/tmpfs.md",
-    "blocks": 37,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/clock.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "system-information-and-utilities/device-mode.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/e-mail.md",
-    "blocks": 34,
+    "blocks": 15,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12316,7 +12209,7 @@
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/fetch.md",
-    "blocks": 40,
+    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12324,15 +12217,15 @@
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/files.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/identity.md",
-    "blocks": 13,
+    "blocks": 5,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12340,7 +12233,7 @@
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/ip-packing.md",
-    "blocks": 17,
+    "blocks": 10,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13136,14 +13029,6 @@
     "title": true,
     "sidebar_label": true,
     "description": true
-   },
-   {
-    "section": "docs-7.24",
-    "path": "developer-guides/rest-api.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
    },
    {
     "section": "docs-7.24",
@@ -16502,26 +16387,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1038,
-  "shard_entries": 26816,
-  "merged_entries": 26552
+  "shard_files": 1045,
+  "shard_entries": 27134,
+  "merged_entries": 26868
  },
  "counts": {
-  "translated": 561,
-  "llm_translated": 301,
-  "tm_reused": 260,
-  "titles": 10,
+  "translated": 416,
+  "llm_translated": 254,
+  "tm_reused": 162,
+  "titles": 9,
   "labels": 8,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T074310Z-a3826d",
+  "run_id": "20261217T081439Z-b89794",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T07:43:10.413Z",
-  "finished_at": "2026-12-17T08:07:28.557Z",
+  "started_at": "2026-12-17T08:14:39.781Z",
+  "finished_at": "2026-12-17T08:38:58.764Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 576,
-  "tm_merged_entries": 26101
+  "translated": 561,
+  "tm_merged_entries": 26552
  }
 }
