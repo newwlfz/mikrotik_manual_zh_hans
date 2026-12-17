@@ -1,12 +1,13 @@
 ---
-title: "MQTT/HTTPS and AWS configuration"
-description: 'Forward MikroTik Bluetooth tag data to Amazon AWS using MQTT over HTTPS, covering AWS account setup, certificates, and broker configuration.'
+title: "MQTT/HTTPS 和 AWS 配置"
+description: "使用基于 HTTPS 的 MQTT 将 MikroTik 蓝牙标签数据转发到 Amazon AWS，涵盖 AWS 账户设置、证书和消息代理配置。"
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
+translated_at: "2026-12-17T06:11:13.460Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 ---
 
 ### 简介 {#introduction}
@@ -299,11 +300,11 @@ translation_source: "llm"
 
 #### 使用脚本进行 HTTPS POST {#https-post-with-a-script}
 
-Another protocol that can be used to post the data from the gateway to the cloud is - HTTPS. This can be achieved using the [fetch tool](/docs/system-information-and-utilities/fetch). Until 7.1beta6 RouterOS version, fetch did not have an option to select a client certificate for the authentication (meaning HTTPS posting with client certificate was not supported) and in 7.1beta6 a new feature was added that enables this setting/support. HTTPS post examples using CURL and Python (as well as other useful information) are shown in the [AWS HTTPS manual](https://docs.aws.amazon.com/iot/latest/developerguide/http.html).
+将数据从网关发送到云端的另一种协议是 HTTPS。可以使用 [fetch 工具](/docs/system-information-and-utilities/fetch) 实现。在 RouterOS 7.1beta6 版本之前，fetch 没有用于选择客户端证书进行身份验证的选项（即不支持使用客户端证书进行 HTTPS 发送），而在 7.1beta6 中新增了一项功能，可启用此设置/支持。使用 CURL 和 Python 的 HTTPS 发送示例（以及其他有用信息）见 [AWS HTTPS 手册](https://docs.aws.amazon.com/iot/latest/developerguide/http.html)。
 
-In order to post the data from the Bluetooth tag (in our example, TG-BT5-IN) to AWS, we will be using the script. Script example is shown below.
+为了将 Bluetooth 标签（本示例中为 TG-BT5-IN）中的数据发送到 AWS，将使用脚本。脚本示例如下。
 
-Every line that begins with a symbol `#` is instructional and it describes the parameter that is going to be configured below the line. Change the parameters within quotation marks `""` that would apply to your specific case.
+以符号 `#` 开头的每一行都是说明性内容，用于描述将在该行下方配置的参数。请修改引号 `""` 内适用于你具体情况的参数。
 
 ```ros
 ################################ Configuration ################################
@@ -436,28 +437,28 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :put ("[*] Done")
 ```
 
-1 script line should be taken into account:
+需要考虑 1 行脚本：
 
 ```
 /tool fetch certificate=f79dda4ec5-certificate.pem.crt.txt_0 http-method=post output=user http-header-field="Content-Type:application/json" http-data=$message url="https://xxxxxx.iot.us-east-2.amazonaws.com:8443/topics/my/test/topic"
 ```
 
-Change the certificate name and the URL accordingly to your specific case:
+请根据实际情况修改证书名称和 URL：
 
-`url="https://xxxx:8443/topics/yyyy"`, where "xxxx" is AWS endpoint address and "yyyy" is the topic that was configured in the AWS policies - steps 2 and 3 (in our example, my/test/topic).
+`url="https://xxxx:8443/topics/yyyy"`，其中 "xxxx" 为 AWS 终端节点地址，"yyyy" 为在 AWS 策略中配置的主题——即步骤 2 和步骤 3（在本示例中为 my/test/topic）。
 
-The rest of the script configuration depends on the overall requirements. The script explains which exact parameters are configured to be published.
+脚本配置的其余部分取决于整体需求。脚本中说明了配置为发布的具体参数。
 
-Navigate to System>Scripts, add a new script there, and paste the script that is shown above (name it, for example, script2).
+导航到 System>Scripts，在其中新建脚本，然后粘贴上方显示的脚本（例如将其命名为 script2）。
 
-To run the script, you can use the command line:
+要运行脚本，可以使用命令行：
 
 `/system script run script2`
 
-### Verification
+### 验证 {#verification}
 
-To verify that AWS gets the data, go back to the AWS portal. Navigate to the **Test** page. Use **Subscribe to a topic** option. Type in the topic that was configured in the AWS policies (in our example, **my/test/topic**) in the **Topic filter** field and press **Subscribe**. Below, you should see the **Subscriptions** section where the data is going to be shown. Run the script (in RouterOS) and you should see the collected data in the "**Subscriptions**" tab.
+要验证 AWS 是否收到数据，请返回 AWS 门户。转到 **Test** 页面。使用 **Subscribe to a topic** 选项。在 **Topic filter** 字段中输入 AWS 策略中配置的主题（在本示例中为 **my/test/topic**），然后单击 **Subscribe**。在下方应能看到 **Subscriptions** 区域，数据将显示在其中。在 RouterOS 中运行脚本，然后应能在“**Subscriptions**”选项卡中看到收集到的数据。
 
 ![](/img/6aa5a7ba0bbb2709.webp)
 
-The same page/tab should display HTTPS posted packets as well.
+同一页面/选项卡也应显示通过 HTTPS 发送的数据包。

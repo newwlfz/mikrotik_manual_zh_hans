@@ -1,16 +1,17 @@
 ---
-title: "Bluetooth tag-tracking using MQTT and ThingsBoard"
-description: 'This page documents Bluetooth tag-tracking using MikroTik RouterOS with MQTT and ThingsBoard, detailing how Bluetooth advertising packets are captured by KNOT devices, processed into MQTT messages, and visualized in ThingsBoard to track asset movements across multiple zones.'
+title: "使用 MQTT 和 ThingsBoard 进行蓝牙标签追踪"
+description: "本页介绍如何使用 MikroTik RouterOS 结合 MQTT 和 ThingsBoard 进行蓝牙标签追踪，详细说明 KNOT 设备如何捕获蓝牙广播数据包、将其处理为 MQTT 消息，并在 ThingsBoard 中可视化，从而跨多个区域追踪资产移动。"
 tags:
   - 'bluetooth'
   - 'mqtt'
   - 'thingsboard'
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
+translated_at: "2026-12-17T06:11:13.460Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "使用 MQTT 和 ThingsBoard 进行蓝牙标签追踪"
 ---
 
 RouterOS 中的 Bluetooth 接口实现允许设备捕获在 37、38 和 39 广播信道上广播的 Bluetooth 广播数据包。更多信息请参阅[此指南](/docs/internet-of-things/bluetooth)。
@@ -39,79 +40,79 @@ Columns: DEVICE, PDU-TYPE, TIME, ADDRESS-TYPE, ADDRESS, RSSI, LENGTH, DATA
 
 你需要一台用于存储和可视化数据的服务器。本指南将介绍一个名为 [ThingsBoard](https://thingsboard.io/) 的平台，以及如何使用 MQTT 协议与其通信。
 
-ThingsBoard has a cloud solution and different local installation options (on different OS). Since we've added a [container](/docs/containers) feature, it became possible to also run the platform within RouterOS. In order to do that, you will need a RouterOS device that has at least 2 GB RAM to spare or 1 GB RAM to spare with minimal load, has the option to increase storage (for example, an additional USB port), and is either ARM64 or AMD64 architecture. Consider using a [CHR](/docs/getting-started/routeros-licensing/chr) machine, as it could be a good fit.
+ThingsBoard 既有云解决方案，也提供多种本地安装选项（适用于不同操作系统）。由于新增了 [Container](/docs/containers) 功能，现在也可以在 RouterOS 中运行该平台。为此，你需要一台 RouterOS 设备，其至少有 2 GB 可用 RAM，或在最小负载下至少有 1 GB 可用 RAM，支持扩展存储（例如增加一个 USB 端口），并且架构为 ARM64 或 AMD64。可以考虑使用 [CHR](/docs/getting-started/routeros-licensing/chr) 机器，它可能比较合适。
 
-### Setup requirements
+### 设置要求 {#setup-requirements}
 
-- A running ThingsBoard server.
-- 2+ [KNOT](https://mikrotik.com/product/knot)s with access to the server's network via ethernet, Wi-Fi, or cellular connection (the number of units required depends on the size of the area that needs to be covered).
-- 1+ Bluetooth [TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) and/or [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) tags (depending on how many assets you need to track - 1 tag per asset).
+- 一台正在运行的 ThingsBoard 服务器。
+- 2+ 台 [KNOT](https://mikrotik.com/product/knot)，可通过 ethernet、Wi-Fi 或蜂窝连接访问服务器网络（所需设备数量取决于需要覆盖的区域大小）。
+- 1+ 个 Bluetooth [TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) 和/或 [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) 标签（取决于需要跟踪的资产数量——每个资产 1 个标签）。
 
-## Scenario explanation
+## 场景说明 {#scenario-explanation}
 
-Let's take a look at a basic example first. We have two KNOTs (KNOT-A and KNOT-B). We've tested Bluetooth ranges in our environment and could verify that both KNOTs are able to capture the tag at a 70-meter distance. If we install KNOT-A and KNOT-B 140 meters apart, their Bluetooth ranges will not overlap or overlap just slightly. When the tag moves into the KNOT-A range → the payload from the monitored tag will appear under the Bluetooth scanner list →  the script will be initiated on a set schedule → an MQTT message with a report is going to be sent to the server →  and, finally, the server will display that the tag is in the KNOT-A zone. When the tag moves into the KNOT-B range, the same happens, and the server will display that the tag is inside the KNOT-B zone.
+先看一个基本示例。我们有两台 KNOT（KNOT-A 和 KNOT-B）。我们在自己的环境中测试了 Bluetooth 距离，并确认两台 KNOT 都能在 70 米距离捕获标签。如果将 KNOT-A 和 KNOT-B 安装为相距 140 米，它们的 Bluetooth 范围不会重叠，或仅轻微重叠。当标签移动到 KNOT-A 的范围内 → 被监控标签的数据载荷将出现在 Bluetooth 扫描器列表中 → 脚本将按设定计划启动 → 带有报告的 MQTT 消息将发送到服务器 → 最后，服务器将显示该标签位于 KNOT-A 区域。当标签移动到 KNOT-B 的范围内时，过程相同，服务器将显示该标签位于 KNOT-B 区域。
 
-The actual Bluetooth operating distance can vary from site to site because a lot of different factors can impact it, like 2.4 GHz interference or the surrounding materials used. For example, in line of sight, with no interference, the distance at which the KNOT is able to capture the tag's broadcasted payload can be up to 180 meters (KNOT — ~180 meters — TG-BT5-OUT). But you also have to keep in mind that with further distance, more packets will be lost on the way. In the office environment, the range can go down to 30-100 meters.
+实际的 Bluetooth 工作距离会因现场而异，因为许多不同因素都会影响它，例如 2.4 GHz 干扰或周围使用的材料。例如，在视距、无干扰的情况下，KNOT 能够捕获标签广播数据载荷的距离最高可达 180 米（KNOT — 约 180 米 — TG-BT5-OUT）。但还必须注意，距离越远，途中丢失的数据包就越多。在办公环境中，该范围可能降至 30-100 米。
 
-Logically, if the Bluetooth operating ranges overlap and the tag is within the overlapped area (at the same time within KNOT-A and KNOT-B Bluetooth ranges), both KNOTs will send the data and the server is going to show that the tag is reported by both devices at the same time.
+从逻辑上讲，如果 Bluetooth 工作范围重叠，并且标签位于重叠区域内（同时处于 KNOT-A 和 KNOT-B 的 Bluetooth 范围内），两台 KNOT 都会发送数据，服务器将显示该标签同时由两个设备上报。
 
-**Surely, there will be zones where two or more KNOT's Bluetooth ranges overlap and you can use it to your advantage**. Basically, you will have information that the tag, right now, is on the edges of the Bluetooth ranges in-between specific KNOT zones. In other words, when the asset moves into the overlapped area, you will have information on the server that the asset is somewhere between the two KNOT operating ranges, which is useful information to have **as it gives more precision**.
+**当然，会存在两个或多个 KNOT 的 Bluetooth 范围重叠的区域，你可以利用这一点**。简而言之，你将获得这样的信息：标签当前位于特定 KNOT 区域之间 Bluetooth 范围的边缘。换句话说，当资产移动到重叠区域时，你将在服务器上获得该资产位于两个 KNOT 工作范围之间某处的信息，这是很有用的信息，**因为它提供了更高的精度**。
 
-Additionally, **the tag's output power can be reduced using the [Tx power](https://help.mikrotik.com/docs/display/UM/MikroTik+Beacon+Manager+for+Android+devices#heading-TxPower) parameter**. Meaning that even if the tag's payloads are broadcasted way too far and they are caught by other KNOTs that are not supposed to see those payloads (at longer distances) → you can reduce the output power of the tag, which will reduce the distance at which the KNOT is able to capture them. That way, you can "tweak" the "range" of reception and also avoid "interfering" with the signal in other zones.
+此外，**可使用 [Tx power](https://help.mikrotik.com/docs/display/UM/MikroTik+Beacon+Manager+for+Android+devices#heading-TxPower) 参数降低标签的输出功率**。这意味着，即使标签的有效载荷被广播到过远的位置，并被本不应看到这些有效载荷的其他 KNOT（在更远距离）捕获 → 也可以降低标签的输出功率，从而缩短 KNOT 能够捕获这些有效载荷的距离。这样，就可以“调整”接收的“范围”，并避免“干扰”其他区域的信号。
 
-The scripts we've prepared also allow you to set up a filter (that will be shown later on), which will make the KNOT ignore the payloads that the scanner captures unless the signal strength (RSSI) is stronger than the specified value. In the Bluetooth scanner example print shown above under the "[Introduction](/docs/internet-of-things/bluetooth)" section, we can see that the KNOT sees one of the tags with an **RSSI** signal strength of **-51 dBm** (tag with a MAC address "**DC:2C:6E:0F:C0:3D**") and the other one with an **RSSI** signal strength of **-49 dBm** (tag with a MAC address "**2C:C8:1B:4B:BB:0A**"). So, **if we** apply a filter to the script to **ignore** all payloads that are received with signal strength (**RSSI**) **weaker than -50 dBm**, our **KNOT would report that only tag "2C:C8:1B:4B:BB:0A" is within the Bluetooth range**, because its RSSI is -49 dBm, and the second tag (with RSSI -51 dBm) will be ignored. What this means, essentially, is a second way of "tweaking" the "range" of reception. The actual signal strength will vary between different locations (as mentioned before, because of interference and surrounding materials), so it needs to be tested on site.
+已准备好的脚本还允许你设置一个过滤器（稍后会展示），该过滤器会使 KNOT 忽略扫描器捕获的有效载荷，除非信号强度（RSSI）强于指定值。在上方“[简介](/docs/internet-of-things/bluetooth)”部分中展示的 Bluetooth 扫描器示例输出里，可以看到 KNOT 检测到其中一个标签的 **RSSI** 信号强度为 **-51 dBm**（MAC 地址为“**DC:2C:6E:0F:C0:3D**”的标签），另一个标签的 **RSSI** 信号强度为 **-49 dBm**（MAC 地址为“**2C:C8:1B:4B:BB:0A**”的标签）。因此，**如果我们**对脚本应用过滤器，以**忽略**所有在信号强度（**RSSI**）**弱于 -50 dBm** 时接收到的有效载荷，那么 **KNOT 将报告只有标签“2C:C8:1B:4B:BB:0A”在 Bluetooth 范围内**，因为其 RSSI 为 -49 dBm，而第二个标签（RSSI 为 -51 dBm）将被忽略。这实质上意味着第二种“微调”接收“范围”的方法。实际信号强度会因位置不同而变化（如前所述，这是由于干扰和周围材料），因此需要在现场测试。
 
 ### Example #1
 
-One of the use cases is shown in the topology below:
+下图展示了其中一个用例：
 
 ![](/img/8fc762841be8f171.webp)
 
 :::note
-The scale of objects and Bluetooth operating ranges are just shown as an example, to help visually understand and imagine the topology!
+图中对象比例和 Bluetooth 工作范围仅作为示例展示，以帮助直观理解和想象拓扑结构！
 :::
 
-We have a warehouse area and **we have 3 assets** (pallets) that we are interested in tracking. **We** also **have 3 zones**: zone **A**, where newly arrived pallets are stored; zone **B**, where our assets are relocated to be inspected; and zone **C**, where assets are moved after inspection. To achieve Bluetooth asset-tracking, just install x1 KNOT per zone and x1 tag per asset.
+假设有一个仓库区域，并且**共有 3 个资产**（托盘）需要跟踪。**此外**还有 **3 个区域**：区域 **A**，用于存放新到达的托盘；区域 **B**，资产被移至此处进行检查；区域 **C**，资产在检查后移至此处。要实现 Bluetooth 资产跟踪，只需在每个区域安装 1 个 KNOT，并为每个资产安装 1 个标签。
 
-If TAG 1 and TAG 2 (pallets) arrive in the "arrival" zone A, KNOT A will report to the server that both assets are within its Bluetooth range. If TAG 3 gets moved to zone C, the server will indicate it is within the KNOT C range. If TAG 1 and TAG 2 move toward the B zone, and stay on the edges between A and B zones, the server will show that they are in the overlapped area (at the same time within KNOT-A and KNOT-B ranges). If the tags move to the middle of the warehouse, the server will indicate that they are in all 3 zones at once, in the overlapping area.
+如果 TAG 1 和 TAG 2（托盘）到达“到达”区域 A，KNOT A 会向服务器报告：这两个资产均在其 Bluetooth 范围内。如果 TAG 3 被移至区域 C，服务器将显示其位于 KNOT C 范围内。如果 TAG 1 和 TAG 2 向 B 区域移动，并停留在 A 区域和 B 区域之间的边缘，服务器将显示它们处于重叠区域（同时位于 KNOT-A 和 KNOT-B 范围内）。如果标签移至仓库中部，服务器将显示它们同时位于全部 3 个区域，即重叠区域内。
 
-#### Configuration
+#### 配置 {#configuration}
 
-In this example, we will showcase a basic topology, when two KNOTs are used and we just want to know whether the tag is located in one part of the building or the other one (whether it is inside zone A or zone B).
+本示例展示一个基本拓扑：使用两个 KNOT，仅需判断标签位于建筑物的哪一部分（在区域 A 内还是区域 B 内）。
 
 ##### ThingsBoard preparation
 
-Check the guide over [here](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration) to understand how ThingsBoard and RouterOS can be set up to utilize MQTT communication.
+参阅[此处](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)的指南，了解如何设置 ThingsBoard 和 RouterOS 以使用 MQTT 通信。
 
 :::tip
-This example will showcase an [access-token](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#access-token-scenario-1) scenario for simplicity reasons, but you can use other available options as well. For the production environment, it is suggested to use SSL-MQTT, as non-SSL-MQTT can be easily packet captured and inspected.
+为简单起见，本示例将展示 [access-token](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#access-token-scenario-1) 场景，但你也可以使用其他可用选项。生产环境建议使用 SSL-MQTT，因为非 SSL-MQTT 的数据包很容易被捕获和检查。
 
-To understand how to implement SSL-MQTT communication on the instance that is run with the [container](/docs/containers), check the guide linked [here](/docs/containers/user-guides/container-thingsboard-mqtt-http-server) ([Enabling HTTPS and SSL MQTT](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#enabling-https-and-ssl-mqtt) section).
+要了解如何在通过 [container](/docs/containers) 运行的实例上实现 SSL-MQTT 通信，请参阅[此处](/docs/containers/user-guides/container-thingsboard-mqtt-http-server)链接的指南（[启用 HTTPS 和 SSL MQTT](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#enabling-https-and-ssl-mqtt) 部分）。
 :::
 
-Create 2 KNOTs under the ThingsBoard GUI and make them "gateways".
+在 ThingsBoard GUI 中创建 2 个 KNOT，并将其设置为“网关”。
 
-Go to the "Devices" section, click on the "+" button and "Add new device":
+进入“Devices”部分，点击“+”按钮，然后选择“Add new device”：
 
 ![](/img/c96c5c3c49271e3d.webp)
 
-Name the device and check the "Is gateway" option:
+为设备命名，并勾选“Is gateway”选项：
 
 ![](/img/68362bb2332cc62f.webp)
 
-Do that for each KNOT that you have:
+对每个已有的 KNOT 重复此操作：
 
 ![](/img/332956b1a98eb64b.webp)
 
-Set up a unique access token (unique credentials) for each KNOT under the device you've just created, under the "Manage credentials" tab:
+在“Manage credentials”选项卡中，为刚刚创建的设备下的每个 KNOT 设置唯一的访问令牌（唯一凭据）：
 
 ![](/img/0dfde7520370c11b.webp)
 
 ##### RouterOS configuration
 
-###### Preparation
+###### 准备工作 {#preparation}
 
-Before we proceed, we need to confirm that our Bluetooth tag actually appears in the KNOT's Bluetooth range and that the KNOT detects it. To do that, you can issue the command `/iot/bluetooth/scanners/advertisements/print`:
+在继续操作之前，我们需要确认 Bluetooth 标签确实出现在 KNOT 的 Bluetooth 范围内，并且 KNOT 能够检测到它。为此，可执行命令 `/iot/bluetooth/scanners/advertisements/print`：
 
 ```ros
 /iot/bluetooth/scanners/advertisements/print
@@ -122,9 +123,9 @@ Before we proceed, we need to confirm that our Bluetooth tag actually appears in
  3 bt1        adv-noconn-ind  2023-03-08 12:35:45 public       2C:C8:1B:4B:BB:0A        -50dBm         22 15ff4f090100e607faffffff03000319f48d2300005d   
 ```
 
-Or you can check it using [Webfig](/docs/management-tools/webfig) or [Winbox](/docs/management-tools/winbox) under the IoT>Bluetooth>Advertising reports tab.
+也可以在 IoT>Bluetooth>Advertising reports 选项卡下使用 [Webfig](/docs/management-tools/webfig) 或 [Winbox](/docs/management-tools/winbox) 查看。
 
-The list can be chaotic. Random payloads can appear on the list as the scanner captures everything around it. To help reduce the list, you can filter it using the tag's MAC address `/iot/bluetooth/scanners/advertisements/print where address=DC:2C:6E:0F:C0:3D`:
+列表可能比较杂乱。扫描器会捕获周围的所有内容，因此列表中可能出现随机载荷。为帮助精简列表，可以使用标签的 MAC 地址 `/iot/bluetooth/scanners/advertisements/print where address=DC:2C:6E:0F:C0:3D` 进行过滤：
 
 ```ros
 /iot/bluetooth/scanners/advertisements/print where address=DC:2C:6E:0F:C0:3D
@@ -135,11 +136,11 @@ The list can be chaotic. Random payloads can appear on the list as the scanner c
  3 bt1       adv-noconn-ind  2023-03-08 12:41:46 public       DC:2C:6E:0F:C0:3D        -43dBm         22 15ff4f090100b88cffffffffffff401709c42c000064   
 ```
 
-To figure out how to decipher the payload, please check the guide [here](https://help.mikrotik.com/docs/display/UM/MikroTik+Tag+advertisement+formats#heading-Scriptfordecoding).
+要了解如何解析载荷，请参阅[此处](https://help.mikrotik.com/docs/display/UM/MikroTik+Tag+advertisement+formats#heading-Scriptfordecoding)的指南。
 
 ###### MQTT broker
 
-On each KNOT setup an MQTT broker.
+在每个 KNOT 上配置一个 MQTT 消息代理。
 
 For KNOT A:
 
@@ -149,16 +150,16 @@ For KNOT A:
 
 Where:
 
-- `name` is the name that you wish to give to the broker and this name will be used later in the script.
-- `address` is the IP address of the broker/ThingsBoard server.
-- `port` is the TCP port that the broker is listening on → for non-SSL it is typically TCP 1883.
-- `username` is dictated by the MQTT broker and, in our case, it is an "access token" that was generated in the ThingsBoard management portal.
+- `name` 是为代理指定的名称，稍后将在脚本中使用。
+- `address` 是代理/ThingsBoard 服务器的 IP 地址。
+- `port` 是代理监听的 TCP 端口 → 非 SSL 时通常为 TCP 1883。
+- `username` 由 MQTT 代理决定；在本例中，它是在 ThingsBoard 管理门户中生成的“访问令牌”。
 
-For KNOT B → Do the same step. Just change `username` to the respective access token that was generated for the KNOT B device (gateway).
+对于 KNOT B → 执行相同步骤。只需将 `username` 替换为 KNOT B 设备（网关）生成的相应访问令牌。
 
-###### Script
+###### 脚本 {#script}
 
-Import the script shown below to each KNOT. To do that, just copy the "code" shown below and paste it into a new terminal window and press <kbd>Enter</kbd>:
+将下方所示的脚本导入到每个 KNOT。为此，只需复制下方显示的“代码”，粘贴到新的终端窗口，然后按 <kbd>Enter</kbd>：
 
 ```ros
 /system/script/add dont-require-permissions=no name=tracking owner=admin policy=\
@@ -252,37 +253,37 @@ Import the script shown below to each KNOT. To do that, just copy the "code" sho
     \n/iot/mqtt/publish broker=\"\$broker\" topic=\"\$topic\" message=\$message}"
 ```
 
-The script should appear under the "System>Scripts>Script List" tab with the name "tracking" or with the help of the command `/system/script/print`.
+该脚本应显示在“System>Scripts>Script List”选项卡下，名称为“tracking”，也可通过命令 `/system/script/print` 查看。
 
-There are certain script lines that you need to pay attention to.
+请把需要处理的脚本行（或整段文档）发给我，并说明希望我怎么处理：翻译成简体中文、保留原样，还是逐行解释。收到内容后我会按文档的块结构原样保留代码行，只翻译其中的说明性文字。
 
-The broker name configuration line is where you need to input the MQTT broker name that you have set:
+broker 名称配置行用于输入已设置的 MQTT broker 名称：
 
 >      :local broker "tb"
 
-You need to input a correct topic used by the MQTT broker. Check [ThingsBoard documentation](https://thingsboard.io/docs/reference/gateway-mqtt-api/) for more details. By default, the topic should be:
+请输入 MQTT 消息代理使用的正确主题。详情请参阅 [ThingsBoard 文档](https://thingsboard.io/docs/reference/gateway-mqtt-api/)。默认情况下，主题应为：
 
 >      :local topic "v1/gateway/telemetry"
 
-The MAC address filtering option is inside the script itself. You can type in all 6 octets of the MAC address (to apply the filter to 1 specific tag), or you can filter the list using a few/couple of octets, like "^BC:33:AC" (to apply the filter, so that only MAC addresses that begin with "BC:33:AC:..." would be processed):
+MAC 地址过滤选项位于脚本内部。输入 MAC 地址的全部 6 个字节（以将过滤应用于 1 个特定标签），或使用几个字节过滤该列表，例如“^BC:33:AC”（以应用过滤，从而仅处理以“BC:33:AC:...”开头的 MAC 地址）：
 
 >     :local addressRegex "DC:2C:6E:0F:C0:3D"
 
-Payload content/data line. It allows you to filter the list, per specific payload content, like "[manufacturer data](https://help.mikrotik.com/docs/display/UM/MikroTik+Tag+advertisement+formats#heading-MikroTikPDUPayloadstructure)". For example, "15ff4f09" would discard all payloads that are not MikroTik format payloads:
+载荷内容/数据行。可按特定载荷内容过滤列表，例如“[制造商数据](https://help.mikrotik.com/docs/display/UM/MikroTik+Tag+advertisement+formats#heading-MikroTikPDUPayloadstructure)”。例如，“15ff4f09”会丢弃所有非 MikroTik 格式的载荷：
 
 >     :local advertisingDataRegex "15ff4f09"
 
-RSSI signal strength filtering option. This filtering option was mentioned in the "[Scenario explanation](#scenario-explanation)" section. This filter allows you to ignore any payload that has RSSI weaker than the configured value. For example, "-40" would only include Bluetooth advertisements that have signal strength stronger than -40dBm:
+RSSI 信号强度过滤选项。此过滤选项已在“[场景说明](#scenario-explanation)”部分提及。此过滤器允许忽略任何 RSSI 弱于配置值的负载。例如，“-40”将仅包含信号强度强于 -40dBm 的 Bluetooth 广播：
 
 >     :local rssiThreshold "-40"
 
-KNOT identifier line. You will need to change it for each unique KNOT. For example, name your first KNOT →  KNOT\_A and your second KNOT →  KNOT\_B:
+KNOT 标识符行。每个唯一的 KNOT 都需要修改该行。例如，将第一个 KNOT 命名为 →  KNOT\_A，将第二个 KNOT 命名为 →  KNOT\_B：
 
 > :local gwName "KNOT\_A"
 
-The rest of the script does not need to be changed/altered
+脚本的其余部分无需更改或修改
 
-How does the script work when you run it? The script "inspects" the "Advertising reports" tab (payload list tab) using the filters applied and structures a JSON message. An example of the JSON message would be:
+运行脚本时，它是如何工作的？该脚本使用已应用的过滤器“检查” “Advertising reports” 选项卡（载荷列表选项卡），并构造一条 JSON 消息。JSON 消息示例如下：
 
 ```
 {
@@ -314,126 +315,126 @@ How does the script work when you run it? The script "inspects" the "Advertising
 }
 ```
 
-The data is structured per the [ThingsBoard guide](https://thingsboard.io/docs/reference/gateway-mqtt-api/#telemetry-upload-api), where `2C:C8:1B:4B:BB:0A` and `DC:2C:6E:0F:C0:3D` are MAC addresses of tags that appeared in the KNOT's range, `ts` is a Unix timestamp of each payload broadcasted by the tag in milliseconds, `reporter` indicates which specific KNOT has sent the message and `rssi` is the signal strength of each payload broadcasted by the tag in dBm.
+数据依据 [ThingsBoard 指南](https://thingsboard.io/docs/reference/gateway-mqtt-api/#telemetry-upload-api) 进行组织，其中 `2C:C8:1B:4B:BB:0A` 和 `DC:2C:6E:0F:C0:3D` 是出现在 KNOT 范围内的标签的 MAC 地址，`ts` 是标签广播的每个载荷的 Unix 时间戳，单位为毫秒，`reporter` 表示具体是哪个 KNOT 发送了该消息，`rssi` 是标签广播的每个载荷的信号强度，单位为 dBm。
 
-After the payload list is "searched" and the JSON message is structured, the Bluetooth interface payload list gets "cleaned" (or "flashed"), and the previously structured JSON message is sent to the ThingsBoard MQTT broker.
+在“搜索”载荷列表并构造 JSON 消息后，Bluetooth 接口的载荷列表会被“清理”（或“清空”），随后将先前构造的 JSON 消息发送到 ThingsBoard MQTT 消息代理。
 
-To run the script, use the command:
+要运行该脚本，请使用以下命令：
 
 ```ros
 /system/script/run tracking
 ```
 
-###### Scheduler
+###### 调度器 {#scheduler}
 
-Apply a scheduler to the script, so that RouterOS periodically initiates the script by itself:
+为脚本应用调度器，使 RouterOS 定期自行启动该脚本：
 
 ```ros
 /system/scheduler/add name=bluetoothscheduler interval=30s on-event="/system/script/run tracking"
 ```
 
-You can set up shorter and longer intervals. If you want to send data more often, so that the data is "fresher" →  set up shorter time intervals (10-15 seconds). If you want to send fewer messages, less often → you can set up longer time intervals (30min+).
+可以设置更短或更长的时间间隔。如果希望更频繁地发送数据，让数据“更新鲜” → 请设置更短的时间间隔（10-15 秒）。如果希望发送更少的消息、降低发送频率 → 可以设置更长的时间间隔（30 分钟以上）。
 
-The JSON message structured using the script has a `ts` value (timestamp) assigned for each payload received. This means that **when the script is run**, for example, **every minute**, 1 tag is used and **the tag broadcasts** 1 payload every 10 seconds (that is **6 payloads per minute**) → ThingsBoard data (GUI) will be updated every minute, and every minute, 6 new entries will appear (each entry will indicate that it was received 10 seconds after the previous one). And if you send the message every 15 minutes when using 1 tag that is broadcasting a payload every 10 seconds (that is 6\*15=90 payloads per 15 minutes) → ThingsBoard data (GUI) will be updated every 15 minutes, but 90 entries will appear.
+使用该脚本构建的 JSON 消息会为接收到的每个载荷分配一个 `ts` 值（时间戳）。这意味着，**脚本运行时**，例如**每分钟运行一次**，会使用 1 个标签，并且**该标签广播** 1 个载荷，每 10 秒一次（即**每分钟 6 个载荷**）→ ThingsBoard 数据（GUI）将每分钟更新一次，并且每分钟会出现 6 个新条目（每个条目都会表明它是在上一条之后 10 秒收到的）。而如果使用 1 个每 10 秒广播 1 个载荷的标签，每 15 分钟发送一次消息（即每 15 分钟 6\*15=90 个载荷）→ ThingsBoard 数据（GUI）将每 15 分钟更新一次，但会出现 90 个条目。
 
-#### ThingsBoard data visualization and result verification
+#### ThingsBoard 数据可视化与结果验证 {#thingsboard-data-visualization-and-result-verification}
 
-After you run the script with `/system/script/run tracking` or via a scheduler and refresh the GUI portal, all MAC addresses (tags) that are found in the JSON message will be made into new devices under the ThingsBoard GUI:
+使用 `/system/script/run tracking` 或通过调度器运行脚本，并刷新 GUI 门户后，JSON 消息中找到的所有 MAC 地址（标签）都会在 ThingsBoard GUI 下创建为新设备：
 
 ![](/img/b85bc55bbf5af1aa.webp)
 
-To help you visualize the data, you can use the built-in [widgets](https://thingsboard.io/docs/user-guide/ui/widget-library/) or create your own.
+为帮助你可视化数据，可以使用内置的 [小部件](https://thingsboard.io/docs/user-guide/ui/widget-library/)，也可以创建自己的小部件。
 
-Select the tag's MAC address from the list of devices, go to the "Latest telemetry" section, check the "reporter" parameter, and click on the "Show on widget" button:
+在设备列表中选择该标签的 MAC 地址，转到“Latest telemetry”部分，勾选“reporter”参数，然后单击“Show on widget”按钮：
 
 ![](/img/abadead51b4a0341.webp)
 
-Select a widget that you wish to use, for example, under the "Cards" bundle, "Timeseries table", and click on "Add to dashboard":
+选择要使用的小组件，例如“Cards”分组中的“Timeseries table”，然后点击“Add to dashboard”：
 
 ![](/img/412331282135c4b0.webp)
 
-Create a new dashboard and name it however you like. Click on "Add":
+创建一个新的仪表板，并随意命名。点击“Add”：
 
 ![](/img/7df5a5ffd9f28fff.webp)
 
-Do the same steps for your other tags that appeared under the "Devices" tab. Create a new widget for each unique tag under the same dashboard.
+对“Devices”选项卡下出现的其他标签重复上述步骤。在同一仪表板下，为每个不同的标签各创建一个新的小组件。
 
-Change the widget's "Timewindow" from "Realtime-last minute" (which is used by default) to "Realtime-current day":
+将小组件的“Timewindow”从“Realtime-last minute”（默认使用）更改为“Realtime-current day”：
 
 ![](/img/5c1412587045330c.webp)
 
-As a result, if both tags are inside the **KNOT A** **range**, the dashboard would show:
+因此，如果两个标签都位于 **KNOT A** **范围**内，仪表板将显示：
 
 ![](/img/4d9e68c164725237.webp)
 
-If they move to the **KNOT B range**, it would show:
+如果它们移动到 **KNOT B 范围**，则会显示：
 
 ![](/img/a16fc000f709bea2.webp)
 
-If the tags move to the **overlapped area**, inside both ranges, both reporters (KNOT\_A and KNOT\_B) should show up within a few seconds of each other, depending on the interval used in the scheduler:
+如果标签移动到 **重叠区域**，即同时位于两个范围内，则两个上报器（KNOT\_A 和 KNOT\_B）应在相隔几秒内先后出现，具体取决于调度器中使用的间隔：
 
 ![](/img/bbb25d4c9164e289.webp)
 
 ### Example #2
 
-In the second example, we will showcase another topology:
+在第二个示例中，我们将展示另一种拓扑：
 
 ![](/img/4b356536926ff91a.png)
 
-We have a few warehouses, a few company delivery vehicles, and 3 assets that we are interested in tracking. Our assets are pallets that hold cargo and our goals are to know:
+我们有几个仓库、几辆公司配送车辆，以及 3 个想要跟踪的资产。我们的资产是承载货物的托盘，目标是了解：
 
-- In which specific warehouse (equipped with the KNOT) the asset (equipped with the tag) is currently in and how much time it spent inside the specific warehouse.
-- Whether the asset (equipped with the tag) is on the road, traveling between warehouses, and how much time it spent inside the vehicle (equipped with the KNOT).
-- **(Optionally) if [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) tags are used**, what the temperature was during all this time? You can also/instead monitor other parameters that you can get out of the advertised [payload](https://help.mikrotik.com/docs/display/UM/MikroTik+Tag+advertisement+formats#heading-Example), like for example acceleration.
-- **(optionally)** Find out the KNOT's GPS location.
+- 资产（配备标签）当前位于哪个具体仓库（配备 KNOT），以及它在那个仓库内停留了多久。
+- 资产（配备标签）是否正在路上、在仓库之间运输，以及它在车辆（配备 KNOT）内停留了多久。
+- **（可选）如果使用 [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) 标签**，那么在这整个过程中温度是多少？你也可以同时/改为监控从所广播的[有效载荷](https://help.mikrotik.com/docs/display/UM/MikroTik+Tag+advertisement+formats#heading-Example)中可获取的其他参数，例如加速度。
+- **（可选）** 获取 KNOT 的 GPS 位置。
 
-To achieve Bluetooth asset-tracking, just install x1 KNOT per warehouse, x1 KNOT per vehicle, and x1 tag per asset.
+要实现 Bluetooth 资产跟踪，只需为每个仓库安装 x1 台 KNOT、为每辆车安装 x1 台 KNOT，并为每个资产安装 x1 个标签。
 
-We can see that TAG 1 is inside the vehicle, and this vehicle just parked near the warehouse. Both KNOT 1 and KNOT 4 will report to the server that the asset is inside their ranges. This will tell you that the asset is parked but not being transported yet.
+可以看到，TAG 1 在车内，而这辆车刚刚停在仓库附近。KNOT 1 和 KNOT 4 都会向服务器报告该资产位于它们的覆盖范围内。这说明该资产已停放，但尚未被运输。
 
-We can see that TAG 2 is traveling between the warehouses and is only inside the KNOT 5 Bluetooth range. In this case, KNOT 5 will be the only reporter and the result that is displayed on the server would mean that the asset is getting transported.
+我们可以看到 TAG 2 正在仓库之间移动，并且仅位于 KNOT 5 的蓝牙范围内。在这种情况下，KNOT 5 将是唯一的上报设备，服务器上显示的结果将表示该资产正在运输途中。
 
-We can see that TAG 3 is inside the warehouse. The server will indicate just that.
+我们可以看到 TAG 3 位于仓库内。服务器将仅显示这一情况。
 
-The data on the server will show the timestamps of each report sent by the KNOT, which will tell you for how long the asset stayed inside the specific device's Bluetooth range.
+服务器上的数据将显示 KNOT 发送的每次上报的时间戳，从而告知您该资产在特定设备的蓝牙范围内停留了多长时间。
 
-#### Configuration
+#### 配置 {#configuration-1}
 
-In this example, we will showcase a basic topology with 2 warehouses, 1 vehicle/truck traveling between them, and 1 asset/pallet/tag.
+本示例展示一个基础拓扑：2 个仓库、1 辆在两者之间行驶的车辆/卡车，以及 1 个资产/托盘/标签。
 
 ##### ThingsBoard preparation
 
-Check the guide over [here](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration) to understand how ThingsBoard and RouterOS can be set up to utilize MQTT communication.
+参阅[此处](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)的指南，了解如何设置 ThingsBoard 和 RouterOS 以使用 MQTT 通信。
 
 :::tip
-This example will showcase the [access-token](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#access-token-scenario-1) scenario for simplicity reasons, but you can use other available options as well. For the production environment, it is suggested to use SSL-MQTT, as non-SSL-MQTT can be easily packet captured and inspected.
+为简单起见，本示例将展示 [access-token](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#access-token-scenario-1) 场景，但你也可以使用其他可用选项。生产环境建议使用 SSL-MQTT，因为非 SSL-MQTT 流量很容易被捕获并检查。
 
-To understand how to implement SSL-MQTT communication on the instance that is run with the [container](/docs/containers), check the guide linked [here](/docs/containers/user-guides/container-thingsboard-mqtt-http-server) ([Enabling HTTPS and SSL MQTT](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#enabling-https-and-ssl-mqtt) section).
+如需了解如何在使用 [container](/docs/containers) 运行的实例上实现 SSL-MQTT 通信，请参阅[此处](/docs/containers/user-guides/container-thingsboard-mqtt-http-server)链接的指南（[启用 HTTPS 和 SSL MQTT](/docs/containers/user-guides/container-thingsboard-mqtt-http-server#enabling-https-and-ssl-mqtt) 部分）。
 :::
 
-Create 3 KNOTs under the ThingsBoard GUI and make them "gateways".
+在 ThingsBoard GUI 中创建 3 个 KNOT，并将它们设为“网关”。
 
-Go to the "Devices" section, click on the "+" button and "Add new device":
+进入“Devices”部分，点击“+”按钮，然后选择“Add new device”：
 
 ![](/img/c96c5c3c49271e3d.webp)
 
-Name the device and checkbox the "Is gateway" option:
+命名设备并勾选“Is gateway”选项：
 
 ![](/img/8b73d8a2454be8c6.webp)
 
-Do that for each KNOT that you have:
+对每个已有的 KNOT 重复此操作：
 
 ![](/img/0915d2aa21abcaa2.webp)
 
-Set up a unique access token (unique credentials) for each KNOT under the device you've just created, under the "Manage credentials" tab:
+在“Manage credentials”选项卡中，为刚刚创建的设备下的每个 KNOT 设置唯一的访问令牌（唯一凭据）：
 
 ![](/img/16bbaaab7d956481.webp)
 
 ##### RouterOS configuration
 
-###### Preparation
+###### 准备工作 {#preparation-1}
 
-Before we proceed, we need to confirm that our Bluetooth tag actually appears in the KNOT's Bluetooth range and that the KNOT detects it. To do that, you can issue the command `/iot/bluetooth/scanners/advertisements/print`:
+在继续操作之前，我们需要确认 Bluetooth 标签确实出现在 KNOT 的 Bluetooth 范围内，并且 KNOT 能够检测到它。为此，可执行命令 `/iot/bluetooth/scanners/advertisements/print`：
 
 ```ros
 /iot/bluetooth/scanners/advertisements/print
@@ -444,9 +445,9 @@ Before we proceed, we need to confirm that our Bluetooth tag actually appears in
  3 bt1        adv-noconn-ind  2023-03-08 12:35:45 public       2C:C8:1B:4B:BB:0A        -50dBm         22 15ff4f090100e607faffffff03000319f48d2300005d   
 ```
 
-Or you can check it using [Webfig](/docs/management-tools/webfig) or [Winbox](/docs/management-tools/winbox) under the IoT>Bluetooth>Advertising reports tab.
+也可以在 IoT>Bluetooth>Advertising reports 选项卡下使用 [Webfig](/docs/management-tools/webfig) 或 [Winbox](/docs/management-tools/winbox) 查看。
 
-The list can be chaotic. Random payloads can appear on the list as the scanner captures everything around it. To help reduce the list, you can filter it using the tag's MAC address `/iot/bluetooth/scanners/advertisements/print where address=DC:2C:6E:0F:C0:3D`:
+列表可能比较杂乱。扫描器会捕获周围的所有内容，因此列表中可能出现随机载荷。为帮助精简列表，可以使用标签的 MAC 地址 `/iot/bluetooth/scanners/advertisements/print where address=DC:2C:6E:0F:C0:3D` 进行过滤：
 
 ```ros
 /iot/bluetooth/scanners/advertisements/print where address=DC:2C:6E:0F:C0:3D
@@ -457,11 +458,11 @@ The list can be chaotic. Random payloads can appear on the list as the scanner c
  3 bt1       adv-noconn-ind  2023-03-08 12:41:46 public       DC:2C:6E:0F:C0:3D        -43dBm         22 15ff4f090100b88cffffffffffff401709c42c000064   
 ```
 
-To figure out how to decipher the payload, please check the guide [here](https://help.mikrotik.com/docs/display/UM/MikroTik+Tag+advertisement+formats#heading-Scriptfordecoding).
+要了解如何解析载荷，请参阅[此处](https://help.mikrotik.com/docs/display/UM/MikroTik+Tag+advertisement+formats#heading-Scriptfordecoding)的指南。
 
 ###### MQTT broker
 
-On each KNOT set up an MQTT broker.
+在每台 KNOT 上设置 MQTT 代理。
 
 For KNOT\_1:
 
@@ -471,16 +472,16 @@ For KNOT\_1:
 
 Where:
 
-- `name` is the name that you wish to give to the broker and this name will be used later in the script.
-- `address` is the IP address of the broker/ThingsBoard server.
-- `port` is the TCP port that the broker is listening on → for non-SSL it is typically TCP 1883.
-- `username` is dictated by the MQTT broker and, in our case, it is an "access token" that was generated in the ThingsBoard management portal.
+- `name` 是为代理指定的名称，稍后将在脚本中使用。
+- `address` 是代理/ThingsBoard 服务器的 IP 地址。
+- `port` 是代理监听的 TCP 端口 → 非 SSL 时通常为 TCP 1883。
+- `username` 由 MQTT 代理决定；在本例中，它是在 ThingsBoard 管理门户中生成的“访问令牌”。
 
-For KNOT\_2 and KNOT\_3 → Do the same steps. Just change `username` to the respective access token that was generated.
+对于 KNOT\_2 和 KNOT\_3 → 执行相同的步骤。只需将 `username` 替换为各自生成的访问令牌。
 
-###### Script
+###### 脚本 {#script-1}
 
-Import the script shown below to each KNOT. To do that, just copy the "code" shown below and paste it into a new terminal window and press <kbd>Enter</kbd>:
+将下方所示的脚本导入到每个 KNOT。为此，只需复制下方显示的“代码”，粘贴到新的终端窗口，然后按 <kbd>Enter</kbd>：
 
 ```ros
 /system/script/add dont-require-permissions=no name=tracking owner=admin policy=\
@@ -569,37 +570,37 @@ Import the script shown below to each KNOT. To do that, just copy the "code" sho
     \n/iot/mqtt/publish broker=\"\$broker\" topic=\"\$topic\" message=\$message}"
 ```
 
-The script should appear under the "System>Scripts>Script List" tab with the name "tracking" or with the help of the command `/system/script/print`.
+该脚本应显示在“System>Scripts>Script List”选项卡下，名称为“tracking”，也可通过命令 `/system/script/print` 查看。
 
-There are certain script lines that you need to pay attention to.
+请把需要处理的脚本行（或整段文档）发给我，并说明希望我怎么处理：翻译成简体中文、保留原样，还是逐行解释。收到内容后我会按文档的块结构原样保留代码行，只翻译其中的说明性文字。
 
-Broker name configuration line, where you need to input the MQTT broker name that you have set:
+Broker 名称配置行，需要在此输入已设置的 MQTT broker 名称：
 
 >      :local broker "tb"
 
-You need to input a correct topic used by the MQTT broker. Check [ThingsBoard documentation](https://thingsboard.io/docs/reference/gateway-mqtt-api/) for more details and by default, the topic should be:
+需要输入 MQTT broker 使用的正确主题。详情请参阅 [ThingsBoard 文档](https://thingsboard.io/docs/reference/gateway-mqtt-api/)，默认情况下，主题应为：
 
 >      :local topic "v1/gateway/telemetry"
 
-MAC address filtering option inside the script itself. You can type in all 6 octets of the MAC address (to apply the filter to 1 specific tag), or you can filter the list using a few/couple of octets, like "^BC:33:AC" (to apply the filter, so that only MAC addresses that begin with "BC:33:AC:..." would be processed):
+脚本本身中的 MAC 地址过滤选项。可以输入 MAC 地址的全部 6 个八位组（将过滤器应用于 1 个特定标签），也可以使用几个八位组过滤列表，例如 “^BC:33:AC”（应用过滤器，以便仅处理以 “BC:33:AC:...” 开头的 MAC 地址）：
 
 >     :local addressRegex "DC:2C:6E:0F:C0:3D"
 
-Payload content/data line. Allows you to filter the list, per specific payload content, like "[manufacturer data](https://help.mikrotik.com/docs/display/UM/MikroTik+Tag+advertisement+formats#heading-MikroTikPDUPayloadstructure)". For example, "15ff4f09" would discard all payloads that are not MikroTik format payloads:
+负载内容/数据行。可按特定负载内容过滤列表，例如“[制造商数据](https://help.mikrotik.com/docs/display/UM/MikroTik+Tag+advertisement+formats#heading-MikroTikPDUPayloadstructure)”。例如，“15ff4f09”将丢弃所有非 MikroTik 格式的负载：
 
 >     :local advertisingDataRegex "15ff4f09"
 
-RSSI signal strength filtering option. This filtering option was mentioned in the "[Scenario explanation](#scenario-explanation)" section. This filter allows you to ignore any payload that has RSSI weaker than the configured value. For example, "-40" would only include Bluetooth advertisements that have signal strength stronger than -40dBm:
+RSSI 信号强度过滤选项。此过滤选项已在“[场景说明](#scenario-explanation)”部分提及。此过滤器允许忽略任何 RSSI 弱于配置值的负载。例如，“-40”将仅包含信号强度强于 -40dBm 的 Bluetooth 广播：
 
 >     :local rssiThreshold "-40"
 
-KNOT identifier line. You will need to change it for each unique KNOT. For example, ID your first KNOT as "1", your second KNOT as "2" and your third KNOT as "3":
+KNOT 标识符行。每个不同的 KNOT 都需要修改。例如，将第一个 KNOT 标识为“1”，第二个 KNOT 标识为“2”，第三个 KNOT 标识为“3”：
 
 > :local gwName "1"
 
-The rest of the script does not need to be changed/altered
+脚本的其余部分无需更改或修改
 
-How does the script work when you run it? The script "inspects" the "Advertising reports" tab (payload list tab) using the filters applied and structures a JSON message. An example of the JSON message would be:
+运行脚本时，它是如何工作的？该脚本使用已应用的过滤器“检查” “Advertising reports” 选项卡（载荷列表选项卡），并构造一条 JSON 消息。JSON 消息示例如下：
 
 ```
 {
@@ -631,19 +632,19 @@ How does the script work when you run it? The script "inspects" the "Advertising
 }
 ```
 
-The data is structured per the [ThingsBoard guide](https://thingsboard.io/docs/reference/gateway-mqtt-api/#telemetry-upload-api), where `2C:C8:1B:4B:BB:0A` and `DC:2C:6E:0F:C0:3D` are MAC addresses of tags that appeared in the KNOT's range, `ts` is the Unix timestamp of each payload broadcasted by the tag in milliseconds, `KNOT_X` indicates which specific KNOT has sent the message and `rssi` is the signal strength of each payload broadcasted by the tag in dBm.
+数据结构遵循 [ThingsBoard 指南](https://thingsboard.io/docs/reference/gateway-mqtt-api/#telemetry-upload-api)：其中 `2C:C8:1B:4B:BB:0A` 和 `DC:2C:6E:0F:C0:3D` 是出现在 KNOT 范围内的标签的 MAC 地址，`ts` 是标签广播的每个数据包的 Unix 时间戳（毫秒），`KNOT_X` 表示发送该消息的具体 KNOT，`rssi` 是标签广播的每个数据包的信号强度（dBm）。
 
-After the payload list is "searched" and the JSON message is structured, the Bluetooth interface payload list gets "cleaned" (or "flashed"), and the previously structured JSON message is sent to the ThingsBoard MQTT broker.
+在“搜索”载荷列表并构造 JSON 消息后，Bluetooth 接口的载荷列表会被“清理”（或“清空”），随后将先前构造的 JSON 消息发送到 ThingsBoard MQTT 消息代理。
 
-To run the script, use the command:
+要运行该脚本，请使用以下命令：
 
 ```ros
 /system/script/run tracking
 ```
 
-**Script that includes temperature data (optional)**
+**包含温度数据的脚本（可选）**
 
-In case you wish to add temperature reports to the structured message, use the script below:
+如果希望向结构化消息中添加温度报告，请使用以下脚本：
 
 ```ros
 /system/script/add dont-require-permissions=no name=tracking+temp owner=admin policy=\
@@ -764,7 +765,7 @@ In case you wish to add temperature reports to the structured message, use the s
     \n/iot/mqtt/publish broker=\"\$broker\" topic=\"\$topic\" message=\$message}"
 ```
 
-In this case, the JSON message would look like this:
+此时，JSON 消息将如下所示：
 
 ```
 {
@@ -797,13 +798,13 @@ In this case, the JSON message would look like this:
 ```
 
 :::note
-Because of the fact that floating point is not supported → every calculation after the decimal point will be "rounded up" to a whole number. This is why the script will calculate the temperature and acceleration values **scaled by 1000** (multiplied by **1000**).  
-So, if you see the temperature as **temp=24750**, the real temperature is **24.750 C**. To add a decimal point, you will need to do an additional result "translation" on the server side or with additional scripting on the RouterOS side, which will increase the CPU usage of the device.
+由于不支持浮点数 → 小数点后的每次计算都会“向上取整”为整数。因此，脚本计算温度值和加速度值时会**按 1000 缩放**（乘以 **1000**）。  
+所以，如果看到温度显示为 **temp=24750**，实际温度为 **24.750 C**。要添加小数点，需要在服务器端对结果进行额外的“转换”，或在 RouterOS 端使用额外的脚本，这会增加设备的 CPU 使用率。
 :::
 
-###### Script that includes GPS data (optional)
+###### 包含 GPS 数据的脚本（可选） {#script-that-includes-gps-data-optional}
 
-In case you also wish to include GPS data (longitude and latitude values from the KNOTs), use the script shown below:
+如果还需要包含 GPS 数据（来自 KNOTs 的经度和纬度值），请使用下方所示的脚本：
 
 ```ros
 /system/script/add dont-require-permissions=no name=tracking+gps+temp owner=admin policy=\
@@ -969,99 +970,99 @@ In case you also wish to include GPS data (longitude and latitude values from th
     \n/iot/mqtt/publish broker=\"\$broker\" topic=\"\$topic\" message=\$message}"
 ```
 
-This is where you need to keep in mind the [BG77 modem behavior](https://help.mikrotik.com/docs/display/UM/WWAN+and+GNSS+priority+automatization) → BG77 cellular modem (used in the KNOT) cannot be used to have a cellular CAT-M/NB-IoT ongoing connection and to obtain GPS coordinates at the same time.
+此时需要注意 [BG77 调制解调器行为](https://help.mikrotik.com/docs/display/UM/WWAN+and+GNSS+priority+automatization) → KNOT 中使用的 BG77 蜂窝调制解调器无法同时维持蜂窝 CAT-M/NB-IoT 连接并获取 GPS 坐标。
 
-When the script is run:
+运行脚本时：
 
-- PPP interface is disabled and the highest priority is set for GPS reception (while the cellular PPP interface is down) for 32 seconds (this time can be altered in the script).
-- (a) If the device managed to obtain a GPS latitude value during the configured 32 seconds (if the value obtained equals anything other than "none"), the script will structure a JSON message with captured latitude and longitude values, the script will set the highest priority for WWAN (change the priority from GPS to WWAN) and enable the PPP interface back (for internet access). After that, the script will send a GPS data JSON message via the first MQTT publish, and the script will run the Bluetooth part, where the Bluetooth data JSON message is structured and sent via the second MQTT publish (x2 MQTT messages are sent → GPS data MQTT message and Bluetooth data MQTT message).
-- (b) If the device fails to obtain a GPS latitude value during the 32-second interval (if the value obtained equals "none"), the script sets the highest priority for WWAN (changes the priority from GPS to WWAN), enables the PPP interface back (for internet access) and just processes the Bluetooth part, where the Bluetooth data JSON message is structured and sent via MQTT publish (basically, if GPS data could not be obtained, x1 MQTT message with Bluetooth data is sent).
+- 禁用 PPP 接口，并在蜂窝 PPP 接口处于 down 状态期间，将 GPS 接收设为最高优先级，持续 32 秒（该时间可在脚本中修改）。
+- (a) 如果设备在配置的 32 秒内成功获取 GPS 纬度值（如果获取到的值不是“none”），脚本将使用捕获到的纬度和经度值构造 JSON 消息，脚本会将 WWAN 设为最高优先级（将优先级从 GPS 改为 WWAN），并重新启用 PPP 接口（用于互联网访问）。之后，脚本将通过第一次 MQTT 发布发送 GPS 数据 JSON 消息，并运行 Bluetooth 部分；在该部分中构造 Bluetooth 数据 JSON 消息，并通过第二次 MQTT 发布发送（共发送 2 条 MQTT 消息 → GPS 数据 MQTT 消息和 Bluetooth 数据 MQTT 消息）。
+- (b) 如果设备在 32 秒间隔内未能获取 GPS 纬度值（如果获取到的值为“none”），脚本会将 WWAN 设为最高优先级（将优先级从 GPS 改为 WWAN），重新启用 PPP 接口（用于互联网访问），并且仅处理 Bluetooth 部分；在该部分中构造 Bluetooth 数据 JSON 消息，并通过 MQTT 发布发送（简言之，如果无法获取 GPS 数据，则发送 1 条包含 Bluetooth 数据的 MQTT 消息）。
 
-###### Scheduler
+###### 调度器 {#scheduler-1}
 
-Apply a scheduler to the script, so that RouterOS periodically initiates the script by itself:
+为脚本应用调度器，使 RouterOS 定期自行启动该脚本：
 
 ```ros
 /system/scheduler/add name=bluetoothscheduler interval=50s on-event="/system/script/run tracking"
 ```
 
-You can set up shorter and longer intervals. If you want to send data more often, so that the data is "fresher" →  set up shorter time intervals (10-15 seconds). If you want to send fewer messages, less often → you can set up longer time intervals (30min+).
+可以设置更短或更长的时间间隔。如果希望更频繁地发送数据，让数据“更新鲜” → 请设置更短的时间间隔（10-15 秒）。如果希望发送更少的消息、降低发送频率 → 可以设置更长的时间间隔（30 分钟以上）。
 
-The JSON message structured using the script has a `ts` value (timestamp) assigned to each payload received. This means that **when the script is run**, for example, **every minute**, 1 tag is used and **the tag broadcasts** 1 payload every 10 seconds (that is **6 payloads per minute**) → ThingsBoard data (GUI) will be updated every minute, and every minute, 6 new entries will appear (each entry will indicate that it was received 10 seconds after the previous one). And if you send the message every 15 minutes when using 1 tag that is broadcasting a payload every 10 seconds (that is 6\*15=90 payloads per 15 minutes) → ThingsBoard data (GUI) will be updated every 15 minutes but 90 entries will appear.
+使用脚本构建的 JSON 消息中，每个接收到的有效载荷都会分配一个 `ts` 值（时间戳）。这意味着，**当脚本运行时**，例如**每分钟运行一次**，会使用 1 个标签，并且**该标签广播** 1 个有效载荷，每 10 秒一次（即**每分钟 6 个有效载荷**）→ ThingsBoard 数据（GUI）将每分钟更新一次，并且每分钟会出现 6 条新记录（每条记录都会表明它是在上一条之后 10 秒接收到的）。而如果在使用 1 个每 10 秒广播一次有效载荷的标签时，每 15 分钟发送一次消息（即每 15 分钟 6\*15=90 个有效载荷）→ ThingsBoard 数据（GUI）将每 15 分钟更新一次，但会出现 90 条记录。
 
-#### ThingsBoard data visualization and result verification
+#### ThingsBoard 数据可视化与结果验证 {#thingsboard-data-visualization-and-result-verification-1}
 
-After you run the script with `/system/script/run tracking` or via a scheduler and refresh the GUI portal → all MAC addresses (tags) that are found in the JSON message will be made into new devices under the ThingsBoard GUI:
+使用 `/system/script/run tracking` 或通过 scheduler 运行脚本并刷新 GUI 门户后 → JSON 消息中找到的所有 MAC 地址（tags）都会在 ThingsBoard GUI 下创建为新设备：
 
 ![](/img/b85bc55bbf5af1aa.webp)
 
-To help you visualize the data, you can use the built-in [widgets](https://thingsboard.io/docs/user-guide/ui/widget-library/) or create your own one.
+为了帮助你可视化数据，你可以使用内置的 [小组件](https://thingsboard.io/docs/user-guide/ui/widget-library/) 或创建自己的小组件。
 
-Select the tag's MAC address from the list of devices, go to the "Latest telemetry" section, select KNOT IDs that you wish to monitor, and click on the "Show on widget" button:
+在设备列表中选择 tag 的 MAC 地址，转到“Latest telemetry”部分，选择要监控的 KNOT IDs，然后单击“Show on widget”按钮：
 
 ![](/img/2aba39a24468b22e.webp)
 
-Select a widget that you wish to use, for example, under the "Charts" bundle, "Timeseries Bar Chart" and click on "Add to dashboard":
+选择要使用的小组件，例如在“Charts”包下选择“Timeseries Bar Chart”，然后单击“Add to dashboard”：
 
 ![](/img/0eadc5f212d7258e.webp)
 
-Create a new dashboard and name it however you like. Click on "Add":
+创建一个新的仪表板，并随意命名。点击“Add”：
 
 ![](/img/4af97b4887f17f88.webp)
 
-Change the widget's "Timewindow" from "Realtime-last minute" (which is used by default) to "Realtime-last 5 hours" and disable "data aggregation function" (select "none"):
+将小组件的“Timewindow”从“Realtime-last minute”（默认使用）改为“Realtime-last 5 hours”，并禁用“data aggregation function”（选择“none”）：
 
 ![](/img/dd359217e9a9672c.webp)
 
-To help you better visualize the result, edit the widget and then edit each "KNOT\_X" parameter/key. Enable the "Show points" checkbox for each key:
+为了帮助你更好地可视化结果，请编辑该小组件，然后逐个编辑每个“KNOT\_X”参数/键。为每个键勾选“Show points”复选框：
 
 ![](/img/a3b7272e4807b355.webp)
 
-Check the ThingsBoard widget [guide](https://thingsboard.io/docs/user-guide/ui/chart-widget/#timeseries-bar-chart) for more options that you have.
+有关更多可用选项，请参阅 ThingsBoard 小组件[指南](https://thingsboard.io/docs/user-guide/ui/chart-widget/#timeseries-bar-chart)。
 
-The end result would look like this:
+最终结果如下所示：
 
 ![](/img/bc771871ad8da5bb.webp)
 
-Per the dashboard, we can tell that:
+根据仪表板可以看出：
 
-- From ~11:00 to ~11:30, our asset was inside KNOT\_1 Bluetooth range (inside warehouse #1).
-- From ~11:30 to ~11:35, our asset was relocated to the vehicle (KNOT\_2) that was parked near the warehouse (the tag was inside both KNOTs' ranges).
-- From ~11:35 to ~12:00, the tag was inside the truck (KNOT\_2) - traveling to another warehouse.
-- From ~12:00 to ~12:05, the asset was parked outside of warehouse #2, and it was inside both KNOT\_2 and KNOT\_3 ranges at the same time.
-- From ~12:05 to 12:30, our asset was stored inside warehouse #2 (KNOT\_3).
-- From ~12:30 onwards, the tag was on the road again, inside the truck (KNOT\_2).
+- 从约 11:00 到约 11:30，资产位于 KNOT\_1 的蓝牙范围内（1 号仓库内）。
+- 从约 11:30 到约 11:35，资产被转移到停在仓库附近的车辆（KNOT\_2）上（标签同时处于两个 KNOT 的范围内）。
+- 从约 11:35 到约 12:00，标签位于卡车（KNOT\_2）内，正前往另一个仓库。
+- 从约 12:00 到约 12:05，资产停放在 2 号仓库外，同时处于 KNOT\_2 和 KNOT\_3 的范围内。
+- 从约 12:05 到 12:30，资产存放在 2 号仓库（KNOT\_3）内。
+- 从约 12:30 起，标签再次上路，位于卡车（KNOT\_2）内。
 
-##### Temperature visualization (optional)
+##### 温度可视化（可选） {#temperature-visualization-optional}
 
-Select the tag's MAC address from the list of devices, go to the "Latest telemetry" section, check the `temp` parameter, and click on the "Show on widget" button:
+在设备列表中选择该标签的 MAC 地址，进入“Latest telemetry”部分，勾选 `temp` 参数，然后单击“Show on widget”按钮：
 
 ![](/img/9bab51d0ecf1d3f3.webp)
 
-Select a widget that you wish to use, for example under the "Charts" bundle, "Timeseries Line Chart". Click on "Add to dashboard", and choose the dashboard where you want to add the widget.
+选择一个你要使用的组件，例如在“Charts”包下的“Timeseries Line Chart”。点击“Add to dashboard”，然后选择要添加该组件的仪表板。
 
-The result would look like this:
+结果如下所示：
 
 ![](/img/d3abc7e9e479239e.webp)
 
-Now you have an additional graph that indicates how the tag's temperature changes during different time intervals.
+现在你多了一个图表，用于显示标签的温度在不同时间间隔内如何变化。
 
-##### GPS coordinate visualization (optional)
+##### GPS 坐标可视化（可选） {#gps-coordinate-visualization-optional}
 
-Per the script in the [Script that includes GPS data](#script-that-includes-gps-data-optional) section, the script sends x2 MQTT messages. Each message is sent to a different MQTT topic. The GPS coordinate message will be posted to a topic named "v1/devices/me/telemetry", while Bluetooth data will be posted to a topic named "v1/gateway/telemetry". Coordinates will be available to you under the ThingsBoard device list, under the specific gateway:
+根据[包含 GPS 数据的脚本](#script-that-includes-gps-data-optional)一节的说明，该脚本会发送 2 条 MQTT 消息。每条消息发送到不同的 MQTT 主题。GPS 坐标消息会发布到名为 "v1/devices/me/telemetry" 的主题，而蓝牙数据会发布到名为 "v1/gateway/telemetry" 的主题。你可以在 ThingsBoard 设备列表中的对应网关下查看坐标：
 
 ![](/img/60ce4ad341008aa9.webp)
 
-Check both "latitude" and "longitude" parameters, click on the "Show on widget button", set "Current bundle" to "Maps", and choose the "Route Map - OpenStreetMap" widget:
+同时检查 "latitude" 和 "longitude" 参数，点击 "Show on widget button"，将 "Current bundle" 设置为 "Maps"，然后选择 "Route Map - OpenStreetMap" 小组件：
 
 ![](/img/75eb9bc9563359ff.webp)
 
-To finish things up, click on the "Add to dashboard" button and choose the dashboard where you want the widget to be shown.
+最后，点击 "Add to dashboard" 按钮，选择要显示该小组件的仪表板。
 
-After adding 3 widgets into 1 dashboard (temperature line chart, Bluetooth reporter bar chart, and GPS coordinates map), you would get something similar to this:
+将 3 个小组件添加到 1 个仪表板（温度折线图、蓝牙上报柱状图和 GPS 坐标地图）后，你将看到类似下面的效果：
 
 ![](/img/c81d00920bd300cf.webp)
 
-- You will have a graph showing temperature changes (the tag's surrounding temperature).
-- You will have a chart that indicates which specific KNOT has sent the report that tells you in which KNOT's Bluetooth range the tag is currently in.
-- You will have a map that shows the GPS position of the KNOT.
+- 您将看到一个显示温度变化的图表（标签周围环境的温度）。
+- 您将看到一个图表，其中标明是哪个特定的 KNOT 发送了报告，该报告告知您标签当前位于哪个 KNOT 的蓝牙范围内。
+- 您将看到一张地图，显示 KNOT 的 GPS 位置。

@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T05:43:30.959Z",
- "finished_at": "2026-12-17T06:09:24.487Z",
+ "started_at": "2026-12-17T06:11:14.376Z",
+ "finished_at": "2026-12-17T06:42:44.980Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 740,
- "translated_blocks": 209,
- "translated_titles": 34,
- "translated_sidebar_labels": 33,
+ "translated": 854,
+ "translated_blocks": 31,
+ "translated_titles": 12,
+ "translated_sidebar_labels": 11,
  "translated_comments": 0,
- "llm_translated": 209,
- "tm_reused": 531,
- "pages": 54,
+ "llm_translated": 31,
+ "tm_reused": 823,
+ "pages": 33,
  "block_errors": [
   {
    "file": "docs-7.24/developer-guides/scripting.md",
@@ -46,14 +46,14 @@
    "sample": ":::warning 从 v5.0beta2 开始，SSTP 无需证书即可运行，并可使用任何可用的认证类型。此功能仅在两台 MikroTik 路由器之间有效，因"
   },
   {
-   "file": "docs-7.24/wireless/user-guides/wireless-station-modes.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "| | 802.11 | ROS 802.11 `wireless` | nstreme `wireless` | nv2 `wireless` | ROS 8"
-  },
-  {
    "file": "docs-7.24/wireless/w60g.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- Wireless Wire Dish"
+  },
+  {
+   "file": "docs-7.24/wireless/user-guides/wireless-station-modes.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "| | 802.11 | ROS 802.11 `wireless` | nstreme `wireless` | nv2 `wireless` | ROS 8"
   },
   {
    "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
@@ -86,9 +86,19 @@
    "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
   },
   {
+   "file": "docs-7.25/hardware/disks.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- `[slot]` - `[model]` - `[serial]` - `[fw-version]` - `[fs-label]` - `[fs-uuid]"
+  },
+  {
    "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | | | :-- | :-- | | *mode* | station | | *band* | 2ghz-b/g/n | | *tx-chains* |"
+  },
+  {
+   "file": "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
+   "reason": "meta_reply",
+   "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
   },
   {
    "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
@@ -101,11 +111,6 @@
    "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 2ghz-b/g/n | | *tx-chains*"
   },
   {
-   "file": "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
-   "reason": "meta_reply",
-   "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
-  },
-  {
    "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 2ghz-b/g/n | | *tx-chains*"
@@ -114,11 +119,6 @@
    "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 5ghz-a/n/ac | | *tx-chains"
-  },
-  {
-   "file": "docs-7.25/hardware/disks.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- `[slot]` - `[model]` - `[serial]` - `[fw-version]` - `[fs-label]` - `[fs-uuid]"
   }
  ],
  "policy_bilingual": {},
@@ -131,9 +131,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2652,
+  "unchanged": 2656,
   "baselined": 0,
-  "created": 2257,
+  "created": 2253,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -145,12 +145,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 38854,
-  "titles": 811,
-  "labels": 106,
-  "descriptions": 573,
-  "pages": 2136,
-  "units": 40344,
+  "blocks": 38099,
+  "titles": 800,
+  "labels": 95,
+  "descriptions": 559,
+  "pages": 2120,
+  "units": 39553,
   "bySection": {
    "docs": {
     "blocks": 18289,
@@ -159,10 +159,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 6613,
-    "titles": 117,
-    "sidebar_labels": 104,
-    "descriptions": 186
+    "blocks": 5858,
+    "titles": 106,
+    "sidebar_labels": 93,
+    "descriptions": 172
    },
    "docs-7.24": {
     "blocks": 324,
@@ -12342,136 +12342,16 @@
    },
    {
     "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-    "blocks": 137,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
-    "blocks": 0,
-    "title": false,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 74,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "internet-of-things/gpio.md",
-    "blocks": 55,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "internet-of-things/lora/general-properties.md",
-    "blocks": 59,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides/aws-lorawan-configuration.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides/chirpstack.md",
-    "blocks": 42,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides/step-by-step-installation.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides/the-things-stack.md",
-    "blocks": 63,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/modbus.md",
-    "blocks": 34,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/mqtt/kaa-iot-setup.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
-    "blocks": 60,
+    "blocks": 14,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12479,7 +12359,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/mqtt.md",
-    "blocks": 65,
+    "blocks": 32,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12487,17 +12367,9 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/wiliot.md",
-    "blocks": 43,
+    "blocks": 9,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
@@ -17289,9 +17161,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 200907,
-  "completion": 148008,
-  "calls": 167
+  "prompt": 87100,
+  "completion": 41986,
+  "calls": 72
  },
  "model": "subq-savant-1.4-free",
  "error": null

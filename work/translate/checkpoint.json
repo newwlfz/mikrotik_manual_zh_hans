@@ -1,88 +1,67 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T054330Z-26490c",
- "started_at": "2026-12-17T05:43:30.959Z",
- "started_ms": 1797486210959,
+ "run_id": "20261217T061114Z-ed2330",
+ "started_at": "2026-12-17T06:11:14.376Z",
+ "started_ms": 1797487874376,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797487710959,
- "deadline": "2026-12-17T06:08:30.959Z",
+ "deadline_ms": 1797489374376,
+ "deadline": "2026-12-17T06:36:14.376Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T06:07:31.766Z",
- "stopped_ms": 1797487651766,
- "elapsed_ms": 1440807,
- "headroom_ms": 59193,
+ "finished_at": "2026-12-17T06:35:20.047Z",
+ "stopped_ms": 1797489320047,
+ "elapsed_ms": 1445671,
+ "headroom_ms": 54329,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "page_index": 54
+  "file_rel": "internet-of-things/lora/general-properties.md",
+  "page_index": 33
  },
  "completed": [
   "docs-7.24/developer-guides/scripting.md",
   "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
   "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/internet-of-things/gpio.md",
   "docs-7.24/network-management/dns.md",
   "docs-7.24/virtual-private-networks/sstp.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/wireless/w60g.md",
+  "docs-7.24/wireless/user-guides/wireless-station-modes.md",
   "docs-7.24/getting-started/configuration-management/default-configurations.md",
   "docs-7.25/developer-guides/scripting.md",
   "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.25/getting-started/configuration-management/default-configurations.md",
-  "docs-7.25/getting-started/software-specifications.md",
-  "docs-7.25/getting-started/routeros-licensing/x86.md",
-  "docs-7.25/getting-started.md",
-  "docs-7.25/getting-started/supout-rif.md",
-  "docs-7.25/hardware/grounding.md",
-  "docs-7.25/hardware/lcd-touchscreen.md",
-  "docs-7.25/hardware/disks/smart.md",
-  "docs-7.25/hardware/leds.md",
-  "docs-7.25/hardware/mtu-in-routeros.md",
-  "docs-7.25/hardware/peripherals.md",
-  "docs-7.25/hardware/ports.md",
-  "docs-7.25/hardware/product-naming.md",
-  "docs-7.25/getting-started/upgrading-to-v7.md",
-  "docs-7.25/hardware/s-plus-rj10-general-guidance.md",
-  "docs-7.25/hardware/poe-out.md",
-  "docs-7.25/hardware/usb-features.md",
-  "docs-7.25/hardware.md",
-  "docs-7.25/hardware/try-before-rma.md",
-  "docs-7.25/high-availability-solutions/load-balancing/failover-wan-backup.md",
-  "docs-7.25/high-availability-solutions/load-balancing/per-connection-classifier.md",
-  "docs-7.25/high-availability-solutions/load-balancing.md",
-  "docs-7.25/high-availability-solutions/bonding.md",
-  "docs-7.25/high-availability-solutions/user-guides/bonding-examples.md",
-  "docs-7.25/high-availability-solutions/user-guides/vrrp-configuration-examples.md",
-  "docs-7.25/high-availability-solutions/vrrp.md",
-  "docs-7.25/high-availability-solutions.md",
-  "docs-7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-  "docs-7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
-  "docs-7.25/high-availability-solutions/multi-chassis-link-aggregation-group.md",
   "docs-7.25/hardware/disks.md",
-  "docs-7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag.md",
-  "docs-7.25/hardware/routerboard.md",
-  "docs-7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-  "docs-7.25/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
-  "docs-7.25/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-  "docs-7.25/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
-  "docs-7.25/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
+  "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
   "docs-7.25/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-  "docs-7.25/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md"
+  "docs-7.25/internet-of-things/bluetooth.md",
+  "docs-7.25/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md",
+  "docs-7.25/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
+  "docs-7.25/internet-of-things/gpio.md",
+  "docs-7.25/getting-started/configuration-management/default-configurations.md",
+  "docs-7.25/internet-of-things/lora/user-guides/chirpstack.md",
+  "docs-7.25/internet-of-things/lora/user-guides/aws-lorawan-configuration.md",
+  "docs-7.25/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+  "docs-7.25/internet-of-things/lora/user-guides.md",
+  "docs-7.25/internet-of-things/lora/user-guides/step-by-step-installation.md",
+  "docs-7.25/internet-of-things/modbus.md",
+  "docs-7.25/internet-of-things/lora.md",
+  "docs-7.25/internet-of-things/lora/user-guides/the-things-stack.md",
+  "docs-7.25/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
+  "docs-7.25/internet-of-things/mqtt/kaa-iot-setup.md",
+  "docs-7.25/internet-of-things.md",
+  "docs-7.25/internet-of-things/wiliot.md",
+  "docs-7.25/internet-of-things/mqtt.md",
+  "docs-7.25/internet-of-things/lora/general-properties.md"
  ],
- "completed_pages": 54,
+ "completed_pages": 33,
  "pending": {
-  "blocks": 38854,
-  "titles": 811,
-  "labels": 106,
-  "descriptions": 573,
-  "pages": 2136,
-  "units": 40344,
+  "blocks": 38099,
+  "titles": 800,
+  "labels": 95,
+  "descriptions": 559,
+  "pages": 2120,
+  "units": 39553,
   "bySection": {
    "docs": {
     "blocks": 18289,
@@ -91,10 +70,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 6613,
-    "titles": 117,
-    "sidebar_labels": 104,
-    "descriptions": 186
+    "blocks": 5858,
+    "titles": 106,
+    "sidebar_labels": 93,
+    "descriptions": 172
    },
    "docs-7.24": {
     "blocks": 324,
@@ -12274,136 +12253,16 @@
    },
    {
     "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-    "blocks": 137,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
-    "blocks": 0,
-    "title": false,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 74,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "internet-of-things/gpio.md",
-    "blocks": 55,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs-7.25",
     "path": "internet-of-things/lora/general-properties.md",
-    "blocks": 59,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides/aws-lorawan-configuration.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides/chirpstack.md",
-    "blocks": 42,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides/step-by-step-installation.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides/the-things-stack.md",
-    "blocks": 63,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/modbus.md",
-    "blocks": 34,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/mqtt/kaa-iot-setup.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
-    "blocks": 60,
+    "blocks": 14,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12411,7 +12270,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/mqtt.md",
-    "blocks": 65,
+    "blocks": 32,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12419,17 +12278,9 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/wiliot.md",
-    "blocks": 43,
+    "blocks": 9,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
@@ -17221,26 +17072,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1001,
-  "shard_entries": 24253,
-  "merged_entries": 24022
+  "shard_files": 1007,
+  "shard_entries": 24935,
+  "merged_entries": 24693
  },
  "counts": {
-  "translated": 740,
-  "llm_translated": 209,
-  "tm_reused": 531,
-  "titles": 34,
-  "labels": 33,
+  "translated": 854,
+  "llm_translated": 31,
+  "tm_reused": 823,
+  "titles": 12,
+  "labels": 11,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T044322Z-2aa9a0",
+  "run_id": "20261217T054330Z-26490c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T04:43:22.933Z",
-  "finished_at": "2026-12-17T05:07:51.472Z",
+  "started_at": "2026-12-17T05:43:30.959Z",
+  "finished_at": "2026-12-17T06:07:31.766Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 102,
-  "tm_merged_entries": 23409
+  "translated": 740,
+  "tm_merged_entries": 24022
  }
 }
