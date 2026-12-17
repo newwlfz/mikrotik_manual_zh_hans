@@ -9,7 +9,7 @@ tags:
   - 'mtu'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:14:54.193Z"
+translated_at: "2026-12-17T15:43:46.266Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -237,13 +237,13 @@ set wred-threshold=high
 
 当流量类别 3 的队列增长时，交换机会用 ECN 标记其数据包。接收单元用拥塞通知数据包进行应答，发送方在其数据达到暂停阈值之前减慢速度。PFC 仅在突发流量来得更快时，才暂停向繁忙端口发送的单元：在空闲无损缓冲区的 10% 处暂停，并在低于该值 5% 时允许该单元再次发送。其他单元继续发送。PFC 接收还需要队列 3 的出向速率，交换机会在这些端口上自行设置该速率。其他取值请参阅 [PFC 阈值与 ECN](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#pfc-thresholds-and-ecn)。
 
-The queue schedule stays at its default, which sends traffic class 3 before the default class and gives traffic class 6 strict priority (see [Traffic classes](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#traffic-classes)).
+队列调度保持默认值，该默认调度会先发送流量类别 3，再发送默认类别，并为流量类别 6 提供严格优先级（参见[流量类别](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#traffic-classes)）。
 
-### Configure the units {#configure-the-units-1}
+### 配置设备 {#configure-the-units-1}
 
-Set the MTU to 9000 on both interfaces as for the CRS504. Then make each unit trust the DSCP value, run PFC on priority 3 and stop 802.3x pause frames. A unit maps DSCP 26 to priority 3. The units answer ECN marks and slow down by themselves: their RoCE congestion control is on by default.
+与 CRS504 一样，在两个接口上将 MTU 设置为 9000。然后让每个设备信任 DSCP 值，在优先级 3 上启用 PFC，并关闭 802.3x 暂停帧。设备会将 DSCP 26 映射到优先级 3。这些设备会响应 ECN 标记并自行降速：其 RoCE 拥塞控制默认开启。
 
-These settings do not stay after a restart, so a service applies them at every start of the unit, before Docker starts. Create and start the service on every unit:
+这些设置在重启后不会保留，因此由一个服务在每次设备启动时、Docker 启动之前应用它们。在每台设备上创建并启动该服务：
 
 ```bash
 sudo tee /etc/systemd/system/fabric-qos.service > /dev/null <<EOF
@@ -269,43 +269,43 @@ EOF
 sudo systemctl enable --now fabric-qos
 ```
 
-Check that `mlnx_qos -i enp1s0f0np0` prints `Priority trust state: dscp` and, in its PFC section, `enabled 0 0 0 1 0 0 0 0`.
+确认 `mlnx_qos -i enp1s0f0np0` 输出 `Priority trust state: dscp`，且其 PFC 部分输出 `enabled 0 0 0 1 0 0 0 0`。
 
-### Mark the traffic and use both interfaces
+### 标记流量并使用两个接口 {#mark-the-traffic-and-use-both-interfaces}
 
-Pass these settings to the model server's container on every unit, for example with `docker run -e`:
+在每台设备上，将这些设置传递给模型服务器的 Container，例如使用 `docker run -e`：
 
-| Setting | Value | What it does |
+| 设置 | 值 | 作用 |
 | :-- | :-- | :-- |
-| `NCCL_IB_HCA` | `rocep1s0f0,roceP2p1s0f0` | NCCL uses both RDMA devices of the port. |
-| `NCCL_IB_MERGE_NICS` | `1` | NCCL combines the two devices into one 200 Gbit/s connection. |
-| `NCCL_IB_TC` | `106` | NCCL marks its RDMA traffic with DSCP 26. |
-| `B12X_ROCE_TRAFFIC_CLASS` | `106` | NVIDIA's RDMA all-reduce in the vLLM image of the [DeepSeek V4.1 Flash example](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash) marks its traffic the same way. |
+| `NCCL_IB_HCA` | `rocep1s0f0,roceP2p1s0f0` | NCCL 使用该端口的两个 RDMA 设备。 |
+| `NCCL_IB_MERGE_NICS` | `1` | NCCL 将这两个设备合并为一个 200 Gbit/s 连接。 |
+| `NCCL_IB_TC` | `106` | NCCL 使用 DSCP 26 标记其 RDMA 流量。 |
+| `B12X_ROCE_TRAFFIC_CLASS` | `106` | 在 [DeepSeek V4.1 Flash 示例](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash)的 vLLM 镜像中，NVIDIA 的 RDMA all-reduce 也以相同方式标记其流量。 |
 
-The value 106 is DSCP 26 with the ECN-capable bits set, which the switch maps to traffic class 3. Other RDMA software, also for bulk transfers, has its own traffic class setting; set it to 106 too. Leave other bulk traffic unmarked.
+值 106 对应 DSCP 26 并设置了 ECN 能力位，交换机会将其映射到流量类别 3。其他 RDMA 软件（同样用于批量传输）有自己的流量类别设置；也将其设置为 106。其他批量流量保持未标记。
 
-### Check the network {#check-the-network-1}
+### 检查网络 {#check-the-network-1}
 
-Check jumbo frames and the bridge as for the CRS504. Then print the QoS port settings:
+参照 CRS504 检查巨型帧和网桥。然后打印 QoS 端口设置：
 
 ```routeros
 /interface/ethernet/switch/qos/port/print
 ```
 
-A `;;;` comment line under a port names a setting that the port is missing.
+端口下方的 `;;;` 注释行表示该端口缺少某项设置。
 
-### Test PFC under load
+### 在负载下测试 PFC {#test-pfc-under-load}
 
-Pause frames appear only under congestion: with no traffic, or with one sender for each receiver, the pause counters stay at 0. This test creates congestion on purpose. Units 2 and 3 send to unit 1 at the same time on both interfaces, so that unit 1's port receives twice its link rate, and the switch must pause the senders instead of dropping their packets. The test traffic is marked for the lossless class (`--tclass=106 -S 3`).
+Pause 帧只在拥塞时出现：没有流量时，或每个接收方各有一个发送方时，pause 计数器保持为 0。本测试有意制造拥塞。单元 2 和 3 同时通过两个接口向单元 1 发送，使单元 1 的端口收到两倍于其链路速率的流量，交换机因此必须暂停发送方，而不是丢弃它们的数据包。测试流量被标记为无损类（`--tclass=106 -S 3`）。
 
-1. Reset the counters on the switch:
+1. 在交换机上重置计数器：
 
    ```routeros
    /interface/ethernet/reset-counters [find name~"qsfp56-dd-.-1"]
    ```
 
-2. On each unit, find the RoCEv2 GID index of both RDMA devices: the line of `show_gids` with `v2` and the IPv4 address of the interface. Use the index of `rocep1s0f0` as `<GID1>` and that of `roceP2p1s0f0` as `<GID2>` in the following commands.
-3. On unit 1, start one receiver for each sender on each interface:
+2. 在每个单元上，查找两个 RDMA 设备的 RoCEv2 GID 索引：即 `show_gids` 输出中包含 `v2` 和该接口 IPv4 地址的那一行。在以下命令中，将 `rocep1s0f0` 的索引用作 `<GID1>`，将 `roceP2p1s0f0` 的索引用作 `<GID2>`。
+3. 在单元 1 上，为每个接口上的每个发送方各启动一个接收方：
 
    ```bash
    for p in 18601 18602; do
@@ -319,7 +319,7 @@ Pause frames appear only under congestion: with no traffic, or with one sender f
    wait
    ```
 
-4. On units 2 and 3, start the senders at the same time. Unit 2 uses ports 18601 and 18603, as here; unit 3 uses 18602 and 18604:
+4. 在单元 2 和单元 3 上，同时启动发送端。单元 2 使用端口 18601 和 18603，如此处所示；单元 3 使用 18602 和 18604：
 
    ```bash
    ib_write_bw -d rocep1s0f0 -x <GID1> -F --report_gbits \
@@ -329,25 +329,25 @@ Pause frames appear only under congestion: with no traffic, or with one sender f
    wait
    ```
 
-5. Read the counters on the switch:
+5. 读取交换机上的计数器：
 
    ```routeros
    /interface/ethernet/print stats where name~"qsfp56-dd-.-1"
    ```
 
-On a working configuration, the receivers on unit 1 together report about 196 Gbit/s, `tx-pause` grows on the ports of units 2 and 3 and stays at 0 on the ports of units 1 and 4, and `tx-drop-queue3-packet` stays at 0. `rx-pause` can also grow on the port of unit 1: unit 1 pauses the switch when one of its interfaces receives faster than it can take. On units 2 and 3, `rx_prio3_pause` grows:
+在配置正常工作时，单元 1 上的接收端合计报告约 196 Gbit/s，`tx-pause` 在单元 2 和单元 3 的端口上持续增长，在单元 1 和单元 4 的端口上保持为 0，`tx-drop-queue3-packet` 保持为 0。`rx-pause` 也可能在单元 1 的端口上增长：当其某个接口的接收速度超过其处理能力时，单元 1 会暂停交换机。在单元 2 和单元 3 上，`rx_prio3_pause` 增长：
 
 ```bash
 ethtool -S enp1s0f0np0 | grep prio3_pause
 ```
 
-On unit 1, the count of ECN-marked packets grows:
+在单元 1 上，ECN 标记数据包的数量增长：
 
 ```bash
 cat /sys/class/infiniband/rocep1s0f0/ports/1/hw_counters/np_ecn_marked_roce_packets
 ```
 
-The drop counters of both interfaces of unit 1 do not grow:
+单元 1 的两个接口的丢弃计数器均未增长：
 
 ```bash
 for i in enp1s0f0np0 enP2p1s0f0np0; do
@@ -355,57 +355,57 @@ for i in enp1s0f0np0 enP2p1s0f0np0; do
 done
 ```
 
-While the senders run, the switch's lossless buffer holds a few hundred KiB, far below its capacity:
+在发送端运行期间，交换机的无损缓冲区只占用几百 KiB，远低于其容量：
 
 ```routeros
 /interface/ethernet/switch/qos/monitor once
 ```
 
-A `lossless-pool-byte-use` above 1 MiB means higher thresholds than those of the example.
+`lossless-pool-byte-use` 高于 1 MiB 表示阈值高于示例中的阈值。
 
-## Recommended network settings
+## 推荐的网络设置 {#recommended-network-settings}
 
-The two switch examples apply these settings:
+这两个交换机示例应用以下设置：
 
-| Choice | Recommended setting | Reason |
+| 选项 | 推荐设置 | 原因 |
 | :-- | :-- | :-- |
-| Flow control on a 100 Gbit/s fabric with only the cluster's inference traffic | None, as in the CRS504 example | The model server's traffic stays far below the link rate. |
-| Flow control on a CRS804, or on a fabric shared with bulk transfers | PFC on traffic class 3 with a 10% pause threshold and a 5% resume threshold, and ECN on traffic class 3 with `wred-threshold=high` | The senders slow down before the switch has to pause them, so the queues stay short and inference traffic keeps most of its speed next to bulk transfers. |
-| Frame size | MTU 9000 on the units, `l2mtu=9500` on the switch | RDMA sends the same data in fewer, larger packets. |
+| 仅在承载集群推理流量的 100 Gbit/s 交换网络上的流控 | None，与 CRS504 示例相同 | 模型服务器的流量远低于链路速率。 |
+| 在 CRS804 上，或在与批量传输共享的交换网络上的流控 | 在流量类别 3 上启用 PFC，暂停阈值为 10%，恢复阈值为 5%；在流量类别 3 上启用 ECN，并设置 `wred-threshold=high` | 发送方会在交换机不得不暂停它们之前降速，因此队列保持较短，推理流量在与批量传输共存时仍能保持大部分速率。 |
+| 帧大小 | 在设备上设置 MTU 9000，在交换机上设置 `l2mtu=9500` | RDMA 用更少、更大的数据包发送相同的数据。 |
 
-## Troubleshoot
+## 故障排查 {#troubleshoot}
 
-- **A switch port shows `status: no-link`:** check that the monitor output shows `sfp-module-present: yes`, and that the cable is in the unit's first QSFP port: `ip -br link` on the unit shows `NO-CARRIER` on the interfaces of the port without a cable. If the cable is in the other port (`enp1s0f1np1`), move it. If a 100 Gbit/s link still does not come up, set the link speed of the switch port by hand: `/interface/ethernet/set qsfp28-1-1 auto-negotiation=no speed=100G-baseCR4`. Keep auto-negotiation on for the 200 Gbit/s links of the CRS804.
-- **A CRS804 port runs at 100 Gbit/s:** the cable is a 100G QSFP28 cable. Use a 200G QSFP56 cable.
-- **The full-size ping fails:** a switch port has an `l2mtu` lower than 9000, or a unit has a different MTU.
-- **The pause counters stay at 0 on the CRS804:** pause frames appear only when several units send to one. Run the [PFC test](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#test-pfc-under-load).
-- **`rx-fcs-error` grows on a 100 Gbit/s port:** set `fec-mode=fec91` on that port. Without forward error correction, the link comes up but corrupts some packets.
-- **A 200 Gbit/s link carries only about 100 Gbit/s:** the application uses one interface. Give it both RDMA devices (`NCCL_IB_HCA`, `NCCL_IB_MERGE_NICS`).
-- **NCCL finds no RoCE device after a link restart:** check with `ip -br addr` that each address is on its own interface. A NetworkManager profile that is not bound to its interface can come up on the other interface of the port; the MTU commands bind each profile.
-- **`tx-drop-queue3-packet` grows on the CRS804:** check that the units trust DSCP and run PFC on priority 3 (`mlnx_qos -i enp1s0f0np0`, `systemctl status fabric-qos`), and that the QoS port print shows no comment line.
-- **Text generation slows down by more than 10% while a large transfer runs:** the transfer is not marked, or it is marked for the lossless class and ECN is off on queue 3. Mark RDMA bulk transfers with traffic class 106 and use the PFC and ECN settings of the CRS804 example.
+- **交换机端口显示 `status: no-link`：**检查 monitor 输出是否显示 `sfp-module-present: yes`，并确认线缆插在设备的第一个 QSFP 端口：在设备上执行 `ip -br link`，未接线缆的端口对应的接口会显示 `NO-CARRIER`。如果线缆插在另一个端口（`enp1s0f1np1`），请将其移过来。如果 100 Gbit/s 链路仍无法建立，请手动设置交换机端口的链路速率：`/interface/ethernet/set qsfp28-1-1 auto-negotiation=no speed=100G-baseCR4`。CRS804 的 200 Gbit/s 链路请保持自动协商开启。
+- **CRS804 端口以 100 Gbit/s 运行：**线缆是 100G QSFP28 线缆。请使用 200G QSFP56 线缆。
+- **全尺寸 Ping 失败：**交换机端口的 `l2mtu` 小于 9000，或某台设备的 MTU 不一致。
+- **CRS804 上的 pause 计数器始终为 0：**仅当多台设备向同一台设备发送时才会出现 pause 帧。请运行 [PFC 测试](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#test-pfc-under-load)。
+- **100 Gbit/s 端口上 `rx-fcs-error` 持续增长：**在该端口上设置 `fec-mode=fec91`。若不启用前向纠错，链路虽能建立，但会损坏部分数据包。
+- **200 Gbit/s 链路仅承载约 100 Gbit/s：**应用程序只使用了一个接口。请为其提供两个 RDMA 设备（`NCCL_IB_HCA`、`NCCL_IB_MERGE_NICS`）。
+- **链路重启后 NCCL 找不到 RoCE 设备：**使用 `ip -br addr` 检查每个地址是否位于各自的接口上。未绑定到自身接口的 NetworkManager 配置文件可能会在该端口的另一个接口上生效；MTU 命令会绑定每个配置文件。
+- **CRS804 上 `tx-drop-queue3-packet` 持续增长：**请检查各设备是否信任 DSCP 并在优先级 3 上运行 PFC（`mlnx_qos -i enp1s0f0np0`、`systemctl status fabric-qos`），以及 QoS 端口的打印信息中是否没有注释行。
+- **在大规模传输运行时文本生成速度下降超过 10%：**该传输未被标记，或被标记为无损类别而队列 3 上的 ECN 未开启。请使用 traffic class 106 标记 RDMA 批量传输，并采用 CRS804 示例中的 PFC 和 ECN 设置。
 
-## Technical details
+## 技术细节 {#technical-details}
 
-### Traffic classes
+### 流量类别 {#traffic-classes}
 
-| Traffic | DSCP | IP traffic class | Switch traffic class | Unit priority |
+| 流量 | DSCP | IP 流量类别 | 交换机流量类别 | 单元优先级 |
 | :-- | --: | --: | --: | --: |
-| RoCEv2 data | 26 | 106 | 3 | 3 |
-| Congestion notification packets | 48 | 192 | 6 | 6 |
-| Other traffic | 0 | 0 | default | 0 |
+| RoCEv2 数据 | 26 | 106 | 3 | 3 |
+| 拥塞通知数据包 | 48 | 192 | 6 | 6 |
+| 其他流量 | 0 | 0 | 默认 | 0 |
 
-The IP traffic class is the whole IP header byte: DSCP 26 shifted by two bits (104) plus the ECN-capable bits (2).
+IP 流量类别是整个 IP 头字节：DSCP 26 左移两位（104），再加上 ECN 能力位（2）。
 
-The default queue schedule of the switch sends traffic class 3, in the high-priority group, before the default class 1, in the low-priority group, and traffic class 6 with strict priority. The CRS804 example keeps this schedule, so inference traffic goes first when other traffic shares a port. On a network where other traffic must keep a share of the bandwidth under RDMA load, ETS can split it instead, as in the RoCE example of [Quality of Service](/docs/bridging-and-switching/quality-of-service#rdma-over-converged-ethernet-roce).
+交换机的默认队列调度会先发送高优先级组中的流量类别 3，再发送低优先级组中的默认类别 1，并以严格优先级发送流量类别 6。CRS804 示例保留此调度，因此当其他流量共享端口时，推理流量优先发送。如果网络中其他流量在 RDMA 负载下必须保留一部分带宽，则可改用 ETS 拆分带宽，如 [服务质量](/docs/bridging-and-switching/quality-of-service#rdma-over-converged-ethernet-roce) 的 RoCE 示例所示。
 
-### PFC thresholds and ECN
+### PFC 阈值与 ECN {#pfc-thresholds-and-ecn}
 
-A pause threshold is set in bytes, for example `pause-threshold=128KiB`, or as a share of the free lossless buffer, as in the CRS804 example. With the default, `auto`, RouterOS chooses thresholds that work in most configurations; the thresholds and ECN of the CRS804 example are tuned for the traffic of these units. On the CRS804, the switch rounds the value to one of a few steps, so close values behave the same. The resume threshold is the distance below the pause threshold at which a paused unit can send again.
+暂停阈值以字节为单位设置，例如 `pause-threshold=128KiB`，也可以按空闲无损缓冲区的比例设置，如 CRS804 示例所示。使用默认值 `auto` 时，RouterOS 会选择适用于大多数配置的阈值；CRS804 示例中的阈值和 ECN 是针对这些单元的流量调优的。在 CRS804 上，交换机会将该值舍入到几个档位之一，因此相近的值行为相同。恢复阈值是低于暂停阈值的差值，达到该值时被暂停的单元可以再次发送。
 
-Every threshold keeps the class lossless. The switch pauses only the units that send to a busy port, unless its whole lossless buffer reaches a global limit: then it pauses every unit (see [PFC](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc)). On the CRS504, keep the pause threshold at 25% or less: it has no dynamic buffers, and at 50% two units sending to a third can make it pause all four. The CRS804 reaches its global limit only at a much higher fill level. Without ECN, the switch holds the paused units' data up to the threshold, and inference traffic that shares the class with a bulk transfer waits behind it. With ECN, the senders slow down before they reach the threshold, the queues stay short, and the threshold matters much less. ECN does not replace PFC: without PFC, packets are lost under congestion.
+每个阈值都会使该类保持无损。除非整个无损缓冲区达到全局上限，否则交换机只暂停向繁忙端口发送数据的单元：达到全局上限时，它会暂停每个单元（参见 [PFC](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc)）。在 CRS504 上，将暂停阈值保持在 25% 或更低：它没有动态缓冲区，而在 50% 时，两个单元向第三个单元发送数据可能会使其暂停全部四个单元。CRS804 仅在填充水平高得多时才会达到全局上限。在没有 ECN 的情况下，交换机会将被暂停单元的数据最多保留到阈值，与批量传输共享同一类的推理流量会排在其后等待。使用 ECN 时，发送方会在达到阈值之前减速，队列保持较短，阈值的影响就小得多。ECN 不能替代 PFC：没有 PFC，发生拥塞时会丢包。
 
-The size of the lossless buffer (`lossless-buffers` in `/interface/ethernet/switch/qos/settings`) and cut-through forwarding can stay at their defaults.
+无损缓冲区的大小（`/interface/ethernet/switch/qos/settings` 中的 `lossless-buffers`）和直通转发可以保持默认值。
 
 ### Bulk transfers and text generation
 

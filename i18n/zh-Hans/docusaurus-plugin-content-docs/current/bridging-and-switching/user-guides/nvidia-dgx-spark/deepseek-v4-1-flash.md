@@ -1,16 +1,17 @@
 ---
 sidebar_key: "bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash"
 sidebar_position: 1
-title: "DeepSeek V4.1 Flash for a small team"
-description: 'Run DeepSeek V4.1 Flash on four NVIDIA DGX Spark units connected to a MikroTik switch, as a coding assistant for a small team: model server settings, setup steps and measured speed.'
+title: "面向小型团队的 DeepSeek V4.1 Flash"
+description: "在四台连接至 MikroTik 交换机的 NVIDIA DGX Spark 设备上运行 DeepSeek V4.1 Flash，作为小型团队的编程助手：模型服务器设置、配置步骤和实测速度。"
 tags:
   - 'roce'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:14:54.193Z"
+translated_at: "2026-12-17T15:43:46.266Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "面向小型团队的 DeepSeek V4.1 Flash"
 ---
 
 四名开发者组成的团队希望有一个在办公室内运行、并将源代码留在办公室的编码助手。位于 [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark) 某个网络中的四台 DGX Spark 设备为 DeepSeek V4.1 Flash 提供服务，每名开发者将一个编码代理连接到该服务。每名开发者可获得 40 至 75 tok/s，具体取决于同时有多少人活跃。服务器运行在全部四台设备上，每台设备都在其磁盘上保留一份 510 GB 的模型副本。
@@ -410,32 +411,32 @@ unit 重启后请预留几分钟用于恢复：CRS504 示例在 4 到 8 分钟�
 | 服务器读取两个新的 140,000 token 提示词时其他用户的速度 | 33–47% | 5–10% |
 | 长提示词之后每个单元的空闲内存 | 18–20 GB | 2–3 GB |
 
-- A single new prompt of 90,000 tokens gets its first token after 26 to 28 s.
-- Two long prompts that arrive together take longer: 2 to 3.5 minutes each for 130,000 to 240,000 tokens.
-- A new session that starts while the server reads two long prompts waits 40 to 65 s for its first token. A turn of a session in progress waits 5 to 7 s.
+- 单个长度为 90,000 token 的新提示词在 26 至 28 秒后获得首个 token。
+- 同时到达的两个长提示词耗时更长：对于 130,000 至 240,000 token 的提示词，每个需 2 至 3.5 分钟。
+- 在服务器读取两个长提示词期间启动的新会话，首个 token 需等待 40 至 65 秒。进行中的会话，一轮需等待 5 至 7 秒。
 
-## Troubleshoot
+## 故障排查 {#troubleshoot}
 
-For problems with links, frame sizes or PFC, see [Troubleshoot in NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot).
+有关链路、帧大小或 PFC 的问题，请参阅 [在 NVIDIA DGX Spark 集群中排查故障](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot)。
 
-- **The model server starts again after `docker rm -f vllm`:** the `vllm-watch` script starts it. Stop the script first with `sudo systemctl stop vllm-watch`.
-- **The first start of the model server takes half an hour:** the server compiles and tunes its GPU code on the first start, and keeps the result in `~/.cache` for later starts.
-- **A client gets HTTP 400 from the model server:** the client sends the thinking effort `medium` or `minimal`. Set the effort to `low`, `high` or `max`, or map the levels of the client as in the Pi configuration.
-- **A reply has thinking and no answer:** the thinking used the whole output limit of the request. Set a thinking budget, raise the output limit, or turn thinking off for the request.
-- **The first answer of a session takes many seconds:** the server reads a new prompt at about 3,400 tok/s, and keeps what it has read for the later turns.
-- **Text arrives slower while another user sends a long prompt:** the server reads the prompt between the steps of text generation. With the recommended settings, the other users keep 33 to 47% of their speed.
-- **A client shows about 25 tok/s for one user:** the client counts stream chunks as tokens. The server sends one chunk with 3 to 4 tokens for each step. The token counts in `usage` at the end of a reply are exact.
+- **执行 `docker rm -f vllm` 后模型服务器又启动了：** 这是 `vllm-watch` 脚本启动了它。请先用 `sudo systemctl stop vllm-watch` 停止该脚本。
+- **模型服务器首次启动需要半小时：** 服务器在首次启动时会编译并调优其 GPU 代码，并将结果保存在 `~/.cache` 中供后续启动使用。
+- **客户端从模型服务器收到 HTTP 400：** 客户端发送的思考强度为 `medium` 或 `minimal`。请将强度设置为 `low`、`high` 或 `max`，或按 Pi 配置中的方式映射客户端的级别。
+- **回复只有思考内容而没有答案：** 思考过程用尽了请求的全部输出上限。请设置思考预算、提高输出上限，或对该请求关闭思考。
+- **会话的第一次回答需要等待很多秒：** 服务器读取新提示词的速度约为 3,400 tok/s，并会保留已读取的内容供后续轮次使用。
+- **当其他用户发送长提示词时，文本到达变慢：** 服务器会在文本生成的各个步骤之间读取提示词。在推荐设置下，其他用户仍可保持 33% 至 47% 的速度。
+- **单用户场景下客户端显示约 25 tok/s：** 客户端将流式数据块计为 token。服务器在每个步骤发送一个包含 3 至 4 个 token 的数据块。回复末尾 `usage` 中的 token 计数是准确的。
 
-## Technical details
+## 技术细节 {#technical-details}
 
-- **Precision:** the checkpoint is DeepSeek's own release, as published. The routed experts are in FP4 with a scale for every 32 values, the other weights in FP8, and a few small tensors in BF16. Neither this server nor [spark-ds41f](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f) quantizes it further.
-- **Memory:** each unit keeps 74 GiB of the model's weights in GPU memory. The model's lookup tables, 203 GB, stay on disk, and each unit reads them from its own copy. That is why every unit stores the whole checkpoint.
-- **Two units cannot hold the model:** without the lookup tables its weights are 307 GB, more than the 256 GB of two units.
-- **Speculative decoding:** in each step, the draft model proposes 5 tokens and the model keeps the ones it agrees with, 3 to 4 on average. One user gets about 23 steps per second. Without the draft model, the same server generates 44 tok/s for one user.
-- **Stream chunks:** the server sends one chunk for each step, with all the tokens of that step. A client that counts chunks as tokens shows a third to a quarter of the real speed.
-- **Start-up:** the first start compiles and tunes the GPU code for the chosen settings. A change of `--max-num-seqs` or of the number of draft tokens tunes again, for several minutes.
+- **精度：** 该检查点是 DeepSeek 自行发布的版本，与发布时一致。路由专家采用 FP4，每 32 个值一个缩放系数；其余权重采用 FP8，少量小张量采用 BF16。本服务器和 [spark-ds41f](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f) 均不会对其进一步量化。
+- **内存：** 每个单元在 GPU 内存中保留 74 GiB 的模型权重。模型的查找表共 203 GB，保留在磁盘上，每个单元都从自己的副本中读取。因此，每个单元都存储整个检查点。
+- **两个单元无法容纳该模型：** 不含查找表时，其权重为 307 GB，超过两个单元合计 256 GB 的容量。
+- **推测解码：** 每一步中，草稿模型提出 5 个 token，模型保留与其一致的 token，平均为 3 到 4 个。单个用户每秒约可完成 23 步。不使用草稿模型时，同一服务器为单个用户生成 44 tok/s。
+- **流式数据块：** 服务器为每一步发送一个数据块，其中包含该步的全部 token。若客户端把数据块当作 token 计数，显示的速度只有实际速度的三分之一到四分之一。
+- **启动：** 首次启动会针对所选设置编译并调优 GPU 代码。更改 `--max-num-seqs` 或草稿 token 数量会再次调优，耗时数分钟。
 
-## Read more
+## 阅读更多 {#read-more}
 
-- [NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark): switch and unit configuration
-- [Faster DeepSeek V4.1 Flash with spark-ds41f](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f)
+- [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)：交换机和单元配置
+- [借助 spark-ds41f 提速的 DeepSeek V4.1 Flash](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f)

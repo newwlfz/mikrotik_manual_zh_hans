@@ -2,12 +2,12 @@
 sidebar_key: "bridging-and-switching/vxlan"
 sidebar_position: 6
 title: "VXLAN"
-description: 'Configure VXLAN interfaces and static VTEPs, bridge Layer 2 networks and VLANs over IPv4 or IPv6, check the forwarding database, plan MTU, and understand hardware-offload restrictions.'
+description: "配置 VXLAN 接口和静态 VTEP，在 IPv4 或 IPv6 上桥接二层网络与 VLAN，检查转发表，规划 MTU，并了解硬件卸载限制。"
 tags:
   - 'vxlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/vxlan
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:14:54.193Z"
+translated_at: "2026-12-17T15:43:46.266Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -21,9 +21,9 @@ RouterOS 支持 IPv4 和 IPv6 底层网络。一个 VXLAN 接口使用一个底�
 
 ## 使用静态 VTEP 连接两个二层网络 {#connect-two-layer-2-networks-with-static-vteps}
 
-This example extends an Ethernet segment between two routers. Each router has a routed underlay on `ether2` and a separate `bridge1` for the overlay. The configuration preserves the underlay's Layer 3 boundary while allowing hosts connected to the overlay bridges to communicate at Layer 2. VXLAN adds encapsulation overhead and does not provide encryption.
+本示例在两台路由器之间扩展一个以太网段。每台路由器在 `ether2` 上有一个路由型底层网络，并使用单独的 `bridge1` 承载叠加网络。该配置保留底层网络的第 3 层边界，同时允许连接到叠加网桥的主机在第 2 层通信。VXLAN 会增加封装开销，且不提供加密。
 
-Router1 uses `192.0.2.2` and `10.255.110.2`; Router2 uses `192.0.2.3` and `10.255.110.3`. The underlay addresses are on a connected subnet, so no additional static route is required. In a routed underlay, add routes to the remote VTEP addresses before configuring the tunnel.
+Router1 使用 `192.0.2.2` 和 `10.255.110.2`；Router2 使用 `192.0.2.3` 和 `10.255.110.3`。底层网络地址位于直连子网，因此无需额外的静态路由。在路由型底层网络中，请先添加通往远程 VTEP 地址的路由，再配置隧道。
 
 **Router1:**
 
@@ -49,11 +49,11 @@ Router1 uses `192.0.2.2` and `10.255.110.2`; Router2 uses `192.0.2.3` and `10.25
     remote-ip=192.0.2.2
 ```
 
-The `bridge` property adds the VXLAN interface to the bridge as a dynamic port. Add the Ethernet ports that face your Layer 2 hosts to the same bridge. Do not bridge those hosts only to the underlay Ethernet port: traffic between two physical underlay ports does not enter VXLAN.
+`bridge` 属性将 VXLAN 接口作为动态端口添加到网桥。将面向第 2 层主机的以太网端口添加到同一网桥。不要仅将这些主机桥接到底层以太网端口：两个物理底层端口之间的流量不会进入 VXLAN。
 
-Both endpoints must use the same VNI and UDP port. The default destination and listening port is 4789. Permit UDP traffic between the VTEP addresses in the underlay firewall.
+两个端点必须使用相同的 VNI 和 UDP 端口。默认的目标端口和监听端口为 4789。在底层防火墙中允许 VTEP 地址之间的 UDP 流量。
 
-Ping the remote overlay address to check the tunnel:
+Ping 远程 overlay 地址以检查隧道：
 
 ```ros
 /ping 10.255.110.3 count=3
@@ -68,7 +68,7 @@ Ping the remote overlay address to check the tunnel:
    max-rtt=870us 
 ```
 
-After traffic passes, `/interface/vxlan/fdb/print` maps the remote MAC address to its VTEP:
+流量通过后，`/interface/vxlan/fdb/print` 会将远端 MAC 地址映射到其 VTEP：
 
 ```text
 Columns: INTERFACE, REMOTE-IP, MAC-ADDRESS
@@ -76,11 +76,11 @@ Columns: INTERFACE, REMOTE-IP, MAC-ADDRESS
 0  vxlan110   192.0.2.3  56:9E:4C:61:01:68
 ```
 
-## Carry VLANs over VXLAN
+## 在 VXLAN 上承载 VLAN {#carry-vlans-over-vxlan}
 
-A VLAN ID and a VNI are independent identifiers. Bridge VLAN filtering determines which VLANs enter the VXLAN interface. An untagged service commonly uses a one-to-one VLAN-to-VNI mapping. A tagged VXLAN bridge port can carry multiple VLANs over one VNI.
+VLAN ID 与 VNI 是相互独立的标识符。网桥 VLAN 过滤决定哪些 VLAN 进入 VXLAN 接口。不带标签的服务通常采用 VLAN 到 VNI 的一对一映射。带标签的 VXLAN 网桥端口可通过一个 VNI 承载多个 VLAN。
 
-This example continues the preceding topology with untagged VLAN 10 and tagged VLAN 20 in one VNI. Router1 keeps underlay address `192.0.2.2/24` and Router2 keeps `192.0.2.3/24` on `ether2`. Add the following objects without reassigning the underlay addresses.
+本示例延续前文的拓扑，在同一个 VNI 中包含未打标签的 VLAN 10 和已打标签的 VLAN 20。Router1 和 Router2 在 `ether2` 上分别保留 underlay 地址 `192.0.2.2/24` 和 `192.0.2.3/24`。添加以下对象，同时不要重新分配 underlay 地址。
 
 **Router1:**
 
@@ -114,27 +114,27 @@ This example continues the preceding topology with untagged VLAN 10 and tagged V
     tagged=bridge-vlan,vxlan10070
 ```
 
-The PVID creates the untagged VLAN 10 membership for the bridge and VXLAN port. The explicit VLAN 20 entry makes the bridge interface and VXLAN port tagged members, allowing the router's local `vlan20` interface and the remote VTEP to exchange tagged frames. See [bridge VLAN configuration](/docs/bridging-and-switching/user-guides/bridge-vlan-table) for physical access and trunk port configuration.
+PVID 会为网桥和 VXLAN 端口创建 VLAN 10 的未打标签成员关系。显式的 VLAN 20 条目会使网桥接口和 VXLAN 端口成为带标签成员，从而允许路由器的本地 `vlan20` 接口与远端 VTEP 交换带标签的帧。有关物理接入端口和 trunk 端口的配置，请参阅[网桥 VLAN 配置](/docs/bridging-and-switching/user-guides/bridge-vlan-table)。
 
-Check both overlay subnets:
+检查两个 overlay 子网：
 
 ```ros
 /ping 10.255.70.3
 /ping 10.255.72.3
 ```
 
-## Forward unicast and BUM traffic
+## 转发单播和 BUM 流量 {#forward-unicast-and-bum-traffic}
 
-The VXLAN forwarding database (FDB) associates inner source MAC addresses with remote VTEP addresses. With `learning=yes`, received packets create these mappings dynamically. Later unicast frames can be sent only to the VTEP that owns the destination MAC. Set `learning=no` to suppress this learning. Static VTEP entries remain available for flooding and are not inbound access-control rules.
+VXLAN 转发数据库（FDB）将内部源 MAC 地址与远程 VTEP 地址关联。设置 `learning=yes` 时，收到的数据包会动态创建这些映射。之后，单播帧只能发送到拥有目标 MAC 的 VTEP。设置 `learning=no` 可禁止这种学习。静态 VTEP 表项仍可用于泛洪，并且不是入站访问控制规则。
 
-Broadcast, unknown-unicast and multicast (BUM) traffic needs replication:
+广播、未知单播和组播（BUM）流量需要复制：
 
-- **Unicast head-end replication** sends one copy to every static remote VTEP. This is the default when no multicast `group` is configured.
-- **Multicast underlay** sends BUM traffic to the configured multicast `group`. Set both `group` and `interface`; either property without the other is rejected.
+- **单播头端复制** 向每个静态远程 VTEP 发送一份副本。未配置组播 `group` 时，这是默认方式。
+- **组播底层网络** 将 BUM 流量发送到配置的组播 `group`。请同时设置 `group` 和 `interface`；仅设置其中一个属性会被拒绝。
 
-The `interface` property does two things. The router joins the group on that interface, and VXLAN sends the outer packets out through it, whatever the underlay route to the group points at. A loopback interface cannot carry those packets off the router, so an interface that reaches the multicast receivers is required even when `local-address` is a loopback address.
+`interface` 属性有两个作用。路由器在该接口上加入组，并且 VXLAN 通过该接口发送外层数据包，无论底层路由将该组指向何处。环回接口无法将这些数据包传出路由器，因此即使 `local-address` 是环回地址，也需要一个能到达组播接收方的接口。
 
-For example, this interface uses multicast group `239.255.10.30` on the underlay interface:
+例如，该接口在底层接口上使用组播组 `239.255.10.30`：
 
 ```ros
 /interface/vxlan/add name=vxlan10030 vni=10030 \
@@ -142,15 +142,15 @@ For example, this interface uses multicast group `239.255.10.30` on the underlay
     interface=ether2 bridge=bridge1
 ```
 
-Configure the same VNI, group and UDP port on the other VTEPs, with their own local addresses. Static VTEP entries are not required for multicast flooding. The router joins the group with IGMP or MLD. A routed multicast underlay also requires multicast routing, such as PIM, and sufficient `ttl`. The automatic TTL is 1 for multicast and 64 for unicast underlay packets.
+在其他 VTEP 上配置相同的 VNI、组和 UDP 端口，并使用各自的本地地址。组播泛洪不需要静态 VTEP 条目。路由器通过 IGMP 或 MLD 加入该组。路由式组播底层网络还需要组播路由（例如 PIM）以及足够的 `ttl`。自动 TTL 在组播时为 1，在单播底层数据包中为 64。
 
-A VXLAN interface does not maintain a separate multicast database for each remote VTEP. When an IGMP-snooping bridge forwards a group to a VXLAN port with multiple static VTEPs, VXLAN can replicate it to all of them. Use separate VXLAN interfaces when you need independent flooding domains.
+VXLAN 接口不会为每个远程 VTEP 维护单独的组播数据库。当启用 IGMP-snooping 的网桥将组转发到具有多个静态 VTEP 的 VXLAN 端口时，VXLAN 可以将其复制到所有这些 VTEP。需要独立的泛洪域时，请使用单独的 VXLAN 接口。
 
-The configured UDP `port` is the listening and destination port. RouterOS varies the outer source port from inner-packet fields to provide entropy for load balancing. Each VTEP must be able to reach the remote listening port. A NAT between VTEPs must maintain return mappings for the entropy-derived source ports and forward incoming traffic to the VTEP behind NAT; do not assume that the source port is also 4789.
+配置的 UDP `port` 是侦听端口，也是目的端口。RouterOS 会根据内层数据包字段改变外层源端口，为负载均衡提供熵。每个 VTEP 都必须能够访问远程侦听端口。VTEP 之间的 NAT 必须为由熵派生的源端口维护返回映射，并将传入流量转发到 NAT 后面的 VTEP；不要假设源端口也是 4789。
 
-## Check the overlay and troubleshoot failures
+## 检查 Overlay 并排查故障 {#check-the-overlay-and-troubleshoot-failures}
 
-Inspect the interface, static VTEPs and learned mappings after sending traffic:
+发送流量后，检查接口、静态 VTEP 和学习到的映射：
 
 ```ros
 /interface/vxlan/print detail
@@ -159,16 +159,16 @@ Inspect the interface, static VTEPs and learned mappings after sending traffic:
 /interface/bridge/host/print
 ```
 
-Work through the path in order:
+按顺序沿路径排查：
 
-1. **Check the underlay route.** Ping the remote VTEP address and confirm that the route uses the intended interface and routing table. Permit the configured UDP port and its return traffic through the underlay firewall.
-2. **Compare the VNI, UDP port and address family.** Both endpoints need the same VNI and port. Remote VTEPs opposite to the interface's `vteps-ip-version` are ignored. A VNI can be assigned to only one VXLAN interface on a router.
-3. **Check the overlay bridge.** The VXLAN interface, not the routed underlay port, belongs in the overlay bridge. For VLAN-filtering bridges, also check PVID and tagged or untagged membership.
-4. **Check learning.** An empty FDB is expected with `learning=no` or before traffic arrives. Static VTEP entries can still flood traffic when no FDB mapping exists.
-5. **Check packet sizes.** Test progressively smaller inner packets with DF set. Reduce the VXLAN MTU or increase the underlay MTU if large frames disappear.
-6. **Capture the underlay.** Compare VNI, UDP ports and inner Ethernet frames at both endpoints. A running interface and configured VTEP do not prove that packets arrive.
+1. **检查底层路由。** Ping 远程 VTEP 地址，并确认该路由使用预期的接口和路由表。允许已配置的 UDP 端口及其返回流量通过底层防火墙。
+2. **比较 VNI、UDP 端口和地址族。** 两个端点需要使用相同的 VNI 和端口。与接口的 `vteps-ip-version` 不一致的远程 VTEP 会被忽略。一个 VNI 只能分配给路由器上的一个 VXLAN 接口。
+3. **检查 Overlay 网桥。** Overlay 网桥中应包含 VXLAN 接口，而不是经过路由的底层端口。对于 VLAN 过滤网桥，还应检查 PVID 以及 tagged 或 untagged 成员关系。
+4. **检查学习功能。** 在 `learning=no` 时或流量到达之前，FDB 为空是预期现象。当不存在 FDB 映射时，静态 VTEP 条目仍可泛洪流量。
+5. **检查数据包大小。** 在设置 DF 的情况下，逐步减小内层数据包大小进行测试。如果大帧消失，请降低 VXLAN MTU 或增大底层 MTU。
+6. **抓取底层数据包。** 在两个端点比较 VNI、UDP 端口和内层以太网帧。接口处于运行状态且 VTEP 已配置，并不能证明数据包已到达。
 
-Start a UDP port 4789 capture on the underlay interface:
+在 underlay 接口上启动 UDP 端口 4789 抓包：
 
 ```ros
 /tool/sniffer/set filter-interface=ether2 filter-port=4789 \
@@ -176,52 +176,52 @@ Start a UDP port 4789 capture on the underlay interface:
 /tool/sniffer/start
 ```
 
-Generate overlay traffic, then stop the capture with `/tool/sniffer/stop`.
+生成 overlay 流量，然后使用 `/tool/sniffer/stop` 停止抓包。
 
-## Plan MTU and fragmentation
+## 规划 MTU 与分片 {#plan-mtu-and-fragmentation}
 
-The outer IP packet is larger than the inner IP packet:
+外层 IP 数据包大于内层 IP 数据包：
 
-| Underlay and inner tagging | Added bytes | Largest inner packet on a 1500-byte underlay |
+| 底层网络与内部标记 | 增加的字节数 | 1500 字节底层网络上的最大内部数据包 |
 | :-- | --: | --: |
-| IPv4, untagged | 50 bytes | 1450 bytes |
-| IPv4, one 802.1Q tag | 54 bytes | 1446 bytes |
-| IPv6, untagged | 70 bytes | 1430 bytes |
-| IPv6, one 802.1Q tag | 74 bytes | 1426 bytes |
+| IPv4，未打标签 | 50 字节 | 1450 字节 |
+| IPv4，一个 802.1Q 标签 | 54 字节 | 1446 字节 |
+| IPv6，未打标签 | 70 字节 | 1430 字节 |
+| IPv6，一个 802.1Q 标签 | 74 字节 | 1426 字节 |
 
-Carrying a 1500-byte untagged inner IP packet without fragmentation therefore requires an underlay IP MTU of at least 1550 bytes for IPv4 or 1570 bytes for IPv6. Add another 4 bytes for each 802.1Q tag. Increase the MTU along the entire underlay path, or reduce the VXLAN interface `mtu` to fit the existing path.
+因此，若要无分片地承载一个 1500 字节的未打标签内部 IP 数据包，IPv4 的底层 IP MTU 至少需要 1550 字节，IPv6 则至少需要 1570 字节。每个 802.1Q 标签再增加 4 字节。请增大整个底层路径上的 MTU，或减小 VXLAN 接口的 `mtu` 以适配现有路径。
 
-Without an associated multicast `interface`, the read-only `l2mtu` is 65535. When the associated interface exposes its own L2MTU, VXLAN subtracts 50 bytes for an IPv4 underlay or 70 bytes for IPv6. Reduce the VXLAN `mtu` if the default 1500 bytes does not fit the associated interface. The L2MTU does not prove that every hop in the underlay supports the required MTU.
+如果没有关联的多播 `interface`，只读的 `l2mtu` 为 65535。当关联接口提供自身的 L2MTU 时，VXLAN 会为 IPv4 底层网络减去 50 字节，为 IPv6 减去 70 字节。如果默认的 1500 字节无法适配关联接口，请减小 VXLAN 的 `mtu`。L2MTU 并不能证明底层网络中的每一跳都支持所需的 MTU。
 
-The `dont-fragment` property controls outer-packet fragmentation:
+`dont-fragment` 属性控制外层数据包的分片：
 
-- `disabled` clears DF on an IPv4 outer packet and permits fragmentation. It also permits IPv6 outer fragmentation.
-- `enabled` sets DF on an IPv4 outer packet and prevents fragmentation. Oversized payloads are dropped instead of being fragmented. IPv6 outer packets are not fragmented either.
-- `inherit` copies the inner IPv4 DF decision to the IPv4 outer packet. Non-IP inner traffic has no outer DF flag. Inner IPv6 traffic sets outer IPv4 DF. On an IPv6 underlay, `inherit` permits fragmentation like `disabled`.
-- `auto` uses `enabled` on devices with VXLAN hardware offload and `inherit` otherwise.
+- `disabled` 清除 IPv4 外层数据包上的 DF 并允许分片。它还会允许 IPv6 外层分片。
+- `enabled` 在 IPv4 外层数据包上设置 DF 并禁止分片。超长载荷会被丢弃，而不会进行分片。IPv6 外层数据包也不会分片。
+- `inherit` 将内层 IPv4 的 DF 决策复制到 IPv4 外层数据包。非 IP 内层流量没有外层 DF 标志。内层 IPv6 流量会设置外层 IPv4 的 DF。在 IPv6 底层网络上，`inherit` 与 `disabled` 一样允许分片。
+- `auto` 在支持 VXLAN 硬件卸载的设备上使用 `enabled`，否则使用 `inherit`。
 
-Prefer an MTU that avoids outer fragmentation. Besides adding processing overhead, fragmentation requires every fragment to reach the remote VTEP before it can decapsulate the inner frame.
+优先选择可避免外层分片的 MTU。分片除了会增加处理开销，还要求每个分片都到达远端 VTEP 后才能解封装内层帧。
 
-## Hardware offloading
+## 硬件卸载 {#hardware-offloading}
 
-Supported switch chips can offload VXLAN encapsulation and decapsulation when `hw=yes`. The `H` flag on VXLAN interfaces and VTEPs indicates hardware-offloaded entries. Consult the [L3HW device support matrix](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support) before designing for offload; a hardware-offloaded bridge port alone does not prove that the complete VXLAN path is offloaded.
+支持的交换芯片在 `hw=yes` 时可以卸载 VXLAN 封装和解封装。VXLAN 接口和 VTEP 上的 `H` 标志表示硬件卸载条目。在设计卸载方案前，请查阅 [L3HW 设备支持矩阵](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support)；仅一个硬件卸载的网桥端口并不能证明完整的 VXLAN 路径已卸载。
 
-The supported underlay is more restricted than software VXLAN:
+支持的底层网络比软件 VXLAN 受到更多限制：
 
-- Use a standalone routed Ethernet underlay. ECMP and bond, bridge or VLAN underlay interfaces are not supported.
-- Multicast underlay and IPv6 VTEP offload are not supported.
-- VXLAN-VRF offload is supported on switches that run the [switch-marvell package](/docs/getting-started/installation-and-upgrade/packages#extra-packages). On other switch chips, keep the underlay in `main` unless the device support matrix explicitly lists VXLAN-VRF support. The software `vtep-vrf` property does not imply hardware support.
+- 使用独立的路由式以太网底层网络。不支持 ECMP，也不支持 bond、bridge 或 VLAN 底层接口。
+- 不支持组播底层网络和 IPv6 VTEP 卸载。
+- 在运行 [switch-marvell 软件包](/docs/getting-started/installation-and-upgrade/packages#extra-packages) 的交换机上支持 VXLAN-VRF 卸载。在其他交换芯片上，除非设备支持矩阵明确列出 VXLAN-VRF 支持，否则请将底层网络保留在 `main` 中。软件 `vtep-vrf` 属性并不表示硬件支持。
 
-For the overlay, hardware supports static one-to-one untagged VLAN-to-VNI mappings and tagged VLAN-aware mappings within a VLAN-filtering bridge. The following restrictions apply:
+对于覆盖网络，硬件在 VLAN 过滤网桥内支持静态的一对一、无标记 VLAN 到 VNI 映射，以及带标记的 VLAN 感知映射。存在以下限制：
 
-- Routing between different VNIs is not supported.
-- VTEPs are isolated, with no configurable horizon between them.
-- MDB entries on VXLAN ports are not offloaded for IGMP snooping. Enabling snooping can restrict multicast forwarding between Ethernet and VXLAN.
-- Bridged VXLAN interfaces are not supported by MLAG.
+- 不支持在不同 VNI 之间进行路由。
+- VTEP 彼此隔离，之间没有可配置的 horizon。
+- VXLAN 端口上的 MDB 表项不会为 IGMP snooping 卸载。启用 snooping 可能会限制以太网与 VXLAN 之间的组播转发。
+- MLAG 不支持桥接的 VXLAN 接口。
 
-### Configure static VLAN-to-VNI mappings
+### 配置静态 VLAN 到 VNI 映射 {#configure-static-vlan-to-vni-mappings}
 
-This example uses a loopback VTEP address and a routed underlay. Router1 has loopback `192.0.2.1/32`, underlay `198.51.100.1/30`, and access ports in VLANs 10 and 20. Router2 uses `192.0.2.2/32` and `198.51.100.2/30`. Both endpoints have matching VNIs and access-port VLANs. The underlay MTU accommodates large encapsulated frames and must be supported along the whole path.
+本示例使用环回 VTEP 地址和路由式底层网络。Router1 具有环回地址 `192.0.2.1/32`、底层地址 `198.51.100.1/30`，以及位于 VLAN 10 和 VLAN 20 的接入端口。Router2 使用 `192.0.2.2/32` 和 `198.51.100.2/30`。两个端点具有匹配的 VNI 和接入端口 VLAN。底层 MTU 需容纳较大的封装帧，并且整条路径都必须支持该 MTU。
 
 ```ros
 /interface/bridge/add name=bridge1 vlan-filtering=yes
@@ -246,8 +246,8 @@ This example uses a loopback VTEP address and a routed underlay. Router1 has loo
 /interface/ethernet/switch/set 0 l3-hw-offloading=yes
 ```
 
-On Router2, mirror the configuration with local addresses `192.0.2.2` and `198.51.100.2/30`, remote VTEP `192.0.2.2` replaced by `192.0.2.1`, and the route to `192.0.2.1/32` through `198.51.100.1`.
+在 Router2 上，使用本地地址 `192.0.2.2` 和 `198.51.100.2/30` 镜像该配置：将远程 VTEP `192.0.2.2` 替换为 `192.0.2.1`，并通过 `198.51.100.1` 添加指向 `192.0.2.1/32` 的路由。
 
-Static routes are shown for brevity. OSPF or BGP can distribute the loopback VTEP addresses when the underlay meets the hardware restrictions.
+为简洁起见，此处仅显示静态路由。当底层网络满足硬件限制时，OSPF 或 BGP 可以分发环回 VTEP 地址。
 
-For all interface, VTEP and FDB properties, see the [VXLAN CLI reference](/docs/bridging-and-switching/vxlan).
+有关所有接口、VTEP 和 FDB 属性，请参阅 [VXLAN CLI 参考](/docs/bridging-and-switching/vxlan)。

@@ -1,22 +1,34 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T15:14:54.933Z",
- "finished_at": "2026-12-17T15:41:40.603Z",
+ "started_at": "2026-12-17T15:43:47.026Z",
+ "finished_at": "2026-12-17T16:10:30.481Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 495,
- "translated_blocks": 102,
- "translated_titles": 6,
+ "translated": 412,
+ "translated_blocks": 127,
+ "translated_titles": 3,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 102,
- "tm_reused": 393,
- "pages": 11,
- "block_errors": [],
+ "llm_translated": 127,
+ "tm_reused": 285,
+ "pages": 8,
+ "block_errors": [
+  {
+   "file": "docs/cli-reference/app/check-update.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## app/check-update **Syscap:** app **Package:** container **Type:** Command"
+  }
+ ],
  "policy_bilingual": {},
- "heading_untranslated": [],
+ "heading_untranslated": [
+  {
+   "file": "docs/cli-reference/app/check-update.md",
+   "heading": "## app/check-update",
+   "reason": "model-kept-english-after-retry"
+  }
+ ],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
@@ -25,9 +37,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2873,
+  "unchanged": 2879,
   "baselined": 0,
-  "created": 2036,
+  "created": 2030,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -39,18 +51,18 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 29579,
-  "titles": 665,
+  "blocks": 29363,
+  "titles": 664,
   "labels": 4,
-  "descriptions": 360,
-  "pages": 1902,
-  "units": 30608,
+  "descriptions": 358,
+  "pages": 1900,
+  "units": 30389,
   "bySection": {
    "docs": {
-    "blocks": 15600,
-    "titles": 259,
+    "blocks": 15384,
+    "titles": 258,
     "sidebar_labels": 0,
-    "descriptions": 356
+    "descriptions": 354
    },
    "docs-7.25": {
     "blocks": 303,
@@ -93,39 +105,23 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 23,
+    "blocks": 7,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash.md",
-    "blocks": 8,
-    "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark.md",
-    "blocks": 49,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "bridging-and-switching/vxlan.md",
-    "blocks": 45,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 274,
+    "blocks": 164,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15311,9 +15307,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 53207,
-  "completion": 67573,
-  "calls": 43
+  "prompt": 70699,
+  "completion": 118092,
+  "calls": 55
  },
  "model": "subq-savant-1.4-free",
  "error": null

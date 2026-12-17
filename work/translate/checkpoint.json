@@ -1,51 +1,48 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T151454Z-2f9582",
- "started_at": "2026-12-17T15:14:54.933Z",
- "started_ms": 1797520494933,
+ "run_id": "20261217T154347Z-11138a",
+ "started_at": "2026-12-17T15:43:47.026Z",
+ "started_ms": 1797522227026,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797521994933,
- "deadline": "2026-12-17T15:39:54.933Z",
+ "deadline_ms": 1797523727026,
+ "deadline": "2026-12-17T16:08:47.026Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T15:38:54.933Z",
- "stopped_ms": 1797521934933,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-17T16:07:47.025Z",
+ "stopped_ms": 1797523667025,
+ "elapsed_ms": 1439999,
+ "headroom_ms": 60001,
  "cursor": {
   "section": "docs",
-  "file_rel": "bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash.md",
-  "page_index": 11
+  "file_rel": "bridging-and-switching.md",
+  "page_index": 8
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f.md",
-  "docs/bridging-and-switching/user-guides/spanning-tree-protocol.md",
-  "docs/bridging-and-switching/user-guides/wireless-vlan-trunk.md",
-  "docs/bridging-and-switching/user-guides/wmm-and-vlan-priority.md",
-  "docs/bridging-and-switching/user-guides.md",
-  "docs/bridging-and-switching/vlan.md",
-  "docs/bridging-and-switching/user-guides/nvidia-dgx-spark.md",
+  "docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash.md",
   "docs/bridging-and-switching/vxlan.md",
-  "docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash.md"
+  "docs/authentication-authorization-accounting/radius.md",
+  "docs/cli-reference/app/check-update.md",
+  "docs/bridging-and-switching/user-guides/nvidia-dgx-spark.md",
+  "docs/bridging-and-switching.md"
  ],
- "completed_pages": 11,
+ "completed_pages": 8,
  "pending": {
-  "blocks": 29579,
-  "titles": 665,
+  "blocks": 29363,
+  "titles": 664,
   "labels": 4,
-  "descriptions": 360,
-  "pages": 1902,
-  "units": 30608,
+  "descriptions": 358,
+  "pages": 1900,
+  "units": 30389,
   "bySection": {
    "docs": {
-    "blocks": 15600,
-    "titles": 259,
+    "blocks": 15384,
+    "titles": 258,
     "sidebar_labels": 0,
-    "descriptions": 356
+    "descriptions": 354
    },
    "docs-7.25": {
     "blocks": 303,
@@ -88,39 +85,23 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 23,
+    "blocks": 7,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash.md",
-    "blocks": 8,
-    "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark.md",
-    "blocks": 49,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "bridging-and-switching/vxlan.md",
-    "blocks": 45,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 274,
+    "blocks": 164,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15306,26 +15287,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1105,
-  "shard_entries": 32658,
-  "merged_entries": 32341
+  "shard_files": 1109,
+  "shard_entries": 32865,
+  "merged_entries": 32546
  },
  "counts": {
-  "translated": 495,
-  "llm_translated": 102,
-  "tm_reused": 393,
-  "titles": 6,
+  "translated": 412,
+  "llm_translated": 127,
+  "tm_reused": 285,
+  "titles": 3,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T144616Z-98f99d",
+  "run_id": "20261217T151454Z-2f9582",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T14:46:16.128Z",
-  "finished_at": "2026-12-17T15:10:16.128Z",
+  "started_at": "2026-12-17T15:14:54.933Z",
+  "finished_at": "2026-12-17T15:38:54.933Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1000,
-  "tm_merged_entries": 32051
+  "translated": 495,
+  "tm_merged_entries": 32341
  }
 }

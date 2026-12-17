@@ -9,7 +9,7 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T13:42:36.384Z"
+translated_at: "2026-12-17T15:43:46.266Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -514,90 +514,90 @@ RadSec 通过 TLS 在 TCP 端口 2083 上承载 RADIUS。当路由器与服务�
 
 ### Access-Request
 
-- **Service-Type** - `Framed` for PPP, DHCP, Dot1X and IPsec; `Login` for router login and HotSpot.
-- **Framed-Protocol** - `PPP` (PPP only).
-- **NAS-Identifier** - Identity of the router.
-- **NAS-IP-Address** - Address of the router: the source address of the request. With an IPv6 server, NAS-IPv6-Address is sent.
-- **NAS-Port** - Port number of the session on the router. Dot1X server - index of the interface on which the server runs, the same value as IF-MIB::ifIndex.
-- **Acct-Session-Id** - Session ID, eight hexadecimal digits. The first two digits depend on the service. The next digit is incremented on each reboot, and the last digits on each new session, so an ID is not repeated for 1 million connections of one service after a boot. If the server gets a Start message for a new session while it still keeps an older session open, the Stop message of the older session was lost: the server must close the old session and start the new one.
-- **NAS-Port-Type** - Async PPP and SSTP - `Async`; PPTP, L2TP and IPsec - `Virtual`; PPPoE, DHCP and Dot1X - `Ethernet`; ISDN - `ISDN Sync`; HotSpot - `Ethernet`, `Cable` or `Wireless-802.11`, as set in `nas-port-type` of the HotSpot server profile.
-- **Calling-Station-Id** - PPPoE and HotSpot - MAC address of the client in capital letters; PPTP, L2TP, SSTP and IPsec - public IP address of the client; router login - IP address of the client; DHCP - client ID of the device; Dot1X - MAC address of the device, written with dashes.
-- **Called-Station-Id** - PPPoE - service name; PPTP, L2TP, SSTP and IPsec - IP address of the server; HotSpot - name of the HotSpot server; DHCP - name of the DHCP server; Dot1X - MAC address of the port of the router, written with dashes.
-- **NAS-Port-Id** - Async PPP - serial port name; PPPoE, DHCP and Dot1X - name of the interface on which the server runs; HotSpot - name of the physical HotSpot interface (if bridged, the bridge port name); not present for ISDN, PPTP, L2TP and SSTP.
-- **Framed-IP-Address** - IP address of the HotSpot client after Universal Client translation.
-- **Mikrotik-Host-IP** - IP address of the HotSpot client before Universal Client translation (the original IP address of the client).
-- **User-Name** - Login name of the client. For DHCP and Dot1X MAC authentication, the MAC address of the device, by default in capital letters.
-- **Framed-MTU** - 1400 (Dot1X and IPsec).
-- **EAP-Message** - EAP packet of the client (Dot1X and IPsec).
-- **MS-CHAP-Domain** - Domain of the user name, if present.
-- **Mikrotik-Realm** - Value of `realm` of the entry. Without `realm`, the same value as MS-CHAP-Domain.
-- **WISPr-Location-ID** - Value of `radius-location-id` of the HotSpot server profile.
-- **WISPr-Location-Name** - Value of `radius-location-name` of the HotSpot server profile.
-- **WISPr-Logoff-URL** - Full link to the HotSpot logout page.
-- **Message-Authenticator** - Signature of the request.
+- **Service-Type** - PPP、DHCP、Dot1X 和 IPsec 为 `Framed`；路由器登录和 HotSpot 为 `Login`。
+- **Framed-Protocol** - `PPP`（仅 PPP）。
+- **NAS-Identifier** - 路由器的 identity。
+- **NAS-IP-Address** - 路由器的地址：请求的源地址。使用 IPv6 服务器时，发送 NAS-IPv6-Address。
+- **NAS-Port** - 路由器上会话的端口号。Dot1X 服务器 - 服务器所运行接口的索引，与 IF-MIB::ifIndex 的值相同。
+- **Acct-Session-Id** - 会话 ID，8 位十六进制数字。前两位取决于服务类型。下一位在每次重启时递增，最后几位在每次新会话时递增，因此一次启动后，同一服务的 100 万个连接内 ID 不会重复。如果服务器在仍保留较旧会话时收到新会话的 Start 消息，说明较旧会话的 Stop 消息已丢失：服务器必须关闭旧会话并启动新会话。
+- **NAS-Port-Type** - Async PPP 和 SSTP - `Async`；PPTP、L2TP 和 IPsec - `Virtual`；PPPoE、DHCP 和 Dot1X - `Ethernet`；ISDN - `ISDN Sync`；HotSpot - `Ethernet`、`Cable` 或 `Wireless-802.11`，取决于 HotSpot 服务器配置文件中的 `nas-port-type`。
+- **Calling-Station-Id** - PPPoE 和 HotSpot - 客户端的 MAC 地址，使用大写字母；PPTP、L2TP、SSTP 和 IPsec - 客户端的公网 IP 地址；路由器登录 - 客户端的 IP 地址；DHCP - 设备的客户端 ID；Dot1X - 设备的 MAC 地址，以连字符分隔。
+- **Called-Station-Id** - PPPoE - 服务名称；PPTP、L2TP、SSTP 和 IPsec - 服务器的 IP 地址；HotSpot - HotSpot 服务器的名称；DHCP - DHCP 服务器的名称；Dot1X - 路由器端口的 MAC 地址，以连字符分隔。
+- **NAS-Port-Id** - Async PPP - 串口名称；PPPoE、DHCP 和 Dot1X - 服务器所运行接口的名称；HotSpot - 物理 HotSpot 接口的名称（如果已桥接，则为网桥端口名称）；ISDN、PPTP、L2TP 和 SSTP 没有该属性。
+- **Framed-IP-Address** - Universal Client 转换后 HotSpot 客户端的 IP 地址。
+- **Mikrotik-Host-IP** - Universal Client 转换前 HotSpot 客户端的 IP 地址（客户端的原始 IP 地址）。
+- **User-Name** - 客户端的登录名。对于 DHCP 和 Dot1X MAC 认证，为设备的 MAC 地址，默认使用大写字母。
+- **Framed-MTU** - 1400（Dot1X 和 IPsec）。
+- **EAP-Message** - 客户端的 EAP 数据包（Dot1X 和 IPsec）。
+- **MS-CHAP-Domain** - 用户名中的域（如果存在）。
+- **Mikrotik-Realm** - 条目的 `realm` 值。没有 `realm` 时，与 MS-CHAP-Domain 的值相同。
+- **WISPr-Location-ID** - HotSpot 服务器配置文件中 `radius-location-id` 的值。
+- **WISPr-Location-Name** - HotSpot 服务器配置文件中 `radius-location-name` 的值。
+- **WISPr-Logoff-URL** - HotSpot 注销页面的完整链接。
+- **Message-Authenticator** - 请求的签名。
 
-The password attributes depend on the authentication method. Router login uses MS-CHAPv2. HotSpot uses CHAP by default, PAP if unencrypted passwords are enabled, and cannot use MS-CHAP. DHCP and Dot1X MAC authentication send an empty User-Password by default. Dot1X and IPsec carry the EAP method of the client in EAP-Message.
+密码属性取决于认证方式。路由器登录使用 MS-CHAPv2。HotSpot 默认使用 CHAP，如果启用了未加密密码则使用 PAP，且不能使用 MS-CHAP。DHCP 和 Dot1X MAC 认证默认发送空的 User-Password。Dot1X 和 IPsec 在 EAP-Message 中携带客户端的 EAP 方法。
 
-- **User-Password** - Encrypted password (PAP).
-- **CHAP-Password**, **CHAP-Challenge** - Encrypted password and challenge (CHAP).
-- **MS-CHAP-Response**, **MS-CHAP-Challenge** - Encrypted password and challenge (MS-CHAPv1).
-- **MS-CHAP2-Response**, **MS-CHAP-Challenge** - Encrypted password and challenge (MS-CHAPv2).
+- **User-Password** - 加密的密码（PAP）。
+- **CHAP-Password**、**CHAP-Challenge** - 加密的密码和质询（CHAP）。
+- **MS-CHAP-Response**、**MS-CHAP-Challenge** - 加密的密码和质询（MS-CHAPv1）。
+- **MS-CHAP2-Response**、**MS-CHAP-Challenge** - 加密的密码和质询（MS-CHAPv2）。
 
 ### Access-Accept
 
-- **Framed-IP-Address** - IP address of the client. For PPP, if the address belongs to the 127.0.0.0/8 or 224.0.0.0/3 networks, the address comes from the pool of the profile. If Framed-IP-Address is sent, Framed-Pool is ignored. For IPsec, the address given to the client by mode config.
-- **Framed-IP-Netmask** - Netmask of the client. PPP - together with Framed-IP-Address, adds a route to the network of the address through the client; HotSpot - ignored.
-- **Framed-Pool** - Name of the IP pool on the router that gives the address of the client.
-- **Framed-IPv6-Prefix** - IPv6 prefix that the router advertises to the PPP client.
-- **Framed-IPv6-Pool** - Name of the IPv6 pool on the router that gives the prefix advertised to the PPP client.
-- **Delegated-IPv6-Prefix** - IPv6 prefix that the router delegates to the PPP client with DHCPv6.
-- **Mikrotik-Delegated-IPv6-Pool** - Name of the IPv6 pool on the router that gives the delegated prefix.
-- **Idle-Timeout** - Overrides `idle-timeout` of the service.
-- **Session-Timeout** - Overrides `session-timeout` of the service. For DHCP, the lease time.
-- **Port-Limit** - Maximal number of simultaneous connections with the same user name (overrides `shared-users` of the HotSpot user profile).
-- **Class** - Cookie. The router includes it unchanged in the accounting requests of the session.
-- **Framed-Route** - Route to add on the router. The format is specified in RFC 2865 (chapter 5.22). Can be sent several times.
-- **Filter-Id** - Name of a firewall filter chain. For PPP, the router adds dynamic rules to the `ppp` chain that jump to this chain for the packets from and to the client. For HotSpot, the rules are added to the `hotspot` chain. Jump rules from the `forward` chain to the `ppp` or `hotspot` chain must exist. The suffix `.in` or `.out` after the name adds the rule only for incoming or only for outgoing traffic. If Filter-Id is sent several times, only the last ones for incoming and outgoing are used.
-- **Mikrotik-Mark-Id** - Packet mark (HotSpot only). The router adds dynamic rules to the `hotspot` chain of the firewall mangle that mark the packets from and to the client. The suffix `.in` or `.out` adds the rule only for incoming or only for outgoing traffic. If the attribute is sent several times, only the last ones for incoming and outgoing are used.
-- **Mikrotik-Address-List** - Name of a firewall address list. The router adds the address of the client to the list while the session or the lease is active.
-- **Mikrotik-DHCP-Option-Set** - Name of a DHCP option set on the router that is sent to the device (DHCP only).
-- **Acct-Interim-Interval** - Interval of the Interim-Update accounting requests in seconds. PPP - if 0, the interval of `/ppp/aaa` is used. HotSpot - only respected if `radius-interim-update=received` in the HotSpot server profile.
-- **MS-MPPE-Encryption-Policy** - `require-encryption` property (PPP only).
-- **MS-MPPE-Encryption-Types** - `use-encryption` property. A non-zero value means to use encryption (PPP only).
-- **Ascend-Data-Rate** - Data rate limit. If the attribute is sent two times, the first limits the transmit rate and the second the receive rate. If it is sent together with Ascend-Xmit-Rate, it sets the receive rate. 0 means unlimited. Ignored if Mikrotik-Rate-Limit is present.
-- **Ascend-Xmit-Rate** - Transmit rate limit. 0 means unlimited. Ignored if Mikrotik-Rate-Limit is present.
-- **MS-CHAP2-Success** - Authentication response if MS-CHAPv2 was used.
-- **MS-MPPE-Send-Key**, **MS-MPPE-Recv-Key** - Encryption keys for encrypted PPP, sent by the server only if MS-CHAPv2 was used (PPP only).
-- **Ascend-Client-Gateway** - Client gateway for the DHCP-pool HotSpot login method (HotSpot only).
-- **Mikrotik-Recv-Limit** - Total receive limit in bytes for the client.
-- **Mikrotik-Recv-Limit-Gigawords** - Upper 32 bits of the receive limit (bits 32..63, when bits 0..31 are sent in Mikrotik-Recv-Limit).
-- **Mikrotik-Xmit-Limit** - Total transmit limit in bytes for the client.
-- **Mikrotik-Xmit-Limit-Gigawords** - Upper 32 bits of the transmit limit (bits 32..63, when bits 0..31 are sent in Mikrotik-Xmit-Limit).
-- **Mikrotik-Total-Limit** - Limit in bytes for the received and transmitted traffic together (HotSpot).
-- **Mikrotik-Wireless-Forward** - Does not forward the frames of the client back to the wireless infrastructure if this attribute is set to "0" (wireless only).
-- **Mikrotik-Wireless-Skip-Dot1x** - Disables 802.1x authentication for the wireless client if set to a non-zero value (wireless only).
-- **Mikrotik-Wireless-Enc-Algo** - WEP encryption algorithm: 0 - no encryption, 1 - 40-bit WEP, 2 - 104-bit WEP (wireless only).
-- **Mikrotik-Wireless-Enc-Key** - WEP encryption key for the client (wireless only).
-- **Mikrotik-Wireless-VLANID** - VLAN ID for the client (wireless only).
-- **Mikrotik-Wireless-VLANIDtype** - VLAN ID type for the client: 0 - 802.1q tag, 1 - 802.1ad tag (wireless only).
-- **Mikrotik-Switching-Filter** - Dynamic switch rules for a client that the [Dot1X](/docs/authentication-authorization-accounting/dot1x) server authenticates.
-- **Tunnel-Type**, **Tunnel-Medium-Type**, **Tunnel-Private-Group-ID** - VLAN of a client that the [Dot1X](/docs/authentication-authorization-accounting/dot1x) server authenticates.
-- **Mikrotik-Rate-Limit** - Data rate limit for the client. See Rate limit format.
-- **Mikrotik-Group** - Router login - name of the user group; HotSpot - name of the HotSpot user profile; PPP - name of the PPP profile.
-- **Mikrotik-Advertise-URL** - URL of the page with advertisements that is displayed to HotSpot clients. If this attribute is sent, advertisements are enabled, including the transparent proxy, even if they are disabled in the user profile. The server can send the attribute several times; the URLs are used in turn.
-- **Mikrotik-Advertise-Interval** - Time between two advertisements. The server can send the attribute several times. The values are used one by one for each successful advertisement, and the last value is used when the end of the list is reached.
-- **WISPr-Redirection-URL** - URL to which HotSpot clients are redirected after a successful login.
-- **WISPr-Bandwidth-Min-Up** - Minimal data rate (CIR) for the upload of the HotSpot client.
-- **WISPr-Bandwidth-Min-Down** - Minimal data rate (CIR) for the download of the HotSpot client.
-- **WISPr-Bandwidth-Max-Up** - Maximal data rate (MIR) for the upload of the HotSpot client.
-- **WISPr-Bandwidth-Max-Down** - Maximal data rate (MIR) for the download of the HotSpot client.
-- **WISPr-Session-Terminate-Time** - Time when the user is disconnected, in the form "YYYY-MM-DDThh:mm:ssTZD": Y - year; M - month; D - day; T - separator between date and time; h - hour (24-hour format); m - minute; s - second; TZD - time zone as "+hh:mm", "+hhmm", "-hh:mm" or "-hhmm".
+- **Framed-IP-Address** - 客户端的 IP 地址。对于 PPP，如果该地址属于 127.0.0.0/8 或 224.0.0.0/3 网络，则地址来自配置文件的地址池。如果发送了 Framed-IP-Address，则忽略 Framed-Pool。对于 IPsec，为 mode config 分配给客户端的地址。
+- **Framed-IP-Netmask** - 客户端的子网掩码。PPP - 与 Framed-IP-Address 一起，添加一条经客户端到达该地址所在网络的路由；HotSpot - 忽略。
+- **Framed-Pool** - 路由器上为客户端分配地址的 IP 地址池名称。
+- **Framed-IPv6-Prefix** - 路由器向 PPP 客户端通告的 IPv6 前缀。
+- **Framed-IPv6-Pool** - 路由器上提供向 PPP 客户端通告的前缀的 IPv6 地址池名称。
+- **Delegated-IPv6-Prefix** - 路由器通过 DHCPv6 委派给 PPP 客户端的 IPv6 前缀。
+- **Mikrotik-Delegated-IPv6-Pool** - 路由器上提供委派前缀的 IPv6 地址池名称。
+- **Idle-Timeout** - 覆盖服务的 `idle-timeout`。
+- **Session-Timeout** - 覆盖服务的 `session-timeout`。对于 DHCP，为租约时间。
+- **Port-Limit** - 同一用户名的最大并发连接数（覆盖 HotSpot 用户配置文件的 `shared-users`）。
+- **Class** - Cookie。路由器在会话的计费请求中原样包含该值。
+- **Framed-Route** - 要在路由器上添加的路由。格式在 RFC 2865（第 5.22 章）中规定。可以多次发送。
+- **Filter-Id** - 防火墙过滤链的名称。对于 PPP，路由器在 `ppp` 链中添加动态规则，对来自和发往客户端的数据包跳转到此链。对于 HotSpot，规则添加到 `hotspot` 链。必须存在从 `forward` 链跳转到 `ppp` 或 `hotspot` 链的规则。名称后的后缀 `.in` 或 `.out` 使规则仅适用于入站或仅出站流量。如果多次发送 Filter-Id，则仅使用最后一条入站规则和最后一条出站规则。
+- **Mikrotik-Mark-Id** - 数据包标记（仅 HotSpot）。路由器在防火墙 mangle 的 `hotspot` 链中添加动态规则，标记来自和发往客户端的数据包。后缀 `.in` 或 `.out` 使规则仅适用于入站或仅出站流量。如果多次发送该属性，则仅使用最后一条入站规则和最后一条出站规则。
+- **Mikrotik-Address-List** - 防火墙地址列表的名称。在会话或租约有效期间，路由器将客户端的地址添加到该列表。
+- **Mikrotik-DHCP-Option-Set** - 路由器上发送给设备的 DHCP 选项集名称（仅 DHCP）。
+- **Acct-Interim-Interval** - Interim-Update 计费请求的间隔，单位为秒。PPP - 如果为 0，则使用 `/ppp/aaa` 的间隔。HotSpot - 仅当 HotSpot 服务器配置文件中 `radius-interim-update=received` 时生效。
+- **MS-MPPE-Encryption-Policy** - `require-encryption` 属性（仅 PPP）。
+- **MS-MPPE-Encryption-Types** - `use-encryption` 属性。非零值表示使用加密（仅 PPP）。
+- **Ascend-Data-Rate** - 数据速率限制。如果该属性发送两次，第一个限制发送速率，第二个限制接收速率。如果与 Ascend-Xmit-Rate 一起发送，则设置接收速率。0 表示不限制。如果存在 Mikrotik-Rate-Limit，则忽略。
+- **Ascend-Xmit-Rate** - 发送速率限制。0 表示不限制。如果存在 Mikrotik-Rate-Limit，则忽略。
+- **MS-CHAP2-Success** - 使用 MS-CHAPv2 时的认证响应。
+- **MS-MPPE-Send-Key**、**MS-MPPE-Recv-Key** - 用于加密 PPP 的加密密钥，仅在使用了 MS-CHAPv2 时由服务器发送（仅 PPP）。
+- **Ascend-Client-Gateway** - DHCP-pool HotSpot 登录方式的客户端网关（仅 HotSpot）。
+- **Mikrotik-Recv-Limit** - 客户端的总接收限制，单位为字节。
+- **Mikrotik-Recv-Limit-Gigawords** - 接收限制的高 32 位（第 32..63 位，当第 0..31 位在 Mikrotik-Recv-Limit 中发送时）。
+- **Mikrotik-Xmit-Limit** - 客户端的总发送限制，单位为字节。
+- **Mikrotik-Xmit-Limit-Gigawords** - 发送限制的高 32 位（第 32..63 位，当第 0..31 位在 Mikrotik-Xmit-Limit 中发送时）。
+- **Mikrotik-Total-Limit** - 接收和发送流量合计的限制，单位为字节（HotSpot）。
+- **Mikrotik-Wireless-Forward** - 如果该属性设置为“0”，则不将客户端的帧转发回无线基础设施（仅无线）。
+- **Mikrotik-Wireless-Skip-Dot1x** - 如果设置为非零值，则对无线客户端禁用 802.1x 认证（仅无线）。
+- **Mikrotik-Wireless-Enc-Algo** - WEP 加密算法：0 - 不加密，1 - 40 位 WEP，2 - 104 位 WEP（仅无线）。
+- **Mikrotik-Wireless-Enc-Key** - 客户端的 WEP 加密密钥（仅无线）。
+- **Mikrotik-Wireless-VLANID** - 客户端的 VLAN ID（仅无线）。
+- **Mikrotik-Wireless-VLANIDtype** - 客户端的 VLAN ID 类型：0 - 802.1q 标签，1 - 802.1ad 标签（仅无线）。
+- **Mikrotik-Switching-Filter** - 由 [Dot1X](/docs/authentication-authorization-accounting/dot1x) 服务器认证的客户端的动态交换规则。
+- **Tunnel-Type**、**Tunnel-Medium-Type**、**Tunnel-Private-Group-ID** - 由 [Dot1X](/docs/authentication-authorization-accounting/dot1x) 服务器认证的客户端的 VLAN。
+- **Mikrotik-Rate-Limit** - 客户端的数据速率限制。参见速率限制格式。
+- **Mikrotik-Group** - 路由器登录 - 用户组的名称；HotSpot - HotSpot 用户配置文件的名称；PPP - PPP 配置文件的名称。
+- **Mikrotik-Advertise-URL** - 向 HotSpot 客户端显示的广告页面的 URL。如果发送了该属性，则启用广告（包括透明代理），即使在用户配置文件中已禁用。服务器可以多次发送该属性；URL 依次轮流使用。
+- **Mikrotik-Advertise-Interval** - 两次广告之间的时间。服务器可以多次发送该属性。值按顺序用于每次成功的广告，到达列表末尾时使用最后一个值。
+- **WISPr-Redirection-URL** - 登录成功后 HotSpot 客户端被重定向到的 URL。
+- **WISPr-Bandwidth-Min-Up** - HotSpot 客户端上传的最小数据速率（CIR）。
+- **WISPr-Bandwidth-Min-Down** - HotSpot 客户端下载的最小数据速率（CIR）。
+- **WISPr-Bandwidth-Max-Up** - HotSpot 客户端上传的最大数据速率（MIR）。
+- **WISPr-Bandwidth-Max-Down** - HotSpot 客户端下载的最大数据速率（MIR）。
+- **WISPr-Session-Terminate-Time** - 用户断开连接的时间，格式为“YYYY-MM-DDThh:mm:ssTZD”：Y - 年；M - 月；D - 日；T - 日期与时间之间的分隔符；h - 小时（24 小时制）；m - 分钟；s - 秒；TZD - 时区，形式为“+hh:mm”、“+hhmm”、“-hh:mm”或“-hhmm”。
 
-Mikrotik-Rate-Limit takes precedence over the other ways to set the data rate. The Ascend attributes come second and the WISPr attributes last.
+Mikrotik-Rate-Limit 优先于其他设置数据速率的方式。Ascend 属性次之，WISPr 属性最后。
 
-### Rate limit format
+### 速率限制格式 {#rate-limit-format}
 
-The format of Mikrotik-Rate-Limit is:
+Mikrotik-Rate-Limit 的格式如下：
 
 ```text
 rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate]
@@ -605,13 +605,13 @@ rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate]
 [rx-burst-time[/tx-burst-time] [priority [rx-rate-min[/tx-rate-min]]]]]]
 ```
 
-The value is one line with spaces between the fields. The rates are from the point of view of the router: `rx` is the upload of the client and `tx` the download. All rates are numbers with an optional `k` (1 000) or `M` (1 000 000).
+该值为一行，字段之间用空格分隔。速率以路由器为视角：`rx` 表示客户端的上传，`tx` 表示下载。所有速率均为数字，可带可选后缀 `k`（1 000）或 `M`（1 000 000）。
 
-- If `tx-rate` is not set, it is the same as `rx-rate`. The same applies to the burst rate, the burst threshold and the burst time.
-- If the burst thresholds are not set but a burst rate is, `rx-rate` and `tx-rate` are the burst thresholds.
-- If the burst times are not set, they are 1 second.
-- `priority` is 1 to 8, where 1 is the highest priority.
-- If `rx-rate-min` and `tx-rate-min` are not set, they are the same as `rx-rate` and `tx-rate`. They cannot be higher than `rx-rate` and `tx-rate`.
+- 如果未设置 `tx-rate`，则它与 `rx-rate` 相同。突发速率、突发阈值和突发时间也是如此。
+- 如果未设置突发阈值但设置了突发速率，则 `rx-rate` 和 `tx-rate` 即为突发阈值。
+- 如果未设置突发时间，则默认为 1 秒。
+- `priority` 为 1 到 8，其中 1 为最高优先级。
+- 如果未设置 `rx-rate-min` 和 `tx-rate-min`，则它们与 `rx-rate` 和 `tx-rate` 相同。它们的值不能高于 `rx-rate` 和 `tx-rate`。
 
 Examples:
 
@@ -622,30 +622,30 @@ Examples:
 
 ### Accounting-Request
 
-An accounting request has the attributes of the Access-Request, without the password attributes and the Message-Authenticator, and these:
+计费请求包含 Access-Request 的属性（不含密码属性和 Message-Authenticator），以及以下属性：
 
-- **Acct-Status-Type** - Start, Stop, or Interim-Update.
-- **Acct-Authentic** - Whether RADIUS or the router authenticated the session.
-- **Class** - Cookie of the server, as received in the Access-Accept.
-- **Acct-Delay-Time** - How long the router has tried to send this request.
-- **Event-Timestamp** - Time of the event.
-- **Framed-IP-Address** - Address of the client.
+- **Acct-Status-Type** - Start、Stop 或 Interim-Update。
+- **Acct-Authentic** - 会话是由 RADIUS 还是由路由器认证的。
+- **Class** - 服务器的 Cookie，即 Access-Accept 中收到的内容。
+- **Acct-Delay-Time** - 路由器尝试发送此请求所持续的时间。
+- **Event-Timestamp** - 事件发生的时间。
+- **Framed-IP-Address** - 客户端的地址。
 
-Stop and Interim-Update requests also have:
+Stop 和 Interim-Update 请求还包含：
 
-- **Acct-Session-Time** - Connection uptime in seconds.
-- **Acct-Input-Octets** - Bytes received from the client: the upload of the client.
-- **Acct-Input-Gigawords** - Upper 32 bits of the bytes received from the client (bits 32..63, when bits 0..31 are sent in Acct-Input-Octets).
-- **Acct-Input-Packets** - Number of packets received from the client.
-- **Acct-Output-Octets** - Bytes sent to the client: the download of the client.
-- **Acct-Output-Gigawords** - Upper 32 bits of the bytes sent to the client (bits 32..63, when bits 0..31 are sent in Acct-Output-Octets).
-- **Acct-Output-Packets** - Number of packets sent to the client.
+- **Acct-Session-Time** - 连接在线时长（秒）。
+- **Acct-Input-Octets** - 从客户端接收的字节数：客户端的上传量。
+- **Acct-Input-Gigawords** - 从客户端接收字节数的高 32 位（第 32..63 位，当第 0..31 位通过 Acct-Input-Octets 发送时）。
+- **Acct-Input-Packets** - 从客户端接收的数据包数。
+- **Acct-Output-Octets** - 发送到客户端的字节数：客户端的下载量。
+- **Acct-Output-Gigawords** - 发送到客户端字节数的高 32 位（第 32..63 位，当第 0..31 位通过 Acct-Output-Octets 发送时）。
+- **Acct-Output-Packets** - 发送到客户端的数据包数。
 
-Stop requests also have:
+Stop 请求还包含：
 
-- **Acct-Terminate-Cause** - Cause of the session end (see RFC 2866, chapter 5.10).
+- **Acct-Terminate-Cause** - 会话结束的原因（参见 RFC 2866 第 5.10 章）。
 
-### Change of Authorization
+### 授权变更 {#change-of-authorization}
 
 A CoA request can change these attributes of a running session:
 
