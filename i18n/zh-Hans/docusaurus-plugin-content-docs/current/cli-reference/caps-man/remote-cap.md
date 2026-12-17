@@ -1,0 +1,34 @@
+---
+sidebar_key: "cli-reference/caps-man/remote-cap"
+title: "remote-cap"
+source: https://manual.mikrotik.com/docs/cli-reference/caps-man/remote-cap
+captured_at: '2026-12-16T13:58:28.995Z'
+translated_at: "2026-12-17T17:12:47.308Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## caps-man/remote-cap
+**软件包：** wireless-rep
+**类型：** 目录
+
+已连接到此 CAPsMAN 的 CAP。
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="state" typ="string">State of the connection; `Run` for a connected CAP.</ArgTableRow>
+<ArgTableRow arg="name" typ="string">Identifier of the CAP: the common name of its certificate, or its base MAC address in brackets without a certificate.</ArgTableRow>
+<ArgTableRow arg="radios" typ="num">Number of radios of the CAP.</ArgTableRow>
+<ArgTableRow arg="address" typ="super { address: alt { ip-address: ip6Addr
+, mac-address: macAddr
+ }
+, [port] /num
+ }">Address and port the CAP connected from.</ArgTableRow>
+<ArgTableRow arg="board" typ="string">Model of the CAP.</ArgTableRow>
+<ArgTableRow arg="serial" typ="string">Serial number of the CAP.</ArgTableRow>
+<ArgTableRow arg="base-mac" typ="string">Base MAC address of the CAP.</ArgTableRow>
+<ArgTableRow arg="version" typ="string">RouterOS version of the CAP.</ArgTableRow>
+<ArgTableRow arg="identity" typ="string">System identity of the CAP.</ArgTableRow>
+</ArgTable>

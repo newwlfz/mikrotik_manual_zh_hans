@@ -7,7 +7,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T16:41:35.670Z"
+translated_at: "2026-12-17T17:12:47.308Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -961,48 +961,33 @@ add address=40.0.0.1/24 interface=VLAN400
 /interface/bridge/set bridge1 frame-types=admit-only-vlan-tagged
 ```
 
-Traffic can be routed with L3 HW offloading on certain devices. See more details on [L3 Hardware Offloading](/docs/bridging-and-switching/l3-hardware-offloading).
+在特定设备上，可以通过 L3 硬件卸载来转发流量。更多详情请参阅 [L3 Hardware Offloading](/docs/bridging-and-switching/l3-hardware-offloading)。
 
-### Management access configuration
+### 管理访问配置 {#management-access-configuration}
 
-There are multiple ways to set up management access on a device that uses bridge VLAN filtering. Below are some of the most popular approaches to properly enable access to a router/switch. Start by creating a bridge without VLAN filtering enabled:
+在使用网桥 VLAN 过滤的设备上，有多种方式可以设置管理访问。以下是一些最常用的方法，用于正确启用对路由器/交换机的访问。首先创建一个未启用 VLAN 过滤的网桥：
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-#### Untagged Access Without VLAN Filtering
+#### 无 VLAN 过滤的未标记访问 {#untagged-access-without-vlan-filtering}
 
-In cases where VLAN filtering is not enabled on the bridge and management access via untagged traffic is required, the configuration is straightforward. The only necessary step is to assign an IP address directly to the bridge interface itself. Since the bridge operates at Layer 2 without VLAN tagging, any untagged traffic entering the bridge ports will be able to communicate with the IP address assigned to the bridge interface without additional configuration.
+在网桥上未启用 VLAN 过滤，且需要通过未标记流量进行管理访问时，配置很简单。唯一必需的步骤是直接将 IP 地址分配给网桥接口本身。由于网桥在二层运行且不进行 VLAN 标记，任何进入网桥端口的未标记流量都无需额外配置即可与分配给网桥接口的 IP 地址通信。
 
 ```ros
 /ip/address
 add address=192.168.99.1/24 interface=bridge1
 ```
 
-This approach provides the simplest method for accessing the router or switch for management purposes when VLAN filtering is not part of the network design.
+当网络设计中不包含 VLAN 过滤时，此方法提供了用于管理目的访问路由器或交换机的最简单方式。
 
-#### Tagged Access Without VLAN Filtering
+#### 不使用 VLAN 过滤的带标签访问 {#tagged-access-without-vlan-filtering}
 
-This method is used when you want to manage the router/switch using tagged VLAN traffic, but without enabling bridge VLAN filtering. In this scenario, a separate VLAN interface is created on top of the bridge to handle the tagged management traffic. This approach is useful when you need to access the device through a specific VLAN ID while keeping the bridge configuration simple and straightforward.
+当需要通过带标签的 VLAN 流量管理路由器/交换机，但不启用网桥 VLAN 过滤时，可使用此方法。在此场景中，会在网桥之上创建独立的 VLAN 接口，以处理带标签的管理流量。当需要通过特定 VLAN ID 访问设备，同时保持网桥配置简单直接时，此方法非常有用。
 
-To configure tagged management access, first create a VLAN interface on the bridge with the desired VLAN ID, then assign an IP address to that VLAN interface. This allows the router to be reachable through the tagged VLAN while maintaining the bridge in its default state (without VLAN filtering enabled). The VLAN interface acts as a logical sub-interface that inherits the MAC address from the parent bridge interface.
-
-```ros
-/interface/vlan
-add interface=bridge1 name=MGMT vlan-id=99
-/ip/address
-add address=192.168.99.1/24 interface=MGMT
-```
-
-This configuration creates a management VLAN (VLAN 99) on the bridge, making the device accessible at IP address 192.168.99.1 through any port that carries VLAN 99 tagged traffic.
-
-#### Tagged Access with VLAN Filtering
-
-In scenarios where VLAN filtering is enabled on the bridge and management access through tagged traffic is required, additional configuration steps are necessary. This method allows you to reach the router/switch management interface using a specific VLAN ID (VLAN 99 in this example) through tagged traffic on designated ports.
-
-First, create a VLAN interface on top of the bridge and assign an IP address to it. This VLAN interface will handle the tagged management traffic:
+要配置带标签的管理访问，请先在网桥上创建具有所需 VLAN ID 的 VLAN 接口，然后为该 VLAN 接口分配 IP 地址。这样，路由器即可通过带标签的 VLAN 访问，同时网桥保持默认状态（未启用 VLAN 过滤）。VLAN 接口作为逻辑子接口，继承父网桥接口的 MAC 地址。
 
 ```ros
 /interface/vlan
@@ -1011,26 +996,41 @@ add interface=bridge1 name=MGMT vlan-id=99
 add address=192.168.99.1/24 interface=MGMT
 ```
 
-Next, you must add the appropriate entries to the bridge VLAN table to permit tagged traffic on the ports where management access will be initiated. For instance, if you need to access the device from ports **ether3**, **ether4**, and **sfp-sfpplus1** using VLAN 99 tagged traffic, include the **bridge1** interface itself in the tagged port list (the bridge interface must be tagged to allow the VLAN interface to communicate with the switch CPU):
+此配置在网桥上创建管理 VLAN（VLAN 99），使设备可通过任何承载 VLAN 99 带标签流量的端口，使用 IP 地址 192.168.99.1 访问。
+
+#### 使用 VLAN 过滤的带标签访问 {#tagged-access-with-vlan-filtering}
+
+在网桥上启用 VLAN 过滤且需要通过带标签流量进行管理访问的场景中，需要进行额外的配置步骤。该方法允许您通过指定端口上的带标签流量，使用特定的 VLAN ID（本示例中为 VLAN 99）访问路由器/交换机的管理接口。
+
+首先，在网桥之上创建 VLAN 接口，并为其分配 IP 地址。该 VLAN 接口将处理带标签的管理流量：
+
+```ros
+/interface/vlan
+add interface=bridge1 name=MGMT vlan-id=99
+/ip/address
+add address=192.168.99.1/24 interface=MGMT
+```
+
+接下来，必须在网桥 VLAN 表中添加相应的条目，以允许在发起管理访问的端口上传输带标签流量。例如，如果需要使用 VLAN 99 的带标签流量从 **ether3**、**ether4** 和 **sfp-sfpplus1** 端口访问设备，请将 **bridge1** 接口本身加入带标签端口列表（网桥接口必须带标签，VLAN 接口才能与交换机 CPU 通信）：
 
 ```ros
 /interface/bridge/vlan
 add bridge=bridge1 tagged=bridge1,ether3,ether4,sfp-sfpplus1 vlan-ids=99
 ```
 
-Once the VLAN table is properly configured, you can enable VLAN filtering on the bridge:
+在 VLAN 表配置正确后，即可在网桥上启用 VLAN 过滤：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
-This configuration enables management access through tagged VLAN 99 traffic while maintaining the security benefits of VLAN filtering. The bridge interface itself is included as a tagged member to ensure proper communication between the VLAN interface and the switch CPU for routing and management purposes.
+此配置通过带标签的 VLAN 99 流量启用管理访问，同时保留 VLAN 过滤的安全优势。网桥接口本身也作为带标签成员包含在内，以确保 VLAN 接口与交换机 CPU 之间能够为路由和管理目的正常通信。
 
-### Untagged Access with VLAN Filtering
+### 使用 VLAN 过滤时的未标记访问 {#untagged-access-with-vlan-filtering}
 
-When bridge VLAN filtering is enabled and you need to access the device using untagged traffic, you must ensure that the management VLAN interface uses the same VLAN ID as the untagged port VLAN ID (configured via the `pvid` parameter). This ensures that untagged traffic from access ports can properly communicate with the router's management interface.
+当启用网桥 VLAN 过滤且需要使用未标记流量访问设备时，必须确保管理 VLAN 接口使用与未标记端口 VLAN ID（通过 `pvid` 参数配置）相同的 VLAN ID。这可确保来自接入端口的未标记流量能够与路由器的管理接口正常通信。
 
-First, create a VLAN interface on the bridge and assign an IP address to it, just as you would in the previous example. This VLAN interface will handle the management traffic:
+首先，在网桥上创建 VLAN 接口并为其分配 IP 地址，方法与上一个示例相同。该 VLAN 接口将处理管理流量：
 
 ```ros
 /interface/vlan
@@ -1039,7 +1039,7 @@ add interface=bridge1 name=MGMT vlan-id=99
 add address=192.168.99.1/24 interface=MGMT
 ```
 
-For example, if you want untagged ports **ether2** and **ether3** to be able to communicate with the VLAN 99 management interface, these ports must be configured with a `pvid` value that matches the management VLAN ID. Additionally, you need to add the bridge interface itself as a tagged port member in the VLAN table, which allows the router to process the tagged management traffic. You can also add additional tagged ports if needed for your specific network topology (see the previous examples for more details on tagged port configuration):
+例如，如果希望未打标签的端口 **ether2** 和 **ether3** 能够与 VLAN 99 管理接口通信，则必须为这些端口配置与管理工作 VLAN ID 相匹配的 `pvid` 值。此外，还需要将网桥接口本身作为带标签端口成员添加到 VLAN 表中，这样路由器才能处理带标签的管理流量。如果特定网络拓扑需要，也可以添加其他带标签端口（带标签端口配置的更多详细信息请参阅前面的示例）：
 
 ```ros
 /interface/bridge/port
@@ -1049,24 +1049,24 @@ set [find interface=ether3] pvid=99
 add bridge=bridge1 tagged=bridge1 untagged=ether2,ether3 vlan-ids=99
 ```
 
-Once you have completed the VLAN table configuration, you can enable VLAN filtering on the bridge. This will activate all VLAN-related functionality and begin filtering traffic based on your VLAN settings:
+完成 VLAN 表配置后，可以在网桥上启用 VLAN filtering。这将激活所有与 VLAN 相关的功能，并开始根据 VLAN 设置过滤流量：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes 
 ```
 
-#### Changing untagged VLAN for the bridge interface
+#### 更改网桥接口的无标签 VLAN {#changing-untagged-vlan-for-the-bridge-interface}
 
-In case VLAN filtering is used, it is possible to change the untagged VLAN ID for the bridge interface using the `pvid` setting. Note that creating routable VLAN interfaces and allowing tagged traffic on the bridge is a more flexible and generally recommended option.
+如果使用 VLAN 过滤，可以通过 `pvid` 设置更改网桥接口的未标记 VLAN ID。请注意，创建可路由的 VLAN 接口并允许网桥上的带标记流量是更灵活且通常更推荐的选择。
 
-First, create an IP address on the bridge interface.
+首先，在网桥接口上创建 IP 地址。
 
 ```ros
 /ip/address
 add address=192.168.99.1/24 interface=bridge1
 ```
 
-For example, untagged **bridge1** traffic should be able to communicate with untagged **ether2** and **ether3** ports and tagged **sfp-sfpplus1** port in VLAN 99. In order to achieve this, **bridge1**, **ether2**, **ether3** should be configured with the same `pvid` and sfp-sfpplus1 should be added as a tagged member.
+例如，未标记的 **bridge1** 流量应当能够与未标记的 **ether2** 和 **ether3** 端口以及 VLAN 99 中带标记的 **sfp-sfpplus1** 端口通信。为此，应为 **bridge1**、**ether2**、**ether3** 配置相同的 `pvid`，并将 sfp-sfpplus1 添加为带标记成员。
 
 ```ros
 /interface/bridge
@@ -1078,30 +1078,30 @@ set [find interface=ether3] pvid=99
 add bridge=bridge1 tagged=sfp-sfpplus1 untagged=bridge1,ether2,ether3 vlan-ids=99
 ```
 
-After that you can enable VLAN filtering:
+之后即可启用 VLAN 过滤：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes 
 ```
 
 :::warning
-If the connection to the router/switch through an IP address is not required, then steps for adding an IP address can be skipped since a connection to the router/switch through Layer2 protocols (e.g. MAC-telnet) will be working either way.
+如果不需要通过 IP 地址连接路由器/交换机，则可以跳过添加 IP 地址的步骤，因为通过二层协议（例如 MAC-telnet）连接路由器/交换机在两种情况下都能正常工作。
 :::
 
 ### VLAN Tunneling (QinQ)
 
-The RouterOS bridge is IEEE 802.1ad compliant and can filter VLAN IDs based on the Service VLAN ID (0x88a8) rather than the Customer VLAN ID (0x8100). The same principles can be applied as with IEEE 802.1Q VLAN filtering (the same setup examples can be used). Below is a topology for a common **Provider bridge**:
+RouterOS 网桥符合 IEEE 802.1ad 标准，并且可以基于 Service VLAN ID（0x88a8）而不是 Customer VLAN ID（0x8100）来过滤 VLAN ID。可以应用与 IEEE 802.1Q VLAN filtering 相同的原则（可以使用相同的配置示例）。下面是一个常见 **提供商网桥** 的拓扑：
 
 ![SW1 and SW2 connected on ether3 with SVID 200 and SVID 300, R1 and R3 on ether1 in SVID 200, R2 and R4 on ether2 in SVID 300](/img/0285416b3135c6c9.webp)
 
-In this example, **R1**, **R2**, **R3,** and **R4** might be sending any VLAN tagged traffic by 802.1Q (CVID), but **SW1** and **SW2** need to isolate traffic between routers in a way that **R1** is able to communicate only with **R3**, and **R2** is only able to communicate with **R4**. To do so, you can tag all ingress traffic with an SVID and only allow these VLANs on certain ports. Start by enabling the service tag 0x88a8, introduced by `802.1ad`, on the bridge. Use these commands on **SW1** and **SW2**:
+在此示例中，**R1**、**R2**、**R3** 和 **R4** 可能通过 802.1Q（CVID）发送任意带 VLAN 标记的流量，但 **SW1** 和 **SW2** 需要以某种方式隔离路由器之间的流量，使 **R1** 只能与 **R3** 通信，而 **R2** 只能与 **R4** 通信。为此，可以用 SVID 标记所有入站流量，并仅在特定端口上允许这些 VLAN。首先，在网桥上启用由 `802.1ad` 引入的服务标签 0x88a8。在 **SW1** 和 **SW2** 上使用以下命令：
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no ether-type=0x88a8
 ```
 
-In this setup, **ether1** and **ether2** are going to be access ports (untagged), use the `pvid` parameter to tag all ingress traffic on each port, use these commands on **SW1** and **SW2**:
+在此设置中，**ether1** 和 **ether2** 将作为 Access 端口（untagged），使用 `pvid` 参数为每个端口的所有入向流量打上标签，请在 **SW1** 和 **SW2** 上执行以下命令：
 
 ```ros
 /interface/bridge/port
@@ -1110,7 +1110,7 @@ add interface=ether2 bridge=bridge1 pvid=300
 add interface=ether3 bridge=bridge1
 ```
 
-Specify tagged and untagged ports in the bridge VLAN table. Use these commands on **SW1** and **SW2**:
+在网桥 VLAN 表中指定 tagged 和 untagged 端口。请在 **SW1** 和 **SW2** 上执行以下命令：
 
 ```ros
 /interface/bridge/vlan
@@ -1118,16 +1118,16 @@ add bridge=bridge1 tagged=ether3 untagged=ether1 vlan-ids=200
 add bridge=bridge1 tagged=ether3 untagged=ether2 vlan-ids=300
 ```
 
-When the bridge VLAN table is configured, you can enable bridge VLAN filtering. Use these commands on **SW1** and **SW2:**
+配置好网桥 VLAN 表后，即可启用网桥 VLAN 过滤。请在 **SW1** 和 **SW2** 上执行以下命令：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes 
 ```
 
 :::danger
-By enabling vlan-filtering you will be filtering out traffic destined to the CPU. Before enabling VLAN filtering you should make sure that you set up a Management port.
+启用 vlan-filtering 会过滤掉发往 CPU 的流量。在启用 VLAN 过滤之前，应确保已设置管理端口。
 
-Note that if you are using the new EtherType/TPID 0x88a8 (service tag) and you also need a VLAN interface for your Service VLAN, you will also have to apply the `use-service-tag` parameter on the VLAN interface.
+请注意，如果使用的是新的 EtherType/TPID 0x88a8（service tag），并且还需要为 Service VLAN 配置 VLAN 接口，则还必须在 VLAN 接口上应用 `use-service-tag` 参数。
 :::
 
 :::danger

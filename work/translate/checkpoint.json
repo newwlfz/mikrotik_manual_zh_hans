@@ -1,54 +1,62 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T164136Z-61e795",
- "started_at": "2026-12-17T16:41:36.744Z",
- "started_ms": 1797525696744,
+ "run_id": "20261217T171248Z-61d516",
+ "started_at": "2026-12-17T17:12:48.068Z",
+ "started_ms": 1797527568068,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797527196744,
- "deadline": "2026-12-17T17:06:36.744Z",
+ "deadline_ms": 1797529068068,
+ "deadline": "2026-12-17T17:37:48.068Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T17:05:48.298Z",
- "stopped_ms": 1797527148298,
- "elapsed_ms": 1451554,
- "headroom_ms": 48446,
+ "finished_at": "2026-12-17T17:37:04.950Z",
+ "stopped_ms": 1797529024950,
+ "elapsed_ms": 1456882,
+ "headroom_ms": 43118,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/caps-man/provisioning.md",
-  "page_index": 17
+  "file_rel": "bridging-and-switching.md",
+  "page_index": 25
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/caps-man/interface/hw-info.md",
-  "docs/cli-reference/caps-man/interface/possible-channels.md",
-  "docs/cli-reference/caps-man/interface/reselect-channel.md",
-  "docs/cli-reference/caps-man/interface/scan.md",
-  "docs/cli-reference/caps-man/interface.md",
-  "docs/cli-reference/caps-man/manager.md",
-  "docs/cli-reference/caps-man/manager/interface.md",
-  "docs/cli-reference/caps-man/radio/hw-info.md",
-  "docs/cli-reference/caps-man/radio/provision.md",
-  "docs/cli-reference/caps-man/datapath.md",
-  "docs/cli-reference/caps-man/rates.md",
-  "docs/cli-reference/caps-man/registration-table.md",
-  "docs/cli-reference/caps-man/radio.md",
-  "docs/bridging-and-switching.md",
-  "docs/cli-reference/caps-man/provisioning.md"
+  "docs/cli-reference/caps-man/remote-cap/provision.md",
+  "docs/cli-reference/caps-man/remote-cap/set-identity.md",
+  "docs/cli-reference/caps-man/remote-cap/upgrade.md",
+  "docs/cli-reference/certificate/acme-renew.md",
+  "docs/cli-reference/certificate/add-acme.md",
+  "docs/cli-reference/certificate/add-scep.md",
+  "docs/cli-reference/certificate/builtin.md",
+  "docs/cli-reference/certificate/card-reinstall.md",
+  "docs/cli-reference/certificate/card-verify.md",
+  "docs/cli-reference/certificate/create-certificate-request.md",
+  "docs/cli-reference/caps-man/remote-cap.md",
+  "docs/cli-reference/certificate/crl/flush.md",
+  "docs/cli-reference/certificate/crl.md",
+  "docs/cli-reference/caps-man/security.md",
+  "docs/cli-reference/certificate/export-certificate.md",
+  "docs/cli-reference/certificate/import.md",
+  "docs/cli-reference/certificate/enable-ssl-certificate.md",
+  "docs/cli-reference/certificate/scep-renew.md",
+  "docs/cli-reference/certificate/scep-server/otp/generate.md",
+  "docs/cli-reference/certificate/scep-server/otp.md",
+  "docs/cli-reference/certificate/issued-revoke.md",
+  "docs/cli-reference/certificate/crl/download.md",
+  "docs/bridging-and-switching.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 25,
  "pending": {
-  "blocks": 29267,
+  "blocks": 29205,
   "titles": 663,
   "labels": 4,
   "descriptions": 356,
-  "pages": 1867,
-  "units": 30290,
+  "pages": 1845,
+  "units": 30228,
   "bySection": {
    "docs": {
-    "blocks": 15288,
+    "blocks": 15226,
     "titles": 257,
     "sidebar_labels": 0,
     "descriptions": 352
@@ -94,184 +102,8 @@
    {
     "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 135,
+    "blocks": 102,
     "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/remote-cap/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/remote-cap/set-identity.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/remote-cap/upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/remote-cap.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/security.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/acme-renew.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/add-acme.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/add-scep.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/builtin.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/card-reinstall.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/card-verify.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/create-certificate-request.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/crl/download.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/crl/flush.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/crl.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/enable-ssl-certificate.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/export-certificate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/import.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/issued-revoke.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server/otp/generate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server/otp.md",
-    "blocks": 1,
-    "title": false,
     "sidebar_label": false,
     "description": false
    },
@@ -15032,26 +14864,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1119,
-  "shard_entries": 32958,
-  "merged_entries": 32639
+  "shard_files": 1124,
+  "shard_entries": 33019,
+  "merged_entries": 32700
  },
  "counts": {
-  "translated": 222,
-  "llm_translated": 9,
-  "tm_reused": 213,
+  "translated": 258,
+  "llm_translated": 8,
+  "tm_reused": 250,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T161217Z-9ed98f",
+  "run_id": "20261217T164136Z-61e795",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T16:12:17.958Z",
-  "finished_at": "2026-12-17T16:36:27.115Z",
+  "started_at": "2026-12-17T16:41:36.744Z",
+  "finished_at": "2026-12-17T17:05:48.298Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 263,
-  "tm_merged_entries": 32614
+  "translated": 222,
+  "tm_merged_entries": 32639
  }
 }
