@@ -1,13 +1,13 @@
 ---
 title: "PPPoE"
-description: 'PPPoE enables IPv6 prefix delegation over PPP and MLPPP across Ethernet links, supporting both client-to-server and server-to-client configurations. It operates in discovery and session phases, with LCP/CHAP authentication and IPCP for IP address assignment. MTU considerations ensure proper encapsulation, while client properties like authentication methods and demand dialing enhance flexibility.'
+description: "PPPoE 可在以太网链路上通过 PPP 和 MLPPP 实现 IPv6 前缀委派，支持客户端到服务器和服务器到客户端两种配置。它运行于发现阶段和会话阶段，采用 LCP/CHAP 认证，并通过 IPCP 分配 IP 地址。考虑 MTU 可确保封装正确，而认证方法、按需拨号等客户端属性可提升灵活性。"
 tags:
   - 'pppoe'
   - 'discovery-phase'
   - 'mtu'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/pppoe
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-17T10:10:18.654Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -44,55 +44,55 @@ PPPoE 有两个不同的阶段（phase）：
 
 ### PPPoE 会话终止 {#pppoe-session-termination}
 
-- **PPPoE Active Discovery Terminate (PADT) —** Can be sent at any time after a session is established to indicate that a PPPoE session has been terminated. It can be sent by either server or client.
+**PPPoE Active Discovery Terminate (PADT) —** 可在会话建立后的任意时刻发送，用于表示 PPPoE 会话已终止。服务器和客户端均可发送该报文。
 
-### Session phase
+### 会话阶段 {#session-phase}
 
-When the discovery stage is completed, both peers know the *PPPoE Session ID* and the other peer's *Ethernet (MAC) address* which together define the PPPoE session. PPP frames are encapsulated in PPPoE session frames, which have Ethernet frame type **0x8864**.
-When the server sends confirmation and the client receives it, the PPP session starts with the following stages:
+发现阶段完成后，双方都会获知 *PPPoE Session ID* 和对方的 *Ethernet (MAC) address*，这两者共同确定一个 PPPoE 会话。PPP 帧被封装在 PPPoE 会话帧中，其以太网帧类型为 **0x8864**。
+当服务器发送确认且客户端收到确认后，PPP 会话按以下阶段启动：
 
-1. **LCP negotiation** stage.
-2. **Authentication (CHAP/PAP)** stage.
-3. **IPCP negotiation** stage — where the client is assigned an IP address.
+1. **LCP 协商**阶段。
+2. **认证（CHAP/PAP）**阶段。
+3. **IPCP 协商**阶段——在此阶段为客户端分配 IP 地址。
 
 :::warning
-If any process fails, the LCP negotiation establishment phase is started again.
+如果任一进程失败，将重新开始 LCP 协商建立阶段。
 :::
 
-The PPPoE server sends *Echo-Request* packets to the client to determine the state of the session. Otherwise, the server cannot determine that the session is terminated if a client terminates the session without sending a *Terminate-Request* packet.
+PPPoE 服务器向客户端发送 *Echo-Request* 数据包，以确定会话状态。否则，如果客户端在未发送 *Terminate-Request* 数据包的情况下终止会话，服务器将无法判断该会话已终止。
 
 ## MTU
 
-Typically, the largest Ethernet frame that can be transmitted without fragmentation is 1500 bytes. PPPoE adds another 6 bytes of overhead and the PPP field adds two more bytes, leaving 1492 bytes for an IP datagram. Therefore, the maximum PPPoE MRU and MTU values must not be larger than 1492.
+通常，在不分片的情况下可传输的最大以太网帧为 1500 字节。PPPoE 会增加 6 字节开销，PPP 字段再增加 2 字节，因此留给 IP 数据报的为 1492 字节。因此，PPPoE 的最大 MRU 和 MTU 值不得大于 1492。
 
-TCP stacks try to avoid fragmentation, so they use an MSS (Maximum Segment Size). By default, MSS is chosen as the MTU of the outgoing interface minus the usual size of the TCP and IP headers (40 bytes), which results in 1460 bytes for an Ethernet interface. Intermediate links with lower MTU can cause fragmentation. In such a case the TCP stack performs path MTU discovery. Routers that cannot forward the datagram without fragmentation are supposed to drop the packet and send *ICMP-Fragmentation-Required* to the originating host. When a host receives such an ICMP packet, it tries to lower the MTU. This should work in the ideal world; however, in the real world many routers do not generate fragmentation-required datagrams, and many firewalls drop all ICMP datagrams.
+TCP 协议栈会尽量避免分片，因此使用 MSS（最大报文段长度）。默认情况下，MSS 取为出站接口的 MTU 减去 TCP 和 IP 首部的通常长度（40 字节），对于以太网接口即为 1460 字节。MTU 较低的中间链路可能导致分片。在这种情况下，TCP 协议栈会执行路径 MTU 发现。无法在不分片的情况下转发数据报的路由器，应丢弃该数据包并向源主机发送 *ICMP-Fragmentation-Required*。主机收到此类 ICMP 数据包后，会尝试降低 MTU。这在理想环境中应当可行；但在现实环境中，许多路由器不会生成需要分片的 ICMP 数据报，许多防火墙还会丢弃所有 ICMP 数据报。
 
-The workaround for this problem is to [adjust MSS](/docs/firewall-and-quality-of-service/firewall/mangle#change-mss) if it is too big.
+此问题的解决方法是，在 MSS 过大时[调整 MSS](/docs/firewall-and-quality-of-service/firewall/mangle#change-mss)。
 
 ## MRRU
 
-Specifying MRRU means enabling MP (Multilink PPP) over a single link. This protocol is used to split big packets into smaller ones. The MRRU is hardcoded to 1614. This setting helps overcome PathMTU discovery failures. The MP setting should be enabled on both peers.  
-On Windows, it can be enabled in the Networking tab, Settings button, "Negotiate multi-link for single link connections".
+指定 MRRU 意味着在单条链路上启用 MP（Multilink PPP）。该协议用于将大的数据包拆分为较小的数据包。MRRU 硬编码为 1614。此设置有助于克服 PathMTU 发现失败的问题。应在两端对等体上都启用 MP 设置。
+在 Windows 上，可在 Networking 选项卡中点击 Settings 按钮，启用“Negotiate multi-link for single link connections”。
 
-## Access concentrator
+## 接入集中器 {#access-concentrator}
 
-The PPPoE server (access concentrator) supports multiple servers for each interface — with differing service names. The access concentrator name and PPPoE service name are used by clients to identify the access concentrator to register with. The access concentrator name is the same as the identity of the router displayed before the command prompt. The identity is set within the *`/system/identity`* submenu.
+PPPoE 服务器（接入集中器）支持为每个接口配置多个服务器，并使用不同的服务名称。客户端使用接入集中器名称和 PPPoE 服务名称来识别要注册的接入集中器。接入集中器名称与命令提示符前显示的路由器标识相同。标识在 *`/system/identity`* 子菜单中设置。
 
-Access concentrator is configured in [`/interface/pppoe-server/server`](/docs/cli-reference/interface/pppoe-server/server) menu.
+接入集中器在 [`/interface/pppoe-server/server`](/docs/cli-reference/interface/pppoe-server/server) 菜单中配置。
 
 :::tip
-Do not assign an IP address to the interface you receive PPPoE requests on.
+不要为接收 PPPoE 请求的接口分配 IP 地址。
 :::
 
 :::warning
-The default `keepalive-timeout` value of 10s is OK in most cases. If you set it to 0, the router does not disconnect clients until they explicitly log out or the router is restarted. To resolve this problem, the `one-session-per-host` property can be used.
+`keepalive-timeout` 的默认值 10s 在大多数情况下没有问题。若将其设为 0，则在客户端主动注销或路由器重启之前，路由器不会断开客户端连接。要解决此问题，可使用 `one-session-per-host` 属性。
 :::
 
-## Quick Example
+## 快速示例 {#quick-example}
 
 ### PPPoE Client
 
-To configure MikroTik RouterOS to be a PPPoE client, add a PPPoE-client with the following parameters:
+要将 MikroTik RouterOS 配置为 PPPoE 客户端，请添加一个 PPPoE-client，并设置以下参数：
 
 ```ros
 [admin@MikroTik] > interface pppoe-client add interface=ether2 password=StrongPass service-name=pppoeservice name=PPPoE-Out disabled=no user=MT-User
@@ -103,17 +103,17 @@ Flags: X - disabled, I - invalid, R - running
       add-default-route=no dial-on-demand=no use-peer-dns=no allow=pap,chap,mschap1,mschap2
 ```
 
-### PPPoE Server
+### PPPoE 服务器 {#pppoe-server}
 
-To configure MikroTik RouterOS to be an Access Concentrator (PPPoE Server):
+要将 MikroTik RouterOS 配置为接入集中器（PPPoE 服务器）：
 
-- add an IP address pool for the clients from 10.0.0.2-10.0.0.5.
-- add a PPP profile.
-- add a PPP secret (username/password).
-- add the PPPoE server itself.
+- 为客户端添加 IP 地址池，范围为 10.0.0.2-10.0.0.5。
+- 添加 PPP 配置文件。
+- 添加 PPP 密钥（用户名/密码）。
+- 添加 PPPoE 服务器本身。
 
 :::warning
-For Windows, some connection instructions may use the form where the "phone number", such as "MikroTik\_AC\mt1", is specified to indicate that "MikroTik\_AC" is the access concentrator name and "mt1" is the service name.
+在 Windows 上，某些连接说明可能采用在“电话号码”中指定 “MikroTik\_AC\mt1” 这类形式的方式，用以表示 “MikroTik\_AC” 是接入集中器名称，“mt1” 是服务名称。
 :::
 
 ```ros
@@ -127,10 +127,10 @@ add name=MT-User password=StrongPass profile=for-pppoe service=pppoe
 add default-profile=for-pppoe disabled=no interface=ether3 service-name=pppoeservice
 ```
 
-## PPPoE Over VLAN Range
+## 跨 VLAN 范围的 PPPoE {#pppoe-over-vlan-range}
 
-Avoid configuring a server with `pppoe-over-vlan-range` on an interface while also creating a VLAN interface using a VLAN ID that falls within that range.  
-For example:
+避免在接口上使用 `pppoe-over-vlan-range` 配置服务器，同时又使用落在该范围内的 VLAN ID 创建 VLAN 接口。  
+例如：
 
 ```
 /interface/vlan
@@ -139,7 +139,7 @@ add interface=ether2 name=vlan15 vlan-id=15
 add disabled=no interface=ether2 pppoe-over-vlan-range=10-20
 ```
 
-If you need this type of setup, remove the overlapping VLAN ID from `pppoe-over-vlan-range` and create a separate PPPoE server instance directly on the VLAN interface, like this:
+如果需要此类配置，请从 `pppoe-over-vlan-range` 中移除重叠的 VLAN ID，并直接在 VLAN 接口上创建单独的 PPPoE 服务器实例，如下所示：
 
 ```
 /interface/vlan
@@ -149,6 +149,6 @@ add disabled=no interface=ether2 pppoe-over-vlan-range=10-14,16-20
 add disabled=no interface=vlan15
 ```
 
-## Notes
+## 备注 {#notes}
 
-Do not use a large number of PPPoE clients on one device.
+不要在一台设备上使用大量 PPPoE 客户端。

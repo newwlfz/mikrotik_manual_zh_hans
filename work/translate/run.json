@@ -1,26 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T09:42:25.623Z",
- "finished_at": "2026-12-17T10:08:40.663Z",
+ "started_at": "2026-12-17T10:10:19.496Z",
+ "finished_at": "2026-12-17T10:49:57.012Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 1116,
- "translated_blocks": 114,
- "translated_titles": 29,
- "translated_sidebar_labels": 26,
+ "translated": 537,
+ "translated_blocks": 237,
+ "translated_titles": 3,
+ "translated_sidebar_labels": 3,
  "translated_comments": 0,
- "llm_translated": 114,
- "tm_reused": 1002,
- "pages": 53,
- "block_errors": [
-  {
-   "file": "docs-7.25/system-information-and-utilities/files.md",
-   "reason": "structure",
-   "sample": "Use [`/file/head`](/docs/cli-reference/file/head) and [`/file/tail`](/docs/cli-r"
-  }
- ],
+ "llm_translated": 237,
+ "tm_reused": 300,
+ "pages": 11,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -31,9 +25,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2758,
+  "unchanged": 2806,
   "baselined": 0,
-  "created": 2151,
+  "created": 2103,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,12 +39,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 33885,
-  "titles": 713,
-  "labels": 27,
-  "descriptions": 428,
-  "pages": 1974,
-  "units": 35053,
+  "blocks": 33446,
+  "titles": 711,
+  "labels": 25,
+  "descriptions": 422,
+  "pages": 1967,
+  "units": 34604,
   "bySection": {
    "docs": {
     "blocks": 18113,
@@ -59,10 +53,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 2096,
-    "titles": 26,
-    "sidebar_labels": 25,
-    "descriptions": 41
+    "blocks": 1657,
+    "titles": 24,
+    "sidebar_labels": 23,
+    "descriptions": 35
    },
    "docs-7.24": {
     "blocks": 303,
@@ -12202,48 +12196,8 @@
    },
    {
     "section": "docs-7.25",
-    "path": "system-information-and-utilities/device-mode.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/files.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "virtual-private-networks/ipsec.md",
-    "blocks": 276,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/l2tp.md",
-    "blocks": 21,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/pppoe.md",
-    "blocks": 26,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/sstp.md",
-    "blocks": 23,
+    "blocks": 63,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12251,31 +12205,15 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/wireguard.md",
-    "blocks": 73,
+    "blocks": 9,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/zerotier.md",
-    "blocks": 42,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "wired-connections/ethernet.md",
-    "blocks": 54,
+    "blocks": 21,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -15893,9 +15831,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 102188,
-  "completion": 72058,
-  "calls": 83
+  "prompt": 121303,
+  "completion": 92679,
+  "calls": 103
  },
  "model": "subq-savant-1.4-free",
  "error": null

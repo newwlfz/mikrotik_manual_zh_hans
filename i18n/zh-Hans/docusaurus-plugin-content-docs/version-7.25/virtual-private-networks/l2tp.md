@@ -1,13 +1,13 @@
 ---
 title: "L2TP"
-description: 'This page documents MikroTik RouterOS L2TP configuration, covering client and server setup with properties like authentication methods, MTU/MRRU settings, IPsec integration, and dynamic interface management for Layer Two Tunneling Protocol scenarios.'
+description: "本页介绍 MikroTik RouterOS L2TP 配置，涵盖客户端和服务器设置，涉及身份验证方法、MTU/MRRU 设置、IPsec 集成以及 Layer Two Tunneling Protocol 场景中的动态接口管理等属性。"
 tags:
   - 'l2tp'
   - 'ppp'
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/l2tp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-17T10:10:18.654Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -60,36 +60,36 @@ allow-fast-path=no add-default-route=no dial-on-demand=no allow=pap,chap,mschap1
 
 Layer 2 Tunnel Protocol Version 3（L2TPv3）由互联网工程任务组（IETF）的 [RFC 3931](https://tools.ietf.org/html/rfc3931) 定义。它对原始 L2TP 引入了多项改进，允许在 L2TP 内封装二层（L2）载荷，以供 L2 虚拟专用网络（VPN）使用。L2TP Ether 隧道在两个端点之间传输原始以太网帧（以太网伪线，Pseudowire-Type 5）。
 
-To establish an L2TP Ether tunnel, the L2TP Ether interface must be created on the client side, while the L2TP server must be enabled on the remote (server) side. Once both sides are configured correctly, a dynamic interface is automatically created between them, forming a transparent Layer 2 connection across the IP network.
+要建立 L2TP Ether 隧道，必须在客户端一侧创建 L2TP Ether 接口，同时在远端（服务器）一侧启用 L2TP 服务器。两侧配置正确后，它们之间会自动创建一个动态接口，从而在 IP 网络上形成透明的二层连接。
 
-L2TP Ether can encapsulate over UDP (`l2tp-proto-version=l2tpv3-udp`, the default) or directly over IP (`l2tp-proto-version=l2tpv3-ip`). Both IPv4 and IPv6 overlay networks are supported; `connect-to` accepts either an IPv4 or an IPv6 address.
+L2TP Ether 可通过 UDP（`l2tp-proto-version=l2tpv3-udp`，默认）或直接通过 IP（`l2tp-proto-version=l2tpv3-ip`）进行封装。支持 IPv4 和 IPv6 叠加网络；`connect-to` 可接受 IPv4 或 IPv6 地址。
 
-### Topology and roles
+### 拓扑与角色 {#topology-and-roles}
 
-An L2TP Ether tunnel has two distinct roles:
+L2TP Ether 隧道有两种不同的角色：
 
-- **Active (client) side** — you create an `/interface/l2tp-ether` entry with `connect-to=` pointing at the server. This side initiates the L2TPv3 control connection and the Ethernet session.
-- **Passive (server) side** — you only enable the L2TP server (`/interface/l2tp-server/server`). When the active side connects, RouterOS **automatically creates a dynamic** `l2tp-ether` interface (flag `D`) on the server; you do not configure one by hand there.
+- **主动（客户端）侧** — 创建一条 `/interface/l2tp-ether` 条目，并将 `connect-to=` 指向服务器。该侧发起 L2TPv3 控制连接和以太网会话。
+- **被动（服务器）侧** — 只需启用 L2TP 服务器（`/interface/l2tp-server/server`）。当主动侧发起连接时，RouterOS 会在服务器上**自动创建动态的** `l2tp-ether` 接口（标志 `D`），无需在服务器上手动配置。
 
-Typically you add both interfaces to a bridge so the two sites share a Layer 2 domain.
+通常将这两个接口都加入同一个网桥，使两个站点共享同一个二层域。
 
-### Configuration Example
+### 配置示例 {#configuration-example}
 
-This example establishes an L2TP Ether tunnel between two routers.
+本示例在两台路由器之间建立 L2TP Ether 隧道。
 
-#### Server Side (L2TP Server)
+#### 服务器端（L2TP Server） {#server-side-l2tp-server}
 
 ```ros
 /interface/l2tp-server/server/set enabled=yes
 ```
 
-#### Client Side (L2TP Ether Interface)
+#### 客户端（L2TP Ether 接口） {#client-side-l2tp-ether-interface}
 
 ```ros
 /interface/l2tp-ether/add connect-to=1.1.1.1 disabled=no
 ```
 
-Verify the session on the active side (example output):
+在活动侧验证会话（示例输出）：
 
 ```ros
 [admin@MikroTik] > /interface/l2tp-ether/print
@@ -97,7 +97,7 @@ Flags: X - disabled, R - running, D - dynamic, u - unmanaged
  0 R name="l2tp-ether1" mac-address=02:3D:2B:00:00:00 connect-to=1.1.1.1 ...
 ```
 
-On the passive side, a **dynamic** interface (flag `D`) appears automatically once the tunnel is up (example output):
+在被动侧，**动态**接口（标志 `D`）会在隧道建立后自动出现（示例输出）：
 
 ```ros
 [admin@MikroTik] > /interface/l2tp-ether/print
@@ -105,36 +105,36 @@ Flags: X - disabled, R - running, D - dynamic, u - unmanaged
  0 DR name="l2tp-ether1" mac-address=02:3D:2B:00:00:01 connect-to=0.0.0.0 ...
 ```
 
-### Server-side session acceptance
+### 服务器端会话接受 {#server-side-session-acceptance}
 
-Whether the server accepts an incoming Ethernet session is controlled by the L2TP server settings in `/interface/l2tp-server/server`. See the [CLI reference](/docs/cli-reference/interface/l2tp-server/server) for the full property list.
+服务器是否接受传入的以太网会话，由 `/interface/l2tp-server/server` 中的 L2TP 服务器设置控制。完整属性列表请参阅 [CLI 参考](/docs/cli-reference/interface/l2tp-server/server)。
 
-| Setting | What it controls |
+| 设置 | 控制内容 |
 |---|---|
-| `max-sessions` | Maximum number of concurrent L2TP sessions on the server. Once the limit is reached, the server rejects new sessions. |
-| `accept-proto-version` | Which L2TP protocol versions to accept (`all`, `l2tpv2`, `l2tpv3`). |
-| `accept-pseudowire-type` | Which pseudowire types to accept (`all`, `ether`, `ppp`). This must allow `ether` for an L2TP Ether tunnel. |
-| `l2tpv3-ether-interface-list` | The interface list the dynamic Ethernet pseudowire endpoints are attached to. |
-| `l2tpv3-circuit-id` | The L2TPv3 circuit identifier the server uses for incoming sessions. |
-| `l2tpv3-cookie-length` | The L2TPv3 cookie length the server advertises. |
-| `l2tpv3-digest-hash` | The L2TPv3 digest hash algorithm the server uses. |
+| `max-sessions` | 服务器上并发 L2TP 会话的最大数量。达到该限制后，服务器会拒绝新会话。 |
+| `accept-proto-version` | 要接受的 L2TP 协议版本（`all`、`l2tpv2`、`l2tpv3`）。 |
+| `accept-pseudowire-type` | 要接受的伪线类型（`all`、`ether`、`ppp`）。对于 L2TP Ether 隧道，必须允许 `ether`。 |
+| `l2tpv3-ether-interface-list` | 动态以太网伪线端点关联到的接口列表。 |
+| `l2tpv3-circuit-id` | 服务器用于传入会话的 L2TPv3 电路标识符。 |
+| `l2tpv3-cookie-length` | 服务器通告的 L2TPv3 cookie 长度。 |
+| `l2tpv3-digest-hash` | 服务器使用的 L2TPv3 摘要哈希算法。 |
 
-### Matching circuit-id and cookies
+### 匹配 circuit-id 和 Cookie {#matching-circuit-id-and-cookies}
 
-When the server sets `l2tpv3-circuit-id`, `l2tpv3-cookie-length` or `l2tpv3-digest-hash`, corresponding values are expected on the client-side `l2tp-ether` entry (`circuit-id`, `cookie-length`, `digest-hash`). If these do not align, the session may fail even though the control connection comes up — check that both ends agree. See the [L2TP Ether CLI reference](/docs/cli-reference/interface/l2tp-ether) for the client-side properties.
+当服务器设置 `l2tpv3-circuit-id`、`l2tpv3-cookie-length` 或 `l2tpv3-digest-hash` 时，客户端侧 `l2tp-ether` 条目（`circuit-id`、`cookie-length`、`digest-hash`）中应具有对应的值。如果这些值不一致，即使控制连接已建立，会话也可能失败——请检查两端是否一致。有关客户端侧属性，请参阅 [L2TP Ether CLI 参考](/docs/cli-reference/interface/l2tp-ether)。
 
-### Verify and troubleshoot
+### 验证和故障排除 {#verify-and-troubleshoot}
 
-If the L2TP control connection comes up but the Ethernet session is immediately torn down, the tunnel will not work even though the transport appears healthy.
+如果 L2TP 控制连接已建立，但以太网会话立即被拆除，则即使传输层看起来正常，隧道也无法工作。
 
-| Symptom | Likely cause | Check |
+| 症状 | 可能原因 | 检查 |
 |---|---|---|
-| Log shows `maximum session count reached`, then CDN (`Result-Code=4`) and the tunnel disconnects | Session rejected when the server session limit is reached — a common cause to check, not a guaranteed diagnosis | Confirm `max-sessions` on `/interface/l2tp-server/server` is not limiting new sessions |
-| Session rejected, no dynamic interface on the server | Pseudowire or protocol type not accepted | `accept-pseudowire-type` should allow `ether`; `accept-proto-version` should allow `l2tpv3` |
-| No dynamic interface on the passive side | The interface list does not cover the tunnel endpoint | Review `l2tpv3-ether-interface-list` |
-| Session establishes but no traffic passes | `circuit-id` / `cookie-length` / `digest-hash` not aligned between client and server | Compare the `l2tp-ether` and `l2tp-server` settings |
+| 日志显示 `maximum session count reached`，随后出现 CDN（`Result-Code=4`），隧道断开 | 达到服务器会话上限时会话被拒绝——这是需要检查的常见原因，并非确定诊断 | 确认 `/interface/l2tp-server/server` 上的 `max-sessions` 未限制新会话 |
+| 会话被拒绝，服务器上没有动态接口 | 伪线或协议类型未被接受 | `accept-pseudowire-type` 应允许 `ether`；`accept-proto-version` 应允许 `l2tpv3` |
+| 被动侧没有动态接口 | 接口列表未覆盖隧道端点 | 检查 `l2tpv3-ether-interface-list` |
+| 会话已建立但没有流量通过 | 客户端与服务器之间的 `circuit-id` / `cookie-length` / `digest-hash` 不一致 | 比较 `l2tp-ether` 和 `l2tp-server` 的设置 |
 
-Inspect a live session at any time with the [monitor](/docs/cli-reference/interface/l2tp-ether/monitor) command:
+可随时使用 [monitor](/docs/cli-reference/interface/l2tp-ether/monitor) 命令检查实时会话：
 
 ```ros
 /interface/l2tp-ether/monitor l2tp-ether1

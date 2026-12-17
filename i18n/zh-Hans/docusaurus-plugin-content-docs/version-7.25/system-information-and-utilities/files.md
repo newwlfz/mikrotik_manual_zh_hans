@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/files
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "文件"
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-17T10:10:18.654Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -78,7 +78,7 @@ translation_source: "llm"
 
 ### 查看文件头部或尾部 {#head-or-tail-a-file}
 
-Use [`/file/head`](/docs/cli-reference/file/head) and [`/file/tail`](/docs/cli-reference/file/tail) to print the first or last `n` lines of a file (10 lines by default):
+使用 [`/file/head`](/docs/cli-reference/file/head) 和 [`/file/tail`](/docs/cli-reference/file/tail) 打印文件的前 `n` 行或后 `n` 行（默认为 10 行）：
 
 ```ros
 [admin@MikroTik] > /file/head test.txt n=3 numbered
