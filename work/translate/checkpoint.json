@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T203815Z-e9d6bb",
- "started_at": "2026-12-17T20:38:15.061Z",
- "started_ms": 1797539895061,
+ "run_id": "20261217T210911Z-d7301e",
+ "started_at": "2026-12-17T21:09:11.767Z",
+ "started_ms": 1797541751767,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797541395061,
- "deadline": "2026-12-17T21:03:15.061Z",
+ "deadline_ms": 1797543251767,
+ "deadline": "2026-12-17T21:34:11.767Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T21:02:26.635Z",
- "stopped_ms": 1797541346635,
- "elapsed_ms": 1451574,
- "headroom_ms": 48426,
+ "finished_at": "2026-12-17T21:33:15.509Z",
+ "stopped_ms": 1797543195509,
+ "elapsed_ms": 1443742,
+ "headroom_ms": 56258,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/compare-versions.md",
@@ -22,33 +22,33 @@
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/file/rsync-daemon.md",
-  "docs/cli-reference/file/sync/monitor.md",
-  "docs/cli-reference/file/sync.md",
-  "docs/cli-reference/file/tail.md",
-  "docs/cli-reference/file.md",
-  "docs/cli-reference/interface/6to4.md",
-  "docs/cli-reference/interface/blink.md",
-  "docs/cli-reference/interface/bonding/monitor-slaves.md",
-  "docs/cli-reference/interface/bonding/monitor.md",
-  "docs/cli-reference/interface/bonding.md",
-  "docs/cli-reference/interface/bridge/calea/reset-counters-all.md",
-  "docs/cli-reference/interface/bridge/calea/reset-counters.md",
-  "docs/cli-reference/interface/bridge/calea.md",
-  "docs/cli-reference/import.md",
+  "docs/cli-reference/interface/bridge/filter/reset-counters-all.md",
+  "docs/cli-reference/interface/bridge/filter/reset-counters.md",
+  "docs/cli-reference/interface/bridge/filter.md",
+  "docs/cli-reference/interface/bridge/host.md",
+  "docs/cli-reference/interface/bridge/mdb.md",
+  "docs/cli-reference/interface/bridge/monitor.md",
+  "docs/cli-reference/interface/bridge/msti/monitor.md",
+  "docs/cli-reference/interface/bridge/msti.md",
+  "docs/cli-reference/interface/bridge/nat/reset-counters-all.md",
+  "docs/cli-reference/interface/bridge/nat/reset-counters.md",
+  "docs/cli-reference/interface/bridge/nat.md",
+  "docs/cli-reference/interface/bridge/port/monitor.md",
+  "docs/cli-reference/interface/bridge/port/mst-override/monitor.md",
+  "docs/cli-reference/interface/bridge/port/mst-override.md",
   "docs/cli-reference/compare-versions.md"
  ],
  "completed_pages": 17,
  "pending": {
-  "blocks": 28923,
+  "blocks": 28909,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1716,
-  "units": 29943,
+  "pages": 1702,
+  "units": 29929,
   "bySection": {
    "docs": {
-    "blocks": 14944,
+    "blocks": 14930,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -94,118 +94,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/filter/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/filter/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/filter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/host.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/mdb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/msti/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/msti.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/nat/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/nat/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/nat.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/port/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/port/mst-override/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/port/mst-override.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -13824,26 +13712,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1160,
-  "shard_entries": 33305,
-  "merged_entries": 32981
+  "shard_files": 1164,
+  "shard_entries": 33319,
+  "merged_entries": 32995
  },
  "counts": {
-  "translated": 217,
-  "llm_translated": 1,
-  "tm_reused": 216,
+  "translated": 210,
+  "llm_translated": 0,
+  "tm_reused": 210,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T201001Z-25cf96",
+  "run_id": "20261217T203815Z-e9d6bb",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T20:10:01.712Z",
-  "finished_at": "2026-12-17T20:34:10.236Z",
+  "started_at": "2026-12-17T20:38:15.061Z",
+  "finished_at": "2026-12-17T21:02:26.635Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 224,
-  "tm_merged_entries": 32960
+  "translated": 217,
+  "tm_merged_entries": 32981
  }
 }

@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T20:38:15.061Z",
- "finished_at": "2026-12-17T21:06:32.180Z",
+ "started_at": "2026-12-17T21:09:11.767Z",
+ "finished_at": "2026-12-17T21:37:13.523Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 217,
- "translated_blocks": 1,
+ "translated": 210,
+ "translated_blocks": 0,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 1,
- "tm_reused": 216,
+ "llm_translated": 0,
+ "tm_reused": 210,
  "pages": 17,
  "block_errors": [
   {
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3048,
+  "unchanged": 3062,
   "baselined": 0,
-  "created": 1861,
+  "created": 1847,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28923,
+  "blocks": 28909,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1716,
-  "units": 29943,
+  "pages": 1702,
+  "units": 29929,
   "bySection": {
    "docs": {
-    "blocks": 14944,
+    "blocks": 14930,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,118 +99,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/filter/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/filter/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/filter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/host.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/mdb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/msti/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/msti.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/nat/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/nat/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/nat.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/port/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/port/mst-override/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/bridge/port/mst-override.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -13829,9 +13717,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 5880,
-  "completion": 1082,
-  "calls": 5
+  "prompt": 4796,
+  "completion": 295,
+  "calls": 4
  },
  "model": "subq-savant-1.4-free",
  "error": null
