@@ -2,12 +2,12 @@
 sidebar_key: "bridging-and-switching/macsec"
 sidebar_position: 4
 title: "MACsec"
-description: 'Configure MACsec on RouterOS with manual CAK/CKN keys, direct and bridged links, cipher selection, MTU planning, monitoring, and troubleshooting.'
+description: "在 RouterOS 上配置 MACsec：使用手动 CAK/CKN 密钥，支持直连链路和网桥链路，可选择加密算法，规划 MTU，并进行监控和故障排查。"
 tags:
   - 'macsec'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/macsec
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T12:44:42.589Z"
+translated_at: "2026-12-17T13:42:36.384Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -179,11 +179,11 @@ MACsec 会增加 32 字节。只读 L2MTU 为父接口 L2MTU 减去这 32 字节
 /ping 192.0.2.2 size=1500 do-not-fragment
 ```
 
-Insufficient L2MTU can silently drop traffic even when ping or MACsec negotiation succeeds. Test application-sized packets and every bridge in the path rather than relying on negotiation status alone.
+L2MTU 不足时，即使 Ping 或 MACsec 协商成功，流量也可能被静默丢弃。应测试应用实际大小的数据包以及路径中的每一台网桥，而不是仅依赖协商状态。
 
-## Monitor and troubleshoot
+## 监控与故障排查 {#monitor-and-troubleshoot}
 
-Use these commands to inspect negotiation, roles and detailed counters:
+使用以下命令检查协商状态、角色和详细计数器：
 
 ```ros
 /interface/macsec/print detail
@@ -191,24 +191,24 @@ Use these commands to inspect negotiation, roles and detailed counters:
 /interface/macsec/print stats
 ```
 
-`open-encrypted` indicates local encrypted state, not successful peer negotiation or end-to-end forwarding. Check both peers and then work through the path:
+`open-encrypted` 表示本地加密状态，并不表示对端协商成功或端到端转发正常。请先检查两端，再沿路径逐段排查：
 
-1. **Compare CAK and CKN.** Different values prevent negotiation. Use `print show-sensitive` when reading them.
-2. **Compare profiles.** Both peers need a common cipher suite. Check `cipher-suite` and `key-server` on both monitors.
-3. **Check the parent.** A parent already in a bridge produces an invalid interface with `Interface is already a slave`. A second MACsec on the same parent is rejected with `interface already used`.
-4. **Check MTU and L2MTU.** Small packets can pass while larger application traffic is dropped. Increase physical headroom or reduce the MACsec MTU.
-5. **Check forwarding.** Test routed traffic, bridge traffic and non-IP discovery protocols separately. `/ip/neighbor/print` can help verify CDP, LLDP and MNDP through a MACsec bridge.
+1. **比较 CAK 和 CKN。** 值不同会阻止协商。读取时使用 `print show-sensitive`。
+2. **比较配置文件。** 两端需要相同的加密套件。在两端的 monitor 中检查 `cipher-suite` 和 `key-server`。
+3. **检查父接口。** 父接口已在网桥中时，会产生无效接口，并提示 `Interface is already a slave`。同一父接口上的第二个 MACsec 会被拒绝，并提示 `interface already used`。
+4. **检查 MTU 和 L2MTU。** 小数据包可以通过，而较大的应用流量会被丢弃。增加物理余量或减小 MACsec MTU。
+5. **检查转发。** 分别测试路由流量、网桥流量和非 IP 发现协议。`/ip/neighbor/print` 可帮助验证通过 MACsec 网桥的 CDP、LLDP 和 MNDP。
 
-The detailed statistics include aggregate Secure Channel (SC) counters and per-Secure Association (SA) values. They cover encrypted/decrypted traffic, validation failures and other error conditions defined by IEEE 802.1AE. Reset all detailed counters when starting a new measurement:
+详细统计信息包括安全通道（SC）的汇总计数器和每个安全关联（SA）的值。这些统计涵盖加密/解密流量、验证失败以及 IEEE 802.1AE 定义的其他错误情况。开始新的测量时，重置所有详细计数器：
 
 ```ros
 /interface/macsec/reset-counters [find name=macsec1]
 ```
 
-## Hardware offload
+## 硬件卸载 {#hardware-offload}
 
-Software MACsec consumes CPU but requires no special MACsec hardware. Offload is optional and depends on the Ethernet port, pluggable module, board revision and cipher suite. XPN support is not available on every MACsec-capable port or module.
+软件 MACsec 会消耗 CPU，但不需要专用的 MACsec 硬件。卸载是可选的，取决于以太网端口、可插拔模块、板卡版本和加密套件。并非每个支持 MACsec 的端口或模块都支持 XPN。
 
-The `H` flag indicates active hardware offload; its absence does not prevent software forwarding. Do not infer offload support from the device family alone or assume that offloaded forwarding is always faster.
+`H` 标志表示硬件卸载已启用；缺少该标志并不妨碍软件转发。不要仅凭设备系列推断是否支持卸载，也不要假设卸载转发总是更快。
 
-For all interface, profile, monitor and counter-reset details, see the [MACsec CLI reference](/docs/bridging-and-switching/macsec).
+关于接口、profile、监控和计数器重置的全部细节，请参阅 [MACsec CLI 参考](/docs/bridging-and-switching/macsec)。

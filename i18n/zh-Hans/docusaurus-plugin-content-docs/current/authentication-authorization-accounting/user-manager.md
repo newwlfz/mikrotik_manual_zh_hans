@@ -9,7 +9,7 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T12:44:42.589Z"
+translated_at: "2026-12-17T13:42:36.384Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -236,13 +236,13 @@ RouterOS 的 IPsec 服务不施加速率限制。
 /user-manager/profile-limitation/add profile=trial limitation=1M
 ```
 
-When the validity time is over, User Manager disconnects the session and the state of the user profile changes to `used`.
+有效期结束后，User Manager 会断开会话，用户配置文件的状态变为 `used`。
 
-### Several profiles and limitations
+### 多个配置文件和限制 {#several-profiles-and-limitations}
 
-- A user can have several profiles, and uses one at a time. When the profile is over, or its limits are reached, the user gets the next one. `/user-manager/user-profile/activate-user-profile` makes a profile the active one at once.
-- To slow a user down after a traffic limit and not cut the user off, give the user two profiles: the first with the limit, the second with a lower speed and no limit. When the limit is reached, User Manager makes the second profile active and sends its speed to the NAS in a CoA request. The user stays connected.
-- A profile can have several limitations for different days and hours. This gives the full speed during the day and a lower speed at night:
+- 一个用户可以拥有多个配置文件，但一次只使用一个。当配置文件到期或其限制达到时，用户会获得下一个配置文件。`/user-manager/user-profile/activate-user-profile` 可立即将某个配置文件设为活动配置文件。
+- 要在达到流量限制后降低用户速度而不切断用户，请为用户分配两个配置文件：第一个带限制，第二个速度较低且无限制。达到限制时，User Manager 会将第二个配置文件设为活动状态，并通过 CoA 请求将其速度发送给 NAS。用户保持连接。
+- 一个配置文件可以针对不同的日期和时间段设置多个限制。这样可以在白天提供全速，在夜间提供较低速度：
 
 ```ros
 /user-manager/profile-limitation/set [find profile=home] \
@@ -251,14 +251,14 @@ When the validity time is over, User Manager disconnects the session and the sta
     from-time=0s till-time=6h
 ```
 
-- At a time that no limitation of the profile covers, the user cannot log in.
-- When several limitations of a profile cover the same time, the user must comply with all of them. For example, one limitation can set a traffic limit for a day and another for a month.
+- 在配置文件没有任何限制覆盖的时间段，用户无法登录。
+- 当某个配置文件的多个限制覆盖同一时间段时，用户必须同时遵守所有这些限制。例如，一个限制可以设置按天的流量限制，另一个可以设置按月的流量限制。
 
-## Change a plan while the user is connected
+## 在用户已连接时更改套餐 {#change-a-plan-while-the-user-is-connected}
 
-User Manager changes a running session with a Change of Authorization (CoA) request to the NAS, and the user stays connected. The NAS must accept these requests (`/radius/incoming/set accept=yes`). The examples in this section use a PPPoE server as the NAS.
+User Manager 通过向 NAS 发送 Change of Authorization（CoA）请求来更改正在运行的会话，而用户保持连接状态。NAS 必须接受这些请求（`/radius/incoming/set accept=yes`）。本节中的示例使用 PPPoE 服务器作为 NAS。
 
-This moves mario from the `home` profile to a faster profile at once:
+以下操作会立即将 mario 从 `home` 配置文件切换到更快的配置文件：
 
 ```ros
 /user-manager/limitation/add name=50M rate-limit-rx=10M \
@@ -271,7 +271,7 @@ This moves mario from the `home` profile to a faster profile at once:
     [find user=mario profile=fast]
 ```
 
-The NAS replaces the queue of mario, so the queue gets a new number, and counts the request:
+NAS 会替换 mario 的队列，因此该队列会获得新的编号，并对该请求进行计数：
 
 ```ros
 [admin@MikroTik] > /queue/simple/print where dynamic
@@ -290,7 +290,7 @@ Flags: D - DYNAMIC
           naks: 0
 ```
 
-The new profile is active. The old profile keeps the state `running`:
+新配置文件已生效。旧配置文件保持 `running` 状态：
 
 ```ros
 [admin@MikroTik] > /user-manager/user-profile/print detail
@@ -299,13 +299,13 @@ The new profile is active. The old profile keeps the state `running`:
 1  user=mario profile=fast state=running-active end-time=2026-12-26 08:56:26
 ```
 
-The old profile can be removed. The user stays connected:
+可以删除旧配置文件。用户仍保持连接：
 
 ```ros
 /user-manager/user-profile/remove [find user=mario profile=home]
 ```
 
-A change of a limitation reaches every connected user who has it. This raises the speed of the `fast` plan:
+限制的更改会作用于每个已连接且拥有该限制的用户。这会提高 `fast` 计划的速度：
 
 ```ros
 /user-manager/limitation/set [find name=50M] rate-limit-rx=20M \
@@ -321,7 +321,7 @@ Flags: D - DYNAMIC
     bucket-size=0.1/0.1
 ```
 
-The counters of the NAS add up, so `requests` and `acks` grow by one:
+NAS 的计数器会累加，因此 `requests` 和 `acks` 各增加 1：
 
 ```ros
 [admin@MikroTik] > /radius/incoming/monitor once
@@ -331,69 +331,69 @@ The counters of the NAS add up, so `requests` and `acks` grow by one:
           naks: 0
 ```
 
-### What User Manager sends to the NAS
+### User Manager 向 NAS 发送的内容 {#what-user-manager-sends-to-the-nas}
 
-| Change in User Manager | Request to the NAS |
+| User Manager 中的更改 | 向 NAS 发送的请求 |
 | :-- | :-- |
-| The speed of a limitation (`rate-limit-rx`, `rate-limit-tx` and the burst, priority and minimum values) | CoA with the new Mikrotik-Rate-Limit |
-| A limitation added to or removed from the active profile | CoA |
+| 限制的速度（`rate-limit-rx`、`rate-limit-tx` 以及突发、优先级和最小值） | 携带新 Mikrotik-Rate-Limit 的 CoA |
+| 在活动配置文件中添加或移除限制 | CoA |
 | `/user-manager/user-profile/activate-user-profile` | CoA |
-| A traffic or time limit is reached, and the user has another profile | CoA with the speed of the next profile |
-| A traffic or time limit is reached, and the user has no other profile | Disconnect |
-| The user is disabled or removed | Disconnect |
-| The user profile in use is removed, and the user has no other profile | Disconnect |
-| `/user-manager/session/close-session` | Disconnect |
-| `use-profiles=yes` is set and a connected user has no profile | Disconnect |
-| `attributes` of a user or of a group | Nothing. The NAS gets the new attributes at the next login. |
+| 达到流量或时间限制，且用户还有其他配置文件 | 携带下一个配置文件速度的 CoA |
+| 达到流量或时间限制，且用户没有其他配置文件 | 断开连接 |
+| 用户被禁用或移除 | 断开连接 |
+| 正在使用的用户配置文件被移除，且用户没有其他配置文件 | 断开连接 |
+| `/user-manager/session/close-session` | 断开连接 |
+| 已设置 `use-profiles=yes`，且已连接用户没有配置文件 | 断开连接 |
+| 用户或组的 `attributes` | 不发送任何请求。NAS 会在下次登录时获取新属性。 |
 
-- The request has User-Name, Acct-Session-Id, Framed-IP-Address and Calling-Station-Id of the session. With them, a RouterOS NAS finds PPP, HotSpot and DHCP sessions.
-- The router login service of a NAS does not support these requests and answers with a NAK. After a CoA-NAK, User Manager sends a disconnect request, which is also refused, and the user stays logged in.
+- 请求包含会话的 User-Name、Acct-Session-Id、Framed-IP-Address 和 Calling-Station-Id。借助这些属性，RouterOS NAS 可以找到 PPP、HotSpot 和 DHCP 会话。
+- NAS 的路由器登录服务不支持这些请求，并以 NAK 应答。收到 CoA-NAK 后，User Manager 会发送断开连接请求，但该请求也会被拒绝，用户仍保持登录状态。
 
-### When the NAS does not answer
+### 当 NAS 不响应时 {#when-the-nas-does-not-answer}
 
-User Manager sends a request three times, five seconds apart. When the NAS does not answer, the change does not reach the user: the user stays connected on the NAS with the old settings. `/user-manager/router/monitor` does not count an ACK or a NAK for the request. Check:
+User Manager 每隔五秒发送一次请求，共发送三次。当 NAS 不应答时，更改不会送达用户：用户仍以旧设置保持连接在 NAS 上。`/user-manager/router/monitor` 不会把 ACK 或 NAK 计为该请求的应答。请检查：
 
-- `accept=yes` in `/radius/incoming` of the NAS, and the same port in `port` there and in `coa-port` of the router entry. The default is 3799.
-- The firewall of the NAS accepts UDP on that port from User Manager.
-- The NAS has User Manager in `/radius` with the address that the requests come from. The NAS checks a request with the secret of the first `/radius` entry whose address is the source address of the request, and does not answer requests from other addresses.
-- User Manager sends the requests from the address that its routing selects for the NAS. When the User Manager router has several addresses, make sure the route to the NAS uses the address that the NAS has in `/radius`.
+- 在 NAS 的 `/radius/incoming` 中配置 `accept=yes`，并确保其中的 `port` 与路由器条目的 `coa-port` 使用同一端口。默认端口为 3799。
+- NAS 的防火墙在该端口上允许来自 User Manager 的 UDP。
+- NAS 在 `/radius` 中配置了 User Manager，其地址为请求的来源地址。NAS 使用第一条 `/radius` 条目的密钥校验请求，该条目的地址为请求的源地址；对于来自其他地址的请求，NAS 不应答。
+- User Manager 从路由为 NAS 选定的地址发送请求。当 User Manager 所在路由器有多个地址时，请确保通往 NAS 的路由使用 NAS 在 `/radius` 中配置的地址。
 
-Then disconnect the user on the NAS. A PPP client connects again by itself, and a HotSpot user logs in again on the login page. The new session gets the current settings:
+然后在 NAS 上断开该用户。PPP 客户端会自动重新连接，HotSpot 用户会在登录页面重新登录。新会话将获得当前设置：
 
 ```ros
 /ppp/active/remove [find name=mario]
 /ip/hotspot/active/remove [find user=mario]
 ```
 
-## Limit simultaneous sessions
+## 限制并发会话 {#limit-simultaneous-sessions}
 
-`shared-users` of a user sets how many sessions the user can have at the same time. The default is 1.
+用户的 `shared-users` 用于设置该用户可同时拥有的会话数。默认值为 1。
 
 ```ros
 /user-manager/user/set [find name=mario] shared-users=2
 ```
 
-When the user is at the limit and logs in again, User Manager refuses the new login and disconnects the oldest session of the user. The next attempt of the new device is then accepted. The NAS must accept disconnect requests for this.
+当用户达到该上限后再次登录时，User Manager 会拒绝新的登录，并断开该用户最早的会话。随后，新设备的再次尝试会被接受。为此，NAS 必须接受断开请求。
 
-`override-shared-users` of a profile replaces the value of the user while the user has this profile.
+配置文件的 `override-shared-users` 会在用户使用该配置文件期间替换用户自身的值。
 
-## Restrict where a user connects from
+## 限制用户的连接来源 {#restrict-where-a-user-connects-from}
 
-`caller-id` of a user is compared with the Calling-Station-Id attribute of the request. For an L2TP user this is the address that the user connects from, for a PPPoE user and some other services it is a MAC address. A login from another address is refused.
+用户的 `caller-id` 会与请求中的 Calling-Station-Id 属性进行比较。对于 L2TP 用户，这是用户连接所用的地址；对于 PPPoE 用户和某些其他服务，这是 MAC 地址。来自其他地址的登录会被拒绝。
 
 ```ros
 /user-manager/user/set [find name=mario] caller-id=192.0.2.20
 ```
 
-To remove the restriction, clear the value:
+要移除此限制，请清除该值：
 
 ```ros
 /user-manager/user/set [find name=mario] caller-id=""
 ```
 
-## User names with a domain
+## 带域名的用户名 {#user-names-with-a-domain}
 
-User Manager compares the complete user name. A user who logs in as `luigi@example.net` must have this name in User Manager:
+User Manager 会比较完整的用户名。以 `luigi@example.net` 登录的用户在 User Manager 中必须具有此名称：
 
 ```ros
 /user-manager/user/add name=luigi@example.net password=Luigi-Pass-1
@@ -410,12 +410,12 @@ Flags: A - ACTIVE
      last-accounting-packet=2026-11-26 09:06:52
 ```
 
-- A login as `mario@example.net` is refused when only `mario` exists. The log has `username doesn't exist`.
-- A RouterOS NAS sends a name in the form `EXAMPLE\mario` as `mario`, with `EXAMPLE` in the MS-CHAP-Domain attribute. User Manager then checks the user `mario`. `EXAMPLE\mario` and `OTHER\mario` are both the user `mario` in User Manager.
+- 当仅存在 `mario` 时，以 `mario@example.net` 登录会被拒绝。日志中显示 `username doesn't exist`。
+- RouterOS NAS 会将形式为 `EXAMPLE\mario` 的名称作为 `mario` 发送，并将 `EXAMPLE` 放入 MS-CHAP-Domain 属性。随后 User Manager 会检查用户 `mario`。在 User Manager 中，`EXAMPLE\mario` 和 `OTHER\mario` 都是用户 `mario`。
 
-## Send the users of another realm to another server
+## 将另一个域的用户发送到另一台服务器 {#send-the-users-of-another-realm-to-another-server}
 
-A NAS can send the users of one domain (realm) to another RADIUS server, and all other users to User Manager. In this example the users of `partner.example` belong to a partner whose RADIUS server is 172.31.29.183. On the NAS, add the server of the partner before the User Manager entry:
+NAS 可以将一个域（realm）的用户发送到另一台 RADIUS 服务器，并将所有其他用户发送到 User Manager。在此示例中，`partner.example` 的用户属于某个合作伙伴，其 RADIUS 服务器为 172.31.29.183。在 NAS 上，将合作伙伴的服务器添加到 User Manager 条目之前：
 
 ```ros
 /radius/add address=172.31.29.183 secret=Partner-Secret-1 \
@@ -423,7 +423,7 @@ A NAS can send the users of one domain (realm) to another RADIUS server, and all
     place-before=[find address=172.31.30.195]
 ```
 
-The NAS uses the first entry that matches the user, and an entry with an empty `domain` matches every user. When the User Manager entry is first, User Manager refuses the users of the partner, and the NAS does not ask the next server.
+NAS 使用第一个与用户匹配的条目，而 `domain` 为空的条目会匹配所有用户。当 User Manager 条目位于最前面时，User Manager 会拒绝合作伙伴的用户，并且 NAS 不会询问下一台服务器。
 
 ```ros
 [admin@MikroTik] > /radius/print
@@ -433,7 +433,7 @@ Columns: SERVICE, DOMAIN, ADDRESS
 1 ppp                       172.31.30.195
 ```
 
-The user `mario@partner.example` logs in through the server of the partner. The partner server gets the complete name, with the domain:
+用户 `mario@partner.example` 通过合作伙伴的服务器登录。合作伙伴的服务器会收到完整名称（含域名）：
 
 ```ros
 [admin@MikroTik] > /ppp/active/print where name=mario@partner.example
@@ -458,20 +458,20 @@ Columns: NAME, SERVICE, CALLER-ID, ADDRESS, UPTIME
       last-request-rtt: 10ms
 ```
 
-- The partner server must have the NAS as a client with the same secret.
-- The accounting of the session goes to the same entry as the login.
-- When the server of the partner does not answer, the NAS asks the next matching entry. The User Manager entry then gets the request with the complete name, and the user can log in only when User Manager has a user with this name.
-- Add the entry on every NAS that the users of the partner connect to. User Manager does not forward requests to other servers.
-- `realm` of a `/radius` entry sets the Mikrotik-Realm attribute in its requests, for example to tell the partner which network the user comes from. The user name does not change. User Manager does not use the attribute.
-- For HotSpot, `radius-default-domain` of the HotSpot server profile sends all logins of the profile to the entry with the same `domain`, also names with another domain. The name is sent as the user typed it, and MS-CHAP-Domain and Mikrotik-Realm have the default domain.
+- 合作伙伴的服务器必须将 NAS 作为客户端，并使用相同的 secret。
+- 会话的计费会计入与登录相同的条目。
+- 当合作伙伴的服务器无应答时，NAS 会查询下一个匹配条目。随后 User Manager 条目会收到带有完整名称的请求，并且仅当 User Manager 中存在使用该名称的用户时，该用户才能登录。
+- 在合作伙伴用户连接到的每台 NAS 上添加该条目。User Manager 不会将请求转发到其他服务器。
+- `/radius` 条目的 `realm` 会在其请求中设置 Mikrotik-Realm 属性，例如用于告知合作伙伴该用户来自哪个网络。用户名不会改变。User Manager 不使用该属性。
+- 对于 HotSpot，HotSpot 服务器配置文件的 `radius-default-domain` 会将配置文件中的所有登录发送到具有相同 `domain` 的条目，其他域名的名称也不例外。名称按用户输入的原样发送，且 MS-CHAP-Domain 和 Mikrotik-Realm 使用默认域名。
 
 :::warning
-The NAS accepts change and disconnect requests from every server in `/radius`, for every session. The server of the partner can also change and disconnect the sessions of the users of User Manager. Add only servers that you trust.
+NAS 会针对每个会话接受来自 `/radius` 中每台服务器的更改请求和断开请求。合作伙伴的服务器也可以更改和断开 User Manager 用户的会话。仅添加你信任的服务器。
 :::
 
-## Use one-time passwords
+## 使用一次性密码 {#use-one-time-passwords}
 
-With `otp-secret`, a user must add a time-based one-time password (TOTP) to the password. The code has six digits and changes every 30 seconds.
+使用 `otp-secret` 时，用户必须在密码中添加基于时间的一次性密码（TOTP）。该验证码为六位数字，每 30 秒变化一次。
 
 ```ros
 /user-manager/user/add name=luigi password=Luigi-Pass-2 \
@@ -479,16 +479,16 @@ With `otp-secret`, a user must add a time-based one-time password (TOTP) to the 
 /user-manager/user-profile/add user=luigi profile=home
 ```
 
-- `otp-secret` is the key in Base32 format, as authenticator applications such as Google Authenticator use it. Enter the same key in the application.
-- The user types the password and the code together. When the application shows 620872, luigi logs in with `Luigi-Pass-2620872`.
-- The password alone is refused, and a code works for one login only.
-- The codes depend on the time. Set the [clock](/docs/system-information-and-utilities/clock) of the User Manager router correctly, for example with an NTP client.
+- `otp-secret` 是 Base32 格式的密钥，Google Authenticator 等身份验证器应用即使用该格式。请在应用中输入相同的密钥。
+- 用户将密码和验证码一起输入。当应用显示 620872 时，luigi 使用 `Luigi-Pass-2620872` 登录。
+- 仅提供密码会被拒绝，且验证码仅能用于一次登录。
+- 验证码取决于时间。请正确设置 User Manager 路由器的 [clock](/docs/system-information-and-utilities/clock)，例如使用 NTP 客户端。
 
-### Log in to the router with a one-time password
+### 使用一次性密码登录路由器 {#log-in-to-the-router-with-a-one-time-password}
 
-This gives the router login a second factor. The example runs User Manager on the same router, so the address is 127.0.0.1.
+这样可为路由器登录增加第二因素。示例在同一台路由器上运行 User Manager，因此地址为 127.0.0.1。
 
-Add the router to User Manager and add a user. The Mikrotik-Group attribute sets the [user group](/docs/authentication-authorization-accounting/user) of the login:
+将路由器添加到 User Manager 并添加用户。Mikrotik-Group 属性用于设置登录的[用户组](/docs/authentication-authorization-accounting/user)：
 
 ```ros
 /user-manager/set enabled=yes
@@ -499,18 +499,18 @@ Add the router to User Manager and add a user. The Mikrotik-Group attribute sets
 /user-manager/user-profile/add user=carol profile=home
 ```
 
-Let the router login use RADIUS:
+让路由器登录使用 RADIUS：
 
 ```ros
 /radius/add address=127.0.0.1 secret=Radius-Secret-2 service=login
 /user/aaa/set use-radius=yes
 ```
 
-- The router checks its local users first. It asks RADIUS only for a name that is not a local user.
-- Without the Mikrotik-Group attribute, the user gets the group in `default-group` of `/user/aaa`.
-- A local account logs in without a code. Keep one local administrator account with a strong password: it is the way in when User Manager does not answer or the clock is wrong.
+- 路由器先检查本地用户。仅当名称不是本地用户时，才向 RADIUS 请求。
+- 若没有 Mikrotik-Group 属性，用户将获得 `/user/aaa` 中 `default-group` 指定的组。
+- 本地账户无需验证码即可登录。请保留一个使用强密码的本地管理员账户：当 User Manager 无响应或时钟不正确时，这是登录的途径。
 
-Add the key to an authenticator application. To log in, type the password and the code that the application shows:
+将密钥添加到身份验证器应用。登录时，输入密码和应用显示的验证码：
 
 ![An authenticator application shows the six-digit code for 192.168.88.1 and the seconds until it changes](/img/73454df958b000d2.jpg)
 

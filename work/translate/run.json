@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T13:14:23.476Z",
- "finished_at": "2026-12-17T13:40:30.803Z",
+ "started_at": "2026-12-17T13:42:37.233Z",
+ "finished_at": "2026-12-17T14:12:45.910Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 236,
- "translated_blocks": 1,
- "translated_titles": 2,
+ "translated": 536,
+ "translated_blocks": 119,
+ "translated_titles": 3,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 1,
- "tm_reused": 235,
- "pages": 3,
+ "llm_translated": 119,
+ "tm_reused": 417,
+ "pages": 9,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -39,18 +39,18 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 31419,
-  "titles": 685,
+  "blocks": 31079,
+  "titles": 684,
   "labels": 4,
-  "descriptions": 383,
-  "pages": 1928,
-  "units": 32491,
+  "descriptions": 380,
+  "pages": 1925,
+  "units": 32147,
   "bySection": {
    "docs": {
-    "blocks": 17419,
-    "titles": 278,
+    "blocks": 17079,
+    "titles": 277,
     "sidebar_labels": 0,
-    "descriptions": 378
+    "descriptions": 375
    },
    "docs-7.25": {
     "blocks": 324,
@@ -93,7 +93,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 39,
+    "blocks": 23,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -101,39 +101,15 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/user-manager.md",
-    "blocks": 100,
+    "blocks": 56,
     "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/l3-hardware-offloading.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/macsec.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/macvlan.md",
-    "blocks": 33,
-    "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
     "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-    "blocks": 184,
+    "blocks": 34,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -141,7 +117,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 153,
+    "blocks": 101,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -15519,9 +15495,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 10004,
-  "completion": 21602,
-  "calls": 4
+  "prompt": 54620,
+  "completion": 66170,
+  "calls": 44
  },
  "model": "subq-savant-1.4-free",
  "error": null

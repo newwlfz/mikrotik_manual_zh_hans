@@ -9,7 +9,7 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T12:44:42.589Z"
+translated_at: "2026-12-17T13:42:36.384Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -464,53 +464,53 @@ RadSec 通过 TLS 在 TCP 端口 2083 上承载 RADIUS。当路由器与服务�
 /system/logging/add topics=radius,debug,!packet
 ```
 
-Without `!packet`, the log also has every attribute of every packet.
+不使用 `!packet` 时，日志还会记录每个数据包的每个属性。
 
-| Symptom | Cause |
+| 现象 | 原因 |
 | :-- | :-- |
-| `timeouts` grows. A PPP login fails with `authentication failed - radius timeout` in the log. | The server is not reachable, the router is not a client on the server, or the shared secret is wrong and the server drops the request. |
-| `bad-replies` grows. | The answer is signed with another secret, or it has no Message-Authenticator. |
-| `rejects` grows. | The server refused the user: a wrong password or an unknown name. |
-| No requests are counted. | RADIUS is not turned on in the service, no entry matches the service, `called-id` or `domain`, or the name exists on the router. |
-| `status` is `connect:Connection refused`. | The server does not listen on TCP port 2083. On User Manager, the router entry needs `protocol=radsec`. |
-| `status` is `client certificate required`. | The RadSec entry has `certificate=none`. |
-| `status` is `ssl: name verification failed`. | The certificate of the server does not contain the value of `address`. |
-| `status` is `ssl: no trusted CA certificate found`. | The certificate authority of the server is not a trusted certificate on the router. |
+| `timeouts` 持续增长。PPP 登录失败，日志中出现 `authentication failed - radius timeout`。 | 服务器不可达，路由器不是该服务器上的客户端，或者共享密钥错误导致服务器丢弃请求。 |
+| `bad-replies` 持续增长。 | 应答使用另一个密钥签名，或者没有 Message-Authenticator。 |
+| `rejects` 持续增长。 | 服务器拒绝了该用户：密码错误或名称未知。 |
+| 未统计到任何请求。 | 未在 service 中启用 RADIUS，没有条目匹配 service、`called-id` 或 `domain`，或者该名称已存在于路由器上。 |
+| `status` 为 `connect:Connection refused`。 | 服务器未监听 TCP 端口 2083。在 User Manager 中，路由器条目需要 `protocol=radsec`。 |
+| `status` 为 `client certificate required`。 | RadSec 条目为 `certificate=none`。 |
+| `status` 为 `ssl: name verification failed`。 | 服务器的证书不包含 `address` 的值。 |
+| `status` 为 `ssl: no trusted CA certificate found`。 | 服务器的证书颁发机构不是路由器上的受信任证书。 |
 
-## How the router selects an entry
+## 路由器如何选择条目 {#how-the-router-selects-an-entry}
 
-An entry is used for a request when all of these match:
+当以下各项全部匹配时，该条目才会用于请求：
 
-- `service` contains the service that makes the request.
-- `called-id` is empty or equals the Called-Station-Id of the request. For PPPoE, this is the service name of the PPPoE server.
-- `domain` is empty or equals the domain of the user name. The domain is the part before `\` or after `@`.
+- `service` 包含发起请求的服务。
+- `called-id` 为空，或等于请求的 Called-Station-Id。对于 PPPoE，这是 PPPoE 服务器的服务名。
+- `domain` 为空，或等于用户名的域。域是 `\` 之前或 `@` 之后的部分。
 
-A user who logs in as `EXAMPLE\alice` is sent to the server as `alice`, with `EXAMPLE` in the MS-CHAP-Domain attribute. A user who logs in as `alice@example.org` is sent with the complete name, and `example.org` in MS-CHAP-Domain.
+以 `EXAMPLE\alice` 登录的用户会以 `alice` 发送到服务器，并在 MS-CHAP-Domain 属性中携带 `EXAMPLE`。以 `alice@example.org` 登录的用户会以完整名称发送，并在 MS-CHAP-Domain 中携带 `example.org`。
 
-Put the entries with a `domain` before the entries with an empty `domain`. When the server of the first matching entry refuses the user, the router does not ask the next entry. [User Manager](/docs/authentication-authorization-accounting/user-manager) has an example that sends the users of a partner realm to the server of the partner.
+将带有 `domain` 的条目放在 `domain` 为空的条目之前。当第一个匹配条目的服务器拒绝该用户时，路由器不会询问下一个条目。[User Manager](/docs/authentication-authorization-accounting/user-manager) 中有一个示例，会将合作伙伴域的用户发送到合作伙伴的服务器。
 
-A HotSpot server profile with `radius-default-domain` sends all logins of the profile to the entry with the same `domain`, also names that have another domain. The name is sent as the user typed it, and the default domain is in MS-CHAP-Domain and Mikrotik-Realm.
+带有 `radius-default-domain` 的 HotSpot 服务器配置文件会将配置文件中的所有登录发送到具有相同 `domain` 的条目，包括具有其他域的名称。名称按用户输入的形式发送，默认域包含在 MS-CHAP-Domain 和 Mikrotik-Realm 中。
 
-`realm` sets the Mikrotik-Realm attribute in the Access-Requests of the entry. Without `realm`, the attribute has the domain of the user name, or the `radius-default-domain` of a HotSpot profile. It is not sent when there is no domain.
+`realm` 用于设置条目 Access-Requests 中的 Mikrotik-Realm 属性。未指定 `realm` 时，该属性使用用户名的域，或 HotSpot 配置文件的 `radius-default-domain`。没有域时不会发送该属性。
 
-`src-address` sets the source address of the packets. The same address is sent as NAS-IP-Address.
+`src-address` 用于设置数据包的源地址。同一地址会作为 NAS-IP-Address 发送。
 
-`address` can be an IPv6 address; the router then sends NAS-IPv6-Address in place of NAS-IP-Address. To reach a server in a VRF, add the VRF name to the address: `address=192.0.2.10@vrf1`.
+`address` 可以是 IPv6 地址；此时路由器改为发送 NAS-IPv6-Address，而不是 NAS-IP-Address。要访问 VRF 中的服务器，请在地址后附加 VRF 名称：`address=192.0.2.10@vrf1`。
 
 ## Message-Authenticator
 
-The router adds the Message-Authenticator attribute to every Access-Request. With `require-message-auth=yes-for-request-resp`, the default, the router also drops an answer to an Access-Request that has no Message-Authenticator and counts it in `bad-replies`. Accounting requests and their answers do not have the attribute. Set `require-message-auth=no` only for a server that cannot send the attribute. The router drops an answer with a wrong Message-Authenticator with either value.
+路由器会为每个 Access-Request 添加 Message-Authenticator 属性。使用默认值 `require-message-auth=yes-for-request-resp` 时，路由器还会丢弃没有 Message-Authenticator 的 Access-Request 应答，并将其计入 `bad-replies`。Accounting 请求及其应答不包含该属性。仅对无法发送该属性的服务器设置 `require-message-auth=no`。无论采用哪个值，路由器都会丢弃 Message-Authenticator 错误的应答。
 
 ## RADIUS attributes
 
-Two dictionary files list the attributes that RouterOS supports:
+有两个字典文件列出了 RouterOS 支持的属性：
 
-- [RADIUS reference dictionary](pathname:///assets/319783010_RADIUS_reference_dictionary.txt) is a complete dictionary in the FreeRADIUS format. It can conflict with the default dictionary of your RADIUS server. Correct the configuration of the server, not the dictionary: RouterOS supports no other attributes.
-- [MikroTik vendor attributes](pathname:///assets/319783011_MikroTik_Vendor_attributes.txt) has only the MikroTik vendor-specific attributes, to include in an existing dictionary.
+- [RADIUS 参考字典](pathname:///assets/319783010_RADIUS_reference_dictionary.txt) 是 FreeRADIUS 格式的完整字典。它可能与 RADIUS 服务器的默认字典冲突。请修正服务器配置，而不是字典：RouterOS 不支持其他属性。
+- [MikroTik 厂商属性](pathname:///assets/319783011_MikroTik_Vendor_attributes.txt) 仅包含 MikroTik 厂商特定属性，可并入现有字典。
 
-On a router with User Manager, `/user-manager/attribute/print` lists the attributes that User Manager can send.
+在装有 User Manager 的路由器上，`/user-manager/attribute/print` 会列出 User Manager 可发送的属性。
 
-The attributes that the server sends override the settings of the service: the PPP profile, the HotSpot user profile or the DHCP server. A setting that the server does not send comes from the service.
+服务器发送的属性会覆盖服务的设置：PPP 配置文件、HotSpot 用户配置文件或 DHCP 服务器。服务器未发送的设置则来自服务。
 
 ### Access-Request
 
