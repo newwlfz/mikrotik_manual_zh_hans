@@ -6,7 +6,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/rest-api
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T07:12:47.148Z"
+translated_at: "2026-12-17T07:43:09.459Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -19,11 +19,11 @@ translation_source: "llm"
 
 当 `www-ssl` 服务运行中（HTTPS 访问）时，可以连接到：
 
-`https://<router_IP>/rest`
+- `https://<router_IP>/rest`.
 
 当 `www` 服务运行（HTTP 访问）时，可连接到：
 
-- `http://<router_IP>/rest`。
+- `http://<router_IP>/rest`.
 
 通过 HTTP 访问（`www` 服务）的主要风险在于，身份验证凭据可能被被动窃听读取。仅在攻击者无法访问的网络中用于测试，或在确信数据无法被解密时使用，例如 HTTP 通过加密隧道传输时。
 
@@ -46,7 +46,7 @@ REST API 的身份验证使用 [HTTP Basic Auth](http://en.wikipedia.org/wiki/Ba
 
 要使用安全连接（HTTPS），请在 [Certificate 菜单](/docs/authentication-authorization-accounting/certificates) 中配置证书，并将 `www-ssl` 配置为使用新创建或导入的证书。如果使用自签名证书，请将其 CA 导入客户端的受信任根。测试时可不安全地连接（cURL 使用 `-k`，wget 使用 `--no-check-certificate`）。
 
-### JSON 格式 {#json-format}
+### JSON format
 
 服务器大体遵循 ECMA‑404 标准，并有以下说明：
 
@@ -54,7 +54,7 @@ REST API 的身份验证使用 [HTTP Basic Auth](http://en.wikipedia.org/wiki/Ba
 - 服务器还接受八进制格式（以 0 开头）和十六进制格式（以 0x 开头）的数字。如果数字以字符串格式发送，则假定为十进制格式。
 - 不支持带指数的数字。
 
-## HTTP 方法 {#http-methods}
+## HTTP Methods
 
 下表汇总了支持的 HTTP 方法
 
@@ -162,7 +162,7 @@ $ curl -k -u admin: -X DELETE https://10.155.101.214/rest/ip/address/*9
 
 ### POST
 
-所有 [**API**](/docs/developer-guides/api) 功能均可通过 `POST` 使用。将命令字编码到 URL 中，并将可选参数作为 JSON 对象的字段传递。例如，要更改活动用户的密码，请发送：
+All [**API**](/docs/developer-guides/api) features are available via `POST`. Encode the command word in the URL and pass optional parameters as fields in a JSON object. For example, to change the password of the active user, send:
 
 ```
 POST https://router/rest/password
@@ -175,7 +175,7 @@ REST 响应的结构与 API 响应相同：
 - 如果 `!done` 语句包含数据，JSON 回复将包含带有该数据的对象。
 - 如果 `!done` 语句中没有记录或数据，响应将为空列表。
 
-有两个特殊键：`.proplist` 和 `.query`，它们与 `print` 命令字配合使用。有关 API 响应、属性列表和查询的更多信息，请参阅 [API](/docs/developer-guides/api) 文档。
+有两个特殊键：`.proplist` 和 `.query`，它们与 `print` 命令词一起使用。有关 API 响应、属性列表和查询的更多信息，请参阅 [API](/docs/developer-guides/api) 文档。
 
 #### Proplist
 

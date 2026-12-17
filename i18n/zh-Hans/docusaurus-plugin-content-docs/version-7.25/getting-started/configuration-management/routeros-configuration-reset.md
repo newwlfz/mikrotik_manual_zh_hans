@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/routeros-configuration-reset
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "RouterOS 配置重置"
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-17T07:43:09.459Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -82,7 +82,7 @@ LED 开始闪烁后，继续按住按钮约 **5 秒**。当 LED 变为常亮时�
 
 ### 旧型号的跳线复位 {#jumper-reset-for-older-models}
 
-The image below shows the location of the Reset Jumper on older RouterBOARDs like RB133C:
+下图显示了 Reset Jumper 在 RB133C 等较旧 RouterBOARD 上的位置：
 
 ![](/img/7710f08056600f89.jpg)
 

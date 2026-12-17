@@ -1,15 +1,16 @@
 ---
-title: "Communication with MikroTik Cloud Services"
-description: 'Every connection RouterOS makes to MikroTik servers: the menu that starts it, the server, whether it runs by default, and how to turn it off.'
+title: "与 MikroTik 云服务通信"
+description: "RouterOS 与 MikroTik 服务器建立的每一个连接：发起该连接的菜单、服务器、是否默认启用，以及如何关闭。"
 tags:
   - 'cloud'
   - 'backup'
 source: https://manual.mikrotik.com/docs/7.25/network-management/cloud/communication-mikrotik-cloud-servers
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-17T07:43:09.459Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "与 MikroTik 云服务通信"
 ---
 
 RouterOS 仅针对下表中的服务连接 MikroTik 服务器。默认情况下，路由器在启动时会向云服务器请求时间和时区，而 Cloud Hosted Router (CHR) 会检查其许可证。其余服务仅在启用或运行相应命令后才会运行。
@@ -30,7 +31,7 @@ RouterOS 仅针对下表中的服务连接 MikroTik 服务器。默认情况下�
 
 ## 技术细节 {#technical-details}
 
-The router uses the following ports:
+路由器使用以下端口：
 
-- `cloud2.mikrotik.com`: UDP port 15252 for DDNS and TCP port 15252 for cloud backup. The name resolves to more than one address, and the router tries another one when a server does not answer.
-- `cloud.mikrotik.com`: UDP port 30000 for Detect Internet.
+- `cloud2.mikrotik.com`：UDP 端口 15252 用于 DDNS，TCP 端口 15252 用于云备份。该名称会解析为多个地址，当服务器无响应时，路由器会尝试另一个地址。
+- `cloud.mikrotik.com`：UDP 端口 30000 用于 Detect Internet。

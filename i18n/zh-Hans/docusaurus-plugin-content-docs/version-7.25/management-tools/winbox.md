@@ -1,6 +1,6 @@
 ---
 title: "WinBox"
-description: 'WinBox v4 is a native cross-platform GUI utility for administering MikroTik RouterOS on Windows, Linux, and macOS. It replaces the legacy Wine-based WinBox v3 with a native application, providing secure connections through AES128-CBC-SHA encryption and ECSRP authentication.'
+description: "WinBox v4 是一款原生跨平台 GUI 工具，用于在 Windows、Linux 和 macOS 上管理 MikroTik RouterOS。它以原生应用取代了基于 Wine 的旧版 WinBox v3，通过 AES128-CBC-SHA 加密和 ECSRP 认证提供安全连接。"
 tags:
   - 'winbox'
   - 'management'
@@ -8,7 +8,7 @@ tags:
   - 'native'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/winbox
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-17T07:43:09.459Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -266,7 +266,7 @@ WinBox v4 提供高级 GUI 自定义菜单（[见图 11](#figure-11---gui-settin
 
 ![](/img/e6a73a80d0319a42.webp)
 
-#### Table 4 - GUI Settings elements
+#### 表 4 - GUI 设置元素 {#table-4---gui-settings-elements}
 
 | Element | Description |
 | :-- | :-- |
@@ -284,98 +284,97 @@ WinBox v4 提供高级 GUI 自定义菜单（[见图 11](#figure-11---gui-settin
 
 ### Workspaces
 
-WinBox v4 introduces workspaces, replacing the session system from WinBox v3. Workspaces allow you to organize connections into separate environments. Each workspace maintains its own set of open connections and windows.
+WinBox v4 引入了工作区，取代了 WinBox v3 中的会话系统。工作区允许你将连接组织到独立的环境中。每个工作区维护自己的一组打开的连接和窗口。
 
-## Keyboard Shortcuts
+## 键盘快捷键 {#keyboard-shortcuts}
 
-This section covers keyboard shortcuts for different versions of WinBox depending on the operating system.
+本节介绍不同 WinBox 版本在各类操作系统上的键盘快捷键。
 
 #### Linux/Windows Shortcuts
 
-| Shortcut | Description |
+| 快捷键 | 说明 |
 | :-- | :-- |
-| **Application** | |
-| Ctrl + + / Ctrl + = / Ctrl + Scroll up | Zoom in |
-| Ctrl + - / Ctrl + Scroll down | Zoom out |
-| Ctrl + 0 | Zoom reset |
-| F11 | Toggle fullscreen |
-| **Workspace** | |
-| Alt + F | Menu search |
-| Alt + W / Ctrl + F4 / Esc | Close active window |
-| Alt + S | Switch active window |
-| Alt + A | Switch active window backwards |
-| Alt + T | Open new terminal window |
-| Ctrl + Tab | Next tab in active window |
-| Ctrl + Shift + Tab | Previous tab in active window |
-| **Table** | |
-| Ctrl + F | Find text |
-| Ctrl + A | Select all rows |
-| Insert / Ctrl + N | Add new item |
-| Delete | Remove selected rows |
-| Ctrl + E | Enable selected rows |
-| Ctrl + Shift + E | Disable selected rows |
-| Ctrl + M | Comment selected rows |
-| Enter | Open current row |
-| F5 | Reload |
-| End | Move cursor to bottom |
-| Home | Move cursor to top |
-| Page Down | Move cursor page down |
-| Page Up | Move cursor page up |
-| Shift + Click | Multi column sort |
-| **Form** | |
-| Shift + Click | Multi tab expand |
+| **应用程序** | |
+| Ctrl + + / Ctrl + = / Ctrl + Scroll up | 放大 |
+| Ctrl + - / Ctrl + Scroll down | 缩小 |
+| Ctrl + 0 | 重置缩放 |
+| F11 | 切换全屏 |
+| **工作区** | |
+| Alt + F | 菜单搜索 |
+| Alt + W / Ctrl + F4 / Esc | 关闭活动窗口 |
+| Alt + S | 切换活动窗口 |
+| Alt + A | 反向切换活动窗口 |
+| Alt + T | 打开新终端窗口 |
+| Ctrl + Tab | 活动窗口中的下一个标签页 |
+| Ctrl + Shift + Tab | 活动窗口中的上一个标签页 |
+| **表格** | |
+| Ctrl + F | 查找文本 |
+| Ctrl + A | 选择所有行 |
+| Insert / Ctrl + N | 添加新条目 |
+| Delete | 删除选定行 |
+| Ctrl + E | 启用选定行 |
+| Ctrl + Shift + E | 禁用选定行 |
+| Ctrl + M | 为选定行添加注释 |
+| Enter | 打开当前行 |
+| F5 | 重新加载 |
+| End | 将光标移至底部 |
+| Home | 将光标移至顶部 |
+| Page Down | 将光标下移一页 |
+| Page Up | 将光标上移一页 |
+| Shift + Click | 多列排序 |
+| **表单** | |
+| Shift + Click | 多标签页展开 |
 
 #### macOS Shortcuts
 
-| Shortcut | Description |
+| 快捷键 | 说明 |
 | :-- | :-- |
-| **Application** | |
-| ⌘ + + / ⌘ + = / ⌘ + Scroll up | Zoom in |
-| ⌘ + - / ⌘ + Scroll down | Zoom out |
-| ⌘ + 0 | Zoom reset |
-| F11 | Toggle fullscreen |
-| ⌘ + M | Minimize app |
-| **Workspace** | |
-| ⌥ + ⌘ + F | Menu search |
-| ⌘ + W / ⌘ + F4 / Esc | Close active window |
-| ⌘ + S | Switch active window |
-| ⌘ + Shift + S | Switch active window backwards |
-| ⌘ + T | Open new terminal window |
-| Ctrl + Tab | Next tab in active window |
-| Ctrl + Shift + Tab | Previous tab in active window |
-| **Table** | |
-| ⌘ + F | Find text |
-| ⌘ + A | Select all rows |
-| Insert / ⌘ + N | Add new item |
-| Fn + Backspace | Remove selected rows |
-| ⌘ + E | Enable selected rows |
-| ⌘ + Shift + E | Disable selected rows |
-| ⌘ + Shift + M | Comment selected rows |
-| Enter | Open current row |
-| F5 | Reload |
-| End | Move cursor to bottom |
-| Home | Move cursor to top |
-| Page Down | Move cursor page down |
-| Page Up | Move cursor page up |
-| Shift + Click | Multi column sort |
-| **Form** | |
-| Shift + Click | Multi tab expand |
+| **应用程序** | |
+| ⌘ + + / ⌘ + = / ⌘ + Scroll up | 放大 |
+| ⌘ + - / ⌘ + Scroll down | 缩小 |
+| ⌘ + 0 | 重置缩放 |
+| F11 | 切换全屏 |
+| ⌘ + M | 最小化应用 |
+| **工作区** | |
+| ⌥ + ⌘ + F | 菜单搜索 |
+| ⌘ + W / ⌘ + F4 / Esc | 关闭活动窗口 |
+| ⌘ + S | 切换活动窗口 |
+| ⌘ + Shift + S | 反向切换活动窗口 |
+| ⌘ + T | 打开新终端窗口 |
+| Ctrl + Tab | 活动窗口中的下一个标签页 |
+| Ctrl + Shift + Tab | 活动窗口中的上一个标签页 |
+| **表格** | |
+| ⌘ + F | 查找文本 |
+| ⌘ + A | 选择所有行 |
+| Insert / ⌘ + N | 添加新条目 |
+| Fn + Backspace | 删除选定行 |
+| ⌘ + E | 启用选定行 |
+| ⌘ + Shift + E | 禁用选定行 |
+| ⌘ + Shift + M | 为选定行添加注释 |
+| Enter | 打开当前行 |
+| F5 | 重新加载 |
+| End | 将光标移至底部 |
+| Home | 将光标移至顶部 |
+| Page Down | 将光标下移一页 |
+| Page Up | 将光标上移一页 |
+| Shift + Click | 多列排序 |
+| **表单** | |
+| Shift + Click | 多标签页展开 |
 
-## Troubleshooting
+## 故障排除 {#troubleshooting}
 
-##### WinBox cannot connect to the router's IP address, devices do not show up in the Neighbors list
+##### WinBox 无法连接到路由器的 IP 地址，设备未显示在 Neighbors 列表中 {#winbox-cannot-connect-to-the-routers-ip-address-devices-do-not-show-up-in-the-neighbors-list}
 
-Make sure the firewall is set to allow WinBox connections through Private and/or Public network interfaces. On Windows, this can be configured in *Control Panel\System and Security\Windows Defender Firewall\Allowed applications*.
+确保防火墙已设置为允许 WinBox 连接通过 Private 和/或 Public 网络接口。在 Windows 上，可在 *Control Panel\System and Security\Windows Defender Firewall\Allowed applications* 中进行配置。
 
-##### MAC connection fails with error "(port 20561) timed out"
+##### MAC 连接失败，错误为“(port 20561) timed out” {#mac-connection-fails-with-error-port-20561-timed-out}
 
-Windows does not allow MAC connection if file and print sharing is disabled.
+如果文件和打印机共享已禁用，Windows 将不允许 MAC 连接。
 
-##### MAC connection fails with "ERROR could not connect to XX-XX-XX-XX-XX-XX"
+##### MAC 连接失败，错误为“ERROR could not connect to XX-XX-XX-XX-XX-XX” {#mac-connection-fails-with-error-could-not-connect-to-xx-xx-xx-xx-xx-xx}
 
-Most network drivers require an IP configuration before enabling the IP stack. Set an IPv4 configuration on the host device.
+大多数网络驱动程序在启用 IP 协议栈之前需要进行 IP 配置。请在主机设备上设置 IPv4 配置。
 
 :::warning
-WinBox MAC address connection requires an MTU value set to 1500, unfragmented. Other values may cause poor performance or connectivity loss.
-
+WinBox MAC 地址连接要求 MTU 值设置为 1500 且不分片。其他值可能导致性能下降或连接中断。
 :::

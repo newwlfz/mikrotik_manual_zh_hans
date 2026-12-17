@@ -1,13 +1,13 @@
 ---
 title: "Back To Home（远程回家）"
-description: 'Back To Home turns a RouterOS device into a WireGuard VPN server you can reach from anywhere, also behind NAT through a MikroTik relay. Set it up with the phone app, share tunnels with other people and computers, or manage users in RouterOS.'
+description: "Back To Home 可将 RouterOS 设备变为 WireGuard VPN 服务器，让你从任意位置都能访问，即使位于 NAT 之后，也可通过 MikroTik 中继访问。使用手机应用完成设置，与他人和计算机共享隧道，或在 RouterOS 中管理用户。"
 tags:
   - 'cloud'
   - 'back-to-home'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.25/network-management/cloud/back-to-home
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-17T07:43:09.459Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -152,20 +152,20 @@ IPv6 地址 fc00:0:0:216::1/64 以 `advertise=yes` 创建。路由器是否在�
 
 `/ip/cloud` 中的 `vpn-relay-ipv4-status` 和 `vpn-relay-ipv6-status` 显示客户端如何连接到路由器。当值为 `reachable directly` 时，`vpn.mynetname.net` 名称解析到路由器的公网地址，客户端直接连接到路由器本身。当值为 `reachable via relay` 时，该名称解析到中继，由中继转发加密流量。File Share 会单独判断：当 Back To Home 直接连接时，它仍可使用中继，例如当 `www-ssl` 使用 TCP 端口 443 时（参见 [File Share](/docs/network-management/cloud/file-share)）。
 
-Tunnels that the Back To Home app creates are users in `/ip/cloud/back-to-home-user`. The app sets `name` to the model identifier of the phone, for example `iPhone18,1`, and the comment to the tunnel name shown in the app.
+Back To Home 应用创建的隧道是 `/ip/cloud/back-to-home-user` 中的用户。该应用将 `name` 设置为手机的型号标识符，例如 `iPhone18,1`，并将注释设置为应用中显示的隧道名称。
 
-### Client configuration
+### 客户端配置 {#client-configuration}
 
-The lines that start with `#` are comments, because a WireGuard configuration has no field for a tunnel name. `# Name` carries the user's comment, or its name when it has no comment, and the Back To Home app uses it as the tunnel name when it imports the configuration. Other WireGuard clients ignore these lines, so the same configuration works in any WireGuard app.
+以 `#` 开头的行是注释，因为 WireGuard 配置没有用于隧道名称的字段。`# Name` 携带用户的注释；当用户没有注释时，则携带其名称。Back To Home 应用在导入配置时会将其用作隧道名称。其他 WireGuard 客户端会忽略这些行，因此同一配置可在任何 WireGuard 应用中使用。
 
-The second peer in a client configuration has a placeholder key and `AllowedIPs = 0.0.0.0/32`, so it carries no traffic. A client connects without it, also through the relay.
+客户端配置中的第二个对等端具有占位密钥和 `AllowedIPs = 0.0.0.0/32`，因此不承载任何流量。客户端没有它也能连接，同样通过中继。
 
-`/ip/cloud` also has a built-in client configuration in `vpn-wireguard-client-config` and `vpn-wireguard-client-config-qrcode`. It works on one device at a time, because WireGuard identifies a client by its key. For more devices, add a user for each one.
+`/ip/cloud` 还在 `vpn-wireguard-client-config` 和 `vpn-wireguard-client-config-qrcode` 中内置了客户端配置。它一次只能在一台设备上工作，因为 WireGuard 通过密钥来识别客户端。如需用于更多设备，请为每台设备分别添加一个用户。
 
-### Contact with the cloud server
+### 与云服务器通信 {#contact-with-the-cloud-server}
 
-Enabling Back To Home takes a few seconds while the router contacts the cloud server: `vpn-status` changes from `checking rtt` to `running`.
+启用 Back To Home 需要几秒钟，期间路由器会联系云服务器：`vpn-status` 从 `checking rtt` 变为 `running`。
 
-Revoking removes everything on the router right away, also when the cloud server does not answer (`status` in `/ip/cloud` shows `failed to connect`). The `vpn.mynetname.net` and `sn.mynetname.net` names then stay registered until the cloud server receives a delete request. To delete them, enable Back To Home and revoke it again while the router can reach the cloud server.
+撤销会立即删除路由器上的所有内容，即使云服务器没有响应（`/ip/cloud` 中的 `status` 显示 `failed to connect`）也是如此。此后，`vpn.mynetname.net` 和 `sn.mynetname.net` 名称会一直保持注册状态，直到云服务器收到删除请求。要删除它们，请在路由器能够访问云服务器时启用 Back To Home 并再次撤销。
 
-For all properties, see [`/ip/cloud`](/docs/cli-reference/ip/cloud) and [`/ip/cloud/back-to-home-user`](/docs/cli-reference/ip/cloud/back-to-home-user) in the CLI reference.
+有关所有属性，请参阅 CLI 参考中的 [`/ip/cloud`](/docs/cli-reference/ip/cloud) 和 [`/ip/cloud/back-to-home-user`](/docs/cli-reference/ip/cloud/back-to-home-user)。

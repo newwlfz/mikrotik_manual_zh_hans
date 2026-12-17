@@ -6,7 +6,7 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/wireguard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T04:00:57.402Z"
+translated_at: "2026-12-17T07:43:09.459Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -29,22 +29,22 @@ WireGuard 是一种极为简单却又快速、现代的 VPN，采用最先进的
 ### `The vrf` 参数在 WireGuard 上下文中的说明 {#the-vrf-parameter-in-wireguard-context}
 
 :::info
-`vrf` 参数**不**适用于 WireGuard 接口本身（例如 `wg0`、`wg1`），而是适用于传输加密数据包所用的 **UDP 套接字**。
+The `vrf` parameter does **not** apply to the WireGuard interface itself (e.g., `wg0`, `wg1`), but rather to the **UDP socket** used for transporting encrypted packets.
 
-WireGuard 的工作分为两个不同的层：
+There are two distinct layers in WireGuard operation:
 
-1. **WireGuard 接口**——这是承载*明文*（未加密）数据包的虚拟网络设备。这些数据包会被加密并通过 UDP 套接字发送出去，或者在从 UDP 套接字传入时被解密。
-2. **UDP 套接字**——负责处理*加密*流量：从网络接收加密数据包，并将加密数据包发送出去。
+1. **WireGuard interface** — this is the virtual network device through which *plain* (unencrypted) packets flow. These packets are encrypted and sent out through the UDP socket, or decrypted when they come in from it.
+2. **UDP sockets** — these handle the *encrypted* traffic: receiving encrypted packets from the network and sending encrypted packets out.
 
-`vrf` 参数与 **UDP 套接字层**（第 2 种情况）相关。它指定套接字应使用**哪个路由表（VRF）**来决定加密数据包如何发送或接收。  
-这可确保加密流量遵循正确的路由路径并使用正确的源 IP，从而避免出现数据包经由错误的接口或路由发出的问题。  
+The `vrf` parameter is relevant to **the UDP socket layer** (case 2). It specifies **which routing table (VRF)** the socket should use to determine how encrypted packets are sent or received.  
+This ensures that encrypted traffic follows the correct routing path and uses the proper source IP, preventing issues where packets might otherwise go out via the wrong interface or route.  
 
 #### 示例> 假设接口 `eth1` 属于 VRF `foo`。 {#example}
 > 如果希望 WireGuard 通过 `eth1` 发送和接收加密数据包，应使用 `vrf=foo` 配置 WireGuard。  
 > WireGuard 接口（`wg0`）本身所在的 VRF 与内部 UDP 套接字所使用的 `vrf` 参数指定的 VRF 不同，这是完全正常的。
 :::
 
-### 只读属性 {#read-only-properties}
+### Read-only properties
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -83,7 +83,7 @@ WireGuard 的工作分为两个不同的层：
 配置可通过多种方式完成，下面是一个简单的 wg import 文件示例：[export](pathname:///assets/319783040_export)
 
 :::warning
-在客户端设备上通过二维码/文件导入时，必须指定最低限度的参数。注意：如果客户端地址字段留空，生成二维码时会添加默认 IP 地址 [192.168.177.2/24](http://192.168.177.2/24 "Follow link")。
+通过二维码/文件在客户端设备上导入时，必须指定最少参数。注意：如果 client address 字段留空，则生成二维码时会添加默认 IP 地址 [192.168.177.2/24](http://192.168.177.2/24 "Follow link")。
 
 Example:
 
@@ -96,7 +96,7 @@ client-address: 192.168.88.3/32
 client-endpoint: example.com:13231
 ```
 
-**警告：** 使用 `/interface/wireguard/wg-import` file= 时，可能会出现 Could not parse 错误；如果 WireGuard 导入文件以 # 开头，请按示例清理后再使用：
+**警告：** 使用 `/interface/wireguard/wg-import` file= 时，可能会遇到 Could not parse 错误；如果 WireGuard 导入文件以 # 开头，请按示例将其清理后再使用：
 
 ```
 [Interface]  
@@ -105,7 +105,7 @@ ListenPort = 13533
 PrivateKey = UBLqJEFZZf9wszZSUF2BPWa9dsMX99RbEcxlNfxWffk=
 ```
 
-我已准备好按简体中文（中国大陆）的 RouterOS 文档规范进行翻译。请发送需要翻译的文档内容。
+**警告：** 从 7.19\_ab41 开始，新增了 config-string 参数。例如，使用以下 CLI 命令即可导入配置：
 
 ```
 /interface/wireguard/wg-import config-string="  
@@ -121,7 +121,7 @@ PersistentKeepalive = 25"
 ```
 :::
 
-### 只读属性 {#read-only-properties-1}
+### Read-only properties
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -254,9 +254,9 @@ add action=accept chain=forward dst-address=10.1.101.0/24 src-address=10.1.202.0
 add action=accept chain=forward dst-address=10.1.202.0/24 src-address=10.1.101.0/24
 ```
 
-## RoadWarrior WireGuard 隧道 {#roadwarrior-wireguard-tunnel}
+## RoadWarrior WireGuard tunnel
 
-### RouterOS 配置 {#routeros-configuration}
+### RouterOS configuration
 
 添加新的 WireGuard 接口，并为其分配 IP 地址。
 
@@ -306,7 +306,7 @@ add action=accept chain=input comment="allow WireGuard traffic" src-address=192.
 add interface=wireguard1 list=LAN
 ```
 
-### iOS 配置 {#ios-configuration}
+### iOS configuration
 
 从 App Store 下载 WireGuard 应用。打开该应用，并从零开始创建新配置。
 
@@ -361,7 +361,7 @@ Endpoint = example.com:13231
 
 保存并激活
 
-## 多 WAN 设置 {#multi-wan-setup}
+## Multi-WAN setup
 
 WireGuard 并不存在服务器与客户端之间的关系，两端都可以充当端点；如果两端在各自的配置中定义了端点，两端都会向对方持续发送 UDP 握手消息（情况并非总是如此，因为可以在对端设置中启用“responder” 选项，从而模拟服务器与客户端的行为：此时“服务器”对端只会回复来自“客户端”对端的握手消息，而不会主动发送握手消息）。  
 由于上述隧道建立过程的特点，WireGuard 隧道不同端点的握手消息会被视为两个独立的连接。  
@@ -370,8 +370,8 @@ WireGuard 并不存在服务器与客户端之间的关系，两端都可以充�
 
 ### 配置示例 {#configuration-example}
 
-本示例不包含 WireGuard 接口配置，因为它同时适用于具有两条 WAN 连接的 [RoadWarrior](/docs/virtual-private-networks/wireguard#roadwarrior-wireguard-tunnel) 和 [Site to Site](/docs/virtual-private-networks/wireguard#site-to-site-wireguard-tunnel) 设置，例如 [PCC](/docs/high-availability-solutions/load-balancing/per-connection-classifier) 配置。  
-要使这些规则按预期生效，需在 WireGuard 对等端设置中启用“responder”选项，因为路由未被标记时，“服务器”可能通过错误的接口发送握手。
+本示例不包含 WireGuard 接口配置，因为它适用于 [RoadWarrior](/docs/virtual-private-networks/wireguard#roadwarrior-wireguard-tunnel) 和 [Site to Site](/docs/virtual-private-networks/wireguard#site-to-site-wireguard-tunnel) 两种设置，二者均具有两个 WAN 连接，例如 [PCC](/docs/high-availability-solutions/load-balancing/per-connection-classifier) 设置。  
+为使这些规则按预期生效，需要在 WireGuard 对等端设置中启用“responder”选项，因为路由未标记时，“server”可能会通过错误的接口发送握手。
 
 ```ros
 /ip/firewall/mangle 
@@ -395,9 +395,9 @@ add action=masquerade chain=srcnat log=yes out-interface=ether3 comment="ensure 
   
 该规则集确保 WireGuard 隧道建立在接收到传入握手的接口上。
 
-## 2FA 设置 {#2fa-setup}
+## 2FA setup
 
-在 RouterOSv7 中，[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 服务可以绑定到 WireGuard 接口。管理员因此可以将 WireGuard 的高性能加密与 HotSpot 的强制门户功能结合起来，并通过本地数据库、User Manager 或 RADIUS 支持额外的用户级认证，而 OTP 功能则可以进一步增强安全性。
+[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 服务在 RouterOSv7 中可绑定到 WireGuard 接口。管理员因此可以将 WireGuard 的高性能加密与 HotSpot 的强制门户功能结合起来，通过本地数据库、User Manager 或 RADIUS 支持额外的用户级认证；OTP 功能还能进一步增强安全性。
 
 ### 配置示例 {#configuration-example-1}
 

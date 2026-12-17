@@ -2,15 +2,16 @@
 title: "filter-wizard"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/routing/filter/filter-wizard
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-15T19:22:38.834Z"
+translated_at: "2026-12-17T07:43:09.459Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
 -----------
 
-请发送需要翻译的英文原文，我会按简体中文（中国大陆）技术文档风格输出译文。
+## routing/filter/filter-wizard
+**类型：** Command
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="chain" typ="enum"></ArgTableRow>

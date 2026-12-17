@@ -97,6 +97,21 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "DHCP Client",
+   "original": "DHCP Client",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "DHCP Relay",
+   "original": "DHCP Relay",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "DHCPv6 Server",
+   "original": "DHCPv6 Server",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "DNS",
    "original": "DNS",
    "reason": "model-kept-proper-noun"
