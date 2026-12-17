@@ -1,56 +1,59 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T191017Z-3c1730",
- "started_at": "2026-12-17T19:10:17.862Z",
- "started_ms": 1797534617862,
+ "run_id": "20261217T194055Z-ce252d",
+ "started_at": "2026-12-17T19:40:55.479Z",
+ "started_ms": 1797536455479,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797536117862,
- "deadline": "2026-12-17T19:35:17.862Z",
+ "deadline_ms": 1797537955479,
+ "deadline": "2026-12-17T20:05:55.479Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T19:34:28.322Z",
- "stopped_ms": 1797536068322,
- "elapsed_ms": 1450460,
- "headroom_ms": 49540,
+ "finished_at": "2026-12-17T20:05:10.991Z",
+ "stopped_ms": 1797537910991,
+ "elapsed_ms": 1455512,
+ "headroom_ms": 44488,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/container/update.md",
-  "page_index": 19
+  "file_rel": "cli-reference/compare-versions.md",
+  "page_index": 22
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/container/stop.md",
-  "docs/cli-reference/disk/blink.md",
-  "docs/cli-reference/disk/btrfs/filesystem/add-device.md",
-  "docs/cli-reference/disk/btrfs/filesystem/balance-cancel.md",
-  "docs/cli-reference/disk/btrfs/filesystem/balance-start.md",
-  "docs/cli-reference/disk/btrfs/filesystem/remove-device.md",
-  "docs/cli-reference/disk/btrfs/filesystem/replace-cancel.md",
-  "docs/cli-reference/disk/btrfs/filesystem/replace-device.md",
-  "docs/cli-reference/disk/btrfs/filesystem/reset-counters.md",
-  "docs/cli-reference/disk/btrfs/filesystem/scrub-cancel.md",
-  "docs/cli-reference/disk/btrfs/filesystem/scrub-start.md",
-  "docs/cli-reference/disk/btrfs/filesystem.md",
-  "docs/cli-reference/disk/btrfs/subvolume.md",
-  "docs/cli-reference/disk/btrfs/transfer.md",
-  "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/container.md",
-  "docs/cli-reference/container/update.md"
+  "docs/cli-reference/disk/btrfs.md",
+  "docs/cli-reference/disk/check.md",
+  "docs/cli-reference/disk/copy.md",
+  "docs/cli-reference/disk/eject.md",
+  "docs/cli-reference/disk/format.md",
+  "docs/cli-reference/disk/monitor-traffic.md",
+  "docs/cli-reference/disk/nvme-discover.md",
+  "docs/cli-reference/disk/raid-scrub-cancel.md",
+  "docs/cli-reference/disk/raid-scrub.md",
+  "docs/cli-reference/disk/repair.md",
+  "docs/cli-reference/disk/reset-counters.md",
+  "docs/cli-reference/disk/scan.md",
+  "docs/cli-reference/disk/settings.md",
+  "docs/cli-reference/disk/smart-info.md",
+  "docs/cli-reference/disk/test.md",
+  "docs/cli-reference/disk/trim.md",
+  "docs/cli-reference/disk.md",
+  "docs/cli-reference/dude/agent.md",
+  "docs/cli-reference/dude/device-type.md",
+  "docs/cli-reference/compare-versions.md"
  ],
- "completed_pages": 19,
+ "completed_pages": 22,
  "pending": {
-  "blocks": 28991,
+  "blocks": 28972,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1774,
-  "units": 30011,
+  "pages": 1755,
+  "units": 29992,
   "bySection": {
    "docs": {
-    "blocks": 15012,
+    "blocks": 14993,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -96,158 +99,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/check.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/copy.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/eject.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/format.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/monitor-traffic.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/nvme-discover.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/raid-scrub-cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/raid-scrub.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/repair.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/smart-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/test.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/trim.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/dude/agent.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/dude/device-type.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -14290,26 +14141,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1144,
-  "shard_entries": 33233,
-  "merged_entries": 32913
+  "shard_files": 1149,
+  "shard_entries": 33254,
+  "merged_entries": 32932
  },
  "counts": {
-  "translated": 213,
-  "llm_translated": 2,
-  "tm_reused": 211,
+  "translated": 215,
+  "llm_translated": 0,
+  "tm_reused": 215,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T184003Z-df3217",
+  "run_id": "20261217T191017Z-3c1730",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T18:40:03.213Z",
-  "finished_at": "2026-12-17T19:04:13.096Z",
+  "started_at": "2026-12-17T19:10:17.862Z",
+  "finished_at": "2026-12-17T19:34:28.322Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 218,
-  "tm_merged_entries": 32896
+  "translated": 213,
+  "tm_merged_entries": 32913
  }
 }
