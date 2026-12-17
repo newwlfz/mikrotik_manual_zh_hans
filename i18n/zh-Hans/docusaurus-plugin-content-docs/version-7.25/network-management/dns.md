@@ -1,6 +1,6 @@
 ---
 title: "DNS"
-description: 'The RouterOS DNS resolver: use the router as the DNS server for your network, check and troubleshoot it, add local names, send domains to other servers, use domain names in the firewall, block ads with adlists, use DNS over HTTPS, and repeat mDNS between networks.'
+description: "RouterOS DNS 解析器：将路由器用作网络的 DNS 服务器，检查并排查其故障，添加本地名称，将域发送到其他服务器，在防火墙中使用域名，使用 adlists 拦截广告，使用 DNS over HTTPS，并在网络之间中继 mDNS。"
 tags:
   - 'dns'
   - 'doh'
@@ -8,7 +8,7 @@ tags:
   - 'mdns'
 source: https://manual.mikrotik.com/docs/7.25/network-management/dns
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:43:09.459Z"
+translated_at: "2026-12-17T08:14:39.054Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -55,28 +55,28 @@ RouterOS 带有缓存 DNS 解析器。路由器使用它进行自身的查询，
 
 DNS 服务器的应答带有状态：
 
-- `NOERROR`: the name exists. The answer can still contain no records, when the name has none of the requested type.
-- `NXDOMAIN`: the name does not exist.
-- `SERVFAIL`: the router could not get an answer, for example because no upstream server answered in time.
+- `NOERROR`：名称存在。当名称没有所请求类型的记录时，应答仍可能不包含任何记录。
+- `NXDOMAIN`：名称不存在。
+- `SERVFAIL`：路由器无法获得应答，例如因为没有上游服务器及时应答。
 
-The router keeps answers in its cache for their time to live (TTL). To see the cached answers, or to empty the cache after a change:
+路由器会按照应答的生存时间（TTL）将其保存在缓存中。要查看缓存的应答，或在更改后清空缓存：
 
 ```ros
 /ip/dns/cache/print
 /ip/dns/cache/flush
 ```
 
-The router logs DNS errors, for example about the DoH server or an adlist import, in the `dns` topic:
+路由器会在 `dns` 主题中记录 DNS 错误，例如有关 DoH 服务器或 adlist 导入的错误：
 
 ```ros
 /log/print where topics~"dns"
 ```
 
-If devices get no answer at all, check `allow-remote-requests` and your firewall rules. If a name resolves to `0.0.0.0`, an adlist blocks it, on the router or on the upstream server.
+如果设备完全得不到应答，请检查 `allow-remote-requests` 和防火墙规则。如果名称解析为 `0.0.0.0`，则 adlist 阻止了它，可能是在路由器上，也可能是在上游服务器上。
 
-## Local names
+## 本地名称 {#local-names}
 
-Static entries answer names from the router itself, for example for the devices in your network:
+静态条目由路由器自身应答名称查询，例如用于网络中的设备：
 
 ```ros
 [admin@MikroTik] > /ip/dns/static/add name=nas.lan address=192.168.88.20
@@ -90,40 +90,40 @@ Columns: NAME, TYPE, ADDRESS, TTL
 2 example.lan  A     192.168.88.30  1d
 ```
 
-- An IPv6 address makes an AAAA entry.
-- The router also answers reverse lookups (PTR) for these addresses.
-- With `match-subdomain=yes`, an entry answers for the name and for every name below it, for example `www.example.lan`.
+- IPv6 地址会生成 AAAA 条目。
+- 路由器还会为这些地址应答反向查询（PTR）。
+- 设置 `match-subdomain=yes` 后，条目会同时应答该名称及其下所有名称，例如 `www.example.lan`。
 
-The DHCP server and IP neighbor discovery add static entries by themselves, flagged `D` (dynamic), when their `add-dns-entries` setting is on. See [DHCP server](/docs/network-management/dhcp/server) and [`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings).
+当 `add-dns-entries` 设置开启时，DHCP Server 和 IP 邻居发现会自动添加静态条目，并标记为 `D`（动态）。请参阅 [DHCP Server](/docs/network-management/dhcp/server) 和 [`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings)。
 
-## Send a domain to another DNS server
+## 将域名发送到另一台 DNS 服务器 {#send-a-domain-to-another-dns-server}
 
-A `FWD` entry sends the queries for a name to another DNS server instead of the normal upstream servers, for example the names of a company network to the company's DNS server:
+`FWD` 条目会将针对某个名称的查询发送到另一台 DNS 服务器，而不是常规上游服务器；例如，将公司网络的名称发送到公司的 DNS 服务器：
 
 ```ros
 /ip/dns/static/add name=corp.example.com type=FWD forward-to=10.0.0.53 match-subdomain=yes
 ```
 
-`forward-to` takes an IP address, a DNS name or the name of a forwarder. Without `forward-to`, a `FWD` entry sends the queries to the normal upstream servers.
+`forward-to` 接受 IP 地址、DNS 名称或转发器的名称。如果没有 `forward-to`，`FWD` 条目会将查询发送到常规上游服务器。
 
-A forwarder is a named group of DNS and DoH servers for `FWD` entries. The router sends each query to the next server of the group in turn:
+转发器是用于 `FWD` 条目的 DNS 和 DoH 服务器命名组。路由器会依次将每个查询发送到该组中的下一台服务器：
 
 ```ros
 /ip/dns/forwarders/add name=branch dns-servers=10.1.0.53,10.1.1.53
 /ip/dns/static/add name=branch.example.com type=FWD forward-to=branch match-subdomain=yes
 ```
 
-The router does not skip a server of a forwarder that stops answering: the queries that reach it fail. Add only servers that work.
+路由器不会跳过转发器中已停止响应的服务器：发往该服务器的查询会失败。只添加能正常工作的服务器。
 
-## Use domain names in firewall rules
+## 在防火墙规则中使用域名 {#use-domain-names-in-firewall-rules}
 
-With `address-list`, the router adds the addresses it answers for an entry to a firewall address list. With a `FWD` entry, these are the addresses in the upstream answer:
+使用 `address-list` 时，路由器会将某个条目所解析出的地址添加到防火墙地址列表中。对于 `FWD` 条目，这些地址来自上游响应：
 
 ```ros
 /ip/dns/static/add name=example.com type=FWD address-list=example-com match-subdomain=yes
 ```
 
-After a device in your network looks up `example.com` through the router, the list holds the addresses of the answer:
+当网络中的设备通过路由器查询 `example.com` 后，该列表将包含响应中的地址：
 
 ```ros
 [admin@MikroTik] > /ip/firewall/address-list/print where list=example-com
@@ -136,13 +136,13 @@ Columns: LIST, ADDRESS, CREATION-TIME
 1 D example-com  198.51.100.11  2026-09-24 12:32:52
 ```
 
-Use the list in firewall rules, or in mangle rules to route the traffic of a domain differently (see [Policy routing](/docs/user-guides/routing-and-networking-protocols/policy-routing)). The router removes an entry when the TTL of the answer has passed, plus `address-list-extra-time` from `/ip/dns`. Only the queries of devices add entries. The router's own lookups, for example with `:resolve`, do not.
+在防火墙规则或 Mangle 规则中使用该列表，以便以不同方式路由某个域的流量（参见[策略路由](/docs/user-guides/routing-and-networking-protocols/policy-routing)）。当应答的 TTL 加上 `/ip/dns` 中的 `address-list-extra-time` 已到期时，路由器会删除该条目。只有设备的查询会添加条目。路由器自身的查询（例如使用 `:resolve`）不会添加条目。
 
-## Block ads with adlists
+## 使用 adlist 拦截广告 {#block-ads-with-adlists}
 
-An adlist is a list of domain names, for example of ad and tracking servers, that the router blocks. It answers A queries for these names with `0.0.0.0` and AAAA queries with `::`, so the devices cannot reach them.
+adlist 是一份域名列表，例如广告和跟踪服务器的域名，路由器会拦截这些域名。对于这些名称，它用 `0.0.0.0` 应答 A 查询，用 `::` 应答 AAAA 查询，因此设备无法访问它们。
 
-The router keeps adlists in the DNS cache, so raise `cache-size` before you add a list. A list of about 75 000 names needs about 6 MiB; the example leaves room for the normal cache as well:
+路由器会将 adlist 保存在 DNS 缓存中，因此在添加列表前，请提高 `cache-size`。约 75 000 个名称的列表需要约 6 MiB；该示例也为常规缓存留出了空间：
 
 ```ros
 [admin@MikroTik] > /ip/dns/set cache-size=16384
@@ -152,24 +152,24 @@ The router keeps adlists in the DNS cache, so raise `cache-size` before you add 
    match-count=0 name-count=76524
 ```
 
-`name-count` shows how many names the router imported, and `match-count` how many queries the list blocked.
+`name-count` 显示路由器导入了多少个名称，`match-count` 显示该列表拦截了多少次查询。
 
-When the cache is too small, the router stops the import and logs `adlist read: max cache size reached`. Raising `cache-size` afterwards does not complete the list. Remove the adlist and add it again.
+当缓存过小时，路由器会停止导入，并记录日志 `adlist read: max cache size reached`。事后再调大 `cache-size` 并不会补全该列表。请删除该 adlist 并重新添加。
 
-An adlist can also be a file on the router, with one name per line, in hosts file format or as plain names:
+adlist 也可以是路由器上的文件，每行一个名称，采用 hosts 文件格式或纯名称：
 
 ```ros
 /file/add name=adlist.txt contents="0.0.0.0 ads.example.net\ntracker.example.net\n"
 /ip/dns/adlist/add file=adlist.txt
 ```
 
-To stop blocking a name, add a `FWD` entry for it. The router then sends its queries to the upstream servers:
+要停止拦截某个名称，请为其添加一条 `FWD` 条目。路由器随后会将该名称的查询发往上游服务器：
 
 ```ros
 /ip/dns/static/add name=ads.example.net type=FWD
 ```
 
-To stop all adlists for a while, for example for 10 minutes:
+要暂时停止所有 adlist（例如停止 10 分钟）：
 
 ```ros
 /ip/dns/adlist/pause duration=10m
@@ -179,116 +179,116 @@ To stop all adlists for a while, for example for 10 minutes:
 
 ## DNS over HTTPS
 
-With DNS over HTTPS (DoH), the router sends its upstream queries encrypted, over HTTPS, to one DoH server:
+使用 DNS over HTTPS（DoH）时，路由器会通过 HTTPS 将其上游查询加密后发送到一台 DoH 服务器：
 
 ```ros
 /ip/dns/set use-doh-server=https://cloudflare-dns.com/dns-query verify-doh-cert=yes
 ```
 
-Keep `servers` or `dynamic-servers`, or add a static entry for the DoH server's host name: the router looks up that name through its normal DNS servers. With `verify-doh-cert=yes`, the router checks the server's certificate against the built-in trust store and the certificates in `/certificate` (see [Certificates](/docs/authentication-authorization-accounting/certificates#built-in-trust-store-authorities)).
+保留 `servers` 或 `dynamic-servers`，或为 DoH 服务器的主机名添加静态条目：路由器会通过其常规 DNS 服务器查找该名称。当 `verify-doh-cert=yes` 时，路由器会使用内置信任库和 `/certificate` 中的证书来校验服务器证书（请参阅[证书](/docs/authentication-authorization-accounting/certificates#built-in-trust-store-authorities)）。
 
-Some DoH services need HTTP/2, which only ARM64 and x86 devices, including CHR, support:
+某些 DoH 服务需要 HTTP/2，而只有 ARM64 和 x86 设备（包括 CHR）支持该协议：
 
-- Cloudflare, Control D, Google, NextDNS and OpenDNS work on all devices.
-- Mullvad, Quad9 and UncensoredDNS work only on ARM64 and x86 devices.
+- Cloudflare、Control D、Google、NextDNS 和 OpenDNS 可在所有设备上使用。
+- Mullvad、Quad9 和 UncensoredDNS 仅在 ARM64 和 x86 设备上可用。
 
-While a DoH server is set, the router sends all upstream queries to it and does not fall back to the normal DNS servers. When the DoH server cannot be reached, devices get `SERVFAIL`. `FWD` entries keep using their own servers.
+设置 DoH 服务器后，路由器会将所有上游查询发送到该服务器，而不会回退到常规 DNS 服务器。当无法访问 DoH 服务器时，设备会收到 `SERVFAIL`。`FWD` 条目仍使用其自身的服务器。
 
 [Video: DoH setup](https://youtube.com/watch?v=w4erB0VzyIE)
 
-## More record types and regular expressions
+## 更多记录类型和正则表达式 {#more-record-types-and-regular-expressions}
 
-Static entries can also hold other record types:
+静态条目也可以包含其他记录类型：
 
-- `CNAME` gives a name an alias. The router answers it together with the address of the target, which can come from a static entry or from upstream: `/ip/dns/static/add name=files.lan type=CNAME cname=nas.lan`.
-- `NXDOMAIN` makes a name not exist, for all record types: `/ip/dns/static/add name=tracker.example.com type=NXDOMAIN`.
-- `MX` names the mail server of a domain: `/ip/dns/static/add name=lan type=MX mx-exchange=mail.lan mx-preference=10`.
-- `TXT` holds text: `/ip/dns/static/add name=lan type=TXT text="managed by RouterOS"`.
+- `CNAME` 为名称提供别名。路由器会连同目标的地址一起应答，该地址可以来自静态条目，也可以来自上游：`/ip/dns/static/add name=files.lan type=CNAME cname=nas.lan`。
+- `NXDOMAIN` 使名称不存在，对所有记录类型均如此：`/ip/dns/static/add name=tracker.example.com type=NXDOMAIN`。
+- `MX` 指定域名的邮件服务器：`/ip/dns/static/add name=lan type=MX mx-exchange=mail.lan mx-preference=10`。
+- `TXT` 保存文本：`/ip/dns/static/add name=lan type=TXT text="managed by RouterOS"`。
 
-To match many names with one entry, use a regular expression instead of `name`:
+要用一个条目匹配多个名称，请改用正则表达式代替 `name`：
 
 ```ros
 /ip/dns/static/add regexp="^host[0-9]+\\.lan\$" address=192.168.88.40
 ```
 
-The router matches the expression against the name in lower case, so write it in lower case. On the command line, a backslash is written as `\\` and `$` as `\$`: the entry above is stored as `^host[0-9]+\.lan$`.
+路由器会以小写形式将表达式与名称进行匹配，因此请以小写形式书写。在命令行中，反斜杠写作 `\\`，`$` 写作 `\$`：上面的条目存储为 `^host[0-9]+\.lan$`。
 
-Create only one entry for each name and record type. When several entries match the same name, for example an entry with `match-subdomain=yes` and an entry for a name below it, the order of the list does not decide which of them answers.
+每个名称和记录类型只创建一个条目。当多个条目匹配同一个名称时，例如一个带 `match-subdomain=yes` 的条目和一个针对其下级名称的条目，列表的顺序并不决定由哪一个进行应答。
 
 ## mDNS repeater
 
-Multicast DNS (mDNS) lets devices find each other in a local network, for example printers (AirPrint), media players (AirPlay, Chromecast) and smart home devices. mDNS stays in one network. The mDNS repeater passes it on between the interfaces you list, so devices in different networks or VLANs can find each other:
+组播 DNS（mDNS）让设备在本地网络中相互发现，例如打印机（AirPrint）、媒体播放器（AirPlay、Chromecast）和智能家居设备。mDNS 仅在单个网络内传播。mDNS 中继会在您列出的接口之间转发它，因此不同网络或 VLAN 中的设备可以相互发现：
 
 ```ros
 /ip/dns/set mdns-repeat-ifaces=bridge,vlan20
 ```
 
-Use interfaces that carry multicast, such as Ethernet, VLAN, bridge or EoIP interfaces. Repeating adds multicast traffic to every listed network.
+使用承载组播的接口，例如 Ethernet、VLAN、网桥或 EoIP 接口。中继会为每个列出的网络增加组播流量。
 
-The router receives the mDNS packets itself, so they pass the input chain of the firewall. The default firewall accepts them on the interfaces in the `LAN` interface list. If your input rules drop UDP port 5353 on a listed interface, for example a VLAN that is not in `LAN`, add this rule before the rules that drop traffic:
+路由器自身接收 mDNS 数据包，因此这些数据包会经过防火墙的 input 链。默认防火墙会在 `LAN` 接口列表中的接口上接受它们。如果您的 input 规则在某个列出的接口上丢弃 UDP 端口 5353，例如不在 `LAN` 中的 VLAN，请在丢弃流量的规则之前添加以下规则：
 
 ```ros
 /ip/firewall/filter/add chain=input protocol=udp dst-port=5353 action=accept comment="accept mDNS"
 ```
 
-## Technical details
+## 技术细节 {#technical-details}
 
-### How the router answers a query
+### 路由器如何应答查询 {#how-the-router-answers-a-query}
 
-What the router answers depends on the entries that exist for the name:
+路由器的应答取决于该名称存在的条目：
 
-| Entries for the name | Answer |
+| 名称对应的条目 | 应答 |
 | :-- | :-- |
-| None | From the cache or the upstream servers. |
-| Static entry, for example A | From the entry, for its record type. Other record types come from upstream; when upstream has none, the router answers `NOERROR` without records. |
-| Name on an adlist | `0.0.0.0` for A and `::` for AAAA, also when a static A or AAAA entry exists. Other record types come from upstream. |
-| `FWD` entry | From the `forward-to` server, or from the upstream servers. The adlists do not apply. |
-| `FWD` and A entries | From the A entry. |
-| `NXDOMAIN` entry | `NXDOMAIN` for all record types. |
+| 无 | 来自缓存或上游服务器。 |
+| 静态条目，例如 A | 来自该条目，按其记录类型。其他记录类型来自上游；当上游没有相应记录时，路由器返回不带记录的 `NOERROR`。 |
+| 名称在 adlist 中 | A 返回 `0.0.0.0`，AAAA 返回 `::`，即使存在静态 A 或 AAAA 条目也是如此。其他记录类型来自上游。 |
+| `FWD` 条目 | 来自 `forward-to` 服务器，或来自上游服务器。adlist 不适用。 |
+| `FWD` 和 A 条目 | 来自 A 条目。 |
+| `NXDOMAIN` 条目 | 所有记录类型均返回 `NXDOMAIN`。 |
 
-Names are matched in lower case. The cache answers with the remaining TTL.
+名称按小写进行匹配。缓存使用剩余 TTL 应答。
 
-### Upstream servers
+### 上游服务器 {#upstream-servers}
 
-- The router tries the static `servers` first, in order, then the `dynamic-servers`, for example those of the DHCP client with `use-peer-dns=yes`.
-- The router waits `query-server-timeout` for an answer before it tries the next server. When a server answers, the router keeps using it for later queries.
-- When no server answers within `query-total-timeout`, the device gets `SERVFAIL`.
-- When `max-concurrent-queries` queries are waiting for upstream answers, the router drops new queries, also those it could answer from the cache, until one of the waiting queries finishes.
-- A change in `/ip/dns` takes effect at once. A query that arrives at that moment can stay unanswered, and the device sends it again. The cache is kept.
+- 路由器会先按顺序尝试静态 `servers`，然后尝试 `dynamic-servers`，例如 DHCP Client 在 `use-peer-dns=yes` 时提供的服务器。
+- 路由器会等待 `query-server-timeout` 时间以获得应答，然后再尝试下一个服务器。当某个服务器应答后，路由器会在后续查询中继续使用它。
+- 如果在 `query-total-timeout` 内没有服务器应答，设备会得到 `SERVFAIL`。
+- 当有 `max-concurrent-queries` 个查询正在等待上游应答时，路由器会丢弃新查询（包括它本可从缓存中应答的查询），直到其中一个等待中的查询完成。
+- `/ip/dns` 中的更改会立即生效。此时到达的查询可能得不到应答，设备会再次发送该查询。缓存会保留。
 
 ### Cache
 
-- `cache-max-ttl` limits the TTL of upstream answers. Static entries use their own `ttl`, 1 day by default.
-- Adlists count against `cache-size`: each name needs about 75 bytes.
-- `/ip/dns/cache` lists the answers the router gives. `/ip/dns/cache/all` also lists the other records it holds, such as the PTR records for static entries. Regular expression entries have no PTR records.
+- `cache-max-ttl` 限制上游应答的 TTL。静态条目使用各自的 `ttl`，默认 1 天。
+- Adlist 会计入 `cache-size`：每个名称约需 75 字节。
+- `/ip/dns/cache` 列出路由器给出的应答。`/ip/dns/cache/all` 还会列出它保存的其他记录，例如静态条目的 PTR 记录。正则表达式条目没有 PTR 记录。
 
 ### Adlists
 
-- Each line holds one name, alone or after an address (`0.0.0.0`, `127.0.0.1` or `::1`) as in a hosts file. Lines and line ends starting with `#` are comments. Names must be in lower case, and wildcards such as `*.example.com` are not supported.
-- Only the listed name is blocked, not the names below it. Blocked answers have a TTL of 2 seconds.
-- The router verifies the certificate of an HTTPS adlist URL (`ssl-verify=yes`). For a server with a self-signed certificate, import its CA certificate into `/certificate`, or set `ssl-verify=no`.
-- The router checks all lists for changes every 4 hours; `/ip/dns/adlist/reload` checks them at once. The router stores the lists on its disk.
-- A router can have up to 64 adlists.
+- 每行包含一个名称，可单独出现，也可像 hosts 文件那样放在地址（`0.0.0.0`、`127.0.0.1` 或 `::1`）之后。以 `#` 开头的行及行尾内容为注释。名称必须为小写，且不支持 `*.example.com` 之类的通配符。
+- 仅阻止列出的名称，不会阻止其下的名称。被阻止的应答 TTL 为 2 秒。
+- 路由器会验证 HTTPS adlist URL 的证书（`ssl-verify=yes`）。对于使用自签名证书的服务器，请将其 CA 证书导入 `/certificate`，或设置 `ssl-verify=no`。
+- 路由器每 4 小时检查所有列表是否有更改；`/ip/dns/adlist/reload` 会立即检查。路由器会将列表存储在其磁盘上。
+- 一台路由器最多可有 64 个 adlist。
 
 ### DNS over HTTPS
 
-- The router keeps one HTTPS connection (TCP port 443) to the DoH server and sends all queries through it.
-- On ARM64 and x86 devices, the router uses HTTP/2 when the server supports it. Other devices use HTTP/1.1.
-- DoH errors are logged in the `dns` topic, for example `DoH server connection error: timeout connecting`.
+- 路由器保持一条到 DoH 服务器的 HTTPS 连接（TCP 端口 443），并通过该连接发送所有查询。
+- 在 ARM64 和 x86 设备上，当服务器支持时，路由器使用 HTTP/2。其他设备使用 HTTP/1.1。
+- DoH 错误记录在 `dns` 主题中，例如 `DoH server connection error: timeout connecting`。
 
 ### Forwarders
 
-- The servers of a forwarder take turns, one query each, across `dns-servers` and `doh-servers`. A query that goes to a server that does not answer fails after `query-total-timeout`.
-- For a forwarder, `verify-doh-cert` is on by default, unlike in `/ip/dns`.
+- 转发器的服务器在 `dns-servers` 和 `doh-servers` 之间轮流处理，每次处理一个查询。发往不应答服务器的查询会在 `query-total-timeout` 后失败。
+- 对于转发器，`verify-doh-cert` 默认开启，这一点与 `/ip/dns` 中不同。
 
 ### VRF
 
-- The resolver answers devices in the VRF set in `vrf`, `main` by default. Devices in other VRFs get no answer.
-- Upstream servers are reached through the main routing table. To reach a server in another VRF, write it as `address@vrf`, for example `servers=10.0.0.1@vrf1`.
+- 解析器会应答 `vrf` 中所设 VRF 内的设备，默认为 `main`。其他 VRF 中的设备不会得到应答。
+- 上游服务器通过主路由表访问。要访问另一个 VRF 中的服务器，请将其写为 `address@vrf`，例如 `servers=10.0.0.1@vrf1`。
 
 ### mDNS repeater
 
-- The router repeats IPv4 mDNS (UDP port 5353 to 224.0.0.251), and sends the packets from its own address on the other interfaces. IPv6 mDNS (ff02::fb) is not repeated.
-- Layer 3 tunnels such as WireGuard carry no multicast, so mDNS cannot be repeated over them.
+- 路由器会中继 IPv4 mDNS（UDP 端口 5353 发往 224.0.0.251），并在其他接口上以自身地址发送这些数据包。IPv6 mDNS（ff02::fb）不会中继。
+- WireGuard 等三层隧道不承载组播，因此无法通过它们中继 mDNS。
 
-For all properties, see [`/ip/dns`](/docs/cli-reference/ip/dns), [`/ip/dns/static`](/docs/cli-reference/ip/dns/static), [`/ip/dns/adlist`](/docs/cli-reference/ip/dns/adlist) and [`/ip/dns/forwarders`](/docs/cli-reference/ip/dns/forwarders) in the CLI reference.
+有关所有属性，请参阅 CLI 参考中的 [`/ip/dns`](/docs/cli-reference/ip/dns)、[`/ip/dns/static`](/docs/cli-reference/ip/dns/static)、[`/ip/dns/adlist`](/docs/cli-reference/ip/dns/adlist) 和 [`/ip/dns/forwarders`](/docs/cli-reference/ip/dns/forwarders)。

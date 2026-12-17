@@ -1,24 +1,24 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T07:43:10.413Z",
- "finished_at": "2026-12-17T08:12:30.496Z",
+ "started_at": "2026-12-17T08:14:39.781Z",
+ "finished_at": "2026-12-17T08:41:46.305Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 576,
- "translated_blocks": 244,
- "translated_titles": 8,
- "translated_sidebar_labels": 5,
+ "translated": 561,
+ "translated_blocks": 301,
+ "translated_titles": 10,
+ "translated_sidebar_labels": 8,
  "translated_comments": 0,
- "llm_translated": 244,
- "tm_reused": 332,
- "pages": 20,
+ "llm_translated": 301,
+ "tm_reused": 260,
+ "pages": 23,
  "block_errors": [
   {
    "file": "docs-7.24/developer-guides/rest-api.md",
    "reason": "meta_reply",
-   "sample": "All [**API**](/docs/7.24/developer-guides/api) features are available via `POST`"
+   "sample": "All [**API**](/docs/developer-guides/api) features are available via `POST`. Enc"
   }
  ],
  "policy_bilingual": {},
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2702,
+  "unchanged": 2711,
   "baselined": 0,
-  "created": 2207,
+  "created": 2198,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,27 +45,27 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 36146,
-  "titles": 769,
-  "labels": 74,
-  "descriptions": 522,
-  "pages": 2069,
-  "units": 37511,
+  "blocks": 35683,
+  "titles": 758,
+  "labels": 67,
+  "descriptions": 504,
+  "pages": 2050,
+  "units": 37012,
   "bySection": {
    "docs": {
     "blocks": 18113,
-    "titles": 286,
+    "titles": 284,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 4355,
-    "titles": 79,
-    "sidebar_labels": 72,
-    "descriptions": 135
+    "blocks": 3893,
+    "titles": 70,
+    "sidebar_labels": 65,
+    "descriptions": 117
    },
    "docs-7.24": {
-    "blocks": 305,
+    "blocks": 304,
     "titles": 2,
     "sidebar_labels": 2,
     "descriptions": 2
@@ -11004,7 +11004,7 @@
     "section": "docs",
     "path": "network-management/dhcp/server.md",
     "blocks": 100,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11044,7 +11044,7 @@
     "section": "docs",
     "path": "network-management/proxy/web-proxy.md",
     "blocks": 71,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12202,162 +12202,18 @@
    },
    {
     "section": "docs-7.25",
-    "path": "network-management/dhcp/server.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/dhcp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/dns.md",
-    "blocks": 53,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/openflow.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/proxy/reverse-proxy.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/proxy/web-proxy.md",
-    "blocks": 71,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/proxy.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/socks/socksify.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/socks.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/btrfs/maintenance.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/btrfs/raid.md",
-    "blocks": 56,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/btrfs/snapshots.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/btrfs.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "storage/dlna.md",
-    "blocks": 39,
+    "blocks": 19,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/encrypted-storage.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/iscsi.md",
-    "blocks": 7,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/nfs.md",
-    "blocks": 7,
-    "title": false,
-    "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "storage/nvme-over-tcp.md",
-    "blocks": 31,
+    "blocks": 0,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/raid/hot-spare.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
@@ -13283,14 +13139,6 @@
    {
     "section": "docs-7.24",
     "path": "developer-guides/rest-api.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "virtual-private-networks/wireguard.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -16653,9 +16501,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 124647,
-  "completion": 134929,
-  "calls": 103
+  "prompt": 159545,
+  "completion": 120460,
+  "calls": 134
  },
  "model": "subq-savant-1.4-free",
  "error": null

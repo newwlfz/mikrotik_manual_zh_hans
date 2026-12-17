@@ -107,6 +107,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "DHCP Server",
+   "original": "DHCP Server",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "DHCPv6 Server",
    "original": "DHCPv6 Server",
    "reason": "model-kept-proper-noun"
@@ -574,6 +579,11 @@
   {
    "key": "Watchdog",
    "original": "Watchdog",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Web Proxy",
+   "original": "Web Proxy",
    "reason": "model-kept-proper-noun"
   },
   {

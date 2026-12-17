@@ -1,69 +1,72 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T074310Z-a3826d",
- "started_at": "2026-12-17T07:43:10.413Z",
- "started_ms": 1797493390413,
+ "run_id": "20261217T081439Z-b89794",
+ "started_at": "2026-12-17T08:14:39.781Z",
+ "started_ms": 1797495279781,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797494890413,
- "deadline": "2026-12-17T08:08:10.413Z",
+ "deadline_ms": 1797496779781,
+ "deadline": "2026-12-17T08:39:39.781Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T08:07:28.557Z",
- "stopped_ms": 1797494848557,
- "elapsed_ms": 1458144,
- "headroom_ms": 41856,
+ "finished_at": "2026-12-17T08:38:58.764Z",
+ "stopped_ms": 1797496738764,
+ "elapsed_ms": 1458983,
+ "headroom_ms": 41017,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "network-management/dhcp/server.md",
-  "page_index": 20
+  "file_rel": "storage/nvme-over-tcp.md",
+  "page_index": 23
  },
  "completed": [
-  "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.24/cli-reference/routing/filter/filter-wizard.md",
-  "docs-7.24/developer-guides/rest-api.md",
-  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/virtual-private-networks/wireguard.md",
-  "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
-  "docs-7.25/cli-reference/routing/filter/filter-wizard.md",
-  "docs-7.25/mobile-networking/lte-5g.md",
-  "docs-7.25/network-management/cloud/communication-mikrotik-cloud-servers.md",
-  "docs-7.25/management-tools/winbox.md",
-  "docs-7.25/network-management/cloud/back-to-home.md",
-  "docs-7.25/network-management/cloud/file-share.md",
-  "docs-7.25/network-management/cloud.md",
-  "docs-7.25/network-management/dhcp/dhcpv6-client.md",
-  "docs-7.25/network-management/dhcp/client.md",
-  "docs-7.25/network-management/dhcp/dhcpv6-server.md",
-  "docs-7.25/network-management/dhcp/relay.md",
+  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/developer-guides/rest-api.md",
+  "docs-7.25/network-management/openflow.md",
   "docs-7.25/network-management/dhcp.md",
+  "docs-7.25/network-management/proxy/reverse-proxy.md",
+  "docs-7.25/network-management/proxy.md",
+  "docs-7.25/network-management/dhcp/server.md",
   "docs-7.25/network-management/dns.md",
-  "docs-7.25/network-management/dhcp/server.md"
+  "docs-7.25/network-management.md",
+  "docs-7.25/network-management/socks/socksify.md",
+  "docs-7.25/network-management/socks.md",
+  "docs-7.25/storage/btrfs/maintenance.md",
+  "docs-7.25/storage/btrfs/snapshots.md",
+  "docs-7.25/storage/btrfs.md",
+  "docs-7.25/storage/encrypted-storage.md",
+  "docs-7.25/network-management/proxy/web-proxy.md",
+  "docs-7.25/storage/nfs.md",
+  "docs-7.25/storage/iscsi.md",
+  "docs-7.25/storage/raid/hot-spare.md",
+  "docs-7.25/storage/btrfs/raid.md",
+  "docs-7.25/storage/dlna.md",
+  "docs-7.25/storage/nvme-over-tcp.md"
  ],
- "completed_pages": 20,
+ "completed_pages": 23,
  "pending": {
-  "blocks": 36146,
-  "titles": 769,
-  "labels": 74,
-  "descriptions": 522,
-  "pages": 2069,
-  "units": 37511,
+  "blocks": 35683,
+  "titles": 758,
+  "labels": 67,
+  "descriptions": 504,
+  "pages": 2050,
+  "units": 37012,
   "bySection": {
    "docs": {
     "blocks": 18113,
-    "titles": 286,
+    "titles": 284,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 4355,
-    "titles": 79,
-    "sidebar_labels": 72,
-    "descriptions": 135
+    "blocks": 3893,
+    "titles": 70,
+    "sidebar_labels": 65,
+    "descriptions": 117
    },
    "docs-7.24": {
-    "blocks": 305,
+    "blocks": 304,
     "titles": 2,
     "sidebar_labels": 2,
     "descriptions": 2
@@ -11002,7 +11005,7 @@
     "section": "docs",
     "path": "network-management/dhcp/server.md",
     "blocks": 100,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -11042,7 +11045,7 @@
     "section": "docs",
     "path": "network-management/proxy/web-proxy.md",
     "blocks": 71,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12200,162 +12203,18 @@
    },
    {
     "section": "docs-7.25",
-    "path": "network-management/dhcp/server.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/dhcp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/dns.md",
-    "blocks": 53,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/openflow.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/proxy/reverse-proxy.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/proxy/web-proxy.md",
-    "blocks": 71,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/proxy.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/socks/socksify.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management/socks.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "network-management.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/btrfs/maintenance.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/btrfs/raid.md",
-    "blocks": 56,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/btrfs/snapshots.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/btrfs.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "storage/dlna.md",
-    "blocks": 39,
+    "blocks": 19,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/encrypted-storage.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/iscsi.md",
-    "blocks": 7,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/nfs.md",
-    "blocks": 7,
-    "title": false,
-    "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "storage/nvme-over-tcp.md",
-    "blocks": 31,
+    "blocks": 0,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "storage/raid/hot-spare.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
@@ -13281,14 +13140,6 @@
    {
     "section": "docs-7.24",
     "path": "developer-guides/rest-api.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "virtual-private-networks/wireguard.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -16651,26 +16502,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1030,
-  "shard_entries": 26359,
-  "merged_entries": 26101
+  "shard_files": 1038,
+  "shard_entries": 26816,
+  "merged_entries": 26552
  },
  "counts": {
-  "translated": 576,
-  "llm_translated": 244,
-  "tm_reused": 332,
-  "titles": 8,
-  "labels": 5,
+  "translated": 561,
+  "llm_translated": 301,
+  "tm_reused": 260,
+  "titles": 10,
+  "labels": 8,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T071259Z-bb4cb0",
+  "run_id": "20261217T074310Z-a3826d",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T07:12:59.930Z",
-  "finished_at": "2026-12-17T07:36:59.931Z",
+  "started_at": "2026-12-17T07:43:10.413Z",
+  "finished_at": "2026-12-17T08:07:28.557Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 617,
-  "tm_merged_entries": 25735
+  "translated": 576,
+  "tm_merged_entries": 26101
  }
 }

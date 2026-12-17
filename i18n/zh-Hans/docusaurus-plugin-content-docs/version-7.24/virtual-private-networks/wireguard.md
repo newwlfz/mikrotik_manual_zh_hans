@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:36:03.410Z'
 translated_at: "2026-12-17T07:43:09.459Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 WireGuard 是一种极为简单却又快速、现代的 VPN，采用最先进的加密技术。它的目标是比 IPsec 更快、更简单、更精简、更实用，同时避免大量令人头疼的问题。它力求性能大幅优于 OpenVPN。WireGuard 被设计为通用型 VPN，既可运行在嵌入式接口上，也可运行在超级计算机上，适用于各种不同的环境。它最初面向 Linux 内核发布，如今已跨平台（Windows、macOS、BSD、iOS、Android），可广泛部署。
@@ -29,15 +29,15 @@ WireGuard 是一种极为简单却又快速、现代的 VPN，采用最先进的
 ### `The vrf` 参数在 WireGuard 上下文中的说明 {#the-vrf-parameter-in-wireguard-context}
 
 :::info
-The `vrf` parameter does **not** apply to the WireGuard interface itself (e.g., `wg0`, `wg1`), but rather to the **UDP socket** used for transporting encrypted packets.
+`vrf` 参数**不**适用于 WireGuard 接口本身（例如 `wg0`、`wg1`），而是适用于传输加密数据包所用的 **UDP 套接字**。
 
-There are two distinct layers in WireGuard operation:
+WireGuard 的工作分为两个不同的层：
 
-1. **WireGuard interface** — this is the virtual network device through which *plain* (unencrypted) packets flow. These packets are encrypted and sent out through the UDP socket, or decrypted when they come in from it.
-2. **UDP sockets** — these handle the *encrypted* traffic: receiving encrypted packets from the network and sending encrypted packets out.
+1. **WireGuard 接口**——这是承载*明文*（未加密）数据包的虚拟网络设备。这些数据包会被加密并通过 UDP 套接字发送出去，或者在从 UDP 套接字传入时被解密。
+2. **UDP 套接字**——负责处理*加密*流量：从网络接收加密数据包，并将加密数据包发送出去。
 
-The `vrf` parameter is relevant to **the UDP socket layer** (case 2). It specifies **which routing table (VRF)** the socket should use to determine how encrypted packets are sent or received.  
-This ensures that encrypted traffic follows the correct routing path and uses the proper source IP, preventing issues where packets might otherwise go out via the wrong interface or route.  
+`vrf` 参数与 **UDP 套接字层**（第 2 种情况）相关。它指定套接字应使用**哪个路由表（VRF）**来决定加密数据包如何发送或接收。  
+这可确保加密流量遵循正确的路由路径并使用正确的源 IP，从而避免出现数据包经由错误的接口或路由发出的问题。  
 
 #### 示例> 假设接口 `eth1` 属于 VRF `foo`。 {#example}
 > 如果希望 WireGuard 通过 `eth1` 发送和接收加密数据包，应使用 `vrf=foo` 配置 WireGuard。  

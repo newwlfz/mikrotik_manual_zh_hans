@@ -1,12 +1,12 @@
 ---
 title: "DHCP"
-description: 'How DHCP and DHCPv6 work in RouterOS: address assignment, leases and renewal, conflict checks, client identification, options and relays, and which RouterOS component to use: the DHCP client, server and relay for IPv4, and the DHCPv6 client, server and relay for IPv6.'
+description: "在 RouterOS 中，DHCP 和 DHCPv6 的工作方式：地址分配、租约与续租、冲突检测、客户端标识、选项和中继，以及应使用哪个 RouterOS 组件：用于 IPv4 的 DHCP 客户端、服务器和中继，以及用于 IPv6 的 DHCPv6 客户端、服务器和中继。"
 tags:
   - 'dhcp'
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/7.25/network-management/dhcp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:43:09.459Z"
+translated_at: "2026-12-17T08:14:39.054Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -109,10 +109,10 @@ DHCP 广播不会跨越路由器，因此 DHCP Server 只能收到与其直接�
 
 DHCPv6（RFC 8415）在 IPv6 中承担相同的作用，但工作方式在多个方面有所不同：
 
-- Clients send their messages from their link-local address to the All_DHCP_Relay_Agents_and_Servers multicast address, `ff02::1:2`. Clients use UDP port 546 and servers use port 547.
-- A client gets its configuration with Solicit, Advertise, Request and Reply messages. With Rapid Commit, Solicit and Reply are enough.
-- Each device has a DHCP Unique Identifier (DUID), and each identity association of a client has an identity association identifier (IAID). The server identifies a client binding by DUID and IAID, not by MAC address.
-- A client can request addresses (IA_NA) and delegated prefixes (IA_PD). With prefix delegation, a router receives a whole prefix, for example a /56 or /60 from an ISP, and uses it to number its own networks.
-- DHCPv6 does not provide a default gateway. Hosts learn their default router from router advertisements (RFC 4861). The managed (M) and other configuration (O) flags in the router advertisements tell hosts whether to use DHCPv6 for addresses or only for other settings. In RouterOS, these flags are the `managed-address-configuration` and `other-configuration` properties of [`/ipv6/nd`](/docs/cli-reference/ipv6/nd). The RouterOS DHCPv6 client can optionally add a default route towards the server with `add-default-route`.
+- 客户端从其链路本地地址向 All_DHCP_Relay_Agents_and_Servers 组播地址 `ff02::1:2` 发送消息。客户端使用 UDP 端口 546，服务器使用端口 547。
+- 客户端通过 Solicit、Advertise、Request 和 Reply 消息获取配置。使用 Rapid Commit 时，Solicit 和 Reply 即可。
+- 每台设备都有一个 DHCP 唯一标识符（DUID），客户端的每个身份关联都有一个身份关联标识符（IAID）。服务器通过 DUID 和 IAID 标识客户端绑定，而不是通过 MAC 地址。
+- 客户端可以请求地址（IA_NA）和委派前缀（IA_PD）。使用前缀委派时，路由器会收到一个完整前缀（例如来自 ISP 的 /56 或 /60），并用它为自己的网络编址。
+- DHCPv6 不提供默认网关。主机通过路由器通告（RFC 4861）获知自己的默认路由器。路由器通告中的 managed（M）和 other configuration（O）标志用于告知主机：是通过 DHCPv6 获取地址，还是仅将其用于其他设置。在 RouterOS 中，这些标志是 [`/ipv6/nd`](/docs/cli-reference/ipv6/nd) 的 `managed-address-configuration` 和 `other-configuration` 属性。RouterOS DHCPv6 客户端可通过 `add-default-route` 选择性地添加指向服务器的默认路由。
 
-For address autoconfiguration without DHCPv6, see [IPv6 Neighbor Discovery](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery). For prefix delegation over PPPoE, see [IPv6 PD over PPP](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp).
+有关不使用 DHCPv6 的地址自动配置，请参阅 [IPv6 Neighbor Discovery](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery)。有关通过 PPPoE 进行前缀委派，请参阅 [IPv6 PD over PPP](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp)。

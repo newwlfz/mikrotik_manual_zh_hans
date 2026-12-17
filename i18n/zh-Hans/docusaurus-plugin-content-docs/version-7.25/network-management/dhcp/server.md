@@ -1,11 +1,11 @@
 ---
 title: "DHCP Server"
-description: 'The RouterOS DHCP server assigns IPv4 addresses and network settings to clients from IP pools, with static leases, networks, DHCP options and option sets, option matchers, RADIUS support, rate limiting and rogue DHCP server alerts.'
+description: "RouterOS DHCP Server 从 IP 地址池向客户端分配 IPv4 地址和网络设置，并支持静态租约、网络、DHCP 选项和选项集、选项匹配器、RADIUS 支持、速率限制以及恶意 DHCP Server 告警。"
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.25/network-management/dhcp/server
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:43:09.459Z"
+translated_at: "2026-12-17T08:14:39.054Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -127,22 +127,21 @@ DHCP server 的所有属性均在 [`/ip/dhcp-server`](/docs/cli-reference/ip/dhc
 - 拥有静态租约的客户端会获得该租约的地址。不对静态地址进行冲突检查。
 - 其他客户端从地址池获取空闲地址。启用 `conflict-detection`（默认）时，服务器会先用 ARP 请求和 ICMP 回显请求检查该地址，因此提供地址会延迟约半秒。如果另一台主机应答，该地址会在租约时长内作为带有 `conflict` 状态的租约保留，服务器会向客户端提供另一个空闲地址。
 
-The server then offers the address, and the lease is bound when the client requests it. When a client releases its address or its lease expires, a dynamic lease is removed and the address returns to the pool; a static lease stays and is used again when the client returns.
+服务器随后提供该地址，客户端请求该地址时，租约即绑定。当客户端释放其地址或租约到期时，动态租约会被删除，地址返回地址池；静态租约则保留，并在客户端再次连接时重新使用。
 
-### Lease storage
+### 租约存储 {#lease-storage}
 
-The server saves its leases to disk periodically, every 5 minutes by default, to reduce writes to the flash storage. This interval and the RADIUS accounting settings are set in `/ip/dhcp-server/config`, see the [`/ip/dhcp-server/config`](/docs/cli-reference/ip/dhcp-server/config) CLI reference.
+服务器会定期将租约保存到磁盘，默认每 5 分钟一次，以减少对闪存的写入。该间隔和 RADIUS 计费设置可在 `/ip/dhcp-server/config` 中配置，请参阅 [`/ip/dhcp-server/config`](/docs/cli-reference/ip/dhcp-server/config) CLI 参考。
 
-### Rate limiting
+### 速率限制 {#rate-limiting}
 
-You can limit the bandwidth of a client with the `rate-limit` property of its lease. The server then adds a dynamic simple queue for the address of the lease.
+可通过客户端租约的 `rate-limit` 属性限制该客户端的带宽。随后，服务器会为该租约的地址添加一个动态简单队列。
 
 :::warning
-Queues do not apply to FastTracked traffic. Make sure the firewall does not FastTrack the traffic you want to limit.
-
+队列不适用于经过 FastTrack 的流量。请确保防火墙未对要限制的流量进行 FastTrack。
 :::
 
-Only static leases can have a rate limit, so first make the lease static:
+只有静态租约才能设置速率限制，因此先将租约设为静态：
 
 ```ros
 [admin@MikroTik] > /ip/dhcp-server/lease/print 
@@ -158,7 +157,7 @@ Flags: X - disabled, R - radius, D - dynamic, B - blocked
  0   192.168.88.254        6C:3B:6B:7C:41:3E MikroTik                DHCPv4_Server                                 bound
 ```
 
-Then set the rate limit. The server creates a dynamic simple queue for the lease:
+然后设置速率限制。服务器会为该租约创建动态简单队列：
 
 ```ros
 [admin@MikroTik] > /ip/dhcp-server/lease/set 0 rate-limit=10M/10M
@@ -170,11 +169,10 @@ Flags: X - disabled, I - invalid, D - dynamic
 ```
 
 :::note
-`allow-dual-stack-queue` is enabled by default, so a DHCP lease and a DHCPv6 binding of the same client share one dynamic simple queue. Without it, the server creates separate queues for IPv4 and IPv6.
-
+`allow-dual-stack-queue` 默认启用，因此同一客户端的 DHCP 租约和 DHCPv6 绑定共享一个动态简单队列。若未启用，服务器会为 IPv4 和 IPv6 分别创建队列。
 :::
 
-The shared queue contains both the IPv4 and the IPv6 address:
+共享队列同时包含 IPv4 和 IPv6 地址：
 
 ```ros
 [admin@MikroTik] > /queue/simple/print 
@@ -185,33 +183,33 @@ Flags: X - disabled, I - invalid, D - dynamic
 
 ## RADIUS Support
 
-The DHCP server can also get leases from a RADIUS server (`use-radius=yes`). It sends and accepts the following RADIUS attributes.
+DHCP Server 还可以从 RADIUS 服务器获取租约（`use-radius=yes`）。它发送并接受以下 RADIUS 属性。
 
 ### Access-Request
 
-- NAS-Identifier - router identity.
-- NAS-IP-Address - IP address of the router itself.
-- NAS-Port - the ID of the interface where the DHCP server is configured. This value is the same as the IF-MIB::ifIndex.
-- NAS-Port-Id - the name of the interface where the DHCP server is configured.
-- NAS-Port-Type - Ethernet.
-- Calling-Station-Id - client identifier (active-client-id).
-- Framed-IP-Address - IP address of the client (active-address).
-- Called-Station-Id - the name of the DHCP server.
-- User-Name - MAC address of the client (active-mac-address).
-- Password - " ".
+- NAS-Identifier - 路由器标识。
+- NAS-IP-Address - 路由器自身的 IP 地址。
+- NAS-Port - 配置 DHCP Server 的接口 ID。该值与 IF-MIB::ifIndex 相同。
+- NAS-Port-Id - 配置 DHCP Server 的接口名称。
+- NAS-Port-Type - Ethernet。
+- Calling-Station-Id - 客户端标识（active-client-id）。
+- Framed-IP-Address - 客户端的 IP 地址（active-address）。
+- Called-Station-Id - DHCP Server 的名称。
+- User-Name - 客户端的 MAC 地址（active-mac-address）。
+- Password - " "。
 
 ### Access-Accept
 
-- Framed-IP-Address - IP address that will be assigned to a client.
-- Framed-Pool - IP pool from which to assign an IP address to a client.
-- Rate-Limit - Data rate limitation for DHCP clients. Format is: `rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time][priority] [rx-rate-min[/tx-rate-min]]]]`. All rates should be numbers with optional 'k' (1,000s) or 'M' (1,000,000s). If tx-rate is not specified, rx-rate is used as tx-rate too. Same goes for tx-burst-rate and tx-burst-threshold and tx-burst-time. If both rx-burst-threshold and tx-burst-threshold are not specified (but burst-rate is specified), rx-rate and tx-rate are used as burst thresholds. If both rx-burst-time and tx-burst-time are not specified, 1s is used as the default. Priority takes values 1..8, where 1 implies the highest priority, but 8 - the lowest. If rx-rate-min and tx-rate-min are not specified, rx-rate and tx-rate values are used. The rx-rate-min and tx-rate-min values cannot exceed rx-rate and tx-rate values.
-- Ascend-Data-Rate - TX/RX data rate limitation if multiple attributes are provided, the first limits the tx data rate, the second - the RX data rate. If used together with Ascend-Xmit-Rate, specifies the RX rate. 0 if unlimited.
-- Ascend-Xmit-Rate - tx data rate limitation. It may be used to specify the TX limit only instead of sending two sequential Ascend-Data-Rate attributes (in that case Ascend-Data-Rate will specify the receive rate). 0 if unlimited.
-- Session-Timeout - max lease time (lease-time).
+- Framed-IP-Address：将分配给客户端的 IP 地址。
+- Framed-Pool：用于向客户端分配 IP 地址的 IP 地址池。
+- Rate-Limit：DHCP 客户端的速率限制。格式为：`rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time][priority] [rx-rate-min[/tx-rate-min]]]]`。所有速率应为数字，可带 'k'（乘以 1,000）或 'M'（乘以 1,000,000）。如果未指定 tx-rate，则 rx-rate 也用作 tx-rate。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。如果 rx-burst-threshold 和 tx-burst-threshold 均未指定（但已指定 burst-rate），则将 rx-rate 和 tx-rate 用作突发阈值。如果 rx-burst-time 和 tx-burst-time 均未指定，则默认使用 1s。priority 取值为 1..8，其中 1 表示最高优先级，8 表示最低优先级。如果未指定 rx-rate-min 和 tx-rate-min，则使用 rx-rate 和 tx-rate 的值。rx-rate-min 和 tx-rate-min 的值不能超过 rx-rate 和 tx-rate 的值。
+- Ascend-Data-Rate：TX/RX 数据速率限制；如果提供多个属性，第一个限制 tx 数据速率，第二个限制 RX 数据速率。如果与 Ascend-Xmit-Rate 一起使用，则指定 RX 速率。0 表示不限速。
+- Ascend-Xmit-Rate：tx 数据速率限制。可仅用它指定 TX 限制，而不发送两个连续的 Ascend-Data-Rate 属性（此时 Ascend-Data-Rate 将指定接收速率）。0 表示不限速。
+- Session-Timeout：最大租约时间（lease-time）。
 
-### Rate limit per lease
+### 每个租约的速率限制 {#rate-limit-per-lease}
 
-A RADIUS server can assign a rate limit to each lease with the Mikrotik-Rate-Limit attribute. First, set the DHCP server to use RADIUS:
+RADIUS 服务器可以使用 Mikrotik-Rate-Limit 属性为每个租约分配速率限制。首先，将 DHCP Server 设置为使用 RADIUS：
 
 ```ros
 /radius
@@ -220,7 +218,7 @@ add address=10.0.0.1 secret=VERYsecret123 service=dhcp
 set dhcp1 use-radius=yes
 ```
 
-Then configure the RADIUS server to send the Mikrotik-Rate-Limit attribute. For FreeRADIUS with MySQL, add entries to the `radcheck` and `radreply` tables for the MAC address of the client, for example:
+然后配置 RADIUS 服务器发送 Mikrotik-Rate-Limit 属性。对于使用 MySQL 的 FreeRADIUS，在 `radcheck` 和 `radreply` 表中为客户端的 MAC 地址添加条目，例如：
 
 ```sql
 INSERT INTO `radcheck` (`username`, `attribute`, `op`, `value`) VALUES
@@ -233,62 +231,61 @@ INSERT INTO `radreply` (`username`, `attribute`, `op`, `value`) VALUES
 
 ## Alerts
 
-The DHCP alert finds rogue DHCP servers on an interface. It watches the DHCP replies on the interface and checks whether each one comes from a valid DHCP server. A reply from an unknown server is logged, and the alert can also run a script:
+DHCP 警报用于发现接口上的恶意 DHCP 服务器。它会监视接口上的 DHCP 应答，并检查每个应答是否来自有效的 DHCP 服务器。来自未知服务器的应答会被记录到日志，该警报还可以运行脚本：
 
 ```ros
 [admin@MikroTik] > /log/print where topics~"dhcp"
  00:34:23 dhcp,critical,error dhcp alert on Public: discovered unknown dhcp server, mac 00:02:29:60:36:E7, ip 10.5.8.236
 ```
 
-Because DHCP replies can be unicast, the alert might not see the offers other servers send to clients. So the alert also acts as a DHCP client: it sends its own DHCPDISCOVER about once a minute.
+由于 DHCP 应答可能是单播的，警报可能看不到其他服务器发送给客户端的 offer。因此警报也会充当 DHCP 客户端：它大约每分钟发送一次自己的 DHCPDISCOVER。
 
 :::warning
-Do not use the DHCP alert on a router that is a DHCP client on the same interface: the DHCPDISCOVER messages the alert sends can disturb the DHCP client. Use the alert on DHCP servers or on routers with a static IP address.
-
+不要在同一接口上同时充当 DHCP 客户端的路由器上使用 DHCP 警报：警报发送的 DHCPDISCOVER 消息会干扰 DHCP 客户端。请在 DHCP 服务器上，或在具有静态 IP 地址的路由器上使用该警报。
 :::
 
 **Sub-menu:** `/ip/dhcp-server/alert`
 
-New alerts are created disabled; enable them after adding. All alert properties are described in the [`/ip/dhcp-server/alert`](/docs/cli-reference/ip/dhcp-server/alert) CLI reference.
+新建的警报默认处于禁用状态；添加后请将其启用。所有警报属性的说明请参阅 [`/ip/dhcp-server/alert`](/docs/cli-reference/ip/dhcp-server/alert) CLI 参考。
 
 ## DHCP Options
 
 **Sub-menu:** `/ip/dhcp-server/option`
 
-You can define additional options for the DHCP server to send. When the same option is set on several levels, the first of these levels wins:
+您可以为 DHCP 服务器定义要发送的附加选项。当同一选项在多个层级上设置时，以这些层级中最先的为准：
 
-1. RADIUS.
-2. Lease.
-3. Server.
-4. Network.
+1. RADIUS
+2. 租约
+3. 服务器
+4. 网络
 
-The server sends an option only when the client asks for it in its parameter request list (option 55). To send an option even when the client does not ask for it, set `force` on the option, for example on the `auto-proxy-config` option from the following examples:
+只有当客户端在其参数请求列表（选项 55）中请求某个选项时，服务器才会发送该选项。若要在客户端未请求时仍发送某个选项，请在该选项上设置 `force`，例如下例中的 `auto-proxy-config` 选项：
 
 ```ros
 /ip/dhcp-server/option/set [find name=auto-proxy-config] force=yes
 ```
 
-All option properties, including how option values are written and which variables they can contain, are described in the [`/ip/dhcp-server/option`](/docs/cli-reference/ip/dhcp-server/option) CLI reference.
+所有选项属性（包括选项值的书写方式以及可包含的变量）均在 [`/ip/dhcp-server/option`](/docs/cli-reference/ip/dhcp-server/option) CLI 参考中说明。
 
-### DHCP Option Sets
+### DHCP 选项集 {#dhcp-option-sets}
 
 **Sub-menu:** `/ip/dhcp-server/option/sets`
 
-This menu allows combining multiple options in option sets, which later can be used to override the default DHCP server option set.
+该菜单允许将多个选项组合为选项集，之后可用选项集覆盖默认的 DHCP Server 选项集。
 
-### Example
+### 示例 {#example}
 
-**Classless Route**
+**无类路由**
 
-The classless static routes option (option 121, RFC 3442) sends routes to the client. This example sends a route to 160.0.0.0/24 and a default route, both through 10.1.101.1. The value consists of:
+无类静态路由选项（选项 121，RFC 3442）向客户端发送路由。此示例发送一条到 160.0.0.0/24 的路由和一条默认路由，二者均经由 10.1.101.1。该值由以下部分组成：
 
-- `18` - Prefix length 24.
-- `A00000` - The significant octets of the destination, 160.0.0.
-- `0A016501` - The gateway, 10.1.101.1.
-- `00` - Prefix length 0, which is the default route.
-- `0A016501` - The gateway of the default route, 10.1.101.1.
+- `18` - 前缀长度 24。
+- `A00000` - 目标地址的有效八位组，即 160.0.0。
+- `0A016501` - 网关，10.1.101.1。
+- `00` - 前缀长度 0，即默认路由。
+- `0A016501` - 默认路由的网关，10.1.101.1。
 
-A client that receives option 121 ignores the router option (option 3), so the default route is included here as well.
+接收选项 121 的客户端会忽略路由器选项（选项 3），因此此处也包含默认路由。
 
 ```ros
 /ip/dhcp-server/option
@@ -297,7 +294,7 @@ add code=121 name=classless value=0x18A000000A016501000A016501
 set 0 dhcp-option=classless
 ```
 
-Result on the client:
+客户端上的结果：
 
 ```ros
 [admin@MikroTik] > /ip/route/print
@@ -308,53 +305,51 @@ DAd 0.0.0.0/0     10.1.101.1         1
 DAd 160.0.0.0/24  10.1.101.1         1
 ```
 
-With the `$(NETWORK_GATEWAY)` variable, the gateway is taken from the network settings instead of being written into the value:
+使用 `$(NETWORK_GATEWAY)` 变量时，网关取自网络设置，而不是写入值中：
 
 ```ros
 /ip/dhcp-server/option
 add name=classless code=121 value="0x18A00000\$(NETWORK_GATEWAY)0x00\$(NETWORK_GATEWAY)"
 ```
 
-**Auto proxy config**
+**自动代理配置**
 
 ```ros
 /ip/dhcp-server/option 
   add code=252 name=auto-proxy-config value="'https://autoconfig.something.lv/wpad.dat'"
 ```
 
-## Option matcher
+## 选项匹配器 {#option-matcher}
 
-The option matcher identifies DHCP clients by any DHCP option in their requests, and gives them an address from a specific IP pool. It compares the option either exactly (`exact`) or looks for the value anywhere in the option (`substring`). Use substring matching when the option contains more than the part you want to match, for example a vendor class identifier that also contains the device model or MAC address.
+选项匹配器根据 DHCP 客户端请求中的任意 DHCP 选项来识别客户端，并从指定的 IP 地址池中为其分配地址。它会对选项进行精确比较（`exact`），或在选项中任意位置查找该值（`substring`）。当选项包含的内容多于要匹配的部分时，例如供应商类别标识符中还包含设备型号或 MAC 地址，请使用子字符串匹配。
 
 :::note
-When two substring matchers match the same option, for example one for "ABC" and one for "ABCDE" with an option value of "ABCDEF", it is random which of them applies.
-
+当两个子字符串匹配器匹配同一个选项时，例如一个匹配 “ABC”，另一个匹配 “ABCDE”，而选项值为 “ABCDEF”，则最终应用哪一个匹配器是随机的。
 :::
 
 :::note
-Clients with a static lease keep their static address, even when a matcher matches them.
-
+即使匹配器命中了具有静态租约的客户端，这些客户端仍会保留其静态地址。
 :::
 
-All matcher properties are described in the [`/ip/dhcp-server/matcher`](/docs/cli-reference/ip/dhcp-server/matcher) CLI reference.
+所有 matcher 属性均记录于 [`/ip/dhcp-server/matcher`](/docs/cli-reference/ip/dhcp-server/matcher) CLI 参考文档中。
 
-### Option matcher examples
+### Option matcher 示例 {#option-matcher-examples}
 
-Match *dhcp1* server clients by *exact* Vendor class identifier (DHCP option 60) and assign an address from the *pool1*:
+通过精确匹配（*exact*）Vendor class identifier（DHCP 选项 60）来匹配 *dhcp1* 服务器的客户端，并从 *pool1* 中分配地址：
 
 ```ros
 /ip/dhcp-server/matcher
 add address-pool=pool1 code=60 matching-type=exact name=test1 server=dhcp1 value=android-dhcp-11
 ```
 
-Match clients on all DHCP servers by *exact* Client Id (DHCP option 61) configured as hex value and assign address from the *pool2*:
+通过精确匹配（*exact*）Client Id（DHCP 选项 61，以十六进制值配置）来匹配所有 DHCP 服务器上的客户端，并从 *pool2* 中分配地址：
 
 ```ros
 /ip/dhcp-server/matcher
 add address-pool=pool2 code=61 matching-type=exact name=test2 server=all value=0x016c3b6bed8364
 ```
 
-Match *dhcp2* server clients *partially* by Hostname (DHCP option 12) and assign an address from the *pool3*:
+按 Hostname（DHCP option 12）对 *dhcp2* 服务器的客户端进行*部分*匹配，并从 *pool3* 分配地址：
 
 ```ros
 /ip/dhcp-server/matcher
