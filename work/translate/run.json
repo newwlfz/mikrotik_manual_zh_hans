@@ -1,20 +1,26 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T18:09:19.133Z",
- "finished_at": "2026-12-17T18:37:50.485Z",
+ "started_at": "2026-12-17T18:40:03.213Z",
+ "finished_at": "2026-12-17T19:07:52.381Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 262,
- "translated_blocks": 38,
+ "translated": 218,
+ "translated_blocks": 11,
  "translated_titles": 3,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 38,
- "tm_reused": 224,
- "pages": 20,
- "block_errors": [],
+ "llm_translated": 11,
+ "tm_reused": 207,
+ "pages": 17,
+ "block_errors": [
+  {
+   "file": "docs/cli-reference/compare-versions.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "import CliCompare from '@site/src/components/CliCompare';"
+  }
+ ],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -25,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2956,
+  "unchanged": 2973,
   "baselined": 0,
-  "created": 1953,
+  "created": 1936,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -39,18 +45,18 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 29030,
-  "titles": 662,
+  "blocks": 29008,
+  "titles": 661,
   "labels": 4,
-  "descriptions": 356,
-  "pages": 1804,
-  "units": 30052,
+  "descriptions": 355,
+  "pages": 1790,
+  "units": 30028,
   "bySection": {
    "docs": {
-    "blocks": 15051,
-    "titles": 256,
+    "blocks": 15029,
+    "titles": 255,
     "sidebar_labels": 0,
-    "descriptions": 352
+    "descriptions": 351
    },
    "docs-7.25": {
     "blocks": 303,
@@ -92,119 +98,7 @@
   "pageList": [
    {
     "section": "docs",
-    "path": "cli-reference/cmr.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/console/inspect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/console/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/check-update.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/config.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/envs.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/kill.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/layers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/log.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/mounts.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/repull.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/restart.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/save.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/start.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -14527,9 +14421,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 35713,
-  "completion": 54537,
-  "calls": 32
+  "prompt": 15163,
+  "completion": 13180,
+  "calls": 13
  },
  "model": "subq-savant-1.4-free",
  "error": null
