@@ -1,46 +1,47 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T112611Z-0d437c",
- "started_at": "2026-12-17T11:26:11.923Z",
- "started_ms": 1797506771923,
+ "run_id": "20261217T115527Z-e17e6c",
+ "started_at": "2026-12-17T11:55:27.900Z",
+ "started_ms": 1797508527900,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797508271923,
- "deadline": "2026-12-17T11:51:11.923Z",
+ "deadline_ms": 1797510027900,
+ "deadline": "2026-12-17T12:20:27.900Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T11:50:11.923Z",
- "stopped_ms": 1797508211923,
+ "finished_at": "2026-12-17T12:19:27.900Z",
+ "stopped_ms": 1797509967900,
  "elapsed_ms": 1440000,
  "headroom_ms": 60000,
  "cursor": {
   "section": "docs",
   "file_rel": "authentication-authorization-accounting/hotspot-captive-portal.md",
-  "page_index": 6
+  "page_index": 7
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs/authentication-authorization-accounting/certificates.md",
   "docs/authentication-authorization-accounting/dot1x.md",
+  "docs/authentication-authorization-accounting/certificates.md",
+  "docs/authentication-authorization-accounting/ppp-aaa.md",
+  "docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
   "docs/authentication-authorization-accounting/hotspot-captive-portal.md"
  ],
- "completed_pages": 6,
+ "completed_pages": 7,
  "pending": {
-  "blocks": 32014,
+  "blocks": 31842,
   "titles": 690,
   "labels": 4,
-  "descriptions": 391,
-  "pages": 1936,
-  "units": 33099,
+  "descriptions": 390,
+  "pages": 1935,
+  "units": 32926,
   "bySection": {
    "docs": {
-    "blocks": 17974,
+    "blocks": 17802,
     "titles": 283,
     "sidebar_labels": 0,
-    "descriptions": 385
+    "descriptions": 384
    },
    "docs-7.25": {
     "blocks": 364,
@@ -83,23 +84,15 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 63,
+    "blocks": 11,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "authentication-authorization-accounting/dot1x.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-    "blocks": 71,
+    "blocks": 32,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -107,7 +100,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 62,
+    "blocks": 22,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -115,7 +108,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/ppp-aaa.md",
-    "blocks": 58,
+    "blocks": 34,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -15573,26 +15566,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1076,
-  "shard_entries": 30409,
-  "merged_entries": 30106
+  "shard_files": 1079,
+  "shard_entries": 30581,
+  "merged_entries": 30278
  },
  "counts": {
-  "translated": 335,
-  "llm_translated": 139,
-  "tm_reused": 196,
+  "translated": 368,
+  "llm_translated": 164,
+  "tm_reused": 204,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T105151Z-99a2ec",
+  "run_id": "20261217T112611Z-0d437c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T10:51:51.329Z",
-  "finished_at": "2026-12-17T11:15:51.329Z",
+  "started_at": "2026-12-17T11:26:11.923Z",
+  "finished_at": "2026-12-17T11:50:11.923Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1489,
-  "tm_merged_entries": 29967
+  "translated": 335,
+  "tm_merged_entries": 30106
  }
 }

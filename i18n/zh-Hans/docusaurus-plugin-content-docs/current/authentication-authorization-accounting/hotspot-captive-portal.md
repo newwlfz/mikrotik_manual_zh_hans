@@ -8,7 +8,7 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T11:26:11.194Z"
+translated_at: "2026-12-17T11:55:27.088Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -162,15 +162,15 @@ Columns: LIST, ADDRESS, CREATION-TIME
     limit-bytes-total=2G
 ```
 
-When a limit is reached, the user is logged out. A new login fails with the message "user daypass has reached uptime limit" or "user daypass has reached traffic limit". The counters of the user are in `/ip/hotspot/user/print detail`. To let the user in again, reset them:
+达到限制后，用户将被注销。再次登录会失败，并提示“user daypass has reached uptime limit”或“user daypass has reached traffic limit”。该用户的计数器位于 `/ip/hotspot/user/print detail` 中。要让该用户重新登录，请重置这些计数器：
 
 ```ros
 /ip/hotspot/user/reset-counters daypass
 ```
 
-### Run a script at login and logout
+### 在登录和注销时运行脚本 {#run-a-script-at-login-and-logout}
 
-The `on-login` and `on-logout` scripts of a user profile run for every user of the profile. This example writes a line to the log:
+用户配置文件的 `on-login` 和 `on-logout` 脚本会为该配置文件中的每个用户运行。以下示例向日志写入一行：
 
 ```ros
 /ip/hotspot/user/profile/set guest \
@@ -191,52 +191,52 @@ The `on-login` and `on-logout` scripts of a user profile run for every user of t
  2026-11-13 20:51:54 script,info HotSpot logout: guest1 admin reset
 ```
 
-The scripts can use these variables:
+脚本可以使用以下变量：
 
-| Variable | Value |
+| 变量 | 值 |
 | :-- | :-- |
-| `$user`, `$username` | The user name. |
-| `$address` | The IP address of the device. |
-| `$"mac-address"` | The MAC address of the device. |
-| `$interface` | The HotSpot interface. When the HotSpot runs on a bridge, this is the bridge, unless `use-ip-firewall` is enabled in the bridge settings; then it is the bridge port of the device. |
-| `$cause` | Only in `on-logout`: why the session ended, for example `user request`, `session timeout`, or `traffic limit reached`. |
-| `$"uptime-secs"` | Only in `on-logout`: the session time in seconds. |
-| `$"bytes-in"`, `$"bytes-out"`, `$"bytes-total"` | Only in `on-logout`: the bytes that the user sent and received. |
-| `$"packets-in"`, `$"packets-out"`, `$"packets-total"` | Only in `on-logout`: the packets that the user sent and received. |
+| `$user`、`$username` | 用户名。 |
+| `$address` | 设备的 IP 地址。 |
+| `$"mac-address"` | 设备的 MAC 地址。 |
+| `$interface` | HotSpot 接口。当 HotSpot 运行在网桥上时，此值为网桥，除非网桥设置中启用了 `use-ip-firewall`；此时为设备的网桥端口。 |
+| `$cause` | 仅在 `on-logout` 中：会话结束的原因，例如 `user request`、`session timeout` 或 `traffic limit reached`。 |
+| `$"uptime-secs"` | 仅在 `on-logout` 中：会话时长（秒）。 |
+| `$"bytes-in"`、`$"bytes-out"`、`$"bytes-total"` | 仅在 `on-logout` 中：用户发送和接收的字节数。 |
+| `$"packets-in"`、`$"packets-out"`、`$"packets-total"` | 仅在 `on-logout` 中：用户发送和接收的数据包数。 |
 
-## Select the login methods
+## 选择登录方式 {#select-the-login-methods}
 
-The `login-by` setting of the server profile in `/ip/hotspot/profile` selects how users can log in. Several methods can be enabled at the same time. The default is `cookie,http-chap`.
+`/ip/hotspot/profile` 中服务器配置的 `login-by` 设置决定用户如何登录。可以同时启用多种方式。默认为 `cookie,http-chap`。
 
-| Method | How the user logs in |
+| 方式 | 用户的登录方式 |
 | :-- | :-- |
-| `http-chap` | With a user name and password on the login page. The page does not send the password itself: JavaScript on the page hashes it together with a challenge from the router. |
-| `http-pap` | With a user name and password on the login page. The password is sent as plain text. A login link or an external page that sends the password directly needs this method. |
-| `https` | As `http-pap`, but the login page is opened over HTTPS. Set `ssl-certificate` in the server profile; the certificate has to be valid for the `dns-name` of the profile. The server then has the `S` flag in `/ip/hotspot/print`. |
-| `cookie` | Automatically, with a browser cookie from an earlier login with a user name and password. The cookie is valid for `http-cookie-lifetime`. |
-| `mac-cookie` | Automatically, by the MAC address of a device that has logged in before, for example a phone. It is a separate method from `cookie` and does not use the browser. |
-| `mac` | Automatically, when a user with the MAC address of the device as its name exists. |
-| `trial` | With a link on the login page, without an account, for a limited time. |
+| `http-chap` | 在登录页面上使用用户名和密码登录。页面本身不发送密码：页面上的 JavaScript 会将密码与路由器提供的质询值一起哈希。 |
+| `http-pap` | 在登录页面上使用用户名和密码登录。密码以明文发送。登录链接或直接发送密码的外部页面需要此方式。 |
+| `https` | 与 `http-pap` 相同，但登录页面通过 HTTPS 打开。请在服务器配置中设置 `ssl-certificate`；证书必须对该配置的 `dns-name` 有效。随后服务器在 `/ip/hotspot/print` 中带有 `S` 标志。 |
+| `cookie` | 自动登录，使用此前通过用户名和密码登录时留下的浏览器 cookie。cookie 在 `http-cookie-lifetime` 内有效。 |
+| `mac-cookie` | 自动登录，依据此前登录过的设备（例如手机）的 MAC 地址。它是与 `cookie` 相互独立的方式，不使用浏览器。 |
+| `mac` | 自动登录，前提是存在以设备 MAC 地址为名称的用户。 |
+| `trial` | 通过登录页面上的链接登录，无需账户，但时间有限。 |
 
-Without `http-pap`, a login that sends the plain password fails with the message "web browser did not send challenge response (try again, enable JavaScript)".
+未启用 `http-pap` 时，发送明文密码的登录会失败，并提示“Web 浏览器未发送质询响应（请重试，启用 JavaScript）”。
 
-### Log in over HTTPS
+### 通过 HTTPS 登录 {#log-in-over-https}
 
-With the `https` method, the login page opens over HTTPS, so the user name and the password are encrypted between the device and the router. The certificate of the login page has to meet two conditions:
+使用 `https` 方法时，登录页面通过 HTTPS 打开，因此用户名和密码在设备与路由器之间是加密的。登录页面的证书必须满足两个条件：
 
-- It is valid for the DNS name of the login page, which is the `dns-name` of the server profile.
-- The devices of the users trust the authority that issued it. A certificate from a public certificate authority meets this condition without any setup on the devices.
+- 该证书对登录页面的 DNS 名称有效，即服务器配置文件的 `dns-name`。
+- 用户设备信任签发该证书的机构。由公共证书颁发机构签发的证书无需在设备上进行任何设置即可满足此条件。
 
-This example uses the IP Cloud name of the router as the name of the login page, and a Let's Encrypt certificate for that name. The IP Cloud DDNS service has to be enabled; see [Let's Encrypt certificate](/docs/authentication-authorization-accounting/certificates#lets-encrypt-certificate). To use a name of your own domain instead, see [Certificate for your own domain name](/docs/authentication-authorization-accounting/certificates#certificate-for-your-own-domain-name).
+本示例使用路由器的 IP Cloud 名称作为登录页面的名称，并为该名称使用 Let's Encrypt 证书。必须先启用 IP Cloud DDNS 服务；请参阅 [Let's Encrypt 证书](/docs/authentication-authorization-accounting/certificates#lets-encrypt-certificate)。如需改用自有域名，请参阅 [为自有域名申请证书](/docs/authentication-authorization-accounting/certificates#certificate-for-your-own-domain-name)。
 
-Request the certificate:
+申请证书：
 
 ```ros
 /certificate
 add-acme name=hotspot-cert domain-names=[/ip/cloud/get dns-name]
 ```
 
-When the certificate is issued, it has the flags `K` and `a` in `/certificate/print`. Then set the name, the certificate and the login method in the server profile:
+证书签发后，在 `/certificate/print` 中会带有 `K` 和 `a` 标志。然后在服务器配置中设置名称、证书和登录方式：
 
 ```ros
 /ip/hotspot/profile
@@ -244,7 +244,7 @@ set hsprof1 dns-name=[/ip/cloud/get dns-name] \
     ssl-certificate=hotspot-cert login-by=cookie,http-chap,https
 ```
 
-The server now has the `S` flag:
+此时服务器已带有 `S` 标志：
 
 ```ros
 [admin@MikroTik] > /ip/hotspot/print
@@ -254,17 +254,17 @@ Columns: NAME, INTERFACE, ADDRESS-POOL, PROFILE, IDLE-TIMEOUT
 0 S hotspot1  bridge     default-dhcp  hsprof1  5m
 ```
 
-To check the result, connect a device to the HotSpot network and open an HTTP site. The device is redirected to `https://<name>/login`, where `<name>` is the IP Cloud name, and the login page opens without a certificate warning. Users do not type the name: they get to the login page through the redirect.
+要检查结果，将设备连接到 HotSpot 网络并打开 HTTP 站点。设备会被重定向到 `https://<name>/login`，其中 `<name>` 是 IP Cloud 名称，登录页面打开时不会出现证书警告。用户无需输入该名称：通过重定向即可进入登录页面。
 
-### Remember devices with a MAC cookie
+### 使用 MAC cookie 记住设备 {#remember-devices-with-a-mac-cookie}
 
-With `mac-cookie`, the user logs in once. After that, the router logs the device in by itself each time it comes back, until the cookie expires. This suits phones, which leave and join the network often.
+使用 `mac-cookie` 时，用户只需登录一次。之后，设备每次重新接入网络时，路由器都会自动将其登录，直到 cookie 过期。这适用于经常离开并重新加入网络的手机。
 
 ```ros
 /ip/hotspot/profile/set hsprof1 login-by=cookie,http-chap,mac-cookie
 ```
 
-The user profile must have `add-mac-cookie=yes`, which is the default, and `mac-cookie-timeout` sets how long the cookie is valid. The cookies are in `/ip/hotspot/cookie`; a MAC cookie has the `M` flag:
+用户配置文件必须设置 `add-mac-cookie=yes`（这是默认值），而 `mac-cookie-timeout` 用于设置 cookie 的有效时长。Cookie 位于 `/ip/hotspot/cookie` 中；MAC cookie 带有 `M` 标志：
 
 ```ros
 /ip/hotspot/cookie/print
@@ -278,51 +278,51 @@ Columns: USER, MAC-ADDRESS, EXPIRES-IN
 1   anna  52:54:09:80:02:01  2d23h59m58s
 ```
 
-The cookie is removed when the user logs out on the status page. To make a device log in again, remove its cookie from this list.
+当用户在状态页面注销时，cookie 会被移除。若要让某台设备重新登录，请从该列表中移除它的 cookie。
 
-### Log in devices by MAC address
+### 通过 MAC 地址登录设备 {#log-in-devices-by-mac-address}
 
-With `mac`, a device needs no login page at all. Add a user whose name is the MAC address of the device:
+使用 `mac` 时，设备完全不需要登录页面。添加一个用户名称为该设备 MAC 地址的用户：
 
 ```ros
 /ip/hotspot/profile/set hsprof1 login-by=cookie,http-chap,mac
 /ip/hotspot/user/add name=00:00:5E:00:53:10 comment="reception TV"
 ```
 
-A MAC address is easy to copy, so use this method only for devices that cannot show a login page.
+MAC 地址很容易被复制，因此仅对无法显示登录页面的设备使用此方法。
 
-### Give trial access
+### 授予试用访问权限 {#give-trial-access}
 
-With `trial`, the login page shows a "Free trial available" link. A user who follows it gets access for `trial-uptime-limit` and can use the trial again after `trial-uptime-reset`:
+使用 `trial` 时，登录页面会显示“可免费试用”链接。用户点击该链接后，可获得时长为 `trial-uptime-limit` 的访问权限，并可在 `trial-uptime-reset` 之后再次使用试用：
 
 ```ros
 /ip/hotspot/profile/set hsprof1 login-by=cookie,http-chap,trial \
     trial-uptime-limit=30m trial-uptime-reset=1d
 ```
 
-The router creates a dynamic user named `T-` and the MAC address of the device for each trial, with the profile set in `trial-user-profile`. When the time is used up, a new trial login fails with the message "has reached uptime limit" until the reset time passes.
+路由器会为每次试用创建一个动态用户，其名称为 `T-` 加上设备的 MAC 地址，其配置文件由 `trial-user-profile` 设置。当时间用尽后，新的试用登录会失败，并显示消息“已达到运行时间上限”，直到重置时间过后。
 
-## Let traffic through without login
+## 允许流量在未登录时通过 {#let-traffic-through-without-login}
 
-### Sites: walled garden
+### 站点：walled garden {#sites-walled-garden}
 
-The walled garden lists the web sites that a device can open before login, for example your own site or a payment page. Rules in `/ip/hotspot/walled-garden` match HTTP and HTTPS requests by the host name of the site:
+walled garden 列出了设备在登录前可以访问的网站，例如你自己的站点或支付页面。`/ip/hotspot/walled-garden` 中的规则按站点的主机名匹配 HTTP 和 HTTPS 请求：
 
 ```ros
 /ip/hotspot/walled-garden/add dst-host=example.com
 /ip/hotspot/walled-garden/add dst-host=*.example.com
 ```
 
-`dst-host` and `path` must match the whole value. Use `*` for any number of characters and `?` for one character. A value that starts with `:` is a regular expression. It matches any part of the value, unless you anchor it with `^` at the start and `$` at the end:
+`dst-host` 和 `path` 必须匹配整个值。使用 `*` 匹配任意数量的字符，使用 `?` 匹配单个字符。以 `:` 开头的值是正则表达式。它匹配值的任意部分，除非在开头用 `^`、在结尾用 `$` 进行锚定：
 
 ```ros
 /ip/hotspot/walled-garden
 add dst-host=":^example\\.com\$" action=allow
 ```
 
-An HTTPS request is matched by its host name only. A rule that has `path` or `method` matches HTTP requests and no HTTPS requests.
+HTTPS 请求仅按其主机名进行匹配。包含 `path` 或 `method` 的规则只匹配 HTTP 请求，不匹配 HTTPS 请求。
 
-Rules in `/ip/hotspot/walled-garden/ip` match packets by address, protocol, and port, so they also work for services other than the web:
+`/ip/hotspot/walled-garden/ip` 中的规则按地址、协议和端口匹配数据包，因此也适用于 Web 以外的服务：
 
 ```ros
 /ip/hotspot/walled-garden/ip/add action=accept \
@@ -331,9 +331,9 @@ Rules in `/ip/hotspot/walled-garden/ip` match packets by address, protocol, and 
     dst-port=443 dst-address=192.0.2.10
 ```
 
-With `dst-host`, the router adds a dynamic rule with the address that the name resolves to.
+使用 `dst-host` 时，路由器会添加一条动态规则，其中的地址为该名称解析得到的地址。
 
-The `hits` counter of a walled garden rule shows that it is used:
+围墙花园规则的 `hits` 计数器可表明该规则已被使用：
 
 ```ros
 /ip/hotspot/walled-garden/print
@@ -350,9 +350,9 @@ Columns: DST-HOST, DST-PORT, ACTION, HITS
 3    *.example.com            allow      1
 ```
 
-### Devices: IP bindings
+### 设备：IP 绑定 {#devices-ip-bindings}
 
-An IP binding in `/ip/hotspot/ip-binding` sets how the HotSpot treats one device, selected by its MAC address or IP address:
+在 `/ip/hotspot/ip-binding` 中的 IP 绑定用于设置 HotSpot 如何处理单个设备，通过其 MAC 地址或 IP 地址进行选择：
 
 ```ros
 /ip/hotspot/ip-binding/add mac-address=00:00:5E:00:53:20 type=bypassed \
@@ -360,13 +360,13 @@ An IP binding in `/ip/hotspot/ip-binding` sets how the HotSpot treats one device
 /ip/hotspot/ip-binding/add mac-address=00:00:5E:00:53:21 type=blocked
 ```
 
-- `bypassed` - the device has network access without login. It is in the host list with the `P` flag and is not in the active list.
-- `blocked` - the device has no access at all, also not to the login page.
-- `regular` - the device logs in as usual; with `to-address`, the HotSpot translates its address to this address.
+- `bypassed` - 设备无需登录即可访问网络。它会以 `P` 标记出现在主机列表中，且不会出现在活动列表中。
+- `blocked` - 设备完全无法访问，也无法访问登录页面。
+- `regular` - 设备照常登录；使用 `to-address` 时，HotSpot 会将其地址转换为该地址。
 
-To create a binding for a device that is already connected, use `/ip/hotspot/host/make-binding` on its entry in the host list.
+要为已连接的设备创建绑定，请在主机列表中的对应条目上使用 `/ip/hotspot/host/make-binding`。
 
-## Authenticate users with RADIUS
+## 使用 RADIUS 认证用户 {#authenticate-users-with-radius}
 
 To keep the users on a RADIUS server, add the server for the `hotspot` service and enable RADIUS in the server profile:
 

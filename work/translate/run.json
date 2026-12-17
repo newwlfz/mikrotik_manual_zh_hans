@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T11:26:11.923Z",
- "finished_at": "2026-12-17T11:53:44.596Z",
+ "started_at": "2026-12-17T11:55:27.900Z",
+ "finished_at": "2026-12-17T12:23:19.800Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 335,
- "translated_blocks": 139,
+ "translated": 368,
+ "translated_blocks": 164,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 139,
- "tm_reused": 196,
- "pages": 6,
+ "llm_translated": 164,
+ "tm_reused": 204,
+ "pages": 7,
  "block_errors": [
   {
    "file": "docs/authentication-authorization-accounting/certificates.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2843,
+  "unchanged": 2847,
   "baselined": 0,
-  "created": 2066,
+  "created": 2062,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,18 +45,18 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 32014,
+  "blocks": 31842,
   "titles": 690,
   "labels": 4,
-  "descriptions": 391,
-  "pages": 1936,
-  "units": 33099,
+  "descriptions": 390,
+  "pages": 1935,
+  "units": 32926,
   "bySection": {
    "docs": {
-    "blocks": 17974,
+    "blocks": 17802,
     "titles": 283,
     "sidebar_labels": 0,
-    "descriptions": 385
+    "descriptions": 384
    },
    "docs-7.25": {
     "blocks": 364,
@@ -99,23 +99,15 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 63,
+    "blocks": 11,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "authentication-authorization-accounting/dot1x.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-    "blocks": 71,
+    "blocks": 32,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -123,7 +115,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 62,
+    "blocks": 22,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -131,7 +123,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/ppp-aaa.md",
-    "blocks": 58,
+    "blocks": 34,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -15589,9 +15581,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 47342,
-  "completion": 53816,
-  "calls": 38
+  "prompt": 60459,
+  "completion": 52003,
+  "calls": 50
  },
  "model": "subq-savant-1.4-free",
  "error": null

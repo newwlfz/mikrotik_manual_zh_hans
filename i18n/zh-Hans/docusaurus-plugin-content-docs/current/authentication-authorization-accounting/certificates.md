@@ -12,7 +12,7 @@ tags:
   - 'scep'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/certificates
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T11:26:11.194Z"
+translated_at: "2026-12-17T11:55:27.088Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -332,16 +332,16 @@ set crl-use=yes crl-download=yes
 download
 ```
 
-RouterOS adds the list of an authority dynamically when the imported authority certificate contains a link to it. With `crl-use=yes`, a connection fails with `crl not found` as long as the list of the authority is not downloaded. The `crl-download` setting lets the device download and update the lists by itself, and the `download` command fetches them immediately.
+当导入的权威证书包含指向其列表的链接时，RouterOS 会动态添加该权威的列表。当 `crl-use=yes` 时，只要该权威的列表尚未下载，连接就会失败并提示 `crl not found`。`crl-download` 设置允许设备自行下载和更新这些列表，而 `download` 命令会立即获取它们。
 
-On the authority, revoke the certificate:
+在权威上吊销证书：
 
 ```ros
 /certificate
 issued-revoke router
 ```
 
-The certificate now has the `R` (revoked) flag:
+该证书现在带有 `R`（已吊销）标志：
 
 ```ros
 [admin@MikroTik] > /certificate/print where name=router
@@ -352,7 +352,7 @@ Columns: NAME, TRUST-STORE, COMMON-NAME, SUBJECT-ALT-NAME
                                               IP:192.168.88.1
 ```
 
-On the client, download the updated list. The `REVOKED` column shows how many certificates the list contains:
+在客户端下载更新后的列表。`REVOKED` 列显示该列表包含多少张证书：
 
 ```ros
 /certificate/crl
@@ -367,7 +367,7 @@ Columns: CERT, TRUST-STORE, LAST-UPDATE, NUM, REVOKED
 0 D example-ca  all          2026-11-16 14:07:24    1        1
 ```
 
-Check that the client now refuses the revoked certificate:
+检查客户端现在是否拒绝已吊销的证书：
 
 ```ros
 /tool/fetch url=https://router.example.com/ output=none \
@@ -383,7 +383,7 @@ Check that the client now refuses the revoked certificate:
 failure: SSL: ssl: cert is revoked by crl - "CN=router.example.com" (6) (/tool/fetch; line 1)
 ```
 
-The HTTPS service of the authority still uses the revoked certificate. Sign a new certificate and give it to the service:
+权威机构的 HTTPS 服务仍在使用已吊销的证书。签发新证书并将其提供给该服务：
 
 ```ros
 /certificate
@@ -395,7 +395,7 @@ sign router2 ca=ca
 set www-ssl certificate=router2
 ```
 
-The client accepts the new certificate:
+客户端接受新证书：
 
 ```ros
 [admin@MikroTik] > /tool/fetch url=https://router.example.com/ output=none \
@@ -409,18 +409,18 @@ The client accepts the new certificate:
     duration: 1s
 ```
 
-A certificate issued by an authority that publishes a revocation list cannot be removed from the authority, only revoked.
+由发布吊销列表的证书颁发机构签发的证书无法从该机构移除，只能吊销。
 
-## Back up the certificate authority
+## 备份证书颁发机构 {#back-up-the-certificate-authority}
 
-The private key of the authority, the certificates it issued and their revocations are kept only on the router. A [configuration export](/docs/getting-started/configuration-management#export-the-configuration) does not contain certificates. For recovery on the same router, keep the authority in a binary [backup](/docs/getting-started/configuration-management/backup), and encrypt the backup with a password, because it contains the private keys:
+证书颁发机构的私钥、其签发的证书及其吊销信息仅保存在路由器上。[配置导出](/docs/getting-started/configuration-management#export-the-configuration)不包含证书。若要在同一路由器上恢复，请将证书颁发机构保存到二进制[备份](/docs/getting-started/configuration-management/backup)中，并使用密码加密该备份，因为其中包含私钥：
 
 ```ros
 /system/backup
 save name=ca-backup password=Use-a-long-password
 ```
 
-The command creates the file `ca-backup.backup`:
+该命令会创建文件 `ca-backup.backup`：
 
 ```ros
 [admin@MikroTik] > /file/print where name~"ca-backup"
@@ -429,16 +429,16 @@ Columns: NAME, TYPE, SIZE, LAST-MODIFIED
 0 ca-backup.backup  backup  36.6KiB  2026-12-02 16:50:31
 ```
 
-Download the file and keep it off the router, see [Files](/docs/system-information-and-utilities/files). Save a new backup after you sign or revoke certificates. A backup restores the private keys only on the router it was made on; for other hardware, also keep the exported keys described in the section Move the authority to another router.
+下载文件并将其保存在路由器之外，请参阅 [Files](/docs/system-information-and-utilities/files)。在签发或吊销证书后，保存新的备份。备份仅会在创建它的路由器上恢复私钥；对于其他硬件，还要保留“将证书颁发机构迁移到另一台路由器”一节中所述的已导出密钥。
 
-To restore the authority on the same router, for example after the authority certificate was removed, upload the file to the router and load it. The router reboots with the whole configuration of the backup, so changes made after the backup are lost:
+要在同一台路由器上恢复证书颁发机构，例如在证书颁发机构证书被删除后，请将文件上传到路由器并加载。路由器会使用备份的完整配置重启，因此备份后所做的更改将丢失：
 
 ```ros
 /system/backup
 load name=ca-backup password=Use-a-long-password
 ```
 
-After the reboot, the authority, the certificates it issued and their revocations are back:
+重启后，证书颁发机构、它签发的证书及其吊销信息都会恢复：
 
 ```ros
 [admin@MikroTik] > /certificate/print where name~"ca|router|client1"
@@ -454,7 +454,7 @@ Columns: NAME, TRUST-STORE, COMMON-NAME, SUBJECT-ALT-NAME
                                                   IP:192.168.88.1
 ```
 
-The router serves the revocation list at the same address again, and the list still contains the revoked certificate. On the client, download the list:
+路由器会再次在同一地址提供吊销列表，并且该列表仍包含已吊销的证书。在客户端上，下载该列表：
 
 ```ros
 /certificate/crl
@@ -469,16 +469,16 @@ Columns: CERT, TRUST-STORE, LAST-UPDATE, NUM, REVOKED
 0 D example-ca  all          2026-12-02 16:51:26    2        1
 ```
 
-`NUM` is the number of the list. The restored authority creates the list again, so the number is higher than before the restore, and `REVOKED` still counts the revoked certificate.
+`NUM` 是列表的编号。恢复后的证书颁发机构会重新创建该列表，因此编号会比恢复前更高，而 `REVOKED` 仍会计入已吊销的证书。
 
-### Move the authority to another router
+### 将证书颁发机构迁移到另一台路由器 {#move-the-authority-to-another-router}
 
-The router encrypts the private keys of the certificates with a key bound to its hardware. A backup restored on another router brings the certificates back with the `K` flag, but their private keys are unusable there:
+路由器使用与自身硬件绑定的密钥加密证书的私钥。在另一台路由器上恢复备份时，证书会带着 `K` 标志恢复，但其私钥在那里无法使用：
 
-- `export-certificate` with `export-passphrase` fails with `only certificate exported!`.
-- The authority fails `issued-revoke` with `bad CA key!`, signs no certificates and serves no revocation list.
+- 带 `export-passphrase` 的 `export-certificate` 会失败，并提示 `only certificate exported!`。
+- 证书颁发机构执行 `issued-revoke` 时会失败，并提示 `bad CA key!`，既不签发证书，也不提供吊销列表。
 
-To move the authority, export it and the certificates the router uses with their private keys, and import the files on the new router. Export them while the old router works, together with the backup, and again after you sign a certificate the router uses:
+要迁移证书颁发机构，请将其与路由器使用的证书及其私钥一起导出，然后在新路由器上导入这些文件。请在旧路由器仍正常工作时连同备份一起导出，并在为路由器使用的证书签名后再次导出：
 
 ```ros
 /certificate
@@ -488,30 +488,30 @@ export-certificate router2 file-name=router2 \
     export-passphrase=Use-a-long-passphrase
 ```
 
-The command creates the files `ca.crt`, `ca.key`, `router2.crt` and `router2.key`. Download them, keep them with the backup and delete them from the router, see [Files](/docs/system-information-and-utilities/files).
+该命令会创建文件 `ca.crt`、`ca.key`、`router2.crt` 和 `router2.key`。请下载这些文件，与备份一同保存，并将其从路由器上删除，参见 [Files](/docs/system-information-and-utilities/files)。
 
-Upload the files to the new router. If the new router got its configuration from a backup of the old router, first remove the restored authority, whose private key is unusable. Removing the authority also removes the certificates it signed:
+将这些文件上传到新路由器。如果新路由器从旧路由器的备份中获取了配置，请先删除已恢复的证书颁发机构，因为其私钥已不可用。删除该证书颁发机构也会删除其签名的证书：
 
 ```ros
 /certificate
 remove ca
 ```
 
-Import the files. Import the server certificate with `trusted=no`, as any certificate that is not an authority:
+导入这些文件。请以 `trusted=no` 导入服务器证书，如同任何非证书颁发机构的证书一样：
 
 ```ros
 /certificate
 
 ```
 
-Select the imported certificate again in each setting that uses it, for example the `www-ssl` service:
+在使用该证书的每项设置中重新选择导入的证书，例如 `www-ssl` 服务：
 
 ```ros
 /ip/service
 set www-ssl certificate=router2
 ```
 
-The authority and the certificate have usable private keys again:
+证书颁发机构和证书的私钥现在又可用了：
 
 ```ros
 [admin@MikroTik] > /certificate/print where name=ca or name=router2
@@ -523,33 +523,33 @@ Columns: NAME, TRUST-STORE, COMMON-NAME, SUBJECT-ALT-NAME
                                                   IP:192.168.88.1
 ```
 
-The authority certificate and its key are the same as on the old router, so devices that trust the authority need no change. The move does not keep:
+证书颁发机构证书及其密钥与旧路由器上相同，因此信任该证书颁发机构的设备无需更改。迁移不会保留以下内容：
 
-- The revocations. The revocation list of the imported authority does not contain the certificates revoked before the move.
-- The certificates the authority issued and that were not imported, for example `client1`. The authority no longer lists them.
-- The address of the revocation list. The imported authority has no `ca-crl-host` and serves a list only after it revokes a certificate. The address of the list contains an internal number of the authority, which changes with the import, so it differs from the link in the authority certificate. Devices that check the list through the link do not find it, and with `crl-use=yes` they reject the certificates of the authority.
+- 吊销信息。导入的证书颁发机构的吊销列表不包含迁移前已吊销的证书。
+- 证书颁发机构签发但未导入的证书，例如 `client1`。证书颁发机构不再列出这些证书。
+- 吊销列表的地址。导入的证书颁发机构没有 `ca-crl-host`，并且仅在其吊销证书后才提供列表。列表地址包含证书颁发机构的内部编号，该编号会随导入而变化，因此与证书颁发机构证书中的链接不同。通过该链接检查列表的设备找不到列表，并且在 `crl-use=yes` 时会拒绝该证书颁发机构的证书。
 
 ## Enrol certificates with SCEP
 
-With the Simple Certificate Enrollment Protocol (SCEP), a device creates its key, sends the request to the authority over HTTP and receives the signed certificate without file transfers. A RouterOS router can be the SCEP server and the SCEP client.
+使用简单证书注册协议（SCEP）时，设备自行生成密钥，通过 HTTP 向授权机构发送请求，并接收已签名的证书，无需传输文件。RouterOS 路由器既可以充当 SCEP 服务器，也可以充当 SCEP 客户端。
 
-On the authority, add a SCEP server for the authority certificate:
+在授权机构上，为授权机构证书添加 SCEP 服务器：
 
 ```ros
 /certificate/scep-server
 add ca-cert=ca path=/scep/example days-valid=365
 ```
 
-Clients reach the server at `http://192.168.88.1/scep/example`. The SCEP server also uses the `www` service on TCP port 80. If the service is disabled, the certificate on the client shows the `requesting-ca-capabilities-failed` status.
+客户端通过 `http://192.168.88.1/scep/example` 访问服务器。SCEP 服务器还使用 TCP 端口 80 上的 `www` 服务。如果该服务已禁用，客户端上的证书会显示 `requesting-ca-capabilities-failed` 状态。
 
-Generate a one-time password for the device you enrol. A request with a valid password is signed without confirmation:
+为要注册的设备生成一次性密码。带有有效密码的请求无需确认即可签名：
 
 ```ros
 [admin@MikroTik] > /certificate/scep-server/otp/generate minutes-valid=30
   password: a0209edb24f942297d5e
 ```
 
-On the client, create a template and enrol it with the password:
+在客户端上，创建模板并使用密码注册它：
 
 ```ros
 /certificate
@@ -559,7 +559,7 @@ add-scep template=branch challenge-password=a0209edb24f942297d5e \
     scep-url=http://192.168.88.1/scep/example
 ```
 
-Check that the client has the certificate with its key:
+检查客户端是否拥有带有其密钥的证书：
 
 ```ros
 [admin@MikroTik] > /certificate/print where name=branch
@@ -569,7 +569,7 @@ Columns: NAME, TRUST-STORE, COMMON-NAME
 0 KT branch  all          branch.example.com
 ```
 
-On the authority, the request is listed as authorized:
+在授权机构上，该请求显示为已授权：
 
 ```ros
 [admin@MikroTik] > /certificate/scep-server/requests/print
@@ -578,62 +578,62 @@ Columns: AUTHORITY, STATUS, COMMON-NAME, CREATED
 0  ca         authorized  branch.example.com  2026-11-16 09:12:37
 ```
 
-A request without a password stays in the `pending` status. Approve it on the authority with `/certificate/scep-server/requests/grant`. The client collects the certificate the next time it asks the server.
+没有密码的请求保持 `pending` 状态。在授权机构上使用 `/certificate/scep-server/requests/grant` 批准它。客户端下次向服务器请求时会获取证书。
 
 ## ACME client
 
-The ACME client gets a certificate from a public certificate authority and renews it automatically. Browsers and other devices trust such a certificate without importing anything.
+ACME 客户端从公共证书颁发机构获取证书，并自动续期。浏览器和其他设备无需导入任何内容即可信任此类证书。
 
-### Let's Encrypt certificate
+### Let's Encrypt 证书 {#lets-encrypt-certificate}
 
-The `add-acme` command requests the certificate. Without `directory-url`, the client uses Let's Encrypt.
+`add-acme` 命令用于请求证书。未指定 `directory-url` 时，客户端使用 Let's Encrypt。
 
-For the [IP Cloud](/docs/network-management/cloud#ddns) name of the router, the client proves the ownership of the name through DNS, so no port has to be open from the internet. Enable the IP Cloud DDNS service first, then request the certificate:
+对于路由器的 [IP Cloud](/docs/network-management/cloud#ddns) 名称，客户端通过 DNS 证明对该名称的所有权，因此无需从互联网开放任何端口。请先启用 IP Cloud DDNS 服务，然后请求证书：
 
 ```ros
 /certificate
 add-acme name=cloud-name domain-names=[/ip/cloud/get dns-name]
 ```
 
-The certificate appears in `/certificate` with the flags `K` and `a` (ACME managed). Check its status. When the certificate is issued, the status shows the time of the next renewal:
+证书会显示在 `/certificate` 中，带有 `K` 和 `a` 标志（由 ACME 管理）。请检查其状态。证书签发后，状态中会显示下次续期的时间：
 
 ```ros
 [admin@MikroTik] > :put [/certificate/get cloud-name acme-status]
 next update at 2027.01.27-07:09:16
 ```
 
-The command also accepts the wildcard of the IP Cloud name, `*.<name>.sn.mynetname.net`. The certificate is then valid for every name under the IP Cloud name.
+该命令也接受 IP Cloud 名称的通配符 `*.<name>.sn.mynetname.net`。此时证书对 IP Cloud 名称下的所有名称均有效。
 
-The client renews the certificate when 80 % of its validity time has passed. To renew it immediately, use `/certificate/acme-renew cloud-name`.
+当证书有效期已过 80% 时，客户端会续订证书。如需立即续订，请使用 `/certificate/acme-renew cloud-name`。
 
-### Certificate for your own domain name
+### 自有域名的证书 {#certificate-for-your-own-domain-name}
 
-For a name that is not an IP Cloud name, the authority validates the name over HTTP. Three conditions have to be met:
+对于不是 IP Cloud 名称的名称，证书颁发机构通过 HTTP 验证该名称。必须满足三个条件：
 
-- The name resolves to the public address of the router.
-- The `www` service is enabled on TCP port 80.
-- TCP port 80 of the router is reachable from the internet.
+- 该名称解析到路由器的公网地址。
+- `www` 服务已在 TCP 端口 80 上启用。
+- 路由器的 TCP 端口 80 可从互联网访问。
 
-Request the certificate:
+申请证书：
 
 ```ros
 /certificate
 add-acme name=public-name domain-names=router.example.com
 ```
 
-Check the status in the same way as for the IP Cloud name. When the validation fails, the entry stays in `/certificate` with the error as its comment, for example `http-01 challenge validation failed`. Remove the entry, correct the cause and run `add-acme` again.
+以与 IP Cloud 名称相同的方式检查状态。验证失败时，该条目会保留在 `/certificate` 中，并以错误作为其注释，例如 `http-01 challenge validation failed`。删除该条目，修正原因，然后再次运行 `add-acme`。
 
 :::warning
-An open TCP port 80 also makes the WebFig login page of the router reachable from the internet. When the IP Cloud name is enough, use it: it needs no open port.
+开放的 TCP 端口 80 还会使路由器的 WebFig 登录页面可从互联网访问。当 IP Cloud 名称已足够时，请使用它：它不需要开放端口。
 :::
 
-## Built-in trust store authorities
+## 内置信任存储证书颁发机构 {#built-in-trust-store-authorities}
 
-RouterOS contains a list of public root certificate authorities. Services use the list to verify public servers without importing a certificate, for example [Fetch](/docs/system-information-and-utilities/fetch) with `check-certificate=yes` or [DNS over HTTPS](/docs/network-management/dns).
+RouterOS 内置一份公共根证书颁发机构列表。各项服务使用该列表验证公共服务器，无需导入证书，例如使用 `check-certificate=yes` 的 [Fetch](/docs/system-information-and-utilities/fetch) 或 [DNS over HTTPS](/docs/network-management/dns)。
 
-The authorities are listed in `/certificate/builtin`.
+这些证书颁发机构列于 `/certificate/builtin` 中。
 
-### Settings
+### 设置 {#settings}
 
 The `builtin-trust-store` setting in `/certificate/settings` selects the services that use the list:
 

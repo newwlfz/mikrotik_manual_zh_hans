@@ -2,14 +2,14 @@
 sidebar_key: "authentication-authorization-accounting/dot1x"
 sidebar_position: 2
 title: "Dot1X"
-description: 'Dot1X is the IEEE 802.1X implementation of RouterOS: authenticate the devices on Ethernet ports with RADIUS, assign VLANs, use guest, reject and server-fail VLANs, authenticate by MAC address, add dynamic switch rules, and connect a RouterOS port as a supplicant.'
+description: "Dot1X 是 RouterOS 对 IEEE 802.1X 的实现：使用 RADIUS 对以太网端口上的设备进行认证，分配 VLAN，使用 guest VLAN、reject VLAN 和 server-fail VLAN，按 MAC 地址认证，添加动态交换机规则，并将 RouterOS 端口作为 supplicant 连接。"
 tags:
   - 'dot1x'
   - 'radius'
   - 'authentication'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/dot1x
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T11:26:11.194Z"
+translated_at: "2026-12-17T11:55:27.088Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -223,7 +223,7 @@ RADIUS 服务器可以限制已认证设备可访问的范围。它通过 Mikrot
 - 规则以 `action drop` 或 `action allow` 结尾。未指定操作时，规则允许通过。
 - 多条规则用逗号分隔。
 
-Drop ARP frames (EtherType 0x0806, decimal 2054):
+丢弃 ARP 帧（EtherType 0x0806，十进制 2054）：
 
 ```text
 Mikrotik-Switching-Filter = "mac-protocol 2054 action drop"
@@ -236,7 +236,7 @@ Flags: X - disabled, I - invalid, D - dynamic
       switch=switch1 ports=ether1 src-mac-address=CC:2D:E0:11:22:33/FF:FF:FF:FF:FF:FF mac-protocol=arp copy-to-cpu=no redirect-to-cpu=no mirror=no new-dst-ports=""
 ```
 
-Allow UDP (IP protocol 17) to the destination port 100 and drop everything else:
+允许 UDP（IP 协议 17）访问目标端口 100，并丢弃其余所有流量：
 
 ```text
 Mikrotik-Switching-Filter = "protocol 17 dst-port 100 action allow, action drop"
@@ -252,7 +252,7 @@ Flags: X - disabled, I - invalid, D - dynamic
       switch=switch1 ports=ether1 src-mac-address=CC:2D:E0:11:22:33/FF:FF:FF:FF:FF:FF copy-to-cpu=no redirect-to-cpu=no mirror=no new-dst-ports=""
 ```
 
-Allow only the MAC address of the authenticated device and drop all other source addresses:
+仅允许已认证设备的 MAC 地址，丢弃其他所有源地址：
 
 ```text
 Mikrotik-Switching-Filter = "action allow, src-mac-address none action drop"
@@ -268,9 +268,9 @@ Flags: X - disabled, I - invalid; D - dynamic
       switch=switch1 ports=ether1 copy-to-cpu=no redirect-to-cpu=no mirror=no new-dst-ports="" 
 ```
 
-### Example
+### 示例 {#example}
 
-The device on `ether2` can reach only the network 192.168.50.0/24 on the UDP port 50. The switch rules work on hardware offloaded bridge ports, so check the `H` flag first:
+`ether2` 上的设备只能访问 UDP 端口 50 上的网络 192.168.50.0/24。交换机规则作用于硬件卸载的网桥端口，因此请先检查 `H` 标志：
 
 ```ros
 /interface/bridge/port/print
@@ -281,7 +281,7 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
  2   H ether12                     bridge1                  yes    1     0x80         10                 10       none
 ```
 
-The RADIUS server sends the attribute in the Access-Accept:
+RADIUS 服务器在 Access-Accept 中发送该属性：
 
 ```text
 02:35:38 radius,debug,packet received Access-Accept with id 121 from 10.1.2.3:1812 
@@ -289,7 +289,7 @@ The RADIUS server sends the attribute in the Access-Accept:
 02:35:38 radius,debug,packet     MT-Switching-Filter = "mac-protocol 2048 dst-address 192.168.50.0/24 dst-port 50 protocol 17 action allow,action drop"
 ```
 
-The authenticator adds two rules:
+认证方添加两条规则：
 
 ```ros
 /interface/ethernet/switch/rule/print 
@@ -301,24 +301,24 @@ Flags: X - disabled, I - invalid; D - dynamic
       switch=switch1 ports=ether2 src-mac-address=CC:2D:E0:11:22:33/FF:FF:FF:FF:FF:FF copy-to-cpu=no redirect-to-cpu=no mirror=no new-dst-ports="" 
 ```
 
-## Connect a RouterOS port as a supplicant
+## 将 RouterOS 端口作为请求方连接 {#connect-a-routeros-port-as-a-supplicant}
 
-A router or switch can authenticate its own port to an 802.1X network. The methods are EAP-MSCHAPv2, EAP-PEAP (PEAPv0 with EAP-MSCHAPv2), EAP-TTLS and EAP-TLS.
+路由器或交换机可以将自身的端口认证到 802.1X 网络。认证方法有 EAP-MSCHAPv2、EAP-PEAP（PEAPv0 配合 EAP-MSCHAPv2）、EAP-TTLS 和 EAP-TLS。
 
-With a name and a password:
+使用名称和密码时：
 
 ```ros
 /interface/dot1x/client/add interface=ether2 \
     eap-methods=eap-peap identity=tst password=Example-pass-1
 ```
 
-- EAP-PEAP, EAP-TTLS and EAP-TLS check the certificate of the RADIUS server. Import the certificate authority that signed it as a trusted [certificate](/docs/authentication-authorization-accounting/certificates) first. Without it the authentication is refused, and the log has `rejected: ssl: no trusted CA certificate found`.
-- EAP-MSCHAPv2 needs no certificate, but it does not check the server.
-- `check-certificate` decides how the client treats the server certificate. The default is `yes`. With `no`, the client accepts any server certificate, and the authentication works with an authority the client does not trust. With `yes`, the signer must be trusted, and a revoked certificate is refused when revocation checking is on. `yes-without-crl` checks the signer and skips the revocation list.
-- `anon-identity` is the name that EAP-PEAP and EAP-TTLS show outside the encrypted tunnel. Without it, `identity` is used. With it, the authenticator lists the session with the outer name.
-- `eap-methods` can list several methods.
+- EAP-PEAP、EAP-TTLS 和 EAP-TLS 会校验 RADIUS 服务器的证书。请先导入签发该证书的证书颁发机构，作为受信任的[证书](/docs/authentication-authorization-accounting/certificates)。缺少该证书时，认证会被拒绝，日志中会出现 `rejected: ssl: no trusted CA certificate found`。
+- EAP-MSCHAPv2 不需要证书，但它也不校验服务器。
+- `check-certificate` 决定客户端如何处理服务器证书。默认为 `yes`。设为 `no` 时，客户端接受任意服务器证书，即使客户端不信任该证书颁发机构，认证也能成功。设为 `yes` 时，签发者必须受信任，并且启用吊销检查时，已吊销的证书会被拒绝。`yes-without-crl` 会校验签发者，但跳过吊销列表。
+- `anon-identity` 是 EAP-PEAP 和 EAP-TTLS 在加密隧道之外显示的名称。未设置时，使用 `identity`。设置后，认证方以外层名称列出该会话。
+- `eap-methods` 可以列出多种方法。
 
-EAP-TLS uses a client certificate in place of the password. Import the certificate with its private key, and name it in `certificate`:
+EAP-TLS 使用客户端证书代替密码。请连同私钥一起导入证书，并在 `certificate` 中指定其名称：
 
 ```ros
 /interface/dot1x/client/add interface=ether2 eap-methods=eap-tls \
@@ -332,28 +332,28 @@ EAP-TLS uses a client certificate in place of the password. Import the certifica
    certificate=dot1x-client check-certificate=yes status="authenticated"
 ```
 
-| Status | Meaning |
+| 状态 | 含义 |
 | :-- | :-- |
-| `authenticated` | The authentication succeeded. |
-| `authenticating` | The client reached the authenticator and the authentication is in progress. |
-| `rejected` | The server refused the client. |
-| `disabled` | The client is disabled. |
-| `interface is down` | The interface is not running. |
-| `error` | An internal error. |
+| `authenticated` | 认证成功。 |
+| `authenticating` | 客户端已连接到认证器，认证正在进行中。 |
+| `rejected` | 服务器拒绝了客户端。 |
+| `disabled` | 客户端已禁用。 |
+| `interface is down` | 接口未运行。 |
+| `error` | 内部错误。 |
 
-## Check and troubleshoot
+## 检查与故障排除 {#check-and-troubleshoot}
 
-| What you see | What to check |
+| 现象 | 检查内容 |
 | :-- | :-- |
-| The port stays `un-authorized`. | The device has no supplicant. For such devices, use `guest-vlan-id` or `auth-types=dot1x,mac-auth`. |
-| The port is `rejected-holding`, the client is `rejected`. | The RADIUS server refused the name, the password or the certificate. Check the log of the server. |
-| The client is `rejected`, and its log has `no trusted CA certificate found`. | Import the certificate authority of the RADIUS server on the client as a trusted certificate, or set `check-certificate=no` to accept any server certificate. |
-| The client stays `authenticating` and the RADIUS server gets no request. | The authenticator cannot reach the server. Check the `/radius` entry: it needs `service=dot1x`, the address and the secret. See [RADIUS](/docs/authentication-authorization-accounting/radius). |
-| The device is authenticated but not in the VLAN. | The bridge needs `vlan-filtering=yes`, and the Access-Accept must have the three tunnel attributes. Check them with the `radius,debug` log topics. |
+| 端口保持 `un-authorized`。 | 设备没有 supplicant。对于此类设备，请使用 `guest-vlan-id` 或 `auth-types=dot1x,mac-auth`。 |
+| 端口为 `rejected-holding`，客户端为 `rejected`。 | RADIUS 服务器拒绝了名称、密码或证书。请检查服务器的日志。 |
+| 客户端为 `rejected`，其日志中有 `no trusted CA certificate found`。 | 在客户端上导入 RADIUS 服务器的证书颁发机构作为受信任证书，或设置 `check-certificate=no` 以接受任意服务器证书。 |
+| 客户端一直停留在 `authenticating`，且 RADIUS 服务器未收到请求。 | 认证方无法访问服务器。请检查 `/radius` 条目：它需要 `service=dot1x`、地址和密钥。请参阅 [RADIUS](/docs/authentication-authorization-accounting/radius)。 |
+| 设备已通过认证，但不在 VLAN 中。 | 网桥需要 `vlan-filtering=yes`，且 Access-Accept 必须包含三个隧道属性。请使用 `radius,debug` 日志主题检查它们。 |
 
-Keep RSTP or MSTP enabled on a bridge that has Dot1X ports: without a spanning tree protocol, EAP packets from the device may not be accepted. A bridge has `protocol-mode=rstp` by default. For a port that must not send BPDUs or must ignore received BPDUs, set `edge=yes` on the bridge port.
+在带有 Dot1X 端口的网桥上保持启用 RSTP 或 MSTP：没有生成树协议，来自设备的 EAP 数据包可能不被接受。网桥默认具有 `protocol-mode=rstp`。对于不得发送 BPDU 或必须忽略收到的 BPDU 的端口，请在网桥端口上设置 `edge=yes`。
 
-## Read more
+## 阅读更多 {#read-more}
 
 - [`/interface/dot1x/server`](/docs/cli-reference/interface/dot1x/server), [`/interface/dot1x/server/active`](/docs/cli-reference/interface/dot1x/server/active), [`/interface/dot1x/server/state`](/docs/cli-reference/interface/dot1x/server/state), [`/interface/dot1x/client`](/docs/cli-reference/interface/dot1x/client)
 - [RADIUS](/docs/authentication-authorization-accounting/radius)

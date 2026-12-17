@@ -9,7 +9,7 @@ tags:
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T11:26:11.194Z"
+translated_at: "2026-12-17T11:55:27.088Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -119,100 +119,100 @@ ip=$(ip) mac=$(mac) link-login=$(link-login)
 ip=192.168.88.254 mac=52:54:09:80:02:01 link-login=http://hotspot.lan/login?dst=http%3A%2F%2Fexample.com%2F
 ```
 
-Every variable also exists with the `-esc` suffix, for example `$(mac-esc)`. This form is escaped for use inside a URL: `52:54:09:80:02:01` becomes `52%3A54%3A09%3A80%3A02%3A01`. Use it when you put a variable into a link. For example, `` breaks when the user name is `123&456=1 2`; with `$(mac-esc)` and `$(username-esc)` the user name is sent as `123%26456%3D1+2`.
+每个变量也都有带 `-esc` 后缀的形式，例如 `$(mac-esc)`。该形式会转义以便在 URL 中使用：`52:54:09:80:02:01` 变为 `52%3A54%3A09%3A80%3A02%3A01`。将变量放入链接时请使用该形式。例如，当用户名为 `123&456=1 2` 时，`` 会失效；使用 `$(mac-esc)` 和 `$(username-esc)` 后，用户名会以 `123%26456%3D1+2` 发送。
 
-Some links use `http://` URLs. If you use HTTPS, build the link yourself, for example `https://$(hostname)/$(target-dir)status` instead of `$(link-status)`.
+部分链接使用 `http://` URL。如需使用 HTTPS，请自行构建链接，例如使用 `https://$(hostname)/$(target-dir)status` 而不是 `$(link-status)`。
 
 ### Server
 
-- **hostname** - the DNS name of the HotSpot, or its IP address if no DNS name is set (`hotspot.lan`).
-- **identity** - the identity of the router (`MikroTik`).
-- **login-by** - the login method that the user used.
-- **plain-passwd** - `yes` if the `http-pap` login method is enabled, otherwise `no`.
-- **server-address** - the address and port of the HotSpot server (`192.168.88.1:80`).
-- **ssl-login** - `yes` if the page was requested over HTTPS, otherwise `no`.
-- **server-name** - the name of the HotSpot server in `/ip/hotspot` (`hotspot1`).
+- **hostname** - HotSpot 的 DNS 名称；若未设置 DNS 名称，则为其 IP 地址（`hotspot.lan`）。
+- **identity** - 路由器的 identity（`MikroTik`）。
+- **login-by** - 用户使用的登录方式。
+- **plain-passwd** - 若启用了 `http-pap` 登录方式则为 `yes`，否则为 `no`。
+- **server-address** - HotSpot 服务器的地址和端口（`192.168.88.1:80`）。
+- **ssl-login** - 若页面通过 HTTPS 请求则为 `yes`，否则为 `no`。
+- **server-name** - `/ip/hotspot` 中 HotSpot 服务器的名称（`hotspot1`）。
 
-### Links
+### 链接 {#links}
 
-- **link-login** - the login page, with the requested URL (`http://hotspot.lan/login?dst=http%3A%2F%2Fexample.com%2F`).
-- **link-login-only** - the login page, without the requested URL (`http://hotspot.lan/login`).
-- **link-logout** - the logout page (`http://hotspot.lan/logout`).
-- **link-status** - the status page (`http://hotspot.lan/status`).
-- **link-orig** - the URL that the user requested (`http://example.com/`).
-- **link-redirect** - the URL to which the page redirects the user.
-- **link-advert** - the advertisement that is due.
+- **link-login** - 登录页面，包含请求的 URL（`http://hotspot.lan/login?dst=http%3A%2F%2Fexample.com%2F`）。
+- **link-login-only** - 登录页面，不包含请求的 URL（`http://hotspot.lan/login`）。
+- **link-logout** - 注销页面（`http://hotspot.lan/logout`）。
+- **link-status** - 状态页面（`http://hotspot.lan/status`）。
+- **link-orig** - 用户请求的 URL（`http://example.com/`）。
+- **link-redirect** - 页面将用户重定向到的 URL。
+- **link-advert** - 应展示的广告。
 
-### Client
+### 客户端 {#client}
 
-- **domain** - the domain name of the user (`example.com`).
-- **interface-name** - the name of the HotSpot interface (`bridge`).
-- **ip** - the IP address of the client (`192.168.88.254`).
-- **logged-in** - `yes` if the user is logged in, otherwise `no`.
-- **mac** - the MAC address of the client (`52:54:09:80:02:01`).
-- **trial** - `yes` if the user can use trial access, otherwise `no`.
-- **username** - the name of the user (`anna`).
-- **host-ip** - the IP address of the client in `/ip/hotspot/host`.
-- **vlan-id** - the ID of the VLAN interface through which the client is connected.
+- **domain** - 用户的域名（`example.com`）。
+- **interface-name** - HotSpot 接口的名称（`bridge`）。
+- **ip** - 客户端的 IP 地址（`192.168.88.254`）。
+- **logged-in** - 若用户已登录则为 `yes`，否则为 `no`。
+- **mac** - 客户端的 MAC 地址（`52:54:09:80:02:01`）。
+- **trial** - 若用户可使用试用访问则为 `yes`，否则为 `no`。
+- **username** - 用户的名称（`anna`）。
+- **host-ip** - 客户端在 `/ip/hotspot/host` 中的 IP 地址。
+- **vlan-id** - 客户端所连接的 VLAN 接口的 ID。
 
-### Session
+### 会话 {#session}
 
-- **idle-timeout** - the idle timeout (`20m`, or empty if none).
-- **idle-timeout-secs** - the idle timeout in seconds (`88`, or `0` if none).
-- **limit-bytes-in** - the limit of bytes that the user can send (`1000000`, or `---` if none).
-- **limit-bytes-out** - the limit of bytes that the user can receive (`1000000`, or `---` if none).
-- **refresh-timeout** - the refresh interval of the status page (`1m30s`, or empty if none).
-- **refresh-timeout-secs** - the refresh interval of the status page in seconds (`90`, or `0` if none).
-- **session-timeout**, **session-time-left** - the session time that is left (`5h`, or empty if none).
-- **session-timeout-secs**, **session-time-left-secs** - the session time that is left, in seconds (`3475`, or `0` if none).
-- **uptime** - the time since login (`10h2m33s`).
-- **uptime-secs** - the time since login in seconds (`125`).
+- **idle-timeout** - 空闲超时（`20m`，若无则为空）。
+- **idle-timeout-secs** - 以秒表示的空闲超时（`88`，若无则为 `0`）。
+- **limit-bytes-in** - 用户可发送的字节数上限（`1000000`，若无则为 `---`）。
+- **limit-bytes-out** - 用户可接收的字节数上限（`1000000`，若无则为 `---`）。
+- **refresh-timeout** - 状态页面的刷新间隔（`1m30s`，若无则为空）。
+- **refresh-timeout-secs** - 以秒表示的状态页面刷新间隔（`90`，若无则为 `0`）。
+- **session-timeout**、**session-time-left** - 剩余会话时间（`5h`，若无则为空）。
+- **session-timeout-secs**、**session-time-left-secs** - 以秒表示的剩余会话时间（`3475`，若无则为 `0`）。
+- **uptime** - 自登录以来的时间（`10h2m33s`）。
+- **uptime-secs** - 以秒表示的自登录以来的时间（`125`）。
 
-### Traffic counters
+### 流量计数器 {#traffic-counters}
 
-These variables have values only on the status and logout pages:
+这些变量仅在状态页面和注销页面上有值：
 
-- **bytes-in** - the number of bytes received from the user (`15423`).
-- **bytes-in-nice** - the same in a readable form.
-- **bytes-out** - the number of bytes sent to the user (`11352`).
-- **bytes-out-nice** - the same in a readable form.
-- **packets-in** - the number of packets received from the user (`251`).
-- **packets-out** - the number of packets sent to the user (`211`).
-- **remain-bytes-in** - the bytes left until `limit-bytes-in` is reached (`337465`, or `---` if no limit).
-- **remain-bytes-out** - the bytes left until `limit-bytes-out` is reached (`124455`, or `---` if no limit).
-- **remain-bytes-total** - the bytes left until `limit-bytes-total` is reached.
+- **bytes-in** - 从用户接收的字节数（`15423`）。
+- **bytes-in-nice** - 同上，以可读形式表示。
+- **bytes-out** - 发送给用户的字节数（`11352`）。
+- **bytes-out-nice** - 同上，以可读形式表示。
+- **packets-in** - 从用户接收的数据包数（`251`）。
+- **packets-out** - 发送给用户的数据包数（`211`）。
+- **remain-bytes-in** - 达到 `limit-bytes-in` 前剩余的字节数（`337465`，无限制时为 `---`）。
+- **remain-bytes-out** - 达到 `limit-bytes-out` 前剩余的字节数（`124455`，无限制时为 `---`）。
+- **remain-bytes-total** - 达到 `limit-bytes-total` 前剩余的字节数。
 
 ### Other
 
-- **session-id** - the value of the `session-id` parameter of the last request.
-- **var** - the value of the `var` parameter of the last request.
-- **error** - the error message, if something failed (`invalid username or password`). Only on the login page.
-- **error-orig** - the original error message, before it is replaced by the text from `errors.txt`. Only on the login page.
-- **chap-id** - the CHAP ID (`\371`). Only on the login page.
-- **chap-challenge** - the CHAP challenge (`\357\015\330\013\021\234\145\245\303\253\142\246\133\175\375\316`). Only on the login page.
-- **popup** - `true` or `false`: whether to open the status pop-up window. Only on the login page.
-- **advert-pending** - `yes` if an advertisement is due, otherwise `no`.
-- **http-status** - sets the HTTP status code and message, as described in the HTTP status and headers section.
-- **http-header** - sets an HTTP header.
+- **session-id** - 上一次请求的 `session-id` 参数值。
+- **var** - 上一次请求的 `var` 参数值。
+- **error** - 错误消息，发生失败时显示（`invalid username or password`）。仅出现在登录页面。
+- **error-orig** - 原始错误消息，即被 `errors.txt` 中的文本替换前的消息。仅出现在登录页面。
+- **chap-id** - CHAP ID（`\371`）。仅出现在登录页面。
+- **chap-challenge** - CHAP 质询值（`\357\015\330\013\021\234\145\245\303\253\142\246\133\175\375\316`）。仅出现在登录页面。
+- **popup** - `true` 或 `false`：是否打开状态弹出窗口。仅出现在登录页面。
+- **advert-pending** - 如果应显示广告则为 `yes`，否则为 `no`。
+- **http-status** - 设置 HTTP 状态码和消息，如 HTTP 状态和标头部分所述。
+- **http-header** - 设置 HTTP 标头。
 
 ### RADIUS
 
-- **radius\<id>** - the attribute with this ID as a text string. Empty if RADIUS authentication was not used.
-- **radius\<id>u** - the attribute with this ID as an unsigned integer. `0` if RADIUS authentication was not used.
-- **radius\<id>-\<vnd-id>** - the attribute with this ID and vendor ID as a text string.
-- **radius\<id>-\<vnd-id>u** - the attribute with this ID and vendor ID as an unsigned integer.
+- **radius\<id>** - 以文本字符串形式表示此 ID 的属性。未使用 RADIUS 认证时为空。
+- **radius\<id>u** - 以无符号整数形式表示此 ID 的属性。未使用 RADIUS 认证时为 `0`。
+- **radius\<id>-\<vnd-id>** - 以文本字符串形式表示此 ID 和供应商 ID 的属性。
+- **radius\<id>-\<vnd-id>u** - 以无符号整数形式表示此 ID 和供应商 ID 的属性。
 
-### Request headers
+### 请求头 {#request-headers}
 
-The pages can read the HTTP headers of the request with `$(header-name)`. For example, `$(user-agent)` is the browser of the user. The last example on this page uses it.
+页面可以通过 `$(header-name)` 读取请求的 HTTP 头。例如，`$(user-agent)` 是用户的浏览器。本页最后一个示例使用了它。
 
 ## Conditions
 
-A page can show a part of its content only when a condition is true:
+只有当条件为真时，页面才会显示其部分内容：
 
-- `$(if name)` - true if the variable is not empty.
-- `$(if name == value)` and `$(if name != value)` - compare the variable with a value.
-- `$(elif name == value)`, `$(else)`, and `$(endif)` continue and end the condition.
+- `$(if name)` - 如果变量不为空，则为真。
+- `$(if name == value)` 和 `$(if name != value)` - 将变量与值进行比较。
+- `$(elif name == value)`、`$(else)` 和 `$(endif)` 用于继续和结束条件。
 
 ```html
 some content, which is always displayed
@@ -230,18 +230,18 @@ $(endif)
 other content, which is always displayed
 ```
 
-Only one of the parts is shown: the first one whose condition is true.
+仅显示其中一个部分：即条件为真的第一个部分。
 
-## HTTP status and headers
+## HTTP 状态和响应头 {#http-status-and-headers}
 
-Two variables are set, not tested, although they are written as conditions. `http-status` sets the status line of the HTTP response, and `http-header` adds a header. The default `rlogin.html` starts with these lines:
+有两个变量虽然写成条件，但实际是用于设置，而不是进行测试。`http-status` 设置 HTTP 响应的状态行，`http-header` 添加一个响应头。默认的 `rlogin.html` 以以下行开头：
 
 ```html
 $(if http-status == 302)Hotspot login required$(endif)
 $(if http-header == "Location")$(link-redirect)$(endif)
 ```
 
-If `$(link-redirect)` is `http://192.168.88.1/login`, the response to the client starts with:
+如果 `$(link-redirect)` 为 `http://192.168.88.1/login`，则返回给客户端的响应以以下内容开头：
 
 ```text
 HTTP/1.0 302 Hotspot login required
@@ -249,57 +249,57 @@ HTTP/1.0 302 Hotspot login required
 Location: http://192.168.88.1/login
 ```
 
-The syntax:
+语法：
 
 ```html
 $(if http-status == XYZ)HTTP_STATUS_MESSAGE$(endif)
 $(if http-header == HTTP_HEADER_NAME)HTTP_HEADER_VALUE$(endif)
 ```
 
-- `XYZ` - the status code: three digits, the first one not 0.
-- `HTTP_STATUS_MESSAGE` - the text after the status code.
-- `HTTP_HEADER_NAME` and `HTTP_HEADER_VALUE` - the name and the value of the header.
+- `XYZ` - 状态码：三位数字，第一位不为 0。
+- `HTTP_STATUS_MESSAGE` - 状态码之后的文本。
+- `HTTP_HEADER_NAME` 和 `HTTP_HEADER_VALUE` - 标头的名称和值。
 
-Variables and conditions inside the message and the header value are processed as usual. If the same header is added several times, the last one is used. This way a page can replace a regular header, for example `Content-Type` or `Cache-Control`.
+消息和标头值中的变量与条件按常规方式处理。如果多次添加相同的标头，则使用最后一个。这样页面就可以替换常规标头，例如 `Content-Type` 或 `Cache-Control`。
 
-## Error messages
+## 错误消息 {#error-messages}
 
-The texts of the error messages are in the `errors.txt` file of the directory. Edit the file to change or translate them. The file explains each message, and the messages can use variables. For example, this line:
+错误消息的文本位于该目录的 `errors.txt` 文件中。编辑该文件即可更改或翻译这些文本。该文件对每条消息进行说明，并且消息中可以使用变量。例如，以下行：
 
 ```text
 invalid-username = wrong name or password for $(username) from $(ip)
 ```
 
-shows "wrong name or password for anna from 192.168.88.253" on the login page after a failed login.
+在登录失败后，登录页面上会显示“wrong name or password for anna from 192.168.88.253”。
 
-## Several versions of the pages
+## 页面的多个版本 {#several-versions-of-the-pages}
 
-One HotSpot server can have several sets of pages, for example one for each language. Create a sub-directory in the HTML directory and put the pages that differ into it. For a Latvian version, create the `lv` sub-directory with the translated `login.html`, `logout.html`, `status.html`, `alogin.html`, `radvert.html`, and `errors.txt`. A page that is not in the sub-directory is taken from the main directory.
+一个 HotSpot 服务器可以有多套页面，例如每种语言对应一套。在 HTML 目录中创建子目录，并将有差异的页面放入其中。对于拉脱维亚语版本，创建 `lv` 子目录，并在其中放入翻译后的 `login.html`、`logout.html`、`status.html`、`alogin.html`、`radvert.html` 和 `errors.txt`。不在子目录中的页面将从主目录中获取。
 
-The user selects the version with a link. In the main `login.html`:
+用户通过链接选择版本。在主 `login.html` 中：
 
 ```html
 Latviski
 ```
 
-and in the Latvian `login.html`:
+以及在拉脱维亚语 `login.html` 中：
 
 ```html
 English
 ```
 
-The `target` parameter selects the sub-directory as well:
+`target` 参数也会选择子目录：
 
 ```html
 Latviski
 English
 ```
 
-After the user selects a version, the link variables contain its path, for example `$(link-status)` is `http://hotspot.lan/lv/status`. If the pages use the `$(link-...)` variables for all links, the user stays in the selected version.
+用户选择版本后，链接变量会包含其路径，例如 `$(link-status)` 为 `http://hotspot.lan/lv/status`。如果页面中的所有链接都使用 `$(link-...)` 变量，用户就会保持在所选版本中。
 
-## Examples
+## 示例 {#examples}
 
-The examples change the default pages. The lines that they refer to are from the default `login.html`:
+这些示例会更改默认页面。它们引用的行来自默认的 `login.html`：
 
 ```html
 <form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()" $(endif)>
@@ -314,11 +314,11 @@ The examples change the default pages. The lines that they refer to are from the
 </form>
 ```
 
-With the `http-chap` login method, the form calls the `doLogin()` function, which uses `md5.js` to hash the password together with `$(chap-id)` and `$(chap-challenge)`. Keep this function and the `onSubmit` attribute in your own login page, or the CHAP login fails.
+使用 `http-chap` 登录方式时，表单会调用 `doLogin()` 函数，该函数使用 `md5.js` 对密码以及 `$(chap-id)` 和 `$(chap-challenge)` 进行哈希。请在你自己的登录页面中保留该函数和 `onSubmit` 属性，否则 CHAP 登录会失败。
 
-### Change the colours
+### 更改颜色 {#change-the-colours}
 
-The default pages have three colour sets. To select another one, change the `<body>` tag of the page to one of these:
+默认页面有三套颜色。要选择另一套，请将页面的 `<body>` 标签更改为以下之一：
 
 ```html
 <body class="lite">
