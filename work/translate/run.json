@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T21:39:32.605Z",
- "finished_at": "2026-12-17T22:06:44.189Z",
+ "started_at": "2026-12-17T22:08:44.677Z",
+ "finished_at": "2026-12-17T22:36:23.834Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 227,
- "translated_blocks": 5,
+ "translated": 203,
+ "translated_blocks": 0,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 5,
- "tm_reused": 222,
- "pages": 25,
+ "llm_translated": 0,
+ "tm_reused": 203,
+ "pages": 8,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3076,
+  "unchanged": 3098,
   "baselined": 0,
-  "created": 1833,
+  "created": 1811,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28878,
+  "blocks": 28871,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1680,
-  "units": 29898,
+  "pages": 1675,
+  "units": 29891,
   "bySection": {
    "docs": {
-    "blocks": 14899,
+    "blocks": 14892,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -100,46 +100,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/pon.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/acl/policer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/acl.md",
-    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -13541,9 +13501,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 10096,
-  "completion": 1990,
-  "calls": 9
+  "prompt": 15826,
+  "completion": 10827,
+  "calls": 5
  },
  "model": "subq-savant-1.4-free",
  "error": null
