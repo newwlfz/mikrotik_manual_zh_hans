@@ -1,62 +1,63 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T171248Z-61d516",
- "started_at": "2026-12-17T17:12:48.068Z",
- "started_ms": 1797527568068,
+ "run_id": "20261217T174114Z-16e36d",
+ "started_at": "2026-12-17T17:41:14.609Z",
+ "started_ms": 1797529274609,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797529068068,
- "deadline": "2026-12-17T17:37:48.068Z",
+ "deadline_ms": 1797530774609,
+ "deadline": "2026-12-17T18:06:14.609Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T17:37:04.950Z",
- "stopped_ms": 1797529024950,
- "elapsed_ms": 1456882,
- "headroom_ms": 43118,
+ "finished_at": "2026-12-17T18:05:15.174Z",
+ "stopped_ms": 1797530715174,
+ "elapsed_ms": 1440565,
+ "headroom_ms": 59435,
  "cursor": {
   "section": "docs",
-  "file_rel": "bridging-and-switching.md",
-  "page_index": 25
+  "file_rel": "cli-reference/cmr/device/upgrade.md",
+  "page_index": 26
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/caps-man/remote-cap/provision.md",
-  "docs/cli-reference/caps-man/remote-cap/set-identity.md",
-  "docs/cli-reference/caps-man/remote-cap/upgrade.md",
-  "docs/cli-reference/certificate/acme-renew.md",
-  "docs/cli-reference/certificate/add-acme.md",
-  "docs/cli-reference/certificate/add-scep.md",
-  "docs/cli-reference/certificate/builtin.md",
-  "docs/cli-reference/certificate/card-reinstall.md",
-  "docs/cli-reference/certificate/card-verify.md",
-  "docs/cli-reference/certificate/create-certificate-request.md",
-  "docs/cli-reference/caps-man/remote-cap.md",
-  "docs/cli-reference/certificate/crl/flush.md",
-  "docs/cli-reference/certificate/crl.md",
-  "docs/cli-reference/caps-man/security.md",
-  "docs/cli-reference/certificate/export-certificate.md",
-  "docs/cli-reference/certificate/import.md",
-  "docs/cli-reference/certificate/enable-ssl-certificate.md",
-  "docs/cli-reference/certificate/scep-renew.md",
-  "docs/cli-reference/certificate/scep-server/otp/generate.md",
-  "docs/cli-reference/certificate/scep-server/otp.md",
-  "docs/cli-reference/certificate/issued-revoke.md",
-  "docs/cli-reference/certificate/crl/download.md",
-  "docs/bridging-and-switching.md"
+  "docs/cli-reference/certificate/scep-server/ra/renew.md",
+  "docs/cli-reference/certificate/scep-server/ra.md",
+  "docs/cli-reference/certificate/scep-server/requests.md",
+  "docs/cli-reference/certificate/scep-server.md",
+  "docs/cli-reference/certificate/settings.md",
+  "docs/cli-reference/certificate/sign-certificate-request.md",
+  "docs/cli-reference/certificate/sign.md",
+  "docs/cli-reference/certificate.md",
+  "docs/cli-reference/cmr/alert/test.md",
+  "docs/cli-reference/certificate/scep-server/requests/grant.md",
+  "docs/cli-reference/cmr/alert.md",
+  "docs/cli-reference/cmr/alert/show-devices.md",
+  "docs/cli-reference/cmr/client/pair.md",
+  "docs/cli-reference/cmr/client/forget.md",
+  "docs/cli-reference/cmr/client/push-button.md",
+  "docs/cli-reference/cmr/client.md",
+  "docs/cli-reference/cmr/device/pair.md",
+  "docs/cli-reference/cmr/device/dashboard.md",
+  "docs/cli-reference/cmr/device/apptraffic.md",
+  "docs/cli-reference/cmr/device/reboot.md",
+  "docs/cli-reference/cmr/device/run-script.md",
+  "docs/bridging-and-switching.md",
+  "docs/cli-reference/cmr/device/wifi-logs.md",
+  "docs/cli-reference/cmr/device/upgrade.md"
  ],
- "completed_pages": 25,
+ "completed_pages": 26,
  "pending": {
-  "blocks": 29205,
+  "blocks": 29096,
   "titles": 663,
   "labels": 4,
   "descriptions": 356,
-  "pages": 1845,
-  "units": 30228,
+  "pages": 1822,
+  "units": 30119,
   "bySection": {
    "docs": {
-    "blocks": 15226,
+    "blocks": 15117,
     "titles": 257,
     "sidebar_labels": 0,
     "descriptions": 352
@@ -102,192 +103,8 @@
    {
     "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 102,
+    "blocks": 31,
     "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server/ra/renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server/ra.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server/requests/grant.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server/requests.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/sign-certificate-request.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/sign.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/alert/show-devices.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/alert/test.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/alert.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/client/forget.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/client/pair.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/client/push-button.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/client.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/apptraffic.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/dashboard.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/pair.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/reboot.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/run-script.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/upgrade.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/wifi-logs.md",
-    "blocks": 2,
-    "title": false,
     "sidebar_label": false,
     "description": false
    },
@@ -14864,26 +14681,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1124,
-  "shard_entries": 33019,
-  "merged_entries": 32700
+  "shard_files": 1129,
+  "shard_entries": 33126,
+  "merged_entries": 32807
  },
  "counts": {
-  "translated": 258,
-  "llm_translated": 8,
-  "tm_reused": 250,
+  "translated": 305,
+  "llm_translated": 47,
+  "tm_reused": 258,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T164136Z-61e795",
+  "run_id": "20261217T171248Z-61d516",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T16:41:36.744Z",
-  "finished_at": "2026-12-17T17:05:48.298Z",
+  "started_at": "2026-12-17T17:12:48.068Z",
+  "finished_at": "2026-12-17T17:37:04.950Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 222,
-  "tm_merged_entries": 32639
+  "translated": 258,
+  "tm_merged_entries": 32700
  }
 }

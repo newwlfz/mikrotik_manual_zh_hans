@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T17:12:48.068Z",
- "finished_at": "2026-12-17T17:39:35.694Z",
+ "started_at": "2026-12-17T17:41:14.609Z",
+ "finished_at": "2026-12-17T18:07:35.059Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 258,
- "translated_blocks": 8,
+ "translated": 305,
+ "translated_blocks": 47,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 8,
- "tm_reused": 250,
- "pages": 25,
+ "llm_translated": 47,
+ "tm_reused": 258,
+ "pages": 26,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -25,9 +25,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2911,
+  "unchanged": 2933,
   "baselined": 0,
-  "created": 1998,
+  "created": 1976,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -39,15 +39,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 29205,
+  "blocks": 29096,
   "titles": 663,
   "labels": 4,
   "descriptions": 356,
-  "pages": 1845,
-  "units": 30228,
+  "pages": 1822,
+  "units": 30119,
   "bySection": {
    "docs": {
-    "blocks": 15226,
+    "blocks": 15117,
     "titles": 257,
     "sidebar_labels": 0,
     "descriptions": 352
@@ -93,192 +93,8 @@
    {
     "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 102,
+    "blocks": 31,
     "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server/ra/renew.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server/ra.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server/requests/grant.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server/requests.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/scep-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/sign-certificate-request.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate/sign.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/certificate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/alert/show-devices.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/alert/test.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/alert.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/client/forget.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/client/pair.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/client/push-button.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/client.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/apptraffic.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/dashboard.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/pair.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/reboot.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/run-script.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/upgrade.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device/wifi-logs.md",
-    "blocks": 2,
-    "title": false,
     "sidebar_label": false,
     "description": false
    },
@@ -14855,9 +14671,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 11121,
-  "completion": 3603,
-  "calls": 10
+  "prompt": 42928,
+  "completion": 38081,
+  "calls": 38
  },
  "model": "subq-savant-1.4-free",
  "error": null

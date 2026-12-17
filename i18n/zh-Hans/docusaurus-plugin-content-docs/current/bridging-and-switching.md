@@ -7,7 +7,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T17:12:47.308Z"
+translated_at: "2026-12-17T17:41:13.860Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -1131,31 +1131,31 @@ add bridge=bridge1 tagged=ether3 untagged=ether2 vlan-ids=300
 :::
 
 :::danger
-When `ether-type=0x8100` is configured, the bridge checks the outer VLAN tag to see if it is using EtherType `0x8100`. If the bridge receives a packet with an outer tag that has a different EtherType, it will mark the packet as [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged). Since RouterOS only checks the outer tag of a packet, it is not possible to filter 802.1Q packets when the 802.1ad protocol is used.
+当配置 `ether-type=0x8100` 时，网桥会检查外层 VLAN 标签，以确认其是否使用 EtherType `0x8100`。如果网桥收到的数据包外层标签使用不同的 EtherType，则会将数据包标记为 [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged)。由于 RouterOS 仅检查数据包的外层标签，因此在使用 802.1ad 协议时无法过滤 802.1Q 数据包。
 :::
 
 :::warning
-Currently, only MikroTik devices with Marvell Prestera switch are capable of hardware offloaded VLAN filtering using the Service tag, EtherType/TPID `0x88a8`.
+目前，只有配备 Marvell Prestera 交换芯片的 MikroTik 设备能够使用 Service tag、EtherType/TPID `0x88a8` 实现硬件卸载的 VLAN 过滤。
 :::
 
 :::danger
-Devices with switch chip Marvell-98DX3257 (e.g. CRS354 series) do not support VLAN filtering on 1Gbps Ethernet interfaces for other VLAN types (`0x88a8` and `0x9100`).
+搭载 Marvell-98DX3257 交换芯片的设备（例如 CRS354 系列）不支持在 1Gbps 以太网接口上针对其他 VLAN 类型（`0x88a8` 和 `0x9100`）进行 VLAN 过滤。
 :::
 
-### Tag stacking
+### 标签堆叠 {#tag-stacking}
 
-A new VLAN tag can be forcefully added over any existing VLAN tags. This feature can be used to achieve a CVID stacking setup, where a CVID (0x8100) tag is added before an existing CVID tag. This type of setup is very similar to the Provider bridge setup. To achieve the same setup but with multiple CVID tags (CVID stacking) we can use the same topology:
+可以在任何现有 VLAN 标签之上强制添加新的 VLAN 标签。此功能可用于实现 CVID 堆叠设置，即在现有 CVID 标签之前添加 CVID（0x8100）标签。此类设置与 Provider bridge 设置非常相似。若要实现相同设置但使用多个 CVID 标签（CVID 堆叠），可以使用相同的拓扑：
 
 ![SW1 and SW2 connected on ether3 with CVID 200 and CVID 300, R1 and R3 on ether1 in CVID 200, R2 and R4 on ether2 in CVID 300](/img/ed256f307c0776d1.webp)
 
-In this example **R1**, **R2**, **R3,** and **R4** might be sending any VLAN tagged traffic, it can be 802.1ad, 802.1Q or any other type of traffic, but **SW1** and **SW2** need to isolate traffic between routers in a way that **R1** is able to communicate only with **R3**, and **R2** is only able to communicate with **R4**. To do so, you can tag all ingress traffic with a new CVID tag and only allow these VLANs on certain ports. Start by selecting the proper EtherType, use these commands on **SW1** and **SW2**:
+在此示例中，**R1**、**R2**、**R3** 和 **R4** 可能发送任意带 VLAN 标签的流量，可以是 802.1ad、802.1Q 或任何其他类型的流量，但 **SW1** 和 **SW2** 需要以某种方式隔离路由器之间的流量，使 **R1** 只能与 **R3** 通信，而 **R2** 只能与 **R4** 通信。为此，可以用新的 CVID 标签标记所有入站流量，并仅在某些端口上允许这些 VLAN。首先选择正确的 EtherType，然后在 **SW1** 和 **SW2** 上使用以下命令：
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no ether-type=0x8100
 ```
 
-In this setup, **ether1** and **ether2** will ignore any VLAN tags that are present and add a new VLAN tag. Use the `pvid` parameter to tag all ingress traffic on each port and allow `tag-stacking` on these ports. Use these commands on **SW1** and **SW2**:
+在此设置中，**ether1** 和 **ether2** 将忽略所有现有的 VLAN 标签，并添加新的 VLAN 标签。使用 `pvid` 参数标记每个端口上的所有入站流量，并在这些端口上允许 `tag-stacking`。在 **SW1** 和 **SW2** 上使用以下命令：
 
 ```ros
 /interface/bridge/port
@@ -1164,7 +1164,7 @@ add interface=ether2 bridge=bridge1 pvid=300 tag-stacking=yes
 add interface=ether3 bridge=bridge1
 ```
 
-Specify tagged and untagged ports in the bridge VLAN table. You only need to specify the VLAN ID of the outer tag. Use these commands on **SW1** and **SW2**:
+在网桥 VLAN 表中指定 tagged 和 untagged 端口。只需指定外层标签的 VLAN ID。在 **SW1** 和 **SW2** 上使用以下命令：
 
 ```ros
 /interface/bridge/vlan
@@ -1172,46 +1172,46 @@ add bridge=bridge1 tagged=ether3 untagged=ether1 vlan-ids=200
 add bridge=bridge1 tagged=ether3 untagged=ether2 vlan-ids=300
 ```
 
-When the bridge VLAN table is configured, you can enable bridge VLAN filtering, which is required in order for the pvid parameter to have any effect. Use these commands on **SW1** and **SW2:**
+配置网桥 VLAN 表后，即可启用网桥 VLAN 过滤；只有启用该过滤，pvid 参数才会生效。在 **SW1** 和 **SW2** 上使用以下命令：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
 :::danger
-By enabling vlan-filtering you will be filtering out traffic destined to the CPU; before enabling VLAN filtering you should make sure that you set up a Management port.
+启用 vlan-filtering 会过滤掉发往 CPU 的流量；在启用 VLAN 过滤之前，应确保已设置管理端口。
 :::
 
 ### MVRP
 
-Multiple VLAN Registration Protocol (MVRP) is a protocol based on Multiple Registration Protocol (MRP) which allows registering attributes (VLAN IDs in the case of MVRP) with other members of a Bridged LAN.
+Multiple VLAN Registration Protocol (MVRP) 是一种基于 Multiple Registration Protocol (MRP) 的协议，允许向桥接 LAN 的其他成员注册属性（对于 MVRP，即 VLAN ID）。
 
-An MRP application can make or withdraw declarations of attributes which result in registration or leaving of those attributes with other MRP participants.
+MRP 应用可以做出或撤销属性声明，从而使这些属性在其他 MRP 参与者处被注册或离开。
 
-Here's how it works.
+其工作原理如下。
 
-MRP consists of two parts:
+MRP 由两部分组成：
 
-- **Applicant** - responsible for sending declarations (or leaves). Its behavior can be configured on a per-port basis using the setting called `mvrp-applicant-state`, and per-VLAN using the `mvrp-forbidden` setting.
-- **Registrar** - responsible for registering incoming declarations. Its configuration can be set per-port using the `mvrp-registrar-state` setting, and per-VLAN using the `mvrp-forbidden` setting.
+- **Applicant** - 负责发送声明（或离开声明）。其行为可按端口通过 `mvrp-applicant-state` 设置进行配置，也可按 VLAN 通过 `mvrp-forbidden` 设置进行配置。
+- **Registrar** - 负责注册接收到的声明。其配置可按端口通过 `mvrp-registrar-state` 设置，也可按 VLAN 通过 `mvrp-forbidden` 设置。
 
-**Registration Propagation:** Incoming registration on a bridge port dynamically makes that specific port a tagged VLAN member. Additionally, the attributes associated with this registration are spread to all active (forwarding) bridge ports as a declaration.
+**注册传播：** 网桥端口上收到的注册会动态地将该特定端口变为带标签的 VLAN 成员。此外，与该注册关联的属性会以声明的形式传播到所有活动（转发）的网桥端口。
 
-**Declaration Operation:** In case of MVRP, the configured VLANs get declared on each port, but they will only get configured as members of those VLANs when a declaration is received from the LAN (Registrar will register the VLAN). From the perspective of an end-station, a single declaration will be registered on each upstream port across the entire LAN. When another end-station declares the same attribute, a path of registrations will be made between the two (or more) end stations, see the picture below.
+**声明操作：** 在 MVRP 中，已配置的 VLAN 会在每个端口上声明，但只有当从 LAN 收到声明时，才会将它们配置为这些 VLAN 的成员（Registrar 将注册该 VLAN）。从终端站点的角度看，单个声明会在整个 LAN 的每个上游端口上被注册。当另一个终端站点声明同一属性时，两个（或更多）终端站点之间会建立一条注册路径，见下图。
 
-MVRP helps to dynamically propagate VLAN information throughout the bridged network and configure VLANs only on the needed ports. This makes the network efficient by avoiding unnecessary traffic flooding.
+MVRP 有助于在网桥网络中动态传播 VLAN 信息，并仅在需要的端口上配置 VLAN。这样可以通过避免不必要的流量泛洪来提高网络效率。
 
-As noted before, MVRP is only active on ports that are forwarding. In the case of MSTP, declarations and registrations are made only if the port is forwarding in the MSTI in which the VLAN is mapped.
+如前所述，MVRP 仅在处于转发状态的端口上生效。在 MSTP 中，只有当端口在 VLAN 所映射到的 MSTI 中处于转发状态时，才会进行声明和注册。
 
-The point-to-point ports speed up the process of registration (or leaving). Manually configuring `point-to-point=yes` can be advantageous for non-Ethernet interfaces.
+点对点端口可加快注册（或离开）过程。手动配置 `point-to-point=yes` 对非以太网接口可能更有利。
 
 ![MVRP declarations (D) and registrations (R) between endpoints A to D and bridges X and Y](/img/33d81c5bbb103a21.webp)
 
-#### Property Reference
+#### 属性参考 {#property-reference}
 
-The port menu controls the applicant and registrar settings on a per-port basis. The [`mvrp-applicant-state`](/docs/cli-reference/interface/bridge/port#mvrp-applicant-state) and [`mvrp-registrar-state`](/docs/cli-reference/interface/bridge/port#mvrp-registrar-state) properties are described in the [bridge port CLI reference](/docs/cli-reference/interface/bridge/port), and their monitoring fields in the [bridge port monitor CLI reference](/docs/docs/cli-reference/interface/bridge/port/monitor).
+端口菜单按端口分别控制 applicant 和 registrar（申请者与注册者）设置。[`mvrp-applicant-state`](/docs/cli-reference/interface/bridge/port#mvrp-applicant-state) 和 [`mvrp-registrar-state`](/docs/cli-reference/interface/bridge/port#mvrp-registrar-state) 属性在[网桥端口 CLI 参考](/docs/cli-reference/interface/bridge/port)中说明，其监控字段在[网桥端口监控 CLI 参考](/docs/docs/cli-reference/interface/bridge/port/monitor)中说明。
 
-To monitor the currently declared and registered VLAN IDs, use the `monitor` command.
+要监控当前声明和注册的 VLAN ID，请使用 `monitor` 命令。
 
 ```ros
 [admin@MikroTik] > /interface/bridge/port/monitor [find interface=sfp-sfpplus1]
@@ -1232,11 +1232,11 @@ To monitor the currently declared and registered VLAN IDs, use the `monitor` com
   registered-vlan-ids: 1,10,20,30-33
 ```
 
-All ports that are members of static VLANs or dynamic untagged VLANs created by the port `pvid` setting are treated as "fixed." This means the registrar disregards all MRP messages and remains registered (IN) for those VLANs.
+对于那些属于静态 VLAN 的端口，或者由端口 `pvid` 设置创建的动态无标记 VLAN 的端口，都会被当作“fixed”（固定）端口处理。这意味着注册器会忽略所有 MRP 消息，并且对这些 VLAN 保持已注册（IN）状态。
 
-When a VLAN is neither manually configured nor created by the port `pvid` setting, incoming registrations on a bridge port can dynamically designate that specific port as a tagged VLAN member. The [`mvrp-forbidden`](/docs/cli-reference/interface/bridge/vlan#mvrp-forbidden) feature allows creating a list of ports that are restricted from registering for a specific VLAN ID.
+当 VLAN 既未手动配置，也不是由端口 `pvid` 设置创建时，网桥端口上的传入注册可以动态地将该特定端口指定为带标签的 VLAN 成员。借助 [`mvrp-forbidden`](/docs/cli-reference/interface/bridge/vlan#mvrp-forbidden) 功能，可以创建一个端口列表，限制这些端口注册到特定 VLAN ID。
 
-VLANs that are static or dynamic will be declared by the applicants unless this functionality is disabled by the port's `mvrp-applicant-state`, or by the VLAN's [`mvrp-forbidden`](/docs/cli-reference/interface/bridge/vlan#mvrp-forbidden) setting.
+静态或动态 VLAN 将由申请者声明，除非端口 `mvrp-applicant-state` 或 VLAN 的 [`mvrp-forbidden`](/docs/cli-reference/interface/bridge/vlan#mvrp-forbidden) 设置禁用了此功能。
 
 ```ros
 [admin@Mikrotik] /interface/bridge/vlan/mvrp/print where vlan-id=10
@@ -1248,33 +1248,33 @@ Columns: BRIDGE, PORT, VLAN-ID, REGISTRAR-STATE, APPLICANT-STATE, LAST-EVENT
 25  bridge67  sfp-sfpplus13       10  IN               Quiet Active     JoinIn 
 ```
 
-## Fast Forward
+## 快速转发 {#fast-forward}
 
 ---
 
-Fast Forward allows forwarding packets faster under special conditions. When Fast Forward is enabled, then the bridge can process packets even faster since it can skip multiple bridge-related checks, including MAC learning. Below you can find a list of conditions that **MUST** be met in order for Fast Forward to be active:
+Fast Forward 可在特定条件下加快数据包转发。启用 Fast Forward 后，网桥处理数据包的速度会更快，因为它可以跳过多项与网桥相关的检查，包括 MAC 学习。以下列出使 Fast Forward 生效所**必须**满足的条件：
 
-- Bridge has `fast-forward` set to `yes`.
-- Bridge has only 2 running ports.
-- Both bridge ports support [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path), Fast Path is active on ports and globally on the bridge.
-- Bridge Hardware Offloading is disabled.
-- Bridge VLAN Filtering is disabled.
-- Bridge DHCP snooping is disabled.
-- `unknown-multicast-flood` is set to `yes`.
-- `unknown-unicast-flood` is set to `yes`.
-- `broadcast-flood` is set to `yes`.
-- MAC address for the bridge matches a MAC address from one of the bridge slave ports.
-- `horizon` for both ports is set to `none`.
+- 网桥的 `fast-forward` 设置为 `yes`。
+- 网桥仅有 2 个处于运行状态的端口。
+- 两个网桥端口均支持 [Fast Path](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path)，且 Fast Path 在端口上以及网桥全局均处于活动状态。
+- 网桥硬件卸载已禁用。
+- 网桥 VLAN 过滤已禁用。
+- 网桥 DHCP snooping 已禁用。
+- `unknown-multicast-flood` 设置为 `yes`。
+- `unknown-unicast-flood` 设置为 `yes`。
+- `broadcast-flood` 设置为 `yes`。
+- 网桥的 MAC 地址与其中一个网桥从属端口的 MAC 地址相同。
+- 两个端口的 `horizon` 均设置为 `none`。
 
 :::warning
-Fast Forward disables MAC learning; this is by design to achieve faster packet forwarding. MAC learning prevents traffic from flooding multiple interfaces, but MAC learning is not needed when a packet can only be sent out through just one interface.
+Fast Forward 会禁用 MAC 学习；这是为实现更快的数据包转发而做的有意设计。MAC 学习可防止流量泛洪到多个接口，但当数据包只能通过一个接口发出时，并不需要 MAC 学习。
 :::
 
 :::danger
-Fast Forward is disabled when hardware offloading is enabled. Hardware offloading can achieve full wire-speed performance when it is active since it will use the built-in switch chip (if such exists on your device). Fast forward uses the CPU to forward packets. When comparing throughput results, you would get such results: Hardware offloading > Fast Forward > Fast Path > Slow Path.
+启用硬件卸载时，Fast Forward 会被禁用。硬件卸载生效时可达到完整的线速性能，因为它会使用内置交换芯片（如果设备上有的话）。Fast forward 使用 CPU 转发数据包。比较吞吐量结果时，会得到如下结果：硬件卸载 > Fast Forward > Fast Path > Slow Path。
 :::
 
-It is possible to check how many packets were processed by Fast Forward:
+可以检查 Fast Forward 已处理的数据包数量：
 
 ```ros
 [admin@MikroTik] /interface/bridge/settings> pr
@@ -1290,10 +1290,10 @@ It is possible to check how many packets were processed by Fast Forward:
 ```
 
 :::warning
-If packets are processed by Fast Path, then Fast Forward is not active. Packet count can be used as an indicator of whether Fast Forward is active or not.
+如果数据包由 Fast Path 处理，则 Fast Forward 未处于活动状态。数据包计数可作为 Fast Forward 是否处于活动状态的指示。
 :::
 
-Fast Forward status can be monitored, for example:
+可监控 Fast Forward 状态，例如：
 
 ```ros
 [admin@MikroTik] /interface/bridge/monitor bridge1 
@@ -1309,33 +1309,33 @@ Fast Forward status can be monitored, for example:
 ```
 
 :::danger
-Disabling or enabling fast-forward will temporarily disable all bridge ports for settings to take effect. This must be taken into account whenever changing this property in production environments since it can cause all packets to be temporarily dropped.
+禁用或启用 fast-forward 会暂时禁用所有网桥端口，以使设置生效。在生产环境中更改此属性时，必须考虑到这一点，因为这可能导致所有数据包被暂时丢弃。
 :::
 
 ## IGMP/MLD Snooping
 
 ---
 
-The bridge supports IGMP/MLD snooping. It controls multicast streams and prevents multicast flooding on unnecessary ports. Its settings are placed in the bridge menu and it works independently on every bridge interface. Software-driven implementation works on all devices with RouterOS, but MikroTik devices with Marvell Prestera switch, and 88E6393X, 88E6191X, 88E6190 switch chips also support IGMP/MLD snooping with hardware offloading. See more details on [IGMP/MLD snooping manual](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping).
+网桥支持 IGMP/MLD snooping。它控制组播流，并防止组播在不必要的端口上泛洪。其设置位于网桥菜单中，并且在每个网桥接口上独立生效。软件驱动的实现在所有搭载 RouterOS 的设备上均可工作，而配备 Marvell Prestera 交换芯片以及 88E6393X、88E6191X、88E6190 交换芯片的 MikroTik 设备还支持通过硬件卸载实现 IGMP/MLD snooping。更多详情请参阅 [IGMP/MLD snooping manual](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)。
 
-## DHCP Snooping and DHCP Option 82
+## DHCP Snooping 和 DHCP Option 82 {#dhcp-snooping-and-dhcp-option-82}
 
 ---
 
-DHCP Snooping and DHCP Option 82 are supported by bridge. The DHCP Snooping is a Layer2 security feature that prevents unauthorized DHCP servers from providing malicious information to users. In RouterOS, you can specify which bridge ports are trusted (where a known DHCP server resides and DHCP messages should be forwarded) and which are untrusted (usually used for access ports, received DHCP server messages will be dropped). The DHCP Option 82 is additional information (Agent Circuit ID and Agent Remote ID) provided by DHCP Snooping enabled devices that allows identifying the device itself and DHCP clients.
+DHCP Snooping 和 DHCP Option 82 由网桥支持。DHCP Snooping 是一种二层安全功能，可防止未经授权的 DHCP 服务器向用户提供恶意信息。在 RouterOS 中，可以指定哪些网桥端口为可信端口（已知 DHCP 服务器所在的位置，应转发 DHCP 报文），哪些为不可信端口（通常用于接入端口，收到的 DHCP 服务器报文将被丢弃）。DHCP Option 82 是由启用了 DHCP Snooping 的设备提供的附加信息（Agent Circuit ID 和 Agent Remote ID），用于识别设备本身和 DHCP 客户端。
 
-By default, DHCP snooping applies to all VLANs of the bridge. When [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) is enabled, the `dhcp-snooping-vlan-ids` property limits it to the listed VLAN IDs. DHCP messages in other VLANs are forwarded without snooping, including DHCP server messages received on untrusted ports.
+默认情况下，DHCP snooping 应用于网桥的所有 VLAN。启用 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) 后，`dhcp-snooping-vlan-ids` 属性会将其限制为列出的 VLAN ID。其他 VLAN 中的 DHCP 报文将在不进行 DHCP snooping 的情况下转发，包括在不受信任端口上收到的 DHCP 服务器报文。
 
 ![DHCP snooping: SW1 and SW2 add option 82 and forward the DHCP Offer from the server on trusted ports, SW2 drops the Offer of a rogue DHCP server on untrusted ether3](/img/1e3b5abc626baf0c.webp)
 
-In this example, SW1 and SW2 are DHCP Snooping and Option 82-enabled devices. Both switches carry client traffic in VLAN 10.
+在此示例中，SW1 和 SW2 是启用了 DHCP Snooping 和 Option 82 的设备。两台交换机均在 VLAN 10 中承载客户端流量。
 
-Create a bridge with VLAN filtering and assign the interfaces.
+创建启用 VLAN 过滤的网桥并分配接口。
 
 On SW1:
 
-- ether1 is an untagged access port for DHCP clients.
-- ether2 is the trusted tagged uplink to SW2.
+- ether1 是供 DHCP 客户端使用的未标记接入端口。
+- ether2 是通往 SW2 的受信任带标签上行链路。
 
 ```ros
 /interface/bridge
@@ -1349,9 +1349,9 @@ add bridge=bridge tagged=ether2 vlan-ids=10
 
 On SW2:
 
-- ether1 is the trusted tagged uplink from SW1.
-- ether2 is the trusted tagged port to the DHCP server.
-- ether3 is an untagged access port with an unauthorized (rogue) DHCP server connected to it. Leave it untrusted.
+- ether1 是来自 SW1 的可信带标签上行链路。
+- ether2 是连接到 DHCP 服务器的可信带标签端口。
+- ether3 是无标签接入端口，其上连接了未授权（恶意）的 DHCP 服务器。请保持其为不可信状态。
 
 ```ros
 /interface/bridge
@@ -1365,87 +1365,87 @@ add bridge=bridge tagged=ether1,ether2 vlan-ids=10
 ```
 
 :::info
-DHCP messages that already contain Option 82 are handled according to `dhcp-snooping-option82-policy`. On untrusted ports the default `drop` policy discards them, `keep` forwards them with the original option, and `replace` overwrites it with the values from `dhcp-agent-circuit-id` and `dhcp-agent-remote-id`. Messages received on trusted ports are always forwarded unchanged.
+已包含 Option 82 的 DHCP 报文将根据 `dhcp-snooping-option82-policy` 处理。在不可信端口上，默认的 `drop` 策略会丢弃这些报文，`keep` 会携带原始选项转发，`replace` 则用 `dhcp-agent-circuit-id` 和 `dhcp-agent-remote-id` 的值覆盖该选项。在可信端口上收到的报文始终原样转发。
 :::
 
-Then enable DHCP snooping. By default it applies to all VLANs. `dhcp-snooping-vlan-ids` limits it to the listed VLANs, as in this example. Option 82 values can use predefined variables (`BRIDGEMAC`, `HOSTNAME`, `INTERFACE`, `VID`). See `dhcp-agent-circuit-id` and `dhcp-agent-remote-id`. If your DHCP server does not support Option 82, this step is optional. Use these commands on SW1 and SW2:
+然后启用 DHCP snooping。默认情况下它会应用于所有 VLAN。`dhcp-snooping-vlan-ids` 可将其限制为所列的 VLAN，如本例所示。Option 82 的值可使用预定义变量（`BRIDGEMAC`、`HOSTNAME`、`INTERFACE`、`VID`）。请参见 `dhcp-agent-circuit-id` 和 `dhcp-agent-remote-id`。如果您的 DHCP 服务器不支持 Option 82，此步骤为可选。在 SW1 和 SW2 上使用以下命令：
 
 ```ros
 /interface/bridge
 set [find where name="bridge"] dhcp-snooping=yes dhcp-snooping-vlan-ids=10 dhcp-agent-circuit-id="interface: \$(INTERFACE), vlan: \$(VID)" dhcp-agent-remote-id="ip: 192.168.88.1, identity: \$(HOSTNAME), mac: \$(BRIDGEMAC)"
 ```
 
-Now both devices analyze the DHCP messages received on bridge ports. **SW1** adds and removes DHCP Option 82. **SW2** prevents rogue DHCP servers from receiving discovery messages and drops malicious DHCP server messages from ether3.
+现在两台设备都会分析网桥端口上收到的 DHCP 报文。**SW1** 添加并移除 DHCP Option 82。**SW2** 阻止恶意 DHCP 服务器接收发现报文，并丢弃来自 ether3 的恶意 DHCP 服务器报文。
 
 :::info
-DHCP snooping is supported with hardware offloading on bonding interfaces.
+在 bonding 接口上，DHCP snooping 支持硬件卸载。
 :::
 
-### DHCP Snooping Binding Table
+### DHCP Snooping 绑定表 {#dhcp-snooping-binding-table}
 
-The DHCP snooping binding database is a runtime table generated by a bridge and intended to store DHCP leases provided by DHCP servers connected to trusted ports. Each entry records the client’s MAC address, assigned IP address, lease expiration time, VLAN ID, and the physical interface on which the client was seen. The bridge can utilize this database to enhance security. Namely, when a frame arrives on an untrusted port, the switch verifies that the source MAC/IP pair matches a stored binding before forwarding the packet, thereby blocking traffic from rogue DHCP servers or spoofed hosts, preventing address‑theft attacks, and enabling features such as IP‑Source‑Guard, ARP‑Inspection.
+DHCP snooping 绑定数据库是由网桥生成的运行时表，用于存储连接到受信任端口的 DHCP 服务器所提供的 DHCP 租约。每个条目记录客户端的 MAC 地址、分配的 IP 地址、租约过期时间、VLAN ID，以及观察到该客户端的物理接口。网桥可利用此数据库提升安全性。具体而言，当帧到达不受信任的端口时，交换机会在转发数据包之前验证源 MAC/IP 对是否与存储的绑定匹配，从而阻止来自恶意 DHCP 服务器或伪造主机的流量，防止地址盗用攻击，并启用 IP-Source-Guard、ARP-Inspection 等功能。
 
-The present implementation of the DHCPv4 snooping binding table has been built on top of the existing `/interface/bridge/host` table. The relevant DHCP information is retrieved from DHCP messages traversing the bridge. The binding table is only maintained when `arp-inspection` or `ip-source-guard` is enabled. With `dhcp-snooping` alone, the bridge still drops DHCP server messages received on untrusted ports, but no `dhcpv4-*` entries are created.
+当前 DHCPv4 侦听绑定表的实现是基于现有的 `/interface/bridge/host` 表构建的。相关 DHCP 信息从经过网桥的 DHCP 消息中获取。仅当启用 `arp-inspection` 或 `ip-source-guard` 时，才会维护绑定表。仅启用 `dhcp-snooping` 时，网桥仍会丢弃在非信任端口上接收到的 DHCP 服务器消息，但不会创建任何 `dhcpv4-*` 条目。
 
 :::danger
-The DHCP snooping binding table is cleared whenever the bridge interface configuration is changed, including enabling the `arp-inspection` or `ip-source-guard` features. As a result, IPv4 and ARP traffic on untrusted ports is interrupted until clients obtain or renew their DHCP leases. To repopulate the binding table more quickly, disable and re-enable the untrusted Ethernet interfaces or reboot the switch.
+每当更改网桥接口配置时，DHCP snooping 绑定表就会被清空，包括启用 `arp-inspection` 或 `ip-source-guard` 功能时。因此，不受信任端口上的 IPv4 和 ARP 流量会中断，直至客户端获取或续订 DHCP 租约。若要更快重新填充绑定表，请禁用并重新启用不受信任的 Ethernet 接口，或重启交换机。
 :::
 
-The current status of the DHCP client is indicated by the `dhcpv4-status`. The possible status values are as follows: `searching`, `requesting`, `bound`, `renewing`, `rebinding`, `expired`, and `relay-agent`. The last one can appear only when a DHCP request message is received from a DHCP client hiding behind a relay agent.
+DHCP Client 的当前状态由 `dhcpv4-status` 指示。可能的状态值如下：`searching`、`requesting`、`bound`、`renewing`、`rebinding`、`expired` 和 `relay-agent`。最后一个状态仅当从隐藏于中继代理之后的 DHCP Client 收到 DHCP 请求报文时才会出现。
 
-The `dhcpv4-ip` shows the IP addresses granted by DHCP servers, while the `dhcpv4-server-id` column indicates the server ID. The `dhcpv4-expires-after` column shows the time left till the end of the current lease period provided by the DHCP server to a client.
+`dhcpv4-ip` 显示 DHCP 服务器授予的 IP 地址，而 `dhcpv4-server-id` 列表示服务器 ID。`dhcpv4-expires-after` 列显示 DHCP 服务器向客户端提供的当前租约期剩余时间，直至租约期结束。
 
-When VLAN filtering is enabled on the bridge each host is identified not only by its MAC address, but by a pair MAC - VLAN ID.
+在网桥上启用 VLAN 过滤后，每台主机不仅通过其 MAC 地址识别，还通过 MAC - VLAN ID 对识别。
 
-The active DHCP binding table entries in Winbox:
+Winbox 中的活动 DHCP 绑定表项：
 
 ![FDB with DHCP binding table in Winbox](/img/a51a51d564206202.png)
 
-The active DHCP binding table entries in console:
+控制台中的活动 DHCP 绑定表项：
 
 ![FDB with DHCP binding table in console](/img/509a91e9576f9771.png)
 
-### ARP Inspection and IP Source Guard
+### ARP Inspection 和 IP Source Guard {#arp-inspection-and-ip-source-guard}
 
-ARP Inspection and IP Source Guard are Layer 2 security features that use the DHCP snooping binding table to prevent address spoofing attacks. ARP Inspection validates ARP packets against the binding database, dropping any that do not match. IP Source Guard validates the source IP address of IPv4 packets, dropping those not found in a binding entry for the ingress port. On trusted ports, all ARP packets and IP traffic are forwarded without verification.
+ARP Inspection 和 IP Source Guard 是 Layer 2 安全功能，使用 DHCP snooping 绑定表防止地址欺骗攻击。ARP Inspection 根据绑定数据库验证 ARP 数据包，不匹配的数据包将被丢弃。IP Source Guard 验证 IPv4 数据包的源 IP 地址，若在入站端口的绑定条目中未找到，则丢弃该数据包。在受信任端口上，所有 ARP 数据包和 IP 流量均不经验证直接转发。
 
-First, enable DHCP snooping on the bridge and mark the ports connected to your DHCP server as trusted:
+首先，在网桥上启用 DHCP snooping，并将连接到 DHCP Server 的端口标记为受信任：
 
 ```ros
 /interface/bridge/set [find name="bridge1"] dhcp-snooping=yes
 /interface/bridge/port/set [find interface=ether1] trusted=yes
 ```
 
-Enable ARP inspection and designate trusted ARP ports:
+启用 ARP Inspection，并指定受信任的 ARP 端口：
 
 ```ros
 /interface/bridge/set [find name="bridge1"] arp-inspection=yes
 /interface/bridge/port/set [find interface=ether1] trusted-arp=yes
 ```
 
-Enable IP Source Guard:
+启用 IP Source Guard：
 
 ```ros
 /interface/bridge/set [find name="bridge1"] ip-source-guard=yes
 ```
 
-To exempt a single access port from IP Source Guard while still rejecting DHCP server messages received on it, set `trusted-ipsg` instead of `trusted`:
+要将单个接入端口从 IP Source Guard 中豁免，同时仍拒绝在该端口上接收到的 DHCP 服务器报文，请设置 `trusted-ipsg` 而非 `trusted`：
 
 ```ros
 /interface/bridge/port/set [find interface=ether5] trusted-ipsg=yes
 ```
 
 :::warning
-IP Source Guard blocks RouterOS MAC access features on untrusted ports. When you enable it, MAC Telnet, MAC WinBox and MAC ping through the bridge stop working, because their packets carry source address `0.0.0.0` and do not match a DHCP snooping binding entry.
+IP Source Guard 会在非信任端口上阻止 RouterOS 的 MAC 接入功能。启用后，通过网桥的 MAC Telnet、MAC WinBox 和 MAC ping 将停止工作，因为它们的数据包携带源地址 `0.0.0.0`，且不匹配 DHCP snooping 绑定条目。
 :::
 
-Print the bridge host table to verify that DHCP bindings are being learned:
+打印网桥主机表以确认 DHCP 绑定是否已学习：
 
 ```ros
 /interface/bridge/host/print where dhcpv4-status
 ```
 
-Check the `/interface/ethernet/switch/rule` to verify switch ACL rules are applied (supported only on Marvell Prestera switch chips):
+检查 `/interface/ethernet/switch/rule` 以确认交换机 ACL 规则已应用（仅支持 Marvell Prestera 交换芯片）：
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/switch/rule/print 
@@ -1466,7 +1466,7 @@ Flags: D - DYNAMIC
     switch=switch1 ports=ether2,ether3,ether4 mac-protocol=ip copy-to-cpu=no redirect-to-cpu=no mirror=no new-dst-ports=""
 ```
 
-Look for `bridge,warning` log entries to detect blocked packets:
+查找 `bridge,warning` 日志条目以检测被阻止的数据包：
 
 ```ros
 /log/print where topics~"bridge" and topics~"warning"
@@ -1478,20 +1478,20 @@ Look for `bridge,warning` log entries to detect blocked packets:
 
 ## DHCPv6 Snooping / DHCPv6 Shield
 
-DHCPv6 Snooping is a Layer2 security feature that prevents unauthorized DHCPv6 servers from providing malicious information to users. In RouterOS, you can specify which bridge ports are trusted (where the known DHCPv6 server resides and DHCPv6 messages should be forwarded) and which are untrusted (usually used for access ports, received DHCPv6 server messages will be dropped, effectively implementing DHCPv6-Shield).
+DHCPv6 Snooping 是一种二层安全功能，可防止未经授权的 DHCPv6 服务器向用户提供恶意信息。在 RouterOS 中，可以指定哪些网桥端口是受信任的（已知 DHCPv6 服务器所在的位置，DHCPv6 消息应转发到这些端口），哪些是不受信任的（通常用于接入端口，收到的 DHCPv6 服务器消息将被丢弃，从而有效实现 DHCPv6-Shield）。
 
-The DHCPv6 Option 18 (Interface-Id) and Option 37 (Remote-Id) are additional information provided by DHCPv6 Snooping enabled devices that allow identifying the device itself and DHCPv6 clients.
+DHCPv6 Option 18（Interface-Id）和 Option 37（Remote-Id）是启用了 DHCPv6 Snooping 的设备提供的附加信息，可用于识别设备自身和 DHCPv6 客户端。
 
-IPv6 allows a more granular approach as well as flexibility with the DHCPv6 Relay agent process. Functionally, these serve the exact same purpose as IPv4's Option 82: Option 18 acts as the Circuit ID (identifying the specific port/VLAN the client is attached to), and Option 37 acts as the Remote ID (identifying the relay agent or switch hardware itself).
+IPv6 为 DHCPv6 Relay 代理过程提供了更精细的方法和更大的灵活性。在功能上，它们与 IPv4 的 Option 82 作用完全相同：Option 18 充当 Circuit ID（标识客户端所连接的具体端口/VLAN），Option 37 充当 Remote ID（标识中继代理或交换机硬件本身）。
 
-- Option 18 - identifies the specific interface (port) on which the client's message was received. It ensures the server knows exactly where the request came through so it can apply the correct policy.
-- Option 37 - identifies the relay agent (the switch or router) itself. It contains a unique caller ID (like the DUID—DHCP Unique Identifier). It tells the server which specific device in the network is talking to it.
+- Option 18：标识接收到客户端消息的具体接口（端口）。它确保服务器准确知道请求来自哪里，从而能够应用正确的策略。
+- Option 37：标识中继代理（交换机或路由器）本身。它包含唯一的呼叫方 ID（例如 DUID，即 DHCP Unique Identifier）。它告知服务器网络中的哪个具体设备正在与其通信。
 
 ## RA Guard
 
 ---
 
-The RA guard feature is intended for discarding IPv6 packets containing router advertisement (RA) messages arriving on bridge ports specified by the user as untrusted ones, thereby allowing one to prevent potential rogue RA message-based attacks or accidental network misconfiguration. When enabled, it is possible to set each bridge port either as trusted or untrusted (by default all the bridge ports are set as RA untrusted).
+RA guard 功能用于丢弃到达用户指定为不受信任的网桥端口且包含路由器通告（RA）消息的 IPv6 数据包，从而防止潜在的基于恶意 RA 消息的攻击或意外的网络配置错误。启用后，可将每个网桥端口设置为受信任或不受信任（默认情况下，所有网桥端口均设置为 RA 不受信任）。
 
 In this example, the gateway router is connected to ether1 of an access switch, and hosts are connected to ether2-ether4. Only ether1 is trusted. If a rogue router or an attacker on ether4 sends RAs, the switch drops them, and the hosts keep the gateway router as their IPv6 gateway:
 
