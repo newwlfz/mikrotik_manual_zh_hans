@@ -1,13 +1,13 @@
 ---
 title: "Wiliot"
-description: 'Wiliot is an IoT company offering battery-free Bluetooth tags that broadcast telemetry data, requiring MikroTik RouterOS devices with Bluetooth support for gateway and bridge modes. The documentation guides users through registering MikroTik boards as Wiliot gateways, including API token setup and MQTT connection establishment.'
+description: "Wiliot 是一家物联网公司，提供无电池蓝牙标签，用于广播遥测数据；网关模式和桥接模式需要支持蓝牙的 MikroTik RouterOS 设备。本文档指导用户将 MikroTik 板卡注册为 Wiliot 网关，包括设置 API 令牌和建立 MQTT 连接。"
 tags:
   - 'wiliot'
   - 'mqtt'
   - 'bluetooth'
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/wiliot
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:11:13.460Z"
+translated_at: "2026-12-17T06:44:48.351Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -177,17 +177,17 @@ Example:
 
 更改 MQTT 服务器的设置：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address** (Default: ) | IP/domain name address of the MQTT server. |
-| **certificate** (Default: ) | Specify [certificate from certificate store](/docs/authentication-authorization-accounting/certificates) to be used for the SSL MQTT connection if required by the server. |
-| **name** (Default: ) | Server's name. |
-| **port** (Default: ) | TCP port used by the MQTT server. |
-| **ssl** (yes \| no; Default: ) | To enable SSL communication with the server. |
+| **address**（默认：） | MQTT 服务器的 IP/域名地址。 |
+| **certificate**（默认：） | 指定[证书存储中的证书](/docs/authentication-authorization-accounting/certificates)，以便在服务器要求时用于 SSL MQTT 连接。 |
+| **name**（默认：） | 服务器名称。 |
+| **port**（默认：） | MQTT 服务器使用的 TCP 端口。 |
+| **ssl**（yes \| no；默认：） | 启用与服务器之间的 SSL 通信。 |
 
-### Bluetooth traffic
+### Bluetooth 流量 {#bluetooth-traffic}
 
-Displays nearby IoT Pixel raw data:
+显示附近 IoT Pixel 的原始数据：
 
 ```routeros
 /iot/wiliot/bluetooth-traffic/print 
@@ -206,7 +206,7 @@ Columns: TIME, ADDRESS, RSSI, PAYLOAD
 
 ### MQTT traffic
 
-Displays MQTT traffic:
+显示 MQTT 流量：
 
 ```routeros
 /iot/wiliot/mqtt-traffic/print
@@ -218,14 +218,14 @@ Displays MQTT traffic:
 
 ### Debugging
 
-You can enable "wiliot" debug logging, using the command:
+可使用以下命令启用 “wiliot” 调试日志：
 
 ```routeros
 /system/logging
 add topics=wiliot
 ```
 
-As a result, you should see more detailed entries in the logs (`/log/print` command):
+因此，在日志（`/log/print` 命令）中应能看到更详细的条目：
 
 ```routeros
  2026-02-12 12:04:54 wiliot,debug [CFG] authorizing...
@@ -243,11 +243,11 @@ As a result, you should see more detailed entries in the logs (`/log/print` comm
  2026-02-12 12:04:56 wiliot,debug [CFG] active
 ```
 
-### Certificates
+### 证书 {#certificates}
 
-Wiliot functionality initiates HTTP posts using [/tool/fetch](/docs/system-information-and-utilities/fetch) and establishes an MQTT connection using [/mqtt](/docs/internet-of-things/mqtt). Both HTTP and MQTT require SSL certificates. RouterOS has a "builtin trust store" which contains all the required certificates from the get-go.
+Wiliot 功能使用 [/tool/fetch](/docs/system-information-and-utilities/fetch) 发起 HTTP POST 请求，并使用 [/mqtt](/docs/internet-of-things/mqtt) 建立 MQTT 连接。HTTP 和 MQTT 均需要 SSL 证书。RouterOS 具有“内置信任存储”，其中已包含所有必需的证书。
 
-**[By default](/docs/authentication-authorization-accounting/certificates#settings),** "**all**" **services should be allowed to use the built-in certificate store**, so you do not have to do anything. However, if you decide to restrict that (if you decide not to allow "all" services to have access to the "store"), for "wiliot" to work, you need to enable "wiliot", "mqtt" and "fetch" services (or disable builtin-trust-store and upload certificates manually):
+**[默认情况下](/docs/authentication-authorization-accounting/certificates#settings)，**“**all**” **服务应被允许使用内置证书存储**，因此无需执行任何操作。但是，如果你决定限制该设置（如果你决定不允许“all”服务访问“存储”），则为了使“wiliot”正常工作，你需要启用“wiliot”、“mqtt”和“fetch”服务（或禁用 builtin-trust-store 并手动上传证书）：
 
 ```routeros
 [admin@MikroTik] > /certificate/settings/print

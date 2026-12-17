@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/developer-guides/scripting
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "脚本"
-translated_at: "2026-12-17T06:11:13.460Z"
+translated_at: "2026-12-17T06:44:48.351Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

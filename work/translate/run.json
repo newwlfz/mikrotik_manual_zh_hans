@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T06:11:14.376Z",
- "finished_at": "2026-12-17T06:42:44.980Z",
+ "started_at": "2026-12-17T06:44:48.986Z",
+ "finished_at": "2026-12-17T07:11:14.149Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 854,
- "translated_blocks": 31,
- "translated_titles": 12,
- "translated_sidebar_labels": 11,
+ "translated": 649,
+ "translated_blocks": 243,
+ "translated_titles": 8,
+ "translated_sidebar_labels": 8,
  "translated_comments": 0,
- "llm_translated": 31,
- "tm_reused": 823,
+ "llm_translated": 243,
+ "tm_reused": 406,
  "pages": 33,
  "block_errors": [
   {
@@ -21,14 +21,14 @@
    "sample": "- `:put` - `/ip route get` - `find gateway=1.1.1.1`"
   },
   {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
-  },
-  {
    "file": "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
    "reason": "meta_reply",
    "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
+  },
+  {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
   },
   {
    "file": "docs-7.24/network-management/dns.md",
@@ -46,6 +46,11 @@
    "sample": ":::warning 从 v5.0beta2 开始，SSTP 无需证书即可运行，并可使用任何可用的认证类型。此功能仅在两台 MikroTik 路由器之间有效，因"
   },
   {
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
+  },
+  {
    "file": "docs-7.24/wireless/w60g.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- Wireless Wire Dish"
@@ -54,11 +59,6 @@
    "file": "docs-7.24/wireless/user-guides/wireless-station-modes.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | 802.11 | ROS 802.11 `wireless` | nstreme `wireless` | nv2 `wireless` | ROS 8"
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
   },
   {
    "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
@@ -81,9 +81,9 @@
    "sample": "- `:put` - `/ip route get` - `find gateway=1.1.1.1`"
   },
   {
-   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
+   "file": "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
+   "reason": "meta_reply",
+   "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
   },
   {
    "file": "docs-7.25/hardware/disks.md",
@@ -96,9 +96,9 @@
    "sample": "| | | | :-- | :-- | | *mode* | station | | *band* | 2ghz-b/g/n | | *tx-chains* |"
   },
   {
-   "file": "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
-   "reason": "meta_reply",
-   "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
+   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
   },
   {
    "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
@@ -119,6 +119,16 @@
    "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 5ghz-a/n/ac | | *tx-chains"
+  },
+  {
+   "file": "docs-7.25/management-tools/serial-console.md",
+   "reason": "meta_reply",
+   "sample": "First, you must have a free serial port. If the device has only one serial port "
+  },
+  {
+   "file": "docs-7.25/management-tools/serial-console.md",
+   "reason": "meta_reply",
+   "sample": "This demonstration uses two RouterBoards and one PC."
   }
  ],
  "policy_bilingual": {},
@@ -131,9 +141,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2656,
+  "unchanged": 2672,
   "baselined": 0,
-  "created": 2253,
+  "created": 2237,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -145,12 +155,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 38099,
-  "titles": 800,
-  "labels": 95,
-  "descriptions": 559,
-  "pages": 2120,
-  "units": 39553,
+  "blocks": 37547,
+  "titles": 793,
+  "labels": 88,
+  "descriptions": 545,
+  "pages": 2106,
+  "units": 38973,
   "bySection": {
    "docs": {
     "blocks": 18289,
@@ -159,10 +169,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 5858,
-    "titles": 106,
-    "sidebar_labels": 93,
-    "descriptions": 172
+    "blocks": 5306,
+    "titles": 99,
+    "sidebar_labels": 86,
+    "descriptions": 158
    },
    "docs-7.24": {
     "blocks": 324,
@@ -12342,136 +12352,24 @@
    },
    {
     "section": "docs-7.25",
-    "path": "internet-of-things/gpio.md",
-    "blocks": 1,
+    "path": "management-tools/quick-set.md",
+    "blocks": 0,
+    "title": true,
+    "sidebar_label": true,
+    "description": true
+   },
+   {
+    "section": "docs-7.25",
+    "path": "management-tools/serial-console.md",
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs-7.25",
-    "path": "internet-of-things/lora/general-properties.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/mqtt.md",
-    "blocks": 32,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/wiliot.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "introduction.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/branding.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/console.md",
-    "blocks": 82,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/dude.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/flashfig.md",
-    "blocks": 40,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/mac-server.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/mikrotik-mobile-app.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/quick-set.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/romon.md",
-    "blocks": 30,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/serial-console.md",
-    "blocks": 60,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/ssh.md",
-    "blocks": 50,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "management-tools/tr-069.md",
-    "blocks": 42,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/webfig.md",
-    "blocks": 54,
+    "blocks": 11,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12479,7 +12377,7 @@
    {
     "section": "docs-7.25",
     "path": "management-tools/winbox-legacy.md",
-    "blocks": 105,
+    "blocks": 85,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12487,7 +12385,7 @@
    {
     "section": "docs-7.25",
     "path": "management-tools/winbox.md",
-    "blocks": 92,
+    "blocks": 87,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -17161,9 +17059,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 87100,
-  "completion": 41986,
-  "calls": 72
+  "prompt": 198143,
+  "completion": 196773,
+  "calls": 166
  },
  "model": "subq-savant-1.4-free",
  "error": null

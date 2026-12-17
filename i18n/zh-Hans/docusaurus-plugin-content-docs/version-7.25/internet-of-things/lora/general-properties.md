@@ -1,16 +1,17 @@
 ---
-title: "General Properties"
-description: 'This page documents the configuration settings for setting up a LoRaWAN gateway on MikroTik RouterOS, including antenna gain, channel plans, server connections, and traffic forwarding rules. It explains how to enable the gateway, select frequency bands, configure LBT protocols, and manage channels through sub-menus like `/iot/lora` and `/iot/lora/channels`.'
+title: "常规属性"
+description: "本页说明在 MikroTik RouterOS 上设置 LoRaWAN 网关的配置项，包括天线增益、信道规划、服务器连接和流量转发规则。其中介绍如何启用网关、选择频段、配置 LBT 协议，并通过 `/iot/lora` 和 `/iot/lora/channels` 等子菜单管理信道。"
 tags:
   - 'lora'
   - 'iot-package'
   - 'sub-menu'
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/lora/general-properties
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:11:13.460Z"
+translated_at: "2026-12-17T06:44:48.351Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "常规属性"
 ---
 
 凡带有支持 LTE 调制解调器的 miniPCI-e 插槽的 RouterBOARD，均可通过安装 **R11e-LR8** 或 **R11e-LR9** 卡用作 LoRaWAN 网关。支持 UDP 和 LNS（从 **v7.12rc1** 测试版本开始）两种协议。
@@ -240,41 +241,41 @@ Columns: NAME, UP-PORT, DOWN-PORT, ADDRESS
 
 | Property | Description |
 | :-- | :-- |
-| **address** (*domain name or IP address*; Default: ) | Defines the LoRaWAN Network server address. |
-| **name** (*string*; Default: ) | Defines the server name. |
-| **protocol** (*UDP \| LNS \| CUPS*; Default: **UDP**) | Specifies whether to use UDP, LNS or CUPS protocol for the communication with the LoRaWAN server. |
-| **down-port** (*integer [0..65535]*; Default: **1700**) | Parameter that is used when UDP protocol is selected. Defines the port for down-link communication (from server to node) with the LoRaWAN Network server. Most of the known open source servers use port 1700 as default, but it can change if multiple servers are configured on the same machine. |
-| **up-port** (*integer [0..65535]*; Default: **1700**) | Parameter that is used when UDP protocol is selected. Defines the port for up-link communication (from node to server) with the LoRaWAN Network server. Most of the known open source servers use port 1700 as the default, but it can change if multiple servers are configured on the same machine. |
-| **netid**(*list of string*; Default: ) | Parameter that is used when UDP protocol is selected. Applies a filter to only send LoRaWAN payloads that match the Network ID (Net ID) filter configured. |
-| **joineui** (*list of string*; Default: ) | Parameter that is used when UDP protocol is selected. Applies a filter to only send LoRaWAN payloads that match the Join EUI filter configured. |
-| **port** (*integer [0..65535]*; Default: **8887**) | Parameter that is used when LNS or CUPS protocol is selected. For LNS, defines the WSS (WebSocket) port and, for CUPS, defines the HTTPS port. |
-| **key** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Parameter that is used when LNS or CUPS protocol is selected. Specifies the LoRa Basics Station LNS Authentication Key or CUPS API KEY (both generated on the server). |
-| **ssl** (*yes or no*; Default: no) | Parameter that is used when LNS or CUPS protocol is selected. Specifies whether to use or not to use SSL (if the server supports TLS server authentication). When this option is chosen, root SSL certificate(s) must be uploaded under the [certificates](/docs/authentication-authorization-accounting/certificates) menu. |
-| **certificate** (*list of string*; Default: **none**) | Parameter that is used when LNS or CUPS protocol is selected. Selects client [certificate from certificate store](/docs/authentication-authorization-accounting/certificates) (if the server awaits TLS client authentication). If TLS client authentication is not required by the server, use the default "**none**" setting. |
-| **interval**(*integer [0..65535]*; Default: ) | Parameter that is used when CUPS protocol is selected. Specifies the interval with which the LoRa Basics Station will query the CUPS server for configuration updates/changes. |
+| **address** (*domain name or IP address*; Default: ) | 定义 LoRaWAN 网络服务器地址。 |
+| **name** (*string*; Default: ) | 定义服务器名称。 |
+| **protocol** (*UDP \| LNS \| CUPS*; Default: **UDP**) | 指定与 LoRaWAN 服务器通信时使用 UDP、LNS 还是 CUPS 协议。 |
+| **down-port** (*integer [0..65535]*; Default: **1700**) | 选择 UDP 协议时使用的参数。定义与 LoRaWAN 网络服务器进行下行链路通信（从服务器到节点）的端口。大多数已知的开源服务器默认使用 1700 端口，但在同一台机器上配置了多个服务器时可能会有所不同。 |
+| **up-port** (*integer [0..65535]*; Default: **1700**) | 选择 UDP 协议时使用的参数。定义与 LoRaWAN 网络服务器进行上行链路通信（从节点到服务器）的端口。大多数已知的开源服务器默认使用 1700 端口，但在同一台机器上配置了多个服务器时可能会有所不同。 |
+| **netid**(*list of string*; Default: ) | 选择 UDP 协议时使用的参数。应用过滤器，仅发送与所配置的网络 ID（Net ID）过滤器匹配的 LoRaWAN 载荷。 |
+| **joineui** (*list of string*; Default: ) | 选择 UDP 协议时使用的参数。应用过滤器，仅发送与所配置的 Join EUI 过滤器匹配的 LoRaWAN 载荷。 |
+| **port** (*integer [0..65535]*; Default: **8887**) | 选择 LNS 或 CUPS 协议时使用的参数。对于 LNS，定义 WSS（WebSocket）端口；对于 CUPS，定义 HTTPS 端口。 |
+| **key** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 选择 LNS 或 CUPS 协议时使用的参数。指定 LoRa Basics Station LNS 身份验证密钥或 CUPS API 密钥（二者均在服务器上生成）。 |
+| **ssl** (*yes or no*; Default: no) | 选择 LNS 或 CUPS 协议时使用的参数。指定是否使用 SSL（服务器支持 TLS 服务器身份验证时）。选择该选项时，必须在 [certificates](/docs/authentication-authorization-accounting/certificates) 菜单下上传根 SSL 证书。 |
+| **certificate** (*list of string*; Default: **none**) | 选择 LNS 或 CUPS 协议时使用的参数。从[证书存储中选择客户端证书](/docs/authentication-authorization-accounting/certificates)（服务器要求 TLS 客户端身份验证时）。如果服务器不需要 TLS 客户端身份验证，请使用默认的“**none**”设置。 |
+| **interval**(*integer [0..65535]*; Default: ) | 选择 CUPS 协议时使用的参数。指定 LoRa Basics Station 查询 CUPS 服务器以获取配置更新/变更的时间间隔。 |
 
-There are a few pre-configured The Things default servers. If you deleted one and want to recover default servers, you can use the command:
+有几个预配置的 The Things 默认服务器。如果删除了其中一个并希望恢复默认服务器，可以使用以下命令：
 
 ```ros
 /iot/lora/servers/reset-servers
 ```
 
 :::warning
-Please be warned that resetting servers will delete all previously configured servers as well, so make sure to "save" them beforehand.
+请注意，重置服务器将同时删除所有之前配置的服务器，因此请务必提前“保存”它们。
 :::
 
 ## Traffic
 
-This section displays LoRa payloads that were broadcasted by the surrounding nodes.
+本节显示周围节点广播的 LoRa 负载。
 
 **Sub-menu:** `/iot/lora/traffic`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **options** | Allows to configure additional options for the traffic tab: <br/><ul><li>crc-errors (yes &#124; no) → Set to "no" to discard packets that have "crc error" status from appearing in the traffic tab;</li><li>pckt-limit (10...1024) → To limit traffic tab's log list.</li></ul> |
-| **clear** | To clear the list (to remove all entries). |
+| **options** | 用于配置 Traffic 选项卡的附加选项：<br/><ul><li>crc-errors (yes &#124; no) → 设置为“no”，以丢弃状态为“crc error”的数据包，使其不在 Traffic 选项卡中显示；</li><li>pckt-limit (10...1024) → 用于限制 Traffic 选项卡的日志列表。</li></ul> |
+| **clear** | 清空列表（删除所有条目）。 |
 
-To view the list, use the `print` command:
+要查看列表，请使用 `print` 命令：
 
 ```ros
 [admin@MikroTik] /iot/lora/traffic/print
@@ -287,17 +288,17 @@ Columns: TIME, GWID, MSGTYPE, DEVADDR, MVER, FCNT, CRC, TYPE, JOINEUI, DEVEUI
  4  2024-11-08 13:34:55  xxxxxxxxxxxxxxxx  Join-request                        LoRaWAN R1         Error  Rx  A1 AE B1 8A XX XX XX XX  F4 62 81 BE XX XX XX XX
 ```
 
-To clear the list (to remove all entries), issue the `clear` command:
+要清空列表（删除所有条目），请执行 `clear` 命令：
 
 ```ros
 [admin@MikroTik] /iot/lora/traffic/clear
 ```
 
-The Traffic tab displays "LoRa" payloads. As soon as the LoRa interface is enabled with the `/iot/lora/enable [find]` command, all the payloads from the list will be converted into TCP/UDP packets (depending on whether you use UDP 1700 or LNS/CUPS protocol) and forwarded to the configured server.
+Traffic 选项卡显示“LoRa”有效载荷。一旦使用 `/iot/lora/enable [find]` 命令启用 LoRa 接口，列表中的所有有效载荷都将转换为 TCP/UDP 数据包（取决于使用 UDP 1700 还是 LNS/CUPS 协议），并转发至已配置的服务器。
 
-If you do not wish to use LoRaWAN topology, and if you wish to forward "raw" LoRa payloads to your own server, you have an option to do so, using [MQTT](/docs/internet-of-things/mqtt) or [Fetch](/docs/system-information-and-utilities/fetch) to run the script with an interval of your choice to constantly send the data.
+如果不使用 LoRaWAN 拓扑，而是希望将“原始”LoRa 载荷转发到自己的服务器，也可以这样做：通过 [MQTT](/docs/internet-of-things/mqtt) 或 [Fetch](/docs/system-information-and-utilities/fetch) 按自选的时间间隔运行脚本，持续发送数据。
 
-A basic example (first step in the script) on how to convert traffic payloads into a variable called "traffic":
+一个基本示例（脚本的第一步），说明如何将流量载荷转换为名为“traffic”的变量：
 
 ```ros
 [admin@MikroTik] > :global traffic;:set traffic [/iot/lora/traffic/print as-value ];put $traffic 
@@ -308,19 +309,19 @@ in=1;mod=LoRa;msgtype=Proprietary;mver=RFU;rfchain=1;rssi=-116.00;rxcrc=3809;siz
 
 ## Debugging
 
-If you have issues with the connection, make sure to enable logs:
+如果连接出现问题，请确保启用日志：
 
 ```ros
 /system/logging/add topics=debug,lora
 ```
 
-This will enable debug logging and help you pinpoint where the potential issue could be. Logs can be viewed using:
+这会启用调试日志，并帮助你定位潜在问题的位置。可使用以下方式查看日志：
 
 ```ros
 /log/print
 ```
 
-A successful connection would look like this:
+连接成功后，输出应如下所示：
 
 ```ros
  13:50:33 lora,info gateway-0 forwarder started
@@ -332,4 +333,4 @@ A successful connection would look like this:
  13:50:52 lora,info gateway-0 forwarder is ready
 ```
 
-More logging information can be found in our [Log](/docs/diagnostics-monitoring-and-troubleshooting/log) guide.
+更多日志信息请参阅 [Log](/docs/diagnostics-monitoring-and-troubleshooting/log) 指南。
