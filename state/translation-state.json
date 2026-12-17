@@ -35069,8 +35069,8 @@
    "source_blocks": "417441166b98f86c15bad9a8f7dd82694daaefcd",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "b0e6340a593c77ccd2ec7616316d7b54cc760da21f3b9cd793eef3022834943d",
-   "mdx_checked_sha256": "b0e6340a593c77ccd2ec7616316d7b54cc760da21f3b9cd793eef3022834943d"
+   "overlay_sha256": "d68336cf0627af17544aa296e9f3bf772685abfef10b5aec32d79c21c5401a0c",
+   "mdx_checked_sha256": "d68336cf0627af17544aa296e9f3bf772685abfef10b5aec32d79c21c5401a0c"
   },
   "docs/cli-reference/console/inspect.md": {
    "section": "docs",
@@ -36535,7 +36535,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "78a6a235beb855a89e86839d54fcbe7a40ef799d862b1d32e1a80728f7be0086",
-   "mdx_checked_sha256": "78a6a235beb855a89e86839d54fcbe7a40ef799d862b1d32e1a80728f7be0086"
+   "mdx_checked_sha256": "78a6a235beb855a89e86839d54fcbe7a40ef799d862b1d32e1a80728f7be0086",
+   "fence_checked_sha256": "78a6a235beb855a89e86839d54fcbe7a40ef799d862b1d32e1a80728f7be0086"
   },
   "docs/cli-reference/interface/ethernet/reset-counters.md": {
    "section": "docs",
@@ -36546,7 +36547,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "344e5d29072a4fee35ab58a37d00bca761e77003088e25f3b3162afff16599f1",
-   "mdx_checked_sha256": "344e5d29072a4fee35ab58a37d00bca761e77003088e25f3b3162afff16599f1"
+   "mdx_checked_sha256": "344e5d29072a4fee35ab58a37d00bca761e77003088e25f3b3162afff16599f1",
+   "fence_checked_sha256": "344e5d29072a4fee35ab58a37d00bca761e77003088e25f3b3162afff16599f1"
   },
   "docs/cli-reference/interface/ethernet/reset-mac-address.md": {
    "section": "docs",
@@ -36557,7 +36559,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "d9c7131abeec00cdea0a2a3e1bbe45c4ab1ce156724443f18fe4805fc1a60616",
-   "mdx_checked_sha256": "d9c7131abeec00cdea0a2a3e1bbe45c4ab1ce156724443f18fe4805fc1a60616"
+   "mdx_checked_sha256": "d9c7131abeec00cdea0a2a3e1bbe45c4ab1ce156724443f18fe4805fc1a60616",
+   "fence_checked_sha256": "d9c7131abeec00cdea0a2a3e1bbe45c4ab1ce156724443f18fe4805fc1a60616"
   },
   "docs/cli-reference/interface/ethernet/switch/acl/policer.md": {
    "section": "docs",
@@ -36586,77 +36589,121 @@
    "source": "docs/cli-reference/interface/ethernet/switch/dscp-qos-map.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/dscp-qos-map.md",
    "source_sha256": "20f8d21f49395fcdb2dce63c177933a3ff65dd31a399bee0d526342b81b2a9fa",
-   "source_blocks": "095d20fb942c70e44eb0b6b0bd5f257b447d2163baa0b93513ec1ecf63a7103e35bdefdec72371bcdfd83404baa0b935ef7c98e15d0d0bdbdfed8398baa0b935"
+   "source_blocks": "095d20fb942c70e44eb0b6b0bd5f257b447d2163baa0b93513ec1ecf63a7103e35bdefdec72371bcdfd83404baa0b935ef7c98e15d0d0bdbdfed8398baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "16fb8cb372b5be7d6889d58dab25843bcc07850da26e82e22970ab4f229c6d2f",
+   "mdx_checked_sha256": "16fb8cb372b5be7d6889d58dab25843bcc07850da26e82e22970ab4f229c6d2f"
   },
   "docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
    "source_sha256": "ca657ff86ba57ceb0be2f6cce7558d41fce9bfd3d58043cb08e7ecbac4b56659",
-   "source_blocks": "095d20fb8e98f5d9d39b0549bd5f257b447d2163baa0b93513ec1ecfbc464bbfbaa0b935ef7c98e1cdcd5801dfed8398baa0b935"
+   "source_blocks": "095d20fb8e98f5d9d39b0549bd5f257b447d2163baa0b93513ec1ecfbc464bbfbaa0b935ef7c98e1cdcd5801dfed8398baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "2916483c129d250de351bcd82d85ffb2e330fb60e07349c2dea20966fc5e0ad7",
+   "mdx_checked_sha256": "2916483c129d250de351bcd82d85ffb2e330fb60e07349c2dea20966fc5e0ad7"
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
    "source_sha256": "0dece9198cf93731031ab66612d15f8b8432444913adb08cb1bb1a7186d70587",
-   "source_blocks": "095d20fb0d0d89ef190ac5a64237d060529784f0bd5f257b7d726c6a447d21636d0feaf1baa0b93513ec1ecfe1e19e5f9ad54c61baa0b935"
+   "source_blocks": "095d20fb0d0d89ef190ac5a64237d060529784f0bd5f257b7d726c6a447d21636d0feaf1baa0b93513ec1ecfe1e19e5f9ad54c61baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "3e7239c76b2b77d7dc470023562e3275924784f885e165a57a67616662a45f3b",
+   "mdx_checked_sha256": "3e7239c76b2b77d7dc470023562e3275924784f885e165a57a67616662a45f3b"
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
    "source_sha256": "f019762a51cd0b31409518aaf398759a88399fdbedb2b84b3932970ecc3c15f9",
-   "source_blocks": "095d20fb2b7a7602bd5f257b7d726c6a447d21636d0feaf1baa0b93513ec1ecfd064a94fb365c7fa4a1e64c9b92cfa3ddbf5b85c9507bcfd030422ff9ce121c02c2acc0c47d24558c98a823389bab3f517312eddbaa0b935"
+   "source_blocks": "095d20fb2b7a7602bd5f257b7d726c6a447d21636d0feaf1baa0b93513ec1ecfd064a94fb365c7fa4a1e64c9b92cfa3ddbf5b85c9507bcfd030422ff9ce121c02c2acc0c47d24558c98a823389bab3f517312eddbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "25621dec67ad8a3dd10f42a485f0d348603a364d8519c3a836778a959d3ad76a",
+   "mdx_checked_sha256": "25621dec67ad8a3dd10f42a485f0d348603a364d8519c3a836778a959d3ad76a"
   },
   "docs/cli-reference/interface/ethernet/switch/host.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/host.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/host.md",
    "source_sha256": "df40f1c4708bebd65231ccd6283a1d0a82f8976d39ad862cefed6dad6905f00f",
-   "source_blocks": "095d20fbc36146b1bd5f257b6d0feaf1447d2163baa0b93513ec1ecf9bb5749fc9c3bee440e99690a864c4ea8242a05ed40f483e918a40494e93a0ca106041f5baa0b935ef7c98e1ad1f842cbaa0b935"
+   "source_blocks": "095d20fbc36146b1bd5f257b6d0feaf1447d2163baa0b93513ec1ecf9bb5749fc9c3bee440e99690a864c4ea8242a05ed40f483e918a40494e93a0ca106041f5baa0b935ef7c98e1ad1f842cbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "2e6ab886f7ac3220f4aefba30a491ce42f5eee48e02ef4b18ac4721321d5fb8a",
+   "mdx_checked_sha256": "2e6ab886f7ac3220f4aefba30a491ce42f5eee48e02ef4b18ac4721321d5fb8a"
   },
   "docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/ingress-port-policer.md",
    "source_sha256": "a98c7224dbe03ff7afb8cf7873568bb59b6253289223b3e2e6459ebbf79d893d",
-   "source_blocks": "095d20fb76c01277bd5f257b7d726c6a447d2163baa0b93513ec1ecf4536252cc77375d5b50e78afe0e7809e7fc989097065d80ccdd9b86a62f4c0cdbfb5cf467bfe00d0baa0b935"
+   "source_blocks": "095d20fb76c01277bd5f257b7d726c6a447d2163baa0b93513ec1ecf4536252cc77375d5b50e78afe0e7809e7fc989097065d80ccdd9b86a62f4c0cdbfb5cf467bfe00d0baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "ded26409191fe454390a2295eedfa84e0cdb837094c8375c261d0f064a31b045",
+   "mdx_checked_sha256": "ded26409191fe454390a2295eedfa84e0cdb837094c8375c261d0f064a31b045"
   },
   "docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
    "source_sha256": "6e530642cfc1c594491a8feee4b5ee96aae9613afaf7dc90846711c3a56f8e44",
-   "source_blocks": "095d20fb45e8f59b269c6141bd5f257b7d726c6a447d21636d0feaf1baa0b93513ec1ecf8fcd833067e25f71d064a94fb365c7fa4a1e64c9b92cfa3ddbf5b85c9507bcfd030422ff9ce121c02c2acc0c47d245580e678d8f89bab3f517312eddec9197a1a234b72476f7208a"
+   "source_blocks": "095d20fb45e8f59b269c6141bd5f257b7d726c6a447d21636d0feaf1baa0b93513ec1ecf8fcd833067e25f71d064a94fb365c7fa4a1e64c9b92cfa3ddbf5b85c9507bcfd030422ff9ce121c02c2acc0c47d245580e678d8f89bab3f517312eddec9197a1a234b72476f7208a",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "1d6594fe323ebf55b5bba8fff430646ca63fa14a1e6ab11eda9372fbdeb3af8c",
+   "mdx_checked_sha256": "1d6594fe323ebf55b5bba8fff430646ca63fa14a1e6ab11eda9372fbdeb3af8c"
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
    "source_sha256": "3b43b85f88a6e96ec86a95571e644218f49ead23a581593d1ebbdb00d7f7783e",
-   "source_blocks": "095d20fb6763d7c3856286b69a39a75cef7c98e1794779b27fb2ed3787806cd725348628e6599e5dae0c0205302f45c65d52ae3e2624a856d15a5061e5190be756ee72d0e04f106c7b927ee4aae81071e427bf2ea3781dc0dcbb1b1ee3efcd2ed1b008fa4d23a489bcd19550a8edb2ff1c35ae123598ace9ce30889f8f5ca0abce5b3cf4767327e4432364b31e9450d200d743463fcd714dbaa0b935"
+   "source_blocks": "095d20fb6763d7c3856286b69a39a75cef7c98e1794779b27fb2ed3787806cd725348628e6599e5dae0c0205302f45c65d52ae3e2624a856d15a5061e5190be756ee72d0e04f106c7b927ee4aae81071e427bf2ea3781dc0dcbb1b1ee3efcd2ed1b008fa4d23a489bcd19550a8edb2ff1c35ae123598ace9ce30889f8f5ca0abce5b3cf4767327e4432364b31e9450d200d743463fcd714dbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "ccb9e906ec9f82d7bdafc830969096531022335817b6659d34940c638307e50a",
+   "mdx_checked_sha256": "ccb9e906ec9f82d7bdafc830969096531022335817b6659d34940c638307e50a"
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
    "source_sha256": "778d717f7c28f057a99838a7022c9acd0db12d7e28a6a240b38739fd142bbaaa",
-   "source_blocks": "095d20fbb20ef2c41f43474cc79b571c13ec1ecfc47c5c1e469d6f310927d37d51ea3623e2a8001efab6185383e7327d208b9e25d48bb55582fbae8faa361da5baa0b935"
+   "source_blocks": "095d20fbb20ef2c41f43474cc79b571c13ec1ecfc47c5c1e469d6f310927d37d51ea3623e2a8001efab6185383e7327d208b9e25d48bb55582fbae8faa361da5baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "5714f69aefde3655ee81eeaf7404373ecc21697a263742d3df8e6695d0ad33fc",
+   "mdx_checked_sha256": "5714f69aefde3655ee81eeaf7404373ecc21697a263742d3df8e6695d0ad33fc"
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
    "source_sha256": "7e081eb9683dc038318e50c8b1434c0ed1ef7a880049dc81250f9d57cd5445ba",
-   "source_blocks": "095d20fbe5b9e201db3ab06c0342012bef7c98e17fb2ed3787806cd7f0380df4ce5915a4ae0c0205302f45c65d52ae3e2624a856d15a5061e5190be79ff2f7a2e04f106ce427bf2ea3781dc0dcbb1b1ee3efcd2ea8edb2ffbaa0b935"
+   "source_blocks": "095d20fbe5b9e201db3ab06c0342012bef7c98e17fb2ed3787806cd7f0380df4ce5915a4ae0c0205302f45c65d52ae3e2624a856d15a5061e5190be79ff2f7a2e04f106ce427bf2ea3781dc0dcbb1b1ee3efcd2ea8edb2ffbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "3754422a99026f197b777eb5e3a865647450b7b1b0b9c0889442430af7e2e911",
+   "mdx_checked_sha256": "3754422a99026f197b777eb5e3a865647450b7b1b0b9c0889442430af7e2e911"
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/l3hw-settings.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/l3hw-settings.md",
    "source_sha256": "633fbd29852a17682b552151d9a8d7407a21034cc3f8f40c250f4ca0676d25c5",
-   "source_blocks": "095d20fbfe956909d406073113ec1ecf9d6b282973df5ddd6e483b0219d9a7f5baa0b935ef7c98e1f47b157dbaa0b935"
+   "source_blocks": "095d20fbfe956909d406073113ec1ecf9d6b282973df5ddd6e483b0219d9a7f5baa0b935ef7c98e1f47b157dbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "4feb677b74481d68488cf62c042135f36e859ec87e9863a2e5ae558f822f0950",
+   "mdx_checked_sha256": "4feb677b74481d68488cf62c042135f36e859ec87e9863a2e5ae558f822f0950"
   },
   "docs/cli-reference/interface/ethernet/switch/mac-based-vlan.md": {
    "section": "docs",
@@ -49224,5 +49271,5 @@
    "source_blocks": "0de17bbcd39dbf61cb3f91d52c6766fce2ff75aef8c95076c2da5e4338f80dc92523263fb781ef555cbc9b8c722c4d4ca65be6c03e536b98b1caa9bdda3bf031707344600ae44ecdfbb50b65dbb81d7fcf5b70cdb5544b251ab120d2"
   }
  },
- "generated_at": "2026-12-17T22:34:58+00:00"
+ "generated_at": "2026-12-17T23:04:38+00:00"
 }

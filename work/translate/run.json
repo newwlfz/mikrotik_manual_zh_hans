@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T22:08:44.677Z",
- "finished_at": "2026-12-17T22:36:23.834Z",
+ "started_at": "2026-12-17T22:38:41.337Z",
+ "finished_at": "2026-12-17T23:05:52.468Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 203,
+ "translated": 219,
  "translated_blocks": 0,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
  "llm_translated": 0,
- "tm_reused": 203,
- "pages": 8,
+ "tm_reused": 219,
+ "pages": 14,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3098,
+  "unchanged": 3103,
   "baselined": 0,
-  "created": 1811,
+  "created": 1806,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28871,
+  "blocks": 28848,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1675,
-  "units": 29891,
+  "pages": 1664,
+  "units": 29868,
   "bySection": {
    "docs": {
-    "blocks": 14892,
+    "blocks": 14869,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -100,94 +100,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/dscp-qos-map.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/host.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/ingress-port-policer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -13501,8 +13413,8 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 15826,
-  "completion": 10827,
+  "prompt": 15812,
+  "completion": 10738,
   "calls": 5
  },
  "model": "subq-savant-1.4-free",

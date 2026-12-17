@@ -1,45 +1,51 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T220844Z-cf2951",
- "started_at": "2026-12-17T22:08:44.677Z",
- "started_ms": 1797545324677,
+ "run_id": "20261217T223841Z-7719a4",
+ "started_at": "2026-12-17T22:38:41.337Z",
+ "started_ms": 1797547121337,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797546824677,
- "deadline": "2026-12-17T22:33:44.677Z",
+ "deadline_ms": 1797548621337,
+ "deadline": "2026-12-17T23:03:41.337Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T22:32:57.122Z",
- "stopped_ms": 1797546777122,
- "elapsed_ms": 1452445,
- "headroom_ms": 47555,
+ "finished_at": "2026-12-17T23:02:53.350Z",
+ "stopped_ms": 1797548573350,
+ "elapsed_ms": 1452013,
+ "headroom_ms": 47987,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 8
+  "page_index": 14
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/interface/ethernet/pon.md",
-  "docs/cli-reference/interface/ethernet/reset-counters.md",
-  "docs/cli-reference/interface/ethernet/reset-mac-address.md",
-  "docs/cli-reference/interface/ethernet/switch/acl/policer.md",
-  "docs/cli-reference/interface/ethernet/switch/acl.md",
+  "docs/cli-reference/interface/ethernet/switch/dscp-qos-map.md",
+  "docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
+  "docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
+  "docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
+  "docs/cli-reference/interface/ethernet/switch/host.md",
+  "docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md",
+  "docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
+  "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
+  "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
+  "docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
+  "docs/cli-reference/interface/ethernet/switch/l3hw-settings.md",
   "docs/cli-reference/compare-versions.md"
  ],
- "completed_pages": 8,
+ "completed_pages": 14,
  "pending": {
-  "blocks": 28871,
+  "blocks": 28848,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1675,
-  "units": 29891,
+  "pages": 1664,
+  "units": 29868,
   "bySection": {
    "docs": {
-    "blocks": 14892,
+    "blocks": 14869,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -86,94 +92,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/dscp-qos-map.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/host.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/ingress-port-policer.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/l3hw-settings.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -13487,26 +13405,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1171,
-  "shard_entries": 33355,
-  "merged_entries": 33031
+  "shard_files": 1174,
+  "shard_entries": 33378,
+  "merged_entries": 33054
  },
  "counts": {
-  "translated": 203,
+  "translated": 219,
   "llm_translated": 0,
-  "tm_reused": 203,
+  "tm_reused": 219,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T213932Z-f39592",
+  "run_id": "20261217T220844Z-cf2951",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T21:39:32.605Z",
-  "finished_at": "2026-12-17T22:03:32.605Z",
+  "started_at": "2026-12-17T22:08:44.677Z",
+  "finished_at": "2026-12-17T22:32:57.122Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 227,
-  "tm_merged_entries": 33024
+  "translated": 203,
+  "tm_merged_entries": 33031
  }
 }
