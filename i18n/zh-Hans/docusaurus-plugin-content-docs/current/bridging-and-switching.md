@@ -7,7 +7,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T16:12:16.943Z"
+translated_at: "2026-12-17T16:41:35.670Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -910,14 +910,14 @@ add bridge=bridge1 tagged=ether2,ether6,ether7 vlan-ids=400
 
 ![Switch with access ports ether6, ether7 and ether8 untagged in VLAN 200, 300 and 400, and bridge1 tagged in all three VLANs with the addresses 20.0.0.1/24, 30.0.0.1/24 and 40.0.0.1/24](/img/f659d62947a98802.webp)
 
-Create a bridge with disabled [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) to avoid losing access to the router before VLANs are completely configured.  If you need management access to the bridge, see the [Management access configuration](/docs/bridging-and-switching#management-access-configuration) section.
+创建网桥时禁用 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering)，以免在 VLAN 完全配置完成之前失去对路由器的访问。如果需要通过网桥进行管理访问，请参阅[管理访问配置](/docs/bridging-and-switching#management-access-configuration)一节。
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-Add bridge ports and specify `pvid` for VLAN access ports to assign their untagged traffic to the intended VLAN. Use the [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) setting to accept only untagged packets.
+添加网桥端口，并为 VLAN 接入端口指定 `pvid`，以将其未标记流量分配到目标 VLAN。使用 [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置仅接受未标记数据包。
 
 ```ros
 /interface/bridge/port
@@ -926,7 +926,7 @@ add bridge=bridge1 interface=ether7 pvid=300 frame-types=admit-only-untagged-and
 add bridge=bridge1 interface=ether8 pvid=400 frame-types=admit-only-untagged-and-priority-tagged
 ```
 
-Add Bridge VLAN entries and specify tagged ports in them. In this example **bridge1** interface is the VLAN trunk that will send traffic further to do InterVLAN routing. Bridge ports with [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) set to `admit-only-untagged-and-priority-tagged` will be automatically added as untagged ports for the `pvid` VLAN.
+添加网桥 VLAN 条目，并在其中指定标记端口。在此示例中，**bridge1** 接口是 VLAN 中继，将进一步转发流量以进行 InterVLAN 路由。将 [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置为 `admit-only-untagged-and-priority-tagged` 的网桥端口会自动添加为 `pvid` VLAN 的未标记端口。
 
 ```ros
 /interface/bridge/vlan
@@ -935,7 +935,7 @@ add bridge=bridge1 tagged=bridge1 vlan-ids=300
 add bridge=bridge1 tagged=bridge1 vlan-ids=400
 ```
 
-Configure VLAN interfaces on the **bridge1** to allow handling of tagged VLAN traffic at the routing level and set IP addresses to ensure routing between VLANs as planned.
+在 **bridge1** 上配置 VLAN 接口，以允许在路由层面处理带标签的 VLAN 流量，并设置 IP 地址，确保按规划实现 VLAN 间路由。
 
 ```ros
 /interface/vlan
@@ -949,13 +949,13 @@ add address=30.0.0.1/24 interface=VLAN300
 add address=40.0.0.1/24 interface=VLAN400
 ```
 
-In the end, when VLAN configuration is complete, enable Bridge VLAN Filtering:
+最后，VLAN 配置完成后，启用 Bridge VLAN Filtering：
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes 
 ```
 
-An optional step is to set `frame-types=admit-only-vlan-tagged` on the bridge interface in order to disable the default untagged VLAN 1 (`pvid=1`).
+可选步骤：在网桥接口上设置 `frame-types=admit-only-vlan-tagged`，以禁用默认的未标记 VLAN 1（`pvid=1`）。
 
 ```ros
 /interface/bridge/set bridge1 frame-types=admit-only-vlan-tagged

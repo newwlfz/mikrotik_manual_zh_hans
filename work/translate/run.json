@@ -1,44 +1,22 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T16:12:17.958Z",
- "finished_at": "2026-12-17T16:39:34.452Z",
+ "started_at": "2026-12-17T16:41:36.744Z",
+ "finished_at": "2026-12-17T17:10:10.897Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 263,
- "translated_blocks": 32,
- "translated_titles": 3,
+ "translated": 222,
+ "translated_blocks": 9,
+ "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 32,
- "tm_reused": 231,
- "pages": 21,
- "block_errors": [
-  {
-   "file": "docs/cli-reference/app/cleanup.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## app/cleanup **Syscap:** app **Package:** container **Type:** Command"
-  },
-  {
-   "file": "docs/cli-reference/app/settings/remove-certificate.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "## app/settings/remove-certificate **Syscap:** app **Package:** container **Type"
-  }
- ],
+ "llm_translated": 9,
+ "tm_reused": 213,
+ "pages": 17,
+ "block_errors": [],
  "policy_bilingual": {},
- "heading_untranslated": [
-  {
-   "file": "docs/cli-reference/app/cleanup.md",
-   "heading": "## app/cleanup",
-   "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs/cli-reference/app/settings/remove-certificate.md",
-   "heading": "## app/settings/remove-certificate",
-   "reason": "model-kept-english-after-retry"
-  }
- ],
+ "heading_untranslated": [],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
@@ -47,9 +25,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2881,
+  "unchanged": 2897,
   "baselined": 0,
-  "created": 2028,
+  "created": 2012,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -61,15 +39,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 29295,
+  "blocks": 29267,
   "titles": 663,
   "labels": 4,
   "descriptions": 356,
-  "pages": 1883,
-  "units": 30318,
+  "pages": 1867,
+  "units": 30290,
   "bySection": {
    "docs": {
-    "blocks": 15316,
+    "blocks": 15288,
     "titles": 257,
     "sidebar_labels": 0,
     "descriptions": 352
@@ -115,136 +93,8 @@
    {
     "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 141,
+    "blocks": 135,
     "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/cleanup.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/settings/remove-certificate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/datapath.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/interface/hw-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/interface/possible-channels.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/interface/reselect-channel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/interface/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/manager/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/manager.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/provisioning.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/radio/hw-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/radio/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/radio.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/rates.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/registration-table.md",
-    "blocks": 2,
-    "title": false,
     "sidebar_label": false,
     "description": false
    },
@@ -15181,9 +15031,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 30402,
-  "completion": 14062,
-  "calls": 26
+  "prompt": 11321,
+  "completion": 5537,
+  "calls": 10
  },
  "model": "subq-savant-1.4-free",
  "error": null
