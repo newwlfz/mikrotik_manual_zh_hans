@@ -1,89 +1,24 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T04:43:22.933Z",
- "finished_at": "2026-12-17T05:11:41.208Z",
+ "started_at": "2026-12-17T05:43:30.959Z",
+ "finished_at": "2026-12-17T06:09:24.487Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 102,
- "translated_blocks": 0,
- "translated_titles": 1,
- "translated_sidebar_labels": 1,
+ "translated": 740,
+ "translated_blocks": 209,
+ "translated_titles": 34,
+ "translated_sidebar_labels": 33,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 102,
- "pages": 37,
+ "llm_translated": 209,
+ "tm_reused": 531,
+ "pages": 54,
  "block_errors": [
   {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
-  },
-  {
    "file": "docs-7.24/developer-guides/scripting.md",
-   "reason": "echo",
+   "reason": "model-kept-english-after-retry",
    "sample": "- `:put` - `/ip route get` - `find gateway=1.1.1.1`"
-  },
-  {
-   "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "MIKROTIK-MIB MIB-2 HOST-RESOURCES-MIB IF-MIB IP-MIB IP-FORWARD-MIB IPV6-MIB BRID"
-  },
-  {
-   "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- source.ip - source.port - destination.ip - destination.port - network.transpor"
-  },
-  {
-   "file": "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "`/ip/firewall/layer7-protocol/add` name=pass regexp=\"^passphrase/$\" `/ip/firewal"
-  },
-  {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **queue-type** - [队列](/docs/firewall-and-quality-of-service/queues/htb-hierarc"
-  },
-  {
-   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
-  },
-  {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::tip[使用 FlashFig 批量配置] 如需大规模部署多台设备，请使用 FlashFig 工具： - [使用 FlashFig 批量配置 MikroT"
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
-   "reason": "meta_reply",
-   "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
-  },
-  {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
-  },
-  {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- IDE - VMware Paravirtual SCSI - LSI Logic SAS - LSI Logic Parallel"
-  },
-  {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- IDE - SCSI"
   },
   {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
@@ -91,84 +26,9 @@
    "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
   },
   {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- Amazon Web Services (AWS) - Google Cloud Platform (GCP) - [Hetzner Cloud](/doc"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local broker \"tb\""
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "| 15ff4f09010032a500000000ffff `5019` bd5954000061 | | --- |"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local topic \"v1/gateway/telemetry\""
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-   "reason": "length_ratio",
-   "sample": "Negative temperature:"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth.md",
-   "reason": "echo",
-   "sample": "- `AA:BB:CC:DD:*:*` - `AA:BB:CC:DD:EE:*` - `AA:*:*:*:*:*`"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "structure",
-   "sample": "> :local addressRegex \"DC:2C:6E:0F:C0:3D\""
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local advertisingDataRegex \"15ff4f09\""
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local rssiThreshold \"-40\""
-  },
-  {
-   "file": "docs-7.24/internet-of-things/modbus.md",
+   "file": "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
    "reason": "meta_reply",
-   "sample": "**Sub-menu:** `/iot modbus security-rules`"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local gwName \"KNOT\\_A\""
-  },
-  {
-   "file": "docs-7.24/internet-of-things/gpio.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info [KNOT](https://help.mikrotik.com/docs/spaces/UM/pages/41680915/RB924i-2n"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local broker \"tb\""
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### CPE RouterMode \\* 无线接口连接至提供商网络（WAN） 此处指的是 LTE 接口，而非无线接口。 \\* WAN 端口受防"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local topic \"v1/gateway/telemetry\""
-  },
-  {
-   "file": "docs-7.24/network-management/dhcp.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-address=160.0.0.0/24 gateway=10.1.101.1 - dst-address=0.0.0.0/0 gateway=10"
+   "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
   },
   {
    "file": "docs-7.24/network-management/dns.md",
@@ -176,104 +36,9 @@
    "sample": "- Cloudflare - Google - NextDNS - OpenDNS"
   },
   {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local addressRegex \"DC:2C:6E:0F:C0:3D\""
-  },
-  {
    "file": "docs-7.24/network-management/dns.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- Mullvad - Yandex - UncensoredDNS - Quad9"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local advertisingDataRegex \"15ff4f09\""
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local rssiThreshold \"-40\""
-  },
-  {
-   "file": "docs-7.24/network-management/openflow.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- OFPC\\_FLOW\\_STATS - OFPC\\_TABLE\\_STATS - OFPC\\_PORT\\_STATS - OFPC\\_GROUP\\_STAT"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local gwName \"1\""
-  },
-  {
-   "file": "docs-7.24/network-management/proxy.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk="
-  },
-  {
-   "file": "docs-7.24/network-management/openflow.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- OFPC\\_IP\\_REASM - OFPC\\_QUEUE\\_STATS - OFPC\\_PORT\\_BLOCKED"
-  },
-  {
-   "file": "docs-7.24/network-management/openflow.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- OFPAT\\_SET\\_NW\\_SRC - OFPAT\\_SET\\_NW\\_DST - OFPAT\\_SET\\_NW\\_TOS - OFPAT\\_SET\\_"
-  },
-  {
-   "file": "docs-7.24/network-management/proxy.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk= - cache-path="
-  },
-  {
-   "file": "docs-7.24/network-management/openflow.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- OFPT\\_SET\\_ASYNC - OFPAT\\_SET\\_NW\\_TTL - OFPAT\\_DEC\\_NW\\_TTL - OFPAT\\_COPY\\_TT"
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Ros_Spine**"
-  },
-  {
-   "file": "docs-7.24/virtual-private-networks/l2tp.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "`/interface/l2tp-ether/add` connect-to=1.1.1.1 disabled=no"
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Ros_Leaf_3**"
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Eos_Leaf**"
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Ros_Spine** — [`/routing/bgp/instance`](/docs/cli-reference/routing/bgp/instan"
-  },
-  {
-   "file": "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- CCR1016-12S-1S+ - CRS212-1G-10S-1S+"
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Eos_Leaf**"
-  },
-  {
-   "file": "docs-7.24/wired-connections/mikrotik-wired-interface-compatibility.md",
-   "reason": "echo",
-   "sample": "- XS+31LC10D - XS+2733LC15D"
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Eos_Leaf**"
   },
   {
    "file": "docs-7.24/virtual-private-networks/sstp.md",
@@ -281,34 +46,9 @@
    "sample": ":::warning 从 v5.0beta2 开始，SSTP 无需证书即可运行，并可使用任何可用的认证类型。此功能仅在两台 MikroTik 路由器之间有效，因"
   },
   {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
+   "file": "docs-7.24/wireless/user-guides/wireless-station-modes.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "**Ros_Leaf_3**"
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### RouterMode \\* WAN 端口受防火墙保护并已启用 DHCP Client \\* 无线接口和以太网接口（WAN 端口除外）属于"
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Ros_Leaf_3**"
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### LAN - etherx 上的 IP：192.168.88.1/24; ### 登录 {#login-7} - admin 没有密码。 "
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**Eos_Leaf**"
-  },
-  {
-   "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "**ros_host_2**"
+   "sample": "| | 802.11 | ROS 802.11 `wireless` | nstreme `wireless` | nv2 `wireless` | ROS 8"
   },
   {
    "file": "docs-7.24/wireless/w60g.md",
@@ -316,54 +56,39 @@
    "sample": "- Wireless Wire Dish"
   },
   {
-   "file": "docs-7.24/wireless/user-guides/wireless-station-modes.md",
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "| | 802.11 | ROS 802.11 `wireless` | nstreme `wireless` | nv2 `wireless` | ROS 8"
+   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": ":::info ### CPE RouterMode \\* 无线接口连接至提供商网络（WAN） 此处指的是 LTE 接口，而非无线接口。 \\* WAN 端口受防"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": ":::info ### RouterMode \\* WAN 端口受防火墙保护并已启用 DHCP Client \\* 无线接口和以太网接口（WAN 端口除外）属于"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": ":::info ### LAN - etherx 上的 IP：192.168.88.1/24; ### 登录 {#login-7} - admin 没有密码。 "
   },
   {
    "file": "docs-7.25/developer-guides/scripting.md",
-   "reason": "echo",
+   "reason": "model-kept-english-after-retry",
    "sample": "- `:put` - `/ip route get` - `find gateway=1.1.1.1`"
   },
   {
-   "file": "docs-7.25/bridging-and-switching/marvell-prestera-switch-chip-features.md",
+   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
-  },
-  {
-   "file": "docs-7.25/diagnostics-monitoring-and-troubleshooting/snmp.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- MIKROTIK-MIB - MIB-2 - HOST-RESOURCES-MIB - IF-MIB - IP-MIB - IP-FORWARD-MIB -"
-  },
-  {
-   "file": "docs-7.25/cli-reference/routing/bgp/session/clear.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
-  },
-  {
-   "file": "docs-7.25/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- source.ip - source.port - destination.ip - destination.port - network.transpor"
-  },
-  {
-   "file": "docs-7.25/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **queue-type** - [队列](/docs/firewall-and-quality-of-service/queues/htb-hierarc"
-  },
-  {
-   "file": "docs-7.25/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+   "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
   },
   {
    "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | | | :-- | :-- | | *mode* | station | | *band* | 2ghz-b/g/n | | *tx-chains* |"
-  },
-  {
-   "file": "docs-7.25/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
   },
   {
    "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
@@ -376,14 +101,24 @@
    "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 2ghz-b/g/n | | *tx-chains*"
   },
   {
+   "file": "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
+   "reason": "meta_reply",
+   "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
+  },
+  {
    "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 2ghz-b/g/n | | *tx-chains*"
   },
   {
-   "file": "docs-7.25/getting-started/configuration-management/default-configuration-passwords.md",
+   "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
-   "sample": ":::tip[使用 Flashfig 批量配置] 批量部署多台设备时，请使用 Flashfig 工具： - [使用 Flashfig 批量配置 MikroTik"
+   "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 5ghz-a/n/ac | | *tx-chains"
+  },
+  {
+   "file": "docs-7.25/hardware/disks.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- `[slot]` - `[model]` - `[serial]` - `[fw-version]` - `[fs-label]` - `[fs-uuid]"
   }
  ],
  "policy_bilingual": {},
@@ -410,33 +145,33 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 41414,
-  "titles": 844,
-  "labels": 138,
-  "descriptions": 588,
-  "pages": 2199,
-  "units": 42984,
+  "blocks": 38854,
+  "titles": 811,
+  "labels": 106,
+  "descriptions": 573,
+  "pages": 2136,
+  "units": 40344,
   "bySection": {
    "docs": {
-    "blocks": 18819,
+    "blocks": 18289,
     "titles": 290,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 7617,
-    "titles": 150,
-    "sidebar_labels": 136,
-    "descriptions": 201
+    "blocks": 6613,
+    "titles": 117,
+    "sidebar_labels": 104,
+    "descriptions": 186
    },
    "docs-7.24": {
-    "blocks": 407,
+    "blocks": 324,
     "titles": 2,
     "sidebar_labels": 2,
     "descriptions": 2
    },
    "hardware": {
-    "blocks": 13111,
+    "blocks": 12256,
     "titles": 260,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -448,13 +183,13 @@
     "descriptions": 0
    },
    "changelog": {
-    "blocks": 1038,
+    "blocks": 958,
     "titles": 136,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "hub-docs": {
-    "blocks": 409,
+    "blocks": 401,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -464,7 +199,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 120,
+    "blocks": 118,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -480,7 +215,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-    "blocks": 92,
+    "blocks": 91,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -504,7 +239,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 115,
+    "blocks": 113,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -520,7 +255,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/user.md",
-    "blocks": 50,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -536,7 +271,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/l3-hardware-offloading.md",
-    "blocks": 136,
+    "blocks": 132,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -544,7 +279,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/macsec.md",
-    "blocks": 39,
+    "blocks": 38,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -560,7 +295,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-    "blocks": 201,
+    "blocks": 191,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -568,7 +303,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 161,
+    "blocks": 156,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -576,7 +311,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/switch-chip-features.md",
-    "blocks": 136,
+    "blocks": 129,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -584,7 +319,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/swos/crs3.md",
-    "blocks": 71,
+    "blocks": 66,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -592,7 +327,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/swos/css106.md",
-    "blocks": 75,
+    "blocks": 73,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -600,7 +335,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/swos/css610.md",
-    "blocks": 85,
+    "blocks": 83,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -608,7 +343,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/swos/gpen21.md",
-    "blocks": 65,
+    "blocks": 64,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -656,7 +391,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-    "blocks": 168,
+    "blocks": 162,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -664,7 +399,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/layer2-misconfiguration.md",
-    "blocks": 208,
+    "blocks": 207,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -672,7 +407,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/loop-protect.md",
-    "blocks": 9,
+    "blocks": 7,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -696,7 +431,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark.md",
-    "blocks": 107,
+    "blocks": 106,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -704,7 +439,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 121,
+    "blocks": 112,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -736,7 +471,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/vlan.md",
-    "blocks": 39,
+    "blocks": 32,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -752,7 +487,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 279,
+    "blocks": 274,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2744,7 +2479,7 @@
    {
     "section": "docs",
     "path": "cli-reference/interface/ethernet/switch/qos/port.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -7168,7 +6903,7 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/bgp/session/clear.md",
-    "blocks": 3,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -7224,7 +6959,7 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/bgp/vpls.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -7416,7 +7151,7 @@
    {
     "section": "docs",
     "path": "cli-reference/routing/isis/neighbor.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -9688,7 +9423,7 @@
    {
     "section": "docs",
     "path": "containers/apps.md",
-    "blocks": 99,
+    "blocks": 96,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -9712,7 +9447,7 @@
    {
     "section": "docs",
     "path": "containers/user-guides/container-haproxy.md",
-    "blocks": 40,
+    "blocks": 39,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -9728,7 +9463,7 @@
    {
     "section": "docs",
     "path": "containers/user-guides/container-matrix-synapse.md",
-    "blocks": 54,
+    "blocks": 53,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -9752,7 +9487,7 @@
    {
     "section": "docs",
     "path": "containers/user-guides/container-rke2-kubernetes.md",
-    "blocks": 69,
+    "blocks": 68,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -9760,7 +9495,7 @@
    {
     "section": "docs",
     "path": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
-    "blocks": 76,
+    "blocks": 74,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -9776,7 +9511,7 @@
    {
     "section": "docs",
     "path": "containers.md",
-    "blocks": 150,
+    "blocks": 149,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -9792,7 +9527,7 @@
    {
     "section": "docs",
     "path": "developer-guides/api.md",
-    "blocks": 127,
+    "blocks": 123,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -9800,7 +9535,7 @@
    {
     "section": "docs",
     "path": "developer-guides/rest-api.md",
-    "blocks": 103,
+    "blocks": 101,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -9816,7 +9551,7 @@
    {
     "section": "docs",
     "path": "developer-guides/scripting/scripting-examples.md",
-    "blocks": 44,
+    "blocks": 43,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -9896,7 +9631,7 @@
    {
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/health.md",
-    "blocks": 54,
+    "blocks": 51,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -9936,7 +9671,7 @@
    {
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/log.md",
-    "blocks": 80,
+    "blocks": 79,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -9944,7 +9679,7 @@
    {
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/netwatch.md",
-    "blocks": 51,
+    "blocks": 46,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -9960,7 +9695,7 @@
    {
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/ping.md",
-    "blocks": 51,
+    "blocks": 50,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -9976,7 +9711,7 @@
    {
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/resource.md",
-    "blocks": 23,
+    "blocks": 22,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -9984,7 +9719,7 @@
    {
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/snmp.md",
-    "blocks": 67,
+    "blocks": 63,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -10016,7 +9751,7 @@
    {
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-    "blocks": 35,
+    "blocks": 34,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10032,7 +9767,7 @@
    {
     "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
-    "blocks": 66,
+    "blocks": 57,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10072,7 +9807,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
-    "blocks": 23,
+    "blocks": 21,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10080,7 +9815,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/filter.md",
-    "blocks": 88,
+    "blocks": 87,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10096,7 +9831,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/mangle.md",
-    "blocks": 29,
+    "blocks": 28,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -10104,7 +9839,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/nat.md",
-    "blocks": 68,
+    "blocks": 65,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -10144,7 +9879,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
-    "blocks": 131,
+    "blocks": 130,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10152,7 +9887,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-    "blocks": 84,
+    "blocks": 78,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -10168,7 +9903,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/queues/queue-burst.md",
-    "blocks": 19,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10192,7 +9927,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/queues/queue-types/cake.md",
-    "blocks": 70,
+    "blocks": 67,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -10280,7 +10015,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
-    "blocks": 52,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10296,7 +10031,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/user-guides/ddos-protection.md",
-    "blocks": 25,
+    "blocks": 24,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10344,7 +10079,7 @@
    {
     "section": "docs",
     "path": "getting-started/configuration-management/default-configurations.md",
-    "blocks": 97,
+    "blocks": 83,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10360,7 +10095,7 @@
    {
     "section": "docs",
     "path": "getting-started/configuration-management/routeros-configuration-reset.md",
-    "blocks": 32,
+    "blocks": 31,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10376,7 +10111,7 @@
    {
     "section": "docs",
     "path": "getting-started/first-time-configuration.md",
-    "blocks": 110,
+    "blocks": 108,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10392,7 +10127,7 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-    "blocks": 13,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10400,7 +10135,7 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/hetzner.md",
-    "blocks": 8,
+    "blocks": 7,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10408,7 +10143,7 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-    "blocks": 9,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10416,7 +10151,7 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
-    "blocks": 25,
+    "blocks": 24,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10432,7 +10167,7 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/virtualbox.md",
-    "blocks": 28,
+    "blocks": 27,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10456,7 +10191,7 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/x86-installation.md",
-    "blocks": 39,
+    "blocks": 37,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10464,7 +10199,7 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/netinstall/netinstall-linux.md",
-    "blocks": 25,
+    "blocks": 24,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10480,7 +10215,7 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/netinstall/netinstall-windows.md",
-    "blocks": 45,
+    "blocks": 44,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10512,7 +10247,7 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/upgrade.md",
-    "blocks": 58,
+    "blocks": 56,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10536,7 +10271,7 @@
    {
     "section": "docs",
     "path": "getting-started/networking-fundamentals/ipv6-addresses.md",
-    "blocks": 72,
+    "blocks": 70,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10552,7 +10287,7 @@
    {
     "section": "docs",
     "path": "getting-started/networking-fundamentals.md",
-    "blocks": 83,
+    "blocks": 76,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10600,7 +10335,7 @@
    {
     "section": "docs",
     "path": "getting-started/securing-your-router.md",
-    "blocks": 61,
+    "blocks": 58,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10608,7 +10343,7 @@
    {
     "section": "docs",
     "path": "getting-started/software-specifications/feature-support-based-on-architecture.md",
-    "blocks": 10,
+    "blocks": 9,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10656,7 +10391,7 @@
    {
     "section": "docs",
     "path": "hardware/disks.md",
-    "blocks": 63,
+    "blocks": 62,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10672,7 +10407,7 @@
    {
     "section": "docs",
     "path": "hardware/lcd-touchscreen.md",
-    "blocks": 55,
+    "blocks": 47,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10680,7 +10415,7 @@
    {
     "section": "docs",
     "path": "hardware/leds.md",
-    "blocks": 28,
+    "blocks": 23,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10688,7 +10423,7 @@
    {
     "section": "docs",
     "path": "hardware/mtu-in-routeros.md",
-    "blocks": 43,
+    "blocks": 39,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10696,7 +10431,7 @@
    {
     "section": "docs",
     "path": "hardware/peripherals.md",
-    "blocks": 17,
+    "blocks": 15,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10704,7 +10439,7 @@
    {
     "section": "docs",
     "path": "hardware/poe-out.md",
-    "blocks": 111,
+    "blocks": 99,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -10712,7 +10447,7 @@
    {
     "section": "docs",
     "path": "hardware/ports.md",
-    "blocks": 22,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10728,7 +10463,7 @@
    {
     "section": "docs",
     "path": "hardware/routerboard.md",
-    "blocks": 73,
+    "blocks": 69,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -10768,7 +10503,7 @@
    {
     "section": "docs",
     "path": "high-availability-solutions/bonding.md",
-    "blocks": 40,
+    "blocks": 36,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10776,7 +10511,7 @@
    {
     "section": "docs",
     "path": "high-availability-solutions/load-balancing/failover-wan-backup.md",
-    "blocks": 30,
+    "blocks": 29,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10840,7 +10575,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-    "blocks": 129,
+    "blocks": 127,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -10848,7 +10583,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
-    "blocks": 68,
+    "blocks": 63,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -10864,7 +10599,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-    "blocks": 83,
+    "blocks": 81,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -10880,7 +10615,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-    "blocks": 151,
+    "blocks": 145,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10888,7 +10623,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-    "blocks": 49,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -10896,7 +10631,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
-    "blocks": 39,
+    "blocks": 38,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -10904,7 +10639,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
-    "blocks": 59,
+    "blocks": 57,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -10912,7 +10647,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
-    "blocks": 55,
+    "blocks": 54,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10920,7 +10655,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-    "blocks": 61,
+    "blocks": 59,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10928,7 +10663,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-    "blocks": 66,
+    "blocks": 63,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -10936,7 +10671,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/bluetooth.md",
-    "blocks": 77,
+    "blocks": 74,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10952,7 +10687,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/gpio.md",
-    "blocks": 59,
+    "blocks": 55,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -10960,7 +10695,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/lora/general-properties.md",
-    "blocks": 66,
+    "blocks": 59,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10968,7 +10703,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/lora/user-guides/aws-lorawan-configuration.md",
-    "blocks": 34,
+    "blocks": 32,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10976,7 +10711,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/lora/user-guides/chirpstack.md",
-    "blocks": 43,
+    "blocks": 42,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -10984,7 +10719,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/lora/user-guides/step-by-step-installation.md",
-    "blocks": 19,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -10992,7 +10727,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/lora/user-guides/the-things-stack.md",
-    "blocks": 64,
+    "blocks": 63,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11008,7 +10743,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/lora.md",
-    "blocks": 11,
+    "blocks": 10,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11016,7 +10751,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/modbus.md",
-    "blocks": 36,
+    "blocks": 34,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -11024,7 +10759,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/mqtt/kaa-iot-setup.md",
-    "blocks": 42,
+    "blocks": 41,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11032,7 +10767,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
-    "blocks": 62,
+    "blocks": 60,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11040,7 +10775,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/mqtt.md",
-    "blocks": 73,
+    "blocks": 65,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11048,7 +10783,7 @@
    {
     "section": "docs",
     "path": "internet-of-things/wiliot.md",
-    "blocks": 46,
+    "blocks": 43,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11072,7 +10807,7 @@
    {
     "section": "docs",
     "path": "management-tools/branding.md",
-    "blocks": 30,
+    "blocks": 28,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11088,7 +10823,7 @@
    {
     "section": "docs",
     "path": "management-tools/cmr.md",
-    "blocks": 234,
+    "blocks": 230,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11096,7 +10831,7 @@
    {
     "section": "docs",
     "path": "management-tools/console.md",
-    "blocks": 81,
+    "blocks": 78,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11112,7 +10847,7 @@
    {
     "section": "docs",
     "path": "management-tools/flashfig.md",
-    "blocks": 43,
+    "blocks": 41,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11160,7 +10895,7 @@
    {
     "section": "docs",
     "path": "management-tools/ssh.md",
-    "blocks": 54,
+    "blocks": 52,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11168,7 +10903,7 @@
    {
     "section": "docs",
     "path": "management-tools/tr-069.md",
-    "blocks": 56,
+    "blocks": 54,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11184,7 +10919,7 @@
    {
     "section": "docs",
     "path": "management-tools/winbox-legacy.md",
-    "blocks": 109,
+    "blocks": 105,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11192,7 +10927,7 @@
    {
     "section": "docs",
     "path": "management-tools/winbox.md",
-    "blocks": 97,
+    "blocks": 95,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11208,7 +10943,7 @@
    {
     "section": "docs",
     "path": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
-    "blocks": 51,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -11216,7 +10951,7 @@
    {
     "section": "docs",
     "path": "mobile-networking/bg77-modem-at-commands.md",
-    "blocks": 66,
+    "blocks": 65,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -11232,7 +10967,7 @@
    {
     "section": "docs",
     "path": "mobile-networking/gps/gps-tracking-using-http-post.md",
-    "blocks": 8,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11240,7 +10975,7 @@
    {
     "section": "docs",
     "path": "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
-    "blocks": 34,
+    "blocks": 32,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11248,7 +10983,7 @@
    {
     "section": "docs",
     "path": "mobile-networking/gps.md",
-    "blocks": 24,
+    "blocks": 22,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11256,7 +10991,7 @@
    {
     "section": "docs",
     "path": "mobile-networking/lte-5g.md",
-    "blocks": 183,
+    "blocks": 168,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11264,7 +10999,7 @@
    {
     "section": "docs",
     "path": "mobile-networking/mikrotik-connectivity.md",
-    "blocks": 23,
+    "blocks": 22,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11272,7 +11007,7 @@
    {
     "section": "docs",
     "path": "mobile-networking/ppp.md",
-    "blocks": 15,
+    "blocks": 11,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11280,7 +11015,7 @@
    {
     "section": "docs",
     "path": "mobile-networking/sms.md",
-    "blocks": 27,
+    "blocks": 23,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11328,7 +11063,7 @@
    {
     "section": "docs",
     "path": "network-management/cloud.md",
-    "blocks": 24,
+    "blocks": 23,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11336,7 +11071,7 @@
    {
     "section": "docs",
     "path": "network-management/dhcp/client.md",
-    "blocks": 33,
+    "blocks": 31,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11344,22 +11079,6 @@
    {
     "section": "docs",
     "path": "network-management/dhcp/dhcpv6-client.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/dhcpv6-server.md",
-    "blocks": 57,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/relay.md",
     "blocks": 27,
     "title": true,
     "sidebar_label": false,
@@ -11367,8 +11086,24 @@
    },
    {
     "section": "docs",
+    "path": "network-management/dhcp/dhcpv6-server.md",
+    "blocks": 52,
+    "title": true,
+    "sidebar_label": false,
+    "description": true
+   },
+   {
+    "section": "docs",
+    "path": "network-management/dhcp/relay.md",
+    "blocks": 24,
+    "title": true,
+    "sidebar_label": false,
+    "description": true
+   },
+   {
+    "section": "docs",
     "path": "network-management/dhcp/server.md",
-    "blocks": 109,
+    "blocks": 100,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11376,7 +11111,7 @@
    {
     "section": "docs",
     "path": "network-management/dhcp.md",
-    "blocks": 30,
+    "blocks": 29,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11384,7 +11119,7 @@
    {
     "section": "docs",
     "path": "network-management/dns.md",
-    "blocks": 68,
+    "blocks": 66,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11392,7 +11127,7 @@
    {
     "section": "docs",
     "path": "network-management/openflow.md",
-    "blocks": 26,
+    "blocks": 22,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11400,7 +11135,7 @@
    {
     "section": "docs",
     "path": "network-management/proxy/reverse-proxy.md",
-    "blocks": 32,
+    "blocks": 31,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11408,7 +11143,7 @@
    {
     "section": "docs",
     "path": "network-management/proxy/web-proxy.md",
-    "blocks": 73,
+    "blocks": 71,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11432,7 +11167,7 @@
    {
     "section": "docs",
     "path": "network-management/socks.md",
-    "blocks": 22,
+    "blocks": 19,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11456,7 +11191,7 @@
    {
     "section": "docs",
     "path": "storage/btrfs/raid.md",
-    "blocks": 70,
+    "blocks": 69,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11536,7 +11271,7 @@
    {
     "section": "docs",
     "path": "storage/raid.md",
-    "blocks": 35,
+    "blocks": 33,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11568,7 +11303,7 @@
    {
     "section": "docs",
     "path": "storage/smb.md",
-    "blocks": 23,
+    "blocks": 18,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11608,7 +11343,7 @@
    {
     "section": "docs",
     "path": "system-information-and-utilities/device-mode.md",
-    "blocks": 43,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11616,7 +11351,7 @@
    {
     "section": "docs",
     "path": "system-information-and-utilities/e-mail.md",
-    "blocks": 36,
+    "blocks": 35,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11648,7 +11383,7 @@
    {
     "section": "docs",
     "path": "system-information-and-utilities/ip-packing.md",
-    "blocks": 19,
+    "blocks": 17,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11672,7 +11407,7 @@
    {
     "section": "docs",
     "path": "system-information-and-utilities/ntp.md",
-    "blocks": 31,
+    "blocks": 30,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11688,7 +11423,7 @@
    {
     "section": "docs",
     "path": "system-information-and-utilities/precision-time-protocol.md",
-    "blocks": 86,
+    "blocks": 83,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11704,7 +11439,7 @@
    {
     "section": "docs",
     "path": "system-information-and-utilities/services.md",
-    "blocks": 33,
+    "blocks": 30,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11720,7 +11455,7 @@
    {
     "section": "docs",
     "path": "system-information-and-utilities/ups.md",
-    "blocks": 48,
+    "blocks": 42,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11744,7 +11479,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
-    "blocks": 57,
+    "blocks": 56,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11760,7 +11495,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/mpls/ldp.md",
-    "blocks": 69,
+    "blocks": 66,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11784,7 +11519,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/mpls/vpls.md",
-    "blocks": 28,
+    "blocks": 26,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11792,7 +11527,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/mpls.md",
-    "blocks": 20,
+    "blocks": 19,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11848,7 +11583,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
-    "blocks": 91,
+    "blocks": 90,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11904,7 +11639,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md",
-    "blocks": 36,
+    "blocks": 35,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11912,7 +11647,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md",
-    "blocks": 28,
+    "blocks": 27,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11928,7 +11663,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
-    "blocks": 99,
+    "blocks": 93,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11936,7 +11671,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/is-is.md",
-    "blocks": 64,
+    "blocks": 63,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -11944,7 +11679,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md",
-    "blocks": 67,
+    "blocks": 66,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11960,7 +11695,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
-    "blocks": 51,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11968,7 +11703,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation.md",
-    "blocks": 20,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -11984,7 +11719,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/ospf.md",
-    "blocks": 46,
+    "blocks": 44,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12000,7 +11735,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/rpki.md",
-    "blocks": 54,
+    "blocks": 53,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12016,7 +11751,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 87,
+    "blocks": 85,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12048,7 +11783,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/eoip.md",
-    "blocks": 42,
+    "blocks": 41,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12088,7 +11823,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-    "blocks": 52,
+    "blocks": 46,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12096,7 +11831,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/ipsec/road-warrior-ikev2-certificates.md",
-    "blocks": 74,
+    "blocks": 70,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12112,7 +11847,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/ipsec/route-based-ipsec-xfrm.md",
-    "blocks": 24,
+    "blocks": 23,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12128,7 +11863,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/ipsec/troubleshooting.md",
-    "blocks": 37,
+    "blocks": 36,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12136,7 +11871,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/ipsec.md",
-    "blocks": 52,
+    "blocks": 51,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12152,7 +11887,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/l2tp.md",
-    "blocks": 47,
+    "blocks": 46,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12160,7 +11895,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/openvpn.md",
-    "blocks": 44,
+    "blocks": 43,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12208,7 +11943,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/wireguard.md",
-    "blocks": 78,
+    "blocks": 73,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12224,7 +11959,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/zerotier.md",
-    "blocks": 24,
+    "blocks": 23,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12240,7 +11975,7 @@
    {
     "section": "docs",
     "path": "wired-connections/ethernet.md",
-    "blocks": 61,
+    "blocks": 56,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12248,7 +11983,7 @@
    {
     "section": "docs",
     "path": "wired-connections/mikrotik-wired-interface-compatibility.md",
-    "blocks": 87,
+    "blocks": 81,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12272,7 +12007,7 @@
    {
     "section": "docs",
     "path": "wireless/abgn/capsman/ap-controller-capsman.md",
-    "blocks": 54,
+    "blocks": 52,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12296,7 +12031,7 @@
    {
     "section": "docs",
     "path": "wireless/abgn/hwmpplus-mesh.md",
-    "blocks": 81,
+    "blocks": 80,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12304,7 +12039,7 @@
    {
     "section": "docs",
     "path": "wireless/abgn/interworking-profiles.md",
-    "blocks": 38,
+    "blocks": 37,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12312,7 +12047,7 @@
    {
     "section": "docs",
     "path": "wireless/abgn/nv2.md",
-    "blocks": 64,
+    "blocks": 61,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12320,7 +12055,7 @@
    {
     "section": "docs",
     "path": "wireless/abgn/spectral-scan.md",
-    "blocks": 14,
+    "blocks": 13,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12336,7 +12071,7 @@
    {
     "section": "docs",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 252,
+    "blocks": 226,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12344,7 +12079,7 @@
    {
     "section": "docs",
     "path": "wireless/abgn/wireless-troubleshooting.md",
-    "blocks": 104,
+    "blocks": 103,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12360,7 +12095,7 @@
    {
     "section": "docs",
     "path": "wireless/user-guides/enterprise-wireless-security-user.md",
-    "blocks": 33,
+    "blocks": 31,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12368,7 +12103,7 @@
    {
     "section": "docs",
     "path": "wireless/user-guides/wireless-station-modes.md",
-    "blocks": 40,
+    "blocks": 36,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12432,7 +12167,7 @@
    {
     "section": "docs",
     "path": "wireless/w60g.md",
-    "blocks": 78,
+    "blocks": 71,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12440,7 +12175,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/capsman/office-network.md",
-    "blocks": 59,
+    "blocks": 58,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12448,7 +12183,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/capsman.md",
-    "blocks": 55,
+    "blocks": 54,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12456,7 +12191,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-easymesh.md",
-    "blocks": 48,
+    "blocks": 47,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12464,7 +12199,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-enterprise-and-mac-authentication.md",
-    "blocks": 26,
+    "blocks": 25,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12472,7 +12207,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-meshpoint.md",
-    "blocks": 41,
+    "blocks": 39,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12480,7 +12215,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
-    "blocks": 41,
+    "blocks": 40,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12488,7 +12223,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-ppsk.md",
-    "blocks": 29,
+    "blocks": 28,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12496,7 +12231,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-repeater.md",
-    "blocks": 28,
+    "blocks": 27,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12504,7 +12239,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-standalone-access-point.md",
-    "blocks": 31,
+    "blocks": 30,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12512,14 +12247,6 @@
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-steering.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/first-steps-hap-be3-media.md",
     "blocks": 28,
     "title": true,
     "sidebar_label": false,
@@ -12527,8 +12254,16 @@
    },
    {
     "section": "docs",
+    "path": "wireless/wifi/first-steps-hap-be3-media.md",
+    "blocks": 27,
+    "title": true,
+    "sidebar_label": false,
+    "description": true
+   },
+   {
+    "section": "docs",
     "path": "wireless/wifi/interworking-for-wifi6.md",
-    "blocks": 41,
+    "blocks": 39,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12536,7 +12271,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/multi-link-operation.md",
-    "blocks": 23,
+    "blocks": 21,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12552,7 +12287,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi.md",
-    "blocks": 107,
+    "blocks": 106,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -12560,62 +12295,14 @@
    {
     "section": "docs",
     "path": "wireless.md",
-    "blocks": 28,
+    "blocks": 26,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.25",
-    "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/routing/bgp/session/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "developer-guides/scripting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/snmp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/configuration-management/default-configuration-passwords.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -12639,336 +12326,40 @@
    },
    {
     "section": "docs-7.25",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "getting-started/installation-and-upgrade/install/chr-installation.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/routeros-licensing/x86.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/software-specifications.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/supout-rif.md",
-    "blocks": 26,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/upgrading-to-v7.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/disks/smart.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
    },
    {
     "section": "docs-7.25",
     "path": "hardware/disks.md",
-    "blocks": 63,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/grounding.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/lcd-touchscreen.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/leds.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/mtu-in-routeros.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/peripherals.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/poe-out.md",
-    "blocks": 90,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/ports.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/product-naming.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/routerboard.md",
-    "blocks": 70,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/s-plus-rj10-general-guidance.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/try-before-rma.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware/usb-features.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "hardware.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "high-availability-solutions/bonding.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "high-availability-solutions/load-balancing/failover-wan-backup.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "high-availability-solutions/load-balancing/per-connection-classifier.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "high-availability-solutions/load-balancing.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "high-availability-solutions/multi-chassis-link-aggregation-group.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "high-availability-solutions/user-guides/bonding-examples.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "high-availability-solutions/user-guides/vrrp-configuration-examples.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "high-availability-solutions/vrrp.md",
-    "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "high-availability-solutions.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-    "blocks": 52,
-    "title": true,
-    "sidebar_label": true,
     "description": false
    },
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-    "blocks": 163,
+    "blocks": 137,
     "title": true,
     "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
     "blocks": 0,
-    "title": true,
+    "title": false,
     "sidebar_label": true,
     "description": false
    },
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-    "blocks": 59,
+    "blocks": 12,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12976,7 +12367,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-    "blocks": 64,
+    "blocks": 61,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -12984,7 +12375,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/bluetooth.md",
-    "blocks": 77,
+    "blocks": 74,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -13000,7 +12391,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/gpio.md",
-    "blocks": 59,
+    "blocks": 55,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13008,7 +12399,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/lora/general-properties.md",
-    "blocks": 66,
+    "blocks": 59,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13016,7 +12407,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/lora/user-guides/aws-lorawan-configuration.md",
-    "blocks": 34,
+    "blocks": 32,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13024,7 +12415,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/lora/user-guides/chirpstack.md",
-    "blocks": 43,
+    "blocks": 42,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13032,7 +12423,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/lora/user-guides/step-by-step-installation.md",
-    "blocks": 19,
+    "blocks": 18,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13040,7 +12431,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/lora/user-guides/the-things-stack.md",
-    "blocks": 64,
+    "blocks": 63,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13056,7 +12447,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/lora.md",
-    "blocks": 11,
+    "blocks": 10,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13064,7 +12455,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/modbus.md",
-    "blocks": 36,
+    "blocks": 34,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -13072,7 +12463,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/mqtt/kaa-iot-setup.md",
-    "blocks": 42,
+    "blocks": 41,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13080,7 +12471,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
-    "blocks": 62,
+    "blocks": 60,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13088,7 +12479,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/mqtt.md",
-    "blocks": 73,
+    "blocks": 65,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13096,7 +12487,7 @@
    {
     "section": "docs-7.25",
     "path": "internet-of-things/wiliot.md",
-    "blocks": 46,
+    "blocks": 43,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13120,7 +12511,7 @@
    {
     "section": "docs-7.25",
     "path": "management-tools/branding.md",
-    "blocks": 31,
+    "blocks": 29,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13128,7 +12519,7 @@
    {
     "section": "docs-7.25",
     "path": "management-tools/console.md",
-    "blocks": 85,
+    "blocks": 82,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13144,7 +12535,7 @@
    {
     "section": "docs-7.25",
     "path": "management-tools/flashfig.md",
-    "blocks": 42,
+    "blocks": 40,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13192,7 +12583,7 @@
    {
     "section": "docs-7.25",
     "path": "management-tools/ssh.md",
-    "blocks": 52,
+    "blocks": 50,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13200,7 +12591,7 @@
    {
     "section": "docs-7.25",
     "path": "management-tools/tr-069.md",
-    "blocks": 47,
+    "blocks": 42,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13216,7 +12607,7 @@
    {
     "section": "docs-7.25",
     "path": "management-tools/winbox-legacy.md",
-    "blocks": 109,
+    "blocks": 105,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -13224,7 +12615,7 @@
    {
     "section": "docs-7.25",
     "path": "management-tools/winbox.md",
-    "blocks": 94,
+    "blocks": 92,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13240,7 +12631,7 @@
    {
     "section": "docs-7.25",
     "path": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
-    "blocks": 51,
+    "blocks": 48,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -13248,7 +12639,7 @@
    {
     "section": "docs-7.25",
     "path": "mobile-networking/bg77-modem-at-commands.md",
-    "blocks": 66,
+    "blocks": 65,
     "title": true,
     "sidebar_label": true,
     "description": false
@@ -13264,7 +12655,7 @@
    {
     "section": "docs-7.25",
     "path": "mobile-networking/gps/gps-tracking-using-http-post.md",
-    "blocks": 8,
+    "blocks": 6,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13272,7 +12663,7 @@
    {
     "section": "docs-7.25",
     "path": "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
-    "blocks": 34,
+    "blocks": 32,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13280,7 +12671,7 @@
    {
     "section": "docs-7.25",
     "path": "mobile-networking/gps.md",
-    "blocks": 24,
+    "blocks": 22,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13288,7 +12679,7 @@
    {
     "section": "docs-7.25",
     "path": "mobile-networking/lte-5g.md",
-    "blocks": 159,
+    "blocks": 146,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13296,7 +12687,7 @@
    {
     "section": "docs-7.25",
     "path": "mobile-networking/mikrotik-connectivity.md",
-    "blocks": 23,
+    "blocks": 22,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13304,7 +12695,7 @@
    {
     "section": "docs-7.25",
     "path": "mobile-networking/ppp.md",
-    "blocks": 15,
+    "blocks": 11,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13312,7 +12703,7 @@
    {
     "section": "docs-7.25",
     "path": "mobile-networking/sms.md",
-    "blocks": 27,
+    "blocks": 23,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -13360,7 +12751,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/cloud.md",
-    "blocks": 24,
+    "blocks": 23,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13368,7 +12759,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/dhcp/client.md",
-    "blocks": 33,
+    "blocks": 31,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -13376,7 +12767,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/dhcp/dhcpv6-client.md",
-    "blocks": 27,
+    "blocks": 25,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13384,7 +12775,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/dhcp/dhcpv6-server.md",
-    "blocks": 41,
+    "blocks": 36,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -13392,7 +12783,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/dhcp/relay.md",
-    "blocks": 27,
+    "blocks": 24,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -13400,7 +12791,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/dhcp/server.md",
-    "blocks": 82,
+    "blocks": 74,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -13408,7 +12799,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/dhcp.md",
-    "blocks": 30,
+    "blocks": 29,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13416,7 +12807,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/dns.md",
-    "blocks": 67,
+    "blocks": 65,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13424,7 +12815,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/openflow.md",
-    "blocks": 24,
+    "blocks": 20,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13432,7 +12823,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/proxy/reverse-proxy.md",
-    "blocks": 29,
+    "blocks": 28,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13440,7 +12831,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/proxy/web-proxy.md",
-    "blocks": 73,
+    "blocks": 71,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -13464,7 +12855,7 @@
    {
     "section": "docs-7.25",
     "path": "network-management/socks.md",
-    "blocks": 22,
+    "blocks": 19,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13568,7 +12959,7 @@
    {
     "section": "docs-7.25",
     "path": "storage/raid.md",
-    "blocks": 33,
+    "blocks": 31,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13600,7 +12991,7 @@
    {
     "section": "docs-7.25",
     "path": "storage/smb.md",
-    "blocks": 25,
+    "blocks": 21,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13640,7 +13031,7 @@
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/device-mode.md",
-    "blocks": 37,
+    "blocks": 36,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13648,7 +13039,7 @@
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/e-mail.md",
-    "blocks": 36,
+    "blocks": 35,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13680,7 +13071,7 @@
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/ip-packing.md",
-    "blocks": 19,
+    "blocks": 17,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13704,7 +13095,7 @@
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/ntp.md",
-    "blocks": 31,
+    "blocks": 30,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13720,7 +13111,7 @@
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/precision-time-protocol.md",
-    "blocks": 38,
+    "blocks": 37,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13736,7 +13127,7 @@
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/services.md",
-    "blocks": 33,
+    "blocks": 30,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13752,7 +13143,7 @@
    {
     "section": "docs-7.25",
     "path": "system-information-and-utilities/ups.md",
-    "blocks": 26,
+    "blocks": 23,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13776,7 +13167,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
-    "blocks": 74,
+    "blocks": 71,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13792,7 +13183,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/mpls/ldp.md",
-    "blocks": 81,
+    "blocks": 78,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13816,7 +13207,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/mpls/vpls.md",
-    "blocks": 12,
+    "blocks": 11,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13896,7 +13287,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md",
-    "blocks": 14,
+    "blocks": 13,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13904,7 +13295,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/bfd.md",
-    "blocks": 19,
+    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13920,7 +13311,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13944,7 +13335,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md",
-    "blocks": 38,
+    "blocks": 37,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13960,7 +13351,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
-    "blocks": 68,
+    "blocks": 57,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13968,7 +13359,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/is-is.md",
-    "blocks": 22,
+    "blocks": 21,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -13976,7 +13367,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md",
-    "blocks": 67,
+    "blocks": 66,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -13992,7 +13383,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
-    "blocks": 50,
+    "blocks": 48,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14000,7 +13391,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation.md",
-    "blocks": 20,
+    "blocks": 19,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14048,7 +13439,7 @@
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 92,
+    "blocks": 82,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14112,7 +13503,7 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-    "blocks": 52,
+    "blocks": 46,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14120,7 +13511,7 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/ipsec.md",
-    "blocks": 306,
+    "blocks": 301,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14136,7 +13527,7 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/l2tp.md",
-    "blocks": 34,
+    "blocks": 32,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14144,7 +13535,7 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/openvpn.md",
-    "blocks": 33,
+    "blocks": 31,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14160,7 +13551,7 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links.md",
-    "blocks": 21,
+    "blocks": 20,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14168,7 +13559,7 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/pppoe.md",
-    "blocks": 40,
+    "blocks": 38,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14176,7 +13567,7 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/pptp.md",
-    "blocks": 15,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14184,7 +13575,7 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/sstp.md",
-    "blocks": 24,
+    "blocks": 23,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14192,7 +13583,7 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/wireguard.md",
-    "blocks": 78,
+    "blocks": 73,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14200,7 +13591,7 @@
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/zerotier.md",
-    "blocks": 43,
+    "blocks": 42,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14216,7 +13607,7 @@
    {
     "section": "docs-7.25",
     "path": "wired-connections/ethernet.md",
-    "blocks": 61,
+    "blocks": 57,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -14224,7 +13615,7 @@
    {
     "section": "docs-7.25",
     "path": "wired-connections/mikrotik-wired-interface-compatibility.md",
-    "blocks": 83,
+    "blocks": 77,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14248,7 +13639,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/capsman/ap-controller-capsman.md",
-    "blocks": 165,
+    "blocks": 159,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14256,7 +13647,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/capsman/capsman-with-vlans.md",
-    "blocks": 40,
+    "blocks": 38,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14264,7 +13655,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/capsman.md",
-    "blocks": 65,
+    "blocks": 58,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14272,7 +13663,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/hwmpplus-mesh.md",
-    "blocks": 84,
+    "blocks": 82,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14280,7 +13671,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/interworking-profiles.md",
-    "blocks": 64,
+    "blocks": 62,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14288,7 +13679,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/nv2.md",
-    "blocks": 65,
+    "blocks": 60,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14296,7 +13687,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/spectral-scan.md",
-    "blocks": 17,
+    "blocks": 16,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14312,7 +13703,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 250,
+    "blocks": 219,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14320,7 +13711,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/wireless-troubleshooting.md",
-    "blocks": 102,
+    "blocks": 98,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14344,7 +13735,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/user-guides/wireless-station-modes.md",
-    "blocks": 40,
+    "blocks": 36,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14408,7 +13799,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/w60g.md",
-    "blocks": 78,
+    "blocks": 71,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14416,7 +13807,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/wifi/capsman.md",
-    "blocks": 48,
+    "blocks": 43,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14424,7 +13815,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
-    "blocks": 44,
+    "blocks": 42,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14432,7 +13823,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/wifi/configuring-repeater.md",
-    "blocks": 32,
+    "blocks": 31,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14440,7 +13831,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/wifi/configuring-standalone-access-point.md",
-    "blocks": 39,
+    "blocks": 38,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14448,7 +13839,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/wifi/interworking-for-wifi6.md",
-    "blocks": 48,
+    "blocks": 46,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14464,7 +13855,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/wifi.md",
-    "blocks": 162,
+    "blocks": 156,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -14472,70 +13863,14 @@
    {
     "section": "docs-7.25",
     "path": "wireless.md",
-    "blocks": 40,
+    "blocks": 38,
     "title": true,
     "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.24",
-    "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/routing/bgp/session/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "developer-guides/scripting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/snmp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "firewall-and-quality-of-service/user-guides/port-knocking.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/configuration-management/default-configuration-passwords.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -14559,71 +13894,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "getting-started/installation-and-upgrade/install/chr-installation.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-    "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/gpio.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/modbus.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "network-management/dhcp.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -14639,38 +13910,6 @@
    },
    {
     "section": "docs-7.24",
-    "path": "network-management/openflow.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "network-management/proxy.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "virtual-private-networks/l2tp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "virtual-private-networks/sstp.md",
     "blocks": 1,
     "title": false,
@@ -14679,16 +13918,8 @@
    },
    {
     "section": "docs-7.24",
-    "path": "wired-connections/mikrotik-wired-interface-compatibility.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 244,
+    "blocks": 214,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14696,7 +13927,7 @@
    {
     "section": "docs-7.24",
     "path": "wireless/abgn/wireless-troubleshooting.md",
-    "blocks": 102,
+    "blocks": 98,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14728,7 +13959,7 @@
    {
     "section": "hardware",
     "path": "accessories/apa-1.md",
-    "blocks": 43,
+    "blocks": 40,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14736,7 +13967,7 @@
    {
     "section": "hardware",
     "path": "accessories/ftc11xg.md",
-    "blocks": 44,
+    "blocks": 43,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14744,7 +13975,7 @@
    {
     "section": "hardware",
     "path": "accessories/ftc21-ups.md",
-    "blocks": 39,
+    "blocks": 37,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14752,7 +13983,7 @@
    {
     "section": "hardware",
     "path": "accessories/ftc21.md",
-    "blocks": 45,
+    "blocks": 44,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14768,7 +13999,7 @@
    {
     "section": "hardware",
     "path": "accessories/gesp-plus-poe-in.md",
-    "blocks": 21,
+    "blocks": 20,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14776,7 +14007,7 @@
    {
     "section": "hardware",
     "path": "accessories/gpen11.md",
-    "blocks": 38,
+    "blocks": 36,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14784,7 +14015,7 @@
    {
     "section": "hardware",
     "path": "accessories/gpen21.md",
-    "blocks": 60,
+    "blocks": 56,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14792,7 +14023,7 @@
    {
     "section": "hardware",
     "path": "accessories/gper.md",
-    "blocks": 53,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14800,7 +14031,7 @@
    {
     "section": "hardware",
     "path": "accessories/gperx4.md",
-    "blocks": 62,
+    "blocks": 58,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14808,7 +14039,7 @@
    {
     "section": "hardware",
     "path": "accessories/mqs.md",
-    "blocks": 68,
+    "blocks": 60,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14816,7 +14047,7 @@
    {
     "section": "hardware",
     "path": "accessories/mtp250-series.md",
-    "blocks": 45,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14824,7 +14055,7 @@
    {
     "section": "hardware",
     "path": "accessories/rbftc11.md",
-    "blocks": 43,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14832,7 +14063,7 @@
    {
     "section": "hardware",
     "path": "accessories/up1302c-12.md",
-    "blocks": 23,
+    "blocks": 20,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14840,7 +14071,7 @@
    {
     "section": "hardware",
     "path": "accessories/woobm-usb.md",
-    "blocks": 81,
+    "blocks": 73,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14856,7 +14087,7 @@
    {
     "section": "hardware",
     "path": "antennas/mant-series.md",
-    "blocks": 40,
+    "blocks": 37,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14872,7 +14103,7 @@
    {
     "section": "hardware",
     "path": "data-over-powerlines/pwr-line-ap.md",
-    "blocks": 51,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14880,7 +14111,7 @@
    {
     "section": "hardware",
     "path": "data-over-powerlines/pwr-line-pro.md",
-    "blocks": 55,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14888,7 +14119,7 @@
    {
     "section": "hardware",
     "path": "data-over-powerlines/pwr-line.md",
-    "blocks": 39,
+    "blocks": 37,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14896,7 +14127,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/ccr1009-7g-1c-1s-plus-pc.md",
-    "blocks": 37,
+    "blocks": 34,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14904,7 +14135,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/ccr1009-7g-1c-1s-plus.md",
-    "blocks": 37,
+    "blocks": 34,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14912,7 +14143,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/ccr1009-7g-1c-pc.md",
-    "blocks": 37,
+    "blocks": 34,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14920,38 +14151,6 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/ccr1016-12g.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1016-12s-1s-plus.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1036-12g-4s-series.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1036-8g-2s-plus-series.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1072-1g-8s-plus.md",
     "blocks": 40,
     "title": true,
     "sidebar_label": false,
@@ -14959,8 +14158,40 @@
    },
    {
     "section": "hardware",
+    "path": "ethernet-routers/ccr1016-12s-1s-plus.md",
+    "blocks": 38,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "ethernet-routers/ccr1036-12g-4s-series.md",
+    "blocks": 42,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "ethernet-routers/ccr1036-8g-2s-plus-series.md",
+    "blocks": 42,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "ethernet-routers/ccr1072-1g-8s-plus.md",
+    "blocks": 38,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
     "path": "ethernet-routers/ccr2004-16g-2s-plus-pc.md",
-    "blocks": 35,
+    "blocks": 34,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14976,7 +14207,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/ccr2004-1g-12s-plus-2xs.md",
-    "blocks": 42,
+    "blocks": 38,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -14984,7 +14215,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/ccr2004-1g-2xs-pcie.md",
-    "blocks": 40,
+    "blocks": 37,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15016,7 +14247,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/hex-lite.md",
-    "blocks": 46,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15024,7 +14255,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/hex-poe-lite.md",
-    "blocks": 44,
+    "blocks": 40,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15032,7 +14263,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/hex-poe.md",
-    "blocks": 54,
+    "blocks": 50,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15056,7 +14287,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/hex-s.md",
-    "blocks": 50,
+    "blocks": 46,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15064,7 +14295,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/hex.md",
-    "blocks": 52,
+    "blocks": 48,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -15080,7 +14311,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/powerbox-pro.md",
-    "blocks": 41,
+    "blocks": 38,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15088,7 +14319,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/powerbox.md",
-    "blocks": 44,
+    "blocks": 41,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15096,7 +14327,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb1100-series.md",
-    "blocks": 50,
+    "blocks": 46,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15104,7 +14335,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb2011il-in.md",
-    "blocks": 49,
+    "blocks": 45,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15112,7 +14343,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb2011il-rm.md",
-    "blocks": 51,
+    "blocks": 47,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15120,7 +14351,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb2011ils-in.md",
-    "blocks": 50,
+    "blocks": 46,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15128,7 +14359,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb2011uias-in.md",
-    "blocks": 50,
+    "blocks": 46,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15136,7 +14367,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb2011uias-rm.md",
-    "blocks": 52,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15144,7 +14375,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb3011uias-rm.md",
-    "blocks": 54,
+    "blocks": 50,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15152,7 +14383,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb4011igs-plus-rm.md",
-    "blocks": 54,
+    "blocks": 50,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15184,7 +14415,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rose-data-server.md",
-    "blocks": 57,
+    "blocks": 56,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15200,7 +14431,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/cube-60g-ac.md",
-    "blocks": 72,
+    "blocks": 65,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15208,7 +14439,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/cube-lite60.md",
-    "blocks": 69,
+    "blocks": 62,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15216,7 +14447,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/lhg-60g.md",
-    "blocks": 57,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15224,7 +14455,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/lhg-lite60.md",
-    "blocks": 29,
+    "blocks": 26,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15232,7 +14463,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/nray-series.md",
-    "blocks": 52,
+    "blocks": 46,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15240,7 +14471,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/wap-60g-series.md",
-    "blocks": 64,
+    "blocks": 57,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15248,7 +14479,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/wireless-wire-cube-pro-cube-60pro-ac.md",
-    "blocks": 50,
+    "blocks": 47,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15256,7 +14487,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/wireless-wire-cube.md",
-    "blocks": 72,
+    "blocks": 65,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15264,7 +14495,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/wireless-wire-dish.md",
-    "blocks": 67,
+    "blocks": 59,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15280,7 +14511,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/audience.md",
-    "blocks": 74,
+    "blocks": 68,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -15288,7 +14519,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/cap-ac.md",
-    "blocks": 80,
+    "blocks": 76,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15296,7 +14527,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/cap-ax.md",
-    "blocks": 69,
+    "blocks": 66,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15304,7 +14535,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/cap-lite.md",
-    "blocks": 58,
+    "blocks": 53,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15312,7 +14543,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/cap-xl-ac.md",
-    "blocks": 68,
+    "blocks": 61,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15320,7 +14551,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/cap.md",
-    "blocks": 69,
+    "blocks": 65,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15336,7 +14567,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-ac-2.md",
-    "blocks": 57,
+    "blocks": 53,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15344,7 +14575,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-ac-lite-tc.md",
-    "blocks": 71,
+    "blocks": 67,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15352,7 +14583,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-ac-lite.md",
-    "blocks": 68,
+    "blocks": 63,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15360,7 +14591,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-ac.md",
-    "blocks": 65,
+    "blocks": 61,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15368,7 +14599,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-ac3.md",
-    "blocks": 79,
+    "blocks": 72,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15376,7 +14607,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-ax-2.md",
-    "blocks": 52,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15384,7 +14615,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-ax-3.md",
-    "blocks": 60,
+    "blocks": 53,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15416,7 +14647,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-be-lite.md",
-    "blocks": 28,
+    "blocks": 27,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15432,7 +14663,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-lite-tc.md",
-    "blocks": 68,
+    "blocks": 63,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15440,7 +14671,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-lite.md",
-    "blocks": 66,
+    "blocks": 61,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15448,7 +14679,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-mini.md",
-    "blocks": 60,
+    "blocks": 56,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15456,7 +14687,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap.md",
-    "blocks": 65,
+    "blocks": 61,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15480,7 +14711,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/map-lite.md",
-    "blocks": 55,
+    "blocks": 50,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15488,7 +14719,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/map.md",
-    "blocks": 65,
+    "blocks": 60,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15496,7 +14727,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/rb2011uias-2hnd-in.md",
-    "blocks": 70,
+    "blocks": 66,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15504,7 +14735,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/rb4011igs-plus-5hacq2hnd-in.md",
-    "blocks": 71,
+    "blocks": 67,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15512,7 +14743,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/rb951-series.md",
-    "blocks": 73,
+    "blocks": 63,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15520,7 +14751,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/wap-ac.md",
-    "blocks": 85,
+    "blocks": 79,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15536,7 +14767,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/wap-series.md",
-    "blocks": 73,
+    "blocks": 68,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15544,7 +14775,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/wsap-ac-lite.md",
-    "blocks": 71,
+    "blocks": 65,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15560,7 +14791,7 @@
    {
     "section": "hardware",
     "path": "interfaces/s-3553lc20d.md",
-    "blocks": 13,
+    "blocks": 11,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15568,7 +14799,7 @@
    {
     "section": "hardware",
     "path": "iot-products/cme22-2n-bg77.md",
-    "blocks": 65,
+    "blocks": 61,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15576,7 +14807,7 @@
    {
     "section": "hardware",
     "path": "iot-products/iaqm-thc2pv-w-and-iaqm-thc2pv-g.md",
-    "blocks": 97,
+    "blocks": 92,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15592,7 +14823,7 @@
    {
     "section": "hardware",
     "path": "iot-products/knot-embedded-lte4-ec25-eu-and-kne.md",
-    "blocks": 46,
+    "blocks": 43,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15600,7 +14831,7 @@
    {
     "section": "hardware",
     "path": "iot-products/knot-embedded-lte4-global-eg25-g-and-kne.md",
-    "blocks": 45,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15608,7 +14839,7 @@
    {
     "section": "hardware",
     "path": "iot-products/knot-lr8-kit.md",
-    "blocks": 144,
+    "blocks": 137,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15616,7 +14847,7 @@
    {
     "section": "hardware",
     "path": "iot-products/knot-lr8g-kit.md",
-    "blocks": 127,
+    "blocks": 120,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15624,7 +14855,7 @@
    {
     "section": "hardware",
     "path": "iot-products/knot-lr9-kit.md",
-    "blocks": 144,
+    "blocks": 137,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15632,7 +14863,7 @@
    {
     "section": "hardware",
     "path": "iot-products/knot-lr9g-kit.md",
-    "blocks": 127,
+    "blocks": 120,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15640,7 +14871,7 @@
    {
     "section": "hardware",
     "path": "iot-products/knot.md",
-    "blocks": 142,
+    "blocks": 137,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15648,7 +14879,7 @@
    {
     "section": "hardware",
     "path": "iot-products/l14g-2ax-bt5-hl9-and-eg800q.md",
-    "blocks": 35,
+    "blocks": 34,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15656,7 +14887,7 @@
    {
     "section": "hardware",
     "path": "iot-products/l14g-2ax-bt5-lr8-and-eg800k.md",
-    "blocks": 35,
+    "blocks": 34,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15664,7 +14895,7 @@
    {
     "section": "hardware",
     "path": "iot-products/ltap-lr8-lte-kit.md",
-    "blocks": 71,
+    "blocks": 64,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15688,7 +14919,7 @@
    {
     "section": "hardware",
     "path": "iot-products/r11e-lr2.md",
-    "blocks": 50,
+    "blocks": 46,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15696,7 +14927,7 @@
    {
     "section": "hardware",
     "path": "iot-products/r11e-lr8.md",
-    "blocks": 45,
+    "blocks": 41,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15712,7 +14943,7 @@
    {
     "section": "hardware",
     "path": "iot-products/r11e-lr9.md",
-    "blocks": 43,
+    "blocks": 41,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15728,7 +14959,7 @@
    {
     "section": "hardware",
     "path": "iot-products/tg-bt5-in.md",
-    "blocks": 60,
+    "blocks": 52,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15736,7 +14967,7 @@
    {
     "section": "hardware",
     "path": "iot-products/tg-bt5-out.md",
-    "blocks": 60,
+    "blocks": 52,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15744,7 +14975,7 @@
    {
     "section": "hardware",
     "path": "iot-products/tg-lr-setup-guide.md",
-    "blocks": 362,
+    "blocks": 352,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15752,7 +14983,7 @@
    {
     "section": "hardware",
     "path": "iot-products/tg-lr82.md",
-    "blocks": 22,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15760,7 +14991,7 @@
    {
     "section": "hardware",
     "path": "iot-products/tg-lr92.md",
-    "blocks": 20,
+    "blocks": 17,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15768,7 +14999,7 @@
    {
     "section": "hardware",
     "path": "iot-products/wap-lr2-kit.md",
-    "blocks": 78,
+    "blocks": 74,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15784,7 +15015,7 @@
    {
     "section": "hardware",
     "path": "iot-products/wap-lr9-kit.md",
-    "blocks": 83,
+    "blocks": 78,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15808,7 +15039,7 @@
    {
     "section": "hardware",
     "path": "lte-products/atlgm-and-rg520f-eu.md",
-    "blocks": 33,
+    "blocks": 32,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15816,7 +15047,7 @@
    {
     "section": "hardware",
     "path": "lte-products/audience-lte6-kit.md",
-    "blocks": 69,
+    "blocks": 64,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15848,7 +15079,7 @@
    {
     "section": "hardware",
     "path": "lte-products/chateau-5g-r17-ax.md",
-    "blocks": 52,
+    "blocks": 51,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15856,7 +15087,7 @@
    {
     "section": "hardware",
     "path": "lte-products/chateau-5g.md",
-    "blocks": 73,
+    "blocks": 69,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15864,7 +15095,7 @@
    {
     "section": "hardware",
     "path": "lte-products/chateau-lte12.md",
-    "blocks": 71,
+    "blocks": 66,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15920,7 +15151,7 @@
    {
     "section": "hardware",
     "path": "lte-products/hap-ac3-lte6-kit.md",
-    "blocks": 78,
+    "blocks": 72,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15928,7 +15159,7 @@
    {
     "section": "hardware",
     "path": "lte-products/intercell.md",
-    "blocks": 79,
+    "blocks": 78,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15936,7 +15167,7 @@
    {
     "section": "hardware",
     "path": "lte-products/lamp-5g-r16.md",
-    "blocks": 47,
+    "blocks": 46,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15944,7 +15175,7 @@
    {
     "section": "hardware",
     "path": "lte-products/ldf-lte6-kit.md",
-    "blocks": 55,
+    "blocks": 50,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15952,7 +15183,7 @@
    {
     "section": "hardware",
     "path": "lte-products/lhg-kit-series.md",
-    "blocks": 64,
+    "blocks": 59,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15960,7 +15191,7 @@
    {
     "section": "hardware",
     "path": "lte-products/lhg-lte18-kit.md",
-    "blocks": 45,
+    "blocks": 41,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15968,7 +15199,7 @@
    {
     "section": "hardware",
     "path": "lte-products/lhg-r.md",
-    "blocks": 61,
+    "blocks": 56,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15976,7 +15207,7 @@
    {
     "section": "hardware",
     "path": "lte-products/lhgg-lte6-kit.md",
-    "blocks": 61,
+    "blocks": 56,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -15992,7 +15223,7 @@
    {
     "section": "hardware",
     "path": "lte-products/ltap-kit-series.md",
-    "blocks": 45,
+    "blocks": 44,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16000,7 +15231,7 @@
    {
     "section": "hardware",
     "path": "lte-products/ltap-lte12-ax.md",
-    "blocks": 65,
+    "blocks": 64,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16008,7 +15239,7 @@
    {
     "section": "hardware",
     "path": "lte-products/ltap-mini-kit-series.md",
-    "blocks": 75,
+    "blocks": 69,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16016,7 +15247,7 @@
    {
     "section": "hardware",
     "path": "lte-products/ltap-mini.md",
-    "blocks": 76,
+    "blocks": 67,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16024,7 +15255,7 @@
    {
     "section": "hardware",
     "path": "lte-products/ltap.md",
-    "blocks": 73,
+    "blocks": 65,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16040,7 +15271,7 @@
    {
     "section": "hardware",
     "path": "lte-products/r11e-series.md",
-    "blocks": 36,
+    "blocks": 34,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16048,7 +15279,7 @@
    {
     "section": "hardware",
     "path": "lte-products/sxt-kit-series.md",
-    "blocks": 73,
+    "blocks": 65,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16056,7 +15287,7 @@
    {
     "section": "hardware",
     "path": "lte-products/sxt-r.md",
-    "blocks": 61,
+    "blocks": 55,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16064,7 +15295,7 @@
    {
     "section": "hardware",
     "path": "lte-products/sxtsq-embedded-lte4-global.md",
-    "blocks": 39,
+    "blocks": 38,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16072,7 +15303,7 @@
    {
     "section": "hardware",
     "path": "lte-products/sxtsq-embedded-lte4.md",
-    "blocks": 39,
+    "blocks": 38,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16080,7 +15311,7 @@
    {
     "section": "hardware",
     "path": "lte-products/wap-ac-kit-series.md",
-    "blocks": 80,
+    "blocks": 75,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16088,7 +15319,7 @@
    {
     "section": "hardware",
     "path": "lte-products/wap-ax-lte7-kit.md",
-    "blocks": 58,
+    "blocks": 57,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16096,7 +15327,7 @@
    {
     "section": "hardware",
     "path": "lte-products/wap-kit-series.md",
-    "blocks": 76,
+    "blocks": 70,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16112,7 +15343,7 @@
    {
     "section": "hardware",
     "path": "lte-products/wap-r-ac.md",
-    "blocks": 45,
+    "blocks": 38,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16144,7 +15375,7 @@
    {
     "section": "hardware",
     "path": "routerboard/rb450gx4.md",
-    "blocks": 39,
+    "blocks": 35,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16152,7 +15383,7 @@
    {
     "section": "hardware",
     "path": "routerboard/rb911-series.md",
-    "blocks": 56,
+    "blocks": 50,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16160,7 +15391,7 @@
    {
     "section": "hardware",
     "path": "routerboard/rb912uag-series.md",
-    "blocks": 54,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16168,14 +15399,6 @@
    {
     "section": "hardware",
     "path": "routerboard/rb922uags-5hpacd.md",
-    "blocks": 52,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rbm11g.md",
     "blocks": 46,
     "title": true,
     "sidebar_label": false,
@@ -16183,8 +15406,16 @@
    },
    {
     "section": "hardware",
+    "path": "routerboard/rbm11g.md",
+    "blocks": 41,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
     "path": "routerboard/rbm33g.md",
-    "blocks": 66,
+    "blocks": 60,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16200,7 +15431,7 @@
    {
     "section": "hardware",
     "path": "switches/crs-series.md",
-    "blocks": 51,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16208,7 +15439,7 @@
    {
     "section": "hardware",
     "path": "switches/crs106-1c-5s.md",
-    "blocks": 37,
+    "blocks": 33,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16216,7 +15447,7 @@
    {
     "section": "hardware",
     "path": "switches/crs112-8g-4s-in.md",
-    "blocks": 47,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16224,7 +15455,7 @@
    {
     "section": "hardware",
     "path": "switches/crs112-8p-4s-in.md",
-    "blocks": 29,
+    "blocks": 27,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16232,7 +15463,7 @@
    {
     "section": "hardware",
     "path": "switches/crs125-24g-1s-series.md",
-    "blocks": 28,
+    "blocks": 26,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16256,7 +15487,7 @@
    {
     "section": "hardware",
     "path": "switches/crs309-1g-8s-plus-in.md",
-    "blocks": 30,
+    "blocks": 29,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16264,7 +15495,7 @@
    {
     "section": "hardware",
     "path": "switches/crs310-1g-5s-4s-plus-in.md",
-    "blocks": 27,
+    "blocks": 26,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16272,7 +15503,7 @@
    {
     "section": "hardware",
     "path": "switches/crs310-8g-plus-2s-plus-in.md",
-    "blocks": 27,
+    "blocks": 26,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16296,7 +15527,7 @@
    {
     "section": "hardware",
     "path": "switches/crs320-8p-8b-4s-plus-rm.md",
-    "blocks": 49,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16336,7 +15567,7 @@
    {
     "section": "hardware",
     "path": "switches/crs328-24p-4s-plus-rm.md",
-    "blocks": 29,
+    "blocks": 28,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16368,7 +15599,7 @@
    {
     "section": "hardware",
     "path": "switches/crs418-8p-8g-2s-plus-5axq2axq-rm.md",
-    "blocks": 25,
+    "blocks": 24,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16376,7 +15607,7 @@
    {
     "section": "hardware",
     "path": "switches/crs418-8p-8g-2s-plus-rm.md",
-    "blocks": 23,
+    "blocks": 22,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16416,7 +15647,7 @@
    {
     "section": "hardware",
     "path": "switches/crs520-4xs-16xq-rm.md",
-    "blocks": 26,
+    "blocks": 25,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16424,7 +15655,7 @@
    {
     "section": "hardware",
     "path": "switches/crs804-4ddq-hrm.md",
-    "blocks": 29,
+    "blocks": 28,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16432,7 +15663,7 @@
    {
     "section": "hardware",
     "path": "switches/crs812-8ds-2dq-2ddq-rm.md",
-    "blocks": 27,
+    "blocks": 26,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16456,7 +15687,7 @@
    {
     "section": "hardware",
     "path": "switches/css610-8g-2s-plus-in.md",
-    "blocks": 47,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16464,7 +15695,7 @@
    {
     "section": "hardware",
     "path": "switches/css610-8p-2s-plus-in.md",
-    "blocks": 38,
+    "blocks": 37,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16480,7 +15711,7 @@
    {
     "section": "hardware",
     "path": "switches/fiberbox.md",
-    "blocks": 36,
+    "blocks": 32,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16496,7 +15727,7 @@
    {
     "section": "hardware",
     "path": "switches/netfiber-9.md",
-    "blocks": 55,
+    "blocks": 51,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16504,7 +15735,7 @@
    {
     "section": "hardware",
     "path": "switches/netpower-15fr.md",
-    "blocks": 59,
+    "blocks": 55,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16512,7 +15743,7 @@
    {
     "section": "hardware",
     "path": "switches/netpower-16p.md",
-    "blocks": 59,
+    "blocks": 55,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16520,7 +15751,7 @@
    {
     "section": "hardware",
     "path": "switches/netpower-lite-7r.md",
-    "blocks": 56,
+    "blocks": 52,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16536,7 +15767,7 @@
    {
     "section": "hardware",
     "path": "switches/rb260-series.md",
-    "blocks": 41,
+    "blocks": 36,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16552,94 +15783,6 @@
    {
     "section": "hardware",
     "path": "wireless-systems/basebox-series.md",
-    "blocks": 52,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/disc-lite5-ac.md",
-    "blocks": 58,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/disc-lite5.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/dynadish-5.md",
-    "blocks": 55,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/dynadish-6.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/groove-series.md",
-    "blocks": 62,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/ldf-2.md",
-    "blocks": 63,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/ldf-5-series.md",
-    "blocks": 71,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-5axd.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-series.md",
-    "blocks": 69,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-2.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-5-ac.md",
     "blocks": 46,
     "title": true,
     "sidebar_label": false,
@@ -16647,23 +15790,7 @@
    },
    {
     "section": "hardware",
-    "path": "wireless-systems/lhg-xl-5-ax.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-52-ac.md",
-    "blocks": 72,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-hp5.md",
+    "path": "wireless-systems/disc-lite5-ac.md",
     "blocks": 51,
     "title": true,
     "sidebar_label": false,
@@ -16671,8 +15798,112 @@
    },
    {
     "section": "hardware",
+    "path": "wireless-systems/disc-lite5.md",
+    "blocks": 43,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/dynadish-5.md",
+    "blocks": 48,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/dynadish-6.md",
+    "blocks": 37,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/groove-series.md",
+    "blocks": 55,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/ldf-2.md",
+    "blocks": 56,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/ldf-5-series.md",
+    "blocks": 63,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/lhg-5axd.md",
+    "blocks": 21,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/lhg-series.md",
+    "blocks": 63,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/lhg-xl-2.md",
+    "blocks": 40,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/lhg-xl-5-ac.md",
+    "blocks": 39,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/lhg-xl-5-ax.md",
+    "blocks": 23,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/lhg-xl-52-ac.md",
+    "blocks": 65,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/lhg-xl-hp5.md",
+    "blocks": 44,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
     "path": "wireless-systems/mantbox-52-15s.md",
-    "blocks": 85,
+    "blocks": 73,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16688,30 +15919,6 @@
    {
     "section": "hardware",
     "path": "wireless-systems/mantbox-series.md",
-    "blocks": 105,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/metal-52-ac.md",
-    "blocks": 69,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/netbox-5-ax.md",
-    "blocks": 91,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/netbox-5.md",
     "blocks": 86,
     "title": true,
     "sidebar_label": false,
@@ -16719,47 +15926,31 @@
    },
    {
     "section": "hardware",
+    "path": "wireless-systems/metal-52-ac.md",
+    "blocks": 62,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/netbox-5-ax.md",
+    "blocks": 84,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/netbox-5.md",
+    "blocks": 79,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
     "path": "wireless-systems/netmetal-ac.md",
-    "blocks": 68,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/netmetal-ax.md",
-    "blocks": 58,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/netmetal-series.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/omnitik-series.md",
-    "blocks": 70,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/qrt-2.md",
-    "blocks": 58,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/qrt-5-ac.md",
     "blocks": 60,
     "title": true,
     "sidebar_label": false,
@@ -16767,23 +15958,31 @@
    },
    {
     "section": "hardware",
-    "path": "wireless-systems/qrt-5.md",
-    "blocks": 66,
+    "path": "wireless-systems/netmetal-ax.md",
+    "blocks": 57,
     "title": true,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
-    "path": "wireless-systems/sextant-g.md",
-    "blocks": 40,
+    "path": "wireless-systems/netmetal-series.md",
+    "blocks": 51,
     "title": true,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
-    "path": "wireless-systems/sxt-2.md",
+    "path": "wireless-systems/omnitik-series.md",
+    "blocks": 62,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/qrt-2.md",
     "blocks": 53,
     "title": true,
     "sidebar_label": false,
@@ -16791,8 +15990,40 @@
    },
    {
     "section": "hardware",
+    "path": "wireless-systems/qrt-5-ac.md",
+    "blocks": 54,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/qrt-5.md",
+    "blocks": 60,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/sextant-g.md",
+    "blocks": 34,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/sxt-2.md",
+    "blocks": 48,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
     "path": "wireless-systems/sxt-6.md",
-    "blocks": 36,
+    "blocks": 34,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16800,7 +16031,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/sxtsa-series.md",
-    "blocks": 57,
+    "blocks": 45,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16816,7 +16047,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/sxtsq-series.md",
-    "blocks": 65,
+    "blocks": 60,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16896,7 +16127,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-05-22.md",
-    "blocks": 6,
+    "blocks": 5,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16912,7 +16143,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-05-26.md",
-    "blocks": 15,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16944,7 +16175,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-06-01.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16960,7 +16191,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-06-03.md",
-    "blocks": 9,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16976,7 +16207,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-06-05.md",
-    "blocks": 9,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16984,7 +16215,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-06-08.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -16992,7 +16223,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-06-09.md",
-    "blocks": 15,
+    "blocks": 14,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17000,7 +16231,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-06-10.md",
-    "blocks": 9,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17024,7 +16255,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-06-15.md",
-    "blocks": 11,
+    "blocks": 10,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17032,7 +16263,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-06-16.md",
-    "blocks": 23,
+    "blocks": 21,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17040,7 +16271,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-06-17.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17056,7 +16287,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-06-19.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17088,7 +16319,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-07-01.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17096,7 +16327,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-07-02.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17144,7 +16375,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-07-10.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17168,7 +16399,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-07-16.md",
-    "blocks": 13,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17184,7 +16415,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-07-20.md",
-    "blocks": 6,
+    "blocks": 5,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17248,7 +16479,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-07-30.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17264,7 +16495,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-08-04.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17288,7 +16519,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-08-07.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17296,7 +16527,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-08-10.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17336,7 +16567,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-08-17.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17344,7 +16575,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-08-18.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17352,7 +16583,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-08-19.md",
-    "blocks": 9,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17376,7 +16607,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-08-24.md",
-    "blocks": 9,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17408,7 +16639,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-08-31.md",
-    "blocks": 3,
+    "blocks": 2,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17456,7 +16687,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-09-09.md",
-    "blocks": 9,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17480,7 +16711,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-09-16.md",
-    "blocks": 3,
+    "blocks": 2,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17496,7 +16727,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-09-21.md",
-    "blocks": 3,
+    "blocks": 2,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17512,7 +16743,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-09-23.md",
-    "blocks": 9,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17520,7 +16751,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-09-24.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17528,7 +16759,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-09-25.md",
-    "blocks": 21,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17536,7 +16767,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-09-28.md",
-    "blocks": 13,
+    "blocks": 11,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17544,7 +16775,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-09-29.md",
-    "blocks": 14,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17552,30 +16783,6 @@
    {
     "section": "changelog",
     "path": "changelog-2026-09-30.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-01.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-02.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-05.md",
     "blocks": 10,
     "title": true,
     "sidebar_label": false,
@@ -17583,8 +16790,32 @@
    },
    {
     "section": "changelog",
+    "path": "changelog-2026-10-01.md",
+    "blocks": 13,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "changelog",
+    "path": "changelog-2026-10-02.md",
+    "blocks": 8,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "changelog",
+    "path": "changelog-2026-10-05.md",
+    "blocks": 9,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "changelog",
     "path": "changelog-2026-10-06.md",
-    "blocks": 11,
+    "blocks": 9,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17608,7 +16839,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-09.md",
-    "blocks": 11,
+    "blocks": 10,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17632,7 +16863,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-14.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17640,7 +16871,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-15.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17648,7 +16879,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-16.md",
-    "blocks": 12,
+    "blocks": 11,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17656,7 +16887,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-19.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17672,7 +16903,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-21.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17688,7 +16919,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-23.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17696,7 +16927,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-27.md",
-    "blocks": 9,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17720,7 +16951,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-30.md",
-    "blocks": 15,
+    "blocks": 14,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17752,7 +16983,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-05.md",
-    "blocks": 24,
+    "blocks": 22,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17760,7 +16991,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-06.md",
-    "blocks": 9,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17784,7 +17015,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-11.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17792,7 +17023,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-12.md",
-    "blocks": 5,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17800,7 +17031,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-13.md",
-    "blocks": 12,
+    "blocks": 11,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17808,7 +17039,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-17.md",
-    "blocks": 5,
+    "blocks": 3,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17816,7 +17047,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-19.md",
-    "blocks": 13,
+    "blocks": 11,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17824,7 +17055,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-20.md",
-    "blocks": 12,
+    "blocks": 10,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17840,7 +17071,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-23.md",
-    "blocks": 19,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17848,7 +17079,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-24.md",
-    "blocks": 19,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17864,7 +17095,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-26.md",
-    "blocks": 20,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17872,7 +17103,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-27.md",
-    "blocks": 12,
+    "blocks": 11,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17896,7 +17127,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-30.md",
-    "blocks": 11,
+    "blocks": 10,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17904,7 +17135,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-12-01.md",
-    "blocks": 16,
+    "blocks": 14,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17912,7 +17143,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-12-02.md",
-    "blocks": 13,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17920,7 +17151,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-12-03.md",
-    "blocks": 21,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17928,7 +17159,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-12-04.md",
-    "blocks": 7,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -17984,7 +17215,7 @@
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
-    "blocks": 67,
+    "blocks": 63,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -18000,7 +17231,7 @@
    {
     "section": "hub-docs",
     "path": "FANOUT.md",
-    "blocks": 29,
+    "blocks": 28,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -18024,7 +17255,7 @@
    {
     "section": "hub-docs",
     "path": "ONBOARDING.md",
-    "blocks": 35,
+    "blocks": 34,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -18032,7 +17263,7 @@
    {
     "section": "hub-docs",
     "path": "PIPELINE.md",
-    "blocks": 38,
+    "blocks": 37,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -18040,7 +17271,7 @@
    {
     "section": "hub-docs",
     "path": "README.md",
-    "blocks": 4,
+    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -18058,9 +17289,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 129868,
-  "completion": 32727,
-  "calls": 115
+  "prompt": 200907,
+  "completion": 148008,
+  "calls": 167
  },
  "model": "subq-savant-1.4-free",
  "error": null

@@ -1,12 +1,13 @@
 ---
-title: "MQTT and Azure configuration"
+title: "MQTT 和 Azure 配置"
 description: "将 MikroTik MQTT 数据发布到 Microsoft Azure IoT，涵盖 Azure 账户设置、设备凭据和 MQTT 代理配置。"
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "MQTT 和 Azure 配置"
 ---
 
 ### 简介 {#introduction}

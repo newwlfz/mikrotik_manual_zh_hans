@@ -1,5 +1,5 @@
 ---
-title: "Product Naming"
+title: "产品命名"
 description: "MikroTik 产品命名遵循 RouterBOARD 型号的结构化约定，详细说明板卡系列、有线/无线接口、CPU 核心以及频段和功率等级等无线特性，帮助用户快速识别硬件规格。"
 tags:
   - 'routerboard'
@@ -7,10 +7,11 @@ tags:
   - 'board-features'
 source: https://manual.mikrotik.com/docs/7.25/hardware/product-naming
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "产品命名"
 ---
 
 ## 简介 {#introduction}

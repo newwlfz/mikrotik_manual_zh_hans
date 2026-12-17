@@ -1,5 +1,5 @@
 ---
-title: "Per connection classifier"
+title: "每连接分类器"
 description: "MikroTik RouterOS 中的每连接分类器（PCC）利用源/目的地址和端口等 IP 报头字段将流量划分为多个流，从而把连接分发到不同链路，并通过哈希实现负载均衡。"
 tags:
   - 'per-connection-classifier'
@@ -7,10 +7,11 @@ tags:
   - 'hashing'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/load-balancing/per-connection-classifier
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "每连接分类器"
 ---
 
 PCC 匹配器可用于将流量划分为均等的流，并能够将带有特定选项集的数据包保留在同一个特定流中（可以从 src-address、src-port、dst-address、dst-port 指定这组选项）

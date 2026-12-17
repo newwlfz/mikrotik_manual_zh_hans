@@ -1,11 +1,12 @@
 ---
-title: "MikroTik Bluetooth TG-BT5-XX tag changelog"
+title: "MikroTik Bluetooth TG-BT5-XX 标签变更日志"
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "MikroTik Bluetooth TG-BT5-XX 标签变更日志"
 ---
 
 ## 2.5.0

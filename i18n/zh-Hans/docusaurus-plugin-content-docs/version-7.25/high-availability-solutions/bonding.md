@@ -1,16 +1,17 @@
 ---
-title: "Bonding"
-description: 'Bonding allows combining multiple ethernet interfaces into a single virtual link for higher bandwidth and failover, with MikroTik RouterOS supporting various modes including LACP and hardware offloading for specific chips.'
+title: "链路聚合"
+description: "绑定可将多个以太网接口组合为一条虚拟链路，以实现更高带宽和故障转移；MikroTik RouterOS 支持多种模式，包括 LACP，并支持针对特定芯片的硬件卸载。"
 tags:
   - 'bonding'
   - 'link-aggregation'
   - 'arp-monitoring'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/bonding
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "链路聚合"
 ---
 
 ## 摘要 {#summary}
@@ -20,43 +21,41 @@ translation_source: "tm"
 绑定（Bonding）是一种技术，可将多个类以太网接口聚合为一条虚拟链路，从而提高数据速率并提供故障转移。
 
 :::warning
-Interface bonding does not create an interface with a larger link speed. Interface bonding creates a virtual interface that can load balance traffic over multiple interfaces. More details can be found in the [LAG interfaces and load balancing](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#lag-interfaces-and-load-balancing) page.
-
+接口绑定不会创建具有更高链路速率的接口。接口绑定会创建一个虚拟接口，以便在多个接口上对流量进行负载均衡。更多详情请参阅 [LAG 接口与负载均衡](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#lag-interfaces-and-load-balancing)。
 :::
 
 :::info
-MikroTik devices with Marvell Prestera switch and 88E6393X, 88E6191X, 88E6190 switch chips support bridge hardware offloading with bonding interfaces.
+配备 Marvell Prestera 交换机和 88E6393X、88E6191X、88E6190 交换芯片的 MikroTik 设备支持绑定接口的网桥硬件卸载。
 
-Only `802.3ad` (LACP), `balance-xor` (static LAG) and `active-backup` bonding modes are hardware offloaded; other bonding modes will use the CPU's resources.
+仅 `802.3ad`（LACP）、`balance-xor`（静态 LAG）和 `active-backup` 绑定模式支持硬件卸载；其他绑定模式将使用 CPU 资源。
 
-MikroTik devices with Marvell Prestera switch will always use Layer2+Layer3+Layer4 for a transmit hash policy, while 88E6393X, 88E6191X, 88E6190 switch chips are limited to Layer2 transmit hash. Changing the transmit hash policy manually while HW offloading is used will have no effect.
+配备 Marvell Prestera 交换机的 MikroTik 设备始终使用 Layer2+Layer3+Layer4 作为发送哈希策略，而 88E6393X、88E6191X、88E6190 交换芯片仅限使用 Layer2 发送哈希。在启用硬件卸载时手动更改发送哈希策略将不会生效。
 
-See more details on [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features).
-
+更多详情请参阅 [Marvell Prestera 交换机芯片特性](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
 :::
 
-## Quick Setup Guide
+## 快速设置指南 {#quick-setup-guide}
 
 ---
 
-Let us assume that we have two Ethernet interfaces on each router (Router1 and Router2) and want to get the maximum data rate between these two routers. To make this possible, follow these steps:
+假设每台路由器（Router1 和 Router2）上都有两个以太网接口，并且希望在这两台路由器之间获得最大数据速率。为此，请按以下步骤操作：
 
-1. Make sure that you do not have IP addresses on interfaces that will be enslaved for a bonding interface.
-2. Add a bonding interface and an IP address on Router1:
+1. 确保从属于 bonding 接口的接口上没有 IP 地址。
+2. 在 Router1 上添加 bonding 接口并配置 IP 地址：
 
    ```ros
    /interface/bonding/add slaves=ether1,ether2 name=bond1
    /ip/address/add address=172.16.0.1/24 interface=bond1
    ```
 
-3. Do the same thing on Router2:
+3. 在 Router2 上执行相同操作：
 
    ```ros
    /interface/bonding/add slaves=ether1,ether2 name=bond1
    /ip/address/add address=172.16.0.2/24 interface=bond1
    ```
 
-4. Test the link from Router1:
+4. 从 Router1 测试链路：
 
    ```ros
    [admin@Router1] > ping 172.16.0.2
@@ -68,37 +67,36 @@ Let us assume that we have two Ethernet interfaces on each router (Router1 and R
    ```
 
 :::warning
-The bonding interface needs a couple of seconds to get connectivity with its peers.
-
+bonding 接口需要几秒钟才能与其对端建立连接。
 :::
 
-## Link Monitoring
+## 链路监控 {#link-monitoring}
 
 ---
 
-It is essential to enable one of the available link monitoring options. In the example above, if one of the bonded links were to fail, the bonding driver would continue to send packets over the failed link, leading to network degradation. RouterOS bonding currently supports two methods for monitoring the link state of slave devices: MII and ARP monitoring. Due to restrictions in the bonding driver, it is not possible to use both methods simultaneously.
+必须启用一种可用的链路监控选项。在上面的示例中，如果其中一条 bonding 链路发生故障，bonding 驱动程序会继续通过故障链路发送数据包，从而导致网络性能下降。RouterOS bonding 目前支持两种监控从设备链路状态的方法：MII 监控和 ARP 监控。由于 bonding 驱动程序的限制，无法同时使用这两种方法。
 
 ### ARP Monitoring
 
-ARP monitoring determines link status by sending ARP queries and using the responses as an indication that the link is operational. The ARP replies are not validated—any packet received by the slave interface will mark that interface as active. This approach provides assurance that traffic is actually flowing over the links.
+ARP 监控通过发送 ARP 查询，并以响应作为链路正常工作的依据，从而判断链路状态。系统不会校验 ARP 应答：从接口收到的任何数据包都会将该接口标记为活动状态。该方法可确保流量确实在链路上传输。
 
-When using balance-rr or balance-xor modes, the connected switch must be configured to evenly distribute packets across all links paths. Otherwise, all ARP replies from the target will be received on the same slave interface, which could cause the other bonded links to appear failed.
+使用 balance-rr 或 balance-xor 模式时，所连接的交换机必须配置为在所有链路路径上均匀分发数据包。否则，来自目标的所有 ARP 应答都会在同一个从接口上收到，这可能导致其他绑定链路显示为故障。
 
-ARP monitoring is enabled by configuring three properties: link-monitoring, arp-ip-targets, and arp-interval. Multiple ARP targets addresses can be specified, which is particularly useful in high availability setups. Relying on a single target creates a potential failure point—configuring additional targets increases the reliability of the ARP monitoring mechanism.
+通过配置三个属性可启用 ARP 监控：link-monitoring、arp-ip-targets 和 arp-interval。可指定多个 ARP 目标地址，这在高可用性部署中尤其有用。仅依赖单个目标会形成潜在故障点，而配置更多目标可提高 ARP 监控机制的可靠性。
 
-To enable ARP monitoring on Router1:
+在 Router1 上启用 ARP 监控：
 
 ```ros
 /interface/bonding/set [find name=bond1] link-monitoring=arp arp-ip-targets=172.16.0.2
 ```
 
-And on Router2:
+在 Router2 上：
 
 ```ros
 /interface/bonding/set [find name=bond1] link-monitoring=arp arp-ip-targets=172.16.0.1
 ```
 
-The arp-interval value defaults to 100ms in RouterOS and does not need modification in this example. To verify that link monitoring functions correctly, disconnect one of the cable links. You may observe some ping timeouts until the ARP monitoring detects the link failure.
+在 RouterOS 中，arp-interval 的值默认为 100ms，本示例中无需修改。要验证链路监控是否正常工作，请断开其中一条线缆链路。在 ARP 监控检测到链路故障之前，可能会观察到一些 ping 超时。
 
 ```text
 [admin@MikroTik] > /ping 172.16.0.2
@@ -114,70 +112,66 @@ The arp-interval value defaults to 100ms in RouterOS and does not need modificat
 ```
 
 :::note
-ARP monitoring does not require an IP address to be configured on the device—it functions regardless of the IP address set on any interface.
-
+ARP 监控不要求在设备上配置 IP 地址——无论接口上设置的是什么 IP 地址，它都能正常工作。
 :::
 
 :::danger
-When ARP monitoring is active, the bonding slave will transmit ARP requests without a VLAN tag, even when an IP address is configured on a VLAN interface within the same subnet as the arp-ip-targets address.
-
+当 ARP 监控处于活动状态时，即使在与 arp-ip-targets 地址相同的子网内的 VLAN 接口上配置了 IP 地址，bonding slave 也仍会发送不带 VLAN 标签的 ARP 请求。
 :::
 
 ### MII Monitoring
 
-MII monitoring monitors only the state of the local interface. MII Type 1 is a method where the device driver determines whether a link is up or down. If the device driver does not support this option, the link will always appear as up. The main disadvantage of MII monitoring is that it cannot determine if the link can actually pass packet traffic, even when the link is detected as being up. MII monitoring is configured by setting the link-monitoring and mii-interval parameters.
+MII 监控仅监测本地接口的状态。MII Type 1 是一种由设备驱动程序判断链路处于 up 还是 down 的方法。如果设备驱动程序不支持该选项，链路将始终显示为 up。MII 监控的主要缺点是，即使链路被检测为 up，也无法确定链路是否真的能够传输数据包流量。通过设置 link-monitoring 和 mii-interval 参数来配置 MII 监控。
 
-To enable MII Type1 monitoring on Router1 and Router2:
+在 Router1 和 Router2 上启用 MII Type1 监控：
 
 ```ros
 /interface/bonding/set [find name=bond1] link-monitoring=mii
 ```
 
-We will leave mii-interval to its default value (100ms). When unplugging one of the cables, the failure will be detected almost instantly compared to ARP link monitoring.
+将 mii-interval 保留为默认值（100ms）。与 ARP 链路监控相比，拔掉其中一根网线时，故障几乎会立即被检测到。
 
-## Bonding modes
+## 绑定模式 {#bonding-modes}
 
 ---
 
 ### 802.3ad
 
-802.3ad mode is an IEEE standard also known as LACP (Link Aggregation Control Protocol). It provides automatic configuration of the aggregate, requiring minimal switch configuration. This standard also mandates that frames are delivered in order, so connections should not experience packet misordering. Additionally, all devices in the aggregate must operate at the same speed and duplex mode.
+802.3ad 模式是一种 IEEE 标准，也称为 LACP（Link Aggregation Control Protocol）。它可自动配置聚合组，所需交换机配置极少。该标准还要求帧按顺序交付，因此连接不应出现数据包乱序。此外，聚合组中的所有设备必须以相同的速率和双工模式运行。
 
-LACP balances outgoing traffic across the active ports based on hashed protocol header information and accepts incoming traffic from any active port. The hash includes the Ethernet source and destination address, the VLAN tag (if available), and the IPv4/IPv6 source and destination address. The calculation method depends on the transmit-hash-policy parameter. ARP link monitoring is not recommended, because ARP replies packets might arrive only on one slave port due to the transmit hash policy on the LACP peer device. This can result in unbalanced transmitted traffic, so MII link monitoring is the recommended option.
+LACP 根据经过哈希的协议头信息，在活动端口之间均衡出站流量，并可从任意活动端口接收入站流量。哈希包括以太网源地址和目的地址、VLAN 标签（如可用）以及 IPv4/IPv6 源地址和目的地址。计算方法取决于 transmit-hash-policy 参数。不建议使用 ARP 链路监控，因为在 LACP 对端设备上使用发送哈希策略时，ARP 应答数据包可能仅到达一个从端口。这可能导致发送流量不均衡，因此推荐使用 MII 链路监控。
 
 :::warning
-The layer-3-and-4 transmit hash mode is not fully compatible with LACP. More details can be found in https://www.kernel.org/doc/Documentation/networking/bonding.txt
-
+第 3 层和第 4 层发送哈希模式与 LACP 不完全兼容。详情请参阅 https://www.kernel.org/doc/Documentation/networking/bonding.txt
 :::
 
 ### balance-xor
 
-This mode balances outgoing traffic across the active ports using a hashed protocol header and accepts incoming traffic from any active port. The mode is very similar to LACP, except that it is not standardized. This mode can be used together with static Link Aggregation Group (LAG) interface configurations on the connected switch.
+此模式使用经过哈希的协议头在活动端口之间均衡出站流量，并接受来自任何活动端口的入站流量。该模式与 LACP 非常相似，只是未标准化。此模式可与所连接交换机上的静态链路聚合组（LAG）接口配置一起使用。
 
 ### balance-rr
 
-When this mode is set, packets are transmitted in sequential order from the first available slave to the last. The balance-rr mode is the only bonding mode that can send packets across multiple interfaces that belong to the same TCP/IP connection. When utilizing multiple sending and multiple receiving links, packets are often received out of order, which results in segment retransmission. For other protocols such as UDP, this is not a problem if client software can tolerate out-of-order packets. If a switch is used to aggregate links together, then appropriate switch port configuration is required; however, many switches do not support balance-rr. The [Quick setup guide](#quick-setup-guide) demonstrates the usage of the balance-rr bonding mode. As you can see, it is quite simple to set up. Balance-rr is also useful for bonding several wireless links; however, it requires equal bandwidth for all bonded links. If the bandwidth of one bonded link drops, then the total bandwidth of the bond will be equal to the bandwidth of the slowest bonded link.
+设置此模式后，数据包会按顺序从第一个可用从接口发送到最后一个从接口。balance-rr 模式是唯一能够通过属于同一 TCP/IP 连接的多个接口发送数据包的绑定模式。使用多条发送链路和多条接收链路时，数据包经常会乱序到达，从而导致报文段重传。对于 UDP 等其他协议，如果客户端软件能够容忍乱序数据包，则不会成为问题。如果使用交换机将链路聚合在一起，则需要进行适当的交换机端口配置；但是，许多交换机不支持 balance-rr。[快速设置指南](#quick-setup-guide) 演示了 balance-rr 绑定模式的用法。可以看出，设置起来非常简单。balance-rr 还可用于绑定多条无线链路；但是，它要求所有绑定链路的带宽相等。如果一条绑定链路的带宽下降，则绑定接口的总带宽将等于最慢绑定链路的带宽。
 
 ### active-backup
 
-This mode uses only one active slave to transmit packets. The secondary slave becomes active only if the primary slave fails. The MAC address of the bonding interface is presented on the active port to prevent switch confusion. Active-backup is the best choice for high availability setups with multiple interconnected switches.
+此模式仅使用一个活动从接口发送数据包。仅当主从接口发生故障时，备用从接口才会变为活动状态。绑定接口的 MAC 地址会显示在活动端口上，以防止交换机混淆。Active-backup 是使用多台互连交换机的高可用性部署的最佳选择。
 
 :::warning
-ARP monitoring does not work correctly when both router devices are directly connected. In such setups, MII monitoring must be used, or a switch should be placed between the router devices and its peer.
-
+当两台路由器设备直接连接时，ARP 监控无法正常工作。在此类设置中，必须使用 MII 监控，或者在路由器设备与其对端之间放置一台交换机。
 :::
 
 ### broadcast
 
-When ports are configured with broadcast mode, all slave ports transmit the same data to the destination. This mode provides fault tolerance but does not provide load balancing.
+当端口配置为 broadcast 模式时，所有从端口都会向目的端发送相同的数据。该模式提供容错能力，但不提供负载均衡。
 
 ### balance-tlb
 
-This mode balances outgoing traffic per peer. Each bonded link can operate at different speeds and duplex settings, and unlike other bonding modes, no specific switch configuration is required. The limitation of this mode is that it supports only MII link monitoring—ARP monitoring is ignored when configured—and incoming traffic is not balanced. Incoming traffic will use the link designated as the "primary" interface.
+该模式按对端均衡出站流量。每条绑定链路都可运行于不同的速率和双工设置，并且与其他 bonding 模式不同，无需特定的交换机配置。该模式的局限在于仅支持 MII 链路监控（即使配置了 ARP 监控也会被忽略），且入站流量不会进行负载均衡。入站流量将使用指定为 “primary” 接口的链路。
 
-#### Configuration example
+#### 配置示例 {#configuration-example}
 
-Let's assume that the router has two links - **ether1** max bandwidth is 10Mbps and **ether2** max bandwidth is 5Mbps. The first link has more bandwidth, so we set it as a primary link:
+假设路由器有两条链路：**ether1** 的最大带宽为 10Mbps，**ether2** 的最大带宽为 5Mbps。第一条链路带宽更大，因此将其设为主链路：
 
 ```ros
 /interface/bonding/add mode=balance-tlb slaves=ether1,ether2 primary=ether1
@@ -185,20 +179,20 @@ Let's assume that the router has two links - **ether1** max bandwidth is 10Mbps 
 
 ![](/img/b5887323292b3cec.webp)
 
-No additional configuration is required for the switch. The image above illustrates how balance-tlb mode works. As you can see the router can communicate to all the clients connected to the switch with a total bandwidth of both links (15Mbps). But as you already know, balance-tlb is not balancing incoming traffic. In our example, clients can communicate to the router with a total bandwidth of the primary link which is 10Mbps in our configuration.
+交换机无需额外配置。上图说明了 balance-tlb 模式的工作原理。可以看到，路由器可以与连接到交换机的所有客户端通信，总带宽为两条链路之和（15Mbps）。但需注意，balance-tlb 不会对入站流量进行负载均衡。在本示例中，客户端与路由器通信的总带宽为主链路的带宽，在本配置中为 10Mbps。
 
 ### balance-alb
 
-The mode is basically the same as balance-tlb but incoming IPv4 traffic is also balanced. The receive load balancing is achieved by ARP negotiation. The bonding driver intercepts locally generated ARP messages on their way out and overwrites the source hardware address with the unique address of one of the slaves in the bond such that different peers use different hardware addresses. Only MII link monitoring is supported (ARP link monitoring is ignored when configured). The additional downside of this mode is that it requires device driver capability to change MAC address. The mode is not compatible with the local-proxy-arp setting.
+该模式与 balance-tlb 基本相同，但还会对入站 IPv4 流量进行负载均衡。接收负载均衡通过 ARP 协商实现。bonding 驱动程序会在本地生成的 ARP 消息发出时将其截获，并用 bond 中某个 slave 接口的唯一地址覆盖源硬件地址，从而使不同对端使用不同的硬件地址。仅支持 MII 链路监控（配置后 ARP 链路监控会被忽略）。该模式的另一个缺点是，需要设备驱动程序具备更改 MAC 地址的能力。该模式与 local-proxy-arp 设置不兼容。
 
 ![](/img/177dba8c86cfc7f2.webp)  
 The image above illustrates how balance-alb mode works. Compared to balance-tlb mode, traffic from clients can also use the secondary link to communicate with the router.
 
-## Bonding monitoring
+## Bonding 监控 {#bonding-monitoring}
 
 ---
 
-For the `802.3ad` bonding mode, more detailed monitoring options are available.
+对于 `802.3ad` 绑定模式，可以使用更详细的监控选项。
 
 ```text
 /interface/bonding/monitor [find] 
@@ -211,7 +205,7 @@ For the `802.3ad` bonding mode, more detailed monitoring options are available.
     lacp-partner-system-id: B8:69:F4:44:55:66
 ```
 
-To monitor individual bonding ports, use a `monitor-slaves` command.
+要监控单个 bonding 端口，请使用 `monitor-slaves` 命令。
 
 ```text
 /interface/bonding/monitor-slaves bond1
@@ -221,6 +215,6 @@ Flags: A - active, P - partner
  AP port=ether5 key=17 flags="A-GSCD--" partner-sys-id=D4:CA:6D:12:06:65 partner-sys-priority=65535 partner-key=9 partner-flags="A-GSCD--" 
 ```
 
-## See also
+## 另请参阅 {#see-also}
 
 - [Configuration example - VLANs with bonds](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#configuration-example---vlans-with-bonds)

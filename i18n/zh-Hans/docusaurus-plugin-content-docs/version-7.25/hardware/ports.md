@@ -1,5 +1,5 @@
 ---
-title: "Ports"
+title: "端口"
 description: "本页介绍 MikroTik RouterOS 的端口配置选项，涵盖用于初始设置的串口和 USB 端口、3G 调制解调器连接、通过 RFC 2217 进行远程访问，以及波特率、流控制和停止位等详细的端口属性。"
 tags:
   - 'serial-port'
@@ -7,10 +7,11 @@ tags:
   - 'remote-access'
 source: https://manual.mikrotik.com/docs/7.25/hardware/ports
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "端口"
 ---
 
 ## 摘要 {#summary}

@@ -1,11 +1,12 @@
 ---
-title: "HTTPS post and Azure configuration"
+title: "HTTPS POST 和 Azure 配置"
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "HTTPS POST 和 Azure 配置"
 ---
 
 ### 简介 {#introduction}
@@ -74,9 +75,9 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
 
 #### 使用脚本进行 HTTPS POST {#https-post-with-a-script}
 
-HTTPS post can be achieved using the [fetch tool](/docs/system-information-and-utilities/fetch). In order to post the data from the Bluetooth tag (in our example, TG-BT5-XX) to Azure, we will be using the script. Script example is shown below.
+HTTPS POST 可通过 [fetch 工具](/docs/system-information-and-utilities/fetch) 实现。为了将蓝牙标签（本示例中为 TG-BT5-XX）的数据以 POST 方式发送到 Azure，需使用脚本。脚本示例如下。
 
-Every line that begins with a symbol `#` is instructional and it describes the parameter that is going to be configured below the line. Change the parameters within quotation marks `""` that would apply to your specific case.
+以符号 `#` 开头的每一行都是说明性内容，用于描述将在该行下方配置的参数。请修改引号 `""` 内适用于你具体情况的参数。
 
 ```ros
 ################################ Configuration ################################
@@ -209,36 +210,36 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :put ("[*] Done")
 ```
 
-1 script line should be taken into account:
+需要考虑 1 行脚本：
 
 ```ros
 /tool fetch http-method=post output=user http-header-field="authorization:{sas_token}" http-data=$message url="https://{iot_hub_name}.azure-devices.net/devices/{device_id}/messages/events\?api-version=2020-03-13"
 ```
 
-Change the `{sas_token}` in the HTTP header to the token that was generated in the SAS Token section.
+将 HTTP 头中的 `{sas_token}` 更改为在 SAS Token 部分生成的令牌。
 
-Change the `{iot_hub_name}` and `{device_id}` in the URL to the actual IoT Hub name and Device ID that were configured on the Azure portal.
+将 URL 中的 `{iot_hub_name}` 和 `{device_id}` 更改为在 Azure 门户上配置的实际 IoT Hub 名称和 Device ID。
 
-The rest of the script configuration depends on the overall requirements. The script explains which exact parameters are configured to be published.
+脚本配置的其余部分取决于整体需求。脚本中说明了配置为发布的具体参数。
 
-Navigate to System>Scripts, add a new script there, and paste the script that is shown above (name it, for example, script1).
+转到 System>Scripts，在其中新增脚本，并粘贴上方显示的脚本（例如命名为 script1）。
 
-To run the script, you can use the command line:
+要运行脚本，可以使用命令行：
 
 ```ros
 /system script run script1
 ```
 
-### Verification
+### 验证 {#verification}
 
-There are many different ways to view the received/published message on the Azure portal. Please check Azure tutorials on the options you have.
+在 Azure 门户中查看已接收/已发布消息有多种不同方式。请查阅 Azure 教程了解可用选项。
 
-We will be using the [Visual Studio Code](https://code.visualstudio.com/) program to verify the results.
+将使用 [Visual Studio Code](https://code.visualstudio.com/) 程序验证结果。
 
-Open your IoT Hub and start monitoring the endpoint (the device):
+打开 IoT Hub，开始监控端点（设备）：
 
 ![](/img/da7967098f77735b.webp)
 
-You can view published messages in the "OUTPUT" section as shown in the screenshot below. Just run the script and check the received message:
+如下方截图所示，你可以在“OUTPUT”部分查看已发布的消息。只需运行脚本并检查收到的消息：
 
 ![](/img/9f41852699b32df6.webp)

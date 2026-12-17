@@ -1,14 +1,15 @@
 ---
-title: "Grounding"
+title: "接地"
 description: "MikroTik RouterOS 设备的接地要求强调：应正确安装屏蔽电缆、避雷器，并使用 2.5-4 mm² 铜线和耐腐蚀连接器构建可靠的接地基础设施，包括 RouterBOARD 设备上的特定连接点。"
 tags:
   - 'grounding'
 source: https://manual.mikrotik.com/docs/7.25/hardware/grounding
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "接地"
 ---
 
 ## 简介 {#introduction}

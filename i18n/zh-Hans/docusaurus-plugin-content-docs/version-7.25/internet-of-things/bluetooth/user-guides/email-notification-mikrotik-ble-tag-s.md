@@ -1,96 +1,97 @@
 ---
-title: "Email notification on the MikroTik BLE tag's accelerometer triggers"
+title: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 ---
 
 ### 简介 {#introduction}
 
 本指南将简要分步演示：如何将 KNOT 设置为在检测到 [TG-BT5-IN](https://mikrotik.com/product/tg_bt5_in) 或 [TG-BT5-OUT](https://mikrotik.com/product/tg_bt5_out) 标签上报的“已触发”状态时，发送电子邮件通知。
 
-Both tags have a built-in accelerometer that is able to detect free-falling, wakeup/movement, and tilted states. When the tag is set up to broadcast [MikroTik format](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats) payloads and accelerometer triggers are enabled (using the MikroTik Beacon Manager app) → the tag will instantly broadcast an advertising payload/report whenever the trigger is going to be detected.
+两种标签均内置加速度计，可检测自由落体、唤醒/移动和倾斜状态。当标签设置为广播 [MikroTik 格式](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats)负载，并通过 MikroTik Beacon Manager 应用启用加速度计触发时 → 每当检测到触发条件，标签将立即发送广播负载/报告。
 
-For [iOS](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices), the trigger setting looks like this (in a disabled state/default settings):
+对于 [iOS](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices)，触发设置如下所示（处于禁用状态/默认设置）：
 
 ![](/img/bc61dd8531591e00.webp)
 
-For [Android](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices), the trigger setting looks like this (in a disabled state/default settings):
+对于 [Android](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices)，触发设置如下所示（处于禁用状态/默认设置）：
 
 ![](/img/afeda0f2e01597f6.webp)
 
-To active trigger detection, just enable the corresponding "checkbox".
+要激活触发检测，只需启用相应的“checkbox”。
 
-After the Bluetooth payload is broadcasted by the tag →  the payload's 21st octet will indicate which exact trigger was detected. You can view the payloads under the **IoT>Bluetooth>Advertisng reports** tab:
+标签广播 Bluetooth 载荷后 → 载荷的第 21 个八位组将指示检测到的具体触发类型。可在 **IoT>Bluetooth>Advertisng reports** 选项卡下查看载荷：
 
 ![](/img/5e0d840a80057596.webp)
 
-As per the screenshot above, the 21st octet is "04", which indicates, that the payload was sent when a freefalling condition was detected by the tag (these payloads were broadcasted when we "accidentally" dropped or threw the tag).
+如上图所示，第 21 个八位组为“04”，表示该载荷是在标签检测到自由落体状态时发送的（这些载荷是在我们“不小心”掉落或抛出标签时广播的）。
 
-Once everything is configured the following is going to happen:
+完成全部配置后，将发生以下情况：
 
-- The KNOT will run a script on a schedule.
-- The script will "read/scan" the payloads that are shown in the **IoT>Bluetooth>Advertising reports** tab.
-- If the stored/captured payload's 21st octet value equals to any "triggered" value → email notification is going to be sent.
+- KNOT 将按计划运行脚本。
+- 该脚本将“读取/扫描” **IoT>Bluetooth>Advertising reports** 标签页中显示的负载。
+- 如果存储/捕获的负载的第 21 个八位字节值等于任一“触发”值 → 将发送电子邮件通知。
 
-In other words, when the KNOT scans through the payloads and finds one where the 21st octet indicates that the trigger was activated → you will get an email notification that the trigger was detected.
+换言之，当 KNOT 扫描各负载并找到某个负载的第 21 个八位字节表明触发器已激活时 → 你将收到一封电子邮件通知，告知检测到该触发器。
 
-### TG-BT5 tag configuration
+### TG-BT5 标签配置 {#tg-bt5-tag-configuration}
 
-In this specific example, we need to set up our tags to work in the **MikroTik format**. In the MikroTik format, the 21st octet of each payload will indicate the reason it was triggered.
+在此示例中，我们需要将标签设置为在 **MikroTik 格式** 下工作。在 MikroTik 格式中，每个负载的第 21 个八位字节将指示其被触发的原因。
 
-You can find a manual on how to enable the triggers by following the [iOS](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices) and/or [Android](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices) guides (**"Advertisement"/Beacon settings** sections).
+启用触发器的说明请参阅 [iOS](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices) 和/或 [Android](/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices) 指南（**“Advertisement”/Beacon 设置**章节）。
 
-To easier "activate" the trigger, we can also alter the trigger's settings as per the iOS and/or Android guides (**Free Fall Threshold and Duration** sections). For the purpose of the test and to, basically, just "trigger" the detection much faster, we can change the "**Free Fall Duration**" parameter to "0" seconds (this will make sure that any acceleration that is within the threshold on all axis will be instantly detected as a "freefalling" event).
+为更轻松地“激活”触发器，还可按照 iOS 和/或 Android 指南（**Free Fall Threshold and Duration** 部分）修改触发器的设置。为便于测试，并更快地“触发”检测，可将 **Free Fall Duration** 参数改为“0”秒（这样可确保，任何在所有轴上均处于阈值内的加速度都会被立即检测为“freefalling”事件）。
 
 ### RouterOS configuration
 
 :::info
-**iot** package is required. You can get it from our download page - under "Extra packages".
+需要 **iot** 软件包。可从下载页面的“Extra packages”中获取。
 :::
-The configuration can be completed in 4 steps:
+配置可通过 4 个步骤完成：
 
-- enable scanner (and, preferably, confirm that the tag is broadcasting payloads when the trigger is detected);
-- set up an email server;
-- import the script (and alter a few script lines depending on the requirement);
-- set up the scheduler.
+- 启用扫描器（最好在检测到触发器时确认标签正在广播数据负载）；
+- 设置电子邮件服务器；
+- 导入脚本（并根据需求修改少量脚本行）；
+- 设置计划任务。
 
-#### Bluetooth Scanner
+#### 蓝牙扫描器 {#bluetooth-scanner}
 
-Go to the [IoT>Bluetooth>Scanners](/docs/internet-of-things/bluetooth) tab and make sure that it is enabled:
+前往 [IoT>Bluetooth>Scanners](/docs/internet-of-things/bluetooth) 选项卡，并确认其已启用：
 
 ![](/img/0f166b184bb52a00.webp)
 
-Go to the **Advertising reports** tab and filter the list using the MAC address filtering option (you can find the MAC address of the MikroTik tag printed on the label on the tag itself).
+前往 **Advertising reports** 选项卡，使用 MAC 地址过滤选项筛选列表（MikroTik 标签的 MAC 地址印在标签本身的铭牌上）。
 
-Try to "trigger" the configured detection and confirm it by checking the 21 octet's value.
+尝试“触发”已配置的检测，并通过检查第 21 个八位字节的值来确认。
 
-In our example, we configured the "freefalling" detection for our tag and we **dropped it**. We got reports from the tag indicating the "falling" state (21st octet = **04**):
+在示例中，我们为标签配置了“freefalling”检测，然后**将其掉落**。我们从标签收到了指示“falling”状态的上报（第 21 个八位字节 = **04**）：
 
 ![](/img/d60ecc0f246ac416.webp)
 
-We have confirmed, that the tag is reporting the trigger properly.
+已确认标签能够正确上报该触发。
 
 #### Email
 
-Navigate to the [Tools>Email](/docs/system-information-and-utilities/e-mail) section and set up an email server of your choice.
+导航到 [Tools>Email](/docs/system-information-and-utilities/e-mail) 部分，并设置一个您选择的电子邮件服务器。
 
-We will be using shown **GMAIL** example in this guide.
+本指南将使用所示的 **GMAIL** 示例。
 
 ![](/img/b0b11d0862735ec3.webp)
 
-Try sending a test email to make sure that it is set up correctly.
+尝试发送一封测试电子邮件，以确保配置正确。
 
 #### Scripts
 
 ##### Option (a)
 
-Navigate to [System>Scripts](/docs/developer-guides/scripting) menu and add a new script there.
+转到 [System>Scripts](/docs/developer-guides/scripting) 菜单，并在其中添加一个新脚本。
 
-You can copy the script below. Copy the script below into a "notepad" and copy it again into the script "**Source:**" field.
+你可以复制下面的脚本。将下面的脚本复制到“记事本”中，然后再复制到脚本的“**Source:**”字段中。
 
 ```ros
 ## Input MAC address of the tag within ""
@@ -201,27 +202,27 @@ $messageS
 :if ($21st="not00") do={/tool e-mail send to=$emailaddress subject="$emailsubject" body="$message"} else={:put "21st octet does not have triggers detected!"}
 ```
 
-The following 3 lines need to be taken into account:
+需要注意以下 3 行：
 
 ```
 :local addressRegex "2C:C8:1B:E2:15:29"
 ```
 
-line, where we input the MAC address of the tag that you wish to monitor;
+该行用于输入你要监控的标签的 MAC 地址；
 
 ```
 :local emailsubject "RouterOS report!"
 ```
 
-line, where you can alter the subject for the email;
+该行用于修改电子邮件的主题；
 
 ```
 :local emailaddress "YOUR_EMAIL@gmail.com"
 ```
 
-the email address line, where you need to input the email address. To where do you want to send the report.
+电子邮件地址行，在此处输入电子邮件地址。即报告要发送到的位置。
 
-You can also change the structure of the e-mail message using the lines:
+也可以使用以下行更改电子邮件正文的结构：
 
 ```ros
 #Message structure:
@@ -234,24 +235,24 @@ $messageS
 --trigger(s) reported by the tag!"
 ```
 
-Name the script however you like, for example, **triggernotification**. Click on **Apply** and **OK**.
+脚本名称可任意指定，例如 **triggernotification**。点击 **Apply** 和 **OK**。
 
 :::info
-AdditionallyIn this example, we are specifically showcasing an e-mail notification scenario. **But!** in case you want to use other methods for sending a notification, you can just alter the line below:
+另外，本示例专门演示电子邮件通知场景。**但是！** 如果希望使用其他方式发送通知，只需修改下面这一行：
 
 ```
 :if ($21st="not00") do={/tool e-mail send to=$emailaddress subject="$emailsubject" body="$message"}
 ```
 
-You can change the `do={/tool e-mail...` part of the line to, for example, `do={/tool fetch...` or `do={/iot mqtt publish...`. That way, you can send out an HTTP post or MQTT publish message instead.
+可以将该行中的 `do={/tool e-mail...` 部分改为，例如，`do={/tool fetch...` 或 `do={/iot mqtt publish...`。这样，就可以改为发送 HTTP POST 请求或 MQTT 发布消息。
 
-If you would like to get a phone notification when the trigger is detected, you can also utilize IFTTT services (HTTP post to IFTTT webhook) as described in our other guide over [here](/docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag).
+如果希望在检测到触发器时收到手机通知，还可以使用 IFTTT 服务（向 IFTTT webhook 发送 HTTP POST 请求），具体方法请参阅我们在[此处](/docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag)提供的另一篇指南。
 :::
-You can run the script manually via the command "**/system script run triggernotification**" or by clicking on the "**Run Script**" button under the **Script List** section.
+可以通过命令“**/system script run triggernotification**”手动运行脚本，也可以在 **Script List** 部分下点击“**Run Script**”按钮。
 
-You should make sure that the e-mail notification was received after manually initiating the script.
+手动启动脚本后，应确认已收到电子邮件通知。
 
-When script **(a)** is initiated, RouterOS is going to check every received/stored Bluetooth payload, and if any trigger is found in the payload's list → an e-mail message is structured and sent. This e-mail message will simply indicate which triggers were detected in the list with no additional information.
+启动脚本 **(a)** 时，RouterOS 会检查每个已接收/已存储的 Bluetooth 有效载荷，如果在该有效载荷的列表中发现任何触发器 → 就会构建并发送一封电子邮件。该电子邮件只会指出列表中检测到了哪些触发器，不包含其他信息。
 
 ##### Option (b)
 
@@ -372,27 +373,27 @@ When script **(a)** is initiated, RouterOS is going to check every received/stor
 :if ($21st="not00") do={/tool e-mail send to=$emailaddress subject="$emailsubject" body="$triggerlist"} else={:put "21st octet does not have triggers detected!"}
 ```
 
-When script **(b)** is initiated, RouterOS is going to check every received/stored Bluetooth payload, and if any trigger is found in the payload's list → an e-mail message is structured and sent. This e-mail message will have a bit more detailed information, compared to script **(a)**. The message, in this case, will indicate each payload's reception time.
+启动脚本 **(b)** 时，RouterOS 会检查每个已接收/已存储的 Bluetooth 有效载荷，如果在该有效载荷的列表中发现任何触发器 → 就会构建并发送一封电子邮件。与脚本 **(a)** 相比，该电子邮件包含的信息会更详细一些。在这种情况下，邮件会指出每个有效载荷的接收时间。
 
-#### Scheduler
+#### 调度器 {#scheduler}
 
-To automate the process add a new scheduler under the **System>Scheduler** tab:
+要自动化该流程，请在 **System>Scheduler** 选项卡下新增一个 scheduler：
 
 ![](/img/46ba140217f063f1.webp)
 
-Type in "**/system script run triggernotification**" under the "**On Event:**" field and set up an **interval** with which you wish to run the script to check/scan advertising reports (to, for example, 10 seconds).
+在“**On Event:**”字段中输入“**/system script run triggernotification**”，并设置运行该脚本以检查/扫描广播报告的 **interval**（例如 10 秒）。
 
-Click on **Apply** and **OK**.
+单击 **Apply** 和 **OK**。
 
-#### Result verification
+#### 结果验证 {#result-verification}
 
-1) Confirm that the tag broadcasts advertising reports and that the tag's triggers get detected:
+1) 确认标签会广播广播报告，并且标签的触发器会被检测到：
 
 ![](/img/d60ecc0f246ac416.webp)
 
-1) Confirm that your email server is set up correctly and that you are able to send emails from the KNOT (RouterOS).
+1) 确认电子邮件服务器已正确配置，并且能够从 KNOT（RouterOS）发送电子邮件。
 
-2) After you manually run the script or apply a scheduler to the script, an email notification should go through, like so:
+2) 手动运行脚本或将调度器应用到脚本后，电子邮件通知应能发送成功，如下所示：
 
      Script **(a)**:
 

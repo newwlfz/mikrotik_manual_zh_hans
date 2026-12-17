@@ -2,7 +2,7 @@
 title: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T04:43:22.074Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -34,7 +34,7 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 
 读取到的温度为 0x**1950**（十六进制） → **6480**（十进制）。要得到实际温度值，请将结果除以 256 → 6480/256=**25.31 C**。
 
-Negative temperature:
+负温度：
 
 读取到的温度为 0x**FE80**（十六进制）。请注意，此处使用的是**二进制补码格式** → **-384**（有符号二进制补码的十进制值）。要得到实际温度值，请将结果除以 256 → -384/256=**-1.5 C**。
 

@@ -1,14 +1,15 @@
 ---
-title: "Failover (WAN Backup)"
+title: "故障转移（WAN 备份）"
 description: "本页介绍如何在 MikroTik RouterOS 中使用递归路由为 WAN 连接配置故障切换，并详细说明基础监控配置与改进监控配置的设置步骤，以实现可靠的链路切换。"
 tags:
   - 'failover'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/load-balancing/failover-wan-backup
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "故障转移（WAN 备份）"
 ---
 
 ## 简介 {#introduction}

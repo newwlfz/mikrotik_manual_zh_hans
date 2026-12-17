@@ -1,5 +1,5 @@
 ---
-title: "Load Balancing"
+title: "负载均衡"
 description: "MikroTik RouterOS 中的网络负载均衡无需动态路由，即可在多条链路上分配流量，并支持按连接或按数据包的方式。文档中包含故障转移配置等设置示例，以及使用防火墙 Mangle、bonding、OSPF 和 ECMP 对负载均衡技术进行比较的内容。"
 tags:
   - 'load-balancing'
@@ -7,10 +7,11 @@ tags:
   - 'bonding'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/load-balancing
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "负载均衡"
 ---
 
 - [Failover (WAN Backup)](/docs/high-availability-solutions/load-balancing/failover-wan-backup)

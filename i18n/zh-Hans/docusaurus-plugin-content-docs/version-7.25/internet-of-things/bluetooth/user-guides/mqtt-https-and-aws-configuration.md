@@ -3,33 +3,33 @@ title: "MQTT/HTTPS and AWS configuration"
 description: 'Forward MikroTik Bluetooth tag data to Amazon AWS using MQTT over HTTPS, covering AWS account setup, certificates, and broker configuration.'
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
 ### 简介 {#introduction}
 
 可用于监控 Bluetooth 标签广播信息的选项之一是云系统，例如 AWS（Amazon WEB Services）。本文将展示如何配置 AWS 和 RouterOS，以使用 MQTT 和 HTTPS 协议发布数据。在此场景中，RouterOS 将充当网关，并将 BLEtag 广播的数据发布到云（AWS）。在此场景中，AWS 将充当 MQTT 代理和 MQTT 订阅者（服务器，数据将在其中发布/显示）。
 
-Before we proceed with the settings, you need to create an account in the AWS system. You can find more information on how to do that following this [link](https://repost.aws/knowledge-center/create-and-activate-aws-account).
+在开始配置之前，需先在 AWS 系统中创建账户。有关如何创建账户的详细信息，请参阅此[链接](https://repost.aws/knowledge-center/create-and-activate-aws-account)。
 
-After you have created an account, make sure that the payment card validates under **Your_Username>My account**, or else the account will not be active.
+创建账户后，请确保支付卡已在 **Your_Username>My account** 下通过验证，否则账户将无法激活。
 
-Go to **Services>Internet of Things>IoT Core**.
+前往 **Services>Internet of Things>IoT Core**。
 
-In the **Test** section, you can use a build-in MQTT test client so you can test publishing and subscribe to topics. You have **Subscribe to a topic** and **Publish to a topic** tabs which allows you to check both processes. MQTT test client section can also display HTTPS posts.
+在 **Test** 部分，您可以使用内置的 MQTT 测试客户端来测试主题的发布和订阅。其中提供 **Subscribe to a topic** 和 **Publish to a topic** 两个选项卡，可用于检查这两个过程。MQTT 测试客户端部分还可以显示 HTTPS 发布内容。
 
 ### AWS IoT configuration
 
 :::info
-Configuration shown in this section is meant for MQTT publish/subscribe scenario but you can also test HTTPS posting using the same AWS settings.
+本节所示的配置适用于 MQTT 发布/订阅场景，但您也可以使用相同的 AWS 设置测试 HTTPS 发布。
 :::
 
 #### Things
 
-Step 1: Navigate to **Manage>Things**. This is the menu where configuration begins (Things menu is the representation of a device or logical entity).
+步骤 1：转到 **Manage>Things**。这是开始配置的菜单（Things 菜单表示设备或逻辑实体）。
 
 **
 
@@ -37,19 +37,19 @@ Step 1: Navigate to **Manage>Things**. This is the menu where configuration begi
 
 **
 
-Press **Create>Create a single thing>**choose a name**>Next>Create certificate.**
+点击 **Create>Create a single thing>**选择名称**>Next>Create certificate.**
 
-Step 2: Download "AmazonRootCA1.pem" certificate (Root CA for AWS), "xxxx.cert.pem" certificate (a certificate for the "thing") and "xxxx.private.key" key (a private key) - the "xxxx"part is unique for each newly created certificate.
+步骤 2：下载 "AmazonRootCA1.pem" 证书（AWS 的根 CA）、"xxxx.cert.pem" 证书（"thing" 的证书）和 "xxxx.private.key" 密钥（私钥）——其中 "xxxx" 部分对每个新创建的证书都是唯一的。
 
 ![](/img/7b7c0c910ab10e9d.webp)
 
-Step 3: You have an option to either finish the setting (by choosing **Done**) or set up a policy (by choosing **Attach a policy**). You need to add policies to the created "thing" but if you are doing it with a fresh account, you might not have any policies to choose from. Do not worry, you can create them manually later.
+步骤 3：你可以选择完成设置（选择 **Done**），也可以配置策略（选择 **Attach a policy**）。你需要为创建的 "thing" 添加策略，但如果你使用的是新账户，可能没有任何策略可供选择。不用担心，你可以稍后手动创建。
 
-There are two other menus that are important - **Secure>Certificates** and **Secure>Policies**.
+另外还有两个重要的菜单：**Secure>Certificates** 和 **Secure>Policies**。
 
-#### Certificates
+#### 证书 {#certificates}
 
-In the **Certificates** menu, you can create certificates, activate them and attach them to policies. The "Things" configuration should have already created the certificate. Just make sure that the certificate is "activated". To do that, select the certificate, click on "**Actions**" and click "**Activate**".
+在 **Certificates** 菜单中，可以创建证书、激活证书并将其附加到策略。“Things” 配置应已创建该证书。只需确保证书处于“activated”状态。为此，选择该证书，点击“**Actions**”，然后点击“**Activate**”。
 
 ![](/img/0ca286e97be93851.webp)
 
@@ -57,80 +57,80 @@ In the **Certificates** menu, you can create certificates, activate them and att
 
 ![](/img/61c2acd5a1f96b13.webp)
 
-Step 1: Create a new policy. Click on "**Create**" and type in the name for the policy. In the "**Create a policy**" tab you have an option to set up "actions". We will be using 4 actions in this example (`iot:Publish`, `iot:Receive`, `iot:Subscribe` and `iot:Connect`). You can find more information on policies with examples following the [link](https://docs.aws.amazon.com/iot/latest/developerguide/example-iot-policies.html).
+步骤 1：创建新策略。点击“**Create**”，然后输入策略名称。在“**Create a policy**”选项卡中，可以选择设置“actions”。本示例将使用 4 个操作（`iot:Publish`、`iot:Receive`、`iot:Subscribe` 和 `iot:Connect`）。有关策略的更多信息及示例，请参阅[链接](https://docs.aws.amazon.com/iot/latest/developerguide/example-iot-policies.html)。
 
-Step 2: Navigate to the "**Add statements**" section. In the "**Action**" field, choose **iot:Publish** and **iot:Receive** actions and separate them with a comma ",". In the "**Resource ARN**" field replace the text "`replaceWithATopic`" with an actual relevant topic (for example "`my/test/topic`"). In the "**Effect**" checkbox mark "**Allow**".
+步骤 2：转到“**Add statements**”部分。在“**Action**”字段中，选择 **iot:Publish** 和 **iot:Receive** 操作，并用逗号“,”分隔。在“**Resource ARN**”字段中，将文本“`replaceWithATopic`”替换为实际相关的主题（例如“`my/test/topic`”）。在“**Effect**”复选框中，勾选“**Allow**”。
 
 ![](/img/a0cdd99f9c91876a.webp)
 
-Step 3: Add a new statement by clicking "**Add statement**". Add an action to the statement by choosing **iot:Subscribe** and replace the text in the "**Resource ARN**" field "`replaceWithATopicFilter`" with an actual relevant topic (for example "`my/test/topic`"). In the "**Effect**" checkbox mark "**Allow**".
+步骤 3：单击“**Add statement**”添加新语句。通过选择 **iot:Subscribe** 为语句添加操作，并将“**Resource ARN**”字段中的文本“`replaceWithATopicFilter`”替换为实际相关的主题（例如“`my/test/topic`”）。在“**Effect**”复选框中勾选“**Allow**”。
 
 ![](/img/5c54b0d50ae0f057.webp)
 
-Step 4: Add the last statement and setup **iot:Connect** action. Change only the "`replaceWithAClientId`" part with a proper client-id (for example "`test-client`") and mark the "**Allow**" checkbox. To finish the setup, click "**Create**".
+步骤 4：添加最后一条语句并设置 **iot:Connect** 操作。仅将“`replaceWithAClientId`”部分更改为合适的 client-id（例如“`test-client`”），然后勾选“**Allow**”复选框。要完成设置，请单击“**Create**”。
 
-Step 5: You need to attach the certificate to the newly created policy. In order to do that, go to **Secure>Certificates**, select the certificate, click on "**Actions**" and "**Attach policy**".
+步骤 5：需要将证书附加到新建的策略。为此，请转到 **Secure>Certificates**，选择该证书，依次单击“**Actions**”和“**Attach policy**”。
 
 ![](/img/b72f51a124767122.webp)
 
-Select the policy and click "**Attach**".
+选择该策略，然后单击“**Attach**”。
 
 ![](/img/3585aca6bc3b85d9.webp)
 
-And with that, the AWS settings are done.
+至此，AWS 设置已完成。
 
 #### Endpoint Address (Broker's address)
 
-You can find the **Endpoint** address in the "**Settings**" section (Settings>Device data endpoint). This address should be configured as the broker's IP/FQDN address in the RouterOS settings.
+可在“**Settings**”部分（Settings>Device data endpoint）找到 **Endpoint** 地址。应在 RouterOS 设置中将该地址配置为消息代理的 IP/FQDN 地址。
 
 ![](/img/c88cf0d50ff1a63b.webp)
 
 ### RouterOS configuration
 
 :::info
-In order to configure MQTT, make sure that **iot** package is installed beforehand.
+配置 MQTT 之前，请确保已预先安装 **iot** 软件包。
 :::
-In our example, we are using [KNOT](https://mikrotik.com/product/knot) as a gateway and a script (created specifically for the KNOT) to publish the data. In your specific application scenario, you can use any RouterOS device (with iot package installed) to post any data that you need.
+在本示例中，使用 [KNOT](https://mikrotik.com/product/knot) 作为网关，并使用一个（专为 KNOT 创建的）脚本来发布数据。在您的具体应用场景中，可使用任意 RouterOS 设备（已安装 iot 软件包）发布所需的数据。
 
-#### Certificates
+#### 证书 {#certificates-1}
 
-Since AWS uses an SSL connection, we will require previously downloaded certificates and the key.
+由于 AWS 使用 SSL 连接，因此需要用到此前下载的证书和密钥。
 
-Go to the "Files" menu and add to the "File list" *AmazonRootCA1.pem*, *xxxx.cert.pem.crt* and *xxxx.private.pem.crt*.
+转到“Files”菜单，并将 *AmazonRootCA1.pem*、*xxxx.cert.pem.crt* 和 *xxxx.private.pem.crt* 添加到“File list”。
 
 ![](/img/3d82fd90f15721b1.webp)
 
-Go to System>Certificates and import all 3 files (via the "Import" button - one by one):
+转到 System>Certificates 并导入全部 3 个文件（通过“Import”按钮，逐个导入）：
 
 ![](/img/4cfb83ec34cf5d94.webp)
 
-Make sure that both certificates are trusted (T) and that "xxxx.certificate.pem.crt" is with a private key (K).
+请确保两个证书均受信任（T），并且“xxxx.certificate.pem.crt”带有私钥（K）。
 
 #### MQTT Broker
 
-Navigate to IoT>MQTT and add a new broker ("+" button).
+转到 IoT>MQTT 并添加新的 broker（“+”按钮）。
 
 ![](/img/35928a714e886639.webp)
 
-Name the broker in the "Name" field (for example, **AWS**).
+在“Name”字段中为 Broker 命名（例如 **AWS**）。
 
-Type in/paste AWS address into the "Address" field (you can find it in the AWS settings "**Settings>Device data endpoint**" - **Endpoint address**).
+在“Address”字段中输入/粘贴 AWS 地址（可在 AWS 设置的“**Settings>Device data endpoint**” - **Endpoint address** 中找到）。
 
-Configure the port used by the broker in the "Port" field and enable SSL via SSL checkbox (AWS, in this case, uses **8883** and, since we use certificates, it requires to **enable SSL**).
+在“Port”字段中配置 Broker 使用的端口，并通过 SSL 复选框启用 SSL（此场景中 AWS 使用 **8883**，且由于使用证书，因此需要**启用 SSL**）。
 
-"Username" and "Password" fields are not required in this scenario (depends on the broker's configuration - skip both fields).
+此场景中不需要“Username”和“Password”字段（取决于 Broker 的配置 - 跳过这两个字段）。
 
-Set up a client-id in the "Client Id" field (it is the ID that was configured in the AWS policies - in this example, **`test-client`**).
+在“Client Id”字段中设置 client-id（即已在 AWS 策略中配置的 ID，本示例中为 **`test-client`**）。
 
-Since SSL is used, the certificate must be selected in the "Certificate" field (select ***xxxx.certificate.pem.crt***).
+由于使用 SSL，必须在“Certificate”字段中选择证书（选择 ***xxxx.certificate.pem.crt***）。
 
-Click on "Apply" and "OK" to finish setting up the broker.
+单击“Apply”和“OK”，完成 broker 的设置。
 
-#### MQTT Publish with a script
+#### 使用脚本发布 MQTT {#mqtt-publish-with-a-script}
 
-In order to publish data from the Bluetooth tag (in our example, TG-BT5-IN) to AWS, we will be using the script. Script example is shown below.
+为了将 Bluetooth 标签（本示例中为 TG-BT5-IN）的数据发布到 AWS，将使用脚本。脚本示例如下。
 
-Every line that begins with a symbol `#` is instructional and it describes the parameter that is going to be configured below the line. Change the parameters within quotation marks `""` that would apply to your specific case.
+以符号 `#` 开头的每一行都是说明性内容，用于描述将在该行下方配置的参数。请修改引号 `""` 内适用于你具体情况的参数。
 
 ```ros
 ## Required packages: iot
@@ -273,31 +273,31 @@ Every line that begins with a symbol `#` is instructional and it describes the p
 :put ("[*] Done")
 ```
 
-2 script lines should be taken into account.
+需要考虑 2 行脚本。
 
 ```
 :local broker "AWS"
 ```
 
-line, where you should specify the broker's name within the quotation marks `""` (in our example, **AWS**).
+该行需要在引号 `""` 内指定 broker 名称（在本示例中为 **AWS**）。
 
 ```
 :local topic "my/test/topic"
 ```
 
-line, where you should specify the correct topic within the quotation marks `""`. The topic is configured in AWS policies (in our example, **my/test/topic**).
+该行需要在引号 `""` 内指定正确的 topic。topic 在 AWS 策略中配置（在本示例中为 **my/test/topic**）。
 
-The rest of the script configuration depends on the overall requirements. The script explains which exact parameters are configured to be published.
+脚本配置的其余部分取决于整体需求。脚本中说明了配置为发布的具体参数。
 
-Navigate to System>Scripts, add a new script there, and paste the script that is shown above (name it, for example, script1).
+转到 System>Scripts，在其中新增脚本，并粘贴上方显示的脚本（例如命名为 script1）。
 
-To run the script, you can use the command line:
+要运行脚本，可以使用命令行：
 
 ```
 /system script run script1
 ```
 
-#### HTTPS post with a script
+#### 使用脚本进行 HTTPS POST {#https-post-with-a-script}
 
 Another protocol that can be used to post the data from the gateway to the cloud is - HTTPS. This can be achieved using the [fetch tool](/docs/system-information-and-utilities/fetch). Until 7.1beta6 RouterOS version, fetch did not have an option to select a client certificate for the authentication (meaning HTTPS posting with client certificate was not supported) and in 7.1beta6 a new feature was added that enables this setting/support. HTTPS post examples using CURL and Python (as well as other useful information) are shown in the [AWS HTTPS manual](https://docs.aws.amazon.com/iot/latest/developerguide/http.html).
 

@@ -1,7 +1,9 @@
 {
  "schema": 3,
  "note": "Units the model returned unchanged: technical notation, grammar, identifiers and proper-noun titles. The planner never queues them again; config/force-translate.yml overrides a block lock.",
- "blocks": [],
+ "blocks": [
+  ":::info [KNOT](LINK)、[KNOT Embedded LTE4](LINK) 和 [RBM33G](LINK) 支持 GPIO 功能。 - [KNOT 引脚定义见此处](LINK)。 - [KNOT Embedded LTE 4 引脚定义见此处。](LINK) - [RBM33G 引脚定义见此处](LINK)。 :::"
+ ],
  "titles": [
   {
    "key": "802.11 a/b/g/n",

@@ -1,16 +1,16 @@
 ---
 title: "RouterBOARD"
-description: 'This page documents the `/system/routerboard` menu in MikroTik RouterOS, providing hardware and firmware information such as model, serial number, and current/upgrade firmware versions. It includes upgrade instructions for RouterBOOT firmware and settings to configure boot behavior at the hardware level.'
+description: "本页介绍 MikroTik RouterOS 中的 `/system/routerboard` 菜单，提供型号、序列号以及当前固件和可升级固件版本等硬件与固件信息。页面还包含 RouterBOOT 固件升级说明，以及在硬件层面配置启动行为的设置。"
 tags:
   - 'routerboard'
   - 'firmware-upgrades'
   - 'settings'
 source: https://manual.mikrotik.com/docs/7.25/hardware/routerboard
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
 在 RouterBOARD 设备上，可通过 `/system/routerboard` 菜单查看基本的硬件和固件信息。
@@ -28,17 +28,17 @@ translation_source: "tm"
   upgrade-firmware: 7.22.2                          
 ```
 
-Detailed description of each parameter can be found in [CLI reference](/docs/hardware/routerboard).
+每个参数的详细说明请参阅 [CLI 参考](/docs/hardware/routerboard)。
 
 ## Upgrading RouterBOOT
 
-RouterBOOT upgrades typically include minor improvements to overall RouterBOARD operation. You should keep the firmware up to date.
+RouterBOOT 升级通常包含对 RouterBOARD 整体运行的细微改进。请保持固件为最新版本。
 
-To check whether an upgrade is available, compare the **current-firmware** and **upgrade-firmware** values under `/system/routerboard`. If **upgrade-firmware** shows a higher version than **current-firmware**, a newer version is ready to be applied.
+如需检查是否有可用升级，请比较 `/system/routerboard` 下的 **current-firmware** 和 **upgrade-firmware** 值。如果 **upgrade-firmware** 显示的版本高于 **current-firmware**，则说明有较新版本可供应用。
 
-### Upgrade Steps
+### 升级步骤 {#upgrade-steps}
 
-1. Run the upgrade command:
+1. 运行升级命令：
 
    ```ros
    [admin@mikrotik] /system/routerboard> upgrade
@@ -47,29 +47,29 @@ To check whether an upgrade is available, compare the **current-firmware** and *
    echo: system,info,critical Firmware upgraded successfully, please reboot for changes to take effect!
    ```
 
-2. When prompted, enter **y** to confirm.
+2. 出现提示时，输入 **y** 以确认。
 
-3. Reboot the device to apply the changes:
+3. 重启设备以应用更改：
 
    ```ros
    /system/reboot
    ```
 
-After the reboot, verify that **current-firmware** matches **upgrade-firmware**. Matching values confirm the upgrade applied successfully.
+重启后，验证 **current-firmware** 是否与 **upgrade-firmware** 匹配。两者值一致即表示升级已成功应用。
 
-## Preboot Etherboot
+## 预启动 Etherboot {#preboot-etherboot}
 
-Preboot etherboot instructs a RouterOS device to search for a Netinstall server on every boot for a specified amount of time, before starting the regular boot process (for example, RouterOS).
+Preboot etherboot 指示 RouterOS 设备在每次启动时，先花费指定时间搜索 Netinstall 服务器，然后再进入常规启动流程（例如 RouterOS）。
 
-By default, Etherboot accepts addresses from any BOOTP/DHCP server, but it is possible to lock preboot-etherboot process to aspecific Netinstall server with a specific IP address with [`preboot-etherboot-server`](/docs/cli-reference/system/routerboard/settings#preboot-etherboot-server) parameter.
+默认情况下，Etherboot 接受来自任意 BOOTP/DHCP 服务器的地址；不过，可以通过 [`preboot-etherboot-server`](/docs/cli-reference/system/routerboard/settings#preboot-etherboot-server) 参数，将 preboot-etherboot 过程锁定到具有特定 IP 地址的特定 Netinstall 服务器。
 
-When both options are enabled, you can reinstall the device remotely without accessing RouterOS or pressing the reset button.
+启用这两个选项后，无需访问 RouterOS 或按下复位按钮，即可远程重新安装设备。
 
-For example:
-1. Power cycle the RouterOS device (for example, with a PoE switch or power controller).
-2. The device attempts Etherboot and connects to the Netinstall server.
-3. After installation, disable the Netinstall server.
-4. Power cycle the device again to complete the process.
+例如：
+1. 对 RouterOS 设备断电重启（例如，使用 PoE 交换机或电源控制器）。
+2. 设备会尝试 Etherboot 并连接到 Netinstall 服务器。
+3. 安装完成后，禁用 Netinstall 服务器。
+4. 再次对设备断电重启，以完成该过程。
 
 Run:
 
@@ -77,45 +77,45 @@ Run:
 /system/routerboard/settings/set preboot-etherboot=9s preboot-etherboot-server=10.10.10.100
 ```
 
-On every reboot or power cycle, the device attempts to receive an IP address from the Netinstall server with the IP address **10.10.10.100** for **9 seconds**. If no such server is available, the device continues with the normal boot process.
+每次重启或断电重启时，设备都会尝试从 IP 地址为 **10.10.10.100** 的 Netinstall 服务器获取 IP 地址，持续 **9 秒**。如果该服务器不可用，设备将继续正常启动过程。
 
 :::warning
-If `preboot-etherboot-server` is not specified, the device accepts an IP address from any Netinstall server and enters Etherboot mode, waiting for a reinstall process. DHCP servers are used only if the RouterBOOT `boot-protocol` is set to **dhcp** (the default is **bootp**).
+如果未指定 `preboot-etherboot-server`，设备会接受来自任意 Netinstall 服务器的 IP 地址，并进入 Etherboot 模式，等待重新安装过程。仅当 RouterBOOT 的 `boot-protocol` 设置为 **dhcp** 时才会使用 DHCP Server（默认值为 **bootp**）。
 :::
 
-RouterOS reinstallation does not affect BIOS settings. If preboot-etherboot is enabled, the device continues to attempt Etherboot on every boot.
+重新安装 RouterOS 不会影响 BIOS 设置。如果启用了 preboot-etherboot，设备会在每次启动时继续尝试 Etherboot。
 
-To prevent unintended Etherboot activation without accessing RouterOS, disable any attached Netinstall or DHCP server.
+无需访问 RouterOS 即可防止 Etherboot 意外激活：请禁用任何已连接的 Netinstall 或 DHCP Server。
 
 ## Protected RouterBOOT
 
-The Protected RouterBOOT setting protects a RouterOS device from physical access by disabling Etherboot and restricting access to the bootloader.
+Protected RouterBOOT 设置通过禁用 Etherboot 并限制对引导加载程序的访问，防止对 RouterOS 设备进行物理访问。
 
-You can enable or disable this setting only from within RouterOS after login. No RouterBOOT setting controls it directly. These additional options appear only under certain conditions.
+登录后，只能在 RouterOS 中启用或禁用此设置。没有 RouterBOOT 设置可以直接控制它。这些附加选项仅在特定条件下显示。
 
 :::warning
-If you forget the RouterOS admin password while Protected RouterBOOT is enabled, the device cannot be recovered without performing a complete reformat.
+如果在启用 Protected RouterBOOT 时忘记了 RouterOS 管理员密码，则设备将无法恢复，除非执行完整重新格式化。
 :::
 
-### Behavior When Enabled
+### 启用后的行为 {#behavior-when-enabled}
 
-When this setting is active:
+当此设置生效时：
 
-- The reset button and reset pin-hole are disabled.
-- The RouterBOOT menu is inaccessible via serial console.
-- Etherboot (Netinstall) is disabled.
-- You can access the device only through RouterOS with a valid admin password.
-- You can enable or disable this setting only from within RouterOS. No RouterBOOT-level option exists.
+- 复位按钮与复位孔被禁用。
+- 无法通过串口控制台访问 RouterBOOT 菜单。
+- Etherboot（Netinstall）被禁用。
+- 只能通过 RouterOS 并使用有效的管理员密码访问设备。
+- 只能在 RouterOS 内部启用或禁用此设置。RouterBOOT 层不存在对应选项。
 
 :::warning
-If you enable Protected RouterBOOT and forget your RouterOS password, **the device cannot be recovered** through normal means.
+如果启用 Protected RouterBOOT 并忘记 RouterOS 密码，**设备将无法**通过常规方式恢复。
 :::
 
 ### Enabling or Disabling
 
-Starting from RouterOS v7, enabling or modifying this setting requires confirmation by pressing the reset or mode button.
+从 RouterOS v7 开始，启用或修改此设置时，需要按下 reset 或 mode 按钮进行确认。
 
-You have **60 seconds** to confirm the change.
+您有 **60 秒** 的时间确认更改。
 
 #### Enable (Example)
 
@@ -139,94 +139,94 @@ You have **60 seconds** to confirm the change.
   reformat-hold-button-max: 10m
 ```
 
-#### Disable (Example)
+#### 禁用（示例） {#disable-example}
 
 ```ros
 /system/routerboard/settings/set protected-routerboot=disabled
 ```
 
 :::warning
-If the button is not pressed within the timeout, the change is not applied.
+如果在超时时间内未按下按钮，则更改不会应用。
 :::
 
-### Emergency Reformat (Recovery Method)
+### 紧急重新格式化（恢复方法） {#emergency-reformat-recovery-method}
 
-As an emergency recovery option, you can reset the device by holding the reset button during power-on for longer than `reformat-hold-button`, but shorter than `reformat-hold-button-max`.
+作为应急恢复选项，可在设备上电期间按住复位按钮，按住时间长于 `reformat-hold-button` 且短于 `reformat-hold-button-max`，从而重置设备。
 
 :::danger
-EXTREMELY DANGEROUS. Use this only if you have lost all access to the device.
+极其危险。仅当已完全无法访问设备时才使用。
 :::
 
-When triggered, the following actions are performed:
+触发后，将执行以下操作：
 
-- RouterOS, all files, and configuration are completely and irreversibly erased (NAND reformat).
-- All RouterBOOT settings are reset to defaults.
-- The device reboots.
-- Because boot from NAND fails, the device enters Etherboot mode automatically. Netinstall is required to reinstall RouterOS.
+- RouterOS、所有文件和配置将被完全且不可逆地擦除（NAND 重新格式化）。
+- 所有 RouterBOOT 设置均恢复为默认值。
+- 设备重启。
+- 由于从 NAND 启动失败，设备会自动进入 Etherboot 模式。需要使用 Netinstall 重新安装 RouterOS。
 
 :::note
-Reformat on some RouterBOARD devices can take more than 5 minutes.
+在某些 RouterBOARD 设备上，重新格式化可能需要 5 分钟以上。
 :::
 
 ### LED Indicator
 
-When Protected RouterBOOT is enabled, the LED blinks every second to assist with timing:
+启用 Protected RouterBOOT 后，LED 每秒闪烁一次，以辅助计时：
 
-- LED off for one second.
-- LED on for one second.
+- LED 熄灭一秒。
+- LED 点亮一秒。
 
-### Support on Older MikroTik Hardware
+### 旧款 MikroTik 硬件上的支持 {#support-on-older-mikrotik-hardware}
 
 :::warning
-This section applies only to older devices that display the specific error message described in the following text. Do not modify the bootloader unless that message instructs you to do so.
+本节仅适用于显示下文所述特定错误消息的旧设备。除非该消息要求你修改引导程序，否则请勿修改引导程序。
 :::
 
-The Protected RouterBOOT setting is supported on all modern MikroTik devices. However, if you are using an older device whose minimum firmware version is earlier than **7.19.3**, you might see the following message when you attempt to enable it:
+所有现代 MikroTik 设备均支持 Protected RouterBOOT 设置。但是，如果你使用的旧设备最低固件版本早于 **7.19.3**，在尝试启用该设置时可能会看到以下消息：
 
-> *"The 'protected routerboot' feature requires a backup-routerboot upgrade"*
+> *“'protected routerboot' 功能需要执行 backup-routerboot 升级”*
 
-If you see this message, follow the steps for your RouterOS version.
+如果看到此消息，请按照你的 RouterOS 版本执行相应步骤。
 
-#### RouterOS v7 — Upgrade Steps
+#### RouterOS v7 — 升级步骤 {#routeros-v7--upgrade-steps}
 
-1. [Upgrade or downgrade](/docs/getting-started/installation-and-upgrade/upgrade#manual-upgrade) your device to RouterOS **7.19.3** specifically. You can find this release on the [MikroTik download page](https://mikrotik.com/download).
+1. 将设备[升级或降级](/docs/getting-started/installation-and-upgrade/upgrade#manual-upgrade)至 RouterOS **7.19.3** 这一特定版本。可在 [MikroTik 下载页面](https://mikrotik.com/download)找到该版本。
 
-2. Upgrade the RouterBOOT firmware by running `/system/routerboard/upgrade`, then reboot the device. After rebooting, verify that the **current-firmware** value shown in `/system/routerboard/print` matches the installed RouterOS version shown in `/system/resource/print` — both should be **7.19.3**.
+2. 运行 `/system/routerboard/upgrade` 升级 RouterBOOT 固件，然后重启设备。重启后，请确认 `/system/routerboard/print` 中显示的 **current-firmware** 值与 `/system/resource/print` 中显示的已安装 RouterOS 版本一致，两者均应为 **7.19.3**。
 
-3. Upload the [v7 universal package (all architectures)](https://box.mikrotik.com/f/991c3e94984c4e18b8d6/?dl=1) to the device and reboot again. This updates the **minimum-firmware** version to **7.19.3**, which is required to enable the Protected RouterBOOT setting.
+3. 将 [v7 通用包（全架构）](https://box.mikrotik.com/f/991c3e94984c4e18b8d6/?dl=1) 上传到设备并再次重启。此操作会将 **minimum-firmware** 版本更新为 **7.19.3**，这是启用 Protected RouterBOOT 设置所必需的。
 
-4. When the previous steps are complete, you can upgrade the device to a later RouterOS release.
+4. 完成上述步骤后，即可将设备升级到更高版本的 RouterOS。
 
-#### RouterOS v6 — Upgrade Steps
+#### RouterOS v6 — 升级步骤 {#routeros-v6--upgrade-steps}
 
-If your device is running RouterOS **v6** and you encounter the same message, follow the steps in the previous section, with these differences:
+如果设备运行的是 RouterOS **v6** 并出现相同的提示信息，请按上一节中的步骤操作，但有以下不同之处：
 
-- Target version: **6.49.7** (instead of 7.19.3)
-- Use the [v6 universal package (all architectures)](https://box.mikrotik.com/f/b062a26b4bd34c55aa52/?dl=1) (instead of the v7 package)
+- 目标版本：**6.49.7**（而非 7.19.3）
+- 使用 [v6 通用软件包（所有架构）](https://box.mikrotik.com/f/b062a26b4bd34c55aa52/?dl=1)（而非 v7 软件包）
 
-## Mode and Reset Buttons
+## Mode 和 Reset 按钮 {#mode-and-reset-buttons}
 
-All MikroTik devices running RouterOS support additional options for the **Reset** button. Select RouterBOARD devices also include a **Mode** button, which you can configure to run a custom script when pressed.
+所有运行 RouterOS 的 MikroTik 设备都支持 **Reset** 按钮的附加选项。部分 RouterBOARD 设备还配有 **Mode** 按钮，可将其配置为按下时运行自定义脚本。
 
 :::warning
-Scripts triggered by the Mode or Reset button run with the `ftp`, `reboot`, `read`, `write`, `test`, and `romon` policies. See [script permissions](/docs/developer-guides/scripting#script-permissions) for more information.
+由 Mode 或 Reset 按钮触发的脚本以 `ftp`、`reboot`、`read`、`write`、`test` 和 `romon` 策略运行。详情请参阅[脚本权限](/docs/developer-guides/scripting#script-permissions)。
 :::
 
 ---
 
-### Supported Devices (Mode Button)
+### 支持的设备（Mode 按钮） {#supported-devices-mode-button}
 
-The following devices support the Mode button:
+以下设备支持 Mode 按钮：
 
 - RBcAP-2nD (cAP)
 - RBcAPGi-5acD2nD (cAP ac)
 - RBwsAP5Hac2nD (wsAP ac lite)
 - RB750Gr3 (hEX)
 - RB760iGS (hEX S)
-- RB912R-2nD (LtAP mini, LtAP mini LTE/4G kit)
+- RB912R-2nD (LtAP mini、LtAP mini LTE/4G 套件)
 - RBD52G-5HacD2HnD (hAP ac²)
-- RBLHGR (LHG LTE/4G kit)
-- RBSXTR (SXT LTE/4G kit)
+- RBLHGR (LHG LTE/4G 套件)
+- RBSXTR (SXT LTE/4G 套件)
 - CRS328-4C-20S-4S+RM
 - CRS328-24P-4S+RM
 - CCR1016-12G r2
@@ -247,9 +247,9 @@ The following devices support the Mode button:
 
 ---
 
-### Basic Mode Button Example
+### Mode 按钮基本示例 {#basic-mode-button-example}
 
-The following example creates a script and assigns it to the Mode button. When the button is pressed, a message is written to the system log.
+以下示例创建一个脚本并将其分配给 Mode 按钮。按下按钮时，一条消息会写入系统日志。
 
 ```ros
 /system/script/add name=test-mode-button source={:log info message=("mode button pressed");}
@@ -260,14 +260,14 @@ The following example creates a script and assigns it to the Mode button. When t
 
 ### Hold-Time Option
 
-You can configure the button to trigger only when held for a specific duration. The following example activates the script when the Mode button is held for 3 to 5 seconds:
+可将按钮配置为仅在按住指定时长时才触发。以下示例演示在按住 Mode 按钮 3 至 5 秒时激活脚本：
 
 ```ros
 /system/script/add name=test-mode-button source={:log info message=("mode button pressed");}
 /system/routerboard/mode-button/set on-event=test-mode-button hold-time=3..5 enabled=yes
 ```
 
-The Reset button is configured in the same way as the Mode button, but uses a different menu path: `/system/routerboard/reset-button`.
+Reset 按钮的配置方式与 Mode 按钮相同，但使用的菜单路径不同：`/system/routerboard/reset-button`。
 
 ```ros
 /system/script/add name=test-reset-button source={:log info message=("reset button pressed");}
@@ -276,9 +276,9 @@ The Reset button is configured in the same way as the Mode button, but uses a di
 
 ---
 
-### Example: Toggle LED Dark Mode with the Mode Button
+### 示例：使用 Mode 按钮切换 LED 深色模式 {#example-toggle-led-dark-mode-with-the-mode-button}
 
-The following script toggles [LED dark mode](/docs/hardware/leds#led-settings) on and off each time the Mode button is pressed:
+以下脚本在每次按下 Mode 按钮时切换 [LED 深色模式](/docs/hardware/leds#led-settings) 的开启与关闭：
 
 ```ros
 /system/script/add name=dark-mode source={
@@ -293,20 +293,20 @@ The following script toggles [LED dark mode](/docs/hardware/leds#led-settings) o
 
 ---
 
-### WPS Button (D53, C53, S53, and H53 Series)
+### WPS 按钮（D53、C53、S53 和 H53 系列） {#wps-button-d53-c53-s53-and-h53-series}
 
-RouterBOARD devices in the D53, C53, S53, and H53 series include a configurable **WPS button**. It works the same way as the Mode and Reset buttons: it executes a script when pressed.
+D53、C53、S53 和 H53 系列的 RouterBOARD 设备配有一个可配置的 **WPS 按钮**。其工作方式与 Mode 和 Reset 按钮相同：按下时会执行脚本。
 
-#### Basic WPS Button Example
+#### WPS 按钮基本示例 {#basic-wps-button-example}
 
 ```ros
 /system/script/add name=test-wps-button source={:log info message=("wps button pressed");}
 /system/routerboard/wps-button/set on-event=test-wps-button hold-time=0..10 enabled=yes
 ```
 
-#### Trigger WPS Pairing with the WPS Button or Mode Button
+#### 使用 WPS 按钮或 Mode 按钮触发 WPS 配对 {#trigger-wps-pairing-with-the-wps-button-or-mode-button}
 
-The following script initiates WPS push-button pairing on all active Wi-Fi access point interfaces. You can assign it to the WPS button, the Mode button, or both.
+以下脚本会在所有处于活动状态的 Wi-Fi 接入点接口上启动 WPS 按钮配对。可将其分配给 WPS 按钮、Mode 按钮，或同时分配给两者。
 
 ```ros
 /system/script/add name=wps-accept source={

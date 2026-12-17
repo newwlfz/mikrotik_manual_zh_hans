@@ -1,15 +1,16 @@
 ---
-title: "Software Specifications"
-description: 'This page outlines RouterOS software specifications covering hardware compatibility, installation methods, configuration tools, backup/restore capabilities, firewall features, routing protocols, and MPLS support for MikroTik devices.'
+title: "软件规格"
+description: "本页概述 RouterOS 软件规格，涵盖硬件兼容性、安装方法、配置工具、备份/恢复能力、防火墙功能、路由协议，以及对 MikroTik 设备的 MPLS 支持。"
 tags:
   - 'firewall'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/software-specifications
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T01:12:41.736Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "软件规格"
 ---
 
 ## 硬件支持 {#hardware-support}
@@ -39,159 +40,159 @@ NVMe 存储仅在 CHR、x86、Tile 和 MMIPS 架构上受支持。具体信息�
 
 ## 配置 {#configuration}
 
-- MAC-based access for initial configuration.
-- [WinBox](/docs/management-tools/winbox) – standalone Windows GUI configuration tool.
-- [WebFig](/docs/management-tools/webfig) - advanced web-based configuration interface.
-- MikroTik - [Android and iOS-based configuration tool](/docs/management-tools/mikrotik-mobile-app).
-- Powerful command-line configuration interface with integrated scripting capabilities, accessible by using local terminal, serial console, telnet and ssh.
-- API - the way to create your own configuration and monitoring applications.
+- 基于 MAC 地址的访问，用于初始配置。
+- [WinBox](/docs/management-tools/winbox) – 独立的 Windows 图形界面配置工具。
+- [WebFig](/docs/management-tools/webfig) - 基于 Web 的高级配置界面。
+- MikroTik - [基于 Android 和 iOS 的配置工具](/docs/management-tools/mikrotik-mobile-app)。
+- 功能强大的命令行配置接口，集成脚本功能，可通过本地终端、串口控制台、telnet 和 ssh 访问。
+- API - 创建自定义配置和监控应用的方式。
 
 ## Backup/Restore
 
-- Binary configuration [backup](/docs/getting-started/configuration-management/backup) saving and loading.
-- [Configuration export and import](/docs/getting-started/configuration-management#configuration-export-and-import) in human-readable text format.
+- 二进制配置[备份](/docs/getting-started/configuration-management/backup)的保存与加载。
+- 以人类可读的文本格式进行[配置导出和导入](/docs/getting-started/configuration-management#configuration-export-and-import)。
 
 ## Firewall
 
-- Stateful filtering.
-- Source and destination NAT.
-- NAT helpers (h323, pptp, quake3, sip, ftp, irc, tftp).
-- Internal connection, routing and packet marks.
-- Filtering by IP address and address range, port and port range, IP protocol, DSCP and many more.
-- Address lists.
-- Custom Layer7 matcher.
-- IPv6 support.
-- PCC - per connection classifier, used in load balancing configurations.
-- RAW filtering to bypass connection tracking.
+- 有状态过滤。
+- 源 NAT 和目标 NAT。
+- NAT 辅助模块（h323、pptp、quake3、sip、ftp、irc、tftp）。
+- 内部连接标记、路由标记和数据包标记。
+- 按 IP 地址和地址范围、端口和端口范围、IP 协议、DSCP 等进行过滤。
+- 地址列表。
+- 自定义 Layer7 匹配器。
+- 支持 IPv6。
+- PCC：每连接分类器，用于负载均衡配置。
+- RAW 过滤，用于绕过连接跟踪。
 
 ## Routing
 
-- Static routing.
-- Virtual Routing and Forwarding (VRF).
-- Policy based routing.
-- Interface routing.
-- ECMP routing.
-- IPv4 dynamic routing protocols: RIP v1/v2, OSPFv2, BGP v4.
-- IPv6 dynamic routing protocols: RIPng, OSPFv3, BGP.
-- Bidirectional Forwarding Detection (BFD).
+- 静态路由。
+- 虚拟路由转发（VRF）。
+- 基于策略的路由。
+- 接口路由。
+- ECMP 路由。
+- IPv4 动态路由协议：RIP v1/v2、OSPFv2、BGP v4。
+- IPv6 动态路由协议：RIPng、OSPFv3、BGP。
+- 双向转发检测（BFD）。
 
 ## MPLS
 
-- Static Label bindings for IPv4.
-- Label Distribution protocol for IPv4.
-- RSVP Traffic Engineering tunnels.
-- VPLS MP-BGP based autodiscovery and signaling.
-- MP-BGP based MPLS IP VPN.
+- IPv4 静态标签绑定。
+- IPv4 标签分发协议。
+- RSVP 流量工程隧道。
+- 基于 MP-BGP 的 VPLS 自动发现和信令。
+- 基于 MP-BGP 的 MPLS IP VPN。
 
 ## VPN
 
-- [IPSec](/docs/virtual-private-networks/ipsec) – tunnel and transport mode, certificate or PSK, AH and ESP security protocols.
-- IKEv2 support.
-- AES-NI hardware acceleration support for IPSec.
-- Point-to-point tunneling ([OpenVPN](/docs/virtual-private-networks/openvpn), [PPTP](/docs/virtual-private-networks/pptp), [PPPoE](/docs/virtual-private-networks/pppoe), [L2TP](/docs/virtual-private-networks/l2tp), [SSTP](/docs/virtual-private-networks/sstp)).
-- Advanced PPP features (MLPPP, BCP).
-- BCP is supported on sstp, ppp, pptp, l2tp and pppoe.
-- Simple tunnels ([IPIP](/docs/virtual-private-networks/ipip), [EoIP](/docs/virtual-private-networks/eoip)) IPv4 and IPv6 support.
-- [6to4](/docs/virtual-private-networks/6to4) tunnel support (IPv6 over IPv4 network).
-- VLAN – IEEE802.1q Virtual LAN support, Q-in-Q support.
-- MPLS-based VPNs.
-- [WireGuard](/docs/virtual-private-networks/wireguard).
-- [ZeroTier](/docs/virtual-private-networks/zerotier).
+- [IPSec](/docs/virtual-private-networks/ipsec)：支持隧道模式和传输模式、证书或 PSK，以及 AH 和 ESP 安全协议。
+- 支持 IKEv2。
+- IPSec 支持 AES-NI 硬件加速。
+- 点对点隧道（[OpenVPN](/docs/virtual-private-networks/openvpn)、[PPTP](/docs/virtual-private-networks/pptp)、[PPPoE](/docs/virtual-private-networks/pppoe)、[L2TP](/docs/virtual-private-networks/l2tp)、[SSTP](/docs/virtual-private-networks/sstp)）。
+- 高级 PPP 功能（MLPPP、BCP）。
+- sstp、ppp、pptp、l2tp 和 pppoe 均支持 BCP。
+- 简单隧道（[IPIP](/docs/virtual-private-networks/ipip)、[EoIP](/docs/virtual-private-networks/eoip)）支持 IPv4 和 IPv6。
+- [6to4](/docs/virtual-private-networks/6to4) 隧道支持（在 IPv4 网络上承载 IPv6）。
+- VLAN：支持 IEEE802.1q 虚拟局域网，并支持 Q-in-Q。
+- 基于 MPLS 的 VPN。
+- [WireGuard](/docs/virtual-private-networks/wireguard)。
+- [ZeroTier](/docs/virtual-private-networks/zerotier)。
 
-## Wireless
+## 无线 {#wireless}
 
-- IEEE802.11a/b/g wireless client and access point.
-- Full IEEE802.11n support.
-- Nstreme and Nstreme2 proprietary protocols.
-- NV2 protocol.
-- Wireless Distribution System (WDS).
-- Virtual AP.
-- WEP, WPA, WPA2.
-- Access control list.
-- Wireless client roaming.
-- WMM.
-- HWMP+ Wireless MESH protocol.
-- MME wireless routing protocol.
+- IEEE802.11a/b/g 无线客户端和接入点。
+- 全面支持 IEEE802.11n。
+- Nstreme 和 Nstreme2 专有协议。
+- Nv2 协议。
+- 无线分布式系统（WDS）。
+- 虚拟 AP。
+- WEP、WPA、WPA2。
+- 访问控制列表。
+- 无线客户端漫游。
+- WMM。
+- HWMP+ 无线 MESH 协议。
+- MME 无线路由协议。
 
 ## DHCP
 
-- Per interface DHCP server.
-- DHCP client and relay.
-- Static and dynamic DHCP leases.
-- RADIUS support.
-- Custom DHCP options.
-- DHCPv6 Prefix Delegation (DHCPv6-PD).
-- DHCPv6 Client.
+- 按接口配置 DHCP Server。
+- DHCP Client 和中继。
+- 静态和动态 DHCP 租约。
+- 支持 RADIUS。
+- 自定义 DHCP 选项。
+- DHCPv6 前缀委派（DHCPv6-PD）。
+- DHCPv6 Client。
 
 ## Hotspot
 
-- Plug-n-Play access to the Network.
-- Authentication of local Network Clients.
-- User Accounting.
-- RADIUS support for Authentication and Accounting.
+- 网络即插即用接入。
+- 本地网络客户端身份验证。
+- 用户计费。
+- 支持 RADIUS 身份验证和计费。
 
 ## QoS
 
-- Hierarchical Token Bucket (HTB) QoS system with CIR, MIR, burst and priority support.
-- Simple and fast solution for basic QoS implementation - Simple queues.
-- Dynamic client rate equalization (PCQ).
+- 分层令牌桶（HTB）QoS 系统，支持 CIR、MIR、突发和优先级。
+- 用于基本 QoS 实现的简单快速解决方案：Simple queues。
+- 动态客户端速率均衡（PCQ）。
 
 ## Proxy
 
-- HTTP caching proxy server.
-- Transparent HTTP proxy.
-- SOCKS protocol support.
-- DNS static entries.
-- Support for caching on a separate drive.
-- Parent proxy support.
-- Access control list.
-- Caching list.
+- HTTP 缓存代理服务器。
+- 透明 HTTP 代理。
+- 支持 SOCKS 协议。
+- DNS 静态条目。
+- 支持在独立驱动器上缓存。
+- 支持父代理。
+- 访问控制列表。
+- 缓存列表。
 
-## Tools
+## 工具 {#tools}
 
-- Ping, traceroute
-- Bandwidth test, ping flood
-- Packet sniffer, torch
-- Telnet, ssh
-- Email and SMS sending tools
-- Automated script execution tools
+- Ping、traceroute
+- 带宽测试、ping flood
+- 数据包嗅探器、Torch
+- Telnet、ssh
+- 电子邮件和 SMS 发送工具
+- 自动脚本执行工具
 - CALEA
-- File Fetch tool
-- Advanced traffic generator
-- WoL (Wake on LAN) sending
+- 文件 Fetch 工具
+- 高级流量生成器
+- WoL（Wake on LAN）发送
 
-## Other features
+## 其他功能 {#other-features}
 
-- Samba support.
-- OpenFlow support.
-- Bridging – spanning tree protocol (STP, RSTP), bridge firewall and MAC natting.
-- Dynamic DNS update tool.
-- NTP client/server and synchronization with GPS system.
-- VRRP v2 and v3 support.
-- SNMP.
-- M3P - MikroTik Packet Packer Protocol for wireless links and Ethernet.
-- MNDP - MikroTik Neighbor Discovery Protocol, supports CDP (Cisco Discovery Protocol).
-- RADIUS authentication and accounting.
-- TFTP server.
-- Synchronous interface support (Farsync cards only) (Removed in v5.x).
-- Asynchronous – serial PPP dial-in/dial-out, dial on demand.
-- ISDN – dial-in/dial-out, 128K bundle support, Cisco HDLC, x75i, x75ui, x75bui line protocols, dial on demand.
+- 支持 Samba。
+- 支持 OpenFlow。
+- 网桥 – Spanning Tree Protocol（STP、RSTP）、网桥防火墙和 MAC NAT。
+- 动态 DNS 更新工具。
+- NTP 客户端/服务器以及与 GPS 系统同步。
+- 支持 VRRP v2 和 v3。
+- SNMP。
+- M3P - 用于无线链路和以太网的 MikroTik Packet Packer Protocol。
+- MNDP - MikroTik Neighbor Discovery Protocol，支持 CDP（Cisco Discovery Protocol）。
+- RADIUS 认证和计费。
+- TFTP 服务器。
+- 同步接口支持（仅限 Farsync 卡）（在 v5.x 中已移除）。
+- 异步 – 串口 PPP 拨入/拨出、按需拨号。
+- ISDN – 拨入/拨出、支持 128K 捆绑、Cisco HDLC、x75i、x75ui、x75bui 线路协议、按需拨号。
 
-## Kernel version
+## 内核版本 {#kernel-version}
 
-- RouterOS version 6.x uses 3.3.5
-- RouterOS version 7.x uses 5.6.3
+- RouterOS 6.x 版本使用 3.3.5
+- RouterOS 7.x 版本使用 5.6.3
 
-## Supported Encryptions
+## 支持的加密方式 {#supported-encryptions}
 
-RouterOS 7 is used for the management of network (telecommunication) devices.
+RouterOS 7 用于管理网络（电信）设备。
 
-- RouterOS 7 includes encryption features (components), intended for data (information) security, passed through telecommunication channels and device control channels.
-- All encryption features (components) are an integral part of RouterOS 7 and can not be changed by the end-users.
-- RouterOS 7 is intended for installation by end-users without significant support from the vendor.
-- RouterOS 7 uses the following security protocols.
+- RouterOS 7 包含加密功能（组件），用于保障通过电信通道和设备控制通道传输的数据（信息）安全。
+- 所有加密功能（组件）都是 RouterOS 7 不可分割的组成部分，最终用户无法更改。
+- RouterOS 7 面向最终用户自行安装，无需厂商提供大量支持。
+- RouterOS 7 使用以下安全协议。
 
-| Supported security protocol | Encryption algorithm | Maximum key length |
+| 支持的安全协议 | 加密算法 | 最大密钥长度 |
 | :-- | :-- | :-- |
 | <br/> IPSec | DES | 56 bit |
 |  | 3DES | 168 bit |
@@ -199,8 +200,8 @@ RouterOS 7 is used for the management of network (telecommunication) devices.
 |  | Blowfish | 448 bit |
 |  | Twofish | 256 bit |
 |  | Camellia | 128, 192, 256 bit |
-| PPTP (with MPPE) | RC4 | 128 bit |
-| L2TP (with MPPE) | RC4 | 128 bit |
+| PPTP（配合 MPPE） | RC4 | 128 bit |
+| L2TP（配合 MPPE） | RC4 | 128 bit |
 | SNMP | DES | 56 bit |
 |  | AES | 128 bit |
 | SSH | Blowfish | 128 bit |
@@ -208,7 +209,7 @@ RouterOS 7 is used for the management of network (telecommunication) devices.
 |  | AES | 128, 192, 256 bit |
 | SSTP | AES | 256 bit |
 |  | RC4 | 128 bit |
-| Used in WinBox connection (nameless) | AES | 128 bit |
+| 用于 WinBox 连接（未命名） | AES | 128 bit |
 | WEP | RC4 | 104 bit |
 | WPA-TKIP | RC4 | 128 bit |
 | WPA2-TKIP | RC4 | 128 bit |
@@ -217,6 +218,6 @@ RouterOS 7 is used for the management of network (telecommunication) devices.
 | WPA3 | AES | 128, 256 bit |
 | HTTPS | NULL, RC4, DES, DES40, 3DES, AES | 128, 192, 256 bit |
 
-## Related topics
+## 相关主题 {#related-topics}
 
 <DocCardList />

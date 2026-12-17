@@ -1,16 +1,17 @@
 ---
-title: "Peripherals"
-description: 'This article describes supported add-on peripherals for RouterBOARD hardware devices.'
+title: "外设"
+description: "本文介绍 RouterBOARD 硬件设备支持的附加外设。"
 tags:
   - 'cellular-modems'
   - 'peripherals'
   - 'usb'
 source: https://manual.mikrotik.com/docs/7.25/hardware/peripherals
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "外设"
 ---
 
 本文介绍 RouterBOARD 硬件设备支持的附加外设。
@@ -141,60 +142,60 @@ RouterOS v7 支持以下蜂窝调制解调器：
 
 <WideTable>
 
-| Brand | Model | Rate | Connector/Cable type | Wavelength | Tested with | Works / Doesn't |
+| 品牌 | 型号 | 速率 | 接口/线缆类型 | 波长 | 测试搭配 | 可用 / 不可用 |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| MikroTik | S-85DLC05D | 1,25G | Dual LC, MM | 850nm | \*Check:  [SFP/SFP+ compatibility reference table](/docs/wired-connections/mikrotik-wired-interface-compatibility) | Natively supported |
-| MikroTik | S-31DLC20D | 1,25G | Dual LC, SM | 1310nm | \*Check:  [SFP/SFP+ compatibility reference table](/docs/wired-connections/mikrotik-wired-interface-compatibility) | Natively supported |
-| MikroTik | S-35LC20D | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1550nm | \*Check:  [SFP/SFP+ compatibility reference table](/docs/wired-connections/mikrotik-wired-interface-compatibility) | Natively supported |
-| MikroTik | S-53LC20D | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1310nm | \*Check:  [SFP/SFP+ compatibility reference table](/docs/wired-connections/mikrotik-wired-interface-compatibility) | Natively supported |
-| MikroTik | S-RJ01 | 1000/100/10 | RJ45, Cat5/Cat6 | N/A | \*Check:  [SFP/SFP+ compatibility reference table](/docs/wired-connections/mikrotik-wired-interface-compatibility) | Natively supported |
-| Axiom | AXG91632 | 1000BASE-LX | Dual LC | 1310nm | CRS125-24G-1S-RM | Works! |
-| Finisar | FCLF-8521-3 | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | Works! |
-| Finisar | FCLF-8521-3-MD | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | Works! |
-| Finisar | FTRJ8519P1BNL-B1 | 10/100/1000 1.25 Gb/s 1000Base-SX Ethernet | Dual LC, MM | 850nm | RB2011LS-IN | Works! |
-| Finisar | FTLF8519P2BNL | 10/100/1000 1.25 Gb/s 1000Base-SX Ethernet | Dual LC, MM | 850nm | RB2011LS-IN | Works! |
-| Finisar | FTRJ1319P1BTL | 1.25Gb/s 1000Base-LX Ethernet | Dual LC, SM | 1310nm | CCR1009-8G-1S-1S+ and CCR1009-7G-1C-1S+ | Works! |
-| Unica | SFP-1.25G-T | 1000M | RJ45, Cat6 | N/A | RB2011LS-IN | Works! |
-| Dell | FTLX8571D3BCL | 1,25G | Dual LC, MM | 850nm | RB2011LS-IN | Works! |
-| Unica | GP-3124-L2CD-C | 1,25G | Dual LC, MM | 1310nm | RB2011LS-IN | Works! |
-| Cisco | GLC-T | 1.25G | RJ45, Cat6 | N/A | RB2011LS-IN | Works! |
-| Cisco | GLC-SX-MM | 1000BASE-SX SFP transceiver module for MMF, 1.25G | Dual LC, MM | 850nm | RB2011LS-IN | Works! |
-| Cisco | SFP-GE-L | 1000BASE-LX/LH SFP transceiver module for SMF, 1.25G | Dual LC, SM | 1300nm | Various MT hardware | Works! |
-| 6COM | 6C-SFP-T | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | Works! |
-| 6COM | 6C-WDM-0210BSD | 1,25G | BiDi SC, SM | Tx:1550nm/Rx:1310nm | RB2011LS-IN | Works! |
-| 6COM | 6C-WDM-0210ASD | 1,25G | BiDi SC, SM | Tx:1310nm/Rx:1550nm | RB2011LS-IN | Works! |
-| 6COM | 6C-SFP-0310D | 1,25G | Dual LC, MM | 1310nm | RB2011LS-IN | Works! |
-| 6COM | 6C-SFP-0301D | 1,25G | Dual LC, MM | 850nm | RB2011LS-IN | Works! |
-| Ingellen | INSP-T(10/100/1000) | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | Works! |
-| Ingellen | INSPL-53-BX | 1,25G | BiDi LC, MM | 1550/1310 | RB2011LS-IN | Works! |
-| Ingellen | INSPL-35-BX | 1,25G | BiDi LC, MM | 1310/1550 | RB2011LS-IN | Works! |
-| Ingellen | INSP-LX-SM | 1,25G | Dual LC, SM | 1310nm | RB2011LS-IN | Works! |
-| Ingellen | INSP-SX-MM | 1,25G | Dual LC, MM | 850nm | RB2011LS-IN | Works! |
-| AXCEN | AXGT-R1T4-05I1 | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | Works! |
-| AXCEN | AXGD-37А4-0531 | 1,25G | BiDi LC, MM | Tx:1550nm/Rx:1310nm | RB2011LS-IN | Works! |
-| AXCEN | AXGD-16А4-0531 | 1,25G | BiDi LC, MM | Tx:1310nm/Rx:1550nm | RB2011LS-IN | Works! |
-| AXCEN | AXGD-1354-0531 | 1,25G | Dual LC, MM | 1310nm | RB2011LS-IN | Works! |
-| AXCEN | AXGD-5854-0511 | 1,25G | Dual LC, MM | 850nm | RB2011LS-IN | Works! |
-| TP-Link | TL-SM311LS | 1,25G | Dual LC, SM | 1310nm | RB2011LS-IN | Works! |
-| TP-Link | TL-SM311LM | 1,25G | Dual LC, MM | 850nm | CCR1036 12G-4S | Works! |
-| OPTIC | OPTIC-SFP-3524S-02-SC | 1,25G | BiDi SC, SM | Tx:1310nm/Rx:1550nm | RB2011UAS-RM, RB260GS | Works! |
-| OPTIC | OPTIC-SFP-5324S-02-SC | 1,25G | BiDi SC, SM | Tx:1550nm/Rx:1310nm | RB2011UAS-RM, RB260GS | Works! |
-| OPTIC | OPTIC-SFP-S1203-L3302-LC | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1550nm | RB2011UAS-RM, RB260GS | Works! |
-| OPTIC | OPTIC-SFP-S1205-L3302-LC | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1310nm | RB2011UAS-RM, RB260GS | Works! |
-| ROBOFiber | SFP-7120-55 | 1,25G | Dual LC, SM | 1550nm | CCR1036-12G-4S, RB2011 | Works! |
-| ROBOFiber | SFP-7120-WA | 1,25G | BiDi LC, MM | Tx:1490nm/Rx:1550nm | CCR, RB2011 | Works! |
-| ROBOFiber | SFP-7120-WB | 1,25G | BiDi LC, MM | Tx:1550nm/Rx:1490nm | CCR, RB2011 | Works! |
-| Enguity | SFP-3647603KM.b1310 XT | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1550nm | CCR, RB2011, RB260GS | Works! |
-| Enguity | SFP-3647603KM.b1550 XT | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1310nm | CCR, RB2011, RB260GS | Works! |
-| Enguity | SFP-3647610KM.b1490 XT | 1,25G | BiDi LC, SM | Tx:1490nm/Rx:1550nm | CCR, RB2011, RB260GS | Works! |
-| Enguity | SFP-3647610KM.b1550 XT | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1490nm | CCR, RB2011, RB260GS | Works! |
-| AdvOptics MSA | GLC-SX-MM | 1,25G | BiDi LC, MM | Tx:1310nm/Rx:1310nm | CCR, RB2011, RB260GS | Works! |
-| AdvOptics MSA | GLC-ZX-SM | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1310nm | CCR, RB2011, RB260GS | Works! |
-| Proline | GLC-BX-D20-PRO | 1,25G | BiDi LC, SM | Tx:1490nm/Rx:1310nm | CRS125 | Works! |
-| Proline | GLC-BX-D40-PRO | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1490nm | CRS125 | Works! |
-| Foundry Networks | E1MG-BXU-AC | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1490nm | RB3011UiAS, hAP ac | Works! |
-| Avago | SFBR-5799APZ | 1,25G | Dual LC, MM | 850nm | CRS326, CRS112 | Works in 1Gbps mode! |
-| Eltex | NTU-SFP-100 | 1,25G | SC | N/A | RB4011iGS+ | Works! |
+| MikroTik | S-85DLC05D | 1,25G | Dual LC, MM | 850nm | \*请查看：  [SFP/SFP+ 兼容性参考表](/docs/wired-connections/mikrotik-wired-interface-compatibility) | 原生支持 |
+| MikroTik | S-31DLC20D | 1,25G | Dual LC, SM | 1310nm | \*请查看：  [SFP/SFP+ 兼容性参考表](/docs/wired-connections/mikrotik-wired-interface-compatibility) | 原生支持 |
+| MikroTik | S-35LC20D | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1550nm | \*请查看：  [SFP/SFP+ 兼容性参考表](/docs/wired-connections/mikrotik-wired-interface-compatibility) | 原生支持 |
+| MikroTik | S-53LC20D | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1310nm | \*请查看：  [SFP/SFP+ 兼容性参考表](/docs/wired-connections/mikrotik-wired-interface-compatibility) | 原生支持 |
+| MikroTik | S-RJ01 | 1000/100/10 | RJ45, Cat5/Cat6 | N/A | \*请查看：  [SFP/SFP+ 兼容性参考表](/docs/wired-connections/mikrotik-wired-interface-compatibility) | 原生支持 |
+| Axiom | AXG91632 | 1000BASE-LX | Dual LC | 1310nm | CRS125-24G-1S-RM | 可用！ |
+| Finisar | FCLF-8521-3 | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | 可用！ |
+| Finisar | FCLF-8521-3-MD | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | 可用！ |
+| Finisar | FTRJ8519P1BNL-B1 | 10/100/1000 1.25 Gb/s 1000Base-SX Ethernet | Dual LC, MM | 850nm | RB2011LS-IN | 可用！ |
+| Finisar | FTLF8519P2BNL | 10/100/1000 1.25 Gb/s 1000Base-SX Ethernet | Dual LC, MM | 850nm | RB2011LS-IN | 可用！ |
+| Finisar | FTRJ1319P1BTL | 1.25Gb/s 1000Base-LX Ethernet | Dual LC, SM | 1310nm | CCR1009-8G-1S-1S+ 和 CCR1009-7G-1C-1S+ | 可用！ |
+| Unica | SFP-1.25G-T | 1000M | RJ45, Cat6 | N/A | RB2011LS-IN | 可用！ |
+| Dell | FTLX8571D3BCL | 1,25G | Dual LC, MM | 850nm | RB2011LS-IN | 可用！ |
+| Unica | GP-3124-L2CD-C | 1,25G | Dual LC, MM | 1310nm | RB2011LS-IN | 可用！ |
+| Cisco | GLC-T | 1.25G | RJ45, Cat6 | N/A | RB2011LS-IN | 可用！ |
+| Cisco | GLC-SX-MM | 1000BASE-SX SFP transceiver module for MMF, 1.25G | Dual LC, MM | 850nm | RB2011LS-IN | 可用！ |
+| Cisco | SFP-GE-L | 1000BASE-LX/LH SFP transceiver module for SMF, 1.25G | Dual LC, SM | 1300nm | 多种 MikroTik 硬件 | 可用！ |
+| 6COM | 6C-SFP-T | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | 可用！ |
+| 6COM | 6C-WDM-0210BSD | 1,25G | BiDi SC, SM | Tx:1550nm/Rx:1310nm | RB2011LS-IN | 可用！ |
+| 6COM | 6C-WDM-0210ASD | 1,25G | BiDi SC, SM | Tx:1310nm/Rx:1550nm | RB2011LS-IN | 可用！ |
+| 6COM | 6C-SFP-0310D | 1,25G | Dual LC, MM | 1310nm | RB2011LS-IN | 可用！ |
+| 6COM | 6C-SFP-0301D | 1,25G | Dual LC, MM | 850nm | RB2011LS-IN | 可用！ |
+| Ingellen | INSP-T(10/100/1000) | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | 可用！ |
+| Ingellen | INSPL-53-BX | 1,25G | BiDi LC, MM | 1550/1310 | RB2011LS-IN | 可用！ |
+| Ingellen | INSPL-35-BX | 1,25G | BiDi LC, MM | 1310/1550 | RB2011LS-IN | 可用！ |
+| Ingellen | INSP-LX-SM | 1,25G | Dual LC, SM | 1310nm | RB2011LS-IN | 可用！ |
+| Ingellen | INSP-SX-MM | 1,25G | Dual LC, MM | 850nm | RB2011LS-IN | 可用！ |
+| AXCEN | AXGT-R1T4-05I1 | 10/100/1000 | RJ45, Cat6 | N/A | RB2011LS-IN | 可用！ |
+| AXCEN | AXGD-37А4-0531 | 1,25G | BiDi LC, MM | Tx:1550nm/Rx:1310nm | RB2011LS-IN | 可用！ |
+| AXCEN | AXGD-16А4-0531 | 1,25G | BiDi LC, MM | Tx:1310nm/Rx:1550nm | RB2011LS-IN | 可用！ |
+| AXCEN | AXGD-1354-0531 | 1,25G | Dual LC, MM | 1310nm | RB2011LS-IN | 可用！ |
+| AXCEN | AXGD-5854-0511 | 1,25G | Dual LC, MM | 850nm | RB2011LS-IN | 可用！ |
+| TP-Link | TL-SM311LS | 1,25G | Dual LC, SM | 1310nm | RB2011LS-IN | 可用！ |
+| TP-Link | TL-SM311LM | 1,25G | Dual LC, MM | 850nm | CCR1036 12G-4S | 可用！ |
+| OPTIC | OPTIC-SFP-3524S-02-SC | 1,25G | BiDi SC, SM | Tx:1310nm/Rx:1550nm | RB2011UAS-RM, RB260GS | 可用！ |
+| OPTIC | OPTIC-SFP-5324S-02-SC | 1,25G | BiDi SC, SM | Tx:1550nm/Rx:1310nm | RB2011UAS-RM, RB260GS | 可用！ |
+| OPTIC | OPTIC-SFP-S1203-L3302-LC | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1550nm | RB2011UAS-RM, RB260GS | 可用！ |
+| OPTIC | OPTIC-SFP-S1205-L3302-LC | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1310nm | RB2011UAS-RM, RB260GS | 可用！ |
+| ROBOFiber | SFP-7120-55 | 1,25G | Dual LC, SM | 1550nm | CCR1036-12G-4S, RB2011 | 可用！ |
+| ROBOFiber | SFP-7120-WA | 1,25G | BiDi LC, MM | Tx:1490nm/Rx:1550nm | CCR, RB2011 | 可用！ |
+| ROBOFiber | SFP-7120-WB | 1,25G | BiDi LC, MM | Tx:1550nm/Rx:1490nm | CCR, RB2011 | 可用！ |
+| Enguity | SFP-3647603KM.b1310 XT | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1550nm | CCR, RB2011, RB260GS | 可用！ |
+| Enguity | SFP-3647603KM.b1550 XT | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1310nm | CCR, RB2011, RB260GS | 可用！ |
+| Enguity | SFP-3647610KM.b1490 XT | 1,25G | BiDi LC, SM | Tx:1490nm/Rx:1550nm | CCR, RB2011, RB260GS | 可用！ |
+| Enguity | SFP-3647610KM.b1550 XT | 1,25G | BiDi LC, SM | Tx:1550nm/Rx:1490nm | CCR, RB2011, RB260GS | 可用！ |
+| AdvOptics MSA | GLC-SX-MM | 1,25G | BiDi LC, MM | Tx:1310nm/Rx:1310nm | CCR, RB2011, RB260GS | 可用！ |
+| AdvOptics MSA | GLC-ZX-SM | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1310nm | CCR, RB2011, RB260GS | 可用！ |
+| Proline | GLC-BX-D20-PRO | 1,25G | BiDi LC, SM | Tx:1490nm/Rx:1310nm | CRS125 | 可用！ |
+| Proline | GLC-BX-D40-PRO | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1490nm | CRS125 | 可用！ |
+| Foundry Networks | E1MG-BXU-AC | 1,25G | BiDi LC, SM | Tx:1310nm/Rx:1490nm | RB3011UiAS, hAP ac | 可用！ |
+| Avago | SFBR-5799APZ | 1,25G | Dual LC, MM | 850nm | CRS326, CRS112 | 在 1Gbps 模式下可用！ |
+| Eltex | NTU-SFP-100 | 1,25G | SC | N/A | RB4011iGS+ | 可用！ |
 
 </WideTable>
 
@@ -202,38 +203,38 @@ RouterOS v7 支持以下蜂窝调制解调器：
 
 <WideTable>
 
-| Brand | Model | Distance | Rate | Connector/Cable type | Wavelength | Tested with | Works / Doesn't |
+| 品牌 | 型号 | 距离 | 速率 | 接口/线缆类型 | 波长 | 测试搭配 | 可用 / 不可用 |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| MikroTik | S+85DLC03D | 300m | 10G | Dual LC, MM | 850nm | All MikroTik products with SFP/SFP+ interfaces | Natively supported |
-| MikroTik | S+31DLC10D | 10km | 10G | Dual LC, SM | 1310nm | All MikroTik products with SFP/SFP+ interfaces | Natively supported |
-| MikroTik | S+23LC10D | 10km | 10G | BiDi LC, SM | Tx:1270nm/Rx:1330nm | All MikroTik products with SFP/SFP+ interfaces | Natively supported |
-| MikroTik | S+32LC10D | 10km | 10G | BiDi LC, SM | Tx:1330nm/Rx:1270nm | All MikroTik products with SFP/SFP+ interfaces | Natively supported |
-| MikroTik | S+DA0001 | 1m | 10G | Twinax Copper | N/A | All MikroTik products with SFP/SFP+ interfaces | Natively supported |
-| MikroTik | S+DA0003 | 3m | 10G | Twinax Copper | N/A | All MikroTik products with SFP/SFP+ interfaces | Natively supported |
-| MikroTik | S+RJ10 | various, depending on link rate. Check brochure for more details | 10G/5G/2.5G/1G/100M/10M | RJ45 - Cat5E/Cat6/Cat7 | N/A | All MikroTik products with SFP+ interfaces | Natively supported |
-| Atop | APSP55B30CDL40 | 40km | 10G | Dual LC, SM | 1550nm | CRS series, CCR series devices with SFP+ interfaces | Does NOT work! |
-| Cisco | SFP-10G-LR | 10km | 10G | Dual LC, SM | 1310nm | RB2011LS-IN | Works! |
-| Dell (Finisar) | FTLX8571D3BCL | 300m | 10G | Dual LC, MM | 850nm | Most of the SFP/SFP+ MikroTik products | Works! |
-| Juniper (Finisar) | FTLX8571D3BCL-J1 | 300m | 10G | Dual LC, MM | 850nm | Most of the SFP/SFP+ MikroTik products | Works! |
-| Intel (Finisar) | FTLX8571D3BCV-IT | 300m | 10G | Dual LC, MM | 850nm | Most of the SFP/SFP+ MikroTik products | Works! |
-| OEM (Juniper?) | EX-SFP-10GE-SR-OEM | 300m | 10G | Dual LC, MM | 850nm | Most of the SFP/SFP+ MikroTik products | Works! |
-| Fiberstore | SFP-10G31-40 | 40km | 10G | Dual LC, SM | 1310nm | CRS series, CCR series devices with SFP+ interfaces | Works! |
-| Fiberstore | SFP-10G55-40 | 40km | 10G | Dual LC, SM | 1310nm | CRS series, CCR series devices with SFP+ interfaces | Works! |
-| Fiberstore | SFP-10G32-40 | 40km | 10G | BiDi LC, SM | Tx:1330nm/Rx:1270nm | CRS series, CCR series devices with SFP+ interfaces | Works! |
-| Fiberstore | SFP-10G23-40 | 40km | 10G | BiDi LC, SM | Tx:1270nm/Rx:1330nm | CRS series, CCR series devices with SFP+ interfaces | Works! |
-| Optech | OPAK-TX1-00-C | 30m | 10G | RJ45 - Cat 6a/7 Cable | N/A | CCR, CCR, CSS series devices with SFP+ interfaces | Works, starting with v6.40rc20 RouterOS build. |
-| ProLabs | SFP-10G-T-C | 30m | 10G | RJ45 - Cat 6a/7 Cable | N/A | CCR, CCR, CSS series devices with SFP+ interfaces | Works, starting with v6.40rc20 RouterOS build. |
+| MikroTik | S+85DLC03D | 300m | 10G | Dual LC, MM | 850nm | 所有带 SFP/SFP+ 接口的 MikroTik 产品 | 原生支持 |
+| MikroTik | S+31DLC10D | 10km | 10G | Dual LC, SM | 1310nm | 所有带 SFP/SFP+ 接口的 MikroTik 产品 | 原生支持 |
+| MikroTik | S+23LC10D | 10km | 10G | BiDi LC, SM | Tx:1270nm/Rx:1330nm | 所有带 SFP/SFP+ 接口的 MikroTik 产品 | 原生支持 |
+| MikroTik | S+32LC10D | 10km | 10G | BiDi LC, SM | Tx:1330nm/Rx:1270nm | 所有带 SFP/SFP+ 接口的 MikroTik 产品 | 原生支持 |
+| MikroTik | S+DA0001 | 1m | 10G | Twinax Copper | N/A | 所有带 SFP/SFP+ 接口的 MikroTik 产品 | 原生支持 |
+| MikroTik | S+DA0003 | 3m | 10G | Twinax Copper | N/A | 所有带 SFP/SFP+ 接口的 MikroTik 产品 | 原生支持 |
+| MikroTik | S+RJ10 | 各不相同，取决于链路速率。详情请参阅产品手册 | 10G/5G/2.5G/1G/100M/10M | RJ45 - Cat5E/Cat6/Cat7 | N/A | 所有带 SFP+ 接口的 MikroTik 产品 | 原生支持 |
+| Atop | APSP55B30CDL40 | 40km | 10G | Dual LC, SM | 1550nm | 带 SFP+ 接口的 CRS 系列、CCR 系列设备 | 不可用！ |
+| Cisco | SFP-10G-LR | 10km | 10G | Dual LC, SM | 1310nm | RB2011LS-IN | 可用！ |
+| Dell (Finisar) | FTLX8571D3BCL | 300m | 10G | Dual LC, MM | 850nm | 大多数 SFP/SFP+ MikroTik 产品 | 可用！ |
+| Juniper (Finisar) | FTLX8571D3BCL-J1 | 300m | 10G | Dual LC, MM | 850nm | 大多数 SFP/SFP+ MikroTik 产品 | 可用！ |
+| Intel (Finisar) | FTLX8571D3BCV-IT | 300m | 10G | Dual LC, MM | 850nm | 大多数 SFP/SFP+ MikroTik 产品 | 可用！ |
+| OEM (Juniper?) | EX-SFP-10GE-SR-OEM | 300m | 10G | Dual LC, MM | 850nm | 大多数 SFP/SFP+ MikroTik 产品 | 可用！ |
+| Fiberstore | SFP-10G31-40 | 40km | 10G | Dual LC, SM | 1310nm | 带 SFP+ 接口的 CRS 系列、CCR 系列设备 | 可用！ |
+| Fiberstore | SFP-10G55-40 | 40km | 10G | Dual LC, SM | 1310nm | 带 SFP+ 接口的 CRS 系列、CCR 系列设备 | 可用！ |
+| Fiberstore | SFP-10G32-40 | 40km | 10G | BiDi LC, SM | Tx:1330nm/Rx:1270nm | 带 SFP+ 接口的 CRS 系列、CCR 系列设备 | 可用！ |
+| Fiberstore | SFP-10G23-40 | 40km | 10G | BiDi LC, SM | Tx:1270nm/Rx:1330nm | 带 SFP+ 接口的 CRS 系列、CCR 系列设备 | 可用！ |
+| Optech | OPAK-TX1-00-C | 30m | 10G | RJ45 - Cat 6a/7 Cable | N/A | 带 SFP+ 接口的 CCR、CCR、CSS 系列设备 | 自 RouterOS v6.40rc20 版本起可用。 |
+| ProLabs | SFP-10G-T-C | 30m | 10G | RJ45 - Cat 6a/7 Cable | N/A | 带 SFP+ 接口的 CCR、CCR、CSS 系列设备 | 自 RouterOS v6.40rc20 版本起可用。 |
 
 </WideTable>
 
-## U.2 Disks for RDS
+## 用于 RDS 的 U.2 磁盘 {#u2-disks-for-rds}
 
-The RDS2216-2XG-4S+4XS-2XQ supports U.2 SSD drives of any capacity, with a physical height limitation of 7mm. While any drive meeting this physical requirement should be supported, the following models has been verified:
+RDS2216-2XG-4S+4XS-2XQ 支持任意容量的 U.2 SSD 硬盘，物理高度限制为 7mm。满足此物理要求的任何硬盘都应受支持，但以下型号已经过验证：
 
 - Samsung PM9A3
 - Samsung PM983
-- Micron 7300 series
-- Micron 7400 series
+- Micron 7300 系列
+- Micron 7400 系列
 - WD DC SN640
 - Transcend UTE210T
 - Innodisk 4TG2-P

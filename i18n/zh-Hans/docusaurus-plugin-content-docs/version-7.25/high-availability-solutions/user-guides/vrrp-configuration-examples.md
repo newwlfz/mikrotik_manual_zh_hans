@@ -1,14 +1,15 @@
 ---
-title: "VRRP Configuration Examples"
+title: "VRRP 配置示例"
 description: "本页提供 MikroTik RouterOS 的基本 VRRP 配置示例，演示如何在两台路由器之间设置主备冗余，共享 IP 地址，并在故障转移期间更新 ARP 表。"
 tags:
   - 'vrrp'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/user-guides/vrrp-configuration-examples
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "VRRP 配置示例"
 ---
 
 ## 基本设置 {#basic-setup}

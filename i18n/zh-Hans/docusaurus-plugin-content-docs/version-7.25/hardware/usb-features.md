@@ -1,15 +1,16 @@
 ---
-title: "USB Features"
+title: "USB 功能"
 description: "本页介绍 MikroTik RouterOS 中的 USB 功能，包括可配置持续时间和总线选择的 USB 电源复位功能、USB 端口类型路由选项（auto/USB-type-A/mini-PCIe），以及特定型号对 micro USB 主机模式的支持，并包含有关设备兼容性的警告。"
 tags:
   - 'usb'
   - 'power-management'
 source: https://manual.mikrotik.com/docs/7.25/hardware/usb-features
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "USB 功能"
 ---
 
 ## 摘要 {#summary}

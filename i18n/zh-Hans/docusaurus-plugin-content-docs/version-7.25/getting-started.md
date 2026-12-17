@@ -1,14 +1,15 @@
 ---
-title: "Getting Started"
-description: 'Getting Started provides essential instructions for initial RouterOS setup including connection methods, admin interface access, and basic security tasks to bring a MikroTik router into service.'
+title: "开始使用"
+description: "入门部分提供 RouterOS 初始设置的基本说明，包括连接方式、管理界面访问以及使 MikroTik 路由器投入使用的基础安全任务。"
 tags:
   - 'first-time-configuration'
 source: https://manual.mikrotik.com/docs/7.25/getting-started
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "开始使用"
 ---
 
 入门指南涵盖 RouterOS 的初始设置、配置管理、安装、许可、升级、备份以及首次安全任务。使用本节内容可将路由器投入运行，并维护基础系统。
@@ -25,6 +26,6 @@ translation_source: "tm"
    - **MikroTik 移动应用**（iOS / Android）
 4. 以用户 **`admin`** 身份登录。设备专用密码印在**路由器上的贴纸**上（设备包装盒上也有）。
 
-You're in. When you're ready to actually configure internet access, Wi-Fi, firewall rules, and so on, follow the full [First Time Configuration](/docs/getting-started/first-time-configuration) guide.
+已登录。准备实际配置互联网访问、Wi-Fi、防火墙规则等内容时，请遵循完整的[首次配置](/docs/getting-started/first-time-configuration)指南。
 
 <DocCardList />

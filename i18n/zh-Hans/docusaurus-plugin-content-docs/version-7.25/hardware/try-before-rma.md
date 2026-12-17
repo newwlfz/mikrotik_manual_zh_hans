@@ -1,55 +1,56 @@
 ---
-title: "Try Before RMA"
-description: 'A pre-RMA diagnostic checklist for MikroTik hardware. Rule out common power, boot, connectivity, and LTE issues before submitting a warranty request.'
+title: "RMA 前先试用"
+description: "MikroTik 硬件 RMA 前诊断检查清单。提交保修申请前，排除常见的电源、启动、连接和 LTE 问题。"
 tags:
   - 'hardware'
   - 'troubleshooting'
   - 'rma'
 source: https://manual.mikrotik.com/docs/7.25/hardware/try-before-rma
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "RMA 前先试用"
 ---
 
 在提交设备保修维修（RMA）前，请先完成以下检查。许多看似硬件故障的现象实际上由电源、线缆、软件版本或配置引起，无需寄回设备即可解决。
 
 ## 电源与启动 {#power-and-boot}
 
-| Symptom | What to try |
+| 症状 | 可尝试的操作 |
 | :-- | :-- |
-| Device does not power on | Use a different compatible power supply and/or PoE injector. |
-| Device does not boot | Load the backup RouterBOOT: hold the **Reset** button, power on the device, keep holding **Reset** for 2–3 seconds. If the device boots, upgrade the bootloader with `/system/routerboard/upgrade`. If it still fails, reinstall with [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall). |
-| Device reboots under load | Try a different power supply. Upgrade RouterOS to the latest Stable version. Reset the configuration with `/system/reset-configuration`. |
-| Device reboots without load | Upgrade RouterOS to the latest Stable version. Reset the configuration with `/system/reset-configuration`. |
+| 设备无法开机 | 使用其他兼容的电源和/或 PoE 注入器。 |
+| 设备无法启动 | 加载备份 RouterBOOT：按住 **Reset** 按钮，给设备上电，继续按住 **Reset** 2–3 秒。如果设备能够启动，请使用 `/system/routerboard/upgrade` 升级引导程序。如果仍然失败，请使用 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) 重新安装。 |
+| 设备在负载下重启 | 尝试使用其他电源。将 RouterOS 升级到最新的 Stable 版本。使用 `/system/reset-configuration` 重置配置。 |
+| 设备在空载时重启 | 将 RouterOS 升级到最新的 Stable 版本。使用 `/system/reset-configuration` 重置配置。 |
 
-## Ethernet and SFP
+## 以太网与 SFP {#ethernet-and-sfp}
 
-| Symptom | What to try |
+| 症状 | 可尝试的操作 |
 | :-- | :-- |
-| Cannot connect to the device | Try a different port — you may be using the WAN port from the default configuration. Verify the cable and port are not physically damaged. |
-| Unable to [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) | Ensure a direct Ethernet connection, same subnet, and disabled firewalls. Try placing a switch between the PC and the device. See the [Netinstall guide](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows) for details. |
-| Ethernet port not linking | Try a different Ethernet cable. If PoE-in is used, try a different PoE injector. |
-| SFP / SFP+ / QSFP port not linking or low throughput | Ensure both ends of the link are compatible. Use the correct optical cable type (single-mode or multimode). Verify the SFP module is supported. |
+| 无法连接到设备 | 尝试使用其他端口——您可能正在使用默认配置中的 WAN 端口。请检查网线和端口是否物理损坏。 |
+| 无法执行 [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall) | 确保使用直接以太网连接、处于同一子网，并已禁用防火墙。尝试在 PC 与设备之间接入一台交换机。详情请参阅 [Netinstall 指南](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows)。 |
+| 以太网端口未建立链路 | 尝试更换一根以太网网线。如果使用 PoE-in，请尝试更换 PoE 注入器。 |
+| SFP / SFP+ / QSFP 端口未建立链路或吞吐量低 | 确保链路两端兼容。使用正确的光缆类型（单模或多模）。确认 SFP 模块受支持。 |
 
 ## LTE
 
-| Symptom | What to try |
+| 现象 | 可尝试的操作 |
 | :-- | :-- |
-| SIM card not recognized | Try a different SIM card. Check the card orientation and ensure it is fully inserted or clicked into the slot. |
-| LTE does not connect | Verify the APN is correct. Check your service provider's documentation for the required APN value. |
-| LTE connects but no data passes | Verify the APN is correct. Ensure routing and firewall rules allow traffic. |
-| Missing LTE interface | Confirm the device is an LTE Kit variant and that the modem is physically installed. |
-| LTE modem not recognized | Install the latest RouterOS Stable version. |
+| 无法识别 SIM 卡 | 尝试更换 SIM 卡。检查卡的插入方向，并确保其已完全插入或卡入插槽。 |
+| LTE 无法连接 | 确认 APN 正确。请查阅服务提供商的文档以获取所需的 APN 值。 |
+| LTE 已连接但无数据传输 | 确认 APN 正确。确保路由和防火墙规则允许流量通过。 |
+| 缺少 LTE 接口 | 确认设备为 LTE Kit 型号，且调制解调器已物理安装。 |
+| 无法识别 LTE 调制解调器 | 安装最新 RouterOS Stable 版本。 |
 
 ## Other
 
-| Symptom | What to try |
+| 现象 | 可尝试的操作 |
 | :-- | :-- |
-| LED not working | Install the latest RouterOS Stable version and apply the default configuration. |
-| Case is bent or damaged | Inspect the packaging for damage. Shipping damage should be reported to the shipping company. |
+| LED 不工作 | 安装最新 RouterOS Stable 版本并应用默认配置。 |
+| 外壳弯曲或损坏 | 检查包装是否损坏。运输损坏应向运输公司报告。 |
 
 :::info
-If none of the above steps resolve the issue, contact [MikroTik support](https://mikrotik.com/support) with a description of the problem and a [support output file (`supout.rif`)](/docs/getting-started/supout-rif).
+如果上述步骤均无法解决问题，请联系 [MikroTik 支持](https://mikrotik.com/support)，说明问题并提供[支持输出文件（`supout.rif`）](/docs/getting-started/supout-rif)。
 :::

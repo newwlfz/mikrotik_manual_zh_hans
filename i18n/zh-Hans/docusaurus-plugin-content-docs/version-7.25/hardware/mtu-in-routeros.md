@@ -1,15 +1,16 @@
 ---
-title: "MTU in RouterOS"
+title: "RouterOS 中的 MTU"
 description: "本页介绍 MikroTik RouterOS 中的最大传输单元（MTU）配置，说明其对网络效率与兼容性的重要性。内容涵盖不同的 MTU 类型，包括二层/三层 MTU 和完整帧 MTU，并详细说明各 RouterBoard 型号支持的值。"
 tags:
   - 'mtu'
   - 'l2mtu'
 source: https://manual.mikrotik.com/docs/7.25/hardware/mtu-in-routeros
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "memory"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+sidebar_label: "RouterOS 中的 MTU"
 ---
 
 ## 简介 {#introduction}

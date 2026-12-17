@@ -1,15 +1,15 @@
 ---
 title: "VRRP"
-description: 'This page describes the Virtual Router Redundancy Protocol (VRRP) in MikroTik RouterOS, explaining how it provides router redundancy through IPv4/IPv6 multicast communication and prioritized election among routers. It covers VRRP configuration, virtual MAC address assignment, owner/master/backup roles, and emphasizes version compatibility and warning about deprecated authentication in VRRPv'
+description: "本页介绍 MikroTik RouterOS 中的虚拟路由冗余协议（VRRP），说明其如何通过 IPv4/IPv6 组播通信在路由器之间进行优先级选举，从而实现路由器冗余。内容涵盖 VRRP 配置、虚拟 MAC 地址分配以及 owner/master/backup 角色，并着重强调了版本兼容性，同时提醒 VRRPv 中的认证方式已被弃用。"
 tags:
   - 'vrrp'
   - 'routing-redundancy'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/vrrp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:54:45.636Z"
+translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
-translation_source: "tm"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
 ---
 
 ## 摘要 {#summary}
@@ -173,19 +173,19 @@ RouterOS 不能配置为 Owner。VRRP 地址与真实 IP 地址不应相同。
 
 与其他高可用性功能类似，RouterOS v7 支持 VRRP 连接跟踪同步。
 
-The VRRP connection tracking synchronization requires that RouterOS [connection tracking](/docs/firewall-and-quality-of-service/connection-tracking) is running. By default, connection tracking is working in `auto` mode. If VRRP devices do not contain any firewall rules, you need to manually enable connection tracking:
+VRRP 连接跟踪同步要求 RouterOS [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking) 正在运行。默认情况下，连接跟踪以 `auto` 模式运行。如果 VRRP 设备不包含任何防火墙规则，则需要手动启用连接跟踪：
 
 ```ros
 /ip/firewall/connection/tracking/set enabled=yes
 ```
 
-To sync connection tracking entries configure the device as follows:
+要同步连接跟踪条目，请按如下方式配置设备：
 
 ```ros
 /interface/vrrp/set vrrp1 sync-connection-tracking=yes
 ```
 
-Verify configuration in the logging section:
+在日志部分验证配置：
 
 ```ros
 16:14:06 vrrp,info vrrp1 now MASTER, master down timer
@@ -193,16 +193,15 @@ Verify configuration in the logging section:
 16:14:06 vrrp,info vrrp1 starting CONNTRACK MASTER
 ```
 
-Connection tracking entries are synchronized only from the Master to the Backup device.
+连接跟踪条目仅从 Master 设备同步到 Backup 设备。
 
-When both `sync-connection-tracking` and `preemption-mode` are enabled, and a router with higher VRRP priority becomes online, the connections get synchronized first, and only then the router with higher priority becomes the VRRP master.
+当 `sync-connection-tracking` 和 `preemption-mode` 均启用，且具有更高 VRRP 优先级的路由器上线时，连接会先同步，之后该更高优先级的路由器才成为 VRRP master。
 
 :::tip
-If multiple VRRP interfaces are configured between two units and `sync-connection-tracking=yes` is required, it must be enabled only on one of the VRRP interfaces, preferably the one designated as the `group-authority`.
-
+如果在两台设备之间配置了多个 VRRP 接口，并且需要 `sync-connection-tracking=yes`，则该参数只能在一个 VRRP 接口上启用，最好是在指定为 `group-authority` 的那个接口上启用。
 :::
 
-Example `connection-tracking-mode` configuration:
+`connection-tracking-mode` 配置示例：
 ```
 R1
 /interface/vrrp
@@ -215,9 +214,9 @@ add connection-tracking-mode=active-active connection-tracking-port=8275 interfa
 add connection-tracking-mode=active-active connection-tracking-port=8276 interface=ether1 name=vrrp40 priority=155 sync-connection-tracking=yes vrid=2
 ```
 
-`group-authority` configuration example:
+`group-authority` 配置示例：
 
-VRRP instances run on LAN and WAN networks with NAT between them. If one VRRP instance is Master and the other is Backup on the same device, the entire network malfunctions due to NAT failure. Grouping LAN and WAN VRRP interfaces ensures that both are either VRRP Master or Backup. In a VRRP group, VRRP advertisements are sent only by the group authority. In a typical WAN+LAN setup, you should use the LAN network as the group authority to keep VRRP control traffic in the internal network.
+VRRP 实例运行于 LAN 和 WAN 网络，两者之间进行 NAT。若同一设备上一个 VRRP 实例为 Master、另一个为 Backup，则由于 NAT 失效，整个网络将无法正常工作。将 LAN 与 WAN 的 VRRP 接口分组，可确保两者同为 VRRP Master 或 Backup。在 VRRP 组中，VRRP 通告仅由 group authority 发送。在典型的 WAN+LAN 部署中，应将 LAN 网络用作 group authority，以便将 VRRP 控制流量保留在内部网络中。
 ```
 /interface/vrrp
 add name=vrrp-wan interface=sfp-sfpplus1 vrid=1 priority=100
@@ -229,9 +228,9 @@ set [find] group-authority=vrrp-lan
 
 ### IPv4
 
-Setting up a Virtual Router is quite easy, only two actions are required - create a VRRP interface and set Virtual Router's IP address.
+设置虚拟路由器非常简单，只需执行两个操作：创建 VRRP 接口并设置虚拟路由器的 IP 地址。
 
-For example, add VRRP to ether1 and set VR's address to 192.168.1.1
+例如，在 ether1 上添加 VRRP，并将 VR 的地址设置为 192.168.1.1
 
 ```ros
 /interface/vrrp/add name=vrrp1 interface=ether1
@@ -239,27 +238,26 @@ For example, add VRRP to ether1 and set VR's address to 192.168.1.1
 /ip/address/add address=192.168.1.1/32 interface=vrrp1
 ```
 
-Notice that only the 'interface' parameter was specified when adding VRRP. It is the only parameter required to be set manually. Other parameters, if not specified, will be set to their defaults: `vrid=1, priority=100` and `authentication=none`.
+请注意，添加 VRRP 时仅指定了 'interface' 参数。它是唯一需要手动设置的参数。其他参数若未指定，将使用默认值：`vrid=1, priority=100` 和 `authentication=none`。
 
 :::warning
-The address on the VRRP interface must have a /32 netmask if the address configured on VRRP is from the same subnet as on any other interface of the router.
-
+如果 VRRP 上配置的地址与路由器任何其他接口上的地址位于同一子网，则 VRRP 接口上的地址必须使用 /32 子网掩码。
 :::
 
-Before VRRP can operate correctly, a correct IP address is required on ether1. In this example, it is 192.168.1.2/24.
+要使 VRRP 正常运行，ether1 上需要配置正确的 IP 地址。在本例中，该地址为 192.168.1.2/24。
 
 ### IPv6
 
-To make VRRP work in IPv6 networks, several additional options must be enabled - v3 support is required and the protocol type should be set to IPv6:
+要使 VRRP 在 IPv6 网络中正常工作，必须启用若干附加选项：需要支持 v3，并且协议类型应设置为 IPv6：
 
 ```ros
 /interface/vrrp/add name=vrrp1 interface=ether1 version=3 v3-protocol=ipv6
 ```
 
-Now when the VRRP interface is set, we can add a global address and enable ND advertisement:
+VRRP 接口设置完成后，现在即可添加全局地址并启用 ND 通告：
 
 ```ros
 /ipv6/address/add address=FEC0:0:0:FFFF::1/64 advertise=yes interface=vrrp1
 ```
 
-No additional address configuration is required as it is in the IPv4 case. IPv6 uses link-local addresses to communicate between nodes.
+与 IPv4 的情况一样，无需额外的地址配置。IPv6 使用链路本地地址在节点之间通信。
