@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T05:44:35.541Z"
+translated_at: "2026-12-17T01:12:41.736Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -25,7 +25,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 
 ## 通用接口属性 {#general-interface-properties}
 
-**Sub-menu:** `/interface/wireless`
+**子菜单：** `/interface/wireless`
 
 | Property | Description |
 | :-- | :-- |

@@ -1,15 +1,16 @@
 ---
-title: "CHR: Licensing"
-description: 'CHR offers four license levels—Free, P1 (Perpetual-1), P10 (Perpetual-10), and P-Unlimited—with trial periods available for paid options. Licenses are perpetual, tied to the CHR system ID, and require periodic renewal by using the MikroTik account server. Trial licenses can be upgraded before expiration, while expired instances'
+title: "CHR：许可"
+description: "CHR 提供四档许可证级别：Free、P1 (Perpetual-1)、P10 (Perpetual-10) 和 P-Unlimited，付费选项提供试用期。许可证为永久有效，与 CHR 系统 ID 绑定，并需使用 MikroTik 账户服务器定期续订。试用许可证可在到期前升级，而过期的实例"
 tags:
   - 'licensing'
   - 'chr'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/routeros-licensing/chr/chr-licensing
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:26:45.393Z"
+translated_at: "2026-12-17T01:12:41.736Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "CHR：许可"
 ---
 
 ## 概述 {#overview}
@@ -382,32 +383,32 @@ P-Unlimited（perpetual-unlimited）许可证是当前可用的最高等级。�
 
 CHR 许可需要定期与 MikroTik 许可服务器通信，以保持许可有效。
 
-In the [`/system/license`](/docs/cli-reference/system/license) menu, the router displays two timestamps:
+在 [`/system/license`](/docs/cli-reference/system/license) 菜单中，路由器会显示两个时间戳：
 
-- **next-renewal-at** — the next time the router attempts to contact the MikroTik license server.
-- **deadline-at** — the latest time by which successful communication with the license server must occur.
+- **next-renewal-at** — 路由器下次尝试联系 MikroTik 许可证服务器的时间。
+- **deadline-at** — 必须成功与许可证服务器通信的最晚时间。
 
-The CHR instance communicates with the license server at:
+CHR 实例与许可服务器通信的地址为：
 
 `licence.mikrotik.com`
 
-### Renewal Process
+### 续订流程 {#renewal-process}
 
-- After the **next-renewal-at** time passes, the router attempts license renewal once every hour.
-- Renewal attempts continue until the server responds successfully.
+- **next-renewal-at** 时间过后，路由器每小时尝试续订许可证一次。
+- 续订尝试会持续进行，直到服务器成功响应。
 
-### License Expiration
+### 许可证过期 {#license-expiration}
 
-If the router cannot contact the license server before the **deadline-at** time:
+如果路由器在 **deadline-at** 时间之前无法联系许可证服务器：
 
-- The license enters an expired state.
-- RouterOS upgrades are no longer allowed.
-- Package changes (enable/disable/install/remove) are no longer allowed.
-- The router continues operating with the current license level.
+- 许可证进入过期状态。
+- 不再允许升级 RouterOS。
+- 不再允许更改软件包（启用/禁用/安装/移除）。
+- 路由器继续以当前许可证级别运行。
 
-### Successful Renewal
+### 成功续订 {#successful-renewal}
 
-After successful communication with the license server:
+与许可证服务器成功通信后：
 
-- The **next-renewal-at** timestamp is updated.
-- The **deadline-at** timestamp is updated.
+- **next-renewal-at** 时间戳会更新。
+- **deadline-at** 时间戳会更新。

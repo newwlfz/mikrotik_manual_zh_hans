@@ -6,9 +6,9 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/software-specifications
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-16T07:26:45.393Z"
+translated_at: "2026-12-17T01:12:41.736Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
 ---
 
@@ -24,20 +24,20 @@ translation_source: "llm"
 - Linux 内核支持的网卡。
 
 :::info
-NVMe storage is supported only for CHR, x86, Tile, and MMIPS architectures. Check each product brochure or block diagram for specific information.
+NVMe 存储仅在 CHR、x86、Tile 和 MMIPS 架构上受支持。具体信息请查阅各产品手册或框图。
 :::
 
 :::info
-RouterOS 7 with default configuration requires at least 32 MB of RAM, but for more advanced configuration, we suggest at least 64 MB.
+采用默认配置的 RouterOS 7 至少需要 32 MB 内存，但对于更复杂的配置，建议至少 64 MB。
 :::
 
-## Installation
+## 安装 {#installation}
 
-- [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall): Full network-based installation from PXE- or EtherBoot-enabled network card.
-- [CHR](/docs/getting-started/installation-and-upgrade/install/chr-installation): RouterOS version intended for running as a virtual machine.
-- CD-based installation.
+- [Netinstall](/docs/getting-started/installation-and-upgrade/netinstall)：通过支持 PXE 或 EtherBoot 的网卡进行完整的网络安装。
+- [CHR](/docs/getting-started/installation-and-upgrade/install/chr-installation)：用于以虚拟机方式运行的 RouterOS 版本。
+- 基于 CD 的安装。
 
-## Configuration
+## 配置 {#configuration}
 
 - MAC-based access for initial configuration.
 - [WinBox](/docs/management-tools/winbox) – standalone Windows GUI configuration tool.

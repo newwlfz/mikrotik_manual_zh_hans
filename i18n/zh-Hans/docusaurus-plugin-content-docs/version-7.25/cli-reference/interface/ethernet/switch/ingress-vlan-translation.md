@@ -2,7 +2,7 @@
 title: "ingress-vlan-translation"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T00:12:45.169Z"
+translated_at: "2026-12-17T01:12:41.736Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -51,7 +51,7 @@ Enables or disables PCP propagation.
 </ArgTable>
 Below is a table of traffic that triggers a rule that has a certain VLAN format set; note that traffic that is tagged with VLAN ID 0 is a special case that is also taken into account.
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | **any** | Accepts:Untagged trafficTagged trafficTagged traffic with priority setVLAN 0 trafficVLAN 0 traffic with priority set |
 | **priority-tagged-or-tagged** | Accepts:Tagged trafficTagged traffic with priority setVLAN 0 trafficVLAN 0 traffic with priority set |

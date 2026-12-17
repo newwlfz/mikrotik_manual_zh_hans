@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T00:12:45.998Z",
- "finished_at": "2026-12-17T00:53:13.136Z",
+ "started_at": "2026-12-17T01:12:42.255Z",
+ "finished_at": "2026-12-17T01:40:12.489Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 102,
- "translated_blocks": 0,
- "translated_titles": 1,
- "translated_sidebar_labels": 1,
+ "translated": 126,
+ "translated_blocks": 11,
+ "translated_titles": 2,
+ "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 102,
- "pages": 36,
+ "llm_translated": 11,
+ "tm_reused": 115,
+ "pages": 47,
  "block_errors": [
   {
    "file": "docs-7.24/developer-guides/scripting.md",
@@ -21,19 +21,14 @@
    "sample": "- `:put` - `/ip route get` - `find gateway=1.1.1.1`"
   },
   {
-   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- dst-port - src-port"
-  },
-  {
    "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/snmp.md",
    "reason": "model-kept-english-after-retry",
    "sample": "MIKROTIK-MIB MIB-2 HOST-RESOURCES-MIB IF-MIB IP-MIB IP-FORWARD-MIB IPV6-MIB BRID"
   },
   {
-   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+   "file": "docs-7.24/bridging-and-switching/marvell-prestera-switch-chip-features.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
+   "sample": "- dst-port - src-port"
   },
   {
    "file": "docs-7.24/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
@@ -41,19 +36,14 @@
    "sample": "- source.ip - source.port - destination.ip - destination.port - network.transpor"
   },
   {
+   "file": "docs-7.24/cli-reference/routing/bgp/session/clear.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "* input-last-notification * limit-exceeded * output-last-notification * refused-"
+  },
+  {
    "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- **queue-type** - [队列](/docs/firewall-and-quality-of-service/queues/htb-hierarc"
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::tip[使用 FlashFig 批量配置] 如需大规模部署多台设备，请使用 FlashFig 工具： - [使用 FlashFig 批量配置 MikroT"
-  },
-  {
-   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
   },
   {
    "file": "docs-7.24/firewall-and-quality-of-service/user-guides/port-knocking.md",
@@ -66,9 +56,24 @@
    "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
   },
   {
+   "file": "docs-7.24/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management/default-configuration-passwords.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": ":::tip[使用 FlashFig 批量配置] 如需大规模部署多台设备，请使用 FlashFig 工具： - [使用 FlashFig 批量配置 MikroT"
+  },
+  {
    "file": "docs-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
    "reason": "meta_reply",
    "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
+  },
+  {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- IDE - VMware Paravirtual SCSI - LSI Logic SAS - LSI Logic Parallel"
   },
   {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
@@ -76,9 +81,9 @@
    "sample": "- IDE - SCSI"
   },
   {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "- IDE - VMware Paravirtual SCSI - LSI Logic SAS - LSI Logic Parallel"
+   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
   },
   {
    "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
@@ -91,14 +96,24 @@
    "sample": "- Amazon Web Services (AWS) - Google Cloud Platform (GCP) - [Hetzner Cloud](/doc"
   },
   {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "structure",
+   "sample": "> :local broker \"tb\""
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local topic \"v1/gateway/telemetry\""
+  },
+  {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| 15ff4f09010032a500000000ffff `5019` bd5954000061 | | --- |"
   },
   {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
-   "sample": "> :local broker \"tb\""
+   "file": "docs-7.24/internet-of-things/bluetooth.md",
+   "reason": "echo",
+   "sample": "- `AA:BB:CC:DD:*:*` - `AA:BB:CC:DD:EE:*` - `AA:*:*:*:*:*`"
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
@@ -107,27 +122,12 @@
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "> :local topic \"v1/gateway/telemetry\""
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth.md",
-   "reason": "echo",
-   "sample": "- `AA:BB:CC:DD:*:*` - `AA:BB:CC:DD:EE:*` - `AA:*:*:*:*:*`"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "model-kept-english-after-retry",
+   "reason": "not_translated",
    "sample": "> :local addressRegex \"DC:2C:6E:0F:C0:3D\""
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
+   "reason": "structure",
    "sample": "> :local advertisingDataRegex \"15ff4f09\""
   },
   {
@@ -161,11 +161,6 @@
    "sample": "- Cloudflare - Google - NextDNS - OpenDNS"
   },
   {
-   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "> :local broker \"tb\""
-  },
-  {
    "file": "docs-7.24/network-management/dns.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- Mullvad - Yandex - UncensoredDNS - Quad9"
@@ -178,22 +173,17 @@
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
    "reason": "not_translated",
-   "sample": "> :local topic \"v1/gateway/telemetry\""
+   "sample": "> :local broker \"tb\""
   },
   {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### CPE RouterMode \\* 无线接口连接至提供商网络（WAN） 此处指的是 LTE 接口，而非无线接口。 \\* WAN 端口受防"
+   "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
+   "reason": "not_translated",
+   "sample": "> :local topic \"v1/gateway/telemetry\""
   },
   {
    "file": "docs-7.24/network-management/openflow.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- OFPC\\_IP\\_REASM - OFPC\\_QUEUE\\_STATS - OFPC\\_PORT\\_BLOCKED"
-  },
-  {
-   "file": "docs-7.24/network-management/proxy.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk="
   },
   {
    "file": "docs-7.24/network-management/openflow.md",
@@ -206,24 +196,24 @@
    "sample": "> :local addressRegex \"DC:2C:6E:0F:C0:3D\""
   },
   {
-   "file": "docs-7.24/network-management/proxy.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk= - cache-path="
-  },
-  {
    "file": "docs-7.24/network-management/openflow.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- OFPT\\_SET\\_ASYNC - OFPAT\\_SET\\_NW\\_TTL - OFPAT\\_DEC\\_NW\\_TTL - OFPAT\\_COPY\\_TT"
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
+   "reason": "structure",
    "sample": "> :local advertisingDataRegex \"15ff4f09\""
   },
   {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "file": "docs-7.24/network-management/proxy.md",
    "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### RouterMode \\* WAN 端口受防火墙保护并已启用 DHCP Client \\* 无线接口和以太网接口（WAN 端口除外）属于"
+   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk="
+  },
+  {
+   "file": "docs-7.24/network-management/proxy.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- max-cache-size= - max-cache-object-size= - cache-on-disk= - cache-path="
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
@@ -238,12 +228,7 @@
   {
    "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
-   "sample": ":::info ### LAN - etherx 上的 IP：192.168.88.1/24; ### 登录 {#login-7} - admin 没有密码。 "
-  },
-  {
-   "file": "docs-7.24/virtual-private-networks/l2tp.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "`/interface/l2tp-ether/add` connect-to=1.1.1.1 disabled=no"
+   "sample": ":::info ### CPE RouterMode \\* 无线接口连接至提供商网络（WAN） 此处指的是 LTE 接口，而非无线接口。 \\* WAN 端口受防"
   },
   {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
@@ -252,8 +237,13 @@
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-   "reason": "not_translated",
+   "reason": "structure",
    "sample": "> :local gwName \"1\""
+  },
+  {
+   "file": "docs-7.24/virtual-private-networks/l2tp.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "`/interface/l2tp-ether/add` connect-to=1.1.1.1 disabled=no"
   },
   {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
@@ -286,9 +276,19 @@
    "sample": "**Eos_Leaf**"
   },
   {
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": ":::info ### RouterMode \\* WAN 端口受防火墙保护并已启用 DHCP Client \\* 无线接口和以太网接口（WAN 端口除外）属于"
+  },
+  {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
    "reason": "model-kept-english-after-retry",
    "sample": "**Eos_Leaf**"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": ":::info ### LAN - etherx 上的 IP：192.168.88.1/24; ### 登录 {#login-7} - admin 没有密码。 "
   },
   {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
@@ -311,14 +311,14 @@
    "sample": "- Wireless Wire kit - wAP 60G - SXTsq60 Lite60 - wAP 60G AP"
   },
   {
-   "file": "docs-7.24/wireless/w60g.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- Wireless Wire Dish"
-  },
-  {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
    "reason": "model-kept-english-after-retry",
    "sample": "**Eos_Leaf**"
+  },
+  {
+   "file": "docs-7.24/wireless/w60g.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- Wireless Wire Dish"
   },
   {
    "file": "docs-7.24/user-guides/routing-and-networking-protocols/unicast/evpn.md",
@@ -339,11 +339,6 @@
    "file": "docs-7.25/developer-guides/scripting.md",
    "reason": "echo",
    "sample": "- `:put` - `/ip route get` - `find gateway=1.1.1.1`"
-  },
-  {
-   "file": "docs-7.25/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-   "reason": "meta_reply",
-   "sample": "| Property | Description | | :-- | :-- | | **any** | Accepts:Untagged trafficTag"
   },
   {
    "file": "docs-7.25/diagnostics-monitoring-and-troubleshooting/snmp.md",
@@ -369,6 +364,61 @@
    "file": "docs-7.25/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- **Queue01** limit-at=0Mbps max-limit=10Mbps - **Queue02** limit-at=4Mbps max-l"
+  },
+  {
+   "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "| | | | :-- | :-- | | *mode* | station | | *band* | 2ghz-b/g/n | | *tx-chains* |"
+  },
+  {
+   "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
+  },
+  {
+   "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 2ghz-b/g/n | | *tx-chains*"
+  },
+  {
+   "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 2ghz-b/g/n | | *tx-chains*"
+  },
+  {
+   "file": "docs-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
+   "reason": "meta_reply",
+   "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
+  },
+  {
+   "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 5ghz-a/n/ac | | *tx-chains"
+  },
+  {
+   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- IDE - VMware Paravirtual SCSI - LSI Logic SAS - LSI Logic Parallel"
+  },
+  {
+   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- IDE - SCSI"
+  },
+  {
+   "file": "docs-7.25/getting-started/configuration-management/default-configuration-passwords.md",
+   "reason": "echo",
+   "sample": ":::tip[使用 Flashfig 批量配置] 批量部署多台设备时，请使用 Flashfig 工具： - [使用 Flashfig 批量配置 MikroTik"
+  },
+  {
+   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
+  },
+  {
+   "file": "docs-7.25/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- Amazon Web Services (AWS) - Google Cloud Platform (GCP) - [Hetzner Cloud](/doc"
   }
  ],
  "policy_bilingual": {},
@@ -395,12 +445,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 41444,
-  "titles": 845,
-  "labels": 139,
-  "descriptions": 589,
-  "pages": 2202,
-  "units": 43017,
+  "blocks": 41419,
+  "titles": 844,
+  "labels": 138,
+  "descriptions": 588,
+  "pages": 2199,
+  "units": 42989,
   "bySection": {
    "docs": {
     "blocks": 18819,
@@ -409,13 +459,13 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 7645,
-    "titles": 151,
-    "sidebar_labels": 137,
-    "descriptions": 202
+    "blocks": 7621,
+    "titles": 150,
+    "sidebar_labels": 136,
+    "descriptions": 201
    },
    "docs-7.24": {
-    "blocks": 409,
+    "blocks": 408,
     "titles": 2,
     "sidebar_labels": 2,
     "descriptions": 2
@@ -12560,23 +12610,7 @@
    },
    {
     "section": "docs-7.25",
-    "path": "cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
     "path": "cli-reference/routing/bgp/session/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/apps/available-apps.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -12664,16 +12698,8 @@
    },
    {
     "section": "docs-7.25",
-    "path": "getting-started/routeros-licensing/chr/chr-licensing.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "getting-started/routeros-licensing/x86.md",
-    "blocks": 35,
+    "blocks": 29,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12681,7 +12707,7 @@
    {
     "section": "docs-7.25",
     "path": "getting-started/software-specifications.md",
-    "blocks": 28,
+    "blocks": 23,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -14697,7 +14723,7 @@
    {
     "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 245,
+    "blocks": 244,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -18067,9 +18093,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 129144,
-  "completion": 50675,
-  "calls": 112
+  "prompt": 168272,
+  "completion": 75185,
+  "calls": 137
  },
  "model": "subq-savant-1.4-free",
  "error": null
