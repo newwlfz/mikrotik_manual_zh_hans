@@ -35069,8 +35069,8 @@
    "source_blocks": "417441166b98f86c15bad9a8f7dd82694daaefcd",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "d68336cf0627af17544aa296e9f3bf772685abfef10b5aec32d79c21c5401a0c",
-   "mdx_checked_sha256": "d68336cf0627af17544aa296e9f3bf772685abfef10b5aec32d79c21c5401a0c"
+   "overlay_sha256": "654397c5f25a2f37a2925bbc6961c440f8e3f06eaec0c241babf3ab9941d647a",
+   "mdx_checked_sha256": "654397c5f25a2f37a2925bbc6961c440f8e3f06eaec0c241babf3ab9941d647a"
   },
   "docs/cli-reference/console/inspect.md": {
    "section": "docs",
@@ -36681,7 +36681,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "5714f69aefde3655ee81eeaf7404373ecc21697a263742d3df8e6695d0ad33fc",
-   "mdx_checked_sha256": "5714f69aefde3655ee81eeaf7404373ecc21697a263742d3df8e6695d0ad33fc"
+   "mdx_checked_sha256": "5714f69aefde3655ee81eeaf7404373ecc21697a263742d3df8e6695d0ad33fc",
+   "fence_checked_sha256": "5714f69aefde3655ee81eeaf7404373ecc21697a263742d3df8e6695d0ad33fc"
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md": {
    "section": "docs",
@@ -36710,182 +36711,286 @@
    "source": "docs/cli-reference/interface/ethernet/switch/mac-based-vlan.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/mac-based-vlan.md",
    "source_sha256": "6c3f52bb1e1cd09c92a8c5f48cb1bafdd5a636747009955ffeff7e70f02ed775",
-   "source_blocks": "095d20fb4e69de44cf5d95f766894219bd5f257b7d726c6a447d2163baa0b93513ec1ecfcb076328fa40e7ace676cc6fbaa0b935"
+   "source_blocks": "095d20fb4e69de44cf5d95f766894219bd5f257b7d726c6a447d2163baa0b93513ec1ecfcb076328fa40e7ace676cc6fbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "f190d49e1f9ec496dacf2d01b7ea60846484c46e794b2dbbd16d30122e6d4926",
+   "mdx_checked_sha256": "f190d49e1f9ec496dacf2d01b7ea60846484c46e794b2dbbd16d30122e6d4926"
   },
   "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/multicast-fdb.md",
    "source_sha256": "19c00ccff0d42ac30fa4c4a945506ebd1f75cae51cc665b337b606c9f8123755",
-   "source_blocks": "095d20fbaa12c3850a801e31bd5f257b7d726c6a447d21636d0feaf1baa0b93513ec1ecf59e20ac20e22ada757a359c798ef0ad0bf7d98b85d6e539fbaa0b935"
+   "source_blocks": "095d20fbaa12c3850a801e31bd5f257b7d726c6a447d21636d0feaf1baa0b93513ec1ecf59e20ac20e22ada757a359c798ef0ad0bf7d98b85d6e539fbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "7b0b51ce50fa04dbd62f0e6310b2af9dbc6559f202a341d40e2a69c2820ce820",
+   "mdx_checked_sha256": "7b0b51ce50fa04dbd62f0e6310b2af9dbc6559f202a341d40e2a69c2820ce820"
   },
   "docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
    "source_sha256": "d65c5c39827ac2958576c647560398e0574e90374fe031abf3d0da9aa28c9996",
-   "source_blocks": "095d20fb93ad27b6e92e41e4bd5f257b7d726c6a447d2163baa0b93513ec1ecf8761f5086535fe33c906e7d2baa0b935"
+   "source_blocks": "095d20fb93ad27b6e92e41e4bd5f257b7d726c6a447d2163baa0b93513ec1ecf8761f5086535fe33c906e7d2baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "6688df46b99b73b7f58f8e3706e5093de6d744e90d9f2a19cbcc799f26378252",
+   "mdx_checked_sha256": "6688df46b99b73b7f58f8e3706e5093de6d744e90d9f2a19cbcc799f26378252"
   },
   "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/policer-qos-map.md",
    "source_sha256": "b37feebf18c980d79a8753c6ae9bf5a1f7b7122460e2d5ed1982befbb7bc7d92",
-   "source_blocks": "095d20fb8b7b8bb7bd5f257b447d2163baa0b93513ec1ecf2937acb7beba2e37ccc1ccf16ed240d9e6bc4ff2f1b26fedbaa0b935ef7c98e147966556baa0b935"
+   "source_blocks": "095d20fb8b7b8bb7bd5f257b447d2163baa0b93513ec1ecf2937acb7beba2e37ccc1ccf16ed240d9e6bc4ff2f1b26fedbaa0b935ef7c98e147966556baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "992e497a1a4c3a37c58c3c03e57e27a807ec0ee4828a5553b6fc35eb7325b667",
+   "mdx_checked_sha256": "992e497a1a4c3a37c58c3c03e57e27a807ec0ee4828a5553b6fc35eb7325b667"
   },
   "docs/cli-reference/interface/ethernet/switch/port/reset-counters.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/port/reset-counters.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/port/reset-counters.md",
    "source_sha256": "93b8357cca99f1d2f39c6a613ffd65d3c6a1bfb6218d868b2ffff9935cb63e51",
-   "source_blocks": "095d20fb05c83b01ecfee377"
+   "source_blocks": "095d20fb05c83b01ecfee377",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "fdcd77fea7179ee4d787378d81539904601869697a803e26ca3afc0018fb2cde",
+   "mdx_checked_sha256": "fdcd77fea7179ee4d787378d81539904601869697a803e26ca3afc0018fb2cde"
   },
   "docs/cli-reference/interface/ethernet/switch/port-isolation.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/port-isolation.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/port-isolation.md",
    "source_sha256": "b6c3f9c6f339f05ab22d6cb5e53b69ecc6686f9a05ec3cbb573707cb24543995",
-   "source_blocks": "095d20fbe6352d7c9493ad326e571cca79e46daf3055dada4bf1e5134f291e0aa04db3d6bd5f257b7d726c6a6d0feaf1447d2163baa0b93513ec1ecfbfb82567aa95bbdee9e01d687acd152dfc36b7df1816497f1d2a233ff36dfdefaae8e619bd319330baa0b935877a2b7cbd5f257b447d2163baa0b93513ec1ecf3a62ae11baa0b935ef7c98e1feb53080f8e8744acfc3537cbaa0b935"
+   "source_blocks": "095d20fbe6352d7c9493ad326e571cca79e46daf3055dada4bf1e5134f291e0aa04db3d6bd5f257b7d726c6a6d0feaf1447d2163baa0b93513ec1ecfbfb82567aa95bbdee9e01d687acd152dfc36b7df1816497f1d2a233ff36dfdefaae8e619bd319330baa0b935877a2b7cbd5f257b447d2163baa0b93513ec1ecf3a62ae11baa0b935ef7c98e1feb53080f8e8744acfc3537cbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "0a12aba583e2fc2267af95fb444710783d846f99632f0bc026d611440fa68288",
+   "mdx_checked_sha256": "0a12aba583e2fc2267af95fb444710783d846f99632f0bc026d611440fa68288"
   },
   "docs/cli-reference/interface/ethernet/switch/port-leakage.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/port-leakage.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/port-leakage.md",
    "source_sha256": "2ed0fa94ea13c3b7f0cc535a435665fe654a7a0fa76f88bc47c5cb1b012f91fa",
-   "source_blocks": "095d20fbce6bdaa27eb0fc83bd5f257b7d726c6a6d0feaf1447d2163baa0b93513ec1ecfbfb82567aa95bbdee9e01d687acd152dfc36b7df1816497f3209a8dcf36dfdefaae8e619bd319330baa0b935"
+   "source_blocks": "095d20fbce6bdaa27eb0fc83bd5f257b7d726c6a6d0feaf1447d2163baa0b93513ec1ecfbfb82567aa95bbdee9e01d687acd152dfc36b7df1816497f3209a8dcf36dfdefaae8e619bd319330baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "355e7e28b40e8607a61e1fb28b7c84b0fb4d3ac0a78c5bfb941ba1642d90d66e",
+   "mdx_checked_sha256": "355e7e28b40e8607a61e1fb28b7c84b0fb4d3ac0a78c5bfb941ba1642d90d66e"
   },
   "docs/cli-reference/interface/ethernet/switch/port.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/port.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/port.md",
    "source_sha256": "bc9b1d6838dcb243d5568fede52b5a139907c0821965c30a25c9c87a109d0941",
-   "source_blocks": "095d20fb3af413dbbd5f257b447d2163baa0b93513ec1ecfd742c0cc7d75a1530801afb5ed2ac0d4db56a40990d01103175641fb62bbf5f4578ac11c87e5a269da83962389f0fea775c83fd0e29c244d07325a6b3e1bcf86ad1160a55581e30e498a610e022e89b435503738ea6d28294d9a5893176f9c678b5920f5409537bf1e24e5af690c407adce37e820624defbc77eff8dc77f8cdf9781cb66f7cd10b1b206a58315914b72d5181f38d36755b254afaf5201adeb47205963fbe2fbb60284f5808b07e1667ebaa0b935ef7c98e15a39c67febece641f7fd3bad6b4571a03348c63d630c39a3c7739eba8d9f9c03c7a139be223e3cba18097d8d8f7aa6d12dd89e5d104a15bf75813c2776efcaa94c1dbf5c7393971700903e7213bd1bb7d82e670dc487da4f45c1c86989480267db62d9200bb41c53a6ebdf70dcf09cec44ead51409e8a4fe072529de3df529551ae9ab6ff2af795b0f3ed9739e4b8d9b72c89c4697ccc3531852870460f03a0f3ac2edda37211e657e04c3f8125f33dc64d74c1672abd806e1a677b2675326ae236a42f383cbeabf491dd3cde26b58b5931c1a44e3aea828f5980820b43fcc3133fd94b10e37e2472d41f0f81cf7312e32404c4c7b6b3f3fa706f78b12a7327e19042428b601aab44a33125a58f718f513a469ea90ad468412f825a1598d9c7011d50df7c1849620cca431d974541ce14026e7a26a8eef1fb1f8d47a53d8a807377ff378fd8dad99a5ca748fec5cdba43978caff5b9c44ee3e22f6b495b65289a3a4f1fecfde01d2376df786248a122cd37c3cb765cbd1fbb15d91d83e037f28d39876c152a5d004b358d52d953f7639c3d34772937e066ebe63da497a775133ea63ee64217559d12cbd671cd5e7372cb003d44db3eaad1aff2103acb4ae088fc3f2944b14e7240a1589f820680d092a7c93313ee901523d0287d64eb8d66504358bca202fbc8348945ef05758ce4bc37159cb67071f56252f03677aad09124a86d7f4f78346204e8c3cbfb2baa0b935a4ab82f6bd5f257b8bfe63ab447d2163baa0b93513ec1ecfe79c38a20c58bdcd6c7b5dbe878d2a50087efc5881018730f70a58718ccb1f9231a1c74eaa100954292bbe70aafc2ddb778dd9f4baa0b935ef7c98e15a39c67f7e0b96a48d9f9c03c7a139be223e3cba18097d8d8f7aa6d12dd89e5d104a15bf75813c2776efcaa94c1dbf5c7393971700903e7213bd1bb7d82e670dc487da4f45c1c86989480267db62d9200bb41c53a6ebdf70dcf09cec44ead51409e8a4fe072529de3df529551ae9ab6ff2af795b0f3ed9739e4b8d9b72c89c4697ccc3531852870460f03a0f3ac2edda37211e657e04c3f8125f33dc64d74c1672abd806e1a677b2675326ae236a42f383cbeabf491dd3cde26b58b5931c1a44e3aea828f5980820b43fcc3133fd94b10e37e2472d41f0f81cf7312e32404c4c7b6b3f3fa706f78b12a7327e19042428b601aab44a33125a58f718f513a469ea90ad468412f825a1598d9c7011d50df7c1849620cca431d974541ce14026e7a26a8eef1fb1f8d47a53d8a807377ff378fd8dad99a5ca748fec5cdba43978caff5b9c44ee3e22f6b495b65289a3a4f1fecfde01d2376df786248a122cd37c3cb765cbd1fbb15d91d83e037f28d39876c152a5d004b358d52d953f7639c3d34772937e066ebe63da497a775133ea63ee64217559d12cbd671cd5e7372cb003d44db3eaad1aff2103acb4ae088fc3f2944b14e7240a1589f820680d092a7c93313ee901523d0287d64eb8d66504358bca202fbc8348945ef05758ce4bc37159cb67071f56252f03677aad09124a86d7f4f78346204e8c3cbfb2baa0b935"
+   "source_blocks": "095d20fb3af413dbbd5f257b447d2163baa0b93513ec1ecfd742c0cc7d75a1530801afb5ed2ac0d4db56a40990d01103175641fb62bbf5f4578ac11c87e5a269da83962389f0fea775c83fd0e29c244d07325a6b3e1bcf86ad1160a55581e30e498a610e022e89b435503738ea6d28294d9a5893176f9c678b5920f5409537bf1e24e5af690c407adce37e820624defbc77eff8dc77f8cdf9781cb66f7cd10b1b206a58315914b72d5181f38d36755b254afaf5201adeb47205963fbe2fbb60284f5808b07e1667ebaa0b935ef7c98e15a39c67febece641f7fd3bad6b4571a03348c63d630c39a3c7739eba8d9f9c03c7a139be223e3cba18097d8d8f7aa6d12dd89e5d104a15bf75813c2776efcaa94c1dbf5c7393971700903e7213bd1bb7d82e670dc487da4f45c1c86989480267db62d9200bb41c53a6ebdf70dcf09cec44ead51409e8a4fe072529de3df529551ae9ab6ff2af795b0f3ed9739e4b8d9b72c89c4697ccc3531852870460f03a0f3ac2edda37211e657e04c3f8125f33dc64d74c1672abd806e1a677b2675326ae236a42f383cbeabf491dd3cde26b58b5931c1a44e3aea828f5980820b43fcc3133fd94b10e37e2472d41f0f81cf7312e32404c4c7b6b3f3fa706f78b12a7327e19042428b601aab44a33125a58f718f513a469ea90ad468412f825a1598d9c7011d50df7c1849620cca431d974541ce14026e7a26a8eef1fb1f8d47a53d8a807377ff378fd8dad99a5ca748fec5cdba43978caff5b9c44ee3e22f6b495b65289a3a4f1fecfde01d2376df786248a122cd37c3cb765cbd1fbb15d91d83e037f28d39876c152a5d004b358d52d953f7639c3d34772937e066ebe63da497a775133ea63ee64217559d12cbd671cd5e7372cb003d44db3eaad1aff2103acb4ae088fc3f2944b14e7240a1589f820680d092a7c93313ee901523d0287d64eb8d66504358bca202fbc8348945ef05758ce4bc37159cb67071f56252f03677aad09124a86d7f4f78346204e8c3cbfb2baa0b935a4ab82f6bd5f257b8bfe63ab447d2163baa0b93513ec1ecfe79c38a20c58bdcd6c7b5dbe878d2a50087efc5881018730f70a58718ccb1f9231a1c74eaa100954292bbe70aafc2ddb778dd9f4baa0b935ef7c98e15a39c67f7e0b96a48d9f9c03c7a139be223e3cba18097d8d8f7aa6d12dd89e5d104a15bf75813c2776efcaa94c1dbf5c7393971700903e7213bd1bb7d82e670dc487da4f45c1c86989480267db62d9200bb41c53a6ebdf70dcf09cec44ead51409e8a4fe072529de3df529551ae9ab6ff2af795b0f3ed9739e4b8d9b72c89c4697ccc3531852870460f03a0f3ac2edda37211e657e04c3f8125f33dc64d74c1672abd806e1a677b2675326ae236a42f383cbeabf491dd3cde26b58b5931c1a44e3aea828f5980820b43fcc3133fd94b10e37e2472d41f0f81cf7312e32404c4c7b6b3f3fa706f78b12a7327e19042428b601aab44a33125a58f718f513a469ea90ad468412f825a1598d9c7011d50df7c1849620cca431d974541ce14026e7a26a8eef1fb1f8d47a53d8a807377ff378fd8dad99a5ca748fec5cdba43978caff5b9c44ee3e22f6b495b65289a3a4f1fecfde01d2376df786248a122cd37c3cb765cbd1fbb15d91d83e037f28d39876c152a5d004b358d52d953f7639c3d34772937e066ebe63da497a775133ea63ee64217559d12cbd671cd5e7372cb003d44db3eaad1aff2103acb4ae088fc3f2944b14e7240a1589f820680d092a7c93313ee901523d0287d64eb8d66504358bca202fbc8348945ef05758ce4bc37159cb67071f56252f03677aad09124a86d7f4f78346204e8c3cbfb2baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "a9d080e156416b3c49b330c7b1e3e1337f801475667a6ddf13e66486a5ade786",
+   "mdx_checked_sha256": "a9d080e156416b3c49b330c7b1e3e1337f801475667a6ddf13e66486a5ade786"
   },
   "docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
    "source_sha256": "eb8642ab6cb91eb99dba9c2da897b64aa99b461ffe19d14fb60bc50f7efb7724",
-   "source_blocks": "095d20fbf03464dbf0f392f3bd5f257b7d726c6a447d2163baa0b93513ec1ecf15e2fe5b874eb7ecc44c657abdd0f1e3fbc782eb68beec830b6aa16449458655a350f4d9baa0b935"
+   "source_blocks": "095d20fbf03464dbf0f392f3bd5f257b7d726c6a447d2163baa0b93513ec1ecf15e2fe5b874eb7ecc44c657abdd0f1e3fbc782eb68beec830b6aa16449458655a350f4d9baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "5cedb2e607ef68f75acbaf9e911b268d6b63363c974d07d7cfbfaaa2e9fa7943",
+   "mdx_checked_sha256": "5cedb2e607ef68f75acbaf9e911b268d6b63363c974d07d7cfbfaaa2e9fa7943"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/ip.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/map/ip.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/map/ip.md",
    "source_sha256": "d8bf760e6468866bfba9a6aeca0ed1f6dd149c7c4d7ed29eee2f892cdfd63798",
-   "source_blocks": "095d20fb2064b79f3a48b9acbd5f257bfb4e54cc6d0feaf17d726c6a6dcaabd6ec39f758baa0b93513ec1ecf97037285c15532bca2dc3ebdbaa0b935"
+   "source_blocks": "095d20fb2064b79f3a48b9acbd5f257bfb4e54cc6d0feaf17d726c6a6dcaabd6ec39f758baa0b93513ec1ecf97037285c15532bca2dc3ebdbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "07b075e0d973dd90721705bcd3ef1b03d2514d6c446250a5d878b52c18199925",
+   "mdx_checked_sha256": "07b075e0d973dd90721705bcd3ef1b03d2514d6c446250a5d878b52c18199925"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/map/vlan.md",
    "source_sha256": "0d6255595195c77ed9e7983740358b8ab4a4264d2f36e322eab60629da7213b1",
-   "source_blocks": "095d20fbcc59a736bc01f21fbd5f257bfb4e54cc6d0feaf17d726c6a6dcaabd6ec39f758baa0b93513ec1ecfe4724eb909fdd8cb15755044a2dc3ebdbaa0b935"
+   "source_blocks": "095d20fbcc59a736bc01f21fbd5f257bfb4e54cc6d0feaf17d726c6a6dcaabd6ec39f758baa0b93513ec1ecfe4724eb909fdd8cb15755044a2dc3ebdbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "b3036fe9be34bbb050983cdfcbb928a3fa00074df7716789101fbab7da4f828b",
+   "mdx_checked_sha256": "b3036fe9be34bbb050983cdfcbb928a3fa00074df7716789101fbab7da4f828b"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/map.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/map.md",
    "source_sha256": "8fc578bee2ba562ba4939d06cda3d5d59038392611ad4dc9ed405e6dc0149122",
-   "source_blocks": "095d20fb1e359d4fbfb550b69c09933fbd5f257bfb4e54cc7d726c6aec39f7586dcaabd6baa0b93513ec1ecf9ed92f8fbaa0b935ef7c98e1289574cabaa0b935"
+   "source_blocks": "095d20fb1e359d4fbfb550b69c09933fbd5f257bfb4e54cc7d726c6aec39f7586dcaabd6baa0b93513ec1ecf9ed92f8fbaa0b935ef7c98e1289574cabaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "ce6f759583da6db0ea53fbe4ef331017e3399c5e096dd41afae28a7cb731a2c7",
+   "mdx_checked_sha256": "ce6f759583da6db0ea53fbe4ef331017e3399c5e096dd41afae28a7cb731a2c7"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/monitor.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/monitor.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/monitor.md",
    "source_sha256": "c60c1ba328faa796c711beac5e143ece16b176e50f7d85cbf010ee2b620aaae6",
-   "source_blocks": "095d20fbbc9710bd3d40af53acf3e213ef7c98e189adcfb521d90fb10a815be3b28b39216ec5ae53b7d51de2d1a45df1a781c3eee2f4f3b1c78a31f119ef42084eb3974b68b6eb0ff405e47d8492874bcdaf7f00efe67aab3ab9c713f70267a12d9fb7de9a09f90c43f4d8933713b19d70cd6b0ae12db40af54c00ae9cd7017e0ffa865fc78862dc7cc156865e717c54baa0b935"
+   "source_blocks": "095d20fbbc9710bd3d40af53acf3e213ef7c98e189adcfb521d90fb10a815be3b28b39216ec5ae53b7d51de2d1a45df1a781c3eee2f4f3b1c78a31f119ef42084eb3974b68b6eb0ff405e47d8492874bcdaf7f00efe67aab3ab9c713f70267a12d9fb7de9a09f90c43f4d8933713b19d70cd6b0ae12db40af54c00ae9cd7017e0ffa865fc78862dc7cc156865e717c54baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "6262ff89b94497f28cfddd6a4cc8a788071ec0476cdc19e05dc5a267f0c64bbe",
+   "mdx_checked_sha256": "6262ff89b94497f28cfddd6a4cc8a788071ec0476cdc19e05dc5a267f0c64bbe"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
    "source_sha256": "fc41f7da4b25a6fae1af07d9e1d34eec36afaae78950146a8b2d6bb899a3d88b",
-   "source_blocks": "095d20fb31746529"
+   "source_blocks": "095d20fb31746529",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "376dc3750d0a5f54a15313dca48bdeddb6e7cc13760cb07ebe19d87fe29870d2",
+   "mdx_checked_sha256": "376dc3750d0a5f54a15313dca48bdeddb6e7cc13760cb07ebe19d87fe29870d2"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/port.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/port.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/port.md",
    "source_sha256": "3550e9920ac01bed4052132492f9bd6826e37395830c8820fdc894b26d6e7074",
-   "source_blocks": "095d20fb95c0cf2169153abf64d08a3fbd5f257b447d21638bfe63abbaa0b93513ec1ecfceac9fae57dbe74968cdcf6aae101de0b158f0c842101e31617a4c1b7b392a8bafbbab6337055854d0df1e776d6ea95668e2ba0d4437a951c70e43d49df0e8855681713d0dccc80cd862ac115dd82b953e961a6578354cdabbad7e4ce2eef129ef7c98e17624bb0bd15c07c1f6c08bc6bd7b73b822360a6eefca1000766a114805f17cc42bd44c3d27ff2fa1278c620d984a09650c10550f41cca6b3c851815811bcc86940022af11315bcc7bb8cd9293590118bcde2639e2ef76e3634bb0286ef5c9431cf8b5a9deaa1fbd7c908e011bf91ad127ce434ddc6c5283647beabf79852c16e8c8f1e2a2bb5501910c157fe3f1c7090f7c5b5494b964b1f5a874498c4e72b4c5414551acf2d643092db93113f3259783c29d6711b5c7767fe54a276f7f401321d99a00f0572e1792307278df5e5e158655d6490f52f4d24f182f8c87e2fb8cb6d14e80d9a131c83762c55e8029599203b11ff709becbb239c6170a577da1c8bc887d24ccc0bcd4880340d8b60017cfaf55ddda425ac274c7c4cf3fff5bd98d97f364d2fd285116695f23c51216c16691c8d8ddbc2d325263575cc7a36c9edad747fdb24ea486cdcd690f8787e0a7b5ac41dc3ae140fabc68a91f6a774cc81a097fe23eb04c47e0e4225829a52bc77125679827a618ed12eccaef86c6fa03fc5b49147168ac03bae699add798f1021b1652def04e5c6996b4cff28442d583e74126fa59531b4816a818404b9083ee7495f8f5dc67f52d5f5c102266891d06780cf5f1dea7108c13c205a96c022d8ea3798743836c9d3ad88ad249c0bbdaf87b393fdff89acf9e741612f854c87598d1bb0ff83b5d026176ddb76355dcb5f7818b719236010e08ec726184caa02a93035ae413ef2262746c4cf18a05fbaa0b935"
+   "source_blocks": "095d20fb95c0cf2169153abf64d08a3fbd5f257b447d21638bfe63abbaa0b93513ec1ecfceac9fae57dbe74968cdcf6aae101de0b158f0c842101e31617a4c1b7b392a8bafbbab6337055854d0df1e776d6ea95668e2ba0d4437a951c70e43d49df0e8855681713d0dccc80cd862ac115dd82b953e961a6578354cdabbad7e4ce2eef129ef7c98e17624bb0bd15c07c1f6c08bc6bd7b73b822360a6eefca1000766a114805f17cc42bd44c3d27ff2fa1278c620d984a09650c10550f41cca6b3c851815811bcc86940022af11315bcc7bb8cd9293590118bcde2639e2ef76e3634bb0286ef5c9431cf8b5a9deaa1fbd7c908e011bf91ad127ce434ddc6c5283647beabf79852c16e8c8f1e2a2bb5501910c157fe3f1c7090f7c5b5494b964b1f5a874498c4e72b4c5414551acf2d643092db93113f3259783c29d6711b5c7767fe54a276f7f401321d99a00f0572e1792307278df5e5e158655d6490f52f4d24f182f8c87e2fb8cb6d14e80d9a131c83762c55e8029599203b11ff709becbb239c6170a577da1c8bc887d24ccc0bcd4880340d8b60017cfaf55ddda425ac274c7c4cf3fff5bd98d97f364d2fd285116695f23c51216c16691c8d8ddbc2d325263575cc7a36c9edad747fdb24ea486cdcd690f8787e0a7b5ac41dc3ae140fabc68a91f6a774cc81a097fe23eb04c47e0e4225829a52bc77125679827a618ed12eccaef86c6fa03fc5b49147168ac03bae699add798f1021b1652def04e5c6996b4cff28442d583e74126fa59531b4816a818404b9083ee7495f8f5dc67f52d5f5c102266891d06780cf5f1dea7108c13c205a96c022d8ea3798743836c9d3ad88ad249c0bbdaf87b393fdff89acf9e741612f854c87598d1bb0ff83b5d026176ddb76355dcb5f7818b719236010e08ec726184caa02a93035ae413ef2262746c4cf18a05fbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "89a76aa40f436049e965def52b2b2386d8414966f69b15f0882bf7e4ad25eadf",
+   "mdx_checked_sha256": "89a76aa40f436049e965def52b2b2386d8414966f69b15f0882bf7e4ad25eadf"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
    "source_sha256": "d7390088b878b27dc8b577d841c5c618ae60b5ef37c36dca82aa291a3f2a05ca",
-   "source_blocks": "095d20fb87b330eaab44d5f0bd5f257bfb4e54cc7d726c6a6dcaabd6ec39f758baa0b93513ec1ecf2ff081ecf796758c4b7eb2fa8db46a3236562f4e21ba13afbaa0b935ef7c98e1289574cabaa0b935"
+   "source_blocks": "095d20fb87b330eaab44d5f0bd5f257bfb4e54cc7d726c6a6dcaabd6ec39f758baa0b93513ec1ecf2ff081ecf796758c4b7eb2fa8db46a3236562f4e21ba13afbaa0b935ef7c98e1289574cabaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "f2f611a7f4dca513d26a88e0634c2b54f0721cf87d3e9598c3e88ba8d61afa7f",
+   "mdx_checked_sha256": "f2f611a7f4dca513d26a88e0634c2b54f0721cf87d3e9598c3e88ba8d61afa7f"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/profile.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/profile.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/profile.md",
    "source_sha256": "df1617b029f2150e0d5fb11cc7c74e4d960a4c8cd27172999dddd6b06fd1d2c0",
-   "source_blocks": "095d20fbcf0d6341e6c707b5bd5f257bfb4e54cc6d0feaf17d726c6a6dcaabd6ec39f758baa0b93513ec1ecf0cab22eb3f3705324b8e1825080c38e90ead078ebaa0b935ef7c98e1289574cabaa0b935"
+   "source_blocks": "095d20fbcf0d6341e6c707b5bd5f257bfb4e54cc6d0feaf17d726c6a6dcaabd6ec39f758baa0b93513ec1ecf0cab22eb3f3705324b8e1825080c38e90ead078ebaa0b935ef7c98e1289574cabaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "e8807f2d7979ad0b6df92eb920b7d08a188a346e72f5bbd859dae7aa5c9618d0",
+   "mdx_checked_sha256": "e8807f2d7979ad0b6df92eb920b7d08a188a346e72f5bbd859dae7aa5c9618d0"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/reset-counters.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/reset-counters.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/reset-counters.md",
    "source_sha256": "1996b67e0bcb47e677536e70cd9d6ad5310194665e3b11b8d156b62cc28f546d",
-   "source_blocks": "095d20fbb01ba173"
+   "source_blocks": "095d20fbb01ba173",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "c2f6f3ef614501e793a652b8e5c433d7c0907fed4bcf1b7c023492f5c3f448cc",
+   "mdx_checked_sha256": "c2f6f3ef614501e793a652b8e5c433d7c0907fed4bcf1b7c023492f5c3f448cc"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/settings.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/settings.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/settings.md",
    "source_sha256": "4a886c775001d9b138b3da03c82fc8cb8bac474cd6c8b74a99f1e86d5ab7f162",
-   "source_blocks": "095d20fb277bf49513ec1ecf9f5ecff5aaf46b67669077aab8da0aa8bf0918f3026465fa08886504967926e1c8db9debbaa0b935"
+   "source_blocks": "095d20fb277bf49513ec1ecf9f5ecff5aaf46b67669077aab8da0aa8bf0918f3026465fa08886504967926e1c8db9debbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "9d9744005cfbb59904fb26ec29f00e41df626a2a9ab85556c8316b617e1daab1",
+   "mdx_checked_sha256": "9d9744005cfbb59904fb26ec29f00e41df626a2a9ab85556c8316b617e1daab1"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
    "source_sha256": "3f72bdeca733e56dd46347979c56a94523c8ed6e4a8fa2273082a09cb9be64fe",
-   "source_blocks": "095d20fb92b8104a1f9ae2d9dec5d5f74c5f611e05cafd5ebd5f257bfb4e54cc6dcaabd6ec39f758baa0b93513ec1ecf41ccd3f0a19d280db042b7c6c8aaeeacf532987b2b7a112dbaa0b935ef7c98e116b8d82fea684ba9abba09c91bf548fcbaa0b935"
+   "source_blocks": "095d20fb92b8104a1f9ae2d9dec5d5f74c5f611e05cafd5ebd5f257bfb4e54cc6dcaabd6ec39f758baa0b93513ec1ecf41ccd3f0a19d280db042b7c6c8aaeeacf532987b2b7a112dbaa0b935ef7c98e116b8d82fea684ba9abba09c91bf548fcbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "d5b7d97f2229e50664364a72d403766470708969fbe19d81cdf7232eb5c42aad",
+   "mdx_checked_sha256": "d5b7d97f2229e50664364a72d403766470708969fbe19d81cdf7232eb5c42aad"
   },
   "docs/cli-reference/interface/ethernet/switch/qos/tx-manager.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos/tx-manager.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos/tx-manager.md",
    "source_sha256": "6e12c1614a3f12ad163cce8d7f634b87eac0a47b3fb3a84c1addae97b8e53f40",
-   "source_blocks": "095d20fb31d02f57ed31b31a84d0b739bd5f257bfb4e54cc7d726c6a6dcaabd6ec39f758baa0b93513ec1ecf5cd44c09b8d9afbfbaa0b935ef7c98e1289574cabaa0b935"
+   "source_blocks": "095d20fb31d02f57ed31b31a84d0b739bd5f257bfb4e54cc7d726c6a6dcaabd6ec39f758baa0b93513ec1ecf5cd44c09b8d9afbfbaa0b935ef7c98e1289574cabaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "c479572c21d142dfdd189c4cf6f0130242691a0dfd2ed42ee36eef6155607bf9",
+   "mdx_checked_sha256": "c479572c21d142dfdd189c4cf6f0130242691a0dfd2ed42ee36eef6155607bf9"
   },
   "docs/cli-reference/interface/ethernet/switch/qos-group.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos-group.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos-group.md",
    "source_sha256": "adc1c95240e3824fa2e738b28b587a36fe2001aa908a559836748e23f7358212",
-   "source_blocks": "095d20fb44f1e9b3c20e4c2fbd5f257b7d726c6a447d2163baa0b93513ec1ecf733eadd00638b06604159d4dec5f4f1029fab936629c5aa4baa0b935"
+   "source_blocks": "095d20fb44f1e9b3c20e4c2fbd5f257b7d726c6a447d2163baa0b93513ec1ecf733eadd00638b06604159d4dec5f4f1029fab936629c5aa4baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "1ace12dc4ea747cdd74895ffad3884d6c75b754a78031d15b198092a1d25a9d2",
+   "mdx_checked_sha256": "1ace12dc4ea747cdd74895ffad3884d6c75b754a78031d15b198092a1d25a9d2"
   },
   "docs/cli-reference/interface/ethernet/switch/qos.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/qos.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/qos.md",
    "source_sha256": "db5fe5ac0c1673f73ae1966f8fc8776bd2478131498bacde5f70feca64ae60c5",
-   "source_blocks": "095d20fba6cc9483eca7cc7a1df968bb76987ae8"
+   "source_blocks": "095d20fba6cc9483eca7cc7a1df968bb76987ae8",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "321609fd25cd580062e4acf23fcf0ed5b9aa9a7cfb686ad0f5113726f6546599",
+   "mdx_checked_sha256": "321609fd25cd580062e4acf23fcf0ed5b9aa9a7cfb686ad0f5113726f6546599"
   },
   "docs/cli-reference/interface/ethernet/switch/reserved-fdb.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/reserved-fdb.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/reserved-fdb.md",
    "source_sha256": "0bcbe11491bd5a1099160762c0e0edd85d82e617f6873557603b6e1ef29b1da3",
-   "source_blocks": "095d20fbd458342f917ac9a0bd5f257b7d726c6a447d2163baa0b93513ec1ecf4652ce0ad1cc8d9233479574fcad7bea5d6e539fbaa0b935"
+   "source_blocks": "095d20fbd458342f917ac9a0bd5f257b7d726c6a447d2163baa0b93513ec1ecf4652ce0ad1cc8d9233479574fcad7bea5d6e539fbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "95c498d8e45d6d5874378cc0d6aad035092980882f391291c68289a64d4d30bb",
+   "mdx_checked_sha256": "95c498d8e45d6d5874378cc0d6aad035092980882f391291c68289a64d4d30bb"
   },
   "docs/cli-reference/interface/ethernet/switch/reset-counters.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/reset-counters.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/reset-counters.md",
    "source_sha256": "a8af8be047447cfd88f710a49a5ba26c3b81716e6131d6e83df43d22da25d958",
-   "source_blocks": "095d20fb18147b7631b2d315"
+   "source_blocks": "095d20fb18147b7631b2d315",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "2297eaacc1340a0eee93f11cab48d770a860f69332ab60785a5befa3a50a97ca",
+   "mdx_checked_sha256": "2297eaacc1340a0eee93f11cab48d770a860f69332ab60785a5befa3a50a97ca"
   },
   "docs/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md",
    "source_sha256": "066d20bbd707f9a1a6176977ff6a5278f448a596d7e2660896199fc2f3c68ac0",
-   "source_blocks": "095d20fb4810310866944326"
+   "source_blocks": "095d20fb4810310866944326",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "2f2b59a8b501f9c5bcbaaa5dcba9010c719b32aa09fd02a980bb4661e0a7d450",
+   "mdx_checked_sha256": "2f2b59a8b501f9c5bcbaaa5dcba9010c719b32aa09fd02a980bb4661e0a7d450"
   },
   "docs/cli-reference/interface/ethernet/switch/rule/reset-counters.md": {
    "section": "docs",
@@ -49271,5 +49376,5 @@
    "source_blocks": "0de17bbcd39dbf61cb3f91d52c6766fce2ff75aef8c95076c2da5e4338f80dc92523263fb781ef555cbc9b8c722c4d4ca65be6c03e536b98b1caa9bdda3bf031707344600ae44ecdfbb50b65dbb81d7fcf5b70cdb5544b251ab120d2"
   }
  },
- "generated_at": "2026-12-17T23:04:38+00:00"
+ "generated_at": "2026-12-17T23:33:08+00:00"
 }

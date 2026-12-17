@@ -1,51 +1,66 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T223841Z-7719a4",
- "started_at": "2026-12-17T22:38:41.337Z",
- "started_ms": 1797547121337,
+ "run_id": "20261217T230739Z-1c2a52",
+ "started_at": "2026-12-17T23:07:39.169Z",
+ "started_ms": 1797548859169,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797548621337,
- "deadline": "2026-12-17T23:03:41.337Z",
+ "deadline_ms": 1797550359169,
+ "deadline": "2026-12-17T23:32:39.169Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T23:02:53.350Z",
- "stopped_ms": 1797548573350,
- "elapsed_ms": 1452013,
- "headroom_ms": 47987,
+ "finished_at": "2026-12-17T23:31:46.200Z",
+ "stopped_ms": 1797550306200,
+ "elapsed_ms": 1447031,
+ "headroom_ms": 52969,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 14
+  "file_rel": "cli-reference/interface/ethernet/switch/qos/reset-counters.md",
+  "page_index": 29
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/interface/ethernet/switch/dscp-qos-map.md",
-  "docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md",
-  "docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md",
-  "docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
-  "docs/cli-reference/interface/ethernet/switch/host.md",
-  "docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md",
-  "docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
-  "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
-  "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md",
-  "docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
-  "docs/cli-reference/interface/ethernet/switch/l3hw-settings.md",
-  "docs/cli-reference/compare-versions.md"
+  "docs/cli-reference/interface/ethernet/switch/mac-based-vlan.md",
+  "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md",
+  "docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
+  "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md",
+  "docs/cli-reference/interface/ethernet/switch/port/reset-counters.md",
+  "docs/cli-reference/interface/ethernet/switch/port-isolation.md",
+  "docs/cli-reference/interface/ethernet/switch/port-leakage.md",
+  "docs/cli-reference/interface/ethernet/switch/port.md",
+  "docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/map/ip.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/map.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/monitor.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/port.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/profile.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/settings.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/tx-manager.md",
+  "docs/cli-reference/interface/ethernet/switch/qos-group.md",
+  "docs/cli-reference/interface/ethernet/switch/qos.md",
+  "docs/cli-reference/interface/ethernet/switch/reserved-fdb.md",
+  "docs/cli-reference/interface/ethernet/switch/reset-counters.md",
+  "docs/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md",
+  "docs/cli-reference/compare-versions.md",
+  "docs/cli-reference/interface/ethernet/switch/qos/reset-counters.md"
  ],
- "completed_pages": 14,
+ "completed_pages": 29,
  "pending": {
-  "blocks": 28848,
+  "blocks": 28781,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1664,
-  "units": 29868,
+  "pages": 1638,
+  "units": 29801,
   "bySection": {
    "docs": {
-    "blocks": 14869,
+    "blocks": 14802,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -92,214 +107,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/mac-based-vlan.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/multicast-fdb.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/policer-qos-map.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/port/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/port-isolation.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/port-leakage.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/port.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/map/ip.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/map/vlan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/map.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/port.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
-    "blocks": 5,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos/tx-manager.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos-group.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/qos.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/reserved-fdb.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/rule/reset-counters-all.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -13405,26 +13212,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1174,
-  "shard_entries": 33378,
-  "merged_entries": 33054
+  "shard_files": 1179,
+  "shard_entries": 33445,
+  "merged_entries": 33121
  },
  "counts": {
-  "translated": 219,
-  "llm_translated": 0,
-  "tm_reused": 219,
+  "translated": 263,
+  "llm_translated": 2,
+  "tm_reused": 261,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T220844Z-cf2951",
+  "run_id": "20261217T223841Z-7719a4",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T22:08:44.677Z",
-  "finished_at": "2026-12-17T22:32:57.122Z",
+  "started_at": "2026-12-17T22:38:41.337Z",
+  "finished_at": "2026-12-17T23:02:53.350Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 203,
-  "tm_merged_entries": 33031
+  "translated": 219,
+  "tm_merged_entries": 33054
  }
 }
