@@ -1,16 +1,17 @@
 ---
 sidebar_key: "bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f"
 sidebar_position: 2
-title: "Faster DeepSeek V4.1 Flash with spark-ds41f"
-description: 'Run DeepSeek V4.1 Flash faster on four NVIDIA DGX Spark units connected to a MikroTik switch, with the open-source spark-ds41f model server.'
+title: "更快的 DeepSeek V4.1 Flash，搭配 spark-ds41f"
+description: "在四台连接到 MikroTik 交换机的 NVIDIA DGX Spark 设备上更快运行 DeepSeek V4.1 Flash，并搭配开源 spark-ds41f 模型服务器。"
 tags:
   - 'roce'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
+translated_at: "2026-12-17T15:14:54.193Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "更快的 DeepSeek V4.1 Flash，搭配 spark-ds41f"
 ---
 
 [spark-ds41f](https://github.com/christopherowen/spark-ds41f) 是一个开源项目，针对 DGX Spark 设备上的 DeepSeek V4.1 Flash 对 vLLM 进行调优：自带 GPU 内核、更大的提示词批次，并在每台设备端口的两个接口上通过 RDMA 交换数据。在同样的四台设备和交换机上，它读取长提示词的速度比 [DeepSeek V4.1 Flash 实战指南](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash) 中的服务器快 2.5 至 3 倍，生成文本的速度约快五分之一。它适合希望充分发挥设备性能、并能接受更复杂配置的团队：
@@ -56,7 +57,7 @@ spark-ds41f 从 CRS804 中获益最多。在 200 Gbit/s 下，它读取长提示
 }
 ```
 
-The project connects to every unit by its `name`, with SSH from unit 1. On unit 1, add the names to `~/.ssh/config`, and check that each one logs in without a password, unit 1 included:
+项目通过每个单元的 `name` 连接到各单元，并从单元 1 通过 SSH 连接。在单元 1 上，将这些名称添加到 `~/.ssh/config`，并检查每个名称都能免密登录，包括单元 1：
 
 ```bash
 cat >> ~/.ssh/config <<'EOF'
@@ -72,9 +73,9 @@ EOF
 for h in spark1 spark2 spark3 spark4; do ssh $h hostname; done
 ```
 
-The project's recipe marks its RDMA traffic with IP traffic class 106 (DSCP 26), the class that the CRS804 example keeps lossless. The CRS504 example needs no change for it.
+项目的配方用 IP 流量类别 106（DSCP 26）标记其 RDMA 流量，该类别是 CRS804 示例保持无损的类别。CRS504 示例无需为此做任何更改。
 
-The project qualifies its switched shapes on a kernel with 64 KiB memory pages and its own memory-saver module (stage 2 of its guide). On the stock DGX OS kernel, start the same shape from an overlay. The overlay also leaves out a second, steered variant of the model, which needs a file from a gated repository. Save it as `config/switch-4k.local.json`:
+项目在具有 64 KiB 内存页和自有 memory-saver 模块的内核上验证其交换形态（指南第 2 阶段）。在 DGX OS 原版内核上，从 overlay 启动相同的形态。该 overlay 还省略了模型的第二个受引导变体，该变体需要来自受限仓库的文件。将其保存为 `config/switch-4k.local.json`：
 
 ```json
 {
@@ -85,9 +86,9 @@ The project qualifies its switched shapes on a kernel with 64 KiB memory pages a
 }
 ```
 
-Set `release` to the kernel that `uname -r` prints on your units.
+将 `release` 设置为你的单元上 `uname -r` 打印出的内核。
 
-The server answers without an API key. To require the key of the walkthrough, add a second overlay. Its server checks readiness at `/health`, because `/v1/models` then needs the key:
+服务器在没有 API 密钥的情况下也会应答。若要强制要求演练所用的密钥，请再添加一个 overlay。其服务器在 `/health` 处检查就绪状态，因为此时 `/v1/models` 需要密钥：
 
 ```bash
 cd ~/projects/spark-ds41f
@@ -103,7 +104,7 @@ cat > config/endpoint.local.json <<EOF
 EOF
 ```
 
-The project reads these files on every unit. Copy them to the same folder on the other units:
+项目会在每台设备上读取这些文件。请将它们复制到其他设备上的同一文件夹：
 
 ```bash
 for u in 192.168.100.22 192.168.100.23 192.168.100.24; do
@@ -113,7 +114,7 @@ for u in 192.168.100.22 192.168.100.23 192.168.100.24; do
 done
 ```
 
-Stage 5 of the project's guide downloads the model again, 476 GiB on every unit. If the units hold the walkthrough's copy, link its files into the cache the project uses instead. The model files are the same; the project expects them under its pinned revision. Run on every unit:
+项目指南的第 5 阶段会再次下载模型，每台设备上达 476 GiB。如果各设备上已有演练所用的副本，请改为将其文件链接到项目所用的缓存中。模型文件是相同的；项目期望它们位于锁定的修订版本下。请在每台设备上运行：
 
 ```bash
 SRC=/opt/models/DeepSeek-V4.1-Flash-1017
@@ -127,42 +128,42 @@ find . -type f -not -path "./.cache/*" -not -name chat_template.jinja \
     -exec ln {} "$HUB/snapshots/$REV/{}" \;
 ```
 
-The links take no disk space. They need the model folder and the home folder on the same file system, as on DGX OS.
+这些链接不占用磁盘空间。它们要求模型文件夹与主文件夹位于同一文件系统上，在 DGX OS 上即是如此。
 
-Stop the walkthrough's server as described in [Keep the server running](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash#keep-the-server-running), and start this one on unit 1:
+按照 [保持服务器运行](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash#keep-the-server-running) 中的说明停止演练服务器，然后在单元 1 上启动此服务器：
 
 ```bash
 cd ~/projects/spark-ds41f
 bin/spark --cluster-config config/endpoint.local.json cluster start --apply
 ```
 
-The command checks the units first and does not start if a check fails. `bin/spark doctor` prints a command that fixes each failed check. The first start compiles the project's GPU code and takes about 20 minutes. Later starts take about 2 minutes. To stop the server, run the same command with `cluster stop --apply`.
+该命令会先检查各单元，如果检查失败则不会启动。`bin/spark doctor` 会输出一条命令，用于修复每个未通过的检查项。首次启动会编译项目的 GPU 代码，大约需要 20 分钟。后续启动大约需要 2 分钟。要停止服务器，请使用 `cluster stop --apply` 运行同一命令。
 
-The server answers at the same address and port, with the same model name and key. Clients such as Pi work without a change. The server also accepts the thinking efforts `medium` and `minimal`.
+服务器在同一地址和端口上响应，并使用相同的模型名称和密钥。Pi 等客户端无需更改即可工作。服务器还接受 `medium` 和 `minimal` 两种思考强度。
 
-## Speed with spark-ds41f
+## 使用 spark-ds41f 时的速度 {#speed-with-spark-ds41f}
 
-The following examples use the same tests as the walkthrough's [results](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash#example-results), on the CRS504 and the CRS804:
+以下示例在 CRS504 和 CRS804 上使用与演练的[结果](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash#example-results)相同的测试：
 
-| | Walkthrough server | spark-ds41f |
+| | 演练服务器 | spark-ds41f |
 | :-- | --: | --: |
-| Speed per user, 1 / 2 / 4 / 8 users | 75–80 / 56–58 / 40 / 26 tok/s | 97–99 / 70–71 / 47–49 / 32–33 tok/s |
-| First token, 1 to 8 users | 0.3–1.1 s | 0.24–0.41 s |
-| Prompt reading | 3,400 tok/s | 9,000–9,250 tok/s at 100 Gbit/s, 10,000–10,500 tok/s at 200 Gbit/s |
-| First token of a new 125,000-token prompt | 38 s | 12–14 s |
-| Working session of one user, complete answer, median, thinking on / off | 18–19 s / 4–7 s | 13 s / 3.5–3.7 s |
-| Working session, first token, first turn / later turns | 9–10 s / 1.0 s | 3.5–6 s / 0.5–0.6 s |
-| Two new prompts of 130,000 to 240,000 tokens at the same time, first token | 2 to 3.5 minutes | 15 to 51 s |
-| Speed of the other users while the server reads them | 33–47% | about 10% |
+| 每用户速度，1 / 2 / 4 / 8 个用户 | 75–80 / 56–58 / 40 / 26 tok/s | 97–99 / 70–71 / 47–49 / 32–33 tok/s |
+| 首个 token，1 至 8 个用户 | 0.3–1.1 s | 0.24–0.41 s |
+| 提示词读取 | 3,400 tok/s | 100 Gbit/s 时 9,000–9,250 tok/s，200 Gbit/s 时 10,000–10,500 tok/s |
+| 新的 125,000 token 提示词的首个 token | 38 s | 12–14 s |
+| 单用户工作会话，完整回答，中位数，思考开启 / 关闭 | 18–19 s / 4–7 s | 13 s / 3.5–3.7 s |
+| 工作会话，首个 token，首轮 / 后续轮次 | 9–10 s / 1.0 s | 3.5–6 s / 0.5–0.6 s |
+| 同时处理两个 130,000 至 240,000 token 的新提示词，首个 token | 2 至 3.5 分钟 | 15 至 51 s |
+| 服务器读取时其他用户的速度 | 33–47% | 约 10% |
 
-- **Long prompts finish sooner and slow the others more.** The server reads a long prompt in large batches, so the other users' replies slow to about a tenth while it reads, for 15 to 50 s. The walkthrough's server keeps them at a third or more for two minutes or longer.
-- **The server serves more at once:** up to 32 requests, with contexts up to 1,048,576 tokens.
-- **Link speed shows.** While the server reads a long prompt, each unit sends about 25 Gbit/s to the others on average, in bursts. On 200 Gbit/s links it reads long prompts about 13% faster than on 100 Gbit/s links, and with 16 requests at the same time it generates text 8 to 13% faster. With one to eight users, both link speeds give the same speed.
-- **As fast as direct cables.** On the CRS804, the server reads prompts within 0.4% of the speed the project publishes for four units on direct cables, and serves 16 requests at the same time within 3% of it.
-- **The CRS804 settings carry the bursts.** All units send at once while the server reads a prompt. On the CRS804, ECN slows the senders and PFC pauses them when needed, and no packets are lost.
+- **长提示词完成得更快，但会更多地拖慢其他用户。** 服务器会以大批量读取长提示词，因此在其读取期间，其他用户的回复速度会降到约十分之一，持续 15 至 50 秒。演练服务器则会在两分钟或更长时间内，使其他用户的速度保持在三分之一或以上。
+- **服务器可同时处理更多请求：**最多 32 个请求，上下文最高 1,048,576 token。
+- **链路速度会体现出来。** 服务器读取长提示词时，每个单元平均会以突发方式向其他单元发送约 25 Gbit/s。在 200 Gbit/s 链路上，它读取长提示词的速度比在 100 Gbit/s 链路上快约 13%，并且在同时处理 16 个请求时，生成文本的速度快 8 至 13%。在 1 至 8 个用户时，两种链路速度下的速度相同。
+- **与直连线缆一样快。** 在 CRS804 上，服务器读取提示词的速度与该项目公布的四个单元使用直连线缆时的速度相比，差距在 0.4% 以内；同时处理 16 个请求时，差距在 3% 以内。
+- **CRS804 的设置可承载突发流量。** 服务器读取提示词时，所有单元会同时发送。在 CRS804 上，ECN 会降低发送方的速度，PFC 会在需要时暂停发送，且不会丢失数据包。
 
-## Read more
+## 阅读更多 {#read-more}
 
-- [NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark): switch and unit configuration
-- [DeepSeek V4.1 Flash for a small team](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash)
-- [Troubleshoot the network](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot)
+- [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)：交换机与单元配置
+- [面向小型团队的 DeepSeek V4.1 Flash](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash)
+- [排查网络故障](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot)

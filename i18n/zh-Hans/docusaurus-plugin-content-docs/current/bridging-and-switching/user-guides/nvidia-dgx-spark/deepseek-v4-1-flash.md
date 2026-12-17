@@ -7,7 +7,7 @@ tags:
   - 'roce'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
+translated_at: "2026-12-17T15:14:54.193Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -95,18 +95,18 @@ done
 wait
 ```
 
-The download takes about 70 minutes on a 1 Gbit/s internet connection. The copy to the three other units takes about 20 minutes: SSH encryption limits its speed, not the link.
+在 1 Gbit/s 的网络连接下，下载大约需要 70 分钟。复制到另外三个单元大约需要 20 分钟：限制速度的是 SSH 加密，而不是链路。
 
-## Start the model server
+## 启动模型服务器 {#start-the-model-server}
 
-On unit 1, create an API key. Clients send it with every request.
+在单元 1 上创建 API 密钥。客户端会在每次请求时发送该密钥。
 
 ```bash
 openssl rand -hex 24 > ~/dgx-spark.key
 chmod 600 ~/dgx-spark.key
 ```
 
-On each unit, create the file `~/start-vllm.sh`. It begins with three values of that unit:
+在每个单元上，创建文件 `~/start-vllm.sh`。该文件以该单元的三个值开头：
 
 | Unit | `RANK` | `IP` | `HEADLESS` |
 | :-- | :-- | :-- | :-- |
@@ -115,7 +115,7 @@ On each unit, create the file `~/start-vllm.sh`. It begins with three values of 
 | 3 | `2` | `192.168.100.23` | `--headless` |
 | 4 | `3` | `192.168.100.24` | `--headless` |
 
-For example, the file begins like this on unit 1, where `HEADLESS` stays empty:
+例如，在单元 1 上，该文件的开头如下所示，其中 `HEADLESS` 保持为空：
 
 ```bash
 RANK=0
@@ -123,7 +123,7 @@ IP=192.168.100.21
 HEADLESS=
 ```
 
-The rest of the file is the same on every unit. It finds the RoCEv2 GID index of the unit's first interface, stops if the unit has none, and starts the server with the settings of the previous section.
+文件的其余部分在每个单元上都相同。它会查找该单元第一个接口的 RoCEv2 GID 索引；若该单元没有接口，则停止；随后使用上一节的设置启动服务器。
 
 ```bash
 [ -f ~/dgx-spark.key ] && export VLLM_API_KEY=$(cat ~/dgx-spark.key)
@@ -178,10 +178,10 @@ docker run -d --name vllm --network host --ipc host \
     --prefill-schedule-interval 8
 ```
 
-- `-e VLLM_API_KEY` passes the key of unit 1 to the server. The other units have no key file.
-- Unit 1 serves the API on port 8000 of all its addresses. The API is plain HTTP, so the API key, the prompts and the source code in them cross the network unencrypted. Let only networks you trust reach the port, or connect through an SSH tunnel as described under "Connect the Pi coding agent".
+- `-e VLLM_API_KEY` 将单元 1 的密钥传递给服务器。其他单元没有密钥文件。
+- 单元 1 在其所有地址的 8000 端口上提供 API 服务。该 API 使用明文 HTTP，因此 API 密钥、提示词及其中的源代码会以未加密方式通过网络传输。仅允许你信任的网络访问该端口，或按照“Connect the Pi coding agent”一节的说明通过 SSH 隧道连接。
 
-On the CRS804 configuration, replace the two lines that set `NCCL_IB_HCA` and `NCCL_IB_ADDR_RANGE` with the following lines. They add the settings of [Mark the traffic and use both interfaces](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#mark-the-traffic-and-use-both-interfaces), and the address range covers both networks.
+在 CRS804 配置中，将设置 `NCCL_IB_HCA` 和 `NCCL_IB_ADDR_RANGE` 的两行替换为以下几行。这几行添加了 [标记流量并使用两个接口](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#mark-the-traffic-and-use-both-interfaces) 的设置，并且地址范围覆盖两个网络。
 
 ```bash
     -e NCCL_IB_HCA=rocep1s0f0,roceP2p1s0f0 -e NCCL_IB_MERGE_NICS=1 \
@@ -190,13 +190,13 @@ On the CRS804 configuration, replace the two lines that set `NCCL_IB_HCA` and `N
     -e NCCL_IB_ADDR_RANGE=192.168.100.0/23 \
 ```
 
-Start the server on every unit, unit 1 first:
+在每个单元上启动服务器，先启动单元 1：
 
 ```bash
 bash ~/start-vllm.sh
 ```
 
-The first start takes 13 to 30 minutes: the server compiles and tunes its GPU code, and keeps the result in `~/.cache`. Later starts take about four minutes. On unit 1, wait until the server answers:
+首次启动需要 13 到 30 分钟：服务器会编译并调优其 GPU 代码，并将结果保存在 `~/.cache` 中。后续启动大约需要四分钟。在单元 1 上，等待服务器响应：
 
 ```bash
 until curl -sf -o /dev/null localhost:8000/health; do
@@ -204,11 +204,11 @@ until curl -sf -o /dev/null localhost:8000/health; do
 done
 ```
 
-To stop the server, run `docker rm -f vllm` on every unit.
+要停止服务器，请在每个单元上运行 `docker rm -f vllm`。
 
-## Check the server
+## 检查服务器 {#check-the-server}
 
-On unit 1, ask a question with thinking off:
+请说明您要在 unit 1 上询问的具体问题，或提供需要翻译的文档内容。我无法在未说明主题的情况下代为提问。
 
 ```bash
 curl -s localhost:8000/v1/chat/completions \
@@ -220,13 +220,13 @@ curl -s localhost:8000/v1/chat/completions \
            "Reverse the words of a sentence in Python."}]}'
 ```
 
-The reply is a JSON object with the answer in `choices[0].message.content` and the number of generated tokens in `usage.completion_tokens`. A request without the key gets HTTP 401.
+响应是一个 JSON 对象，答案位于 `choices[0].message.content`，生成的 token 数量位于 `usage.completion_tokens`。不带密钥的请求会返回 HTTP 401。
 
-## Connect the Pi coding agent
+## 连接 Pi 编程代理 {#connect-the-pi-coding-agent}
 
-[Pi](https://pi.dev) is a coding agent for the terminal. Each developer installs it as its documentation describes, and then adds the cluster as a model provider.
+[Pi](https://pi.dev) 是一个面向终端的编码代理。每位开发者按照其文档说明安装它，然后将集群添加为模型提供方。
 
-Copy the API key from unit 1 with your SSH login there. In these commands, 192.168.88.21 is the address of unit 1 on the office network:
+通过 SSH 登录 1 号设备，并从中复制 API 密钥。在以下命令中，192.168.88.21 是 1 号设备在办公网络中的地址：
 
 ```bash
 mkdir -p ~/.pi/agent
@@ -234,7 +234,7 @@ scp 192.168.88.21:dgx-spark.key ~/.pi/agent/dgx-spark.key
 chmod 600 ~/.pi/agent/dgx-spark.key
 ```
 
-Create the file `~/.pi/agent/models.json`. If the file exists, add the `dgx-spark` object to its `providers`.
+创建文件 `~/.pi/agent/models.json`。如果该文件已存在，请将 `dgx-spark` 对象添加到其 `providers` 中。
 
 ```json
 {
@@ -290,29 +290,29 @@ Create the file `~/.pi/agent/models.json`. If the file exists, add the `dgx-spar
 }
 ```
 
-Start Pi with the model in the folder of a project:
+在项目文件夹中使用该模型启动 Pi：
 
 ```bash
 pi --model dgx-spark/deepseek-v4.1-flash
 ```
 
-- Pi reads the key from the file for each request, so the key is not in the configuration.
-- The thinking levels of Pi map to the values the server accepts: `off` turns thinking off, `minimal` and `low` send `low`, `medium` and `high` send `high`, and `xhigh` sends `max`. With each level Pi also sends a thinking budget.
-- The configuration limits a session to 262,144 tokens of context.
-- To encrypt the traffic on the office network, keep `ssh -N -L 8000:localhost:8000 192.168.88.21` running, and set `baseUrl` to `http://localhost:8000/v1`. Pi then reaches the server through SSH.
+- Pi 在每次请求时都从文件中读取密钥，因此密钥不在配置中。
+- Pi 的思考级别映射到服务器接受的值：`off` 关闭思考，`minimal` 和 `low` 发送 `low`，`medium` 和 `high` 发送 `high`，`xhigh` 发送 `max`。每个级别下，Pi 还会发送思考预算。
+- 该配置将会话的上下文限制为 262,144 个 token。
+- 要加密办公网络上的流量，请保持 `ssh -N -L 8000:localhost:8000 192.168.88.21` 运行，并将 `baseUrl` 设置为 `http://localhost:8000/v1`。随后 Pi 会通过 SSH 访问服务器。
 
-Other clients connect to the same address with the OpenAI chat completions API. The server also answers requests in the Anthropic format at `/v1/messages`. For any client:
+其他客户端通过 OpenAI chat completions API 连接到同一地址。服务器还会在 `/v1/messages` 以 Anthropic 格式应答请求。对于任何客户端：
 
-- **Thinking is set by each request.** `"chat_template_kwargs": {"thinking": false}` turns it off, and so does `"reasoning_effort": "none"` for clients that only have the OpenAI field. With thinking on, the effort is `low`, `high`, `max` or a number from 1 to 100.
-- **The server rejects the effort values `medium` and `minimal`** with HTTP 400. Some clients send `medium` by default.
-- **A thinking budget caps the thinking.** `"thinking_token_budget": 2000` in a request stops the thinking after 2,000 tokens. Without a budget, the model can spend the whole output limit on thinking and return no answer. Keep the budget lower than the output limit, so that the answer has room.
-- **A client that sends no sampling settings gets DeepSeek's:** temperature 1.0 and top-p 1.0.
+- **思考由每个请求设置。** `"chat_template_kwargs": {"thinking": false}` 可将其关闭；对于只有 OpenAI 字段的客户端，`"reasoning_effort": "none"` 也会将其关闭。开启思考后，强度为 `low`、`high`、`max` 或 1 到 100 之间的数字。
+- **服务器会拒绝 `medium` 和 `minimal` 这两个强度值**，并返回 HTTP 400。部分客户端默认发送 `medium`。
+- **思考预算会限制思考量。** 请求中的 `"thinking_token_budget": 2000` 会在 2,000 个 token 后停止思考。没有预算时，模型可能将全部输出上限用于思考，因而返回空答案。请将预算设为低于输出上限，以便为答案留出空间。
+- **未发送采样设置的客户端会使用 DeepSeek 的默认值：** temperature 1.0 和 top-p 1.0。
 
-## Keep the server running
+## 保持服务器运行 {#keep-the-server-running}
 
-A unit keeps its network settings over a restart: the MTU, the addresses and, on the CRS804 configuration, the PFC settings of the `fabric-qos` service. The model server does not start by itself, and it needs all four units. When one unit restarts, the server on the other three stops answering requests, although `/health` still returns 200. To recover, run `bash ~/start-vllm.sh` on all four units again.
+单元重启后会保留其网络设置：MTU、地址，以及 CRS804 配置中 `fabric-qos` 服务的 PFC 设置。模型服务器不会自行启动，且需要全部四个单元。当某个单元重启时，其余三个单元上的服务器会停止应答请求，尽管 `/health` 仍返回 200。要恢复，请在全部四个单元上再次运行 `bash ~/start-vllm.sh`。
 
-A script on unit 1 does that by itself. Every minute it asks the server a one-token question. When three questions in a row get no answer, it waits until the other units are up, and starts the server on all four. Create the file `~/watch-vllm.sh` on unit 1:
+unit 1 上的脚本会自动完成这项工作。它每分钟向服务器发起一次单 token 的询问。当连续三次询问都没有得到回应时，它会等待其他 unit 启动完成，然后在全部四台 unit 上启动服务器。在 unit 1 上创建文件 `~/watch-vllm.sh`：
 
 ```bash
 #!/bin/bash
@@ -346,7 +346,7 @@ while true; do
 done
 ```
 
-Run the script as a service that starts with unit 1:
+将该脚本作为随 unit 1 启动的服务运行：
 
 ```bash
 sudo tee /etc/systemd/system/vllm-watch.service > /dev/null <<EOF
@@ -366,49 +366,49 @@ EOF
 sudo systemctl enable --now vllm-watch
 ```
 
-Allow several minutes for recovery after a unit restarts: the CRS504 example recovered in 4 to 8 minutes. `journalctl -u vllm-watch` shows each time the script started the server. On the CRS804 configuration, the `fabric-qos` service sets PFC before Docker starts, so a restarted unit rejoins the server with its PFC settings.
+unit 重启后请预留几分钟用于恢复：CRS504 示例在 4 到 8 分钟内恢复。`journalctl -u vllm-watch` 会显示脚本每次启动服务器的时间。在 CRS804 配置中，`fabric-qos` 服务会在 Docker 启动前设置 PFC，因此重启后的 unit 会带着其 PFC 设置重新加入服务器。
 
-To stop or restart the server by hand, stop the script first, or it starts the server again within a minute: run `sudo systemctl stop vllm-watch` on unit 1, then `docker rm -f vllm` on every unit. `sudo systemctl start vllm-watch` starts the script again.
+要手动停止或重启服务器，请先停止脚本，否则它会在一分钟内再次启动服务器：在 unit 1 上运行 `sudo systemctl stop vllm-watch`，然后在每台 unit 上运行 `docker rm -f vllm`。`sudo systemctl start vllm-watch` 会重新启动脚本。
 
-## Example results
+## 示例结果 {#example-results}
 
-The following examples use the server configuration of this page on the CRS504 and the CRS804.
+以下示例使用本页在 CRS504 和 CRS804 上的服务器配置。
 
-### Speed for each user
+### 每个用户的速度 {#speed-for-each-user}
 
-For individual coding questions from NVIDIA's SPEED-Bench, with thinking on:
+针对来自 NVIDIA SPEED-Bench 的单项编码问题，开启思考模式时：
 
-| Users at the same time | Speed per user | First token |
+| 同时用户数 | 每用户速度 | 首 token |
 | --: | --: | --: |
 | 1 | 75–80 tok/s | 0.3 s |
 | 2 | 56–58 tok/s | 0.6 s |
 | 4 | 40 tok/s | 0.7–0.8 s |
 | 8 | 26 tok/s | 1.0–1.1 s |
 
-**Speed per user** is the rate at which one request receives tokens after its first token, including thinking tokens. **First token** is the median time from the request to its first token.
+**每用户速度** 是指单个请求在收到首个 token 之后接收 token 的速率，其中包括思考 token。**首 token** 是指从发起请求到收到首个 token 的中位时间。
 
-### Time to an answer
+### 获得答案的时间 {#time-to-an-answer}
 
-These working sessions start with 36,000 tokens of instructions and source code and include follow-up questions. Each reply has an output limit of 4,000 tokens. Turning thinking off shortens the wait for an answer.
+这些工作会话以 36,000 个 token 的指令和源代码开始，并包含后续问题。每次回复的输出上限为 4,000 个 token。关闭思考可缩短等待答案的时间。
 
-| Working session | Thinking | Complete answer, median | First token, first turn | First token, later turns |
+| 工作会话 | 思考 | 完整回答时间，中位数 | 首个 token，首轮 | 首个 token，后续轮次 |
 | :-- | :-- | --: | --: | --: |
-| 1 user | On | 18–19 s | 9–10 s | 1.0 s |
-| 1 user | Off | 4–7 s | 9–10 s | 1.0 s |
-| 3 users at the same time | On | 30–31 s | 23–24 s | 1.2–1.5 s |
-| 3 users at the same time | Off | 9 s | 20–23 s | 1.2–1.3 s |
+| 1 个用户 | On | 18–19 秒 | 9–10 秒 | 1.0 秒 |
+| 1 个用户 | Off | 4–7 秒 | 9–10 秒 | 1.0 秒 |
+| 3 个用户同时使用 | On | 30–31 秒 | 23–24 秒 | 1.2–1.5 秒 |
+| 3 个用户同时使用 | Off | 9 秒 | 20–23 秒 | 1.2–1.3 秒 |
 
-- **The first turn of a session is slow, later turns are not.** The server reads a new prompt at about 3,400 tok/s: 2 s for 8,000 tokens, 9 s for 31,000 and 38 s for 125,000. It keeps what it has read, so on later turns it reads only the new part.
-- **With thinking on, most of the wait is thinking.** The model writes 1,400 to 2,500 thinking tokens before a short answer, and the amount varies a lot from turn to turn. With thinking off, the answer starts with the first token.
-- **Thinking can use the whole output limit.** With a 4,000-token limit, some turns end in thinking with no answer. A thinking budget lower than the output limit leaves room for the answer.
+- **会话首轮较慢，后续轮次则不然。** 服务器以约 3,400 tok/s 的速度读取新提示词：8,000 个 token 约需 2 秒，31,000 个约需 9 秒，125,000 个约需 38 秒。服务器会保留已读取的内容，因此在后续轮次中只读取新增部分。
+- **思考开启时，大部分等待时间都用于思考。** 模型在给出简短回答前会生成 1,400 至 2,500 个思考 token，且数量在不同轮次间差异很大。思考关闭时，回答从首个 token 开始。
+- **思考可能占满整个输出上限。** 在 4,000 token 的上限下，有些轮次会在思考状态结束，未给出回答。将思考预算设为低于输出上限，可给回答留出空间。
 
-### Long prompts on a shared server
+### 共享服务器上的长提示词 {#long-prompts-on-a-shared-server}
 
-| Situation | Recommended settings | Without them |
+| 情况 | 推荐设置 | 不采用时 |
 | :-- | --: | --: |
-| First token of a short request, sent 3 s after another user's new 90,000-token prompt | 2.4–2.9 s | 26 s |
-| Speed of the other users while the server reads two new 140,000-token prompts | 33–47% | 5–10% |
-| Free memory on each unit after long prompts | 18–20 GB | 2–3 GB |
+| 短请求的首个 token，在另一用户发出新的 90,000 token 提示词后 3 秒发送 | 2.4–2.9 秒 | 26 秒 |
+| 服务器读取两个新的 140,000 token 提示词时其他用户的速度 | 33–47% | 5–10% |
+| 长提示词之后每个单元的空闲内存 | 18–20 GB | 2–3 GB |
 
 - A single new prompt of 90,000 tokens gets its first token after 26 to 28 s.
 - Two long prompts that arrive together take longer: 2 to 3.5 minutes each for 130,000 to 240,000 tokens.

@@ -9,7 +9,7 @@ tags:
   - 'mtu'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
+translated_at: "2026-12-17T15:14:54.193Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -63,26 +63,26 @@ NVIDIA DGX Spark 是一台配备 128 GB 内存的桌面 AI 计算机。将多台
 
 ## 示例配置 {#example-setups}
 
-Both examples run DeepSeek V4.1 Flash on four units, on the CRS504 or the CRS804 network of this page, as a coding assistant for a small team. Both model servers exchange data over RDMA directly between every pair of units; the switch connects each unit to all the others through one cable.
+两个示例均在四个单元上运行 DeepSeek V4.1 Flash，使用本页的 CRS504 或 CRS804 网络，作为小型团队的编码助手。两个模型服务器通过 RDMA 在每对单元之间直接交换数据；交换机通过一根线缆将每个单元连接到其余所有单元。
 
-| Example | Speed for one user | Speed per user, eight users | Setup |
+| 示例 | 单用户速度 | 八用户时每用户速度 | 配置 |
 | :-- | --: | --: | :-- |
-| [DeepSeek V4.1 Flash for a small team](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash) | 75–80 tok/s | 26 tok/s | A ready-made vLLM image |
-| [Faster DeepSeek V4.1 Flash with spark-ds41f](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f) | 97–99 tok/s | 32–33 tok/s | An image built from source, changes to every unit |
+| [面向小型团队的 DeepSeek V4.1 Flash](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash) | 75–80 tok/s | 26 tok/s | 现成的 vLLM 镜像 |
+| [使用 spark-ds41f 加速 DeepSeek V4.1 Flash](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f) | 97–99 tok/s | 32–33 tok/s | 从源码构建的镜像，需更改每个单元 |
 
-The speeds include the model's thinking tokens.
+上述速度包含模型的思考 token。
 
-## Before you begin
+## 开始之前 {#before-you-begin}
 
-Each DGX Spark has a ConnectX-7 network adapter with two QSFP ports. The cluster network is also called the fabric; the examples keep it separate from the office network.
+每台 DGX Spark 都有一个带两个 QSFP 端口的 ConnectX-7 网络适配器。集群网络也称为交换网络；示例将其与办公网络分开。
 
-- Each unit has one cable from its first QSFP port, the one with the interfaces `enp1s0f0np0` and `enP2p1s0f0np0`, to the switch.
-- Both network interfaces of the connected port have persistent IPv4 addresses in NetworkManager profiles.
-- Management traffic (SSH, model downloads, users of the model server) uses another network port of the units, not the cluster fabric.
-- The commands on this page use `nmcli`, `mlnx_qos`, `ethtool`, `show_gids` and `ib_write_bw`. DGX OS includes them.
-- The switch's QSFP ports carry no other configuration, and you reach the switch through its management port.
+- 每台设备都有一根线缆，从其第一个 QSFP 端口（即带有接口 `enp1s0f0np0` 和 `enP2p1s0f0np0` 的那个端口）连接到交换机。
+- 所连接端口的两个网络接口在 NetworkManager 配置文件中均具有持久 IPv4 地址。
+- 管理流量（SSH、模型下载、模型服务器的用户）使用设备的另一个网络端口，而不是集群交换网络。
+- 本页中的命令使用 `nmcli`、`mlnx_qos`、`ethtool`、`show_gids` 和 `ib_write_bw`。DGX OS 已包含这些命令。
+- 交换机的 QSFP 端口不承载其他配置，可通过其管理端口访问交换机。
 
-For fresh units, follow NVIDIA's [manual cluster setup](https://build.nvidia.com/spark/connect-multiple-sparks/advance) and choose a switched topology. Create the bridge described in the switch example before running NVIDIA's setup helper. The following table shows the addresses used throughout this page. If your setup assigns different addresses, substitute them in the network checks, model-copy commands and server scripts, including their subnet ranges.
+对于全新设备，请遵循 NVIDIA 的[手动集群设置](https://build.nvidia.com/spark/connect-multiple-sparks/advance)，并选择交换式拓扑。在运行 NVIDIA 的设置助手之前，先创建交换机示例中所述的网桥。下表列出了本页通篇使用的地址。如果您的设置分配了不同的地址，请在网络检查、模型复制命令和服务器脚本中替换这些地址，包括其子网范围。
 
 | Unit | `enp1s0f0np0` (RDMA device `rocep1s0f0`) | `enP2p1s0f0np0` (RDMA device `roceP2p1s0f0`) |
 | :-- | :-- | :-- |
@@ -91,7 +91,7 @@ For fresh units, follow NVIDIA's [manual cluster setup](https://build.nvidia.com
 | 3 | 192.168.100.23/24 | 192.168.101.23/24 |
 | 4 | 192.168.100.24/24 | 192.168.101.24/24 |
 
-The two interfaces are two PCIe functions of the same QSFP port, so one cable carries both. Each interface reaches about 100 Gbit/s. On a 100 Gbit/s link, the first interface alone reaches the link rate. On a 200 Gbit/s link, the application must use both.
+这两个接口是同一 QSFP 端口的两个 PCIe 功能，因此一根线缆同时承载二者。每个接口的速率约为 100 Gbit/s。在 100 Gbit/s 链路上，仅第一个接口即可达到链路速率。在 200 Gbit/s 链路上，应用程序必须同时使用两个接口。
 
 ```mermaid
 graph TB
@@ -105,40 +105,40 @@ graph TB
     s1 & s2 & s3 & s4 --- sw
 ```
 
-The solid lines are the QSFP cables of the cluster fabric. The dotted lines are the units' Ethernet connections to the office network, through the office's own switch. The two networks stay separate: the fabric carries only traffic between the units.
+实线是集群互连网络的 QSFP 线缆。虚线是各单元通过办公室自有交换机连接到办公网络的以太网连接。两个网络保持隔离：互连网络仅承载各单元之间的流量。
 
-### Cables and links
+### 线缆与链路 {#cables-and-links}
 
-A DGX Spark QSFP port takes up to 200 Gbit/s. Connect each unit to the switch with a direct attach copper (DAC) cable that matches the speed of the switch port:
+DGX Spark 的 QSFP 端口最高支持 200 Gbit/s。使用与交换机端口速率匹配的直连铜缆（DAC）将每个单元连接到交换机：
 
-| Switch | Link per unit | Cable for each unit |
+| 交换机 | 每单元链路速率 | 每个单元所用线缆 |
 | :-- | :-- | :-- |
-| CRS504, CRS520 | 100 Gbit/s | 100G QSFP28 DAC, such as MikroTik XQ+DA0001 (1 m) or XQ+DA0003 (3 m) |
-| CRS804, CRS812 | 200 Gbit/s | 200G QSFP56 DAC (200GBASE-CR4), or a 400G QSFP56-DD to 2 × 200G QSFP56 breakout cable for two units on one switch port |
+| CRS504、CRS520 | 100 Gbit/s | 100G QSFP28 DAC，例如 MikroTik XQ+DA0001（1 m）或 XQ+DA0003（3 m） |
+| CRS804、CRS812 | 200 Gbit/s | 200G QSFP56 DAC（200GBASE-CR4），或用于一个交换机端口上两个单元的 400G QSFP56-DD 转 2 × 200G QSFP56 分支线缆 |
 
-A 100G QSFP28 cable also fits the 400G ports of the CRS804 and CRS812, and the unit then connects at 100 Gbit/s.
+100G QSFP28 线缆也适用于 CRS804 和 CRS812 的 400G 端口，此时该单元以 100 Gbit/s 连接。
 
-The switch and the units bring up the links by themselves. After cabling, check each switch port that connects a unit, for example:
+交换机和各单元会自动建立链路。完成布线后，检查每个连接单元的交换机端口，例如：
 
 ```routeros
 /interface/ethernet/monitor qsfp28-1-1 once
 ```
 
-A working link shows `status: link-ok` and `rate: 100Gbps`, or `200Gbps` on the CRS804. The `sfp-vendor-part-number` line names the cable. On the unit, `ethtool enp1s0f0np0` shows the same speed and `Link detected: yes`. If a link does not come up, see [Troubleshoot](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot).
+正常工作的链路会显示 `status: link-ok` 和 `rate: 100Gbps`，在 CRS804 上则为 `200Gbps`。`sfp-vendor-part-number` 行标明了线缆的型号。在单元上，`ethtool enp1s0f0np0` 显示相同的速率和 `Link detected: yes`。如果链路无法建立，请参阅[故障排查](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot)。
 
-### How the cluster network works
+### 集群网络的工作原理 {#how-the-cluster-network-works}
 
-The units exchange data with remote direct memory access (RDMA) over Converged Ethernet version 2 (RoCEv2). RoCEv2 recovers lost packets, but slowly: when several units send bulk traffic to one at the same time, a switch without flow control drops packets and the transfer slows down sharply.
+这些设备通过基于 Converged Ethernet version 2（RoCEv2）的远程直接内存访问（RDMA）交换数据。RoCEv2 可恢复丢失的数据包，但速度较慢：当多台设备同时向一台设备发送批量流量时，未启用流控的交换机会丢弃数据包，传输速度会急剧下降。
 
-A model server's own traffic stays far below the link rate (see [Network load of a model server](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#network-load-of-a-model-server)), so a fabric that carries only the cluster's inference traffic needs no flow control. The CRS504 example uses jumbo frames alone. Priority-based Flow Control (PFC) pauses the senders of one traffic class instead of dropping their packets, and leaves other classes alone. The CRS804 example uses PFC with ECN to keep the inference traffic lossless and fast at 200 Gbit/s, also next to bulk transfers.
+模型服务器自身的流量远低于链路速率（参见[模型服务器的网络负载](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#network-load-of-a-model-server)），因此仅承载集群推理流量的网络无需流控。CRS504 示例仅使用巨型帧。基于优先级的流控（PFC）会暂停某一流量类别的发送方，而不是丢弃其数据包，并且不影响其他类别。CRS804 示例将 PFC 与 ECN 结合使用，使推理流量在 200 Gbit/s 下保持无损且高速，即使同时存在批量传输也是如此。
 
-## Connect four units to a CRS504 at 100 Gbit/s
+## 以 100 Gbit/s 将四台设备连接到 CRS504 {#connect-four-units-to-a-crs504-at-100-gbits}
 
-A team runs a coding assistant on four DGX Spark units, with one 100 Gbit/s cable from each unit to a CRS504-4XQ. The fabric carries only the cluster's inference traffic, so the configuration needs no flow control: a hardware-offloaded bridge, jumbo frames and forward error correction. To carry storage or other bulk transfers on the same fabric, use PFC as in the CRS804 example.
+一个团队在四台 DGX Spark 设备上运行编程助手，每台设备通过一根 100 Gbit/s 线缆连接到 CRS504-4XQ。该网络仅承载集群的推理流量，因此配置无需流控：硬件卸载网桥、巨型帧和前向纠错。要在同一网络上承载存储或其他批量传输，请按 CRS804 示例使用 PFC。
 
-### Configure the switch
+### 配置交换机 {#configure-the-switch}
 
-Add the four ports that connect to the units to one bridge. Hardware offloading forwards their traffic at line rate. Keep all ports of the cluster in this one bridge: on this switch, only one bridge is hardware offloaded (see [Bridges on a single switch chip](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridges-on-a-single-switch-chip)). If the switch already has a bridge with these ports, skip this step.
+将连接各设备的四个端口加入同一个网桥。硬件卸载会以线速转发这些端口的流量。将集群的所有端口保留在同一个网桥中：在此交换机上，只有一个网桥会进行硬件卸载（请参阅[单个交换芯片上的网桥](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridges-on-a-single-switch-chip)）。如果交换机已有包含这些端口的网桥，请跳过此步骤。
 
 ```routeros
 /interface/bridge/add name=bridge1
@@ -149,7 +149,7 @@ add bridge=bridge1 interface=qsfp28-3-1
 add bridge=bridge1 interface=qsfp28-4-1
 ```
 
-Set the L2MTU for jumbo frames, and turn on Reed-Solomon forward error correction (RS-FEC) on the four ports:
+为巨型帧设置 L2MTU，并在四个端口上启用 Reed-Solomon 前向纠错（RS-FEC）：
 
 ```routeros
 /interface/ethernet
@@ -157,17 +157,17 @@ set [find name~"qsfp28-"] l2mtu=9500
 set [find name~"qsfp28-.-1"] fec-mode=fec91
 ```
 
-The bridge forwards the units' frames in hardware, and `l2mtu` sets the largest frame that a port accepts. The ports keep the default `mtu` of 1500, which applies only to packets that the switch routes or sends itself.
+网桥在硬件中转发各设备的帧，`l2mtu` 设置端口可接受的最大帧。端口保留默认的 `mtu` 1500，该值仅适用于交换机自身路由或发送的数据包。
 
-With the default `fec-mode=auto`, a 100 Gbit/s port runs without forward error correction. The units connect that way too, but the link then corrupts some packets, so set `fec91` on the switch; the units follow it by themselves. At 200 Gbit/s, as on the CRS804, the switch and the units agree on RS-FEC by themselves.
+在默认 `fec-mode=auto` 下，100 Gbit/s 端口不启用前向纠错。设备也以这种方式连接，但链路随后会损坏部分数据包，因此在交换机上设置 `fec91`；设备会自动跟随。在 200 Gbit/s 下（如 CRS804 上），交换机和设备会自动协商使用 RS-FEC。
 
 :::note
-A change of `l2mtu` or `fec-mode` restarts the link for a few seconds. Make the change before you start the model servers.
+更改 `l2mtu` 或 `fec-mode` 会使链路重启几秒钟。请在启动模型服务器之前完成更改。
 :::
 
-### Configure the units
+### 配置设备 {#configure-the-units}
 
-Set the MTU to 9000 on both network interfaces of the connected port. The commands set it in the NetworkManager profile of each interface, so that it stays after a restart, and bind each profile to its interface:
+在已连接端口的两个网络接口上将 MTU 设置为 9000。以下命令会在每个接口的 NetworkManager 配置文件中设置该值，使其在重启后仍然保留，并将每个配置文件绑定到对应接口：
 
 ```bash
 for i in enp1s0f0np0 enP2p1s0f0np0; do
@@ -178,34 +178,34 @@ for i in enp1s0f0np0 enP2p1s0f0np0; do
 done
 ```
 
-At 100 Gbit/s, the model server uses the first interface: pass `NCCL_IB_HCA=rocep1s0f0` to its container.
+在 100 Gbit/s 速率下，模型服务器使用第一个接口：向其 Container 传入 `NCCL_IB_HCA=rocep1s0f0`。
 
-### Check the network
+### 检查网络 {#check-the-network}
 
-From every unit, send a full-size packet to both addresses of each other unit. The ping fails when a port or a unit on that path has a smaller MTU, so one working pair does not prove the others. For example, from unit 1 to unit 2:
+从每台设备向其他每台设备的两个地址各发送一个全尺寸数据包。当该路径上的某个端口或某台设备的 MTU 较小时，Ping 就会失败，因此一对能通并不能证明其他各对也能通。例如，从设备 1 到设备 2：
 
 ```bash
 ping -c 3 -M do -s 8972 192.168.100.22
 ping -c 3 -M do -s 8972 192.168.101.22
 ```
 
-On the switch, check that the four bridge ports have the `H` (hardware offloaded) flag:
+在交换机上，检查四个网桥端口是否带有 `H`（硬件卸载）标志：
 
 ```routeros
 /interface/bridge/port/print
 ```
 
-## Connect four units to a CRS804 at 200 Gbit/s with PFC
+## 使用 PFC 将四台设备以 200 Gbit/s 连接到 CRS804 {#connect-four-units-to-a-crs804-at-200-gbits-with-pfc}
 
-The same team also copies model files between the units and runs a second job on the cluster. The four units connect to a CRS804-4DDQ, one 200 Gbit/s cable each. PFC keeps the inference traffic lossless in traffic class 3 and pauses only the units that send to a busy port. Explicit Congestion Notification (ECN) makes those units slow down before the switch has to pause them, so the queues stay short and the inference traffic does not wait behind bulk data. Bulk RDMA transfers can share traffic class 3: they lose no packets, and text generation keeps most of its speed (see [Bulk transfers and text generation](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#bulk-transfers-and-text-generation)). Leave other bulk traffic, such as file copies over TCP, in the default class: the switch drops it under congestion, and its protocols recover. All traffic still shares the link bandwidth and the units' network adapters. It costs a QoS configuration on the switch and on each unit, and the model servers must mark their RDMA traffic.
+同一团队还在各设备之间复制模型文件，并在集群上运行第二个作业。四台设备连接到 CRS804-4DDQ，每台各用一条 200 Gbit/s 线缆。PFC 在流量类别 3 中保持推理流量无损，并且只暂停向繁忙端口发送数据的设备。显式拥塞通知（ECN）使这些设备在交换机不得不暂停它们之前先降速，因此队列保持较短，推理流量不会排在批量数据之后等待。批量 RDMA 传输可以共享流量类别 3：它们不丢包，文本生成也能保持大部分速度（参见 [批量传输与文本生成](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#bulk-transfers-and-text-generation)）。将其他批量流量（例如通过 TCP 进行的文件复制）留在默认类别：交换机在拥塞时会丢弃这些流量，而其协议会自动恢复。所有流量仍共享链路带宽和各设备的网络适配器。代价是需要在交换机和每台设备上配置 QoS，并且模型服务器必须标记其 RDMA 流量。
 
-PFC works in both directions. The switch pauses the units that send to a busy port, and a receiving unit pauses the switch: each of its two network interfaces takes about 100 Gbit/s, so it cannot always take a 200 Gbit/s burst on one interface. Without PFC, for example with ECN alone, the receiving unit drops packets in its network adapter. Use ECN together with PFC, not instead of it.
+PFC 在两个方向上都会生效。交换机暂停向繁忙端口发送数据的设备，而接收设备也会暂停交换机：其两个网络接口各承担约 100 Gbit/s，因此无法总是在单个接口上承受 200 Gbit/s 的突发流量。如果没有 PFC，例如仅使用 ECN，接收设备会在其网络适配器中丢弃数据包。应将 ECN 与 PFC 配合使用，而不是用 ECN 取代 PFC。
 
-Other devices on the fabric bridge, such as a router or a storage server, send their traffic in the default class. A few Gbit/s of such traffic has little effect on text generation. If these devices send multicast, enable IGMP snooping, so that the bridge does not flood it to every unit and to the switch CPU (see [Bridge IGMP/MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)).
+Fabric 网桥上的其他设备（例如路由器或存储服务器）在默认类别中发送流量。此类流量即使只有几个 Gbit/s，对文本生成的影响也很小。如果这些设备发送组播，请启用 IGMP snooping，以免网桥将其泛洪到每台设备和交换机 CPU（参见 [Bridge IGMP/MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)）。
 
-### Configure the switch
+### 配置交换机 {#configure-the-switch-1}
 
-Add the four ports to one bridge and set the L2MTU for jumbo frames, as on the CRS504:
+将这四个端口加入同一个网桥，并为巨型帧设置 L2MTU，与 CRS504 上的做法相同：
 
 ```routeros
 /interface/bridge/add name=bridge1
@@ -218,7 +218,7 @@ add bridge=bridge1 interface=qsfp56-dd-4-1
 set [find name~"qsfp56-dd-"] l2mtu=9500
 ```
 
-Map RoCEv2 traffic (DSCP 26) to traffic class 3 and congestion notification packets (DSCP 48) to traffic class 6. Create a PFC profile for traffic class 3 with a pause threshold of 10% and a resume threshold of 5%, and apply it to the four ports. The ports trust the DSCP value of the packets (`trust-l3=keep`). Turn on ECN marking for traffic class 3, and set `wred-threshold=high` so that the switch marks as early as the configuration allows. The switch marks packets with its WRED mechanism, where WRED would drop them, so the WRED threshold applies to ECN marking too. No queue here drops packets with WRED. With the 10% pause threshold of this example, the CRS804 marks at the same level for every `wred-threshold` value. Where the values map to different fill levels, `high` marks the earliest.
+将 RoCEv2 流量（DSCP 26）映射到流量类别 3，将拥塞通知数据包（DSCP 48）映射到流量类别 6。为流量类别 3 创建 PFC 配置文件，暂停阈值为 10%，恢复阈值为 5%，并将其应用到这四个端口。这些端口信任数据包的 DSCP 值（`trust-l3=keep`）。为流量类别 3 开启 ECN 标记，并设置 `wred-threshold=high`，使交换机在配置允许的范围内尽可能早地标记。交换机使用其 WRED 机制，在 WRED 原本会丢弃数据包的位置改为标记，因此 WRED 阈值同样适用于 ECN 标记。此处的队列都不会通过 WRED 丢弃数据包。在本示例的 10% 暂停阈值下，无论 `wred-threshold` 取何值，CRS804 都在同一水平进行标记。当取值映射到不同的填充水平时，`high` 标记得最早。
 
 ```routeros
 /interface/ethernet/switch/qos/profile
@@ -235,11 +235,11 @@ set [find traffic-class=3] ecn=yes
 set wred-threshold=high
 ```
 
-When the queue of traffic class 3 grows, the switch marks its packets with ECN. The receiving unit answers with congestion notification packets, and the senders slow down before their data reaches the pause threshold. PFC pauses a unit that sends to a busy port only when a burst comes faster: at 10% of the free lossless buffer, and it lets the unit send again 5% below that. The other units keep sending. PFC receive also needs the egress rate of queue 3, which the switch sets on these ports by itself. See [PFC thresholds and ECN](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#pfc-thresholds-and-ecn) for other values.
+当流量类别 3 的队列增长时，交换机会用 ECN 标记其数据包。接收单元用拥塞通知数据包进行应答，发送方在其数据达到暂停阈值之前减慢速度。PFC 仅在突发流量来得更快时，才暂停向繁忙端口发送的单元：在空闲无损缓冲区的 10% 处暂停，并在低于该值 5% 时允许该单元再次发送。其他单元继续发送。PFC 接收还需要队列 3 的出向速率，交换机会在这些端口上自行设置该速率。其他取值请参阅 [PFC 阈值与 ECN](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#pfc-thresholds-and-ecn)。
 
 The queue schedule stays at its default, which sends traffic class 3 before the default class and gives traffic class 6 strict priority (see [Traffic classes](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#traffic-classes)).
 
-### Configure the units
+### Configure the units {#configure-the-units-1}
 
 Set the MTU to 9000 on both interfaces as for the CRS504. Then make each unit trust the DSCP value, run PFC on priority 3 and stop 802.3x pause frames. A unit maps DSCP 26 to priority 3. The units answer ECN marks and slow down by themselves: their RoCE congestion control is on by default.
 
@@ -284,7 +284,7 @@ Pass these settings to the model server's container on every unit, for example w
 
 The value 106 is DSCP 26 with the ECN-capable bits set, which the switch maps to traffic class 3. Other RDMA software, also for bulk transfers, has its own traffic class setting; set it to 106 too. Leave other bulk traffic unmarked.
 
-### Check the network
+### Check the network {#check-the-network-1}
 
 Check jumbo frames and the bridge as for the CRS504. Then print the QoS port settings:
 

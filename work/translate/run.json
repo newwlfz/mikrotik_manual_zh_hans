@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T14:46:16.128Z",
- "finished_at": "2026-12-17T15:13:07.104Z",
+ "started_at": "2026-12-17T15:14:54.933Z",
+ "finished_at": "2026-12-17T15:41:40.603Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 1000,
- "translated_blocks": 88,
- "translated_titles": 14,
+ "translated": 495,
+ "translated_blocks": 102,
+ "translated_titles": 6,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 88,
- "tm_reused": 912,
- "pages": 19,
+ "llm_translated": 102,
+ "tm_reused": 393,
+ "pages": 11,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -25,9 +25,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2859,
+  "unchanged": 2873,
   "baselined": 0,
-  "created": 2050,
+  "created": 2036,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -39,18 +39,18 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 29878,
-  "titles": 669,
+  "blocks": 29579,
+  "titles": 665,
   "labels": 4,
-  "descriptions": 366,
-  "pages": 1908,
-  "units": 30917,
+  "descriptions": 360,
+  "pages": 1902,
+  "units": 30608,
   "bySection": {
    "docs": {
-    "blocks": 15899,
-    "titles": 263,
+    "blocks": 15600,
+    "titles": 259,
     "sidebar_labels": 0,
-    "descriptions": 362
+    "descriptions": 356
    },
    "docs-7.25": {
     "blocks": 303,
@@ -101,15 +101,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f.md",
-    "blocks": 17,
+    "blocks": 8,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -117,55 +109,15 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark.md",
-    "blocks": 89,
+    "blocks": 49,
     "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/spanning-tree-protocol.md",
-    "blocks": 109,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/wireless-vlan-trunk.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/wmm-and-vlan-priority.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/vlan.md",
-    "blocks": 32,
-    "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
     "path": "bridging-and-switching/vxlan.md",
-    "blocks": 49,
+    "blocks": 45,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -15359,9 +15311,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 82571,
-  "completion": 57316,
-  "calls": 66
+  "prompt": 53207,
+  "completion": 67573,
+  "calls": 43
  },
  "model": "subq-savant-1.4-free",
  "error": null
