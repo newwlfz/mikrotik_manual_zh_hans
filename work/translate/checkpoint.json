@@ -1,48 +1,61 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T154347Z-11138a",
- "started_at": "2026-12-17T15:43:47.026Z",
- "started_ms": 1797522227026,
+ "run_id": "20261217T161217Z-9ed98f",
+ "started_at": "2026-12-17T16:12:17.958Z",
+ "started_ms": 1797523937958,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797523727026,
- "deadline": "2026-12-17T16:08:47.026Z",
+ "deadline_ms": 1797525437958,
+ "deadline": "2026-12-17T16:37:17.958Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T16:07:47.025Z",
- "stopped_ms": 1797523667025,
- "elapsed_ms": 1439999,
- "headroom_ms": 60001,
+ "finished_at": "2026-12-17T16:36:27.115Z",
+ "stopped_ms": 1797525387115,
+ "elapsed_ms": 1449157,
+ "headroom_ms": 50843,
  "cursor": {
   "section": "docs",
   "file_rel": "bridging-and-switching.md",
-  "page_index": 8
+  "page_index": 21
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash.md",
-  "docs/bridging-and-switching/vxlan.md",
   "docs/authentication-authorization-accounting/radius.md",
-  "docs/cli-reference/app/check-update.md",
+  "docs/cli-reference/app/network.md",
+  "docs/cli-reference/app/cleanup.md",
+  "docs/cli-reference/app/remove.md",
+  "docs/cli-reference/app/restart.md",
+  "docs/cli-reference/app/settings.md",
+  "docs/cli-reference/app/setup.md",
+  "docs/cli-reference/app/update.md",
+  "docs/cli-reference/app.md",
+  "docs/cli-reference/beep.md",
+  "docs/cli-reference/blink.md",
+  "docs/cli-reference/app/settings/remove-certificate.md",
   "docs/bridging-and-switching/user-guides/nvidia-dgx-spark.md",
+  "docs/cli-reference/caps-man/actual-interface-configuration.md",
+  "docs/cli-reference/caps-man/aaa.md",
+  "docs/cli-reference/caps-man/configuration.md",
+  "docs/cli-reference/caps-man/access-list.md",
+  "docs/cli-reference/caps-man/channel.md",
   "docs/bridging-and-switching.md"
  ],
- "completed_pages": 8,
+ "completed_pages": 21,
  "pending": {
-  "blocks": 29363,
-  "titles": 664,
+  "blocks": 29295,
+  "titles": 663,
   "labels": 4,
-  "descriptions": 358,
-  "pages": 1900,
-  "units": 30389,
+  "descriptions": 356,
+  "pages": 1883,
+  "units": 30318,
   "bySection": {
    "docs": {
-    "blocks": 15384,
-    "titles": 258,
+    "blocks": 15316,
+    "titles": 257,
     "sidebar_labels": 0,
-    "descriptions": 354
+    "descriptions": 352
    },
    "docs-7.25": {
     "blocks": 303,
@@ -84,64 +97,16 @@
   "pageList": [
    {
     "section": "docs",
-    "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 7,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/nvidia-dgx-spark.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 164,
+    "blocks": 141,
     "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/check-update.md",
-    "blocks": 1,
-    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs",
     "path": "cli-reference/app/cleanup.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/network.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/remove.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/restart.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -149,94 +114,6 @@
    {
     "section": "docs",
     "path": "cli-reference/app/settings/remove-certificate.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/setup.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/beep.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/blink.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/aaa.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/access-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/actual-interface-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/channel.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/configuration.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -15287,26 +15164,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1109,
-  "shard_entries": 32865,
-  "merged_entries": 32546
+  "shard_files": 1114,
+  "shard_entries": 32933,
+  "merged_entries": 32614
  },
  "counts": {
-  "translated": 412,
-  "llm_translated": 127,
-  "tm_reused": 285,
+  "translated": 263,
+  "llm_translated": 32,
+  "tm_reused": 231,
   "titles": 3,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T151454Z-2f9582",
+  "run_id": "20261217T154347Z-11138a",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T15:14:54.933Z",
-  "finished_at": "2026-12-17T15:38:54.933Z",
+  "started_at": "2026-12-17T15:43:47.026Z",
+  "finished_at": "2026-12-17T16:07:47.025Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 495,
-  "tm_merged_entries": 32341
+  "translated": 412,
+  "tm_merged_entries": 32546
  }
 }

@@ -1,7 +1,7 @@
 ---
 sidebar_key: "bridging-and-switching/user-guides/nvidia-dgx-spark"
-title: "NVIDIA DGX Spark clusters"
-description: 'Plan an NVIDIA DGX Spark cluster with a MikroTik switch: choose the hardware, configure the switch and the units, and find example model servers for a small team.'
+title: "NVIDIA DGX Spark 集群"
+description: "使用 MikroTik 交换机规划 NVIDIA DGX Spark 集群：选择硬件，配置交换机与各单元，并为小型团队查找示例模型服务器。"
 tags:
   - 'qos'
   - 'roce'
@@ -9,10 +9,11 @@ tags:
   - 'mtu'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:43:46.266Z"
+translated_at: "2026-12-17T16:12:16.943Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "NVIDIA DGX Spark 集群"
 ---
 
 NVIDIA DGX Spark 是一台配备 128 GB 内存的桌面 AI 计算机。将多台设备连接成集群，即可运行单台设备无法容纳的模型，或与团队共享本地 AI 助手。当多台设备分担工作时，即使模型能在一台设备上运行，回答速度也会更快。
@@ -407,44 +408,44 @@ IP 流量类别是整个 IP 头字节：DSCP 26 左移两位（104），再加�
 
 无损缓冲区的大小（`/interface/ethernet/switch/qos/settings` 中的 `lossless-buffers`）和直通转发可以保持默认值。
 
-### Bulk transfers and text generation
+### 批量传输与文本生成 {#bulk-transfers-and-text-generation}
 
-This example uses a 27-billion-parameter model on four units connected to a CRS804. While two units send bulk RDMA traffic into a third at about 200 Gbit/s, text generation keeps the following share of its speed without the transfer:
+本示例在四台连接到 CRS804 的设备上运行一个 270 亿参数的模型。当其中两台设备以约 200 Gbit/s 向第三台发送批量 RDMA 流量时，文本生成仍能保持其无传输时速度的以下比例：
 
-| Bulk traffic | Flow control | One user | Eight users | Bulk packets lost |
+| 批量流量 | 流控 | 1 个用户 | 8 个用户 | 丢失的批量数据包 |
 | :-- | :-- | --: | --: | :-- |
-| Marked (traffic class 3) | PFC 10% / 5% and ECN, as in the CRS804 example | 95% | 90% | None |
-| Marked (traffic class 3) | PFC with the default thresholds, and ECN | 95% | 88% | None |
-| Marked (traffic class 3) | PFC 128 KiB / 64 KiB and ECN | 95% | 81% | None |
-| Marked (traffic class 3) | PFC 10% / 5%, no ECN | 90% | 85% | None |
-| Marked (traffic class 3) | PFC 25% / 12%, no ECN | 87% | 85% | None |
-| Marked (traffic class 3) | PFC 128 KiB / 64 KiB, no ECN | 89% | 87% | None |
-| Marked (traffic class 3) | ECN, no PFC | 92% | 87% | Yes, recovered by the senders |
-| Unmarked (default class) | PFC | 90% | 69% | Yes, recovered by the senders |
+| 已标记（流量类别 3） | PFC 10% / 5% 和 ECN，与 CRS804 示例相同 | 95% | 90% | 无 |
+| 已标记（流量类别 3） | 使用默认阈值的 PFC 和 ECN | 95% | 88% | 无 |
+| 已标记（流量类别 3） | PFC 128 KiB / 64 KiB 和 ECN | 95% | 81% | 无 |
+| 已标记（流量类别 3） | PFC 10% / 5%，无 ECN | 90% | 85% | 无 |
+| 已标记（流量类别 3） | PFC 25% / 12%，无 ECN | 87% | 85% | 无 |
+| 已标记（流量类别 3） | PFC 128 KiB / 64 KiB，无 ECN | 89% | 87% | 无 |
+| 已标记（流量类别 3） | ECN，无 PFC | 92% | 87% | 有，由发送方恢复 |
+| 未标记（默认类别） | PFC | 90% | 69% | 有，由发送方恢复 |
 
-- With PFC and ECN as in the CRS804 example, marked bulk traffic loses nothing and costs text generation the least: the senders slow down before the switch pauses them, so the inference traffic does not wait behind bulk data. The default thresholds work about as well; a low fixed threshold such as 128 KiB costs eight users more.
-- With PFC alone, the switch pauses the senders, and their inference traffic waits behind their own bulk traffic. Text generation then keeps 85–90% of its speed, whatever the threshold.
-- With ECN alone, the switch drops packets under congestion, and the senders resend them.
-- Unmarked bulk traffic loses packets under congestion and costs eight users the most. The senders resend what the switch drops.
+- 如 CRS804 示例那样使用 PFC 和 ECN 时，已标记的批量流量不丢包，对文本生成的影响也最小：发送方会在交换机暂停它们之前先降速，因此推理流量不必排在批量数据之后等待。默认阈值的表现也差不多；像 128 KiB 这样的低固定阈值对 8 个用户的影响更大。
+- 仅使用 PFC 时，交换机会暂停发送方，其推理流量便排在自己的批量流量之后等待。此时无论阈值如何，文本生成都保持 85–90% 的速度。
+- 仅使用 ECN 时，交换机在拥塞时丢弃数据包，由发送方重发。
+- 未标记的批量流量在拥塞时会丢包，对 8 个用户的影响最大。交换机丢弃的数据包由发送方重发。
 
-### Network load of a model server
+### 模型服务器的网络负载 {#network-load-of-a-model-server}
 
-The model server of the [DeepSeek V4.1 Flash example](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash) uses NVIDIA's RDMA all-reduce, which requires each unit to communicate directly with every other unit over the cluster network. The switch provides that connectivity through one cable per unit.
+[DeepSeek V4.1 Flash 示例](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash)的模型服务器使用 NVIDIA 的 RDMA all-reduce，这要求每个单元通过集群网络与其他所有单元直接通信。交换机通过每单元一根线缆提供这种连接。
 
-A model server split across units exchanges many small messages for each generated token. The traffic stays low: on average a few Gbit/s per unit for one user, and less than 40 Gbit/s per unit for 16 users with speculative decoding. RDMA latency between two units through the switch is under 3 µs, which is a small part of the time each token takes. Link speed and switch latency therefore have little effect on text generation speed. Model loading and storage use the full link.
+跨单元分布的模型服务器在生成每个 token 时会交换大量小消息。流量保持在较低水平：单用户时，每单元平均为几 Gbit/s；使用推测解码、16 个用户时，每单元低于 40 Gbit/s。两个单元之间经交换机通信的 RDMA 时延低于 3 µs，仅占每个 token 耗时的一小部分。因此，链路速率和交换机时延对文本生成速度影响很小。模型加载和存储会使用整条链路。
 
-Long prompts send more: DeepSeek V4.1 Flash with the settings of the example sends 18 to 20 Gbit/s per unit while it reads a 100,000-token prompt, well within a 100 Gbit/s link.
+长提示会发送更多数据：使用示例中的设置时，DeepSeek V4.1 Flash 在读取 100,000 个 token 的提示时，每单元发送 18 至 20 Gbit/s，仍远低于 100 Gbit/s 链路的容量。
 
-With these settings, long prompts are read at a similar speed at 100 and 200 Gbit/s. A server that mostly reads long prompts can use prompt batches four times larger (`--max-num-batched-tokens 16384`): it then reads them 9 to 16% faster on 200 Gbit/s links than on 100 Gbit/s links, but with several users it pauses the text of the others for 4 to 7 s.
+使用这些设置时，长提示词在 100 和 200 Gbit/s 下的读取速度相近。主要读取长提示词的服务器可以使用四倍大的提示词批次（`--max-num-batched-tokens 16384`）：这样在 200 Gbit/s 链路上读取这些提示词的速度比在 100 Gbit/s 链路上快 9% 至 16%，但在有多个用户时，会将其他用户的文本暂停 4 至 7 秒。
 
 ### LLDP and DCBX
 
-With `lldp-dcbx=yes`, the default, the switch announces its PFC, ETS and RoCEv2 application priority settings to the units over LLDP. Set the QoS of the units by hand, as in the CRS804 example.
+当 `lldp-dcbx=yes`（默认值）时，交换机通过 LLDP 向设备通告其 PFC、ETS 和 RoCEv2 应用优先级设置。请参照 CRS804 示例，手动设置设备的 QoS。
 
-## Read more
+## 阅读更多 {#read-more}
 
 - [Quality of Service](/docs/bridging-and-switching/quality-of-service)
 - [Bridges on a single switch chip](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridges-on-a-single-switch-chip)
 - [MTU in RouterOS](/docs/hardware/mtu-in-routeros)
 
-For all properties, see the CLI reference for [`/interface/ethernet/switch/qos/priority-flow-control`](/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control), [`/interface/ethernet/switch/qos/port`](/docs/cli-reference/interface/ethernet/switch/qos/port) and [`/interface/ethernet/switch/qos/profile`](/docs/cli-reference/interface/ethernet/switch/qos/profile).
+有关所有属性，请参阅 [`/interface/ethernet/switch/qos/priority-flow-control`](/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control)、[`/interface/ethernet/switch/qos/port`](/docs/cli-reference/interface/ethernet/switch/qos/port) 和 [`/interface/ethernet/switch/qos/profile`](/docs/cli-reference/interface/ethernet/switch/qos/profile) 的 CLI 参考。

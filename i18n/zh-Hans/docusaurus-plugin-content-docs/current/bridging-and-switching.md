@@ -7,7 +7,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:43:46.266Z"
+translated_at: "2026-12-17T16:12:16.943Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -792,11 +792,11 @@ Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6, FA
 
 每个网桥端口都有多个与 VLAN 相关的设置，用于控制未标记 VLAN 的成员关系、VLAN 标记与去标记行为，以及基于 VLAN 标记是否存在的数据包过滤。
 
-The VLAN-related port settings [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types), [`ingress-filtering`](/docs/cli-reference/interface/bridge/port#ingress-filtering), [`pvid`](/docs/cli-reference/interface/bridge/port#pvid) and [`tag-stacking`](/docs/cli-reference/interface/bridge/port#tag-stacking) are described in the [bridge port CLI reference](/docs/cli-reference/interface/bridge/port).
+与 VLAN 相关的端口设置 [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types)、[`ingress-filtering`](/docs/cli-reference/interface/bridge/port#ingress-filtering)、[`pvid`](/docs/cli-reference/interface/bridge/port#pvid) 和 [`tag-stacking`](/docs/cli-reference/interface/bridge/port#tag-stacking) 的说明请参阅 [bridge port CLI reference](/docs/cli-reference/interface/bridge/port)。
 
-### Bridge host table
+### 网桥主机表 {#bridge-host-table}
 
-The Bridge host table displays MAC addresses that have been learned on a bridge interface. When vlan-filtering is enabled, the table also shows the VLAN ID associated with each learned MAC address, enabling independent VLAN learning (IVL) mode.
+网桥主机表显示在网桥接口上学习到的 MAC 地址。启用 vlan-filtering 后，该表还会显示每个学习到的 MAC 地址关联的 VLAN ID，从而启用独立 VLAN 学习（IVL）模式。
 
 ```ros
 [admin@MikroTik] > /interface/bridge/host/print where !local 
@@ -806,24 +806,24 @@ Flags: X - disabled, I - invalid, D - dynamic, L - local, E - external
 1   D   CC:2D:E0:E4:B3:AB  400 ether4             bridge1
 ```
 
-### VLAN Example: Trunk and Access Ports
+### VLAN 示例：Trunk 端口与 Access 端口 {#vlan-example-trunk-and-access-ports}
 
-This section demonstrates how to configure a basic VLAN setup with one trunk port and multiple access ports. The trunk port (ether2) carries tagged VLAN traffic between switches or to a router, while access ports (ether6, ether7, ether8) connect to end devices and use untagged VLAN traffic.
+本节演示如何配置基本的 VLAN 环境：一个 trunk 端口和多个 access 端口。trunk 端口（ether2）在交换机之间或至路由器之间承载带标签的 VLAN 流量，而 access 端口（ether6、ether7、ether8）用于连接终端设备，并使用不带标签的 VLAN 流量。
 
 ![Switch with trunk port ether2 carrying VLAN 200, 300 and 400 tagged, and access ports ether6, ether7 and ether8 untagged in VLAN 200, 300 and 400](/img/dcbdce357964f958.webp)
 
-#### Step 1: Create the Bridge Interface
+#### 步骤 1：创建网桥接口 {#step-1-create-the-bridge-interface}
 
-Create a bridge interface with [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) disabled. This is important because enabling VLAN filtering immediately restricts traffic, which could lock you out of the device before the configuration is complete. For detailed information on managing access to the device during VLAN configuration, refer to the [Management access configuration](/docs/bridging-and-switching#management-access-configuration) section.
+创建网桥接口，并保持 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) 处于禁用状态。这一点很重要，因为启用 VLAN 过滤会立即限制流量，可能在配置完成前就使你无法访问设备。有关在 VLAN 配置期间管理设备访问的详细信息，请参阅[管理访问配置](/docs/bridging-and-switching#management-access-configuration)一节。
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-#### Step 2: Add Bridge Ports and Configure PVID
+#### 步骤 2：添加网桥端口并配置 PVID {#step-2-add-bridge-ports-and-configure-pvid}
 
-Add the physical interfaces to the bridge and configure the Port VLAN ID (pvid) for access ports. The pvid determines which VLAN untagged traffic is assigned to when entering the bridge. The [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) setting controls what kind of traffic each port accepts: tagged only, untagged only, or both.
+将物理接口添加到网桥，并为接入端口配置 Port VLAN ID（pvid）。pvid 决定未标记流量进入网桥时被分配到哪个 VLAN。[`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置控制每个端口接受何种流量：仅标记、仅未标记或两者皆可。
 
 ```ros
 /interface/bridge/port
@@ -833,9 +833,9 @@ add bridge=bridge1 interface=ether7 pvid=300 frame-types=admit-only-untagged-and
 add bridge=bridge1 interface=ether8 pvid=400 frame-types=admit-only-untagged-and-priority-tagged
 ```
 
-#### Step 3: Create Bridge VLAN Table Entries
+#### 步骤 3：创建网桥 VLAN 表条目 {#step-3-create-bridge-vlan-table-entries}
 
-Create the bridge VLAN table entries. The trunk port (ether2) must be configured as a tagged member, meaning it will send and receive frames with VLAN tags. Access ports are automatically added as untagged members based on their pvid setting, so you only need to specify the tagged port in each VLAN entry.
+创建网桥 VLAN 表条目。trunk 端口（ether2）必须配置为带标签成员，这意味着它将发送和接收带有 VLAN 标签的帧。接入端口会根据其 pvid 设置自动添加为不带标签成员，因此只需在每个 VLAN 条目中指定带标签端口。
 
 ```ros
 /interface/bridge/vlan
@@ -844,34 +844,34 @@ add bridge=bridge1 tagged=ether2 vlan-ids=300
 add bridge=bridge1 tagged=ether2 vlan-ids=400
 ```
 
-#### Step 4: Enable VLAN Filtering
+#### 步骤 4：启用 VLAN 过滤 {#step-4-enable-vlan-filtering}
 
-Once all VLAN settings are configured, enable VLAN filtering on the bridge to activate the VLAN functionality.
+配置完所有 VLAN 设置后，在网桥上启用 VLAN 过滤，以激活 VLAN 功能。
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes
 ```
 
-#### Step 5: (Optional) Reject Untagged Traffic
+#### 步骤 5：（可选）拒绝未标记流量 {#step-5-optional-reject-untagged-traffic}
 
-As an optional security measure, you can set the bridge to reject untagged traffic by changing the frame-type. This prevents the default VLAN 1 (pvid=1) from being used and ensures only properly tagged traffic is accepted.
+作为可选的安全措施，可通过更改 frame-type 将网桥设置为拒绝未标记流量。这样可避免使用默认的 VLAN 1（pvid=1），并确保仅接受正确标记的流量。
 
 ```ros
 /interface/bridge/set bridge1 frame-types=admit-only-vlan-tagged
 ```
 
-### VLAN Example - Trunk and Hybrid Ports
+### VLAN 示例 - Trunk 和 Hybrid 端口 {#vlan-example---trunk-and-hybrid-ports}
 
 ![Switch with trunk port ether2 carrying VLAN 200, 300 and 400 tagged, and hybrid ports ether6, ether7 and ether8, each untagged in one VLAN and tagged in the other two](/img/90b987271e134d95.webp)
 
-Create a bridge with disabled [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) to avoid losing access to the router before VLANs are completely configured. If you need management access to the bridge, see the [Management access configuration](/docs/bridging-and-switching#management-access-configuration) section.
+创建网桥时禁用 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering)，以免在 VLAN 完全配置完成之前失去对路由器的访问。如果需要通过网桥进行管理访问，请参阅[管理访问配置](/docs/bridging-and-switching#management-access-configuration)一节。
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-Add bridge ports and specify `pvid` on hybrid VLAN ports to assign untagged traffic to the intended VLAN.  Use the [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) setting to accept only tagged packets on ether2.
+添加网桥端口，并在混合 VLAN 端口上指定 `pvid`，以便将未打标签的流量分配到目标 VLAN。使用 [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置，使 ether2 仅接受带标签的数据包。
 
 ```ros
 /interface/bridge/port
@@ -881,7 +881,7 @@ add bridge=bridge1 interface=ether7 pvid=300
 add bridge=bridge1 interface=ether8 pvid=400
 ```
 
-Add Bridge VLAN entries and specify tagged ports in them. In this example, egress VLAN tagging is done on ether6, ether7, ether8 ports too, making them into hybrid ports. Bridge ports with [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) set to `admit-all` will be automatically added as untagged ports for the `pvid` VLAN.
+添加 Bridge VLAN 条目，并在其中指定带标签的端口。在本示例中，ether6、ether7、ether8 端口也进行出方向的 VLAN 打标签，从而使它们成为混合端口。将 [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置为 `admit-all` 的网桥端口，会自动作为 `pvid` VLAN 的未打标签端口添加。
 
 ```ros
 /interface/bridge/vlan 
@@ -890,23 +890,23 @@ add bridge=bridge1 tagged=ether2,ether6,ether8 vlan-ids=300
 add bridge=bridge1 tagged=ether2,ether6,ether7 vlan-ids=400
 ```
 
-In the end, when VLAN configuration is complete, enable Bridge VLAN Filtering.
+最后，VLAN 配置完成后，启用 Bridge VLAN Filtering。
 
 ```ros
 /interface/bridge/set bridge1 vlan-filtering=yes 
 ```
 
-An Optional step is to set `frame-types=admit-only-vlan-tagged` on the bridge interface in order to disable the default untagged VLAN 1 (`pvid=1`).
+可选步骤：在网桥接口上设置 `frame-types=admit-only-vlan-tagged`，以禁用默认的无标签 VLAN 1（`pvid=1`）。
 
 ```ros
 /interface/bridge/set bridge1 frame-types=admit-only-vlan-tagged
 ```
 
 :::danger
-You don't have to add access ports as untagged ports, because they will be added dynamically as untagged ports with the VLAN ID that is specified in `pvid`, you can specify just the trunk port as a tagged port. All ports that have the same `pvid` set will be added as untagged ports in a single entry. You must take into account that the bridge itself is a port and it also has a `pvid` value, this means that the bridge port also will be added as an untagged port for the ports that have the same `pvid`. You can circumvent this behavior by either setting different `pvid` on all ports (even the trunk port and bridge itself), or using `frame-type` set to `accept-only-vlan-tagged`.
+无需将接入端口添加为无标签端口，因为系统会将其作为无标签端口动态添加，并带有 `pvid` 中指定的 VLAN ID；只需将 Trunk 端口指定为带标签端口即可。所有设置了相同 `pvid` 的端口都将以单条条目添加为无标签端口。必须考虑到网桥本身也是一个端口，同样具有 `pvid` 值；这意味着对于具有相同 `pvid` 的端口，网桥端口也会被添加为无标签端口。可以通过以下方式规避此行为：为所有端口（包括 Trunk 端口和网桥本身）设置不同的 `pvid`，或者将 `frame-type` 设置为 `accept-only-vlan-tagged`。
 :::
 
-### VLAN Example - InterVLAN Routing by Bridge
+### VLAN 示例：通过网桥进行 InterVLAN 路由 {#vlan-example---intervlan-routing-by-bridge}
 
 ![Switch with access ports ether6, ether7 and ether8 untagged in VLAN 200, 300 and 400, and bridge1 tagged in all three VLANs with the addresses 20.0.0.1/24, 30.0.0.1/24 and 40.0.0.1/24](/img/f659d62947a98802.webp)
 

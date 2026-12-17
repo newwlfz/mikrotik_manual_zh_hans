@@ -1,31 +1,41 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T15:43:47.026Z",
- "finished_at": "2026-12-17T16:10:30.481Z",
+ "started_at": "2026-12-17T16:12:17.958Z",
+ "finished_at": "2026-12-17T16:39:34.452Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 412,
- "translated_blocks": 127,
+ "translated": 263,
+ "translated_blocks": 32,
  "translated_titles": 3,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 127,
- "tm_reused": 285,
- "pages": 8,
+ "llm_translated": 32,
+ "tm_reused": 231,
+ "pages": 21,
  "block_errors": [
   {
-   "file": "docs/cli-reference/app/check-update.md",
+   "file": "docs/cli-reference/app/cleanup.md",
    "reason": "model-kept-english-after-retry",
-   "sample": "## app/check-update **Syscap:** app **Package:** container **Type:** Command"
+   "sample": "## app/cleanup **Syscap:** app **Package:** container **Type:** Command"
+  },
+  {
+   "file": "docs/cli-reference/app/settings/remove-certificate.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## app/settings/remove-certificate **Syscap:** app **Package:** container **Type"
   }
  ],
  "policy_bilingual": {},
  "heading_untranslated": [
   {
-   "file": "docs/cli-reference/app/check-update.md",
-   "heading": "## app/check-update",
+   "file": "docs/cli-reference/app/cleanup.md",
+   "heading": "## app/cleanup",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs/cli-reference/app/settings/remove-certificate.md",
+   "heading": "## app/settings/remove-certificate",
    "reason": "model-kept-english-after-retry"
   }
  ],
@@ -37,9 +47,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2879,
+  "unchanged": 2881,
   "baselined": 0,
-  "created": 2030,
+  "created": 2028,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -51,18 +61,18 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 29363,
-  "titles": 664,
+  "blocks": 29295,
+  "titles": 663,
   "labels": 4,
-  "descriptions": 358,
-  "pages": 1900,
-  "units": 30389,
+  "descriptions": 356,
+  "pages": 1883,
+  "units": 30318,
   "bySection": {
    "docs": {
-    "blocks": 15384,
-    "titles": 258,
+    "blocks": 15316,
+    "titles": 257,
     "sidebar_labels": 0,
-    "descriptions": 354
+    "descriptions": 352
    },
    "docs-7.25": {
     "blocks": 303,
@@ -104,64 +114,16 @@
   "pageList": [
    {
     "section": "docs",
-    "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 7,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/nvidia-dgx-spark.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "bridging-and-switching.md",
-    "blocks": 164,
+    "blocks": 141,
     "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/check-update.md",
-    "blocks": 1,
-    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "docs",
     "path": "cli-reference/app/cleanup.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/network.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/remove.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/restart.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -169,94 +131,6 @@
    {
     "section": "docs",
     "path": "cli-reference/app/settings/remove-certificate.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/setup.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app/update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/app.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/beep.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/blink.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/aaa.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/access-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/actual-interface-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/channel.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/caps-man/configuration.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -15307,9 +15181,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 70699,
-  "completion": 118092,
-  "calls": 55
+  "prompt": 30402,
+  "completion": 14062,
+  "calls": 26
  },
  "model": "subq-savant-1.4-free",
  "error": null

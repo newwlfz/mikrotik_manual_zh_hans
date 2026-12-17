@@ -2,14 +2,14 @@
 sidebar_key: "authentication-authorization-accounting/radius"
 sidebar_position: 5
 title: "RADIUS"
-description: 'RouterOS RADIUS client: add RADIUS servers, authenticate PPP, router login, DHCP and HotSpot users, send accounting, accept Disconnect and CoA requests, use RadSec, and look up the supported RADIUS attributes.'
+description: "RouterOS RADIUS 客户端：添加 RADIUS 服务器，对 PPP、路由器登录、DHCP 和 HotSpot 用户进行认证，发送计费信息，接受 Disconnect 和 CoA 请求，使用 RadSec，并查询支持的 RADIUS 属性。"
 tags:
   - 'radius'
   - 'authentication'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:43:46.266Z"
+translated_at: "2026-12-17T16:12:16.943Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -647,14 +647,14 @@ Stop 请求还包含：
 
 ### 授权变更 {#change-of-authorization}
 
-A CoA request can change these attributes of a running session:
+CoA 请求可更改运行中会话的以下属性：
 
 - **Mikrotik-Group**
 - **Mikrotik-Recv-Limit**
 - **Mikrotik-Xmit-Limit**
 - **Mikrotik-Rate-Limit**
-- **Ascend-Data-Rate** (only if Mikrotik-Rate-Limit is not present)
-- **Ascend-Xmit-Rate** (only if Mikrotik-Rate-Limit is not present)
+- **Ascend-Data-Rate**（仅当未提供 Mikrotik-Rate-Limit 时）
+- **Ascend-Xmit-Rate**（仅当未提供 Mikrotik-Rate-Limit 时）
 - **Mikrotik-Mark-Id**
 - **Filter-Id**
 - **Mikrotik-Address-List**
@@ -664,11 +664,11 @@ A CoA request can change these attributes of a running session:
 - **Idle-Timeout**
 - **Port-Limit**
 
-A CoA request cannot change the IP address, the pool or the routes of a session. Disconnect the user to change them.
+CoA 请求无法更改会话的 IP 地址、地址池或路由。如需更改，请断开该用户。
 
-### MikroTik attribute numbers
+### MikroTik 属性编号 {#mikrotik-attribute-numbers}
 
-The vendor ID of MikroTik is 14988.
+MikroTik 的厂商 ID 为 14988。
 
 | Name | Vendor ID | Number |
 | :-- | --: | --: |
@@ -703,7 +703,7 @@ The vendor ID of MikroTik is 14988.
 | **Mikrotik-Wireless-Maxsignal** | 14988 | 29 |
 | **Mikrotik-Switching-Filter** | 14988 | 30 |
 
-### Standard and other vendor attribute numbers
+### 标准和其他厂商属性编号 {#standard-and-other-vendor-attribute-numbers}
 
 | Name | Vendor ID | Number | Defined in |
 | :-- | --: | --: | :-- |
@@ -782,7 +782,7 @@ The vendor ID of MikroTik is 14988.
 | **WISPr-Session-Terminate-End-Of-Day** | 14122 | 10 | [wi-fi.org](https://www.wi-fi.org/) |
 | **WISPr-Billing-Class-Of-Service** | 14122 | 11 | [wi-fi.org](https://www.wi-fi.org/) |
 
-## Read more
+## 阅读更多 {#read-more}
 
 - [`/radius`](/docs/authentication-authorization-accounting/radius), [`/radius/monitor`](/docs/authentication-authorization-accounting/docs/cli-reference/radius/monitor), [`/radius/incoming`](/docs/cli-reference/radius/incoming), [`/radius/incoming/monitor`](/docs/cli-reference/radius/incoming/monitor)
 - [User](/docs/authentication-authorization-accounting/user)
