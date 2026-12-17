@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/management-tools/serial-console
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "串口控制台"
-translated_at: "2026-12-17T06:44:48.351Z"
+translated_at: "2026-12-17T07:12:59.075Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -147,7 +147,7 @@ Cloud Core Router 系列设备在 PCB 板上有一个串行排针，称为 J402 
 
 RouterOS 允许通过串口与连接到路由器的设备和其他系统通信，可使用 [`/system/serial-terminal`](/docs/cli-reference/system/serial-terminal) 命令。所有键盘输入都会转发到串口，来自该端口的所有数据都会输出到所连接的设备。
 
-First, you must have a free serial port. If the device has only one serial port (like all RouterBoards, WRAP/ALIX boards, and so on), you must disable the system console on this serial port to be able to use it as **Serial Terminal** for connection to other equipment (switches, modems, for example):
+首先，必须有一个空闲的串口。如果设备只有一个串口（例如所有 RouterBoards、WRAP/ALIX 板等），则必须禁用此串口上的系统控制台，才能将其用作 **Serial Terminal** 连接其他设备（例如交换机、调制解调器）：
 
 ```ros
 /system/console/disable 0
@@ -198,7 +198,7 @@ First, you must have a free serial port. If the device has only one serial port 
 
 特殊登录可用于访问另一台通过串行线缆连接的设备（例如交换机）：打开 telnet/ssh 会话即可直接连接到该设备（无需先登录 RouterOS）。
 
-This demonstration uses two RouterBoards and one PC.
+本演示使用两个 RouterBoards 和一台 PC。
 
 ![](/img/060c953cc7f1d5cd.webp)
 

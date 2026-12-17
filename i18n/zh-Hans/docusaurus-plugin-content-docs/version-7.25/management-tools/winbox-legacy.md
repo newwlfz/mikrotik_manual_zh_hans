@@ -1,6 +1,6 @@
 ---
-title: "WinBox v3 (Legacy)"
-description: 'WinBox v3 is a GUI utility for administering MikroTik RouterOS with Linux/macOS support via Wine. This legacy page covers the Wine-based WinBox v3 — use WinBox v4 for a native cross-platform experience.'
+title: "WinBox v3（旧版）"
+description: "WinBox v3 是一款用于管理 MikroTik RouterOS 的 GUI 工具，可通过 Wine 在 Linux/macOS 上运行。此旧版页面介绍基于 Wine 的 WinBox v3；如需原生跨平台体验，请使用 WinBox v4。"
 tags:
   - 'winbox'
   - 'legacy'
@@ -9,10 +9,11 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/winbox-legacy
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:44:48.351Z"
+translated_at: "2026-12-17T07:12:59.075Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "WinBox v3"
 ---
 
 :::warning
@@ -92,301 +93,298 @@ WinBox loader 可从 [MikroTik 下载页面](https://www.mikrotik.com/download) 
 
 Buttons/check-boxes
 
-- **Browse** - Browse file directory for some specific session.
-- **Keep Password** - If unchecked, the password is not saved to the list.
-- **Secure mode** - If checked, WinBox uses DH-2048 for key exchange and modified and hardened RC4-drop3072 encryption to secure the session.
-- **Autosave session** - Saves sessions automatically for devices to which connections are made.
+- **Browse** - 浏览文件目录以查找特定会话。
+- **Keep Password** - 未勾选时，密码不会保存到列表中。
+- **Secure mode** - 勾选后，WinBox 使用 DH-2048 进行密钥交换，并使用经过修改和强化的 RC4-drop3072 加密来保护会话。
+- **Autosave session** - 自动为已建立连接的设备保存会话。
 
 Fields:
 
-- **Session** - Saved router session.
-- **Note** - Note that is assigned to saved router entry.
-- **Group** - Group to which saved router entry is assigned.
-- **RoMON Agent** - Select RoMON Agent from the available device list.
+- **Session** - 已保存的路由器会话。
+- **Note** - 分配给已保存路由器条目的备注。
+- **Group** - 已保存路由器条目所属的组。
+- **RoMON Agent** - 从可用设备列表中选择 RoMON Agent。
 
 :::danger
-The Managed routers list is encrypted, but it can still be loaded with another WinBox, **IF** the master password is not set for it!
-
+受管路由器列表是加密的，但若未为其设置主密码，仍可使用另一个 WinBox 加载，**前提是**未为其设置主密码！
 :::
 
-### Command Line
+### 命令行 {#command-line}
 
-It is possible to use the command line to pass connect to, user, password and session ("workspace" for WinBox 4) parameters automatically:
+也可以使用命令行自动传入连接目标、用户名、密码和会话（WinBox 4 中称为“workspace”）参数：
 
 ```
 winbox.exe [<connect-to> [<login> [<password>]] <session|workspace>]
 
 ```
 
-For example (with no password):
+例如（不设密码）：
 
 ```
 winbox.exe 10.5.101.1 admin "" "<own>"
 
 ```
 
-This connects to the router 10.5.101.1 with user "admin" without a password and use session|workspace "```<own>```".
+此命令以用户名 “admin”、无密码的方式连接路由器 10.5.101.1，并使用 session|workspace “```<own>```”。
 
-It is possible to use the command line to pass the connect to, user, and password parameters automatically to connect to the router through RoMON. In this case, RoMON Agent must be saved on the Managed routers list so WinBox knows the user and password for this device:
+也可以通过命令行自动传入 connect to、user 和 password 参数，从而通过 RoMON 连接路由器。此时，必须将 RoMON Agent 保存在 Managed routers 列表中，以便 WinBox 获知该设备的用户名和密码：
 
 ```
 winbox.exe --romon [<romon-agent> [<connect-to> [<login> [<password>]]] <session|workspace>]
 
 ```
 
-For example (with no password):
+例如（不设密码）：
 
 ```
 winbox.exe --romon 10.5.101.1 D4:CA:6D:E1:B5:7D admin "" "<own>"
 
 ```
 
-Connects to the router D4:CA:6D:E1:B5:7D, through 10.5.101.1 by using RoMON Agent with user "admin" without a password and apply session|workspace called "```<own>```".
+通过 10.5.101.1，使用 RoMON Agent、以用户 "admin" 且无密码的方式连接到路由器 D4:CA:6D:E1:B5:7D，并应用名为 "```<own>```" 的 session|workspace。
 
 ### IPv6 connectivity
 
-WinBox supports IPv6 connectivity. To connect to the router's IPv6 address, it must be placed in square brackets the same as in web browsers when connecting to the IPv6 server. Example:
+WinBox 支持 IPv6 连接。要连接到路由器的 IPv6 地址，必须将该地址放在方括号中，与在 Web 浏览器中连接 IPv6 服务器时相同。示例：
 
 [db8::1]
 
-when connecting to the link-local address, the interface index must be entered after the %:
+连接到链路本地地址时，必须在 % 之后输入接口索引：
 
 [0:a00:27ff:fe70::e88c%2]
 
-Port number is set after the square brace when it is necessary to connect WinBox to a port other than the default:
+当需要将 WinBox 连接到非默认端口时，端口号设置在方括号之后：
 
-WinBox neighbor discovery is capable of discovering IPv6 enabled routers. There are two entries for each IPv6 enabled router, one entry is with an IPv4 address and another one with an IPv6 link-local address. You can easily choose which one you want to connect to.
+WinBox 邻居发现功能能够发现启用了 IPv6 的路由器。对于每台启用了 IPv6 的路由器，都会有两个条目：一个条目使用 IPv4 地址，另一个使用 IPv6 链路本地地址。可轻松选择要连接哪一个。
 
-### Run WinBox on macOS
+### 在 macOS 上运行 WinBox {#run-winbox-on-macos}
 
-Starting with macOS 10.15 Catalina, Apple has removed support for 32bit applications, meaning it is no longer possible to use regular Wine and regular WinBox in this OS. Wine has made available a 64bit version for macOS, and MikroTik has released a special [WinBox64.exe](https://mt.lv/winbox64) version as well.
+从 macOS 10.15 Catalina 开始，Apple 已移除对 32 位应用程序的支持，这意味着在该操作系统中不再可以使用常规 Wine 和常规 WinBox。Wine 已为 macOS 提供 64 位版本，MikroTik 也发布了特殊的 [WinBox64.exe](https://mt.lv/winbox64) 版本。
 
-To run WinBox64 the following steps are required:
+要运行 WinBox64，需要执行以下步骤：
 
-1. Install the latest Wine from the [Wine macOS builds page](https://github.com/Gcenx/macOS_Wine_builds/releases) ( wine-devel-7.X-osx64.tar.xz) and make sure you have downloaded the [WinBox64.exe executable](https://mt.lv/winbox64) from the MikroTik download page.
-2. Launch WinBox64.exe with "open file with" > Wine64.app.
+1. 从 [Wine macOS builds page](https://github.com/Gcenx/macOS_Wine_builds/releases) 安装最新的 Wine（wine-devel-7.X-osx64.tar.xz），并确保已从 MikroTik 下载页面下载 [WinBox64.exe 可执行文件](https://mt.lv/winbox64)。
+2. 使用“open file with”> Wine64.app 启动 WinBox64.exe。
 
-### Run WinBox on Linux
+### 在 Linux 上运行 WinBox {#run-winbox-on-linux}
 
-It is possible to run WinBox on Linux by using Wine emulation software. Make sure that the Microsoft font pack is installed, otherwise, you may see distortions.
+可以使用 Wine 模拟软件在 Linux 上运行 WinBox。请确保已安装 Microsoft 字体包，否则可能会出现显示异常。
 
-## Interface Overview
+## 接口概览 {#interface-overview}
 
-The WinBox interface has been designed to be intuitive for most of the users. The interface consists of:
+WinBox 界面经过设计，对大多数用户而言足够直观。界面由以下部分组成：
 
-- The main toolbar at the top where users can add various info fields, like CPU and memory usage.
-- The menu bar on the left - list of all available menus and sub-menus. This list changes depending on what packages are installed. For example, if the IPv6 package is disabled, then the **IPv6** menu and all its sub-menus are not displayed.
-- Work area - an area where all menu windows are opened.
+- 顶部的主工具栏，用户可在其中添加各种信息字段，例如 CPU 和内存使用情况。
+- 左侧的菜单栏 - 列出所有可用的菜单和子菜单。该列表会随已安装的软件包而变化。例如，如果 IPv6 软件包已禁用，则不会显示 **IPv6** 菜单及其所有子菜单。
+- 工作区 - 打开所有菜单窗口的区域。
 
 ![](/img/4364a0cd0d4b63d0.webp)
 
-The title bar shows information to identify with which router the WinBox session is opened. Information is displayed in the following format:
+标题栏显示的信息用于标识 WinBox 会话是在哪台路由器上打开的。信息按以下格式显示：
 
 ```
 [username]@[Router's IP or MAC] ( [RouterID] ) - WinBox [ROS version] on [RB model] ([platform])
 
 ```
 
-From the screenshot, we can see that user **krisjanis** is logged into the router with IPv4/IPv6 address **[fe80::4e5e:cff:fef6:c0ab%3]**. Router's ID is **3C18-Krisjanis\_GW**, currently installed RouterOS version is **v6.36rc6**, RouterBoard is **CCR1036-12G-4S** and platform is **tile**.
+从截图中可以看到，用户 **krisjanis** 已使用 IPv4/IPv6 地址 **[fe80::4e5e:cff:fef6:c0ab%3]** 登录路由器。路由器 ID 为 **3C18-Krisjanis\_GW**，当前安装的 RouterOS 版本为 **v6.36rc6**，RouterBoard 为 **CCR1036-12G-4S**，平台为 **tile**。
 
-On the Main toolbar's left side is located:
+主工具栏左侧包含：
 
-- **Undo**
-- **Redo**
-- **Safe Mode**
-- Currently loaded session
+- **撤销**
+- **重做**
+- **安全模式**
+- 当前已加载的会话
 
-More about Safe mode and undoing performed actions can be read [in this article](/docs/getting-started/configuration-management).
+关于 Safe Mode 以及撤销已执行操作的更多内容，请参阅[本文](/docs/getting-started/configuration-management)。
 
-On the right side is located:
+位于右侧的是：
 
-- An indicator that shows whether the WinBox session uses encryption.
-- A WinBox traffic indicator displayed as a green bar.
-- Custom info fields that can be added by the user by right-clicking on the toolbar and picking available info fields from the list.
+- 指示 WinBox 会话是否使用加密的指示器。
+- 以绿色条形显示的 WinBox 流量指示器。
+- 自定义信息字段，用户可通过右键单击工具栏并从列表中选择可用的信息字段来添加。
 
-## Work Area and Child Windows
+## 工作区和子窗口 {#work-area-and-child-windows}
 
-WinBox has an MDI interface meaning that all menu configuration (child) windows are attached to the main (parent) WinBox window and are shown in the work area.
+WinBox 采用 MDI 界面，这意味着所有菜单配置（子）窗口都附加到主（父）WinBox 窗口，并显示在工作区中。
 
 ![](/img/f29744586ba9cec8.webp)
 
-Child windows can not be dragged out of the working area. In the screenshot, the **Interface** window is dragged out of the visible working area and a horizontal scroll bar appeared at the bottom. If any window is outside the visible work area boundaries the vertical and/or horizontal scrollbars appear.
+子窗口不能被拖出工作区。在截图中，**Interface** 窗口被拖出了可见的工作区，底部出现了水平滚动条。只要有窗口位于可见工作区的边界之外，就会出现垂直和/或水平滚动条。
 
-### Child window menu bar
+### 子窗口菜单栏 {#child-window-menu-bar}
 
-Each child window has its own toolbar. Most of the windows have the same set of toolbar buttons:
+每个子窗口都有自己的工具栏。多数窗口的工具栏按钮相同：
 
-- ![](/img/883766965d361780.webp) **Add** - add a new item to the list.
-- ![](/img/93d58ae7b5d3ef41.webp) **Remove** - remove the selected item from the list.
-- ![](/img/75ed54893c8f6bc2.png) **Enable** - enable the selected item (the same as **enable** command from console).
-- ![](/img/d7e0e7b8749d2475.png) **Disable** - disable the selected item (the same as **disable** command from console).
-- ![](/img/d5c7e3b62122a731.png) **Comment** - add or edit a comment.
-- ![](/img/53e2f89ba914e7ef.png)  **Sort** - allows you to sort out items depending on various parameters.  [Sorting out displayed items](#sorting-out-displayed-items)
+- ![](/img/883766965d361780.webp) **Add** - 向列表添加新项目。
+- ![](/img/93d58ae7b5d3ef41.webp) **Remove** - 从列表中移除所选项目。
+- ![](/img/75ed54893c8f6bc2.png) **Enable** - 启用所选项目（等同于控制台中的 **enable** 命令）。
+- ![](/img/d7e0e7b8749d2475.png) **Disable** - 禁用所选项目（等同于控制台中的 **disable** 命令）。
+- ![](/img/d5c7e3b62122a731.png) **Comment** - 添加或编辑注释。
+- ![](/img/53e2f89ba914e7ef.png)  **Sort** - 可按多种参数对项目排序。  [筛选显示的项目](#sorting-out-displayed-items)
 
-Almost all windows have a quick search input field on the right side of the toolbar. Any text entered in this field is searched through all the items and highlighted as illustrated in the following screenshot.
+几乎所有窗口的工具栏右侧都有一个快速搜索输入框。在该输入框中输入的任何文本都会在所有项目中搜索，并如下方截图所示高亮显示。
 
 ![](/img/be58bd09dcf01eb9.webp)
 
-Notice that on the right side next to the quick find input field there is a drop-down box. For the currently opened (IP Route) window, this drop-down box allows to quickly sort out items by routing tables. For example, if the **main** is selected, then only routes from the main routing table are listed.
-A similar drop-down box is also in all firewall windows to quickly sort out rules by chains.
+请注意，快速查找输入框右侧有一个下拉框。对于当前打开的（IP Route）窗口，该下拉框可按路由表快速筛选项目。例如，如果选择了 **main**，则仅列出 main 路由表中的路由。
+所有防火墙窗口中也有类似的下拉框，用于按链快速筛选规则。
 
-### Sorting out displayed items
+### 筛选显示的项目 {#sorting-out-displayed-items}
 
-Almost every window has a **Sort** button. When selecting this button, several options appear as illustrated in the following screenshot.
+几乎每个窗口都有 **Sort** 按钮。选择该按钮后会出现多个选项，如下图所示。
 
 ![](/img/e027e597d0b92801.webp)
 
-The example shows how to quickly filter out routes that are in the 10.0.0.0/8 range:
+以下示例展示如何快速筛选出位于 10.0.0.0/8 范围内的路由：
 
-1. Press the **Sort** button.
-2. Choose **Dst.Address** from the first drop-down box.
-3. Choose **in** from the second drop-down box. "in" means that the filter checks if DST address value is in range of the specified network.
-4. Enter the network against which values are compared (in our example enter "10.0.0.0/8").
-5. These buttons are to add or remove another filter to the stack.
-6. Press the **Filter** button to apply our filter.
+1. 点击 **排序** 按钮。
+2. 在第一个下拉框中选择 **Dst.Address**。
+3. 在第二个下拉框中选择 **in**。“in” 表示过滤器检查目标地址值是否在指定网络的范围内。
+4. 输入用于比较数值的网络（在本示例中输入 “10.0.0.0/8”）。
+5. 这些按钮用于向堆栈中添加或移除另一个过滤器。
+6. 点击 **过滤** 按钮以应用该过滤器。
 
-As you can see from the screenshot, WinBox sorted out only routes that are within the 10.0.0.0/8 range.
+从截图中可以看到，WinBox 只筛选出了位于 10.0.0.0/8 范围内的路由。
 
-Comparison operators (Number **3** in the screenshot) may be different for each window. For example, the "IP Route" window has only two: **is** and **in**. Other windows may have operators such as "is not", "contains", "contains not".
+比较运算符（截图中编号 **3**）可能因窗口而异。例如，“IP Route” 窗口只有两个：**is** 和 **in**。其他窗口可能有 “is not”、“contains”、“contains not” 等运算符。
 
-WinBox allows building a stack of filters. For example, if there is a need to filter by destination address and gateway, then:
+WinBox 支持构建过滤器堆栈。例如，若需要按目的地址和网关进行过滤，则：
 
-- Set the first filter as described in the previous example.
-- Press the **[+]** button to add another filter bar in the stack.
-- Set up a second filter to filter by the gateway.
-- Press the **Filter** button to apply filters.
+- 按上一示例所述设置第一个过滤器。
+- 点击 **[+]** 按钮，在堆叠中添加另一个过滤器栏。
+- 设置第二个过滤器，按网关过滤。
+- 点击 **Filter** 按钮应用过滤器。
 
-You can also remove unnecessary filters from the stack by pressing the **[-]** button.
+也可以按 **[-]** 按钮从堆栈中移除不需要的过滤器。
 
-### Customizing list of displayed columns
+### 自定义显示的列 {#customizing-list-of-displayed-columns}
 
-By default, WinBox shows the most commonly used parameters. However, sometimes it is needed to see other parameters, for example, "BGP AS Path" or other BGP attributes to monitor if routes are selected properly.
+默认情况下，WinBox 显示最常用的参数。不过，有时需要查看其他参数，例如“BGP AS Path”或其他 BGP 属性，以监控路由是否被正确选择。
 
-WinBox allows you to customize displayed columns for each individual window. For example, to add the BGP AS path column:
+WinBox 允许为每个单独的窗口自定义显示的列。例如，要添加 BGP AS Path 列：
 
-- Select the little arrow button (**1**) on the right side of the column titles or right-click on the route list.
-- From the pop-up menu move to **Show Columns** (**2**) and from the sub-menu pick the desired column, in our case select **BGP AS Path** (**3**).
+- 在列标题右侧选择小箭头按钮（**1**），或右键单击路由列表。
+- 在弹出菜单中移至 **Show Columns**（**2**），再从子菜单中选择所需的列；在本例中，选择 **BGP AS Path**（**3**）。
 
 ![](/img/a5ce6d59141eb183.webp)
 
-Changes made to the window layout are saved and the next time WinBox is opened the same column order and size are applied.
+对窗口布局所做的更改会被保存，下次打开 WinBox 时将应用相同的列顺序和列宽。
 
-#### Detail mode
+#### 详细模式 {#detail-mode}
 
-It is also possible to enable **Detail mode**. In this mode all parameters are displayed in columns, the first column is the parameter name, the second column is the parameter's value.
+也可以启用 **Detail mode**。在此模式下，所有参数都以列的形式显示：第一列是参数名称，第二列是参数值。
 
-To enable detail mode, right-click on the item list and from the popup menu pick **Detail mode**
+要启用详细模式，请右键单击项目列表，然后从弹出菜单中选择 **Detail mode**。
 
 ![](/img/8cf7d463cef428ca.webp)
 
-#### Category view
+#### 分类视图 {#category-view}
 
-It is possible to list items by categories. In this mode, all items are grouped alphabetically or by another category. For example, items may be categorized alphabetically if sorted by name, and items can also be categorized by type like in the following screenshot.
+可以按类别列出条目。在此模式下，所有条目会按字母顺序或其他类别分组。例如，按名称排序时，条目可按字母顺序归类；也可以按类型归类，如下图所示。
 
-To enable Category view, right-click on the item list and from the popup menu pick **Show Categories**.
+要启用分类视图，请右键单击条目列表，然后在弹出菜单中选择 **Show Categories**。
 
 ![](/img/2d2eb1dc56fd6db0.webp)
 
-### Drag & Drop
+### 拖放 {#drag--drop}
 
-It is possible to upload and download files to/from the router using WinBox drag & drop functionality. You can also download the file by pressing the right mouse button on it and selecting "Download".
+可以使用 WinBox 的拖放功能向路由器上传文件或从路由器下载文件。也可以在文件上单击鼠标右键并选择“Download”来下载该文件。
 
 :::info
-Drag & Drop works if WinBox is running on Linux using wine4. Drag and drop between two WinBox windows may fail.
-
+如果 WinBox 在 Linux 上通过 wine4 运行，则拖放功能可用。在两个 WinBox 窗口之间拖放可能会失败。
 :::
 
-### Traffic monitoring
+### 流量监控 {#traffic-monitoring}
 
-WinBox can be used as a tool to monitor the traffic of every interface, queue, or firewall rule in real-time. The following screenshot shows Ethernet traffic monitoring graphs.
+WinBox 可用于实时监控每个接口、队列或防火墙规则的流量。以下截图展示了以太网流量监控图。
 
 ![](/img/48c48d00be75a9d1.webp)
 
-### Item copy
+### 复制条目 {#item-copy}
 
-This shows how easy it is to copy an item in WinBox. In this example, use the COPY button to make a Dynamic PPPoE server interface into a Static interface.
+以下演示在 WinBox 中复制项目有多么简单。在此示例中，使用 COPY 按钮将动态 PPPoE 服务器接口转换为静态接口。
 
-This image shows us the initial state. As you see, DR indicates "D" which means Dynamic:
+此图显示了初始状态。如图所示，DR 表示“D”，即 Dynamic：
 
 ![](/img/19ac0a67df718be8.webp)
 
-Double-click on the interface and select COPY:
+双击接口并选择 COPY：
 
 ![](/img/79bc5f683b6c8c5e.webp)
 
-A new interface window appears, and a new name is created automatically (in this case pppoe-in1).
+将出现新的接口窗口，并自动创建新名称（此处为 pppoe-in1）。
 
 ![](/img/28de9385ebb17cb8.webp)
 
-After this Down/Up event this interface is Static:
+在此 Down/Up 事件之后，该接口为 Static：
 
 ![](/img/2ae520a470539e86.webp)
 
-## Transferring Settings
+## 传输设置 {#transferring-settings}
 
-- Managed router transfer - In the File menu, use Save As and Open functions to save the managed router list to a file and open it up again on a new workstation.
+- 受管路由器传输 - 在 File 菜单中，使用 Save As 和 Open 功能将受管路由器列表保存到文件，并在新的工作站上重新打开。
 
-- Router sessions transfer - In the Tools menu, use Export and Import functions to save existing sessions to a file and import them again on a new workstation.
+- 路由器会话传输 - 在 Tools 菜单中，使用 Export 和 Import 功能将现有会话保存到文件，然后在新工作站上重新导入。
 
-## WinBox v3 Keyboard Shortcuts
+## WinBox v3 键盘快捷键 {#winbox-v3-keyboard-shortcuts}
 
-| Shortcut | Description |
+| 快捷键 | 说明 |
 | :-- | :-- |
-| <kbd>Control</kbd>+<kbd>F</kbd> | Find |
-| <kbd>Control</kbd>+<kbd>G</kbd> | Find Next |
-| <kbd>F3</kbd> | Find / Find next |
-| <kbd>Control</kbd>+<kbd>M</kbd> | Add or edit a comment |
-| <kbd>Control</kbd>+<kbd>E</kbd> or <kbd>Num+</kbd> | Enables a selected setting |
-| <kbd>Control</kbd>+<kbd>D</kbd> or <kbd>Num-</kbd> | Disables a selected setting |
-| <kbd>Control</kbd>+<kbd>+</kbd> | Zoom in WinBox |
-| <kbd>Control</kbd>+<kbd>-</kbd> | Zoom out WinBox |
-| <kbd>Tab</kbd> | Choose next control |
-| <kbd>Tab</kbd>+<kbd>Shift</kbd> | Choose previous control |
-| <kbd>Space</kbd> | Select focused control |
-| <kbd>F4</kbd> or <kbd>Esc</kbd> | Close window |
-| <kbd>F6</kbd> | Focus previous window |
-| <kbd>F6</kbd>+<kbd>Shift</kbd> | Focus next window |
-| <kbd>Insert</kbd> | Add new entry into list |
-| <kbd>Delete</kbd> | Delete entry from list |
+| <kbd>Control</kbd>+<kbd>F</kbd> | 查找 |
+| <kbd>Control</kbd>+<kbd>G</kbd> | 查找下一个 |
+| <kbd>F3</kbd> | 查找 / 查找下一个 |
+| <kbd>Control</kbd>+<kbd>M</kbd> | 添加或编辑注释 |
+| <kbd>Control</kbd>+<kbd>E</kbd> 或 <kbd>Num+</kbd> | 启用所选设置 |
+| <kbd>Control</kbd>+<kbd>D</kbd> 或 <kbd>Num-</kbd> | 禁用所选设置 |
+| <kbd>Control</kbd>+<kbd>+</kbd> | 放大 WinBox |
+| <kbd>Control</kbd>+<kbd>-</kbd> | 缩小 WinBox |
+| <kbd>Tab</kbd> | 选择下一个控件 |
+| <kbd>Tab</kbd>+<kbd>Shift</kbd> | 选择上一个控件 |
+| <kbd>Space</kbd> | 选中当前聚焦的控件 |
+| <kbd>F4</kbd> 或 <kbd>Esc</kbd> | 关闭窗口 |
+| <kbd>F6</kbd> | 聚焦上一个窗口 |
+| <kbd>F6</kbd>+<kbd>Shift</kbd> | 聚焦下一个窗口 |
+| <kbd>Insert</kbd> | 向列表中添加新条目 |
+| <kbd>Delete</kbd> | 从列表中删除条目 |
 
-## WinBox v4 Keyboard Shortcuts
+## WinBox v4 键盘快捷键 {#winbox-v4-keyboard-shortcuts}
 
-| Shortcut | Description |
+| 快捷键 | 说明 |
 | :-- | :-- |
-| <kbd>Control</kbd>+<kbd>E</kbd> | Enables a selected setting |
-| <kbd>Control</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | Disables a selected setting |
-| <kbd>Control/CMD</kbd>+<kbd>+</kbd> | Zoom in WinBox |
-| <kbd>Control/CMD</kbd>+<kbd>-</kbd> | Zoom out WinBox |
-| <kbd>Control/CMD</kbd>+<kbd>0</kbd> | Reset zoom |
-| <kbd>Control</kbd>+<kbd>Tab</kbd> | Choose next tab |
-| <kbd>Control</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | Choose previous tab |
-| <kbd>Tab</kbd> | Choose next control |
-| <kbd>Shift</kbd>+<kbd>Tab</kbd> | Choose previous control |
-| <kbd>Space</kbd> | Select focused control |
-| <kbd>Control</kbd>+<kbd>F4</kbd> or <kbd>Alt</kbd>/<kbd>Cmd</kbd>+<kbd>W</kbd> | Close window |
-| <kbd>Alt</kbd>+<kbd>A</kbd> / <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | Focus previous window |
-| <kbd>Alt</kbd>/<kbd>Cmd</kbd>+<kbd>S</kbd> | Focus next window |
-| <kbd>Delete</kbd> | Delete entry from the list |
-| <kbd>Alt</kbd>/<kbd>Cmd</kbd>+<kbd>Opt</kbd>+<kbd>F</kbd> | Global menu search |
-| <kbd>Alt</kbd>/<kbd>Cmd</kbd>+<kbd>T</kbd> | Open a new Terminal window |
+| <kbd>Control</kbd>+<kbd>E</kbd> | 启用选中的设置 |
+| <kbd>Control</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | 禁用选中的设置 |
+| <kbd>Control/CMD</kbd>+<kbd>+</kbd> | 放大 WinBox |
+| <kbd>Control/CMD</kbd>+<kbd>-</kbd> | 缩小 WinBox |
+| <kbd>Control/CMD</kbd>+<kbd>0</kbd> | 重置缩放 |
+| <kbd>Control</kbd>+<kbd>Tab</kbd> | 选择下一个标签页 |
+| <kbd>Control</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> | 选择上一个标签页 |
+| <kbd>Tab</kbd> | 选择下一个控件 |
+| <kbd>Shift</kbd>+<kbd>Tab</kbd> | 选择上一个控件 |
+| <kbd>Space</kbd> | 选中当前聚焦的控件 |
+| <kbd>Control</kbd>+<kbd>F4</kbd> 或 <kbd>Alt</kbd>/<kbd>Cmd</kbd>+<kbd>W</kbd> | 关闭窗口 |
+| <kbd>Alt</kbd>+<kbd>A</kbd> / <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | 聚焦上一个窗口 |
+| <kbd>Alt</kbd>/<kbd>Cmd</kbd>+<kbd>S</kbd> | 聚焦下一个窗口 |
+| <kbd>Delete</kbd> | 从列表中删除条目 |
+| <kbd>Alt</kbd>/<kbd>Cmd</kbd>+<kbd>Opt</kbd>+<kbd>F</kbd> | 全局菜单搜索 |
+| <kbd>Alt</kbd>/<kbd>Cmd</kbd>+<kbd>T</kbd> | 打开新的 Terminal 窗口 |
 
-## Troubleshooting
+## 故障排除 {#troubleshooting}
 
-### WinBox cannot connect to the router's IP address, devices do not show up in the Neighbors list
+### WinBox 无法连接到路由器 IP 地址，Neighbors 列表中不显示设备 {#winbox-cannot-connect-to-the-routers-ip-address-devices-do-not-show-up-in-the-neighbors-list}
 
-Make sure that the Windows firewall is set to allow WinBox connections through Private and/or Public network interfaces in the Windows firewall. It can be changed in *Control Panel\System and Security\Windows Defender Firewall\Allowed applications*. Or disable the Windows firewall.
+确保 Windows 防火墙已设置为允许 WinBox 连接通过 Windows 防火墙中的 Private 和/或 Public 网络接口。可在 *Control Panel\System and Security\Windows Defender Firewall\Allowed applications* 中更改。或者禁用 Windows 防火墙。
 
-### I get an error '(port 20561) timed out' when connecting to the router's MAC address
+### 通过路由器 MAC 地址连接时出现错误“(port 20561) timed out” {#i-get-an-error-port-20561-timed-out-when-connecting-to-the-routers-mac-address}
 
-Windows (7/8) does not allow MAC connection if file and print sharing is disabled.
+如果文件和打印机共享已禁用，Windows (7/8) 不允许 MAC 连接。
 
-### I can't find my device in WinBox IPv4 Neighbors list or MAC connection fails with "ERROR could not connect to XX-XX-XX-XX-XX-XX"
+### 在 WinBox 的 IPv4 Neighbors 列表中找不到设备，或 MAC 连接失败并提示“ERROR could not connect to XX-XX-XX-XX-XX-XX” {#i-cant-find-my-device-in-winbox-ipv4-neighbors-list-or-mac-connection-fails-with-error-could-not-connect-to-xx-xx-xx-xx-xx-xx}
 
-Most of the network drivers do not enable IP stack unless your host device has an IP configuration. Set IPv4 configuration on your host device.
+大多数网络驱动只有在主机设备具有 IP 配置时才会启用 IP 协议栈。请在主机设备上设置 IPv4 配置。
 
-*Sometimes the device is discovered due to caching, but MAC connection still fails with "ERROR: could not connect to XX:XX:XX:XX:XX:XX".*
+*有时设备会因缓存而被发现，但 MAC 连接仍会失败，并提示“ERROR: could not connect to XX:XX:XX:XX:XX:XX”。*
 
 :::warning
-WinBox MAC-ADDRESS connection requires an MTU value set to 1500, unfragmented. Other values can perform poorly - loss of connectivity can occur.
-
+WinBox MAC-ADDRESS 连接要求 MTU 值设置为 1500，且不分片。使用其他值可能导致性能不佳，并可能发生连接中断。
 :::

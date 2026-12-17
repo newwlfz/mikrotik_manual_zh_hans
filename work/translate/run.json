@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T06:44:48.986Z",
- "finished_at": "2026-12-17T07:11:14.149Z",
+ "started_at": "2026-12-17T07:12:59.930Z",
+ "finished_at": "2026-12-17T07:41:01.591Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 649,
- "translated_blocks": 243,
- "translated_titles": 8,
- "translated_sidebar_labels": 8,
+ "translated": 617,
+ "translated_blocks": 181,
+ "translated_titles": 13,
+ "translated_sidebar_labels": 11,
  "translated_comments": 0,
- "llm_translated": 243,
- "tm_reused": 406,
- "pages": 33,
+ "llm_translated": 181,
+ "tm_reused": 436,
+ "pages": 34,
  "block_errors": [
   {
    "file": "docs-7.24/developer-guides/scripting.md",
@@ -26,14 +26,14 @@
    "sample": "The image below shows the location of the Reset Jumper on older RouterBOARDs lik"
   },
   {
-   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
-  },
-  {
    "file": "docs-7.24/network-management/dns.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- Cloudflare - Google - NextDNS - OpenDNS"
+  },
+  {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/install/chr-installation.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- [VMware ESXi](/docs/getting-started/installation-and-upgrade/install/chr-insta"
   },
   {
    "file": "docs-7.24/network-management/dns.md",
@@ -46,11 +46,6 @@
    "sample": ":::warning 从 v5.0beta2 开始，SSTP 无需证书即可运行，并可使用任何可用的认证类型。此功能仅在两台 MikroTik 路由器之间有效，因"
   },
   {
-   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
-  },
-  {
    "file": "docs-7.24/wireless/w60g.md",
    "reason": "model-kept-english-after-retry",
    "sample": "- Wireless Wire Dish"
@@ -59,6 +54,11 @@
    "file": "docs-7.24/wireless/user-guides/wireless-station-modes.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | 802.11 | ROS 802.11 `wireless` | nstreme `wireless` | nv2 `wireless` | ROS 8"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "- wAP LTE Kit - SXT LTE - LtAP 4G kit - LtAP LTE kit - Chateau"
   },
   {
    "file": "docs-7.24/getting-started/configuration-management/default-configurations.md",
@@ -119,16 +119,6 @@
    "file": "docs-7.25/getting-started/configuration-management/default-configurations.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | | | :-- | :-- | | *mode* | ap-bridge | | *band* | 5ghz-a/n/ac | | *tx-chains"
-  },
-  {
-   "file": "docs-7.25/management-tools/serial-console.md",
-   "reason": "meta_reply",
-   "sample": "First, you must have a free serial port. If the device has only one serial port "
-  },
-  {
-   "file": "docs-7.25/management-tools/serial-console.md",
-   "reason": "meta_reply",
-   "sample": "This demonstration uses two RouterBoards and one PC."
   }
  ],
  "policy_bilingual": {},
@@ -141,9 +131,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2672,
+  "unchanged": 2687,
   "baselined": 0,
-  "created": 2237,
+  "created": 2222,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -155,24 +145,24 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 37547,
-  "titles": 793,
-  "labels": 88,
-  "descriptions": 545,
-  "pages": 2106,
-  "units": 38973,
+  "blocks": 37028,
+  "titles": 779,
+  "labels": 78,
+  "descriptions": 532,
+  "pages": 2090,
+  "units": 38417,
   "bySection": {
    "docs": {
     "blocks": 18289,
-    "titles": 290,
+    "titles": 289,
     "sidebar_labels": 0,
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 5306,
-    "titles": 99,
-    "sidebar_labels": 86,
-    "descriptions": 158
+    "blocks": 4787,
+    "titles": 86,
+    "sidebar_labels": 76,
+    "descriptions": 145
    },
    "docs-7.24": {
     "blocks": 324,
@@ -11026,7 +11016,7 @@
     "section": "docs",
     "path": "mobile-networking/sms.md",
     "blocks": 23,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
@@ -12352,96 +12342,8 @@
    },
    {
     "section": "docs-7.25",
-    "path": "management-tools/quick-set.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/serial-console.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/tr-069.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools/winbox-legacy.md",
-    "blocks": 85,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "management-tools/winbox.md",
-    "blocks": 87,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "management-tools.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "mobile-networking/bg77-modem-at-commands.md",
-    "blocks": 65,
-    "title": true,
-    "sidebar_label": true,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "mobile-networking/dual-sim-application.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "mobile-networking/gps/gps-tracking-using-http-post.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "mobile-networking/gps.md",
-    "blocks": 22,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -12449,63 +12351,23 @@
    {
     "section": "docs-7.25",
     "path": "mobile-networking/lte-5g.md",
-    "blocks": 146,
+    "blocks": 110,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "mobile-networking/mikrotik-connectivity.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "mobile-networking/ppp.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "mobile-networking/sms.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "mobile-networking.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "network-management/cloud/back-to-home.md",
-    "blocks": 47,
-    "title": true,
+    "blocks": 9,
+    "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs-7.25",
-    "path": "network-management/cloud/cloud-backup.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "network-management/cloud/communication-mikrotik-cloud-servers.md",
-    "blocks": 5,
+    "blocks": 2,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -17059,9 +16921,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 198143,
-  "completion": 196773,
-  "calls": 166
+  "prompt": 152677,
+  "completion": 117313,
+  "calls": 126
  },
  "model": "subq-savant-1.4-free",
  "error": null

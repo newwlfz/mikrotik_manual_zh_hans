@@ -432,6 +432,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "SMS",
+   "original": "SMS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "SNMP",
    "original": "SNMP",
    "reason": "model-kept-proper-noun"

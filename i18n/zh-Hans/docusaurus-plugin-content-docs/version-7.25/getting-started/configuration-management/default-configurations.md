@@ -7,7 +7,7 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:44:48.351Z"
+translated_at: "2026-12-17T07:12:59.075Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

@@ -1,16 +1,17 @@
 ---
-title: "Quick Set"
-description: 'Set up a MikroTik home router with Quick Set in WinBox: choose a mode, configure Wi-Fi, select the internet connection type, and review local network settings with annotated screenshots.'
+title: "快速设置"
+description: "在 WinBox 中通过 Quick Set 配置 MikroTik 家用路由器：选择模式、配置 Wi-Fi、选择互联网连接类型，并结合带标注的截图检查本地网络设置。"
 tags:
   - 'homeap'
   - 'quickset'
   - 'wireless'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/quick-set
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:44:48.351Z"
+translated_at: "2026-12-17T07:12:59.075Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "快速设置"
 ---
 
 ## 摘要 {#summary}
