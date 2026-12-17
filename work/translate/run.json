@@ -1,26 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T11:55:27.900Z",
- "finished_at": "2026-12-17T12:23:19.800Z",
+ "started_at": "2026-12-17T12:44:43.308Z",
+ "finished_at": "2026-12-17T13:12:28.897Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 368,
- "translated_blocks": 164,
- "translated_titles": 2,
+ "translated": 579,
+ "translated_blocks": 241,
+ "translated_titles": 7,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 164,
- "tm_reused": 204,
- "pages": 7,
- "block_errors": [
-  {
-   "file": "docs/authentication-authorization-accounting/certificates.md",
-   "reason": "meta_reply",
-   "sample": "The example shows only the first and the last line of the certificate, with `..."
-  }
- ],
+ "llm_translated": 241,
+ "tm_reused": 338,
+ "pages": 12,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -31,9 +25,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2847,
+  "unchanged": 2848,
   "baselined": 0,
-  "created": 2062,
+  "created": 2061,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,18 +39,18 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 31842,
-  "titles": 690,
+  "blocks": 31459,
+  "titles": 685,
   "labels": 4,
-  "descriptions": 390,
-  "pages": 1935,
-  "units": 32926,
+  "descriptions": 384,
+  "pages": 1929,
+  "units": 32532,
   "bySection": {
    "docs": {
-    "blocks": 17802,
-    "titles": 283,
+    "blocks": 17419,
+    "titles": 278,
     "sidebar_labels": 0,
-    "descriptions": 384
+    "descriptions": 378
    },
    "docs-7.25": {
     "blocks": 364,
@@ -98,40 +92,8 @@
   "pageList": [
    {
     "section": "docs",
-    "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting/ppp-aaa.md",
-    "blocks": 34,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 111,
+    "blocks": 39,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -139,23 +101,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/user-manager.md",
-    "blocks": 140,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting/user.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting.md",
-    "blocks": 2,
+    "blocks": 100,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -163,7 +109,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/l3-hardware-offloading.md",
-    "blocks": 129,
+    "blocks": 35,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -171,7 +117,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/macsec.md",
-    "blocks": 38,
+    "blocks": 10,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -15581,9 +15527,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 60459,
-  "completion": 52003,
-  "calls": 50
+  "prompt": 98391,
+  "completion": 107256,
+  "calls": 80
  },
  "model": "subq-savant-1.4-free",
  "error": null

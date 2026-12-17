@@ -1,47 +1,52 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T115527Z-e17e6c",
- "started_at": "2026-12-17T11:55:27.900Z",
- "started_ms": 1797508527900,
+ "run_id": "20261217T124443Z-1379cb",
+ "started_at": "2026-12-17T12:44:43.308Z",
+ "started_ms": 1797511483308,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797510027900,
- "deadline": "2026-12-17T12:20:27.900Z",
+ "deadline_ms": 1797512983308,
+ "deadline": "2026-12-17T13:09:43.308Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T12:19:27.900Z",
- "stopped_ms": 1797509967900,
+ "finished_at": "2026-12-17T13:08:43.308Z",
+ "stopped_ms": 1797512923308,
  "elapsed_ms": 1440000,
  "headroom_ms": 60000,
  "cursor": {
   "section": "docs",
-  "file_rel": "authentication-authorization-accounting/hotspot-captive-portal.md",
-  "page_index": 7
+  "file_rel": "bridging-and-switching/l3-hardware-offloading.md",
+  "page_index": 12
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/authentication-authorization-accounting/dot1x.md",
   "docs/authentication-authorization-accounting/certificates.md",
-  "docs/authentication-authorization-accounting/ppp-aaa.md",
   "docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs/authentication-authorization-accounting/hotspot-captive-portal.md"
+  "docs/authentication-authorization-accounting/ppp-aaa.md",
+  "docs/authentication-authorization-accounting/hotspot-captive-portal.md",
+  "docs/authentication-authorization-accounting/user.md",
+  "docs/authentication-authorization-accounting.md",
+  "docs/authentication-authorization-accounting/radius.md",
+  "docs/bridging-and-switching/macsec.md",
+  "docs/authentication-authorization-accounting/user-manager.md",
+  "docs/bridging-and-switching/l3-hardware-offloading.md"
  ],
- "completed_pages": 7,
+ "completed_pages": 12,
  "pending": {
-  "blocks": 31842,
-  "titles": 690,
+  "blocks": 31459,
+  "titles": 685,
   "labels": 4,
-  "descriptions": 390,
-  "pages": 1935,
-  "units": 32926,
+  "descriptions": 384,
+  "pages": 1929,
+  "units": 32532,
   "bySection": {
    "docs": {
-    "blocks": 17802,
-    "titles": 283,
+    "blocks": 17419,
+    "titles": 278,
     "sidebar_labels": 0,
-    "descriptions": 384
+    "descriptions": 378
    },
    "docs-7.25": {
     "blocks": 364,
@@ -83,40 +88,8 @@
   "pageList": [
    {
     "section": "docs",
-    "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting/hotspot-captive-portal.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting/ppp-aaa.md",
-    "blocks": 34,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "authentication-authorization-accounting/radius.md",
-    "blocks": 111,
+    "blocks": 39,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -124,23 +97,7 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/user-manager.md",
-    "blocks": 140,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting/user.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting.md",
-    "blocks": 2,
+    "blocks": 100,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -148,7 +105,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/l3-hardware-offloading.md",
-    "blocks": 129,
+    "blocks": 35,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -156,7 +113,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/macsec.md",
-    "blocks": 38,
+    "blocks": 10,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -15566,26 +15523,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1079,
-  "shard_entries": 30581,
-  "merged_entries": 30278
+  "shard_files": 1085,
+  "shard_entries": 30964,
+  "merged_entries": 30659
  },
  "counts": {
-  "translated": 368,
-  "llm_translated": 164,
-  "tm_reused": 204,
-  "titles": 2,
+  "translated": 579,
+  "llm_translated": 241,
+  "tm_reused": 338,
+  "titles": 7,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T112611Z-0d437c",
+  "run_id": "20261217T115527Z-e17e6c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T11:26:11.923Z",
-  "finished_at": "2026-12-17T11:50:11.923Z",
+  "started_at": "2026-12-17T11:55:27.900Z",
+  "finished_at": "2026-12-17T12:19:27.900Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 335,
-  "tm_merged_entries": 30106
+  "translated": 368,
+  "tm_merged_entries": 30278
  }
 }

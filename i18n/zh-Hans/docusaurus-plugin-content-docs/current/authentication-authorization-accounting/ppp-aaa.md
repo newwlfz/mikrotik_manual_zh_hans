@@ -2,14 +2,14 @@
 sidebar_key: "authentication-authorization-accounting/ppp-aaa"
 sidebar_position: 4
 title: "PPP AAA"
-description: 'PPP users and profiles in RouterOS: create profiles and secrets for PPPoE, L2TP, SSTP and other PPP servers, assign addresses, routes and IPv6 prefixes, limit speed and traffic, filter user traffic, run scripts on connect, and hand authentication over to RADIUS.'
+description: "RouterOS 中的 PPP 用户和配置文件：为 PPPoE、L2TP、SSTP 及其他 PPP 服务器创建配置文件和密钥，分配地址、路由和 IPv6 前缀，限制速率和流量，过滤用户流量，在连接时运行脚本，并将认证交由 RADIUS 处理。"
 tags:
   - 'ppp'
   - 'aaa'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T11:55:27.088Z"
+translated_at: "2026-12-17T12:44:42.589Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -131,11 +131,11 @@ Flags: D - DYNAMIC
 
 第二个连接失败，路由器日志中会显示消息 `user alice is already active`。
 
-The setting counts all PPP servers together: a user who is connected to the L2TP server cannot log in to the SSTP server at the same time. It also applies to users that a RADIUS server authenticates.
+该设置会将所有 PPP 服务器合并计数：已连接到 L2TP 服务器的用户无法同时登录 SSTP 服务器。该设置同样适用于由 RADIUS 服务器进行身份验证的用户。
 
-## Limit the traffic of a session
+## 限制会话流量 {#limit-the-traffic-of-a-session}
 
-`limit-bytes-in` is the number of bytes the user can upload in one session, and `limit-bytes-out` the number the user can download:
+`limit-bytes-in` 是用户在单个会话中可上传的字节数，`limit-bytes-out` 则是可下载的字节数：
 
 ```ros
 /ppp/secret/set alice limit-bytes-in=1000000000 \
@@ -149,11 +149,11 @@ The setting counts all PPP servers together: a user who is connected to the L2TP
    limit-bytes-in=1000000000 limit-bytes-out=10000000000
 ```
 
-When a limit is reached, the router disconnects the user. The limits count each session separately: a user who connects again gets the full amount again.
+达到任一限制时，路由器会断开该用户的连接。各项限制按会话分别计数：用户重新连接后将再次获得完整额度。
 
-## Put the addresses of users in an address list
+## 将用户地址放入地址列表 {#put-the-addresses-of-users-in-an-address-list}
 
-With `address-list`, the router adds the address of each connected user of the profile to a firewall [address list](/docs/firewall-and-quality-of-service/firewall/address-lists). Firewall rules can then match all users of the profile:
+使用 `address-list` 时，路由器会将该配置文件中每个已连接用户的地址添加到防火墙[地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)。随后，防火墙规则可匹配该配置文件的所有用户：
 
 ```ros
 /ppp/profile/set vpn address-list=vpn-users
@@ -167,11 +167,11 @@ Columns: LIST, ADDRESS, CREATION-TIME
 0 D vpn-users  10.0.0.5  2026-11-19 10:13:38
 ```
 
-`interface-list` does the same with the interfaces of the users and an interface list.
+`interface-list` 对用户的接口和接口列表执行相同操作。
 
-## Filter the traffic of users
+## 过滤用户流量 {#filter-the-traffic-of-users}
 
-`incoming-filter` and `outgoing-filter` name firewall filter chains for the packets from and to the users of a profile. The router adds a dynamic jump rule to the chain `ppp` for each connected user. The firewall reaches the chain `ppp` only when a rule jumps to it: add a jump rule to each chain that applies the user rules, `forward` for the traffic through the router and `input` for the traffic to the router itself. This example stops the users from sending mail directly:
+`incoming-filter` 和 `outgoing-filter` 指定用于配置文件用户收发数据包的防火墙过滤链。路由器会为每个已连接用户在链 `ppp` 中添加一条动态跳转规则。只有当某条规则跳转到链 `ppp` 时，防火墙才会进入该链：在每条需要应用用户规则的链中添加跳转规则，`forward` 用于经过路由器的流量，`input` 用于发往路由器本身的流量。以下示例阻止用户直接发送邮件：
 
 ```ros
 /ip/firewall/filter/add chain=forward action=jump jump-target=ppp \
@@ -181,9 +181,9 @@ Columns: LIST, ADDRESS, CREATION-TIME
 /ppp/profile/set vpn incoming-filter=vpn-in
 ```
 
-The example adds the jump rule at the end of the `forward` chain. With the default firewall this place works: the rules before it accept the packets of established connections, and the chain `ppp` gets the first packet of each new connection of a user. In a firewall with more rules, put the jump rule before any rule that accepts or drops the new connections of the users.
+该示例将跳转规则添加到 `forward` 链的末尾。在默认防火墙中，此位置有效：它之前的规则会接受已建立连接的数据包，而链 `ppp` 会获得用户每条新连接的第一个数据包。在规则更多的防火墙中，请将跳转规则放在任何接受或丢弃用户新连接的规则之前。
 
-With the default firewall, a connected user can reach all devices of the LAN. Of the router itself, the user can only ping the address. To let the users reach one device only, here the file server 192.168.88.10, accept this address and drop the rest:
+使用默认防火墙时，已连接用户可以访问 LAN 中的所有设备。对于路由器本身，用户只能对该地址执行 Ping。若要让用户仅访问一台设备（此处为文件服务器 192.168.88.10），请接受该地址并丢弃其余流量：
 
 ```ros
 /ip/firewall/filter/add chain=vpn-in action=accept \
@@ -191,9 +191,9 @@ With the default firewall, a connected user can reach all devices of the LAN. Of
 /ip/firewall/filter/add chain=vpn-in action=drop
 ```
 
-A change of `incoming-filter` in the profile applies when the user connects again.
+配置文件中 `incoming-filter` 的更改会在用户再次连接时生效。
 
-After the user connects again, the chain `ppp` has the rule for the interface of the user:
+用户再次连接后，`ppp` 链中就会有该用户接口对应的规则：
 
 ```ros
 [admin@MikroTik] > /ip/firewall/filter/print where chain=ppp
@@ -201,7 +201,7 @@ Flags: D - DYNAMIC
 0 D chain=ppp action=jump jump-target=vpn-in in-interface=<l2tp-alice>
 ```
 
-The counters of the drop rule show the blocked packets:
+drop 规则的计数器显示了被拦截的数据包：
 
 ```ros
 [admin@MikroTik] > /ip/firewall/filter/print stats where chain=vpn-in
@@ -211,9 +211,9 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 1 vpn-in  drop      240        4
 ```
 
-## Run a script when a user connects
+## 用户连接时运行脚本 {#run-a-script-when-a-user-connects}
 
-`on-up` and `on-down` run a script when a user of the profile connects and disconnects. The script can read the variables `user`, `local-address`, `remote-address`, `caller-id`, `called-id` and `interface`:
+当配置中的用户连接和断开时，`on-up` 和 `on-down` 会运行脚本。脚本可以读取变量 `user`、`local-address`、`remote-address`、`caller-id`、`called-id` 和 `interface`：
 
 ```ros
 /ppp/profile/set vpn \
@@ -221,11 +221,11 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
     on-down=":log info \"PPP user \$user is down\""
 ```
 
-The log then has the lines `PPP user alice is up` and `PPP user alice is down` under the topic `script`.
+日志随后会在 `script` 主题下包含 `PPP user alice is up` 和 `PPP user alice is down` 两行。
 
-## Give users IPv6 prefixes
+## 为用户分配 IPv6 前缀 {#give-users-ipv6-prefixes}
 
-`remote-ipv6-prefix-pool` gives each user a prefix that the router advertises on the interface of the user. `dhcpv6-pd-pool` adds a DHCPv6 server on the interface that delegates a prefix to the router of the user:
+`remote-ipv6-prefix-pool` 为每个用户分配一个前缀，路由器会在该用户的接口上通告该前缀。`dhcpv6-pd-pool` 会在接口上添加 DHCPv6 服务器，由该服务器将前缀委派给用户的路由器：
 
 ```ros
 /ipv6/pool/add name=vpn-v6 prefix=2001:db8:10::/48 prefix-length=64
@@ -242,7 +242,7 @@ Flags: D - DYNAMIC
     preferred-lifetime=1w
 ```
 
-A user router that runs a DHCPv6 client on the PPP interface gets the delegated prefix:
+在 PPP 接口上运行 DHCPv6 客户端的用户路由器将获得委派的前缀：
 
 ```ros
 [admin@MikroTik] > /ipv6/dhcp-server/binding/print
@@ -252,21 +252,21 @@ Columns: ADDRESS, DUID, SERVER, STATUS
 0 D 2001:db8:20::/56  0x0003000102ffe1f54851  <l2tp-alice>  bound
 ```
 
-`remote-ipv6-prefix` in a secret gives one user a fixed prefix. [IPv6 PD over PPP](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp) has a complete example.
+在 secret 中，`remote-ipv6-prefix` 可为单个用户提供固定前缀。[PPP 上的 IPv6 PD](/docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp) 提供了完整示例。
 
-## Restrict where a user connects from
+## 限制用户的连接来源 {#restrict-where-a-user-connects-from}
 
-`caller-id` in a secret accepts the user only from one address: an IP address for L2TP and PPTP, a MAC address in capital letters for PPPoE. A login from another address is refused, and the log has `user alice called from ..., but was expected from ...`.
+在 secret 中，`caller-id` 仅允许用户从某一个地址接入：L2TP 和 PPTP 使用 IP 地址，PPPoE 使用大写的 MAC 地址。来自其他地址的登录会被拒绝，日志中会显示 `user alice called from ..., but was expected from ...`。
 
-## See and disconnect users
+## 查看并断开用户连接 {#see-and-disconnect-users}
 
-`/ppp/active/print` lists the connected users. The `R` flag marks a user that RADIUS authenticated. To disconnect a user:
+`/ppp/active/print` 列出已连接的用户。`R` 标志表示该用户已通过 RADIUS 认证。要断开某个用户：
 
 ```ros
 /ppp/active/remove [find name=alice]
 ```
 
-The client can connect again immediately. The secret keeps the time, the address and the reason of the last disconnect:
+客户端可以立即重新连接。secret 会记录最后一次断开连接的时间、地址和原因：
 
 ```ros
 [admin@MikroTik] > /ppp/secret/print detail
@@ -276,25 +276,25 @@ The client can connect again immediately. The secret keeps the time, the address
    last-caller-id="172.31.30.195" last-disconnect-reason=nas-request
 ```
 
-## Authenticate users with RADIUS
+## 使用 RADIUS 认证用户 {#authenticate-users-with-radius}
 
-With `use-radius=yes` in `/ppp/aaa`, the router asks a RADIUS server about each user that has no secret on the router. The server can send the address, the rate limit and most other settings of the profile for each user, and the router reports the sessions to it (`accounting` and `interim-update` in `/ppp/aaa`). A RADIUS user gets the settings that the server does not send from the default profile of the PPP server (`default-profile` in the settings of the server), or from the profile that the server names in the Mikrotik-Group attribute. See [RADIUS](/docs/authentication-authorization-accounting/radius) for the setup and the attributes.
+在 `/ppp/aaa` 中设置 `use-radius=yes` 后，对于路由器上没有 secret 的每个用户，路由器都会向 RADIUS 服务器查询。服务器可以为每个用户下发地址、速率限制以及配置文件中的大多数其他设置，路由器则将会话上报给它（`/ppp/aaa` 中的 `accounting` 和 `interim-update`）。对于服务器未下发的设置，RADIUS 用户从 PPP 服务器的默认配置文件中获取（服务器设置中的 `default-profile`），或从服务器在 Mikrotik-Group 属性中指定的配置文件中获取。有关配置方法和属性说明，请参阅 [RADIUS](/docs/authentication-authorization-accounting/radius)。
 
-The Framed-MTU attribute of a RADIUS server is not applied: PPP negotiates the MTU with LCP before the authentication.
+RADIUS 服务器的 Framed-MTU 属性不会生效：PPP 在认证之前就已通过 LCP 协商 MTU。
 
-## How the settings are combined
+## 设置的合并方式 {#how-the-settings-are-combined}
 
-- The settings of a user come from three places. The secret has the highest priority, then the profile of the secret, then the default profile of the PPP server that the user connects to.
-- A profile setting with the value `default` takes the value from the default profile of the PPP server.
-- A user without `profile` uses the profile `default`.
-- In a profile, `local-address` and `remote-address` accept an address or the name of an IP pool. A secret takes an address only, and that address takes precedence over a pool.
-- The two built-in profiles, `default` and `default-encryption`, cannot be removed. Both have `change-tcp-mss=yes`, and `default-encryption` has `use-encryption=yes`.
+- 用户的设置来自三个地方。优先级最高的是 secret，其次是 secret 的配置文件，最后是用户所连接的 PPP 服务器的默认配置文件。
+- 值为 `default` 的配置文件设置，其取值来自 PPP 服务器的默认配置文件。
+- 没有 `profile` 的用户使用配置文件 `default`。
+- 在配置文件中，`local-address` 和 `remote-address` 可以接受地址或 IP 地址池的名称。secret 只接受地址，并且该地址优先于地址池。
+- 两个内置配置文件 `default` 和 `default-encryption` 无法删除。两者都带有 `change-tcp-mss=yes`，而 `default-encryption` 还带有 `use-encryption=yes`。
 
-## L2TP tunnel secrets
+## L2TP 隧道密钥 {#l2tp-tunnel-secrets}
 
-`/ppp/l2tp-secret` sets a secret for the L2TP tunnel itself, for clients that connect from the given address or network. A client that does not use this secret cannot connect.
+`/ppp/l2tp-secret` 为 L2TP 隧道本身设置密钥，适用于从指定地址或网络连接的客户端。不使用该密钥的客户端无法连接。
 
-## Read more
+## 阅读更多 {#read-more}
 
 - [`/ppp/profile`](/docs/cli-reference/ppp/profile), [`/ppp/secret`](/docs/cli-reference/ppp/secret), [`/ppp/active`](/docs/cli-reference/ppp/active), [`/ppp/aaa`](/docs/cli-reference/ppp/aaa), [`/ppp/l2tp-secret`](/docs/cli-reference/ppp/l2tp-secret)
 - [RADIUS](/docs/authentication-authorization-accounting/radius)

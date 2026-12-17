@@ -1,17 +1,18 @@
 ---
 sidebar_key: "authentication-authorization-accounting/hotspot-captive-portal"
-title: "HotSpot - Captive portal"
-description: 'Set up a HotSpot (captive portal) in RouterOS: run the setup, add users and user profiles with rate and time limits, select the login methods, let selected traffic through without login, and authenticate against a RADIUS server.'
+title: "HotSpot - 强制门户"
+description: "在 RouterOS 中设置 HotSpot（强制门户）：运行设置，添加带速率和时间限制的用户及用户配置文件，选择登录方式，允许选定流量免登录通过，并通过 RADIUS 服务器进行认证。"
 tags:
   - 'hotspot'
   - 'firewall'
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T11:55:27.088Z"
+translated_at: "2026-12-17T12:44:42.589Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "HotSpot - 强制门户"
 ---
 
 HotSpot 要求网络用户在获得网络访问权限之前先登录。连接到 HotSpot 网络的设备会获得 IP 地址，并能解析 DNS 名称，但该设备通过 HTTP 打开的每个网页都会被路由器的登录页面替换，其他所有流量都会被拒绝。用户登录后，该设备便拥有网络访问权限，直到用户注销或达到限制为止。
@@ -368,40 +369,40 @@ Columns: DST-HOST, DST-PORT, ACTION, HITS
 
 ## 使用 RADIUS 认证用户 {#authenticate-users-with-radius}
 
-To keep the users on a RADIUS server, add the server for the `hotspot` service and enable RADIUS in the server profile:
+要将用户保留在 RADIUS 服务器上，请为 `hotspot` 服务添加该服务器，并在服务器配置文件中启用 RADIUS：
 
 ```ros
 /radius/add service=hotspot address=192.0.2.5 secret=ChangeMe-4
 /ip/hotspot/profile/set hsprof1 use-radius=yes
 ```
 
-Users that exist in `/ip/hotspot/user` still log in from the local list. A session that RADIUS authenticated has the `R` flag in `/ip/hotspot/active`. The reply of the server can set the limits of the session, for example `Session-Timeout` for the session time and `Mikrotik-Rate-Limit` for the rate limit. With `radius-accounting=yes`, which is the default, the router also sends accounting records for each session.
+存在于 `/ip/hotspot/user` 中的用户仍从本地列表登录。由 RADIUS 认证的会话在 `/ip/hotspot/active` 中带有 `R` 标志。服务器的回复可以设置会话的限制，例如用 `Session-Timeout` 设置会话时间，用 `Mikrotik-Rate-Limit` 设置速率限制。当 `radius-accounting=yes`（默认）时，路由器还会为每个会话发送计费记录。
 
-The attributes are listed on the [RADIUS](/docs/authentication-authorization-accounting/radius) page. [User Manager](/docs/authentication-authorization-accounting/user-manager) is a RADIUS server that runs on RouterOS.
+属性列在 [RADIUS](/docs/authentication-authorization-accounting/radius) 页面上。[User Manager](/docs/authentication-authorization-accounting/user-manager) 是一个运行在 RouterOS 上的 RADIUS 服务器。
 
-## How HotSpot behaves
+## HotSpot 的工作方式 {#how-hotspot-behaves}
 
-### Hosts and sessions
+### 主机和会话 {#hosts-and-sessions}
 
-- Every device that sends traffic to the HotSpot interface gets an entry in `/ip/hotspot/host`. `found-by` shows the packet that created the entry.
-- A logged-in user has an entry in `/ip/hotspot/active`. The session ends when the user logs out, when a limit or `session-timeout` is reached, when the device does not answer for the `keepalive-timeout` of the user profile, or when you remove the entry.
-- `/ip/hotspot/active/login` logs a connected device in from the console, without the login page.
+- 每个向 HotSpot 接口发送流量的设备都会在 `/ip/hotspot/host` 中获得一个条目。`found-by` 显示创建该条目的数据包。
+- 已登录用户在 `/ip/hotspot/active` 中有一个条目。当用户注销、达到限制或 `session-timeout`、设备在用户配置文件的 `keepalive-timeout` 内无响应，或您删除该条目时，会话结束。
+- `/ip/hotspot/active/login` 可从控制台登录已连接的设备，无需使用登录页面。
 
-### What a device can do before login
+### 设备在登录前可执行的操作 {#what-a-device-can-do-before-login}
 
-- Its DNS requests are answered by the router.
-- HTTP requests to a site in the walled garden pass. All other HTTP requests show the login page.
-- Everything else is rejected, including ping to the router: TCP with a reset, other protocols with an ICMP "prohibited" message.
+- 其 DNS 请求由路由器应答。
+- 对围墙花园中站点的 HTTP 请求会放行。其他所有 HTTP 请求都会显示登录页面。
+- 其他所有内容都会被拒绝，包括发往路由器的 ping：TCP 会收到重置，其他协议会收到 ICMP“禁止”消息。
 
-### Routing marks
+### 路由标记 {#routing-marks}
 
-The login page is served by the router itself. A mangle rule that puts a routing mark on all traffic from the HotSpot network, for example for load balancing between two uplinks, also marks the requests to the login page, and the page no longer opens. Exclude the traffic to the router from such a rule with `dst-address-type=!local`.
+登录页面由路由器本身提供。如果一条 Mangle 规则为 HotSpot 网络的所有流量设置路由标记（例如用于在两条上行链路之间进行负载均衡），那么发往登录页面的请求也会被标记，页面便无法再打开。可使用 `dst-address-type=!local` 将发往路由器的流量从此类规则中排除。
 
-### Firewall rules that HotSpot adds
+### HotSpot 添加的防火墙规则 {#firewall-rules-that-hotspot-adds}
 
-A running HotSpot server adds dynamic rules to the NAT and filter tables. They are placed before your own rules.
+运行中的 HotSpot 服务器会向 NAT 和 filter 表添加动态规则。这些规则会置于您自己的规则之前。
 
-In `/ip/firewall/nat`, the `dstnat` chain sends the packets of HotSpot clients to the `hotspot` chain:
+在 `/ip/firewall/nat` 中，`dstnat` 链将 HotSpot 客户端的数据包发送到 `hotspot` 链：
 
 ```ros
 /ip/firewall/nat/print dynamic
@@ -442,23 +443,23 @@ Flags: D - DYNAMIC
 14 D chain=hs-auth action=jump jump-target=hs-smtp protocol=tcp dst-port=25
 ```
 
-The rules redirect to four ports of the router, which `/ip/service/print where dynamic` lists:
+这些规则将流量重定向到路由器的四个端口，`/ip/service/print where dynamic` 会列出这些端口：
 
-| Port | Service | What it does |
+| 端口 | 服务 | 作用 |
 | :-- | :-- | :-- |
-| 64872 | `resolver` | Answers the DNS requests of the HotSpot clients, also those that a client sends to another DNS server. |
-| 64873 | `hotspot` | Serves the login page and the other HotSpot pages over HTTP. |
-| 64874 | `wproxy` | Receives the HTTP requests of clients that are not logged in. It lets the requests to walled garden sites through and answers the others with a redirect to the login page. |
-| 64875 | `wproxy` | Receives the HTTPS requests of clients that are not logged in and lets the requests to walled garden sites through. |
+| 64872 | `resolver` | 应答 HotSpot 客户端的 DNS 请求，也包括客户端发送到其他 DNS 服务器的请求。 |
+| 64873 | `hotspot` | 通过 HTTP 提供登录页面和其他 HotSpot 页面。 |
+| 64874 | `wproxy` | 接收未登录客户端的 HTTP 请求。它放行发往 walled garden 站点的请求，并对其余请求以重定向到登录页面的方式应答。 |
+| 64875 | `wproxy` | 接收未登录客户端的 HTTPS 请求，并放行发往 walled garden 站点的请求。 |
 
-- `hotspot` redirects DNS requests and the requests to the login page to the HotSpot service, and sends the other TCP packets to `hs-unauth` (not logged in) or `hs-auth` (logged in).
-- `hs-unauth` redirects HTTP, the proxy ports 3128 and 8080, and HTTPS to the HotSpot service, which checks the walled garden and shows the login page. The rules for ports 3128 and 8080 catch the requests of a browser that is set to use a proxy server.
-- `hs-auth` redirects the packets of logged-in users that have the `http` HotSpot mark to the proxy on port 64874.
-- `hs-smtp` is empty until `smtp-server` is set in the server profile. Then it has a rule that sends the SMTP connections (TCP port 25) of the clients to that server.
-- A walled garden IP rule for TCP appears in `hs-unauth` as a `return` rule, so the matching packets are not redirected.
-- `pre-hotspot` is for your own rules: add rules to this chain to handle packets of HotSpot clients before the HotSpot rules.
+- `hotspot` 将 DNS 请求和发往登录页面的请求重定向到 HotSpot 服务，并把其他 TCP 数据包发送到 `hs-unauth`（未登录）或 `hs-auth`（已登录）。
+- `hs-unauth` 将 HTTP、代理端口 3128 和 8080 以及 HTTPS 重定向到 HotSpot 服务，由该服务检查 walled garden 并显示登录页面。端口 3128 和 8080 的规则会捕获设置为使用代理服务器的浏览器的请求。
+- `hs-auth` 将带有 `http` HotSpot 标记的已登录用户的数据包重定向到端口 64874 上的代理。
+- 在服务器配置文件中设置 `smtp-server` 之前，`hs-smtp` 为空。设置之后，它包含一条规则，将客户端的 SMTP 连接（TCP 端口 25）发送到该服务器。
+- TCP 的 walled garden IP 规则在 `hs-unauth` 中显示为 `return` 规则，因此匹配的数据包不会被重定向。
+- `pre-hotspot` 用于你自己的规则：向该链添加规则，以便在 HotSpot 规则之前处理 HotSpot 客户端的数据包。
 
-In `/ip/firewall/filter`, the packets of clients that are not logged in go to their own chains:
+在 `/ip/firewall/filter` 中，未登录客户端的数据包会进入各自的链：
 
 ```ros
 /ip/firewall/filter/print dynamic where chain~"hs-" or hotspot
@@ -490,15 +491,15 @@ Flags: D - DYNAMIC
 10 D chain=hs-unauth-to action=reject reject-with=icmp-host-prohibited
 ```
 
-- `hs-unauth` handles the packets from clients that are not logged in, and `hs-unauth-to` the packets to them. Both reject everything that a walled garden IP rule does not allow.
-- `hs-input` accepts the connections of clients to the HotSpot service on the router.
-- `pre-hs-input` is for your own rules for packets from HotSpot clients to the router.
+- `hs-unauth` 处理来自未登录客户端的数据包，`hs-unauth-to` 处理发往这些客户端的数据包。两者都会拒绝 walled garden IP 规则不允许的所有内容。
+- `hs-input` 接受客户端到路由器上 HotSpot 服务的连接。
+- `pre-hs-input` 用于放置你自己的规则，处理从 HotSpot 客户端发往路由器的数据包。
 
-- Rule 3 drops connections to the HotSpot service ports that do not come from a HotSpot client.
+- 规则 3 会丢弃发往 HotSpot 服务端口、但并非来自 HotSpot 客户端的连接。
 
-Each rule in `/ip/hotspot/walled-garden/ip` appears in the filter as two dynamic `return` rules, one in `hs-unauth` for the packets to the destination and one in `hs-unauth-to` for the replies. In the NAT table only the rules for TCP appear.
+`/ip/hotspot/walled-garden/ip` 中的每条规则都会在 filter 中显示为两条动态 `return` 规则：一条位于 `hs-unauth`，用于发往目标的数据包；另一条位于 `hs-unauth-to`，用于回复数据包。在 NAT 表中，只会显示 TCP 的规则。
 
-## Read more
+## 阅读更多 {#read-more}
 
-- [HotSpot customisation](/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation) - your own login page.
-- CLI reference: [`/ip/hotspot`](/docs/cli-reference/ip/hotspot), [`/ip/hotspot/profile`](/docs/authentication-authorization-accounting/docs/cli-reference/ip/hotspot/profile), [`/ip/hotspot/user`](/docs/authentication-authorization-accounting/user), [`/ip/hotspot/user/profile`](/docs/cli-reference/ip/hotspot/user/profile), [`/ip/hotspot/active`](/docs/cli-reference/ip/hotspot/active), [`/ip/hotspot/host`](/docs/cli-reference/ip/hotspot/host), [`/ip/hotspot/walled-garden`](/docs/cli-reference/ip/hotspot/walled-garden), [`/ip/hotspot/walled-garden/ip`](/docs/cli-reference/ip/hotspot/walled-garden), [`/ip/hotspot/ip-binding`](/docs/cli-reference/ip/hotspot/ip-binding), [`/ip/hotspot/cookie`](/docs/cli-reference/ip/hotspot/cookie), [`/ip/hotspot/setup`](/docs/cli-reference/ip/hotspot/setup).
+- [HotSpot 定制](/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation)：你自己的登录页面。
+- CLI 参考：[`/ip/hotspot`](/docs/cli-reference/ip/hotspot)、[`/ip/hotspot/profile`](/docs/authentication-authorization-accounting/docs/cli-reference/ip/hotspot/profile)、[`/ip/hotspot/user`](/docs/authentication-authorization-accounting/user)、[`/ip/hotspot/user/profile`](/docs/cli-reference/ip/hotspot/user/profile)、[`/ip/hotspot/active`](/docs/cli-reference/ip/hotspot/active)、[`/ip/hotspot/host`](/docs/cli-reference/ip/hotspot/host)、[`/ip/hotspot/walled-garden`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/walled-garden/ip`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/ip-binding`](/docs/cli-reference/ip/hotspot/ip-binding)、[`/ip/hotspot/cookie`](/docs/cli-reference/ip/hotspot/cookie)、[`/ip/hotspot/setup`](/docs/cli-reference/ip/hotspot/setup)。

@@ -1,18 +1,19 @@
 ---
 sidebar_key: "authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation"
 sidebar_position: 1
-title: "Hotspot customisation"
-description: 'Customise the HotSpot login, status, and logout pages: where the page files are, how to use your own directory, the variables and conditions that the pages can use, error messages, translations, and examples such as one-click login and external authentication.'
+title: "Hotspot 自定义"
+description: "自定义 HotSpot 登录、状态和注销页面：页面文件的位置、如何使用自己的目录、页面可使用的变量和条件、错误消息、翻译，以及一键登录和外部认证等示例。"
 tags:
   - 'hotspot'
   - 'servlet-pages'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T11:55:27.088Z"
+translated_at: "2026-12-17T12:44:42.589Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "Hotspot 自定义"
 ---
 
 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 向用户显示的页面是路由器上的 HTML 文件。你可以编辑这些页面，也可以为每个 HotSpot 服务器配置文件分别指定一套页面。页面中包含变量，例如 `$(username)`；路由器在提供页面时，会将变量替换为对应的值。
@@ -325,15 +326,15 @@ English
 <body class="dark">
 ```
 
-### Use a fixed user name or password
+### 使用固定的用户名或密码 {#use-a-fixed-user-name-or-password}
 
-To log every user in with the same user name, replace the user name field with a hidden field:
+要让每个用户都使用同一用户名登录，请将用户名字段替换为隐藏字段：
 
 ```html
 <input name="username" type="hidden" value="hsuser" />
 ```
 
-To use a fixed password, do the same with the password field:
+要使用固定密码，请对密码字段执行相同操作：
 
 ```html
 <input name="password" type="hidden" value="hspass" />
@@ -341,16 +342,16 @@ To use a fixed password, do the same with the password field:
 
 ### One-click login
 
-With a fixed user name and a fixed password, the login page needs only a button:
+当用户名和密码都固定时，登录页面只需一个按钮：
 
-1. Create a user for this purpose, and a user profile with `shared-users` set to the number of devices that can be logged in at the same time:
+1. 为此用途创建一个用户，并创建一个用户配置文件，将 `shared-users` 设置为可同时登录的设备数量：
 
    ```ros
    /ip/hotspot/user/profile/add name=open shared-users=unlimited
    /ip/hotspot/user/add name=guest password=guest profile=open
    ```
 
-2. In your copy of `login.html`, replace the user name and password fields, with their `<label>` elements, by hidden fields, and change the text of the button:
+2. 在 `login.html` 的副本中，将用户名和密码字段连同其 `<label>` 元素替换为隐藏字段，并更改按钮文本：
 
    ```html
    <input name="username" type="hidden" value="guest" />
@@ -358,11 +359,11 @@ With a fixed user name and a fixed password, the login page needs only a button:
    <input type="submit" value="Proceed to Internet!" />
    ```
 
-3. Set the directory with the changed page as `html-directory-override` of the server profile.
+3. 将存放更改后页面的目录设置为服务器配置文件的 `html-directory-override`。
 
-### Show a different text on each HotSpot server
+### 在每个 HotSpot 服务器上显示不同的文本 {#show-a-different-text-on-each-hotspot-server}
 
-One set of pages can serve several HotSpot servers. Use the server name in a condition:
+同一套页面可为多个 HotSpot 服务器提供服务。请在条件中使用服务器名称：
 
 ```html
 $(if server-name == hotspot1)
@@ -372,9 +373,9 @@ Welcome to the conference network
 $(endif)
 ```
 
-### Show the session values to the user
+### 向用户显示会话值 {#show-the-session-values-to-the-user}
 
-The status page can show any of the session variables. This table row from the default `status.html` shows the remaining time only for users who have a time limit:
+状态页面可显示任意会话变量。默认 `status.html` 中的以下表格行仅向设有时间限制的用户显示剩余时间：
 
 ```html
 $(if session-time-left)
@@ -384,9 +385,9 @@ $(else)
 $(endif)
 ```
 
-### Open another page after login
+### 登录后打开另一页面 {#open-another-page-after-login}
 
-After login the browser opens the URL in the `dst` field, which is the page that the user requested. To open your own page instead, change this line of `login.html`:
+登录后，浏览器会打开 `dst` 字段中的 URL，也就是用户请求的页面。若要改为打开你自己的页面，请修改 `login.html` 中的以下行：
 
 ```html
 <input type="hidden" name="dst" value="$(link-orig)" />
@@ -398,53 +399,53 @@ to:
 <input type="hidden" name="dst" value="http://www.example.com" />
 ```
 
-### Show a banner after login
+### 登录后显示横幅 {#show-a-banner-after-login}
 
-In `alogin.html`, after the line `$(if popup == 'true')`, add:
+在 `alogin.html` 中，在 `$(if popup == 'true')` 这一行之后添加：
 
 ```html
 open('http://www.example.com/your-banner-page.html', 'my-banner-name','');
 ```
 
-### Send the MAC address to a registration server
+### 将 MAC 地址发送到注册服务器 {#send-the-mac-address-to-a-registration-server}
 
-To send users to a registration page together with the MAC address of their device, add a link to `login.html`:
+要将用户连同其设备的 MAC 地址一起引导至注册页面，请添加指向 `login.html` 的链接：
 
 ```html
 Register
 ```
 
-Allow the registration server in the walled garden, so that users can open it before login.
+在 walled garden 中放行注册服务器，以便用户在登录前打开它。
 
-### Remove the cookie on logout
+### 注销时删除 Cookie {#remove-the-cookie-on-logout}
 
-The status page opens the logout page with this line:
+状态页面通过以下行打开注销页面：
 
 ```html
 open('$(link-logout)', 'hotspot_logout', ...
 ```
 
-To remove the cookie of the user on logout, change it to:
+要在用户注销时删除其 cookie，请将其改为：
 
 ```html
 open('$(link-logout)?erase-cookie=on', 'hotspot_logout', ...
 ```
 
-or add this field to the logout form of the page:
+或将此字段添加到页面的注销表单中：
 
 ```html
 <input type="hidden" name="erase-cookie" value="on">
 ```
 
-### External authentication
+### 外部认证 {#external-authentication}
 
-The login page can be on another server, for example on a server that takes a payment before it gives access:
+登录页面可以位于另一台服务器上，例如放在一台先完成支付再授予访问权限的服务器上：
 
-1. Allow access to the external server in the walled garden.
-2. Change the login page of the HotSpot so that it redirects to the external server. The external server changes the RADIUS database as needed.
-3. The external server logs the user in by sending the browser back to the login page of the HotSpot with the user name and password.
+1. 允许访问围墙花园（walled garden）中的外部服务器。
+2. 更改 HotSpot 的登录页面，使其重定向到外部服务器。外部服务器会按需修改 RADIUS 数据库。
+3. 外部服务器把浏览器送回 HotSpot 的登录页面，并携带用户名和密码，以此完成用户登录。
 
-This login page on the HotSpot router redirects to `https://auth.example.com/login.php`. Replace it with the address of your server:
+HotSpot 路由器上的这个登录页面会重定向到 `https://auth.example.com/login.php`。请将其替换为你的服务器地址：
 
 ```html
 <html>
@@ -467,7 +468,7 @@ This login page on the HotSpot router redirects to `https://auth.example.com/log
 </html>
 ```
 
-This page on the external server sends the user back to the HotSpot. Replace `https://hotspot.example.com/login` with the address of your HotSpot router, and `http://www.mikrotik.com/` with the page to open after login:
+外部服务器上的这个页面会把用户送回 HotSpot。请将 `https://hotspot.example.com/login` 替换为你的 HotSpot 路由器地址，并将 `http://www.mikrotik.com/` 替换为登录后要打开的页面：
 
 ```html
 <html>
@@ -484,13 +485,13 @@ This page on the external server sends the user back to the HotSpot. Replace `ht
 </html>
 ```
 
-The HotSpot asks the RADIUS server whether to allow the login. If the login is allowed, `alogin.html` is shown. If not, `flogin.html` or `login.html` is shown, which sends the user back to the external server.
+HotSpot 会向 RADIUS 服务器询问是否允许登录。如果允许登录，则显示 `alogin.html`。如果不允许，则显示 `flogin.html` 或 `login.html`，这两个页面会把用户送回外部服务器。
 
-The external page sends the password as it is, so the server profile needs the `https` or `http-pap` login method. Without it, the login fails with the message "web browser did not send challenge response". As in these examples, use HTTPS and the POST method to protect the password.
+外部页面会按原样发送密码，因此服务器配置需要使用 `https` 或 `http-pap` 登录方式。否则，登录会失败，并提示消息“web browser did not send challenge response”。如这些示例所示，请使用 HTTPS 和 POST 方法保护密码。
 
-### Answer differently to one browser
+### 对单个浏览器返回不同响应 {#answer-differently-to-one-browser}
 
-A page can test a request header and return other content instead of the regular page. For example, these lines at the top of `rlogin.html` answer "Success" to one browser instead of redirecting it to the login page:
+页面可以检查请求头，并返回其他内容而不是常规页面。例如，`rlogin.html` 顶部的以下几行会向某个浏览器返回“Success”，而不是将其重定向到登录页面：
 
 ```html
 $(if user-agent == "Mozilla/5.0 (Android; Mobile; rv:40.0) Gecko/40.0 Firefox/40.0" )
@@ -500,4 +501,4 @@ $(else)
 $(endif)
 ```
 
-This browser no longer opens the login page by itself.
+该浏览器不再自行打开登录页面。

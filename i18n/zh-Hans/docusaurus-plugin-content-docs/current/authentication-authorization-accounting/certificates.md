@@ -1,8 +1,8 @@
 ---
 sidebar_key: "authentication-authorization-accounting/certificates"
 sidebar_position: 1
-title: "Certificates"
-description: 'Certificates in MikroTik RouterOS: create a certificate authority and sign certificates on the router, use them for services, export and import them, trust other authorities, request certificates, check revocation lists, enrol with SCEP and get public certificates with ACME.'
+title: "证书"
+description: "MikroTik RouterOS 中的证书：创建证书颁发机构并在路由器上签发证书，将证书用于服务，导出和导入证书，信任其他证书颁发机构，申请证书，检查吊销列表，使用 SCEP 注册，并使用 ACME 获取公共证书。"
 tags:
   - 'certificate'
   - 'crl'
@@ -12,10 +12,11 @@ tags:
   - 'scep'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/certificates
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T11:55:27.088Z"
+translated_at: "2026-12-17T12:44:42.589Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "证书"
 ---
 
 RouterOS 将证书及其私钥保存在 `/certificate` 菜单中。诸如通过 HTTPS 访问的 WebFig、API、VPN 服务器和客户端、CAPsMAN、RADIUS 和 Fetch 等服务，均通过证书名称引用证书，并使用该菜单信任的颁发机构来验证其他设备的证书。
@@ -215,7 +216,7 @@ MIIDKTCCAhGgAwIBAgIIYSWvMzKnLtQwDQYJKoZIhvcNAQELBQAwGjEYMBYGA1UE
 -----END CERTIFICATE-----"
 ```
 
-The example shows only the first and the last line of the certificate, with `...` for the lines between them. Paste your own certificate with all its lines. Without the line breaks the command fails with `bad PEM data`.
+示例中只显示了证书的第一行和最后一行，中间的各行用 `...` 表示。粘贴您自己的完整证书。如果缺少换行，命令会以 `bad PEM data` 失败。
 
 ## 导入证书及其私钥 {#import-a-certificate-with-its-private-key}
 
@@ -635,17 +636,17 @@ RouterOS 内置一份公共根证书颁发机构列表。各项服务使用该�
 
 ### 设置 {#settings}
 
-The `builtin-trust-store` setting in `/certificate/settings` selects the services that use the list:
+`/certificate/settings` 中的 `builtin-trust-store` 设置用于选择使用该列表的服务：
 
-- `default` - the services in the read-only `current-defaults` setting: `fetch`, `mqtt`, `email`, `netwatch`, `container`, `lora`, `wiliot`, `dns`, `www` and `reverse-proxy`.
-- A list of services, for example `fetch,dns` - only these services.
-- `untrusted` - no service. Every authority then has to be imported.
+- `default` - 只读设置 `current-defaults` 中的服务：`fetch`、`mqtt`、`email`、`netwatch`、`container`、`lora`、`wiliot`、`dns`、`www` 和 `reverse-proxy`。
+- 服务列表，例如 `fetch,dns` - 仅这些服务。
+- `untrusted` - 不使用任何服务。此时每个证书颁发机构都必须手动导入。
 
-### List of built-in CAs
+### 内置 CA 列表 {#list-of-built-in-cas}
 
-The following list of built-in CAs is available on all architectures except SMIPS.
+以下内置 CA 列表适用于除 SMIPS 之外的所有架构。
 
-| Organization | Common Name | Subject ID |
+| 组织 | 通用名称 | 主体 ID |
 | :-- | :-- | :-- |
 | Amazon | Amazon Root CA 1 | `8418CC8534ECBC0C94942E08599CC7B2104E0A08` |
 | DigiCert Inc | DigiCert Assured ID Root CA | `45EBA2AFF492CB82312D518BA7A7219DF36DC80F` |
@@ -677,9 +678,9 @@ The following list of built-in CAs is available on all architectures except SMIP
 
 ### SMIPS built-in CAs
 
-SMIPS devices have a reduced built-in CA trust store:
+SMIPS 设备具有精简的内置 CA 信任存储：
 
-| Organization | Common Name | Subject ID |
+| 组织 | 通用名称 | 主体 ID |
 | :-- | :-- | :-- |
 | DigiCert Inc | DigiCert Global Root G2 | `4E2254201895E6E36EE60FFAFAB912ED06178F39` |
 | Internet Security Research Group | ISRG Root X1 | `79B459E67BB6E5E40173800888C81A58F6E99B6E` |
@@ -687,12 +688,12 @@ SMIPS devices have a reduced built-in CA trust store:
 | ISRG | Root YE | `A3C8265A8EA14CD03563FC9B23C83AAE56F34F56` |
 | ISRG | Root YR | `DEE75B60D0226D40287D3F0D01FEA4B552B45194` |
 
-## Technical details
+## 技术细节 {#technical-details}
 
-- The `sign` command keeps the name of the template.
-- An imported certificate is trusted unless the `import` command has `trusted=no`.
-- The `import` command reports how many certificates and private keys it imported.
-- A certificate with a weak RSA public exponent (7 or lower) continues to work. It is marked with the comment `key uses insecure RSA public exponent!` in `/certificate/print`. Replace such a certificate with one that has a stronger key.
-- Certificate checks compare the validity dates with the clock of the device. Set the clock, for example with the [NTP client](/docs/system-information-and-utilities/ntp), before you rely on them.
+- `sign` 命令保留模板的名称。
+- 导入的证书默认受信任，除非 `import` 命令设置了 `trusted=no`。
+- `import` 命令会报告导入了多少个证书和私钥。
+- 具有弱 RSA 公钥指数（7 或更小）的证书仍可继续工作。在 `/certificate/print` 中，此类证书会带有注释 `key uses insecure RSA public exponent!` 标记。请用密钥更强的证书替换此类证书。
+- 证书检查会将有效期与设备的时钟进行比较。在依赖这些检查之前，请先设置时钟，例如使用 [NTP 客户端](/docs/system-information-and-utilities/ntp)。
 
-For all properties and commands, see [`/certificate`](/docs/cli-reference/certificate), [`/certificate/settings`](/docs/cli-reference/certificate/settings), [`/certificate/crl`](/docs/cli-reference/certificate/crl), [`/certificate/builtin`](/docs/cli-reference/certificate/builtin) and [`/certificate/scep-server`](/docs/cli-reference/certificate/scep-server) in the CLI reference.
+有关所有属性和命令，请参阅 CLI 参考中的 [`/certificate`](/docs/cli-reference/certificate)、[`/certificate/settings`](/docs/cli-reference/certificate/settings)、[`/certificate/crl`](/docs/cli-reference/certificate/crl)、[`/certificate/builtin`](/docs/cli-reference/certificate/builtin) 和 [`/certificate/scep-server`](/docs/cli-reference/certificate/scep-server)。
