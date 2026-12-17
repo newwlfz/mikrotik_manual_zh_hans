@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T10:10:19.496Z",
- "finished_at": "2026-12-17T10:49:57.012Z",
+ "started_at": "2026-12-17T10:51:51.329Z",
+ "finished_at": "2026-12-17T11:24:23.024Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 537,
- "translated_blocks": 237,
- "translated_titles": 3,
- "translated_sidebar_labels": 3,
+ "translated": 1489,
+ "translated_blocks": 52,
+ "translated_titles": 23,
+ "translated_sidebar_labels": 23,
  "translated_comments": 0,
- "llm_translated": 237,
- "tm_reused": 300,
- "pages": 11,
+ "llm_translated": 52,
+ "tm_reused": 1437,
+ "pages": 35,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -25,9 +25,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2806,
+  "unchanged": 2811,
   "baselined": 0,
-  "created": 2103,
+  "created": 2098,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -39,12 +39,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 33446,
-  "titles": 711,
-  "labels": 25,
-  "descriptions": 422,
-  "pages": 1967,
-  "units": 34604,
+  "blocks": 32153,
+  "titles": 690,
+  "labels": 4,
+  "descriptions": 391,
+  "pages": 1936,
+  "units": 33238,
   "bySection": {
    "docs": {
     "blocks": 18113,
@@ -53,10 +53,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 1657,
-    "titles": 24,
-    "sidebar_labels": 23,
-    "descriptions": 35
+    "blocks": 364,
+    "titles": 3,
+    "sidebar_labels": 2,
+    "descriptions": 4
    },
    "docs-7.24": {
     "blocks": 303,
@@ -12196,22 +12196,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "virtual-private-networks/ipsec.md",
-    "blocks": 63,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/wireguard.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "wired-connections/ethernet.md",
     "blocks": 21,
     "title": true,
@@ -12220,96 +12204,8 @@
    },
    {
     "section": "docs-7.25",
-    "path": "wired-connections/mikrotik-wired-interface-compatibility.md",
-    "blocks": 71,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wired-connections/pwr-line.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wired-connections.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/capsman/ap-controller-capsman.md",
-    "blocks": 159,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/capsman/capsman-with-vlans.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/capsman.md",
-    "blocks": 57,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/hwmpplus-mesh.md",
-    "blocks": 82,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/interworking-profiles.md",
-    "blocks": 60,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/nv2.md",
-    "blocks": 60,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/spectral-scan.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/vlans-on-wireless.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 210,
+    "blocks": 205,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -12324,154 +12220,10 @@
    },
    {
     "section": "docs-7.25",
-    "path": "wireless/abgn.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/user-guides/enterprise-wireless-security-user.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/user-guides/wireless-station-modes.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/w60g/distance-guide.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/w60g/fail-over-ptmp-cli-example.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/w60g/fail-over-ptp-cli-example.md",
-    "blocks": 30,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/w60g/fail-over-ptp-gui-example.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/w60g/ptp-cli-example.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/w60g/ptp-gui-example.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/w60g.md",
-    "blocks": 68,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/wifi/capsman.md",
-    "blocks": 43,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/wifi/configuring-repeater.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/wifi/configuring-standalone-access-point.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/wifi/interworking-for-wifi6.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/wifi-ac.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "wireless/wifi.md",
-    "blocks": 153,
+    "blocks": 40,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
@@ -15831,9 +15583,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 121303,
-  "completion": 92679,
-  "calls": 103
+  "prompt": 56529,
+  "completion": 32655,
+  "calls": 45
  },
  "model": "subq-savant-1.4-free",
  "error": null

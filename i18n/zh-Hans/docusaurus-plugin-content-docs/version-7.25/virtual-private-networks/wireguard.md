@@ -1,12 +1,12 @@
 ---
 title: "WireGuard"
-description: 'WireGuard is a modern VPN solution offering fast, secure encryption across platforms with detailed configuration options including private/public keys, VRF routing, and peer management for establishing encrypted tunnels between devices.'
+description: "WireGuard 是一种现代 VPN 解决方案，可在各平台提供快速、安全的加密，并提供详细的配置选项，包括私钥/公钥、VRF 路由和对等体管理，用于在设备之间建立加密隧道。"
 tags:
   - 'wireguard'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/wireguard
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T10:10:18.654Z"
+translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -398,33 +398,33 @@ add chain=srcnat action=masquerade \
 
 ## 2FA setup
 
-[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) services can be bound to WireGuard interfaces in RouterOS v7. This allows administrators to combine WireGuard's high-performance encryption with the HotSpot's captive portal features, supporting additional user-level authentication through a local database, User Manager, or RADIUS. The OTP feature strengthens security further.
+在 RouterOS v7 中，[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 服务可以绑定到 WireGuard 接口。这样，管理员便可将 WireGuard 的高性能加密与 HotSpot 的强制门户功能结合使用，并通过本地数据库、User Manager 或 RADIUS 支持额外的用户级认证。OTP 功能进一步增强了安全性。
 
-### Configuration example {#configuration-example-1}
+### 配置示例 {#configuration-example-1}
 
-Make sure the WireGuard interface `wg1` is configured on your device.
+确保已在设备上配置 WireGuard 接口 `wg1`。
 
-Set up HotSpot on the WireGuard interface:
+在 WireGuard 接口上设置 HotSpot：
 
 ```ros
 /ip/hotspot/setup
 ```
 
-Select `wg1` when prompted for the HotSpot interface. To create the server without the interactive setup, configure a HotSpot profile and use:
+当提示选择 HotSpot 接口时，请选择 `wg1`。如需在不使用交互式设置的情况下创建服务器，请配置 HotSpot profile 并使用：
 
 ```ros
 /ip/hotspot/add interface=wg1
 ```
 
-After HotSpot setup, once a WireGuard peer is connected, an additional login to the portal is required to proceed. Regular HotSpot username/password authorization can be used. For better security, configure `otp-secret` in `/ip/hotspot/user` or `/user-manager/user`. Generate a unique Base32 secret for each user and add it to the authenticator app. Replace the example secret before use:
+完成 HotSpot 设置后，当 WireGuard 对端连接成功时，还需要额外登录门户才能继续。可以使用常规的 HotSpot 用户名/密码认证。为了提高安全性，请在 `/ip/hotspot/user` 或 `/user-manager/user` 中配置 `otp-secret`。为每个用户生成唯一的 Base32 密钥，并将其添加到身份验证器应用中。使用前请替换示例密钥：
 
 ```ros
 /ip/hotspot/user/add name=peer1 \
     otp-secret=HVR4CFHAFOWFGGFAGSA5JVTIMMPG6GMT
 ```
 
-You can find multiple open-source totp generator tools that can provide you with an appropriate key and necessary options to import it into your "authenticator" app.
+你可以找到多种开源的 totp 生成器工具，它们能为你提供合适的密钥和必要选项，以便将其导入“authenticator”应用。
 
-After setup is complete, launch WireGuard on your device. Open the HotSpot login page through the tunnel and enter the HotSpot username and the six-digit time-based one-time password (TOTP) from the authenticator app. WireGuard authenticates the peer key; the HotSpot login authorizes user traffic separately.
+设置完成后，在设备上启动 WireGuard。通过隧道打开 HotSpot 登录页面，输入 HotSpot 用户名以及身份验证器应用中的 6 位基于时间的一次性密码（TOTP）。WireGuard 验证对等端密钥；HotSpot 登录则单独授权用户流量。
 
-You should use an HTTPS login page for HotSpot and make sure the WireGuard peer can verify the login page certificate.
+应为 HotSpot 使用 HTTPS 登录页面，并确保 WireGuard 对等端能够验证该登录页面的证书。

@@ -1,0 +1,246 @@
+---
+title: "Nv2"
+description: "Nv2 是 MikroTik 专有的无线协议，在 PtMP 网络中利用 TDMA 实现高效的介质访问，同时支持 Atheros 802.11n 和传统设备，无需升级硬件。它具备动态速率选择、QoS、加密、RADIUS 认证和同步等功能，但与其他无线协议不兼容。"
+tags:
+  - 'nv2'
+  - 'tdma'
+  - 'qos'
+source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/nv2
+captured_at: '2026-12-12T06:33:11.813Z'
+translated_at: "2026-12-17T10:51:50.529Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "memory"
+---
+
+Nv2 是 MikroTik 开发的专有无线协议，用于 Atheros 802.11 无线芯片。它基于 TDMA（时分多址）媒体访问技术，与普通 802.11 设备所用的 CSMA（载波侦听多路访问）技术不同。TDMA 解决了隐藏节点问题并提升媒体利用率，从而带来更好的吞吐量和时延——在 PtMP 网络中尤为明显。
+
+Nv2 支持 Atheros 802.11n 芯片以及自 AR5212 起的旧款 802.11a/b/g 芯片，但不支持更早的 AR5211 和 AR5210 芯片。这意味着 11n 设备与旧款设备可以加入同一网络，部署 Nv2 无需升级硬件。
+
+Nv2 网络中的媒体访问由 Nv2 接入点（AP）控制。AP 将时间划分为固定大小的“周期”，再依据 AP 与客户端上的队列状态，把这些周期动态拆分为下行（AP 到客户端）与上行（客户端到 AP）两部分。上行时间再按各已连接客户端的带宽需求在其间分配。每个周期开始时，AP 广播调度信息，告知客户端何时发送以及可使用多长时间。
+
+为便于新客户端接入，Nv2 AP 会定期为“未指定”客户端分配上行时间。新客户端利用该时间间隔向 AP 发起注册。随后 AP 估算自身与客户端之间的传播延迟，并开始定期为该客户端调度上行时间，以完成注册并接收数据。
+
+Nv2 针对每个客户端动态选择速率，并对数据传输使用 ARQ，从而在 Nv2 链路上实现可靠通信。
+
+在 QoS 方面，Nv2 支持数量可变的优先级队列，并内置默认的 QoS 调度器。可通过基于防火墙规则的精细化 QoS 策略，或利用 VLAN 优先级或 MPLS EXP 位在网络中传播的优先级信息加以补充。
+
+Nv2 协议每个接口最多支持 511 个客户端。
+
+## Nv2 协议实现状态 {#nv2-protocol-implementation-status}
+
+Nv2 包含以下功能：
+
+| 功能 | 描述 |
+|---|---|
+| TDMA 介质访问 | 用于介质控制的时分多址 |
+| WDS 支持 | 兼容无线分布式系统 |
+| QoS 支持 | 数量可变的优先级队列 |
+| 数据加密 | 对传输的数据进行加密 |
+| RADIUS 认证 | 基于 RADIUS 的认证功能 |
+| 统计字段 | 可用的统计和报告字段 |
+| 固定下行模式 | 支持固定下行操作 |
+| 上行/下行比率 | 支持可配置的上行/下行比率 |
+| Nv2 AP 同步 | 对 AP 同步的实验性支持 |
+
+## 与其他无线协议的兼容性和共存 {#compatibility-and-coexistence-with-other-wireless-protocols}
+
+Nv2 协议与任何其他可用的无线协议或实现均不兼容，也不以这些协议或实现为基础，无论其基于 TDMA 还是其他类型。这意味着 **只有支持 Nv2 且已启用 Nv2 的设备才能加入 Nv2 网络**。
+
+普通 802.11 设备无法识别 Nv2 AP，也无法连接到 Nv2 AP。支持 Nv2 的 RouterOS 设备（即运行 RouterOS 5.0rc1 或更高版本）在执行 scan 命令时可以看到 Nv2 AP，但只有在配置正确时才能连接到 Nv2 AP。
+
+由于 Nv2 不使用 CSMA 技术，它可能会干扰同一信道上运行的其他网络。同样，其他网络也可能干扰 Nv2 网络，因为所有非 Nv2 信号都会被当作噪声。
+
+关于兼容性和共存的关键要点如下：
+
+* 只有 RouterOS 设备才能加入 Nv2 网络。
+* 扫描时，只有 RouterOS 设备能看到 Nv2 AP。
+* Nv2 网络会干扰同一信道上的其他网络。
+* Nv2 网络可能受到同一信道上任何其他网络的影响，无论该网络是否为 Nv2。
+* 启用 Nv2 的设备不会连接到任何其他基于 TDMA 的网络。
+
+## Nv2 与 Nstreme 和 802.11 的对比 {#how-nv2-compares-with-nstreme-and-80211}
+
+### Nv2 vs 802.11
+
+Nv2 与 802.11 的主要区别：
+
+* 介质访问由 AP 调度：这消除了隐藏节点问题，并允许实施集中式介质访问策略：AP 控制每个客户端使用的时间量，并可根据某种策略为客户端分配时间，而不是让每台设备争用介质访问。
+* 降低传播延迟开销：Nv2 中没有逐帧 ACK，这显著提高了吞吐量，尤其是在长距离链路上，数据帧和后续 ACK 帧的传播延迟会显著降低介质使用效率。
+* 降低每帧开销：Nv2 实现帧聚合与分片，以最大化分配到的介质使用率并降低每帧开销（帧间间隔、前导码）。
+
+### Nv2 与 Nstreme 的对比 {#nv2-vs-nstreme}
+
+Nv2 与 Nstreme 的主要区别：
+
+* 降低轮询开销：Nv2 AP 不再逐个轮询客户端，而是广播上行调度，为多个客户端分配时间；这可以视为“组轮询”，不会把时间浪费在逐个轮询单个客户端上，从而为实际数据传输留出更多时间。这可提升吞吐量，在 PtMP 配置中尤为明显。
+* 降低传播延迟开销：Nv2 无需逐个轮询客户端；因此可以根据到客户端的估计距离（传播延迟）创建上行调度，使介质的使用最为高效。这可提升吞吐量，在 PtMP 配置中尤为明显。
+* 对延迟的控制更强：更低的开销、可调的周期大小以及 QoS 特性，使网络中的延迟更易于控制。
+
+## Configuring Nv2
+
+**wireless-protocol** 设置用于控制选择并使用哪种无线协议。请注意，该设置的含义取决于接口角色（AP 或客户端），而接口角色由接口的 **mode** 设置决定。下表列出了 **wireless-protocol** 的可能取值及其含义。
+
+| 取值 | AP | 客户端 |
+| :-- | :-- | :-- |
+| unspecified | 根据旧的 **nstreme** 设置建立 nstreme 或 802.11 网络 | 根据旧的 **nstreme** 设置连接到 nstreme 或 802.11 网络 |
+| any | 与 **unspecified** 相同 | 扫描所有匹配的网络，无论采用何种协议，并使用所选网络的协议进行连接 |
+| 802.11 | 建立 802.11 网络 | 仅连接到 802.11 网络 |
+| nstreme | 建立 Nstreme 网络 | 仅连接到 Nstreme 网络 |
+| Nv2 | 建立 Nv2 网络 | 仅连接到 Nv2 网络 |
+| Nv2-nstreme-802.11 | 建立 Nv2 网络 | 扫描 Nv2 网络，若找到合适的网络则连接；否则扫描 Nstreme 网络，若找到合适的网络则连接；否则扫描 802.11 网络，若找到合适的网络则连接。 |
+| Nv2-nstreme | 建立 Nv2 网络 | 扫描 Nv2 网络，若找到合适的网络则连接；否则扫描 Nstreme 网络，若找到合适的网络则连接 |
+
+请注意，**wireless-protocol** 的取值 **Nv2-nstreme-802.11** 和 **Nv2-nstreme** **并不**指定某种混合或特殊类型的协议——这些取值旨在简化客户端配置，适用于客户端必须连接的网络协议可能发生变化的情况。使用这些取值有助于将网络迁移到 Nv2 协议。
+
+大多数 Nv2 设置仅对 Nv2 AP 有意义——Nv2 客户端会自动从 AP 适配必要的设置。以下设置与 Nv2 AP 相关：
+
+* **Nv2-queue-count** - 指定 Nv2 网络中使用的优先级队列数量。详情请参阅 [Nv2 网络中的 QoS](#qos-in-nv2-network)。
+* **Nv2-qos** - 控制帧到优先级队列的映射策略。详情请参阅 [Nv2 网络中的 QoS](#qos-in-nv2-network)。
+* **Nv2-cell-radius** - 指定 Nv2 网络中距最远客户端的距离，单位为 km。此设置会影响 AP 为客户端发起连接所分配的竞争时隙大小，也会影响用于估算与客户端之间距离的时隙大小。如果此设置过小，距离较远的客户端可能难以连接，和/或出现“ranging timeout”错误而断开连接。尽管正常运行时该设置的影响应可忽略不计，但为保持最高性能，建议非必要不要增大此设置，这样 AP 就不会预留实际上从未使用的时间，而是将其分配给实际的数据传输。
+* **tdma-period-size** - 指定 Nv2 AP 用于媒体接入调度的周期大小，单位为 ms。较短的周期有可能降低延迟（因为 AP 可以更早地为客户端分配时间），但会增加协议开销，从而降低吞吐量。另一方面，增大周期会提高吞吐量，但也会增加延迟。对于特别长的链路，可能需要增大此值才能获得可接受的吞吐量。可能需要这样做，是因为下行（从 AP 到客户端）与上行（从客户端到 AP）数据之间存在“传播间隙”，在此期间没有数据传输。该间隙是必要的，因为客户端必须收到来自 AP 的最后一帧；这发生在 AP 发送后的传播延迟之后，只有到那时客户端才能发送。因此，来自客户端的帧会在客户端发送后的传播延迟之后到达 AP（所以该间隙为传播延迟的两倍）。距离越长，每个周期中所需的传播间隙就越大。如果传播间隙占周期的很大一部分，实际吞吐量可能变得不可接受，此时应以增加延迟为代价增大周期大小。基本上，必须谨慎选择此设置的值，以最大化吞吐量，同时将延迟保持在可接受的水平。
+* **Nv2-mode** - 指定使用动态或固定的下行/上行比例。默认值为“dynamic-downlink”。
+
+“sync-master” - 作用等同于 nv2-mode=fixed-downlink（因此使用 nv2-downlink-ratio），但允许从设备同步到此主设备；“sync-slave” - 尝试同步到主设备（或已同步的从设备），并根据主设备调整 period-size 和下行比例设置。
+
+* **Nv2-downlink-ratio** - 指定 Nv2 下行比例。上行比例根据 downlink-ratio 值自动计算。使用 dynamic-downlink 模式时，链路完全饱和时也会使用 downlink-ratio。最小值为 20，最大值为 80。默认值为 50。
+
+以下设置对 Nv2 AP 和 Nv2 客户端均很重要：
+
+* **Nv2-security**：指定 Nv2 安全模式，详情请参阅 [Nv2 网络中的安全](#security-in-nv2-network)。
+* **Nv2-preshared-key**：指定要使用的预共享密钥，详情请参阅 [Nv2 网络中的安全](#security-in-nv2-network)。
+* **nv2-sync-secret**：指定用于 Nv2 同步的密钥。Master 和 Slave 设备上的密钥应一致，以建立同步状态。
+
+## 迁移到 Nv2 {#migrating-to-nv2}
+
+使用 **wireless-protocol** 设置可使现有网络中 Nv2 协议的迁移或评估变得非常简单，并尽可能减少停机时间。推荐步骤如下：
+
+* 将 AP 升级到支持 Nv2 的版本，但暂时不要在 AP 上启用 Nv2。
+* 将客户端升级到支持 Nv2 的版本。
+* 将所有客户端配置为 **wireless-protocol=Nv2-nstreme-802.11**。客户端仍会使用之前所用的协议连接到 AP，因为 AP 尚未切换到 Nv2。
+* 在 AP 上配置与 Nv2 相关的设置。
+* 如果需要使用数据加密和安全认证，请在 AP 和客户端上配置与 Nv2 安全相关的设置（请参阅 [Nv2 网络中的安全](#security-in-nv2-network)）。
+* 在 AP 上设置 **wireless-protocol=Nv2**。这会使 AP 切换到 Nv2 协议。客户端现在应使用 Nv2 协议连接。
+* 如果遇到问题，只需将其改回 AP 之前使用的协议，即可轻松切换回原协议。
+* 微调与 Nv2 相关的设置，以获得可接受的延迟和吞吐量。
+* 实施 QoS 策略以获得最佳性能。
+
+基本故障排查指南：
+
+* 客户端连接困难，或因 “ranging timeout” 错误而断开连接：检查 **Nv2-cell-radius** 设置是否配置得当。
+* 长距离链路信号和速率正常，吞吐量却意外偏低：尝试增大 **tdma-period-size** 设置。
+
+## Nv2 AP Synchronization
+
+该功能可减少相互之间的干扰，使同一地点上的多个 MikroTik Nv2 AP 更好地共存。该功能会同步同一频率上各 AP 的发送/接收时间窗口，从而使所有已同步的 MikroTik Nv2 AP 在同一时间发送/接收。这样，同一地点上的多个 AP 便可复用同一无线频率，为频率规划提供更大的灵活性。
+
+要进行 Nv2 同步设置：
+
+* 进行 Nv2 同步时，应选择一个 Master Nv2 AP，并在指定 "nv2-mode=sync-master" 的同时指定 "nv2-sync-secret"。
+* 对于 Nv2 Slave AP，应使用与 Master AP 相同的无线频率，并指定 "nv2-mode=sync-slave"，且 "nv2-sync-secret" 与 Master AP 配置中的相同。
+* 启用 Master AP 后，Slave AP 将尝试通过指定的 "nv2-sync-secret" 匹配并搜索 Master AP。
+* 找到 Master AP 后，Slave AP 会计算到 Master AP 的距离，因为 Master AP 可能并不在同一位置。
+* 随后 Slave AP 开始作为 AP 运行，并从已同步的 Master AP 调整周期大小和下行链路比例。
+* 此外，Slave AP 开始工作后，其他 Slave AP 可以使用该 Slave AP 进行同步。
+* Slave AP 会定期侦听 Master AP，检查 "nv2-sync-secret" 是否仍然匹配，并再次调整参数。如果禁用/启用 Master AP 接口，所有 Slave 也会被禁用，并从头开始同步过程。
+* 如果 Master AP 停止工作，Slave AP 也会停止工作，因为它们没有同步信息。
+
+### 配置示例 {#configuration-example}
+
+Master AP:
+
+```
+ /interface/wireless/set wlan1 mode=ap-bridge ssid=Sector1 frequency=5220 nv2-mode=sync-master nv2-preshared-key=clients1 nv2-sync-secret=Tower1
+```
+
+Slave AP:
+
+```
+ /interface/wireless/set wlan1 mode=ap-bridge ssid=Sector2 frequency=5220 nv2-mode=sync-slave nv2-preshared-key=clients2 nv2-sync-secret=Tower1
+```
+
+从 AP 上的监控接口：
+
+```
+[admin@SlaveAP] /interface/wireless> monitor wlan1
+                   status: running-ap
+                  channel: 5220/20/an
+        wireless-protocol: nv2
+              noise-floor: -110dBm
+       registered-clients: 1
+    authenticated-clients: 1
+           nv2-sync-state: synced
+          nv2-sync-master: 4C:5E:0C:57:84:38
+        nv2-sync-distance: 1
+     nv2-sync-period-size: 2
+  nv2-sync-downlink-ratio: 50
+```
+
+主 AP 上的调试日志：
+
+```
+ 09:22:08 wireless,debug wlan1: 4C:5E:0C:57:85:BE attempts to sync
+```
+
+从属 AP 上的调试日志：
+
+```
+09:22:08 wireless,debug wlan1: attempting to sync to 4C:5E:0C:57:84:38 
+09:22:09 wireless,debug wlan1: synced to 4C:5E:0C:57:84:38 
+```
+
+## Nv2 网络中的 QoS {#qos-in-nv2-network}
+
+Nv2 中的 QoS 通过可变数量的优先级队列实现。队列是否参与传输依据 802.1D-2004 推荐的规则判断：仅当所有更高优先级的队列为空时，才考虑该队列。实际效果是，首先发送高优先级队列中的所有帧，然后才考虑下一个队列。因此，设计 QoS 策略时必须谨慎，避免高优先级队列导致低优先级队列长期得不到传输机会。
+
+Nv2 网络中的 QoS 策略由 AP 控制，客户端从 AP 沿用该策略。在 AP 上，QoS 策略通过 **Nv2-queue-count** 和 **Nv2-qos** 参数配置。**Nv2-queue-count** 参数指定所使用的优先级队列数量。帧到队列的映射由 **Nv2-qos** 参数控制。
+
+### Nv2-qos=default
+
+在此模式下，出站帧首先由内置 QoS 策略算法检查，该算法根据数据包类型和大小选择队列。如果内置规则不匹配，则根据帧优先级字段选择队列，与 **Nv2-qos=frame-priority** 模式相同。
+
+### Nv2-qos=frame-priority
+
+在此模式下，QoS 队列根据帧优先级字段选择。请注意，帧优先级字段并不是报头中的某个字段，因此仅在数据包由给定设备处理期间有效。帧优先级字段必须由防火墙规则显式设置，或由帧转发过程根据入站优先级隐式设置，例如根据 MPLS EXP 位设置。有关帧优先级字段的更多信息，请参阅：
+
+* [EXP bit and MPLS Queuing](/docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing)
+* [WMM and VLAN priority](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)
+
+队列根据帧优先级选择，映射遵循 802.1D 建议的用户优先级到流量类别映射。映射取决于可用队列数（**Nv2-queue-count** 参数）。例如，如果队列数为 4，则映射如下（请注意此映射与 WMM 所用映射的相似之处）：
+
+* 优先级 0,3 -> 队列 0。
+* 优先级 1,2 -> 队列 1。
+* 优先级 4,5 -> 队列 2。
+* 优先级 6,7 -> 队列 3。
+
+如果队列数为 2（默认），则映射如下：
+
+* 优先级 0、1、2、3 -> 队列 0。
+* 优先级 4、5、6、7 -> 队列 1。
+
+如果队列数为 8（最大可能值），则映射如下：
+
+* 优先级 1 -> 队列 0。
+* 优先级 2 -> 队列 1。
+* 优先级 0 -> 队列 2。
+* 优先级 3 -> 队列 3。
+* 优先级 4 -> 队列 4。
+* 优先级 5 -> 队列 5。
+* 优先级 6 -> 队列 6。
+* 优先级 7 -> 队列 7。
+
+关于其他映射、这些映射的理由以及推荐做法，请参阅 802.1D-2004。
+
+## Nv2 网络中的安全性 {#security-in-nv2-network}
+
+Nv2 的安全性实现具有以下特性：
+
+* 使用 AES-CCM 与 128 位密钥的硬件加速数据加密。
+* 用于密钥管理的 4 次握手（类似 802.11i）。
+* 预共享密钥认证方式（类似 802.11i）。
+* 定期更新组密钥（用于广播和组播数据）。
+
+Nv2 属于专有协议，不使用 802.11 的安全机制，因此安全配置方式有所不同。使用 Nv2 协议的接口会忽略 **security-profile** 设置，安全改由以下接口设置来配置：
+
+* **Nv2-security** - 该设置用于启用/禁用 Nv2 网络中的安全功能。请注意，当 AP 上启用了安全功能时，它不会接受已禁用安全功能的客户端。同样，已启用安全功能的客户端也不会连接到不安全的 AP。
+* **Nv2-preshared-key** - 用于认证的预共享密钥。数据加密密钥在 4-way handshake 期间由预共享密钥派生。两 台设备要建立连接，预共享密钥必须相同。如果预共享密钥不同，连接将会超时，因为对端无法正确解析密钥交换消息。

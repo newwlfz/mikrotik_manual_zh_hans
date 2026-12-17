@@ -1,13 +1,13 @@
 ---
 title: "IPsec"
-description: 'This section covers IPsec examples and integrations. Use it to configure IKEv2, pre-shared-key and post-quantum key workflows, and third-party VPN connectivity.'
+description: "本节介绍 IPsec 示例与集成。可用于配置 IKEv2、预共享密钥和后量子密钥工作流程，以及第三方 VPN 连接。"
 tags:
   - 'ipsec'
   - 'ike'
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/ipsec
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T10:10:18.654Z"
+translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -1277,29 +1277,29 @@ set [find name="user1"] attributes=Framed-IP-Address:192.168.77.100 shared-users
 
 #####（可选）计费配置
 
-To keep track of every user's uptime, download and upload statistics, RADIUS accounting can be used. By default RADIUS accounting is already enabled for IPsec, but you should configure the Interim Update timer that sends statistics to the RADIUS server regularly. If the router handles many simultaneous sessions, increase the update timer to avoid CPU usage.
+要跟踪每个用户的上线时长以及下载、上传统计，可使用 RADIUS accounting。默认情况下，IPsec 已启用 RADIUS accounting，但应配置 Interim Update 计时器，以便定期向 RADIUS 服务器发送统计数据。如果路由器同时处理大量会话，请增大该计时器，以避免 CPU 占用过高。
 
 ```ros
 /ip/ipsec/settings
 set interim-update=1m
 ```
 
-### Basic L2TP/IPsec setup
+### L2TP/IPsec 基本设置 {#basic-l2tpipsec-setup}
 
-This example demonstrates how to easily set up an L2TP/IPsec server on RouterOS for road warrior connections (works with Windows, Android, iOS, macOS, and other vendor L2TP/IPsec implementations).
+本示例演示如何在 RouterOS 上轻松搭建用于漫游客户端（road warrior）连接的 L2TP/IPsec 服务器（适用于 Windows、Android、iOS、macOS 以及其他厂商的 L2TP/IPsec 实现）。
 
-#### RouterOS server configuration {#routeros-server-configuration-2}
+#### RouterOS 服务器配置 {#routeros-server-configuration-2}
 
-The first step is to enable the L2TP server:
+第一步是启用 L2TP 服务器：
 
 ```ros
 /interface/l2tp-server/server
 set enabled=yes use-ipsec=required ipsec-secret=mySecret default-profile=default
 ```
 
-use-ipsec is set to **required** to ensure that only IPsec encapsulated L2TP connections are accepted.
+将 `use-ipsec` 设置为 **required**，以确保仅接受经 IPsec 封装的 L2TP 连接。
 
-This enables an L2TP server and creates a dynamic IPsec peer with a specified secret.
+这将启用 L2TP 服务器，并使用指定的密钥创建动态 IPsec 对等体。
 
 ```ros
 [admin@MikroTik] /ip/ipsec/peer> print 
@@ -1311,10 +1311,10 @@ dh-group=modp1024 lifetime=1d dpd-interval=2m dpd-maximum-failures=5
 ```
 
 :::warning
-Care must be taken if a static IPsec peer configuration exists.
+如果存在静态 IPsec 对等体配置，必须谨慎操作。
 :::
 
-The next step is to create a VPN pool and add some users.
+下一步是创建 VPN 地址池并添加一些用户。
 
 ```ros
 /ip/pool/add name=vpn-pool range=192.168.99.2-192.168.99.100
@@ -1327,11 +1327,11 @@ add name=user1 password=123
 add name=user2 password=234
 ```
 
-Now the router is ready to accept L2TP/IPsec client connections.
+现在路由器已准备好接受 L2TP/IPsec 客户端连接。
 
-#### RouterOS client configuration {#routeros-client-configuration-1}
+#### RouterOS 客户端配置 {#routeros-client-configuration-1}
 
-For RouterOS to work as an L2TP/IPsec client, it is as simple as adding a new L2TP client.
+要让 RouterOS 作为 L2TP/IPsec 客户端工作，只需添加一个新的 L2TP 客户端即可。
 
 ```ros
 /interface/l2tp-client
@@ -1339,24 +1339,24 @@ add connect-to=1.1.1.1 disabled=no ipsec-secret=mySecret name=l2tp-out1 \
 password=123 use-ipsec=yes user=user1
 ```
 
-This automatically creates dynamic IPsec peer and policy configurations.
+这会自动创建动态 IPsec 对等体和策略配置。
 
-### Route-based IPsec with XFRM interfaces
+### 使用 XFRM 接口的基于路由的 IPsec {#route-based-ipsec-with-xfrm-interfaces}
 
-Policy-based IPsec selects traffic by the source and destination addresses in the policy. An XFRM interface adds a route-based mode: the IPsec policy group is bound to a virtual interface, and traffic is routed into that interface instead of being matched only by the policy selectors. This makes it possible to run dynamic routing protocols over the tunnel and to use the routing table to decide which traffic enters the tunnel.
+基于策略的 IPsec 通过策略中的源地址和目的地址来选择流量。XFRM 接口则增加了基于路由的模式：IPsec 策略组绑定到虚拟接口，流量被路由到该接口，而不再仅由策略选择器匹配。这样便可以在隧道上运行动态路由协议，并使用路由表决定哪些流量进入隧道。
 
-The XFRM interface is the tunnel endpoint for the policies in its group; configure it with [`/interface/xfrm`](/docs/cli-reference/interface/xfrm). It behaves like a regular interface: it has an IP address, a maximum transmission unit, and a running state. The running flag appears when an IPsec SA that uses the interface is established.
+XFRM 接口是其所属策略组中各策略的隧道端点；使用 [`/interface/xfrm`](/docs/cli-reference/interface/xfrm) 进行配置。它的行为与普通接口相同：具有 IP 地址、最大传输单元和运行状态。当使用该接口的 IPsec SA 建立后，会出现 running 标志。
 
-Consider the setup where two routers are connected over an IPsec tunnel. R1 uses underlay address 203.0.113.1, LAN 192.168.51.0/28, and XFRM address 192.168.50.1/24. R2 uses underlay address 203.0.113.2, LAN 192.168.52.0/28, and XFRM address 192.168.50.2/24. R1 initiates the connection, R2 is the responder. Replace the addresses and the pre-shared key with your own values.
+考虑以下场景：两台路由器通过 IPsec 隧道连接。R1 的 underlay 地址为 203.0.113.1，LAN 为 192.168.51.0/28，XFRM 地址为 192.168.50.1/24。R2 的 underlay 地址为 203.0.113.2，LAN 为 192.168.52.0/28，XFRM 地址为 192.168.50.2/24。R1 发起连接，R2 为响应方。请将地址和预共享密钥替换为您自己的值。
 
-#### Use cases
+#### 使用场景 {#use-cases}
 
-- Dynamic routing over IPsec: a branch office has several LANs and gains new subnets over time. With policy-based IPsec, every local and remote subnet pair needs its own policy. With an XFRM interface, the branch runs OSPF over the tunnel and routes the head office networks through `xfrm1`; new subnets are advertised and reachable without adding IPsec policies.
-- Multi-WAN and policy routing: because the tunnel is a route, selected traffic can be steered into `xfrm1` with routing marks or a VRF, and the tunnel can fail over between WAN links without changing the IPsec policy.
+- 通过 IPsec 进行动态路由：分支机构有多个 LAN，并且会随时间新增子网。使用基于策略的 IPsec 时，每个本地和远程子网对都需要有自己的策略。使用 XFRM 接口时，分支机构通过隧道运行 OSPF，并通过 `xfrm1` 路由总部网络；无需添加 IPsec 策略，新子网也会被通告并保持可达。
+- 多 WAN 与策略路由：由于隧道是一条路由，可以使用路由标记或 VRF 将选定流量引导到 `xfrm1`，并且隧道可以在 WAN 链路之间进行故障切换，而无需更改 IPsec 策略。
 
 #### R1 configuration
 
-Start by creating the local bridge, the XFRM interface, and their IP addresses:
+首先创建本地网桥、XFRM 接口及其 IP 地址：
 
 ```ros
 /interface/bridge
@@ -1368,7 +1368,7 @@ add address=192.168.51.1/28 interface=lan
 add address=192.168.50.1/24 interface=xfrm1
 ```
 
-Create the Phase 1 profile and Phase 2 proposal entries. These parameters must match on both routers:
+创建 Phase 1 配置文件和 Phase 2 提议条目。这些参数在两台路由器上必须一致：
 
 ```ros
 /ip/ipsec/profile
@@ -1377,14 +1377,14 @@ add name=xfrm-example hash-algorithm=sha256 enc-algorithm=aes-256 dh-group=modp2
 add name=xfrm-example auth-algorithms=sha256 enc-algorithms=aes-256-cbc pfs-group=none
 ```
 
-Create a dedicated policy group and bind it to the XFRM interface. A dedicated group keeps these policies separate from other IPsec policies on the router:
+创建专用策略组，并将其绑定到 XFRM 接口。专用组可将这些策略与路由器上的其他 IPsec 策略隔离开：
 
 ```ros
 /ip/ipsec/policy/group
 add name=xfrm1-group interface=xfrm1
 ```
 
-Configure the peer and identity. The identity must use the same policy group as its `policy-template-group`:
+配置对端和身份。身份必须使用与其 `policy-template-group` 相同的策略组：
 
 ```ros
 /ip/ipsec/peer
@@ -1393,7 +1393,7 @@ add name=xfrm-example address=203.0.113.2/32 local-address=203.0.113.1 exchange-
 add peer=xfrm-example auth-method=pre-shared-key secret=example-secret generate-policy=port-strict policy-template-group=xfrm1-group
 ```
 
-Add the policy for the LAN-to-LAN traffic and route the remote LAN through the interface:
+为 LAN-to-LAN 流量添加策略，并通过该接口路由远程 LAN：
 
 ```ros
 /ip/ipsec/policy
@@ -1404,7 +1404,7 @@ add dst-address=192.168.52.0/28 gateway=xfrm1
 
 #### R2 configuration
 
-The configuration on R2 mirrors R1. Create the bridge, the XFRM interface, and their IP addresses:
+R2 上的配置与 R1 相同。创建网桥、XFRM 接口及其 IP 地址：
 
 ```ros
 /interface/bridge
@@ -1416,7 +1416,7 @@ add address=192.168.52.1/28 interface=lan
 add address=192.168.50.2/24 interface=xfrm1
 ```
 
-Create the same profile and proposal:
+创建相同的 profile 和 proposal：
 
 ```ros
 /ip/ipsec/profile
@@ -1425,7 +1425,7 @@ add name=xfrm-example hash-algorithm=sha256 enc-algorithm=aes-256 dh-group=modp2
 add name=xfrm-example auth-algorithms=sha256 enc-algorithms=aes-256-cbc pfs-group=none
 ```
 
-Create the policy group, the peer, and the identity:
+创建 policy group、peer 和 identity：
 
 ```ros
 /ip/ipsec/policy/group
@@ -1436,7 +1436,7 @@ add name=xfrm-example address=203.0.113.1/32 local-address=203.0.113.2 exchange-
 add peer=xfrm-example auth-method=pre-shared-key secret=example-secret generate-policy=port-strict policy-template-group=xfrm1-group
 ```
 
-Add the policy and the route:
+添加 policy 和 route：
 
 ```ros
 /ip/ipsec/policy
@@ -1445,24 +1445,24 @@ add peer=xfrm-example group=xfrm1-group tunnel=yes src-address=192.168.52.0/28 d
 add dst-address=192.168.51.0/28 gateway=xfrm1
 ```
 
-#### Verification
+#### 验证 {#verification}
 
-Check that the XFRM interface is running:
+检查 XFRM 接口是否正在运行：
 
 ```ros
 /interface/xfrm/print
 ```
 
-The `R` flag appears after the IPsec SA is established. Before that, an IP address assigned to the interface is shown as invalid.
+`R` 标志在 IPsec SA 建立后出现。在此之前，分配给该接口的 IP 地址会显示为无效。
 
-Check the policy and the active peer:
+检查策略和活动对端：
 
 ```ros
 /ip/ipsec/policy/print detail
 /ip/ipsec/active-peers/print detail
 ```
 
-The active policy shows `active-interface=xfrm1` and `ph2-state=established`. Test the tunnel by pinging the remote LAN:
+活动策略显示 `active-interface=xfrm1` 和 `ph2-state=established`。通过 ping 远程 LAN 测试隧道：
 
 ```ros
 /ping 192.168.52.1 src-address=192.168.51.1
@@ -1470,13 +1470,13 @@ The active policy shows `active-interface=xfrm1` and `ph2-state=established`. Te
 
 #### MTU
 
-The `mtu` property sets the Layer 3 MTU of the XFRM interface. The default is `1400` bytes, which leaves room for the ESP overhead. The read-only `actual-mtu` property reports the value in use. A change to `mtu` takes effect immediately. Verify the effective value with `/interface print detail`; if `actual-mtu` does not match the configured value, set `mtu` again.
+`mtu` 属性用于设置 XFRM 接口的三层 MTU。默认值为 `1400` 字节，为 ESP 开销留出空间。只读属性 `actual-mtu` 报告当前使用的值。对 `mtu` 的更改会立即生效。使用 `/interface print detail` 验证实际生效的值；如果 `actual-mtu` 与配置的值不匹配，请重新设置 `mtu`。
 
 #### OSPF over XFRM
 
-OSPF can run over the XFRM interface. The IPsec policy must match the OSPF traffic, including multicast hellos, so replace the LAN-to-LAN policy with a catch-all policy in the XFRM group. Both routers must also use the same effective MTU; an MTU mismatch leaves the OSPF neighbor in `ExStart`.
+OSPF 可以在 XFRM 接口上运行。IPsec 策略必须匹配 OSPF 流量（包括组播 hello 报文），因此请在 XFRM 组中将 LAN-to-LAN 策略替换为全匹配策略。两台路由器还必须使用相同的有效 MTU；MTU 不匹配会使 OSPF 邻居停留在 `ExStart` 状态。
 
-On R1, replace the policy and add the OSPF configuration:
+在 R1 上，替换策略并添加 OSPF 配置：
 
 ```ros
 /ip/ipsec/policy
@@ -1492,7 +1492,7 @@ add interfaces=xfrm1 area=backbone type=ptp
 add networks=192.168.51.0/28 area=backbone
 ```
 
-On R2, use the same configuration with the R2 router ID and LAN network:
+在 R2 上，使用相同配置，并将路由器 ID 和 LAN 网络改为 R2 的：
 
 ```ros
 /ip/ipsec/policy
@@ -1508,25 +1508,25 @@ add interfaces=xfrm1 area=backbone type=ptp
 add networks=192.168.52.0/28 area=backbone
 ```
 
-Check the neighbor state:
+检查邻居状态：
 
 ```ros
 /routing/ospf/neighbor/print
 ```
 
 :::warning
-The XFRM interface must be running before traffic can pass through it. If the interface does not come up after the SA is established, re-create the interface or reboot the router.
+XFRM 接口必须处于运行状态，流量才能通过它。如果 SA 建立后接口仍未启动，请重新创建接口或重启路由器。
 :::
 
 :::info
-A policy group can be bound to only one XFRM interface. When you use a dedicated group, set the identity's `policy-template-group` to that group so the Phase 2 SA is created for the policy in the group.
+一个策略组只能绑定到一个 XFRM 接口。使用专用组时，将 identity 的 `policy-template-group` 设置为该组，以便为该组中的策略创建 Phase 2 SA。
 
-The example uses a pre-shared key. Use certificate authentication in production.
+示例使用预共享密钥。生产环境请使用证书认证。
 :::
 
 ### Troubleshooting/FAQ
 
-#### Phase 1 Failed to get a valid proposal
+#### 阶段 1 无法获取有效的提议 {#phase-1-failed-to-get-a-valid-proposal}
 
 ```ros
 [admin@MikroTik] /log> print
@@ -1538,7 +1538,7 @@ The example uses a pre-shared key. Use certificate authentication in production.
 (..)
 ```
 
-Peers are unable to negotiate encryption parameters causing the connection to drop. To solve this issue, enable IPSec debug logs and find out which parameters are proposed by the remote peer, and adjust the configuration accordingly.
+对等体无法协商加密参数，导致连接断开。要解决此问题，请启用 IPsec 调试日志，查明远端对等体提议了哪些参数，并相应调整配置。
 
 ```ros
 [admin@MikroTik] /system/logging> add topics=ipsec,!debug
@@ -1560,44 +1560,44 @@ Peers are unable to negotiate encryption parameters causing the connection to dr
 (..)
 ```
 
-In this example, the remote end requires SHA1 to be used as a hash algorithm, but MD5 is configured on the local router. The Setting before the colon symbol (:) is configured on the local side, the parameter after the colon symbol (:) is configured on the remote side.
+在本示例中，远端要求使用 SHA1 作为哈希算法，但本地路由器上配置的是 MD5。冒号（:）之前的设置项在本地侧配置，冒号（:）之后的参数在远端侧配置。
 
-#### "phase1 negotiation failed due to time up" what does it mean?
+#### “phase1 negotiation failed due to time up” 是什么意思？ {#phase1-negotiation-failed-due-to-time-up-what-does-it-mean}
 
-Communication problems exist between the peers. Possible causes include - misconfigured Phase 1 IP addresses; firewall blocking UDP ports 500 and 4500; NAT between peers not properly translating IPsec negotiation packets. This error message can also appear when a local-address parameter is not used properly.
+对等体之间存在通信问题。可能的原因包括：Phase 1 IP 地址配置错误；防火墙阻止 UDP 端口 500 和 4500；对等体之间的 NAT 未正确转换 IPsec 协商数据包。当 local-address 参数未正确使用时，也可能出现此错误消息。
 
-#### Random packet drops or connections over the tunnel are very slow, enabling packet sniffer/torch fixes the problem?
+#### 隧道上出现随机丢包或连接非常缓慢，启用数据包嗅探器/Torch 后问题就解决了？ {#random-packet-drops-or-connections-over-the-tunnel-are-very-slow-enabling-packet-sniffertorch-fixes-the-problem}
 
-The problem is that before encapsulation packets are sent to Fasttrack/FastPath, thus bypassing IPsec policy checking. The solution is to exclude traffic that needs to be encapsulated/decapsulated from Fasttrack.
+问题在于，数据包在封装前会被发送到 Fasttrack/FastPath，从而绕过 IPsec 策略检查。解决方法是将需要封装/解封装的数据流量从 Fasttrack 中排除。
 
-#### How to enable ike2?
+#### 如何启用 ike2？ {#how-to-enable-ike2}
 
-To enable ike2 for basic configuration, change exchange-mode in peer settings to ike2.
+要在基本配置中启用 ike2，请在 peer 设置中将 exchange-mode 改为 ike2。
 
-#### fatal NO-PROPOSAL-CHOSEN notify message?
+#### fatal NO-PROPOSAL-CHOSEN notify 消息？ {#fatal-no-proposal-chosen-notify-message}
 
-Remote peer sent a notify that it cannot accept proposed algorithms, to find the exact cause of the problem, look at remote peer's debug logs or configuration and verify that both client and server have the same set of algorithms.
+远程对端发送了一条 notify，表示其无法接受所提议的算法。要查明问题的确切原因，请查看远程对端的调试日志或配置，并确认客户端和服务器使用相同的算法集合。
 
-#### I can ping only in one direction?
+#### 我只能单向 ping 通？ {#i-can-ping-only-in-one-direction}
 
-A typical problem in such cases is a strict firewall: firewall rules allow the creation of new connections only in one direction. The solution is to recheck firewall rules, or explicitly accept all traffic that should be encapsulated/decapsulated.
+此类情况下的典型问题是防火墙规则过于严格：防火墙规则只允许在一个方向上建立新连接。解决方法是重新检查防火墙规则，或显式接受所有需要封装/解封装的流量。
 
-#### Can I allow only encrypted traffic?
+#### 能否仅允许加密流量？ {#can-i-allow-only-encrypted-traffic}
 
-Yes, you can, see "Allow only IPsec encapsulated traffic" examples.
+可以，请参阅“仅允许 IPsec 封装的流量”示例。
 
-#### I enable IKEv2 REAUTH on StrongSwan and got the error 'initiator did not reauthenticate as requested'
+#### 在 StrongSwan 上启用 IKEv2 REAUTH 后出现错误 'initiator did not reauthenticate as requested' {#i-enable-ikev2-reauth-on-strongswan-and-got-the-error-initiator-did-not-reauthenticate-as-requested}
 
-RouterOS does not support rfc4478, reauth must be disabled on StrongSwan.
+RouterOS 不支持 rfc4478，必须在 StrongSwan 上禁用 reauth。
 
-#### XFRM interface does not come up
+#### XFRM 接口无法启动 {#xfrm-interface-does-not-come-up}
 
-The `R` flag appears only after an IPsec SA that uses the interface is established. If the SA is established but the interface stays down, re-create the interface or reboot the router. An IP address on the interface is shown as invalid until the interface is running.
+只有在使用该接口的 IPsec SA 建立之后，才会出现 `R` 标志。如果 SA 已建立但接口仍处于关闭状态，请重新创建接口或重启路由器。在接口正常运行之前，其上的 IP 地址会显示为无效。
 
-#### XFRM policy stays in no-phase2
+#### XFRM 策略停留在 no-phase2 状态 {#xfrm-policy-stays-in-no-phase2}
 
-Check that the policy group is bound to the XFRM interface, that the identity uses the same group as its `policy-template-group`, and that traffic is routed through the XFRM interface. If you use the default policy group, check that no other policy in that group overrides the traffic.
+请检查策略组是否已绑定到 XFRM 接口、identity 是否使用与其 `policy-template-group` 相同的组，以及流量是否通过 XFRM 接口路由。如果使用默认策略组，请检查该组中没有其他策略覆盖该流量。
 
-#### OSPF over XFRM stays in ExStart
+#### OSPF over XFRM 停留在 ExStart {#ospf-over-xfrm-stays-in-exstart}
 
-The XFRM interfaces on both sides must use the same effective MTU. Check `actual-mtu` with `/interface print detail` on both routers and set `mtu` again if the values differ. An MTU mismatch prevents the OSPF database description exchange from completing.
+两侧的 XFRM 接口必须使用相同的有效 MTU。在两台路由器上通过 `/interface print detail` 检查 `actual-mtu`，如果值不同，请重新设置 `mtu`。MTU 不匹配会导致 OSPF 数据库描述交换无法完成。
