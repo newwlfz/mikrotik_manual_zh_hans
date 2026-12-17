@@ -1,16 +1,17 @@
 ---
 sidebar_key: "bridging-and-switching"
-title: "Bridging and Switching"
+title: "桥接与交换"
 tags:
   - 'bridging'
   - 'stp'
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T17:41:13.860Z"
+translated_at: "2026-12-17T18:09:18.188Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "桥接与交换"
 ---
 
 ---
@@ -1493,7 +1494,7 @@ IPv6 为 DHCPv6 Relay 代理过程提供了更精细的方法和更大的灵活�
 
 RA guard 功能用于丢弃到达用户指定为不受信任的网桥端口且包含路由器通告（RA）消息的 IPv6 数据包，从而防止潜在的基于恶意 RA 消息的攻击或意外的网络配置错误。启用后，可将每个网桥端口设置为受信任或不受信任（默认情况下，所有网桥端口均设置为 RA 不受信任）。
 
-In this example, the gateway router is connected to ether1 of an access switch, and hosts are connected to ether2-ether4. Only ether1 is trusted. If a rogue router or an attacker on ether4 sends RAs, the switch drops them, and the hosts keep the gateway router as their IPv6 gateway:
+在此示例中，网关路由器连接到接入交换机的 ether1，主机连接到 ether2-ether4。仅 ether1 受信任。如果 ether4 上的恶意路由器或攻击者发送 RA，交换机会丢弃这些 RA，主机则仍将网关路由器作为其 IPv6 网关：
 
 ```mermaid
 graph TB
@@ -1503,7 +1504,7 @@ graph TB
     sw ---|"ether4, untrusted<br />RAs are dropped"| rogue["Rogue router<br />sends RAs"]
 ```
 
-Enable RA guard on the bridge and mark the uplink port to the gateway router as trusted:
+在网桥上启用 RA guard，并将通往网关路由器的上行链路端口标记为受信任：
 
 ```ros
 /interface/bridge/add name=bridge1 ra-guard=yes
@@ -1513,78 +1514,78 @@ Enable RA guard on the bridge and mark the uplink port to the gateway router as 
 /interface/bridge/port/add bridge=bridge1 interface=ether4
 ```
 
-### The Problem: Why is this needed?
+### 问题：为什么需要它？ {#the-problem-why-is-this-needed}
 
-In IPv6, devices use ICMPv6 to auto-configure themselves.
+在 IPv6 中，设备使用 ICMPv6 自动配置自身。
 
-Router Advertisements (Type 134): Routers broadcast these messages to tell hosts: "I am the gateway, and here is your network prefix."
+路由器通告（Router Advertisements，Type 134）：路由器广播这些消息，以告知主机：“我是网关，这是你的网络前缀。”
 
-The Threat: If a user accidentally connects a consumer router (like a home Wi-Fi router) or a malicious actor launches a tool (like `Rogue RA`) on an access port, that device will start broadcasting RAs.
+威胁：如果用户误接入消费级路由器（例如家用 Wi-Fi 路由器），或恶意攻击者在接入端口上运行工具（如 `Rogue RA`），该设备就会开始广播 RA。
 
-The Result: Other hosts on the network will auto-configure their IPv6 addresses based on the rogue device and set the rogue device as their default gateway. This causes a Man-in-the-Middle attack or a complete denial of service.
+结果：网络中的其他主机会依据该恶意设备自动配置自身的 IPv6 地址，并将该恶意设备设为默认网关。这将导致中间人攻击或完全的服务中断。
 
-### The Core Principle: "Trust vs. Untrust"
+### 核心原则：“信任”与“不信任” {#the-core-principle-trust-vs-untrust}
 
-The fundamental principle of IPv6 RA Guard is logically identical to DHCP Snooping in IPv4. It creates a security boundary within the Layer 2 switch infrastructure by categorizing switch ports into two roles:
+IPv6 RA Guard 的基本原理在逻辑上与 IPv4 中的 DHCP Snooping 完全相同。它通过将交换机端口划分为两类角色，在二层交换机基础设施中建立安全边界：
 
-- Trusted Ports: Ports connected to legitimate, authorized IPv6 routers. These ports are allowed to send Router Advertisement (RA) packets.
-- Untrusted Ports: Ports connected to end-user hosts. These ports are blocked from sending RA packets.
+- 受信任端口：连接到合法、经授权的 IPv6 路由器的端口。允许这些端口发送路由器通告（RA）数据包。
+- 不受信任端口：连接到终端用户主机的端口。阻止这些端口发送 RA 数据包。
 
-### Packet parsing process
+### 数据包解析过程 {#packet-parsing-process}
 
-For ports not configured as RA Trusted, the RA Guard parser traverses the extension header chain until it encounters a non-extension header. The parsing process and subsequent actions are governed by the following rules:
+对于未配置为 RA Trusted 的端口，RA Guard 解析器会遍历扩展头链，直到遇到非扩展头。解析过程及后续操作遵循以下规则：
 
-**Transport Layer Termination**: If the parser encounters a valid transport layer header—such as TCP, UDP, ESP, RSVP, or an encapsulated IPv4/IPv6 header—parsing terminates and the packet is forwarded (subject to standard bridge checks).
+**传输层终止**：如果解析器遇到有效的传输层头（例如 TCP、UDP、ESP、RSVP 或封装的 IPv4/IPv6 头），则解析终止，数据包会被转发（需经过标准网桥检查）。
 
-- Drop Conditions - The packet is discarded if:
+- 丢弃条件 - 数据包在以下情况下会被丢弃：
 
-1. It fails to contain a transport layer header.
-2. The final extension header in the chain does not specify NO\_NEXT\_HEADER (59) in its "Next Header" field.
-3. If the ICMP message type is found to be 134, the packet is dropped.
+1. 不包含传输层头。
+2. 链中的最后一个扩展头未在其“Next Header”字段中指定 NO\_NEXT\_HEADER（59）。
+3. 如果发现 ICMP 消息类型为 134，则丢弃数据包。
 
-- Fragmentation Handling: These parsing rules apply exclusively to the first fragment of fragmented IPv6 packets. Subsequent fragments are forwarded regardless of their content, as they do not contain the protocol headers necessary for RA identification.
+分片处理：这些解析规则仅适用于 IPv6 分片数据包的首个分片。后续分片无论内容如何都会被转发，因为它们不包含 RA 识别所需的协议头。
 
-## Bridge Firewall
+## 网桥防火墙 {#bridge-firewall}
 
 ---
 
-The bridge firewall implements packet filtering and thereby provides security functions that are used to manage data flow to, from, and through the bridge.
+网桥防火墙实现数据包过滤，从而提供安全功能，用于管理发往网桥、从网桥发出以及穿过网桥的数据流。
 
-[Packet flow diagram](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) shows how packets are processed through the router. Traffic between bridge ports passes only the bridge firewall, not the IP/IPv6 firewall. To filter it with `/ip/firewall/filter` rules too, set `use-ip-firewall=yes` in `/interface/bridge/settings` (see Bridge Settings). Packets that the switch chip forwards in hardware never reach the CPU, so neither firewall sees them (see Bridge Hardware Offloading).
+[数据包流图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros) 展示了数据包在路由器中的处理过程。网桥端口之间的流量只经过网桥防火墙，不经过 IP/IPv6 防火墙。若要同时使用 `/ip/firewall/filter` 规则过滤该流量，请在 `/interface/bridge/settings` 中设置 `use-ip-firewall=yes`（请参阅“网桥设置”）。交换机芯片通过硬件转发的数据包不会到达 CPU，因此两个防火墙都不会看到这些数据包（请参阅“网桥硬件卸载”）。
 
-There are two bridge firewall tables:
+网桥防火墙有两个表：
 
-- **filter** - bridge firewall with three predefined chains:
-  - **input** - filters packets, where the destination is the bridge (including those packets that will be routed, as they are destined to the bridge MAC address anyway).
-  - **output** - filters packets, which come from the bridge (including those packets that have been routed normally).
-  - **forward** - filters packets, which are to be bridged (note: this chain is not applied to the packets that should be routed through the router, just to those that are traversing between the ports of the same bridge).
-- **nat** - bridge network address translation provides ways for changing source/destination MAC addresses of the packets traversing a bridge. Has two built-in chains:
-  - **srcnat** - used for "hiding" a host or a network behind a different MAC address. This chain is applied to the packets leaving the router through a bridged interface.
-  - **dstnat** - used for redirecting some packets to other destinations.
+- **filter**：包含三个预定义链的网桥防火墙：
+  - **input**：过滤目的地址为网桥的数据包（包括将被路由的数据包，因为这些数据包的目的地址本来就是网桥的 MAC 地址）。
+  - **output**：过滤来自网桥的数据包（包括那些已经过正常路由的数据包）。
+  - **forward**：过滤将要经网桥转发的数据包（注意：该链不适用于应通过路由器路由的数据包，仅适用于在同一网桥的端口之间传输的数据包）。
+- **nat**：网桥网络地址转换，可用于更改经过网桥的数据包的源/目的 MAC 地址。包含两个内置链：
+  - **srcnat**：用于将主机或网络“隐藏”在不同的 MAC 地址之后。该链应用于通过桥接接口离开路由器的数据包。
+  - **dstnat**：用于将某些数据包重定向到其他目的地。
 
-You can put packet marks in the bridge firewall (filter and NAT), which are the same as the packet marks in the IP firewall configured by `'/ip/firewall/mangle'`. In this way, packet marks put by the bridge firewall can be used in the 'IP firewall', and vice versa.
+可以在网桥防火墙（filter 和 NAT）中设置数据包标记，这些标记与通过 `'/ip/firewall/mangle'` 配置的 IP 防火墙中的数据包标记相同。这样，网桥防火墙设置的数据包标记就可以在“IP 防火墙”中使用，反之亦然。
 
 Footnotes:
 
-- STP matchers are only valid if the destination MAC address is `01:80:C2:00:00:00/FF:FF:FF:FF:FF:FF` (Bridge Group address), also STP should be enabled.
+- STP 匹配器仅在目的 MAC 地址为 `01:80:C2:00:00:00/FF:FF:FF:FF:FF:FF`（网桥组地址）时有效，同时应启用 STP。
 
-- ARP matchers are only valid if mac-protocol is `arp` or `rarp`.
+- ARP 匹配器仅在 mac-protocol 为 `arp` 或 `rarp` 时有效。
 
-- VLAN matchers are only valid for `0x8100` or `0x88a8` ethernet protocols.
+- VLAN 匹配器仅对 `0x8100` 或 `0x88a8` 以太网协议有效。
 
-- IP or IPv6 related matchers are only valid if mac-protocol is either set to `ip` or `ipv6`.
+- IP 或 IPv6 相关匹配器仅在 mac-protocol 设置为 `ip` 或 `ipv6` 时有效。
 
-- 802.3 matchers are only consulted if the actual frame is compliant with IEEE 802.2 and IEEE 802.3 standards. These matchers are ignored for other packets.
+- 仅当实际帧符合 IEEE 802.2 和 IEEE 802.3 标准时，才会使用 802.3 匹配器。其他数据包会忽略这些匹配器。
 
-### Bridge Packet Filter
+### 网桥数据包过滤 {#bridge-packet-filter}
 
-This section describes specific bridge filter options.
+本节介绍网桥过滤器的特定选项。
 
 ### Bridge NAT
 
-This section describes specific bridge NAT options.
+本节介绍网桥 NAT 的特定选项。
 
-## See also
+## 另请参阅 {#see-also}
 
 ---
 

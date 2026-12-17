@@ -1,64 +1,58 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T174114Z-16e36d",
- "started_at": "2026-12-17T17:41:14.609Z",
- "started_ms": 1797529274609,
+ "run_id": "20261217T180919Z-69a970",
+ "started_at": "2026-12-17T18:09:19.133Z",
+ "started_ms": 1797530959133,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797530774609,
- "deadline": "2026-12-17T18:06:14.609Z",
+ "deadline_ms": 1797532459133,
+ "deadline": "2026-12-17T18:34:19.133Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T18:05:15.174Z",
- "stopped_ms": 1797530715174,
- "elapsed_ms": 1440565,
- "headroom_ms": 59435,
+ "finished_at": "2026-12-17T18:33:34.075Z",
+ "stopped_ms": 1797532414075,
+ "elapsed_ms": 1454942,
+ "headroom_ms": 45058,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/cmr/device/upgrade.md",
-  "page_index": 26
+  "file_rel": "cli-reference/cmr/wifi/radio.md",
+  "page_index": 20
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/certificate/scep-server/ra/renew.md",
-  "docs/cli-reference/certificate/scep-server/ra.md",
-  "docs/cli-reference/certificate/scep-server/requests.md",
-  "docs/cli-reference/certificate/scep-server.md",
-  "docs/cli-reference/certificate/settings.md",
-  "docs/cli-reference/certificate/sign-certificate-request.md",
-  "docs/cli-reference/certificate/sign.md",
-  "docs/cli-reference/certificate.md",
-  "docs/cli-reference/cmr/alert/test.md",
-  "docs/cli-reference/certificate/scep-server/requests/grant.md",
-  "docs/cli-reference/cmr/alert.md",
-  "docs/cli-reference/cmr/alert/show-devices.md",
-  "docs/cli-reference/cmr/client/pair.md",
-  "docs/cli-reference/cmr/client/forget.md",
-  "docs/cli-reference/cmr/client/push-button.md",
-  "docs/cli-reference/cmr/client.md",
-  "docs/cli-reference/cmr/device/pair.md",
-  "docs/cli-reference/cmr/device/dashboard.md",
-  "docs/cli-reference/cmr/device/apptraffic.md",
-  "docs/cli-reference/cmr/device/reboot.md",
-  "docs/cli-reference/cmr/device/run-script.md",
+  "docs/cli-reference/cmr/layout/link.md",
+  "docs/cli-reference/cmr/device.md",
+  "docs/cli-reference/cmr/layout/add-devices.md",
   "docs/bridging-and-switching.md",
-  "docs/cli-reference/cmr/device/wifi-logs.md",
-  "docs/cli-reference/cmr/device/upgrade.md"
+  "docs/cli-reference/cmr/layout/rebuild-links.md",
+  "docs/cli-reference/cmr/layout/node.md",
+  "docs/cli-reference/cmr/upgrade/job/run-next.md",
+  "docs/cli-reference/cmr/layout.md",
+  "docs/cli-reference/cmr/push-button.md",
+  "docs/cli-reference/cmr/upgrade/job.md",
+  "docs/cli-reference/cmr/upgrade/job/show-devices.md",
+  "docs/cli-reference/cmr/upgrade/show-devices.md",
+  "docs/cli-reference/cmr/upgrade/trigger.md",
+  "docs/cli-reference/cmr/vlan.md",
+  "docs/cli-reference/cmr/upgrade/version-check.md",
+  "docs/cli-reference/cmr/wifi.md",
+  "docs/cli-reference/cmr/upgrade.md",
+  "docs/cli-reference/cmr/wifi/radio.md"
  ],
- "completed_pages": 26,
+ "completed_pages": 20,
  "pending": {
-  "blocks": 29096,
-  "titles": 663,
+  "blocks": 29030,
+  "titles": 662,
   "labels": 4,
   "descriptions": 356,
-  "pages": 1822,
-  "units": 30119,
+  "pages": 1804,
+  "units": 30052,
   "bySection": {
    "docs": {
-    "blocks": 15117,
-    "titles": 257,
+    "blocks": 15051,
+    "titles": 256,
     "sidebar_labels": 0,
     "descriptions": 352
    },
@@ -100,150 +94,6 @@
    }
   },
   "pageList": [
-   {
-    "section": "docs",
-    "path": "bridging-and-switching.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/layout/add-devices.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/layout/link.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/layout/node.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/layout/rebuild-links.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/layout.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/push-button.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/job/run-next.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/job/show-devices.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/job.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/show-devices.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/trigger.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/version-check.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/vlan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/wifi/radio.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/wifi.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
    {
     "section": "docs",
     "path": "cli-reference/cmr.md",
@@ -14681,26 +14531,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1129,
-  "shard_entries": 33126,
-  "merged_entries": 32807
+  "shard_files": 1134,
+  "shard_entries": 33192,
+  "merged_entries": 32872
  },
  "counts": {
-  "translated": 305,
-  "llm_translated": 47,
-  "tm_reused": 258,
-  "titles": 2,
+  "translated": 262,
+  "llm_translated": 38,
+  "tm_reused": 224,
+  "titles": 3,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T171248Z-61d516",
+  "run_id": "20261217T174114Z-16e36d",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T17:12:48.068Z",
-  "finished_at": "2026-12-17T17:37:04.950Z",
+  "started_at": "2026-12-17T17:41:14.609Z",
+  "finished_at": "2026-12-17T18:05:15.174Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 258,
-  "tm_merged_entries": 32700
+  "translated": 305,
+  "tm_merged_entries": 32807
  }
 }

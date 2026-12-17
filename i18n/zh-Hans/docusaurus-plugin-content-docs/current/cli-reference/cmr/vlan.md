@@ -1,0 +1,35 @@
+---
+sidebar_key: "cli-reference/cmr/vlan"
+sidebar_position: 7
+title: "vlan"
+source: https://manual.mikrotik.com/docs/cli-reference/cmr/vlan
+captured_at: '2026-12-16T13:58:28.995Z'
+translated_at: "2026-12-17T18:09:18.188Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## cmr/vlan
+**软件包：** cmr
+**类型：** 目录
+
+`/cmr/vlan` 菜单用于在选定的 CMR 客户端上创建网桥和 VLAN 配置。每条规则通过 `labels` 选择设备，通过 `port-labels` 选择端口（与设备的接口名称以及 `/cmr/device` 中分配的端口标签进行匹配），列出 `vlan-ids`，并为每个端口分配 `role`。在选定的设备上，规则会将选定的端口及其 VLAN 条目添加到该设备已启用的网桥中。如果设备没有已启用的网桥，规则会创建一个名为 `cmr-bridge` 的网桥，并启用 VLAN 过滤。删除规则会移除该规则添加的端口和 VLAN 条目。请参阅 CMR 指南的 [VLAN 配置](/docs/management-tools#vlan-provisioning) 一节。
+
+<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTableRow arg="X" typ="disabled">VLAN provisioning rule is disabled.</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="labels" typ="object" unset="1">Select the CMR clients this rule provisions. Supports + and - signs as AND and AND NOT operators, respectively; if no sign is provided, the OR operator is used. If omitted, the rule applies to all connected devices.</ArgTableRow>
+<ArgTableRow arg="port-labels" typ="object" unset="1" mandatory="1">Select the ports to configure on the selected devices, by interface name (for example `ether1`) or by a port label assigned to the port in `/cmr/device` (for example `uplink`). The argument is required, so a rule always names the ports it configures.</ArgTableRow>
+<ArgTableRow arg="vlan-ids" typ="multi { vlan-range: range [1 .. 4094]
+ }" mandatory="1">VLAN IDs assigned to the selected ports, as a comma-separated list or a range, for example `100,200` or `100-200`. On a trunk port every VLAN ID is tagged; on an access port only the first VLAN ID is used, as the port's PVID.</ArgTableRow>
+<ArgTableRow arg="role" typ="enum (access | trunk)" unset="1">
+Port role assigned to the selected ports:
+- `access` (default) - the port belongs to a single VLAN, which is set as the port's PVID, and carries untagged frames
+- `trunk` - the port carries multiple VLANs; frames are tagged with 802.1Q headers so the far end can tell them apart
+</ArgTableRow>
+</ArgTable>

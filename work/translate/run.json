@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T17:41:14.609Z",
- "finished_at": "2026-12-17T18:07:35.059Z",
+ "started_at": "2026-12-17T18:09:19.133Z",
+ "finished_at": "2026-12-17T18:37:50.485Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 305,
- "translated_blocks": 47,
- "translated_titles": 2,
+ "translated": 262,
+ "translated_blocks": 38,
+ "translated_titles": 3,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 47,
- "tm_reused": 258,
- "pages": 26,
+ "llm_translated": 38,
+ "tm_reused": 224,
+ "pages": 20,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -25,9 +25,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2933,
+  "unchanged": 2956,
   "baselined": 0,
-  "created": 1976,
+  "created": 1953,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -39,16 +39,16 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 29096,
-  "titles": 663,
+  "blocks": 29030,
+  "titles": 662,
   "labels": 4,
   "descriptions": 356,
-  "pages": 1822,
-  "units": 30119,
+  "pages": 1804,
+  "units": 30052,
   "bySection": {
    "docs": {
-    "blocks": 15117,
-    "titles": 257,
+    "blocks": 15051,
+    "titles": 256,
     "sidebar_labels": 0,
     "descriptions": 352
    },
@@ -90,150 +90,6 @@
    }
   },
   "pageList": [
-   {
-    "section": "docs",
-    "path": "bridging-and-switching.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/device.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/layout/add-devices.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/layout/link.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/layout/node.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/layout/rebuild-links.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/layout.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/push-button.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/job/run-next.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/job/show-devices.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/job.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/show-devices.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/trigger.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade/version-check.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/upgrade.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/vlan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/wifi/radio.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/cmr/wifi.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
    {
     "section": "docs",
     "path": "cli-reference/cmr.md",
@@ -14671,9 +14527,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 42928,
-  "completion": 38081,
-  "calls": 38
+  "prompt": 35713,
+  "completion": 54537,
+  "calls": 32
  },
  "model": "subq-savant-1.4-free",
  "error": null
