@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T12:44:43.308Z",
- "finished_at": "2026-12-17T13:12:28.897Z",
+ "started_at": "2026-12-17T13:14:23.476Z",
+ "finished_at": "2026-12-17T13:40:30.803Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 579,
- "translated_blocks": 241,
- "translated_titles": 7,
+ "translated": 236,
+ "translated_blocks": 1,
+ "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 241,
- "tm_reused": 338,
- "pages": 12,
+ "llm_translated": 1,
+ "tm_reused": 235,
+ "pages": 3,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -25,9 +25,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2848,
+  "unchanged": 2854,
   "baselined": 0,
-  "created": 2061,
+  "created": 2055,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -39,12 +39,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 31459,
+  "blocks": 31419,
   "titles": 685,
   "labels": 4,
-  "descriptions": 384,
-  "pages": 1929,
-  "units": 32532,
+  "descriptions": 383,
+  "pages": 1928,
+  "units": 32491,
   "bySection": {
    "docs": {
     "blocks": 17419,
@@ -53,10 +53,10 @@
     "descriptions": 378
    },
    "docs-7.25": {
-    "blocks": 364,
+    "blocks": 324,
     "titles": 3,
     "sidebar_labels": 2,
-    "descriptions": 4
+    "descriptions": 3
    },
    "docs-7.24": {
     "blocks": 303,
@@ -12163,14 +12163,6 @@
     "description": true
    },
    {
-    "section": "docs-7.25",
-    "path": "wireless/wifi.md",
-    "blocks": 40,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
     "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
     "blocks": 205,
@@ -15527,9 +15519,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 98391,
-  "completion": 107256,
-  "calls": 80
+  "prompt": 10004,
+  "completion": 21602,
+  "calls": 4
  },
  "model": "subq-savant-1.4-free",
  "error": null

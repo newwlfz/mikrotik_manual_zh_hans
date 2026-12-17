@@ -1,46 +1,37 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T124443Z-1379cb",
- "started_at": "2026-12-17T12:44:43.308Z",
- "started_ms": 1797511483308,
+ "run_id": "20261217T131423Z-2cf50d",
+ "started_at": "2026-12-17T13:14:23.476Z",
+ "started_ms": 1797513263476,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797512983308,
- "deadline": "2026-12-17T13:09:43.308Z",
+ "deadline_ms": 1797514763476,
+ "deadline": "2026-12-17T13:39:23.476Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T13:08:43.308Z",
- "stopped_ms": 1797512923308,
+ "finished_at": "2026-12-17T13:38:23.476Z",
+ "stopped_ms": 1797514703476,
  "elapsed_ms": 1440000,
  "headroom_ms": 60000,
  "cursor": {
-  "section": "docs",
-  "file_rel": "bridging-and-switching/l3-hardware-offloading.md",
-  "page_index": 12
+  "section": "docs-7.25",
+  "file_rel": "wireless/wifi.md",
+  "page_index": 3
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/authentication-authorization-accounting/certificates.md",
-  "docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation.md",
-  "docs/authentication-authorization-accounting/ppp-aaa.md",
-  "docs/authentication-authorization-accounting/hotspot-captive-portal.md",
-  "docs/authentication-authorization-accounting/user.md",
-  "docs/authentication-authorization-accounting.md",
-  "docs/authentication-authorization-accounting/radius.md",
-  "docs/bridging-and-switching/macsec.md",
-  "docs/authentication-authorization-accounting/user-manager.md",
-  "docs/bridging-and-switching/l3-hardware-offloading.md"
+  "docs-7.25/wireless/wifi.md"
  ],
- "completed_pages": 12,
+ "completed_pages": 3,
  "pending": {
-  "blocks": 31459,
+  "blocks": 31419,
   "titles": 685,
   "labels": 4,
-  "descriptions": 384,
-  "pages": 1929,
-  "units": 32532,
+  "descriptions": 383,
+  "pages": 1928,
+  "units": 32491,
   "bySection": {
    "docs": {
     "blocks": 17419,
@@ -49,10 +40,10 @@
     "descriptions": 378
    },
    "docs-7.25": {
-    "blocks": 364,
+    "blocks": 324,
     "titles": 3,
     "sidebar_labels": 2,
-    "descriptions": 4
+    "descriptions": 3
    },
    "docs-7.24": {
     "blocks": 303,
@@ -12159,14 +12150,6 @@
     "description": true
    },
    {
-    "section": "docs-7.25",
-    "path": "wireless/wifi.md",
-    "blocks": 40,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
     "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
     "blocks": 205,
@@ -15523,26 +15506,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1085,
-  "shard_entries": 30964,
-  "merged_entries": 30659
+  "shard_files": 1087,
+  "shard_entries": 31005,
+  "merged_entries": 30698
  },
  "counts": {
-  "translated": 579,
-  "llm_translated": 241,
-  "tm_reused": 338,
-  "titles": 7,
+  "translated": 236,
+  "llm_translated": 1,
+  "tm_reused": 235,
+  "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T115527Z-e17e6c",
+  "run_id": "20261217T124443Z-1379cb",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T11:55:27.900Z",
-  "finished_at": "2026-12-17T12:19:27.900Z",
+  "started_at": "2026-12-17T12:44:43.308Z",
+  "finished_at": "2026-12-17T13:08:43.308Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 368,
-  "tm_merged_entries": 30278
+  "translated": 579,
+  "tm_merged_entries": 30659
  }
 }
