@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T18:40:03.213Z",
- "finished_at": "2026-12-17T19:07:52.381Z",
+ "started_at": "2026-12-17T19:10:17.862Z",
+ "finished_at": "2026-12-17T19:38:46.488Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 218,
- "translated_blocks": 11,
- "translated_titles": 3,
+ "translated": 213,
+ "translated_blocks": 2,
+ "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 11,
- "tm_reused": 207,
- "pages": 17,
+ "llm_translated": 2,
+ "tm_reused": 211,
+ "pages": 19,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2973,
+  "unchanged": 2988,
   "baselined": 0,
-  "created": 1936,
+  "created": 1921,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 29008,
+  "blocks": 28991,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1790,
-  "units": 30028,
+  "pages": 1774,
+  "units": 30011,
   "bySection": {
    "docs": {
-    "blocks": 15029,
+    "blocks": 15012,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,134 +99,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/stop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/update.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/add-device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/balance-cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/balance-start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/remove-device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/replace-cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/replace-device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/scrub-cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/scrub-start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/subvolume.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/transfer.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -14421,9 +14293,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 15163,
-  "completion": 13180,
-  "calls": 13
+  "prompt": 8000,
+  "completion": 7994,
+  "calls": 7
  },
  "model": "subq-savant-1.4-free",
  "error": null

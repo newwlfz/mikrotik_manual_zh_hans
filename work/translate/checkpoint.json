@@ -1,54 +1,56 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T184003Z-df3217",
- "started_at": "2026-12-17T18:40:03.213Z",
- "started_ms": 1797532803213,
+ "run_id": "20261217T191017Z-3c1730",
+ "started_at": "2026-12-17T19:10:17.862Z",
+ "started_ms": 1797534617862,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797534303213,
- "deadline": "2026-12-17T19:05:03.213Z",
+ "deadline_ms": 1797536117862,
+ "deadline": "2026-12-17T19:35:17.862Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T19:04:13.096Z",
- "stopped_ms": 1797534253096,
- "elapsed_ms": 1449883,
- "headroom_ms": 50117,
+ "finished_at": "2026-12-17T19:34:28.322Z",
+ "stopped_ms": 1797536068322,
+ "elapsed_ms": 1450460,
+ "headroom_ms": 49540,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/container/config.md",
-  "page_index": 17
+  "file_rel": "cli-reference/container/update.md",
+  "page_index": 19
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/console/settings.md",
-  "docs/cli-reference/container/check-update.md",
-  "docs/cli-reference/console/inspect.md",
-  "docs/cli-reference/cmr.md",
-  "docs/cli-reference/container/kill.md",
-  "docs/cli-reference/container/layers.md",
-  "docs/cli-reference/container/log.md",
-  "docs/cli-reference/container/mounts.md",
-  "docs/cli-reference/container/repull.md",
-  "docs/cli-reference/container/restart.md",
+  "docs/cli-reference/container/stop.md",
+  "docs/cli-reference/disk/blink.md",
+  "docs/cli-reference/disk/btrfs/filesystem/add-device.md",
+  "docs/cli-reference/disk/btrfs/filesystem/balance-cancel.md",
+  "docs/cli-reference/disk/btrfs/filesystem/balance-start.md",
+  "docs/cli-reference/disk/btrfs/filesystem/remove-device.md",
+  "docs/cli-reference/disk/btrfs/filesystem/replace-cancel.md",
+  "docs/cli-reference/disk/btrfs/filesystem/replace-device.md",
+  "docs/cli-reference/disk/btrfs/filesystem/reset-counters.md",
+  "docs/cli-reference/disk/btrfs/filesystem/scrub-cancel.md",
+  "docs/cli-reference/disk/btrfs/filesystem/scrub-start.md",
+  "docs/cli-reference/disk/btrfs/filesystem.md",
+  "docs/cli-reference/disk/btrfs/subvolume.md",
+  "docs/cli-reference/disk/btrfs/transfer.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/container/start.md",
-  "docs/cli-reference/container/save.md",
-  "docs/cli-reference/container/envs.md",
-  "docs/cli-reference/container/config.md"
+  "docs/cli-reference/container.md",
+  "docs/cli-reference/container/update.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 19,
  "pending": {
-  "blocks": 29008,
+  "blocks": 28991,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1790,
-  "units": 30028,
+  "pages": 1774,
+  "units": 30011,
   "bySection": {
    "docs": {
-    "blocks": 15029,
+    "blocks": 15012,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -94,134 +96,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/stop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container/update.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/container.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/add-device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/balance-cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/balance-start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/remove-device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/replace-cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/replace-device.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/scrub-cancel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem/scrub-start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/filesystem.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/subvolume.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/disk/btrfs/transfer.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -14416,26 +14290,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1139,
-  "shard_entries": 33216,
-  "merged_entries": 32896
+  "shard_files": 1144,
+  "shard_entries": 33233,
+  "merged_entries": 32913
  },
  "counts": {
-  "translated": 218,
-  "llm_translated": 11,
-  "tm_reused": 207,
-  "titles": 3,
+  "translated": 213,
+  "llm_translated": 2,
+  "tm_reused": 211,
+  "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T180919Z-69a970",
+  "run_id": "20261217T184003Z-df3217",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T18:09:19.133Z",
-  "finished_at": "2026-12-17T18:33:34.075Z",
+  "started_at": "2026-12-17T18:40:03.213Z",
+  "finished_at": "2026-12-17T19:04:13.096Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 262,
-  "tm_merged_entries": 32872
+  "translated": 218,
+  "tm_merged_entries": 32896
  }
 }
