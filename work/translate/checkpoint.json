@@ -1,55 +1,54 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T134237Z-93ef9c",
- "started_at": "2026-12-17T13:42:37.233Z",
- "started_ms": 1797514957233,
+ "run_id": "20261217T141457Z-146e04",
+ "started_at": "2026-12-17T14:14:57.320Z",
+ "started_ms": 1797516897320,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797516457233,
- "deadline": "2026-12-17T14:07:37.233Z",
+ "deadline_ms": 1797518397320,
+ "deadline": "2026-12-17T14:39:57.320Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T14:06:37.234Z",
- "stopped_ms": 1797516397234,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-17T14:38:57.320Z",
+ "stopped_ms": 1797518337320,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs",
-  "file_rel": "authentication-authorization-accounting/radius.md",
-  "page_index": 9
+  "file_rel": "bridging-and-switching/quality-of-service.md",
+  "page_index": 8
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/bridging-and-switching/macsec.md",
-  "docs/bridging-and-switching/l3-hardware-offloading.md",
-  "docs/bridging-and-switching/macvlan.md",
-  "docs/authentication-authorization-accounting/user-manager.md",
-  "docs/bridging-and-switching/quality-of-service.md",
+  "docs-7.25/wired-connections/ethernet.md",
   "docs/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs/authentication-authorization-accounting/radius.md"
+  "docs/bridging-and-switching/switch-chip-features.md",
+  "docs/bridging-and-switching/swos/crs3.md",
+  "docs/authentication-authorization-accounting/user-manager.md",
+  "docs/bridging-and-switching/quality-of-service.md"
  ],
- "completed_pages": 9,
+ "completed_pages": 8,
  "pending": {
-  "blocks": 31079,
-  "titles": 684,
+  "blocks": 30682,
+  "titles": 681,
   "labels": 4,
-  "descriptions": 380,
-  "pages": 1925,
-  "units": 32147,
+  "descriptions": 376,
+  "pages": 1922,
+  "units": 31743,
   "bySection": {
    "docs": {
-    "blocks": 17079,
-    "titles": 277,
+    "blocks": 16703,
+    "titles": 275,
     "sidebar_labels": 0,
-    "descriptions": 375
+    "descriptions": 372
    },
    "docs-7.25": {
-    "blocks": 324,
-    "titles": 3,
+    "blocks": 303,
+    "titles": 2,
     "sidebar_labels": 2,
-    "descriptions": 3
+    "descriptions": 2
    },
    "docs-7.24": {
     "blocks": 303,
@@ -94,31 +93,15 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/user-manager.md",
-    "blocks": 56,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 101,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/switch-chip-features.md",
-    "blocks": 121,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -126,7 +109,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/swos/crs3.md",
-    "blocks": 65,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -12109,14 +12092,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "wired-connections/ethernet.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "wireless/abgn/wireless-interface.md",
     "blocks": 205,
     "title": true,
@@ -15488,26 +15463,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1091,
-  "shard_entries": 31341,
-  "merged_entries": 31034
+  "shard_files": 1097,
+  "shard_entries": 31727,
+  "merged_entries": 31417
  },
  "counts": {
-  "translated": 536,
-  "llm_translated": 119,
-  "tm_reused": 417,
-  "titles": 3,
+  "translated": 593,
+  "llm_translated": 113,
+  "tm_reused": 480,
+  "titles": 5,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T131423Z-2cf50d",
+  "run_id": "20261217T134237Z-93ef9c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T13:14:23.476Z",
-  "finished_at": "2026-12-17T13:38:23.476Z",
+  "started_at": "2026-12-17T13:42:37.233Z",
+  "finished_at": "2026-12-17T14:06:37.234Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 236,
-  "tm_merged_entries": 30698
+  "translated": 536,
+  "tm_merged_entries": 31034
  }
 }

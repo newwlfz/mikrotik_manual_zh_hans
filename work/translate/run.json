@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T13:42:37.233Z",
- "finished_at": "2026-12-17T14:12:45.910Z",
+ "started_at": "2026-12-17T14:14:57.320Z",
+ "finished_at": "2026-12-17T14:44:14.319Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 536,
- "translated_blocks": 119,
- "translated_titles": 3,
+ "translated": 593,
+ "translated_blocks": 113,
+ "translated_titles": 5,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 119,
- "tm_reused": 417,
- "pages": 9,
+ "llm_translated": 113,
+ "tm_reused": 480,
+ "pages": 8,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -25,9 +25,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2854,
+  "unchanged": 2857,
   "baselined": 0,
-  "created": 2055,
+  "created": 2052,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -39,24 +39,24 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 31079,
-  "titles": 684,
+  "blocks": 30682,
+  "titles": 681,
   "labels": 4,
-  "descriptions": 380,
-  "pages": 1925,
-  "units": 32147,
+  "descriptions": 376,
+  "pages": 1922,
+  "units": 31743,
   "bySection": {
    "docs": {
-    "blocks": 17079,
-    "titles": 277,
+    "blocks": 16703,
+    "titles": 275,
     "sidebar_labels": 0,
-    "descriptions": 375
+    "descriptions": 372
    },
    "docs-7.25": {
-    "blocks": 324,
-    "titles": 3,
+    "blocks": 303,
+    "titles": 2,
     "sidebar_labels": 2,
-    "descriptions": 3
+    "descriptions": 2
    },
    "docs-7.24": {
     "blocks": 303,
@@ -101,31 +101,15 @@
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/user-manager.md",
-    "blocks": 56,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/marvell-prestera-switch-chip-features.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 101,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/switch-chip-features.md",
-    "blocks": 121,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -133,7 +117,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/swos/crs3.md",
-    "blocks": 65,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -12116,14 +12100,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "wired-connections/ethernet.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "wireless/abgn/wireless-interface.md",
     "blocks": 205,
     "title": true,
@@ -15495,9 +15471,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 54620,
-  "completion": 66170,
-  "calls": 44
+  "prompt": 63204,
+  "completion": 100088,
+  "calls": 46
  },
  "model": "subq-savant-1.4-free",
  "error": null

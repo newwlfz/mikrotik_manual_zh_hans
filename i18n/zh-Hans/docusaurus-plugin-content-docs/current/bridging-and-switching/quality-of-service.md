@@ -9,7 +9,7 @@ tags:
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T13:42:36.384Z"
+translated_at: "2026-12-17T14:14:56.243Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -301,7 +301,7 @@ set wred-threshold=high
 
 ECN 不能替代 PFC：没有 PFC 时，交换机和主机会在拥塞时丢弃数据包。带有 `ecn=yes` 的队列仅对支持 ECN 的数据包是无损的（请参阅[显式拥塞通知（ECN）](/docs/bridging-and-switching/quality-of-service#explicit-congestion-notification-ecn)）。
 
-Set Layer3 trust mode (`trust-l3=keep`) on the switch ports of the RoCEv2 hosts and assign the PFC profile. The example uses 100 Gbit/s QSFP28 ports. Change the port names to match your interfaces.
+在 RoCEv2 主机的交换机端口上设置 Layer3 信任模式（`trust-l3=keep`），并分配 PFC 配置文件。示例使用 100 Gbit/s QSFP28 端口。请根据实际接口修改端口名称。
 
 ```routeros
 /interface/ethernet/switch/qos/port
@@ -311,48 +311,48 @@ set qsfp28-3-1 pfc=pfc-tc3 trust-l3=keep
 set qsfp28-4-1 pfc=pfc-tc3 trust-l3=keep
 ```
 
-PFC receive needs the egress rate of queue 3 to calculate the pause time. The switch takes it from the link speed: `egress-rate-queue3-actual` in `/interface/ethernet/switch/qos/port/print detail` shows the rate in use.
+PFC 接收需要队列 3 的出方向速率来计算暂停时间。交换机从链路速率获取该值：`/interface/ethernet/switch/qos/port/print detail` 中的 `egress-rate-queue3-actual` 显示当前使用的速率。
 
-The switch shares its QoS settings and capabilities with neighboring devices over LLDP with the Data Center Bridging Capability Exchange Protocol (DCBX), which is on by default (`lldp-dcbx=yes`). Hosts without a DCBX agent ignore these announcements: configure their QoS by hand. If DCBX was turned off, turn it on again:
+交换机通过 LLDP 和 Data Center Bridging Capability Exchange Protocol（DCBX）与相邻设备共享其 QoS 设置与能力，该协议默认开启（`lldp-dcbx=yes`）。没有 DCBX 代理的主机会忽略这些通告：请手动配置其 QoS。如果 DCBX 已关闭，请重新开启：
 
 ```routeros
 /ip/neighbor/discovery-settings
 set lldp-dcbx=yes
 ```
 
-Set the L2MTU for jumbo frames, and an MTU of 9000 on the hosts. RDMA then sends the same data in fewer, larger packets. A change of `l2mtu` restarts the link for a few seconds.
+为巨型帧设置 L2MTU，并在主机上将 MTU 设置为 9000。RDMA 随后会用更少、更大的数据包发送相同的数据。更改 `l2mtu` 会导致链路重启数秒。
 
 ```routeros
 /interface/ethernet
 set [find switch=switch1] l2mtu=9500
 ```
 
-To check the configuration, print the QoS settings of the ports. A `;;;` comment line under a port names a setting that the port is missing.
+要检查配置，请打印端口的 QoS 设置。端口下方的 `;;;` 注释行会指出该端口缺少的设置。
 
 ```routeros
 /interface/ethernet/switch/qos/port/print
 ```
 
-PFC and ECN act only under congestion, for example when two hosts send to a third host at the full link rate. Reset the counters, run such a transfer, and read the counters:
+PFC 和 ECN 仅在拥塞时生效，例如两台主机以满链路速率向第三台主机发送数据时。重置计数器，执行一次此类传输，然后读取计数器：
 
 ```routeros
 /interface/ethernet/reset-counters [find name~"qsfp28-.-1"]
 /interface/ethernet/print stats where name~"qsfp28-.-1"
 ```
 
-On a working configuration, `tx-pause` grows on the ports of the sending hosts, and `tx-drop-queue3-packet` and `rx-fcs-error` stay at 0 on all ports. With ECN, the senders slow down first, so the switch sends far fewer pause frames than with PFC alone. The receiving host counts the ECN-marked packets and the CNPs it sends.
+在正常工作的配置中，发送主机的端口上 `tx-pause` 会增长，而所有端口上的 `tx-drop-queue3-packet` 和 `rx-fcs-error` 均保持为 0。启用 ECN 时，发送方会先降速，因此交换机发送的暂停帧远少于仅启用 PFC 时。接收主机会统计带 ECN 标记的数据包及其发送的 CNP。
 
-For complete switch and host configurations for a cluster of NVIDIA DGX Spark units, with and without PFC, see [NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark).
+有关 NVIDIA DGX Spark 集群（含 PFC 与不含 PFC）的完整交换机与主机配置，请参阅 [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)。
 
 ## QoS Marking
 
 ---
 
-### Understanding Map Ranges
+### 了解映射范围 {#understanding-map-ranges}
 
-To avoid defining every possible PCP and DSCP mapping individually, RouterOS allows you to specify multiple values or ranges for PCP and DSCP when creating QoS profile mappings.
+为避免逐一单独定义所有可能的 PCP 和 DSCP 映射，RouterOS 允许在创建 QoS 配置文件映射时，为 PCP 和 DSCP 指定多个值或范围。
 
-In this example, PCP values 0 and 2 use the default QoS profile, values 1 and 3-4 use the streaming profile, value 5 uses the voip profile, and values 6-7 use the control profile:
+在此示例中，PCP 值 0 和 2 使用默认 QoS 配置文件，值 1 和 3-4 使用 streaming 配置文件，值 5 使用 voip 配置文件，值 6-7 使用 control 配置文件：
 
 ```ros
 /interface/ethernet/switch/qos/map/vlan
@@ -361,11 +361,11 @@ add pcp=5 profile=voip
 add pcp=6-7 profile=control
 ```
 
-This approach simplifies configuration by grouping related priority values together rather than creating separate mappings rules for each individual value.
+该方法将相关的优先级值分组，而不是为每个单独的值分别创建映射规则，从而简化了配置。
 
-### Understanding Port, Profile, and Map relation
+### 理解 Port、Profile 与 Map 之间的关系 {#understanding-port-profile-and-map-relation}
 
-Each switch port has Layer2 and Layer3 trust settings that will change how ingress packets are classified into QoS profiles and what PCP and DSCP values will be used. Below are tables that describe all possible options:
+每个交换机端口都有 Layer2 和 Layer3 信任设置，这些设置会改变入站数据包分类到 QoS profile 的方式，以及将使用哪些 PCP 和 DSCP 值。以下表格描述了所有可能的选项：
 
 | **qos-trust-l2** | **qos-trust-l3** | Behavior |
 | :-- | :-- | :-- |
@@ -399,11 +399,11 @@ Each switch port has Layer2 and Layer3 trust settings that will change how ingre
 
 <sup>**1**</sup> Applies only when ingress traffic is untagged, but the egress interface requires the frames to be VLAN-tagged.
 
-### QoS Marking via Switch Rules (ACL)
+### 通过交换机规则（ACL）进行 QoS 标记 {#qos-marking-via-switch-rules-acl}
 
-Starting from **RouterOS v7.15**, you can assign QoS profiles to network traffic using Switch Rules (ACL). This method allows for flexible traffic classification based on various packet attributes.
+自 **RouterOS v7.15** 起，可使用交换机规则（ACL）为网络流量分配 QoS 配置文件。该方法可根据各种数据包属性灵活分类流量。
 
-The following example assigns a QoS profile based on the source MAC address:
+以下示例根据源 MAC 地址分配 QoS 配置模板：
 
 ```ros
 /interface/ethernet/switch/rule
@@ -413,47 +413,47 @@ add new-qos-profile=voip port=ether1,ether2 src-mac-address=04:05:06:00:00:00/FF
 
 ## QoS Enforcement
 
-### Hardware Queues
+### 硬件队列 {#hardware-queues}
 
-Each switch port has eight hardware transmission (Tx) queues (queue0 through queue7). Each queue corresponds to a traffic class (tc0 through tc7) defined by a [QoS profile](/docs/cli-reference/interface/ethernet/switch/qos/profile). When a packet enters the switch, it receives a QoS profile assignment, which determines the traffic class and consequently selects the appropriate egress queue for transmission.
+每个交换机端口包含 8 个硬件发送（Tx）队列（queue0 至 queue7）。每个队列对应于由 [QoS profile](/docs/cli-reference/interface/ethernet/switch/qos/profile) 定义的流量类别（tc0 至 tc7）。数据包进入交换机后，将获得 QoS profile 分配结果，以确定流量类别，并选择合适的出口队列进行发送。
 
-Hardware queues have variable sizes configured by the [Transmission Manager](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager). Additionally, multiple ports and queues can share resources with each other through a mechanism called *Shared Buffers*. For example, a device with 25 ports has buffer memory sufficient to queue 1200 packets total. If resources are split equally, each port receives 48 exclusive buffers with a maximum of 6 packets per queue (48 divided by 8), which is typically insufficient to absorb even a short traffic burst. However, allocating 50% of buffers for sharing leaves each port with 24 exclusive buffers (3 per queue), while simultaneously allowing a single queue to grow up to 603 buffers (3 exclusive plus 600 shared).
+硬件队列的大小不固定，可通过 [Transmission Manager](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager) 进行配置。此外，多个端口和队列可通过 *Shared Buffers* 机制相互共享资源。例如，一台配备 25 个端口的设备，其缓冲内存总共可缓存 1200 个数据包。如果平均分配资源，则每个端口获得 48 个独占缓冲单元，每个队列最多可缓存 6 个数据包（48 除以 8），通常不足以吸收哪怕短暂的流量突发。但是，如果将 50% 的缓冲单元分配用于共享，则每个端口保留 24 个独占缓冲单元（每个队列 3 个），同时单个队列最多可增长至 603 个缓冲单元（3 个独占缓冲单元加 600 个共享缓冲单元）。
 
-RouterOS enables enabling or disabling the shared pool for each queue individually. This capability helps prevent low-priority traffic from consuming all available hardware memory. Additionally, port buffer limits can restrict a single low-speed port from occupying the entire shared pool. For more details, see [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings) and [Transmission Manager](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager).
+RouterOS 支持为每个队列单独启用或禁用共享池。此功能可防止低优先级流量耗尽全部可用硬件内存。此外，端口缓冲限制可防止单个低速端口占用整个共享池。详情请参阅 [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings) 和 [Transmission Manager](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager)。
 
-Switch chips with a lossless pool divide the shared buffers into a lossy and a lossless pool. A traffic class uses the lossless pool when PFC is enabled for it or `lossless-traffic-class` lists it, and the lossy pool otherwise. With `lossless-buffers=auto`, the shared buffers are split evenly between the two pools, so the lossless pool holds half of the memory set by `shared-buffers`. Set `lossless-buffers` explicitly to change the share, for example `lossless-buffers=100%` to give the whole shared pool to lossless traffic. The QoS Monitor shows only the pools that an active traffic class is assigned to.
+带有无损池的交换芯片会将共享缓冲区划分为有损池和无损池。当为某个流量类启用 PFC，或 `lossless-traffic-class` 中列出了该类时，该流量类使用无损池；否则使用有损池。使用 `lossless-buffers=auto` 时，共享缓冲区会在两个池之间平均分配，因此无损池占用 `shared-buffers` 所设置内存的一半。要更改该份额，请显式设置 `lossless-buffers`，例如 `lossless-buffers=100%` 可将整个共享池分配给无损流量。QoS Monitor 仅显示活动流量类所分配到的池。
 
 :::info
-The default best-effort traffic class (PCP=0, DSCP=0) is traffic class 1, while the lowest priority traffic (PCP=1) uses traffic class 0.
+默认的 best-effort 流量类别（PCP=0, DSCP=0）为流量类别 1，而优先级最低的流量（PCP=1）使用流量类别 0。
 :::
 
 ### To CPU QoS
 
-Prestera switch chips use a separate set of transmit queues for frames destined to the CPU (the control plane). This is independent of the port QoS queues used for forwarded traffic. The switch assigns every trapped packet a CPU code and maps high-priority codes to `queue1`. Every CPU lane has one `queue0` and one `queue1`, and each packet leaves through one of them:
+Prestera 交换芯片为发往 CPU（控制平面）的帧使用一组独立的发送队列。这与用于转发流量的端口 QoS 队列无关。交换芯片会为每个被捕获的数据包分配一个 CPU 代码，并将高优先级代码映射到 `queue1`。每个 CPU 通道都有一个 `queue0` 和一个 `queue1`，每个数据包都通过其中之一离开：
 
-- `queue0` carries regular data traffic sent to the CPU.
-- `queue1` is the high-priority queue and is served first.
+- `queue0` 承载发往 CPU 的常规数据流量。
+- `queue1` 是高优先级队列，会优先得到处理。
 
-The separation keeps the control plane responsive when data traffic saturates the CPU. A data packet storm toward the CPU fills `queue0` and can be dropped there, while control traffic in `queue1` continues to be delivered. On boards with several CPU lanes, for example CCR2116 and CRS520, each lane has its own queue pair and RouterOS distributes traffic between the lanes. The TO_CPU counters on these boards report one value per lane.
-
-:::note
-TO_CPU traffic uses only two priorities. `queue1` is the highest, unlike the eight port queues where `queue7` is the highest. The port QoS profile, DSCP, and PCP marking of an ingress packet do not affect which TO_CPU queue the packet uses.
-:::
-
-#### Default High-Priority Traffic
-
-The switch assigns the high-priority CPU queue to control traffic trapped by these traffic types:
-
-- Spanning tree BPDUs and other reserved multicast control frames in the `01:80:C2:00:00:0x` range, including LACP, 802.1X, MVRP, LLDP, and MLAG.
-- IPv6 ICMP and neighbor discovery.
-- ARP broadcast and ARP replies addressed to the router.
-- Traffic matched by a switch rule with `cpu-high-priority=yes`.
+这种分离可在数据流量使 CPU 饱和时保持控制平面的响应能力。发往 CPU 的数据包风暴会填满 `queue0`，并可能在该队列中被丢弃，而 `queue1` 中的控制流量仍会继续送达。在具有多个 CPU 通道的板卡上（例如 CCR2116 和 CRS520），每个通道都有自己的一对队列，RouterOS 会在各通道之间分发流量。这些板卡上的 TO_CPU 计数器会按通道分别报告一个值。
 
 :::note
-Reserved multicast frames are sent to the CPU and prioritized only when the bridge setting `forward-reserved-addresses` is `no`, which is the default. With `forward-reserved-addresses=yes` the bridge forwards these frames instead, so they do not use the high-priority CPU queue. For the full list of reserved addresses and the protocols that use them, see [bridge settings](/docs/bridging-and-switching#bridge-settings).
+TO_CPU 流量仅使用两个优先级。`queue1` 是最高优先级，而八个端口队列中最高的是 `queue7`。入站数据包的端口 QoS 配置文件、DSCP 和 PCP 标记不会影响该数据包使用哪个 TO_CPU 队列。
 :::
 
-RouterOS also creates dynamic ACL rules with `cpu-high-priority=yes` for features that inspect packets in the control plane:
+#### 默认高优先级流量 {#default-high-priority-traffic}
+
+交换机为以下流量类型截获的控制流量分配高优先级 CPU 队列：
+
+- `01:80:C2:00:00:0x` 范围内的生成树 BPDU 和其他保留组播控制帧，包括 LACP、802.1X、MVRP、LLDP 和 MLAG。
+- IPv6 ICMP 和邻居发现。
+- 发往路由器的 ARP 广播和 ARP 应答。
+- 由 `cpu-high-priority=yes` 的交换机规则匹配的流量。
+
+:::note
+仅当网桥设置 `forward-reserved-addresses` 为 `no`（默认值）时，保留组播帧才会被发送到 CPU 并优先处理。当 `forward-reserved-addresses=yes` 时，网桥会改为转发这些帧，因此它们不会使用高优先级 CPU 队列。保留地址的完整列表及使用这些地址的协议，请参阅[网桥设置](/docs/bridging-and-switching#bridge-settings)。
+:::
+
+RouterOS 还会为在控制平面中检查数据包的功能创建带 `cpu-high-priority=yes` 的动态 ACL 规则：
 
 - [IGMP and MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping).
 - [DHCP and DHCPv6 snooping](/docs/bridging-and-switching#dhcp-snooping-and-dhcp-option-82).
@@ -463,69 +463,69 @@ RouterOS also creates dynamic ACL rules with `cpu-high-priority=yes` for feature
 - [RoMON](/docs/management-tools/romon).
 - [PTP](/docs/system-information-and-utilities/precision-time-protocol).
 
-All other packets sent to the CPU use `queue0`.
+发送到 CPU 的所有其他数据包都使用 `queue0`。
 
-#### Viewing TO_CPU Counters
+#### 查看 TO_CPU 计数器 {#viewing-to_cpu-counters}
 
-The `switch-cpu` port reports per-queue counters in the [QoS port statistics](/docs/cli-reference/interface/ethernet/switch/qos/port):
+`switch-cpu` 端口会在 [QoS 端口统计](/docs/cli-reference/interface/ethernet/switch/qos/port)中报告每个队列的计数器：
 
 ```ros
 /interface/ethernet/switch/qos/port/print stats where name=switch1-cpu
 ```
 
-The fields to monitor are:
+需要监控的字段如下：
 
-- `tx-queue0-packet` and `tx-queue0-byte` - regular traffic delivered to the CPU.
-- `tx-queue1-packet` and `tx-queue1-byte` - high-priority traffic delivered to the CPU.
-- `tx-drop-queue0-packet` and `tx-drop-queue1-packet` - packets dropped in the corresponding queue.
+- `tx-queue0-packet` 和 `tx-queue0-byte`：交付到 CPU 的常规流量。
+- `tx-queue1-packet` 和 `tx-queue1-byte`：交付到 CPU 的高优先级流量。
+- `tx-drop-queue0-packet` 和 `tx-drop-queue1-packet`：在对应队列中丢弃的数据包。
 
-Queue0 counters growing while queue1 counters stay flat mean that data traffic is reaching the CPU without high-priority traffic. Queue0 drops under load are expected because the CPU cannot process every packet. Queue1 should keep delivering control traffic.
+Queue0 计数器持续增长而 Queue1 计数器保持不变，说明数据流量正在到达 CPU，但没有高优先级流量。负载下出现 Queue0 丢包是预期现象，因为 CPU 无法处理每一个数据包。Queue1 应持续传送控制流量。
 
-On boards with several CPU lanes, the same field prints one value per lane. To monitor the changes live, use:
+在具有多个 CPU 通道的板卡上，同一字段会为每个通道打印一个值。要实时监控这些变化，请使用：
 
 ```ros
 /interface/ethernet/switch/qos/port/print stats proplist=name,tx-queue0-packet,tx-queue1-packet interval=1s where name~"cpu"
 ```
 
-#### Prioritizing Management Access with ACL Rules
+#### 使用 ACL 规则优先处理管理访问 {#prioritizing-management-access-with-acl-rules}
 
-A Layer 2 loop or a broadcast storm can saturate the CPU with data traffic and make the switch unreachable. Prioritize the management traffic so you can still log in, find the cause, and stop the loop. The following rules put SSH and WinBox traffic received on `ether1` into the high-priority CPU queue:
+二层环路或广播风暴可能因数据流量而使 CPU 饱和，并导致交换机无法访问。请优先处理管理流量，以便仍能登录、查找原因并停止环路。以下规则将通过 `ether1` 接收的 SSH 和 WinBox 流量放入高优先级 CPU 队列：
 
 ```ros
 /interface/ethernet/switch/rule/add switch=switch1 ports=ether1 protocol=tcp dst-port=22 redirect-to-cpu=yes cpu-high-priority=yes
 /interface/ethernet/switch/rule/add switch=switch1 ports=ether1 protocol=tcp dst-port=8291 redirect-to-cpu=yes cpu-high-priority=yes
 ```
 
-Replace `ether1` with the port where management traffic enters the switch. Use `copy-to-cpu=yes` instead of `redirect-to-cpu=yes` when the packet must also be forwarded to its destination.
+将 `ether1` 替换为管理流量进入交换机的端口。当数据包还必须转发到其目的地时，请使用 `copy-to-cpu=yes` 而不是 `redirect-to-cpu=yes`。
 
-You can use the same rule structure to prioritize dynamic routing protocol traffic, such as OSPF or BGP. `cpu-high-priority=yes` requires `redirect-to-cpu=yes` or `copy-to-cpu=yes` in the same rule, otherwise RouterOS rejects the rule.
+可以使用相同的规则结构来优先处理动态路由协议流量，例如 OSPF 或 BGP。`cpu-high-priority=yes` 要求在同一规则中设置 `redirect-to-cpu=yes` 或 `copy-to-cpu=yes`，否则 RouterOS 会拒绝该规则。
 
-## Hardware Resources
+## 硬件资源 {#hardware-resources}
 
-The switch chip has limited hardware resources (memory). Two main hardware resources are relevant to QoS operations:
+交换机芯片的硬件资源（内存）有限。有两项主要硬件资源与 QoS 操作相关：
 
-- **Packet descriptor** - Contains packet control information such as the target port, header modifications, and other metadata.
-- **Data buffer** - Memory chunk that stores the actual packet payload. Buffer size varies depending on the switch chip model; typically 256 bytes.
+- **数据包描述符** - 包含数据包控制信息，例如目标端口、报文头修改和其他元数据。
+- **数据缓冲区** - 用于存储实际数据包载荷的内存块。缓冲区大小因交换机芯片型号而异；通常为 256 字节。
 
-One packet descriptor may use multiple buffers (depending on the payload size), and buffers may be shared by multiple descriptors in cases of multicast or broadcast traffic. If the hardware does not have enough free descriptors or buffers, the packet gets dropped (tail-drop).
+一个数据包描述符可能使用多个缓冲区（取决于载荷大小），在组播或广播流量情况下，缓冲区也可能由多个描述符共享。如果硬件没有足够的空闲描述符或缓冲区，数据包将被丢弃（tail-drop）。
 
-Hardware resources can be limited per destination type (multicast/unicast), per port, and per TX queue. When any of these limits are reached, no additional packets can be enqueued for transmission, and subsequent packets get dropped.
+硬件资源可以按目标类型（multicast/unicast）、按端口和按 TX 队列进行限制。达到其中任一限制时，将无法再为传输入队更多数据包，后续数据包会被丢弃。
 
-Packets dropped because the multicast limit is reached are counted by the `multicast-packet-drop` field in [QoS Monitor](/docs/cli-reference/interface/ethernet/switch/qos/monitor).
+因达到组播限制而被丢弃的数据包，由 [QoS Monitor](/docs/cli-reference/interface/ethernet/switch/qos/monitor) 中的 `multicast-packet-drop` 字段进行统计。
 
-RouterOS abstracts low-level hardware details, allowing resource limits to be configured either in terms of packets or as a percentage of the total amount. RouterOS automatically calculates the required hardware descriptor and buffer count based on the user-specified packet limit and port's MTU. Additionally, RouterOS includes preconfigured hardware resources, eliminating the need for manual configuration in common QoS scenarios.
+RouterOS 对底层硬件细节进行了抽象，使资源限制既可以按数据包数量配置，也可以按总量的百分比配置。RouterOS 会根据用户指定的数据包限制和端口的 MTU 自动计算所需的硬件描述符和缓冲区数量。此外，RouterOS 还内置了预配置的硬件资源，因此在常见的 QoS 场景中无需手动配置。
 
 :::danger
-Modifying any hardware resource allocation parameter at runtime causes a temporary device halt during which no packets can be enqueued or transmitted. Temporary packet loss is expected while the device is forwarding traffic.
+在运行时修改任何硬件资源分配参数都会导致设备临时停止运行，在此期间无法入队或传输任何数据包。设备转发流量时，预期会出现临时的数据包丢失。
 :::
 
-## Resource Saving (Previous Generation Devices)
+## 资源节省（上一代设备） {#resource-saving-previous-generation-devices}
 
 :::info
-This section applies only to devices that do **not** support **Dynamic Buffers**.
+本节仅适用于**不**支持 **Dynamic Buffers** 的设备。
 :::
 
-Because hardware resources cannot be reallocated at runtime, RouterOS cannot automatically release queue buffers reserved for inactive ports. These buffers remain unused. However, if you know that a specific port will never be used (for example, it stays physically disconnected), you can manually free the corresponding queue resources by assigning the built-in "offline" tx-manager with minimum resources:
+由于硬件资源无法在运行时重新分配，RouterOS 无法自动释放为不活动端口预留的队列缓冲区。这些缓冲区会保持未使用状态。但是，如果您知道某个特定端口将永远不会被使用（例如，该端口始终处于物理断开状态），则可以通过为内置的“offline” tx-manager 分配最小资源，手动释放相应的队列资源：
 
 ```ros
 /interface/ethernet/switch/qos/port
@@ -534,30 +534,30 @@ set sfp-sfpplus2 tx-manager=offline
 ```
 
 :::danger
-Do not configure the "offline" tx-manager on the **switch-cpu** port.
+请勿在 **switch-cpu** 端口上配置“offline” tx-manager。
 :::
 :::warning
-When configuring the `tx-manager` setting for a QSFP+ or QSFP28 interface, you must apply the same configuration to all four sub-interfaces of that port. For example, if interface qsfp28-1-1 is active and linked at 100Gbps, while sub-interfaces (qsfp28-1-2, qsfp28-1-3, qsfp28-1-4) show a non-running flag, **do not assign the "offline" tx-manager to those non-running sub-interfaces**. Doing so will affect the 100Gbps link as well. However, if none of the four sub-interfaces are running, it is safe to assign the "offline" tx-manager setting.
+为 QSFP+ 或 QSFP28 接口配置 `tx-manager` 设置时，必须对该端口的全部四个子接口应用相同的配置。例如，如果接口 qsfp28-1-1 处于活动状态并已建立 100Gbps 链路，而子接口（qsfp28-1-2、qsfp28-1-3、qsfp28-1-4）显示 non-running 标志，**请勿将“offline”的 tx-manager 分配给这些未运行的子接口**。否则也会影响 100Gbps 链路。但是，如果四个子接口均未运行，则可以安全地分配“offline”的 tx-manager 设置。
 
-The four sub-interfaces share one hardware port, so the port `usage` values are the same for all of them. The port `stats` counters are kept per sub-interface.
+四个子接口共享同一个硬件端口，因此它们的端口 `usage` 值相同。端口 `stats` 计数器按子接口分别记录。
 :::
 
-## Traffic Prioritization
+## 流量优先级 {#traffic-prioritization}
 
-The hardware supports two types of traffic transmission prioritization:
+硬件支持两种流量传输优先级机制：
 
-- **Strict Priority** - traffic from higher queues is always transmitted first.
-- **Enhanced Transmission Selection (ETS)** - multiple queues participate in packet transmission scheduling at the same time using weighted round-robin.
+- **Strict Priority** - 优先级更高的队列的流量始终优先发送。
+- **Enhanced Transmission Selection (ETS)** - 多个队列通过加权轮询同时参与数据包发送调度。
 
-**Strict Priority** queuing is straightforward. If the highest priority queue (Q7) has packets, those are transmitted first. When Q7 is empty, packets from Q6 get transmitted, and so on. The packets from the lowest priority queue (Q0) are transmitted only if all other queues are empty.
+**严格优先级**排队机制较为简单直接。如果最高优先级队列（Q7）中有数据包，则优先传输这些数据包。当 Q7 为空时，传输 Q6 的数据包，依此类推。只有当其他所有队列都为空时，才传输最低优先级队列（Q0）的数据包。
 
-The downside of strict prioritization is increased latency in lower queues while "overprioritizing" higher queues. Suppose the acceptable latency of TC5 is 20ms, TC3 - 50ms. Traffic appearing in Q5 gets immediately transmitted due to the strict priority of the queue, adding extra latency to every packet in the lower queues (Q4..Q0). A packet burst in Q5 (e.g., a start of a voice call) may temporarily "paralyze" Q3, increasing TC3 latencies over the acceptable 50ms (or even causing packet drops due to a full queue) while TC5 packets get transmitted at &lt;1ms (way below the 20ms limit). Slightly sacrificing TC5 latency by transmitting TC3 packets in between would make everybody happy. That is what **ETS** is for.
+严格优先级的缺点是：在“过度优先”较高优先级队列时，较低优先级队列的时延会增加。假设 TC5 的可接受时延为 20 ms，TC3 为 50 ms。由于队列具有严格优先级，进入 Q5 的流量会被立即发送，从而为较低优先级队列（Q4..Q0）中的每个数据包增加额外时延。Q5 中的突发数据包（例如语音呼叫开始时）可能会暂时“瘫痪” Q3，使 TC3 的时延超过可接受的 50 ms（甚至因队列已满而导致丢包），而 TC5 数据包则以 &lt;1ms 的时延发送（远低于 20 ms 的限制）。如果通过穿插发送 TC3 数据包来略微牺牲 TC5 的时延，就能让各方都满意。这正是 **ETS** 的用途。
 
-**Enhanced Transmission Selection (ETS)** schedules traffic for transmission from multiple queues (group members) in a weighted round-robin manner. A queue's weight sets the number of packets transmitted from the queue in each round. For example, if Q2, Q1, and Q0 are the group members, and their weights are 3, 2, and 1, respectively, the scheduler transmits 3 packets from Q2, 2 from Q1, and 1 from Q0. The actual transmission order in each round of the above example is "Q2, Q1, Q0, Q2, Q1, Q2" - for even fairer scheduling.
+**增强传输选择（ETS）**以加权轮询的方式，从多个队列（组成员）中调度流量进行发送。队列的权重决定了每轮从该队列发送的数据包数量。例如，如果 Q2、Q1 和 Q0 是组成员，其权重分别为 3、2 和 1，则调度器会从 Q2 发送 3 个数据包，从 Q1 发送 2 个，从 Q0 发送 1 个。在上述示例的每一轮中，实际发送顺序为“Q2、Q1、Q0、Q2、Q1、Q2”，从而实现更公平的调度。
 
-There are two hardware groups: `low-priority-group` and `high-priority-group`. There is a strict priority ordering between the two groups: the low-priority-group transmits only when *all* queues in the high-priority-group are empty. However, it is possible to use only one group for all queues.
+共有两个硬件组：`low-priority-group` 和 `high-priority-group`。两组之间存在严格的优先级顺序：仅当 high-priority-group 中的*所有*队列均为空时，low-priority-group 才会发送。不过，也可以仅使用一个组来承载所有队列。
 
-The default (built-in) RouterOS queue setup is listed below. Q3-Q5 share the bandwidth within the high-priority group, where packets are transmitted while Q6 and Q7 are empty. Q0-Q2 are the members of the low-priority-group, where packets are transmitted while Q3-Q7 are empty.
+RouterOS 的默认（内置）队列设置如下所示。Q3-Q5 在高优先级组内共享带宽，当 Q6 和 Q7 为空时才会发送数据包。Q0-Q2 是 low-priority-group 的成员，当 Q3-Q7 为空时才会发送数据包。
 
 ```ros
 [admin@MikroTik] /interface/ethernet/switch/qos/tx-manager/queue> print 
@@ -574,48 +574,48 @@ Columns: TX-MANAGER, TRAFFIC-CLASS, SCHEDULE, WEIGHT, QUEUE-BUFFERS, USE-SHARED-
 ```
 
 :::tip
-It is recommended that all group members are adjacent to each other.
+建议所有组成员彼此相邻。
 :::
 
-## Active Queue Management (AQM)
+## 主动队列管理（AQM） {#active-queue-management-aqm}
 
-### Weighted Random Early Detection (WRED)
+### 加权随机早期检测（WRED） {#weighted-random-early-detection-wred}
 
-WRED is a congestion control mechanism that operates on a per-queue basis. It signals congestion events to end-point devices by dropping packets before queue overflow occurs. WRED relies on rate throttling mechanisms in end-points that respond to packet loss, such as TCP/IP.
+WRED 是一种按队列运行的拥塞控制机制。它会在队列溢出之前丢弃数据包，从而向终端设备发出拥塞事件信号。WRED 依赖终端中响应丢包的速率节流机制，例如 TCP/IP。
 
-WRED uses a randomized packet drop algorithm to anticipate congestion events and respond to them by throttling traffic rates before congestion actually happens. The randomness property of WRED prevents throughput collapse caused by global synchronization of TCP flows.
+WRED 使用随机丢包算法预判拥塞事件，并在拥塞实际发生前通过限制流量速率来响应。WRED 的随机性可防止 TCP 流全局同步所导致的吞吐量崩溃。
 
-WRED can be enabled or disabled per queue in each Tx Manager. Disable WRED for lossless traffic classes. There is also no reason to enable WRED on high-speed ports where congestion should not occur in the first place.
+可以在每个 Tx Manager 中按队列启用或禁用 WRED。对于无损流量类别，应禁用 WRED。在本来就不应发生拥塞的高速端口上，也没有理由启用 WRED。
 
-The behavior is controlled via the WRED threshold (`wred-threshold` in [`/interface/ethernet/switch/qos/settings`](/docs/cli-reference/interface/ethernet/switch/qos/settings)): a margin below the queue's full shared buffer limit (cap). How the switch applies it depends on the switch chip.
+该行为通过 WRED 阈值控制（[`/interface/ethernet/switch/qos/settings`](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）：即低于队列共享缓冲区总上限（cap）的余量。交换机如何应用该阈值取决于交换芯片。
 
-On switch chips without Dynamic Buffers, enabling WRED on a queue lowers its shared cap by the margin, so that enough buffers remain for the other queues. The `queueX-shared-packet-cap` and `queueX-shared-byte-cap` values in `/interface/ethernet/switch/qos/port/print usage` show the lowered cap. Random packet drops begin when queue usage exceeds it:
+对于不支持 Dynamic Buffers 的交换芯片，在队列上启用 WRED 会按该余量降低其共享上限，以便为其他队列保留足够的缓冲区。`/interface/ethernet/switch/qos/port/print usage` 中的 `queueX-shared-packet-cap` 和 `queueX-shared-byte-cap` 值显示降低后的上限。当队列用量超过该上限时，开始随机丢包：
 
 - `queueX-packet-use > queueX-shared-packet-cap`, or
 - `queueX-byte-use > queueX-shared-byte-cap`.
 
-The more the usage exceeds the lowered cap, the higher the packet drop chance becomes, reaching 100% at the lowered cap plus `wred-packet-cap` or `wred-byte-cap` (in `/interface/ethernet/switch/qos/monitor`).
+用量超出降低后的上限越多，丢包概率越高；当用量达到降低后的上限加 `wred-packet-cap` 或 `wred-byte-cap`（在 `/interface/ethernet/switch/qos/monitor` 中）时，丢包概率达到 100%。
 
-On switch chips with Dynamic Buffers, the switch chip adjusts the queue limits by itself, and the WRED threshold sets the relative queue fill level at which random drops begin.
+对于支持 Dynamic Buffers 的交换芯片，交换芯片会自行调整队列限制，WRED 阈值则设置开始随机丢包的相对队列填充水平。
 
-RouterOS selects the size of the margin from the queue or shared pool capacities. The `wred-threshold` setting chooses between three sizes: `low`, `medium` (default) and `high`. A higher threshold is a larger margin, so drops begin sooner. In some configurations, two or all three settings start drops at the same point:
+RouterOS 根据队列或共享池容量来确定余量的大小。`wred-threshold` 设置可在三档大小之间选择：`low`、`medium`（默认）和 `high`。阈值越高，余量越大，丢弃也就越早开始。在某些配置中，两档或全部三档设置会在同一位置开始丢弃：
 
-- On switch chips without Dynamic Buffers, a shared cap cannot go below a minimum value. When the `medium` margin already reaches it, `high` lowers the cap no further, so both start at the same point. Larger `shared-buffers` or `lossless-buffers` values in the QoS settings raise the caps, and the settings then differ again.
-- On switch chips with Dynamic Buffers, the switch chip supports only a few fill levels. At low PFC pause thresholds, all `wred-threshold` values can map to the same fill level.
+- 在不支持 Dynamic Buffers 的交换芯片上，共享上限不能低于某个最小值。当 `medium` 余量已经达到该值时，`high` 也无法进一步降低上限，因此两者从同一位置开始。QoS 设置中较大的 `shared-buffers` 或 `lossless-buffers` 值会提高上限，此时各档设置又会有所不同。
+- 在支持 Dynamic Buffers 的交换芯片上，交换芯片仅支持少数几个填充级别。当 PFC 暂停阈值较低时，所有 `wred-threshold` 值都可能映射到同一填充级别。
 
 :::danger
-WRED requires the respective Tx queue to use shared buffers (**use-shared-buffers=yes**).
+WRED 要求相应的 Tx 队列使用共享缓冲区（**use-shared-buffers=yes**）。
 :::
 
-Choosing a WRED threshold value involves a tradeoff between congestion anticipation and burst absorption. Setting a higher WRED threshold may lead to earlier traffic rate throttling and, therefore, resolve congestion. However, a high threshold causes packet drops in limited traffic bursts that could be absorbed by the queue buffers and transmitted losslessly if WRED didn't activate.
+选择 WRED 阈值需要在拥塞预判与突发吸收之间权衡。设置较高的 WRED 阈值可能会更早地限制流量速率，从而缓解拥塞。然而，高阈值会使有限的流量突发发生丢包，而这些突发本可被队列缓冲区吸收；若 WRED 未触发，则可无损发送。
 
-For example, initiating a remote database connection usually starts with heavier traffic (a "packet burst") during the initialization phase, then the traffic rate drops to a "reasonable" level. Any packet drop during the initialization phase results in a slower database connection due to the need for retransmission. Therefore, lowering the WRED threshold or entirely disabling WRED on such traffic is recommended. The opposite case is video streaming, where early congestion detection helps select a comfortable streaming rate without losing too much bandwidth on retransmission or sacrificing quality level.
+例如，发起远程数据库连接时，初始化阶段通常先产生较大的流量（“数据包突发”），随后流量速率降至“合理”水平。初始化期间任何丢包都会因需要重传而导致数据库连接变慢。因此，建议对此类流量降低 WRED 阈值，或完全禁用 WRED。相反的情况是视频流，早期拥塞检测有助于选择舒适的流媒体速率，而不会因重传损失过多带宽，也不会牺牲质量级别。
 
 :::info
-Use Switch Rules (ACL) or other QoS Marking techniques to differentiate traffic and place packets into queues with the desired WRED settings.
+使用 Switch Rules (ACL) 或其他 QoS Marking 技术来区分流量，并将数据包放入具有所需 WRED 设置的队列。
 :::
 
-The following script applies WRED only to TCP/IP traffic by redirecting it to queue2. UDP and other packets remain in queue1 since their end-points typically cannot respond to early drops. Queue1 and queue2 are scheduled equally without prioritizing one queue over another:
+以下脚本通过将 TCP/IP 流量重定向到 queue2，仅对 TCP/IP 流量应用 WRED。UDP 及其他数据包仍留在 queue1 中，因为其端点通常无法对早期丢弃作出响应。queue1 和 queue2 被平等调度，不会优先处理其中一个队列：
 
 ```ros
 /interface/ethernet/switch/qos/profile
@@ -632,54 +632,54 @@ set [find where traffic-class=1] weight=2 schedule=low-priority-group use-shared
 set [find where traffic-class=2] weight=2 schedule=low-priority-group use-shared-buffers=yes wred=yes
 ```
 
-## Explicit Congestion Notification (ECN)
+## 显式拥塞通知（ECN） {#explicit-congestion-notification-ecn}
 
-Certain switch chip models support hardware-level ECN marking for IP packets, compliant with RFC 3168. The switch chip marks packets with its WRED mechanism: instead of dropping packets during congestion, it marks them with the CE (Congestion Experienced, binary 11) flag in the ECN field. Only ECN-capable IP packets can receive this mark—those with the ECN field value set to ECT(1) or ECT(0) (binary 01 or 10). Non-ECN-capable transport packets (ECN=00) are never marked. If a packet already carries the CE mark (ECN=11), it retains this designation regardless of whether the device experiences congestion.
+某些交换芯片型号支持针对 IP 数据包的硬件级 ECN 标记，并符合 RFC 3168 规范。交换芯片通过其 WRED 机制标记数据包：在拥塞期间不丢弃数据包，而是在 ECN 字段中为其打上 CE（Congestion Experienced，二进制 11）标志。只有具备 ECN 能力的 IP 数据包才能被打上该标记，即 ECN 字段值设置为 ECT(1) 或 ECT(0)（二进制 01 或 10）的数据包。不具备 ECN 能力的传输数据包（ECN=00）绝不会被标记。如果数据包已带有 CE 标记（ECN=11），则无论设备是否发生拥塞，它都会保留该标识。
 
-Enable ECN marking by setting **ecn=yes** on the desired [Tx Manager Queue](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager).
-
-:::danger
-The ECN marking mechanism requires the respective Tx queue to use shared buffers (**use-shared-buffers=yes**).
-:::
-
-A packet receives the CE mark when **all** of the following conditions are met:
-
-1. The packet is IPv4 or IPv6.
-2. The ECN field value in the IP header is either ECT(1) or ECT(0).
-3. The egress port's Tx Queue has **ecn=yes** enabled and uses shared buffers (**use-shared-buffers=yes**).
-4. Queue usage exceeds the shared buffer capacity: `queueX-packet-use > queueX-shared-packet-cap` or `queueX-byte-use > queueX-shared-byte-cap`. On switch chips with Dynamic Buffers, the queue reaches the fill level that `wred-threshold` sets.
-
-ECN marking uses the WRED threshold as WRED drops do (see [Weighted Random Early Detection (WRED)](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)), also on queues with `wred=no`. On switch chips without Dynamic Buffers, enabling ECN on a queue lowers its shared cap by the margin, and the chance of a mark grows with the queue usage above the lowered cap. A higher `wred-threshold` starts the marking sooner, so the senders slow down earlier, except in the configurations where the settings start marking at the same point. ECN marking does not need WRED drops on the queue.
+要启用 ECN 标记，请在所需的 [Tx Manager Queue](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager) 上设置 **ecn=yes**。
 
 :::danger
-ECN prevents drops of ECN-capable packets, so queue usage may exceed WRED thresholds if the traffic sender does not respond to congestion notification in time.
+ECN 标记机制要求相应的 Tx 队列使用共享缓冲区（**use-shared-buffers=yes**）。
 :::
 
-ECN marking protects only ECN-capable packets. When a queue has **ecn=yes**, the switch treats its non-ECT traffic (ECN=00) as lossy, also when the queue belongs to a lossless traffic class. These packets are dropped under congestion before the switch pauses the senders with PFC. Set **ecn=yes** on a queue only when its senders mark their packets as ECT(0) or ECT(1). A queue that carries both, for example RDMA traffic marked by the hosts and unmarked bulk TCP, is lossless only for the marked packets.
+当满足以下**全部**条件时，数据包会收到 CE 标记：
 
-## Priority-based Flow Control (PFC)
+1. 数据包为 IPv4 或 IPv6。
+2. IP 头中的 ECN 字段值为 ECT(1) 或 ECT(0)。
+3. 出端口的 Tx Queue 已启用 **ecn=yes**，并使用共享缓冲区（**use-shared-buffers=yes**）。
+4. 队列用量超过共享缓冲区容量：`queueX-packet-use > queueX-shared-packet-cap` 或 `queueX-byte-use > queueX-shared-byte-cap`。在带 Dynamic Buffers 的交换芯片上，队列达到 `wred-threshold` 所设置的填充水平。
 
-Priority-based Flow Control (PFC) enables lossless operation for up to eight traffic classes, ensuring that congestion in one traffic class does not pause traffic in other classes. This allows loss-sensitive traffic types to coexist with loss-tolerant traffic types on the same network.
+ECN 标记与 WRED 丢弃一样使用 WRED 阈值（请参阅 [加权随机早期检测（WRED）](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)），在 `wred=no` 的队列上也是如此。在不带 Dynamic Buffers 的交换芯片上，在队列上启用 ECN 会将其共享上限下调一个余量，并且随着队列用量超过下调后的上限，标记概率会增加。较高的 `wred-threshold` 会更早开始标记，因此发送方会更早减速，但在设置会在同一点开始标记的配置中除外。ECN 标记不需要队列上发生 WRED 丢弃。
 
-PFC-capable switch chips comply with IEEE 802.1Qbb PFC standard, meaning they can generate and respond to PFC frames. When congestion occurs on an egress port, the source port transmits a PFC frame for the affected traffic class. The generated PFC frames use timer value 0xFFFF for pause (XOFF) and 0x0 for resume (XON), with the appropriate bit set in the priority enable vector. On the receiving end, the PFC frame pauses the specific priority queues on the destination port for the duration specified in the PFC frame.
+:::danger
+ECN 可防止支持 ECN 的数据包被丢弃，因此，如果流量发送方未及时响应拥塞通知，队列用量可能会超过 WRED 阈值。
+:::
 
-In RouterOS, PFC configuration is organized into profiles. Each port can be assigned to a specific PFC profile, which defines the traffic classes to enable PFC on, the pause and resume thresholds for sending XOFF and XON frames respectively, and whether the assigned ports should transmit and/or receive PFC frames.
+ECN 标记仅保护支持 ECN 的数据包。当队列具有 **ecn=yes** 时，交换机会将其非 ECT 流量（ECN=00）视为有损流量，即使该队列属于无损流量类别也是如此。发生拥塞时，这些数据包会在交换机通过 PFC 暂停发送方之前被丢弃。仅当队列的发送方将其数据包标记为 ECT(0) 或 ECT(1) 时，才在该队列上设置 **ecn=yes**。同时承载这两种流量的队列（例如由主机标记的 RDMA 流量和未标记的批量 TCP 流量）仅对已标记的数据包是无损的。
 
-When congestion occurs on an egress port, PFC is triggered on the ingress port. Shared buffers must be used to associate the amount of ingress traffic with the packets waiting in Tx queues. For each PFC-enabled traffic class, set **use-shared-buffers=yes** on the corresponding Tx queue.
+## 基于优先级的流量控制（PFC） {#priority-based-flow-control-pfc}
+
+基于优先级的流量控制（PFC）可为最多八个流量类别实现无损运行，确保某一流量类别中的拥塞不会暂停其他类别的流量。这样，对丢包敏感的流量类型便可与容忍丢包的流量类型共存于同一网络。
+
+支持 PFC 的交换芯片遵循 IEEE 802.1Qbb PFC 标准，这意味着它们能够生成并响应 PFC 帧。当出端口发生拥塞时，源端口会为受影响的流量类别发送 PFC 帧。生成的 PFC 帧在暂停（XOFF）时使用定时器值 0xFFFF，在恢复（XON）时使用 0x0，并在优先级使能向量中设置相应的位。在接收端，PFC 帧会按帧中指定的时长暂停目标端口上的特定优先级队列。
+
+在 RouterOS 中，PFC 配置以配置文件的形式组织。每个端口可分配到特定的 PFC 配置文件，该文件定义要启用 PFC 的流量类别、分别用于发送 XOFF 和 XON 帧的暂停与恢复阈值，以及所分配的端口应发送和/或接收 PFC 帧。
+
+当出端口发生拥塞时，PFC 会在入端口上触发。必须使用共享缓冲区，将入向流量的大小与等待在 Tx 队列中的数据包关联起来。对于每个已启用 PFC 的流量类别，请在相应的 Tx 队列上设置 **use-shared-buffers=yes**。
 
 :::info
-RouterOS implements a 1:1 mapping between traffic classes and Tx queues. Packets with traffic class 0 are enqueued in queue0, TC1 in queue1, and so on up to TC7 in queue7. Therefore, the terms "traffic class" and "Tx queue" are used interchangeably throughout this documentation.
+RouterOS 在流量类别与 Tx 队列之间实现 1:1 映射。流量类别为 0 的数据包入队到 queue0，TC1 入队到 queue1，依此类推，直到 TC7 入队到 queue7。因此，在本文档中，“流量类别”与“Tx 队列”这两个术语可互换使用。
 :::
 
-When selecting pause and resume thresholds, account for the delay in transmitting and processing PFC frames. For example, device A experiences congestion at time T, sends a PFC pause frame to device B, and B processes the frame and stops transmitting at time T+D. During the delta time D, device B continues sending traffic, and device A needs free buffers to absorb it. A pause threshold of 100% leaves none, and packets drop, which is unacceptable for lossless traffic classes. The resume threshold is the distance below the pause threshold at which a paused port can send again. A resume threshold equal to the pause threshold lets the port send again only when its packets have left the buffer, so the congested port idles during the delta time D, reducing throughput.
+选择暂停阈值和恢复阈值时，需要考虑 PFC 帧的传输和处理延迟。例如，设备 A 在时刻 T 发生拥塞，向设备 B 发送一个 PFC 暂停帧，B 处理该帧并在时刻 T+D 停止发送。在增量时间 D 内，设备 B 继续发送流量，设备 A 需要有空闲缓冲区来吸收这些流量。暂停阈值设为 100% 时不会留下空闲缓冲区，数据包将被丢弃，这对无损流量类别是不可接受的。恢复阈值是低于暂停阈值的一个差值，处于暂停状态的端口在达到该差值时可以重新发送。当恢复阈值等于暂停阈值时，端口只有在自己的数据包离开缓冲区后才能再次发送，因此拥塞端口在增量时间 D 内处于空闲状态，吞吐量随之下降。
 
-Each pause threshold applies to one ingress port. The switch also limits the fill level of the whole lossless buffer pool. When the pool reaches this global limit, the switch pauses all ports with a PFC profile at the same time (global XOFF), including ports that send nothing to the congested port. The global XOFF is a last resort against packet drops. Choose thresholds that keep the pool below the global limit, so that the switch pauses only the ports that send to a congested port:
+每个暂停阈值适用于一个入端口。交换机还会限制整个无损缓冲池的填充水平。当缓冲池达到该全局上限时，交换机会同时暂停所有带 PFC profile 的端口（全局 XOFF），包括没有向拥塞端口发送流量的端口。全局 XOFF 是避免丢包的最后手段。请选择能使缓冲池低于全局上限的阈值，这样交换机只会暂停向拥塞端口发送流量的端口：
 
-- On switch chips without **Dynamic Buffers** (see the QoS Device Support table), the per-port limits do not scale with the number of congested ports, so RouterOS sets a conservative global limit to prevent buffer overflow. Keep each pause threshold below 50% of the pool, preferably at 25% or less.
-- On switch chips with **Dynamic Buffers**, the per-port limits shrink as more ports congest, and the global XOFF triggers only at a much higher pool fill level.
-- The buffer use of ports that congest at the same time adds up. For example, two ports with a 50% pause threshold that hold 40% of the pool each stay below their own threshold, but together they fill 80% of the pool and trigger the global XOFF. Lower the thresholds when several such ports can congest at the same time.
+- 对于不带 **Dynamic Buffers** 的交换芯片（请参阅 QoS Device Support 表），每端口上限不会随拥塞端口数量而变化，因此 RouterOS 会设置一个保守的全局上限，以防止缓冲区溢出。请将每个暂停阈值保持在缓冲池的 50% 以下，最好为 25% 或更低。
+- 对于带 **Dynamic Buffers** 的交换芯片，每端口上限会随着拥塞端口数量增加而缩小，而且只有在缓冲池填充水平高得多时才会触发全局 XOFF。
+- 同时发生拥塞的端口，其缓冲区用量会累加。例如，两个暂停阈值为 50% 的端口各自占用缓冲池的 40%，虽然都低于各自的阈值，但合计会占满缓冲池的 80% 并触发全局 XOFF。当可能同时有多个这样的端口发生拥塞时，请降低阈值。
 
-The default thresholds, `auto`, are chosen to work in most configurations. Thresholds and ECN tuned for one kind of traffic work better for that traffic: for RDMA between NVIDIA DGX Spark units, see [NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark).
+默认阈值 `auto` 经过选择，可在大多数配置中正常工作。针对某一类流量调优的阈值和 ECN 在该类流量下效果更好：NVIDIA DGX Spark 设备之间使用 RDMA 时，请参阅 [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)。
 
 PFC receive needs the egress rate of all associated queues to calculate the pause time. For a PFC-enabled traffic class without a set rate, the switch uses the link speed. The derived rate is in `egress-rate-queueX-actual` (replace X with the queue number) in `/interface/ethernet/switch/qos/port/print detail`, and the field appears once a PFC profile enables the traffic class. That rate is not stored in the configuration, so it does not appear in `export`. A rate set with `egress-rate-queueX` overrides the link speed and is the rate PFC receive uses. For example, PFC on traffic class 3 on two 10 Gbit/s ports works with no rate set:
 

@@ -1,8 +1,8 @@
 ---
 sidebar_key: "bridging-and-switching/marvell-prestera-switch-chip-features"
 sidebar_position: 1
-title: "Marvell Prestera switch chip features"
-description: 'MikroTik devices with Marvell Prestera switch chip offer high-performance Layer 2 and Layer 3 features including advanced forwarding, routing offloading, VLAN support, QoS, mirroring, and PTP synchronization for precise timekeeping.'
+title: "Marvell Prestera 交换芯片功能"
+description: "搭载 Marvell Prestera 交换芯片的 MikroTik 设备提供高性能的二层和三层功能，包括高级转发、路由卸载、VLAN 支持、QoS、镜像以及用于精确计时的 PTP 同步。"
 tags:
   - 'crs3xx'
   - 'crs5xx'
@@ -11,10 +11,11 @@ tags:
   - 'prestera'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T13:42:36.384Z"
+translated_at: "2026-12-17T14:14:56.243Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "Marvell Prestera 交换芯片功能"
 ---
 
 ---
@@ -890,53 +891,53 @@ set ether1 storm-rate=1 limit-broadcasts=yes limit-unknown-unicasts=yes
 
 **Sub-menu:** `/interface/ethernet/switch/rule`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **copy-to-cpu** (*no \| yes*; Default: **no**) | Clones the matching packet and sends it to the CPU. |
-| **cpu-high-priority** (*no \| yes*; Default: **no**) | Sends the matching packets to the CPU high-priority queue (`queue1`). Requires `redirect-to-cpu=yes` or `copy-to-cpu=yes` in the same rule. See [To CPU QoS](/docs/bridging-and-switching/quality-of-service#to-cpu-qos). |
-| **disabled** (*yes \| no*; Default: **no**) | Enables or disables the ACL entry. |
-| **dscp** (*0..63*) | Matching the DSCP field of the packet (only applies to IPv4 packets). |
-| **dst-address** (*IP address/Mask*) | Matching destination IPv4 address and mask. If `mac-protocol=arp` is specified, matches the destination IP in ARP packets. Without `mac-protocol`, matches only IPv4 packets. |
-| **dst-address6** (*IPv6 address/Mask*) | Matching destination IPv6 address and mask. |
-| **dst-mac-address** (*MAC address/Mask*) | Matching destination MAC address and mask. |
-| **dst-port** (*0..65535*) | Matching destination protocol port number (applies to IPv4 and IPv6 packets if `mac-protocol` is not specified). |
-| **flow-label** (*0..1048575*) | Matching IPv6 flow label. |
-| **mac-protocol** (*802.2 \| arp \| capsman \| dot1x \| homeplug-av \| ip \| ipv6 \| ipx \| lacp \| lldp \| loop-protect \| macsec \| mpls-multicast \| mpls-unicast \| mvrp \| packing-compr \| packing-simple \| pppoe \| pppoe-discovery \| rarp \| romon \| service-vlan \| vlan \| or 0..65535 \| or 0x0000-0xffff*) | Matching a particular MAC protocol specified by protocol name or number |
-| **mirror** (*no \| yes*) | Clones the matching packet and sends it to the mirror-target port. |
-| **new-dst-ports** (*ports \| bond \| all*) | Changes the destination port to the specified value: <br/><ul><li>If the setting is left empty (e.g. <code>new-dst-ports=""</code>), the packet will be dropped;</li><li>If a port or <a href="/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding" rel="nofollow"> hardware-offloaded bonding </a>interface is specified, the packet will be redirected to that port. Only a single port or bond interface is supported;</li><li>if you use the <code>all</code> argument, packet will be allowed to pass through to the egress processing without being dropped;</li><li>If this parameter is not used, the packet will be accepted as is.</li></ul> |
-| **new-qos-profile** (*QoS profile name*) | Assigns the matched packets to the named QoS profile. To send traffic to the CPU high-priority queue, use `cpu-high-priority=yes` instead. |
-| **new-vlan-id** (*0..4095*) | Changes the VLAN ID to the specified value. Requires `vlan-filtering=yes`. |
-| **new-vlan-priority** (*0..7*) | Changes the VLAN priority (priority code point). Requires `vlan-filtering=yes`. This is a legacy option, use `new-qos-profile` instead. |
-| **new-vrf** (*vrf name*) | Assigns ingress traffic to a specified VRF. Requires [hardware-offloaded VRF](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-feature-support) support on the switch chip. On VRF-unaware switches (98DX3xxx and 98DX2xxx series), setting `new-vrf` to anything other than `main` will be treated as `redirect-to-cpu=yes`. |
-| **ports** (*ports \| bond*) | Matching switch interfaces where the rule will apply to incoming traffic. Multiple ports and [hardware-offloaded bonding](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding) interfaces can be selected. Note that the `switch1-cpu` port cannot be selected. If `ports` property is left empty, the rule will apply to all switch interfaces. |
-| **protocol** (*dccp \| ddp \| egp \| encap \| etherip \| ggp \| gre \| hmp \| icmp \| icmpv6 \| idpr-cmtp \| igmp \| ipencap \| ipip \| ipsec-ah \| ipsec-esp \| ipv6 \| ipv6-frag \| ipv6-nonxt \| ipv6-opts \| ipv6-route \| iso-tp4 \| l2tp \| ospf \| pim \| pup \| rdp \| rspf \| rsvp \| sctp \| st \| tcp \| udp \| udp-lite \| vmtp \| vrrp \| xns-idp \| xtp \| or 0..255*) | Matching a particular IP protocol specified by protocol name or number. Only applies to IPv4 packets if `mac-protocol` is not specified. To match certain IPv6 protocols, use the `mac-protocol=ipv6` setting. |
-| **rate** (*0..4294967295*) | Sets ingress traffic limitation (bits per second) for matched traffic. |
-| **redirect-to-cpu** (*no \| yes*) | Changes the destination port of a matching packet to the CPU. |
-| **src-address** (*IP address/Mask*) | Matching source IPv4 address and mask. If `mac-protocol=arp` is specified, matches the source IP in ARP packets. Without `mac-protocol`, matches only IPv4 packets. |
-| **src-address6** (*IPv6 address/Mask*) | Matching source IPv6 address and mask. |
-| **src-mac-address** (*MAC address/Mask*) | Matching source MAC address and mask. |
-| **src-port** (*0..65535*) | Matching source protocol port number (applies to IPv4 and IPv6 packets if `mac-protocol` is not specified). |
-| **switch** (*switch group*) | Matching switch group on which the rule will apply. |
-| **traffic-class** (*0..255*) | Matching IPv6 traffic class. |
-| **vlan-id** (*0..4095*) | Matching VLAN ID. Requires `vlan-filtering=yes`. |
-| **vlan-header** (*not-present \| present*) | Matching VLAN header, whether the VLAN header is present or not. Requires `vlan-filtering=yes`. |
-| **vlan-priority** (*0..7*) | Matching VLAN priority (priority code point). |
+| **copy-to-cpu**（*no \| yes*；默认：**no**） | 克隆匹配的数据包并将其发送到 CPU。 |
+| **cpu-high-priority**（*no \| yes*；默认：**no**） | 将匹配的数据包发送到 CPU 高优先级队列（`queue1`）。需要在同一规则中设置 `redirect-to-cpu=yes` 或 `copy-to-cpu=yes`。请参阅 [To CPU QoS](/docs/bridging-and-switching/quality-of-service#to-cpu-qos)。 |
+| **disabled**（*yes \| no*；默认：**no**） | 启用或禁用该 ACL 条目。 |
+| **dscp**（*0..63*） | 匹配数据包的 DSCP 字段（仅适用于 IPv4 数据包）。 |
+| **dst-address**（*IP 地址/掩码*） | 匹配目标 IPv4 地址和掩码。如果指定了 `mac-protocol=arp`，则匹配 ARP 数据包中的目标 IP。未指定 `mac-protocol` 时，仅匹配 IPv4 数据包。 |
+| **dst-address6**（*IPv6 地址/掩码*） | 匹配目标 IPv6 地址和掩码。 |
+| **dst-mac-address**（*MAC 地址/掩码*） | 匹配目标 MAC 地址和掩码。 |
+| **dst-port**（*0..65535*） | 匹配目标协议端口号（未指定 `mac-protocol` 时适用于 IPv4 和 IPv6 数据包）。 |
+| **flow-label**（*0..1048575*） | 匹配 IPv6 流标签。 |
+| **mac-protocol**（*802.2 \| arp \| capsman \| dot1x \| homeplug-av \| ip \| ipv6 \| ipx \| lacp \| lldp \| loop-protect \| macsec \| mpls-multicast \| mpls-unicast \| mvrp \| packing-compr \| packing-simple \| pppoe \| pppoe-discovery \| rarp \| romon \| service-vlan \| vlan \| 或 0..65535 \| 或 0x0000-0xffff*） | 按协议名称或编号匹配特定的 MAC 协议 |
+| **mirror**（*no \| yes*） | 克隆匹配的数据包并将其发送到 mirror-target 端口。 |
+| **new-dst-ports**（*ports \| bond \| all*） | 将目标端口更改为指定值：<br/><ul><li>如果该设置为空（例如 <code>new-dst-ports=""</code>），数据包将被丢弃；</li><li>如果指定了端口或 <a href="/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding" rel="nofollow">hardware-offloaded bonding</a> 接口，数据包将被重定向到该端口。仅支持单个端口或 bond 接口；</li><li>如果使用 <code>all</code> 参数，数据包将被允许进入出方向处理而不会被丢弃；</li><li>如果未使用此参数，数据包将按原样被接受。</li></ul> |
+| **new-qos-profile**（*QoS 配置文件名称*） | 将匹配的数据包分配到指定的 QoS 配置文件。若要将流量发送到 CPU 高优先级队列，请改用 `cpu-high-priority=yes`。 |
+| **new-vlan-id**（*0..4095*） | 将 VLAN ID 更改为指定值。需要 `vlan-filtering=yes`。 |
+| **new-vlan-priority**（*0..7*） | 更改 VLAN 优先级（优先级代码点）。需要 `vlan-filtering=yes`。这是旧版选项，请改用 `new-qos-profile`。 |
+| **new-vrf**（*VRF 名称*） | 将入方向流量分配到指定的 VRF。需要交换机芯片支持 [hardware-offloaded VRF](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-feature-support)。在不支持 VRF 的交换机（98DX3xxx 和 98DX2xxx 系列）上，将 `new-vrf` 设置为 `main` 以外的任何值都会被视作 `redirect-to-cpu=yes`。 |
+| **ports**（*ports \| bond*） | 匹配规则将应用于入方向流量的交换机接口。可以选择多个端口和 [hardware-offloaded bonding](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding) 接口。请注意，不能选择 `switch1-cpu` 端口。如果 `ports` 属性为空，该规则将应用于所有交换机接口。 |
+| **protocol**（*dccp \| ddp \| egp \| encap \| etherip \| ggp \| gre \| hmp \| icmp \| icmpv6 \| idpr-cmtp \| igmp \| ipencap \| ipip \| ipsec-ah \| ipsec-esp \| ipv6 \| ipv6-frag \| ipv6-nonxt \| ipv6-opts \| ipv6-route \| iso-tp4 \| l2tp \| ospf \| pim \| pup \| rdp \| rspf \| rsvp \| sctp \| st \| tcp \| udp \| udp-lite \| vmtp \| vrrp \| xns-idp \| xtp \| 或 0..255*） | 按协议名称或编号匹配特定的 IP 协议。仅在未指定 `mac-protocol` 时适用于 IPv4 数据包。要匹配某些 IPv6 协议，请使用 `mac-protocol=ipv6` 设置。 |
+| **rate**（*0..4294967295*） | 为匹配流量设置入方向流量限制（比特/秒）。 |
+| **redirect-to-cpu**（*no \| yes*） | 将匹配数据包的目标端口更改为 CPU。 |
+| **src-address**（*IP 地址/掩码*） | 匹配源 IPv4 地址和掩码。如果指定了 `mac-protocol=arp`，则匹配 ARP 数据包中的源 IP。未指定 `mac-protocol` 时，仅匹配 IPv4 数据包。 |
+| **src-address6**（*IPv6 地址/掩码*） | 匹配源 IPv6 地址和掩码。 |
+| **src-mac-address**（*MAC 地址/掩码*） | 匹配源 MAC 地址和掩码。 |
+| **src-port**（*0..65535*） | 匹配源协议端口号（未指定 `mac-protocol` 时适用于 IPv4 和 IPv6 数据包）。 |
+| **switch**（*交换机组*） | 匹配规则将应用的交换机组。 |
+| **traffic-class**（*0..255*） | 匹配 IPv6 流量类别。 |
+| **vlan-id**（*0..4095*） | 匹配 VLAN ID。需要 `vlan-filtering=yes`。 |
+| **vlan-header**（*not-present \| present*） | 匹配 VLAN 头，无论 VLAN 头是否存在。需要 `vlan-filtering=yes`。 |
+| **vlan-priority**（*0..7*） | 匹配 VLAN 优先级（优先级代码点）。 |
 
-### Action parameters
+### 操作参数 {#action-parameters}
 
 - copy-to-cpu
 - redirect-to-cpu
 - cpu-high-priority
 - mirror
-- new-dst-ports (can be used to drop packets)
+- new-dst-ports（可用于丢弃数据包）
 - new-vlan-id
-- new-vlan-priority (legacy, use new-qos-profile instead)
+- new-vlan-priority（旧版，请改用 new-qos-profile）
 - new-vrf
 - new-qos-profile
 - keep-qos-fields
 - rate
 
-### Layer2 condition parameters
+### 二层条件参数 {#layer2-condition-parameters}
 
 - dst-mac-address
 - mac-protocol
@@ -945,36 +946,36 @@ set ether1 storm-rate=1 limit-broadcasts=yes limit-unknown-unicasts=yes
 - vlan-header
 - vlan-priority
 
-### Layer3 condition parameters
+### 三层条件参数 {#layer3-condition-parameters}
 
 - dscp
 - protocol
-- IPv4 conditions:
+- IPv4 条件：
   - dst-address
   - src-address
-- IPv6 conditions:
+- IPv6 条件：
   - dst-address6
   - flow-label
   - src-address6
   - traffic-class
 
-### Layer4 condition parameters
+### 四层条件参数 {#layer4-condition-parameters}
 
 - dst-port
 - src-port
 
 :::warning
-For VLAN-related matchers or VLAN-related action parameters to work, you need to enable `vlan-filtering` on the bridge interface and make sure that hardware offloading is enabled on those ports, otherwise, these parameters will not have any effect.
+要使与 VLAN 相关的匹配器或 VLAN 相关的动作参数生效，需要在网桥接口上启用 `vlan-filtering`，并确保在这些端口上启用了硬件卸载，否则这些参数将不会生效。
 :::
 :::warning
-When bridge interface `ether-type` is set to `0x8100`, then VLAN-related ACL rules are relevant to frames tagged using regular/customer VLAN (TPID 0x8100); this includes `vlan-id` and `new-vlan-id`. When bridge interface `ether-type` is set to `0x88a8`, then ACL rules are relevant to frames tagged with 802.1ad service tag (TPID 0x88a8).
+当网桥接口的 `ether-type` 设置为 `0x8100` 时，与 VLAN 相关的 ACL 规则作用于使用常规/客户 VLAN（TPID 0x8100）标记的帧；这包括 `vlan-id` 和 `new-vlan-id`。当网桥接口的 `ether-type` 设置为 `0x88a8` 时，ACL 规则作用于带有 802.1ad 服务标签（TPID 0x88a8）标记的帧。
 :::
 
-### Rule counters
+### 规则计数器 {#rule-counters}
 
-Each ACL rule counts the number of packets and bytes it has matched. These counters allow verifying whether a rule is working as expected and how much traffic it handles.
+每条 ACL 规则都会统计其匹配的数据包数和字节数。通过这些计数器，可验证规则是否按预期工作，以及处理了多少流量。
 
-Counters are not displayed by the default `print` command, use `print stats` in the `/interface/ethernet/switch/rule` menu to display them:
+默认的 `print` 命令不显示计数器。在 `/interface/ethernet/switch/rule` 菜单中使用 `print stats` 可显示计数器：
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/switch/rule/print stats
@@ -986,23 +987,23 @@ Columns: SWITCH, COPY-TO-CPU, REDIRECT-TO-CPU, BYTES, PACKETS
 1 switch1  no           no                   0        0
 ```
 
-In this example, the first rule has matched 366 packets (68716 bytes), while the second rule has not matched any traffic yet.
+在本例中，第一条规则已匹配 366 个数据包（68716 字节），而第二条规则尚未匹配任何流量。
 
-Use the `reset-counters` command to clear the counters of selected rules, or `reset-counters [find]` to clear the counters of all rules at once:
+使用 `reset-counters` 命令清除所选规则的计数器，或使用 `reset-counters [find]` 一次性清除所有规则的计数器：
 
 ```ros
 [admin@MikroTik] > /interface/ethernet/switch/rule/reset-counters 0
 ```
 
-WinBox shows the same counters in the **Statistics** tab of a rule window, together with the byte and packet rate graphs. The **Reset Counters** and **Reset All Counters** commands are in the rule window. Switches that do not count ACL traffic do not show the counters or the reset commands.
+WinBox 在规则窗口的 **Statistics** 选项卡中显示相同的计数器，以及字节速率和数据包速率图。**Reset Counters** 和 **Reset All Counters** 命令位于规则窗口中。不统计 ACL 流量的交换机不会显示计数器或重置命令。
 
-## Port Security
+## 端口安全 {#port-security}
 
 ---
 
-It is possible to limit allowed MAC addresses on a single switch port. For example, to allow the 64:D1:54:81:EF:8E MAC address on a switch port, start by switching multiple ports together. In this example, 64:D1:54:81:EF:8E is going to be located behind **ether1**.
+可以限制单个交换机端口上允许的 MAC 地址。例如，要在交换机端口上允许 MAC 地址 64:D1:54:81:EF:8E，首先将多个端口加入同一个交换组。在本例中，64:D1:54:81:EF:8E 将位于 **ether1** 之后。
 
-Create an ACL rule to allow the given MAC address and drop all other traffic on **ether1** (for ingress traffic):
+创建一条 ACL 规则，以允许指定的 MAC 地址并丢弃 **ether1** 上的所有其他流量（针对入站流量）：
 
 ```ros
 /interface/ethernet/switch/rule
@@ -1010,8 +1011,7 @@ add ports=ether1 src-mac-address=64:D1:54:81:EF:8E/FF:FF:FF:FF:FF:FF switch=swit
 add new-dst-ports="" ports=ether1 switch=switch1
 ```
 
-Egress traffic can still contain information that should not reach devices with unknown MAC addresses.  
-Assuming the ports are switched, disable MAC learning and disable unknown unicast flooding on **ether1**:
+出站流量仍可能包含不应到达 MAC 地址未知的设备的信息。假设这些端口已加入交换组，请禁用 MAC 学习，并在 **ether1** 上禁用未知单播泛洪：
 
 ```ros
 /interface/bridge
@@ -1021,7 +1021,7 @@ add bridge=bridge1 interface=ether1 hw=yes learn=no unknown-unicast-flood=no
 add bridge=bridge1 interface=ether2 hw=yes
 ```
 
-With MAC learning disabled, you need to add a static host entry for 64:D1:54:81:EF:8E (for egress traffic):
+禁用 MAC 学习后，需要为 64:D1:54:81:EF:8E 添加静态主机条目（针对出站流量）：
 
 ```ros
 /interface/bridge/host
@@ -1029,49 +1029,49 @@ add bridge=bridge1 interface=ether1 mac-address=64:D1:54:81:EF:8E
 ```
 
 :::warning
-Broadcast and multicast traffic will still be sent out from **ether1**. You can use the `broadcast-flood` and `unknown-multicast-flood` parameters to prevent it. Note that some solutions might depend on these settings, such as streaming protocols and DHCP.
+广播和多播流量仍会从 **ether1** 发出。可以使用 `broadcast-flood` 和 `unknown-multicast-flood` 参数阻止。注意，某些方案可能依赖这些设置，例如流媒体协议和 DHCP。
 :::
 
-## Dual Boot
+## 双启动 {#dual-boot}
 
 ---
 
-The “dual boot” feature allows you to choose which operating system you prefer to use on CRS3xx series switches, RouterOS or SwOS. The Device operating system could be changed using:
+“双启动”功能允许你在 CRS3xx 系列交换机上选择要使用的操作系统：RouterOS 或 SwOS。可通过以下方式更改设备的操作系统：
 
-- Command-line (`/system/routerboard/settings/set boot-os=swos`)
+- 命令行（`/system/routerboard/settings/set boot-os=swos`）
 - Winbox
 - Webfig
-- Serial Console
+- 串口控制台
 
-More details about SwOS are described here: [SwOS manual](https://help.mikrotik.com/docs/display/SWOS/SwOS).
+有关 SwOS 的更多详细信息，请参阅：[SwOS 手册](https://help.mikrotik.com/docs/display/SWOS/SwOS)。
 
 :::warning
-To check if a model supports booting into SwOS, refer to the [SwOS Model table](https://help.mikrotik.com/docs/spaces/SWOS/pages/76415036/CRS3xx+and+CSS3xx+series+Manual#CRS3xxandCSS3xxseriesManual-Models) and the product page under Specifications "Operating System".
+要检查某个型号是否支持启动进入 SwOS，请参阅 [SwOS 型号表](https://help.mikrotik.com/docs/spaces/SWOS/pages/76415036/CRS3xx+and+CSS3xx+series+Manual#CRS3xxandCSS3xxseriesManual-Models) 以及 Specifications 下“Operating System”对应的产品页面。
 :::
 
-## Configuring SwOS using RouterOS
+## 使用 RouterOS 配置 SwOS {#configuring-swos-using-routeros}
 
 ---
 
-Since RouterOS 6.43 it is possible to load, save and reset SwOS configuration, as well as upgrade SwOS and set an IP address for the CRS3xx series switches by using RouterOS:
+自 RouterOS 6.43 起，可以通过 RouterOS 加载、保存和重置 SwOS 配置，升级 SwOS，并为 CRS3xx 系列交换机设置 IP 地址：
 
-- Save configuration with `/system/swos/save-config`.
+- 使用 `/system/swos/save-config` 保存配置。
 
 :::warning
-The configuration will be saved on the same device with `swos.config` as a filename. Make sure you download the file from your device since the configuration file will be removed after a reboot.
+配置将以 `swos.config` 为文件名保存在同一设备上。请确保从设备下载该文件，因为重启后配置文件将被删除。
 :::
 
-- Load configuration with `/system/swos/load-config`.
-- Change password with `/system/swos/password`.
-- Reset configuration with `/system/swos/reset-config`.
-- Upgrade SwOS from RouterOS using `/system/swos/upgrade`.
+- 使用 `/system/swos/load-config` 加载配置。
+- 使用 `/system/swos/password` 更改密码。
+- 使用 `/system/swos/reset-config` 重置配置。
+- 在 RouterOS 中使用 `/system/swos/upgrade` 升级 SwOS。
 
 :::warning
-The upgrade command will automatically install the latest available SwOS primary backup version, make sure that your device has access to the Internet in order for the upgrade process to work properly. When the device is booted into SwOS, the version number will include the letter "p", indicating a primary backup version. You can then install the latest available SwOS secondary main version from the SwOS "Upgrade" menu.
+升级命令将自动安装最新可用的 SwOS 主备份版本。请确保设备可访问 Internet，以便升级过程正常进行。当设备启动进入 SwOS 时，版本号将包含字母“p”，表示这是主备份版本。随后，你可以通过 SwOS 的“Upgrade”菜单安装最新可用的 SwOS 次主版本。
 :::
 
 :::warning
-Starting from RouterOS version 7.17, device-mode restricts SwOS/RouterOS transition for dual-boot; in order to enable: `/system/device-mode/update` routerboard=yes
+从 RouterOS 7.17 版本开始，device-mode 会限制双系统的 SwOS/RouterOS 切换；如需启用：`/system/device-mode/update` routerboard=yes
 :::
 
 | Property | Description |
@@ -1083,7 +1083,7 @@ Starting from RouterOS version 7.17, device-mode restricts SwOS/RouterOS transit
 | **identity** (*name*; Default: **Mikrotik**) | Name of the switch (used for the Mikrotik Neighbor Discovery protocol) |
 | **static-ip-address** (*IP*; Default: **192.168.88.1**) | IP address of the switch in case the address-acquisition-mode is either set to dhcp-with-fallback or static. By setting a static IP address, the address acquisition process does not change, which is DHCP with fallback by default. This means that the configured static IP address will become active only when there are going to be no DHCP servers in the same broadcast domain |
 
-## See also
+## 另请参阅 {#see-also}
 
 [Basic VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching)
 

@@ -2,14 +2,14 @@
 sidebar_key: "authentication-authorization-accounting/user-manager"
 sidebar_position: 6
 title: "User Manager"
-description: 'User Manager is the RADIUS server of RouterOS: add routers and users, send RADIUS attributes, limit speed, traffic and time with profiles, change the plan of a connected user with CoA, limit simultaneous sessions, use user names with a domain and send other realms to another server, use one-time passwords, create vouchers and reports, and back up the database.'
+description: "User Manager 是 RouterOS 的 RADIUS 服务器：添加路由器和用户，发送 RADIUS 属性，通过配置文件限制速度、流量和时间，通过 CoA 更改已连接用户的套餐，限制并发会话，使用带域名的用户名并将其他 realm 发送到另一台服务器，使用一次性密码，创建凭单和报告，以及备份数据库。"
 tags:
   - 'radius'
   - 'authentication'
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T13:42:36.384Z"
+translated_at: "2026-12-17T14:14:56.243Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -514,9 +514,9 @@ NAS 会针对每个会话接受来自 `/radius` 中每台服务器的更改请�
 
 ![An authenticator application shows the six-digit code for 192.168.88.1 and the seconds until it changes](/img/73454df958b000d2.jpg)
 
-## Create many users at once
+## 批量创建多个用户 {#create-many-users-at-once}
 
-`add-batch-users` creates users with random names and passwords. This creates three users with six lowercase letters as the name and a password of eight letters and digits, and gives them a profile:
+`add-batch-users` 使用随机名称和密码创建用户。以下命令创建三个用户，其名称由六个小写字母组成，密码由八个字母和数字组成，并为其分配一个配置文件：
 
 ```ros
 /user-manager/user/add-batch-users number-of-users=3 \
@@ -526,14 +526,14 @@ NAS 会针对每个会话接受来自 `/radius` 中每台服务器的更改请�
     profile=trial comment=guests
 ```
 
-`username-prefix` starts all the names with the same text.
+`username-prefix` 使所有名称都以相同的文本开头。
 
-## Export and print user credentials
+## 导出并打印用户凭据 {#export-and-print-user-credentials}
 
-`generate-voucher` writes the names and passwords of users to a file from a template. The templates are in the folder `um5files/PRIVATE/TEMPLATES/vouchers` of the router:
+`generate-voucher` 根据模板将用户名和密码写入文件。模板位于路由器的 `um5files/PRIVATE/TEMPLATES/vouchers` 文件夹中：
 
-- `printable_vouchers.html` makes a page of cards to print.
-- `export.csv` and `export.xml` make a list for another program.
+- `printable_vouchers.html` 生成可打印的卡片页面。
+- `export.csv` 和 `export.xml` 生成供其他程序使用的列表。
 
 ```ros
 /user-manager/user/generate-voucher \
@@ -542,7 +542,7 @@ NAS 会针对每个会话接受来自 `/radius` 中每台服务器的更改请�
     [find]
 ```
 
-The files are written to `um5files/PRIVATE/GENERATED/vouchers` with `gen_` before the name of the template. The CSV file has one line for each user:
+文件写入 `um5files/PRIVATE/GENERATED/vouchers`，并在模板名称前加上 `gen_`。CSV 文件中每个用户占一行：
 
 ```text
 Login,Password
@@ -552,131 +552,131 @@ Login,Password
 "vqbnad","OGs4Ca7C"
 ```
 
-By default, each user gets a card with the user name, the password and the name of the profile:
+默认情况下，每个用户会获得一张卡片，其中包含用户名、密码和 profile 名称：
 
 ![Three printable vouchers with the MikroTik logo, the user name, the password, the profile name trial and the text "If you want to extend time, please contact reception"](/img/abee06aa890ea583.png)
 
-The files can be copied from the router as any other [file](/docs/system-information-and-utilities/files), or opened in a web browser at `/um/PRIVATE/GENERATED/vouchers/`. The web server refuses the `PRIVATE` folder until a name and a password are set:
+这些文件可以像其他[文件](/docs/system-information-and-utilities/files)一样从路由器复制，也可以在 Web 浏览器中打开 `/um/PRIVATE/GENERATED/vouchers/`。在设置名称和密码之前，Web 服务器会拒绝访问 `PRIVATE` 文件夹：
 
 ```ros
 /user-manager/advanced/set web-private-username=report \
     web-private-password=Report-Pass-1
 ```
 
-The templates can be changed. They can use these variables:
+模板可以修改。可使用以下变量：
 
-- `$(username)` - the name of the user.
-- `$(password)` - the password of the user.
-- `$(userprofname)` - the profile that the user has now.
-- `$(userprofendtime)` - the time when the profile ends, if it has an end.
+- `$(username)` - 用户名。
+- `$(password)` - 用户密码。
+- `$(userprofname)` - 用户当前使用的配置文件。
+- `$(userprofendtime)` - 配置文件的到期时间（如果有到期时间）。
 
-## Generate a usage report
+## 生成使用报告 {#generate-a-usage-report}
 
-`generate-report` writes the sessions to a file, for example for billing. The template `report_default.html` is in `um5files/PRIVATE/TEMPLATES/reports`:
+`generate-report` 将会话写入文件，例如用于计费。模板 `report_default.html` 位于 `um5files/PRIVATE/TEMPLATES/reports`：
 
 ```ros
 /user-manager/generate-report report-template=report_default.html \
     columns=username,uptime,download,upload
 ```
 
-The report is written to `um5files/PRIVATE/GENERATED/reports/gen_report_default.html`. In a web browser it is at `/um/PRIVATE/GENERATED/reports/gen_report_default.html`.
+报告写入 `um5files/PRIVATE/GENERATED/reports/gen_report_default.html`。在 Web 浏览器中，其路径为 `/um/PRIVATE/GENERATED/reports/gen_report_default.html`。
 
 ![A usage report with the user name, uptime, download and upload columns](/img/1a6f9e70c884c21f.webp)
 
-## See and close sessions
+## 查看并关闭会话 {#see-and-close-sessions}
 
-`/user-manager/session` has the active and the finished sessions with their counters. `status` shows which accounting messages were received:
+`/user-manager/session` 包含活动会话和已结束会话及其计数器。`status` 显示收到了哪些计费消息：
 
-- `start`, `interim`, `stop` - the accounting messages of the session.
-- `close-acked` - the session is closed. A closed session can also have `expired`.
+- `start`、`interim`、`stop`：会话的计费消息。
+- `close-acked`：会话已关闭。已关闭的会话也可能处于 `expired` 状态。
 
-`terminate-cause` shows why a session ended: for example `user-request` when the user disconnected, `um-limits-reached` when a limit was reached, `um-user-disabled` when the user was disabled, and `um-admin-request` after `close-session` (`admin-reset` for a HotSpot session).
+`terminate-cause` 显示会话结束的原因：例如用户断开连接时为 `user-request`，达到限制时为 `um-limits-reached`，用户被禁用时为 `um-user-disabled`，执行 `close-session` 后为 `um-admin-request`（对于 HotSpot 会话为 `admin-reset`）。
 
-To disconnect a user, close the session. The NAS must accept disconnect requests:
+要断开用户，请关闭会话。NAS 必须接受断开请求：
 
 ```ros
 /user-manager/session/close-session [find user=mario active]
 ```
 
-`/user-manager/user/monitor` shows the totals of a user, and `/user-manager/router/reset-counters` clears the counters of a router.
+`/user-manager/user/monitor` 显示用户的汇总数据，`/user-manager/router/reset-counters` 清除路由器的计数器。
 
-## Web page for users
+## 用户网页 {#web-page-for-users}
 
-Each user can open a web page to see the statistics of the account and the profiles. The page is at `/um/` of the User Manager router, for example `http://172.31.30.195/um/`. It uses the `www` and `www-ssl` [services](/docs/system-information-and-utilities/services) of the router.
+每个用户都可以打开一个网页，查看账户和配置文件的统计信息。该页面位于 User Manager 路由器的 `/um/`，例如 `http://172.31.30.195/um/`。它使用路由器的 `www` 和 `www-ssl` [服务](/docs/system-information-and-utilities/services)。
 
-The page can be changed. Its files are in the folder `um5files`:
+该页面可以修改。其文件位于 `um5files` 文件夹中：
 
-| File | Description |
+| 文件 | 说明 |
 | :-- | :-- |
-| **css/login.css** | Style sheet of the login page. |
-| **css/user.css** | Style sheet of the page of the user. |
-| **img/PayPal\_mark\_37x23.gif** | PayPal logo. |
-| **img/ajax-loader.gif** | Image that is shown while a page loads. |
-| **img/mikrotik\_logo.png** | MikroTik logo that is shown on all pages. |
-| **js/generic.js** | JavaScript file of all pages. |
-| **js/login.js** | JavaScript file of the login page. |
-| **js/user.js** | JavaScript file of the page of the user. |
-| **user/login\_dynamic.html** | Layout of the login page. |
-| **user/user\_dynamic.html** | Layout of the page of the user. |
+| **css/login.css** | 登录页面的样式表。 |
+| **css/user.css** | 用户页面的样式表。 |
+| **img/PayPal\_mark\_37x23.gif** | PayPal 标志。 |
+| **img/ajax-loader.gif** | 页面加载时显示的图像。 |
+| **img/mikrotik\_logo.png** | 所有页面上显示的 MikroTik 标志。 |
+| **js/generic.js** | 所有页面的 JavaScript 文件。 |
+| **js/login.js** | 登录页面的 JavaScript 文件。 |
+| **js/user.js** | 用户页面的 JavaScript 文件。 |
+| **user/login\_dynamic.html** | 登录页面的布局。 |
+| **user/user\_dynamic.html** | 用户页面的布局。 |
 
-### Sell profiles
+### 销售套餐 {#sell-profiles}
 
-Users can buy a profile on the web page and pay with PayPal. Set the PayPal API account in `/user-manager/advanced` (`paypal-allow`, `paypal-user`, `paypal-password`, `paypal-signature`, `paypal-currency`) and give the profile a `price`.
+用户可在网页上购买套餐并通过 PayPal 付款。在 `/user-manager/advanced` 中设置 PayPal API 账户（`paypal-allow`、`paypal-user`、`paypal-password`、`paypal-signature`、`paypal-currency`），并为套餐设置 `price`。
 
-A profile with a price has the button **Buy this Profile**:
+设置了价格的套餐会显示 **Buy this Profile** 按钮：
 
 ![The profile list with the Buy this Profile button](/img/a947415d24d11d74.webp)
 
-The user continues on the PayPal page, selects how to pay and confirms with **Pay Now**:
+用户继续在 PayPal 页面操作，选择支付方式，并通过 **Pay Now** 确认：
 
 ![The PayPal checkout page with the PayPal balance and a card to pay with, and the Pay Now button](/img/368b0af05bc7f389.webp)
 
-When the payment is completed, User Manager asks PayPal to approve it. After the approval the profile is given to the user.
+支付完成后，User Manager 会请求 PayPal 批准该支付。批准后，该配置文件将分配给用户。
 
 ![The purchased profile in the list of the user](/img/39c330686cc9db0e.webp)
 
-`/user-manager/payment` lists the payments. Only a payment with the status `approved` is complete. `paypal-use-sandbox=yes` uses the test environment of PayPal.
+`/user-manager/payment` 列出支付记录。只有状态为 `approved` 的支付才算完成。`paypal-use-sandbox=yes` 使用 PayPal 的测试环境。
 
-## Back up and move the database
+## 备份并移动数据库 {#back-up-and-move-the-database}
 
-User Manager keeps its users, profiles, routers, sessions and payments in its own database, in the folder set with `db-path` of `/user-manager/database`.
+User Manager 将用户、配置文件、路由器、会话和支付记录保存在自己的数据库中，该数据库位于由 `db-path` 指定的文件夹 `/user-manager/database` 内。
 
-- The system [backup](/docs/getting-started/configuration-management/backup) and `/export` of the router do not include the database.
-- `enabled` and `db-path` are part of the router configuration, not of the database. A configuration reset changes them.
-- Save the database before and after large changes.
+- 路由器的系统[备份](/docs/getting-started/configuration-management/backup)和 `/export` 不包含数据库。
+- `enabled` 和 `db-path` 属于路由器配置，而不属于数据库。重置配置会更改这些设置。
+- 在进行重大更改前后，请保存数据库。
 
 ```ros
 /user-manager/database/save name=um-backup
 ```
 
-This writes the file `um-backup.umb`. `overwrite=yes` replaces a file that exists. To restore, also on another router, copy the file to the router and load it:
+此操作会写入文件 `um-backup.umb`。`overwrite=yes` 会替换已存在的文件。要恢复（也可在另一台路由器上恢复），请将文件复制到该路由器并加载：
 
 ```ros
 /user-manager/database/load name=um-backup
 ```
 
-`load` replaces the database with the saved one. `/user-manager/database/optimize-db` compacts the database file.
+`load` 会用已保存的数据库替换当前数据库。`/user-manager/database/optimize-db` 会压缩数据库文件。
 
-On a new router, install the `user-manager` package and set `enabled=yes` as well: these are not in the saved file. If the address of the User Manager router changes, change it in the `/radius` entry of each NAS.
+在新路由器上，请安装 `user-manager` 软件包，并同时设置 `enabled=yes`：这些都不包含在保存的文件中。如果 User Manager 路由器的地址发生变化，请在每台 NAS 的 `/radius` 条目中更改该地址。
 
-### Migrate from RouterOS v6
+### 从 RouterOS v6 迁移 {#migrate-from-routeros-v6}
 
-After an upgrade from RouterOS v6, User Manager starts with a new, empty database. To convert the old one, the folder of the old User Manager (`user-manager`) with all its files must be on the router. The folder can be renamed or copied to another router.
+从 RouterOS v6 升级后，User Manager 会以全新的空数据库启动。要转换旧数据库，旧 User Manager 的文件夹（`user-manager`）及其所有文件必须位于路由器上。该文件夹可以重命名，也可以复制到另一台路由器。
 
 ```ros
 /user-manager/database/migrate-legacy-db \
     database-path=user-manager
 ```
 
-The command converts the users, profiles, user profiles, limitations, profile limitations, user counters, routers and sessions. `overwrite=yes` replaces the current database.
+该命令会转换用户、配置文件、用户配置文件、限制、配置文件限制、用户计数器、路由器及会话。`overwrite=yes` 会替换当前数据库。
 
-## L2TP/IPsec server with User Manager on the same router
+## L2TP/IPsec 服务器与 User Manager 部署在同一台路由器上 {#l2tpipsec-server-with-user-manager-on-the-same-router}
 
-In this example one router is the L2TP/IPsec server and runs User Manager for its users. It is a separate router with a new configuration, not the routers of the earlier examples.
+在本示例中，一台路由器作为 L2TP/IPsec 服务器，并为其用户运行 User Manager。它是一台采用新配置的独立路由器，并非前面示例中的路由器。
 
 ![Two clients connect over the internet to the router with L2TP/IPsec tunnels](/img/5cb98b1471afb086.webp)
 
-Enable User Manager, add the router itself as a NAS, and add a user:
+启用 User Manager，将路由器本身添加为 NAS，并添加一个用户：
 
 ```ros
 /user-manager/set enabled=yes
@@ -685,7 +685,7 @@ Enable User Manager, add the router itself as a NAS, and add a user:
 /user-manager/user/add name=user1 password=Example-pass-1
 ```
 
-Add the RADIUS client with the same secret and let PPP use it:
+使用相同的密钥添加 RADIUS 客户端，并让 PPP 使用该客户端：
 
 ```ros
 /radius/add address=127.0.0.1 secret=Radius-Secret-2 service=ppp
@@ -693,7 +693,7 @@ Add the RADIUS client with the same secret and let PPP use it:
 /ppp/aaa/set use-radius=yes interim-update=1m
 ```
 
-Add a pool for the users, set the addresses in the PPP profile, and enable the L2TP server with IPsec:
+为用户添加地址池，在 PPP profile 中设置地址，并启用带 IPsec 的 L2TP 服务器：
 
 ```ros
 /ip/pool/add name=vpn-pool ranges=192.168.99.2-192.168.99.100
@@ -703,32 +703,32 @@ Add a pool for the users, set the addresses in the PPP profile, and enable the L
     ipsec-secret=Example-ipsec-secret-1
 ```
 
-The users of an L2TP/IPsec server are PPP users, so the service of the RADIUS client is `ppp`.
+L2TP/IPsec 服务器的用户是 PPP 用户，因此 RADIUS 客户端的服务为 `ppp`。
 
-## Find why a login is refused
+## 排查登录被拒绝的原因 {#find-why-a-login-is-refused}
 
-User Manager writes the reason to the log when the `manager` topic is logged:
+当记录 `manager` 主题时，User Manager 会将原因写入日志：
 
 ```ros
 /system/logging/add topics=manager action=memory
 ```
 
-The log of the User Manager router then has a line for each refused request, for example `rejected for user: <guest1> no valid profile for this user`. Read it with `/log/print where topics~"manager"`.
+随后，User Manager 路由器的日志中会为每个被拒绝的请求记录一行，例如 `rejected for user: <guest1> no valid profile for this user`。使用 `/log/print where topics~"manager"` 查看。
 
-| Reason in the log | What to check |
+| 日志中的原因 | 应检查的内容 |
 | :-- | :-- |
-| `username doesn't exist` | The name is not in `/user-manager/user`. A name with a domain, such as `luigi@example.net`, must be added with the domain. |
-| `Username or Password wrong.` | The name and the password. A user with `otp-secret` must add the current code to the password. |
-| `OTP already used` | The code of a one-time password works for one login. Wait for the next code. |
-| `no valid profile for this user` | `use-profiles=yes` is set and the user has no profile, or the validity of the profile is over. |
-| `Uptime limit reached`, `Transfer limit reached` | The user reached a limit of the limitation. Give the user another profile, or wait for the counters to be cleared. |
-| `simultaneous user session limit reached` | The user has `shared-users` sessions. User Manager disconnects the oldest one, and the next attempt is accepted. |
+| `username doesn't exist` | 用户名不在 `/user-manager/user` 中。带域名的用户名（例如 `luigi@example.net`）必须连同域名一起添加。 |
+| `Username or Password wrong.` | 用户名和密码。具有 `otp-secret` 的用户必须将当前验证码附加到密码中。 |
+| `OTP already used` | 一次性密码的验证码仅可用于一次登录。请等待下一个验证码。 |
+| `no valid profile for this user` | 已设置 `use-profiles=yes` 且用户没有配置文件，或配置文件的有效期已过。 |
+| `Uptime limit reached`, `Transfer limit reached` | 该用户已达到限制项的某个上限。请为用户分配另一个配置文件，或等待计数器清零。 |
+| `simultaneous user session limit reached` | 该用户已有 `shared-users` 个会话。User Manager 会断开最旧的会话，下一次尝试将被接受。 |
 
-A login is also refused when the method of the request is not in `outer-auths` of the group of the user, and at a time that no limitation of the profile covers.
+当请求所用的方法不在用户所属组的 `outer-auths` 中，或登录时间不在配置文件任何限制的覆盖范围内时，登录也会被拒绝。
 
-## Predefined attributes
+## 预定义属性 {#predefined-attributes}
 
-These attributes exist in `/user-manager/attribute` after the installation. Vendor 14988 is MikroTik. [RADIUS](/docs/authentication-authorization-accounting/radius) explains the attributes.
+安装后，这些属性存在于 `/user-manager/attribute` 中。厂商 14988 即 MikroTik。[RADIUS](/docs/authentication-authorization-accounting/radius) 说明了这些属性。
 
 | Attribute | Vendor ID | Type ID | Value type |
 | :-- | :-- | --: | :-- |
@@ -776,9 +776,9 @@ These attributes exist in `/user-manager/attribute` after the installation. Vend
 | Mikrotik-Wireless-Maxsignal | 14988 | 29 | string |
 | Mikrotik-Switching-Filter | 14988 | 30 | string |
 
-All predefined attributes are sent in Access-Accept messages. `packet-types` of an attribute can add Access-Challenge.
+所有预定义属性都在 Access-Accept 消息中发送。属性的 `packet-types` 可以添加 Access-Challenge。
 
-Values of Tunnel-Type ([RFC 2868](https://tools.ietf.org/html/rfc2868)):
+Tunnel-Type 的取值（[RFC 2868](https://tools.ietf.org/html/rfc2868)）：
 
 | Value | Description |
 | --: | :-- |
@@ -796,7 +796,7 @@ Values of Tunnel-Type ([RFC 2868](https://tools.ietf.org/html/rfc2868)):
 | 12 | IP-in-IP Tunneling |
 | 13 | Virtual LAN |
 
-Values of Tunnel-Medium-Type:
+Tunnel-Medium-Type 的取值：
 
 | Value | Description |
 | --: | :-- |
@@ -816,7 +816,7 @@ Values of Tunnel-Medium-Type:
 | 14 | Banyan Vines |
 | 15 | E.164 with NSAP format subaddress |
 
-## Read more
+## 阅读更多 {#read-more}
 
 - [`/user-manager`](/docs/authentication-authorization-accounting/user-manager), [`/user-manager/user`](/docs/authentication-authorization-accounting/user), [`/user-manager/user/group`](/docs/cli-reference/user-manager/user/group), [`/user-manager/router`](/docs/cli-reference/user-manager/router), [`/user-manager/session`](/docs/cli-reference/user-manager/session)
 - [`/user-manager/limitation`](/docs/cli-reference/user-manager/limitation), [`/user-manager/profile`](/docs/cli-reference/user-manager/profile), [`/user-manager/profile-limitation`](/docs/cli-reference/user-manager/profile-limitation), [`/user-manager/user-profile`](/docs/cli-reference/user-manager/user-profile)
