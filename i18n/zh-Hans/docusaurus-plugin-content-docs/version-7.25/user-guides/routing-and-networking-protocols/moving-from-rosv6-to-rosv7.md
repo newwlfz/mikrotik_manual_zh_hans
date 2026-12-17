@@ -1,6 +1,6 @@
 ---
-title: "Moving from ROSv6 to ROSv7"
-description: 'This page documents the transition from RouterOS v6 to v7, highlighting key changes such as increased routing table limits, new `/routing/table` and `/routing/rule` menus, improved route processing speed, and differences in policy routing. It includes examples for configuring custom routing tables, multi-WAN setups, and troubleshooting mangle rule conflicts.'
+title: "从 ROSv6 迁移到 ROSv7"
+description: "本页介绍从 RouterOS v6 到 v7 的过渡，重点说明主要变化：路由表上限提高、新增 `/routing/table` 和 `/routing/rule` 菜单、路由处理速度提升，以及策略路由方面的差异。文中还包含配置自定义路由表、多 WAN 部署和排查 Mangle 规则冲突的示例。"
 tags:
   - 'ospf'
   - 'bgp'
@@ -8,10 +8,11 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:14:55.594Z"
+translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "从 ROSv6 迁移到 ROSv7"
 ---
 
 默认情况下，所有路由都会像以前一样添加到“main”路由表。从配置角度来看，最大的区别在于路由表上限提高、路由表监控方式不同，以及路由如何添加到特定路由表（请参阅下一个示例）。

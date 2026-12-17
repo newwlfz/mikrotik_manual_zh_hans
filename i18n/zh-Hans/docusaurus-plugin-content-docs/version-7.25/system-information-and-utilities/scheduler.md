@@ -1,16 +1,17 @@
 ---
-title: "Scheduler"
-description: 'The RouterOS scheduler runs commands or scripts at a set time, at an interval, at startup or on selected weekdays: nightly backups, time-of-day changes, update checks and notifications.'
+title: "调度器"
+description: "RouterOS scheduler 可在设定时间、按间隔、在启动时或选定的工作日运行命令或脚本：夜间备份、按时段切换、更新检查和通知。"
 tags:
   - 'scheduling'
   - 'script-execution'
   - 'time-interval'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/scheduler
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:14:55.594Z"
+translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "调度器"
 ---
 
 调度器按设定时间、按间隔重复、在路由器每次启动时，或在选定的工作日运行 RouterOS 命令或 `/system/script` 中的脚本。可用于夜间备份、按时间段切换接口或带宽限制、通知等任务。`/system/scheduler` 中的每个条目都包含调度计划以及要在 `on-event` 中运行的命令。
@@ -229,21 +230,21 @@ translation_source: "llm"
 
 ### 日志消息 {#log-messages}
 
-Adding, changing and removing entries writes `system,info` messages such as `new script scheduled by ...`, `changed scheduled script settings by ...` and `script removed from scheduler by ...`. Configuration changes made by an entry name the entry, for example:
+添加、修改和删除条目时会写入 `system,info` 消息，例如 `new script scheduled by ...`、`changed scheduled script settings by ...` 和 `script removed from scheduler by ...`。由条目执行的配置更改会指明该条目，例如：
 
 ```text
 system,info device changed by scheduler:guest-wifi-off/action:8 (/interface set guest-wifi disabled=yes)
 ```
 
-A failed run writes `script,error` messages with the reason and the line of the failing command:
+运行失败时会写入 `script,error` 消息，其中包含失败原因和出错命令所在的行：
 
 ```text
 script,error executing script email-backup
 script,error,debug (scheduler:email-backup) failure: error connecting to server (/tool/e-mail/send; line 4)
 ```
 
-### The reset command
+### reset 命令 {#the-reset-command}
 
-`/system/scheduler/reset` clears `on-event` and sets `interval` to `0s`. It does not reset `run-count`.
+`/system/scheduler/reset` 会清空 `on-event` 并将 `interval` 设置为 `0s`。它不会重置 `run-count`。
 
-For all properties, see [`/system/scheduler`](/docs/cli-reference/system/scheduler) in the CLI reference.
+有关全部属性，请参阅 CLI 参考中的 [`/system/scheduler`](/docs/cli-reference/system/scheduler)。

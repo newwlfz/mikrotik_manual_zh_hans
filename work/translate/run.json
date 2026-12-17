@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T09:14:56.151Z",
- "finished_at": "2026-12-17T09:41:01.124Z",
+ "started_at": "2026-12-17T09:42:25.623Z",
+ "finished_at": "2026-12-17T10:08:40.663Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 560,
- "translated_blocks": 203,
- "translated_titles": 9,
- "translated_sidebar_labels": 9,
+ "translated": 1116,
+ "translated_blocks": 114,
+ "translated_titles": 29,
+ "translated_sidebar_labels": 26,
  "translated_comments": 0,
- "llm_translated": 203,
- "tm_reused": 357,
- "pages": 19,
+ "llm_translated": 114,
+ "tm_reused": 1002,
+ "pages": 53,
  "block_errors": [
   {
    "file": "docs-7.25/system-information-and-utilities/files.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2744,
+  "unchanged": 2758,
   "baselined": 0,
-  "created": 2165,
+  "created": 2151,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,12 +45,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 34903,
-  "titles": 741,
-  "labels": 52,
-  "descriptions": 476,
-  "pages": 2022,
-  "units": 36172,
+  "blocks": 33885,
+  "titles": 713,
+  "labels": 27,
+  "descriptions": 428,
+  "pages": 1974,
+  "units": 35053,
   "bySection": {
    "docs": {
     "blocks": 18113,
@@ -59,10 +59,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 3114,
-    "titles": 54,
-    "sidebar_labels": 50,
-    "descriptions": 89
+    "blocks": 2096,
+    "titles": 26,
+    "sidebar_labels": 25,
+    "descriptions": 41
    },
    "docs-7.24": {
     "blocks": 303,
@@ -12218,408 +12218,24 @@
    },
    {
     "section": "docs-7.25",
-    "path": "system-information-and-utilities/scheduler.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/tftp.md",
-    "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/mpls/traffic-eng.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/mpls/vpls.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/mpls.md",
-    "blocks": 12,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/multicast/group-management-protocol.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/multicast/igmp-proxy.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/multicast/pim-sm.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/multicast.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/policy-routing.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
-    "blocks": 64,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
-    "blocks": 86,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bfd.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/faq.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp.md",
-    "blocks": 0,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
-    "blocks": 57,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/is-is.md",
-    "blocks": 21,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md",
-    "blocks": 66,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/faq.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf.md",
-    "blocks": 0,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast/rpki.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/unicast.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 81,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/6to4.md",
-    "blocks": 23,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/eoip.md",
-    "blocks": 24,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/gre.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/ipip.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "virtual-private-networks/ipsec.md",
-    "blocks": 291,
+    "blocks": 276,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md",
-    "blocks": 17,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/l2tp.md",
-    "blocks": 32,
+    "blocks": 21,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/openvpn.md",
-    "blocks": 31,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/pppoe/ipv6-pd-over-ppp.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "virtual-private-networks/pppoe.md",
-    "blocks": 38,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "virtual-private-networks/pptp.md",
-    "blocks": 13,
+    "blocks": 26,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -16277,9 +15893,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 107987,
-  "completion": 81582,
-  "calls": 80
+  "prompt": 102188,
+  "completion": 72058,
+  "calls": 83
  },
  "model": "subq-savant-1.4-free",
  "error": null

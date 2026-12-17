@@ -1,13 +1,13 @@
 ---
 title: "TFTP"
-description: 'The RouterOS TFTP server: serve boot, firmware and configuration files to devices, accept uploads, match requested file names with access rules and regular expressions, and troubleshoot block sizes, large files and errors.'
+description: "RouterOS TFTP 服务器：向设备提供启动文件、固件和配置文件，接受上传，使用访问规则和正则表达式匹配请求的文件名，并排查块大小、大文件及错误问题。"
 tags:
   - 'tftp'
   - 'ip-addresses'
   - 'settings'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/tftp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:14:55.594Z"
+translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -115,47 +115,47 @@ TFTP 没有密码：规则 `ip-addresses` 中的每个客户端都能读取该�
 | No answer | The router has no enabled TFTP rule, or the firewall drops UDP port 69: the default firewall accepts it only from interfaces in the `LAN` interface list. |
 
 :::tip
-If the router receives the requests but the client runs into a timeout during the transfer, check the block size: some embedded clients request a large block size and then fail to handle fragmented packets. Set the client's block size to the smallest MTU on the path minus 32 bytes (20 bytes for the IP header, 8 for UDP and 4 for TFTP), less if the network uses IP options: 1468 bytes for a 1500-byte MTU. On the router, set `max-block-size` to the next lower value it offers, for example `/ip/tftp/settings/set max-block-size=1454`, or `512`, which also fits IPv6 and tunnels. A smaller block size lowers the largest file a transfer can carry; see [Large files](#large-files).
+如果路由器收到了请求，但客户端在传输过程中超时，请检查块大小：一些嵌入式客户端会请求较大的块大小，随后却无法处理分片数据包。将客户端的块大小设置为路径上最小的 MTU 减去 32 字节（IP 头 20 字节、UDP 8 字节、TFTP 4 字节）；如果网络使用 IP 选项，则还要更小：对于 1500 字节的 MTU，为 1468 字节。在路由器上，将 `max-block-size` 设置为其提供的下一个更小的值，例如 `/ip/tftp/settings/set max-block-size=1454`，或 `512`，后者也适用于 IPv6 和隧道。较小的块大小会降低一次传输可承载的最大文件大小；请参阅[大文件](#large-files)。
 :::
 
-## How rules match
+## 规则如何匹配 {#how-rules-match}
 
-- `ip-addresses` lists the clients: IPv4 addresses, ranges (`192.168.88.2-192.168.88.9`) or prefixes, or IPv6 prefixes. Empty means any client.
-- `req-filename` is the requested file name as a regular expression, case-sensitive. Empty matches any name.
-- `real-filename` decides what is served. Empty serves the requested name itself, a file serves that file, and a folder is put in front of the requested name. The value is used as it is written: references such as `\1` to parts of `req-filename` are not supported.
+- `ip-addresses` 列出客户端：IPv4 地址、范围（`192.168.88.2-192.168.88.9`）或前缀，或 IPv6 前缀。为空表示任意客户端。
+- `req-filename` 是以正则表达式表示的请求文件名，区分大小写。为空匹配任意名称。
+- `real-filename` 决定实际提供的内容。为空时提供请求的名称本身，指定文件时提供该文件，指定文件夹时将其放在请求的名称之前。该值按原样使用：不支持诸如 `\1` 之类引用 `req-filename` 各部分的写法。
 
-A `req-filename` must match the whole requested name: `phone\.cfg` matches only `phone.cfg`, and `.*\.cfg` matches every name that ends in `.cfg`. RouterOS adds the anchors around the whole value, so put alternatives in a group: `(aaa|bbb)\.bin` matches `aaa.bin` and `bbb.bin`, but `(aaa.bin)|(bbb.bin)` matches every name that starts with `aaa.bin` or ends with `bbb.bin`. A value that starts with `^` is used as it is written, so `^boot` matches every name that starts with `boot` unless you end it with `$`.
+`req-filename` 必须匹配完整的请求名称：`phone\.cfg` 只匹配 `phone.cfg`，而 `.*\.cfg` 匹配所有以 `.cfg` 结尾的名称。RouterOS 会在整个值的前后添加锚点，因此请将备选项放入分组：`(aaa|bbb)\.bin` 匹配 `aaa.bin` 和 `bbb.bin`，但 `(aaa.bin)|(bbb.bin)` 会匹配以 `aaa.bin` 开头或以 `bbb.bin` 结尾的所有名称。以 `^` 开头的值会按原样使用，因此 `^boot` 会匹配所有以 `boot` 开头的名称，除非在末尾加上 `$`。
 
-The regular expression elements:
+正则表达式元素：
 
-| Element | Meaning | Example |
+| 元素 | 含义 | 示例 |
 | :-- | :-- | :-- |
-| `.` | Any one character | `boo.` matches `boot` and `boox` |
-| `*` | The previous element zero or more times | `.*\.bin` matches every `.bin` name |
-| `+` | The previous element one or more times | `bo+t` matches `bot` and `boot` |
-| `?` | The previous element once or not at all | `x?boot` matches `boot` and `xboot` |
-| `[ ]` | One of the listed characters | `boo[tx]` matches `boot` and `boox` |
-| `( \| )` | A group and alternatives | `(aaa\|bbb)\.bin` matches `aaa.bin` and `bbb.bin` |
-| `\` | Takes the next character literally | `\.` matches a dot |
-| `^`, `$` | The start and the end of the name | `^boot` matches names that start with `boot` |
+| `.` | 任意一个字符 | `boo.` 匹配 `boot` 和 `boox` |
+| `*` | 前一个元素零次或多次 | `.*\.bin` 匹配所有 `.bin` 名称 |
+| `+` | 前一个元素一次或多次 | `bo+t` 匹配 `bot` 和 `boot` |
+| `?` | 前一个元素出现一次或不出现 | `x?boot` 匹配 `boot` 和 `xboot` |
+| `[ ]` | 列出的字符之一 | `boo[tx]` 匹配 `boot` 和 `boox` |
+| `( \| )` | 一个分组和备选分支 | `(aaa\|bbb)\.bin` 匹配 `aaa.bin` 和 `bbb.bin` |
+| `\` | 将下一个字符按字面处理 | `\.` 匹配点号 |
+| `^`, `$` | 名称的开头和结尾 | `^boot` 匹配以 `boot` 开头的名称 |
 
-In the terminal, a value in double quotes needs two backslashes for one (`"(aaa|bbb)\\.bin"`), `\$` for a dollar sign and `\?` for a question mark, because the console treats `\`, `$` and `?` itself (`?` shows help).
+在终端中，双引号内的值需要用两个反斜杠表示一个反斜杠（`"(aaa|bbb)\\.bin"`），美元符号用 `\$`，问号用 `\?`，因为控制台本身会处理 `\`、`$` 和 `?`（`?` 显示帮助）。
 
-## Technical details
+## 技术细节 {#technical-details}
 
 ### Transfers
 
-- By default, the client and the server exchange one data block at a time, and each block is acknowledged before the next one is sent.
-- Clients can ask for a larger block size (`blksize`); the router agrees up to `max-block-size` in `/ip/tftp/settings`: `512`, `1454`, `4096` (the default) or `8192`. The router also answers the transfer size option (`tsize`). It does not negotiate a window size (`windowsize`).
-- With `reading-window-size=pipelining` on a rule, the router sends several blocks of a download before it waits for acknowledgements, which speeds up downloads. The default is `none`.
-- The server listens in the VRF set with `vrf` in `/ip/tftp/settings` (default `main`).
+- 默认情况下，客户端和服务器一次交换一个数据块，每个数据块在发送下一个数据块之前都会得到确认。
+- 客户端可以请求更大的块大小（`blksize`）；路由器会接受不超过 `/ip/tftp/settings` 中 `max-block-size` 的块大小：`512`、`1454`、`4096`（默认值）或 `8192`。路由器还会响应传输大小选项（`tsize`）。它不会协商窗口大小（`windowsize`）。
+- 在规则上设置 `reading-window-size=pipelining` 后，路由器会先发送下载的多个数据块，再等待确认，从而加快下载速度。默认值为 `none`。
+- 服务器在通过 `/ip/tftp/settings` 中的 `vrf` 设置的 VRF 中监听（默认 `main`）。
 
-### Large files
+### 大型文件 {#large-files}
 
-TFTP numbers the blocks of a transfer with 16 bits, so a transfer ends at 65535 blocks: about 32 MiB with 512-byte blocks, 90 MiB with 1454-byte blocks and 256 MiB with 4096-byte blocks. With `allow-rollover=yes`, the router continues after block 65535 with block 0 and completes larger files; the client must support such a rollover. Without it, the transfer fails at the limit with `illegal operation`. To allow it on the folder rule:
+TFTP 使用 16 位对传输的数据块进行编号，因此一次传输会在 65535 个数据块时结束：使用 512 字节块时约为 32 MiB，使用 1454 字节块时为 90 MiB，使用 4096 字节块时为 256 MiB。设置 `allow-rollover=yes` 后，路由器会在数据块 65535 之后从数据块 0 继续，并完成更大的文件；客户端必须支持这种回绕。否则，传输会在达到限制时失败，并出现 `illegal operation`。要在文件夹规则上允许此行为：
 
 ```ros
 /ip/tftp/set [find real-filename=tftp] allow-rollover=yes
 ```
 
-For all properties, see [`/ip/tftp`](/docs/cli-reference/ip/tftp) and [`/ip/tftp/settings`](/docs/cli-reference/ip/tftp/settings) in the CLI reference.
+有关所有属性，请参阅 CLI 参考中的 [`/ip/tftp`](/docs/cli-reference/ip/tftp) 和 [`/ip/tftp/settings`](/docs/cli-reference/ip/tftp/settings)。
