@@ -1,15 +1,16 @@
 ---
-title: "IP Packing"
-description: 'IP Packing collects outgoing packets on a link into larger packets and can compress them; the other router unpacks them. Both routers need neighbor discovery on the link.'
+title: "IP 打包"
+description: "IP Packing 将链路上的出站数据包聚合成更大的数据包，并可对其进行压缩；对端路由器负责解包。两台路由器都需要在该链路上启用邻居发现。"
 tags:
   - 'ip-packing'
   - 'packet-aggregation'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/ip-packing
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:43:47.904Z"
+translated_at: "2026-12-17T09:14:55.594Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "IP 打包"
 ---
 
 IP Packing 会将接口的出站数据包收集为更大的数据包（聚合），还可以对其进行压缩。链路另一端的路由器会将这些数据包重新解包。两端路由器都运行 RouterOS；打包功能是 system 软件包的一部分。在大量小数据包的开销高于少量大数据包的链路上使用该功能。
@@ -47,27 +48,27 @@ On Router-B:
 /ip/packing/add interface=ether3 packing=none unpacking=simple
 ```
 
-To pack in both directions, set `packing=simple unpacking=simple` on both routers.
+要双向启用打包，请在两台路由器上都设置 `packing=simple unpacking=simple`。
 
-The default `aggregated-size` of 1500 bytes is the size that packing tries to reach before it sends a packet.
+`aggregated-size` 的默认值为 1500 字节，这是打包在发送数据包之前尝试达到的大小。
 
-In WinBox, open **IP > Packing** and select **New**:
+在 WinBox 中，打开 **IP > Packing** 并选择 **New**：
 
-1. Choose the link interface in **Interface**, such as `ether1` on Router-A. The screenshot shows a new rule before the interface is selected.
-2. Set **Packing**, **Unpacking**, and **Aggregated Size** to match the traffic direction and the settings on the other router. For Router-A in the example, use `simple`, `none`, and `1500`, then select **OK**.
+1. 在 **Interface** 中选择链路接口，例如 Router-A 上的 `ether1`。截图显示的是尚未选择接口时的新建规则。
+2. 根据流量方向以及另一台路由器上的设置，设置 **Packing**、**Unpacking** 和 **Aggregated Size**。对于示例中的 Router-A，请使用 `simple`、`none` 和 `1500`，然后选择 **OK**。
 
 ![WinBox new IP Packing rule](/img/6a0182a999b77dc7.webp)
 
-## Check that packing works
+## 检查打包是否正常工作 {#check-that-packing-works}
 
-Each router announces its unpacking setting through neighbor discovery. Run `/ip/neighbor/print detail where interface=ether1` on Router-A: the entry for Router-B shows `unpack=simple`, because Router-B unpacks. On Router-B, the entry for Router-A shows `unpack=none`. The values `none`, `simple`, `uncompress-headers` and `uncompress-all` correspond to the `unpacking` settings `none`, `simple`, `compress-headers` and `compress-all`.
+每台路由器都通过邻居发现通告自己的解包设置。在 Router-A 上运行 `/ip/neighbor/print detail where interface=ether1`：Router-B 的条目显示 `unpack=simple`，因为 Router-B 会解包。在 Router-B 上，Router-A 的条目显示 `unpack=none`。值 `none`、`simple`、`uncompress-headers` 和 `uncompress-all` 分别对应 `unpacking` 设置中的 `none`、`simple`、`compress-headers` 和 `compress-all`。
 
-When the remote router has no neighbor entry on the interface, or its entry shows `unpack=none`, the router does not pack toward it and sends the packets as they are.
+当远端路由器在该接口上没有邻居条目，或其条目显示 `unpack=none` 时，路由器不会对其打包，而是按原样发送数据包。
 
-In a packet capture, packed frames have the EtherType 0x9000.
+在数据包捕获中，打包后的帧的 EtherType 为 0x9000。
 
 ## Latency
 
-Packing holds packets back for a short time to combine them, so it adds delay. On a fast link, the ping round-trip time can rise from under a millisecond to tens of milliseconds. Take this into account for voice and other real-time traffic.
+Packing 会将数据包短暂保留以便合并，因此会增加延迟。在高速链路上，Ping 往返时间可能从不足 1 毫秒升至数十毫秒。对于语音和其他实时流量，请将此因素考虑在内。
 
-For all parameters, see the CLI reference for [`/ip/packing`](/docs/cli-reference/ip/packing) and [`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings).
+有关所有参数，请参阅 [`/ip/packing`](/docs/cli-reference/ip/packing) 和 [`/ip/neighbor/discovery-settings`](/docs/cli-reference/ip/neighbor/discovery-settings) 的 CLI 参考。

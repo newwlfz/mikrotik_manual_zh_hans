@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/files
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "文件"
-translated_at: "2026-12-17T08:43:47.904Z"
+translated_at: "2026-12-17T09:14:55.594Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

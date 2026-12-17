@@ -1,11 +1,11 @@
 ---
 title: "Fetch"
-description: 'Fetch transfers files over HTTP, HTTPS, FTP, TFTP and SFTP and makes HTTP requests from the console or scripts: downloads, uploads, POST data and webhooks, certificate checks, redirects, result variables and VRF support.'
+description: "Fetch 通过 HTTP、HTTPS、FTP、TFTP 和 SFTP 传输文件，并可从控制台或脚本发起 HTTP 请求：下载、上传、POST 数据与 webhook、证书校验、重定向、结果变量以及对 VRF 的支持。"
 tags:
   - 'fetch'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/fetch
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:43:47.904Z"
+translated_at: "2026-12-17T09:14:55.594Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
@@ -195,13 +195,13 @@ Cache-Control: no-store;Connection: Keep-Alive;Content-Length: 99;Content-Type: 
     password=mypassword src-path=conf.rsc dst-path=backup.rsc
 ```
 
-The VRF cannot be written into the URL itself: in `url="http://192.168.88.2@vrf1/…"` everything after `@` is treated as the host name, and the request fails with a resolving error.
+VRF 无法直接写入 URL 本身：在 `url="http://192.168.88.2@vrf1/…"` 中，`@` 之后的所有内容都会被视为主机名，请求会因解析错误而失败。
 
-## Technical details
+## 技术细节 {#technical-details}
 
-- Fetch prints interim status lines such as `status: connecting` or `status: requesting`, and a summary with `status`, `code`, transfer sizes and `duration` when done. The sizes are shown in KiB, rounded down and at least 1 when data arrived, and the `as-value` fields `downloaded`, `uploaded` and `total` contain the same values.
-- Every HTTP request carries `User-Agent: RouterOS <version>` and `Accept-Encoding: deflate, gzip`.
-- For HTTPS on ARM64 and x86/CHR devices, `http-version=http2` is available; HTTP/2 responses present their headers with HTTP/2 pseudo headers such as `:status`.
-- When a script combines `as-value` with `address=` and `src-path=`, fetch fails with `Conflicting remote paths provided in URI and parameter`. Use the `url` form, or drop `as-value`.
+- Fetch 会输出 `status: connecting` 或 `status: requesting` 等临时状态行，并在完成时输出包含 `status`、`code`、传输大小和 `duration` 的摘要。大小以 KiB 显示，向下取整，且在有数据到达时至少为 1；`as-value` 字段 `downloaded`、`uploaded` 和 `total` 包含相同的值。
+- 每个 HTTP 请求都会携带 `User-Agent: RouterOS <version>` 和 `Accept-Encoding: deflate, gzip`。
+- 在 ARM64 和 x86/CHR 设备上使用 HTTPS 时，可以使用 `http-version=http2`；HTTP/2 响应会使用 HTTP/2 伪首部（如 `:status`）来表示其头部。
+- 当脚本将 `as-value` 与 `address=` 和 `src-path=` 组合使用时，Fetch 会失败并提示 `Conflicting remote paths provided in URI and parameter`。请使用 `url` 形式，或去掉 `as-value`。
 
-For all properties, see [`/tool/fetch`](/docs/cli-reference/tool/fetch) in the CLI reference.
+所有属性请参阅 CLI 参考中的 [`/tool/fetch`](/docs/cli-reference/tool/fetch)。

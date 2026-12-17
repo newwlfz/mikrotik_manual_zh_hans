@@ -1,54 +1,53 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T084348Z-4cfcd5",
- "started_at": "2026-12-17T08:43:48.833Z",
- "started_ms": 1797497028833,
+ "run_id": "20261217T091456Z-796190",
+ "started_at": "2026-12-17T09:14:56.151Z",
+ "started_ms": 1797498896151,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797498528833,
- "deadline": "2026-12-17T09:08:48.833Z",
+ "deadline_ms": 1797500396151,
+ "deadline": "2026-12-17T09:39:56.151Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T09:07:48.834Z",
- "stopped_ms": 1797498468834,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-17T09:39:05.355Z",
+ "stopped_ms": 1797500345355,
+ "elapsed_ms": 1449204,
+ "headroom_ms": 50796,
  "cursor": {
   "section": "docs-7.25",
-  "file_rel": "system-information-and-utilities/device-mode.md",
-  "page_index": 20
+  "file_rel": "user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
+  "page_index": 19
  },
  "completed": [
-  "docs-7.24/developer-guides/rest-api.md",
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/storage/nvme-over-tcp.md",
-  "docs-7.25/storage/raid.md",
-  "docs-7.25/storage/raid/moving-array.md",
-  "docs-7.25/storage/self-encrypting-drives.md",
-  "docs-7.25/storage/dlna.md",
-  "docs-7.25/storage/ramdisk.md",
-  "docs-7.25/storage/rsync.md",
-  "docs-7.25/storage/sshfs.md",
-  "docs-7.25/storage/smb.md",
-  "docs-7.25/storage.md",
-  "docs-7.25/storage/tmpfs.md",
-  "docs-7.25/system-information-and-utilities/clock.md",
-  "docs-7.25/system-information-and-utilities/e-mail.md",
   "docs-7.25/system-information-and-utilities/files.md",
+  "docs-7.25/system-information-and-utilities/identity.md",
   "docs-7.25/system-information-and-utilities/fetch.md",
   "docs-7.25/system-information-and-utilities/ip-packing.md",
-  "docs-7.25/system-information-and-utilities/identity.md",
-  "docs-7.25/system-information-and-utilities/device-mode.md"
+  "docs-7.25/system-information-and-utilities/note.md",
+  "docs-7.25/system-information-and-utilities/partitions.md",
+  "docs-7.25/system-information-and-utilities/neighbor-discovery.md",
+  "docs-7.25/system-information-and-utilities/precision-time-protocol.md",
+  "docs-7.25/system-information-and-utilities/ntp.md",
+  "docs-7.25/system-information-and-utilities/ups.md",
+  "docs-7.25/system-information-and-utilities/services.md",
+  "docs-7.25/system-information-and-utilities/wake-on-lan.md",
+  "docs-7.25/system-information-and-utilities.md",
+  "docs-7.25/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md",
+  "docs-7.25/user-guides/routing-and-networking-protocols/mpls/ldp.md",
+  "docs-7.25/system-information-and-utilities/tftp.md",
+  "docs-7.25/system-information-and-utilities/scheduler.md",
+  "docs-7.25/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md"
  ],
- "completed_pages": 20,
+ "completed_pages": 19,
  "pending": {
-  "blocks": 35365,
-  "titles": 749,
-  "labels": 60,
-  "descriptions": 490,
-  "pages": 2036,
-  "units": 36664,
+  "blocks": 34903,
+  "titles": 741,
+  "labels": 52,
+  "descriptions": 476,
+  "pages": 2022,
+  "units": 36172,
   "bySection": {
    "docs": {
     "blocks": 18113,
@@ -57,10 +56,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 3576,
-    "titles": 62,
-    "sidebar_labels": 58,
-    "descriptions": 103
+    "blocks": 3114,
+    "titles": 54,
+    "sidebar_labels": 50,
+    "descriptions": 89
    },
    "docs-7.24": {
     "blocks": 303,
@@ -12208,14 +12207,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "system-information-and-utilities/fetch.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "system-information-and-utilities/files.md",
     "blocks": 1,
     "title": false,
@@ -12224,7 +12215,7 @@
    },
    {
     "section": "docs-7.25",
-    "path": "system-information-and-utilities/identity.md",
+    "path": "system-information-and-utilities/scheduler.md",
     "blocks": 5,
     "title": true,
     "sidebar_label": true,
@@ -12232,122 +12223,18 @@
    },
    {
     "section": "docs-7.25",
-    "path": "system-information-and-utilities/ip-packing.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/neighbor-discovery.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/note.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/ntp.md",
-    "blocks": 30,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/partitions.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/precision-time-protocol.md",
-    "blocks": 37,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/scheduler.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/services.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "system-information-and-utilities/tftp.md",
-    "blocks": 35,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/ups.md",
-    "blocks": 22,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/wake-on-lan.md",
-    "blocks": 23,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
-    "blocks": 71,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/mpls/ldp.md",
-    "blocks": 78,
-    "title": false,
-    "sidebar_label": false,
     "description": true
    },
    {
@@ -16387,26 +16274,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1045,
-  "shard_entries": 27134,
-  "merged_entries": 26868
+  "shard_files": 1051,
+  "shard_entries": 27600,
+  "merged_entries": 27326
  },
  "counts": {
-  "translated": 416,
-  "llm_translated": 254,
-  "tm_reused": 162,
+  "translated": 560,
+  "llm_translated": 203,
+  "tm_reused": 357,
   "titles": 9,
-  "labels": 8,
+  "labels": 9,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T081439Z-b89794",
+  "run_id": "20261217T084348Z-4cfcd5",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T08:14:39.781Z",
-  "finished_at": "2026-12-17T08:38:58.764Z",
+  "started_at": "2026-12-17T08:43:48.833Z",
+  "finished_at": "2026-12-17T09:07:48.834Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 561,
-  "tm_merged_entries": 26552
+  "translated": 416,
+  "tm_merged_entries": 26868
  }
 }

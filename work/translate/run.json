@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T08:43:48.833Z",
- "finished_at": "2026-12-17T09:12:59.439Z",
+ "started_at": "2026-12-17T09:14:56.151Z",
+ "finished_at": "2026-12-17T09:41:01.124Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 416,
- "translated_blocks": 254,
+ "translated": 560,
+ "translated_blocks": 203,
  "translated_titles": 9,
- "translated_sidebar_labels": 8,
+ "translated_sidebar_labels": 9,
  "translated_comments": 0,
- "llm_translated": 254,
- "tm_reused": 162,
- "pages": 20,
+ "llm_translated": 203,
+ "tm_reused": 357,
+ "pages": 19,
  "block_errors": [
   {
    "file": "docs-7.25/system-information-and-utilities/files.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2728,
+  "unchanged": 2744,
   "baselined": 0,
-  "created": 2181,
+  "created": 2165,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,12 +45,12 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 35365,
-  "titles": 749,
-  "labels": 60,
-  "descriptions": 490,
-  "pages": 2036,
-  "units": 36664,
+  "blocks": 34903,
+  "titles": 741,
+  "labels": 52,
+  "descriptions": 476,
+  "pages": 2022,
+  "units": 36172,
   "bySection": {
    "docs": {
     "blocks": 18113,
@@ -59,10 +59,10 @@
     "descriptions": 385
    },
    "docs-7.25": {
-    "blocks": 3576,
-    "titles": 62,
-    "sidebar_labels": 58,
-    "descriptions": 103
+    "blocks": 3114,
+    "titles": 54,
+    "sidebar_labels": 50,
+    "descriptions": 89
    },
    "docs-7.24": {
     "blocks": 303,
@@ -12210,14 +12210,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "system-information-and-utilities/fetch.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "system-information-and-utilities/files.md",
     "blocks": 1,
     "title": false,
@@ -12226,7 +12218,7 @@
    },
    {
     "section": "docs-7.25",
-    "path": "system-information-and-utilities/identity.md",
+    "path": "system-information-and-utilities/scheduler.md",
     "blocks": 5,
     "title": true,
     "sidebar_label": true,
@@ -12234,122 +12226,18 @@
    },
    {
     "section": "docs-7.25",
-    "path": "system-information-and-utilities/ip-packing.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/neighbor-discovery.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/note.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/ntp.md",
-    "blocks": 30,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/partitions.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/precision-time-protocol.md",
-    "blocks": 37,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/scheduler.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/services.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
     "path": "system-information-and-utilities/tftp.md",
-    "blocks": 35,
+    "blocks": 12,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/ups.md",
-    "blocks": 22,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities/wake-on-lan.md",
-    "blocks": 23,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "system-information-and-utilities.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": true,
     "description": true
    },
    {
     "section": "docs-7.25",
     "path": "user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
-    "blocks": 71,
+    "blocks": 0,
     "title": true,
     "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/mpls/ldp.md",
-    "blocks": 78,
-    "title": false,
-    "sidebar_label": false,
     "description": true
    },
    {
@@ -16389,9 +16277,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 134087,
-  "completion": 91057,
-  "calls": 111
+  "prompt": 107987,
+  "completion": 81582,
+  "calls": 80
  },
  "model": "subq-savant-1.4-free",
  "error": null

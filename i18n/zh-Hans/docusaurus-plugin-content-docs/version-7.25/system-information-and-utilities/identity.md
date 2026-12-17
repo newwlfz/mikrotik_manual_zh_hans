@@ -1,16 +1,17 @@
 ---
-title: "Identity"
-description: 'The system identity is the router''s name, shown in the CLI prompt, in neighbor discovery, as the SNMP system name and as the DHCP client host name. Set it in the CLI, in WinBox or over SNMP.'
+title: "标识"
+description: "system identity 是路由器的名称，会显示在 CLI 提示符、邻居发现、SNMP 系统名称以及 DHCP Client 主机名中。可在 CLI、WinBox 中或通过 SNMP 设置。"
 tags:
   - 'system-identity'
   - 'snmp'
   - 'configuration'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/identity
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:43:47.904Z"
+translated_at: "2026-12-17T09:14:55.594Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "标识"
 ---
 
 系统标识是路由器的名称。默认值为 `MikroTik`。为每台路由器设置各自的名称，以便区分它们。系统标识会出现在多个位置，包括：
@@ -49,9 +50,9 @@ translation_source: "llm"
 
 ![WinBox Identity dialog with a callout around the Identity field](/img/973c005b796413a2.webp)
 
-## Set the identity over SNMP
+## 通过 SNMP 设置身份 {#set-the-identity-over-snmp}
 
-A management system can set the identity with an SNMP set request for `sysName.0` (`1.3.6.1.2.1.1.5.0`). This needs an [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp) community with write access; the default community `public` can only read and refuses an SNMPv1 set request with `readOnly`. A community with write access can also change other settings and reboot the router, so give it a name that is hard to guess, because the name works as a password, and limit it to the address of the management system:
+管理系统可以通过针对 `sysName.0`（`1.3.6.1.2.1.1.5.0`）的 SNMP set 请求来设置身份。这需要具有写访问权限的 [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp) 团体名；默认团体名 `public` 只能读取，并会以 `readOnly` 拒绝 SNMPv1 set 请求。具有写访问权限的团体名还可以更改其他设置并重启路由器，因此请为其设置一个难以猜测的名称，因为该名称相当于密码，并将其限制为管理系统的地址：
 
 ```ros
 /snmp/community/add name=netadmin-7Qx2 addresses=192.168.88.10/32 \
@@ -59,7 +60,7 @@ A management system can set the identity with an SNMP set request for `sysName.0
 /snmp/set enabled=yes
 ```
 
-From the management system, for example with `snmpset` on Linux or macOS:
+在管理系统上，例如在 Linux 或 macOS 中使用 `snmpset`：
 
 ```bash
 snmpset -v 1 -c netadmin-7Qx2 192.168.88.1 1.3.6.1.2.1.1.5.0 s Branch-GW
@@ -69,6 +70,6 @@ snmpset -v 1 -c netadmin-7Qx2 192.168.88.1 1.3.6.1.2.1.1.5.0 s Branch-GW
 SNMPv2-MIB::sysName.0 = STRING: Branch-GW
 ```
 
-SNMPv1 and SNMPv2c send the community name in clear text. Allow write access only from trusted addresses, or use SNMPv3 with authentication and encryption. The `public` community stays readable from any address unless you limit its addresses too.
+SNMPv1 和 SNMPv2c 以明文发送团体名。仅允许来自受信任地址的写访问，或使用带有认证和加密的 SNMPv3。除非同时限制 `public` 团体名的地址，否则它仍可从任意地址读取。
 
-For the parameter, see the [`/system/identity` CLI reference](/docs/cli-reference/system/identity).
+有关该参数，请参阅 [`/system/identity` CLI 参考](/docs/cli-reference/system/identity)。
