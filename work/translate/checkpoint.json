@@ -1,48 +1,59 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T141457Z-146e04",
- "started_at": "2026-12-17T14:14:57.320Z",
- "started_ms": 1797516897320,
+ "run_id": "20261217T144616Z-98f99d",
+ "started_at": "2026-12-17T14:46:16.128Z",
+ "started_ms": 1797518776128,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797518397320,
- "deadline": "2026-12-17T14:39:57.320Z",
+ "deadline_ms": 1797520276128,
+ "deadline": "2026-12-17T15:11:16.128Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T14:38:57.320Z",
- "stopped_ms": 1797518337320,
+ "finished_at": "2026-12-17T15:10:16.128Z",
+ "stopped_ms": 1797520216128,
  "elapsed_ms": 1440000,
  "headroom_ms": 60000,
  "cursor": {
   "section": "docs",
-  "file_rel": "bridging-and-switching/quality-of-service.md",
-  "page_index": 8
+  "file_rel": "bridging-and-switching/user-guides/nvidia-dgx-spark.md",
+  "page_index": 19
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wired-connections/ethernet.md",
-  "docs/bridging-and-switching/marvell-prestera-switch-chip-features.md",
-  "docs/bridging-and-switching/switch-chip-features.md",
   "docs/bridging-and-switching/swos/crs3.md",
+  "docs/bridging-and-switching/quality-of-service.md",
   "docs/authentication-authorization-accounting/user-manager.md",
-  "docs/bridging-and-switching/quality-of-service.md"
+  "docs/bridging-and-switching/swos/gpen21.md",
+  "docs/bridging-and-switching/swos/troubleshooting.md",
+  "docs/bridging-and-switching/swos/css610.md",
+  "docs/bridging-and-switching/swos.md",
+  "docs/bridging-and-switching/swos/css106.md",
+  "docs/bridging-and-switching/user-guides/basic-vlan-switching.md",
+  "docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
+  "docs/bridging-and-switching/user-guides/bridge-vlan-table.md",
+  "docs/bridging-and-switching/user-guides/loop-protect.md",
+  "docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
+  "docs/bridging-and-switching/user-guides/layer2-misconfiguration.md",
+  "docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash.md",
+  "docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f.md",
+  "docs/bridging-and-switching/user-guides/nvidia-dgx-spark.md"
  ],
- "completed_pages": 8,
+ "completed_pages": 19,
  "pending": {
-  "blocks": 30682,
-  "titles": 681,
+  "blocks": 29878,
+  "titles": 669,
   "labels": 4,
-  "descriptions": 376,
-  "pages": 1922,
-  "units": 31743,
+  "descriptions": 366,
+  "pages": 1908,
+  "units": 30917,
   "bySection": {
    "docs": {
-    "blocks": 16703,
-    "titles": 275,
+    "blocks": 15899,
+    "titles": 263,
     "sidebar_labels": 0,
-    "descriptions": 372
+    "descriptions": 362
    },
    "docs-7.25": {
     "blocks": 303,
@@ -92,120 +103,8 @@
    },
    {
     "section": "docs",
-    "path": "authentication-authorization-accounting/user-manager.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos/crs3.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos/css106.md",
-    "blocks": 70,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos/css610.md",
-    "blocks": 78,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos/gpen21.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos/troubleshooting.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/basic-vlan-switching.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-    "blocks": 37,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/bridge-vlan-table.md",
-    "blocks": 81,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-    "blocks": 160,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/layer2-misconfiguration.md",
-    "blocks": 207,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/loop-protect.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash.md",
-    "blocks": 68,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -213,7 +112,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f.md",
-    "blocks": 25,
+    "blocks": 17,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -221,7 +120,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark.md",
-    "blocks": 105,
+    "blocks": 89,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -15463,26 +15362,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1097,
-  "shard_entries": 31727,
-  "merged_entries": 31417
+  "shard_files": 1102,
+  "shard_entries": 32366,
+  "merged_entries": 32051
  },
  "counts": {
-  "translated": 593,
-  "llm_translated": 113,
-  "tm_reused": 480,
-  "titles": 5,
+  "translated": 1000,
+  "llm_translated": 88,
+  "tm_reused": 912,
+  "titles": 14,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T134237Z-93ef9c",
+  "run_id": "20261217T141457Z-146e04",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T13:42:37.233Z",
-  "finished_at": "2026-12-17T14:06:37.234Z",
+  "started_at": "2026-12-17T14:14:57.320Z",
+  "finished_at": "2026-12-17T14:38:57.320Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 536,
-  "tm_merged_entries": 31034
+  "translated": 593,
+  "tm_merged_entries": 31417
  }
 }

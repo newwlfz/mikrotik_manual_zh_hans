@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T14:14:57.320Z",
- "finished_at": "2026-12-17T14:44:14.319Z",
+ "started_at": "2026-12-17T14:46:16.128Z",
+ "finished_at": "2026-12-17T15:13:07.104Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 593,
- "translated_blocks": 113,
- "translated_titles": 5,
+ "translated": 1000,
+ "translated_blocks": 88,
+ "translated_titles": 14,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 113,
- "tm_reused": 480,
- "pages": 8,
+ "llm_translated": 88,
+ "tm_reused": 912,
+ "pages": 19,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -25,9 +25,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 2857,
+  "unchanged": 2859,
   "baselined": 0,
-  "created": 2052,
+  "created": 2050,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -39,18 +39,18 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 30682,
-  "titles": 681,
+  "blocks": 29878,
+  "titles": 669,
   "labels": 4,
-  "descriptions": 376,
-  "pages": 1922,
-  "units": 31743,
+  "descriptions": 366,
+  "pages": 1908,
+  "units": 30917,
   "bySection": {
    "docs": {
-    "blocks": 16703,
-    "titles": 275,
+    "blocks": 15899,
+    "titles": 263,
     "sidebar_labels": 0,
-    "descriptions": 372
+    "descriptions": 362
    },
    "docs-7.25": {
     "blocks": 303,
@@ -100,120 +100,8 @@
    },
    {
     "section": "docs",
-    "path": "authentication-authorization-accounting/user-manager.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos/crs3.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos/css106.md",
-    "blocks": 70,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos/css610.md",
-    "blocks": 78,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos/gpen21.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos/troubleshooting.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/swos.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/basic-vlan-switching.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md",
-    "blocks": 37,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/bridge-vlan-table.md",
-    "blocks": 81,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md",
-    "blocks": 160,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/layer2-misconfiguration.md",
-    "blocks": 207,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "bridging-and-switching/user-guides/loop-protect.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash.md",
-    "blocks": 68,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -221,7 +109,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f.md",
-    "blocks": 25,
+    "blocks": 17,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -229,7 +117,7 @@
    {
     "section": "docs",
     "path": "bridging-and-switching/user-guides/nvidia-dgx-spark.md",
-    "blocks": 105,
+    "blocks": 89,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -15471,9 +15359,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 63204,
-  "completion": 100088,
-  "calls": 46
+  "prompt": 82571,
+  "completion": 57316,
+  "calls": 66
  },
  "model": "subq-savant-1.4-free",
  "error": null

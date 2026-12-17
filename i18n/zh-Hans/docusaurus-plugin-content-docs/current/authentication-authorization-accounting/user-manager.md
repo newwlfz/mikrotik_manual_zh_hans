@@ -1,7 +1,7 @@
 ---
 sidebar_key: "authentication-authorization-accounting/user-manager"
 sidebar_position: 6
-title: "User Manager"
+title: "用户管理器"
 description: "User Manager 是 RouterOS 的 RADIUS 服务器：添加路由器和用户，发送 RADIUS 属性，通过配置文件限制速度、流量和时间，通过 CoA 更改已连接用户的套餐，限制并发会话，使用带域名的用户名并将其他 realm 发送到另一台服务器，使用一次性密码，创建凭单和报告，以及备份数据库。"
 tags:
   - 'radius'
@@ -9,10 +9,11 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:14:56.243Z"
+translated_at: "2026-12-17T14:46:15.379Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "用户管理器"
 ---
 
 User Manager 是运行在 RouterOS 上的 RADIUS 服务器。它为多台路由器维护同一个用户数据库，每台路由器通过 [RADIUS](/docs/authentication-authorization-accounting/radius) 客户端请求它认证用户。DHCP、[Dot1X](/docs/authentication-authorization-accounting/dot1x)、HotSpot、IPsec、[PPP](/docs/authentication-authorization-accounting/ppp-aaa)、无线以及路由器登录均可使用它。

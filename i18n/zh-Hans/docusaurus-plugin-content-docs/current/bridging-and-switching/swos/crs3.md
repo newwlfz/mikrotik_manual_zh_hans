@@ -1,16 +1,17 @@
 ---
 sidebar_key: "bridging-and-switching/swos/crs3"
 sidebar_position: 1
-title: "CRS3xx and CSS3xx Series Manual"
+title: "CRS3xx 和 CSS3xx 系列手册"
 tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/crs3
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:14:56.243Z"
+translated_at: "2026-12-17T14:46:15.379Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "CRS3xx 和 CSS3xx 系列手册"
 ---
 
 ## 摘要 {#summary}

@@ -1,18 +1,19 @@
 ---
 sidebar_key: "bridging-and-switching/quality-of-service"
 sidebar_position: 3
-title: "Quality of Service"
-description: 'This documentation introduces Quality of Service (QoS) features in MikroTik RouterOS for devices with Marvell Prestera switch chips, detailing QoS prioritization, traffic shaping, and congestion management. It covers RouterOS v7.23 enhancements like lossless traffic support, dynamic buffers, and QoS device compatibility tables for various switch models.'
+title: "服务质量"
+description: "本文档介绍 MikroTik RouterOS 中针对配备 Marvell Prestera 交换芯片设备的服务质量（QoS）功能，详细说明 QoS 优先级、流量整形和拥塞管理。内容涵盖 RouterOS v7.23 的增强特性，如无损流量支持、动态缓冲区，以及适用于多种交换机型号的 QoS 设备兼容性表格。"
 tags:
   - 'qos'
   - 'marvell-prestera'
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
 captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:14:56.243Z"
+translated_at: "2026-12-17T14:46:15.379Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"
+sidebar_label: "服务质量"
 ---
 
 本文档介绍 RouterOS 中适用于配备 **[Marvell Prestera 交换芯片](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)** 的设备的 **服务质量（QoS）** 实现。
@@ -681,7 +682,7 @@ RouterOS 在流量类别与 Tx 队列之间实现 1:1 映射。流量类别为 0
 
 默认阈值 `auto` 经过选择，可在大多数配置中正常工作。针对某一类流量调优的阈值和 ECN 在该类流量下效果更好：NVIDIA DGX Spark 设备之间使用 RDMA 时，请参阅 [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)。
 
-PFC receive needs the egress rate of all associated queues to calculate the pause time. For a PFC-enabled traffic class without a set rate, the switch uses the link speed. The derived rate is in `egress-rate-queueX-actual` (replace X with the queue number) in `/interface/ethernet/switch/qos/port/print detail`, and the field appears once a PFC profile enables the traffic class. That rate is not stored in the configuration, so it does not appear in `export`. A rate set with `egress-rate-queueX` overrides the link speed and is the rate PFC receive uses. For example, PFC on traffic class 3 on two 10 Gbit/s ports works with no rate set:
+PFC 接收需要所有关联队列的出速率来计算暂停时间。对于已启用 PFC 但未设置速率的流量类别，交换机会使用链路速率。派生速率位于 `/interface/ethernet/switch/qos/port/print detail` 中的 `egress-rate-queueX-actual`（将 X 替换为队列号），一旦 PFC 配置文件启用该流量类别，该字段就会出现。该速率不会存储在配置中，因此不会出现在 `export` 中。使用 `egress-rate-queueX` 设置的速率会覆盖链路速率，并且是 PFC 接收所用的速率。例如，在两个 10 Gbit/s 端口上为流量类别 3 启用 PFC 且未设置速率时可以正常工作：
 
 ```routeros
 /interface/ethernet/switch/qos/priority-flow-control/add name=pfctc3 traffic-class=3 rx=yes
