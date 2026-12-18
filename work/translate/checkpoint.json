@@ -1,46 +1,29 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T225022Z-b21483",
- "started_at": "2026-12-18T22:50:22.904Z",
- "started_ms": 1797634222904,
+ "run_id": "20261218T232050Z-7ac4a3",
+ "started_at": "2026-12-18T23:20:50.831Z",
+ "started_ms": 1797636050831,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797635722904,
- "deadline": "2026-12-18T23:15:22.904Z",
+ "deadline_ms": 1797637550831,
+ "deadline": "2026-12-18T23:45:50.831Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T23:14:47.714Z",
- "stopped_ms": 1797635687714,
- "elapsed_ms": 1464810,
- "headroom_ms": 35190,
+ "finished_at": "2026-12-18T23:44:50.830Z",
+ "stopped_ms": 1797637490830,
+ "elapsed_ms": 1439999,
+ "headroom_ms": 60001,
  "cursor": {
-  "section": "docs",
-  "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 19
+  "section": "docs-7.25",
+  "file_rel": "wireless/abgn/wireless-troubleshooting.md",
+  "page_index": 2
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/system/sup-output.md",
-  "docs/cli-reference/system/swos/load-config.md",
-  "docs/cli-reference/system/swos/password.md",
-  "docs/cli-reference/system/swos/reset-config.md",
-  "docs/cli-reference/system/swos/save-config.md",
-  "docs/cli-reference/system/swos/upgrade.md",
-  "docs/cli-reference/system/swos.md",
-  "docs/cli-reference/system/telnet.md",
-  "docs/cli-reference/system/ups/beep.md",
-  "docs/cli-reference/system/ups/monitor.md",
-  "docs/cli-reference/system/ups/rtc.md",
-  "docs/cli-reference/system/ups/self-test.md",
-  "docs/cli-reference/system/ups.md",
-  "docs/cli-reference/system/watchdog.md",
-  "docs/cli-reference/task/add.md",
-  "docs/cli-reference/task/next.md",
-  "docs/cli-reference/compare-versions.md"
+  "docs-7.25/wireless/abgn/wireless-troubleshooting.md"
  ],
- "completed_pages": 19,
+ "completed_pages": 2,
  "pending": {
   "blocks": 27602,
   "titles": 661,
@@ -7271,21 +7254,21 @@
   "merged_entries": 34287
  },
  "counts": {
-  "translated": 214,
+  "translated": 196,
   "llm_translated": 0,
-  "tm_reused": 214,
+  "tm_reused": 196,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T222000Z-51f2ac",
+  "run_id": "20261218T225022Z-b21483",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T22:20:00.710Z",
-  "finished_at": "2026-12-18T22:44:03.814Z",
+  "started_at": "2026-12-18T22:50:22.904Z",
+  "finished_at": "2026-12-18T23:14:47.714Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 215,
-  "tm_merged_entries": 34269
+  "translated": 214,
+  "tm_merged_entries": 34287
  }
 }
