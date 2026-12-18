@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T08:49:43.651Z",
- "finished_at": "2026-12-18T09:17:52.946Z",
+ "started_at": "2026-12-18T09:20:22.141Z",
+ "finished_at": "2026-12-18T09:48:18.357Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 221,
- "translated_blocks": 7,
+ "translated": 220,
+ "translated_blocks": 6,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 7,
+ "llm_translated": 6,
  "tm_reused": 214,
- "pages": 18,
+ "pages": 17,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3346,
+  "unchanged": 3361,
   "baselined": 0,
-  "created": 1466,
+  "created": 1451,
   "preserved": 0,
   "stale": 97,
   "rebuilt": 0,
@@ -143,15 +143,15 @@
   ]
  },
  "pending": {
-  "blocks": 28332,
+  "blocks": 28308,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1320,
-  "units": 29352,
+  "pages": 1306,
+  "units": 29328,
   "bySection": {
    "docs": {
-    "blocks": 14353,
+    "blocks": 14329,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -198,118 +198,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/mangle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/nat/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/nat/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/nat.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/raw/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/raw/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/raw.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/service-port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/active/login.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/active.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/cookie.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/host/make-binding.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/host.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/ip-binding.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -10759,9 +10647,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 12422,
-  "completion": 3566,
-  "calls": 11
+  "prompt": 11155,
+  "completion": 1819,
+  "calls": 10
  },
  "model": "subq-savant-1.4-free",
  "error": null
