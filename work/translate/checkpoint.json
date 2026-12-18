@@ -1,55 +1,58 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T054732Z-0a9383",
- "started_at": "2026-12-18T05:47:32.361Z",
- "started_ms": 1797572852361,
+ "run_id": "20261218T061824Z-38478e",
+ "started_at": "2026-12-18T06:18:24.928Z",
+ "started_ms": 1797574704928,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797574352361,
- "deadline": "2026-12-18T06:12:32.361Z",
+ "deadline_ms": 1797576204928,
+ "deadline": "2026-12-18T06:43:24.928Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T06:11:59.287Z",
- "stopped_ms": 1797574319287,
- "elapsed_ms": 1466926,
- "headroom_ms": 33074,
+ "finished_at": "2026-12-18T06:42:30.491Z",
+ "stopped_ms": 1797576150491,
+ "elapsed_ms": 1445563,
+ "headroom_ms": 54437,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 18
+  "page_index": 21
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/iot/bluetooth/scanners/advertisements.md",
-  "docs/cli-reference/iot/bluetooth/scanners.md",
-  "docs/cli-reference/iot/bluetooth/whitelist.md",
-  "docs/cli-reference/iot/bluetooth.md",
-  "docs/cli-reference/iot/gpio/analog.md",
-  "docs/cli-reference/iot/gpio/digital.md",
-  "docs/cli-reference/iot/gpio.md",
-  "docs/cli-reference/iot/lora/channels.md",
-  "docs/cli-reference/iot/lora/joineui.md",
-  "docs/cli-reference/iot/lora/netid.md",
-  "docs/cli-reference/iot/lora/radios.md",
-  "docs/cli-reference/iot/lora/reset-devices.md",
-  "docs/cli-reference/iot/lora/servers/reset-servers.md",
-  "docs/cli-reference/iot/lora/servers.md",
-  "docs/cli-reference/iot/lora/traffic/clear.md",
+  "docs/cli-reference/iot/lora/traffic/options.md",
+  "docs/cli-reference/iot/lora/traffic.md",
+  "docs/cli-reference/iot/lora.md",
+  "docs/cli-reference/iot/modbus/read-holding-registers.md",
+  "docs/cli-reference/iot/modbus/security-rules.md",
+  "docs/cli-reference/iot/modbus/transceive.md",
+  "docs/cli-reference/iot/modbus.md",
+  "docs/cli-reference/iot/mqtt/brokers.md",
+  "docs/cli-reference/iot/mqtt/connect.md",
+  "docs/cli-reference/iot/mqtt/disconnect.md",
+  "docs/cli-reference/iot/mqtt/publish.md",
+  "docs/cli-reference/iot/mqtt/subscribe.md",
+  "docs/cli-reference/iot/mqtt/subscriptions/monitor-data.md",
+  "docs/cli-reference/iot/mqtt/subscriptions/recv/clear.md",
+  "docs/cli-reference/iot/mqtt/subscriptions/recv.md",
+  "docs/cli-reference/iot/mqtt/subscriptions.md",
+  "docs/cli-reference/iot/mqtt/unsubscribe.md",
+  "docs/cli-reference/iot/mqtt.md",
   "docs/cli-reference/compare-versions.md"
  ],
- "completed_pages": 18,
+ "completed_pages": 21,
  "pending": {
-  "blocks": 28458,
+  "blocks": 28440,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1400,
-  "units": 29478,
+  "pages": 1382,
+  "units": 29460,
   "bySection": {
    "docs": {
-    "blocks": 14479,
+    "blocks": 14461,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -95,150 +98,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/lora/traffic/options.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/lora/traffic.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/lora.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/modbus/read-holding-registers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/modbus/security-rules.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/modbus/transceive.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/modbus.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/brokers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/connect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/disconnect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/publish.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/subscribe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/subscriptions/monitor-data.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/subscriptions/recv/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/subscriptions/recv.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/subscriptions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/unsubscribe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -11297,26 +11156,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1248,
-  "shard_entries": 33779,
-  "merged_entries": 33443
+  "shard_files": 1252,
+  "shard_entries": 33797,
+  "merged_entries": 33461
  },
  "counts": {
-  "translated": 211,
+  "translated": 214,
   "llm_translated": 0,
-  "tm_reused": 211,
+  "tm_reused": 214,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T051658Z-e2d946",
+  "run_id": "20261218T054732Z-0a9383",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T05:16:58.123Z",
-  "finished_at": "2026-12-18T05:40:59.819Z",
+  "started_at": "2026-12-18T05:47:32.361Z",
+  "finished_at": "2026-12-18T06:11:59.287Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 210,
-  "tm_merged_entries": 33428
+  "translated": 211,
+  "tm_merged_entries": 33443
  }
 }
