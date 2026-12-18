@@ -1,54 +1,54 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T164507Z-8912d5",
- "started_at": "2026-12-18T16:45:07.785Z",
- "started_ms": 1797612307785,
+ "run_id": "20261218T171540Z-3336bd",
+ "started_at": "2026-12-18T17:15:40.007Z",
+ "started_ms": 1797614140007,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797613807785,
- "deadline": "2026-12-18T17:10:07.785Z",
+ "deadline_ms": 1797615640007,
+ "deadline": "2026-12-18T17:40:40.007Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T17:09:18.604Z",
- "stopped_ms": 1797613758604,
- "elapsed_ms": 1450819,
- "headroom_ms": 49181,
+ "finished_at": "2026-12-18T17:40:14.152Z",
+ "stopped_ms": 1797615614152,
+ "elapsed_ms": 1474145,
+ "headroom_ms": 25855,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/routing/isis/instance.md",
+  "file_rel": "cli-reference/routing/pimsm/bsr.md",
   "page_index": 17
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/routing/id.md",
-  "docs/cli-reference/routing/gmp.md",
+  "docs/cli-reference/routing/ospf/area.md",
+  "docs/cli-reference/routing/ospf/interface-template.md",
+  "docs/cli-reference/routing/ospf/lsa.md",
+  "docs/cli-reference/routing/ospf/neighbor.md",
+  "docs/cli-reference/routing/ospf/static-neighbor.md",
+  "docs/cli-reference/routing/ospf/instance.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/routing/filter/test-as-path-regexp.md",
-  "docs/cli-reference/routing/igmp-proxy/interface.md",
-  "docs/cli-reference/routing/igmp-proxy.md",
-  "docs/cli-reference/routing/isis/interface-template.md",
-  "docs/cli-reference/routing/isis/lsp.md",
-  "docs/cli-reference/routing/isis/neighbor.md",
-  "docs/cli-reference/routing/nexthop/dump-dot.md",
-  "docs/cli-reference/routing/nexthop.md",
-  "docs/cli-reference/routing/ospf/area/range.md",
-  "docs/cli-reference/routing/igmp-proxy/mfc.md",
-  "docs/cli-reference/routing/isis/interface.md",
-  "docs/cli-reference/routing/isis/instance.md"
+  "docs/cli-reference/routing/ospf/interface.md",
+  "docs/cli-reference/routing/pimsm/bsr/candidate.md",
+  "docs/cli-reference/routing/pimsm/bsr/rp-candidate.md",
+  "docs/cli-reference/routing/pimsm/instance.md",
+  "docs/cli-reference/routing/pimsm/igmp-interface-template.md",
+  "docs/cli-reference/routing/pimsm/interface-template.md",
+  "docs/cli-reference/routing/pimsm/bsr/rp-set.md",
+  "docs/cli-reference/routing/pimsm/bsr.md"
  ],
  "completed_pages": 17,
  "pending": {
-  "blocks": 27865,
+  "blocks": 27839,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1062,
-  "units": 28885,
+  "pages": 1048,
+  "units": 28859,
   "bySection": {
    "docs": {
-    "blocks": 13886,
+    "blocks": 13860,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -95,118 +95,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/area.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/instance.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/interface-template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/lsa.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/static-neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/bsr/candidate.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/bsr/rp-candidate.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/bsr/rp-set.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/bsr.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/igmp-interface-template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/instance.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/interface-template.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -8592,26 +8480,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1355,
-  "shard_entries": 34381,
-  "merged_entries": 34024
+  "shard_files": 1360,
+  "shard_entries": 34407,
+  "merged_entries": 34050
  },
  "counts": {
   "translated": 222,
-  "llm_translated": 9,
-  "tm_reused": 213,
+  "llm_translated": 8,
+  "tm_reused": 214,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T161629Z-929b93",
+  "run_id": "20261218T164507Z-8912d5",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T16:16:29.297Z",
-  "finished_at": "2026-12-18T16:40:37.840Z",
+  "started_at": "2026-12-18T16:45:07.785Z",
+  "finished_at": "2026-12-18T17:09:18.604Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 245,
-  "tm_merged_entries": 33998
+  "translated": 222,
+  "tm_merged_entries": 34024
  }
 }

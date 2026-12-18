@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T16:45:07.785Z",
- "finished_at": "2026-12-18T17:13:11.961Z",
+ "started_at": "2026-12-18T17:15:40.007Z",
+ "finished_at": "2026-12-18T17:44:26.017Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
  "translated": 222,
- "translated_blocks": 9,
+ "translated_blocks": 8,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 9,
- "tm_reused": 213,
+ "llm_translated": 8,
+ "tm_reused": 214,
  "pages": 17,
  "block_errors": [
   {
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3604,
+  "unchanged": 3618,
   "baselined": 0,
-  "created": 1207,
+  "created": 1193,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 27865,
+  "blocks": 27839,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1062,
-  "units": 28885,
+  "pages": 1048,
+  "units": 28859,
   "bySection": {
    "docs": {
-    "blocks": 13886,
+    "blocks": 13860,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -199,118 +199,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/area.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/instance.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/interface-template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/lsa.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/static-neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/bsr/candidate.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/bsr/rp-candidate.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/bsr/rp-set.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/bsr.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/igmp-interface-template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/instance.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/interface-template.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -8696,9 +8584,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 15700,
-  "completion": 6023,
-  "calls": 14
+  "prompt": 13650,
+  "completion": 5245,
+  "calls": 12
  },
  "model": "subq-savant-1.4-free",
  "error": null
