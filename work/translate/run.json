@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T21:51:59.087Z",
- "finished_at": "2026-12-18T22:18:06.217Z",
+ "started_at": "2026-12-18T22:20:00.710Z",
+ "finished_at": "2026-12-18T22:47:57.975Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 228,
- "translated_blocks": 17,
+ "translated": 215,
+ "translated_blocks": 1,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 17,
- "tm_reused": 211,
- "pages": 29,
+ "llm_translated": 1,
+ "tm_reused": 214,
+ "pages": 17,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3728,
+  "unchanged": 3754,
   "baselined": 0,
-  "created": 1083,
+  "created": 1057,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 27639,
+  "blocks": 27620,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 926,
-  "units": 28659,
+  "pages": 912,
+  "units": 28640,
   "bySection": {
    "docs": {
-    "blocks": 13660,
+    "blocks": 13641,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -199,118 +199,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/routerboard/usb.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/routerboard/wps-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/routerboard.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/rtrace/start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/rtrace/stop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/rtrace.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/scheduler.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/script/environment.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/script/job.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/script.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/serial-terminal.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/shutdown.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ssh-exec.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ssh.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -7608,9 +7496,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 24087,
-  "completion": 28894,
-  "calls": 22
+  "prompt": 5879,
+  "completion": 622,
+  "calls": 5
  },
  "model": "subq-savant-1.4-free",
  "error": null

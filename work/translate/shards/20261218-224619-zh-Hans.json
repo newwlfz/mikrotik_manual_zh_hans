@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-18T22:46:19.979Z","entries":{"docs\u0000Stops RouterOS and prepares the device to be powered off. The command does not remove power. On devices with fans, the fans run at full speed until you disconnect the power source.":"停止 RouterOS 并准备关闭设备电源。该命令不会切断电源。在带风扇的设备上，风扇会全速运行，直到断开电源。"}}
