@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T19:20:23.096Z",
- "finished_at": "2026-12-18T19:48:14.676Z",
+ "started_at": "2026-12-18T19:50:40.783Z",
+ "finished_at": "2026-12-18T20:18:50.485Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 221,
- "translated_blocks": 5,
+ "translated": 214,
+ "translated_blocks": 4,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 5,
- "tm_reused": 216,
- "pages": 19,
+ "llm_translated": 4,
+ "tm_reused": 210,
+ "pages": 16,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3652,
+  "unchanged": 3668,
   "baselined": 0,
-  "created": 1159,
+  "created": 1143,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 27774,
+  "blocks": 27756,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1012,
-  "units": 28794,
+  "pages": 999,
+  "units": 28776,
   "bySection": {
    "docs": {
-    "blocks": 13795,
+    "blocks": 13777,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -198,110 +198,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/backup/save.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/check-disk.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/check-installation.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/clock/manual.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/clock.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/console/screen.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/console.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/dashboard/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/dashboard/show.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/default-configuration/caps-mode-script.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/default-configuration/custom-script.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/default-configuration/script.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/default-configuration/wps-sync-mode-script.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -8296,8 +8192,8 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 10507,
-  "completion": 3579,
+  "prompt": 10120,
+  "completion": 4667,
   "calls": 9
  },
  "model": "subq-savant-1.4-free",
