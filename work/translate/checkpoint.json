@@ -1,53 +1,54 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T195040Z-0b48d5",
- "started_at": "2026-12-18T19:50:40.783Z",
- "started_ms": 1797623440783,
+ "run_id": "20261218T202120Z-842a0b",
+ "started_at": "2026-12-18T20:21:20.301Z",
+ "started_ms": 1797625280301,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797624940783,
- "deadline": "2026-12-18T20:15:40.783Z",
+ "deadline_ms": 1797626780301,
+ "deadline": "2026-12-18T20:46:20.301Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T20:14:42.722Z",
- "stopped_ms": 1797624882722,
- "elapsed_ms": 1441939,
- "headroom_ms": 58061,
+ "finished_at": "2026-12-18T20:45:39.521Z",
+ "stopped_ms": 1797626739521,
+ "elapsed_ms": 1459220,
+ "headroom_ms": 40780,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/system/dashboard/show.md",
-  "page_index": 16
+  "file_rel": "cli-reference/system/device-mode/update.md",
+  "page_index": 17
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/system/check-disk.md",
-  "docs/cli-reference/system/check-installation.md",
-  "docs/cli-reference/system/clock/manual.md",
-  "docs/cli-reference/system/clock.md",
-  "docs/cli-reference/system/console/screen.md",
-  "docs/cli-reference/system/console.md",
-  "docs/cli-reference/system/backup/save.md",
-  "docs/cli-reference/system/default-configuration/caps-mode-script.md",
-  "docs/cli-reference/system/dashboard/settings.md",
-  "docs/cli-reference/system/default-configuration/script.md",
-  "docs/cli-reference/system/default-configuration/wps-sync-mode-script.md",
+  "docs/cli-reference/system/default-configuration.md",
+  "docs/cli-reference/system/gps/monitor.md",
+  "docs/cli-reference/system/gps.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/system/default-configuration/custom-script.md",
-  "docs/cli-reference/system/dashboard/show.md"
+  "docs/cli-reference/system/health/settings/detect-fans.md",
+  "docs/cli-reference/system/health/settings.md",
+  "docs/cli-reference/system/health.md",
+  "docs/cli-reference/system/identity.md",
+  "docs/cli-reference/system/keymat-provider/qkd-get-key-with-ids.md",
+  "docs/cli-reference/system/keymat-provider/qkd-get-key.md",
+  "docs/cli-reference/system/keymat-provider/qkd-get-status.md",
+  "docs/cli-reference/system/keymat-provider.md",
+  "docs/cli-reference/system/history.md",
+  "docs/cli-reference/system/device-mode.md",
+  "docs/cli-reference/system/device-mode/update.md"
  ],
- "completed_pages": 16,
+ "completed_pages": 17,
  "pending": {
-  "blocks": 27756,
+  "blocks": 27732,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 999,
-  "units": 28776,
+  "pages": 985,
+  "units": 28752,
   "bySection": {
    "docs": {
-    "blocks": 13777,
+    "blocks": 13753,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -93,118 +94,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/default-configuration.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/device-mode/update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/device-mode.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/gps/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/gps.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/health/settings/detect-fans.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/health/settings.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/health.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/history.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/identity.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/keymat-provider/qkd-get-key-with-ids.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/keymat-provider/qkd-get-key.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/keymat-provider/qkd-get-status.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/keymat-provider.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -8087,26 +7976,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1375,
-  "shard_entries": 34490,
-  "merged_entries": 34133
+  "shard_files": 1380,
+  "shard_entries": 34514,
+  "merged_entries": 34157
  },
  "counts": {
-  "translated": 214,
-  "llm_translated": 4,
-  "tm_reused": 210,
+  "translated": 220,
+  "llm_translated": 8,
+  "tm_reused": 212,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T192023Z-3ee69d",
+  "run_id": "20261218T195040Z-0b48d5",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T19:20:23.096Z",
-  "finished_at": "2026-12-18T19:44:49.735Z",
+  "started_at": "2026-12-18T19:50:40.783Z",
+  "finished_at": "2026-12-18T20:14:42.722Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 221,
-  "tm_merged_entries": 34115
+  "translated": 214,
+  "tm_merged_entries": 34133
  }
 }
