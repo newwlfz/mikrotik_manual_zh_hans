@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T16:16:29.297Z",
- "finished_at": "2026-12-18T16:43:05.490Z",
+ "started_at": "2026-12-18T16:45:07.785Z",
+ "finished_at": "2026-12-18T17:13:11.961Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 245,
- "translated_blocks": 16,
+ "translated": 222,
+ "translated_blocks": 9,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 16,
- "tm_reused": 229,
- "pages": 28,
+ "llm_translated": 9,
+ "tm_reused": 213,
+ "pages": 17,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3579,
+  "unchanged": 3604,
   "baselined": 0,
-  "created": 1232,
+  "created": 1207,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 27891,
+  "blocks": 27865,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1076,
-  "units": 28911,
+  "pages": 1062,
+  "units": 28885,
   "bySection": {
    "docs": {
-    "blocks": 13912,
+    "blocks": 13886,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -198,118 +198,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/test-as-path-regexp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/gmp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/id.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/igmp-proxy/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/igmp-proxy/mfc.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/igmp-proxy.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/isis/instance.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/isis/interface-template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/isis/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/isis/lsp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/isis/neighbor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/nexthop/dump-dot.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/nexthop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/ospf/area/range.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -8808,9 +8696,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 21616,
-  "completion": 12744,
-  "calls": 19
+  "prompt": 15700,
+  "completion": 6023,
+  "calls": 14
  },
  "model": "subq-savant-1.4-free",
  "error": null

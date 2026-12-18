@@ -1,0 +1,33 @@
+---
+sidebar_key: "cli-reference/routing/isis/lsp"
+sidebar_position: 4
+title: "lsp"
+source: https://manual.mikrotik.com/docs/cli-reference/routing/isis/lsp
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T16:45:06.641Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## routing/isis/lsp 
+**类型：** 目录
+
+IS-IS 链路状态数据库：各层级所有路由器的 LSP。只读。
+
+<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTableRow arg="I" typ="inactive">inactive</ArgTableRow>
+<ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="instance" typ="enum">Instance that holds the LSP.</ArgTableRow>
+<ArgTableRow arg="level" typ="enum (l1 | l2)">Level of the LSP: `l1` or `l2`.</ArgTableRow>
+<ArgTableRow arg="lsp-id" typ="string">LSP ID: the system ID of the originating router, the pseudonode byte (`00` for the router itself, another value for the pseudonode LSP of a broadcast link it is DIS for) and the fragment number.</ArgTableRow>
+<ArgTableRow arg="age" typ="num">Remaining lifetime of the LSP, in seconds. LSPs are sent with 1200 seconds.</ArgTableRow>
+<ArgTableRow arg="checksum" typ="num">Checksum of the LSP.</ArgTableRow>
+<ArgTableRow arg="sequence" typ="num">Sequence number. The originating router increases it with each new version of its LSP.</ArgTableRow>
+<ArgTableRow arg="body" typ="string" unset="1">Contents of the LSP: `areas`, `nlpid`, IS neighbors (`is-reach`, `is-reach-ext`) and prefixes with metrics (`ip-reach`, `ip-reach-ext`, `ip6-reach`).</ArgTableRow>
+</ArgTable>
