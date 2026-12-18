@@ -1,0 +1,34 @@
+---
+sidebar_key: "cli-reference/system/backup/cloud/upload-file"
+sidebar_position: 3
+title: "upload-file"
+source: https://manual.mikrotik.com/docs/cli-reference/system/backup/cloud/upload-file
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T19:20:21.960Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
+---
+
+-----------
+
+## system/backup/cloud/upload-file
+**类型：** 命令
+
+将 AES 加密备份上传到云服务器中此设备的槽位。当该槽位已被占用时，上传失败并返回 `Server error: All slots used. Delete file to free up space.`，除非 `replace` 指定了已存储的备份。
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="action" typ="enum (upload | create-and-upload)">
+What to upload:
+- `create-and-upload` - Create a backup of the current configuration, encrypt it with `password` and upload it.
+- `upload` - Upload the backup file given in `src-file`.
+</ArgTableRow>
+<ArgTableRow arg="name" typ="string">Name of the backup in the cloud list. It does not have to match a file name.</ArgTableRow>
+<ArgTableRow arg="replace" typ="enum">Name of the stored backup to overwrite. The new backup gets a new `secret-download-key`.</ArgTableRow>
+<ArgTableRow arg="src-file" typ="file">Backup file to upload with `action=upload`. The file must be saved with a password (`/system/backup/save password=...`), otherwise the command fails with `src file must be AES encrypted`.</ArgTableRow>
+<ArgTableRow arg="password" typ="string">Password that encrypts the backup with `action=create-and-upload`. Required for that action; you need it to restore the backup.</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="status" typ="string">Progress of the command: `working...` while it runs, `finished` when it is done, or the error message, for example from the cloud server.</ArgTableRow>
+</ArgTable>

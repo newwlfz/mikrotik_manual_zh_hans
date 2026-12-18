@@ -1,60 +1,56 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T185056Z-f3fda4",
- "started_at": "2026-12-18T18:50:56.839Z",
- "started_ms": 1797619856839,
+ "run_id": "20261218T192023Z-3ee69d",
+ "started_at": "2026-12-18T19:20:23.096Z",
+ "started_ms": 1797621623096,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797621356839,
- "deadline": "2026-12-18T19:15:56.839Z",
+ "deadline_ms": 1797623123096,
+ "deadline": "2026-12-18T19:45:23.096Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T19:15:15.843Z",
- "stopped_ms": 1797621315843,
- "elapsed_ms": 1459004,
- "headroom_ms": 40996,
+ "finished_at": "2026-12-18T19:44:49.735Z",
+ "stopped_ms": 1797623089735,
+ "elapsed_ms": 1466639,
+ "headroom_ms": 33361,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/routing/rip/static-neighbor.md",
-  "page_index": 23
+  "file_rel": "cli-reference/snmp/send-trap.md",
+  "page_index": 19
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/routing/pimsm/interface.md",
-  "docs/cli-reference/routing/pimsm/neighbor.md",
-  "docs/cli-reference/routing/pimsm/static-rp.md",
-  "docs/cli-reference/routing/pimsm.md",
-  "docs/cli-reference/routing/pimsm/uib-sg.md",
+  "docs/cli-reference/routing/stats/origin.md",
+  "docs/cli-reference/routing/stats/pcap.md",
+  "docs/cli-reference/routing/stats/process/kill.md",
+  "docs/cli-reference/routing/stats/step.md",
+  "docs/cli-reference/routing/table.md",
+  "docs/cli-reference/safe-mode.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/routing/pimsm/uib-g.md",
-  "docs/cli-reference/routing/rip/instance.md",
-  "docs/cli-reference/routing/rip/interface-template.md",
-  "docs/cli-reference/routing/rip/keys.md",
-  "docs/cli-reference/routing/route.md",
-  "docs/cli-reference/routing/rip/neighbor.md",
-  "docs/cli-reference/routing/rpki/rpki-check.md",
-  "docs/cli-reference/routing/rip/interface.md",
-  "docs/cli-reference/routing/rpki/session.md",
-  "docs/cli-reference/routing/rule.md",
-  "docs/cli-reference/routing/settings.md",
-  "docs/cli-reference/routing/stats/memory.md",
-  "docs/cli-reference/routing/rpki/rpki-query.md",
-  "docs/cli-reference/routing/rpki.md",
-  "docs/cli-reference/routing/rip/static-neighbor.md"
+  "docs/cli-reference/routing/stats/process.md",
+  "docs/cli-reference/special-login.md",
+  "docs/cli-reference/system/backup/cloud/download-file.md",
+  "docs/cli-reference/system/backup/cloud/remove-file.md",
+  "docs/cli-reference/system/backup/cloud/upload-file.md",
+  "docs/cli-reference/system/backup/cloud.md",
+  "docs/cli-reference/system/backup/load.md",
+  "docs/cli-reference/snmp/community.md",
+  "docs/cli-reference/snmp.md",
+  "docs/cli-reference/snmp/send-trap.md"
  ],
- "completed_pages": 23,
+ "completed_pages": 19,
  "pending": {
-  "blocks": 27799,
+  "blocks": 27774,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1028,
-  "units": 28819,
+  "pages": 1012,
+  "units": 28794,
   "bySection": {
    "docs": {
-    "blocks": 13820,
+    "blocks": 13795,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -101,134 +97,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/stats/origin.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/stats/pcap.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/stats/process/kill.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/stats/process.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/stats/step.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/table.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/safe-mode.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/snmp/community.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/snmp/send-trap.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/snmp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/special-login.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/backup/cloud/download-file.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/backup/cloud/remove-file.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/backup/cloud/upload-file.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/backup/cloud.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/backup/load.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -8326,26 +8194,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1365,
-  "shard_entries": 34447,
-  "merged_entries": 34090
+  "shard_files": 1370,
+  "shard_entries": 34472,
+  "merged_entries": 34115
  },
  "counts": {
-  "translated": 236,
-  "llm_translated": 13,
-  "tm_reused": 223,
+  "translated": 221,
+  "llm_translated": 5,
+  "tm_reused": 216,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T174702Z-927c84",
+  "run_id": "20261218T185056Z-f3fda4",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T17:47:02.194Z",
-  "finished_at": "2026-12-18T18:11:02.194Z",
+  "started_at": "2026-12-18T18:50:56.839Z",
+  "finished_at": "2026-12-18T19:15:15.843Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 196,
-  "tm_merged_entries": 34050
+  "translated": 236,
+  "tm_merged_entries": 34090
  }
 }
