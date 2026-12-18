@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T01:17:31.717Z",
- "finished_at": "2026-12-18T01:45:38.174Z",
+ "started_at": "2026-12-18T01:48:11.818Z",
+ "finished_at": "2026-12-18T02:16:31.497Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 214,
- "translated_blocks": 3,
+ "translated": 218,
+ "translated_blocks": 4,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 3,
- "tm_reused": 211,
- "pages": 17,
+ "llm_translated": 4,
+ "tm_reused": 214,
+ "pages": 18,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3212,
+  "unchanged": 3226,
   "baselined": 0,
-  "created": 1697,
+  "created": 1683,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28655,
+  "blocks": 28633,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1552,
-  "units": 29675,
+  "pages": 1537,
+  "units": 29653,
   "bySection": {
    "docs": {
-    "blocks": 14676,
+    "blocks": 14654,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -100,126 +100,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/sstp-client/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/sstp-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/sstp-server/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/sstp-server/server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/sstp-server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/veth.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/vlan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/vpls/monitor.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/vpls.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/vrrp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/vxlan/fdb.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/vxlan/vteps.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/vxlan.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -12517,9 +12397,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 7969,
-  "completion": 614,
-  "calls": 7
+  "prompt": 9207,
+  "completion": 2185,
+  "calls": 8
  },
  "model": "subq-savant-1.4-free",
  "error": null
