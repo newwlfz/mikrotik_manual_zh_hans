@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T14:47:25.801Z",
- "finished_at": "2026-12-18T15:14:40.147Z",
+ "started_at": "2026-12-18T15:16:46.398Z",
+ "finished_at": "2026-12-18T15:44:04.247Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 222,
+ "translated": 210,
  "translated_blocks": 4,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
  "llm_translated": 4,
- "tm_reused": 218,
- "pages": 21,
+ "tm_reused": 206,
+ "pages": 13,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3537,
+  "unchanged": 3555,
   "baselined": 0,
-  "created": 1274,
+  "created": 1256,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 27978,
+  "blocks": 27964,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1125,
-  "units": 28998,
+  "pages": 1115,
+  "units": 28984,
   "bySection": {
    "docs": {
-    "blocks": 13999,
+    "blocks": 13985,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -199,86 +199,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/secret.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/simple/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/simple/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/simple.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/tree/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/tree/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/tree.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -9200,9 +9120,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 9144,
-  "completion": 3300,
-  "calls": 8
+  "prompt": 20146,
+  "completion": 15382,
+  "calls": 9
  },
  "model": "subq-savant-1.4-free",
  "error": null

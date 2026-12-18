@@ -1,58 +1,50 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T144725Z-23bf23",
- "started_at": "2026-12-18T14:47:25.801Z",
- "started_ms": 1797605245801,
+ "run_id": "20261218T151646Z-7ade58",
+ "started_at": "2026-12-18T15:16:46.398Z",
+ "started_ms": 1797607006398,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797606745801,
- "deadline": "2026-12-18T15:12:25.801Z",
+ "deadline_ms": 1797608506398,
+ "deadline": "2026-12-18T15:41:46.398Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T15:11:37.663Z",
- "stopped_ms": 1797606697663,
- "elapsed_ms": 1451862,
- "headroom_ms": 48138,
+ "finished_at": "2026-12-18T15:41:02.158Z",
+ "stopped_ms": 1797608462158,
+ "elapsed_ms": 1455760,
+ "headroom_ms": 44240,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 21
+  "file_rel": "cli-reference/queue/tree.md",
+  "page_index": 13
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/openflow/flow.md",
-  "docs/cli-reference/openflow/group.md",
-  "docs/cli-reference/openflow/meter.md",
-  "docs/cli-reference/openflow/port.md",
-  "docs/cli-reference/openflow.md",
-  "docs/cli-reference/partitions/activate.md",
-  "docs/cli-reference/partitions/copy-to.md",
-  "docs/cli-reference/partitions/repartition.md",
-  "docs/cli-reference/partitions/restore-config-from.md",
-  "docs/cli-reference/partitions/save-config-to.md",
-  "docs/cli-reference/partitions.md",
-  "docs/cli-reference/password.md",
-  "docs/cli-reference/port/remote-access.md",
-  "docs/cli-reference/port.md",
-  "docs/cli-reference/ppp/aaa.md",
-  "docs/cli-reference/ppp/active.md",
-  "docs/cli-reference/mpls/traffic-eng.md",
-  "docs/cli-reference/ppp/l2tp-secret.md",
-  "docs/cli-reference/compare-versions.md"
+  "docs/cli-reference/queue/interface.md",
+  "docs/cli-reference/queue/monitor.md",
+  "docs/cli-reference/queue/simple/reset-counters-all.md",
+  "docs/cli-reference/queue/simple/reset-counters.md",
+  "docs/cli-reference/ppp/profile.md",
+  "docs/cli-reference/queue/tree/reset-counters-all.md",
+  "docs/cli-reference/queue/tree/reset-counters.md",
+  "docs/cli-reference/queue/simple.md",
+  "docs/cli-reference/ppp/secret.md",
+  "docs/cli-reference/compare-versions.md",
+  "docs/cli-reference/queue/tree.md"
  ],
- "completed_pages": 21,
+ "completed_pages": 13,
  "pending": {
-  "blocks": 27978,
+  "blocks": 27964,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1125,
-  "units": 28998,
+  "pages": 1115,
+  "units": 28984,
   "bySection": {
    "docs": {
-    "blocks": 13999,
+    "blocks": 13985,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,86 +91,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/secret.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/simple/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/simple/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/simple.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/tree/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/tree/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/tree.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -9100,26 +9012,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1334,
-  "shard_entries": 34264,
-  "merged_entries": 33911
+  "shard_files": 1338,
+  "shard_entries": 34278,
+  "merged_entries": 33925
  },
  "counts": {
-  "translated": 222,
+  "translated": 210,
   "llm_translated": 4,
-  "tm_reused": 218,
+  "tm_reused": 206,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T141809Z-32a8a0",
+  "run_id": "20261218T144725Z-23bf23",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T14:18:09.362Z",
-  "finished_at": "2026-12-18T14:42:21.377Z",
+  "started_at": "2026-12-18T14:47:25.801Z",
+  "finished_at": "2026-12-18T15:11:37.663Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 231,
-  "tm_merged_entries": 33885
+  "translated": 222,
+  "tm_merged_entries": 33911
  }
 }

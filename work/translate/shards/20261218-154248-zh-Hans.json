@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-18T15:42:48.182Z","entries":{"docs\u0000Queue tree: rate limits for traffic in one direction, selected by packet mark, on an interface or globally. See the [Queue tree](LINK) guide.":"队列树：对按数据包标记选择的单向流量进行速率限制，可作用于接口或全局。请参阅[队列树](/docs/firewall-and-quality-of-service/queues/queue-tree)指南。"}}
