@@ -1,54 +1,56 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T114807Z-8d3b7c",
- "started_at": "2026-12-18T11:48:07.217Z",
- "started_ms": 1797594487217,
+ "run_id": "20261218T121837Z-5e981e",
+ "started_at": "2026-12-18T12:18:37.884Z",
+ "started_ms": 1797596317884,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797595987217,
- "deadline": "2026-12-18T12:13:07.217Z",
+ "deadline_ms": 1797597817884,
+ "deadline": "2026-12-18T12:43:37.884Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T12:12:10.447Z",
- "stopped_ms": 1797595930447,
- "elapsed_ms": 1443230,
- "headroom_ms": 56770,
+ "finished_at": "2026-12-18T12:43:05.169Z",
+ "stopped_ms": 1797597785169,
+ "elapsed_ms": 1467285,
+ "headroom_ms": 32715,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 17
+  "file_rel": "cli-reference/ip/traffic-flow/target.md",
+  "page_index": 19
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/ip/proxy.md",
-  "docs/cli-reference/ip/reverse-proxy.md",
-  "docs/cli-reference/ip/route/check.md",
-  "docs/cli-reference/ip/route.md",
-  "docs/cli-reference/ip/service/webserver.md",
-  "docs/cli-reference/ip/service.md",
-  "docs/cli-reference/ip/settings.md",
-  "docs/cli-reference/ip/smb/shares.md",
-  "docs/cli-reference/ip/smb/users.md",
-  "docs/cli-reference/ip/smb.md",
-  "docs/cli-reference/ip/socks/access.md",
-  "docs/cli-reference/ip/socks/connections.md",
-  "docs/cli-reference/ip/socks/users.md",
-  "docs/cli-reference/ip/socks.md",
-  "docs/cli-reference/compare-versions.md"
+  "docs/cli-reference/ip/socksify.md",
+  "docs/cli-reference/ip/ssh/import-host-key.md",
+  "docs/cli-reference/compare-versions.md",
+  "docs/cli-reference/ip/ssh.md",
+  "docs/cli-reference/ip/tftp/settings.md",
+  "docs/cli-reference/ip/tftp.md",
+  "docs/cli-reference/ip/ssh/regenerate-host-key.md",
+  "docs/cli-reference/ip/traffic-flow/ipfix.md",
+  "docs/cli-reference/ip/traffic-flow/monitor.md",
+  "docs/cli-reference/ip/ssh/known-hosts.md",
+  "docs/cli-reference/ip/upnp/interfaces.md",
+  "docs/cli-reference/ip/upnp.md",
+  "docs/cli-reference/ip/vrf.md",
+  "docs/cli-reference/ipv6/address.md",
+  "docs/cli-reference/ip/ssh/export-host-key.md",
+  "docs/cli-reference/ip/traffic-flow.md",
+  "docs/cli-reference/ip/traffic-flow/target.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 19,
  "pending": {
-  "blocks": 28155,
+  "blocks": 28125,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1228,
-  "units": 29175,
+  "pages": 1212,
+  "units": 29145,
   "bySection": {
    "docs": {
-    "blocks": 14176,
+    "blocks": 14146,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -94,134 +96,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/socksify.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ssh/export-host-key.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ssh/import-host-key.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ssh/known-hosts.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ssh/regenerate-host-key.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ssh.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/tftp/settings.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/tftp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/traffic-flow/ipfix.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/traffic-flow/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/traffic-flow/target.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/traffic-flow.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/upnp/interfaces.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/upnp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/vrf.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/address.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -9920,26 +9794,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1303,
-  "shard_entries": 34087,
-  "merged_entries": 33742
+  "shard_files": 1309,
+  "shard_entries": 34119,
+  "merged_entries": 33772
  },
  "counts": {
-  "translated": 219,
-  "llm_translated": 0,
-  "tm_reused": 219,
+  "translated": 226,
+  "llm_translated": 9,
+  "tm_reused": 217,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T111916Z-75ad48",
+  "run_id": "20261218T114807Z-8d3b7c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T11:19:16.876Z",
-  "finished_at": "2026-12-18T11:43:33.506Z",
+  "started_at": "2026-12-18T11:48:07.217Z",
+  "finished_at": "2026-12-18T12:12:10.447Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 210,
-  "tm_merged_entries": 33719
+  "translated": 219,
+  "tm_merged_entries": 33742
  }
 }
