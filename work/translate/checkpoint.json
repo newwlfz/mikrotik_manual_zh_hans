@@ -1,39 +1,60 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T174702Z-927c84",
- "started_at": "2026-12-18T17:47:02.194Z",
- "started_ms": 1797616022194,
+ "run_id": "20261218T185056Z-f3fda4",
+ "started_at": "2026-12-18T18:50:56.839Z",
+ "started_ms": 1797619856839,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797617522194,
- "deadline": "2026-12-18T18:12:02.194Z",
+ "deadline_ms": 1797621356839,
+ "deadline": "2026-12-18T19:15:56.839Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T18:11:02.194Z",
- "stopped_ms": 1797617462194,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-18T19:15:15.843Z",
+ "stopped_ms": 1797621315843,
+ "elapsed_ms": 1459004,
+ "headroom_ms": 40996,
  "cursor": {
-  "section": "docs-7.25",
-  "file_rel": "wireless/abgn/wireless-troubleshooting.md",
-  "page_index": 2
+  "section": "docs",
+  "file_rel": "cli-reference/routing/rip/static-neighbor.md",
+  "page_index": 23
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-troubleshooting.md"
+  "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
+  "docs/cli-reference/routing/pimsm/interface.md",
+  "docs/cli-reference/routing/pimsm/neighbor.md",
+  "docs/cli-reference/routing/pimsm/static-rp.md",
+  "docs/cli-reference/routing/pimsm.md",
+  "docs/cli-reference/routing/pimsm/uib-sg.md",
+  "docs/cli-reference/compare-versions.md",
+  "docs/cli-reference/routing/pimsm/uib-g.md",
+  "docs/cli-reference/routing/rip/instance.md",
+  "docs/cli-reference/routing/rip/interface-template.md",
+  "docs/cli-reference/routing/rip/keys.md",
+  "docs/cli-reference/routing/route.md",
+  "docs/cli-reference/routing/rip/neighbor.md",
+  "docs/cli-reference/routing/rpki/rpki-check.md",
+  "docs/cli-reference/routing/rip/interface.md",
+  "docs/cli-reference/routing/rpki/session.md",
+  "docs/cli-reference/routing/rule.md",
+  "docs/cli-reference/routing/settings.md",
+  "docs/cli-reference/routing/stats/memory.md",
+  "docs/cli-reference/routing/rpki/rpki-query.md",
+  "docs/cli-reference/routing/rpki.md",
+  "docs/cli-reference/routing/rip/static-neighbor.md"
  ],
- "completed_pages": 2,
+ "completed_pages": 23,
  "pending": {
-  "blocks": 27839,
+  "blocks": 27799,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1048,
-  "units": 28859,
+  "pages": 1028,
+  "units": 28819,
   "bySection": {
    "docs": {
-    "blocks": 13860,
+    "blocks": 13820,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -79,166 +100,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/static-rp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/uib-g.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm/uib-sg.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/pimsm.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rip/instance.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rip/interface-template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rip/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rip/keys.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rip/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rip/static-neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/route.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rpki/rpki-check.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rpki/rpki-query.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rpki/session.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rpki.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/rule.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/stats/memory.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -8465,26 +8326,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1360,
-  "shard_entries": 34407,
-  "merged_entries": 34050
+  "shard_files": 1365,
+  "shard_entries": 34447,
+  "merged_entries": 34090
  },
  "counts": {
-  "translated": 196,
-  "llm_translated": 0,
-  "tm_reused": 196,
+  "translated": 236,
+  "llm_translated": 13,
+  "tm_reused": 223,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T171540Z-3336bd",
+  "run_id": "20261218T174702Z-927c84",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T17:15:40.007Z",
-  "finished_at": "2026-12-18T17:40:14.152Z",
+  "started_at": "2026-12-18T17:47:02.194Z",
+  "finished_at": "2026-12-18T18:11:02.194Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 222,
+  "translated": 196,
   "tm_merged_entries": 34050
  }
 }

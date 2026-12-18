@@ -1,0 +1,30 @@
+---
+sidebar_key: "cli-reference/routing/rip/keys"
+sidebar_position: 4
+title: "keys"
+source: https://manual.mikrotik.com/docs/cli-reference/routing/rip/keys
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T18:50:55.895Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## routing/rip/keys
+**类型：** 目录
+
+MD5 认证密钥链。将密钥链设置为接口模板的 `key-chain`。请参阅 [RIP](/docs/user-guides/routing-and-networking-protocols/unicast)。
+
+<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="chain" typ="enum" mandatory="1">Name of the key chain. Keys with the same name form one chain.</ArgTableRow>
+<ArgTableRow arg="key-id" typ="num" mandatory="1">Key identifier, 0 to 254. This number is included in MD5 authenticated RIP messages, and determines which key to use to check authentication for a specific message.</ArgTableRow>
+<ArgTableRow arg="key" typ="string" mandatory="1">Authentication key, at most 16 characters. `print` shows it only with `show-sensitive`.</ArgTableRow>
+<ArgTableRow arg="valid-from" typ="date">The key is valid from this date and time.</ArgTableRow>
+<ArgTableRow arg="valid-till" typ="date">The key is valid until this date and time.</ArgTableRow>
+</ArgTable>

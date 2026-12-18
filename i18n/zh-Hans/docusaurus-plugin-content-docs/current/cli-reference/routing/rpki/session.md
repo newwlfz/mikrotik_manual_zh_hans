@@ -1,0 +1,37 @@
+---
+sidebar_key: "cli-reference/routing/rpki/session"
+sidebar_position: 3
+title: "session"
+source: https://manual.mikrotik.com/docs/cli-reference/routing/rpki/session
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T18:50:55.895Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## routing/rpki/session
+**类型：** 目录
+
+RPKI 组的 RTR 会话状态：每个已启用的 `/routing/rpki` 条目各占一行。请参阅 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast)。
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="group" typ="enum">RPKI group of the session.</ArgTableRow>
+<ArgTableRow arg="address" typ="address (flags=46i)">Address of the validator.</ArgTableRow>
+<ArgTableRow arg="port" typ="num">TCP port of the validator.</ArgTableRow>
+<ArgTableRow arg="state" typ="enum (idle | connecting | prepare | loading | sync | error)">
+State of the session:
+- `idle` - Not connected, for example because another entry of the group is used.
+- `connecting` - The router opens the TCP connection.
+- `prepare` - The router sent a Reset Query or a Serial Query and waits for the Cache Response.
+- `loading` - The router receives data.
+- `sync` - The data is complete.
+- `error` - The connection failed. A session that has not synchronized yet tries again after a few seconds; after a failed query of a synchronized session, the router connects again after `retry-interval`.
+</ArgTableRow>
+<ArgTableRow arg="version" typ="num">Negotiated RTR protocol version. RouterOS starts with version 2. When the validator rejects version 2, RouterOS connects again with an earlier version (1 or 0). ASPA data is available only over version 2. The field is shown after the session has synchronized.</ArgTableRow>
+<ArgTableRow arg="session" typ="num">Session ID that the validator sent. It is shown after the session has synchronized.</ArgTableRow>
+<ArgTableRow arg="serial" typ="num">Serial number of the data the router has. It increases when the validator data changes.</ArgTableRow>
+<ArgTableRow arg="expires" typ="time">Time left until the data expires, counted from `expire-interval`. A successful query starts it again.</ArgTableRow>
+</ArgTable>
