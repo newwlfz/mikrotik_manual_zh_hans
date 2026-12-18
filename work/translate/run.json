@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T08:18:58.036Z",
- "finished_at": "2026-12-18T08:47:08.951Z",
+ "started_at": "2026-12-18T08:49:43.651Z",
+ "finished_at": "2026-12-18T09:17:52.946Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 226,
- "translated_blocks": 1,
+ "translated": 221,
+ "translated_blocks": 7,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 1,
- "tm_reused": 225,
+ "llm_translated": 7,
+ "tm_reused": 214,
  "pages": 18,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
-   "reason": "echo",
+   "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   }
  ],
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3331,
+  "unchanged": 3346,
   "baselined": 0,
-  "created": 1481,
+  "created": 1466,
   "preserved": 0,
   "stale": 97,
   "rebuilt": 0,
@@ -143,15 +143,15 @@
   ]
  },
  "pending": {
-  "blocks": 28357,
+  "blocks": 28332,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1335,
-  "units": 29377,
+  "pages": 1320,
+  "units": 29352,
   "bySection": {
    "docs": {
-    "blocks": 14378,
+    "blocks": 14353,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -198,126 +198,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns/forwarders.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns/static.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/address-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/calea/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/calea/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/calea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/connection/tracking.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/connection.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/filter/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/filter/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/filter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/layer7-protocol.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/mangle/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/mangle/reset-counters.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -10879,9 +10759,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 6293,
-  "completion": 1561,
-  "calls": 5
+  "prompt": 12422,
+  "completion": 3566,
+  "calls": 11
  },
  "model": "subq-savant-1.4-free",
  "error": null

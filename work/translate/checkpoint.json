@@ -1,55 +1,55 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T081858Z-cf7192",
- "started_at": "2026-12-18T08:18:58.036Z",
- "started_ms": 1797581938036,
+ "run_id": "20261218T084943Z-e93abf",
+ "started_at": "2026-12-18T08:49:43.651Z",
+ "started_ms": 1797583783651,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797583438036,
- "deadline": "2026-12-18T08:43:58.036Z",
+ "deadline_ms": 1797585283651,
+ "deadline": "2026-12-18T09:14:43.651Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T08:43:19.110Z",
- "stopped_ms": 1797583399110,
- "elapsed_ms": 1461074,
- "headroom_ms": 38926,
+ "finished_at": "2026-12-18T09:14:09.145Z",
+ "stopped_ms": 1797585249145,
+ "elapsed_ms": 1465494,
+ "headroom_ms": 34506,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/ip/dns/adlist.md",
+  "file_rel": "cli-reference/ip/firewall/mangle/reset-counters.md",
   "page_index": 18
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/ip/dhcp-server/lease/make-static.md",
-  "docs/cli-reference/ip/dhcp-server/lease/send-reconfigure.md",
-  "docs/cli-reference/ip/dhcp-server/lease.md",
-  "docs/cli-reference/ip/dhcp-server/matcher.md",
-  "docs/cli-reference/ip/dhcp-server/network.md",
-  "docs/cli-reference/ip/dhcp-server/option/sets.md",
-  "docs/cli-reference/ip/dhcp-server/option.md",
-  "docs/cli-reference/ip/dhcp-server/setup.md",
-  "docs/cli-reference/ip/dhcp-server.md",
-  "docs/cli-reference/ip/dns/adlist/pause.md",
-  "docs/cli-reference/ip/dns/adlist/reload.md",
-  "docs/cli-reference/ip/dns/cache/all.md",
-  "docs/cli-reference/ip/dns/cache/flush.md",
-  "docs/cli-reference/ip/dns/cache.md",
+  "docs/cli-reference/ip/dns/forwarders.md",
+  "docs/cli-reference/ip/dns.md",
+  "docs/cli-reference/ip/firewall/address-list.md",
+  "docs/cli-reference/ip/firewall/calea/reset-counters-all.md",
+  "docs/cli-reference/ip/firewall/calea/reset-counters.md",
+  "docs/cli-reference/ip/firewall/calea.md",
+  "docs/cli-reference/ip/firewall/connection/tracking.md",
+  "docs/cli-reference/ip/firewall/connection.md",
+  "docs/cli-reference/ip/dns/static.md",
+  "docs/cli-reference/ip/firewall/filter.md",
+  "docs/cli-reference/ip/firewall/layer7-protocol.md",
+  "docs/cli-reference/ip/firewall/filter/reset-counters.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/ip/dns/adlist.md"
+  "docs/cli-reference/ip/firewall/mangle/reset-counters-all.md",
+  "docs/cli-reference/ip/firewall/filter/reset-counters-all.md",
+  "docs/cli-reference/ip/firewall/mangle/reset-counters.md"
  ],
  "completed_pages": 18,
  "pending": {
-  "blocks": 28357,
+  "blocks": 28332,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1335,
-  "units": 29377,
+  "pages": 1320,
+  "units": 29352,
   "bySection": {
    "docs": {
-    "blocks": 14378,
+    "blocks": 14353,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -96,126 +96,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns/forwarders.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns/static.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/address-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/calea/reset-counters-all.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/calea/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/calea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/connection/tracking.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/connection.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/filter/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/filter/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/filter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/layer7-protocol.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/mangle/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/firewall/mangle/reset-counters.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -10777,26 +10657,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1268,
-  "shard_entries": 33882,
-  "merged_entries": 33544
+  "shard_files": 1274,
+  "shard_entries": 33908,
+  "merged_entries": 33567
  },
  "counts": {
-  "translated": 226,
-  "llm_translated": 1,
-  "tm_reused": 225,
+  "translated": 221,
+  "llm_translated": 7,
+  "tm_reused": 214,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T074824Z-2e2922",
+  "run_id": "20261218T081858Z-cf7192",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T07:48:24.420Z",
-  "finished_at": "2026-12-18T08:12:36.468Z",
+  "started_at": "2026-12-18T08:18:58.036Z",
+  "finished_at": "2026-12-18T08:43:19.110Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 224,
-  "tm_merged_entries": 33514
+  "translated": 226,
+  "tm_merged_entries": 33544
  }
 }
