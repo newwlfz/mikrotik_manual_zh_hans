@@ -1,50 +1,54 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T151646Z-7ade58",
- "started_at": "2026-12-18T15:16:46.398Z",
- "started_ms": 1797607006398,
+ "run_id": "20261218T154634Z-de2fe0",
+ "started_at": "2026-12-18T15:46:34.842Z",
+ "started_ms": 1797608794842,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797608506398,
- "deadline": "2026-12-18T15:41:46.398Z",
+ "deadline_ms": 1797610294842,
+ "deadline": "2026-12-18T16:11:34.842Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T15:41:02.158Z",
- "stopped_ms": 1797608462158,
- "elapsed_ms": 1455760,
- "headroom_ms": 44240,
+ "finished_at": "2026-12-18T16:10:39.904Z",
+ "stopped_ms": 1797610239904,
+ "elapsed_ms": 1445062,
+ "headroom_ms": 54938,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/queue/tree.md",
-  "page_index": 13
+  "file_rel": "cli-reference/routing/bfd/session.md",
+  "page_index": 17
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/queue/interface.md",
-  "docs/cli-reference/queue/monitor.md",
-  "docs/cli-reference/queue/simple/reset-counters-all.md",
-  "docs/cli-reference/queue/simple/reset-counters.md",
-  "docs/cli-reference/ppp/profile.md",
-  "docs/cli-reference/queue/tree/reset-counters-all.md",
-  "docs/cli-reference/queue/tree/reset-counters.md",
-  "docs/cli-reference/queue/simple.md",
-  "docs/cli-reference/ppp/secret.md",
+  "docs/cli-reference/quit.md",
+  "docs/cli-reference/radius/incoming/monitor.md",
+  "docs/cli-reference/radius/incoming/reset-counters.md",
+  "docs/cli-reference/queue/type.md",
+  "docs/cli-reference/radius/monitor.md",
+  "docs/cli-reference/radius/reset-counters.md",
+  "docs/cli-reference/redo.md",
+  "docs/cli-reference/root/terminal.md",
+  "docs/cli-reference/routing/bfd/authentication.md",
+  "docs/cli-reference/routing/bfd/configuration.md",
+  "docs/cli-reference/radius/incoming.md",
+  "docs/cli-reference/radius.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/queue/tree.md"
+  "docs/cli-reference/routing/bgp/advertisements.md",
+  "docs/cli-reference/routing/bfd/session.md"
  ],
- "completed_pages": 13,
+ "completed_pages": 17,
  "pending": {
-  "blocks": 27964,
+  "blocks": 27940,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1115,
-  "units": 28984,
+  "pages": 1101,
+  "units": 28960,
   "bySection": {
    "docs": {
-    "blocks": 13985,
+    "blocks": 13961,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -91,118 +95,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/queue/type.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/quit.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/radius/incoming/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/radius/incoming/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/radius/incoming.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/radius/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/radius/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/radius.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/redo.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/root/terminal.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bfd/authentication.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bfd/configuration.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bfd/session.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/advertisements.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -9012,26 +8904,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1338,
-  "shard_entries": 34278,
-  "merged_entries": 33925
+  "shard_files": 1344,
+  "shard_entries": 34304,
+  "merged_entries": 33949
  },
  "counts": {
-  "translated": 210,
-  "llm_translated": 4,
-  "tm_reused": 206,
+  "translated": 220,
+  "llm_translated": 10,
+  "tm_reused": 210,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T144725Z-23bf23",
+  "run_id": "20261218T151646Z-7ade58",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T14:47:25.801Z",
-  "finished_at": "2026-12-18T15:11:37.663Z",
+  "started_at": "2026-12-18T15:16:46.398Z",
+  "finished_at": "2026-12-18T15:41:02.158Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 222,
-  "tm_merged_entries": 33911
+  "translated": 210,
+  "tm_merged_entries": 33925
  }
 }
