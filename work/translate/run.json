@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T03:46:41.277Z",
- "finished_at": "2026-12-18T04:14:54.460Z",
+ "started_at": "2026-12-18T04:17:13.897Z",
+ "finished_at": "2026-12-18T04:44:23.217Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 214,
- "translated_blocks": 2,
+ "translated": 219,
+ "translated_blocks": 3,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 2,
- "tm_reused": 212,
- "pages": 18,
+ "llm_translated": 3,
+ "tm_reused": 216,
+ "pages": 23,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3300,
+  "unchanged": 3315,
   "baselined": 0,
-  "created": 1609,
+  "created": 1594,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28527,
+  "blocks": 28504,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1463,
-  "units": 29547,
+  "pages": 1443,
+  "units": 29524,
   "bySection": {
    "docs": {
-    "blocks": 14548,
+    "blocks": 14525,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,166 +99,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/scan-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/interworking-profiles.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/manual-tx-power-table.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/nstreme-dual/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/nstreme-dual/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/nstreme-dual.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/nstreme.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/registration-table/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/registration-table.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/reset-configuration.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/security-profiles.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/setup-repeater.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/sniffer/packet.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/sniffer/save.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/sniffer/sniff.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/sniffer.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -11805,9 +11645,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 6921,
-  "completion": 1521,
-  "calls": 6
+  "prompt": 18987,
+  "completion": 18919,
+  "calls": 8
  },
  "model": "subq-savant-1.4-free",
  "error": null
