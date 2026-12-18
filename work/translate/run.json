@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T03:18:35.076Z",
- "finished_at": "2026-12-18T03:44:50.364Z",
+ "started_at": "2026-12-18T03:46:41.277Z",
+ "finished_at": "2026-12-18T04:14:54.460Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 238,
- "translated_blocks": 17,
+ "translated": 214,
+ "translated_blocks": 2,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 17,
- "tm_reused": 221,
- "pages": 30,
+ "llm_translated": 2,
+ "tm_reused": 212,
+ "pages": 18,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3273,
+  "unchanged": 3300,
   "baselined": 0,
-  "created": 1636,
+  "created": 1609,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28545,
+  "blocks": 28527,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1478,
-  "units": 29565,
+  "pages": 1463,
+  "units": 29547,
   "bySection": {
    "docs": {
-    "blocks": 14566,
+    "blocks": 14548,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,126 +99,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireguard/wg-import.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireguard.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/access-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/align/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/align/test-audio.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/align.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/cap.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/channels.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/connect-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/frequency-monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/allowed-channels.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/country-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/country-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/default-scan-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/hw-info.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -11925,9 +11805,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 23489,
-  "completion": 21895,
-  "calls": 21
+  "prompt": 6921,
+  "completion": 1521,
+  "calls": 6
  },
  "model": "subq-savant-1.4-free",
  "error": null

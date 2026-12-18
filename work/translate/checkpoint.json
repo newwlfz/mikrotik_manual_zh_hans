@@ -1,67 +1,55 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T031835Z-35a0e5",
- "started_at": "2026-12-18T03:18:35.076Z",
- "started_ms": 1797563915076,
+ "run_id": "20261218T034641Z-a614a8",
+ "started_at": "2026-12-18T03:46:41.277Z",
+ "started_ms": 1797565601277,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797565415076,
- "deadline": "2026-12-18T03:43:35.076Z",
+ "deadline_ms": 1797567101277,
+ "deadline": "2026-12-18T04:11:41.277Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T03:42:35.936Z",
- "stopped_ms": 1797565355936,
- "elapsed_ms": 1440860,
- "headroom_ms": 59140,
+ "finished_at": "2026-12-18T04:11:03.880Z",
+ "stopped_ms": 1797567063880,
+ "elapsed_ms": 1462603,
+ "headroom_ms": 37397,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/interface/wifi/wps-client.md",
-  "page_index": 30
+  "file_rel": "cli-reference/interface/wireless/access-list.md",
+  "page_index": 18
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/interface/wifi/monitor.md",
-  "docs/cli-reference/interface/wifi/meshpoint-paths.md",
+  "docs/cli-reference/interface/wireguard/wg-import.md",
+  "docs/cli-reference/interface/wireguard.md",
+  "docs/cli-reference/interface/wireless/align/monitor.md",
+  "docs/cli-reference/interface/wireless/align/test-audio.md",
+  "docs/cli-reference/interface/wireless/align.md",
+  "docs/cli-reference/interface/wireless/cap.md",
+  "docs/cli-reference/interface/wireless/channels.md",
+  "docs/cli-reference/interface/wireless/frequency-monitor.md",
+  "docs/cli-reference/interface/wireless/info/allowed-channels.md",
+  "docs/cli-reference/interface/wireless/info/country-info.md",
+  "docs/cli-reference/interface/wireless/info/country-list.md",
+  "docs/cli-reference/interface/wireless/info/default-scan-list.md",
+  "docs/cli-reference/interface/wireless/info/hw-info.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/interface/wifi/network/radio.md",
-  "docs/cli-reference/interface/wifi/radio/provision.md",
-  "docs/cli-reference/interface/wifi/radio/reg-info.md",
-  "docs/cli-reference/interface/wifi/dashboard/settings.md",
-  "docs/cli-reference/interface/wifi/provisioning.md",
-  "docs/cli-reference/interface/wifi/network.md",
-  "docs/cli-reference/interface/wifi/reset-mac-address.md",
-  "docs/cli-reference/interface/wifi/roam.md",
-  "docs/cli-reference/interface/wifi/registration-table.md",
-  "docs/cli-reference/interface/wifi/radio.md",
-  "docs/cli-reference/interface/wifi/radio/settings.md",
-  "docs/cli-reference/interface/wifi/scan.md",
-  "docs/cli-reference/interface/wifi/security.md",
-  "docs/cli-reference/interface/wifi/steering/neighbor-group.md",
-  "docs/cli-reference/interface/wifi/security/multi-passphrase.md",
-  "docs/cli-reference/interface/wifi/trigger-radar.md",
-  "docs/cli-reference/interface/wifi/sniffer.md",
-  "docs/cli-reference/interface/wifi/wps-push-button.md",
-  "docs/cli-reference/interface/wifi/steering.md",
-  "docs/cli-reference/interface/wireguard/peers/show-client-config.md",
-  "docs/cli-reference/interface/wireguard/peers.md",
-  "docs/cli-reference/interface/wireguard/wg-export.md",
-  "docs/cli-reference/interface/wifi/spectral-scan.md",
-  "docs/cli-reference/interface/wifi.md",
-  "docs/cli-reference/interface/wifi/wps-client.md"
+  "docs/cli-reference/interface/wireless/connect-list.md",
+  "docs/cli-reference/interface/wireless/access-list.md"
  ],
- "completed_pages": 30,
+ "completed_pages": 18,
  "pending": {
-  "blocks": 28545,
+  "blocks": 28527,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1478,
-  "units": 29565,
+  "pages": 1463,
+  "units": 29547,
   "bySection": {
    "docs": {
-    "blocks": 14566,
+    "blocks": 14548,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -107,126 +95,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireguard/wg-import.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireguard.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/access-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/align/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/align/test-audio.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/align.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/cap.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/channels.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/connect-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/frequency-monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/allowed-channels.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/country-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/country-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/default-scan-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/info/hw-info.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -11933,26 +11801,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1225,
-  "shard_entries": 33692,
-  "merged_entries": 33356
+  "shard_files": 1230,
+  "shard_entries": 33710,
+  "merged_entries": 33374
  },
  "counts": {
-  "translated": 238,
-  "llm_translated": 17,
-  "tm_reused": 221,
+  "translated": 214,
+  "llm_translated": 2,
+  "tm_reused": 212,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T024919Z-f06dc6",
+  "run_id": "20261218T031835Z-35a0e5",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T02:49:19.536Z",
-  "finished_at": "2026-12-18T03:13:32.851Z",
+  "started_at": "2026-12-18T03:18:35.076Z",
+  "finished_at": "2026-12-18T03:42:35.936Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 221,
-  "tm_merged_entries": 33314
+  "translated": 238,
+  "tm_merged_entries": 33356
  }
 }
