@@ -1,0 +1,40 @@
+---
+sidebar_key: "cli-reference/mpls/forwarding-table"
+sidebar_position: 1
+title: "forwarding-table"
+source: https://manual.mikrotik.com/docs/cli-reference/mpls/forwarding-table
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T14:18:08.401Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## mpls/forwarding-table 
+**条件：** !smips
+**类型：** 目录
+
+路由器用于收到的带标签数据包的标签交换条目。请参阅 [LDP](/docs/cli-reference/mpls/ldp)。
+
+<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTableRow arg="L" typ="ldp">The entry comes from LDP.</ArgTableRow>
+<ArgTableRow arg="P" typ="vpn"></ArgTableRow>
+<ArgTableRow arg="T" typ="traffic-eng"></ArgTableRow>
+<ArgTableRow arg="V" typ="vpls">The entry is the pseudowire label of a VPLS interface.</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="label" typ="enum (expl-null | alert | expl-null6 | impl-null) { expl-null:0, alert:1, expl-null6:2, impl-null:3 }">Incoming label of the entry.</ArgTableRow>
+<ArgTableRow arg="type" typ="enum (ldp | vpn | traffic-eng | vpls)"></ArgTableRow>
+<ArgTableRow arg="vrf" typ="enum">VRF of the prefix.</ArgTableRow>
+<ArgTableRow arg="prefix" typ="address (flags=46/)">Destination prefix the label belongs to.</ArgTableRow>
+<ArgTableRow arg="nexthops" typ="object { label: enum (expl-null | alert | expl-null6 | impl-null) { expl-null:0, alert:1, expl-null6:2, impl-null:3 }
+, nh: address
+, interface: iface_enum
+ }">Next hops for the label: the outgoing label (`impl-null` means that the router removes the label and sends the packet without it), the next-hop address and the interface.</ArgTableRow>
+<ArgTableRow arg="te-sender" typ="string"></ArgTableRow>
+<ArgTableRow arg="te-session" typ="string"></ArgTableRow>
+<ArgTableRow arg="vpls" typ="iface_enum">VPLS interface that receives packets with this label.</ArgTableRow>
+</ArgTable>

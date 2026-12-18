@@ -1,65 +1,58 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T134953Z-6ae9af",
- "started_at": "2026-12-18T13:49:53.946Z",
- "started_ms": 1797601793946,
+ "run_id": "20261218T141809Z-32a8a0",
+ "started_at": "2026-12-18T14:18:09.362Z",
+ "started_ms": 1797603489362,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797603293946,
- "deadline": "2026-12-18T14:14:53.946Z",
+ "deadline_ms": 1797604989362,
+ "deadline": "2026-12-18T14:43:09.362Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T14:14:04.474Z",
- "stopped_ms": 1797603244474,
- "elapsed_ms": 1450528,
- "headroom_ms": 49472,
+ "finished_at": "2026-12-18T14:42:21.377Z",
+ "stopped_ms": 1797604941377,
+ "elapsed_ms": 1452015,
+ "headroom_ms": 47985,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/ipv6/nd/prefix.md",
-  "page_index": 28
+  "file_rel": "cli-reference/mpls/traffic-eng/tunnel.md",
+  "page_index": 21
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/ipv6/firewall/raw/reset-counters-all.md",
-  "docs/cli-reference/ipv6/firewall/raw/reset-counters.md",
-  "docs/cli-reference/ipv6/firewall/raw.md",
-  "docs/cli-reference/ipv6/nd/prefix/default.md",
-  "docs/cli-reference/ipv6/nd/proxy.md",
-  "docs/cli-reference/ipv6/nd/settings.md",
-  "docs/cli-reference/ipv6/nd.md",
-  "docs/cli-reference/ipv6/neighbor.md",
-  "docs/cli-reference/ipv6/pool/used.md",
-  "docs/cli-reference/ipv6/pool.md",
-  "docs/cli-reference/ipv6/route.md",
-  "docs/cli-reference/ipv6/settings.md",
-  "docs/cli-reference/lcd/backlight.md",
-  "docs/cli-reference/lcd/interface/default-wireless.md",
-  "docs/cli-reference/lcd/interface/display.md",
-  "docs/cli-reference/lcd/interface/pages.md",
-  "docs/cli-reference/lcd/interface.md",
-  "docs/cli-reference/lcd/pin.md",
-  "docs/cli-reference/lcd/recalibrate.md",
-  "docs/cli-reference/lcd/screen.md",
-  "docs/cli-reference/lcd/show.md",
-  "docs/cli-reference/lcd/take-screenshot.md",
-  "docs/cli-reference/lcd.md",
-  "docs/cli-reference/log.md",
+  "docs/cli-reference/mpls/ldp/accept-filter.md",
+  "docs/cli-reference/mpls/forwarding-table.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/ipv6/nd/prefix.md"
+  "docs/cli-reference/mpls/ldp/local-mapping.md",
+  "docs/cli-reference/mpls/ldp/advertise-filter.md",
+  "docs/cli-reference/mpls/ldp/remote-mapping.md",
+  "docs/cli-reference/mpls/ldp/interface.md",
+  "docs/cli-reference/mpls/ldp/neighbor.md",
+  "docs/cli-reference/mpls/mangle/reset-counters.md",
+  "docs/cli-reference/mpls/interface.md",
+  "docs/cli-reference/mpls/ldp.md",
+  "docs/cli-reference/mpls/mangle/reset-counters-all.md",
+  "docs/cli-reference/mpls/mangle.md",
+  "docs/cli-reference/mpls/settings.md",
+  "docs/cli-reference/mpls/traffic-eng/flow.md",
+  "docs/cli-reference/mpls/traffic-eng/interface.md",
+  "docs/cli-reference/mpls/traffic-eng/tunnel/reoptimize.md",
+  "docs/cli-reference/mpls/traffic-eng/path.md",
+  "docs/cli-reference/mpls/traffic-eng/tunnel.md"
  ],
- "completed_pages": 28,
+ "completed_pages": 21,
  "pending": {
-  "blocks": 28039,
+  "blocks": 28004,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1161,
-  "units": 29059,
+  "pages": 1143,
+  "units": 29024,
   "bySection": {
    "docs": {
-    "blocks": 14060,
+    "blocks": 14025,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -106,150 +99,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/forwarding-table.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/ldp/accept-filter.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/ldp/advertise-filter.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/ldp/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/ldp/local-mapping.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/ldp/neighbor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/ldp/remote-mapping.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/ldp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/mangle/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/mangle/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/mangle.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/settings.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/traffic-eng/flow.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/traffic-eng/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/traffic-eng/path.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/traffic-eng/tunnel/reoptimize.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/traffic-eng/tunnel.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -9395,26 +9244,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1323,
-  "shard_entries": 34201,
-  "merged_entries": 33850
+  "shard_files": 1328,
+  "shard_entries": 34236,
+  "merged_entries": 33885
  },
  "counts": {
-  "translated": 233,
-  "llm_translated": 1,
-  "tm_reused": 232,
+  "translated": 231,
+  "llm_translated": 14,
+  "tm_reused": 217,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T131943Z-0918cb",
+  "run_id": "20261218T134953Z-6ae9af",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T13:19:43.111Z",
-  "finished_at": "2026-12-18T13:43:56.763Z",
+  "started_at": "2026-12-18T13:49:53.946Z",
+  "finished_at": "2026-12-18T14:14:04.474Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 215,
-  "tm_merged_entries": 33815
+  "translated": 233,
+  "tm_merged_entries": 33850
  }
 }
