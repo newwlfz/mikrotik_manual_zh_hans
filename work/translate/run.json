@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T04:46:33.662Z",
- "finished_at": "2026-12-18T05:14:26.998Z",
+ "started_at": "2026-12-18T05:16:58.123Z",
+ "finished_at": "2026-12-18T05:44:58.979Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 213,
- "translated_blocks": 2,
+ "translated": 210,
+ "translated_blocks": 0,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 2,
- "tm_reused": 211,
+ "llm_translated": 0,
+ "tm_reused": 210,
  "pages": 17,
  "block_errors": [
   {
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3335,
+  "unchanged": 3349,
   "baselined": 0,
-  "created": 1574,
+  "created": 1560,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28487,
+  "blocks": 28473,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1429,
-  "units": 29507,
+  "pages": 1415,
+  "units": 29493,
   "bySection": {
    "docs": {
-    "blocks": 14508,
+    "blocks": 14494,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,118 +99,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/async-data.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/characteristics.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/connect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/disconnect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/read.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/subscribe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/unsubscribe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/write-no-resp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/write.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/decode-ad.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/peripheral-devices.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/scanners/advertisements/clear.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -11533,9 +11421,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 6961,
-  "completion": 466,
-  "calls": 6
+  "prompt": 4796,
+  "completion": 560,
+  "calls": 4
  },
  "model": "subq-savant-1.4-free",
  "error": null

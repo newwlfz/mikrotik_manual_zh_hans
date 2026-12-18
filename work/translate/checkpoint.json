@@ -1,54 +1,54 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T044633Z-edcf91",
- "started_at": "2026-12-18T04:46:33.662Z",
- "started_ms": 1797569193662,
+ "run_id": "20261218T051658Z-e2d946",
+ "started_at": "2026-12-18T05:16:58.123Z",
+ "started_ms": 1797571018123,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797570693662,
- "deadline": "2026-12-18T05:11:33.662Z",
+ "deadline_ms": 1797572518123,
+ "deadline": "2026-12-18T05:41:58.123Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T05:10:33.779Z",
- "stopped_ms": 1797570633779,
- "elapsed_ms": 1440117,
- "headroom_ms": 59883,
+ "finished_at": "2026-12-18T05:40:59.819Z",
+ "stopped_ms": 1797572459819,
+ "elapsed_ms": 1441696,
+ "headroom_ms": 58304,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/interface/wireless.md",
+  "file_rel": "cli-reference/compare-versions.md",
   "page_index": 17
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/interface/wireless/snooper/flat-snoop.md",
-  "docs/cli-reference/interface/wireless/snooper/snoop.md",
-  "docs/cli-reference/interface/wireless/snooper.md",
-  "docs/cli-reference/interface/wireless/spectral-scan.md",
-  "docs/cli-reference/interface/wireless/wds/monitor.md",
-  "docs/cli-reference/interface/wireless/wds.md",
-  "docs/cli-reference/interface/wireless/wps-client.md",
-  "docs/cli-reference/interface/wireless/wps-push-button.md",
-  "docs/cli-reference/interface/xfrm.md",
-  "docs/cli-reference/iot/bluetooth/advertisers/ad-structures.md",
-  "docs/cli-reference/iot/bluetooth/advertisers.md",
-  "docs/cli-reference/iot/bluetooth/connections/async-data/clear.md",
-  "docs/cli-reference/interface.md",
-  "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/interface/wireless.md"
+  "docs/cli-reference/iot/bluetooth/connections/async-data.md",
+  "docs/cli-reference/iot/bluetooth/connections/characteristics.md",
+  "docs/cli-reference/iot/bluetooth/connections/connect.md",
+  "docs/cli-reference/iot/bluetooth/connections/disconnect.md",
+  "docs/cli-reference/iot/bluetooth/connections/read.md",
+  "docs/cli-reference/iot/bluetooth/connections/subscribe.md",
+  "docs/cli-reference/iot/bluetooth/connections/unsubscribe.md",
+  "docs/cli-reference/iot/bluetooth/connections/write-no-resp.md",
+  "docs/cli-reference/iot/bluetooth/connections/write.md",
+  "docs/cli-reference/iot/bluetooth/connections.md",
+  "docs/cli-reference/iot/bluetooth/decode-ad.md",
+  "docs/cli-reference/iot/bluetooth/peripheral-devices.md",
+  "docs/cli-reference/iot/bluetooth/reset-counters.md",
+  "docs/cli-reference/iot/bluetooth/scanners/advertisements/clear.md",
+  "docs/cli-reference/compare-versions.md"
  ],
  "completed_pages": 17,
  "pending": {
-  "blocks": 28487,
+  "blocks": 28473,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1429,
-  "units": 29507,
+  "pages": 1415,
+  "units": 29493,
   "bySection": {
    "docs": {
-    "blocks": 14508,
+    "blocks": 14494,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -94,118 +94,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/async-data.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/characteristics.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/connect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/disconnect.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/read.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/subscribe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/unsubscribe.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/write-no-resp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/write.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/decode-ad.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/peripheral-devices.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/scanners/advertisements/clear.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -11528,26 +11416,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1240,
-  "shard_entries": 33750,
-  "merged_entries": 33414
+  "shard_files": 1244,
+  "shard_entries": 33764,
+  "merged_entries": 33428
  },
  "counts": {
-  "translated": 213,
-  "llm_translated": 2,
-  "tm_reused": 211,
+  "translated": 210,
+  "llm_translated": 0,
+  "tm_reused": 210,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T041713Z-9290a9",
+  "run_id": "20261218T044633Z-edcf91",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T04:17:13.897Z",
-  "finished_at": "2026-12-18T04:41:31.604Z",
+  "started_at": "2026-12-18T04:46:33.662Z",
+  "finished_at": "2026-12-18T05:10:33.779Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 219,
-  "tm_merged_entries": 33397
+  "translated": 213,
+  "tm_merged_entries": 33414
  }
 }

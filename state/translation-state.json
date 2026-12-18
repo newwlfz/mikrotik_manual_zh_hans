@@ -35069,8 +35069,8 @@
    "source_blocks": "417441166b98f86c15bad9a8f7dd82694daaefcd",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "c6bc72dd97563c2e7e01661dc6c018865bdc5007d4fd7bc7aa8a1ca271b0f9ff",
-   "mdx_checked_sha256": "c6bc72dd97563c2e7e01661dc6c018865bdc5007d4fd7bc7aa8a1ca271b0f9ff"
+   "overlay_sha256": "5d952fb29b8839d8d901cb07f7e1604156681334504d28a8e91fd84b81459659",
+   "mdx_checked_sha256": "5d952fb29b8839d8d901cb07f7e1604156681334504d28a8e91fd84b81459659"
   },
   "docs/cli-reference/console/inspect.md": {
    "section": "docs",
@@ -39315,7 +39315,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "6ebded831f0460c20e8e936aba8d3c76d5922ef7dc55b52bd6a6305d5b69c00d",
-   "mdx_checked_sha256": "6ebded831f0460c20e8e936aba8d3c76d5922ef7dc55b52bd6a6305d5b69c00d"
+   "mdx_checked_sha256": "6ebded831f0460c20e8e936aba8d3c76d5922ef7dc55b52bd6a6305d5b69c00d",
+   "fence_checked_sha256": "6ebded831f0460c20e8e936aba8d3c76d5922ef7dc55b52bd6a6305d5b69c00d"
   },
   "docs/cli-reference/interface/wireless/snooper/snoop.md": {
    "section": "docs",
@@ -39326,7 +39327,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "b92aa2cee0475090a0baf4322fa4b39e1a050a8ee147f64d8fd0cf3b3fdbcaba",
-   "mdx_checked_sha256": "b92aa2cee0475090a0baf4322fa4b39e1a050a8ee147f64d8fd0cf3b3fdbcaba"
+   "mdx_checked_sha256": "b92aa2cee0475090a0baf4322fa4b39e1a050a8ee147f64d8fd0cf3b3fdbcaba",
+   "fence_checked_sha256": "b92aa2cee0475090a0baf4322fa4b39e1a050a8ee147f64d8fd0cf3b3fdbcaba"
   },
   "docs/cli-reference/interface/wireless/snooper.md": {
    "section": "docs",
@@ -39337,7 +39339,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "b05c4bfd3d7000a621d342ed530c76cf6f1c08212f1f8c8409c72a762286b379",
-   "mdx_checked_sha256": "b05c4bfd3d7000a621d342ed530c76cf6f1c08212f1f8c8409c72a762286b379"
+   "mdx_checked_sha256": "b05c4bfd3d7000a621d342ed530c76cf6f1c08212f1f8c8409c72a762286b379",
+   "fence_checked_sha256": "b05c4bfd3d7000a621d342ed530c76cf6f1c08212f1f8c8409c72a762286b379"
   },
   "docs/cli-reference/interface/wireless/spectral-scan.md": {
    "section": "docs",
@@ -39348,7 +39351,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "f40321f787de000f3b804b12a11a1eec44e774038df6b9f494aa5147afdef09f",
-   "mdx_checked_sha256": "f40321f787de000f3b804b12a11a1eec44e774038df6b9f494aa5147afdef09f"
+   "mdx_checked_sha256": "f40321f787de000f3b804b12a11a1eec44e774038df6b9f494aa5147afdef09f",
+   "fence_checked_sha256": "f40321f787de000f3b804b12a11a1eec44e774038df6b9f494aa5147afdef09f"
   },
   "docs/cli-reference/interface/wireless/wds/monitor.md": {
    "section": "docs",
@@ -39359,7 +39363,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "0033c953fb98dc671fac5ea1511faf1fbe4678ef184a5f5b8fe9b94a2749d46e",
-   "mdx_checked_sha256": "0033c953fb98dc671fac5ea1511faf1fbe4678ef184a5f5b8fe9b94a2749d46e"
+   "mdx_checked_sha256": "0033c953fb98dc671fac5ea1511faf1fbe4678ef184a5f5b8fe9b94a2749d46e",
+   "fence_checked_sha256": "0033c953fb98dc671fac5ea1511faf1fbe4678ef184a5f5b8fe9b94a2749d46e"
   },
   "docs/cli-reference/interface/wireless/wds.md": {
    "section": "docs",
@@ -39370,7 +39375,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "3df991991b7b483974ddf75afd7c867fada4daab53bc45d3416bd02afa26da3d",
-   "mdx_checked_sha256": "3df991991b7b483974ddf75afd7c867fada4daab53bc45d3416bd02afa26da3d"
+   "mdx_checked_sha256": "3df991991b7b483974ddf75afd7c867fada4daab53bc45d3416bd02afa26da3d",
+   "fence_checked_sha256": "3df991991b7b483974ddf75afd7c867fada4daab53bc45d3416bd02afa26da3d"
   },
   "docs/cli-reference/interface/wireless/wps-client.md": {
    "section": "docs",
@@ -39381,7 +39387,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "f84817afbcde2a9edc065bdceab0b629822de3962cee79dee898434cd8cfea69",
-   "mdx_checked_sha256": "f84817afbcde2a9edc065bdceab0b629822de3962cee79dee898434cd8cfea69"
+   "mdx_checked_sha256": "f84817afbcde2a9edc065bdceab0b629822de3962cee79dee898434cd8cfea69",
+   "fence_checked_sha256": "f84817afbcde2a9edc065bdceab0b629822de3962cee79dee898434cd8cfea69"
   },
   "docs/cli-reference/interface/wireless/wps-push-button.md": {
    "section": "docs",
@@ -39392,7 +39399,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "28ce3d36b9cc8505795440a57a5abd046175718de300aad92c315e1385d4c4ea",
-   "mdx_checked_sha256": "28ce3d36b9cc8505795440a57a5abd046175718de300aad92c315e1385d4c4ea"
+   "mdx_checked_sha256": "28ce3d36b9cc8505795440a57a5abd046175718de300aad92c315e1385d4c4ea",
+   "fence_checked_sha256": "28ce3d36b9cc8505795440a57a5abd046175718de300aad92c315e1385d4c4ea"
   },
   "docs/cli-reference/interface/wireless.md": {
    "section": "docs",
@@ -39403,7 +39411,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "adbc46d758d16e1b3cbf33bb1f14216ad5b8a09acd1e97c615a9ac09962fe821",
-   "mdx_checked_sha256": "adbc46d758d16e1b3cbf33bb1f14216ad5b8a09acd1e97c615a9ac09962fe821"
+   "mdx_checked_sha256": "adbc46d758d16e1b3cbf33bb1f14216ad5b8a09acd1e97c615a9ac09962fe821",
+   "fence_checked_sha256": "adbc46d758d16e1b3cbf33bb1f14216ad5b8a09acd1e97c615a9ac09962fe821"
   },
   "docs/cli-reference/interface/xfrm.md": {
    "section": "docs",
@@ -39414,7 +39423,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "2e7001d674f9f9b5ce9d9b4b8af7d39d508c524736438851f25b22f8aec3f163",
-   "mdx_checked_sha256": "2e7001d674f9f9b5ce9d9b4b8af7d39d508c524736438851f25b22f8aec3f163"
+   "mdx_checked_sha256": "2e7001d674f9f9b5ce9d9b4b8af7d39d508c524736438851f25b22f8aec3f163",
+   "fence_checked_sha256": "2e7001d674f9f9b5ce9d9b4b8af7d39d508c524736438851f25b22f8aec3f163"
   },
   "docs/cli-reference/interface.md": {
    "section": "docs",
@@ -39425,7 +39435,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "dc744c1653f66fb42fd20faddf1a11475eb1e54aba68a1e66739b88d3b4ab2a2",
-   "mdx_checked_sha256": "dc744c1653f66fb42fd20faddf1a11475eb1e54aba68a1e66739b88d3b4ab2a2"
+   "mdx_checked_sha256": "dc744c1653f66fb42fd20faddf1a11475eb1e54aba68a1e66739b88d3b4ab2a2",
+   "fence_checked_sha256": "dc744c1653f66fb42fd20faddf1a11475eb1e54aba68a1e66739b88d3b4ab2a2"
   },
   "docs/cli-reference/iot/bluetooth/advertisers/ad-structures.md": {
    "section": "docs",
@@ -39436,7 +39447,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "1958c3a063dc6ba0c143bb1bf0b0125ee9b6324a16635b26bb78da1784306961",
-   "mdx_checked_sha256": "1958c3a063dc6ba0c143bb1bf0b0125ee9b6324a16635b26bb78da1784306961"
+   "mdx_checked_sha256": "1958c3a063dc6ba0c143bb1bf0b0125ee9b6324a16635b26bb78da1784306961",
+   "fence_checked_sha256": "1958c3a063dc6ba0c143bb1bf0b0125ee9b6324a16635b26bb78da1784306961"
   },
   "docs/cli-reference/iot/bluetooth/advertisers.md": {
    "section": "docs",
@@ -39447,7 +39459,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "27dcf0d8c6fe6e9d3330addafcf89110cdfcc29eafc32beab109a7117fc66eae",
-   "mdx_checked_sha256": "27dcf0d8c6fe6e9d3330addafcf89110cdfcc29eafc32beab109a7117fc66eae"
+   "mdx_checked_sha256": "27dcf0d8c6fe6e9d3330addafcf89110cdfcc29eafc32beab109a7117fc66eae",
+   "fence_checked_sha256": "27dcf0d8c6fe6e9d3330addafcf89110cdfcc29eafc32beab109a7117fc66eae"
   },
   "docs/cli-reference/iot/bluetooth/connections/async-data/clear.md": {
    "section": "docs",
@@ -39458,105 +39471,162 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "a037ad0ac6c32b51bb48494eb6cf372193fa80f77c0dca32b14915aca46024db",
-   "mdx_checked_sha256": "a037ad0ac6c32b51bb48494eb6cf372193fa80f77c0dca32b14915aca46024db"
+   "mdx_checked_sha256": "a037ad0ac6c32b51bb48494eb6cf372193fa80f77c0dca32b14915aca46024db",
+   "fence_checked_sha256": "a037ad0ac6c32b51bb48494eb6cf372193fa80f77c0dca32b14915aca46024db"
   },
   "docs/cli-reference/iot/bluetooth/connections/async-data.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/connections/async-data.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/connections/async-data.md",
    "source_sha256": "db3b2a194cbd854063ff657fac4f4514d41e0439ca768c3fda1016851debd002",
-   "source_blocks": "095d20fb1c37c4bdef7c98e19f2ad6f1900e02096d436972f55fd37f44e58f63faa762fbfa73fb34baa0b935"
+   "source_blocks": "095d20fb1c37c4bdef7c98e19f2ad6f1900e02096d436972f55fd37f44e58f63faa762fbfa73fb34baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "2e49b4800e9afbd9c88e4b12db9cfc8bf9c8e5141306af19498c2a374fac3b6d",
+   "mdx_checked_sha256": "2e49b4800e9afbd9c88e4b12db9cfc8bf9c8e5141306af19498c2a374fac3b6d"
   },
   "docs/cli-reference/iot/bluetooth/connections/characteristics.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/connections/characteristics.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/connections/characteristics.md",
    "source_sha256": "a6c4e0c2721ed188b316c9297a3a72e7a04922b7185b188043b154ef57a9ac62",
-   "source_blocks": "095d20fb11d73f41ef7c98e15a39c67f900e0209a544a2eb64dd8867fe738688992f624ed1f5e7f7baa0b935"
+   "source_blocks": "095d20fb11d73f41ef7c98e15a39c67f900e0209a544a2eb64dd8867fe738688992f624ed1f5e7f7baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "4bbc2bef37d1988be7815480d986a3819196f504f32361078b4fd5f6b68491a1",
+   "mdx_checked_sha256": "4bbc2bef37d1988be7815480d986a3819196f504f32361078b4fd5f6b68491a1"
   },
   "docs/cli-reference/iot/bluetooth/connections/connect.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/connections/connect.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/connections/connect.md",
    "source_sha256": "53859dea67c65047d153468085f7c25f39f390cec8b3c67f423692dc4df7eeb2",
-   "source_blocks": "095d20fb6016785613ec1ecfd1f5e7f7baa0b935"
+   "source_blocks": "095d20fb6016785613ec1ecfd1f5e7f7baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "dcc9d0570ba4d01fd80dd9502eea5a959b2d4f89c4c42b78ec2908f91c0b7654",
+   "mdx_checked_sha256": "dcc9d0570ba4d01fd80dd9502eea5a959b2d4f89c4c42b78ec2908f91c0b7654"
   },
   "docs/cli-reference/iot/bluetooth/connections/disconnect.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/connections/disconnect.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/connections/disconnect.md",
    "source_sha256": "6c07e18e6be8e4c501e6f6ac993a23252405300631918d7f0c74170977b6a5b5",
-   "source_blocks": "095d20fbeb6104cd13ec1ecf7e9b1ecfbaa0b935"
+   "source_blocks": "095d20fbeb6104cd13ec1ecf7e9b1ecfbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "4c9af4c14bdecb089a7da14f337ae0bd9961433127085e30f023b672572d7623",
+   "mdx_checked_sha256": "4c9af4c14bdecb089a7da14f337ae0bd9961433127085e30f023b672572d7623"
   },
   "docs/cli-reference/iot/bluetooth/connections/read.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/connections/read.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/connections/read.md",
    "source_sha256": "eeb5d7e687ec3212558f25e04fbe40da2f06f615714b1f4e012aa4a650c3e792",
-   "source_blocks": "095d20fbfb0a5f1d13ec1ecf974ea4b37e9b1ecfbaa0b935ef7c98e1b82ca165ffbc2d45e98c139dbaa0b935"
+   "source_blocks": "095d20fbfb0a5f1d13ec1ecf974ea4b37e9b1ecfbaa0b935ef7c98e1b82ca165ffbc2d45e98c139dbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "36ac54acbbb381c313e199e9e85cda184af1fbf081cb14e6eb59468da3974feb",
+   "mdx_checked_sha256": "36ac54acbbb381c313e199e9e85cda184af1fbf081cb14e6eb59468da3974feb"
   },
   "docs/cli-reference/iot/bluetooth/connections/subscribe.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/connections/subscribe.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/connections/subscribe.md",
    "source_sha256": "1fea0e2db8ad665e60bc1ed820ac87bbe7407936f3725d7ddd1a8e427b846138",
-   "source_blocks": "095d20fb7b1ae35a13ec1ecf974ea4b3faa762fb7e9b1ecfbaa0b935"
+   "source_blocks": "095d20fb7b1ae35a13ec1ecf974ea4b3faa762fb7e9b1ecfbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "83b9757ea89ac7ae7a33f4829f1ac79ea904db7747d9c3d8cb996f907d5a20c2",
+   "mdx_checked_sha256": "83b9757ea89ac7ae7a33f4829f1ac79ea904db7747d9c3d8cb996f907d5a20c2"
   },
   "docs/cli-reference/iot/bluetooth/connections/unsubscribe.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/connections/unsubscribe.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/connections/unsubscribe.md",
    "source_sha256": "528f5180c26aa66403930458c6df797df919f2acf9eca7f25be538eb0f234aa6",
-   "source_blocks": "095d20fbf6eaa73913ec1ecf974ea4b3faa762fb7e9b1ecfbaa0b935"
+   "source_blocks": "095d20fbf6eaa73913ec1ecf974ea4b3faa762fb7e9b1ecfbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "dab986145770ff4a11eb5477c9594bb76247859d697555d56dc2305648a5813b",
+   "mdx_checked_sha256": "dab986145770ff4a11eb5477c9594bb76247859d697555d56dc2305648a5813b"
   },
   "docs/cli-reference/iot/bluetooth/connections/write-no-resp.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/connections/write-no-resp.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/connections/write-no-resp.md",
    "source_sha256": "13787301269d392c2d07004e06ff5c11fb95bc049d3d3de8b2d65c499b1d137d",
-   "source_blocks": "095d20fba96fc6aa13ec1ecf974ea4b3f55fd37fcd5b3a0444e58f637e9b1ecfbaa0b935"
+   "source_blocks": "095d20fba96fc6aa13ec1ecf974ea4b3f55fd37fcd5b3a0444e58f637e9b1ecfbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "498f83cc5bf90b8b330dc94c9a4ae23ed83b62bf3408c069183dc175cb54b241",
+   "mdx_checked_sha256": "498f83cc5bf90b8b330dc94c9a4ae23ed83b62bf3408c069183dc175cb54b241"
   },
   "docs/cli-reference/iot/bluetooth/connections/write.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/connections/write.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/connections/write.md",
    "source_sha256": "8b0b730ff6c83237ff26731bef924842dd090ddfddee00ad2a8759c33a841d68",
-   "source_blocks": "095d20fba8dc6c6813ec1ecf974ea4b3f55fd37fcd5b3a0444e58f637e9b1ecfbaa0b935"
+   "source_blocks": "095d20fba8dc6c6813ec1ecf974ea4b3f55fd37fcd5b3a0444e58f637e9b1ecfbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "3e314445611f77130e41a3090370ab6a2ae76ddb94eb0064a473200255458aa3",
+   "mdx_checked_sha256": "3e314445611f77130e41a3090370ab6a2ae76ddb94eb0064a473200255458aa3"
   },
   "docs/cli-reference/iot/bluetooth/connections.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/connections.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/connections.md",
    "source_sha256": "d2863f1e4eaaffa61d4ba6c079b17c82a8436a8b989fe37f8fd76a954b9e2c58",
-   "source_blocks": "095d20fbecde7be4ef7c98e15a39c67f6b5f2261baa0b935"
+   "source_blocks": "095d20fbecde7be4ef7c98e15a39c67f6b5f2261baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "7a02b6d0c01de73ab55012c680cf23e3980d7a9e899f991ba1f5e6171ee8ca24",
+   "mdx_checked_sha256": "7a02b6d0c01de73ab55012c680cf23e3980d7a9e899f991ba1f5e6171ee8ca24"
   },
   "docs/cli-reference/iot/bluetooth/decode-ad.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/decode-ad.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/decode-ad.md",
    "source_sha256": "424eec7a23eed2d5627add5977236172859a7e7d1674cf3c8fcf9a53832e6d2d",
-   "source_blocks": "095d20fbfaf0a23e13ec1ecf9fa9cb271936b84dbaa0b935ef7c98e183c3cb9da4c8a9bf6bc86257a2dae18332a1eb6af22c22f4549411ec53998203c74701b9910366d7900e0209a7c0ebf488a2750662d8704c1d54a7b8167df48487915bc830a7c5f4bc06c75a6c15510fbaa0b935"
+   "source_blocks": "095d20fbfaf0a23e13ec1ecf9fa9cb271936b84dbaa0b935ef7c98e183c3cb9da4c8a9bf6bc86257a2dae18332a1eb6af22c22f4549411ec53998203c74701b9910366d7900e0209a7c0ebf488a2750662d8704c1d54a7b8167df48487915bc830a7c5f4bc06c75a6c15510fbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "ef67b198e8f44697e8e73c5fd72abbeeba3d475fa7179732a0ab53004e80885c",
+   "mdx_checked_sha256": "ef67b198e8f44697e8e73c5fd72abbeeba3d475fa7179732a0ab53004e80885c"
   },
   "docs/cli-reference/iot/bluetooth/peripheral-devices.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/peripheral-devices.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/peripheral-devices.md",
    "source_sha256": "bde4e65c95e70f79d682f9eb2f5bfd61445fb80437455ffd2900e76b54a6ef4c",
-   "source_blocks": "095d20fb674b106013ec1ecf15dc22a4a67b93d75a39c67f480560a442ff38b7baa0b935ef7c98e1180cf30edb5279c717376fac0658522fbe85fa7155d1919841b18515ead911226d386e044c503d49cd90c9f73c4f053ff04f69c97a33883469e58d5f986c2fab0604b8d523adde163066bfab6da839e0cfecf117becd3b537eb61f2dbbec96eaf5e95e45cfad8a725723b5efbaa0b935"
+   "source_blocks": "095d20fb674b106013ec1ecf15dc22a4a67b93d75a39c67f480560a442ff38b7baa0b935ef7c98e1180cf30edb5279c717376fac0658522fbe85fa7155d1919841b18515ead911226d386e044c503d49cd90c9f73c4f053ff04f69c97a33883469e58d5f986c2fab0604b8d523adde163066bfab6da839e0cfecf117becd3b537eb61f2dbbec96eaf5e95e45cfad8a725723b5efbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "8975addd95094432c7195c91581dd5afa2ad1876e208148c7531e55bab001feb",
+   "mdx_checked_sha256": "8975addd95094432c7195c91581dd5afa2ad1876e208148c7531e55bab001feb"
   },
   "docs/cli-reference/iot/bluetooth/reset-counters.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/reset-counters.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/reset-counters.md",
    "source_sha256": "fcdd4927850df120ba4f64998559fd6ca0fe2766494f2c2c9997b8b1312f9be8",
-   "source_blocks": "095d20fbf2258117"
+   "source_blocks": "095d20fbf2258117",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "c63f1957759658d18b2e61e6dcc8a43d6aab78251f7445722de62180ed143c77",
+   "mdx_checked_sha256": "c63f1957759658d18b2e61e6dcc8a43d6aab78251f7445722de62180ed143c77"
   },
   "docs/cli-reference/iot/bluetooth/scanners/advertisements/clear.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/bluetooth/scanners/advertisements/clear.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/bluetooth/scanners/advertisements/clear.md",
    "source_sha256": "d47fff3a9415c1969c453d0d55b7d0f179f4acd36b54f962b4d9cf75cde478ad",
-   "source_blocks": "095d20fb653f2c30"
+   "source_blocks": "095d20fb653f2c30",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "dbf57501d312a7116b50751c4ffa8a7667cb87f13ac46daa910638fce2497718",
+   "mdx_checked_sha256": "dbf57501d312a7116b50751c4ffa8a7667cb87f13ac46daa910638fce2497718"
   },
   "docs/cli-reference/iot/bluetooth/scanners/advertisements.md": {
    "section": "docs",
@@ -50381,5 +50451,5 @@
    "source_blocks": "0de17bbcd39dbf61cb3f91d52c6766fce2ff75aef8c95076c2da5e4338f80dc92523263fb781ef555cbc9b8c722c4d4ca65be6c03e536b98b1caa9bdda3bf031707344600ae44ecdfbb50b65dbb81d7fcf5b70cdb5544b251ab120d2"
   }
  },
- "generated_at": "2026-12-18T05:12:48+00:00"
+ "generated_at": "2026-12-18T05:43:21+00:00"
 }
