@@ -1,64 +1,55 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T095049Z-da29f6",
- "started_at": "2026-12-18T09:50:49.740Z",
- "started_ms": 1797587449740,
+ "run_id": "20261218T101932Z-3d0e5f",
+ "started_at": "2026-12-18T10:19:32.961Z",
+ "started_ms": 1797589172961,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797588949740,
- "deadline": "2026-12-18T10:15:49.740Z",
+ "deadline_ms": 1797590672961,
+ "deadline": "2026-12-18T10:44:32.961Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T10:15:03.768Z",
- "stopped_ms": 1797588903768,
- "elapsed_ms": 1454028,
- "headroom_ms": 45972,
+ "finished_at": "2026-12-18T10:43:41.201Z",
+ "stopped_ms": 1797590621201,
+ "elapsed_ms": 1448240,
+ "headroom_ms": 51760,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/ip/hotspot.md",
-  "page_index": 27
+  "file_rel": "cli-reference/ip/kid-control.md",
+  "page_index": 18
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
+  "docs/cli-reference/ip/ipsec/key.md",
+  "docs/cli-reference/ip/ipsec/mode-config.md",
+  "docs/cli-reference/ip/ipsec/peer.md",
+  "docs/cli-reference/ip/ipsec/policy/group.md",
+  "docs/cli-reference/ip/ipsec/policy.md",
+  "docs/cli-reference/ip/ipsec/profile.md",
+  "docs/cli-reference/ip/ipsec/proposal.md",
+  "docs/cli-reference/ip/ipsec/settings.md",
+  "docs/cli-reference/ip/ipsec/statistics.md",
+  "docs/cli-reference/ip/kid-control/device.md",
+  "docs/cli-reference/ip/kid-control/device/reset-counters.md",
+  "docs/cli-reference/ip/kid-control/pause.md",
+  "docs/cli-reference/ip/media/settings.md",
+  "docs/cli-reference/ip/kid-control/resume.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/bridging-and-switching/quality-of-service.md",
-  "docs/cli-reference/ip/hotspot/reset-html.md",
-  "docs/cli-reference/ip/hotspot/profile.md",
-  "docs/cli-reference/ip/hotspot/service-port.md",
-  "docs/cli-reference/ip/hotspot/setup.md",
-  "docs/cli-reference/ip/hotspot/user/reset-counters.md",
-  "docs/cli-reference/ip/hotspot/user.md",
-  "docs/cli-reference/ip/hotspot/walled-garden/ip.md",
-  "docs/cli-reference/ip/hotspot/walled-garden/reset-counters-all.md",
-  "docs/cli-reference/ip/hotspot/walled-garden/reset-counters.md",
-  "docs/cli-reference/ip/ipsec/active-peers/kill-connections.md",
-  "docs/cli-reference/ip/ipsec/active-peers.md",
-  "docs/cli-reference/ip/ipsec/identity.md",
-  "docs/cli-reference/ip/ipsec/installed-sa/flush.md",
-  "docs/cli-reference/ip/ipsec/installed-sa.md",
-  "docs/cli-reference/ip/ipsec/key/psk/generate.md",
-  "docs/cli-reference/ip/ipsec/key/psk.md",
-  "docs/cli-reference/ip/ipsec/key/rsa/export-pub-key.md",
-  "docs/cli-reference/ip/ipsec/key/rsa/generate-key.md",
-  "docs/cli-reference/ip/ipsec/key/rsa/import.md",
-  "docs/cli-reference/ip/ipsec/key/rsa.md",
-  "docs/cli-reference/ip/hotspot/walled-garden.md",
-  "docs/cli-reference/ip/hotspot/user/profile.md",
-  "docs/cli-reference/ip/hotspot.md"
+  "docs/cli-reference/ip/kid-control.md"
  ],
- "completed_pages": 27,
+ "completed_pages": 18,
  "pending": {
-  "blocks": 28266,
+  "blocks": 28233,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1283,
-  "units": 29286,
+  "pages": 1268,
+  "units": 29253,
   "bySection": {
    "docs": {
-    "blocks": 14287,
+    "blocks": 14254,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -105,126 +96,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/key.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/mode-config.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/peer.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/policy/group.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/policy.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/proposal.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/statistics.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control/device/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control/device.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control/pause.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control/resume.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/media/settings.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -10370,26 +10241,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1286,
-  "shard_entries": 33974,
-  "merged_entries": 33631
+  "shard_files": 1291,
+  "shard_entries": 34007,
+  "merged_entries": 33664
  },
  "counts": {
-  "translated": 240,
-  "llm_translated": 13,
-  "tm_reused": 227,
+  "translated": 229,
+  "llm_translated": 5,
+  "tm_reused": 224,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T092022Z-acabbe",
+  "run_id": "20261218T095049Z-da29f6",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T09:20:22.141Z",
-  "finished_at": "2026-12-18T09:44:27.231Z",
+  "started_at": "2026-12-18T09:50:49.740Z",
+  "finished_at": "2026-12-18T10:15:03.768Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 220,
-  "tm_merged_entries": 33587
+  "translated": 240,
+  "tm_merged_entries": 33631
  }
 }

@@ -1,0 +1,90 @@
+---
+sidebar_key: "cli-reference/ip/kid-control"
+title: "kid-control"
+source: https://manual.mikrotik.com/docs/cli-reference/ip/kid-control
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T10:19:31.791Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## ip/kid-control 
+**类型：** 目录
+
+Kid Control 的 Profiles：每天允许的时间以及孩子设备的速率限制。参见 [Kid Control](/docs/cli-reference/ip/kid-control)。
+
+<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTableRow arg="X" typ="disabled">The profile is disabled and does not restrict its devices.</ArgTableRow>
+<ArgTableRow arg="P" typ="paused">The profile is paused: its devices are blocked.</ArgTableRow>
+<ArgTableRow arg="B" typ="blocked">The devices of the profile are blocked now.</ArgTableRow>
+<ArgTableRow arg="L" typ="rate-limited">The devices of the profile are rate-limited now.</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="name" typ="string">Name of the profile, usually the name of the child.</ArgTableRow>
+<ArgTableRow arg="sun" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Sunday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 6h-21h.</ArgTableRow>
+<ArgTableRow arg="mon" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Monday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 7h-21h.</ArgTableRow>
+<ArgTableRow arg="tue" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Tuesday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 7h-21h.</ArgTableRow>
+<ArgTableRow arg="wed" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Wednesday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 7h-21h.</ArgTableRow>
+<ArgTableRow arg="thu" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Thursday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 7h-21h.</ArgTableRow>
+<ArgTableRow arg="fri" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Friday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 7h-22h.</ArgTableRow>
+<ArgTableRow arg="sat" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Saturday in which internet access is allowed, for example `8h-20h`. An empty value (`""`) allows no access on that day. Default: 6h-22h.</ArgTableRow>
+<ArgTableRow arg="rate-limit" typ="string">Data rate limit of each device of the profile during the allowed time, for example `3M`, or `2M/1M` for separate values. The router applies it with a dynamic simple queue. Default: empty (no limit).</ArgTableRow>
+<ArgTableRow arg="tur-sun" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Sunday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+<ArgTableRow arg="tur-mon" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Monday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+<ArgTableRow arg="tur-tue" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Tuesday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+<ArgTableRow arg="tur-wed" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Wednesday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+<ArgTableRow arg="tur-thu" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Thursday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+<ArgTableRow arg="tur-fri" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Friday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+<ArgTableRow arg="tur-sat" typ="multi { time: composite { start: time [0 .. 86400]
+, end: time [0 .. 86400]
+ }
+ }">Time of day on Saturday in which `rate-limit` does not apply (time unlimited rate). It does not allow access by itself: outside the allowed time of the day the devices stay blocked. Default: empty.</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="pause-left" typ="time"></ArgTableRow>
+<ArgTableRow arg="pause-till" typ="date"></ArgTableRow>
+</ArgTable>

@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T09:50:49.740Z",
- "finished_at": "2026-12-18T10:17:31.475Z",
+ "started_at": "2026-12-18T10:19:32.961Z",
+ "finished_at": "2026-12-18T10:47:26.349Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 240,
- "translated_blocks": 13,
+ "translated": 229,
+ "translated_blocks": 5,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 13,
- "tm_reused": 227,
- "pages": 27,
+ "llm_translated": 5,
+ "tm_reused": 224,
+ "pages": 18,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,17 +31,17 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 2843,
+  "unchanged": 3397,
   "baselined": 0,
-  "created": 1437,
+  "created": 1414,
   "preserved": 0,
-  "stale": 629,
-  "rebuilt": 531,
+  "stale": 98,
+  "rebuilt": 0,
   "blocked": 98,
   "dirty": true,
-  "tmHits": 3726,
-  "reusedOverlay": 16,
-  "pendingBlocks": 45,
+  "tmHits": 0,
+  "reusedOverlay": 0,
+  "pendingBlocks": 0,
   "blocked_pages": [
    "docs/cli-reference/app/network.md",
    "docs/cli-reference/app/remove.md",
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 28266,
+  "blocks": 28233,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1283,
-  "units": 29286,
+  "pages": 1268,
+  "units": 29253,
   "bySection": {
    "docs": {
-    "blocks": 14287,
+    "blocks": 14254,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -199,126 +199,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/key.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/mode-config.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/peer.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/policy/group.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/policy.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/proposal.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/statistics.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control/device/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control/device.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control/pause.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control/resume.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/kid-control.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/media/settings.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -10464,9 +10344,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 18962,
-  "completion": 5881,
-  "calls": 17
+  "prompt": 10203,
+  "completion": 2741,
+  "calls": 9
  },
  "model": "subq-savant-1.4-free",
  "error": null
