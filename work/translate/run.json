@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-17T23:36:01.595Z",
- "finished_at": "2026-12-18T00:02:40.691Z",
+ "started_at": "2026-12-18T00:04:47.374Z",
+ "finished_at": "2026-12-18T00:31:27.023Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 236,
- "translated_blocks": 3,
+ "translated": 227,
+ "translated_blocks": 4,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 3,
- "tm_reused": 233,
- "pages": 25,
+ "llm_translated": 4,
+ "tm_reused": 223,
+ "pages": 26,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3140,
+  "unchanged": 3162,
   "baselined": 0,
-  "created": 1769,
+  "created": 1747,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28741,
+  "blocks": 28710,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1616,
-  "units": 29761,
+  "pages": 1593,
+  "units": 29730,
   "bySection": {
    "docs": {
-    "blocks": 14762,
+    "blocks": 14731,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -100,190 +100,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/list.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/apn.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/at-chat.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/cell-monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/activate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/deactivate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/delete.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/esim-id.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/refresh-profile-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/send-notifications.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/set-nickname.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/firmware-upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/run-modem-update.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/show-capabilities.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/macsec/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/macsec/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/macsec/reset-counters.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -13029,9 +12845,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 19041,
-  "completion": 17921,
-  "calls": 8
+  "prompt": 8084,
+  "completion": 2797,
+  "calls": 7
  },
  "model": "subq-savant-1.4-free",
  "error": null

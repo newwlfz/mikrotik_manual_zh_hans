@@ -35069,8 +35069,8 @@
    "source_blocks": "417441166b98f86c15bad9a8f7dd82694daaefcd",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "661369b776d7d123e30042ddecb95ed015605750f9e52182349167fdd397bd68",
-   "mdx_checked_sha256": "661369b776d7d123e30042ddecb95ed015605750f9e52182349167fdd397bd68"
+   "overlay_sha256": "168495a32c161e6d7c2b9a33a462c7bbac11e613b55130ea4c9a3d662fbf4456",
+   "mdx_checked_sha256": "168495a32c161e6d7c2b9a33a462c7bbac11e613b55130ea4c9a3d662fbf4456"
   },
   "docs/cli-reference/console/inspect.md": {
    "section": "docs",
@@ -37035,7 +37035,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "d43269b1c73f49af14c12989f659ee99d73029f6222313c12b57e59d83f7de77",
-   "mdx_checked_sha256": "d43269b1c73f49af14c12989f659ee99d73029f6222313c12b57e59d83f7de77"
+   "mdx_checked_sha256": "d43269b1c73f49af14c12989f659ee99d73029f6222313c12b57e59d83f7de77",
+   "fence_checked_sha256": "d43269b1c73f49af14c12989f659ee99d73029f6222313c12b57e59d83f7de77"
   },
   "docs/cli-reference/interface/ethernet/switch/trunk.md": {
    "section": "docs",
@@ -37101,7 +37102,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "32b4cc59f0bea9662fa36070e7cb699708f04d57d5cf76290f672ce51d6c2fd9",
-   "mdx_checked_sha256": "32b4cc59f0bea9662fa36070e7cb699708f04d57d5cf76290f672ce51d6c2fd9"
+   "mdx_checked_sha256": "32b4cc59f0bea9662fa36070e7cb699708f04d57d5cf76290f672ce51d6c2fd9",
+   "fence_checked_sha256": "32b4cc59f0bea9662fa36070e7cb699708f04d57d5cf76290f672ce51d6c2fd9"
   },
   "docs/cli-reference/interface/gre.md": {
    "section": "docs",
@@ -37112,7 +37114,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "ba87bf2a7668898c1d57ee371383dee502746441033e4d31b90914e9f9d11ac2",
-   "mdx_checked_sha256": "ba87bf2a7668898c1d57ee371383dee502746441033e4d31b90914e9f9d11ac2"
+   "mdx_checked_sha256": "ba87bf2a7668898c1d57ee371383dee502746441033e4d31b90914e9f9d11ac2",
+   "fence_checked_sha256": "ba87bf2a7668898c1d57ee371383dee502746441033e4d31b90914e9f9d11ac2"
   },
   "docs/cli-reference/interface/gre6.md": {
    "section": "docs",
@@ -37123,7 +37126,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "94c2ac54e73b700a839be173752fe38998b19b7510a73ab9c3ea327987a9373e",
-   "mdx_checked_sha256": "94c2ac54e73b700a839be173752fe38998b19b7510a73ab9c3ea327987a9373e"
+   "mdx_checked_sha256": "94c2ac54e73b700a839be173752fe38998b19b7510a73ab9c3ea327987a9373e",
+   "fence_checked_sha256": "94c2ac54e73b700a839be173752fe38998b19b7510a73ab9c3ea327987a9373e"
   },
   "docs/cli-reference/interface/ipip.md": {
    "section": "docs",
@@ -37134,7 +37138,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "9b32cf84171fceab298ee68c993f810186b1e2589022ef207bdab618900883ba",
-   "mdx_checked_sha256": "9b32cf84171fceab298ee68c993f810186b1e2589022ef207bdab618900883ba"
+   "mdx_checked_sha256": "9b32cf84171fceab298ee68c993f810186b1e2589022ef207bdab618900883ba",
+   "fence_checked_sha256": "9b32cf84171fceab298ee68c993f810186b1e2589022ef207bdab618900883ba"
   },
   "docs/cli-reference/interface/ipipv6.md": {
    "section": "docs",
@@ -37145,7 +37150,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "09dc28f0de02153321b6239c87d0f20dcec1083220e6087f154794834335e934",
-   "mdx_checked_sha256": "09dc28f0de02153321b6239c87d0f20dcec1083220e6087f154794834335e934"
+   "mdx_checked_sha256": "09dc28f0de02153321b6239c87d0f20dcec1083220e6087f154794834335e934",
+   "fence_checked_sha256": "09dc28f0de02153321b6239c87d0f20dcec1083220e6087f154794834335e934"
   },
   "docs/cli-reference/interface/l2tp-client/monitor.md": {
    "section": "docs",
@@ -37156,7 +37162,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "4a015079af737729826b7fa961c988015a7897e753a10594f1a72e98ff7fd08e",
-   "mdx_checked_sha256": "4a015079af737729826b7fa961c988015a7897e753a10594f1a72e98ff7fd08e"
+   "mdx_checked_sha256": "4a015079af737729826b7fa961c988015a7897e753a10594f1a72e98ff7fd08e",
+   "fence_checked_sha256": "4a015079af737729826b7fa961c988015a7897e753a10594f1a72e98ff7fd08e"
   },
   "docs/cli-reference/interface/l2tp-client.md": {
    "section": "docs",
@@ -37167,7 +37174,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "b0a44ef2137ff3a00cf9b048691373f0c47fbbd329ee67195eab731ed0c2e74f",
-   "mdx_checked_sha256": "b0a44ef2137ff3a00cf9b048691373f0c47fbbd329ee67195eab731ed0c2e74f"
+   "mdx_checked_sha256": "b0a44ef2137ff3a00cf9b048691373f0c47fbbd329ee67195eab731ed0c2e74f",
+   "fence_checked_sha256": "b0a44ef2137ff3a00cf9b048691373f0c47fbbd329ee67195eab731ed0c2e74f"
   },
   "docs/cli-reference/interface/l2tp-ether/monitor.md": {
    "section": "docs",
@@ -37178,7 +37186,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "5350451a5ef551416783279462d6215f843d4131eefb0ba61adb3ae8e99a9f99",
-   "mdx_checked_sha256": "5350451a5ef551416783279462d6215f843d4131eefb0ba61adb3ae8e99a9f99"
+   "mdx_checked_sha256": "5350451a5ef551416783279462d6215f843d4131eefb0ba61adb3ae8e99a9f99",
+   "fence_checked_sha256": "5350451a5ef551416783279462d6215f843d4131eefb0ba61adb3ae8e99a9f99"
   },
   "docs/cli-reference/interface/l2tp-ether.md": {
    "section": "docs",
@@ -37189,7 +37198,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "d956feb802c18a9b1356552785b54f13b0d7c1fe64fb93a1962dbce58a12ae4e",
-   "mdx_checked_sha256": "d956feb802c18a9b1356552785b54f13b0d7c1fe64fb93a1962dbce58a12ae4e"
+   "mdx_checked_sha256": "d956feb802c18a9b1356552785b54f13b0d7c1fe64fb93a1962dbce58a12ae4e",
+   "fence_checked_sha256": "d956feb802c18a9b1356552785b54f13b0d7c1fe64fb93a1962dbce58a12ae4e"
   },
   "docs/cli-reference/interface/l2tp-server/monitor.md": {
    "section": "docs",
@@ -37200,7 +37210,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "8f79a6f610c006b441cb8a686d32fd29027a9e9cb5a05319d630898272bf3365",
-   "mdx_checked_sha256": "8f79a6f610c006b441cb8a686d32fd29027a9e9cb5a05319d630898272bf3365"
+   "mdx_checked_sha256": "8f79a6f610c006b441cb8a686d32fd29027a9e9cb5a05319d630898272bf3365",
+   "fence_checked_sha256": "8f79a6f610c006b441cb8a686d32fd29027a9e9cb5a05319d630898272bf3365"
   },
   "docs/cli-reference/interface/l2tp-server/server.md": {
    "section": "docs",
@@ -37211,7 +37222,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "2fa08d51b59f2d11feaf9252c7b2aab66931aae3cdfc5384bd2aae43f5f77c70",
-   "mdx_checked_sha256": "2fa08d51b59f2d11feaf9252c7b2aab66931aae3cdfc5384bd2aae43f5f77c70"
+   "mdx_checked_sha256": "2fa08d51b59f2d11feaf9252c7b2aab66931aae3cdfc5384bd2aae43f5f77c70",
+   "fence_checked_sha256": "2fa08d51b59f2d11feaf9252c7b2aab66931aae3cdfc5384bd2aae43f5f77c70"
   },
   "docs/cli-reference/interface/l2tp-server.md": {
    "section": "docs",
@@ -37222,7 +37234,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "43aef6e5b6263e13a95150f00789ac4999f2f1277ed2119487e2c9de1d09cc98",
-   "mdx_checked_sha256": "43aef6e5b6263e13a95150f00789ac4999f2f1277ed2119487e2c9de1d09cc98"
+   "mdx_checked_sha256": "43aef6e5b6263e13a95150f00789ac4999f2f1277ed2119487e2c9de1d09cc98",
+   "fence_checked_sha256": "43aef6e5b6263e13a95150f00789ac4999f2f1277ed2119487e2c9de1d09cc98"
   },
   "docs/cli-reference/interface/list/member.md": {
    "section": "docs",
@@ -37233,168 +37246,261 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "c7dd8b2432f8dcb7f3f4b1fa41391f972e59a54512152dceb6bca2efa5c62df6",
-   "mdx_checked_sha256": "c7dd8b2432f8dcb7f3f4b1fa41391f972e59a54512152dceb6bca2efa5c62df6"
+   "mdx_checked_sha256": "c7dd8b2432f8dcb7f3f4b1fa41391f972e59a54512152dceb6bca2efa5c62df6",
+   "fence_checked_sha256": "c7dd8b2432f8dcb7f3f4b1fa41391f972e59a54512152dceb6bca2efa5c62df6"
   },
   "docs/cli-reference/interface/list.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/list.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/list.md",
    "source_sha256": "61399cc1b3f6e33c2526c75b1bc163e4c478bcb33c1a77520fb7dd5fe5446467",
-   "source_blocks": "095d20fbabbe85a2684513180593bd094cc54af9da6cf3f054e11a24bd5f257b69242ee8b0065255baa0b93513ec1ecf05873480297e55d3919f4d2dbaa0b935ef7c98e1c2b2c5c5baa0b935"
+   "source_blocks": "095d20fbabbe85a2684513180593bd094cc54af9da6cf3f054e11a24bd5f257b69242ee8b0065255baa0b93513ec1ecf05873480297e55d3919f4d2dbaa0b935ef7c98e1c2b2c5c5baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "2c5eb637b87a1d51e2d580a17c82b48bf70f44afab8631ff022d1caf07f87a23",
+   "mdx_checked_sha256": "2c5eb637b87a1d51e2d580a17c82b48bf70f44afab8631ff022d1caf07f87a23"
   },
   "docs/cli-reference/interface/lte/apn.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/apn.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/apn.md",
    "source_sha256": "902ac6f062705f587c8d1fc9b3028208093a4a00bf7154e8a6d37dc5957bd89e",
-   "source_blocks": "095d20fb6f34c6cdbd5f257b9cdee98fbaa0b93513ec1ecf5a39c67f2d86ba1fe0f3cad03c1d9d739d1ba05fec12c154596c4593d1e5cf2aaa234a053f05633c9ebb309847a9d0ec459cb1b16497b301baa0b935"
+   "source_blocks": "095d20fb6f34c6cdbd5f257b9cdee98fbaa0b93513ec1ecf5a39c67f2d86ba1fe0f3cad03c1d9d739d1ba05fec12c154596c4593d1e5cf2aaa234a053f05633c9ebb309847a9d0ec459cb1b16497b301baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "7a2a286f8d66eab0f0edabe0224ee68a4dce6929e62f9bd6a2cabe9f9f6e8995",
+   "mdx_checked_sha256": "7a2a286f8d66eab0f0edabe0224ee68a4dce6929e62f9bd6a2cabe9f9f6e8995"
   },
   "docs/cli-reference/interface/lte/at-chat.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/at-chat.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/at-chat.md",
    "source_sha256": "df81ec46df56b55a3982f44908589f1c9fd7858b4d9a2da9019c21de38052162",
-   "source_blocks": "095d20fb1c0475ed13ec1ecffdaa26ccac79de32baa0b935ef7c98e15806ac73baa0b935"
+   "source_blocks": "095d20fb1c0475ed13ec1ecffdaa26ccac79de32baa0b935ef7c98e15806ac73baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "80a7311173fa0edc05adbea5ea176093d8af1eccc2c5c6e6ed1e42b34a2ec060",
+   "mdx_checked_sha256": "80a7311173fa0edc05adbea5ea176093d8af1eccc2c5c6e6ed1e42b34a2ec060"
   },
   "docs/cli-reference/interface/lte/cell-monitor.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/cell-monitor.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/cell-monitor.md",
    "source_sha256": "1aceb0dddc15abccc72ec11e42804f66aedf94a18584554a3cbe8cf2fe3ebf37",
-   "source_blocks": "095d20fb421f66bc13ec1ecf730986d7baa0b935ef7c98e11b29c3b1537f663bbc802755ab3bf38ea92ad66f2f696f57180cf30e89072d01882ad3a1efcb1321baa0b935"
+   "source_blocks": "095d20fb421f66bc13ec1ecf730986d7baa0b935ef7c98e11b29c3b1537f663bbc802755ab3bf38ea92ad66f2f696f57180cf30e89072d01882ad3a1efcb1321baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "32b647d7567fda98dfebd86e6fcff47655a3042ea192d203524efc03d673993c",
+   "mdx_checked_sha256": "32b647d7567fda98dfebd86e6fcff47655a3042ea192d203524efc03d673993c"
   },
   "docs/cli-reference/interface/lte/esim/activate.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/esim/activate.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/esim/activate.md",
    "source_sha256": "830e599d5224bf1f05d72de0e731a75999f1e0363c940208f66fe0fe68e4ccf3",
-   "source_blocks": "095d20fbb4b445e6"
+   "source_blocks": "095d20fbb4b445e6",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "e2bbeed60a454536e9dcd44f7386860df9e3d660b89631cfe1f7f01fd28fccba",
+   "mdx_checked_sha256": "e2bbeed60a454536e9dcd44f7386860df9e3d660b89631cfe1f7f01fd28fccba"
   },
   "docs/cli-reference/interface/lte/esim/deactivate.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/esim/deactivate.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/esim/deactivate.md",
    "source_sha256": "c0a9e1a6a04d9fe286dd66879e1db69441dfc2859d1198da27e29a9941f310ff",
-   "source_blocks": "095d20fbdcbd1169"
+   "source_blocks": "095d20fbdcbd1169",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "226fbc40fe58ce33f2e62d6204c9a7a8ae4f3c161c6dff761c8cb1be5cb24595",
+   "mdx_checked_sha256": "226fbc40fe58ce33f2e62d6204c9a7a8ae4f3c161c6dff761c8cb1be5cb24595"
   },
   "docs/cli-reference/interface/lte/esim/delete.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/esim/delete.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/esim/delete.md",
    "source_sha256": "978bcc26ae504be1062211a5c8667b07c1260361e7861f6b1b2dee0ebdd0abc1",
-   "source_blocks": "095d20fb164884aa13ec1ecf79fc2acebaa0b935"
+   "source_blocks": "095d20fb164884aa13ec1ecf79fc2acebaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "094942fd3ebca16c42d9598f771031cd30785a6383a429ab12493b45f9952f2a",
+   "mdx_checked_sha256": "094942fd3ebca16c42d9598f771031cd30785a6383a429ab12493b45f9952f2a"
   },
   "docs/cli-reference/interface/lte/esim/esim-id.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/esim/esim-id.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/esim/esim-id.md",
    "source_sha256": "917822420bae7fab2e2ac5bfc90e535f5448e9528dff9bb369b9cfb1156289da",
-   "source_blocks": "095d20fb068578de13ec1ecf6a60502ebaa0b935ef7c98e16c15510fbaa0b935"
+   "source_blocks": "095d20fb068578de13ec1ecf6a60502ebaa0b935ef7c98e16c15510fbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "0648dcef88162a48b16ba5c611ebd16fc1a30dd612cc3ecbe538167ac6bf5cfb",
+   "mdx_checked_sha256": "0648dcef88162a48b16ba5c611ebd16fc1a30dd612cc3ecbe538167ac6bf5cfb"
   },
   "docs/cli-reference/interface/lte/esim/provision.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/esim/provision.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/esim/provision.md",
    "source_sha256": "b238e74e99c70d306a60aeeb7ba8ea332511267d1b00853122e09cd5c291a511",
-   "source_blocks": "095d20fb5838439713ec1ecf6a60502e7a6c4d6bb6219dd015e3d57d52a5e8ce6eaf809d2632bff6cc8bfeb4baa0b935ef7c98e18c98928db8b91a145a39c67f2824f4bfbaa0b935"
+   "source_blocks": "095d20fb5838439713ec1ecf6a60502e7a6c4d6bb6219dd015e3d57d52a5e8ce6eaf809d2632bff6cc8bfeb4baa0b935ef7c98e18c98928db8b91a145a39c67f2824f4bfbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "6a44c9031f1fdab8ce3511043a1cfa61f89377fec71b866c6da749b9862b3eab",
+   "mdx_checked_sha256": "6a44c9031f1fdab8ce3511043a1cfa61f89377fec71b866c6da749b9862b3eab"
   },
   "docs/cli-reference/interface/lte/esim/refresh-profile-list.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/esim/refresh-profile-list.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/esim/refresh-profile-list.md",
    "source_sha256": "67b7da8d15f8bd9bb75f69828eed7f5ca12761d26b35de577aa62af6f1bcc699",
-   "source_blocks": "095d20fb9f086f4113ec1ecf6a60502ebaa0b935"
+   "source_blocks": "095d20fb9f086f4113ec1ecf6a60502ebaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "1f30f598d5c81da04985d3d8e7967fa0b6fa87fe3e6ae1f1892dfe008b58cf70",
+   "mdx_checked_sha256": "1f30f598d5c81da04985d3d8e7967fa0b6fa87fe3e6ae1f1892dfe008b58cf70"
   },
   "docs/cli-reference/interface/lte/esim/send-notifications.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/esim/send-notifications.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/esim/send-notifications.md",
    "source_sha256": "792cdeb96caaac4a217296c5e7b8d5278ca1fb6b87e5ab6c3487937e312b966b",
-   "source_blocks": "095d20fb67bc212e13ec1ecf6a60502ebaa0b935"
+   "source_blocks": "095d20fb67bc212e13ec1ecf6a60502ebaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "f63848ff299f1b7deab1242507bb55b42935a0ad09d9e2d4ec2ef188712006c2",
+   "mdx_checked_sha256": "f63848ff299f1b7deab1242507bb55b42935a0ad09d9e2d4ec2ef188712006c2"
   },
   "docs/cli-reference/interface/lte/esim/set-nickname.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/esim/set-nickname.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/esim/set-nickname.md",
    "source_sha256": "4dfc094422971266649af930f247950250d8a9103a8845172feac7a1321b6ae4",
-   "source_blocks": "095d20fbf14ca2a913ec1ecf88f14638baa0b935"
+   "source_blocks": "095d20fbf14ca2a913ec1ecf88f14638baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "cb5759f85b046890c720f1c174e51eabf27e3bcf276283f83a6189d58d91a1e3",
+   "mdx_checked_sha256": "cb5759f85b046890c720f1c174e51eabf27e3bcf276283f83a6189d58d91a1e3"
   },
   "docs/cli-reference/interface/lte/esim.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/esim.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/esim.md",
    "source_sha256": "bab1e90190028697f4c7175051df03bcfac94272fbdcfcfa445e90a3af913e82",
-   "source_blocks": "095d20fba1d00920bd5f257b50525c89baa0b935ef7c98e16a60502e88f146385a39c67fb8b91a148c98928dbaa0b935"
+   "source_blocks": "095d20fba1d00920bd5f257b50525c89baa0b935ef7c98e16a60502e88f146385a39c67fb8b91a148c98928dbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "fa3f0bebcfcea39937fba2068ee420e3b6f3e13ee6b52688ba3fd20fa27a29cd",
+   "mdx_checked_sha256": "fa3f0bebcfcea39937fba2068ee420e3b6f3e13ee6b52688ba3fd20fa27a29cd"
   },
   "docs/cli-reference/interface/lte/firmware-upgrade.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/firmware-upgrade.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/firmware-upgrade.md",
    "source_sha256": "8c254dc2d25e565b69c241b3bb7dc862e578dd1e9a39502e450fd8d4fdfaf954",
-   "source_blocks": "095d20fbb8a82cbf13ec1ecfcbaaeaa24b4f12acc5128701baa0b935ef7c98e1d29209356bb40b93b965c31d2824f4bfbaa0b935"
+   "source_blocks": "095d20fbb8a82cbf13ec1ecfcbaaeaa24b4f12acc5128701baa0b935ef7c98e1d29209356bb40b93b965c31d2824f4bfbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "196bb1c7fe41bbe2b8289ca1c8485c1398b1538488efe9f0d12a7fb1ebaee3a2",
+   "mdx_checked_sha256": "196bb1c7fe41bbe2b8289ca1c8485c1398b1538488efe9f0d12a7fb1ebaee3a2"
   },
   "docs/cli-reference/interface/lte/monitor.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/monitor.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/monitor.md",
    "source_sha256": "efc007fc4f797628eca5ff8c1d5ce9596e580991802f13482da8207be002c684",
-   "source_blocks": "095d20fb953dd916ef7c98e12824f4bf5cd8a19e9b87da23c008be6a4ef6675b6b482ed7967ca56a265d0a9de8d7cde3bc802755725b4982436bea2ed8d3f596ce1bbb241b29c3b1a72628ef97c1cefc6ff2871cb8b3b0a98c98928de6ac9fc3ab3bf38ed1c88964205c27c0a9cb041f727319c786fddfc28434d988526aa18c98f3927d4d56c902eda26181882ad3a1180cf30ea92ad66f2f696f5789072d0148ae1032037a80a27ad2e7b2a2cf7465baa0b935"
+   "source_blocks": "095d20fb953dd916ef7c98e12824f4bf5cd8a19e9b87da23c008be6a4ef6675b6b482ed7967ca56a265d0a9de8d7cde3bc802755725b4982436bea2ed8d3f596ce1bbb241b29c3b1a72628ef97c1cefc6ff2871cb8b3b0a98c98928de6ac9fc3ab3bf38ed1c88964205c27c0a9cb041f727319c786fddfc28434d988526aa18c98f3927d4d56c902eda26181882ad3a1180cf30ea92ad66f2f696f5789072d0148ae1032037a80a27ad2e7b2a2cf7465baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "c08114054954b88b4620d7e56e79877c80b803c5b9878c057fcd5302a084e6be",
+   "mdx_checked_sha256": "c08114054954b88b4620d7e56e79877c80b803c5b9878c057fcd5302a084e6be"
   },
   "docs/cli-reference/interface/lte/run-modem-update.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/run-modem-update.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/run-modem-update.md",
    "source_sha256": "0b7aeb988d1265beb6ebb8ffc7b185d8b745d864eef7d4fcde26c236d56f2100",
-   "source_blocks": "095d20fb71f85333ef7c98e12824f4bfbaa0b935"
+   "source_blocks": "095d20fb71f85333ef7c98e12824f4bfbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "4415a823ff517e19827e4c306c42305b78047649b210e1d6bdf6899f482eebe2",
+   "mdx_checked_sha256": "4415a823ff517e19827e4c306c42305b78047649b210e1d6bdf6899f482eebe2"
   },
   "docs/cli-reference/interface/lte/scan.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/scan.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/scan.md",
    "source_sha256": "1d9716c1b0990e211a5c2c07ebd0067490c563887936c254889c163b9a5aacbf",
-   "source_blocks": "095d20fb2a479b54bd5f257bdd555845a256d722c0cf6312baa0b935ef7c98e13fa0ba50723b4e8b75b58722180cf30ea92ad66f2f696f57baa0b935"
+   "source_blocks": "095d20fb2a479b54bd5f257bdd555845a256d722c0cf6312baa0b935ef7c98e13fa0ba50723b4e8b75b58722180cf30ea92ad66f2f696f57baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "24649a3d9d0e210c5b8999603bbc636bd1dadf1989d837f1bca1dbe9ac0abe02",
+   "mdx_checked_sha256": "24649a3d9d0e210c5b8999603bbc636bd1dadf1989d837f1bca1dbe9ac0abe02"
   },
   "docs/cli-reference/interface/lte/settings.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/settings.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/settings.md",
    "source_sha256": "90b0aa348b0916897575aebd270e8ea9c1f0950b5f22db51c91307caaec7a5b3",
-   "source_blocks": "095d20fb0562d96013ec1ecf1a0425fc5e6022f4511c13aab8351afd35abc7ae2997201ff9c62d01e8e47971eea1ea4da22cad6fbb73c97fbaa0b935ef7c98e1d0d373d8baa0b935"
+   "source_blocks": "095d20fb0562d96013ec1ecf1a0425fc5e6022f4511c13aab8351afd35abc7ae2997201ff9c62d01e8e47971eea1ea4da22cad6fbb73c97fbaa0b935ef7c98e1d0d373d8baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "13ea81347d2819b23691bf6d316c2aab4dd3f6726c74b36d89aef05092dccbb0",
+   "mdx_checked_sha256": "13ea81347d2819b23691bf6d316c2aab4dd3f6726c74b36d89aef05092dccbb0"
   },
   "docs/cli-reference/interface/lte/show-capabilities.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte/show-capabilities.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte/show-capabilities.md",
    "source_sha256": "0de080a5ad18f9354f786626dcc4971b8e584a22bc1f92cc391f987407922220",
-   "source_blocks": "095d20fbab4f8799ef7c98e1a579d1e219621a5c0d5e026fce170d4ca062d2a8a770797b0bdb75d64ceeaae8b6c07197e1b164249772afcffe35fc3a0b166c3f5d94db96205beaaaa154add4baa0b935"
+   "source_blocks": "095d20fbab4f8799ef7c98e1a579d1e219621a5c0d5e026fce170d4ca062d2a8a770797b0bdb75d64ceeaae8b6c07197e1b164249772afcffe35fc3a0b166c3f5d94db96205beaaaa154add4baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "9af3c6003afd8f1d5a7da1e288ae00bdef20f8d21ecfbd76b643cdcade3a7ffc",
+   "mdx_checked_sha256": "9af3c6003afd8f1d5a7da1e288ae00bdef20f8d21ecfbd76b643cdcade3a7ffc"
   },
   "docs/cli-reference/interface/lte.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/lte.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/lte.md",
    "source_sha256": "f5e0c20c9e926b5e1796b99272274260297d7ab0fbac0e627f5e1eac982cccbb",
-   "source_blocks": "095d20fba986699ebd5f257b692fcffd93391f6cf9a189e1baa0b93513ec1ecf5a39c67f8ef6a4e5c1cc57fe459cb88fe36faf296d5d3e7386dbae483d27a1221e2364f228efbc071f56626905a123500685c09850381941baa0b935ef7c98e1412e7e6245f54cb9baa0b935"
+   "source_blocks": "095d20fba986699ebd5f257b692fcffd93391f6cf9a189e1baa0b93513ec1ecf5a39c67f8ef6a4e5c1cc57fe459cb88fe36faf296d5d3e7386dbae483d27a1221e2364f228efbc071f56626905a123500685c09850381941baa0b935ef7c98e1412e7e6245f54cb9baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "7b6ef15c4c1aba6a5b274c864151491383e3fecddb21e9ad55470a2dc85a5a64",
+   "mdx_checked_sha256": "7b6ef15c4c1aba6a5b274c864151491383e3fecddb21e9ad55470a2dc85a5a64"
   },
   "docs/cli-reference/interface/macsec/monitor.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/macsec/monitor.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/macsec/monitor.md",
    "source_sha256": "ca6cd9c9cf7c3c18e0cf4475d497a8bb532a712b8be88943b525a6db2ea8d956",
-   "source_blocks": "095d20fbac57f26213bc6ddfef7c98e1f0c727d421ecb61dbaa0b935"
+   "source_blocks": "095d20fbac57f26213bc6ddfef7c98e1f0c727d421ecb61dbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "41a55eb628bee7e3c80d57935001eb58133a062569c3fe5b1d2dc952ee44bb32",
+   "mdx_checked_sha256": "41a55eb628bee7e3c80d57935001eb58133a062569c3fe5b1d2dc952ee44bb32"
   },
   "docs/cli-reference/interface/macsec/profile.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/macsec/profile.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/macsec/profile.md",
    "source_sha256": "a886f0ea2405cf0b7fc1dff0462724031f77dc36f9068d3b0a0b50c42daa4488",
-   "source_blocks": "095d20fb7068378f110919a4bd5f257be58a475abaa0b93513ec1ecf81cb3276704a4a60b7beaf5abaa0b935ef7c98e17151a0d6baa0b935"
+   "source_blocks": "095d20fb7068378f110919a4bd5f257be58a475abaa0b93513ec1ecf81cb3276704a4a60b7beaf5abaa0b935ef7c98e17151a0d6baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "466bbf609bf0bc083436920517c79708e6b4249fdcebdb5acfd4218182a5fc67",
+   "mdx_checked_sha256": "466bbf609bf0bc083436920517c79708e6b4249fdcebdb5acfd4218182a5fc67"
   },
   "docs/cli-reference/interface/macsec/reset-counters.md": {
    "section": "docs",
    "source": "docs/cli-reference/interface/macsec/reset-counters.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/interface/macsec/reset-counters.md",
    "source_sha256": "64ccacc076d7fcf9a485d5159f4636016c10fbdebcf3767f5bc257c6123367db",
-   "source_blocks": "095d20fb6b9f70aadb48578e"
+   "source_blocks": "095d20fb6b9f70aadb48578e",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "d12eeef24a51d22c74fcdddd130f65fdaa036278e9581cbd10543a17a8b00631",
+   "mdx_checked_sha256": "d12eeef24a51d22c74fcdddd130f65fdaa036278e9581cbd10543a17a8b00631"
   },
   "docs/cli-reference/interface/macsec.md": {
    "section": "docs",
@@ -49465,5 +49571,5 @@
    "source_blocks": "0de17bbcd39dbf61cb3f91d52c6766fce2ff75aef8c95076c2da5e4338f80dc92523263fb781ef555cbc9b8c722c4d4ca65be6c03e536b98b1caa9bdda3bf031707344600ae44ecdfbb50b65dbb81d7fcf5b70cdb5544b251ab120d2"
   }
  },
- "generated_at": "2026-12-18T00:01:37+00:00"
+ "generated_at": "2026-12-18T00:30:25+00:00"
 }

@@ -1,0 +1,21 @@
+---
+sidebar_key: "cli-reference/interface/lte/run-modem-update"
+sidebar_position: 7
+title: "run-modem-update"
+source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/run-modem-update
+captured_at: '2026-12-16T13:58:28.995Z'
+translated_at: "2026-12-18T00:04:46.611Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "tm"
+---
+
+-----------
+
+## interface/lte/run-modem-update 
+**条件**：!smips
+**类型**：命令
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="status" typ="string"></ArgTableRow>
+</ArgTable>

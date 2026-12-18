@@ -1,62 +1,63 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T233601Z-5d8b23",
- "started_at": "2026-12-17T23:36:01.595Z",
- "started_ms": 1797550561595,
+ "run_id": "20261218T000447Z-b0df5b",
+ "started_at": "2026-12-18T00:04:47.374Z",
+ "started_ms": 1797552287374,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797552061595,
- "deadline": "2026-12-18T00:01:01.595Z",
+ "deadline_ms": 1797553787374,
+ "deadline": "2026-12-18T00:29:47.374Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T00:00:10.613Z",
- "stopped_ms": 1797552010613,
- "elapsed_ms": 1449018,
- "headroom_ms": 50982,
+ "finished_at": "2026-12-18T00:29:04.365Z",
+ "stopped_ms": 1797553744365,
+ "elapsed_ms": 1456991,
+ "headroom_ms": 43009,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/interface/ipipv6.md",
-  "page_index": 25
+  "file_rel": "cli-reference/compare-versions.md",
+  "page_index": 26
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/interface/ethernet/switch/rule.md",
-  "docs/cli-reference/interface/ethernet/switch/shaper.md",
-  "docs/cli-reference/interface/ethernet/switch/stats.md",
-  "docs/cli-reference/interface/ethernet/switch/trunk.md",
-  "docs/cli-reference/interface/ethernet/switch/unicast-fdb/flush.md",
-  "docs/cli-reference/interface/ethernet/switch/unicast-fdb.md",
-  "docs/cli-reference/interface/ethernet/switch/vlan.md",
-  "docs/cli-reference/interface/ethernet/switch.md",
-  "docs/cli-reference/interface/ethernet.md",
-  "docs/cli-reference/interface/gre.md",
-  "docs/cli-reference/interface/gre6.md",
-  "docs/cli-reference/interface/ethernet/switch/rule/reset-counters.md",
-  "docs/cli-reference/interface/l2tp-client/monitor.md",
-  "docs/cli-reference/interface/l2tp-client.md",
-  "docs/cli-reference/interface/l2tp-ether/monitor.md",
-  "docs/cli-reference/interface/l2tp-ether.md",
-  "docs/cli-reference/interface/l2tp-server/monitor.md",
-  "docs/cli-reference/interface/l2tp-server/server.md",
-  "docs/cli-reference/interface/l2tp-server.md",
-  "docs/cli-reference/interface/list/member.md",
-  "docs/cli-reference/interface/ipip.md",
-  "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/interface/ipipv6.md"
+  "docs/cli-reference/interface/list.md",
+  "docs/cli-reference/interface/lte/apn.md",
+  "docs/cli-reference/interface/lte/at-chat.md",
+  "docs/cli-reference/interface/lte/cell-monitor.md",
+  "docs/cli-reference/interface/lte/esim/activate.md",
+  "docs/cli-reference/interface/lte/esim/deactivate.md",
+  "docs/cli-reference/interface/lte/esim/delete.md",
+  "docs/cli-reference/interface/lte/esim/esim-id.md",
+  "docs/cli-reference/interface/lte/esim/provision.md",
+  "docs/cli-reference/interface/lte/esim/refresh-profile-list.md",
+  "docs/cli-reference/interface/lte/esim/send-notifications.md",
+  "docs/cli-reference/interface/lte/esim/set-nickname.md",
+  "docs/cli-reference/interface/lte/esim.md",
+  "docs/cli-reference/interface/lte/firmware-upgrade.md",
+  "docs/cli-reference/interface/lte/monitor.md",
+  "docs/cli-reference/interface/lte/run-modem-update.md",
+  "docs/cli-reference/interface/lte/scan.md",
+  "docs/cli-reference/interface/lte/settings.md",
+  "docs/cli-reference/interface/lte/show-capabilities.md",
+  "docs/cli-reference/interface/lte.md",
+  "docs/cli-reference/interface/macsec/profile.md",
+  "docs/cli-reference/interface/macsec/monitor.md",
+  "docs/cli-reference/interface/macsec/reset-counters.md",
+  "docs/cli-reference/compare-versions.md"
  ],
- "completed_pages": 25,
+ "completed_pages": 26,
  "pending": {
-  "blocks": 28741,
+  "blocks": 28710,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1616,
-  "units": 29761,
+  "pages": 1593,
+  "units": 29730,
   "bySection": {
    "docs": {
-    "blocks": 14762,
+    "blocks": 14731,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -103,190 +104,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/list.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/apn.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/at-chat.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/cell-monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/activate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/deactivate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/delete.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/esim-id.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/refresh-profile-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/send-notifications.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim/set-nickname.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/esim.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/firmware-upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/run-modem-update.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte/show-capabilities.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/lte.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/macsec/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/macsec/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/macsec/reset-counters.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -13032,26 +12849,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1185,
-  "shard_entries": 33486,
-  "merged_entries": 33160
+  "shard_files": 1191,
+  "shard_entries": 33519,
+  "merged_entries": 33191
  },
  "counts": {
-  "translated": 236,
-  "llm_translated": 3,
-  "tm_reused": 233,
+  "translated": 227,
+  "llm_translated": 4,
+  "tm_reused": 223,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T230739Z-1c2a52",
+  "run_id": "20261217T233601Z-5d8b23",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T23:07:39.169Z",
-  "finished_at": "2026-12-17T23:31:46.200Z",
+  "started_at": "2026-12-17T23:36:01.595Z",
+  "finished_at": "2026-12-18T00:00:10.613Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 263,
-  "tm_merged_entries": 33121
+  "translated": 236,
+  "tm_merged_entries": 33160
  }
 }
