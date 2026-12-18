@@ -1,44 +1,29 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T171540Z-3336bd",
- "started_at": "2026-12-18T17:15:40.007Z",
- "started_ms": 1797614140007,
+ "run_id": "20261218T174702Z-927c84",
+ "started_at": "2026-12-18T17:47:02.194Z",
+ "started_ms": 1797616022194,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797615640007,
- "deadline": "2026-12-18T17:40:40.007Z",
+ "deadline_ms": 1797617522194,
+ "deadline": "2026-12-18T18:12:02.194Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T17:40:14.152Z",
- "stopped_ms": 1797615614152,
- "elapsed_ms": 1474145,
- "headroom_ms": 25855,
+ "finished_at": "2026-12-18T18:11:02.194Z",
+ "stopped_ms": 1797617462194,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
-  "section": "docs",
-  "file_rel": "cli-reference/routing/pimsm/bsr.md",
-  "page_index": 17
+  "section": "docs-7.25",
+  "file_rel": "wireless/abgn/wireless-troubleshooting.md",
+  "page_index": 2
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/routing/ospf/area.md",
-  "docs/cli-reference/routing/ospf/interface-template.md",
-  "docs/cli-reference/routing/ospf/lsa.md",
-  "docs/cli-reference/routing/ospf/neighbor.md",
-  "docs/cli-reference/routing/ospf/static-neighbor.md",
-  "docs/cli-reference/routing/ospf/instance.md",
-  "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/routing/ospf/interface.md",
-  "docs/cli-reference/routing/pimsm/bsr/candidate.md",
-  "docs/cli-reference/routing/pimsm/bsr/rp-candidate.md",
-  "docs/cli-reference/routing/pimsm/instance.md",
-  "docs/cli-reference/routing/pimsm/igmp-interface-template.md",
-  "docs/cli-reference/routing/pimsm/interface-template.md",
-  "docs/cli-reference/routing/pimsm/bsr/rp-set.md",
-  "docs/cli-reference/routing/pimsm/bsr.md"
+  "docs-7.25/wireless/abgn/wireless-troubleshooting.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 2,
  "pending": {
   "blocks": 27839,
   "titles": 661,
@@ -8485,21 +8470,21 @@
   "merged_entries": 34050
  },
  "counts": {
-  "translated": 222,
-  "llm_translated": 8,
-  "tm_reused": 214,
+  "translated": 196,
+  "llm_translated": 0,
+  "tm_reused": 196,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T164507Z-8912d5",
+  "run_id": "20261218T171540Z-3336bd",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T16:45:07.785Z",
-  "finished_at": "2026-12-18T17:09:18.604Z",
+  "started_at": "2026-12-18T17:15:40.007Z",
+  "finished_at": "2026-12-18T17:40:14.152Z",
   "stopped": "budget",
   "limit": "budget-minutes",
   "translated": 222,
-  "tm_merged_entries": 34024
+  "tm_merged_entries": 34050
  }
 }

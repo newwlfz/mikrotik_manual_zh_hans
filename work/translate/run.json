@@ -1,26 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T17:15:40.007Z",
- "finished_at": "2026-12-18T17:44:26.017Z",
+ "started_at": "2026-12-18T17:47:02.194Z",
+ "finished_at": "2026-12-18T18:13:49.536Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 222,
- "translated_blocks": 8,
+ "translated": 196,
+ "translated_blocks": 0,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 8,
- "tm_reused": 214,
- "pages": 17,
- "block_errors": [
-  {
-   "file": "docs/cli-reference/compare-versions.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "import CliCompare from '@site/src/components/CliCompare';"
-  }
- ],
+ "llm_translated": 0,
+ "tm_reused": 196,
+ "pages": 2,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -31,9 +25,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3618,
+  "unchanged": 3632,
   "baselined": 0,
-  "created": 1193,
+  "created": 1179,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -8584,9 +8578,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 13650,
-  "completion": 5245,
-  "calls": 12
+  "prompt": 13704,
+  "completion": 10570,
+  "calls": 3
  },
  "model": "subq-savant-1.4-free",
  "error": null
