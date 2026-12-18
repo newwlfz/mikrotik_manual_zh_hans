@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T04:17:13.897Z",
- "finished_at": "2026-12-18T04:44:23.217Z",
+ "started_at": "2026-12-18T04:46:33.662Z",
+ "finished_at": "2026-12-18T05:14:26.998Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 219,
- "translated_blocks": 3,
+ "translated": 213,
+ "translated_blocks": 2,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 3,
- "tm_reused": 216,
- "pages": 23,
+ "llm_translated": 2,
+ "tm_reused": 211,
+ "pages": 17,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3315,
+  "unchanged": 3335,
   "baselined": 0,
-  "created": 1594,
+  "created": 1574,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28504,
+  "blocks": 28487,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1443,
-  "units": 29524,
+  "pages": 1429,
+  "units": 29507,
   "bySection": {
    "docs": {
-    "blocks": 14525,
+    "blocks": 14508,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,118 +99,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/snooper/flat-snoop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/snooper/snoop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/snooper.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/spectral-scan.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/wds/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/wds.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/wps-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless/wps-push-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireless.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/xfrm.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/advertisers/ad-structures.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/advertisers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/bluetooth/connections/async-data/clear.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -11645,9 +11533,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 18987,
-  "completion": 18919,
-  "calls": 8
+  "prompt": 6961,
+  "completion": 466,
+  "calls": 6
  },
  "model": "subq-savant-1.4-free",
  "error": null
