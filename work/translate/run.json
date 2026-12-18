@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T06:47:11.809Z",
- "finished_at": "2026-12-18T07:15:20.105Z",
+ "started_at": "2026-12-18T07:17:49.574Z",
+ "finished_at": "2026-12-18T07:45:48.913Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 200,
+ "translated": 217,
  "translated_blocks": 0,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
  "llm_translated": 0,
- "tm_reused": 200,
- "pages": 7,
+ "tm_reused": 217,
+ "pages": 17,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3396,
+  "unchanged": 3400,
   "baselined": 0,
-  "created": 1513,
+  "created": 1509,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28436,
+  "blocks": 28415,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1378,
-  "units": 29456,
+  "pages": 1364,
+  "units": 29435,
   "bySection": {
    "docs": {
-    "blocks": 14457,
+    "blocks": 14436,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -100,118 +100,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot/enable.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot/mqtt-traffic/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot/mqtt-traffic.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot/options.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot/servers/defaults.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot/servers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/arp.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/cloud/advanced.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/cloud/back-to-home-file/settings.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/cloud/back-to-home-file.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -11125,9 +11013,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 15812,
-  "completion": 10772,
-  "calls": 5
+  "prompt": 4796,
+  "completion": 253,
+  "calls": 4
  },
  "model": "subq-savant-1.4-free",
  "error": null

@@ -35069,8 +35069,8 @@
    "source_blocks": "417441166b98f86c15bad9a8f7dd82694daaefcd",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "61fca19298acc69c7819eb4191668d45a87a4db140bb9e6a3fa58d3447eb2721",
-   "mdx_checked_sha256": "61fca19298acc69c7819eb4191668d45a87a4db140bb9e6a3fa58d3447eb2721"
+   "overlay_sha256": "f2338a7d20c527bf6c0c07e6ab5bb40518a3ff297671083aa0955028b6312647",
+   "mdx_checked_sha256": "f2338a7d20c527bf6c0c07e6ab5bb40518a3ff297671083aa0955028b6312647"
   },
   "docs/cli-reference/console/inspect.md": {
    "section": "docs",
@@ -40044,7 +40044,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "d46cd7af6ce438633f1a0db52f589ef8662db214cc7a4a600c4563aff6cb5623",
-   "mdx_checked_sha256": "d46cd7af6ce438633f1a0db52f589ef8662db214cc7a4a600c4563aff6cb5623"
+   "mdx_checked_sha256": "d46cd7af6ce438633f1a0db52f589ef8662db214cc7a4a600c4563aff6cb5623",
+   "fence_checked_sha256": "d46cd7af6ce438633f1a0db52f589ef8662db214cc7a4a600c4563aff6cb5623"
   },
   "docs/cli-reference/iot/wiliot/bluetooth-traffic.md": {
    "section": "docs",
@@ -40055,7 +40056,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "9b0dbe1513a2b2e5a3a4418c8bff6a77fd8f19f797e775f94004555c380bed74",
-   "mdx_checked_sha256": "9b0dbe1513a2b2e5a3a4418c8bff6a77fd8f19f797e775f94004555c380bed74"
+   "mdx_checked_sha256": "9b0dbe1513a2b2e5a3a4418c8bff6a77fd8f19f797e775f94004555c380bed74",
+   "fence_checked_sha256": "9b0dbe1513a2b2e5a3a4418c8bff6a77fd8f19f797e775f94004555c380bed74"
   },
   "docs/cli-reference/iot/wiliot/clear.md": {
    "section": "docs",
@@ -40066,7 +40068,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "91cdfc80d866902a5ee031c12759c3a389df910a6e2d153a8b7e7d64e183f7d9",
-   "mdx_checked_sha256": "91cdfc80d866902a5ee031c12759c3a389df910a6e2d153a8b7e7d64e183f7d9"
+   "mdx_checked_sha256": "91cdfc80d866902a5ee031c12759c3a389df910a6e2d153a8b7e7d64e183f7d9",
+   "fence_checked_sha256": "91cdfc80d866902a5ee031c12759c3a389df910a6e2d153a8b7e7d64e183f7d9"
   },
   "docs/cli-reference/iot/wiliot/disable.md": {
    "section": "docs",
@@ -40077,105 +40080,162 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "cc7150bce3eb021b384174aa27a157275f8083714746fa7132c3c44c09406635",
-   "mdx_checked_sha256": "cc7150bce3eb021b384174aa27a157275f8083714746fa7132c3c44c09406635"
+   "mdx_checked_sha256": "cc7150bce3eb021b384174aa27a157275f8083714746fa7132c3c44c09406635",
+   "fence_checked_sha256": "cc7150bce3eb021b384174aa27a157275f8083714746fa7132c3c44c09406635"
   },
   "docs/cli-reference/iot/wiliot/enable.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/wiliot/enable.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/wiliot/enable.md",
    "source_sha256": "2c63a84b997a4b55dc4f3bee7c8250ee421b5527472aa6c5ffdd0af0a3b7b8a1",
-   "source_blocks": "095d20fb40975b8cef7c98e12824f4bfbaa0b935"
+   "source_blocks": "095d20fb40975b8cef7c98e12824f4bfbaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "8b864576611d6ef352f2138bb6066c4f7484cb18095006b7cc2e2d73016a8194",
+   "mdx_checked_sha256": "8b864576611d6ef352f2138bb6066c4f7484cb18095006b7cc2e2d73016a8194"
   },
   "docs/cli-reference/iot/wiliot/mqtt-traffic/clear.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/wiliot/mqtt-traffic/clear.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/wiliot/mqtt-traffic/clear.md",
    "source_sha256": "d8f29dd5a5fa3888d15c899c1f152b7bb804f40eed2ca20c0cd85222a3614142",
-   "source_blocks": "095d20fb099731f3"
+   "source_blocks": "095d20fb099731f3",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "46ee2d42f3592bc444a7bcaa54738bcd4ea29c5eabd2880566adf794469dbf94",
+   "mdx_checked_sha256": "46ee2d42f3592bc444a7bcaa54738bcd4ea29c5eabd2880566adf794469dbf94"
   },
   "docs/cli-reference/iot/wiliot/mqtt-traffic.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/wiliot/mqtt-traffic.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/wiliot/mqtt-traffic.md",
    "source_sha256": "dd5d9b66a89515d078d457c38f23f32dd72801627050eff982d71e65c6d637ae",
-   "source_blocks": "095d20fbdf6b548eef7c98e1fa73fb342ca222aa9fa9cb27baa0b935"
+   "source_blocks": "095d20fbdf6b548eef7c98e1fa73fb342ca222aa9fa9cb27baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "815e9f77037d959e318ee92fae60e2296007df3ce6f6627be7515f2fa4d0fcdf",
+   "mdx_checked_sha256": "815e9f77037d959e318ee92fae60e2296007df3ce6f6627be7515f2fa4d0fcdf"
   },
   "docs/cli-reference/iot/wiliot/options.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/wiliot/options.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/wiliot/options.md",
    "source_sha256": "957f38306e5786af57d3a76e9074896b267a5b404114e3374b765d6dbeaf005f",
-   "source_blocks": "095d20fbf8b0e5e013ec1ecf3cb47064d4530a31baa0b935"
+   "source_blocks": "095d20fbf8b0e5e013ec1ecf3cb47064d4530a31baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "37d47d535b83583e74a02292143862a8ea17cec609d6c1130beb250a4d450bd3",
+   "mdx_checked_sha256": "37d47d535b83583e74a02292143862a8ea17cec609d6c1130beb250a4d450bd3"
   },
   "docs/cli-reference/iot/wiliot/servers/defaults.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/wiliot/servers/defaults.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/wiliot/servers/defaults.md",
    "source_sha256": "a9c0a0e582c13d8618e641dd4cffb242504eed0565e73d609d6fc57cbc6c6f14",
-   "source_blocks": "095d20fbf35c6aeb"
+   "source_blocks": "095d20fbf35c6aeb",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "071b8c65662f9872ad3f94c988c7b49b1780c23c3fcf737572ed192cbbe4c870",
+   "mdx_checked_sha256": "071b8c65662f9872ad3f94c988c7b49b1780c23c3fcf737572ed192cbbe4c870"
   },
   "docs/cli-reference/iot/wiliot/servers.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/wiliot/servers.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/wiliot/servers.md",
    "source_sha256": "6d4d7991aabb1ad1fe753da3d0b84aa803aa0c0872d0e40167f23229545c3c5e",
-   "source_blocks": "095d20fb04a4dc2913ec1ecfdde30638f97f08bc1f5ab6f21e299fd57cf7eec3baa0b935"
+   "source_blocks": "095d20fb04a4dc2913ec1ecfdde30638f97f08bc1f5ab6f21e299fd57cf7eec3baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "dad0d41f5ad230fd053703b02d5d8f1141e6747666fd47e752eb27aca905fa51",
+   "mdx_checked_sha256": "dad0d41f5ad230fd053703b02d5d8f1141e6747666fd47e752eb27aca905fa51"
   },
   "docs/cli-reference/iot/wiliot.md": {
    "section": "docs",
    "source": "docs/cli-reference/iot/wiliot.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/iot/wiliot.md",
    "source_sha256": "f5b47f87b448c6d5ec98b73b2754e32d09a6077012b4944e778b08c7a5415dbc",
-   "source_blocks": "095d20fb0c737fb113ec1ecf0a96b5e0389f588b7f9049d798ed3a009597773f41ffae33e9b71dd70158e7f0baa0b935ef7c98e12824f4bf4714d5faeac16dbd43ce9959baa0b935"
+   "source_blocks": "095d20fb0c737fb113ec1ecf0a96b5e0389f588b7f9049d798ed3a009597773f41ffae33e9b71dd70158e7f0baa0b935ef7c98e12824f4bf4714d5faeac16dbd43ce9959baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "1371a7db9f11626e8a7b695f95ae480d5a49986e201acc0c859b14b7b368178d",
+   "mdx_checked_sha256": "1371a7db9f11626e8a7b695f95ae480d5a49986e201acc0c859b14b7b368178d"
   },
   "docs/cli-reference/ip/address.md": {
    "section": "docs",
    "source": "docs/cli-reference/ip/address.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/ip/address.md",
    "source_sha256": "19a81d577ba0b855f882d2054db2c4296a301a89240671e32b013abdd0dd6c71",
-   "source_blocks": "095d20fb02440d65bd5f257b692fcffd303753d4d3e85b93637e3990baa0b93513ec1ecf54d0941781a8e56050d12ba33f7972e8e900d010baa0b935ef7c98e1a99e4de984eb8692baa0b935"
+   "source_blocks": "095d20fb02440d65bd5f257b692fcffd303753d4d3e85b93637e3990baa0b93513ec1ecf54d0941781a8e56050d12ba33f7972e8e900d010baa0b935ef7c98e1a99e4de984eb8692baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "f9c6b357e3e4c14218b7b510a40c39cb7628789862eacb67a155cf2b441564bc",
+   "mdx_checked_sha256": "f9c6b357e3e4c14218b7b510a40c39cb7628789862eacb67a155cf2b441564bc"
   },
   "docs/cli-reference/ip/arp.md": {
    "section": "docs",
    "source": "docs/cli-reference/ip/arp.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/ip/arp.md",
    "source_sha256": "4d57f9da86d325c3d9412c2170f754f1ab7486645b595f85ad9bae27fc891579",
-   "source_blocks": "095d20fb36958cd9c04cb66b2a40f57abd5f257b1fe2adde7c43b5958705b36b677b6846f4659125d33a5332baa0b93513ec1ecfeaa5a67795bbf88be97a8728777ac013baa0b935ef7c98e188a6dd67d5978e67baa0b935"
+   "source_blocks": "095d20fb36958cd9c04cb66b2a40f57abd5f257b1fe2adde7c43b5958705b36b677b6846f4659125d33a5332baa0b93513ec1ecfeaa5a67795bbf88be97a8728777ac013baa0b935ef7c98e188a6dd67d5978e67baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "71367285fd7ecf18e3fceba9b5e80c1ddfa7cfc8a5c309f02dbe3fd9ee4a9f11",
+   "mdx_checked_sha256": "71367285fd7ecf18e3fceba9b5e80c1ddfa7cfc8a5c309f02dbe3fd9ee4a9f11"
   },
   "docs/cli-reference/ip/cloud/advanced.md": {
    "section": "docs",
    "source": "docs/cli-reference/ip/cloud/advanced.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/ip/cloud/advanced.md",
    "source_sha256": "cc84112967092e139cda76d4176aabf42e9acd74b5cc8043c2af5ba4d21c66ef",
-   "source_blocks": "095d20fbcba5e9e0dd468b3b13ec1ecfea1f4334baa0b935"
+   "source_blocks": "095d20fbcba5e9e0dd468b3b13ec1ecfea1f4334baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "85952f629d0e6c04bc28b002d105772ef9d06bb79eae7260d1eddee4105ee1aa",
+   "mdx_checked_sha256": "85952f629d0e6c04bc28b002d105772ef9d06bb79eae7260d1eddee4105ee1aa"
   },
   "docs/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md": {
    "section": "docs",
    "source": "docs/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md",
    "source_sha256": "e4b2a95db810db04c790cee4bf1ac63a67a0c199fbc252624be0944e01f7ebfb",
-   "source_blocks": "095d20fbd15d999bd8f696c5"
+   "source_blocks": "095d20fbd15d999bd8f696c5",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "d72484a62e565c33f54236dab2bbb2aa4731b5268cab31ae91bb983e3164de9b",
+   "mdx_checked_sha256": "d72484a62e565c33f54236dab2bbb2aa4731b5268cab31ae91bb983e3164de9b"
   },
   "docs/cli-reference/ip/cloud/back-to-home-file/settings.md": {
    "section": "docs",
    "source": "docs/cli-reference/ip/cloud/back-to-home-file/settings.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/ip/cloud/back-to-home-file/settings.md",
    "source_sha256": "5da07cf2b8c7670db4d650a22df4e653907ff3a324364e2d2c04b1c08babf1f4",
-   "source_blocks": "095d20fb1d17f38b38c9a01013ec1ecf002e2318baa0b935ef7c98e1af657eb38c2044bb265008821862f47bc5193b96088b408359f4c5aff74329bc2aa9a83ff012f5cabaa0b935"
+   "source_blocks": "095d20fb1d17f38b38c9a01013ec1ecf002e2318baa0b935ef7c98e1af657eb38c2044bb265008821862f47bc5193b96088b408359f4c5aff74329bc2aa9a83ff012f5cabaa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "24a08fa793ed094afba987b1cf09f8e5d17f2eb5fd2ef6b5c494b75f3ca44ecc",
+   "mdx_checked_sha256": "24a08fa793ed094afba987b1cf09f8e5d17f2eb5fd2ef6b5c494b75f3ca44ecc"
   },
   "docs/cli-reference/ip/cloud/back-to-home-file.md": {
    "section": "docs",
    "source": "docs/cli-reference/ip/cloud/back-to-home-file.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/ip/cloud/back-to-home-file.md",
    "source_sha256": "1a9e5ede8fb5a7d40f29266700866aad81fdff24e43fffde18cee8d4405c2f8a",
-   "source_blocks": "095d20fb24302556f8c963fdbd5f257b182a57d452d6f0afd3e85b93baa0b93513ec1ecf89e5c019428d906123f29064baa0b935ef7c98e1cfbae249a8378bb40b09125525e187e1baa0b935"
+   "source_blocks": "095d20fb24302556f8c963fdbd5f257b182a57d452d6f0afd3e85b93baa0b93513ec1ecf89e5c019428d906123f29064baa0b935ef7c98e1cfbae249a8378bb40b09125525e187e1baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "a1bdb0e7f267f4509dd74cd44854f26c704f54f688c559662832bff8b8d79b64",
+   "mdx_checked_sha256": "a1bdb0e7f267f4509dd74cd44854f26c704f54f688c559662832bff8b8d79b64"
   },
   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md": {
    "section": "docs",
    "source": "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
    "source_sha256": "e346b313cc66dd2b5c942681084dfb015b876ead00620b36c3f75eb4c452bac9",
-   "source_blocks": "095d20fb20149a5dabb7198fef7c98e1db22936ae05ee883baa0b935"
+   "source_blocks": "095d20fb20149a5dabb7198fef7c98e1db22936ae05ee883baa0b935",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "bacfc69d86673cf1fa25980644215b8978827c410bde7935bba809c18a9c4ee4",
+   "mdx_checked_sha256": "bacfc69d86673cf1fa25980644215b8978827c410bde7935bba809c18a9c4ee4"
   },
   "docs/cli-reference/ip/cloud/back-to-home-user.md": {
    "section": "docs",
@@ -50643,5 +50703,5 @@
    "source_blocks": "0de17bbcd39dbf61cb3f91d52c6766fce2ff75aef8c95076c2da5e4338f80dc92523263fb781ef555cbc9b8c722c4d4ca65be6c03e536b98b1caa9bdda3bf031707344600ae44ecdfbb50b65dbb81d7fcf5b70cdb5544b251ab120d2"
   }
  },
- "generated_at": "2026-12-18T07:13:39+00:00"
+ "generated_at": "2026-12-18T07:44:09+00:00"
 }
