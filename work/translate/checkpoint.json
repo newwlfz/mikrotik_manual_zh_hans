@@ -1,55 +1,59 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T101932Z-3d0e5f",
- "started_at": "2026-12-18T10:19:32.961Z",
- "started_ms": 1797589172961,
+ "run_id": "20261218T104946Z-124e4c",
+ "started_at": "2026-12-18T10:49:46.425Z",
+ "started_ms": 1797590986425,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797590672961,
- "deadline": "2026-12-18T10:44:32.961Z",
+ "deadline_ms": 1797592486425,
+ "deadline": "2026-12-18T11:14:46.425Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T10:43:41.201Z",
- "stopped_ms": 1797590621201,
- "elapsed_ms": 1448240,
- "headroom_ms": 51760,
+ "finished_at": "2026-12-18T11:14:00.030Z",
+ "stopped_ms": 1797592440030,
+ "elapsed_ms": 1453605,
+ "headroom_ms": 46395,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/ip/kid-control.md",
-  "page_index": 18
+  "file_rel": "cli-reference/ip/neighbor/lldp.md",
+  "page_index": 22
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/ip/ipsec/key.md",
-  "docs/cli-reference/ip/ipsec/mode-config.md",
-  "docs/cli-reference/ip/ipsec/peer.md",
-  "docs/cli-reference/ip/ipsec/policy/group.md",
-  "docs/cli-reference/ip/ipsec/policy.md",
-  "docs/cli-reference/ip/ipsec/profile.md",
-  "docs/cli-reference/ip/ipsec/proposal.md",
-  "docs/cli-reference/ip/ipsec/settings.md",
-  "docs/cli-reference/ip/ipsec/statistics.md",
-  "docs/cli-reference/ip/kid-control/device.md",
-  "docs/cli-reference/ip/kid-control/device/reset-counters.md",
-  "docs/cli-reference/ip/kid-control/pause.md",
-  "docs/cli-reference/ip/media/settings.md",
-  "docs/cli-reference/ip/kid-control/resume.md",
+  "docs/cli-reference/ip/media.md",
+  "docs/cli-reference/ip/nat-pmp/interfaces.md",
+  "docs/cli-reference/ip/nat-pmp.md",
+  "docs/cli-reference/ip/neighbor/discovery-settings.md",
+  "docs/cli-reference/ip/packing.md",
+  "docs/cli-reference/ip/pool/used.md",
+  "docs/cli-reference/ip/pool.md",
+  "docs/cli-reference/ip/proxy/access/reset-counters-all.md",
+  "docs/cli-reference/ip/proxy/access/reset-counters.md",
+  "docs/cli-reference/ip/proxy/access.md",
+  "docs/cli-reference/ip/proxy/cache/reset-counters-all.md",
+  "docs/cli-reference/ip/proxy/cache/reset-counters.md",
+  "docs/cli-reference/ip/proxy/cache-contents.md",
+  "docs/cli-reference/ip/proxy/cache.md",
+  "docs/cli-reference/ip/proxy/clear-cache.md",
+  "docs/cli-reference/ip/proxy/connections.md",
+  "docs/cli-reference/ip/proxy/direct/reset-counters-all.md",
+  "docs/cli-reference/ip/neighbor.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/ip/kid-control.md"
+  "docs/cli-reference/ip/neighbor/lldp.md"
  ],
- "completed_pages": 18,
+ "completed_pages": 22,
  "pending": {
-  "blocks": 28233,
+  "blocks": 28192,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1268,
-  "units": 29253,
+  "pages": 1249,
+  "units": 29212,
   "bySection": {
    "docs": {
-    "blocks": 14254,
+    "blocks": 14213,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -96,158 +100,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/media.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/nat-pmp/interfaces.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/nat-pmp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/neighbor/discovery-settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/neighbor/lldp.md",
-    "blocks": 5,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/neighbor.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/packing.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/pool/used.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/pool.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/proxy/access/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/proxy/access/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/proxy/access.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/proxy/cache/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/proxy/cache/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/proxy/cache-contents.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/proxy/cache.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/proxy/clear-cache.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/proxy/connections.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/proxy/direct/reset-counters-all.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -10241,26 +10093,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1291,
-  "shard_entries": 34007,
-  "merged_entries": 33664
+  "shard_files": 1297,
+  "shard_entries": 34050,
+  "merged_entries": 33705
  },
  "counts": {
-  "translated": 229,
-  "llm_translated": 5,
-  "tm_reused": 224,
+  "translated": 237,
+  "llm_translated": 4,
+  "tm_reused": 233,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T095049Z-da29f6",
+  "run_id": "20261218T101932Z-3d0e5f",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T09:50:49.740Z",
-  "finished_at": "2026-12-18T10:15:03.768Z",
+  "started_at": "2026-12-18T10:19:32.961Z",
+  "finished_at": "2026-12-18T10:43:41.201Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 240,
-  "tm_merged_entries": 33631
+  "translated": 229,
+  "tm_merged_entries": 33664
  }
 }
