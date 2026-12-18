@@ -1,55 +1,51 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T124921Z-0b2819",
- "started_at": "2026-12-18T12:49:21.665Z",
- "started_ms": 1797598161665,
+ "run_id": "20261218T131943Z-0918cb",
+ "started_at": "2026-12-18T13:19:43.111Z",
+ "started_ms": 1797599983111,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797599661665,
- "deadline": "2026-12-18T13:14:21.665Z",
+ "deadline_ms": 1797601483111,
+ "deadline": "2026-12-18T13:44:43.111Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T13:13:45.811Z",
- "stopped_ms": 1797599625811,
- "elapsed_ms": 1464146,
- "headroom_ms": 35854,
+ "finished_at": "2026-12-18T13:43:56.763Z",
+ "stopped_ms": 1797601436763,
+ "elapsed_ms": 1453652,
+ "headroom_ms": 46348,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 18
+  "page_index": 14
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/ipv6/dhcp-client/option.md",
-  "docs/cli-reference/ipv6/dhcp-client/release.md",
-  "docs/cli-reference/ipv6/dhcp-client/renew.md",
-  "docs/cli-reference/ipv6/dhcp-client.md",
-  "docs/cli-reference/ipv6/dhcp-relay/monitor.md",
-  "docs/cli-reference/ipv6/dhcp-relay/option.md",
-  "docs/cli-reference/ipv6/dhcp-relay/reset-counters.md",
-  "docs/cli-reference/ipv6/dhcp-relay/routes.md",
-  "docs/cli-reference/ipv6/dhcp-relay.md",
-  "docs/cli-reference/ipv6/dhcp-server/binding/make-static.md",
-  "docs/cli-reference/ipv6/dhcp-server/binding/send-reconfigure.md",
-  "docs/cli-reference/ipv6/dhcp-server/binding.md",
-  "docs/cli-reference/ipv6/dhcp-server/option/sets.md",
-  "docs/cli-reference/ipv6/dhcp-server/option.md",
-  "docs/cli-reference/ipv6/dhcp-server.md",
+  "docs/cli-reference/ipv6/firewall/address-list.md",
+  "docs/cli-reference/ipv6/firewall/filter/reset-counters-all.md",
+  "docs/cli-reference/ipv6/firewall/filter/reset-counters.md",
+  "docs/cli-reference/ipv6/firewall/filter.md",
+  "docs/cli-reference/ipv6/firewall/mangle/reset-counters-all.md",
+  "docs/cli-reference/ipv6/firewall/mangle/reset-counters.md",
+  "docs/cli-reference/ipv6/firewall/mangle.md",
+  "docs/cli-reference/ipv6/firewall/nat/reset-counters-all.md",
+  "docs/cli-reference/ipv6/firewall/nat/reset-counters.md",
+  "docs/cli-reference/ipv6/firewall/nat.md",
+  "docs/cli-reference/ipv6/firewall/connection.md",
   "docs/cli-reference/compare-versions.md"
  ],
- "completed_pages": 18,
+ "completed_pages": 14,
  "pending": {
-  "blocks": 28095,
+  "blocks": 28076,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1197,
-  "units": 29115,
+  "pages": 1186,
+  "units": 29096,
   "bySection": {
    "docs": {
-    "blocks": 14116,
+    "blocks": 14097,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -95,94 +91,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/address-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/connection.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/filter/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/filter/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/filter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/mangle/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/mangle/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/mangle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/nat/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/nat/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/nat.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -9673,26 +9581,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1314,
-  "shard_entries": 34151,
-  "merged_entries": 33802
+  "shard_files": 1317,
+  "shard_entries": 34164,
+  "merged_entries": 33815
  },
  "counts": {
-  "translated": 226,
-  "llm_translated": 0,
-  "tm_reused": 226,
+  "translated": 215,
+  "llm_translated": 1,
+  "tm_reused": 214,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T121837Z-5e981e",
+  "run_id": "20261218T124921Z-0b2819",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T12:18:37.884Z",
-  "finished_at": "2026-12-18T12:43:05.169Z",
+  "started_at": "2026-12-18T12:49:21.665Z",
+  "finished_at": "2026-12-18T13:13:45.811Z",
   "stopped": "budget",
   "limit": "budget-minutes",
   "translated": 226,
-  "tm_merged_entries": 33772
+  "tm_merged_entries": 33802
  }
 }

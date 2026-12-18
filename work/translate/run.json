@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T12:49:21.665Z",
- "finished_at": "2026-12-18T13:17:35.536Z",
+ "started_at": "2026-12-18T13:19:43.111Z",
+ "finished_at": "2026-12-18T13:46:24.706Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 226,
- "translated_blocks": 0,
+ "translated": 215,
+ "translated_blocks": 1,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 226,
- "pages": 18,
+ "llm_translated": 1,
+ "tm_reused": 214,
+ "pages": 14,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3468,
+  "unchanged": 3483,
   "baselined": 0,
-  "created": 1343,
+  "created": 1328,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 28095,
+  "blocks": 28076,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1197,
-  "units": 29115,
+  "pages": 1186,
+  "units": 29096,
   "bySection": {
    "docs": {
-    "blocks": 14116,
+    "blocks": 14097,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -198,94 +198,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/address-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/connection.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/filter/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/filter/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/filter.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/mangle/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/mangle/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/mangle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/nat/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/nat/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/firewall/nat.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -9776,9 +9688,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 4796,
-  "completion": 364,
-  "calls": 4
+  "prompt": 16881,
+  "completion": 1022,
+  "calls": 6
  },
  "model": "subq-savant-1.4-free",
  "error": null
