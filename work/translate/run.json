@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T06:18:24.928Z",
- "finished_at": "2026-12-18T06:45:04.806Z",
+ "started_at": "2026-12-18T06:47:11.809Z",
+ "finished_at": "2026-12-18T07:15:20.105Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 214,
+ "translated": 200,
  "translated_blocks": 0,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
  "llm_translated": 0,
- "tm_reused": 214,
- "pages": 21,
+ "tm_reused": 200,
+ "pages": 7,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3378,
+  "unchanged": 3396,
   "baselined": 0,
-  "created": 1531,
+  "created": 1513,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28440,
+  "blocks": 28436,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1382,
-  "units": 29460,
+  "pages": 1378,
+  "units": 29456,
   "bySection": {
    "docs": {
-    "blocks": 14461,
+    "blocks": 14457,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,38 +99,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot/bluetooth-traffic/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot/bluetooth-traffic.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/wiliot/disable.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -11158,7 +11126,7 @@
  "pending_comments": 259,
  "tokens": {
   "prompt": 15812,
-  "completion": 10993,
+  "completion": 10772,
   "calls": 5
  },
  "model": "subq-savant-1.4-free",
