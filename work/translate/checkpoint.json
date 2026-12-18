@@ -1,54 +1,56 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T222000Z-51f2ac",
- "started_at": "2026-12-18T22:20:00.710Z",
- "started_ms": 1797632400710,
+ "run_id": "20261218T225022Z-b21483",
+ "started_at": "2026-12-18T22:50:22.904Z",
+ "started_ms": 1797634222904,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797633900710,
- "deadline": "2026-12-18T22:45:00.710Z",
+ "deadline_ms": 1797635722904,
+ "deadline": "2026-12-18T23:15:22.904Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T22:44:03.814Z",
- "stopped_ms": 1797633843814,
- "elapsed_ms": 1443104,
- "headroom_ms": 56896,
+ "finished_at": "2026-12-18T23:14:47.714Z",
+ "stopped_ms": 1797635687714,
+ "elapsed_ms": 1464810,
+ "headroom_ms": 35190,
  "cursor": {
   "section": "docs",
   "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 17
+  "page_index": 19
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/system/routerboard/usb.md",
-  "docs/cli-reference/system/routerboard/wps-button.md",
-  "docs/cli-reference/system/routerboard.md",
-  "docs/cli-reference/system/rtrace/start.md",
-  "docs/cli-reference/system/rtrace/stop.md",
-  "docs/cli-reference/system/rtrace.md",
-  "docs/cli-reference/system/scheduler.md",
-  "docs/cli-reference/system/script/environment.md",
-  "docs/cli-reference/system/script/job.md",
-  "docs/cli-reference/system/script.md",
-  "docs/cli-reference/system/serial-terminal.md",
-  "docs/cli-reference/system/ssh-exec.md",
-  "docs/cli-reference/system/ssh.md",
-  "docs/cli-reference/system/shutdown.md",
+  "docs/cli-reference/system/sup-output.md",
+  "docs/cli-reference/system/swos/load-config.md",
+  "docs/cli-reference/system/swos/password.md",
+  "docs/cli-reference/system/swos/reset-config.md",
+  "docs/cli-reference/system/swos/save-config.md",
+  "docs/cli-reference/system/swos/upgrade.md",
+  "docs/cli-reference/system/swos.md",
+  "docs/cli-reference/system/telnet.md",
+  "docs/cli-reference/system/ups/beep.md",
+  "docs/cli-reference/system/ups/monitor.md",
+  "docs/cli-reference/system/ups/rtc.md",
+  "docs/cli-reference/system/ups/self-test.md",
+  "docs/cli-reference/system/ups.md",
+  "docs/cli-reference/system/watchdog.md",
+  "docs/cli-reference/task/add.md",
+  "docs/cli-reference/task/next.md",
   "docs/cli-reference/compare-versions.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 19,
  "pending": {
-  "blocks": 27620,
+  "blocks": 27602,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 912,
-  "units": 28640,
+  "pages": 896,
+  "units": 28622,
   "bySection": {
    "docs": {
-    "blocks": 13641,
+    "blocks": 13623,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -94,134 +96,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/sup-output.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/swos/load-config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/swos/password.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/swos/reset-config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/swos/save-config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/swos/upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/swos.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/telnet.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ups/beep.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ups/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ups/rtc.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ups/self-test.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ups.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/watchdog.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/task/add.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/task/next.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -7392,26 +7266,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1401,
-  "shard_entries": 34630,
-  "merged_entries": 34269
+  "shard_files": 1405,
+  "shard_entries": 34648,
+  "merged_entries": 34287
  },
  "counts": {
-  "translated": 215,
-  "llm_translated": 1,
+  "translated": 214,
+  "llm_translated": 0,
   "tm_reused": 214,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T215159Z-1129f5",
+  "run_id": "20261218T222000Z-51f2ac",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T21:51:59.087Z",
-  "finished_at": "2026-12-18T22:16:01.692Z",
+  "started_at": "2026-12-18T22:20:00.710Z",
+  "finished_at": "2026-12-18T22:44:03.814Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 228,
-  "tm_merged_entries": 34250
+  "translated": 215,
+  "tm_merged_entries": 34269
  }
 }
