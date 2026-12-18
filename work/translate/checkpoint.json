@@ -1,59 +1,66 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T212249Z-074368",
- "started_at": "2026-12-18T21:22:49.406Z",
- "started_ms": 1797628969406,
+ "run_id": "20261218T215159Z-1129f5",
+ "started_at": "2026-12-18T21:51:59.087Z",
+ "started_ms": 1797630719087,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797630469406,
- "deadline": "2026-12-18T21:47:49.406Z",
+ "deadline_ms": 1797632219087,
+ "deadline": "2026-12-18T22:16:59.087Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T21:47:07.574Z",
- "stopped_ms": 1797630427574,
- "elapsed_ms": 1458168,
- "headroom_ms": 41832,
+ "finished_at": "2026-12-18T22:16:01.692Z",
+ "stopped_ms": 1797632161692,
+ "elapsed_ms": 1442605,
+ "headroom_ms": 57395,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/system/package/local-update/mirror/force-check.md",
-  "page_index": 22
+  "file_rel": "cli-reference/system/resource/monitor.md",
+  "page_index": 29
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/system/ntp/monitor-peers.md",
-  "docs/cli-reference/system/ntp/server.md",
-  "docs/cli-reference/system/package/apply-changes.md",
-  "docs/cli-reference/system/package/disable.md",
-  "docs/cli-reference/system/package/downgrade.md",
-  "docs/cli-reference/system/package/enable.md",
-  "docs/cli-reference/system/package/local-update/download.md",
-  "docs/cli-reference/system/package/local-update/mirror.md",
-  "docs/cli-reference/system/package/local-update/refresh.md",
-  "docs/cli-reference/system/package/local-update/update-package-source.md",
-  "docs/cli-reference/system/package/local-update.md",
-  "docs/cli-reference/system/package/uninstall.md",
-  "docs/cli-reference/system/package/unschedule.md",
-  "docs/cli-reference/system/package/update/cancel.md",
-  "docs/cli-reference/system/package/update/check-for-updates.md",
-  "docs/cli-reference/system/package/update/download.md",
-  "docs/cli-reference/system/package/update/install.md",
+  "docs/cli-reference/system/package/update.md",
+  "docs/cli-reference/system/package.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/system/package/local-update/download-all.md",
-  "docs/cli-reference/system/package/local-update/mirror/force-check.md"
+  "docs/cli-reference/system/ptp/port.md",
+  "docs/cli-reference/system/reboot.md",
+  "docs/cli-reference/system/regulatory.md",
+  "docs/cli-reference/system/ptp/status.md",
+  "docs/cli-reference/system/ptp.md",
+  "docs/cli-reference/system/resource/cpu.md",
+  "docs/cli-reference/system/reset-configuration.md",
+  "docs/cli-reference/system/ptp/monitor.md",
+  "docs/cli-reference/system/resource/hardware/authorize.md",
+  "docs/cli-reference/system/resource/hardware/power-cycle.md",
+  "docs/cli-reference/system/resource/hardware/power-reset.md",
+  "docs/cli-reference/system/resource/hardware/reset-overcurrent.md",
+  "docs/cli-reference/system/resource/hardware/usb-settings.md",
+  "docs/cli-reference/system/resource/irq/rps.md",
+  "docs/cli-reference/system/resource/hardware/usb-power-reset.md",
+  "docs/cli-reference/system/resource/irq.md",
+  "docs/cli-reference/system/routerboard/mode-button.md",
+  "docs/cli-reference/system/routerboard/reset-button.md",
+  "docs/cli-reference/system/routerboard/settings.md",
+  "docs/cli-reference/system/routerboard/upgrade.md",
+  "docs/cli-reference/system/routerboard/usb/power-reset.md",
+  "docs/cli-reference/system/resource.md",
+  "docs/cli-reference/system/resource/hardware.md",
+  "docs/cli-reference/system/resource/monitor.md"
  ],
- "completed_pages": 22,
+ "completed_pages": 29,
  "pending": {
-  "blocks": 27671,
+  "blocks": 27639,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 952,
-  "units": 28691,
+  "pages": 926,
+  "units": 28659,
   "bySection": {
    "docs": {
-    "blocks": 13692,
+    "blocks": 13660,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,214 +106,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ptp/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ptp/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ptp/status.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ptp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/reboot.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/regulatory.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/reset-configuration.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/cpu.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/hardware/authorize.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/hardware/power-cycle.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/hardware/power-reset.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/hardware/reset-overcurrent.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/hardware/usb-power-reset.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/hardware/usb-settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/hardware.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/irq/rps.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/irq.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/resource.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/routerboard/mode-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/routerboard/reset-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/routerboard/settings.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/routerboard/upgrade.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/routerboard/usb/power-reset.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -7717,26 +7516,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1390,
-  "shard_entries": 34577,
-  "merged_entries": 34218
+  "shard_files": 1396,
+  "shard_entries": 34611,
+  "merged_entries": 34250
  },
  "counts": {
-  "translated": 232,
-  "llm_translated": 2,
-  "tm_reused": 230,
+  "translated": 228,
+  "llm_translated": 17,
+  "tm_reused": 211,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T205205Z-952166",
+  "run_id": "20261218T212249Z-074368",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T20:52:05.615Z",
-  "finished_at": "2026-12-18T21:16:24.027Z",
+  "started_at": "2026-12-18T21:22:49.406Z",
+  "finished_at": "2026-12-18T21:47:07.574Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 221,
-  "tm_merged_entries": 34182
+  "translated": 232,
+  "tm_merged_entries": 34218
  }
 }
