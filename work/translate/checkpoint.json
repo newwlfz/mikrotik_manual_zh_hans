@@ -1,66 +1,62 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261217T230739Z-1c2a52",
- "started_at": "2026-12-17T23:07:39.169Z",
- "started_ms": 1797548859169,
+ "run_id": "20261217T233601Z-5d8b23",
+ "started_at": "2026-12-17T23:36:01.595Z",
+ "started_ms": 1797550561595,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797550359169,
- "deadline": "2026-12-17T23:32:39.169Z",
+ "deadline_ms": 1797552061595,
+ "deadline": "2026-12-18T00:01:01.595Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-17T23:31:46.200Z",
- "stopped_ms": 1797550306200,
- "elapsed_ms": 1447031,
- "headroom_ms": 52969,
+ "finished_at": "2026-12-18T00:00:10.613Z",
+ "stopped_ms": 1797552010613,
+ "elapsed_ms": 1449018,
+ "headroom_ms": 50982,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/interface/ethernet/switch/qos/reset-counters.md",
-  "page_index": 29
+  "file_rel": "cli-reference/interface/ipipv6.md",
+  "page_index": 25
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/interface/ethernet/switch/mac-based-vlan.md",
-  "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md",
-  "docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md",
-  "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md",
-  "docs/cli-reference/interface/ethernet/switch/port/reset-counters.md",
-  "docs/cli-reference/interface/ethernet/switch/port-isolation.md",
-  "docs/cli-reference/interface/ethernet/switch/port-leakage.md",
-  "docs/cli-reference/interface/ethernet/switch/port.md",
-  "docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/map/ip.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/map.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/monitor.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/port.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/profile.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/settings.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/tx-manager.md",
-  "docs/cli-reference/interface/ethernet/switch/qos-group.md",
-  "docs/cli-reference/interface/ethernet/switch/qos.md",
-  "docs/cli-reference/interface/ethernet/switch/reserved-fdb.md",
-  "docs/cli-reference/interface/ethernet/switch/reset-counters.md",
-  "docs/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md",
+  "docs/cli-reference/interface/ethernet/switch/rule.md",
+  "docs/cli-reference/interface/ethernet/switch/shaper.md",
+  "docs/cli-reference/interface/ethernet/switch/stats.md",
+  "docs/cli-reference/interface/ethernet/switch/trunk.md",
+  "docs/cli-reference/interface/ethernet/switch/unicast-fdb/flush.md",
+  "docs/cli-reference/interface/ethernet/switch/unicast-fdb.md",
+  "docs/cli-reference/interface/ethernet/switch/vlan.md",
+  "docs/cli-reference/interface/ethernet/switch.md",
+  "docs/cli-reference/interface/ethernet.md",
+  "docs/cli-reference/interface/gre.md",
+  "docs/cli-reference/interface/gre6.md",
+  "docs/cli-reference/interface/ethernet/switch/rule/reset-counters.md",
+  "docs/cli-reference/interface/l2tp-client/monitor.md",
+  "docs/cli-reference/interface/l2tp-client.md",
+  "docs/cli-reference/interface/l2tp-ether/monitor.md",
+  "docs/cli-reference/interface/l2tp-ether.md",
+  "docs/cli-reference/interface/l2tp-server/monitor.md",
+  "docs/cli-reference/interface/l2tp-server/server.md",
+  "docs/cli-reference/interface/l2tp-server.md",
+  "docs/cli-reference/interface/list/member.md",
+  "docs/cli-reference/interface/ipip.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/interface/ethernet/switch/qos/reset-counters.md"
+  "docs/cli-reference/interface/ipipv6.md"
  ],
- "completed_pages": 29,
+ "completed_pages": 25,
  "pending": {
-  "blocks": 28781,
+  "blocks": 28741,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1638,
-  "units": 29801,
+  "pages": 1616,
+  "units": 29761,
   "bySection": {
    "docs": {
-    "blocks": 14802,
+    "blocks": 14762,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -107,182 +103,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/rule/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/rule.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/shaper.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/stats.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/trunk.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/unicast-fdb/flush.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/unicast-fdb.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch/vlan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet/switch.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ethernet.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/gre.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/gre6.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ipip.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/ipipv6.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-client/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-client.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-ether/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-ether.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-server/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-server/server.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/l2tp-server.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/list/member.md",
-    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -13212,26 +13032,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1179,
-  "shard_entries": 33445,
-  "merged_entries": 33121
+  "shard_files": 1185,
+  "shard_entries": 33486,
+  "merged_entries": 33160
  },
  "counts": {
-  "translated": 263,
-  "llm_translated": 2,
-  "tm_reused": 261,
+  "translated": 236,
+  "llm_translated": 3,
+  "tm_reused": 233,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261217T223841Z-7719a4",
+  "run_id": "20261217T230739Z-1c2a52",
   "locale": "zh-Hans",
-  "started_at": "2026-12-17T22:38:41.337Z",
-  "finished_at": "2026-12-17T23:02:53.350Z",
+  "started_at": "2026-12-17T23:07:39.169Z",
+  "finished_at": "2026-12-17T23:31:46.200Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 219,
-  "tm_merged_entries": 33054
+  "translated": 263,
+  "tm_merged_entries": 33121
  }
 }
