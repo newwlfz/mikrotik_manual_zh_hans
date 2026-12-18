@@ -1,56 +1,55 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T121837Z-5e981e",
- "started_at": "2026-12-18T12:18:37.884Z",
- "started_ms": 1797596317884,
+ "run_id": "20261218T124921Z-0b2819",
+ "started_at": "2026-12-18T12:49:21.665Z",
+ "started_ms": 1797598161665,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797597817884,
- "deadline": "2026-12-18T12:43:37.884Z",
+ "deadline_ms": 1797599661665,
+ "deadline": "2026-12-18T13:14:21.665Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T12:43:05.169Z",
- "stopped_ms": 1797597785169,
- "elapsed_ms": 1467285,
- "headroom_ms": 32715,
+ "finished_at": "2026-12-18T13:13:45.811Z",
+ "stopped_ms": 1797599625811,
+ "elapsed_ms": 1464146,
+ "headroom_ms": 35854,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/ip/traffic-flow/target.md",
-  "page_index": 19
+  "file_rel": "cli-reference/compare-versions.md",
+  "page_index": 18
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/ip/socksify.md",
-  "docs/cli-reference/ip/ssh/import-host-key.md",
-  "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/ip/ssh.md",
-  "docs/cli-reference/ip/tftp/settings.md",
-  "docs/cli-reference/ip/tftp.md",
-  "docs/cli-reference/ip/ssh/regenerate-host-key.md",
-  "docs/cli-reference/ip/traffic-flow/ipfix.md",
-  "docs/cli-reference/ip/traffic-flow/monitor.md",
-  "docs/cli-reference/ip/ssh/known-hosts.md",
-  "docs/cli-reference/ip/upnp/interfaces.md",
-  "docs/cli-reference/ip/upnp.md",
-  "docs/cli-reference/ip/vrf.md",
-  "docs/cli-reference/ipv6/address.md",
-  "docs/cli-reference/ip/ssh/export-host-key.md",
-  "docs/cli-reference/ip/traffic-flow.md",
-  "docs/cli-reference/ip/traffic-flow/target.md"
+  "docs/cli-reference/ipv6/dhcp-client/option.md",
+  "docs/cli-reference/ipv6/dhcp-client/release.md",
+  "docs/cli-reference/ipv6/dhcp-client/renew.md",
+  "docs/cli-reference/ipv6/dhcp-client.md",
+  "docs/cli-reference/ipv6/dhcp-relay/monitor.md",
+  "docs/cli-reference/ipv6/dhcp-relay/option.md",
+  "docs/cli-reference/ipv6/dhcp-relay/reset-counters.md",
+  "docs/cli-reference/ipv6/dhcp-relay/routes.md",
+  "docs/cli-reference/ipv6/dhcp-relay.md",
+  "docs/cli-reference/ipv6/dhcp-server/binding/make-static.md",
+  "docs/cli-reference/ipv6/dhcp-server/binding/send-reconfigure.md",
+  "docs/cli-reference/ipv6/dhcp-server/binding.md",
+  "docs/cli-reference/ipv6/dhcp-server/option/sets.md",
+  "docs/cli-reference/ipv6/dhcp-server/option.md",
+  "docs/cli-reference/ipv6/dhcp-server.md",
+  "docs/cli-reference/compare-versions.md"
  ],
- "completed_pages": 19,
+ "completed_pages": 18,
  "pending": {
-  "blocks": 28125,
+  "blocks": 28095,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1212,
-  "units": 29145,
+  "pages": 1197,
+  "units": 29115,
   "bySection": {
    "docs": {
-    "blocks": 14146,
+    "blocks": 14116,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -97,126 +96,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-client/option.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-client/release.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-client/renew.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-client.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-relay/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-relay/option.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-relay/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-relay/routes.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-relay.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-server/binding/make-static.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-server/binding/send-reconfigure.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-server/binding.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-server/option/sets.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-server/option.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ipv6/dhcp-server.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -9794,26 +9673,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1309,
-  "shard_entries": 34119,
-  "merged_entries": 33772
+  "shard_files": 1314,
+  "shard_entries": 34151,
+  "merged_entries": 33802
  },
  "counts": {
   "translated": 226,
-  "llm_translated": 9,
-  "tm_reused": 217,
+  "llm_translated": 0,
+  "tm_reused": 226,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T114807Z-8d3b7c",
+  "run_id": "20261218T121837Z-5e981e",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T11:48:07.217Z",
-  "finished_at": "2026-12-18T12:12:10.447Z",
+  "started_at": "2026-12-18T12:18:37.884Z",
+  "finished_at": "2026-12-18T12:43:05.169Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 219,
-  "tm_merged_entries": 33742
+  "translated": 226,
+  "tm_merged_entries": 33772
  }
 }
