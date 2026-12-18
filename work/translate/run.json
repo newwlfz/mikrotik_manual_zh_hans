@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T15:46:34.842Z",
- "finished_at": "2026-12-18T16:14:24.136Z",
+ "started_at": "2026-12-18T16:16:29.297Z",
+ "finished_at": "2026-12-18T16:43:05.490Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 220,
- "translated_blocks": 10,
+ "translated": 245,
+ "translated_blocks": 16,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 10,
- "tm_reused": 210,
- "pages": 17,
+ "llm_translated": 16,
+ "tm_reused": 229,
+ "pages": 28,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3565,
+  "unchanged": 3579,
   "baselined": 0,
-  "created": 1246,
+  "created": 1232,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 27940,
+  "blocks": 27891,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1101,
-  "units": 28960,
+  "pages": 1076,
+  "units": 28911,
   "bySection": {
    "docs": {
-    "blocks": 13961,
+    "blocks": 13912,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -198,206 +198,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/connection.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/evpn/esi.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/evpn.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/instance.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session/clear.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session/dump-saved-advertisements.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session/refresh.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session/resend.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session/stop.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/vpls.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/vpn.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/discourse.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/fantasy.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/chain.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/community-ext-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/community-large-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/community-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/filter-wizard.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/num-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/rule.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/select-rule.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/sync.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -9008,9 +8808,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 15698,
-  "completion": 4325,
-  "calls": 14
+  "prompt": 21616,
+  "completion": 12744,
+  "calls": 19
  },
  "model": "subq-savant-1.4-free",
  "error": null

@@ -1,54 +1,65 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T154634Z-de2fe0",
- "started_at": "2026-12-18T15:46:34.842Z",
- "started_ms": 1797608794842,
+ "run_id": "20261218T161629Z-929b93",
+ "started_at": "2026-12-18T16:16:29.297Z",
+ "started_ms": 1797610589297,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797610294842,
- "deadline": "2026-12-18T16:11:34.842Z",
+ "deadline_ms": 1797612089297,
+ "deadline": "2026-12-18T16:41:29.297Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T16:10:39.904Z",
- "stopped_ms": 1797610239904,
- "elapsed_ms": 1445062,
- "headroom_ms": 54938,
+ "finished_at": "2026-12-18T16:40:37.840Z",
+ "stopped_ms": 1797612037840,
+ "elapsed_ms": 1448543,
+ "headroom_ms": 51457,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/routing/bfd/session.md",
-  "page_index": 17
+  "file_rel": "cli-reference/routing/filter/select-rule.md",
+  "page_index": 28
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/quit.md",
-  "docs/cli-reference/radius/incoming/monitor.md",
-  "docs/cli-reference/radius/incoming/reset-counters.md",
-  "docs/cli-reference/queue/type.md",
-  "docs/cli-reference/radius/monitor.md",
-  "docs/cli-reference/radius/reset-counters.md",
-  "docs/cli-reference/redo.md",
-  "docs/cli-reference/root/terminal.md",
-  "docs/cli-reference/routing/bfd/authentication.md",
-  "docs/cli-reference/routing/bfd/configuration.md",
-  "docs/cli-reference/radius/incoming.md",
-  "docs/cli-reference/radius.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/routing/bgp/advertisements.md",
-  "docs/cli-reference/routing/bfd/session.md"
+  "docs/cli-reference/routing/bgp/connection.md",
+  "docs/cli-reference/routing/bgp/session/clear.md",
+  "docs/cli-reference/routing/bgp/instance.md",
+  "docs/cli-reference/routing/bgp/session/refresh.md",
+  "docs/cli-reference/routing/bgp/evpn.md",
+  "docs/cli-reference/routing/bgp/evpn/esi.md",
+  "docs/cli-reference/routing/bgp/session/resend.md",
+  "docs/cli-reference/routing/bgp/session/dump-saved-advertisements.md",
+  "docs/cli-reference/routing/bgp/vpls.md",
+  "docs/cli-reference/routing/bgp/template.md",
+  "docs/cli-reference/routing/bgp/session/stop.md",
+  "docs/cli-reference/routing/discourse.md",
+  "docs/cli-reference/routing/fantasy.md",
+  "docs/cli-reference/routing/filter/chain.md",
+  "docs/cli-reference/routing/filter/community-ext-list.md",
+  "docs/cli-reference/routing/filter/community-large-list.md",
+  "docs/cli-reference/routing/filter/community-list.md",
+  "docs/cli-reference/routing/bgp.md",
+  "docs/cli-reference/routing/filter/filter-wizard.md",
+  "docs/cli-reference/routing/bgp/session.md",
+  "docs/cli-reference/routing/bgp/vpn.md",
+  "docs/cli-reference/routing/filter/sync.md",
+  "docs/cli-reference/routing/filter/num-list.md",
+  "docs/cli-reference/routing/filter/rule.md",
+  "docs/cli-reference/routing/filter/select-rule.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 28,
  "pending": {
-  "blocks": 27940,
+  "blocks": 27891,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1101,
-  "units": 28960,
+  "pages": 1076,
+  "units": 28911,
   "bySection": {
    "docs": {
-    "blocks": 13961,
+    "blocks": 13912,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -94,206 +105,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/connection.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/evpn/esi.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/evpn.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/instance.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session/clear.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session/dump-saved-advertisements.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session/refresh.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session/resend.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session/stop.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/session.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/template.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/vpls.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp/vpn.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/bgp.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/discourse.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/fantasy.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/chain.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/community-ext-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/community-large-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/community-list.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/filter-wizard.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/num-list.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/rule.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/select-rule.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/routing/filter/sync.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -8904,26 +8715,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1344,
-  "shard_entries": 34304,
-  "merged_entries": 33949
+  "shard_files": 1350,
+  "shard_entries": 34355,
+  "merged_entries": 33998
  },
  "counts": {
-  "translated": 220,
-  "llm_translated": 10,
-  "tm_reused": 210,
+  "translated": 245,
+  "llm_translated": 16,
+  "tm_reused": 229,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T151646Z-7ade58",
+  "run_id": "20261218T154634Z-de2fe0",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T15:16:46.398Z",
-  "finished_at": "2026-12-18T15:41:02.158Z",
+  "started_at": "2026-12-18T15:46:34.842Z",
+  "finished_at": "2026-12-18T16:10:39.904Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 210,
-  "tm_merged_entries": 33925
+  "translated": 220,
+  "tm_merged_entries": 33949
  }
 }
