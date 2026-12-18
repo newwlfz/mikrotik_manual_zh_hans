@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T02:19:02.417Z",
- "finished_at": "2026-12-18T02:47:03.775Z",
+ "started_at": "2026-12-18T02:49:19.536Z",
+ "finished_at": "2026-12-18T03:16:43.424Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 217,
- "translated_blocks": 7,
+ "translated": 221,
+ "translated_blocks": 16,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 7,
- "tm_reused": 210,
- "pages": 17,
+ "llm_translated": 16,
+ "tm_reused": 205,
+ "pages": 21,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3241,
+  "unchanged": 3255,
   "baselined": 0,
-  "created": 1668,
+  "created": 1654,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28612,
+  "blocks": 28587,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1523,
-  "units": 29632,
+  "pages": 1505,
+  "units": 29607,
   "bySection": {
    "docs": {
-    "blocks": 14633,
+    "blocks": 14608,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -106,151 +106,7 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/interface/wifi/capsman.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/channel.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/configuration.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/interface/wifi/dashboard/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/dashboard/show-clients.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/dashboard/show-logs.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/dashboard/show.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/datapath.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/devel.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/easymesh/bss.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/easymesh/dpp-trigger.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/easymesh/sta.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/easymesh/topology.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/easymesh/wps-push-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/easymesh.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/flat-snoop.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/frequency-scan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/interworking.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/liberate.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -12285,9 +12141,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 12523,
-  "completion": 5502,
-  "calls": 11
+  "prompt": 25068,
+  "completion": 10378,
+  "calls": 23
  },
  "model": "subq-savant-1.4-free",
  "error": null
