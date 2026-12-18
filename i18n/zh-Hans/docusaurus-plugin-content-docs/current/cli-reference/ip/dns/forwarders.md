@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ip/dns/forwarders"
 sidebar_position: 3
 title: "forwarders"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/forwarders
-captured_at: '2026-12-18T07:19:11.582Z'
-translated_at: "2026-12-18T08:49:42.565Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## ip/dns/forwarders 
 **类型：** 目录
 
-用于静态 `FWD` 条目的上游服务器命名组：将 [`/ip/dns/static`](/docs/cli-reference/ip/dns/static) 中条目的 `forward-to` 设置为转发器名称。每个查询在 `dns-servers` 和 `doh-servers` 中依次选择下一台服务器（轮询）。无响应的服务器不会被跳过：分配给它的查询在 `query-total-timeout` 后会以 SERVFAIL 失败，因此仅列出可正常工作的服务器。示例请参阅 [DNS](/docs/network-management)。
+用于静态 `FWD` 条目的上游服务器命名组：将 [`/ip/dns/static`](./static.md) 中条目的 `forward-to` 设置为转发器名称。每个查询在 `dns-servers` 和 `doh-servers` 中依次选择下一台服务器（轮询）。无响应的服务器不会被跳过：分配给它的查询在 `query-total-timeout` 后会以 SERVFAIL 失败，因此仅列出可正常工作的服务器。示例请参阅 [DNS](/docs/network-management)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The forwarder is disabled.</ArgTableRow>

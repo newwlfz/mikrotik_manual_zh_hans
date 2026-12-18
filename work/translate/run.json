@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T09:20:22.141Z",
- "finished_at": "2026-12-18T09:48:18.357Z",
+ "started_at": "2026-12-18T09:50:49.740Z",
+ "finished_at": "2026-12-18T10:17:31.475Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 220,
- "translated_blocks": 6,
+ "translated": 240,
+ "translated_blocks": 13,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 6,
- "tm_reused": 214,
- "pages": 17,
+ "llm_translated": 13,
+ "tm_reused": 227,
+ "pages": 27,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,17 +31,17 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3361,
+  "unchanged": 2843,
   "baselined": 0,
-  "created": 1451,
+  "created": 1437,
   "preserved": 0,
-  "stale": 97,
-  "rebuilt": 0,
-  "blocked": 97,
+  "stale": 629,
+  "rebuilt": 531,
+  "blocked": 98,
   "dirty": true,
-  "tmHits": 0,
-  "reusedOverlay": 0,
-  "pendingBlocks": 0,
+  "tmHits": 3726,
+  "reusedOverlay": 16,
+  "pendingBlocks": 45,
   "blocked_pages": [
    "docs/cli-reference/app/network.md",
    "docs/cli-reference/app/remove.md",
@@ -80,6 +80,7 @@
    "docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md",
    "docs/cli-reference/interface/ethernet/switch/host.md",
    "docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md",
+   "docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md",
    "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md",
    "docs/cli-reference/interface/ethernet/switch/l3hw-settings/monitor.md",
    "docs/cli-reference/interface/ethernet/switch/l3hw-settings.md",
@@ -143,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 28308,
+  "blocks": 28266,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1306,
-  "units": 29328,
+  "pages": 1283,
+  "units": 29286,
   "bySection": {
    "docs": {
-    "blocks": 14329,
+    "blocks": 14287,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -197,190 +198,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/reset-html.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/service-port.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/setup.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/user/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/user/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/user.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/walled-garden/ip.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/walled-garden/reset-counters-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/walled-garden/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot/walled-garden.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/hotspot.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/active-peers/kill-connections.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/active-peers.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/identity.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/installed-sa/flush.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/installed-sa.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/key/psk/generate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/key/psk.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/key/rsa/export-pub-key.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/key/rsa/generate-key.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/key/rsa/import.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/ipsec/key/rsa.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -3333,7 +3150,7 @@
    {
     "section": "docs",
     "path": "cli-reference/system/shutdown.md",
-    "blocks": 1,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -10647,9 +10464,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 11155,
-  "completion": 1819,
-  "calls": 10
+  "prompt": 18962,
+  "completion": 5881,
+  "calls": 17
  },
  "model": "subq-savant-1.4-free",
  "error": null

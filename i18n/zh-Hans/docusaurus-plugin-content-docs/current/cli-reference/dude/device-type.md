@@ -3,7 +3,10 @@ sidebar_key: "cli-reference/dude/device-type"
 sidebar_position: 2
 title: "device-type"
 source: https://manual.mikrotik.com/docs/cli-reference/dude/device-type
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T09:50:48.986Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 ---
 
 -----------

@@ -8,7 +8,10 @@ tags:
   - 'aaa'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T09:50:48.986Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 ---
 
 RouterOS 的所有 PPP 服务器（[PPPoE](/docs/virtual-private-networks/pppoe)、[L2TP](/docs/virtual-private-networks/l2tp)、[SSTP](/docs/virtual-private-networks/sstp)、[OpenVPN](/docs/virtual-private-networks/openvpn)、[PPTP](/docs/virtual-private-networks/pptp)）共用一个用户数据库：

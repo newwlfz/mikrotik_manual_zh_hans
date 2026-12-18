@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ip/dns/cache/all"
 sidebar_position: 1
 title: "all"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns/cache/all
-captured_at: '2026-12-18T07:19:11.582Z'
-translated_at: "2026-12-18T08:18:56.947Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------
@@ -18,7 +14,7 @@ translation_source: "tm"
 DNS 缓存中的所有记录，包括路由器为静态条目创建的 PTR 记录，以及解析器内部保留的记录。概述请参阅 [DNS](/docs/network-management)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="S" typ="static">The record comes from a static entry in [`/ip/dns/static`](/docs/cli-reference/ip/dns/static), for example the PTR record made for a static `A` or `AAAA` entry.</ArgTableRow>
+<ArgTableRow arg="S" typ="static">The record comes from a static entry in [`/ip/dns/static`](../static.md), for example the PTR record made for a static `A` or `AAAA` entry.</ArgTableRow>
 <ArgTableRow arg="N" typ="negative">A cached negative answer: the name or the record type does not exist.</ArgTableRow>
 </ArgTable>
 

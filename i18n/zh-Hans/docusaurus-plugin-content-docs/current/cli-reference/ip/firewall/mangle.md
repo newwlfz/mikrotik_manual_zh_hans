@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/firewall/mangle"
 title: "mangle"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/mangle
-captured_at: '2026-12-18T07:19:11.582Z'
-translated_at: "2026-12-18T09:20:21.021Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------
@@ -53,7 +49,7 @@ Action to take if a packet is matched by the rule:
 <ArgTableRow arg="new-dscp" typ="enum (from-priority-to-high-3-bits | from-priority) { from-priority-to-high-3-bits:254, from-priority:255 }">Sets the new DSCP value.</ArgTableRow>
 <ArgTableRow arg="new-priority" typ="alt { new-priority: enum (from-dscp | from-ingress | from-dscp-high-3-bits) { from-dscp:65536, from-ingress:65537, from-dscp-high-3-bits:65538 }
 , new-priority: num [0 .. 63]
- }">Sets a new priority for a packet. This can be the VLAN, WMM, DSCP or MPLS EXP priority [Read more](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority). This property can also be used to set an internal priority.</ArgTableRow>
+ }">Sets a new priority for a packet. This can be the VLAN, WMM, DSCP or MPLS EXP priority [Read more](../../../bridging-and-switching/user-guides/wmm-and-vlan-priority.md). This property can also be used to set an internal priority.</ArgTableRow>
 <ArgTableRow arg="new-ttl" typ="super { mode: enum (set | increment | decrement) { set:0, increment:1, decrement:2 }
 , [value] :num [0 .. 255]
  }">Sets the new TTL value.</ArgTableRow>

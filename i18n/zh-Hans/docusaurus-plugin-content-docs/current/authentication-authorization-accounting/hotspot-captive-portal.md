@@ -7,7 +7,10 @@ tags:
   - 'firewall'
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T09:50:48.986Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 sidebar_label: "HotSpot - 强制门户"
 ---
 
@@ -498,4 +501,4 @@ Flags: D - DYNAMIC
 ## 阅读更多 {#read-more}
 
 - [HotSpot 定制](./hotspot-captive-portal/hotspot-customisation.md)：你自己的登录页面。
-- CLI 参考：[`/ip/hotspot`](/docs/cli-reference/ip/hotspot)、[`/ip/hotspot/profile`](/docs/authentication-authorization-accounting/docs/cli-reference/ip/hotspot/profile)、[`/ip/hotspot/user`](./user.md)、[`/ip/hotspot/user/profile`](/docs/cli-reference/ip/hotspot/user/profile)、[`/ip/hotspot/active`](/docs/cli-reference/ip/hotspot/active)、[`/ip/hotspot/host`](/docs/cli-reference/ip/hotspot/host)、[`/ip/hotspot/walled-garden`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/walled-garden/ip`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/ip-binding`](/docs/cli-reference/ip/hotspot/ip-binding)、[`/ip/hotspot/cookie`](/docs/cli-reference/ip/hotspot/cookie)、[`/ip/hotspot/setup`](/docs/cli-reference/ip/hotspot/setup)。
+- CLI 参考：[`/ip/hotspot`](/docs/cli-reference/ip/hotspot)、[`/ip/hotspot/profile`](/docs/authentication-authorization-accounting/docs/cli-reference/ip/hotspot/profile)、[`/ip/hotspot/user`](./user.md)、[`/ip/hotspot/user/profile`](/docs/cli-reference/ip/hotspot/user/profile)、[`/ip/hotspot/active`](../cli-reference/ip/hotspot/active.md)、[`/ip/hotspot/host`](../cli-reference/ip/hotspot/host.md)、[`/ip/hotspot/walled-garden`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/walled-garden/ip`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/ip-binding`](../cli-reference/ip/hotspot/ip-binding.md)、[`/ip/hotspot/cookie`](../cli-reference/ip/hotspot/cookie.md)、[`/ip/hotspot/setup`](/docs/cli-reference/ip/hotspot/setup)。

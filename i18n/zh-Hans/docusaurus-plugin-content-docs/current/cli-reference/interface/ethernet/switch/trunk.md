@@ -3,7 +3,10 @@ sidebar_key: "cli-reference/interface/ethernet/switch/trunk"
 sidebar_position: 25
 title: "trunk"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/trunk
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T09:50:48.986Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 ---
 
 -----------

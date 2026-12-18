@@ -6,7 +6,10 @@ description: "配置 VXLAN 接口和静态 VTEP，在 IPv4 或 IPv6 上桥接二
 tags:
   - 'vxlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/vxlan
-captured_at: '2026-12-18T07:19:11.582Z'
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T09:50:48.986Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
 ---
 
 VXLAN（Virtual eXtensible Local Area Network）通过路由式 IP 网络承载二层帧。它使用 UDP 和 24 位 VXLAN Network Identifier（VNI）来区分覆盖网络。更大的标识符空间解决了 IEEE 802.1Q 的 4096 个 VLAN 限制。[RFC 7348](https://www.rfc-editor.org/rfc/rfc7348) 定义了该协议。

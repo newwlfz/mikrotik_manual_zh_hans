@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/ip/dns"
 title: "dns"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/dns
-captured_at: '2026-12-18T07:19:11.582Z'
-translated_at: "2026-12-18T08:49:42.565Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## ip/dns
 **类型：** 设置目录
 
-DNS 解析器和缓存的设置。路由器使用它们进行自身查询，并在启用 `allow-remote-requests=yes` 时响应客户端的 DNS 查询。该菜单的更改立即生效；此时到达的查询可能无响应，客户端将重新发送。缓存得以保留。概述和示例请参阅 [DNS](/docs/cli-reference/ip/dns)。
+DNS 解析器和缓存的设置。路由器使用它们进行自身查询，并在启用 `allow-remote-requests=yes` 时响应客户端的 DNS 查询。该菜单的更改立即生效；此时到达的查询可能无响应，客户端将重新发送。缓存得以保留。概述和示例请参阅 [DNS](./dns.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="servers" typ="multi { servers: address (flags=46v)

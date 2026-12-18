@@ -1,0 +1,50 @@
+---
+sidebar_key: "cli-reference/ip/hotspot/walled-garden/ip"
+sidebar_position: 1
+title: "ip"
+source: https://manual.mikrotik.com/docs/cli-reference/ip/hotspot/walled-garden/ip
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-18T09:50:48.986Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## ip/hotspot/walled-garden/ip 
+**类型：** 目录
+
+`/ip/hotspot/walled-garden/ip` 菜单按地址、协议和端口列出设备在登录前可发送的数据包。每条规则都会作为动态规则添加到防火墙中。请参阅 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 指南。
+
+<ArgTable c1="Flag" c2="Name" c3="Description">
+<ArgTableRow arg="X" typ="disabled">The rule is disabled.</ArgTableRow>
+<ArgTableRow arg="I" typ="invalid">The rule is invalid.</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="server" typ="super { !
+, server: enum
+ }">HotSpot server to which the rule applies.</ArgTableRow>
+<ArgTableRow arg="src-address" typ="super { !
+, range: ipRange
+ }">IP address of the client.</ArgTableRow>
+<ArgTableRow arg="dst-address" typ="super { !
+, range: ipRange
+ }">Destination IP address.</ArgTableRow>
+<ArgTableRow arg="dst-host" typ="string">Destination host name. The router adds a dynamic rule with the address that the name resolves to.</ArgTableRow>
+<ArgTableRow arg="protocol" typ="super { !
+, protocol: enum ()
+ }">IP protocol.</ArgTableRow>
+<ArgTableRow arg="dst-port" typ="super { !
+, min: num [0 .. 65535]
+, [max] -num [0 .. 65535]
+ }">Destination port or port range.</ArgTableRow>
+<ArgTableRow arg="src-address-list" typ="super { !
+, address-list: enum
+ }">Firewall address list with the client addresses.</ArgTableRow>
+<ArgTableRow arg="dst-address-list" typ="super { !
+, address-list: enum
+ }">Firewall address list with the destination addresses.</ArgTableRow>
+<ArgTableRow arg="action" typ="enum (accept | drop | reject) { accept:0, drop:10, reject:11 }">`accept` - the packet passes without login. `drop` - the packet is dropped. `reject` - the packet is dropped and an ICMP message is sent to the client.</ArgTableRow>
+</ArgTable>

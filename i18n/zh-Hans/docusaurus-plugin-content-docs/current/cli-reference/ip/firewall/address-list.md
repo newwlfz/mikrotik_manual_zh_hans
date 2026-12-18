@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/ip/firewall/address-list"
 sidebar_position: 1
 title: "address-list"
 source: https://manual.mikrotik.com/docs/cli-reference/ip/firewall/address-list
-captured_at: '2026-12-18T07:19:11.582Z'
-translated_at: "2026-12-18T08:49:42.565Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## ip/firewall/address-list 
 **类型：** 目录
 
-防火墙地址列表是 IPv4 地址、前缀和范围的命名集合，filter、NAT、Mangle 和 raw 规则通过 `src-address-list` 和 `dst-address-list` 与之匹配。在此添加条目，也可使用 `add-src-to-address-list` 和 `add-dst-to-address-list` 规则动作添加，或从列表中的 DNS 名称添加。这些动作将数据包传递到下一条规则。IPv6 地址位于 [`/ipv6/firewall/address-list`](/docs/cli-reference/ip/firewall/address-list) 中。参阅 [地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)。
+防火墙地址列表是 IPv4 地址、前缀和范围的命名集合，filter、NAT、Mangle 和 raw 规则通过 `src-address-list` 和 `dst-address-list` 与之匹配。在此添加条目，也可使用 `add-src-to-address-list` 和 `add-dst-to-address-list` 规则动作添加，或从列表中的 DNS 名称添加。这些动作将数据包传递到下一条规则。IPv6 地址位于 [`/ipv6/firewall/address-list`](./address-list.md) 中。参阅 [地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled: the entry stays in the list but does not match.</ArgTableRow>
