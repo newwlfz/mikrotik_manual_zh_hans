@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T20:52:05.615Z",
- "finished_at": "2026-12-18T21:20:24.664Z",
+ "started_at": "2026-12-18T21:22:49.406Z",
+ "finished_at": "2026-12-18T21:50:07.863Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 221,
- "translated_blocks": 0,
+ "translated": 232,
+ "translated_blocks": 2,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 221,
- "pages": 17,
+ "llm_translated": 2,
+ "tm_reused": 230,
+ "pages": 22,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3695,
+  "unchanged": 3709,
   "baselined": 0,
-  "created": 1116,
+  "created": 1102,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 27707,
+  "blocks": 27671,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 971,
-  "units": 28727,
+  "pages": 952,
+  "units": 28691,
   "bySection": {
    "docs": {
-    "blocks": 13728,
+    "blocks": 13692,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -199,158 +199,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ntp/monitor-peers.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ntp/server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/apply-changes.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/disable.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/downgrade.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/enable.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/download-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/download.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/mirror/force-check.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/mirror.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/refresh.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/update-package-source.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/uninstall.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/unschedule.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/update/cancel.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/update/check-for-updates.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/update/download.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/update/install.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -7968,9 +7816,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 4796,
-  "completion": 354,
-  "calls": 4
+  "prompt": 6890,
+  "completion": 1272,
+  "calls": 6
  },
  "model": "subq-savant-1.4-free",
  "error": null

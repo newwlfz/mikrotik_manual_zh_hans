@@ -1,54 +1,59 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T205205Z-952166",
- "started_at": "2026-12-18T20:52:05.615Z",
- "started_ms": 1797627125615,
+ "run_id": "20261218T212249Z-074368",
+ "started_at": "2026-12-18T21:22:49.406Z",
+ "started_ms": 1797628969406,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797628625615,
- "deadline": "2026-12-18T21:17:05.615Z",
+ "deadline_ms": 1797630469406,
+ "deadline": "2026-12-18T21:47:49.406Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T21:16:24.027Z",
- "stopped_ms": 1797628584027,
- "elapsed_ms": 1458412,
- "headroom_ms": 41588,
+ "finished_at": "2026-12-18T21:47:07.574Z",
+ "stopped_ms": 1797630427574,
+ "elapsed_ms": 1458168,
+ "headroom_ms": 41832,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/compare-versions.md",
-  "page_index": 17
+  "file_rel": "cli-reference/system/package/local-update/mirror/force-check.md",
+  "page_index": 22
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/system/leds/settings.md",
-  "docs/cli-reference/system/leds.md",
-  "docs/cli-reference/system/license/generate-new-id.md",
-  "docs/cli-reference/system/license/output.md",
-  "docs/cli-reference/system/license/renew.md",
-  "docs/cli-reference/system/license.md",
-  "docs/cli-reference/system/logging/action/clear.md",
-  "docs/cli-reference/system/logging/action.md",
-  "docs/cli-reference/system/logging.md",
-  "docs/cli-reference/system/note.md",
-  "docs/cli-reference/system/ntp/client/reset-freq-drift.md",
-  "docs/cli-reference/system/ntp/client/servers.md",
-  "docs/cli-reference/system/ntp/client.md",
-  "docs/cli-reference/system/ntp/key.md",
-  "docs/cli-reference/compare-versions.md"
+  "docs/cli-reference/system/ntp/monitor-peers.md",
+  "docs/cli-reference/system/ntp/server.md",
+  "docs/cli-reference/system/package/apply-changes.md",
+  "docs/cli-reference/system/package/disable.md",
+  "docs/cli-reference/system/package/downgrade.md",
+  "docs/cli-reference/system/package/enable.md",
+  "docs/cli-reference/system/package/local-update/download.md",
+  "docs/cli-reference/system/package/local-update/mirror.md",
+  "docs/cli-reference/system/package/local-update/refresh.md",
+  "docs/cli-reference/system/package/local-update/update-package-source.md",
+  "docs/cli-reference/system/package/local-update.md",
+  "docs/cli-reference/system/package/uninstall.md",
+  "docs/cli-reference/system/package/unschedule.md",
+  "docs/cli-reference/system/package/update/cancel.md",
+  "docs/cli-reference/system/package/update/check-for-updates.md",
+  "docs/cli-reference/system/package/update/download.md",
+  "docs/cli-reference/system/package/update/install.md",
+  "docs/cli-reference/compare-versions.md",
+  "docs/cli-reference/system/package/local-update/download-all.md",
+  "docs/cli-reference/system/package/local-update/mirror/force-check.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 22,
  "pending": {
-  "blocks": 27707,
+  "blocks": 27671,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 971,
-  "units": 28727,
+  "pages": 952,
+  "units": 28691,
   "bySection": {
    "docs": {
-    "blocks": 13728,
+    "blocks": 13692,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -95,158 +100,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ntp/monitor-peers.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/ntp/server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/apply-changes.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/disable.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/downgrade.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/enable.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/download-all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/download.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/mirror/force-check.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/mirror.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/refresh.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update/update-package-source.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/local-update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/uninstall.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/unschedule.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/update/cancel.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/update/check-for-updates.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/update/download.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/system/package/update/install.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -7864,26 +7717,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1384,
-  "shard_entries": 34539,
-  "merged_entries": 34182
+  "shard_files": 1390,
+  "shard_entries": 34577,
+  "merged_entries": 34218
  },
  "counts": {
-  "translated": 221,
-  "llm_translated": 0,
-  "tm_reused": 221,
+  "translated": 232,
+  "llm_translated": 2,
+  "tm_reused": 230,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T202120Z-842a0b",
+  "run_id": "20261218T205205Z-952166",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T20:21:20.301Z",
-  "finished_at": "2026-12-18T20:45:39.521Z",
+  "started_at": "2026-12-18T20:52:05.615Z",
+  "finished_at": "2026-12-18T21:16:24.027Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 220,
-  "tm_merged_entries": 34157
+  "translated": 221,
+  "tm_merged_entries": 34182
  }
 }
