@@ -1,23 +1,23 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T07:48:24.420Z",
- "finished_at": "2026-12-18T08:16:32.635Z",
+ "started_at": "2026-12-18T08:18:58.036Z",
+ "finished_at": "2026-12-18T08:47:08.951Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 224,
- "translated_blocks": 0,
+ "translated": 226,
+ "translated_blocks": 1,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 224,
- "pages": 17,
+ "llm_translated": 1,
+ "tm_reused": 225,
+ "pages": 18,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
-   "reason": "model-kept-english-after-retry",
+   "reason": "echo",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   }
  ],
@@ -31,17 +31,17 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 2843,
+  "unchanged": 3331,
   "baselined": 0,
-  "created": 1495,
+  "created": 1481,
   "preserved": 0,
-  "stale": 571,
-  "rebuilt": 474,
+  "stale": 97,
+  "rebuilt": 0,
   "blocked": 97,
   "dirty": true,
-  "tmHits": 3624,
-  "reusedOverlay": 5,
-  "pendingBlocks": 44,
+  "tmHits": 0,
+  "reusedOverlay": 0,
+  "pendingBlocks": 0,
   "blocked_pages": [
    "docs/cli-reference/app/network.md",
    "docs/cli-reference/app/remove.md",
@@ -143,15 +143,15 @@
   ]
  },
  "pending": {
-  "blocks": 28387,
+  "blocks": 28357,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1350,
-  "units": 29407,
+  "pages": 1335,
+  "units": 29377,
   "bySection": {
    "docs": {
-    "blocks": 14408,
+    "blocks": 14378,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -198,126 +198,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-server/lease/make-static.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-server/lease/send-reconfigure.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-server/lease.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-server/matcher.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-server/network.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-server/option/sets.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-server/option.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-server/setup.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dhcp-server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns/adlist/pause.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns/adlist/reload.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns/adlist.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns/cache/all.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns/cache/flush.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ip/dns/cache.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -10999,9 +10879,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 4796,
-  "completion": 313,
-  "calls": 4
+  "prompt": 6293,
+  "completion": 1561,
+  "calls": 5
  },
  "model": "subq-savant-1.4-free",
  "error": null
