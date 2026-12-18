@@ -1,58 +1,67 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T024919Z-f06dc6",
- "started_at": "2026-12-18T02:49:19.536Z",
- "started_ms": 1797562159536,
+ "run_id": "20261218T031835Z-35a0e5",
+ "started_at": "2026-12-18T03:18:35.076Z",
+ "started_ms": 1797563915076,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797563659536,
- "deadline": "2026-12-18T03:14:19.536Z",
+ "deadline_ms": 1797565415076,
+ "deadline": "2026-12-18T03:43:35.076Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T03:13:32.851Z",
- "stopped_ms": 1797563612851,
- "elapsed_ms": 1453315,
- "headroom_ms": 46685,
+ "finished_at": "2026-12-18T03:42:35.936Z",
+ "stopped_ms": 1797565355936,
+ "elapsed_ms": 1440860,
+ "headroom_ms": 59140,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/interface/wifi/easymesh/dpp-trigger.md",
-  "page_index": 21
+  "file_rel": "cli-reference/interface/wifi/wps-client.md",
+  "page_index": 30
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/interface/wifi/channel.md",
-  "docs/cli-reference/interface/wifi/capsman.md",
-  "docs/cli-reference/interface/wifi/configuration.md",
-  "docs/cli-reference/interface/wifi/dashboard/show-clients.md",
+  "docs/cli-reference/interface/wifi/monitor.md",
+  "docs/cli-reference/interface/wifi/meshpoint-paths.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/interface/wifi/dashboard/show-logs.md",
-  "docs/cli-reference/interface/wifi/devel.md",
-  "docs/cli-reference/interface/wifi/datapath.md",
-  "docs/cli-reference/interface/wifi/dashboard/show.md",
-  "docs/cli-reference/interface/wifi/easymesh/bss.md",
-  "docs/cli-reference/interface/wifi/easymesh/sta.md",
-  "docs/cli-reference/interface/wifi/easymesh/topology.md",
-  "docs/cli-reference/interface/wifi/easymesh/wps-push-button.md",
-  "docs/cli-reference/interface/wifi/easymesh.md",
-  "docs/cli-reference/interface/wifi/frequency-scan.md",
-  "docs/cli-reference/interface/wifi/liberate.md",
-  "docs/cli-reference/interface/wifi/interworking.md",
-  "docs/cli-reference/interface/wifi/flat-snoop.md",
-  "docs/cli-reference/interface/wifi/easymesh/dpp-trigger.md"
+  "docs/cli-reference/interface/wifi/network/radio.md",
+  "docs/cli-reference/interface/wifi/radio/provision.md",
+  "docs/cli-reference/interface/wifi/radio/reg-info.md",
+  "docs/cli-reference/interface/wifi/dashboard/settings.md",
+  "docs/cli-reference/interface/wifi/provisioning.md",
+  "docs/cli-reference/interface/wifi/network.md",
+  "docs/cli-reference/interface/wifi/reset-mac-address.md",
+  "docs/cli-reference/interface/wifi/roam.md",
+  "docs/cli-reference/interface/wifi/registration-table.md",
+  "docs/cli-reference/interface/wifi/radio.md",
+  "docs/cli-reference/interface/wifi/radio/settings.md",
+  "docs/cli-reference/interface/wifi/scan.md",
+  "docs/cli-reference/interface/wifi/security.md",
+  "docs/cli-reference/interface/wifi/steering/neighbor-group.md",
+  "docs/cli-reference/interface/wifi/security/multi-passphrase.md",
+  "docs/cli-reference/interface/wifi/trigger-radar.md",
+  "docs/cli-reference/interface/wifi/sniffer.md",
+  "docs/cli-reference/interface/wifi/wps-push-button.md",
+  "docs/cli-reference/interface/wifi/steering.md",
+  "docs/cli-reference/interface/wireguard/peers/show-client-config.md",
+  "docs/cli-reference/interface/wireguard/peers.md",
+  "docs/cli-reference/interface/wireguard/wg-export.md",
+  "docs/cli-reference/interface/wifi/spectral-scan.md",
+  "docs/cli-reference/interface/wifi.md",
+  "docs/cli-reference/interface/wifi/wps-client.md"
  ],
- "completed_pages": 21,
+ "completed_pages": 30,
  "pending": {
-  "blocks": 28587,
+  "blocks": 28545,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1505,
-  "units": 29607,
+  "pages": 1478,
+  "units": 29565,
   "bySection": {
    "docs": {
-    "blocks": 14608,
+    "blocks": 14566,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,222 +108,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/dashboard/settings.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/meshpoint-paths.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/network/radio.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/network.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/provisioning.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/radio/provision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/radio/reg-info.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/radio/settings.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/radio.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/registration-table.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/roam.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/scan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/security/multi-passphrase.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/security.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/sniffer.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/spectral-scan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/steering/neighbor-group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/steering.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/trigger-radar.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/wps-client.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi/wps-push-button.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wifi.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireguard/peers/show-client-config.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireguard/peers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/wireguard/wg-export.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -12140,26 +11933,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1220,
-  "shard_entries": 33650,
-  "merged_entries": 33314
+  "shard_files": 1225,
+  "shard_entries": 33692,
+  "merged_entries": 33356
  },
  "counts": {
-  "translated": 221,
-  "llm_translated": 16,
-  "tm_reused": 205,
+  "translated": 238,
+  "llm_translated": 17,
+  "tm_reused": 221,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T021902Z-1afdb1",
+  "run_id": "20261218T024919Z-f06dc6",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T02:19:02.417Z",
-  "finished_at": "2026-12-18T02:43:03.817Z",
+  "started_at": "2026-12-18T02:49:19.536Z",
+  "finished_at": "2026-12-18T03:13:32.851Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 217,
-  "tm_merged_entries": 33289
+  "translated": 221,
+  "tm_merged_entries": 33314
  }
 }

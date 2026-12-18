@@ -1,0 +1,39 @@
+---
+sidebar_key: "cli-reference/interface/wifi/sniffer"
+sidebar_position: 25
+title: "sniffer"
+source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/sniffer
+captured_at: '2026-12-16T13:58:28.995Z'
+translated_at: "2026-12-18T03:18:34.417Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## interface/wifi/sniffer
+**类型：** 命令
+
+在 Wi-Fi 接口的信道上捕获 802.11 帧，并显示、保存到 pcap 文件，或通过 TZSP 流式传输这些帧。第一个参数为接口，`duration` 用于在指定时间后停止。无线射频需要 `sniffer` 硬件能力。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="stream-address" typ="address (flags=46v)">Address to stream captured frames to with the TZSP protocol. Default: none (no streaming).</ArgTableRow>
+<ArgTableRow arg="stream-rate" typ="num">Limit of the rate (frames per second) of the TZSP stream.</ArgTableRow>
+<ArgTableRow arg="stream-port" typ="num" unset="1"></ArgTableRow>
+<ArgTableRow arg="pcap-file" typ="string" unset="1">Name of a file to save captured frames to. Default: none (no file).</ArgTableRow>
+<ArgTableRow arg="pcap-size-limit" typ="num" unset="1">Size limit of the capture file in bytes. When the file reaches it, no more frames are added. Default: none.</ArgTableRow>
+<ArgTableRow arg="filter" typ="string" unset="1">Filter expression: only matching frames are shown, saved or streamed, similar to libpcap filters. It matches address fields (`addr1`, `addr2`, `addr3`), frame type and subtype with shortcuts such as `beacon` (`type == 0 && subtype == 8`), and the flags `to-ds`, `from-ds`, `retry`, `power` and `protected`. Operators: `==`, `!=`, `&&`, `||` and parentheses for grouping.</ArgTableRow>
+<ArgTableRow arg="show-frame" typ="enum (no | yes | radiotap)" unset="1"></ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="num" typ="num"></ArgTableRow>
+<ArgTableRow arg="wlan.addr1" typ="macAddr"></ArgTableRow>
+<ArgTableRow arg="wlan.addr2" typ="macAddr"></ArgTableRow>
+<ArgTableRow arg="wlan.addr3" typ="macAddr"></ArgTableRow>
+<ArgTableRow arg="size" typ="num"></ArgTableRow>
+<ArgTableRow arg="type" typ="string"></ArgTableRow>
+<ArgTableRow arg="ssid" typ="string"></ArgTableRow>
+<ArgTableRow arg="raw" typ="string"></ArgTableRow>
+</ArgTable>
