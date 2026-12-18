@@ -1,67 +1,54 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T003302Z-ba84a9",
- "started_at": "2026-12-18T00:33:02.617Z",
- "started_ms": 1797553982617,
+ "run_id": "20261218T011731Z-bf111c",
+ "started_at": "2026-12-18T01:17:31.717Z",
+ "started_ms": 1797556651717,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797555482617,
- "deadline": "2026-12-18T00:58:02.617Z",
+ "deadline_ms": 1797558151717,
+ "deadline": "2026-12-18T01:42:31.717Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T00:57:14.447Z",
- "stopped_ms": 1797555434447,
- "elapsed_ms": 1451830,
- "headroom_ms": 48170,
+ "finished_at": "2026-12-18T01:41:36.445Z",
+ "stopped_ms": 1797558096445,
+ "elapsed_ms": 1444728,
+ "headroom_ms": 55272,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/interface/monitor-traffic.md",
-  "page_index": 30
+  "file_rel": "cli-reference/compare-versions.md",
+  "page_index": 17
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/interface/mesh/fdb.md",
-  "docs/cli-reference/interface/macvlan.md",
-  "docs/cli-reference/interface/mesh/traceroute.md",
-  "docs/cli-reference/interface/macsec.md",
-  "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/interface/ovpn-client/import-ovpn-configuration.md",
-  "docs/cli-reference/interface/ovpn-client/monitor.md",
-  "docs/cli-reference/interface/ovpn-client.md",
-  "docs/cli-reference/interface/ovpn-server/monitor.md",
-  "docs/cli-reference/interface/ovpn-server/server/export-client-configuration.md",
-  "docs/cli-reference/interface/ovpn-server/server.md",
-  "docs/cli-reference/interface/ovpn-server.md",
-  "docs/cli-reference/interface/ppp-client/at-chat.md",
-  "docs/cli-reference/interface/ppp-client/firmware-upgrade.md",
-  "docs/cli-reference/interface/ppp-client/info.md",
-  "docs/cli-reference/interface/ppp-client/monitor.md",
-  "docs/cli-reference/interface/ppp-client/scan.md",
-  "docs/cli-reference/interface/ppp-client.md",
-  "docs/cli-reference/interface/ppp-server/monitor.md",
-  "docs/cli-reference/interface/ppp-server.md",
-  "docs/cli-reference/interface/pppoe-client/monitor.md",
-  "docs/cli-reference/interface/pppoe-client/scan.md",
-  "docs/cli-reference/interface/pppoe-client.md",
-  "docs/cli-reference/interface/pppoe-server/monitor.md",
-  "docs/cli-reference/interface/pppoe-server/server.md",
-  "docs/cli-reference/interface/mesh.md",
-  "docs/cli-reference/interface/mesh/port.md",
-  "docs/cli-reference/interface/monitor-traffic.md"
+  "docs/cli-reference/interface/pppoe-server.md",
+  "docs/cli-reference/interface/pptp-client/monitor.md",
+  "docs/cli-reference/interface/pptp-server/monitor.md",
+  "docs/cli-reference/interface/pptp-server/server.md",
+  "docs/cli-reference/interface/pwr-line/blink.md",
+  "docs/cli-reference/interface/pwr-line/configure.md",
+  "docs/cli-reference/interface/pwr-line/join.md",
+  "docs/cli-reference/interface/pwr-line/leave.md",
+  "docs/cli-reference/interface/pwr-line/monitor.md",
+  "docs/cli-reference/interface/pwr-line/reset-counters.md",
+  "docs/cli-reference/interface/pwr-line/reset-mac-address.md",
+  "docs/cli-reference/interface/pwr-line/upgrade-firmware.md",
+  "docs/cli-reference/interface/pptp-client.md",
+  "docs/cli-reference/interface/pptp-server.md",
+  "docs/cli-reference/compare-versions.md"
  ],
- "completed_pages": 30,
+ "completed_pages": 17,
  "pending": {
-  "blocks": 28673,
+  "blocks": 28655,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1566,
-  "units": 29693,
+  "pages": 1552,
+  "units": 29675,
   "bySection": {
    "docs": {
-    "blocks": 14694,
+    "blocks": 14676,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -107,118 +94,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pppoe-server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-client/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-client.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-server/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-server/server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/configure.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/join.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/leave.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/upgrade-firmware.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -12637,26 +12512,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1197,
-  "shard_entries": 33558,
-  "merged_entries": 33228
+  "shard_files": 1203,
+  "shard_entries": 33578,
+  "merged_entries": 33246
  },
  "counts": {
-  "translated": 233,
-  "llm_translated": 6,
-  "tm_reused": 227,
+  "translated": 214,
+  "llm_translated": 3,
+  "tm_reused": 211,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T000447Z-b0df5b",
+  "run_id": "20261218T003302Z-ba84a9",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T00:04:47.374Z",
-  "finished_at": "2026-12-18T00:29:04.365Z",
+  "started_at": "2026-12-18T00:33:02.617Z",
+  "finished_at": "2026-12-18T00:57:14.447Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 227,
-  "tm_merged_entries": 33191
+  "translated": 233,
+  "tm_merged_entries": 33228
  }
 }

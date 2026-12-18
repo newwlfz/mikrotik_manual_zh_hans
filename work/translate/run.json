@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T00:33:02.617Z",
- "finished_at": "2026-12-18T00:59:18.564Z",
+ "started_at": "2026-12-18T01:17:31.717Z",
+ "finished_at": "2026-12-18T01:45:38.174Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 233,
- "translated_blocks": 6,
+ "translated": 214,
+ "translated_blocks": 3,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 6,
- "tm_reused": 227,
- "pages": 30,
+ "llm_translated": 3,
+ "tm_reused": 211,
+ "pages": 17,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": null,
   "scanned": 4909,
-  "unchanged": 3185,
+  "unchanged": 3212,
   "baselined": 0,
-  "created": 1724,
+  "created": 1697,
   "preserved": 0,
   "stale": 0,
   "rebuilt": 0,
@@ -45,15 +45,15 @@
   "blocked_pages": []
  },
  "pending": {
-  "blocks": 28673,
+  "blocks": 28655,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1566,
-  "units": 29693,
+  "pages": 1552,
+  "units": 29675,
   "bySection": {
    "docs": {
-    "blocks": 14694,
+    "blocks": 14676,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,118 +99,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pppoe-server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-client/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-client.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-server/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-server/server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pptp-server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/blink.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/configure.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/join.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/leave.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/monitor.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/reset-counters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/reset-mac-address.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/interface/pwr-line/upgrade-firmware.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -12629,9 +12517,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 11300,
-  "completion": 4289,
-  "calls": 10
+  "prompt": 7969,
+  "completion": 614,
+  "calls": 7
  },
  "model": "subq-savant-1.4-free",
  "error": null
