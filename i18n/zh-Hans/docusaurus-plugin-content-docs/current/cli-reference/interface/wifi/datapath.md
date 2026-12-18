@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/datapath"
 sidebar_position: 8
 title: "datapath"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/datapath
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T02:49:18.593Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/wifi/datapath 
 **类型：** 目录
 
-数据路径配置：Wi-Fi 接口的流量去向（网桥、VLAN、接口列表），以及使用 CAPsMAN 时的处理位置。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+数据路径配置：Wi-Fi 接口的流量去向（网桥、VLAN、接口列表），以及使用 CAPsMAN 时的处理位置。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

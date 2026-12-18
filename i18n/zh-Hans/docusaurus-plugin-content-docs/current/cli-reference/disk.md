@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/disk"
 title: "disk"
 source: https://manual.mikrotik.com/docs/cli-reference/disk
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T19:40:54.532Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -65,7 +61,7 @@ Template of the mount point, the folder under which the file system appears in `
 - `[fs-label]` - the file system label.
 - `[fs-uuid]` - the file system UUID.
 - `[fs]` - the file system type.
-Variables can be combined, for example `[model]-[fs]`. An empty template is rejected, and `unset mount-point-template` restores the default `[slot]`. The default for newly added disks is set by `default-mount-point-template` in [`settings`](/docs/cli-reference/disk/settings). See [Disks](/docs/hardware/disks).
+Variables can be combined, for example `[model]-[fs]`. An empty template is rejected, and `unset mount-point-template` restores the default `[slot]`. The default for newly added disks is set by `default-mount-point-template` in [`settings`](./disk/settings.md). See [Disks](/docs/hardware/disks).
 </ArgTableRow>
 <ArgTableRow arg="mount-filesystem" typ="bool">Whether the device's file system is mounted, so its files are available in `/file`. `mount-filesystem=no` unmounts the file system, which is required before `/disk check` or `/disk repair`. Default: yes.</ArgTableRow>
 <ArgTableRow arg="mount-read-only" typ="bool">Whether the mounted file system is read-only. Default: no.</ArgTableRow>
@@ -108,8 +104,8 @@ See [RAID](/docs/cli-reference/docs/storage/raid).
 <ArgTableRow arg="nfs-sharing" typ="bool" syscap="storage">Whether the device is shared with NFS, so network clients can mount it. Default: no. See [NFS](/docs/storage/nfs).</ArgTableRow>
 <ArgTableRow arg="nfs-address" typ="ipAddr" syscap="storage">IP address of the NFS server to mount, on the `nfs` client. See [NFS](/docs/storage/nfs).</ArgTableRow>
 <ArgTableRow arg="nfs-share" typ="string" syscap="storage">Folder to mount on the NFS server, on the `nfs` client. See [NFS](/docs/storage/nfs).</ArgTableRow>
-<ArgTableRow arg="smb-sharing" typ="bool">Whether the device is shared through the built-in SMB server (`/ip/smb`) when it is mounted. With `auto-smb-sharing=yes` in [`settings`](/docs/cli-reference/disk/settings) it is enabled automatically. Default: no.</ArgTableRow>
-<ArgTableRow arg="smb-server-user" typ="enum ()">SMB user of the auto-created share of this disk; the default for new disks is taken from `auto-smb-user` in [`settings`](/docs/cli-reference/disk/settings).</ArgTableRow>
+<ArgTableRow arg="smb-sharing" typ="bool">Whether the device is shared through the built-in SMB server (`/ip/smb`) when it is mounted. With `auto-smb-sharing=yes` in [`settings`](./disk/settings.md) it is enabled automatically. Default: no.</ArgTableRow>
+<ArgTableRow arg="smb-server-user" typ="enum ()">SMB user of the auto-created share of this disk; the default for new disks is taken from `auto-smb-user` in [`settings`](./disk/settings.md).</ArgTableRow>
 <ArgTableRow arg="smb-server-password" typ="string">Password of the SMB user of the auto-created share.</ArgTableRow>
 <ArgTableRow arg="smb-server-encryption" typ="bool">Whether connections to the SMB share of this disk must be encrypted.</ArgTableRow>
 <ArgTableRow arg="smb-address" typ="ipAddr">IP address of the SMB server to mount, on the `smb` client. See [SMB](/docs/cli-reference/ip/smb).</ArgTableRow>
@@ -117,7 +113,7 @@ See [RAID](/docs/cli-reference/docs/storage/raid).
 <ArgTableRow arg="smb-user" typ="string">SMB user to authenticate with, on the `smb` client. See [SMB](/docs/cli-reference/ip/smb).</ArgTableRow>
 <ArgTableRow arg="smb-password" typ="string">Password of the SMB user, on the `smb` client.</ArgTableRow>
 <ArgTableRow arg="smb-encryption" typ="bool">Whether the connection to the remote SMB share is encrypted, on the `smb` client.</ArgTableRow>
-<ArgTableRow arg="media-sharing" typ="bool">Whether the device is shared through the DLNA media server (`/ip/media`) when it is mounted. With `auto-media-sharing=yes` in [`settings`](/docs/cli-reference/disk/settings) it is enabled automatically. Default: no.</ArgTableRow>
+<ArgTableRow arg="media-sharing" typ="bool">Whether the device is shared through the DLNA media server (`/ip/media`) when it is mounted. With `auto-media-sharing=yes` in [`settings`](./disk/settings.md) it is enabled automatically. Default: no.</ArgTableRow>
 <ArgTableRow arg="media-interface" typ="iface_enum { none }">Interface the DLNA media server uses for the share of this disk, set together with `media-sharing=yes`.</ArgTableRow>
 <ArgTableRow arg="tmpfs-max-size" typ="num">Maximum size of a `tmpfs` folder, in decimal units (`100M` is 100 000 000 bytes). The folder uses RAM only for the files stored in it. When the size is not set (it reads `0`), the folder can grow to about half of the RAM. RouterOS adds up the maximum sizes of all tmpfs folders, counting a folder without `tmpfs-max-size` as half of the RAM, and refuses a new size when the total is more than the router can provide (`too much memory requested for tmpfs/ramdisk`). The size in `print` is rounded up to whole 4 KiB memory pages. A new value applies at once, also to a mounted folder. The contents of a `tmpfs` are lost on reboot or power loss. See [Tmpfs](/docs/storage/tmpfs). Default: not set.</ArgTableRow>
 <ArgTableRow arg="ramdisk-size" typ="num" syscap="storage">Size of the RAM block device created with `type=ramdisk`, rounded up to a multiple of 16 KiB. The RAM is not reserved when the ramdisk is added. A reboot or power loss clears it: the ramdisk stays, but empty and without a file system, so format it again. Needs the `rose-storage` package. See [Ramdisk](/docs/storage/ramdisk).</ArgTableRow>
@@ -159,7 +155,7 @@ See [RAID](/docs/cli-reference/docs/storage/raid).
 <ArgTableRow arg="nvme-tcp-server-secret" typ="string" syscap="storage">Secret the NVMe-over-TCP server uses to authenticate connections from initiators.</ArgTableRow>
 <ArgTableRow arg="nvme-tcp-secret" typ="string" syscap="storage">Secret used to authenticate the connection to the NVMe-over-TCP server.</ArgTableRow>
 <ArgTableRow arg="sshfs-local-user" typ="string">Local RouterOS user the SSHFS mount runs under, for example `admin`. Read-only.</ArgTableRow>
-<ArgTableRow arg="io-ops" typ="num">Total number of I/O operations on the device, as shown by [`monitor-traffic`](/docs/cli-reference/disk/monitor-traffic).</ArgTableRow>
+<ArgTableRow arg="io-ops" typ="num">Total number of I/O operations on the device, as shown by [`monitor-traffic`](./disk/monitor-traffic.md).</ArgTableRow>
 <ArgTableRow arg="io-errors" typ="num">Total number of I/O errors on the device.</ArgTableRow>
 <ArgTableRow arg="read-ops" typ="num">Total number of read operations.</ArgTableRow>
 <ArgTableRow arg="read-ops-per-second" typ="num">Number of read operations per second.</ArgTableRow>
@@ -182,7 +178,7 @@ See [RAID](/docs/cli-reference/docs/storage/raid).
 <ArgTableRow arg="discard-time" typ="time">Time spent on discard operations.</ArgTableRow>
 <ArgTableRow arg="flush-ops" typ="num">Total number of flush operations.</ArgTableRow>
 <ArgTableRow arg="flush-time" typ="time">Time spent on flush operations.</ArgTableRow>
-<ArgTableRow arg="temperature" typ="num">Temperature of the drive in Celsius, reported by S.M.A.R.T. (storage package). See the [S.M.A.R.T. info](/docs/hardware/disks/smart) guide and [`smart-info`](/docs/cli-reference/disk/smart-info).</ArgTableRow>
+<ArgTableRow arg="temperature" typ="num">Temperature of the drive in Celsius, reported by S.M.A.R.T. (storage package). See the [S.M.A.R.T. info](/docs/hardware/disks/smart) guide and [`smart-info`](./disk/smart-info.md).</ArgTableRow>
 <ArgTableRow arg="temperatures" typ="multi { array-id, slot: num
  }">Temperatures of the drive's sensors in Celsius, one entry per sensor slot.</ArgTableRow>
 <ArgTableRow arg="critical-warning" typ="ubit (spare-space, temperature, reliability-degraded, read-only, volatile-backup-failed)">Bitmask of critical warnings the drive reports: `spare-space` (available spare is below `available-spare-threshold`), `temperature` (temperature out of range), `reliability-degraded`, `read-only` (the device entered read-only mode) and `volatile-backup-failed`.</ArgTableRow>

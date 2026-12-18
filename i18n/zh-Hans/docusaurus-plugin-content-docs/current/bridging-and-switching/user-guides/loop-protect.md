@@ -8,11 +8,7 @@ tags:
   - 'ethernet'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 Loop Protect 功能通过发送 Loop Protect 协议数据包，并在接口收到源自自身的 Loop Protect 数据包时关闭该接口，从而防止二层环路。该功能的工作原理是：将收到的 Loop Protect 数据包的源 MAC 地址与已启用 Loop Protect 的接口的 MAC 地址进行比对。如果匹配成功，Loop Protect 会禁用收到该 Loop Protect 数据包的接口。日志消息会对此事件发出警告，系统会为该接口添加 Loop Protect 注释标记。RouterOS 的 Loop Protect 功能既可用于网桥接口，也可用于在 RouterBOARD 交换芯片上设置为交换模式的以太网接口。
@@ -28,7 +24,7 @@ Loop Protect 数据包间隔和接口禁用时间均可调整。配置变更或�
 尽管 Loop Protect 可用于已添加到网桥的接口，但仍建议使用 (R/M)STP 而非 Loop Protect，因为 (R/M)STP 与大多数交换机兼容，且 STP 各变体提供了更多配置选项，可用于精细调整网络。
 :::
 
-**Sub-menu:** `/interface/ethernet, /interface/vlan, /interface/eoip, /interface/eoipv6, /interface/vxlan`
+**子菜单：** `/interface/ethernet, /interface/vlan, /interface/eoip, /interface/eoipv6, /interface/vxlan`
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -36,7 +32,7 @@ Loop Protect 数据包间隔和接口禁用时间均可调整。配置变更或�
 | **loop-protect-send-interval**（*time interval*；默认值：**5s**） | 设置所选接口上发送 Loop Protect 数据包的频率。 |
 | **loop-protect-disable-time**（*time interval \| 0*；默认值：**5m**） | 设置检测到环路时禁用所选接口的时长。**0** 表示永久。 |
 
-## Read-only properties
+## 只读属性 {#read-only-properties}
 
 | Property | Description |
 | :-- | :-- |

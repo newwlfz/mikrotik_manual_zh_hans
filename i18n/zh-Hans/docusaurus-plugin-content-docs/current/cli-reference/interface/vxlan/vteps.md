@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/vxlan/vteps"
 sidebar_position: 2
 title: "vteps"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vxlan/vteps
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T01:48:10.691Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/vxlan/vteps
 **类型：** 目录
 
-查看并配置远程 VXLAN 隧道端点（VTEP）。静态条目为广播、未知单播和组播流量提供头端复制，并可携带 `comment`；动态条目可由 EVPN 提供。转发和配置示例请参阅 [VXLAN 指南](/docs/bridging-and-switching)。
+查看并配置远程 VXLAN 隧道端点（VTEP）。静态条目为广播、未知单播和组播流量提供头端复制，并可携带 `comment`；动态条目可由 EVPN 提供。转发和配置示例请参阅 [VXLAN 指南](../../../bridging-and-switching.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">Whether the VTEP entry is dynamic rather than statically configured.</ArgTableRow>

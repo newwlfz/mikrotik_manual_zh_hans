@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ipip"
 sidebar_position: 12
 title: "ipip"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ipip
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T23:36:00.825Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/ipip
 **类型：** 目录
 
-[IPIP](/docs/cli-reference/interface/ipip)（IP-in-IP）是 RFC 2003 中定义的隧道协议，用于在外层 IPv4 报头中封装 IPv4 数据包。外层报头使用 IP 协议号 4，防火墙通过 `protocol=ipencap` 匹配该协议。
+[IPIP](./ipip.md)（IP-in-IP）是 RFC 2003 中定义的隧道协议，用于在外层 IPv4 报头中封装 IPv4 数据包。外层报头使用 IP 协议号 4，防火墙通过 `protocol=ipencap` 匹配该协议。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

@@ -6,15 +6,11 @@ description: "在四台连接到 MikroTik 交换机的 NVIDIA DGX Spark 设备�
 tags:
   - 'roce'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:14:54.193Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "更快的 DeepSeek V4.1 Flash，搭配 spark-ds41f"
 ---
 
-[spark-ds41f](https://github.com/christopherowen/spark-ds41f) 是一个开源项目，针对 DGX Spark 设备上的 DeepSeek V4.1 Flash 对 vLLM 进行调优：自带 GPU 内核、更大的提示词批次，并在每台设备端口的两个接口上通过 RDMA 交换数据。在同样的四台设备和交换机上，它读取长提示词的速度比 [DeepSeek V4.1 Flash 实战指南](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash) 中的服务器快 2.5 至 3 倍，生成文本的速度约快五分之一。它适合希望充分发挥设备性能、并能接受更复杂配置的团队：
+[spark-ds41f](https://github.com/christopherowen/spark-ds41f) 是一个开源项目，针对 DGX Spark 设备上的 DeepSeek V4.1 Flash 对 vLLM 进行调优：自带 GPU 内核、更大的提示词批次，并在每台设备端口的两个接口上通过 RDMA 交换数据。在同样的四台设备和交换机上，它读取长提示词的速度比 [DeepSeek V4.1 Flash 实战指南](./deepseek-v4-1-flash.md) 中的服务器快 2.5 至 3 倍，生成文本的速度约快五分之一。它适合希望充分发挥设备性能、并能接受更复杂配置的团队：
 
 - **没有现成镜像：** 需在 1 号设备上从源码构建镜像，再复制到其他设备。构建过程会从 GitHub、PyPI、NVIDIA 和 download.pytorch.org 下载固定版本的组件。
 - **每台设备都要改动：** 四台设备上使用同一个用户账户，并配置免密码 SSH 和 `sudo`，且设备启动时不进入桌面会话。
@@ -22,11 +18,11 @@ sidebar_label: "更快的 DeepSeek V4.1 Flash，搭配 spark-ds41f"
 
 项目的[安装指南](https://github.com/christopherowen/spark-ds41f/blob/main/docs/setup.md) 介绍了每个阶段、如何检查以及如何撤销。请结合本页给出的选择项按指南操作。
 
-## 所需条件 {#what-you-need}
+## 准备工作 {#what-you-need}
 
-四台设备、交换机以及[操作演练](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash#what-you-need)中的网络设置。这些设备沿用 [CRS504](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#connect-four-units-to-a-crs504-at-100-gbits) 或 [CRS804](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#connect-four-units-to-a-crs804-at-200-gbits-with-pfc) 示例中的网络配置。
+四台设备、交换机以及[操作演练](./deepseek-v4-1-flash.md#what-you-need)中的网络设置。这些设备沿用 [CRS504](../nvidia-dgx-spark.md#connect-four-units-to-a-crs504-at-100-gbits) 或 [CRS804](../nvidia-dgx-spark.md#connect-four-units-to-a-crs804-at-200-gbits-with-pfc) 示例中的网络配置。
 
-spark-ds41f 从 CRS804 中获益最多。在 200 Gbit/s 下，它读取长提示的速度比 100 Gbit/s 时快约 13%；通过交换机，它可达到该项目公布的四台设备使用直连电缆时的速度。读取提示时，每台设备会同时向所有其他设备发送数据；CRS804 示例中的 PFC 和 ECN 设置可承载这些突发流量而不丢包。[spark-ds41f 的速度](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f#speed-with-spark-ds41f)包含测量结果。
+spark-ds41f 从 CRS804 中获益最多。在 200 Gbit/s 下，它读取长提示的速度比 100 Gbit/s 时快约 13%；通过交换机，它可达到该项目公布的四台设备使用直连电缆时的速度。读取提示时，每台设备会同时向所有其他设备发送数据；CRS804 示例中的 PFC 和 ECN 设置可承载这些突发流量而不丢包。[spark-ds41f 的速度](./spark-ds41f.md#speed-with-spark-ds41f)包含测量结果。
 
 ## 为交换机配置 spark-ds41f {#configure-spark-ds41f-for-the-switch}
 
@@ -130,7 +126,7 @@ find . -type f -not -path "./.cache/*" -not -name chat_template.jinja \
 
 这些链接不占用磁盘空间。它们要求模型文件夹与主文件夹位于同一文件系统上，在 DGX OS 上即是如此。
 
-按照 [保持服务器运行](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash#keep-the-server-running) 中的说明停止演练服务器，然后在单元 1 上启动此服务器：
+按照 [保持服务器运行](./deepseek-v4-1-flash.md#keep-the-server-running) 中的说明停止演练服务器，然后在单元 1 上启动此服务器：
 
 ```bash
 cd ~/projects/spark-ds41f
@@ -143,7 +139,7 @@ bin/spark --cluster-config config/endpoint.local.json cluster start --apply
 
 ## 使用 spark-ds41f 时的速度 {#speed-with-spark-ds41f}
 
-以下示例在 CRS504 和 CRS804 上使用与演练的[结果](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash#example-results)相同的测试：
+以下示例在 CRS504 和 CRS804 上使用与演练的[结果](./deepseek-v4-1-flash.md#example-results)相同的测试：
 
 | | 演练服务器 | spark-ds41f |
 | :-- | --: | --: |
@@ -164,6 +160,6 @@ bin/spark --cluster-config config/endpoint.local.json cluster start --apply
 
 ## 阅读更多 {#read-more}
 
-- [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)：交换机与单元配置
-- [面向小型团队的 DeepSeek V4.1 Flash](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash)
-- [排查网络故障](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot)
+- [NVIDIA DGX Spark 集群](../nvidia-dgx-spark.md)：交换机与单元配置
+- [面向小型团队的 DeepSeek V4.1 Flash](./deepseek-v4-1-flash.md)
+- [排查网络故障](../nvidia-dgx-spark.md#troubleshoot)

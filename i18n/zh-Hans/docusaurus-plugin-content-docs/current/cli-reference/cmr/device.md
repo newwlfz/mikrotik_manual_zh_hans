@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/cmr/device"
 title: "device"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/device
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T18:09:18.188Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

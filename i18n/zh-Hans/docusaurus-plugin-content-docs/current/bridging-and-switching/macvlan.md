@@ -7,14 +7,10 @@ tags:
   - 'macvlan'
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/macvlan
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T13:42:36.384Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
-MACVLAN 接口在现有接口之上添加一个带有自身 MAC 地址的虚拟接口。它与父接口共享二层网段，且其帧不带标签。可用它让一个端口表现为多个主机：为每个 MAC 分配一个地址的 ISP、同一条链路上的两个 DHCP Client 会话，或各自具有独立 MAC 地址的多个 PPPoE 客户端会话。若要在同一端口上承载多个 VLAN，请使用 [VLAN](/docs/bridging-and-switching/vlan)；若要在二层连接网段，请使用[网桥](/docs/bridging-and-switching)。
+MACVLAN 接口在现有接口之上添加一个带有自身 MAC 地址的虚拟接口。它与父接口共享二层网段，且其帧不带标签。可用它让一个端口表现为多个主机：为每个 MAC 分配一个地址的 ISP、同一条链路上的两个 DHCP Client 会话，或各自具有独立 MAC 地址的多个 PPPoE 客户端会话。若要在同一端口上承载多个 VLAN，请使用 [VLAN](./vlan.md)；若要在二层连接网段，请使用[网桥](../bridging-and-switching.md)。
 
 MACVLAN 的配置方式与物理接口相同：分配地址和路由，或在其上运行 DHCP Client 或 PPPoE 客户端。未设置 `mac-address` 时，RouterOS 会自动生成 MAC 地址。
 
@@ -117,4 +113,4 @@ MACVLAN 由 Linux MACVLAN 驱动程序实现。一个父接口可以承载多个
 
 由于这些接口共享父接口的广播域，MACVLAN 不能替代 VLAN：VLAN 接口会添加 802.1Q 标签并分隔广播域，而 MACVLAN 只是向同一网段添加一个 MAC 地址。
 
-菜单及其参数在 [`/interface/macvlan`](/docs/bridging-and-switching/macvlan) CLI 参考中有说明。
+菜单及其参数在 [`/interface/macvlan`](./macvlan.md) CLI 参考中有说明。

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/capsman/remote-cap/provision"
 sidebar_position: 1
 title: "provision"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman/remote-cap/provision
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T02:19:01.268Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

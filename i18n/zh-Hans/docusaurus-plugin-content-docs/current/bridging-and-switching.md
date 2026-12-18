@@ -6,11 +6,7 @@ tags:
   - 'stp'
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T18:09:18.188Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "桥接与交换"
 ---
 
@@ -26,11 +22,11 @@ sidebar_label: "桥接与交换"
 
 ---
 
-要将多个网络合并到一个网桥中，应先创建网桥接口。随后，应将所有需要的接口设置为其端口。默认情况下，网桥 MAC 地址会根据网桥端口配置自动选择。为避免不必要的 MAC 地址变更，建议禁用 [`auto-mac`](/docs/cli-reference/interface/bridge#auto-mac)，并通过 [`admin-mac`](/docs/cli-reference/interface/bridge#admin-mac) 手动指定 MAC 地址。
+要将多个网络合并到一个网桥中，应先创建网桥接口。随后，应将所有需要的接口设置为其端口。默认情况下，网桥 MAC 地址会根据网桥端口配置自动选择。为避免不必要的 MAC 地址变更，建议禁用 [`auto-mac`](./cli-reference/interface/bridge.md#auto-mac)，并通过 [`admin-mac`](./cli-reference/interface/bridge.md#admin-mac) 手动指定 MAC 地址。
 
 :::warning
 
-更改某些属性会重启网桥生成树，因此非边缘端口可能会被阻塞一段时间，直到拓扑重新计算完成，在此期间数据包会被丢弃。在生产网络中请考虑这一点。此类属性包括 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering)、[`protocol-mode`](/docs/cli-reference/interface/bridge#protocol-mode)、[`igmp-snooping`](/docs/cli-reference/interface/bridge#igmp-snooping)、[`fast-forward`](/docs/cli-reference/interface/bridge#fast-forward) 等。
+更改某些属性会重启网桥生成树，因此非边缘端口可能会被阻塞一段时间，直到拓扑重新计算完成，在此期间数据包会被丢弃。在生产网络中请考虑这一点。此类属性包括 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering)、[`protocol-mode`](./cli-reference/interface/bridge.md#protocol-mode)、[`igmp-snooping`](./cli-reference/interface/bridge.md#igmp-snooping)、[`fast-forward`](./cli-reference/interface/bridge.md#fast-forward) 等。
 :::
 
 ### 示例 {#example}
@@ -59,7 +55,7 @@ Flags: R - RUNNING
 
 ### 网桥监控 {#bridge-monitoring}
 
-要监控网桥接口的当前状态，请使用 [`monitor`](/docs/docs/cli-reference/interface/bridge/monitor) 命令。
+要监控网桥接口的当前状态，请使用 [`monitor`](./cli-reference/interface/bridge/monitor.md) 命令。
 
 ```ros
 [admin@MikroTik] /interface/bridge/monitor bridge1
@@ -90,7 +86,7 @@ RouterOS 网桥接口能够运行 Spanning Tree Protocol，以确保拓扑无环
 网桥优先级接受 0 到 65535 之间的任意值，但 IEEE 802.1W 标准要求该值以 4096 为步长。配置为其他值时，RouterOS 会按输入值存储，但忽略最低 12 位，因此实际通告的优先级会向下取整到最接近的 4096 的倍数。例如，`1234` 通告为 `0`，`65535` 通告为 `0xF000`。为避免不兼容或具误导性的值，仅使用 0（`0x0000`）、4096（`0x1000`）、8192（`0x2000`）……61440（`0xF000`）。
 :::
 
-STP 有多个变体；目前 RouterOS 支持 STP、RSTP 和 MSTP。可根据需要选用其中一种；部分设备能够通过硬件卸载运行其中某些协议；有关哪些设备支持该功能的详细信息，请参阅“硬件卸载”章节。STP 被认为已经过时且速度较慢；在所有网络拓扑中，它几乎已完全被 RSTP 取代，而 RSTP 与 STP 向后兼容。对于依赖 VLAN 的网络拓扑，建议使用 MSTP，因为它是 VLAN 感知协议，并且能够按 VLAN 组进行负载均衡。设计启用 STP 的网络时需要考虑诸多因素，更详细的案例研究请参阅 [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol) 一文。在 RouterOS 中，`protocol-mode` 属性控制所使用的 STP 变体。
+STP 有多个变体；目前 RouterOS 支持 STP、RSTP 和 MSTP。可根据需要选用其中一种；部分设备能够通过硬件卸载运行其中某些协议；有关哪些设备支持该功能的详细信息，请参阅“硬件卸载”章节。STP 被认为已经过时且速度较慢；在所有网络拓扑中，它几乎已完全被 RSTP 取代，而 RSTP 与 STP 向后兼容。对于依赖 VLAN 的网络拓扑，建议使用 MSTP，因为它是 VLAN 感知协议，并且能够按 VLAN 组进行负载均衡。设计启用 STP 的网络时需要考虑诸多因素，更详细的案例研究请参阅 [Spanning Tree Protocol](./bridging-and-switching/user-guides/spanning-tree-protocol.md) 一文。在 RouterOS 中，`protocol-mode` 属性控制所使用的 STP 变体。
 
 :::info
 RouterOS 的网桥不支持 PVST 及其变体。PVST BPDU（MAC 目的地址为 01:00:0C:CC:CC:CD）会被 RouterOS 网桥视为典型的组播数据包。简单来说，它们会经过 RouterOS 网桥/交换机的转发逻辑，并可能被加上标记（tagged）或不加标记（untagged）。
@@ -100,7 +96,7 @@ RouterOS 的网桥不支持 PVST 及其变体。PVST BPDU（MAC 目的地址为 
 根据 IEEE 802.1ad 标准，符合 IEEE 802.1Q 的网桥所发送的 BPDU 与 IEEE 802.1ad 网桥不兼容。这意味着，在同一个 Layer2 域内的所有网桥上都应使用相同的网桥 VLAN 协议；否则，(R/M)STP 将无法正常工作。
 :::
 
-### Per-port STP
+### 每端口 STP {#per-port-stp}
 
 在某些情况下，您可能需要限制单个端口或多个端口上的 STP 功能。下面给出了不同使用场景的示例。
 
@@ -199,14 +195,14 @@ add bridge=bridge1 interface=ether2
 在网桥设置菜单中，可以控制所有网桥接口的某些功能，并监控全局网桥计数器。
 
 :::warning
-如果要为网桥转发的流量指定 Simple Queues 或全局 Queue Trees，则需要启用 [`use-ip-firewall`](/docs/cli-reference/interface/bridge/settings#use-ip-firewall) 属性。不使用该属性时，网桥流量将永远无法到达 postrouting 链。Simple Queues 和全局 Queue Trees 均在 postrouting 链中生效。要为网桥中的 VLAN 或 PPPoE 流量指定 Simple Queues 或全局 Queue Trees，还应启用相应属性。
+如果要为网桥转发的流量指定 Simple Queues 或全局 Queue Trees，则需要启用 [`use-ip-firewall`](./cli-reference/interface/bridge/settings.md#use-ip-firewall) 属性。不使用该属性时，网桥流量将永远无法到达 postrouting 链。Simple Queues 和全局 Queue Trees 均在 postrouting 链中生效。要为网桥中的 VLAN 或 PPPoE 流量指定 Simple Queues 或全局 Queue Trees，还应启用相应属性。
 :::
 
 ## 端口设置 {#port-settings}
 
 ---
 
-Port 子菜单用于通过 [`interface`](/docs/cli-reference/interface/bridge/port#interface)、[`bridge`](/docs/cli-reference/interface/bridge/port#bridge)、[`pvid`](/docs/cli-reference/interface/bridge/port#pvid)、[`priority`](/docs/cli-reference/interface/bridge/port#priority) 和 [`path-cost`](/docs/cli-reference/interface/bridge/port#path-cost) 设置，将接口添加到特定网桥中。
+Port 子菜单用于通过 [`interface`](./cli-reference/interface/bridge/port.md#interface)、[`bridge`](./cli-reference/interface/bridge/port.md#bridge)、[`pvid`](./cli-reference/interface/bridge/port.md#pvid)、[`priority`](./cli-reference/interface/bridge/port.md#priority) 和 [`path-cost`](./cli-reference/interface/bridge/port.md#path-cost) 设置，将接口添加到特定网桥中。
 
 :::info
 RouterOS 每个网桥最多可处理 1024 个桥接接口；该上限是固定的，无法修改。如果尝试将更多接口添加为网桥端口，可能会导致不可预测的行为。
@@ -289,9 +285,9 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 
 ### VLAN 表中的接口列表 {#interface-lists-in-vlan-table}
 
-界面列表可用于网桥 VLAN 表中的 [`tagged`](/docs/cli-reference/interface/bridge/vlan#tagged) 和 [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged) 属性。这样可以灵活地为端口分配 VLAN：只需修改界面列表成员，无需逐一更新每个网桥 VLAN 条目。
+界面列表可用于网桥 VLAN 表中的 [`tagged`](./cli-reference/interface/bridge/vlan.md#tagged) 和 [`untagged`](./cli-reference/interface/bridge/vlan.md#untagged) 属性。这样可以灵活地为端口分配 VLAN：只需修改界面列表成员，无需逐一更新每个网桥 VLAN 条目。
 
-如果为 [`tagged`](/docs/cli-reference/interface/bridge/vlan#tagged) 和 [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged) 设置指定了不同的接口列表，且接口成员之间存在重叠，则 [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged) 列表优先。可使用 `print` 命令，通过 [`current-tagged`](/docs/cli-reference/interface/bridge/vlan#current-tagged) 和 [`current-untagged`](/docs/cli-reference/interface/bridge/vlan#current-untagged) 属性查看当前接口配置。
+如果为 [`tagged`](./cli-reference/interface/bridge/vlan.md#tagged) 和 [`untagged`](./cli-reference/interface/bridge/vlan.md#untagged) 设置指定了不同的接口列表，且接口成员之间存在重叠，则 [`untagged`](./cli-reference/interface/bridge/vlan.md#untagged) 列表优先。可使用 `print` 命令，通过 [`current-tagged`](./cli-reference/interface/bridge/vlan.md#current-tagged) 和 [`current-untagged`](./cli-reference/interface/bridge/vlan.md#current-untagged) 属性查看当前接口配置。
 
 以下示例演示如何将新接口添加到现有接口列表，从而自动更新网桥端口和 VLAN 表，而无需直接修改这些菜单中的设置：
 
@@ -376,9 +372,9 @@ Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
 
 ### 网桥端口监控 {#bridge-port-monitoring}
 
-要监控网桥端口的当前状态，请使用 [`monitor`](/docs/docs/cli-reference/interface/bridge/port/monitor) 命令。
+要监控网桥端口的当前状态，请使用 [`monitor`](./cli-reference/interface/bridge/port/monitor.md) 命令。
 
-输出会报告端口的 [`status`](/docs/docs/cli-reference/interface/bridge/port/monitor#status)、[`role`](/docs/docs/cli-reference/interface/bridge/port/monitor#role)、[`edge-port`](/docs/docs/cli-reference/interface/bridge/port/monitor#edge-port)、[`forwarding`](/docs/docs/cli-reference/interface/bridge/port/monitor#forwarding)、[`actual-path-cost`](/docs/docs/cli-reference/interface/bridge/port/monitor#actual-path-cost) 和 [`topology-changes`](/docs/docs/cli-reference/interface/bridge/port/monitor#topology-changes)。
+输出会报告端口的 [`status`](./cli-reference/interface/bridge/port/monitor.md#status)、[`role`](./cli-reference/interface/bridge/port/monitor.md#role)、[`edge-port`](./cli-reference/interface/bridge/port/monitor.md#edge-port)、[`forwarding`](./cli-reference/interface/bridge/port/monitor.md#forwarding)、[`actual-path-cost`](./cli-reference/interface/bridge/port/monitor.md#actual-path-cost) 和 [`topology-changes`](./cli-reference/interface/bridge/port/monitor.md#topology-changes)。
 
 ```ros
 [admin@MikroTik] /interface/bridge/port/monitor [find interface=ether1] 
@@ -416,7 +412,7 @@ Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
 
 ---
 
-hosts 表显示已在网桥接口上学习到的 MAC 地址。每个条目显示 [`mac-address`](/docs/cli-reference/interface/bridge/host#mac-address)、[`vid`](/docs/cli-reference/interface/bridge/host#vid)、学习到该地址的 [`on-interface`](/docs/cli-reference/interface/bridge/host#on-interface) 以及所属的 [`bridge`](/docs/cli-reference/interface/bridge/host#bridge)。该表还显示各种标志，提供有关每个 host 条目的附加信息。通过 `/interface/bridge/host` 子菜单访问 hosts 表。
+hosts 表显示已在网桥接口上学习到的 MAC 地址。每个条目显示 [`mac-address`](./cli-reference/interface/bridge/host.md#mac-address)、[`vid`](./cli-reference/interface/bridge/host.md#vid)、学习到该地址的 [`on-interface`](./cli-reference/interface/bridge/host.md#on-interface) 以及所属的 [`bridge`](./cli-reference/interface/bridge/host.md#bridge)。该表还显示各种标志，提供有关每个 host 条目的附加信息。通过 `/interface/bridge/host` 子菜单访问 hosts 表。
 
 ### 监控 {#monitoring}
 
@@ -446,7 +442,7 @@ Flags: X - disabled, I - invalid, D - dynamic, L - local, E - external
 
 网桥主机表支持配置静态 MAC 地址条目。静态条目主要用于两种场景：将特定流量引导至指定端口，以及禁用动态 MAC 学习、仅依赖预配置的静态条目来保障设备资源。
 
-静态条目会设置 [`mac-address`](/docs/cli-reference/interface/bridge/host#mac-address)、固定到的 [`interface`](/docs/cli-reference/interface/bridge/host#interface) 以及适用的 [`vid`](/docs/cli-reference/interface/bridge/host#vid)。
+静态条目会设置 [`mac-address`](./cli-reference/interface/bridge/host.md#mac-address)、固定到的 [`interface`](./cli-reference/interface/bridge/host.md#interface) 以及适用的 [`vid`](./cli-reference/interface/bridge/host.md#vid)。
 
 **示例：** 要将目标 MAC 地址为 **4C:5E:0C:4D:12:43** 的全部流量仅通过 **ether2** 转发，请使用以下命令：
 
@@ -541,23 +537,23 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 数据包可通过交换机 CPU 端口转发到 CPU，用于管理访问、路由、防火墙规则或流量控制。这需要根据具体设备和应用场景进行配置。请查阅具体设备的手册页面：
 
-- [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)
-- [CRS1xx/2xx series switches](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)
-- [Non-CRS series switches](/docs/bridging-and-switching/switch-chip-features)
+- [Marvell Prestera 交换芯片功能](./bridging-and-switching/marvell-prestera-switch-chip-features.md)
+- [CRS1xx/2xx series switches](./bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md)
+- [Non-CRS series switches](./bridging-and-switching/switch-chip-features.md)
 
 :::danger
 某些网桥和以太网端口属性与交换芯片设置直接相关。更改此类属性可能会触发 **交换芯片复位**，暂时禁用所有以太网端口。在生产环境中更改属性时，务必考虑这一点。此类属性包括 DHCP Snooping、IGMP Snooping、VLAN filtering、L2MTU、Flow Control 等。可触发交换芯片复位的具体设置取决于设备型号。
 :::
 
 :::warning
-[CRS1xx/2xx 系列交换机](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples#multiple-switch-groups)的每颗交换芯片支持多个硬件卸载网桥。其他所有设备仅支持一个。在 `/interface/bridge/port` 下使用 `hw=yes/no` 选择哪个网桥使用硬件卸载。
+[CRS1xx/2xx 系列交换机](./bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md#multiple-switch-groups)的每颗交换芯片支持多个硬件卸载网桥。其他所有设备仅支持一个。在 `/interface/bridge/port` 下使用 `hw=yes/no` 选择哪个网桥使用硬件卸载。
 :::
 
 以下表格列出了每种交换芯片类型下，哪些网桥功能支持硬件卸载（✓），哪些会禁用硬件卸载（✗）：
 
 ### 搭载 Marvell Prestera 交换芯片的 MikroTik 设备 {#mikrotik-devices-with-marvell-prestera-switch}
 
-例如：CRS3xx、CRS4xx、CRS5xx、CRS8xx、CCR2116、CCR2216、RDS2216。请参阅 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
+例如：CRS3xx、CRS4xx、CRS5xx、CRS8xx、CCR2116、CCR2216、RDS2216。请参阅 [Marvell Prestera 交换芯片功能](./bridging-and-switching/marvell-prestera-switch-chip-features.md)。
 
 | 功能 | HW Offload |
 | :-- | :--: |
@@ -578,7 +574,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### 88E6393X, 88E6191X, 88E6190
 
-例如：RB5009 系列、L009 系列、CCR2004-16G-2S+。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：RB5009 系列、L009 系列、CCR2004-16G-2S+。请参阅 [交换机芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | HW Offload |
 | :-- | :--: |
@@ -601,7 +597,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### MT7621, MT7531, EN7523, RTL8367
 
-例如：hEX S、hAP ax lite、hEX Refresh、RBM33G、RB4011、RB1100AHx4。请参阅 [交换芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：hEX S、hAP ax lite、hEX Refresh、RBM33G、RB4011、RB1100AHx4。请参阅 [交换芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | HW Offload |
 | :-- | :--: |
@@ -622,7 +618,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### CRS1xx/CRS2xx series
 
-例如：CRS105、CRS106、CRS109、CRS112、CRS125、CRS210、CRS212、CRS226。请参阅 [CRS1xx/2xx 系列交换机](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)。
+例如：CRS105、CRS106、CRS109、CRS112、CRS125、CRS210、CRS212、CRS226。请参阅 [CRS1xx/2xx 系列交换机](./bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md)。
 
 | 功能 | HW Offload |
 | :-- | :--: |
@@ -643,7 +639,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### QCA8337, Atheros8327, Atheros8316
 
-例如：RB3011、RB1100AHx2、RB850Gx2、cAP ac、wAP ac、Audience、mANTBox、CCR1009。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：RB3011、RB1100AHx2、RB850Gx2、cAP ac、wAP ac、Audience、mANTBox、CCR1009。请参阅 [交换机芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | HW Offload |
 | :-- | :--: |
@@ -664,7 +660,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### Atheros8227, Atheros7240
 
-例如：hAP lite、hEX lite、PowerBox、wsAP ac lite、RBmAP2nD。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：hAP lite、hEX lite、PowerBox、wsAP ac lite、RBmAP2nD。请参阅 [交换机芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | 硬件卸载 |
 | :-- | :--: |
@@ -683,7 +679,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### IPQ-PPE, PIPE 98PX1012
 
-例如：hAP ax 系列、cAP ax、Chateau ax 系列、CCR2004-1G-12S+2XS。请参阅[交换芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：hAP ax 系列、cAP ax、Chateau ax 系列、CCR2004-1G-12S+2XS。请参阅[交换芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | HW Offload |
 | :-- | :--: |
@@ -707,7 +703,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ### QCA8386
 
-例如：hAP be³ Media。请参阅[交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
+例如：hAP be³ Media。请参阅[交换机芯片功能](./bridging-and-switching/switch-chip-features.md)。
 
 | 功能 | 硬件卸载 |
 | :-- | :--: |
@@ -759,7 +755,7 @@ Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6, FA
 
 网桥 VLAN 过滤支持 VLAN 感知的二层转发，并允许在网桥内修改 VLAN 标签。该功能使网桥的运行方式更接近传统以太网交换机，并有助于解决将 VLAN 接口加入网桥时可能出现的生成树兼容性问题。强烈建议配置网桥 VLAN 过滤，以符合 STP（IEEE 802.1D）和 RSTP（IEEE 802.1W）标准；在 RouterOS 中必须启用 MSTP（IEEE 802.1s）支持。
 
-主要的 VLAN 设置是 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering)，该设置全局控制网桥的 VLAN 感知和 VLAN 标签处理。当 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) 设置为 `no` 时，网桥会忽略 VLAN 标签，以共享 VLAN 学习（SVL）模式运行，并且无法修改数据包的 VLAN 标签。启用 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) 会激活所有与网桥 VLAN 相关的功能，并切换到独立 VLAN 学习（IVL）模式。除了将端口加入以进行二层转发之外，网桥本身也充当接口，因此具有端口 VLAN ID（pvid）。
+主要的 VLAN 设置是 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering)，该设置全局控制网桥的 VLAN 感知和 VLAN 标签处理。当 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) 设置为 `no` 时，网桥会忽略 VLAN 标签，以共享 VLAN 学习（SVL）模式运行，并且无法修改数据包的 VLAN 标签。启用 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) 会激活所有与网桥 VLAN 相关的功能，并切换到独立 VLAN 学习（IVL）模式。除了将端口加入以进行二层转发之外，网桥本身也充当接口，因此具有端口 VLAN ID（pvid）。
 
 :::warning
 目前，配备 Marvell Prestera 交换芯片以及 RTL8367、88E6393X、88E6191X、88E6190、MT7621、MT7531、EN7523 和 QCA8386 交换芯片的 MikroTik 设备可以同时使用网桥 VLAN 过滤和硬件卸载。启用网桥 VLAN 过滤时，其他设备无法利用内置交换芯片的优势。这些设备应按照《Basic VLAN switching 指南》中所述的方法进行配置。配置方法不当可能会导致网络吞吐量出现问题。
@@ -767,10 +763,10 @@ Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6, FA
 
 ### 网桥 VLAN 表 {#bridge-vlan-table}
 
-网桥 VLAN 表定义各 VLAN 的端口成员关系，并指定出站流量的 VLAN 标签处理方式。配置为 [`tagged`](/docs/cli-reference/interface/bridge/vlan#tagged) 的端口在发送帧时携带相应的 VLAN ID，而配置为 [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged) 的端口则在发送帧前移除 VLAN 标签。[`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置为 `admit-all` 或 `admit-only-untagged-and-priority-tagged` 的网桥端口，会自动作为 untagged 端口加入其已配置的 PVID。
+网桥 VLAN 表定义各 VLAN 的端口成员关系，并指定出站流量的 VLAN 标签处理方式。配置为 [`tagged`](./cli-reference/interface/bridge/vlan.md#tagged) 的端口在发送帧时携带相应的 VLAN ID，而配置为 [`untagged`](./cli-reference/interface/bridge/vlan.md#untagged) 的端口则在发送帧前移除 VLAN 标签。[`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) 设置为 `admit-all` 或 `admit-only-untagged-and-priority-tagged` 的网桥端口，会自动作为 untagged 端口加入其已配置的 PVID。
 
 :::danger
-[`vlan-ids`](/docs/cli-reference/interface/bridge/vlan#vlan-ids) 参数可以指定一组或一个范围的 VLAN，但只应将其用于 tagged 端口配置。当为接入端口配置指定多个 VLAN 时，带标签的数据包可能会以不带标签的数据包形式从错误的接入端口发送出去，而与 PVID 值无关。
+[`vlan-ids`](./cli-reference/interface/bridge/vlan.md#vlan-ids) 参数可以指定一组或一个范围的 VLAN，但只应将其用于 tagged 端口配置。当为接入端口配置指定多个 VLAN 时，带标签的数据包可能会以不带标签的数据包形式从错误的接入端口发送出去，而与 PVID 值无关。
 :::
 
 :::warning
@@ -786,14 +782,14 @@ Columns: INTERFACE, BRIDGE, HW, HORIZON, TRUSTED, TRUSTED-RA, TRUSTED-DHCPV6, FA
 :::
 
 :::warning
-配置不当的网桥 VLAN 过滤可能导致安全问题。在生产环境中部署设备之前，请确保完全了解[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)的工作方式。
+配置不当的网桥 VLAN 过滤可能导致安全问题。在生产环境中部署设备之前，请确保完全了解[网桥 VLAN 表](./bridging-and-switching/user-guides/bridge-vlan-table.md)的工作方式。
 :::
 
 ### 网桥端口设置 {#bridge-port-settings}
 
 每个网桥端口都有多个与 VLAN 相关的设置，用于控制未标记 VLAN 的成员关系、VLAN 标记与去标记行为，以及基于 VLAN 标记是否存在的数据包过滤。
 
-与 VLAN 相关的端口设置 [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types)、[`ingress-filtering`](/docs/cli-reference/interface/bridge/port#ingress-filtering)、[`pvid`](/docs/cli-reference/interface/bridge/port#pvid) 和 [`tag-stacking`](/docs/cli-reference/interface/bridge/port#tag-stacking) 的说明请参阅 [bridge port CLI reference](/docs/cli-reference/interface/bridge/port)。
+与 VLAN 相关的端口设置 [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types)、[`ingress-filtering`](./cli-reference/interface/bridge/port.md#ingress-filtering)、[`pvid`](./cli-reference/interface/bridge/port.md#pvid) 和 [`tag-stacking`](./cli-reference/interface/bridge/port.md#tag-stacking) 的说明请参阅 [bridge port CLI reference](./cli-reference/interface/bridge/port.md)。
 
 ### 网桥主机表 {#bridge-host-table}
 
@@ -815,7 +811,7 @@ Flags: X - disabled, I - invalid, D - dynamic, L - local, E - external
 
 #### 步骤 1：创建网桥接口 {#step-1-create-the-bridge-interface}
 
-创建网桥接口，并保持 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) 处于禁用状态。这一点很重要，因为启用 VLAN 过滤会立即限制流量，可能在配置完成前就使你无法访问设备。有关在 VLAN 配置期间管理设备访问的详细信息，请参阅[管理访问配置](/docs/bridging-and-switching#management-access-configuration)一节。
+创建网桥接口，并保持 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) 处于禁用状态。这一点很重要，因为启用 VLAN 过滤会立即限制流量，可能在配置完成前就使你无法访问设备。有关在 VLAN 配置期间管理设备访问的详细信息，请参阅[管理访问配置](./bridging-and-switching.md#management-access-configuration)一节。
 
 ```ros
 /interface/bridge
@@ -824,7 +820,7 @@ add name=bridge1 vlan-filtering=no
 
 #### 步骤 2：添加网桥端口并配置 PVID {#step-2-add-bridge-ports-and-configure-pvid}
 
-将物理接口添加到网桥，并为接入端口配置 Port VLAN ID（pvid）。pvid 决定未标记流量进入网桥时被分配到哪个 VLAN。[`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置控制每个端口接受何种流量：仅标记、仅未标记或两者皆可。
+将物理接口添加到网桥，并为接入端口配置 Port VLAN ID（pvid）。pvid 决定未标记流量进入网桥时被分配到哪个 VLAN。[`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) 设置控制每个端口接受何种流量：仅标记、仅未标记或两者皆可。
 
 ```ros
 /interface/bridge/port
@@ -865,14 +861,14 @@ add bridge=bridge1 tagged=ether2 vlan-ids=400
 
 ![Switch with trunk port ether2 carrying VLAN 200, 300 and 400 tagged, and hybrid ports ether6, ether7 and ether8, each untagged in one VLAN and tagged in the other two](/img/90b987271e134d95.webp)
 
-创建网桥时禁用 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering)，以免在 VLAN 完全配置完成之前失去对路由器的访问。如果需要通过网桥进行管理访问，请参阅[管理访问配置](/docs/bridging-and-switching#management-access-configuration)一节。
+创建网桥时禁用 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering)，以免在 VLAN 完全配置完成之前失去对路由器的访问。如果需要通过网桥进行管理访问，请参阅[管理访问配置](./bridging-and-switching.md#management-access-configuration)一节。
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-添加网桥端口，并在混合 VLAN 端口上指定 `pvid`，以便将未打标签的流量分配到目标 VLAN。使用 [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置，使 ether2 仅接受带标签的数据包。
+添加网桥端口，并在混合 VLAN 端口上指定 `pvid`，以便将未打标签的流量分配到目标 VLAN。使用 [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) 设置，使 ether2 仅接受带标签的数据包。
 
 ```ros
 /interface/bridge/port
@@ -882,7 +878,7 @@ add bridge=bridge1 interface=ether7 pvid=300
 add bridge=bridge1 interface=ether8 pvid=400
 ```
 
-添加 Bridge VLAN 条目，并在其中指定带标签的端口。在本示例中，ether6、ether7、ether8 端口也进行出方向的 VLAN 打标签，从而使它们成为混合端口。将 [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置为 `admit-all` 的网桥端口，会自动作为 `pvid` VLAN 的未打标签端口添加。
+添加 Bridge VLAN 条目，并在其中指定带标签的端口。在本示例中，ether6、ether7、ether8 端口也进行出方向的 VLAN 打标签，从而使它们成为混合端口。将 [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) 设置为 `admit-all` 的网桥端口，会自动作为 `pvid` VLAN 的未打标签端口添加。
 
 ```ros
 /interface/bridge/vlan 
@@ -911,14 +907,14 @@ add bridge=bridge1 tagged=ether2,ether6,ether7 vlan-ids=400
 
 ![Switch with access ports ether6, ether7 and ether8 untagged in VLAN 200, 300 and 400, and bridge1 tagged in all three VLANs with the addresses 20.0.0.1/24, 30.0.0.1/24 and 40.0.0.1/24](/img/f659d62947a98802.webp)
 
-创建网桥时禁用 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering)，以免在 VLAN 完全配置完成之前失去对路由器的访问。如果需要通过网桥进行管理访问，请参阅[管理访问配置](/docs/bridging-and-switching#management-access-configuration)一节。
+创建网桥时禁用 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering)，以免在 VLAN 完全配置完成之前失去对路由器的访问。如果需要通过网桥进行管理访问，请参阅[管理访问配置](./bridging-and-switching.md#management-access-configuration)一节。
 
 ```ros
 /interface/bridge
 add name=bridge1 vlan-filtering=no
 ```
 
-添加网桥端口，并为 VLAN 接入端口指定 `pvid`，以将其未标记流量分配到目标 VLAN。使用 [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置仅接受未标记数据包。
+添加网桥端口，并为 VLAN 接入端口指定 `pvid`，以将其未标记流量分配到目标 VLAN。使用 [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) 设置仅接受未标记数据包。
 
 ```ros
 /interface/bridge/port
@@ -927,7 +923,7 @@ add bridge=bridge1 interface=ether7 pvid=300 frame-types=admit-only-untagged-and
 add bridge=bridge1 interface=ether8 pvid=400 frame-types=admit-only-untagged-and-priority-tagged
 ```
 
-添加网桥 VLAN 条目，并在其中指定标记端口。在此示例中，**bridge1** 接口是 VLAN 中继，将进一步转发流量以进行 InterVLAN 路由。将 [`frame-types`](/docs/cli-reference/interface/bridge/port#frame-types) 设置为 `admit-only-untagged-and-priority-tagged` 的网桥端口会自动添加为 `pvid` VLAN 的未标记端口。
+添加网桥 VLAN 条目，并在其中指定标记端口。在此示例中，**bridge1** 接口是 VLAN 中继，将进一步转发流量以进行 InterVLAN 路由。将 [`frame-types`](./cli-reference/interface/bridge/port.md#frame-types) 设置为 `admit-only-untagged-and-priority-tagged` 的网桥端口会自动添加为 `pvid` VLAN 的未标记端口。
 
 ```ros
 /interface/bridge/vlan
@@ -962,7 +958,7 @@ add address=40.0.0.1/24 interface=VLAN400
 /interface/bridge/set bridge1 frame-types=admit-only-vlan-tagged
 ```
 
-在特定设备上，可以通过 L3 硬件卸载来转发流量。更多详情请参阅 [L3 Hardware Offloading](/docs/bridging-and-switching/l3-hardware-offloading)。
+在特定设备上，可以通过 L3 硬件卸载来转发流量。更多详情请参阅 [L3 硬件卸载](./bridging-and-switching/l3-hardware-offloading.md)。
 
 ### 管理访问配置 {#management-access-configuration}
 
@@ -1089,7 +1085,7 @@ add bridge=bridge1 tagged=sfp-sfpplus1 untagged=bridge1,ether2,ether3 vlan-ids=9
 如果不需要通过 IP 地址连接路由器/交换机，则可以跳过添加 IP 地址的步骤，因为通过二层协议（例如 MAC-telnet）连接路由器/交换机在两种情况下都能正常工作。
 :::
 
-### VLAN Tunneling (QinQ)
+### VLAN 隧道（QinQ） {#vlan-tunneling-qinq}
 
 RouterOS 网桥符合 IEEE 802.1ad 标准，并且可以基于 Service VLAN ID（0x88a8）而不是 Customer VLAN ID（0x8100）来过滤 VLAN ID。可以应用与 IEEE 802.1Q VLAN filtering 相同的原则（可以使用相同的配置示例）。下面是一个常见 **提供商网桥** 的拓扑：
 
@@ -1132,7 +1128,7 @@ add bridge=bridge1 tagged=ether3 untagged=ether2 vlan-ids=300
 :::
 
 :::danger
-当配置 `ether-type=0x8100` 时，网桥会检查外层 VLAN 标签，以确认其是否使用 EtherType `0x8100`。如果网桥收到的数据包外层标签使用不同的 EtherType，则会将数据包标记为 [`untagged`](/docs/cli-reference/interface/bridge/vlan#untagged)。由于 RouterOS 仅检查数据包的外层标签，因此在使用 802.1ad 协议时无法过滤 802.1Q 数据包。
+当配置 `ether-type=0x8100` 时，网桥会检查外层 VLAN 标签，以确认其是否使用 EtherType `0x8100`。如果网桥收到的数据包外层标签使用不同的 EtherType，则会将数据包标记为 [`untagged`](./cli-reference/interface/bridge/vlan.md#untagged)。由于 RouterOS 仅检查数据包的外层标签，因此在使用 802.1ad 协议时无法过滤 802.1Q 数据包。
 :::
 
 :::warning
@@ -1210,7 +1206,7 @@ MVRP 有助于在网桥网络中动态传播 VLAN 信息，并仅在需要的端
 
 #### 属性参考 {#property-reference}
 
-端口菜单按端口分别控制 applicant 和 registrar（申请者与注册者）设置。[`mvrp-applicant-state`](/docs/cli-reference/interface/bridge/port#mvrp-applicant-state) 和 [`mvrp-registrar-state`](/docs/cli-reference/interface/bridge/port#mvrp-registrar-state) 属性在[网桥端口 CLI 参考](/docs/cli-reference/interface/bridge/port)中说明，其监控字段在[网桥端口监控 CLI 参考](/docs/docs/cli-reference/interface/bridge/port/monitor)中说明。
+端口菜单按端口分别控制 applicant 和 registrar（申请者与注册者）设置。[`mvrp-applicant-state`](./cli-reference/interface/bridge/port.md#mvrp-applicant-state) 和 [`mvrp-registrar-state`](./cli-reference/interface/bridge/port.md#mvrp-registrar-state) 属性在[网桥端口 CLI 参考](./cli-reference/interface/bridge/port.md)中说明，其监控字段在[网桥端口监控 CLI 参考](./cli-reference/interface/bridge/port/monitor.md)中说明。
 
 要监控当前声明和注册的 VLAN ID，请使用 `monitor` 命令。
 
@@ -1235,9 +1231,9 @@ MVRP 有助于在网桥网络中动态传播 VLAN 信息，并仅在需要的端
 
 对于那些属于静态 VLAN 的端口，或者由端口 `pvid` 设置创建的动态无标记 VLAN 的端口，都会被当作“fixed”（固定）端口处理。这意味着注册器会忽略所有 MRP 消息，并且对这些 VLAN 保持已注册（IN）状态。
 
-当 VLAN 既未手动配置，也不是由端口 `pvid` 设置创建时，网桥端口上的传入注册可以动态地将该特定端口指定为带标签的 VLAN 成员。借助 [`mvrp-forbidden`](/docs/cli-reference/interface/bridge/vlan#mvrp-forbidden) 功能，可以创建一个端口列表，限制这些端口注册到特定 VLAN ID。
+当 VLAN 既未手动配置，也不是由端口 `pvid` 设置创建时，网桥端口上的传入注册可以动态地将该特定端口指定为带标签的 VLAN 成员。借助 [`mvrp-forbidden`](./cli-reference/interface/bridge/vlan.md#mvrp-forbidden) 功能，可以创建一个端口列表，限制这些端口注册到特定 VLAN ID。
 
-静态或动态 VLAN 将由申请者声明，除非端口 `mvrp-applicant-state` 或 VLAN 的 [`mvrp-forbidden`](/docs/cli-reference/interface/bridge/vlan#mvrp-forbidden) 设置禁用了此功能。
+静态或动态 VLAN 将由申请者声明，除非端口 `mvrp-applicant-state` 或 VLAN 的 [`mvrp-forbidden`](./cli-reference/interface/bridge/vlan.md#mvrp-forbidden) 设置禁用了此功能。
 
 ```ros
 [admin@Mikrotik] /interface/bridge/vlan/mvrp/print where vlan-id=10
@@ -1317,7 +1313,7 @@ Fast Forward 会禁用 MAC 学习；这是为实现更快的数据包转发而�
 
 ---
 
-网桥支持 IGMP/MLD snooping。它控制组播流，并防止组播在不必要的端口上泛洪。其设置位于网桥菜单中，并且在每个网桥接口上独立生效。软件驱动的实现在所有搭载 RouterOS 的设备上均可工作，而配备 Marvell Prestera 交换芯片以及 88E6393X、88E6191X、88E6190 交换芯片的 MikroTik 设备还支持通过硬件卸载实现 IGMP/MLD snooping。更多详情请参阅 [IGMP/MLD snooping manual](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)。
+网桥支持 IGMP/MLD snooping。它控制组播流，并防止组播在不必要的端口上泛洪。其设置位于网桥菜单中，并且在每个网桥接口上独立生效。软件驱动的实现在所有搭载 RouterOS 的设备上均可工作，而配备 Marvell Prestera 交换芯片以及 88E6393X、88E6191X、88E6190 交换芯片的 MikroTik 设备还支持通过硬件卸载实现 IGMP/MLD snooping。更多详情请参阅 [IGMP/MLD snooping manual](./bridging-and-switching/user-guides/bridge-igmp-mld-snooping.md)。
 
 ## DHCP Snooping 和 DHCP Option 82 {#dhcp-snooping-and-dhcp-option-82}
 
@@ -1325,7 +1321,7 @@ Fast Forward 会禁用 MAC 学习；这是为实现更快的数据包转发而�
 
 DHCP Snooping 和 DHCP Option 82 由网桥支持。DHCP Snooping 是一种二层安全功能，可防止未经授权的 DHCP 服务器向用户提供恶意信息。在 RouterOS 中，可以指定哪些网桥端口为可信端口（已知 DHCP 服务器所在的位置，应转发 DHCP 报文），哪些为不可信端口（通常用于接入端口，收到的 DHCP 服务器报文将被丢弃）。DHCP Option 82 是由启用了 DHCP Snooping 的设备提供的附加信息（Agent Circuit ID 和 Agent Remote ID），用于识别设备本身和 DHCP 客户端。
 
-默认情况下，DHCP snooping 应用于网桥的所有 VLAN。启用 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering) 后，`dhcp-snooping-vlan-ids` 属性会将其限制为列出的 VLAN ID。其他 VLAN 中的 DHCP 报文将在不进行 DHCP snooping 的情况下转发，包括在不受信任端口上收到的 DHCP 服务器报文。
+默认情况下，DHCP snooping 应用于网桥的所有 VLAN。启用 [`vlan-filtering`](./cli-reference/interface/bridge.md#vlan-filtering) 后，`dhcp-snooping-vlan-ids` 属性会将其限制为列出的 VLAN ID。其他 VLAN 中的 DHCP 报文将在不进行 DHCP snooping 的情况下转发，包括在不受信任端口上收到的 DHCP 服务器报文。
 
 ![DHCP snooping: SW1 and SW2 add option 82 and forward the DHCP Offer from the server on trusted ports, SW2 drops the Offer of a rogue DHCP server on untrusted ether3](/img/1e3b5abc626baf0c.webp)
 
@@ -1581,7 +1577,7 @@ Footnotes:
 
 本节介绍网桥过滤器的特定选项。
 
-### Bridge NAT
+### 网桥 NAT {#bridge-nat}
 
 本节介绍网桥 NAT 的特定选项。
 
@@ -1589,9 +1585,9 @@ Footnotes:
 
 ---
 
-- [CRS1xx/2xx series switches](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)
-- [Marvell Prestera switch chip features](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)
-- [Switch chip features](/docs/bridging-and-switching/switch-chip-features)
+- [CRS1xx/2xx series switches](./bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples.md)
+- [Marvell Prestera 交换芯片功能](./bridging-and-switching/marvell-prestera-switch-chip-features.md)
+- [交换芯片功能](./bridging-and-switching/switch-chip-features.md)
 - [MTU on RouterBOARD](/docs/hardware/mtu-in-routeros)
-- [Layer2 misconfiguration](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)
-- [Bridge VLAN Table](/docs/bridging-and-switching/user-guides/bridge-vlan-table)
+- [第 2 层配置错误](./bridging-and-switching/user-guides/layer2-misconfiguration.md)
+- [网桥 VLAN 表](./bridging-and-switching/user-guides/bridge-vlan-table.md)

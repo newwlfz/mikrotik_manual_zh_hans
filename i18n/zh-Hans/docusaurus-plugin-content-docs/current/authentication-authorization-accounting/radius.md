@@ -8,20 +8,16 @@ tags:
   - 'authentication'
   - 'vpn'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T16:12:16.943Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 RADIUS（Remote Authentication Dial-In User Service）将用户账户集中保存在中央服务器上。RouterOS 的 RADIUS 客户端向服务器询问某用户是否允许连接，应用服务器为该用户返回的设置（地址、速率限制、会话时长），并将会话上报给服务器用于计费。一台服务器可以管理多台路由器的用户。
 
-`/radius` 菜单中保存着服务器列表。每个条目指定使用该服务器的路由器服务：`ppp`、`login`（[路由器用户](/docs/authentication-authorization-accounting/user)）、`hotspot`（[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal)）、`dhcp`（[DHCP 服务器](/docs/network-management/dhcp/server)）、`dot1x`（[Dot1X](/docs/authentication-authorization-accounting/dot1x)）、`ipsec`（[IPsec](/docs/virtual-private-networks/ipsec)）和 `wireless`。`ppp` 服务涵盖所有 PPP 服务器：PPPoE、L2TP、SSTP 等。每个服务还有各自的设置来启用 RADIUS。
+`/radius` 菜单中保存着服务器列表。每个条目指定使用该服务器的路由器服务：`ppp`、`login`（[路由器用户](./user.md)）、`hotspot`（[HotSpot](./hotspot-captive-portal.md)）、`dhcp`（[DHCP 服务器](/docs/network-management/dhcp/server)）、`dot1x`（[Dot1X](./dot1x.md)）、`ipsec`（[IPsec](/docs/virtual-private-networks/ipsec)）和 `wireless`。`ppp` 服务涵盖所有 PPP 服务器：PPPoE、L2TP、SSTP 等。每个服务还有各自的设置来启用 RADIUS。
 
 路由器上已有的 PPP secret 或路由器用户，由路由器本地进行校验。路由器不会就该名称向服务器询问。
 
-在服务器上，将路由器添加为客户端，并使用相同的共享密钥，然后加载 MikroTik 属性字典（参见本页末尾的 RADIUS 属性）。[User Manager](/docs/authentication-authorization-accounting/user-manager) 是运行在 RouterOS 上的 RADIUS 服务器。本页的服务器示例使用 FreeRADIUS 的 `users` 文件格式。
+在服务器上，将路由器添加为客户端，并使用相同的共享密钥，然后加载 MikroTik 属性字典（参见本页末尾的 RADIUS 属性）。[用户管理器](./user-manager.md) 是运行在 RouterOS 上的 RADIUS 服务器。本页的服务器示例使用 FreeRADIUS 的 `users` 文件格式。
 
 ## 认证 PPP 用户 {#authenticate-ppp-users}
 
@@ -74,7 +70,7 @@ Flags: D - DYNAMIC
 /user/aaa/set use-radius=yes
 ```
 
-在服务器上，`Mikrotik-Group` 指定该账户所属的[用户组](/docs/authentication-authorization-accounting/user)：
+在服务器上，`Mikrotik-Group` 指定该账户所属的[用户组](./user.md)：
 
 ```text
 netadmin Cleartext-Password := "Example-pass-2"
@@ -94,7 +90,7 @@ Columns: WHEN, NAME, ADDRESS, VIA
 `ADDRESS` 是管理员登录时所使用的地址。
 
 :::warning
-服务器接受用于登录请求的每个账户都能登录路由器。没有 `Mikrotik-Group` 的账户，或所属组在路由器上不存在的账户，会被赋予 `/user/aaa` 中 `default-group` 所设置的组，该组默认为 `read`。`read` 组能做的不仅是查看：其策略请参阅 [User](/docs/authentication-authorization-accounting/user)。如果同一服务器还承载 PPP 或 HotSpot 用户，请将其配置为仅对管理员账户接受 Service-Type 为 `Login` 的请求。
+服务器接受用于登录请求的每个账户都能登录路由器。没有 `Mikrotik-Group` 的账户，或所属组在路由器上不存在的账户，会被赋予 `/user/aaa` 中 `default-group` 所设置的组，该组默认为 `read`。`read` 组能做的不仅是查看：其策略请参阅 [用户](./user.md)。如果同一服务器还承载 PPP 或 HotSpot 用户，请将其配置为仅对管理员账户接受 Service-Type 为 `Login` 的请求。
 :::
 
 对于 `/user` 中已存在的名称，路由器不会向服务器查询，因此请保留一个本地管理员账户，以备服务器无法访问时使用。
@@ -132,7 +128,7 @@ Columns: ADDRESS, MAC-ADDRESS, HOST-NAME, SERVER, RATE-LIMIT, STATUS,
 
 ## 认证 HotSpot 用户 {#authenticate-hotspot-users}
 
-为该条目的服务添加 `hotspot`，并在 HotSpot 服务器配置文件中设置 `use-radius=yes`。[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 页面介绍了 HotSpot 服务器及其配置文件。
+为该条目的服务添加 `hotspot`，并在 HotSpot 服务器配置文件中设置 `use-radius=yes`。[HotSpot](./hotspot-captive-portal.md) 页面介绍了 HotSpot 服务器及其配置文件。
 
 ## 认证 IPsec 用户 {#authenticate-ipsec-users}
 
@@ -168,7 +164,7 @@ Columns: ID, STATE, UPTIME, PH2-TOTAL, REMOTE-ADDRESS, DYNAMIC-ADDRESS
 
 ## 认证 Dot1X 客户端 {#authenticate-dot1x-clients}
 
-[Dot1X](/docs/authentication-authorization-accounting/dot1x) 服务器将以太网端口上设备的 EAP 认证转发给 RADIUS。将 `dot1x` 添加到该项的服务列表中，并将该端口添加到 Dot1X 服务器：
+[Dot1X](./dot1x.md) 服务器将以太网端口上设备的 EAP 认证转发给 RADIUS。将 `dot1x` 添加到该项的服务列表中，并将该端口添加到 Dot1X 服务器：
 
 ```ros
 /radius/set [find address=192.0.2.10] \
@@ -189,7 +185,7 @@ Columns: INTERFACE, STATUS
 0  ether2     authorized
 ```
 
-使用 `auth-types=mac-auth` 时，路由器会将设备的 MAC 地址作为用户名发送，默认密码为空，与 DHCP Server 的做法相同。[Dot1X](/docs/authentication-authorization-accounting/dot1x) 服务器的 `mac-auth-mode` 和 `radius-mac-format` 可更改密码和地址格式。
+使用 `auth-types=mac-auth` 时，路由器会将设备的 MAC 地址作为用户名发送，默认密码为空，与 DHCP Server 的做法相同。[Dot1X](./dot1x.md) 服务器的 `mac-auth-mode` 和 `radius-mac-format` 可更改密码和地址格式。
 
 ## 发送计费 {#send-accounting}
 
@@ -298,7 +294,7 @@ Received Disconnect-ACK Id 18 from 192.0.2.1:3799 to 192.0.2.10:34758 length 38
 
 使用 RadSec 时，请求通过到服务器的 TLS 连接传入，而不是发往 `/radius/incoming` 的 `port`。
 
-[User Manager](/docs/authentication-authorization-accounting/user-manager) 会自行发送这些请求，例如当已连接用户的套餐发生变化时。
+[用户管理器](./user-manager.md) 会自行发送这些请求，例如当已连接用户的套餐发生变化时。
 
 ### 从 FreeRADIUS 发送请求 {#send-the-requests-from-freeradius}
 
@@ -401,7 +397,7 @@ RadSec 通过 TLS 在 TCP 端口 2083 上承载 RADIUS。当路由器与服务�
 - 签署服务器证书的证书颁发机构，作为受信任证书。
 - 包含该条目 `address` 中所设地址的服务器证书。
 
-[证书](/docs/authentication-authorization-accounting/certificates) 说明了如何创建、签名、导出和导入证书。在本示例中，客户端证书以名称 `radius-client` 导入。将该条目改为 RadSec：
+[证书](./certificates.md) 说明了如何创建、签名、导出和导入证书。在本示例中，客户端证书以名称 `radius-client` 导入。将该条目改为 RadSec：
 
 ```ros
 /radius/set [find address=192.0.2.10] protocol=radsec \
@@ -422,7 +418,7 @@ RadSec 通过 TLS 在 TCP 端口 2083 上承载 RADIUS。当路由器与服务�
 - 使用 RadSec 时，路由器连接到 TCP 端口 2083。不使用 `authentication-port` 和 `accounting-port`。
 - 不使用 `secret`。RFC 6614 将 RadSec 的共享密钥设置为 `radsec`：在要求提供密钥的服务器上配置该密钥。
 
-当服务器是另一台路由器上的 [User Manager](/docs/authentication-authorization-accounting/user-manager) 时，设置服务器证书，并将路由器条目标记为 RadSec 客户端：
+当服务器是另一台路由器上的 [用户管理器](./user-manager.md) 时，设置服务器证书，并将路由器条目标记为 RadSec 客户端：
 
 ```ros
 /user-manager/set enabled=yes radsec-certificate=radius-server
@@ -487,7 +483,7 @@ RadSec 通过 TLS 在 TCP 端口 2083 上承载 RADIUS。当路由器与服务�
 
 以 `EXAMPLE\alice` 登录的用户会以 `alice` 发送到服务器，并在 MS-CHAP-Domain 属性中携带 `EXAMPLE`。以 `alice@example.org` 登录的用户会以完整名称发送，并在 MS-CHAP-Domain 中携带 `example.org`。
 
-将带有 `domain` 的条目放在 `domain` 为空的条目之前。当第一个匹配条目的服务器拒绝该用户时，路由器不会询问下一个条目。[User Manager](/docs/authentication-authorization-accounting/user-manager) 中有一个示例，会将合作伙伴域的用户发送到合作伙伴的服务器。
+将带有 `domain` 的条目放在 `domain` 为空的条目之前。当第一个匹配条目的服务器拒绝该用户时，路由器不会询问下一个条目。[用户管理器](./user-manager.md) 中有一个示例，会将合作伙伴域的用户发送到合作伙伴的服务器。
 
 带有 `radius-default-domain` 的 HotSpot 服务器配置文件会将配置文件中的所有登录发送到具有相同 `domain` 的条目，包括具有其他域的名称。名称按用户输入的形式发送，默认域包含在 MS-CHAP-Domain 和 Mikrotik-Realm 中。
 
@@ -580,8 +576,8 @@ RadSec 通过 TLS 在 TCP 端口 2083 上承载 RADIUS。当路由器与服务�
 - **Mikrotik-Wireless-Enc-Key** - 客户端的 WEP 加密密钥（仅无线）。
 - **Mikrotik-Wireless-VLANID** - 客户端的 VLAN ID（仅无线）。
 - **Mikrotik-Wireless-VLANIDtype** - 客户端的 VLAN ID 类型：0 - 802.1q 标签，1 - 802.1ad 标签（仅无线）。
-- **Mikrotik-Switching-Filter** - 由 [Dot1X](/docs/authentication-authorization-accounting/dot1x) 服务器认证的客户端的动态交换规则。
-- **Tunnel-Type**、**Tunnel-Medium-Type**、**Tunnel-Private-Group-ID** - 由 [Dot1X](/docs/authentication-authorization-accounting/dot1x) 服务器认证的客户端的 VLAN。
+- **Mikrotik-Switching-Filter** - 由 [Dot1X](./dot1x.md) 服务器认证的客户端的动态交换规则。
+- **Tunnel-Type**、**Tunnel-Medium-Type**、**Tunnel-Private-Group-ID** - 由 [Dot1X](./dot1x.md) 服务器认证的客户端的 VLAN。
 - **Mikrotik-Rate-Limit** - 客户端的数据速率限制。参见速率限制格式。
 - **Mikrotik-Group** - 路由器登录 - 用户组的名称；HotSpot - HotSpot 用户配置文件的名称；PPP - PPP 配置文件的名称。
 - **Mikrotik-Advertise-URL** - 向 HotSpot 客户端显示的广告页面的 URL。如果发送了该属性，则启用广告（包括透明代理），即使在用户配置文件中已禁用。服务器可以多次发送该属性；URL 依次轮流使用。
@@ -615,10 +611,10 @@ rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate]
 
 Examples:
 
-- **128k** - rx-rate=128000, tx-rate=128000 (no bursts).
-- **64k/128M** - rx-rate=64000, tx-rate=128000000.
-- **64k 256k** - rx/tx-rate=64000, rx/tx-burst-rate=256000, rx/tx-burst-threshold=64000, rx/tx-burst-time=1s.
-- **64k/64k 256k/256k 128k/128k 10/10** - rx/tx-rate=64000, rx/tx-burst-rate=256000, rx/tx-burst-threshold=128000, rx/tx-burst-time=10s.
+- **128k** - rx-rate=128000，tx-rate=128000（无突发）。
+- **64k/128M** - rx-rate=64000，tx-rate=128000000。
+- **64k 256k** - rx/tx-rate=64000，rx/tx-burst-rate=256000，rx/tx-burst-threshold=64000，rx/tx-burst-time=1s。
+- **64k/64k 256k/256k 128k/128k 10/10** - rx/tx-rate=64000，rx/tx-burst-rate=256000，rx/tx-burst-threshold=128000，rx/tx-burst-time=10s。
 
 ### Accounting-Request
 
@@ -784,11 +780,11 @@ MikroTik 的厂商 ID 为 14988。
 
 ## 阅读更多 {#read-more}
 
-- [`/radius`](/docs/authentication-authorization-accounting/radius), [`/radius/monitor`](/docs/authentication-authorization-accounting/docs/cli-reference/radius/monitor), [`/radius/incoming`](/docs/cli-reference/radius/incoming), [`/radius/incoming/monitor`](/docs/cli-reference/radius/incoming/monitor)
-- [User](/docs/authentication-authorization-accounting/user)
-- [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
-- [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal)
-- [Dot1X](/docs/authentication-authorization-accounting/dot1x)
+- [`/radius`](./radius.md), [`/radius/monitor`](/docs/authentication-authorization-accounting/docs/cli-reference/radius/monitor), [`/radius/incoming`](/docs/cli-reference/radius/incoming), [`/radius/incoming/monitor`](/docs/cli-reference/radius/incoming/monitor)
+- [用户](./user.md)
+- [PPP AAA](./ppp-aaa.md)
+- [HotSpot](./hotspot-captive-portal.md)
+- [Dot1X](./dot1x.md)
 - [IPsec](/docs/virtual-private-networks/ipsec)
-- [User Manager](/docs/authentication-authorization-accounting/user-manager)
-- [Certificates](/docs/authentication-authorization-accounting/certificates)
+- [用户管理器](./user-manager.md)
+- [证书](./certificates.md)

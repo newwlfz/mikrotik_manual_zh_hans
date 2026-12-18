@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/certificate/export-certificate"
 sidebar_position: 10
 title: "export-certificate"
 source: https://manual.mikrotik.com/docs/cli-reference/certificate/export-certificate
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T17:12:47.308Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

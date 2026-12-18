@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/macsec/profile"
 sidebar_position: 2
 title: "profile"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/macsec/profile
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T00:04:46.611Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-使用有序加密套件列表和密钥服务器选举优先级配置 MACsec 配置文件，然后将该配置文件分配给 MACsec 接口。有关密钥配置、加密算法选择和选举行为，请参阅 [MACsec](/docs/bridging-and-switching)。
+使用有序加密套件列表和密钥服务器选举优先级配置 MACsec 配置文件，然后将该配置文件分配给 MACsec 接口。有关密钥配置、加密算法选择和选举行为，请参阅 [MACsec](../../../bridging-and-switching.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="*" typ="default">Marks the built-in default MACsec profile.</ArgTableRow>

@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/bridge"
 title: "bridge"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T21:39:31.834Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "tm"
 
 :::warning
 
-更改某些属性会重启网桥生成树，因此非边缘端口可能会被阻塞一段时间，直到拓扑重新计算完成，在此期间数据包会被丢弃。在生产网络中请考虑这一点。此类属性包括 [`vlan-filtering`](/docs/cli-reference/interface/bridge#vlan-filtering)、[`protocol-mode`](/docs/cli-reference/interface/bridge#protocol-mode)、[`igmp-snooping`](/docs/cli-reference/interface/bridge#igmp-snooping)、[`fast-forward`](/docs/cli-reference/interface/bridge#fast-forward) 等。
+更改某些属性会重启网桥生成树，因此非边缘端口可能会被阻塞一段时间，直到拓扑重新计算完成，在此期间数据包会被丢弃。在生产网络中请考虑这一点。此类属性包括 [`vlan-filtering`](./bridge.md#vlan-filtering)、[`protocol-mode`](./bridge.md#protocol-mode)、[`igmp-snooping`](./bridge.md#igmp-snooping)、[`fast-forward`](./bridge.md#fast-forward) 等。
 :::
 
 <ArgTable c1="Flag" c2="Name" c3="Description">

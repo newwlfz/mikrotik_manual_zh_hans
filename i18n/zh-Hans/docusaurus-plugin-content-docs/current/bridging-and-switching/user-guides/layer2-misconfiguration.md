@@ -8,11 +8,7 @@ tags:
   - 'hardware-offloading'
   - 'mac-learning'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/layer2-misconfiguration
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "第 2 层配置错误"
 ---
 
@@ -92,7 +88,7 @@ add bridge=bridge1 hw=yes interface=ether2 learn=yes
 
 ### 问题 {#problem-1}
 
-使用 [Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 或 [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) 工具抓取数据包时，你可能会发现几乎看不到任何数据包，只能看到少量单播数据包，而捕获到的主要是广播/组播数据包；同时接口却显示某些接口上流过的流量远大于已捕获的流量。如果将两个或更多以太网接口加入网桥并启用[硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)，那么将使用交换芯片在端口之间转发数据包。要理解为什么只捕获到部分数据包，必须先了解交换芯片如何与 CPU 互连。在本例中，我们可以使用一个通用 5 端口以太网路由器的框图：
+使用 [Sniffer](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) 或 [Torch](/docs/diagnostics-monitoring-and-troubleshooting/torch) 工具抓取数据包时，你可能会发现几乎看不到任何数据包，只能看到少量单播数据包，而捕获到的主要是广播/组播数据包；同时接口却显示某些接口上流过的流量远大于已捕获的流量。如果将两个或更多以太网接口加入网桥并启用[硬件卸载](../../bridging-and-switching.md#bridge-hardware-offloading)，那么将使用交换芯片在端口之间转发数据包。要理解为什么只捕获到部分数据包，必须先了解交换芯片如何与 CPU 互连。在本例中，我们可以使用一个通用 5 端口以太网路由器的框图：
 
 ![Switch Chip Block Diagram](/img/ec5a5a402792668a.webp)
 
@@ -279,14 +275,14 @@ add bridge=bridge1 tagged=ether1,ether2 untagged=ether3 vlan-ids=99
 ```
 
 :::danger
-启用 `vlan-filtering` 后，发往 CPU 的流量将被过滤掉；在启用 VLAN 过滤之前，应确保已设置[管理端口](/docs/bridging-and-switching#management-access-configuration)。
+启用 `vlan-filtering` 后，发往 CPU 的流量将被过滤掉；在启用 VLAN 过滤之前，应确保已设置[管理端口](../../bridging-and-switching.md#management-access-configuration)。
 :::
 
 ## 在带物理接口的网桥中使用 VLAN {#vlan-in-a-bridge-with-a-physical-interface}
 
 ---
 
-此情形与 [网桥中的网桥上的 VLAN](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#vlan-on-a-bridge-in-a-bridge) 非常相似。最常见的用例是将物理接口与 VLAN 桥接（简化的 trunk/access 端口配置）。在这种配置中，你可能需要在一侧发送带标签的流量，在另一侧发送不带标签的流量。为此，请在 trunk 端口（带标签侧）上创建 VLAN 接口，然后创建网桥，并将 VLAN 接口和物理接口（不带标签侧）都添加为网桥端口。
+此情形与 [网桥中的网桥上的 VLAN](./layer2-misconfiguration.md#vlan-on-a-bridge-in-a-bridge) 非常相似。最常见的用例是将物理接口与 VLAN 桥接（简化的 trunk/access 端口配置）。在这种配置中，你可能需要在一侧发送带标签的流量，在另一侧发送不带标签的流量。为此，请在 trunk 端口（带标签侧）上创建 VLAN 接口，然后创建网桥，并将 VLAN 接口和物理接口（不带标签侧）都添加为网桥端口。
 
 ### 配置 {#configuration-5}
 
@@ -329,14 +325,14 @@ add bridge=bridge1 tagged=ether1 untagged=ether2 vlan-ids=99
 ```
 
 :::danger
-启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置好[管理端口](/docs/bridging-and-switching#management-access-configuration)。
+启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置好[管理端口](../../bridging-and-switching.md#management-access-configuration)。
 :::
 
 ## 物理接口上的桥接 VLAN {#bridged-vlan-on-physical-interfaces}
 
 ---
 
-与[网桥中的网桥上的 VLAN](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#vlan-on-a-bridge-in-a-bridge)非常类似：设想以下场景。网络中有多台交换机，通过 VLAN 隔离特定的二层域，并将这些交换机连接到一台路由器，由该路由器分配地址并将流量路由到外部网络。为实现冗余，将所有交换机直接连接到路由器并启用 RSTP，但为了能够设置 DHCP Server，决定在每台连接到交换机的物理接口上为每个 VLAN 创建一个 VLAN 接口，再将这些 VLAN 接口加入同一个网桥。网络拓扑图如下：
+与[网桥中的网桥上的 VLAN](./layer2-misconfiguration.md#vlan-on-a-bridge-in-a-bridge)非常类似：设想以下场景。网络中有多台交换机，通过 VLAN 隔离特定的二层域，并将这些交换机连接到一台路由器，由该路由器分配地址并将流量路由到外部网络。为实现冗余，将所有交换机直接连接到路由器并启用 RSTP，但为了能够设置 DHCP Server，决定在每台连接到交换机的物理接口上为每个 VLAN 创建一个 VLAN 接口，再将这些 VLAN 接口加入同一个网桥。网络拓扑图如下：
 
 ![Bridged VLANs](/img/3cff20b2aa3e5fb4.webp)
 
@@ -407,14 +403,14 @@ add name=vlan20 interface=bridge vlan-id=20
 ```
 
 :::danger
-启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置好[管理端口](/docs/bridging-and-switching#management-access-configuration)。
+启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置好[管理端口](../../bridging-and-switching.md#management-access-configuration)。
 :::
 
-## Bridged VLAN
+## 桥接 VLAN {#bridged-vlan}
 
 ---
 
-这是[物理接口上的桥接 VLAN](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridged-vlan-on-physical-interfaces) 的更简化场景，但此处只需将创建于不同物理接口上的两个或多个 VLAN 桥接在一起。这是非常常见的配置类型，值得单独成文，因为此类配置错误已导致多起网络故障。这种配置也用于 VLAN 转换。
+这是[物理接口上的桥接 VLAN](./layer2-misconfiguration.md#bridged-vlan-on-physical-interfaces) 的更简化场景，但此处只需将创建于不同物理接口上的两个或多个 VLAN 桥接在一起。这是非常常见的配置类型，值得单独成文，因为此类配置错误已导致多起网络故障。这种配置也用于 VLAN 转换。
 
 ### 配置 {#configuration-7}
 
@@ -463,7 +459,7 @@ add bridge=bridge1 tagged=ether1,ether2 vlan-ids=10
 ```
 
 :::danger
-启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置好[管理端口](/docs/bridging-and-switching#management-access-configuration)。
+启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置好[管理端口](../../bridging-and-switching.md#management-access-configuration)。
 :::
 
 ## 未启用硬件卸载的网桥 VLAN 过滤 {#bridge-vlan-filtering-without-hardware-offloading}
@@ -502,11 +498,11 @@ add bridge=bridge1 tagged=ether1 untagged=ether4 vlan-ids=40
 
 ### 解决方案 {#solution-8}
 
-在使用网桥 VLAN 过滤前，请检查设备在硬件层面是否支持该功能。兼容性表格可在[网桥硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)章节中找到。目前每种设备都需要不同的配置方法。下面列出了为了利用硬件卸载的优势，设备上应使用哪种配置：
+在使用网桥 VLAN 过滤前，请检查设备在硬件层面是否支持该功能。兼容性表格可在[网桥硬件卸载](../../bridging-and-switching.md#bridge-hardware-offloading)章节中找到。目前每种设备都需要不同的配置方法。下面列出了为了利用硬件卸载的优势，设备上应使用哪种配置：
 
-- [MikroTik devices with Marvell Prestera switch](/docs/bridging-and-switching#bridge-vlan-filtering)
-- [CRS1xx/CRS2xx series devices](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples#vlan)
-- [Other devices with a switch chip](/docs/bridging-and-switching/switch-chip-features#setup-examples)
+- [MikroTik devices with Marvell Prestera switch](../../bridging-and-switching.md#bridge-vlan-filtering)
+- [CRS1xx/CRS2xx series devices](./crs1xx-2xx-series-switches-examples.md#vlan)
+- [Other devices with a switch chip](../switch-chip-features.md#setup-examples)
 
 ## 具有多个交换芯片的设备上的交换芯片 VLAN {#switch-chip-vlans-on-devices-with-several-switch-chips}
 

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/sniffer/packet"
 sidebar_position: 1
 title: "packet"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/sniffer/packet
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T04:17:12.999Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

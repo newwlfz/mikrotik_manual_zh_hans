@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/meshpoint-paths"
 sidebar_position: 15
 title: "meshpoint-paths"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/meshpoint-paths
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T03:18:34.417Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

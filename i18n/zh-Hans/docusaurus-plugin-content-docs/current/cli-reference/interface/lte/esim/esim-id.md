@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/lte/esim/esim-id"
 sidebar_position: 4
 title: "esim-id"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/esim/esim-id
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T00:04:46.611Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

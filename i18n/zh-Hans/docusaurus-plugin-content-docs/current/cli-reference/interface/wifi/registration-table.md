@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/registration-table"
 sidebar_position: 20
 title: "registration-table"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/registration-table
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T03:18:34.417Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/wifi/registration-table 
 **类型：** 目录
 
-与 Wi-Fi 接口关联的客户端，包含信号、速率和计数器。删除条目会解除该客户端的认证，随后客户端会重新关联。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+与 Wi-Fi 接口关联的客户端，包含信号、速率和计数器。删除条目会解除该客户端的认证，随后客户端会重新关联。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="authorized">The client has authenticated successfully.</ArgTableRow>

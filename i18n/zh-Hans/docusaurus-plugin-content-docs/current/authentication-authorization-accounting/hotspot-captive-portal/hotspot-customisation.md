@@ -8,15 +8,11 @@ tags:
   - 'servlet-pages'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T12:44:42.589Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "Hotspot 自定义"
 ---
 
-[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 向用户显示的页面是路由器上的 HTML 文件。你可以编辑这些页面，也可以为每个 HotSpot 服务器配置文件分别指定一套页面。页面中包含变量，例如 `$(username)`；路由器在提供页面时，会将变量替换为对应的值。
+[HotSpot](../hotspot-captive-portal.md) 向用户显示的页面是路由器上的 HTML 文件。你可以编辑这些页面，也可以为每个 HotSpot 服务器配置文件分别指定一套页面。页面中包含变量，例如 `$(username)`；路由器在提供页面时，会将变量替换为对应的值。
 
 ## 页面所在位置 {#where-the-pages-are}
 

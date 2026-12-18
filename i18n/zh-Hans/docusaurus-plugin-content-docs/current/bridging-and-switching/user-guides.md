@@ -7,11 +7,7 @@ tags:
   - 'switching'
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:14:54.193Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "网桥与交换案例研究"
 ---
 

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/lte/esim/send-notifications"
 sidebar_position: 7
 title: "send-notifications"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/lte/esim/send-notifications
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T00:04:46.611Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

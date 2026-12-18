@@ -7,11 +7,7 @@ tags:
   - 'firewall'
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T12:44:42.589Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "HotSpot - 强制门户"
 ---
 
@@ -24,7 +20,7 @@ HotSpot 可以：
 - 根据 MAC 地址让已知设备无需登录页面即可登录；
 - 提供无需账户的限时试用访问；
 - 允许选定的站点、服务和设备免登录通过（walled garden 和 IP bindings）；
-- 显示你自己的登录页面，请参阅 [HotSpot 自定义](/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation)。
+- 显示你自己的登录页面，请参阅 [HotSpot 自定义](./hotspot-captive-portal/hotspot-customisation.md)。
 
 ## 开始之前 {#before-you-start}
 
@@ -228,7 +224,7 @@ Columns: LIST, ADDRESS, CREATION-TIME
 - 该证书对登录页面的 DNS 名称有效，即服务器配置文件的 `dns-name`。
 - 用户设备信任签发该证书的机构。由公共证书颁发机构签发的证书无需在设备上进行任何设置即可满足此条件。
 
-本示例使用路由器的 IP Cloud 名称作为登录页面的名称，并为该名称使用 Let's Encrypt 证书。必须先启用 IP Cloud DDNS 服务；请参阅 [Let's Encrypt 证书](/docs/authentication-authorization-accounting/certificates#lets-encrypt-certificate)。如需改用自有域名，请参阅 [为自有域名申请证书](/docs/authentication-authorization-accounting/certificates#certificate-for-your-own-domain-name)。
+本示例使用路由器的 IP Cloud 名称作为登录页面的名称，并为该名称使用 Let's Encrypt 证书。必须先启用 IP Cloud DDNS 服务；请参阅 [Let's Encrypt 证书](./certificates.md#lets-encrypt-certificate)。如需改用自有域名，请参阅 [为自有域名申请证书](./certificates.md#certificate-for-your-own-domain-name)。
 
 申请证书：
 
@@ -378,7 +374,7 @@ Columns: DST-HOST, DST-PORT, ACTION, HITS
 
 存在于 `/ip/hotspot/user` 中的用户仍从本地列表登录。由 RADIUS 认证的会话在 `/ip/hotspot/active` 中带有 `R` 标志。服务器的回复可以设置会话的限制，例如用 `Session-Timeout` 设置会话时间，用 `Mikrotik-Rate-Limit` 设置速率限制。当 `radius-accounting=yes`（默认）时，路由器还会为每个会话发送计费记录。
 
-属性列在 [RADIUS](/docs/authentication-authorization-accounting/radius) 页面上。[User Manager](/docs/authentication-authorization-accounting/user-manager) 是一个运行在 RouterOS 上的 RADIUS 服务器。
+属性列在 [RADIUS](./radius.md) 页面上。[用户管理器](./user-manager.md) 是一个运行在 RouterOS 上的 RADIUS 服务器。
 
 ## HotSpot 的工作方式 {#how-hotspot-behaves}
 
@@ -501,5 +497,5 @@ Flags: D - DYNAMIC
 
 ## 阅读更多 {#read-more}
 
-- [HotSpot 定制](/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation)：你自己的登录页面。
-- CLI 参考：[`/ip/hotspot`](/docs/cli-reference/ip/hotspot)、[`/ip/hotspot/profile`](/docs/authentication-authorization-accounting/docs/cli-reference/ip/hotspot/profile)、[`/ip/hotspot/user`](/docs/authentication-authorization-accounting/user)、[`/ip/hotspot/user/profile`](/docs/cli-reference/ip/hotspot/user/profile)、[`/ip/hotspot/active`](/docs/cli-reference/ip/hotspot/active)、[`/ip/hotspot/host`](/docs/cli-reference/ip/hotspot/host)、[`/ip/hotspot/walled-garden`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/walled-garden/ip`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/ip-binding`](/docs/cli-reference/ip/hotspot/ip-binding)、[`/ip/hotspot/cookie`](/docs/cli-reference/ip/hotspot/cookie)、[`/ip/hotspot/setup`](/docs/cli-reference/ip/hotspot/setup)。
+- [HotSpot 定制](./hotspot-captive-portal/hotspot-customisation.md)：你自己的登录页面。
+- CLI 参考：[`/ip/hotspot`](/docs/cli-reference/ip/hotspot)、[`/ip/hotspot/profile`](/docs/authentication-authorization-accounting/docs/cli-reference/ip/hotspot/profile)、[`/ip/hotspot/user`](./user.md)、[`/ip/hotspot/user/profile`](/docs/cli-reference/ip/hotspot/user/profile)、[`/ip/hotspot/active`](/docs/cli-reference/ip/hotspot/active)、[`/ip/hotspot/host`](/docs/cli-reference/ip/hotspot/host)、[`/ip/hotspot/walled-garden`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/walled-garden/ip`](/docs/cli-reference/ip/hotspot/walled-garden)、[`/ip/hotspot/ip-binding`](/docs/cli-reference/ip/hotspot/ip-binding)、[`/ip/hotspot/cookie`](/docs/cli-reference/ip/hotspot/cookie)、[`/ip/hotspot/setup`](/docs/cli-reference/ip/hotspot/setup)。

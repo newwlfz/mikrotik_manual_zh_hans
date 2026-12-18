@@ -6,11 +6,7 @@ tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/troubleshooting
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "无法升级 SwOS"
 ---
 

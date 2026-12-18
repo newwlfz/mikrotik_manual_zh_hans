@@ -11,11 +11,7 @@ tags:
   - 'acme'
   - 'scep'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/certificates
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T12:44:42.589Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "证书"
 ---
 
@@ -581,7 +577,7 @@ Columns: AUTHORITY, STATUS, COMMON-NAME, CREATED
 
 没有密码的请求保持 `pending` 状态。在授权机构上使用 `/certificate/scep-server/requests/grant` 批准它。客户端下次向服务器请求时会获取证书。
 
-## ACME client
+## ACME 客户端 {#acme-client}
 
 ACME 客户端从公共证书颁发机构获取证书，并自动续期。浏览器和其他设备无需导入任何内容即可信任此类证书。
 
@@ -676,7 +672,7 @@ RouterOS 内置一份公共根证书颁发机构列表。各项服务使用该�
 | ISRG | Root YE | `A3C8265A8EA14CD03563FC9B23C83AAE56F34F56` |
 | ISRG | Root YR | `DEE75B60D0226D40287D3F0D01FEA4B552B45194` |
 
-### SMIPS built-in CAs
+### SMIPS 内置 CA {#smips-built-in-cas}
 
 SMIPS 设备具有精简的内置 CA 信任存储：
 
@@ -696,4 +692,4 @@ SMIPS 设备具有精简的内置 CA 信任存储：
 - 具有弱 RSA 公钥指数（7 或更小）的证书仍可继续工作。在 `/certificate/print` 中，此类证书会带有注释 `key uses insecure RSA public exponent!` 标记。请用密钥更强的证书替换此类证书。
 - 证书检查会将有效期与设备的时钟进行比较。在依赖这些检查之前，请先设置时钟，例如使用 [NTP 客户端](/docs/system-information-and-utilities/ntp)。
 
-有关所有属性和命令，请参阅 CLI 参考中的 [`/certificate`](/docs/cli-reference/certificate)、[`/certificate/settings`](/docs/cli-reference/certificate/settings)、[`/certificate/crl`](/docs/cli-reference/certificate/crl)、[`/certificate/builtin`](/docs/cli-reference/certificate/builtin) 和 [`/certificate/scep-server`](/docs/cli-reference/certificate/scep-server)。
+有关所有属性和命令，请参阅 CLI 参考中的 [`/certificate`](../cli-reference/certificate.md)、[`/certificate/settings`](../cli-reference/certificate/settings.md)、[`/certificate/crl`](../cli-reference/certificate/crl.md)、[`/certificate/builtin`](../cli-reference/certificate/builtin.md) 和 [`/certificate/scep-server`](../cli-reference/certificate/scep-server.md)。

@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/vpls"
 title: "vpls"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vpls
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T01:48:10.691Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 **条件：** !smips
 **类型：** 目录
 
-所有 VPLS 接口的列表。该菜单还会显示基于 BGP 的 VPLS 所创建的动态接口。请参阅 [VPLS](/docs/cli-reference/interface/vpls)。
+所有 VPLS 接口的列表。该菜单还会显示基于 BGP 的 VPLS 所创建的动态接口。请参阅 [VPLS](./vpls.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>
@@ -52,6 +48,6 @@ Whether the pseudowire uses the control word (RFC 4623 Section 4), which lets th
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
-<ArgTableRow arg="bgp-vpls" typ="enum">Name of the [BGP VPLS](/docs/cli-reference/interface/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
-<ArgTableRow arg="bgp-vpls-prfx" typ="string">Prefix of the [BGP VPLS](/docs/cli-reference/interface/vpls) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
+<ArgTableRow arg="bgp-vpls" typ="enum">Name of the [BGP VPLS](./vpls.md) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
+<ArgTableRow arg="bgp-vpls-prfx" typ="string">Prefix of the [BGP VPLS](./vpls.md) instance used to create a dynamic VPLS interface (RFC 4761 Section 3.2).</ArgTableRow>
 </ArgTable>

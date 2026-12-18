@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/vxlan"
 title: "vxlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vxlan
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T01:48:10.691Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## interface/vxlan 
 **类型：** 目录
 
-创建并配置 Virtual eXtensible Local Area Network (VXLAN) 接口，用于在路由式 IPv4 或 IPv6 底层网络之上构建二层覆盖网络。接口可携带 `comment`。有关转发、配置示例和硬件卸载的信息，请参阅 [VXLAN 指南](/docs/cli-reference/interface/vxlan)。
+创建并配置 Virtual eXtensible Local Area Network (VXLAN) 接口，用于在路由式 IPv4 或 IPv6 底层网络之上构建二层覆盖网络。接口可携带 `comment`。有关转发、配置示例和硬件卸载的信息，请参阅 [VXLAN 指南](./vxlan.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether the VXLAN interface is disabled. New interfaces are enabled by default.</ArgTableRow>

@@ -6,11 +6,7 @@ description: "配置 VXLAN 接口和静态 VTEP，在 IPv4 或 IPv6 上桥接二
 tags:
   - 'vxlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/vxlan
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:43:46.266Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 VXLAN（Virtual eXtensible Local Area Network）通过路由式 IP 网络承载二层帧。它使用 UDP 和 24 位 VXLAN Network Identifier（VNI）来区分覆盖网络。更大的标识符空间解决了 IEEE 802.1Q 的 4096 个 VLAN 限制。[RFC 7348](https://www.rfc-editor.org/rfc/rfc7348) 定义了该协议。
@@ -114,7 +110,7 @@ VLAN ID 与 VNI 是相互独立的标识符。网桥 VLAN 过滤决定哪些 VLA
     tagged=bridge-vlan,vxlan10070
 ```
 
-PVID 会为网桥和 VXLAN 端口创建 VLAN 10 的未打标签成员关系。显式的 VLAN 20 条目会使网桥接口和 VXLAN 端口成为带标签成员，从而允许路由器的本地 `vlan20` 接口与远端 VTEP 交换带标签的帧。有关物理接入端口和 trunk 端口的配置，请参阅[网桥 VLAN 配置](/docs/bridging-and-switching/user-guides/bridge-vlan-table)。
+PVID 会为网桥和 VXLAN 端口创建 VLAN 10 的未打标签成员关系。显式的 VLAN 20 条目会使网桥接口和 VXLAN 端口成为带标签成员，从而允许路由器的本地 `vlan20` 接口与远端 VTEP 交换带标签的帧。有关物理接入端口和 trunk 端口的配置，请参阅[网桥 VLAN 配置](./user-guides/bridge-vlan-table.md)。
 
 检查两个 overlay 子网：
 
@@ -204,7 +200,7 @@ VXLAN 接口不会为每个远程 VTEP 维护单独的组播数据库。当启�
 
 ## 硬件卸载 {#hardware-offloading}
 
-支持的交换芯片在 `hw=yes` 时可以卸载 VXLAN 封装和解封装。VXLAN 接口和 VTEP 上的 `H` 标志表示硬件卸载条目。在设计卸载方案前，请查阅 [L3HW 设备支持矩阵](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support)；仅一个硬件卸载的网桥端口并不能证明完整的 VXLAN 路径已卸载。
+支持的交换芯片在 `hw=yes` 时可以卸载 VXLAN 封装和解封装。VXLAN 接口和 VTEP 上的 `H` 标志表示硬件卸载条目。在设计卸载方案前，请查阅 [L3HW 设备支持矩阵](./l3-hardware-offloading.md#l3hw-device-support)；仅一个硬件卸载的网桥端口并不能证明完整的 VXLAN 路径已卸载。
 
 支持的底层网络比软件 VXLAN 受到更多限制：
 
@@ -250,4 +246,4 @@ VXLAN 接口不会为每个远程 VTEP 维护单独的组播数据库。当启�
 
 为简洁起见，此处仅显示静态路由。当底层网络满足硬件限制时，OSPF 或 BGP 可以分发环回 VTEP 地址。
 
-有关所有接口、VTEP 和 FDB 属性，请参阅 [VXLAN CLI 参考](/docs/bridging-and-switching/vxlan)。
+有关所有接口、VTEP 和 FDB 属性，请参阅 [VXLAN CLI 参考](./vxlan.md)。

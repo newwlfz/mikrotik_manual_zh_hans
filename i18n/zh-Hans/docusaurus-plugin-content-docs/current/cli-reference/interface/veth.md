@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/veth"
 sidebar_position: 35
 title: "veth"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/veth
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T01:48:10.691Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -17,7 +13,7 @@ translation_source: "tm"
 **系统能力：** container
 **类型：** 目录
 
-虚拟以太网接口，用于将 Container 连接到 RouterOS。veth 的一端是 RouterOS 接口，另一端是使用该 veth 的 Container 的网络接口，其名称与 veth 相同，并使用 `container-mac-address`。地址、网关和 DHCP 设置在 Container 内部配置。仅当使用它的 Container 运行时，veth 才运行。参阅 [VETH](/docs/cli-reference/interface/veth)。
+虚拟以太网接口，用于将 Container 连接到 RouterOS。veth 的一端是 RouterOS 接口，另一端是使用该 veth 的 Container 的网络接口，其名称与 veth 相同，并使用 `container-mac-address`。地址、网关和 DHCP 设置在 Container 内部配置。仅当使用它的 Container 运行时，veth 才运行。参阅 [VETH](./veth.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Disabled: the veth is not used.</ArgTableRow>

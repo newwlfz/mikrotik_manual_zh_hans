@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/wireguard"
 title: "wireguard"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireguard
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T03:46:40.186Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## interface/wireguard
 **类型：** 目录
 
-[WireGuard](/docs/cli-reference/interface/wireguard) 在由公钥标识的对等点之间创建加密 IP 隧道。
+[WireGuard](./wireguard.md) 在由公钥标识的对等点之间创建加密 IP 隧道。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/vlan"
 sidebar_position: 36
 title: "vlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vlan
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T01:48:10.691Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

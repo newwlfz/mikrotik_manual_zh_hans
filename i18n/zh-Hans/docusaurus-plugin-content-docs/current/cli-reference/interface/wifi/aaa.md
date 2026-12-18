@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/aaa"
 sidebar_position: 1
 title: "aaa"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/aaa
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T02:19:01.268Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/wifi/aaa 
 **类型：** 目录
 
-AAA 配置文件：接入点如何为 MAC 地址认证和计费与 RADIUS 服务器通信。在接口或配置上通过 `aaa=` 指定配置文件，也可以内联方式设置其参数，如 `aaa.<parameter>`。在格式参数中，`a` 和 `A` 分别表示客户端 MAC 地址的一位十六进制数字（小写和大写），`i` 和 `I` 表示 AP 接口 MAC 地址的一位十六进制数字，`N` 表示接口名称，`S` 表示 SSID。其他所有字符均按原样使用。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+AAA 配置文件：接入点如何为 MAC 地址认证和计费与 RADIUS 服务器通信。在接口或配置上通过 `aaa=` 指定配置文件，也可以内联方式设置其参数，如 `aaa.<parameter>`。在格式参数中，`a` 和 `A` 分别表示客户端 MAC 地址的一位十六进制数字（小写和大写），`i` 和 `I` 表示 AP 接口 MAC 地址的一位十六进制数字，`N` 表示接口名称，`S` 表示 SSID。其他所有字符均按原样使用。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

@@ -8,11 +8,7 @@ tags:
   - 'pfc'
   - 'mtu'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T16:12:16.943Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "NVIDIA DGX Spark 集群"
 ---
 
@@ -20,7 +16,7 @@ NVIDIA DGX Spark 是一台配备 128 GB 内存的桌面 AI 计算机。将多台
 
 按本页所述配置的 MikroTik 交换机，可让模型跨多台设备运行，速度与设备间直连电缆相当，并具备直连电缆所不具备的能力。每台设备都通过一根高速电缆与其他设备互通，因此无需重新布线，即可增加设备或将它们拆分为独立的模型服务器。同一网络还可分发模型文件、在模型运行时承载其他传输，并在保留可用端口的情况下将设备连接到存储服务器或路由器。
 
-本页帮助您选择设备数量和交换机。随后介绍两个四台设备的网络：每台设备 100 Gbit/s 的 CRS504，以及每台设备 200 Gbit/s 的 CRS804。[示例配置](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#example-setups) 在任一网络上运行 DeepSeek V4.1 Flash，作为小型团队的编程助手，源代码保留在办公室内。
+本页帮助您选择设备数量和交换机。随后介绍两个四台设备的网络：每台设备 100 Gbit/s 的 CRS504，以及每台设备 200 Gbit/s 的 CRS804。[示例配置](./nvidia-dgx-spark.md#example-setups) 在任一网络上运行 DeepSeek V4.1 Flash，作为小型团队的编程助手，源代码保留在办公室内。
 
 ## 规划集群 {#plan-the-cluster}
 
@@ -33,7 +29,7 @@ NVIDIA DGX Spark 是一台配备 128 GB 内存的桌面 AI 计算机。将多台
 | 在用户较多时提高总吞吐量 | 4 | CRS504 或 CRS804 | 如果模型可容纳于两个单元，考虑使用两台服务器，每台各两个单元 |
 | 在模型运行时于单元之间复制大文件 | 4 | CRS804 | 将模型流量与批量流量分开 |
 
-例如，DeepSeek V4 Flash（167 GB）可在两个单元上运行。更大的 DeepSeek V4.1 Flash（510 GB）无法容纳于两个单元；[示例配置](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#example-setups)使用四个单元，并在每个单元的磁盘上放置一份模型副本。
+例如，DeepSeek V4 Flash（167 GB）可在两个单元上运行。更大的 DeepSeek V4.1 Flash（510 GB）无法容纳于两个单元；[示例配置](./nvidia-dgx-spark.md#example-setups)使用四个单元，并在每个单元的磁盘上放置一份模型副本。
 
 ### 集群规模与服务器布局 {#cluster-size-and-server-layout}
 
@@ -56,11 +52,11 @@ NVIDIA DGX Spark 是一台配备 128 GB 内存的桌面 AI 计算机。将多台
 | CRS804-4DDQ-hRM | 4 × 400G QSFP56-DD | 4；使用 400G 转 2 × 200G 分支线缆时为 8 | 200 Gbit/s |
 | CRS812-8DS-2DQ-2DDQ-RM | 2 × 400G QSFP56-DD，2 × 200G QSFP56 | 6；在 400G 端口上使用分支线缆 | 200 Gbit/s |
 
-- **文本生成：** [DeepSeek V4.1 Flash 示例](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash)的模型服务器在 100 和 200 Gbit/s 下运行速度相近。更快的网络链路本身并不意味着更快的回答。更快的 [spark-ds41f](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f) 服务器在 200 Gbit/s 下读取长提示词约快 13%，并发处理 16 个请求时快 8% 到 13%。
+- **文本生成：** [DeepSeek V4.1 Flash 示例](./nvidia-dgx-spark/deepseek-v4-1-flash.md)的模型服务器在 100 和 200 Gbit/s 下运行速度相近。更快的网络链路本身并不意味着更快的回答。更快的 [spark-ds41f](./nvidia-dgx-spark/spark-ds41f.md) 服务器在 200 Gbit/s 下读取长提示词约快 13%，并发处理 16 个请求时快 8% 到 13%。
 - **网络容量：** 200 Gbit/s 链路使模型加载、存储流量和长提示词获得两倍容量。任务完成速度能提升多少取决于工作负载。NVIDIA 的交换式 DGX Spark 配置规定每台设备为 200 Gbit/s。
 - **其他设备：** 存储服务器或通往另一台交换机的链路也要占用一个端口。四台设备会占用 CRS504 的全部四个 QSFP 端口。
-- **线缆：** 每台设备使用一根 QSFP 线缆连接到交换机，速率与交换机端口一致（参见[线缆与链路](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#cables-and-links)）。表中的分支线缆选项将一个 400 Gbit/s 交换机端口拆分为两个 200 Gbit/s 连接，每台设备一个。还需计入每台设备单独连接办公网络的 Ethernet 连接，以及对交换机管理端口的访问。
-- **共享流量：** CRS504 和 CRS804 均支持 Priority-based Flow Control (PFC)，可在与批量传输共享的网络中保护模型流量。仅用于集群的 100 Gbit/s 网络无需流控，如 CRS504 示例所示。CRS804 示例使用 PFC。CRS812 与 CRS804 使用相同的交换芯片（98DX7335）。各交换机型号的支持情况请参阅 [QoS 设备支持](/docs/bridging-and-switching/quality-of-service#qos-device-support)。
+- **线缆：** 每台设备使用一根 QSFP 线缆连接到交换机，速率与交换机端口一致（参见[线缆与链路](./nvidia-dgx-spark.md#cables-and-links)）。表中的分支线缆选项将一个 400 Gbit/s 交换机端口拆分为两个 200 Gbit/s 连接，每台设备一个。还需计入每台设备单独连接办公网络的 Ethernet 连接，以及对交换机管理端口的访问。
+- **共享流量：** CRS504 和 CRS804 均支持 Priority-based Flow Control (PFC)，可在与批量传输共享的网络中保护模型流量。仅用于集群的 100 Gbit/s 网络无需流控，如 CRS504 示例所示。CRS804 示例使用 PFC。CRS812 与 CRS804 使用相同的交换芯片（98DX7335）。各交换机型号的支持情况请参阅 [QoS 设备支持](../quality-of-service.md#qos-device-support)。
 
 ## 示例配置 {#example-setups}
 
@@ -68,8 +64,8 @@ NVIDIA DGX Spark 是一台配备 128 GB 内存的桌面 AI 计算机。将多台
 
 | 示例 | 单用户速度 | 八用户时每用户速度 | 配置 |
 | :-- | --: | --: | :-- |
-| [面向小型团队的 DeepSeek V4.1 Flash](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash) | 75–80 tok/s | 26 tok/s | 现成的 vLLM 镜像 |
-| [使用 spark-ds41f 加速 DeepSeek V4.1 Flash](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/spark-ds41f) | 97–99 tok/s | 32–33 tok/s | 从源码构建的镜像，需更改每个单元 |
+| [面向小型团队的 DeepSeek V4.1 Flash](./nvidia-dgx-spark/deepseek-v4-1-flash.md) | 75–80 tok/s | 26 tok/s | 现成的 vLLM 镜像 |
+| [使用 spark-ds41f 加速 DeepSeek V4.1 Flash](./nvidia-dgx-spark/spark-ds41f.md) | 97–99 tok/s | 32–33 tok/s | 从源码构建的镜像，需更改每个单元 |
 
 上述速度包含模型的思考 token。
 
@@ -125,13 +121,13 @@ DGX Spark 的 QSFP 端口最高支持 200 Gbit/s。使用与交换机端口速�
 /interface/ethernet/monitor qsfp28-1-1 once
 ```
 
-正常工作的链路会显示 `status: link-ok` 和 `rate: 100Gbps`，在 CRS804 上则为 `200Gbps`。`sfp-vendor-part-number` 行标明了线缆的型号。在单元上，`ethtool enp1s0f0np0` 显示相同的速率和 `Link detected: yes`。如果链路无法建立，请参阅[故障排查](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#troubleshoot)。
+正常工作的链路会显示 `status: link-ok` 和 `rate: 100Gbps`，在 CRS804 上则为 `200Gbps`。`sfp-vendor-part-number` 行标明了线缆的型号。在单元上，`ethtool enp1s0f0np0` 显示相同的速率和 `Link detected: yes`。如果链路无法建立，请参阅[故障排查](./nvidia-dgx-spark.md#troubleshoot)。
 
 ### 集群网络的工作原理 {#how-the-cluster-network-works}
 
 这些设备通过基于 Converged Ethernet version 2（RoCEv2）的远程直接内存访问（RDMA）交换数据。RoCEv2 可恢复丢失的数据包，但速度较慢：当多台设备同时向一台设备发送批量流量时，未启用流控的交换机会丢弃数据包，传输速度会急剧下降。
 
-模型服务器自身的流量远低于链路速率（参见[模型服务器的网络负载](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#network-load-of-a-model-server)），因此仅承载集群推理流量的网络无需流控。CRS504 示例仅使用巨型帧。基于优先级的流控（PFC）会暂停某一流量类别的发送方，而不是丢弃其数据包，并且不影响其他类别。CRS804 示例将 PFC 与 ECN 结合使用，使推理流量在 200 Gbit/s 下保持无损且高速，即使同时存在批量传输也是如此。
+模型服务器自身的流量远低于链路速率（参见[模型服务器的网络负载](./nvidia-dgx-spark.md#network-load-of-a-model-server)），因此仅承载集群推理流量的网络无需流控。CRS504 示例仅使用巨型帧。基于优先级的流控（PFC）会暂停某一流量类别的发送方，而不是丢弃其数据包，并且不影响其他类别。CRS804 示例将 PFC 与 ECN 结合使用，使推理流量在 200 Gbit/s 下保持无损且高速，即使同时存在批量传输也是如此。
 
 ## 以 100 Gbit/s 将四台设备连接到 CRS504 {#connect-four-units-to-a-crs504-at-100-gbits}
 
@@ -139,7 +135,7 @@ DGX Spark 的 QSFP 端口最高支持 200 Gbit/s。使用与交换机端口速�
 
 ### 配置交换机 {#configure-the-switch}
 
-将连接各设备的四个端口加入同一个网桥。硬件卸载会以线速转发这些端口的流量。将集群的所有端口保留在同一个网桥中：在此交换机上，只有一个网桥会进行硬件卸载（请参阅[单个交换芯片上的网桥](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridges-on-a-single-switch-chip)）。如果交换机已有包含这些端口的网桥，请跳过此步骤。
+将连接各设备的四个端口加入同一个网桥。硬件卸载会以线速转发这些端口的流量。将集群的所有端口保留在同一个网桥中：在此交换机上，只有一个网桥会进行硬件卸载（请参阅[单个交换芯片上的网桥](./layer2-misconfiguration.md#bridges-on-a-single-switch-chip)）。如果交换机已有包含这些端口的网桥，请跳过此步骤。
 
 ```routeros
 /interface/bridge/add name=bridge1
@@ -198,11 +194,11 @@ ping -c 3 -M do -s 8972 192.168.101.22
 
 ## 使用 PFC 将四台设备以 200 Gbit/s 连接到 CRS804 {#connect-four-units-to-a-crs804-at-200-gbits-with-pfc}
 
-同一团队还在各设备之间复制模型文件，并在集群上运行第二个作业。四台设备连接到 CRS804-4DDQ，每台各用一条 200 Gbit/s 线缆。PFC 在流量类别 3 中保持推理流量无损，并且只暂停向繁忙端口发送数据的设备。显式拥塞通知（ECN）使这些设备在交换机不得不暂停它们之前先降速，因此队列保持较短，推理流量不会排在批量数据之后等待。批量 RDMA 传输可以共享流量类别 3：它们不丢包，文本生成也能保持大部分速度（参见 [批量传输与文本生成](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#bulk-transfers-and-text-generation)）。将其他批量流量（例如通过 TCP 进行的文件复制）留在默认类别：交换机在拥塞时会丢弃这些流量，而其协议会自动恢复。所有流量仍共享链路带宽和各设备的网络适配器。代价是需要在交换机和每台设备上配置 QoS，并且模型服务器必须标记其 RDMA 流量。
+同一团队还在各设备之间复制模型文件，并在集群上运行第二个作业。四台设备连接到 CRS804-4DDQ，每台各用一条 200 Gbit/s 线缆。PFC 在流量类别 3 中保持推理流量无损，并且只暂停向繁忙端口发送数据的设备。显式拥塞通知（ECN）使这些设备在交换机不得不暂停它们之前先降速，因此队列保持较短，推理流量不会排在批量数据之后等待。批量 RDMA 传输可以共享流量类别 3：它们不丢包，文本生成也能保持大部分速度（参见 [批量传输与文本生成](./nvidia-dgx-spark.md#bulk-transfers-and-text-generation)）。将其他批量流量（例如通过 TCP 进行的文件复制）留在默认类别：交换机在拥塞时会丢弃这些流量，而其协议会自动恢复。所有流量仍共享链路带宽和各设备的网络适配器。代价是需要在交换机和每台设备上配置 QoS，并且模型服务器必须标记其 RDMA 流量。
 
 PFC 在两个方向上都会生效。交换机暂停向繁忙端口发送数据的设备，而接收设备也会暂停交换机：其两个网络接口各承担约 100 Gbit/s，因此无法总是在单个接口上承受 200 Gbit/s 的突发流量。如果没有 PFC，例如仅使用 ECN，接收设备会在其网络适配器中丢弃数据包。应将 ECN 与 PFC 配合使用，而不是用 ECN 取代 PFC。
 
-Fabric 网桥上的其他设备（例如路由器或存储服务器）在默认类别中发送流量。此类流量即使只有几个 Gbit/s，对文本生成的影响也很小。如果这些设备发送组播，请启用 IGMP snooping，以免网桥将其泛洪到每台设备和交换机 CPU（参见 [Bridge IGMP/MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)）。
+Fabric 网桥上的其他设备（例如路由器或存储服务器）在默认类别中发送流量。此类流量即使只有几个 Gbit/s，对文本生成的影响也很小。如果这些设备发送组播，请启用 IGMP snooping，以免网桥将其泛洪到每台设备和交换机 CPU（参见 [Bridge IGMP/MLD snooping](./bridge-igmp-mld-snooping.md)）。
 
 ### 配置交换机 {#configure-the-switch-1}
 
@@ -236,9 +232,9 @@ set [find traffic-class=3] ecn=yes
 set wred-threshold=high
 ```
 
-当流量类别 3 的队列增长时，交换机会用 ECN 标记其数据包。接收单元用拥塞通知数据包进行应答，发送方在其数据达到暂停阈值之前减慢速度。PFC 仅在突发流量来得更快时，才暂停向繁忙端口发送的单元：在空闲无损缓冲区的 10% 处暂停，并在低于该值 5% 时允许该单元再次发送。其他单元继续发送。PFC 接收还需要队列 3 的出向速率，交换机会在这些端口上自行设置该速率。其他取值请参阅 [PFC 阈值与 ECN](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#pfc-thresholds-and-ecn)。
+当流量类别 3 的队列增长时，交换机会用 ECN 标记其数据包。接收单元用拥塞通知数据包进行应答，发送方在其数据达到暂停阈值之前减慢速度。PFC 仅在突发流量来得更快时，才暂停向繁忙端口发送的单元：在空闲无损缓冲区的 10% 处暂停，并在低于该值 5% 时允许该单元再次发送。其他单元继续发送。PFC 接收还需要队列 3 的出向速率，交换机会在这些端口上自行设置该速率。其他取值请参阅 [PFC 阈值与 ECN](./nvidia-dgx-spark.md#pfc-thresholds-and-ecn)。
 
-队列调度保持默认值，该默认调度会先发送流量类别 3，再发送默认类别，并为流量类别 6 提供严格优先级（参见[流量类别](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#traffic-classes)）。
+队列调度保持默认值，该默认调度会先发送流量类别 3，再发送默认类别，并为流量类别 6 提供严格优先级（参见[流量类别](./nvidia-dgx-spark.md#traffic-classes)）。
 
 ### 配置设备 {#configure-the-units-1}
 
@@ -281,7 +277,7 @@ sudo systemctl enable --now fabric-qos
 | `NCCL_IB_HCA` | `rocep1s0f0,roceP2p1s0f0` | NCCL 使用该端口的两个 RDMA 设备。 |
 | `NCCL_IB_MERGE_NICS` | `1` | NCCL 将这两个设备合并为一个 200 Gbit/s 连接。 |
 | `NCCL_IB_TC` | `106` | NCCL 使用 DSCP 26 标记其 RDMA 流量。 |
-| `B12X_ROCE_TRAFFIC_CLASS` | `106` | 在 [DeepSeek V4.1 Flash 示例](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash)的 vLLM 镜像中，NVIDIA 的 RDMA all-reduce 也以相同方式标记其流量。 |
+| `B12X_ROCE_TRAFFIC_CLASS` | `106` | 在 [DeepSeek V4.1 Flash 示例](./nvidia-dgx-spark/deepseek-v4-1-flash.md)的 vLLM 镜像中，NVIDIA 的 RDMA all-reduce 也以相同方式标记其流量。 |
 
 值 106 对应 DSCP 26 并设置了 ECN 能力位，交换机会将其映射到流量类别 3。其他 RDMA 软件（同样用于批量传输）有自己的流量类别设置；也将其设置为 106。其他批量流量保持未标记。
 
@@ -379,7 +375,7 @@ done
 - **交换机端口显示 `status: no-link`：**检查 monitor 输出是否显示 `sfp-module-present: yes`，并确认线缆插在设备的第一个 QSFP 端口：在设备上执行 `ip -br link`，未接线缆的端口对应的接口会显示 `NO-CARRIER`。如果线缆插在另一个端口（`enp1s0f1np1`），请将其移过来。如果 100 Gbit/s 链路仍无法建立，请手动设置交换机端口的链路速率：`/interface/ethernet/set qsfp28-1-1 auto-negotiation=no speed=100G-baseCR4`。CRS804 的 200 Gbit/s 链路请保持自动协商开启。
 - **CRS804 端口以 100 Gbit/s 运行：**线缆是 100G QSFP28 线缆。请使用 200G QSFP56 线缆。
 - **全尺寸 Ping 失败：**交换机端口的 `l2mtu` 小于 9000，或某台设备的 MTU 不一致。
-- **CRS804 上的 pause 计数器始终为 0：**仅当多台设备向同一台设备发送时才会出现 pause 帧。请运行 [PFC 测试](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark#test-pfc-under-load)。
+- **CRS804 上的 pause 计数器始终为 0：**仅当多台设备向同一台设备发送时才会出现 pause 帧。请运行 [PFC 测试](./nvidia-dgx-spark.md#test-pfc-under-load)。
 - **100 Gbit/s 端口上 `rx-fcs-error` 持续增长：**在该端口上设置 `fec-mode=fec91`。若不启用前向纠错，链路虽能建立，但会损坏部分数据包。
 - **200 Gbit/s 链路仅承载约 100 Gbit/s：**应用程序只使用了一个接口。请为其提供两个 RDMA 设备（`NCCL_IB_HCA`、`NCCL_IB_MERGE_NICS`）。
 - **链路重启后 NCCL 找不到 RoCE 设备：**使用 `ip -br addr` 检查每个地址是否位于各自的接口上。未绑定到自身接口的 NetworkManager 配置文件可能会在该端口的另一个接口上生效；MTU 命令会绑定每个配置文件。
@@ -398,13 +394,13 @@ done
 
 IP 流量类别是整个 IP 头字节：DSCP 26 左移两位（104），再加上 ECN 能力位（2）。
 
-交换机的默认队列调度会先发送高优先级组中的流量类别 3，再发送低优先级组中的默认类别 1，并以严格优先级发送流量类别 6。CRS804 示例保留此调度，因此当其他流量共享端口时，推理流量优先发送。如果网络中其他流量在 RDMA 负载下必须保留一部分带宽，则可改用 ETS 拆分带宽，如 [服务质量](/docs/bridging-and-switching/quality-of-service#rdma-over-converged-ethernet-roce) 的 RoCE 示例所示。
+交换机的默认队列调度会先发送高优先级组中的流量类别 3，再发送低优先级组中的默认类别 1，并以严格优先级发送流量类别 6。CRS804 示例保留此调度，因此当其他流量共享端口时，推理流量优先发送。如果网络中其他流量在 RDMA 负载下必须保留一部分带宽，则可改用 ETS 拆分带宽，如 [服务质量](../quality-of-service.md#rdma-over-converged-ethernet-roce) 的 RoCE 示例所示。
 
 ### PFC 阈值与 ECN {#pfc-thresholds-and-ecn}
 
 暂停阈值以字节为单位设置，例如 `pause-threshold=128KiB`，也可以按空闲无损缓冲区的比例设置，如 CRS804 示例所示。使用默认值 `auto` 时，RouterOS 会选择适用于大多数配置的阈值；CRS804 示例中的阈值和 ECN 是针对这些单元的流量调优的。在 CRS804 上，交换机会将该值舍入到几个档位之一，因此相近的值行为相同。恢复阈值是低于暂停阈值的差值，达到该值时被暂停的单元可以再次发送。
 
-每个阈值都会使该类保持无损。除非整个无损缓冲区达到全局上限，否则交换机只暂停向繁忙端口发送数据的单元：达到全局上限时，它会暂停每个单元（参见 [PFC](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc)）。在 CRS504 上，将暂停阈值保持在 25% 或更低：它没有动态缓冲区，而在 50% 时，两个单元向第三个单元发送数据可能会使其暂停全部四个单元。CRS804 仅在填充水平高得多时才会达到全局上限。在没有 ECN 的情况下，交换机会将被暂停单元的数据最多保留到阈值，与批量传输共享同一类的推理流量会排在其后等待。使用 ECN 时，发送方会在达到阈值之前减速，队列保持较短，阈值的影响就小得多。ECN 不能替代 PFC：没有 PFC，发生拥塞时会丢包。
+每个阈值都会使该类保持无损。除非整个无损缓冲区达到全局上限，否则交换机只暂停向繁忙端口发送数据的单元：达到全局上限时，它会暂停每个单元（参见 [PFC](../quality-of-service.md#priority-based-flow-control-pfc)）。在 CRS504 上，将暂停阈值保持在 25% 或更低：它没有动态缓冲区，而在 50% 时，两个单元向第三个单元发送数据可能会使其暂停全部四个单元。CRS804 仅在填充水平高得多时才会达到全局上限。在没有 ECN 的情况下，交换机会将被暂停单元的数据最多保留到阈值，与批量传输共享同一类的推理流量会排在其后等待。使用 ECN 时，发送方会在达到阈值之前减速，队列保持较短，阈值的影响就小得多。ECN 不能替代 PFC：没有 PFC，发生拥塞时会丢包。
 
 无损缓冲区的大小（`/interface/ethernet/switch/qos/settings` 中的 `lossless-buffers`）和直通转发可以保持默认值。
 
@@ -430,7 +426,7 @@ IP 流量类别是整个 IP 头字节：DSCP 26 左移两位（104），再加�
 
 ### 模型服务器的网络负载 {#network-load-of-a-model-server}
 
-[DeepSeek V4.1 Flash 示例](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/deepseek-v4-1-flash)的模型服务器使用 NVIDIA 的 RDMA all-reduce，这要求每个单元通过集群网络与其他所有单元直接通信。交换机通过每单元一根线缆提供这种连接。
+[DeepSeek V4.1 Flash 示例](./nvidia-dgx-spark/deepseek-v4-1-flash.md)的模型服务器使用 NVIDIA 的 RDMA all-reduce，这要求每个单元通过集群网络与其他所有单元直接通信。交换机通过每单元一根线缆提供这种连接。
 
 跨单元分布的模型服务器在生成每个 token 时会交换大量小消息。流量保持在较低水平：单用户时，每单元平均为几 Gbit/s；使用推测解码、16 个用户时，每单元低于 40 Gbit/s。两个单元之间经交换机通信的 RDMA 时延低于 3 µs，仅占每个 token 耗时的一小部分。因此，链路速率和交换机时延对文本生成速度影响很小。模型加载和存储会使用整条链路。
 
@@ -444,8 +440,8 @@ IP 流量类别是整个 IP 头字节：DSCP 26 左移两位（104），再加�
 
 ## 阅读更多 {#read-more}
 
-- [Quality of Service](/docs/bridging-and-switching/quality-of-service)
-- [Bridges on a single switch chip](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#bridges-on-a-single-switch-chip)
+- [服务质量](../quality-of-service.md)
+- [Bridges on a single switch chip](./layer2-misconfiguration.md#bridges-on-a-single-switch-chip)
 - [MTU in RouterOS](/docs/hardware/mtu-in-routeros)
 
-有关所有属性，请参阅 [`/interface/ethernet/switch/qos/priority-flow-control`](/docs/cli-reference/interface/ethernet/switch/qos/priority-flow-control)、[`/interface/ethernet/switch/qos/port`](/docs/cli-reference/interface/ethernet/switch/qos/port) 和 [`/interface/ethernet/switch/qos/profile`](/docs/cli-reference/interface/ethernet/switch/qos/profile) 的 CLI 参考。
+有关所有属性，请参阅 [`/interface/ethernet/switch/qos/priority-flow-control`](../../cli-reference/interface/ethernet/switch/qos/priority-flow-control.md)、[`/interface/ethernet/switch/qos/port`](../../cli-reference/interface/ethernet/switch/qos/port.md) 和 [`/interface/ethernet/switch/qos/profile`](../../cli-reference/interface/ethernet/switch/qos/profile.md) 的 CLI 参考。

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/cmr/layout/add-devices"
 sidebar_position: 1
 title: "add-devices"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/layout/add-devices
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T18:09:18.188Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

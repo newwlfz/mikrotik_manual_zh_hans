@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/ethernet/switch/l3hw-settings/advanced"
 title: "advanced"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T22:38:40.418Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -26,7 +22,7 @@ translation_source: "tm"
 Reset the Shortest HW Prefix (SHWP) and try the full route table offloading after this number of changes in the routing table.  
 At a partial offload, when the entire routing table does not fit into the hardware memory and shorter prefixes are redirected to the CPU, there is no need to try offloading route prefixes shorter than SHWP since those will get redirected to the CPU anyway, theoretically. However, significant changes to the routing table may lead to a different index layout and, therefore, a different number of routes that can be hw-offloaded. That's why it is recommended to do the full table re-indexing occasionally.
 Lowering this value may allow more routes to be hw-offloaded but increases CPU usage and vice-versa. Setting `shwp-reset-counter=0` always does full re-indexing after each routing table change.
-This setting is used only during Partial Offloading and has no effect when [`ipv4-shortest-hw-prefix`](/docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor#ipv4-shortest-hw-prefix)=0 (and ipv6, respectively).
+This setting is used only during Partial Offloading and has no effect when [`ipv4-shortest-hw-prefix`](./advanced/monitor.md#ipv4-shortest-hw-prefix)=0 (and ipv6, respectively).
 </ArgTableRow>
 <ArgTableRow arg="partial-offload-chunk" typ="num" syscap="prestera-bc2">
 The minimum number of routes for incremental adding in Partial Offloading.  

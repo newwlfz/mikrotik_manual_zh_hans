@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/mesh/traceroute"
 sidebar_position: 3
 title: "traceroute"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh/traceroute
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T00:33:01.901Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

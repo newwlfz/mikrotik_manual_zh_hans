@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/bridge/port/monitor"
 sidebar_position: 1
 title: "monitor"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bridge/port/monitor
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T21:09:10.668Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -41,7 +37,7 @@ Port role assigned by the (R/M)STP algorithm.
 
 In RouterOS the field displays RSTP role names such as `alternate-port` and `backup-port` also when `protocol-mode` is set to `stp`. STP treats all blocked ports alike, so this does not affect operation.
 
-See [STP and RSTP](/docs/bridging-and-switching/user-guides/spanning-tree-protocol#stp-and-rstp) for more details.
+See [STP and RSTP](../../../../bridging-and-switching/user-guides/spanning-tree-protocol.md#stp-and-rstp) for more details.
 </ArgTableRow>
 <ArgTableRow arg="edge-port" typ="bool">Whether the port is currently an edge port.</ArgTableRow>
 <ArgTableRow arg="edge-port-discovery" typ="bool">Whether the port is set to detect automatically that it is an edge port.</ArgTableRow>

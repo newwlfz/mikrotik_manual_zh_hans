@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/cmr/device/upgrade"
 sidebar_position: 6
 title: "upgrade"
 source: https://manual.mikrotik.com/docs/cli-reference/cmr/device/upgrade
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T17:41:13.860Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **软件包：** cmr
 **类型：** 命令
 
-为所选设备启动升级（作业）。升级将作为作业在 [`/cmr/upgrade/job`](/docs/cli-reference/cmr/upgrade/job) 中运行，并具有相同的作业状态和结果计数器。在控制台上，该命令会显示作业中的设备及其状态，直到按下 <kbd>Control</kbd>+<kbd>C</kbd> 或 `duration` 指定的时间结束；作业会在服务器上继续运行。使用 `order` 时，标签组会依次升级；请将其他设备通过其连接的设备（如交换机和网关）列在最后。
+为所选设备启动升级（作业）。升级将作为作业在 [`/cmr/upgrade/job`](../upgrade/job.md) 中运行，并具有相同的作业状态和结果计数器。在控制台上，该命令会显示作业中的设备及其状态，直到按下 <kbd>Control</kbd>+<kbd>C</kbd> 或 `duration` 指定的时间结束；作业会在服务器上继续运行。使用 `order` 时，标签组会依次升级；请将其他设备通过其连接的设备（如交换机和网关）列在最后。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="L" typ="controller">Include the CMR server itself (self-client).</ArgTableRow>

@@ -8,11 +8,7 @@ tags:
   - 'aaa'
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/ppp-aaa
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T12:44:42.589Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 RouterOS 的所有 PPP 服务器（[PPPoE](/docs/virtual-private-networks/pppoe)、[L2TP](/docs/virtual-private-networks/l2tp)、[SSTP](/docs/virtual-private-networks/sstp)、[OpenVPN](/docs/virtual-private-networks/openvpn)、[PPTP](/docs/virtual-private-networks/pptp)）共用一个用户数据库：
@@ -20,7 +16,7 @@ RouterOS 的所有 PPP 服务器（[PPPoE](/docs/virtual-private-networks/pppoe)
 - `/ppp/secret` 包含用户：名称、密码以及单个用户的设置。
 - `/ppp/profile` 包含配置文件：多个用户共享的设置，例如地址、DNS 服务器、速率限制和防火墙链。
 - `/ppp/active` 列出已连接的用户。
-- `/ppp/aaa` 对在路由器上没有 secret 的用户，将身份验证交给 [RADIUS](/docs/authentication-authorization-accounting/radius) 服务器。
+- `/ppp/aaa` 对在路由器上没有 secret 的用户，将身份验证交给 [RADIUS](./radius.md) 服务器。
 
 示例使用 L2TP 服务器。配置文件与 secret 在其他 PPP 服务器上的用法相同；CLI 参考中列出了少数并非适用于所有服务器的设置。
 
@@ -119,7 +115,7 @@ Flags: D - DYNAMIC
 
 默认配置中包含一条 FastTrack 规则，而简单队列不会限制经 FastTrack 处理的连接。有关如何让简单队列与其配合工作，请参阅[简单队列](/docs/firewall-and-quality-of-service/queues/simple-queue)。
 
-该值还可设置突发量、优先级和保证速率；[RADIUS](/docs/authentication-authorization-accounting/radius) 页面介绍了格式。`parent-queue` 使用户队列成为现有简单队列的子队列，`queue-type` 设置上传和下载的队列类型，`insert-queue-before` 设置队列在列表中的位置。
+该值还可设置突发量、优先级和保证速率；[RADIUS](./radius.md) 页面介绍了格式。`parent-queue` 使用户队列成为现有简单队列的子队列，`queue-type` 设置上传和下载的队列类型，`insert-queue-before` 设置队列在列表中的位置。
 
 ## 允许每个用户一个会话 {#allow-one-session-for-each-user}
 
@@ -278,7 +274,7 @@ Columns: ADDRESS, DUID, SERVER, STATUS
 
 ## 使用 RADIUS 认证用户 {#authenticate-users-with-radius}
 
-在 `/ppp/aaa` 中设置 `use-radius=yes` 后，对于路由器上没有 secret 的每个用户，路由器都会向 RADIUS 服务器查询。服务器可以为每个用户下发地址、速率限制以及配置文件中的大多数其他设置，路由器则将会话上报给它（`/ppp/aaa` 中的 `accounting` 和 `interim-update`）。对于服务器未下发的设置，RADIUS 用户从 PPP 服务器的默认配置文件中获取（服务器设置中的 `default-profile`），或从服务器在 Mikrotik-Group 属性中指定的配置文件中获取。有关配置方法和属性说明，请参阅 [RADIUS](/docs/authentication-authorization-accounting/radius)。
+在 `/ppp/aaa` 中设置 `use-radius=yes` 后，对于路由器上没有 secret 的每个用户，路由器都会向 RADIUS 服务器查询。服务器可以为每个用户下发地址、速率限制以及配置文件中的大多数其他设置，路由器则将会话上报给它（`/ppp/aaa` 中的 `accounting` 和 `interim-update`）。对于服务器未下发的设置，RADIUS 用户从 PPP 服务器的默认配置文件中获取（服务器设置中的 `default-profile`），或从服务器在 Mikrotik-Group 属性中指定的配置文件中获取。有关配置方法和属性说明，请参阅 [RADIUS](./radius.md)。
 
 RADIUS 服务器的 Framed-MTU 属性不会生效：PPP 在认证之前就已通过 LCP 协商 MTU。
 
@@ -297,7 +293,7 @@ RADIUS 服务器的 Framed-MTU 属性不会生效：PPP 在认证之前就已通
 ## 阅读更多 {#read-more}
 
 - [`/ppp/profile`](/docs/cli-reference/ppp/profile), [`/ppp/secret`](/docs/cli-reference/ppp/secret), [`/ppp/active`](/docs/cli-reference/ppp/active), [`/ppp/aaa`](/docs/cli-reference/ppp/aaa), [`/ppp/l2tp-secret`](/docs/cli-reference/ppp/l2tp-secret)
-- [RADIUS](/docs/authentication-authorization-accounting/radius)
+- [RADIUS](./radius.md)
 - [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue)
 - [PPPoE](/docs/virtual-private-networks/pppoe)
 - [L2TP](/docs/virtual-private-networks/l2tp)

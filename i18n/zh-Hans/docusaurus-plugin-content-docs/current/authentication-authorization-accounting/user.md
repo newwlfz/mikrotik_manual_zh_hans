@@ -8,11 +8,7 @@ tags:
   - 'radius'
   - 'user-groups'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T12:44:42.589Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "用户"
 ---
 
@@ -44,7 +40,7 @@ sidebar_label: "用户"
 
 用户名可包含字母、数字以及字符 `_` `.` `#` `-` `@`，必须以字母或数字结尾，且不能以 `.` 或 `-` 开头。
 
-有关全部用户属性，请参阅 CLI 参考中的 [`/user`](/docs/authentication-authorization-accounting/user)。
+有关全部用户属性，请参阅 CLI 参考中的 [`/user`](./user.md)。
 
 ## 更改密码 {#change-a-password}
 
@@ -125,7 +121,7 @@ RouterOS 有三个无法删除的默认用户组：
 - `logout` 会关闭空闲会话，并显示消息“`<name>` was logged out due to inactivity”。
 - `lockscreen` 会锁定会话，并要求输入用户密码才能恢复；<kbd>Control</kbd>+<kbd>D</kbd> 会关闭已锁定的会话。
 
-## SSH keys
+## SSH 密钥 {#ssh-keys}
 
 `/user/ssh-keys` 菜单存储分配给用户的 SSH 公钥，而 `/user/ssh-keys/private` 存储用于标识路由器自身的私钥；当路由器通过 SSH 连接其他设备时（例如使用 `/system/ssh` 或 `/tool/fetch`）会使用这些私钥。
 
@@ -162,9 +158,9 @@ OpenSSH 格式的私钥（`BEGIN OPENSSH PRIVATE KEY`）不被接受。有关所
 公钥指数较弱（7 或更低）的 RSA 密钥仍可继续使用，但会在 `/user/ssh-keys` 和 `/user/ssh-keys/private` 的 print 输出中显示 `key uses insecure RSA public exponent!` 注释标记。请将此类密钥对替换为更强的密钥对。
 :::
 
-## RADIUS authentication
+## RADIUS 认证 {#radius-authentication}
 
-路由器用户的远程 AAA 会通过 RADIUS 服务器对管理登录进行认证，并向其发送计费记录。请先配置 RADIUS 客户端：添加一个带有 `service=login` 的 [`/radius`](/docs/authentication-authorization-accounting/radius) 条目，然后启用 [`/user/aaa`](/docs/cli-reference/user/aaa)。对于 RADIUS 服务器，任何装有 [User Manager](/docs/authentication-authorization-accounting/user-manager) 软件包的 RouterOS 均可使用：
+路由器用户的远程 AAA 会通过 RADIUS 服务器对管理登录进行认证，并向其发送计费记录。请先配置 RADIUS 客户端：添加一个带有 `service=login` 的 [`/radius`](./radius.md) 条目，然后启用 [`/user/aaa`](/docs/cli-reference/user/aaa)。对于 RADIUS 服务器，任何装有 [用户管理器](./user-manager.md) 软件包的 RouterOS 均可使用：
 
 ```ros
 # on the RADIUS server
@@ -217,7 +213,7 @@ Columns: WHEN, NAME, ADDRESS, VIA
 
 ## 阅读更多 {#read-more}
 
-- [`/user`](/docs/authentication-authorization-accounting/user)、[`/user/settings`](/docs/cli-reference/user/settings)、[`/user/group`](/docs/authentication-authorization-accounting/docs/cli-reference/user/group)、[`/user/active`](/docs/cli-reference/user/active)、[`/user/aaa`](/docs/cli-reference/user/aaa)、[`/user/ssh-keys`](/docs/cli-reference/user/ssh-keys) 在 CLI 参考中
-- [RADIUS 客户端](/docs/authentication-authorization-accounting/radius)
-- [User Manager](/docs/authentication-authorization-accounting/user-manager)
+- [`/user`](./user.md)、[`/user/settings`](/docs/cli-reference/user/settings)、[`/user/group`](/docs/authentication-authorization-accounting/docs/cli-reference/user/group)、[`/user/active`](/docs/cli-reference/user/active)、[`/user/aaa`](/docs/cli-reference/user/aaa)、[`/user/ssh-keys`](/docs/cli-reference/user/ssh-keys) 在 CLI 参考中
+- [RADIUS 客户端](./radius.md)
+- [用户管理器](./user-manager.md)
 - [SSH](/docs/management-tools/ssh)

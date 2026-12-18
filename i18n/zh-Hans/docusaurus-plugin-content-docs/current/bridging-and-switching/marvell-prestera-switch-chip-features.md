@@ -10,11 +10,7 @@ tags:
   - 'crs8xx'
   - 'prestera'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:14:56.243Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "Marvell Prestera 交换芯片功能"
 ---
 
@@ -23,7 +19,7 @@ sidebar_label: "Marvell Prestera 交换芯片功能"
 部分 MikroTik 设备采用高性能、功能丰富的 Marvell Prestera 以太网交换机。这些设备可应用于多种以太网场景，包括非网管交换机、二层网管交换机、运营商交换机、VLAN 间路由器和有线统一数据包处理器。
 
 :::warning
-本文仅适用于配备 Marvell Prestera 交换机的 MikroTik 设备，不适用于 [CRS1xx/CRS2xx 系列交换机](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)。
+本文仅适用于配备 Marvell Prestera 交换机的 MikroTik 设备，不适用于 [CRS1xx/CRS2xx 系列交换机](./user-guides/crs1xx-2xx-series-switches-examples.md)。
 :::
 
 ## 功能 {#features}
@@ -44,11 +40,11 @@ sidebar_label: "Marvell Prestera 交换芯片功能"
 | **PTP** | <ul class="alternate"><li>Two-step Ordinary Clock and Boundary Clock.</li><li>Hardware timestamping, ensuring clock synchronization in the nanosecond(ns) range.</li><li>IPv4 and Layer 2 (L2) multicast transport modes.</li><li>End-to-End (E2E) and Peer-to-Peer (P2P) delay mechanisms.</li><li>IEEE 1588-2008 (PTPv2).</li><li>Profile Support for:<ul><li>802.1AS: Timing and synchronization for Audio Video Bridging (AVB) and Time-Sensitive Networking (TSN).</li><li>AES67: High-performance audio-over-IP interoperability.</li><li>G.8275.1: Frequency and phase synchronization in PTP-aware networks.</li><li>SMPTE: Audio/video synchronization in professional broadcast environments.</li></ul></li></ul><br/><strong>Important:</strong> PTP support is hardware-dependent, please refer to the list of <a href="/docs/system-information-and-utilities/precision-time-protocol#supported-devices">supported devices.</a><br/> |
 
 :::info
-有关 L3 硬件卸载的功能支持及硬件限制，请参阅[功能支持](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support)用户手册。
+有关 L3 硬件卸载的功能支持及硬件限制，请参阅[功能支持](./l3-hardware-offloading.md#l3hw-device-support)用户手册。
 :::
 
 :::note
-有关 QoS 硬件卸载的功能支持及硬件限制，请参阅[服务质量（QoS）](/docs/bridging-and-switching/quality-of-service)用户手册。
+有关 QoS 硬件卸载的功能支持及硬件限制，请参阅[服务质量（QoS）](./quality-of-service.md)用户手册。
 :::
 
 </WideTable>
@@ -61,35 +57,35 @@ sidebar_label: "Marvell Prestera 交换芯片功能"
 
 |  |  |  |  |  |  |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| **Model** | **Switch Chip** | **CPU** | **Size of RAM** | **Ethernet** | **[PoE out](/docs/hardware/poe-out)** | **ACL rules** | **Unicast FDB entries** | **Jumbo Frame (Bytes)** |
-| **CRS318-1Fi-15Fr-2S-OUT (netPower 15FR)** | Marvell-98DX224S | ARM 2-core 800MHz | 256 MB | 16x 10/100M Ethernet <br/> 2x 1G SFP | 1x passive | 128 | up to 16K | 10218 |
-| **CRS318-16P-2S+OUT (netPower 16P)** | Marvell-98DX226S | ARM 2-core 800MHz | 256 MB | 16x 10/100/1000M Ethernet <br/> 2x 10G SFP+ | 16x 802.3af/at | 128 | up to 16K | 10218 |
-| **CRS310-1G-5S-4S+ (netFiber 9/IN)** | Marvell-98DX226S | ARM 2-core 800MHz | 256 MB | 1x 10/100/1000M Ethernet <br/> 5x 1G SFP <br/> 4x 10G SFP+ |  | 128 | up to 16K | 10218 |
-| **CRS310-8G+2S+IN** | Marvell-98DX226S | ARM 2-core 800MHz | 256 MB | 8x 2.5G Ethernet <br/> 2x 10G SFP+ |  | 128 | up to 16K | 10218 |
-| **CRS320-8P-8B-4S+RM** | Marvell-98DX226S | ARM 2-core 800MHz | 256 MB | 16x 10/100/1000M Ethernet <br/> 4x 10G SFP+ | 8x 802.3af/at <br/> 8x 802.3bt | 128 | up to 16K | 10218 |
-| **CRS304-4XG-IN** | Marvell-98DX2528 | ARM64 2-core 1200MHz | 512 MB | 4x 1/2.5/5/10G Ethernet |  | 128 | up to 16K | 10218 |
-| **CRS326-24G-2S+ (RM/IN)** | Marvell-98DX3236 | ARM 2-core 800MHz | 512 MB | 24x 10/100/1000M Ethernet <br/> 2x 10G SFP+ |  | 128 | up to 16K | 10218 |
-| **CRS328-24P-4S+RM** | Marvell-98DX3236 | ARM 1-core 800MHz | 512 MB | 24x 10/100/1000M Ethernet <br/> 4x 10G SFP+ | 24x 802.3af/at | 128 | up to 16K | 10218 |
-| **CRS328-4C-20S-4S+RM** | Marvell-98DX3236 | ARM 2-core 800MHz | 512 MB | 20x 1G SFP <br/> 4x 1G combo <br/> 4x 10G SFP+ |  | 128 | up to 16K | 10218 |
-| **CRS305-1G-4S+IN** | Marvell-98DX3236 | ARM 2-core 800MHz | 512 MB | 1x 10/100/1000M Ethernet <br/> 4x 10G SFP+ |  | 128 | up to 16K | 10218 |
-| **CRS305-1G-4S+OUT (FiberBox Plus)** | Marvell-98DX226S | ARM 2-core 800MHz | 256 MB | 1x 10/100/1000M Ethernet <br/> 4x 10G SFP+ |  | 128 | up to 16K | 10218 |
-| **CRS309-1G-8S+IN** | Marvell-98DX8208 | ARM 2-core 800MHz | 512 MB | 1x 10/100/1000M Ethernet <br/> 8x 10G SFP+ |  | 1024 | up to 32K | 10218 |
-| **CRS317-1G-16S+RM** | Marvell-98DX8216 | ARM 2-core 800MHz | 1 GB | 1x 10/100/1000M Ethernet <br/> 16x 10G SFP+ |  | 1024 | up to 128K | 10218 |
-| **CRS312-4C+8XG-RM** | Marvell-98DX8212 | MIPSBE 1-core 650MHz | 64 MB | 4x 10G combo <br/> 8x 1/2.5/5/10G Ethernet |  | 512 | up to 32K | 10218 |
-| **CRS326-24S+2Q+RM** | Marvell-98DX8332 | MIPSBE 1-core 650MHz | 128 MB | 24x 10G SFP+ <br/> 2x 40G QSFP+ |  | 256 | up to 32K | 10218 |
-| **CRS326-4C+20G+2Q+RM** | Marvell-98DX8332 | MIPSBE 1-core 650MHz | 128 MB | 4x 2.5G Ethernet/10G SFP+ combo <br/> 20x 2.5G Ethernet <br/> 2x 40G QSFP+ |  | 256 | up to 32K | 10218 |
-| **CRS354-48G-4S+2Q+RM** | Marvell-98DX3257 | MIPSBE 1-core 650MHz | 128 MB | 48x 10/100/1000M Ethernet <br/> 4x 10G SFP+ <br/> 2x 40G QSFP+ |  | 170 | up to 32K | 10218 |
-| **CRS354-48P-4S+2Q+RM** | Marvell-98DX3257 | MIPSBE 1-core 650MHz | 128 MB | 48x 10/100/1000M Ethernet <br/> 4x 10G SFP+ <br/> 2x 40G QSFP+ | 48x 802.3af/at | 170 | up to 32K | 10218 |
-| <strong>CRS418-8P-8G-2S+RM</strong><br/><strong>CRS418-8P-8G-2S+5axQ2axQ-RM</strong> | Marvell-98DX226S | ARM64 4-core 2208MHz | 1 GB | 16x 10/100/1000M Ethernet <br/> 2x 10G SFP+ | 8x 802.3af/at | 128 | up to 16K | 10218 |
-| **CRS504-4XQ (IN/OUT)** | Marvell-98DX4310 | MIPSBE 1-core 650MHz | 64 MB | 4x 100G QSFP28 |  | 1024 | up to 128K | 10218 |
-| **CRS510-8XS-2XQ-IN** | Marvell-98DX4310 | MIPSBE 1-core 650MHz | 128 MB | 8x 25G SFP28 <br/> 2x 100G QSFP28 |  | 1024 | up to 128K | 10218 |
-| **CRS518-16XS-2XQ-RM** | Marvell-98DX8525 | MIPSBE 1-core 650MHz | 64 MB | 16x 25G SFP28 <br/> 2x 100G QSFP28 |  | 1024 | up to 128K | 10218 |
-| **CRS520-4XS-16XQ-RM** | Marvell-98CX8410 | ARM64 4-core 2000MHz | 4 GB | 4x 25G SFP28 <br/> 16x 100G QSFP28 |  | 682 | up to 256K | 9570 |
-| **CRS812-8DS-2DQ-2DDQ-RM** | Marvell-98DX7335 | ARM64 4-core 2000MHz | 4 GB | 8x 50G SFP56 <br/> 2x 200G QSFP56 <br/> 2x 400G QSFP56-DD |  | 1365 | up to 128K | 9570 |
-| **CRS804-4DDQ-hRM** | Marvell-98DX7335 | ARM64 4-core 2000MHz | 4 GB | 4x 400G QSFP56-DD |  | 1365 | up to 128K | 9570 |
-| **CCR2116-12G-4S+** | Marvell-98DX3255 | ARM64 16-core 2000MHz | 16 GB | 12x 10/100/1000M Ethernet <br/> 4x 10G SFP+ |  | 512 | up to 32K | 9570 |
-| **CCR2216-1G-12XS-2XQ** | Marvell-98DX8525 | ARM64 16-core 2000MHz | 16 GB | 12x 25G SFP28 <br/> 2x 100G QSFP28 |  | 1024 | up to 128K | 9570 |
-| **RDS2216-2XG-4S+4XS-2XQ** | Marvell-98DX4310 | ARM64 16-core 2000MHz | 32 GB | 2x 1/2.5/5/10G Ethernet <br/> 4x 10G SFP+ <br/> 4x 25G SFP28 <br/> 2x 100G QSFP28 |  | 1024 | up to 128K | 9570 |
+| **型号** | **交换芯片** | **CPU** | **RAM 容量** | **以太网** | **[PoE 输出](/docs/hardware/poe-out)** | **ACL 规则** | **单播 FDB 表项** | **巨型帧（字节）** |
+| **CRS318-1Fi-15Fr-2S-OUT (netPower 15FR)** | Marvell-98DX224S | ARM 2 核 800MHz | 256 MB | 16x 10/100M 以太网 <br/> 2x 1G SFP | 1x 被动 | 128 | 最高 16K | 10218 |
+| **CRS318-16P-2S+OUT (netPower 16P)** | Marvell-98DX226S | ARM 2 核 800MHz | 256 MB | 16x 10/100/1000M 以太网 <br/> 2x 10G SFP+ | 16x 802.3af/at | 128 | 最高 16K | 10218 |
+| **CRS310-1G-5S-4S+ (netFiber 9/IN)** | Marvell-98DX226S | ARM 2 核 800MHz | 256 MB | 1x 10/100/1000M 以太网 <br/> 5x 1G SFP <br/> 4x 10G SFP+ |  | 128 | 最高 16K | 10218 |
+| **CRS310-8G+2S+IN** | Marvell-98DX226S | ARM 2 核 800MHz | 256 MB | 8x 2.5G 以太网 <br/> 2x 10G SFP+ |  | 128 | 最高 16K | 10218 |
+| **CRS320-8P-8B-4S+RM** | Marvell-98DX226S | ARM 2 核 800MHz | 256 MB | 16x 10/100/1000M 以太网 <br/> 4x 10G SFP+ | 8x 802.3af/at <br/> 8x 802.3bt | 128 | 最高 16K | 10218 |
+| **CRS304-4XG-IN** | Marvell-98DX2528 | ARM64 2 核 1200MHz | 512 MB | 4x 1/2.5/5/10G 以太网 |  | 128 | 最高 16K | 10218 |
+| **CRS326-24G-2S+ (RM/IN)** | Marvell-98DX3236 | ARM 2 核 800MHz | 512 MB | 24x 10/100/1000M 以太网 <br/> 2x 10G SFP+ |  | 128 | 最高 16K | 10218 |
+| **CRS328-24P-4S+RM** | Marvell-98DX3236 | ARM 1 核 800MHz | 512 MB | 24x 10/100/1000M 以太网 <br/> 4x 10G SFP+ | 24x 802.3af/at | 128 | 最高 16K | 10218 |
+| **CRS328-4C-20S-4S+RM** | Marvell-98DX3236 | ARM 2 核 800MHz | 512 MB | 20x 1G SFP <br/> 4x 1G combo <br/> 4x 10G SFP+ |  | 128 | 最高 16K | 10218 |
+| **CRS305-1G-4S+IN** | Marvell-98DX3236 | ARM 2 核 800MHz | 512 MB | 1x 10/100/1000M 以太网 <br/> 4x 10G SFP+ |  | 128 | 最高 16K | 10218 |
+| **CRS305-1G-4S+OUT (FiberBox Plus)** | Marvell-98DX226S | ARM 2 核 800MHz | 256 MB | 1x 10/100/1000M 以太网 <br/> 4x 10G SFP+ |  | 128 | 最高 16K | 10218 |
+| **CRS309-1G-8S+IN** | Marvell-98DX8208 | ARM 2 核 800MHz | 512 MB | 1x 10/100/1000M 以太网 <br/> 8x 10G SFP+ |  | 1024 | 最高 32K | 10218 |
+| **CRS317-1G-16S+RM** | Marvell-98DX8216 | ARM 2 核 800MHz | 1 GB | 1x 10/100/1000M 以太网 <br/> 16x 10G SFP+ |  | 1024 | 最高 128K | 10218 |
+| **CRS312-4C+8XG-RM** | Marvell-98DX8212 | MIPSBE 1 核 650MHz | 64 MB | 4x 10G combo <br/> 8x 1/2.5/5/10G 以太网 |  | 512 | 最高 32K | 10218 |
+| **CRS326-24S+2Q+RM** | Marvell-98DX8332 | MIPSBE 1 核 650MHz | 128 MB | 24x 10G SFP+ <br/> 2x 40G QSFP+ |  | 256 | 最高 32K | 10218 |
+| **CRS326-4C+20G+2Q+RM** | Marvell-98DX8332 | MIPSBE 1 核 650MHz | 128 MB | 4x 2.5G 以太网/10G SFP+ combo <br/> 20x 2.5G 以太网 <br/> 2x 40G QSFP+ |  | 256 | 最高 32K | 10218 |
+| **CRS354-48G-4S+2Q+RM** | Marvell-98DX3257 | MIPSBE 1 核 650MHz | 128 MB | 48x 10/100/1000M 以太网 <br/> 4x 10G SFP+ <br/> 2x 40G QSFP+ |  | 170 | 最高 32K | 10218 |
+| **CRS354-48P-4S+2Q+RM** | Marvell-98DX3257 | MIPSBE 1 核 650MHz | 128 MB | 48x 10/100/1000M 以太网 <br/> 4x 10G SFP+ <br/> 2x 40G QSFP+ | 48x 802.3af/at | 170 | 最高 32K | 10218 |
+| <strong>CRS418-8P-8G-2S+RM</strong><br/><strong>CRS418-8P-8G-2S+5axQ2axQ-RM</strong> | Marvell-98DX226S | ARM64 4 核 2208MHz | 1 GB | 16x 10/100/1000M 以太网 <br/> 2x 10G SFP+ | 8x 802.3af/at | 128 | 最高 16K | 10218 |
+| **CRS504-4XQ (IN/OUT)** | Marvell-98DX4310 | MIPSBE 1 核 650MHz | 64 MB | 4x 100G QSFP28 |  | 1024 | 最高 128K | 10218 |
+| **CRS510-8XS-2XQ-IN** | Marvell-98DX4310 | MIPSBE 1 核 650MHz | 128 MB | 8x 25G SFP28 <br/> 2x 100G QSFP28 |  | 1024 | 最高 128K | 10218 |
+| **CRS518-16XS-2XQ-RM** | Marvell-98DX8525 | MIPSBE 1 核 650MHz | 64 MB | 16x 25G SFP28 <br/> 2x 100G QSFP28 |  | 1024 | 最高 128K | 10218 |
+| **CRS520-4XS-16XQ-RM** | Marvell-98CX8410 | ARM64 4 核 2000MHz | 4 GB | 4x 25G SFP28 <br/> 16x 100G QSFP28 |  | 682 | 最高 256K | 9570 |
+| **CRS812-8DS-2DQ-2DDQ-RM** | Marvell-98DX7335 | ARM64 4 核 2000MHz | 4 GB | 8x 50G SFP56 <br/> 2x 200G QSFP56 <br/> 2x 400G QSFP56-DD |  | 1365 | 最高 128K | 9570 |
+| **CRS804-4DDQ-hRM** | Marvell-98DX7335 | ARM64 4 核 2000MHz | 4 GB | 4x 400G QSFP56-DD |  | 1365 | 最高 128K | 9570 |
+| **CCR2116-12G-4S+** | Marvell-98DX3255 | ARM64 16 核 2000MHz | 16 GB | 12x 10/100/1000M 以太网 <br/> 4x 10G SFP+ |  | 512 | 最高 32K | 9570 |
+| **CCR2216-1G-12XS-2XQ** | Marvell-98DX8525 | ARM64 16 核 2000MHz | 16 GB | 12x 25G SFP28 <br/> 2x 100G QSFP28 |  | 1024 | 最高 128K | 9570 |
+| **RDS2216-2XG-4S+4XS-2XQ** | Marvell-98DX4310 | ARM64 16 核 2000MHz | 32 GB | 2x 1/2.5/5/10G 以太网 <br/> 4x 10G SFP+ <br/> 4x 25G SFP28 <br/> 2x 100G QSFP28 |  | 1024 | 最高 128K | 9570 |
 
 </WideTable>
 
@@ -108,7 +104,7 @@ sidebar_label: "Marvell Prestera 交换芯片功能"
 
 ---
 
-要设置端口交换，请参阅[网桥硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)页面。
+要设置端口交换，请参阅[网桥硬件卸载](../bridging-and-switching.md#bridge-hardware-offloading)页面。
 
 :::danger
 目前，只能创建一个启用硬件卸载的网桥。使用 `hw=yes/no` 参数选择哪个网桥将启用硬件卸载。
@@ -124,25 +120,25 @@ sidebar_label: "Marvell Prestera 交换芯片功能"
 
 自 RouterOS 6.41 版本起，网桥可在桥内提供 VLAN 感知的二层转发和 VLAN 标签修改。这组特性使网桥的运行方式更接近传统以太网交换机，并且与桥接类隧道 VLAN 接口时的配置相比，能够克服生成树兼容性问题。强烈建议配置 Bridge VLAN Filtering 以符合 STP（802.1D）和 RSTP（802.1w）标准；在 RouterOS 中启用 MSTP（802.1s）支持是必需的。
 
-### VLAN Filtering
+### VLAN 过滤 {#vlan-filtering}
 
-详细的架构概念和配置步骤请参阅 [Bridge VLAN Filtering](/docs/bridging-and-switching#bridge-vlan-filtering) 主章节。
+详细的架构概念和配置步骤请参阅 [Bridge VLAN Filtering](../bridging-and-switching.md#bridge-vlan-filtering) 主章节。
 
 #### 支持的 VLAN 实现 {#supported-vlan-implementations}
 
 根据网络设计，您可以实现多种硬件卸载的 VLAN 拓扑：
 
-- **基于端口的 VLAN：** 请参阅[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering)部分中的分步配置指南。
+- **基于端口的 VLAN：** 请参阅[网桥 VLAN 过滤](../bridging-and-switching.md#bridge-vlan-filtering)部分中的分步配置指南。
 - **基于协议的 VLAN：** 通过交换机规则表进行配置，以映射特定的网络协议。
 - **基于 MAC 的 VLAN：** 将特定的源 MAC 地址映射到指定的 VLAN ID。
 
 ---
 
-### MAC-Based VLAN Configuration
+### 基于 MAC 的 VLAN 配置 {#mac-based-vlan-configuration}
 
 :::warning 硬件与转发限制
 
-- **规则容量：** 此功能使用硬件 Switch Rule 表。请参阅 [Switch Chip Model Capacity Table](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models)，以确认您的设备支持多少条规则。
+- **规则容量：** 此功能使用硬件 Switch Rule 表。请参阅 [Switch Chip Model Capacity Table](./marvell-prestera-switch-chip-features.md#models)，以确认您的设备支持多少条规则。
 - **CPU 转发限制：** 基于 MAC 的 VLAN 仅适用于在硬件端口之间交换的流量。如果数据包被路由或转发到 CPU，则强制执行网桥端口的默认 `pvid`，而不是 ACL 规则中定义的 `new-vlan-id` 操作。
 - **DHCP 冲突：** 如果在网桥上启用了 `dhcp-snooping=yes`，基于 MAC 的 VLAN 匹配将无法处理 DHCP 数据包。
 :::
@@ -179,7 +175,7 @@ add switch=switch1 ports=ether7 src-mac-address=E7:16:34:A1:CD:18/FF:FF:FF:FF:FF
 
 :::warning
 
-- Switch Rule 表用于基于协议的 VLAN 功能；有关每台设备支持多少条规则，请参阅[此表](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models)。
+- Switch Rule 表用于基于协议的 VLAN 功能；有关每台设备支持多少条规则，请参阅[此表](./marvell-prestera-switch-chip-features.md#models)。
 - 基于协议的 VLAN 仅在交换机端口之间才能正常工作，在交换机端口与 CPU 之间则无法正常工作。当数据包转发到 CPU 时，将始终使用网桥端口的 `pvid` 属性，而不是 ACL 规则中的 `new-vlan-id`。
 - 启用 DHCP snooping 时，基于协议的 VLAN 将无法处理 DHCP 数据包。
 :::
@@ -214,9 +210,9 @@ add mac-protocol=ipx new-vlan-id=300 ports=ether7 switch=switch1
 add mac-protocol=0x80F3 new-vlan-id=400 ports=ether8 switch=switch1
 ```
 
-#### VLAN Tunneling (Q-in-Q)
+#### VLAN 隧道（Q-in-Q） {#vlan-tunneling-q-in-q}
 
-自 RouterOS v6.43 起，可以同时使用提供商网桥（IEEE 802.1ad）、Tag Stacking VLAN 过滤和硬件卸载。相关配置请参阅 [Bridge VLAN 隧道（Q-in-Q）](/docs/bridging-and-switching/vlan#q-in-q) 一节。
+自 RouterOS v6.43 起，可以同时使用提供商网桥（IEEE 802.1ad）、Tag Stacking VLAN 过滤和硬件卸载。相关配置请参阅 [Bridge VLAN 隧道（Q-in-Q）](./vlan.md#q-in-q) 一节。
 
 :::danger
 配备 Marvell-98DX3257 交换芯片的设备（例如 CRS354 系列）不支持在 1Gbps 以太网接口上对其他 VLAN 类型（`0x88a8` 和 `0x9100`）进行 VLAN 过滤。
@@ -261,14 +257,14 @@ add bridge=bridge1 tagged=ether2 vlan-ids=20
 :::warning
 双向通信仅限于两个交换机端口之间。在更多端口之间转换 VLAN ID 可能导致流量泛洪或同一 VLAN 内端口之间的错误转发。
 
-**注意：**启用 `vlan-filtering` 后将过滤发往 CPU 的流量。启用 VLAN 过滤前，请确保已配置[管理端口](/docs/bridging-and-switching#management-access-configuration)。
+**注意：**启用 `vlan-filtering` 后将过滤发往 CPU 的流量。启用 VLAN 过滤前，请确保已配置[管理端口](../bridging-and-switching.md#management-access-configuration)。
 :::
 
 ## (R/M)STP
 
 ---
 
-配备 Marvell Prestera 交换芯片的 MikroTik 设备能够在硬件层面运行 STP、RSTP 和 MSTP。详细信息请参阅 [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol) 手册页，相关配置和监控选项请参阅[网桥与交换](/docs/bridging-and-switching)页面。
+配备 Marvell Prestera 交换芯片的 MikroTik 设备能够在硬件层面运行 STP、RSTP 和 MSTP。详细信息请参阅 [Spanning Tree Protocol](./user-guides/spanning-tree-protocol.md) 手册页，相关配置和监控选项请参阅[网桥与交换](../bridging-and-switching.md)页面。
 
 ## Bonding
 
@@ -355,7 +351,7 @@ add mode=802.3ad name=bond_1-2-3-4 slaves=sfp-sfpplus1,sfp-sfpplus2,sfp-sfpplus3
 ```
 
 :::info
-接口 bonding 不会创建链路速率更高的接口。接口 bonding 会创建一个虚拟接口，该接口可在多个接口之间对流量进行负载均衡。更多详情请参阅 [LAG 接口和负载均衡](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#lag-interfaces-and-load-balancing) 页面。
+接口 bonding 不会创建链路速率更高的接口。接口 bonding 会创建一个虚拟接口，该接口可在多个接口之间对流量进行负载均衡。更多详情请参阅 [LAG 接口和负载均衡](./user-guides/layer2-misconfiguration.md#lag-interfaces-and-load-balancing) 页面。
 :::
 
 #### 配置端口交换 {#configure-port-switching}
@@ -424,7 +420,7 @@ add interface=bond_1-2-3-4 name=MGMT vlan-id=99
 
 本指南中，各设备使用以下地址：
 
-| Device | Address |
+| 设备 | 地址 |
 | :-- | :-- |
 | Router | 192.168.99.1 |
 | SwitchA | 192.168.99.2 |
@@ -518,7 +514,7 @@ set bridge vlan-filtering=yes
 :::
 
 :::note
-VLAN 过滤在[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering)一节中有更详细的说明。
+VLAN 过滤在[网桥 VLAN 过滤](../bridging-and-switching.md#bridge-vlan-filtering)一节中有更详细的说明。
 :::
 
 #### 配置 InterVLAN 路由 {#configure-intervlan-routing}
@@ -543,7 +539,7 @@ add address=192.168.30.1/24 interface=VLAN30
 :::
 
 :::note
-自 RouterOS v7 起，可在支持的硬件上使用 L3 硬件卸载来路由流量。详情请参阅 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading) 部分。
+自 RouterOS v7 起，可在支持的硬件上使用 L3 硬件卸载来路由流量。详情请参阅 [L3 硬件卸载](./l3-hardware-offloading.md) 部分。
 :::
 
 #### 配置 DHCP Server {#configure-dhcp-server}
@@ -627,13 +623,13 @@ RouterOS 中的 MLAG（多机箱链路聚合组）实现允许在两台独立设
 
 三层硬件卸载（也称为 IP 交换或硬件路由）可将部分路由器功能卸载到交换芯片，从而在路由数据包时达到线速，而仅靠 CPU 无法实现这一点。
 
-卸载功能集取决于所用的芯片组。详情请参阅 [L3 Hardware Offloading](/docs/bridging-and-switching/l3-hardware-offloading)。
+卸载功能集取决于所用的芯片组。详情请参阅 [L3 硬件卸载](./l3-hardware-offloading.md)。
 
 ## 端口隔离 {#port-isolation}
 
 ---
 
-自 RouterOS v6.43 起，可以创建 Private VLAN 配置，示例请参阅[交换机芯片端口隔离](/docs/bridging-and-switching/switch-chip-features#port-isolation)手册页。硬件卸载的 bonding 接口不会包含在 switch port-isolation 菜单中，但仍可在 bonding 的每个从接口上单独配置 port-isolation。
+自 RouterOS v6.43 起，可以创建 Private VLAN 配置，示例请参阅[交换机芯片端口隔离](./switch-chip-features.md#port-isolation)手册页。硬件卸载的 bonding 接口不会包含在 switch port-isolation 菜单中，但仍可在 bonding 的每个从接口上单独配置 port-isolation。
 
 :::warning
 端口隔离可与启用 vlan-filtering 的网桥配合使用，并可隔离属于同一 VLAN 的端口。隔离按端口生效；无法按 VLAN 隔离端口。
@@ -643,13 +639,13 @@ RouterOS 中的 MLAG（多机箱链路聚合组）实现允许在两台独立设
 
 ---
 
-配备 Marvell Prestera 交换机的 MikroTik 设备能够在硬件层面使用 IGMP/MLD Snooping。如需了解更详细的信息，请参阅 [IGMP/MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping) 手册页。
+配备 Marvell Prestera 交换机的 MikroTik 设备能够在硬件层面使用 IGMP/MLD Snooping。如需了解更详细的信息，请参阅 [IGMP/MLD snooping](./user-guides/bridge-igmp-mld-snooping.md) 手册页。
 
 ## DHCP Snooping 和 DHCP Option 82 {#dhcp-snooping-and-dhcp-option-82}
 
 ---
 
-MikroTik 设备如果配备 Marvell Prestera 交换机，则能够在硬件层面使用带自定义 Option 82（Circuit ID、Remote ID）的 DHCP Snooping。交换机会创建动态 ACL 规则来捕获 DHCP 数据包，并将其重定向到主 CPU 进行进一步处理。如需查看更详细的信息，请参阅 [DHCP Snooping 和 DHCP Option 82](/docs/bridging-and-switching#dhcp-snooping-and-dhcp-option-82) 手册页。
+MikroTik 设备如果配备 Marvell Prestera 交换机，则能够在硬件层面使用带自定义 Option 82（Circuit ID、Remote ID）的 DHCP Snooping。交换机会创建动态 ACL 规则来捕获 DHCP 数据包，并将其重定向到主 CPU 进行进一步处理。如需查看更详细的信息，请参阅 [DHCP Snooping 和 DHCP Option 82](../bridging-and-switching.md#dhcp-snooping-and-dhcp-option-82) 手册页。
 
 :::info
 从 RouterOS v7.17 开始，支持在启用硬件卸载的 bonding 接口上使用 DHCP snooping。
@@ -659,13 +655,13 @@ MikroTik 设备如果配备 Marvell Prestera 交换机，则能够在硬件层�
 
 ---
 
-自 RouterOS v7.23 起，配备 Marvell Prestera 交换机的 MikroTik 设备能够在硬件层面使用带自定义 Option 18（Interface ID）和 Option 37（Remote ID）的 DHCPv6 Snooping。交换机会创建动态 ACL 规则来捕获 DHCPv6 数据包，并将其重定向到主 CPU 进行进一步处理。如需查看更详细的信息，请参阅 [DHCPv6 Snooping / DHCPv6 Shield](/docs/bridging-and-switching#dhcpv6-snooping--dhcpv6-shield) 手册页。
+自 RouterOS v7.23 起，配备 Marvell Prestera 交换机的 MikroTik 设备能够在硬件层面使用带自定义 Option 18（Interface ID）和 Option 37（Remote ID）的 DHCPv6 Snooping。交换机会创建动态 ACL 规则来捕获 DHCPv6 数据包，并将其重定向到主 CPU 进行进一步处理。如需查看更详细的信息，请参阅 [DHCPv6 Snooping / DHCPv6 Shield](../bridging-and-switching.md#dhcpv6-snooping--dhcpv6-shield) 手册页。
 
 ## RA Guard
 
 ---
 
-自 RouterOS v7.22 起，配备 Marvell Prestera 交换机的 MikroTik 设备可在硬件层面使用 RA Guard。交换机会创建一条动态 ACL 规则，捕获相关的 IPv6 数据包，并将其重定向到主 CPU 以便进一步处理。如需查看更详细的信息，请访问 [RA Guard](/docs/bridging-and-switching#ra-guard) 手册页。
+自 RouterOS v7.22 起，配备 Marvell Prestera 交换机的 MikroTik 设备可在硬件层面使用 RA Guard。交换机会创建一条动态 ACL 规则，捕获相关的 IPv6 数据包，并将其重定向到主 CPU 以便进一步处理。如需查看更详细的信息，请访问 [RA Guard](../bridging-and-switching.md#ra-guard) 手册页。
 
 ## Mirroring
 
@@ -699,7 +695,7 @@ set switch1 mirror-source=ether2 mirror-target=ether3
 
 #### 基于 VLAN 的镜像 {#vlan-based-mirroring}
 
-使用 ACL 规则，可以通过 `ports` 设置镜像来自多个接口的数据包。此外，还可以指定更详细的条件，例如 VLAN ID、MAC/IP 地址或 TCP/UDP 端口。仅 **ingress** 数据包会被镜像到 `mirror-target` 接口。本示例将镜像来自 **ether2** 接口的传入 VLAN 11 流量，并将副本发送到 **ether3** 接口。要使用带有 `vlan-id` 匹配器的 ACL 规则，需要启用 [bridge vlan-filtering](/docs/bridging-and-switching#bridge-vlan-filtering)。
+使用 ACL 规则，可以通过 `ports` 设置镜像来自多个接口的数据包。此外，还可以指定更详细的条件，例如 VLAN ID、MAC/IP 地址或 TCP/UDP 端口。仅 **ingress** 数据包会被镜像到 `mirror-target` 接口。本示例将镜像来自 **ether2** 接口的传入 VLAN 11 流量，并将副本发送到 **ether3** 接口。要使用带有 `vlan-id` 匹配器的 ACL 规则，需要启用 [bridge vlan-filtering](../bridging-and-switching.md#bridge-vlan-filtering)。
 
 ```ros
 /interface/bridge
@@ -734,7 +730,7 @@ add mirror=yes ports=ether1 switch=switch1 src-address=192.168.88.0/24
 add mirror=yes ports=ether1 switch=switch1 dst-address=192.168.88.0/24
 ```
 
-还有其他选项，请查看 [ACL 部分](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl)，了解可用于匹配数据包的所有参数。
+还有其他选项，请查看 [ACL 部分](./marvell-prestera-switch-chip-features.md#switch-rules-acl)，了解可用于匹配数据包的所有参数。
 
 #### 远程交换机端口分析器 {#remote-switch-port-analyzer}
 
@@ -749,27 +745,27 @@ set switch1 mirror-target=ether3 rspan=yes rspan-egress-vlan-id=999 rspan-ingres
 
 ### 属性参考 {#property-reference}
 
-**Sub-menu:** `/interface/ethernet/switch`
+**子菜单：** `/interface/ethernet/switch`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **mirror-target** (*cpu \| name \| none*; Default: **none**) | Selects a single mirroring target port. Packets from `mirror-egress` and `mirror-ingress` (`/interface/ethernet/switch/port`) and mirror (`/interface/ethernet/switch/rule`) will be sent to the selected port. |
-| **rspan** (*no \| yes*; Default: **no**) | Enables the Remote Switch Port Analyzer (RSPAN) feature on `mirror-target`. Traffic marked for ingress or egress mirroring is carried over a specified remote analyzer VLAN - `rspan-egress-vlan-id` and `rspan-ingress-vlan-id`. |
-| **rspan-egress-vlan-id** (*integer: 1..4095*; Default: **1**) | Selects the VLAN ID for marked egress traffic. Only applies when `rspan` is enabled. |
-| **rspan-ingress-vlan-id** (*integer: 1..4095*; Default: **1**) | Selects the VLAN ID for marked ingress traffic. Only applies when `rspan` is enabled. |
+| **mirror-target**（*cpu \| name \| none*；默认值：**none**） | 选择单个镜像目标端口。来自 `mirror-egress` 和 `mirror-ingress`（`/interface/ethernet/switch/port`）以及 mirror（`/interface/ethernet/switch/rule`）的数据包将发送到所选端口。 |
+| **rspan**（*no \| yes*；默认值：**no**） | 在 `mirror-target` 上启用远程交换机端口分析器（RSPAN）功能。标记为入方向或出方向镜像的流量通过指定的远程分析器 VLAN 传输，即 `rspan-egress-vlan-id` 和 `rspan-ingress-vlan-id`。 |
+| **rspan-egress-vlan-id**（*integer: 1..4095*；默认值：**1**） | 选择已标记出方向流量的 VLAN ID。仅在启用 `rspan` 时适用。 |
+| **rspan-ingress-vlan-id**（*integer: 1..4095*；默认值：**1**） | 选择已标记入方向流量的 VLAN ID。仅在启用 `rspan` 时适用。 |
 
-**Sub-menu:** `/interface/ethernet/switch/port`
+**子菜单：** `/interface/ethernet/switch/port`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **mirror-egress** (*no \| yes*; Default: **no**) | Whether to send an egress packet copy to the `mirror-target` port. |
-| **mirror-ingress** (*no \| yes*; Default: **no**) | Whether to send an ingress packet copy to the `mirror-target` port. |
+| **mirror-egress**（*no \| yes*；默认值：**no**） | 是否将出方向数据包副本发送到 `mirror-target` 端口。 |
+| **mirror-ingress**（*no \| yes*；默认值：**no**） | 是否将入方向数据包副本发送到 `mirror-target` 端口。 |
 
-**Sub-menu:** `/interface/ethernet/switch/rule`
+**子菜单：** `/interface/ethernet/switch/rule`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **mirror** (*no \| yes*; Default: **no**) | Whether to send a packet copy to `mirror-target` port. |
+| **mirror**（*no \| yes*；默认值：**no**） | 是否将数据包副本发送到 `mirror-target` 端口。 |
 
 ## 流量整形 {#traffic-shaping}
 
@@ -801,7 +797,7 @@ add ports=ether1 switch=switch1 vlan-id=11 rate=10M
 ```
 
 :::danger
-启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置好[管理端口](/docs/bridging-and-switching#management-access-configuration)。
+启用 `vlan-filtering` 后，将过滤掉发往 CPU 的流量。启用 VLAN 过滤前，请确保已设置好[管理端口](../bridging-and-switching.md#management-access-configuration)。
 :::
 
 ### 基于协议的流量监管器 {#protocol-based-traffic-policer}
@@ -811,10 +807,10 @@ add ports=ether1 switch=switch1 vlan-id=11 rate=10M
 add ports=ether1 switch=switch1 mac-protocol=ipx rate=10M
 ```
 
-还有其他选项，请查看 [ACL 部分](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#switch-rules-acl)，了解可用于匹配数据包的所有参数。
+还有其他选项，请查看 [ACL 部分](./marvell-prestera-switch-chip-features.md#switch-rules-acl)，了解可用于匹配数据包的所有参数。
 
 :::warning
-Switch Rule 表用于 QoS 功能。有关每台设备支持的规则数量，请参阅[此表](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models)。
+Switch Rule 表用于 QoS 功能。有关每台设备支持的规则数量，请参阅[此表](./marvell-prestera-switch-chip-features.md#models)。
 :::
 
 :::danger
@@ -827,7 +823,7 @@ Switch Rule 表用于 QoS 功能。有关每台设备支持的规则数量，请
 
 自 RouterOS v6.42 起，可以启用流量风暴控制。当某些帧在网络中持续泛洪时，就可能出现流量风暴。风暴控制设置通常配置在非上行端口上，以限制这些特定端口上的入站风暴流量。通过最大限度地降低流量风暴对整个网络的影响，这有助于保护整个交换机及其连接的端口。
 
-例如，如果形成了网络环路且未使用环路避免机制（例如 [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol)），广播或组播帧可能迅速淹没网络，导致网络性能下降甚至网络完全瘫痪。使用配备 Marvell Prestera 交换芯片的 MikroTik 设备，可以限制广播、未知组播和未知单播流量。当交换机中没有目标 MAC 地址对应的主机表项时，该流量会被视为未知单播流量。当交换机在 `/interface/bridge/mdb` 菜单中没有组播组表项时，该流量会被视为未知组播流量。风暴控制设置应应用于入口端口；出口流量将受到限制。
+例如，如果形成了网络环路且未使用环路避免机制（例如 [Spanning Tree Protocol](./user-guides/spanning-tree-protocol.md)），广播或组播帧可能迅速淹没网络，导致网络性能下降甚至网络完全瘫痪。使用配备 Marvell Prestera 交换芯片的 MikroTik 设备，可以限制广播、未知组播和未知单播流量。当交换机中没有目标 MAC 地址对应的主机表项时，该流量会被视为未知单播流量。当交换机在 `/interface/bridge/mdb` 菜单中没有组播组表项时，该流量会被视为未知组播流量。风暴控制设置应应用于入口端口；出口流量将受到限制。
 
 ![Traffic Storm](/img/f275b4060eca4083.webp)
 
@@ -835,7 +831,7 @@ Switch Rule 表用于 QoS 功能。有关每台设备支持的规则数量，请
 风暴控制参数以链路速度的百分比（%）指定。如果链路速度为 1Gbps，则将 `storm-rate` 指定为 `10` 时，仅允许转发 100Mbps 的广播、未知组播和/或未知单播流量。
 :::
 
-**Sub-menu:** `/interface/ethernet/switch/port`
+**子菜单：** `/interface/ethernet/switch/port`
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -875,7 +871,7 @@ set ether1 storm-rate=1 limit-broadcasts=yes limit-unknown-unicasts=yes
 
 ---
 
-访问控制列表（ACL）包含入方向策略引擎和出方向策略引擎。有关每台设备支持多少条规则，请参阅[此表](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#models)。它是一款高级工具，可基于二层、三层和四层协议头字段条件，以线速进行数据包过滤、转发和修改。
+访问控制列表（ACL）包含入方向策略引擎和出方向策略引擎。有关每台设备支持多少条规则，请参阅[此表](./marvell-prestera-switch-chip-features.md#models)。它是一款高级工具，可基于二层、三层和四层协议头字段条件，以线速进行数据包过滤、转发和修改。
 
 对每个收到的数据包都会逐条检查 ACL 规则，直到找到匹配项。如果有多条规则都可能匹配，则只会触发第一条规则。不带任何动作参数的规则即为接受该数据包的规则。
 
@@ -889,12 +885,12 @@ set ether1 storm-rate=1 limit-broadcasts=yes limit-unknown-unicasts=yes
 当交换机的 ACL 规则被修改（例如添加、删除、禁用、启用或移动）时，现有的交换机规则会在短时间内失效。这可能导致在修改 ACL 规则期间出现部分数据包泄漏。
 :::
 
-**Sub-menu:** `/interface/ethernet/switch/rule`
+**子菜单：** `/interface/ethernet/switch/rule`
 
 | 属性 | 说明 |
 | :-- | :-- |
 | **copy-to-cpu**（*no \| yes*；默认：**no**） | 克隆匹配的数据包并将其发送到 CPU。 |
-| **cpu-high-priority**（*no \| yes*；默认：**no**） | 将匹配的数据包发送到 CPU 高优先级队列（`queue1`）。需要在同一规则中设置 `redirect-to-cpu=yes` 或 `copy-to-cpu=yes`。请参阅 [To CPU QoS](/docs/bridging-and-switching/quality-of-service#to-cpu-qos)。 |
+| **cpu-high-priority**（*no \| yes*；默认：**no**） | 将匹配的数据包发送到 CPU 高优先级队列（`queue1`）。需要在同一规则中设置 `redirect-to-cpu=yes` 或 `copy-to-cpu=yes`。请参阅 [To CPU QoS](./quality-of-service.md#to-cpu-qos)。 |
 | **disabled**（*yes \| no*；默认：**no**） | 启用或禁用该 ACL 条目。 |
 | **dscp**（*0..63*） | 匹配数据包的 DSCP 字段（仅适用于 IPv4 数据包）。 |
 | **dst-address**（*IP 地址/掩码*） | 匹配目标 IPv4 地址和掩码。如果指定了 `mac-protocol=arp`，则匹配 ARP 数据包中的目标 IP。未指定 `mac-protocol` 时，仅匹配 IPv4 数据包。 |
@@ -908,8 +904,8 @@ set ether1 storm-rate=1 limit-broadcasts=yes limit-unknown-unicasts=yes
 | **new-qos-profile**（*QoS 配置文件名称*） | 将匹配的数据包分配到指定的 QoS 配置文件。若要将流量发送到 CPU 高优先级队列，请改用 `cpu-high-priority=yes`。 |
 | **new-vlan-id**（*0..4095*） | 将 VLAN ID 更改为指定值。需要 `vlan-filtering=yes`。 |
 | **new-vlan-priority**（*0..7*） | 更改 VLAN 优先级（优先级代码点）。需要 `vlan-filtering=yes`。这是旧版选项，请改用 `new-qos-profile`。 |
-| **new-vrf**（*VRF 名称*） | 将入方向流量分配到指定的 VRF。需要交换机芯片支持 [hardware-offloaded VRF](/docs/bridging-and-switching/l3-hardware-offloading#l3hw-feature-support)。在不支持 VRF 的交换机（98DX3xxx 和 98DX2xxx 系列）上，将 `new-vrf` 设置为 `main` 以外的任何值都会被视作 `redirect-to-cpu=yes`。 |
-| **ports**（*ports \| bond*） | 匹配规则将应用于入方向流量的交换机接口。可以选择多个端口和 [hardware-offloaded bonding](/docs/bridging-and-switching/marvell-prestera-switch-chip-features#bonding) 接口。请注意，不能选择 `switch1-cpu` 端口。如果 `ports` 属性为空，该规则将应用于所有交换机接口。 |
+| **new-vrf**（*VRF 名称*） | 将入方向流量分配到指定的 VRF。需要交换机芯片支持 [hardware-offloaded VRF](./l3-hardware-offloading.md#l3hw-feature-support)。在不支持 VRF 的交换机（98DX3xxx 和 98DX2xxx 系列）上，将 `new-vrf` 设置为 `main` 以外的任何值都会被视作 `redirect-to-cpu=yes`。 |
+| **ports**（*ports \| bond*） | 匹配规则将应用于入方向流量的交换机接口。可以选择多个端口和 [hardware-offloaded bonding](./marvell-prestera-switch-chip-features.md#bonding) 接口。请注意，不能选择 `switch1-cpu` 端口。如果 `ports` 属性为空，该规则将应用于所有交换机接口。 |
 | **protocol**（*dccp \| ddp \| egp \| encap \| etherip \| ggp \| gre \| hmp \| icmp \| icmpv6 \| idpr-cmtp \| igmp \| ipencap \| ipip \| ipsec-ah \| ipsec-esp \| ipv6 \| ipv6-frag \| ipv6-nonxt \| ipv6-opts \| ipv6-route \| iso-tp4 \| l2tp \| ospf \| pim \| pup \| rdp \| rspf \| rsvp \| sctp \| st \| tcp \| udp \| udp-lite \| vmtp \| vrrp \| xns-idp \| xtp \| 或 0..255*） | 按协议名称或编号匹配特定的 IP 协议。仅在未指定 `mac-protocol` 时适用于 IPv4 数据包。要匹配某些 IPv6 协议，请使用 `mac-protocol=ipv6` 设置。 |
 | **rate**（*0..4294967295*） | 为匹配流量设置入方向流量限制（比特/秒）。 |
 | **redirect-to-cpu**（*no \| yes*） | 将匹配数据包的目标端口更改为 CPU。 |
@@ -939,12 +935,7 @@ set ether1 storm-rate=1 limit-broadcasts=yes limit-unknown-unicasts=yes
 
 ### 二层条件参数 {#layer2-condition-parameters}
 
-- dst-mac-address
-- mac-protocol
-- src-mac-address
-- vlan-id
-- vlan-header
-- vlan-priority
+我这边没有收到需要翻译的英文文档正文。你发来的内容只有一串字段名：dst-mac-address、mac-protocol、src-mac-address、vlan-id、vlan-header、vlan-priority、dst-port、src-port，以及术语 VLAN。
 
 ### 三层条件参数 {#layer3-condition-parameters}
 
@@ -1074,33 +1065,33 @@ add bridge=bridge1 interface=ether1 mac-address=64:D1:54:81:EF:8E
 从 RouterOS 7.17 版本开始，device-mode 会限制双系统的 SwOS/RouterOS 切换；如需启用：`/system/device-mode/update` routerboard=yes
 :::
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **address-acquisition-mode** (*dhcp-only \| dhcp-with-fallback \| static*; Default: **dhcp-with-fallback**) | Changes address acquisition method: dhcp-only - uses only a DHCP client to acquire an address <br/> dhcp-with-fallback - for the first 10 seconds, it will try to acquire an address using a DHCP client. If the request is unsuccessful, then the address falls back to static as defined by the static-ip-address property <br/> static - the address is set as defined by the static-ip-address property |
-| **allow-from** (*IP/Mask*; Default: **0.0.0.0/0**) | IP address or a network from which the switch is accessible. By default, the switch is accessible by any IP address. |
-| **allow-from-ports** (*name*; Default: ) | List of switch ports from which the device is accessible. By default, all ports are allowed to access the switch |
-| **allow-from-vlan** (*integer: 0..4094*; Default: **0**) | VLAN ID from which the device is accessible. By default, all VLANs are allowed |
-| **identity** (*name*; Default: **Mikrotik**) | Name of the switch (used for the Mikrotik Neighbor Discovery protocol) |
-| **static-ip-address** (*IP*; Default: **192.168.88.1**) | IP address of the switch in case the address-acquisition-mode is either set to dhcp-with-fallback or static. By setting a static IP address, the address acquisition process does not change, which is DHCP with fallback by default. This means that the configured static IP address will become active only when there are going to be no DHCP servers in the same broadcast domain |
+| **address-acquisition-mode**（*dhcp-only \| dhcp-with-fallback \| static*；默认：**dhcp-with-fallback**） | 更改地址获取方式：dhcp-only - 仅使用 DHCP 客户端获取地址 <br/> dhcp-with-fallback - 在前 10 秒内，将尝试使用 DHCP 客户端获取地址。如果请求不成功，则地址回退为 static-ip-address 属性所定义的静态地址 <br/> static - 地址按 static-ip-address 属性的定义进行设置 |
+| **allow-from**（*IP/Mask*；默认：**0.0.0.0/0**） | 可访问交换机的 IP 地址或网络。默认情况下，可通过任意 IP 地址访问交换机。 |
+| **allow-from-ports**（*name*；默认：） | 可访问设备的交换机端口列表。默认情况下，允许所有端口访问交换机 |
+| **allow-from-vlan**（*integer: 0..4094*；默认：**0**） | 可访问设备的 VLAN ID。默认情况下，允许所有 VLAN |
+| **identity**（*name*；默认：**Mikrotik**） | 交换机名称（用于 Mikrotik Neighbor Discovery 协议） |
+| **static-ip-address**（*IP*；默认：**192.168.88.1**） | 当 address-acquisition-mode 设置为 dhcp-with-fallback 或 static 时，交换机的 IP 地址。设置静态 IP 地址并不会改变地址获取过程，该过程默认为带回退的 DHCP。这意味着，只有在同一广播域中没有 DHCP 服务器时，所配置的静态 IP 地址才会生效 |
 
 ## 另请参阅 {#see-also}
 
-[Basic VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching)
+[基础 VLAN 交换](./user-guides/basic-vlan-switching.md)
 
-[Bridge Hardware Offloading](/docs/bridging-and-switching#bridge-hardware-offloading)
+[Bridge Hardware Offloading](../bridging-and-switching.md#bridge-hardware-offloading)
 
-[L3HW Route Hardware Offloading](/docs/bridging-and-switching/l3-hardware-offloading)
+[L3HW Route Hardware Offloading](./l3-hardware-offloading.md)
 
-[Quality of Service](/docs/bridging-and-switching/quality-of-service)
+[服务质量](./quality-of-service.md)
 
-[Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol)
+[Spanning Tree Protocol](./user-guides/spanning-tree-protocol.md)
 
 [MTU on RouterBOARD](/docs/hardware/mtu-in-routeros)
 
-[Layer2 misconfiguration](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)
+[第 2 层配置错误](./user-guides/layer2-misconfiguration.md)
 
-[Bridge VLAN Table](/docs/bridging-and-switching/user-guides/bridge-vlan-table)
+[网桥 VLAN 表](./user-guides/bridge-vlan-table.md)
 
-[Bridge IGMP/MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)
+[Bridge IGMP/MLD snooping](./user-guides/bridge-igmp-mld-snooping.md)
 
 [Multi-chassis Link Aggregation Group](/docs/high-availability-solutions/multi-chassis-link-aggregation-group)

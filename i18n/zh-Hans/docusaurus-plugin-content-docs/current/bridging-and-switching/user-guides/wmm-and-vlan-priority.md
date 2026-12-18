@@ -8,11 +8,7 @@ tags:
   - 'vlan-priority'
   - 'qos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:14:54.193Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "WMM 和 VLAN 优先级"
 ---
 
@@ -177,4 +173,4 @@ add action=change-dscp chain=prerouting in-interface=wlan2 new-dscp=from-priorit
 
 - [Packet Flow in RouterOS](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)
 - [IP mangle](/docs/firewall-and-quality-of-service/firewall/mangle)
-- [Bridge firewall](/docs/bridging-and-switching#bridge-firewall)
+- [Bridge firewall](../../bridging-and-switching.md#bridge-firewall)

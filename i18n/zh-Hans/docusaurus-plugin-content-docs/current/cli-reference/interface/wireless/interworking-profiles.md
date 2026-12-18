@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wireless/interworking-profiles"
 sidebar_position: 8
 title: "interworking-profiles"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wireless/interworking-profiles
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T04:17:12.999Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -16,7 +12,7 @@ translation_source: "llm"
 **软件包：** wireless-rep
 **类型：** 目录
 
-接入点所通告的 IEEE 802.11u 互通（interworking）和 Hotspot 2.0 信息。请参阅[互通配置文件](/docs/cli-reference/interface/wireless/interworking-profiles)。
+接入点所通告的 IEEE 802.11u 互通（interworking）和 Hotspot 2.0 信息。请参阅[互通配置文件](./interworking-profiles.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string" mandatory="1">Name of the Interworking profile.</ArgTableRow>

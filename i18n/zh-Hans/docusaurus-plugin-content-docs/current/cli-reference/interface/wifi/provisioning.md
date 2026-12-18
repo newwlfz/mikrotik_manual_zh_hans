@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/provisioning"
 sidebar_position: 18
 title: "provisioning"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/provisioning
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T03:18:34.417Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/wifi/provisioning
 **类型：** 目录
 
-为 CAP 的 radio 分配接口的规则。CAPsMAN 使用第一条与 radio 匹配的规则。请参阅 [WiFi CAPsMAN 中的 Provisioning](/docs/cli-reference/interface/wifi/capsman)。
+为 CAP 的 radio 分配接口的规则。CAPsMAN 使用第一条与 radio 匹配的规则。请参阅 [WiFi CAPsMAN 中的 Provisioning](./capsman.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

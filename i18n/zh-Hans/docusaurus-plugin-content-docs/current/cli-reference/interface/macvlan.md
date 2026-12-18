@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/macvlan"
 sidebar_position: 20
 title: "macvlan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/macvlan
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T00:33:01.901Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/macvlan
 **类型：** 目录
 
-[MACVLAN](/docs/cli-reference/interface/macvlan) 接口在父接口上添加具有独立 MAC 地址的虚拟接口。多个 MACVLAN 接口可以共用同一个父接口。
+[MACVLAN](./macvlan.md) 接口在父接口上添加具有独立 MAC 地址的虚拟接口。多个 MACVLAN 接口可以共用同一个父接口。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

@@ -8,11 +8,7 @@ tags:
   - 'stp'
   - 'rstp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/spanning-tree-protocol
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T15:14:54.193Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 ---
@@ -102,7 +98,7 @@ RouterOS 的网桥不支持 PVST 及其变体。PVST BPDU（MAC 目的地址为 
 当使用设置为以 802.1Q 作为 EtherType 的网桥时，它们会向 01:80:C2:00:00:00 发送 BPDU，而 MSTP、RSTP 和 STP 会使用这些 BPDU。当使用 802.1ad 作为网桥 VLAN 协议时，BPDU 与 802.1Q 网桥不兼容，并会发送到 01:80:C2:00:00:08。如果二层网络中存在不同的网桥 VLAN 协议，(R/M)STP 将无法正常工作。
 :::
 
-## STP and RSTP
+## STP 和 RSTP {#stp-and-rstp}
 
 ---
 
@@ -151,7 +147,7 @@ STP 和快速 STP 广泛应用于许多网络，但由于 RSTP 的优势，几�
 
 网桥接口设置 `port-cost-mode` 会更改桥接端口的 `path-cost` 和 `internal-path-cost` 模式，并采用基于接口速率的自动值。该设置不会影响手动配置了 `path-cost` 或 `internal-path-cost` 属性的桥接端口。以下示例说明了特定数据速率对应的路径开销（中间速率按比例计算）：
 
-| Data rate | Long | Short |
+| 数据速率 | Long | Short |
 | :-- | :-- | --: |
 | 10 Mbps | 2,000,000 | 100 |
 | 100 Mbps | 200,000 | 19 |
@@ -227,7 +223,7 @@ RouterOS 允许将网桥优先级设置为 0 到 65535 之间的任意值。然�
 可以在根网桥上配置路径开销，但只有当网桥失去根状态时才会计入该开销。
 :::
 
-#### STP example
+#### STP 示例 {#stp-example}
 
 ![STP Example 1](/img/4c8bc04b481c916d.webp)
 
@@ -281,9 +277,9 @@ add bridge=bridge interface=ether3
 
 在此示例中，**SW1** 是根网桥，因为它的网桥优先级最低。**SW2** 和 **SW3** 的 ether1、ether2 连接到根网桥，ether3 连接到 **SW4**。当所有交换机正常工作时，流量将从 ServerA 经 SW1\_ether2、SW2 和 SW4 流向 ServerB。如果 **SW1** 发生故障，**SW2** 将因优先级次低而成为根网桥，如图中虚线所示。下面列出各交换机的端口及其角色：
 
-- **root-port** - SW2\_ether2, SW3\_ether2, SW4\_ether1
-- **alternate-port** - SW2\_ether1, SW3\_ether1, SW4\_ether2
-- **designated-port** - SW1\_ether1, SW1\_ether2, SW1\_ether3, SW1\_ether4, SW1\_ether5, SW2\_ether3, SW3\_ether3, SW4\_ether3
+- **root-port** - SW2\_ether2、SW3\_ether2、SW4\_ether1
+- **alternate-port** - SW2\_ether1、SW3\_ether1、SW4\_ether2
+- **designated-port** - SW1\_ether1、SW1\_ether2、SW1\_ether3、SW1\_ether4、SW1\_ether5、SW2\_ether3、SW3\_ether3、SW4\_ether3
 
 :::note
 **注意：**根据 802.1Q 的建议，网桥优先级应以 4096 为步长。要设置推荐的优先级，使用十六进制表示更方便，例如 0 为 0x0000，4096 为 0x1000，8192 为 0x2000，依此类推（0..F）。
@@ -301,7 +297,7 @@ Multiple Spanning Tree Protocol（MSTP）用于网桥接口，以确保跨多个
 在启用 MSTP 的 RouterOS 中，网桥优先级就是 CIST 的根网桥优先级；根据 IEEE 802.1Q 标准，网桥优先级必须以 4096 为步长，最低的 12 位会被忽略。以下为有效的网桥优先级：0、4096、8192、12288、16384、20480、24576、28672、32768、36864、40960、45056、49152、53248、57344、61440。设置无效的网桥优先级时，RouterOS 会发出警告并将该值截断为有效值，但仍会将原始值保存在配置中，因为无效的网桥优先级值仍可在运行 RouterOS 的设备之间的 (R)STP 中使用；不过，建议改用有效的网桥优先级。
 :::
 
-### MSTP Regions
+### MSTP 区域 {#mstp-regions}
 
 MSTP 以称为“区域”的组为单位工作。每个区域都会有一个区域根网桥，而区域之间会选举一个根网桥。MSTP 使用内部生成树（IST）构建区域内部的网络拓扑，并使用公共生成树（CST）构建多个区域之间的网络拓扑。MSTP 将这两个协议合并为公共和内部生成树（CIST），CIST 保存区域内部及区域之间的拓扑信息。从 CST 的角度看，一个区域看起来就像单个虚拟网桥，因此 MSTP 被认为对大型网络具有很好的可扩展性。网桥要属于同一区域，其配置必须匹配。BPDU 不会包含 VLAN 映射，因为映射可能很大，而是传输计算得到的哈希值。如果网桥通过某个端口收到 BPDU，而配置不匹配，MSTP 会将该端口视为边界端口，并认为它可用于到达其他区域。以下是 MSTP 将 BPDU 视为来自同一区域所需匹配的参数列表：
 
@@ -331,28 +327,28 @@ MSTP 中的选举过程可分为两部分：区域内和区域间。为使 MSTP 
 
 - 以下参数用于在 MSTP 区域内选举区域根网桥或根端口：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **priority** (*integer: 0..65535 decimal format or 0x0000-0xffff hex format*; Default: **32768 / 0x8000**) | `/interface/bridge/msti`, MST Instance priority, used to elect a regional root inside an MSTP region. Must be set in steps of 4096 (0x1000); the 12 lowest bits are ignored. Valid values: 0x0000, 0x1000, 0x2000, ..., 0xf000 (or decimal equivalents: 0, 4096, 8192, ..., 61440). |
-| **internal-path-cost** (*integer: 1..200000000*; Default: ) | `/interface/bridge/port`, path cost to the regional root for unknown VLAN IDs (MSTI0), used on a root port inside an MSTP region. |
-| **priority** (*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*; Default: **0x80**) | `/interface/bridge/port/mst-override`, MST port priority for a defined MST Instance, used on a bridge port on the regional root bridge. Must be set in steps of 16 (0x10). |
-| **internal-path-cost** (*integer: 1..200000000*; Default: ) | `/interface/bridge/port/mst-override`, MST port path cost for a defined MST Instance, used on a non-root bridge port inside an MSTP region. |
+| **priority**（*整数：0..65535 十进制格式或 0x0000-0xffff 十六进制格式*；默认值：**32768 / 0x8000**） | `/interface/bridge/msti`，MST 实例优先级，用于在 MSTP 区域内选举区域根。必须以 4096（0x1000）为步长设置；最低 12 位将被忽略。有效值：0x0000、0x1000、0x2000、...、0xf000（或十进制等价值：0、4096、8192、...、61440）。 |
+| **internal-path-cost**（*整数：1..200000000*；默认值：） | `/interface/bridge/port`，未知 VLAN ID（MSTI0）到区域根的路径开销，用于 MSTP 区域内的根端口。 |
+| **priority**（*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*；默认值：**0x80**） | `/interface/bridge/port/mst-override`，已定义 MST 实例的 MST 端口优先级，用于区域根网桥上的网桥端口。必须以 16（0x10）为步长设置。 |
+| **internal-path-cost**（*整数：1..200000000*；默认值：） | `/interface/bridge/port/mst-override`，已定义 MST 实例的 MST 端口路径开销，用于 MSTP 区域内的非根网桥端口。 |
 
 - 以下参数用于选举 CIST 根网桥或 CIST 根端口：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **priority** (*integer: 0..65535 decimal format or 0x0000-0xffff hex format*; Default: **32768 / 0x8000**) | `/interface/bridge`, CIST bridge priority, used to elect a CIST root bridge. Must be set in steps of 4096 (0x1000); the 12 lowest bits are ignored. |
-| **priority** (*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*; Default: **0x80**) | `/interface/bridge/port`, CIST port priority, used on a CIST root bridge to elect CIST root ports. Must be set in steps of 16 (0x10). |
-| **path-cost** (*integer: 1..200000000*; Default: ) | `/interface/bridge/port`, CIST port path cost, used on a CIST non-root bridge port to elect CIST root ports. |
+| **priority**（*整数：0..65535 十进制格式或 0x0000-0xffff 十六进制格式*；默认值：**32768 / 0x8000**） | `/interface/bridge`，CIST 网桥优先级，用于选举 CIST 根网桥。必须以 4096（0x1000）为步长设置；最低 12 位将被忽略。 |
+| **priority**（*0x00 \| 0x10 \| 0x20 \| 0x30 \| 0x40 \| 0x50 \| 0x60 \| 0x70 \| 0x80 \| 0x90 \| 0xa0 \| 0xb0 \| 0xc0 \| 0xd0 \| 0xe0 \| 0xf0*；默认值：**0x80**） | `/interface/bridge/port`，CIST 端口优先级，用于在 CIST 根网桥上选举 CIST 根端口。必须以 16（0x10）为步长设置。 |
+| **path-cost**（*整数：1..200000000*；默认值：） | `/interface/bridge/port`，CIST 端口路径开销，用于在 CIST 非根网桥端口上选举 CIST 根端口。 |
 
 :::warning
 MSTP 检查并选举根桥/端口时所依据的参数顺序与 (R)STP 相同，详情请参阅 (R)STP 选举过程一节。
 :::
 
-### MST Instance
+### MST 实例 {#mst-instance}
 
-**Sub-menu:** `/interface/bridge/msti`
+**子菜单：** `/interface/bridge/msti`
 
 本节用于将多个 VLAN ID 分组到单个实例中，以便为 MSTP 区域内的每个 VLAN 组创建不同的根桥。
 
@@ -363,9 +359,9 @@ MSTP 检查并选举根桥/端口时所依据的参数顺序与 (R)STP 相同，
 | **priority**（*integer：0..65535 十进制格式或 0x0000-0xffff 十六进制格式*；默认值：**32768 / 0x8000**） | MST 实例优先级用于确定 MSTP 区域中一组 VLAN 的根网桥。 |
 | **vlan-mapping**（*integer：1..4094*；默认值：） | 要分配给 MST 实例的 VLAN ID 列表。该设置接受 VLAN ID 范围以及逗号分隔值。例如：`vlan-mapping=100-115,120,122,128-130` |
 
-### MST Override
+### MST 覆盖 {#mst-override}
 
-**Sub-menu:** `/interface/bridge/port/mst-override`
+**子菜单：** `/interface/bridge/port/mst-override`
 
 本节用于为 MSTP 区域内的每个 VLAN 映射选择所需路径。
 
@@ -449,7 +445,7 @@ MSTP 检查并选举根桥/端口时所依据的参数顺序与 (R)STP 相同，
           topology-changes: 1                       
 ```
 
-### MSTP example
+### MSTP 示例 {#mstp-example}
 
 假设需要设计一个拓扑，并按如下方式配置 MSTP：VLAN 10,20 通过一条路径转发，而 VLAN 30,40 通过另一条路径转发，所有其他 VLAN ID 则通过其中一条路径转发。只需设置 MST Instance 并分配端口路径开销即可轻松实现。下面是一个示例网络拓扑，该拓扑需要按 VLAN 组进行负载均衡，并包含 3 个独立区域：
 

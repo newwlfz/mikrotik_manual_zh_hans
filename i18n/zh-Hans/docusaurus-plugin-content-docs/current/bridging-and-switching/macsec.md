@@ -6,11 +6,7 @@ description: "在 RouterOS 上配置 MACsec：使用手动 CAK/CKN 密钥，支�
 tags:
   - 'macsec'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/macsec
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T13:42:36.384Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 媒体访问控制安全（MACsec）由 IEEE 802.1AE 定义，通过机密性、完整性和真实性保护以太网流量。协商完成后，MACsec 保护第 2 层有效载荷，包括 ARP、DHCP、LLDP 及更高层协议。
@@ -211,4 +207,4 @@ L2MTU 不足时，即使 Ping 或 MACsec 协商成功，流量也可能被静默
 
 `H` 标志表示硬件卸载已启用；缺少该标志并不妨碍软件转发。不要仅凭设备系列推断是否支持卸载，也不要假设卸载转发总是更快。
 
-关于接口、profile、监控和计数器重置的全部细节，请参阅 [MACsec CLI 参考](/docs/bridging-and-switching/macsec)。
+关于接口、profile、监控和计数器重置的全部细节，请参阅 [MACsec CLI 参考](./macsec.md)。

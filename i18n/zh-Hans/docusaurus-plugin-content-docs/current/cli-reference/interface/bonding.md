@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/bonding"
 title: "bonding"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/bonding
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T20:38:13.918Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## interface/bonding
 **类型：** 目录
 
-[Bonding](/docs/cli-reference/interface/bonding) 用于高可用性解决方案中。
+[Bonding](./bonding.md) 用于高可用性解决方案中。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled.</ArgTableRow>
@@ -24,7 +20,7 @@ translation_source: "tm"
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="name" typ="string">Name of the bonding interface.</ArgTableRow>
 <ArgTableRow arg="mtu" typ="num">Maximum Transmit Unit in bytes. Must be smaller or equal to the smallest L2MTU value of a bonding slave.</ArgTableRow>
-<ArgTableRow arg="forced-mac-address" typ="macAddr">By default, the bonding interface will use the MAC address of the first selected slave interface. This property allows to configure static MAC address for the bond interface (all zeros, broadcast or multicast addresses will not apply). RouterOS will automatically change the MAC address for slave interfaces and it will be visible in [`/interface/ethernet`](/docs/cli-reference/interface/ethernet) configuration export</ArgTableRow>
+<ArgTableRow arg="forced-mac-address" typ="macAddr">By default, the bonding interface will use the MAC address of the first selected slave interface. This property allows to configure static MAC address for the bond interface (all zeros, broadcast or multicast addresses will not apply). RouterOS will automatically change the MAC address for slave interfaces and it will be visible in [`/interface/ethernet`](./ethernet.md) configuration export</ArgTableRow>
 <ArgTableRow arg="arp" typ="enum (disabled | enabled | proxy-arp | reply-only | local-proxy-arp) { disabled:0, enabled:1, proxy-arp:2, reply-only:3, local-proxy-arp:4 }">[Address Resolution Protocol](/docs/getting-started/networking-fundamentals#arp-and-tying-it-all-together) mode.</ArgTableRow>
 <ArgTableRow arg="arp-timeout" typ="alt { arp-timeout: enum (auto) { auto:0 }
 , arp-timeout: time
@@ -71,7 +67,7 @@ Selects the transmit hash policy for slave selection in balance-xor and 802.3ad 
 </ArgTableRow>
 
 <ArgTableRow arg="min-links" typ="num">How many active slave links needed for bonding to become active.</ArgTableRow>
-<ArgTableRow arg="mlag-id" typ="num">Changes [MLAG](/docs/high-availability-solutions/multi-chassis-link-aggregation-group) ID for bonding interface. The same MLAG ID should be used on both peer devices to successfully create a single MLAG.  The [`mlag-peer-port`](/docs/cli-reference/interface/bridge#mlag-peer-port) should not be configured with the MLAG ID.</ArgTableRow>
+<ArgTableRow arg="mlag-id" typ="num">Changes [MLAG](/docs/high-availability-solutions/multi-chassis-link-aggregation-group) ID for bonding interface. The same MLAG ID should be used on both peer devices to successfully create a single MLAG.  The [`mlag-peer-port`](./bridge.md#mlag-peer-port) should not be configured with the MLAG ID.</ArgTableRow>
 <ArgTableRow arg="lacp-user-key" typ="num">Specifies the upper 10 bits of the port key. The lower 6 bits are automatically assigned based on individual port link speed and duplex.</ArgTableRow>
 <ArgTableRow arg="lacp-mode" typ="enum (passive | active) { passive:0, active:1 }">
 Specifies whether ports actively or passively participates in the LACP.
@@ -81,7 +77,7 @@ Specifies whether ports actively or passively participates in the LACP.
 </ArgTableRow>
 
 <ArgTableRow arg="lacp-strict" typ="bool">
-When enabled, `min-links` counts only the slaves in the active aggregator in the collecting and distributing state. The bond reports running only when that many slaves have finished LACP negotiation. When disabled, it counts the slaves in the active aggregator with a working link, which without an LACP partner is usually one. Use it together with `min-links`. See [Bonding](/docs/cli-reference/interface/bonding). Only in `802.3ad` mode.  
+When enabled, `min-links` counts only the slaves in the active aggregator in the collecting and distributing state. The bond reports running only when that many slaves have finished LACP negotiation. When disabled, it counts the slaves in the active aggregator with a working link, which without an LACP partner is usually one. Use it together with `min-links`. See [Bonding](./bonding.md). Only in `802.3ad` mode.  
 Default: no.
 </ArgTableRow>
 <ArgTableRow arg="lacp-system-id" typ="macAddr">Specifies the LACP system ID used for LACP negotiations.</ArgTableRow>

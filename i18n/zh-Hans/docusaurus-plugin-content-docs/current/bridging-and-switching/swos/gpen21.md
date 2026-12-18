@@ -7,11 +7,7 @@ tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/gpen21
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "GPEN21 系列手册"
 ---
 
@@ -25,14 +21,14 @@ SwOS Lite 是专为管理 MikroTik GPEN21 产品而设计的操作系统。GPEN2
 
 ## GPEN21 系列特性 {#gpen21-series-features}
 
-| Features | Description |
+| 特性 | 说明 |
 | --- | --- |
-| **Forwarding** | Full non-blocking wirespeed switching<br/>Up to 2k MAC entries in the Host table ¹<br/>Forwarding Database works based only on SVL<br/>Jumbo frame support - 10222 bytes |
-| **Monitoring** | SNMP<br/>Link fault detection<br/>SFP diagnostics<br/>Interface statistics |
-| **VLAN** | Fully compatible with IEEE802.1Q<br/>Port-based VLAN<br/>Up to 250 VLAN entries (limited by SwOS)<br/>VLAN filtering |
-| **Security** | Port Lock<br/>Broadcast Storm Control |
-| **Quality of Service (QoS)** | Ingress traffic limiting<br/>Egress traffic limiting |
-| **Access Control List** | Ingress ACL tables<br/>Up to 32 ACL rules (limited by SwOS)<br/>Classification based on ports, L2, L3, L4 protocol header fields<br/>ACL actions include filtering, forwarding, and modifying the protocol header fields |
+| **转发** | 全非阻塞线速交换<br/>主机表中最多 2k 条 MAC 表项 ¹<br/>转发数据库仅基于 SVL 工作<br/>支持巨型帧：10222 字节 |
+| **监控** | SNMP<br/>链路故障检测<br/>SFP 诊断<br/>接口统计信息 |
+| **VLAN** | 完全兼容 IEEE802.1Q<br/>基于端口的 VLAN<br/>最多 250 条 VLAN 表项（受 SwOS 限制）<br/>VLAN 过滤 |
+| **安全** | 端口锁定<br/>广播风暴控制 |
+| **服务质量（QoS）** | 入方向流量限制<br/>出方向流量限制 |
+| **访问控制列表** | 入方向 ACL 表<br/>最多 32 条 ACL 规则（受 SwOS 限制）<br/>基于端口、L2、L3、L4 协议头字段进行分类<br/>ACL 操作包括过滤、转发和修改协议头字段 |
 
 ¹ 主机表限制不会影响转发，因为即使达到 MAC 学习限制，数据包仍会从上游端口发送到下游端口，反之亦然。
 
@@ -91,7 +87,7 @@ System 选项卡执行以下功能：
 - 配置备份与恢复
 
 :::note
-SwOS 使用一种简单的算法来确保 TCP/IP 通信 - 它只向数据包来源的同一 IP 和 MAC 地址回复。这样设备本身就不需要默认网关。
+SwOS 使用一种简单的算法来确保 TCP/IP 通信：它只向数据包来源的同一 IP 地址和 MAC 地址回复。这样设备本身就无需配置 Default Gateway。
 :::
 
 ![Gpen21 system](/img/d54c34af2163e92c.webp)
@@ -158,15 +154,15 @@ Forwarding 选项卡提供设备端口间的高级转发选项，以及端口锁
 
 ![Gpen21 forwarding](/img/cd3fc931cb10de58.webp)
 
-| Property | Description |
+| 属性 | 说明 |
 | --- | --- |
-| **Port Lock** | <code>Port Lock</code> - Enables or disables MAC address learning on this port. When the option is enabled, it will restrict MAC address learning and static MAC addresses should be configured. Any received frames with an unknown source MAC address will be dropped.<br/><code>Lock On First</code> - Allows learning of the source MAC address from the first received frame; this property should be used together with <code>Port Lock</code>. Learning of the first MAC address will reset every time an interface status changes. |
-| **Uplink Port** | `Set As Uplink Port` - Allows changing the uplink port between PoE-in (Port1), PoE-out (Port2), or SFP interfaces. Packets received on downstream ports are forwarded only to the uplink port; only a single interface can be used as an uplink. |
-| **Broadcast Storm Control** | <code>Storm Rate</code> - Limit the number of broadcast packets transmitted by an interface. The rate is measured in bits per second (bps).<br/><code>Limit Unknown Unicast</code> - Include unicast packets without an entry in the host table in <code>Storm Rate</code> limitation. |
-| **Bandwidth Limit** | <code>Ingress Rate</code> - Limit traffic entering this port (bps)<br/><code>Egress Rate</code> - Limit traffic leaving this port (bps) |
+| **Port Lock** | <code>Port Lock</code> - 启用或禁用此端口上的 MAC 地址学习。启用该选项后，将限制 MAC 地址学习，因此应配置静态 MAC 地址。任何收到的源 MAC 地址未知的帧都将被丢弃。<br/><code>Lock On First</code> - 允许从第一个接收到的帧学习源 MAC 地址；此属性应与 <code>Port Lock</code> 一起使用。每次接口状态发生变化时，第一个 MAC 地址的学习都会重置。 |
+| **Uplink Port** | `Set As Uplink Port` - 允许在 PoE-in（Port1）、PoE-out（Port2）或 SFP 接口之间更改上行端口。在下游端口接收的数据包仅转发到上行端口；只能使用一个接口作为上行链路。 |
+| **Broadcast Storm Control** | <code>Storm Rate</code> - 限制接口发送的广播数据包数量。速率以比特每秒（bps）为单位。<br/><code>Limit Unknown Unicast</code> - 将主机表中没有条目的单播数据包纳入 <code>Storm Rate</code> 限制。 |
+| **Bandwidth Limit** | <code>Ingress Rate</code> - 限制进入此端口的流量（bps）<br/><code>Egress Rate</code> - 限制离开此端口的流量（bps） |
 
 :::note
-可以按端口限制入方向和出方向的流量。policer 用于入方向流量，shaper 用于出方向流量。入方向 policer 通过丢包来控制接收的流量——超出所定义限制的所有流量都会被丢弃。这可能会影响终端主机上的 TCP 拥塞控制机制，实际达到的带宽可能低于所定义的值。出方向 shaper 会尝试将超出限制的数据包排队，而不是将其丢弃。最终，当输出队列满时它也会丢弃数据包；不过，它应当能更好地利用所定义的吞吐量。
+可以按端口限制入站/出站流量。policer 用于入站流量，shaper 用于出站流量。入站 policer 通过丢弃数据包来控制接收的流量——凡是超出设定限制的流量都会被丢弃。这可能会影响终端主机的 TCP 拥塞控制机制，实际达到的带宽可能低于设定值。出站 shaper 会尝试将超出限制的数据包排队，而不是将其丢弃。当输出队列被占满时，它最终也会丢弃数据包；不过，它应能更好地利用设定的吞吐量。
 :::
 
 ---
@@ -183,18 +179,18 @@ Forwarding 选项卡提供设备端口间的高级转发选项，以及端口锁
 
 ---
 
-## VLAN and VLANs
+## VLAN 和 VLAN {#vlan-and-vlans}
 
 设备端口的 VLAN 配置。
 
 ![Gpen21 vlan](/img/d06a967fc11b4004.webp)
 
-| Property | Description |
+| 属性 | 描述 |
 | --- | --- |
-| **VLAN Mode** (*disabled \| optional \| strict*; Default: **optional**) | VLAN filtering mode; these options are relevant to egress ports (except for strict mode).<br/><code>disabled</code> - VLAN table is not used. The device discards packets with a VLAN tag on egress ports. If the packet has a VLAN tag and the VLAN ID matches <code>Default VLAN ID</code> on egress ports, then with <code>VLAN Receive=any</code> the device will remove the VLAN tag and forward the packet.<br/><code>optional</code> - Disabled VLAN filtering. Handle packets with VLAN tag ID that is not present in the VLAN table just like packets without VLAN tag.<br/><code>strict</code> - Enabled VLAN filtering with additional ingress filtering, which checks if the ingress port is a member of the received VLAN ID in the VLAN table. Received packets on the ingress port with a VLAN ID that does not match with the VLAN table will be dropped. Default VLAN ID must be specified for access ports since it will be used to tag ingress traffic and untag egress traffic for a certain port. |
-| **VLAN Receive** (*any \| only tagged \| only untagged*; Default: **optional**) | Received traffic filtering based on VLAN tag presence.<br/><code>any</code> - allows tagged and untagged packets on a certain port<br/><code>only tagged</code> - allows only packets with a VLAN tag. The "Default VLAN ID" will not work, because it only applies for untagged traffic<br/><code>only untagged</code> - allows only packets without a VLAN tag |
-| **Default VLAN ID** (*integer: 1..4095*; Default: **1**) | The device will place received untagged packets in the "Default VLAN ID" VLAN. Only has an effect on untagged traffic, and when **VLAN Receive** is set to "any" or "only untagged". It does not apply for tagged traffic. This parameter is usually used to allocate access ports with a specific VLAN. It is also used to untag egress traffic if the packet's VLAN ID matches Default VLAN ID. |
-| **Force VLAN ID** (*yes \| no*; Default: **no**) | Assigns the `Default VLAN ID` value to all ingress traffic (tagged and untagged). Has effect in all VLAN Modes. If the port receives tagged traffic and `Default VLAN ID` is set to 1, then with this parameter the egress traffic will be untagged. |
+| **VLAN Mode** (*disabled \| optional \| strict*；默认：**optional**) | VLAN 过滤模式；这些选项适用于出端口（strict 模式除外）。<br/><code>disabled</code> - 不使用 VLAN 表。设备会在出端口丢弃带有 VLAN 标签的数据包。如果数据包带有 VLAN 标签，且 VLAN ID 与出端口上的 <code>Default VLAN ID</code> 匹配，那么在 <code>VLAN Receive=any</code> 时，设备会移除 VLAN 标签并转发该数据包。<br/><code>optional</code> - 禁用 VLAN 过滤。对于带有 VLAN 标签 ID 但该 ID 不在 VLAN 表中的数据包，按无 VLAN 标签的数据包同样处理。<br/><code>strict</code> - 启用 VLAN 过滤并附加入端口过滤，该过滤会检查入端口是否是 VLAN 表中收到的 VLAN ID 的成员。入端口上收到的、VLAN ID 与 VLAN 表不匹配的数据包将被丢弃。必须为接入端口指定 Default VLAN ID，因为它将用于为特定端口的入流量打标签，并去除出流量的标签。 |
+| **VLAN Receive** (*any \| only tagged \| only untagged*；默认：**optional**) | 基于是否存在 VLAN 标签对接收流量进行过滤。<br/><code>any</code> - 允许特定端口上的带标签和不带标签数据包<br/><code>only tagged</code> - 仅允许带有 VLAN 标签的数据包。“Default VLAN ID”将不起作用，因为它仅适用于不带标签的流量<br/><code>only untagged</code> - 仅允许不带 VLAN 标签的数据包 |
+| **Default VLAN ID** (*integer: 1..4095*；默认：**1**) | 设备会将收到的未带标签数据包放入“Default VLAN ID”VLAN 中。仅对不带标签的流量有效，且仅在 **VLAN Receive** 设置为“any”或“only untagged”时生效。它不适用于带标签的流量。该参数通常用于为接入端口分配特定 VLAN。如果数据包的 VLAN ID 与 Default VLAN ID 匹配，该参数也用于去除出流量的 VLAN 标签。 |
+| **Force VLAN ID** (*yes \| no*；默认：**no**) | 将 `Default VLAN ID` 值分配给所有入流量（带标签和不带标签）。在所有 VLAN 模式下均生效。如果端口接收到带标签流量，且 `Default VLAN ID` 设置为 1，则使用该参数后，出流量将不带标签。 |
 
 设备端口的 VLAN 成员配置。
 
@@ -239,7 +235,7 @@ VLAN 配置示例取自 [CSS610 交换机用户手册](https://help.mikrotik.com
 
 ![Css610 system vlan](/img/2a14134bc28aaf54.webp)
 
-> **警告：** 如果 VLAN 设置配置不正确，更改管理 VLAN 可能会完全禁用对设备管理的访问。更改此设置前，请保存配置备份；如果管理访问丢失，请使用[重置并重新安装](/docs/bridging-and-switching/swos/gpen21#reset-and-reinstall)。
+> **警告：** 如果 VLAN 设置配置不正确，更改管理 VLAN 可能会完全禁用对设备管理的访问。更改此设置前，请保存配置备份；如果管理访问丢失，请使用[重置并重新安装](./gpen21.md#reset-and-reinstall)。
 
 ---
 

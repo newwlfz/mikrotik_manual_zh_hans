@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/channel"
 sidebar_position: 5
 title: "channel"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/channel
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T02:49:18.593Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/wifi/channel 
 **类型：** 目录
 
-信道配置文件：接口所使用的频段、信道宽度和频率。可通过在接口或配置文件中设置 `channel=` 来分配配置文件，也可内联设置其参数，如 `channel.<parameter>`。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+信道配置文件：接口所使用的频段、信道宽度和频率。可通过在接口或配置文件中设置 `channel=` 来分配配置文件，也可内联设置其参数，如 `channel.<parameter>`。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>

@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/eoip"
 sidebar_position: 7
 title: "eoip"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/eoip
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T21:39:31.834Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "tm"
 ## interface/eoip
 **类型：** 目录
 
-[Ethernet over IP (EoIP)](/docs/cli-reference/interface/eoip) 隧道是一种 MikroTik RouterOS 协议，用于通过 IP 网络在两台路由器之间创建以太网隧道。
+[Ethernet over IP (EoIP)](./eoip.md) 隧道是一种 MikroTik RouterOS 协议，用于通过 IP 网络在两台路由器之间创建以太网隧道。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

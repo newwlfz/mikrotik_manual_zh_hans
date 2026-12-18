@@ -8,30 +8,26 @@ tags:
   - 'bridge-hardware-offloading'
   - 'management-access'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "CRS1xx/2xx 系列交换机示例"
 ---
 
 Cloud Router Switch 系列是高度集成的交换机，配备高性能 MIPS CPU 和功能丰富的数据包处理器。CRS 交换机可应用于多种以太网应用，包括非管理型交换机、Layer 2 管理型交换机、运营商交换机和无线/有线统一数据包处理。
 
 :::danger
-本文适用于 CRS1xx 和 CRS2xx 系列交换机，不适用于配备 Marvell Prestera 交换芯片的 MikroTik 设备（例如 CRS3xx）。有关配备 Marvell Prestera 交换芯片的 MikroTik 设备，请参阅 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features) 手册。
+本文适用于 CRS1xx 和 CRS2xx 系列交换机，不适用于配备 Marvell Prestera 交换芯片的 MikroTik 设备（例如 CRS3xx）。有关配备 Marvell Prestera 交换芯片的 MikroTik 设备，请参阅 [Marvell Prestera 交换芯片功能](../marvell-prestera-switch-chip-features.md) 手册。
 :::
 
-| Features | Description |
+| 功能 | 说明 |
 | :-- | :-- |
-| **Forwarding** | <ul class="bullets"><li>Configurable ports for switching or routing</li><li>Full non-blocking wire-speed switching</li><li>Up to 16k MAC entries in Unicast FDB for Layer 2 unicast forwarding</li><li>Up to 1k MAC entries in Multicast FDB for multicast forwarding</li><li>Up to 256 MAC entries in Reserved FDB for control and management purposes</li><li>All Forwarding Databases support IVL and SVL</li><li>Configurable Port-based MAC learning limit</li><li>Jumbo frame support (CRS1xx/2xx: 9204 Bytes; CRS125/CRS109: 4064 Bytes)</li><li>IGMP Snooping support</li></ul> |
-| **Mirroring** | <ul class="bullets"><li>Various types of mirroring:<ul class="bullets"><li>Port-based mirroring</li><li>VLAN-based mirroring</li><li>MAC-based mirroring</li></ul></li><li>2 independent mirroring analyzer ports</li></ul> |
-| **VLAN** | <ul class="bullets"><li>Fully compatible with IEEE802.1Q and IEEE802.1ad VLAN</li><li>4k active VLANs</li><li>Flexible VLAN assignment:<ul class="bullets"><li>Port-based VLAN</li><li>Protocol-based VLAN</li><li>MAC-based VLAN</li></ul></li><li>From any to any VLAN translation and swapping</li><li>1:1 VLAN switching - VLAN to port mapping</li><li>VLAN filtering</li></ul> |
-| **Port Isolation and Leakage** | <ul class="bullets"><li>Applicable for Private VLAN implementation</li><li>3 port profile types: Promiscuous, Isolated, and Community</li><li>Up to 28 Community profiles</li><li>Leakage profiles allow bypassing egress VLAN filtering</li></ul> |
-| **Trunking** | <ul class="bullets"><li>Supports static link aggregation groups</li><li>Up to 8 Port Trunk groups</li><li>Up to 8 member ports per Port Trunk group</li><li>Hardware automatic failover and load balancing</li></ul> |
-| **Quality of Service (QoS)** | <ul class="bullets"><li>Flexible QoS classification and assignment:<ul class="bullets"><li>Port-based</li><li>MAC-based</li><li>VLAN-based</li><li>Protocol-based</li><li>PCP/DEI based</li><li>DSCP based</li><li>ACL based</li></ul></li><li>QoS remarking and remapping for QoS domain translation between a service provider and client networks</li><li>Overriding of each QoS assignment according to the configured priority</li></ul> |
-| **Shaping and Scheduling** | <ul class="bullets"><li>8 queues on each physical port</li><li>Shaping per port, per queue, per queue group</li></ul> |
-| **Access Control List** | <ul class="bullets"><li>Ingress and Egress ACL tables</li><li>Up to 128 ACL rules (limited by RouterOS)</li><li>Classification based on ports, L2, L3, L4 protocol header fields</li><li>ACL actions include filtering, forwarding, and modifying the protocol header fields</li></ul> |
+| **转发** | <ul class="bullets"><li>可配置端口用于交换或路由</li><li>完全无阻塞的线速交换</li><li>单播 FDB 中最多 16k 条 MAC 表项，用于二层单播转发</li><li>组播 FDB 中最多 1k 条 MAC 表项，用于组播转发</li><li>保留 FDB 中最多 256 条 MAC 表项，用于控制和管理</li><li>所有转发数据库均支持 IVL 和 SVL</li><li>可配置基于端口的 MAC 学习限制</li><li>支持巨型帧（CRS1xx/2xx：9204 字节；CRS125/CRS109：4064 字节）</li><li>支持 IGMP Snooping</li></ul> |
+| **镜像** | <ul class="bullets"><li>多种镜像类型：<ul class="bullets"><li>基于端口的镜像</li><li>基于 VLAN 的镜像</li><li>基于 MAC 的镜像</li></ul></li><li>2 个独立的镜像分析端口</li></ul> |
+| **VLAN** | <ul class="bullets"><li>完全兼容 IEEE802.1Q 和 IEEE802.1ad VLAN</li><li>4k 个活动 VLAN</li><li>灵活的 VLAN 分配：<ul class="bullets"><li>基于端口的 VLAN</li><li>基于协议的 VLAN</li><li>基于 MAC 的 VLAN</li></ul></li><li>任意 VLAN 间的转换与交换</li><li>1:1 VLAN 交换（VLAN 到端口映射）</li><li>VLAN 过滤</li></ul> |
+| **端口隔离与泄漏** | <ul class="bullets"><li>适用于 Private VLAN 实现</li><li>3 种端口配置类型：Promiscuous、Isolated 和 Community</li><li>最多 28 个 Community 配置</li><li>泄漏配置允许绕过出站 VLAN 过滤</li></ul> |
+| **链路聚合** | <ul class="bullets"><li>支持静态链路聚合组</li><li>最多 8 个端口聚合组</li><li>每个端口聚合组最多 8 个成员端口</li><li>硬件自动故障转移和负载均衡</li></ul> |
+| **服务质量（QoS）** | <ul class="bullets"><li>灵活的 QoS 分类和分配：<ul class="bullets"><li>基于端口</li><li>基于 MAC</li><li>基于 VLAN</li><li>基于协议</li><li>基于 PCP/DEI</li><li>基于 DSCP</li><li>基于 ACL</li></ul></li><li>QoS 重标记和重映射，用于服务提供商与客户端网络之间的 QoS 域转换</li><li>根据配置的优先级覆盖各项 QoS 分配</li></ul> |
+| **整形与调度** | <ul class="bullets"><li>每个物理端口 8 个队列</li><li>按端口、按队列、按队列组整形</li></ul> |
+| **访问控制列表** | <ul class="bullets"><li>入站和出站 ACL 表</li><li>最多 128 条 ACL 规则（受 RouterOS 限制）</li><li>基于端口以及 L2、L3、L4 协议头字段进行分类</li><li>ACL 操作包括过滤、转发以及修改协议头字段</li></ul> |
 
 ## 适用的 Switch 型号 {#applicable-switch-models}
 
@@ -41,7 +37,7 @@ Cloud Router Switch 系列是高度集成的交换机，配备高性能 MIPS CPU
 
 |  |  |  |  |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| **Model** | **Switch Chip** | **CPU** | **Wireless** | **SFP+ port** | **Access Control List** | **Jumbo Frame (Bytes)** |
+| **型号** | **交换芯片** | **CPU** | **无线** | **SFP+ 端口** | **访问控制列表** | **巨型帧（字节）** |
 | **CRS105-5S-FB** | QCA-8511 | 400MHz | - | - | + | 9204 |
 | **CRS106-1C-5S** | QCA-8511 | 400MHz | - | - | + | 9204 |
 | **CRS112-8G-4S** | QCA-8511 | 400MHz | - | - | + | 9204 |
@@ -78,7 +74,7 @@ Drop precedence - 丢弃优先级：CRS 交换机内部的一种 QoS 属性，�
 
 ---
 
-要在 CRS1xx/2xx 系列交换机上配置端口交换，请参阅[网桥硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)页面。
+要在 CRS1xx/2xx 系列交换机上配置端口交换，请参阅[网桥硬件卸载](../../bridging-and-switching.md#bridge-hardware-offloading)页面。
 
 :::warning
 在创建硬件卸载网桥时添加交换端口组，CRS 交换机会创建动态保留 VLAN 条目（VLAN4091、VLAN4090、VLAN4089 等）。这些 VLAN 是内部运行所必需的，其优先级低于用户配置的 VLAN。
@@ -191,7 +187,7 @@ add address=192.168.99.1/24 interface=MGMT
 ### 基于端口的 VLAN {#port-based-vlan}
 
 :::warning
-对于 CRS3xx 系列设备，必须使用网桥 VLAN 过滤；详情请参阅[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering)一节。
+对于 CRS3xx 系列设备，必须使用网桥 VLAN 过滤；详情请参阅[网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering)一节。
 :::
 
 #### 示例 1（Trunk 和 Access 端口） {#example-1-trunk-and-access-ports}
@@ -346,7 +342,7 @@ add port=ether2 protocol=0x809B set-customer-vid-for=all new-customer-vid=0
 add port=ether8 protocol=0x809B set-customer-vid-for=all new-customer-vid=400
 ```
 
-### MAC Based VLAN
+### 基于 MAC 的 VLAN {#mac-based-vlan}
 
 :::danger
 在内部，基于 MAC 的 VLAN 中的所有 MAC 地址都会进行哈希处理。某些 MAC 地址可能具有相同的哈希值；如果该哈希值与已加载的 MAC 地址的哈希值匹配，则会阻止该 MAC 地址加载到交换芯片中。因此，建议将基于端口的 VLAN 与基于 MAC 的 VLAN 结合使用。这是硬件限制。
@@ -391,7 +387,7 @@ add tagged-ports=ether2 vlan-id=400
 
 此外，在 VLAN 表中添加条目，为每个端口指定 VLAN 成员关系，并启用未知/无效 VLAN 过滤，参见下方示例：未知/无效 VLAN 过滤。当更多接口添加到网桥时，这是网络配置所必需的，因为它允许定义 VLAN 边界。
 
-### InterVLAN Routing
+### InterVLAN 路由 {#intervlan-routing}
 
 ![VLAN Routing](/img/f659d62947a98802.webp)
 
@@ -436,7 +432,7 @@ add name=VLAN400 interface=bridge1 vlan-id=400
 ```
 
 :::danger
-确保将 VLAN 接口创建在网桥接口之上，而不是任何物理接口之上。如果将 VLAN 接口创建在从接口上，则数据包可能无法被正确接收，从而导致路由失败。更多详细信息，请参阅 [从接口上的 VLAN 接口](/docs/bridging-and-switching/user-guides/layer2-misconfiguration#vlan-interface-on-a-slave-interface) 手册页。
+确保将 VLAN 接口创建在网桥接口之上，而不是任何物理接口之上。如果将 VLAN 接口创建在从接口上，则数据包可能无法被正确接收，从而导致路由失败。更多详细信息，请参阅 [从接口上的 VLAN 接口](./layer2-misconfiguration.md#vlan-interface-on-a-slave-interface) 手册页。
 :::
 
 在已创建的 VLAN 接口上添加 IP 地址。在此示例中，将三个 192.168.x.1 地址分别添加到 VLAN200、VLAN300 和 VLAN400 接口：
@@ -448,7 +444,7 @@ add address=192.168.30.1/24 interface=VLAN300
 add address=192.168.40.1/24 interface=VLAN400
 ```
 
-### Unknown/Invalid VLAN filtering
+### 未知/无效 VLAN 过滤 {#unknowninvalid-vlan-filtering}
 
 VLAN 成员关系在 VLAN 表中定义。添加带有 VLAN ID 和端口的条目，可使该 VLAN 流量在这些端口上有效。设置好有效的 VLAN 配置后，即可启用未知/无效 VLAN 过滤。此 VLAN 过滤配置示例适用于 InterVLAN Routing 设置。
 
@@ -477,7 +473,7 @@ set forward-unknown-vlan=no
 在单个交换芯片上使用多个网桥并启用未知/无效 VLAN 过滤，可能会导致意外行为。使用 VLAN 过滤时，应始终采用单一网桥配置。如果需要端口隔离，则应使用端口隔离功能，而不是使用多个网桥。
 :::
 
-### VLAN Tunneling (Q-in-Q)
+### VLAN 隧道（Q-in-Q） {#vlan-tunneling-q-in-q}
 
 本示例介绍一个典型的 VLAN 隧道使用场景：服务提供商设备添加另一个 VLAN 标签以进行独立转发，同时允许客户使用自己的 VLAN。
 
@@ -549,7 +545,7 @@ add tagged-ports=ether10 vlan-id=500
 set bridge-type=service-vid-used-as-lookup-vid
 ```
 
-### CVID Stacking
+### CVID 堆叠 {#cvid-stacking}
 
 可以在 CVID 堆叠设置中使用 CRS1xx/CRS2xx 系列交换机。CRS1xx/CRS2xx 系列交换机能够基于具有两个 CVID 标签（双 CVID 标签）的带标签数据包的外层标签进行 VLAN 过滤。这些交换机还能够在现有 CVID 标签之上再添加一个 CVID 标签（CVID 堆叠）。例如，在 **ether1** 接收带有 CVID 10 的带标签数据包，但要求 **ether2** 在过滤掉其他所有 VLAN 的同时，使用另一个标签 CVID 20（VLAN10 位于 VLAN20 内）发送这些数据包的设置中，必须配置以下内容：
 
@@ -617,7 +613,7 @@ set drop-if-invalid-or-src-port-not-member-of-vlan-on-ports=ether1,ether2
 
 Cloud Router Switch 支持三种镜像类型。基于端口的镜像可应用于任意 switch-chip 端口；基于 VLAN 的镜像适用于所有指定的 VLAN，与 switch-chip 端口无关；基于 MAC 的镜像则复制从 Unicast Forwarding Database 中配置的端口可达的特定设备所发送或接收的流量。
 
-### Port-Based Mirroring
+### 基于端口的镜像 {#port-based-mirroring}
 
 第一种配置将 ether5 端口设置为 mirror0 分析端口，同时用于入方向和出方向镜像。镜像流量将发送到该端口。基于端口的入方向和出方向镜像从 ether6 端口启用。
 
@@ -1089,10 +1085,10 @@ add port=ether5 rate=5k meter-unit=packet packet-types=broadcast,arp-or-nd,unreg
 
 ---
 
-- [Basic VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching)
-- [Bridge Hardware Offloading](/docs/bridging-and-switching#bridge-hardware-offloading)
-- [Spanning Tree Protocol](/docs/bridging-and-switching/user-guides/spanning-tree-protocol)
-- [IGMP Snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping)
-- [DHCP Snooping and Option 82](/docs/bridging-and-switching#dhcp-snooping-and-dhcp-option-82)
+- [基础 VLAN 交换](./basic-vlan-switching.md)
+- [Bridge Hardware Offloading](../../bridging-and-switching.md#bridge-hardware-offloading)
+- [Spanning Tree Protocol](./spanning-tree-protocol.md)
+- [IGMP Snooping](./bridge-igmp-mld-snooping.md)
+- [DHCP Snooping and Option 82](../../bridging-and-switching.md#dhcp-snooping-and-dhcp-option-82)
 - [MTU on RouterBOARD](/docs/hardware/mtu-in-routeros)
-- [Layer2 misconfiguration](/docs/bridging-and-switching/user-guides/layer2-misconfiguration)
+- [第 2 层配置错误](./layer2-misconfiguration.md)

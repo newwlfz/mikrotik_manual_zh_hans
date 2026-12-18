@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/wps-client"
 sidebar_position: 29
 title: "wps-client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/wps-client
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T03:18:34.417Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/wifi/wps-client
 **类型：** 命令
 
-从启用了 WPS 的 AP 获取认证信息并连接到该 AP。第一个参数为 interface，`duration`（未找到 AP 时的超时时间，默认不限制）和 `interval`（输出更新间隔，默认 1 秒）。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+从启用了 WPS 的 AP 获取认证信息并连接到该 AP。第一个参数为 interface，`duration`（未找到 AP 时的超时时间，默认不限制）和 `interval`（输出更新间隔，默认 1 秒）。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="ssid" typ="string">Connect only to APs with this SSID. Default: none.</ArgTableRow>

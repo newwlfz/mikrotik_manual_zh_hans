@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/radio"
 title: "radio"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/radio
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T03:18:34.417Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## interface/wifi/radio 
 **类型：** 目录
 
-此路由器（以及 CAPsMAN 上 CAP）的射频及其能力：频段、信道、链、加密方式和限制。应用的国家/地区会改变信道列表。使用 `print detail` 可查看全部内容。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+此路由器（以及 CAPsMAN 上 CAP）的射频及其能力：频段、信道、链、加密方式和限制。应用的国家/地区会改变信道列表。使用 `print detail` 可查看全部内容。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="L" typ="local">local</ArgTableRow>

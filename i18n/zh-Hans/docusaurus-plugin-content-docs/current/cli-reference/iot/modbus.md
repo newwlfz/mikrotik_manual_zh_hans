@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/iot/modbus"
 title: "modbus"
 source: https://manual.mikrotik.com/docs/cli-reference/iot/modbus
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T06:18:24.154Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

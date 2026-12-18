@@ -6,11 +6,7 @@ tags:
   - 'swos'
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/crs3
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "CRS3xx 和 CSS3xx 系列手册"
 ---
 
@@ -28,9 +24,9 @@ SwOS 仅可通过 IPv4 上的 Web 浏览器（HTTP）进行管理。不支持控
 
 ![Swos login css326](/img/6264ffe6828480e0.webp)
 
-* **Default IP Address**: `192.168.88.1`
-* **Default Username**: `admin`
-* **Default Password**: *(blank)*
+* **默认 IP 地址**：`192.168.88.1`
+* **默认用户名**：`admin`
+* **默认密码**：*（留空）*
 
 ---
 
@@ -53,7 +49,7 @@ System 选项卡用于管理常规配置参数、设备发现选项和管理安�
 
 ![SwOS Management](/img/ca29c618018d3a59.webp)
 
-### DHCP & PPPoE Snooping
+### DHCP 和 PPPoE 侦听 {#dhcp--pppoe-snooping}
 
 SwOS 内置安全机制，可在指定的非信任接口上阻止未经授权或恶意的 DHCP 服务器以及 PPPoE 发现序列。
 
@@ -81,7 +77,7 @@ Link 选项卡用于配置物理链路参数，并监控各接口的活动连接
 
 ---
 
-## PoE Tab
+## PoE 选项卡 {#poe-tab}
 
 （适用于支持 Power over Ethernet 供电分发功能的设备）
 
@@ -91,7 +87,7 @@ Link 选项卡用于配置物理链路参数，并监控各接口的活动连接
 
 ---
 
-## SFP Tab
+## SFP 选项卡 {#sfp-tab}
 
 为已连接的 SFP/SFP+ 光模块提供可视化诊断。
 
@@ -174,7 +170,7 @@ VLAN 路由规则将入口数据包分类行为与出口格式表分离。
 
 ---
 
-## Private VLANs
+## 私有 VLAN {#private-vlans}
 
 在共享基础设施空间中强制执行安全的端口通信结构化配置。
 
@@ -200,7 +196,7 @@ VLAN 路由规则将入口数据包分类行为与出口格式表分离。
 
 ---
 
-## SNMP Tab
+## SNMP 选项卡 {#snmp-tab}
 
 通过标准 SNMP 结构启用监控。
 

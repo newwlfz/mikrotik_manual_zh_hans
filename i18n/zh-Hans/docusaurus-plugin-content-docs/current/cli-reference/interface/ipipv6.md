@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/ipipv6"
 sidebar_position: 13
 title: "ipipv6"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/ipipv6
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T23:36:00.825Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/ipipv6
 **类型：** 目录
 
-[IPIP](/docs/cli-reference/interface/ipip)（IP-in-IP）将 IPv4 数据包封装在外层 IPv6 报头中。外层报头使用 next header 4（IPIP），内层数据包仍为 IPv4。
+[IPIP](./ipip.md)（IP-in-IP）将 IPv4 数据包封装在外层 IPv6 报头中。外层报头使用 next header 4（IPIP），内层数据包仍为 IPv4。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">Whether an item is disabled.</ArgTableRow>

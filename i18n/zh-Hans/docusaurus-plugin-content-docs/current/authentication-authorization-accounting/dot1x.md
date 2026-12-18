@@ -8,18 +8,14 @@ tags:
   - 'radius'
   - 'authentication'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/dot1x
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T11:55:27.088Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 Dot1X 是 RouterOS 对 IEEE 802.1X（基于端口的网络访问控制）的实现。设备必须先通过身份验证，其连接的以太网端口才会放行该设备的流量。身份验证使用 EAP over LAN（EAPOL）。802.1X 包含三种角色：
 
 - 申请者（supplicant）是接入的设备，即客户端。RouterOS 可以作为申请者：`/interface/dot1x/client`。
 - 认证者（authenticator）是带有该端口的交换机或路由器。RouterOS 可以作为认证者：`/interface/dot1x/server`。
-- 认证服务器是用于校验凭据的 [RADIUS](/docs/authentication-authorization-accounting/radius) 服务器。RouterOS 可通过 [User Manager](/docs/authentication-authorization-accounting/user-manager) 软件包充当认证服务器。
+- 认证服务器是用于校验凭据的 [RADIUS](./radius.md) 服务器。RouterOS 可通过 [用户管理器](./user-manager.md) 软件包充当认证服务器。
 
 :::note
 Dot1X 在 SMIPS 设备（hAP lite、hAP lite TC 和 hAP mini）上不可用。
@@ -34,7 +30,7 @@ Dot1X 在 SMIPS 设备（hAP lite、hAP lite TC 和 hAP mini）上不可用。
 /interface/dot1x/server/add interface=ether2
 ```
 
-- RADIUS 服务器不必与认证器位于同一网络，但认证器必须能够访问它。当通往服务器的路径不可信时，请使用 RadSec：参见 [RADIUS](/docs/authentication-authorization-accounting/radius)。
+- RADIUS 服务器不必与认证器位于同一网络，但认证器必须能够访问它。当通往服务器的路径不可信时，请使用 RadSec：参见 [RADIUS](./radius.md)。
 - `interface` 是以太网接口或接口列表。对于多个端口，请使用列表（示例即如此）。
 - 此后，在设备完成认证之前，该端口只传递 EAPOL 帧。不要添加用于管理路由器的端口。
 
@@ -77,7 +73,7 @@ Columns: INTERFACE, STATUS
 
 ## 从 RADIUS 分配 VLAN {#assign-a-vlan-from-radius}
 
-RADIUS 服务器可以将设备的端口划分到某个 VLAN。该端口必须位于启用 VLAN filtering 的网桥中。如果路由器上已有网桥，在开启 VLAN filtering 之前，请先阅读 [Bridge VLAN table](/docs/bridging-and-switching/user-guides/bridge-vlan-table)：步骤顺序错误可能会切断您对路由器的访问。
+RADIUS 服务器可以将设备的端口划分到某个 VLAN。该端口必须位于启用 VLAN filtering 的网桥中。如果路由器上已有网桥，在开启 VLAN filtering 之前，请先阅读 [网桥 VLAN 表](../bridging-and-switching/user-guides/bridge-vlan-table.md)：步骤顺序错误可能会切断您对路由器的访问。
 
 ```ros
 /interface/bridge/add name=bridge1 vlan-filtering=yes
@@ -207,10 +203,10 @@ MAC 地址很容易从其他设备复制。只授予通过 MAC 认证的设备�
 
 ## 为设备添加交换机规则 {#add-switch-rules-for-a-device}
 
-RADIUS 服务器可以限制已认证设备可访问的范围。它通过 Mikrotik-Switching-Filter 属性下发规则，认证器会将这些规则作为动态[交换机规则](/docs/bridging-and-switching/switch-chip-features)添加到设备的端口上。规则在会话处于活动状态且接口运行时存在。
+RADIUS 服务器可以限制已认证设备可访问的范围。它通过 Mikrotik-Switching-Filter 属性下发规则，认证器会将这些规则作为动态[交换机规则](../bridging-and-switching/switch-chip-features.md)添加到设备的端口上。规则在会话处于活动状态且接口运行时存在。
 
 :::warning
-动态交换机规则需要支持规则的交换芯片：配备 Marvell Prestera 交换芯片的 MikroTik 设备，以及 QCA8337、Atheros8327 和 Atheros8316 交换芯片。CRS1xx 和 CRS2xx 系列交换机不支持这些规则。每台设备都有最大规则数：请参阅[配备 Marvell Prestera 交换芯片的 MikroTik 设备](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)和[交换芯片表](/docs/bridging-and-switching/switch-chip-features)。
+动态交换机规则需要支持规则的交换芯片：配备 Marvell Prestera 交换芯片的 MikroTik 设备，以及 QCA8337、Atheros8327 和 Atheros8316 交换芯片。CRS1xx 和 CRS2xx 系列交换机不支持这些规则。每台设备都有最大规则数：请参阅[配备 Marvell Prestera 交换芯片的 MikroTik 设备](../bridging-and-switching/marvell-prestera-switch-chip-features.md)和[交换芯片表](../bridging-and-switching/switch-chip-features.md)。
 :::
 
 该属性的格式：
@@ -312,7 +308,7 @@ Flags: X - disabled, I - invalid; D - dynamic
     eap-methods=eap-peap identity=tst password=Example-pass-1
 ```
 
-- EAP-PEAP、EAP-TTLS 和 EAP-TLS 会校验 RADIUS 服务器的证书。请先导入签发该证书的证书颁发机构，作为受信任的[证书](/docs/authentication-authorization-accounting/certificates)。缺少该证书时，认证会被拒绝，日志中会出现 `rejected: ssl: no trusted CA certificate found`。
+- EAP-PEAP、EAP-TTLS 和 EAP-TLS 会校验 RADIUS 服务器的证书。请先导入签发该证书的证书颁发机构，作为受信任的[证书](./certificates.md)。缺少该证书时，认证会被拒绝，日志中会出现 `rejected: ssl: no trusted CA certificate found`。
 - EAP-MSCHAPv2 不需要证书，但它也不校验服务器。
 - `check-certificate` 决定客户端如何处理服务器证书。默认为 `yes`。设为 `no` 时，客户端接受任意服务器证书，即使客户端不信任该证书颁发机构，认证也能成功。设为 `yes` 时，签发者必须受信任，并且启用吊销检查时，已吊销的证书会被拒绝。`yes-without-crl` 会校验签发者，但跳过吊销列表。
 - `anon-identity` 是 EAP-PEAP 和 EAP-TTLS 在加密隧道之外显示的名称。未设置时，使用 `identity`。设置后，认证方以外层名称列出该会话。
@@ -348,15 +344,15 @@ EAP-TLS 使用客户端证书代替密码。请连同私钥一起导入证书，
 | 端口保持 `un-authorized`。 | 设备没有 supplicant。对于此类设备，请使用 `guest-vlan-id` 或 `auth-types=dot1x,mac-auth`。 |
 | 端口为 `rejected-holding`，客户端为 `rejected`。 | RADIUS 服务器拒绝了名称、密码或证书。请检查服务器的日志。 |
 | 客户端为 `rejected`，其日志中有 `no trusted CA certificate found`。 | 在客户端上导入 RADIUS 服务器的证书颁发机构作为受信任证书，或设置 `check-certificate=no` 以接受任意服务器证书。 |
-| 客户端一直停留在 `authenticating`，且 RADIUS 服务器未收到请求。 | 认证方无法访问服务器。请检查 `/radius` 条目：它需要 `service=dot1x`、地址和密钥。请参阅 [RADIUS](/docs/authentication-authorization-accounting/radius)。 |
+| 客户端一直停留在 `authenticating`，且 RADIUS 服务器未收到请求。 | 认证方无法访问服务器。请检查 `/radius` 条目：它需要 `service=dot1x`、地址和密钥。请参阅 [RADIUS](./radius.md)。 |
 | 设备已通过认证，但不在 VLAN 中。 | 网桥需要 `vlan-filtering=yes`，且 Access-Accept 必须包含三个隧道属性。请使用 `radius,debug` 日志主题检查它们。 |
 
 在带有 Dot1X 端口的网桥上保持启用 RSTP 或 MSTP：没有生成树协议，来自设备的 EAP 数据包可能不被接受。网桥默认具有 `protocol-mode=rstp`。对于不得发送 BPDU 或必须忽略收到的 BPDU 的端口，请在网桥端口上设置 `edge=yes`。
 
 ## 阅读更多 {#read-more}
 
-- [`/interface/dot1x/server`](/docs/cli-reference/interface/dot1x/server), [`/interface/dot1x/server/active`](/docs/cli-reference/interface/dot1x/server/active), [`/interface/dot1x/server/state`](/docs/cli-reference/interface/dot1x/server/state), [`/interface/dot1x/client`](/docs/cli-reference/interface/dot1x/client)
-- [RADIUS](/docs/authentication-authorization-accounting/radius)
-- [User Manager](/docs/authentication-authorization-accounting/user-manager)
-- [Certificates](/docs/authentication-authorization-accounting/certificates)
-- [Switch chip features](/docs/bridging-and-switching/switch-chip-features)
+- [`/interface/dot1x/server`](../cli-reference/interface/dot1x/server.md), [`/interface/dot1x/server/active`](../cli-reference/interface/dot1x/server/active.md), [`/interface/dot1x/server/state`](../cli-reference/interface/dot1x/server/state.md), [`/interface/dot1x/client`](../cli-reference/interface/dot1x/client.md)
+- [RADIUS](./radius.md)
+- [用户管理器](./user-manager.md)
+- [证书](./certificates.md)
+- [交换芯片功能](../bridging-and-switching/switch-chip-features.md)

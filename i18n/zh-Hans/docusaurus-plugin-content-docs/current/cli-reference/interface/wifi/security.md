@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/security"
 title: "security"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/security
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T03:18:34.417Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## interface/wifi/security 
 **类型：** 目录
 
-安全配置文件：接口的身份验证、加密和快速切换设置。在接口或配置模板上使用 `security=` 分配配置文件，或使用 `security.<parameter>` 内联设置其参数。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+安全配置文件：接口的身份验证、加密和快速切换设置。在接口或配置模板上使用 `security=` 分配配置文件，或使用 `security.<parameter>` 内联设置其参数。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">The profile is disabled.</ArgTableRow>
@@ -27,7 +23,7 @@ translation_source: "llm"
 <ArgTableRow arg="group-encryption" typ="enum (tkip | ccmp | gcmp | ccmp-256 | gcmp-256)" unset="1">Cipher for multicast traffic. Default: ccmp.</ArgTableRow>
 <ArgTableRow arg="group-key-update" typ="time" unset="1">Interval at which the AP renews the group key (the key for broadcast traffic), 30s or longer. Default: 24h.</ArgTableRow>
 <ArgTableRow arg="passphrase" typ="string" unset="1">Passphrase for PSK authentication types, up to 63 characters. WPA-PSK and WPA2-PSK need at least 8 characters, WPA3-PSK has no minimum. Default: empty.</ArgTableRow>
-<ArgTableRow arg="multi-passphrase-group" typ="enum" unset="1">[Multi-passphrase](/docs/cli-reference/interface/wifi/security/multi-passphrase) group whose passphrases the interface accepts. A security profile takes one group.</ArgTableRow>
+<ArgTableRow arg="multi-passphrase-group" typ="enum" unset="1">[Multi-passphrase](./security/multi-passphrase.md) group whose passphrases the interface accepts. A security profile takes one group.</ArgTableRow>
 <ArgTableRow arg="disable-pmkid" typ="bool" unset="1">
 For interfaces in AP mode, whether the AP leaves the PMKID out of EAPOL frames. Some clients that use the PMKID have problems without it.
 - `yes` - Leave the PMKID out.
@@ -71,7 +67,7 @@ How a station handles the TLS certificate of the RADIUS server.
 <ArgTableRow arg="eap-anonymous-identity" typ="string" unset="1">Anonymous identity of a station for the outer EAP authentication. EAP parameters apply to stations only: APs pass EAP authentication to the RADIUS server. Default: none.</ArgTableRow>
 <ArgTableRow arg="eap-password" typ="string" unset="1">Password of a station, when the EAP method needs one. Default: none.</ArgTableRow>
 <ArgTableRow arg="eap-accounting" typ="bool" unset="1">Whether the AP sends accounting information to the RADIUS server for EAP-authenticated clients. Default: no.</ArgTableRow>
-<ArgTableRow arg="ft" typ="bool" unset="1">Whether 802.11r fast BSS transition (roaming) is on. A client roams between two APs with FT only when the same RouterOS instance manages them, for example [CAPsMAN](/docs/cli-reference/interface/wifi/capsman). Default: no.</ArgTableRow>
+<ArgTableRow arg="ft" typ="bool" unset="1">Whether 802.11r fast BSS transition (roaming) is on. A client roams between two APs with FT only when the same RouterOS instance manages them, for example [CAPsMAN](./capsman.md). Default: no.</ArgTableRow>
 <ArgTableRow arg="ft-mobility-domain" typ="num" unset="1">Fast BSS transition mobility domain ID, 0..65535. Default: 44484 (0xADC4).</ArgTableRow>
 <ArgTableRow arg="ft-over-ds" typ="bool" unset="1">Whether fast BSS transitions over the distribution system (DS) are allowed. Default: no.</ArgTableRow>
 <ArgTableRow arg="ft-reassociation-deadline" typ="time" unset="1">Fast BSS transition reassociation deadline, up to 70s. Default: 20s.</ArgTableRow>

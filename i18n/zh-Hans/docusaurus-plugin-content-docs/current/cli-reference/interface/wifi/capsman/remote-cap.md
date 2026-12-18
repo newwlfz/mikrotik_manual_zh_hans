@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/wifi/capsman/remote-cap"
 title: "remote-cap"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/capsman/remote-cap
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T02:19:01.268Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## interface/wifi/capsman/remote-cap
 **类型：** 目录
 
-连接到此 CAPsMAN 的 CAP。请参阅 [WiFi CAPsMAN](/docs/cli-reference/interface/wireless)。
+连接到此 CAPsMAN 的 CAP。请参阅 [WiFi CAPsMAN](../../wireless.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="address" typ="address (flags=46mi)">Address the CAP connected from: an IP address, or a MAC address and interface for a Layer 2 connection.</ArgTableRow>

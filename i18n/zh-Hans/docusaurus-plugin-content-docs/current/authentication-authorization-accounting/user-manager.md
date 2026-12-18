@@ -8,15 +8,11 @@ tags:
   - 'authentication'
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "用户管理器"
 ---
 
-User Manager 是运行在 RouterOS 上的 RADIUS 服务器。它为多台路由器维护同一个用户数据库，每台路由器通过 [RADIUS](/docs/authentication-authorization-accounting/radius) 客户端请求它认证用户。DHCP、[Dot1X](/docs/authentication-authorization-accounting/dot1x)、HotSpot、IPsec、[PPP](/docs/authentication-authorization-accounting/ppp-aaa)、无线以及路由器登录均可使用它。
+User Manager 是运行在 RouterOS 上的 RADIUS 服务器。它为多台路由器维护同一个用户数据库，每台路由器通过 [RADIUS](./radius.md) 客户端请求它认证用户。DHCP、[Dot1X](./dot1x.md)、HotSpot、IPsec、[PPP](./ppp-aaa.md)、无线以及路由器登录均可使用它。
 
 - User Manager 是一个单独的[软件包](/docs/getting-started/installation-and-upgrade/packages)，即 `user-manager`。它适用于除 SMIPS 外的所有架构。数据库存储在路由器上，因此请检查磁盘较小设备的可用空间。
 - 认证方法包括 PAP、CHAP、MS-CHAP、MS-CHAPv2、EAP-TLS、EAP-TTLS 和 EAP-PEAP。
@@ -97,7 +93,7 @@ Flags: A - ACTIVE
 
 User Manager 也可以为其运行所在的路由器提供服务。添加一个路由器条目，并添加一个地址为 127.0.0.1 的 `/radius` 条目。本页末尾附近的 L2TP/IPsec 示例就是此类完整配置。
 
-与 NAS 的连接可通过 RadSec 加密：请参阅 [RADIUS](/docs/authentication-authorization-accounting/radius)。使用 RadSec 时，User Manager 在 TLS 连接内发送更改请求和断开请求，并且不使用 `coa-port`。
+与 NAS 的连接可通过 RadSec 加密：请参阅 [RADIUS](./radius.md)。使用 RadSec 时，User Manager 在 TLS 连接内发送更改请求和断开请求，并且不使用 `coa-port`。
 
 ## 向 NAS 发送 RADIUS 属性 {#send-radius-attributes-to-the-nas}
 
@@ -138,7 +134,7 @@ User Manager 将用户的属性添加到 Access-Accept 消息中。NAS 会将这
     value-type=string
 ```
 
-[RADIUS](/docs/authentication-authorization-accounting/radius) 说明了 RouterOS 如何处理各个属性。
+[RADIUS](./radius.md) 说明了 RouterOS 如何处理各个属性。
 
 ## 用户组 {#group-users}
 
@@ -155,7 +151,7 @@ User Manager 将用户的属性添加到 Access-Accept 消息中。NAS 会将这
 - `inner-auths` 是 EAP-TTLS 或 EAP-PEAP 隧道内部使用的认证方法：`ttls-pap`、`ttls-chap`、`ttls-mschap1`、`ttls-mschap2`、`peap-mschap2`。
 - 内置两个组。`default` 允许所有方法，是新用户所属的组。`default-anonymous` 允许使用不带内部方法的 EAP-TTLS 和 EAP-PEAP。
 
-对于 EAP 方法，请将来自[证书](/docs/authentication-authorization-accounting/certificates)存储的服务器证书设置到 `/user-manager` 的 `certificate` 中。
+对于 EAP 方法，请将来自[证书](./certificates.md)存储的服务器证书设置到 `/user-manager` 的 `certificate` 中。
 
 ## 使用配置文件限制速度、流量和时间 {#limit-speed-traffic-and-time-with-profiles}
 
@@ -489,7 +485,7 @@ NAS 会针对每个会话接受来自 `/radius` 中每台服务器的更改请�
 
 这样可为路由器登录增加第二因素。示例在同一台路由器上运行 User Manager，因此地址为 127.0.0.1。
 
-将路由器添加到 User Manager 并添加用户。Mikrotik-Group 属性用于设置登录的[用户组](/docs/authentication-authorization-accounting/user)：
+将路由器添加到 User Manager 并添加用户。Mikrotik-Group 属性用于设置登录的[用户组](./user.md)：
 
 ```ros
 /user-manager/set enabled=yes
@@ -729,7 +725,7 @@ L2TP/IPsec 服务器的用户是 PPP 用户，因此 RADIUS 客户端的服务�
 
 ## 预定义属性 {#predefined-attributes}
 
-安装后，这些属性存在于 `/user-manager/attribute` 中。厂商 14988 即 MikroTik。[RADIUS](/docs/authentication-authorization-accounting/radius) 说明了这些属性。
+安装后，这些属性存在于 `/user-manager/attribute` 中。厂商 14988 即 MikroTik。[RADIUS](./radius.md) 说明了这些属性。
 
 | Attribute | Vendor ID | Type ID | Value type |
 | :-- | :-- | --: | :-- |
@@ -819,11 +815,11 @@ Tunnel-Medium-Type 的取值：
 
 ## 阅读更多 {#read-more}
 
-- [`/user-manager`](/docs/authentication-authorization-accounting/user-manager), [`/user-manager/user`](/docs/authentication-authorization-accounting/user), [`/user-manager/user/group`](/docs/cli-reference/user-manager/user/group), [`/user-manager/router`](/docs/cli-reference/user-manager/router), [`/user-manager/session`](/docs/cli-reference/user-manager/session)
+- [`/user-manager`](./user-manager.md), [`/user-manager/user`](./user.md), [`/user-manager/user/group`](/docs/cli-reference/user-manager/user/group), [`/user-manager/router`](/docs/cli-reference/user-manager/router), [`/user-manager/session`](/docs/cli-reference/user-manager/session)
 - [`/user-manager/limitation`](/docs/cli-reference/user-manager/limitation), [`/user-manager/profile`](/docs/cli-reference/user-manager/profile), [`/user-manager/profile-limitation`](/docs/cli-reference/user-manager/profile-limitation), [`/user-manager/user-profile`](/docs/cli-reference/user-manager/user-profile)
 - [`/user-manager/attribute`](/docs/cli-reference/user-manager/attribute), [`/user-manager/database`](/docs/cli-reference/user-manager/database), [`/user-manager/advanced`](/docs/cli-reference/user-manager/advanced), [`/user-manager/payment`](/docs/cli-reference/user-manager/payment)
-- [RADIUS](/docs/authentication-authorization-accounting/radius)
-- [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)
-- [Dot1X](/docs/authentication-authorization-accounting/dot1x)
+- [RADIUS](./radius.md)
+- [PPP AAA](./ppp-aaa.md)
+- [Dot1X](./dot1x.md)
 - [Enterprise wireless security with User Manager](/docs/wireless/user-guides/enterprise-wireless-security-user)
 - [Enterprise Wi-Fi and MAC authentication with User Manager](/docs/wireless/wifi/configuring-enterprise-and-mac-authentication)

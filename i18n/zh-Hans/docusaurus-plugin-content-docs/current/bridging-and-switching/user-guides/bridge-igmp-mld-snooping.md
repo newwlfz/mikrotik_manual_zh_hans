@@ -8,11 +8,7 @@ tags:
   - 'mld'
   - 'sdvoe'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 ---
@@ -27,7 +23,7 @@ IGMPv3 和 MLDv2 不支持源特定组播转发。
 
 ![IGMP/MLD querier router sends queries through a snooping bridge to three clients, which answer with membership reports (join, leave)](/img/bda205876bdd0bb4.webp)
 
-仅当启用 [`igmp-snooping`](/docs/cli-reference/interface/bridge#igmp-snooping) 时，网桥才会处理 IGMP/MLD 消息。此外，网桥必须具有活动的 IPv6 地址才能处理 MLD 数据包。初始状态下，网桥不限制任何组播流量，并泛洪所有组播数据包。一旦检测到 IGMP/MLD 查询器（即收到 IGMP/MLD 查询消息，该消息可来自外部组播路由器，也可在启用 `multicast-querier` 时由本地网桥接口发出），网桥便开始限制未知的 IP 组播流量，并且仅转发组播数据库（MDB）中已知的组播流。IGMP 和 MLD 查询器检测相互独立运行；检测到 IGMP 查询器不会影响 IPv6 组播转发，反之亦然。查询器检测也不会限制非 IP 组播以及子网组和全节点组 224.0.0.0/24 和 ff02::1 的转发。
+仅当启用 [`igmp-snooping`](../../cli-reference/interface/bridge.md#igmp-snooping) 时，网桥才会处理 IGMP/MLD 消息。此外，网桥必须具有活动的 IPv6 地址才能处理 MLD 数据包。初始状态下，网桥不限制任何组播流量，并泛洪所有组播数据包。一旦检测到 IGMP/MLD 查询器（即收到 IGMP/MLD 查询消息，该消息可来自外部组播路由器，也可在启用 `multicast-querier` 时由本地网桥接口发出），网桥便开始限制未知的 IP 组播流量，并且仅转发组播数据库（MDB）中已知的组播流。IGMP 和 MLD 查询器检测相互独立运行；检测到 IGMP 查询器不会影响 IPv6 组播转发，反之亦然。查询器检测也不会限制非 IP 组播以及子网组和全节点组 224.0.0.0/24 和 ff02::1 的转发。
 
 :::danger
 配备 Marvell-98DX3236、Marvell-98DX224S 或 Marvell-98DX226S 交换芯片的 CRS3xx 系列设备，在检测到 IGMP 或 MLD 查询器后，无法区分非 IP、IPv4 和 IPv6 组播数据包。这意味着检测到查询器时，交换机会停止转发所有未知组播流量（无论采用何种协议）。该限制不适用于某些链路本地组播地址范围，例如 224.0.0.0/24 或 ff02::1。
@@ -39,7 +35,7 @@ IGMPv3 和 MLDv2 不支持源特定组播转发。
 
 本节介绍网桥的 IGMP 和 MLD 侦听配置选项。
 
-[`fast-leave`](/docs/cli-reference/interface/bridge/port#fast-leave)、[`multicast-router`](/docs/cli-reference/interface/bridge/port#multicast-router) 和 [`unknown-multicast-flood`](/docs/cli-reference/interface/bridge/port#unknown-multicast-flood) 属性在 [bridge port CLI 参考](/docs/cli-reference/interface/bridge/port) 中有说明。
+[`fast-leave`](../../cli-reference/interface/bridge/port.md#fast-leave)、[`multicast-router`](../../cli-reference/interface/bridge/port.md#multicast-router) 和 [`unknown-multicast-flood`](../../cli-reference/interface/bridge/port.md#unknown-multicast-flood) 属性在 [bridge port CLI 参考](../../cli-reference/interface/bridge/port.md) 中有说明。
 
 ## 监控与故障排除 {#monitoring-and-troubleshooting}
 
@@ -110,7 +106,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ---
 
-下面介绍最常见的配置示例。部分示例使用带 VLAN 过滤的网桥，因此请务必先理解过滤原理：[网桥 VLAN 过滤](/docs/bridging-and-switching#bridge-vlan-filtering)、[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)。
+下面介绍最常见的配置示例。部分示例使用带 VLAN 过滤的网桥，因此请务必先理解过滤原理：[网桥 VLAN 过滤](../../bridging-and-switching.md#bridge-vlan-filtering)、[网桥 VLAN 表](./bridge-vlan-table.md)。
 
 ### 基本 IGMP snooping 配置 {#basic-igmp-snooping-configuration}
 
@@ -118,7 +114,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 ![IGMP snooping bridge with a multicast server on ether2 and IGMP clients on ether3, ether4 and ether5](/img/33992ed3c8365049.webp)
 
-首先，创建一个启用 IGMP snooping 的网桥接口。本示例中没有活动的 IGMP 查询器（没有组播路由器或代理），因此必须在同一网桥上启用本地 IGMP 查询器。可通过 [`multicast-querier`](/docs/cli-reference/interface/bridge#multicast-querier) 设置项完成。如果 LAN 中没有活动的 IGMP 查询器，未注册的 IP 组播流量将被泛洪，组播表项将始终从组播数据库中超时失效。
+首先，创建一个启用 IGMP snooping 的网桥接口。本示例中没有活动的 IGMP 查询器（没有组播路由器或代理），因此必须在同一网桥上启用本地 IGMP 查询器。可通过 [`multicast-querier`](../../cli-reference/interface/bridge.md#multicast-querier) 设置项完成。如果 LAN 中没有活动的 IGMP 查询器，未注册的 IP 组播流量将被泛洪，组播表项将始终从组播数据库中超时失效。
 
 ```ros
 /interface/bridge
@@ -172,7 +168,7 @@ add bridge=bridge1 interface=sfp-sfpplus1 pvid=10
 网桥 IGMP 查询器的实现只能发送未打标签的 IGMP 查询。若需要发送带标签的 IGMP 查询，或需要在多个 VLAN 中生成 IGMP 查询，可以配合 [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy) 或 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 配置 VLAN 接口。IGMP Proxy 的下游接口以及 PIM-SM 接口均可作为 IGMP 查询器运行。
 :::
 
-请务必为设备配置[管理访问](/docs/bridging-and-switching#management-access-configuration)。在使用 VLAN 过滤配置网桥时，这一步至关重要。在本示例中，将一个带有 IP 地址的 VLAN 99 接口添加到网桥。该 VLAN 将允许在带标签的 sfp-sfpplus1 端口上通过。以下是 Bridge1 的配置命令：
+请务必为设备配置[管理访问](../../bridging-and-switching.md#management-access-configuration)。在使用 VLAN 过滤配置网桥时，这一步至关重要。在本示例中，将一个带有 IP 地址的 VLAN 99 接口添加到网桥。该 VLAN 将允许在带标签的 sfp-sfpplus1 端口上通过。以下是 Bridge1 的配置命令：
 
 ```ros
 /interface/vlan

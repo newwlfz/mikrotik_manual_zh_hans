@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/vxlan/fdb"
 sidebar_position: 1
 title: "fdb"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/vxlan/fdb
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T01:48:10.691Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/vxlan/fdb
 **类型：** 目录
 
-查看 VXLAN 转发数据库（FDB），该数据库将学习到的内部 MAC 地址映射到远程 VTEP 地址，以便进行单播转发。有关学习和转发的详细信息，请参阅 [VXLAN 指南](/docs/bridging-and-switching)。
+查看 VXLAN 转发数据库（FDB），该数据库将学习到的内部 MAC 地址映射到远程 VTEP 地址，以便进行单播转发。有关学习和转发的详细信息，请参阅 [VXLAN 指南](../../../bridging-and-switching.md)。
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">
 <ArgTableRow arg="remote-ip" typ="alt { address: ipAddr

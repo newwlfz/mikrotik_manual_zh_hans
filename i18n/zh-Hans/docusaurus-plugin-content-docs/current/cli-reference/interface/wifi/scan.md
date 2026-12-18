@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/scan"
 sidebar_position: 23
 title: "scan"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/scan
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T03:18:34.417Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/wifi/scan
 **类型：** 命令
 
-扫描接入点并列出找到的接入点，同时显示 SSID、信道、安全性和信号。其参数与 `frequency-scan` 相同：接口、`duration` 和 `freeze-frame-interval`。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+扫描接入点并列出找到的接入点，同时显示 SSID、信道、安全性和信号。其参数与 `frequency-scan` 相同：接口、`duration` 和 `freeze-frame-interval`。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="A" typ="active">Beacons from the AP arrived in the last 30 seconds.</ArgTableRow>
@@ -24,7 +20,7 @@ translation_source: "llm"
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="rounds" typ="num">Number of passes over the scanned frequencies before the command exits.</ArgTableRow>
 <ArgTableRow arg="save-file" typ="string">Name of a file to save the output to.</ArgTableRow>
-<ArgTableRow arg="frequency" typ="object" unset="1">Frequencies to scan, in the same format as `frequency` of the [channel profile](/docs/cli-reference/interface/wifi/channel). Default: all supported frequencies.</ArgTableRow>
+<ArgTableRow arg="frequency" typ="object" unset="1">Frequencies to scan, in the same format as `frequency` of the [channel profile](./channel.md). Default: all supported frequencies.</ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Read-only Argument" c2="Type" c3="Description">

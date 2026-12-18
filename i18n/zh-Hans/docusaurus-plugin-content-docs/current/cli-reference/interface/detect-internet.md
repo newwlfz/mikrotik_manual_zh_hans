@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/detect-internet"
 title: "detect-internet"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/detect-internet
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T21:39:31.834Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "tm"
 ## interface/detect-internet
 **类型：** 设置目录
 
-Detect Internet 设置会根据接口链路、经由该接口的路由，以及 `cloud.mikrotik.com` 是否通过该接口在 UDP 端口 30000 上响应，为 `detect-interface-list` 中的每个接口确定一个状态（参见 [`state`](/docs/cli-reference/interface/detect-internet/state)），并将这些接口添加到此处设置的 LAN、WAN 和 internet 接口列表中。参见 [Detect Internet](/docs/cli-reference/interface/detect-internet)。
+Detect Internet 设置会根据接口链路、经由该接口的路由，以及 `cloud.mikrotik.com` 是否通过该接口在 UDP 端口 30000 上响应，为 `detect-interface-list` 中的每个接口确定一个状态（参见 [`state`](./detect-internet/state.md)），并将这些接口添加到此处设置的 LAN、WAN 和 internet 接口列表中。参见 [Detect Internet](./detect-internet.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="detect-interface-list" typ="enum">Interface list whose interfaces Detect Internet watches. `none` turns Detect Internet off. Default: none.</ArgTableRow>

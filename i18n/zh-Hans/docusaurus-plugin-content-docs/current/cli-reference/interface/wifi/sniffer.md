@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/interface/wifi/sniffer"
 sidebar_position: 25
 title: "sniffer"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/wifi/sniffer
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T03:18:34.417Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -15,7 +11,7 @@ translation_source: "llm"
 ## interface/wifi/sniffer
 **类型：** 命令
 
-在 Wi-Fi 接口的信道上捕获 802.11 帧，并显示、保存到 pcap 文件，或通过 TZSP 流式传输这些帧。第一个参数为接口，`duration` 用于在指定时间后停止。无线射频需要 `sniffer` 硬件能力。请参阅 [WiFi](/docs/cli-reference/interface/wireless)。
+在 Wi-Fi 接口的信道上捕获 802.11 帧，并显示、保存到 pcap 文件，或通过 TZSP 流式传输这些帧。第一个参数为接口，`duration` 用于在指定时间后停止。无线射频需要 `sniffer` 硬件能力。请参阅 [WiFi](../wireless.md)。
 
 <ArgTable c1="Argument" c2="Type" c3="Description">
 <ArgTableRow arg="stream-address" typ="address (flags=46v)">Address to stream captured frames to with the TZSP protocol. Default: none (no streaming).</ArgTableRow>

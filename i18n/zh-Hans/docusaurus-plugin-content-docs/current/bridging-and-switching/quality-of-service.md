@@ -8,15 +8,11 @@ tags:
   - 'marvell-prestera'
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T14:46:15.379Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 sidebar_label: "服务质量"
 ---
 
-本文档介绍 RouterOS 中适用于配备 **[Marvell Prestera 交换芯片](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)** 的设备的 **服务质量（QoS）** 实现。
+本文档介绍 RouterOS 中适用于配备 **[Marvell Prestera 交换芯片](./marvell-prestera-switch-chip-features.md)** 的设备的 **服务质量（QoS）** 实现。
 
 QoS 是网络交换机中的一组功能，使网络管理员能够为流量设置优先级并分配网络资源，以确保关键数据以低延迟顺畅传输。
 
@@ -48,7 +44,7 @@ RouterOS v7.23 在服务质量（QoS）卸载方面引入了重大变更。这�
 - Tx Queue：已移除共享池索引。RouterOS 会根据流量类型（有损或无损）自动选择共享池。
 - QoS Profile：新增了自动映射到指定 PCP 和 DSCP 值的功能（默认启用）。例如，添加 DSCP=46 的 QoS Profile 后，该配置会自动应用于从受信任端口接收的流量。
 
-## QoS Terminology
+## QoS 术语 {#qos-terminology}
 
 本节定义本文档中使用的关键术语和缩写：
 
@@ -76,22 +72,22 @@ RouterOS v7.23 在服务质量（QoS）卸载方面引入了重大变更。这�
 
 <WideTable>
 
-| Switch Chip | Models | QoS Profiles | QoS Maps | Tx Managers | WRED | ECN | PFC | Lossless Buffers | Dynamic Buffers | Port/Queue Usage Stats |
+| 交换芯片 | 型号 | QoS 配置文件 | QoS 映射 | 发送管理器 | WRED | ECN | PFC | 无损缓冲区 | 动态缓冲区 | 端口/队列使用统计 |
 | :-- | :-- | --: | --: | --: | :-- | :-- | :-- | :-- | :-- | :-- |
-| **98DX3236** | CRS305-1G-4S+IN <br/> CRS326-24G-2S+ (RM/IN) <br/> CRS328-24P-4S+RM <br/> CRS328-4C-20S-4S+RM | 128 | 1 | 8 |  |  |  |  |  | Current values |
-| **98DX226S** | CRS305-1G-4S+OUT (FiberBox Plus) <br/> CRS310-1G-5S-4S+ (netFiber 9/IN) <br/> CRS310-8G+2S+IN <br/> CRS318-16P-2S+OUT (netPower 16P) <br/> CRS320-8P-8B-4S+RM <br/> CRS418-8P-8G-2S+RM <br/> CRS418-8P-8G-2S+5axQ2axQ-RM | 128 | 1 | 8 |  |  |  |  |  | Current values |
-| **98DX224S** | CRS318-1Fi-15Fr-2S-OUT (netPower 15FR) | 128 | 1 | 8 |  |  |  |  |  | Current values |
-| **98DX2528** | CRS304-4XG-IN | 128 | 1 | 8 |  |  |  |  |  | Current values |
-| **98DX8525** | CCR2216-1G-12XS-2XQ <br/> CRS518-16XS-2XQ-RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | Max fill <sup>1</sup> |
-| **98DX4310** | CRS504-4XQ (IN/OUT) <br/> CRS510-8XS-2XQ-IN <br/> RDS2216-2XG-4S+4XS-2XQ | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | Max fill <sup>1</sup> |
-| **98DX8208** | CRS309-1G-8S+IN | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | Current values <sup>2</sup> |
-| **98DX8212** | CRS312-4C+8XG-RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | Current values <sup>2</sup> |
-| **98DX8216** | CRS317-1G-16S+RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | Current values <sup>2</sup> |
-| **98DX8332** | CRS326-24S+2Q+RM <br/> CRS326-4C+20G+2Q+RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | Current values <sup>2</sup> |
-| **98DX3257** | CRS354-48G-4S+2Q+RM <br/> CRS354-48P-4S+2Q+RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | Current values <sup>2</sup> |
-| **98DX3255** | CCR2116-12G-4S+ | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | Current values <sup>2</sup> |
-| **98CX8410** | CRS520-4XS-16XQ-RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | Unavailable <sup>3</sup> |
-| **98DX7335** | CRS812-8DS-2DQ-2DDQ-RM <br/> CRS804-4DDQ-hRM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ | ✔ | Current values + Max fill |
+| **98DX3236** | CRS305-1G-4S+IN <br/> CRS326-24G-2S+ (RM/IN) <br/> CRS328-24P-4S+RM <br/> CRS328-4C-20S-4S+RM | 128 | 1 | 8 |  |  |  |  |  | 当前值 |
+| **98DX226S** | CRS305-1G-4S+OUT (FiberBox Plus) <br/> CRS310-1G-5S-4S+ (netFiber 9/IN) <br/> CRS310-8G+2S+IN <br/> CRS318-16P-2S+OUT (netPower 16P) <br/> CRS320-8P-8B-4S+RM <br/> CRS418-8P-8G-2S+RM <br/> CRS418-8P-8G-2S+5axQ2axQ-RM | 128 | 1 | 8 |  |  |  |  |  | 当前值 |
+| **98DX224S** | CRS318-1Fi-15Fr-2S-OUT (netPower 15FR) | 128 | 1 | 8 |  |  |  |  |  | 当前值 |
+| **98DX2528** | CRS304-4XG-IN | 128 | 1 | 8 |  |  |  |  |  | 当前值 |
+| **98DX8525** | CCR2216-1G-12XS-2XQ <br/> CRS518-16XS-2XQ-RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | 最大填充 <sup>1</sup> |
+| **98DX4310** | CRS504-4XQ (IN/OUT) <br/> CRS510-8XS-2XQ-IN <br/> RDS2216-2XG-4S+4XS-2XQ | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | 最大填充 <sup>1</sup> |
+| **98DX8208** | CRS309-1G-8S+IN | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | 当前值 <sup>2</sup> |
+| **98DX8212** | CRS312-4C+8XG-RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | 当前值 <sup>2</sup> |
+| **98DX8216** | CRS317-1G-16S+RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | 当前值 <sup>2</sup> |
+| **98DX8332** | CRS326-24S+2Q+RM <br/> CRS326-4C+20G+2Q+RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | 当前值 <sup>2</sup> |
+| **98DX3257** | CRS354-48G-4S+2Q+RM <br/> CRS354-48P-4S+2Q+RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | 当前值 <sup>2</sup> |
+| **98DX3255** | CCR2116-12G-4S+ | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | 当前值 <sup>2</sup> |
+| **98CX8410** | CRS520-4XS-16XQ-RM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ |  | 不可用 <sup>3</sup> |
+| **98DX7335** | CRS812-8DS-2DQ-2DDQ-RM <br/> CRS804-4DDQ-hRM | 1024 | 12 | 15 | ✔ | ✔ | ✔ | ✔ | ✔ | 当前值 + 最大填充 |
 
 </WideTable>
 
@@ -107,7 +103,7 @@ RouterOS v7.23 在服务质量（QoS）卸载方面引入了重大变更。这�
 
 本示例演示如何在标准 Best Effort 类之上为 VoIP（IP 电话）配置单个 QoS 级别。该配置使用 CRS326-24G-2S+ 设备，设置如下：
 
-- 所有端口均已桥接，并使用 **[vlan-filtering](/docs/bridging-and-switching#bridge-vlan-filtering)**；
+- 所有端口均已桥接，并使用 **[vlan-filtering](../bridging-and-switching.md#bridge-vlan-filtering)**；
 - sfp-sfpplus1 作为 VLAN Trunk 端口，连接至另一台交换机；
 - ether1 至 ether9 是用于 IP 电话的专用端口；
 - ether10 至 ether24 是用于主机连接的标准端口。
@@ -251,13 +247,13 @@ set [find] fast-leave=yes
 
 RoCE 支持通过以太网对远程存储系统进行直接内存访问，而无需主机 CPU 参与。这显著降低了延迟和 CPU 开销，使 RoCE 非常适合高性能计算和数据中心环境。RoCE 还支持融合网络，其中各种服务（例如数据存储、网络和多媒体）运行在单一以太网基础设施上，从而简化网络管理，并降低维护独立网络的成本和复杂性。
 
-RoCE 通过使用 **ECN** 和 **PFC** 机制来实现这一点。这些功能有助于防止网络拥塞和数据包丢失，确保可靠、无损的通信。兼容交换机请参阅[设备功能表](/docs/bridging-and-switching/quality-of-service#qos-device-support)。虽然交换机可以支持 RoCE 环境，但终端主机也必须兼容 RoCE 协议，并配备支持 RDMA 的网络接口卡（NIC）。
+RoCE 通过使用 **ECN** 和 **PFC** 机制来实现这一点。这些功能有助于防止网络拥塞和数据包丢失，确保可靠、无损的通信。兼容交换机请参阅[设备功能表](./quality-of-service.md#qos-device-support)。虽然交换机可以支持 RoCE 环境，但终端主机也必须兼容 RoCE 协议，并配备支持 RDMA 的网络接口卡（NIC）。
 
 RoCE 有两个主要版本。RoCEv1 作为以太网链路层协议运行，使用 Ethertype 0x8915。RoCEv2 在标准 IP 网络上运行，使用 UDP 目标端口号 4791。IP 头中的 ECN 位会被标记，以表示网络拥塞，并使用拥塞通知数据包（CNP）向发送方确认拥塞。对于流量优先级，RoCEv2 流量使用 DSCP 26，而 CNP 使用 DSCP 48。
 
 以下示例在四个 100 Gbit/s 端口上配置带 PFC 和 ECN 的无损 RoCEv2。示例假设交换机使用默认配置，且网桥将所有以太网接口作为网桥端口。
 
-主机也参与配置。每台主机将其 RoCEv2 数据包标记为 DSCP 26 并标记为支持 ECN，信任接收数据包的 DSCP 值，并在优先级 3 上运行 PFC。如果没有该标记，数据包会留在默认流量类别中，PFC 无法保护它们。有关使用 NVIDIA ConnectX 适配器的主机配置，请参阅 [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)。
+主机也参与配置。每台主机将其 RoCEv2 数据包标记为 DSCP 26 并标记为支持 ECN，信任接收数据包的 DSCP 值，并在优先级 3 上运行 PFC。如果没有该标记，数据包会留在默认流量类别中，PFC 无法保护它们。有关使用 NVIDIA ConnectX 适配器的主机配置，请参阅 [NVIDIA DGX Spark 集群](./user-guides/nvidia-dgx-spark.md)。
 
 首先，创建配置文件。非 RoCE 流量保留在现有的 `default` 配置文件中，流量类别为 1；RoCEv2 进入流量类别 3；CNP 进入流量类别 6。交换机会自行将 DSCP 值映射到这些配置文件。
 
@@ -267,7 +263,7 @@ add dscp=26 name=roce traffic-class=3
 add dscp=48 name=cnp traffic-class=6
 ```
 
-默认队列调度无需更改（请参阅[流量优先级](/docs/bridging-and-switching/quality-of-service#traffic-prioritization)）。流量类别 3 属于高优先级组，排在低优先级组中的流量类别 1 之前，因此交换机会优先发送 RoCEv2 数据包。流量类别 6 具有严格优先级，因此 CNP 无需排在数据之后等待即可到达发送方。
+默认队列调度无需更改（请参阅[流量优先级](./quality-of-service.md#traffic-prioritization)）。流量类别 3 属于高优先级组，排在低优先级组中的流量类别 1 之前，因此交换机会优先发送 RoCEv2 数据包。流量类别 6 具有严格优先级，因此 CNP 无需排在数据之后等待即可到达发送方。
 
 在融合网络中，默认类别中的流量（例如用户流量）会在 RoCEv2 流量占满链路时等待。若要改为让其获得同等份额，可将流量类别 1 放入高优先级组，并为其配置与流量类别 3 相同的权重（ETS）。当两个类别都有数据包等待时，交换机便会轮流从每个类别各发送一个数据包。任一类别仍可在另一类别空闲时使用整条链路。
 
@@ -289,7 +285,7 @@ add name=pfc-tc3 rx=yes traffic-class=3 tx=yes \
     pause-threshold=10% resume-threshold=5%
 ```
 
-使用这些阈值时，当端口接收的数据包填满无损缓冲池的 10%，交换机会暂停该端口；当占用低于该值 5 个百分点时，再允许该端口发送。交换机只暂停那些向拥塞端口发送数据的端口，前提是整个无损缓冲池仍低于其全局上限。达到该上限时，它会同时暂停所有带有 PFC 配置文件的端口（全局 XOFF）。在没有 Dynamic Buffers 的交换机芯片上，请将暂停阈值保持在 25% 或更低，以使缓冲池保持在上限以下（请参阅[基于优先级的流量控制（PFC）](/docs/bridging-and-switching/quality-of-service#priority-based-flow-control-pfc)）。
+使用这些阈值时，当端口接收的数据包填满无损缓冲池的 10%，交换机会暂停该端口；当占用低于该值 5 个百分点时，再允许该端口发送。交换机只暂停那些向拥塞端口发送数据的端口，前提是整个无损缓冲池仍低于其全局上限。达到该上限时，它会同时暂停所有带有 PFC 配置文件的端口（全局 XOFF）。在没有 Dynamic Buffers 的交换机芯片上，请将暂停阈值保持在 25% 或更低，以使缓冲池保持在上限以下（请参阅[基于优先级的流量控制（PFC）](./quality-of-service.md#priority-based-flow-control-pfc)）。
 
 为流量类别 3 启用 ECN 标记。当队列增长时，交换机会标记 RoCEv2 数据包，接收主机会用 CNP 回应，发送方会在交换机不得不暂停它们之前减速。队列因此保持较短，交换机发送的暂停帧也更少。交换机使用其 WRED 机制在 WRED 原本会丢弃数据包的位置进行标记，因此 `wred-threshold=high` 会让它按配置允许的最早时机开始标记。在此配置中，该阈值仅适用于 ECN 标记：没有队列会使用 WRED 丢弃数据包。
 
@@ -300,7 +296,7 @@ set [find traffic-class=3] ecn=yes
 set wred-threshold=high
 ```
 
-ECN 不能替代 PFC：没有 PFC 时，交换机和主机会在拥塞时丢弃数据包。带有 `ecn=yes` 的队列仅对支持 ECN 的数据包是无损的（请参阅[显式拥塞通知（ECN）](/docs/bridging-and-switching/quality-of-service#explicit-congestion-notification-ecn)）。
+ECN 不能替代 PFC：没有 PFC 时，交换机和主机会在拥塞时丢弃数据包。带有 `ecn=yes` 的队列仅对支持 ECN 的数据包是无损的（请参阅[显式拥塞通知（ECN）](./quality-of-service.md#explicit-congestion-notification-ecn)）。
 
 在 RoCEv2 主机的交换机端口上设置 Layer3 信任模式（`trust-l3=keep`），并分配 PFC 配置文件。示例使用 100 Gbit/s QSFP28 端口。请根据实际接口修改端口名称。
 
@@ -343,9 +339,9 @@ PFC 和 ECN 仅在拥塞时生效，例如两台主机以满链路速率向第�
 
 在正常工作的配置中，发送主机的端口上 `tx-pause` 会增长，而所有端口上的 `tx-drop-queue3-packet` 和 `rx-fcs-error` 均保持为 0。启用 ECN 时，发送方会先降速，因此交换机发送的暂停帧远少于仅启用 PFC 时。接收主机会统计带 ECN 标记的数据包及其发送的 CNP。
 
-有关 NVIDIA DGX Spark 集群（含 PFC 与不含 PFC）的完整交换机与主机配置，请参阅 [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)。
+有关 NVIDIA DGX Spark 集群（含 PFC 与不含 PFC）的完整交换机与主机配置，请参阅 [NVIDIA DGX Spark 集群](./user-guides/nvidia-dgx-spark.md)。
 
-## QoS Marking
+## QoS 标记 {#qos-marking}
 
 ---
 
@@ -368,24 +364,24 @@ add pcp=6-7 profile=control
 
 每个交换机端口都有 Layer2 和 Layer3 信任设置，这些设置会改变入站数据包分类到 QoS profile 的方式，以及将使用哪些 PCP 和 DSCP 值。以下表格描述了所有可能的选项：
 
-| **qos-trust-l2** | **qos-trust-l3** | Behavior |
+| **qos-trust-l2** | **qos-trust-l3** | 行为 |
 | :-- | :-- | :-- |
-| **ignore** | **ignore** | The port is considered untrusted. Both headers are ignored, and the port's **profile** is forced to all ingress packets. This is the default setting. |
-| **ignore** | **trust** | Trust the Layer 3 header. Use the DSCP field from the IP header of ingress packets for QoS profile lookup (see `/in/eth/sw/qos/map/ip`). If the lookup fails (no QoS profiles are mapped to the given DSCP value), the **default** QoS profile is used (not the switch port's QoS profile). The switch port's **profile** field is used only for non-IP traffic. |
-| **ignore** | **keep** | Trust the Layer 3 header. Use the DSCP field from the IP header of ingress packets for QoS profile lookup (see `/in/eth/sw/qos/map/ip`). If the lookup fails, the **default** QoS profile is used. The switch port's **profile** field is used only for non-IP traffic. If the forwarded/routed packet is VLAN-tagged, its PCP value is set from the selected QoS profile. However, the original DSCP value of the packet is kept intact. |
-| **trust** | **ignore** | Trust the Layer 2 header, but ignore L3. If an ingress packet is VLAN-tagged, use the PCP field from the VLAN header for QoS profile lookup (see `/in/eth/sw/qos/map/vlan`). If the lookup fails (no QoS profiles are mapped to the given PCP value), the **default** QoS profile is used. The switch port's **profile** field is used only for untagged traffic. |
-| **trust** | **trust** | Trust both headers, but Layer 3 has higher precedence. In the case of an IP packet, use the DSCP field for QoS profile lookup (see `/in/eth/sw/qos/map/ip`). If the DSCP-to-QoS lookup fails, use the **default** profile. If the packet is not an IP packet but is VLAN-tagged, use the PCP field from the VLAN header for QoS profile lookup (see `/in/eth/sw/qos/map/vlan`).  If the VLAN-to-QoS lookup fails, use the **default** QoS profile. Non-IP untagged packets use the switch port's **profile**. |
-| **trust** | **keep** | The same as **trust+trust**, but the original DSCP value is preserved in forwarded/routed packets. |
-| **keep** | **ignore** | Trust the Layer 2 header but ignore L3. If an ingress packet is VLAN-tagged, use the PCP field from the VLAN header for QoS profile lookup (see `/in/eth/sw/qos/map/vlan`). If the lookup fails (no QoS profiles are mapped to the given PCP value), the **default** QoS profile is used. The switch port's **profile** field is used only for untagged traffic. If the packet is VLAN-tagged on both ingress and egress, the original PCP value is kept. |
-| **keep** | **trust** | Trust both headers, but Layer 3 has higher precedence. In the case of an IP packet, use the DSCP field for QoS profile lookup (see `/in/eth/sw/qos/map/ip`). If the DSCP-to-QoS lookup fails, use the **default** profile. If the packet is not an IP packet but is VLAN-tagged, use the PCP field from the VLAN header for QoS profile lookup (see `/in/eth/sw/qos/map/vlan`).  If the VLAN-to-QoS lookup fails, use the **default** QoS profile. Non-IP untagged packets use the switch port's **profile**. If the packet is VLAN-tagged on both ingress and egress, the original PCP value is kept. The DSCP value in forwarded/routed packets is set from the selected QoS profile. |
-| **keep** | **keep** | Trust both headers, but Layer 3 has higher precedence. In the case of an IP packet, use the DSCP field for QoS profile lookup (see `/in/eth/sw/qos/map/ip`). If the DSCP-to-QoS lookup fails, use the **default** profile. If the packet is not an IP packet but is VLAN-tagged, use the PCP field from the VLAN header for QoS profile lookup (see `/in/eth/sw/qos/map/vlan`).  If the VLAN-to-QoS lookup fails, use the **default** QoS profile. Non-IP untagged packets use the switch port's **profile**. Keep both the original PCP and/or DSCP values intact in cases of VLAN-tagged and/or IP packets, respectively. |
+| **ignore** | **ignore** | 该端口被视为不受信任。两个头部都会被忽略，端口的 **profile** 会强制应用于所有入站数据包。这是默认设置。 |
+| **ignore** | **trust** | 信任 Layer 3 头部。使用入站数据包 IP 头部的 DSCP 字段进行 QoS profile 查找（参见 `/in/eth/sw/qos/map/ip`）。如果查找失败（没有 QoS profile 映射到给定的 DSCP 值），则使用 **default** QoS profile（而不是交换机端口的 QoS profile）。交换机端口的 **profile** 字段仅用于非 IP 流量。 |
+| **ignore** | **keep** | 信任 Layer 3 头部。使用入站数据包 IP 头部的 DSCP 字段进行 QoS profile 查找（参见 `/in/eth/sw/qos/map/ip`）。如果查找失败，则使用 **default** QoS profile。交换机端口的 **profile** 字段仅用于非 IP 流量。如果转发/路由的数据包带有 VLAN 标签，其 PCP 值将根据所选的 QoS profile 设置。但是，数据包原始的 DSCP 值保持不变。 |
+| **trust** | **ignore** | 信任 Layer 2 头部，但忽略 L3。如果入站数据包带有 VLAN 标签，则使用 VLAN 头部的 PCP 字段进行 QoS profile 查找（参见 `/in/eth/sw/qos/map/vlan`）。如果查找失败（没有 QoS profile 映射到给定的 PCP 值），则使用 **default** QoS profile。交换机端口的 **profile** 字段仅用于未打标签的流量。 |
+| **trust** | **trust** | 信任两个头部，但 Layer 3 的优先级更高。对于 IP 数据包，使用 DSCP 字段进行 QoS profile 查找（参见 `/in/eth/sw/qos/map/ip`）。如果 DSCP 到 QoS 的查找失败，则使用 **default** profile。如果数据包不是 IP 数据包但带有 VLAN 标签，则使用 VLAN 头部的 PCP 字段进行 QoS profile 查找（参见 `/in/eth/sw/qos/map/vlan`）。如果 VLAN 到 QoS 的查找失败，则使用 **default** QoS profile。非 IP 且未打标签的数据包使用交换机端口的 **profile**。 |
+| **trust** | **keep** | 与 **trust+trust** 相同，但在转发/路由的数据包中保留原始 DSCP 值。 |
+| **keep** | **ignore** | 信任 Layer 2 头部但忽略 L3。如果入站数据包带有 VLAN 标签，则使用 VLAN 头部的 PCP 字段进行 QoS profile 查找（参见 `/in/eth/sw/qos/map/vlan`）。如果查找失败（没有 QoS profile 映射到给定的 PCP 值），则使用 **default** QoS profile。交换机端口的 **profile** 字段仅用于未打标签的流量。如果数据包在入站和出站时都带有 VLAN 标签，则保留原始 PCP 值。 |
+| **keep** | **trust** | 信任两个头部，但 Layer 3 的优先级更高。对于 IP 数据包，使用 DSCP 字段进行 QoS profile 查找（参见 `/in/eth/sw/qos/map/ip`）。如果 DSCP 到 QoS 的查找失败，则使用 **default** profile。如果数据包不是 IP 数据包但带有 VLAN 标签，则使用 VLAN 头部的 PCP 字段进行 QoS profile 查找（参见 `/in/eth/sw/qos/map/vlan`）。如果 VLAN 到 QoS 的查找失败，则使用 **default** QoS profile。非 IP 且未打标签的数据包使用交换机端口的 **profile**。如果数据包在入站和出站时都带有 VLAN 标签，则保留原始 PCP 值。转发/路由的数据包中的 DSCP 值将根据所选的 QoS profile 设置。 |
+| **keep** | **keep** | 信任两个头部，但 Layer 3 的优先级更高。对于 IP 数据包，使用 DSCP 字段进行 QoS profile 查找（参见 `/in/eth/sw/qos/map/ip`）。如果 DSCP 到 QoS 的查找失败，则使用 **default** profile。如果数据包不是 IP 数据包但带有 VLAN 标签，则使用 VLAN 头部的 PCP 字段进行 QoS profile 查找（参见 `/in/eth/sw/qos/map/vlan`）。如果 VLAN 到 QoS 的查找失败，则使用 **default** QoS profile。非 IP 且未打标签的数据包使用交换机端口的 **profile**。对于带有 VLAN 标签和/或 IP 数据包的情况，分别保留原始 PCP 和/或 DSCP 值不变。 |
 
 <WideTable>
 
-| **Port settings** |  | The selected QoS profile and the source for PCP / DSCP field values in forwarded/routed packets |  |  |  |  |  |  |  |  |  |  |  |
+| **端口设置** |  | 所选的 QoS 配置文件，以及转发或路由数据包中 PCP / DSCP 字段值的来源 |  |  |  |  |  |  |  |  |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
-| **qos-trust-l2** | **qos-trust-l3** | VLAN-Tagged IP |  |  | Untagged IP |  |  | VLAN-Tagged Non-IP |  |  | Untagged Non-IP |  |  |
-|  |  | QoS Profile | PCP | DSCP | QoS Profile | PCP <sup>1</sup> | DSCP | QoS Profile | PCP | DSCP | QoS Profile | PCP <sup>1</sup> | DSCP |
+| **qos-trust-l2** | **qos-trust-l3** | 带 VLAN 标签的 IP |  |  | 未标记的 IP |  |  | 带 VLAN 标签的非 IP |  |  | 未标记的非 IP |  |  |
+|  |  | QoS 配置文件 | PCP | DSCP | QoS 配置文件 | PCP <sup>1</sup> | DSCP | QoS 配置文件 | PCP | DSCP | QoS 配置文件 | PCP <sup>1</sup> | DSCP |
 | ignore | ignore | profile | profile | profile | profile | profile | profile | profile | profile | - | profile | profile | - |
 | ignore | trust | map/ip | map/ip | map/ip | map/ip | map/ip | map/ip | profile | profile | - | profile | profile | - |
 | ignore | keep | `/map/ip` | `/map/ip` | original | `/map/ip` | `/map/ip` | original | profile | profile | - | profile | profile | - |
@@ -412,15 +408,15 @@ add new-qos-profile=stream port=ether1,ether2 src-mac-address=00:01:02:00:00:00/
 add new-qos-profile=voip port=ether1,ether2 src-mac-address=04:05:06:00:00:00/FF:FF:FF:00:00:00 switch=switch1
 ```
 
-## QoS Enforcement
+## QoS 强制执行 {#qos-enforcement}
 
 ### 硬件队列 {#hardware-queues}
 
-每个交换机端口包含 8 个硬件发送（Tx）队列（queue0 至 queue7）。每个队列对应于由 [QoS profile](/docs/cli-reference/interface/ethernet/switch/qos/profile) 定义的流量类别（tc0 至 tc7）。数据包进入交换机后，将获得 QoS profile 分配结果，以确定流量类别，并选择合适的出口队列进行发送。
+每个交换机端口包含 8 个硬件发送（Tx）队列（queue0 至 queue7）。每个队列对应于由 [QoS profile](../cli-reference/interface/ethernet/switch/qos/profile.md) 定义的流量类别（tc0 至 tc7）。数据包进入交换机后，将获得 QoS profile 分配结果，以确定流量类别，并选择合适的出口队列进行发送。
 
-硬件队列的大小不固定，可通过 [Transmission Manager](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager) 进行配置。此外，多个端口和队列可通过 *Shared Buffers* 机制相互共享资源。例如，一台配备 25 个端口的设备，其缓冲内存总共可缓存 1200 个数据包。如果平均分配资源，则每个端口获得 48 个独占缓冲单元，每个队列最多可缓存 6 个数据包（48 除以 8），通常不足以吸收哪怕短暂的流量突发。但是，如果将 50% 的缓冲单元分配用于共享，则每个端口保留 24 个独占缓冲单元（每个队列 3 个），同时单个队列最多可增长至 603 个缓冲单元（3 个独占缓冲单元加 600 个共享缓冲单元）。
+硬件队列的大小不固定，可通过 [Transmission Manager](../cli-reference/interface/ethernet/switch/qos/tx-manager.md) 进行配置。此外，多个端口和队列可通过 *Shared Buffers* 机制相互共享资源。例如，一台配备 25 个端口的设备，其缓冲内存总共可缓存 1200 个数据包。如果平均分配资源，则每个端口获得 48 个独占缓冲单元，每个队列最多可缓存 6 个数据包（48 除以 8），通常不足以吸收哪怕短暂的流量突发。但是，如果将 50% 的缓冲单元分配用于共享，则每个端口保留 24 个独占缓冲单元（每个队列 3 个），同时单个队列最多可增长至 603 个缓冲单元（3 个独占缓冲单元加 600 个共享缓冲单元）。
 
-RouterOS 支持为每个队列单独启用或禁用共享池。此功能可防止低优先级流量耗尽全部可用硬件内存。此外，端口缓冲限制可防止单个低速端口占用整个共享池。详情请参阅 [QoS Settings](/docs/cli-reference/interface/ethernet/switch/qos/settings) 和 [Transmission Manager](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager)。
+RouterOS 支持为每个队列单独启用或禁用共享池。此功能可防止低优先级流量耗尽全部可用硬件内存。此外，端口缓冲限制可防止单个低速端口占用整个共享池。详情请参阅 [QoS Settings](../cli-reference/interface/ethernet/switch/qos/settings.md) 和 [Transmission Manager](../cli-reference/interface/ethernet/switch/qos/tx-manager.md)。
 
 带有无损池的交换芯片会将共享缓冲区划分为有损池和无损池。当为某个流量类启用 PFC，或 `lossless-traffic-class` 中列出了该类时，该流量类使用无损池；否则使用有损池。使用 `lossless-buffers=auto` 时，共享缓冲区会在两个池之间平均分配，因此无损池占用 `shared-buffers` 所设置内存的一半。要更改该份额，请显式设置 `lossless-buffers`，例如 `lossless-buffers=100%` 可将整个共享池分配给无损流量。QoS Monitor 仅显示活动流量类所分配到的池。
 
@@ -451,16 +447,16 @@ TO_CPU 流量仅使用两个优先级。`queue1` 是最高优先级，而八个�
 - 由 `cpu-high-priority=yes` 的交换机规则匹配的流量。
 
 :::note
-仅当网桥设置 `forward-reserved-addresses` 为 `no`（默认值）时，保留组播帧才会被发送到 CPU 并优先处理。当 `forward-reserved-addresses=yes` 时，网桥会改为转发这些帧，因此它们不会使用高优先级 CPU 队列。保留地址的完整列表及使用这些地址的协议，请参阅[网桥设置](/docs/bridging-and-switching#bridge-settings)。
+仅当网桥设置 `forward-reserved-addresses` 为 `no`（默认值）时，保留组播帧才会被发送到 CPU 并优先处理。当 `forward-reserved-addresses=yes` 时，网桥会改为转发这些帧，因此它们不会使用高优先级 CPU 队列。保留地址的完整列表及使用这些地址的协议，请参阅[网桥设置](../bridging-and-switching.md#bridge-settings)。
 :::
 
 RouterOS 还会为在控制平面中检查数据包的功能创建带 `cpu-high-priority=yes` 的动态 ACL 规则：
 
-- [IGMP and MLD snooping](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping).
-- [DHCP and DHCPv6 snooping](/docs/bridging-and-switching#dhcp-snooping-and-dhcp-option-82).
-- [ARP inspection](/docs/bridging-and-switching#arp-inspection-and-ip-source-guard).
-- [RA guard](/docs/bridging-and-switching#ra-guard).
-- [Loop protect](/docs/bridging-and-switching/user-guides/loop-protect).
+- [IGMP and MLD snooping](./user-guides/bridge-igmp-mld-snooping.md).
+- [DHCP and DHCPv6 snooping](../bridging-and-switching.md#dhcp-snooping-and-dhcp-option-82).
+- [ARP inspection](../bridging-and-switching.md#arp-inspection-and-ip-source-guard).
+- [RA guard](../bridging-and-switching.md#ra-guard).
+- [Loop protect](./user-guides/loop-protect.md).
 - [RoMON](/docs/management-tools/romon).
 - [PTP](/docs/system-information-and-utilities/precision-time-protocol).
 
@@ -468,7 +464,7 @@ RouterOS 还会为在控制平面中检查数据包的功能创建带 `cpu-high-
 
 #### 查看 TO_CPU 计数器 {#viewing-to_cpu-counters}
 
-`switch-cpu` 端口会在 [QoS 端口统计](/docs/cli-reference/interface/ethernet/switch/qos/port)中报告每个队列的计数器：
+`switch-cpu` 端口会在 [QoS 端口统计](../cli-reference/interface/ethernet/switch/qos/port.md)中报告每个队列的计数器：
 
 ```ros
 /interface/ethernet/switch/qos/port/print stats where name=switch1-cpu
@@ -512,7 +508,7 @@ Queue0 计数器持续增长而 Queue1 计数器保持不变，说明数据流�
 
 硬件资源可以按目标类型（multicast/unicast）、按端口和按 TX 队列进行限制。达到其中任一限制时，将无法再为传输入队更多数据包，后续数据包会被丢弃。
 
-因达到组播限制而被丢弃的数据包，由 [QoS Monitor](/docs/cli-reference/interface/ethernet/switch/qos/monitor) 中的 `multicast-packet-drop` 字段进行统计。
+因达到组播限制而被丢弃的数据包，由 [QoS Monitor](../cli-reference/interface/ethernet/switch/qos/monitor.md) 中的 `multicast-packet-drop` 字段进行统计。
 
 RouterOS 对底层硬件细节进行了抽象，使资源限制既可以按数据包数量配置，也可以按总量的百分比配置。RouterOS 会根据用户指定的数据包限制和端口的 MTU 自动计算所需的硬件描述符和缓冲区数量。此外，RouterOS 还内置了预配置的硬件资源，因此在常见的 QoS 场景中无需手动配置。
 
@@ -588,12 +584,12 @@ WRED 使用随机丢包算法预判拥塞事件，并在拥塞实际发生前通
 
 可以在每个 Tx Manager 中按队列启用或禁用 WRED。对于无损流量类别，应禁用 WRED。在本来就不应发生拥塞的高速端口上，也没有理由启用 WRED。
 
-该行为通过 WRED 阈值控制（[`/interface/ethernet/switch/qos/settings`](/docs/cli-reference/interface/ethernet/switch/qos/settings) 中的 `wred-threshold`）：即低于队列共享缓冲区总上限（cap）的余量。交换机如何应用该阈值取决于交换芯片。
+该行为通过 WRED 阈值控制（[`/interface/ethernet/switch/qos/settings`](../cli-reference/interface/ethernet/switch/qos/settings.md) 中的 `wred-threshold`）：即低于队列共享缓冲区总上限（cap）的余量。交换机如何应用该阈值取决于交换芯片。
 
 对于不支持 Dynamic Buffers 的交换芯片，在队列上启用 WRED 会按该余量降低其共享上限，以便为其他队列保留足够的缓冲区。`/interface/ethernet/switch/qos/port/print usage` 中的 `queueX-shared-packet-cap` 和 `queueX-shared-byte-cap` 值显示降低后的上限。当队列用量超过该上限时，开始随机丢包：
 
-- `queueX-packet-use > queueX-shared-packet-cap`, or
-- `queueX-byte-use > queueX-shared-byte-cap`.
+- `queueX-packet-use > queueX-shared-packet-cap`，或
+- `queueX-byte-use > queueX-shared-byte-cap`。
 
 用量超出降低后的上限越多，丢包概率越高；当用量达到降低后的上限加 `wred-packet-cap` 或 `wred-byte-cap`（在 `/interface/ethernet/switch/qos/monitor` 中）时，丢包概率达到 100%。
 
@@ -637,7 +633,7 @@ set [find where traffic-class=2] weight=2 schedule=low-priority-group use-shared
 
 某些交换芯片型号支持针对 IP 数据包的硬件级 ECN 标记，并符合 RFC 3168 规范。交换芯片通过其 WRED 机制标记数据包：在拥塞期间不丢弃数据包，而是在 ECN 字段中为其打上 CE（Congestion Experienced，二进制 11）标志。只有具备 ECN 能力的 IP 数据包才能被打上该标记，即 ECN 字段值设置为 ECT(1) 或 ECT(0)（二进制 01 或 10）的数据包。不具备 ECN 能力的传输数据包（ECN=00）绝不会被标记。如果数据包已带有 CE 标记（ECN=11），则无论设备是否发生拥塞，它都会保留该标识。
 
-要启用 ECN 标记，请在所需的 [Tx Manager Queue](/docs/cli-reference/interface/ethernet/switch/qos/tx-manager) 上设置 **ecn=yes**。
+要启用 ECN 标记，请在所需的 [Tx Manager Queue](../cli-reference/interface/ethernet/switch/qos/tx-manager.md) 上设置 **ecn=yes**。
 
 :::danger
 ECN 标记机制要求相应的 Tx 队列使用共享缓冲区（**use-shared-buffers=yes**）。
@@ -650,7 +646,7 @@ ECN 标记机制要求相应的 Tx 队列使用共享缓冲区（**use-shared-bu
 3. 出端口的 Tx Queue 已启用 **ecn=yes**，并使用共享缓冲区（**use-shared-buffers=yes**）。
 4. 队列用量超过共享缓冲区容量：`queueX-packet-use > queueX-shared-packet-cap` 或 `queueX-byte-use > queueX-shared-byte-cap`。在带 Dynamic Buffers 的交换芯片上，队列达到 `wred-threshold` 所设置的填充水平。
 
-ECN 标记与 WRED 丢弃一样使用 WRED 阈值（请参阅 [加权随机早期检测（WRED）](/docs/bridging-and-switching/quality-of-service#weighted-random-early-detection-wred)），在 `wred=no` 的队列上也是如此。在不带 Dynamic Buffers 的交换芯片上，在队列上启用 ECN 会将其共享上限下调一个余量，并且随着队列用量超过下调后的上限，标记概率会增加。较高的 `wred-threshold` 会更早开始标记，因此发送方会更早减速，但在设置会在同一点开始标记的配置中除外。ECN 标记不需要队列上发生 WRED 丢弃。
+ECN 标记与 WRED 丢弃一样使用 WRED 阈值（请参阅 [加权随机早期检测（WRED）](./quality-of-service.md#weighted-random-early-detection-wred)），在 `wred=no` 的队列上也是如此。在不带 Dynamic Buffers 的交换芯片上，在队列上启用 ECN 会将其共享上限下调一个余量，并且随着队列用量超过下调后的上限，标记概率会增加。较高的 `wred-threshold` 会更早开始标记，因此发送方会更早减速，但在设置会在同一点开始标记的配置中除外。ECN 标记不需要队列上发生 WRED 丢弃。
 
 :::danger
 ECN 可防止支持 ECN 的数据包被丢弃，因此，如果流量发送方未及时响应拥塞通知，队列用量可能会超过 WRED 阈值。
@@ -680,7 +676,7 @@ RouterOS 在流量类别与 Tx 队列之间实现 1:1 映射。流量类别为 0
 - 对于带 **Dynamic Buffers** 的交换芯片，每端口上限会随着拥塞端口数量增加而缩小，而且只有在缓冲池填充水平高得多时才会触发全局 XOFF。
 - 同时发生拥塞的端口，其缓冲区用量会累加。例如，两个暂停阈值为 50% 的端口各自占用缓冲池的 40%，虽然都低于各自的阈值，但合计会占满缓冲池的 80% 并触发全局 XOFF。当可能同时有多个这样的端口发生拥塞时，请降低阈值。
 
-默认阈值 `auto` 经过选择，可在大多数配置中正常工作。针对某一类流量调优的阈值和 ECN 在该类流量下效果更好：NVIDIA DGX Spark 设备之间使用 RDMA 时，请参阅 [NVIDIA DGX Spark 集群](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)。
+默认阈值 `auto` 经过选择，可在大多数配置中正常工作。针对某一类流量调优的阈值和 ECN 在该类流量下效果更好：NVIDIA DGX Spark 设备之间使用 RDMA 时，请参阅 [NVIDIA DGX Spark 集群](./user-guides/nvidia-dgx-spark.md)。
 
 PFC 接收需要所有关联队列的出速率来计算暂停时间。对于已启用 PFC 但未设置速率的流量类别，交换机会使用链路速率。派生速率位于 `/interface/ethernet/switch/qos/port/print detail` 中的 `egress-rate-queueX-actual`（将 X 替换为队列号），一旦 PFC 配置文件启用该流量类别，该字段就会出现。该速率不会存储在配置中，因此不会出现在 `export` 中。使用 `egress-rate-queueX` 设置的速率会覆盖链路速率，并且是 PFC 接收所用的速率。例如，在两个 10 Gbit/s 端口上为流量类别 3 启用 PFC 且未设置速率时可以正常工作：
 

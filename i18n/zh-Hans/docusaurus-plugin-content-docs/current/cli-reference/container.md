@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/container"
 title: "container"
 source: https://manual.mikrotik.com/docs/cli-reference/container
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T19:10:16.741Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
@@ -38,7 +34,7 @@ Container 用于在路由器上运行 Linux 容器镜像（OCI）。必须安装
 <ArgTableRow arg="name" typ="string">Name of the container.</ArgTableRow>
 <ArgTableRow arg="privileged" typ="bool"></ArgTableRow>
 <ArgTableRow arg="interface" typ="multi { interface: iface_enum
- }" mandatory="1">veth interface of the container (see [veth](/docs/cli-reference/interface/veth)).</ArgTableRow>
+ }" mandatory="1">veth interface of the container (see [veth](./interface/veth.md)).</ArgTableRow>
 <ArgTableRow arg="env" typ="object { key-and-value-element: super { !
 , key-and-value: composite { key: string
 , value: string

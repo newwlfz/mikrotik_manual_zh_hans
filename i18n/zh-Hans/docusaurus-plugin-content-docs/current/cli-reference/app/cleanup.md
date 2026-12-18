@@ -3,11 +3,7 @@ sidebar_key: "cli-reference/app/cleanup"
 sidebar_position: 2
 title: "cleanup"
 source: https://manual.mikrotik.com/docs/cli-reference/app/cleanup
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T16:12:16.943Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------

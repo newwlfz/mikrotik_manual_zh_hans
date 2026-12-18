@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/l2tp-client"
 title: "l2tp-client"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/l2tp-client
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-17T23:36:00.825Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+captured_at: '2026-12-18T07:19:11.582Z'
 ---
 
 -----------
