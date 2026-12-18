@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T14:18:09.362Z",
- "finished_at": "2026-12-18T14:45:20.593Z",
+ "started_at": "2026-12-18T14:47:25.801Z",
+ "finished_at": "2026-12-18T15:14:40.147Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 231,
- "translated_blocks": 14,
+ "translated": 222,
+ "translated_blocks": 4,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 14,
- "tm_reused": 217,
+ "llm_translated": 4,
+ "tm_reused": 218,
  "pages": 21,
  "block_errors": [
   {
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3519,
+  "unchanged": 3537,
   "baselined": 0,
-  "created": 1292,
+  "created": 1274,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 28004,
+  "blocks": 27978,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1143,
-  "units": 29024,
+  "pages": 1125,
+  "units": 28998,
   "bySection": {
    "docs": {
-    "blocks": 14025,
+    "blocks": 13999,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -199,150 +199,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/traffic-eng.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/flow.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/meter.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/port.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions/activate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions/copy-to.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions/repartition.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions/restore-config-from.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions/save-config-to.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/password.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/port/remote-access.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/aaa.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/active.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/l2tp-secret.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -9344,9 +9200,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 19901,
-  "completion": 5812,
-  "calls": 18
+  "prompt": 9144,
+  "completion": 3300,
+  "calls": 8
  },
  "model": "subq-savant-1.4-free",
  "error": null

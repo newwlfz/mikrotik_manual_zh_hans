@@ -1,58 +1,58 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T141809Z-32a8a0",
- "started_at": "2026-12-18T14:18:09.362Z",
- "started_ms": 1797603489362,
+ "run_id": "20261218T144725Z-23bf23",
+ "started_at": "2026-12-18T14:47:25.801Z",
+ "started_ms": 1797605245801,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797604989362,
- "deadline": "2026-12-18T14:43:09.362Z",
+ "deadline_ms": 1797606745801,
+ "deadline": "2026-12-18T15:12:25.801Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T14:42:21.377Z",
- "stopped_ms": 1797604941377,
- "elapsed_ms": 1452015,
- "headroom_ms": 47985,
+ "finished_at": "2026-12-18T15:11:37.663Z",
+ "stopped_ms": 1797606697663,
+ "elapsed_ms": 1451862,
+ "headroom_ms": 48138,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/mpls/traffic-eng/tunnel.md",
+  "file_rel": "cli-reference/compare-versions.md",
   "page_index": 21
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/mpls/ldp/accept-filter.md",
-  "docs/cli-reference/mpls/forwarding-table.md",
-  "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/mpls/ldp/local-mapping.md",
-  "docs/cli-reference/mpls/ldp/advertise-filter.md",
-  "docs/cli-reference/mpls/ldp/remote-mapping.md",
-  "docs/cli-reference/mpls/ldp/interface.md",
-  "docs/cli-reference/mpls/ldp/neighbor.md",
-  "docs/cli-reference/mpls/mangle/reset-counters.md",
-  "docs/cli-reference/mpls/interface.md",
-  "docs/cli-reference/mpls/ldp.md",
-  "docs/cli-reference/mpls/mangle/reset-counters-all.md",
-  "docs/cli-reference/mpls/mangle.md",
-  "docs/cli-reference/mpls/settings.md",
-  "docs/cli-reference/mpls/traffic-eng/flow.md",
-  "docs/cli-reference/mpls/traffic-eng/interface.md",
-  "docs/cli-reference/mpls/traffic-eng/tunnel/reoptimize.md",
-  "docs/cli-reference/mpls/traffic-eng/path.md",
-  "docs/cli-reference/mpls/traffic-eng/tunnel.md"
+  "docs/cli-reference/openflow/flow.md",
+  "docs/cli-reference/openflow/group.md",
+  "docs/cli-reference/openflow/meter.md",
+  "docs/cli-reference/openflow/port.md",
+  "docs/cli-reference/openflow.md",
+  "docs/cli-reference/partitions/activate.md",
+  "docs/cli-reference/partitions/copy-to.md",
+  "docs/cli-reference/partitions/repartition.md",
+  "docs/cli-reference/partitions/restore-config-from.md",
+  "docs/cli-reference/partitions/save-config-to.md",
+  "docs/cli-reference/partitions.md",
+  "docs/cli-reference/password.md",
+  "docs/cli-reference/port/remote-access.md",
+  "docs/cli-reference/port.md",
+  "docs/cli-reference/ppp/aaa.md",
+  "docs/cli-reference/ppp/active.md",
+  "docs/cli-reference/mpls/traffic-eng.md",
+  "docs/cli-reference/ppp/l2tp-secret.md",
+  "docs/cli-reference/compare-versions.md"
  ],
  "completed_pages": 21,
  "pending": {
-  "blocks": 28004,
+  "blocks": 27978,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 1143,
-  "units": 29024,
+  "pages": 1125,
+  "units": 28998,
   "bySection": {
    "docs": {
-    "blocks": 14025,
+    "blocks": 13999,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -99,150 +99,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/mpls/traffic-eng.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/flow.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/group.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/meter.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow/port.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/openflow.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions/activate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions/copy-to.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions/repartition.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions/restore-config-from.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions/save-config-to.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/partitions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/password.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/port/remote-access.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/aaa.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/active.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/ppp/l2tp-secret.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -9244,26 +9100,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1328,
-  "shard_entries": 34236,
-  "merged_entries": 33885
+  "shard_files": 1334,
+  "shard_entries": 34264,
+  "merged_entries": 33911
  },
  "counts": {
-  "translated": 231,
-  "llm_translated": 14,
-  "tm_reused": 217,
+  "translated": 222,
+  "llm_translated": 4,
+  "tm_reused": 218,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T134953Z-6ae9af",
+  "run_id": "20261218T141809Z-32a8a0",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T13:49:53.946Z",
-  "finished_at": "2026-12-18T14:14:04.474Z",
+  "started_at": "2026-12-18T14:18:09.362Z",
+  "finished_at": "2026-12-18T14:42:21.377Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 233,
-  "tm_merged_entries": 33850
+  "translated": 231,
+  "tm_merged_entries": 33885
  }
 }
