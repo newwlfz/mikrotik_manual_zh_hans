@@ -3,7 +3,7 @@ title: "L009UiGS-2HaxD-IN"
 slug: /l009uigs-2haxd-in
 source: https://manual.mikrotik.com/hardware/l009uigs-2haxd-in
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T16:33:41.165Z"
+translated_at: "2026-12-19T17:01:47.855Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -50,88 +50,88 @@ L009 不仅仅是一台路由器。该产品线比 RB2011 快至 4 倍，配备�
 
 ## 供电 {#powering}
 
-The power consumption under maximum load can reach 47 W. The device accepts power from the power jack or from the first Ethernet port:
+最大负载下的功耗可达 47 W。设备可通过电源插孔或第一个以太网端口供电：
 
-- Direct-input power jack (5.5 mm outside and 2 mm inside, female, pin positive plug) accepts 24-56 V DC.
-- The First Ethernet port accepts Power over Ethernet 802.3af/at.
-- The 2-pin terminal on the side accepts 24-56 V DC.
+- 直接输入电源插孔（外径 5.5 mm、内径 2 mm，母头，正极插针）接受 24-56 V DC。
+- 第一个以太网端口支持 Power over Ethernet 802.3af/at。
+- 侧面的 2 针接线端子接受 24-56 V DC。
 
-### Connecting to a PoE Adapter
+### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- Connect the Ethernet cable from the device to the POE port of the POE adapter.
-- Connect an Ethernet cable from your LAN to the LAN port of the POE adapter. Match the arrows for data and power flow.
-- Connect the power cord to the adapter, and then plug the power cord into a power outlet.
+- 将设备的以太网线连接到 POE 适配器的 POE 端口。
+- 将以太网线从 LAN 连接到 POE 适配器的 LAN 端口。按照箭头指示的数据和电源流向进行连接。
+- 将电源线连接到适配器，然后将电源线插入电源插座。
 
-## Configuration
+## 配置 {#configuration}
 
-Once logged in, select the "Check for updates" button in the QuickSet menu. Updating RouterOS to the latest version gives the best performance and stability.
+登录后，在 QuickSet 菜单中单击“Check for updates”按钮。将 RouterOS 更新到最新版本可获得最佳性能和稳定性。
 
-For wireless models, make sure you have selected the country where the device will be used, to conform to local regulations.
+对于无线型号，请确保已选择设备使用所在的国家/地区，以符合当地法规。
 
-RouterOS includes many configuration options in addition to what is described in this document. See the [RouterOS documentation](https://mt.lv/help) for an overview. If an IP connection is not available, use the **WinBox** tool (https://mt.lv/winbox) to connect to the MAC address of the device from the LAN side. All access from the Internet port is blocked by default.
+RouterOS 除本文档所述内容外还包含许多配置选项。有关概览，请参阅 [RouterOS 文档](https://mt.lv/help)。如果没有可用的 IP 连接，请使用 **WinBox** 工具 (https://mt.lv/winbox) 从 LAN 侧连接到设备的 MAC 地址。默认情况下，来自 Internet 端口的所有访问均被阻止。
 
-For recovery, boot the device from the network, see [Buttons and jumpers](./hardware/l009uigs-2haxd-in/#buttons-and-jumpers).
+如需恢复，请从网络启动设备，详情请参阅 [Buttons and jumpers](./hardware/l009uigs-2haxd-in/#buttons-and-jumpers)。
 
-## Mounting
+## 安装 {#mounting}
 
-The device is designed to use indoors and it can be mounted on the wall, or it can be placed on the desktop.
+该设备设计用于室内，可安装在墙上，也可放置在桌面上。
 
 ![L009UiGS-2HaxD-IN router with two external antennas, red case and Ethernet ports on the front](/img/6c6197919537348e.webp)
 
-- Find the designed mounting holes on both sides of the device, as shown in the picture;
-- Use provided screws to secure the device to the wall;
-- Based on the wall material you can use a drill bit and provided dowels.
-The device has no protection from water contamination. Install it in a dry and ventilated environment.
-Use Cat6 cable.
-*The mounting and configuration of this device should be done by a qualified person.*
+- 找到设备两侧预留的安装孔，如图所示；
+- 使用随附的螺丝将设备固定到墙上；
+- 根据墙体材质，可使用钻头和随附的膨胀螺栓。
+该设备不具备防水保护。请将其安装在干燥、通风的环境中。
+使用 Cat6 网线。
+*本设备的安装和配置应由具备资质的人员完成。*
 
 ## Rackmount
 
-If desired placement is rackmount, additional brackets can be purchased separately:
+如需采用机架安装方式，可单独购买额外的支架：
 
 ### RB5009/L009 rackmount kit K-79
 
 ![RB5009 and L009 rackmount kit K-79, two views](/img/d12c6eeeff2b274e.webp)
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
-- 8 individual 10/100/1000 Gigabit Ethernet ports, supporting automatic cross/straight cable correction (Auto MDI/X), so you can use either straight or cross-over cables for connecting to other network devices.
-- One SFP port, 2.5G supported.
-- One USB 3.0 type A port.
-- One RJ45 serial console port.
+- 8 个独立的 10/100/1000 千兆以太网端口，支持自动交叉/直通线缆修正（Auto MDI/X），因此可以使用直通线或交叉线连接其他网络设备。
+- 1 个 SFP 端口，支持 2.5G。
+- 1 个 USB 3.0 type A 端口。
+- 1 个 RJ45 串行控制台端口。
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-The reset button has three functions:
+`reset` 按钮有三种功能：
 
-- Hold this button during boot time until the green LED light starts flashing, release the button to reset RouterOS configuration.
-- Keep holding the reset button until the LED turns solid, then release it to enable CAP mode. The device will then start searching for a CAPsMAN server.
-- To reinstall RouterOS using the [Netinstall](./docs/tags/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
-  - **Regular Booter:** To enter etherboot mode, press the **Reset** button after powering on the device and waiting 1–2 seconds.
-  - **Backup Booter:** Power off the device. Press and hold the **Reset** button, then power on the device. Wait for the **LED** sequence (blinking → steady → off), then release the button. The device will boot into **BOOTP** mode, ready for RouterOS reinstallation with **Netinstall**. Depending on the model, this may be indicated by the **USR, USER, System**, or **ACT** LED, or by the SFP port LED.
+- 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
+- 如需使用 [Netinstall](./docs/tags/netinstall/) 工具重新安装 RouterOS，请将设备进入 BOOTP 模式。提供两种 booter 选项：**Regular Booter** 和 **Backup Booter**。建议验证这两个选项，以防其中一个无法工作。
+  - **Regular Booter:** 要进入 etherboot 模式，请在设备通电并等待 1–2 秒后按下 **Reset** 按钮。
+  - **Backup Booter:** 关闭设备电源。按住 **Reset** 按钮，然后给设备通电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，准备好使用 **Netinstall** 重新安装 RouterOS。具体取决于型号，这可能会通过 **USR, USER, System** 或 **ACT** LED 指示，或通过 SFP 端口 LED 指示。
 
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## LED
 
-- Hidden Green LED behind the Reset button is a USER LED
-- Blue LED 1 is the DC1 Power LED
-- Blue LED 2 is the DC2 Power LED
-- Green SFP LED is an SFP port link and activity LED
-- Ethernet RJ45 Green LEDs are Ethernet port link 1Gbps and activity LEDs
-- Ethernet RJ45 Port 1 Orange LED is PoE-in status LED
-- Ethernet RJ45 Port 2-8 Orange LEDs only - 100Mbps
+- Reset 按钮后面的隐藏绿色 LED 是 USER LED
+- 蓝色 LED 1 是 DC1 电源 LED
+- 蓝色 LED 2 是 DC2 电源 LED
+- 绿色 SFP LED 是 SFP 端口链路和活动 LED
+- 以太网 RJ45 绿色 LED 是以太网端口 1Gbps 链路和活动 LED
+- 以太网 RJ45 端口 1 橙色 LED 是 PoE-in 状态 LED
+- 以太网 RJ45 端口 2-8 橙色 LED 仅表示 100Mbps
 
-## Accessories
+## 配件 {#accessories}
 
-The package includes the following accessories that come with the device:
+包装中包含设备随附的以下配件：
 
-- ADAPT1_EU/US switching power supply, 24 V, 1.5 A, 36 W.
-- SET1_ K-55 fastening set
-- PAD1_ 4 pcs Pad D=7; H=1.5 mm, one side adhesive 3M988T
-See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
+- ADAPT1_EU/US 开关电源，24 V，1.5 A，36 W。
+- SET1_ K-55 紧固套件
+- PAD1_ 4 片衬垫 D=7；H=1.5 mm，单面 3M988T 胶粘剂
+支持的 SFP 模块请参阅 [MikroTik 有线接口兼容性](./docs/wired-connections/mikrotik-wired-interface-compatibility/) 表。
 
-## Specifications
+## 规格 {#specifications}
 
 | Parameter | Value |
 | --- | --- |
@@ -164,12 +164,12 @@ See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrot
 | **Mode button** | Yes |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 
-For more information about this product, specifications and pictures please visit our web page: https://mikrotik.com/product/l009uigs_2haxd_in
+有关本产品的详细信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/l009uigs_2haxd_in
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## Safety notice
+## 安全须知 {#safety-notice}
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。

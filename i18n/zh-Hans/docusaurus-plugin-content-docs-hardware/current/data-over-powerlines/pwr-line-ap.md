@@ -3,7 +3,7 @@ title: "PWR-LINE AP"
 slug: /pwr-line-ap
 source: https://manual.mikrotik.com/hardware/pwr-line-ap
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T16:33:41.165Z"
+translated_at: "2026-12-19T17:01:47.855Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

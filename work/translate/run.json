@@ -1,29 +1,34 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T16:33:42.222Z",
- "finished_at": "2026-12-19T16:59:54.503Z",
+ "started_at": "2026-12-19T17:01:49.132Z",
+ "finished_at": "2026-12-19T17:28:35.427Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 473,
- "translated_blocks": 61,
- "translated_titles": 8,
+ "translated": 554,
+ "translated_blocks": 71,
+ "translated_titles": 10,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 61,
- "tm_reused": 412,
- "pages": 38,
+ "llm_translated": 71,
+ "tm_reused": 483,
+ "pages": 40,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
-  },
-  {
-   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
-   "reason": "structure",
-   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
   },
   {
    "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
@@ -31,22 +36,12 @@
    "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
+   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
+   "reason": "structure",
+   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
+  },
+  {
    "file": "hardware/data-over-powerlines/pwr-line-ap.md",
-   "reason": "length_ratio",
-   "sample": "## The National Commission for the State Regulation of Communications and Inform"
-  },
-  {
-   "file": "hardware/ghz-products/cube-60g-ac.md",
-   "reason": "length_ratio",
-   "sample": "## The National Commission for the State Regulation of Communications and Inform"
-  },
-  {
-   "file": "hardware/accessories/mqs.md",
-   "reason": "length_ratio",
-   "sample": "## The National Commission for the State Regulation of Communications and Inform"
-  },
-  {
-   "file": "hardware/ghz-products/cube-lite60.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
@@ -56,7 +51,17 @@
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/ghz-products/wap-60g-series.md",
+   "file": "hardware/ghz-products/cube-60g-ac.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
+   "file": "hardware/ghz-products/cube-lite60.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
+   "file": "hardware/accessories/mqs.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
@@ -66,17 +71,22 @@
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
+   "file": "hardware/ghz-products/wap-60g-series.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
    "file": "hardware/ghz-products/nray-series.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/ghz-products/wireless-wire-cube.md",
+   "file": "hardware/ghz-products/wireless-wire-dish.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/ghz-products/wireless-wire-dish.md",
+   "file": "hardware/ghz-products/wireless-wire-cube.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
@@ -91,11 +101,6 @@
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/indoor-wireless/cap-lite.md",
-   "reason": "length_ratio",
-   "sample": "## The National Commission for the State Regulation of Communications and Inform"
-  },
-  {
    "file": "hardware/indoor-wireless/cap-xl-ac.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
@@ -106,12 +111,12 @@
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/indoor-wireless/hap-ac-2.md",
+   "file": "hardware/indoor-wireless/cap-lite.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/indoor-wireless/hap-ac-lite.md",
+   "file": "hardware/indoor-wireless/hap-ac-2.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
@@ -121,12 +126,27 @@
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/indoor-wireless/hap-ac3.md",
+   "file": "hardware/indoor-wireless/hap-ac-lite.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
    "file": "hardware/indoor-wireless/hap-ac.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
+   "file": "hardware/indoor-wireless/hap-ac3.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
+   "file": "hardware/indoor-wireless/hap-lite-tc.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
+   "file": "hardware/indoor-wireless/hap-lite.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
@@ -136,7 +156,7 @@
    "sample": "(EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d"
   },
   {
-   "file": "hardware/indoor-wireless/hap-lite-tc.md",
+   "file": "hardware/indoor-wireless/hap-mini.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
@@ -146,37 +166,37 @@
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/indoor-wireless/hap-lite.md",
+   "file": "hardware/indoor-wireless/map-lite.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/indoor-wireless/hap-mini.md",
+   "file": "hardware/indoor-wireless/map.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
+   "file": "hardware/indoor-wireless/rb2011uias-2hnd-in.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
+   "file": "hardware/indoor-wireless/rb951-series.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
+   "file": "hardware/indoor-wireless/rb4011igs-plus-5hacq2hnd-in.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   }
  ],
  "policy_bilingual": {
-  "etsi-compliance": 5
+  "etsi-compliance": 6
  },
  "heading_untranslated": [
   {
    "file": "hardware/data-over-powerlines/pwr-line-ap.md",
-   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
-   "reason": "length_ratio"
-  },
-  {
-   "file": "hardware/ghz-products/cube-60g-ac.md",
-   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
-   "reason": "length_ratio"
-  },
-  {
-   "file": "hardware/accessories/mqs.md",
-   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
-   "reason": "length_ratio"
-  },
-  {
-   "file": "hardware/ghz-products/cube-lite60.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
@@ -186,7 +206,17 @@
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/ghz-products/wap-60g-series.md",
+   "file": "hardware/ghz-products/cube-60g-ac.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/ghz-products/cube-lite60.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/accessories/mqs.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
@@ -196,17 +226,22 @@
    "reason": "length_ratio"
   },
   {
+   "file": "hardware/ghz-products/wap-60g-series.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
    "file": "hardware/ghz-products/nray-series.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/ghz-products/wireless-wire-cube.md",
+   "file": "hardware/ghz-products/wireless-wire-dish.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/ghz-products/wireless-wire-dish.md",
+   "file": "hardware/ghz-products/wireless-wire-cube.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
@@ -221,11 +256,6 @@
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/indoor-wireless/cap-lite.md",
-   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
-   "reason": "length_ratio"
-  },
-  {
    "file": "hardware/indoor-wireless/cap-xl-ac.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
@@ -236,12 +266,12 @@
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/indoor-wireless/hap-ac-2.md",
+   "file": "hardware/indoor-wireless/cap-lite.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/indoor-wireless/hap-ac-lite.md",
+   "file": "hardware/indoor-wireless/hap-ac-2.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
@@ -251,7 +281,7 @@
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/indoor-wireless/hap-ac3.md",
+   "file": "hardware/indoor-wireless/hap-ac-lite.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
@@ -261,12 +291,12 @@
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/indoor-wireless/hap-lite-tc.md",
+   "file": "hardware/indoor-wireless/hap-ac3.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/indoor-wireless/hap.md",
+   "file": "hardware/indoor-wireless/hap-lite-tc.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
@@ -277,6 +307,36 @@
   },
   {
    "file": "hardware/indoor-wireless/hap-mini.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/indoor-wireless/hap.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/indoor-wireless/map-lite.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/indoor-wireless/map.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/indoor-wireless/rb2011uias-2hnd-in.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/indoor-wireless/rb951-series.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/indoor-wireless/rb4011igs-plus-5hacq2hnd-in.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   }
@@ -289,9 +349,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4351,
+  "unchanged": 4357,
   "baselined": 0,
-  "created": 464,
+  "created": 458,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -398,12 +458,12 @@
   ]
  },
  "pending": {
-  "blocks": 9687,
-  "titles": 315,
+  "blocks": 9329,
+  "titles": 307,
   "labels": 2,
   "descriptions": 2,
-  "pages": 355,
-  "units": 10006,
+  "pages": 354,
+  "units": 9640,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -424,8 +484,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 8126,
-    "titles": 171,
+    "blocks": 7768,
+    "titles": 163,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -692,8 +752,8 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-mini.md",
-    "blocks": 6,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
@@ -701,62 +761,54 @@
     "section": "hardware",
     "path": "indoor-wireless/hap.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/l009uigs-2haxd-in.md",
-    "blocks": 29,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "indoor-wireless/map-lite.md",
-    "blocks": 49,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "indoor-wireless/map.md",
-    "blocks": 59,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "indoor-wireless/rb2011uias-2hnd-in.md",
-    "blocks": 65,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "indoor-wireless/rb4011igs-plus-5hacq2hnd-in.md",
-    "blocks": 64,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "indoor-wireless/rb951-series.md",
-    "blocks": 62,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "indoor-wireless/wap-ac.md",
-    "blocks": 78,
+    "blocks": 51,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -764,7 +816,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/wap-ax.md",
-    "blocks": 48,
+    "blocks": 45,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -3294,9 +3346,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 168809,
-  "completion": 87793,
-  "calls": 125
+  "prompt": 210523,
+  "completion": 64910,
+  "calls": 145
  },
  "model": "deepseek-v4.1-flash",
  "error": null

@@ -3,7 +3,7 @@ title: "Cube Lite60"
 slug: /cube-lite60
 source: https://manual.mikrotik.com/hardware/cube-lite60
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T16:33:41.165Z"
+translated_at: "2026-12-19T17:01:47.855Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

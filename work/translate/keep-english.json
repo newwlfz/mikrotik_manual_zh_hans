@@ -369,6 +369,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "L009UiGS-2HaxD-IN",
+   "original": "L009UiGS-2HaxD-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "L009UiGS-RM",
    "original": "L009UiGS-RM",
    "reason": "model-kept-proper-noun"
@@ -629,6 +634,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "RB2011UiAS-2HnD-IN",
+   "original": "RB2011UiAS-2HnD-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "RB2011UiAS-IN",
    "original": "RB2011UiAS-IN",
    "reason": "model-kept-proper-noun"
@@ -659,6 +669,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "RB4011iGS+5HacQ2HnD-IN",
+   "original": "RB4011iGS+5HacQ2HnD-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "RB4011iGS+RM",
    "original": "RB4011iGS+RM",
    "reason": "model-kept-proper-noun"
@@ -676,6 +691,11 @@
   {
    "key": "RB5009UPr+S+OUT",
    "original": "RB5009UPr+S+OUT",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB951-series",
+   "original": "RB951-series",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -974,6 +994,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "hAP",
+   "original": "hAP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "hAP ac",
    "original": "hAP ac",
    "reason": "model-kept-proper-noun"
@@ -1039,6 +1064,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "hAP mini",
+   "original": "hAP mini",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "hEX PoE",
    "original": "hEX PoE",
    "reason": "model-kept-proper-noun"
@@ -1066,6 +1096,16 @@
   {
    "key": "iSCSI",
    "original": "iSCSI",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "mAP",
+   "original": "mAP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "mAP lite",
+   "original": "mAP lite",
    "reason": "model-kept-proper-noun"
   }
  ],
