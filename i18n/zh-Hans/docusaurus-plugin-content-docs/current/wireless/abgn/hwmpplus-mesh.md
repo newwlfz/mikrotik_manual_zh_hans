@@ -8,7 +8,7 @@ tags:
   - 'hwmpplus'
 source: https://manual.mikrotik.com/docs/wireless/abgn/hwmpplus-mesh
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
+translated_at: "2026-12-19T14:08:08.082Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

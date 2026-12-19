@@ -1,18 +1,19 @@
 ---
 sidebar_key: "wireless/wifi/configuring-repeater"
 sidebar_position: 7
-title: "Configuring a wireless repeater"
-description: 'Turn a MikroTik Wi-Fi router with its default configuration into a wireless repeater: one radio connects to the main router as a station-bridge, the other radio and a virtual interface broadcast the network again, the repeater and its clients get addresses from the main router, and how to choose the station mode and the band for the uplink.'
+title: "配置无线中继器"
+description: "将采用默认配置的 MikroTik Wi-Fi 路由器变为无线中继器：一个射频以 station-bridge 模式连接到主路由器，另一个射频和虚拟接口重新广播该网络，中继器及其客户端从主路由器获取地址，以及如何为上行链路选择 station 模式和频段。"
 tags:
   - 'wifi'
   - 'repeater'
   - 'station-mode'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-repeater
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
+translated_at: "2026-12-19T14:08:08.082Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "配置无线中继器"
 ---
 
 **Package:** `wifi-qcom`
@@ -83,11 +84,11 @@ add name=wifi3 master-interface=wifi2 configuration.mode=ap \
     datapath.bridge=bridge disabled=no
 ```
 
-The virtual interface uses the channel of the station interface, which follows the main router, and cannot have its own channel. `datapath.bridge=bridge` adds it to the bridge.
+虚拟接口使用站点接口的信道，该信道跟随主路由器，无法拥有自己的信道。`datapath.bridge=bridge` 会将其添加到网桥。
 
-## Take the address from the main router
+## 从主路由器获取地址 {#take-the-address-from-the-main-router}
 
-The repeater gets its own address from the main router, and stops giving out addresses itself:
+中继器从主路由器获取自己的地址，并停止自行分配地址：
 
 ```ros
 /ip/dhcp-client
@@ -98,11 +99,11 @@ disable [find interface=bridge]
 remove [find address="192.168.88.1/24"]
 ```
 
-The default configuration's address `192.168.88.1` is removed, because the main router often uses the same address and network. The repeater is now reachable at the address the DHCP client shows, and through its MAC address.
+默认配置中的地址 `192.168.88.1` 已被移除，因为主路由器通常使用相同的地址和网络。现在可通过 DHCP Client 显示的地址以及中继器的 MAC 地址访问中继器。
 
-## Check that it works
+## 检查是否正常工作 {#check-that-it-works}
 
-The station is connected to the main router:
+站点已连接到主路由器：
 
 ```ros
 /interface/wifi/registration-table/print
@@ -116,7 +117,7 @@ Columns: INTERFACE, SSID, MAC-ADDRESS, UPTIME, LAST-ACTIVITY, SIGNAL,
 0 A wifi2  router.ssid.2  02:00:00:00:01:01  15s     0ms  -24     wpa3-psk 
 ```
 
-The repeater has an address from the main router, which it got through the Wi-Fi uplink:
+中继器拥有一个由主路由器分配的地址，该地址是通过 Wi-Fi 上行链路获取的：
 
 ```ros
 /ip/dhcp-client/print where interface=bridge
@@ -128,6 +129,6 @@ Columns: NAME, INTERFACE, USE-PEER-DNS, ADD-DEFAULT-ROUTE, STATUS, ADDRESS
 3 client4  bridge     yes           yes  bound   192.168.88.96/24
 ```
 
-Clients of the repeater appear in its registration table on `wifi1` and `wifi3`, and get their addresses from the main router's DHCP server.
+中继器的客户端会出现在其 `wifi1` 和 `wifi3` 的注册表中，并从主路由器的 DHCP Server 获取地址。
 
-See the [/interface/wifi CLI reference](/docs/wireless/wifi/docs/cli-reference/interface/wifi) for all parameters.
+全部参数请参阅 [/interface/wifi CLI reference](/docs/wireless/wifi/docs/cli-reference/interface/wifi)。

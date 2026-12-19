@@ -167,6 +167,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "FTC11XG",
+   "original": "FTC11XG",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "FTC21-ups",
+   "original": "FTC21-ups",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Fetch",
    "original": "Fetch",
    "reason": "model-kept-proper-noun"
@@ -639,6 +649,11 @@
   {
    "key": "WebFig",
    "original": "WebFig",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Wi-Fi",
+   "original": "Wi-Fi",
    "reason": "model-kept-proper-noun"
   },
   {

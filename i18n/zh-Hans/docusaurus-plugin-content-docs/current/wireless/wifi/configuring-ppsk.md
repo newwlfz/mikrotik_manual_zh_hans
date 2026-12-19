@@ -1,7 +1,7 @@
 ---
 sidebar_key: "wireless/wifi/configuring-ppsk"
 sidebar_position: 6
-title: "Per-device passphrases and VLANs on one SSID"
+title: "单个 SSID 上的每设备密码短语和 VLAN"
 description: "为一个 SSID 上的设备组分配各自的密码短语（PPSK，多密码短语）：员工笔记本电脑、IoT 设备和访客共享该 SSID，但使用不同的密码短语；将 IoT 设备和访客放入各自配有 DHCP 和 DNS 的 VLAN，路由器阻止其访问办公 LAN，访客在接入点上相互隔离，访客密码短语会过期，并且可在不更改其他密码短语的情况下撤销或替换某个密码短语。"
 tags:
   - 'wifi'
@@ -10,10 +10,11 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-ppsk
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
+translated_at: "2026-12-19T14:08:08.082Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "单个 SSID 上的每设备密码短语和 VLAN"
 ---
 
 **Package:** `wifi-qcom`

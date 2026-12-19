@@ -1,17 +1,18 @@
 ---
 sidebar_key: "wireless/wifi/configuring-outdoor-cpe-to-ap-links"
 sidebar_position: 5
-title: "Configuring outdoor CPE to AP links"
-description: 'Set up a long-distance Wi-Fi link between an outdoor access point and a CPE with the wifi-qcom package: choose the frequency range with the most allowed power, configure the AP and the station, set the distance, decide whether the CPE routes or bridges its clients, and check the link in the registration table and the scan.'
+title: "配置室外 CPE 到 AP 链路"
+description: "通过 wifi-qcom 软件包在室外接入点与 CPE 之间建立长距离 Wi-Fi 链路：选择允许功率最高的频率范围，配置 AP 和站点，设置距离，确定 CPE 是路由还是桥接其客户端，并在注册表和扫描中检查链路。"
 tags:
   - 'wifi'
   - 'ap-configuration'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
+translated_at: "2026-12-19T14:08:08.082Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "配置室外 CPE 到 AP 链路"
 ---
 
 **Package:** `wifi-qcom`
@@ -157,7 +158,7 @@ CPE 需要：
 
 ## 检查链路 {#check-the-link}
 
-When the station is connected, the registration table of the AP shows the station:
+站点已连接时，AP 的注册表会显示该站点：
 
 ```ros
 /interface/wifi/registration-table/print
@@ -171,7 +172,7 @@ Columns: INTERFACE, SSID, MAC-ADDRESS, UPTIME, LAST-ACTIVITY, SIGNAL,
 0 A wifi1  Farm-Link  02:00:00:00:02:00  24s  0ms  -25  wpa3-psk   5ghz-ax
 ```
 
-The registration table of the station shows the AP:
+站点的注册表会显示 AP：
 
 ```ros
 /interface/wifi/registration-table/print
@@ -185,7 +186,7 @@ Columns: INTERFACE, SSID, MAC-ADDRESS, UPTIME, LAST-ACTIVITY, SIGNAL,
 0 A wifi1  Farm-Link  02:00:00:00:01:00  24s  0ms  -24  wpa3-psk   5ghz-ax
 ```
 
-On the CPE, `scan` shows the access points the station sees, with their channel and security. A scan stops the station's connection while it runs. `frequency` limits the scan to the channel of the link:
+在 CPE 上，`scan` 会显示站点可见的接入点及其信道和安全配置。扫描运行期间会中断站点连接。`frequency` 可将扫描限制在链路的信道：
 
 ```ros
 /interface/wifi/scan wifi1 duration=10s frequency=5660
@@ -199,4 +200,4 @@ A 02:00:00:00:01:00  Farm-Link  5660/ax  wpa2-psk  -24             0
                                          wpa3-psk                   
 ```
 
-See the [/interface/wifi CLI reference](/docs/wireless/wifi/docs/cli-reference/interface/wifi) for all parameters.
+所有参数请参阅 [/interface/wifi CLI 参考](/docs/wireless/wifi/docs/cli-reference/interface/wifi)。

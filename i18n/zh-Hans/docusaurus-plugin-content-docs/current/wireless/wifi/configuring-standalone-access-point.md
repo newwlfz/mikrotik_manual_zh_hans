@@ -1,18 +1,19 @@
 ---
 sidebar_key: "wireless/wifi/configuring-standalone-access-point"
 sidebar_position: 8
-title: "Configuring standalone access point"
-description: 'Turn a MikroTik Wi-Fi router with its default configuration into a standalone access point behind your main router: the same network name and passphrase on both bands, an extra SSID for smart home devices, addresses from the main router, the 5 GHz channels with the most transmit power, and how to check that clients get their addresses from the main router.'
+title: "配置独立接入点"
+description: "将采用默认配置的 MikroTik Wi-Fi 路由器转换为位于主路由器后方的独立接入点：两个频段使用相同的网络名称和密码短语，为智能家居设备添加额外 SSID，由主路由器分配地址，选择发射功率最高的 5 GHz 信道，并检查客户端是否从主路由器获取地址。"
 tags:
   - 'wifi'
   - 'access-point'
   - 'ssid'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-standalone-access-point
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
+translated_at: "2026-12-19T14:08:08.082Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "配置独立接入点"
 ---
 
 **Packages:** `wifi-qcom`, `wifi-qcom-be`
@@ -31,16 +32,16 @@ Wi-Fi 路由器是大多数家庭拥有的设备，用于将家庭网络连接�
 
 ## 开始之前 {#before-you-begin}
 
-- The device has its default configuration: `ether1` is the internet port (`WAN` list), the other ports and the Wi-Fi interfaces are in the bridge `bridge` (`LAN` list), with the address `192.168.88.1/24` and a DHCP server on it.
-- Connect one of the LAN ports (`ether2` and up) of the access point to a LAN port of the main router. `ether1` stays unused.
-- Connect your computer to another LAN port of the access point, and log in with [WinBox](/docs/management-tools/winbox) to its MAC address from the **Neighbors** tab. The last step removes the address `192.168.88.1` from the access point, and a MAC connection keeps working when the address changes.
-- Know the network name (SSID) and the passphrase of the main router's Wi-Fi.
+- 设备处于默认配置：`ether1` 是互联网端口（`WAN` 列表），其他端口和 Wi-Fi 接口位于网桥 `bridge` 中（`LAN` 列表），该网桥使用地址 `192.168.88.1/24`，并运行 DHCP Server。
+- 将接入点的一个 LAN 端口（`ether2` 及以上）连接到主路由器的 LAN 端口。`ether1` 保持未使用。
+- 将计算机连接到接入点的另一个 LAN 端口，然后使用 [WinBox](/docs/management-tools/winbox) 从 **Neighbors** 选项卡通过其 MAC 地址登录。最后一步会移除接入点上的地址 `192.168.88.1`，并且当地址更改时，MAC 连接仍可正常工作。
+- 记下主路由器 Wi-Fi 的网络名称（SSID）和密码短语。
 
-On devices whose default configuration uses the `/interface/wifi/network` menu, such as the hAP be³ Media, set the network name, the passphrase and any extra network in that menu instead of on the interfaces, see [First steps with the hAP be³ Media](/docs/wireless/wifi/first-steps-hap-be3-media).
+对于默认配置使用 `/interface/wifi/network` 菜单的设备（例如 hAP be³ Media），请在该菜单中设置网络名称、密码短语和任何额外网络，而不是在接口上设置，详情请参阅[使用 hAP be³ Media 的初始步骤](/docs/wireless/wifi/first-steps-hap-be3-media)。
 
-## Set up the Wi-Fi
+## 设置 Wi-Fi {#set-up-the-wi-fi}
 
-Set the same network name, security and passphrase as on the main router on both radios. `/interface/wifi/radio/print` shows which interface is which radio; on most dual-band devices, `wifi1` is 5 GHz and `wifi2` is 2.4 GHz.
+在主路由器上，将两个射频的网络名称、安全设置和密码设置为主路由器上的相同内容。`/interface/wifi/radio/print` 显示哪个接口对应哪个射频；在大多数双频设备上，`wifi1` 为 5 GHz，`wifi2` 为 2.4 GHz。
 
 ```ros
 /interface/wifi
@@ -54,16 +55,16 @@ set [ find default-name=wifi2 ] configuration.mode=ap \
     security.passphrase="passphrase of the main router" disabled=no
 ```
 
-- `configuration.mode=ap` - the interface is an access point.
-- `configuration.country` - the country you are in. It selects the allowed channels and transmit power.
-- `configuration.ssid` - the network name the access point broadcasts. Use the main router's name for roaming, or another name to tell the two apart while you test.
-- `security.authentication-types` and `security.passphrase` - the security of the network. For roaming, use the main router's authentication types and passphrase.
+- `configuration.mode=ap` - 该接口作为接入点运行。
+- `configuration.country` - 所在国家或地区。它决定允许的信道和发射功率。
+- `configuration.ssid` - 接入点广播的网络名称。漫游时使用主路由器的名称，或在测试时使用其他名称以便区分两者。
+- `security.authentication-types` 和 `security.passphrase` - 网络的安全设置。漫游时，使用主路由器的认证类型和密码。
 
-The default configuration already has both Wi-Fi interfaces in the bridge.
+默认配置已将两个 Wi-Fi 接口加入网桥。
 
-### Add a network for smart home devices
+### 为智能家居设备添加网络 {#add-a-network-for-smart-home-devices}
 
-To add another network name, add a virtual interface on one of the radios. A virtual interface uses the channel of its master interface and cannot have its own. A separate network with its own passphrase for smart home devices lets you change the main passphrase later without setting up every such device again. Many of them use only 2.4 GHz and WPA2:
+要添加另一个网络名称，请在其中一个射频上添加虚拟接口。虚拟接口使用其主接口的信道，不能拥有自己的信道。为智能家居设备设置使用独立密码的单独网络后，日后更改主密码时无需重新设置每个此类设备。其中许多设备仅使用 2.4 GHz 和 WPA2：
 
 ```ros
 /interface/wifi
@@ -73,11 +74,11 @@ add name=wifi-iot master-interface=wifi2 configuration.mode=ap \
     datapath.bridge=bridge disabled=no
 ```
 
-`datapath.bridge=bridge` adds the new interface to the bridge. This network is part of the home network, not a separate guest network.
+`datapath.bridge=bridge` 会将新接口添加到网桥。该网络属于家庭网络的一部分，而不是单独的访客网络。
 
-## Take the address from the main router
+## 从主路由器获取地址 {#take-the-address-from-the-main-router}
 
-The access point gets its own address from the main router, and stops giving out addresses itself:
+接入点从主路由器获取自己的地址，并不再自行分配地址：
 
 ```ros
 /ip/dhcp-client
@@ -88,11 +89,11 @@ disable [find interface=bridge]
 remove [find address="192.168.88.1/24"]
 ```
 
-The default configuration's address `192.168.88.1` is removed, because the main router often uses the same address and network. The access point is now reachable at the address the DHCP client shows, and through its MAC address. The bridge stays in the `LAN` list, so the default firewall still accepts management from the home network.
+默认配置中的地址 `192.168.88.1` 已被移除，因为主路由器通常使用相同的地址和网络。现在可通过 DHCP Client 显示的地址以及其 MAC 地址访问接入点。网桥仍保留在 `LAN` 列表中，因此默认防火墙仍接受来自家庭网络的管理访问。
 
-## Check that it works
+## 检查是否正常工作 {#check-that-it-works}
 
-The DHCP client has an address from the main router:
+DHCP Client 从主路由器获取地址：
 
 ```ros
 /ip/dhcp-client/print where interface=bridge
@@ -104,7 +105,7 @@ Columns: NAME, INTERFACE, USE-PEER-DNS, ADD-DEFAULT-ROUTE, STATUS, ADDRESS
 1 client2  bridge     yes           yes  bound   192.168.88.199/24
 ```
 
-When a client connects, it appears in the registration table of the access point. In this output, a client is connected to the 2.4 GHz interface:
+当客户端连接时，它会出现在接入点的注册表中。在此输出中，一个客户端连接到了 2.4 GHz 接口：
 
 ```ros
 /interface/wifi/registration-table/print
@@ -118,11 +119,11 @@ Columns: INTERFACE, SSID, MAC-ADDRESS, UPTIME, LAST-ACTIVITY, SIGNAL,
 0 A wifi1  Home  02:00:00:00:02:01  46s     0ms  -37     wpa3-psk   2ghz-ax
 ```
 
-The client gets its address from the main router's DHCP server: look for its MAC address in the DHCP leases of the main router.
+客户端从主路由器的 DHCP Server 获取地址：在主路由器的 DHCP 租约中查找其 MAC 地址。
 
-## Increase the 5 GHz range
+## 增大 5 GHz 覆盖范围 {#increase-the-5-ghz-range}
 
-The allowed transmit power depends on the country and the frequency range. `reg-info` shows the limits of a country:
+允许的发射功率取决于国家和频率范围。`reg-info` 显示某个国家的限制：
 
 ```ros
 /interface/wifi/radio/reg-info country=Latvia 0
@@ -136,19 +137,19 @@ The allowed transmit power depends on the country and the frequency range. `reg-
           5735-5875/14dBm/80MHz            
 ```
 
-With the Latvia country profile, `5490-5730` allows the most power, 30 dBm. `5735-5875` allows only 14 dBm and gives less range.
+使用拉脱维亚国家配置文件时，`5490-5730` 允许最高功率，为 30 dBm。`5735-5875` 仅允许 14 dBm，覆盖范围更小。
 
-The values are EIRP: the transmit power plus the antenna gain. The higher the antenna gain, the lower RouterOS sets the transmit power, so the EIRP stays within the limit. For built-in antennas, this happens automatically. More allowed EIRP means a stronger signal and a longer range.
+这些数值是 EIRP：即发射功率加上天线增益。天线增益越高，RouterOS 设置的发射功率越低，使 EIRP 保持在限制范围内。对于内置天线，这一过程自动完成。允许的 EIRP 越高，信号越强，覆盖范围越大。
 
-The ranges with the most power can be DFS channels (`dfs`): the access point checks for radar before it uses them, and leaves the channel when it detects radar.
+功率最高的范围可能是 DFS 信道（`dfs`）：接入点在启用这些信道前会检测雷达，并在检测到雷达时离开该信道。
 
-To use only the range with the most power:
+要仅使用功率最高的频段：
 
 ```ros
 /interface/wifi
 set [ find default-name=wifi1 ] channel.frequency=5490-5730
 ```
 
-The country profile `Superchannel` has no software limit on the transmit power. Use it only in controlled environments, or with special permission for your region. You can combine it with a lower `configuration.tx-power` to set a power of your own.
+国家配置文件 `Superchannel` 对发射功率没有软件限制。仅限在受控环境中使用，或在所在地区获得特别许可后使用。可将其与较低的 `configuration.tx-power` 组合，以自行设置功率。
 
-See the [/interface/wifi CLI reference](/docs/wireless/wifi/docs/cli-reference/interface/wifi) for all parameters.
+所有参数请参阅 [/interface/wifi CLI 参考](/docs/wireless/wifi/docs/cli-reference/interface/wifi)。

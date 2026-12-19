@@ -1,61 +1,63 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T133951Z-22106a",
- "started_at": "2026-12-19T13:39:51.305Z",
- "started_ms": 1797687591305,
+ "run_id": "20261219T140809Z-4d18d1",
+ "started_at": "2026-12-19T14:08:09.162Z",
+ "started_ms": 1797689289162,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797689091305,
- "deadline": "2026-12-19T14:04:51.305Z",
+ "deadline_ms": 1797690789162,
+ "deadline": "2026-12-19T14:33:09.162Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T14:03:51.305Z",
- "stopped_ms": 1797689031305,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-19T14:32:13.442Z",
+ "stopped_ms": 1797690733442,
+ "elapsed_ms": 1444280,
+ "headroom_ms": 55720,
  "cursor": {
-  "section": "docs",
-  "file_rel": "wireless/wifi/configuring-repeater.md",
-  "page_index": 21
+  "section": "hardware",
+  "file_rel": "accessories/apa-1.md",
+  "page_index": 23
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/wireless/abgn/hwmpplus-mesh.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/vrf.md",
-  "docs/wireless/w60g/fail-over-ptmp-cli-example.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-  "docs/wireless/w60g/ptp-cli-example.md",
-  "docs/wireless/w60g/fail-over-ptp-gui-example.md",
-  "docs/wireless/w60g/ptp-gui-example.md",
-  "docs/wireless/w60g.md",
-  "docs/wireless/wifi/capsman.md",
-  "docs/wireless/wifi/configuring-easymesh.md",
-  "docs/wireless/wifi/capsman/office-network.md",
-  "docs/wireless/wifi/configuring-enterprise-and-mac-authentication.md",
-  "docs/wireless/wifi/configuring-meshpoint.md",
-  "docs/wireless/abgn/wireless-interface.md",
-  "docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
+  "docs/wireless/abgn/hwmpplus-mesh.md",
   "docs/wireless/wifi/configuring-ppsk.md",
+  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+  "docs/user-guides/routing-and-networking-protocols/vrf.md",
+  "docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
+  "docs/wireless/wifi/configuring-repeater.md",
   "docs/wireless/wifi/configuring-standalone-access-point.md",
-  "docs/wireless/wifi/configuring-repeater.md"
+  "docs/wireless/wifi/configuring-steering.md",
+  "docs/wireless/wifi/interworking-for-wifi6.md",
+  "docs/wireless/wifi-ac.md",
+  "docs/wireless/wifi/first-steps-hap-be3-media.md",
+  "docs/wireless/wifi/multi-link-operation.md",
+  "docs/wireless.md",
+  "docs/wireless/wifi.md",
+  "hardware/accessories/accessories.md",
+  "hardware/accessories/ftc21-ups.md",
+  "hardware/accessories/ftc11xg.md",
+  "hardware/accessories/ftc21.md",
+  "hardware/accessories/g1040a-60wn.md",
+  "hardware/accessories/apa-1.md"
  ],
- "completed_pages": 21,
+ "completed_pages": 23,
  "pending": {
-  "blocks": 13868,
-  "titles": 414,
+  "blocks": 13429,
+  "titles": 401,
   "labels": 2,
-  "descriptions": 12,
-  "pages": 436,
-  "units": 14296,
+  "descriptions": 2,
+  "pages": 423,
+  "units": 13834,
   "bySection": {
    "docs": {
-    "blocks": 297,
-    "titles": 10,
+    "blocks": 4,
+    "titles": 0,
     "sidebar_labels": 0,
-    "descriptions": 10
+    "descriptions": 0
    },
    "docs-7.25": {
     "blocks": 99,
@@ -70,8 +72,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 12013,
-    "titles": 260,
+    "blocks": 11867,
+    "titles": 257,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -128,94 +130,6 @@
     "description": false
    },
    {
-    "section": "docs",
-    "path": "wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/configuring-ppsk.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/configuring-repeater.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/configuring-standalone-access-point.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/configuring-steering.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/first-steps-hap-be3-media.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/interworking-for-wifi6.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/multi-link-operation.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi-ac.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi.md",
-    "blocks": 106,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
     "section": "docs-7.25",
     "path": "wireless/abgn/wireless-interface.md",
     "blocks": 1,
@@ -246,19 +160,11 @@
     "title": true,
     "sidebar_label": true,
     "description": true
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/accessories.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
    },
    {
     "section": "hardware",
     "path": "accessories/apa-1.md",
-    "blocks": 39,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -266,23 +172,15 @@
    {
     "section": "hardware",
     "path": "accessories/ftc11xg.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/ftc21-ups.md",
-    "blocks": 36,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "accessories/ftc21.md",
-    "blocks": 43,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -290,7 +188,7 @@
    {
     "section": "hardware",
     "path": "accessories/g1040a-60wn.md",
-    "blocks": 20,
+    "blocks": 16,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -3588,26 +3486,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1570,
-  "shard_entries": 47935,
-  "merged_entries": 47481
+  "shard_files": 1576,
+  "shard_entries": 48326,
+  "merged_entries": 47869
  },
  "counts": {
-  "translated": 759,
-  "llm_translated": 409,
-  "tm_reused": 350,
-  "titles": 10,
+  "translated": 635,
+  "llm_translated": 403,
+  "tm_reused": 232,
+  "titles": 15,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T131141Z-2f6984",
+  "run_id": "20261219T133951Z-22106a",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T13:11:41.416Z",
-  "finished_at": "2026-12-19T13:35:43.156Z",
+  "started_at": "2026-12-19T13:39:51.305Z",
+  "finished_at": "2026-12-19T14:03:51.305Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 820,
-  "tm_merged_entries": 46963
+  "translated": 759,
+  "tm_merged_entries": 47481
  }
 }
