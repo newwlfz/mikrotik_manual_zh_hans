@@ -3,7 +3,7 @@ title: "wAP ax"
 slug: /wap-ax
 source: https://manual.mikrotik.com/hardware/wap-ax
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:01:47.855Z"
+translated_at: "2026-12-19T17:30:54.211Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -19,46 +19,46 @@ wAP ax 为您的乡村度假屋或任何其他严苛环境（例如乡村加油�
 
 ## 安全警告 {#safety-warnings}
 
-- Before you work on any MikroTik equipment, be aware of the hazards involved with electrical circuitry, and be familiar with standard practices for preventing accidents. The installer should be familiar with network structures, terms, and concepts.
-- Use only the power supply and accessories approved by the manufacturer, and which can be found in the original packaging of this product.
-- This equipment is to be installed by trained and qualified personnel, as per these installation instructions. The installer is responsible for making sure, that the Installation of the equipment is compliant with local and national electrical codes. Do not attempt to disassemble, repair, or modify the device.
-- This product is intended to be mounted outdoors on a pole but can also be installed indoors. Please read the mounting instructions carefully before beginning installation. Failure to use the correct hardware and configuration or to follow the correct procedures could result in a hazardous situation for people and damage to the system.
-- We cannot guarantee that no accidents or damage will occur due to the improper use of the device. Please use this product with care and operate at your own risk!
-- The socket-outlet shall be installed near the equipment and shall be easily accessible.
-- In the case of device failure, please disconnect it from power. The fastest way to do so is by unplugging the power adapter from the power outlet.
-- To avoid contamination of the environment, separate the device from household waste and dispose of it in a safe manner, for example, in designated areas. Become familiar with procedures for properly transporting the equipment to designated collection points in your area.
-- This is a Class A product. In a domestic environment, this product might cause radio interference in which case the user might be required to take adequate measures
+- 在操作任何 MikroTik 设备之前，请了解电路相关的危险，并熟悉预防事故的常规做法。安装人员应熟悉网络结构、术语和概念。
+- 仅使用制造商批准且可在本产品原包装中找到的电源和配件。
+- 本设备应由经过培训且合格的人员按照本安装说明进行安装。安装人员负责确保设备安装符合当地和国家电气规范。请勿尝试拆卸、维修或改装设备。
+- 本产品设计用于室外杆上安装，但也可在室内安装。开始安装前请仔细阅读安装说明。未使用正确的硬件和配置或未遵循正确的操作步骤，可能导致人员危险和系统损坏。
+- 因设备使用不当，无法保证不会发生事故或损坏。请谨慎使用本产品，操作风险自负！
+- 电源插座应安装在设备附近，且应便于触及。
+- 设备故障时，请断开其电源。最快的方法是从电源插座上拔下电源适配器。
+- 为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如放入指定区域。请熟悉将设备正确运送至当地指定收集点的相关流程。
+- 本产品为 A 类产品。在家庭环境中，本产品可能产生无线电干扰，此时用户可能需要采取适当措施。
 
-**Exposure to Radio Frequency Radiation:** This MikroTik equipment complies with the FCC, IC, and European Union radiation exposure limits set forth for an uncontrolled environment. This MikroTik device should be installed and operated no closer than 20 centimeters from your body, occupational user, or the general public.
+**射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
-## Quickstart
+## 快速入门 {#quickstart}
 
-- Make sure your ISP allows hardware change and will issue an automatic IP address;
-- Open the bottom lid;
-- Connect the device to the included PoE injector with an Ethernet cable to the *"data+power"* end;
-- Connect the data end of the PoE injector to the computer;
-- Connect the power adapter to the PoE injector;
-- Navigate to the network connections section on your computer and locate the wireless network named "*MikroTik-...*". Proceed to connect to it (check the wireless passwords on the sticker);
-- Configuration should be made through a wireless network with a mobile application, or you can use the **WinBox** configuration tool https://mt.lv/winbox Download and open **WinBox**, and choose the **Neighbors** tab to find the device;
-- Select the MAC address. The username is "**admin**" and there is no password (or, for some models, check user and wireless passwords on the sticker);
-- For a manual update of the device, visit mikrotik.com, select your model, and locate the required packages in the "Downloads" section;
-- Upload downloaded packages to the **WinBox** **Files** menu and reboot the device. By upgrading your RouterOS software to the latest version, you can ensure optimal performance, stability, and security updates;
-- In the **QuickSet** menu set up the following: Choose your country, to apply country regulation settings;
-- Set up your wireless network password in the left field;
-- Set up your router password in the bottom field.
+- 确保你的 ISP 允许更换硬件并自动分配 IP 地址；
+- 打开底部盖板；
+- 使用以太网线将设备连接到随附 PoE 注入器的 *“data+power”* 端；
+- 将 PoE 注入器的数据端连接到计算机；
+- 将电源适配器连接到 PoE 注入器；
+- 打开计算机上的网络连接部分，找到名为“*MikroTik-...*”的无线网络，然后连接到该网络（查看标签上的无线密码）；
+- 应通过无线网络使用移动应用进行配置，也可以使用 **WinBox** 配置工具 https://mt.lv/winbox。下载并打开 **WinBox**，然后选择 **Neighbors** 选项卡查找设备；
+- 选择 MAC 地址。用户名为“**admin**”，无密码（某些型号请查看标签上的用户名和无线密码）；
+- 要手动更新设备，请访问 mikrotik.com，选择你的型号，并在“Downloads”部分查找所需的软件包；
+- 将下载的软件包上传到 **WinBox** 的 **Files** 菜单，然后重启设备。将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
+- 在 **QuickSet** 菜单中设置以下内容：选择所在国家/地区，以应用国家/地区法规设置；
+- 在左侧字段中设置无线网络密码；
+- 在底部字段中设置路由器密码。
 
-## Mounting
+## 安装 {#mounting}
 
-The device can be mounted on a wall, on a ceiling or on a pole, or placed in the MikroTik holder that comes with the package. The package includes a drill hole template with instructions, to help you with the Ethernet cable installation and attachment to a ceiling or a wall. The package also includes a steel bracket to put on the other side of a dropdown ceiling tile and two screws and wall anchors. The Unit can be attached to the pole using zip ties or steel clamp.
-A security screw prevents the bottom lid from opening. One Torx T20 security screw is included for optional use, together with an L-shaped wrench. Detailed instructions for replacing the screw are in the package.
+该设备可以安装在墙壁、天花板或立杆上，也可以放置在包装内附带的 MikroTik 支架中。包装内包含带说明的钻孔模板，用于协助安装以太网线缆并将其固定到天花板或墙壁上。包装内还包含一个用于放在吊顶天花板另一侧的钢制支架，以及两颗螺钉和墙锚。可以使用尼龙扎带或钢制卡箍将设备固定到立杆上。
+安全螺钉可防止底盖被打开。随附一颗 Torx T20 安全螺钉供选择使用，并附带一把 L 形扳手。更换螺钉的详细说明在包装内。
 
-Install and use this device with a minimum distance of 31 cm between the radiator and your body.
+安装和使用该设备时，辐射器与身体之间应保持至少 31 cm 的距离。
 
-**Mounting on the mast or pole:**
+**安装到桅杆或立杆上：**
 
 ![RBFTC11 pole mounting diagram with numbered steps 1 to 6 for bracket, clamps and lid](/img/b21639053eb61552.webp)
 
-**Use electrical tape to increase friction between the materials.**
+**使用电工胶带增大材料之间的摩擦力。**
 
 - Mount plastic tie straps to steel brackets guiding them through holes.
 - Mount bracket to the device.

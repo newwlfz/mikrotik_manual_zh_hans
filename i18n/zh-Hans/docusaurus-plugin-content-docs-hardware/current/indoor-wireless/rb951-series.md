@@ -3,7 +3,7 @@ title: "RB951-series"
 slug: /rb951-series
 source: https://manual.mikrotik.com/hardware/rb951-series
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:01:47.855Z"
+translated_at: "2026-12-19T17:30:54.211Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

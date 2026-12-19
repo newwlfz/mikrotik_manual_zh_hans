@@ -1,74 +1,72 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T170149Z-c83308",
- "started_at": "2026-12-19T17:01:49.132Z",
- "started_ms": 1797699709132,
+ "run_id": "20261219T173055Z-94cec2",
+ "started_at": "2026-12-19T17:30:55.294Z",
+ "started_ms": 1797701455294,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797701209132,
- "deadline": "2026-12-19T17:26:49.132Z",
+ "deadline_ms": 1797702955294,
+ "deadline": "2026-12-19T17:55:55.294Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T17:25:51.043Z",
- "stopped_ms": 1797701151043,
- "elapsed_ms": 1441911,
- "headroom_ms": 58089,
+ "finished_at": "2026-12-19T17:54:55.295Z",
+ "stopped_ms": 1797702895295,
+ "elapsed_ms": 1440001,
+ "headroom_ms": 59999,
  "cursor": {
   "section": "hardware",
-  "file_rel": "indoor-wireless/wap-ac.md",
-  "page_index": 40
+  "file_rel": "indoor-wireless/rb951-series.md",
+  "page_index": 38
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
-  "hardware/data-over-powerlines/pwr-line-ap.md",
   "hardware/accessories/woobm-usb.md",
   "hardware/ghz-products/cube-60g-ac.md",
-  "hardware/ghz-products/cube-lite60.md",
   "hardware/accessories/mqs.md",
-  "hardware/ghz-products/lhg-60g.md",
+  "hardware/data-over-powerlines/pwr-line-ap.md",
+  "hardware/ghz-products/cube-lite60.md",
   "hardware/ghz-products/wap-60g-series.md",
+  "hardware/ghz-products/lhg-60g.md",
   "hardware/ghz-products/nray-series.md",
-  "hardware/ghz-products/wireless-wire-dish.md",
   "hardware/ghz-products/wireless-wire-cube.md",
+  "hardware/ghz-products/wireless-wire-dish.md",
   "hardware/indoor-wireless/audience.md",
   "hardware/indoor-wireless/cap-ac.md",
+  "hardware/indoor-wireless/cap-lite.md",
   "hardware/indoor-wireless/cap-xl-ac.md",
   "hardware/indoor-wireless/cap.md",
-  "hardware/indoor-wireless/cap-lite.md",
   "hardware/indoor-wireless/hap-ac-2.md",
-  "hardware/indoor-wireless/hap-ac-lite-tc.md",
-  "hardware/indoor-wireless/hap-ac-lite.md",
   "hardware/indoor-wireless/hap-ac.md",
+  "hardware/indoor-wireless/hap-ac-lite.md",
   "hardware/indoor-wireless/hap-ac3.md",
   "hardware/indoor-wireless/hap-lite-tc.md",
   "hardware/indoor-wireless/hap-lite.md",
+  "hardware/indoor-wireless/hap-ac-lite-tc.md",
   "hardware/indoor-wireless/hap-ax-3.md",
-  "hardware/indoor-wireless/hap-mini.md",
   "hardware/indoor-wireless/hap.md",
-  "hardware/indoor-wireless/l009uigs-2haxd-in.md",
   "hardware/indoor-wireless/map-lite.md",
+  "hardware/indoor-wireless/hap-mini.md",
   "hardware/indoor-wireless/map.md",
-  "hardware/indoor-wireless/rb951-series.md",
   "hardware/indoor-wireless/rb2011uias-2hnd-in.md",
   "hardware/indoor-wireless/rb4011igs-plus-5hacq2hnd-in.md",
+  "hardware/indoor-wireless/wap-ac.md",
+  "hardware/indoor-wireless/wap-series.md",
   "hardware/indoor-wireless/wap-ax.md",
-  "hardware/indoor-wireless/wap-ac.md"
+  "hardware/indoor-wireless/rb951-series.md"
  ],
- "completed_pages": 40,
+ "completed_pages": 38,
  "pending": {
-  "blocks": 9329,
+  "blocks": 9314,
   "titles": 307,
   "labels": 2,
   "descriptions": 2,
-  "pages": 354,
-  "units": 9640,
+  "pages": 353,
+  "units": 9625,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -89,7 +87,7 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 7768,
+    "blocks": 7753,
     "titles": 163,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -237,14 +235,6 @@
    {
     "section": "hardware",
     "path": "ghz-products/wireless-wire-cube.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ghz-products/wireless-wire-dish.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -413,7 +403,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/wap-ac.md",
-    "blocks": 51,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -421,7 +411,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/wap-ax.md",
-    "blocks": 45,
+    "blocks": 36,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -429,7 +419,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/wap-series.md",
-    "blocks": 67,
+    "blocks": 64,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2951,26 +2941,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1610,
-  "shard_entries": 49750,
-  "merged_entries": 49081
+  "shard_files": 1613,
+  "shard_entries": 49756,
+  "merged_entries": 49086
  },
  "counts": {
-  "translated": 554,
-  "llm_translated": 71,
-  "tm_reused": 483,
-  "titles": 10,
+  "translated": 211,
+  "llm_translated": 5,
+  "tm_reused": 206,
+  "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T163342Z-8f86e8",
+  "run_id": "20261219T170149Z-c83308",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T16:33:42.222Z",
-  "finished_at": "2026-12-19T16:57:57.513Z",
+  "started_at": "2026-12-19T17:01:49.132Z",
+  "finished_at": "2026-12-19T17:25:51.043Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 473,
-  "tm_merged_entries": 49010
+  "translated": 554,
+  "tm_merged_entries": 49081
  }
 }

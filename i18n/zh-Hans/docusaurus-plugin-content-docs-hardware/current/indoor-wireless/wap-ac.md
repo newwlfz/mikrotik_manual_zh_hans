@@ -3,7 +3,7 @@ title: "wAP ac"
 slug: /wap-ac
 source: https://manual.mikrotik.com/hardware/wap-ac
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:01:47.855Z"
+translated_at: "2026-12-19T17:30:54.211Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -122,14 +122,14 @@ wAP ac 是一款小型双频防风雨无线接入点，可安装在立杆、墙�
 
 ### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- Connect the Ethernet cable from the device to the PoE+DATA port of the PoE adapter;
-- Connect an Ethernet cable from your local network (LAN) to the PoE adapter;
-- Connect the power cord to the adapter, and then plug the power cord into a power outlet.
-The grounding screw is located under the bottom lid:
+- 将以太网线缆从设备连接到 PoE 适配器的 PoE+DATA 端口；
+- 将以太网线缆从本地网络（LAN）连接到 PoE 适配器；
+- 将电源线连接到适配器，然后将电源线插入电源插座。
+接地螺钉位于底部盖子下方：
 
 ![wAP ac grounding screw and washer above the grounding point under the bottom lid](/img/e459e23d5228cdb3.webp)
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
 ![wAP ac with the bottom lid removed, showing two Ethernet ports and the DC jack](/img/315d6f9c6929731a.webp)
 
