@@ -1,60 +1,57 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T195854Z-5e93a1",
- "started_at": "2026-12-19T19:58:54.810Z",
- "started_ms": 1797710334810,
+ "run_id": "20261219T202723Z-c6e5c4",
+ "started_at": "2026-12-19T20:27:23.609Z",
+ "started_ms": 1797712043609,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797711834810,
- "deadline": "2026-12-19T20:23:54.810Z",
+ "deadline_ms": 1797713543609,
+ "deadline": "2026-12-19T20:52:23.609Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T20:22:54.810Z",
- "stopped_ms": 1797711774810,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-19T20:51:24.940Z",
+ "stopped_ms": 1797713484940,
+ "elapsed_ms": 1441331,
+ "headroom_ms": 58669,
  "cursor": {
   "section": "hardware",
-  "file_rel": "lte-products/audience-lte6-kit.md",
-  "page_index": 26
+  "file_rel": "iot-products/tg-lr-setup-guide.md",
+  "page_index": 23
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-  "hardware/iot-products/knot-lr8-kit.md",
-  "hardware/iot-products/knot-lr9g-kit.md",
-  "hardware/iot-products/r11e-lr8.md",
-  "hardware/iot-products/r11e-lr2.md",
-  "hardware/indoor-wireless/hap-ax-3.md",
-  "hardware/iot-products/ltap-lr8-lte-kit.md",
-  "hardware/iot-products/tg-bt5-out.md",
-  "hardware/iot-products/r11e-lr9.md",
-  "hardware/iot-products/tg-lr82.md",
-  "hardware/iot-products/tg-lr92.md",
-  "hardware/iot-products/wap-lr9-kit.md",
-  "hardware/iot-products/wap-lr8g-kit.md",
+  "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "hardware/iot-products/wap-lr2-kit.md",
-  "hardware/iot-products/wap-lr9g-kit.md",
+  "hardware/lte-products/audience-lte6-kit.md",
   "hardware/lte-products/atlgm-and-eg18-ea.md",
-  "hardware/lte-products/atlgm-and-rg520f-eu.md",
-  "hardware/lte-products/cap-lte12-ax.md",
-  "hardware/lte-products/chateau-5g-ax.md",
-  "hardware/iot-products/tg-lr-setup-guide.md",
   "hardware/lte-products/chateau-5g-r16.md",
-  "hardware/lte-products/audience-lte6-kit.md"
+  "hardware/indoor-wireless/hap-ax-3.md",
+  "hardware/lte-products/chateau-5g-ax.md",
+  "hardware/lte-products/chateau-5g.md",
+  "hardware/lte-products/chateau-lte12.md",
+  "hardware/lte-products/chateau-5g-r17-ax.md",
+  "hardware/lte-products/chateau-lte6-ax.md",
+  "hardware/lte-products/chateau-lte18-ax.md",
+  "hardware/lte-products/chateau-lte6-us.md",
+  "hardware/lte-products/chateau-lte6.md",
+  "hardware/lte-products/chateau-lte7.md",
+  "hardware/lte-products/chateau-lte7-ax.md",
+  "hardware/lte-products/intercell.md",
+  "hardware/lte-products/hap-ac3-lte6-kit.md",
+  "hardware/iot-products/tg-lr-setup-guide.md"
  ],
- "completed_pages": 26,
+ "completed_pages": 23,
  "pending": {
-  "blocks": 7046,
-  "titles": 270,
+  "blocks": 6350,
+  "titles": 258,
   "labels": 2,
   "descriptions": 2,
-  "pages": 290,
-  "units": 7320,
+  "pages": 276,
+  "units": 6612,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -75,8 +72,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 5485,
-    "titles": 126,
+    "blocks": 4789,
+    "titles": 114,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -167,119 +164,7 @@
    {
     "section": "hardware",
     "path": "iot-products/tg-lr-setup-guide.md",
-    "blocks": 185,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/wap-lr2-kit.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/atlgm-and-eg18-ea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/audience-lte6-kit.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-5g-ax.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-5g-r16.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-5g-r17-ax.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-5g.md",
-    "blocks": 68,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte12.md",
-    "blocks": 65,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte18-ax.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte6-ax.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte6-us.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte6.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte7-ax.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte7.md",
-    "blocks": 47,
+    "blocks": 61,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -287,7 +172,7 @@
    {
     "section": "hardware",
     "path": "lte-products/hap-ac3-lte6-kit.md",
-    "blocks": 69,
+    "blocks": 27,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -295,7 +180,7 @@
    {
     "section": "hardware",
     "path": "lte-products/intercell.md",
-    "blocks": 74,
+    "blocks": 23,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2425,26 +2310,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1633,
-  "shard_entries": 50698,
-  "merged_entries": 49854
+  "shard_files": 1640,
+  "shard_entries": 51019,
+  "merged_entries": 50135
  },
  "counts": {
-  "translated": 908,
-  "llm_translated": 384,
-  "tm_reused": 524,
-  "titles": 13,
+  "translated": 892,
+  "llm_translated": 341,
+  "tm_reused": 551,
+  "titles": 14,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T193021Z-e817cf",
+  "run_id": "20261219T195854Z-5e93a1",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T19:30:21.297Z",
-  "finished_at": "2026-12-19T19:54:37.726Z",
+  "started_at": "2026-12-19T19:58:54.810Z",
+  "finished_at": "2026-12-19T20:22:54.810Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1288,
-  "tm_merged_entries": 49538
+  "translated": 908,
+  "tm_merged_entries": 49854
  }
 }

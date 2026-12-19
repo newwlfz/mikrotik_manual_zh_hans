@@ -3,7 +3,7 @@ title: "TG-LR82 / TG-LR92 User Manual"
 slug: /tg-lr-setup-guide
 source: https://manual.mikrotik.com/hardware/tg-lr-setup-guide
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:58:53.778Z"
+translated_at: "2026-12-19T20:27:22.131Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -560,34 +560,30 @@ data set-rule 2,impact_etm < 60
 
 在规则命令中使用变量名。*tg-lrx2-encode* 工具会将变量名和帧名转换为数字 ID，并将命令编码为紧凑的二进制下行格式。
 
-##### Input Expression
+##### 输入表达式 {#input-expression}
 
-Input expression is used if a rule needs to depend on the result of other rules.
-This allows constructing logic based on multiple test expressions.
+当规则需要依赖其他规则的结果时，使用输入表达式。
+这样可以基于多个测试表达式构建逻辑。
 
 `<input-expr>: [&][|][!]<input-rule>[<]...`
 
-| Term | Description |
+| 术语 | 描述 |
 | --- | --- |
-| [&] | AND input with the current combined value |
-| [\|] | OR input with the current combined value |
-| [!] | invert the input value |
-| &lt;input-rule&gt; | rule number whose state is used |
-| [&lt;] | use the input rule [combined state](./hardware/tg-lr-setup-guide/#combined-state), otherwise its [local state](./hardware/tg-lr-setup-guide/#local-state). |
+| [&] | 将输入与当前组合值进行 AND 运算 |
+| [\|] | 将输入与当前组合值进行 OR 运算 |
+| [!] | 反转输入值 |
+| &lt;input-rule&gt; | 使用其状态的规则编号 |
+| [&lt;] | 使用输入规则的[组合状态](./hardware/tg-lr-setup-guide/#combined-state)，否则使用其[本地状态](./hardware/tg-lr-setup-guide/#local-state)。 |
 
-The first input term is combined with the rule local state. Each additional term
-is applied to the result. There are no parentheses and no operator precedence.
+第一个输入项与规则的本地状态组合。其余每个项都应用于结果。不使用括号，也没有运算符优先级。
 
 :::warning
 
-Terms are applied in ascending input-rule number order, regardless
-of the order written in the command. This is easy to miss when composing
-expressions.
-
+各项条件按输入规则编号升序应用，与命令中书写的顺序无关。在编写表达式时
+很容易忽略这一点。
 :::
 
-Following configuration will send [current-state](./hardware/tg-lr-setup-guide/#current-state) data frame if magnet switch changed state less than 15s ago
-and [temperature](./hardware/tg-lr-setup-guide/#temperature) or [humidity](./hardware/tg-lr-setup-guide/#humidity) are out of range (-5..55 and 10..90%):
+如果磁开关在不到 15 秒前改变了状态，并且 [温度](./hardware/tg-lr-setup-guide/#temperature) 或 [湿度](./hardware/tg-lr-setup-guide/#humidity) 超出范围（-5..55 和 10..90%），以下配置将发送 [current-state](./hardware/tg-lr-setup-guide/#current-state) 数据帧：
 
 ```none
 data del-rule
@@ -598,40 +594,27 @@ data set-rule 3,humidity > 90,|0|1|2
 data set-rule 4,mag_sw_etm < 15,&3<,,,,,,current-state
 ```
 
-Rule 3 combines its own result with rules 0, 1, and 2 using OR. Rule 4 combines
-its own result with the combined state of rule 3 using AND. The action of rule 4
-therefore runs when the magnet switch changed recently and any temperature or
-humidity threshold is true.
+规则 3 使用 OR 将其自身结果与规则 0、1 和 2 合并。规则 4 使用 AND 将其自身结果与规则 3 的合并状态合并。因此，当磁开关最近改变过状态，并且任一温度或湿度阈值成立时，规则 4 的操作会运行。
 
 :::warning
 
-Rule numbers are not evaluation order. Rules are evaluated in
-dependency order. Avoid circular dependencies: rules in a cycle are not
-evaluated. Input rules must be enabled; disabled input rules are not part of
-the evaluation order.
-
+规则编号不是求值顺序。规则按依赖顺序
+求值。避免循环依赖：循环中的规则不会被求值。
+输入规则必须启用；已禁用的输入规则不参与
+求值顺序。
 :::
 
 ##### Actions
 
-If [combined state](./hardware/tg-lr-setup-guide/#combined-state) changes to true, actions are executed once for that
-transition. Actions execute in this order: generate events, schedule frames, reset
-user timers. The optional profile switch is applied after all rules in the current
-evaluation pass. Rules in the same pass therefore still see the previous profile;
-the new profile is used from the next evaluation pass.
+如果[组合状态](./hardware/tg-lr-setup-guide/#combined-state)变为 true，则针对该转换仅执行一次操作。操作按以下顺序执行：生成事件、调度帧、重置用户计时器。可选的配置文件切换会在当前评估轮次中的所有规则执行完毕后再应用。因此，同一轮次中的规则仍会看到之前的配置文件；新配置文件从下一评估轮次开始使用。
 
-If &lt;switch-profile&gt; parameter is given, the active profile is changed. The value
-range is 0..5. This does not make the profile the default; use [app profile](./hardware/tg-lr-setup-guide/#app-profile)
-with *make-default* or a magnet profile command to persist it. For example if
-temperature drops below 15 C device will switch to profile 5 ([Device Profiles](./hardware/tg-lr-setup-guide/#device-profiles)):
+如果指定了 &lt;switch-profile&gt; 参数，则会更改活动配置文件。值范围为 0..5。这不会将该配置文件设为默认；请使用带 *make-default* 的 [app profile](./hardware/tg-lr-setup-guide/#app-profile) 或 magnet profile 命令将其持久化。例如，如果温度降至 15 C 以下，设备将切换到配置文件 5（[设备配置文件](./hardware/tg-lr-setup-guide/#device-profiles)）：
 
 ```none
 data set-rule 1,temperature < 15,,5
 ```
 
-Up to 4 different [Data Frames](./hardware/tg-lr-setup-guide/#data-frames) can be scheduled per rule. Scheduled frames
-are sent as soon as the network stack has air time; they do not wait for the
-configured periodic uplink interval:
+每条规则最多可调度 4 个不同的[数据帧](./hardware/tg-lr-setup-guide/#data-frames)。已调度的帧会在网络栈有可用的空口时间后立即发送；不会等待配置的周期性上行链路间隔：
 
 ```none
 data set-rule 0,impact_cnt % 10,,,,,,,current-state,device-orientation,dev-health,ema-temp
@@ -639,55 +622,50 @@ data set-rule 0,impact_cnt % 10,,,,,,,current-state,device-orientation,dev-healt
 
 :::note
 
-Rule chaining can be used if more than 4 frames should be sent.
-
+如果需发送超过 4 个帧，可以使用规则串联。
 :::
 
-Up to 4 different events can be generated per rule. Events are captured when the
-action executes and are described in [Events](./hardware/tg-lr-setup-guide/#events):
+每条规则最多可生成 4 个不同事件。事件在操作执行时
+捕获，相关说明见 [事件](./hardware/tg-lr-setup-guide/#events)：
 
 ```none
 data set-rule 0,impact_cnt % 10,,,temperature_ema,humidity_ema,activity_state,timer_1
 ```
 
-The optional &lt;clr-timer-mask&gt; resets user timers when the action executes. See
-[Timers and Rule ID Events](./hardware/tg-lr-setup-guide/#timers-and-rule-id-events).
+可选的 &lt;clr-timer-mask&gt; 会在操作执行时重置用户定时器。请参阅
+[定时器和规则 ID 事件](./hardware/tg-lr-setup-guide/#timers-and-rule-id-events)。
 
-##### Events
+##### 事件 {#events}
 
-[Actions](./hardware/tg-lr-setup-guide/#actions) can optionally generate events. Events are stored in device memory and
-sent in the [device-events](./hardware/tg-lr-setup-guide/#device-events) frame. Event storage is configured per profile using
-[data event-cfg](./hardware/tg-lr-setup-guide/#data-event-cfg):
+[操作](./hardware/tg-lr-setup-guide/#actions)可选择生成事件。事件存储在设备内存中，并通过
+[device-events](./hardware/tg-lr-setup-guide/#device-events) 帧发送。事件存储按配置文件使用
+[data event-cfg](./hardware/tg-lr-setup-guide/#data-event-cfg) 进行配置：
 
-| Option | Description |
+| 选项 | 说明 |
 | --- | --- |
-| max-count | Maximum stored events (0 disables event storage, range 1..100). |
-| send-th | Schedule [device-events](./hardware/tg-lr-setup-guide/#device-events) when the pending count is at least this value. 0 schedules a frame after every new event. |
-| discard | Select oldest or newest event when storage is full. |
-| send-all | After a [device-events](./hardware/tg-lr-setup-guide/#device-events) frame is sent, schedule another frame while events remain. |
+| max-count | 存储事件的最大数量（0 表示禁用事件存储，范围为 1..100）。 |
+| send-th | 当待发送计数达到此值时，调度 [device-events](./hardware/tg-lr-setup-guide/#device-events)。设为 0 表示每个新事件后都调度一个帧。 |
+| discard | 存储已满时选择最早或最新的进行丢弃。 |
+| send-all | 发送 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧后，只要仍有事件，就再调度一个帧。 |
 
-Events are sent when the [device-events](./hardware/tg-lr-setup-guide/#device-events) frame is scheduled periodically using
-[frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg), immediately using [frame send](./hardware/tg-lr-setup-guide/#frame-send), by a rule send-frame
-action, or automatically by the send-th threshold. Use [data erase-events](./hardware/tg-lr-setup-guide/#data-erase-events) to
-erase all events or a selected number of oldest events.
+当通过 [frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg) 周期性调度 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧时、通过 [frame send](./hardware/tg-lr-setup-guide/#frame-send) 立即发送时、通过规则的 send-frame 操作发送时，或由 send-th 阈值自动触发时，事件就会发送。使用 [data erase-events](./hardware/tg-lr-setup-guide/#data-erase-events) 可擦除全部事件或指定数量的最早事件。
 
-Each event record in the [device-events](./hardware/tg-lr-setup-guide/#device-events) frame contains:
+[device-events](./hardware/tg-lr-setup-guide/#device-events) 帧中的每条事件记录包含：
 
-- a length byte; bit 7 set means more records follow;
+- 一个长度字节；第 7 位被置位表示后面还有更多记录；
 
 - a 4-byte timestamp;
 
-- a 1-byte event code;
+- 1 字节事件代码；
 
-- an optional value.
+- 一个可选值。
 
-The timestamp is UNIX time after [Time Synchronization](./hardware/tg-lr-setup-guide/#time-synchronization), otherwise device uptime.
-Event codes 0..99 are user-variable events and carry the variable value. Event
-codes 100..229 are reserved for rule events; [meta_rule_id](./hardware/tg-lr-setup-guide/#meta-rule-id) uses code
-*100 + rule-number* and carries no value. The supplied payload decoder
-interprets these records.
+时间戳为 [时间同步](./hardware/tg-lr-setup-guide/#time-synchronization) 之后的 UNIX 时间，否则为设备运行时间。
+事件代码 0..99 是用户变量事件，携带变量值。事件代码
+100..229 保留给规则事件；[meta_rule_id](./hardware/tg-lr-setup-guide/#meta-rule-id) 使用代码
+*100 + rule-number*，且不携带值。提供的载荷解码器会解析这些记录。
 
-Example commands:
+示例命令：
 
 ```none
 data event-cfg 1,50,10,0,1
@@ -695,18 +673,13 @@ data erase-events
 data erase-events 10
 ```
 
-The first command configures profile 0 to store at most 50 events, schedule
-[device-events](./hardware/tg-lr-setup-guide/#device-events) when at least 10 events are pending, discard the oldest event
-when full, and keep sending while events remain. The second command erases all
-events; the third erases the 10 oldest events.
+第一条命令将 profile 0 配置为最多存储 50 个事件，当至少 10 个事件待处理时调度 [device-events](./hardware/tg-lr-setup-guide/#device-events)，已满时丢弃最旧的事件，并在仍有事件时继续发送。第二条命令擦除所有事件；第三条命令擦除最旧的 10 个事件。
 
-##### Timers and Rule ID Events
+##### 定时器和 Rule ID 事件 {#timers-and-rule-id-events}
 
-[timer_1](./hardware/tg-lr-setup-guide/#timer-1), [timer_2](./hardware/tg-lr-setup-guide/#timer-2), [timer_3](./hardware/tg-lr-setup-guide/#timer-3), and [timer_4](./hardware/tg-lr-setup-guide/#timer-4) are free-running user timers.
-They count seconds from the last reset and are reset on device reboot.
+[timer_1](./hardware/tg-lr-setup-guide/#timer-1)、[timer_2](./hardware/tg-lr-setup-guide/#timer-2)、[timer_3](./hardware/tg-lr-setup-guide/#timer-3) 和 [timer_4](./hardware/tg-lr-setup-guide/#timer-4) 是自由运行的用户定时器。它们从上次复位开始按秒计数，并在设备重启时复位。
 
-[data timer](./hardware/tg-lr-setup-guide/#data-timer) sets the elapsed value of selected timers. Omitted parameters are
-left unchanged:
+[data timer](./hardware/tg-lr-setup-guide/#data-timer) 设置所选定时器的已过时间值。省略的参数保持不变：
 
 ```none
 data timer 0
@@ -714,127 +687,96 @@ data timer ,0
 data timer ,,,0
 ```
 
-The first command resets [timer_1](./hardware/tg-lr-setup-guide/#timer-1), the second resets [timer_2](./hardware/tg-lr-setup-guide/#timer-2), and the third
-resets [timer_4](./hardware/tg-lr-setup-guide/#timer-4).
+第一条命令重置 [timer_1](./hardware/tg-lr-setup-guide/#timer-1)，第二条重置 [timer_2](./hardware/tg-lr-setup-guide/#timer-2)，第三条重置 [timer_4](./hardware/tg-lr-setup-guide/#timer-4)。
 
-The &lt;clr-timer-mask&gt; action parameter is a 4-bit mask: bit 0 resets [timer_1](./hardware/tg-lr-setup-guide/#timer-1),
-bit 1 resets [timer_2](./hardware/tg-lr-setup-guide/#timer-2), bit 2 resets [timer_3](./hardware/tg-lr-setup-guide/#timer-3), and bit 3 resets [timer_4](./hardware/tg-lr-setup-guide/#timer-4).
+&lt;clr-timer-mask&gt; 动作参数是 4 位掩码：位 0 重置 [timer_1](./hardware/tg-lr-setup-guide/#timer-1)，位 1 重置 [timer_2](./hardware/tg-lr-setup-guide/#timer-2)，位 2 重置 [timer_3](./hardware/tg-lr-setup-guide/#timer-3)，位 3 重置 [timer_4](./hardware/tg-lr-setup-guide/#timer-4)。
 
-[meta_rule_id](./hardware/tg-lr-setup-guide/#meta-rule-id) is a special event-action value. It cannot be used as a normal
-test variable. When an action generates an event for [meta_rule_id](./hardware/tg-lr-setup-guide/#meta-rule-id), the event
-code is *100 + rule-number* and the event has no value. The decoder reports this
-event as *data_rule*. This identifies which rule fired when several rules send
-the same frame. For example:
+[meta_rule_id](./hardware/tg-lr-setup-guide/#meta-rule-id) 是一种特殊的 event-action 值。它不能用作常规测试变量。当动作针对 [meta_rule_id](./hardware/tg-lr-setup-guide/#meta-rule-id) 生成事件时，事件代码为 *100 + rule-number*，且该事件没有值。解码器将此事件报告为 *data_rule*。当多个规则发送同一帧时，可据此确定触发了哪个规则。例如：
 
 ```none
 data set-rule 0,temperature > 30,,,temperature,meta_rule_id,,,current-state
 data set-rule 1,humidity > 90,,,humidity,meta_rule_id,,,current-state
 ```
 
-When either rule fires, [current-state](./hardware/tg-lr-setup-guide/#current-state) is scheduled and the event identifies
-the rule that triggered it.
+当任一规则触发时，将调度 [current-state](./hardware/tg-lr-setup-guide/#current-state)，并且事件会标识触发它的规则。
 
-### Magnet Switch
+### 磁开关 {#magnet-switch}
 
-Device has magnet switch that can be used for command input or as magnetic field sensor. If
-unused, command input can be completely disabled or [PIN](./hardware/tg-lr-setup-guide/#pin) protected using [mag svc](./hardware/tg-lr-setup-guide/#mag-svc) command.
+设备配有磁开关，可用于命令输入或作为磁场传感器。如果未使用，可使用 [mag svc](./hardware/tg-lr-setup-guide/#mag-svc) 命令完全禁用命令输入，或启用 [PIN](./hardware/tg-lr-setup-guide/#pin) 保护。
 
 :::note
 
-Unique <span id="pin"></span>PIN code comes with each device.
-
+每台设备均附带唯一的 <span id="pin"></span>PIN 码。
 :::
 
-#### Command Input
+#### 命令输入 {#command-input}
 
-User must apply command sequence of 1 to 4 digits. Each digit is entered consecutively. After 2.5s
-idle, valid input command is executed and device indicates result using LED. Successfully
-executed command is indicated with 3x 0.2s LED blinks and failure is 1s long LED pulse. Invalid
-commands are ignored.
+用户必须施加由 1 至 4 位数字组成的命令序列。每位数字连续输入。空闲 2.5 秒后，将执行有效的输入命令，设备通过 LED 指示结果。命令执行成功时，LED 以 3 次 0.2 秒的闪烁指示；执行失败时，LED 以 1 秒长的脉冲指示。无效命令将被忽略。
 
-When magnetic field is applied to device, LED starts blinking with interval 500ms ON, 500ms OFF
-(or according to [mag cfg](./hardware/tg-lr-setup-guide/#mag-cfg) configured blink-mode). When LED is switched on, internal counter is incremented
-starting from 0. When magnetic field is removed counter value is latched as user input digit. If magnetic
-field is applied again, next digit in input sequence is started. If interval after applying digit is larger than
-2.5s, sequence is evaluated.
+对设备施加磁场时，LED 开始以 500 ms 亮、500 ms 灭的间隔闪烁（或根据 [mag cfg](./hardware/tg-lr-setup-guide/#mag-cfg) 配置的 blink-mode）。LED 点亮时，内部计数器从 0 开始递增。移除磁场后，计数器值被锁存为用户输入数字。再次施加磁场时，开始输入序列中的下一位数字。如果施加数字后的间隔大于 2.5 秒，则对该序列进行判定。
 
 :::note
 
-When applying input code based on time, ensure to follow this equation: T = N - 0.5, where
-N is input digit from 1 to 9 and T is time in seconds to apply magnetic field. The interval between digits
-must be less than 2.5s, but more than 200ms.
-
+基于时间输入代码时，请遵循以下公式：T = N - 0.5，其中 N 为 1 至 9 的输入数字，T 为施加磁场的时间（秒）。数字之间的间隔必须小于 2.5 秒，但大于 200 ms。
 :::
 
-Some commands require [PIN](./hardware/tg-lr-setup-guide/#pin) mode to be entered and some can be optionally protected by [PIN](./hardware/tg-lr-setup-guide/#pin) mode. See table
-[Magnet switch commands](./hardware/tg-lr-setup-guide/#mag-sw-cmd). To enter [PIN](./hardware/tg-lr-setup-guide/#pin) mode, user must apply sequence of [PIN](./hardware/tg-lr-setup-guide/#pin) digits provided
-with the device. Once [PIN](./hardware/tg-lr-setup-guide/#pin) mode is entered it will expire after configurable time and device will return
-back to normal mode.
+部分命令需要进入 [PIN](./hardware/tg-lr-setup-guide/#pin) 模式，部分命令可选择由 [PIN](./hardware/tg-lr-setup-guide/#pin) 模式保护。请参阅表 [磁开关命令](./hardware/tg-lr-setup-guide/#mag-sw-cmd)。要进入 [PIN](./hardware/tg-lr-setup-guide/#pin) 模式，用户必须施加设备提供的 [PIN](./hardware/tg-lr-setup-guide/#pin) 数字序列。进入 [PIN](./hardware/tg-lr-setup-guide/#pin) 模式后，该模式将在可配置的时间后过期，设备将返回正常模式。
 
 :::warning
 
-It is also possible to completely disable magnet commands. Only way to re-enable is using
-LoRaWAN downlink command. This can be useful if magnet sensor is used only for detecting external signals
-and no user commands are expected or allowed.
-
+也可以完全禁用磁开关命令。重新启用的唯一方法是使用
+LoRaWAN 下行链路命令。如果磁传感器仅用于检测外部信号，
+且不需要或不允许用户命令，则此功能可能很有用。
 :::
 
 <span id="mag-sw-cmd"></span>
 
-**Magnet switch commands**
+**磁开关命令**
 
-| Sequence | PIN mode | Command description |
+| 序号 | PIN 模式 | 命令说明 |
 | --- | --- | --- |
-| 2 | optional | Activate - enable [RUN](./hardware/tg-lr-setup-guide/#run) mode. |
-| 3-1 | optional | Trigger [current-state](./hardware/tg-lr-setup-guide/#current-state) frame uplink. |
-| 4-1-X | optional | Switch device profile, where X is [Profile Number](./hardware/tg-lr-setup-guide/#profile-number) + 1 [1..6]. |
-| 4-2-1 | optional | Set primary band to [BAND_1GHz](./hardware/tg-lr-setup-guide/#band-1ghz). |
-| 4-2-2 | optional | Set primary band to [BAND_2GHz](./hardware/tg-lr-setup-guide/#band-2ghz). |
-| 4-3-1 | optional | Enable secondary band. |
-| 4-3-9 | optional | Disable secondary band. |
-| 6-1 | optional | Device restart. |
-| 6-2-9 | optional | Deactivate device - [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown) mode. |
-| 9-<span id="x-y"></span>X-Y | optional | Set region for sub GHz band as per [Supported regions](./hardware/tg-lr-setup-guide/#supported-regions). |
-| 6-9-9 | mandatory | Device factory reset. |
-| 3-1-5 | mandatory | Exit PIN mode. |
-| A-B-C-D | – | Enter PIN mode. A-B-C-D are digits of device factory [PIN](./hardware/tg-lr-setup-guide/#pin) code. |
-| 5-3-1 | optional | Reserved. |
+| 2 | 可选 | 激活：启用 [RUN](./hardware/tg-lr-setup-guide/#run) 模式。 |
+| 3-1 | 可选 | 触发 [current-state](./hardware/tg-lr-setup-guide/#current-state) 帧上行链路。 |
+| 4-1-X | 可选 | 切换设备配置文件，其中 X 为 [配置文件编号](./hardware/tg-lr-setup-guide/#profile-number) + 1 [1..6]。 |
+| 4-2-1 | 可选 | 将主频段设置为 [BAND_1GHz](./hardware/tg-lr-setup-guide/#band-1ghz)。 |
+| 4-2-2 | 可选 | 将主频段设置为 [BAND_2GHz](./hardware/tg-lr-setup-guide/#band-2ghz)。 |
+| 4-3-1 | 可选 | 启用辅频段。 |
+| 4-3-9 | 可选 | 禁用辅频段。 |
+| 6-1 | 可选 | 重启设备。 |
+| 6-2-9 | 可选 | 停用设备：进入 [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown) 模式。 |
+| 9-<span id="x-y"></span>X-Y | 可选 | 按照 [支持的区域](./hardware/tg-lr-setup-guide/#supported-regions)，设置 sub GHz 频段的区域。 |
+| 6-9-9 | 必需 | 设备恢复出厂设置。 |
+| 3-1-5 | 必需 | 退出 PIN 模式。 |
+| A-B-C-D | – | 进入 PIN 模式。A-B-C-D 为设备出厂 [PIN](./hardware/tg-lr-setup-guide/#pin) 码的数字。 |
+| 5-3-1 | 可选 | 预留。 |
 
 :::note
 
-LED indications during digit input can be changed based on device configuration. It is possible
-to change or completely disable LED indications using [mag cfg](./hardware/tg-lr-setup-guide/#mag-cfg).
-
+输入数字期间的 LED 指示可根据设备配置更改。可以使用 [mag cfg](./hardware/tg-lr-setup-guide/#mag-cfg)
+更改或完全禁用 LED 指示。
 :::
 
-#### Magnet Sensor
+#### 磁传感器 {#magnet-sensor}
 
-Magnetic sensor is always operational (even when commands are applied). This sensor can be utilized to detect
-switching events [mag_sw_flag](./hardware/tg-lr-setup-guide/#mag-sw-flag) or to count number of these events [mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt). Device can report current
-switch state, number of state changes and last time stamp (UNIX/uptime) [mag_switch_ts](./hardware/tg-lr-setup-guide/#mag-switch-ts).
-Additionally you can create rules based on these attributes.
+磁传感器始终处于工作状态（即使应用了命令）。该传感器可用于检测开关事件 [mag_sw_flag](./hardware/tg-lr-setup-guide/#mag-sw-flag) 或统计这些事件的数量 [mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt)。设备可以报告当前开关状态、状态变化次数以及最后时间戳（UNIX/uptime）[mag_switch_ts](./hardware/tg-lr-setup-guide/#mag-switch-ts)。此外，还可以基于这些属性创建规则。
 
-### Command Encoding
+### 命令编码 {#command-encoding}
 
-Device commands are binary encoded to reduce downlink message size. We provide Python utilities
-to verify, encode and publish commands as LoRaWAN binary downlink messages.
+设备命令采用二进制编码，以减小下行消息大小。提供 Python 实用工具，用于验证、编码命令并将其发布为 LoRaWAN 二进制下行消息。
 
-Install from [PyPI](https://pypi.org/project/tg-lrx2-utils/) with *pip install tg-lrx2-utils*.
+从 [PyPI](https://pypi.org/project/tg-lrx2-utils/) 安装，运行 *pip install tg-lrx2-utils*。
 
-#### Downlink Ports
+#### 下行端口 {#downlink-ports}
 
-| Port | Purpose |
+| 端口 | 用途 |
 | --- | --- |
-| 2 | Binary command message. After the commands are processed, the device schedules a [cfg-state](./hardware/tg-lr-setup-guide/#cfg-state) uplink with the current configuration checksums. |
-| 3 | Binary command message. |
+| 2 | 二进制命令消息。命令处理完成后，设备会安排一条 [cfg-state](./hardware/tg-lr-setup-guide/#cfg-state) 上行消息，携带当前配置校验和。 |
+| 3 | 二进制命令消息。 |
 
-*tg-lrx2-encode* places all encoded messages on the command port except the last
-message, which is placed on the configuration port to trigger the [cfg-state](./hardware/tg-lr-setup-guide/#cfg-state)
-response. Send all generated messages in file order. If *–max-len* splits a
-script into several messages, the order is required.
+*tg-lrx2-encode* 会将除最后一条消息外的所有已编码消息放到命令端口，最后一条消息放到配置端口，以触发 [cfg-state](./hardware/tg-lr-setup-guide/#cfg-state) 响应。按文件顺序发送所有生成的消息。如果 *–max-len* 将脚本拆分为多条消息，则必须保持顺序。
 
-Example configuration to set [current-state](./hardware/tg-lr-setup-guide/#current-state) and [activity](./hardware/tg-lr-setup-guide/#activity) frame uplink every 600 seconds and
-[mag-switch](./hardware/tg-lr-setup-guide/#mag-switch) every 43200 seconds as confirmed message:
+示例配置：将 [current-state](./hardware/tg-lr-setup-guide/#current-state) 和 [activity](./hardware/tg-lr-setup-guide/#activity) 的帧上行设置为每 600 秒一次，并将
+[mag-switch](./hardware/tg-lr-setup-guide/#mag-switch) 设置为每 43200 秒一次，作为确认消息：
 
 ```none
 # lora-script.txt
@@ -842,7 +784,7 @@ frame set-cfg 1,601,0,0,current-state,activity
 frame set-cfg 1,43200,1,0,mag-switch
 ```
 
-We can use *tg-lrx2-encode* to convert text commands to binary messages for downlink:
+可以使用 *tg-lrx2-encode* 将文本命令转换为用于下行的二进制消息：
 
 ```none
 tg-lrx2-encode --script ./lora-script.txt --max-len=50 --out ./lora-pub.yml
@@ -850,21 +792,16 @@ tg-lrx2-encode --script ./lora-script.txt --max-len=50 --out ./lora-pub.yml
 
 :::note
 
-*tg-lrx2-utils* includes a device descriptor and uses it by default.
-Pass *–dev-desc* only when you need to override it, for example to use the
-[`2.0 descriptor`](pathname:///assets/tg-lrx2-2.0-desc.yml) supplied with
-this manual. Make sure the descriptor matches the device and FW version.
-
+*tg-lrx2-utils* 包含设备描述符，并默认使用该描述符。仅当需要覆盖描述符时才传入 *–dev-desc*，例如使用本手册提供的 [`2.0 descriptor`](pathname:///assets/tg-lrx2-2.0-desc.yml)。确保描述符与设备及固件版本匹配。
 :::
 
-*lora-pub.yml* will contain serialized binary payloads to use for downlink. You can either manually
-schedule them using available web tools or use *tg-lrx2-pub* to schedule them on The Things Network:
+*lora-pub.yml* 将包含用于下行的序列化二进制载荷。可以使用可用的 Web 工具手动调度这些载荷，也可以使用 *tg-lrx2-pub* 在 The Things Network 上调度：
 
 ```none
 tg-lrx2-pub --host ./ttn-app.yml --dl-msg ./lora-pub.yml device-id
 ```
 
-Example TTN credential file:
+TTN 凭据文件示例：
 
 ```none
 # ttn-app.yml
@@ -877,23 +814,21 @@ password: "NNSXS.5G..."
 
 :::warning
 
-*ttn-app.yml* contains an access key. Keep it out of source control
-and do not publish it.
-
+*ttn-app.yml* 包含访问密钥。请勿将其纳入源代码管理，
+也不得将其发布。
 :::
 
-*tg-lrx2-encode* accepts command strings on CLI as well. This can be used for single or few lines of commands:
+*tg-lrx2-encode* 也可在 CLI 上接收命令字符串。这可用于单行或少量行命令：
 
 ```none
 tg-lrx2-encode --cmd $'frame send device-orientation\napp profile 1,0' --max-len=50 --out ./lora-pub.yml
 tg-lrx2-pub --host ./ttn-app.yml --dl-msg ./lora-pub.yml device-id
 ```
 
-### Device Commands
+### 设备命令 {#device-commands}
 
-All device commands consist of *group-name* and *cmd-name*. Optional parameters are given in square brackets.
-Parameters must be comma separated for *tg-lrx2-encode* script. *group-name* and *cmd-name* can also be comma
-separated but spaces are also accepted.
+所有设备命令均由 *group-name* 和 *cmd-name* 组成。可选参数在方括号中给出。
+对于 *tg-lrx2-encode* 脚本，参数必须用逗号分隔。*group-name* 和 *cmd-name* 也可以用逗号分隔，但空格同样可以接受。
 
 Example:
 
@@ -901,38 +836,30 @@ Example:
 app factory-reset <key>,[<fw-def>],<delay-ms>
 ```
 
-Parameters &lt;key&gt; and &lt;delay-ms&gt; are mandatory, but &lt;fw-def&gt; is optional and can be omitted:
+参数 &lt;key&gt; 和 &lt;delay-ms&gt; 是必需的，但 &lt;fw-def&gt; 是可选的，可以省略：
 
 ```none
 app factory-reset 984651411,,2500
 ```
 
-Each parameter has a valid input range and format. Some parameters allow only a specific choice between
-values or a choice between ranges.
+每个参数都有有效的输入范围和格式。某些参数只允许在值之间进行特定选择，或在范围之间进行选择。
 
-Most parameters accept integer values. *%f* indicates that parameter accepts fractional value. Use of these values
-results in larger downlink payload so if possible integer values should be preferred. [variable-type](./hardware/tg-lr-setup-guide/#variable-type) indicates
-that parameter accepts either user variable name or respective integer ID. [frame-type](./hardware/tg-lr-setup-guide/#frame-type) indicates that parameter
-accepts either data frame name or integer ID. *tg-lrx2-encode* automatically converts these names to numeric ID.
+大多数参数接受整数值。*%f* 表示该参数接受小数值。使用这些值会导致更大的下行有效载荷，因此如果可能，应优先使用整数值。[variable-type](./hardware/tg-lr-setup-guide/#variable-type) 表示该参数接受用户变量名或相应的整数 ID。[frame-type](./hardware/tg-lr-setup-guide/#frame-type) 表示该参数接受数据帧名或整数 ID。*tg-lrx2-encode* 会自动将这些名称转换为数字 ID。
 
-The reference includes advanced manual commands such as [data sample](./hardware/tg-lr-setup-guide/#data-sample) and
-[data next-epoch](./hardware/tg-lr-setup-guide/#data-next-epoch). See [Advanced Operations](./hardware/tg-lr-setup-guide/#advanced-operations).
+参考内容包含高级手动命令，例如 [data sample](./hardware/tg-lr-setup-guide/#data-sample) 和
+[data next-epoch](./hardware/tg-lr-setup-guide/#data-next-epoch)。详情请参阅[高级操作](./hardware/tg-lr-setup-guide/#advanced-operations)。
 
-[frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg) accepts multiple frame IDs after the shared period, confirmed,
-and on-join settings. If several frames use the same settings, list them in one
-command instead of repeating the command:
+[frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg) 在共享的 period、confirmed 和 on-join 设置之后接受多个帧 ID。如果多个帧使用相同设置，请在一个命令中列出它们，而不是重复执行该命令：
 
 ```none
 frame set-cfg 32,900,0,0,current-state,dev-health
 ```
 
-The profile mask in the first parameter can also select multiple profiles. Only
-the listed frames and profiles are changed; other configuration remains as it
-was.
+第一个参数中的配置文件掩码也可选择多个配置文件。仅更改列出的帧和配置文件，其他配置保持不变。
 
 #### app set-mode
 
-Set device operating mode
+设置设备运行模式
 
 **Syntax**
 
@@ -947,7 +874,7 @@ app set-mode <mode>
 
 #### app profile
 
-Switch active profile and optionally make default
+切换活动配置文件并可选择设为默认
 
 **Syntax**
 
@@ -963,7 +890,7 @@ app profile <profile-num>,<make-default>
 
 #### app reset
 
-System reset
+系统重置
 
 **Syntax**
 
@@ -971,14 +898,14 @@ System reset
 app reset <type>
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 说明 |
 | --- | --- | --- |
 | type | 0 | board |
 |  | 1 | app only |
 
 #### app factory-reset
 
-Reboot device, clear saved configuration and set to defaults (optional)
+重启设备，清除已保存的配置并设置为默认值（可选）
 
 **Syntax**
 
@@ -986,15 +913,15 @@ Reboot device, clear saved configuration and set to defaults (optional)
 app factory-reset <key>,[<fw-def>],<delay-ms>
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 说明 |
 | --- | --- | --- |
 | key | 984651411 |  |
-| fw-def | 784565141 | don’t apply default configuration |
+| fw-def | 784565141 | 不应用默认配置 |
 | delay-ms | 0..65535 |  |
 
 #### app led
 
-Configure application LED signals
+配置应用 LED 信号
 
 **Syntax**
 
@@ -1002,14 +929,14 @@ Configure application LED signals
 app led [<enable>]
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 说明 |
 | --- | --- | --- |
-| enable | 0 | no |
-|  | 1 | yes |
+| enable | 0 | 否 |
+|  | 1 | 是 |
 
 #### app set-time
 
-Set UNIX time relative to device uptime
+设置相对于设备运行时间的 UNIX 时间
 
 **Syntax**
 
@@ -1024,7 +951,7 @@ app set-time [<unix-time-s>],<uptime-s>
 
 #### lora set-region
 
-Set LoRaWAN region for sub GHz band
+设置 sub GHz 频段的 LoRaWAN 区域
 
 **Syntax**
 
@@ -1045,7 +972,7 @@ lora set-region <region-code>
 
 #### lora primary-band
 
-Select primary band
+选择主频段
 
 **Syntax**
 
@@ -1060,7 +987,7 @@ lora primary-band <band>
 
 #### lora second-band
 
-Enable or disable secondary band
+启用或禁用辅频段
 
 **Syntax**
 
@@ -1068,14 +995,14 @@ Enable or disable secondary band
 lora second-band <mode>
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 描述 |
 | --- | --- | --- |
-| mode | 0 | off |
-|  | 1 | on |
+| mode | 0 | 关闭 |
+|  | 1 | 开启 |
 
 #### lora join-cfg
 
-Configure join duty cycle for band
+配置各频段的加入占空比
 
 **Syntax**
 
@@ -1093,7 +1020,7 @@ lora join-cfg <band>,<duty>
 
 #### lora link-chk
 
-Set band specific link check interval and timeout
+设置各频段的链路检查间隔和超时
 
 **Syntax**
 
@@ -1110,7 +1037,7 @@ lora link-chk <band>,<int-minutes>
 
 #### lora adr-cfg
 
-Enable network ADR or configure fixed data rate
+启用网络 ADR 或配置固定数据速率
 
 **Syntax**
 
@@ -1126,7 +1053,7 @@ lora adr-cfg <en-netw-adr>,[<fixed-data-rate>]
 
 #### lora clk-sync
 
-Absolute time synchronization
+绝对时间同步
 
 **Syntax**
 
@@ -1146,7 +1073,7 @@ lora clk-sync [<int-minutes>],[<leap-sec>],<sync-now>,[<retry-s>],[<retry-cnt>]
 
 #### lora cfg-class-b
 
-Configure LoRaWAN Class B
+配置 LoRaWAN Class B
 
 **Syntax**
 
@@ -1169,7 +1096,7 @@ lora cfg-class-b [<auto-en>],[<ping-slot-int-s>]
 
 #### lora class
 
-Switch LoRaWAN class
+切换 LoRaWAN 类别
 
 **Syntax**
 
@@ -1184,7 +1111,7 @@ lora class <class>
 
 #### lora join-eui
 
-Override network JoinEUI
+覆盖网络 JoinEUI
 
 **Syntax**
 
@@ -1206,7 +1133,7 @@ lora join-eui <cred-ch-key>,<eui-0>,<eui-1>,<eui-2>,<eui-3>,<eui-4>,<eui-5>,<eui
 
 #### lora net-key
 
-Override network AppKey
+覆盖网络 AppKey
 
 **Syntax**
 
@@ -1236,7 +1163,7 @@ lora net-key <cred-ch-key>,<key-0>,<key-1>,<key-2>,<key-3>,<key-4>,<key-5>,<key-
 
 #### lora cred
 
-User network credential management
+用户网络凭据管理
 
 **Syntax**
 
@@ -1244,16 +1171,16 @@ User network credential management
 lora cred [<confirm-timeout-s>],[<action>]
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 说明 |
 | --- | --- | --- |
-| confirm-timeout-s | 60..65535 | revert if not joined |
-| action | 0 | clear pending |
-|  | 1 | try now |
-|  | 87904163 | force confirm |
+| confirm-timeout-s | 60..65535 | 如果未加入，则回退 |
+| action | 0 | 清除挂起项 |
+|  | 1 | 立即尝试 |
+|  | 87904163 | 强制确认 |
 
 #### frame send
 
-Schedule uplink frames
+调度上行帧
 
 **Syntax**
 
@@ -1261,13 +1188,13 @@ Schedule uplink frames
 frame send <frame-id>,...
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 说明 |
 | --- | --- | --- |
 | frame-id | [frame-type](./hardware/tg-lr-setup-guide/#frame-type) |  |
 
 #### frame set-cfg
 
-Set uplink frame configuration
+设置上行帧配置
 
 **Syntax**
 
@@ -1288,7 +1215,7 @@ frame set-cfg <profile-mask>,[],[<confirmed>],[<on-join>],<frame-id>,...
 
 #### frame clear-cfg
 
-Clear all frame config for specified profiles (as if ‘set-cfg profile-mask,0,0,0,…’)
+清除指定配置文件的全部帧配置（等同于“set-cfg profile-mask,0,0,0,…”）
 
 **Syntax**
 
@@ -1296,13 +1223,13 @@ Clear all frame config for specified profiles (as if ‘set-cfg profile-mask,0,0
 frame clear-cfg <profile-mask>
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 说明 |
 | --- | --- | --- |
-| profile-mask | 1..63 | bitfield |
+| profile-mask | 1..63 | 位域 |
 
 #### mag cfg
 
-Set configuration
+设置配置
 
 **Syntax**
 
@@ -1321,7 +1248,7 @@ mag cfg [<pin-timeout>],[<pin-protect>],[<blink-mode>]
 
 #### mag svc
 
-Enable or disable magnet command interface
+启用或禁用 magnet 命令接口
 
 **Syntax**
 
@@ -1329,15 +1256,15 @@ Enable or disable magnet command interface
 mag svc <new-state>,<key>
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 描述 |
 | --- | --- | --- |
-| new-state | 0 | off |
-|  | 1 | on |
+| new-state | 0 | 关闭 |
+|  | 1 | 开启 |
 | key | 649864801 |  |
 
-#### data sample
+#### 数据示例 {#data-sample}
 
-Force sensor polling
+强制传感器轮询
 
 **Syntax**
 
@@ -1347,7 +1274,7 @@ data sample
 
 #### data next-epoch
 
-Manually start next histogram epoch
+手动启动下一个直方图周期
 
 **Syntax**
 
@@ -1355,7 +1282,7 @@ Manually start next histogram epoch
 data next-epoch <type>
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 说明 |
 | --- | --- | --- |
 | type | all |  |
 |  | temp |  |
@@ -1363,7 +1290,7 @@ data next-epoch <type>
 
 #### data poll-cfg
 
-Set data polling configuration
+设置数据轮询配置
 
 **Syntax**
 
@@ -1371,10 +1298,10 @@ Set data polling configuration
 data poll-cfg <profile-mask>,[],[<sync-period>],[<on-mag-switch>],[<on-activity-change>],[<on-impact>],[<on-free-fall>],[<on-ul-stale>],[<bat-poll-int>]
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 说明 |
 | --- | --- | --- |
 | profile-mask | 1..63 | bitfield |
-| th-poll-int | 1..4294967295 | temperature and humidity |
+| th-poll-int | 1..4294967295 | 温度和湿度 |
 | sync-period | 0 | no |
 |  | 1 | yes |
 | on-mag-switch | 0 | no |
@@ -1387,11 +1314,11 @@ data poll-cfg <profile-mask>,[],[<sync-period>],[<on-mag-switch>],[<on-activity-
 |  | 1 | yes |
 | on-ul-stale | 0 | no |
 |  | 1 | yes |
-| bat-poll-int | 1..4294967295 | battery voltage |
+| bat-poll-int | 1..4294967295 | 电池电压 |
 
 #### data temp-histo-cfg
 
-Set temperature histogram configuration
+设置温度直方图配置
 
 **Syntax**
 
@@ -1432,7 +1359,7 @@ data temp-histo-cfg <profile-mask>,[<epoch-interval-s>],[<epoch-interval-cnt>],[
 
 #### data humid-histo-cfg
 
-Set humidity histogram configuration
+设置湿度直方图配置
 
 **Syntax**
 
@@ -1473,7 +1400,7 @@ data humid-histo-cfg <profile-mask>,[<epoch-interval-s>],[<epoch-interval-cnt>],
 
 #### data ema-cfg
 
-Set exponential moving average (EMA) configuration
+设置指数移动平均（EMA）配置
 
 **Syntax**
 
@@ -1499,7 +1426,7 @@ data ema-cfg <profile-mask>,[<temp-cnt>],[<humid-cnt>],[<bat-cnt>],[<orient-cnt>
 
 #### data activity-cfg
 
-Set activity monitor configuration
+设置活动监视器配置
 
 **Syntax**
 
@@ -1520,7 +1447,7 @@ data activity-cfg <profile-mask>,[<mode>],[<level1-th>],[<level2-th>],[<en-led>]
 
 #### data acc-cfg
 
-Set accelerometer configuration
+设置加速度计配置
 
 **Syntax**
 
@@ -1563,7 +1490,7 @@ data acc-cfg <profile-mask>,[<full-scale>],[<en-impact-x>],[<en-impact-y>],[<en-
 
 #### data orient-cfg
 
-Set orientation sense configuration
+设置方向感应配置
 
 **Syntax**
 
@@ -1590,7 +1517,7 @@ data orient-cfg <profile-mask>,[<enable>],[<max-1G-offset>],[<poll-interval-s>],
 
 #### data event-cfg
 
-Set event storage configuration
+设置事件存储配置
 
 **Syntax**
 
@@ -1611,7 +1538,7 @@ data event-cfg <profile-mask>,[<max-count>],[<send-th>],[<discard>],[<send-all>]
 
 #### data erase-events
 
-Erase &lt;num-oldest&gt; events if provided, otherwise all
+如果提供了 &lt;num-oldest&gt;，则擦除 &lt;num-oldest&gt; 个事件，否则擦除全部事件
 
 **Syntax**
 
@@ -1619,13 +1546,13 @@ Erase &lt;num-oldest&gt; events if provided, otherwise all
 data erase-events [<num-oldest>]
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 描述 |
 | --- | --- | --- |
 | num-oldest | 0..65535 |  |
 
 #### data del-rule
 
-Delete &lt;rule-num&gt; rules if provided, otherwise delete all
+如果提供 &lt;rule-num&gt;，则删除对应规则；否则删除全部规则
 
 **Syntax**
 
@@ -1633,13 +1560,13 @@ Delete &lt;rule-num&gt; rules if provided, otherwise delete all
 data del-rule [<rule-num>]
 ```
 
-| Parameter | Range | Description |
+| 参数 | 范围 | 描述 |
 | --- | --- | --- |
 | rule-num | 0..31 |  |
 
 #### data set-rule
 
-Set data rule &lt;rule-num&gt;
+设置数据规则 &lt;rule-num&gt;
 
 **Syntax**
 
@@ -1665,7 +1592,7 @@ data set-rule [<rule-num>],<test-expr>,[<input-expr>],[<switch-profile>],[<make-
 
 #### data timer
 
-Set user timer value
+设置用户计时器值
 
 **Syntax**
 
@@ -1682,7 +1609,7 @@ data timer [<timer_1>],[<timer_2>],[<timer_3>],[<timer_4>]
 
 #### data activity-cal
 
-Run activity monitor calibration and apply result to profiles
+运行活动监视器校准并将结果应用到配置文件
 
 **Syntax**
 
@@ -1698,10 +1625,10 @@ data activity-cal <profile-mask>,<cal-level>,<cal-led>
 | cal-led | 0 | no |
 |  | 1 | yes |
 
-### Data Frames
+### 数据帧 {#data-frames}
 
-Frames are packed into LoRaWAN uplinks as described in [Uplink Messages](./hardware/tg-lr-setup-guide/#uplink-messages).
-Configuration export frames 25-30 are described in [Advanced Operations](./hardware/tg-lr-setup-guide/#advanced-operations).
+帧按照 [上行链路消息](./hardware/tg-lr-setup-guide/#uplink-messages) 中所述打包到 LoRaWAN 上行链路中。
+配置导出帧 25-30 在 [高级操作](./hardware/tg-lr-setup-guide/#advanced-operations) 中说明。
 
 <span id="frame-type"></span>
 
@@ -1733,89 +1660,89 @@ Configuration export frames 25-30 are described in [Advanced Operations](./hardw
 | 29 | variable | <span id="data-cfg"></span>data-cfg | [content-offset](./hardware/tg-lr-setup-guide/#content-offset), [content-final](./hardware/tg-lr-setup-guide/#content-final), [content-len](./hardware/tg-lr-setup-guide/#content-len), [content-binary-blob](./hardware/tg-lr-setup-guide/#content-binary-blob) |
 | 30 | variable | <span id="rules-cfg"></span>rules-cfg | [content-offset](./hardware/tg-lr-setup-guide/#content-offset), [content-final](./hardware/tg-lr-setup-guide/#content-final), [content-len](./hardware/tg-lr-setup-guide/#content-len), [content-binary-blob](./hardware/tg-lr-setup-guide/#content-binary-blob) |
 
-### User Variables
+### 用户变量 {#user-variables}
 
 <span id="variable-type"></span>
 
-| ID | Size [B] | Encoding | Name | Description |
+| ID | 大小 [B] | 编码 | 名称 | 描述 |
 | --- | --- | --- | --- | --- |
-| 0 | 1 | u8 | <span id="profile"></span>profile | current data profile (0..5) |
-| 1 | 4 | u32 | <span id="profile-etm"></span>profile_etm | elapsed time [s] since last profile switch |
-| 2 | 4 | u32 | <span id="daytime-tm"></span>daytime_tm | seconds since midnight 00:00 GMT or 0 if unknown |
-| 3 | 4 | u32 | <span id="unix-time"></span>unix_time | current UNIX time or device uptime if unknown |
-| 4 | 4 | u32 | <span id="net-frame-etm"></span>net_frame_etm | elapsed time since last network uplink |
-| 5 | 1 | bool | <span id="net-joined-flag"></span>net_joined_flag | network join state |
-| 6 | 1 | u8 | <span id="net-class"></span>net_class | currently selected LoRaWAN [class](./hardware/tg-lr-setup-guide/#lora-class) |
-| 7 | 1 | u8 | <span id="net-region"></span>net_region | currently used LoRaWAN [region code](./hardware/tg-lr-setup-guide/#lora-set-region) |
-| 8 | 2 | f8.8 | <span id="temperature"></span>temperature | last measured temperature |
-| 9 | 2 | f8.8 | <span id="temperature-ema"></span>temperature_ema | EMA of measured temperature |
-| 10 | 1 | u8 | <span id="humidity"></span>humidity | last measured humidity |
-| 11 | 1 | u8 | <span id="humidity-ema"></span>humidity_ema | EMA of measured humidity |
-| 12 | 4 | u32 | <span id="mag-sw-cnt"></span>mag_sw_cnt | magnetic switch state change counter |
-| 13 | 4 | u32 | <span id="mag-sw-etm"></span>mag_sw_etm | elapsed time since last magnetic switch change [s] |
-| 14 | 1 | bool | <span id="mag-sw-flag"></span>mag_sw_flag | current state of magnetic switch |
-| 15 | 1 | activity | <span id="activity-state"></span>activity_state | current device activity state |
-| 16 | 4 | u32 | <span id="activity-s"></span>activity_s | low activity (level 1) state counter [s] |
-| 17 | 4 | u32 | <span id="high-activity-s"></span>high_activity_s | high activity (level 2) state counter [s] |
-| 18 | 1 | orient | <span id="major-axis-orientation"></span>major_axis_orientation | coarse device orientation |
-| 19 | 4 | u32 | <span id="impact-cnt-x"></span>impact_cnt_x | X axis impact event counter |
-| 20 | 4 | u32 | <span id="impact-cnt-y"></span>impact_cnt_y | Y axis impact event counter |
-| 21 | 4 | u32 | <span id="impact-cnt-z"></span>impact_cnt_z | Z axis impact event counter |
-| 22 | 4 | u32 | <span id="impact-cnt"></span>impact_cnt | impact event counter |
-| 23 | 1 | bool | <span id="impact-evnt"></span>impact_evnt | impact event flag, cleared by [current-state](./hardware/tg-lr-setup-guide/#current-state), [motion-events](./hardware/tg-lr-setup-guide/#motion-events), [impact-count](./hardware/tg-lr-setup-guide/#impact-count) frames |
-| 24 | 4 | u32 | <span id="impact-etm"></span>impact_etm | elapsed time since last impact event [s] |
-| 25 | 4 | u32 | <span id="free-fall-cnt"></span>free_fall_cnt | free-fall event counter |
-| 26 | 1 | bool | <span id="free-fall-evnt"></span>free_fall_evnt | free-fall event flag, cleared by [current-state](./hardware/tg-lr-setup-guide/#current-state), [motion-events](./hardware/tg-lr-setup-guide/#motion-events) frames |
-| 27 | 4 | u32 | <span id="free-fall-etm"></span>free_fall_etm | elapsed time since last free-fall event [s] |
-| 28 | 1 | u8 | <span id="angle-1"></span>angle_1 | angle between current orientation and user ref-1 vector, see [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) |
-| 29 | 1 | u8 | <span id="angle-2"></span>angle_2 | angle between current orientation and user ref-2 vector, see [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) |
-| 30 | 1 | u8 | <span id="angle-3"></span>angle_3 | angle between current orientation and user ref-3 vector, see [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) |
-| 31 | 1 | u8 | <span id="angle-ema"></span>angle_ema | angle between current orientation and EMA of device orientation |
-| 32 | 2 | u16 | <span id="battery-mv"></span>battery_mv | last measured battery voltage [mV] |
-| 33 | 2 | u16 | <span id="battery-mv-ema"></span>battery_mv_ema | EMA of battery voltage [mV] |
-| 34 | 2 | u16 | <span id="meta-rule-id"></span>meta_rule_id | special event action value: emits rule number as event code 100 + rule ID |
-| 35 | 4 | u32 | <span id="timer-1"></span>timer_1 | user timer elapsed time [s], reset by rule action or data timer |
-| 36 | 4 | u32 | <span id="timer-2"></span>timer_2 | user timer elapsed time [s], reset by rule action or data timer |
-| 37 | 4 | u32 | <span id="timer-3"></span>timer_3 | user timer elapsed time [s], reset by rule action or data timer |
-| 38 | 4 | u32 | <span id="timer-4"></span>timer_4 | user timer elapsed time [s], reset by rule action or data timer |
-| 39 | 4 | u32 | <span id="activity-state-etm"></span>activity_state_etm | time since [activity_state](./hardware/tg-lr-setup-guide/#activity-state) state change [s] |
+| 0 | 1 | u8 | <span id="profile"></span>profile | 当前数据配置文件（0..5） |
+| 1 | 4 | u32 | <span id="profile-etm"></span>profile_etm | 自上次切换配置文件以来经过的时间 [s] |
+| 2 | 4 | u32 | <span id="daytime-tm"></span>daytime_tm | 自午夜 00:00 GMT 起经过的秒数，未知时为 0 |
+| 3 | 4 | u32 | <span id="unix-time"></span>unix_time | 当前 UNIX 时间，未知时为设备运行时间 |
+| 4 | 4 | u32 | <span id="net-frame-etm"></span>net_frame_etm | 自上次网络上行以来经过的时间 |
+| 5 | 1 | bool | <span id="net-joined-flag"></span>net_joined_flag | 网络加入状态 |
+| 6 | 1 | u8 | <span id="net-class"></span>net_class | 当前选择的 LoRaWAN [class](./hardware/tg-lr-setup-guide/#lora-class) |
+| 7 | 1 | u8 | <span id="net-region"></span>net_region | 当前使用的 LoRaWAN [地区代码](./hardware/tg-lr-setup-guide/#lora-set-region) |
+| 8 | 2 | f8.8 | <span id="temperature"></span>temperature | 上次测量的温度 |
+| 9 | 2 | f8.8 | <span id="temperature-ema"></span>temperature_ema | 测量温度的 EMA |
+| 10 | 1 | u8 | <span id="humidity"></span>humidity | 上次测量的湿度 |
+| 11 | 1 | u8 | <span id="humidity-ema"></span>humidity_ema | 测量湿度的 EMA |
+| 12 | 4 | u32 | <span id="mag-sw-cnt"></span>mag_sw_cnt | 磁开关状态变化计数器 |
+| 13 | 4 | u32 | <span id="mag-sw-etm"></span>mag_sw_etm | 自上次磁开关变化以来经过的时间 [s] |
+| 14 | 1 | bool | <span id="mag-sw-flag"></span>mag_sw_flag | 磁开关的当前状态 |
+| 15 | 1 | activity | <span id="activity-state"></span>activity_state | 设备当前活动状态 |
+| 16 | 4 | u32 | <span id="activity-s"></span>activity_s | 低活动（级别 1）状态计数器 [s] |
+| 17 | 4 | u32 | <span id="high-activity-s"></span>high_activity_s | 高活动（级别 2）状态计数器 [s] |
+| 18 | 1 | orient | <span id="major-axis-orientation"></span>major_axis_orientation | 设备粗略朝向 |
+| 19 | 4 | u32 | <span id="impact-cnt-x"></span>impact_cnt_x | X 轴冲击事件计数器 |
+| 20 | 4 | u32 | <span id="impact-cnt-y"></span>impact_cnt_y | Y 轴冲击事件计数器 |
+| 21 | 4 | u32 | <span id="impact-cnt-z"></span>impact_cnt_z | Z 轴冲击事件计数器 |
+| 22 | 4 | u32 | <span id="impact-cnt"></span>impact_cnt | 冲击事件计数器 |
+| 23 | 1 | bool | <span id="impact-evnt"></span>impact_evnt | 冲击事件标志，由 [current-state](./hardware/tg-lr-setup-guide/#current-state)、[motion-events](./hardware/tg-lr-setup-guide/#motion-events)、[impact-count](./hardware/tg-lr-setup-guide/#impact-count) 帧清除 |
+| 24 | 4 | u32 | <span id="impact-etm"></span>impact_etm | 自上次冲击事件以来经过的时间 [s] |
+| 25 | 4 | u32 | <span id="free-fall-cnt"></span>free_fall_cnt | 自由落体事件计数器 |
+| 26 | 1 | bool | <span id="free-fall-evnt"></span>free_fall_evnt | 自由落体事件标志，由 [current-state](./hardware/tg-lr-setup-guide/#current-state)、[motion-events](./hardware/tg-lr-setup-guide/#motion-events) 帧清除 |
+| 27 | 4 | u32 | <span id="free-fall-etm"></span>free_fall_etm | 自上次自由落体事件以来经过的时间 [s] |
+| 28 | 1 | u8 | <span id="angle-1"></span>angle_1 | 当前朝向与用户 ref-1 向量之间的夹角，请参阅 [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) |
+| 29 | 1 | u8 | <span id="angle-2"></span>angle_2 | 当前朝向与用户 ref-2 向量之间的夹角，请参阅 [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) |
+| 30 | 1 | u8 | <span id="angle-3"></span>angle_3 | 当前朝向与用户 ref-3 向量之间的夹角，请参阅 [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) |
+| 31 | 1 | u8 | <span id="angle-ema"></span>angle_ema | 当前朝向与设备朝向 EMA 之间的夹角 |
+| 32 | 2 | u16 | <span id="battery-mv"></span>battery_mv | 上次测量的电池电压 [mV] |
+| 33 | 2 | u16 | <span id="battery-mv-ema"></span>battery_mv_ema | 电池电压的 EMA [mV] |
+| 34 | 2 | u16 | <span id="meta-rule-id"></span>meta_rule_id | 特殊事件操作值：以事件代码 100 + 规则 ID 的形式发出规则编号 |
+| 35 | 4 | u32 | <span id="timer-1"></span>timer_1 | 用户定时器经过的时间 [s]，由规则操作或数据定时器重置 |
+| 36 | 4 | u32 | <span id="timer-2"></span>timer_2 | 用户定时器经过的时间 [s]，由规则操作或数据定时器重置 |
+| 37 | 4 | u32 | <span id="timer-3"></span>timer_3 | 用户定时器经过的时间 [s]，由规则操作或数据定时器重置 |
+| 38 | 4 | u32 | <span id="timer-4"></span>timer_4 | 用户定时器经过的时间 [s]，由规则操作或数据定时器重置 |
+| 39 | 4 | u32 | <span id="activity-state-etm"></span>activity_state_etm | 自 [activity_state](./hardware/tg-lr-setup-guide/#activity-state) 状态变化以来经过的时间 [s] |
 
-### Frame Data Fields
+### 帧数据字段 {#frame-data-fields}
 
-| Size [B] | Encoding | Name | Description |
+| 大小 [B] | 编码 | 名称 | 描述 |
 | --- | --- | --- | --- |
-| 1 | u8 | <span id="mag-sw-cnt-u8"></span>mag_sw_cnt_u8 | LSB of internal magnet switch counter [mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt) |
-| 1/8 | bool | <span id="pending-evnt"></span>pending_evnt | indicates device has stored events |
-| 0 |  | <span id="event-list"></span>event-list | variable length list of: event time stamp, code and optional value |
-| 1 | u8 | <span id="temp-histo-epoch"></span>temp_histo_epoch | temperature histogram epoch number |
-| 10 | u8[10] | <span id="temp-histo-bin-10"></span>temp_histo_bin[10] | temperature histogram bin counter values |
-| 1 | u8 | <span id="humid-histo-epoch"></span>humid_histo_epoch | humidity histogram epoch number |
-| 10 | u8[10] | <span id="humid-histo-bin-10"></span>humid_histo_bin[10] | humidity histogram bin counter values |
-| 1 | i8 | <span id="orientation-x"></span>orientation_x | device orientation normal vector X axis |
-| 1 | i8 | <span id="orientation-y"></span>orientation_y | device orientation normal vector Y axis |
-| 1 | i8 | <span id="orientation-z"></span>orientation_z | device orientation normal vector Z axis |
-| 4 | u32 | <span id="mag-switch-ts"></span>mag_switch_ts | time stamp of last time magnetic switch state change |
-| 2 | u16 | <span id="impact-cnt-u16"></span>impact_cnt_u16 | impact event counter |
-| 2 | u16 | <span id="impact-cnt-x-u16"></span>impact_cnt_x_u16 | X axis impact event counter |
-| 2 | u16 | <span id="impact-cnt-y-u16"></span>impact_cnt_y_u16 | Y axis impact event counter |
-| 2 | u16 | <span id="impact-cnt-z-u16"></span>impact_cnt_z_u16 | Z axis impact event counter |
-| 4 | u32 | <span id="total-activity-s"></span>total_activity_s | total activity state time (level 1 + level 2) |
-| 4 | u32 | <span id="uptime-s"></span>uptime_s | device FW uptime |
+| 1 | u8 | <span id="mag-sw-cnt-u8"></span>mag_sw_cnt_u8 | 内部磁开关计数器 [mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt) 的 LSB |
+| 1/8 | bool | <span id="pending-evnt"></span>pending_evnt | 指示设备已存储事件 |
+| 0 |  | <span id="event-list"></span>event-list | 可变长度列表：事件时间戳、代码和可选值 |
+| 1 | u8 | <span id="temp-histo-epoch"></span>temp_histo_epoch | 温度直方图周期编号 |
+| 10 | u8[10] | <span id="temp-histo-bin-10"></span>temp_histo_bin[10] | 温度直方图分箱计数器值 |
+| 1 | u8 | <span id="humid-histo-epoch"></span>humid_histo_epoch | 湿度直方图周期编号 |
+| 10 | u8[10] | <span id="humid-histo-bin-10"></span>humid_histo_bin[10] | 湿度直方图分箱计数器值 |
+| 1 | i8 | <span id="orientation-x"></span>orientation_x | 设备朝向法向量的 X 轴分量 |
+| 1 | i8 | <span id="orientation-y"></span>orientation_y | 设备朝向法向量的 Y 轴分量 |
+| 1 | i8 | <span id="orientation-z"></span>orientation_z | 设备朝向法向量的 Z 轴分量 |
+| 4 | u32 | <span id="mag-switch-ts"></span>mag_switch_ts | 上次磁开关状态变化的时间戳 |
+| 2 | u16 | <span id="impact-cnt-u16"></span>impact_cnt_u16 | 冲击事件计数器 |
+| 2 | u16 | <span id="impact-cnt-x-u16"></span>impact_cnt_x_u16 | X 轴冲击事件计数器 |
+| 2 | u16 | <span id="impact-cnt-y-u16"></span>impact_cnt_y_u16 | Y 轴冲击事件计数器 |
+| 2 | u16 | <span id="impact-cnt-z-u16"></span>impact_cnt_z_u16 | Z 轴冲击事件计数器 |
+| 4 | u32 | <span id="total-activity-s"></span>total_activity_s | 活动状态总时间（级别 1 + 级别 2） |
+| 4 | u32 | <span id="uptime-s"></span>uptime_s | 设备 FW 运行时间 |
 | 2 | u16 | <span id="version-pid"></span>version_pid | TG-LR82:0x0000, TG-LR92:0x0001 |
-| 1 | u8 | <span id="version-maj"></span>version_maj | FW version major number |
-| 1 | u8 | <span id="version-min"></span>version_min | FW version minor number |
-| 1 | u8 | <span id="version-rev"></span>version_rev | FW version patch number |
-| 6 | u8[6] | <span id="version-hash-6"></span>version_hash[6] | FW version hash |
-| 11 | u8[11] | <span id="serial-number-11"></span>serial_number[11] | last 11 characters of device serial number |
-| 2 | u16 | <span id="cfg-app-crc"></span>cfg_app_crc | app & mag configuration group 16 bit checksum |
-| 2 | u16 | <span id="cfg-net-crc"></span>cfg_net_crc | net configuration group 16 bit checksum |
-| 2 | u16 | <span id="cfg-frames-crc"></span>cfg_frames_crc | frame configuration group 16 bit checksum |
-| 2 | u16 | <span id="cfg-data-crc"></span>cfg_data_crc | data configuration group 16 bit checksum |
-| 2 | u16 | <span id="cfg-rules-crc"></span>cfg_rules_crc | data rule configuration 16 bit checksum |
-| 1/8 | bool | <span id="content-final"></span>content-final | flag indicating last chunk of content |
-| 15/8 | u15 | <span id="content-offset"></span>content-offset | byte offset of content data |
-| 1 | u8 | <span id="content-len"></span>content-len | length of content |
-| 0 |  | <span id="content-binary-blob"></span>content-binary-blob | binary data of content chunk |
+| 1 | u8 | <span id="version-maj"></span>version_maj | FW 主版本号 |
+| 1 | u8 | <span id="version-min"></span>version_min | FW 次版本号 |
+| 1 | u8 | <span id="version-rev"></span>version_rev | FW 补丁号 |
+| 6 | u8[6] | <span id="version-hash-6"></span>version_hash[6] | FW 版本哈希 |
+| 11 | u8[11] | <span id="serial-number-11"></span>serial_number[11] | 设备序列号的最后 11 个字符 |
+| 2 | u16 | <span id="cfg-app-crc"></span>cfg_app_crc | app & mag 配置组的 16 位校验和 |
+| 2 | u16 | <span id="cfg-net-crc"></span>cfg_net_crc | net 配置组的 16 位校验和 |
+| 2 | u16 | <span id="cfg-frames-crc"></span>cfg_frames_crc | 帧配置组的 16 位校验和 |
+| 2 | u16 | <span id="cfg-data-crc"></span>cfg_data_crc | 数据配置组的 16 位校验和 |
+| 2 | u16 | <span id="cfg-rules-crc"></span>cfg_rules_crc | 数据规则配置的 16 位校验和 |
+| 1/8 | bool | <span id="content-final"></span>content-final | 指示内容最后一块的标志 |
+| 15/8 | u15 | <span id="content-offset"></span>content-offset | 内容数据的字节偏移 |
+| 1 | u8 | <span id="content-len"></span>content-len | 内容长度 |
+| 0 |  | <span id="content-binary-blob"></span>content-binary-blob | 内容块的二进制数据 |
 
 ### Example Configurations
 

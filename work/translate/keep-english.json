@@ -39,6 +39,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Audience LTE6 kit",
+   "original": "Audience LTE6 kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "BFD",
    "original": "BFD",
    "reason": "model-kept-proper-noun"
@@ -161,6 +166,61 @@
   {
    "key": "CMR-Client",
    "original": "CMR-Client",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau 5G",
+   "original": "Chateau 5G",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau 5G R16",
+   "original": "Chateau 5G R16",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau 5G R17 ax",
+   "original": "Chateau 5G R17 ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau 5G ax",
+   "original": "Chateau 5G ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau LTE12",
+   "original": "Chateau LTE12",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau LTE18 ax",
+   "original": "Chateau LTE18 ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau LTE6",
+   "original": "Chateau LTE6",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau LTE6 ax",
+   "original": "Chateau LTE6 ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau LTE6-US",
+   "original": "Chateau LTE6-US",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau LTE7",
+   "original": "Chateau LTE7",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Chateau LTE7 ax",
+   "original": "Chateau LTE7 ax",
    "reason": "model-kept-proper-noun"
   },
   {

@@ -6,7 +6,7 @@ captured_at: '2026-12-19T08:53:52.812Z'
 translated_at: "2026-12-19T19:58:53.778Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本指南可下载为 <a href="/assets/files/wap-lr2-kit-fa62f79311e938de232ecbc315ce427d.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -238,14 +238,14 @@ Down port：（通常为 1700）
 
 包装中包含设备随附的以下配件：
 
-- EU/US Switching Power Supply 24 V ⎓, 0.8 A, 19.2 W, 85.3 %, VI, cable:150 cm Hor CMC.
-- WAP desk bracket.
-- WAP outdoor case bracket AL, white.
-- POE Injector cable.
-- Cable (H4130-04PDB000R 3 mm 2x2P Housing) to (StripJacket 5 cm+WireEnd Strip/Tin 1 cm) 24 AWG.
-- Hose Clamp, 35-70 mm, W4.
-- K-52 fastening set.
-- WAP-drill-template, paper brochure.
+- EU/US 开关电源 24 V ⎓，0.8 A，19.2 W，85.3 %，VI，线缆：150 cm Hor CMC。
+- WAP 桌面支架。
+- WAP 户外外壳支架 AL，白色。
+- PoE 注入器线缆。
+- 线缆（H4130-04PDB000R 3 mm 2x2P Housing）至（StripJacket 5 cm+WireEnd Strip/Tin 1 cm）24 AWG。
+- 软管卡箍，35-70 mm，W4。
+- K-52 紧固套件。
+- WAP-drill-template，纸质宣传册。
 
 ## 操作系统支持 {#operating-system-support}
 
@@ -314,4 +314,4 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBwAPR-2nD&R11e-LR2 符合�
 | --- | --- | --- |
 | **LR** | 2403-2479 MHz / 20 dBm | |
 
-This MikroTik device meets Maximum transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen Sendeleistung Grenzwerte gemäß ETSI-Vorschriften. Weitere Informationen finden Sie oben in der Konformitätserklärung / Cet appareil MikroTik respecte les limites de puissance de transmission maximale conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti di potenza massima di trasmissione in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los valores límite de potencia máxima de transmisión de acuerdo con la normativa ETSI. Para obtener información más detallada, consulte la Declaración de conformidad anterior / Это устройство MikroTik соответствует предельным значениям максимальной мощности передачи в соответствии с правилами ETSI. Для получения более подробной информации см. Декларацию соответствия выше.
+本 MikroTik 设备符合 ETSI 法规规定的最大发射功率限值。详情请参阅上文的符合性声明 / Dieses MikroTik-Gerät erfüllt die maximalen Sendeleistung Grenzwerte gemäß ETSI-Vorschriften. Weitere Informationen finden Sie oben in der Konformitätserklärung / Cet appareil MikroTik respecte les limites de puissance de transmission maximale conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti di potenza massima di trasmissione in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los valores límite de potencia máxima de transmisión de acuerdo con la normativa ETSI. Para obtener información más detallada, consulte la Declaración de conformidad anterior / Это устройство MikroTik соответствует предельным значениям максимальной мощности передачи в соответствии с правилами ETSI. Для получения более подробной информации см. Декларацию соответствия выше.

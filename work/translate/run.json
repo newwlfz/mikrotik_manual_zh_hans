@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T19:58:54.810Z",
- "finished_at": "2026-12-19T20:25:21.400Z",
+ "started_at": "2026-12-19T20:27:23.609Z",
+ "finished_at": "2026-12-19T20:55:08.609Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 908,
- "translated_blocks": 384,
- "translated_titles": 13,
+ "translated": 892,
+ "translated_blocks": 341,
+ "translated_titles": 14,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 384,
- "tm_reused": 524,
- "pages": 26,
+ "llm_translated": 341,
+ "tm_reused": 551,
+ "pages": 23,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -21,43 +21,23 @@
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   },
   {
-   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
-   "reason": "structure",
-   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
-  },
-  {
    "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
    "reason": "structure",
    "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
+   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
+   "reason": "structure",
+   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
+  },
+  {
    "file": "hardware/indoor-wireless/hap-ax-3.md",
    "reason": "length_ratio",
    "sample": "(EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d"
-  },
-  {
-   "file": "hardware/iot-products/wap-lr2-kit.md",
-   "reason": "meta_reply",
-   "sample": "- EU/US Switching Power Supply 24 V ⎓, 0.8 A, 19.2 W, 85.3 %, VI, cable:150 cm H"
-  },
-  {
-   "file": "hardware/iot-products/wap-lr2-kit.md",
-   "reason": "not_translated",
-   "sample": "This MikroTik device meets Maximum transmit power limits per ETSI regulations. F"
-  },
-  {
-   "file": "hardware/lte-products/atlgm-and-eg18-ea.md",
-   "reason": "not_translated",
-   "sample": "This MikroTik device meets Maximum TX power limits per ETSI regulations. For mor"
-  },
-  {
-   "file": "hardware/lte-products/audience-lte6-kit.md",
-   "reason": "not_translated",
-   "sample": "This MikroTik device meets Maximum WLAN and LTE transmit power limits per ETSI r"
   }
  ],
  "policy_bilingual": {
-  "etsi-compliance": 3
+  "etsi-compliance": 6
  },
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -68,9 +48,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4390,
+  "unchanged": 4403,
   "baselined": 0,
-  "created": 425,
+  "created": 412,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -177,12 +157,12 @@
   ]
  },
  "pending": {
-  "blocks": 7046,
-  "titles": 270,
+  "blocks": 6350,
+  "titles": 258,
   "labels": 2,
   "descriptions": 2,
-  "pages": 290,
-  "units": 7320,
+  "pages": 276,
+  "units": 6612,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -203,8 +183,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 5485,
-    "titles": 126,
+    "blocks": 4789,
+    "titles": 114,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -295,119 +275,7 @@
    {
     "section": "hardware",
     "path": "iot-products/tg-lr-setup-guide.md",
-    "blocks": 185,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/wap-lr2-kit.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/atlgm-and-eg18-ea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/audience-lte6-kit.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-5g-ax.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-5g-r16.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-5g-r17-ax.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-5g.md",
-    "blocks": 68,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte12.md",
-    "blocks": 65,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte18-ax.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte6-ax.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte6-us.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte6.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte7-ax.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/chateau-lte7.md",
-    "blocks": 47,
+    "blocks": 61,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -415,7 +283,7 @@
    {
     "section": "hardware",
     "path": "lte-products/hap-ac3-lte6-kit.md",
-    "blocks": 69,
+    "blocks": 27,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -423,7 +291,7 @@
    {
     "section": "hardware",
     "path": "lte-products/intercell.md",
-    "blocks": 74,
+    "blocks": 23,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2553,9 +2421,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 293821,
-  "completion": 247616,
-  "calls": 240
+  "prompt": 253896,
+  "completion": 213303,
+  "calls": 202
  },
  "model": "deepseek-v4.1-flash",
  "error": null

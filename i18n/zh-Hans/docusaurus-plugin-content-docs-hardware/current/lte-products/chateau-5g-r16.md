@@ -3,7 +3,7 @@ title: "Chateau 5G R16"
 slug: /chateau-5g-r16
 source: https://manual.mikrotik.com/hardware/chateau-5g-r16
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:58:53.778Z"
+translated_at: "2026-12-19T20:27:22.131Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -188,12 +188,12 @@ NetinstallWhen执行 Netinstall 时，确保 ROS 文件和 Netinstall 软件均�
 
 包装中包含设备随附的以下配件：
 
-- ADAPT1_ EU/US Switching Power Supply 24V, 1.2A.
-- CAB3_ CAT5E UTP Flat Cable, 8P8C, AWG32, 1.5m.
-There is no SMA connectors or antennas for this device.
+- ADAPT1_ 欧盟/美国开关电源 24V，1.2A。
+- CAB3_ CAT5E UTP 扁平网线，8P8C，AWG32，1.5 m。
+该设备不含 SMA 接头或天线。
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-To avoid pollution of the environment, separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉所在地区将设备妥善运输至指定处置场所的相关流程。
