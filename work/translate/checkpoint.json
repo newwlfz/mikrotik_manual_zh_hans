@@ -1,71 +1,65 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T104341Z-df4b70",
- "started_at": "2026-12-19T10:43:41.371Z",
- "started_ms": 1797677021371,
+ "run_id": "20261219T111246Z-82208b",
+ "started_at": "2026-12-19T11:12:46.660Z",
+ "started_ms": 1797678766660,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797678521371,
- "deadline": "2026-12-19T11:08:41.371Z",
+ "deadline_ms": 1797680266660,
+ "deadline": "2026-12-19T11:37:46.660Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T11:07:41.372Z",
- "stopped_ms": 1797678461372,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-19T11:36:46.660Z",
+ "stopped_ms": 1797680206660,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs",
-  "file_rel": "system-information-and-utilities/ups.md",
-  "page_index": 31
+  "file_rel": "user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
+  "page_index": 25
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/storage/nvme-over-tcp.md",
-  "docs/storage/self-encrypting-drives.md",
-  "docs/storage/raid.md",
   "docs/management-tools/console.md",
-  "docs/storage/tmpfs.md",
-  "docs/storage/sshfs.md",
-  "docs/storage.md",
-  "docs/management-tools/cmr.md",
-  "docs/system-information-and-utilities/clock.md",
-  "docs/system-information-and-utilities/fetch.md",
-  "docs/storage/smb.md",
-  "docs/system-information-and-utilities/e-mail.md",
-  "docs/system-information-and-utilities/files.md",
-  "docs/system-information-and-utilities/identity.md",
-  "docs/system-information-and-utilities/note.md",
-  "docs/system-information-and-utilities/ntp.md",
-  "docs/system-information-and-utilities/ip-packing.md",
-  "docs/system-information-and-utilities/partitions.md",
-  "docs/system-information-and-utilities/scheduler.md",
-  "docs/system-information-and-utilities/services.md",
-  "docs/system-information-and-utilities/neighbor-discovery.md",
-  "docs/system-information-and-utilities/tftp.md",
-  "docs/system-information-and-utilities/wake-on-lan.md",
-  "docs/system-information-and-utilities/device-mode.md",
-  "docs/system-information-and-utilities.md",
+  "docs/system-information-and-utilities/ups.md",
+  "docs/user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md",
   "docs/system-information-and-utilities/precision-time-protocol.md",
-  "docs/system-information-and-utilities/ups.md"
+  "docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
+  "docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng.md",
+  "docs/user-guides/routing-and-networking-protocols/mpls/ldp.md",
+  "docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md",
+  "docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol.md",
+  "docs/user-guides/routing-and-networking-protocols/mpls/vpls.md",
+  "docs/user-guides/routing-and-networking-protocols/mpls.md",
+  "docs/user-guides/routing-and-networking-protocols/multicast.md",
+  "docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy.md",
+  "docs/user-guides/routing-and-networking-protocols/policy-routing.md",
+  "docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md",
+  "docs/user-guides/routing-and-networking-protocols/multicast/pim-sm.md",
+  "docs/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md",
+  "docs/user-guides/routing-and-networking-protocols/routing-decision.md",
+  "docs/user-guides/routing-and-networking-protocols/unicast/bfd.md",
+  "docs/user-guides/routing-and-networking-protocols/unicast/bgp/faq.md",
+  "docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering.md"
  ],
- "completed_pages": 31,
+ "completed_pages": 25,
  "pending": {
-  "blocks": 17513,
-  "titles": 475,
+  "blocks": 16900,
+  "titles": 466,
   "labels": 2,
-  "descriptions": 107,
-  "pages": 528,
-  "units": 18097,
+  "descriptions": 91,
+  "pages": 512,
+  "units": 17459,
   "bySection": {
    "docs": {
-    "blocks": 3942,
-    "titles": 71,
+    "blocks": 3329,
+    "titles": 62,
     "sidebar_labels": 0,
-    "descriptions": 105
+    "descriptions": 89
    },
    "docs-7.25": {
     "blocks": 99,
@@ -123,128 +117,8 @@
    },
    {
     "section": "docs",
-    "path": "system-information-and-utilities/precision-time-protocol.md",
-    "blocks": 53,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/ups.md",
-    "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls/ldp.md",
-    "blocks": 66,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls/traffic-eng.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls/vpls.md",
-    "blocks": 26,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/multicast/group-management-protocol.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/multicast/igmp-proxy.md",
-    "blocks": 26,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/multicast/pim-sm.md",
-    "blocks": 42,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/multicast.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/policy-routing.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
-    "blocks": 89,
+    "blocks": 47,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -252,15 +126,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
-    "blocks": 84,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md",
-    "blocks": 27,
+    "blocks": 26,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -268,7 +134,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/bfd.md",
-    "blocks": 49,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -276,7 +142,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/bgp/faq.md",
-    "blocks": 17,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -4334,26 +4200,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1530,
-  "shard_entries": 44372,
-  "merged_entries": 43940
+  "shard_files": 1536,
+  "shard_entries": 44990,
+  "merged_entries": 44554
  },
  "counts": {
-  "translated": 777,
-  "llm_translated": 137,
-  "tm_reused": 640,
-  "titles": 17,
+  "translated": 809,
+  "llm_translated": 551,
+  "tm_reused": 258,
+  "titles": 11,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T101507Z-05f218",
+  "run_id": "20261219T104341Z-df4b70",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T10:15:07.100Z",
-  "finished_at": "2026-12-19T10:39:14.408Z",
+  "started_at": "2026-12-19T10:43:41.371Z",
+  "finished_at": "2026-12-19T11:07:41.372Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 503,
-  "tm_merged_entries": 43378
+  "translated": 777,
+  "tm_merged_entries": 43940
  }
 }

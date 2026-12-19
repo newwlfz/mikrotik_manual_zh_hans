@@ -11,7 +11,7 @@ tags:
   - 'terminal'
 source: https://manual.mikrotik.com/docs/management-tools/console
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
+translated_at: "2026-12-19T11:12:45.709Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

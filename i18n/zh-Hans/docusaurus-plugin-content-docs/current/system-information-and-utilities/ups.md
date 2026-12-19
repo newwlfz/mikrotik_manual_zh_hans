@@ -2,12 +2,12 @@
 sidebar_key: "system-information-and-utilities/ups"
 sidebar_position: 16
 title: "UPS"
-description: 'UPS monitor feature for APC UPS units supports serial/USB connections, enabling graceful power outage handling with hibernate and safe reboot capabilities. It monitors battery status, runs tests, logs power changes, and requires manual installation via ups.npk package.'
+description: "APC UPS 设备的 UPS 监控功能支持串口/USB 连接，可通过休眠和安全重启从容处理断电。该功能监控电池状态、运行测试、记录电源变化，并需通过 ups.npk 软件包手动安装。"
 tags:
   - 'ups'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/ups
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
+translated_at: "2026-12-19T11:12:45.709Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -125,7 +125,7 @@ Flags: X - disabled, I - invalid
 
 **Command:**  `/system/ups/self-test <id>`
 
-Starts a battery self test. During the test the UPS runs on its battery while utility power remains connected.
+启动电池自检。测试期间，UPS 依靠电池运行，同时市电保持连接。
 
 | Argument | Description |
 | :-- | :-- |
@@ -135,46 +135,46 @@ Starts a battery self test. During the test the UPS runs on its battery while ut
 /system/ups/self-test ups hid-test-type=quick
 ```
 
-The result is reported by the `hid-self-test` property in `/system/ups/monitor`, which changes from `no-test-initiated` to `done-and-passed` when the test completes.
+结果由 `/system/ups/monitor` 中的 `hid-self-test` 属性报告；测试完成时，该属性会从 `no-test-initiated` 变为 `done-and-passed`。
 
-## Beep
+## 蜂鸣 {#beep}
 
 **Command:**  `/system/ups/beep <id>`
 
-Makes the UPS sound its beeper.
+使 UPS 发出蜂鸣声。
 
 ```ros
 /system/ups/beep ups
 ```
 
-## Monitoring
+## 监控 {#monitoring}
 
 **Command:**  `/system/ups/monitor <id>`
 
 | Property | Description |
 | :-- | :-- |
-| **battery-charge** () | the UPS's remaining battery capacity as a percent of the fully charged condition |
-| **battery-voltage** () | the UPS's present battery voltage. The typical accuracy of this measurement is ±5% of the maximum value (depending on the UPS's nominal battery voltage) |
-| **frequency** () | when operating on-line, the UPS's internal operating frequency is synchronized to the line within variations of 3 Hz of the nominal 50 or 60 Hz. The typical accuracy of this measurement is ±1% of the full scale value of 63 Hz |
-| **hid-self-test** (*string*) | only shown when the UPS reports this status |
-| **line-voltage** () | the in-line utility power voltage |
-| **load** () | the UPS's output load as a percentage of full rated load in Watts. The typical accuracy of this measurement is ±3% of the maximum of 105% |
-| **low-battery** (*yes \| no*) | only shown when the UPS reports this status |
-| **on-battery** (*yes \| no*) | Whether the UPS battery is supplying power |
-| **on-line** (*yes \| no*) | whether power is being provided by the external utility (power company) |
-| **output-voltage** () | the UPS's output voltage |
-| **overload** (*yes \| no*) | only shown when the UPS reports this status |
-| **replace-battery** (*yes \| no*) | only shown when the UPS reports this status |
-| **rtc-running** (*yes \| no*) | only shown when the UPS reports this status |
-| **runtime-left** (*time*) | the UPS's estimated remaining run time in minutes. You can query the UPS when it is operating in the on-line, bypass, or on-battery modes of operation. The UPS's remaining run time reply is based on available battery capacity and output load |
-| **smart-boost** (*yes \| no*) | only shown when the UPS reports this status |
-| **smart-trim** (*yes \| no*) | only shown when the UPS reports this status |
+| **battery-charge** () | UPS 剩余电池容量占满电状态的百分比 |
+| **battery-voltage** () | UPS 当前电池电压。该测量值的典型精度为最大值的 ±5%（取决于 UPS 的标称电池电压） |
+| **frequency** () | 在线运行时，UPS 内部工作频率与电网同步，偏差在标称 50 Hz 或 60 Hz 的 3 Hz 范围内。该测量值的典型精度为满量程值 63 Hz 的 ±1% |
+| **hid-self-test** (*string*) | 仅在 UPS 报告此状态时显示 |
+| **line-voltage** () | 市电输入电压 |
+| **load** () | UPS 输出负载占额定满载功率（单位为瓦特）的百分比。该测量值的典型精度为最大值 105% 的 ±3% |
+| **low-battery** (*yes \| no*) | 仅在 UPS 报告此状态时显示 |
+| **on-battery** (*yes \| no*) | UPS 电池是否正在供电 |
+| **on-line** (*yes \| no*) | 是否由外部市电（电力公司）供电 |
+| **output-voltage** () | UPS 输出电压 |
+| **overload** (*yes \| no*) | 仅在 UPS 报告此状态时显示 |
+| **replace-battery** (*yes \| no*) | 仅在 UPS 报告此状态时显示 |
+| **rtc-running** (*yes \| no*) | 仅在 UPS 报告此状态时显示 |
+| **runtime-left** (*time*) | UPS 预计剩余运行时间，单位为分钟。可在 UPS 处于在线、旁路或电池供电模式时查询该信息。UPS 的剩余运行时间回复基于可用电池容量和输出负载 |
+| **smart-boost** (*yes \| no*) | 仅在 UPS 报告此状态时显示 |
+| **smart-trim** (*yes \| no*) | 仅在 UPS 报告此状态时显示 |
 | **temperature** () | |
-| **transfer-cause** (*string*) | the reason for the most recent transfer to on-battery operation (only shown when the unit is on-battery) |
+| **transfer-cause** (*string*) | 最近一次切换到电池供电模式的原因（仅当设备处于电池供电模式时显示） |
 
-### Example {#example-1}
+### 示例 {#example-1}
 
-When running on utility power:
+使用市电供电时：
 
 ```ros
 [admin@MikroTik] /system/ups> monitor 0
@@ -199,7 +199,7 @@ When running on utility power:
 
 ```
 
-When running on battery:
+使用电池供电时：
 
 ```ros
 [admin@MikroTik] /system/ups> monitor 0
@@ -228,36 +228,36 @@ When running on battery:
 
 ## SNMP
 
-UPS state is exported over SNMP as UPS-MIB (`1.3.6.1.2.1.33`, defined in RFC 1628) when the `ups` package is installed and a UPS entry is configured. Enable the agent with `/snmp/set enabled=yes` and grant read access with `/snmp/community`.
+当安装 `ups` 软件包并配置了 UPS 条目后，UPS 状态会通过 SNMP 以 UPS-MIB（`1.3.6.1.2.1.33`，定义于 RFC 1628）导出。使用 `/snmp/set enabled=yes` 启用代理，并通过 `/snmp/community` 授予读取权限。
 
-Exported objects:
+导出的对象：
 
-| OID | Object | Description |
+| OID | 对象 | 说明 |
 | :-- | :-- | :-- |
-| `.1.3.6.1.2.1.33.1.1.1.0` | upsIdentManufacturer | manufacturer, read from the UPS |
-| `.1.3.6.1.2.1.33.1.1.2.0` | upsIdentModel | model and firmware string |
-| `.1.3.6.1.2.1.33.1.1.3.0` | upsIdentUPSSoftwareVersion | UPS firmware version |
-| `.1.3.6.1.2.1.33.1.2.1.0` | upsBatteryStatus | 2 - batteryNormal, 3 - batteryLow |
-| `.1.3.6.1.2.1.33.1.2.2.0` | upsSecondsOnBattery | seconds since the last transfer to battery, 0 while on line |
-| `.1.3.6.1.2.1.33.1.2.3.0` | upsEstimatedMinutesRemaining | estimated remaining runtime, minutes |
-| `.1.3.6.1.2.1.33.1.2.4.0` | upsEstimatedChargeRemaining | remaining battery charge, percent |
-| `.1.3.6.1.2.1.33.1.2.5.0` | upsBatteryVoltage | battery voltage, 0.1 V |
-| `.1.3.6.1.2.1.33.1.3.2.0` | upsInputLineBads | number of times the input line was bad |
-| `.1.3.6.1.2.1.33.1.3.3.1.3.x` | upsInputVoltage | input voltage, per input line |
-| `.1.3.6.1.2.1.33.1.4.1.0` | upsOutputSource | 3 - normal, 5 - battery |
-| `.1.3.6.1.2.1.33.1.4.3.0` | upsOutputNumLines | number of output lines |
-| `.1.3.6.1.2.1.33.1.4.4.1.5.x` | upsOutputPercentLoad | output load, per line, percent |
-| `.1.3.6.1.2.1.33.1.6.1.0` | upsAlarmsPresent | number of active alarms |
+| `.1.3.6.1.2.1.33.1.1.1.0` | upsIdentManufacturer | 制造商，从 UPS 读取 |
+| `.1.3.6.1.2.1.33.1.1.2.0` | upsIdentModel | 型号和固件字符串 |
+| `.1.3.6.1.2.1.33.1.1.3.0` | upsIdentUPSSoftwareVersion | UPS 固件版本 |
+| `.1.3.6.1.2.1.33.1.2.1.0` | upsBatteryStatus | 2 - batteryNormal，3 - batteryLow |
+| `.1.3.6.1.2.1.33.1.2.2.0` | upsSecondsOnBattery | 自上次切换到电池供电以来的秒数，在线供电时为 0 |
+| `.1.3.6.1.2.1.33.1.2.3.0` | upsEstimatedMinutesRemaining | 预计剩余运行时间，分钟 |
+| `.1.3.6.1.2.1.33.1.2.4.0` | upsEstimatedChargeRemaining | 剩余电池电量，百分比 |
+| `.1.3.6.1.2.1.33.1.2.5.0` | upsBatteryVoltage | 电池电压，0.1 V |
+| `.1.3.6.1.2.1.33.1.3.2.0` | upsInputLineBads | 输入线路异常的累计次数 |
+| `.1.3.6.1.2.1.33.1.3.3.1.3.x` | upsInputVoltage | 输入电压，按输入线路分别给出 |
+| `.1.3.6.1.2.1.33.1.4.1.0` | upsOutputSource | 3 - normal，5 - battery |
+| `.1.3.6.1.2.1.33.1.4.3.0` | upsOutputNumLines | 输出线路数量 |
+| `.1.3.6.1.2.1.33.1.4.4.1.5.x` | upsOutputPercentLoad | 输出负载，按线路分别给出，百分比 |
+| `.1.3.6.1.2.1.33.1.6.1.0` | upsAlarmsPresent | 活动告警数量 |
 
-The full list of OIDs for a configured UPS, including the per-line table indexes, is shown by:
+已配置 UPS 的完整 OID 列表（包括每线路表索引）可通过以下命令查看：
 
 ```ros
 /system/ups/print oid
 ```
 
-`upsOutputSource` tells an RFC 1628 client whether the UPS is running on utility power or on battery. NUT's `snmp-ups` driver with `mibs=ietf` takes the `OL`/`OB` status from this object, which is what NAS systems such as Synology and TrueNAS use.
+`upsOutputSource` 告知 RFC 1628 客户端 UPS 当前使用的是市电还是电池供电。NUT 的 `snmp-ups` 驱动程序在 `mibs=ietf` 时从该对象中获取 `OL`/`OB` 状态，Synology 和 TrueNAS 等 NAS 系统正是以此作为判断依据。
 
-### Example {#example-2}
+### 示例 {#example-2}
 
 ```bash
 snmpwalk -v2c -c public 192.0.2.1 1.3.6.1.2.1.33
@@ -275,16 +275,16 @@ SNMPv2-SMI::mib-2.33.1.4.1.0 = INTEGER: 3
 ```
 
 :::info
-**Note:** The configuration and control groups of RFC 1628 are not exported, and the alarm table is not populated, so `upsAlarmsPresent` always reports 0. Clients that use only the battery and output objects, such as NUT `snmp-ups`, are not affected.
+**注意：** RFC 1628 的配置组和控制组不会被导出，告警表也不会填充数据，因此 `upsAlarmsPresent` 始终报告为 0。仅使用电池和输出对象的客户端（例如 NUT `snmp-ups`）不受影响。
 :::
 
 ## Logging
 
-AC power changes are logged to the `ups` topic, once per transition:
+交流电源变化会记录到 `ups` 主题，每次状态转变记录一次：
 
 ```text
 ups,info USB UPS AC power off
 ups,info USB UPS AC power on
 ```
 
-A transfer to battery caused by a battery self test does not produce these messages, because utility power is still present during the test.
+由电池自检引起的切换到电池供电不会产生这些消息，因为测试期间市电仍然存在。

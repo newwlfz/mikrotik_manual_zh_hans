@@ -107,6 +107,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Control word",
+   "original": "Control word",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "DHCP",
    "original": "DHCP",
    "reason": "model-kept-proper-noun"

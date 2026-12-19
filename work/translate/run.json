@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T10:43:41.371Z",
- "finished_at": "2026-12-19T11:10:49.122Z",
+ "started_at": "2026-12-19T11:12:46.660Z",
+ "finished_at": "2026-12-19T11:39:21.248Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 777,
- "translated_blocks": 137,
- "translated_titles": 17,
+ "translated": 809,
+ "translated_blocks": 551,
+ "translated_titles": 11,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 137,
- "tm_reused": 640,
- "pages": 31,
+ "llm_translated": 551,
+ "tm_reused": 258,
+ "pages": 25,
  "block_errors": [
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
@@ -41,15 +41,15 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4133,
+  "unchanged": 4158,
   "baselined": 0,
-  "created": 679,
+  "created": 656,
   "preserved": 0,
-  "stale": 97,
-  "rebuilt": 2,
+  "stale": 95,
+  "rebuilt": 0,
   "blocked": 95,
   "dirty": true,
-  "tmHits": 2,
+  "tmHits": 0,
   "reusedOverlay": 0,
   "pendingBlocks": 0,
   "blocked_pages": [
@@ -151,18 +151,18 @@
   ]
  },
  "pending": {
-  "blocks": 17513,
-  "titles": 475,
+  "blocks": 16900,
+  "titles": 466,
   "labels": 2,
-  "descriptions": 107,
-  "pages": 528,
-  "units": 18097,
+  "descriptions": 91,
+  "pages": 512,
+  "units": 17459,
   "bySection": {
    "docs": {
-    "blocks": 3942,
-    "titles": 71,
+    "blocks": 3329,
+    "titles": 62,
     "sidebar_labels": 0,
-    "descriptions": 105
+    "descriptions": 89
    },
    "docs-7.25": {
     "blocks": 99,
@@ -220,128 +220,8 @@
    },
    {
     "section": "docs",
-    "path": "system-information-and-utilities/precision-time-protocol.md",
-    "blocks": 53,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/ups.md",
-    "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls/exp-bit-and-mpls-queuing.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls/ldp.md",
-    "blocks": 66,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls/traffic-eng.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls/vpls/control-word.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls/vpls.md",
-    "blocks": 26,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/mpls.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/multicast/group-management-protocol.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/multicast/igmp-proxy.md",
-    "blocks": 26,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/multicast/pim-sm.md",
-    "blocks": 42,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/multicast.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/policy-routing.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
-    "blocks": 89,
+    "blocks": 47,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -349,15 +229,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
-    "blocks": 84,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md",
-    "blocks": 27,
+    "blocks": 26,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -365,7 +237,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/bfd.md",
-    "blocks": 49,
+    "blocks": 13,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -373,7 +245,7 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/bgp/faq.md",
-    "blocks": 17,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -4431,9 +4303,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 148145,
-  "completion": 96534,
-  "calls": 80
+  "prompt": 358083,
+  "completion": 305213,
+  "calls": 206
  },
  "model": "deepseek-v4.1-flash",
  "error": null

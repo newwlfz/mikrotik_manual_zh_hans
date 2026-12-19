@@ -2,14 +2,14 @@
 sidebar_key: "system-information-and-utilities/precision-time-protocol"
 sidebar_position: 12
 title: "Precision Time Protocol"
-description: 'Precision Time Protocol (PTP, IEEE 1588-2008) clock synchronization on RouterOS: supported hardware, profiles (802.1AS, AES67, G.8275.1, SMPTE 2059), ports, hardware timestamping and synchronization monitoring.'
+description: "RouterOS 上的 Precision Time Protocol（PTP，IEEE 1588-2008）时钟同步：支持的硬件、配置文件（802.1AS、AES67、G.8275.1、SMPTE 2059）、端口、硬件时间戳和同步监控。"
 tags:
   - 'ptp'
   - 'precision-time-protocol'
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
+translated_at: "2026-12-19T11:12:45.709Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -113,36 +113,36 @@ offset          = (t2 - t1) - mean path delay
 
 配置分为两步：在 [`/system/ptp`](/docs/cli-reference/system/ptp) 中创建 PTP 配置文件，然后在 [`/system/ptp/port`](/docs/cli-reference/system/ptp/port) 中分配参与该配置文件的端口。
 
-Create a profile instance (this example uses the 802.1AS profile):
+创建配置文件实例（此示例使用 802.1AS 配置文件）：
 
 ```ros
 /system/ptp/add name=ptp1 profile=802.1as
 ```
 
-PTP only syncs when all clocks in the chain run the same profile, so make the profile (and with it the domain, transport and delay mode) match your grandmaster and the rest of the PTP network.
+仅当链路中的所有时钟运行同一配置文件时，PTP 才能同步，因此请使该配置文件（以及随附的域、传输和延迟模式）与主时钟及 PTP 网络中的其余设备相匹配。
 
 | Profile | `profile=` | Use |
 | :-- | :-- | :-- |
-| Default | `default` | General-purpose IEEE 1588 synchronization, when no industry profile is required. |
-| 802.1AS | `802.1as` | Time-sensitive audio, video and control traffic in Ethernet networks (AVB, TSN). |
-| AES67 | `aes67` | Professional audio over IP, including low-latency live sound. |
-| G.8275.1 | `g8275.1` | Telecom phase/time and frequency synchronization where every node on the path is a PTP clock (boundary or transparent clock), with no PTP-unaware switches. |
-| SMPTE 2059 | `smpte-2059` | Synchronization of audio and video equipment in professional broadcast. |
+| Default | `default` | 通用 IEEE 1588 同步，适用于不需要行业配置文件的情况。 |
+| 802.1AS | `802.1as` | 以太网中时间敏感的音频、视频和控制流量（AVB、TSN）。 |
+| AES67 | `aes67` | 基于 IP 的专业音频，包括低延迟现场扩声。 |
+| G.8275.1 | `g8275.1` | 电信相位/时间和频率同步，要求路径上的每个节点都是 PTP 时钟（边界时钟或透明时钟），且没有不支持 PTP 的交换机。 |
+| SMPTE 2059 | `smpte-2059` | 专业广播中音频和视频设备的同步。 |
 
-Choose the profile your grandmaster and the other devices in the PTP network use. The values each profile presets are listed in [technical details](/docs/system-information-and-utilities/precision-time-protocol#technical-details).
+选择主时钟和 PTP 网络中其他设备使用的配置文件。各配置文件预设的值列于[技术细节](/docs/system-information-and-utilities/precision-time-protocol#technical-details)。
 
-Profile parameters left at `auto` take the values their profile defines (for example 802.1AS sets `priority1=246`, `priority2=248`, transport on layer 2 and P2P delay measurement — the per-profile presets are listed in the CLI reference rows).
+保留为 `auto` 的配置文件参数会采用其配置文件定义的值（例如，802.1AS 会设置 `priority1=246`、`priority2=248`，传输模式为第 2 层，并采用 P2P 延迟测量——各配置文件的预设值列在 CLI 参考表中）。
 
-`delay-mode` selects how the path delay is measured: `e2e` (end-to-end request-response between the slave and the master) or `p2p` (peer delay measured between neighboring ports). 802.1AS uses P2P delay measurement, the other profiles E2E. See [delay mechanisms](/docs/system-information-and-utilities/precision-time-protocol#delay-mechanisms-e2e-and-p2p).
+`delay-mode` 用于选择路径延迟的测量方式：`e2e`（从时钟与主时钟之间的端到端请求-响应）或 `p2p`（在相邻端口之间测量的对等延迟）。802.1AS 使用 P2P 延迟测量，其他配置文件使用 E2E。详情请参阅[延迟机制](/docs/system-information-and-utilities/precision-time-protocol#delay-mechanisms-e2e-and-p2p)。
 
-Some profiles restrict the values you can set, and RouterOS refuses a change that breaks the restriction:
+某些配置文件会限制可设置的值，RouterOS 会拒绝违反该限制的更改：
 
 :::note
-With the `g8275.1` profile, `priority1` must be `auto`, `domain` must be 24-43 or `auto`, and transport must be a Layer 2 mode.
+使用 `g8275.1` 配置文件时，`priority1` 必须为 `auto`，`domain` 必须为 24-43 或 `auto`，且传输必须为第 2 层模式。
 
-With the `802.1as` profile, `delay-mode` and `transport` must be `auto`.
+使用 `802.1as` 配置文件时，`delay-mode` 和 `transport` 必须为 `auto`。
 
-`priority2` is accepted on every profile.
+所有配置文件均接受 `priority2`。
 :::
 
 ```ros
@@ -151,7 +151,7 @@ With the `802.1as` profile, `delay-mode` and `transport` must be `auto`.
  0   name="ptp1" priority1=auto priority2=auto delay-mode=auto transport=auto profile=802.1as domain=auto
 ```
 
-Then assign the ports of the profile. Here sfp28-12 is connected to the grandmaster clock, while sfp28-1 and sfp28-2 connect to an ordinary clock (slave):
+然后分配配置文件的端口。此处 sfp28-12 连接至 grandmaster clock，而 sfp28-1 和 sfp28-2 连接至普通时钟（slave）：
 
 ```ros
 /system/ptp/port/add interface=sfp28-1 ptp=ptp1
@@ -159,13 +159,13 @@ Then assign the ports of the profile. Here sfp28-12 is connected to the grandmas
 /system/ptp/port/add interface=sfp28-12 ptp=ptp1
 ```
 
-`ptp-mode` in [`/system/ptp`](/docs/cli-reference/system/ptp) selects between ordinary-clock and transparent-clock behaviour. A port can be disabled and enabled in place with `/system/ptp/port/disable` and `/system/ptp/port/enable`. A disabled port shows the `X` flag in `/system/ptp/port/print`.
+[`/system/ptp`](/docs/cli-reference/system/ptp) 中的 `ptp-mode` 用于在 ordinary-clock 和 transparent-clock 行为之间选择。可使用 `/system/ptp/port/disable` 和 `/system/ptp/port/enable` 原地禁用和启用端口。已禁用的端口在 `/system/ptp/port/print` 中显示 `X` 标志。
 
-### Port intervals
+### 端口间隔 {#port-intervals}
 
-The timing of PTP messages on a port is set with the four interval properties in [`/system/ptp/port`](/docs/cli-reference/system/ptp/port): [`announce-interval`](/docs/cli-reference/system/ptp/port#announce-interval), [`sync-interval`](/docs/cli-reference/system/ptp/port#sync-interval), [`delay-interval`](/docs/cli-reference/system/ptp/port#delay-interval) and [`pdelay-interval`](/docs/cli-reference/system/ptp/port#pdelay-interval). Each takes log2 of the interval in seconds, from -6 (1/64 s, 64 messages per second) to 1 (2 s), or `default`, which uses the value the profile defines. Shorter intervals send more messages, which can improve the offset and reduce jitter at the cost of more network traffic.
+端口上 PTP 消息的时序由 [`/system/ptp/port`](/docs/cli-reference/system/ptp/port) 中的四个间隔属性设置：[`announce-interval`](/docs/cli-reference/system/ptp/port#announce-interval)、[`sync-interval`](/docs/cli-reference/system/ptp/port#sync-interval)、[`delay-interval`](/docs/cli-reference/system/ptp/port#delay-interval) 和 [`pdelay-interval`](/docs/cli-reference/system/ptp/port#pdelay-interval)。每个属性取间隔秒数的 log2 值，范围为 -6（1/64 s，每秒 64 条消息）到 1（2 s），或取 `default`（使用配置文件定义的值）。较短的间隔会发送更多消息，可改善 offset 并降低 jitter，但代价是网络流量增加。
 
-Default message rates per profile:
+每个配置文件的默认报文速率：
 
 | Profile | announce-interval | sync-interval |
 | :-- | :-- | :-- |
@@ -176,16 +176,16 @@ Default message rates per profile:
 | SMPTE 2059 | 0 (one per second) | -3 (8 per second) |
 
 :::warning
-RouterOS accepts the full -6 to 1 range on every profile, and the table shows what each profile uses by default. A value the profile's standard does not permit may stop other clocks from synchronizing.
+RouterOS 在每个配置文件上都接受 -6 到 1 的完整范围，表中显示各配置文件的默认取值。若某取值不在该配置文件标准允许的范围内，可能导致其他时钟无法同步。
 :::
 
-### Transparent clock
+### 透明时钟 {#transparent-clock}
 
 :::info
-Transparent clock requires RouterOS 7.27 or newer.
+透明时钟需要 RouterOS 7.27 或更高版本。
 :::
 
-A transparent clock does not synchronize its own clock to a master. It forwards PTP messages between its ports and adds the time each message spent inside the device (residence time) to the correction field of the message, so the downstream clock can remove it.
+透明时钟不会将自己的时钟同步到主时钟。它在自己的端口之间转发 PTP 报文，并将每条报文在设备内部停留的时间（驻留时间）添加到报文的 correction 字段，以便下游时钟将其扣除。
 
 ```ros
 /interface/bridge/add name=bridge1
@@ -197,15 +197,15 @@ A transparent clock does not synchronize its own clock to a master. It forwards 
 /system/ptp/port/add ptp=tc1 interface=sfp28-2
 ```
 
-Both PTP ports of the transparent clock are members of the same bridge.
+透明时钟的两个 PTP 端口属于同一个网桥。
 
 :::note
-On a device without transparent clock support, the commands are accepted, but the PTP instance stays inactive. `/system/ptp/print` shows the instance with the `I` (inactive) flag, and the `about` property shows the reason: `E2E transparent clock is not supported on this device`.
+在不支持透明时钟的设备上，命令会被接受，但 PTP 实例保持非活动状态。`/system/ptp/print` 会显示该实例带有 `I`（非活动）标志，`about` 属性则显示原因：`E2E transparent clock is not supported on this device`。
 :::
 
-### Multiple PTP domains
+### 多个 PTP 域 {#multiple-ptp-domains}
 
-One device can run several [`/system/ptp`](/docs/cli-reference/system/ptp) instances at the same time, each with its own profile and domain, for example to serve two separate PTP networks.
+一台设备可以同时运行多个 [`/system/ptp`](/docs/cli-reference/system/ptp) 实例，每个实例都有自己的配置文件和域，例如用于服务两个独立的 PTP 网络。
 
 ```ros
 /system/ptp/add name=telecom profile=g8275.1 domain=24
@@ -217,12 +217,12 @@ One device can run several [`/system/ptp`](/docs/cli-reference/system/ptp) insta
 ```
 
 :::note
-A port can belong to one PTP instance only. Adding a port already used by one instance to a second one is accepted, but the second instance stays inactive (`I` flag) and its `about` shows `overlapping interfaces`.
+一个端口只能属于一个 PTP 实例。将已被某个实例使用的端口添加到第二个实例时，操作会被接受，但第二个实例保持不活动状态（`I` 标志），其 `about` 显示 `overlapping interfaces`。
 :::
 
-### PTP over bonding
+### 基于 bonding 的 PTP {#ptp-over-bonding}
 
-A bonding interface cannot be a PTP port. Add each member port of the bond to [`/system/ptp/port`](/docs/cli-reference/system/ptp/port) instead.
+bonding 接口不能作为 PTP 端口。请改为将 bond 的每个成员端口添加到 [`/system/ptp/port`](/docs/cli-reference/system/ptp/port)。
 
 ```ros
 /interface/bonding/add name=bond1 mode=802.3ad slaves=sfp28-1,sfp28-2
@@ -231,15 +231,15 @@ A bonding interface cannot be a PTP port. Add each member port of the bond to [`
 /system/ptp/port/add ptp=ptp1 interface=sfp28-2
 ```
 
-When a member link goes down, PTP continues on another member port within a few seconds, and returns to the first one after its link is back.
+当成员链路断开时，PTP 会在几秒内继续使用另一个成员端口，并在第一条链路恢复后返回该端口。
 
 :::note
-With `mode=active-backup`, PTP uses only the bond's active member, so it moves to another port only when the bond switches its active member.
+在 `mode=active-backup` 下，PTP 仅使用 bond 的活动成员，因此只有当 bond 切换其活动成员时，PTP 才会移动到另一个端口。
 :::
 
-### PTP on VLAN ports
+### VLAN 端口上的 PTP {#ptp-on-vlan-ports}
 
-When PTP ports are also part of VLANs on your boundary clock device, you must add a bridge interface as an untagged port in the [bridge VLAN table](/docs/bridging-and-switching/user-guides/bridge-vlan-table) for every entry that includes a PTP port. Continuing the example with sfp28-1 in VLAN 10 and sfp28-2 in VLAN 20:
+当 PTP 端口同时属于边界时钟设备上的 VLAN 时，对于每个包含 PTP 端口的条目，必须在[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)中将网桥接口添加为未标记端口。继续以 sfp28-1 位于 VLAN 10、sfp28-2 位于 VLAN 20 的示例说明：
 
 ```ros
 /interface/bridge/add name=bridge1
@@ -251,55 +251,55 @@ When PTP ports are also part of VLANs on your boundary clock device, you must ad
     untagged=bridge1,sfp28-2
 ```
 
-This is necessary because the bridge interface functions as a bridge port towards the CPU. Therefore, it must be included in the VLAN table along with the PTP ports, so packets can be correctly received from the physical port and forwarded to the CPU through the bridge.
+这一点是必要的，因为网桥接口充当面向 CPU 的网桥端口。因此，必须将其与 PTP 端口一同加入 VLAN 表，以便能够从物理端口正确接收数据包，并通过网桥转发到 CPU。
 
-If PTP instead arrives tagged over a trunk port, set the tag directly on the PTP port with `vlan-id` in [`/system/ptp/port`](/docs/cli-reference/system/ptp/port).
+如果 PTP 改为通过 trunk 端口以带标签方式到达，请在 [`/system/ptp/port`](/docs/cli-reference/system/ptp/port) 中使用 `vlan-id` 直接在 PTP 端口上设置标签。
 
 :::note
-This applies to the IPv4 and L2-forwardable (01-1B-19-00-00-00) transport modes. The only exception is L2-non-forwardable (01-80-C2-00-00-0E), where the bridge does not have to be included in the bridge VLAN table.
+这适用于 IPv4 和可二层转发（01-1B-19-00-00-00）传输模式。唯一的例外是不可二层转发（01-80-C2-00-00-0E）模式，此时网桥不必加入网桥 VLAN 表。
 
-To check the default (auto) transport mode values for each profile, refer to the [`transport`](/docs/cli-reference/system/ptp) description in the CLI reference.
+要查看每个配置文件默认（auto）传输模式的值，请参阅 CLI 参考中 [`transport`](/docs/cli-reference/system/ptp) 的说明。
 :::
 
-### PTP with IGMP snooping
+### PTP 与 IGMP snooping {#ptp-with-igmp-snooping}
 
-When IGMP snooping is enabled on a bridge with PTP ports, RouterOS automatically creates the Multicast Database (MDB) entries for PTP traffic. PTP works directly with the switch ports and does not know the VLAN of a port, so in a VLAN-aware bridge setup set `vlan-id` on each PTP port to tell RouterOS which VLAN the PTP traffic belongs to. Continuing the example above:
+在启用了 IGMP snooping 且包含 PTP 端口的网桥上，RouterOS 会自动为 PTP 流量创建组播数据库（MDB）条目。PTP 直接与交换端口协同工作，无法获知端口的 VLAN，因此在 VLAN-aware 网桥配置中，请在每个 PTP 端口上设置 `vlan-id`，以告知 RouterOS 该 PTP 流量所属的 VLAN。沿用上方的示例：
 
 ```ros
 /system/ptp/port/set [find interface=sfp28-1] vlan-id=10
 /system/ptp/port/set [find interface=sfp28-2] vlan-id=20
 ```
 
-## Monitor synchronization
+## 监控同步 {#monitor-synchronization}
 
-Check whether the ports are up and running first:
+先检查端口是否已启动并正常运行：
 
 ```ros
 /system/ptp/status/print
 ```
 
-The `state`, `delay` and `as-capable` columns show where a port is stuck before synchronization settles.
+`state`、`delay` 和 `as-capable` 列显示端口在同步稳定之前卡在哪个状态。
 
-Port states:
+端口状态：
 
-| State | Meaning |
+| 状态 | 含义 |
 | :-- | :-- |
-| `listening` | The port waits for announce messages to decide its role. Seen for about 8 s after the configuration is added. |
-| `pre-master` | The port is about to become master, seen briefly. |
-| `master` | The port sends time to the clock connected to it. |
-| `master (gm)` | As `master`, and this device is the grandmaster. |
-| `slave` | The port synchronizes to the master. The `delay` column shows the measured path delay, for example `delay=225 ns`. |
-| `disabled` | The port has no link. |
+| `listening` | 端口等待 announce 报文以确定其角色。添加配置后约 8 s 内可见。 |
+| `pre-master` | 端口即将成为 master，短暂出现。 |
+| `master` | 端口向与其连接的时钟发送时间。 |
+| `master (gm)` | 与 `master` 相同，且本设备为 grandmaster。 |
+| `slave` | 端口同步到 master。`delay` 列显示测得的路径延迟，例如 `delay=225 ns`。 |
+| `disabled` | 端口无链路。 |
 
-A disabled port, or a port of an inactive instance, is not listed in `/system/ptp/status/print`.
+禁用的端口或非活动实例的端口不会出现在 `/system/ptp/status/print` 中。
 
-Then monitor the profile instance (by number or name) with [`/system/ptp/monitor`](/docs/cli-reference/system/ptp/monitor):
+然后使用 [`/system/ptp/monitor`](/docs/cli-reference/system/ptp/monitor) 监控配置文件实例（通过编号或名称）：
 
 ```ros
 /system/ptp/monitor ptp1
 ```
 
-An example of a synchronized clock:
+同步时钟的示例：
 
 ```text
 name: ptp1
@@ -317,9 +317,9 @@ offset: 3 ns
 slave-port-delay: 306 ns
 ```
 
-The values to watch: `i-am-gm`/`gm-clock-id` say who is the grandmaster, the `offset` is the time error against the master clock, `freq-drift` the long-term clock frequency correction, and `slave-port-delay` the measured one-way path delay of the slave port.
+需关注的值：`i-am-gm`/`gm-clock-id` 指明谁是 grandmaster，`offset` 是与主时钟的时间误差，`freq-drift` 是长期时钟频率校正值，`slave-port-delay` 是测得的从端口单向路径延迟。
 
-An example of a clock synchronized through a boundary clock:
+通过边界时钟同步的时钟示例：
 
 ```text
               name: ptp1
@@ -337,11 +337,11 @@ An example of a clock synchronized through a boundary clock:
   slave-port-delay: 72 ns
 ```
 
-When the clock syncs through a boundary clock, `master-clock-id` is the boundary clock and `gm-clock-id` is still the grandmaster.
+当时钟通过边界时钟同步时，`master-clock-id` 为边界时钟，`gm-clock-id` 仍为主时钟。
 
 ## Troubleshoot PTP
 
-Check the PTP instance and its ports in this order:
+按以下顺序检查 PTP 实例及其端口：
 
 ```ros
 /system/ptp/print detail
@@ -349,42 +349,42 @@ Check the PTP instance and its ports in this order:
 /system/ptp/status/print
 ```
 
-- The instance flags `I` (inactive) and `X` (disabled) show an instance that is not running. `/system/ptp/print detail` shows the reason in the `about` property: `no ports added` when no port in `/system/ptp/port` joins the instance, `ports are not running` when its ports have no link, or `E2E transparent clock is not supported on this device` when a transparent clock instance runs on a device without support.
-- On a port, the `X` flag shows a disabled port and the `I` flag an inactive one; the `about` property gives the reason.
-- A port that stays in `listening` receives no announce messages from a master: check the cabling, the domain, the transport and the profile.
-- Verify that every clock in the chain uses the same profile, domain, transport and delay mode. A mismatch keeps the clocks from synchronizing.
-- If PTP runs through a bridge with IGMP snooping or VLANs, see [PTP on VLAN ports](/docs/system-information-and-utilities/precision-time-protocol#ptp-on-vlan-ports) and [PTP with IGMP snooping](/docs/system-information-and-utilities/precision-time-protocol#ptp-with-igmp-snooping).
+- 实例标志 `I`（未激活）和 `X`（已禁用）表示实例未运行。`/system/ptp/print detail` 会在 `about` 属性中显示原因：`/system/ptp/port` 中没有端口加入该实例时显示 `no ports added`，其端口无链路时显示 `ports are not running`，在不支持透明时钟的设备上运行透明时钟实例时显示 `E2E transparent clock is not supported on this device`。
+- 在端口上，`X` 标志表示端口已禁用，`I` 标志表示端口未激活；`about` 属性给出原因。
+- 一直处于 `listening` 状态的端口收不到来自主时钟的 announce 消息：请检查线缆、域、传输方式和配置文件。
+- 确认链中的每个时钟使用相同的配置文件、域、传输方式和延迟模式。不匹配会导致时钟无法同步。
+- 如果 PTP 通过启用了 IGMP snooping 或 VLAN 的网桥运行，请参阅 [VLAN 端口上的 PTP](/docs/system-information-and-utilities/precision-time-protocol#ptp-on-vlan-ports) 和 [启用 IGMP snooping 的 PTP](/docs/system-information-and-utilities/precision-time-protocol#ptp-with-igmp-snooping)。
 
-## Supported devices
+## 支持的设备 {#supported-devices}
 
-| Model | PTP ports | Transparent clock |
+| 型号 | PTP 端口 | 透明时钟 |
 | :-- | :-- | :-- |
-| CCR2116-12G-4S+ | All ports | No |
-| CCR2216-1G-12XS-2XQ | All ports | No |
-| CRS312-4C+8XG | All ports | No |
-| CRS317-1G-16S+ | All ports | No |
-| CRS318-16P-2S+ | Gigabit Ethernet ports only | No |
-| CRS318-1Fi-15Fr-2S | 100M Ethernet ports only | No |
-| CRS320-8P-8B-4S+RM | Gigabit Ethernet ports only | No |
-| CRS326-24G-2S+ | Gigabit Ethernet ports only | No |
-| CRS326-24S+2Q+ | SFP+ and QSFP+ interfaces | No |
-| CRS326-4C+20G+2Q+ | All ports | No |
-| CRS328-24P-4S+ | Gigabit Ethernet ports only | No |
-| CRS504-4XQ | All ports | No |
-| CRS510-8XS-2XQ | All ports | No |
-| CRS518-16XS-2XQ | All ports | No |
-| CRS520-4XS-16XQ | All ports | No |
-| CRS804-4DDQ | QSFP56-DD ports | Yes |
-| CRS812-8DS-2DQ-2DDQ | All ports | Yes |
-| RDS2216-2XG-4S+4XS-2XQ | All ports | No |
+| CCR2116-12G-4S+ | 所有端口 | 否 |
+| CCR2216-1G-12XS-2XQ | 所有端口 | 否 |
+| CRS312-4C+8XG | 所有端口 | 否 |
+| CRS317-1G-16S+ | 所有端口 | 否 |
+| CRS318-16P-2S+ | 仅千兆以太网端口 | 否 |
+| CRS318-1Fi-15Fr-2S | 仅 100M 以太网端口 | 否 |
+| CRS320-8P-8B-4S+RM | 仅千兆以太网端口 | 否 |
+| CRS326-24G-2S+ | 仅千兆以太网端口 | 否 |
+| CRS326-24S+2Q+ | SFP+ 和 QSFP+ 接口 | 否 |
+| CRS326-4C+20G+2Q+ | 所有端口 | 否 |
+| CRS328-24P-4S+ | 仅千兆以太网端口 | 否 |
+| CRS504-4XQ | 所有端口 | 否 |
+| CRS510-8XS-2XQ | 所有端口 | 否 |
+| CRS518-16XS-2XQ | 所有端口 | 否 |
+| CRS520-4XS-16XQ | 所有端口 | 否 |
+| CRS804-4DDQ | QSFP56-DD 端口 | 是 |
+| CRS812-8DS-2DQ-2DDQ | 所有端口 | 是 |
+| RDS2216-2XG-4S+4XS-2XQ | 所有端口 | 否 |
 
 :::info
-Devices not listed in this section do not support Precision Time Protocol.
+本节未列出的设备不支持 Precision Time Protocol。
 :::
 
-## Technical details
+## 技术细节 {#technical-details}
 
-Profiles preset the parameters whose values you left at `auto`:
+配置文件会预设那些值保留为 `auto` 的参数：
 
 | Profile | priority1 | priority2 | domain | transport | delay-mode |
 | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -394,8 +394,8 @@ Profiles preset the parameters whose values you left at `auto`:
 | G.8275.1 | 128 | 128 | 24 | l2-non-forwardable | e2e |
 | SMPTE 2059 | 128 | 128 | 127 | ipv4 | e2e |
 
-- IPv4 transport multicasts PTP primary messages to 224.0.1.129 and peer delay messages to 224.0.0.107.
-- L2-forwardable uses the multicast MAC 01-1B-19-00-00-00, which PTP-unaware bridges forward; L2-non-forwardable uses 01-80-C2-00-00-0E, which compliant bridges cannot forward, so PTP communication stays on the local link.
-- Domains separate independent PTP instances on one network; allowed ranges differ per profile (0-127 for most profiles, 24-43 for G.8275.1).
+- IPv4 传输将 PTP 主消息组播到 224.0.1.129，将对等延迟消息组播到 224.0.0.107。
+- L2-forwardable 使用组播 MAC 01-1B-19-00-00-00，不支持 PTP 的网桥会转发该地址；L2-non-forwardable 使用 01-80-C2-00-00-0E，符合标准的网桥无法转发该地址，因此 PTP 通信保持在本地链路上。
+- 域用于分隔同一网络上相互独立的 PTP 实例；不同配置文件允许的范围不同（大多数配置文件为 0-127，G.8275.1 为 24-43）。
 
-For all parameters, see the [`/system/ptp`](/docs/cli-reference/system/ptp), [`/system/ptp/port`](/docs/cli-reference/system/ptp/port), [`/system/ptp/status`](/docs/cli-reference/system/ptp/status) and [`/system/ptp/monitor`](/docs/cli-reference/system/ptp/monitor) CLI reference pages.
+有关所有参数，请参阅 [`/system/ptp`](/docs/cli-reference/system/ptp)、[`/system/ptp/port`](/docs/cli-reference/system/ptp/port)、[`/system/ptp/status`](/docs/cli-reference/system/ptp/status) 和 [`/system/ptp/monitor`](/docs/cli-reference/system/ptp/monitor) CLI 参考页面。
