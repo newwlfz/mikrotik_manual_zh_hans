@@ -2,13 +2,13 @@
 sidebar_key: "virtual-private-networks/openvpn"
 sidebar_position: 7
 title: "OpenVPN"
-description: 'OpenVPN in RouterOS: set up an OpenVPN server with a certificate, connect a RouterOS client, choose the cipher and the transport, require client certificates, push routes, export and import .ovpn files, open the firewall, and the limits of the RouterOS implementation.'
+description: "RouterOS 中的 OpenVPN：使用证书设置 OpenVPN 服务器、连接 RouterOS 客户端、选择加密算法和传输方式、要求客户端证书、推送路由、导出和导入 .ovpn 文件、开放防火墙，以及 RouterOS 实现的限制。"
 tags:
   - 'openvpn'
   - 'tls'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/openvpn
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-19T12:40:13.013Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -143,9 +143,9 @@ DAv 192.168.88.0/24  10.0.0.1     main                  1
 
 另外两个示例文件，分别用于客户端和运行在其他系统上的 OpenVPN 服务器：[client-1.ovpn](pathname:///assets/291241994_client-1.ovpn)、[server-1.conf](pathname:///assets/291241995_server-1.conf)。
 
-## Import a configuration file on a RouterOS client
+## 在 RouterOS 客户端上导入配置文件 {#import-a-configuration-file-on-a-routeros-client}
 
-A RouterOS client can be made from a `.ovpn` file. Copy the file to the router and import it with the user name, the password and the passphrase of the key:
+RouterOS 客户端可通过 `.ovpn` 文件创建。将该文件复制到路由器，并使用用户名、密码和密钥的 passphrase 进行导入：
 
 ```ros
 /interface/ovpn-client/import-ovpn-configuration \
@@ -153,13 +153,13 @@ A RouterOS client can be made from a `.ovpn` file. Copy the file to the router a
     ovpn-password=Example-pass-1 key-passphrase=Example-key-pass-1
 ```
 
-- The command adds a disabled client interface with a name such as `ovpn-import1795166676`, and imports the certificates of the file. Check the settings and enable the interface.
-- Import the file on a router that does not have its certificates yet. `skip-cert-import=yes` imports the settings without the certificates.
-- A RouterOS client always sends a user name and a password. A server that authenticates with certificates only ignores them.
+- 该命令会添加一个已禁用的客户端接口，其名称类似 `ovpn-import1795166676`，并导入该文件中的证书。检查设置并启用该接口。
+- 在尚无证书的路由器上导入该文件。`skip-cert-import=yes` 仅导入设置而不导入证书。
+- RouterOS 客户端始终发送用户名和密码。仅使用证书进行身份验证的服务器会忽略它们。
 
-### TLS authentication keys
+### TLS 认证密钥 {#tls-authentication-keys}
 
-`tls-auth` and `tls-crypt` add a shared key that protects the TLS handshake. The RouterOS client supports them only through the import of a `.ovpn` file that has the key:
+`tls-auth` 和 `tls-crypt` 会添加一个用于保护 TLS 握手的共享密钥。RouterOS 客户端仅支持通过导入包含该密钥的 `.ovpn` 文件来使用它们：
 
 ```text
 key-direction 1
@@ -172,15 +172,15 @@ key-direction 1
 </tls-auth>
 ```
 
-For `tls-crypt` and `tls-crypt v2`, the other system needs `auth SHA256` and no `key-direction` in the server configuration, and `auth SHA256` with `key-direction 1` in the client configuration.
+对于 `tls-crypt` 和 `tls-crypt v2`，另一端的系统需要在服务器配置中设置 `auth SHA256` 且不设置 `key-direction`，并在客户端配置中设置 `auth SHA256` 和 `key-direction 1`。
 
-## Carry Ethernet frames
+## 承载以太网帧 {#carry-ethernet-frames}
 
-With `mode=ethernet` on the server and on the client, the tunnel carries Ethernet frames. The client gets an address with the netmask set in `netmask` of the server (24 by default).
+当服务器和客户端都使用 `mode=ethernet` 时，隧道承载以太网帧。客户端获得的地址使用服务器 `netmask` 中设置的子网掩码（默认为 24）。
 
-## Allow OpenVPN in the firewall
+## 在防火墙中允许 OpenVPN {#allow-openvpn-in-the-firewall}
 
-The default firewall drops connections that come from the internet. Accept the port of the server before the default drop rule, with the protocol that the server uses:
+默认防火墙会丢弃来自互联网的连接。在默认丢弃规则之前，使用服务器所用的协议接受该服务器的端口：
 
 ```ros
 /ip/firewall/filter/add chain=input action=accept protocol=udp \
@@ -190,24 +190,24 @@ The default firewall drops connections that come from the internet. Accept the p
 
 ## Use a VRF
 
-`vrf` of a server sets the VRF in which it listens for connections. The default is `main`.
+服务器的 `vrf` 用于设置其监听连接所在的 VRF。默认为 `main`。
 
 ```ros
 /interface/ovpn-server/server/set [find name=ovpn-server1] vrf=vrf1
 ```
 
-## Troubleshoot
+## 故障排查 {#troubleshoot}
 
-`monitor` on the client shows the reason of a failed connection in `status`, and the log has the same text under the topic `ovpn`.
+在客户端上运行 `monitor` 时，`status` 会显示连接失败的原因，日志中也会在 `ovpn` 主题下显示相同的文本。
 
-| Status of the client | What to check |
+| 客户端状态 | 需要检查的内容 |
 | :-- | :-- |
-| `disconnected`, or it stays at `link established` | The server is not reached. Check the address, the port, that the client and the server use the same `protocol`, and the firewall of the server. With `verify-server-certificate=yes`, also check that the address in `connect-to` is in the certificate of the server. |
-| `terminating... - peer disconnected` | The cipher or the authentication of the client is not allowed on the server. |
-| `TLS error: ssl: no trusted CA certificate found` | `verify-server-certificate=yes` is set and the CA of the server is not a trusted certificate on the client. |
-| `TLS error: ssl: unknown certificate` | The server requires a client certificate and the client has none. |
+| `disconnected`，或一直停留在 `link established` | 无法访问服务器。请检查地址、端口、客户端和服务器是否使用相同的 `protocol`，以及服务器的防火墙。如果设置了 `verify-server-certificate=yes`，还要检查 `connect-to` 中的地址是否包含在服务器的证书中。 |
+| `terminating... - peer disconnected` | 服务器不允许客户端使用的加密方式或身份验证方式。 |
+| `TLS error: ssl: no trusted CA certificate found` | 设置了 `verify-server-certificate=yes`，并且服务器的 CA 在客户端上不是受信任的证书。 |
+| `TLS error: ssl: unknown certificate` | 服务器要求提供客户端证书，而客户端没有。 |
 
-## Read more
+## 阅读更多 {#read-more}
 
 - [`/interface/ovpn-server/server`](/docs/cli-reference/interface/ovpn-server/server), [`/interface/ovpn-server`](/docs/cli-reference/interface/ovpn-server), [`/interface/ovpn-client`](/docs/cli-reference/interface/ovpn-client)
 - [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)

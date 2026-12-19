@@ -1,18 +1,19 @@
 ---
 sidebar_key: "virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links"
 sidebar_position: 2
-title: "MLPPP over single and multiple links"
-description: 'Multilink PPP in RouterOS: use MRRU on a single PPP link to carry full-size packets without lowering the TCP MSS, and join several PPPoE links to one provider into a single connection.'
+title: "单链路和多链路上的 MLPPP"
+description: "RouterOS 中的 Multilink PPP：在单个 PPP 链路上使用 MRRU，从而无需降低 TCP MSS 即可承载全尺寸数据包；并将接入同一提供商的多条 PPPoE 链路合并为一条连接。"
 tags:
   - 'mlppp'
   - 'ppp'
   - 'lcp'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-19T12:40:13.013Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "单链路和多链路上的 MLPPP"
 ---
 
 多链路 PPP（MP、MLPPP、[RFC 1990](https://tools.ietf.org/html/rfc1990)）将数据包拆分为分片，通过一条或多条 PPP 链路发送，并在对端重新组合。两端都必须支持该功能：链路启动时双方通过 LCP 选项协商启用。RouterOS 以两种方式使用该功能：
@@ -44,11 +45,11 @@ PPP 链路的 MTU 低于以太网：例如 PPPoE 为 1492 字节。在两端都�
 
 ## 多链路 MLPPP {#mlppp-over-multiple-links}
 
-A PPPoE client can use several physical links to one provider as a single connection, for example two DSL lines. All links must end on the same server, the server must support MLPPP over multiple links, and all links use the same user name and password.
+PPPoE 客户端可以将通往同一提供商的多个物理链路用作单个连接，例如两条 DSL 线路。所有链路必须终结于同一台服务器，该服务器必须支持跨多条链路的 MLPPP，并且所有链路使用相同的用户名和密码。
 
-RouterOS supports this as a client only. A RouterOS PPPoE server does not join several links.
+RouterOS 仅支持作为客户端使用此功能。RouterOS PPPoE 服务器不会将多条链路合并。
 
-In this example the router has two links to the provider, on ether1 and ether2. The PPPoE client pppoe-out1 uses both as one connection:
+在本示例中，路由器有两条通往提供商的链路，分别位于 ether1 和 ether2。PPPoE 客户端 pppoe-out1 将两者用作一个连接：
 
 ```mermaid
 graph LR
@@ -58,7 +59,7 @@ graph LR
     isp --- net(("Internet"))
 ```
 
-Name all the interfaces in `interface` of the client:
+在客户端的 `interface` 中列出所有接口：
 
 ```ros
 /interface/pppoe-client/add name=pppoe-out1 service-name=ISP \
@@ -66,11 +67,11 @@ Name all the interfaces in `interface` of the client:
     add-default-route=yes use-peer-dns=yes disabled=no
 ```
 
-`active-links` in the output of `/interface/pppoe-client/monitor` shows how many links the connection uses. If it is 1 with two interfaces, the server does not support MLPPP over multiple links.
+`/interface/pppoe-client/monitor` 输出中的 `active-links` 显示该连接使用的链路数。如果有两个接口而该值为 1，则说明服务器不支持跨多条链路的 MLPPP。
 
-The rest of the configuration is the same as for a client on one link: the PPPoE client interface is the WAN interface of the router. See [PPPoE](/docs/virtual-private-networks/pppoe) and, for the firewall, [Filter](/docs/firewall-and-quality-of-service/firewall/filter).
+其余配置与单链路客户端相同：PPPoE 客户端接口即路由器的 WAN 接口。请参阅 [PPPoE](/docs/virtual-private-networks/pppoe)，防火墙相关内容请参阅 [Filter](/docs/firewall-and-quality-of-service/firewall/filter)。
 
-## Read more
+## 阅读更多 {#read-more}
 
 - [`/interface/pppoe-client`](/docs/cli-reference/interface/pppoe-client), [`/interface/pppoe-server/server`](/docs/cli-reference/interface/pppoe-server/server)
 - [PPPoE](/docs/virtual-private-networks/pppoe)

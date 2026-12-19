@@ -1,14 +1,14 @@
 ---
 sidebar_key: "virtual-private-networks/l2tp"
 title: "L2TP"
-description: 'L2TP in RouterOS: set up an L2TP server and client, protect the tunnel with IPsec, open the firewall for it, carry large packets and bridge Ethernet over the PPP link, use L2TPv3, and connect two sites at layer 2 with L2TP Ether.'
+description: "RouterOS 中的 L2TP：设置 L2TP 服务器和客户端，使用 IPsec 保护隧道，为其配置防火墙，传输大尺寸数据包并在 PPP 链路上桥接以太网，使用 L2TPv3，以及通过 L2TP Ether 在二层连接两个站点。"
 tags:
   - 'l2tp'
   - 'ppp'
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-19T12:40:13.013Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -242,7 +242,7 @@ L2TP Ether 隧道在两台路由器之间传输以太网帧。一台路由器连
 
 ### 被动侧的动态接口 {#dynamic-interfaces-on-the-passive-side}
 
-When the active side has no circuit ID, the passive side does not need an interface: the server adds a dynamic one for each tunnel.
+当主动端没有 circuit ID 时，被动端不需要接口：服务器会为每条隧道动态添加一个接口。
 
 ```ros
 [admin@Server] > /interface/l2tp-ether/print detail
@@ -253,7 +253,7 @@ Flags: D - DYNAMIC; R - RUNNING
      digest-hash=md5 use-l2-specific-sublayer=no
 ```
 
-A dynamic interface gets a new name with each connection. To use it in a bridge, set `l2tpv3-ether-interface-list` of the server: the server adds each dynamic interface to this interface list, and a bridge port can be an interface list.
+动态接口每次连接都会获得一个新名称。要在网桥中使用它，请设置服务器的 `l2tpv3-ether-interface-list`：服务器会将每个动态接口添加到此接口列表，而网桥端口可以是接口列表。
 
 ```ros
 /interface/list/add name=l2tp-ether-ports
@@ -262,21 +262,21 @@ A dynamic interface gets a new name with each connection. To use it in a bridge,
 /interface/bridge/port/add bridge=bridge interface=l2tp-ether-ports
 ```
 
-### Troubleshoot L2TP Ether
+### 排查 L2TP Ether 问题 {#troubleshoot-l2tp-ether}
 
-Log the `l2tp` topic on the passive side to see why a tunnel does not come up:
+在被动端记录 `l2tp` 主题的日志，以查看隧道无法建立的原因：
 
 ```ros
 /system/logging/add topics=l2tp,debug action=memory
 ```
 
-| What you see | What to check |
+| 现象 | 检查内容 |
 | :-- | :-- |
-| The active side shows `status: link down`. The log of the passive side has `has reached maximum session count, disconnecting`, and the server answers with CDN and `Result-Code=4`. | The server found no interface for the session. If the active side has a `circuit-id`, the passive side needs an `l2tp-ether` interface with `connect-to=0.0.0.0` and the same `circuit-id`. Also check `max-sessions` of the server. |
-| The tunnel does not come up at all. | `accept-proto-version` of the server must allow `l2tpv3`, and `accept-pseudowire-type` must allow `ether`. In a firewall, accept UDP port 1701, or IP protocol 115 for `l2tpv3-ip`. |
-| The tunnel does not come up after a change of `digest-hash`. | With `digest-hash=none` on one side and a hash on the other, the tunnel stays down. Use the same value on the active side and in `l2tpv3-digest-hash` of the server. |
+| 主动端显示 `status: link down`。被动端日志中出现 `has reached maximum session count, disconnecting`，服务器以 CDN 和 `Result-Code=4` 应答。 | 服务器未找到用于该会话的接口。如果主动端配置了 `circuit-id`，则被动端需要有一个 `l2tp-ether` 接口，其 `connect-to=0.0.0.0` 且 `circuit-id` 相同。同时检查服务器的 `max-sessions`。 |
+| 隧道完全无法建立。 | 服务器的 `accept-proto-version` 必须允许 `l2tpv3`，且 `accept-pseudowire-type` 必须允许 `ether`。在防火墙中放行 UDP 端口 1701，或者为 `l2tpv3-ip` 放行 IP 协议 115。 |
+| 更改 `digest-hash` 后隧道无法建立。 | 一侧使用 `digest-hash=none` 而另一侧使用哈希值时，隧道会保持断开。请在主动端和服务器端的 `l2tpv3-digest-hash` 中使用相同的值。 |
 
-## Read more
+## 阅读更多 {#read-more}
 
 - [`/interface/l2tp-server/server`](/docs/cli-reference/interface/l2tp-server/server), [`/interface/l2tp-server`](/docs/cli-reference/interface/l2tp-server), [`/interface/l2tp-client`](/docs/cli-reference/interface/l2tp-client), [`/interface/l2tp-ether`](/docs/cli-reference/interface/l2tp-ether)
 - [PPP AAA](/docs/authentication-authorization-accounting/ppp-aaa)

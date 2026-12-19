@@ -1,22 +1,22 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T121136Z-e52e9b",
- "started_at": "2026-12-19T12:11:36.302Z",
- "started_ms": 1797682296302,
+ "run_id": "20261219T124014Z-e980ea",
+ "started_at": "2026-12-19T12:40:14.392Z",
+ "started_ms": 1797684014392,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797683796302,
- "deadline": "2026-12-19T12:36:36.302Z",
+ "deadline_ms": 1797685514392,
+ "deadline": "2026-12-19T13:05:14.392Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T12:35:36.303Z",
- "stopped_ms": 1797683736303,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-19T13:04:35.610Z",
+ "stopped_ms": 1797685475610,
+ "elapsed_ms": 1461218,
+ "headroom_ms": 38782,
  "cursor": {
   "section": "docs",
-  "file_rel": "virtual-private-networks/l2tp.md",
+  "file_rel": "wireless/abgn/capsman/capsman-with-vlans.md",
   "page_index": 28
  },
  "completed": [
@@ -25,44 +25,44 @@
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/management-tools/console.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rpki.md",
-  "docs/virtual-private-networks/6to4.md",
-  "docs/virtual-private-networks/gre.md",
-  "docs/virtual-private-networks/eoip.md",
-  "docs/virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros.md",
-  "docs/virtual-private-networks/ipsec/firewall-and-routing.md",
-  "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/virtual-private-networks/ipip.md",
-  "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-  "docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm.md",
-  "docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap.md",
-  "docs/virtual-private-networks/ipsec/troubleshooting.md",
-  "docs/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md",
-  "docs/virtual-private-networks/ipsec/road-warrior-ikev2-certificates.md",
   "docs/virtual-private-networks/ipsec/site-to-site.md",
-  "docs/virtual-private-networks/ipsec.md",
-  "docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp.md",
+  "docs/user-guides/routing-and-networking-protocols/vrf.md",
+  "docs/management-tools/console.md",
+  "docs/virtual-private-networks/l2tp.md",
   "docs/virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links.md",
-  "docs/virtual-private-networks/pppoe.md",
   "docs/virtual-private-networks/openvpn.md",
-  "docs/virtual-private-networks/l2tp.md"
+  "docs/virtual-private-networks/wireguard.md",
+  "docs/virtual-private-networks/pppoe.md",
+  "docs/virtual-private-networks/pptp.md",
+  "docs/virtual-private-networks/sstp.md",
+  "docs/virtual-private-networks.md",
+  "docs/virtual-private-networks/zerotier.md",
+  "docs/wired-connections/pwr-line.md",
+  "docs/wired-connections.md",
+  "docs/wired-connections/mikrotik-wired-interface-compatibility.md",
+  "docs/virtual-private-networks/zerotier-controller.md",
+  "docs/wired-connections/ethernet.md",
+  "docs/wireless/abgn/capsman.md",
+  "docs/wireless/abgn/capsman/ap-controller-capsman.md",
+  "docs/wireless/abgn/hwmpplus-mesh.md",
+  "docs/wireless/abgn/capsman/capsman-with-vlans.md"
  ],
  "completed_pages": 28,
  "pending": {
-  "blocks": 15515,
-  "titles": 441,
+  "blocks": 15055,
+  "titles": 434,
   "labels": 2,
-  "descriptions": 53,
-  "pages": 478,
-  "units": 16011,
+  "descriptions": 38,
+  "pages": 462,
+  "units": 15529,
   "bySection": {
    "docs": {
-    "blocks": 1944,
-    "titles": 37,
+    "blocks": 1484,
+    "titles": 30,
     "sidebar_labels": 0,
-    "descriptions": 51
+    "descriptions": 36
    },
    "docs-7.25": {
     "blocks": 99,
@@ -136,136 +136,16 @@
    },
    {
     "section": "docs",
-    "path": "virtual-private-networks/ipip.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/site-to-site.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/l2tp.md",
-    "blocks": 6,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/openvpn.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/pppoe.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/pptp.md",
-    "blocks": 39,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/sstp.md",
-    "blocks": 31,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/wireguard.md",
-    "blocks": 73,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/zerotier-controller.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/zerotier.md",
-    "blocks": 23,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "wired-connections/ethernet.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wired-connections/mikrotik-wired-interface-compatibility.md",
-    "blocks": 75,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wired-connections/pwr-line.md",
-    "blocks": 19,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wired-connections.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "wireless/abgn/capsman/ap-controller-capsman.md",
-    "blocks": 52,
+    "blocks": 36,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -273,15 +153,7 @@
    {
     "section": "docs",
     "path": "wireless/abgn/capsman/capsman-with-vlans.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/capsman.md",
-    "blocks": 7,
+    "blocks": 28,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -289,7 +161,7 @@
    {
     "section": "docs",
     "path": "wireless/abgn/hwmpplus-mesh.md",
-    "blocks": 80,
+    "blocks": 76,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -3931,26 +3803,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1552,
-  "shard_entries": 46383,
-  "merged_entries": 45939
+  "shard_files": 1559,
+  "shard_entries": 46812,
+  "merged_entries": 46367
  },
  "counts": {
-  "translated": 884,
-  "llm_translated": 582,
-  "tm_reused": 302,
-  "titles": 12,
+  "translated": 656,
+  "llm_translated": 222,
+  "tm_reused": 434,
+  "titles": 9,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T114128Z-b5a883",
+  "run_id": "20261219T121136Z-e52e9b",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T11:41:28.760Z",
-  "finished_at": "2026-12-19T12:05:30.574Z",
+  "started_at": "2026-12-19T12:11:36.302Z",
+  "finished_at": "2026-12-19T12:35:36.303Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 893,
-  "tm_merged_entries": 45261
+  "translated": 884,
+  "tm_merged_entries": 45939
  }
 }

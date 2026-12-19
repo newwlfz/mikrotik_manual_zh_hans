@@ -9,7 +9,7 @@ tags:
   - 'site-to-site'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-19T12:40:13.013Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -60,7 +60,7 @@ graph LR
 
 ### Office 2
 
-The configuration is the same with the addresses changed:
+配置相同，只需更改地址：
 
 ```ros
 /ip/ipsec/profile/add name=office1 hash-algorithm=sha256 \

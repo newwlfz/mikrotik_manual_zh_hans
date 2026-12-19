@@ -8,7 +8,7 @@ tags:
   - 'tunnel'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipip
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-19T12:40:13.013Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -98,7 +98,7 @@ Columns: NAME, MTU, ACTUAL-MTU, LOCAL-ADDRESS, REMOTE-ADDRESS, KEEPALIVE,
 
 第一个 Ping 到达 R2 的隧道地址，第二个 Ping 通过隧道到达 R2 的 LAN 地址。也要从每个 LAN 中的主机进行测试，因为从路由器发出的 Ping 不会经过转发路径。
 
-## Keepalive
+## 保活 {#keepalive}
 
 Keepalive 默认启用（`10s,10`）：路由器每 10 秒探测一次远端端点，在连续 10 次探测无应答后移除 `R` 标志，因此大约在对端停止应答 100 秒后触发。缩短该值可实现更快的故障切换，例如 `keepalive=1s,2` 约在 2 秒内检测到对端失效。间隔必须至少为 1 秒，重试次数必须至少为 1。
 
