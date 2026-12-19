@@ -1,0 +1,29 @@
+---
+sidebar_key: "cli-reference/tool/traffic-generator"
+title: "traffic-generator"
+source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-19T01:52:23.961Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## tool/traffic-generator
+**类型：** Settings Directory
+流量生成器的整体设置和命令。请参阅[流量生成器](/docs/cli-reference/tool/traffic-generator)指南。
+
+<ArgTable c1="Argument" c2="Type" c3="Description">
+<ArgTableRow arg="test-id" typ="num">ID of the test session. The `start` and `quick` commands accept `test-id` to override it. Default: 0.</ArgTableRow>
+<ArgTableRow arg="measure-out-of-order" typ="bool">Whether received packets that arrive out of order are measured and reported. When enabled on a multi-core device, a single stream uses a single CPU core. Default: no on multi-core devices, yes on single-core devices.</ArgTableRow>
+<ArgTableRow arg="latency-distribution-max" typ="time">Maximum latency range for latency-distribution measurements. RouterOS derives the `latency-distribution-measure-interval` range from this value. Default: 100us.</ArgTableRow>
+<ArgTableRow arg="stats-samples-to-keep" typ="num">How many statistics samples to keep. Default: 100.</ArgTableRow>
+</ArgTable>
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="running" typ="bool">Whether the traffic generator is currently running.</ArgTableRow>
+<ArgTableRow arg="latency-distribution-samples" typ="num">Number of individual latency ranges into which latency-distribution-measure-interval is divided.</ArgTableRow>
+<ArgTableRow arg="latency-distribution-measure-interval" typ="string">The total latency measurement range currently in use, for example 0-2.67us.</ArgTableRow>
+</ArgTable>

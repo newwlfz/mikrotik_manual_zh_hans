@@ -1,66 +1,62 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T012256Z-21332f",
- "started_at": "2026-12-19T01:22:56.513Z",
- "started_ms": 1797643376513,
+ "run_id": "20261219T015224Z-1ef28c",
+ "started_at": "2026-12-19T01:52:24.752Z",
+ "started_ms": 1797645144752,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797644876513,
- "deadline": "2026-12-19T01:47:56.513Z",
+ "deadline_ms": 1797646644752,
+ "deadline": "2026-12-19T02:17:24.752Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T01:47:03.694Z",
- "stopped_ms": 1797644823694,
- "elapsed_ms": 1447181,
- "headroom_ms": 52819,
+ "finished_at": "2026-12-19T02:16:31.545Z",
+ "stopped_ms": 1797646591545,
+ "elapsed_ms": 1446793,
+ "headroom_ms": 53207,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/tool/traffic-generator/packet-template.md",
-  "page_index": 29
+  "file_rel": "cli-reference/tool/traffic-generator.md",
+  "page_index": 25
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/tool/romon/ping.md",
-  "docs/cli-reference/tool/romon/port.md",
-  "docs/cli-reference/tool/profile.md",
-  "docs/cli-reference/tool/romon/discover.md",
-  "docs/cli-reference/tool/sms/inbox.md",
-  "docs/cli-reference/tool/sms/send.md",
-  "docs/cli-reference/tool/sms.md",
-  "docs/cli-reference/tool/sniffer/connection.md",
-  "docs/cli-reference/tool/sniffer/host.md",
-  "docs/cli-reference/tool/sniffer/packet.md",
-  "docs/cli-reference/tool/sniffer/protocol.md",
-  "docs/cli-reference/tool/sniffer/quick.md",
-  "docs/cli-reference/tool/sniffer/save.md",
-  "docs/cli-reference/tool/sniffer/start.md",
-  "docs/cli-reference/tool/sniffer/stop.md",
-  "docs/cli-reference/tool/sniffer.md",
-  "docs/cli-reference/tool/romon.md",
+  "docs/cli-reference/tool/traffic-generator/quick.md",
+  "docs/cli-reference/tool/traffic-generator/raw-packet-template.md",
+  "docs/cli-reference/tool/traffic-generator/port.md",
+  "docs/cli-reference/tool/traffic-generator/stats/latency-distribution.md",
+  "docs/cli-reference/tool/traffic-generator/stats/port.md",
+  "docs/cli-reference/tool/traffic-generator/stats/raw.md",
+  "docs/cli-reference/tool/traffic-generator/stats/stream.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/tool/speed-test.md",
-  "docs/cli-reference/tool/torch.md",
-  "docs/cli-reference/tool/traceroute.md",
-  "docs/cli-reference/tool/snmp-get.md",
-  "docs/cli-reference/tool/romon/ssh.md",
-  "docs/cli-reference/tool/snmp-walk.md",
-  "docs/cli-reference/tool/traffic-generator/inject.md",
-  "docs/cli-reference/tool/traffic-generator/inject-pcap.md",
-  "docs/cli-reference/tool/traffic-generator/packet-template.md"
+  "docs/cli-reference/tool/traffic-generator/stop.md",
+  "docs/cli-reference/tool/traffic-generator/stream.md",
+  "docs/cli-reference/tool/wol.md",
+  "docs/cli-reference/undo.md",
+  "docs/cli-reference/user/aaa.md",
+  "docs/cli-reference/user/active.md",
+  "docs/cli-reference/user/expire-password.md",
+  "docs/cli-reference/user/group.md",
+  "docs/cli-reference/user/settings.md",
+  "docs/cli-reference/user/ssh-keys/import.md",
+  "docs/cli-reference/user/ssh-keys/private/import.md",
+  "docs/cli-reference/user/ssh-keys/private.md",
+  "docs/cli-reference/tool/traffic-monitor.md",
+  "docs/cli-reference/tr069-client.md",
+  "docs/cli-reference/tool/traffic-generator.md"
  ],
- "completed_pages": 29,
+ "completed_pages": 25,
  "pending": {
-  "blocks": 27504,
+  "blocks": 27471,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 841,
-  "units": 28524,
+  "pages": 819,
+  "units": 28491,
   "bySection": {
    "docs": {
-    "blocks": 13525,
+    "blocks": 13492,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -113,184 +109,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/quick.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/raw-packet-template.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/tool/traffic-generator/start.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/stats/latency-distribution.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/stats/port.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/stats/raw.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/stats/stream.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/stop.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/stream.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/wol.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tr069-client.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/undo.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user/aaa.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user/active.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user/expire-password.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user/group.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user/settings.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user/ssh-keys/import.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user/ssh-keys/private/import.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user/ssh-keys/private.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -6836,26 +6656,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1420,
-  "shard_entries": 34746,
-  "merged_entries": 34385
+  "shard_files": 1425,
+  "shard_entries": 34779,
+  "merged_entries": 34418
  },
  "counts": {
-  "translated": 244,
+  "translated": 229,
   "llm_translated": 12,
-  "tm_reused": 232,
+  "tm_reused": 217,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T005241Z-58d53a",
+  "run_id": "20261219T012256Z-21332f",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T00:52:41.157Z",
-  "finished_at": "2026-12-19T01:16:57.177Z",
+  "started_at": "2026-12-19T01:22:56.513Z",
+  "finished_at": "2026-12-19T01:47:03.694Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 225,
-  "tm_merged_entries": 34337
+  "translated": 244,
+  "tm_merged_entries": 34385
  }
 }

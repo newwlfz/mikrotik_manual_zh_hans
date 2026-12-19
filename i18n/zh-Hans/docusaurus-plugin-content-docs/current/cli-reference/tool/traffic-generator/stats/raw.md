@@ -1,0 +1,41 @@
+---
+sidebar_key: "cli-reference/tool/traffic-generator/stats/raw"
+sidebar_position: 3
+title: "raw"
+source: https://manual.mikrotik.com/docs/cli-reference/tool/traffic-generator/stats/raw
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-19T01:52:23.961Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+## tool/traffic-generator/stats/raw 
+**类型：** Directory
+已完成或正在运行的测试的原始统计数据，按测量序列、端口和数据流分别列出。请参阅 [Traffic Generator](/docs/diagnostics-monitoring-and-troubleshooting) 指南。
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="seq" typ="enum (TOT) { TOT:0xffffffff }">Measurement sequence number, or TOT for totals.</ArgTableRow>
+<ArgTableRow arg="port" typ="composite { p: enum (TOT) { TOT:0xffffffff }
+, interface: iface_enum
+ }">Transmit/receive port and its interface, or TOT.</ArgTableRow>
+<ArgTableRow arg="id" typ="enum (TOT) { TOT:0xffffffff }">Stream ID, or TOT for totals across streams.</ArgTableRow>
+<ArgTableRow arg="tx-packet" typ="num">Total packets transmitted.</ArgTableRow>
+<ArgTableRow arg="tx-byte" typ="num">Total bytes transmitted.</ArgTableRow>
+<ArgTableRow arg="tx-rate" typ="num">Current transmit rate in bps.</ArgTableRow>
+<ArgTableRow arg="rx-packet" typ="num">Total packets received.</ArgTableRow>
+<ArgTableRow arg="rx-byte" typ="num">Total bytes received.</ArgTableRow>
+<ArgTableRow arg="rx-rate" typ="num">Current receive rate in bps.</ArgTableRow>
+<ArgTableRow arg="rx-ooo" typ="num">Received packets that were out of order.</ArgTableRow>
+<ArgTableRow arg="rx-bad-csum" typ="num">Received packets with a bad checksum.</ArgTableRow>
+<ArgTableRow arg="lost-packet" typ="num">Total lost packets (transmitted minus received).</ArgTableRow>
+<ArgTableRow arg="lost-byte" typ="num">Total lost bytes.</ArgTableRow>
+<ArgTableRow arg="lost-rate" typ="num">Current loss rate in bps.</ArgTableRow>
+<ArgTableRow arg="lost-ratio" typ="string">Loss as a percentage of transmitted packets.</ArgTableRow>
+<ArgTableRow arg="lat-min" typ="string">Minimum measured latency.</ArgTableRow>
+<ArgTableRow arg="lat-avg" typ="string">Average measured latency.</ArgTableRow>
+<ArgTableRow arg="lat-max" typ="string">Maximum measured latency.</ArgTableRow>
+<ArgTableRow arg="jitter" typ="string">Measured latency variation (jitter).</ArgTableRow>
+</ArgTable>
