@@ -9,7 +9,7 @@ tags:
   - 'matrix'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-matrix-synapse
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:46:58.961Z"
+translated_at: "2026-12-19T07:16:23.503Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

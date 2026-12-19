@@ -1,18 +1,19 @@
 ---
 sidebar_key: "getting-started/upgrading-to-v7"
 sidebar_position: 9
-title: "Upgrading to v7"
-description: 'Upgrade a router from RouterOS v6 to v7: what to prepare, how to run the upgrade, what the one-time configuration conversion does with BGP, OSPF, MPLS, routing filters, PIM-SM and User Manager, and what to check afterwards.'
+title: "升级到 v7"
+description: "将路由器从 RouterOS v6 升级到 v7：需要做哪些准备、如何执行升级、一次性配置转换会如何处理 BGP、OSPF、MPLS、路由过滤器、PIM-SM 和 User Manager，以及升级后需要检查哪些内容。"
 tags:
   - 'upgrade'
   - 'bgp'
   - 'ospf'
 source: https://manual.mikrotik.com/docs/getting-started/upgrading-to-v7
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:46:58.961Z"
+translated_at: "2026-12-19T07:16:23.503Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "升级到 v7"
 ---
 
 从 RouterOS v6 升级到 v7 的方式与在 v6 内升级相同：路由器安装新软件包并重新启动。在 v7 上首次启动期间，RouterOS 会将 v6 配置转换为 v7 格式。大多数路由器无需进一步操作，重新启动后即可正常工作。
@@ -220,14 +221,14 @@ LDP 需要到每个邻居传输地址的路由。如果路由来自路由协议�
 
 ## 路由过滤器 {#routing-filters}
 
-Routing filters use a script-like syntax in v7. A rule in [`/routing/filter/rule`](/docs/cli-reference/routing/filter/rule) can have the form "if .. then": it sets route attributes or applies an action when the condition matches.
+路由过滤器在 v7 中使用类似脚本的语法。[`/routing/filter/rule`](/docs/cli-reference/routing/filter/rule) 中的规则可以采用“if .. then”形式：当条件匹配时，设置路由属性或执行操作。
 
 ```ros
 /routing/filter/rule
 add chain=bgp-in rule="if (dst in 10.0.0.0/8) { accept; }"
 ```
 
-Rules of one chain are processed from the top, like firewall rules. A rule without an action changes the route and passes it to the next rule, so several `set` statements can be written one per line. The order of `set` statements matters, and one statement per rule shows from top to bottom what is applied:
+同一链中的规则自上而下处理，与防火墙规则相同。不带操作的规则会修改路由并将其传递给下一条规则，因此可以每行写一条 `set` 语句。`set` 语句的顺序很重要，每条规则一条语句，可以自上而下看出应用的顺序：
 
 ```ros
 /routing/filter/rule
@@ -236,22 +237,22 @@ add chain=bgp-set rule="set distance 77;"
 add chain=bgp-set rule="if (dst in 10.0.0.0/8) { accept; }"
 ```
 
-The upgrade converts each v6 filter rule to one v7 rule in the same chain, and keeps the comment. Check these points after the upgrade:
+升级过程会将每条 v6 过滤规则转换为同一链中的一条 v7 规则，并保留注释。升级后请检查以下几点：
 
-- A v6 option that v7 does not support is left out of the converted rule. The router adds a note to the comment of the rule that starts with `upgrade-notes:` and names the option, for example `'set-routing-mark to-isp2' not supported`, and disables all rules of that chain. While its rules are disabled, the chain accepts no routes. Review the chain, replace the unsupported option, and enable the rules.
-- A route that no rule of the chain accepts is rejected. In v6, a route that matched no rule was accepted. Make sure that each chain ends with the action that you expect for the remaining routes.
+- v7 不支持的 v6 选项会从转换后的规则中省略。路由器会在该规则的注释中添加一条以 `upgrade-notes:` 开头的说明，其中指明该选项，例如 `'set-routing-mark to-isp2' not supported`，并禁用该链中的所有规则。在规则被禁用期间，该链不接受任何路由。请检查该链，替换不支持的选项，然后启用这些规则。
+- 该链中没有任何规则接受的路由会被拒绝。在 v6 中，未匹配任何规则的路由会被接受。请确保每条链的末尾都带有你期望对剩余路由执行的操作。
 
-The [Route Selection and Filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering) page describes the rule syntax, and [Moving from ROSv6 to ROSv7](/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7#routing-filters) has more examples of converted rules.
+[Route Selection and Filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering) 页面介绍了规则语法，[Moving from ROSv6 to ROSv7](/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7#routing-filters) 中还有更多转换后规则的示例。
 
 ## PIM-SM
 
-The upgrade does not preserve the PIM configuration. Multicast routing is configured in the [`/routing/pimsm`](/docs/cli-reference/routing/pimsm) menu, and the separate `multicast` package is not required. Configure PIM-SM again after the upgrade as described on the [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) page.
+升级不会保留 PIM 配置。组播路由在 [`/routing/pimsm`](/docs/cli-reference/routing/pimsm) 菜单中配置，无需单独的 `multicast` 软件包。升级后请按照 [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) 页面所述重新配置 PIM-SM。
 
 ## User Manager
 
-RouterOS v7 has a new implementation of [User Manager](/docs/authentication-authorization-accounting/user-manager). It is configured in WinBox and in the console; the web interface for administrators is not available.
+RouterOS v7 采用了新的 [User Manager](/docs/authentication-authorization-accounting/user-manager) 实现。可在 WinBox 和控制台中进行配置；不提供供管理员使用的 Web 界面。
 
-The upgrade does not convert the User Manager configuration: a direct migration is not possible. The v6 database stays in its folder on the router, and the v7 User Manager starts with an empty database. The `database` menu shows the folder of the v6 database when it finds one:
+升级不会转换 User Manager 配置：无法直接迁移。v6 数据库会保留在路由器上的原文件夹中，v7 User Manager 则以空数据库启动。找到 v6 数据库时，`database` 菜单会显示其所在文件夹：
 
 ```ros
 /user-manager/database/print
@@ -264,36 +265,36 @@ The upgrade does not convert the User Manager configuration: a direct migration 
        free-disk-space: 27.6MiB       
 ```
 
-To migrate the v6 database, run [`/user-manager/database/migrate-legacy-db`](/docs/cli-reference/user-manager/database/migrate-legacy-db) with the path of that folder:
+要迁移 v6 数据库，请使用该文件夹的路径运行 [`/user-manager/database/migrate-legacy-db`](/docs/cli-reference/user-manager/database/migrate-legacy-db)：
 
 ```ros
 /user-manager/database/migrate-legacy-db database-path=user-manager
 ```
 
-The command migrates users, profiles, limitations, the links between them, and routers. When the v7 database already contains data, the command stops with an error. Add `overwrite=yes` to delete the data of the v7 database and migrate again.
+该命令会迁移用户、配置文件、限制、它们之间的关联以及路由器。当 v7 数据库已包含数据时，命令会报错并停止。添加 `overwrite=yes` 可删除 v7 数据库中的数据并重新迁移。
 
-Check the migrated entries, for example the limits of each limitation, before you enable User Manager. Alternatively, configure User Manager from scratch. The system [backup](/docs/getting-started/configuration-management/backup) does not contain the User Manager database.
+启用 User Manager 前，检查迁移后的条目，例如每个限制的限制值。或者，从头配置 User Manager。系统[备份](/docs/getting-started/configuration-management/backup)不包含 User Manager 数据库。
 
-## New features in v7
+## v7 新增功能 {#new-features-in-v7}
 
-RouterOS v7 has a new kernel. Routing no longer uses a route cache, and some tasks use more CPU and RAM than on v6.
+RouterOS v7 采用新内核。路由不再使用路由缓存，某些任务比 v6 占用更多 CPU 和 RAM。
 
-- New NTP client and server implementation.
-- Individual packages are merged: only the `routeros` package and a few extra packages remain.
-- New command line style with slashes between menu levels, for example `/ip/address/print`. Commands in the v6 style are still accepted.
-- Let's Encrypt certificates.
-- REST API.
-- UEFI boot mode on x86.
-- CHR FastPath support for the vmxnet3 and virtio-net drivers.
-- CAKE and FQ-CoDel queue types.
-- IPv6 NAT.
-- Layer 3 hardware offloading, QoS and MLAG on devices with Marvell Prestera switch chips.
-- MBIM driver with basic support for all modems that have an MBIM mode.
-- VRRP grouping, and connection tracking synchronization between VRRP nodes.
-- Virtual eXtensible Local Area Network (VXLAN).
-- L2TPv3.
-- OpenVPN over UDP.
-- WireGuard.
-- Hardware offloaded VLAN filtering on RTL8367 (RB4011, RB1100AHx4) and MT7621 (hEX, hEX S, RBM33G) switch chips.
-- ZeroTier on ARM and ARM64 devices.
-- CPU frequency scaling on x86 devices.
+- 新的 NTP 客户端和服务器实现。
+- 单个软件包已合并：仅保留 `routeros` 软件包和少数额外软件包。
+- 新的命令行风格在菜单层级之间使用斜杠，例如 `/ip/address/print`。仍接受 v6 风格的命令。
+- Let's Encrypt 证书。
+- REST API。
+- x86 上支持 UEFI 启动模式。
+- CHR 支持 vmxnet3 和 virtio-net 驱动的 FastPath。
+- CAKE 和 FQ-CoDel 队列类型。
+- IPv6 NAT。
+- 在配备 Marvell Prestera 交换芯片的设备上支持三层硬件卸载、QoS 和 MLAG。
+- MBIM 驱动，为所有支持 MBIM 模式的调制解调器提供基本支持。
+- VRRP 分组，以及 VRRP 节点之间的连接跟踪同步。
+- 虚拟可扩展局域网（VXLAN）。
+- L2TPv3。
+- OpenVPN over UDP。
+- WireGuard。
+- 在 RTL8367（RB4011、RB1100AHx4）和 MT7621（hEX、hEX S、RBM33G）交换芯片上支持硬件卸载 VLAN 过滤。
+- ARM 和 ARM64 设备上的 ZeroTier。
+- x86 设备上的 CPU 频率调节。

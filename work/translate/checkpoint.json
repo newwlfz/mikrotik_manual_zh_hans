@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T064700Z-3b3e64",
- "started_at": "2026-12-19T06:47:00.003Z",
- "started_ms": 1797662820003,
+ "run_id": "20261219T071624Z-7e9208",
+ "started_at": "2026-12-19T07:16:24.749Z",
+ "started_ms": 1797664584749,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797664320003,
- "deadline": "2026-12-19T07:12:00.003Z",
+ "deadline_ms": 1797666084749,
+ "deadline": "2026-12-19T07:41:24.749Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T07:11:14.299Z",
- "stopped_ms": 1797664274299,
- "elapsed_ms": 1454296,
- "headroom_ms": 45704,
+ "finished_at": "2026-12-19T07:40:30.049Z",
+ "stopped_ms": 1797666030049,
+ "elapsed_ms": 1445300,
+ "headroom_ms": 54700,
  "cursor": {
   "section": "docs",
-  "file_rel": "getting-started/upgrading-to-v7.md",
-  "page_index": 26
+  "file_rel": "high-availability-solutions/vrrp.md",
+  "page_index": 16
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
@@ -25,42 +25,32 @@
   "docs/cli-reference/compare-versions.md",
   "docs/containers/user-guides/container-matrix-synapse.md",
   "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs/getting-started/routeros-licensing/x86.md",
-  "docs/getting-started/securing-your-router.md",
-  "docs/hardware/disks/smart.md",
-  "docs/getting-started.md",
-  "docs/hardware/disks.md",
-  "docs/hardware/grounding.md",
-  "docs/hardware/lcd-touchscreen.md",
-  "docs/hardware/leds.md",
-  "docs/hardware/peripherals.md",
-  "docs/hardware/mtu-in-routeros.md",
-  "docs/hardware/ports.md",
-  "docs/getting-started/software-specifications.md",
-  "docs/hardware/product-naming.md",
-  "docs/hardware/routerboard.md",
-  "docs/hardware/try-before-rma.md",
-  "docs/hardware/s-plus-rj10-general-guidance.md",
-  "docs/hardware.md",
-  "docs/hardware/poe-out.md",
+  "docs/high-availability-solutions/load-balancing/failover-wan-backup.md",
+  "docs/getting-started/upgrading-to-v7.md",
   "docs/high-availability-solutions/bonding.md",
-  "docs/hardware/usb-features.md",
-  "docs/getting-started/upgrading-to-v7.md"
+  "docs/high-availability-solutions/load-balancing.md",
+  "docs/high-availability-solutions/multi-chassis-link-aggregation-group.md",
+  "docs/high-availability-solutions/user-guides/bonding-examples.md",
+  "docs/high-availability-solutions.md",
+  "docs/high-availability-solutions/user-guides/vrrp-configuration-examples.md",
+  "docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
+  "docs/high-availability-solutions/load-balancing/per-connection-classifier.md",
+  "docs/high-availability-solutions/vrrp.md"
  ],
- "completed_pages": 26,
+ "completed_pages": 16,
  "pending": {
-  "blocks": 21966,
-  "titles": 552,
+  "blocks": 21610,
+  "titles": 544,
   "labels": 2,
-  "descriptions": 217,
-  "pages": 650,
-  "units": 22737,
+  "descriptions": 208,
+  "pages": 642,
+  "units": 22364,
   "bySection": {
    "docs": {
-    "blocks": 8395,
-    "titles": 148,
+    "blocks": 8039,
+    "titles": 140,
     "sidebar_labels": 0,
-    "descriptions": 215
+    "descriptions": 206
    },
    "docs-7.25": {
     "blocks": 99,
@@ -126,88 +116,24 @@
    },
    {
     "section": "docs",
-    "path": "getting-started/upgrading-to-v7.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/bonding.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/load-balancing/failover-wan-backup.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "high-availability-solutions/load-balancing/per-connection-classifier.md",
-    "blocks": 53,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/load-balancing.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/multi-chassis-link-aggregation-group.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/user-guides/bonding-examples.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/user-guides/vrrp-configuration-examples.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "high-availability-solutions/vrrp.md",
-    "blocks": 69,
+    "blocks": 50,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "high-availability-solutions.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-    "blocks": 126,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -5305,26 +5231,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1487,
-  "shard_entries": 40152,
-  "merged_entries": 39747
+  "shard_files": 1491,
+  "shard_entries": 40509,
+  "merged_entries": 40102
  },
  "counts": {
-  "translated": 781,
-  "llm_translated": 120,
-  "tm_reused": 661,
-  "titles": 19,
+  "translated": 552,
+  "llm_translated": 179,
+  "tm_reused": 373,
+  "titles": 10,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T061634Z-dbe44f",
+  "run_id": "20261219T064700Z-3b3e64",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T06:16:34.515Z",
-  "finished_at": "2026-12-19T06:40:52.800Z",
+  "started_at": "2026-12-19T06:47:00.003Z",
+  "finished_at": "2026-12-19T07:11:14.299Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1079,
-  "tm_merged_entries": 39187
+  "translated": 781,
+  "tm_merged_entries": 39747
  }
 }

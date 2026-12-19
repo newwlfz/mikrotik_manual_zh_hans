@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T06:47:00.003Z",
- "finished_at": "2026-12-19T07:14:05.836Z",
+ "started_at": "2026-12-19T07:16:24.749Z",
+ "finished_at": "2026-12-19T07:44:11.076Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 781,
- "translated_blocks": 120,
- "translated_titles": 19,
+ "translated": 552,
+ "translated_blocks": 179,
+ "translated_titles": 10,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 120,
- "tm_reused": 661,
- "pages": 26,
+ "llm_translated": 179,
+ "tm_reused": 373,
+ "pages": 16,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -27,7 +27,7 @@
   },
   {
    "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "reason": "echo",
+   "reason": "not_translated",
    "sample": "## VLANs"
   }
  ],
@@ -41,7 +41,7 @@
   {
    "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
    "heading": "VLANs",
-   "reason": "echo"
+   "reason": "not_translated"
   }
  ],
  "image_alignment_warning": 0,
@@ -52,9 +52,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4016,
+  "unchanged": 4034,
   "baselined": 0,
-  "created": 795,
+  "created": 777,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -165,18 +165,18 @@
   ]
  },
  "pending": {
-  "blocks": 21966,
-  "titles": 552,
+  "blocks": 21610,
+  "titles": 544,
   "labels": 2,
-  "descriptions": 217,
-  "pages": 650,
-  "units": 22737,
+  "descriptions": 208,
+  "pages": 642,
+  "units": 22364,
   "bySection": {
    "docs": {
-    "blocks": 8395,
-    "titles": 148,
+    "blocks": 8039,
+    "titles": 140,
     "sidebar_labels": 0,
-    "descriptions": 215
+    "descriptions": 206
    },
    "docs-7.25": {
     "blocks": 99,
@@ -242,88 +242,24 @@
    },
    {
     "section": "docs",
-    "path": "getting-started/upgrading-to-v7.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/bonding.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/load-balancing/failover-wan-backup.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "high-availability-solutions/load-balancing/per-connection-classifier.md",
-    "blocks": 53,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/load-balancing.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/multi-chassis-link-aggregation-group.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/user-guides/bonding-examples.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "high-availability-solutions/user-guides/vrrp-configuration-examples.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "high-availability-solutions/vrrp.md",
-    "blocks": 69,
+    "blocks": 50,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "high-availability-solutions.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-    "blocks": 126,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -5421,9 +5357,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 123672,
-  "completion": 70142,
-  "calls": 84
+  "prompt": 106794,
+  "completion": 43604,
+  "calls": 79
  },
  "model": "deepseek-v4.1-flash",
  "error": null
