@@ -2,13 +2,13 @@
 sidebar_key: "user-guides/routing-and-networking-protocols/vrf"
 sidebar_position: 5
 title: "VRF"
-description: 'Configure VRFs in RouterOS: create a VRF and its routing table, routes and gateways in a VRF, VRF-aware services, firewall rules for VRF interfaces, VRF-lite internet access with NAT, route leaking with static routes and BGP VPN, and an MPLS VPN (L3VPN) between two PE routers.'
+description: "在 RouterOS 中配置 VRF：创建 VRF 及其路由表、VRF 中的路由和网关、支持 VRF 的服务、针对 VRF 接口的防火墙规则、使用 NAT 的 VRF-lite 互联网访问、通过静态路由和 BGP VPN 实现路由泄露，以及两台 PE 路由器之间的 MPLS VPN（L3VPN）。"
 tags:
   - 'routing'
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/vrf
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-19T12:11:35.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -186,7 +186,7 @@ Columns: NAME, PORT, PROTO, VRF, MAX-SESSIONS
 add chain=input action=accept protocol=icmp in-interface=cust-a
 ```
 
-A filter rule with a member port of a VRF in `in-interface` or `out-interface` is marked invalid and does not match:
+在 `in-interface` 或 `out-interface` 中指定 VRF 成员端口的过滤规则会被标记为无效，且不会匹配：
 
 ```text
 [admin@MikroTik] > /ip/firewall/filter/print
@@ -203,8 +203,7 @@ is a member of `LAN`. On a router with the default configuration, `LAN` lists th
 the bridge and add to a VRF is no longer in `LAN`: add it to the list (`/interface/list/member/add list=LAN
 interface=ether3`), or the default input rule that drops traffic not from `LAN` drops its traffic to the router.
 
-To match only one of several interfaces of a VRF, mark the connections in the mangle `prerouting` chain, where
-`in-interface` accepts the member port, and match the connection mark in the filter:
+要仅匹配 VRF 的多个接口中的一个，请在 mangle 的 `prerouting` 链中标记连接（其中 `in-interface` 接受该成员端口），然后在过滤规则中匹配连接标记：
 
 ```ros
 /ip/firewall/mangle
@@ -214,7 +213,7 @@ add chain=prerouting action=mark-connection connection-state=new \
 add chain=input action=accept connection-mark=from-ether3
 ```
 
-After a ping from a host on `ether3`, the rule counts the packets:
+从 `ether3` 上的主机执行 Ping 后，该规则会统计数据包：
 
 ```text
 [admin@MikroTik] > /ip/firewall/filter/print stats
@@ -223,11 +222,9 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 0 input  accept    168        3
 ```
 
-## VRF-lite: internet access for two customers
+## VRF-lite：为两个客户提供互联网访问 {#vrf-lite-internet-access-for-two-customers}
 
-The router of the previous sections connects two customers, `cust-a` on `ether3` and `cust-b` on `ether4`, to the
-internet provider on `ether2`. Each VRF has a default route through 172.16.1.1 in `main`. Add source NAT for the
-customers and send the replies back into the right VRF:
+前几节中的路由器将两个客户（`ether3` 上的 `cust-a` 和 `ether4` 上的 `cust-b`）连接到 `ether2` 上的互联网服务提供商。每个 VRF 都有一条经由 `main` 中 172.16.1.1 的默认路由。为客户添加源 NAT，并将回复发回正确的 VRF：
 
 ```ros
 /ip/firewall/nat
@@ -243,12 +240,9 @@ add chain=prerouting action=mark-routing in-interface=ether2 \
     connection-mark=cust-b-conn new-routing-mark=cust-b passthrough=no
 ```
 
-The replies arrive on `ether2`, which is in `main`. Without the routing marks, the router routes them by the `main`
-table, which has no route to the customer networks, and the customers get no reply. The connection mark records
-the VRF of each connection, and the routing mark sends its replies to the VRF's table.
+回复到达位于 `main` 的 `ether2`。如果没有路由标记，路由器会按 `main` 表转发这些回复，而该表中没有通往客户网络的路由，因此客户收不到回复。连接标记记录每条连接所属的 VRF，路由标记则把其回复发送到该 VRF 对应的表中。
 
-Check from a host in each customer network, for example 192.168.1.2 and 192.168.2.2, that an internet address
-answers (the hosts in these outputs are RouterOS routers):
+在每个客户网络中的主机上（例如 192.168.1.2 和 192.168.2.2）进行检查，确认互联网地址能够应答（这些输出中的主机是 RouterOS 路由器）：
 
 ```text
 [admin@MikroTik] > /ping 198.51.100.1 count=3
@@ -270,9 +264,8 @@ answers (the hosts in these outputs are RouterOS routers):
    max-rtt=1ms479us
 ```
 
-The default route through the provider's gateway in `main` does not connect the customers: the router looks up their
-traffic only in their own VRF table, and only the gateway is resolved in `main`. Check that the customers stay apart.
-From the host 192.168.2.2 in `cust-b`, the host 192.168.1.2 in `cust-a` does not answer:
+`main` 中经由提供商网关的默认路由并不能让各客户互通：路由器只在各客户自己的 VRF 表中查找其流量，而网关只在 `main` 中解析。检查各客户是否保持隔离。
+从 `cust-b` 中的主机 192.168.2.2 出发，`cust-a` 中的主机 192.168.1.2 无应答：
 
 ```text
 [admin@MikroTik] > /ping 192.168.1.2 count=3
@@ -283,7 +276,7 @@ From the host 192.168.2.2 in `cust-b`, the host 192.168.1.2 in `cust-a` does not
     sent=3 received=0 packet-loss=100%
 ```
 
-On the router itself, a ping uses the `main` table unless you name the VRF with `vrf`:
+在路由器本身上，除非用 `vrf` 指定 VRF，否则 Ping 使用 `main` 表：
 
 ```text
 [admin@MikroTik] > /ping 192.168.1.2 count=3
@@ -304,16 +297,15 @@ On the router itself, a ping uses the `main` table unless you name the VRF with 
    max-rtt=524us
 ```
 
-## Leak routes between VRFs
+## 在 VRF 之间泄漏路由 {#leak-routes-between-vrfs}
 
-VRFs keep their customers apart. When two VRFs must reach each other, copy routes between them (route leaking).
-For more than a few routes, use BGP VPN on the router: it copies the routes by
-route target, without a BGP session. For single networks, static routes are enough.
+VRF 使各客户彼此隔离。当两个 VRF 必须互相通信时，在它们之间复制路由（路由泄漏）。
+路由数量较多时，在路由器上使用 BGP VPN：它按 route target 复制路由，无需 BGP 会话。对于单个网络，静态路由即可满足需求。
 
-### Static leaking of connected networks
+### 直连网络的静态泄漏 {#static-leaking-of-connected-networks}
 
-In this example, the hosts in `cust-a` (192.168.1.0/24) and `cust-b` (192.168.2.0/24) reach each other. Each VRF
-gets a route to the other VRF's connected network, with the interface and VRF of that network as the gateway:
+在此示例中，`cust-a`（192.168.1.0/24）和 `cust-b`（192.168.2.0/24）中的主机可以互相访问。每个 VRF
+都会获得一条通往另一个 VRF 的直连网络的路由，并以该网络的接口和 VRF 作为网关：
 
 ```ros
 /ip/route
@@ -334,8 +326,8 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
   DAc 192.168.2.0/24  ether4@cust-b  cust-b                0
 ```
 
-From a host in `cust-b`, the host 192.168.1.2 in `cust-a` answers, but the router's own address 192.168.1.1 in
-`cust-a` does not:
+从 `cust-b` 中的主机访问时，`cust-a` 中的主机 192.168.1.2 会响应，但
+`cust-a` 中路由器自身的地址 192.168.1.1 不会响应：
 
 ```text
 [admin@MikroTik] > /ping 192.168.1.2 count=3
@@ -356,8 +348,8 @@ From a host in `cust-b`, the host 192.168.1.2 in `cust-a` answers, but the route
     sent=3 received=0 packet-loss=100%
 ```
 
-An `interface@vrf` gateway works only for forwarded traffic. To reach the router's addresses in the other VRF
-too, use the VRF interface as the gateway:
+`interface@vrf` 网关仅适用于转发流量。要同时访问另一个 VRF 中路由器的地址，
+请使用 VRF 接口作为网关：
 
 ```ros
 /ip/route
@@ -389,14 +381,12 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 ```
 
 :::warning
-Leaking overlapping networks between VRFs does not work.
+在 VRF 之间泄漏重叠网络不可行。
 :::
 
-### Leak one server to and from main
+### 将单台服务器泄漏到 main 及从 main 泄漏 {#leak-one-server-to-and-from-main}
 
-A single host can be leaked in the same way between a VRF and `main`. In this example, a monitoring server at
-172.16.1.1 on the `main` side (the network of `ether2`) reaches the host 192.168.1.2 in `cust-a`. The `main` table
-gets a route to the host, and `cust-a` gets a route back to the server's network:
+单台主机也可以按照相同方式在 VRF 与 `main` 之间泄漏。在本示例中，`main` 一侧（`ether2` 所在网络）上地址为 172.16.1.1 的监控服务器可访问 `cust-a` 中的主机 192.168.1.2。`main` 表获得一条通往该主机的路由，`cust-a` 则获得一条返回该服务器所在网络的路由：
 
 ```ros
 /ip/route
@@ -414,9 +404,7 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 9 As 172.16.1.0/24   ether2              cust-a                1
 ```
 
-The server needs a route to 192.168.1.2 through the router (172.16.1.2), and the host a route to 172.16.1.0/24
-through 192.168.1.1. The server reaches the host, but not the router's address 192.168.1.1 in `cust-a`, which is not
-leaked:
+服务器需要通过路由器（172.16.1.2）到达 192.168.1.2 的路由，该主机则需要通过 192.168.1.1 到达 172.16.1.0/24 的路由。服务器可以访问该主机，但无法访问路由器在 `cust-a` 中的地址 192.168.1.1，因为该地址未被泄漏：
 
 ```text
 [admin@MikroTik] > /ping 192.168.1.2 count=3
@@ -437,15 +425,11 @@ leaked:
     sent=3 received=0 packet-loss=100%
 ```
 
-A leaked route passes all traffic between the two networks. To allow only some of it, add firewall filter rules in
-the `forward` chain, with the VRF interface (`cust-a`) in `in-interface` or `out-interface`.
+泄漏的路由会在两个网络之间转发所有流量。若只允许其中一部分流量，在 `forward` 链中添加防火墙过滤规则，并在 `in-interface` 或 `out-interface` 中指定 VRF 接口（`cust-a`）。
 
-### Dynamic leaking with BGP VPN
+### 使用 BGP VPN 进行动态泄漏 {#dynamic-leaking-with-bgp-vpn}
 
-[`/routing/bgp/vpn`](/docs/cli-reference/routing/bgp/vpn) exports the routes of a VRF with an export route target
-and imports the routes whose route target is in its import list. On one router this copies routes between VRFs
-without a BGP session. A BGP VPN needs a BGP instance. This example replaces the static routes of the previous
-example and leaks the connected IPv4 and IPv6 networks of the two VRFs:
+[`/routing/bgp/vpn`](/docs/cli-reference/routing/bgp/vpn) 使用导出路由目标导出 VRF 的路由，并导入其路由目标位于导入列表中的路由。在单台路由器上，这会在 VRF 之间复制路由，而无需 BGP 会话。BGP VPN 需要一个 BGP 实例。本例替换上一示例中的静态路由，并泄漏两个 VRF 的直连 IPv4 和 IPv6 网络：
 
 ```ros
 /ip/route
@@ -467,7 +451,7 @@ add name=cust-b instance=bgp1 vrf=cust-b \
     import.route-targets=65000:1
 ```
 
-Each VRF now has the other VRF's networks, with the VRF interface as the gateway (flag `y`):
+现在每个 VRF 都拥有另一个 VRF 的网络，并以该 VRF 接口作为网关（标志 `y`）：
 
 ```text
 [admin@MikroTik] > /ip/route/print where dst-address in 192.168.0.0/16
@@ -491,7 +475,7 @@ DAy 2001:db8:1::/64  cust-a@cust-a  cust-b              200
 DAc 2001:db8:2::/64  ether4@cust-b  cust-b                0
 ```
 
-The imported route carries the route target and the route distinguisher of the VPN it came from:
+导入的路由携带其来源 VPN 的路由目标和路由标识符：
 
 ```text
 [admin@MikroTik] > /routing/route/print detail where routing-table=cust-a && dst-address=192.168.2.0/24
@@ -503,8 +487,7 @@ Ay afi=ip contribution=active dst-address=192.168.2.0/24 routing-table=cust-a
    route-distinguisher="65000:2" debug.fwp-ptr=0x20282660
 ```
 
-Only the route types in `export.redistribute` are exported: the static default routes of the VRFs stay in their
-own VRF. The host in `cust-b` reaches both the host and the router's address in `cust-a`:
+只有 `export.redistribute` 中的路由类型会被导出：VRF 的静态默认路由保留在各自的 VRF 中。`cust-b` 中的主机可以到达 `cust-a` 中的主机和路由器地址：
 
 ```text
 [admin@MikroTik] > /ping 192.168.1.1 count=3
@@ -516,12 +499,9 @@ own VRF. The host in `cust-b` reaches both the host and the router's address in 
    max-rtt=334us
 ```
 
-## MPLS VPN between two PE routers
+## 两台 PE 路由器之间的 MPLS VPN {#mpls-vpn-between-two-pe-routers}
 
-In this example, an MPLS backbone of two provider edge routers (PE1 and PE2) connects the two sites of the
-customer `cust-one`, CE1 and CE2. The links from the PEs to the customer routers are in the `cust-one` VRF. The
-PEs run [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) on the backbone link and exchange the VRF routes as VPNv4 routes over iBGP between their
-loopback addresses.
+在本示例中，由两台运营商边缘路由器（PE1 和 PE2）组成的 MPLS 骨干网络连接客户 `cust-one` 的两个站点 CE1 和 CE2。从 PE 到客户路由器的链路位于 `cust-one` VRF 中。两台 PE 在骨干链路上运行 [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp)，并通过其环回地址之间的 iBGP 以 VPNv4 路由的形式交换 VRF 路由。
 
 ```mermaid
 graph LR
@@ -548,7 +528,7 @@ add address=10.3.3.4/24 interface=ether2
 add dst-address=10.1.1.0/24 gateway=10.3.3.3
 ```
 
-**PE1** (`ether2` to PE2, `ether3` to CE1)
+**PE1**（`ether2` 连接 PE2，`ether3` 连接 CE1）
 
 ```ros
 /ip/address
@@ -575,7 +555,7 @@ add name=cust-one instance=bgp1 vrf=cust-one \
     export.redistribute=connected
 ```
 
-**PE2** (`ether2` to PE1, `ether3` to CE2)
+**PE2**（`ether2` 连接 PE1，`ether3` 连接 CE2）
 
 ```ros
 /ip/address
@@ -602,13 +582,13 @@ add name=cust-one instance=bgp1 vrf=cust-one \
     export.redistribute=connected
 ```
 
-In this example, a static route to the other PE's loopback address replaces an IGP. In a larger backbone, run
-[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) or another IGP between the PEs and the P routers, as on the [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) page. Each PE
-uses its own route distinguisher (one per site, explained later on this page), and both use the same route target 1.1.1.1:111, so each PE imports the other PE's `cust-one` routes.
+在本示例中，使用指向对端 PE 环回地址的静态路由替代 IGP。在较大的骨干网中，应在 PE 与 P 路由器之间运行
+[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 或其他 IGP，如 [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) 页面所示。每个 PE
+使用各自的路由区分符（每个站点一个，本页后文将说明），且两者使用相同的路由目标 1.1.1.1:111，因此每个 PE 都会导入对端 PE 的 `cust-one` 路由。
 
-### Check the MPLS VPN
+### 检查 MPLS VPN {#check-the-mpls-vpn}
 
-The BGP session carries the `vpnv4` address family:
+BGP 会话承载 `vpnv4` 地址族：
 
 ```text
 [admin@MikroTik] > /routing/bgp/session/print
@@ -622,7 +602,7 @@ Flags: E - ESTABLISHED
      last-started=2026-12-02 10:56:11 prefix-count=1
 ```
 
-The `cust-one` table on PE1 has the connected network of CE1 and the network of CE2, learned from PE2 (flag `y`):
+PE1 上的 `cust-one` 表包含 CE1 的直连网络和从 PE2 学到的 CE2 网络（标志 `y`）：
 
 ```text
 [admin@MikroTik] > /ip/route/print where routing-table=cust-one
@@ -633,8 +613,7 @@ DAc 10.1.1.0/24  ether3@cust-one  cust-one              0
 DAy 10.3.3.0/24  10.5.5.3         cust-one            200
 ```
 
-The VPNv4 routes are in the `main` table: the local network exported from the VRF, and the remote one received from
-PE2. The destination carries the route distinguisher after `&`, and `label` is the VPN label:
+VPNv4 路由位于 `main` 表中：一条是从 VRF 导出的本地网络，另一条是从 PE2 接收的远端网络。目的地址在 `&` 之后携带路由区分符，`label` 为 VPN 标签：
 
 ```text
 [admin@MikroTik] > /routing/route/print detail where afi=vpnv4
@@ -651,9 +630,7 @@ Ab afi=vpnv4 contribution=active dst-address=10.3.3.0/24&1.1.1.2:111
    .origin=incomplete debug.fwp-ptr=0x202825A0
 ```
 
-The 10.3.3.0/24 route is imported into `cust-one` because the route target of its extended communities
-(`rt:1.1.1.1:111`) is in the `import.route-targets` of the VPN. CE1 reaches CE2, and the traceroute shows the label
-on the backbone hop:
+10.3.3.0/24 路由被导入 `cust-one`，因为其扩展团体属性（`rt:1.1.1.1:111`）中的路由目标位于该 VPN 的 `import.route-targets` 中。CE1 可以访问 CE2，并且 traceroute 显示骨干跳上带有标签：
 
 ```text
 [admin@MikroTik] > /ping 10.3.3.4 count=3
@@ -674,31 +651,18 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV, STATUS
 2  10.3.3.4  0%       1  1.3ms  1.3  1.3   1.3          0
 ```
 
-The label in the traceroute is the VPN label 16 of the route. PE2 advertises an implicit-null LDP label for its
-loopback address (the BGP next hop), so PE1 sends the packets with the VPN label only. The LDP label mapping for the
-other PE's loopback address is required: when LDP is disabled on PE1, the 10.3.3.0/24 route stays in `cust-one`, but
-CE1 no longer reaches CE2.
+Traceroute 中的标签是该路由的 VPN 标签 16。PE2 为其环回地址（即 BGP 下一跳）宣告 implicit-null LDP 标签，因此 PE1 仅使用 VPN 标签发送数据包。仍需另一台 PE 环回地址的 LDP 标签映射：当在 PE1 上禁用 LDP 时，10.3.3.0/24 路由会保留在 `cust-one` 中，但 CE1 无法再到达 CE2。
 
-### Route distinguisher per site or per customer
+### 按站点或按客户分配路由区分符 {#route-distinguisher-per-site-or-per-customer}
 
-A customer network can be connected to more than one PE, for example a site with two uplinks. In this example, the
-network 10.12.0.0/24 is connected to PE1 (`ether5`, 10.12.0.1) and to PE2 (10.12.0.2), both in `cust-one`. The
-[route distinguisher](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target) can be assigned in two ways:
+一个客户网络可以连接到多台 PE，例如一个拥有两条上联链路的站点。在本示例中，网络 10.12.0.0/24 连接到 PE1（`ether5`，10.12.0.1）和 PE2（10.12.0.2），两者均属于 `cust-one`。[路由区分符](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target) 可通过两种方式分配：
 
-- Per customer: the VPN has the same route distinguisher on every PE.
-- Per site: each PE uses its own route distinguisher for the VPN.
+- 按客户：该 VPN 在每台 PE 上使用相同的路由区分符。
+- 按站点：每台 PE 为该 VPN 使用各自的路由区分符。
 
-With the same route distinguisher, both PEs export the same VPNv4 route, 10.12.0.0/24&1.1.1.1:111. BGP selects one
-best route for it, and each PE prefers its own export. The route from the other PE stays a candidate in the VPNv4
-table and is not imported into the VRF. When the local network fails, the PE withdraws its route, selects the
-other PE's route and imports it into the VRF. Only then can traffic use the other site. A similar selection happens when the exported
-route is a BGP route learned from the CE, where the BGP best-path selection picks one of them.
+使用相同的路由区分符时，两台 PE 导出相同的 VPNv4 路由 10.12.0.0/24&1.1.1.1:111。BGP 为其选择一条最佳路由，且每台 PE 都优先选择自己导出的路由。来自另一台 PE 的路由在 VPNv4 表中作为候选保留，不会被导入 VRF。当本地网络发生故障时，该 PE 撤销自己的路由，选择另一台 PE 的路由并将其导入 VRF。只有到那时，流量才能使用另一站点。当导出的路由是从 CE 学习到的 BGP 路由时，也会出现类似的选择过程，此时由 BGP 最佳路径选择从中挑选一条。
 
-With a route distinguisher per site, the two VPNv4 routes have different destinations
-(10.12.0.0/24&1.1.1.1:111 and 10.12.0.0/24&1.1.1.2:111). Both are kept and both are imported into the VRF, where
-the route from the other site waits as a candidate next to the connected route. Per-site route distinguishers are
-the reason PE1 and PE2 use 1.1.1.1:111 and 1.1.1.2:111 in the example. Add the shared network to `cust-one` on both
-PEs:
+为每个站点配置一个路由区分符时，两条 VPNv4 路由具有不同的目的地（10.12.0.0/24&1.1.1.1:111 和 10.12.0.0/24&1.1.1.2:111）。两条路由都会保留，并都会导入 VRF，其中来自另一站点的路由作为候选与直连路由并列等待。示例中 PE1 和 PE2 分别使用 1.1.1.1:111 和 1.1.1.2:111，原因就在于按站点使用路由区分符。在两台 PE 上都将共享网络添加到 `cust-one`：
 
 **PE1**
 
@@ -718,8 +682,7 @@ set [find name=cust-one] interfaces=ether3,ether5
 add address=10.12.0.2/24 interface=ether5
 ```
 
-On PE1, the connected route is active, and the route from PE2 waits in `cust-one` as a candidate (flag `y` without
-`A`):
+在 PE1 上，直连路由处于活动状态，而来自 PE2 的路由作为候选在 `cust-one` 中等待（标志为 `y`，不含 `A`）：
 
 ```text
 [admin@MikroTik] > /ip/route/print where dst-address=10.12.0.0/24
@@ -757,10 +720,9 @@ Ab afi=vpnv4 contribution=active dst-address=10.12.0.0/24&1.1.1.2:111
    .origin=incomplete debug.fwp-ptr=0x202825A0
 ```
 
-To influence which of the routes is used, see [route selection and filtering](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering).
+如需影响最终使用哪条路由，请参阅[路由选择与过滤](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)。
 
-The next section adds a second customer whose VPN imports `cust-one`. Before you continue, remove the shared network
-from `cust-one` on both PEs:
+下一节会添加第二个客户，其 VPN 导入 `cust-one`。继续之前，请在两台 PE 上从 `cust-one` 中移除共享网络：
 
 ```ros
 /ip/address
@@ -769,13 +731,9 @@ remove [find interface=ether5]
 set [find name=cust-one] interfaces=ether3
 ```
 
-### Exchange routes between two customers
+### 在两个客户之间交换路由 {#exchange-routes-between-two-customers}
 
-By default, a site of one VPN has no access to another VPN: separate routing keeps customers private and allows
-overlapping prefixes. Exchanging routes between VPNs breaks both, but it is sometimes needed, for example during the
-migration of two customers to one network. This example continues from the two-PE example, after the shared
-network of the previous section is removed. PE2 gets a second customer, `cust-two` on `ether4` (10.4.4.0/24, CE3
-at 10.4.4.5), and the two VPNs import each other's route targets.
+默认情况下，一个 VPN 的站点无法访问另一个 VPN：相互独立的路由可保证客户之间的隔离，并允许前缀重叠。在 VPN 之间交换路由会破坏这两点，但有时确实需要，例如在两个客户迁移到同一个网络的过程中。本示例承接双 PE 示例，在移除上一节的共享网络之后继续。PE2 增加第二个客户，即 `ether4` 上的 `cust-two`（10.4.4.0/24，CE3 位于 10.4.4.5），两个 VPN 互相导入对方的路由目标。
 
 ```mermaid
 graph LR
@@ -831,7 +789,7 @@ add dst-address=10.1.1.0/24 gateway=10.4.4.3
 add dst-address=10.3.3.0/24 gateway=10.4.4.3
 ```
 
-On PE2, both VRF tables now hold the networks of both customers:
+现在，PE2 上的两个 VRF 表都包含两个客户的网络：
 
 ```text
 [admin@MikroTik] > /ip/route/print where routing-table~"cust"
@@ -846,9 +804,7 @@ DAy 10.3.3.0/24  cust-one@cust-one  cust-two            200
 DAc 10.4.4.0/24  ether4@cust-two    cust-two              0
 ```
 
-10.1.1.0/24 comes from PE1 and is imported into both tables. 10.3.3.0/24 and 10.4.4.0/24 are each connected in one
-table and imported into the other: PE2 exports them to its local VPNv4 table and imports them again by route target.
-Such a route has the VRF interface as the gateway and no BGP session attributes:
+10.1.1.0/24 来自 PE1，并被导入到两个表中。10.3.3.0/24 和 10.4.4.0/24 各自连接在一个表中，并被导入到另一个表：PE2 将它们导出到其本地 VPNv4 表，并按路由目标再次导入。此类路由以 VRF 接口作为网关，且没有 BGP 会话属性：
 
 ```text
 [admin@MikroTik] > /routing/route/print detail where routing-table=cust-one && dst-address=10.4.4.0/24
@@ -860,7 +816,7 @@ Ay afi=ip contribution=active dst-address=10.4.4.0/24 routing-table=cust-one
    route-distinguisher="2.2.2.2:222" debug.fwp-ptr=0x202C27E0
 ```
 
-CE1 of `cust-one` reaches CE3 of `cust-two`:
+`cust-one` 的 CE1 可到达 `cust-two` 的 CE3：
 
 ```text
 [admin@MikroTik] > /ping 10.4.4.5 count=3
@@ -872,12 +828,9 @@ CE1 of `cust-one` reaches CE3 of `cust-two`:
    max-rtt=2ms490us
 ```
 
-### Interoperate with a Cisco PE
+### 与 Cisco PE 互通 {#interoperate-with-a-cisco-pe}
 
-PE2 can be a Cisco router. The following Cisco configuration matches the `cust-one` VPN of PE1. It uses the route
-distinguisher 1.1.1.1:111 and the route target 1.1.1.1:111, and announces the connected network 10.3.3.0/24 of
-`FastEthernet1/0`. The route distinguisher does not have to match PE1's: as with the RouterOS PE2, a separate route
-distinguisher per site works. The route targets have to match.
+PE2 可以是 Cisco 路由器。以下 Cisco 配置与 PE1 的 `cust-one` VPN 相匹配。该配置使用路由区分符 1.1.1.1:111 和路由目标 1.1.1.1:111，并通告 `FastEthernet1/0` 上连接的网络 10.3.3.0/24。路由区分符不必与 PE1 的一致：与 RouterOS PE2 一样，每个站点使用单独的路由区分符即可。路由目标必须一致。
 
 ```text
 ip vrf cust-one
@@ -914,7 +867,7 @@ exit-address-family
 ip route 10.5.5.2 255.255.255.255 10.2.2.2
 ```
 
-The VPNv4 and VRF tables on the Cisco PE:
+Cisco PE 上的 VPNv4 和 VRF 表：
 
 ```text
 PE2#show ip bgp vpnv4 all
@@ -944,7 +897,7 @@ B 10.1.1.0 [200/0] via 10.5.5.2, 00:05:33
 C 10.3.3.0 is directly connected, FastEthernet1/0
 ```
 
-For the second customer, the Cisco configuration adds the `cust-two` VRF and the cross-customer route targets:
+对于第二个客户，Cisco 配置会添加 `cust-two` VRF 以及跨客户路由目标：
 
 ```text
 ip vrf cust-one
@@ -971,23 +924,19 @@ redistribute connected
 exit-address-family
 ```
 
-## Technical details
+## 技术细节 {#technical-details}
 
 ### VRF interface
 
-Each VRF adds an interface of type `vrf` with the VRF's name. It is the gateway of routes that lead into the VRF
-(`cust-a@cust-a`), the interface that firewall filter rules match in `in-interface` and `out-interface` for traffic of
-the VRF's ports, and the gateway of routes that BGP VPN imports from another VRF on the same router.
+每个 VRF 都会添加一个类型为 `vrf`、以该 VRF 名称命名的接口。它是通往该 VRF 的路由的网关（`cust-a@cust-a`），是防火墙过滤规则针对该 VRF 端口流量在 `in-interface` 和 `out-interface` 中匹配的接口，也是 BGP VPN 从同一路由器上的另一个 VRF 导入的路由的网关。
 
-### Hardware offloading
+### 硬件卸载 {#hardware-offloading}
 
-On devices with L3 hardware offloading, VRF routes can be offloaded: see
-[Hardware-offloaded VRF](/docs/bridging-and-switching/l3-hardware-offloading#hardware-offloaded-vrf).
+在支持 L3 硬件卸载的设备上，VRF 路由可以卸载：请参阅[硬件卸载的 VRF](/docs/bridging-and-switching/l3-hardware-offloading#hardware-offloaded-vrf)。
 
 ## References
 
-- [RFC 4364: BGP/MPLS IP Virtual Private Networks (VPNs)](https://www.rfc-editor.org/rfc/rfc4364)
-- Luc De Ghein, *MPLS Fundamentals*, chapter 7, Cisco Press, 2006.
+- [RFC 4364：BGP/MPLS IP 虚拟专用网络（VPN）](https://www.rfc-editor.org/rfc/rfc4364)
+- Luc De Ghein，*MPLS Fundamentals*，第 7 章，Cisco Press，2006。
 
-For all properties, see the CLI reference of [`/ip/vrf`](/docs/user-guides/routing-and-networking-protocols/vrf) and
-[`/routing/bgp/vpn`](/docs/cli-reference/routing/bgp/vpn).
+有关所有属性，请参阅 [`/ip/vrf`](/docs/user-guides/routing-and-networking-protocols/vrf) 和 [`/routing/bgp/vpn`](/docs/cli-reference/routing/bgp/vpn) 的 CLI 参考。

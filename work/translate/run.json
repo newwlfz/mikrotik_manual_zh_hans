@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T11:41:28.760Z",
- "finished_at": "2026-12-19T12:09:20.528Z",
+ "started_at": "2026-12-19T12:11:36.302Z",
+ "finished_at": "2026-12-19T12:38:12.067Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 893,
- "translated_blocks": 584,
- "translated_titles": 17,
+ "translated": 884,
+ "translated_blocks": 582,
+ "translated_titles": 12,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 584,
- "tm_reused": 309,
- "pages": 29,
+ "llm_translated": 582,
+ "tm_reused": 302,
+ "pages": 28,
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
@@ -31,18 +31,39 @@
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   },
   {
+   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+   "reason": "structure",
+   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
+  },
+  {
    "file": "docs/management-tools/console.md",
    "reason": "mdx-structure-unfixable",
    "sample": "After the banner, the router can print other information: the [`/system/note`](/"
   },
   {
-   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
    "reason": "structure",
-   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
+   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
+  },
+  {
+   "file": "docs/virtual-private-networks/ipip.md",
+   "reason": "echo",
+   "sample": "## Keepalive"
+  },
+  {
+   "file": "docs/virtual-private-networks/ipsec/site-to-site.md",
+   "reason": "length_ratio",
+   "sample": "The configuration is the same with the addresses changed:"
   }
  ],
  "policy_bilingual": {},
- "heading_untranslated": [],
+ "heading_untranslated": [
+  {
+   "file": "docs/virtual-private-networks/ipip.md",
+   "heading": "Keepalive",
+   "reason": "echo"
+  }
+ ],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
@@ -51,9 +72,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4176,
+  "unchanged": 4195,
   "baselined": 0,
-  "created": 638,
+  "created": 619,
   "preserved": 0,
   "stale": 95,
   "rebuilt": 0,
@@ -161,18 +182,18 @@
   ]
  },
  "pending": {
-  "blocks": 16203,
-  "titles": 451,
+  "blocks": 15515,
+  "titles": 441,
   "labels": 2,
-  "descriptions": 71,
-  "pages": 492,
-  "units": 16727,
+  "descriptions": 53,
+  "pages": 478,
+  "units": 16011,
   "bySection": {
    "docs": {
-    "blocks": 2632,
-    "titles": 47,
+    "blocks": 1944,
+    "titles": 37,
     "sidebar_labels": 0,
-    "descriptions": 69
+    "descriptions": 51
    },
    "docs-7.25": {
     "blocks": 99,
@@ -231,143 +252,39 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
-    "blocks": 3,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/rpki.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 60,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/6to4.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/eoip.md",
-    "blocks": 41,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/gre.md",
-    "blocks": 28,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "virtual-private-networks/ipip.md",
-    "blocks": 56,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/firewall-and-routing.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/road-warrior-ikev2-certificates.md",
-    "blocks": 62,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/road-warrior-ikev2-eap.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/route-based-ipsec-xfrm.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "virtual-private-networks/ipsec/site-to-site.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/troubleshooting.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec.md",
-    "blocks": 49,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md",
-    "blocks": 17,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "virtual-private-networks/l2tp.md",
-    "blocks": 46,
+    "blocks": 6,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -375,23 +292,15 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/openvpn.md",
-    "blocks": 43,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "virtual-private-networks/pppoe/ipv6-pd-over-ppp.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links.md",
-    "blocks": 15,
+    "blocks": 7,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -399,7 +308,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/pppoe.md",
-    "blocks": 33,
+    "blocks": 29,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -4153,9 +4062,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 315321,
-  "completion": 144680,
-  "calls": 219
+  "prompt": 316614,
+  "completion": 123534,
+  "calls": 230
  },
  "model": "deepseek-v4.1-flash",
  "error": null

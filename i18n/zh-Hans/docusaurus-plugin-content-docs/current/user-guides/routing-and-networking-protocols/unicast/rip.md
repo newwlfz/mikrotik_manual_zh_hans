@@ -2,13 +2,13 @@
 sidebar_key: "user-guides/routing-and-networking-protocols/unicast/rip"
 sidebar_position: 6
 title: "RIP"
-description: 'Configure RIP in RouterOS: a three-router RIPv2 example, checking neighbors and routes, default route, passive and strict interfaces, static neighbors, interface cost, MD5 authentication, routing filters and RIPng for IPv6.'
+description: "在 RouterOS 中配置 RIP：三台路由器的 RIPv2 示例、检查邻居和路由、默认路由、被动接口和严格接口、静态邻居、接口开销、MD5 认证、路由过滤器以及用于 IPv6 的 RIPng。"
 tags:
   - 'routing'
   - 'rip'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-19T12:11:35.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -266,12 +266,9 @@ DAr 2001:db8:1::/64  fe80::90e8:17ff:fe7b:46cc%ether2  main                120
 
 ### 定时器 {#timers}
 
-- `update-interval`: the interval between updates, 1 to 1800 seconds. Updates are sent about every 30
-  seconds by default.
-- `route-timeout`: when no update for a route arrives for this time, the route is removed from the
-  routing table and advertised with metric 16. 5 to 1800 seconds. Default: 180.
-- `route-gc-timeout`: how long the router keeps advertising a timed-out route with metric 16 before it
-  stops advertising it. 5 to 1800 seconds.
+- `update-interval`：更新之间的间隔，1 到 1800 秒。默认情况下大约每 30 秒发送一次更新。
+- `route-timeout`：当某条路由在该时间内没有收到更新时，该路由将从路由表中删除，并以度量值 16 通告。5 到 1800 秒。默认值：180。
+- `route-gc-timeout`：路由器在停止通告以度量值 16 通告的超时路由之前，继续通告该路由的时长。5 到 1800 秒。
 
-All properties are described in the CLI reference, starting from
-[`/routing/rip/instance`](/docs/cli-reference/routing/rip/instance).
+所有属性均在 CLI 参考中说明，从
+[`/routing/rip/instance`](/docs/cli-reference/routing/rip/instance) 开始。

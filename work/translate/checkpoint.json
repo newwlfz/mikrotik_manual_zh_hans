@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T114128Z-b5a883",
- "started_at": "2026-12-19T11:41:28.760Z",
- "started_ms": 1797680488760,
+ "run_id": "20261219T121136Z-e52e9b",
+ "started_at": "2026-12-19T12:11:36.302Z",
+ "started_ms": 1797682296302,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797681988760,
- "deadline": "2026-12-19T12:06:28.760Z",
+ "deadline_ms": 1797683796302,
+ "deadline": "2026-12-19T12:36:36.302Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T12:05:30.574Z",
- "stopped_ms": 1797681930574,
- "elapsed_ms": 1441814,
- "headroom_ms": 58186,
+ "finished_at": "2026-12-19T12:35:36.303Z",
+ "stopped_ms": 1797683736303,
+ "elapsed_ms": 1440001,
+ "headroom_ms": 59999,
  "cursor": {
   "section": "docs",
-  "file_rel": "user-guides/routing-and-networking-protocols/unicast/rpki.md",
-  "page_index": 29
+  "file_rel": "virtual-private-networks/l2tp.md",
+  "page_index": 28
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
@@ -26,44 +26,43 @@
   "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
   "docs/management-tools/console.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/bfd.md",
-  "docs/user-guides/routing-and-networking-protocols/routing-decision.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/bgp/faq.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md",
-  "docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/bgp.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/is-is.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/evpn.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/ospf.md",
-  "docs/user-guides/routing-and-networking-protocols.md",
-  "docs/user-guides.md",
-  "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rpki.md"
+  "docs/user-guides/routing-and-networking-protocols/unicast/rpki.md",
+  "docs/virtual-private-networks/6to4.md",
+  "docs/virtual-private-networks/gre.md",
+  "docs/virtual-private-networks/eoip.md",
+  "docs/virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros.md",
+  "docs/virtual-private-networks/ipsec/firewall-and-routing.md",
+  "docs/user-guides/routing-and-networking-protocols/vrf.md",
+  "docs/virtual-private-networks/ipip.md",
+  "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
+  "docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm.md",
+  "docs/virtual-private-networks/ipsec/road-warrior-ikev2-eap.md",
+  "docs/virtual-private-networks/ipsec/troubleshooting.md",
+  "docs/virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md",
+  "docs/virtual-private-networks/ipsec/road-warrior-ikev2-certificates.md",
+  "docs/virtual-private-networks/ipsec/site-to-site.md",
+  "docs/virtual-private-networks/ipsec.md",
+  "docs/virtual-private-networks/pppoe/ipv6-pd-over-ppp.md",
+  "docs/virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links.md",
+  "docs/virtual-private-networks/pppoe.md",
+  "docs/virtual-private-networks/openvpn.md",
+  "docs/virtual-private-networks/l2tp.md"
  ],
- "completed_pages": 29,
+ "completed_pages": 28,
  "pending": {
-  "blocks": 16203,
-  "titles": 451,
+  "blocks": 15515,
+  "titles": 441,
   "labels": 2,
-  "descriptions": 71,
-  "pages": 492,
-  "units": 16727,
+  "descriptions": 53,
+  "pages": 478,
+  "units": 16011,
   "bySection": {
    "docs": {
-    "blocks": 2632,
-    "titles": 47,
+    "blocks": 1944,
+    "titles": 37,
     "sidebar_labels": 0,
-    "descriptions": 69
+    "descriptions": 51
    },
    "docs-7.25": {
     "blocks": 99,
@@ -122,143 +121,39 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
-    "blocks": 3,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/rpki.md",
-    "blocks": 17,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 60,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/6to4.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/eoip.md",
-    "blocks": 41,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/gre.md",
-    "blocks": 28,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "virtual-private-networks/ipip.md",
-    "blocks": 56,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/firewall-and-routing.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/ikev2-eap-between-nordvpn-and-routeros.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/road-warrior-ikev2-certificates.md",
-    "blocks": 62,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/road-warrior-ikev2-eap.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/route-based-ipsec-xfrm.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "virtual-private-networks/ipsec/site-to-site.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec/troubleshooting.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/ipsec.md",
-    "blocks": 49,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "virtual-private-networks/l2tp/lac-and-lns-setup-with-cisco-as-lac.md",
-    "blocks": 17,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "virtual-private-networks/l2tp.md",
-    "blocks": 46,
+    "blocks": 6,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -266,23 +161,15 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/openvpn.md",
-    "blocks": 43,
+    "blocks": 15,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "virtual-private-networks/pppoe/ipv6-pd-over-ppp.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links.md",
-    "blocks": 15,
+    "blocks": 7,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -290,7 +177,7 @@
    {
     "section": "docs",
     "path": "virtual-private-networks/pppoe.md",
-    "blocks": 33,
+    "blocks": 29,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -4044,26 +3931,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1546,
-  "shard_entries": 45703,
-  "merged_entries": 45261
+  "shard_files": 1552,
+  "shard_entries": 46383,
+  "merged_entries": 45939
  },
  "counts": {
-  "translated": 893,
-  "llm_translated": 584,
-  "tm_reused": 309,
-  "titles": 17,
+  "translated": 884,
+  "llm_translated": 582,
+  "tm_reused": 302,
+  "titles": 12,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T111246Z-82208b",
+  "run_id": "20261219T114128Z-b5a883",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T11:12:46.660Z",
-  "finished_at": "2026-12-19T11:36:46.660Z",
+  "started_at": "2026-12-19T11:41:28.760Z",
+  "finished_at": "2026-12-19T12:05:30.574Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 809,
-  "tm_merged_entries": 44554
+  "translated": 893,
+  "tm_merged_entries": 45261
  }
 }

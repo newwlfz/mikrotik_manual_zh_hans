@@ -2,14 +2,14 @@
 sidebar_key: "user-guides/routing-and-networking-protocols/unicast/rpki"
 sidebar_position: 7
 title: "RPKI"
-description: 'RPKI in RouterOS: connect to an RPKI validator with the RTR protocol, check prefixes, reject BGP routes with an invalid origin in a routing filter, and validate AS paths with ASPA. RTR versions, validator selection in a group, timers and states.'
+description: "RouterOS 中的 RPKI：使用 RTR 协议连接至 RPKI 验证器，检查前缀，在路由过滤器中拒绝源 AS 无效的 BGP 路由，并使用 ASPA 验证 AS 路径。RTR 版本、组中的验证器选择、计时器和状态。"
 tags:
   - 'rpki'
   - 'bgp'
   - 'aspa'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rpki
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-19T12:11:35.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -196,74 +196,52 @@ set [find name=upstream] input.filter=bgp-in-aspa
 
 检查取决于路由的来源方向，该方向由角色给出。对于来自客户、横向对等体、路由服务器或路由服务器客户端的路由，预期路径仅向上：路径中的每个 AS 都是其前一个 AS 的提供商。对于来自提供商的路由，预期路径先向上到达一个顶部 AS，然后仅向下。
 
-- `valid` - The ASPA data authorizes each hop of the AS path for its direction.
-- `invalid` - The ASPA data proves that the path breaks this rule: for a path that is expected to only
-  go up, at least one AS is not an authorized provider of the AS before it; for a route from a provider,
-  the path goes down and then up again. The route is likely a route leak.
-- `unknown` - The path is neither proven valid nor invalid, because ASes of the path have no ASPA object.
-- `unverified` - ASPA validation did not run, for example because the BGP session has no RFC 9234 role.
-  The `/routing/route` output does not show the `rpki-aspa` attribute in this state.
+- `valid` - ASPA 数据为其方向授权 AS 路径的每一跳。
+- `invalid` - ASPA 数据证明该路径违反此规则：对于预期仅向上走的路径，至少有一个 AS 不是其前一个 AS 的授权提供商；对于来自提供商的路由，路径先向下再向上。该路由很可能是路由泄漏。
+- `unknown` - 该路径既未被证明有效也未被证明无效，因为该路径中的 AS 没有 ASPA 对象。
+- `unverified` - ASPA 验证未运行，例如因为 BGP 会话没有 RFC 9234 角色。在这种状态下，`/routing/route` 输出不显示 `rpki-aspa` 属性。
 
-ASPA validation only provides the state. The filter rules define the action. The `else` branch of the
-example accepts routes with the `valid`, `unknown` and `unverified` state. Add stricter rules to handle
-those states according to your routing policy.
+ASPA 验证仅提供状态。过滤规则定义操作。示例的 `else` 分支接受状态为 `valid`、`unknown` 和 `unverified` 的路由。根据路由策略添加更严格的规则来处理这些状态。
 
-### Verify ASPA validation
+### 验证 ASPA 验证 {#verify-aspa-validation}
 
-Check that the session uses version 2 with `/routing/rpki/session/print detail`, then check the ASPA
-state of the routes:
+使用 `/routing/rpki/session/print detail` 检查会话是否使用版本 2，然后检查路由的 ASPA 状态：
 
 ```ros
 /routing/route/print detail where rpki-aspa=invalid
 ```
 
-The `rpki-check` and `rpki-query` commands check prefix origin data only. The ASPA state depends on the
-complete AS path and the BGP role, so use the `rpki-aspa` route attribute or a filter rule to check it.
+`rpki-check` 和 `rpki-query` 命令仅检查前缀源数据。ASPA 状态取决于完整的 AS 路径和 BGP 角色，因此请使用 `rpki-aspa` 路由属性或过滤规则进行检查。
 
-## Technical details
+## 技术细节 {#technical-details}
 
-### Session states
+### 会话状态 {#session-states}
 
-The `state` field of [`/routing/rpki/session`](/docs/cli-reference/routing/rpki/session) shows:
+[`/routing/rpki/session`](/docs/cli-reference/routing/rpki/session) 的 `state` 字段显示：
 
-- `idle` - The session is not connected, for example another entry of the group is used.
-- `connecting` - The router opens the TCP connection to the validator.
-- `prepare` - The router sent a Reset Query (for the complete data) or a Serial Query (for the changes)
-  and waits for the Cache Response.
-- `loading` - The router receives data.
-- `sync` - The data is complete. The `session`, `serial` and `version` fields are shown.
-- `error` - The connection failed, for example the validator does not listen on the port. A session
-  that has not synchronized yet tries again after a few seconds. When a query of a synchronized session
-  fails, the session connects again after `retry-interval`.
+- `idle` - 会话未连接，例如使用了该组中的另一个条目。
+- `connecting` - 路由器打开到验证器的 TCP 连接。
+- `prepare` - 路由器已发送 Reset Query（用于获取完整数据）或 Serial Query（用于获取变更），
+  并等待 Cache Response。
+- `loading` - 路由器正在接收数据。
+- `sync` - 数据已完整。此时显示 `session`、`serial` 和 `version` 字段。
+- `error` - 连接失败，例如验证器未在该端口上监听。尚未同步的会话会在几秒后重试。
+  已同步的会话在查询失败时，会在 `retry-interval` 之后重新连接。
 
-### Timers
+### 定时器 {#timers}
 
-- `refresh-interval` (default 3600 seconds, range 1 to 86400) - How often the router asks the validator
-  for new data (an RTR serial query).
-- `expire-interval` (default 7200 seconds, range 600 to 172800) - How long the data of a session stays
-  valid when no update arrives. The `expires` field of the session counts it down, and each successful
-  query starts it again.
-- `retry-interval` (default 600 seconds, range 1 to 7200) - How long the router waits before it connects
-  again after a failed query.
+- `refresh-interval`（默认 3600 秒，范围 1 到 86400）- 路由器向验证器请求新数据的频率（RTR 序列查询）。
+- `expire-interval`（默认 7200 秒，范围 600 到 172800）- 未收到更新时，会话数据保持有效的时长。会话的 `expires` 字段会对此倒计时，每次成功查询都会重新开始计时。
+- `retry-interval`（默认 600 秒，范围 1 到 7200）- 查询失败后，路由器在再次连接前等待的时长。
 
-The router uses the configured intervals. The timer values that a version 1 or 2 validator sends
-with its data do not change them.
+路由器使用配置的间隔。版本 1 或 2 验证器随其数据发送的计时器值不会更改这些间隔。
 
-When the validator stops answering, the session goes to the `error` state and the group keeps its data
-until `expires` reaches zero. Then the group has no data: `rpki-check` prints `rpki group not ready` and
-the routes are `unverified`.
+当验证器停止响应时，会话进入 `error` 状态，该组会保留其数据，直到 `expires` 归零。此后该组没有数据：`rpki-check` 输出 `rpki group not ready`，路由处于 `unverified` 状态。
 
-A validator can also notify the router of new data. The router then asks for the changes without
-waiting for the refresh interval.
+验证器还可以向路由器通知新数据。此时路由器会请求这些更改，而无需等待刷新间隔。
 
-### Where the connection goes
+### 连接的去向 {#where-the-connection-goes}
 
-The RTR session is a TCP connection from the router to the validator, in the routing table of the
-[`vrf`](/docs/user-guides/routing-and-networking-protocols/unicast/rpki#vrf) parameter (default `main`). The
-[VRF](/docs/user-guides/routing-and-networking-protocols/vrf) page lists RPKI among the VRF-aware services. The connection is plain TCP: RouterOS has
-no settings for an SSH, TLS or TCP-AO transport.
+RTR 会话是从路由器到验证器的 TCP 连接，位于 [`vrf`](/docs/user-guides/routing-and-networking-protocols/unicast/rpki#vrf) 参数（默认 `main`）对应的路由表中。[VRF](/docs/user-guides/routing-and-networking-protocols/vrf) 页面将 RPKI 列为支持 VRF 的服务之一。该连接使用纯 TCP：RouterOS 没有针对 SSH、TLS 或 TCP-AO 传输的设置。
 
-Properties of all menus: [`/routing/rpki`](/docs/user-guides/routing-and-networking-protocols/unicast/rpki),
-[`/routing/rpki/session`](/docs/cli-reference/routing/rpki/session),
-[`rpki-check`](/docs/cli-reference/routing/rpki/rpki-check),
-[`rpki-query`](/docs/cli-reference/routing/rpki/rpki-query).
+所有菜单的属性：[`/routing/rpki`](/docs/user-guides/routing-and-networking-protocols/unicast/rpki)、[`/routing/rpki/session`](/docs/cli-reference/routing/rpki/session)、[`rpki-check`](/docs/cli-reference/routing/rpki/rpki-check)、[`rpki-query`](/docs/cli-reference/routing/rpki/rpki-query)。
