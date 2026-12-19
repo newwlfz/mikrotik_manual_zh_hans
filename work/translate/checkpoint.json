@@ -1,56 +1,60 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T094537Z-9cf5dc",
- "started_at": "2026-12-19T09:45:37.157Z",
- "started_ms": 1797673537157,
+ "run_id": "20261219T101507Z-05f218",
+ "started_at": "2026-12-19T10:15:07.100Z",
+ "started_ms": 1797675307100,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797675037157,
- "deadline": "2026-12-19T10:10:37.157Z",
+ "deadline_ms": 1797676807100,
+ "deadline": "2026-12-19T10:40:07.100Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T10:09:44.555Z",
- "stopped_ms": 1797674984555,
- "elapsed_ms": 1447398,
- "headroom_ms": 52602,
+ "finished_at": "2026-12-19T10:39:14.408Z",
+ "stopped_ms": 1797676754408,
+ "elapsed_ms": 1447308,
+ "headroom_ms": 52692,
  "cursor": {
   "section": "docs",
-  "file_rel": "storage/btrfs/raid.md",
-  "page_index": 16
+  "file_rel": "management-tools/cmr.md",
+  "page_index": 20
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/network-management/dhcp/server.md",
   "docs/management-tools/console.md",
-  "docs/network-management/proxy/reverse-proxy.md",
-  "docs/network-management/proxy/web-proxy.md",
-  "docs/network-management/openflow.md",
-  "docs/network-management/socks/socksify.md",
-  "docs/network-management/socks.md",
-  "docs/network-management/proxy.md",
-  "docs/network-management.md",
-  "docs/storage/btrfs/maintenance.md",
   "docs/mobile-networking/lte-5g.md",
-  "docs/management-tools/cmr.md",
-  "docs/storage/btrfs/raid.md"
+  "docs/storage/btrfs.md",
+  "docs/storage/dlna.md",
+  "docs/storage/btrfs/raid.md",
+  "docs/storage/encrypted-storage.md",
+  "docs/storage/btrfs/snapshots.md",
+  "docs/storage/iscsi.md",
+  "docs/storage/nfs.md",
+  "docs/storage/raid/moving-array.md",
+  "docs/storage/raid/hot-spare.md",
+  "docs/storage/ramdisk.md",
+  "docs/storage/rsync.md",
+  "docs/storage/raid.md",
+  "docs/storage/nvme-over-tcp.md",
+  "docs/management-tools/cmr.md"
  ],
- "completed_pages": 16,
+ "completed_pages": 20,
  "pending": {
-  "blocks": 18401,
-  "titles": 495,
+  "blocks": 18094,
+  "titles": 490,
   "labels": 2,
-  "descriptions": 143,
-  "pages": 564,
-  "units": 19041,
+  "descriptions": 131,
+  "pages": 552,
+  "units": 18717,
   "bySection": {
    "docs": {
-    "blocks": 4830,
-    "titles": 91,
+    "blocks": 4523,
+    "titles": 86,
     "sidebar_labels": 0,
-    "descriptions": 141
+    "descriptions": 129
    },
    "docs-7.25": {
     "blocks": 99,
@@ -101,7 +105,7 @@
    {
     "section": "docs",
     "path": "management-tools/cmr.md",
-    "blocks": 60,
+    "blocks": 16,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -116,112 +120,16 @@
    },
    {
     "section": "docs",
-    "path": "mobile-networking/lte-5g.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/btrfs/raid.md",
-    "blocks": 43,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/btrfs/snapshots.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/btrfs.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/dlna.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/encrypted-storage.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/iscsi.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/nfs.md",
-    "blocks": 9,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "storage/nvme-over-tcp.md",
-    "blocks": 34,
+    "blocks": 1,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/raid/hot-spare.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/raid/moving-array.md",
-    "blocks": 5,
-    "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
     "path": "storage/raid.md",
-    "blocks": 33,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/ramdisk.md",
-    "blocks": 14,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/rsync.md",
-    "blocks": 10,
+    "blocks": 7,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -4607,26 +4515,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1519,
-  "shard_entries": 43515,
-  "merged_entries": 43088
+  "shard_files": 1523,
+  "shard_entries": 43806,
+  "merged_entries": 43378
  },
  "counts": {
-  "translated": 512,
-  "llm_translated": 76,
-  "tm_reused": 436,
+  "translated": 503,
+  "llm_translated": 169,
+  "tm_reused": 334,
   "titles": 7,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T091612Z-824f85",
+  "run_id": "20261219T094537Z-9cf5dc",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T09:16:12.438Z",
-  "finished_at": "2026-12-19T09:40:12.438Z",
+  "started_at": "2026-12-19T09:45:37.157Z",
+  "finished_at": "2026-12-19T10:09:44.555Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 949,
-  "tm_merged_entries": 42781
+  "translated": 512,
+  "tm_merged_entries": 43088
  }
 }

@@ -7,7 +7,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/cmr
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:45:35.955Z"
+translated_at: "2026-12-19T10:15:06.164Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -664,64 +664,64 @@ upgrade-job-finished 事件是没有设备上下文的系统事件，因此上�
      links=*ether6(poe=powered-on,tx=0,rx=0)--*ether1(,tx=0,rx=0)
 ```
 
-Here `ether2` on `CRS354` is linked to `ether1` on `RB5009UPr`, and `ether6` hands PoE power to `ether1` on `hAP`. A `*` before a port name marks a direct, physical link between the two ports; `poe=powered-on` and `poe=waiting-for-load` show the PoE state of each side, and `tx`/`rx` show the traffic counters. A link that only connects two layouts, such as the link between `CRS354` and `To_Floor_1`, carries no ports.
+`CRS354` 上的 `ether2` 连接到 `RB5009UPr` 上的 `ether1`，`ether6` 向 `hAP` 上的 `ether1` 提供 PoE 供电。端口名称前的 `*` 表示两个端口之间的直接物理链路；`poe=powered-on` 和 `poe=waiting-for-load` 显示双方的 PoE 状态，`tx`/`rx` 显示流量计数器。仅连接两个布局的链路（例如 `CRS354` 与 `To_Floor_1` 之间的链路）不包含端口。
 
-Node coordinates are relative to the layout center, so `x=0, y=0` marks the center and negative values are allowed. `x` increases to the right and `y` increases downward, so a smaller `y` places a node higher on the map: in the screenshot above, the node with `y=-113` is near the top and the node with `y=227` is at the bottom. The `print` output shows the coordinates as signed numbers, for example `y=-113`.
+节点坐标相对于布局中心，因此 `x=0, y=0` 表示中心，允许使用负值。`x` 向右增大，`y` 向下增大，因此较小的 `y` 使节点在地图上的位置更高：在上方截图中，`y=-113` 的节点靠近顶部，`y=227` 的节点位于底部。`print` 输出将坐标显示为带符号的数字，例如 `y=-113`。
 
 ### WiFi links
 
-A link between an access point and a device connected to it over WiFi, for example a CMR client in station mode, is built from [neighbor discovery](/docs/system-information-and-utilities/neighbor-discovery) between the two devices. On the access point, discovery must run on the interface where the traffic of the device arrives. This interface depends on the `vlan-id` of the CMR WiFi network, which `/cmr/wifi/print` on the server shows. On the access point, `/ip/neighbor/discovery-settings/print` shows the interface list that discovery uses in `discover-interface-list`.
+接入点与通过 WiFi 连接到它的设备（例如处于 station 模式的 CMR 客户端）之间的链路，通过两台设备之间的[邻居发现](/docs/system-information-and-utilities/neighbor-discovery)建立。在接入点上，发现必须运行在设备流量到达的接口上。该接口取决于 CMR WiFi 网络的 `vlan-id`，服务器上的 `/cmr/wifi/print` 会显示该值。在接入点上，`/ip/neighbor/discovery-settings/print` 在 `discover-interface-list` 中显示发现所使用的接口列表。
 
-A CMR WiFi network without `vlan-id` makes the WiFi interfaces of the access point dynamic. A discovery list with only static interfaces, such as `LAN` of the default configuration or the built-in `static` list, does not contain them. The clients of such a network have no network access (see the Bridge and VLAN section of WiFi configuration), but the access point and a CMR client in station mode still discover each other when the list contains the right interfaces:
+不带 `vlan-id` 的 CMR WiFi 网络会使接入点的 WiFi 接口变为动态接口。仅包含静态接口的发现列表（例如默认配置的 `LAN` 或内置的 `static` 列表）不会包含这些动态接口。此类网络的客户端没有网络访问权限（请参阅 WiFi 配置中的 Bridge 和 VLAN 一节），但当列表包含正确的接口时，接入点和处于 station 模式的 CMR 客户端仍能相互发现：
 
-- On a WiFi 7 access point, the WiFi link runs over the MLD interface that CMR creates, not over the `wifi` interfaces. CMR creates this interface again, for example when the CMR WiFi network is disabled and enabled, and a list entry for the old interface then no longer matches. Use a discovery list that includes the built-in `dynamic` list, which holds the dynamic interfaces of the device.
-- On other access points, add the `wifi` interfaces to the discovery list or to a separate list for discovery.
+- 在 WiFi 7 接入点上，WiFi 链路通过 CMR 创建的 MLD 接口运行，而不是通过 `wifi` 接口。例如，禁用并启用 CMR WiFi 网络时，CMR 会重新创建该接口，此时旧接口的列表条目不再匹配。请使用包含内置 `dynamic` 列表的发现列表，该列表保存设备的动态接口。
+- 在其他接入点上，将 `wifi` 接口添加到发现列表，或添加到单独用于发现的列表。
 
-For example, on a WiFi 7 access point with the default configuration, run discovery on the `LAN` interfaces and on the dynamic interfaces:
+例如，在采用默认配置的 WiFi 7 接入点上，对 `LAN` 接口和动态接口运行发现：
 
 ```ros
 [admin@MikroTik] > /interface/list/add name=discovery include=LAN,dynamic
 [admin@MikroTik] > /ip/neighbor/discovery-settings/set discover-interface-list=discovery
 ```
 
-The static WAN port `ether1` stays out of discovery. Check which other dynamic interfaces the device has with `/interface/print where dynamic`, because discovery now runs on them too.
+静态 WAN 端口 `ether1` 不参与发现。使用 `/interface/print where dynamic` 查看设备还有哪些动态接口，因为发现现在也会在这些接口上运行。
 
-A CMR WiFi network with `vlan-id` adds the WiFi interfaces to a bridge with the `vlan-id` as their PVID, so the traffic of the device is in that VLAN. Discovery on the bridge and on the WiFi interfaces does not see the device, because the bridge interface is not in that VLAN. On an access point whose bridge has no VLAN filtering, for example the `bridge` of the default configuration, create a VLAN interface for the VLAN on that bridge and add it to the discovery list. `/interface/bridge/port/print` on the access point shows the bridge and the PVID of the WiFi interfaces. For example, for a network with `vlan-id=10`:
+带有 `vlan-id` 的 CMR WiFi 网络会将 WiFi 接口添加到网桥，并将 `vlan-id` 作为其 PVID，因此设备流量位于该 VLAN 中。在网桥和 WiFi 接口上运行发现无法看到该设备，因为网桥接口不在该 VLAN 中。在网桥未启用 VLAN 过滤的接入点上（例如默认配置中的 `bridge`），为该网桥上的 VLAN 创建 VLAN 接口，并将其添加到发现列表。接入点上的 `/interface/bridge/port/print` 会显示网桥以及 WiFi 接口的 PVID。例如，对于 `vlan-id=10` 的网络：
 
 ```ros
 [admin@MikroTik] > /interface/vlan/add name=vlan10 vlan-id=10 interface=bridge
 [admin@MikroTik] > /interface/list/member/add list=LAN interface=vlan10
 ```
 
-After a discovery interval, 30 seconds by default, `/ip/neighbor/print` on the access point lists the connected device, and `rebuild-links` on the server creates the WiFi link.
+经过一个发现间隔（默认 30 秒），接入点上的 `/ip/neighbor/print` 会列出已连接的设备，服务器上的 `rebuild-links` 会创建 WiFi 链路。
 
-## Application traffic
+## 应用流量 {#application-traffic}
 
-CMR can collect application traffic statistics from selected devices. Select the devices by labels with the `apptraffic-devices` setting in the [`/cmr`](/docs/management-tools/cmr) menu, which by default selects the devices with the `gateway` label; the server then enables the application traffic classifier (`/tool/apptraffic`) on the selected devices:
+CMR 可以从选定的设备收集应用流量统计信息。在 [`/cmr`](/docs/management-tools/cmr) 菜单中通过 `apptraffic-devices` 设置按标签选择设备，该设置默认选择带有 `gateway` 标签的设备；随后服务器会在所选设备上启用应用流量分类器（`/tool/apptraffic`）：
 
 ```ros
 [admin@MikroTik] > /cmr set apptraffic-devices=gateway
 ```
 
-The classifier sees the traffic that the device routes. An access point that bridges its clients' traffic in the bridge fast path sees only its own traffic, such as its DNS queries and management sessions. Select the routers that route the network's traffic, for example the gateway, to see the applications of the clients.
+分类器只能看到该设备路由的流量。如果接入点通过网桥快速路径转发其客户端的流量，则它只能看到自身的流量，例如自身的 DNS 查询和管理会话。若要查看客户端的应用程序，请选择路由网络流量的路由器，例如网关。
 
-The statistics are shown in the GUI under **CMR > Traffic**, per application or per category, with the traffic in and out for the last minute, hour, day, and week. The CLI view ([`/cmr/device/apptraffic`](/docs/cli-reference/cmr/device/apptraffic)) lists each detected application with its traffic for the last minute, hour, day, and week. A narrow console leaves out the columns that do not fit.
+统计数据在 GUI 的 **CMR > Traffic** 下按应用或按类别显示，包含最近一分钟、一小时、一天和一周的进、出流量。CLI 视图（[`/cmr/device/apptraffic`](/docs/cli-reference/cmr/device/apptraffic)）列出每个检测到的应用及其最近一分钟、一小时、一天和一周的流量。较窄的控制台会省略放不下的列。
 
-The classifier is not available on devices with the **mmips**, **smips**, and **powerpc** architectures.
+分类器在采用 **mmips**、**smips** 和 **powerpc** 架构的设备上不可用。
 
 ## WiFi configuration
 
-The [`/cmr/wifi`](/docs/cli-reference/cmr/wifi) menu defines the WiFi networks of the fleet, and the [`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) menu defines the radio configuration. An item is applied to the devices that match its `labels`, the same label selection used by the upgrade and alert rules. The arguments continue the [`/interface/wifi`](/docs/wireless/wifi) configuration: a network item holds the connectivity and `security` settings, and a radio item holds the `configuration` and `channel` settings. Items have no name; the `labels` select the target devices and the `numbers` select an item for editing.
+[`/cmr/wifi`](/docs/cli-reference/cmr/wifi) 菜单定义设备群的 WiFi 网络，[`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) 菜单定义射频配置。条目会应用到与其 `labels` 匹配的设备，这一标签选择方式与升级和告警规则相同。参数延续 [`/interface/wifi`](/docs/wireless/wifi) 配置：网络条目包含连接性和 `security` 设置，射频条目包含 `configuration` 和 `channel` 设置。条目没有名称；`labels` 选择目标设备，`numbers` 选择要编辑的条目。
 
-### Define a WiFi network
+### 定义 WiFi 网络 {#define-a-wifi-network}
 
-Create a network for the devices with the `Group2` label that broadcasts the SSID `Office`, authenticates with WPA2 and the `ccmp` cipher, and tags the client traffic with VLAN 10:
+为带有 `Group2` 标签的设备创建一个网络：广播 SSID `Office`，使用 WPA2 和 `ccmp` 加密算法进行认证，并为客户端流量添加 VLAN 10 标签：
 
 ```ros
 [admin@MikroTik] > /cmr/wifi/add labels=Group2 ssid=Office vlan-id=10 security.authentication-types=wpa2-psk security.encryption=ccmp security.passphrase="office-passphrase" comment=office-wifi
 ```
 
-The network appears in the list. The settings of a group have dotted names. In the `print` output the group name is written once and the remaining values of that group are written with a leading dot:
+该网络会出现在列表中。组的设置采用带点号的名称。在 `print` 输出中，组名称只写出一次，该组的其余值则带前导点写出：
 
 ```ros
 [admin@MikroTik] > /cmr/wifi/print
@@ -730,17 +730,17 @@ The network appears in the list. The settings of a group have dotted names. In t
    .authentication-types=wpa2-psk vlan-id=10
 ```
 
-The arguments of a network mirror the [`/interface/wifi`](/docs/wireless/wifi) network:
+网络的参数与 [`/interface/wifi`](/docs/wireless/wifi) 网络的参数一致：
 
-- `labels` - the devices the network is applied to.
-- `ssid` - the network name broadcast to clients.
-- `mode` - the operating mode: `ap`, `station`, `station-bridge`, or `station-pseudobridge`.
-- `vlan-id` - the VLAN that the client traffic is tagged with.
-- `security.authentication-types` - the authentication methods, for example `wpa2-psk`, `wpa3-psk`, or `owe`.
-- `security.encryption` - the allowed ciphers, for example `ccmp` or `gcmp`.
-- `security.passphrase` - the network password for the personal authentication types. The passphrase is a sensitive value and does not appear in the print output. The REST API returns it to users with the `sensitive` policy.
+- `labels` - 该网络应用到的设备。
+- `ssid` - 向客户端广播的网络名称。
+- `mode` - 工作模式：`ap`、`station`、`station-bridge` 或 `station-pseudobridge`。
+- `vlan-id` - 用于为客户端流量添加标签的 VLAN。
+- `security.authentication-types` - 认证方法，例如 `wpa2-psk`、`wpa3-psk` 或 `owe`。
+- `security.encryption` - 允许的加密算法，例如 `ccmp` 或 `gcmp`。
+- `security.passphrase` - 个人认证类型的网络密码。口令是敏感值，不会出现在 print 输出中。REST API 会将其返回给具有 `sensitive` 策略的用户。
 
-Disable a network to stop applying it without deleting it. A disabled network is marked with the `X` flag:
+禁用一个网络即可停止应用它而不删除它。被禁用的网络带有 `X` 标记：
 
 ```ros
 [admin@MikroTik] > /cmr/wifi/set 0 disabled=yes
@@ -751,9 +751,9 @@ Flags: X - DISABLED
       .authentication-types=wpa2-psk vlan-id=10
 ```
 
-### Configure the radio
+### 配置射频 {#configure-the-radio}
 
-The [`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) menu sets the radio parameters of the selected devices. A radio item applies to every radio of the devices it selects, so limit channel settings to one band with a band label, for example `+5ghz`. Without the band label, a 5 GHz frequency is also applied to the 2.4 GHz radio, which then stays inactive with "no available channels". Set the regulatory domain, radio chains, and channel of the 5 GHz radios of the devices with the `Group2` label:
+[`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) 菜单用于设置所选设备的射频参数。一个 radio 条目会应用到它所选设备的每一个射频，因此需通过频段标签将信道设置限定到单一频段，例如 `+5ghz`。如果不加频段标签，5 GHz 频率也会应用到 2.4 GHz 射频，该射频随后会因“no available channels”而保持未激活状态。为带有 `Group2` 标签的设备的 5 GHz 射频设置监管域、射频链路和信道：
 
 ```ros
 [admin@MikroTik] > /cmr/wifi/radio/add labels=Group2,+5ghz configuration.country=Latvia configuration.chains=0,1 channel.band=5ghz-ax channel.frequency=5180 channel.width=20mhz comment=office-radio
@@ -766,63 +766,63 @@ The [`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) menu sets the radio 
    channel.frequency=5180 .band=5ghz-ax .width=20mhz
 ```
 
-The `configuration` and `channel` groups mirror the radio parameters of [`/interface/wifi`](/docs/wireless/wifi): `configuration.country` sets the regulatory domain, `configuration.chains` the radio chains, and `channel.band`, `channel.frequency`, and `channel.width` the channel selection.
+`configuration` 和 `channel` 组与 [`/interface/wifi`](/docs/wireless/wifi) 的射频参数一一对应：`configuration.country` 设置监管域，`configuration.chains` 设置射频链路，`channel.band`、`channel.frequency` 和 `channel.width` 设置信道选择。
 
-The [`/cmr/wifi`](/docs/cli-reference/cmr/wifi) and [`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) CLI reference lists every argument of both menus.
+[`/cmr/wifi`](/docs/cli-reference/cmr/wifi) 和 [`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) CLI 参考文档列出了这两个菜单的全部参数。
 
-### How the configuration is applied
+### 配置的应用方式 {#how-the-configuration-is-applied}
 
-On each selected device, a WiFi network is written as a managed entry (flag **Y**) in the device's `/interface/wifi/network` menu, and a radio item as a managed entry in `/interface/wifi/network/radio`. The managed entries apply to the radios that the item selects:
+在每个选中的设备上，WiFi 网络会以托管条目（标记为 **Y**）的形式写入设备的 `/interface/wifi/network` 菜单，无线条目则写入 `/interface/wifi/network/radio`。托管条目应用于该条目所选中的无线：
 
-- Without a band label, a network or radio item applies to every radio of the selected devices. Add a band label to select the radios of one band: `+2ghz`, `+5ghz`, or `+6ghz`. For example, `labels=Group2,+5ghz` selects only the 5 GHz radios of the devices with the `Group2` label.
-- A CMR network takes over the radios it selects and replaces their existing configuration, including radios managed by CAPsMAN and radios with a local configuration. Radios that no CMR network selects keep their configuration, so the 2.4 GHz radio of an access point can stay under CAPsMAN while its 5 GHz radio is configured by CMR.
-- A radio item applies only to radios that a CMR network also selects.
-- On devices with WiFi 7 radios, the device creates an MLD interface for the CMR network.
-- The managed entries cannot be changed on the device. Change them on the CMR server.
+- 不添加频段标签时，网络或无线条目应用于所选设备的全部无线。添加频段标签可只选择某个频段的无线：`+2ghz`、`+5ghz` 或 `+6ghz`。例如，`labels=Group2,+5ghz` 仅选择带有 `Group2` 标签的设备的 5 GHz 无线。
+- CMR 网络会接管其选中的无线，并替换这些无线的现有配置，包括由 CAPsMAN 管理的无线和具有本地配置的无线。未被任何 CMR 网络选中的无线会保留其配置，因此接入点的 2.4 GHz 无线可以继续由 CAPsMAN 管理，而 5 GHz 无线则由 CMR 配置。
+- 无线条目仅应用于同时也被某个 CMR 网络选中的无线。
+- 在配备 WiFi 7 无线的设备上，设备会为该 CMR 网络创建一个 MLD 接口。
+- 托管条目无法在设备上更改。请在 CMR 服务器上更改。
 
 :::warning
-For now, removing or disabling a CMR WiFi network, or disabling the CMR client on the device, does not restore the previous configuration of the radios. A radio falls back to the local `/interface/wifi/network` entries that match it, and stays disabled when there are none. Its previous CAPsMAN or per-interface configuration must be set again on the device, so export the WiFi configuration of an access point before you apply a CMR network to it.
+目前，移除或禁用 CMR WiFi 网络，或者在设备上禁用 CMR 客户端，都不会恢复射频的先前配置。射频会回退到与之匹配的本地 `/interface/wifi/network` 条目；如果没有任何匹配条目，则保持禁用状态。必须在设备上重新设置其先前的 CAPsMAN 或按接口配置，因此在将 CMR 网络应用到接入点之前，请先导出该接入点的 WiFi 配置。
 :::
 
-### Bridge and VLAN
+### 网桥和 VLAN {#bridge-and-vlan}
 
-For now, a CMR WiFi network cannot select a bridge, because `/cmr/wifi` has no `datapath` settings. The bridge depends on the `vlan-id` of the network:
+目前，CMR WiFi 网络无法选择网桥，因为 `/cmr/wifi` 没有 `datapath` 设置。网桥取决于网络的 `vlan-id`：
 
-- With `vlan-id`, the WiFi interfaces are added to the managed `cmr-bridge` (the same bridge that VLAN provisioning creates), with VLAN filtering enabled and the `vlan-id` as their PVID.
-- Without `vlan-id`, the WiFi interfaces are not added to any bridge, and the clients have no network access. For now, set a `vlan-id` for every CMR WiFi network.
+- 使用 `vlan-id` 时，WiFi 接口会添加到受管理的 `cmr-bridge`（与 VLAN 预配置创建的网桥相同），并启用 VLAN 过滤，且该 `vlan-id` 作为其 PVID。
+- 不使用 `vlan-id` 时，WiFi 接口不会添加到任何网桥，客户端也无法访问网络。目前，请为每个 CMR WiFi 网络设置 `vlan-id`。
 
-`cmr-bridge` is not connected to the rest of the network until a port of the device joins it. Add the access point's uplink port to `cmr-bridge` with a VLAN provisioning rule, so that the uplink carries the network's VLAN. For example, for an office network on VLAN 10 on the access points with the `office-ap` label, with `ether1` as the uplink:
+`cmr-bridge` 要等到设备的某个端口加入其中，才会与网络的其余部分连通。使用 VLAN 配置规则将接入点的上联端口加入 `cmr-bridge`，使上联链路承载该网络的 VLAN。例如，对于带有 `office-ap` 标签的接入点上的 VLAN 10 办公网络，且 `ether1` 为上联端口：
 
 ```ros
 [admin@MikroTik] > /cmr/wifi/add labels=office-ap ssid=Office vlan-id=10 security.authentication-types=wpa2-psk,wpa3-psk security.passphrase="office-passphrase"
 [admin@MikroTik] > /cmr/vlan/add labels=office-ap port-labels=ether1 vlan-ids=10 role=trunk comment=ap-uplink
 ```
 
-The switch port and the router on the other end of the uplink must carry VLAN 10 tagged. The router provides the IP addressing, DHCP, and firewall rules for the network; CMR does not configure them.
+上联链路另一端的交换机端口和路由器必须承载带 VLAN 10 标记的数据。路由器为网络提供 IP 地址分配、DHCP 和防火墙规则；CMR 不会配置这些内容。
 
 :::warning
-When the uplink of an access point joins `cmr-bridge`, it leaves the access point's previous bridge, and management access through that bridge stops. A `trunk` port also accepts only VLAN-tagged frames, so untagged traffic on the uplink is dropped. Plan the management access of the access point before you add its uplink to `cmr-bridge`.
+当接入点的上联端口加入 `cmr-bridge` 时，它会离开接入点先前的网桥，通过该网桥的管理访问将中断。`trunk` 端口还只接受带 VLAN 标记的帧，因此上联链路上的无标记流量会被丢弃。在将上联端口加入 `cmr-bridge` 之前，请先规划好接入点的管理访问方式。
 :::
 
 ## VLAN provisioning
 
-The [`/cmr/vlan`](/docs/cli-reference/cmr/vlan) menu creates bridge and VLAN configuration on the selected CMR clients. A rule selects the devices by `labels`, selects the ports by `port-labels` (an interface name of a device, for example `ether1`, or a port label assigned to the port in `/cmr/device`, for example `uplink`), defines the `vlan-ids` (a comma-separated list or a range, for example `10,20` or `10-20`), and assigns each port a `role`: `access` (default) or `trunk`. The `port-labels` argument is required, so a rule always names the ports it configures and cannot apply to every port of a device by accident.
+[`/cmr/vlan`](/docs/cli-reference/cmr/vlan) 菜单在选定的 CMR 客户端上创建网桥和 VLAN 配置。规则通过 `labels` 选择设备，通过 `port-labels` 选择端口（设备的接口名称，例如 `ether1`，或在 `/cmr/device` 中为端口分配的端口标签，例如 `uplink`），定义 `vlan-ids`（逗号分隔的列表或范围，例如 `10,20` 或 `10-20`），并为每个端口指定 `role`：`access`（默认）或 `trunk`。`port-labels` 参数为必填项，因此规则始终明确指定其配置的端口，不会意外地应用于设备的所有端口。
 
-On a selected device the rule adds the selected ports to a bridge. The bridge depends on the configuration of the device:
+在所选设备上，该规则会将所选端口添加到网桥中。网桥取决于设备的配置：
 
-- If the device has one enabled bridge, CMR uses it. Your configuration on the bridge stays in place: its ports, VLAN interfaces, and IP addresses.
-- If the device has no enabled bridge, CMR creates a managed bridge named `cmr-bridge` with VLAN filtering enabled.
+- 如果设备有一个已启用的网桥，CMR 会使用该网桥。你在网桥上的配置保持不变：其端口、VLAN 接口和 IP 地址。
+- 如果设备没有已启用的网桥，CMR 会创建名为 `cmr-bridge` 的托管网桥，并启用 VLAN filtering。
 
-Keep only one enabled bridge on the device, and do not add the VLANs of a CMR rule manually in `/interface/bridge/vlan`.
+请确保设备上只有一个已启用的网桥，并且不要在 `/interface/bridge/vlan` 中手动添加 CMR 规则的 VLAN。
 
-On the device, the ports and VLAN entries that CMR adds have the **Y** flag. Each selected port gets one of two roles:
+在设备上，CMR 添加的端口和 VLAN 条目带有 **Y** 标志。每个所选端口会获得以下两种角色之一：
 
-- An `access` port belongs to a single VLAN, the first VLAN in `vlan-ids`, which is set as the port's PVID. It carries untagged frames. On the client, the VLAN appears as a dynamic untagged entry in the bridge's VLAN table while the port has link.
-- A `trunk` port carries every VLAN in `vlan-ids`, tagged with 802.1Q headers, and accepts only VLAN-tagged frames.
+- `access` 端口只属于单个 VLAN，即 `vlan-ids` 中的第一个 VLAN，该 VLAN 被设置为端口的 PVID。它传输未标记帧。在客户端上，当端口具有链路时，该 VLAN 会在网桥的 VLAN 表中显示为一条动态的未标记条目。
+- `trunk` 端口传输 `vlan-ids` 中的每个 VLAN，使用 802.1Q 头进行标记，并且只接受带 VLAN 标记的帧。
 
-One rule can select several ports; every selected port is configured the same way. A `trunk` port accepts only VLAN-tagged frames, also when VLAN 1 is in `vlan-ids`, so a port cannot carry untagged and tagged VLANs at the same time. For now, when several rules select the same port, the first rule applies and the others are ignored without a warning.
+一条规则可以选择多个端口；每个被选中的端口都按相同方式配置。`trunk` 端口只接受带 VLAN 标记的帧，即使 VLAN 1 位于 `vlan-ids` 中也是如此，因此一个端口不能同时承载未标记 VLAN 和带标记 VLAN。目前，当多条规则选择同一个端口时，第一条规则生效，其他规则会被忽略，且不发出警告。
 
-For example, give the devices with the `office` label one access port on VLAN 10 and one uplink carrying VLANs 10 and 20:
+例如，为带有 `office` 标签的设备配置一个位于 VLAN 10 的 access 端口和一个承载 VLAN 10 和 20 的上联端口：
 
 ```ros
 [admin@MikroTik] > /cmr/vlan/add labels=office port-labels=ether5 vlan-ids=10 role=access comment=office-access
@@ -838,7 +838,7 @@ For example, give the devices with the `office` label one access port on VLAN 10
    labels=office port-labels=ether6 vlan-ids=10,20 role=trunk
 ```
 
-Removing or disabling a rule removes the ports and VLAN entries that CMR manages. A port that was a port of the bridge before the rule returns to its previous port configuration. Your bridge and the rest of its configuration are not changed; `cmr-bridge` is removed when the last rule that uses it is removed.
+移除或禁用规则会移除 CMR 管理的端口和 VLAN 条目。在规则之前已是网桥端口的端口，会恢复为其之前的端口配置。网桥及其余配置保持不变；当使用 `cmr-bridge` 的最后一条规则被移除时，`cmr-bridge` 也会被移除。
 
 :::warning
 Provisioning replaces the bridge port configuration of the selected ports with the VLAN settings of the rule, and on a device without an enabled bridge it moves them into the managed `cmr-bridge`. This can disconnect the port's current traffic and cut the device's management access if a management or uplink port is selected. The `port-labels` argument is required, so a rule always names the ports it changes, but a rule with no `labels` still applies those ports to all connected devices, including the CMR controller itself; applying such a rule can disconnect the whole fleet and the controller's own management access. Keep the device selection explicit too. Disabling or removing a rule restores the previous configuration, provided the device is still reachable from the controller; a rule that also configures the device's own uplink can cut that link, and the managed configuration is then kept until the CMR connection to the device is re-established, for example by re-enabling the CMR client.

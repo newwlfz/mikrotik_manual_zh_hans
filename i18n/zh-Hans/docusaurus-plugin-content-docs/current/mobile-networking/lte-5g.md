@@ -2,14 +2,14 @@
 sidebar_key: "mobile-networking/lte-5g"
 sidebar_position: 1
 title: "LTE/5G"
-description: 'This page documents LTE and 5G configuration in MikroTik RouterOS, covering interface setup, APN profiles, LTE settings, and operational modes including MBIM support in RouterOS v7. It includes CLI commands for enabling PPP emulation, managing roaming, and configuring modem parameters like MTU and PIN codes.'
+description: "本页介绍 MikroTik RouterOS 中的 LTE 和 5G 配置，涵盖接口设置、APN 配置文件、LTE 参数和运行模式，包括 RouterOS v7 中的 MBIM 支持。页面还包含用于启用 PPP 仿真、管理漫游以及配置 MTU、PIN 码等调制解调器参数的 CLI 命令。"
 tags:
   - 'lte'
   - '5g'
   - 'apn'
 source: https://manual.mikrotik.com/docs/mobile-networking/lte-5g
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:45:35.955Z"
+translated_at: "2026-12-19T10:15:06.164Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -1100,25 +1100,25 @@ OK
 
 更多信息请查阅调制解调器制造商的 AT 命令参考手册。
 
-### mPCIe modems with RB9xx series devices
+### 搭配 RB9xx 系列设备的 mPCIe 调制解调器 {#mpcie-modems-with-rb9xx-series-devices}
 
-In case your modem is not being recognized after a soft reboot, then you might need to add a delay before the USB port is initialized. This can be done using the following command:
+如果软重启后调制解调器未被识别，可能需要在 USB 端口初始化之前增加延迟。可使用以下命令实现：
 
 ```ros
 /system/routerboard/settings/set init-delay=5s
 ```
 
-### Boards with USB-A port and mPCIe
+### 带 USB-A 端口和 mPCIe 的板卡 {#boards-with-usb-a-port-and-mpcie}
 
-Some devices such as specific RB9xx and the RBLtAP-2HnD share the same USB lines between a single mPCIe slot and a USB-A port. If auto switch is not taking place and a modem is not getting detected, you might need to switch manually to either use the USB-A or the mini-PCIe:
+某些设备（例如特定的 RB9xx 和 RBLtAP-2HnD）在单个 mPCIe 插槽与 USB-A 端口之间共用相同的 USB 线路。如果未进行自动切换且调制解调器未被检测到，可能需要手动切换，以使用 USB-A 或 mini-PCIe：
 
 ```ros
 /system/routerboard/usb/set type=mini-PCIe
 ```
 
-### Avoiding tethering speed throttling
+### 避免共享网络限速 {#avoiding-tethering-speed-throttling}
 
-Some operators allow unlimited data only for the device the SIM card is used on, all other data coming from mobile hotspots or tethering is highly limited by volume or by throughput speed. Some sources have found out that this limitation is done by monitoring TTL (Time To Live) values from packets to determine if limitations need to be applied (TTL is decreased by 1 for each "hop" made). RouterOS allows changing the TTL parameter for packets going from the router to allow hiding subnetworks. Keep in mind that this may conflict with the fair use policy.
+部分运营商只对使用该 SIM 卡的设备提供不限量数据，来自移动热点或共享上网的其他数据则会按流量或传输速率被严格限制。一些消息来源发现，这种限制是通过监控数据包的 TTL（Time To Live，生存时间）值来判断是否需要施加限制的（每经过一次“跳”，TTL 就减 1）。RouterOS 允许修改路由器发出数据包的 TTL 参数，以隐藏子网。请注意，这样做可能与公平使用政策相冲突。
 
 ```ros
 IPv4 mangle rule:
@@ -1129,36 +1129,36 @@ IPv6 mangle rule:
 add action=change-hop-limit chain=postrouting new-hop-limit=set:65 passthrough=yes
 ```
 
-### Unlocking SIM card after multiple wrong PIN code attempts
+### 多次输入错误 PIN 码后解锁 SIM 卡 {#unlocking-sim-card-after-multiple-wrong-pin-code-attempts}
 
-After locking the SIM card, unlocking can be done through "at-chat"
+SIM 卡被锁定后，可以通过“at-chat”解锁。
 
-Check current PIN code status:
+检查当前 PIN 码状态：
 
 ```ros
 /interface/lte/at-chat lte1 input="at+cpin\?"
 ```
 
-If the card is locked - unlock it by providing:
+如果卡已锁定，请提供以下内容进行解锁：
 
 ```ros
 /interface/lte/at-chat lte1 input="AT+CPIN=\"PUK_code\",\"NEW_PIN\""
 ```
 
-Replace PUK\_code and NEW\_PIN with matching values.
+将 PUK\_code 和 NEW\_PIN 替换为对应的值。
 
 :::warning
-The command for sim slot selection changes in v6.45.1 and again in v7. Some device models like SXT have SIM slots named "a" and "b" instead of "up" and "down"
+选择 SIM 卡槽的命令在 v6.45.1 中发生变化，在 v7 中再次变化。某些设备型号（如 SXT）的 SIM 卡槽命名为“a”和“b”，而不是“up”和“down”。
 :::
 
 ### Site-local DNS address (IPv6)
 
-When IPv6 is provided through the modem control channel, RouterOS used to automatically add the site-local IPv6 address `fec0:0:0:ffff::1/64` to the LAN interface `ipv6-interface`. This address was meant to act as a DNS server for very old Windows clients. This is probably not necessary anymore.
+当通过调制解调器控制通道提供 IPv6 时，RouterOS 过去会自动将站点本地 IPv6 地址 `fec0:0:0:ffff::1/64` 添加到 LAN 接口 `ipv6-interface`。该地址旨在充当非常旧的 Windows 客户端的 DNS 服务器。现在可能已不再需要。
 
-Since this address is no longer added automatically, add it manually if you still have such clients:
+由于该地址不再自动添加，如果仍有此类客户端，请手动添加：
 
 ```ros
 /ipv6/address/add address=fec0:0:0:ffff::1/64 interface=bridge advertise=no
 ```
 
-Replace `bridge` with the `ipv6-interface` name.
+将 `bridge` 替换为 `ipv6-interface` 的名称。
