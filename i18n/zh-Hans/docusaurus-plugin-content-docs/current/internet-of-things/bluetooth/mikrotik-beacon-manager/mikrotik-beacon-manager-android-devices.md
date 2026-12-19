@@ -1,13 +1,14 @@
 ---
 sidebar_key: "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices"
 sidebar_position: 1
-title: "MikroTik Beacon Manager for Android devices"
+title: "MikroTik Beacon Manager：面向 Android 设备"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
+translated_at: "2026-12-19T07:46:40.859Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "MikroTik Beacon Manager：面向 Android 设备"
 ---
 
 ##

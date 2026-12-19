@@ -9,7 +9,7 @@ tags:
   - 'matrix'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-matrix-synapse
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
+translated_at: "2026-12-19T07:46:40.859Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -79,7 +79,7 @@ Synapse 需要一个采用 `UTF8` 编码和 `C` 排序规则的数据库，`POST
     envlists=postgres_synapse_envs logging=yes name=postgresql_synapse
 ```
 
-### Synapse container
+### Synapse 容器 {#synapse-container}
 
 为 Synapse Container 创建环境变量：
 

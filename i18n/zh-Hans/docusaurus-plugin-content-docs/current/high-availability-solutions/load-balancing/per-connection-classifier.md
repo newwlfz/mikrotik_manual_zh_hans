@@ -1,7 +1,7 @@
 ---
 sidebar_key: "high-availability-solutions/load-balancing/per-connection-classifier"
 sidebar_position: 2
-title: "Per connection classifier"
+title: "每连接分类器"
 description: "RouterOS 中的 Per connection classifier（PCC）：使用 Mangle 规则、路由表和故障转移在两条互联网链路上均衡连接，包含完整示例，以及该分类器如何划分连接。"
 tags:
   - 'per-connection-classifier'
@@ -9,10 +9,11 @@ tags:
   - 'hashing'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/per-connection-classifier
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
+translated_at: "2026-12-19T07:46:40.859Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "每连接分类器"
 ---
 
 每连接分类器（PCC）是一种防火墙匹配器，它将连接划分为若干组，并使某条连接的所有数据包保持在同一组中。其最常见的用途是在两条或多条互联网链路之间共享一个网络的连接。

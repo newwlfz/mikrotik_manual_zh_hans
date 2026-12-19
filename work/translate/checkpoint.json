@@ -1,54 +1,48 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T071624Z-7e9208",
- "started_at": "2026-12-19T07:16:24.749Z",
- "started_ms": 1797664584749,
+ "run_id": "20261219T074642Z-89fd65",
+ "started_at": "2026-12-19T07:46:42.119Z",
+ "started_ms": 1797666402119,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797666084749,
- "deadline": "2026-12-19T07:41:24.749Z",
+ "deadline_ms": 1797667902119,
+ "deadline": "2026-12-19T08:11:42.119Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T07:40:30.049Z",
- "stopped_ms": 1797666030049,
- "elapsed_ms": 1445300,
- "headroom_ms": 54700,
+ "finished_at": "2026-12-19T08:10:53.624Z",
+ "stopped_ms": 1797667853624,
+ "elapsed_ms": 1451505,
+ "headroom_ms": 48495,
  "cursor": {
   "section": "docs",
-  "file_rel": "high-availability-solutions/vrrp.md",
-  "page_index": 16
+  "file_rel": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
+  "page_index": 10
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/compare-versions.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/containers/user-guides/container-matrix-synapse.md",
-  "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs/high-availability-solutions/load-balancing/failover-wan-backup.md",
-  "docs/getting-started/upgrading-to-v7.md",
-  "docs/high-availability-solutions/bonding.md",
-  "docs/high-availability-solutions/load-balancing.md",
-  "docs/high-availability-solutions/multi-chassis-link-aggregation-group.md",
-  "docs/high-availability-solutions/user-guides/bonding-examples.md",
-  "docs/high-availability-solutions.md",
-  "docs/high-availability-solutions/user-guides/vrrp-configuration-examples.md",
-  "docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
   "docs/high-availability-solutions/load-balancing/per-connection-classifier.md",
-  "docs/high-availability-solutions/vrrp.md"
+  "docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
+  "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+  "docs/cli-reference/compare-versions.md",
+  "docs/high-availability-solutions/vrrp.md",
+  "docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md"
  ],
- "completed_pages": 16,
+ "completed_pages": 10,
  "pending": {
-  "blocks": 21610,
-  "titles": 544,
+  "blocks": 21538,
+  "titles": 542,
   "labels": 2,
   "descriptions": 208,
-  "pages": 642,
-  "units": 22364,
+  "pages": 639,
+  "units": 22290,
   "bySection": {
    "docs": {
-    "blocks": 8039,
-    "titles": 140,
+    "blocks": 7967,
+    "titles": 138,
     "sidebar_labels": 0,
     "descriptions": 206
    },
@@ -100,14 +94,6 @@
    },
    {
     "section": "docs",
-    "path": "containers/user-guides/container-matrix-synapse.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
     "blocks": 1,
     "title": false,
@@ -116,32 +102,16 @@
    },
    {
     "section": "docs",
-    "path": "high-availability-solutions/load-balancing/per-connection-classifier.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "high-availability-solutions/vrrp.md",
-    "blocks": 50,
+    "blocks": 42,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
-    "blocks": 63,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -5231,26 +5201,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1491,
-  "shard_entries": 40509,
-  "merged_entries": 40102
+  "shard_files": 1493,
+  "shard_entries": 40558,
+  "merged_entries": 40150
  },
  "counts": {
-  "translated": 552,
-  "llm_translated": 179,
-  "tm_reused": 373,
-  "titles": 10,
+  "translated": 268,
+  "llm_translated": 9,
+  "tm_reused": 259,
+  "titles": 4,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T064700Z-3b3e64",
+  "run_id": "20261219T071624Z-7e9208",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T06:47:00.003Z",
-  "finished_at": "2026-12-19T07:11:14.299Z",
+  "started_at": "2026-12-19T07:16:24.749Z",
+  "finished_at": "2026-12-19T07:40:30.049Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 781,
-  "tm_merged_entries": 39747
+  "translated": 552,
+  "tm_merged_entries": 40102
  }
 }

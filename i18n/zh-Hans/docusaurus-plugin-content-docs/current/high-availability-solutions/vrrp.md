@@ -8,7 +8,7 @@ tags:
   - 'routing-redundancy'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
+translated_at: "2026-12-19T07:46:40.859Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -56,21 +56,18 @@ VRID 在父接口上必须唯一。同一接口上的 IPv4 虚拟路由器和 IP
 
 优先级 255 保留给 owner，即真实地址就是虚拟地址的路由器；优先级 0 保留给放弃该角色的主节点。RouterOS 不接受这两个值，也无法配置为 owner，因此每个 RouterOS 成员上的虚拟地址必须与其真实地址不同。
 
-The current master's `preemption-mode` setting decides whether it gives up the role to a router with
-a higher priority that appears later:
+当前 master 的 `preemption-mode` 设置决定其是否将角色让给之后出现且优先级更高的路由器：
 
-- `yes` (default) - The master yields, and the higher-priority router becomes master.
-- `no` - The master keeps the role until it fails, even when a higher-priority router is available.
+- `yes`（默认）- master 让出角色，优先级更高的路由器成为 master。
+- `no` - 即使有优先级更高的路由器可用，master 也会保留该角色直至自身发生故障。
 
-The setting on a backup does not change this decision. Set the same value on all members so the
-result does not depend on which router is master.
+backup 上的该设置不会改变这一决定。请为所有成员设置相同的值，使结果不取决于哪台路由器是 master。
 
-## Configuration
+## 配置 {#configuration}
 
 ### IPv4
 
-Create the VRRP interface on the LAN-facing interface, add the router's real address to that
-interface, and add the shared virtual address to the VRRP interface:
+在面向 LAN 的接口上创建 VRRP 接口，将路由器的真实地址添加到该接口，并将共享虚拟地址添加到 VRRP 接口：
 
 ```ros
 /interface/vrrp/add name=vrrp1 interface=ether5
@@ -78,18 +75,12 @@ interface, and add the shared virtual address to the VRRP interface:
 /ip/address/add address=192.168.1.1/32 interface=vrrp1
 ```
 
-Only the `interface` argument is required. The other settings take their defaults: `vrid=1`,
-`priority=100`, `interval=1s` and `authentication=none`. Name the interface explicitly, because
-RouterOS does not reuse automatically assigned names after an interface is deleted.
+只有 `interface` 参数是必需的。其他设置采用默认值：`vrid=1`、`priority=100`、`interval=1s` 和 `authentication=none`。请显式指定接口名称，因为接口被删除后 RouterOS 不会复用自动分配的名称。
 
-The real address on the parent interface is required; without it, the VRRP interface stays invalid
-with the status comment `No IPv4 address!`. The virtual address needs a `/32` netmask when it belongs
-to the same subnet as an address on another interface of the router.
+父接口上的真实地址是必需的；缺少该地址时，VRRP 接口将保持无效，状态注释为 `No IPv4 address!`。当虚拟地址与路由器其他接口上的地址属于同一子网时，该虚拟地址需要 `/32` 子网掩码。
 
 :::note
-With strict reverse path filtering (`rp-filter=strict`), traffic sent to the virtual address can be
-dropped: packets arrive on the parent interface, but the route to the virtual address points at the
-VRRP interface. Set `rp-filter=loose` on routers that must reach the virtual address.
+启用严格反向路径过滤（`rp-filter=strict`）时，发往虚拟地址的流量可能被丢弃：数据包从父接口进入，但指向虚拟地址的路由指向 VRRP 接口。在必须能够访问该虚拟地址的路由器上设置 `rp-filter=loose`。
 :::
 
 Configure the second router the same way with its own real address, the same VRID and the same

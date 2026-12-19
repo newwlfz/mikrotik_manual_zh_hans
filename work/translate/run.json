@@ -1,47 +1,42 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T07:16:24.749Z",
- "finished_at": "2026-12-19T07:44:11.076Z",
+ "started_at": "2026-12-19T07:46:42.119Z",
+ "finished_at": "2026-12-19T08:14:03.125Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 552,
- "translated_blocks": 179,
- "translated_titles": 10,
+ "translated": 268,
+ "translated_blocks": 9,
+ "translated_titles": 4,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 179,
- "tm_reused": 373,
- "pages": 16,
+ "llm_translated": 9,
+ "tm_reused": 259,
+ "pages": 10,
  "block_errors": [
+  {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "reason": "echo",
+   "sample": "## VLANs"
+  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
-  },
-  {
-   "file": "docs/containers/user-guides/container-matrix-synapse.md",
-   "reason": "not_translated",
-   "sample": "### Synapse container"
-  },
-  {
-   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "reason": "not_translated",
-   "sample": "## VLANs"
   }
  ],
  "policy_bilingual": {},
  "heading_untranslated": [
   {
-   "file": "docs/containers/user-guides/container-matrix-synapse.md",
-   "heading": "Synapse container",
-   "reason": "not_translated"
-  },
-  {
    "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
    "heading": "VLANs",
-   "reason": "not_translated"
+   "reason": "echo"
   }
  ],
  "image_alignment_warning": 0,
@@ -52,9 +47,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4034,
+  "unchanged": 4043,
   "baselined": 0,
-  "created": 777,
+  "created": 768,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -165,16 +160,16 @@
   ]
  },
  "pending": {
-  "blocks": 21610,
-  "titles": 544,
+  "blocks": 21538,
+  "titles": 542,
   "labels": 2,
   "descriptions": 208,
-  "pages": 642,
-  "units": 22364,
+  "pages": 639,
+  "units": 22290,
   "bySection": {
    "docs": {
-    "blocks": 8039,
-    "titles": 140,
+    "blocks": 7967,
+    "titles": 138,
     "sidebar_labels": 0,
     "descriptions": 206
    },
@@ -226,14 +221,6 @@
    },
    {
     "section": "docs",
-    "path": "containers/user-guides/container-matrix-synapse.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
     "blocks": 1,
     "title": false,
@@ -242,32 +229,16 @@
    },
    {
     "section": "docs",
-    "path": "high-availability-solutions/load-balancing/per-connection-classifier.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "high-availability-solutions/vrrp.md",
-    "blocks": 50,
+    "blocks": 42,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
-    "blocks": 63,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -5357,9 +5328,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 106794,
-  "completion": 43604,
-  "calls": 79
+  "prompt": 47380,
+  "completion": 33113,
+  "calls": 15
  },
  "model": "deepseek-v4.1-flash",
  "error": null
