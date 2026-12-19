@@ -3,7 +3,7 @@ title: "MQS"
 slug: /mqs
 source: https://manual.mikrotik.com/hardware/mqs
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:30:54.211Z"
+translated_at: "2026-12-19T17:59:39.669Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

@@ -3,7 +3,7 @@ title: "wAP 60G 系列"
 slug: /wap-60g-series
 source: https://manual.mikrotik.com/hardware/wap-60g-series
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:30:54.211Z"
+translated_at: "2026-12-19T17:59:39.669Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -235,7 +235,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-## The National Commission for the State Regulation of Communications and Informatization by Ukraine
+## 乌克兰国家通信和信息领域监管委员会 {#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
 制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 
