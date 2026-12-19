@@ -3,7 +3,7 @@ title: "LHG 60G"
 slug: /lhg-60g
 source: https://manual.mikrotik.com/hardware/lhg-60g
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:35:10.587Z"
+translated_at: "2026-12-19T16:05:19.696Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -155,22 +155,22 @@ Cet appareil numérique de la classe [A] est conforme à la norme NMB-003 du Can
 
 CAN ICES-003 (A) / NMB-003 (A)
 
-This device is not to be operated on aircraft except for the conditions listed on ISED RSS-210 Annex J.1.
-Cet appareil ne doit pas être utilisé sur un avion, sauf dans les conditions énumérées ISED RSS-210 Annex J.1.
+除 ISED RSS-210 Annex J.1 中列出的情况外，不得在飞机上操作本设备。
+除 ISED RSS-210 Annex J.1 中列出的条件外，不得在飞机上使用本设备。
 
-**IMPORTANT NOTE: IC Radiation Exposure Statement:**
-This equipment complies with IC RSS-102 radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with minimum distance 95 cm between the radiator & your body.
-Cet équipement est conforme aux limites d'exposition aux rayonnements IC établies pour un environnement non contrôlé. Cet équipement doit être installé et utilisé avec un minimum de 95 cm de distance entre la source de rayonnement et votre corps.
+**重要提示：IC 辐射暴露声明：**
+本设备符合 IC 针对非受控环境规定的 RSS-102 辐射暴露限值。安装和操作本设备时，辐射器与人体之间的最小距离应为 95 cm。
+本设备符合 IC 针对非受控环境制定的辐射暴露限值。安装和操作本设备时，辐射源与人体之间的最小距离应为 95 cm。
 
 ## UKCA marking
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -182,19 +182,19 @@ Cet équipement est conforme aux limites d'exposition aux rayonnements IC établ
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-- Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-- Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+- 该设备可能不会产生有害干扰，并且
+- 该设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
+制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
 ## The National Commission for the State Regulation of Communications and Informatization by Ukraine
 
-Виробник: MikroTikls SIA, Brivibas gatve 214i Рига, Латвія, LV1039.
+制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 
 Справжнім MikroTikls SIA заявляє, що маршрутизатор відповідає основним вимогам та іншим відповідним положенням директиви 2014/53/EC, а також суттєвим вимогам Технічного регламенту радіообладнання, затвердженого постановою Кабінету Міністрів України від 24 травня 2017 року № 355.
 
@@ -202,9 +202,9 @@ Por favor contacte a su distribuidor local para preguntas regionales específica
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-Hereby, Mikrotīkls SIA declares that the radio equipment type RBLHGG-60ad is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线电设备类型 RBLHGG-60ad 符合指令 2014/53/EU。EU 符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products
 
 ### WiGig
 

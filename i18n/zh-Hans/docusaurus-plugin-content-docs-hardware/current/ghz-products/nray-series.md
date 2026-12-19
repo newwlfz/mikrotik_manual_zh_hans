@@ -1,12 +1,13 @@
 ---
-title: "nRAY series"
+title: "nRAY 系列"
 slug: /nray-series
 source: https://manual.mikrotik.com/hardware/nray-series
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:35:10.587Z"
+translated_at: "2026-12-19T16:05:19.696Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "nRAY 系列"
 ---
 
 本指南可下载为 <a href="/assets/files/nray-series-8b1c8f47fdd8ce1e1b232581c0108acf.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -111,7 +112,7 @@ translation_source: "llm"
 
 ## 备注 {#notes}
 
-This device meets the Maximum TX power limit per ETSI regulations. An Operational mode in the 60 GHz band: 58.32 GHz, 60.48 GHz, 62.64 GHz, 64.80 GHz. This device is certified for outdoor use in Point to Multipoint applications. In the following countries this device cannot be used in Fixed Point-to-Point applications:
+本设备符合 ETSI 法规规定的最大 TX 功率限制。60 GHz 频段的工作模式：58.32 GHz、60.48 GHz、62.64 GHz、64.80 GHz。本设备已通过认证，可在点对多点应用中用于室外。在以下国家/地区，本设备不能用于固定点对点应用：
 
 ![Restriction pictogram with the countries it applies to: AT, BE, BG, CH, CY, CZ, DE, DK, EE, EL, ES, FI, FR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR and UK (NI)](/img/01438e2d9209ce7d.webp)
 
@@ -119,46 +120,46 @@ This device meets the Maximum TX power limit per ETSI regulations. An Operationa
 
 FCC ID: TV7RAY60
 
-This equipment has been tested and found to comply with the limits for a Class A digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a commercial installation.
+本设备已经过测试，符合 FCC 规则第 15 部分对 A 类数字设备的限值要求。这些限值旨在为商业安装环境提供合理保护，防止有害干扰。
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instruction manual, may cause harmful interference to radio communications. Operation of this equipment in a residential area is likely to cause harmful interference in which case the user will be required to correct the interference at his own expense.
+本设备产生、使用并可辐射射频能量，如未按说明书安装和使用，可能对无线电通信造成有害干扰。在居住区使用本设备很可能造成有害干扰，在此情况下，用户需自行承担费用纠正干扰。
 
-**FCC Caution:** Any changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate this equipment.
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation. This device and its antenna must not be co-located or operation in conjunction with any other antenna or transmitter.
+**FCC 警告：** 任何未经合规责任方明确批准的变更或修改，均可能导致用户无权操作本设备。
+本设备符合 FCC 规则 Part 15 的规定。操作须满足以下两个条件：（1）本设备不得造成有害干扰；（2）本设备必须接受任何接收到的干扰，包括可能导致非预期操作的干扰。本设备及其天线不得与其他任何天线或发射器共址或联合运行。
 
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
-This equipment complies with the FCC RF radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 60 cm between the radiator and any part of your body.
+**重要：射频辐射暴露。**
+本设备符合 FCC 针对非受控环境规定的射频辐射暴露限值。安装和使用本设备时，辐射体与身体任何部位之间的最小距离应为 60 cm。
 
 ## Innovation, Science and Economic Development Canada
 
 IC: 7442A-RAY60
 
-This device contains license-exempt transmitter(s)/receiver(s) that comply with Innovation, Science, and Economic Development Canada's license-exempt RSS(s). Operation is subject to the following two conditions:
+本设备包含免许可发射器/接收器，符合加拿大创新、科学和经济发展部（Innovation, Science and Economic Development Canada）制定的免许可 RSS 标准。运行须满足以下两个条件：
 
-- This device may not cause interference;
-- This device must accept any interference, including interference that may cause undesired operation of the device.
-L'émetteur/récepteur exempt de licence contenu dans le présent appareil est conforme aux CNR d'Innovation, Sciences et Développement économique Canada applicables aux appareils radio exempts de licence. L'exploitation est autorisée aux deux conditions suivantes:
+- 本设备不得造成干扰；
+- 本设备必须接受任何干扰，包括可能导致设备运行异常的干扰。
+本设备中包含的免许可发射器/接收器符合加拿大创新、科学和经济发展部（Innovation, Sciences et Développement économique Canada）适用于免许可无线电设备的 CNR 标准。其使用须满足以下两个条件：
 
-- L'appareil ne doit pas produire de brouillage;
-- L'appareil doit accepter tout brouillage radioélectrique subi, mźme si le brouillage est.
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
-This equipment complies with the IC radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 60 cm between the radiator and any part of your body.
-Cet equipement est conforme aux limites d'exposition au rayonnement IC definies pour un environnement non controle. Cet equipement doit etre installe et utilise a une distance minimale de 60 cm entre le radiateur et toute partie de votre corps.
+- 本设备不得产生干扰；
+- 本设备必须接受所受到的任何无线电干扰，即使该干扰会导致设备运行异常。
+**重要：射频辐射暴露。**
+本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和使用本设备时，辐射体与身体任何部位之间的最小距离应为 60 cm。
+本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和使用本设备时，辐射体与身体任何部位之间的最小距离应为 60 cm。
 
-This device is not to be operated on aircraft except for the conditions listed on ISED RSS-210 Annex J.1.
-Cet appareil ne doit pas être utilisé sur un avion, sauf dans les conditions énumérées ISED RSS-210 Annex J.1.
+除 ISED RSS-210 Annex J.1 中列出的情况外，不得在飞机上操作本设备。
+除 ISED RSS-210 Annex J.1 中列出的条件外，不得在飞机上使用本设备。
 
 ## UKCA marking
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -170,19 +171,19 @@ Cet appareil ne doit pas être utilisé sur un avion, sauf dans les conditions �
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-- Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-- Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+- 该设备可能不会产生有害干扰，并且
+- 该设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
+制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
 ## The National Commission for the State Regulation of Communications and Informatization by Ukraine
 
-Виробник: MikroTikls SIA, Brivibas gatve 214i Рига, Латвія, LV1039.
+制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 
 Справжнім MikroTikls SIA заявляє, що маршрутизатор відповідає основним вимогам та іншим відповідним положенням директиви 2014/53/EC, а також суттєвим вимогам Технічного регламенту радіообладнання, затвердженого постановою Кабінету Міністрів України від 24 травня 2017 року № 355.
 
@@ -190,9 +191,9 @@ Por favor contacte a su distribuidor local para preguntas regionales específica
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-Hereby, Mikrotīkls SIA declares that the radio equipment type nRAYG-60adpair is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线电设备型号 nRAYG-60adpair 符合指令 2014/53/EU。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
 
 ### WiGig
 

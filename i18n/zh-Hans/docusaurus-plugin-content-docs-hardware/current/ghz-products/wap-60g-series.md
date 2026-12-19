@@ -1,12 +1,13 @@
 ---
-title: "wAP 60G series"
+title: "wAP 60G 系列"
 slug: /wap-60g-series
 source: https://manual.mikrotik.com/hardware/wap-60g-series
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:35:10.587Z"
+translated_at: "2026-12-19T16:05:19.696Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "wAP 60G 系列"
 ---
 
 本指南可下载为 <a href="/assets/files/wap-60g-series-9b51ea18dc11beafdef583ebaff01300.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -37,117 +38,117 @@ wAP60G 设备工作在 60GHz 无线频谱，工作温度为 -40°C 至 +70°C。
 
 ## 快速入门 {#quickstart}
 
-- Connect the device to the included PoE injector with Ethernet cable to the data+power end;
-- Connect the data end of the PoE injector into the computer;
-- Connect the power adapter to the PoE injector;
-- Download WinBox configuration tool https://mt.lv/winbox Default IP: `192.168.88.1`, user name: **admin** and there is no password, please find the password on the sticker;
-- Set an IP address of your computer to `192.168.88.2`;
-- In case the IP connection is not available, please use the Neighbors tab and connect through MAC address;
-- Once connected configure the device, so it has an active Internet connection https://mt.lv/configuration;
-- Upgrade the RouterOS software to the latest version https://mt.lv/upgrade;
-- Choose your country, to apply country regulation settings;
-- Set the *Installation* to indoors or outdoors, depending on the usage type;
-- Secure your device and set a strong password;
-- For more configuration information, please visit the [W60G interface manual](./docs/wireless/w60g/);
-- wAP60G AP units come pre-configured with WISP Bridge default configuration;
-- Wireless Wire and wAP60G units come pre-configured with PTP Bridge default configuration;
-- Wireless Wire devices have already, randomly generated, matching SSID, and Wireless passwords.
+- 使用以太网线将设备连接到随附 PoE 供电器的 data+power 端；
+- 将 PoE 供电器的 data 端连接到计算机；
+- 将电源适配器连接到 PoE 供电器；
+- 下载 WinBox 配置工具 https://mt.lv/winbox 默认 IP：`192.168.88.1`，用户名：**admin**，无密码，密码请见标签贴纸；
+- 将计算机的 IP 地址设置为 `192.168.88.2`；
+- 如果无法建立 IP 连接，请使用 Neighbors 标签页并通过 MAC 地址连接；
+- 连接后配置设备，使其具备可用的互联网连接，详情请参阅 https://mt.lv/configuration；
+- 将 RouterOS 软件升级到最新版本，详情请参阅 https://mt.lv/upgrade；
+- 选择所在国家/地区，以应用相应的国家/地区法规设置；
+- 根据使用类型，将 *Installation* 设置为 indoors 或 outdoors；
+- 保护设备安全并设置强密码；
+- 更多配置信息请参阅 [W60G 接口手册](./docs/wireless/w60g/)；
+- wAP60G AP 设备已预配置 WISP Bridge 默认配置；
+- Wireless Wire 和 wAP60G 设备已预配置 PTP Bridge 默认配置；
+- Wireless Wire 设备已随机生成相互匹配的 SSID 和无线密码。
 
-## Powering
+## 供电 {#powering}
 
-The devices accept powering both from a power adapter, and through the ethernet port:
+设备既可通过电源适配器供电，也可通过以太网端口供电：
 
-- Direct-input power jack (5.5 mm outside and 2 mm inside, female, pin positive plug) accepts 12-57 V DC.
-- Ethernet port accepts PoE input 12-57 V DC (passive and 802.3af/at).
-A power adapter and a passive PoE injector are included in the box. If using the PoE injector, make sure to use the "Power + Data" connector to connect to the wAP60G device and the "Data" connector to your router or switch.
+- 直接输入电源插孔（外径 5.5 mm、内径 2 mm，母头，正极插针）接受 12-57 V DC。
+- 以太网端口接受 12-57 V DC 的 PoE 输入（被动式 PoE 和 802.3af/at）。
+包装内含电源适配器和被动式 PoE 注入器。使用 PoE 注入器时，务必将“Power + Data”接头连接至 wAP60G 设备，将“Data”接头连接至路由器或交换机。
 
-## Configuration and connecting
+## 配置与连接 {#configuration-and-connecting}
 
-Full RouterOS documentation is located here: https://mt.lv/help Specific wAP 60G configuration can be found in the [W60G interface manual](./docs/wireless/w60g/).
-Access the device by connecting to the Ethernet port and then use the MikroTik WinBox utility for connection.
-For recovery purposes, it is possible to boot the device from the network, see section .
-In case the IP connection is not available, the WinBox utility can also be used to connect to the MAC address of the device.
+完整的 RouterOS 文档位于此处：https://mt.lv/help 具体的 wAP 60G 配置请参阅 [W60G 接口手册](./docs/wireless/w60g/)。
+通过以太网端口连接设备即可进行访问，然后使用 MikroTik WinBox 工具进行连接。
+为便于恢复，可从网络引导设备，请参阅相应章节。
+如果 IP 连接不可用，也可使用 WinBox 工具连接设备的 MAC 地址。
 
-## Mounting
+## 安装 {#mounting}
 
-**Mounting on the mast or pole:**
+**安装到桅杆或立杆上：**
 
 ![Wireless Wire retail box with two white wAP 60G units](/img/cbb89d9ff7c5f201.jpg)
 
-**It's recommended to use electrical tape to increase friction between materials.**
+**建议使用电工胶带增加材料之间的摩擦力。**
 
-- Mount plastic tie straps to steel brackets guiding them through holes.
-- Mount bracket to the device.
-- Secure them with a screw.
-- Mount and align the device on the pole or mast.
-- Guide Ethernet cable through the opening and connect to the Ethernet port.
-- Close bottom latch and secure with a screw.
- It's recommended to secure an Ethernet cable to the pole using zip ties. With the distance from the device approximately 30 cm.
+- 将塑料扎带穿过孔洞，固定到钢制支架上。
+- 将支架安装到设备上。
+- 用螺钉固定。
+- 将设备安装到立杆或桅杆上并调整对齐。
+- 将以太网线缆穿过开口并连接到以太网端口。
+- 合上底部锁扣并用螺钉固定。
+ 建议使用扎带将以太网线缆固定到立杆上，距设备约 30 cm。
 
 ![wAP 60G wall mounting diagram with numbered steps 1 to 8 for bracket, screws, cable and lid](/img/42ebcb18fdb0e686.webp)
 
-**Mounting unit on the wall:**
+**将设备安装到墙上：**
 
-- Use included a template to mark spots for drilling holes. And if needed for Ethernet cable. Align accordingly, it will depend on how the device will be mounted finally.
-- Insert dowels if needed, depends on wall structure and material.
-- Place included a steel bracket on the wall.
-- Use screws to secure it in place.
-- Extend your Ethernet cable through the opening and connect to the Ethernet port.
-- Mount the device on the steel bracket
-- Secure it in place with the screw.
-- Close bottom latch.
+- 使用随附的模板标记钻孔位置。如有需要，同时标记以太网线缆的孔位。请根据设备的最终安装方式相应调整对齐位置。
+- 如有需要，插入膨胀管，具体取决于墙体结构和材质。
+- 将随附的钢制支架放置到墙面上。
+- 使用螺钉将其固定到位。
+- 将以太网线缆穿过开口，并连接到以太网端口。
+- 将设备安装到钢制支架上
+- 用螺钉将其固定到位。
+- 合上底部卡扣。
 
-Avoid mounting the device on the low ground spot, as you won't be able to attach and close the bottom latch.
+避免将设备安装在低矮的地面位置，否则将无法安装并合上底部卡扣。
 
-**Mounting on the ceiling:**
+**安装在天花板上：**
 
 ![wAP 60G ceiling mounting diagram with numbered steps for the bracket and screws](/img/35cd19164cabfd89.webp)
 
-A Special bracket is included in the package to mount on the drop ceiling. As it consists of two parts, to be attached on both sides of the ceiling tile.
+包装中随附一个专用支架，用于安装到吊顶上。该支架由两部分组成，分别固定在吊顶板的两侧。
 
-- Use the template to mark spots for holes.
-- Place both mounting brackets on the spot.
-- Secure them together using screws.
-Continue assembling in the same manner if mounting on the wall.
+- 使用模板标记孔位。
+- 将两个安装支架放置在标记位置。
+- 使用螺钉将它们固定在一起。
+如果安装在墙上，请以相同方式继续组装。
 
-- Extend your Ethernet cable through the opening and connect to the Ethernet port.
-- Mount the device on the steel bracket.
-- Secure it in place with the screw.
-- Close bottom latch.
+- 将以太网线缆延伸穿过开口并连接到以太网端口。
+- 将设备安装到钢制支架上。
+- 用螺钉将其固定到位。
+- 关闭底部卡扣。
 
-## Bottom Lid
+## 底部盖板 {#bottom-lid}
 
-- The bottom lid is secured in place with the captive screw.
-- Use the Philips PH2 screwdriver to unscrew it, but do not remove the screw completely.
+- 底盖通过防脱螺钉固定到位。
+- 使用 Philips PH2 螺丝刀拧松螺钉，但不要将其完全拆下。
 
 ![Bottom lid of the device with the retaining screw](/img/b67c9df3c35b1165.webp)
 
-- Pull the cover in the opposite direction from the device to remove it.
+- 朝背离设备的方向拉动盖板，将其取下。
 
 ![Bottom lid sliding off the device, arrow shows the removal direction](/img/0430222d528f3356.webp)
 
 - Reassemble.
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-The routerBOOT reset button has the following functions. Press the button and apply the power, then:
+routerBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后：
 
-- Release the button when the green LED starts flashing, to reset RouterOS configuration to defaults.
-- Release the button when the LED turns solid green to clear all configuration and defaults.
-- Release the button after LED is no longer lit (~20 seconds) to cause the device to look for Netinstall servers (required for reinstalling RouterOS over the network).
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+- 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
+- 当 LED 变为常亮绿色时松开按钮，清除所有配置和默认值。
+- 当 LED 熄灭（约 20 秒）后松开按钮，使设备查找 Netinstall 服务器（通过网络重新安装 RouterOS 时需要）。
+无论使用上述哪种选项，如果在设备通电前按住按钮，系统将加载备份 RouterBOOT 加载器。这对于 RouterBOOT 调试和恢复非常有用。
 
-## Included items
+## 包装内容 {#included-items}
 
 ![Included items: metal ring, zip tie, desktop stand, 24 V power adapter, mount bracket and Gigabit PoE injector](/img/fea8eac2c986b2cc.webp)
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## Notes
+## 备注 {#notes}
 
-This device meets the Maximum TX power limit per ETSI regulations. The operational mode in the 60 GHz band: 58.32 GHz, 60.48 GHz, 62.64 GHz. This device is certified for outdoor use in Point to Multipoint applications. In the following countries this device cannot be used in Fixed Point-to-Point applications:
+本设备符合 ETSI 规定的每项最大发射功率限制。60 GHz 频段的工作模式：58.32 GHz、60.48 GHz、62.64 GHz。本设备已通过认证，可用于室外点对多点应用。在以下国家/地区，本设备不能用于固定点对点应用：
 
 ![Restriction pictogram with the countries it applies to: AT, BE, BG, CH, CY, CZ, DE, DK, EE, EL, ES, FI, FR, HR, HU, IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK, TR and UK (NI)](/img/01438e2d9209ce7d.webp)
 
@@ -160,22 +161,22 @@ This device meets the Maximum TX power limit per ETSI regulations. The operation
 | RBwAPG-60ad-A | TV7WAPG60AD |
 | RBwAPG-60ad-SA | TV7WAPG60ADM |
 
-This equipment has been tested and found to comply with the limits for a Class A digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a commercial installation.
+本设备已经过测试，符合 FCC 规则第 15 部分对 A 类数字设备的限值要求。这些限值旨在为商业安装环境提供合理保护，防止有害干扰。
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instruction manual, may cause harmful interference to radio communications. Operation of this equipment in a residential area is likely to cause harmful interference in which case the user will be required to correct the interference at his own expense.
+本设备产生、使用并可辐射射频能量，如未按说明书安装和使用，可能对无线电通信造成有害干扰。在居住区使用本设备很可能造成有害干扰，在此情况下，用户需自行承担费用纠正干扰。
 
-**FCC Caution:** Any changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate this equipment.
+**FCC 警告：** 未经合规责任方明确批准的任何更改或修改，都可能导致用户无权操作本设备。
 
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation.
+本设备符合 FCC 规则第 15 部分的规定。其运行须满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致意外运行的干扰。
 
-Note: This unit was tested with shielded cables on the peripheral devices. Shielded cables must be used with the unit to ensure compliance.
+注意：本设备已在外围设备上使用屏蔽电缆进行测试。必须使用屏蔽电缆连接本设备，以确保合规。
 
-This device is not to be operated on aircraft except for the conditions listed on FCC CFR §15.255 (b)
+除非符合 FCC CFR §15.255 (b) 中列出的条件，否则不得在航空器上操作本设备。
 
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
-This equipment complies with the FCC RF radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 20 cm between the radiator and any part of your body.
+**重要提示：射频辐射暴露。**
+本设备符合 FCC 针对非受控环境规定的射频辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间应保持至少 20 cm 的距离。
 
 ## Innovation, Science and Economic Development Canada
 
@@ -186,33 +187,33 @@ This equipment complies with the FCC RF radiation exposure limits set forth for 
 | RBwAPG-60ad-A | 7442A-WAPG60AD |
 | RBwAPG-60ad-SA | 7442A-WAPG60ADM |
 
-This device contains license-exempt transmitter(s)/receiver(s) that comply with Innovation, Science, and Economic Development Canada’s license-exempt RSS(s). Operation is subject to the following two conditions: (1) This device may not cause interference. (2) This device must accept any interference, including interference that may cause undesired operation of the device.
+本设备包含符合加拿大创新、科学和经济发展部免许可 RSS 标准的免许可发射器/接收器。操作须符合以下两个条件：(1) 本设备不得造成干扰。(2) 本设备必须接受任何干扰，包括可能导致设备运行异常的干扰。
 
 L’émetteur/récepteur exempt de licence contenu dans le présent appareil est conforme aux CNR d’Innovation, Sciences et Développement économique Canada applicables aux appareils radio exempts de licence. L’exploitation est autorisée aux deux conditions suivantes : 1) L’appareil ne doit pas produire de brouillage; 2) L’appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d’en compromettre le fonctionnement.
 
-This Class A digital apparatus complies with Canadian ICES-003.
+本 A 类数字设备符合加拿大 ICES-003。
 
 Cet appareil numérique de la classe [A] est conforme à la norme NMB-003 du Canada.
 
 CAN ICES-003 (A) / NMB-003 (A)
 
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
-This equipment complies with the IC radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 20 cm between the radiator and any part of your body.
-Cet equipement est conforme aux limites d'exposition au rayonnement IC definies pour un environnement non controle. Cet equipement doit etre installe et utilise a une distance minimale de 20 cm entre le radiateur et toute partie de votre corps.
+**重要：射频辐射暴露。**
+本设备符合 IC 为不受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间的最小距离应为 20 cm。
+本设备符合 IC 为不受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间的最小距离应为 20 cm。
 
-This device is not to be operated on aircraft except for the conditions listed on ISED RSS-210 Annex J.1.
+除 ISED RSS-210 附录 J.1 中列出的条件外，不得在飞机上操作本设备。
 
-Cet appareil ne doit pas être utilisé sur un avion, sauf dans les conditions énumérées ISED RSS-210 Annex J.1.
+除 ISED RSS-210 附录 J.1 中列出的条件外，不得在飞机上使用本设备。
 
 ## UKCA marking
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -224,19 +225,19 @@ Cet appareil ne doit pas être utilisé sur un avion, sauf dans les conditions �
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-- Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-- Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+- 该设备可能不会产生有害干扰，并且
+- 该设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
+制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
 ## The National Commission for the State Regulation of Communications and Informatization by Ukraine
 
-Виробник: MikroTikls SIA, Brivibas gatve 214i Рига, Латвія, LV1039.
+制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 
 Справжнім MikroTikls SIA заявляє, що маршрутизатор відповідає основним вимогам та іншим відповідним положенням директиви 2014/53/EC, а також суттєвим вимогам Технічного регламенту радіообладнання, затвердженого постановою Кабінету Міністрів України від 24 травня 2017 року № 355.
 
@@ -244,9 +245,9 @@ Por favor contacte a su distribuidor local para preguntas regionales específica
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-Hereby, Mikrotīkls SIA declares that the radio equipment type RouterBOARD is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 2014/53/EU。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
 
 ### WiGig
 

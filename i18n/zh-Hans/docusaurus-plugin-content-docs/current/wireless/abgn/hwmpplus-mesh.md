@@ -8,7 +8,7 @@ tags:
   - 'hwmpplus'
 source: https://manual.mikrotik.com/docs/wireless/abgn/hwmpplus-mesh
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T15:35:10.587Z"
+translated_at: "2026-12-19T16:05:19.696Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -266,7 +266,7 @@ HWMP+ 使用 Path Error（PERR）消息通知链路已消失。该消息会传�
 - 对于以太网链路，metric 采用静态配置（例如与 OSPF 相同）。
 - 对于 WDS 链路，metric 会根据实际链路带宽动态更新，而实际链路带宽又受无线信号强度和所选数据传输速率的影响。
 
-The protocol does not take into account how much of the link bandwidth is in use.
+该协议不会考虑链路带宽的使用情况。
 
 **Q. 与 OSPF/RIP/三层路由相比，这种方式好在哪里？**
 

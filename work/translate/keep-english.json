@@ -147,6 +147,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Chateau PRO ax",
+   "original": "Chateau PRO ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "ChirpStack",
    "original": "ChirpStack",
    "reason": "model-kept-proper-noun"
@@ -379,6 +384,11 @@
   {
    "key": "LED",
    "original": "LED",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHG 60G",
+   "original": "LHG 60G",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -912,6 +922,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Wireless Wire Cube",
+   "original": "Wireless Wire Cube",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Wireless Wire Dish",
+   "original": "Wireless Wire Dish",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Woobm-USB",
    "original": "Woobm-USB",
    "reason": "model-kept-proper-noun"
@@ -919,6 +939,76 @@
   {
    "key": "ZeroTier",
    "original": "ZeroTier",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "cAP",
+   "original": "cAP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "cAP XL ac",
+   "original": "cAP XL ac",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "cAP ac",
+   "original": "cAP ac",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "cAP ax",
+   "original": "cAP ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "cAP lite",
+   "original": "cAP lite",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP ac",
+   "original": "hAP ac",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP ac lite",
+   "original": "hAP ac lite",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP ac lite TC",
+   "original": "hAP ac lite TC",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP ac3",
+   "original": "hAP ac3",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP ac²",
+   "original": "hAP ac²",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP ax lite",
+   "original": "hAP ax lite",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP ax lite LTE6",
+   "original": "hAP ax lite LTE6",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP ax²",
+   "original": "hAP ax²",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP ax³",
+   "original": "hAP ax³",
    "reason": "model-kept-proper-noun"
   },
   {
