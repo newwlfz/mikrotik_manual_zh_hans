@@ -1,18 +1,19 @@
 ---
 sidebar_key: "getting-started/installation-and-upgrade/install/chr-installation/proxmox"
 sidebar_position: 5
-title: "CHR: Proxmox VE Installation"
-description: 'Install MikroTik CHR on Proxmox VE: create the virtual machine, download and convert the raw disk image to qcow2, attach it as the system disk, or do all of it with a script; supported network adapters and disk controllers.'
+title: "CHR：Proxmox VE 安装"
+description: "在 Proxmox VE 上安装 MikroTik CHR：创建虚拟机，下载 raw 磁盘镜像并将其转换为 qcow2，再将其作为系统盘挂载，或使用脚本完成全部操作；介绍支持的网卡和磁盘控制器。"
 tags:
   - 'proxmox'
   - 'chr'
   - 'kvm'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/proxmox
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
+translated_at: "2026-12-19T06:16:33.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "CHR：Proxmox VE 安装"
 ---
 
 Proxmox VE 使用 KVM/QEMU 运行虚拟机。CHR 从原始磁盘镜像运行，该镜像需转换为 qcow2 格式。请在 Proxmox 主机的 shell 中运行本页中的命令。安装脚本会在一次运行中完成所有步骤。
@@ -25,10 +26,9 @@ Proxmox VE 使用 KVM/QEMU 运行虚拟机。CHR 从原始磁盘镜像运行，�
 - 为其分配所需的 CPU、内存和网络接口（系统要求见 [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation)）。
 - 不要安装操作系统。手动附加 CHR 磁盘。
 
-### Step 2: Download and extract the CHR image
+### 步骤 2：下载并解压 CHR 镜像 {#step-2-download-and-extract-the-chr-image}
 
-Download the raw disk image from the [MikroTik download page](https://mikrotik.com/download/chr) to
-the Proxmox host, and extract it. Set `VERSION` to the RouterOS version you want:
+从 [MikroTik 下载页面](https://mikrotik.com/download/chr) 下载 raw 磁盘镜像到 Proxmox 主机，并解压。将 `VERSION` 设置为所需的 RouterOS 版本：
 
 ```bash
 VERSION=7.x.y
@@ -36,14 +36,11 @@ wget https://download.mikrotik.com/routeros/$VERSION/chr-$VERSION.img.zip
 unzip chr-$VERSION.img.zip
 ```
 
-The archive contains the image `chr-<version>.img`.
+压缩包中包含镜像 `chr-<version>.img`。
 
-### Step 3: Convert the image into the storage of the virtual machine
+### 步骤 3：将镜像转换到虚拟机的存储 {#step-3-convert-the-image-into-the-storage-of-the-virtual-machine}
 
-The default Proxmox local storage keeps the disks of a virtual machine in
-`/var/lib/vz/images/<VM_ID>/`. Create the directory if it does not exist, and convert the raw image
-to a qcow2 disk there, in the same shell as step 2 (the commands use `$VERSION`). Replace `<VM_ID>`
-with the ID of the virtual machine:
+Proxmox 默认的 local 存储将虚拟机磁盘保存在 `/var/lib/vz/images/<VM_ID>/` 中。如果该目录不存在，请创建它，然后在步骤 2 所用的同一个 shell 中，将 raw 镜像转换为存放于该目录的 qcow2 磁盘（这些命令使用 `$VERSION`）。将 `<VM_ID>` 替换为虚拟机的 ID：
 
 ```bash
 mkdir -p /var/lib/vz/images/<VM_ID>
@@ -51,25 +48,23 @@ qemu-img convert -f raw -O qcow2 chr-$VERSION.img \
     /var/lib/vz/images/<VM_ID>/vm-<VM_ID>-disk-1.qcow2
 ```
 
-The qcow2 disk has the size of the image (128 MiB). To give CHR more disk space, resize the disk in
-Proxmox before you start the virtual machine for the first time.
+qcow2 磁盘的大小与镜像相同（128 MiB）。若要为 CHR 提供更多磁盘空间，请在首次启动虚拟机之前，在 Proxmox 中调整磁盘大小。
 
-### Step 4: Attach the disk to the virtual machine
+### 步骤 4：将磁盘挂载到虚拟机 {#step-4-attach-the-disk-to-the-virtual-machine}
 
-Attach the disk in the Proxmox web interface or in the configuration file of the virtual machine,
-`/etc/pve/qemu-server/<VM_ID>.conf`, and make it the boot disk.
+在 Proxmox Web 界面或虚拟机的配置文件 `/etc/pve/qemu-server/<VM_ID>.conf` 中挂载磁盘，并将其设为启动磁盘。
 
 :::tip
-Try a change of the configuration file on a test virtual machine first, to check its syntax.
+先在测试虚拟机上尝试更改配置文件，以检查其语法。
 :::
 
-## Installation script
+## 安装脚本 {#installation-script}
 
-This Bash script runs on the Proxmox host. It:
+此 Bash 脚本在 Proxmox 主机上运行。它会：
 
-- creates the directory `/root/temp`,
-- downloads the CHR image of the version you enter, extracts it and converts it to qcow2,
-- creates a virtual machine with the ID you enter and attaches the disk as its boot disk.
+- 创建目录 `/root/temp`，
+- 下载你输入的版本的 CHR 镜像，将其解压并转换为 qcow2，
+- 创建使用你输入的 ID 的虚拟机，并将该磁盘附加为其启动磁盘。
 
 ```bash
 #!/bin/bash
@@ -111,32 +106,30 @@ qm create $vmID \
 echo "############## End of Script ##############"
 ```
 
-The script gives the virtual machine 512 MB of memory and one network adapter. Change `--memory`
-and add network adapters for a router in use.
+该脚本为虚拟机分配 512 MB 内存和一个网络适配器。对于实际使用的路由器，请更改 `--memory` 并添加网络适配器。
 
-If you copy the script through a Windows computer, remove the Windows line endings before you run
-it:
+如果通过 Windows 计算机复制脚本，请在运行前移除 Windows 行尾符：
 
 ```bash
 sed -i -e 's/\r$//' *.sh
 ```
 
-## Supported network adapters and disk controllers
+## 支持的网络适配器和磁盘控制器 {#supported-network-adapters-and-disk-controllers}
 
-Network adapters:
+网络适配器：
 
-- VirtIO (paravirtualized)
+- VirtIO（半虚拟化）
 - Intel E1000
 - VMware vmxnet3
 
-Disk controllers:
+磁盘控制器：
 
 - IDE
 - SATA
 - VirtIO Block
 - VirtIO SCSI
 
-Prefer the VirtIO network adapter.
+优先使用 VirtIO 网络适配器。
 
-If IPv6 does not work through a Linux bridge of the host, see
-[CHR: Troubleshooting](/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting).
+如果 IPv6 无法通过主机的 Linux 网桥正常工作，请参阅
+[CHR：故障排查](/docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting)。

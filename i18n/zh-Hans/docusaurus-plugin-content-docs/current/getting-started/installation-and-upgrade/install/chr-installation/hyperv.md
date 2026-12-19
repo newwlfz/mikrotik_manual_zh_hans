@@ -1,17 +1,18 @@
 ---
 sidebar_key: "getting-started/installation-and-upgrade/install/chr-installation/hyperv"
 sidebar_position: 4
-title: "CHR: Hyper-V Installation"
+title: "CHR：Hyper-V 安装"
 description: "在 Microsoft Hyper-V 上运行 MikroTik CHR：使用 Generation 1 虚拟机，将 VHDX 镜像置于 IDE 控制器上，采用受支持的网络适配器（synthetic 和 legacy）与磁盘控制器，并配置 VLAN。"
 tags:
   - 'chr'
   - 'hyper-v'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/hyperv
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
+translated_at: "2026-12-19T06:16:33.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "CHR：Hyper-V 安装"
 ---
 
 按照 [CHR: Installation](/docs/getting-started/installation-and-upgrade/install/chr-installation) 中的说明，使用下载页面提供的 VHDX 镜像创建虚拟机。仅支持 Generation 1 虚拟机。

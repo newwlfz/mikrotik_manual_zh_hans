@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T05:45:47.458Z",
- "finished_at": "2026-12-19T06:14:03.020Z",
+ "started_at": "2026-12-19T06:16:34.515Z",
+ "finished_at": "2026-12-19T06:44:38.679Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 549,
- "translated_blocks": 269,
- "translated_titles": 12,
+ "translated": 1079,
+ "translated_blocks": 743,
+ "translated_titles": 25,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 269,
- "tm_reused": 280,
- "pages": 19,
+ "llm_translated": 743,
+ "tm_reused": 336,
+ "pages": 36,
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
@@ -26,6 +26,11 @@
    "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
   },
   {
+   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "reason": "not_translated",
+   "sample": "## VLANs"
+  },
+  {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
@@ -34,23 +39,18 @@
    "file": "docs/containers/user-guides/container-matrix-synapse.md",
    "reason": "not_translated",
    "sample": "### Synapse container"
-  },
-  {
-   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "reason": "not_translated",
-   "sample": "## VLANs"
   }
  ],
  "policy_bilingual": {},
  "heading_untranslated": [
   {
-   "file": "docs/containers/user-guides/container-matrix-synapse.md",
-   "heading": "Synapse container",
+   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "heading": "VLANs",
    "reason": "not_translated"
   },
   {
-   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "heading": "VLANs",
+   "file": "docs/containers/user-guides/container-matrix-synapse.md",
+   "heading": "Synapse container",
    "reason": "not_translated"
   }
  ],
@@ -62,9 +62,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3979,
+  "unchanged": 3990,
   "baselined": 0,
-  "created": 832,
+  "created": 821,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -175,18 +175,18 @@
   ]
  },
  "pending": {
-  "blocks": 23435,
-  "titles": 592,
+  "blocks": 22551,
+  "titles": 569,
   "labels": 2,
-  "descriptions": 261,
-  "pages": 695,
-  "units": 24290,
+  "descriptions": 236,
+  "pages": 669,
+  "units": 23358,
   "bySection": {
    "docs": {
-    "blocks": 9864,
-    "titles": 188,
+    "blocks": 8980,
+    "titles": 165,
     "sidebar_labels": 0,
-    "descriptions": 259
+    "descriptions": 234
    },
    "docs-7.25": {
     "blocks": 99,
@@ -244,14 +244,6 @@
    },
    {
     "section": "docs",
-    "path": "getting-started/first-time-configuration.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
     "blocks": 1,
     "title": false,
@@ -260,207 +252,7 @@
    },
    {
     "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/troubleshooting.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/virtualbox.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/vultr.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/x86-installation.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/netinstall/netinstall-linux.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/netinstall/netinstall-package.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/netinstall/netinstall-windows.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/netinstall.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/packages.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/routerboot.md",
-    "blocks": 28,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/upgrade.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/manual-network-setup.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/networking-fundamentals/ipv6-addresses.md",
-    "blocks": 69,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/networking-fundamentals/ipv6-neighbor-discovery.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/networking-fundamentals.md",
-    "blocks": 76,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/routeros-licensing/chr/chr-licensing.md",
-    "blocks": 75,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/routeros-licensing/chr.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/routeros-licensing/mikrotik-hardware.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "getting-started/routeros-licensing/x86.md",
-    "blocks": 69,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/routeros-licensing.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/securing-your-router.md",
-    "blocks": 58,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/software-specifications/feature-support-based-on-architecture.md",
     "blocks": 8,
     "title": true,
     "sidebar_label": false,
@@ -468,17 +260,17 @@
    },
    {
     "section": "docs",
-    "path": "getting-started/software-specifications.md",
-    "blocks": 35,
+    "path": "getting-started/securing-your-router.md",
+    "blocks": 31,
     "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "getting-started/supout-rif.md",
+    "path": "getting-started/software-specifications.md",
     "blocks": 26,
-    "title": false,
+    "title": true,
     "sidebar_label": false,
     "description": true
    },
@@ -5791,9 +5583,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 185562,
-  "completion": 72594,
-  "calls": 122
+  "prompt": 445486,
+  "completion": 214460,
+  "calls": 302
  },
  "model": "deepseek-v4.1-flash",
  "error": null

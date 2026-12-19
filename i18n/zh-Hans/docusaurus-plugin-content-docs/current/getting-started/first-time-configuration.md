@@ -1,17 +1,18 @@
 ---
 sidebar_key: "getting-started/first-time-configuration"
 sidebar_position: 1
-title: "First Time Configuration"
-description: 'Set up a new MikroTik router for a home or office: connect and log in, set a password, keep or replace the default configuration, connect to the internet with DHCP, a static address or PPPoE, check the connection, set up NAT and port forwarding, and Wi-Fi, with WinBox and CLI steps.'
+title: "首次配置"
+description: "为家庭或办公室设置新的 MikroTik 路由器：连接并登录、设置密码、保留或替换默认配置、通过 DHCP、静态地址或 PPPoE 连接互联网、检查连接、设置 NAT 和端口转发以及 Wi-Fi，并提供 WinBox 和 CLI 操作步骤。"
 tags:
   - 'dhcp'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/getting-started/first-time-configuration
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
+translated_at: "2026-12-19T06:16:33.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "首次配置"
 ---
 
 本页介绍如何将一台新的 MikroTik 路由器设置为家庭或办公网络的网关：在 `ether1` 上配置互联网连接，在其他端口和 Wi-Fi 上配置本地网络，并配置地址转换（NAT）以使本地设备能够访问互联网。
@@ -279,17 +280,16 @@ Columns: ADDRESS, NETWORK, INTERFACE, VRF
 </Tabs>
 
 :::warning
-With PPPoE, the internet interface is **pppoe-out1**, not **ether1**. Use `pppoe-out1` in every later setting that refers to the internet port, for example in NAT and firewall rules. If you use the `WAN` interface list (the default configuration does), add `pppoe-out1` to it, otherwise local devices cannot reach the internet through the PPPoE connection:
+使用 PPPoE 时，互联网接口是 **pppoe-out1**，而不是 **ether1**。在之后所有涉及互联网端口的设置中（例如 NAT 和防火墙规则），都要使用 `pppoe-out1`。如果使用了 `WAN` 接口列表（默认配置中就是这样），请将 `pppoe-out1` 添加到该列表中，否则本地设备无法通过 PPPoE 连接访问互联网：
 
 ```ros
 /interface/list/member/add list=WAN interface=pppoe-out1
 ```
-
 :::
 
-## Verify Internet Connectivity
+## 验证互联网连接 {#verify-internet-connectivity}
 
-Check that the router itself reaches the internet. First ping a public IP address, for example the Google public DNS server `8.8.8.8`:
+检查路由器本身是否能访问互联网。首先 Ping 一个公网 IP 地址，例如 Google 公共 DNS 服务器 `8.8.8.8`：
 
 ```ros
 [admin@MikroTik] > /ping 8.8.8.8 count=3
@@ -301,7 +301,7 @@ Check that the router itself reaches the internet. First ping a public IP addres
    max-rtt=1ms972us
 ```
 
-Then ping a domain name, which also tests DNS:
+然后 Ping 一个域名，这也会测试 DNS：
 
 ```ros
 [admin@MikroTik] > /ping google.com count=3
@@ -313,19 +313,19 @@ Then ping a domain name, which also tests DNS:
    max-rtt=1ms615us
 ```
 
-Without `count`, ping runs until you press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+不使用 `count` 时，Ping 会持续运行，直到按 <kbd>Ctrl</kbd>+<kbd>C</kbd>。
 
-If the IP address answers but the domain name does not, the connection works but DNS is not set up correctly. If both answer, the internet connection of the router works. If the IP address does not answer, see the troubleshooting section at the end of this page.
+如果 IP 地址有响应但域名没有响应，说明连接正常，但 DNS 未正确配置。如果两者都有响应，说明路由器的互联网连接正常。如果 IP 地址没有响应，请参阅本页末尾的故障排除章节。
 
-Devices in the local network also need a NAT rule before they can reach the internet, as described in the next section.
+本地网络中的设备还需要 NAT 规则才能访问互联网，具体内容将在下一节介绍。
 
 ## NAT Configuration
 
 :::note
-The **default configuration** of a home router already has a source NAT (masquerade) rule for the internet port, so local devices reach the internet without more steps, and you can skip this section. The steps here are for a router with **no default configuration** or a custom setup.
+家用路由器的**默认配置**已经为互联网端口配置了源 NAT（masquerade）规则，因此本地设备无需额外操作即可访问互联网，可以跳过本节。本节步骤适用于**无默认配置**或自定义设置的路由器。
 :::
 
-Local devices use private addresses, which are not routed on the internet: a server on the internet could not send its replies back to them. The router therefore replaces the private source address of their outgoing packets with its own public address. A source NAT rule with the `masquerade` action does this on the internet port:
+本地设备使用私有地址，这些地址无法在互联网上路由：互联网上的服务器无法将响应回复给它们。因此，路由器会将本地设备发出数据包的私有源地址替换为自己的公有地址。在互联网端口上配置动作为 `masquerade` 的源 NAT 规则即可实现这一点：
 
 ```ros
 /ip/firewall/nat
@@ -333,17 +333,17 @@ add chain=srcnat out-interface=ether1 action=masquerade
 ```
 
 :::warning
-If the internet connection is PPPoE, LTE or another interface type, set `out-interface` to that interface, for example `pppoe-out1`.
+如果互联网连接使用的是 PPPoE、LTE 或其他接口类型，请将 `out-interface` 设置为该接口，例如 `pppoe-out1`。
 :::
 
-An interface list makes the rules easier to maintain, because the rules refer to the list and you only change its members. The default configuration uses a list named `WAN`. Create the list and add the internet port to it:
+接口列表使规则更易于维护，因为规则引用的是列表，只需更改列表成员。默认配置使用名为 `WAN` 的列表。创建该列表并将互联网端口加入其中：
 
 ```ros
 /interface/list/add name=WAN
 /interface/list/member/add list=WAN interface=ether1
 ```
 
-Then use the list in the NAT rule. Add this rule instead of the rule with `out-interface`, not in addition to it:
+然后在 NAT 规则中使用该列表。添加此规则以替代使用 `out-interface` 的规则，而不是在其之外额外添加：
 
 ```ros
 /ip/firewall/nat
@@ -351,9 +351,9 @@ add chain=srcnat out-interface-list=WAN ipsec-policy=out,none \
     action=masquerade
 ```
 
-`ipsec-policy=out,none` leaves out the packets that an IPsec policy sends through a tunnel, so they keep their original source address.
+`ipsec-policy=out,none` 会排除 IPsec 策略通过隧道发送的数据包，使其保留原始源地址。
 
-To check the rule, ping a public address from a computer in the local network, then look at the counters of the rule on the router. The `PACKETS` counter grows with each new connection:
+要检查该规则，请从本地网络中的计算机 Ping 一个公网地址，然后查看路由器上该规则的计数器。`PACKETS` 计数器会随着每个新连接而增长：
 
 ```ros
 [admin@MikroTik] > /ip/firewall/nat/print stats
@@ -362,11 +362,11 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 0 srcnat  masquerade     56        1
 ```
 
-Source NAT changes only the outgoing connections and the replies to them. It is not a firewall: on a router with the default configuration, the firewall drops new connections from the internet to local devices, except those that a `dst-nat` rule translated.
+源 NAT 仅更改出站连接及其回复。它并不是防火墙：在采用默认配置的路由器上，防火墙会丢弃来自互联网、发往本地设备的新连接，但经 `dst-nat` 规则转换的连接除外。
 
-### Port Forwarding
+### 端口转发 {#port-forwarding}
 
-Sometimes a local device must be reachable from the internet on a specific port. Give the device a [static DHCP lease](/docs/network-management/dhcp/server#give-a-device-a-fixed-address), so that its address does not change. For example, a computer with the address `192.168.88.254` should accept Remote Desktop (RDP) connections, which use TCP port 3389. A destination NAT rule sends these connections to the computer:
+有时需要从互联网通过特定端口访问本地设备。为设备配置[静态 DHCP 租约](/docs/network-management/dhcp/server#give-a-device-a-fixed-address)，使其地址保持不变。例如，地址为 `192.168.88.254` 的计算机应接受远程桌面（RDP）连接，该连接使用 TCP 端口 3389。目的 NAT 规则会将这些连接转发到该计算机：
 
 ```ros
 /ip/firewall/nat/add chain=dstnat action=dst-nat protocol=tcp \
@@ -374,11 +374,11 @@ Sometimes a local device must be reachable from the internet on a specific port.
     to-ports=3389
 ```
 
-`in-interface-list=WAN` limits the rule to connections that come in from the internet. Without it, the rule also catches local devices that connect to port 3389 of any server on the internet and sends them to `192.168.88.254` instead. If you did not create the `WAN` list, use `in-interface=ether1`.
+`in-interface-list=WAN` 将该规则限制为仅匹配来自互联网的连接。如果没有该条件，规则还会捕获本地设备发往互联网上任何服务器 3389 端口的连接，并将其改为转发到 `192.168.88.254`。如果尚未创建 `WAN` 列表，请使用 `in-interface=ether1`。
 
-`dst-port` is the port on the public address of the router, and `to-ports` is the port on the device, so they can differ. For example, with `dst-port=13389`, RDP clients on the internet connect to port 13389 and reach port 3389 on `192.168.88.254`.
+`dst-port` 是路由器公网地址上的端口，`to-ports` 是设备上的端口，因此两者可以不同。例如，设置 `dst-port=13389` 后，互联网上的 RDP 客户端连接端口 13389，即可到达 `192.168.88.254` 的端口 3389。
 
-When a client on the internet connects to port 3389 of the router, the counter of the rule grows:
+当互联网上的客户端连接到路由器的端口 3389 时，该规则的计数器会增加：
 
 ```ros
 [admin@MikroTik] > /ip/firewall/nat/print stats
@@ -389,28 +389,28 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 ```
 
 :::tip
-If your firewall drops forwarded traffic by default, it must also accept the forwarded connections. The default configuration accepts connections that a `dst-nat` rule translated.
+如果防火墙默认丢弃转发流量，那么它还必须接受这些转发连接。默认配置会接受由 `dst-nat` 规则转换后的连接。
 :::
 
-## Setting up Wireless / WiFi
+## 设置无线 / WiFi {#setting-up-wireless--wifi}
 
-How you configure wireless depends on the wireless driver of your device:
+无线配置方式取决于设备的无线驱动程序：
 
-- **WiFi** (`/interface/wifi`): devices with the newer WiFi driver. The wireless interfaces are named `wifi1`, `wifi2`.
-- **Legacy wireless** (`/interface/wireless`): devices with the older wireless driver. The wireless interfaces are named `wlan1`, `wlan2`.
+- **WiFi**（`/interface/wifi`）：使用较新 WiFi 驱动程序的设备。无线接口命名为 `wifi1`、`wifi2`。
+- **Legacy wireless**（`/interface/wireless`）：使用较旧无线驱动程序的设备。无线接口命名为 `wlan1`、`wlan2`。
 
-`/interface/print` shows which names your device has. Configure Wi-Fi from a computer that is connected with a cable: changes to the radios interrupt wireless connections.
+`/interface/print` 显示设备具有哪些接口名称。请从通过网线连接的计算机配置 Wi-Fi：对射频的更改会中断无线连接。
 
-This guide sets up a basic secured access point: an SSID with a WPA2/WPA3 password. For more (Wi-Fi 6 and 7, multi-link operation, several radios, CAPsMAN, repeaters), see the [Wireless](/docs/getting-started/docs/wireless) section.
+本指南设置基本的安全接入点：带有 WPA2/WPA3 密码的 SSID。更多内容（Wi-Fi 6 和 7、多链路操作、多个射频、CAPsMAN、中继器），请参阅 [Wireless](/docs/getting-started/docs/wireless) 章节。
 
 :::note
-The examples use the country `Latvia`, the SSID `MikroTik-12345`, WPA2/WPA3 where the device supports it, and WPS disabled. Set your own country: it decides which channels and transmit power the router may use.
+示例使用国家 `Latvia`、SSID `MikroTik-12345`，在设备支持时使用 WPA2/WPA3，并禁用 WPS。请设置自己的国家：它将决定路由器可使用的信道和发射功率。
 :::
 
 <Tabs>
 <TabItem value="wifi" label="WiFi (/interface/wifi)" default>
 
-Create a security profile:
+创建安全配置文件：
 
 ```ros
 /interface/wifi/security
@@ -418,7 +418,7 @@ add name=myProfile authentication-types=wpa2-psk,wpa3-psk \
   passphrase="YOUR_STRONG_PASSWORD"
 ```
 
-Configure the radios. On a device with one radio, use only the first command:
+配置无线模块。在只有一个无线模块的设备上，只需使用第一条命令：
 
 ```ros
 /interface wifi
@@ -438,7 +438,7 @@ set [ find default-name=wifi2 ] configuration.country=Latvia \
 </TabItem>
 <TabItem value="legacy" label="Legacy wireless (/interface/wireless)">
 
-Create a security profile:
+创建安全配置文件：
 
 ```ros
 /interface/wireless/security-profiles
@@ -446,7 +446,7 @@ add name="myProfile" authentication-types=wpa2-psk mode=dynamic-keys \
 wpa2-pre-shared-key="YOUR_STRONG_PASSWORD"
 ```
 
-Configure the radios. On a device with one radio, use only the first command:
+配置射频。对于只有一个射频的设备，仅使用第一条命令：
 
 ```ros
 /interface wireless
@@ -470,12 +470,12 @@ set [ find default-name=wlan2 ] band=5ghz-a/n/ac \
 </TabItem>
 </Tabs>
 
-### Add the wireless interface to the bridge
+### 将无线接口添加到网桥 {#add-the-wireless-interface-to-the-bridge}
 
-Every wireless interface that serves the local network must be a port of the LAN bridge. Otherwise wireless clients can connect to the Wi-Fi network, but they get no address from the DHCP server and cannot reach the local network or the internet.
+为本地网络提供服务的每个无线接口都必须是 LAN 网桥的端口。否则，无线客户端可以连接到 Wi-Fi 网络，但无法从 DHCP Server 获取地址，也无法访问本地网络或互联网。
 
 :::note
-With the **default configuration**, the wireless interfaces are already ports of the LAN bridge (named `bridge`), and you can skip this step. It is needed after a [manual network setup](/docs/getting-started/manual-network-setup), which names the bridge `bridge1`.
+在**默认配置**下，无线接口已经是 LAN 网桥（名为 `bridge`）的端口，可以跳过此步骤。只有在[手动网络设置](/docs/getting-started/manual-network-setup)之后才需要执行此步骤，该设置会将网桥命名为 `bridge1`。
 :::
 
 ```ros
@@ -484,42 +484,42 @@ add interface=wifi1 bridge=bridge1
 add interface=wifi2 bridge=bridge1
 ```
 
-For legacy wireless, use the `wlan` interface names instead (for example `wlan1` and `wlan2`).
+对于旧版无线，请改用 `wlan` 接口名称（例如 `wlan1` 和 `wlan2`）。
 
-## Configuration Complete
+## 配置完成 {#configuration-complete}
 
-The router now:
+路由器现已：
 
-- Gives local devices access to the internet.
-- Gives local devices their IP addresses with DHCP.
-- With the default firewall, drops new connections from the internet to local devices.
-- Provides Wi-Fi (on wireless models).
+- 为本地设备提供互联网访问。
+- 通过 DHCP 为本地设备分配 IP 地址。
+- 使用默认防火墙丢弃从互联网到本地设备的新连接。
+- 提供 Wi-Fi（无线型号）。
 
-You can continue with VPNs, VLANs, routing, monitoring and network management.
+可以继续配置 VPN、VLAN、路由、监控和网络管理。
 
-## Next: Secure Your Router
+## 下一步：加固路由器安全 {#next-secure-your-router}
 
-Before you put the router into production, protect it against unauthorized access: use a strong password and your own username, keep the default firewall rules, limit the management services, and disable the features you do not use.
+在将路由器投入生产环境之前，请保护其免受未经授权的访问：使用强密码和自定义的用户名，保留默认防火墙规则，限制管理服务，并禁用不使用的功能。
 
-[Securing your router](/docs/getting-started/securing-your-router) has the full checklist: firewall rules for the internet port, MAC access and neighbor discovery limits, management service ports, and SSH strong cryptography.
+[保护路由器安全](/docs/getting-started/securing-your-router) 提供了完整检查清单：针对互联网端口的防火墙规则、MAC 访问和邻居发现限制、管理服务端口，以及 SSH 强加密。
 
-## Troubleshooting
+## 故障排除 {#troubleshooting}
 
-RouterOS has several troubleshooting tools: ping, traceroute, torch, the packet sniffer, the bandwidth test and others. The ping tool was used earlier on this page to verify the internet connection.
+RouterOS 提供多种排障工具：Ping、Traceroute、Torch、数据包嗅探器、带宽测试等。本页前面已使用 Ping 工具验证互联网连接。
 
-### Troubleshoot if ping fails
+### ping 失败时如何排查 {#troubleshoot-if-ping-fails}
 
-Ping only tells you that a destination is **unreachable**, not why. If a computer behind the router cannot reach `www.google.com`, check the most common mistakes in this order:
+Ping 只能告诉你目标**不可达**，而不能说明原因。如果路由器后面的计算机无法访问 `www.google.com`，请按以下顺序检查最常见的错误：
 
 ![Flowchart for a computer that cannot reach www.google.com: check ping from the router, then from the computer to the router, then from the computer to the internet, the ISP gateway, DNS, source NAT and traceroute](/img/b7cb6bca84393134.jpg)
 
-1. Can the router ping `www.google.com`? If not, check the IP address of the router, its default route and its DNS settings.
-2. Can the computer ping the IP address of the router? If not, check the IP address and default route of the computer, and the Ethernet cable.
-3. Can the computer ping `www.google.com`? If yes, the connection works.
-4. If not, check DNS: the computer needs a working DNS server, or the router must answer DNS requests (`allow-remote-requests=yes` in [`/ip/dns`](/docs/cli-reference/ip/dns)). Then check that the router has a source NAT (masquerade) rule.
-5. If DNS and NAT are in order, can the computer ping the gateway of the ISP? If not, go back to step 2.
-6. If it can, run `/tool/traceroute` to the destination. If the trace times out in the network of the ISP, contact your ISP.
+1. 路由器能否 Ping 通 `www.google.com`？如果不能，请检查路由器的 IP 地址、默认路由和 DNS 设置。
+2. 计算机能否 Ping 通路由器的 IP 地址？如果不能，请检查计算机的 IP 地址、默认路由以及网线。
+3. 计算机能否 Ping 通 `www.google.com`？如果能，说明连接正常。
+4. 如果不能，请检查 DNS：计算机需要可用的 DNS 服务器，或者路由器必须应答 DNS 请求（在 [`/ip/dns`](/docs/cli-reference/ip/dns) 中设置 `allow-remote-requests=yes`）。然后检查路由器是否具有源 NAT（masquerade）规则。
+5. 如果 DNS 和 NAT 均正常，计算机能否 Ping 通 ISP 的网关？如果不能，请返回第 2 步。
+6. 如果能，请对目标运行 `/tool/traceroute`。如果跟踪在 ISP 网络中超时，请联系你的 ISP。
 
 :::tip
-If you are not sure how to configure your router, MikroTik [consultants](https://mikrotik.com/consultants) can help.
+如果不确定如何配置路由器，MikroTik [顾问](https://mikrotik.com/consultants)可以提供帮助。
 :::
