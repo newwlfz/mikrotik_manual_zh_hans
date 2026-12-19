@@ -1,18 +1,19 @@
 ---
 sidebar_key: "wireless/abgn/capsman/capsman-with-vlans"
 sidebar_position: 2
-title: "Wi-Fi for an office with CAPsMAN (wireless package)"
-description: 'Build the Wi-Fi of an office with the CAPsMAN of the wireless package: a staff SSID and a guest SSID on every access point, each in its own VLAN with DHCP, guests kept out of the office LAN by the default firewall, VLAN filtering on the router, access points pinned to the router, local forwarding with VLAN tags on the access points, manager forwarding through the router, and certificates for the CAP connections.'
+title: "使用 CAPsMAN 的办公室 Wi-Fi（wireless 软件包）"
+description: "使用无线软件包的 CAPsMAN 构建办公 Wi-Fi：每个接入点上设有员工 SSID 和访客 SSID，各自位于独立的 VLAN 中并启用 DHCP；默认防火墙阻止访客访问办公 LAN；路由器上启用 VLAN 过滤；接入点固定到路由器；接入点上使用带 VLAN 标签的本地转发；通过路由器进行管理器转发；为 CAP 连接配置证书。"
 tags:
   - 'capsman'
   - 'vlan'
   - 'bridging'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman/capsman-with-vlans
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-19T13:11:40.428Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "使用 CAPsMAN 的办公室 Wi-Fi（wireless 软件包）"
 ---
 
 **软件包：** `wireless`
@@ -64,9 +65,9 @@ add bridge=bridge tagged=bridge,ether2 vlan-ids=10,20
 set bridge vlan-filtering=yes
 ```
 
-## Let the VLANs through the default firewall
+## 允许 VLAN 通过默认防火墙 {#let-the-vlans-through-the-default-firewall}
 
-Add the staff VLAN to the `LAN` list, let guests use the router's DNS server, and drop traffic from guests to the `LAN` list (the office LAN and the staff VLAN):
+将员工 VLAN 添加到 `LAN` 列表，允许访客使用路由器的 DNS 服务器，并丢弃从访客发往 `LAN` 列表（办公 LAN 和员工 VLAN）的流量：
 
 ```ros
 /interface/list/member
@@ -82,9 +83,9 @@ add chain=forward action=drop in-interface=vlan20-guest \
     out-interface-list=LAN comment="guests: no access to the LAN"
 ```
 
-## Create the CAPsMAN profiles
+## 创建 CAPsMAN 配置文件 {#create-the-capsman-profiles}
 
-On the router, create a channel profile for each band, a security profile for each SSID, a datapath for each VLAN and the configuration profiles:
+在路由器上，为每个频段创建信道配置文件，为每个 SSID 创建安全配置文件，为每个 VLAN 创建 datapath，并创建配置配置文件：
 
 ```ros
 /caps-man/channel
@@ -110,14 +111,14 @@ add name=cfg-guest ssid=Office-Guest security=sec-guest \
     datapath=dp-guest
 ```
 
-- Set `country` to the country of the access points.
-- `extension-channel=XX` lets the 5 GHz radios use 40 MHz and choose the position of the extension channel. `skip-dfs-channels=yes` keeps them off channels that need a radar check; that leaves few 80 MHz channels, so 40 MHz gives the access points more channels to choose from.
-- The datapaths use local forwarding: the access points tag the client traffic with VLAN 10 or VLAN 20 and send it to the switch. `client-to-client-forwarding=yes` lets staff devices on the same interface reach each other. It is off by default, so guests on the same interface cannot reach each other; guests on another band or another access point can, through VLAN 20.
-- `cfg-guest` has no channel or country: it runs as a second SSID on the radio of the master configuration.
+- 将 `country` 设置为接入点所在的国家或地区。
+- `extension-channel=XX` 允许 5 GHz 射频使用 40 MHz 并选择扩展信道的位置。`skip-dfs-channels=yes` 使其避开需要雷达检测的信道；这样可用的 80 MHz 信道很少，因此 40 MHz 可为接入点提供更多可选信道。
+- 数据路径使用本地转发：接入点用 VLAN 10 或 VLAN 20 标记客户端流量，并将其发送到交换机。`client-to-client-forwarding=yes` 允许同一接口上的员工设备互相访问。该选项默认关闭，因此同一接口上的访客无法互相访问；但通过 VLAN 20，位于另一频段或另一接入点上的访客可以互相访问。
+- `cfg-guest` 没有信道或国家/地区设置：它在主配置的射频上作为第二个 SSID 运行。
 
-## Provision the access points and turn on CAPsMAN
+## 预配接入点并启用 CAPsMAN {#provision-the-access-points-and-turn-on-capsman}
 
-Add provisioning rules for the 5 GHz radios (802.11ac, then 802.11n) and the 2.4 GHz radios. Each rule creates a master interface (the radio, with the staff SSID) and a slave interface (a second SSID on the same radio, the guests). An 802.11ac radio also supports `an`, so the `ac` rule has to come first. Let CAPsMAN answer only on the LAN bridge, and turn it on:
+为 5 GHz 射频（802.11ac，然后是 802.11n）和 2.4 GHz 射频添加预配规则。每条规则创建一个主接口（即射频，使用员工 SSID）和一个从接口（同一射频上的第二个 SSID，供访客使用）。802.11ac 射频也支持 `an`，因此 `ac` 规则必须放在前面。让 CAPsMAN 仅在 LAN 网桥上响应，然后启用它：
 
 ```ros
 /caps-man/provisioning
@@ -137,11 +138,11 @@ add interface=bridge disabled=no
 set enabled=yes
 ```
 
-An entry in `/caps-man/manager/interface` is created disabled, so the block sets `disabled=no`. Keep a provisioning rule that matches every radio of your access points: a radio that no rule matches gets interfaces without a configuration and can start as an access point without your settings.
+`/caps-man/manager/interface` 中的条目创建时处于禁用状态，因此该代码块设置 `disabled=no`。保留一条匹配接入点所有射频的预配规则：如果某个射频不匹配任何规则，其接口将没有配置，并且可能在未应用你的设置的情况下作为接入点启动。
 
-## Connect the access points
+## 连接接入点 {#connect-the-access-points}
 
-On each access point, set its identity and connect it to the router's address only:
+在每个接入点上设置其身份，并仅将其连接到路由器的地址：
 
 ```ros
 /system/identity
@@ -150,7 +151,7 @@ set name=ap-reception
 set caps-man-addresses=192.168.99.1 discovery-interfaces=""
 ```
 
-On the router, the access point is connected (`Run`), and each radio has a staff and a guest interface:
+在路由器上，接入点处于已连接状态（`Run`），且每个射频都有一个 staff 接口和一个 guest 接口：
 
 ```ros
 /caps-man/remote-cap/print
@@ -171,9 +172,9 @@ Columns: NAME, RADIO-MAC, MASTER-INTERFACE
 3  DB  5g-ap-reception-1-1  00:00:00:00:00:00  5g-ap-reception-1
 ```
 
-Without a certificate, CAPsMAN shows the access point by its base MAC address (the first MAC address of the device). `I` (inactive) marks interfaces that do not run yet, for example while the radio starts. In local forwarding, the access point adds its interfaces to `bridgeLocal` as dynamic ports with the VLAN as PVID (port VLAN ID); the wireless settings that the access point shows for them are not the ones CAPsMAN applied, so check the settings on the router.
+未使用证书时，CAPsMAN 通过接入点的基础 MAC 地址（设备的第一个 MAC 地址）显示该接入点。`I`（inactive）标记尚未运行的接口，例如在射频启动期间。在本地转发中，接入点会将其接口作为动态端口添加到 `bridgeLocal`，并将 VLAN 作为 PVID（端口 VLAN ID）；接入点为这些接口显示的无线设置并非 CAPsMAN 应用的设置，因此请在路由器上检查设置。
 
-## Check the clients
+## 检查客户端 {#check-the-clients}
 
 ```ros
 /caps-man/registration-table/print
@@ -193,9 +194,9 @@ Columns: ADDRESS, MAC-ADDRESS, HOST-NAME, SERVER, STATUS, LAST-SEEN
 1 D 192.168.20.248  02:00:00:00:20:01  guest-phone   dhcp-guest  bound   10s
 ```
 
-## Forward the client traffic through the router
+## 通过路由器转发客户端流量 {#forward-the-client-traffic-through-the-router}
 
-If the switches cannot carry VLANs, let the access points send the client traffic to the router (manager forwarding):
+如果交换机无法承载 VLAN，可让接入点将客户端流量发送至路由器（管理器转发）：
 
 ```ros
 /caps-man/datapath
@@ -203,7 +204,7 @@ set dp-staff local-forwarding=no bridge=bridge
 set dp-guest local-forwarding=no bridge=bridge
 ```
 
-The VLAN settings stay as they are. Access points that connect over IP send the traffic to UDP port 5247 of the router, **unencrypted**: anyone with access to the switches between them can read it. The switches see only this traffic, not the VLANs inside it. The router adds the access point interfaces to its bridge with their VLAN, and the clients get the same addresses as before:
+VLAN 设置保持不变。通过 IP 连接的接入点将流量发送至路由器的 UDP 端口 5247，**不加密**：任何能够访问其间的交换机的人都可以读取这些流量。交换机只能看到这些流量，看不到其中的 VLAN。路由器将接入点接口及其 VLAN 添加到网桥，客户端获得的地址与之前相同：
 
 ```ros
 /interface/bridge/port/print where dynamic
@@ -227,25 +228,25 @@ Columns: ADDRESS, MAC-ADDRESS, HOST-NAME, SERVER, STATUS, LAST-SEEN
 1 D 192.168.20.248  02:00:00:00:20:01  guest-phone   dhcp-guest  bound   10s
 ```
 
-On the access point, the wireless interfaces are now disabled, and their comment says `CAPsMAN forwarding`; this is expected, because the access point no longer forwards their traffic itself.
+在接入点上，无线接口现已禁用，其注释为 `CAPsMAN forwarding`；这是预期行为，因为接入点不再自行转发其流量。
 
-## Secure the connections of the access points
+## 保护接入点的连接 {#secure-the-connections-of-the-access-points}
 
-On the router, let CAPsMAN create its certificate authority and certificate:
+在路由器上，让 CAPsMAN 创建其证书颁发机构和证书：
 
 ```ros
 /caps-man/manager
 set ca-certificate=auto certificate=auto
 ```
 
-On each access point, request a certificate and lock the access point to this CAPsMAN. If the router is reset or replaced, its certificate authority is lost and locked access points refuse the new CAPsMAN; on each of them, set `lock-to-caps-man=no`, remove its certificates and set `certificate=request` again:
+在每台接入点上，请求证书并将该接入点锁定到此 CAPsMAN。如果路由器被重置或更换，其证书颁发机构将丢失，已锁定的接入点会拒绝新的 CAPsMAN；请在每台接入点上设置 `lock-to-caps-man=no`，删除其证书，并再次设置 `certificate=request`：
 
 ```ros
 /interface/wireless/cap
 set certificate=request lock-to-caps-man=yes
 ```
 
-CAPsMAN now lists the access point by the name of its certificate:
+CAPsMAN 现在按其证书名称列出接入点：
 
 ```ros
 /caps-man/remote-cap/print
@@ -257,18 +258,18 @@ Columns: ADDRESS, NAME, STATE, RADIOS
 0  192.168.99.8/46934  CAP-488F5AA465EF  Run         2
 ```
 
-When every access point has a certificate, check that `/caps-man/remote-cap/print` lists only your access points, then require certificates. All access points reconnect, so their clients reconnect too:
+当每个接入点都有证书后，检查 `/caps-man/remote-cap/print` 是否仅列出你的接入点，然后要求证书。所有接入点都会重新连接，因此其客户端也会重新连接：
 
 ```ros
 /caps-man/manager
 set require-peer-certificate=yes
 ```
 
-While certificates are required, a new access point cannot get its first certificate. To add one, set `require-peer-certificate=no`, wait until the new access point is in `/caps-man/remote-cap/print` with its `CAP-<MAC>` name, and set it to `yes` again.
+需要证书时，新接入点无法获取其第一个证书。要添加一个接入点，请设置 `require-peer-certificate=no`，等待新接入点以 `CAP-<MAC>` 名称出现在 `/caps-man/remote-cap/print` 中，然后再次将其设置为 `yes`。
 
-## Give one access point only the staff SSID
+## 为一个接入点仅分配 staff SSID {#give-one-access-point-only-the-staff-ssid}
 
-A rule that matches the identity of one access point, placed before the other rules, gives its 5 GHz radio only the staff SSID. Provisioning that access point again applies it; its clients reconnect:
+匹配某个接入点身份标识且位于其他规则之前的规则，使其 5 GHz 射频仅分配员工 SSID。再次配置该接入点时会应用该规则；其客户端会重新连接：
 
 ```ros
 /caps-man/provisioning
@@ -279,11 +280,11 @@ add action=create-dynamic-enabled identity-regexp="^ap-reception\$" \
 provision [find identity=ap-reception]
 ```
 
-Inside the quotes, `\$` is a literal `$` (the end of the identity). In the same way, a rule for its 2.4 GHz radio can create no guest interface, or `action=none` can leave a radio off.
+引号内，`\$` 是字面量 `$`（身份标识的结尾）。同样，针对其 2.4 GHz 射频的规则可以不创建访客接口，或者 `action=none` 可使射频保持关闭。
 
-## Related pages
+## 相关页面 {#related-pages}
 
-- [How CAPsMAN works](/docs/wireless/abgn/capsman/ap-controller-capsman)
-- [WiFi CAPsMAN](/docs/wireless/wifi) and its [office guide](/docs/wireless/wifi/capsman/office-network), for `wifi-qcom` and `wifi-qcom-ac` access points.
-- [VLAN example: trunk and access ports](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports)
-- CLI reference: [`/caps-man/manager`](/docs/cli-reference/caps-man/manager) and the other `/caps-man` menus.
+- [CAPsMAN 如何工作](/docs/wireless/abgn/capsman/ap-controller-capsman)
+- [WiFi CAPsMAN](/docs/wireless/wifi) 及其 [办公网络指南](/docs/wireless/wifi/capsman/office-network)，适用于 `wifi-qcom` 和 `wifi-qcom-ac` 接入点。
+- [VLAN 示例：trunk 和 access 端口](/docs/bridging-and-switching#vlan-example-trunk-and-access-ports)
+- CLI 参考：[`/caps-man/manager`](/docs/cli-reference/caps-man/manager) 以及其他 `/caps-man` 菜单。

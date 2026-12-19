@@ -8,7 +8,7 @@ tags:
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/vrf
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-19T13:11:40.428Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

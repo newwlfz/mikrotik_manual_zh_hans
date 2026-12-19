@@ -1,68 +1,64 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T124014Z-e980ea",
- "started_at": "2026-12-19T12:40:14.392Z",
- "started_ms": 1797684014392,
+ "run_id": "20261219T131141Z-2f6984",
+ "started_at": "2026-12-19T13:11:41.416Z",
+ "started_ms": 1797685901416,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797685514392,
- "deadline": "2026-12-19T13:05:14.392Z",
+ "deadline_ms": 1797687401416,
+ "deadline": "2026-12-19T13:36:41.416Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T13:04:35.610Z",
- "stopped_ms": 1797685475610,
- "elapsed_ms": 1461218,
- "headroom_ms": 38782,
+ "finished_at": "2026-12-19T13:35:43.156Z",
+ "stopped_ms": 1797687343156,
+ "elapsed_ms": 1441740,
+ "headroom_ms": 58260,
  "cursor": {
   "section": "docs",
-  "file_rel": "wireless/abgn/capsman/capsman-with-vlans.md",
-  "page_index": 28
+  "file_rel": "wireless/abgn/wireless-interface.md",
+  "page_index": 24
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-  "docs/virtual-private-networks/ipip.md",
-  "docs/virtual-private-networks/ipsec/site-to-site.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
+  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/management-tools/console.md",
-  "docs/virtual-private-networks/l2tp.md",
-  "docs/virtual-private-networks/pppoe/mlppp-over-single-and-multiple-links.md",
-  "docs/virtual-private-networks/openvpn.md",
-  "docs/virtual-private-networks/wireguard.md",
-  "docs/virtual-private-networks/pppoe.md",
-  "docs/virtual-private-networks/pptp.md",
-  "docs/virtual-private-networks/sstp.md",
-  "docs/virtual-private-networks.md",
-  "docs/virtual-private-networks/zerotier.md",
-  "docs/wired-connections/pwr-line.md",
-  "docs/wired-connections.md",
-  "docs/wired-connections/mikrotik-wired-interface-compatibility.md",
-  "docs/virtual-private-networks/zerotier-controller.md",
   "docs/wired-connections/ethernet.md",
-  "docs/wireless/abgn/capsman.md",
-  "docs/wireless/abgn/capsman/ap-controller-capsman.md",
+  "docs/wireless/abgn/capsman/capsman-with-vlans.md",
   "docs/wireless/abgn/hwmpplus-mesh.md",
-  "docs/wireless/abgn/capsman/capsman-with-vlans.md"
+  "docs/wireless/abgn/capsman/ap-controller-capsman.md",
+  "docs/wireless/abgn/spectral-scan.md",
+  "docs/wireless/abgn/interworking-profiles.md",
+  "docs/wireless/abgn/vlans-on-wireless.md",
+  "docs/wireless/abgn.md",
+  "docs/wireless/abgn/nv2.md",
+  "docs/wireless/user-guides/enterprise-wireless-security-user.md",
+  "docs/wireless/abgn/wireless-troubleshooting.md",
+  "docs/wireless/user-guides.md",
+  "docs/wireless/w60g/distance-guide.md",
+  "docs/wireless/user-guides/wireless-station-modes.md",
+  "docs/wireless/w60g/fail-over-ptp-cli-example.md",
+  "docs/wireless/w60g/fail-over-ptmp-cli-example.md",
+  "docs/wireless/w60g/fail-over-ptp-gui-example.md",
+  "docs/wireless/abgn/wireless-interface.md"
  ],
- "completed_pages": 28,
+ "completed_pages": 24,
  "pending": {
-  "blocks": 15055,
-  "titles": 434,
+  "blocks": 14431,
+  "titles": 422,
   "labels": 2,
-  "descriptions": 38,
-  "pages": 462,
-  "units": 15529,
+  "descriptions": 24,
+  "pages": 447,
+  "units": 14879,
   "bySection": {
    "docs": {
-    "blocks": 1484,
-    "titles": 30,
+    "blocks": 860,
+    "titles": 18,
     "sidebar_labels": 0,
-    "descriptions": 36
+    "descriptions": 22
    },
    "docs-7.25": {
     "blocks": 99,
@@ -112,14 +108,6 @@
    },
    {
     "section": "docs",
-    "path": "management-tools/console.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
     "blocks": 1,
     "title": false,
@@ -136,7 +124,7 @@
    },
    {
     "section": "docs",
-    "path": "wired-connections/ethernet.md",
+    "path": "wireless/abgn/hwmpplus-mesh.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -144,128 +132,16 @@
    },
    {
     "section": "docs",
-    "path": "wireless/abgn/capsman/ap-controller-capsman.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/capsman/capsman-with-vlans.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/hwmpplus-mesh.md",
-    "blocks": 76,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/interworking-profiles.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/nv2.md",
-    "blocks": 61,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/spectral-scan.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/vlans-on-wireless.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 223,
+    "blocks": 124,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/wireless-troubleshooting.md",
-    "blocks": 103,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn.md",
-    "blocks": 5,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/user-guides/enterprise-wireless-security-user.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/user-guides/wireless-station-modes.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/w60g/distance-guide.md",
-    "blocks": 2,
-    "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
     "path": "wireless/w60g/fail-over-ptmp-cli-example.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/w60g/fail-over-ptp-cli-example.md",
-    "blocks": 30,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -273,7 +149,7 @@
    {
     "section": "docs",
     "path": "wireless/w60g/fail-over-ptp-gui-example.md",
-    "blocks": 37,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -3803,26 +3679,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1559,
-  "shard_entries": 46812,
-  "merged_entries": 46367
+  "shard_files": 1565,
+  "shard_entries": 47414,
+  "merged_entries": 46963
  },
  "counts": {
-  "translated": 656,
-  "llm_translated": 222,
-  "tm_reused": 434,
-  "titles": 9,
+  "translated": 820,
+  "llm_translated": 395,
+  "tm_reused": 425,
+  "titles": 14,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T121136Z-e52e9b",
+  "run_id": "20261219T124014Z-e980ea",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T12:11:36.302Z",
-  "finished_at": "2026-12-19T12:35:36.303Z",
+  "started_at": "2026-12-19T12:40:14.392Z",
+  "finished_at": "2026-12-19T13:04:35.610Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 884,
-  "tm_merged_entries": 45939
+  "translated": 656,
+  "tm_merged_entries": 46367
  }
 }

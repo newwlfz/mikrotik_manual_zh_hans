@@ -9,7 +9,7 @@ tags:
   - 'link-modes'
 source: https://manual.mikrotik.com/docs/wired-connections/ethernet
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-19T13:11:40.428Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -220,33 +220,33 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
 
 本节介绍以太网接口的配置选项。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **advertise** (*link modes, see [Advertise](/docs/wired-connections/ethernet#advertise)*; Default: ) | Link modes that the interface offers, only applies when auto-negotiation is enabled. How the two ends use them depends on the interface and the cable or module (see [Auto-negotiation and Forced Link Mode](/docs/wired-connections/ethernet#auto-negotiation-and-forced-link-mode)). Advertising higher speeds than the actual interface supported speed can result in undefined behavior. Multiple options are allowed. |
-| **arp** (*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*; Default: **enabled**) | Address Resolution Protocol mode:<ul><li>disabled - the interface will not use ARP</li><li>enabled - the interface will use ARP</li><li>local-proxy-arp - the router performs proxy ARP on the interface and sends replies to the same interface</li><li>proxy-arp - the router performs proxy ARP on the interface and sends replies to other interfaces</li><li>reply-only - the interface will only reply to requests originated from matching IP address/MAC address combinations which are entered as static entries in the <a href="/docs/wired-connections/network-management/arp" rel="nofollow">ARP</a> table. No dynamic entries will be automatically stored in the ARP table. Therefore for communications to be successful, a valid static entry must already exist.</li></ul> |
-| **arp-timeout** (*auto \| integer*; Default: **auto**) | How long the ARP record is kept in the ARP table after no packets are received from IP. Value `auto` equals the value of `arp-timeout` in IP/Settings, default is 30s. |
-| **arp-accept** (*yes \| no*; Default: **no**) | Defines the behavior for accepting gratuitous ARP (GARP) frames received from devices that are not already present in the ARP table:<ul><li>no - new entries are not created in the ARP table</li><li>yes - new entries are created in the ARP table</li></ul> The setting is available since RouterOS version 7.25.1. |
-| **auto-negotiation** (*yes \| no*; Default: **yes**) | When enabled, the interface agrees on a link mode with the other end from the modes in <code>advertise</code> (see <a href="#auto-negotiation-and-forced-link-mode">Auto-negotiation and Forced Link Mode</a>). When disabled, the interface uses only the link mode set in <code>speed</code>.<ul><li><strong>Note1:</strong> Auto-negotiation should not be disabled on one end only, otherwise Ethernet Interfaces may not work properly.</li><li><strong>Note2:</strong> Gigabit Ethernet and NBASE-T Ethernet links cannot work with auto-negotiation disabled.</li></ul> |
-| **bandwidth** (*integer/integer*; Default: **unlimited/unlimited**) | Sets max rx/tx bandwidth in kbps that will be handled by an interface. TX limit is supported on all Atheros [switch-chip](/docs/bridging-and-switching/switch-chip-features) ports. RX limit is supported only on Atheros8327/QCA8337 switch-chip ports. |
-| **cable-setting** (*default \| short \| standard*; Default: **default**) | Changes the cable length setting (only applicable to NS DP83815/6 cards) |
-| **combo-mode** (*auto \| copper \| sfp*; Default: **auto**) | When auto mode is selected, the port that was first connected will establish the link. In case this link fails, the other port will try to establish a new link. In case of a reboot, any of the two ports can be running, it depends on which port will successfully establish the link first. When sfp mode is selected, the interface will only work through SFP/SFP+ cage. When copper mode is selected, the interface will only work through RJ45 Ethernet port. |
-| **comment** (*string*; Default: ) | Descriptive name of an item |
-| **disable-running-check** (*yes \| no*; Default: **yes**) | Disable running check. If this value is set to 'no', the router automatically detects whether the NIC is connected with a device in the network or not. The default value is 'yes' because older NICs do not support it. (relevant only to CHR and x86) |
-| **fec-mode**(*auto \| fec74 \| fec91 \| off;* Default: **auto**) | Changes Forward Error Correction (FEC) mode for SFP28, QSFP+ and QSFP28 interfaces. The same mode should be used on both link ends, otherwise FEC mismatch could result in non-working link or even false link-ups. <br/><strong>It is recommended to enable FEC, particularly when creating a link between CRS3xx, CRS5xx series switches. Some optical modules might rely on FEC functionality in MACs.</strong><br/><ul><li>auto - the two ends negotiate the FEC mode on DAC links at 25 Gbit/s and faster on CRS8xx switches. Elsewhere, the same as off</li><li>fec74 - enables IEEE 802.3 clause 74 FEC (aka FC-FEC), can be used with 25Gbps, 40Gbps and 50Gbps link modes</li><li>fec91 - enables IEEE 802.3 clause 91 FEC (aka RS-FEC), can be used with 25Gbps, 50Gbps, 100Gbps, 200Gbps and 400Gbps link modes</li><li>off - disables FEC.</li></ul> |
-| **tx-flow-control** (*on \| off \| auto*; Default: **off**) | When set to on, the port will generate pause frames to the upstream device to temporarily stop the packet transmission. Pause frames are only generated when some router's output interface is congested and packets cannot be transmitted anymore. **auto** is the same as **on** except when auto-negotiation=yes flow control status is resolved by taking into account what the other end advertises. |
-| **rx-flow-control** (*on \| off \| auto*; Default: **off**) | When set to on, the port will process received pause frames and suspend transmission if required. **auto** is the same as **on** except when auto-negotiation=yes flow control status is resolved by taking into account what other end advertises. |
-| **l2mtu** (*integer [0..65536]*; Default: ) | Layer2 Maximum transmission unit. [Read more](/docs/hardware/mtu-in-routeros). |
-| **mac-address** (*MAC*; Default: ) | Media Access Control number of an interface. |
-| **mdix-enable** (*yes \| no*; Default: **yes**) | Whether the MDI/X auto cross over cable correction feature is enabled for the port (Hardware specific, e.g. ether1 on RB500 can be set to yes/no. Fixed to 'yes' on other hardware.) |
-| **mtu** (*integer [0..65536]*; Default: **1500**) | Layer3 Maximum transmission unit |
-| **name** (*string*; Default: ) | Name of an interface |
-| **orig-mac-address** (*read-only: MAC*; Default: ) | Original Media Access Control number of an interface. |
-| **passthrough-interface** (*interface*; Default: ) | Sets an interface in passthrough mode on the CCR2004-1G-2XS-PCIe device. By default, the PCIe interface will show up as four virtual Ethernet interfaces. Two interfaces in passthrough mode to the 25G SFP28 cages. The remaining two virtual Ethernet-PCIe interfaces are bridged with the Gigabit Ethernet port for management access. |
-| **poe-out** (*auto-on \| forced-on \| off*; Default: **off**) | Poe Out settings. [`Read more`](/docs/hardware/poe-out). |
-| **poe-priority** (*integer [0..99]*; Default: ) | Poe Out settings. [`Read more`](/docs/hardware/poe-out). |
-| **sfp-shutdown-temperature** (*integer*; Default: **95** \| **80**) | The temperature in Celsius at which the interface will be temporarily turned off due to too high detected SFP module temperature (introduced v6.48). The default value for SFP/SFP+/SFP28 interfaces is 95, and for QSFP+/QSFP28 interfaces 80 (introduced v7.6). |
-| **sfp-rate-select**(*high \| low*; Default: **high**) | Allows control of the rate select pin for SFP ports. |
-| **speed** (*link mode, see [Advertise](/docs/wired-connections/ethernet#advertise)*; Default: ) | Sets the link mode of the interface, only applies when auto-negotiation is disabled. Setting higher speeds than the actual interface supported speed can result in undefined behavior. Single option is allowed. |
+| **advertise** （*链路模式，参见 [Advertise](/docs/wired-connections/ethernet#advertise)*；默认：） | 接口提供的链路模式，仅在启用自动协商时适用。两端如何使用这些模式取决于接口以及线缆或模块（参见 [自动协商与强制链路模式](/docs/wired-connections/ethernet#auto-negotiation-and-forced-link-mode)）。通告高于接口实际支持速率的速率可能导致未定义行为。允许使用多个选项。 |
+| **arp** （*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*；默认：**enabled**） | 地址解析协议模式：<ul><li>disabled - 接口将不使用 ARP</li><li>enabled - 接口将使用 ARP</li><li>local-proxy-arp - 路由器在接口上执行代理 ARP，并向同一接口发送应答</li><li>proxy-arp - 路由器在接口上执行代理 ARP，并向其他接口发送应答</li><li>reply-only - 接口仅回复来自匹配 IP 地址/MAC 地址组合的请求，这些组合作为静态条目输入到 <a href="/docs/wired-connections/network-management/arp" rel="nofollow">ARP</a> 表中。不会自动将动态条目存储到 ARP 表中。因此，要使通信成功，必须已经存在有效的静态条目。</li></ul> |
+| **arp-timeout** （*auto \| integer*；默认：**auto**） | 当未从 IP 收到数据包后，ARP 记录在 ARP 表中保留多长时间。值 `auto` 等于 IP/Settings 中 `arp-timeout` 的值，默认为 30s。 |
+| **arp-accept** （*yes \| no*；默认：**no**） | 定义接受从尚未出现在 ARP 表中的设备收到的免费 ARP（GARP）帧的行为：<ul><li>no - 不会在 ARP 表中创建新条目</li><li>yes - 会在 ARP 表中创建新条目</li></ul> 该设置自 RouterOS 版本 7.25.1 起可用。 |
+| **auto-negotiation** （*yes \| no*；默认：**yes**） | 启用后，接口会从 <code>advertise</code> 中的模式与另一端协商链路模式（参见 <a href="#auto-negotiation-and-forced-link-mode">自动协商与强制链路模式</a>）。禁用后，接口仅使用 <code>speed</code> 中设置的链路模式。<ul><li><strong>注 1：</strong>不应仅在一端禁用自动协商，否则以太网接口可能无法正常工作。</li><li><strong>注 2：</strong>在禁用自动协商时，千兆以太网和 NBASE-T 以太网链路无法工作。</li></ul> |
+| **bandwidth** （*integer/integer*；默认：**unlimited/unlimited**） | 设置接口将处理的最大 rx/tx 带宽（单位为 kbps）。所有 Atheros [switch-chip](/docs/bridging-and-switching/switch-chip-features) 端口均支持 TX 限制。仅 Atheros8327/QCA8337 switch-chip 端口支持 RX 限制。 |
+| **cable-setting** （*default \| short \| standard*；默认：**default**） | 更改线缆长度设置（仅适用于 NS DP83815/6 网卡）。 |
+| **combo-mode** （*auto \| copper \| sfp*；默认：**auto**） | 选择 auto 模式时，首先连接的端口将建立链路。如果该链路失败，另一个端口将尝试建立新链路。重启后，两个端口中的任意一个都可能处于运行状态，具体取决于哪个端口会先成功建立链路。选择 sfp 模式时，接口将仅通过 SFP/SFP+ 插槽工作。选择 copper 模式时，接口将仅通过 RJ45 以太网端口工作。 |
+| **comment** （*string*；默认：） | 条目的描述性名称。 |
+| **disable-running-check** （*yes \| no*；默认：**yes**） | 禁用运行检查。如果该值设置为 'no'，路由器会自动检测 NIC 是否已连接到网络中的设备。默认值为 'yes'，因为较旧的 NIC 不支持该功能。（仅与 CHR 和 x86 相关） |
+| **fec-mode** （*auto \| fec74 \| fec91 \| off*；默认：**auto**） | 更改 SFP28、QSFP+ 和 QSFP28 接口的前向纠错（FEC）模式。链路两端应使用相同的模式，否则 FEC 不匹配可能导致链路无法工作，甚至出现虚假链路连接。<br/><strong>建议启用 FEC，尤其是在 CRS3xx、CRS5xx 系列交换机之间创建链路时。某些光模块可能依赖 MAC 中的 FEC 功能。</strong><br/><ul><li>auto - 两端在 CRS8xx 交换机上的 25 Gbit/s 及更高速率的 DAC 链路上协商 FEC 模式。其他情况下与 off 相同</li><li>fec74 - 启用 IEEE 802.3 第 74 条 FEC（即 FC-FEC），可用于 25Gbps、40Gbps 和 50Gbps 链路模式</li><li>fec91 - 启用 IEEE 802.3 第 91 条 FEC（即 RS-FEC），可用于 25Gbps、50Gbps、100Gbps、200Gbps 和 400Gbps 链路模式</li><li>off - 禁用 FEC。</li></ul> |
+| **tx-flow-control** （*on \| off \| auto*；默认：**off**） | 设置为 on 时，端口会向上游设备生成暂停帧，以暂时停止数据包传输。仅当路由器的某个输出接口拥塞且数据包无法再传输时，才会生成暂停帧。**auto** 与 **on** 相同，区别在于当 auto-negotiation=yes 时，流控状态会考虑另一端通告的内容来确定。 |
+| **rx-flow-control** （*on \| off \| auto*；默认：**off**） | 设置为 on 时，端口会处理收到的暂停帧，并在需要时暂停传输。**auto** 与 **on** 相同，区别在于当 auto-negotiation=yes 时，流控状态会考虑另一端通告的内容来确定。 |
+| **l2mtu** （*integer [0..65536]*；默认：） | 二层最大传输单元。[了解更多](/docs/hardware/mtu-in-routeros)。 |
+| **mac-address** （*MAC*；默认：） | 接口的媒体访问控制地址。 |
+| **mdix-enable** （*yes \| no*；默认：**yes**） | 端口是否启用 MDI/X 自动交叉线缆修正功能（特定于硬件，例如 RB500 上的 ether1 可设置为 yes/no。在其他硬件上固定为 'yes'。） |
+| **mtu** （*integer [0..65536]*；默认：**1500**） | 三层最大传输单元 |
+| **name** （*string*；默认：） | 接口的名称。 |
+| **orig-mac-address** （*read-only: MAC*；默认：） | 接口的原始媒体访问控制地址。 |
+| **passthrough-interface** （*interface*；默认：） | 在 CCR2004-1G-2XS-PCIe 设备上将接口设置为直通模式。默认情况下，PCIe 接口将显示为四个虚拟以太网接口。两个接口以直通模式连接到 25G SFP28 插槽。其余两个虚拟 Ethernet-PCIe 接口与千兆以太网端口桥接，用于管理访问。 |
+| **poe-out** （*auto-on \| forced-on \| off*；默认：**off**） | PoE Out 设置。[`Read more`](/docs/hardware/poe-out)。 |
+| **poe-priority** （*integer [0..99]*；默认：） | PoE Out 设置。[`Read more`](/docs/hardware/poe-out)。 |
+| **sfp-shutdown-temperature** （*integer*；默认：**95** \| **80**） | 检测到 SFP 模块温度过高时，接口将暂时关闭的温度（摄氏度，引入于 v6.48）。SFP/SFP+/SFP28 接口的默认值为 95，QSFP+/QSFP28 接口的默认值为 80（引入于 v7.6）。 |
+| **sfp-rate-select** （*high \| low*；默认：**high**） | 允许控制 SFP 端口的速率选择引脚。 |
+| **speed** （*链路模式，参见 [Advertise](/docs/wired-connections/ethernet#advertise)*；默认：） | 设置接口的链路模式，仅在禁用自动协商时适用。设置高于接口实际支持速率的速率可能导致未定义行为。仅允许单个选项。 |
 
 **Read-only properties**
 

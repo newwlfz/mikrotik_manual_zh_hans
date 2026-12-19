@@ -11,7 +11,7 @@ tags:
   - 'terminal'
 source: https://manual.mikrotik.com/docs/management-tools/console
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-19T13:11:40.428Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -66,12 +66,12 @@ sidebar_label: "控制台"
 Press F1 for help
 ```
 
-After the banner, the router can print other information: the
-[`/system/note`](/docs/cli-reference/system/note) when it is set to show at login, the most recent
-critical log messages, for example `system,error,critical login failure for user admin from
-<address> via ssh`, and, on a router with the default configuration, its description. On the
-first login after an installation or a configuration reset, the router asks whether to show the
-software license and asks for a new password if the account has none.
+显示横幅后，路由器可以打印其他信息：当
+[`/system/note`](/docs/cli-reference/system/note) 设置为在登录时显示时，打印其内容；打印最近的
+严重日志消息，例如 `system,error,critical login failure for user admin from
+<address> via ssh`；以及在采用默认配置的路由器上打印其描述。在
+安装或配置重置后的首次登录时，路由器会询问是否显示
+软件许可证，并在账户没有密码时要求输入新密码。
 
 ## 命令提示符 {#command-prompt}
 

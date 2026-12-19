@@ -1,17 +1,18 @@
 ---
 sidebar_key: "wireless/abgn/hwmpplus-mesh"
 sidebar_position: 2
-title: "HWMP+ mesh"
-description: 'HWMP+, the MikroTik layer 2 routing protocol for mesh networks of the wireless package: a mesh of access points connected with WDS links, how the reactive and proactive modes work, topology change detection, answers to common questions and setups to avoid.'
+title: "HWMP+ 网状网络"
+description: "HWMP+，无线软件包中用于网状网络的 MikroTik 二层路由协议：由通过 WDS 链路连接的接入点组成的网状网络，反应模式与主动模式的工作方式，拓扑变化检测，常见问题解答以及应避免的设置。"
 tags:
   - 'mesh'
   - 'hwmpplus'
 source: https://manual.mikrotik.com/docs/wireless/abgn/hwmpplus-mesh
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-19T13:11:40.428Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "HWMP+ 网状网络"
 ---
 
 **软件包：** `wireless`
@@ -26,15 +27,15 @@ mesh 无需无线分布系统（WDS）。HWMP+ 同时支持将 WDS 接口和以�
 HWMP+ 无法在 [`/interface/wifi`](/docs/wireless/wifi) 接口上运行。它适用于 `wireless` 软件包的接口。
 :::
 
-A mesh interface (`/interface/mesh`) has ports (`/interface/mesh/port`), as a bridge does. The forwarding database (`/interface/mesh/fdb`) shows the MAC addresses the mesh knows and how to reach them, and `/interface/mesh/traceroute` shows the path to a MAC address. The settings and fields are in the CLI reference: [`mesh`](/docs/cli-reference/interface/mesh), [`port`](/docs/cli-reference/interface/mesh/port), [`fdb`](/docs/cli-reference/interface/mesh/fdb) and [`traceroute`](/docs/cli-reference/interface/mesh/traceroute).
+一个 mesh 接口（`/interface/mesh`）拥有端口（`/interface/mesh/port`），这一点与网桥相同。转发数据库（`/interface/mesh/fdb`）显示 mesh 已知的 MAC 地址以及到达这些地址的方式，`/interface/mesh/traceroute` 则显示到达某个 MAC 地址的路径。相关设置与字段请参阅 CLI 参考：[`mesh`](/docs/cli-reference/interface/mesh)、[`port`](/docs/cli-reference/interface/mesh/port)、[`fdb`](/docs/cli-reference/interface/mesh/fdb) 和 [`traceroute`](/docs/cli-reference/interface/mesh/traceroute)。
 
-## Example
+## 示例 {#example}
 
 ![Routers A, B, C and D linked by WDS in a ring, with their MAC addresses and IP addresses 10.4.0.1 to 10.4.0.4, and a client connected to Router A](/img/1760ef1412bdd0ee.webp)
 
-This example uses static WDS links, which are added to the mesh as ports when they become active. It uses two frequencies: one for the links between the access points, and one for the clients. Each access point therefore needs two wireless interfaces. One frequency for all connections also works, but interference can make it work worse.
+此示例使用静态 WDS 链路，这些链路在变为活动状态时会作为端口添加到 mesh 中。它使用两个频率：一个用于接入点之间的链路，另一个用于客户端。因此，每个接入点都需要两个无线接口。所有连接使用同一频率也可以工作，但干扰可能使其性能变差。
 
-Repeat this configuration on all access points. Use the same key on all of them, and add a WDS interface for each access point to connect to, with its MAC address:
+在所有接入点上重复此配置。在所有接入点上使用相同的密钥，并为每个要连接的接入点添加一个 WDS 接口，同时指定其 MAC 地址：
 
 ```ros
 /interface/wireless/security-profiles
@@ -59,13 +60,13 @@ add disabled=no master-interface=wlan1 name=router_B \
     wds-address=02:00:00:00:00:BB
 ```
 
-With `wds-mode=static-mesh`, the WDS interfaces are added by hand. With `wds-mode=dynamic-mesh`, they are created automatically. The `frequency` and `band` values only make the example complete: the mesh protocol is not limited to them.
+使用 `wds-mode=static-mesh` 时，WDS 接口需手动添加。使用 `wds-mode=dynamic-mesh` 时，接口会自动创建。`frequency` 和 `band` 值只是为了使示例完整：mesh 协议并不局限于这些值。
 
 :::warning
-You may want to increase the `disconnect-timeout` wireless interface setting to make the protocol more stable.
+可能需要增大无线接口的 `disconnect-timeout` 设置，以使协议更稳定。
 :::
 
-Check the mesh ports and the forwarding database on each access point. When the WDS links are up, they are listed as dynamic ports. A client connected to `wlan2` is in the forwarding database as `direct`:
+在每个接入点上检查 mesh 端口和转发数据库。WDS 链路处于启用状态时，会作为动态端口列出。连接到 `wlan2` 的客户端在转发数据库中的状态为 `direct`：
 
 ```ros
 /interface/mesh/port/print detail
@@ -92,7 +93,7 @@ A mesh1  direct  02:00:00:00:30:01  wlan2         24s
 A mesh1  local   02:00:00:00:65:F5                24s
 ```
 
-A MAC ping over the mesh interface reaches the client:
+通过 mesh 接口的 MAC Ping 可到达该客户端：
 
 ```ros
 /ping 02:00:00:00:30:01 count=3 interface=mesh1
@@ -107,7 +108,7 @@ A MAC ping over the mesh interface reaches the client:
    max-rtt=4ms62us
 ```
 
-Results on router A of the ring, with one client connected to `wlan2`:
+环中路由器 A 上的结果，其中一个客户端连接到 `wlan2`：
 
 ```text
 [admin@A] > /interface/mesh/print
@@ -126,7 +127,7 @@ Flags: X - disabled, I - inactive, D - dynamic
 3 D interface=router_D mesh=mesh1 path-cost=76 hello-interval=10s port-type=auto port-type-used=WDS
 ```
 
-The FDB (Forwarding Database) at the moment contains information only about local MAC addresses, non-mesh nodes reachable through a local interface, and direct mesh neighbors:
+此时 FDB（Forwarding Database，转发数据库）仅包含以下信息：本地 MAC 地址、可通过本地接口访问的非 mesh 节点，以及直接 mesh 邻居：
 
 ```text
 [admin@A] /interface/mesh/fdb/print
@@ -147,7 +148,7 @@ A mac-address=00:0C:42:0C:7A:2B type=direct on-interface=wlan2 age=3m mesh=mesh1
 A mac-address=00:0C:42:0C:B5:A4 type=local age=3m mesh=mesh1 metric=0 seqnum=0
 ```
 
-A MAC ping to router C:
+对路由器 C 进行 MAC ping：
 
 ```text
 [admin@A] > /ping 00:0C:42:00:00:CC
@@ -159,9 +160,9 @@ A MAC ping to router C:
 round-trip min/avg/max = 39/60.2/108 ms
 ```
 
-Router A had to discover a path to Router C first, hence the slightly larger time for the first ping. Now the FDB also contains an entry for 00:0C:42:00:00:CC, with type "mesh".
+Router A 必须先发现到 Router C 的路径，因此第一次 ping 的耗时略长。现在 FDB 中也包含 00:0C:42:00:00:CC 的条目，类型为“mesh”。
 
-ARP and an IP ping work as well:
+ARP 和 IP Ping 也可正常工作：
 
 ```text
 [admin@A] > /ping 10.4.0.3
@@ -174,9 +175,9 @@ round-trip min/avg/max = 46/85.6/163 ms
 
 ### Mesh traceroute
 
-The mesh traceroute command shows which path the mesh uses to a MAC address.
+mesh traceroute 命令显示 mesh 到某个 MAC 地址所使用的路径。
 
-For example, for this network:
+例如，对于此网络：
 
 ```text
 [admin@1] /interface/mesh/fdb/print
@@ -190,7 +191,7 @@ A mesh1 neighbor 00:0C:42:00:00:16 wds4 7m1s
 A mesh1 mesh 00:0C:42:00:00:24 wds4 18s 3s
 ```
 
-Traceroute to 00:0C:42:00:00:12 shows:
+Traceroute 到 00:0C:42:00:00:12 显示：
 
 ```text
 [admin@1] /interface/mesh/traceroute mesh1 00:0C:42:00:00:12
@@ -202,104 +203,104 @@ ADDRESS TIME STATUS
 00:0C:42:00:00:12 6ms success
 ```
 
-## Protocol description
+## 协议说明 {#protocol-description}
 
-### Reactive mode
+### 响应模式 {#reactive-mode}
 
-Router A wants to discover a path to C:
+路由器 A 希望发现通往 C 的路径：
 
 ![Router A floods a PREQ message through the mesh to find a path to Router C](/img/47c65b5c48bfc40e.webp)  
 
-Router C sends a unicast response to A:
+Router C 向 A 发送单播响应：
 
 ![Router C sends a unicast PREP message back to Router A through Router B](/img/7389a29cd9c239f6.webp)
 
-In reactive mode, HWMP+ is very much like AODV (Ad-hoc On-demand Distance Vector). All paths are discovered on-demand, by flooding Path Request (PREQ) messages in the network. The destination node or some router that has a path to the destination will reply with a Path Response (PREP). If the destination address belongs to a client, the AP the client is connected to serves as its proxy: it replies to PREQs on behalf of the client.
+在响应模式下，HWMP+ 与 AODV（Ad-hoc On-demand Distance Vector，自组织按需距离矢量）非常相似。所有路径均通过按需发现在网络中发现，方式是在网络中泛洪 Path Request（PREQ）消息。目的节点或拥有通往目的节点路径的路由器会回复 Path Response（PREP）。如果目的地址属于某个客户端，则该客户端所连接的 AP 充当其代理：由该 AP 代表客户端回复 PREQ。
 
-This mode is best suited for mobile networks, and/or when most of the communication happens between intra-mesh nodes.
+该模式最适合移动网络，和/或大部分通信发生在 mesh 内部节点之间的情况。
 
-### Proactive mode
+### 主动模式 {#proactive-mode}
 
-The root announces itself by flooding RANN:
+根节点通过泛洪 RANN 宣告自身：
 
 ![The portal floods a RANN message to all mesh routers](/img/73dd8c90f0b07352.webp)  
 
-Internal nodes respond with PREGs:
+内部节点以 PREGs 响应：
 
 ![The internal mesh routers send PREG messages back to the portal](/img/7d78350bb549d5cd.webp)  
 
-In proactive mode, there are some routers configured as portals. A portal is a router with interfaces to another network: an entry and exit point of the mesh network.
+在主动模式下，部分路由器配置为门户。门户是具有连接另一个网络的接口的路由器：即网状网络的入口和出口点。
 
-The portals will announce their presence by flooding the Root Announcement (RANN) message in the network. Internal nodes will reply with a Path Registration (PREG) message. The result of this process will be routing trees with roots in the portal.
+门户通过在网络中泛洪根节点通告（RANN）消息来宣告自身的存在。内部节点将以路径注册（PREG）消息回复。该过程的结果是以门户为根的路由树。
 
-Routes to portals will serve as a kind of default route. If an internal router does not know the path to a particular destination, it will forward all data to its closest portal. The portal will then discover the path on behalf of the router if needed. The data afterward will flow through the portal. This may lead to sub-optimal routing unless the data is addressed to the portal itself or some external network the portals have interfaces to.
+通往门户的路由将充当一种默认路由。如果内部路由器不知道通往特定目的地的路径，就会将所有数据转发到最近的门户。如有需要，门户随后会代表路由器发现该路径。之后，数据将流经该门户。除非数据是发送给门户本身，或是发送到门户具有接口的某个外部网络，否则这可能导致次优路由。
 
-A proactive mode is best suited when most of the traffic goes between internal mesh nodes and a few portal nodes.
+当大部分流量在内部 mesh 节点和少数门户节点之间传输时，主动模式最为适用。
 
-### Topology change detection
+### 拓扑变更检测 {#topology-change-detection}
 
-Data flow path:
+数据流路径：
 
 ![Data flowing along a path of four mesh routers](/img/9ce080b253f40857.webp)
 
-After the link disappears, an error is propagated upstream:
+链路消失后，错误会向上游传播：
 
 ![A broken link on the data path and a PERR message sent upstream to the data source](/img/b221bdf77838181d.webp)  
 
-HWMP+ uses a Path Error (PERR) message to notify that a link has disappeared. The message is propagated to all upstream nodes up to the data source. The source on PERR reception restarts the path discovery process.
+HWMP+ 使用 Path Error（PERR）消息通知链路已消失。该消息会传播到所有上游节点，直至数据源。源节点在收到 PERR 后重新启动路径发现过程。
 
 ## FAQ
 
-**Q. How is this better than RSTP?**
+**问：这比 RSTP 好在哪里？**
 
-A. It gives you optimal routing. RSTP is only for loop prevention.
+答：它可以提供最优路由。RSTP 仅用于防止环路。
 
-**Q. How the route selection is done?**
+**Q. 路由选择是如何进行的？**
 
-A. The route with the best metric is always selected after the discovery process. There is also a configuration option to periodically reoptimize already known routes.
+**A.** 发现过程结束后，始终选择度量值最佳的路由。此外还有一个配置选项，可定期对已知路由重新优化。
 
-Route metric is calculated as the sum of individual link metrics.
+路由度量值按各条链路度量值之和计算。
 
-Link metric is calculated in the same way as for (R)STP protocols:
+链路度量值的计算方式与 (R)STP 协议相同：
 
-- For Ethernet links the metric is configured statically (same as for OSPF, for example).
-- For WDS links the metric is updated dynamically depending on actual link bandwidth, which in turn is influenced by wireless signal strength, and the selected data transfer rate.
+- 对于以太网链路，metric 采用静态配置（例如与 OSPF 相同）。
+- 对于 WDS 链路，metric 会根据实际链路带宽动态更新，而实际链路带宽又受无线信号强度和所选数据传输速率的影响。
 
 The protocol does not take into account how much of the link bandwidth is in use.
 
-**Q. How is this better than OSPF/RIP/layer-3 routing in general?**
+**Q. 与 OSPF/RIP/三层路由相比，这种方式好在哪里？**
 
-A. WDS networks usually are bridged, not routed. The ability to self-configure is important for mesh networks, and routing generally requires much more configuration than bridging. Of course, you can always run any L3 routing protocol over a bridged network, but for mesh networks that usually makes little sense.
-
-:::warning
-Since optimized layer-2 multicast forwarding is not included in the mesh protocol, it is better to avoid forwarding any multicast traffic (including OSPF) over meshed networks. If you need OSPF, then you have to configure [OSPF NBMA](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship#discovery-on-nbma-subnets) neighbors that use unicast mode instead.
-:::
-
-**Q. What about performance/CPU requirements?**
-
-A. The protocol itself, when properly configured, will take much fewer resources than OSPF (for example) would. Data forwarding performance on an individual router should be close to that of bridging.
-
-**Q. How does it work together with existing mesh setups that are using RSTP?**
-
-A. The internal structure of an RSTP network is transparent to the mesh protocol (because mesh hello packets are forwarded inside the RSTP network). The mesh will see the path between two entry points in the RSTP network as a single segment. On the other hand, a mesh network is not transparent to the RSTP, since RSTP hello packets are not forwarded inside the mesh network.
+A. WDS 网络通常采用桥接，而不是路由。自配置能力对网状网络很重要，而且路由通常比桥接需要多得多的配置。当然，始终可以在桥接网络上运行任何 L3 路由协议，但在网状网络中这通常意义不大。
 
 :::warning
-Routing loops are possible if a mesh network is attached to an RSTP network in two or more points!
+由于 mesh 协议不包含优化的二层组播转发，最好避免在 mesh 网络上转发任何组播流量（包括 OSPF）。如果需要使用 OSPF，则必须改为配置使用单播模式的 [OSPF NBMA](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship#discovery-on-nbma-subnets) 邻居。
 :::
 
-A WDS link between two access points needs the same configuration on both ends (either as ports in a mesh on both ends or as ports in a bridge interface on both ends).
+**问：性能/CPU 需求如何？**
 
-You can also put a bridge interface as a mesh port (to be able to use a bridge firewall, for example).
+答：在正确配置的情况下，该协议本身占用的资源将远少于 OSPF（举例来说）。单台路由器上的数据转发性能应接近网桥转发。
 
-**Q. Can I have multiple entry/exit points to the network?**
+**问：它如何与使用 RSTP 的现有 mesh 部署协同工作？**
 
-A. If the entry/exit points are configured as portals (proactive mode), each router inside the mesh network will select its closest portal and forward all data to it. The portal will then discover a path on behalf of the router if needed.
+A. RSTP 网络的内部结构对 mesh 协议是透明的（因为 mesh hello 数据包会在 RSTP 网络内部转发）。mesh 会将 RSTP 网络中两个入口点之间的路径视为单个网段。另一方面，mesh 网络对 RSTP 并不透明，因为 RSTP hello 数据包不会在 mesh 网络内部转发。
 
-**Q. How to control or filter mesh traffic?**
+:::warning
+如果 mesh 网络在两个或更多点连接到 RSTP 网络，则可能出现路由环路！
+:::
 
-A. Use a bridge firewall. Create a bridge interface, put the WDS interfaces and/or Ethernets in that bridge, and put that bridge in a mesh interface. Then configure bridge firewall rules.
+两个接入点之间的 WDS 链路两端需要相同配置（两端均作为 mesh 中的端口，或两端均作为网桥接口中的端口）。
 
-To match the MAC protocol used for mesh traffic encapsulation, use MAC protocol number 0x9AAA, and to match mesh routing traffic, use MAC protocol number 0x9AAB. Example:
+也可将网桥接口作为 mesh 端口（例如，以便能够使用网桥防火墙）。
+
+**问：能否为网络设置多个入口/出口点？**
+
+A. 如果入口/出口点配置为门户（主动模式），网状网络内的每个路由器都会选择距离最近的门户，并将所有数据转发给它。随后，门户会在需要时代表该路由器发现路径。
+
+**问：如何控制或过滤 mesh 流量？**
+
+A. 使用网桥防火墙。创建网桥接口，将 WDS 接口和/或以太网加入该网桥，然后将该网桥加入 mesh 接口。接着配置网桥防火墙规则。
+
+要匹配用于 mesh 流量封装的 MAC 协议，请使用 MAC 协议号 0x9AAA；要匹配 mesh 路由流量，请使用 MAC 协议号 0x9AAB。示例：
 
 ```ros
 /interface/bridge/settings/set use-ip-firewall=yes 
@@ -308,49 +309,49 @@ To match the MAC protocol used for mesh traffic encapsulation, use MAC protocol 
 ```
 
 :::warning
-Mixed mesh/bridge setups can fail (for example, *Problematic example 1* with a bridge instead of a switch). The recommended fail-safe way that will always work is to create a separate bridge interface for each of the physical interfaces; then add all these bridge interfaces as mesh ports.
+混合 mesh/网桥设置可能失败（例如，在 *问题示例 1* 中用网桥代替交换机）。推荐的故障安全做法始终有效：为每个物理接口创建单独的网桥接口，然后将所有这些网桥接口作为 mesh 端口添加。
 :::
 
-## Advanced topics
+## 高级主题 {#advanced-topics}
 
-Layer 2 bridging and routing setups are easy to get wrong and harder to debug than layer 3 routing. These setups cause problems; avoid them.
+二层桥接和路由设置容易出错，且比三层路由更难调试。这类设置会导致问题，请避免使用。
 
-### Problematic example 1: Ethernet switch inside a mesh
+### 问题示例 1：Mesh 网络中的 Ethernet 交换机 {#problematic-example-1-ethernet-switch-inside-a-mesh}
 
-*Router A is outside the mesh; all the rest of the routers are inside. For routers B, C, D, all interfaces are added as mesh ports*:
-![Router A outside the mesh connected through an Ethernet switch to Routers B and D, which are in the mesh with Router C](/img/92bc53a2f8c65140.webp)
+*Router A 位于 mesh 之外；其余所有 Router 均在 mesh 之内。对于 Router B、C、D，所有接口都作为 mesh 端口添加*：
+![Router A 位于 mesh 之外，通过以太网交换机连接到 Router B 和 D，Router B、C、D 同处于 mesh 之中](/img/92bc53a2f8c65140.webp)
 
-Router A will not be able to communicate reliably with router C. The problem manifests itself when D is the designated router for Ethernet; if B takes this role, everything is OK. The main cause of the problem is MAC address learning on the Ethernet switch.
+路由器 A 将无法与路由器 C 可靠通信。当 D 是 Ethernet 的指定路由器时，问题就会显现；如果由 B 承担此角色，则一切正常。问题的主要原因是 Ethernet 交换机上的 MAC 地址学习。
 
-Consider what happens when router A wants to send something to C. Router A either knows the path or floods the data to all interfaces. Either way, data arrives at the switch. The switch, not knowing anything about the destination's MAC address, forwards the data to both B and D.
+设想路由器 A 要向 C 发送数据时的情形。路由器 A 要么已知路径，要么将数据泛洪到所有接口。无论哪种方式，数据都会到达交换机。交换机对目的 MAC 地址一无所知，因此将数据转发给 B 和 D 两者。
 
-What happens now:
+现在会发生什么：
 
-1. B receives the packet on a mesh interface. Since the MAC address is not local to B and B knows that he is not the designated router for the Ethernet network, he ignores the packet.
-2. D receives the packet on a mesh interface. Since the MAC address is not local to D and D is the designated router for the Ethernet network, he initiates the path discovery process to C.
+1. B 在 mesh 接口上接收数据包。由于该 MAC 地址不属于 B 本地，且 B 知道自身不是该以太网网络的指定路由器，因此忽略该数据包。
+2. D 在 mesh 接口上接收数据包。由于该 MAC 地址不属于 D 本地，且 D 是该以太网网络的指定路由器，因此启动到 C 的路径发现过程。
 
-After path discovery is completed, D has information that C is reachable over B. Now D encapsulates the packet and forwards it back to the Ethernet network. The encapsulated packet is forwarded by the switch, received and forwarded by B, and received by C. So far everything is good.
+路径发现完成后，D 得知 C 可经由 B 到达。现在 D 封装该数据包，并将其转发回以太网。封装后的数据包由交换机转发，由 B 接收并转发，最后由 C 接收。到目前为止，一切正常。
 
-Now C is likely to respond to the packet. Since B already knows where A is, he will decapsulate and forward the reply packet. But now the switch will learn that the MAC address of C is reachable through B! That means, next time when something arrives from A addressed to C, the switch will forward data *only* to B (and B, of course, will silently ignore the packet)!
+现在，C 很可能会响应该数据包。由于 B 已经知道 A 的位置，B 将解封装并转发该响应数据包。但现在交换机会学习到，C 的 MAC 地址可经由 B 到达！这意味着，下次有来自 A 且发往 C 的数据到达时，交换机将*仅*把数据转发给 B（当然，B 会静默忽略该数据包）！
 
-In contrast, if B took up the role of a designated router, everything would be OK, because traffic would not have to go through the Ethernet switch twice.
+相反，如果 B 承担指定路由器的角色，一切都会正常，因为流量不必两次经过以太网交换机。
 
-***Troubleshooting***: either avoid such a setup or disable MAC address learning on the switch. Many switches cannot do this.
+***故障排除***：要么避免这种设置，要么在交换机上禁用 MAC 地址学习。许多交换机无法做到这一点。
 
-There is no problem if either:
+以下任一情况均无问题：
 
-- Router A supports and is configured to use HWMP+.
-- Or the Ethernet switch is replaced with a router that supports HWMP+ and has Ethernet interfaces added as mesh ports.
+- 路由器 A 支持 HWMP+，并已配置使用 HWMP+。
+- 或者将以太网交换机替换为支持 HWMP+ 且已将以太网接口添加为 mesh 端口的路由器。
 
-### Problematic example 2: wireless modes
+### 问题示例 2：无线模式 {#problematic-example-2-wireless-modes}
 
-*Consider this (invalid) setup example*...*Routers A and B are inside the mesh, router C is outside. For routers A and B all interfaces are added as mesh ports:*
+*考虑以下（无效的）设置示例*……*路由器 A 和 B 位于 mesh 内，路由器 C 位于 mesh 外。对于路由器 A 和 B，所有接口都作为 mesh 端口添加：*
 
 ![Router A and Router B in the mesh over WDS, and Router B wlan2 in station mode connected to Router C wlan1 in AP mode](/img/1e417ebd5022491a.webp)
 
-It is not possible to bridge wlan1 and wlan2 on router B now. For WDS communications four address frames are used. This is because for wireless multihop forwarding you need to know the addresses of the intermediate hops, as well as the original sender and final receiver. In contrast, non-WDS 802.11 communication includes only three MAC addresses in a frame. That's why it's not possible to do multi-hop forwarding in station mode.
+现在无法在路由器 B 上桥接 wlan1 和 wlan2。WDS 通信使用四地址帧。这是因为无线多跳转发需要知道中间跳的地址，以及原始发送方和最终接收方的地址。相比之下，非 WDS 的 802.11 通信在一帧中仅包含三个 MAC 地址。因此，无法在 station 模式下进行多跳转发。
 
-***Troubleshooting*** depends on what you want to achieve:
+***故障排查***取决于要实现的目标：
 
-1. If you want router C to act as a repeater either for wireless or Ethernet traffic, configure the WDS link between router B and router C, and run mesh routing protocol on all nodes.
-2. In other cases, configure wlan2 on router B in AP mode and WLAN on router C in station mode.
+1. 如果希望路由器 C 作为无线或以太网流量的中继器，请配置路由器 B 与路由器 C 之间的 WDS 链路，并在所有节点上运行 mesh 路由协议。
+2. 在其他情况下，将路由器 B 上的 wlan2 配置为 AP 模式，并将路由器 C 上的 WLAN 配置为 station 模式。

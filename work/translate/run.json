@@ -1,39 +1,24 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T12:40:14.392Z",
- "finished_at": "2026-12-19T13:08:58.219Z",
+ "started_at": "2026-12-19T13:11:41.416Z",
+ "finished_at": "2026-12-19T13:38:01.376Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 656,
- "translated_blocks": 222,
- "translated_titles": 9,
+ "translated": 820,
+ "translated_blocks": 395,
+ "translated_titles": 14,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 222,
- "tm_reused": 434,
- "pages": 28,
+ "llm_translated": 395,
+ "tm_reused": 425,
+ "pages": 24,
  "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
-  },
-  {
-   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-   "reason": "structure",
-   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
    "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
@@ -41,14 +26,14 @@
    "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
   },
   {
-   "file": "docs/management-tools/console.md",
-   "reason": "mdx-structure-unfixable",
-   "sample": "After the banner, the router can print other information: the [`/system/note`](/"
+   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+   "reason": "structure",
+   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
-   "file": "docs/wired-connections/ethernet.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **advertise** (*link modes, see [Adve"
+   "file": "docs/wireless/abgn/hwmpplus-mesh.md",
+   "reason": "length_ratio",
+   "sample": "The protocol does not take into account how much of the link bandwidth is in use"
   }
  ],
  "policy_bilingual": {},
@@ -61,9 +46,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4214,
+  "unchanged": 4228,
   "baselined": 0,
-  "created": 600,
+  "created": 586,
   "preserved": 0,
   "stale": 95,
   "rebuilt": 0,
@@ -171,18 +156,18 @@
   ]
  },
  "pending": {
-  "blocks": 15055,
-  "titles": 434,
+  "blocks": 14431,
+  "titles": 422,
   "labels": 2,
-  "descriptions": 38,
-  "pages": 462,
-  "units": 15529,
+  "descriptions": 24,
+  "pages": 447,
+  "units": 14879,
   "bySection": {
    "docs": {
-    "blocks": 1484,
-    "titles": 30,
+    "blocks": 860,
+    "titles": 18,
     "sidebar_labels": 0,
-    "descriptions": 36
+    "descriptions": 22
    },
    "docs-7.25": {
     "blocks": 99,
@@ -232,14 +217,6 @@
    },
    {
     "section": "docs",
-    "path": "management-tools/console.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
     "blocks": 1,
     "title": false,
@@ -256,7 +233,7 @@
    },
    {
     "section": "docs",
-    "path": "wired-connections/ethernet.md",
+    "path": "wireless/abgn/hwmpplus-mesh.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -264,128 +241,16 @@
    },
    {
     "section": "docs",
-    "path": "wireless/abgn/capsman/ap-controller-capsman.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/capsman/capsman-with-vlans.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/hwmpplus-mesh.md",
-    "blocks": 76,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/interworking-profiles.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/nv2.md",
-    "blocks": 61,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/spectral-scan.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/vlans-on-wireless.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 223,
+    "blocks": 124,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn/wireless-troubleshooting.md",
-    "blocks": 103,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/abgn.md",
-    "blocks": 5,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/user-guides/enterprise-wireless-security-user.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/user-guides/wireless-station-modes.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/w60g/distance-guide.md",
-    "blocks": 2,
-    "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
     "path": "wireless/w60g/fail-over-ptmp-cli-example.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/w60g/fail-over-ptp-cli-example.md",
-    "blocks": 30,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -393,7 +258,7 @@
    {
     "section": "docs",
     "path": "wireless/w60g/fail-over-ptp-gui-example.md",
-    "blocks": 37,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -3923,9 +3788,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 177276,
-  "completion": 80620,
-  "calls": 108
+  "prompt": 252567,
+  "completion": 163472,
+  "calls": 195
  },
  "model": "deepseek-v4.1-flash",
  "error": null
