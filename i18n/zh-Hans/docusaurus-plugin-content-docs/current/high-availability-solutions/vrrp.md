@@ -2,13 +2,13 @@
 sidebar_key: "high-availability-solutions/vrrp"
 sidebar_position: 5
 title: "VRRP"
-description: 'VRRP provides a redundant default gateway by combining RouterOS routers into a virtual router. The page covers the protocol, virtual MAC addresses, master election and preemption, IPv4 and IPv6 configuration, connection tracking synchronization, group authority, and troubleshooting.'
+description: "VRRP 通过将 RouterOS 路由器组合为虚拟路由器来提供冗余默认网关。本页涵盖协议、虚拟 MAC 地址、主路由器选举和抢占、IPv4 和 IPv6 配置、连接跟踪同步、组权限以及故障排查。"
 tags:
   - 'vrrp'
   - 'routing-redundancy'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/vrrp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:46:40.859Z"
+translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -83,12 +83,9 @@ backup 上的该设置不会改变这一决定。请为所有成员设置相同�
 启用严格反向路径过滤（`rp-filter=strict`）时，发往虚拟地址的流量可能被丢弃：数据包从父接口进入，但指向虚拟地址的路由指向 VRRP 接口。在必须能够访问该虚拟地址的路由器上设置 `rp-filter=loose`。
 :::
 
-Configure the second router the same way with its own real address, the same VRID and the same
-virtual address. The [configuration examples](/docs/high-availability-solutions/user-guides/vrrp-configuration-examples) show both
-routers and the failover test. Set the virtual address as the default gateway on the LAN hosts, for
-example with the `gateway` setting of the DHCP server, not the real address of either router.
+按同样方式配置第二台路由器，使用其自身的真实地址、相同的 VRID 和相同的虚拟地址。[配置示例](/docs/high-availability-solutions/user-guides/vrrp-configuration-examples) 展示了这两台路由器以及故障切换测试。将虚拟地址设置为 LAN 主机的默认网关，例如通过 DHCP Server 的 `gateway` 设置，而不是任一路由器的真实地址。
 
-Check the state:
+检查状态：
 
 ```ros
 /interface/vrrp/print
@@ -99,45 +96,36 @@ Columns: NAME, INTERFACE, MAC-ADDRESS, VRID, PRIORITY, INTERVAL, VERSION,
 0 RM vrrp1  ether5     00:00:5E:00:01:01     1       100  1s  3  ipv4  no
 ```
 
-The `M` flag marks the master, `B` the backup and `F` the failure state. An instance that cannot
-start shows `I` (invalid) and the reason as a status comment, for example `No IPv4 address!`.
+`M` 标志表示主用，`B` 表示备用，`F` 表示故障状态。无法启动的实例显示 `I`（无效），并在状态注释中给出原因，例如 `No IPv4 address!`。
 
 ### IPv6
 
-VRRPv3 is required for IPv6. Create the interface with `v3-protocol=ipv6` and add a global address
-with `advertise=yes`:
+IPv6 需要 VRRPv3。使用 `v3-protocol=ipv6` 创建接口，并通过 `advertise=yes` 添加全局地址：
 
 ```ros
 /interface/vrrp/add name=vrrp6 interface=ether5 vrid=6 v3-protocol=ipv6
 /ipv6/address/add address=fd00:1::1/64 advertise=yes interface=vrrp6
 ```
 
-The VRRP interface receives a link-local address automatically and uses it for advertisements. With
-`advertise=yes`, the master advertises the prefix in Router Advertisements. The IPv6 virtual router is
-independent of an IPv4 one on the same interface and needs its own VRID.
+VRRP 接口会自动接收链路本地地址，并将其用于通告。使用 `advertise=yes` 时，主用路由器会在 Router Advertisements 中通告该前缀。IPv6 虚拟路由器与同一接口上的 IPv4 虚拟路由器相互独立，并且需要单独的 VRID。
 
-## Connection tracking synchronization
+## 连接跟踪同步 {#connection-tracking-synchronization}
 
-Connection tracking synchronization copies connection tracking entries from the master to the
-backup, so established connections can continue after a failover. The log and the status refer to it
-as CTSYNC. It requires connection tracking on both routers. Connection tracking is in `auto` mode by
-default, which disables it until a firewall rule needs it; enable it explicitly when the routers have
-no such rule:
+连接跟踪同步会将连接跟踪条目从主用路由器复制到备用路由器，以便已建立的连接在故障切换后继续使用。日志和状态中将其称为 CTSYNC。该功能要求两台路由器均启用连接跟踪。连接跟踪默认处于 `auto` 模式，该模式会禁用连接跟踪，直到防火墙规则需要它；当路由器没有此类规则时，请显式启用连接跟踪：
 
 ```ros
 /ip/firewall/connection/tracking/set enabled=yes
 ```
 
-Enable synchronization on both routers of the pair:
+在成对的两台路由器上启用同步：
 
 ```ros
 /interface/vrrp/set [find name=vrrp1] sync-connection-tracking=yes
 ```
 
-The routers exchange synchronization data over UDP port 8275. If the firewall filters traffic between
-the routers, allow this port in the input chain on both of them.
+路由器通过 UDP 端口 8275 交换同步数据。如果防火墙过滤路由器之间的流量，请在两台路由器的 input 链中允许该端口。
 
-The log shows the synchronization state, for example on the master:
+日志显示同步状态，例如在主路由器上：
 
 ```text
 2026-11-13 14:52:10 vrrp,info vrrp1 now MASTER, master down timer
@@ -149,23 +137,15 @@ The log shows the synchronization state, for example on the master:
 2026-11-13 14:52:11 vrrp,info Initial CTSYNC complete
 ```
 
-In the default `passive-active` mode, only the master sends connection tracking data. Use
-`active-active` mode when several VRRP groups spread the master role across routers; every group then
-needs its own `connection-tracking-port`. See the [`/interface/vrrp`](/docs/high-availability-solutions/vrrp)
-CLI reference for the synchronization arguments.
+在默认的 `passive-active` 模式下，只有主路由器发送连接跟踪数据。当多个 VRRP 组将主路由器角色分散到各路由器时，请使用 `active-active` 模式；此时每个组都需要自己的 `connection-tracking-port`。同步参数请参阅 [`/interface/vrrp`](/docs/high-availability-solutions/vrrp) CLI 参考。
 
-## Group authority
+## 组权限 {#group-authority}
 
-Several VRRP interfaces on the same router can be grouped so that they share one state. This matters
-when the router performs NAT between two interfaces: if the LAN instance is master and the WAN
-instance is backup, the router forwards traffic for one interface but not the other, and NAT fails.
-In a group, all members share one state, so they are master or backup together.
+同一台路由器上的多个 VRRP 接口可以进行分组，以共享同一状态。当路由器在两个接口之间执行 NAT 时，这一点很重要：如果 LAN 实例为 master 而 WAN 实例为 backup，路由器会为一个接口转发流量，但不会为另一个接口转发，导致 NAT 失败。在一个组中，所有成员共享同一状态，因此它们会一起处于 master 或 backup 状态。
 
-One interface is the group authority. It controls the state of the other members and is the only
-interface that sends advertisements. A group member follows the authority. A failure on any member,
-for example a link-down on its parent interface, moves the whole group to the failure state.
+一个接口充当组权威。它控制其他成员的状态，并且是唯一发送通告的接口。组成员跟随该权威接口。任一成员发生故障（例如其父接口发生 link-down）都会使整个组进入故障状态。
 
-Create the group from the interfaces and their addresses:
+使用接口及其地址创建组：
 
 ```ros
 /interface/vrrp/add name=vrrp-lan interface=bridge vrid=2
@@ -178,74 +158,49 @@ Create the group from the interfaces and their addresses:
 /interface/vrrp/set [find name=vrrp-wan] group-authority=vrrp-lan
 ```
 
-Use the LAN interface as the authority so that VRRP control traffic stays in the internal network.
-Every member needs a real address on its parent interface and a virtual address; otherwise it stays
-invalid with the status comment `No IPv4 address!`, and a member whose authority is not ready shows
-`VRRP Group is not ready!`.
+使用 LAN 接口作为权威接口，使 VRRP 控制流量留在内部网络中。每个成员都需要在其父接口上有一个实际地址和一个虚拟地址；否则该成员会保持 invalid 状态，并带有状态注释 `No IPv4 address!`；而权威接口尚未就绪的成员会显示 `VRRP Group is not ready!`。
 
-## Hardware offloading
+## 硬件卸载 {#hardware-offloading}
 
-A master VRRP instance is hardware-offloaded when L3 hardware offloading is enabled. The switch then
-routes frames addressed to the virtual MAC address. The source MAC address of the routed traffic
-stays the parent interface MAC address, not the virtual MAC address. The instance reports the
-read-only `hw-offloaded` property as the `H` flag in `/interface/vrrp/print`.
+启用 L3 硬件卸载后，主 VRRP 实例会进行硬件卸载。此时，交换机会路由发往虚拟 MAC 地址的帧。被路由流量的源 MAC 地址仍是父接口的 MAC 地址，而不是虚拟 MAC 地址。该实例在 `/interface/vrrp/print` 中将只读属性 `hw-offloaded` 报告为 `H` 标志。
 
-Offloading is removed when the instance is not master or when L3 hardware offloading is disabled.
-VRRP hardware offloading is not available on every switch that supports L3 hardware offloading. See
-[L3 Hardware Offloading](/docs/bridging-and-switching/l3-hardware-offloading) for the configuration and
-the list of supported devices.
+当实例不是主实例，或 L3 硬件卸载被禁用时，硬件卸载会被移除。并非所有支持 L3 硬件卸载的交换机都提供 VRRP 硬件卸载。有关配置和支持的设备列表，请参阅 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading)。
 
-## Troubleshooting
+## 故障排除 {#troubleshooting}
 
-### All routers are master
+### 所有路由器均成为 Master {#all-routers-are-master}
 
-Members that cannot hear each other all become master. Check that both routers use the same VRID,
-version, `v3-protocol`, virtual addresses and advertisement interval. The log shows why an
-advertisement was rejected:
+无法相互侦听的成员都会成为 Master。检查两台路由器是否使用相同的 VRID、版本、`v3-protocol`、虚拟地址和通告间隔。日志会显示通告被拒绝的原因：
 
-- `misconfigured interval (1 != 2)` - The advertisement intervals differ.
-- `misconfigured authentication type` or `simple authentication failed` - VRRPv2 authentication does
-  not match.
-- `bad checksum` - The `v3-checksum-as-v2` setting differs between the routers.
-- `misconfigured IP addresses [192.168.1.253](/docs/high-availability-solutions/my) != [192.168.1.1](/docs/high-availability-solutions/received)` - The virtual address
-  sets differ.
+- `misconfigured interval (1 != 2)` - 通告间隔不同。
+- `misconfigured authentication type` 或 `simple authentication failed` - VRRPv2 认证不匹配。
+- `bad checksum` - 两台路由器的 `v3-checksum-as-v2` 设置不同。
+- `misconfigured IP addresses [192.168.1.253](/docs/high-availability-solutions/my) != [192.168.1.1](/docs/high-availability-solutions/received)` - 虚拟地址集合不同。
 
-A firewall that drops IP protocol 112 also prevents the routers from hearing each other. Allow VRRP
-in the input chain on both routers.
+丢弃 IP 协议 112 的防火墙也会阻止路由器相互侦听。请在两台路由器的 input 链中允许 VRRP。
 
-### The VRRP interface is invalid
+### VRRP 接口无效 {#the-vrrp-interface-is-invalid}
 
-An `I` flag means that the instance cannot run. The status comment gives the reason:
+`I` 标志表示实例无法运行。状态注释会给出原因：
 
-- `No IPv4 address!` - The parent interface has no address, or the VRRP interface has no virtual
-  address.
-- `VRRP Group is not ready!` - The group authority is not ready.
+- `No IPv4 address!` - 父接口没有地址，或 VRRP 接口没有虚拟地址。
+- `VRRP Group is not ready!` - 组权威尚未就绪。
 
-### A backup does not take over
+### 备份节点未接管 {#a-backup-does-not-take-over}
 
-Check that the backup has the same virtual address and VRID and that its parent interface is up.
-When the master is still reachable, a backup with a lower priority stays backup; if the priorities
-are equal, the router with the lower primary IP address stays backup. Only a higher priority, or an
-equal priority with a higher primary IP address, triggers preemption. If the master's
-`preemption-mode` is `no`, it also keeps the role after a higher-priority router returns.
+检查备用路由器是否具有相同的虚拟地址和 VRID，并检查其父接口是否处于 up 状态。当主路由器仍可达时，优先级较低的备用路由器会保持备用状态；如果优先级相同，则主 IP 地址较低的路由器会保持备用状态。仅当优先级更高，或优先级相同但主 IP 地址更高时，才会触发抢占。如果主路由器的 `preemption-mode` 为 `no`，则更高优先级的路由器恢复后，它也会保持该角色。
 
-### Connection tracking synchronization does not start
+### 连接跟踪同步未启动 {#connection-tracking-synchronization-does-not-start}
 
-Check that `sync-connection-tracking` is enabled on both routers and that connection tracking is
-enabled; otherwise the VRRP interface shows the status comment `Connection tracking inactive!` and
-nothing is synchronized. Allow UDP port 8275 between the routers. If the synchronization data must
-use a different path than the VRRP advertisements, set `remote-address` to the other router's
-address.
+检查两台路由器上是否均启用了 `sync-connection-tracking`，以及连接跟踪是否已启用；否则，VRRP 接口会显示状态备注 `Connection tracking inactive!`，并且不会同步任何数据。在路由器之间允许 UDP 端口 8275。如果同步数据必须使用与 VRRP 通告不同的路径，请将 `remote-address` 设置为另一台路由器的地址。
 
-### No traffic after a failover
+### 故障切换后无流量 {#no-traffic-after-a-failover}
 
-Confirm that the backup became master and has the virtual address configured. Check the ARP or
-Neighbor Discovery entry for the virtual address on a host: it must resolve to the virtual MAC
-address, not to the MAC address of a physical interface.
+确认 backup 已成为 master 且已配置虚拟地址。在主机上检查该虚拟地址的 ARP 或 Neighbor Discovery 条目：该地址必须解析为虚拟 MAC 地址，而不是物理接口的 MAC 地址。
 
-## Technical details
+## 技术细节 {#technical-details}
 
-### Router states
+### 路由器状态 {#router-states}
 
 ```mermaid
 stateDiagram-v2
@@ -257,40 +212,22 @@ stateDiagram-v2
     Master --> Init: shutdown
 ```
 
-The protocol defines three states:
+协议定义了三种状态：
 
-- **Init** - The instance is waiting to start. RouterOS instances do not use the owner startup path,
-  because priority 255 is rejected.
-- **Backup** - The instance listens for advertisements and does not forward traffic for the virtual
-  addresses. It becomes master when the master-down timer expires, when it receives an advertisement
-  with priority 0, or when preemption applies and its own priority is higher.
-- **Master** - The instance forwards traffic for the virtual addresses, answers ARP and Neighbor
-  Discovery requests, and sends advertisements. If it receives an advertisement with a higher
-  priority, or with an equal priority from a router with a higher primary IP address, it returns to
-  the backup state. When its VRRP interface is disabled, it sends an advertisement with priority 0,
-  so the backups take over without waiting for the master-down timer.
+- **Init** - 实例正在等待启动。RouterOS 实例不使用 owner 启动路径，因为优先级 255 会被拒绝。
+- **Backup** - 实例监听通告，不为虚拟地址转发流量。当 master-down 定时器超时、收到优先级为 0 的通告，或抢占适用且自身优先级更高时，它会成为 master。
+- **Master** - 实例为虚拟地址转发流量，应答 ARP 和 Neighbor Discovery 请求，并发送通告。如果收到优先级更高的通告，或收到来自主 IP 地址更高且优先级相等的路由器的通告，它会返回 backup 状态。当其 VRRP 接口被禁用时，它会发送优先级为 0 的通告，以便 backup 无需等待 master-down 定时器即可接管。
 
-RouterOS reports an additional failure state with the `F` flag when the parent interface is down or a
-group member has failed; the instance cannot forward traffic for the virtual addresses until the
-failure clears.
+当父接口处于 down 状态或某个组成员发生故障时，RouterOS 会通过 `F` 标志报告额外的故障状态；在故障清除之前，该实例无法为虚拟地址转发流量。
 
-The master-down timer is three advertisement intervals plus a priority-dependent skew. A backup that
-receives an advertisement with a differing interval, authentication or virtual address set discards
-it and logs the reason.
+主节点失效定时器为三个通告间隔加上一个取决于优先级的偏移时间。若备份节点收到通告间隔、认证方式或虚拟地址集不同的通告，则会丢弃该通告并记录原因。
 
 ### Owner
 
-RFC 3768 and RFC 5798 define an owner as the router whose interface address is the virtual address;
-it has priority 255 and becomes master immediately. RouterOS cannot be configured as an owner:
-`priority=255` is rejected with `value of priority out of range (1..254)`, and the virtual address
-must be a separate address (a floating or pure virtual address). Use the same floating virtual
-address on every member, and configure it on the VRRP interface on each router.
+RFC 3768 和 RFC 5798 将所有者定义为接口地址即虚拟地址的路由器；其优先级为 255，并立即成为主节点。RouterOS 无法配置为所有者：`priority=255` 会被拒绝，并提示 `value of priority out of range (1..254)`，且虚拟地址必须是单独的地址（浮动虚拟地址或纯虚拟地址）。在每个成员上使用相同的浮动虚拟地址，并在每台路由器的 VRRP 接口上进行配置。
 
 ### Authentication
 
-VRRPv2 supports `none`, `simple` (a cleartext password) and `ah` (IP Authentication Header with
-HMAC-MD5). RFC 5798 deprecates authentication for VRRPv3. All members of a VRRPv2 virtual router
-must use the same authentication method and password.
+VRRPv2 支持 `none`、`simple`（明文密码）和 `ah`（带 HMAC-MD5 的 IP 认证头）。RFC 5798 已弃用 VRRPv3 的认证。VRRPv2 虚拟路由器的所有成员必须使用相同的认证方式和密码。
 
-The menu and its arguments are described in the
-[`/interface/vrrp`](/docs/high-availability-solutions/vrrp) CLI reference.
+菜单及其参数的说明请参阅 [`/interface/vrrp`](/docs/high-availability-solutions/vrrp) CLI 参考。

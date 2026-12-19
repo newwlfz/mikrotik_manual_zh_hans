@@ -1,34 +1,29 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T07:46:42.119Z",
- "finished_at": "2026-12-19T08:14:03.125Z",
+ "started_at": "2026-12-19T08:16:31.110Z",
+ "finished_at": "2026-12-19T08:43:04.692Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 268,
- "translated_blocks": 9,
- "translated_titles": 4,
+ "translated": 1360,
+ "translated_blocks": 128,
+ "translated_titles": 20,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 9,
- "tm_reused": 259,
- "pages": 10,
+ "llm_translated": 128,
+ "tm_reused": 1232,
+ "pages": 33,
  "block_errors": [
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "reason": "echo",
-   "sample": "## VLANs"
-  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
+  },
+  {
+   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "reason": "not_translated",
+   "sample": "## VLANs"
   }
  ],
  "policy_bilingual": {},
@@ -36,7 +31,7 @@
   {
    "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
    "heading": "VLANs",
-   "reason": "echo"
+   "reason": "not_translated"
   }
  ],
  "image_alignment_warning": 0,
@@ -47,9 +42,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4043,
+  "unchanged": 4044,
   "baselined": 0,
-  "created": 768,
+  "created": 767,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -160,18 +155,18 @@
   ]
  },
  "pending": {
-  "blocks": 21538,
-  "titles": 542,
+  "blocks": 20375,
+  "titles": 524,
   "labels": 2,
-  "descriptions": 208,
-  "pages": 639,
-  "units": 22290,
+  "descriptions": 189,
+  "pages": 613,
+  "units": 21090,
   "bySection": {
    "docs": {
-    "blocks": 7967,
-    "titles": 138,
+    "blocks": 6804,
+    "titles": 120,
     "sidebar_labels": 0,
-    "descriptions": 206
+    "descriptions": 187
    },
    "docs-7.25": {
     "blocks": 99,
@@ -229,224 +224,16 @@
    },
    {
     "section": "docs",
-    "path": "high-availability-solutions/vrrp.md",
-    "blocks": 42,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-    "blocks": 80,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-    "blocks": 145,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
-    "blocks": 57,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-    "blocks": 59,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-    "blocks": 63,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 73,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/gpio.md",
-    "blocks": 55,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/lora/general-properties.md",
-    "blocks": 58,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/lora/user-guides/aws-lorawan-configuration.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/lora/user-guides/chirpstack.md",
-    "blocks": 42,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/lora/user-guides/step-by-step-installation.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/lora/user-guides/the-things-stack.md",
-    "blocks": 63,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/lora/user-guides.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/lora.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/modbus.md",
-    "blocks": 33,
     "title": false,
     "sidebar_label": false,
     "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/mqtt/kaa-iot-setup.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
    },
    {
     "section": "docs",
     "path": "internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
-    "blocks": 60,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/mqtt.md",
-    "blocks": 64,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/wiliot.md",
-    "blocks": 43,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things.md",
-    "blocks": 1,
+    "blocks": 49,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -454,7 +241,7 @@
    {
     "section": "docs",
     "path": "introduction.md",
-    "blocks": 25,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -5328,9 +5115,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 47380,
-  "completion": 33113,
-  "calls": 15
+  "prompt": 140293,
+  "completion": 75497,
+  "calls": 111
  },
  "model": "deepseek-v4.1-flash",
  "error": null
