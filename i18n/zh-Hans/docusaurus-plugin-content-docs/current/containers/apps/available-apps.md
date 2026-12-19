@@ -1,14 +1,15 @@
 ---
 sidebar_key: "containers/apps/available-apps"
 sidebar_position: 1
-title: "List of available Apps"
-description: 'Reference list of the container apps in the RouterOS app catalog, with a short description of each and the CPU architectures it supports.'
+title: "可用应用列表"
+description: "RouterOS 应用目录中 Container 应用的参考列表，包含各应用的简要说明及其支持的 CPU 架构。"
 source: https://manual.mikrotik.com/docs/containers/apps/available-apps
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:18:38.219Z"
+translated_at: "2026-12-19T03:47:46.515Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "可用应用列表"
 ---
 
 本页列出 RouterOS [Apps](/docs/containers/apps) 目录中的应用。路由器只显示支持其 CPU 架构的应用，因此某些设备上 `/app` 中的列表会更短。设备的架构在 `/system/resource` 中以 `architecture-name` 显示。要在路由器上查看该目录，请运行 `/app/print`。

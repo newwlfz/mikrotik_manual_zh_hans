@@ -1,28 +1,39 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T03:18:39.291Z",
- "finished_at": "2026-12-19T03:45:42.097Z",
+ "started_at": "2026-12-19T03:47:47.447Z",
+ "finished_at": "2026-12-19T04:14:42.538Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 282,
- "translated_blocks": 25,
- "translated_titles": 4,
+ "translated": 1363,
+ "translated_blocks": 611,
+ "translated_titles": 14,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 25,
- "tm_reused": 257,
- "pages": 21,
+ "llm_translated": 611,
+ "tm_reused": 752,
+ "pages": 26,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
+  },
+  {
+   "file": "docs/containers/user-guides/container-matrix-synapse.md",
+   "reason": "not_translated",
+   "sample": "### Synapse container"
   }
  ],
  "policy_bilingual": {},
- "heading_untranslated": [],
+ "heading_untranslated": [
+  {
+   "file": "docs/containers/user-guides/container-matrix-synapse.md",
+   "heading": "Synapse container",
+   "reason": "not_translated"
+  }
+ ],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
@@ -31,9 +42,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3883,
+  "unchanged": 3901,
   "baselined": 0,
-  "created": 928,
+  "created": 910,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,18 +155,18 @@
   ]
  },
  "pending": {
-  "blocks": 27015,
-  "titles": 658,
+  "blocks": 25848,
+  "titles": 646,
   "labels": 3,
-  "descriptions": 352,
-  "pages": 782,
-  "units": 28028,
+  "descriptions": 332,
+  "pages": 763,
+  "units": 26829,
   "bySection": {
    "docs": {
-    "blocks": 13363,
-    "titles": 253,
+    "blocks": 12196,
+    "titles": 241,
     "sidebar_labels": 0,
-    "descriptions": 349
+    "descriptions": 329
    },
    "docs-7.25": {
     "blocks": 180,
@@ -205,7 +216,15 @@
    },
    {
     "section": "docs",
-    "path": "containers/apps/available-apps.md",
+    "path": "containers/user-guides/container-matrix-synapse.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "developer-guides/scripting/console-inspect.md",
     "blocks": 0,
     "title": true,
     "sidebar_label": false,
@@ -213,71 +232,7 @@
    },
    {
     "section": "docs",
-    "path": "containers/apps.md",
-    "blocks": 85,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-freeradius-server.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-haproxy.md",
-    "blocks": 39,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-homeassistant.md",
-    "blocks": 31,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-matrix-synapse.md",
-    "blocks": 52,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-mosquitto-mqtt-server.md",
-    "blocks": 55,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-postgres.md",
-    "blocks": 34,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-rke2-kubernetes.md",
-    "blocks": 68,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
+    "path": "developer-guides/scripting.md",
     "blocks": 73,
     "title": true,
     "sidebar_label": false,
@@ -285,104 +240,8 @@
    },
    {
     "section": "docs",
-    "path": "containers/veth.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers.md",
-    "blocks": 149,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/api/python3-example.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/api.md",
-    "blocks": 123,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/rest-api.md",
-    "blocks": 101,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/scripting/console-inspect.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/scripting/scripting-examples.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/scripting/scripting-tips-and-tricks.md",
-    "blocks": 67,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/scripting.md",
-    "blocks": 133,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/bandwidth-test.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/detect-internet.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/downgrading-routeros.md",
-    "blocks": 10,
+    "blocks": 5,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -6456,9 +6315,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 28003,
-  "completion": 10284,
-  "calls": 21
+  "prompt": 299118,
+  "completion": 147537,
+  "calls": 245
  },
  "model": "deepseek-v4.1-flash",
  "error": null

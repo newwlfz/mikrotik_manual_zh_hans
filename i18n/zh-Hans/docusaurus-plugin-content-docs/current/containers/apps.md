@@ -1,17 +1,18 @@
 ---
 sidebar_key: "containers/apps"
-title: "Apps"
-description: 'Install, manage, and create container applications with the RouterOS Apps menu, including the setup wizard and custom compose YAML files.'
+title: "应用"
+description: "使用 RouterOS Apps 菜单安装、管理并创建 Container 应用程序，包括设置向导和自定义 compose YAML 文件。"
 tags:
   - 'container'
   - 'apps'
   - 'security'
 source: https://manual.mikrotik.com/docs/containers/apps
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:18:38.219Z"
+translated_at: "2026-12-19T03:47:46.515Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "应用"
 ---
 
 Apps 菜单提供可在 RouterOS 上运行的应用程序目录。一个应用可以包含一个或多个 Container，RouterOS 会创建所需的 Container 配置、VETH 接口、网桥端口、防火墙规则和反向代理条目。该目录由 MikroTik 维护，镜像来自 Docker Hub、GCR、Quay 和其他注册表。启用应用前可以编辑其配置，并随时查看其 YAML。
@@ -44,57 +45,57 @@ Apps 菜单提供可在 RouterOS 上运行的应用程序目录。一个应用�
 
 向导会将媒体路径设置为 `<disk>/media`，将下载路径设置为 `<disk>/media/downloads`。应用镜像和数据存储在 `<disk>/apps` 下。
 
-### Select the LAN bridge
+### 选择 LAN 网桥 {#select-the-lan-bridge}
 
-Select the bridge that represents your LAN. Apps with `network=lan` attach their VETH interface to this bridge and get their address from the DHCP server of the LAN, so the LAN needs a DHCP server. Some apps use the LAN for autodiscovery.
+选择代表你的 LAN 的网桥。带有 `network=lan` 的应用会将其 VETH 接口连接到该网桥，并从 LAN 的 DHCP server 获取地址，因此 LAN 需要有一个 DHCP server。部分应用使用 LAN 进行自动发现。
 
-### Set the router IP
+### 设置路由器 IP {#set-the-router-ip}
 
-Select the IP address at which clients reach the router. Apps use this address in generated URLs and port-forwarding rules, so set it before you enable apps. When `router-ip` is not set, `/app/settings/print` shows `assumed-router-ip`, the address that RouterOS uses instead, for example the address of the LAN bridge. An app enabled without any router IP stays in `status=waiting for router ip to be configured`.
+选择客户端用于访问路由器的 IP 地址。应用会在生成的 URL 和端口转发规则中使用该地址，因此在启用应用之前请先设置。未设置 `router-ip` 时，`/app/settings/print` 会显示 `assumed-router-ip`，即 RouterOS 改用该地址（例如 LAN 网桥的地址）。在未配置任何路由器 IP 的情况下启用的应用会保持 `status=waiting for router ip to be configured`。
 
-### Review the settings
+### 检查设置 {#review-the-settings}
 
-The wizard stores the selected values in `/app/settings`. Check them with:
+向导会将所选值存储在 `/app/settings` 中。检查方式如下：
 
 ```routeros
 /app/settings/print
 ```
 
-## Install and run an app
+## 安装并运行应用 {#install-and-run-an-app}
 
-Catalog apps are present but disabled. Enable an app in WebFig or in the terminal:
+目录应用已存在但处于禁用状态。在 WebFig 或终端中启用应用：
 
 ```routeros
 /app/print
 /app/enable <app>
 ```
 
-The first enable pulls and extracts the images, creates the network, and starts the containers. Check the progress with:
+首次启用时，会拉取并解压镜像、创建网络并启动 Container。查看进度：
 
 ```routeros
 /app/print detail where name="<app>"
 ```
 
-While the app starts, `status` shows `downloading/extracting` or `starting`. When the app runs, `status` is empty, flag `R` appears, and `ui-url` contains the access URL.
+应用启动期间，`status` 显示 `downloading/extracting` 或 `starting`。应用运行后，`status` 为空，出现标志 `R`，且 `ui-url` 包含访问 URL。
 
-With `use-https=yes`, RouterOS creates a reverse proxy rule and uses the app certificate from `/app/settings`. The URL uses the cloud hostname. Without a working app certificate, an app with `use-https=yes` stays in `status=wait for reverse proxy`; set `use-https=no` on the app to use plain HTTP instead. With `use-https=no`, the URL is `http://<router-ip>:<port>`. An app with a port named `web` gets a UI URL. See [Container apps](/docs/network-management/proxy/reverse-proxy#container-apps) for the reverse proxy details.
+使用 `use-https=yes` 时，RouterOS 会创建反向代理规则，并使用 `/app/settings` 中的应用证书。URL 使用云主机名。如果没有有效的应用证书，带有 `use-https=yes` 的应用会停留在 `status=wait for reverse proxy`；此时在应用上设置 `use-https=no` 以改用纯 HTTP。使用 `use-https=no` 时，URL 为 `http://<router-ip>:<port>`。端口名为 `web` 的应用会获得 UI URL。反向代理的详细信息，请参阅 [Container 应用](/docs/network-management/proxy/reverse-proxy#container-apps)。
 
-## Manage apps
+## 管理应用 {#manage-apps}
 
-### Flags and status
+### 标志和状态 {#flags-and-status}
 
-| Flag | Meaning |
+| 标志 | 含义 |
 | :-- | :-- |
-| `X` | The app is disabled. |
-| `R` | The app is running. |
-| `c` | The app is a custom app. |
-| `s` | The app comes from a custom app store. |
+| `X` | 应用已禁用。 |
+| `R` | 应用正在运行。 |
+| `c` | 应用为自定义应用。 |
+| `s` | 应用来自自定义应用商店。 |
 
-`app print` can show different columns depending on the terminal width. Use `print detail` or `proplist` to read a specific field.
+`app print` 可能根据终端宽度显示不同的列。使用 `print detail` 或 `proplist` 读取特定字段。
 
-`status` is empty while the app is running. During startup or after a failure it can show values such as `waiting for router ip to be configured`, `wait for reverse proxy`, `downloading/extracting`, or `starting`.
+应用运行期间，`status` 为空。在启动期间或发生故障后，它可能显示诸如 `waiting for router ip to be configured`、`wait for reverse proxy`、`downloading/extracting` 或 `starting` 之类的值。
 
-### Update, restart, and stop apps
+### 更新、重启和停止应用 {#update-restart-and-stop-apps}
 
 ```routeros
 /app/update <app>
@@ -103,75 +104,75 @@ With `use-https=yes`, RouterOS creates a reverse proxy rule and uses the app cer
 /app/enable <app>
 ```
 
-`/app/update` pulls the app images again, extracts them, and restarts the app; when the image has not changed, the log shows `skip importing same version` and the existing image is started. `/app/restart` stops and starts the containers without pulling images. `/app/disable` stops the containers and keeps them and the app data.
+`/app/update` 会重新拉取应用镜像、解压镜像并重启应用；当镜像未发生变化时，日志中显示 `skip importing same version`，并启动现有镜像。`/app/restart` 停止并启动容器，但不拉取镜像。`/app/disable` 停止容器，并保留容器和应用数据。
 
-Set `auto-update=yes` on an app to check for a new image when the app starts after a reboot. The global `auto-update` setting in `/app/settings` provides the default for installed apps. When the image has not changed, RouterOS skips the import and starts the existing image.
+在应用上设置 `auto-update=yes`，使其在重启后启动时检查新镜像。`/app/settings` 中的全局 `auto-update` 设置提供已安装应用的默认值。当镜像未发生变化时，RouterOS 跳过导入并启动现有镜像。
 
-### Remove apps
+### 移除应用 {#remove-apps}
 
-`/app/cleanup` stops the app and removes its containers, data, and network configuration. The app entry remains, disabled. This operation cannot be undone:
+`/app/cleanup` 停止应用并删除其 Container、数据和网络配置。应用条目保留，但处于禁用状态。此操作无法撤销：
 
 ```text
 /app/cleanup <app>
 App data will be lost, continue? [y/N]:
 ```
 
-Use `/app/remove` to delete the app entry itself. Run cleanup first to remove the app data.
+使用 `/app/remove` 删除应用条目本身。先运行 cleanup 以删除应用数据。
 
 :::warning
-Cleanup permanently deletes application data, configuration, and state. Back up any data you need before you continue.
+Cleanup 会永久删除应用数据、配置和状态。继续操作前，请备份所需数据。
 :::
 
-### Network settings
+### 网络设置 {#network-settings}
 
-- `network` selects the app network. `internal` places the app behind NAT, `lan` attaches the VETH interface to the LAN bridge, and `default` uses the app's default network.
-- `network-pvid` sets the PVID of the app's bridge port. The default is `1`.
-- `network-outgoing-access=no` blocks outgoing connections from the app with a mangle drop rule. Please keep in mind this may interfere with your existing firewall.
-- `use-https` controls whether the app uses the HTTPS reverse proxy and cloud URL or plain HTTP with a port forwarded to the router IP.
+- `network` 选择应用网络。`internal` 将应用置于 NAT 之后，`lan` 将 VETH 接口连接到 LAN 网桥，`default` 使用应用的默认网络。
+- `network-pvid` 设置应用网桥端口的 PVID。默认值为 `1`。
+- `network-outgoing-access=no` 通过 Mangle drop 规则阻止应用的出站连接。注意，这可能干扰现有防火墙。
+- `use-https` 控制应用是使用 HTTPS 反向代理和云端 URL，还是使用普通 HTTP 并将端口转发到路由器 IP。
 
-## Custom apps
+## 自定义应用 {#custom-apps}
 
-Create a custom app when the catalog does not contain the service you need or when you need a different container configuration. Custom apps use the same compose YAML format as catalog apps and are marked with flag `c`. You can also publish custom apps in a custom app store.
+当目录中不包含所需服务，或需要不同的 Container 配置时，创建自定义应用。自定义应用使用与目录应用相同的 compose YAML 格式，并带有标志 `c`。还可以在自定义应用商店中发布自定义应用。
 
-### Create a blank app
+### 创建空白应用 {#create-a-blank-app}
 
-Create an app and assign it to the LAN network:
+创建应用并将其分配给 LAN 网络：
 
 ```routeros
 /app/add network=lan
 ```
 
-The app is created disabled with the name `app` and no service containers. Add the YAML configuration in the terminal:
+该应用创建时处于禁用状态，名称为 `app`，且不含服务 Container。在终端中添加 YAML 配置：
 
 ```routeros
 /app/edit app yaml
 ```
 
-Paste the YAML, press <kbd>Control</kbd>+<kbd>O</kbd> to save, and enable the app.
+粘贴 YAML，按 <kbd>Control</kbd>+<kbd>O</kbd> 保存，然后启用该应用。
 
-### Import a YAML file
+### 导入 YAML 文件 {#import-a-yaml-file}
 
-Save the compose file, upload it to the device, and use its contents as the app YAML:
+保存 compose 文件，将其上传到设备，并使用其内容作为应用 YAML：
 
 ```routeros
 /app/add yaml=[/file/get <filename> contents]
 ```
 
-The app is created disabled. Enable it after you check the imported configuration.
+应用创建后处于禁用状态。请在检查导入的配置后再启用它。
 
-### Add a custom app store
+### 添加自定义应用商店 {#add-a-custom-app-store}
 
-Set one or more app store URLs in `/app/settings`:
+在 `/app/settings` 中设置一个或多个应用商店 URL：
 
 ```routeros
 /app/settings/set app-store-urls="<url>"
 ```
 
-Each URL must return a YAML array in which every element is an app definition. Apps loaded from a custom store appear with flag `s`.
+每个 URL 都必须返回一个 YAML 数组，其中每个元素都是一个应用定义。从自定义存储加载的应用会带有标志 `s`。
 
-### Write YAML for a custom app
+### 为自定义应用编写 YAML {#write-yaml-for-a-custom-app}
 
-This example creates an iperf3 server from an openEuler image that already contains iperf3:
+此示例使用已包含 iperf3 的 openEuler 镜像创建 iperf3 服务器：
 
 ```yaml
 name: openeuler-iperf
@@ -188,9 +189,9 @@ services:
     command: /bin/sh -c "iperf3 -s"
 ```
 
-The image already contains `iperf3`, the ports are forwarded to the router IP, and `command` starts the server when the container starts.
+该镜像已包含 `iperf3`，端口会转发到路由器 IP，并且 `command` 会在 Container 启动时启动服务器。
 
-To install iperf3 at container startup, use a plain base image:
+要在 Container 启动时安装 iperf3，请使用纯基础镜像：
 
 ```yaml
 name: alpine-iperf
@@ -208,17 +209,17 @@ networks:
     external: true
 ```
 
-This example installs iperf3 and starts it at every container start. The container needs internet access to download the package. The `networks` section places the app directly on the LAN instead of forwarding ports.
+此示例会安装 iperf3，并在每次 Container 启动时启动它。Container 需要访问互联网才能下载软件包。`networks` 部分会把应用直接放在 LAN 上，而不是转发端口。
 
-To install a package only when it is missing, use a conditional command:
+仅在缺少软件包时安装软件包，请使用条件命令：
 
 ```yaml
 command: /bin/sh -c "if ! command -v iperf3 >/dev/null 2>&1; then apk add --no-cache iperf3; fi; exec iperf3 -s"
 ```
 
-### Map ports
+### 映射端口 {#map-ports}
 
-Use `<router-port>:<container-port>` or `<router-port>:<container-port>:<name>`:
+使用 `<router-port>:<container-port>` 或 `<router-port>:<container-port>:<name>`：
 
 ```yaml
 ports:
@@ -227,72 +228,72 @@ ports:
   - 6000:6000/udp:dns
 ```
 
-Ports are TCP unless you add `/udp`. The first TCP port becomes the web port if no port is named `web`. A port named `web` gets a reverse proxy entry and a UI URL. A `web` port with no listener inside the container keeps the app in `starting`, so name the ports explicitly.
+除非添加 `/udp`，否则端口均为 TCP。如果没有任何端口命名为 `web`，则第一个 TCP 端口会成为 Web 端口。命名为 `web` 的端口会获得反向代理条目和 UI URL。如果 `web` 端口在 Container 内没有监听器，应用会一直处于 `starting` 状态，因此请显式命名端口。
 
-### Set a URL path
+### 设置 URL 路径 {#set-a-url-path}
 
-Use `url-path` to append a path to the generated app URL:
+使用 `url-path` 在生成的应用 URL 后面追加路径：
 
 ```yaml
 url-path: /admin
 ```
 
-The UI URL then ends with `/admin`.
+UI URL 随后以 `/admin` 结尾。
 
 ## YAML reference
 
-A YAML document defines one app. The app-level section contains metadata, and the `services` section contains one or more container definitions.
+YAML 文档定义一个应用。应用级部分包含元数据，`services` 部分包含一个或多个 Container 定义。
 
 ### App-level fields
 
-| Field | Type | Description |
+| 字段 | 类型 | 描述 |
 | :-- | :-- | :-- |
-| `name` | *string* | Unique name of the app. |
-| `descr` | *string* | Description of the app. |
-| `page` | *string* | URL of the project page, shown as the `project-page` property. |
-| `category` | *string* | Classification group shown in the app list. |
-| `default-credentials` | *string* | Login credentials in `username:password` format. Informative only. |
-| `icon` | *string* | URL of an icon shown in WebFig. |
-| `url-path` | *string* | Path appended to the app URL, for example `/login` or `/web`. |
-| `auto-update` | *boolean* | Update the app when a new image is available. |
-| `supported-archs` | *list of strings* | Supported architectures: `arm`, `arm64`, `arm_v5`, and `x86`. The catalog uses this list to select apps for the device. |
-| `compatible-boards` | *list of strings* | Supported board names, for example `RDS2216`. The `*` wildcard is accepted. The catalog uses this list to select apps for the device. |
-| `services` | *map* | Container service definitions. At least one service is required. |
-| `volumes` | *map* | Named volume declarations used by the services. |
-| `secrets` | *map* | Secret names referenced with `[secret:name]` in `environment`. |
-| `configs` | *map* | Configuration file declarations mounted into the services. |
-| `networks` | *map* | Network declarations used by the services. |
+| `name` | *字符串* | 应用的唯一名称。 |
+| `descr` | *字符串* | 应用描述。 |
+| `page` | *字符串* | 项目页面的 URL，显示为 `project-page` 属性。 |
+| `category` | *字符串* | 应用列表中显示的分类组。 |
+| `default-credentials` | *字符串* | `username:password` 格式的登录凭据。仅供参考。 |
+| `icon` | *字符串* | WebFig 中显示的图标 URL。 |
+| `url-path` | *字符串* | 追加到应用 URL 的路径，例如 `/login` 或 `/web`。 |
+| `auto-update` | *布尔值* | 有新镜像可用时更新应用。 |
+| `supported-archs` | *字符串列表* | 支持的架构：`arm`、`arm64`、`arm_v5` 和 `x86`。应用目录使用此列表为设备选择应用。 |
+| `compatible-boards` | *字符串列表* | 支持的板卡名称，例如 `RDS2216`。接受 `*` 通配符。应用目录使用此列表为设备选择应用。 |
+| `services` | *映射* | Container 服务定义。至少需要一个服务。 |
+| `volumes` | *映射* | 服务使用的命名卷声明。 |
+| `secrets` | *映射* | 在 `environment` 中使用 `[secret:name]` 引用的密钥名称。 |
+| `configs` | *映射* | 挂载到服务中的配置文件声明。 |
+| `networks` | *映射* | 服务使用的网络声明。 |
 
-Custom apps remain visible even when their `supported-archs` value does not match the device.
+即使自定义应用的 `supported-archs` 值与设备不匹配，它仍会保持可见。
 
-### Service fields
+### 服务字段 {#service-fields}
 
-| Field | Type | Description |
+| 字段 | 类型 | 描述 |
 | :-- | :-- | :-- |
-| `image` | *string* | App image to use for the container. Required. |
-| `container_name` | *string* | Name used for the container in `/container`. |
-| `command` | *string* | Startup command executed inside the container. |
-| `entrypoint` | *string* | Executable used as the container entry point. |
-| `environment` | *list or map* | Environment variables passed to the container. |
-| `volumes` | *list* | Mount points attached to the container. |
-| `ports` | *list* | Port mappings from the router to the container. |
-| `expose` | *list* | Ports exposed to other containers without publishing them on the router. |
-| `restart` | *string* | Restart policy: `unless-stopped`, `always`, or `on-failure`. |
-| `depends_on` | *list* | Service names that must start before this service. |
-| `healthcheck` | *map* | Probe that checks whether the service is running. |
-| `shm_size` | *string* | Shared memory size, for example `512mb` or `1gb`. |
-| `stop_grace_period` | *string* or *int* | Timeout for graceful shutdown, for example `30s` or `0`. |
-| `devices` | *list* | Hardware devices passed through to the container. |
-| `user` | *string* | Linux user or UID the container runs as. |
-| `hostname` | *string* | Hostname set in the container. |
-| `security_opt` | *list* | Container security options. |
-| `build` | *map* | Build configuration for a locally built image. |
-| `secrets` | *list* | Secret names available to this service as files at `/run/secrets/<name>`. |
-| `configs` | *list* | Configuration files mounted into this service. |
+| `image` | *string* | 用于 Container 的 App 镜像。必填。 |
+| `container_name` | *string* | 在 `/container` 中用于 Container 的名称。 |
+| `command` | *string* | 在 Container 内执行的启动命令。 |
+| `entrypoint` | *string* | 用作 Container 入口点的可执行文件。 |
+| `environment` | *list 或 map* | 传递给 Container 的环境变量。 |
+| `volumes` | *list* | 挂载到 Container 的挂载点。 |
+| `ports` | *list* | 从路由器到 Container 的端口映射。 |
+| `expose` | *list* | 向其他 Container 暴露但不发布到路由器上的端口。 |
+| `restart` | *string* | 重启策略：`unless-stopped`、`always` 或 `on-failure`。 |
+| `depends_on` | *list* | 必须先于本服务启动的服务名称。 |
+| `healthcheck` | *map* | 检查服务是否正在运行的探测。 |
+| `shm_size` | *string* | 共享内存大小，例如 `512mb` 或 `1gb`。 |
+| `stop_grace_period` | *string* 或 *int* | 优雅关机的超时时间，例如 `30s` 或 `0`。 |
+| `devices` | *list* | 透传给 Container 的硬件设备。 |
+| `user` | *string* | Container 运行所使用的 Linux 用户或 UID。 |
+| `hostname` | *string* | 在 Container 中设置的主机名。 |
+| `security_opt` | *list* | Container 安全选项。 |
+| `build` | *map* | 用于本地构建镜像的构建配置。 |
+| `secrets` | *list* | 本服务可用的 secret 名称，以文件形式位于 `/run/secrets/<name>`。 |
+| `configs` | *list* | 挂载到本服务的配置文件。 |
 
 ### Healthcheck
 
-A health check probes the service and considers it healthy when the command exits with code 0. Use `CMD` with separate arguments for an executable:
+健康检查会探测服务，当命令以退出码 0 退出时，即视为服务健康。对于可执行文件，请使用 `CMD` 并分别提供各参数：
 
 ```yaml
 healthcheck:
@@ -303,7 +304,7 @@ healthcheck:
   timeout: 10s
 ```
 
-Use `CMD-SHELL` when the command contains shell syntax such as `||` or a pipeline:
+当命令包含 `||` 或管道等 shell 语法时，请使用 `CMD-SHELL`：
 
 ```yaml
 healthcheck:
@@ -314,26 +315,26 @@ healthcheck:
   timeout: 10s
 ```
 
-With `CMD`, each list element becomes one argument. A shell expression placed in a single `CMD` argument is passed as text and fails.
+`CMD` 中每个列表元素都会成为一个参数。放在单个 `CMD` 参数中的 shell 表达式会作为文本传递并失败。
 
-### Runtime placeholders
+### 运行时占位符 {#runtime-placeholders}
 
-Environment values and `default-credentials` can contain placeholders that RouterOS replaces when the app runs.
+环境值和 `default-credentials` 可以包含占位符，RouterOS 会在应用运行时替换这些占位符。
 
-| Placeholder | Description |
+| 占位符 | 说明 |
 | :-- | :-- |
-| `[accessIP]` | IP address or hostname used to access the app from outside. |
-| `[accessPort]` | Router port mapped to the app web interface. |
-| `[accessProto]` | Protocol used to access the app: `http` or `https`. |
-| `[containerIP]` | IP address assigned to the container. |
-| `[containerInterface]` | Name of the VETH interface inside the container. The name is limited to 15 characters. |
-| `[routerIP]` | IP address of the router from `/app/settings router-ip`. |
-| `[networkRouterIP]` | Router IP address on the app network. |
-| `[env:variable]` | Value of an environment variable of the app. |
-| `[env:service:variable]` | Value of an environment variable of the named service. |
-| `[secret:name]` | Value of the secret declared in the app-level `secrets` section. |
+| `[accessIP]` | 用于从外部访问应用的 IP 地址或主机名。 |
+| `[accessPort]` | 映射到应用 Web 接口的路由器端口。 |
+| `[accessProto]` | 用于访问应用的协议：`http` 或 `https`。 |
+| `[containerIP]` | 分配给 Container 的 IP 地址。 |
+| `[containerInterface]` | Container 内部 VETH 接口的名称。名称长度限制为 15 个字符。 |
+| `[routerIP]` | 来自 `/app/settings router-ip` 的路由器 IP 地址。 |
+| `[networkRouterIP]` | 路由器在应用网络上的 IP 地址。 |
+| `[env:variable]` | 应用的环境变量值。 |
+| `[env:service:variable]` | 指定服务的环境变量值。 |
+| `[secret:name]` | 在应用级 `secrets` 部分中声明的机密值。 |
 
-Example environment values:
+示例环境值：
 
 ```yaml
 environment:
@@ -343,7 +344,7 @@ environment:
 
 ### Volumes
 
-Add persistent data to a service:
+为服务添加持久化数据：
 
 ```yaml
 services:
@@ -354,11 +355,11 @@ services:
       - appdata/conf:/etc/app
 ```
 
-`data` is a named volume in the app storage. A path such as `appdata/conf` is a subdirectory of the app storage and is mounted at `/etc/app`.
+`data` 是应用存储中的命名卷。`appdata/conf` 等路径是应用存储的子目录，会挂载到 `/etc/app`。
 
 ### Secrets
 
-Declare secrets in the app-level `secrets` section and reference them with `[secret:name]`. RouterOS generates the value when the app runs:
+在应用级 `secrets` 段中声明密钥，并使用 `[secret:name]` 引用。RouterOS 会在应用运行时生成该值：
 
 ```yaml
 secrets:
@@ -375,7 +376,7 @@ services:
       ADMIN_PASSWORD: "[secret:admin_password]"
 ```
 
-To mount a secret as a file, list it under the service. The file is available at `/run/secrets/<name>`:
+要将密钥挂载为文件，请在服务下列出该密钥。该文件位于 `/run/secrets/<name>`：
 
 ```yaml
 services:
@@ -389,7 +390,7 @@ services:
 
 ### Configs
 
-Configs provide configuration files to containers as text. Declare the content in the app-level `configs` section and mount it into a service with `source`, `target`, and optional `mode`:
+配置以文本形式向 Container 提供配置文件。在应用级 `configs` 段中声明内容，并使用 `source`、`target` 以及可选的 `mode` 将其挂载到服务中：
 
 ```yaml
 configs:
@@ -406,11 +407,11 @@ services:
         mode: 0644
 ```
 
-`source` is the name of the app-level config declaration, `target` is the path inside the container, and `mode` is the file permission.
+`source` 是应用级配置声明的名称，`target` 是容器内的路径，`mode` 是文件权限。
 
 ### Networks
 
-By default, an app runs on an internal network behind NAT and services are reached through mapped ports. To place the app directly on a network, define the default network with an external network:
+默认情况下，应用运行在 NAT 后面的内部网络上，服务通过映射端口访问。要将应用直接放到网络上，请使用外部网络定义默认网络：
 
 ```yaml
 networks:
@@ -419,11 +420,11 @@ networks:
     external: true
 ```
 
-The app then attaches its VETH interface to the LAN bridge from `/app/settings`.
+随后，应用会将其 VETH 接口连接到 `/app/settings` 中的 LAN 网桥。
 
-### Custom app store
+### 自定义应用商店 {#custom-app-store}
 
-A custom app store is a YAML array in which every element is an app definition. The file must be reachable by the router:
+自定义应用商店是一个 YAML 数组，其中每个元素都是一个应用定义。该文件必须能被路由器访问：
 
 ```yaml
 - name: code-server
@@ -449,77 +450,77 @@ A custom app store is a YAML array in which every element is an app definition. 
         - 8443:8443:web
 ```
 
-Add more list items to publish more apps.
+添加更多列表项以发布更多应用。
 
-## App properties
+## 应用属性 {#app-properties}
 
-The app menu has the following properties. `/app/add` creates new apps disabled.
+应用菜单具有以下属性。`/app/add` 会创建默认处于禁用状态的新应用。
 
-| Property | Type | Default | Description |
+| 属性 | 类型 | 默认值 | 描述 |
 | :-- | :-- | :-- | :-- |
-| **auto-update** | *yes* &#124; *no* | *no* | Checks for a new image when the app starts after a reboot. |
-| **check-certificate** | *yes* &#124; *no* | *yes* | Verifies the registry certificate against the router certificate store. |
-| **container-command-lines** | *string* | *(empty)* | Container commands generated from the YAML. |
-| **devices** | *string* | *(empty)* | Additional hardware devices passed to the container. |
-| **disabled** | *yes* &#124; *no* | *yes* | Whether the app is disabled. New apps are created disabled. |
-| **environment** | *string* | *(empty)* | Environment variables in `service:key=value` form. |
-| **extra-mounts** | *string* | *(empty)* | Additional mount points attached to the container. |
-| **firewall-redirects** | *string* | *(empty)* | Port redirects in `router-port:container-port:protocol:name` form. |
-| **network** | *default* &#124; *lan* &#124; *internal* | *default* | Network used by the app. `default` uses the app's default network. |
-| **network-outgoing-access** | *yes* &#124; *no* | *yes* | Allows outgoing connections from the app. When set to `no`, RouterOS adds a mangle drop rule. |
-| **network-pvid** | *integer* | *1* | PVID of the app's bridge port. |
-| **required-hw-devices** | *string* | *(empty)* | Hardware devices that must be present for the app to start. |
-| **required-mounts** | *string* | *(empty)* | Mount directories required by the app. |
-| **use-https** | *yes* &#124; *no* | *yes* | Uses HTTPS and the reverse proxy for the app URL. |
-| **yaml** | *string* | *(empty)* | Compose YAML that defines the app. |
+| **auto-update** | *yes* &#124; *no* | *no* | 重启后应用启动时检查是否有新镜像。 |
+| **check-certificate** | *yes* &#124; *no* | *yes* | 根据路由器证书存储验证仓库证书。 |
+| **container-command-lines** | *string* | *（空）* | 根据 YAML 生成的 Container 命令。 |
+| **devices** | *string* | *（空）* | 传递给 Container 的附加硬件设备。 |
+| **disabled** | *yes* &#124; *no* | *yes* | 应用是否已禁用。新建的应用默认处于禁用状态。 |
+| **environment** | *string* | *（空）* | 格式为 `service:key=value` 的环境变量。 |
+| **extra-mounts** | *string* | *（空）* | 附加到 Container 的挂载点。 |
+| **firewall-redirects** | *string* | *（空）* | 格式为 `router-port:container-port:protocol:name` 的端口重定向。 |
+| **network** | *default* &#124; *lan* &#124; *internal* | *default* | 应用使用的网络。`default` 使用应用的默认网络。 |
+| **network-outgoing-access** | *yes* &#124; *no* | *yes* | 允许应用发起出站连接。设置为 `no` 时，RouterOS 会添加一条 Mangle 丢弃规则。 |
+| **network-pvid** | *integer* | *1* | 应用网桥端口的 PVID。 |
+| **required-hw-devices** | *string* | *（空）* | 应用启动时必须存在的硬件设备。 |
+| **required-mounts** | *string* | *（空）* | 应用所需的挂载目录。 |
+| **use-https** | *yes* &#124; *no* | *yes* | 为应用 URL 使用 HTTPS 和反向代理。 |
+| **yaml** | *string* | *（空）* | 定义应用的 Compose YAML。 |
 
 Read-only values:
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **app-size** | Size of the app image in MiB. |
-| **app-store-url** | URL of the custom app store the app came from. |
-| **data-size** | Size of the app data. |
-| **default-credentials** | Default login credentials from the YAML. |
-| **default-network** | Default network from the YAML. |
-| **description** | App description from the YAML. |
-| **interface** | VETH interface used by the app. |
-| **ip-address** | IP address assigned to the VETH interface. |
-| **memory-current** | Current memory use of the app. |
-| **name** | App name. |
-| **project-page** | Project page URL from the YAML. |
-| **status** | Current startup or error state. Empty while the app is running. |
-| **ui-url** | Generated URL for the app web interface. |
-| **variables-to-use-in-environment** | Placeholders and their current values. |
+| **app-size** | 应用镜像的大小，单位为 MiB。 |
+| **app-store-url** | 应用来源的自定义应用商店 URL。 |
+| **data-size** | 应用数据的大小。 |
+| **default-credentials** | YAML 中的默认登录凭据。 |
+| **default-network** | YAML 中的默认网络。 |
+| **description** | YAML 中的应用描述。 |
+| **interface** | 应用使用的 VETH 接口。 |
+| **ip-address** | 分配给 VETH 接口的 IP 地址。 |
+| **memory-current** | 应用的当前内存使用量。 |
+| **name** | 应用名称。 |
+| **project-page** | YAML 中的项目页面 URL。 |
+| **status** | 当前启动或错误状态。应用运行期间为空。 |
+| **ui-url** | 为应用 Web 界面生成的 URL。 |
+| **variables-to-use-in-environment** | 占位符及其当前值。 |
 
-The `/app/settings` parameters are documented in the CLI reference.
+`/app/settings` 参数在 CLI 参考中有说明。
 
-## Technical details
+## 技术细节 {#technical-details}
 
-An enabled app creates the following objects:
+已启用的应用会创建以下对象：
 
-- A VETH interface named `veth-app-<app>`.
-- A bridge port on the internal bridge or the LAN bridge.
-- For an internal network, the `internal` bridge, the `172.18.0.1/24` address, and a source NAT masquerade rule.
-- One destination NAT rule for each mapped port.
-- A reverse proxy rule for the `web` port when `use-https=yes`.
-- One container per service. The container of an app with one service is named `app-<app>`.
-- A swap file, `<disk>/swap` (about 1 GiB), added in `/disk` as a file disk with `swap=yes` when the first app is enabled.
+- 名为 `veth-app-<app>` 的 VETH 接口。
+- 内部网桥或 LAN 网桥上的网桥端口。
+- 对于内部网络，使用 `internal` 网桥、`172.18.0.1/24` 地址和一条源 NAT 伪装规则。
+- 为每个映射的端口创建一条目的 NAT 规则。
+- 当 `use-https=yes` 时，为 `web` 端口创建一条反向代理规则。
+- 每个服务一个容器。单服务应用的容器名为 `app-<app>`。
+- 启用第一个应用时，在 `/disk` 中添加一个交换文件 `<disk>/swap`（约 1 GiB），作为带有 `swap=yes` 的文件磁盘。
 
-Storage paths on the selected disk:
+所选磁盘上的存储路径：
 
-- `<disk>/apps/layers` holds shared image layers.
-- `<disk>/apps/<app>/<service>_root` holds the container root directory.
-- `<disk>/apps/<app>/<volume>` holds named volumes.
-- `<disk>/apps/<app>/secret-<name>` holds secret files.
-- `<disk>/apps/<app>/config-<name>` holds configuration files.
+- `<disk>/apps/layers` 存放共享镜像层。
+- `<disk>/apps/<app>/<service>_root` 存放容器根目录。
+- `<disk>/apps/<app>/<volume>` 存放命名卷。
+- `<disk>/apps/<app>/secret-<name>` 存放密钥文件。
+- `<disk>/apps/<app>/config-<name>` 存放配置文件。
 
-Set `router-ip` before enabling an app so that its generated URLs and environment values use the final address.
+启用应用前，请先设置 `router-ip`，以便生成的 URL 和环境值使用最终地址。
 
-## Related topics
+## 相关主题 {#related-topics}
 
-- [Container](/docs/containers) for manual container configuration.
-- [VETH](/docs/containers/veth) for virtual Ethernet interfaces.
-- [Reverse proxy](/docs/network-management/proxy/reverse-proxy#container-apps) for HTTPS app URLs.
-- [Certificates](/docs/authentication-authorization-accounting/certificates) for certificate management.
-- [List of available Apps](/docs/containers/apps/available-apps).
+- [Container](/docs/containers) 用于手动配置 Container。
+- [VETH](/docs/containers/veth) 用于虚拟以太网接口。
+- [反向代理](/docs/network-management/proxy/reverse-proxy#container-apps) 用于 HTTPS 应用 URL。
+- [证书](/docs/authentication-authorization-accounting/certificates) 用于证书管理。
+- [可用应用列表](/docs/containers/apps/available-apps)。

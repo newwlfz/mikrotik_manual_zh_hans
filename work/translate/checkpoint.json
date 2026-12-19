@@ -1,61 +1,66 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T031839Z-42d8d2",
- "started_at": "2026-12-19T03:18:39.291Z",
- "started_ms": 1797650319291,
+ "run_id": "20261219T034747Z-dea698",
+ "started_at": "2026-12-19T03:47:47.447Z",
+ "started_ms": 1797652067447,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797651819291,
- "deadline": "2026-12-19T03:43:39.291Z",
+ "deadline_ms": 1797653567447,
+ "deadline": "2026-12-19T04:12:47.447Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T03:42:43.152Z",
- "stopped_ms": 1797651763152,
- "elapsed_ms": 1443861,
- "headroom_ms": 56139,
+ "finished_at": "2026-12-19T04:11:55.819Z",
+ "stopped_ms": 1797653515819,
+ "elapsed_ms": 1448372,
+ "headroom_ms": 51628,
  "cursor": {
   "section": "docs",
-  "file_rel": "containers/apps.md",
-  "page_index": 21
+  "file_rel": "developer-guides/scripting.md",
+  "page_index": 26
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/user-manager/user/group.md",
-  "docs/cli-reference/user-manager/user/monitor.md",
-  "docs/cli-reference/user-manager/user-profile/activate-user-profile.md",
-  "docs/cli-reference/user-manager.md",
-  "docs/cli-reference/user.md",
-  "docs/cli-reference/zerotier/controller/member.md",
-  "docs/cli-reference/user-manager/user.md",
-  "docs/cli-reference/zerotier/interface.md",
-  "docs/cli-reference/zerotier/peer/hint.md",
-  "docs/cli-reference/zerotier/peer.md",
-  "docs/cli-reference/user-manager/user-profile.md",
-  "docs/cli-reference/zerotier.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference.md",
-  "docs/cli-reference/zerotier/controller.md",
-  "docs/containers/user-guides/claire-homeassistant.md",
   "docs/containers/apps/available-apps.md",
+  "docs/containers/user-guides/container-homeassistant.md",
   "docs/containers/user-guides/container-freeradius-server.md",
-  "docs/containers/apps.md"
+  "docs/containers/user-guides/container-haproxy.md",
+  "docs/containers/user-guides/container-postgres.md",
+  "docs/containers/apps.md",
+  "docs/containers/user-guides/container-matrix-synapse.md",
+  "docs/containers/veth.md",
+  "docs/containers/user-guides/container-mosquitto-mqtt-server.md",
+  "docs/developer-guides/api/python3-example.md",
+  "docs/containers/user-guides/container-rke2-kubernetes.md",
+  "docs/containers/user-guides/container-thingsboard-mqtt-http-server.md",
+  "docs/developer-guides/rest-api.md",
+  "docs/containers.md",
+  "docs/developer-guides/scripting/scripting-examples.md",
+  "docs/developer-guides/scripting/scripting-tips-and-tricks.md",
+  "docs/developer-guides.md",
+  "docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test.md",
+  "docs/developer-guides/api.md",
+  "docs/diagnostics-monitoring-and-troubleshooting/detect-internet.md",
+  "docs/developer-guides/scripting/console-inspect.md",
+  "docs/diagnostics-monitoring-and-troubleshooting/downgrading-routeros.md",
+  "docs/developer-guides/scripting.md"
  ],
- "completed_pages": 21,
+ "completed_pages": 26,
  "pending": {
-  "blocks": 27015,
-  "titles": 658,
+  "blocks": 25848,
+  "titles": 646,
   "labels": 3,
-  "descriptions": 352,
-  "pages": 782,
-  "units": 28028,
+  "descriptions": 332,
+  "pages": 763,
+  "units": 26829,
   "bySection": {
    "docs": {
-    "blocks": 13363,
-    "titles": 253,
+    "blocks": 12196,
+    "titles": 241,
     "sidebar_labels": 0,
-    "descriptions": 349
+    "descriptions": 329
    },
    "docs-7.25": {
     "blocks": 180,
@@ -105,7 +110,15 @@
    },
    {
     "section": "docs",
-    "path": "containers/apps/available-apps.md",
+    "path": "containers/user-guides/container-matrix-synapse.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "developer-guides/scripting/console-inspect.md",
     "blocks": 0,
     "title": true,
     "sidebar_label": false,
@@ -113,71 +126,7 @@
    },
    {
     "section": "docs",
-    "path": "containers/apps.md",
-    "blocks": 85,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-freeradius-server.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-haproxy.md",
-    "blocks": 39,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-homeassistant.md",
-    "blocks": 31,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-matrix-synapse.md",
-    "blocks": 52,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-mosquitto-mqtt-server.md",
-    "blocks": 55,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-postgres.md",
-    "blocks": 34,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-rke2-kubernetes.md",
-    "blocks": 68,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/container-thingsboard-mqtt-http-server.md",
+    "path": "developer-guides/scripting.md",
     "blocks": 73,
     "title": true,
     "sidebar_label": false,
@@ -185,104 +134,8 @@
    },
    {
     "section": "docs",
-    "path": "containers/veth.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers.md",
-    "blocks": 149,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/api/python3-example.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/api.md",
-    "blocks": 123,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/rest-api.md",
-    "blocks": 101,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/scripting/console-inspect.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/scripting/scripting-examples.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/scripting/scripting-tips-and-tricks.md",
-    "blocks": 67,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/scripting.md",
-    "blocks": 133,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/bandwidth-test.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/detect-internet.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "diagnostics-monitoring-and-troubleshooting/downgrading-routeros.md",
-    "blocks": 10,
+    "blocks": 5,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -6356,26 +6209,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1438,
-  "shard_entries": 35226,
-  "merged_entries": 34860
+  "shard_files": 1446,
+  "shard_entries": 36352,
+  "merged_entries": 35976
  },
  "counts": {
-  "translated": 282,
-  "llm_translated": 25,
-  "tm_reused": 257,
-  "titles": 4,
+  "translated": 1363,
+  "llm_translated": 611,
+  "tm_reused": 752,
+  "titles": 14,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T024939Z-954c87",
+  "run_id": "20261219T031839Z-42d8d2",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T02:49:39.662Z",
-  "finished_at": "2026-12-19T03:13:39.662Z",
+  "started_at": "2026-12-19T03:18:39.291Z",
+  "finished_at": "2026-12-19T03:42:43.152Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 523,
-  "tm_merged_entries": 34776
+  "translated": 282,
+  "tm_merged_entries": 34860
  }
 }
