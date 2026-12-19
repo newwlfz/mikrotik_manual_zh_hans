@@ -1,14 +1,14 @@
 ---
 sidebar_key: "storage/raid"
 title: "RAID"
-description: 'RAID technology in RouterOS enables data storage across multiple drives with improved performance and protection, supporting RAID levels 0,1,4,5,6, linear, and nested configurations. Includes configuration examples for RAID6 and nested RAID10, plus a health-check script.'
+description: "RouterOS 中的 RAID 技术可跨多个驱动器实现数据存储，同时提升性能与数据保护，支持 RAID 级别 0、1、4、5、6、linear 以及嵌套配置。文档包含 RAID6 和嵌套 RAID10 的配置示例，另附健康检查脚本。"
 tags:
   - 'raid'
   - 'storage'
   - 'configuration'
 source: https://manual.mikrotik.com/docs/storage/raid
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
+translated_at: "2026-12-19T10:43:40.281Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -173,11 +173,11 @@ set from=<raidcheck@domain.tld> port=587 server=smtp.domain.com tls=starttls
 
 ![Nested RAID diagram: RAID 1+0 combining mirroring and striping](/img/62c05c74537f6e74.webp)
 
-### Create a nested RAID 10 array
+### 创建嵌套 RAID 10 阵列 {#create-a-nested-raid-10-array}
 
-RAID 10 is a RAID 0 array made of RAID 1 arrays. This example uses four disks, `nvme1` to `nvme4`, in two mirrors.
+RAID 10 是由 RAID 1 阵列组成的 RAID 0 阵列。本示例使用四块磁盘 `nvme1` 至 `nvme4`，组成两个镜像。
 
-Create the RAID 0 array, and the two RAID 1 arrays as its members:
+创建 RAID 0 阵列，并创建两个 RAID 1 阵列作为其成员：
 
 ```routeros
 /disk/add type=raid slot=raid10 raid-type=0 raid-device-count=2
@@ -187,7 +187,7 @@ Create the RAID 0 array, and the two RAID 1 arrays as its members:
     raid-master=raid10 raid-role=1
 ```
 
-Add the disks to the mirrors:
+将磁盘添加到镜像中：
 
 ```routeros
 /disk/set nvme1 raid-master=mirror1 raid-role=0
@@ -196,13 +196,13 @@ Add the disks to the mirrors:
 /disk/set nvme4 raid-master=mirror2 raid-role=1
 ```
 
-Format the RAID 10 array:
+格式化 RAID 10 阵列：
 
 ```routeros
 /disk/format raid10 file-system=ext4
 ```
 
-The array has the size of two disks (`/disk/print detail where slot=raid10`):
+该阵列的大小等于两块磁盘（`/disk/print detail where slot=raid10`）：
 
 ```text
 6 BM type=raid slot="raid10" slot-default="" parent="" fs-label="raid10-fs"
@@ -217,4 +217,4 @@ The array has the size of two disks (`/disk/print detail where slot=raid10`):
      media-interface=none swap=no
 ```
 
-For more disks, add more mirrors to the RAID 0 array. Other nested RAID types are built in the same way.
+如需更多磁盘，请向 RAID 0 阵列添加更多镜像。其他嵌套 RAID 类型也以相同方式构建。

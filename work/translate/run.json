@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T10:15:07.100Z",
- "finished_at": "2026-12-19T10:41:40.894Z",
+ "started_at": "2026-12-19T10:43:41.371Z",
+ "finished_at": "2026-12-19T11:10:49.122Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 503,
- "translated_blocks": 169,
- "translated_titles": 7,
+ "translated": 777,
+ "translated_blocks": 137,
+ "translated_titles": 17,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 169,
- "tm_reused": 334,
- "pages": 20,
+ "llm_translated": 137,
+ "tm_reused": 640,
+ "pages": 31,
  "block_errors": [
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
@@ -41,15 +41,15 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4121,
+  "unchanged": 4133,
   "baselined": 0,
-  "created": 691,
+  "created": 679,
   "preserved": 0,
   "stale": 97,
-  "rebuilt": 0,
-  "blocked": 97,
+  "rebuilt": 2,
+  "blocked": 95,
   "dirty": true,
-  "tmHits": 0,
+  "tmHits": 2,
   "reusedOverlay": 0,
   "pendingBlocks": 0,
   "blocked_pages": [
@@ -66,8 +66,6 @@
    "docs/cli-reference/disk/btrfs/filesystem/remove-device.md",
    "docs/cli-reference/disk/btrfs/filesystem/scrub-start.md",
    "docs/cli-reference/disk/btrfs/filesystem.md",
-   "docs/cli-reference/disk/btrfs/subvolume.md",
-   "docs/cli-reference/disk/btrfs/transfer.md",
    "docs/cli-reference/disk/check.md",
    "docs/cli-reference/disk/nvme-discover.md",
    "docs/cli-reference/disk/raid-scrub.md",
@@ -153,18 +151,18 @@
   ]
  },
  "pending": {
-  "blocks": 18094,
-  "titles": 490,
+  "blocks": 17513,
+  "titles": 475,
   "labels": 2,
-  "descriptions": 131,
-  "pages": 552,
-  "units": 18717,
+  "descriptions": 107,
+  "pages": 528,
+  "units": 18097,
   "bySection": {
    "docs": {
-    "blocks": 4523,
-    "titles": 86,
+    "blocks": 3942,
+    "titles": 71,
     "sidebar_labels": 0,
-    "descriptions": 129
+    "descriptions": 105
    },
    "docs-7.25": {
     "blocks": 99,
@@ -214,14 +212,6 @@
    },
    {
     "section": "docs",
-    "path": "management-tools/cmr.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "management-tools/console.md",
     "blocks": 1,
     "title": false,
@@ -230,176 +220,8 @@
    },
    {
     "section": "docs",
-    "path": "storage/nvme-over-tcp.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/raid.md",
-    "blocks": 7,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/self-encrypting-drives.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/smb.md",
-    "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/sshfs.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/tmpfs.md",
-    "blocks": 37,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/clock.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/device-mode.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/e-mail.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/fetch.md",
-    "blocks": 40,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/files.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/identity.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/ip-packing.md",
-    "blocks": 17,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/neighbor-discovery.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/note.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/ntp.md",
-    "blocks": 30,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/partitions.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "system-information-and-utilities/precision-time-protocol.md",
-    "blocks": 81,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/scheduler.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/services.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/tftp.md",
-    "blocks": 35,
+    "blocks": 53,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -407,24 +229,8 @@
    {
     "section": "docs",
     "path": "system-information-and-utilities/ups.md",
-    "blocks": 40,
+    "blocks": 18,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities/wake-on-lan.md",
-    "blocks": 23,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "system-information-and-utilities.md",
-    "blocks": 1,
-    "title": true,
     "sidebar_label": false,
     "description": true
    },
@@ -4625,9 +4431,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 108820,
-  "completion": 43963,
-  "calls": 75
+  "prompt": 148145,
+  "completion": 96534,
+  "calls": 80
  },
  "model": "deepseek-v4.1-flash",
  "error": null

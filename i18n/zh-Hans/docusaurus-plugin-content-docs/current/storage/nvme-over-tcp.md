@@ -2,14 +2,14 @@
 sidebar_key: "storage/nvme-over-tcp"
 sidebar_position: 6
 title: "NVMe over TCP"
-description: 'NVMe over TCP enables network-attached NVMe storage access for both initiators and targets, with configurable IP addresses, ports, and host-based access control. Examples show mounting a disk from a RouterOS client to a server, including Linux client setup steps.'
+description: "NVMe over TCP 可为发起端和目标端提供网络附加 NVMe 存储访问，并支持可配置的 IP 地址、端口和基于主机的访问控制。示例演示如何从 RouterOS 客户端向服务器挂载磁盘，包括 Linux 客户端设置步骤。"
 tags:
   - 'nvme'
   - 'storage'
   - 'tcp'
 source: https://manual.mikrotik.com/docs/storage/nvme-over-tcp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
+translated_at: "2026-12-19T10:43:40.281Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -173,4 +173,4 @@ nvme disconnect -n nqn.2000-02.com.mikrotik:disk1
 /disk/set nvme-tcp1 nvme-tcp-host-name=backup-client
 ```
 
-A client with another host name cannot use the disk; its `state` shows `I/O error`. For authentication with a secret, see `nvme-tcp-server-password` and `nvme-tcp-server-secret` in the [`/disk`](/docs/cli-reference/disk) reference.
+使用其他主机名的客户端无法使用该磁盘；其 `state` 显示 `I/O error`。有关使用密钥进行身份验证的信息，请参阅 [`/disk`](/docs/cli-reference/disk) 参考中的 `nvme-tcp-server-password` 和 `nvme-tcp-server-secret`。

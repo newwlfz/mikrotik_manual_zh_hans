@@ -1,13 +1,13 @@
 ---
 sidebar_key: "management-tools/cmr"
 title: "CMR"
-description: 'CMR is the centralized monitoring platform for fleets of RouterOS devices. It allows for the fleet-wide updates, monitoring and alert management.'
+description: "CMR 是用于 RouterOS 设备群的集中监控平台。它支持对整个设备群进行更新、监控和告警管理。"
 tags:
   - 'cmr'
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/cmr
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
+translated_at: "2026-12-19T10:43:40.281Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -841,18 +841,18 @@ Flags: X - DISABLED
 移除或禁用规则会移除 CMR 管理的端口和 VLAN 条目。在规则之前已是网桥端口的端口，会恢复为其之前的端口配置。网桥及其余配置保持不变；当使用 `cmr-bridge` 的最后一条规则被移除时，`cmr-bridge` 也会被移除。
 
 :::warning
-Provisioning replaces the bridge port configuration of the selected ports with the VLAN settings of the rule, and on a device without an enabled bridge it moves them into the managed `cmr-bridge`. This can disconnect the port's current traffic and cut the device's management access if a management or uplink port is selected. The `port-labels` argument is required, so a rule always names the ports it changes, but a rule with no `labels` still applies those ports to all connected devices, including the CMR controller itself; applying such a rule can disconnect the whole fleet and the controller's own management access. Keep the device selection explicit too. Disabling or removing a rule restores the previous configuration, provided the device is still reachable from the controller; a rule that also configures the device's own uplink can cut that link, and the managed configuration is then kept until the CMR connection to the device is re-established, for example by re-enabling the CMR client.
+配置下发会使用规则的 VLAN 设置替换所选端口的网桥端口配置，并在未启用网桥的设备上将这些端口移入受管的 `cmr-bridge`。如果选中了管理端口或上行端口，此操作可能中断端口当前流量，并切断设备的管理访问。`port-labels` 参数是必需的，因此规则始终会指明其更改的端口；但没有 `labels` 的规则仍会将这些端口应用到所有已连接设备，包括 CMR 控制器本身。应用此类规则可能断开整个设备群以及控制器自身的管理访问。同时应显式指定设备选择。禁用或删除规则会恢复之前的配置，前提是设备仍可从控制器访问；如果规则还配置了设备自身的上行链路，则可能切断该链路，此时受管配置会一直保留，直到重新建立与设备的 CMR 连接（例如重新启用 CMR 客户端）。
 :::
 
-## Back up and replace the server
+## 备份并更换服务器 {#back-up-and-replace-the-server}
 
-Clients are paired with the CMR identity of the server, not with its address or hardware. This identity is the server's `local-id`. The server creates it when CMR is enabled and keeps it in its configuration. The `ids` value of a paired device ends with the first half of the server's `local-id`. A replacement server with the same `local-id` and the same device list takes over the paired clients, and no client needs to be paired again.
+客户端与服务器的 CMR 身份配对，而不是与其地址或硬件配对。该身份即服务器的 `local-id`。启用 CMR 时，服务器会创建该身份，并将其保留在配置中。已配对设备的 `ids` 值以服务器 `local-id` 的前半部分结尾。具有相同 `local-id` 和相同设备列表的替换服务器将接管已配对的客户端，无需重新配对任何客户端。
 
-A binary backup made with [`/system/backup`](/docs/getting-started/configuration-management/backup) does not keep `local-id` when it is restored on another device: the replacement server creates a new one, and its clients stay `paired,disconnected`. Save the CMR configuration with `export show-sensitive` instead. A plain `export` leaves out `local-id`. Keep the file as safely as other files that contain passwords.
+使用 [`/system/backup`](/docs/getting-started/configuration-management/backup) 创建的二进制备份在还原到另一台设备时不会保留 `local-id`：替换服务器会创建新的 `local-id`，其客户端将保持 `paired,disconnected`。请改用 `export show-sensitive` 保存 CMR 配置。普通 `export` 会省略 `local-id`。请像保护其他包含密码的文件一样妥善保管该文件。
 
-### Prepare for a replacement
+### 为更换做准备 {#prepare-for-a-replacement}
 
-A client tries the server addresses in its own `controller-addresses` and connects to an address that answers. To let the clients reach a replacement server at another address, add that address on every client in advance. The following command sets it from the server on all paired clients, here for a server at `192.168.88.1` and a spare server at another site with the address `10.0.0.2`:
+客户端会尝试其自身 `controller-addresses` 中的服务器地址，并连接到有响应的地址。要让客户端能够访问位于其他地址的替换服务器，请提前在每个客户端上添加该地址。以下命令从服务器上为所有已配对客户端设置该地址，此处服务器地址为 `192.168.88.1`，另一站点的备用服务器地址为 `10.0.0.2`：
 
 ```ros
 [admin@MikroTik] > /cmr/device/run-script [find where !controller] \
@@ -866,25 +866,25 @@ DEVICE                    STATUS
 Office-AP1@192.168.88.10  success
 ```
 
-Then save the CMR configuration to a file and copy the file off the server:
+然后将 CMR 配置保存到文件，并将该文件从服务器复制出来：
 
 ```ros
 [admin@MikroTik] > /cmr/export show-sensitive file=cmr-server
 ```
 
-The file contains the `/cmr` settings with `local-id`, the device list with the labels, and the other `/cmr` configuration, for example the alert rules. It holds the devices that were paired when it was made, so export it again after you pair new devices or change the CMR configuration.
+该文件包含带 `local-id` 的 `/cmr` 设置、带标签的设备列表以及其他 `/cmr` 配置，例如警报规则。它包含生成时已配对的设备，因此在配对新设备或更改 CMR 配置后，请重新导出。
 
-### Replace the server
+### 更换服务器 {#replace-the-server}
 
-1. On the replacement device, install the `cmr` package and configure the address that the clients know, for example `10.0.0.2`.
-2. Copy `cmr-server.rsc` to the replacement device and import it:
+1. 在替换设备上安装 `cmr` 软件包，并配置客户端已知的地址，例如 `10.0.0.2`。
+2. 将 `cmr-server.rsc` 复制到替换设备并导入：
 
    ```ros
    [admin@MikroTik] > /import file-name=cmr-server.rsc
    Script file loaded and executed successfully
    ```
 
-3. Check that the clients connect. They show the **C** flag, with their labels:
+3. 检查客户端是否连接。它们会显示 **C** 标志，并带有各自的标签：
 
    ```ros
    [admin@MikroTik] > /cmr/device/print
@@ -895,7 +895,7 @@ The file contains the `/cmr` settings with `local-id`, the device list with the 
    1 C Office-AP1  CHR    7.x      office  4m18s   10.0.0.10  stable   default
    ```
 
-   On a client, `/cmr/client/print` shows the replacement server:
+   在客户端上，`/cmr/client/print` 会显示替换服务器：
 
    ```ros
    [admin@Office-AP1] > /cmr/client/print
@@ -907,18 +907,18 @@ The file contains the `/cmr` settings with `local-id`, the device list with the 
        controller-address: 10.0.0.2
    ```
 
-### Replace the server without the saved local-id
+### 在没有保存 local-id 的情况下更换服务器 {#replace-the-server-without-the-saved-local-id}
 
-A server without the saved `local-id`, for example one restored from a binary backup on another device, has a new identity. Its clients stay `paired,disconnected`, and their old entries in `/cmr/device` are marked **I** (inactive). Each client must be paired again as a new device:
+没有保存 `local-id` 的服务器（例如从另一台设备的二进制备份恢复的服务器）具有新身份。其客户端会保持 `paired,disconnected`，并且它们在 `/cmr/device` 中的旧条目会被标记为 **I**（非活动）。每个客户端都必须作为新设备重新配对：
 
-1. On each client, remove the old pairing:
+1. 在每个客户端上，删除旧的配对：
 
    ```ros
    [admin@Office-AP1] > /cmr/client/forget
    ```
 
-2. On the server, pair the clients as described in the Pairing section, and set their labels again.
-3. Remove the old entries on the server:
+2. 在服务器上，按照“配对”一节所述配对客户端，并重新设置其标签。
+3. 在服务器上删除旧条目：
 
    ```ros
    [admin@MikroTik] > /cmr/device/remove [find where inactive]
