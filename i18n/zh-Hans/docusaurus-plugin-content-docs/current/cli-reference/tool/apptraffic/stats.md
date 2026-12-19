@@ -1,0 +1,43 @@
+---
+sidebar_key: "cli-reference/tool/apptraffic/stats"
+title: "stats"
+source: https://manual.mikrotik.com/docs/cli-reference/tool/apptraffic/stats
+captured_at: '2026-12-18T09:09:40.362Z'
+translated_at: "2026-12-19T00:22:12.669Z"
+translation_provider: "opencode-go"
+translation_model: "subq-savant-1.4-free"
+translation_source: "llm"
+---
+
+-----------
+
+请提供需要翻译的 RouterOS 文档内容，我会将其翻译为简体中文。
+
+<ArgTable c1="Read-only Argument" c2="Type" c3="Description">
+<ArgTableRow arg="application" typ="string"></ArgTableRow>
+<ArgTableRow arg="category" typ="string"></ArgTableRow>
+<ArgTableRow arg="bytes-out" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-out" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-in" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-in" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-out-minute" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-out-minute" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-in-minute" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-in-minute" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-out-ten-minute" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-out-ten-minute" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-in-ten-minute" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-in-ten-minute" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-out-hour" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-out-hour" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-in-hour" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-in-hour" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-out-day" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-out-day" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-in-day" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-in-day" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-out-week" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-out-week" typ="num"></ArgTableRow>
+<ArgTableRow arg="bytes-in-week" typ="num"></ArgTableRow>
+<ArgTableRow arg="percent-in-week" typ="num"></ArgTableRow>
+</ArgTable>

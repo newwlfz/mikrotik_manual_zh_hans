@@ -1,39 +1,54 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261218T232050Z-7ac4a3",
- "started_at": "2026-12-18T23:20:50.831Z",
- "started_ms": 1797636050831,
+ "run_id": "20261219T002213Z-303079",
+ "started_at": "2026-12-19T00:22:13.804Z",
+ "started_ms": 1797639733804,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797637550831,
- "deadline": "2026-12-18T23:45:50.831Z",
+ "deadline_ms": 1797641233804,
+ "deadline": "2026-12-19T00:47:13.804Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-18T23:44:50.830Z",
- "stopped_ms": 1797637490830,
- "elapsed_ms": 1439999,
- "headroom_ms": 60001,
+ "finished_at": "2026-12-19T00:46:18.971Z",
+ "stopped_ms": 1797641178971,
+ "elapsed_ms": 1445167,
+ "headroom_ms": 54833,
  "cursor": {
-  "section": "docs-7.25",
-  "file_rel": "wireless/abgn/wireless-troubleshooting.md",
-  "page_index": 2
+  "section": "docs",
+  "file_rel": "cli-reference/tool/apptraffic/stats/categories.md",
+  "page_index": 17
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-troubleshooting.md"
+  "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
+  "docs/cli-reference/task/terminate.md",
+  "docs/cli-reference/task.md",
+  "docs/cli-reference/compare-versions.md",
+  "docs/cli-reference/tool/apptraffic/stats/clear.md",
+  "docs/cli-reference/tool/bandwidth-server/session.md",
+  "docs/cli-reference/tool/bandwidth-server.md",
+  "docs/cli-reference/tool/bandwidth-test.md",
+  "docs/cli-reference/tool/calea.md",
+  "docs/cli-reference/tool/dns-update.md",
+  "docs/cli-reference/tool/e-mail/send.md",
+  "docs/cli-reference/tool/e-mail.md",
+  "docs/cli-reference/tool/fetch.md",
+  "docs/cli-reference/tool/apptraffic/stats.md",
+  "docs/cli-reference/tool/apptraffic.md",
+  "docs/cli-reference/tool/apptraffic/stats/categories.md"
  ],
- "completed_pages": 2,
+ "completed_pages": 17,
  "pending": {
-  "blocks": 27602,
+  "blocks": 27581,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 896,
-  "units": 28622,
+  "pages": 882,
+  "units": 28601,
   "bySection": {
    "docs": {
-    "blocks": 13623,
+    "blocks": 13602,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -80,118 +95,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/task/terminate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/task.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/apptraffic/stats/categories.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/apptraffic/stats/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/apptraffic/stats.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/apptraffic.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/bandwidth-server/session.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/bandwidth-server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/bandwidth-test.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/calea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/dns-update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/e-mail/send.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/e-mail.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/fetch.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -7249,26 +7152,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1405,
-  "shard_entries": 34648,
-  "merged_entries": 34287
+  "shard_files": 1410,
+  "shard_entries": 34669,
+  "merged_entries": 34308
  },
  "counts": {
-  "translated": 196,
-  "llm_translated": 0,
-  "tm_reused": 196,
+  "translated": 217,
+  "llm_translated": 4,
+  "tm_reused": 213,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T225022Z-b21483",
+  "run_id": "20261218T232050Z-7ac4a3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T22:50:22.904Z",
-  "finished_at": "2026-12-18T23:14:47.714Z",
+  "started_at": "2026-12-18T23:20:50.831Z",
+  "finished_at": "2026-12-18T23:44:50.830Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 214,
+  "translated": 196,
   "tm_merged_entries": 34287
  }
 }

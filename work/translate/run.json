@@ -1,20 +1,26 @@
 {
  "schema": 1,
- "started_at": "2026-12-18T23:20:50.831Z",
- "finished_at": "2026-12-18T23:46:25.438Z",
+ "started_at": "2026-12-19T00:22:13.804Z",
+ "finished_at": "2026-12-19T00:50:08.963Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 196,
- "translated_blocks": 0,
+ "translated": 217,
+ "translated_blocks": 4,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 196,
- "pages": 2,
- "block_errors": [],
+ "llm_translated": 4,
+ "tm_reused": 213,
+ "pages": 17,
+ "block_errors": [
+  {
+   "file": "docs/cli-reference/compare-versions.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "import CliCompare from '@site/src/components/CliCompare';"
+  }
+ ],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -138,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 27602,
+  "blocks": 27581,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 896,
-  "units": 28622,
+  "pages": 882,
+  "units": 28601,
   "bySection": {
    "docs": {
-    "blocks": 13623,
+    "blocks": 13602,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -193,118 +199,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/task/terminate.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/task.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/apptraffic/stats/categories.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/apptraffic/stats/clear.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/apptraffic/stats.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/apptraffic.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/bandwidth-server/session.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/bandwidth-server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/bandwidth-test.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/calea.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/dns-update.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/e-mail/send.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/e-mail.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/fetch.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -7362,9 +7256,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 13718,
-  "completion": 10579,
-  "calls": 3
+  "prompt": 8987,
+  "completion": 2468,
+  "calls": 8
  },
  "model": "subq-savant-1.4-free",
  "error": null
