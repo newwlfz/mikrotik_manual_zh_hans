@@ -3,7 +3,7 @@ title: "KNOT LR8 kit"
 slug: /knot-lr8-kit
 source: https://manual.mikrotik.com/hardware/knot-lr8-kit
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T18:59:40.157Z"
+translated_at: "2026-12-19T19:30:20.324Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -121,35 +121,35 @@ KNOT 的 Modbus 配置指南。
 
 默认情况下，KNOT 内置天线可供使用，但也可以改为连接外接天线，以增加蓝牙工作范围。这适用于 KNOT RB924i-2nD-BT5&BG77 设备。
 
-For the KNOT LR8 kit, KNOT LR8G kit, KNOT LR9 kit and KNOT LR9G kit, Bluetooth external antenna pigtail placeholder is **not available** (there is already an SMA slot in place that is used by the LoRa).
+对于 KNOT LR8 kit、KNOT LR8G kit、KNOT LR9 kit 和 KNOT LR9G kit，蓝牙外置天线转接线预留位置**不可用**（已有一个 SMA 插槽被 LoRa 占用）。
 
-To use an external antenna, you will need a U.FL (female) to SMA connector (pigtail) and a Bluetooth antenna (that can be attached to the SMA).
+要使用外置天线，需要一根 U.FL（female）转 SMA 连接线（pigtail）和一根蓝牙天线（可连接到 SMA）。
 
 ![KNOT LR8 kit with a Bluetooth antenna attached to the SMA connector, case shown transparent](/img/fdb0c8a7e4b9a21f.webp)
 
-- Unscrew the screw between two SMA slots for CAT-M/NB and GNSS and remove the case.
-- Connect U.FL (female) pigtail to the BT slot on the board (as shown in the picture above).
-- Drill the hole in the board's case in the specific spot (circular outline from the inside of the case) as per the picture, and attach SMA to the case (where the hole was drilled).
-- Connect Bluetooth antenna to the SMA slot.
-You will need to change the antenna that you wish to use (newly connected "external" or the build-in "internal") in the RouterOS settings (under IoT→ Bluetooth→Devices→double-click on the Bluetooth interface→ in the `Antenna` field):
+- 拧下 CAT-M/NB 与 GNSS 两个 SMA 插槽之间的螺丝，取下外壳。
+- 将 U.FL（female）pigtail 连接到主板上的 BT 插槽（如上图所示）。
+- 按图片在机壳的特定位置钻孔（机壳内侧有圆形轮廓标记），并将 SMA 安装到机壳上（即钻孔处）。
+- 将蓝牙天线连接到 SMA 插槽。
+你需要在 RouterOS 设置中更改要使用的天线（新连接的“外置”天线或内置的“内置”天线）（位于 IoT→ Bluetooth→Devices→双击蓝牙接口→ `Antenna` 字段）：
 
 ![WinBox Bluetooth device bt1 dialog with the Antenna set to external](/img/0b9b0fd9fbf0ff90.webp)
 
-U.FL to SMA pigtail and the external Bluetooth antenna are not provided with the package.
+包装中不附带 U.FL 转 SMA pigtail 和外置蓝牙天线。
 
 ## GPS and NB/CAT-M
 
-Attach your antennas to the SMA connectors:
+将天线连接到 SMA 连接器：
 
 ![KNOT LR8 kit SMA connectors labelled NB/CAT-M and GNSS](/img/fa4fa700c587500b.webp)
 
-BG77 supports NB and GNSS. For the KNOT, KNOT LR8 and KNOT LR9 kit, both (NB+GNSS) cannot be used together simultaneously.
+BG77 支持 NB 和 GNSS。对于 KNOT、KNOT LR8 和 KNOT LR9 套件，NB 和 GNSS 两者不能同时使用。
 
-An example of the configuration to automate the switch between the cellular and GNSS priority is shown below under the **Cellular and GNSS priority switch automation** section. Please also check the [WWAN and GNSS priority automatization](./docs/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/) guide.
+自动切换蜂窝和 GNSS 优先级的配置示例见下方**蜂窝和 GNSS 优先级切换自动化**部分。另请参阅 [WWAN 和 GNSS 优先级自动化](./docs/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/) 指南。
 
-External antennas must be connected to use the Narrow Band modem and GPS. Not provided with the package.
+使用窄带调制解调器和 GPS 时必须连接外置天线。包装中未随附。
 
-A port named "modem" is used for cellular connection (serial/PPP connection) and GNSS NMEA data:
+名为 “modem” 的端口用于蜂窝连接（串行/PPP 连接）和 GNSS NMEA 数据：
 
 ```ros
 /port print
@@ -160,21 +160,21 @@ Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 1   1-1.4   modem          5              115200
 ```
 
-Default modem port channel assignment:
+默认调制解调器端口通道分配：
 
-1 - GNSS NMEA output port;
+1 - GNSS NMEA 输出端口；
 
 2 - AT/modem port;
 
-4 - AUX AT/modem port - max bandwidth 115200bps, available only for KNOT LoRa kits and KNOT with an internal USB hub.
+4 - AUX AT/modem 端口 - 最大带宽 115200bps，仅适用于 KNOT LoRa 套件和配备内部 USB 集线器的 KNOT。
 
-### Cellular modem configuration
+### 蜂窝调制解调器配置 {#cellular-modem-configuration}
 
-Unlike LTE devices, the KNOT BG77 by default does not provide a direct IP modem interface (LTE interface), but provides AT/modem serial port which is used for serial/PPP connection.
+与 LTE 设备不同，KNOT BG77 默认不提供直接的 IP 调制解调器接口（LTE 接口），而是提供用于串口/PPP 连接的 AT/调制解调器串口。
 
-BG77 modem AT commands can be found in the [BG77 AT Commands Manual](https://mikrotik.com/product/knot#tab0).
+BG77 调制解调器 AT 命令可在 [BG77 AT Commands Manual](https://mikrotik.com/product/knot#tab0) 中找到。
 
-KNOT by default has a serial/PPP connection preset:
+KNOT 默认预设有串口/PPP 连接：
 
 ```ros
 /interface ppp-client print
@@ -185,43 +185,43 @@ Flags: X - disabled; R - running
       allow=pap,chap,mschap1,mschap2                     
 ```
 
-For more details on modem port configuration please see the KNOT port configuration/map above.
+有关调制解调器端口配置的更多详情，请参阅上文的 KNOT 端口配置/映射。
 
-For more details on serial/PPP connection please check the [PPP Client](./docs/mobile-networking/ppp/) documentation.
+有关 serial/PPP 连接的更多详情，请查看 [PPP 客户端](./docs/mobile-networking/ppp/) 文档。
 
 ### GNSS configuration
 
-You can find more information by checking the [GNSS configuration](./hardware/knot-lr8-kit/#gnss-configuration) guide.
+更多信息请参阅 [GNSS 配置](./hardware/knot-lr8-kit/#gnss-configuration) 指南。
 
-BG77 modem shares the same receiver for IoT cellular connectivity and GNSS signal reception. The preferred service can be prioritized by using the **modem-init** string (configured under `/interface ppp-client`) and GNSS service **init-string** (configured under `/system gps`).
+BG77 modem 共用同一个接收器来处理 IoT 蜂窝连接和 GNSS 信号接收。可以通过 **modem-init** 字符串（在 `/interface ppp-client` 下配置）和 GNSS 服务 **init-string**（在 `/system gps` 下配置）来设置优先使用的服务。
 
-AT commands are:
+AT 命令如下：
 
-AT+QGPSCFG="priority",0 → to prioritize GNSS;
-AT+QGPSCFG="priority",1 → to prioritize cellular IoT connectivity;
+AT+QGPSCFG="priority",0 → 优先使用 GNSS；
+AT+QGPSCFG="priority",1 → 优先使用蜂窝 IoT 连接；
 
-AT+QGPSEND → to stop GNSS reception;
-AT+QGPS=1 → to start GNSS reception.
+AT+QGPSEND → 停止 GNSS 接收；
+AT+QGPS=1 → 启动 GNSS 接收。
 
-Additionally, you can configure Supported GNSS Constellations with the help of the AT command:
+此外，还可以借助 AT 命令配置 Supported GNSS Constellations：
 
 AT+QGPSCFG="gnssconfig"[,&lt;GNSS_config>]
 
-,which takes effect only after the module is rebooted and where &lt;GNSS_config> represents the Constellations themselves (can be "1" to "5"):
+，该配置仅在模块重启后生效，其中 &lt;GNSS_config> 表示星座本身（可取 "1" 至 "5"）：
 
 - 1 → GPS + GLONASS
 - 2 → GPS + BeiDou
 - 3 → GPS + Galileo
 - 4 → GPS + QZSS
-- 5 → Variable - one of the options (1–4) is selected based on MCC of the camped network
+- 5 → 可变：根据驻留网络的 MCC 选择选项（1–4）之一
 
-### Cellular modem firmware upgrade
+### 蜂窝调制解调器固件升级 {#cellular-modem-firmware-upgrade}
 
-Please note that:
+请注意：
 
-- DFOTA firmware check/upgrade can be done using any internet connection (including wi-fi and ethernet uplinks). As a result, the modem firmware can be upgraded for devices where BG77 does not have cellular connectivity, eg when its used as a GPS receiver only.
-- Firmware upgrade is supported when BG77 modem serial/PPP interface is using the main AT/modem channel (data-channel=2).
-To check currently installed BG77 firmware version, specify "upgrade=no" parameter using the command:
+- DFOTA 固件检查和升级可使用任意互联网连接（包括 Wi-Fi 和以太网上行链路）。因此，对于 BG77 不具备蜂窝连接能力的设备（例如仅用作 GPS 接收器时），也可升级调制解调器固件。
+- 当 BG77 调制解调器的 serial/PPP 接口使用主 AT/modem 通道（data-channel=2）时，支持固件升级。
+要检查当前安装的 BG77 固件版本，请使用以下命令指定 “upgrade=no” 参数：
 
 ```ros
 /interface/ppp-client/firmware-upgrade ppp-out1 upgrade=no
@@ -229,43 +229,43 @@ To check currently installed BG77 firmware version, specify "upgrade=no" paramet
      latest: BG77LAR02A04_01.009.01.009              
 ```
 
-To update BG77 modem firmware, set the parameter "upgrade=yes":
+要更新 BG77 调制解调器固件，请将参数设置为 “upgrade=yes”：
 
 ```ros
 /interface/ppp-client/firmware-upgrade ppp-out1 upgrade=yes            
 ```
 
-### Cellular and GNSS priority switch automation
+### 蜂窝网络与 GNSS 优先级切换自动化 {#cellular-and-gnss-priority-switch-automation}
 
-Automation can be achieved using ppp profile **on-down** script, **idle-timeout** features and PPP interface **dial on demand** setting.
+可以使用 PPP profile 的 **on-down** 脚本、**idle-timeout** 功能以及 PPP 接口的 **dial on demand** 设置来实现自动化。
 
-When implemented, BG77 modem will use cellular data when there is internet traffic present (during this time GNSS coordinates are not received), and will automatically enable GPS reception when there is no internet traffic detected.
+启用后，BG77 调制解调器在有互联网流量时将使用蜂窝数据（在此期间不接收 GNSS 坐标），并在未检测到互联网流量时自动启用 GPS 接收。
 
-**Idle-timeout** parameter specifies the amount of time after which the link will be terminated if there is no activity present.
+**Idle-timeout** 参数指定链路在无活动时经过多长时间后被终止。
 
-**On-down** script field allows you to configure a script that will be run every time the PPP interface goes down (including after **idle-timeout** inactivity). The script will set modem's priority to GNSS reception.
+**On-down** 脚本字段允许配置一个脚本，每次 PPP 接口断开时都会运行该脚本（包括在 **idle-timeout** 无活动超时之后）。该脚本会将调制解调器的优先级设置为 GNSS 接收。
 
-**Dial-on-demand** will make sure that PPP interface tries to establish the connection only when there is outgoing traffic present (additionally, the modem will automatically set WWAN/cellular connection priority). This will make sure that after **idle-timeout** occurs, the connection is not automatically reestablished unless outgoing packets are detected.
+**Dial-on-demand** 可确保 PPP 接口仅在存在出站流量时才尝试建立连接（此外，调制解调器会自动设置 WWAN/蜂窝连接的优先级）。这可确保在 **idle-timeout** 发生后，除非检测到出站数据包，否则不会自动重新建立连接。
 
-By combining the three features, you can achieve the scenario, where:
+通过组合这三个功能，可以实现以下场景：
 
-- If you have outgoing traffic, PPP interface is going to be up (because of the **dial on demand**) and the priority will be set to the cellular connection. PPP interface's modem initialization AT command (that is configured under PPP interface's `modem-init="AT+QGPSCFG=\"priority\",1"` setting) for WWAN priority is sent. During this time, GPS coordinates will not be received.
-- If no traffic is detected after **idle-timeout** inactivity window, the PPP interface will go down and, because of the **dial on demand** setting, it will not establish the connection until outgoing packets are detected. This is where **on-down** script is run that switches WWAN priority to GNSS priority.
-In order to implement it, simply add a new PPP profile:
+- 如果有出站流量，PPP 接口将处于 up 状态（由于 **dial on demand**），优先级将设置为蜂窝连接。将发送用于 WWAN 优先级的 PPP 接口调制解调器初始化 AT 命令（该命令在 PPP 接口的 `modem-init="AT+QGPSCFG=\"priority\",1"` 设置下配置）。在此期间，不会接收 GPS 坐标。
+- 如果在 **idle-timeout** 非活动窗口后未检测到流量，PPP 接口将进入 down 状态，并且由于 **dial on demand** 设置，在检测到出站数据包之前不会建立连接。此时会运行 **on-down** 脚本，将 WWAN 优先级切换为 GNSS 优先级。
+要实现这一点，只需添加一个新的 PPP 配置文件：
 
 ```ros
 /ppp profile add idle-timeout=30s name=BG77 on-down="/interface ppp-client at-chat [find where modem-init=\"AT+QGPSCFG=\\\"priority\\\",1\"] input=\"AT+QGPSCFG=\\\"priority\\\",0\""
 ```
 
-The example above, creates a new profile with the name "BG77", sets **idle-timeout** to 30 seconds, and enables the **on-down** script that will send GNSS priority AT command.
+上述示例创建了一个名为“BG77”的新配置文件，将 **idle-timeout** 设置为 30 秒，并启用 **on-down** 脚本，该脚本将发送 GNSS 优先级 AT 命令。
 
-After that, make sure to apply this newly created profile onto the PPP interface:
+之后，请确保将此新建的配置文件应用到 PPP 接口：
 
 ```ros
 /interface ppp-client set [find] profile=BG77
 ```
 
-And confirm that it was applied (`profile=BG77`):
+并确认已应用（`profile=BG77`）：
 
 ```ros
 /interface ppp-client print
@@ -277,157 +277,157 @@ default-route-distance=1 use-peer-dns=yes keepalive-timeout=30 allow=pap,chap,ms
 
 ```
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-The reset button has three functions:
+`reset` 按钮有三种功能：
 
-- Hold this button during boot time until the green LED light starts flashing, release the button to reset RouterOS configuration.
-- Keep holding the reset button until the LED turns solid, then release it to enable CAP mode. The device will then start searching for a CAPsMAN server.
-- To reinstall RouterOS using the [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
-  - **Regular Booter:** To enter etherboot mode, press the **Reset** button after powering on the device and waiting 1–2 seconds.
-  - **Backup Booter:** Power off the device. Press and hold the **Reset** button, then power on the device. Wait for the **LED** sequence (blinking → steady → off), then release the button. The device will boot into **BOOTP** mode, ready for RouterOS reinstallation via Netinstall. Depending on the model, this may be indicated by the **USR, USER, System**, or **ACT** LED, or by the SFP port LED.
+- 在启动期间按住此按钮，直到绿色 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
+- 要使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 工具重新安装 RouterOS，请使设备进入 BOOTP 模式。有两种 Booter 选项可用：**Regular Booter** 和 **Backup Booter**。建议验证这两个选项，以防其中一个无法使用。
+  - **Regular Booter：**要进入 etherboot 模式，请在设备上电并等待 1–2 秒后按 **Reset** 按钮。
+  - **Backup Booter：**关闭设备电源。按住 **Reset** 按钮，然后给设备上电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，准备好通过 Netinstall 重新安装 RouterOS。根据型号，这可能会由 **USR、USER、System** 或 **ACT** LED 指示，或者由 SFP 端口 LED 指示。
 
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## GPIO pinout
 
-GPIO pins are located on the board under the case as shown in the picture:
+GPIO 引脚位于外壳下方的板卡上，如图所示：
 
 ![KNOT LR8 kit GPIO header on the board with pins 2 to 6 labelled, and the SMA connector detail](/img/aa56f6a091950f7a.webp)
 
-ADC input/analog input (pin2 or pin3):
+ADC 输入/模拟输入（pin2 或 pin3）：
 
 ![Wiring diagram of the analog input on pin2 or pin3 connected to an accumulator battery](/img/0201b8beb9b054ef.webp)
 
-**Note:** *Analog input voltage is 0-60 V. Theoretical resolution is 4 mV (14bit ADC). Analog input impedance is approximately 72K Ohm.*
+**注意：** *模拟输入电压为 0-60 V。理论分辨率为 4 mV（14bit ADC）。模拟输入阻抗约为 72K Ohm。*
 
-Connected relays (pin4 or pin6):
+连接的继电器（pin4 或 pin6）：
 
 ![Wiring diagram of the open drain output on pin6 or pin4 switching a relay from a DC source](/img/4b8f177a2150596d.webp)
 
-*note: The maximum power dissipation (for digital output open drain transistor) is 0.48 W.It is recommended not to exceed 24V or 0.5A during continuous operation. Absolute maximum drain-source voltage is 30V , and the maximum amperage is 2.8A .*
+*注意：最大功耗（对于数字输出开漏晶体管）为 0.48 W。建议连续运行期间不要超过 24V 或 0.5A。绝对最大漏源电压为 30V，最大电流为 2.8A。*
 
 ![Safe operating area graph of drain current against drain-source voltage for 1 ms to DC pulses at 25 C](/img/4c01507e5fd17337.webp)
 
-*GPIO output has an open drain configuration. **Logical state "0"** (open transistor state) sets the output transistor in a low resistance state and the output is ~0V. **Logical state "1"** (closed transistor state) sets the output transistor in a high resistance state and the output voltage depends on the external circuit.*
+GPIO 输出采用开漏配置。**逻辑状态“0”**（晶体管导通状态）使输出晶体管处于低阻态，输出约为 0 V。**逻辑状态“1”**（晶体管截止状态）使输出晶体管处于高阻态，输出电压取决于外部电路。
 
-Tamper switch (pin5):
+防拆开关（引脚 5）：
 
 ![Wiring diagram of the tamper switch connected to digital input Pin5 and GND](/img/597abb74d2c7dc9c.webp)
 
-**Note:** *Digital input voltage is 0-2.5 V max.*
+**注意：** *数字输入电压最大为 0-2.5 V。*
 
-*Without PCB pull-up resistor:*
+*无 PCB 上拉电阻：*
 
-- *to receive a logical "0" on the pin, the voltage should be between 0-1.47 V;*
-- *to receive a logical "1" on the pin, the voltage should be between 1.48-2.5 V.*
-*With PCB pull-up resistor:*
+- *要在引脚上接收到逻辑“0”，电压应在 0-1.47 V 之间；*
+- *要在引脚上接收到逻辑“1”，电压应在 1.48-2.5 V 之间。*
+*使用 PCB 上拉电阻时：*
 
-- *to receive a logical "0" on the pin, the voltage should be between 0-1.34 V;*
-- *to receive a logical "1" on the pin, the voltage should be between 1.35-2.5 V.*
-*Newer routerboards will have a pull-up resistor on the PCB (on the board) - 10k ohm. Older boards (the first released batch) may need an external pull-up resistor.*
+- *要在引脚上接收到逻辑“0”，电压应在 0-1.34 V 之间；*
+- *要在引脚上接收到逻辑“1”，电压应在 1.35-2.5 V 之间。*
+*较新的 RouterBOARD 板卡会在 PCB（板上）带有 10k ohm 上拉电阻。较旧的板卡（首批发布批次）可能需要外部上拉电阻。*
 
-## Accessories
+## 配件 {#accessories}
 
-The package includes the following accessories that come with the device:
+包装中包含设备随附的以下配件：
 
-- ADAPT1_ EU/US Switching Power Supply 24V, 1.2A, 28.8W, 86.8%, VI.
-- CAB1_ USB A Female to Micro B cable.
-- SET1_ K-47 wall mount set, two screws, and dowels.
-- SET2_ K-74 Din rail mount set.
-- Modbus connector, A+, B-.
+- ADAPT1_ EU/US 开关电源 24V、1.2A、28.8W、86.8%、VI。
+- CAB1_ USB A 母头转 Micro B 线缆。
+- SET1_ K-47 壁挂安装套件，两颗螺丝和膨胀胶塞。
+- SET2_ K-74 DIN 导轨安装套件。
+- Modbus 连接器，A+、B-。
 
-HGO-LTE-W antenna can be purchased separately.
+HGO-LTE-W 天线可单独购买。
 
 ![HGO-LTE-W white LTE antenna](/img/90314e3eea2eb9bb.webp)
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## Configuration
+## 配置 {#configuration}
 
-RouterOS includes many configuration options in addition to what is described in this document. We suggest starting here to get yourself accustomed to the possibilities: https://mt.lv/help. In case an IP connection is not available, the WinBox tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the internet port by default).
-For recovery purposes, it is possible to boot the device from the network, see [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) documentation.
+RouterOS 除了本文档所述内容之外，还包含许多配置选项。建议从这里开始熟悉各项功能：https://mt.lv/help。如果无法建立 IP 连接，可以使用 WinBox 工具（https://mt.lv/winbox），从 LAN 侧通过设备的 MAC 地址进行连接（默认情况下，来自 internet 端口的所有访问均被阻止）。
+出于恢复目的，可以从网络引导设备，详情请参阅 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 文档。
 
-**Note:** Make sure that the **iot** package is installed beforehand.
+**注意：** 确保事先已安装 **iot** 软件包。
 
-If you have LR8 or LR9 KNOT variant, and you are interested in using LoRa protocol, click on our LoRa guide.
+如果您使用的是 LR8 或 LR9 KNOT 版本，并且希望使用 LoRa 协议，请点击我们的 LoRa 指南。
 
-To check other IoT features, visit IoT page.
+要检查其他 IoT 功能，请访问 IoT 页面。
 
-## Overview
+## 概述 {#overview}
 
-Protocols such as MQTT and HTTP are widely used to push data within M2M networks. M2M topologies can use different technologies, such as Wi-Fi or Bluetooth to send data within networks.
+MQTT 和 HTTP 等协议被广泛用于在 M2M 网络内推送数据。M2M 拓扑可以使用不同的技术，例如 Wi-Fi 或 Bluetooth，在网络内发送数据。
 
-KNOT is a new addition to one of our IoT solutions. KNOT acts as an IoT gateway (that uses Narrow Band and CAT-M technology) and uses Bluetooth to scan broadcasted information. With the Bluetooth interface, you can use the KNOT for asset tracking and telemetry based on Bluetooth advertisement packets. KNOT supports any BLE tag that sends advertisement data. iBeacon, Eddystone, or any other format. It has powerful filters for forwarding only relevant packets and ignoring others. After the gateway processes the data that it receives, it can use an ISP connection to publish the data further to any subscriber or server that is configured accordingly.
+KNOT 是 MikroTik IoT 解决方案家族中的一个新成员。KNOT 充当 IoT 网关（使用窄带和 CAT-M 技术），并使用 Bluetooth 扫描广播信息。借助 Bluetooth 接口，可以将 KNOT 用于基于 Bluetooth 广播数据包的资产跟踪和遥测。KNOT 支持任何发送广播数据的 BLE 标签，包括 iBeacon、Eddystone 或任何其他格式。它具备强大的过滤功能，可以仅转发相关数据包并忽略其他数据包。网关处理完接收到的数据后，可以使用 ISP 连接将数据进一步发布到任何相应配置的订阅者或服务器。
 
-All you need to do is to configure a script. The script can filter broadcasted information and push it to the internet.
+只需配置一个脚本即可。该脚本可以过滤广播信息并将其推送到互联网。
 
-This article explains how to configure KNOT to publish data using MQTT or http protocols.
+本文介绍如何配置 KNOT 以使用 MQTT 或 HTTP 协议发布数据。
 
-External antennas must be connected to use the Narrow Band modem and GPS. Not provided with the package.
+外部天线必须连接后才能使用 Narrow Band 调制解调器和 GPS。包装中不随附。
 
-## Reports
+## 报告 {#reports}
 
-Navigate to `IoT` > `Bluetooth`.
+导航到 `IoT` > `Bluetooth`。
 
-You can find all broadcasting devices in the `Advertising reports` tab.
+可在 `Advertising reports` 选项卡中查看所有广播设备。
 
 ![WinBox Bluetooth Advertising reports tab listing received advertisements](/img/4ee647301a86eb0c.webp)
 
-In this menu, you can set up a filter by pressing the `Filter` icon. For example, knowing the MAC address of the device, you can set up a filter to only show specific reports.
+在此菜单中，可以按 `Filter` 图标设置过滤器。例如，已知设备的 MAC 地址时，可以设置过滤器，使其仅显示特定报告。
 
 ![WinBox Bluetooth Advertising reports tab with a filter applied](/img/bf2032dfd2080349.webp)
 
-You can add more filter options using `+` icon.
+可以使用 `+` 图标添加更多过滤选项。
 
-You can remove filter options using `-` icon.
+可以使用 `-` 图标移除过滤选项。
 
-## MQTT Broker configuration
+## MQTT Broker 配置 {#mqtt-broker-configuration}
 
-Navigate to `IoT` > `MQTT`.
+导航到 `IoT` > `MQTT`。
 
-You can add a new broker via `+` button.
+单击 `+` 按钮可添加新的 broker。
 
 ![WinBox MQTT window with the New Broker dialog open and empty fields](/img/1a3a89d9fc694e82.webp)
 
-| Properties | Description |
+| 属性 | 描述 |
 | --- | --- |
-| Name | Identification. Brokers name. |
-| Address | IP address or FQDN name of the MQTT broker without ssl:// or tcp:// prefix. |
-| Port | Network port of the broker. Usually, 1883 or 8883 (for SSL). |
-| SSL | Enable/Disable Secure Socket Layer. If the server uses a self-signed certificate or certificate signed by a non-trusted CA, you have to upload the server's certificates &lt;crt> file to RouterOS. Upload .cer file to the `Files` menu and import the file to certificates in the System>Certificates tab. |
-| Username | Username for MQTT broker. |
-| Password | Password for MQTT broker. |
-| Client Id | A unique ID used for the connection. The broker uses this ID to identify the client. |
-| Certificate | Chose a certificate if required for the two-way authentication. |
+| 名称 | 标识。broker 的名称。 |
+| 地址 | MQTT broker 的 IP 地址或 FQDN 名称，不含 ssl:// 或 tcp:// 前缀。 |
+| 端口 | broker 的网络端口。通常为 1883 或 8883（用于 SSL）。 |
+| SSL | 启用/禁用安全套接字层（SSL）。如果服务器使用自签名证书或由不受信任的 CA 签发的证书，必须将服务器的证书 &lt;crt> 文件上传到 RouterOS。将 .cer 文件上传到 `Files` 菜单，并在 System>Certificates 选项卡中将该文件导入证书。 |
+| 用户名 | MQTT broker 的用户名。 |
+| 密码 | MQTT broker 的密码。 |
+| 客户端 ID | 用于连接的唯一 ID。broker 使用该 ID 识别客户端。 |
+| 证书 | 如果双向认证需要，选择证书。 |
 
-**Note:** You do not have to specify servers certificate (.cer file) in the MQTT broker settings. The `Certificate` field is used for the client's certificate.
+**注意：** 无需在 MQTT broker 设置中指定服务器证书（.cer 文件）。`Certificate` 字段用于客户端证书。
 
-**Note:** `Name`, `Address`, and `Port` field configuration is required. Other parameters can be optional or required - depends on how the server/broker is set up.
+**注意：** `Name`、`Address` 和 `Port` 字段为必填配置。其他参数可填可不填，具体取决于服务器/代理服务的设置方式。
 
-## Publish
+## 发布 {#publish}
 
-After you create a broker, click the `Publish` button. This box allows you to choose a broker and specify message information.
+创建代理后，点击 `Publish` 按钮。此对话框用于选择代理并指定消息信息。
 
 ![WinBox MQTT window listing brokers, with the Publish dialog open](/img/d3b62757ecbe08c5.webp)
 
-Select an already configured broker in the `Broker` field (scroll-down menu).
+在 `Broker` 字段（下拉菜单）中选择已配置的代理。
 
-You can then specify the `Topic` (a string used by a broker to filter messages), `Message` (the message itself), `QoS` (indicates Quality of Service level for the message), and `Retain` (whether to retain the message or discard it) parameters.
+随后，你可以指定 `Topic`（供代理用于筛选消息的字符串）、`Message`（消息本身）、`QoS`（表示消息的服务质量等级）和 `Retain`（是保留消息还是丢弃消息）参数。
 
-**Note:** `Broker` and `Topic` field configuration is required. `Message`, `QoS`, and `Retain` can be optional or required - depends on how the server/broker is set up.
+**注意：** `Broker` 和 `Topic` 字段为必填项。`Message`、`QoS` 和 `Retain` 可以是可选的或必填的，具体取决于服务器/代理的设置方式。
 
-## MQTT with script scenario
+## 使用脚本的 MQTT 场景 {#mqtt-with-script-scenario}
 
-MQTT broker can be configured with scripts.
+MQTT 代理可以通过脚本进行配置。
 
-Create a new script, use the template as a reference, change the parameters accordingly and run the script.
+创建新脚本，以模板为参考，相应更改参数并运行脚本。
 
-Every line that begins with a symbol "**#**" is instructional and it describes the parameter that is going to be configured below the line. Change the parameters within quotation marks "" that would apply to your specific case.
+以符号 “**#**” 开头的每一行均为说明行，用于描述将在该行下方配置的参数。请更改引号 “” 内的参数，使其适用于您的具体情况。
 
-Script example:
+脚本示例：
 
 ```ros
 ## Required packages: iot
@@ -570,17 +570,17 @@ Script example:
 :put ("[*] Done")
 ```
 
-To run this script, the Broker should be pre-configured:
+运行此脚本前，应预先配置 Broker：
 
 ![WinBox Broker Demo Device dialog with the address demo.thingsboard.io, port 1883](/img/ce0edf2496617c43.webp)
 
-For example, thingsboard only requires settings that are shown in the screenshot above. When you successfully configure the broker, the only thing that needs to be changed in the script is:
+例如，thingsboard 只需配置上方截图中显示的设置。成功配置 broker 后，脚本中唯一需要更改的是：
 
 ```ros
 :local broker "Demo Device"
 ```
 
-line, where you should specify the broker's name within the quotation marks "".
+行，应在此处在引号 “” 内指定 broker 的名称。
 
 Another line that should be taken into account is:
 
@@ -588,27 +588,27 @@ Another line that should be taken into account is:
 :local topic "v1/devices/me/telemetry"
 ```
 
-, where you should specify the topic.
+，其中应指定主题。
 
-The rest of the script configuration depends on the overall requirements. The script explains which exact parameters are configured to be published.
+脚本配置的其余部分取决于整体需求。脚本中说明了配置为发布的具体参数。
 
-Navigate to `System` > `Scripts` and add a new script there (name it, for example, script1).
+导航到 `System` > `Scripts`，并在其中添加新脚本（例如将其命名为 script1）。
 
-To run the script, you can use the command line:
+要运行脚本，可以使用命令行：
 
 `/system script run script1`
 
-## HTTP fetch with script scenario
+## 使用脚本场景进行 HTTP Fetch {#http-fetch-with-script-scenario}
 
-Another way to publish data is to use HTTP (instead of MQTT). This can be achieved using fetch tool.
+发布数据的另一种方式是使用 HTTP（而不是 MQTT）。这可以通过 fetch 工具实现。
 
-The same principles apply:
+适用相同的原则：
 
-Create a new script, use the template as a reference, change the parameters accordingly and run the script.
+创建新脚本，以模板为参考，相应地更改参数并运行脚本。
 
-Every line that begins with a symbol "**#**" is instructional and it describes the parameter that is going to be configured below the line. Change the parameters within quotation marks "" that would apply to your specific case.
+以符号“**#**”开头的每一行都是说明性的，用于描述将在该行下方配置的参数。请修改引号“”内适用于你具体情况的参数。
 
-Script example:
+脚本示例：
 
 ```ros
 ## Required packages: iot
@@ -742,35 +742,35 @@ Script example:
 :put ("[*] Done")
 ```
 
-Change the URL accordingly (depends on the server configuration).
+相应地修改 URL（取决于服务器配置）。
 
 ```ros
 /tool fetch http-method=post http-header-field="Content-Type:application/json" http-data=$message url="https://demo.thingsboard.io/api/v1/Q99YlBqv59NdzOel6tyP/telemetry"
 ```
 
-Navigate to `System` > `Scripts` and add a new script there (name it, for example, script1).
+导航到 `System` > `Scripts`，并在该处添加一个新脚本（例如将其命名为 script1）。
 
-To run the script, you can use the command line:
+要运行脚本，可以使用命令行：
 
 `/system script run script1`
 
-## MikroTik mobile app
+## MikroTik 移动应用 {#mikrotik-mobile-app}
 
-Use the MikroTik smartphone app to configure your router in the field, or to apply the most basic initial settings for your MikroTik home access point.
+使用 MikroTik 智能手机应用可在现场配置路由器，或为您的 MikroTik 家庭接入点应用最基本的初始设置。
 
 ![QR code for the MikroTik mobile app](/img/9bcba09a7b6a0d53.webp)
 
-- Scan QR code and choose your preferred OS.
-- Install and open the application.
-- By default, the IP address and user name will be already entered.
-- Click Connect to establish a connection to your device through a wireless network.
-- Choose Quick setup and the application will guide you through all basic configuration settings in a couple of easy steps.
-- An advanced menu is available to fully configure all necessary settings.
+- 扫描二维码并选择所需操作系统。
+- 安装并打开应用程序。
+- 默认情况下，IP 地址和用户名已预先填入。
+- 点击 Connect，通过无线网络与设备建立连接。
+- 选择 Quick setup，应用程序将通过几个简单步骤引导你完成所有基本配置设置。
+- 可使用高级菜单完整配置所有必要设置。
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 
-**Bluetooth Qualified Product**
+**Bluetooth 认证合格产品**
 
 ![Bluetooth logo](/img/cf3c8d2919f980e2.webp)
 
-This product has successfully completed Bluetooth Qualification Process. For more information on Bluetooth Qualified products please use the following link: https://launchstudio.bluetooth.com/Listings/Search
+本产品已成功完成 Bluetooth 认证流程。有关 Bluetooth 认证合格产品的更多信息，请使用以下链接：https://launchstudio.bluetooth.com/Listings/Search

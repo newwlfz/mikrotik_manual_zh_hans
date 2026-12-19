@@ -369,8 +369,33 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "KNOT",
+   "original": "KNOT",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "KNOT Embedded LTE4 EC25-EU&KNe",
    "original": "KNOT Embedded LTE4 EC25-EU&KNe",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "KNOT Embedded LTE4 Global EG25-G&KNe",
+   "original": "KNOT Embedded LTE4 Global EG25-G&KNe",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "KNOT LR8 kit",
+   "original": "KNOT LR8 kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "KNOT LR9 kit",
+   "original": "KNOT LR9 kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "KNOT LR9G kit",
+   "original": "KNOT LR9G kit",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -386,6 +411,16 @@
   {
    "key": "L009UiGS-RM",
    "original": "L009UiGS-RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "L14G-2ax-BT5-HL9&EG800Q(KNOT Gateway HL9)",
+   "original": "L14G-2ax-BT5-HL9&EG800Q(KNOT Gateway HL9)",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "L14G-2ax-BT5-LR8&EG800K(KNOT Gateway LR8)",
+   "original": "L14G-2ax-BT5-LR8&EG800K(KNOT Gateway LR8)",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -431,6 +466,21 @@
   {
    "key": "Lora",
    "original": "Lora",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LtAP LR8 LTE kit",
+   "original": "LtAP LR8 LTE kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LtAP LR8 LTE6 kit",
+   "original": "LtAP LR8 LTE6 kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LtAP LR8G LTE6 kit",
+   "original": "LtAP LR8G LTE6 kit",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -621,6 +671,26 @@
   {
    "key": "Profiler",
    "original": "Profiler",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "R11e-LR2",
+   "original": "R11e-LR2",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "R11e-LR8",
+   "original": "R11e-LR8",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "R11e-LR8G",
+   "original": "R11e-LR8G",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "R11e-LR9G",
+   "original": "R11e-LR9G",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -826,6 +896,11 @@
   {
    "key": "TFTP",
    "original": "TFTP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "TG-BT5-IN",
+   "original": "TG-BT5-IN",
    "reason": "model-kept-proper-noun"
   },
   {

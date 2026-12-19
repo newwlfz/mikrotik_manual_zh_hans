@@ -34270,7 +34270,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/app/remove.md": {
@@ -34287,7 +34287,7 @@
     "reason": "cjk-regression",
     "budget": 47,
     "rebuilt": 42,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/app/restart.md": {
@@ -34304,7 +34304,7 @@
     "reason": "cjk-regression",
     "budget": 22,
     "rebuilt": 18,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/app/settings/remove-certificate.md": {
@@ -34340,7 +34340,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 4,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/app/setup.md": {
@@ -34376,7 +34376,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 23,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/app.md": {
@@ -34393,7 +34393,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/beep.md": {
@@ -34524,7 +34524,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/caps-man/datapath.md": {
@@ -35301,7 +35301,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/certificate/settings.md": {
@@ -35996,8 +35996,8 @@
    "source_blocks": "417441166b98f86c15bad9a8f7dd82694daaefcd",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "e100cb5a917b6a944a8442d6e7d81c696d28e8dce46712f6fd64dd130cbc2b4f",
-   "mdx_checked_sha256": "e100cb5a917b6a944a8442d6e7d81c696d28e8dce46712f6fd64dd130cbc2b4f",
+   "overlay_sha256": "eee45c21ac12000aabc07d9402987ddca349a1a763d4c2e513d16facaa63891c",
+   "mdx_checked_sha256": "eee45c21ac12000aabc07d9402987ddca349a1a763d4c2e513d16facaa63891c",
    "refreshed_at": "2026-12-18T09:51:12+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -36343,7 +36343,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/balance-cancel.md": {
@@ -36379,7 +36379,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/remove-device.md": {
@@ -36396,7 +36396,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/replace-cancel.md": {
@@ -36489,7 +36489,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem.md": {
@@ -36506,7 +36506,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/subvolume.md": {
@@ -36580,7 +36580,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/disk/copy.md": {
@@ -36673,7 +36673,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/disk/raid-scrub-cancel.md": {
@@ -36709,7 +36709,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/disk/repair.md": {
@@ -36726,7 +36726,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 8,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/disk/reset-counters.md": {
@@ -36800,7 +36800,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/disk/test.md": {
@@ -37045,7 +37045,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/dude/ros/interface.md": {
@@ -37233,7 +37233,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/dude/settings.md": {
@@ -37839,7 +37839,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/port/monitor.md": {
@@ -37875,7 +37875,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/port/mst-override.md": {
@@ -37911,7 +37911,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/settings.md": {
@@ -38004,7 +38004,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 27,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/detect-internet.md": {
@@ -38230,7 +38230,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe/power-cycle.md": {
@@ -38247,7 +38247,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 5,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe/settings.md": {
@@ -38264,7 +38264,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 8,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe.md": {
@@ -38281,7 +38281,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/pon/monitor.md": {
@@ -38374,7 +38374,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/acl.md": {
@@ -38410,7 +38410,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 31,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md": {
@@ -38427,7 +38427,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 28,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md": {
@@ -38444,7 +38444,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 100,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md": {
@@ -38461,7 +38461,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/host.md": {
@@ -38478,7 +38478,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 1,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md": {
@@ -38495,7 +38495,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md": {
@@ -38520,7 +38520,7 @@
     "reason": "cjk-regression",
     "budget": 148,
     "rebuilt": 140,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md": {
@@ -38537,7 +38537,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 35,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md": {
@@ -38573,7 +38573,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 22,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings.md": {
@@ -38590,7 +38590,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 27,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/mac-based-vlan.md": {
@@ -38607,7 +38607,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 35,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md": {
@@ -38624,7 +38624,7 @@
     "reason": "cjk-regression",
     "budget": 70,
     "rebuilt": 65,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md": {
@@ -38641,7 +38641,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 75,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md": {
@@ -38658,7 +38658,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port/reset-counters.md": {
@@ -38675,7 +38675,7 @@
     "reason": "cjk-regression",
     "budget": 20,
     "rebuilt": 12,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port-isolation.md": {
@@ -38692,7 +38692,7 @@
     "reason": "cjk-regression",
     "budget": 259,
     "rebuilt": 243,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port-leakage.md": {
@@ -38709,7 +38709,7 @@
     "reason": "cjk-regression",
     "budget": 86,
     "rebuilt": 78,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port.md": {
@@ -38726,7 +38726,7 @@
     "reason": "cjk-regression",
     "budget": 20,
     "rebuilt": 4,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md": {
@@ -38743,7 +38743,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 25,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/ip.md": {
@@ -38760,7 +38760,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 15,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md": {
@@ -38777,7 +38777,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 37,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map.md": {
@@ -38794,7 +38794,7 @@
     "reason": "cjk-regression",
     "budget": 157,
     "rebuilt": 149,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/monitor.md": {
@@ -38811,7 +38811,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 8,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md": {
@@ -38828,7 +38828,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/port.md": {
@@ -38883,7 +38883,7 @@
     "reason": "cjk-regression",
     "budget": 78,
     "rebuilt": 70,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/reset-counters.md": {
@@ -38900,7 +38900,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/settings.md": {
@@ -38917,7 +38917,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 5,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md": {
@@ -38953,7 +38953,7 @@
     "reason": "cjk-regression",
     "budget": 128,
     "rebuilt": 120,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos-group.md": {
@@ -38970,7 +38970,7 @@
     "reason": "cjk-regression",
     "budget": 33,
     "rebuilt": 29,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos.md": {
@@ -38987,7 +38987,7 @@
     "reason": "cjk-regression",
     "budget": 84,
     "rebuilt": 76,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/reserved-fdb.md": {
@@ -39004,7 +39004,7 @@
     "reason": "cjk-regression",
     "budget": 42,
     "rebuilt": 38,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/reset-counters.md": {
@@ -39021,7 +39021,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 18,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md": {
@@ -39038,7 +39038,7 @@
     "reason": "cjk-regression",
     "budget": 50,
     "rebuilt": 42,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule/reset-counters.md": {
@@ -39055,7 +39055,7 @@
     "reason": "cjk-regression",
     "budget": 63,
     "rebuilt": 55,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule.md": {
@@ -39072,7 +39072,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/shaper.md": {
@@ -39089,7 +39089,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 102,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/stats.md": {
@@ -39144,7 +39144,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/unicast-fdb.md": {
@@ -39161,7 +39161,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 15,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/vlan.md": {
@@ -39178,7 +39178,7 @@
     "reason": "cjk-regression",
     "budget": 19,
     "rebuilt": 6,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch.md": {
@@ -39195,7 +39195,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 43,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet.md": {
@@ -40371,7 +40371,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/pppoe-server/server.md": {
@@ -40521,7 +40521,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/configure.md": {
@@ -40538,7 +40538,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 4,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/join.md": {
@@ -40555,7 +40555,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/leave.md": {
@@ -40572,7 +40572,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/monitor.md": {
@@ -40589,7 +40589,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/reset-counters.md": {
@@ -40606,7 +40606,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/reset-mac-address.md": {
@@ -40623,7 +40623,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/upgrade-firmware.md": {
@@ -40640,7 +40640,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line.md": {
@@ -40657,7 +40657,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/reset-counters.md": {
@@ -40940,7 +40940,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/monitor.md": {
@@ -40957,7 +40957,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/reset-configuration.md": {
@@ -40974,7 +40974,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/scan.md": {
@@ -40991,7 +40991,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/station/monitor.md": {
@@ -41008,7 +41008,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/station.md": {
@@ -41025,7 +41025,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 5,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/w60g.md": {
@@ -41042,7 +41042,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/aaa.md": {
@@ -41914,7 +41914,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/wps-client.md": {
@@ -43299,7 +43299,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/iot/gpio/analog.md": {
@@ -43335,7 +43335,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 9,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/iot/gpio.md": {
@@ -43352,7 +43352,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/iot/lora/channels.md": {
@@ -44110,7 +44110,7 @@
     "reason": "cjk-regression",
     "budget": 18,
     "rebuilt": 15,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md": {
@@ -44146,7 +44146,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 72,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-file.md": {
@@ -44163,7 +44163,7 @@
     "reason": "cjk-regression",
     "budget": 72,
     "rebuilt": 68,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md": {
@@ -44180,7 +44180,7 @@
     "reason": "cjk-regression",
     "budget": 132,
     "rebuilt": 124,
-    "at": "2026-12-19T19:00:15+00:00"
+    "at": "2026-12-19T19:30:41+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-user.md": {
@@ -54738,8 +54738,8 @@
    "source_blocks": "01c1f17cfe50ddbd3b206948e2cd2fa7d983d69b1eb04019d816823a55340bce1371680ef42b8abf8c40652477204fcad97aca1b0d6587caf42b8abfc9429857d4d173e46d43811bc9d3db6e396d28146324a3f7877aa6df932dc799ed2b19d21506e397a734717738d728aedaacf17ed56912c90494187aacd0fc59154ce501af8027168223e978a280206eed2552822b4e0cdd4b91790918e142c132f2fad593083ac6f2cfa7279886a2f41b14589a82d020a9605474977f2d259a01369dac7991a16d497555b4bb3f8fb7feadf6806ba07ca461572a7c5c33d27c17a10f584bc8007c4cfb5b985cee3cd03a294ef15dbbc3e3d503769ae0bf386f97a83eb4d0e63758061dd89fc777680105bfbfc76eaa473ef659eed8fd045d1156908fcf",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "192fba1bcd91324c6f9fd1882ab28dee3d186697b9e85eee87576bddf87176b6",
-   "mdx_checked_sha256": "192fba1bcd91324c6f9fd1882ab28dee3d186697b9e85eee87576bddf87176b6"
+   "overlay_sha256": "05235f9b6df4b602f9667ababa1d4ec899de11d19c3c752aa977bd67a6fd2ca6",
+   "mdx_checked_sha256": "05235f9b6df4b602f9667ababa1d4ec899de11d19c3c752aa977bd67a6fd2ca6"
   },
   "docs/user-guides/routing-and-networking-protocols/unicast/rpki.md": {
    "section": "docs",
@@ -54771,8 +54771,8 @@
    "source_blocks": "d2e97eaa8d97e3fe110daee90e840f52db8319c36638ca6662abf64418487e6c3c47bed478d9d2c75892dc36af54fdb96a8b99c29986acf430206dabb381ec27dbe397ac4e0424c68d70f54e97e5de4b55a9db7cabce8e1af3362a3de3cbe6f3ca696a13b1859c15861cfaa0bc358d1546edaa299f21099af938a290dfa2af05e2495fd690193afa36f3a1cbd04d28b63f570f8a7d27768af8bf589ff78799e1e5d3c60359dc0fb476b0918158ec61f3c257f94ccce1822b0e5de894f4f8785a7d0b986418d5302a14d17a647913f312e9cf4b267913f31230c0fb48aece526085ac3d8c73e15269d6059d17663d3051adaaaf84e4d3968a078b5e747213fb92a95b3bd20e7a23b116847d580363993d83cc047f7d3a2e2e7035e0becd8de7fba9562d6661840c59065d23947213fb928ade23985a53d9ed984484386a0b2aa3c7eb5e36e5838ac24a829da240cba93179ccdce99d790cb464a250d5ab418a2319fc2134ec528bae8964f612474bcdde0e9b576f421e14b11a1e676e582ccb1099e8428d3e2129d3f619cd6626168533c4f25a3edbf7e3a4bf0e31b58994559b7044abef1e3a813e31492448a5e6128c643702fec1f2d6bb51858a34225b658b22a4b8ab83aa421cd81983fc701b259ec1c84797df9b64d292a3badf4318d08175fe776dfd0f3b4f1e678d721349b82e6ef939e81afc15637a59f069c5223708701b259eee5ffb58df9b64d22f33827d8964f61225c58b4c0e9b576f3c05e65872645e5c4fc0131fcee673e80b72a7feb95e62cf663bfed26eecf9f35e1c00221f5358a9360cc2be6a1ed9b6a2365aca1a332335eed0729b1d10120cd0e6375869c90a88141d367be0edfeea5612775e65b72d865f92c2efacb7c43f",
    "status": "partial",
    "pendingBlocks": 3,
-   "overlay_sha256": "ae656dca61ef422d2ebab02950bcbb83fb5cf0583028444894199210005a33b0",
-   "mdx_checked_sha256": "ae656dca61ef422d2ebab02950bcbb83fb5cf0583028444894199210005a33b0"
+   "overlay_sha256": "d029db0fd09e1a3c2d6225fc3cdecb972d0f7157e3058ca624baec67e4d5ae26",
+   "mdx_checked_sha256": "d029db0fd09e1a3c2d6225fc3cdecb972d0f7157e3058ca624baec67e4d5ae26"
   },
   "docs/user-guides/routing-and-networking-protocols.md": {
    "section": "docs",
@@ -56458,8 +56458,8 @@
    "source_blocks": "db0e853632c1ed2a8665c7431601843e2fcb70a36fbb4485dc649563ebaf70c976c31f0152713723748d12aece00e28c330be31737f210b4dd4bebea9f4b4a9f1d885ae22d79c7ecd872bee62a83c95f4c3ed90953942b5ebdbebc5b232fc2949afc3479b9290be843b1255a82eb7fe290f1e4415baffd0997f0f9bce1c589fce6204a2b5f87cc03403d309504373700f025c6cf8d5958c26bf03520770cff6d180cdae34c4ae35d44542033843f7bd6e69b2858827c4dde49eb8949728f05ed4feeb1f74deec5819fc060d014318f144912179a6a4ed938893eeabdcae4fbde5fbeaf9c843f7bd6e69b2858827c4dde49eb894961f3c6c4227b34f8c6ecff3ae44a7876bbfbeb19b47a51d7fa404a5b36405cb4ca63ccf2687ddd3ec9e78b376321e2989c477511774161530be54c96",
    "status": "partial",
    "pendingBlocks": 6,
-   "overlay_sha256": "a91f33617118a46026dc7f21c6ffa83a94086d7dd27de2b7d727c51c59789abf",
-   "mdx_checked_sha256": "a91f33617118a46026dc7f21c6ffa83a94086d7dd27de2b7d727c51c59789abf"
+   "overlay_sha256": "ce599823a995bd9495fe62928f8b487f9f27dee257506df0dcb8a7feea6b36ac",
+   "mdx_checked_sha256": "ce599823a995bd9495fe62928f8b487f9f27dee257506df0dcb8a7feea6b36ac"
   },
   "hardware/indoor-wireless/hap-ax-lite-lte6.md": {
    "section": "hardware",
@@ -56721,9 +56721,9 @@
    "source_sha256": "10cfd5db69cb8780eaa81d5289b7000eaab7cfd33aa08cd968bdad3f10ba7f5e",
    "source_blocks": "db0e85362e0563b6b739ac6d66a122419ffbd58bcf9175bb2fcb70a36b72413e2cff108e7337f3d04ced58fff7f8b68bd93b973f1eff5269cb3f91d5e272dd3cd914447681897deb1363108933bff9b8bb0f69f61e30d54b10ead74d049b0d7731c7d8a1f7994040bc12ece9ea9b85148f8475a7068b27d5b9dd617f8c20ababd35a72c57e67adef8b77895086a93df98b0857e74112f7ed0441e259c33ad9a84170215bcf07cd06f9c6ecec993492c9151aeaf2065556ecbee2974c9cf66493c59fa6d597734e1ff3b62c5944e480c2dc6e08cf7fdfae0533410403323b0d5d9d1b5803092f81541bbe5e28099647fe9df9840a3207f17d283a28a0e468734248cf5d155f88e5fea7ba6442660285ea283a28a0e46873422b719f024d8a2247800d2a9e12e3b799ee6eabdc989c343b283a28a0e468734248cf5d152a5bf3b2df6e2beae0ec295b45bdb0b0ec4883668c4d6bab4568074e30a4cd288f2edf43bcfc0533bbfbeb19faf7fc0d47747c017a965e438aaaff32e44a78763fbb571e35429efd480e12f2c96c009e1795dea8ff8273e681fe3fd7a158634d082e78b5043737000d4574386bf0352063f0eb79770cff6db5812551abb794ab4c4ae35d4dc1a5e3510b0f2e4feeb1f75770f9d8e9e7732a14318f144912179a6a4ed938893eeabdf93493c94e660eefcd0fd528",
    "status": "partial",
-   "pendingBlocks": 46,
-   "overlay_sha256": "079af7f4ffe9aa708c090ae5593cac100bc58b8b16782210423e5c73f479b3a0",
-   "mdx_checked_sha256": "079af7f4ffe9aa708c090ae5593cac100bc58b8b16782210423e5c73f479b3a0"
+   "pendingBlocks": 4,
+   "overlay_sha256": "1c1906c12bf220149cd559646b6016a022e511174cc1edcad77b06a4415cf4df",
+   "mdx_checked_sha256": "1c1906c12bf220149cd559646b6016a022e511174cc1edcad77b06a4415cf4df"
   },
   "hardware/iot-products/iot-products.md": {
    "section": "hardware",
@@ -56743,9 +56743,9 @@
    "source_sha256": "0546cc116e1d96673912a82bd05b77f84d1aa488f04ef65d42dbc48915b67647",
    "source_blocks": "db0e85368c2e0c27c1d0a53840366cb6d60df09debaf70c93c08bdf2bdbebc5b1fd736fbb2362313784b4d906ff0a6730bb29a03ce00e28cec38ef515559190e40674a2140ef513ad6a995530c95f1f25917ccaadd25ae2956df6c85653e0f5e822d8f45aafae90d6fc558569b093e564ba8d565e8c5a458b3db1ec5d872bee656f5be6d7f579341cee20d749cddf452971e35e70e9a4052b1ec73475fe29ef2df5351a3c7ee81cd47a059068a606a4bb324eb44bc40dff60cfeeda42a0098120923a2b35baffd0997f0f9bc7759116609eecce4517b6076b9290be843b1255a",
    "status": "partial",
-   "pendingBlocks": 5,
-   "overlay_sha256": "5957112d412f920cbc5aae2f24792454c476f69ccedf501383fb3690be27c117",
-   "mdx_checked_sha256": "5957112d412f920cbc5aae2f24792454c476f69ccedf501383fb3690be27c117"
+   "pendingBlocks": 4,
+   "overlay_sha256": "8a484422719dfe44732bb3cb6ee788d8f0dd3a60aaf267c371293c28df5d1668",
+   "mdx_checked_sha256": "8a484422719dfe44732bb3cb6ee788d8f0dd3a60aaf267c371293c28df5d1668"
   },
   "hardware/iot-products/knot-embedded-lte4-global-eg25-g-and-kne.md": {
    "section": "hardware",
@@ -56754,9 +56754,9 @@
    "source_sha256": "846f80f83c48c35c6d48e8af74ec3f5c9f1dd3a9007811ec02ce871e047799a2",
    "source_blocks": "db0e85365fd9fbdfcf9f00539f144ddbebaf70c93c08bdf2bdbebc5b3fef3c7eb2362313784b4d906ff0a6730bb29a03ce00e28cc55481105559190e40674a2140ef513ad6a995530c95f1f25917ccaadd25ae2956df6c85653e0f5e822d8f45aafae90d6fc558569b093e564ba8d565e8c5a458b3db1ec5d872bee656f5be6d7f579341cee20d749cddf452971e35e70e9a4052b1ec73475fe29ef2df5351a3c7ee81cd47a059068a606a4bb324eb44bc40dff60cfeeda42a0098120923a2b35baffd0997f0f9bc7759116609eecce4517b6076b9290be843b1255a",
    "status": "partial",
-   "pendingBlocks": 11,
-   "overlay_sha256": "edc32cf7bcb1cacdd49351827df6d4b802ba86d4aad838a84169ef18ddc3c8eb",
-   "mdx_checked_sha256": "edc32cf7bcb1cacdd49351827df6d4b802ba86d4aad838a84169ef18ddc3c8eb"
+   "pendingBlocks": 4,
+   "overlay_sha256": "ca2375e35d198e3ca10b46983ceb3d9bac45ef4d68897e2027e46492be0e7470",
+   "mdx_checked_sha256": "ca2375e35d198e3ca10b46983ceb3d9bac45ef4d68897e2027e46492be0e7470"
   },
   "hardware/iot-products/knot-lr8-kit.md": {
    "section": "hardware",
@@ -56765,9 +56765,9 @@
    "source_sha256": "72e5155e4e31020066702641eae85bd320d94734459af4cfff08428cc46c3bec",
    "source_blocks": "db0e853693c7c9cc192ae31c8a08cc652fcb70a3242d2ca42c6d8e29ebaf70c985670a17a79ba846bdbebc5b526bac78b236231391b917b40f28143ece00e28ca1fa400a1d885ae295680e0f094e168fe08a07c32518aaefd1c02e33a1bbccef61f925fbdeb76d8062ff8fb1ed9b521a12af5feb244730f6ab0145bb0e89f5f2023f98e800c15dbbfc9458008813c24cedf2e37c77e53a4a4abe7abdac87a6971607011bcfabdd0ce89cc2077fdf41d8de22f86c6e23e9fa38d83c049f7fcd4df7fcb4a98693be1ca9c69eea313e87688580eb47555688a10b1235fd28cbd16698d4e51bcb32aa8424deff7729ba8e9109184eb03e208a21eca53f83a95f1bf807c861bdf2255e2d0e2c3fcacd17ea79e524d1d19e8cd2c97859d9151a618f7557e7cdf9a5a7196005e9fdd3ca96ed7fc72e6ae6a90c5dec7037ab6d47ce9627c8579685d872bee62a83c95f91d2693f53942b5ecee20d749cddf452c3ec762792564142f378bdb7099766e4212bf590c67ff78e50628f408a606a4bbdd0eb3dd85033016bb55781a3b0754febdb509b12094279569f49755baffd0997f0f9bc7189149530aa9bb373518246b9290be843b1255a37f210b4e37938eae70933f246f7f31a022041727337f3d04c826ee75f6bad5d9b23c475849fd0c677e53a4a8d645461d063127430dffcc12e8001c24b4433ced33c12c231af915f174216ba17200df5c98462b65cb9493fe9e1d04c474dbfa2c992872935c5ba7088223a7a67bc990e2d28d13c8c8b3e7ff536925e4110b112d40a920b0f7d1b1363bb73d98beb022e12670ad069f08abd9e0af287fedd78abdf85a199b1fad3e8f137ecf84a8a028c19048410f3439b539ed48ade7fa64f26ddc253e74d10384c17066733d2fe4f40c94050d663bb73d98beb022e12670ad00ab8d318ce8f68a22a6defb97fa64f26ddc253e74d10384cf8d5be6f88f96ee6e9d31bc5acd79c7990f1e441c96c009e1795dea8ff8273e6",
    "status": "partial",
-   "pendingBlocks": 122,
-   "overlay_sha256": "df7bc9189eac0d9e5071f7b9631f8027e359d6138eb5dc19367b31c45681ca8e",
-   "mdx_checked_sha256": "df7bc9189eac0d9e5071f7b9631f8027e359d6138eb5dc19367b31c45681ca8e"
+   "pendingBlocks": 5,
+   "overlay_sha256": "ec20f27084d03d03e584a5ec25ba5cf2321ee56cecb76877cf9063044a5fb309",
+   "mdx_checked_sha256": "ec20f27084d03d03e584a5ec25ba5cf2321ee56cecb76877cf9063044a5fb309"
   },
   "hardware/iot-products/knot-lr8g-kit.md": {
    "section": "hardware",
@@ -56776,114 +56776,174 @@
    "source_sha256": "e92771884753880abc6ec7c8be99cf1c129f6605f7b94859ff410b23ba4c8a70",
    "source_blocks": "db0e85365940f4af5611ce87b72e30c92fcb70a3242d2ca42c6d8e29ebaf70c985670a17a79ba8466e3fbe37eae6f8cd35c3d77e53734543c72cf0c4bdbebc5bded95681b236231391b917b40f28143ece00e28ca1fa400a1d885ae295680e0fda9110997c883454a2351455d1c02e334c02a96761f925fbdeb76d8062ff8fb1ed9b521a12af5feb244730f6ab0145bb0e89f5f2023f98e800c15dbbfc945800762e162677e53a4acb600792ac87a6971607011b0cdcab55e89cc2077fdf41d8de22f86c6e23e9fa38d83c049f7fcd4df7fcb4a98693be1ca9c69eea58c4c94da5e31c6309fd5303fdc5f2f33e208a21eca53f83a95f1bf807c861bdf2255e2d0e2c3fcad872bee62a83c95f91d2693f53942b5ecee20d749cddf452c3ec762792564142f378bdb7099766e4212bf590c67ff78e50628f408a606a4bbdd0eb3dd85033016bb55781a3b0754febdb509b12094279569f49755baffd0997f0f9bc7189149530aa9bb373518246b9290be843b1255a37f210b4e37938eae70933f246f7f31a022041727337f3d04c826ee75f6bad5d9b23c475849fd0c677e53a4a8d645461d063127430dffcc12e8001c24b4433ced33c12c231af915f174216ba17200df5c98462b65cb9493fe9e1d04c474dbfa2c992872935c5ba7088223a7a67bc990e2d28d13c8c8b3e7ff536925e4110b112d40a920b0f7d1b1363bb73d98beb022e12670ad069f08abd9e0af287fedd78abdf85a199b1fad3e8f137ecf84a8a028c19048410f3439b539ed48ade7fa64f26ddc253e74d10384c17066733d2fe4f40c94050d663bb73d98beb022e12670ad00ab8d318ce8f68a22a6defb97fa64f26ddc253e74d10384cf8d5be6f88f96ee6e9d31bc5acd79c7990f1e441c96c009e1795dea8ff8273e6",
    "status": "partial",
-   "pendingBlocks": 112,
-   "overlay_sha256": "756095a69e4d3141400e5b437e144f009acc641a63faa2e0644b6b2e7cec1867",
-   "mdx_checked_sha256": "756095a69e4d3141400e5b437e144f009acc641a63faa2e0644b6b2e7cec1867"
+   "pendingBlocks": 4,
+   "overlay_sha256": "c25c8ae875b84c0af5d76bc07c6d0e6535c80228d10efde085533df143cffd1a",
+   "mdx_checked_sha256": "c25c8ae875b84c0af5d76bc07c6d0e6535c80228d10efde085533df143cffd1a"
   },
   "hardware/iot-products/knot-lr9-kit.md": {
    "section": "hardware",
    "source": "hardware/iot-products/knot-lr9-kit.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/knot-lr9-kit.md",
    "source_sha256": "13ab8919aaf7f0ef8f28b000bf78050f62660a9941bc718c019bc5fc3500e1f8",
-   "source_blocks": "db0e853693c7c9cc830cce2019ecafee2fcb70a3242d2ca42c6d8e29ebaf70c985670a17a79ba846bdbebc5baef1831bb236231391b917b40f28143ece00e28ca1fa400a1d885ae295680e0f094e168f121fc312168614f2d1c02e33a1bbccef61f925fbdeb76d8062ff8fb1ed9b521a12af5feb244730f6ab0145bb0e89f5f2023f98e800c15dbbfc9458008813c24cedf2e37c77e53a4a4abe7abdac87a6971607011bcfabdd0ce89cc2077fdf41d8de22f86c6e23e9fa38d83c049f7fcd4df7fcb4a98693be1ca9c69eea313e87688580eb47555688a10b1235fd28cbd16698d4e51bcb32aa8424deff7729ba8e9109184eb03e208a21eca53f83a95f1bf807c861bdf2255e2d0e2c3fcacd17ea79e524d1d19e8cd2c97859d9151a618f7557e7cdf9a5a7196005e9fdd3ca96ed7fc72e6ae6a90c5dec7037ab6d47ce9627c8579685d872bee62a83c95f91d2693f53942b5ecee20d749cddf452c3ec762792564142f378bdb7099766e4212bf590c67ff78e50628f408a606a4bbdd0eb3dd85033016bb55781a3b0754febdb509b12094279569f49755baffd0997f0f9bc7189149530aa9bb373518246b9290be843b1255a37f210b4e37938eae70933f246f7f31a022041727337f3d04c826ee75f6bad5d9b23c475849fd0c677e53a4a8d645461d063127430dffcc12e8001c24b4433ced33c12c231af915f174216ba17200df5c98462b65cb9493fe9e1d04c474dbfa2c992872935c5ba7088223a7a67bc990e2d28d13c8c8b3e7ff536925e4110b112d40a920b0f7d1b1363bb73d98beb022e12670ad069f08abd9e0af287fedd78abdf85a199b1fad3e8f137ecf84a8a028c19048410f3439b539ed48ade7fa64f26ddc253e74d10384c17066733d2fe4f40c94050d663bb73d98beb022e12670ad00ab8d318ce8f68a22a6defb97fa64f26ddc253e74d10384cf8d5be6f88f96ee6e9d31bc5acd79c7990f1e441c96c009e1795dea8ff8273e6"
+   "source_blocks": "db0e853693c7c9cc830cce2019ecafee2fcb70a3242d2ca42c6d8e29ebaf70c985670a17a79ba846bdbebc5baef1831bb236231391b917b40f28143ece00e28ca1fa400a1d885ae295680e0f094e168f121fc312168614f2d1c02e33a1bbccef61f925fbdeb76d8062ff8fb1ed9b521a12af5feb244730f6ab0145bb0e89f5f2023f98e800c15dbbfc9458008813c24cedf2e37c77e53a4a4abe7abdac87a6971607011bcfabdd0ce89cc2077fdf41d8de22f86c6e23e9fa38d83c049f7fcd4df7fcb4a98693be1ca9c69eea313e87688580eb47555688a10b1235fd28cbd16698d4e51bcb32aa8424deff7729ba8e9109184eb03e208a21eca53f83a95f1bf807c861bdf2255e2d0e2c3fcacd17ea79e524d1d19e8cd2c97859d9151a618f7557e7cdf9a5a7196005e9fdd3ca96ed7fc72e6ae6a90c5dec7037ab6d47ce9627c8579685d872bee62a83c95f91d2693f53942b5ecee20d749cddf452c3ec762792564142f378bdb7099766e4212bf590c67ff78e50628f408a606a4bbdd0eb3dd85033016bb55781a3b0754febdb509b12094279569f49755baffd0997f0f9bc7189149530aa9bb373518246b9290be843b1255a37f210b4e37938eae70933f246f7f31a022041727337f3d04c826ee75f6bad5d9b23c475849fd0c677e53a4a8d645461d063127430dffcc12e8001c24b4433ced33c12c231af915f174216ba17200df5c98462b65cb9493fe9e1d04c474dbfa2c992872935c5ba7088223a7a67bc990e2d28d13c8c8b3e7ff536925e4110b112d40a920b0f7d1b1363bb73d98beb022e12670ad069f08abd9e0af287fedd78abdf85a199b1fad3e8f137ecf84a8a028c19048410f3439b539ed48ade7fa64f26ddc253e74d10384c17066733d2fe4f40c94050d663bb73d98beb022e12670ad00ab8d318ce8f68a22a6defb97fa64f26ddc253e74d10384cf8d5be6f88f96ee6e9d31bc5acd79c7990f1e441c96c009e1795dea8ff8273e6",
+   "status": "partial",
+   "pendingBlocks": 4,
+   "overlay_sha256": "36aaead63c25457d081d0da2ef296ba8fc6219db85dd9e3450a17d51aad8a1d1",
+   "mdx_checked_sha256": "36aaead63c25457d081d0da2ef296ba8fc6219db85dd9e3450a17d51aad8a1d1"
   },
   "hardware/iot-products/knot-lr9g-kit.md": {
    "section": "hardware",
    "source": "hardware/iot-products/knot-lr9g-kit.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/knot-lr9g-kit.md",
    "source_sha256": "a68ef7d5712b457a5407403990e1096630111cc1f1d6c3b9914416ff112a1a9c",
-   "source_blocks": "db0e8536ced97de8c7b320976f932f6a2fcb70a3242d2ca42c6d8e29ebaf70c985670a17a79ba8466e3fbe37eae6f8cd35c3d77e53734543c72cf0c4bdbebc5baf6e2e8ab236231391b917b40f28143ece00e28ca1fa400a1d885ae295680e0fda91109939f8de3696eafcf1d1c02e334c02a96761f925fbdeb76d8062ff8fb1ed9b521a12af5feb244730f6ab0145bb0e89f5f2023f98e800c15dbbfc945800762e162677e53a4acb600792ac87a6971607011b0cdcab55e89cc2077fdf41d8de22f86c6e23e9fa38d83c049f7fcd4df7fcb4a98693be1ca9c69eea58c4c94da5e31c6309fd5303fdc5f2f33e208a21eca53f83a95f1bf807c861bdf2255e2d0e2c3fcad872bee62a83c95f91d2693f53942b5ecee20d749cddf452c3ec762792564142f378bdb7099766e4212bf590c67ff78e50628f408a606a4bbdd0eb3dd85033016bb55781a3b0754febdb509b12094279569f49755baffd0997f0f9bc7189149530aa9bb373518246b9290be843b1255a37f210b4e37938eae70933f246f7f31a022041727337f3d04c826ee75f6bad5d9b23c475849fd0c677e53a4a8d645461d063127430dffcc12e8001c24b4433ced33c12c231af915f174216ba17200df5c98462b65cb9493fe9e1d04c474dbfa2c992872935c5ba7088223a7a67bc990e2d28d13c8c8b3e7ff536925e4110b112d40a920b0f7d1b1363bb73d98beb022e12670ad069f08abd9e0af287fedd78abdf85a199b1fad3e8f137ecf84a8a028c19048410f3439b539ed48ade7fa64f26ddc253e74d10384c17066733d2fe4f40c94050d663bb73d98beb022e12670ad00ab8d318ce8f68a22a6defb97fa64f26ddc253e74d10384cf8d5be6f88f96ee6e9d31bc5acd79c7990f1e441c96c009e1795dea8ff8273e6"
+   "source_blocks": "db0e8536ced97de8c7b320976f932f6a2fcb70a3242d2ca42c6d8e29ebaf70c985670a17a79ba8466e3fbe37eae6f8cd35c3d77e53734543c72cf0c4bdbebc5baf6e2e8ab236231391b917b40f28143ece00e28ca1fa400a1d885ae295680e0fda91109939f8de3696eafcf1d1c02e334c02a96761f925fbdeb76d8062ff8fb1ed9b521a12af5feb244730f6ab0145bb0e89f5f2023f98e800c15dbbfc945800762e162677e53a4acb600792ac87a6971607011b0cdcab55e89cc2077fdf41d8de22f86c6e23e9fa38d83c049f7fcd4df7fcb4a98693be1ca9c69eea58c4c94da5e31c6309fd5303fdc5f2f33e208a21eca53f83a95f1bf807c861bdf2255e2d0e2c3fcad872bee62a83c95f91d2693f53942b5ecee20d749cddf452c3ec762792564142f378bdb7099766e4212bf590c67ff78e50628f408a606a4bbdd0eb3dd85033016bb55781a3b0754febdb509b12094279569f49755baffd0997f0f9bc7189149530aa9bb373518246b9290be843b1255a37f210b4e37938eae70933f246f7f31a022041727337f3d04c826ee75f6bad5d9b23c475849fd0c677e53a4a8d645461d063127430dffcc12e8001c24b4433ced33c12c231af915f174216ba17200df5c98462b65cb9493fe9e1d04c474dbfa2c992872935c5ba7088223a7a67bc990e2d28d13c8c8b3e7ff536925e4110b112d40a920b0f7d1b1363bb73d98beb022e12670ad069f08abd9e0af287fedd78abdf85a199b1fad3e8f137ecf84a8a028c19048410f3439b539ed48ade7fa64f26ddc253e74d10384c17066733d2fe4f40c94050d663bb73d98beb022e12670ad00ab8d318ce8f68a22a6defb97fa64f26ddc253e74d10384cf8d5be6f88f96ee6e9d31bc5acd79c7990f1e441c96c009e1795dea8ff8273e6",
+   "status": "partial",
+   "pendingBlocks": 5,
+   "overlay_sha256": "b58863a4b7339b64bb12b9efc72bc551913f1e776974f559557a2cf0eac9407e",
+   "mdx_checked_sha256": "b58863a4b7339b64bb12b9efc72bc551913f1e776974f559557a2cf0eac9407e"
   },
   "hardware/iot-products/knot.md": {
    "section": "hardware",
    "source": "hardware/iot-products/knot.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/knot.md",
    "source_sha256": "911e5a4d7eb1d33438810c9170b49ef52d16d71fe0094335fb213c1a5abf1b08",
-   "source_blocks": "db0e85367cb0d4b2af0dbfc61d3cea022fcb70a3242d2ca42c6d8e29ebaf70c985670a17a79ba846bdbebc5ba789def9b236231391b917b40f28143ece00e28c0f3101d51d885ae295680e0f094e168fd1c02e33a1bbccef61f925fbdeb76d8062ff8fb1ed9b521a12af5feb244730f6ab0145bb0e89f5f2023f98e800c15dbbfc9458008813c24cedf2e37c77e53a4a4abe7abdac87a6971607011bcfabdd0ce89cc2077fdf41d8de22f86c6e23e9fa38d83c049f7fcd4df7fcb4a98693be1ca9c69eea313e87688580eb47555688a10b1235fd28cbd16698d4e51bcb32aa8424deff7729ba8e9109184eb03e208a21eca53f83a95f1bf807c861bdf2255e2d0e2c3fcacd17ea79e524d1d19e8cd2c97859d9151a618f7557e7cdf9a5a7196005e9fdd3ca96ed7fc72e6ae6a90c5dec7037ab6d47ce9627c8579685d872bee62a83c95f91d2693f53942b5ecee20d749cddf452c3ec762792564142f378bdb7099766e4212bf590c67ff78e50628f408a606a4bbdd0eb3dd85033016bb55781a3b0754febdb509b12094279569f49755baffd0997f0f9bc7189149530aa9bb373518246b9290be843b1255a37f210b4e37938eae70933f246f7f31a022041727337f3d04c826ee75f6bad5d9b23c475849fd0c677e53a4a8d645461d063127430dffcc12e8001c24b4433ced33c12c231af915f174216ba17200df5c98462b65cb9493fe9e1d04c474dbfa2c992872935c5ba7088223a7a67bc990e2d28d13c8c8b3e7ff536925e4110b112d40a920b0f7d1b1363bb73d98beb022e12670ad069f08abd9e0af287fedd78abdf85a199b1fad3e8f137ecf84a8a028c19048410f3439b539ed48ade7fa64f26ddc253e74d10384c17066733d2fe4f40c94050d663bb73d98beb022e12670ad00ab8d318ce8f68a22a6defb97fa64f26ddc253e74d10384cf8d5be6f88f96ee6e9d31bc5acd79c7990f1e441c96c009e1795dea8ff8273e6"
+   "source_blocks": "db0e85367cb0d4b2af0dbfc61d3cea022fcb70a3242d2ca42c6d8e29ebaf70c985670a17a79ba846bdbebc5ba789def9b236231391b917b40f28143ece00e28c0f3101d51d885ae295680e0f094e168fd1c02e33a1bbccef61f925fbdeb76d8062ff8fb1ed9b521a12af5feb244730f6ab0145bb0e89f5f2023f98e800c15dbbfc9458008813c24cedf2e37c77e53a4a4abe7abdac87a6971607011bcfabdd0ce89cc2077fdf41d8de22f86c6e23e9fa38d83c049f7fcd4df7fcb4a98693be1ca9c69eea313e87688580eb47555688a10b1235fd28cbd16698d4e51bcb32aa8424deff7729ba8e9109184eb03e208a21eca53f83a95f1bf807c861bdf2255e2d0e2c3fcacd17ea79e524d1d19e8cd2c97859d9151a618f7557e7cdf9a5a7196005e9fdd3ca96ed7fc72e6ae6a90c5dec7037ab6d47ce9627c8579685d872bee62a83c95f91d2693f53942b5ecee20d749cddf452c3ec762792564142f378bdb7099766e4212bf590c67ff78e50628f408a606a4bbdd0eb3dd85033016bb55781a3b0754febdb509b12094279569f49755baffd0997f0f9bc7189149530aa9bb373518246b9290be843b1255a37f210b4e37938eae70933f246f7f31a022041727337f3d04c826ee75f6bad5d9b23c475849fd0c677e53a4a8d645461d063127430dffcc12e8001c24b4433ced33c12c231af915f174216ba17200df5c98462b65cb9493fe9e1d04c474dbfa2c992872935c5ba7088223a7a67bc990e2d28d13c8c8b3e7ff536925e4110b112d40a920b0f7d1b1363bb73d98beb022e12670ad069f08abd9e0af287fedd78abdf85a199b1fad3e8f137ecf84a8a028c19048410f3439b539ed48ade7fa64f26ddc253e74d10384c17066733d2fe4f40c94050d663bb73d98beb022e12670ad00ab8d318ce8f68a22a6defb97fa64f26ddc253e74d10384cf8d5be6f88f96ee6e9d31bc5acd79c7990f1e441c96c009e1795dea8ff8273e6",
+   "status": "partial",
+   "pendingBlocks": 4,
+   "overlay_sha256": "2fb688150ec53005a4ade3619705914151600acbc6926e0a5122df3a4c820601",
+   "mdx_checked_sha256": "2fb688150ec53005a4ade3619705914151600acbc6926e0a5122df3a4c820601"
   },
   "hardware/iot-products/l14g-2ax-bt5-hl9-and-eg800q.md": {
    "section": "hardware",
    "source": "hardware/iot-products/l14g-2ax-bt5-hl9-and-eg800q.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/l14g-2ax-bt5-hl9-and-eg800q.md",
    "source_sha256": "231e7a2510a172a6434493ee26496d28342ad385410742955045d7136ff62830",
-   "source_blocks": "db0e8536eae73adb2686f982749a62f92fcb70a39e597cf62c6d8e29bdbebc5b17ced651ebaf70c92cb926ecb23623132abdd34df01a3094b58e89b7f911d5114eb424c8972dd935742f01b4079d58226323a56d26623d53e6b1b925e8aad37ece00e28cb2632e54d1f2dcda0a005347f8e039ae9b093e5679088637a50027bbe6e890802a83c95f17f101a753942b5e5baffd0997f0f9bccfc0cbffb9290be843b1255a"
+   "source_blocks": "db0e8536eae73adb2686f982749a62f92fcb70a39e597cf62c6d8e29bdbebc5b17ced651ebaf70c92cb926ecb23623132abdd34df01a3094b58e89b7f911d5114eb424c8972dd935742f01b4079d58226323a56d26623d53e6b1b925e8aad37ece00e28cb2632e54d1f2dcda0a005347f8e039ae9b093e5679088637a50027bbe6e890802a83c95f17f101a753942b5e5baffd0997f0f9bccfc0cbffb9290be843b1255a",
+   "status": "partial",
+   "pendingBlocks": 1,
+   "overlay_sha256": "e6dd9230cf324206446c767a5b31a769145d1cbdee61b62c316fcd48bad4183c",
+   "mdx_checked_sha256": "e6dd9230cf324206446c767a5b31a769145d1cbdee61b62c316fcd48bad4183c"
   },
   "hardware/iot-products/l14g-2ax-bt5-lr8-and-eg800k.md": {
    "section": "hardware",
    "source": "hardware/iot-products/l14g-2ax-bt5-lr8-and-eg800k.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/l14g-2ax-bt5-lr8-and-eg800k.md",
    "source_sha256": "e642de5556e7eda2e94b4caba18675832f323137fc2b7dcd88b917acddc3ba20",
-   "source_blocks": "db0e8536eae73adb19638e1985a608d12fcb70a39e597cf62c6d8e29bdbebc5b80edc690ebaf70c92cb926ecb23623132abdd34df01a3094b58e89b7f911d5114eb424c8972dd935742f01b4079d58226323a56d26623d53e6b1b925e8aad37ece00e28cb2632e54f73fa4ac0a005347f8e039ae9b093e5679088637a50027bbe6e890802a83c95f17f101a753942b5e5baffd0997f0f9bcc213cc88b9290be843b1255a"
+   "source_blocks": "db0e8536eae73adb19638e1985a608d12fcb70a39e597cf62c6d8e29bdbebc5b80edc690ebaf70c92cb926ecb23623132abdd34df01a3094b58e89b7f911d5114eb424c8972dd935742f01b4079d58226323a56d26623d53e6b1b925e8aad37ece00e28cb2632e54f73fa4ac0a005347f8e039ae9b093e5679088637a50027bbe6e890802a83c95f17f101a753942b5e5baffd0997f0f9bcc213cc88b9290be843b1255a",
+   "status": "partial",
+   "pendingBlocks": 1,
+   "overlay_sha256": "8423224ff6e866ce61ea6b23e95a74211de4c93ab0532466e7ffa43f462e6dc6",
+   "mdx_checked_sha256": "8423224ff6e866ce61ea6b23e95a74211de4c93ab0532466e7ffa43f462e6dc6"
   },
   "hardware/iot-products/ltap-lr8-lte-kit.md": {
    "section": "hardware",
    "source": "hardware/iot-products/ltap-lr8-lte-kit.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/ltap-lr8-lte-kit.md",
    "source_sha256": "fbd31739e902da7a2dade2b23bd8f7eb750f69b737edb430df509f8009213e81",
-   "source_blocks": "db0e8536e3238d9322a5719a2fcb70a326cae40812126dcaebaf70c92968fe187d7540d41d885ae2db43782b8714cfdcb23623137eb8ce314df7d5239a691a666cd8379937f210b44e98e23aba449148d5ae2e67077de14671988d534b0566380d884ad99ad7ac1d3c3907ac0605b58bc9d8c465820e1295ce00e28c2917bff09248612a64e1cddcde11e4893923bb8b064d40c6f1177a8e6f259b4428f9eb0662258ef474d4a5d476a7f4be38fc60a4d2e4839a87002d04a94593d2e6e89080b3355a9a5baffd09cf5229679763cb55b9290be843b1255af8d5be6f88f96ee6e9d31bc557f4e20ee6204a2b8744053a79bd6de190f1e441c6ecff3ae44a78768c4d6bab2dc7e204db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11f203fea2eef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f3919b2882274cc76417af175bbfbeb19c0136f53bb33fa3f751d6cd969976cc22bea2906bd7e800f"
+   "source_blocks": "db0e8536e3238d9322a5719a2fcb70a326cae40812126dcaebaf70c92968fe187d7540d41d885ae2db43782b8714cfdcb23623137eb8ce314df7d5239a691a666cd8379937f210b44e98e23aba449148d5ae2e67077de14671988d534b0566380d884ad99ad7ac1d3c3907ac0605b58bc9d8c465820e1295ce00e28c2917bff09248612a64e1cddcde11e4893923bb8b064d40c6f1177a8e6f259b4428f9eb0662258ef474d4a5d476a7f4be38fc60a4d2e4839a87002d04a94593d2e6e89080b3355a9a5baffd09cf5229679763cb55b9290be843b1255af8d5be6f88f96ee6e9d31bc557f4e20ee6204a2b8744053a79bd6de190f1e441c6ecff3ae44a78768c4d6bab2dc7e204db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11f203fea2eef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f3919b2882274cc76417af175bbfbeb19c0136f53bb33fa3f751d6cd969976cc22bea2906bd7e800f",
+   "status": "partial",
+   "pendingBlocks": 8,
+   "overlay_sha256": "0212fc01a9aec6bceda953127fdd59041e7738ba7cc513c058c0b08d1324102f",
+   "mdx_checked_sha256": "0212fc01a9aec6bceda953127fdd59041e7738ba7cc513c058c0b08d1324102f"
   },
   "hardware/iot-products/ltap-lr8-lte6-kit.md": {
    "section": "hardware",
    "source": "hardware/iot-products/ltap-lr8-lte6-kit.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/ltap-lr8-lte6-kit.md",
    "source_sha256": "7ae22e9f6d60548595ff9d924e5832668495d3c82f834a4a8386fb5ab575051a",
-   "source_blocks": "db0e8536fbfbc215c82dd9682fcb70a326cae40812126dcaebaf70c92968fe1889db9e621d885ae2db43782b8714cfdcb23623137eb8ce314df7d5239a691a666cd8379937f210b49b9b0553048df6fe87002d04a94593d2e6e89080b3355a9a5baffd09cf5229679763cb55b9290be843b1255af8d5be6f88f96ee6e9d31bc557f4e20e90f1e441"
+   "source_blocks": "db0e8536fbfbc215c82dd9682fcb70a326cae40812126dcaebaf70c92968fe1889db9e621d885ae2db43782b8714cfdcb23623137eb8ce314df7d5239a691a666cd8379937f210b49b9b0553048df6fe87002d04a94593d2e6e89080b3355a9a5baffd09cf5229679763cb55b9290be843b1255af8d5be6f88f96ee6e9d31bc557f4e20e90f1e441",
+   "status": "partial",
+   "pendingBlocks": 1,
+   "overlay_sha256": "4be65646fe615c66014a9d53d8d35cc5b8092d232210574b1d306e236ad1eec8",
+   "mdx_checked_sha256": "4be65646fe615c66014a9d53d8d35cc5b8092d232210574b1d306e236ad1eec8"
   },
   "hardware/iot-products/ltap-lr8g-lte6-kit.md": {
    "section": "hardware",
    "source": "hardware/iot-products/ltap-lr8g-lte6-kit.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/ltap-lr8g-lte6-kit.md",
    "source_sha256": "240a5ee1be75ad2a36a35f2a6f0c85940792e55a3edb36475030a1abbc038ec5",
-   "source_blocks": "db0e85362d2dab8cd91912012fcb70a3a79fab7412126dcaebaf70c92968fe1889db9e621d885ae2db43782bc6138553b23623137eb8ce314df7d5239a691a666cd8379937f210b49b9b0553048df6fe87002d04a94593d2e6e89080b3355a9a5baffd09cf5229679763cb55b9290be843b1255af8d5be6f88f96ee6e9d31bc557f4e20e90f1e441"
+   "source_blocks": "db0e85362d2dab8cd91912012fcb70a3a79fab7412126dcaebaf70c92968fe1889db9e621d885ae2db43782bc6138553b23623137eb8ce314df7d5239a691a666cd8379937f210b49b9b0553048df6fe87002d04a94593d2e6e89080b3355a9a5baffd09cf5229679763cb55b9290be843b1255af8d5be6f88f96ee6e9d31bc557f4e20e90f1e441",
+   "status": "partial",
+   "pendingBlocks": 1,
+   "overlay_sha256": "52524110a539cf77ffe4ca036543a90a52846e36c3cbc6e261e658c39619414f",
+   "mdx_checked_sha256": "52524110a539cf77ffe4ca036543a90a52846e36c3cbc6e261e658c39619414f"
   },
   "hardware/iot-products/r11e-lr2.md": {
    "section": "hardware",
    "source": "hardware/iot-products/r11e-lr2.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/r11e-lr2.md",
    "source_sha256": "8931b8c4183d417a2488df9687a0773bba90a9f500c64820704e144843a9fd3e",
-   "source_blocks": "db0e8536e11e259ed79c4e242fcb70a301638a0012126dcabdbebc5bb089619f7367ff11cc07e6c4fa20d15666a4241189c3648f2c2b9cc4406599ec9a69aad5f2abdc523cf2e822123af5469dc2db00bedff0ae922d81490b2dd83558c5361e599f1573a72273241c7f444d72d4f4022446ed20e8d43e8fd47d9cf35e7d9edd3f580a34cdf9e20dcf7023d283ffaa20ecee5b6c2b0d966ab9290be837cc840790f1e441c6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f2274cc76417af175bbfbeb19c0136f534837cb105664436dbbf3c2941f483324"
+   "source_blocks": "db0e8536e11e259ed79c4e242fcb70a301638a0012126dcabdbebc5bb089619f7367ff11cc07e6c4fa20d15666a4241189c3648f2c2b9cc4406599ec9a69aad5f2abdc523cf2e822123af5469dc2db00bedff0ae922d81490b2dd83558c5361e599f1573a72273241c7f444d72d4f4022446ed20e8d43e8fd47d9cf35e7d9edd3f580a34cdf9e20dcf7023d283ffaa20ecee5b6c2b0d966ab9290be837cc840790f1e441c6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f2274cc76417af175bbfbeb19c0136f534837cb105664436dbbf3c2941f483324",
+   "status": "partial",
+   "pendingBlocks": 3,
+   "overlay_sha256": "02ad2c2bb94303a4dcef0e7c6a6731b4e548cbb4ed01d072ba6c36053239df14",
+   "mdx_checked_sha256": "02ad2c2bb94303a4dcef0e7c6a6731b4e548cbb4ed01d072ba6c36053239df14"
   },
   "hardware/iot-products/r11e-lr8.md": {
    "section": "hardware",
    "source": "hardware/iot-products/r11e-lr8.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/r11e-lr8.md",
    "source_sha256": "bdf8db783b6ff6987833dd089f38fef47ed4ebee34fc4dd03a935b145267e23f",
-   "source_blocks": "db0e8536bfae368d2fcb70a301638a002cff108ebdbebc5b7367ff11c8bc6031fa20d1568bc6001a89c3648f2c2b9cc40cb808e79a69aad5e7228ff03cf2e822123af546922d81493e4dab159fd5a35c21e2475bd47d9cf35e7d9edd16fc7182cdf9e20dcf7023d283ffaa20ecee5b6c2b0d966a732a6bc3ebfe6da8b9290be8b03ed47790f1e441c6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f2274cc76417af175bbfbeb19c0136f539077ec7b5664436d940311021f483324"
+   "source_blocks": "db0e8536bfae368d2fcb70a301638a002cff108ebdbebc5b7367ff11c8bc6031fa20d1568bc6001a89c3648f2c2b9cc40cb808e79a69aad5e7228ff03cf2e822123af546922d81493e4dab159fd5a35c21e2475bd47d9cf35e7d9edd16fc7182cdf9e20dcf7023d283ffaa20ecee5b6c2b0d966a732a6bc3ebfe6da8b9290be8b03ed47790f1e441c6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f2274cc76417af175bbfbeb19c0136f539077ec7b5664436d940311021f483324",
+   "status": "partial",
+   "pendingBlocks": 3,
+   "overlay_sha256": "8cd47b40f2f81cf95e1e917831b8743d4c95eae5158e9f4359ca499d502c4baf",
+   "mdx_checked_sha256": "8cd47b40f2f81cf95e1e917831b8743d4c95eae5158e9f4359ca499d502c4baf"
   },
   "hardware/iot-products/r11e-lr8g.md": {
    "section": "hardware",
    "source": "hardware/iot-products/r11e-lr8g.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/r11e-lr8g.md",
    "source_sha256": "f75b28e51173d84b3f3dfa034d97f3aafdf8c508e96ee5158baa06469f2e5123",
-   "source_blocks": "db0e853632925927252601582fcb70a33f63c8d52cff108ebdbebc5b7367ff11dbe42d1cfa20d1567f57dd0789c3648f2c2b9cc4406599ec9a69aad5e7228ff03cf2e822123af546922d814934ee7f135e0bdba921e2475bd47d9cf35e7d9eddd45371f2cdf9e20dcf7023d283ffaa20ecee5b6c2b0d966a7794a282732a6bc3967cc822206c80504a833417b9290be8e96d055790f1e441"
+   "source_blocks": "db0e853632925927252601582fcb70a33f63c8d52cff108ebdbebc5b7367ff11dbe42d1cfa20d1567f57dd0789c3648f2c2b9cc4406599ec9a69aad5e7228ff03cf2e822123af546922d814934ee7f135e0bdba921e2475bd47d9cf35e7d9eddd45371f2cdf9e20dcf7023d283ffaa20ecee5b6c2b0d966a7794a282732a6bc3967cc822206c80504a833417b9290be8e96d055790f1e441",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "040be5264c53916d328d3b6d864840a64492fb79d36dbb046513da7f7e67c91a",
+   "mdx_checked_sha256": "040be5264c53916d328d3b6d864840a64492fb79d36dbb046513da7f7e67c91a"
   },
   "hardware/iot-products/r11e-lr9.md": {
    "section": "hardware",
    "source": "hardware/iot-products/r11e-lr9.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/r11e-lr9.md",
    "source_sha256": "88b7f4f96206896b447dd5bad4990a709c23f7d2628cfab1a334e86df0eda266",
-   "source_blocks": "db0e85368dc0442c9629cb772fcb70a301638a005f067248bdbebc5b7367ff110be18863fa20d156995e451d89c3648f2c2b9cc4406599ec9a69aad5e7228ff03cf2e822123af546922d8149d0cbdc143e4dab1521e2475bd47d9cf337db9d862debf6d3cdf9e20dcf7023d283ffaa20ecee5b6c51e78a4a732a6bc3ebfe6da8b9290be8b03ed47790f1e441043737006bf035208d5958c207d5464fc72b092f60c505a9489646f5e89ad67ee55b695f05725bfea3b73ff84feeb1f75fc8552d4912179a6a4ed938893eeabd3e611f04ec682b7b"
+   "source_blocks": "db0e85368dc0442c9629cb772fcb70a301638a005f067248bdbebc5b7367ff110be18863fa20d156995e451d89c3648f2c2b9cc4406599ec9a69aad5e7228ff03cf2e822123af546922d8149d0cbdc143e4dab1521e2475bd47d9cf337db9d862debf6d3cdf9e20dcf7023d283ffaa20ecee5b6c51e78a4a732a6bc3ebfe6da8b9290be8b03ed47790f1e441043737006bf035208d5958c207d5464fc72b092f60c505a9489646f5e89ad67ee55b695f05725bfea3b73ff84feeb1f75fc8552d4912179a6a4ed938893eeabd3e611f04ec682b7b",
+   "status": "partial",
+   "pendingBlocks": 7,
+   "overlay_sha256": "17b2de8124c22cfe454b19fe2c33b9f6cd2eff169be6ad76e698f78f643c0975",
+   "mdx_checked_sha256": "17b2de8124c22cfe454b19fe2c33b9f6cd2eff169be6ad76e698f78f643c0975"
   },
   "hardware/iot-products/r11e-lr9g.md": {
    "section": "hardware",
    "source": "hardware/iot-products/r11e-lr9g.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/r11e-lr9g.md",
    "source_sha256": "a0bf35ccee4a45eeec70c7d45bcda061dbd6fbdb08cf85d0e3e9051712bf49d6",
-   "source_blocks": "db0e853652bc43fe13f568412fcb70a33f63c8d52cff108ebdbebc5b7367ff11b63ac520fa20d1566d0b1c0f89c3648f2c2b9cc4406599ec9a69aad5e7228ff03cf2e822123af546922d814934ee7f135e0bdba921e2475bd47d9cf35e7d9eddd45371f2cdf9e20dcf7023d283ffaa20ecee5b6c2b0d966a945c5f67732a6bc3967cc822206c80504a833417b9290be8e96d055790f1e441"
+   "source_blocks": "db0e853652bc43fe13f568412fcb70a33f63c8d52cff108ebdbebc5b7367ff11b63ac520fa20d1566d0b1c0f89c3648f2c2b9cc4406599ec9a69aad5e7228ff03cf2e822123af546922d814934ee7f135e0bdba921e2475bd47d9cf35e7d9eddd45371f2cdf9e20dcf7023d283ffaa20ecee5b6c2b0d966a945c5f67732a6bc3967cc822206c80504a833417b9290be8e96d055790f1e441",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "fe760186e6c35c84dff23a463e42906bbfb11d6f2ee161b12899eb0c706cb53a",
+   "mdx_checked_sha256": "fe760186e6c35c84dff23a463e42906bbfb11d6f2ee161b12899eb0c706cb53a"
   },
   "hardware/iot-products/tg-bt5-in.md": {
    "section": "hardware",
    "source": "hardware/iot-products/tg-bt5-in.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/tg-bt5-in.md",
    "source_sha256": "c23a3b006d4740964bb48319530036c3b62406767209f18a7fd120c8e093c666",
-   "source_blocks": "db0e8536dc30651cad747d095ade1dab564ddc8327d16cc5dcc026afefa3f9bb8fa862851e16f7b3ab5b882811147b3752e532bf2fcb70a39ab3af372c6d8e297337f3d0fbcc084064e17f97b928272635860b27422416ec1e5c2868396f4d7136a6b9b5abd38e25678fca780b8f9ae5252a3f872a659c34460a1f6daf905ff471ced9d1f448aafe5e40fbb085b3d697cff20ab7efe8becc0b984eddb0aca91d90f1e44104373700be12dd016bf035208d5958c2770cff6dca458e5a4c4ae35d445420334feeb1f74a388eea9fc060d014318f144912179a6a4ed938893eeabdc6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f2274cc76417af175bbfbeb19c0136f53e1302c9974eb73596c9d028bb421f48b1795dea8ff8273e6"
+   "source_blocks": "db0e8536dc30651cad747d095ade1dab564ddc8327d16cc5dcc026afefa3f9bb8fa862851e16f7b3ab5b882811147b3752e532bf2fcb70a39ab3af372c6d8e297337f3d0fbcc084064e17f97b928272635860b27422416ec1e5c2868396f4d7136a6b9b5abd38e25678fca780b8f9ae5252a3f872a659c34460a1f6daf905ff471ced9d1f448aafe5e40fbb085b3d697cff20ab7efe8becc0b984eddb0aca91d90f1e44104373700be12dd016bf035208d5958c2770cff6dca458e5a4c4ae35d445420334feeb1f74a388eea9fc060d014318f144912179a6a4ed938893eeabdc6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f2274cc76417af175bbfbeb19c0136f53e1302c9974eb73596c9d028bb421f48b1795dea8ff8273e6",
+   "status": "partial",
+   "pendingBlocks": 5,
+   "overlay_sha256": "27ace93168e344d287d088800fd8f197583edec8be3095893cba597568f3dcef",
+   "mdx_checked_sha256": "27ace93168e344d287d088800fd8f197583edec8be3095893cba597568f3dcef"
   },
   "hardware/iot-products/tg-bt5-out.md": {
    "section": "hardware",
    "source": "hardware/iot-products/tg-bt5-out.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/iot-products/tg-bt5-out.md",
    "source_sha256": "da056a7037e2445a1241c6da4fc1812c06b3d65edb64d651bf894aa51e9a67df",
-   "source_blocks": "db0e8536692a35b4183ca6a05ade1dab564ddc8327d16cc5dcc026afefa3f9bb8fa862851e16f7b3b8c16a476dad6c44bdb46e8e2fcb70a3d39aaf932c6d8e297337f3d00f8cb46264e17f97901db8a035860b27cc2f9b791e5c28688105a73636a6b9b5baea45e4ca0b24121c6c5350678fca780b8f9ae5252a3f872a659c34460a1f6daf905ff471ced9d1f448aafe5e40fbb085b3d697cff20ab7efe8becc0b984eddb0aca91d90f1e44104373700f6db3c056bf035208d5958c2770cff6dca458e5a4c4ae35d4dc1a5e34feeb1f7e90d537a9fc060d014318f144912179a6a4ed938893eeabdc6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f2274cc76417af175bbfbeb19c0136f532939d69824d0e4e76c9d028bb421f48b1795dea8ff8273e6"
+   "source_blocks": "db0e8536692a35b4183ca6a05ade1dab564ddc8327d16cc5dcc026afefa3f9bb8fa862851e16f7b3b8c16a476dad6c44bdb46e8e2fcb70a3d39aaf932c6d8e297337f3d00f8cb46264e17f97901db8a035860b27cc2f9b791e5c28688105a73636a6b9b5baea45e4ca0b24121c6c5350678fca780b8f9ae5252a3f872a659c34460a1f6daf905ff471ced9d1f448aafe5e40fbb085b3d697cff20ab7efe8becc0b984eddb0aca91d90f1e44104373700f6db3c056bf035208d5958c2770cff6dca458e5a4c4ae35d4dc1a5e34feeb1f7e90d537a9fc060d014318f144912179a6a4ed938893eeabdc6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f2274cc76417af175bbfbeb19c0136f532939d69824d0e4e76c9d028bb421f48b1795dea8ff8273e6",
+   "status": "partial",
+   "pendingBlocks": 43,
+   "overlay_sha256": "dfd1846f5bacea98e25a6285ef41d77e844a54e0d12bb5f34bfdc495cc6679d8",
+   "mdx_checked_sha256": "dfd1846f5bacea98e25a6285ef41d77e844a54e0d12bb5f34bfdc495cc6679d8"
   },
   "hardware/iot-products/tg-lr-setup-guide.md": {
    "section": "hardware",
@@ -59861,5 +59921,5 @@
    "source_blocks": "0de17bbcd39dbf61cb3f91d52c6766fce2ff75aef8c95076c2da5e4338f80dc92523263fb781ef555cbc9b8c722c4d4ca65be6c03e536b98b1caa9bdda3bf031707344600ae44ecdfbb50b65dbb81d7fcf5b70cdb5544b251ab120d2"
   }
  },
- "generated_at": "2026-12-19T19:26:21+00:00"
+ "generated_at": "2026-12-19T19:56:02+00:00"
 }

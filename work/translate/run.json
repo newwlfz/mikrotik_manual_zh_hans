@@ -1,30 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T18:59:41.676Z",
- "finished_at": "2026-12-19T19:27:58.024Z",
+ "started_at": "2026-12-19T19:30:21.297Z",
+ "finished_at": "2026-12-19T19:57:00.284Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 637,
- "translated_blocks": 196,
- "translated_titles": 11,
+ "translated": 1288,
+ "translated_blocks": 695,
+ "translated_titles": 19,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 196,
- "tm_reused": 441,
+ "llm_translated": 695,
+ "tm_reused": 593,
  "pages": 26,
  "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
@@ -46,14 +36,32 @@
    "sample": "(EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d"
   },
   {
-   "file": "hardware/iot-products/knot-embedded-lte4-ec25-eu-and-kne.md",
-   "reason": "meta_reply",
-   "sample": "Sub-menu: /interface lteFor band selection, roaming, or advanced options, please"
+   "file": "hardware/iot-products/knot-lr8-kit.md",
+   "reason": "length_ratio",
+   "sample": "Another line that should be taken into account is:"
+  },
+  {
+   "file": "hardware/iot-products/knot-lr9g-kit.md",
+   "reason": "length_ratio",
+   "sample": "Another line that should be taken into account is:"
+  },
+  {
+   "file": "hardware/iot-products/r11e-lr2.md",
+   "reason": "not_translated",
+   "sample": "This MikroTik device meets Maximum transmit power limits per ETSI regulations. F"
+  },
+  {
+   "file": "hardware/iot-products/r11e-lr8.md",
+   "reason": "not_translated",
+   "sample": "This MikroTik device meets Maximum transmit power limits per ETSI regulations. F"
+  },
+  {
+   "file": "hardware/iot-products/ltap-lr8-lte-kit.md",
+   "reason": "not_translated",
+   "sample": "This MikroTik device meets Maximum WLAN and LTE transmit power limits per ETSI r"
   }
  ],
- "policy_bilingual": {
-  "etsi-compliance": 3
- },
+ "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
@@ -63,9 +71,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4365,
+  "unchanged": 4375,
   "baselined": 0,
-  "created": 450,
+  "created": 440,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -172,12 +180,12 @@
   ]
  },
  "pending": {
-  "blocks": 8850,
-  "titles": 298,
+  "blocks": 7758,
+  "titles": 281,
   "labels": 2,
   "descriptions": 2,
-  "pages": 317,
-  "units": 9152,
+  "pages": 304,
+  "units": 8043,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -198,8 +206,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 7289,
-    "titles": 154,
+    "blocks": 6197,
+    "titles": 137,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -289,15 +297,7 @@
    },
    {
     "section": "hardware",
-    "path": "iot-products/iaqm-thc2pv-w-and-iaqm-thc2pv-g.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/knot-embedded-lte4-ec25-eu-and-kne.md",
+    "path": "iot-products/knot-lr8-kit.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -305,136 +305,40 @@
    },
    {
     "section": "hardware",
-    "path": "iot-products/knot-embedded-lte4-global-eg25-g-and-kne.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/knot-lr8-kit.md",
-    "blocks": 118,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/knot-lr8g-kit.md",
-    "blocks": 108,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/knot-lr9-kit.md",
-    "blocks": 136,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "iot-products/knot-lr9g-kit.md",
-    "blocks": 119,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/knot.md",
-    "blocks": 136,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/l14g-2ax-bt5-hl9-and-eg800q.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/l14g-2ax-bt5-lr8-and-eg800k.md",
-    "blocks": 33,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "iot-products/ltap-lr8-lte-kit.md",
-    "blocks": 63,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/ltap-lr8-lte6-kit.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/ltap-lr8g-lte6-kit.md",
-    "blocks": 28,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "iot-products/r11e-lr2.md",
-    "blocks": 45,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "iot-products/r11e-lr8.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/r11e-lr8g.md",
-    "blocks": 30,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "iot-products/r11e-lr9.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/r11e-lr9g.md",
-    "blocks": 30,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/tg-bt5-in.md",
-    "blocks": 51,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -442,7 +346,7 @@
    {
     "section": "hardware",
     "path": "iot-products/tg-bt5-out.md",
-    "blocks": 51,
+    "blocks": 37,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2764,9 +2668,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 196505,
-  "completion": 93364,
-  "calls": 129
+  "prompt": 471325,
+  "completion": 315967,
+  "calls": 347
  },
  "model": "deepseek-v4.1-flash",
  "error": null

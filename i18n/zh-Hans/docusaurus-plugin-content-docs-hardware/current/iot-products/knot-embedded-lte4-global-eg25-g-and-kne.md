@@ -3,7 +3,7 @@ title: "KNOT Embedded LTE4 Global EG25-G&KNe"
 slug: /knot-embedded-lte4-global-eg25-g-and-kne
 source: https://manual.mikrotik.com/hardware/knot-embedded-lte4-global-eg25-g-and-kne
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T18:59:40.157Z"
+translated_at: "2026-12-19T19:30:20.324Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -157,22 +157,22 @@ GPIO 引脚位于外壳下方的板卡上，如图所示：
 
 **注意：** *数字输入电压最大为 0-24 V。*
 
-Tamper switch: Input is equipped with internal Pull-up resistor. To receive a logical "0" on the pin, the voltage should be between 0-1.2 V;
+防拆开关：输入引脚配有内部上拉电阻。要使引脚接收到逻辑“0”，电压应在 0-1.2 V 之间；
 
-To receive a logical "1" on the pin, the voltage should be between 1.2-24V.
+要使引脚接收到逻辑“1”，电压应在 1.2-24 V 之间。
 
-## Accessories
+## 配件 {#accessories}
 
-The package includes the following accessories that come with the device:
+包装中包含设备随附的以下配件：
 
 ![KNOT Embedded accessories: K-91 fastening set and 5 V 0.8 A power adapter](/img/08c5b42d7bb22d3a.webp)
 
-### Antennas can be purchased separately
+### 天线可单独购买 {#antennas-can-be-purchased-separately}
 
 | **HGO-LTE-W** | **ACGPSA** |
 | --- | --- |
 | ![White LTE antenna that can be purchased separately](/img/4b4ec2b339b71935.webp) | ![GNSS puck antenna with cable and SMA connector](/img/d891612d324286e3.webp) |
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。

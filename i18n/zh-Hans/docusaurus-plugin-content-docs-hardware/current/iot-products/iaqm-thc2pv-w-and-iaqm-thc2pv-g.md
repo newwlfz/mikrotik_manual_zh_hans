@@ -1,12 +1,13 @@
 ---
-title: "IAQM-THC2PV-W and IAQM-THC2PV-G"
+title: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
 slug: /iaqm-thc2pv-w-and-iaqm-thc2pv-g
 source: https://manual.mikrotik.com/hardware/iaqm-thc2pv-w-and-iaqm-thc2pv-g
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T18:59:40.157Z"
+translated_at: "2026-12-19T19:30:20.324Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
 ---
 
 本指南可下载为 <a href="/assets/files/iaqm-thc2pv-w-and-iaqm-thc2pv-g-927674a7391e482b2eba3c445347e3bd.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -186,84 +187,84 @@ VOC 单元会影响空气质量数据在不同平台上的显示方式。使用 
 
 #### 恢复出厂设置 {#factory-reset}
 
-Tap (50 ms – 1 s) to reach **Factory Reset** and hold (1 s) to select it. Hold (1 s) on **Confirm Factory Reset**; the device resets and reboots.
+轻按（50 ms – 1 s）切换至 **Factory Reset**，按住（1 s）进行选择。在 **Confirm Factory Reset** 上按住（1 s）；设备将重置并重启。
 
 #### Reboot
 
-Tap (50 ms – 1 s) to reach **Reboot** and hold (1 s) to reboot the device.
+轻按（50 ms – 1 s）切换至 **Reboot**，按住（1 s）重启设备。
 
 :::note
-Factory Reset is necessary for situations where the device button is locked.
+当设备按钮被锁定时，需要使用 Factory Reset。
 :::
 
-## Claire and Google Nest
+## Claire 和 Google Nest {#claire-and-google-nest}
 
-If you have a Google Nest speaker or display with a Thread radio and would like to pair Claire with this ecosystem:
+如果您的 Google Nest 音箱或显示屏带有 Thread 无线电，并希望将 Claire 与该生态系统配对：
 
 ### Claire
 
-1. Hold the side button for 3 seconds to open the menu. Choose **Pairing code** option (you can short press the button for 50ms to 1s to cycle through the other menu settings). With **Pairing code** selected, press side button for 1 second and it will display the **Matter QR code**.
+1. 按住侧边按钮 3 秒以打开菜单。选择 **Pairing code** 选项（可短按按钮 50ms 至 1s，以循环切换其他菜单设置）。选中 **Pairing code** 后，按住侧边按钮 1 秒，屏幕上将显示 **Matter 二维码**。
 
 ### Phone
 
-1. Open Google **Home** app and tap **(+)** **Add** → **(+)** **Device**:
-2. Scan the **Matter QR code** shown on the **Claire**'s display with your phone (camera).
-3. Follow the remaining prompts to complete the pairing process.
+1. 打开 Google **Home** 应用，然后依次点按 **(+)** **Add** → **(+)** **Device**：
+2. 使用手机（摄像头）扫描 **Claire** 显示屏上显示的 **Matter 二维码**。
+3. 按照其余提示完成配对过程。
 
-## Claire and Apple HomePod
+## Claire 和 Apple HomePod {#claire-and-apple-homepod}
 
-If you have an Apple HomePod or Apple TV with a Thread radio and would like to pair the device with this ecosystem:
+如果你有带 Thread 射频的 Apple HomePod 或 Apple TV，并希望将该设备与此生态系统配对：
 
 ### Claire
 
-1. Hold the side button for 3 seconds to open the menu. Choose **Pairing code** option (you can short press the button for 50ms to 1s to cycle through the other menu settings). With **Pairing code** selected, press side button for 1 second and it will display the **Matter QR code**.
+1. 按住侧面按钮 3 秒以打开菜单。选择 **Pairing code** 选项（短按按钮 50 ms 至 1 s 可在其他菜单设置之间切换）。选中 **Pairing code** 后，按住侧面按钮 1 秒，屏幕将显示 **Matter QR code**。
 
 ### iPhone
 
-1. Open **Home** app and tap **Add Accessory** (+).
-2. Scan the **Matter QR code** shown on the **Claire**'s display with your iPhone (camera).
-3. Follow the remaining prompts to complete the pairing process.
+1. 打开 **Home** app 并轻点 **Add Accessory**（+）。
+2. 使用 iPhone（摄像头）扫描 **Claire** 显示屏上显示的 **Matter QR code**。
+3. 按照其余提示完成配对过程。
 
-Once paired, the device will appear in your Apple **Home** app, and you can view air quality data from there.
+配对完成后，设备将出现在你的 Apple **Home** app 中，你可以在其中查看空气质量数据。
 
 :::tip
-If you have trouble pairing the device, sometimes it is beneficial to restart your iPhone first.
+如果配对设备时遇到问题，有时先重启 iPhone 会有所帮助。
 :::
 
-## Claire and Amazon Alexa
+## Claire 和 Amazon Alexa {#claire-and-amazon-alexa}
 
-If you have an Amazon Alexa device (that supports Matter) and would like to pair Claire with this ecosystem:
+如果有支持 Matter 的 Amazon Alexa 设备，并希望将 Claire 与该生态系统配对：
 
 ### Claire
 
-1. Hold the side button for 3 seconds to open the menu. Choose **Pairing code** option (you can short press the button for 50ms to 1s to cycle through the other menu settings). With **Pairing code** selected, press side button for 1 second and it will display the **Matter QR code**.
+1. 按住侧边按钮 3 秒打开菜单。选择 **Pairing code** 选项（短按按钮 50ms 至 1s 可在其他菜单设置之间切换）。选中 **Pairing code** 后，按住侧边按钮 1 秒，将显示 **Matter QR code**。
 
 ### Phone
 
-1. In the **Amazon Alexa app**, select **Add device** → **Other** → **Matter**, then continue with the steps, which will lead you to scan the QR code.
-2. Scan the **Matter QR code** shown on the **Claire**'s display with your phone (camera).
-3. Follow the remaining prompts to complete the pairing process.
+1. 在 **Amazon Alexa app** 中，选择 **Add device** → **Other** → **Matter**，然后继续按步骤操作，最终将进入扫描二维码的步骤。
+2. 使用手机（摄像头）扫描 **Claire** 显示屏上显示的 **Matter 二维码**。
+3. 按照其余提示完成配对过程。
 
-After pairing, you will be asked to set up multiple devices/sensors (you can put them into the same group).
+配对后，系统将要求设置多个设备/传感器（可将它们放入同一组）。
 
-## Mounting instruction
+## 安装说明 {#mounting-instruction}
 
-1. To mount the device on a wall and supply power via the DC terminal, remove the small cover using a flat-head screwdriver or a utility knife. Ensure correct polarity when connecting the DC power wires. Do not reverse the polarity.
-2. Use the supplied mounting template to mark the required drill holes for the wall bracket and, if needed, the cable entry hole.
-    - Position 1 – mounting with the security screw (recommended for public installations). Use two screws at the sides for fixation.
-    - Position 2 – mounting without the security screw.
-3. For concrete or brick surfaces, drill the holes using a 5 mm drill bit.
-4. Install the mounting bracket: insert wall plugs, align the bracket, insert the screws, and tighten firmly.
-5. Attach the device to the mounting bracket.
-6. For public installations, secure the device using the included security screw. Use a T9 Torx drive bit to tighten the screw.
+1. 要将设备安装在墙上并通过 DC 端子供电，请使用一字螺丝刀或美工刀拆下小盖板。连接 DC 电源线时，确保极性正确。不得反接极性。
+2. 使用随附的安装模板标记墙壁支架所需的钻孔位置，如有需要，同时标记电缆入口孔。
+    - 位置 1 – 使用防盗螺丝安装（建议用于公共场所安装）。使用两侧的两颗螺丝固定。
+    - 位置 2 – 不使用防盗螺丝安装。
+3. 对于混凝土或砖墙表面，使用 5 mm 钻头钻孔。
+4. 安装支架：插入膨胀管，对齐支架，插入螺丝，然后拧紧。
+5. 将设备安装到支架上。
+6. 公共场所安装时，使用随附的防盗螺丝固定设备。使用 T9 Torx 批头拧紧螺丝。
 
 ![Wall mounting of the device in Position 1 and Position 2, with bracket, screws and wall plugs](/img/b16b32e4439ceeb0.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: Mikrotikls SIA, Unijas iela 2, Riga, LV-1039, Латвия, support@mikrotik.com. Сделано см. на упаковке.
+制造商：Mikrotikls SIA, Unijas iela 2, Riga, LV-1039, 拉脱维亚，support@mikrotik.com。生产信息请见包装。
 
 Продукты MikroTik, которые поставляются в Евразийский таможенный союз, оцениваются с учетом соответствующих требований и помечены знаком EAC, как показано ниже:
 
@@ -273,15 +274,15 @@ After pairing, you will be asked to set up multiple devices/sensors (you can put
 
 ![CE mark](/img/6f53abac46c9e31f.jpg)
 
-Manufacturer: Mikrotikls SIA, Unijas iela 2, Riga, Latvia, LV1039.
+制造商：Mikrotikls SIA, Unijas iela 2, Riga, 拉脱维亚, LV1039。
 
-Hereby, Mikrotīkls SIA declares that the radio equipment IAQM-THC2PV-W and IAQM-THC2PV-G is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线电设备 IAQM-THC2PV-W 和 IAQM-THC2PV-G 符合指令 2014/53/EU。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
 
-## UK compliance notice
+## 英国合规声明 {#uk-compliance-notice}
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-The CE marking on this device satisfies the requirements of applicable UK regulations.
+本设备上的 CE 标志符合适用的英国法规要求。
 
 ### Bluetooth / IEEE 802.15.4 (LR-WPAN)
 
@@ -289,22 +290,21 @@ The CE marking on this device satisfies the requirements of applicable UK regula
 | --- | --- | --- |
 | | IEEE 802.15.4 (LR-WPAN) | 2400-2483.5 MHz / 8 dBm (Max EIRP) |
 
-**Bluetooth Qualified Product**
+**Bluetooth 认证产品**
 
 ![Bluetooth logo](/img/cf3c8d2919f980e2.webp)
 
-This product has successfully completed Bluetooth Qualification Process. For more information on Bluetooth Qualified products please use the following link: https://launchstudio.bluetooth.com/Listings/Search
+本产品已成功完成 Bluetooth 认证流程。要了解 Bluetooth 认证产品的更多信息，请使用以下链接：https://launchstudio.bluetooth.com/Listings/Search
 
-The Bluetooth® word mark and logos are registered trademarks owned by Bluetooth SIG, Inc. and any use of such marks by Mikrotikls SIA is under license. Other trademarks and trade names are those of their respective owners.
+Bluetooth® 文字商标和徽标是 Bluetooth SIG, Inc. 拥有的注册商标，Mikrotikls SIA 对任何此类标记的使用均已获得许可。其他商标和商品名称均为其各自所有者的财产。
 
 :::note
 
-The regulatory label and manufacturer information for this device are printed on a label affixed to the bottom of the unit.
-Please refer to this label for the model number, serial number, and compliance markings.
-
+本设备的法规标签和制造商信息印在设备底部的标签上。
+请参阅该标签以获取型号、序列号和合规标志。
 :::
 
-*Note. The information contained here is subject to change. Please visit the product page on [www.mikrotik.com](https://www.mikrotik.com/) for the most up to date version of this document.*
+*注：此处包含的信息可能会发生变化。请访问 [www.mikrotik.com](https://www.mikrotik.com/) 上的产品页面以获取本文档的最新版本。*
 
 ## Federal Communication Commission Interference Statement
 
@@ -312,24 +312,24 @@ Please refer to this label for the model number, serial number, and compliance m
 | --- | --- |
 | IAQM-THC2PV-W, IAQM-THC2PV-G | TV7THC2PV |
 
-This equipment has been tested and found to comply with the limits for a Class B digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation.
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
 
 ![FCC mark](/img/ce6fc3eb10b9a1e6.webp)
 
-This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instructions, may cause harmful interference to radio communications. However, there is no guarantee that interference will not occur in a particular installation. If this equipment does cause harmful interference to radio or television reception, which can be determined by turning the equipment off and on, the user is encouraged to try to correct the interference by one or more of the following measures:
+本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来判断），建议用户尝试通过以下一项或多项措施来纠正干扰：
 
-- Reorient or relocate the receiving antenna.
-- Increase the separation between the equipment and receiver.
-- Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.
-- Consult the dealer or an experienced radio/TV technician for help.
+- 调整接收天线的方向或位置。
+- 增大设备与接收器之间的间距。
+- 将设备连接到与接收器所接电路不同的插座上。
+- 咨询经销商或有经验的无线电／电视技术人员以寻求帮助。
 
-**FCC Caution:** Any changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate this equipment.
+**FCC 警告：** 未经合规责任方明确批准的任何更改或修改，都可能导致用户无权操作本设备。
 
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation.
+本设备符合 FCC 规则第 15 部分的规定。其运行须满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致意外运行的干扰。
 
-*Note: This unit was tested with shielded cables on the peripheral devices. Shielded cables must be used with the unit to ensure compliance.*
+*注：本设备已使用带屏蔽的线缆与外设进行测试。必须使用带屏蔽的线缆连接本设备，以确保符合要求。*
 
-**Exposure to Radio Frequency Radiation:** This MikroTik equipment complies with the FCC radiation exposure limits set forth for an uncontrolled environment. This MikroTik device should be installed and operated no closer than 20 centimeters from your body, occupational user, or the general public.
+**射频辐射暴露：** 本 MikroTik 设备符合 FCC 针对非受控环境规定的辐射暴露限值。安装和操作本 MikroTik 设备时，与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
 ## Innovation, Science and Economic Development Canada
 
@@ -337,18 +337,18 @@ This device complies with Part 15 of the FCC Rules. Operation is subject to the 
 | --- | --- |
 | IAQM-THC2PV-W, IAQM-THC2PV-G | 7442A-THC2PV |
 
-This device contains license-exempt transmitter(s)/receiver(s) that comply with Innovation, Science and Economic Development Canada’s license-exempt RSS(s). Operation is subject to the following two conditions: (1) This device may not cause interference. (2) This device must accept any interference, including interference that may cause undesired operation of the device.
+本设备包含符合加拿大创新、科学和经济发展部免许可 RSS 的免许可发射器/接收器。操作须满足以下两个条件：(1) 本设备不得造成干扰。(2) 本设备必须接受任何干扰，包括可能导致设备运行异常的干扰。
 
 L’émetteur/récepteur exempt de licence contenu dans le présent appareil est conforme aux CNR d’Innovation, Sciences et Développement économique Canada applicables aux appareils radio exempts de licence. L’exploitation est autorisée aux deux conditions suivantes: 1) L’appareil ne doit pas produire de brouillage; 2) L’appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d’en compromettre le fonctionnement.
 
-This Class B digital apparatus complies with Canadian ICES-003.
+本 B 类数字设备符合加拿大 ICES-003 标准。
 
 Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Canada.
 
 CAN ICES-003 (B) / NMB-003 (B)
 
-**Exposure to Radio Frequency Radiation:** This MikroTik equipment complies with the IC radiation exposure limits set forth for an uncontrolled environment. This MikroTik device should be installed and operated no closer than 20 centimeters from your body, occupational user, or the general public.
+**射频辐射暴露：** 本 MikroTik 设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和操作本 MikroTik 设备时，与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
-**Exposition aux rayonnements de radiofréquence :** cet équipement MikroTik est conforme aux limites d’exposition aux rayonnements IC définies pour un environnement non contrôlé. Cet appareil MikroTik doit être installé et utilisé à moins de 20 centimètres de votre corps, de l’utilisateur professionnel ou du grand public.
+**射频辐射暴露：** 本 MikroTik 设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和操作本 MikroTik 设备时，与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
 \#92994

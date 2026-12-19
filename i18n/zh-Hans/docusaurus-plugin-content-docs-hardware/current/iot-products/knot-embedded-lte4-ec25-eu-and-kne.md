@@ -6,7 +6,7 @@ captured_at: '2026-12-19T08:53:52.812Z'
 translated_at: "2026-12-19T18:59:40.157Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本指南可下载为 <a href="/assets/files/knot-embedded-lte4-ec25-eu-and-kne-1113311d8358f69531fb894713b38b2a.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -118,7 +118,7 @@ KNOT Embedded LTE4 是一款小巧但功能强大的工业 LTE 网关，专为�
 
 ## 蜂窝调制解调器配置 {#cellular-modem-configuration}
 
-Sub-menu: /interface lteFor band selection, roaming, or advanced options, please refer to the LTE Guide.
+子菜单：/interface lteFor 频段选择、漫游或高级选项，请参阅 LTE 指南。
 
 ## GNSS configuration
 
