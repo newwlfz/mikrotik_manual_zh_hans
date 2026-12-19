@@ -3,7 +3,7 @@ title: "CRS326-4C+20G+2Q+RM"
 slug: /crs326-4c-plus-20g-plus-2q-plus-rm
 source: https://manual.mikrotik.com/hardware/crs326-4c-plus-20g-plus-2q-plus-rm
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
+translated_at: "2026-12-19T22:55:06.597Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -66,13 +66,13 @@ RouterOS 和 SwOS 的完整文档位于：https://mt.lv/help 可以使用 WebFig
 
 Marvell Prestera 交换芯片功能用户手册
 
-The device supports booting either RouterOS (for full routing and switching functionality) or SwOS (for switch-only operation). By default, the device boots into RouterOS, but you can switch to the other operating system as follows:
+该设备支持启动 RouterOS（用于完整的路由和交换功能）或 SwOS（仅用于交换操作）。设备默认启动进入 RouterOS，但可以按如下方式切换到另一操作系统：
 
-- From SwOS: Go to the System menu and click the Boot RouterOS button at the bottom of the page.
-- From RouterOS: Open System → RouterBOARD → Settings and select Boot OS.
-It is also possible to choose the operating system and configure other boot options using the serial console menu.
+- 从 SwOS：进入 System 菜单，然后单击页面底部的 Boot RouterOS 按钮。
+- 从 RouterOS：打开 System → RouterBOARD → Settings 并选择 Boot OS。
+也可以使用串口控制台菜单选择操作系统并配置其他启动选项。
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
 | **Product Code** | CRS326‑4C+20G+2Q+RM |
 | --- | --- |
@@ -91,23 +91,23 @@ It is also possible to choose the operating system and configure other boot opti
 | **Operating Temperature** | ‑20 °C to +60 °C |
 | **Case Dimensions** | 443 × 258 × 44 mm |
 
-Please visit help pages for MikroTik SFP module compatibility table: MikroTik wired interface compatibility
+请访问帮助页面查看 MikroTik SFP 模块兼容性表：MikroTik 有线接口兼容性
 
-## Reset button
+## Reset 按钮 {#reset-button}
 
-The RouterBOOT reset button has the following functions. Press the button and apply the power, then:
+RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后：
 
-- Release the button when green LED starts flashing, to reset RouterOS configuration to defaults.
-- Release the button when the LED turns solid green to clear all configuration and defaults.
-- Hold the Reset button and power on your device (wait until the "USR" led is blinking then stable "On", and when the "USR" led is "Off" - release the Reset button) - the device is booting in bootp mode to reinstall RouterOS using Netinstall. **The MGMT/BOOT Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+- 当绿色 LED 开始闪烁时松开按钮，以将 RouterOS 配置重置为默认值。
+- 当 LED 变为常亮绿色时松开按钮，以清除所有配置并恢复默认值。
+- 按住 Reset 按钮并为设备上电（等待“USR” LED 闪烁后变为稳定的“On”，当“USR” LED 为“Off”时松开 Reset 按钮）——设备将启动进入 bootp 模式，以使用 Netinstall 重新安装 RouterOS。**MGMT/BOOT 以太网端口用于 Netinstall 过程。** 有关使用 Netinstall 恢复工具的详情，请参阅 RouterOS 文档。
+无论采用上述哪一选项，如果在设备通电前按下按钮，系统将加载备份的 RouterBOOT 加载器。该功能可用于 RouterBOOT 调试和恢复。
 
-## Accessories
+## 配件 {#accessories}
 
-Package includes the following accessories that come with the device:
+包装包含随设备附带的以下配件：
 
 ![CRS326-4C+20G+2Q+RM accessories: screw and feet kit K10, two IEC cords and rack ears](/img/a00204c74fd80c9c.webp)
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。

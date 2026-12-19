@@ -249,6 +249,96 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "CRS326-4C+20G+2Q+RM",
+   "original": "CRS326-4C+20G+2Q+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS328-24P-4S+RM",
+   "original": "CRS328-24P-4S+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS328-4C-20S-4S+RM",
+   "original": "CRS328-4C-20S-4S+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS354-48G-4S+2Q+RM",
+   "original": "CRS354-48G-4S+2Q+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS354-48P-4S+2Q+RM",
+   "original": "CRS354-48P-4S+2Q+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS418-8P-8G-2S+5axQ2axQ-RM",
+   "original": "CRS418-8P-8G-2S+5axQ2axQ-RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS418-8P-8G-2S+RM",
+   "original": "CRS418-8P-8G-2S+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS504-4XQ-IN",
+   "original": "CRS504-4XQ-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS504-4XQ-OUT",
+   "original": "CRS504-4XQ-OUT",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS510-8XS-2XQ-IN",
+   "original": "CRS510-8XS-2XQ-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS518-16XS-2XQ-RM",
+   "original": "CRS518-16XS-2XQ-RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS520-4XS-16XQ-RM",
+   "original": "CRS520-4XS-16XQ-RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS804-4DDQ-hRM",
+   "original": "CRS804-4DDQ-hRM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS812-8DS-2DQ-2DDQ-RM",
+   "original": "CRS812-8DS-2DQ-2DDQ-RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CSS318-16G-2S+IN",
+   "original": "CSS318-16G-2S+IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CSS326-24G-2S+RM",
+   "original": "CSS326-24G-2S+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CSS610-8G-2S+IN",
+   "original": "CSS610-8G-2S+IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CSS610-8P-2S+IN",
+   "original": "CSS610-8P-2S+IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Chateau 5G",
    "original": "Chateau 5G",
    "reason": "model-kept-proper-noun"
@@ -434,6 +524,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "FiberBox",
+   "original": "FiberBox",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "FiberBox Plus",
+   "original": "FiberBox Plus",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "FlashFig",
    "original": "FlashFig",
    "reason": "model-kept-proper-noun"
@@ -461,6 +561,11 @@
   {
    "key": "GPEN21",
    "original": "GPEN21",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "GPERx6",
+   "original": "GPERx6",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -1491,6 +1596,11 @@
   {
    "key": "mAP lite",
    "original": "mAP lite",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "netFiber 9",
+   "original": "netFiber 9",
    "reason": "model-kept-proper-noun"
   },
   {

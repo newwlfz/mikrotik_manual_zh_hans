@@ -3,7 +3,7 @@ title: "CRS328-24P-4S+RM"
 slug: /crs328-24p-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs328-24p-4s-plus-rm
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
+translated_at: "2026-12-19T22:55:06.597Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -52,39 +52,39 @@ translation_source: "llm"
 
 ## 供电 {#powering}
 
-The unit is equipped with one IEC type AC power input, which accepts 100-240 V **⏦** powering (~ 50/60 Hz 7 A max). The power consumption of this device itself under maximum load is up to 44 W.
+设备配备一个 IEC 型交流电源输入接口，支持 100-240 V **⏦** 供电（约 50/60 Hz，最大 7 A）。该设备自身在最大负载下的功耗最高为 44 W。
 
-## Configuration
+## 配置 {#configuration}
 
-Full documentation for both RouterOS and SwOS is available at: https://mt.lv/help You can configure the device using WebFig in a web browser or the "WinBox" configuration tool https://mt.lv/winbox. **Multiple configuration methods are available to ensure accessibility.**
-**To start setup, open http://192.168.88.1 in a web browser to start setup. If the IP address is unavailable, use WinBox and choose the "Neighbors" tab to find the device. Proceed to connect using the MAC address. The username is "admin", and there is no password (or, for some models, check user and wireless passwords on the sticker).
-The device is equipped with an RJ45 serial port, set by default to 115200 bit/s, 8 data bits, 1 stop bit, no parity. For recovery purposes, it is possible to reinstall the device from the network, see the Reset button.
+RouterOS 和 SwOS 的完整文档位于：https://mt.lv/help 可以使用 WebFig 在网页浏览器中配置设备，或使用 “WinBox” 配置工具 https://mt.lv/winbox。**提供多种配置方式，以确保均可访问。**
+**开始设置时，在网页浏览器中打开 http://192.168.88.1 即可进入设置。如果该 IP 地址不可用，请使用 WinBox 并选择 “Neighbors” 选项卡查找设备。然后使用 MAC 地址进行连接。用户名为 “admin”，没有密码（部分型号的用户密码和无线密码请查看标签上的标注）。
+设备配备 RJ45 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。为便于恢复，可以通过网络重新安装设备，请参阅 Reset button。
 
-Marvell Prestera switch chip features user manual
+Marvell Prestera 交换芯片功能用户手册
 
-The device supports booting either RouterOS (for full routing and switching functionality) or SwOS (for switch-only operation). By default, the device boots into RouterOS, but you can switch to the other operating system as follows:
+该设备支持启动 RouterOS（用于完整的路由和交换功能）或 SwOS（仅用于交换操作）。设备默认启动进入 RouterOS，但可以按如下方式切换到另一操作系统：
 
-- From SwOS: Go to the System menu and click the Boot RouterOS button at the bottom of the page.
-- From RouterOS: Open System → RouterBOARD → Settings and select Boot OS.
-It is also possible to choose the operating system and configure other boot options using the serial console menu.
+- 从 SwOS：进入 System 菜单，然后单击页面底部的 Boot RouterOS 按钮。
+- 从 RouterOS：打开 System → RouterBOARD → Settings 并选择 Boot OS。
+也可以使用串口控制台菜单选择操作系统并配置其他启动选项。
 
-## Power output
+## 电源输出 {#power-output}
 
-This device can supply PoE powering to external devices from its Ethernet ports. The output voltage will be selected automatically, depending on what kind of voltage the connected device requires. The device can power both 802.3af/at devices and devices that accept passive PoE power. If necessary, the output voltage can be switched manually. By default the PoE mode is set to auto, it will not damage devices and will auto-detect devices with PoE support and the needed voltage. Once a PoE device is detected, it will be powered and the PoE LEDs will turn on.
-The PoE out ports is grouped in three PoE out groups of 8 ports each (PSE8). Total device PoE limit = 450w (150w per PSE8 group).
-Each port can provide up to 30 W with high voltage, and 26,5 W with low voltage power output.
+该设备可通过其以太网端口为外部设备提供 PoE 供电。输出电压将自动选择，具体取决于所连接设备所需的电压类型。该设备既可为 802.3af/at 设备供电，也可为接受被动 PoE 供电的设备供电。如有必要，可手动切换输出电压。默认情况下，PoE 模式设置为 auto，不会损坏设备，并会自动检测支持 PoE 且需要相应电压的设备。检测到 PoE 设备后，将为其供电，PoE LED 将点亮。
+PoE 输出端口分为三个 PoE 输出组，每组 8 个端口（PSE8）。设备 PoE 总限制 = 450 W（每个 PSE8 组 150 W）。
+每个端口在高电压下可提供最高 30 W，在低电压输出下可提供 26.5 W。
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-**Reset button**:
+**Reset 按钮**：
 
-- Hold this button during boot time until the USR LED light starts flashing, release the button to reset RouterOS configuration.
-- Keep holding the button for 5 more seconds or until the user LED turns off, then release it to make the RouterBOARD look for Netinstall servers. **The first Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Release the button before LED begins to flash, to only load backup RouterBOOT without resetting. This is useful for RouterBOOT debugging and recovery.
-**Mode button:**
-The action of the mode buttons can be configured from RouterOS software to execute any user-supplied RouterOS script. You can also disable this button. The mode button can be configured in RouterOS menu /system routerboard mode-button
+- 在启动期间按住此按钮，直到 USR LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 继续按住按钮 5 秒或直到用户 LED 熄灭，然后松开按钮，使 RouterBOARD 查找 Netinstall 服务器。**第一个以太网端口用于 Netinstall 过程。**有关使用 Netinstall 恢复实用工具的详细信息，请参阅 RouterOS 文档。
+无论使用上述哪个选项，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载程序。在 LED 开始闪烁之前松开按钮，则仅加载备份 RouterBOOT 而不进行重置。这对于 RouterBOOT 调试和恢复很有用。
+**模式按钮：**
+可通过 RouterOS 软件配置模式按钮的操作，以执行任何用户提供的 RouterOS 脚本。也可以禁用此按钮。模式按钮可在 RouterOS 菜单 /system routerboard mode-button 中配置。
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
 | **Product Code** | CRS328-24P-4S+RM |
 | --- | --- |
@@ -102,23 +102,23 @@ The action of the mode buttons can be configured from RouterOS software to execu
 | **Case Dimensions** | 443 × 300 × 44 mm |
 | **PoE-Out Support** | 802.3af/at, Passive PoE on all 24 Ethernet ports |
 
-Please visit help pages for MikroTik SFP module compatibility table: MikroTik wired interface compatibility
+请访问帮助页面查看 MikroTik SFP 模块兼容性表：MikroTik 有线接口兼容性
 
 ## LED indicators
 
-- PWR LED is lit when the router is powered on.
-- The use of LEDs can be configured from RouterOS.
-- Triangle LEDs (top row) indicate PoE out status. Green LED indicates that the respective port uses low voltage, a red LED indicates high voltage. Flashing single green LED: problem to start a low voltage device. Flashing single red LED: problem with high voltage device.
-- The square port LEDs (bottom row) indicate the individual Ethernet, SFP port activity.
-- FAN FAULT LED indicates a problem with any of the cooling fans.
-- PoE FAULT LED indicates an exceeded overall max PoE output limit. Port PoE-out priorities will work in 3 independent sections (8 ports each) and overload will happen in any section that breach 150W consumption
+- 路由器通电时，PWR LED 点亮。
+- 可在 RouterOS 中配置 LED 的使用。
+- 三角形 LED（顶行）指示 PoE 输出状态。绿色 LED 表示相应端口使用低压，红色 LED 表示高压。单个绿色 LED 闪烁：启动低压设备时出现问题。单个红色 LED 闪烁：高压设备出现问题。
+- 方形端口 LED（底行）指示各个 Ethernet、SFP 端口的活动状态。
+- FAN FAULT LED 表示任一冷却风扇存在问题。
+- PoE FAULT LED 表示超出总 PoE 输出上限。端口 PoE-out 优先级将在 3 个独立区段（每个区段 8 个端口）中生效，任何功耗超过 150W 的区段都将发生过载。
 
-## Accessories
+## 配件 {#accessories}
 
-Package includes the following accessories that come with the device:
+包装包含随设备附带的以下配件：
 
 ![CRS320-8P-8B-4S+RM accessories: IEC cord and rackmount ears](/img/185d3677850674bc.webp)
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。

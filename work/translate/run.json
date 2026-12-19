@@ -1,30 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T22:26:41.944Z",
- "finished_at": "2026-12-19T22:53:13.235Z",
+ "started_at": "2026-12-19T22:55:07.699Z",
+ "finished_at": "2026-12-19T23:21:24.815Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 763,
- "translated_blocks": 284,
- "translated_titles": 19,
+ "translated": 825,
+ "translated_blocks": 243,
+ "translated_titles": 24,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 284,
- "tm_reused": 479,
- "pages": 30,
+ "llm_translated": 243,
+ "tm_reused": 582,
+ "pages": 33,
  "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
@@ -72,9 +62,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4449,
+  "unchanged": 4466,
   "baselined": 0,
-  "created": 366,
+  "created": 349,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -181,12 +171,12 @@
   ]
  },
  "pending": {
-  "blocks": 4167,
-  "titles": 207,
+  "blocks": 3538,
+  "titles": 185,
   "labels": 2,
   "descriptions": 2,
-  "pages": 226,
-  "units": 4378,
+  "pages": 204,
+  "units": 3727,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -207,8 +197,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 2606,
-    "titles": 63,
+    "blocks": 1977,
+    "titles": 41,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -314,159 +304,7 @@
    },
    {
     "section": "hardware",
-    "path": "switches/crs326-4c-plus-20g-plus-2q-plus-rm.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs328-24p-4s-plus-rm.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs328-4c-20s-4s-plus-rm.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs354-48g-4s-plus-2q-plus-rm.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs354-48p-4s-plus-2q-plus-rm.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs418-8p-8g-2s-plus-5axq2axq-rm.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs418-8p-8g-2s-plus-rm.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs504-4xq-in.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs504-4xq-out.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs510-8xs-2xq-in.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs518-16xs-2xq-rm.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs520-4xs-16xq-rm.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs804-4ddq-hrm.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs812-8ds-2dq-2ddq-rm.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/css318-16g-2s-plus-in.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/css326-24g-2s-plus-rm.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/css610-8g-2s-plus-in.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/css610-8p-2s-plus-in.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/fiberbox-plus.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/fiberbox.md",
+    "path": "switches/netpower-15fr.md",
     "blocks": 32,
     "title": true,
     "sidebar_label": false,
@@ -474,32 +312,8 @@
    },
    {
     "section": "hardware",
-    "path": "switches/gperx6.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/netfiber-9.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/netpower-15fr.md",
-    "blocks": 55,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "switches/netpower-16p.md",
-    "blocks": 55,
+    "blocks": 23,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -507,7 +321,7 @@
    {
     "section": "hardware",
     "path": "switches/netpower-lite-7r.md",
-    "blocks": 52,
+    "blocks": 39,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2045,9 +1859,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 294063,
-  "completion": 106218,
-  "calls": 208
+  "prompt": 293941,
+  "completion": 185629,
+  "calls": 236
  },
  "model": "deepseek-v4.1-flash",
  "error": null

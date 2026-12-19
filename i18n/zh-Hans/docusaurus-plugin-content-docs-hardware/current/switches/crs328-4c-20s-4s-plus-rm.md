@@ -3,7 +3,7 @@ title: "CRS328-4C-20S-4S+RM"
 slug: /crs328-4c-20s-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs328-4c-20s-4s-plus-rm
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
+translated_at: "2026-12-19T22:55:06.597Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -83,29 +83,29 @@ Marvell Prestera 交换芯片功能用户手册
 
 ## 安装 {#mounting}
 
-The device is designed to use indoors and it can be mounted in a rackmount enclosure using provided rack mounts, or it can be placed on the desktop. Please attach rubber pegs on the bottom of the router if the desired placement is on the flat surface or use a Phillips screwdriver to attach rackmount ears on both sides of the device if the designated use is for rackmount enclosure:
+该设备设计用于室内，可使用随附的机架安装件安装到机架式机箱中，也可放置在桌面上。如果打算将其放置在平整表面上，请在路由器底部安装橡胶脚垫；如果指定用途为机架式机箱，请使用十字螺丝刀将机架耳安装到设备两侧：
 
-- Attach rack ears to both sides of the device and tighten four screws to secure them in place, as shown in the picture.
-- Place the device in a rackmount enclosure and align with the holes so that the device fits conveniently.
-![Rackmount ear attached to the front of the device with two screws](/img/837a6d2bb5f312fe.webp)
-- Tighten screws to secure it in place.
-The IP rating scale for this device is IPX0. The device has no protection from water contamination, please ensure the placement of the device in a dry and ventilated environment.
-*The mounting and configuration of this device should be done by a qualified person.* *We recommend using Cat6 cables for our devices.*
+- 将机架耳安装到设备两侧，并拧紧四颗螺钉将其固定到位，如图所示。
+- 将设备放入机架式机箱并对齐孔位，使设备顺利安装。
+![用两颗螺钉将机架耳固定到设备前部的示意图](/img/837a6d2bb5f312fe.webp)
+- 拧紧螺钉将其固定到位。
+该设备的 IP 防护等级为 IPX0。该设备不具备防水污染保护，请确保将设备放置在干燥、通风的环境中。
+*本设备的安装和配置应由具备资质的人员完成。* *建议为我们的设备使用 Cat6 线缆。*
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-### Reset button
+### 复位按钮 {#reset-button}
 
-- Hold this button during boot time until the LED light starts flashing, release the button to reset RouterOS configuration (total 5 seconds).
-- Keep holding the button for 5 more seconds until LED turns off, then release it to make the RouterBOARD look for Netinstall servers (total of 15 seconds). **The first Ethernet port (combo-ether1) is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+- 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
+- 继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（总计 15 秒）。**第一个以太网端口（combo-ether1）用于 Netinstall 过程。** 有关使用 Netinstall 恢复工具的详细信息，请参阅 RouterOS 文档。
+无论采用上述哪种选项，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载程序。适用于 RouterBOOT 调试和恢复。
 
-### Mode button
+### Mode 按钮 {#mode-button}
 
-The action of the mode button can be configured from RouterOS software to execute any user-supplied RouterOS script. For configuration, use the menu /system routerboard mode-button
+模式按钮的操作可通过 RouterOS 软件配置为执行任意用户提供的 RouterOS 脚本。如需配置，请使用菜单 /system routerboard mode-button
 
 ![CRS328-4C-20S-4S+RM included parts: two IEC cords and rackmount ears](/img/ea2449a97b0b8831.webp)
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
