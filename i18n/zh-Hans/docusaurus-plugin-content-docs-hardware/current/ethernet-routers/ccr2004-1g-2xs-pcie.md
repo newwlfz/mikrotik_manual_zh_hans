@@ -3,7 +3,7 @@ title: "CCR2004-1G-2XS-PCIe"
 slug: /ccr2004-1g-2xs-pcie
 source: https://manual.mikrotik.com/hardware/ccr2004-1g-2xs-pcie
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
+translated_at: "2026-12-19T15:06:23.892Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -157,4 +157,4 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 制造商：MikroTikls SIA，Unijas iela 2，Riga，Latvia，LV1039。
 
-The full text of the EU Declaration of Conformity is available at the following internet address: https://mikrotik.com/products
+欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products

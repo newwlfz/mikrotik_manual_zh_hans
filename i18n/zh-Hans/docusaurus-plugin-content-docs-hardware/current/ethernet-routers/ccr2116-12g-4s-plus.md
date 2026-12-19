@@ -3,7 +3,7 @@ title: "CCR2116-12G-4S+"
 slug: /ccr2116-12g-4s-plus
 source: https://manual.mikrotik.com/hardware/ccr2116-12g-4s-plus
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
+translated_at: "2026-12-19T15:06:23.892Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -103,46 +103,46 @@ CCR2116-12G-4S+ 通过 PCIe Gen 3.0 x4 连接至 M.2 插槽。
 
 ## 安装 {#mounting}
 
-The device is designed to use indoors and it can be mounted in a rackmount enclosure using provided rack mounts, or it can be placed on the desktop. Use a Phillips screwdriver to attach rackmount ears on both sides of the device if designated use is for rackmount enclosure:
+该设备设计用于室内，可使用随附的机架安装件安装在机架式机柜中，也可放置在桌面上。如果指定用途为机架式机柜，请使用十字螺丝刀将机架耳安装到设备两侧：
 
 ![Rackmount ear attached to the side of the device with four screws](/img/27bf22aa32ecbced.webp)
 
-- Attach rack ears to both sides of the device and tighten four screws to secure them in place, as shown in the picture.
-- Place the device in a rackmount enclosure and align with the holes so that the device fits conveniently.
-- Tighten screws to secure it in place.
-*The device has no protection from water contamination. Install it in a dry and ventilated environment.* *Use shielded Cat5/6 cables.* *The mounting and configuration of this device should be done by a qualified person.*
+- 如图所示，将机架挂耳安装到设备两侧，拧紧四颗螺钉将其固定到位。
+- 将设备放入机架式机箱并对准孔位，使设备顺利安装到位。
+- 拧紧螺钉将其固定到位。
+*该设备无防水保护。请将其安装在干燥且通风的环境中。* *请使用屏蔽 Cat5/6 网线。* *本设备的安装和配置应由具备资质的人员完成。*
 
-## Configuration
+## 配置 {#configuration}
 
-Full documentation for RouterOS is available at: https://mt.lv/help You can configure the device using **WebFig** in a web browser or the "**WinBox**" configuration tool https://mt.lv/winbox. **Multiple configuration methods are available to ensure accessibility.**
-To start setup, open `192.168.88.1` in a web browser to start setup. If the IP address is unavailable, use **WinBox** and choose the "**Neighbors**" tab to find the device. Proceed to connect using the MAC address. The username is "**admin**", and there is no password (or, for some models, check user and wireless passwords on the sticker).
-The device is equipped with an RS-232 serial port, set by default to 115200 bit/s, 8 data bits, 1 stop bit, no parity. For recovery purposes, it is possible to reinstall the device from the network, see the [Reset button](./hardware/ccr2116-12g-4s-plus/#buttons-and-jumpers).
+RouterOS 的完整文档位于：https://mt.lv/help。您可以使用网页浏览器中的 **WebFig** 或“**WinBox**”配置工具 https://mt.lv/winbox 配置设备。**提供多种配置方式以确保可访问性。**
+要开始设置，请在网页浏览器中打开 `192.168.88.1` 以开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡以查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户密码和无线密码）。
+设备配备 RS-232 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。出于恢复目的，可以从网络重新安装设备，请参阅[Reset 按钮](./hardware/ccr2116-12g-4s-plus/#buttons-and-jumpers)。
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-**Reset button**:
+**Reset 按钮**：
 
-- Hold this button during boot time until the USER LED light starts flashing, release the button to reset RouterOS configuration.
-- Hold the Reset button and power on your device (wait until the "USER" LED is blinking then stable "On", and when the "USER" LED is "Off" - release the Reset button) - the device is booting in BOOTP mode to reinstall RouterOS using [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/). **The MGMT/BOOT Ethernet port is used for the Netinstall process.** See RouterOS documentation about using the Netinstall recovery utility.
+- 在启动过程中按住此按钮，直到 USER LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 按住 Reset 按钮并为设备上电（等待 “USER” LED 闪烁后变为稳定 “On”，当 “USER” LED 变为 “Off” 时松开 Reset 按钮）——设备将以 BOOTP 模式启动，使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 重新安装 RouterOS。**MGMT/BOOT 以太网端口用于 Netinstall 过程。** 有关使用 Netinstall 恢复实用工具的详细信息，请参阅 RouterOS 文档。
 
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Release the button before LED begins to flash, to only load backup RouterBOOT without resetting. This is useful for RouterBOOT debugging and recovery.
+无论使用上述哪种方式，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载程序。若只需加载备份 RouterBOOT 而不重置，请在 LED 开始闪烁前松开按钮。该功能适用于 RouterBOOT 调试和恢复。
 
-The Mode button is not functional by default but can be assigned any script in the menu /system routerboard mode-button
+Mode 按钮默认不起作用，但可在菜单 /system routerboard mode-button 中将其指定为任意脚本。
 
 ## LEDs
 
-The device has four LED lights. PWR1/2 indicates which power supply is being used. FAULT indicates a problem with the cooling fans. USER can be configured in software.
+该设备有四个 LED 指示灯。PWR1/2 指示当前使用的电源。FAULT 指示冷却风扇存在故障。USER 可在软件中配置。
 
-## Accessories
+## 配件 {#accessories}
 
-- PLUG1, PLUG2_EU/US power cord, D03+QT3 H05VV-F 3x0.75mm2 1.83m RoHS
-- CASE3, CASE4_ 1U rackmount bracket white
+- PLUG1、PLUG2_EU/US 电源线，D03+QT3 H05VV-F 3x0.75mm2 1.83m RoHS
+- CASE3、CASE4_ 白色 1U 机架安装支架
 - SET1_Fastening set K-57r1v1
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## Safety notice
+## 安全须知 {#safety-notice}
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。

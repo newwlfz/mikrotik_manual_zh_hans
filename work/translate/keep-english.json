@@ -122,6 +122,21 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "CCR2004-1G-2XS-PCIe",
+   "original": "CCR2004-1G-2XS-PCIe",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR2116-12G-4S+",
+   "original": "CCR2116-12G-4S+",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR2216-1G-12XS-2XQ",
+   "original": "CCR2216-1G-12XS-2XQ",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "CMR",
    "original": "CMR",
    "reason": "model-kept-proper-noun"
@@ -337,6 +352,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "L009UiGS-RM",
+   "original": "L009UiGS-RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "L2TP",
    "original": "L2TP",
    "reason": "model-kept-proper-noun"
@@ -542,6 +562,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "PowerBox",
+   "original": "PowerBox",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "PowerBox Pro",
+   "original": "PowerBox Pro",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Precision Time Protocol",
    "original": "Precision Time Protocol",
    "reason": "model-kept-proper-noun"
@@ -564,6 +594,36 @@
   {
    "key": "RAW",
    "original": "RAW",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB1100-series",
+   "original": "RB1100-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB2011UiAS-IN",
+   "original": "RB2011UiAS-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB2011UiAS-RM",
+   "original": "RB2011UiAS-RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB2011iL-IN",
+   "original": "RB2011iL-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB2011iL-RM",
+   "original": "RB2011iL-RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB2011iLS-IN",
+   "original": "RB2011iLS-IN",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -819,6 +879,31 @@
   {
    "key": "ZeroTier",
    "original": "ZeroTier",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hEX PoE",
+   "original": "hEX PoE",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hEX PoE lite",
+   "original": "hEX PoE lite",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hEX S",
+   "original": "hEX S",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hEX S(2025)",
+   "original": "hEX S(2025)",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hEX lite",
+   "original": "hEX lite",
    "reason": "model-kept-proper-noun"
   },
   {

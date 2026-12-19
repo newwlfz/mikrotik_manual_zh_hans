@@ -1,25 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T14:36:37.000Z",
- "finished_at": "2026-12-19T15:03:51.184Z",
+ "started_at": "2026-12-19T15:06:24.939Z",
+ "finished_at": "2026-12-19T15:33:01.939Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 1288,
- "translated_blocks": 610,
- "translated_titles": 32,
+ "translated": 986,
+ "translated_blocks": 313,
+ "translated_titles": 21,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 610,
- "tm_reused": 678,
- "pages": 42,
+ "llm_translated": 313,
+ "tm_reused": 673,
+ "pages": 34,
  "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "reason": "structure",
@@ -36,27 +31,22 @@
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   },
   {
-   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-   "reason": "structure",
-   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
-  },
-  {
    "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
    "reason": "structure",
    "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
   },
   {
-   "file": "hardware/accessories/gper.md",
-   "reason": "length_ratio",
-   "sample": "The package includes the following accessories:"
+   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+   "reason": "structure",
+   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
-   "file": "hardware/accessories/mqs.md",
+   "file": "hardware/data-over-powerlines/pwr-line-ap.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/data-over-powerlines/pwr-line-ap.md",
+   "file": "hardware/accessories/mqs.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
@@ -69,12 +59,12 @@
  "policy_bilingual": {},
  "heading_untranslated": [
   {
-   "file": "hardware/accessories/mqs.md",
+   "file": "hardware/data-over-powerlines/pwr-line-ap.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/data-over-powerlines/pwr-line-ap.md",
+   "file": "hardware/accessories/mqs.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
@@ -92,9 +82,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4268,
+  "unchanged": 4298,
   "baselined": 0,
-  "created": 547,
+  "created": 517,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -201,12 +191,12 @@
   ]
  },
  "pending": {
-  "blocks": 12337,
-  "titles": 371,
+  "blocks": 11547,
+  "titles": 352,
   "labels": 2,
   "descriptions": 2,
-  "pages": 396,
-  "units": 12712,
+  "pages": 375,
+  "units": 11903,
   "bySection": {
    "docs": {
     "blocks": 4,
@@ -227,8 +217,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 10775,
-    "titles": 227,
+    "blocks": 9985,
+    "titles": 208,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -318,14 +308,6 @@
    },
    {
     "section": "hardware",
-    "path": "accessories/gper.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "accessories/mqs.md",
     "blocks": 1,
     "title": false,
@@ -350,168 +332,8 @@
    },
    {
     "section": "hardware",
-    "path": "ethernet-routers/ccr2004-1g-2xs-pcie.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr2116-12g-4s-plus.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr2216-1g-12xs-2xq.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ethernet-routers.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-lite.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-poe-lite.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-poe.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-refresh.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-s-2025.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-s.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex.md",
-    "blocks": 48,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/l009uigs-rm.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/powerbox-pro.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/powerbox.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb1100-series.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb2011il-in.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb2011il-rm.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb2011ils-in.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb2011uias-in.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb2011uias-rm.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "ethernet-routers/rb3011uias-rm.md",
-    "blocks": 50,
+    "blocks": 20,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -519,7 +341,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb4011igs-plus-rm.md",
-    "blocks": 50,
+    "blocks": 21,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -527,7 +349,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb5009ug-plus-s-plus-in.md",
-    "blocks": 36,
+    "blocks": 31,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -3425,9 +3247,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 537010,
-  "completion": 164716,
-  "calls": 414
+  "prompt": 370215,
+  "completion": 199895,
+  "calls": 252
  },
  "model": "deepseek-v4.1-flash",
  "error": null

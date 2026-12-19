@@ -6,7 +6,7 @@ captured_at: '2026-12-19T08:53:52.812Z'
 translated_at: "2026-12-19T14:36:35.545Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本指南可下载为 <a href="/assets/files/gper-65963f0b650b7c470090a801ba100088.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -81,7 +81,7 @@ GPeR 与电源或路由器之间的 Cat6 以太网线缆最大允许长度为 10
 
 ## 配件 {#accessories}
 
-The package includes the following accessories:
+该包装包含以下配件：
 
 - 带螺钉和膨胀管的安装支架。
 

@@ -1,76 +1,68 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T143637Z-a08cb3",
- "started_at": "2026-12-19T14:36:37.000Z",
- "started_ms": 1797690997000,
+ "run_id": "20261219T150624Z-18b85f",
+ "started_at": "2026-12-19T15:06:24.939Z",
+ "started_ms": 1797692784939,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797692497000,
- "deadline": "2026-12-19T15:01:37.000Z",
+ "deadline_ms": 1797694284939,
+ "deadline": "2026-12-19T15:31:24.939Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T15:00:37.009Z",
- "stopped_ms": 1797692437009,
- "elapsed_ms": 1440009,
- "headroom_ms": 59991,
+ "finished_at": "2026-12-19T15:30:39.262Z",
+ "stopped_ms": 1797694239262,
+ "elapsed_ms": 1454323,
+ "headroom_ms": 45677,
  "cursor": {
   "section": "hardware",
-  "file_rel": "ethernet-routers/ccr2116-12g-4s-plus.md",
-  "page_index": 42
+  "file_rel": "ethernet-routers/rb3011uias-rm.md",
+  "page_index": 34
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/wireless/abgn/hwmpplus-mesh.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
-  "hardware/accessories/apa-1.md",
-  "hardware/accessories/ftc11xg.md",
-  "hardware/accessories/ftc21.md",
-  "hardware/accessories/g1040a-60wn.md",
-  "hardware/accessories/gesp-plus-poe-in.md",
-  "hardware/accessories/gpen11.md",
+  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/accessories/gper.md",
-  "hardware/accessories/gperx4.md",
-  "hardware/accessories/gpen21.md",
-  "hardware/accessories/mtp250-series.md",
-  "hardware/accessories/up1302c-12.md",
-  "hardware/antennas/antennas.md",
-  "hardware/accessories/rbftc11.md",
-  "hardware/accessories/mqs.md",
-  "hardware/data-over-powerlines/data-over-powerlines.md",
-  "hardware/antennas/mant-series.md",
-  "hardware/data-over-powerlines/pwr-line-pro.md",
-  "hardware/data-over-powerlines/pwr-line.md",
-  "hardware/data-over-powerlines/pwr-line-ap.md",
-  "hardware/accessories/woobm-usb.md",
-  "hardware/ethernet-routers/ccr1009-7g-1c-1s-plus.md",
-  "hardware/ethernet-routers/ccr1009-7g-1c-pc.md",
-  "hardware/ethernet-routers/ccr1009-7g-1c-1s-plus-pc.md",
-  "hardware/ethernet-routers/ccr1016-12g.md",
-  "hardware/ethernet-routers/ccr1036-12g-4s-series.md",
-  "hardware/ethernet-routers/ccr1016-12s-1s-plus.md",
-  "hardware/ethernet-routers/ccr1036-8g-2s-plus-series.md",
-  "hardware/ethernet-routers/ccr1072-1g-8s-plus.md",
-  "hardware/ethernet-routers/ccr2004-16g-2s-plus-pc.md",
-  "hardware/ethernet-routers/ccr2004-16g-2s-plus.md",
-  "hardware/ethernet-routers/ccr2004-1g-12s-plus-2xs.md",
   "hardware/ethernet-routers/ccr2004-1g-2xs-pcie.md",
+  "hardware/data-over-powerlines/pwr-line-ap.md",
+  "hardware/accessories/mqs.md",
+  "hardware/accessories/woobm-usb.md",
+  "hardware/ethernet-routers/ethernet-routers.md",
+  "hardware/ethernet-routers/ccr2116-12g-4s-plus.md",
+  "hardware/ethernet-routers/hex-poe-lite.md",
+  "hardware/ethernet-routers/hex-poe.md",
+  "hardware/ethernet-routers/hex-lite.md",
   "hardware/ethernet-routers/ccr2216-1g-12xs-2xq.md",
-  "hardware/ethernet-routers/ccr2116-12g-4s-plus.md"
+  "hardware/ethernet-routers/hex-s-2025.md",
+  "hardware/ethernet-routers/hex-refresh.md",
+  "hardware/ethernet-routers/hex-s.md",
+  "hardware/ethernet-routers/hex.md",
+  "hardware/ethernet-routers/l009uigs-rm.md",
+  "hardware/ethernet-routers/powerbox-pro.md",
+  "hardware/ethernet-routers/powerbox.md",
+  "hardware/ethernet-routers/rb1100-series.md",
+  "hardware/ethernet-routers/rb2011il-in.md",
+  "hardware/ethernet-routers/rb2011il-rm.md",
+  "hardware/ethernet-routers/rb2011ils-in.md",
+  "hardware/ethernet-routers/rb2011uias-rm.md",
+  "hardware/ethernet-routers/rb2011uias-in.md",
+  "hardware/ethernet-routers/rb4011igs-plus-rm.md",
+  "hardware/ethernet-routers/rb5009ug-plus-s-plus-in.md",
+  "hardware/ethernet-routers/rb3011uias-rm.md"
  ],
- "completed_pages": 42,
+ "completed_pages": 34,
  "pending": {
-  "blocks": 12337,
-  "titles": 371,
+  "blocks": 11547,
+  "titles": 352,
   "labels": 2,
   "descriptions": 2,
-  "pages": 396,
-  "units": 12712,
+  "pages": 375,
+  "units": 11903,
   "bySection": {
    "docs": {
     "blocks": 4,
@@ -91,8 +83,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 10775,
-    "titles": 227,
+    "blocks": 9985,
+    "titles": 208,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -182,14 +174,6 @@
    },
    {
     "section": "hardware",
-    "path": "accessories/gper.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "accessories/mqs.md",
     "blocks": 1,
     "title": false,
@@ -214,168 +198,8 @@
    },
    {
     "section": "hardware",
-    "path": "ethernet-routers/ccr2004-1g-2xs-pcie.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr2116-12g-4s-plus.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr2216-1g-12xs-2xq.md",
-    "blocks": 29,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ethernet-routers.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-lite.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-poe-lite.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-poe.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-refresh.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-s-2025.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex-s.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/hex.md",
-    "blocks": 48,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/l009uigs-rm.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/powerbox-pro.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/powerbox.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb1100-series.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb2011il-in.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb2011il-rm.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb2011ils-in.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb2011uias-in.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb2011uias-rm.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "ethernet-routers/rb3011uias-rm.md",
-    "blocks": 50,
+    "blocks": 20,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -383,7 +207,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb4011igs-plus-rm.md",
-    "blocks": 50,
+    "blocks": 21,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -391,7 +215,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/rb5009ug-plus-s-plus-in.md",
-    "blocks": 36,
+    "blocks": 31,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -3289,26 +3113,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1585,
-  "shard_entries": 48812,
-  "merged_entries": 48275
+  "shard_files": 1590,
+  "shard_entries": 49044,
+  "merged_entries": 48470
  },
  "counts": {
-  "translated": 1288,
-  "llm_translated": 610,
-  "tm_reused": 678,
-  "titles": 32,
+  "translated": 986,
+  "llm_translated": 313,
+  "tm_reused": 673,
+  "titles": 21,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T140809Z-4d18d1",
+  "run_id": "20261219T143637Z-a08cb3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T14:08:09.162Z",
-  "finished_at": "2026-12-19T14:32:13.442Z",
+  "started_at": "2026-12-19T14:36:37.000Z",
+  "finished_at": "2026-12-19T15:00:37.009Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 635,
-  "tm_merged_entries": 47869
+  "translated": 1288,
+  "tm_merged_entries": 48275
  }
 }
