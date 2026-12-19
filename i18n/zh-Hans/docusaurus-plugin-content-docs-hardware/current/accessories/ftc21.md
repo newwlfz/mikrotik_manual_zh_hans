@@ -3,7 +3,7 @@ title: "FTC21"
 slug: /ftc21
 source: https://manual.mikrotik.com/hardware/ftc21
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:08:08.082Z"
+translated_at: "2026-12-19T14:36:35.545Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -114,39 +114,39 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-The uplink is a configurable parameter and can be set to any port. The remaining ports become isolated. By default, Ether1 is the uplink, and the Ether2 and SFP ports are isolated.
+上行链路是可配置参数，可设置为任意端口。其余端口则被隔离。默认情况下，Ether1 为上行链路，Ether2 和 SFP 端口为隔离端口。
 
 ![FTC21 block diagram: Eth1 uplink with PoE in, isolated Eth2 and SFP, Marvell 88E6341 switch chip, DC jack](/img/52ef33206b5911b7.webp)
 
-Configure the device through the SwOS Lite web interface at `http://192.168.88.1`. The username is "**admin**" and there is no password by default.
+通过 SwOS Lite Web 界面 `http://192.168.88.1` 配置设备。用户名为“**admin**”，默认无密码。
 
-RouterOS is not supported on this device.
+此设备不支持 RouterOS。
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
-- Two 10/100/1000 Ethernet ports, supporting automatic cross/straight cable correction (Auto MDI/X). Either straight or crossover cable can be used for connecting to other network devices;
-- One 1G/2.5G SFP port.
+- 两个 10/100/1000 以太网端口，支持自动交叉/直通线缆校正（Auto MDI/X）。连接其他网络设备时，可使用直通线或交叉线；
+- 一个 1G/2.5G SFP 端口。
 
-## Reset button and backup firmware
+## 复位按钮和备份固件 {#reset-button-and-backup-firmware}
 
-The FTC21 has a built-in backup SwOS Lite firmware that can be loaded in case the standard firmware breaks or an upgrade fails:
+FTC21 内置备份 SwOS Lite 固件，可在标准固件损坏或升级失败时加载：
 
-- Holding the reset button for a few seconds while the device is powered and booting resets the configuration and loads the backup firmware. The reset button is located under the bottom lid;
-- After loading the backup firmware, connect to `192.168.88.1` (or an address leased from a DHCP server) in a web browser and install the new SwOS Lite firmware.
+- 设备通电并启动时，按住复位按钮几秒钟将重置配置并加载备份固件。复位按钮位于底盖下方；
+- 加载备份固件后，在网页浏览器中连接到 `192.168.88.1`（或从 DHCP Server 租用的地址）并安装新的 SwOS Lite 固件。
 
 ## LED indicators
 
-This device features LED indicators, including the PWR LED (Power), ETH1 activity (green), PoE-in (orange), ETH2 activity (green), and SFP activity LEDs.
+该设备配有多个 LED 指示灯，包括 PWR LED（电源）、ETH1 活动指示灯（绿色）、PoE-in 指示灯（橙色）、ETH2 活动指示灯（绿色）以及 SFP 活动指示灯。
 
-## Accessories
+## 配件 {#accessories}
 
-The package includes the following accessories:
+包装内包含以下配件：
 
-- K-81 fastening set;
-- Gigabit PoE injector;
-- 48 V 0.95 A power adapter.
+- K-81 紧固件套件；
+- 千兆 PoE 注入器；
+- 48 V 0.95 A 电源适配器。
 
-## Specifications
+## 规格 {#specifications}
 
 | Parameter | Value |
 | --- | --- |
@@ -167,12 +167,12 @@ The package includes the following accessories:
 | **Certification** | CE, EAC, ROHS |
 | **IP rating** | IP55 |
 
-For more information about this product, specification and pictures please visit our web page: https://mikrotik.com/product/ftc21
+有关本产品的详细信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/ftc21
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device runs SwOS Lite. The factory-installed version is listed in the SwOS Lite web interface. Other operating systems are not supported.
+该设备运行 SwOS Lite。出厂安装的版本列于 SwOS Lite Web 界面中。不支持其他操作系统。
 
-## Safety notice
+## 安全须知 {#safety-notice}
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。

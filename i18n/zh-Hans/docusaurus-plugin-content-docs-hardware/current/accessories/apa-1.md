@@ -3,7 +3,7 @@ title: "APA-1"
 slug: /apa-1
 source: https://manual.mikrotik.com/hardware/apa-1
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:08:08.082Z"
+translated_at: "2026-12-19T14:36:35.545Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

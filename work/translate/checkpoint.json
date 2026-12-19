@@ -1,57 +1,76 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T140809Z-4d18d1",
- "started_at": "2026-12-19T14:08:09.162Z",
- "started_ms": 1797689289162,
+ "run_id": "20261219T143637Z-a08cb3",
+ "started_at": "2026-12-19T14:36:37.000Z",
+ "started_ms": 1797690997000,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797690789162,
- "deadline": "2026-12-19T14:33:09.162Z",
+ "deadline_ms": 1797692497000,
+ "deadline": "2026-12-19T15:01:37.000Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T14:32:13.442Z",
- "stopped_ms": 1797690733442,
- "elapsed_ms": 1444280,
- "headroom_ms": 55720,
+ "finished_at": "2026-12-19T15:00:37.009Z",
+ "stopped_ms": 1797692437009,
+ "elapsed_ms": 1440009,
+ "headroom_ms": 59991,
  "cursor": {
   "section": "hardware",
-  "file_rel": "accessories/apa-1.md",
-  "page_index": 23
+  "file_rel": "ethernet-routers/ccr2116-12g-4s-plus.md",
+  "page_index": 42
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/compare-versions.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/wireless/abgn/hwmpplus-mesh.md",
-  "docs/wireless/wifi/configuring-ppsk.md",
+  "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
-  "docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
-  "docs/wireless/wifi/configuring-repeater.md",
-  "docs/wireless/wifi/configuring-standalone-access-point.md",
-  "docs/wireless/wifi/configuring-steering.md",
-  "docs/wireless/wifi/interworking-for-wifi6.md",
-  "docs/wireless/wifi-ac.md",
-  "docs/wireless/wifi/first-steps-hap-be3-media.md",
-  "docs/wireless/wifi/multi-link-operation.md",
-  "docs/wireless.md",
-  "docs/wireless/wifi.md",
-  "hardware/accessories/accessories.md",
-  "hardware/accessories/ftc21-ups.md",
+  "hardware/accessories/apa-1.md",
   "hardware/accessories/ftc11xg.md",
   "hardware/accessories/ftc21.md",
   "hardware/accessories/g1040a-60wn.md",
-  "hardware/accessories/apa-1.md"
+  "hardware/accessories/gesp-plus-poe-in.md",
+  "hardware/accessories/gpen11.md",
+  "hardware/accessories/gper.md",
+  "hardware/accessories/gperx4.md",
+  "hardware/accessories/gpen21.md",
+  "hardware/accessories/mtp250-series.md",
+  "hardware/accessories/up1302c-12.md",
+  "hardware/antennas/antennas.md",
+  "hardware/accessories/rbftc11.md",
+  "hardware/accessories/mqs.md",
+  "hardware/data-over-powerlines/data-over-powerlines.md",
+  "hardware/antennas/mant-series.md",
+  "hardware/data-over-powerlines/pwr-line-pro.md",
+  "hardware/data-over-powerlines/pwr-line.md",
+  "hardware/data-over-powerlines/pwr-line-ap.md",
+  "hardware/accessories/woobm-usb.md",
+  "hardware/ethernet-routers/ccr1009-7g-1c-1s-plus.md",
+  "hardware/ethernet-routers/ccr1009-7g-1c-pc.md",
+  "hardware/ethernet-routers/ccr1009-7g-1c-1s-plus-pc.md",
+  "hardware/ethernet-routers/ccr1016-12g.md",
+  "hardware/ethernet-routers/ccr1036-12g-4s-series.md",
+  "hardware/ethernet-routers/ccr1016-12s-1s-plus.md",
+  "hardware/ethernet-routers/ccr1036-8g-2s-plus-series.md",
+  "hardware/ethernet-routers/ccr1072-1g-8s-plus.md",
+  "hardware/ethernet-routers/ccr2004-16g-2s-plus-pc.md",
+  "hardware/ethernet-routers/ccr2004-16g-2s-plus.md",
+  "hardware/ethernet-routers/ccr2004-1g-12s-plus-2xs.md",
+  "hardware/ethernet-routers/ccr2004-1g-2xs-pcie.md",
+  "hardware/ethernet-routers/ccr2216-1g-12xs-2xq.md",
+  "hardware/ethernet-routers/ccr2116-12g-4s-plus.md"
  ],
- "completed_pages": 23,
+ "completed_pages": 42,
  "pending": {
-  "blocks": 13429,
-  "titles": 401,
+  "blocks": 12337,
+  "titles": 371,
   "labels": 2,
   "descriptions": 2,
-  "pages": 423,
-  "units": 13834,
+  "pages": 396,
+  "units": 12712,
   "bySection": {
    "docs": {
     "blocks": 4,
@@ -72,8 +91,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 11867,
-    "titles": 257,
+    "blocks": 10775,
+    "titles": 227,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -163,15 +182,7 @@
    },
    {
     "section": "hardware",
-    "path": "accessories/apa-1.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/ftc11xg.md",
+    "path": "accessories/gper.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -179,240 +190,32 @@
    },
    {
     "section": "hardware",
-    "path": "accessories/ftc21.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/g1040a-60wn.md",
-    "blocks": 16,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/gesp-plus-poe-in.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/gpen11.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/gpen21.md",
-    "blocks": 55,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/gper.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/gperx4.md",
-    "blocks": 57,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "accessories/mqs.md",
-    "blocks": 59,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/mtp250-series.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/rbftc11.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/up1302c-12.md",
-    "blocks": 19,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "accessories/woobm-usb.md",
-    "blocks": 73,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "antennas/antennas.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "antennas/mant-series.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "data-over-powerlines/data-over-powerlines.md",
-    "blocks": 1,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "data-over-powerlines/pwr-line-ap.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "data-over-powerlines/pwr-line-pro.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "data-over-powerlines/pwr-line.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1009-7g-1c-1s-plus-pc.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1009-7g-1c-1s-plus.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1009-7g-1c-pc.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1016-12g.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1016-12s-1s-plus.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1036-12g-4s-series.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1036-8g-2s-plus-series.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr1072-1g-8s-plus.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr2004-16g-2s-plus-pc.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr2004-16g-2s-plus.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/ccr2004-1g-12s-plus-2xs.md",
-    "blocks": 38,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "ethernet-routers/ccr2004-1g-2xs-pcie.md",
-    "blocks": 37,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -420,7 +223,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/ccr2116-12g-4s-plus.md",
-    "blocks": 30,
+    "blocks": 16,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -428,7 +231,7 @@
    {
     "section": "hardware",
     "path": "ethernet-routers/ccr2216-1g-12xs-2xq.md",
-    "blocks": 32,
+    "blocks": 29,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -3486,26 +3289,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1576,
-  "shard_entries": 48326,
-  "merged_entries": 47869
+  "shard_files": 1585,
+  "shard_entries": 48812,
+  "merged_entries": 48275
  },
  "counts": {
-  "translated": 635,
-  "llm_translated": 403,
-  "tm_reused": 232,
-  "titles": 15,
+  "translated": 1288,
+  "llm_translated": 610,
+  "tm_reused": 678,
+  "titles": 32,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T133951Z-22106a",
+  "run_id": "20261219T140809Z-4d18d1",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T13:39:51.305Z",
-  "finished_at": "2026-12-19T14:03:51.305Z",
+  "started_at": "2026-12-19T14:08:09.162Z",
+  "finished_at": "2026-12-19T14:32:13.442Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 759,
-  "tm_merged_entries": 47481
+  "translated": 635,
+  "tm_merged_entries": 47869
  }
 }

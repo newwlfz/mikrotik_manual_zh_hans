@@ -3,7 +3,7 @@ title: "FTC11XG"
 slug: /ftc11xg
 source: https://manual.mikrotik.com/hardware/ftc11xg
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:08:08.082Z"
+translated_at: "2026-12-19T14:36:35.545Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -137,7 +137,7 @@ FTC11XG 内置备份 SwOS 固件，当标准固件损坏或升级失败时即可
 
 ## 配件 {#accessories}
 
-The package includes the following accessories:
+该包装包含以下配件：
 
 - K-81 紧固件套装；
 - 48 V 0.95 A 电源适配器；

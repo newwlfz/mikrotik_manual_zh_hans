@@ -12,6 +12,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "APA-1",
+   "original": "APA-1",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "API",
    "original": "API",
    "reason": "model-kept-proper-noun"
@@ -59,6 +64,61 @@
   {
    "key": "CAPsMAN",
    "original": "CAPsMAN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR1009-7G-1C-1S+",
+   "original": "CCR1009-7G-1C-1S+",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR1009-7G-1C-1S+PC",
+   "original": "CCR1009-7G-1C-1S+PC",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR1009-7G-1C-PC",
+   "original": "CCR1009-7G-1C-PC",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR1016-12G",
+   "original": "CCR1016-12G",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR1016-12S-1S+",
+   "original": "CCR1016-12S-1S+",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR1036-12G-4S-series",
+   "original": "CCR1036-12G-4S-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR1036-8G-2S+-series",
+   "original": "CCR1036-8G-2S+-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR1072-1G-8S+",
+   "original": "CCR1072-1G-8S+",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR2004-16G-2S+",
+   "original": "CCR2004-16G-2S+",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR2004-16G-2S+PC",
+   "original": "CCR2004-16G-2S+PC",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CCR2004-1G-12S+2XS",
+   "original": "CCR2004-1G-12S+2XS",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -172,6 +232,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "FTC21",
+   "original": "FTC21",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "FTC21-ups",
    "original": "FTC21-ups",
    "reason": "model-kept-proper-noun"
@@ -192,6 +257,26 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "G1040A-60WN",
+   "original": "G1040A-60WN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "GESP+POE-IN",
+   "original": "GESP+POE-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "GPEN11",
+   "original": "GPEN11",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "GPEN21",
+   "original": "GPEN21",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "GPIO",
    "original": "GPIO",
    "reason": "model-kept-proper-noun"
@@ -199,6 +284,16 @@
   {
    "key": "GPS",
    "original": "GPS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "GPeR",
+   "original": "GPeR",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "GPeRx4",
+   "original": "GPeRx4",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -289,6 +384,11 @@
   {
    "key": "MPLS",
    "original": "MPLS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "MQS",
+   "original": "MQS",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -417,6 +517,21 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "PWR-LINE",
+   "original": "PWR-LINE",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "PWR-LINE AP",
+   "original": "PWR-LINE AP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "PWR-LINE PRO",
+   "original": "PWR-LINE PRO",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Ping",
    "original": "Ping",
    "reason": "model-kept-proper-noun"
@@ -449,6 +564,11 @@
   {
    "key": "RAW",
    "original": "RAW",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RBFTC11",
+   "original": "RBFTC11",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -587,6 +707,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "UP1302C-12",
+   "original": "UP1302C-12",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "UPS",
    "original": "UPS",
    "reason": "model-kept-proper-noun"
@@ -684,6 +809,11 @@
   {
    "key": "WireGuard",
    "original": "WireGuard",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Woobm-USB",
+   "original": "Woobm-USB",
    "reason": "model-kept-proper-noun"
   },
   {
