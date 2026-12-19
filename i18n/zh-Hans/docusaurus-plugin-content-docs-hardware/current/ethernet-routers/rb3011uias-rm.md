@@ -3,7 +3,7 @@ title: "RB3011UiAS-RM"
 slug: /rb3011uias-rm
 source: https://manual.mikrotik.com/hardware/rb3011uias-rm
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
+translated_at: "2026-12-19T15:35:10.587Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -109,39 +109,39 @@ RouterOS 除了本文档所述内容外，还包含许多配置选项。建议�
 
 ## 规格 {#specifications}
 
-For more information about this product, specifications and pictures please visit our web page: https://mikrotik.com/product/RB3011UiAS-RM
+有关此产品的详细信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/RB3011UiAS-RM
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## Safety notice
+## 安全须知 {#safety-notice}
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 
 ## Federal Communication Commission Interference Statement
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-This equipment has been tested and found to comply with the limits for a Class B digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation.
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
 
-This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instructions, may cause harmful interference to radio communications. However, there is no guarantee that interference will not occur in a particular installation. If this equipment does cause harmful interference to radio or television reception, which can be determined by turning the equipment off and on, the user is encouraged to try to correct the interference by one or more of the following measures:
+本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来判断），建议用户尝试通过以下一项或多项措施来纠正干扰：
 
-- Reorient or relocate the receiving antenna.
-- Increase the separation between the equipment and receiver.
-- Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.
-- Consult the dealer or an experienced radio/TV technician for help.
+- 调整接收天线的方向或位置。
+- 增大设备与接收器之间的间距。
+- 将设备连接到与接收器所接电路不同的插座上。
+- 咨询经销商或有经验的无线电／电视技术人员以寻求帮助。
 
-FCC Caution: Any changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate this equipment.
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation.
-Note: This unit was tested with shielded cables on the peripheral devices. Shielded cables must be used with the unit to ensure compliance.
+FCC 警告：未经合规责任方明确批准的任何更改或修改，均可能使用户失去操作本设备的权限。
+本设备符合 FCC 规则第 15 部分。操作须满足以下两个条件：（1）本设备不得产生有害干扰；（2）本设备必须接受收到的任何干扰，包括可能导致非预期操作的干扰。
+注意：本设备已使用连接外设的屏蔽电缆进行测试。为确保合规，必须将屏蔽电缆与本设备配合使用。
 
 ## Innovation, Science and Economic Development Canada
 
-This device complies with Industry Canada's license-exempt RSS standard(s). Operation is subject to the following two conditions: (1) this device may not cause interference, and (2) this device must accept any interference, including interference that may cause undesired operation of the device.
-Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils radio exempts de licence. L'exploitation est autorisée aux deux conditions suivantes: (1) l'appareil ne doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d'en compromettre le fonctionnement.
+本设备符合加拿大工业部免许可 RSS 标准。其运行需满足以下两个条件：(1) 本设备不得造成干扰；(2) 本设备必须接受任何干扰，包括可能导致设备意外运行的干扰。
+本设备符合加拿大工业部适用于免许可无线电设备的相关 CNR 要求。其使用须满足以下两个条件：(1) 设备不得产生干扰；(2) 用户必须接受设备所承受的任何无线电干扰，即使该干扰可能影响设备的正常运行。
 
-This Class B digital apparatus complies with Canadian ICES-003.
+本 B 类数字设备符合加拿大 ICES-003 标准。
 
 Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Canada.
 
@@ -151,11 +151,11 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -167,19 +167,19 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-- Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-- Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
+- 本设备或装置可能不会造成有害干扰，并且。
+- 本设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
 
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+制造商：MikroTikls SIA，Brivibas gatve 214i，Riga，LV-1039，Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-The full text of the EU Declaration of Conformity is available at the following internet address: https://mikrotik.com/products
+欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products

@@ -187,6 +187,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Cube 60G ac",
+   "original": "Cube 60G ac",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Cube Lite60",
+   "original": "Cube Lite60",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "DHCP",
    "original": "DHCP",
    "reason": "model-kept-proper-noun"
@@ -369,6 +379,11 @@
   {
    "key": "LED",
    "original": "LED",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHG Lite60",
+   "original": "LHG Lite60",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -624,6 +639,31 @@
   {
    "key": "RB2011iLS-IN",
    "original": "RB2011iLS-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB3011UiAS-RM",
+   "original": "RB3011UiAS-RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB4011iGS+RM",
+   "original": "RB4011iGS+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB5009UG+S+IN",
+   "original": "RB5009UG+S+IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB5009UPr+S+IN",
+   "original": "RB5009UPr+S+IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB5009UPr+S+OUT",
+   "original": "RB5009UPr+S+OUT",
    "reason": "model-kept-proper-noun"
   },
   {

@@ -1,68 +1,56 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T150624Z-18b85f",
- "started_at": "2026-12-19T15:06:24.939Z",
- "started_ms": 1797692784939,
+ "run_id": "20261219T153512Z-faade3",
+ "started_at": "2026-12-19T15:35:12.133Z",
+ "started_ms": 1797694512133,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797694284939,
- "deadline": "2026-12-19T15:31:24.939Z",
+ "deadline_ms": 1797696012133,
+ "deadline": "2026-12-19T16:00:12.133Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T15:30:39.262Z",
- "stopped_ms": 1797694239262,
- "elapsed_ms": 1454323,
- "headroom_ms": 45677,
+ "finished_at": "2026-12-19T15:59:15.312Z",
+ "stopped_ms": 1797695955312,
+ "elapsed_ms": 1443179,
+ "headroom_ms": 56821,
  "cursor": {
   "section": "hardware",
-  "file_rel": "ethernet-routers/rb3011uias-rm.md",
-  "page_index": 34
+  "file_rel": "ghz-products/nray-series.md",
+  "page_index": 22
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/wireless/abgn/hwmpplus-mesh.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-  "hardware/accessories/gper.md",
-  "hardware/ethernet-routers/ccr2004-1g-2xs-pcie.md",
-  "hardware/data-over-powerlines/pwr-line-ap.md",
-  "hardware/accessories/mqs.md",
+  "docs/user-guides/routing-and-networking-protocols/vrf.md",
+  "hardware/ethernet-routers/rb3011uias-rm.md",
   "hardware/accessories/woobm-usb.md",
-  "hardware/ethernet-routers/ethernet-routers.md",
-  "hardware/ethernet-routers/ccr2116-12g-4s-plus.md",
-  "hardware/ethernet-routers/hex-poe-lite.md",
-  "hardware/ethernet-routers/hex-poe.md",
-  "hardware/ethernet-routers/hex-lite.md",
-  "hardware/ethernet-routers/ccr2216-1g-12xs-2xq.md",
-  "hardware/ethernet-routers/hex-s-2025.md",
-  "hardware/ethernet-routers/hex-refresh.md",
-  "hardware/ethernet-routers/hex-s.md",
-  "hardware/ethernet-routers/hex.md",
-  "hardware/ethernet-routers/l009uigs-rm.md",
-  "hardware/ethernet-routers/powerbox-pro.md",
-  "hardware/ethernet-routers/powerbox.md",
-  "hardware/ethernet-routers/rb1100-series.md",
-  "hardware/ethernet-routers/rb2011il-in.md",
-  "hardware/ethernet-routers/rb2011il-rm.md",
-  "hardware/ethernet-routers/rb2011ils-in.md",
-  "hardware/ethernet-routers/rb2011uias-rm.md",
-  "hardware/ethernet-routers/rb2011uias-in.md",
+  "hardware/accessories/mqs.md",
   "hardware/ethernet-routers/rb4011igs-plus-rm.md",
+  "hardware/data-over-powerlines/pwr-line-ap.md",
   "hardware/ethernet-routers/rb5009ug-plus-s-plus-in.md",
-  "hardware/ethernet-routers/rb3011uias-rm.md"
+  "hardware/ghz-products/60-ghz-products.md",
+  "hardware/ethernet-routers/rb5009upr-plus-s-plus-out.md",
+  "hardware/ethernet-routers/rb5009upr-plus-s-plus-in.md",
+  "hardware/ethernet-routers/rose-data-server.md",
+  "hardware/ghz-products/lhg-lite60.md",
+  "hardware/ghz-products/cube-lite60.md",
+  "hardware/ghz-products/cube-60g-ac.md",
+  "hardware/ghz-products/lhg-60g.md",
+  "hardware/ghz-products/wap-60g-series.md",
+  "hardware/ghz-products/nray-series.md"
  ],
- "completed_pages": 34,
+ "completed_pages": 22,
  "pending": {
-  "blocks": 11547,
-  "titles": 352,
+  "blocks": 11135,
+  "titles": 342,
   "labels": 2,
   "descriptions": 2,
-  "pages": 375,
-  "units": 11903,
+  "pages": 367,
+  "units": 11481,
   "bySection": {
    "docs": {
     "blocks": 4,
@@ -83,8 +71,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 9985,
-    "titles": 208,
+    "blocks": 9573,
+    "titles": 198,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -198,88 +186,24 @@
    },
    {
     "section": "hardware",
-    "path": "ethernet-routers/rb3011uias-rm.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb4011igs-plus-rm.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb5009ug-plus-s-plus-in.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb5009upr-plus-s-plus-in.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb5009upr-plus-s-plus-out.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rose-data-server.md",
-    "blocks": 55,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ghz-products/60-ghz-products.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "ghz-products/cube-60g-ac.md",
-    "blocks": 63,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "ghz-products/cube-lite60.md",
-    "blocks": 61,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "ghz-products/lhg-60g.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ghz-products/lhg-lite60.md",
-    "blocks": 26,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -287,7 +211,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/nray-series.md",
-    "blocks": 45,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -295,7 +219,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/wap-60g-series.md",
-    "blocks": 56,
+    "blocks": 50,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -3113,26 +3037,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1590,
-  "shard_entries": 49044,
-  "merged_entries": 48470
+  "shard_files": 1595,
+  "shard_entries": 49215,
+  "merged_entries": 48631
  },
  "counts": {
-  "translated": 986,
-  "llm_translated": 313,
-  "tm_reused": 673,
-  "titles": 21,
+  "translated": 608,
+  "llm_translated": 185,
+  "tm_reused": 423,
+  "titles": 12,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T143637Z-a08cb3",
+  "run_id": "20261219T150624Z-18b85f",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T14:36:37.000Z",
-  "finished_at": "2026-12-19T15:00:37.009Z",
+  "started_at": "2026-12-19T15:06:24.939Z",
+  "finished_at": "2026-12-19T15:30:39.262Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1288,
-  "tm_merged_entries": 48275
+  "translated": 986,
+  "tm_merged_entries": 48470
  }
 }

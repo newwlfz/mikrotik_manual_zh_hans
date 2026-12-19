@@ -3,7 +3,7 @@ title: "RB5009UG+S+IN"
 slug: /rb5009ug-plus-s-plus-in
 source: https://manual.mikrotik.com/hardware/rb5009ug-plus-s-plus-in
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
+translated_at: "2026-12-19T15:35:10.587Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -32,118 +32,118 @@ translation_source: "llm"
 
 ## 快速入门 {#quickstart}
 
-- Make sure your ISP is accepting hardware changes and will automatically assign an IP address;
-- Connect the ISP cable to the Ethernet1 port;
-- Connect the PC to any port except Ethernet1;
-- Connect the device to a power source;
-- Configure your network card settings to obtain the IP address automatically using DHCP;
-- Configuration should be made using **WebFig** in a web browser or the **WinBox** configuration tool https://mt.lv/winbox. **Multiple configuration methods are available to ensure accessibility;**
-- Open `http://192.168.88.1` in a web browser to start setup. If the IP address is unavailable, use **WinBox** and choose the "**Neighbors**" tab to find the device. Proceed to connect using the MAC address. The username is "**admin**", and there is no password (or, for some models, check user and wireless passwords on the sticker);
-- For a manual update of the device, visit mikrotik.com, select your model, and locate the required packages in the "Downloads" section;
-- Upload downloaded packages to the **WebFig** or **WinBox** "**Files**" menu and reboot the device;
-- Updating your RouterOS software to the latest version will ensure the best performance, stability, and security updates;
-- Set up your router password.
+- 确保 ISP 接受硬件更改，并将自动分配 IP 地址；
+- 将 ISP 线缆连接到 Ethernet1 端口；
+- 将 PC 连接到除 Ethernet1 以外的任意端口；
+- 将设备连接到电源；
+- 将网卡设置为通过 DHCP 自动获取 IP 地址；
+- 配置应使用 Web 浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 完成。**有多种配置方式可确保可访问性；**
+- 在 Web 浏览器中打开 `http://192.168.88.1` 开始设置。如果无法使用该 IP 地址，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后通过 MAC 地址进行连接。用户名为“**admin**”，无密码（或某些型号，请查看贴纸上的用户和无线密码）；
+- 如需手动更新设备，请访问 mikrotik.com，选择型号，并在“Downloads”部分找到所需软件包；
+- 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
+- 将 RouterOS 软件更新到最新版本可确保获得最佳性能、稳定性和安全更新；
+- 设置路由器密码。
 
-## Powering
+## 供电 {#powering}
 
-The power consumption under maximum load can reach 20 W. The device accepts power from the power jack or from the first Ethernet port:
+最大负载下的功耗可达 20 W。设备可通过电源插孔或第一个以太网端口供电：
 
-- Direct-input power jack (5.5 mm outside and 2 mm inside, female, pin positive plug) accepts 24-57 V DC.
-- The first Ethernet port accepts Power over Ethernet 24-57 V DC.
-- The 2-pin terminal on the side accepts 24-57 V DC.
-- 2-pin terminal: Connector Plug P=5.08 mm 1x2pin RA TH, tin plated, 300 V 10 A.
+- 直接输入电源插孔（外径 5.5 mm、内径 2 mm，母头，中心正极插头）支持 24-57 V DC。
+- 第一个以太网端口支持 Power over Ethernet 24-57 V DC。
+- 侧面的 2 针接线端子支持 24-57 V DC。
+- 2 针接线端子：Connector Plug P=5.08 mm 1x2pin RA TH，镀锡，300 V 10 A。
 
-### Connecting to a PoE Adapter
+### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- Connect the Ethernet cable from the device to the PoE port of the PoE adapter;
-- Connect an Ethernet cable from your LAN to the LAN port of the PoE adapter, mind the arrows for data and power flow;
-- Connect the power cord to the adapter, and then plug the power cord into a power outlet.
+- 将设备上的以太网线连接到 PoE 适配器的 PoE 端口；
+- 将以太网线从 LAN 连接到 PoE 适配器的 LAN 端口，注意数据和电力流向的箭头；
+- 将电源线连接到适配器，然后将电源线插入电源插座。
 
-## Configuration
+## 配置 {#configuration}
 
-RouterOS includes many configuration options in addition to what is described in this document. We suggest starting with the [RouterOS documentation](https://mt.lv/help) to get accustomed to the possibilities. In case an IP connection is not available, the **WinBox** tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default). For recovery purposes, it is possible to boot the device from the network, see the [Reset button](./hardware/rb5009ug-plus-s-plus-in/#reset-button).
+RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先参阅 [RouterOS 文档](https://mt.lv/help)，以熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻断）。如需恢复，可从网络引导设备，详情请参阅[复位按钮](./hardware/rb5009ug-plus-s-plus-in/#reset-button)。
 
-## Mounting
+## 安装 {#mounting}
 
-The device is designed to use indoors and it can be mounted on the wall, or it can be placed on the desktop.
+该设备设计用于室内，可安装在墙上，也可放置在桌面上。
 
 ![RB5009 with a red arrow at the mounting hole on the side](/img/8a5382c1f81612f6.webp)
 
-- Find the designed mounting holes on both sides of the device, as shown in the picture;
-- Use provided screws to secure the device to the wall;
-- Based on the wall material you can use a drill bit and provided dowels.
+- 在设备两侧找到设计好的安装孔，如图所示；
+- 使用随附的螺丝将设备固定到墙上；
+- 根据墙体材质，可使用钻头和随附的膨胀管。
 
-The device has no protection from water contamination. Install it in a dry and ventilated environment.
-Use Cat6 cables.
-*The mounting and configuration of this device should be done by a qualified person.*
+该设备不具备防水保护。请将其安装在干燥且通风的环境中。
+使用 Cat6 网线。
+*本设备的安装和配置应由具备资质的人员完成。*
 
 ## Rackmount
 
-If desired placement is rackmount, additional brackets can be purchased separately:
+如需采用机架安装方式，可单独购买额外的支架：
 
 ### RB5009 rackmount kit K-79
 
 ![RB5009 and L009 rackmount kit K-79, two views](/img/d12c6eeeff2b274e.webp)
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
-- Seven 10/100/1000 Gigabit Ethernet ports.
-- One 2.5G Ethernet port.
-- One 10G SFP+ port.
-- One USB 3.0 type-A port.
+- 7 个 10/100/1000 千兆以太网端口。
+- 1 个 2.5G 以太网端口。
+- 1 个 10G SFP+ 端口。
+- 1 个 USB 3.0 type-A 端口。
 
-## Reset button
+## Reset 按钮 {#reset-button}
 
-The RouterBOOT reset button has the following functions. Press the button and apply the power, then:
+RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后：
 
-- Release the button when the green LED starts flashing, to reset the RouterOS configuration to defaults.
-- Release the button after LED is no longer lit (~20 seconds) to cause a device to look for Netinstall servers (required for reinstalling RouterOS over the network).
+- 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
+- 在 LED 熄灭后（约 20 秒）松开按钮，让设备查找 Netinstall 服务器（通过网络重新安装 RouterOS 时需要）。
 
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## LED
 
-- Hidden Green LED behind the Reset button is a USER LED
-- Blue LED 1 is the DC1 Power LED
-- Blue LED 2 is the DC2 Power LED
-- Green SFP+ LED is an SFP+ port link and activity LED
-- Ethernet RJ45 Green LEDs are Ethernet port link and activity LEDs
-- Ethernet RJ45 Port 1 Orange LED is PoE-in status LED
-- Ethernet RJ45 Port 2-8 Orange LEDs are unused on this model
+- Reset 按钮后方隐藏的绿色 LED 是 USER LED
+- 蓝色 LED 1 是 DC1 电源 LED
+- 蓝色 LED 2 是 DC2 电源 LED
+- 绿色 SFP+ LED 是 SFP+ 端口链路与活动 LED
+- 以太网 RJ45 绿色 LED 是以太网端口链路与活动 LED
+- 以太网 RJ45 端口 1 的橙色 LED 是 PoE-in 状态 LED
+- 以太网 RJ45 端口 2-8 的橙色 LED 在此型号上未使用
 
-## Accessories
+## 配件 {#accessories}
 
-The package includes the following accessories that come with the device:
+包装中包含设备随附的以下配件：
 
-- ADAPT1_EU/US Switching Power Supply 24V 1.5A 36W
-- SET1_ K-55 fastening set
-- PAD1_ 4 pcs Pad D=7; H=1.5 mm, black, one side adhesive 3M988T
+- ADAPT1_EU/US 开关电源 24V 1.5A 36W
+- SET1_ K-55 紧固套件
+- PAD1_ 4 片垫片，D=7；H=1.5 mm，黑色，单面 3M988T 背胶
 
-See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
+支持的 SFP 模块请参阅 [MikroTik 有线接口兼容性](./docs/wired-connections/mikrotik-wired-interface-compatibility/) 表。
 
-## Specifications
+## 规格 {#specifications}
 
-- CPU: 88F7040 1.4 GHz.
-- CPU architecture: ARM 64-bit.
-- CPU core count: 4.
-- Size of RAM: 1 GB.
-- RAM type: DDR4.
-- Storage: 1 GB, NAND.
-- Number of 1G Ethernet ports: 7.
-- Number of 2.5G Ethernet ports: 1.
-- Number of 10G SFP+ ports: 1.
-- USB port: 1 (3.0 type A).
-- Operating system: RouterOS (License level 5).
-- Switch chip model: 88E6393.
-- Dimensions: 220 x 125 x 22 mm.
-- Operating temperature: -40°C to +60°C.
+- CPU：88F7040 1.4 GHz。
+- CPU 架构：ARM 64 位。
+- CPU 核心数量：4。
+- RAM 大小：1 GB。
+- RAM 类型：DDR4。
+- 存储：1 GB，NAND。
+- 1G 以太网端口数量：7。
+- 2.5G 以太网端口数量：1。
+- 10G SFP+ 端口数量：1。
+- USB 端口：1（3.0 type A）。
+- 操作系统：RouterOS（License level 5）。
+- 交换芯片型号：88E6393。
+- 尺寸：220 x 125 x 22 mm。
+- 工作温度：-40°C 至 +60°C。
 
-For more information about this product, specification and pictures please visit our web page: https://mikrotik.com/product/rb5009ug_s_in
+有关本产品、规格和图片的更多信息，请访问以下网页：https://mikrotik.com/product/rb5009ug_s_in
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## Safety notice
+## 安全须知 {#safety-notice}
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as at designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请了解将设备妥善运送至所在地区指定处置场所的相关流程。

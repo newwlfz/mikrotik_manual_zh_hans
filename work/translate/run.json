@@ -1,25 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T15:06:24.939Z",
- "finished_at": "2026-12-19T15:33:01.939Z",
+ "started_at": "2026-12-19T15:35:12.133Z",
+ "finished_at": "2026-12-19T16:02:36.273Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 986,
- "translated_blocks": 313,
- "translated_titles": 21,
+ "translated": 608,
+ "translated_blocks": 185,
+ "translated_titles": 12,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 313,
- "tm_reused": 673,
- "pages": 34,
+ "llm_translated": 185,
+ "tm_reused": 423,
+ "pages": 22,
  "block_errors": [
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
   {
    "file": "docs/wireless/abgn/hwmpplus-mesh.md",
    "reason": "length_ratio",
@@ -31,17 +26,17 @@
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   },
   {
-   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
-   "reason": "structure",
-   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
-  },
-  {
    "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
    "reason": "structure",
    "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
-   "file": "hardware/data-over-powerlines/pwr-line-ap.md",
+   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
+   "reason": "structure",
+   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
+  },
+  {
+   "file": "hardware/accessories/woobm-usb.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
@@ -51,7 +46,17 @@
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   },
   {
-   "file": "hardware/accessories/woobm-usb.md",
+   "file": "hardware/data-over-powerlines/pwr-line-ap.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
+   "file": "hardware/ghz-products/cube-lite60.md",
+   "reason": "length_ratio",
+   "sample": "## The National Commission for the State Regulation of Communications and Inform"
+  },
+  {
+   "file": "hardware/ghz-products/cube-60g-ac.md",
    "reason": "length_ratio",
    "sample": "## The National Commission for the State Regulation of Communications and Inform"
   }
@@ -59,7 +64,7 @@
  "policy_bilingual": {},
  "heading_untranslated": [
   {
-   "file": "hardware/data-over-powerlines/pwr-line-ap.md",
+   "file": "hardware/accessories/woobm-usb.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   },
@@ -69,7 +74,17 @@
    "reason": "length_ratio"
   },
   {
-   "file": "hardware/accessories/woobm-usb.md",
+   "file": "hardware/data-over-powerlines/pwr-line-ap.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/ghz-products/cube-lite60.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/ghz-products/cube-60g-ac.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
   }
@@ -82,9 +97,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4298,
+  "unchanged": 4318,
   "baselined": 0,
-  "created": 517,
+  "created": 497,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -191,12 +206,12 @@
   ]
  },
  "pending": {
-  "blocks": 11547,
-  "titles": 352,
+  "blocks": 11135,
+  "titles": 342,
   "labels": 2,
   "descriptions": 2,
-  "pages": 375,
-  "units": 11903,
+  "pages": 367,
+  "units": 11481,
   "bySection": {
    "docs": {
     "blocks": 4,
@@ -217,8 +232,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 9985,
-    "titles": 208,
+    "blocks": 9573,
+    "titles": 198,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -332,88 +347,24 @@
    },
    {
     "section": "hardware",
-    "path": "ethernet-routers/rb3011uias-rm.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb4011igs-plus-rm.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb5009ug-plus-s-plus-in.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb5009upr-plus-s-plus-in.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rb5009upr-plus-s-plus-out.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ethernet-routers/rose-data-server.md",
-    "blocks": 55,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ghz-products/60-ghz-products.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "ghz-products/cube-60g-ac.md",
-    "blocks": 63,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "ghz-products/cube-lite60.md",
-    "blocks": 61,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "ghz-products/lhg-60g.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ghz-products/lhg-lite60.md",
-    "blocks": 26,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -421,7 +372,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/nray-series.md",
-    "blocks": 45,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -429,7 +380,7 @@
    {
     "section": "hardware",
     "path": "ghz-products/wap-60g-series.md",
-    "blocks": 56,
+    "blocks": 50,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -3247,9 +3198,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 370215,
-  "completion": 199895,
-  "calls": 252
+  "prompt": 221703,
+  "completion": 153010,
+  "calls": 153
  },
  "model": "deepseek-v4.1-flash",
  "error": null
