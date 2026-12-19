@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "next_attempt": 0,
-  "pending": 28750,
+  "pending": 28707,
   "halted": false,
   "consecutive_429": 0,
   "consecutive_stalls": 0,
   "last_dispatch": 0,
-  "updated_at": "2026-12-19T02:20:19.773Z",
+  "updated_at": "2026-12-19T02:48:27.299Z",
   "state_recovered": false,
   "llm_error": null,
   "last_outcome": "pass",
@@ -19,19 +19,11 @@
     "status": 429
   },
   "llm_config": {
-    "model": "subq-savant-1.4-free",
+    "model": "deepseek-v4.1-flash",
     "base_url": "https://opencode.ai/inference/go/v1",
     "timeout_ms": 120000
   },
   "history": [
-    {
-      "at": "2026-12-18T15:45:10.560Z",
-      "pending": 29243,
-      "llm_error": null,
-      "next_attempt": 0,
-      "preflight_failure": null,
-      "outcome": "pass"
-    },
     {
       "at": "2026-12-18T16:15:41.185Z",
       "pending": 29219,
@@ -179,6 +171,14 @@
     {
       "at": "2026-12-19T02:20:19.773Z",
       "pending": 28750,
+      "llm_error": null,
+      "next_attempt": 0,
+      "preflight_failure": null,
+      "outcome": "pass"
+    },
+    {
+      "at": "2026-12-19T02:48:27.299Z",
+      "pending": 28707,
       "llm_error": null,
       "next_attempt": 0,
       "preflight_failure": null,
