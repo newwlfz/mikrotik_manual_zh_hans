@@ -3,7 +3,7 @@ title: "RBM33G"
 slug: /rbm33g
 source: https://manual.mikrotik.com/hardware/rbm33g
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
+translated_at: "2026-12-19T21:55:53.049Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -63,17 +63,17 @@ M33G 适用于专业用途。每台设备均采用 ESD 防护包装。处理电�
 
 ### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- Connect the Ethernet cable from the device to the PoE port of the PoE adapter.
-- Connect an Ethernet cable from your LAN to the LAN port of the PoE adapter, mind the arrows for data and power flow.
-- Connect the power cord to the adapter, and then plug the power cord into a power outlet.
+- 将设备的以太网线连接到 PoE 适配器的 PoE 端口。
+- 将以太网线从 LAN 连接到 PoE 适配器的 LAN 端口，注意数据流和电流方向的箭头。
+- 将电源线连接到适配器，然后将电源线插入电源插座。
 
-## Booting process
+## 启动过程 {#booting-process}
 
-RouterOS is the operating system of all RouterBOARD routers. Please see documentation: https://mt.lv/help This device is not preconfigured other than an IP address on the Ethernet port. Other configurations have to be applied according to the documentation manual linked above.
-In case you wish to boot the device from the network, for example, to use MikroTik Netinstall, hold the reset button of the device when starting it until the LED light turns off, and the device will start to look for Netinstall servers.
-In case the IP connection is not available, the WinBox utility can also be used to connect to the MAC address of the device. More information in the documentation.
+RouterOS 是所有 RouterBOARD 路由器的操作系统。请参阅文档：https://mt.lv/help 除以太网端口上的 IP 地址外，该设备未进行其他预配置。其他配置需按照上述链接文档中的手册进行应用。
+如需从网络启动设备（例如使用 MikroTik Netinstall），请在启动时按住设备的复位按钮，直到 LED 灯熄灭，设备将开始查找 Netinstall 服务器。
+如果无法建立 IP 连接，也可以使用 WinBox 实用程序通过设备的 MAC 地址进行连接。详情请参阅文档。
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
 - Three Gigabit Ethernet ports (with Auto MDI/X, so you can use either straight or crossover cables for connecting to other network devices). The J1 (first from the left) Ethernet port accepts 11-30 V DC powering from a passive PoE injector.
 - Two miniPCIe slots for either an 802.11 wireless card or a 3G/LTE modem. Mini-SIM 2FF slots are available for miniPCIe 3G/LTE modems and have no functionality when a modem is not installed.

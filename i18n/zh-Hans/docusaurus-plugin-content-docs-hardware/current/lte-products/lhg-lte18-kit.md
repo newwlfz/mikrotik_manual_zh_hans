@@ -3,7 +3,7 @@ title: "LHG LTE18 kit"
 slug: /lhg-lte18-kit
 source: https://manual.mikrotik.com/hardware/lhg-lte18-kit
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
+translated_at: "2026-12-19T21:55:53.049Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

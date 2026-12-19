@@ -6,7 +6,7 @@ captured_at: '2026-12-19T08:53:52.812Z'
 translated_at: "2026-12-19T21:27:17.997Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "SXTsq 嵌入式 LTE4 全球版"
 ---
 
@@ -76,7 +76,7 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ![SXTsq Embedded LTE4 Global rear with the mounting bracket and cable gland](/img/03f503e6f8717d99.webp)
 
-The device comes bundled with a metal mounting ring, which can be used on the mounting slot on the backside of the device.
+本设备随附一个金属安装环，可用于设备背面的安装槽。
 
 - 使用十字螺丝刀松开金属环。
 - 将金属环的一端穿入三个安装槽中最方便的一个。

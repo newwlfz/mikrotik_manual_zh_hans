@@ -1,64 +1,48 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T212719Z-a035c5",
- "started_at": "2026-12-19T21:27:19.055Z",
- "started_ms": 1797715639055,
+ "run_id": "20261219T215554Z-beb2ea",
+ "started_at": "2026-12-19T21:55:54.670Z",
+ "started_ms": 1797717354670,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797717139055,
- "deadline": "2026-12-19T21:52:19.055Z",
+ "deadline_ms": 1797718854670,
+ "deadline": "2026-12-19T22:20:54.670Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T21:51:19.055Z",
- "stopped_ms": 1797717079055,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-19T22:20:13.236Z",
+ "stopped_ms": 1797718813236,
+ "elapsed_ms": 1458566,
+ "headroom_ms": 41434,
  "cursor": {
   "section": "hardware",
-  "file_rel": "routerboard/rb922uags-5hpacd.md",
-  "page_index": 30
+  "file_rel": "indoor-wireless/hap-ax-3.md",
+  "page_index": 14
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+  "docs/user-guides/routing-and-networking-protocols/vrf.md",
+  "hardware/lte-products/sxtsq-embedded-lte4-global.md",
   "hardware/lte-products/lhg-lte18-kit.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "hardware/indoor-wireless/hap-ax-3.md",
-  "hardware/lte-products/ltap.md",
-  "hardware/lte-products/sxtsq-embedded-lte4-global.md",
-  "hardware/lte-products/sxtsq-embedded-lte4.md",
-  "hardware/lte-products/sxt-r.md",
-  "hardware/lte-products/sxt-kit-series.md",
-  "hardware/lte-products/wap-ax-lte7-kit.md",
-  "hardware/lte-products/wap-r-ac.md",
-  "hardware/lte-products/wap-kit-series.md",
-  "hardware/lte-products/wap-ac-kit-series.md",
-  "hardware/lte-products/wap-lte-kit-2024.md",
-  "hardware/lte-products/wap-r.md",
-  "hardware/routerboard/l11ug-5haxd.md",
-  "hardware/routerboard/l23ugsr-5haxd2haxd.md",
-  "hardware/routerboard/rb450gx4.md",
-  "hardware/routerboard/rb911-series.md",
-  "hardware/routerboard/rbm11g.md",
-  "hardware/routerboard/rb912uag-series.md",
-  "hardware/routerboard/routerboard.md",
-  "hardware/switches/crs106-1c-5s.md",
+  "hardware/routerboard/rb922uags-5hpacd.md",
   "hardware/routerboard/rbm33g.md",
   "hardware/switches/crs-series.md",
-  "hardware/routerboard/rb922uags-5hpacd.md"
+  "hardware/indoor-wireless/hap-ax-3.md"
  ],
- "completed_pages": 30,
+ "completed_pages": 14,
  "pending": {
-  "blocks": 4749,
-  "titles": 225,
+  "blocks": 4734,
+  "titles": 224,
   "labels": 2,
   "descriptions": 2,
-  "pages": 245,
-  "units": 4978,
+  "pages": 243,
+  "units": 4962,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -79,8 +63,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 3188,
-    "titles": 81,
+    "blocks": 3173,
+    "titles": 80,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -186,24 +170,8 @@
    },
    {
     "section": "hardware",
-    "path": "lte-products/sxtsq-embedded-lte4-global.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rb922uags-5hpacd.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "routerboard/rbm33g.md",
-    "blocks": 44,
+    "blocks": 40,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -211,7 +179,7 @@
    {
     "section": "hardware",
     "path": "switches/crs-series.md",
-    "blocks": 38,
+    "blocks": 33,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2069,26 +2037,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1654,
-  "shard_entries": 51627,
-  "merged_entries": 50712
+  "shard_files": 1657,
+  "shard_entries": 51636,
+  "merged_entries": 50719
  },
  "counts": {
-  "translated": 1054,
-  "llm_translated": 291,
-  "tm_reused": 763,
-  "titles": 19,
+  "translated": 211,
+  "llm_translated": 7,
+  "tm_reused": 204,
+  "titles": 3,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T205726Z-c4da87",
+  "run_id": "20261219T212719Z-a035c5",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T20:57:26.755Z",
-  "finished_at": "2026-12-19T21:21:31.921Z",
+  "started_at": "2026-12-19T21:27:19.055Z",
+  "finished_at": "2026-12-19T21:51:19.055Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 939,
-  "tm_merged_entries": 50455
+  "translated": 1054,
+  "tm_merged_entries": 50712
  }
 }

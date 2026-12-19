@@ -1,34 +1,44 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T21:27:19.055Z",
- "finished_at": "2026-12-19T21:53:50.961Z",
+ "started_at": "2026-12-19T21:55:54.670Z",
+ "finished_at": "2026-12-19T22:23:59.258Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 1054,
- "translated_blocks": 291,
- "translated_titles": 19,
+ "translated": 211,
+ "translated_blocks": 7,
+ "translated_titles": 3,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 291,
- "tm_reused": 763,
- "pages": 30,
+ "llm_translated": 7,
+ "tm_reused": 204,
+ "pages": 14,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   },
   {
-   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
-   "reason": "structure",
-   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
-  },
-  {
    "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
    "reason": "structure",
    "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
+  },
+  {
+   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
+   "reason": "structure",
+   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
   },
   {
    "file": "hardware/lte-products/lhg-lte18-kit.md",
@@ -44,15 +54,10 @@
    "file": "hardware/indoor-wireless/hap-ax-3.md",
    "reason": "length_ratio",
    "sample": "(EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d"
-  },
-  {
-   "file": "hardware/lte-products/sxtsq-embedded-lte4-global.md",
-   "reason": "length_ratio",
-   "sample": "The device comes bundled with a metal mounting ring, which can be used on the mo"
   }
  ],
  "policy_bilingual": {
-  "etsi-compliance": 6
+  "etsi-compliance": 1
  },
  "heading_untranslated": [
   {
@@ -69,9 +74,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4430,
+  "unchanged": 4449,
   "baselined": 0,
-  "created": 385,
+  "created": 366,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -178,12 +183,12 @@
   ]
  },
  "pending": {
-  "blocks": 4749,
-  "titles": 225,
+  "blocks": 4734,
+  "titles": 224,
   "labels": 2,
   "descriptions": 2,
-  "pages": 245,
-  "units": 4978,
+  "pages": 243,
+  "units": 4962,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -204,8 +209,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 3188,
-    "titles": 81,
+    "blocks": 3173,
+    "titles": 80,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -311,24 +316,8 @@
    },
    {
     "section": "hardware",
-    "path": "lte-products/sxtsq-embedded-lte4-global.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rb922uags-5hpacd.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "routerboard/rbm33g.md",
-    "blocks": 44,
+    "blocks": 40,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -336,7 +325,7 @@
    {
     "section": "hardware",
     "path": "switches/crs-series.md",
-    "blocks": 38,
+    "blocks": 33,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2194,9 +2183,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 328500,
-  "completion": 258134,
-  "calls": 263
+  "prompt": 68719,
+  "completion": 51631,
+  "calls": 24
  },
  "model": "deepseek-v4.1-flash",
  "error": null
