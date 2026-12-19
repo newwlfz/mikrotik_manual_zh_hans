@@ -1,16 +1,17 @@
 ---
 sidebar_key: "user-guides/routing-and-networking-protocols/routing-decision"
 sidebar_position: 1
-title: "Routing Decision"
-description: 'Routing decision in MikroTik RouterOS involves selecting paths for packet transmission using FIB and RIB tables, managing connected networks, default routes, and hardware offloading for efficient packet forwarding.'
+title: "路由决策"
+description: "在 MikroTik RouterOS 中，路由决策涉及使用 FIB 和 RIB 表为数据包传输选择路径，管理直连网络、默认路由以及硬件卸载，从而实现高效的数据包转发。"
 tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-19T11:41:27.419Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "路由决策"
 ---
 
 路由是在网络中为将数据包从一台主机移动到另一台主机而选择路径的过程。路径选择也称为路由决策，它依赖于路由信息表。该表包含路由条目，每个条目指定一个目的地以及用于到达该目的地的下一跳。当数据包从一个网段传递到另一个网段时，就发生一次*跳*。
@@ -301,53 +302,53 @@ graph LR
 
 路由属性分为以下几组：
 
-- L1 Data - all flags, list of extra properties, as-path;
-- L2 Data – nexthops, RIP or OSPF metrics, BGP metrics, route tags, originators, and similar attributes.
-- L3 Data – distance, scope, kernel type, and MPLS information.
-- extra properties - communities, originator, aggregator-id, cluster-list, unknown
+- L1 数据 - 所有标志、额外属性列表、as-path；
+- L2 数据 – nexthops、RIP 或 OSPF 度量值、BGP 度量值、路由标记、发起者及类似属性。
+- L3 数据 – distance、scope、kernel 类型和 MPLS 信息。
+- 额外属性 - communities、originator、aggregator-id、cluster-list、unknown
 
-Having, for example, many different combinations of `distance` and `scope` route attributes will use more memory!
+例如，`distance` 和 `scope` 路由属性有大量不同组合时会占用更多内存！
 
-Matching communities or as-path using regexp will cache the result, to speed up filtering. Each as-path or community value has a cache for all regexp, which is filled on-demand with match results.  
+使用 regexp 匹配 communities 或 as-path 时会缓存结果，以加快过滤速度。每个 as-path 或 community 值都有一个针对所有 regexp 的缓存，该缓存按需填充匹配结果。  
 :::info
-**WORST CASE**: changing attributes in `in-filter` will make the route program use more memory! Because ***private*** and ***updated*** attributes will be different! Having a lot of different regexps will make matching slow and use a lot of memory! Because each value will have a cache with thousands of entries!
+**最坏情况**：在 `in-filter` 中更改属性会使路由程序占用更多内存！因为 ***private*** 和 ***updated*** 属性会有所不同！大量不同的正则表达式会使匹配变慢并占用大量内存！因为每个值都会有一个包含数千条目的缓存！
 :::
 
-The [`/routing/stats/memory`](/docs/cli-reference/routing/stats/memory) menu shows the memory that the routing protocols use.
+[`/routing/stats/memory`](/docs/cli-reference/routing/stats/memory) 菜单显示路由协议使用的内存。
 
-## Forwarding Information Base
+## 转发信息库 {#forwarding-information-base}
 
-FIB (Forwarding Information Base) contains a copy of the information that is necessary for the packet forwarding:
+FIB（Forwarding Information Base，转发信息库）包含数据包转发所必需的信息副本：
 
-- vrf tables
-- active routes
-- policy routing rules
-- other routing decision rules
+- VRF 表
+- 活动路由
+- 策略路由规则
+- 其他路由决策规则
 
-Each route has a **dst-address** property, that specifies all destination addresses this route can be used for. If several routes apply to a particular IP address, the most specific one (with the largest netmask) is used. In cases where the routing table contains several routes with the same **dst-address** and netmask, all equally best routes are combined into one ECMP route, installed into FIB and marked as ''active''
+每条路由都有一个 **dst-address** 属性，用来指定该路由可以用于哪些目标地址。如果有多条路由适用于某个特定 IP 地址，就使用最具体的那条，即子网掩码最长的那条。当路由表中包含多条具有相同 **dst-address** 和子网掩码的路由时，所有同等最优的路由会合并为一条 ECMP 路由，安装到 FIB 并标记为“active”。
 
-Only one best route can be used for packet forwarding.  
-Finding the most specific route that matches a given address is called **routing table lookup**.
+数据包转发只能使用一条最优路由。  
+查找与给定地址匹配的最具体路由称为**路由表查找**。
 
-When forwarding decision uses additional information, such as the source address of the packet, it is called **policy routing**. Policy routing is implemented as a list of policy routing rules, that select different routing tables based on the destination address, source address, source interface, and routing mark (which can be changed by firewall mangle rules) of the packet.
+当转发决策使用额外信息（例如数据包的源地址）时，称为**策略路由**。策略路由通过一组策略路由规则实现，这些规则根据数据包的目的地址、源地址、源接口和路由标记（可由防火墙 Mangle 规则修改）选择不同的路由表。
 
-### Routing table lookup
+### 路由表查找 {#routing-table-lookup}
 
-FIB uses the following information from the packet to determine its destination:
+FIB 使用数据包中的以下信息来确定其目的地：
 
-- source address
-- destination address
-- source interface
-- routing mark
+- 源地址
+- 目的地址
+- 源接口
+- 路由标记
 
-Possible routing decisions are:
+可能的路由决策包括：
 
-- receive packet locally
-- discard the packet (either silently or by sending an ICMP message to the sender of the packet)
-- send the packet to a specific IP address on a specific interface
+- 本地接收数据包
+- 丢弃数据包（静默丢弃，或向该数据包的发送方发送 ICMP 报文）
+- 将数据包发送到特定接口上的特定 IP 地址
 
-Routing decision actions are determined by the `policy-rules` parameter in [`/routing/settings`](/docs/cli-reference/routing/settings).
-By default:
+路由决策动作由 [`/routing/settings`](/docs/cli-reference/routing/settings) 中的 `policy-rules` 参数决定。
+默认情况下：
 
 ```ros
 [admin@MikroTik] > /routing/settings/print
@@ -363,16 +364,16 @@ By default:
                                main
 ```
 
-- Look up the destination in the routing table marked by mangle rule.
-- If interface belongs to a VRF or packet was steered to a VRF, then try to lookup in the VRF table.
-- If VRF lookup fails reject the packet.
-- Check that the packet has to be locally delivered (the destination address is the address of the router).
-- Process the user-defined [routing rules](/docs/user-guides/routing-and-networking-protocols/docs/cli-reference/routing/rule) (the "user" chain).
-- Look up the destination in the `main` routing table.
+- 在由 Mangle 规则标记的路由表中查找目标地址。
+- 如果接口属于某个 VRF，或者数据包已被引导至某个 VRF，则尝试在该 VRF 表中查找。
+- 如果 VRF 查找失败，则拒绝该数据包。
+- 检查是否必须本地交付该数据包（目标地址即路由器的地址）。
+- 处理用户定义的[路由规则](/docs/user-guides/routing-and-networking-protocols/docs/cli-reference/routing/rule)（“user”链）。
+- 在 `main` 路由表中查找目标地址。
 
-Depending on the complexity of required tasks, you can change the order of default rules or fine tune the setup by adding your custom rules.
+根据所需任务的复杂程度，可以更改默认规则的顺序，或通过添加自定义规则来微调设置。
 
-For example, to resolve the destination 1.2.3.4 only in `other_table` while you also use mangle, add the routing rule and move `mangle` after `user`. The new order applies to all traffic that mangle marks, not only to 1.2.3.4:
+例如，要仅在 `other_table` 中解析目标 1.2.3.4，同时还要使用 mangle，请添加该路由规则，并将 `mangle` 移到 `user` 之后。新顺序适用于 mangle 标记的所有流量，而不仅限于 1.2.3.4：
 
 ```ros
 /routing/table/add name=other_table fib
@@ -381,22 +382,22 @@ For example, to resolve the destination 1.2.3.4 only in `other_table` while you 
     table=other_table
 ```
 
-If a rule has action:
+如果规则具有以下动作：
 
-- `drop` or `unreachable`, then it is returned as a result of the routing decision process.
-- `lookup` then the destination address of the packet is looked up in the routing table that is specified in the rule. If the lookup fails (no route matches the destination address of the packet), then FIB proceeds to the next rule.
-- `lookup-only-in-table` is similar to `lookup`, except that the lookup ends there: if no route in the table matches the packet, the destination is unreachable.
+- `drop` 或 `unreachable`，则将其作为路由决策过程的结果返回。
+- `lookup`：在规则指定的路由表中查找数据包的目的地址。如果查找失败（没有路由与数据包的目的地址匹配），则 FIB 继续处理下一条规则。
+- `lookup-only-in-table` 与 `lookup` 类似，区别在于查找到此结束：如果表中没有路由与该数据包匹配，则目的地址不可达。
 
 Otherwise:
 
-- If the type of the route is blackhole, then return this action as the routing decision result.
-- If this is a connected route or route with an interface as the gateway value, then return this interface and the destination address of the packet as the routing decision result.
-- If this route has an IP address as the value of the gateway, then return this address and associated interface as the routing decision result.
-- If this route has multiple values of nexthop, then pick one of them with the configured hash policy.
+- 如果路由类型为 blackhole，则将该动作作为路由决策结果返回。
+- 如果这是 connected 路由，或者是以接口作为网关值的路由，则将该接口和数据包的目的地址作为路由决策结果返回。
+- 如果该路由以 IP 地址作为网关值，则将该地址及关联的接口作为路由决策结果返回。
+- 如果该路由有多个 nexthop 值，则按配置的哈希策略选择其中之一。
 
-An interface as the gateway of a static route is suitable only in two cases:
+将接口用作静态路由的网关仅适用于以下两种情况：
 
-- on point-to-point type interfaces;
-- on interfaces where the destination address is directly connected.
+- 点对点类型接口；
+- 目的地址直连的接口。
 
-If the routing decision returns an interface and the destination address of the packet as the result on a broadcast network, the router will try to resolve the packet's destination address over the interface by sending ARP probes. If none of the hosts in the same broadcast domain has the IP address, forwarding will fail, so such gateways cannot be used to route packets whose destination is multiple hops away.
+如果路由决策返回一个接口以及数据包的目的地址（在广播网络中），路由器会尝试通过该接口发送 ARP 探测来解析数据包的目的地址。如果同一广播域内没有任何主机拥有该 IP 地址，转发就会失败，因此此类网关无法用于路由目的地址位于多跳之外的数据包。

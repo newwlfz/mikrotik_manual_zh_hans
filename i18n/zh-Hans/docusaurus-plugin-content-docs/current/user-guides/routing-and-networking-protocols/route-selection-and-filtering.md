@@ -1,18 +1,19 @@
 ---
 sidebar_key: "user-guides/routing-and-networking-protocols/route-selection-and-filtering"
 sidebar_position: 10
-title: "Route Selection and Filtering"
-description: 'Routing filters in RouterOS accept, reject and change the routes that routing protocols receive and send, with script-like rules grouped in chains. Select rules choose which candidate routes BGP sends to a peer.'
+title: "路由选择与过滤"
+description: "RouterOS 中的路由过滤器用于接受、拒绝和修改路由协议接收和发送的路由，规则类似脚本并按链分组。选择规则用于确定 BGP 向对等体发送哪些候选路由。"
 tags:
   - 'routing-filtering'
   - 'route-selection'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-19T11:41:27.419Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "路由选择与过滤"
 ---
 
 路由过滤器接受、拒绝和修改路由协议接收或发送的路由。过滤规则在 [`/routing/filter/rule`](/docs/cli-reference/routing/filter/rule) 菜单中分组到命名链。协议按名称使用链，例如 [BGP 连接](/docs/cli-reference/routing/bgp/connection) 的 `input.filter` 和 `output.filter-chain`，或 [OSPF 实例](/docs/cli-reference/routing/ospf/instance) 的 `in-filter-chain` 和 `out-filter-chain`。[`/routing/filter/select-rule`](/docs/cli-reference/routing/filter/select-rule) 中的选择规则决定 BGP 向对等体发送哪些候选路由。
@@ -270,34 +271,34 @@ Ab afi=ip contribution=active dst-address=192.0.2.0/24 routing-table=main
 当路由没有该类型的团体属性时，“any”运算符（`any`、`any-list`、`any-regexp`）为 false，因为路由没有可匹配的团体属性。“subset”运算符（`subset`、`subset-list`、`subset-regexp`）为 true，因为空集是任何集合的子集。要检查空属性，请使用 `bgp-communities-empty`、`bgp-ext-communities-empty` 或 `bgp-large-communities-empty`。
 :::
 
-#### String operators
+#### 字符串运算符 {#string-operators}
 
-| Operator | Description | Example |
+| 运算符 | 描述 | 示例 |
 | :-- | :-- | :-- |
-| `find` | True when the value contains the substring. | `if (comment find c12)` |
-| `regexp` | True when the value matches the regexp. | `if (comment regexp ^abc[0-9]+)` |
+| `find` | 当值包含该子字符串时为真。 | `if (comment find c12)` |
+| `regexp` | 当值与正则表达式匹配时为真。 | `if (comment regexp ^abc[0-9]+)` |
 
-### Delete BGP communities
+### 删除 BGP 团体 {#delete-bgp-communities}
 
-The `delete` command removes communities from a route. Besides community values and list names, it accepts keywords for each type of community:
+`delete` 命令从路由中删除团体。除了团体值和列表名称外，它还接受针对每种团体类型的关键字：
 
 - `bgp-communities`:
-  - `wk` - Remove the well-known communities.
-  - `other` - Remove the communities that are not well-known.
-  - `regexp "<pattern>"` - Remove the communities that match the regexp.
-  - `<community-list name>` - Remove the communities of the list, including the communities that match `regexp` entries of the list.
+  - `wk` - 删除公认团体。
+  - `other` - 删除非公认团体。
+  - `regexp "<pattern>"` - 删除匹配正则表达式的团体。
+  - `<community-list name>` - 删除该列表中的团体，包括与该列表中 `regexp` 条目匹配的团体。
 - `bgp-ext-communities`:
-  - `rt` - Remove the route targets.
-  - `soo` - Remove the site of origin values.
-  - `other` - Remove the extended communities that are not route targets or site of origin values.
-  - `regexp "<pattern>"` - Remove the extended communities that match the regexp.
-  - `<community-ext-list name>` - Remove the extended communities of the list, including the ones that match `regexp` entries of the list.
+  - `rt` - 删除路由目标。
+  - `soo` - 删除站点起源值。
+  - `other` - 删除非路由目标或站点起源值的扩展团体。
+  - `regexp "<pattern>"` - 删除匹配正则表达式的扩展团体。
+  - `<community-ext-list name>` - 删除该列表中的扩展团体，包括与该列表中 `regexp` 条目匹配的扩展团体。
 - `bgp-large-communities`:
-  - `all` - Remove all large communities.
-  - `regexp "<pattern>"` - Remove the large communities that match the regexp.
-  - `<community-large-list name>` - Remove the large communities of the list, including the ones that match `regexp` entries of the list.
+  - `all` - 删除所有大团体。
+  - `regexp "<pattern>"` - 删除匹配正则表达式的大团体。
+  - `<community-large-list name>` - 删除该列表中的大团体，包括与该列表中 `regexp` 条目匹配的大团体。
 
-You can give several values separated by commas. For example, delete all site of origin values, the other types of extended communities, and the route targets from a `community-ext-list`:
+多个值之间用逗号分隔。例如，从 `community-ext-list` 中删除所有站点起源值、其他类型的扩展团体和路由目标：
 
 ```ros
 /routing/filter/community-ext-list
@@ -306,7 +307,7 @@ add list=myRTList communities="rt:1.1.1.1:222"
 add chain=myChain rule="delete bgp-ext-communities soo,other,myRTList;"
 ```
 
-Delete all large communities of the administrative domain 65551, whatever the other two parts are:
+删除管理域 65551 的所有大团体，无论另外两部分是什么：
 
 ```ros
 /routing/filter/rule
@@ -314,74 +315,74 @@ add chain=myChain \
     rule="delete bgp-large-communities regexp \"^65551:[0-9]+:[0-9]+\$\""
 ```
 
-### AS path regexp matching
+### AS 路径正则表达式匹配 {#as-path-regexp-matching}
 
-An AS path is a sequence of autonomous system numbers (ASNs). For example, the AS path `123 456 789` means that the route originated in AS 789 and passed AS 456 before it reached AS 123. To match AS numbers or sets of AS numbers in the AS path, use a regular expression (regexp) with the `bgp-as-path` matcher.
+AS 路径是一串自治系统号（ASN）的序列。例如，AS 路径 `123 456 789` 表示该路由起源于 AS 789，并在到达 AS 123 之前经过了 AS 456。要在 AS 路径中匹配 AS 号或 AS 号集合，请使用带 `bgp-as-path` 匹配器的正则表达式（regexp）。
 
-A regexp can work on the AS path in two ways:
+正则表达式可以通过两种方式作用于 AS 路径：
 
-- On the whole AS path converted to a string. The regexp matches characters. Cisco routers and the deprecated `bgp-as-path-slow-legacy` matcher work this way.
-- On each AS number of the path as a number. The regexp matches AS numbers. Juniper routers and the `bgp-as-path` matcher work this way.
+- 作用于转换为字符串的整条 AS 路径。正则表达式匹配字符。Cisco 路由器以及已弃用的 `bgp-as-path-slow-legacy` 匹配器采用这种方式。
+- 作用于路径中的每个 AS 号（按数字处理）。正则表达式匹配 AS 号。Juniper 路由器和 `bgp-as-path` 匹配器采用这种方式。
 
-Matching per AS number is faster and uses fewer resources than string matching. Patterns written for string matching cannot be copied as they are: they can give syntax errors or match other paths.
+按 AS 号逐个匹配比字符串匹配更快，且消耗的资源更少。为字符串匹配编写的模式无法原样复制使用：它们可能产生语法错误，或匹配到其他路径。
 
-Take this rule:
+以本条规则为例：
 
 ```ros
 /routing/filter/rule
 add chain=myChain rule="if (bgp-as-path .1234.) {accept}"
 ```
 
-The pattern matches the AS number 1234 anywhere in the middle of the AS path, for example `1 1234 2`. With string matching, `.` matches any character, including the space between AS numbers, so the same pattern also matches paths that do not contain AS 1234, such as `112345`.
+该模式匹配 AS 路径中间任意位置的 AS 号 1234，例如 `1 1234 2`。使用字符串匹配时，`.` 可以匹配任意字符，包括 AS 号之间的空格，因此同一模式也会匹配不包含 AS 1234 的路径，例如 `112345`。
 
-The string pattern `1234[5-9]` matches the text 12345 through 12349 anywhere in the path, for example `12345 3434` and `11 9123467 22`. Matched per AS number, the same pattern matches the AS number 1234 followed by an AS number from 5 to 9, for example `1234 7 111` or `111 1234 5 222`. It does not match `12345 3434`.
+字符串模式 `1234[5-9]` 匹配路径中任意位置的文本 12345 到 12349，例如 `12345 3434` 和 `11 9123467 22`。按 AS 号匹配时，同一模式匹配 AS 号 1234 后接 5 到 9 之间的 AS 号，例如 `1234 7 111` 或 `111 1234 5 222`。它不匹配 `12345 3434`。
 
 :::warning
-Do not copy regexp patterns from string-matching configurations, such as Cisco configurations. They can match other paths than intended, which can lead to dangerous configurations.
+不要从字符串匹配配置（例如 Cisco 配置）中复制 regexp 模式。它们可能匹配与预期不同的路径，从而导致危险的配置。
 :::
 
-`^$` matches a BGP route with an empty AS path, such as a route an iBGP peer originated. A route without an AS path, such as a connected route in a BGP output chain, does not match any regexp, not even `^$`. To match both, use `bgp-path-len == 0`. In an output chain, the AS path does not include the local AS number.
+`^$` 匹配 AS 路径为空的 BGP 路由，例如由 iBGP 对等体发起的路由。没有 AS 路径的路由（例如 BGP 输出链中的直连路由）不匹配任何正则表达式，甚至不匹配 `^$`。要同时匹配两者，请使用 `bgp-path-len == 0`。在输出链中，AS 路径不包含本地 AS 号。
 
-#### Test a regexp
+#### 测试正则表达式 {#test-a-regexp}
 
-The `/routing/filter/test-as-path-regexp` command checks a regexp against an AS path before you use it in a filter. It also takes number lists from [`/routing/filter/num-list`](/docs/cli-reference/routing/filter/num-list). Create a list:
+`/routing/filter/test-as-path-regexp` 命令可在过滤器中使用正则表达式之前，先将其与 AS 路径进行比对。该命令还接受来自 [`/routing/filter/num-list`](/docs/cli-reference/routing/filter/num-list) 的数字列表。创建列表：
 
 ```ros
 /routing/filter/num-list/add list=test range=100-1500
 ```
 
-Test a regexp that uses the list:
+测试使用该列表的正则表达式：
 
 ```ros
 [admin@MikroTik] > /routing/filter/test-as-path-regexp regexp="[[:test:]] 5678\$" as-path="1234,5678"
  match
 ```
 
-In a command, write `$` inside a quoted string as `\$`. The command prints `match` or `no match`.
+在命令中，引号字符串内的 `$` 需写作 `\$`。该命令会输出 `match` 或 `no match`。
 
-#### Supported operators
+#### 支持的运算符 {#supported-operators}
 
-| Operator | Description | Example | Matches | Does not match |
+| 运算符 | 说明 | 示例 | 匹配 | 不匹配 |
 | :-- | :-- | :-- | :-- | :-- |
-| `^` | Start of the path. | `^1234`: the path starts with AS 1234. | `1234 5678` | `5678 1234` |
-| `$` | End of the path. | `1234$`: the route originated in AS 1234. | `5678 1234` | `1234 5678` |
-| `*` | Zero or more occurrences of the AS number. | `^1234*$`: an empty path, or a path of AS 1234 only. | `1234`, `1234 1234 1234`, empty path | `1234 5678` |
-| `+` | One or more occurrences of the AS number. | `1234+`: AS 1234 appears at least once. | `1234`, `3 1234 6` | `12345 678` |
-| `?` | Zero or one occurrence of the AS number. | `^1234? 5678`: the path starts with 5678, or with one 1234 and then 5678. | `5678`, `1234 5678` | `1234 1234 5678`, `12345 5678` |
-| `.` | Any one AS number. | `^.$`: a path of length one. | `12345`, `45678` | `1234 5678` |
-| `\|` | One of the alternatives. | `^(1234\|5678)`: the path starts with AS 1234 or 5678. | `1234`, `5678`, `1234 5678` | `91011` |
-| `[ ]`, `[^ ]` | One AS number from the set, or with `^` after the bracket, one AS number not in the set. A set can hold AS numbers, ranges and number lists: `[[:list_name:]]`. | `^[1234 5678 1-100]`: the path starts with 1234, 5678 or an AS number from 1 to 100. | `1234`, `99`, `5678` | `101` |
-| `()` | Group of terms. | `^(1234$\|5678)`: the path is only AS 1234, or starts with AS 5678. | `1234`, `5678 9999` | `1234 5678` |
+| `^` | 路径的开头。 | `^1234`：路径以 AS 1234 开头。 | `1234 5678` | `5678 1234` |
+| `$` | 路径的结尾。 | `1234$`：路由始发于 AS 1234。 | `5678 1234` | `1234 5678` |
+| `*` | AS 号出现零次或多次。 | `^1234*$`：空路径，或仅包含 AS 1234 的路径。 | `1234`、`1234 1234 1234`、空路径 | `1234 5678` |
+| `+` | AS 号出现一次或多次。 | `1234+`：AS 1234 至少出现一次。 | `1234`、`3 1234 6` | `12345 678` |
+| `?` | AS 号出现零次或一次。 | `^1234? 5678`：路径以 5678 开头，或以一个 1234 后接 5678 开头。 | `5678`、`1234 5678` | `1234 1234 5678`、`12345 5678` |
+| `.` | 任意一个 AS 号。 | `^.$`：长度为 1 的路径。 | `12345`、`45678` | `1234 5678` |
+| `\|` | 多个备选项之一。 | `^(1234\|5678)`：路径以 AS 1234 或 5678 开头。 | `1234`、`5678`、`1234 5678` | `91011` |
+| `[ ]`, `[^ ]` | 集合中的一个 AS 号；若方括号后带 `^`，则为不在集合中的一个 AS 号。集合可包含 AS 号、范围和编号列表：`[[:list_name:]]`。 | `^[1234 5678 1-100]`：路径以 1234、5678 或 1 到 100 的 AS 号开头。 | `1234`、`99`、`5678` | `101` |
+| `()` | 项的组合。 | `^(1234$\|5678)`：路径仅为 AS 1234，或以 AS 5678 开头。 | `1234`、`5678 9999` | `1234 5678` |
 
-Repetition ranges such as `{2}` are not supported. Write the AS number several times instead: `^1234 1234$`.
+不支持 `{2}` 之类的重复范围。请改为多次写入 AS 号：`^1234 1234$`。
 
-### Community and number lists
+### 社区列表和数字列表 {#community-and-number-lists}
 
-Number lists in the [`/routing/filter/num-list`](/docs/cli-reference/routing/filter/num-list) menu hold numbers and ranges. AS path regexps use them as `[[:list_name:]]`, and numeric matchers as `in list_name`, for example `if (bgp-input-remote-as in list_name)`.
+[`/routing/filter/num-list`](/docs/cli-reference/routing/filter/num-list) 菜单中的数字列表保存数字和范围。AS path 正则表达式将其用作 `[[:list_name:]]`，数字匹配器将其用作 `in list_name`，例如 `if (bgp-input-remote-as in list_name)`。
 
-Community lists hold BGP communities for matching, appending and setting. Each type of community has its own menu: [`community-list`](/docs/cli-reference/routing/filter/community-list), [`community-ext-list`](/docs/cli-reference/routing/filter/community-ext-list) and [`community-large-list`](/docs/cli-reference/routing/filter/community-large-list).
+社区列表保存 BGP 社区，用于匹配、追加和设置。每种社区类型都有各自的菜单：[`community-list`](/docs/cli-reference/routing/filter/community-list)、[`community-ext-list`](/docs/cli-reference/routing/filter/community-ext-list) 和 [`community-large-list`](/docs/cli-reference/routing/filter/community-large-list)。
 
-For example, match a route that carries exactly the communities of a list, and remove all its communities:
+例如，匹配携带某列表中全部社区的路由，并删除其所有社区：
 
 ```ros
 /routing/filter/community-list
@@ -392,16 +393,16 @@ add chain=myChain \
     rule="if (bgp-communities equal-list myCommunityList) {delete bgp-communities wk,other; accept;}"
 ```
 
-Each entry of a community list holds either community values (the `communities` parameter) or a regexp (the `regexp` parameter), not both. A list can mix both kinds of entries:
+社区列表中的每一项要么保存社区值（`communities` 参数），要么保存正则表达式（`regexp` 参数），不能同时保存两者。一个列表可以混合包含这两种类型的项：
 
 ```ros
 /routing/filter/community-list/add list=myList communities=65002:100
 /routing/filter/community-list/add list=myList regexp="^65002:.*"
 ```
 
-### Community regexp matching
+### 社区正则表达式匹配 {#community-regexp-matching}
 
-Community regexp matching works on the text form of each community, unlike AS path regexp matching, which works on AS numbers. The regexp is applied to each community of the attribute separately, in the form that `/routing/route/print detail` shows:
+社区正则表达式匹配针对每个社区的文本形式进行，而 AS 路径正则表达式匹配则针对 AS 号进行。正则表达式会分别应用于该属性的每个社区，其形式与 `/routing/route/print detail` 显示的相同：
 
 | Community type | Text form | Examples |
 | :-- | :-- | :-- |
@@ -409,9 +410,9 @@ Community regexp matching works on the text form of each community, unlike AS pa
 | BGP extended communities (RFC 4360) | The prefix `rt:` (route target) or `soo:` (site of origin), then the value in `asn:value`, `ipv4:value` or `asn4:value` form. A two-octet AS number in the four-octet field is shown with an `L` suffix. Other known types are shown as `encap:`, `es-label:`, `es-import:` or `mobility:` values. All other extended communities are shown as `raw:<hex>`. | `rt:65551:100`, `soo:1.2.3.4:5`, `rt:65000L:10`, `raw:8006000000000000` |
 | BGP large communities (RFC 8092) | `global-admin:local-part-1:local-part-2`, each part a decimal 32-bit number. All three parts are always shown, including zero values. | `65551:0:100` |
 
-The regexp uses the same engine as the `comment regexp` matcher of routing filters. Its syntax is like POSIX ERE and supports `^`, `$`, `.`, `*`, `+`, `?`, `|`, `()` and the character classes `[ ]` and `[^ ]`. Repetition bounds `{n,m}` are not supported. A backslash escapes one literal character, so `\d` matches the letter `d`. Use `[0-9]` for digits. Matching is case-sensitive and not anchored: use `^` and `$` to match the whole community. The scripting `~` operator uses a different regexp implementation, so a pattern does not always work in both.
+该正则表达式使用与路由过滤器的 `comment regexp` 匹配器相同的引擎。其语法类似 POSIX ERE，支持 `^`、`$`、`.`、`*`、`+`、`?`、`|`、`()` 以及字符类 `[ ]` 和 `[^ ]`。不支持重复次数边界 `{n,m}`。反斜杠可转义一个字符，因此 `\d` 匹配字母 `d`。数字请使用 `[0-9]`。匹配区分大小写且不进行锚定：使用 `^` 和 `$` 匹配整个社区。脚本中的 `~` 运算符使用不同的正则表达式实现，因此同一个模式并不总是能在两者中都有效。
 
-For example, reject the routes that carry a large community of the administrative domain 7010:
+例如，拒绝携带管理域 7010 的大型团体属性的路由：
 
 ```ros
 /routing/filter/community-large-list/add list=lcom7010 \
@@ -422,11 +423,11 @@ add chain=bgp-in \
     rule="if (bgp-large-communities any-list lcom7010) {reject;}"
 ```
 
-Regexp entries of community lists work for matching (`any-list`, `includes-list`, `subset-list`, `equal-list`) and with `delete` and `filter`, which remove the communities that match a regexp entry of the list. `append` and `set` write only the entries with community values, because a regexp is a pattern, not a value. `set` with a list that has no community values (an empty list or a list of regexps only) removes all communities of that type from the route. `append` with such a list changes nothing.
+团体列表的正则表达式条目可用于匹配（`any-list`、`includes-list`、`subset-list`、`equal-list`），也可用于 `delete` 和 `filter`，这两者会删除与列表中的正则表达式条目匹配的团体属性。`append` 和 `set` 只写入包含团体值的条目，因为正则表达式是模式，不是值。对没有团体值的列表（空列表或仅包含正则表达式的列表）使用 `set`，会从路由中删除该类型的所有团体属性。对此类列表使用 `append` 不会产生任何变化。
 
-## Route selection
+## 路由选择 {#route-selection}
 
-When BGP sends routes to a peer, it sends the best route for each prefix by default. This also holds when [BGP additional paths](/docs/cli-reference/routing/bgp/connection) (`output.add-path`) are enabled. The router has two candidate routes for 192.0.2.0/24. The route from `peer1` is active, because the input filter of the earlier example gave it a higher local preference:
+当 BGP 向对等体发送路由时，默认会为每个前缀发送最佳路由。启用 [BGP 附加路径](/docs/cli-reference/routing/bgp/connection)（`output.add-path`）时也是如此。路由器针对 192.0.2.0/24 有两条候选路由。来自 `peer1` 的路由处于活动状态，因为前面示例中的输入过滤器为其设置了更高的本地优先级：
 
 ```ros
 [admin@MikroTik] > /routing/route/print where dst-address=192.0.2.0/24
@@ -438,9 +439,9 @@ Ab 192.0.2.0/24  172.16.1.2  ip   main        20     40  10  172.16.1.2%ether2
  b 192.0.2.0/24  172.16.4.4  ip   main        20     40  10  172.16.4.4%ether3
 ```
 
-Select rules in the [`/routing/filter/select-rule`](/docs/cli-reference/routing/filter/select-rule) menu choose other routes. Set the select chain as `output.filter-select` of the BGP connection. A select rule with `do-where` selects the routes that the routing filter chain of `do-where` accepts. When the select chain selects no route for a prefix, BGP does not send that prefix to the peer.
+在 [`/routing/filter/select-rule`](/docs/cli-reference/routing/filter/select-rule) 菜单中选择规则以选择其他路由。将 select 链设置为 BGP 连接的 `output.filter-select`。带有 `do-where` 的 select 规则会选择 `do-where` 的路由过滤链所接受的路由。当 select 链未为某个前缀选到任何路由时，BGP 不会将该前缀发送给对端。
 
-The following select chain does the same as the default selection, and chooses the active route:
+以下 select 链执行与默认选择相同的操作，并选择活动路由：
 
 ```ros
 /routing/filter/rule
@@ -450,7 +451,7 @@ add chain=get_active rule="if (active) {accept}"
 add chain=my_select_chain do-where=get_active
 ```
 
-To send `peer3` the routes learned from AS 65004 instead of the active routes:
+要向 `peer3` 发送从 AS 65004 学到的路由而不是活动路由：
 
 ```ros
 /routing/filter/rule
@@ -461,7 +462,7 @@ add chain=prefer-as65004 do-where=from-as65004
     output.filter-select=prefer-as65004
 ```
 
-`peer3` gets the routes through AS 65004. The prefixes that have no route from AS 65004 are not sent to `peer3`. The session name is the connection name with a number, here `peer3-1`:
+`peer3` 会获得经由 AS 65004 的路由。没有来自 AS 65004 路由的前缀不会发送给 `peer3`。会话名称为连接名称加数字，此处为 `peer3-1`：
 
 ```ros
 [admin@MikroTik] > /routing/bgp/advertisements/print detail where peer=peer3-1
@@ -472,9 +473,9 @@ add chain=prefer-as65004 do-where=from-as65004
  as-path=sequence 65001 65004
 ```
 
-The output chain (`output.filter-chain`) works on the routes the select chain selected. When it rejects the selected route, BGP does not send another candidate route for that prefix.
+输出链（`output.filter-chain`）作用于 select 链选中的路由。当它拒绝选中的路由时，BGP 不会为该前缀发送其他候选路由。
 
-With BGP additional paths, a select rule with `do-take` sets how many candidate routes BGP sends for each prefix. On a RouterOS peer, enable `input.add-path` to accept the additional paths. For example, send up to 2 paths for each prefix to `peer3`:
+使用 BGP additional paths 时，带 `do-take` 的 select 规则设置 BGP 为每个前缀发送的候选路由数量。在 RouterOS 对端上，启用 `input.add-path` 以接受额外路径。例如，为每个前缀向 `peer3` 最多发送 2 条路径：
 
 ```ros
 /routing/filter/select-rule
@@ -483,7 +484,7 @@ add chain=select-for-addpath do-take=2
     output.filter-select=select-for-addpath
 ```
 
-The router has three candidate routes for 203.0.113.0/24, from `peer1`, `peer2` and an iBGP peer, and sends two of them:
+路由器对 203.0.113.0/24 有三条候选路由，分别来自 `peer1`、`peer2` 和一个 iBGP 对端，并发送其中两条：
 
 ```ros
 [admin@MikroTik] > /routing/bgp/advertisements/print where peer=peer3-1 && dst=203.0.113.0/24
@@ -493,9 +494,9 @@ DST             PEER     AFI  NEXTHOP
 203.0.113.0/24  peer3-1  ip   172.16.0.1
 ```
 
-## Routing filter wizard
+## 路由过滤器向导 {#routing-filter-wizard}
 
-The [`/routing/filter/filter-wizard`](/docs/cli-reference/routing/filter/filter-wizard) command builds a filter rule from parameters, as an alternative to writing the rule syntax. It shows the rule it creates, adds the rule at the end of the chain and gives it the comment `added by filter-wizard`:
+[`/routing/filter/filter-wizard`](/docs/cli-reference/routing/filter/filter-wizard) 命令根据参数构建过滤规则，作为编写规则语法的一种替代方式。该命令会显示其创建的规则，将规则添加到链的末尾，并为其添加注释 `added by filter-wizard`：
 
 ```ros
 [admin@MikroTik] > /routing/filter/filter-wizard action=accept chain=vpn-in afi=vpnv4 set-bgp-ext-communities=rt:2:2
@@ -507,9 +508,9 @@ The [`/routing/filter/filter-wizard`](/docs/cli-reference/routing/filter/filter-
    rule="if (afi vpnv4) { set bgp-ext-communities rt:2:2; accept; }"
 ```
 
-The wizard parameters do not always use the rule names: `afi=ip` becomes `afi ipv4`, and `dst=192.0.2.0/24` becomes `dst == 192.0.2.0/24`, an exact match, not `dst in`.
+向导参数并不总是使用规则中的名称：`afi=ip` 会变为 `afi ipv4`，`dst=192.0.2.0/24` 会变为 `dst == 192.0.2.0/24`，这是精确匹配，而不是 `dst in`。
 
-When the wizard cannot add a rule, it prints the error and logs it with the `route` and `error` topics:
+当向导无法添加规则时，会打印错误，并使用 `route` 和 `error` 主题记录该错误：
 
 ```ros
 [admin@MikroTik] > /routing/filter/filter-wizard action=accept chain=vpn-in afi=vpnv4 match-chain=vpn-in

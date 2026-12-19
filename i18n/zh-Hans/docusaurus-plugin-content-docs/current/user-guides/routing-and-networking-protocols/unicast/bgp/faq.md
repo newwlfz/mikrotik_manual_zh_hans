@@ -1,17 +1,18 @@
 ---
 sidebar_key: "user-guides/routing-and-networking-protocols/unicast/bgp/faq"
 sidebar_position: 5
-title: "FAQ"
-description: 'Answers to common BGP questions in RouterOS: eBGP to a loopback address, network synchronization, hiding or removing AS numbers from the path, best-path selection across instances, routes that are not advertised, and SNMP polling with a full table.'
+title: "常见问题"
+description: "RouterOS 中常见 BGP 问题的解答：eBGP 到环回地址、网络同步、隐藏或移除路径中的 AS 号、跨实例的最佳路径选择、未通告的路由，以及使用完整表进行 SNMP 轮询。"
 tags:
   - 'routing'
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/faq
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-19T11:41:27.419Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "常见问题"
 ---
 
 ## 为什么 eBGP 无法连接到环回地址？ {#why-does-ebgp-not-connect-to-a-loopback-address}
@@ -24,49 +25,34 @@ translation_source: "llm"
 
 ## 如何隐藏自己的 AS？ {#how-to-hide-my-own-as}
 
-Set [`output.default-prepend`](/docs/cli-reference/routing/bgp/connection#output.default-prepend) to 0
-on the connection, or set `bgp-path-prepend 0` in the output
-[routing filter](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering). The router then sends the routes without its own AS
-number in AS_PATH.
+在连接上将 [`output.default-prepend`](/docs/cli-reference/routing/bgp/connection#output.default-prepend) 设置为 0，或在输出[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)中设置 `bgp-path-prepend 0`。随后路由器发送这些路由时，AS_PATH 中不包含自身的 AS 号。
 
-## Remote peer prepends its AS several times. How to override the prepend?
+## 远端对端多次前置其 AS。如何覆盖该前置操作？ {#remote-peer-prepends-its-as-several-times-how-to-override-the-prepend}
 
-Set `bgp-path-peer-prepend 1` in the BGP input [routing filter](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering). The
-peer's AS number is then in the path only once, and best-path selection compares the shorter path.
+在 BGP 输入 [路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering) 中设置 `bgp-path-peer-prepend 1`。这样对端 AS 号在路径中只出现一次，最佳路径选择会比较出更短的路径。
 
-## BGP does not pick the route with the shortest AS path, or other attributes are ignored
+## BGP 未选择 AS 路径最短的路由，或其他属性被忽略 {#bgp-does-not-pick-the-route-with-the-shortest-as-path-or-other-attributes-are-ignored}
 
-Best-path selection compares only the routes of one [BGP instance](/docs/cli-reference/routing/bgp/instance).
-Routes for the same prefix from two instances are compared by distance, and with equal distances both are
-installed as ECMP routes. See
-[Multiple instances](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp#multiple-instances).
+最佳路径选择仅比较同一个 [BGP 实例](/docs/cli-reference/routing/bgp/instance) 的路由。来自两个实例的同一前缀路由按距离进行比较，距离相等时两者都作为 ECMP 路由安装。详情请参阅[多实例](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp#multiple-instances)。
 
-## BGP routes received from one peer are not advertised to another peer
+## BGP 从一个对等体收到的路由不会通告给另一个对等体 {#bgp-routes-received-from-one-peer-are-not-advertised-to-another-peer}
 
-The usual causes:
+常见原因：
 
-- An output [routing filter](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering) rejects the routes.
-- The two peers belong to different [BGP instances](/docs/cli-reference/routing/bgp/instance). Set
-  `output.redistribute=bgp` on the connection to send the routes of the other instance.
-- Both peers are iBGP peers. A router does not advertise routes from one iBGP peer to another. Use a route
-  reflector (`local.role=ibgp-rr`), see [Peering sessions](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions).
-- The routes carry the Only to Customer (OTC) attribute and the peer is a provider or a lateral peer, see
-  [Route leak prevention](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention).
+- 输出[路由过滤器](/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering)拒绝这些路由。
+- 两个对等体属于不同的 [BGP 实例](/docs/cli-reference/routing/bgp/instance)。在连接上设置
+  `output.redistribute=bgp`，以发送另一个实例的路由。
+- 两个对等体均为 iBGP 对等体。路由器不会将一个 iBGP 对等体的路由通告给另一个。使用路由反射器（`local.role=ibgp-rr`），详情请参阅[对等会话](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions)。
+- 路由带有 Only to Customer（OTC）属性，而对等体是提供商或横向对等体，详情请参阅[路由泄漏防护](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention)。
 
-## Why does SNMP monitoring degrade performance with a full BGP feed?
+## 为什么 SNMP 监控在全量 BGP 路由下会降低性能？ {#why-does-snmp-monitoring-degrade-performance-with-a-full-bgp-feed}
 
-With a full feed, the routing table holds hundreds of thousands of routes. Some monitoring tools collect the routing
-table by walking the `ipCidrRouteTable` MIB subtree (`1.3.6.1.2.1.4.24.4`). Walking this table makes the SNMP agent
-read and encode every route, which uses CPU and memory and can degrade routing performance on a busy router.
+使用全量路由时，路由表中包含数十万条路由。某些监控工具通过遍历 `ipCidrRouteTable` MIB 子树（`1.3.6.1.2.1.4.24.4`）来收集路由表。遍历该表会使 SNMP 代理读取并编码每条路由，从而占用 CPU 和内存，并可能在繁忙的路由器上降低路由性能。
 
-When a tool does not need routing-table data, deny the OID for the community that the tool uses. For the default
-`public` community:
+当工具不需要路由表数据时，拒绝该工具所用社区的 OID。对于默认的 `public` 社区：
 
 ```ros
 /snmp/community/set [find name=public] denied-oids=1.3.6.1.2.1.4.24.4
 ```
 
-A walk of the routing table then returns nothing for the denied subtree, and the rest of the MIB answers as before,
-so the rest of the monitoring continues to work. The setting is per
-[community](/docs/cli-reference/snmp/community#denied-oids). Set it on every community that can be used to
-poll the routing table.
+对路由表执行遍历时，被拒绝的子树将不返回任何内容，而 MIB 的其余部分仍像以前一样响应，因此其余监控可继续正常工作。该设置按[社区](/docs/cli-reference/snmp/community#denied-oids)分别生效。请在可用于轮询路由表的每个社区上设置该项。

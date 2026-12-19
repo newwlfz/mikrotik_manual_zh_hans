@@ -2,13 +2,13 @@
 sidebar_key: "user-guides/routing-and-networking-protocols/unicast/bfd"
 sidebar_position: 1
 title: "BFD"
-description: 'Bidirectional Forwarding Detection (BFD) in RouterOS: allow sessions in /routing/bfd/configuration, use BFD with BGP (single-hop and multihop), OSPF, RIP and static routes, set the timers, check sessions, ports and timer negotiation.'
+description: "RouterOS 中的双向转发检测（BFD）：允许在 `/routing/bfd/configuration` 中建立会话，将 BFD 与 BGP（单跳和多跳）、OSPF、RIP 和静态路由配合使用，设置定时器，检查会话、端口和定时器协商情况。"
 tags:
   - 'routing'
   - 'bfd'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bfd
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-19T11:41:27.419Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -220,23 +220,18 @@ Flags: U - UP
      packets-rx=419 packets-tx=420
 ```
 
-R1 sends every 500 ms, the slower of its own `min-tx` and R2's `min-rx`. R2 sends every 500 ms too,
-because R1 accepts no faster packets. `hold-time` is R1's detection time: R2's multiplier (5) times
-500 ms. R2 declares the session down after R1's multiplier (3) times 500 ms, 1.5 seconds. Set the same
-timers at both ends to get the same detection time in both directions.
+R1 每隔 500 ms 发送一次，发送间隔取自身的 `min-tx` 和 R2 的 `min-rx` 中较慢的一个。R2 也是每隔 500 ms 发送一次，因为 R1 不接受更快的报文。`hold-time` 是 R1 的检测时间：即 R2 的 multiplier（5）乘以 500 ms。R2 在 R1 的 multiplier（3）乘以 500 ms 后判定会话断开，即 1.5 秒。在两端设置相同的定时器，即可在两个方向上获得相同的检测时间。
 
-## Check sessions
+## 检查会话 {#check-sessions}
 
-[`/routing/bfd/session`](/docs/cli-reference/routing/bfd/session) lists the sessions that BGP, OSPF,
-RIP and static routes have started. The `state` field shows the BFD state:
+[`/routing/bfd/session`](/docs/cli-reference/routing/bfd/session) 列出 BGP、OSPF、RIP 和静态路由已启动的会话。`state` 字段显示 BFD 状态：
 
-- `up`: both routers receive each other's packets.
-- `init`: this router receives packets, but the neighbor does not see this router's packets.
-- `down`: the session is not up, for example because no packets arrive from the neighbor.
-- `admin-down`: the AdminDown state of RFC 5880.
+- `up`：两台路由器都能收到对方的数据包。
+- `init`：本路由器能收到数据包，但邻居收不到本路由器发出的数据包。
+- `down`：会话未建立，例如因为邻居没有数据包到达。
+- `admin-down`：RFC 5880 中的 AdminDown 状态。
 
-A session that the configuration does not allow is inactive (`I`), with a comment that says why. Here a
-forbid entry for ether2 stopped R1's session to R2:
+配置不允许的会话处于非活动状态（`I`），并附带说明原因的注释。此处 ether2 的 forbid 条目阻止了 R1 到 R2 的会话：
 
 ```ros
 [admin@MikroTik] > /routing/bfd/session/print detail where multihop=no
@@ -247,30 +242,25 @@ Flags: I - INACTIVE
      multiplier=0
 ```
 
-- `BFD forbidden for interface`: a single-hop session with no matching entry, or a matching entry with
-  `forbid-bfd=yes`.
-- `BFD forbidden for destination address`: a multihop session with no matching `addresses` or
-  `address-list` entry.
+- `BFD forbidden for interface`：单跳会话没有匹配条目，或匹配条目设置了 `forbid-bfd=yes`。
+- `BFD forbidden for destination address`：多跳会话没有匹配的 `addresses` 或 `address-list` 条目。
 
-A session in `down` with `packets-rx=0` receives nothing from the neighbor. Check that the neighbor runs
-BFD for this session (`use-bfd`, a configuration entry) and that no firewall drops the packets.
+处于 `down` 且 `packets-rx=0` 的会话不会从邻居收到任何数据包。检查邻居是否为此会话运行 BFD（`use-bfd`，配置条目），并检查是否有防火墙规则丢弃了这些数据包。
 
-## Technical details
+## 技术细节 {#technical-details}
 
-### Ports and packets
+### 端口和数据包 {#ports-and-packets}
 
-- Single-hop control packets: UDP destination port 3784, IP TTL 255.
-- Multihop control packets: UDP destination port 4784, IP TTL 64.
-- Source port: from the range 49152-65535.
+- 单跳控制数据包：UDP 目标端口 3784，IP TTL 255。
+- 多跳控制数据包：UDP 目标端口 4784，IP TTL 64。
+- 源端口：范围为 49152-65535。
 
-### Timer negotiation
+### 计时器协商 {#timer-negotiation}
 
-- The transmit interval of a session that is up is the larger of the local `min-tx` and the neighbor's
-  `min-rx`.
-- A session that is not up sends one packet per second (`actual-tx-interval=1s`).
-- The detection time (`hold-time`) is the neighbor's multiplier times the larger of the local `min-rx`
-  and the neighbor's desired transmit interval (its `min-tx`).
+- 处于 up 状态的会话，其发送间隔为本地 `min-tx` 与邻居 `min-rx` 中的较大值。
+- 未处于 up 状态的会话每秒发送一个数据包（`actual-tx-interval=1s`）。
+- 检测时间（`hold-time`）为邻居的 multiplier 乘以本地 `min-rx` 与邻居期望的发送间隔（其 `min-tx`）中的较大值。
 
-All properties are described in the CLI reference:
-[`/routing/bfd/configuration`](/docs/cli-reference/routing/bfd/configuration) and
-[`/routing/bfd/session`](/docs/cli-reference/routing/bfd/session).
+所有属性均已在 CLI 参考中说明：
+[`/routing/bfd/configuration`](/docs/cli-reference/routing/bfd/configuration) 和
+[`/routing/bfd/session`](/docs/cli-reference/routing/bfd/session)。

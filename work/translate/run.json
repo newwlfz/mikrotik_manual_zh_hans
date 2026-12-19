@@ -1,20 +1,25 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T11:12:46.660Z",
- "finished_at": "2026-12-19T11:39:21.248Z",
+ "started_at": "2026-12-19T11:41:28.760Z",
+ "finished_at": "2026-12-19T12:09:20.528Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 809,
- "translated_blocks": 551,
- "translated_titles": 11,
+ "translated": 893,
+ "translated_blocks": 584,
+ "translated_titles": 17,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 551,
- "tm_reused": 258,
- "pages": 25,
+ "llm_translated": 584,
+ "tm_reused": 309,
+ "pages": 29,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "reason": "structure",
@@ -29,6 +34,11 @@
    "file": "docs/management-tools/console.md",
    "reason": "mdx-structure-unfixable",
    "sample": "After the banner, the router can print other information: the [`/system/note`](/"
+  },
+  {
+   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+   "reason": "structure",
+   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   }
  ],
  "policy_bilingual": {},
@@ -41,9 +51,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4158,
+  "unchanged": 4176,
   "baselined": 0,
-  "created": 656,
+  "created": 638,
   "preserved": 0,
   "stale": 95,
   "rebuilt": 0,
@@ -151,18 +161,18 @@
   ]
  },
  "pending": {
-  "blocks": 16900,
-  "titles": 466,
+  "blocks": 16203,
+  "titles": 451,
   "labels": 2,
-  "descriptions": 91,
-  "pages": 512,
-  "units": 17459,
+  "descriptions": 71,
+  "pages": 492,
+  "units": 16727,
   "bySection": {
    "docs": {
-    "blocks": 3329,
-    "titles": 62,
+    "blocks": 2632,
+    "titles": 47,
     "sidebar_labels": 0,
-    "descriptions": 89
+    "descriptions": 69
    },
    "docs-7.25": {
     "blocks": 99,
@@ -220,144 +230,8 @@
    },
    {
     "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/route-selection-and-filtering.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bfd.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/faq.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/nexthop-selection.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/bgp.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/evpn.md",
-    "blocks": 92,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/is-is.md",
-    "blocks": 63,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links.md",
-    "blocks": 66,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/faq.md",
-    "blocks": 17,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship.md",
-    "blocks": 49,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf/understanding-ospf.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/ospf.md",
-    "blocks": 44,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
-    "blocks": 52,
+    "blocks": 3,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -365,40 +239,16 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/rpki.md",
-    "blocks": 53,
+    "blocks": 17,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast.md",
-    "blocks": 3,
-    "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 84,
+    "blocks": 60,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "user-guides.md",
-    "blocks": 1,
-    "title": true,
     "sidebar_label": false,
     "description": true
    },
@@ -4303,9 +4153,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 358083,
-  "completion": 305213,
-  "calls": 206
+  "prompt": 315321,
+  "completion": 144680,
+  "calls": 219
  },
  "model": "deepseek-v4.1-flash",
  "error": null
