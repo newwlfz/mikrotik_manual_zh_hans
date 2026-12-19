@@ -489,6 +489,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "L11UG-5HaxD",
+   "original": "L11UG-5HaxD",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "L14G-2ax-BT5-HL9&EG800Q(KNOT Gateway HL9)",
    "original": "L14G-2ax-BT5-HL9&EG800Q(KNOT Gateway HL9)",
    "reason": "model-kept-proper-noun"
@@ -496,6 +501,11 @@
   {
    "key": "L14G-2ax-BT5-LR8&EG800K(KNOT Gateway LR8)",
    "original": "L14G-2ax-BT5-LR8&EG800K(KNOT Gateway LR8)",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "L23UGSR-5HaxD2HaxD",
+   "original": "L23UGSR-5HaxD2HaxD",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -576,6 +586,11 @@
   {
    "key": "Lora",
    "original": "Lora",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LtAP",
+   "original": "LtAP",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -889,6 +904,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "RB450Gx4",
+   "original": "RB450Gx4",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "RB5009UG+S+IN",
    "original": "RB5009UG+S+IN",
    "reason": "model-kept-proper-noun"
@@ -904,6 +924,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "RB911-series",
+   "original": "RB911-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB912UAG-series",
+   "original": "RB912UAG-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "RB951-series",
    "original": "RB951-series",
    "reason": "model-kept-proper-noun"
@@ -911,6 +941,11 @@
   {
    "key": "RBFTC11",
    "original": "RBFTC11",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RBM11G",
+   "original": "RBM11G",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -1001,6 +1036,21 @@
   {
    "key": "SSTP",
    "original": "SSTP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "SXT R",
+   "original": "SXT R",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "SXT kit-series",
+   "original": "SXT kit-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "SXTsq Embedded LTE4",
+   "original": "SXTsq Embedded LTE4",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -1369,13 +1419,43 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "wAP LTE kit(2024)",
+   "original": "wAP LTE kit(2024)",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wAP R",
+   "original": "wAP R",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wAP R ac",
+   "original": "wAP R ac",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "wAP ac",
    "original": "wAP ac",
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "wAP ac kit-series",
+   "original": "wAP ac kit-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "wAP ax",
    "original": "wAP ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wAP ax LTE7 kit",
+   "original": "wAP ax LTE7 kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wAP kit-series",
+   "original": "wAP kit-series",
    "reason": "model-kept-proper-noun"
   },
   {

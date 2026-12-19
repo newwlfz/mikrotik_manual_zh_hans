@@ -1,60 +1,64 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T205726Z-c4da87",
- "started_at": "2026-12-19T20:57:26.755Z",
- "started_ms": 1797713846755,
+ "run_id": "20261219T212719Z-a035c5",
+ "started_at": "2026-12-19T21:27:19.055Z",
+ "started_ms": 1797715639055,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797715346755,
- "deadline": "2026-12-19T21:22:26.755Z",
+ "deadline_ms": 1797717139055,
+ "deadline": "2026-12-19T21:52:19.055Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T21:21:31.921Z",
- "stopped_ms": 1797715291921,
- "elapsed_ms": 1445166,
- "headroom_ms": 54834,
+ "finished_at": "2026-12-19T21:51:19.055Z",
+ "stopped_ms": 1797717079055,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "hardware",
-  "file_rel": "lte-products/ltap.md",
-  "page_index": 26
+  "file_rel": "routerboard/rb922uags-5hpacd.md",
+  "page_index": 30
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
-  "hardware/lte-products/hap-ac3-lte6-kit.md",
-  "hardware/indoor-wireless/hap-ax-3.md",
-  "hardware/lte-products/intercell.md",
-  "hardware/lte-products/ldf-lte6-kit.md",
-  "hardware/lte-products/lamp-5g-r16.md",
-  "hardware/iot-products/tg-lr-setup-guide.md",
-  "hardware/lte-products/lhg-kit-series.md",
+  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/lte-products/lhg-lte18-kit.md",
-  "hardware/lte-products/lhg-r.md",
-  "hardware/lte-products/lhgg-lte6-kit.md",
-  "hardware/lte-products/lhgg-lte7-kit.md",
-  "hardware/lte-products/ltap-kit-series.md",
-  "hardware/lte-products/ltap-lte12-ax.md",
-  "hardware/lte-products/lte-products.md",
-  "hardware/lte-products/ltap-mini-kit-series.md",
-  "hardware/lte-products/ltap-mini.md",
-  "hardware/lte-products/r11e-series.md",
+  "hardware/iot-products/tg-lr-setup-guide.md",
+  "hardware/indoor-wireless/hap-ax-3.md",
+  "hardware/lte-products/ltap.md",
+  "hardware/lte-products/sxtsq-embedded-lte4-global.md",
+  "hardware/lte-products/sxtsq-embedded-lte4.md",
   "hardware/lte-products/sxt-r.md",
   "hardware/lte-products/sxt-kit-series.md",
-  "hardware/lte-products/ltap.md"
+  "hardware/lte-products/wap-ax-lte7-kit.md",
+  "hardware/lte-products/wap-r-ac.md",
+  "hardware/lte-products/wap-kit-series.md",
+  "hardware/lte-products/wap-ac-kit-series.md",
+  "hardware/lte-products/wap-lte-kit-2024.md",
+  "hardware/lte-products/wap-r.md",
+  "hardware/routerboard/l11ug-5haxd.md",
+  "hardware/routerboard/l23ugsr-5haxd2haxd.md",
+  "hardware/routerboard/rb450gx4.md",
+  "hardware/routerboard/rb911-series.md",
+  "hardware/routerboard/rbm11g.md",
+  "hardware/routerboard/rb912uag-series.md",
+  "hardware/routerboard/routerboard.md",
+  "hardware/switches/crs106-1c-5s.md",
+  "hardware/routerboard/rbm33g.md",
+  "hardware/switches/crs-series.md",
+  "hardware/routerboard/rb922uags-5hpacd.md"
  ],
- "completed_pages": 26,
+ "completed_pages": 30,
  "pending": {
-  "blocks": 5607,
-  "titles": 242,
+  "blocks": 4749,
+  "titles": 225,
   "labels": 2,
   "descriptions": 2,
-  "pages": 262,
-  "units": 5853,
+  "pages": 245,
+  "units": 4978,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -75,8 +79,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 4046,
-    "titles": 98,
+    "blocks": 3188,
+    "titles": 81,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -182,159 +186,7 @@
    },
    {
     "section": "hardware",
-    "path": "lte-products/ltap.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/sxt-kit-series.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/sxt-r.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "lte-products/sxtsq-embedded-lte4-global.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/sxtsq-embedded-lte4.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-ac-kit-series.md",
-    "blocks": 72,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-ax-lte7-kit.md",
-    "blocks": 57,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-kit-series.md",
-    "blocks": 67,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-lte-kit-2024.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-r-ac.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-r.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/l11ug-5haxd.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/l23ugsr-5haxd2haxd.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rb450gx4.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rb911-series.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rb912uag-series.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rb922uags-5hpacd.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rbm11g.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rbm33g.md",
-    "blocks": 59,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/routerboard.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -342,8 +194,24 @@
    },
    {
     "section": "hardware",
+    "path": "routerboard/rb922uags-5hpacd.md",
+    "blocks": 5,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "routerboard/rbm33g.md",
+    "blocks": 44,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
     "path": "switches/crs-series.md",
-    "blocks": 48,
+    "blocks": 38,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -351,7 +219,7 @@
    {
     "section": "hardware",
     "path": "switches/crs106-1c-5s.md",
-    "blocks": 32,
+    "blocks": 22,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2201,26 +2069,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1647,
-  "shard_entries": 51356,
-  "merged_entries": 50455
+  "shard_files": 1654,
+  "shard_entries": 51627,
+  "merged_entries": 50712
  },
  "counts": {
-  "translated": 939,
-  "llm_translated": 357,
-  "tm_reused": 582,
-  "titles": 18,
+  "translated": 1054,
+  "llm_translated": 291,
+  "tm_reused": 763,
+  "titles": 19,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T202723Z-c6e5c4",
+  "run_id": "20261219T205726Z-c4da87",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T20:27:23.609Z",
-  "finished_at": "2026-12-19T20:51:24.940Z",
+  "started_at": "2026-12-19T20:57:26.755Z",
+  "finished_at": "2026-12-19T21:21:31.921Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 892,
-  "tm_merged_entries": 50135
+  "translated": 939,
+  "tm_merged_entries": 50455
  }
 }

@@ -1,34 +1,24 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T20:57:26.755Z",
- "finished_at": "2026-12-19T21:24:59.373Z",
+ "started_at": "2026-12-19T21:27:19.055Z",
+ "finished_at": "2026-12-19T21:53:50.961Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 939,
- "translated_blocks": 357,
- "translated_titles": 18,
+ "translated": 1054,
+ "translated_blocks": 291,
+ "translated_titles": 19,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 357,
- "tm_reused": 582,
- "pages": 26,
+ "llm_translated": 291,
+ "tm_reused": 763,
+ "pages": 30,
  "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
-  },
-  {
-   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-   "reason": "structure",
-   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
    "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
@@ -36,9 +26,14 @@
    "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
   },
   {
-   "file": "hardware/indoor-wireless/hap-ax-3.md",
+   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+   "reason": "structure",
+   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
+  },
+  {
+   "file": "hardware/lte-products/lhg-lte18-kit.md",
    "reason": "length_ratio",
-   "sample": "(EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d"
+   "sample": "### The National Commission for the State Regulation of Communications and Infor"
   },
   {
    "file": "hardware/iot-products/tg-lr-setup-guide.md",
@@ -46,13 +41,18 @@
    "sample": "export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }"
   },
   {
-   "file": "hardware/lte-products/lhg-lte18-kit.md",
+   "file": "hardware/indoor-wireless/hap-ax-3.md",
    "reason": "length_ratio",
-   "sample": "### The National Commission for the State Regulation of Communications and Infor"
+   "sample": "(EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d"
+  },
+  {
+   "file": "hardware/lte-products/sxtsq-embedded-lte4-global.md",
+   "reason": "length_ratio",
+   "sample": "The device comes bundled with a metal mounting ring, which can be used on the mo"
   }
  ],
  "policy_bilingual": {
-  "etsi-compliance": 9
+  "etsi-compliance": 6
  },
  "heading_untranslated": [
   {
@@ -69,9 +69,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4414,
+  "unchanged": 4430,
   "baselined": 0,
-  "created": 401,
+  "created": 385,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -178,12 +178,12 @@
   ]
  },
  "pending": {
-  "blocks": 5607,
-  "titles": 242,
+  "blocks": 4749,
+  "titles": 225,
   "labels": 2,
   "descriptions": 2,
-  "pages": 262,
-  "units": 5853,
+  "pages": 245,
+  "units": 4978,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -204,8 +204,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 4046,
-    "titles": 98,
+    "blocks": 3188,
+    "titles": 81,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -311,159 +311,7 @@
    },
    {
     "section": "hardware",
-    "path": "lte-products/ltap.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/sxt-kit-series.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/sxt-r.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "lte-products/sxtsq-embedded-lte4-global.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/sxtsq-embedded-lte4.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-ac-kit-series.md",
-    "blocks": 72,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-ax-lte7-kit.md",
-    "blocks": 57,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-kit-series.md",
-    "blocks": 67,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-lte-kit-2024.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-r-ac.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/wap-r.md",
-    "blocks": 42,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/l11ug-5haxd.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/l23ugsr-5haxd2haxd.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rb450gx4.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rb911-series.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rb912uag-series.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rb922uags-5hpacd.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rbm11g.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/rbm33g.md",
-    "blocks": 59,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "routerboard/routerboard.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -471,8 +319,24 @@
    },
    {
     "section": "hardware",
+    "path": "routerboard/rb922uags-5hpacd.md",
+    "blocks": 5,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "routerboard/rbm33g.md",
+    "blocks": 44,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
     "path": "switches/crs-series.md",
-    "blocks": 48,
+    "blocks": 38,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -480,7 +344,7 @@
    {
     "section": "hardware",
     "path": "switches/crs106-1c-5s.md",
-    "blocks": 32,
+    "blocks": 22,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2330,9 +2194,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 328457,
-  "completion": 232492,
-  "calls": 236
+  "prompt": 328500,
+  "completion": 258134,
+  "calls": 263
  },
  "model": "deepseek-v4.1-flash",
  "error": null

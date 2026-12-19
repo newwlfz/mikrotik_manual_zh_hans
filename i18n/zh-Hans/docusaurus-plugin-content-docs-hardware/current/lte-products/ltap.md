@@ -3,7 +3,7 @@ title: "LtAP"
 slug: /ltap
 source: https://manual.mikrotik.com/hardware/ltap
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:57:25.311Z"
+translated_at: "2026-12-19T21:27:17.997Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -83,106 +83,106 @@ LtAP 是一款无线接入点，配备三个 SIM 卡槽，用于蜂窝数据调�
 
 ## 供电 {#powering}
 
-- Direct-input power jack (5.5 mm outside and 2 mm inside, female, pin positive plug) accepts 12-30 V DC ⎓ with provided 24 V, 1.2 A adapter.
-- Ethernet port accepts passive Power over Ethernet 12-30 V DC ⎓ (compensate for the loss on cable, so more than 12 V recommended).
-- The automotive connector can be used to power the device from regular 12/24 V ⎓ connections in automobiles and buses. The plug has four pins: bottom left (black) is the ground, bottom right is power in (red). The upper two (AUX) are reserved for future use.
-The power consumption under maximum load can reach 12 W without attachments. Attach ground (earth) wire to the screw under the door.
+- 直流电源插孔（外径 5.5 mm、内径 2 mm，母头，正极插头）接受 12-30 V DC ⎓，随附 24 V、1.2 A 适配器。
+- 以太网端口接受无源 PoE 12-30 V DC ⎓（需补偿线缆损耗，因此建议使用高于 12 V 的电压）。
+- 汽车连接器可用于通过汽车和巴士中的常规 12/24 V ⎓ 连接为设备供电。插头有四个引脚：左下（黑色）为接地，右下为电源输入（红色）。上方的两个（AUX）预留给未来使用。
+无附件时，最大负载下的功耗可达 12 W。将接地线固定到舱门下方的螺钉上。
 
-### Connecting to a PoE Adapter: (Not included)
+### 连接到 PoE 适配器：（不包含） {#connecting-to-a-poe-adapter-not-included}
 
-- Connect the Ethernet cable from the device to the POE out port of the POE adapter.
-- Connect an Ethernet cable from your LAN to the POE adapter.
-- Connect the power cord to the adapter, and then plug the power cord into a power outlet.
+- 将以太网线缆从设备连接到 PoE 适配器的 POE out 端口。
+- 将以太网线缆从 LAN 连接到 PoE 适配器。
+- 将电源线连接到适配器，然后将电源线插入电源插座。
 
-## Front status LED behavior
+## 正面状态 LED 行为 {#front-status-led-behavior}
 
-- Solid Blue – the device is powered on.
-- Solid Green – user-defined LED, can be configured in system settings.
-- Solid Green – state of GPS module.
-- Solid Green– the set of five green LED, shows the signal strength of the cellular network.
+- 蓝色常亮 – 设备已通电。
+- 绿色常亮 – 用户自定义 LED，可在系统设置中配置。
+- 绿色常亮 – GPS 模块的状态。
+- 绿色常亮 – 五个绿色 LED 的组合，显示蜂窝网络的信号强度。
 
 ![LtAP LR8 LTE kit front LEDs: numbered power, user and location icons and signal strength LEDs 4](/img/1015646a55daf823.webp)
 
 ## miniPCIe slot
 
-### SIM card connectivity
+### SIM 卡连接 {#sim-card-connectivity}
 
-- MiniPCIe 1 (top slot) supports PCIe and USB 2.0 cards but is shared with the USB 2.0 type A port (can use either the USB port or miniPCIe slot at the same time). It can be used only for SIM slot #1.
-- MiniPCIe 2 (bottom slot) supports only USB (2.0 and 3.0) miniPCIe modems (no PCIe support). Uses SIM slot #2 and SIM slot #3. By default uses SIM slot #2.
-- USB 2.0 type A port (can only be used if miniPCIe 1 is not used).
-- To use the top miniPCIe slot with a USB type miniPCIe card, switch the USB connections to the miniPCIe slot: /system routerboard usb set type=mini-PCIe This will disable the USB 2.0 port on the front of the unit.
-- Insert the SIM card into the top slot by a chip on the SIM card facing down. Bottom slots – with the chip facing up.
- check if you are using the correct SIM slot. For the modem inserted in the bottom mini-pcie slot, you need to use either sim slot 2 or sim slot 3. And the used sim slot needs to be selected in RouterOS.
-CLI command to select the sim slot: */system routerboard modem set sim-slot=2*
+- MiniPCIe 1（顶部插槽）支持 PCIe 和 USB 2.0 卡，但与 USB 2.0 type A 端口共用（USB 端口和 miniPCIe 插槽只能同时使用其中一个）。该插槽只能用于 SIM 插槽 #1。
+- MiniPCIe 2（底部插槽）仅支持 USB（2.0 和 3.0）miniPCIe 调制解调器（不支持 PCIe）。使用 SIM 插槽 #2 和 SIM 插槽 #3，默认使用 SIM 插槽 #2。
+- USB 2.0 type A 端口（仅在 miniPCIe 1 未使用时可用）。
+- 要将顶部 miniPCIe 插槽用于 USB 类型的 miniPCIe 卡，请将 USB 连接切换到 miniPCIe 插槽：/system routerboard usb set type=mini-PCIe 这将禁用设备正面的 USB 2.0 端口。
+- 将 SIM 卡插入顶部插槽时，SIM 卡的芯片应朝下。底部插槽：芯片朝上。
+检查所用的 SIM 插槽是否正确。对于插入底部 mini-pcie 插槽的调制解调器，需要使用 SIM 插槽 2 或 SIM 插槽 3，并且需要在 RouterOS 中选择所用的 SIM 插槽。
+用于选择 SIM 插槽的 CLI 命令：*/system routerboard modem set sim-slot=2*
 
-### Modem installation
+### 调制解调器安装 {#modem-installation}
 
-This LtAP version is without a modem installed. In this case, an internal antenna is not connected.
-Installing a miniPCIe module should be done by a qualified person, follow safety precautions when handling electrical equipment, the device supports two LR cards:
+此 LtAP 版本未安装调制解调器。在这种情况下，内部天线未连接。
+安装 miniPCIe 模块应由具备资质的人员完成，处理电气设备时应遵循安全预防措施；该设备支持两张 LR 卡：
 
-- Use a wrist grounding strap when unpacking and working with electrical components to avoid electrical discharge (ESD) damage;
-- Remove six screws on the bottom of the case and lift off the top part of the case.
-- Locate the miniPCIe slot and remove two factory attached screws;
-- Attach provided a thick thermal pad to the card, and install the card into miniPCIe slot so that thermal pad is between PCB and card;
-- The secure card in place using previously removed two screws;
-- Connect internal antenna cables to your modem. Or guide your antenna cables through openings near the GPS connector and connect to the modem. Recommended using silicone rubber to secure connectors in place.
-- Attach a thinner thermal pad to the top of the card;
-- When using external antennas, connectors can be attached on the case sides, to make openings use a 6.5 mm drill bit, see section part 4;
-- see the picture below for reference on how to place rubber seals for best water protection;
-![Antenna connector with red rubber seal and white washer fitted through the case wall](/img/03bc306812c7acce.webp)
-- Reassembly in backorder. Tightening torque for PCB screws 0.3 Nm, case cover/enclosure screws 0.5 Nm.
-After you have reinserted the device into the case and secured it with the screws that were removed earlier, slide in the SIM cards from your mobile operator into the SIM slots, with the chips facing as shown on the port label. The slot accepts miniSIM (2FF). SIM slots 2 and 3 apply to the bottom miniPCIe slot and can be switched in RouterOS "/system routerboard sim" menu.
+- 拆箱和操作电气组件时，请使用接地腕带，以避免静电放电（ESD）损坏；
+- 拧下外壳底部的六颗螺钉，并取下外壳顶部。
+- 找到 miniPCIe 插槽，并拧下出厂时安装的两颗螺钉；
+- 将随附的厚导热垫贴到卡上，然后将卡安装到 miniPCIe 插槽中，使导热垫位于 PCB 和卡之间；
+- 使用之前拆下的两颗螺钉将卡固定到位；
+- 将内部天线线缆连接到调制解调器。或者，将天线线缆穿过 GPS 连接器附近的开口，并连接到调制解调器。建议使用硅橡胶将连接器固定到位。
+- 将较薄的导热垫贴到卡的顶部；
+- 使用外部天线时，可将连接器安装在外壳侧面；如需开孔，请使用 6.5 mm 钻头，参见第 4 部分；
+- 关于如何放置橡胶密封件以获得最佳防水保护，请参见下图；
+![穿过外壳壁安装的天线连接器，带红色橡胶密封件和白色垫圈](/img/03bc306812c7acce.webp)
+- 按相反顺序重新组装。PCB 螺钉的拧紧力矩为 0.3 Nm，外壳盖/外壳螺钉的拧紧力矩为 0.5 Nm。
+将设备重新装入外壳并用之前拆下的螺钉固定后，将移动运营商提供的 SIM 卡滑入 SIM 插槽，芯片朝向如端口标签所示。该插槽支持 miniSIM (2FF)。SIM 插槽 2 和 3 对应底部 miniPCIe 插槽，可在 RouterOS 的 "/system routerboard sim" 菜单中切换。
 
-## Reset button
+## Reset 按钮 {#reset-button}
 
-- Hold this button during boot time until LED light starts flashing, release the button to reset RouterOS configuration (total 5 seconds).
-- Keep holding for 5 more seconds, LED turns solid, release now to turn on CAP mode. The device will now look for a CAPsMAN server (total 10 seconds).
-- Or keep holding the button for 5 more seconds until LED turns off, then release it to make the RouterBOARD look for Netinstall servers (total 15 seconds).
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+- 在启动期间按住此按钮，直到 LED 开始闪烁，松开按钮以重置 RouterOS 配置（共 5 秒）。
+- 继续按住 5 秒，LED 变为常亮，此时松开以开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。
+- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。
+无论采用上述哪种方式，如果在设备通电前按住按钮，系统将加载备份 RouterBOOT loader。适用于 RouterBOOT 调试和恢复。
 
-## Accessories
+## 配件 {#accessories}
 
-Package includes accessories that come with the device:
+包装内包含设备随附的配件：
 
-- K-67 fastening set. Includes four screws 4x25 mm, four dowels 6x30 mm.
-- Cable DC ⎓ (H4130-04PDB000R 3 mm 2x2P Housing) to (StripJacket 5 cm+WireEnd Strip/Tin 1 cm) 24 AWG (Black/Red/Blue/Orange) 0.35 m.
-- EU/US Switching Power Supply 24 V, 1.2 A, 28.8 W, 86.8%, VI, DC ⎓ cable: 220 cm RA DC plug mod Hor CMC shorter plug.
-- Elastic thermal pads - 25x40x3.5mm +30x45x1mm in Ziplock bag.
+- K-67 紧固套件。包含四颗 4x25 mm 螺钉、四颗 6x30 mm 膨胀管。
+- DC ⎓ 线缆（H4130-04PDB000R 3 mm 2x2P Housing）至（StripJacket 5 cm+WireEnd 剥/镀锡 1 cm）24 AWG（黑/红/蓝/橙）0.35 m。
+- 欧规/美规开关电源 24 V、1.2 A、28.8 W、86.8%、VI，DC ⎓ 线缆：220 cm，RA DC 插头，改装为 Hor CMC 短插头。
+- 弹性导热垫 - 25x40x3.5mm +30x45x1mm，装在 Ziplock 袋中。
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## Specifications
+## 规格 {#specifications}
 
-For more information about this product, specifications, pictures, downloads, and test results visit our web page: https://mikrotik.com/product/ltap
+有关本产品的更多信息、规格、图片、下载和测试结果，请访问以下网页：https://mikrotik.com/product/ltap
 
-## MikroTik mobile app
+## MikroTik 移动应用 {#mikrotik-mobile-app}
 
-Use the MikroTik smartphone app to configure your router in the field, or to apply the most basic initial settings for your MikroTik home access point.
+使用 MikroTik 智能手机应用可在现场配置路由器，或为您的 MikroTik 家庭接入点应用最基本的初始设置。
 
 ![QR code for the MikroTik mobile app](/img/9bcba09a7b6a0d53.webp)
 
-- Scan QR code and choose your preferred OS.
-- Install and open application.
-- By default, the IP address and user name will be already entered.
-- Select Connect to establish a connection to your device through a wireless network.
-- Choose Quick setup and the application will guide you through all basic configuration settings in a couple of easy steps.
-- An advanced menu is available to fully configure all necessary settings.
+- 扫描二维码并选择首选操作系统。
+- 安装并打开应用程序。
+- 默认情况下，IP 地址和用户名已预先填入。
+- 选择“连接”以通过无线网络与设备建立连接。
+- 选择“快速设置”，应用程序将通过几个简单步骤引导您完成所有基本配置设置。
+- 高级菜单可用于完整配置所有必要设置。
 
-## Notice
+## 注意 {#notice}
 
-- The Frequency band 5.470-5.725 GHz isn’t allowed for commercial use.
-- In case WLAN devices work with different ranges than the above regulations, then a customized firmware version from the manufacturer/supplier is required to be applied to the end-user equipment and also prevent the end-user from reconfiguration.
-- For Outdoor Usage: End-user requires approval/license from the NTRA.
-- Datasheet for any device is available on the official manufacturer website.
-- Products with the letters “EG” at the end of their serial number have their wireless frequency range limited to 2.400 – 2.4835 GHz, the TX power is limited to 20dBm (EIRP).
-- Products with the letters “EG” at the end of their serial number have their wireless frequency range limited to 5.150 – 5.250 GHz, the TX power is limited to 23dBm (EIRP).
-- Products with the letters “EG” at the end of their serial number have their wireless frequency range limited to 5.250 – 5.350 GHz, the TX power is limited to 20dBm (EIRP).
+- 5.470-5.725 GHz 频段不允许用于商业用途。
+- 如果 WLAN 设备的工作范围超出上述规定，则必须向最终用户设备应用来自制造商/供应商的定制固件版本，同时防止最终用户重新配置。
+- 室外使用：最终用户需要获得 NTRA 的批准/许可。
+- 任何设备的数据表均可在制造商官方网站上获取。
+- 序列号末尾带有字母“EG”的产品，其无线频率范围限制为 2.400 – 2.4835 GHz，TX 功率限制为 20dBm（EIRP）。
+- 序列号末尾带有字母“EG”的产品，其无线频率范围限制为 5.150 – 5.250 GHz，TX 功率限制为 23dBm（EIRP）。
+- 序列号末尾带有字母“EG”的产品，其无线频率范围限制为 5.250 – 5.350 GHz，TX 功率限制为 20dBm（EIRP）。
 
-make sure the device has a lock package (firmware version from the manufacturer) which is required to be applied to the end-user equipment to prevent the end-user from reconfiguration. The product will be marked with country code “-EG”. This device needs to be upgraded to the latest version to ensure compliance with local authority regulations! It is the end users responsibility to follow local country regulations, including operation within legal frequency channels, output power, cabling requirements, and Dynamic Frequency Selection (DFS) requirements. All MikroTik radio devices must be professionally installed.
+确保设备具有锁定包（来自制造商的固件版本），必须将其应用到最终用户设备以防止最终用户重新配置。产品将标有国家代码“-EG”。该设备需要升级到最新版本，以确保符合当地法规！最终用户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装。
 
-To avoid pollution of the environment, separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉所在地区将设备妥善运输至指定处置场所的相关流程。
 
 ## Federal Communication Commission Interference Statement
 
@@ -192,21 +192,21 @@ To avoid pollution of the environment, separate the device from household waste 
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-This equipment has been tested and found to comply with the limits for a Class B digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation.
-This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instructions, may cause harmful interference to radio communications. However, there is no guarantee that interference will not occur in a particular installation. If this equipment does cause harmful interference to radio or television reception, which can be determined by turning the equipment off and on, the user is encouraged to try to correct the interference by one of the following measures:
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
+本设备会产生、使用并可能辐射射频能量，如果未按说明安装和使用，可能对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭再打开设备来确定），建议用户尝试采取以下措施之一来消除干扰：
 
-- Reorient or relocate the receiving antenna.
-- Increase the separation between the equipment and receiver.
-- Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.
-- Consult the dealer or an experienced radio/TV technician for help.
-**FCC Caution:** Any changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate this equipment.
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation. This device and its antenna must not be co-located or operation in conjunction with any other antenna or transmitter.
+- 调整接收天线的方向或位置。
+- 增大设备与接收机之间的距离。
+- 将设备连接到与接收机所连电路不同的插座上。
+- 咨询经销商或有经验的无线电/电视技术人员以获取帮助。
+**FCC 警示：** 任何未经合规责任方明确批准的更改或修改，都可能使用户丧失操作本设备的权限。
+本设备符合 FCC 规则第 15 部分。其操作须满足以下两个条件：（1）本设备不得造成有害干扰；（2）本设备必须接受所接收的任何干扰，包括可能导致意外操作的干扰。本设备及其天线不得与任何其他天线或发射器共址放置或结合使用。
 
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
-This equipment complies with the FCC RF radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 30 cm between the radiator and any part of your body.
-This enclosed device complies with 47CFR paragraph 15 C of the FCC rules and regulations. Operation is subject to the following two conditions: (1) this device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation.
+**重要：射频辐射暴露。**
+本设备符合 FCC RF 针对非受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间应保持至少 30 cm 的距离。
+该封闭式设备符合 FCC 规则和法规 47CFR 第 15 C 段的规定。运行须满足以下两个条件：（1）本设备不得造成有害干扰；（2）本设备必须接受任何接收到的干扰，包括可能导致非预期操作的干扰。
 
-*For use of CBRS bands, the CBSD Category of the final Host equipment will be dependent on the power settings and antenna gain used.*
+*使用 CBRS 频段时，最终 Host 设备的 CBSD 类别将取决于所使用的功率设置和天线增益。*
 
 ## Innovation, Science and Economic Development Canada
 
@@ -214,23 +214,23 @@ This enclosed device complies with 47CFR paragraph 15 C of the FCC rules and reg
 | --- | --- |
 | RBLtAP-2HnD | 7442A-LTAP2HND |
 
-This device complies with Industry Canada's license-exempt RSS standard(s). Operation is subject to the following two conditions: (1) this device may not cause interference, and (2) this device must accept any interference, including interference that may cause undesired operation of the device.
-Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils radio exempts de licence. L'exploitation est autorisée aux deux conditions suivantes: (1) l'appareil ne doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d'en compromettre le fonctionnement.
+本设备符合加拿大工业部免许可 RSS 标准。其运行需满足以下两个条件：(1) 本设备不得造成干扰；(2) 本设备必须接受任何干扰，包括可能导致设备意外运行的干扰。
+本设备符合加拿大工业部适用于免许可无线电设备的相关 CNR 要求。其使用须满足以下两个条件：(1) 设备不得产生干扰；(2) 用户必须接受设备所承受的任何无线电干扰，即使该干扰可能影响设备的正常运行。
 
-This Class B digital apparatus complies with Canadian ICES-003.
+本 B 类数字设备符合加拿大 ICES-003 标准。
 
 Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Canada.
 
 CAN ICES-003 (B) / NMB-003 (B)
 
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
-This equipment complies with the IC radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 20 cm between the radiator and any part of your body.
+**重要：射频辐射暴露。**
+本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间应保持至少 20 cm 的距离。
 
 ## UKCA marking
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 | Частотный диапазон | Мощность передатчика |
 | --- | --- |
@@ -240,7 +240,7 @@ This equipment complies with the IC radiation exposure limits set forth for an u
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -250,23 +250,23 @@ This equipment complies with the IC radiation exposure limits set forth for an u
 
 ## Norma Oficial Mexicana
 
-Rango de frecuencia (potencia de salida máxima): 2412-2472 MHz (30 dBm). Los canales de frecuencia disponibles pueden variar según el modelo y la certificación del producto.
+频率范围（最大输出功率）：2412-2472 MHz（30 dBm）。可用信道可能因型号和产品认证而异。
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-- Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-- Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+- 该设备可能不会产生有害干扰，并且
+- 该设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
+制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-## The National Commission for the State Regulation of Communications and Informatization by Ukraine
+## 乌克兰国家通信与信息化监管委员会{#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
-Виробник: MikroTikls SIA, Brivibas gatve 214i Рига, Латвія, LV1039.
+制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 
 Робоча частота (Максимальна вихідна потужність): 2412-2472 МГц (20 дБм).
 
@@ -276,14 +276,14 @@ Por favor contacte a su distribuidor local para preguntas regionales específica
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-Hereby, Mikrotīkls SIA declares that the radio equipment type RBLtAP-2HnD is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线电设备类型 RBLtAP-2HnD 符合指令 2014/53/EU。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
 
-### Frequency bands terms of use
+### 频段使用条款 {#frequency-bands-terms-of-use}
 
-| Frequency range (for applicable models) | Channels used | Maximum Output Power (EIRP) | Restriction |
+| 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 |
 | --- | --- | --- | --- |
-| 2412-2472 MHz | 1 - 13 | 20 dBm | Without any restriction to use in all EU Member States |
+| 2412-2472 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用不受任何限制 |
 
-** It is the customer's responsibility to follow local country regulations, including operation within legal frequency channels, output power, cabling requirements, and Dynamic Frequency Selection (DFS) requirements. All MikroTik radio devices must be professionally installed!*
+**客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**

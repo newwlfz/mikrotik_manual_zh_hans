@@ -34270,7 +34270,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:38+00:00"
    }
   },
   "docs/cli-reference/app/remove.md": {
@@ -34287,7 +34287,7 @@
     "reason": "cjk-regression",
     "budget": 47,
     "rebuilt": 42,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:38+00:00"
    }
   },
   "docs/cli-reference/app/restart.md": {
@@ -34304,7 +34304,7 @@
     "reason": "cjk-regression",
     "budget": 22,
     "rebuilt": 18,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:38+00:00"
    }
   },
   "docs/cli-reference/app/settings/remove-certificate.md": {
@@ -34340,7 +34340,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 4,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:38+00:00"
    }
   },
   "docs/cli-reference/app/setup.md": {
@@ -34376,7 +34376,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 23,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/app.md": {
@@ -34393,7 +34393,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/beep.md": {
@@ -34524,7 +34524,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/caps-man/datapath.md": {
@@ -35301,7 +35301,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/certificate/settings.md": {
@@ -35996,8 +35996,8 @@
    "source_blocks": "417441166b98f86c15bad9a8f7dd82694daaefcd",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "a9ba19db47d39a3e43ba85bffd133f80ac6060d5c265798a8164b4caac2681fa",
-   "mdx_checked_sha256": "a9ba19db47d39a3e43ba85bffd133f80ac6060d5c265798a8164b4caac2681fa",
+   "overlay_sha256": "cf3e287d87640c723d0bb55f45a178fb151359e20c37385367ffdb5d25bfecd4",
+   "mdx_checked_sha256": "cf3e287d87640c723d0bb55f45a178fb151359e20c37385367ffdb5d25bfecd4",
    "refreshed_at": "2026-12-18T09:51:12+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -36343,7 +36343,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/balance-cancel.md": {
@@ -36379,7 +36379,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/remove-device.md": {
@@ -36396,7 +36396,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/replace-cancel.md": {
@@ -36489,7 +36489,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem.md": {
@@ -36506,7 +36506,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/subvolume.md": {
@@ -36580,7 +36580,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/disk/copy.md": {
@@ -36673,7 +36673,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/disk/raid-scrub-cancel.md": {
@@ -36709,7 +36709,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/disk/repair.md": {
@@ -36726,7 +36726,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 8,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/disk/reset-counters.md": {
@@ -36800,7 +36800,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/disk/test.md": {
@@ -37045,7 +37045,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/dude/ros/interface.md": {
@@ -37233,7 +37233,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/dude/settings.md": {
@@ -37839,7 +37839,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/port/monitor.md": {
@@ -37875,7 +37875,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/port/mst-override.md": {
@@ -37911,7 +37911,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:53+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/settings.md": {
@@ -38004,7 +38004,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 27,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/detect-internet.md": {
@@ -38230,7 +38230,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe/power-cycle.md": {
@@ -38247,7 +38247,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 5,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe/settings.md": {
@@ -38264,7 +38264,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 8,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe.md": {
@@ -38281,7 +38281,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/pon/monitor.md": {
@@ -38374,7 +38374,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/acl.md": {
@@ -38410,7 +38410,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 31,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md": {
@@ -38427,7 +38427,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 28,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md": {
@@ -38444,7 +38444,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 100,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md": {
@@ -38461,7 +38461,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/host.md": {
@@ -38478,7 +38478,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 1,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md": {
@@ -38495,7 +38495,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md": {
@@ -38520,7 +38520,7 @@
     "reason": "cjk-regression",
     "budget": 148,
     "rebuilt": 140,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md": {
@@ -38537,7 +38537,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 35,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md": {
@@ -38573,7 +38573,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 22,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings.md": {
@@ -38590,7 +38590,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 27,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/mac-based-vlan.md": {
@@ -38607,7 +38607,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 35,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md": {
@@ -38624,7 +38624,7 @@
     "reason": "cjk-regression",
     "budget": 70,
     "rebuilt": 65,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md": {
@@ -38641,7 +38641,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 75,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md": {
@@ -38658,7 +38658,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port/reset-counters.md": {
@@ -38675,7 +38675,7 @@
     "reason": "cjk-regression",
     "budget": 20,
     "rebuilt": 12,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port-isolation.md": {
@@ -38692,7 +38692,7 @@
     "reason": "cjk-regression",
     "budget": 259,
     "rebuilt": 243,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port-leakage.md": {
@@ -38709,7 +38709,7 @@
     "reason": "cjk-regression",
     "budget": 86,
     "rebuilt": 78,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port.md": {
@@ -38726,7 +38726,7 @@
     "reason": "cjk-regression",
     "budget": 20,
     "rebuilt": 4,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md": {
@@ -38743,7 +38743,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 25,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/ip.md": {
@@ -38760,7 +38760,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 15,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md": {
@@ -38777,7 +38777,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 37,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map.md": {
@@ -38794,7 +38794,7 @@
     "reason": "cjk-regression",
     "budget": 157,
     "rebuilt": 149,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/monitor.md": {
@@ -38811,7 +38811,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 8,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md": {
@@ -38828,7 +38828,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/port.md": {
@@ -38883,7 +38883,7 @@
     "reason": "cjk-regression",
     "budget": 78,
     "rebuilt": 70,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/reset-counters.md": {
@@ -38900,7 +38900,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/settings.md": {
@@ -38917,7 +38917,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 5,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md": {
@@ -38953,7 +38953,7 @@
     "reason": "cjk-regression",
     "budget": 128,
     "rebuilt": 120,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos-group.md": {
@@ -38970,7 +38970,7 @@
     "reason": "cjk-regression",
     "budget": 33,
     "rebuilt": 29,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos.md": {
@@ -38987,7 +38987,7 @@
     "reason": "cjk-regression",
     "budget": 84,
     "rebuilt": 76,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/reserved-fdb.md": {
@@ -39004,7 +39004,7 @@
     "reason": "cjk-regression",
     "budget": 42,
     "rebuilt": 38,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/reset-counters.md": {
@@ -39021,7 +39021,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 18,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md": {
@@ -39038,7 +39038,7 @@
     "reason": "cjk-regression",
     "budget": 50,
     "rebuilt": 42,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule/reset-counters.md": {
@@ -39055,7 +39055,7 @@
     "reason": "cjk-regression",
     "budget": 63,
     "rebuilt": 55,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule.md": {
@@ -39072,7 +39072,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/shaper.md": {
@@ -39089,7 +39089,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 102,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/stats.md": {
@@ -39144,7 +39144,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/unicast-fdb.md": {
@@ -39161,7 +39161,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 15,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/vlan.md": {
@@ -39178,7 +39178,7 @@
     "reason": "cjk-regression",
     "budget": 19,
     "rebuilt": 6,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch.md": {
@@ -39195,7 +39195,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 43,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet.md": {
@@ -40371,7 +40371,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/pppoe-server/server.md": {
@@ -40521,7 +40521,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/configure.md": {
@@ -40538,7 +40538,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 4,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/join.md": {
@@ -40555,7 +40555,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/leave.md": {
@@ -40572,7 +40572,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/monitor.md": {
@@ -40589,7 +40589,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/reset-counters.md": {
@@ -40606,7 +40606,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/reset-mac-address.md": {
@@ -40623,7 +40623,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/upgrade-firmware.md": {
@@ -40640,7 +40640,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line.md": {
@@ -40657,7 +40657,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/reset-counters.md": {
@@ -40940,7 +40940,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/monitor.md": {
@@ -40957,7 +40957,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/reset-configuration.md": {
@@ -40974,7 +40974,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/scan.md": {
@@ -40991,7 +40991,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/station/monitor.md": {
@@ -41008,7 +41008,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/station.md": {
@@ -41025,7 +41025,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 5,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/w60g.md": {
@@ -41042,7 +41042,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/aaa.md": {
@@ -41914,7 +41914,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/wps-client.md": {
@@ -43299,7 +43299,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/iot/gpio/analog.md": {
@@ -43335,7 +43335,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 9,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/iot/gpio.md": {
@@ -43352,7 +43352,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/iot/lora/channels.md": {
@@ -44110,7 +44110,7 @@
     "reason": "cjk-regression",
     "budget": 18,
     "rebuilt": 15,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md": {
@@ -44146,7 +44146,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 72,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-file.md": {
@@ -44163,7 +44163,7 @@
     "reason": "cjk-regression",
     "budget": 72,
     "rebuilt": 68,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md": {
@@ -44180,7 +44180,7 @@
     "reason": "cjk-regression",
     "budget": 132,
     "rebuilt": 124,
-    "at": "2026-12-19T20:57:54+00:00"
+    "at": "2026-12-19T21:27:39+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-user.md": {
@@ -54738,8 +54738,8 @@
    "source_blocks": "01c1f17cfe50ddbd3b206948e2cd2fa7d983d69b1eb04019d816823a55340bce1371680ef42b8abf8c40652477204fcad97aca1b0d6587caf42b8abfc9429857d4d173e46d43811bc9d3db6e396d28146324a3f7877aa6df932dc799ed2b19d21506e397a734717738d728aedaacf17ed56912c90494187aacd0fc59154ce501af8027168223e978a280206eed2552822b4e0cdd4b91790918e142c132f2fad593083ac6f2cfa7279886a2f41b14589a82d020a9605474977f2d259a01369dac7991a16d497555b4bb3f8fb7feadf6806ba07ca461572a7c5c33d27c17a10f584bc8007c4cfb5b985cee3cd03a294ef15dbbc3e3d503769ae0bf386f97a83eb4d0e63758061dd89fc777680105bfbfc76eaa473ef659eed8fd045d1156908fcf",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "7eacd768e2cb08f36f48ee592a6cba69d8a1dc3fb536faa1227ae31135e33ec1",
-   "mdx_checked_sha256": "7eacd768e2cb08f36f48ee592a6cba69d8a1dc3fb536faa1227ae31135e33ec1"
+   "overlay_sha256": "fad3728536de761aa1d4fdc5c08f1107e47911996f5eb90b584c32e5c4731aac",
+   "mdx_checked_sha256": "fad3728536de761aa1d4fdc5c08f1107e47911996f5eb90b584c32e5c4731aac"
   },
   "docs/user-guides/routing-and-networking-protocols/unicast/rpki.md": {
    "section": "docs",
@@ -54771,8 +54771,8 @@
    "source_blocks": "d2e97eaa8d97e3fe110daee90e840f52db8319c36638ca6662abf64418487e6c3c47bed478d9d2c75892dc36af54fdb96a8b99c29986acf430206dabb381ec27dbe397ac4e0424c68d70f54e97e5de4b55a9db7cabce8e1af3362a3de3cbe6f3ca696a13b1859c15861cfaa0bc358d1546edaa299f21099af938a290dfa2af05e2495fd690193afa36f3a1cbd04d28b63f570f8a7d27768af8bf589ff78799e1e5d3c60359dc0fb476b0918158ec61f3c257f94ccce1822b0e5de894f4f8785a7d0b986418d5302a14d17a647913f312e9cf4b267913f31230c0fb48aece526085ac3d8c73e15269d6059d17663d3051adaaaf84e4d3968a078b5e747213fb92a95b3bd20e7a23b116847d580363993d83cc047f7d3a2e2e7035e0becd8de7fba9562d6661840c59065d23947213fb928ade23985a53d9ed984484386a0b2aa3c7eb5e36e5838ac24a829da240cba93179ccdce99d790cb464a250d5ab418a2319fc2134ec528bae8964f612474bcdde0e9b576f421e14b11a1e676e582ccb1099e8428d3e2129d3f619cd6626168533c4f25a3edbf7e3a4bf0e31b58994559b7044abef1e3a813e31492448a5e6128c643702fec1f2d6bb51858a34225b658b22a4b8ab83aa421cd81983fc701b259ec1c84797df9b64d292a3badf4318d08175fe776dfd0f3b4f1e678d721349b82e6ef939e81afc15637a59f069c5223708701b259eee5ffb58df9b64d22f33827d8964f61225c58b4c0e9b576f3c05e65872645e5c4fc0131fcee673e80b72a7feb95e62cf663bfed26eecf9f35e1c00221f5358a9360cc2be6a1ed9b6a2365aca1a332335eed0729b1d10120cd0e6375869c90a88141d367be0edfeea5612775e65b72d865f92c2efacb7c43f",
    "status": "partial",
    "pendingBlocks": 3,
-   "overlay_sha256": "b77ea321ddff7b07c463cc5663f61d8b0a606fa91943bc81c32bf2a9ea91de11",
-   "mdx_checked_sha256": "b77ea321ddff7b07c463cc5663f61d8b0a606fa91943bc81c32bf2a9ea91de11"
+   "overlay_sha256": "17874164435f805c07e5980eadbc28f408f847a48901b7fba20821732e63f8aa",
+   "mdx_checked_sha256": "17874164435f805c07e5980eadbc28f408f847a48901b7fba20821732e63f8aa"
   },
   "docs/user-guides/routing-and-networking-protocols.md": {
    "section": "docs",
@@ -56458,8 +56458,8 @@
    "source_blocks": "db0e853632c1ed2a8665c7431601843e2fcb70a36fbb4485dc649563ebaf70c976c31f0152713723748d12aece00e28c330be31737f210b4dd4bebea9f4b4a9f1d885ae22d79c7ecd872bee62a83c95f4c3ed90953942b5ebdbebc5b232fc2949afc3479b9290be843b1255a82eb7fe290f1e4415baffd0997f0f9bce1c589fce6204a2b5f87cc03403d309504373700f025c6cf8d5958c26bf03520770cff6d180cdae34c4ae35d44542033843f7bd6e69b2858827c4dde49eb8949728f05ed4feeb1f74deec5819fc060d014318f144912179a6a4ed938893eeabdcae4fbde5fbeaf9c843f7bd6e69b2858827c4dde49eb894961f3c6c4227b34f8c6ecff3ae44a7876bbfbeb19b47a51d7fa404a5b36405cb4ca63ccf2687ddd3ec9e78b376321e2989c477511774161530be54c96",
    "status": "partial",
    "pendingBlocks": 6,
-   "overlay_sha256": "6abb19074fb9b1a833aee3aac521a54f41a817f85d9c033df8f068ea97fbbd6d",
-   "mdx_checked_sha256": "6abb19074fb9b1a833aee3aac521a54f41a817f85d9c033df8f068ea97fbbd6d"
+   "overlay_sha256": "0d4a50cfa92b7cf9f6e14315faef2d4f07512300f9eaa4dfbca13d98f72ae57b",
+   "mdx_checked_sha256": "0d4a50cfa92b7cf9f6e14315faef2d4f07512300f9eaa4dfbca13d98f72ae57b"
   },
   "hardware/indoor-wireless/hap-ax-lite-lte6.md": {
    "section": "hardware",
@@ -56955,8 +56955,8 @@
    "source_blocks": "a684699ce9164643c1f66426648feb56c10510cd2a78b8fe1c16b40d5f781de26cc4a7d031c338ab7330b97ffd86e869cdd2bc65a238a968813e09dbcb21bbfe50a59a718d41403973039503237525faa327668e56ab5e98ffd38413327be369d96cba36d521bc0d0457a4b84d35c19241611fd838587a0f2e6ac34a99402706dd5443f085221ae5065b10616ab29e4c3649e156dd54fe0c620dffe47180708e617a21c2d201098c10dee0870cb6a0a25aae4fa85f28266384f85533695e32e7bfe554bfcf98750cc7e89920452c766643a1577385ea1fb1eb3e36d92b6b1fb001e72256fe60026f0f201087dc482e835794df84ed179d5304a2d99d3ec861510447245faa954d3c46699f1c868759d5fd09950976bfc02f2bfb7648f9e98df467523968da1801319e38bdfc617693e8cfa03882e337399e6c02b023b9ce58d1f3286af59323b0bdf310bb0e5757b40d9acfaa4800cf6d06e94ba7f221160287a1a5584fda3c9ee7b55249109218732eb1ea763188aab4860c46ba3f872887e5b47d7ae305446e443980968decec449dd51f8842cef58620ec30caa8aa6267a5c1b73b83848a36829f33494b41ace4bd19d97a3b710955895e7a3046f59fe5e5b89cc45d5d182b97216edaee06d6bf9513c79ffa53e0f55087e52bd6b7301b0f0a4f00819760ed4a8923ab64473d419e26a87f56217ae346fd257d4d1526723dfa09ac9d964c18dca236c71cebeae65e2c16f2593022d4d402f004ad035f8d3040ad5bdbcfc27f965a64617645f2e306aa41c715e0958a0b6310d3b18a6dbb3fed42a92f0a074600070c909a3faf5f22aa41c715cb7b28696310d3b1f467d92cf4303d47633f08bea729f350b38c4c59a60154350a074600d8c0c468ba29d477505353cab779b60686d93fd84b010e47994f718bfc2a9b12d3950997be569e19ce68fbb83d379645419cd20da701ef7a0bd7520217e0aec045ace70baabdbd8f40c27c14e67859be872887e5c6d3b21d4deea48b095dd6a3a3b69f605572b77ebe78c861dfff31342c4fecfea4454cb4716b328c9eb9812965bd26d22fe9c78a6404362e8a3beb284e2cfd49ff796b5015fa3fdb9f7b0b1b2130719d110160c04d32fef484920405ffe78f0e664aec080d3a2125fea3a4d16fc353df1518f09f77dda1f6962a84c9e175cf228c09629172fa306f7dc79e122e06de126dd84ce22e4c2bdecc2afe5761a83d7e59f960e17472af40d65c829ca105599b385ac5b706229133a494e46e7e2dac983bfaf49945ab8a006cc4a67053c05c83ca232a7ca8edb7494d6f9e7c66cffc3bbdfc8f2834fea1e94e8e71cd2b79b4a6abeb5c5808eddcdf49ed4d789af5e5a0f809ef70b41a627962f3583eea34ee615e070ba67bcd446b8a4cd12ada0802d48fc97610521c70cec1679a0fa1d507f764c2878dadc46ad15a3bdf69872887e5ba401ad7564119ebda18013134ca3f87a0d7c0c4b6f71b6eb6414cd66190fc514dbbc855971248015f450d43a0a99c9502081ad0f65be52ab381faad388697c2a0a99c957d62db87fbd9d7d2c9f1d9dd90c8ef5aa0a99c952d308a40d5a8b015902d63e1b533c71aa0a99c95ba401ad7efcd65b24a6aaa33e83b0ff8a0a99c9580354374c1320cbffcea6d8ea0e07182a0a99c951d6ea54199646afde4ec49290a33c84ea0a99c955ba408e6a3472dd3bbda0bcfe130a7ffa0a99c95807c2f0fd42c434a47dc263f195401cda0a99c954bc5dc0341e2b1f6dab87e061095da8ca0a99c95e062063fe0dbbbd245585e5b2feb252ba0a99c9577b834d7c863c64f313c90795cf716c3a0a99c95de7a6c627af297049c95d7cf16bc2ab3a0a99c950caf41b2a1d6322d2a9947cf2e706dcaa0a99c95d495e89e174238065dcd6729b85d7208a0a99c959dc6e3cff3983fe82e0316fe94328d50a0a99c95fbb2d0fc2be9b4290d8373fb3671c16aa0a99c95da1134cad41c22fb13cb07e1daef7e2aa0a99c955435159305528a5099d04c0811f7289ba0a99c953c2e5702100edbe8a686527de1fa8c52a0a99c95a881a138e3e7359618320ad32c4b2687a0a99c952c0790da1d68cf3a2cd8cedac2a6c2fca0a99c954038fedcf0362161f582d05a1657432ba0a99c95bcdc8724341a1d1b3a2fb2adb78c5e8aa0a99c9542efa64a7820ad0c8266fa86a0a99c9563ea44ca5f95b5dff7aec6f1a73eb3b3a0a99c950c301773d1c2eed5ec62d8bc7a818d11a0a99c95022fd471f60d833db6a4b5de336d7a29a0a99c95c5d11a52cee17bacb796396316fc4484a0a99c95008ee652b77c2da21ddbfeb13de72d39a0a99c95b0fde8a9a011a5256d679217a39644a0a0a99c9510500085aa97c1e7ec4a829202d9648da0a99c957753fdaa08b2a622f57fc0120b29a88fa0a99c95105d5ee5632b4175dc888a61146ed33aa0a99c95579b15b19720e5a3886ddcad4e43d363a0a99c95aef87c863198bb984b54af34a8eff79da0a99c95aefbca1313c3692ccd35889969295d98a0a99c954696a874b254d237ed13408701bc59dea0a99c952d2aadf8ab52480309a11c929a0a81b6729c238024d087d1705df448c236431c5f71035a6d958a204b219033a3686c26d4cca767c22b3bc8efcc5ec16c0a16a9e891ce94dbacf8da41ea4a3dce9cec35bcf0e7e3adb0f674f508e218f8077fffd294e10a2d5a0190d60e91e3df99984ea58d26f6cb1c157e813721eb61d497fe5e90eab26c4e2e5e47f1972825658d5030a33d76a0261f67770b733dc62a4a022d970afb250c20683c653c543216f85c1fdb566cb4e2dfba65986031159813a1cf5ec66930b3df2b6d5915b5b268a0d449a5279efe9296d1e81f9abf5423319341e391d025331bd4c69504a51d3ff42acddd3fa4ad23145d5ab2156883b74b7611e024bc8796b77e2f08c079706321e42d50ba61f868afaed257dede1cbd21a8956c2f3459d294043cf7f81a6631a2725c9f7daf414ac43ad3dd4e880f94d4e021bb3ae64aef14b05460f76bee675ccf4f5847251ec190bda7d1c6d62dba02ddbe543319bcf29ea74a9fe60af16a1b04a98d5e447ae9b9a7",
    "status": "partial",
    "pendingBlocks": 43,
-   "overlay_sha256": "c1a1b8b088ea7aa5be35c2f9ca5063bb3b6718ed300be90bd310b727485e0c22",
-   "mdx_checked_sha256": "c1a1b8b088ea7aa5be35c2f9ca5063bb3b6718ed300be90bd310b727485e0c22"
+   "overlay_sha256": "23dadef934ed31a98831be6bee2709bbcd85f03b0f940aea710464f1db90482a",
+   "mdx_checked_sha256": "23dadef934ed31a98831be6bee2709bbcd85f03b0f940aea710464f1db90482a"
   },
   "hardware/iot-products/tg-lr82.md": {
    "section": "hardware",
@@ -57252,8 +57252,8 @@
    "source_blocks": "a123df464d42db5a190bae922fcb70a3f863821717781a06ebaf70c9dadc67d7b2c1d6a38638b9d64400457cce00e28c6b87cd910ac84fc40a005347ebb51825146e8439b236231360299b73f1d425d637f210b45c3ca53b5baffd0997f0f9bc0af0cd7a1d885ae20a0c02def51b37baac804b13f870be93e6e890802a83c95f52e9f922b9290be843b1255ab1b441c491e99b2ee44a78760bd2745e4568074ee8d06c21772bc4288f2edf43bcfc0533a5b0e058ef08a7ff578db7b965885224c27711cc4e7dc410a5474a5fdaa98f5f2274cc76417af1755e70386ce16a94b3c0136f535c23f4b0266a1b17",
    "status": "partial",
    "pendingBlocks": 4,
-   "overlay_sha256": "510bb0fd20cd222210abe00ca9c9ab91fba599ec11d89794393c3984d695be22",
-   "mdx_checked_sha256": "510bb0fd20cd222210abe00ca9c9ab91fba599ec11d89794393c3984d695be22"
+   "overlay_sha256": "d4eedd012908631d46b6c52b2f80ea128c169c83ae312041cc48643e4ea0736e",
+   "mdx_checked_sha256": "d4eedd012908631d46b6c52b2f80ea128c169c83ae312041cc48643e4ea0736e"
   },
   "hardware/lte-products/lhg-r.md": {
    "section": "hardware",
@@ -57339,9 +57339,9 @@
    "source_sha256": "852411cdd7216a6600fd3afcfd87f85c2c34c760d7995c9b1f3969ac3243d1ab",
    "source_blocks": "2a26cbe8285afbf52fcb70a3f5b11ede030fe5a3ebaf70c9ba5dd4da52eea96b1d885ae2c89e09c8fa74fe52b236231376ecb6514df7d523e64a4cc137f210b42c70d505ba4491483c81f7b3a36f4968c47fd723ce00e28c1eaa27719248612a64e1cddcde11e4893923bb8b064d40c6f1177a8e6f259b44fdc19e3076a7f4be5b2be9ece9adaf03e6e89080b3355a9a5baffd09cf5229674a4d4a4cb9290be843b1255abdbebc5b846dc3e1f8d5be6f88f96ee6e9d31bc5063d42bfe6204a2b8744053a61c1c25a8a7e09aa04373700113157368d5958c23ac3bb83c72b092f2cb96f1a6603dc014feeb1f722683a544dfbb3274912179a6a4ed938893eeabd95106355c6ecff3ae44a78768c4d6bab9aa31811db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11f3a56b46cef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f74f41d692274cc76417af175bbfbeb19c0136f53408c4bcc06c84a2bd578ead20012912e",
    "status": "partial",
-   "pendingBlocks": 53,
-   "overlay_sha256": "4aac5944e01abbe59d8e3d0abc6699ff6cc79430de1361af9ca8d035124df722",
-   "mdx_checked_sha256": "4aac5944e01abbe59d8e3d0abc6699ff6cc79430de1361af9ca8d035124df722"
+   "pendingBlocks": 6,
+   "overlay_sha256": "e85eeb27be63a07e93d5b2ae40a3b56664e237b65fb127670fab6fc0402be1cc",
+   "mdx_checked_sha256": "e85eeb27be63a07e93d5b2ae40a3b56664e237b65fb127670fab6fc0402be1cc"
   },
   "hardware/lte-products/lte-products.md": {
    "section": "hardware",
@@ -57372,9 +57372,9 @@
    "source_sha256": "ee37caf9a838c81ae5a90b0407225e0adf48b742f61784c14ce4ebf44beef5b3",
    "source_blocks": "3cbafb98798c23f6cb6849612fcb70a3f8638217014e2430e913abdb37df37deb2362313cd0ecd781c8ae871e2c6e8d566069a8f1d2b57dece00e28ce6d38e0b882488240a00534780c6bddf37f210b4c70e561506ec469db1b869e3bca896e889e284c08ba0ef1e09168c12c7c0282359010a3ca60ca9426ebd0dfce427024c8dc4f3931d885ae23d4e2d43f51b37baac804b13f870be93e6e890802a83c95f69fda2c52a9685f0009423515baffd0997f0f9bc51571569b9290be843b1255a4b10dfde04373700c2d9529b8d5958c2bcc8568afa7c0e40dee38a9d7b293a29f3c35a72bc45944d18fdc0d211e3d394ea45b172312a91f0f542c7a2c6ecff3ae44a78768c4d6bab4568074ee8d06c211417bc9a8f2edf43bcfc05330dc6e11fef08a7ff578db7b92e9c6226c27711cc4e7dc410fdf2f91662e71e1d2274cc76417af175bbfbeb19926f0f3747f2fa8cd712c980b9b3d30d22611afbbe9388cc",
    "status": "partial",
-   "pendingBlocks": 58,
-   "overlay_sha256": "fb072e96633dfde5fc73b49a72c74d42fd42fb6e7ef1c37afd16c4756c11fe17",
-   "mdx_checked_sha256": "fb072e96633dfde5fc73b49a72c74d42fd42fb6e7ef1c37afd16c4756c11fe17"
+   "pendingBlocks": 4,
+   "overlay_sha256": "9e11c72eb751b09f96e3123ab65dc2c3f0868ee3d8c94786bb17a44806b07c03",
+   "mdx_checked_sha256": "9e11c72eb751b09f96e3123ab65dc2c3f0868ee3d8c94786bb17a44806b07c03"
   },
   "hardware/lte-products/sxt-r.md": {
    "section": "hardware",
@@ -57383,65 +57383,97 @@
    "source_sha256": "149d8b2ed40a3cc910e7428ae41ee99546fda38e3f19b44b06eb8482c315717b",
    "source_blocks": "e3fe4a83c99bf95d0f0ee2622fcb70a32a48d4c2014e2430e913abdbf8e43d6df505fd70c88f37991d885ae24ee9700bce00e28cce8c62d00a005347d728dc8e37f210b40d393631998b1c70c8d06bfd9e7248ca72ec59dbb236231374267c86527b6f34299b3a9f66069a8f1d2b57dec7d7cf32e1d99e68e6e890800e6802e01b85bc122a9685f09bdd85e05baffd0935ef0386b6354789bdbebc5b7acd2dacb9290be843b1255af51b37baac804b13ea4741d7b08cd6ac1e472b398a7e09aa043737006bf035208d5958c207d5464fc72b092f4feeb1f7d90ede1b4912179a6a4ed938893eeabdc6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f2274cc76417af1755e70386cc0136f53aa1e706e",
    "status": "partial",
-   "pendingBlocks": 59,
-   "overlay_sha256": "bb04efd457c1daeb9557810f534cec2cd1b64793d444abfd26e067157e95db89",
-   "mdx_checked_sha256": "bb04efd457c1daeb9557810f534cec2cd1b64793d444abfd26e067157e95db89"
+   "pendingBlocks": 6,
+   "overlay_sha256": "87e74198d9cb0f87e1a2ddf4c75e82fbce284a51db044fe6d153c0679c7364a0",
+   "mdx_checked_sha256": "87e74198d9cb0f87e1a2ddf4c75e82fbce284a51db044fe6d153c0679c7364a0"
   },
   "hardware/lte-products/sxtsq-embedded-lte4-global.md": {
    "section": "hardware",
    "source": "hardware/lte-products/sxtsq-embedded-lte4-global.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/lte-products/sxtsq-embedded-lte4-global.md",
    "source_sha256": "60f956601800fbd5132bf3fa812d701e04660417d0eb1490cb9ff1194d5e0998",
-   "source_blocks": "a55641623a2d13caaf8ac9ac2fcb70a3b9c3b664ebaf70c91dc01f34f8d5be6f88f96ee6e9d31bc503e15c2437f210b4cbd719a398f34551204cbd2ed88ef662d637dc50b2362313825ef8a99aa3f84f3c85dfaddcbbfc3ff68118f8f202ab4cbdbebc5b40169641ce00e28c3ea8fe7722398ec1572fcca58f4b6d69368cd0662961e0c2adbf4ccde6e890802a83c95fbb8c430ec0e9113166069a8fc9f87d445baffd0935ef03866cb686919eb77762b9290be843b1255a"
+   "source_blocks": "a55641623a2d13caaf8ac9ac2fcb70a3b9c3b664ebaf70c91dc01f34f8d5be6f88f96ee6e9d31bc503e15c2437f210b4cbd719a398f34551204cbd2ed88ef662d637dc50b2362313825ef8a99aa3f84f3c85dfaddcbbfc3ff68118f8f202ab4cbdbebc5b40169641ce00e28c3ea8fe7722398ec1572fcca58f4b6d69368cd0662961e0c2adbf4ccde6e890802a83c95fbb8c430ec0e9113166069a8fc9f87d445baffd0935ef03866cb686919eb77762b9290be843b1255a",
+   "status": "partial",
+   "pendingBlocks": 3,
+   "overlay_sha256": "1cc7f7d7c67586167dc1b0b3dc9046ddd6fb3c7ffad2d1136fdb31c7876e84f9",
+   "mdx_checked_sha256": "1cc7f7d7c67586167dc1b0b3dc9046ddd6fb3c7ffad2d1136fdb31c7876e84f9"
   },
   "hardware/lte-products/sxtsq-embedded-lte4.md": {
    "section": "hardware",
    "source": "hardware/lte-products/sxtsq-embedded-lte4.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/lte-products/sxtsq-embedded-lte4.md",
    "source_sha256": "1e48c02b68de4cc225043e291c2399cc3d77d4a2ac64dcfdcc9113ad666926c0",
-   "source_blocks": "c73d1f3f7cc8b6b9808ea8212fcb70a309f47d90ebaf70c91dc01f34f8d5be6f88f96ee6e9d31bc503e15c2437f210b4cbd719a398f34551204cbd2ed88ef662d637dc50b2362313825ef8a99aa3f84f3c85dfaddcbbfc3ff68118f8f202ab4cbdbebc5bcf9081bcce00e28c3ea8fe7722398ec1572fcca58f4b6d69368cd0662961e0c2adbf4ccde6e890802a83c95fbb8c430ec0e9113166069a8fc9f87d445baffd0935ef03866cb686919eb77762b9290be843b1255a"
+   "source_blocks": "c73d1f3f7cc8b6b9808ea8212fcb70a309f47d90ebaf70c91dc01f34f8d5be6f88f96ee6e9d31bc503e15c2437f210b4cbd719a398f34551204cbd2ed88ef662d637dc50b2362313825ef8a99aa3f84f3c85dfaddcbbfc3ff68118f8f202ab4cbdbebc5bcf9081bcce00e28c3ea8fe7722398ec1572fcca58f4b6d69368cd0662961e0c2adbf4ccde6e890802a83c95fbb8c430ec0e9113166069a8fc9f87d445baffd0935ef03866cb686919eb77762b9290be843b1255a",
+   "status": "partial",
+   "pendingBlocks": 2,
+   "overlay_sha256": "39ed1dceac2576e71c0350fa37c18a482c6844f60d76950f0fc1283eba73beb2",
+   "mdx_checked_sha256": "39ed1dceac2576e71c0350fa37c18a482c6844f60d76950f0fc1283eba73beb2"
   },
   "hardware/lte-products/wap-ac-kit-series.md": {
    "section": "hardware",
    "source": "hardware/lte-products/wap-ac-kit-series.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/lte-products/wap-ac-kit-series.md",
    "source_sha256": "647fdf6d181e95ecb38e5054441583bedc71397562bb7f818d34cbee699b7ad8",
-   "source_blocks": "1ab67b377997099ea79f82060934c5842fcb70a38581a65a014e2430ebaf70c94635067af8d5be6f88f96ee6e9d31bc5c54ffd2dce00e28cace61a768809bdd10a005347f2cd24ceb2362313af3913b02fa772f28c16af64964eb252ecf3bef52447cead4491a7755fbacd759cc2b1a143179350c7aafe864627ca340061681b7c176e89f03495ae948490e0a46eede604e0117a1d885ae2fab1ba8d998b1c7052743f8f3bca3201218f1efaf51b37baac804b1369bd5bacd872bee62a83c95f3fc2791d37f210b410dd5a6b5baffd0997f0f9bc1c7e86e9b9290be886d55ac2e6204a2b8744053a3fffbecc8a7e09aa0437370083d2e2226bf035208d5958c2770cff6dcc0fbdca6603dc014feeb1f71d6ea630bc45944d18fdc0d2bf4cab736a4ed938893eeabdf542c7a26997b9dbc6ecff3ae44a78768c4d6babde426ab6db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11ff37e98d2ef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f7eaebda42274cc76417af175bbfbeb19c0136f53076f6da907343efe80278a34bd7e800f21a25d29f587d30b"
+   "source_blocks": "1ab67b377997099ea79f82060934c5842fcb70a38581a65a014e2430ebaf70c94635067af8d5be6f88f96ee6e9d31bc5c54ffd2dce00e28cace61a768809bdd10a005347f2cd24ceb2362313af3913b02fa772f28c16af64964eb252ecf3bef52447cead4491a7755fbacd759cc2b1a143179350c7aafe864627ca340061681b7c176e89f03495ae948490e0a46eede604e0117a1d885ae2fab1ba8d998b1c7052743f8f3bca3201218f1efaf51b37baac804b1369bd5bacd872bee62a83c95f3fc2791d37f210b410dd5a6b5baffd0997f0f9bc1c7e86e9b9290be886d55ac2e6204a2b8744053a3fffbecc8a7e09aa0437370083d2e2226bf035208d5958c2770cff6dcc0fbdca6603dc014feeb1f71d6ea630bc45944d18fdc0d2bf4cab736a4ed938893eeabdf542c7a26997b9dbc6ecff3ae44a78768c4d6babde426ab6db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11ff37e98d2ef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f7eaebda42274cc76417af175bbfbeb19c0136f53076f6da907343efe80278a34bd7e800f21a25d29f587d30b",
+   "status": "partial",
+   "pendingBlocks": 5,
+   "overlay_sha256": "09a4937fccf62b260215cf719cd9011249014bf56f2b560588024aa25229dc36",
+   "mdx_checked_sha256": "09a4937fccf62b260215cf719cd9011249014bf56f2b560588024aa25229dc36"
   },
   "hardware/lte-products/wap-ax-lte7-kit.md": {
    "section": "hardware",
    "source": "hardware/lte-products/wap-ax-lte7-kit.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/lte-products/wap-ax-lte7-kit.md",
    "source_sha256": "b52512ee5536037a08e07f2e767366586b68d7a8958a99ce6a8d1e0c0cf7609f",
-   "source_blocks": "2a2b1db4cd1202d766265f1c2fcb70a3be7cc9b1ebaf70c90f7b2499b23623132931a218013878c94f066c923ad131429f03ca4c8c16af64964eb252b7904a3219745bb86a8235d6ce54b46183c166b2aab47432cb0b6c3dd010790e67cc075ce7b81b0e05e14d0f3b6e74187e1648e10401daa4921fd8187714b91b56ef91bf81c74ba813033936c089aec38450f0b2e676d974ec4a71e0f314f15d6dbcb2c68eaf2eff417ba4b75656911150e41a3544d90c0f11127fa47c429db29c4b8dd0d5eb43b98beeae752116eb6954fc51fba45e92e171a0d2862e83549aebb54fbfbeb01efd651e332c82e1eb47a67e3ba521855046764ebc4693703b3e788bd2ab1d885ae26a21e0693ff5383a37f210b4e7a0271987bed9f761d2cce607593f7ed872bee62a83c95f91d2693f53942b5e6f365165063a05b05b1666570bd546ad"
+   "source_blocks": "2a2b1db4cd1202d766265f1c2fcb70a3be7cc9b1ebaf70c90f7b2499b23623132931a218013878c94f066c923ad131429f03ca4c8c16af64964eb252b7904a3219745bb86a8235d6ce54b46183c166b2aab47432cb0b6c3dd010790e67cc075ce7b81b0e05e14d0f3b6e74187e1648e10401daa4921fd8187714b91b56ef91bf81c74ba813033936c089aec38450f0b2e676d974ec4a71e0f314f15d6dbcb2c68eaf2eff417ba4b75656911150e41a3544d90c0f11127fa47c429db29c4b8dd0d5eb43b98beeae752116eb6954fc51fba45e92e171a0d2862e83549aebb54fbfbeb01efd651e332c82e1eb47a67e3ba521855046764ebc4693703b3e788bd2ab1d885ae26a21e0693ff5383a37f210b4e7a0271987bed9f761d2cce607593f7ed872bee62a83c95f91d2693f53942b5e6f365165063a05b05b1666570bd546ad",
+   "status": "partial",
+   "pendingBlocks": 2,
+   "overlay_sha256": "975984237f63216f236949c9773ddfbf4ff486b7f3ef0db9a5775ef0330355c4",
+   "mdx_checked_sha256": "975984237f63216f236949c9773ddfbf4ff486b7f3ef0db9a5775ef0330355c4"
   },
   "hardware/lte-products/wap-kit-series.md": {
    "section": "hardware",
    "source": "hardware/lte-products/wap-kit-series.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/lte-products/wap-kit-series.md",
    "source_sha256": "45b7d4371f316be1d9cc58136457f0ad0d38944f9d68d531ea23af1999b9725c",
-   "source_blocks": "bdd7ea6c9844d09ca79f820614b77ffd2fcb70a36a042673cbce0b2cebaf70c9ae242c8ef8d5be6f88f96ee6e9d31bc503e15c24ce00e28ca9793f5a9e527e751a7ec0f9d15ec2d23fd72325f4a7cc6bb2362313e9baa80f2fa772f28c16af642305937064030d76ecf3bef52447cead3cb97db55fbacd759cc2b1a143179350c7aafe86c4fc70b50061681b7c176e89f03495ae948490e0a46eede604e0117a1d885ae298f338bd998b1c70e59b317fd872bee62a83c95fdfb2206337f210b435558627b9290be843b1255ae6204a2b8744053a61c1c25a8a7e09aa04373700bcc8568a8d5958c20264195dc88c8814dfd26e3ec6faaa826603dc014feeb1f7bc45944d18fdc0d211e3d394ea45b172312a91f06ce0190a9e5a6737c6ecff3ae44a78768c4d6bab257386c2db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11f203fea2eef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5fef9bd27e2274cc76417af175bbfbeb19c0136f5347f2fa8c83c61d35679cd8f9bd7e800f"
+   "source_blocks": "bdd7ea6c9844d09ca79f820614b77ffd2fcb70a36a042673cbce0b2cebaf70c9ae242c8ef8d5be6f88f96ee6e9d31bc503e15c24ce00e28ca9793f5a9e527e751a7ec0f9d15ec2d23fd72325f4a7cc6bb2362313e9baa80f2fa772f28c16af642305937064030d76ecf3bef52447cead3cb97db55fbacd759cc2b1a143179350c7aafe86c4fc70b50061681b7c176e89f03495ae948490e0a46eede604e0117a1d885ae298f338bd998b1c70e59b317fd872bee62a83c95fdfb2206337f210b435558627b9290be843b1255ae6204a2b8744053a61c1c25a8a7e09aa04373700bcc8568a8d5958c20264195dc88c8814dfd26e3ec6faaa826603dc014feeb1f7bc45944d18fdc0d211e3d394ea45b172312a91f06ce0190a9e5a6737c6ecff3ae44a78768c4d6bab257386c2db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11f203fea2eef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5fef9bd27e2274cc76417af175bbfbeb19c0136f5347f2fa8c83c61d35679cd8f9bd7e800f",
+   "status": "partial",
+   "pendingBlocks": 5,
+   "overlay_sha256": "18d3c7e500922316fc66b9b89ed62fb96189b58226ed8a5ca37106fa51d99d6a",
+   "mdx_checked_sha256": "18d3c7e500922316fc66b9b89ed62fb96189b58226ed8a5ca37106fa51d99d6a"
   },
   "hardware/lte-products/wap-lte-kit-2024.md": {
    "section": "hardware",
    "source": "hardware/lte-products/wap-lte-kit-2024.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/lte-products/wap-lte-kit-2024.md",
    "source_sha256": "76e53f0b015ab8aa86d5dd539bc4898e15f57a8cea0eaff339ec0ff810c01cce",
-   "source_blocks": "6819f2f08fdaf1822fcb70a3466d565c2c6d8e29ebaf70c9c9a62c83f8d5be6f88f96ee6e9d31bc503e15c24b2362313755e0059b2279329ebb98e082fa772f28c16af6423059370467d2f9179305badecf3bef52447cead3cb97db55fbacd759cc2b1a143179350c7aafe864627ca340061681b7c176e89f03495ae948490e0a46eede604e0117ace00e28cace61a7605173e7e0a005347eb6065351d885ae23769260037f210b435558627d872bee62a83c95f72c2d493b9290be843b1255a5baffd0935ef03864a8fc9718a7e09aa"
+   "source_blocks": "6819f2f08fdaf1822fcb70a3466d565c2c6d8e29ebaf70c9c9a62c83f8d5be6f88f96ee6e9d31bc503e15c24b2362313755e0059b2279329ebb98e082fa772f28c16af6423059370467d2f9179305badecf3bef52447cead3cb97db55fbacd759cc2b1a143179350c7aafe864627ca340061681b7c176e89f03495ae948490e0a46eede604e0117ace00e28cace61a7605173e7e0a005347eb6065351d885ae23769260037f210b435558627d872bee62a83c95f72c2d493b9290be843b1255a5baffd0935ef03864a8fc9718a7e09aa",
+   "status": "partial",
+   "pendingBlocks": 1,
+   "overlay_sha256": "91cadd7509730919c271c26faa6303f346120ccf28c5d902e238f407d39ddccf",
+   "mdx_checked_sha256": "91cadd7509730919c271c26faa6303f346120ccf28c5d902e238f407d39ddccf"
   },
   "hardware/lte-products/wap-r-ac.md": {
    "section": "hardware",
    "source": "hardware/lte-products/wap-r-ac.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/lte-products/wap-r-ac.md",
    "source_sha256": "5c7d68843cab4a6d0963677be2b031b447b26925c4af2c01843d5b0cc0a610e7",
-   "source_blocks": "bc592f07b984fb90a77c2cba2fcb70a3f275323b2c6d8e29ebaf70c94a58a77937f210b4c144676bd872bee62a83c95fdfb220635baffd0935ef0386fb4a746fb9290be8ea54e4768a7e09aa04373700fc77fa616bf035208d5958c207d5464f68257d374feeb1f70e7de5ed893ca0ae4912179a6a4ed938893eeabdd4748dc9c6ecff3ae44a78768c4d6babfe4a4fc1db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11ff37e98d2ef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f7bf86a792274cc76417af175bbfbeb19c0136f5388b4047106c84a2b83b959e00012912ef632daf021a25d29f587d30b"
+   "source_blocks": "bc592f07b984fb90a77c2cba2fcb70a3f275323b2c6d8e29ebaf70c94a58a77937f210b4c144676bd872bee62a83c95fdfb220635baffd0935ef0386fb4a746fb9290be8ea54e4768a7e09aa04373700fc77fa616bf035208d5958c207d5464f68257d374feeb1f70e7de5ed893ca0ae4912179a6a4ed938893eeabdd4748dc9c6ecff3ae44a78768c4d6babfe4a4fc1db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11ff37e98d2ef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f7bf86a792274cc76417af175bbfbeb19c0136f5388b4047106c84a2b83b959e00012912ef632daf021a25d29f587d30b",
+   "status": "partial",
+   "pendingBlocks": 5,
+   "overlay_sha256": "ffc3068b6e4d8670acd278ce4339dac327c09a0cd7392a3fbfbdf9b70cfb100c",
+   "mdx_checked_sha256": "ffc3068b6e4d8670acd278ce4339dac327c09a0cd7392a3fbfbdf9b70cfb100c"
   },
   "hardware/lte-products/wap-r.md": {
    "section": "hardware",
    "source": "hardware/lte-products/wap-r.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/lte-products/wap-r.md",
    "source_sha256": "7f3b7362548571a80e33d0132172b61e2c2cc8a57d7e3742865771cebe83219a",
-   "source_blocks": "60541033debec2329235558b2fcb70a3f275323b2c6d8e29ebaf70c9dcd19b51f8d5be6f88f96ee6e9d31bc503e15c24b2362313755e0059b2279329ebb98e082fa772f28c16af6423059370467d2f9179305badecf3bef52447cead3cb97db55fbacd759cc2b1a143179350c7aafe864627ca340061681b7c176e89f03495ae948490e0a46eede604e0117ace00e28cace61a7622b9e32d0a005347f2cd24ce1d885ae23769260037f210b435558627d872bee62a83c95fdfb22063b9290be843b1255a5baffd0935ef03864a8fc9718a7e09aa"
+   "source_blocks": "60541033debec2329235558b2fcb70a3f275323b2c6d8e29ebaf70c9dcd19b51f8d5be6f88f96ee6e9d31bc503e15c24b2362313755e0059b2279329ebb98e082fa772f28c16af6423059370467d2f9179305badecf3bef52447cead3cb97db55fbacd759cc2b1a143179350c7aafe864627ca340061681b7c176e89f03495ae948490e0a46eede604e0117ace00e28cace61a7622b9e32d0a005347f2cd24ce1d885ae23769260037f210b435558627d872bee62a83c95fdfb22063b9290be843b1255a5baffd0935ef03864a8fc9718a7e09aa",
+   "status": "partial",
+   "pendingBlocks": 1,
+   "overlay_sha256": "e617d1187b6149a4f69b74e0e199f17c8de0c49084b6bcb3c7de6692495bf9cd",
+   "mdx_checked_sha256": "e617d1187b6149a4f69b74e0e199f17c8de0c49084b6bcb3c7de6692495bf9cd"
   },
   "hardware/quick-guides/quick-guide-5ghz-routerboard-ax-series.md": {
    "section": "hardware",
@@ -58400,77 +58432,121 @@
    "source": "hardware/routerboard/l11ug-5haxd.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/routerboard/l11ug-5haxd.md",
    "source_sha256": "672f30eb8be12edb748de1e8d5aefd11bdc9f72fb2f42ea7b65ad842c4de56fc",
-   "source_blocks": "fa5a83fdd4948abb79a68728a0ab2d692fcb70a346b135b32cff108eebaf70c92968fe18a8b5bc81ce00e28c165d06c1e9fe466188f57bbd3b234e1b1d885ae27038428abdbebc5b9715e536d6a1ee01b2362313a9582f9e37f210b4682e3012e6e890802a83c95ff2ec4af55baffd0997f0f9bc1508eed3a66af6ede4c88447e42f7d4c1d87845fe4c63f7eb9290be843b1255a"
+   "source_blocks": "fa5a83fdd4948abb79a68728a0ab2d692fcb70a346b135b32cff108eebaf70c92968fe18a8b5bc81ce00e28c165d06c1e9fe466188f57bbd3b234e1b1d885ae27038428abdbebc5b9715e536d6a1ee01b2362313a9582f9e37f210b4682e3012e6e890802a83c95ff2ec4af55baffd0997f0f9bc1508eed3a66af6ede4c88447e42f7d4c1d87845fe4c63f7eb9290be843b1255a",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "58e7412c6fc724a5f36e267a6f15b675303d601c3cbd94f0907419bade234de0",
+   "mdx_checked_sha256": "58e7412c6fc724a5f36e267a6f15b675303d601c3cbd94f0907419bade234de0"
   },
   "hardware/routerboard/l23ugsr-5haxd2haxd.md": {
    "section": "hardware",
    "source": "hardware/routerboard/l23ugsr-5haxd2haxd.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/routerboard/l23ugsr-5haxd2haxd.md",
    "source_sha256": "50703b9f47b9e76bb364274b2496040be1dad07ba04fac608fd86bf5939555b0",
-   "source_blocks": "b8ab3f2da674062b199681b92fcb70a346b135b32cff108eebaf70c92968fe184fab78cfce00e28c165d06c182aac41e88f57bbd3b234e1b1d885ae227504257bdbebc5b711842ff7a159db9b23623130a5769e537f210b4682e3012e6e890802a83c95ff2ec4af55baffd0997f0f9bc1508eed3a66af6ed57bfd1d4e42f7d4c1d87845fe4c63f7eb9290be843b1255a"
+   "source_blocks": "b8ab3f2da674062b199681b92fcb70a346b135b32cff108eebaf70c92968fe184fab78cfce00e28c165d06c182aac41e88f57bbd3b234e1b1d885ae227504257bdbebc5b711842ff7a159db9b23623130a5769e537f210b4682e3012e6e890802a83c95ff2ec4af55baffd0997f0f9bc1508eed3a66af6ed57bfd1d4e42f7d4c1d87845fe4c63f7eb9290be843b1255a",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "67f8482a263ef9909d18eda74d1a3e5f8643028ba46a6bb11042c3092ff17d3a",
+   "mdx_checked_sha256": "67f8482a263ef9909d18eda74d1a3e5f8643028ba46a6bb11042c3092ff17d3a"
   },
   "hardware/routerboard/rb450gx4.md": {
    "section": "hardware",
    "source": "hardware/routerboard/rb450gx4.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/routerboard/rb450gx4.md",
    "source_sha256": "1cc2a45c98bc02b3639f221bba576d12284fe4a4392d8b83c0f08875e6325b79",
-   "source_blocks": "eab60eaa6f47d9580c99fada2fcb70a3acf0e3d9e913abdbc43ba5d506cda2afce00e28c165d06c16fe1d78558a717db57fb46891d885ae2eeedec7ebdbebc5b5af5bd5bfd866e17e6e8908034a1c88ceaff5afbb9290be843b1255a90f1e441043737008d5958c2bcc8568afa7c0e40df9871444feeb1f74dfbb327433c76d2ea45b172312a91f0c6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410bbfbeb19c0136f536973739b"
+   "source_blocks": "eab60eaa6f47d9580c99fada2fcb70a3acf0e3d9e913abdbc43ba5d506cda2afce00e28c165d06c16fe1d78558a717db57fb46891d885ae2eeedec7ebdbebc5b5af5bd5bfd866e17e6e8908034a1c88ceaff5afbb9290be843b1255a90f1e441043737008d5958c2bcc8568afa7c0e40df9871444feeb1f74dfbb327433c76d2ea45b172312a91f0c6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410bbfbeb19c0136f536973739b",
+   "status": "partial",
+   "pendingBlocks": 4,
+   "overlay_sha256": "d351f26ef2887da224e705219ef0bdf7685fdf6046ebd6c4ccd82bef0c707c23",
+   "mdx_checked_sha256": "d351f26ef2887da224e705219ef0bdf7685fdf6046ebd6c4ccd82bef0c707c23"
   },
   "hardware/routerboard/rb911-series.md": {
    "section": "hardware",
    "source": "hardware/routerboard/rb911-series.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/routerboard/rb911-series.md",
    "source_sha256": "2517deff83d5f46af7f298ed9b7a8723bcaeb6957811ccc450f82a43d6188a94",
-   "source_blocks": "35c1d79f894413e02fcb70a312061585e913abdbd5be74fc507180991421c3439bbb955894a5f1c4ce00e28c5cd88d263a39da1d0a005347d0b2c8e958a717dbfff736971d885ae22f088122e6e890802a83c95f466ee55ff8d5be6f88f96ee672a25b00b9290be843b1255a90f1e441043737007629c6b58d5958c2bcc8568a0264195d8d2a1b324feeb1f72e53dab2433c76d2ea45b172312a91f0cae4fbde5fbeaf9cc6ecff3ae44a78768c4d6bab3235037cdb6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11f4ee0c38def08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f7eaebda42274cc76417af175bbfbeb19c0136f5347f2fa8c06c84a2bd764d1210012912ef632daf021a25d29f587d30bdd8b435e"
+   "source_blocks": "35c1d79f894413e02fcb70a312061585e913abdbd5be74fc507180991421c3439bbb955894a5f1c4ce00e28c5cd88d263a39da1d0a005347d0b2c8e958a717dbfff736971d885ae22f088122e6e890802a83c95f466ee55ff8d5be6f88f96ee672a25b00b9290be843b1255a90f1e441043737007629c6b58d5958c2bcc8568a0264195d8d2a1b324feeb1f72e53dab2433c76d2ea45b172312a91f0cae4fbde5fbeaf9cc6ecff3ae44a78768c4d6bab3235037cdb6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11f4ee0c38def08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f7eaebda42274cc76417af175bbfbeb19c0136f5347f2fa8c06c84a2bd764d1210012912ef632daf021a25d29f587d30bdd8b435e",
+   "status": "partial",
+   "pendingBlocks": 4,
+   "overlay_sha256": "0ab7ced757fc57c811fa08a5d2d7e9d1ac380e287fc3c12de32faba2bd1bda28",
+   "mdx_checked_sha256": "0ab7ced757fc57c811fa08a5d2d7e9d1ac380e287fc3c12de32faba2bd1bda28"
   },
   "hardware/routerboard/rb912uag-series.md": {
    "section": "hardware",
    "source": "hardware/routerboard/rb912uag-series.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/routerboard/rb912uag-series.md",
    "source_sha256": "2c01b614820581e6ebb89bb408625171066b004ca1101158f058f9f8f5688942",
-   "source_blocks": "c05f9b4df137b9f72fcb70a3d9393ef5b23623131e56c13a911caca9cfb9c68ce94145c73585dcf7ce00e28c5cd88d269b9cbd1437f210b4e3a268121d885ae2ca6acbe4e6e890802a83c95fb3355a9ab9290be843b1255a90f1e44104373700b533a423bcc8568a0264195d6a410154cd6892ad4feeb1f7519be0e5433c76d2ea45b172312a91f0cae4fbde5fbeaf9c1385559a29219276e44a78768c4d6bab481f6400db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11ff37e98d2ef08a7ff578db7b9e8d360c203dc60bdc27711cc4e7dc410fdf2f916daa98f5f8d145fb02274cc76417af175bbfbeb19c0136f5347f2fa8cbb326abe06c84a2b7d6a79df0012912ef76fd4a5"
+   "source_blocks": "c05f9b4df137b9f72fcb70a3d9393ef5b23623131e56c13a911caca9cfb9c68ce94145c73585dcf7ce00e28c5cd88d269b9cbd1437f210b4e3a268121d885ae2ca6acbe4e6e890802a83c95fb3355a9ab9290be843b1255a90f1e44104373700b533a423bcc8568a0264195d6a410154cd6892ad4feeb1f7519be0e5433c76d2ea45b172312a91f0cae4fbde5fbeaf9c1385559a29219276e44a78768c4d6bab481f6400db6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11ff37e98d2ef08a7ff578db7b9e8d360c203dc60bdc27711cc4e7dc410fdf2f916daa98f5f8d145fb02274cc76417af175bbfbeb19c0136f5347f2fa8cbb326abe06c84a2b7d6a79df0012912ef76fd4a5",
+   "status": "partial",
+   "pendingBlocks": 4,
+   "overlay_sha256": "88d402cd75644472940065d7e459bf7aa4cad94a3a5f2c0761cd613fefbe106a",
+   "mdx_checked_sha256": "88d402cd75644472940065d7e459bf7aa4cad94a3a5f2c0761cd613fefbe106a"
   },
   "hardware/routerboard/rb922uags-5hpacd.md": {
    "section": "hardware",
    "source": "hardware/routerboard/rb922uags-5hpacd.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/routerboard/rb922uags-5hpacd.md",
    "source_sha256": "032ecf706a8f0b4b8fd2b0b2346b583000e8f36fc5ca528782375369417331b7",
-   "source_blocks": "ef24fef2a07284aaa7b5bc122fcb70a39df365c12c6d8e29e913abdb11ba1cc3ce00e28cace61a7659fff21337f210b4e52b0be01d885ae26c210e99bdbebc5bb83de6e2f5948a49e6e890802a83c95ff2ec4af5998b1c7038a9393db9290be843b1255a90f1e4410437370048a2095b8d5958c2612f4bb5e9efd3e0a7450843ac75f7b04feeb1f7954222534912179a6a4ed938893eeabd95106355c6ecff3ae44a78768c4d6babf505fd6ddb6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11ff89fda54ef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5fb1e16d202274cc76417af175bbfbeb19c0136f538d4466b806c84a2bd37f2d630012912ef632daf0"
+   "source_blocks": "ef24fef2a07284aaa7b5bc122fcb70a39df365c12c6d8e29e913abdb11ba1cc3ce00e28cace61a7659fff21337f210b4e52b0be01d885ae26c210e99bdbebc5bb83de6e2f5948a49e6e890802a83c95ff2ec4af5998b1c7038a9393db9290be843b1255a90f1e4410437370048a2095b8d5958c2612f4bb5e9efd3e0a7450843ac75f7b04feeb1f7954222534912179a6a4ed938893eeabd95106355c6ecff3ae44a78768c4d6babf505fd6ddb6e37c14568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11ff89fda54ef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5fb1e16d202274cc76417af175bbfbeb19c0136f538d4466b806c84a2bd37f2d630012912ef632daf0",
+   "status": "partial",
+   "pendingBlocks": 9,
+   "overlay_sha256": "836df01c98aa06b66cb6c572235707be5c1b698abe1edf2a7d9c4a3153d913e5",
+   "mdx_checked_sha256": "836df01c98aa06b66cb6c572235707be5c1b698abe1edf2a7d9c4a3153d913e5"
   },
   "hardware/routerboard/rbm11g.md": {
    "section": "hardware",
    "source": "hardware/routerboard/rbm11g.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/routerboard/rbm11g.md",
    "source_sha256": "d1aa315beb2837e05c0f4d3d37329d78d8d9eb952ad474d958eed77a87533f4c",
-   "source_blocks": "762092523a7dbebfb86cfbf82fcb70a39df365c1e913abdb3573daa0b23623132d4c0b59899e589283d13c88dfa53803bff69d96ce00e28c5cd88d26fb29b3cf58a717db53ad7f861d885ae296e4748abdbebc5b68cb126d0f5b2ed1e6e890802a83c95fc0f9830fb9290be843b1255af8d5be6ff902e1bcdb6c093b88f96ee690f1e441043737006bf035208d5958c207d5464fb2dda8004feeb1f7907d08344912179a6a4ed938893eeabdc6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410bbfbeb19d179a8dd5645d3d1"
+   "source_blocks": "762092523a7dbebfb86cfbf82fcb70a39df365c1e913abdb3573daa0b23623132d4c0b59899e589283d13c88dfa53803bff69d96ce00e28c5cd88d26fb29b3cf58a717db53ad7f861d885ae296e4748abdbebc5b68cb126d0f5b2ed1e6e890802a83c95fc0f9830fb9290be843b1255af8d5be6ff902e1bcdb6c093b88f96ee690f1e441043737006bf035208d5958c207d5464fb2dda8004feeb1f7907d08344912179a6a4ed938893eeabdc6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410bbfbeb19d179a8dd5645d3d1",
+   "status": "partial",
+   "pendingBlocks": 5,
+   "overlay_sha256": "857640852336f2ec271a81398ee791c82bf86bd5e171d8a89c27aadd746758d0",
+   "mdx_checked_sha256": "857640852336f2ec271a81398ee791c82bf86bd5e171d8a89c27aadd746758d0"
   },
   "hardware/routerboard/rbm33g.md": {
    "section": "hardware",
    "source": "hardware/routerboard/rbm33g.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/routerboard/rbm33g.md",
    "source_sha256": "61e7b019fa8e3f8d3f64521ecd115667a9959fd6b3970048e2f95efa58a666e1",
-   "source_blocks": "0c4024b69f3a49f716aca0bf2fcb70a39df365c1e913abdb98a638b85071809940bfecd39c4f99f2b236231375095446bb18334ace00e28c5cd88d26a51bae540a005347ff1fac0658a717db5b0dc8301d885ae209e9b018bdbebc5b8c7bd18e569f0cb170f0ca94c97f844a556872e06cb62da3a5ed7f4f2789feb33e9a5f7ddfa53803e8d7ef48cee20d7459165e3708bbaa4fa74d95ad5ea94f5ca82485774ebfe1703b61646a9a96b524c59f0149f2c7d129e6e890802a83c95fc0f9830f5baffd0935ef0386466c7c3fb9290be843b1255af8d5be6f88f96ee6e9d31bc5acd79c7990f1e441043737006bf035208d5958c207d5464f16ec62574feeb1f74dfbb3274912179a6a4ed938893eeabdc6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410bbfbeb19c0136f535645d3d1"
+   "source_blocks": "0c4024b69f3a49f716aca0bf2fcb70a39df365c1e913abdb98a638b85071809940bfecd39c4f99f2b236231375095446bb18334ace00e28c5cd88d26a51bae540a005347ff1fac0658a717db5b0dc8301d885ae209e9b018bdbebc5b8c7bd18e569f0cb170f0ca94c97f844a556872e06cb62da3a5ed7f4f2789feb33e9a5f7ddfa53803e8d7ef48cee20d7459165e3708bbaa4fa74d95ad5ea94f5ca82485774ebfe1703b61646a9a96b524c59f0149f2c7d129e6e890802a83c95fc0f9830f5baffd0935ef0386466c7c3fb9290be843b1255af8d5be6f88f96ee6e9d31bc5acd79c7990f1e441043737006bf035208d5958c207d5464f16ec62574feeb1f74dfbb3274912179a6a4ed938893eeabdc6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410bbfbeb19c0136f535645d3d1",
+   "status": "partial",
+   "pendingBlocks": 50,
+   "overlay_sha256": "6e5f2648c726402ab0467d84e9a4b20bf29ab8ff4ac5b8979e7ae6049f19c96b",
+   "mdx_checked_sha256": "6e5f2648c726402ab0467d84e9a4b20bf29ab8ff4ac5b8979e7ae6049f19c96b"
   },
   "hardware/routerboard/routerboard.md": {
    "section": "hardware",
    "source": "hardware/routerboard/routerboard.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/routerboard/routerboard.md",
    "source_sha256": "78f8c3e16c95e6797f0509f8a240c58ba4818295427388c81d195bcbaeec26a8",
-   "source_blocks": "050926c814e3077d"
+   "source_blocks": "050926c814e3077d",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "d01ecccf9494ddc53e7f3c9c1cf0cf48997dd9a2cb9e1f1a9682eb3c999668fc",
+   "mdx_checked_sha256": "d01ecccf9494ddc53e7f3c9c1cf0cf48997dd9a2cb9e1f1a9682eb3c999668fc"
   },
   "hardware/switches/crs-series.md": {
    "section": "hardware",
    "source": "hardware/switches/crs-series.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/switches/crs-series.md",
    "source_sha256": "91dc44b8d001851d4184c2d7b9ab5ffcfd53467213bca24b32638f5c92ee13bc",
-   "source_blocks": "d4a54d38fd9916061dfbd318e913abdb3f154ba0ce00e28cb098780ed76c8d051d885ae2c98a9f1537f210b4defb9fb2b0287685bc0dfc47e6e890802a83c95fec7477a153942b5eb9290be888c1dcf9e6204a2b8744053a79bd6de104373700635c6696bbfbeb19c0136f537f39fc27bcfc0533a6fdd7d1308e83742c5719447e774402ddd6b97b9fb82309eb77f6b0382ca8e35a2902ea2213c15954c327914d9a713ec4ebba2e6648c8b6edc281be82fe6a61534375537a2b03a5a2eca2ba7f62c53b4f0970cd86374deacf7af07161b0cbab300078d4ff28890cfac4fd1134853e1c"
+   "source_blocks": "d4a54d38fd9916061dfbd318e913abdb3f154ba0ce00e28cb098780ed76c8d051d885ae2c98a9f1537f210b4defb9fb2b0287685bc0dfc47e6e890802a83c95fec7477a153942b5eb9290be888c1dcf9e6204a2b8744053a79bd6de104373700635c6696bbfbeb19c0136f537f39fc27bcfc0533a6fdd7d1308e83742c5719447e774402ddd6b97b9fb82309eb77f6b0382ca8e35a2902ea2213c15954c327914d9a713ec4ebba2e6648c8b6edc281be82fe6a61534375537a2b03a5a2eca2ba7f62c53b4f0970cd86374deacf7af07161b0cbab300078d4ff28890cfac4fd1134853e1c",
+   "status": "partial",
+   "pendingBlocks": 40,
+   "overlay_sha256": "b7a1ce7d67657198a8561d31d0896c5c4565ede85f78a901a10346321fc9d37e",
+   "mdx_checked_sha256": "b7a1ce7d67657198a8561d31d0896c5c4565ede85f78a901a10346321fc9d37e"
   },
   "hardware/switches/crs106-1c-5s.md": {
    "section": "hardware",
    "source": "hardware/switches/crs106-1c-5s.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs-hardware/current/switches/crs106-1c-5s.md",
    "source_sha256": "eeb9e1fcfdaad802d1dfea148c118c2cfcea364754fc1b354c4853b7aa8aaa9a",
-   "source_blocks": "495473edceed9c9c61a57ef22fcb70a32f3aa5dcce00e28cdd50aafea72f22fcebaf70c997736cc7affaad5b37f210b460e1b8d9e6e890806197c0babdbebc5be7921399dba981a1b9290be82cfebe7fd10fb35282eb7fe290f1e441043737008d5958c2bcc8568afa7c0e40379c17c54feeb1f74dfbb327433c76d2ea45b172312a91f0c6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410bbfbeb19c0136f536973739b"
+   "source_blocks": "495473edceed9c9c61a57ef22fcb70a32f3aa5dcce00e28cdd50aafea72f22fcebaf70c997736cc7affaad5b37f210b460e1b8d9e6e890806197c0babdbebc5be7921399dba981a1b9290be82cfebe7fd10fb35282eb7fe290f1e441043737008d5958c2bcc8568afa7c0e40379c17c54feeb1f74dfbb327433c76d2ea45b172312a91f0c6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410bbfbeb19c0136f536973739b",
+   "status": "partial",
+   "pendingBlocks": 26,
+   "overlay_sha256": "309547d7f8ce643bb9f9e6d69a939065ef2339d69df58714119db1dbe1fe9047",
+   "mdx_checked_sha256": "309547d7f8ce643bb9f9e6d69a939065ef2339d69df58714119db1dbe1fe9047"
   },
   "hardware/switches/crs112-8g-4s-in.md": {
    "section": "hardware",
@@ -60083,5 +60159,5 @@
    "source_blocks": "0de17bbcd39dbf61cb3f91d52c6766fce2ff75aef8c95076c2da5e4338f80dc92523263fb781ef555cbc9b8c722c4d4ca65be6c03e536b98b1caa9bdda3bf031707344600ae44ecdfbb50b65dbb81d7fcf5b70cdb5544b251ab120d2"
   }
  },
- "generated_at": "2026-12-19T21:23:29+00:00"
+ "generated_at": "2026-12-19T21:52:58+00:00"
 }
