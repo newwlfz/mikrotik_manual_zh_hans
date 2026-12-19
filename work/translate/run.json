@@ -1,29 +1,24 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T02:49:39.662Z",
- "finished_at": "2026-12-19T03:16:16.349Z",
+ "started_at": "2026-12-19T03:18:39.291Z",
+ "finished_at": "2026-12-19T03:45:42.097Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 523,
- "translated_blocks": 311,
- "translated_titles": 3,
- "translated_sidebar_labels": 3,
+ "translated": 282,
+ "translated_blocks": 25,
+ "translated_titles": 4,
+ "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 311,
- "tm_reused": 212,
- "pages": 4,
+ "llm_translated": 25,
+ "tm_reused": 257,
+ "pages": 21,
  "block_errors": [
   {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+   "file": "docs/cli-reference/compare-versions.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "import CliCompare from '@site/src/components/CliCompare';"
   }
  ],
  "policy_bilingual": {},
@@ -149,18 +144,18 @@
   ]
  },
  "pending": {
-  "blocks": 27101,
-  "titles": 660,
+  "blocks": 27015,
+  "titles": 658,
   "labels": 3,
-  "descriptions": 354,
-  "pages": 797,
-  "units": 28118,
+  "descriptions": 352,
+  "pages": 782,
+  "units": 28028,
   "bySection": {
    "docs": {
-    "blocks": 13449,
-    "titles": 255,
+    "blocks": 13363,
+    "titles": 253,
     "sidebar_labels": 0,
-    "descriptions": 351
+    "descriptions": 349
    },
    "docs-7.25": {
     "blocks": 180,
@@ -210,120 +205,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/user-manager/user/group.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user-profile/activate-user-profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user-profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/controller/member.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/controller.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/peer/hint.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/peer.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "containers/apps/available-apps.md",
-    "blocks": 2,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -331,15 +214,7 @@
    {
     "section": "docs",
     "path": "containers/apps.md",
-    "blocks": 96,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/claire-homeassistant.md",
-    "blocks": 31,
+    "blocks": 85,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -347,7 +222,7 @@
    {
     "section": "docs",
     "path": "containers/user-guides/container-freeradius-server.md",
-    "blocks": 47,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -6581,9 +6456,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 164714,
-  "completion": 114022,
-  "calls": 92
+  "prompt": 28003,
+  "completion": 10284,
+  "calls": 21
  },
  "model": "deepseek-v4.1-flash",
  "error": null

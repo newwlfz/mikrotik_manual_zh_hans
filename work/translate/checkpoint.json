@@ -1,44 +1,61 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T024939Z-954c87",
- "started_at": "2026-12-19T02:49:39.662Z",
- "started_ms": 1797648579662,
+ "run_id": "20261219T031839Z-42d8d2",
+ "started_at": "2026-12-19T03:18:39.291Z",
+ "started_ms": 1797650319291,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797650079662,
- "deadline": "2026-12-19T03:14:39.662Z",
+ "deadline_ms": 1797651819291,
+ "deadline": "2026-12-19T03:43:39.291Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T03:13:39.662Z",
- "stopped_ms": 1797650019662,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-19T03:42:43.152Z",
+ "stopped_ms": 1797651763152,
+ "elapsed_ms": 1443861,
+ "headroom_ms": 56139,
  "cursor": {
-  "section": "docs-7.25",
-  "file_rel": "wireless/abgn/wireless-interface.md",
-  "page_index": 4
+  "section": "docs",
+  "file_rel": "containers/apps.md",
+  "page_index": 21
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md"
+  "docs/cli-reference/user-manager/user/group.md",
+  "docs/cli-reference/user-manager/user/monitor.md",
+  "docs/cli-reference/user-manager/user-profile/activate-user-profile.md",
+  "docs/cli-reference/user-manager.md",
+  "docs/cli-reference/user.md",
+  "docs/cli-reference/zerotier/controller/member.md",
+  "docs/cli-reference/user-manager/user.md",
+  "docs/cli-reference/zerotier/interface.md",
+  "docs/cli-reference/zerotier/peer/hint.md",
+  "docs/cli-reference/zerotier/peer.md",
+  "docs/cli-reference/user-manager/user-profile.md",
+  "docs/cli-reference/zerotier.md",
+  "docs/cli-reference/compare-versions.md",
+  "docs/cli-reference.md",
+  "docs/cli-reference/zerotier/controller.md",
+  "docs/containers/user-guides/claire-homeassistant.md",
+  "docs/containers/apps/available-apps.md",
+  "docs/containers/user-guides/container-freeradius-server.md",
+  "docs/containers/apps.md"
  ],
- "completed_pages": 4,
+ "completed_pages": 21,
  "pending": {
-  "blocks": 27101,
-  "titles": 660,
+  "blocks": 27015,
+  "titles": 658,
   "labels": 3,
-  "descriptions": 354,
-  "pages": 797,
-  "units": 28118,
+  "descriptions": 352,
+  "pages": 782,
+  "units": 28028,
   "bySection": {
    "docs": {
-    "blocks": 13449,
-    "titles": 255,
+    "blocks": 13363,
+    "titles": 253,
     "sidebar_labels": 0,
-    "descriptions": 351
+    "descriptions": 349
    },
    "docs-7.25": {
     "blocks": 180,
@@ -88,120 +105,8 @@
    },
    {
     "section": "docs",
-    "path": "cli-reference/user-manager/user/group.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user-profile/activate-user-profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user-profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/controller/member.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/controller.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/peer/hint.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier/peer.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/zerotier.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "containers/apps/available-apps.md",
-    "blocks": 2,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -209,15 +114,7 @@
    {
     "section": "docs",
     "path": "containers/apps.md",
-    "blocks": 96,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "containers/user-guides/claire-homeassistant.md",
-    "blocks": 31,
+    "blocks": 85,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -225,7 +122,7 @@
    {
     "section": "docs",
     "path": "containers/user-guides/container-freeradius-server.md",
-    "blocks": 47,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -6459,26 +6356,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1433,
-  "shard_entries": 35141,
-  "merged_entries": 34776
+  "shard_files": 1438,
+  "shard_entries": 35226,
+  "merged_entries": 34860
  },
  "counts": {
-  "translated": 523,
-  "llm_translated": 311,
-  "tm_reused": 212,
-  "titles": 3,
-  "labels": 3,
+  "translated": 282,
+  "llm_translated": 25,
+  "tm_reused": 257,
+  "titles": 4,
+  "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T022112Z-f016aa",
+  "run_id": "20261219T024939Z-954c87",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T02:21:12.127Z",
-  "finished_at": "2026-12-19T02:45:13.568Z",
+  "started_at": "2026-12-19T02:49:39.662Z",
+  "finished_at": "2026-12-19T03:13:39.662Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 239,
-  "tm_merged_entries": 34461
+  "translated": 523,
+  "tm_merged_entries": 34776
  }
 }
