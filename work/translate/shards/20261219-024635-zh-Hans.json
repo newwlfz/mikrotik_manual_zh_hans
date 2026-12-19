@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-19T02:46:35.290Z","entries":{"docs\u0000Routers(NAS) that can send requests to User Manager.":"可向 User Manager 发送请求的路由器（NAS）。","docs\u0000Sends a disconnect request for the session to the router. The router must accept it: `/radius/incoming/set accept=yes`.":"向路由器发送该会话的断开请求。路由器必须接受该请求：`/radius/incoming/set accept=yes`。"}}

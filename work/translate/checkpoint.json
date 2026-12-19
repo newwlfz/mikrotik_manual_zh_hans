@@ -1,62 +1,62 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T015224Z-1ef28c",
- "started_at": "2026-12-19T01:52:24.752Z",
- "started_ms": 1797645144752,
+ "run_id": "20261219T022112Z-f016aa",
+ "started_at": "2026-12-19T02:21:12.127Z",
+ "started_ms": 1797646872127,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797646644752,
- "deadline": "2026-12-19T02:17:24.752Z",
+ "deadline_ms": 1797648372127,
+ "deadline": "2026-12-19T02:46:12.127Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T02:16:31.545Z",
- "stopped_ms": 1797646591545,
- "elapsed_ms": 1446793,
- "headroom_ms": 53207,
+ "finished_at": "2026-12-19T02:45:13.568Z",
+ "stopped_ms": 1797648313568,
+ "elapsed_ms": 1441441,
+ "headroom_ms": 58559,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/tool/traffic-generator.md",
+  "file_rel": "cli-reference/user-manager/router.md",
   "page_index": 25
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/tool/traffic-generator/quick.md",
-  "docs/cli-reference/tool/traffic-generator/raw-packet-template.md",
-  "docs/cli-reference/tool/traffic-generator/port.md",
-  "docs/cli-reference/tool/traffic-generator/stats/latency-distribution.md",
-  "docs/cli-reference/tool/traffic-generator/stats/port.md",
-  "docs/cli-reference/tool/traffic-generator/stats/raw.md",
-  "docs/cli-reference/tool/traffic-generator/stats/stream.md",
+  "docs/cli-reference/user/ssh-keys.md",
+  "docs/cli-reference/user-manager/advanced.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/tool/traffic-generator/stop.md",
-  "docs/cli-reference/tool/traffic-generator/stream.md",
-  "docs/cli-reference/tool/wol.md",
-  "docs/cli-reference/undo.md",
-  "docs/cli-reference/user/aaa.md",
-  "docs/cli-reference/user/active.md",
-  "docs/cli-reference/user/expire-password.md",
-  "docs/cli-reference/user/group.md",
-  "docs/cli-reference/user/settings.md",
-  "docs/cli-reference/user/ssh-keys/import.md",
-  "docs/cli-reference/user/ssh-keys/private/import.md",
-  "docs/cli-reference/user/ssh-keys/private.md",
-  "docs/cli-reference/tool/traffic-monitor.md",
-  "docs/cli-reference/tr069-client.md",
-  "docs/cli-reference/tool/traffic-generator.md"
+  "docs/cli-reference/tool/traffic-generator/start.md",
+  "docs/cli-reference/user-manager/attribute.md",
+  "docs/cli-reference/user-manager/database/load.md",
+  "docs/cli-reference/user-manager/database/migrate-legacy-db.md",
+  "docs/cli-reference/user-manager/database/optimize-db.md",
+  "docs/cli-reference/user-manager/generate-report.md",
+  "docs/cli-reference/user-manager/limitation.md",
+  "docs/cli-reference/user-manager/database.md",
+  "docs/cli-reference/user-manager/database/save.md",
+  "docs/cli-reference/user-manager/monitor.md",
+  "docs/cli-reference/user-manager/profile.md",
+  "docs/cli-reference/user-manager/profile-limitation.md",
+  "docs/cli-reference/user-manager/payment.md",
+  "docs/cli-reference/user-manager/router/monitor.md",
+  "docs/cli-reference/user-manager/router/reset-counters.md",
+  "docs/cli-reference/user-manager/session.md",
+  "docs/cli-reference/user-manager/user/generate-voucher.md",
+  "docs/cli-reference/user-manager/user/add-batch-users.md",
+  "docs/cli-reference/user-manager/session/close-session.md",
+  "docs/cli-reference/user-manager/router.md"
  ],
  "completed_pages": 25,
  "pending": {
-  "blocks": 27471,
+  "blocks": 27428,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 819,
-  "units": 28491,
+  "pages": 797,
+  "units": 28448,
   "bySection": {
    "docs": {
-    "blocks": 13492,
+    "blocks": 13449,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -103,182 +103,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/start.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user/ssh-keys.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/advanced.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/attribute.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/database/load.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/database/migrate-legacy-db.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/database/optimize-db.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/database/save.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/database.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/generate-report.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/limitation.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/payment.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/profile-limitation.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/router/monitor.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/router/reset-counters.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/router.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/session/close-session.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/session.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user/add-batch-users.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/user-manager/user/generate-voucher.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -6656,26 +6480,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1425,
-  "shard_entries": 34779,
-  "merged_entries": 34418
+  "shard_files": 1431,
+  "shard_entries": 34824,
+  "merged_entries": 34461
  },
  "counts": {
-  "translated": 229,
-  "llm_translated": 12,
-  "tm_reused": 217,
+  "translated": 239,
+  "llm_translated": 21,
+  "tm_reused": 218,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T012256Z-21332f",
+  "run_id": "20261219T015224Z-1ef28c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T01:22:56.513Z",
-  "finished_at": "2026-12-19T01:47:03.694Z",
+  "started_at": "2026-12-19T01:52:24.752Z",
+  "finished_at": "2026-12-19T02:16:31.545Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 244,
-  "tm_merged_entries": 34385
+  "translated": 229,
+  "tm_merged_entries": 34418
  }
 }
