@@ -1,61 +1,60 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T182908Z-3b2f75",
- "started_at": "2026-12-19T18:29:08.776Z",
- "started_ms": 1797704948776,
+ "run_id": "20261219T185941Z-e78d64",
+ "started_at": "2026-12-19T18:59:41.676Z",
+ "started_ms": 1797706781676,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797706448776,
- "deadline": "2026-12-19T18:54:08.776Z",
+ "deadline_ms": 1797708281676,
+ "deadline": "2026-12-19T19:24:41.676Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T18:53:14.565Z",
- "stopped_ms": 1797706394565,
- "elapsed_ms": 1445789,
- "headroom_ms": 54211,
+ "finished_at": "2026-12-19T19:23:41.676Z",
+ "stopped_ms": 1797708221676,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "hardware",
-  "file_rel": "indoor-wireless/hap-ax-3.md",
-  "page_index": 27
+  "file_rel": "iot-products/knot-lr8-kit.md",
+  "page_index": 26
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
-  "hardware/accessories/mqs.md",
-  "hardware/accessories/woobm-usb.md",
-  "hardware/data-over-powerlines/pwr-line-ap.md",
-  "hardware/ghz-products/cube-60g-ac.md",
-  "hardware/ghz-products/cube-lite60.md",
-  "hardware/ghz-products/lhg-60g.md",
-  "hardware/ghz-products/nray-series.md",
-  "hardware/ghz-products/wireless-wire-cube.md",
-  "hardware/indoor-wireless/audience.md",
-  "hardware/indoor-wireless/cap-ac.md",
-  "hardware/indoor-wireless/cap-lite.md",
-  "hardware/indoor-wireless/cap-xl-ac.md",
-  "hardware/indoor-wireless/cap.md",
-  "hardware/indoor-wireless/hap-ac-2.md",
-  "hardware/indoor-wireless/hap-ac-lite-tc.md",
-  "hardware/indoor-wireless/hap-ac.md",
-  "hardware/indoor-wireless/hap-ac3.md",
-  "hardware/indoor-wireless/hap-lite-tc.md",
-  "hardware/indoor-wireless/hap-lite.md",
-  "hardware/indoor-wireless/hap-mini.md",
-  "hardware/indoor-wireless/hap.md",
-  "hardware/indoor-wireless/hap-ax-3.md"
+  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+  "hardware/indoor-wireless/map-lite.md",
+  "hardware/indoor-wireless/map.md",
+  "hardware/indoor-wireless/rb2011uias-2hnd-in.md",
+  "hardware/indoor-wireless/rb4011igs-plus-5hacq2hnd-in.md",
+  "hardware/indoor-wireless/rb951-series.md",
+  "hardware/indoor-wireless/wap-ac.md",
+  "hardware/indoor-wireless/hap-ax-3.md",
+  "hardware/interfaces/interfaces.md",
+  "hardware/indoor-wireless/wap-ax.md",
+  "hardware/interfaces/s-3553lc20d.md",
+  "hardware/indoor-wireless/wap-series.md",
+  "hardware/iot-products/iot-products.md",
+  "hardware/indoor-wireless/wsap-ac-lite.md",
+  "hardware/iot-products/knot-embedded-lte4-ec25-eu-and-kne.md",
+  "hardware/iot-products/cme22-2n-bg77.md",
+  "hardware/iot-products/knot-embedded-lte4-global-eg25-g-and-kne.md",
+  "hardware/iot-products/iaqm-thc2pv-w-and-iaqm-thc2pv-g.md",
+  "hardware/iot-products/knot-lr8g-kit.md",
+  "hardware/iot-products/knot-lr8-kit.md"
  ],
- "completed_pages": 27,
+ "completed_pages": 26,
  "pending": {
-  "blocks": 9291,
-  "titles": 307,
+  "blocks": 8850,
+  "titles": 298,
   "labels": 2,
   "descriptions": 2,
-  "pages": 330,
-  "units": 9602,
+  "pages": 317,
+  "units": 9152,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -76,8 +75,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 7730,
-    "titles": 163,
+    "blocks": 7289,
+    "titles": 154,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -167,112 +166,8 @@
    },
    {
     "section": "hardware",
-    "path": "indoor-wireless/map-lite.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/map.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/rb2011uias-2hnd-in.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/rb4011igs-plus-5hacq2hnd-in.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/rb951-series.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/wap-ac.md",
-    "blocks": 49,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/wap-ax.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/wap-series.md",
-    "blocks": 64,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/wsap-ac-lite.md",
-    "blocks": 64,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "interfaces/interfaces.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "interfaces/s-3553lc20d.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/cme22-2n-bg77.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "iot-products/iaqm-thc2pv-w-and-iaqm-thc2pv-g.md",
-    "blocks": 91,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/iot-products.md",
-    "blocks": 1,
+    "blocks": 42,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -280,15 +175,15 @@
    {
     "section": "hardware",
     "path": "iot-products/knot-embedded-lte4-ec25-eu-and-kne.md",
-    "blocks": 40,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "iot-products/knot-embedded-lte4-global-eg25-g-and-kne.md",
-    "blocks": 39,
+    "blocks": 7,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -296,7 +191,7 @@
    {
     "section": "hardware",
     "path": "iot-products/knot-lr8-kit.md",
-    "blocks": 136,
+    "blocks": 118,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -304,7 +199,7 @@
    {
     "section": "hardware",
     "path": "iot-products/knot-lr8g-kit.md",
-    "blocks": 119,
+    "blocks": 108,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2746,26 +2641,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1615,
-  "shard_entries": 49758,
-  "merged_entries": 49086
+  "shard_files": 1620,
+  "shard_entries": 49957,
+  "merged_entries": 49261
  },
  "counts": {
-  "translated": 217,
-  "llm_translated": 0,
-  "tm_reused": 217,
-  "titles": 2,
+  "translated": 637,
+  "llm_translated": 196,
+  "tm_reused": 441,
+  "titles": 11,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T175940Z-ac46f1",
+  "run_id": "20261219T182908Z-3b2f75",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T17:59:40.950Z",
-  "finished_at": "2026-12-19T18:23:59.384Z",
+  "started_at": "2026-12-19T18:29:08.776Z",
+  "finished_at": "2026-12-19T18:53:14.565Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 198,
+  "translated": 217,
   "tm_merged_entries": 49086
  }
 }

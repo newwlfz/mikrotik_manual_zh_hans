@@ -3,7 +3,7 @@ title: "wAP ax"
 slug: /wap-ax
 source: https://manual.mikrotik.com/hardware/wap-ax
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:30:54.211Z"
+translated_at: "2026-12-19T18:59:40.157Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -60,99 +60,99 @@ wAP ax 为您的乡村度假屋或任何其他严苛环境（例如乡村加油�
 
 **使用电工胶带增大材料之间的摩擦力。**
 
-- Mount plastic tie straps to steel brackets guiding them through holes.
-- Mount bracket to the device.
-- Secure them with a screw.
-- Mount and align the device on the pole or mast.
-- Guide Ethernet cable through the opening and connect to the Ethernet port.
-- Close bottom latch and secure with a screw.
-- It's recommended to secure the Ethernet cable to the pole using zip ties, with a distance from the device of approximately 30 cm.
+- 将塑料扎带穿过孔安装到钢制支架上。
+- 将支架安装到设备上。
+- 用螺钉固定。
+- 将设备安装到立杆或桅杆上并调整对齐。
+- 将以太网线缆穿过开口并连接到以太网端口。
+- 关闭底部卡扣并用螺钉固定。
+- 建议使用扎带将以太网线缆固定到立杆上，与设备的距离约为 30 cm。
 
 ![wAP 60G wall mounting diagram with numbered steps 1 to 8 for bracket, screws, cable and lid](/img/42ebcb18fdb0e686.webp)
 
-**Mounting unit on the wall:**
+**将设备安装到墙上：**
 
-- Use included a template to mark spots for drilling holes. And if needed for Ethernet cable. Align accordingly, it will depend on how the device will be mounted finally.
-- Insert dowels if needed, depends on wall structure and material.
-- Place included a steel bracket on the wall.
-- Use screws to secure it in the place.
-- Extend your Ethernet cable through the opening and connect to the Ethernet port.
-- Mount the device on the steel bracket
-- Secure it in place with the screw.
-- Close bottom latch.
+- 使用随附的模板标记钻孔位置。如有需要，也为以太网线缆钻孔。按实际情况对齐，具体取决于设备最终的安装方式。
+- 如需要，插入膨胀螺栓，具体取决于墙体结构和材质。
+- 将随附的钢制支架放置在墙面上。
+- 使用螺钉将其固定到位。
+- 将以太网线缆穿过开口，并连接到以太网端口。
+- 将设备安装到钢制支架上
+- 用螺钉将其固定到位。
+- 合上底部卡扣。
 
-## Mounting on the ceiling
+## 安装到天花板上 {#mounting-on-the-ceiling}
 
 ![wAP 60G ceiling mounting diagram with numbered steps for the bracket and screws](/img/35cd19164cabfd89.webp)
 
-A Special bracket is included in the package to mount on the drop ceiling. As it consists of two parts, to be attached on both sides of the ceiling tile.
+包装中随附一个专用支架，用于安装到吊顶上。该支架由两部分组成，分别固定在吊顶板的两侧。
 
-- Use the template to mark spots for holes.
-- Place both mounting brackets on the spot.
-- Secure them together using screws.
-- Continue assembling in the same manner if mounting on the wall.
+- 使用模板标记孔位。
+- 将两个安装支架放在标记位置上。
+- 用螺丝将它们固定在一起。
+- 如果安装在墙面上，按相同方式继续组装。
 
-- Extend your Ethernet cable through the opening and connect to the Ethernet port.
-- Mount the device on the steel bracket.
-- Secure it in place with the screw.
-- Close bottom latch.
+- 将以太网线缆延伸穿过开口并连接到以太网端口。
+- 将设备安装到钢制支架上。
+- 用螺钉将其固定到位。
+- 关闭底部卡扣。
 
-## Bottom Lid
+## 底部盖板 {#bottom-lid}
 
-- The bottom lid is secured in place with the captive screw.
-- Use the Philips PH2 screwdriver to unscrew it, but do not remove the screw completely.
+- 底盖通过防脱螺钉固定到位。
+- 使用 Philips PH2 螺丝刀拧松螺钉，但不要将其完全拆下。
 
 ![Bottom lid of the device with the retaining screw](/img/b67c9df3c35b1165.webp)
 
-- Pull the cover in the opposite direction from the device to remove it.
+- 朝背离设备的方向拉动盖板，将其取下。
 
 ![wAP ac with a red arrow showing the bottom lid sliding off the case](/img/23a475b4789e443e.webp)
 
 - Reassemble.
 
-## Powering
+## 供电 {#powering}
 
-The device accepts power from the power jack or from the Ethernet port, both provided in the package:
+设备可通过电源插孔或以太网端口供电，两者均在包装中提供：
 
-- Direct-input power jack (5.5 mm outside and 2 mm inside, female, pin positive plug) accepts 12-57 V ⎓ DC;
-- Ethernet port accepts 802.3af/at PoE 18-57 V ⎓ DC.
+- 直连电源插孔（5.5 mm 外径、2 mm 内径，母头，中心正极插头）接受 12-57 V ⎓ DC；
+- 以太网端口接受 802.3af/at PoE 18-57 V ⎓ DC。
 
-The power consumption under maximum load can reach 9 W. Please attach ground (earth) wire to the screw under the bottom lid.
+最大负载下的功耗可达 9 W。请将接地线连接到底部盖板下方的螺钉上。
 
-### Connecting to a PoE Adapter
+### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- Connect the Ethernet cable from the device to the PoE+DATA port of the PoE adapter;
-- Connect an Ethernet cable from your local network (LAN) to the PoE adapter;
-- Connect the power cord to the adapter, and then plug the power cord into a power outlet.
-The grounding screw is located under the bottom lid:
+- 将以太网线缆从设备连接到 PoE 适配器的 PoE+DATA 端口；
+- 将以太网线缆从本地网络（LAN）连接到 PoE 适配器；
+- 将电源线连接到适配器，然后将电源线插入电源插座。
+接地螺钉位于底部盖子下方：
 
 ![wAP ac grounding screw and washer above the grounding point under the bottom lid](/img/e459e23d5228cdb3.webp)
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
-- 2 individual 10/100/1000 Gigabit Ethernet ports, supporting automatic cross/straight cable correction (Auto MDI/X), so you can use either straight or cross-over cables for connecting to other network devices.
+- 2 个独立的 10/100/1000 Gigabit Ethernet 端口，支持自动纠正交叉/直通线缆（Auto MDI/X），因此连接其他网络设备时可以使用直通线或交叉线。
 
-## Configuration
+## 配置 {#configuration}
 
-Select the "Check for updates" button and update RouterOS to the latest version to ensure the best performance and stability.
+选择“Check for updates”按钮，将 RouterOS 更新到最新版本，以确保最佳性能和稳定性。
 
-- Internet connection configuration https://mt.lv/configuration;
-- Upgrade options for the RouterOS software https://mt.lv/upgrade;
-RouterOS includes many configuration options in addition to what is described in this document. We suggest visiting the RouterOS documentation page to get yourself accustomed to the possibilities: https://mt.lv/help In case IP connection is not available, the WinBox tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the internet port by default). It is possible to boot the device from a network, for reinstalling RouterOS using the Netinstall utility for recovery purposes. This can be done from the first Ethernet port.
+- Internet 连接配置 https://mt.lv/configuration；
+- RouterOS 软件升级选项 https://mt.lv/upgrade；
+除本文档所述内容外，RouterOS 还包含许多配置选项。建议访问 RouterOS 文档页面以熟悉各种功能：https://mt.lv/help。如果无法建立 IP 连接，可以使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。可以通过网络启动设备，并使用 Netinstall 工具重新安装 RouterOS，以便进行恢复。此操作可通过第一个 Ethernet 端口完成。
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-The reset button has three functions:
+`reset` 按钮有三种功能：
 
-- Hold this button during boot time until the green LED light starts flashing, release the button to reset RouterOS configuration.
-- Keep holding the reset button until the LED turns solid, then release it to enable CAP mode. The device will then start searching for a CAPsMAN server.
-- To reinstall RouterOS using the [Netinstall](./docs/tags/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
-  - **Regular Booter:** To enter etherboot mode, press the **Reset** button after powering on the device and waiting 1–2 seconds.
-  - **Backup Booter:** Power off the device. Press and hold the **Reset** button, then power on the device. Wait for the **LED** sequence (blinking → steady → off), then release the button. The device will boot into **BOOTP** mode, ready for RouterOS reinstallation with **Netinstall**. Depending on the model, this may be indicated by the **USR, USER, System**, or **ACT** LED, or by the SFP port LED.
+- 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
+- 如需使用 [Netinstall](./docs/tags/netinstall/) 工具重新安装 RouterOS，请将设备进入 BOOTP 模式。提供两种 booter 选项：**Regular Booter** 和 **Backup Booter**。建议验证这两个选项，以防其中一个无法工作。
+  - **Regular Booter:** 要进入 etherboot 模式，请在设备通电并等待 1–2 秒后按下 **Reset** 按钮。
+  - **Backup Booter:** 关闭设备电源。按住 **Reset** 按钮，然后给设备通电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，准备好使用 **Netinstall** 重新安装 RouterOS。具体取决于型号，这可能会通过 **USR, USER, System** 或 **ACT** LED 指示，或通过 SFP 端口 LED 指示。
 
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
-## Specifications
+## 规格 {#specifications}
 
 | Parameter | Value |
 | --- | --- |
@@ -181,31 +181,31 @@ Regardless of the above option used, the system will load the backup RouterBOOT 
 | **Voltage monitor** | Yes |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 
-For more information about this product, specifications and pictures please visit our web page: https://mikrotik.com/product/wap_ax
+有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/wap_ax
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## Safety notice
+## 安全须知 {#safety-notice}
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 
-## MikroTik mobile app
+## MikroTik 移动应用 {#mikrotik-mobile-app}
 
-Use the MikroTik smartphone app to configure your router in the field, or to apply the most basic initial settings for your MikroTik home access point.
+使用 MikroTik 智能手机应用可在现场配置路由器，或为您的 MikroTik 家庭接入点应用最基本的初始设置。
 
 ![QR code for the MikroTik mobile app](/img/9bcba09a7b6a0d53.webp)
 
-- Scan the QR code and choose your preferred OS.
-- Install and open the application.
-- Select **Connect** to establish a connection to your device through a wireless network. Check the wireless passwords on the sticker.
-- The username is "**admin**" and there is no password (or, for some models, check user and wireless passwords on the sticker).
-- Choose Quick Setup and the application will guide you through all basic configuration settings in a couple of easy steps.
-- An advanced menu is available to fully configure all necessary settings.
+- 扫描 QR 码并选择所需操作系统。
+- 安装并打开应用程序。
+- 选择 **Connect**，通过无线网络与设备建立连接。查看贴纸上的无线密码。
+- 用户名为“**admin**”，无密码（对于某些型号，请查看贴纸上的用户名和无线密码）。
+- 选择 Quick Setup，应用程序将在几个简单步骤中引导你完成所有基本配置设置。
+- 可使用高级菜单来完整配置所有必要的设置。
 
-## Accessories
+## 配件 {#accessories}
 
-The package includes the following accessories that come with the device:
+包装中包含设备随附的以下配件：
 
 ![wAP ax accessories: power adapter, Gigabit PoE injector, desktop stand, K-52 fastening set, ceiling mount bracket, wAP mount, hose clamp](/img/a4537cde5d551f97.webp)

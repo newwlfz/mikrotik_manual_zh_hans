@@ -3,7 +3,7 @@ title: "wAP-series"
 slug: /wap-series
 source: https://manual.mikrotik.com/hardware/wap-series
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:30:54.211Z"
+translated_at: "2026-12-19T18:59:40.157Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -21,154 +21,153 @@ translation_source: "llm"
 
 ## 安全警告 {#safety-warnings}
 
-- Before you work on any equipment, be aware of the hazards involved with electrical circuitry, and be familiar with standard practices for preventing accidents.
-- Ultimate disposal of this product should be handled according to all national laws and regulations.
-- All installation methods for mounting an access point on any wall surface is subject to the acceptance of local jurisdiction.
-- The Installation of the equipment must comply with local and national electrical codes.
-- This product is intended to be mounted outdoors on a pole but can also be installed indoors. Please read the mounting instructions carefully before beginning installation. Failure to use the correct hardware and configuration or to follow the correct procedures could result in a hazardous situation to people and damage to the system.
-- Use only the power supply and accessories approved by the manufacturer, and which can be found in the original packaging of this product.
-- Read the installation instructions before connecting the system to the power source.
-- We cannot guarantee that no accidents or damage will occur due to the improper use of the device. Please use this product with care and operate at your own risk!
-- In the case of device failure, please disconnect it from power. The fastest way to do so is by unplugging the power plug from the power outlet.
-- It is the customer's responsibility to follow local country regulations, including operation within legal frequency channels, output power, cabling requirements, and Dynamic Frequency Selection (DFS) requirements. All MikroTik radio devices must be professionally installed.
+- 在操作任何设备之前，应了解电气回路的相关危险，并熟悉预防事故的标准做法。
+- 本产品的最终处置应按照所有国家和地区的法律法规执行。
+- 将接入点安装在任何墙面上的所有安装方式，均须获得当地管辖部门的认可。
+- 设备的安装必须符合当地和国家的电气规范。
+- 本产品设计用于户外杆上安装，但也可在室内安装。开始安装前，请仔细阅读安装说明。未使用正确的硬件和配置，或未遵循正确的操作步骤，可能导致人员处于危险境地并造成系统损坏。
+- 仅使用制造商批准且可在本产品原包装中找到的电源和附件。
+- 在将系统连接到电源之前，请阅读安装说明。
+- 我们无法保证因设备使用不当而不会发生事故或损坏。请谨慎使用本产品，风险自负！
+- 设备发生故障时，请断开其电源。最快的方法是将电源插头从电源插座中拔出。
+- 客户有责任遵守当地国家的法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线路由设备必须由专业人员安装。
 
-**Exposure to Radio Frequency Radiation:** This MikroTik equipment complies with the FCC, IC, and European Union radiation exposure limits set forth for an uncontrolled environment. This MikroTik device should be installed and operated no closer than 20 centimeters from your body, occupational user, or the general public.
+**射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
-## Quickstart
+## 快速入门 {#quickstart}
 
-- Use a Phillips head screwdriver to loosen the screw, which secures the bottom lid;
-- Ensure your Internet Service Provider (ISP) allows hardware changes and automatically assigns an IP address;
-- Connect the device to the power source;
-- Connect to the device through the Ethernet port, or the wireless network "MikroTik-..." (ensure to check the wireless passwords on the sticker);
-- Establish a connection using a mobile application. Alternatively, use WebFig in a web browser or the "WinBox" configuration tool at https://mt.lv/winbox. **Multiple configuration methods are available to ensure accessibility;**
-- Start configuration within the chosen tool, using the default IP address 192.168.88.1. If the IP address is unavailable, use WinBox and choose the "Neighbors" tab to find the device;
-- Proceed to connect using the MAC address. The username is "admin", and there is no password (or, for some models, check user and wireless passwords on the sticker);
-- Select the "Check for updates" button and update RouterOS to the latest version;
-- For a manual update of the device, visit mikrotik.com, select your model, and locate the required packages in the "Downloads" section;
-- Upload downloaded packages to the WebFig or WinBox "Files" menu and reboot the device;
-- By upgrading your RouterOS software to the latest version, you can ensure optimal performance, stability, and security updates;
-- In the "QuickSet" menu set up the following: Choose your country, to apply country regulation settings;
-- Set the *Installation* to indoors or outdoors, depending on the usage type;
-- Set up your wireless network password in the left field;
-- Set up your router password in the bottom field.
+- 使用十字螺丝刀拧松固定底盖的螺丝；
+- 确保互联网服务提供商（ISP）允许硬件变更并自动分配 IP 地址；
+- 将设备连接到电源；
+- 通过以太网端口或无线网络“MikroTik-...”连接到设备（务必查看贴纸上的无线密码）；
+- 使用移动应用建立连接。或者，在 Web 浏览器中使用 WebFig，或使用 https://mt.lv/winbox 处的“WinBox”配置工具。**提供多种配置方式以确保可访问性；**
+- 在所选工具中使用默认 IP 地址 192.168.88.1 开始配置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡来查找设备；
+- 继续使用 MAC 地址进行连接。用户名为“admin”，没有密码（或者，对于某些型号，请查看贴纸上的用户密码和无线密码）；
+- 选择“Check for updates”按钮，将 RouterOS 更新到最新版本；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
+- 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重新启动设备；
+- 通过将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
+- 在“QuickSet”菜单中设置以下内容：选择您所在的国家/地区，以应用国家/地区法规设置；
+- 根据使用类型，将*安装*位置设置为室内或室外；
+- 在左侧字段中设置无线网络密码；
+- 在底部字段中设置路由器密码。
 
-## MikroTik mobile app
+## MikroTik 移动应用 {#mikrotik-mobile-app}
 
-Use the MikroTik smartphone app to configure your router in the field, or to apply the most basic initial settings for your MikroTik home access point.
+使用 MikroTik 智能手机应用可在现场配置路由器，或为您的 MikroTik 家庭接入点应用最基本的初始设置。
 
 ![QR code for the MikroTik mobile app](/img/9bcba09a7b6a0d53.webp)
 
-- Scan QR code and choose your preferred OS.
-- Install and open application.
-- By default, the IP address and username will be already entered.
-- Select **Connect** to establish a connection to your device through a wireless network.
-- Choose Quick setup and application will guide you through all basic configuration settings in a couple of easy steps.
-- An advanced menu is available to fully configure all necessary settings.
+- 扫描二维码并选择所需操作系统。
+- 安装并打开应用程序。
+- 默认情况下，IP 地址和用户名已预先填入。
+- 选择 **Connect**，通过无线网络与设备建立连接。
+- 选择 Quick setup，应用程序将通过几个简单步骤引导完成所有基本配置设置。
+- 可使用高级菜单完整配置所有必要设置。
 
-## Mounting
+## 安装 {#mounting}
 
-The device can be mounted on a wall, on a ceiling or on a pole, or placed in the MikroTik holder that comes with the package. The package includes a drill hole template with instructions, to help you with the Ethernet cable installation and attachment to a ceiling or a wall. The package also includes a steel bracket to put on the other side of a dropdown ceiling tile and two screws and wall anchors. The Unit can be attached to the pole using zip ties or steel clamp.
-A security screw prevents the bottom lid from opening. One Torx T20 security screw is included for optional use, together with an L-shaped wrench. Detailed instructions for replacing the screw are in the package.
-The IP rating of this device is IP54.
-When mounting outdoors, make sure any cable openings point downwards. Use POE injector and proper grounding. Use Cat5/6 cable.
-When using and installing this device please pay attention to Maximum Permissible Exposure (MPE) safety distance with a minimum of 35 cm between the radiator and your body.
+该设备可以安装在墙壁、天花板或立杆上，也可以放置在随包装附带的 MikroTik 支架中。包装内附有带说明的钻孔模板，用于帮助您敷设以太网线并将其固定到天花板或墙壁上。包装内还附有一个可放置在吊顶天花板另一侧的钢制支架，以及两颗螺钉和墙壁锚栓。设备可以使用扎带或钢制卡箍固定到立杆上。
+安全螺钉可防止底部盖板被打开。包装内附带一颗 Torx T20 安全螺钉供选用，以及一把 L 形扳手。有关更换螺钉的详细说明位于包装内。
+该设备的 IP 防护等级为 IP54。
+在户外安装时，确保所有线缆开口朝下。使用 PoE 注入器并正确接地。使用 Cat5/6 线缆。
+在使用和安装本设备时，请注意最大允许暴露量（MPE）安全距离，辐射器与人体之间的最小距离为 35 cm。
 
-**Mounting on the mast or pole:**
+**安装到桅杆或立杆上：**
 
 ![RBFTC11 pole mounting diagram with numbered steps 1 to 6 for bracket, clamps and lid](/img/b21639053eb61552.webp)
 
-**Use electrical tape to increase friction between the materials.**
+**使用电工胶带增大材料之间的摩擦力。**
 
-- Mount plastic tie straps to steel bracket guiding them through holes.
-- Mount bracket to the device.
-- Secure them with a screw.
-- Mount and align the device on the pole or mast.
-- Guide Ethernet cable through the opening and connect to the Ethernet port.
-- Close bottom latch and secure with a screw.
-It's recommended to secure Ethernet cable to the pole using zip ties. With the distance from the device approximately 30 cm.
+- 将塑料扎带穿过孔，固定到钢制支架上。
+- 将支架安装到设备上。
+- 用螺钉将其固定。
+- 将设备安装到杆或桅杆上并调整对齐。
+- 将以太网线缆穿过开口，并连接到以太网端口。
+- 合上底部卡扣，并用螺钉固定。
+建议使用扎带将以太网线缆固定到杆上，与设备的距离约为 30 cm。
 
 ![wAP 60G wall mounting diagram with numbered steps 1 to 8 for bracket, screws, cable and lid](/img/42ebcb18fdb0e686.webp)
 
-**Mounting unit on the wall:**
+**将设备安装到墙上：**
 
-- Use included a template to mark spots for drilling holes. And if needed for Ethernet cable. Align accordingly, it will depend on how the device will be mounted finally.
-- Insert dowels if needed, depends on wall structure and material.
-- Place included a steel bracket on the wall.
-- Use screws to secure it in the place.
-- Extend your Ethernet cable through the opening and connect to the Ethernet port.
-- Mount the device on the steel bracket
-- Secure it in place with the screw.
-- Close bottom latch.
-Avoid mounting the device on the low ground spot, as you won't be able to attach and close the bottom latch.
+- 使用随附的模板标记钻孔位置，如有需要还要标记 Ethernet 线缆孔位。请相应地对齐，具体取决于设备最终的安装方式。
+- 如有需要，插入膨胀管，具体取决于墙体结构和材质。
+- 将随附的钢制支架放到墙上。
+- 使用螺钉将其固定到位。
+- 将 Ethernet 线缆穿过开口引出，并连接到 Ethernet 端口。
+- 将设备安装到钢制支架上
+- 用螺钉将其固定到位。
+- 关闭底部卡扣。
+避免将设备安装在低矮的地面位置，否则将无法安装并关闭底部卡扣。
 
-**Mounting on the ceiling:**
+**安装在天花板上：**
 
 ![wAP 60G ceiling mounting diagram with numbered steps for the bracket and screws](/img/35cd19164cabfd89.webp)
 
-A Special bracket is included in the package to mount on the drop ceiling. As it consists of two parts, to be attached on both sides of the ceiling tile.
+包装中随附一个专用支架，用于安装到吊顶上。该支架由两部分组成，分别固定在吊顶板的两侧。
 
-- Use the template to mark spots for holes.
-- Place both mounting brackets on the spot.
-- Secure them together using screws.
-Continue assembling in the same manner if mounting on the wall.
+- 使用模板标记孔位。
+- 将两个安装支架放置在标记位置。
+- 使用螺钉将它们固定在一起。
+如果安装在墙上，请以相同方式继续组装。
 
-- Extend your Ethernet cable through the opening and connect to the Ethernet port.
-- Mount the device on the steel bracket.
-- Secure it in place with the screw.
-- Close bottom latch.
-150
+- 将网线穿过开口并连接到以太网端口。
+- 将设备安装到钢制支架上。
+- 用螺丝将其固定到位。
+- 合上底部卡扣。
 
-## Bottom Lid
+## 底部盖板 {#bottom-lid}
 
-- The bottom lid is secured in place with the captive screw.
-- Use the Philips PH2 screwdriver to unscrew it, but do not remove the screw completely.
+- 底盖通过防脱螺钉固定到位。
+- 使用 Philips PH2 螺丝刀拧松螺钉，但不要将其完全拆下。
 
 ![Bottom lid of the device with the retaining screw](/img/b67c9df3c35b1165.webp)
 
-- Pull the cover in the opposite direction from the device to remove it.
+- 朝背离设备的方向拉动盖板，将其取下。
 
 ![Bottom lid sliding off the device, arrow shows the removal direction](/img/0430222d528f3356.webp)
 
 - Reassemble.
 
-## Powering
+## 供电 {#powering}
 
-The device accepts power from the power jack or from the Ethernet port:
+设备可通过电源插孔或以太网端口供电：
 
-- Direct-input power jack (5.5 mm outside and 2 mm inside, female, pin positive plug) accepts 11-57 V ⎓ DC;
-- Ethernet port accepts 802.3af/at PoE 11-57 V ⎓ DC.
-The power consumption under maximum load can reach 4 W. Please attach ground (earth) wire to the screw under the bottom lid.
+- 直接输入电源插孔（外径 5.5 mm、内径 2 mm，母头，插针为正极）可接受 11-57 V ⎓ DC；
+- 以太网端口支持 802.3af/at PoE 11-57 V ⎓ DC。
+最大负载下功耗可达 4 W。请将接地线连接到下盖下方的螺钉上。
 
-### Connecting to a PoE Adapter
+### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- Connect the Ethernet cable from the device to the PoE+DATA port of the PoE adapter;
-- Connect an Ethernet cable from your local network (LAN) to the PoE adapter;
-- Connect the power cord to the adapter, and then plug the power cord into a power outlet.
+- 将以太网线从设备连接到 PoE 适配器的 PoE+DATA 端口；
+- 将以太网线从本地网络 (LAN) 连接到 PoE 适配器；
+- 将电源线连接到适配器，然后将电源线插入电源插座。
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
-- Wireless module 2.4 GHz 802.11b/g/n.
-- One 10/100 Ethernet ports, supporting automatic cross/straight cable correction (Auto MDI/X). Either straight or crossover cable can be used for connecting to other network devices.
+- 无线模块 2.4 GHz 802.11b/g/n。
+- 1 个 10/100 以太网端口，支持自动交叉/直通线缆纠正（Auto MDI/X）。连接其他网络设备时，可使用直通线或交叉线。
 
-## Configuration
+## 配置 {#configuration}
 
-RouterOS includes many configuration options in addition to what is described in this document. See the [RouterOS documentation](https://mt.lv/help) for an overview. If an IP connection is not available, use the **WinBox** tool (https://mt.lv/winbox) to connect to the MAC address of the device from the LAN side. All access from the Internet port is blocked by default.
+RouterOS 除本文档所述内容外还包含许多配置选项。有关概览，请参阅 [RouterOS 文档](https://mt.lv/help)。如果没有可用的 IP 连接，请使用 **WinBox** 工具 (https://mt.lv/winbox) 从 LAN 侧连接到设备的 MAC 地址。默认情况下，来自 Internet 端口的所有访问均被阻止。
 
-For recovery, boot the device from the network, see [Buttons and jumpers](./hardware/wap-series/#buttons-and-jumpers).
+如需恢复，请从网络启动设备，详情请参阅 [Buttons and jumpers](./hardware/wap-series/#buttons-and-jumpers)。
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-The reset button has three functions:
+`reset` 按钮有三种功能：
 
-- Hold this button during boot time until the green LED light starts flashing, release the button to reset RouterOS configuration.
-- Keep holding the reset button until the LED turns solid, then release it to enable CAP mode. The device will then start searching for a CAPsMAN server.
-- To reinstall RouterOS using the [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
-  - **Regular Booter:** To enter etherboot mode, press the **Reset** button after powering on the device and waiting 1–2 seconds.
-  - **Backup Booter:** Power off the device. Press and hold the **Reset** button, then power on the device. Wait for the **LED** sequence (blinking → steady → off), then release the button. The device will boot into **BOOTP** mode, ready for RouterOS reinstallation with **Netinstall**. Depending on the model, this may be indicated by the **USR, USER, System**, or **ACT** LED, or by the SFP port LED.
+- 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
+- 如需使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 工具重新安装 RouterOS，请将设备进入 BOOTP 模式。提供两种 booter 选项：**Regular Booter** 和 **Backup Booter**。建议验证这两个选项，以防其中一个无法工作。
+  - **Regular Booter:** 要进入 etherboot 模式，请在设备通电并等待 1–2 秒后按下 **Reset** 按钮。
+  - **Backup Booter:** 关闭设备电源。按住 **Reset** 按钮，然后给设备通电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，准备好使用 **Netinstall** 重新安装 RouterOS。具体取决于型号，这可能会通过 **USR, USER, System** 或 **ACT** LED 指示，或通过 SFP 端口 LED 指示。
 
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
-## Specifications
+## 规格 {#specifications}
 
 | Parameter | Value |
 | --- | --- |
@@ -191,47 +190,47 @@ Regardless of the above option used, the system will load the backup RouterBOOT 
 | **IP rating** | IP20 |
 | **Certification** | FCC, IC |
 
-For more information about this product, specifications and pictures please visit our web page: https://mikrotik.com/product/RBwAP2nD
+有关该产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/RBwAP2nD
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## Safety notice
+## 安全须知 {#safety-notice}
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 
 ## Federal Communication Commission Interference Statement
 
 **FCC ID:** TV7RBWAP5AC2D
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-This equipment has been tested and found to comply with the limits for a Class B digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation.
-This equipment generates, uses and can radiate radio frequency energy and, if not installed and used in accordance with the instructions, may cause harmful interference to radio communications. However, there is no guarantee that interference will not occur in a particular installation. If this equipment does cause harmful interference to radio or television reception, which can be determined by turning the equipment off and on, the user is encouraged to try to correct the interference by one of the following measures:
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
+本设备会产生、使用并可能辐射射频能量，如果未按说明安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和开启设备来判断），建议用户尝试采取以下措施之一来纠正干扰：
 
-- Reorient or relocate the receiving antenna.
-- Increase the separation between the equipment and receiver.
-- Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.
-- Consult the dealer or an experienced radio/TV technician for help.
-FCC Caution: Any changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate this equipment.
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation. This device and its antenna must not be co-located or operation in conjunction with any other antenna or transmitter.
+- 重新调整接收天线的方向或位置。
+- 增加设备与接收器之间的距离。
+- 将设备连接到与接收器所在电路不同的插座上。
+- 向经销商或有经验的无线电/电视技术人员寻求帮助。
+FCC 警告：未经合规责任方明确批准的任何更改或改装，可能导致用户失去操作该设备的权限。
+本设备符合 FCC 规则第 15 部分的规定。其运行需满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致意外运行的干扰。本设备及其天线不得与任何其他天线或发射器位于同一地点或同时运行。
 
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
+**重要：射频辐射暴露。**
 
-This equipment complies with the FCC RF radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 20 cm between the radiator and any part of your body.
+本设备符合 FCC 针对非受控环境规定的射频辐射暴露限值。安装和操作本设备时，辐射器与身体任何部位之间的最小距离应为 20 cm。
 
 ## Innovation, Science and Economic Development Canada
 
 **IC:** 7442A-WAP5AC2D
-This device complies with Industry Canada's licence-exempt RSS standard(s). Operation is subject to the following two conditions: (1) this device may not cause interference, and (2) this device must accept any interference, including interference that may cause undesired operation of the device.
-Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils radio exempts de licence. L'exploitation est autorisée aux deux conditions suivantes : (1) l'appareil ne doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d'en compromettre le fonctionnement.
+本设备符合加拿大工业部免许可 RSS 标准。其运行须满足以下两个条件：（1）本设备不得造成干扰；（2）本设备必须接受任何干扰，包括可能导致本设备运行异常的干扰。
+本设备符合加拿大工业部适用于免许可无线电设备的 CNR。其使用须满足以下两个条件：（1）设备不得产生干扰；（2）设备用户必须接受任何受到的无线电干扰，即使该干扰可能影响设备的正常运行。
 
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
+**重要：射频辐射暴露。**
 
-This equipment complies with the IC radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 20 cm between the radiator and any part of your body.
-Cet équipement est conforme aux limites d'exposition au rayonnement IC définies pour un environnement non contrôlé. Cet équipement doit être installé et utilisé à une distance minimale de 20 cm entre le radiateur et toute partie de votre corps.
+本设备符合 IC 针对非受控环境所规定的辐射暴露限值。安装和使用本设备时，辐射器与身体任何部位之间应保持至少 20 cm 的距离。
+本设备符合 IC 针对非受控环境所规定的辐射暴露限值。安装和使用本设备时，辐射器与身体任何部位之间应保持至少 20 cm 的距离。
 
-This Class B digital apparatus complies with Canadian ICES-003.
+本 B 类数字设备符合加拿大 ICES-003 标准。
 
 Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Canada.
 
@@ -241,7 +240,7 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 | Частотный диапазон | Мощность передатчика |
 | --- | --- |
@@ -251,7 +250,7 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -261,21 +260,21 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 ## Norma Oficial Mexicana
 
-Rango de frecuencia (potencia de salida máxima): 2400-2483.5 MHz (30 dBm). Los canales de frecuencia disponibles pueden variar según el modelo y la certificación del producto.
+频率范围（最大输出功率）：2400-2483.5 MHz（30 dBm）。可用频率信道可能因型号和产品认证而异。
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-- Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-- Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+- 该设备可能不会产生有害干扰，并且
+- 该设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
+制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-## The National Commission for the State Regulation of Communications and Informatization by Ukraine
+## 乌克兰国家通信与信息化监管委员会{#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
-Виробник: MikroTikls SIA, Brivibas gatve 214i Рига, Латвія, LV1039.
+制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 
 Робоча частота (Максимальна вихідна потужність): 2400-2483.5 МГц (20 дБм).
 
@@ -285,18 +284,18 @@ Por favor contacte a su distribuidor local para preguntas regionales específica
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-Hereby, Mikrotīkls SIA declares that the radio equipment type RBcAPL-2nD is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线设备类型 RBcAPL-2nD 符合指令 2014/53/EU 的要求。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products
 
-### Frequency bands terms of use
+### 频段使用条款 {#frequency-bands-terms-of-use}
 
-| **Frequency range (for applicable models)** | **Channels used** | **Maximum Output Power (EIRP)** | **Restriction** |
+| **频率范围（适用型号）** | **使用的信道** | **最大输出功率 (EIRP)** | **限制** |
 | --- | --- | --- | --- |
-| 2400-2483.5 MHz | 1 - 13 | 20 dBm | Without any restriction to use in all EU Member States |
+| 2400-2483.5 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用均无任何限制 |
 
-**It is the customer's responsibility to follow local country regulations, including operation within legal frequency channels, output power, cabling requirements, and Dynamic Frequency Selection (DFS) requirements. All MikroTik radio devices must be professionally installed.**
+**客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。**
 
 :::warning
-This MikroTik device meets Maximum WLAN transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.
+本 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限值。详细信息请参阅上方的合规声明 / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.
 :::

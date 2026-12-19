@@ -6,7 +6,7 @@ captured_at: '2026-12-19T08:53:52.812Z'
 translated_at: "2026-12-19T17:30:54.211Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本指南可下载为 <a href="/assets/files/map-624ebab5719de22bb2629d8e0a0cf603.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -235,7 +235,7 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-## The National Commission for the State Regulation of Communications and Informatization by Ukraine
+## 乌克兰国家通信与信息化监管委员会{#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
 制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 

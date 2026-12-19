@@ -139,6 +139,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "CME22-2n-BG77",
+   "original": "CME22-2n-BG77",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "CMR",
    "original": "CMR",
    "reason": "model-kept-proper-noun"
@@ -361,6 +366,11 @@
   {
    "key": "IS-IS",
    "original": "IS-IS",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "KNOT Embedded LTE4 EC25-EU&KNe",
+   "original": "KNOT Embedded LTE4 EC25-EU&KNe",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -749,6 +759,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "S-3553LC20D",
+   "original": "S-3553LC20D",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "SFQ",
    "original": "SFQ",
    "reason": "model-kept-proper-noun"
@@ -1106,6 +1121,26 @@
   {
    "key": "mAP lite",
    "original": "mAP lite",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wAP ac",
+   "original": "wAP ac",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wAP ax",
+   "original": "wAP ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wAP-series",
+   "original": "wAP-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wsAP ac lite",
+   "original": "wsAP ac lite",
    "reason": "model-kept-proper-noun"
   }
  ],
