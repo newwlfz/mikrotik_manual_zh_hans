@@ -3,7 +3,9 @@
  "note": "Units the model returned unchanged: technical notation, grammar, identifiers and proper-noun titles. The planner never queues them again; config/force-translate.yml overrides a block lock.",
  "blocks": [
   ":::info [KNOT](LINK)、[KNOT Embedded LTE4](LINK) 和 [RBM33G](LINK) 支持 GPIO 功能。 - [KNOT 引脚定义可在此处查看](LINK)。 - [KNOT embedded LTE 4 引脚定义，见此处。](LINK) - [RBM33G 引脚定义，见此处](LINK)。 :::",
-  ":::info [KNOT](LINK)、[KNOT Embedded LTE4](LINK) 和 [RBM33G](LINK) 支持 GPIO 功能。 - [KNOT 引脚定义见此处](LINK)。 - [KNOT Embedded LTE 4 引脚定义见此处。](LINK) - [RBM33G 引脚定义见此处](LINK)。 :::"
+  ":::info [KNOT](LINK)、[KNOT Embedded LTE4](LINK) 和 [RBM33G](LINK) 支持 GPIO 功能。 - [KNOT 引脚定义见此处](LINK)。 - [KNOT Embedded LTE 4 引脚定义见此处。](LINK) - [RBM33G 引脚定义见此处](LINK)。 :::",
+  ":::warning 本 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限制。更多详情请参阅上方的符合性声明。 / 本 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限制。更多详情请参阅上方的符合性声明。 / 本 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限制。更多详情请参阅上方的符合性声明。 / 本 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限制。更多详情请参阅上方的符合性声明。 / 本 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限制。更多详情请参阅上方的符合性声明。 / 本 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限制。更多详情请参阅上方的符合性声明。 ![Read the instructions pictogram](ASSET) 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 :::",
+  ":::warning 该 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限值。更多详细信息请参阅上文的符合性声明 / 该 MikroTik 设备符合 ETSI 规定中的最大 WLAN 发射功率限值。更多信息请参阅上文的符合性声明 / 该 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限制。详情请参阅上文的符合性声明 / 该 MikroTik 设备符合 ETSI 规定中的最大 WLAN 发射功率限值。更多信息请参阅上文的符合性声明 / 该 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限值。更多详细信息请参阅上文的符合性声明 / 该 MikroTik 设备符合 ETSI 规定中的最大 WLAN 发射功率限制。更多详细信息请参阅上文的符合性声明。 ![Read the instructions pictogram](ASSET) 在 5150 至 5350 MHz 频段运行时，本设备的 WLAN 功能仅限于室内使用。 / 在 5150 至 5350 MHz 频率范围内运行时，本设备的 WLAN 功能仅限室内使用。 / 在 5150 至 5350 MHz 频段运行时，本设备的 WLAN 功能仅限于室内使用。 / 在 5150 至 5350 MHz 频率范围内运行时，本设备的 WLAN 功能仅限室内使用。 / 在 5150 至 5350 MHz 频段运行时，本设备的 WLAN 功能仅限于室内使用。 / 在 5150 至 5350 MHz 频率范围内运行时，本设备的 WLAN 功能仅限室内使用。 :::"
  ],
  "titles": [
   {
@@ -927,6 +929,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Wireless Wire Cube Pro、Cube 60Pro ac",
+   "original": "Wireless Wire Cube Pro、Cube 60Pro ac",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Wireless Wire Dish",
    "original": "Wireless Wire Dish",
    "reason": "model-kept-proper-noun"
@@ -992,6 +999,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "hAP ax S",
+   "original": "hAP ax S",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "hAP ax lite",
    "original": "hAP ax lite",
    "reason": "model-kept-proper-noun"
@@ -1009,6 +1021,21 @@
   {
    "key": "hAP ax³",
    "original": "hAP ax³",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP be lite",
+   "original": "hAP be lite",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP lite",
+   "original": "hAP lite",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP lite TC",
+   "original": "hAP lite TC",
    "reason": "model-kept-proper-noun"
   },
   {

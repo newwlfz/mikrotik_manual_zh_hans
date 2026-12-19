@@ -1,73 +1,72 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T160520Z-6541d3",
- "started_at": "2026-12-19T16:05:20.715Z",
- "started_ms": 1797696320715,
+ "run_id": "20261219T163342Z-8f86e8",
+ "started_at": "2026-12-19T16:33:42.222Z",
+ "started_ms": 1797698022222,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797697820715,
- "deadline": "2026-12-19T16:30:20.715Z",
+ "deadline_ms": 1797699522222,
+ "deadline": "2026-12-19T16:58:42.222Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T16:29:36.206Z",
- "stopped_ms": 1797697776206,
- "elapsed_ms": 1455491,
- "headroom_ms": 44509,
+ "finished_at": "2026-12-19T16:57:57.513Z",
+ "stopped_ms": 1797699477513,
+ "elapsed_ms": 1455291,
+ "headroom_ms": 44709,
  "cursor": {
   "section": "hardware",
-  "file_rel": "indoor-wireless/hap-ax-s.md",
-  "page_index": 39
+  "file_rel": "indoor-wireless/hap-mini.md",
+  "page_index": 38
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
-  "docs/wireless/abgn/hwmpplus-mesh.md",
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/data-over-powerlines/pwr-line-ap.md",
   "hardware/ghz-products/cube-60g-ac.md",
   "hardware/accessories/mqs.md",
-  "hardware/accessories/woobm-usb.md",
   "hardware/ghz-products/cube-lite60.md",
+  "hardware/accessories/woobm-usb.md",
+  "hardware/ghz-products/wireless-wire-cube-pro-cube-60pro-ac.md",
+  "hardware/ghz-products/wap-60g-series.md",
   "hardware/ghz-products/lhg-60g.md",
   "hardware/ghz-products/nray-series.md",
-  "hardware/ghz-products/wap-60g-series.md",
   "hardware/ghz-products/wireless-wire-cube.md",
-  "hardware/index.md",
-  "hardware/ghz-products/wireless-wire-cube-pro-cube-60pro-ac.md",
   "hardware/ghz-products/wireless-wire-dish.md",
   "hardware/indoor-wireless/audience.md",
   "hardware/indoor-wireless/cap-ac.md",
   "hardware/indoor-wireless/cap-lite.md",
-  "hardware/indoor-wireless/cap-ax.md",
   "hardware/indoor-wireless/cap-xl-ac.md",
-  "hardware/indoor-wireless/chateau-pro-ax.md",
   "hardware/indoor-wireless/cap.md",
+  "hardware/indoor-wireless/cap-ax.md",
   "hardware/indoor-wireless/hap-ac-2.md",
-  "hardware/indoor-wireless/hap-ac.md",
-  "hardware/indoor-wireless/hap-ac-lite-tc.md",
   "hardware/indoor-wireless/hap-ac-lite.md",
-  "hardware/indoor-wireless/hap-ax-lite-lte6.md",
+  "hardware/indoor-wireless/hap-ac-lite-tc.md",
   "hardware/indoor-wireless/hap-ac3.md",
-  "hardware/indoor-wireless/hap-ax-lite.md",
-  "hardware/indoor-wireless/hap-ax-2.md",
-  "hardware/indoor-wireless/hap-ax-3.md",
+  "hardware/indoor-wireless/hap-ac.md",
+  "hardware/indoor-wireless/hap-ax-s.md",
   "hardware/indoor-wireless/hap-be-lite.md",
+  "hardware/indoor-wireless/hap-ax-3.md",
+  "hardware/indoor-wireless/hap-ax-2.md",
   "hardware/indoor-wireless/hap-be-media.md",
-  "hardware/indoor-wireless/hap-ax-s.md"
+  "hardware/indoor-wireless/hap-lite-tc.md",
+  "hardware/indoor-wireless/indoor-wireless.md",
+  "hardware/indoor-wireless/hap-lite.md",
+  "hardware/indoor-wireless/hap.md",
+  "hardware/indoor-wireless/l009uigs-2haxd-in.md",
+  "hardware/indoor-wireless/hap-mini.md"
  ],
- "completed_pages": 39,
+ "completed_pages": 38,
  "pending": {
-  "blocks": 9966,
-  "titles": 321,
+  "blocks": 9687,
+  "titles": 315,
   "labels": 2,
   "descriptions": 2,
-  "pages": 362,
-  "units": 10291,
+  "pages": 355,
+  "units": 10006,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -88,8 +87,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 8405,
-    "titles": 177,
+    "blocks": 8126,
+    "titles": 171,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -235,14 +234,6 @@
    },
    {
     "section": "hardware",
-    "path": "ghz-products/wireless-wire-cube-pro-cube-60pro-ac.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "ghz-products/wireless-wire-cube.md",
     "blocks": 1,
     "title": false,
@@ -275,14 +266,6 @@
    },
    {
     "section": "hardware",
-    "path": "indoor-wireless/cap-ax.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "indoor-wireless/cap-lite.md",
     "blocks": 1,
     "title": false,
@@ -308,7 +291,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-ac-2.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -324,7 +307,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/hap-ac-lite.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -347,7 +330,7 @@
    },
    {
     "section": "hardware",
-    "path": "indoor-wireless/hap-ax-2.md",
+    "path": "indoor-wireless/hap-ax-3.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -355,15 +338,23 @@
    },
    {
     "section": "hardware",
-    "path": "indoor-wireless/hap-ax-3.md",
-    "blocks": 3,
+    "path": "indoor-wireless/hap-lite-tc.md",
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
-    "path": "indoor-wireless/hap-ax-s.md",
+    "path": "indoor-wireless/hap-lite.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "indoor-wireless/hap-mini.md",
     "blocks": 6,
     "title": true,
     "sidebar_label": false,
@@ -371,55 +362,7 @@
    },
    {
     "section": "hardware",
-    "path": "indoor-wireless/hap-be-lite.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/hap-be-media.md",
-    "blocks": 18,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/hap-lite-tc.md",
-    "blocks": 62,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/hap-lite.md",
-    "blocks": 60,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/hap-mini.md",
-    "blocks": 55,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "indoor-wireless/hap.md",
-    "blocks": 60,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "indoor-wireless/indoor-wireless.md",
     "blocks": 1,
     "title": true,
     "sidebar_label": false,
@@ -428,7 +371,7 @@
    {
     "section": "hardware",
     "path": "indoor-wireless/l009uigs-2haxd-in.md",
-    "blocks": 36,
+    "blocks": 29,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -3014,26 +2957,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1603,
-  "shard_entries": 49607,
-  "merged_entries": 48951
+  "shard_files": 1607,
+  "shard_entries": 49674,
+  "merged_entries": 49010
  },
  "counts": {
-  "translated": 1367,
-  "llm_translated": 476,
-  "tm_reused": 891,
-  "titles": 24,
+  "translated": 473,
+  "llm_translated": 61,
+  "tm_reused": 412,
+  "titles": 8,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T153512Z-faade3",
+  "run_id": "20261219T160520Z-6541d3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T15:35:12.133Z",
-  "finished_at": "2026-12-19T15:59:15.312Z",
+  "started_at": "2026-12-19T16:05:20.715Z",
+  "finished_at": "2026-12-19T16:29:36.206Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 608,
-  "tm_merged_entries": 48631
+  "translated": 1367,
+  "tm_merged_entries": 48951
  }
 }

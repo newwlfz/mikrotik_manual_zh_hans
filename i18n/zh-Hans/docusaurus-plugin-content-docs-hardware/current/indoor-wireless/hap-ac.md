@@ -3,7 +3,7 @@ title: "hAP ac"
 slug: /hap-ac
 source: https://manual.mikrotik.com/hardware/hap-ac
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T16:05:19.696Z"
+translated_at: "2026-12-19T16:33:41.165Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

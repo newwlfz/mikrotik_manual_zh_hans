@@ -3,7 +3,7 @@ title: "hAP ax S"
 slug: /hap-ax-s
 source: https://manual.mikrotik.com/hardware/hap-ax-s
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T16:05:19.696Z"
+translated_at: "2026-12-19T16:33:41.165Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -89,55 +89,55 @@ translation_source: "llm"
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
-| Product code | E62iUGS-2axD5axT |
-| Architecture | ARM 32bit |
-| CPU | EN7562CT, Dual-Core, 950 MHz |
-| CPU core count | 2 |
-| CPU threads count | 2 |
-| Switch chip model | EN7523 |
-| Operating system | RouterOS, license 4 |
+| 产品代码 | E62iUGS-2axD5axT |
+| 架构 | ARM 32bit |
+| CPU | EN7562CT，双核，950 MHz |
+| CPU 核心数 | 2 |
+| CPU 线程数 | 2 |
+| 交换芯片型号 | EN7523 |
+| 操作系统 | RouterOS，许可证 4 |
 | RAM | 512 MB |
-| Storage | 128 MB NAND |
-| Operating temperature | -40 °C to +70 °C |
-| Wireless 2.4 GHz Max Data Rate | 574 Mbit/s |
-| Wireless 2.4 GHz Number of Chains | 2 |
-| Wireless 2.4 GHz Standards | 802.11b/g/n/ax |
-| Antenna Gain (2.4 GHz) | 5.5 dBi |
-| Wireless 2.4 GHz Chip Model | MT7916 |
-| Wireless 2.4 GHz Generation | Wi-Fi 6 |
-| Wireless 5 GHz Max Data Rate | 2400 Mbit/s |
-| Wireless 5 GHz Number of Chains | 3 |
-| Wireless 5 GHz Standards | 802.11a/n/ac/ax |
-| Antenna Gain (5 GHz) | 6.5 dBi |
-| Wireless 5 GHz Chip Model | MT7976 |
-| Wireless 5 GHz Generation | Wi-Fi 6 |
-| Wi-Fi speed | AX3000 |
-| Ethernet | 5 |
-| PoE-out | 1 (Ether5) |
-| SFP port | 1 × SFP (2.5G supported) |
-| USB ports | 1 × USB Type-A |
-| USB power reset | Yes |
-| Max USB current | 1 A |
-| DC inputs | 2 (DC jack, PoE-IN) |
-| DC jack input voltage | 12–28 V |
-| PoE in | Passive PoE |
-| PoE in voltage | 18–28 V |
-| PoE-out ports | Ether5 (Passive PoE) |
-| PoE-out max current | 0.6 A |
-| PoE-out total power | 16.8 W |
-| Max power consumption | 34 W |
-| Max power consumption without attachments | 11 W |
-| IP rating | IP20 |
-| Other | CPU temperature monitor |
+| 存储 | 128 MB NAND |
+| 工作温度 | -40 °C 至 +70 °C |
+| 无线 2.4 GHz 最大数据速率 | 574 Mbit/s |
+| 无线 2.4 GHz 链数 | 2 |
+| 无线 2.4 GHz 标准 | 802.11b/g/n/ax |
+| 天线增益（2.4 GHz） | 5.5 dBi |
+| 无线 2.4 GHz 芯片型号 | MT7916 |
+| 无线 2.4 GHz 代际 | Wi-Fi 6 |
+| 无线 5 GHz 最大数据速率 | 2400 Mbit/s |
+| 无线 5 GHz 链数 | 3 |
+| 无线 5 GHz 标准 | 802.11a/n/ac/ax |
+| 天线增益（5 GHz） | 6.5 dBi |
+| 无线 5 GHz 芯片型号 | MT7976 |
+| 无线 5 GHz 代际 | Wi-Fi 6 |
+| Wi-Fi 速率 | AX3000 |
+| 以太网 | 5 |
+| PoE-out | 1（Ether5） |
+| SFP 端口 | 1 × SFP（支持 2.5G） |
+| USB 端口 | 1 × USB Type-A |
+| USB 电源复位 | 是 |
+| 最大 USB 电流 | 1 A |
+| DC 输入 | 2（DC 插孔，PoE-IN） |
+| DC 插孔输入电压 | 12–28 V |
+| PoE 输入 | Passive PoE |
+| PoE 输入电压 | 18–28 V |
+| PoE-out 端口 | Ether5（Passive PoE） |
+| PoE-out 最大电流 | 0.6 A |
+| PoE-out 总功率 | 16.8 W |
+| 最大功耗 | 34 W |
+| 无附加设备时最大功耗 | 11 W |
+| IP 等级 | IP20 |
+| 其他 | CPU 温度监控 |
 
-For more information about this product, specifications and pictures please visit our web page: https://mikrotik.com/product/hap_ax_s
+有关本产品、规格和图片的更多信息，请访问网页：https://mikrotik.com/product/hap_ax_s
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## Safety notice
+## 安全须知 {#safety-notice}
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。

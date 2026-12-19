@@ -3,7 +3,7 @@ title: "hAP ax²"
 slug: /hap-ax-2
 source: https://manual.mikrotik.com/hardware/hap-ax-2
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T16:05:19.696Z"
+translated_at: "2026-12-19T16:33:41.165Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -241,10 +241,10 @@ CAN ICES-003 (A) / NMB-003 (A)
 
 （EN）技术规格 / （DE）技术规格 / （FR）技术规格 / （IT）技术规格 / （ES）技术规格 / （RU）技术规格：
 
-(EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d'entrée d'alimentation du produit(IT) Opzioni di ingresso alimentazione del prodotto(ES) Opciones de entrada de energía del producto(RU) Параметры входной мощности продукта
-(EN) DC Adapter Output Specification(DE) Ausgangsspezifikationen des Gleichstromadapters(FR) Spécifications de sortie de l'adaptateur de courant continu(IT) Specifiche di uscita dell'adattatore di corrente continua(ES) Especificaciones de salida del adaptador de corriente continua(RU) Выходные характеристики адаптера постоянного тока
-(EN) IP class of the enclosure(DE) IP-Klasse des Gehäuses(FR) Classe IP du boîtier(IT) Classe IP della custodia(ES) Clase de IP del recinto(RU) Класс защиты корпуса IP
-(EN) Operating Temperature(DE) Betriebstemperatur(FR) température de fonctionnement(IT) temperatura di esercizio(ES) Temperatura de funcionamiento(RU) Рабочая Температура
+(EN) 产品电源输入选项(DE) 产品电源输入选项(FR) 产品电源输入选项(IT) 产品电源输入选项(ES) 产品电源输入选项(RU) 产品电源输入选项
+(EN) 直流适配器输出规格(DE) 直流适配器输出规格(FR) 直流适配器输出规格(IT) 直流适配器输出规格(ES) 直流适配器输出规格(RU) 直流适配器输出规格
+(EN) 外壳的 IP 等级(DE) 外壳的 IP 等级(FR) 外壳的 IP 等级(IT) 外壳的 IP 等级(ES) 外壳的 IP 等级(RU) 外壳的 IP 等级
+(EN) 工作温度(DE) 工作温度(FR) 工作温度(IT) 工作温度(ES) 工作温度(RU) 工作温度
 
 电压，V
 电流，A

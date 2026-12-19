@@ -3,7 +3,7 @@ title: "hAP be lite"
 slug: /hap-be-lite
 source: https://manual.mikrotik.com/hardware/hap-be-lite
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T16:05:19.696Z"
+translated_at: "2026-12-19T16:33:41.165Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -60,55 +60,55 @@ RouterOS 在该硬件上提供 VLAN、VPN、流量整形、防火墙规则和脚
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-- 3 individual 10/100/1000 Gigabit Ethernet ports, supporting automatic cross/straight cable correction (Auto MDI/X), so you can use either straight or cross-over cables for connecting to other network devices.
-- One 2.5 Gigabit Ethernet port.
+- 3 个独立的 10/100/1000 千兆以太网端口，支持自动纠正交叉线和直通线（Auto MDI/X），因此可使用直通线或交叉线连接其他网络设备。
+- 1 个 2.5 千兆以太网端口。
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-The reset button has three functions:
+`reset` 按钮有三种功能：
 
-- Hold this button during boot time until the green LED light starts flashing, release the button to reset RouterOS configuration.
-- Keep holding the reset button until the LED turns solid, then release it to enable CAP mode. The device will then start searching for a CAPsMAN server.
-- To reinstall RouterOS using the [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
-  - **Regular Booter:** To enter etherboot mode, press the **Reset** button after powering on the device and waiting 1–2 seconds.
-  - **Backup Booter:** Power off the device. Press and hold the **Reset** button, then power on the device. Wait for the **LED** sequence (blinking → steady → off), then release the button. The device will boot into **BOOTP** mode, ready for RouterOS reinstallation with **Netinstall**. Depending on the model, this may be indicated by the **USR, USER, System**, or **ACT** LED, or by the SFP port LED.
+- 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
+- 如需使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 工具重新安装 RouterOS，请将设备进入 BOOTP 模式。提供两种 booter 选项：**Regular Booter** 和 **Backup Booter**。建议验证这两个选项，以防其中一个无法工作。
+  - **Regular Booter:** 要进入 etherboot 模式，请在设备通电并等待 1–2 秒后按下 **Reset** 按钮。
+  - **Backup Booter:** 关闭设备电源。按住 **Reset** 按钮，然后给设备通电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，准备好使用 **Netinstall** 重新安装 RouterOS。具体取决于型号，这可能会通过 **USR, USER, System** 或 **ACT** LED 指示，或通过 SFP 端口 LED 指示。
 
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
-## Specifications
+## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 数值 |
 | --- | --- |
-| Product code | A42G-HbeP |
-| Architecture | ARM 32bit |
+| 产品代码 | A42G-HbeP |
+| 架构 | ARM 32bit |
 | CPU | AN7563PT |
-| CPU core count | 2 |
-| CPU threads count | 2 |
-| CPU nominal frequency | 950 MHz |
-| Switch chip model | AN7563PT |
+| CPU 核心数 | 2 |
+| CPU 线程数 | 2 |
+| CPU 标称频率 | 950 MHz |
+| 交换芯片型号 | AN7563PT |
 | RAM | 512 MB |
-| Storage | 128 MB NAND |
-| 2.5G Ethernet | 1 |
-| Ethernet | 3 |
-| Wireless 2.4 GHz | 688 Mbit/s, 2 chains, 802.11b/g/n/ax/be, 4.4 dBi, MT7991, Wi-Fi 7 |
-| Wireless 5 GHz | 2882 Mbit/s, 3 chains, 802.11a/n/ac/ax/be, 7 dBi, MT7991, Wi-Fi 7 |
-| Wi-Fi speed | BE3600 |
-| Operating system | RouterOS, license 4 |
-| Operating temperature | -40 °C to +50 °C |
-| Cooling type | Passive |
-| DC inputs | 1 (USB-C) |
-| DC jack input voltage | 5 V |
-| Max power consumption | 12 W |
-| Certification | CE, FCC, IC, EAC, RoHS |
-| IP rating | IP20 |
-| CPU temperature monitor | Yes |
+| 存储 | 128 MB NAND |
+| 2.5G 以太网 | 1 |
+| 以太网 | 3 |
+| 无线 2.4 GHz | 688 Mbit/s，2 条链，802.11b/g/n/ax/be，4.4 dBi，MT7991，Wi-Fi 7 |
+| 无线 5 GHz | 2882 Mbit/s，3 条链，802.11a/n/ac/ax/be，7 dBi，MT7991，Wi-Fi 7 |
+| Wi-Fi 速率 | BE3600 |
+| 操作系统 | RouterOS，许可证 4 |
+| 工作温度 | -40 °C 至 +50 °C |
+| 散热类型 | 被动散热 |
+| DC 输入 | 1（USB-C） |
+| DC 插孔输入电压 | 5 V |
+| 最大功耗 | 12 W |
+| 认证 | CE, FCC, IC, EAC, RoHS |
+| IP 等级 | IP20 |
+| CPU 温度监控 | 支持 |
 
-For more information about this product, specifications and pictures please visit our web page: https://mikrotik.com/product/hap_be_lite
+有关本产品的更多信息、规格和图片，请访问产品页面：https://mikrotik.com/product/hap_be_lite
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in **`/system resource`**. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 **`/system resource`** 中查看。其他操作系统尚未测试。
 
-## Safety notice
+## 安全须知 {#safety-notice}
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。

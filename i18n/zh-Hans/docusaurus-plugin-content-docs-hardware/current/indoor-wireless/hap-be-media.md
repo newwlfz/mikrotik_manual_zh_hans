@@ -3,7 +3,7 @@ title: "hAP be³ Media"
 slug: /hap-be-media
 source: https://manual.mikrotik.com/hardware/hap-be-media
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T16:05:19.696Z"
+translated_at: "2026-12-19T16:33:41.165Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -59,73 +59,73 @@ hAP be³ Media 是一款集 Wi-Fi 7 路由器、接入点和媒体中心于一�
 
 ## 配置 {#configuration}
 
-The device comes preconfigured as a router. The WAN port (Ethernet1) is protected by a firewall and runs a DHCP client, while all other Ethernet ports and the wireless interface are part of the LAN bridge.
+设备已预配置为路由器。WAN 端口（Ethernet1）受防火墙保护并运行 DHCP Client，其余所有以太网端口和无线接口都属于 LAN 网桥。
 
-To set up the device, connect the ISP cable to Ethernet1 and plug the unit into a power source. Access the device through any Ethernet port except Ethernet1, or join the default Wi-Fi network named "MikroTik-...". The Wi-Fi password is printed on the sticker on the device.
+要设置设备，请将 ISP 线缆连接到 Ethernet1，并将设备接通电源。通过除 Ethernet1 以外的任意以太网端口访问设备，或加入名为“MikroTik-...”的默认 Wi-Fi 网络。Wi-Fi 密码印在设备上的贴纸中。
 
-You can connect with the mobile app, WebFig in a web browser or the **WinBox** tool from https://mt.lv/winbox. Configure the device with the default IP address `192.168.88.1`. If that address is unreachable, open **WinBox**, select the "**Neighbors**" tab and find the device.
+可以使用移动应用、Web 浏览器中的 WebFig 或来自 https://mt.lv/winbox 的 **WinBox** 工具进行连接。使用默认 IP 地址 `192.168.88.1` 配置设备。如果该地址无法访问，请打开 **WinBox**，选择“**Neighbors**”选项卡并查找设备。
 
-For a step-by-step guide to the default configuration and setting up your own Wi-Fi network, see [First steps with the hAP be³ Media](./docs/wireless/wifi/first-steps-hap-be3-media/).
+有关默认配置和设置自己的 Wi-Fi 网络的分步指南，请参阅 [hAP be³ Media 入门](./docs/wireless/wifi/first-steps-hap-be3-media/)。
 
-For recovery, the firmware can be reinstalled over the network using the Reset button.
+如需恢复，可使用 Reset 按钮通过网络重新安装固件。
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
-- 5 2.5 Gigabit Ethernet ports, supporting automatic cross/straight cable correction (Auto MDI/X), so you can use either straight or cross-over cables for connecting to other network devices.
-- Three USB ports: one USB-C and two USB type-A.
-- One microSD card slot.
+- 5 个 2.5 Gigabit 以太网端口，支持自动交叉/直通线缆纠正（Auto MDI/X），因此可使用直通线或交叉线连接其他网络设备。
+- 三个 USB 端口：一个 USB-C 和两个 USB type-A。
+- 一个 microSD 卡槽。
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-The reset button has three functions:
+`reset` 按钮有三种功能：
 
-- Hold this button during boot time until the green LED light starts flashing, release the button to reset RouterOS configuration.
-- Keep holding the reset button until the LED turns solid, then release it to enable CAP mode. The device will then start searching for a CAPsMAN server.
-- To reinstall RouterOS using the [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) utility, enter the device into BOOTP mode. Two booter options are available: the **Regular Booter** and the **Backup Booter**. It is recommended to verify both options in case one does not work.
-  - **Regular Booter:** To enter etherboot mode, press the **Reset** button after powering on the device and waiting 1–2 seconds.
-  - **Backup Booter:** Power off the device. Press and hold the **Reset** button, then power on the device. Wait for the **LED** sequence (blinking → steady → off), then release the button. The device will boot into **BOOTP** mode, ready for RouterOS reinstallation with **Netinstall**. Depending on the model, this may be indicated by the **USR, USER, System**, or **ACT** LED, or by the SFP port LED.
+- 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
+- 如需使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 工具重新安装 RouterOS，请将设备进入 BOOTP 模式。提供两种 booter 选项：**Regular Booter** 和 **Backup Booter**。建议验证这两个选项，以防其中一个无法工作。
+  - **Regular Booter:** 要进入 etherboot 模式，请在设备通电并等待 1–2 秒后按下 **Reset** 按钮。
+  - **Backup Booter:** 关闭设备电源。按住 **Reset** 按钮，然后给设备通电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，准备好使用 **Netinstall** 重新安装 RouterOS。具体取决于型号，这可能会通过 **USR, USER, System** 或 **ACT** LED 指示，或通过 SFP 端口 LED 指示。
 
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
-## Specifications
+## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
-| Product code | MA53UG+HbeH |
-| Architecture | ARM 64bit |
+| 产品代码 | MA53UG+HbeH |
+| 架构 | ARM 64bit |
 | CPU | IPQ-5322 |
-| CPU core count | 4 |
-| CPU threads count | 4 |
-| CPU nominal frequency | Up to 1.5 GHz (auto) |
-| Switch chip model | QCA8386 |
-| RAM | 2 GB |
-| Storage | 512 MB NAND |
-| 2.5G Ethernet | 5 |
-| USB ports | 3 × USB 3.0 Type-A (max 1.5 A) |
-| Wireless 2.4 GHz | 688 Mbit/s, 2 chains, 802.11b/g/n/ax/be, 4 dBi, IPQ-5322, Wi-Fi 7 |
-| Wireless 5 GHz | 2882 Mbit/s, 2 chains, 802.11a/n/ac/ax/be, 7.5 dBi, QCM-8083, Wi-Fi 7 |
-| Wireless 6 GHz | 5764 Mbit/s, 2 chains, 802.11ax/be, 8 dBi, QXM-8086, Wi-Fi 7 |
-| Wi-Fi speed | BE9300 |
-| Bluetooth | 5.4 |
-| Operating system | RouterOS, license 6 |
-| Operating temperature | -30 °C to +50 °C |
-| Cooling type | Passive |
-| DC inputs | 2 (DC jack, PoE-in) |
-| DC jack input voltage | 24–57 V |
-| PoE in | 802.3af/at |
-| PoE in voltage | 24–57 V |
-| Max power consumption | 29 W |
-| Max power consumption without attachments | 20 W |
-| Certification | CE, FCC, IC, EAC, RoHS |
-| IP rating | IP20 |
-| CPU temperature monitor | Yes |
+| CPU 核心数 | 4 |
+| CPU 线程数 | 4 |
+| CPU 标称频率 | 最高 1.5 GHz（自动） |
+| 交换芯片型号 | QCA8386 |
+| 内存 | 2 GB |
+| 存储 | 512 MB NAND |
+| 2.5G 以太网 | 5 |
+| USB 端口 | 3 × USB 3.0 Type-A（最大 1.5 A） |
+| 无线 2.4 GHz | 688 Mbit/s，2 条空间流，802.11b/g/n/ax/be，4 dBi，IPQ-5322，Wi-Fi 7 |
+| 无线 5 GHz | 2882 Mbit/s，2 条空间流，802.11a/n/ac/ax/be，7.5 dBi，QCM-8083，Wi-Fi 7 |
+| 无线 6 GHz | 5764 Mbit/s，2 条空间流，802.11ax/be，8 dBi，QXM-8086，Wi-Fi 7 |
+| Wi-Fi 速率 | BE9300 |
+| 蓝牙 | 5.4 |
+| 操作系统 | RouterOS，许可证 6 |
+| 工作温度 | -30 °C 至 +50 °C |
+| 散热类型 | 被动 |
+| DC 输入 | 2（DC 插孔、PoE-in） |
+| DC 插孔输入电压 | 24–57 V |
+| PoE 输入 | 802.3af/at |
+| PoE 输入电压 | 24–57 V |
+| 最大功耗 | 29 W |
+| 不含附件时的最大功耗 | 20 W |
+| 认证 | CE，FCC，IC，EAC，RoHS |
+| IP 等级 | IP20 |
+| CPU 温度监控 | 支持 |
 
-For more information about this product, specifications and pictures please visit our web page: https://mikrotik.com/product/hap_be3_media
+有关该产品的更多信息、规格和图片，请访问网页：https://mikrotik.com/product/hap_be3_media
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in **`/system resource`**. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本列于 **`/system resource`** 中。其他操作系统尚未经过测试。
 
-## Safety notice
+## 安全须知 {#safety-notice}
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
