@@ -1,79 +1,57 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T041700Z-25d515",
- "started_at": "2026-12-19T04:17:00.156Z",
- "started_ms": 1797653820156,
+ "run_id": "20261219T044559Z-c51e5c",
+ "started_at": "2026-12-19T04:45:59.358Z",
+ "started_ms": 1797655559358,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797655320156,
- "deadline": "2026-12-19T04:42:00.156Z",
+ "deadline_ms": 1797657059358,
+ "deadline": "2026-12-19T05:10:59.358Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T04:41:00.155Z",
- "stopped_ms": 1797655260155,
- "elapsed_ms": 1439999,
- "headroom_ms": 60001,
+ "finished_at": "2026-12-19T05:10:30.093Z",
+ "stopped_ms": 1797657030093,
+ "elapsed_ms": 1470735,
+ "headroom_ms": 29265,
  "cursor": {
   "section": "docs",
-  "file_rel": "firewall-and-quality-of-service/firewall/mangle.md",
-  "page_index": 39
+  "file_rel": "firewall-and-quality-of-service/queues/queue-burst.md",
+  "page_index": 17
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
-  "docs/cli-reference/compare-versions.md",
-  "docs/developer-guides/scripting/console-inspect.md",
-  "docs/containers/user-guides/container-matrix-synapse.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/dynamic-dns.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/flood-ping.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/downgrading-routeros.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/graphing.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/ip-scan.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/log.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/health.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/ping.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/profiler.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/resource.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/speed-test.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/torch.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/netwatch.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/traceroute.md",
-  "docs/developer-guides/scripting.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/watchdog.md",
-  "docs/diagnostics-monitoring-and-troubleshooting.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/traffic-flow.md",
-  "docs/firewall-and-quality-of-service/firewall/address-lists.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/snmp.md",
-  "docs/firewall-and-quality-of-service/connection-tracking.md",
-  "docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
-  "docs/diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
-  "docs/firewall-and-quality-of-service/firewall/nat.md",
   "docs/firewall-and-quality-of-service/firewall/layer7.md",
+  "docs/cli-reference/compare-versions.md",
+  "docs/containers/user-guides/container-matrix-synapse.md",
+  "docs/firewall-and-quality-of-service/firewall/mangle.md",
+  "docs/firewall-and-quality-of-service/firewall.md",
+  "docs/firewall-and-quality-of-service/firewall/raw.md",
+  "docs/firewall-and-quality-of-service/nat-pmp.md",
+  "docs/firewall-and-quality-of-service/kid-control.md",
   "docs/firewall-and-quality-of-service/firewall/filter.md",
-  "docs/firewall-and-quality-of-service/firewall/mangle.md"
+  "docs/firewall-and-quality-of-service/firewall/nat.md",
+  "docs/firewall-and-quality-of-service/queues/pcq-example.md",
+  "docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs/firewall-and-quality-of-service/packet-flow-in-routeros.md",
+  "docs/firewall-and-quality-of-service/queues/queue-burst.md"
  ],
- "completed_pages": 39,
+ "completed_pages": 17,
  "pending": {
-  "blocks": 24679,
-  "titles": 624,
+  "blocks": 24403,
+  "titles": 620,
   "labels": 2,
-  "descriptions": 302,
-  "pages": 734,
-  "units": 25607,
+  "descriptions": 293,
+  "pages": 725,
+  "units": 25318,
   "bySection": {
    "docs": {
-    "blocks": 11108,
-    "titles": 220,
+    "blocks": 10832,
+    "titles": 216,
     "sidebar_labels": 0,
-    "descriptions": 300
+    "descriptions": 291
    },
    "docs-7.25": {
     "blocks": 99,
@@ -131,72 +109,8 @@
    },
    {
     "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/filter.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/layer7.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/mangle.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/nat.md",
-    "blocks": 37,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/raw.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/kid-control.md",
-    "blocks": 30,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/nat-pmp.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
-    "blocks": 129,
+    "blocks": 105,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -204,23 +118,15 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-    "blocks": 78,
+    "blocks": 53,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/pcq-example.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "firewall-and-quality-of-service/queues/queue-burst.md",
-    "blocks": 16,
+    "blocks": 9,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -5990,26 +5896,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1456,
-  "shard_entries": 37485,
-  "merged_entries": 37099
+  "shard_files": 1461,
+  "shard_entries": 37763,
+  "merged_entries": 37377
  },
  "counts": {
-  "translated": 1365,
-  "llm_translated": 494,
-  "tm_reused": 871,
-  "titles": 24,
-  "labels": 3,
+  "translated": 472,
+  "llm_translated": 251,
+  "tm_reused": 221,
+  "titles": 6,
+  "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T034747Z-dea698",
+  "run_id": "20261219T041700Z-25d515",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T03:47:47.447Z",
-  "finished_at": "2026-12-19T04:11:55.819Z",
+  "started_at": "2026-12-19T04:17:00.156Z",
+  "finished_at": "2026-12-19T04:41:00.155Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1363,
-  "tm_merged_entries": 35976
+  "translated": 1365,
+  "tm_merged_entries": 37099
  }
 }

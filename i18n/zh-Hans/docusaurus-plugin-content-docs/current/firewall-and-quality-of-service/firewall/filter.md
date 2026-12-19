@@ -1,17 +1,18 @@
 ---
 sidebar_key: "firewall-and-quality-of-service/firewall/filter"
 sidebar_position: 3
-title: "Filter"
-description: 'The firewall filter of RouterOS accepts or drops packets in the input, forward and output chains. Add rules to the default firewall, for example to allow a service from the internet, block a device or isolate a guest network, or build an IPv4 and IPv6 firewall from the start.'
+title: "过滤器"
+description: "RouterOS 的防火墙过滤器在 input、forward 和 output 链中接受或丢弃数据包。向默认防火墙添加规则，例如允许来自互联网的服务、阻止某台设备或隔离访客网络，或从一开始就构建 IPv4 和 IPv6 防火墙。"
 tags:
   - 'firewall'
   - 'filtering'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
+translated_at: "2026-12-19T04:45:58.131Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "过滤器"
 ---
 
 防火墙过滤决定路由器接受哪些数据包、丢弃哪些数据包：经过路由器进出网络的数据包、发往路由器自身的数据包，以及路由器发出的数据包。
@@ -195,9 +196,9 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 5 forward  reject     60        1
 ```
 
-### Keep a guest network away from the local network
+### 使访客网络与本地网络隔离 {#keep-a-guest-network-away-from-the-local-network}
 
-The default firewall does not separate the networks behind the router from each other: a device in a guest network can reach the devices of the main network. In this example the guest network is on the interface `bridge-guest`. The rules let the guests reach the internet and the DNS server of the router. They do not separate the guest devices from each other.
+默认防火墙不会将路由器后的各个网络彼此隔离：访客网络中的设备可以访问主网络中的设备。在本示例中，访客网络位于接口 `bridge-guest` 上。这些规则允许访客访问互联网和路由器的 DNS 服务器，但不会将访客设备彼此隔离。
 
 ```ros
 /interface/list
@@ -217,13 +218,13 @@ add chain=input action=accept protocol=tcp dst-port=53 \
     place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-- The forward rule drops new connections from the guest network to everything that is not the internet. Because it matches only `connection-state=new`, the devices of the local network can still open connections to the guest devices.
-- The interface `bridge-guest` must not be in the `LAN` list: check with `/interface/list/member/print`. The default rule "drop all not coming from LAN" then keeps the guests away from the router itself, except for ICMP. The two input rules make an exception for DNS, which the router answers when `allow-remote-requests=yes` is set in `/ip/dns`.
-- The interface to the internet must be in the `WAN` list, or the forward rule also drops the guests' internet traffic.
-- The DHCP server of the router works for the guest network without a firewall rule.
-- Connections from guests to the local network that are already open stay open. The section about blocking an open connection on this page shows how to remove them.
+- 转发规则丢弃从访客网络发往除互联网以外一切目标的新连接。由于它只匹配 `connection-state=new`，本地网络中的设备仍可向访客设备发起连接。
+- 接口 `bridge-guest` 不得加入 `LAN` 列表：用 `/interface/list/member/print` 检查。这样，默认规则“drop all not coming from LAN”会使访客无法访问路由器本身，ICMP 除外。两条 input 规则为 DNS 设置例外，当 `/ip/dns` 中设置了 `allow-remote-requests=yes` 时，路由器会应答 DNS 请求。
+- 通往互联网的接口必须加入 `WAN` 列表，否则转发规则也会丢弃访客的互联网流量。
+- 路由器的 DHCP Server 无需防火墙规则即可为访客网络工作。
+- 从访客到本地网络已建立的连接会保持打开。本页中关于阻止已打开连接的章节介绍了如何移除这些连接。
 
-To check the rules, try to reach a device of the local network from a guest device, and look at the counters:
+要检查规则，请从访客设备尝试访问本地网络中的设备，并查看计数器：
 
 ```ros
 /ip/firewall/filter/print stats where in-interface-list=GUEST
@@ -240,9 +241,9 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 4 forward  drop      168        3
 ```
 
-### Log what a rule drops
+### 记录规则丢弃的内容 {#log-what-a-rule-drops}
 
-To see which packets a rule drops, turn on logging for the rule. This example logs what the default firewall drops in the input chain:
+要查看某条规则丢弃了哪些数据包，请为该规则启用日志记录。此示例记录默认防火墙在 input 链中丢弃的内容：
 
 ```ros
 /ip/firewall/filter
@@ -250,13 +251,13 @@ set [find comment="defconf: drop all not coming from LAN"] \
     log=yes log-prefix="input-drop"
 ```
 
-The log entries start with the prefix. They show the interface, the addresses, the protocol and the ports of each packet:
+日志条目的开头会带有前缀。它们显示每个数据包的接口、地址、协议和端口：
 
 ```ros
 /log/print where message~"input-drop"
 ```
 
-This rule drops what does not come from the `LAN` list, so the log also shows packets from other local networks, such as a guest network. To log what the firewall drops on the way from the internet to the local network, do the same for the rule of the forward chain:
+该规则会丢弃并非来自 `LAN` 列表的内容，因此日志中也会显示来自其他本地网络（例如访客网络）的数据包。要记录防火墙在从互联网到本地网络的过程中丢弃的内容，请对 forward 链的规则执行相同操作：
 
 ```ros
 /ip/firewall/filter
@@ -264,18 +265,18 @@ set [find comment="defconf: drop all from WAN not DSTNATed"] \
     log=yes log-prefix="forward-drop"
 ```
 
-Logging every dropped packet costs CPU time and fills the log on a router that is under attack. Turn it off when you have what you need. The command for the forward rule is the same, with the comment of that rule:
+记录每个被丢弃的数据包会消耗 CPU 时间，并在遭受攻击的路由器上填满日志。获取所需信息后，请关闭该功能。forward 规则的命令相同，只需使用该规则的注释：
 
 ```ros
 /ip/firewall/filter
 set [find comment="defconf: drop all not coming from LAN"] log=no
 ```
 
-## Block a connection that is already open
+## 阻止已建立的连接 {#block-a-connection-that-is-already-open}
 
-A drop rule that you add after the rules that accept established connections stops only new connections: connections that are already open keep working until they end.
+在允许已建立连接的规则之后添加的 drop 规则仅阻止新连接：已建立的连接在结束之前会继续工作。
 
-To stop open connections too, put the drop rule before the rules that accept or FastTrack established connections, and then remove the connections from the connection list. This example blocks the address 203.0.113.10 for all hosts behind the router:
+若要同时阻止已建立的连接，请将 drop 规则放在允许或 FastTrack 已建立连接的规则之前，然后从连接列表中移除这些连接。本例为路由器后面的所有主机阻止地址 203.0.113.10：
 
 ```ros
 /ip/firewall/filter
@@ -286,11 +287,11 @@ add chain=forward action=drop dst-address=203.0.113.10 \
 remove [find dst-address=203.0.113.10]
 ```
 
-The packets of a FastTracked connection that take the fast path bypass the filter rules. When the connection is removed from the list, its next packets go through the rules again and reach the drop rule.
+FastTracked 连接的数据包走快速路径时会绕过过滤规则。将该连接从列表中移除后，其后续数据包会再次经过规则，并到达丢弃规则。
 
-Removing a connection without the drop rule does not stop it: with the default `loose-tcp-tracking=yes` setting, the router adds the connection to the list again when its next packet arrives. See [Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking).
+在未设置 drop 规则的情况下移除连接并不能阻止该连接：在默认的 `loose-tcp-tracking=yes` 设置下，下一个数据包到达时，路由器会再次将该连接添加到列表中。详情请参阅 [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking)。
 
-To check, look at the counters of the rule, and make sure that the connection list has no entry for the address: `/ip/firewall/connection/print where dst-address=203.0.113.10`.
+检查时，查看该规则的计数器，并确认连接列表中没有该地址的条目：`/ip/firewall/connection/print where dst-address=203.0.113.10`。
 
 ```ros
 /ip/firewall/filter/print stats where comment~"Block"
@@ -303,9 +304,9 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 0 forward  drop    38 532       17
 ```
 
-## Build an IPv4 firewall
+## 构建 IPv4 防火墙 {#build-an-ipv4-firewall}
 
-This section builds a firewall on a router that has no filter rules. It uses the interface lists `WAN` for the interfaces towards the internet and `LAN` for the local interfaces. If the router does not have the lists, create them first. In this example `ether1` is the interface to the internet and `bridge` is the local bridge:
+本节在没有过滤规则的 RouterOS 路由器上构建防火墙。它使用接口列表 `WAN` 表示通往互联网的接口，`LAN` 表示本地接口。如果路由器尚未创建这些列表，请先创建。在本示例中，`ether1` 是通往互联网的接口，`bridge` 是本地网桥：
 
 ```ros
 /interface/list
@@ -316,20 +317,20 @@ add list=WAN interface=ether1
 add list=LAN interface=bridge
 ```
 
-The filter does not translate addresses. For internet access of a network with private addresses, the router also needs a source NAT rule, see [NAT](/docs/firewall-and-quality-of-service/firewall/nat).
+过滤器不转换地址。要让使用私有地址的网络访问互联网，路由器还需要源 NAT 规则，请参阅 [NAT](/docs/firewall-and-quality-of-service/firewall/nat)。
 
-Follow these rules of thumb:
+遵循以下经验法则：
 
-- Accept established and related connections first, so that the remaining rules work only with new connections. This decreases the load on the router.
-- Accept what you need.
-- Drop everything else. You can set `log=yes` on the drop rules to log attackers, but logging adds load to the CPU during heavy attacks.
+- 首先接受已建立和相关的连接，这样其余规则只需处理新连接。这可以降低路由器的负载。
+- 接受所需的内容。
+- 丢弃其余所有内容。可以在丢弃规则上设置 `log=yes` 以记录攻击者，但在大量攻击期间，日志记录会增加 CPU 负载。
 
-### Protect the router
+### 保护路由器 {#protect-the-router}
 
-The input chain protects the router itself. In this example, any address can send ICMP packets to the router, for example a ping. Only the addresses 192.168.88.2-192.168.88.254 of the local network have access to everything else. Replace the range with the addresses of your network.
+input 链用于保护路由器本身。在本示例中，任何地址都可以向路由器发送 ICMP 数据包，例如 Ping。只有本地网络中的地址 192.168.88.2-192.168.88.254 可以访问其他所有内容。请将该范围替换为你的网络地址。
 
 :::warning
-The last rule of this block drops every connection to the router that the rules before it do not accept. Before you add the rules, make sure that the address from which you manage the router is in the `allowed_to_router` list and that its interface is in the `LAN` list, or use [Safe Mode](/docs/management-tools/console#safe-mode), so that you do not lock yourself out.
+该块中的最后一条规则会丢弃此前规则未接受的所有到路由器的连接。添加规则之前，请确保用于管理路由器的地址位于 `allowed_to_router` 列表中，且其接口位于 `LAN` 列表中，或者使用 [Safe Mode](/docs/management-tools/console#safe-mode)，以免将自己锁在外面。
 :::
 
 ```ros
@@ -348,13 +349,13 @@ add chain=input action=accept protocol=icmp comment="Accept ICMP"
 add chain=input action=drop comment="Drop everything else"
 ```
 
-The rule that accepts the management addresses also checks the interface. A packet from the internet that only claims to have one of these source addresses does not match it.
+接受管理地址的规则还会检查接口。来自互联网、仅声称拥有这些源地址之一的数据包不会匹配该规则。
 
-### Protect the devices of the local network
+### 保护本地网络中的设备 {#protect-the-devices-of-the-local-network}
 
-The forward chain protects the devices behind the router. In this example the firewall drops unwanted traffic and accepts everything else.
+forward 链保护路由器后方的设备。在本示例中，防火墙丢弃不需要的流量并接受其他所有流量。
 
-First create an address list with the addresses that cannot be the source or the destination of a packet on the internet:
+首先创建一个地址列表，其中包含不能作为互联网数据包源地址或目的地址的地址：
 
 ```ros
 /ip/firewall/address-list
@@ -374,7 +375,7 @@ add list=not_in_internet address=100.64.0.0/10 comment=RFC6890
 add list=not_in_internet address=240.0.0.0/4 comment=RFC6890
 ```
 
-Then add the rules:
+然后添加规则：
 
 ```ros
 /ip/firewall/filter
@@ -403,21 +404,21 @@ add chain=forward action=jump jump-target=icmp protocol=icmp \
     comment="Jump to ICMP filters"
 ```
 
-The rules do the following, in this order:
+规则按以下顺序执行：
 
-- FastTrack and accept the packets of established and related connections, so that the remaining rules see only new connections and invalid packets.
-- Drop invalid packets and log them with the prefix "invalid".
-- Drop packets from the local network to addresses that do not exist on the internet, and log them with the prefix "!public_from_LAN". If the router is behind another router with private addresses, for example the modem of the provider, or has local networks on interfaces that are not in the `LAN` list, remove those networks from the list.
-- Drop new connections from the internet that are not destination NATed, which means that no port forward matches them, and log them with the prefix "!NAT".
-- Drop packets from the internet whose source address is not a public address, and log them with the prefix "!public". The rule before it has already dropped the new connections that no port forward matches, so this rule works on the port-forwarded connections.
-- Drop packets from the local network that do not have an address of the local network, 192.168.88.0/24 in this example, and log them with the prefix "LAN_!LAN". If the router has more local networks, change the rule so that it accepts their addresses too.
-- Send the remaining ICMP packets to the `icmp` chain. The chain is created by the rules of the next block.
+- 对已建立连接和相关连接的数据包执行 FastTrack 并接受，使其余规则只能看到新连接和无效数据包。
+- 丢弃无效数据包，并使用前缀“invalid”记录日志。
+- 丢弃从本地网络发往互联网上不存在地址的数据包，并使用前缀“!public_from_LAN”记录日志。如果路由器位于另一台使用私有地址的路由器之后（例如运营商的调制解调器），或者其本地网络位于不在 `LAN` 列表中的接口上，请从列表中移除这些网络。
+- 丢弃来自互联网且未经过目的 NAT 的新连接，即没有任何端口转发与之匹配的连接，并使用前缀“!NAT”记录日志。
+- 丢弃来自互联网且源地址不是公共地址的数据包，并使用前缀“!public”记录日志。其前面的规则已经丢弃了没有任何端口转发匹配的新连接，因此该规则作用于经过端口转发的连接。
+- 丢弃来自本地网络但其地址不属于本地网络（本例中为 192.168.88.0/24）的数据包，并使用前缀“LAN_!LAN”记录日志。如果路由器有更多本地网络，请修改该规则，使其也接受这些网络的地址。
+- 将剩余的 ICMP 数据包发送到 `icmp` 链。该链由下一组规则创建。
 
-The rules log what they drop. Remove `log=yes` from the rules whose log entries you do not need.
+这些规则会记录其丢弃的内容。对于不需要日志条目的规则，请移除 `log=yes`。
 
-### Accept only the needed ICMP messages
+### 仅接受所需的 ICMP 消息 {#accept-only-the-needed-icmp-messages}
 
-The `icmp` chain accepts the ICMP types and codes that the network needs and drops the rest. The jump rule in the forward chain sends ICMP packets to it. The forward chain accepts established and related packets before the jump, so the chain processes the ICMP packets that start a connection, such as echo requests:
+`icmp` 链接受网络所需的 ICMP 类型和代码，并丢弃其余部分。forward 链中的跳转规则会将 ICMP 数据包发送到该链。forward 链在跳转之前接受已建立的数据包和相关数据包，因此该链处理发起连接的 ICMP 数据包，例如 echo requests：
 
 ```ros
 /ip/firewall/filter
@@ -438,19 +439,19 @@ add chain=icmp action=accept protocol=icmp icmp-options=12:0 \
 add chain=icmp action=drop comment="Drop all other types"
 ```
 
-## Build an IPv6 firewall
+## 构建 IPv6 防火墙 {#build-an-ipv6-firewall}
 
-The IPv6 firewall follows the same idea as the IPv4 firewall, but IPv6 needs more protocols to work, and the devices of the local network usually have public addresses.
+IPv6 防火墙遵循与 IPv4 防火墙相同的思路，但 IPv6 需要更多协议才能正常工作，而且本地网络中的设备通常拥有公网地址。
 
-### Protect the router
+### 保护路由器 {#protect-the-router-1}
 
-First create an address list with the addresses of your local network: the link-local addresses, the public prefix that your provider has assigned, and a ULA prefix if you use one. Replace `2001:db8:1::/48` and `fd12:672e:6f65:8899::/64` with your prefixes. The same list is used for the devices of the local network in the next section: a device whose address is not in the list can send only ICMPv6 to the internet.
+先创建地址列表，包含本地网络的地址：链路本地地址、提供商已分配的公共前缀，以及所使用的 ULA 前缀（如有）。将 `2001:db8:1::/48` 和 `fd12:672e:6f65:8899::/64` 替换为你的前缀。下一节中本地网络设备也使用同一列表：地址不在列表中的设备只能向互联网发送 ICMPv6。
 
 :::warning
-The last rule of this block drops every connection to the router that the rules before it do not accept. Before you add the rules, make sure that the address from which you manage the router is in the `allowed` list and that its interface is in the `LAN` list, or use [Safe Mode](/docs/management-tools/console#safe-mode).
+该块的最后一条规则会丢弃此前规则未接受的、发往路由器的所有连接。添加规则前，请确保用于管理路由器的地址位于 `allowed` 列表中，且其接口位于 `LAN` 列表中，或使用[安全模式](/docs/management-tools/console#safe-mode)。
 :::
 
-Then add the input rules:
+然后添加 input 规则：
 
 ```ros
 /ipv6/firewall/address-list
@@ -478,31 +479,31 @@ add chain=input action=accept src-address-list=allowed \
 add chain=input action=drop comment="Drop everything else"
 ```
 
-The rules do the following:
+这些规则的作用如下：
 
-- Accept the packets of established, related and untracked connections, and drop invalid packets.
-- Accept ICMPv6, which IPv6 needs for neighbor discovery.
-- Accept UDP traceroute.
-- Accept the answers to the DHCPv6 client of the router, which it uses for prefix delegation.
-- Drop packets with a link-local source address that arrive from the internet, and log them.
-- Accept packets from the addresses of the `allowed` list that arrive from the local network.
-- Drop everything else.
+- 接受处于 established、related 和 untracked 状态连接的数据包，并丢弃 invalid 数据包。
+- 接受 ICMPv6，IPv6 需要它进行邻居发现。
+- 接受 UDP traceroute。
+- 接受路由器 DHCPv6 客户端收到的应答，这些应答用于前缀委派。
+- 丢弃源地址为链路本地地址且来自互联网的数据包，并记录日志。
+- 接受来自本地网络、源地址属于 `allowed` 列表的数据包。
+- 丢弃其他所有数据包。
 
 :::note
-In setups with a DHCPv6 relay, the source address of the DHCPv6 packets can be outside the link-local range. In that case, remove the `src-address` from the rule that accepts the DHCPv6 client prefix delegation, or change it to the address of the relay.
+在部署了 DHCPv6 中继的环境中，DHCPv6 数据包的源地址可能不在链路本地地址范围内。此时，请从接受 DHCPv6 客户端前缀委派的规则中移除 `src-address`，或将其改为中继的地址。
 :::
 
-### Protect the devices of the local network
+### 保护本地网络中的设备 {#protect-the-devices-of-the-local-network-1}
 
-This step is more important for IPv6 than for IPv4. With IPv4, the devices mostly have private addresses behind NAT and cannot be reached directly from the internet. With IPv6, the devices usually have public addresses and can be reached from the internet, so they need filter rules that protect them.
+此步骤对 IPv6 比对 IPv4 更重要。在 IPv4 中，设备通常位于 NAT 后面并拥有私有地址，无法从互联网直接访问。在 IPv6 中，设备通常拥有公有地址，可以从互联网访问，因此需要保护它们的过滤规则。
 
-A basic protection of the local network:
+对本地网络的基本防护：
 
-- Accepts the packets of established, related and untracked connections.
-- Drops invalid packets.
-- Accepts ICMPv6 from the local network.
-- Accepts new connections only from the local network, from the addresses of the `allowed` list.
-- Drops everything else.
+- 接受established、related和untracked连接的数据包。
+- 丢弃无效数据包。
+- 接受来自本地网络的ICMPv6。
+- 仅接受来自本地网络的、源地址在`allowed`列表中的新建连接。
+- 丢弃其他所有数据包。
 
 ```ros
 /ipv6/firewall/filter
@@ -520,16 +521,16 @@ add chain=forward action=drop comment="Drop everything else"
 
 ## RAW filtering
 
-The firewall RAW table drops or bypasses packets before connection tracking, which reduces the load on the CPU. It is well suited for DoS and DDoS attack mitigation.
+防火墙RAW表在连接跟踪之前丢弃或旁路数据包，从而降低CPU负载。它非常适合缓解DoS和DDoS攻击。
 
-The RAW table has its own chains, `prerouting` and `output`, and does not have matchers that depend on connection tracking. Chains, properties and examples are described on the [RAW](/docs/firewall-and-quality-of-service/firewall/raw) page.
+RAW表有自己的链`prerouting`和`output`，并且没有依赖连接跟踪的匹配器。链、属性和示例在[RAW](/docs/firewall-and-quality-of-service/firewall/raw)页面中描述。
 
-## Read more
+## 阅读更多 {#read-more}
 
-- [Common Firewall Matchers and Actions](/docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions) - rule counters and the order of the matchers.
-- [Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking) - connection states and FastTrack.
-- [Building advanced firewall](/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall)
-- [Connection Rate](/docs/firewall-and-quality-of-service/user-guides/connection-rate)
-- [SSH brute-force protection](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)
-- [Syn/DoS protection](/docs/firewall-and-quality-of-service/user-guides/ddos-protection)
-- CLI reference: [`/ip/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter), [`/ipv6/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter)
+- [常见防火墙匹配器和动作](/docs/firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions) - 规则计数器与匹配器的顺序。
+- [连接跟踪](/docs/firewall-and-quality-of-service/connection-tracking) - 连接状态和 FastTrack。
+- [构建高级防火墙](/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall)
+- [连接速率](/docs/firewall-and-quality-of-service/user-guides/connection-rate)
+- [SSH 暴力破解防护](/docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention)
+- [Syn/DoS 防护](/docs/firewall-and-quality-of-service/user-guides/ddos-protection)
+- CLI 参考：[`/ip/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter)、[`/ipv6/firewall/filter`](/docs/firewall-and-quality-of-service/firewall/filter)

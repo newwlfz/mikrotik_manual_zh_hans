@@ -2,14 +2,14 @@
 sidebar_key: "firewall-and-quality-of-service/firewall/mangle"
 sidebar_position: 5
 title: "Mangle"
-description: 'The firewall mangle table of RouterOS marks packets, connections and routing decisions for other facilities, such as queues and policy routing, and changes fields of the IP header, such as the TCP MSS and DSCP.'
+description: "RouterOS 的防火墙 Mangle 表会为队列、策略路由等其他功能标记数据包、连接和路由决策，并修改 IP 报头中的字段，例如 TCP MSS 和 DSCP。"
 tags:
   - 'firewall-mangle'
   - 'ip-header-modification'
   - 'packet-marking'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
+translated_at: "2026-12-19T04:45:58.131Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -145,7 +145,7 @@ add chain=prerouting action=mark-routing new-routing-mark=to-isp2 \
 
 当第二个提供商的接口处于 down 状态时，`to-isp2` 表的路由处于非活动状态，服务器会重新使用主路由表。
 
-To check, open connections from the server and look at the counters:
+要进行检查，打开来自服务器的连接并查看计数器：
 
 ```ros
 /ip/firewall/mangle/print stats where comment~"second provider"
@@ -160,9 +160,9 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 1 prerouting  mark-routing     1 235 553      479
 ```
 
-## Set the DSCP value
+## 设置 DSCP 值 {#set-the-dscp-value}
 
-To set the DSCP field of packets, for example so that the devices after the router give priority to voice traffic, use `action=change-dscp`. This example sets DSCP 46 on the UDP packets that the PBX 10.0.0.3 sends to the internet. The rule changes only the packets that are not FastTracked.
+要设置数据包的 DSCP 字段（例如让路由器之后的设备优先处理语音流量），请使用 `action=change-dscp`。此示例为 PBX 10.0.0.3 发送到互联网的 UDP 数据包设置 DSCP 46。该规则仅修改未经 FastTrack 处理的数据包。
 
 ```ros
 /ip/firewall/mangle
@@ -182,4 +182,4 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 1 postrouting  change-dscp    255        5
 ```
 
-All actions and properties are described in the CLI reference of [`/ip/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle) and [`/ipv6/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle).
+所有操作和属性均在 [`/ip/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle) 和 [`/ipv6/firewall/mangle`](/docs/firewall-and-quality-of-service/firewall/mangle) 的 CLI 参考中说明。

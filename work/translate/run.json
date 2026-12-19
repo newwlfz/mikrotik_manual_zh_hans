@@ -1,25 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T04:17:00.156Z",
- "finished_at": "2026-12-19T04:43:42.165Z",
+ "started_at": "2026-12-19T04:45:59.358Z",
+ "finished_at": "2026-12-19T05:14:23.515Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 1365,
- "translated_blocks": 494,
- "translated_titles": 24,
- "translated_sidebar_labels": 3,
+ "translated": 472,
+ "translated_blocks": 251,
+ "translated_titles": 6,
+ "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 494,
- "tm_reused": 871,
- "pages": 39,
+ "llm_translated": 251,
+ "tm_reused": 221,
+ "pages": 17,
  "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "reason": "structure",
@@ -52,9 +47,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3921,
+  "unchanged": 3951,
   "baselined": 0,
-  "created": 890,
+  "created": 860,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -165,18 +160,18 @@
   ]
  },
  "pending": {
-  "blocks": 24679,
-  "titles": 624,
+  "blocks": 24403,
+  "titles": 620,
   "labels": 2,
-  "descriptions": 302,
-  "pages": 734,
-  "units": 25607,
+  "descriptions": 293,
+  "pages": 725,
+  "units": 25318,
   "bySection": {
    "docs": {
-    "blocks": 11108,
-    "titles": 220,
+    "blocks": 10832,
+    "titles": 216,
     "sidebar_labels": 0,
-    "descriptions": 300
+    "descriptions": 291
    },
    "docs-7.25": {
     "blocks": 99,
@@ -234,72 +229,8 @@
    },
    {
     "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/filter.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/layer7.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/mangle.md",
-    "blocks": 4,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/nat.md",
-    "blocks": 37,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/raw.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/kid-control.md",
-    "blocks": 30,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/nat-pmp.md",
-    "blocks": 15,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
-    "blocks": 129,
+    "blocks": 105,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -307,23 +238,15 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-    "blocks": 78,
+    "blocks": 53,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/pcq-example.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "firewall-and-quality-of-service/queues/queue-burst.md",
-    "blocks": 16,
+    "blocks": 9,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -6093,9 +6016,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 315656,
-  "completion": 140243,
-  "calls": 214
+  "prompt": 136480,
+  "completion": 56613,
+  "calls": 96
  },
  "model": "deepseek-v4.1-flash",
  "error": null

@@ -2,13 +2,13 @@
 sidebar_key: "firewall-and-quality-of-service/firewall/layer7"
 sidebar_position: 4
 title: "Layer7"
-description: 'Layer7 protocol inspection matches regular expressions against the payload of IPv4 ICMP, TCP and UDP streams. The page covers the inspection window, direction requirements, regular expression syntax, examples for RDP and Telnet, and troubleshooting.'
+description: "Layer7 协议检测使用正则表达式匹配 IPv4 ICMP、TCP 和 UDP 流的负载。本页介绍检测窗口、方向要求、正则表达式语法、RDP 和 Telnet 示例以及故障排除。"
 tags:
   - 'layer7'
   - 'firewall'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/layer7
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
+translated_at: "2026-12-19T04:45:58.131Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -99,4 +99,4 @@ add chain=output action=accept protocol=tcp src-port=23 \
 
 常见协议的模式收集在 [l7-filter project](https://l7-filter.sourceforge.net/Pattern-HOWTO) 中，但应针对实际流量逐一验证：该项目的语法与 RouterOS regexp 引擎可能存在差异。
 
-All properties of the `/ip/firewall/layer7-protocol` menu are described in the [`/ip/firewall/layer7-protocol`](/docs/cli-reference/ip/firewall/layer7-protocol) CLI reference.
+`/ip/firewall/layer7-protocol` 菜单的所有属性在 [`/ip/firewall/layer7-protocol`](/docs/cli-reference/ip/firewall/layer7-protocol) CLI 参考中有详细说明。

@@ -407,6 +407,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "RAW",
+   "original": "RAW",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "REST API",
    "original": "REST API",
    "reason": "model-kept-proper-noun"
