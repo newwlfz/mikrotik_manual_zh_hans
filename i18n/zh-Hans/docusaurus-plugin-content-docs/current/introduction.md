@@ -1,17 +1,18 @@
 ---
 sidebar_key: "introduction"
 sidebar_position: 1
-title: "Introduction"
-description: 'MikroTik RouterOS is a powerful network operating system for MikroTik devices, offering routing, firewalling, VPN, wireless management, QoS, automation, and monitoring tools in one platform for network building and operation.'
+title: "简介"
+description: "MikroTik RouterOS 是适用于 MikroTik 设备的强大网络操作系统，在同一平台上提供路由、防火墙、VPN、无线管理、QoS、自动化和监控工具，用于网络的构建与运行。"
 tags:
   - 'cli-reference'
 source: https://manual.mikrotik.com/docs/introduction
 captured_at: '2026-12-18T09:09:40.362Z'
 pagination_prev: null
-translated_at: "2026-12-19T08:16:30.229Z"
+translated_at: "2026-12-19T08:45:14.631Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "简介"
 ---
 
 MikroTik RouterOS 是为 MikroTik 路由器、交换机和无线设备提供支持的网络操作系统。它将路由、防火墙、VPN、无线管理、服务质量、自动化和监控工具集成于单一平台，用于构建和运维各种规模的网络。
@@ -64,15 +65,15 @@ MikroTik 按既定顺序处理支持请求，从自助资源到向支持团队�
 
 [MikroTik 认证顾问](https://mikrotik.com/consultants)可提供设计与故障排除方面的即时个人帮助。他们是独立专家，并非 MikroTik 员工，其服务需付费。
 
-For a suspected hardware fault, run the checks in [Try before RMA](/docs/hardware/try-before-rma) first. If the device still fails, start a warranty claim through your seller or the RMA system in your [mikrotik.com](https://mikrotik.com) account, and send the `supout.rif` with the request. Report security vulnerabilities through `security@mikrotik.com`, not the ordinary support flow.
+如怀疑存在硬件故障，请先运行 [Try before RMA](/docs/hardware/try-before-rma) 中的检查。如果设备仍然无法正常工作，请通过经销商或 [mikrotik.com](https://mikrotik.com) 账户中的 RMA 系统提交保修申请，并随请求发送 `supout.rif`。请通过 `security@mikrotik.com` 报告安全漏洞，不要使用普通支持流程。
 
-If you find an error, an outdated instruction, or a gap in a page, tell us. Send an email to [support@mikrotik.com](mailto:support@mikrotik.com) with the address of the page and a short description of the problem. Include the exact wording you expected to see when you can, because it makes the correction faster. Clear reports about a single page are the most effective way to improve the manual for everyone.
+如果发现错误、过时的说明或页面缺失，请告知我们。请将页面地址和问题的简要描述通过电子邮件发送至 [support@mikrotik.com](mailto:support@mikrotik.com)。如有可能，请附上你期望看到的确切措辞，这样可以更快完成更正。针对单个页面的清晰报告，是改善所有人使用体验最有效的方式。
 
-## Machine-readable access for AI tools
+## 面向 AI 工具的机器可读访问 {#machine-readable-access-for-ai-tools}
 
-The whole manual is published in plain formats so it can be read by retrieval pipelines, assistants, and other automated tools, not only in a browser.
+整本手册以纯文本格式发布，因此不仅可以在浏览器中阅读，还可以供检索流水线、助手和其他自动化工具读取。
 
-The available endpoints are:
+可用的端点如下：
 
 | Endpoint | Purpose |
 | --- | --- |
@@ -81,4 +82,4 @@ The available endpoints are:
 | Per-page Markdown | The raw source of any page. Append `.md` to a documentation address, for example [`/docs/introduction.md`](pathname:///docs/introduction.md), to fetch the Markdown behind it. |
 | [`/sitemap.xml`](pathname:///sitemap.xml) | A standard sitemap that lists every page for crawlers and indexers. The site `robots.txt` permits standard and AI crawlers. |
 
-A common pattern is to read `/llms.txt` first to find the relevant pages, then fetch the individual `.md` pages you need for detail. When you want the complete corpus in one piece, load `/llms-full.txt` instead. These files are regenerated on every build, so they stay in step with the published pages.
+常见做法是先读取 `/llms.txt` 找到相关页面，然后获取所需的各个 `.md` 页面以了解详情。如果需要一次性获取完整语料，则改为加载 `/llms-full.txt`。这些文件在每次构建时都会重新生成，因此与已发布的页面保持同步。

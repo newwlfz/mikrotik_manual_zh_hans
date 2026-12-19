@@ -1,73 +1,69 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T081631Z-d481db",
- "started_at": "2026-12-19T08:16:31.110Z",
- "started_ms": 1797668191110,
+ "run_id": "20261219T084515Z-3fc132",
+ "started_at": "2026-12-19T08:45:15.942Z",
+ "started_ms": 1797669915942,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797669691110,
- "deadline": "2026-12-19T08:41:31.110Z",
+ "deadline_ms": 1797671415942,
+ "deadline": "2026-12-19T09:10:15.942Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T08:40:38.826Z",
- "stopped_ms": 1797669638826,
- "elapsed_ms": 1447716,
- "headroom_ms": 52284,
+ "finished_at": "2026-12-19T09:09:15.942Z",
+ "stopped_ms": 1797671355942,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs",
-  "file_rel": "internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
-  "page_index": 33
+  "file_rel": "management-tools/tr-069.md",
+  "page_index": 29
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-for-ios-devices.md",
-  "docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-bluetooth-tg-bt5-xx-tag.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/internet-of-things/bluetooth/mikrotik-beacon-manager.md",
   "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-  "docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-  "docs/internet-of-things/bluetooth/user-guides/https-post-and-azure-configuration.md",
-  "docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag.md",
-  "docs/internet-of-things/bluetooth/user-guides/mqtt-and-azure-configuration.md",
-  "docs/internet-of-things/bluetooth/user-guides/mqtt-https-and-aws-configuration.md",
-  "docs/high-availability-solutions/vrrp.md",
-  "docs/internet-of-things/gpio/using-gpio-as-pulse-input-from-meter.md",
-  "docs/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard.md",
-  "docs/internet-of-things/bluetooth/user-guides/sending-temperature-readings-from-tg.md",
-  "docs/internet-of-things/lora/general-properties.md",
-  "docs/internet-of-things/lora/user-guides/chirpstack.md",
-  "docs/internet-of-things/lora/user-guides/aws-lorawan-configuration.md",
-  "docs/internet-of-things/lora/user-guides/the-things-stack.md",
-  "docs/internet-of-things/bluetooth.md",
-  "docs/internet-of-things/lora.md",
-  "docs/internet-of-things/lora/user-guides.md",
-  "docs/internet-of-things/gpio.md",
-  "docs/internet-of-things/mqtt/kaa-iot-setup.md",
-  "docs/internet-of-things/lora/user-guides/step-by-step-installation.md",
-  "docs/internet-of-things/wiliot.md",
-  "docs/internet-of-things/mqtt.md",
-  "docs/internet-of-things.md",
-  "docs/internet-of-things/modbus.md",
+  "docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
   "docs/introduction.md",
-  "docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md"
+  "docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
+  "docs/management-tools/branding.md",
+  "docs/management-tools/cmr/client.md",
+  "docs/management-tools/dude.md",
+  "docs/management-tools/mac-server.md",
+  "docs/management-tools/mikrotik-mobile-app.md",
+  "docs/management-tools/console.md",
+  "docs/management-tools/flashfig.md",
+  "docs/management-tools/serial-console.md",
+  "docs/management-tools/quick-set.md",
+  "docs/management-tools/ssh.md",
+  "docs/management-tools/romon.md",
+  "docs/management-tools/webfig.md",
+  "docs/management-tools/winbox-legacy.md",
+  "docs/management-tools.md",
+  "docs/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
+  "docs/mobile-networking/bg77-modem-at-commands.md",
+  "docs/management-tools/winbox.md",
+  "docs/mobile-networking/dual-sim-application.md",
+  "docs/management-tools/cmr.md",
+  "docs/management-tools/tr-069.md"
  ],
- "completed_pages": 33,
+ "completed_pages": 29,
  "pending": {
-  "blocks": 20375,
-  "titles": 524,
+  "blocks": 19470,
+  "titles": 512,
   "labels": 2,
-  "descriptions": 189,
-  "pages": 613,
-  "units": 21090,
+  "descriptions": 173,
+  "pages": 596,
+  "units": 20157,
   "bySection": {
    "docs": {
-    "blocks": 6804,
-    "titles": 120,
+    "blocks": 5899,
+    "titles": 108,
     "sidebar_labels": 0,
-    "descriptions": 187
+    "descriptions": 171
    },
    "docs-7.25": {
     "blocks": 99,
@@ -125,48 +121,8 @@
    },
    {
     "section": "docs",
-    "path": "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
-    "blocks": 49,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "introduction.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/branding.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/cmr/client.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "management-tools/cmr.md",
-    "blocks": 229,
+    "blocks": 145,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -174,22 +130,30 @@
    {
     "section": "docs",
     "path": "management-tools/console.md",
-    "blocks": 78,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
-    "path": "management-tools/dude.md",
-    "blocks": 4,
+    "path": "management-tools/quick-set.md",
+    "blocks": 0,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "management-tools/tr-069.md",
+    "blocks": 8,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "management-tools/flashfig.md",
+    "path": "management-tools/winbox.md",
     "blocks": 41,
     "title": false,
     "sidebar_label": false,
@@ -197,112 +161,8 @@
    },
    {
     "section": "docs",
-    "path": "management-tools/mac-server.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/mikrotik-mobile-app.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/quick-set.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/romon.md",
-    "blocks": 33,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/serial-console.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/ssh.md",
-    "blocks": 52,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/tr-069.md",
-    "blocks": 54,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/webfig.md",
-    "blocks": 56,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/winbox-legacy.md",
-    "blocks": 105,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/winbox.md",
-    "blocks": 91,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/bg77-modem-at-commands.md",
-    "blocks": 63,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "mobile-networking/dual-sim-application.md",
-    "blocks": 23,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -5016,26 +4876,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1500,
-  "shard_entries": 41610,
-  "merged_entries": 41189
+  "shard_files": 1508,
+  "shard_entries": 42487,
+  "merged_entries": 42062
  },
  "counts": {
-  "translated": 1360,
-  "llm_translated": 128,
-  "tm_reused": 1232,
-  "titles": 20,
+  "translated": 1101,
+  "llm_translated": 301,
+  "tm_reused": 800,
+  "titles": 15,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T074642Z-89fd65",
+  "run_id": "20261219T081631Z-d481db",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T07:46:42.119Z",
-  "finished_at": "2026-12-19T08:10:53.624Z",
+  "started_at": "2026-12-19T08:16:31.110Z",
+  "finished_at": "2026-12-19T08:40:38.826Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 268,
-  "tm_merged_entries": 40150
+  "translated": 1360,
+  "tm_merged_entries": 41189
  }
 }

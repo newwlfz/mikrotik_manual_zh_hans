@@ -1,18 +1,19 @@
 ---
 sidebar_key: "internet-of-things/mqtt/mqtt-and-thingsboard-configuration"
 sidebar_position: 2
-title: "MQTT and ThingsBoard configuration"
-description: 'This page guides MikroTik RouterOS users through configuring MQTT data publishing to ThingsBoard, covering device setup, authentication scenarios (access tokens, basic credentials, SSL/TLS), and certificate management for secure communication.'
+title: "MQTT 和 ThingsBoard 配置"
+description: "本页指导 MikroTik RouterOS 用户配置将 MQTT 数据发布到 ThingsBoard，涵盖设备设置、认证场景（访问令牌、基本凭据、SSL/TLS）以及用于安全通信的证书管理。"
 tags:
   - 'mqtt'
   - 'thingsboard'
   - 'ssl'
 source: https://manual.mikrotik.com/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
+translated_at: "2026-12-19T08:45:14.631Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "MQTT 和 ThingsBoard 配置"
 ---
 
 ## 简介 {#introduction}
@@ -46,133 +47,133 @@ translation_source: "llm"
 
 默认情况下，新创建设备会选用访问令牌认证。
 
-### Access token scenario
+### 访问令牌场景 {#access-token-scenario}
 
-You can change the token by clicking on the created device and entering the "**Manage Credentials**" settings (in the "**Details**" section):
+单击已创建的设备，然后进入“**Manage Credentials**”设置（位于“**Details**”部分），即可更改令牌：
 
 ![ThingsBoard Device Credentials dialog with the access token](/img/24761f96b4bfa335.webp)
 
-This token will be used as a "username" for the MQTT publisher (in RouterOS settings).
+该令牌将用作 MQTT 发布者的“用户名”（在 RouterOS 设置中）。
 
-For more information, see the [ThingsBoard MQTT API reference](https://thingsboard.io/docs/reference/mqtt-api/).
+详情请参阅 [ThingsBoard MQTT API 参考文档](https://thingsboard.io/docs/reference/mqtt-api/)。
 
-### MQTT Basic scenario
+### MQTT 基本场景 {#mqtt-basic-scenario}
 
-You can change the credentials type in the "**Device Credentials**" section for the specific device:
+可在特定设备的“**Device Credentials**”部分更改凭据类型：
 
 ![ThingsBoard Device Credentials dialog with the MQTT Basic type](/img/37f2d21a3498da9f.webp)
 
-MQTT Basic scenario allows you to specify the Client ID, Username, and Password for the MQTT authentication.
+MQTT Basic 场景允许你为 MQTT 认证指定 Client ID、Username 和 Password。
 
-For more information, see the [ThingsBoard MQTT user guide](https://thingsboard.io/docs/user-guide/basic-mqtt/).
+详情请参阅 [ThingsBoard MQTT 用户指南](https://thingsboard.io/docs/user-guide/basic-mqtt/)。
 
-### One-way SSL communication scenario
+### 单向 SSL 通信场景 {#one-way-ssl-communication-scenario}
 
 :::warning
-Recommended scenario to use!
+推荐使用此场景！
 
-**Important:** This type of authentication requires you to use a server certificate for SSL communication. A server certificate must be generated and uploaded to the ThingsBoard instance.
+**重要：** 此类认证要求你使用服务器证书进行 SSL 通信。必须生成服务器证书并将其上传到 ThingsBoard 实例。
 
-To generate a server certificate, use [this guide](https://thingsboard.io/docs/user-guide/mqtt-over-ssl/) as a reference → generate the certificate (for example, using the OPENSSL tool), install/upload it into the correct folder, and enable MQTT SSL in the ThingsBoard configuration file.
+要生成服务器证书，请参考[本指南](https://thingsboard.io/docs/user-guide/mqtt-over-ssl/) → 生成证书（例如使用 OPENSSL 工具），将其安装/上传到正确的文件夹，并在 ThingsBoard 配置文件中启用 MQTT SSL。
 :::
 
-The configuration will be the same as shown in the **Access token** and **MQTT Basic scenarios** shown above. So choose either one.
+配置将与上文中 **Access token** 和 **MQTT Basic scenarios** 所示的内容相同。因此，任选其一即可。
 
-The only difference, in this case, is the communication between the device and the server (you will only have to slightly change the MQTT broker configuration in RouterOS settings which will be shown later on).
+此场景下唯一的区别在于设备与服务器之间的通信（只需稍作修改 RouterOS 设置中的 MQTT broker 配置，后文将予以说明）。
 
-**When using this scenario, the communication is going to be encrypted (using SSL)**.
+**使用此场景时，通信将被加密（使用 SSL）**。
 
-### X.509 (two-way SSL communication) scenario
+### X.509（双向 SSL 通信）场景 {#x509-two-way-ssl-communication-scenario}
 
 :::info
-This type of authentication requires you to use a server certificate and a client certificate for SSL communication. A server certificate must be generated and uploaded to the ThingsBoard instance.
+此类认证要求使用服务器证书和客户端证书进行 SSL 通信。必须生成服务器证书并将其上传到 ThingsBoard 实例。
 
-To generate a server certificate, use [this guide](https://thingsboard.io/docs/user-guide/mqtt-over-ssl/) as a reference → generate the certificate (for example, using OPENSSL tool), install/upload it into the correct folder, and enable MQTT SSL in the ThingsBoard configuration file.
+要生成服务器证书，请参考[本指南](https://thingsboard.io/docs/user-guide/mqtt-over-ssl/)：生成证书（例如使用 OPENSSL 工具），将其安装/上传到正确的文件夹，并在 ThingsBoard 配置文件中启用 MQTT SSL。
 
-To generate a client certificate, use [this guide](https://thingsboard.io/docs/user-guide/certificates/) as a reference.
+要生成客户端证书，请参考[本指南](https://thingsboard.io/docs/user-guide/certificates/)。
 :::
 
-You can change the credentials type in the "**Device Credentials**" section for the specific device:
+可在特定设备的“**Device Credentials**”部分更改凭据类型：
 
 ![ThingsBoard Device Credentials dialog with the X.509 type](/img/c4806e3946f1968c.webp)
 
-X.509 scenario uses a client certificate for authentication.
+X.509 场景使用客户端证书进行认证。
 
-Once the certificate is generated (for example, using OpenSSL), copy the RSA public key into the field and click on the "Save" button.
+证书生成后（例如使用 OpenSSL），将 RSA 公钥复制到字段中，并点击“Save”按钮。
 
 ## RouterOS configuration
 
-***note**: In order to configure MQTT, make sure that the **iot** [package](/docs/getting-started/installation-and-upgrade/packages) is installed beforehand.*
+***注意**：要配置 MQTT，请确保事先已安装 **iot** [软件包](/docs/getting-started/installation-and-upgrade/packages)。*
 
 ### MQTT Broker
 
-#### Access token scenario
+#### 访问令牌场景 {#access-token-scenario-1}
 
-Add an MQTT broker as shown below:
+添加 MQTT broker，如下所示：
 
 ```ros
 /iot/mqtt/brokers/add name=tb address=x.x.x.x port=1883 username=access_token
 ```
 
-- Change the `address` to the actual IP/domain address of your ThingsBoard server.
-- Change the `username` to the access token that you've used in the ThingsBoard settings.
+- 将 `address` 改为 ThingsBoard 服务器的实际 IP/域名地址。
+- 将 `username` 改为你在 ThingsBoard 设置中使用的访问令牌。
 
-#### MQTT Basic scenario
+#### MQTT 基本场景 {#mqtt-basic-scenario-1}
 
-Add an MQTT broker as shown below:
+添加 MQTT broker，如下所示：
 
 ```ros
 /iot/mqtt/brokers/add name=tb address=x.x.x.x client-id=clientid password=password username=username
 ```
 
-- Change `address` to the actual IP/domain address of your ThingsBoard server;
-- Change the `username`, `password` and `client-id` to the actual values that you've used in the ThingsBoard settings.
+- 将 `address` 改为 ThingsBoard 服务器的实际 IP 地址或域名；
+- 将 `username`、`password` 和 `client-id` 改为你在 ThingsBoard 设置中实际使用的值。
 
-#### One-way SSL communication scenario
+#### 单向 SSL 通信场景 {#one-way-ssl-communication-scenario-1}
 
 :::warning
-Recommended scenario to use!
+推荐使用的场景！
 :::
 
-In this scenario, RouterOS needs to have a server certificate imported into its system.
+在此场景中，RouterOS 需要将服务器证书导入其系统。
 
-Drag and drop the server certificate that was installed into ThingsBoard, into the router's "File List" menu:
+将已安装到 ThingsBoard 的服务器证书拖放到路由器的 “File List” 菜单中：
 
 ![WinBox File List with the uploaded server certificate file](/img/ad8d2ba814a621e2.webp)
 
-Import server certificate:
+导入服务器证书：
 
 ```ros
 /certificate/import file-name=mqttserver.pem passphrase=""
 ```
 
-When using **SSL one-way communication** and an **access token scenario**, add an MQTT broker as shown below:
+当使用 **SSL 单向通信** 和 **访问令牌场景** 时，按如下所示添加 MQTT 消息代理：
 
 ```ros
 /iot/mqtt/brokers/add name=tb address=x.x.x.x port=8883 username=access_token ssl=yes
 ```
 
-- Change the `address` to the actual IP/domain address of your ThingsBoard server.
-- Change the `username` to the access token that you've used in the ThingsBoard settings.
-- Make sure to use `port=8883` (the MQTT SSL port that the server is listening on).
-- Make sure to enable `ssl=yes`.
+- 将 `address` 改为 ThingsBoard 服务器的实际 IP/域名地址。
+- 将 `username` 改为你在 ThingsBoard 设置中使用的访问令牌。
+- 确保使用 `port=8883`（服务器正在监听的 MQTT SSL 端口）。
+- 确保启用 `ssl=yes`。
 
-When using **SSL one-way communication** and an **MQTT Basic scenario**, add an MQTT broker as shown below:
+当使用 **SSL 单向通信** 和 **MQTT Basic 场景** 时，按如下所示添加 MQTT 消息代理：
 
 ```ros
 /iot/mqtt/brokers/add name=tb address=x.x.x.x port=8883 client-id=clientid password=password username=username ssl=yes
 ```
 
-- Change the `address` to the actual IP/domain address of your ThingsBoard server.
-- Change the `username`, `password` and `client-id` to the actual values that you've used in the ThingsBoard settings.
-- Make sure to use `port=8883` (the MQTT SSL port that the server is listening on).
-- Make sure to enable `ssl=yes`.
+- 将 `address` 改为 ThingsBoard 服务器的实际 IP/域名地址。
+- 将 `username`、`password` 和 `client-id` 改为你在 ThingsBoard 设置中使用的实际值。
+- 确保使用 `port=8883`（服务器正在监听的 MQTT SSL 端口）。
+- 确保启用 `ssl=yes`。
 
-#### X.509 (two-way SSL communication) scenario
+#### X.509（双向 SSL 通信）场景 {#x509-two-way-ssl-communication-scenario-1}
 
-Drag-and-drop the certificates into the router's "Files/File List" menu →  *server certificate, client certificate, and its private key.*
+将证书拖放到路由器的“Files/File List”菜单中 → *服务器证书、客户端证书及其私钥。*
 
-Import certificates one by one:
+逐个导入证书：
 
 ```ros
 /certificate/import file-name=mqttserver.pem passphrase=""
@@ -180,26 +181,26 @@ Import certificates one by one:
 /certificate/import file-name=key.pem passphrase=""
 ```
 
-Add an MQTT broker as shown below:
+添加 MQTT broker，如下所示：
 
 ```ros
 /iot/mqtt/brokers/add name=tb address=x.x.x.x port=8883 certificate=cert.pem_0 ssl=yes
 ```
 
-- Change the `address` to the actual IP/domain address of your ThingsBoard server.
-- Change the `certificate` selected to the actual client certificate name that you've imported.
-- Make sure to use `port=8883` (the MQTT SSL port that the server is listening on).
-- Make sure to enable `ssl=yes`.
+- 将 `address` 改为您的 ThingsBoard 服务器的实际 IP/域名地址。
+- 将选定的 `certificate` 改为您已导入的实际客户端证书名称。
+- 确保使用 `port=8883`（服务器正在监听的 MQTT SSL 端口）。
+- 确保启用 `ssl=yes`。
 
 ### MQTT Publish
 
-a) A quick MQTT publish test with a static value:
+a) 使用静态值进行快速的 MQTT 发布测试：
 
 ```ros
 /iot/mqtt/publish broker="tb" topic="v1/devices/me/telemetry" message="{\"cpu\":\"7\"}"
 ```
 
-b) In order to publish relevant data from RouterOS to Thingsboard, you can use the script shown below as a reference. The script collects the data from the RouterOS device (model name, serial number, RouterOS version, current CPU, used memory, free memory, and uptime) and publishes the message (the data) to the broker in the JSON format:
+b) 为了将相关数据从 RouterOS 发布到 Thingsboard，您可以将下面显示的脚本用作参考。该脚本从 RouterOS 设备收集数据（型号名称、序列号、RouterOS 版本、当前 CPU、已用内存、空闲内存和运行时间），并以 JSON 格式将消息（数据）发布到代理：
 
 ```ros
 # Required packages: iot
@@ -234,32 +235,32 @@ b) In order to publish relevant data from RouterOS to Thingsboard, you can use t
 :put ("[\*] Done")
 ```
 
-2 script lines should be taken into account.
+需要考虑 2 行脚本。
 
 ```ros
 :local broker "tb"
 ```
 
-line, where you should specify the broker's name within the quotation marks "".
+行，应在此处在引号 “” 内指定 broker 的名称。
 
 ```ros
 :local topic "v1/devices/me/telemetry"
 ```
 
-line, where you should specify the correct topic within the quotation marks "" (check Thingsboard's [documentation](https://thingsboard.io/docs/reference/mqtt-api/) for the exact topic that needs to be used).
+行，应在此处在引号 “” 内指定正确的 topic（有关需要使用的确切 topic，请查阅 Thingsboard 的[文档](https://thingsboard.io/docs/reference/mqtt-api/)）。
 
-The rest of the script configuration depends on the overall requirements.
+脚本配置的其余部分取决于整体需求。
 
-Copy and paste the above script into a notepad, and copy it again. Navigate to System>Scripts menu, add a new script there, and paste the script that is shown above. Name it, for example, script1.
+将上面的脚本复制并粘贴到记事本中，然后再次复制。进入 System>Scripts 菜单，在其中添加一个新脚本，并粘贴上面显示的脚本。为其命名，例如 script1。
 
-To run the script, you can use the command line:
+要运行脚本，可以使用命令行：
 
 ```ros
 /system/script/run script1
 ```
 
-## Verification
+## 验证 {#verification}
 
-You can check the received/published data for the device under the "Latest telemetry" section:
+在“Latest telemetry”部分中，可查看设备的接收/发布数据：
 
 ![ThingsBoard device Latest telemetry tab with the published data](/img/d496ec481ae7566f.webp)

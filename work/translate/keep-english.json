@@ -57,6 +57,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "CMR-Client",
+   "original": "CMR-Client",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "ChirpStack",
    "original": "ChirpStack",
    "reason": "model-kept-proper-noun"

@@ -1,20 +1,30 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T08:16:31.110Z",
- "finished_at": "2026-12-19T08:43:04.692Z",
+ "started_at": "2026-12-19T08:45:15.942Z",
+ "finished_at": "2026-12-19T09:13:45.158Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 1360,
- "translated_blocks": 128,
- "translated_titles": 20,
+ "translated": 1101,
+ "translated_blocks": 301,
+ "translated_titles": 15,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 128,
- "tm_reused": 1232,
- "pages": 33,
+ "llm_translated": 301,
+ "tm_reused": 800,
+ "pages": 29,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
@@ -24,6 +34,11 @@
    "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
    "reason": "not_translated",
    "sample": "## VLANs"
+  },
+  {
+   "file": "docs/management-tools/console.md",
+   "reason": "mdx-structure-unfixable",
+   "sample": "After the banner, the router can print other information: the [`/system/note`](/"
   }
  ],
  "policy_bilingual": {},
@@ -42,9 +57,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4044,
+  "unchanged": 4071,
   "baselined": 0,
-  "created": 767,
+  "created": 740,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -155,18 +170,18 @@
   ]
  },
  "pending": {
-  "blocks": 20375,
-  "titles": 524,
+  "blocks": 19470,
+  "titles": 512,
   "labels": 2,
-  "descriptions": 189,
-  "pages": 613,
-  "units": 21090,
+  "descriptions": 173,
+  "pages": 596,
+  "units": 20157,
   "bySection": {
    "docs": {
-    "blocks": 6804,
-    "titles": 120,
+    "blocks": 5899,
+    "titles": 108,
     "sidebar_labels": 0,
-    "descriptions": 187
+    "descriptions": 171
    },
    "docs-7.25": {
     "blocks": 99,
@@ -224,48 +239,8 @@
    },
    {
     "section": "docs",
-    "path": "internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
-    "blocks": 49,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "introduction.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/branding.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/cmr/client.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "management-tools/cmr.md",
-    "blocks": 229,
+    "blocks": 145,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -273,22 +248,30 @@
    {
     "section": "docs",
     "path": "management-tools/console.md",
-    "blocks": 78,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
-    "path": "management-tools/dude.md",
-    "blocks": 4,
+    "path": "management-tools/quick-set.md",
+    "blocks": 0,
+    "title": true,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "management-tools/tr-069.md",
+    "blocks": 8,
     "title": false,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
-    "path": "management-tools/flashfig.md",
+    "path": "management-tools/winbox.md",
     "blocks": 41,
     "title": false,
     "sidebar_label": false,
@@ -296,112 +279,8 @@
    },
    {
     "section": "docs",
-    "path": "management-tools/mac-server.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/mikrotik-mobile-app.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/quick-set.md",
-    "blocks": 38,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/romon.md",
-    "blocks": 33,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/serial-console.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/ssh.md",
-    "blocks": 52,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/tr-069.md",
-    "blocks": 54,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/webfig.md",
-    "blocks": 56,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/winbox-legacy.md",
-    "blocks": 105,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/winbox.md",
-    "blocks": 91,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/bg77-modem-at-commands.md",
-    "blocks": 63,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "mobile-networking/dual-sim-application.md",
-    "blocks": 23,
+    "blocks": 12,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -5115,9 +4994,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 140293,
-  "completion": 75497,
-  "calls": 111
+  "prompt": 236241,
+  "completion": 97043,
+  "calls": 163
  },
  "model": "deepseek-v4.1-flash",
  "error": null

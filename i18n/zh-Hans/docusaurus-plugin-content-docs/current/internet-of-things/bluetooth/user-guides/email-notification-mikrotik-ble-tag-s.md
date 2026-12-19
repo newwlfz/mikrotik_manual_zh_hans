@@ -4,7 +4,7 @@ sidebar_position: 2
 title: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
+translated_at: "2026-12-19T08:45:14.631Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -240,7 +240,7 @@ $messageS
 脚本名称可任意指定，例如 **triggernotification**。点击 **Apply** 和 **OK**。
 
 :::info
-AdditionallyIn this example, we are specifically showcasing an e-mail notification scenario. **But!** in case you want to use other methods for sending a notification, you can just alter the line below:
+此外，本示例专门演示电子邮件通知的使用场景。**但！** 如果希望使用其他方式发送通知，只需修改下面这一行：
 
 ```ros
 :if ($21st="not00") do={/tool e-mail send to=$emailaddress subject="$emailsubject" body="$message"}
