@@ -1,55 +1,66 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T005241Z-58d53a",
- "started_at": "2026-12-19T00:52:41.157Z",
- "started_ms": 1797641561157,
+ "run_id": "20261219T012256Z-21332f",
+ "started_at": "2026-12-19T01:22:56.513Z",
+ "started_ms": 1797643376513,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797643061157,
- "deadline": "2026-12-19T01:17:41.157Z",
+ "deadline_ms": 1797644876513,
+ "deadline": "2026-12-19T01:47:56.513Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T01:16:57.177Z",
- "stopped_ms": 1797643017177,
- "elapsed_ms": 1456020,
- "headroom_ms": 43980,
+ "finished_at": "2026-12-19T01:47:03.694Z",
+ "stopped_ms": 1797644823694,
+ "elapsed_ms": 1447181,
+ "headroom_ms": 52819,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/tool/ip-scan.md",
-  "page_index": 18
+  "file_rel": "cli-reference/tool/traffic-generator/packet-template.md",
+  "page_index": 29
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/tool/flood-ping.md",
-  "docs/cli-reference/tool/graphing/interface.md",
-  "docs/cli-reference/tool/graphing/queue.md",
-  "docs/cli-reference/tool/graphing/resource.md",
-  "docs/cli-reference/tool/graphing.md",
-  "docs/cli-reference/tool/mac-scan.md",
-  "docs/cli-reference/tool/mac-server/mac-winbox.md",
-  "docs/cli-reference/tool/mac-server/ping.md",
-  "docs/cli-reference/tool/mac-server/sessions.md",
-  "docs/cli-reference/tool/mac-server.md",
-  "docs/cli-reference/tool/mac-telnet.md",
-  "docs/cli-reference/tool/ping-speed.md",
-  "docs/cli-reference/tool/ping.md",
-  "docs/cli-reference/tool/netwatch.md",
+  "docs/cli-reference/tool/romon/ping.md",
+  "docs/cli-reference/tool/romon/port.md",
+  "docs/cli-reference/tool/profile.md",
+  "docs/cli-reference/tool/romon/discover.md",
+  "docs/cli-reference/tool/sms/inbox.md",
+  "docs/cli-reference/tool/sms/send.md",
+  "docs/cli-reference/tool/sms.md",
+  "docs/cli-reference/tool/sniffer/connection.md",
+  "docs/cli-reference/tool/sniffer/host.md",
+  "docs/cli-reference/tool/sniffer/packet.md",
+  "docs/cli-reference/tool/sniffer/protocol.md",
+  "docs/cli-reference/tool/sniffer/quick.md",
+  "docs/cli-reference/tool/sniffer/save.md",
+  "docs/cli-reference/tool/sniffer/start.md",
+  "docs/cli-reference/tool/sniffer/stop.md",
+  "docs/cli-reference/tool/sniffer.md",
+  "docs/cli-reference/tool/romon.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/tool/ip-scan.md"
+  "docs/cli-reference/tool/speed-test.md",
+  "docs/cli-reference/tool/torch.md",
+  "docs/cli-reference/tool/traceroute.md",
+  "docs/cli-reference/tool/snmp-get.md",
+  "docs/cli-reference/tool/romon/ssh.md",
+  "docs/cli-reference/tool/snmp-walk.md",
+  "docs/cli-reference/tool/traffic-generator/inject.md",
+  "docs/cli-reference/tool/traffic-generator/inject-pcap.md",
+  "docs/cli-reference/tool/traffic-generator/packet-template.md"
  ],
- "completed_pages": 18,
+ "completed_pages": 29,
  "pending": {
-  "blocks": 27552,
+  "blocks": 27504,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 867,
-  "units": 28572,
+  "pages": 841,
+  "units": 28524,
   "bySection": {
    "docs": {
-    "blocks": 13573,
+    "blocks": 13525,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -95,214 +106,6 @@
    {
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/profile.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/romon/discover.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/romon/ping.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/romon/port.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/romon/ssh.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/romon.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sms/inbox.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sms/send.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sms.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer/connection.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer/host.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer/packet.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer/protocol.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer/quick.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer/save.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer/start.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer/stop.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/sniffer.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/snmp-get.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/snmp-walk.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/speed-test.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/torch.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traceroute.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/inject-pcap.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/inject.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/traffic-generator/packet-template.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -7033,26 +6836,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1415,
-  "shard_entries": 34698,
-  "merged_entries": 34337
+  "shard_files": 1420,
+  "shard_entries": 34746,
+  "merged_entries": 34385
  },
  "counts": {
-  "translated": 225,
-  "llm_translated": 2,
-  "tm_reused": 223,
+  "translated": 244,
+  "llm_translated": 12,
+  "tm_reused": 232,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T002213Z-303079",
+  "run_id": "20261219T005241Z-58d53a",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T00:22:13.804Z",
-  "finished_at": "2026-12-19T00:46:18.971Z",
+  "started_at": "2026-12-19T00:52:41.157Z",
+  "finished_at": "2026-12-19T01:16:57.177Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 217,
-  "tm_merged_entries": 34308
+  "translated": 225,
+  "tm_merged_entries": 34337
  }
 }
