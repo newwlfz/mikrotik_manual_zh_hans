@@ -2,13 +2,13 @@
 sidebar_key: "network-management/openflow"
 sidebar_position: 4
 title: "OpenFlow"
-description: 'RouterOS supports OpenFlow protocols 1.0 and 1.3 for SDN integration, enabling centralized traffic management through controller applications that access switch data paths. It includes basic statistics support and requires careful configuration to avoid disrupting regular networking with OpenFlow-enabled interfaces.'
+description: "RouterOS 支持 OpenFlow 协议 1.0 和 1.3，用于 SDN 集成，可通过访问交换机数据路径的控制器应用实现集中式流量管理。它包含基本的统计支持，并且需要谨慎配置，以避免启用 OpenFlow 的接口干扰正常的网络运行。"
 tags:
   - 'openflow'
   - 'sdn'
 source: https://manual.mikrotik.com/docs/network-management/openflow
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
+translated_at: "2026-12-19T09:45:35.955Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -63,8 +63,7 @@ OpenFlow 支持位于 `openflow` 额外软件包中（请参阅 [软件包](/doc
 
 ## 配置示例 {#configuration-example}
 
-This example forwards untagged packets between ether2 and ether3 under the control of a
-[Faucet](https://faucet.nz/) controller at 192.0.2.10.
+此示例由位于 192.0.2.10 的 [Faucet](https://faucet.nz/) 控制器控制，在 ether2 和 ether3 之间转发未标记数据包。
 
 ```routeros
 /openflow
@@ -77,12 +76,10 @@ add disabled=no interface=ether3 port-id=2 switch=faucet
 ```
 
 :::note
-If you also intend to use Gauge, add Gauge's IP address and port to the controllers list. In this example, 6654 is the Gauge port: `controllers=tcp/192.0.2.10/6653,tcp/192.0.2.10/6654`
+如果还要使用 Gauge，请将 Gauge 的 IP 地址和端口添加到 controllers 列表。在此示例中，6654 是 Gauge 端口：`controllers=tcp/192.0.2.10/6653,tcp/192.0.2.10/6654`
 :::
 
-In the Faucet configuration (`faucet.yaml`), `dp_id` must match the `datapath-id` from the RouterOS
-configuration in hex format (`1/52:54:00:AA:00:01` → `0x0001525400aa0001`), and the interface numbers
-are the `port-id` values:
+在 Faucet 配置（`faucet.yaml`）中，`dp_id` 必须与 RouterOS 配置中的 `datapath-id` 相匹配，采用十六进制格式（`1/52:54:00:AA:00:01` → `0x0001525400aa0001`），接口编号即 `port-id` 值：
 
 ```yaml
 vlans:
@@ -114,9 +111,7 @@ dps:
                 acl_in: 1
 ```
 
-When the controller is connected, the hosts on ether2 and ether3 reach each other, and the flows that
-Faucet installs are in the `/openflow/flow` menu. With `version=default`, the router and Faucet agree
-on OpenFlow 1.3, shown as `version=4` in the flows. Faucet uses several tables; this shows table 0:
+控制器连接后，ether2 和 ether3 上的主机可相互通信，Faucet 安装的流位于 `/openflow/flow` 菜单中。使用 `version=default` 时，路由器与 Faucet 就 OpenFlow 1.3 达成一致，在流中显示为 `version=4`。Faucet 使用多个表；此处显示表 0：
 
 ```routeros
 /openflow/flow/print detail where table-id=0
@@ -138,9 +133,7 @@ on OpenFlow 1.3, shown as `version=4` in the flows. Faucet uses several tables; 
       removenotify 0" table-id=0
 ```
 
-The full flow table shows Faucet's pipeline: table 0 checks the input port, table 1 adds VLAN 100 to
-untagged packets, table 2 sends unknown source addresses to the controller (port `4294967293`) for
-learning, table 3 forwards to learned destinations, and table 4 floods. Learned flows have timeouts:
+Faucet 的完整流表展示了其流水线：表 0 检查输入端口，表 1 为未打标签的数据包添加 VLAN 100，表 2 将未知源地址发送到控制器（端口 `4294967293`）进行学习，表 3 转发到已学习的目的地，表 4 执行泛洪。已学习的流具有超时时间：
 
 <details>
 <summary>All flows</summary>
@@ -276,7 +269,7 @@ learning, table 3 forwards to learned destinations, and table 4 floods. Learned 
 
 </details>
 
-To view flow statistics, use the `stats` parameter:
+要查看流量统计信息，请使用 `stats` 参数：
 
 ```routeros
 /openflow/flow/print stats where table-id=0
@@ -290,10 +283,9 @@ Columns: SWITCH, MATCH, BYTES, PACKETS, DURATION
 2 faucet   [ { inport=00000001 } ]   1107       11  29s690ms
 ```
 
-## Statistics
+## 统计 {#statistics}
 
-Fast path statistics can be viewed with `/openflow/print fast-path`. With the multi-table flows that
-Faucet installs, the fast path is not used:
+可通过 `/openflow/print fast-path` 查看快速路径统计信息。对于 Faucet 安装的多表流，不会使用快速路径：
 
 ```routeros
 /openflow/print fast-path
@@ -304,7 +296,7 @@ Faucet installs, the fast path is not used:
     openflow-fast-path-bytes: 0
 ```
 
-Port statistics are in the `/openflow/port` menu:
+端口统计信息位于 `/openflow/port` 菜单中：
 
 ```routeros
 /openflow/port/print stats

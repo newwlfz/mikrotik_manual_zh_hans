@@ -1,71 +1,56 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T091612Z-824f85",
- "started_at": "2026-12-19T09:16:12.438Z",
- "started_ms": 1797671772438,
+ "run_id": "20261219T094537Z-9cf5dc",
+ "started_at": "2026-12-19T09:45:37.157Z",
+ "started_ms": 1797673537157,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797673272438,
- "deadline": "2026-12-19T09:41:12.438Z",
+ "deadline_ms": 1797675037157,
+ "deadline": "2026-12-19T10:10:37.157Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T09:40:12.438Z",
- "stopped_ms": 1797673212438,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-19T10:09:44.555Z",
+ "stopped_ms": 1797674984555,
+ "elapsed_ms": 1447398,
+ "headroom_ms": 52602,
  "cursor": {
   "section": "docs",
-  "file_rel": "management-tools/cmr.md",
-  "page_index": 31
+  "file_rel": "storage/btrfs/raid.md",
+  "page_index": 16
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/management-tools/console.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs/management-tools/quick-set.md",
-  "docs/mobile-networking/dual-sim-application.md",
-  "docs/management-tools/tr-069.md",
-  "docs/mobile-networking/gps/gps-tracking-using-http-post.md",
-  "docs/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
-  "docs/mobile-networking/gps.md",
-  "docs/mobile-networking/mikrotik-connectivity.md",
-  "docs/mobile-networking/ppp.md",
-  "docs/mobile-networking/sms.md",
-  "docs/mobile-networking.md",
-  "docs/management-tools/winbox.md",
-  "docs/network-management/cloud/cloud-backup.md",
-  "docs/network-management/cloud/back-to-home.md",
-  "docs/network-management/cloud/communication-mikrotik-cloud-servers.md",
-  "docs/network-management/cloud/file-share.md",
-  "docs/network-management/dhcp/client.md",
-  "docs/network-management/cloud.md",
-  "docs/network-management/dhcp/dhcpv6-client.md",
-  "docs/network-management/dhcp/relay.md",
-  "docs/network-management/dhcp/dhcpv6-server.md",
-  "docs/network-management/dhcp.md",
-  "docs/network-management/dns.md",
   "docs/network-management/dhcp/server.md",
-  "docs/mobile-networking/lte-5g.md",
+  "docs/management-tools/console.md",
+  "docs/network-management/proxy/reverse-proxy.md",
+  "docs/network-management/proxy/web-proxy.md",
   "docs/network-management/openflow.md",
-  "docs/management-tools/cmr.md"
+  "docs/network-management/socks/socksify.md",
+  "docs/network-management/socks.md",
+  "docs/network-management/proxy.md",
+  "docs/network-management.md",
+  "docs/storage/btrfs/maintenance.md",
+  "docs/mobile-networking/lte-5g.md",
+  "docs/management-tools/cmr.md",
+  "docs/storage/btrfs/raid.md"
  ],
- "completed_pages": 31,
+ "completed_pages": 16,
  "pending": {
-  "blocks": 18717,
-  "titles": 500,
+  "blocks": 18401,
+  "titles": 495,
   "labels": 2,
-  "descriptions": 152,
-  "pages": 573,
-  "units": 19371,
+  "descriptions": 143,
+  "pages": 564,
+  "units": 19041,
   "bySection": {
    "docs": {
-    "blocks": 5146,
-    "titles": 96,
+    "blocks": 4830,
+    "titles": 91,
     "sidebar_labels": 0,
-    "descriptions": 150
+    "descriptions": 141
    },
    "docs-7.25": {
     "blocks": 99,
@@ -116,7 +101,7 @@
    {
     "section": "docs",
     "path": "management-tools/cmr.md",
-    "blocks": 88,
+    "blocks": 60,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -132,87 +117,15 @@
    {
     "section": "docs",
     "path": "mobile-networking/lte-5g.md",
-    "blocks": 106,
+    "blocks": 15,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/server.md",
-    "blocks": 0,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/openflow.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/proxy/reverse-proxy.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/proxy/web-proxy.md",
-    "blocks": 71,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/proxy.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/socks/socksify.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/socks.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/btrfs/maintenance.md",
-    "blocks": 24,
-    "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
     "path": "storage/btrfs/raid.md",
-    "blocks": 69,
+    "blocks": 43,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -4694,26 +4607,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1515,
-  "shard_entries": 43208,
-  "merged_entries": 42781
+  "shard_files": 1519,
+  "shard_entries": 43515,
+  "merged_entries": 43088
  },
  "counts": {
-  "translated": 949,
-  "llm_translated": 150,
-  "tm_reused": 799,
-  "titles": 14,
+  "translated": 512,
+  "llm_translated": 76,
+  "tm_reused": 436,
+  "titles": 7,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T084515Z-3fc132",
+  "run_id": "20261219T091612Z-824f85",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T08:45:15.942Z",
-  "finished_at": "2026-12-19T09:09:15.942Z",
+  "started_at": "2026-12-19T09:16:12.438Z",
+  "finished_at": "2026-12-19T09:40:12.438Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1101,
-  "tm_merged_entries": 42062
+  "translated": 949,
+  "tm_merged_entries": 42781
  }
 }

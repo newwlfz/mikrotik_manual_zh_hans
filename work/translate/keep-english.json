@@ -337,6 +337,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "OpenFlow",
+   "original": "OpenFlow",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "OpenVPN",
    "original": "OpenVPN",
    "reason": "model-kept-proper-noun"

@@ -1,29 +1,29 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T09:16:12.438Z",
- "finished_at": "2026-12-19T09:43:28.269Z",
+ "started_at": "2026-12-19T09:45:37.157Z",
+ "finished_at": "2026-12-19T10:12:44.450Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 949,
- "translated_blocks": 150,
- "translated_titles": 14,
+ "translated": 512,
+ "translated_blocks": 76,
+ "translated_titles": 7,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 150,
- "tm_reused": 799,
- "pages": 31,
+ "llm_translated": 76,
+ "tm_reused": 436,
+ "pages": 16,
  "block_errors": [
-  {
-   "file": "docs/management-tools/console.md",
-   "reason": "mdx-structure-unfixable",
-   "sample": "After the banner, the router can print other information: the [`/system/note`](/"
-  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
+  },
+  {
+   "file": "docs/management-tools/console.md",
+   "reason": "mdx-structure-unfixable",
+   "sample": "After the banner, the router can print other information: the [`/system/note`](/"
   }
  ],
  "policy_bilingual": {},
@@ -36,15 +36,15 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4091,
+  "unchanged": 4112,
   "baselined": 0,
-  "created": 720,
+  "created": 699,
   "preserved": 0,
   "stale": 98,
-  "rebuilt": 0,
-  "blocked": 98,
+  "rebuilt": 1,
+  "blocked": 97,
   "dirty": true,
-  "tmHits": 0,
+  "tmHits": 2,
   "reusedOverlay": 0,
   "pendingBlocks": 0,
   "blocked_pages": [
@@ -142,25 +142,24 @@
    "docs/cli-reference/iot/gpio/digital.md",
    "docs/cli-reference/iot/gpio.md",
    "docs/cli-reference/ip/cloud/advanced.md",
-   "docs/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md",
    "docs/cli-reference/ip/cloud/back-to-home-file/settings.md",
    "docs/cli-reference/ip/cloud/back-to-home-file.md",
    "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md"
   ]
  },
  "pending": {
-  "blocks": 18717,
-  "titles": 500,
+  "blocks": 18401,
+  "titles": 495,
   "labels": 2,
-  "descriptions": 152,
-  "pages": 573,
-  "units": 19371,
+  "descriptions": 143,
+  "pages": 564,
+  "units": 19041,
   "bySection": {
    "docs": {
-    "blocks": 5146,
-    "titles": 96,
+    "blocks": 4830,
+    "titles": 91,
     "sidebar_labels": 0,
-    "descriptions": 150
+    "descriptions": 141
    },
    "docs-7.25": {
     "blocks": 99,
@@ -211,7 +210,7 @@
    {
     "section": "docs",
     "path": "management-tools/cmr.md",
-    "blocks": 88,
+    "blocks": 60,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -227,87 +226,15 @@
    {
     "section": "docs",
     "path": "mobile-networking/lte-5g.md",
-    "blocks": 106,
+    "blocks": 15,
     "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/server.md",
-    "blocks": 0,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/openflow.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/proxy/reverse-proxy.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/proxy/web-proxy.md",
-    "blocks": 71,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/proxy.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/socks/socksify.md",
-    "blocks": 13,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/socks.md",
-    "blocks": 19,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "storage/btrfs/maintenance.md",
-    "blocks": 24,
-    "title": true,
     "sidebar_label": false,
     "description": true
    },
    {
     "section": "docs",
     "path": "storage/btrfs/raid.md",
-    "blocks": 69,
+    "blocks": 43,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -4789,9 +4716,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 135501,
-  "completion": 82389,
-  "calls": 88
+  "prompt": 64810,
+  "completion": 24807,
+  "calls": 47
  },
  "model": "deepseek-v4.1-flash",
  "error": null

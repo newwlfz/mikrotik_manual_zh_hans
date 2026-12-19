@@ -2,7 +2,7 @@
 sidebar_key: "network-management/dhcp/server"
 sidebar_position: 2
 title: "DHCP Server"
-description: 'The RouterOS DHCP server assigns IPv4 addresses and network settings to clients from IP pools, with static leases, networks, DHCP options and option sets, option matchers, RADIUS support, rate limiting and rogue DHCP server alerts.'
+description: "RouterOS DHCP Server 从 IP 地址池向客户端分配 IPv4 地址和网络设置，并支持静态租约、网络、DHCP 选项和选项集、选项匹配器、RADIUS 支持、速率限制以及恶意 DHCP Server 告警。"
 tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/server
@@ -10,7 +10,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T09:16:11.342Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "memory"
 ---
 
 **Sub-menu:** `/ip/dhcp-server`

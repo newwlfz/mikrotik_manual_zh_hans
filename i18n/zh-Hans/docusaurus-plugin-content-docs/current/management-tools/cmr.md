@@ -7,7 +7,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/cmr
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
+translated_at: "2026-12-19T09:45:35.955Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -522,37 +522,37 @@ CMR 通过 [`/cmr/upgrade`](/docs/management-tools/docs/cli-reference/cmr/upgrad
 
 告警范围与状态/事件的区分相互独立：
 
-- **Device alerts** apply per managed device. Most alerts have device scope. Each device tracks a state alert independently, and statistics distinguish how many devices the rule selects from how many have the alert active. Device events, such as `upgrade-done`, run actions for the individual device that triggered them.
-- **System alerts** relate to the CMR server rather than an individual managed device. For example, `upgrade-job-done` is a system event alert: it reports the result of the whole multi-device upgrade job and has no individual device context.
+- **设备告警**按受管设备分别应用。大多数告警具有设备范围。每台设备独立跟踪状态告警，统计信息会区分规则选中了多少台设备与多少台设备存在活动告警。设备事件（例如 `upgrade-done`）会针对触发该事件的单台设备运行操作。
+- **系统告警**与 CMR 服务器相关，而不是与单台受管设备相关。例如，`upgrade-job-done` 是系统事件告警：它报告整个多设备升级作业的结果，不含单台设备上下文。
 
 ### Actions
 
-When a rule fires, it runs every action that is set:
+规则触发后，会运行所有已设置的操作：
 
-- `action.log` with the optional `action.log-prefix` and `action.log-topics` writes a message to the CMR log. The default topics are `cmr,info`, and `cmr,warning` for a log-line condition. For a log-line condition, the message starts with the device that sent the log line, as `identity|board|address:`, so `[message]` alone is enough as the message text, for example `action.log="[message]"`.
-- `action.script` runs a named system script and `action.script-vars` gives it the values for the device that fired. The script must allow itself to run with reduced rights (`dont-require-permissions=yes`) or the action logs "not enough permissions".
-- `action.http-url`, `action.http-method`, `action.http-body`, and `action.http-headers` call an HTTP or HTTPS webhook. Placeholders in the request body are substituted per device. The call does not set a `Content-Type` header by itself, so add one with `action.http-headers` when the receiver expects it (for example `Content-Type: application/json` for a JSON body). A failed call is written to the `cmr` topic with `warning` and counts in `action-failures`, for example `alert "name" HTTP action failed: request failed: Connection refused`. The webhook works also when the device mode of the server does not allow `fetch`.
+- `action.log` 配合可选的 `action.log-prefix` 和 `action.log-topics` 向 CMR 日志写入一条消息。默认 topics 为 `cmr,info`，对于日志行条件则为 `cmr,warning`。对于日志行条件，消息以发送该日志行的设备开头，格式为 `identity|board|address:`，因此消息文本只需 `[message]`，例如 `action.log="[message]"`。
+- `action.script` 运行指定的系统脚本，`action.script-vars` 为其提供触发设备的值。脚本必须允许自身以降低的权限运行（`dont-require-permissions=yes`），否则该操作会记录“not enough permissions”。
+- `action.http-url`、`action.http-method`、`action.http-body` 和 `action.http-headers` 用于调用 HTTP 或 HTTPS webhook。请求正文中的占位符会按设备分别替换。该调用本身不会设置 `Content-Type` 标头，因此当接收方需要时，请通过 `action.http-headers` 添加（例如 JSON 正文使用 `Content-Type: application/json`）。调用失败会以 `warning` 级别写入 `cmr` topic，并计入 `action-failures`，例如 `alert "name" HTTP action failed: request failed: Connection refused`。当服务器的设备模式不允许 `fetch` 时，webhook 仍可工作。
 
-### Variables in action text
+### 操作文本中的变量 {#variables-in-action-text}
 
-Action text supports `[variable]` expansion, for example `[identity]`, `[severity]`, and `[alert-name]`. Placeholders are replaced with values from the alert and its device or event context. The same values are available to a script triggered by `action.script` when their names are listed in `action.script-vars` (for example `action.script-vars="device,version"` sets `$device` and `$version` in the script). Which variables are available depends on what fired the alert.
+操作文本支持 `[variable]` 扩展，例如 `[identity]`、`[severity]` 和 `[alert-name]`。占位符会替换为来自警报及其设备或事件上下文的值。当名称列在 `action.script-vars` 中时，由 `action.script` 触发的脚本也可使用相同的值（例如 `action.script-vars="device,version"` 会在脚本中设置 `$device` 和 `$version`）。可用变量取决于触发警报的内容。
 
-**Device variables** are available for every device alert, from the device that fired:
+**设备变量**适用于每个设备警报，来自触发警报的设备：
 
-| Placeholder | Value |
+| 占位符 | 值 |
 | --- | --- |
-| `[device]` | Device identity and address (`identity@address`). When the address is not known, the identity is used alone, for example for the controller itself. |
-| `[identity]`, `[address]`, `[board]`, `[version]` | Device identity, address, board, and RouterOS version. |
-| `[arch]`, `[serial]` | Device architecture and serial number. |
-| `[packages]` | Comma-separated list of the installed packages. |
-| `[labels]` | Comma-separated list of the user and automatic labels. |
-| `[state]` | The device state, for example the pairing or upgrade state. Empty for a paired device with nothing in progress. |
-| `[available-version]` | The newer RouterOS version available for the device, or `unknown`. |
-| `[upgrade-state]` | The current upgrade progress or result, or `unknown`. |
-| `[cpu-usage]`, `[mem-usage]`, `[hdd-usage]` | CPU, RAM, and disk usage in percent, or `unknown` until the device reports them after it connects. |
-| `[<sensor>]` | Current reading of the health sensor named by the rule, for example `[cpu-temperature]`. |
+| `[device]` | 设备标识和地址（`identity@address`）。当地址未知时，仅使用标识，例如控制器本身。 |
+| `[identity]`、`[address]`、`[board]`、`[version]` | 设备标识、地址、板卡和 RouterOS 版本。 |
+| `[arch]`、`[serial]` | 设备架构和序列号。 |
+| `[packages]` | 已安装软件包的逗号分隔列表。 |
+| `[labels]` | 用户标签和自动标签的逗号分隔列表。 |
+| `[state]` | 设备状态，例如配对状态或升级状态。对于已配对且没有正在进行的操作的设备，此值为空。 |
+| `[available-version]` | 可用于该设备的较新 RouterOS 版本，或 `unknown`。 |
+| `[upgrade-state]` | 当前升级进度或结果，或 `unknown`。 |
+| `[cpu-usage]`、`[mem-usage]`、`[hdd-usage]` | CPU、RAM 和磁盘使用率（百分比），或在设备连接后上报这些值之前为 `unknown`。 |
+| `[<sensor>]` | 规则指定的健康传感器的当前读数，例如 `[cpu-temperature]`。 |
 
-**Event variables** are available when the event condition of the rule matches:
+**事件变量**在规则的事件条件匹配时可用：
 
 | Placeholder | Value |
 | --- | --- |
@@ -563,49 +563,49 @@ Action text supports `[variable]` expansion, for example `[identity]`, `[severit
 | `[job-start-time]`, `[job-end-time]`, `[job-run-time]` | Start time and end time of the finished job, for example `2026.10.06-14:20:36`, and its duration in seconds. |
 
 :::note
-An upgrade-job-finished event is a system event with no device context, so the device variables in the table above are not available for it. The other event conditions fire for a device, and the device variables are available alongside the event variables.
+upgrade-job-finished 事件是没有设备上下文的系统事件，因此上表中的设备变量对该事件不可用。其他事件条件针对设备触发，设备变量与事件变量一并可用。
 :::
 
-**Alert variables** are available for every alert, whatever fired it:
+**告警变量**适用于所有告警，无论由何种事件触发：
 
-| Placeholder | Value |
+| 占位符 | 值 |
 | --- | --- |
-| `[alert-name]` | The configured rule name, or one generated from the conditions. |
-| `[severity]`, `[category]` | Rule severity and comma-separated categories. |
-| `[alert-users]` | Number of devices the alert applies to. |
-| `[alert-fired-count]` | Number of times the alert has fired. |
-| `[action-fail-count]` | Number of failed action executions. |
+| `[alert-name]` | 已配置的规则名称，或根据条件生成的名称。 |
+| `[severity]`、`[category]` | 规则严重级别和以逗号分隔的类别。 |
+| `[alert-users]` | 该告警适用的设备数量。 |
+| `[alert-fired-count]` | 该告警已触发的次数。 |
+| `[action-fail-count]` | 操作执行失败的次数。 |
 
-A placeholder that does not apply to a rule is rendered as `unknown`. A placeholder whose value is not available is rendered as `(empty)`, for example `[address]` for the controller itself.
+不适用于某条规则的占位符会显示为 `unknown`。值不可用的占位符会显示为 `(empty)`，例如控制器自身的 `[address]`。
 
-### How a rule fires
+### 规则的触发方式 {#how-a-rule-fires}
 
-A newly created state alert fires immediately for every paired device that already matches its conditions. When a device disconnects, a state alert keeps its state for that device by default; set `reset-on-disconnect=yes` to clear the state on disconnect, so that the device fires the rule again after it reconnects and still matches. State alerts are evaluated only for paired devices. Event alerts have no persistent state to reset and fire on each matching occurrence, including an unpaired connection for `unpaired-device-connected`.
+新建的状态告警会立即对每个已配对且已满足其条件的设备触发。设备断开连接时，状态告警默认会为该设备保留状态；设置 `reset-on-disconnect=yes` 可在断开连接时清除状态，这样设备重新连接后若仍满足条件，就会再次触发该规则。状态告警仅针对已配对设备进行评估。事件告警没有需要重置的持久状态，每次匹配发生时都会触发，包括针对 `unpaired-device-connected` 的未配对连接。
 
-When CMR restarts on the server, for example after a reboot or a change of `packages-directory`, it evaluates the state alerts again: the alerts that still match become active again and run their actions. Changing an enabled rule, even only its comment, has the same effect for that rule: its state alert becomes active again on the devices that match and runs its actions. Its `fired` counter starts again from zero.
+当 CMR 在服务器上重启时（例如在重启或更改 `packages-directory` 后），它会再次评估状态告警：仍然匹配的告警会重新变为活动状态并执行其操作。更改已启用的规则（即使只更改其注释）对该规则也有相同效果：其状态告警会在匹配的设备上重新变为活动状态并执行其操作。其 `fired` 计数器会从零重新开始。
 
-Every rule has a `severity` (`critical`, `high`, `medium`, or `low`, default `medium`) and a `category` that the controller assigns according to the rule's conditions (for example `performance`, `availability`, or `version`); the category can be changed. The read-only values describe the state of a rule:
+每条规则都有一个 `severity`（`critical`、`high`、`medium` 或 `low`，默认 `medium`）和一个 `category`，后者由控制器根据规则的条件分配（例如 `performance`、`availability` 或 `version`）；可以更改该类别。只读值描述规则的状态：
 
-- `devices` - Number of devices selected by the rule's labels.
-- `devices-on` - Number of devices with an active state alert. Event occurrences do not add to this count.
-- `fired` - Total number of times the rule fired, including event occurrences.
-- `action-failures` - Number of times an action failed.
+- `devices` - 规则标签所选中的设备数量。
+- `devices-on` - 带有活动状态告警的设备数量。事件发生不会计入此数量。
+- `fired` - 规则触发的总次数，包括事件发生次数。
+- `action-failures` - 操作失败的次数。
 
-### Test and inspect a rule
+### 测试并检查规则 {#test-and-inspect-a-rule}
 
-- [`test`](/docs/cli-reference/cmr/alert/test) runs the actions of a rule immediately and replaces the placeholders with `[placeholder]` values, which verifies that the actions work. For now, each test run also counts in the rule's `fired` value.
-- [`show-devices`](/docs/cli-reference/cmr/alert/show-devices) lists the devices on which the rule's state alert is active. An event alert never stays active, so `show-devices` lists no devices for it, and its `fired` value counts the occurrences instead.
-- Messages written by `action.log` appear in the router log under the topics set in the rule, so read them with `/log/print where topics~"cmr"`.
+- [`test`](/docs/cli-reference/cmr/alert/test) 立即运行规则的操作，并将占位符替换为 `[placeholder]` 值，以验证操作是否正常工作。目前，每次测试运行也会计入规则的 `fired` 值。
+- [`show-devices`](/docs/cli-reference/cmr/alert/show-devices) 列出规则的状态告警处于活动状态的设备。事件告警从不保持活动状态，因此 `show-devices` 不会为其列出任何设备，其 `fired` 值改为统计发生次数。
+- 由 `action.log` 写入的消息会显示在路由器日志中，位于规则所设置的主题下，因此使用 `/log/print where topics~"cmr"` 读取。
 
-The [`/cmr/alert`](/docs/cli-reference/cmr/alert) CLI reference describes every parameter and read-only value in detail.
+[`/cmr/alert`](/docs/cli-reference/cmr/alert) CLI 参考详细说明了每个参数和只读值。
 
-## Network topology
+## 网络拓扑 {#network-topology}
 
-The [`/cmr/layout`](/docs/cli-reference/cmr/layout) menu stores network topologies. A topology is composed of nodes and links: [`node`](/docs/cli-reference/cmr/layout/node) maps a device or another layout to a position, and [`link`](/docs/cli-reference/cmr/layout/link) connects two nodes. Links can be generated automatically from port data with [`rebuild-links`](/docs/cli-reference/cmr/layout/rebuild-links), and devices can be added in bulk with [`add-devices`](/docs/cli-reference/cmr/layout/add-devices). The topology itself is displayed only in the GUI.
+[`/cmr/layout`](/docs/cli-reference/cmr/layout) 菜单用于存储网络拓扑。拓扑由节点和链路组成：[`node`](/docs/cli-reference/cmr/layout/node) 将设备或其他布局映射到某个位置，[`link`](/docs/cli-reference/cmr/layout/link) 则连接两个节点。链路可以通过 [`rebuild-links`](/docs/cli-reference/cmr/layout/rebuild-links) 根据端口数据自动生成，设备可以通过 [`add-devices`](/docs/cli-reference/cmr/layout/add-devices) 批量添加。拓扑本身仅在 GUI 中显示。
 
-Automatic links are built from the data that `track-topology` fetches from the clients, so keep `track-topology=yes` when you use `rebuild-links`. `rebuild-links` creates links only between devices that are directly connected. Add other connections, for example through a VPN or a switch that is not a CMR client, as links of your own. An automatic link shows the connected ports on both devices with their traffic counters and PoE state. A node can represent another layout (`target-layout`), so an overview layout can show and link site or building layouts that each contain their own devices. Node names must be unique across all layouts.
+自动链路基于 `track-topology` 从客户端获取的数据构建，因此在使用 `rebuild-links` 时请保持 `track-topology=yes`。`rebuild-links` 仅在直接相连的设备之间创建链路。其他连接（例如通过 VPN 或非 CMR 客户端的交换机建立的连接）请自行添加为链路。自动链路会显示两台设备上已连接的端口及其流量计数器和 PoE 状态。一个节点可以表示另一个布局（`target-layout`），因此总览布局可以显示并链接各自包含设备的站点或楼宇布局。节点名称在所有布局中必须唯一。
 
-For example, create a layout for one site, add the devices with the `office` label, and generate the links between them:
+例如，为一个站点创建布局，添加带有 `office` 标签的设备，并生成它们之间的链路：
 
 ```ros
 [admin@MikroTik] > /cmr/layout/add name=Office
@@ -613,7 +613,7 @@ For example, create a layout for one site, add the devices with the `office` lab
 [admin@MikroTik] > /cmr/layout/rebuild-links [find name=Office]
 ```
 
-The topology in the screenshot below is stored as one layout, with a node for each device and a link between the connected ones:
+下方的截图中的拓扑保存为一个布局，每台设备对应一个节点，相连的设备之间有一条链路：
 
 <center>![A layout with a floor plan as the background: a CRS354, an RB5009, two hAP devices and a cAP ac with links between them, and a link to another layout](/img/9a4de15fab0a98f1.webp)</center>
 <center>**The image shows an example network topology in the WebFig GUI.**</center>
@@ -640,18 +640,18 @@ The topology in the screenshot below is stored as one layout, with a node for ea
  4   Example  CRS354     To_Floor_1
 ```
 
-A layout stores its name, the `scale` of the background picture, and the picture itself in `file`. A node places, in a layout, either a device with `device` (for example `RB5009UPr` or `cAP ac 1@192.168.2.91`) or another layout with `target-layout`; `device` and `target-layout` are mutually exclusive. The `To_Floor_1` node above opens the `1_floor` layout from the example, so an overview layout can show and link whole site or building layouts.
+布局会保存其名称、背景图片的 `scale`，以及 `file` 中的图片本身。节点在布局中放置的内容有两种：一种是设备，通过 `device` 指定（例如 `RB5009UPr` 或 `cAP ac 1@192.168.2.91`）；另一种是另一个布局，通过 `target-layout` 指定；`device` 和 `target-layout` 互斥。上方的 `To_Floor_1` 节点会打开示例中的 `1_floor` 布局，因此概览布局可以展示并链接整个站点或建筑物的布局。
 
 :::info
-In the GUI, right-click a free spot in the topology map to create a node:
+在 GUI 中，右键单击拓扑图中的空白位置可创建节点：
 
-- a device node, by picking a device, and
-- a layout node, by picking another layout.
+- 选择一台设备，创建节点；
+- 选择另一个布局，创建布局节点。
 
-Right-click an existing node to create a link to another node. The same can be done from the CLI with the `add`, `node`, and `link` commands.
+右键单击现有节点，可创建指向另一个节点的链路。在 CLI 中也可以使用 `add`、`node` 和 `link` 命令完成上述操作。
 :::
 
-A link connects two nodes of a layout. Links created by [`rebuild-links`](/docs/cli-reference/cmr/layout/rebuild-links) also show the connected ports on both devices with their traffic counters and PoE state:
+链路连接布局中的两个节点。由 [`rebuild-links`](/docs/cli-reference/cmr/layout/rebuild-links) 创建的链路还会显示两台设备上已连接的端口、其流量计数器以及 PoE 状态：
 
 ```ros
 [admin@MikroTik] > /cmr/layout/link/print detail where layout=Example

@@ -9,7 +9,7 @@ tags:
   - 'apn'
 source: https://manual.mikrotik.com/docs/mobile-networking/lte-5g
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
+translated_at: "2026-12-19T09:45:35.955Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -450,21 +450,21 @@ output=+CEREG: 0,1
 OK
 ```
 
-## Quick setup example
+## 快速设置示例 {#quick-setup-example}
 
-Start with network settings - Add new connection parameters under the LTE apn profile (provided by the network provider):
+从网络设置开始：在 LTE apn profile 下添加新的连接参数（由网络运营商提供）：
 
 ```ros
 /interface/lte/apn/add name=profile1 apn=phoneprovider.net authentication=chap password=web user=web
 ```
 
-Select the newly created profile for an LTE connection:
+为 LTE 连接选择新建的 profile：
 
 ```ros
 /interface/lte/set [find] apn-profile=profile1
 ```
 
-The LTE interface should appear with the running (R) flag:
+LTE 接口应显示 running (R) 标志：
 
 ```ros
 [admin@MikroTik] > /interface/lte/print
@@ -472,13 +472,13 @@ Flags: X - disabled, R - running
 0 R name="lte1" mtu=1500 mac-address=AA:AA:AA:AA:AA:AA
 ```
 
-If required, add NAT Masquerade for LTE Interface to get internet to the local network:
+如有需要，为 LTE 接口添加 NAT Masquerade，以便本地网络能够访问互联网：
 
 ```ros
 /ip/firewall/nat/add action=masquerade chain=srcnat out-interface=lte1
 ```
 
-After the interface is added, you can use the "info" command to see what parameters the client acquired (parameters returned depend on the LTE hardware device):
+添加接口后，可使用 “info” 命令查看客户端获取了哪些参数（返回的参数取决于 LTE 硬件设备）：
 
 ```ros
 [admin@MikroTik] > /interface/lte/monitor lte1
@@ -508,11 +508,11 @@ After the interface is added, you can use the "info" command to see what paramet
 
 ## Multi APN
 
-Some LTE modems support multiple simultaneous APN connections. Each connection receives its own IP configuration, and in RouterOS every extra connection is exposed as a separate **APN slave LTE interface** bound to the physical modem interface (`master`).
+部分 LTE 调制解调器支持多个同时进行的 APN 连接。每个连接都会获得自己的 IP 配置，而在 RouterOS 中，每个额外连接都会作为单独的 **APN 从属 LTE 接口** 呈现，并绑定到物理调制解调器接口（`master`）。
 
-### Capability check
+### 能力检查 {#capability-check}
 
-Before configuring multiple APNs, verify that the modem supports them:
+配置多个 APN 之前，请确认调制解调器支持此功能：
 
 ```ros
 [admin@MikroTik] > /interface/lte/show-capabilities lte1
@@ -526,25 +526,25 @@ Before configuring multiple APNs, verify that the modem supports them:
 | **max-apn-count** | Maximum number of APN connections that can be active simultaneously. Multi APN is only available when this value is greater than `1` |
 | **framed-route-apn** | Which APN supports framed routing (routing behind) in a multi APN setup |
 
-### Configuration
+### 配置 {#configuration}
 
-For every additional APN, create a new LTE slave interface and attach it to the physical LTE interface(master):
+要为每个额外的 APN 创建新的 LTE 从接口，并将其附加到物理 LTE 接口（主接口）：
 
 ```ros
 /interface/lte/add apn-profile=default master=lte1
 ```
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **name** | Descriptive name of the new slave interface (optional parameter, by default will create a new name using the set apn-profile) |
-| **apn-profile** | APN profile to be used for the additional connection |
-| **master** | The physical LTE interface that the modem is attached to (for example `lte1`) |
+| **name** | 新从接口的描述性名称（可选参数，默认会根据所设置的 APN 配置文件创建新名称） |
+| **apn-profile** | 用于额外连接的 APN 配置文件 |
+| **master** | 调制解调器所连接的物理 LTE 接口（例如 `lte1`） |
 
-The slave interface behaves like a regular LTE interface: it receives its own IP configuration and can be used in routes, firewall and NAT rules independently of the master interface.
+从接口的行为与普通 LTE 接口相同：它拥有自己的 IP 配置，并且可以独立于主接口用于路由、防火墙和 NAT 规则。
 
-### Example: three simultaneous APNs
+### 示例：三个同时使用的 APN {#example-three-simultaneous-apns}
 
-Given that the router currently has default configuration, with only the default APN profile present and one lte interface:
+假设路由器当前为默认配置，仅存在默认 APN 配置文件以及 1 个 lte 接口：
 
 ```ros
 [admin@MikroTik] > interface/lte/apn/print
@@ -562,14 +562,14 @@ Columns: NAME, MTU, NETWORK-MODE, APN-PROFILE
                 5g
 ```
 
-First add the new APN profiles:
+首先添加新的 APN 配置文件：
 
 ```ros
 [admin@MikroTik] > /interface/lte/apn add apn=internet2
 [admin@MikroTik] > /interface/lte/apn add apn=internet3
 ```
 
-Then add the new slave APN interfaces using the previously added APN profiles:
+然后使用之前添加的 APN 配置文件添加新的从属 APN 接口：
 
 ```ros
 [admin@MikroTik] > /interface/lte/add apn-profile=internet2 master=lte1
@@ -588,9 +588,9 @@ Columns: NAME, MASTER, MTU, NETWORK-MODE, APN-PROFILE
 2 R lte1.2.internet3  lte1    1500                internet3
 ```
 
-### Removing slave APN interfaces
+### 移除从属 APN 接口 {#removing-slave-apn-interfaces}
 
-The same as you can add new slave APN interface you can remove them with the `remove` command. In case of using 3 or more APN interfaces you can only remove starting from the last added interface, so in this case it is `lte1.2.internet3` or `numbers=2`. Trying to remove the not last interface will give an error. In 2 APN setup there is only one slave interface so there is no issues with this, but do keep this in mind for 3 and more APN setups.
+与添加新的从属 APN 接口相同，也可以使用 `remove` 命令移除它们。使用 3 个或更多 APN 接口时，只能从最后添加的接口开始移除，因此在这种情况下为 `lte1.2.internet3` 或 `numbers=2`。尝试移除不是最后一个的接口将报错。在 2 个 APN 的设置中只有一个从属接口，因此不存在此问题，但在 3 个及更多 APN 的设置中请牢记这一点。
 
 ```ros
 [admin@MikroTik] > interface/lte/remove lte1.1.internet2
@@ -608,9 +608,9 @@ Columns: NAME, MASTER, MTU, NETWORK-MODE, APN-PROFILE
 1 R lte1.1.internet2  lte1    1500                internet2
 ```
 
-### Changes from the previous method
+### 与之前方法的变更 {#changes-from-the-previous-method}
 
-Before 7.26beta1 version multiple APNs were configured by attaching several APN profiles to a single LTE interface with `apn-profiles` parameter which created dynamic slave interfaces:
+在 7.26beta1 版本之前，多个 APN 是通过使用 `apn-profiles` 参数将多个 APN 配置文件附加到单个 LTE 接口来配置的，这会创建动态从属接口：
 
 ```ros
 /interface/lte/apn/add name=apn1 apn=provider1
@@ -619,46 +619,45 @@ Before 7.26beta1 version multiple APNs were configured by attaching several APN 
 ```
 
 :::note
-**Deprecation:** the `apn-profiles` parameter is deprecated starting with RouterOS 7.26. It still accepts a single APN value, but it will be removed in a future release - use `apn-profile` in new configurations.
+**弃用：** 从 RouterOS 7.26 开始，`apn-profiles` 参数已弃用。它仍接受单个 APN 值，但将在未来版本中移除——新配置请使用 `apn-profile`。
 
-**Configuration conversion:** On upgrade from old multi-APN configuration will automatically be converted to the new add/remove method and on downgrade will be converted back to the dynamic.
+**配置转换：** 从旧的多 APN 配置升级时，会自动转换为新的添加/移除方法；降级时则会转换回动态方式。
 :::
 
-## Passthrough Example
+## 直通示例 {#passthrough-example}
 
-Some LTE interfaces support the LTE Passthrough feature where the IP configuration is applied directly to the client device. In this case, modem firmware is responsible for the IP configuration, and the router is used only to configure modem settings - APN, Network Technologies, and IP-Type. In this configuration, the router will not get IP configuration from the modem. The LTE Passthrough modem can pass both IPv4 and IPv6 addresses if that is supported by the modem. Some modems support multiple APNs where you can pass the traffic from each APN to a specific router interface.
+部分 LTE 接口支持 LTE Passthrough 功能，此时 IP 配置直接应用于客户端设备。在这种情况下，调制解调器固件负责 IP 配置，路由器仅用于配置调制解调器设置：APN、Network Technologies 和 IP-Type。在此配置中，路由器不会从调制解调器获取 IP 配置。如果调制解调器支持，LTE Passthrough 调制解调器可同时传递 IPv4 和 IPv6 地址。部分调制解调器支持多个 APN，可将每个 APN 的流量传递到指定的路由器接口。
 
-Passthrough will only work for one host. The router will automatically detect the MAC address of the first received packet and use it for the Passthrough. If there are multiple hosts on the network it is possible to lock the Passthrough to a specific MAC. On the host on the network where the Passthrough is providing the IP a DHCP-Client should be enabled on that interface too. Note that it will not be possible to connect to the LTE router via a public lte IP address or from the host which is used by the passthrough. It is suggested to create an additional connection from the LTE router to the host for configuration purposes. For example, a vlan interface between the LTE router and host.
+Passthrough 仅对一台主机生效。路由器会自动检测首个接收到的数据包的 MAC 地址，并将其用于 Passthrough。如果网络中存在多台主机，可将 Passthrough 锁定到特定 MAC 地址。在 Passthrough 提供 IP 的网络主机上，也应在该接口上启用 DHCP-Client。请注意，无法通过公共 LTE IP 地址或从 Passthrough 所使用的主机连接到 LTE 路由器。建议为配置目的，在 LTE 路由器与主机之间建立额外连接。例如，在 LTE 路由器与主机之间创建 VLAN 接口。
 
-To enable Passthrough a new entry is required or the default entry should be changed in the `/interface/lte/apn` menu
+要启用 Passthrough，需要在 `/interface/lte/apn` 菜单中新建条目，或更改默认条目。
 
 :::warning
-Passthrough is not supported by all chipsets.
-To check if your modem supports passthrough:
+并非所有芯片组都支持 passthrough。
+检查调制解调器是否支持 passthrough：
 
 ```ros
 /interface/lte/show-capabilities [find]
 ```
-
 :::
 
-### Examples
+### 示例 {#examples}
 
-To configure Passthrough on ether1:
+在 ether1 上配置 Passthrough：
 
 ```ros
 [admin@MikroTik] > /interface/lte/apn/add apn=apn1 passthrough-interface=ether1
 [admin@MikroTik] > /interface/lte/set lte1 apn-profile=apn1
 ```
 
-To configure the Passthrough on ether1 host 00:0C:42:03:06:AB:
+在 ether1 上为主机 00:0C:42:03:06:AB 配置 Passthrough：
 
 ```ros
 [admin@MikroTik] > /interface/lte/apn/add apn=apn1 passthrough-interface=ether1 passthrough-mac=00:0C:42:03:06:AB
 [admin@MikroTik] > /interface/lte/set lte1 apn-profile=apn1
 ```
 
-To configure multiple APNs on ether1 and ether2:
+在 ether1 和 ether2 上配置多个 APN：
 
 ```ros
 [admin@MikroTik] > /interface/lte/apn/add apn=apn1 passthrough-interface=ether1
@@ -666,7 +665,7 @@ To configure multiple APNs on ether1 and ether2:
 [admin@MikroTik] > /interface/lte/set lte1 apn-profile=apn1,apn2
 ```
 
-To configure multiple APNs with the same APN for different interfaces:
+配置多个 APN，为不同接口指定相同的 APN：
 
 ```ros
 [admin@MikroTik] > /interface/lte/apn/add name=interface1 apn=apn1
@@ -675,7 +674,7 @@ To configure multiple APNs with the same APN for different interfaces:
 [admin@MikroTik] > /interface/lte/set lte2 apn-profile=interface2
 ```
 
-Additionally, you can override the default dynamic dhcp server parameters/options by creating a DHCP server manually on the same passthrough-interface. For example, the default lease-time is 1 minute:
+此外，你还可以在同一 passthrough-interface 上手动创建 DHCP Server，从而覆盖默认的动态 DHCP Server 参数/选项。例如，默认的 lease-time 为 1 分钟：
 
 ```routeros
 [admin@MikroTik] > /ip/dhcp-server/print detail
@@ -683,7 +682,7 @@ Flags: D - dynamic; X - disabled, I - invalid
  0 D  name="apn2" interface=ether2 lease-time=1m address-pool=static-only use-radius=no lease-script="" address-lists=""
 ```
 
-Now if you want to change the lease-time to, for example, 30 minutes, then you can create a new dhcp-server on the passthrough-interface, in this case, ether2:
+如果要将 lease-time 改为 30 分钟，可以在 passthrough-interface（此处为 ether2）上新建一个 dhcp-server：
 
 ```routeros
 [admin@MikroTik] > /ip/dhcp-server/add interface=ether2 name=dhcp1 lease-time=30m
@@ -694,7 +693,7 @@ Flags: D - dynamic; X - disabled, I - invalid
 
 ## Dual SIM
 
-### Boards with switchable SIM slots
+### 具有可切换 SIM 卡的板卡 {#boards-with-switchable-sim-slots}
 
 | RouterBoard | Modem slot | SIM slot 1 | SIM slot 2 | Switchable |
 | :-- | :-- | :-- | :-- | :-- |
@@ -704,7 +703,7 @@ Flags: D - dynamic; X - disabled, I - invalid
 | SXT R |  | a | b | Y |
 | ATL 5G |  | sim | esim | Y |
 
-SIM slots switching commands
+SIM 卡槽切换命令
 
 - RouterOS v7
 
@@ -724,19 +723,19 @@ SIM slots switching commands
 /system/routerboard/sim/set sim-slot=down
 ```
 
-For more reference please see the board block diagram,  Quick Guide, and User manual.
+如需更多参考，请参阅板卡框图、快速指南和用户手册。
 
-### Usage Example
+### 使用示例 {#usage-example}
 
-Follow this link - [Dual SIM Application](/docs/mobile-networking/dual-sim-application), to see examples of how to change the SIM slot based on the roaming status and in case the interface status is down, with the help of RouterOS scripts and scheduler.
+请访问此链接：[双 SIM 应用](/docs/mobile-networking/dual-sim-application)，查看相关示例：如何根据漫游状态更改 SIM 卡槽，以及如何在接口状态为 down 时借助 RouterOS 脚本和调度器处理。
 
-## Tips and Tricks
+## 技巧与提示 {#tips-and-tricks}
 
-This paragraph contains information for additional features and usage cases.
+本段包含有关附加功能和使用场景的信息。
 
-### Find device location using Cell information
+### 使用 Cell 信息查找设备位置 {#find-device-location-using-cell-information}
 
-On devices using the R11e-LTE International version card (wAP LTE kit), some extra information is provided under info command.
+在使用 R11e-LTE 国际版卡（wAP LTE kit）的设备上，info 命令下会提供一些额外信息。
 
 ```text
    current-operator: 24701
@@ -744,35 +743,35 @@ On devices using the R11e-LTE International version card (wAP LTE kit), some ext
      current-cellid: 2514442
 ```
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **current-operator** (*integer*; Default: ) | Contains MCC and MNC. For example: current-operator: 24701 breaks to: MCC=247 MNC=01 |
-| **lac** (*integer*; Default: ) | Location area code (LAC) |
-| **current-cellid** (*integer*; Default: ) | Station identification number |
+| **current-operator**（*integer*；默认：） | 包含 MCC 和 MNC。例如：current-operator: 24701 分解为：MCC=247 MNC=01 |
+| **lac**（*integer*；默认：） | 位置区码（LAC） |
+| **current-cellid**（*integer*；默认：） | 小区标识号 |
 
-Values can be used to find location in databases: [Cell Mapper](http://www.cellmapper.net)
+这些值可用于在数据库中查找位置：[Cell Mapper](http://www.cellmapper.net)
 
-### Using Cell lock
+### 使用 Cell lock {#using-cell-lock}
 
-It is possible to lock R11e-LTE, R11e-LTE6 and R11e-4G modems and equipped devices to the exact LTE tower. The LTE info command provides currently used cellular tower information:
+可以将 R11e-LTE、R11e-LTE6 和 R11e-4G 调制解调器及搭载这些调制解调器的设备锁定到指定的 LTE 基站。LTE info 命令提供当前使用的蜂窝基站信息：
 
 ```text
          phy-cellid: 384
              earfcn: 1300 (band 3, bandwidth 20Mhz)
 ```
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **phy-cellid** (*integer*; Default: ) | Physical Cell Identification (PCI) of currently used cell tower. |
-| **earfcn** (*integer*; Default: ) | Absolute Radio Frequency Channel Number |
+| **phy-cellid** (*integer*；默认值：) | 当前使用的蜂窝基站的物理小区标识（PCI）。 |
+| **earfcn** (*integer*；默认值：) | 绝对射频信道号 |
 
-The exact tower location as well as available bands and other information can be acquired from the mobile carrier or by using online services:
+基站的确切位置、可用频段及其他信息可从移动运营商处获取，也可使用在线服务查询：
 
 [CellMapper](https://www.cellmapper.net/map)
 
-By using those acquired variables it's possible to send the AT command to the modem for locking to the tower in the current format:
+利用获取到的这些变量，可以按当前格式向调制解调器发送 AT 命令，以锁定到该基站：
 
-**for R11e-LTE and R11e-LTE6**
+**适用于 R11e-LTE 和 R11e-LTE6**
 
 ```text
 AT*Cell=<mode>,<NetworkMode>,<band>,<EARFCN>,<PCI>
@@ -800,43 +799,43 @@ earfcn from lte info
 phy-cellid from lte info
 ```
 
-To lock the modem at the previously used tower, at-chat can be used:
+要将调制解调器锁定到先前使用的基站，可使用 at-chat：
 
 ```ros
 /interface/lte/at-chat lte1 input="AT*Cell=2,3,,1300,384"
 ```
 
-For R11e-LTE all set locks are lost after reboot or modem reset. Cell data can also be gathered from "cell-monitor".
+对于 R11e-LTE，所有已设置的锁定都会在重启或调制解调器复位后丢失。也可以从“cell-monitor”获取小区数据。
 
-For R11e-LTE6 cell lock works only for the primary band. This can be useful if you have multiple channels on the same band and you want to lock it to a specific earfcn. Note that cell lock is not band-specific and for ca-band it can also use other frequency bands, unless you use band lock.
+对于 R11e-LTE6，小区锁定仅适用于主频段。如果同一频段上有多个信道，并且希望将其锁定到特定的 earfcn，这会很有用。注意，小区锁定并不针对特定频段；对于 ca-band，它还可以使用其他频段，除非使用频段锁定。
 
-Use cell lock to set the primary band to the 1300 earfcn and use the second channel for the ca-band:
+使用小区锁定将主频段设置为 earfcn 1300，并将第二个信道用于 ca-band：
 
 ```ros
 /interface/lte/at-chat lte1 input="AT*Cell=2,3,,1300,138"
 ```
 
-Now it uses the earfcn: 1300 for the primary channel:
+现在，主信道使用 earfcn：1300：
 
 ```text
          primary-band: B3@20Mhz earfcn: 1300 phy-cellid: 138
               ca-band: B3@5Mhz earfcn: 1417 phy-cellid: 138
 ```
 
-You can also set it the other way around:
+也可以反过来设置：
 
 ```ros
 /interface/lte/at-chat lte1 input="AT*Cell=2,3,,1417,138"
 ```
 
-Now it uses the earfcn: 1417 for the primary channel:
+现在主信道使用 earfcn 1417：
 
 ```text
          primary-band: B3@5Mhz earfcn: 1417 phy-cellid: 138
               ca-band: B3@20Mhz earfcn: 1300 phy-cellid: 138
 ```
 
-For the R11e-LTE6 modem, cell lock information will not be lost after reboot or modem reset. To remove the cell lock, use the at-chat command:
+对于 R11e-LTE6 调制解调器，重启或调制解调器复位后，小区锁定信息不会丢失。要移除小区锁定，请使用 at-chat 命令：
 
 ```ros
 /interface/lte/at-chat lte1 input="AT*Cell=0"
@@ -869,27 +868,27 @@ phy-cellid from lte info
 Mobile operator code
 ```
 
-All PLMN codes are listed in [Mobile country code on Wikipedia](https://en.wikipedia.org/wiki/Mobile_country_code). This variable can be also left blank
+所有 PLMN 代码都列在 [Mobile country code on Wikipedia](https://en.wikipedia.org/wiki/Mobile_country_code) 中。该变量也可以留空
 
-To lock the modem to the cell - the modem needs to be in a non-operating state, the easiest way for the **R11e-4G** modem is to add a CellLock line to the "modem-init" string:
+要将调制解调器锁定到小区，调制解调器需处于非工作状态；对于 **R11e-4G** 调制解调器，最简单的方法是在“modem-init”字符串中添加一行 CellLock：
 
 ```ros
 /interface/lte/set lte1 modem-init="AT%CLCMD=1,1,3250,244,\"24705\""
 ```
 
-Multiple cells can also be added by providing a list instead of one tower's information in the following format:
+还可以按以下格式提供列表而非单个基站的信息来添加多个小区：
 
 ```text
 AT%CLCMD=<mode>,<mode2>,<EARFCN_1>,<PCI_1>,<PLMN_1>,<EARFCN_2>,<PCI_2>,<PLMN_2>
 ```
 
-For example to lock to two different PCIs within the same band and operator:
+例如，要在同一频段和同一运营商下锁定到两个不同的 PCI：
 
 ```ros
 /interface/lte/set lte1 modem-init="AT%CLCMD=1,1,6300,384,\"24701\",6300,385,\"24701\""
 ```
 
-**for Chateau LTE12, Chateau LTE18, Chateau 5G, Chateau 5G R16, LHG LTE18, ATL LTE18, ATL 5G R16, Chateau 5G R17 ax**
+**适用于 Chateau LTE12、Chateau LTE18、Chateau 5G、Chateau 5G R16、LHG LTE18、ATL LTE18、ATL 5G R16、Chateau 5G R17 ax**
 
 ```text
 AT+QNWLOCK="common/4g",<num of cells>,[[<freq>,<pci>],...]
@@ -908,25 +907,25 @@ phy-cellid from lte info
 
 ```
 
-Single-cell lock example:
+单小区锁定示例：
 
 ```ros
 /interface/lte/at-chat lte1 input="AT+QNWLOCK=\"common/4g\",1,3050,448"
 ```
 
-Query current configuration:
+查询当前配置：
 
 ```ros
 /interface/lte/at-chat lte1 input="AT+QNWLOCK=\"common/4g\""
 ```
 
-Multiple cells can also be added to the cell lock. For example to lock to two different cells:
+也可以将多个小区添加到小区锁定中。例如，锁定到两个不同的小区：
 
 ```ros
 /interface/lte/at-chat lte1 input="AT+QNWLOCK=\"common/4g\",2,3050,448,1574,474"
 ```
 
-To remove the cell lock, use this at-chat command:
+要移除小区锁定，请使用以下 at-chat 命令：
 
 ```ros
 /interface/lte/at-chat lte1 input="at+qnwlock=\"common/4g\",0"
@@ -934,11 +933,10 @@ To remove the cell lock, use this at-chat command:
 
 :::warning
 
-1. Cell lock information will not be saved after a reboot or modem reset. 2. AT+QNWLOCK command can lock the cell and frequency. Therefore, the module can be given priority to register to the locked cell, however, according to the 3gpp protocol, the module will be redirected or handed over to a cell with better signal instructions, even if it is not within the lock of the command. This phenomenon is normal.
-
+1. 重启或调制解调器复位后，小区锁定信息将不会保留。2. AT+QNWLOCK 命令可以锁定小区和频率。因此，可以让模块优先注册到已锁定的小区，但是，根据 3gpp 协议，模块会被重定向或切换到信号指示更好的小区，即使该小区不在该命令的锁定范围内。此现象属于正常情况。
 :::
 
-**For the 5G-capable devices, it is also possible to lock the 5G SA cell**
+**对于支持 5G 的设备，也可以锁定 5G SA 小区**
 
 ```text
 AT+QNWLOCK="common/5g",<pci>,<freq>,<scs>,<band>
@@ -953,13 +951,13 @@ where
 <band> Integer type. NR5G frequency band.
 ```
 
-Cell lock example to TDD n78 band with earfcn=628032 and phy-cellid=138:
+以 earfcn=628032 和 phy-cellid=138 锁定 TDD n78 频段的小区锁定示例：
 
 ```ros
 /interface/lte/at-chat lte1 input="AT+QNWLOCK=\"common/5g\",138,628032,30,78"
 ```
 
-Query the current configuration:
+查询当前配置：
 
 ```ros
 [admin@MikroTik] > /interface/lte/at-chat lte1 input="AT+QNWLOCK=\"common/5g\""
@@ -967,7 +965,7 @@ Query the current configuration:
           OK
 ```
 
-To remove the cell lock use this at-chat command:
+要解除小区锁定，请使用以下 at-chat 命令：
 
 ```ros
 /interface/lte/at-chat lte1 input="AT+QNWLOCK=\"common/5g\",0"
@@ -975,18 +973,17 @@ To remove the cell lock use this at-chat command:
 
 :::warning
 
-1. Cell lock information will not be saved after a reboot or modem reset.
+1. 重启或调制解调器复位后，小区锁定信息不会保存。
 
-2. The AT+QNWLOCK command can lock the cell and frequency. Therefore, the module can be given priority to register to the locked cell, however, according to the 3gpp protocol, the module will be redirected or handed over to a cell with better signal instructions, even if it is not within the lock of the command. This phenomenon is normal.
+2. AT+QNWLOCK 命令可锁定小区和频率。因此，可以优先让模块注册到锁定的小区；但是，根据 3gpp 协议，即使目标小区不在该命令的锁定范围内，模块也会被重定向或切换到信号更好的小区。此现象属正常情况。
 
-3. When locking a cell, please make sure that the module supports the frequency band corresponding to the locked cell, otherwise an error code will be returned.
+3. 锁定小区时，请确保模块支持锁定小区对应的频段，否则将返回错误码。
 
-4. AT+QNWLOCK="common/5g" does not support locking 5G cells of NSA. (You can still lock to the lte anchor cell using the AT+QNWLOCK="common/4g" command.)
+4. AT+QNWLOCK="common/5g" 不支持锁定 NSA 的 5G 小区。（仍可使用 AT+QNWLOCK="common/4g" 命令锁定到 lte 锚点小区。）
 
-5. This Write Command can only be executed when the module is in full functionality (lte interface is not disabled).
+5. 此写命令只能在模块处于全功能状态（lte 接口未禁用）时执行。
 
-6. This command is not recommended for commercial use.
-
+6. 不建议将此命令用于商业用途。
 :::
 
 **for FG621-EA**
@@ -1013,9 +1010,9 @@ Example:
 /interface/lte/at-chat lte1 input="AT+GTCELLLOCK=1,0,0,6175,176"
 ```
 
-### Cell Monitor
+### 小区监控 {#cell-monitor}
 
-Cell monitor allows scanning available nearby mobile network cells:
+蜂窝小区监控（Cell monitor）可用于扫描附近可用的移动网络小区：
 
 ```ros
 [admin@MikroTik] > /interface/lte/cell-monitor lte1
@@ -1029,13 +1026,13 @@ PHY-CELLID BAND         PSC EARFCN                 RSRP          RSRQ          R
        432 B7               2850                -119dBm       -19.5dB
 ```
 
-Gathered data can be used for more precise location detection or for Cell lock.
+收集到的数据可用于更精确的定位检测，或用于小区锁定（Cell lock）。
 
 :::warning
-Not all modems support this feature
+并非所有调制解调器都支持此功能
 :::
 
-## Troubleshooting
+## 故障排除 {#troubleshooting}
 
 ### Enable LTE logging
 
@@ -1043,7 +1040,7 @@ Not all modems support this feature
 [admin@MikroTik] > /system/logging/add topics=lte
 ```
 
-### Check for errors in log
+### 检查日志中的错误 {#check-for-errors-in-log}
 
 ```ros
 [admin@MikroTik] > /log/print
@@ -1052,17 +1049,17 @@ Not all modems support this feature
 11:08:59 lte,async lte1: rcvd +CME ERROR: 10
 ```
 
-search for the CME error description online,
+在线搜索 CME 错误描述，
 
-In this case: CME error 10 - SIM not inserted
+在此情况下：CME error 10 - SIM not inserted
 
-### Locking band on Huawei and other modems
+### 在 Huawei 和其他调制解调器上锁定频段 {#locking-band-on-huawei-and-other-modems}
 
-To lock the band for Huawei modems, the `/interface/lte/set lte1 band=""` option can't be used.
+对于华为（Huawei）调制解调器，不能使用 `/interface/lte/set lte1 band=""` 选项来锁定频段。
 
-It is possible to use AT commands to lock to the desired band manually.
+可以通过 AT 命令手动锁定到所需的频段。
 
-To check all supported bands run the at-chat command:
+要查看所有支持的频段，请运行 at-chat 命令：
 
 ```ros
 [admin@MikroTik] /interface/lte/at-chat lte1 input="AT^SYSCFGEX=\?"
@@ -1074,13 +1071,13 @@ OK
 
 ```
 
-Example to lock to LTE band 7:
+锁定到 LTE 频段 7 的示例：
 
 ```ros
 [admin@MikroTik] /interface/lte/set lte1 modem-init="AT^SYSCFGEX=\"03\",3FFFFFFF,2,4,40,,"
 ```
 
-Change the last part **40** to the desired band specified hexadecimal value where:
+将最后一部分 **40** 改为所需频段对应的十六进制值，其中：
 
 ```text
 4 LTE BC3
@@ -1090,9 +1087,9 @@ Change the last part **40** to the desired band specified hexadecimal value wher
 etc
 ```
 
-All band HEX values and AT commands can be found in [Huawei AT Command Interface Specification guide](https://download-c.huawei.com/download/downloadCenter?downloadId=29741&version=72288&siteCode=)
+所有频段 HEX 值和 AT 命令均可在 [Huawei AT Command Interface Specification guide](https://download-c.huawei.com/download/downloadCenter?downloadId=29741&version=72288&siteCode=) 中找到。
 
-Check if the band is locked:
+检查频段是否已锁定：
 
 ```ros
 [admin@MikroTik] /interface/lte/at-chat lte1 input="AT^SYSCFGEX\?"
@@ -1101,7 +1098,7 @@ output: ^SYSCFGEX: "03",3FFFFFFF,0,2,40
 OK
 ```
 
-For more information check modem manufacturers' AT command reference manuals.
+更多信息请查阅调制解调器制造商的 AT 命令参考手册。
 
 ### mPCIe modems with RB9xx series devices
 
