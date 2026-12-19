@@ -169,6 +169,86 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "CRS-series",
+   "original": "CRS-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS106-1C-5S",
+   "original": "CRS106-1C-5S",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS112-8G-4S-IN",
+   "original": "CRS112-8G-4S-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS112-8P-4S-IN",
+   "original": "CRS112-8P-4S-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS125-24G-1S-series",
+   "original": "CRS125-24G-1S-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS304-4XG-IN",
+   "original": "CRS304-4XG-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS305-1G-4S+IN",
+   "original": "CRS305-1G-4S+IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS309-1G-8S+IN",
+   "original": "CRS309-1G-8S+IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS310-1G-5S-4S+IN",
+   "original": "CRS310-1G-5S-4S+IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS310-8G+2S+IN",
+   "original": "CRS310-8G+2S+IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS312-4C+8XG-RM",
+   "original": "CRS312-4C+8XG-RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS317-1G-16S+RM",
+   "original": "CRS317-1G-16S+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS320-8P-8B-4S+RM",
+   "original": "CRS320-8P-8B-4S+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS326-24G-2S+IN",
+   "original": "CRS326-24G-2S+IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS326-24G-2S+RM",
+   "original": "CRS326-24G-2S+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "CRS326-24S+2Q+RM",
+   "original": "CRS326-24S+2Q+RM",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Chateau 5G",
    "original": "Chateau 5G",
    "reason": "model-kept-proper-noun"
@@ -951,6 +1031,11 @@
   {
    "key": "RBM11G",
    "original": "RBM11G",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RBM33G",
+   "original": "RBM33G",
    "reason": "model-kept-proper-noun"
   },
   {

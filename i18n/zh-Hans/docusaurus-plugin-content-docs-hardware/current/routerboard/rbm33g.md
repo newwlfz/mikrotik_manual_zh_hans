@@ -3,7 +3,7 @@ title: "RBM33G"
 slug: /rbm33g
 source: https://manual.mikrotik.com/hardware/rbm33g
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:55:53.049Z"
+translated_at: "2026-12-19T22:26:40.876Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -75,13 +75,13 @@ RouterOS 是所有 RouterBOARD 路由器的操作系统。请参阅文档：http
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-- Three Gigabit Ethernet ports (with Auto MDI/X, so you can use either straight or crossover cables for connecting to other network devices). The J1 (first from the left) Ethernet port accepts 11-30 V DC powering from a passive PoE injector.
-- Two miniPCIe slots for either an 802.11 wireless card or a 3G/LTE modem. Mini-SIM 2FF slots are available for miniPCIe 3G/LTE modems and have no functionality when a modem is not installed.
-- One M.2 (M key) slot for a PCIe SSD disk. The mounting hole is for 2242 size cards; for other sizes an extender is suggested. Any M.2 card will operate at 1x PCIe speed.
-- One microSD slot for a storage card.
-- One DB9 RS232 serial port for serial console access. Configured as 115200 bit/s, 8 data bits, 1 stop bit, no parity.
+- 三个千兆以太网端口（支持 Auto MDI/X，因此可使用直通线或交叉线连接其他网络设备）。J1（最左侧第一个）以太网端口支持从无源 PoE 注入器接受 11-30 V DC 供电。
+- 两个 miniPCIe 插槽，可用于 802.11 无线网卡或 3G/LTE 调制解调器。Mini-SIM 2FF 插槽供 miniPCIe 3G/LTE 调制解调器使用，未安装调制解调器时不具备功能。
+- 一个 M.2（M key）插槽，用于 PCIe SSD 磁盘。安装孔适用于 2242 尺寸的卡；其他尺寸建议使用延长器。任何 M.2 卡均以 1x PCIe 速度运行。
+- 一个 microSD 插槽，用于存储卡。
+- 一个 DB9 RS232 串口，用于串口控制台访问。配置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。
 
-## Specifications
+## 规格 {#specifications}
 
 | Parameters | Description |
 | --- | --- |
@@ -107,115 +107,115 @@ RouterOS 是所有 RouterBOARD 路由器的操作系统。请参阅文档：http
 | **MTBF** | Approximately 100,000 hours at 25 °C |
 | **Certification** | CE, EAC, ROHS |
 
-For more information about this product, specification and pictures please visit our web page: https://mikrotik.com/product/rbm33g
+有关该产品的更多信息、规格和图片，请访问产品网页：https://mikrotik.com/product/rbm33g
 
 ## USB jumper
 
-Located right next to the USB 3.0 port. When loaded, the jumper enables the USB 3.0 port. Remove the jumper to switch the USB 2.0 lines to the J10 (central) miniPCIe slot (USB 3.0 lines remain enabled to the USB port). This is required if you need to use two cellular modems in the device. Normally you can use the LTE modem in the J8 (left-hand side) slot and use an 802.11 wireless card in the J10 slot. In this case, you can leave the jumper on, as most wireless cards operate on a PCI express. Removing the jumper enables the use of a secondary cellular modem in the central J10 slot, but disables the USB 2.0 functionality of the USB port, while USB 3.0 can still be used on the USB port. Refer to the diagram below:
+位于 USB 3.0 端口旁边。装上跳线后，将启用 USB 3.0 端口。取下跳线可将 USB 2.0 线路切换至 J10（中间）miniPCIe 插槽（USB 3.0 线路仍保持启用并连接至 USB 端口）。如果需要在设备中使用两个蜂窝调制解调器，则必须取下跳线。通常，可将 LTE 调制解调器安装在 J8（左侧）插槽，并将 802.11 无线网卡安装在 J10 插槽中。在这种情况下，可以保留跳线，因为大多数无线网卡使用 PCI express 接口。取下跳线后，可在中间的 J10 插槽中使用第二个蜂窝调制解调器，但会禁用 USB 端口的 USB 2.0 功能，而 USB 端口仍可使用 USB 3.0。请参阅下图：
 
 ![Block diagram of the RBM33G USB lines: CPU to miniPCIe0 and, through a jumper, to miniPCIe1 and the USB Type A connector](/img/7de67a6d3dcc15ef.webp)
 
-## Boot configuration jumpers
+## 启动配置跳线 {#boot-configuration-jumpers}
 
-Default jumper configuration for MikroTik RouterOS boot:
+用于 MikroTik RouterOS 启动的默认跳线配置：
 
 ![RBM33G board with a red arrow at the default boot jumper position and a jumper layout diagram](/img/1bd58303e71cd179.webp)
 
-## MiniPCIe, SIM slot usage
+## MiniPCIe 和 SIM 卡槽的使用 {#minipcie-sim-slot-usage}
 
-Installing a miniPCIe module should be done by a qualified person, please follow safety precautions when handling electrical equipment:
+安装 miniPCIe 模块应由具备资质的人员完成，操作电气设备时请遵守安全注意事项：
 
-- Use a wrist grounding strap when unpacking and working with electrical components to avoid electrical discharge (ESD) damage.
-- Place the PCB board on the anti-static mat.
-- Locate the miniPCIe slot on the PCB and remove the two factory attached screws.
-- Install the card into the miniPCIe slot.
-- Secure the card in place using the previously removed two screws.
-- Attach the grey uFL connector to the MAIN antenna connector of the modem, attach the black cable to the secondary (or AUX) connector.
-Slide in the SIM cards from your mobile operator into the SIM slots. Each miniPCIe slot corresponds to the SIM slot located under it. The SIM slots cannot be switched in RouterOS.
+- 拆封和操作电气组件时，请使用接地腕带，以避免静电放电（ESD）损坏。
+- 将 PCB 板放在防静电垫上。
+- 找到 PCB 上的 miniPCIe 插槽，并卸下两颗出厂时安装的螺丝。
+- 将卡安装到 miniPCIe 插槽中。
+- 使用先前卸下的两颗螺丝将卡固定到位。
+- 将灰色 uFL 连接器连接到调制解调器的 MAIN 天线接口，将黑色线缆连接到辅助（或 AUX）接口。
+将移动运营商提供的 SIM 卡插入 SIM 插槽。每个 miniPCIe 插槽对应位于其下方的 SIM 插槽。SIM 插槽无法在 RouterOS 中切换。
 
 ## GPIO pinout
 
-M33 pinout is shown below:
+M33 的引脚定义如下：
 
 ![RBM33G board photo next to the GPIO pinout table](/img/5ec065a7d1c7b3ec.webp)
 
-All output pins are open drain.
+所有输出引脚均为漏极开路。
 
-Digital input voltage is 0 to 3.63 V max.
+数字输入电压为 0 至 3.63 V（最大值）。
 
-To receive a logical "0" on the pin, the voltage should be between 0 to 1.4 V.
+要在引脚上获得逻辑“0”，电压应在 0 到 1.4 V 之间。
 
-To receive a logical "1" on the pin, the voltage should be between 1.41 to 3.63 V.
+要在引脚上获得逻辑“1”，电压应在 1.41 到 3.63 V 之间。
 
-By default pins 12, 13, 15, 16 are configured for the second `serial1` port usage:
+默认情况下，引脚 12、13、15、16 配置用于第二个 `serial1` 端口：
 
 ```ros
 /system/routerboard/settings/set gpio-function=serial1
 ```
 
-They can be reassigned for GPIO usage in the `/iot/gpio/digital` menu with the following commands:
+可以在 `/iot/gpio/digital` 菜单中使用以下命令将其重新分配给 GPIO 使用：
 
 ```ros
 /system/routerboard/settings/set gpio-function=""
 /system/reboot
 ```
 
-## Reset button
+## Reset 按钮 {#reset-button}
 
-The reset button has three functions:
+`reset` 按钮有三种功能：
 
-- Hold this button during boot time until the LED light starts flashing, release the button to reset RouterOS configuration (total 5 seconds).
-- Keep holding for 5 more seconds, LED turns solid, release now to turn on CAP mode (total 10 seconds).
-- Keep holding the button for 5 more seconds until the LED turns off, then release it to make the RouterBOARD look for Netinstall servers (total 15 seconds).
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+- 开机时按住此按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
+- 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式（总计 10 秒）。
+- 继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（总计 15 秒）。
+无论使用上述哪种选项，如果在设备通电前按下按钮，系统都将加载备份 RouterBOOT 引导程序。适用于 RouterBOOT 调试和恢复。
 
-## Accessories
+## 配件 {#accessories}
 
-Package includes the following accessories that come with the device:
+包装包含随设备附带的以下配件：
 
 - K-25 set.
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## MikroTik mobile app
+## MikroTik 移动应用 {#mikrotik-mobile-app}
 
-Use the MikroTik smartphone app to configure your router in the field, or to apply the most basic initial settings for your MikroTik home access point.
+使用 MikroTik 智能手机应用可在现场配置路由器，或为您的 MikroTik 家庭接入点应用最基本的初始设置。
 
 ![QR code for the MikroTik mobile app](/img/9bcba09a7b6a0d53.webp)
 
-- Scan QR code and choose your preferred OS.
-- Install and open the application.
-- By default, the IP address and user name will be already entered.
-- Click Connect to establish a connection to your device through a wireless network.
-- Choose Quick setup and the application will guide you through all basic configuration settings in a couple of easy steps.
-- An advanced menu is available to fully configure all necessary settings.
+- 扫描二维码并选择所需操作系统。
+- 安装并打开应用程序。
+- 默认情况下，IP 地址和用户名已预先填入。
+- 单击 Connect，通过无线网络建立与设备的连接。
+- 选择 Quick setup，应用程序将通过几个简单步骤引导您完成所有基本配置。
+- 高级菜单可用于完整配置所有必要设置。
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 
 ## Federal Communication Commission Interference Statement
 
-This equipment has been tested and found to comply with the limits for a Class B digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation.
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-This equipment generates, uses and can radiate radio frequency energy and, if not installed and used in accordance with the instructions, may cause harmful interference to radio communications. However, there is no guarantee that interference will not occur in a particular installation. If this equipment does cause harmful interference to radio or television reception, which can be determined by turning the equipment off and on, the user is encouraged to try to correct the interference by one of the following measures:
+本设备会产生、使用并可能辐射射频能量，如果未按说明安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和开启设备来判断），建议用户尝试采取以下措施之一来纠正干扰：
 
-- Reorient or relocate the receiving antenna.
-- Increase the separation between the equipment and receiver.
-- Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.
-- Consult the dealer or an experienced radio/TV technician for help.
-FCC Caution: Any changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate this equipment.
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation.
-Note: This unit was tested with shielded cables on the peripheral devices. Shielded cables must be used with the unit to ensure compliance.
+- 重新调整接收天线的方向或位置。
+- 增大设备与接收器之间的距离。
+- 将设备连接到与接收器所接电路不同的插座上。
+- 向经销商或有经验的无线电/电视技术人员咨询。
+FCC 警告：任何未经合规责任方明确批准的更改或修改，都可能导致用户失去操作本设备的权限。
+本设备符合 FCC 规则第 15 部分的规定。其运行需满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受收到的任何干扰，包括可能导致意外运行的干扰。
+注意：本设备已使用屏蔽线缆连接外围设备进行测试。为确保合规，必须使用屏蔽线缆连接本设备。
 
 ## Innovation, Science and Economic Development Canada
 
-This device complies with Industry Canada's license-exempt RSS standard(s). Operation is subject to the following two conditions: (1) this device may not cause interference, and (2) this device must accept any interference, including interference that may cause undesired operation of the device.
-Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils radio exempts de licence. L'exploitation est autorisée aux deux conditions suivantes: (1) l'appareil ne doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d'en compromettre le fonctionnement.
+本设备符合加拿大工业部免许可 RSS 标准。其运行需满足以下两个条件：(1) 本设备不得造成干扰；(2) 本设备必须接受任何干扰，包括可能导致设备意外运行的干扰。
+本设备符合加拿大工业部适用于免许可无线电设备的相关 CNR 要求。其使用须满足以下两个条件：(1) 设备不得产生干扰；(2) 用户必须接受设备所承受的任何无线电干扰，即使该干扰可能影响设备的正常运行。
 
-This Class B digital apparatus complies with Canadian ICES-003.
+本 B 类数字设备符合加拿大 ICES-003 标准。
 
 Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Canada.
 
@@ -225,11 +225,11 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -241,18 +241,18 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-- Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-- Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+- 该设备可能不会产生有害干扰，并且
+- 该设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
+制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products

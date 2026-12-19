@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T215554Z-beb2ea",
- "started_at": "2026-12-19T21:55:54.670Z",
- "started_ms": 1797717354670,
+ "run_id": "20261219T222641Z-bac453",
+ "started_at": "2026-12-19T22:26:41.944Z",
+ "started_ms": 1797719201944,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797718854670,
- "deadline": "2026-12-19T22:20:54.670Z",
+ "deadline_ms": 1797720701944,
+ "deadline": "2026-12-19T22:51:41.944Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T22:20:13.236Z",
- "stopped_ms": 1797718813236,
- "elapsed_ms": 1458566,
- "headroom_ms": 41434,
+ "finished_at": "2026-12-19T22:50:56.961Z",
+ "stopped_ms": 1797720656961,
+ "elapsed_ms": 1455017,
+ "headroom_ms": 44983,
  "cursor": {
   "section": "hardware",
-  "file_rel": "indoor-wireless/hap-ax-3.md",
-  "page_index": 14
+  "file_rel": "switches/crs328-4c-20s-4s-plus-rm.md",
+  "page_index": 30
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
@@ -25,24 +25,40 @@
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
-  "hardware/lte-products/sxtsq-embedded-lte4-global.md",
+  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/lte-products/lhg-lte18-kit.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "hardware/routerboard/rb922uags-5hpacd.md",
+  "hardware/indoor-wireless/hap-ax-3.md",
+  "hardware/switches/crs106-1c-5s.md",
   "hardware/routerboard/rbm33g.md",
+  "hardware/switches/crs112-8g-4s-in.md",
   "hardware/switches/crs-series.md",
-  "hardware/indoor-wireless/hap-ax-3.md"
+  "hardware/switches/crs112-8p-4s-in.md",
+  "hardware/switches/crs304-4xg-in.md",
+  "hardware/switches/crs305-1g-4s-plus-in.md",
+  "hardware/switches/crs125-24g-1s-series.md",
+  "hardware/switches/crs310-1g-5s-4s-plus-in.md",
+  "hardware/switches/crs310-8g-plus-2s-plus-in.md",
+  "hardware/switches/crs309-1g-8s-plus-in.md",
+  "hardware/switches/crs317-1g-16s-plus-rm.md",
+  "hardware/switches/crs312-4c-plus-8xg-rm.md",
+  "hardware/switches/crs326-24g-2s-plus-in.md",
+  "hardware/switches/crs326-24s-plus-2q-plus-rm.md",
+  "hardware/switches/crs326-24g-2s-plus-rm.md",
+  "hardware/switches/crs320-8p-8b-4s-plus-rm.md",
+  "hardware/switches/crs328-24p-4s-plus-rm.md",
+  "hardware/switches/crs326-4c-plus-20g-plus-2q-plus-rm.md",
+  "hardware/switches/crs328-4c-20s-4s-plus-rm.md"
  ],
- "completed_pages": 14,
+ "completed_pages": 30,
  "pending": {
-  "blocks": 4734,
-  "titles": 224,
+  "blocks": 4167,
+  "titles": 207,
   "labels": 2,
   "descriptions": 2,
-  "pages": 243,
-  "units": 4962,
+  "pages": 226,
+  "units": 4378,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -63,8 +79,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 3173,
-    "titles": 80,
+    "blocks": 2606,
+    "titles": 63,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -170,144 +186,8 @@
    },
    {
     "section": "hardware",
-    "path": "routerboard/rbm33g.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs-series.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs106-1c-5s.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs112-8g-4s-in.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs112-8p-4s-in.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs125-24g-1s-series.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs304-4xg-in.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs305-1g-4s-plus-in.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs309-1g-8s-plus-in.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs310-1g-5s-4s-plus-in.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs310-8g-plus-2s-plus-in.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs312-4c-plus-8xg-rm.md",
-    "blocks": 30,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs317-1g-16s-plus-rm.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs320-8p-8b-4s-plus-rm.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs326-24g-2s-plus-in.md",
-    "blocks": 30,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs326-24g-2s-plus-rm.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs326-24s-plus-2q-plus-rm.md",
-    "blocks": 30,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "switches/crs326-4c-plus-20g-plus-2q-plus-rm.md",
-    "blocks": 26,
+    "blocks": 11,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -315,7 +195,7 @@
    {
     "section": "hardware",
     "path": "switches/crs328-24p-4s-plus-rm.md",
-    "blocks": 27,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -323,7 +203,7 @@
    {
     "section": "hardware",
     "path": "switches/crs328-4c-20s-4s-plus-rm.md",
-    "blocks": 26,
+    "blocks": 9,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2037,26 +1917,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1657,
-  "shard_entries": 51636,
-  "merged_entries": 50719
+  "shard_files": 1662,
+  "shard_entries": 51863,
+  "merged_entries": 50929
  },
  "counts": {
-  "translated": 211,
-  "llm_translated": 7,
-  "tm_reused": 204,
-  "titles": 3,
+  "translated": 763,
+  "llm_translated": 284,
+  "tm_reused": 479,
+  "titles": 19,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T212719Z-a035c5",
+  "run_id": "20261219T215554Z-beb2ea",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T21:27:19.055Z",
-  "finished_at": "2026-12-19T21:51:19.055Z",
+  "started_at": "2026-12-19T21:55:54.670Z",
+  "finished_at": "2026-12-19T22:20:13.236Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1054,
-  "tm_merged_entries": 50712
+  "translated": 211,
+  "tm_merged_entries": 50719
  }
 }

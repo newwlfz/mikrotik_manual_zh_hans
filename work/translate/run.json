@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T21:55:54.670Z",
- "finished_at": "2026-12-19T22:23:59.258Z",
+ "started_at": "2026-12-19T22:26:41.944Z",
+ "finished_at": "2026-12-19T22:53:13.235Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 211,
- "translated_blocks": 7,
- "translated_titles": 3,
+ "translated": 763,
+ "translated_blocks": 284,
+ "translated_titles": 19,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 7,
- "tm_reused": 204,
- "pages": 14,
+ "llm_translated": 284,
+ "tm_reused": 479,
+ "pages": 30,
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
@@ -31,14 +31,14 @@
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   },
   {
-   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-   "reason": "structure",
-   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
-  },
-  {
    "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
    "reason": "structure",
    "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
+  },
+  {
+   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+   "reason": "structure",
+   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
    "file": "hardware/lte-products/lhg-lte18-kit.md",
@@ -56,9 +56,7 @@
    "sample": "(EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d"
   }
  ],
- "policy_bilingual": {
-  "etsi-compliance": 1
- },
+ "policy_bilingual": {},
  "heading_untranslated": [
   {
    "file": "hardware/lte-products/lhg-lte18-kit.md",
@@ -183,12 +181,12 @@
   ]
  },
  "pending": {
-  "blocks": 4734,
-  "titles": 224,
+  "blocks": 4167,
+  "titles": 207,
   "labels": 2,
   "descriptions": 2,
-  "pages": 243,
-  "units": 4962,
+  "pages": 226,
+  "units": 4378,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -209,8 +207,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 3173,
-    "titles": 80,
+    "blocks": 2606,
+    "titles": 63,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -316,144 +314,8 @@
    },
    {
     "section": "hardware",
-    "path": "routerboard/rbm33g.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs-series.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs106-1c-5s.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs112-8g-4s-in.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs112-8p-4s-in.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs125-24g-1s-series.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs304-4xg-in.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs305-1g-4s-plus-in.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs309-1g-8s-plus-in.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs310-1g-5s-4s-plus-in.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs310-8g-plus-2s-plus-in.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs312-4c-plus-8xg-rm.md",
-    "blocks": 30,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs317-1g-16s-plus-rm.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs320-8p-8b-4s-plus-rm.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs326-24g-2s-plus-in.md",
-    "blocks": 30,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs326-24g-2s-plus-rm.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/crs326-24s-plus-2q-plus-rm.md",
-    "blocks": 30,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "switches/crs326-4c-plus-20g-plus-2q-plus-rm.md",
-    "blocks": 26,
+    "blocks": 11,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -461,7 +323,7 @@
    {
     "section": "hardware",
     "path": "switches/crs328-24p-4s-plus-rm.md",
-    "blocks": 27,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -469,7 +331,7 @@
    {
     "section": "hardware",
     "path": "switches/crs328-4c-20s-4s-plus-rm.md",
-    "blocks": 26,
+    "blocks": 9,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2183,9 +2045,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 68719,
-  "completion": 51631,
-  "calls": 24
+  "prompt": 294063,
+  "completion": 106218,
+  "calls": 208
  },
  "model": "deepseek-v4.1-flash",
  "error": null

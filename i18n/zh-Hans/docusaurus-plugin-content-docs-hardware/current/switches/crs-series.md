@@ -3,7 +3,7 @@ title: "CRS-series"
 slug: /crs-series
 source: https://manual.mikrotik.com/hardware/crs-series
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:55:53.049Z"
+translated_at: "2026-12-19T22:26:40.876Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -68,60 +68,46 @@ CSR212-1G-10S-1+IN 除外，该设备仅接受 8-30V 直接输入，不支持 Po
 
 `reset` 按钮有三种功能：
 
-• Release the button when green LED starts flashing, to reset RouterOS configuration to defaults.
-• Release the button when the LED turns solid green to clear all configuration and defaults.
-• Release the button after LED is no longer lit (~20 seconds) to cause a device to look for Netinstall servers
-(required for reinstalling RouterOS over the network).
+• 当绿色 LED 开始闪烁时松开按钮，以将 RouterOS 配置重置为默认值。
+• 当 LED 变为常亮绿色时松开按钮，以清除所有配置并恢复默认值。
+• 在 LED 熄灭后（约 20 秒）松开按钮，使设备查找 Netinstall 服务器
+（通过网络重新安装 RouterOS 时需要）。
 
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed
-before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS software with the version number at or above what is indicated in the RouterOS
-menu /system resource. Other operating systems have not been tested.
+设备支持 RouterOS 软件，版本号需不低于 RouterOS 菜单 /system resource 中显示的版本。其他操作系统未经测试。
 
-## Notice
+## 注意 {#notice}
 
-- The Frequency band 5.470-5.725 GHz isn’t allowed for commercial use.
-- In case WLAN devices work with different ranges than the above regulations, then a customized firmware version from the manufacturer/supplier is required to be applied to the end-user equipment and also prevent the end-user from reconfiguration.
-- For Outdoor Usage: End-user requires approval/license from the NTRA.
-- Datasheet for any device is available on the official manufacturer website.
-- Products with the letters “EG” at the end of their serial number have their wireless frequency range limited to 2.400 – 2.4835 GHz, the TX power is limited to 20dBm (EIRP).
-- Products with the letters “EG” at the end of their serial number have their wireless frequency range limited to 5.150 – 5.250 GHz, the TX power is limited to 23dBm (EIRP).
-- Products with the letters “EG” at the end of their serial number have their wireless frequency range limited to 5.250 – 5.350 GHz, the TX power is limited to 20dBm (EIRP).
+- 5.470-5.725 GHz 频段不允许用于商业用途。
+- 如果 WLAN 设备的工作范围超出上述规定，则必须向最终用户设备应用来自制造商/供应商的定制固件版本，同时防止最终用户重新配置。
+- 室外使用：最终用户需要获得 NTRA 的批准/许可。
+- 任何设备的数据表均可在制造商官方网站上获取。
+- 序列号末尾带有字母“EG”的产品，其无线频率范围限制为 2.400 – 2.4835 GHz，TX 功率限制为 20dBm（EIRP）。
+- 序列号末尾带有字母“EG”的产品，其无线频率范围限制为 5.150 – 5.250 GHz，TX 功率限制为 23dBm（EIRP）。
+- 序列号末尾带有字母“EG”的产品，其无线频率范围限制为 5.250 – 5.350 GHz，TX 功率限制为 20dBm（EIRP）。
 
-Please make sure the device has a lock package (firmware version from the manufacturer) which is required to be applied to the end-user equipment to prevent the end-user from reconfiguration. The product will be marked with country code “-EG”. This device needs to be upgraded to the latest version to ensure compliance with local authority regulations! It is the end users responsibility to follow local country regulations, including operation within legal frequency channels, output power, cabling requirements, and Dynamic Frequency Selection (DFS) requirements. All MikroTik radio devices must be professionally installed.
+请确保设备具有锁定包（来自制造商的固件版本），必须将其应用于最终用户设备以防止最终用户重新配置。产品将标有国家代码“-EG”。该设备需要升级到最新版本，以确保符合当地主管部门的规定！最终用户有责任遵守当地国家/地区的规定，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。
 
 ## Federal Communication Commission Interference Statement
 
 FCC ID: TV7CRS109-8G2HND
-This equipment has been tested and found to comply with the limits for a Class B digital device,
-pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection
-against harmful interference in a residential installation.
-This equipment generates, uses and can radiate radio frequency energy and, if not installed and used in
-accordance with the instructions, may cause harmful interference to radio communications. However, there is no
-guarantee that interference will not occur in a particular installation. If this equipment does cause harmful
-interference to radio or television reception, which can be determined by turning the equipment off and on, the user
-is encouraged to try to correct the interference by one of the following measures:
-• Reorient or relocate the receiving antenna.
-• Increase the separation between the equipment and receiver.
-• Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.
-• Consult the dealer or an experienced radio/TV technician for help.
-FCC Caution: Any changes or modifications not expressly approved by the party responsible for compliance could
-void the user’s authority to operate this equipment.
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This
-device may not cause harmful interference, and (2) this device must accept any interference received, including
-interference that may cause undesired operation. This device and its antenna must not be co-located or operation in
-conjunction with any other antenna or transmitter.
-IMPORTANT: Exposure to Radio Frequency Radiation.
-This equipment complies with the FCC RF radiation exposure limits set forth for an uncontrolled environment. This
-equipment should be installed and operated with a minimum distance of 20 cm between the radiator and any part
-of your body.
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理保护。
+本设备会产生、使用并可能辐射射频能量，如果未按说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，无法保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭再打开设备来确定），建议用户尝试采取以下措施之一来纠正干扰：
+• 重新调整接收天线的方向或位置。
+• 增大设备与接收器之间的距离。
+• 将设备连接到与接收器所连电路不同的插座上。
+• 咨询经销商或有经验的无线电/电视技术人员以寻求帮助。
+FCC 警告：任何未经合规责任方明确批准的更改或修改，都可能导致用户失去操作本设备的权限。
+本设备符合 FCC 规则第 15 部分的规定。其操作须满足以下两个条件：（1）本设备不得造成有害干扰；（2）本设备必须接受所接收的任何干扰，包括可能导致非预期操作的干扰。本设备及其天线不得与任何其他天线或发射器共址放置或联合运行。
+重要提示：射频辐射暴露。
+本设备符合 FCC 针对非受控环境规定的射频辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间的最小距离应为 20 cm。
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
 | *BG* | С настоящото Mikrotīkls SIA декларира, че този тип радиосъоръжение RouterBOARD е в съответствие с Директива 2014/53/ЕС. Цялостният текст на ЕС декларацията за съответствие може да се намери на следния интернет адрес: https://mikrotik.com/products |
 | --- | --- |
@@ -154,57 +140,55 @@ Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
 
 **BG. Инструкция**: Свържете адаптера на захранване, за да включите устройството. Отворете 192.168.88.1 в уеб браузър, за да настроите продукта. Повече информация в &#123;+&#125;https://mt.lv/help-bg
 
-**CS. Návod k použití**: Připojte napájecí adaptér k zapnutí přístroje. Otevřete 192.168.88.1 ve webovém prohlížeči pro konfiguraci produktu. Více informací najdete v &#123;+&#125;https://mt.lv/help-cs
+**CS. 使用说明**：连接电源适配器以开启设备。在网页浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-cs
 
-**DA. Instruktionsbog**: Tilslut strømadapteren for at tænde for enheden. Åbn 192.168.88.1 i en webbrowser til at konfigurere produktet. Mere information i &#123;+&#125;https://mt.lv/help-da
+**DA. 使用说明**：连接电源适配器以开启设备。在网页浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-da
 
-**DE. Bedienungsanleitung**: Verbinden Sie das Netzteil, um das Gerät einzuschalten. Öffnen Sie 192.168.88.1 in einem Web-Browser, um das Produkt zu konfigurieren. Weitere Informationen im &#123;+&#125;https://mt.lv/help-de
+**DE. 使用说明**：连接电源适配器以开启设备。在网页浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-de
 
 **EL. εγχειρίδιο οδηγιών**: Συνδέστε τον προσαρμογέα τροφοδοσίας για να ενεργοποιήσετε τη μονάδα. Ανοίξτε 192.168.88.1 σε ένα πρόγραμμα περιήγησης στο Web για να διαμορφώσετε το προϊόν. Περισσότερες πληροφορίες στο &#123;+&#125;https://mt.lv/help-el
 
-**EN. Instruction manual**: Connect the power adapter to turn on the device. Open 192.168.88.1 in your web browser, to configure it. More information on &#123;+&#125;https://mt.lv/help
+**EN. 使用说明**：连接电源适配器以开启设备。在网页浏览器中打开 192.168.88.1 以配置该产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help
 
-**ES. Manual de instrucciones**: Conecte el adaptador de alimentación para encender la unidad. Abra 192.168.88.1 en un navegador web para configurar el producto. Más información en &#123;+&#125;https://mt.lv/help-es
+**ES. 使用说明**：连接电源适配器以开启设备。在 Web 浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-es
 
-**ET. Kasutusjuhend**: Ühendage toiteadapter seadme sisselülitamiseks. Avatud 192.168.88.1 in veebilehitseja seadistada toodet. Rohkem teavet &#123;+&#125;https://mt.lv/help-et
+**ET. 使用说明**：连接电源适配器以开启设备。在 Web 浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-et
 
-**FI. Käyttöohje**: Kytke virtalähde päälle laitteen. Avaa 192.168.88.1 in selaimen määrittää tuotteen. Lisää tietoa &#123;+&#125;https://mt.lv/help-fi
+**FI. 使用说明**：连接电源适配器以开启设备。在 Web 浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-fi
 
-**FR. Mode d'emploi**: Connectez l'adaptateur d'alimentation pour allumer l'appareil. Ouvrez 192.168.88.1 dans un navigateur Web pour configurer le produit. Plus d'informations dans &#123;+&#125;https://mt.lv/help-fr
+**FR. 使用说明**：连接电源适配器以开启设备。在 Web 浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-fr
 
-**HR. Uputa za uporabu**: Priključite napajanje i uključite uređaj. Za konfiguraciju uređaja u pregledniku otvorite 192.168.88.1. Više informacija je na &#123;+&#125;https://mt.lv/help-hr
+**HR. 使用说明**：连接电源并开启设备。在浏览器中打开 192.168.88.1 以配置设备。详情请访问 &#123;+&#125;https://mt.lv/help-hr
 
-**HU. Használati utasítás**: Csatlakoztassa a hálózati adaptert a készülék bekapcsolásához. Megnyitása 192.168.88.1 egy webböngészőben beállítani a terméket. Több információ &#123;+&#125;https://mt.lv/help-hu
+**HU. 使用说明**：连接电源适配器以开启设备。在网页浏览器中打开 192.168.88.1 以配置产品。更多信息请访问 &#123;+&#125;https://mt.lv/help-hu
 
-**IT. Manuale di istruzioni**: Collegare l'adattatore di alimentazione per accendere l'unità. Aprire 192.168.88.1 in un browser Web per configurare il prodotto. Maggiori informazioni in &#123;+&#125;https://mt.lv/help-it
+**IT. 使用说明**：连接电源适配器以开启设备。在 Web 浏览器中打开 192.168.88.1 以配置产品。更多信息请访问 &#123;+&#125;https://mt.lv/help-it
 
-**IS. Notkunarleiðbeiningar**: Tengdu straumbreytinn til að kveikja á tækinu. Opnaðu 192.168.88.1 í vafra til að stilla það. Nánari
-upplýsingar á &#123;+&#125;https://mt.lv/help-is
+**IS. 使用说明**：连接电源适配器以开启设备。在浏览器中打开 192.168.88.1 以配置设备。详情请访问 &#123;+&#125;https://mt.lv/help-is
 
-**NO. Instruksjonsmanual**: Koble strømadapteren for å slå på enheten. Åpne 192.168.88.1 i nettleseren din for å konfigurere den. Mer informasjon på &#123;+&#125;https://mt.lv/help-no
+**NO. 使用说明**：连接电源适配器以开启设备。在浏览器中打开 192.168.88.1 进行配置。更多信息请访问 &#123;+&#125;https://mt.lv/help-no
 
-**LT. Naudojimosi instrukcija**: Prijunkite maitinimo adapterį įjunkite įrenginį. Į interneto naršyklę 192.168.88.1 Atidarykite galite konfigūruoti gaminį. Daugiau informacijos rasite &#123;+&#125;https://mt.lv/help-lt
+**LT. 使用说明**：连接电源适配器并开启设备。在互联网浏览器中打开 192.168.88.1，即可配置本产品。更多信息请访问 &#123;+&#125;https://mt.lv/help-lt
 
-**LV. Lietošanas instrukcija**: Pievienojiet Strāvas adapteri, lai ieslēgtu ierīci. Atvērt 192.168.88.1 ar interneta pārlūku, lai konfigurētu produktu. Plašāka informācija &#123;+&#125;https://mt.lv/help-lv
+**LV. 使用说明**：连接电源适配器以开启设备。使用互联网浏览器打开 192.168.88.1 以配置本产品。更多信息请访问 &#123;+&#125;https://mt.lv/help-lv
 
-**MT. Manwal tal-istruzzjoni**: Qabbad l-adapter tal-qawwa biex iddawwar it-tagħmir. Iftaħ 192.168.88.1 fil-web browser tiegħek, biex jiġi kkonfigurat. Aktar informazzjoni fuq &#123;+&#125;https://mt.lv/help-mt
+**MT. 使用说明**：连接电源适配器以开启设备。在 Web 浏览器中打开 192.168.88.1 进行配置。更多信息请访问 &#123;+&#125;https://mt.lv/help-mt
 
-**NL. Handleiding**: Sluit voedingsadapter aan op het apparaat in te schakelen. Open 192.168.88.1 in een webbrowser om het product te configureren. Meer informatie in &#123;+&#125;https://mt.lv/help-nl
+**NL. 手册**：连接电源适配器以开启设备。在 Web 浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-nl
 
-**PL. Instrukcja obsługi**: Podłącz adapter zasilania, aby włączyć urządzenie. Otwórz 192.168.88.1 w przeglądarce internetowej, aby skonfigurować urządzenie. Więcej informacji w &#123;+&#125;https://mt.lv/help-pl
+**PL. 操作说明**：连接电源适配器以开启设备。在 Web 浏览器中打开 192.168.88.1 以配置设备。更多信息请参阅 &#123;+&#125;https://mt.lv/help-pl
 
-**PT. Manual de instruções**: Conecte o adaptador de alimentação para ligar o aparelho. Abra 192.168.88.1 em um navegador da web para configurar o produto. Mais informações em &#123;+&#125;https://mt.lv/help-pt
+**PT. 使用手册**：连接电源适配器以开启设备。在 Web 浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-pt
 
-**RO. Instrucțiuni de utilizare**: Conectați adaptorul de alimentare pentru a porni aparatul. Deschide 192.168.88.1 într-un browser web pentru a configura produsul. Mai multe informații în &#123;+&#125;https://mt.lv/help-ro
+**RO. 使用说明**：连接电源适配器以启动设备。在 Web 浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-ro
 
-**SK. Navodila**: Priključite napajalnik za vklop naprave. Odprite 192.168.88.1 v spletnem brskalniku nastaviti izdelek. Več informacij v
-&#123;+&#125;https://mt.lv/help-sk
+**SK. 使用说明**：连接电源适配器以开启设备。在浏览器中打开 192.168.88.1 以配置产品。详情请参阅 &#123;+&#125;https://mt.lv/help-sk
 
-**SL. Návod na použitie**: Pripojte napájací adaptér k zapnutiu prístroja. Otvorte 192.168.88.1 vo webovom prehliadači pre konfiguráciu produktu. Viac informácií nájdete v &#123;+&#125;https://mt.lv/help-sl
+**SL. 使用说明**：连接电源适配器以开启设备。在浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-sl
 
-**SV. Instruktionsmanual**: Anslut nätadaptern för att slå på enheten. Öppna 192.168.88.1 i en webbläsare för att konfigurera produkten. Mer information på &#123;+&#125;https://mt.lv/help-sv
+**SV. 使用说明**：连接电源适配器以开启设备。在浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-sv
 
-**NO. Bruksanvisningen**: Koble strømadapteren for å slå på enheten. Åpne 192.168.88.1 i en nettleser for å konfigurere produktet. Mer informasjon på &#123;+&#125;https://mt.lv/help-no
+**NO. 使用说明**：连接电源适配器以开启设备。在浏览器中打开 192.168.88.1 以配置产品。更多信息请参阅 &#123;+&#125;https://mt.lv/help-no
 
 **RU. Руководство по эксплуатации**: подключите адаптер питания чтобы включить устройство. Откройте 192.168.88.1 в своем веб-браузере для конфигурации. Дополнительная информация https://mt.lv/help-ru
 **CN. 说明书。** 连接电源适配器以打开设备。 在Web浏览器中打开192.168.88.1进行配置。 有关&#123;+&#125;https://mt.lv/help-zh
