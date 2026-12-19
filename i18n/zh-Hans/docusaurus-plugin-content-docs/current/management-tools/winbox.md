@@ -2,7 +2,7 @@
 sidebar_key: "management-tools/winbox"
 sidebar_position: 2
 title: "WinBox"
-description: 'WinBox v4 is a native cross-platform GUI utility for administering MikroTik RouterOS on Windows, Linux, and macOS. It replaces the legacy Wine-based WinBox v3 with a native application, providing secure connections through AES128-CBC-SHA encryption and ECSRP authentication.'
+description: "WinBox v4 是一款原生跨平台 GUI 工具，用于在 Windows、Linux 和 macOS 上管理 MikroTik RouterOS。它以原生应用取代了基于 Wine 的旧版 WinBox v3，通过 AES128-CBC-SHA 加密和 ECSRP 认证提供安全连接。"
 tags:
   - 'winbox'
   - 'management'
@@ -10,7 +10,7 @@ tags:
   - 'native'
 source: https://manual.mikrotik.com/docs/management-tools/winbox
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
+translated_at: "2026-12-19T09:16:11.342Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -213,7 +213,7 @@ WinBox 提供 **Set file password** 操作，可对当前 `.cdb` 文件中所有
 
 ![WinBox toolbar section](/img/a1c460b7b30803b1.webp)
 
-**Toolbar section elements:**
+**工具栏部分元素：**
 
 | Element | Description |
 | :-- | :-- |
@@ -224,75 +224,75 @@ WinBox 提供 **Set file password** 操作，可对当前 `.cdb` 文件中所有
 | ![Safe Mode toggle](/img/7772d6a7b2259bff.webp) | **Safe Mode toggle** - allows to enable **Safe Mode** to prevent accidental session disconnects. For more information please see [**Safe Mode** documentation](/docs/management-tools/console#safe-mode). |
 | ![Disconnect](/img/73de7b2a545bddb3.webp) | **Disconnect** - end current session and return to **Login interface**. |
 
-### Sidebar section
+### 侧边栏区域 {#sidebar-section}
 
-Sidebar contains a list of all available menus and sub-menus. This list changes depending on what packages are installed.
+侧边栏包含所有可用菜单和子菜单的列表。该列表取决于已安装的软件包。
 
 ![WinBox sidebar section](/img/cfba656236b5208e.webp)
 
-### Work area section
+### 工作区区域 {#work-area-section}
 
-The Work area is the central part of the WinBox window where all internal (child) windows are displayed.
+工作区是 WinBox 窗口的中央部分，所有内部（子）窗口都显示在此处。
 
-### Working with Child Windows
+### 使用子窗口 {#working-with-child-windows}
 
-WinBox has an MDI interface meaning that all menu configuration (child) windows are attached to the main (parent) WinBox window and are shown in the work area.
+WinBox 采用 MDI 界面，这意味着所有菜单配置（子）窗口都附加到主（父）WinBox 窗口，并显示在工作区中。
 
-#### Tab Toolbar
+#### 选项卡工具栏 {#tab-toolbar}
 
-Each tab has a toolbar with common actions:
+每个选项卡都带有一个包含常用操作的工具栏：
 
-- **New** - add a new item to the list.
-- **Enable** - enable the selected item.
-- **Disable** - disable the selected item.
-- **Remove** - remove the selected item from the list.
-- **Comment** - add or edit a comment.
-- **Find** - search through all items and highlight matches.
-- **Filter** - show only the items that match conditions.
+- **新建** - 向列表中添加新项目。
+- **启用** - 启用所选项目。
+- **禁用** - 禁用所选项目。
+- **移除** - 从列表中移除所选项目。
+- **注释** - 添加或编辑注释。
+- **查找** - 搜索所有项目并高亮显示匹配项。
+- **筛选** - 仅显示符合条件的项目。
 
-#### Sorting and Filtering
+#### 排序与筛选 {#sorting-and-filtering}
 
-Select **Filter** to show the filter row:
+选择 **Filter** 以显示筛选行：
 
-1. Choose a column from the first drop-down box.
-2. Choose a comparison operator from the second drop-down box (e.g., **is**, **in**, **is not**, **contains**).
-3. Enter the value to compare against.
-4. Select **Apply**.
+1. 在第一个下拉框中选择一列。
+2. 在第二个下拉框中选择比较运算符（例如 **is**、**in**、**is not**、**contains**）。
+3. 输入要比较的值。
+4. 选择 **Apply**。
 
-WinBox supports stacking multiple filters. Select **[+]** to add another filter and **[-]** to remove one.
+WinBox 支持叠加多个筛选器。选择 **[+]** 添加另一个筛选器，选择 **[-]** 删除一个。
 
-#### Column Customization
+#### 自定义列 {#column-customization}
 
-To customize displayed columns:
+要自定义显示的列：
 
-1. Select the arrow button on the right side of column titles, or right-click the item list.
-2. Go to **Show Columns** and pick the desired column.
+1. 选择列标题右侧的箭头按钮，或右键单击项目列表。
+2. 转到 **Show Columns** 并选择所需的列。
 
-Changes are saved and persist between sessions.
+更改会保存，并在各会话之间保留。
 
-### Resources section
+### 资源部分 {#resources-section}
 
-Shows general router information and resources. Some fields are interactive - clicking a field opens the relevant section in the configuration interface.
+显示路由器的一般信息和资源。部分字段可交互——单击字段会在配置界面中打开相应部分。
 
 ![WinBox resources section](/img/7d693f711275df43.webp)
 
-From left to right fields as follows:
+从左到右的字段如下：
 
-- Router Identity
-- Router IP address
-- Router Architecture
-- Router Model
-- RouterOS version installed on the router
-- Router CPU utilization in percents
-- Router RAM free/used/total
-- Router Uptime
-- Router Clock
+- 路由器标识
+- 路由器 IP 地址
+- 路由器架构
+- 路由器型号
+- 路由器上安装的 RouterOS 版本
+- 路由器 CPU 使用率（百分比）
+- 路由器 RAM 空闲/已用/总计
+- 路由器运行时间
+- 路由器时钟
 
-## General WinBox settings and more
+## WinBox 常规设置及其他 {#general-winbox-settings-and-more}
 
-This section covers WinBox GUI settings and miscellaneous elements that are not covered in other paragraphs.
+本节介绍 WinBox GUI 设置以及其他章节未涵盖的杂项元素。
 
-**Miscellaneous elements:**
+**杂项元素：**
 
 | Element | Description |
 | :-- | :-- |
@@ -301,13 +301,13 @@ This section covers WinBox GUI settings and miscellaneous elements that are not 
 | ![WinBox update notification](/img/2c3ee497272e4f8b.webp) | **WinBox update notification** - Located on the top right. **Appears only when WinBox update is available**, allows to download latest version of WinBox without accessing [MikroTik website](https://mikrotik.com/winbox). |
 | ![RouterOS update notification](/img/8ce5670532f5a0cd.webp) | **RouterOS update notification** - Located on the top right. **Appears only in configuration interface when RouterOS update is available**, allows to download latest version of RouterOS without accessing [package menu](/docs/getting-started/installation-and-upgrade/packages#install-a-package-from-the-router) or manually uploading packages. |
 
-### GUI Settings menu
+### GUI 设置菜单 {#gui-settings-menu}
 
-WinBox v4 features an advanced GUI customization menu that allows to change multiple attributes of how WinBox displays information. Its settings:
+WinBox v4 提供高级 GUI 自定义菜单，可更改 WinBox 显示信息的多个属性。其设置：
 
 ![WinBox GUI Settings menu](/img/d6ea2ce7ebb027b4.webp)
 
-**GUI Settings elements:**
+**GUI 设置元素：**
 
 | Element | Description |
 | :-- | :-- |
@@ -327,98 +327,97 @@ WinBox v4 features an advanced GUI customization menu that allows to change mult
 
 ### Workspaces
 
-WinBox v4 introduces workspaces, replacing the session system from WinBox v3. Workspaces allow you to organize connections into separate environments. Each workspace maintains its own set of open connections and windows.
+WinBox v4 引入了工作区，取代了 WinBox v3 中的会话系统。工作区允许你将连接组织到独立的环境中。每个工作区维护自己的一组打开的连接和窗口。
 
-## Keyboard Shortcuts
+## 键盘快捷键 {#keyboard-shortcuts}
 
-This section covers keyboard shortcuts for different versions of WinBox depending on the operating system.
+本节介绍不同 WinBox 版本在各类操作系统上的键盘快捷键。
 
 ### Linux/Windows Shortcuts
 
-| Shortcut | Description |
+| 快捷键 | 说明 |
 | :-- | :-- |
-| **Application** | |
-| Ctrl + + / Ctrl + = / Ctrl + Scroll up | Zoom in |
-| Ctrl + - / Ctrl + Scroll down | Zoom out |
-| Ctrl + 0 | Zoom reset |
-| F11 | Toggle fullscreen |
-| **Workspace** | |
-| Alt + F | Menu search |
-| Alt + W / Ctrl + F4 / Esc | Close active window |
-| Alt + S | Switch active window |
-| Alt + A | Switch active window backwards |
-| Alt + T | Open new terminal window |
-| Ctrl + Tab | Next tab in active window |
-| Ctrl + Shift + Tab | Previous tab in active window |
-| **Table** | |
-| Ctrl + F | Find text |
-| Ctrl + A | Select all rows |
-| Insert / Ctrl + N | Add new item |
-| Delete | Remove selected rows |
-| Ctrl + E | Enable selected rows |
-| Ctrl + Shift + E | Disable selected rows |
-| Ctrl + M | Comment selected rows |
-| Enter | Open current row |
-| F5 | Reload |
-| End | Move cursor to bottom |
-| Home | Move cursor to top |
-| Page Down | Move cursor page down |
-| Page Up | Move cursor page up |
-| Shift + Click | Multi column sort |
-| **Form** | |
-| Shift + Click | Multi tab expand |
+| **应用程序** | |
+| Ctrl + + / Ctrl + = / Ctrl + Scroll up | 放大 |
+| Ctrl + - / Ctrl + Scroll down | 缩小 |
+| Ctrl + 0 | 重置缩放 |
+| F11 | 切换全屏 |
+| **工作区** | |
+| Alt + F | 菜单搜索 |
+| Alt + W / Ctrl + F4 / Esc | 关闭活动窗口 |
+| Alt + S | 切换活动窗口 |
+| Alt + A | 反向切换活动窗口 |
+| Alt + T | 打开新终端窗口 |
+| Ctrl + Tab | 活动窗口中的下一个标签页 |
+| Ctrl + Shift + Tab | 活动窗口中的上一个标签页 |
+| **表格** | |
+| Ctrl + F | 查找文本 |
+| Ctrl + A | 选择所有行 |
+| Insert / Ctrl + N | 添加新条目 |
+| Delete | 删除选定行 |
+| Ctrl + E | 启用选定行 |
+| Ctrl + Shift + E | 禁用选定行 |
+| Ctrl + M | 为选定行添加注释 |
+| Enter | 打开当前行 |
+| F5 | 重新加载 |
+| End | 将光标移至底部 |
+| Home | 将光标移至顶部 |
+| Page Down | 将光标下移一页 |
+| Page Up | 将光标上移一页 |
+| Shift + Click | 多列排序 |
+| **表单** | |
+| Shift + Click | 多标签页展开 |
 
 ### macOS Shortcuts
 
-| Shortcut | Description |
+| 快捷键 | 说明 |
 | :-- | :-- |
-| **Application** | |
-| ⌘ + + / ⌘ + = / ⌘ + Scroll up | Zoom in |
-| ⌘ + - / ⌘ + Scroll down | Zoom out |
-| ⌘ + 0 | Zoom reset |
-| F11 | Toggle fullscreen |
-| ⌘ + M | Minimize app |
-| **Workspace** | |
-| ⌥ + ⌘ + F | Menu search |
-| ⌘ + W / ⌘ + F4 / Esc | Close active window |
-| ⌘ + S | Switch active window |
-| ⌘ + Shift + S | Switch active window backwards |
-| ⌘ + T | Open new terminal window |
-| Ctrl + Tab | Next tab in active window |
-| Ctrl + Shift + Tab | Previous tab in active window |
-| **Table** | |
-| ⌘ + F | Find text |
-| ⌘ + A | Select all rows |
-| Insert / ⌘ + N | Add new item |
-| Fn + Backspace | Remove selected rows |
-| ⌘ + E | Enable selected rows |
-| ⌘ + Shift + E | Disable selected rows |
-| ⌘ + Shift + M | Comment selected rows |
-| Enter | Open current row |
-| F5 | Reload |
-| End | Move cursor to bottom |
-| Home | Move cursor to top |
-| Page Down | Move cursor page down |
-| Page Up | Move cursor page up |
-| Shift + Click | Multi column sort |
-| **Form** | |
-| Shift + Click | Multi tab expand |
+| **应用程序** | |
+| ⌘ + + / ⌘ + = / ⌘ + Scroll up | 放大 |
+| ⌘ + - / ⌘ + Scroll down | 缩小 |
+| ⌘ + 0 | 重置缩放 |
+| F11 | 切换全屏 |
+| ⌘ + M | 最小化应用 |
+| **工作区** | |
+| ⌥ + ⌘ + F | 菜单搜索 |
+| ⌘ + W / ⌘ + F4 / Esc | 关闭活动窗口 |
+| ⌘ + S | 切换活动窗口 |
+| ⌘ + Shift + S | 反向切换活动窗口 |
+| ⌘ + T | 打开新终端窗口 |
+| Ctrl + Tab | 活动窗口中的下一个标签页 |
+| Ctrl + Shift + Tab | 活动窗口中的上一个标签页 |
+| **表格** | |
+| ⌘ + F | 查找文本 |
+| ⌘ + A | 选择所有行 |
+| Insert / ⌘ + N | 添加新条目 |
+| Fn + Backspace | 删除选定行 |
+| ⌘ + E | 启用选定行 |
+| ⌘ + Shift + E | 禁用选定行 |
+| ⌘ + Shift + M | 为选定行添加注释 |
+| Enter | 打开当前行 |
+| F5 | 重新加载 |
+| End | 将光标移至底部 |
+| Home | 将光标移至顶部 |
+| Page Down | 将光标下移一页 |
+| Page Up | 将光标上移一页 |
+| Shift + Click | 多列排序 |
+| **表单** | |
+| Shift + Click | 多标签页展开 |
 
-## Troubleshooting
+## 故障排除 {#troubleshooting}
 
-### WinBox cannot connect to the router's IP address, devices do not show up in the Neighbors list
+### WinBox 无法连接到路由器 IP 地址，Neighbors 列表中不显示设备 {#winbox-cannot-connect-to-the-routers-ip-address-devices-do-not-show-up-in-the-neighbors-list}
 
-Make sure the firewall is set to allow WinBox connections through Private and/or Public network interfaces. On Windows, this can be configured in *Control Panel\System and Security\Windows Defender Firewall\Allowed applications*.
+确保防火墙已设置为允许 WinBox 连接通过 Private 和/或 Public 网络接口。在 Windows 上，可在 *Control Panel\System and Security\Windows Defender Firewall\Allowed applications* 中进行配置。
 
-### MAC connection fails with error "(port 20561) timed out"
+### MAC 连接失败，报错“（port 20561）timed out” {#mac-connection-fails-with-error-port-20561-timed-out}
 
-Windows does not allow MAC connection if file and print sharing is disabled.
+如果文件和打印机共享已禁用，Windows 将不允许 MAC 连接。
 
-### MAC connection fails with "ERROR could not connect to XX-XX-XX-XX-XX-XX"
+### MAC 连接失败，报错“ERROR could not connect to XX-XX-XX-XX-XX-XX” {#mac-connection-fails-with-error-could-not-connect-to-xx-xx-xx-xx-xx-xx}
 
-Most network drivers require an IP configuration before enabling the IP stack. Set an IPv4 configuration on the host device.
+大多数网络驱动程序在启用 IP 协议栈之前需要进行 IP 配置。请在主机设备上设置 IPv4 配置。
 
 :::warning
-WinBox MAC address connection requires an MTU value set to 1500, unfragmented. Other values may cause poor performance or connectivity loss.
-
+WinBox MAC 地址连接要求 MTU 值设置为 1500 且不分片。其他值可能导致性能下降或连接中断。
 :::

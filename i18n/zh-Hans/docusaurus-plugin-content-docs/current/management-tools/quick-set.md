@@ -1,7 +1,7 @@
 ---
 sidebar_key: "management-tools/quick-set"
 sidebar_position: 8
-title: "Quick Set"
+title: "快速设置"
 description: "在 WinBox 中通过 Quick Set 配置 MikroTik 家用路由器：选择模式、配置 Wi-Fi、选择互联网连接类型，并结合带标注的截图检查本地网络设置。"
 tags:
   - 'homeap'
@@ -9,10 +9,11 @@ tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/management-tools/quick-set
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
+translated_at: "2026-12-19T09:16:11.342Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "快速设置"
 ---
 
 ## 摘要 {#summary}

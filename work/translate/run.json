@@ -1,54 +1,33 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T08:45:15.942Z",
- "finished_at": "2026-12-19T09:13:45.158Z",
+ "started_at": "2026-12-19T09:16:12.438Z",
+ "finished_at": "2026-12-19T09:43:28.269Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 1101,
- "translated_blocks": 301,
- "translated_titles": 15,
+ "translated": 949,
+ "translated_blocks": 150,
+ "translated_titles": 14,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 301,
- "tm_reused": 800,
- "pages": 29,
+ "llm_translated": 150,
+ "tm_reused": 799,
+ "pages": 31,
  "block_errors": [
   {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+   "file": "docs/management-tools/console.md",
+   "reason": "mdx-structure-unfixable",
+   "sample": "After the banner, the router can print other information: the [`/system/note`](/"
   },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
-  },
-  {
-   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "reason": "not_translated",
-   "sample": "## VLANs"
-  },
-  {
-   "file": "docs/management-tools/console.md",
-   "reason": "mdx-structure-unfixable",
-   "sample": "After the banner, the router can print other information: the [`/system/note`](/"
   }
  ],
  "policy_bilingual": {},
- "heading_untranslated": [
-  {
-   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "heading": "VLANs",
-   "reason": "not_translated"
-  }
- ],
+ "heading_untranslated": [],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
@@ -57,9 +36,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4071,
+  "unchanged": 4091,
   "baselined": 0,
-  "created": 740,
+  "created": 720,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -170,18 +149,18 @@
   ]
  },
  "pending": {
-  "blocks": 19470,
-  "titles": 512,
+  "blocks": 18717,
+  "titles": 500,
   "labels": 2,
-  "descriptions": 173,
-  "pages": 596,
-  "units": 20157,
+  "descriptions": 152,
+  "pages": 573,
+  "units": 19371,
   "bySection": {
    "docs": {
-    "blocks": 5899,
-    "titles": 108,
+    "blocks": 5146,
+    "titles": 96,
     "sidebar_labels": 0,
-    "descriptions": 171
+    "descriptions": 150
    },
    "docs-7.25": {
     "blocks": 99,
@@ -231,16 +210,8 @@
    },
    {
     "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "management-tools/cmr.md",
-    "blocks": 145,
+    "blocks": 88,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -255,168 +226,8 @@
    },
    {
     "section": "docs",
-    "path": "management-tools/quick-set.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/tr-069.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/winbox.md",
-    "blocks": 41,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/dual-sim-application.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/gps/gps-tracking-using-http-post.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/gps.md",
-    "blocks": 22,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "mobile-networking/lte-5g.md",
-    "blocks": 161,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/mikrotik-connectivity.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/ppp.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/sms.md",
-    "blocks": 23,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/cloud/back-to-home.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/cloud/cloud-backup.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/cloud/communication-mikrotik-cloud-servers.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/cloud/file-share.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/cloud.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/client.md",
-    "blocks": 30,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/dhcpv6-client.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/dhcpv6-server.md",
-    "blocks": 52,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/relay.md",
-    "blocks": 24,
+    "blocks": 106,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -424,23 +235,7 @@
    {
     "section": "docs",
     "path": "network-management/dhcp/server.md",
-    "blocks": 100,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dns.md",
-    "blocks": 66,
+    "blocks": 0,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -448,7 +243,7 @@
    {
     "section": "docs",
     "path": "network-management/openflow.md",
-    "blocks": 22,
+    "blocks": 9,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -4994,9 +4789,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 236241,
-  "completion": 97043,
-  "calls": 163
+  "prompt": 135501,
+  "completion": 82389,
+  "calls": 88
  },
  "model": "deepseek-v4.1-flash",
  "error": null

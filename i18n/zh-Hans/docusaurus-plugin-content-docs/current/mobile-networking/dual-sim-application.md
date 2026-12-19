@@ -1,17 +1,18 @@
 ---
 sidebar_key: "mobile-networking/dual-sim-application"
 sidebar_position: 2
-title: "Dual SIM Application"
-description: 'The page describes how to configure and automate SIM card switching in MikroTik RouterOS for dual SIM LTE devices, including initial setup steps, roaming status checks, and sample scripts to switch between home/roaming networks based on LTE connection state.'
+title: "双 SIM 应用"
+description: "本页介绍如何在 MikroTik RouterOS 中为双 SIM LTE 设备配置并自动切换 SIM 卡，包括初始设置步骤、漫游状态检查，以及根据 LTE 连接状态在归属网络与漫游网络之间切换的示例脚本。"
 tags:
   - 'ltm'
   - 'scripting'
 source: https://manual.mikrotik.com/docs/mobile-networking/dual-sim-application
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
+translated_at: "2026-12-19T09:16:11.342Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "双 SIM 应用"
 ---
 
 ## 摘要 {#summary}
@@ -51,15 +52,15 @@ translation_source: "llm"
 
 切换 SIM 卡槽后，LTE 调制解调器将重启。它可能需要一些时间才能完全初始化（取决于调制解调器和主板，大约 30 秒），因此请务必测试调制解调器。
 
-## Roaming script example
+## 漫游脚本示例 {#roaming-script-example}
 
-Now create a script that will run with a scheduler. This script will go through a few key points:
+现在创建一个由调度器运行的脚本。该脚本将涵盖几个关键点：
 
-- Check if the LTE interface is initialized (shown in `/interface/lte` ), otherwise, try a power reset.
-- Check if an LTE connection is established (the interface is in a "running" state), otherwise create a log entry and simply wait for the next scheduler.
-- Read the currently used LTE slot and decide whether to change SIM slots based on roaming status.
+- 检查 LTE 接口是否已初始化（显示在 `/interface/lte` 中），否则尝试执行电源重置。
+- 检查是否已建立 LTE 连接（接口处于“running”状态），否则创建一条日志记录，并等待下一次调度器。
+- 读取当前使用的 LTE 槽位，并根据漫游状态决定是否切换 SIM 卡槽。
 
-Let's call this script "roamingScript", and see below the source:
+将该脚本命名为 “roamingScript”，源码见下文：
 
 ```ros
 {
@@ -122,17 +123,17 @@ Let's call this script "roamingScript", and see below the source:
 
 ```
 
-## Failover script example
+## 故障转移脚本示例 {#failover-script-example}
 
-Now create a script that will run with a scheduler. This script will go through a few key points:
+现在创建一个由调度器运行的脚本。该脚本将涵盖几个关键点：
 
-- Check if the LTE interface is initialized (shown in `/interface/lte`), otherwise, try a power reset.
-- Check if an LTE connection is established (the interface is in a "running" state), otherwise, create a log entry and simply wait for the next scheduler.
-- Read the currently used LTE slot and make a decision whether to change SIM slots based on interface status.
+- 检查 LTE 接口是否已初始化（可通过 `/interface/lte` 查看）；若未初始化，请尝试执行电源重置。
+- 检查是否已建立 LTE 连接（接口处于“running”状态）；若未建立，请创建一条日志条目，然后等待下一个调度器。
+- 读取当前使用的 LTE 槽位，并根据接口状态决定是否切换 SIM 卡槽。
 
-**Note:** Keep in mind that the SIM slot will only be changed if the current one is not able to connect to the network. If you need to switch back to the main SIM card, you need to schedule another action that does it at a certain time. It is not possible to know if the other SIM card is in service without switching back to it.
+**注意：** 请记住，仅当当前 SIM 卡槽无法连接到网络时，才会切换 SIM 卡槽。如果需要切回主 SIM 卡，需要安排另一个动作在特定时间执行切换。在未切回另一张 SIM 卡的情况下，无法得知其是否可用。
 
-Let's call this script "failoverScript", and see below the source:
+我们将此脚本称为“failoverScript”，其源码如下：
 
 ```ros
 {
@@ -194,9 +195,9 @@ Let's call this script "failoverScript", and see below the source:
 }
 ```
 
-## Setting up scheduler
+## 设置调度器 {#setting-up-scheduler}
 
-Lastly, create your scheduler that will run the previously created script. Choose a proper scheduler interval, so two or more events do not overlap with each other. For this example above, 3 minutes will be enough.
+最后，创建调度器来运行之前创建的脚本。选择合适的调度器间隔，避免两个或多个事件相互重叠。对于上面的示例，3 分钟就足够了。
 
 ```ros
 /system/scheduler/add interval=3m on-event=roamingScript name=Roaming
@@ -208,4 +209,4 @@ Lastly, create your scheduler that will run the previously created script. Choos
 
 ```
 
-Keep in mind that a "home" SIM card will consume some roaming data because changing SIM slots does not happen instantly.
+请注意，“归属地” SIM 卡会消耗一些漫游数据，因为切换 SIM 卡槽并非瞬间完成。

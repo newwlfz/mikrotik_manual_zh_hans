@@ -9,7 +9,7 @@ tags:
   - 'jumbo-frames'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/esxi
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
+translated_at: "2026-12-19T09:16:11.342Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -34,7 +34,7 @@ sidebar_label: "CHR：VMware ESXi 安装"
 
 建议优先使用 vmxnet3，而非 E1000。
 
-## VLANs
+## VLAN（虚拟局域网） {#vlans}
 
 要在 CHR 上使用 VLAN 接口，请在虚拟机使用的端口组或虚拟交换机中启用混杂模式。详情请参阅 VMware 文章[在虚拟交换机或特定端口组上配置混杂模式](https://knowledge.broadcom.com/external/article?legacyId=1004099)。
 

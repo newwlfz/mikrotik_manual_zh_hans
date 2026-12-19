@@ -32,6 +32,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Back To Home",
+   "original": "Back To Home",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Bridge IGMP/MLD snooping",
    "original": "Bridge IGMP/MLD snooping",
    "reason": "model-kept-proper-noun"

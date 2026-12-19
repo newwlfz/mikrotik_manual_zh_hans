@@ -7,7 +7,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/cmr
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
+translated_at: "2026-12-19T09:16:11.342Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -353,127 +353,127 @@ CMR 通过 [`/cmr/upgrade`](/docs/management-tools/docs/cli-reference/cmr/upgrad
 
 启用服务器后，规则列表会包含一条名为 `default` 的动态规则（标记 `D`，`labels=all`，`channel=stable`）。该规则列在自定义规则之后，覆盖未被其他规则认领的设备。该规则没有计划：它设置用于检查这些设备 `U` 标记和 `available-version` 的通道。如果设备运行的是 testing 或 development 版本，请创建覆盖这些设备的规则，以免向它们提供 `stable` 作为升级版本。
 
-To change the position of a rule, use [`move`](/docs/management-tools/docs/cli-reference/cmr/upgrade), for example `/cmr/upgrade/move [find name=weekly] 0`. For now, the `place-before` argument of `add` adds the new rule at the end of the list.
+要更改规则的顺序，请使用 [`move`](/docs/management-tools/docs/cli-reference/cmr/upgrade)，例如 `/cmr/upgrade/move [find name=weekly] 0`。目前，`add` 的 `place-before` 参数会将新规则添加到列表末尾。
 
-### Running an upgrade
+### 运行升级 {#running-an-upgrade}
 
-After you create a rule, a job is scheduled according to its `schedule-time`. You can start an upgrade without waiting for the schedule:
+创建规则后，系统会根据其 `schedule-time` 调度作业。无需等待计划时间即可启动升级：
 
-- [`/cmr/upgrade/trigger`](/docs/cli-reference/cmr/upgrade/trigger) - start the job of a chosen rule right away and upgrade its covered devices early, without waiting for the schedule-time.
-- [`/cmr/upgrade/job/run-next`](/docs/cli-reference/cmr/upgrade/job/run-next) - run a scheduled job right away. For a job of an upgrade rule, the scheduled job remains scheduled and the run is added as a new job. A job scheduled with `/cmr/device/upgrade` has no schedule to keep, so `run-next` starts that job itself.
-- [`/cmr/device/upgrade`](/docs/cli-reference/cmr/device/upgrade) - upgrade selected devices regardless of the schedule of their rule: right away, or at the next occurrence of `schedule-time`. Without `channel`, each device upgrades on its own upgrade channel, the `channel` value shown in `/cmr/device`.
+- [`/cmr/upgrade/trigger`](/docs/cli-reference/cmr/upgrade/trigger) - 立即启动作业。无需等待计划时间，即可立即启动所选规则的作业，并提前升级其涵盖的设备。
+- [`/cmr/upgrade/job/run-next`](/docs/cli-reference/cmr/upgrade/job/run-next) - 立即运行已调度的作业。对于升级规则的作业，已调度的作业仍保持调度状态，而本次运行会作为新作业添加。通过 `/cmr/device/upgrade` 调度的作业没有需要保留的计划，因此 `run-next` 会直接启动该作业本身。
+- [`/cmr/device/upgrade`](/docs/cli-reference/cmr/device/upgrade) - 无论其规则的计划如何，都会升级所选设备：可以立即升级，也可以在 `schedule-time` 的下一次触发时升级。如果未指定 `channel`，每台设备将使用自己的升级通道，即 `/cmr/device` 中显示的 `channel` 值。
 
-On the console, `/cmr/device/upgrade` shows the devices of the job it starts and their states until you press <kbd>Control</kbd>+<kbd>C</kbd> or the time given in `duration` ends. Stopping the output does not stop the job, which continues on the server. Follow it later with [`/cmr/upgrade/job/show-devices`](/docs/cli-reference/cmr/upgrade/job/show-devices).
+在控制台上，`/cmr/device/upgrade` 会显示该命令启动的任务所涉及的设备及其状态，直到按下 <kbd>Control</kbd>+<kbd>C</kbd> 或达到 `duration` 指定的时间。停止输出不会停止任务，任务会继续在服务器上运行。之后可使用 [`/cmr/upgrade/job/show-devices`](/docs/cli-reference/cmr/upgrade/job/show-devices) 查看。
 
-Only one upgrade job runs at a time. Triggering a second job while another one is in progress places the new job in the `queued` state until the running job finishes. Use [`/cmr/upgrade/version-check`](/docs/cli-reference/cmr/upgrade/version-check) to see the newest version available for the channels configured in your upgrade rules.
+同一时间只能运行一个升级任务。在另一个任务进行期间触发第二个任务时，新任务会处于 `queued` 状态，直到正在运行的任务结束。使用 [`/cmr/upgrade/version-check`](/docs/cli-reference/cmr/upgrade/version-check) 可查看升级规则中所配置渠道的最新可用版本。
 
-### Upgrade sources
+### 升级来源 {#upgrade-sources}
 
-The server checks the MikroTik update servers for the newest version of each channel used by an upgrade rule. [`/cmr/upgrade/version-check`](/docs/cli-reference/cmr/upgrade/version-check) shows the result, and a connected device shows the newest available version in the read-only `available-version` parameter of the [`/cmr/device`](/docs/cli-reference/cmr/device) menu. The `upgrade-check-interval` setting in the [`/cmr`](/docs/management-tools/cmr) menu controls how often the check runs.
+服务器会检查 MikroTik 更新服务器，以获取升级规则所用各渠道的最新版本。[`/cmr/upgrade/version-check`](/docs/cli-reference/cmr/upgrade/version-check) 显示检查结果，已连接的设备会在 [`/cmr/device`](/docs/cli-reference/cmr/device) 菜单的只读参数 `available-version` 中显示最新可用版本。[`/cmr`](/docs/management-tools/cmr) 菜单中的 `upgrade-check-interval` 设置控制检查的运行频率。
 
-The server downloads the package files when an upgrade runs and the needed version is not already available locally, stores them, and sends them to the devices; the periodic version check only looks up which versions are available. The [`/cmr`](/docs/management-tools/cmr) menu has the cache settings: `packages-cache-type` selects whether downloaded packages are stored on the server's storage (`directory`, in a `cmrcache` subdirectory of `packages-directory`) or in RAM (`memory`), and `packages-cache-limit` sets the maximum cache size in megabytes. When the cache is full, the server evicts older entries to make room for a newly downloaded package.
+当执行升级且所需版本在本地尚不可用时，服务器会下载软件包文件、存储这些文件，然后将其发送到设备；定期版本检查仅查询哪些版本可用。[`/cmr`](/docs/management-tools/cmr) 菜单中提供缓存设置：`packages-cache-type` 决定下载的软件包是存储在服务器存储中（`directory`，即 `packages-directory` 下的 `cmrcache` 子目录），还是存储在内存中（`memory`）；`packages-cache-limit` 用于设置缓存的最大大小（单位为 MB）。缓存已满时，服务器会移除较旧的条目，以便为新下载的软件包腾出空间。
 
-To let the server serve packages of your own, place the `.npk` files in a directory on the server's file system and set `packages-directory` to that directory. Packages are resolved individually: a package already in the directory for the required version is served from there without redownloading, and only the missing packages are downloaded into the cache.
+要让服务器提供自己准备的软件包，可将 `.npk` 文件放在服务器文件系统上的某个目录中，并将 `packages-directory` 设置为该目录。软件包是逐个解析的：所需版本若已存在于该目录中，则直接从该目录提供，无需重新下载；只有缺失的软件包才会被下载到缓存中。
 
-Use a package directory to install versions that the update servers do not offer. Place the packages of every architecture and every installed package of the covered devices in the directory, select it as `packages-directory`, and set the version as the channel. For example, for devices with the `arm` architecture and the `wifi-qcom` package:
+使用软件包目录可安装更新服务器不提供的版本。将该目录选为 `packages-directory`，并把所覆盖设备的每种架构的软件包以及每个已安装的软件包都放入该目录，然后将版本设置为对应的通道。例如，对于使用 `arm` 架构和 `wifi-qcom` 软件包的设备：
 
 ```ros
 [admin@MikroTik] > /file add name=cmr-packages type=directory
 ```
 
-Upload `routeros-<version>-arm.npk` and `wifi-qcom-<version>-arm.npk` into `cmr-packages`, for example with SFTP, then select the directory and upgrade the devices:
+将 `routeros-<version>-arm.npk` 和 `wifi-qcom-<version>-arm.npk` 上传到 `cmr-packages`（例如使用 SFTP），然后选择该目录并升级设备：
 
 ```ros
 [admin@MikroTik] > /cmr set packages-directory=cmr-packages/
 [admin@MikroTik] > /cmr/device/upgrade labels=testgroup channel=7.24.4
 ```
 
-The `packages-directory` value is selected from the existing directories and ends with `/`. For now, changing `packages-directory` restarts CMR on the server and all clients reconnect, so start upgrade jobs after the clients show as connected again in `/cmr/device`.
+`packages-directory` 的值从现有目录中选择，并以 `/` 结尾。目前，更改 `packages-directory` 会重启服务器上的 CMR，所有客户端都会重新连接，因此请在 `/cmr/device` 中显示客户端已重新连接后再启动升级任务。
 
-If the directory is deleted after it is selected, `/cmr print` still shows it without a warning, and the server keeps the packages it downloads in RAM. Create the directory again with the same name, for example `/file add name=cmr-packages type=directory`, and place the packages in it. The setting does not change, so CMR does not restart.
+如果所选目录之后被删除，`/cmr print` 仍会显示该目录而不给出警告，并且服务器会将下载的软件包保留在内存中。使用相同名称重新创建该目录，例如 `/file add name=cmr-packages type=directory`，然后将软件包放入其中。该设置不会改变，因此 CMR 不会重启。
 
-Before you upgrade a group of devices to a pinned version, upgrade one device of the group first. If a package is missing from the directory, the job leaves the device `pending` with the error **no upgrade available** and does not restart it.
+在将一组设备升级到固定版本之前，先升级该组中的一台设备。如果目录中缺少某个软件包，任务会使设备停留在 `pending` 状态并显示错误 **no upgrade available**，且不会重启设备。
 
 :::warning
-A version set as the channel is installed even when it is earlier than the installed version, so a pinned channel can downgrade devices.
+设置为通道的版本即使早于已安装版本也会被安装，因此固定通道可能会降级设备。
 :::
 
-### Job states and results
+### 任务状态与结果 {#job-states-and-results}
 
-Jobs are listed in the [`/cmr/upgrade/job`](/docs/cli-reference/cmr/upgrade/job) menu and represent a single upgrade run. A job goes through the states `scheduled`, `queued`, `waiting devices`, `version check`, `processing`, and finally `done` or `cancelled`. The `success` counter is `upgraded/total`, for example `6/7`. A job that an upgrade rule starts is marked with the `R` flag.
+任务列于 [`/cmr/upgrade/job`](/docs/cli-reference/cmr/upgrade/job) 菜单中，代表一次升级运行。任务会依次经历 `scheduled`、`queued`、`waiting devices`、`version check`、`processing` 这些状态，最终变为 `done` 或 `cancelled`。`success` 计数器的格式为 `upgraded/total`，例如 `6/7`。由升级规则启动的任务会带有 `R` 标志。
 
-A job that `/cmr/device/upgrade` starts for devices selected by number has no `labels`, and it shows a `channel` only when a version was given. Its devices are listed by [`/cmr/upgrade/job/show-devices`](/docs/cli-reference/cmr/upgrade/job/show-devices).
+由 `/cmr/device/upgrade` 为按编号选定的设备启动的任务没有 `labels`，且仅在指定了版本时才会显示 `channel`。其设备可通过 [`/cmr/upgrade/job/show-devices`](/docs/cli-reference/cmr/upgrade/job/show-devices) 列出。
 
 :::note
-The `success` counter counts only the devices the job actually upgraded. A covered device that the job cannot upgrade is left `pending` with an error: **no upgrade available** when it is already on the target version or disabled, or when the packages for a pinned version are neither in `packages-directory` nor on the update servers, and **disconnected** when it is not connected to the server.
+`success` 计数器只统计任务实际完成升级的设备。任务无法升级的覆盖设备会保持 `pending` 状态并附带错误：当设备已处于目标版本或已被禁用，或者固定版本的软件包既不在 `packages-directory` 中也不在更新服务器上时，错误为 **no upgrade available**；当设备未连接到服务器时，错误为 **disconnected**。
 
-Such a device counts as a failure. With `fail-policy=stop`, it stops the job before any device is upgraded, and the other devices are left `pending` with **skipped by fail-policy**. Use `fail-policy=continue`, or select only the devices that are connected and have an upgrade available, for example with `/cmr/device/upgrade`.
+此类设备计为失败。使用 `fail-policy=stop` 时，任务会在升级任何设备之前停止，其余设备保持 `pending` 状态并显示 **skipped by fail-policy**。请使用 `fail-policy=continue`，或仅选择已连接且有可用升级的设备，例如通过 `/cmr/device/upgrade` 选择。
 :::
 
-When the server upgrades itself, its job ends as `done` with `0/1`, and `show-devices` keeps the server in the `rebooting` state, even when the upgrade succeeded: the server restarts before it records the result. Check the installed version in `/system/resource` or in the `version` of the server's own entry in `/cmr/device`. For now, the `start-time` of such a job is shown in UTC.
+当服务器升级自身时，其任务会以 `done` 状态结束并显示 `0/1`，并且即使升级成功，`show-devices` 仍会将服务器保持在 `rebooting` 状态：服务器在记录结果之前就重启了。请在 `/system/resource` 中检查已安装的版本，或检查 `/cmr/device` 中服务器自身条目的 `version`。目前，此类任务的 `start-time` 以 UTC 显示。
 
-A job can be removed to cancel it. Remove a job with [`/cmr/upgrade/job/remove`](/docs/cli-reference/cmr/upgrade/job). Removing a scheduled or queued job marks it `cancelled`, and the job stays in the list. Removing a processing job stops the run and marks the remaining devices `cancelled`. An interrupted install is still able to finish when the device reboots. Removing a `cancelled` job deletes it from the list.
+可通过移除任务来取消任务。使用 [`/cmr/upgrade/job/remove`](/docs/cli-reference/cmr/upgrade/job) 移除任务。移除已计划或已排队的任务会将其标记为 `cancelled`，且该任务仍保留在列表中。移除正在处理的任务会停止该次运行，并将剩余设备标记为 `cancelled`。被中断的安装仍可在设备重启后完成。移除 `cancelled` 任务会将其从列表中删除。
 
-### Strategy and failure handling
+### 策略和故障处理 {#strategy-and-failure-handling}
 
-`strategy` controls how the covered devices are upgraded. The optional `order` splits the covered devices into label groups and defines the sequence in which the groups are processed.
+`strategy` 控制涵盖设备的升级方式。可选的 `order` 将涵盖设备拆分为标签组，并定义各组的处理顺序。
 
-- **Parallel** - upgrades all covered devices at the same time. Combined with `order`, the devices within one label group upgrade together, and the groups are processed one after another in the order given by `order`.
-- **Sequential** - upgrades the devices one after another and waits for each to finish. Combined with `order`, the groups in `order` are processed one after another, and within a group the devices upgrade one at a time.
+- **Parallel** - 同时升级所有涉及的设备。与 `order` 结合使用时，同一标签组内的设备一起升级，各组按 `order` 给出的顺序依次处理。
+- **Sequential** - 依次升级设备，并等待每台设备完成升级。与 `order` 结合使用时，`order` 中的各组依次处理，组内设备逐台升级。
 
-The `fail-policy` controls what happens when a device fails:
+`fail-policy` 控制设备失败时的行为：
 
-- `continue` - skip the failed device and continue with the rest.
-- `stop` - stop the whole upgrade on the first failure. The job does not continue with the remaining devices or with the next label group in `order`. This is the default.
-- `continue-order` - skip the failed device and continue with the next label group in `order`. Requires `order`, which lists the labels to process one group after another. `continue-order` is not accepted without it. How the failed device's group is handled depends on the `strategy`:
-  - **sequential** - the rest of the group is skipped (devices not yet started stay `pending`) and the job continues with the next group in `order`.
-  - **parallel** - only the failed device is abandoned. Devices already in progress in the same group finish, and the job continues with the next group in `order`.
+- `continue` - 跳过失败的设备，继续处理其余设备。
+- `stop` - 首次失败时停止整个升级。任务不会继续处理剩余设备，也不会继续处理 `order` 中的下一个标签组。此为默认值。
+- `continue-order` - 跳过失败的设备，继续处理 `order` 中的下一个标签组。需要配合 `order` 使用，`order` 列出要逐组处理的标签。未提供 `order` 时，不接受 `continue-order`。失败设备所在组的处理方式取决于 `strategy`：
+  - **sequential** - 跳过该组的其余设备（尚未开始的设备保持 `pending`），任务继续处理 `order` 中的下一个组。
+  - **parallel** - 仅放弃失败的设备。同组中已在进行中的设备会完成升级，任务继续处理 `order` 中的下一个组。
 
-#### Upgrade in network order
+#### 按网络顺序升级 {#upgrade-in-network-order}
 
-A device restarts during its upgrade. While it restarts, the devices that reach the server through it lose their connection to the server too. If a switch or a gateway is upgraded before the devices behind it, those devices disconnect in the middle of the job. The server does not derive the order from the network topology: `order` defines it.
+设备在升级过程中会重启。在重启期间，通过该设备访问服务器的设备也会失去与服务器的连接。如果交换机或网关先于其后方设备升级，这些设备会在任务执行中途断开连接。服务器不会根据网络拓扑推导顺序：顺序由 `order` 定义。
 
-Give the devices labels by their place in the network, and list the labels in `order` from the edge of the network toward the server. For example, with access points labeled `ap`, the switches they connect through labeled `switch`, and the gateway labeled `gw`:
+按设备在网络中的位置为其添加标签，并在 `order` 中按从网络边缘到服务器的方向列出这些标签。例如，接入点标记为 `ap`，其连接所经由的交换机标记为 `switch`，网关标记为 `gw`：
 
 ```ros
 [admin@MikroTik] > /cmr/upgrade/add name=fleet labels=ap,switch,gw order=ap,switch,gw channel=stable strategy=sequential fail-policy=stop
 ```
 
-- `order=ap,switch,gw` upgrades the access points first, then the switches, and the gateway last.
-- `strategy=sequential` upgrades one device at a time, so only one part of the network restarts at once.
-- `fail-policy=stop` stops the job when a device fails, before the devices it connects through are upgraded. A covered device that is already up to date or not connected also counts as a failure, as the note in the Job states and results section describes.
+- `order=ap,switch,gw` 先升级接入点，然后升级交换机，最后升级网关。
+- `strategy=sequential` 一次只升级一台设备，因此网络中一次只有一个部分重启。
+- `fail-policy=stop` 在设备失败时停止任务，此时其连接所经由的设备尚未升级。已是最新或未连接的受覆盖设备也视为失败，具体如“任务状态和结果”一节中的说明所述。
 
-Upgrade the CMR server itself after the job of the fleet is done, with a rule of its own or with `/cmr/device/upgrade`.
+在设备群的任务完成后，再升级 CMR 服务器本身，可使用单独的规则或 `/cmr/device/upgrade`。
 
-### Notes
+### 备注 {#notes}
 
-- Removing an upgrade rule does not cancel its already-started or queued jobs. Cancel a job explicitly with `/cmr/upgrade/job/remove`.
-- Both [`/cmr/upgrade/show-devices`](/docs/management-tools/docs/cli-reference/cmr/upgrade/show-devices) and [`/cmr/upgrade/job/show-devices`](/docs/cli-reference/cmr/upgrade/job/show-devices) list the per-device coverage and state of a rule or job. They show per-device notes such as the "upgrade available" and "no upgrade available" states described in the previous sections.
-- The example alert rules write the result of each device upgrade to the log with the `cmr` topic, for example `<device> has successfully upgraded to version <version>` or `<device> failed to upgrade from <version> to <version>, error: <reason>`, and log `<device> has new version available` when the upgrade channel of a device offers it a new version. The Example rules section of Alert rules describes them.
+- 移除升级规则不会取消已启动或已排队的作业。使用 `/cmr/upgrade/job/remove` 显式取消作业。
+- [`/cmr/upgrade/show-devices`](/docs/management-tools/docs/cli-reference/cmr/upgrade/show-devices) 和 [`/cmr/upgrade/job/show-devices`](/docs/cli-reference/cmr/upgrade/job/show-devices) 都会列出规则或作业的逐设备覆盖情况与状态。它们显示逐设备备注，例如上一节所述的“有可用升级”和“无可用升级”状态。
+- 示例警报规则将每台设备升级的结果写入日志，主题为 `cmr`，例如 `<device> has successfully upgraded to version <version>` 或 `<device> failed to upgrade from <version> to <version>, error: <reason>`；当设备的升级通道为其提供新版本时，还会记录 `<device> has new version available`。警报规则的“示例规则”一节对此作了说明。
 
-## Alert rules
+## 警报规则 {#alert-rules}
 
-An alert rule defines conditions (when to fire) and actions (what to do): write a log message, run a RouterOS script, send an HTTP request, or combine these actions. Rules select devices by `labels` and run their actions on the CMR server. Manage rules in the [`/cmr/alert`](/docs/cli-reference/cmr/alert) menu.
+警报规则定义条件（何时触发）和动作（执行什么）：写入日志消息、运行 RouterOS 脚本、发送 HTTP 请求，或组合这些动作。规则通过 `labels` 选择设备，并在 CMR 服务器上运行动作。请在 [`/cmr/alert`](/docs/cli-reference/cmr/alert) 菜单中管理规则。
 
-The configured conditions determine whether a rule is a **state alert** or an **event alert**. A state alert stays active while its conditions are satisfied. An event alert runs its actions for each matching occurrence and never stays active.
+配置的条件决定规则是**状态警报**还是**事件警报**。状态警报在条件满足期间保持活动状态。事件警报对每次匹配的发生执行其动作，且从不保持活动状态。
 
-| Behavior | State alert | Event alert |
+| 行为 | 状态告警 | 事件告警 |
 | --- | --- | --- |
-| Represents | An ongoing condition, such as high CPU usage. | Something that happened, such as a matching log message. |
-| Evaluation | When fresh device data arrives or a timer runs. | When the event occurs. |
-| Actions run | Once when the alert becomes active; run again only after it clears and becomes active again. | Immediately for each matching occurrence. |
-| Active alerts and dashboard counters | Remains visible and counted while active. | Does not appear as an active alert or add to active-alert counters. |
-| Conditions per rule | Multiple state conditions, combined with logical AND. | At most one event condition. |
+| 表示 | 持续存在的状况，例如 CPU 使用率过高。 | 已发生的事情，例如匹配的日志消息。 |
+| 评估 | 新设备数据到达或计时器运行时。 | 事件发生时。 |
+| 操作执行 | 告警变为活动状态时运行一次；仅在解除后再次变为活动状态时重新运行。 | 每次发生匹配事件时立即运行。 |
+| 活动告警和仪表板计数器 | 处于活动状态时保持可见并计入计数。 | 不会显示为活动告警，也不会增加活动告警计数器。 |
+| 每条规则的条件 | 多个状态条件，使用逻辑 AND 组合。 | 最多一个事件条件。 |
 
-### Example rules
+### 示例规则 {#example-rules}
 
-The server comes with example rules, marked with the comment `example`. They include rules for CPU usage above 95%, memory usage above 90%, failed and successful upgrades, available upgrades, unpaired devices that connect, and reboots. Each writes a log message, for example `[device] has successfully upgraded to version [version]` or `[device] rebooted`, so the log records these events without further configuration. Change, disable, or remove them like your own rules.
+服务器附带示例规则，以注释 `example` 标记。其中包括 CPU 使用率超过 95%、内存使用率超过 90%、升级失败和成功、有可用升级、未配对设备连接以及重启的规则。每条规则都会写入一条日志消息，例如 `[device] has successfully upgraded to version [version]` 或 `[device] rebooted`，因此无需进一步配置，日志即可记录这些事件。可像处理自己的规则一样更改、禁用或删除这些规则。
 
-The `upgrade available` example rule writes its message with `[upgrade-version]`, which only an upgrade-finished event fills, so the logged message ends with `unknown`. Use `[available-version]` for the offered version in a rule of your own.
+`upgrade available` 示例规则使用 `[upgrade-version]` 写入消息，只有 upgrade-finished 事件会填充该占位符，因此记录的日志消息以 `unknown` 结尾。在自定义规则中，使用 `[available-version]` 表示提供的版本。
 
-### Create an alert rule
+### 创建告警规则 {#create-an-alert-rule}
 
-A rule needs at least one condition and one action. For example, create a state alert that logs a warning when the CPU load of any device rises above 95%:
+一条规则至少需要一个条件和一个动作。例如，创建一个状态告警，在任意设备的 CPU 负载升至 95% 以上时记录一条警告：
 
 ```ros
 [admin@MikroTik] > /cmr/alert/add name=cpu-load labels=all cpu-above=95 action.log="[device] CPU usage is above 95% ([cpu-usage]%)" action.log-topics=cmr,warning severity=high category=performance
@@ -484,43 +484,43 @@ A rule needs at least one condition and one action. For example, create a state 
     devices-on=0 fired=0 action-failures=0
 ```
 
-The `devices` value counts the devices selected by the rule's labels. The `devices-on` value counts devices with an active state alert, and `fired` counts how many times the rule has fired. This example logs once when a device starts to match the CPU condition. The device remains counted in `devices-on` while the condition holds, without repeated log messages.
+`devices` 值统计该规则通过标签选中的设备数量。`devices-on` 值统计处于活动状态告警的设备数量，`fired` 统计该规则触发的次数。本示例在设备开始满足 CPU 条件时记录一次日志。只要条件持续成立，该设备就会一直计入 `devices-on`，而不会重复产生日志消息。
 
 ### Conditions
 
-A rule selects the devices it applies to with `labels`, the same labels used across CMR. The [`/cmr/alert`](/docs/cli-reference/cmr/alert) CLI reference lists every condition and parameter.
+规则使用 `labels` 选择其适用的设备，这与 CMR 中各处使用的标签相同。[`/cmr/alert`](/docs/cli-reference/cmr/alert) CLI 参考列出了所有条件和参数。
 
-#### State alerts
+#### 状态警报 {#state-alerts}
 
-State conditions describe something that is continuously true or false. CMR re-evaluates them when fresh device data arrives, such as dashboard statistics or health readings, or on a timer. Multiple state conditions can be combined in one rule: the alert is active only when all of them match (logical AND). For example, `hdd-above=80 hdd-below=95` matches disk usage from 80% up to, but not including, 95%. For an either-or case, create two rules.
+状态条件描述某种持续为真或为假的情况。CMR 会在收到新的设备数据（如仪表板统计信息或健康读数）时或定时器触发时重新评估这些条件。可以在一条规则中组合多个状态条件：仅当所有条件都匹配时警报才会激活（逻辑与）。例如，`hdd-above=80 hdd-below=95` 匹配磁盘使用率从 80% 到 95%（不含 95%）的范围。对于“二选一”的情况，请创建两条规则。
 
-Actions run once when the alert becomes active. The alert then stays visible and counted in the dashboard until its conditions stop matching. Actions run again only after the alert clears and becomes active again. For example, an active-alert count of five for a CPU rule means five devices satisfy the CPU condition, not that five CPU events have occurred.
+警报激活时，操作会运行一次。之后警报会保持可见并计入仪表板，直到其条件不再匹配。只有在警报清除并再次激活后，操作才会再次运行。例如，CPU 规则的活动警报计数为五，表示有五台设备满足该 CPU 条件，而不是发生了五次 CPU 事件。
 
-State conditions include:
+状态条件包括：
 
-- **Usage thresholds** - `cpu-above` and `cpu-below`, `mem-above` and `mem-below`, and `hdd-above` and `hdd-below` compare CPU, RAM, or disk usage to a percentage.
-- **Health sensors** - `health-above` and `health-below` compare a health sensor to a value. `health-value` names the sensor and matches a name from `/system/health/print` (for example `cpu-temperature`). A rule compares a sensor only on devices that report it; devices without that sensor are ignored. A value equal to the threshold of an `above` condition also fires the rule; a `below` condition fires only for values strictly below the threshold.
-- **Availability** - `connected` matches whether a device is connected or disconnected. `disconnected-more-than` matches a device that has been disconnected longer than the given time.
-- **Available upgrades** - `upgrade-available` matches when a newer RouterOS version is available for a device.
+- **使用率阈值** - `cpu-above` 和 `cpu-below`、`mem-above` 和 `mem-below`、以及 `hdd-above` 和 `hdd-below` 按百分比比较 CPU、RAM 或磁盘使用率。
+- **健康传感器** - `health-above` 和 `health-below` 将健康传感器数值与给定值进行比较。`health-value` 指定传感器名称，并与 `/system/health/print` 中的名称匹配（例如 `cpu-temperature`）。规则仅对报告该传感器的设备进行比较；未报告该传感器的设备会被忽略。等于 `above` 条件阈值的数值也会触发规则；`below` 条件仅在数值严格低于阈值时触发。
+- **可用性** - `connected` 匹配设备是已连接还是已断开。`disconnected-more-than` 匹配断开时间超过给定时间的设备。
+- **可用升级** - `upgrade-available` 在设备有更新的 RouterOS 版本可用时匹配。
 
-#### Event alerts
+#### 事件告警 {#event-alerts}
 
-Event conditions describe a single occurrence. The rule runs its actions immediately for each matching event. Event alerts never stay active, so they do not appear as active alerts in the dashboard or contribute to `devices-on`. A rule can contain at most one event condition.
+事件条件描述单次发生的事件。规则会针对每个匹配事件立即执行其操作。事件告警从不保持活动状态，因此不会在仪表板中显示为活动告警，也不会计入 `devices-on`。一条规则最多包含一个事件条件。
 
-For example, a matching log message can cause CMR to write a log entry, run a script, or send an HTTP request. The message does not create a persistent alert state that must later clear. Another matching message runs the actions again.
+例如，匹配的日志消息可促使 CMR 写入日志条目、运行脚本或发送 HTTP 请求。该消息不会创建之后必须清除的持久告警状态。另一条匹配消息会再次执行这些操作。
 
-Event conditions include:
+事件条件包括：
 
-- **Interfaces** - `interface-change` fires when an interface becomes `running` or `not-running`, or is `added` or `removed`. Optionally filter by `interface-type` (`ethernet`, `wifi`, or `bridge`). For now, disabling or enabling a CAPsMAN-managed WiFi interface on the access point does not fire an `interface-type=wifi` rule, because the interface stays running. Its `running` and `not-running` changes, for example while the access point restarts, fire the rule.
-- **Device upgrades** - `upgrade-done` fires when a device upgrade finishes. Select successful upgrades, failed upgrades, or both.
-- **Upgrade jobs** - `upgrade-job-done` fires when a multi-device upgrade job finishes as a whole. Select successful jobs, failed jobs, or both.
-- **Reboots** - `rebooted` fires when a device reboots, also when the reboot is part of an upgrade or comes from the `reboot` command.
-- **Unpaired connections** - `unpaired-device-connected` fires when an unpaired device connects.
-- **Log lines** - `log-topics` and `log-regex` define one log-message event condition, matching the configured topics and message regular expression. CMR automatically instructs the device to forward matching log messages. The forwarded messages also appear in the server's log, with the `cmrclnt` topic added to their own topics, for example `cmrclnt,script,info`. The matched values are available as `[message]` and `[message-topics]`.
+- **接口** - 当接口变为 `running` 或 `not-running`，或被 `added` 或 `removed` 时，`interface-change` 会触发。可选择按 `interface-type`（`ethernet`、`wifi` 或 `bridge`）进行筛选。目前，在接入点上禁用或启用由 CAPsMAN 管理的 WiFi 接口不会触发 `interface-type=wifi` 规则，因为该接口会保持运行状态。该接口的 `running` 和 `not-running` 变化（例如接入点重启期间）会触发该规则。
+- **设备升级** - 当设备升级完成时，`upgrade-done` 会触发。可选择成功升级、失败升级或两者。
+- **升级作业** - 当多设备升级作业整体完成时，`upgrade-job-done` 会触发。可选择成功作业、失败作业或两者。
+- **重启** - 当设备重启时，`rebooted` 会触发，包括重启是升级的一部分或来自 `reboot` 命令的情况。
+- **未配对连接** - 当未配对设备连接时，`unpaired-device-connected` 会触发。
+- **日志行** - `log-topics` 和 `log-regex` 定义一个日志消息事件条件，匹配所配置的主题和消息正则表达式。CMR 会自动指示设备转发匹配的日志消息。转发的消息也会显示在服务器的日志中，并在其自身主题中添加 `cmrclnt` 主题，例如 `cmrclnt,script,info`。匹配到的值可通过 `[message]` 和 `[message-topics]` 获取。
 
-### Device and system scope
+### 设备和系统范围 {#device-and-system-scope}
 
-Alert scope is separate from the state/event distinction:
+告警范围与状态/事件的区分相互独立：
 
 - **Device alerts** apply per managed device. Most alerts have device scope. Each device tracks a state alert independently, and statistics distinguish how many devices the rule selects from how many have the alert active. Device events, such as `upgrade-done`, run actions for the individual device that triggered them.
 - **System alerts** relate to the CMR server rather than an individual managed device. For example, `upgrade-job-done` is a system event alert: it reports the result of the whole multi-device upgrade job and has no individual device context.

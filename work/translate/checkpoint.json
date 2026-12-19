@@ -1,69 +1,71 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T084515Z-3fc132",
- "started_at": "2026-12-19T08:45:15.942Z",
- "started_ms": 1797669915942,
+ "run_id": "20261219T091612Z-824f85",
+ "started_at": "2026-12-19T09:16:12.438Z",
+ "started_ms": 1797671772438,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797671415942,
- "deadline": "2026-12-19T09:10:15.942Z",
+ "deadline_ms": 1797673272438,
+ "deadline": "2026-12-19T09:41:12.438Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T09:09:15.942Z",
- "stopped_ms": 1797671355942,
+ "finished_at": "2026-12-19T09:40:12.438Z",
+ "stopped_ms": 1797673212438,
  "elapsed_ms": 1440000,
  "headroom_ms": 60000,
  "cursor": {
   "section": "docs",
-  "file_rel": "management-tools/tr-069.md",
-  "page_index": 29
+  "file_rel": "management-tools/cmr.md",
+  "page_index": 31
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
+  "docs/management-tools/console.md",
   "docs/cli-reference/compare-versions.md",
   "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-  "docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration.md",
-  "docs/introduction.md",
-  "docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s.md",
-  "docs/management-tools/branding.md",
-  "docs/management-tools/cmr/client.md",
-  "docs/management-tools/dude.md",
-  "docs/management-tools/mac-server.md",
-  "docs/management-tools/mikrotik-mobile-app.md",
-  "docs/management-tools/console.md",
-  "docs/management-tools/flashfig.md",
-  "docs/management-tools/serial-console.md",
   "docs/management-tools/quick-set.md",
-  "docs/management-tools/ssh.md",
-  "docs/management-tools/romon.md",
-  "docs/management-tools/webfig.md",
-  "docs/management-tools/winbox-legacy.md",
-  "docs/management-tools.md",
-  "docs/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization.md",
-  "docs/mobile-networking/bg77-modem-at-commands.md",
-  "docs/management-tools/winbox.md",
   "docs/mobile-networking/dual-sim-application.md",
-  "docs/management-tools/cmr.md",
-  "docs/management-tools/tr-069.md"
+  "docs/management-tools/tr-069.md",
+  "docs/mobile-networking/gps/gps-tracking-using-http-post.md",
+  "docs/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
+  "docs/mobile-networking/gps.md",
+  "docs/mobile-networking/mikrotik-connectivity.md",
+  "docs/mobile-networking/ppp.md",
+  "docs/mobile-networking/sms.md",
+  "docs/mobile-networking.md",
+  "docs/management-tools/winbox.md",
+  "docs/network-management/cloud/cloud-backup.md",
+  "docs/network-management/cloud/back-to-home.md",
+  "docs/network-management/cloud/communication-mikrotik-cloud-servers.md",
+  "docs/network-management/cloud/file-share.md",
+  "docs/network-management/dhcp/client.md",
+  "docs/network-management/cloud.md",
+  "docs/network-management/dhcp/dhcpv6-client.md",
+  "docs/network-management/dhcp/relay.md",
+  "docs/network-management/dhcp/dhcpv6-server.md",
+  "docs/network-management/dhcp.md",
+  "docs/network-management/dns.md",
+  "docs/network-management/dhcp/server.md",
+  "docs/mobile-networking/lte-5g.md",
+  "docs/network-management/openflow.md",
+  "docs/management-tools/cmr.md"
  ],
- "completed_pages": 29,
+ "completed_pages": 31,
  "pending": {
-  "blocks": 19470,
-  "titles": 512,
+  "blocks": 18717,
+  "titles": 500,
   "labels": 2,
-  "descriptions": 173,
-  "pages": 596,
-  "units": 20157,
+  "descriptions": 152,
+  "pages": 573,
+  "units": 19371,
   "bySection": {
    "docs": {
-    "blocks": 5899,
-    "titles": 108,
+    "blocks": 5146,
+    "titles": 96,
     "sidebar_labels": 0,
-    "descriptions": 171
+    "descriptions": 150
    },
    "docs-7.25": {
     "blocks": 99,
@@ -113,16 +115,8 @@
    },
    {
     "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "management-tools/cmr.md",
-    "blocks": 145,
+    "blocks": 88,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -137,168 +131,8 @@
    },
    {
     "section": "docs",
-    "path": "management-tools/quick-set.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/tr-069.md",
-    "blocks": 8,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "management-tools/winbox.md",
-    "blocks": 41,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/dual-sim-application.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/gps/gps-tracking-using-http-post.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/gps.md",
-    "blocks": 22,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "mobile-networking/lte-5g.md",
-    "blocks": 161,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/mikrotik-connectivity.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/ppp.md",
-    "blocks": 11,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking/sms.md",
-    "blocks": 23,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "mobile-networking.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/cloud/back-to-home.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/cloud/cloud-backup.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/cloud/communication-mikrotik-cloud-servers.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/cloud/file-share.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/cloud.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/client.md",
-    "blocks": 30,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/dhcpv6-client.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/dhcpv6-server.md",
-    "blocks": 52,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp/relay.md",
-    "blocks": 24,
+    "blocks": 106,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -306,23 +140,7 @@
    {
     "section": "docs",
     "path": "network-management/dhcp/server.md",
-    "blocks": 100,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dhcp.md",
-    "blocks": 29,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "network-management/dns.md",
-    "blocks": 66,
+    "blocks": 0,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -330,7 +148,7 @@
    {
     "section": "docs",
     "path": "network-management/openflow.md",
-    "blocks": 22,
+    "blocks": 9,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -4876,26 +4694,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1508,
-  "shard_entries": 42487,
-  "merged_entries": 42062
+  "shard_files": 1515,
+  "shard_entries": 43208,
+  "merged_entries": 42781
  },
  "counts": {
-  "translated": 1101,
-  "llm_translated": 301,
-  "tm_reused": 800,
-  "titles": 15,
+  "translated": 949,
+  "llm_translated": 150,
+  "tm_reused": 799,
+  "titles": 14,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T081631Z-d481db",
+  "run_id": "20261219T084515Z-3fc132",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T08:16:31.110Z",
-  "finished_at": "2026-12-19T08:40:38.826Z",
+  "started_at": "2026-12-19T08:45:15.942Z",
+  "finished_at": "2026-12-19T09:09:15.942Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1360,
-  "tm_merged_entries": 41189
+  "translated": 1101,
+  "tm_merged_entries": 42062
  }
 }
