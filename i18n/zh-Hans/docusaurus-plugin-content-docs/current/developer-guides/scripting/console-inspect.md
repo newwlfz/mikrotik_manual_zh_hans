@@ -1,8 +1,8 @@
 ---
 sidebar_key: "developer-guides/scripting/console-inspect"
 sidebar_position: 1
-title: "Console inspect"
-description: 'Use /console/inspect to discover RouterOS menus, commands and arguments, read command help, get tab-completion candidates and syntax highlighting, and check command lines from the console, scripts and the REST API.'
+title: "Console 检查"
+description: "使用 /console/inspect 发现 RouterOS 菜单、命令和参数，读取命令帮助，获取 Tab 补全候选项和语法高亮，并检查来自控制台、脚本和 REST API 的命令行。"
 tags:
   - 'console'
   - 'scripting'
@@ -10,10 +10,11 @@ tags:
   - 'api'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/console-inspect
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
+translated_at: "2026-12-19T04:16:59.345Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "Console 检查"
 ---
 
 `/console/inspect` 命令返回控制台用于命令补全、语法高亮和内置帮助的数据。脚本和外部工具使用该命令来发现菜单、命令、参数和值类型，或在运行前检查命令行。同样的数据也可通过 REST API 在 `/rest/console/inspect` 获取。

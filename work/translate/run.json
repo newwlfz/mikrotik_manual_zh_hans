@@ -1,20 +1,30 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T03:47:47.447Z",
- "finished_at": "2026-12-19T04:14:42.538Z",
+ "started_at": "2026-12-19T04:17:00.156Z",
+ "finished_at": "2026-12-19T04:43:42.165Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 1363,
- "translated_blocks": 611,
- "translated_titles": 14,
- "translated_sidebar_labels": 2,
+ "translated": 1365,
+ "translated_blocks": 494,
+ "translated_titles": 24,
+ "translated_sidebar_labels": 3,
  "translated_comments": 0,
- "llm_translated": 611,
- "tm_reused": 752,
- "pages": 26,
+ "llm_translated": 494,
+ "tm_reused": 871,
+ "pages": 39,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
@@ -42,9 +52,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3901,
+  "unchanged": 3921,
   "baselined": 0,
-  "created": 910,
+  "created": 890,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -155,24 +165,24 @@
   ]
  },
  "pending": {
-  "blocks": 25848,
-  "titles": 646,
-  "labels": 3,
-  "descriptions": 332,
-  "pages": 763,
-  "units": 26829,
+  "blocks": 24679,
+  "titles": 624,
+  "labels": 2,
+  "descriptions": 302,
+  "pages": 734,
+  "units": 25607,
   "bySection": {
    "docs": {
-    "blocks": 12196,
-    "titles": 241,
+    "blocks": 11108,
+    "titles": 220,
     "sidebar_labels": 0,
-    "descriptions": 329
+    "descriptions": 300
    },
    "docs-7.25": {
-    "blocks": 180,
-    "titles": 2,
-    "sidebar_labels": 2,
-    "descriptions": 2
+    "blocks": 99,
+    "titles": 1,
+    "sidebar_labels": 1,
+    "descriptions": 1
    },
    "docs-7.24": {
     "blocks": 99,
@@ -224,240 +234,8 @@
    },
    {
     "section": "docs",
-    "path": "developer-guides/scripting/console-inspect.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "developer-guides/scripting.md",
-    "blocks": 73,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/downgrading-routeros.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/dynamic-dns.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/flood-ping.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/graphing.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/health.md",
-    "blocks": 50,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/ip-scan.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/log/cef-with-elasticsearch.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/log/syslog-with-elasticsearch.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/log.md",
-    "blocks": 79,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/netwatch.md",
-    "blocks": 46,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/packet-sniffer.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/ping.md",
-    "blocks": 50,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/profiler.md",
-    "blocks": 10,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/resource.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/snmp.md",
-    "blocks": 63,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/speed-test.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/torch.md",
-    "blocks": 35,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/traceroute.md",
-    "blocks": 37,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/traffic-flow/netflow-analysis-with-elasticsearch.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/traffic-flow.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/traffic-generator.md",
-    "blocks": 57,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting/watchdog.md",
-    "blocks": 25,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "diagnostics-monitoring-and-troubleshooting.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/connection-tracking.md",
-    "blocks": 59,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/address-lists.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/firewall/common-firewall-matchers-and-actions.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/filter.md",
-    "blocks": 86,
+    "blocks": 50,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -465,7 +243,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/layer7.md",
-    "blocks": 26,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -473,7 +251,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/mangle.md",
-    "blocks": 28,
+    "blocks": 4,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -481,7 +259,7 @@
    {
     "section": "docs",
     "path": "firewall-and-quality-of-service/firewall/nat.md",
-    "blocks": 65,
+    "blocks": 37,
     "title": false,
     "sidebar_label": false,
     "description": true
@@ -2945,10 +2723,10 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 82,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.25",
@@ -6315,9 +6093,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 299118,
-  "completion": 147537,
-  "calls": 245
+  "prompt": 315656,
+  "completion": 140243,
+  "calls": 214
  },
  "model": "deepseek-v4.1-flash",
  "error": null
