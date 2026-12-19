@@ -1,18 +1,19 @@
 ---
 sidebar_key: "getting-started/securing-your-router"
 sidebar_position: 3
-title: "Securing your router"
-description: 'This page provides security recommendations for MikroTik RouterOS, including upgrading RouterOS versions, changing default usernames and passwords, securing access with firewall rules and VPNs, disabling unnecessary services like MAC-Telnet and Neighbor Discovery, and managing DNS caching to enhance router security.'
+title: "保护路由器安全"
+description: "本页为 MikroTik RouterOS 提供安全建议，包括升级 RouterOS 版本、更改默认用户名和密码、通过防火墙规则和 VPN 保护访问、禁用 MAC-Telnet 和 Neighbor Discovery 等不必要的服务，以及管理 DNS 缓存，以增强路由器安全。"
 tags:
   - 'firewall'
   - 'vpn'
   - 'security'
 source: https://manual.mikrotik.com/docs/getting-started/securing-your-router
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
+translated_at: "2026-12-19T06:46:58.961Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "保护路由器安全"
 ---
 
 以下步骤为建议，介绍如何利用已配置的[强防火墙规则](/docs/firewall-and-quality-of-service/firewall/filter)进一步保护设备。
@@ -153,11 +154,11 @@ add chain=input action=accept \
 /user/set [find name=myname] address=192.168.88.0/24
 ```
 
-The list takes IPv4 and IPv6 prefixes. A list with only IPv4 prefixes refuses all IPv6 clients, so add the IPv6 prefix your administrator network uses, for example `address=192.168.88.0/24,2001:db8:88::/64`.
+该列表接受 IPv4 和 IPv6 前缀。仅含 IPv4 前缀的列表会拒绝所有 IPv6 客户端，因此请添加管理员网络使用的 IPv6 前缀，例如 `address=192.168.88.0/24,2001:db8:88::/64`。
 
 ## RouterOS MAC-access
 
-RouterOS includes built-in feature options that provide convenient management access to network devices. The IP firewall does not stop them, because they work below IP. Disable **MAC-Telnet, MAC-WinBox,** and **MAC-Ping** in production networks:
+RouterOS 内置了一些功能选项，可提供便捷的网络设备管理访问。IP 防火墙无法阻止它们，因为它们工作在 IP 层之下。在生产网络中禁用 **MAC-Telnet、MAC-WinBox** 和 **MAC-Ping**：
 
 ```ros
 /tool/mac-server/set allowed-interface-list=none
@@ -165,21 +166,21 @@ RouterOS includes built-in feature options that provide convenient management ac
 /tool/mac-server/ping/set enabled=no
 ```
 
-Without the default configuration, these services accept connections on all interfaces. A device with the default configuration limits MAC Telnet and MAC WinBox to the `LAN` interface list. MAC ping has no interface list, only the switch.
+若没有默认配置，这些服务会在所有接口上接受连接。采用默认配置的设备会将 MAC Telnet 和 MAC WinBox 限制在 `LAN` 接口列表中。MAC ping 没有接口列表，只有交换机。
 
-## Neighbor Discovery
+## 邻居发现 {#neighbor-discovery}
 
-The MikroTik Neighbor Discovery protocol is used to discover and identify other MikroTik routers on the network. It advertises the router identity, MAC address and software version to every device on the segment. To disable Neighbor Discovery on all interfaces, use the following command:
+MikroTik Neighbor Discovery 协议用于发现并识别网络中的其他 MikroTik 路由器。该协议向网段内的每台设备通告路由器身份、MAC 地址和软件版本。要禁用所有接口上的 Neighbor Discovery，请使用以下命令：
 
 ```ros
 /ip/neighbor/discovery-settings/set discover-interface-list=none
 ```
 
-To keep discovery on the LAN only, set the list to your LAN interface list instead of `none`.
+若要将发现限制在 LAN 内，请将该列表设置为你的 LAN 接口列表，而不是 `none`。
 
-## Bandwidth server
+## 带宽服务器 {#bandwidth-server}
 
-The bandwidth server is used to test throughput between two MikroTik routers. Disable it in the production environment:
+带宽服务器用于测试两台 MikroTik 路由器之间的吞吐量。在生产环境中请将其禁用：
 
 ```ros
 /tool/bandwidth-server/set enabled=no
@@ -187,27 +188,27 @@ The bandwidth server is used to test throughput between two MikroTik routers. Di
 
 ## DNS Cache
 
-DNS cache improves performance by storing resolved DNS query results locally on the router, reducing the time needed to resolve DNS requests from client devices to remote servers.
+DNS 缓存将解析后的 DNS 查询结果存储在路由器本地，从而提高性能，缩短客户端设备向远程服务器解析 DNS 请求所需的时间。
 
-When the router is the DNS server for your network, as in the [default configurations](/docs/getting-started/configuration-management/default-configurations) of home and office routers, keep `allow-remote-requests=yes` so that local devices can use it. The default firewall drops DNS queries from the internet. If you use your own firewall rules, drop these queries as well. See [Use the router as the DNS server for your network](/docs/network-management/dns#use-the-router-as-the-dns-server-for-your-network).
+当路由器充当网络的 DNS 服务器时（例如家庭和办公室路由器的[默认配置](/docs/getting-started/configuration-management/default-configurations)），请保留 `allow-remote-requests=yes`，以便本地设备可以使用它。默认防火墙会丢弃来自互联网的 DNS 查询。如果使用自定义防火墙规则，也要丢弃这些查询。详情请参阅[将路由器用作网络的 DNS 服务器](/docs/network-management/dns#use-the-router-as-the-dns-server-for-your-network)。
 
-If the router does not need to answer DNS queries from other devices—for example, if another device on your network handles DNS—turn off remote requests. The router then resolves names only for itself, and it cannot answer DNS queries from the internet even if a firewall rule lets them through:
+如果路由器不需要应答来自其他设备的 DNS 查询（例如网络中的另一台设备负责处理 DNS），请关闭远程请求。此时路由器仅为自己解析名称，即使防火墙规则允许，也无法应答来自互联网的 DNS 查询：
 
 ```ros
 /ip/dns/set allow-remote-requests=no
 ```
 
-Send the router's own queries to a trusted upstream server over HTTPS, so the queries leave the router encrypted and cannot be read or altered on the path to the internet:
+通过 HTTPS 将路由器自身的查询发送到受信任的上游服务器，使查询在离开路由器时已加密，在通往互联网的路径上无法被读取或篡改：
 
 ```ros
 /ip/dns/set use-doh-server=https://cloudflare-dns.com/dns-query verify-doh-cert=yes
 ```
 
-The router looks up the DoH server name through its current `servers`, so leave at least one working server in the list. Details are in [DNS over HTTPS](/docs/network-management/dns#dns-over-https).
+路由器会通过其当前的 `servers` 查询 DoH 服务器名称，因此请在列表中至少保留一个可用的服务器。详情请参阅 [DNS over HTTPS](/docs/network-management/dns#dns-over-https)。
 
-## Additional Services
+## 附加服务 {#additional-services}
 
-The SMB server is `auto` and starts as soon as a share exists in `/ip/smb/shares`, so turn it off unless you serve files:
+SMB 服务器为 `auto`，只要 `/ip/smb/shares` 中存在共享就会启动，因此除非需要提供文件服务，否则请将其关闭：
 
 ```ros
 /ip/smb/set enabled=no
@@ -219,76 +220,76 @@ The router registers a MikroTik cloud DNS name only while Back To Home（远程�
 /ip/cloud/set update-time=no
 ```
 
-The TFTP server serves the entries in `/ip/tftp`. Keep the list empty unless you need it.
+TFTP 服务器提供 `/ip/tftp` 中的条目。除非需要，否则请保持列表为空。
 
-The default configuration of some routers shares disks and media automatically. Where these menus exist, turn it off unless you need it:
+某些路由器的默认配置会自动共享磁盘和媒体。如果存在这些菜单，除非需要，否则请将其关闭：
 
 ```ros
 /disk/settings/set auto-smb-sharing=no auto-media-sharing=no auto-media-interface=none
 /ip/media/print
 ```
 
-## Management service ports
+## 管理服务端口 {#management-service-ports}
 
-`/ip/service/print` lists the services and their ports. Disable everything you do not use, including the plain-text web and API ports:
+`/ip/service/print` 列出各项服务及其端口。禁用所有不使用的服务，包括明文 Web 和 API 端口：
 
 ```ros
 /ip/service/disable telnet,ftp,www,api
 ```
 
-For web access and the API, use only the TLS variants `www-ssl` (443) and `api-ssl` (8729). Never enable `www` (80) or `api` (8728) next to them, otherwise the same login also travels unencrypted. The TLS variants are disabled and have no certificate, so browsers cannot connect, and the connection does not prove the router identity. Import a certificate, set it with `certificate=`, enable the service, and allow only TLS 1.2 and later:
+对于 Web 访问和 API，仅使用 TLS 变体 `www-ssl`（443）和 `api-ssl`（8729）。切勿在它们旁边启用 `www`（80）或 `api`（8728），否则同一登录凭据也会以未加密方式传输。TLS 变体默认处于禁用状态且没有证书，因此浏览器无法连接，连接也无法证明路由器身份。导入证书，通过 `certificate=` 设置证书，启用该服务，并仅允许 TLS 1.2 及更高版本：
 
 ```ros
 /ip/service/set www-ssl certificate=mycert tls-version=min-1.2 disabled=no
 /ip/service/set api-ssl certificate=mycert tls-version=min-1.2 disabled=no
 ```
 
-Changing the default SSH port offers little against scanners, which try every port. Firewall rules are the control that matters.
+更改默认 SSH 端口对扫描器几乎没有作用，因为它们会尝试所有端口。防火墙规则才是关键的控制手段。
 
-Each service can also be restricted to specific source addresses, although enforcing access control with firewall rules (above) is preferred, as it prevents the connection from reaching the service at all:
+每项服务也可以限制为仅接受特定源地址，不过更推荐使用（上文的）防火墙规则实施访问控制，因为这样可完全阻止连接到达服务：
 
 ```ros
 /ip/service/set winbox available-from=192.168.88.0/24
 ```
 
-`available-from` accepts IPv4 and IPv6 prefixes. A client from another address can still open the TCP connection and the router closes it, so the port stays visible.
+`available-from` 接受 IPv4 和 IPv6 前缀。来自其他地址的客户端仍可建立 TCP 连接，随后路由器会将其关闭，因此该端口仍然可见。
 
-## More Secure SSH Access
+## 更安全的 SSH 访问 {#more-secure-ssh-access}
 
-The SSH server uses an ed25519 host key and, by default, also offers 128-bit, CBC and 3DES ciphers, the SHA-1 and MD5 MACs, SHA-1 key exchanges, the `none` cipher and the `ssh-rsa` host key signature. The following command removes all of them, offers RSA host keys only with the `rsa-sha2-512` and `rsa-sha2-256` signatures, and grows the Diffie-Hellman group from 1024 to 2048 bits:
+SSH 服务器使用 ed25519 主机密钥，并且默认还提供 128 位、CBC 和 3DES 加密算法、SHA-1 和 MD5 MAC、SHA-1 密钥交换、`none` 加密算法以及 `ssh-rsa` 主机密钥签名。以下命令会移除所有这些算法，仅提供带有 `rsa-sha2-512` 和 `rsa-sha2-256` 签名的 RSA 主机密钥，并将 Diffie-Hellman 组从 1024 位增大到 2048 位：
 
 ```ros
 /ip/ssh/set strong-crypto=yes
 ```
 
-Older SSH clients that do not offer the stronger algorithms then fail to connect. For access control that does not depend on the client, import your public key first, as described in [Log in with a public key](/docs/management-tools/ssh#log-in-with-a-public-key), and then turn off password logins:
+不支持更强算法的旧版 SSH 客户端随后将无法连接。对于不依赖客户端的访问控制，请先导入公钥（如[使用公钥登录](/docs/management-tools/ssh#log-in-with-a-public-key)所述），然后关闭密码登录：
 
 ```ros
 /ip/ssh/set password-authentication=no
 ```
 
-## Router interface
+## 路由器接口 {#router-interface}
 
 ### Ethernet/SFP interfaces
 
-It is good practice to disable all unused interfaces on your router to decrease unauthorized access to your router:
+建议禁用路由器上所有未使用的接口，以减少对路由器的未授权访问：
 
 ```ros
 /interface/print
 /interface/set [find name=ether5] disabled=yes
 ```
 
-Replace `ether5` with the name of the unused interface.
+将 `ether5` 替换为未使用接口的名称。
 
 ### LCD
 
-Some RouterBOARD devices include an LCD module for displaying system information. To secure the LCD, set a PIN code:
+部分 RouterBOARD 设备配有用于显示系统信息的 LCD 模块。为了保护 LCD，请设置 PIN 码：
 
 ```ros
 /lcd/pin/set pin-number=3659 hide-pin-number=yes
 ```
 
-Alternatively, you can disable the LCD entirely:
+或者，也可以完全禁用 LCD：
 
 ```ros
 /lcd/set enabled=no

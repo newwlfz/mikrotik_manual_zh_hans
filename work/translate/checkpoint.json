@@ -1,76 +1,66 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T061634Z-dbe44f",
- "started_at": "2026-12-19T06:16:34.515Z",
- "started_ms": 1797660994515,
+ "run_id": "20261219T064700Z-3b3e64",
+ "started_at": "2026-12-19T06:47:00.003Z",
+ "started_ms": 1797662820003,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797662494515,
- "deadline": "2026-12-19T06:41:34.515Z",
+ "deadline_ms": 1797664320003,
+ "deadline": "2026-12-19T07:12:00.003Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T06:40:52.800Z",
- "stopped_ms": 1797662452800,
- "elapsed_ms": 1458285,
- "headroom_ms": 41715,
+ "finished_at": "2026-12-19T07:11:14.299Z",
+ "stopped_ms": 1797664274299,
+ "elapsed_ms": 1454296,
+ "headroom_ms": 45704,
  "cursor": {
   "section": "docs",
-  "file_rel": "getting-started/securing-your-router.md",
-  "page_index": 36
+  "file_rel": "getting-started/upgrading-to-v7.md",
+  "page_index": 26
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
-  "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs/cli-reference/compare-versions.md",
   "docs/containers/user-guides/container-matrix-synapse.md",
-  "docs/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-  "docs/getting-started/installation-and-upgrade/install/chr-installation/troubleshooting.md",
-  "docs/getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
-  "docs/getting-started/installation-and-upgrade/install/chr-installation/virtualbox.md",
-  "docs/getting-started/installation-and-upgrade/install/chr-installation/vultr.md",
-  "docs/getting-started/first-time-configuration.md",
-  "docs/getting-started/installation-and-upgrade/install/chr-installation.md",
-  "docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux.md",
-  "docs/getting-started/installation-and-upgrade/netinstall/netinstall-package.md",
-  "docs/getting-started/installation-and-upgrade/install/x86-installation.md",
-  "docs/getting-started/installation-and-upgrade/netinstall/netinstall-windows.md",
-  "docs/getting-started/installation-and-upgrade/netinstall.md",
-  "docs/getting-started/installation-and-upgrade.md",
-  "docs/getting-started/installation-and-upgrade/packages.md",
-  "docs/getting-started/installation-and-upgrade/routerboot.md",
-  "docs/getting-started/manual-network-setup.md",
-  "docs/getting-started/installation-and-upgrade/upgrade.md",
-  "docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery.md",
-  "docs/getting-started/routeros-licensing/chr.md",
-  "docs/getting-started/networking-fundamentals/ipv6-addresses.md",
-  "docs/getting-started/routeros-licensing/mikrotik-hardware.md",
-  "docs/getting-started/networking-fundamentals.md",
-  "docs/getting-started/routeros-licensing.md",
-  "docs/getting-started/routeros-licensing/chr/chr-licensing.md",
-  "docs/getting-started/software-specifications/feature-support-based-on-architecture.md",
-  "docs/getting-started/supout-rif.md",
-  "docs/getting-started/software-specifications.md",
+  "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
   "docs/getting-started/routeros-licensing/x86.md",
-  "docs/getting-started/securing-your-router.md"
+  "docs/getting-started/securing-your-router.md",
+  "docs/hardware/disks/smart.md",
+  "docs/getting-started.md",
+  "docs/hardware/disks.md",
+  "docs/hardware/grounding.md",
+  "docs/hardware/lcd-touchscreen.md",
+  "docs/hardware/leds.md",
+  "docs/hardware/peripherals.md",
+  "docs/hardware/mtu-in-routeros.md",
+  "docs/hardware/ports.md",
+  "docs/getting-started/software-specifications.md",
+  "docs/hardware/product-naming.md",
+  "docs/hardware/routerboard.md",
+  "docs/hardware/try-before-rma.md",
+  "docs/hardware/s-plus-rj10-general-guidance.md",
+  "docs/hardware.md",
+  "docs/hardware/poe-out.md",
+  "docs/high-availability-solutions/bonding.md",
+  "docs/hardware/usb-features.md",
+  "docs/getting-started/upgrading-to-v7.md"
  ],
- "completed_pages": 36,
+ "completed_pages": 26,
  "pending": {
-  "blocks": 22551,
-  "titles": 569,
+  "blocks": 21966,
+  "titles": 552,
   "labels": 2,
-  "descriptions": 236,
-  "pages": 669,
-  "units": 23358,
+  "descriptions": 217,
+  "pages": 650,
+  "units": 22737,
   "bySection": {
    "docs": {
-    "blocks": 8980,
-    "titles": 165,
+    "blocks": 8395,
+    "titles": 148,
     "sidebar_labels": 0,
-    "descriptions": 234
+    "descriptions": 215
    },
    "docs-7.25": {
     "blocks": 99,
@@ -136,160 +126,8 @@
    },
    {
     "section": "docs",
-    "path": "getting-started/routeros-licensing/x86.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/securing-your-router.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/software-specifications.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "getting-started/upgrading-to-v7.md",
-    "blocks": 62,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/disks/smart.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/disks.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/grounding.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/lcd-touchscreen.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/leds.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/mtu-in-routeros.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/peripherals.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/poe-out.md",
-    "blocks": 93,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/ports.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/product-naming.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/routerboard.md",
-    "blocks": 69,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/s-plus-rj10-general-guidance.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/try-before-rma.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/usb-features.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware.md",
-    "blocks": 1,
+    "blocks": 14,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -297,7 +135,7 @@
    {
     "section": "docs",
     "path": "high-availability-solutions/bonding.md",
-    "blocks": 36,
+    "blocks": 32,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -5467,26 +5305,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1482,
-  "shard_entries": 39588,
-  "merged_entries": 39187
+  "shard_files": 1487,
+  "shard_entries": 40152,
+  "merged_entries": 39747
  },
  "counts": {
-  "translated": 1079,
-  "llm_translated": 743,
-  "tm_reused": 336,
-  "titles": 25,
+  "translated": 781,
+  "llm_translated": 120,
+  "tm_reused": 661,
+  "titles": 19,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T054547Z-d02fa7",
+  "run_id": "20261219T061634Z-dbe44f",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T05:45:47.458Z",
-  "finished_at": "2026-12-19T06:10:08.042Z",
+  "started_at": "2026-12-19T06:16:34.515Z",
+  "finished_at": "2026-12-19T06:40:52.800Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 549,
-  "tm_merged_entries": 38308
+  "translated": 1079,
+  "tm_merged_entries": 39187
  }
 }

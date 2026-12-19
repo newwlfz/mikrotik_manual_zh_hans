@@ -1,35 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T06:16:34.515Z",
- "finished_at": "2026-12-19T06:44:38.679Z",
+ "started_at": "2026-12-19T06:47:00.003Z",
+ "finished_at": "2026-12-19T07:14:05.836Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 1079,
- "translated_blocks": 743,
- "translated_titles": 25,
+ "translated": 781,
+ "translated_blocks": 120,
+ "translated_titles": 19,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 743,
- "tm_reused": 336,
- "pages": 36,
+ "llm_translated": 120,
+ "tm_reused": 661,
+ "pages": 26,
  "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "reason": "not_translated",
-   "sample": "## VLANs"
-  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
@@ -39,19 +24,24 @@
    "file": "docs/containers/user-guides/container-matrix-synapse.md",
    "reason": "not_translated",
    "sample": "### Synapse container"
+  },
+  {
+   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "reason": "echo",
+   "sample": "## VLANs"
   }
  ],
  "policy_bilingual": {},
  "heading_untranslated": [
   {
-   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-   "heading": "VLANs",
-   "reason": "not_translated"
-  },
-  {
    "file": "docs/containers/user-guides/container-matrix-synapse.md",
    "heading": "Synapse container",
    "reason": "not_translated"
+  },
+  {
+   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "heading": "VLANs",
+   "reason": "echo"
   }
  ],
  "image_alignment_warning": 0,
@@ -62,9 +52,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3990,
+  "unchanged": 4016,
   "baselined": 0,
-  "created": 821,
+  "created": 795,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -175,18 +165,18 @@
   ]
  },
  "pending": {
-  "blocks": 22551,
-  "titles": 569,
+  "blocks": 21966,
+  "titles": 552,
   "labels": 2,
-  "descriptions": 236,
-  "pages": 669,
-  "units": 23358,
+  "descriptions": 217,
+  "pages": 650,
+  "units": 22737,
   "bySection": {
    "docs": {
-    "blocks": 8980,
-    "titles": 165,
+    "blocks": 8395,
+    "titles": 148,
     "sidebar_labels": 0,
-    "descriptions": 234
+    "descriptions": 215
    },
    "docs-7.25": {
     "blocks": 99,
@@ -252,160 +242,8 @@
    },
    {
     "section": "docs",
-    "path": "getting-started/routeros-licensing/x86.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/securing-your-router.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/software-specifications.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "getting-started/upgrading-to-v7.md",
-    "blocks": 62,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/disks/smart.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/disks.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/grounding.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/lcd-touchscreen.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/leds.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/mtu-in-routeros.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/peripherals.md",
-    "blocks": 15,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/poe-out.md",
-    "blocks": 93,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/ports.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/product-naming.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/routerboard.md",
-    "blocks": 69,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/s-plus-rj10-general-guidance.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/try-before-rma.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware/usb-features.md",
-    "blocks": 27,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "hardware.md",
-    "blocks": 1,
+    "blocks": 14,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -413,7 +251,7 @@
    {
     "section": "docs",
     "path": "high-availability-solutions/bonding.md",
-    "blocks": 36,
+    "blocks": 32,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -5583,9 +5421,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 445486,
-  "completion": 214460,
-  "calls": 302
+  "prompt": 123672,
+  "completion": 70142,
+  "calls": 84
  },
  "model": "deepseek-v4.1-flash",
  "error": null
