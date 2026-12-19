@@ -6,7 +6,7 @@ sidebar_label: "CLI 参考版本对比"
 description: "比较两个 RouterOS CLI 参考版本之间的参数。"
 source: https://manual.mikrotik.com/docs/cli-reference/compare-versions
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T00:22:12.669Z"
+translated_at: "2026-12-19T00:52:40.029Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
 translation_source: "llm"

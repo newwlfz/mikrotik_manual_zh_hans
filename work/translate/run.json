@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T00:22:13.804Z",
- "finished_at": "2026-12-19T00:50:08.963Z",
+ "started_at": "2026-12-19T00:52:41.157Z",
+ "finished_at": "2026-12-19T01:20:50.047Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 217,
- "translated_blocks": 4,
+ "translated": 225,
+ "translated_blocks": 2,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 4,
- "tm_reused": 213,
- "pages": 17,
+ "llm_translated": 2,
+ "tm_reused": 223,
+ "pages": 18,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -31,9 +31,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3784,
+  "unchanged": 3798,
   "baselined": 0,
-  "created": 1027,
+  "created": 1013,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -144,15 +144,15 @@
   ]
  },
  "pending": {
-  "blocks": 27581,
+  "blocks": 27552,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 882,
-  "units": 28601,
+  "pages": 867,
+  "units": 28572,
   "bySection": {
    "docs": {
-    "blocks": 13602,
+    "blocks": 13573,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -199,126 +199,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/flood-ping.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/graphing/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/graphing/queue.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/graphing/resource.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/graphing.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/ip-scan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-scan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-server/mac-winbox.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-server/ping.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-server/sessions.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-telnet.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/netwatch.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/ping-speed.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/ping.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -7256,9 +7136,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 8987,
-  "completion": 2468,
-  "calls": 8
+  "prompt": 6993,
+  "completion": 3025,
+  "calls": 6
  },
  "model": "subq-savant-1.4-free",
  "error": null

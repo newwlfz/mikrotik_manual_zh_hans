@@ -1,54 +1,55 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T002213Z-303079",
- "started_at": "2026-12-19T00:22:13.804Z",
- "started_ms": 1797639733804,
+ "run_id": "20261219T005241Z-58d53a",
+ "started_at": "2026-12-19T00:52:41.157Z",
+ "started_ms": 1797641561157,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797641233804,
- "deadline": "2026-12-19T00:47:13.804Z",
+ "deadline_ms": 1797643061157,
+ "deadline": "2026-12-19T01:17:41.157Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T00:46:18.971Z",
- "stopped_ms": 1797641178971,
- "elapsed_ms": 1445167,
- "headroom_ms": 54833,
+ "finished_at": "2026-12-19T01:16:57.177Z",
+ "stopped_ms": 1797643017177,
+ "elapsed_ms": 1456020,
+ "headroom_ms": 43980,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/tool/apptraffic/stats/categories.md",
-  "page_index": 17
+  "file_rel": "cli-reference/tool/ip-scan.md",
+  "page_index": 18
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/task/terminate.md",
-  "docs/cli-reference/task.md",
+  "docs/cli-reference/tool/flood-ping.md",
+  "docs/cli-reference/tool/graphing/interface.md",
+  "docs/cli-reference/tool/graphing/queue.md",
+  "docs/cli-reference/tool/graphing/resource.md",
+  "docs/cli-reference/tool/graphing.md",
+  "docs/cli-reference/tool/mac-scan.md",
+  "docs/cli-reference/tool/mac-server/mac-winbox.md",
+  "docs/cli-reference/tool/mac-server/ping.md",
+  "docs/cli-reference/tool/mac-server/sessions.md",
+  "docs/cli-reference/tool/mac-server.md",
+  "docs/cli-reference/tool/mac-telnet.md",
+  "docs/cli-reference/tool/ping-speed.md",
+  "docs/cli-reference/tool/ping.md",
+  "docs/cli-reference/tool/netwatch.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/tool/apptraffic/stats/clear.md",
-  "docs/cli-reference/tool/bandwidth-server/session.md",
-  "docs/cli-reference/tool/bandwidth-server.md",
-  "docs/cli-reference/tool/bandwidth-test.md",
-  "docs/cli-reference/tool/calea.md",
-  "docs/cli-reference/tool/dns-update.md",
-  "docs/cli-reference/tool/e-mail/send.md",
-  "docs/cli-reference/tool/e-mail.md",
-  "docs/cli-reference/tool/fetch.md",
-  "docs/cli-reference/tool/apptraffic/stats.md",
-  "docs/cli-reference/tool/apptraffic.md",
-  "docs/cli-reference/tool/apptraffic/stats/categories.md"
+  "docs/cli-reference/tool/ip-scan.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 18,
  "pending": {
-  "blocks": 27581,
+  "blocks": 27552,
   "titles": 661,
   "labels": 4,
   "descriptions": 355,
-  "pages": 882,
-  "units": 28601,
+  "pages": 867,
+  "units": 28572,
   "bySection": {
    "docs": {
-    "blocks": 13602,
+    "blocks": 13573,
     "titles": 255,
     "sidebar_labels": 0,
     "descriptions": 351
@@ -95,126 +96,6 @@
     "section": "docs",
     "path": "cli-reference/compare-versions.md",
     "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/flood-ping.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/graphing/interface.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/graphing/queue.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/graphing/resource.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/graphing.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/ip-scan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-scan.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-server/mac-winbox.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-server/ping.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-server/sessions.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-server.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/mac-telnet.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/netwatch.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/ping-speed.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "cli-reference/tool/ping.md",
-    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -7152,26 +7033,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1410,
-  "shard_entries": 34669,
-  "merged_entries": 34308
+  "shard_files": 1415,
+  "shard_entries": 34698,
+  "merged_entries": 34337
  },
  "counts": {
-  "translated": 217,
-  "llm_translated": 4,
-  "tm_reused": 213,
+  "translated": 225,
+  "llm_translated": 2,
+  "tm_reused": 223,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261218T232050Z-7ac4a3",
+  "run_id": "20261219T002213Z-303079",
   "locale": "zh-Hans",
-  "started_at": "2026-12-18T23:20:50.831Z",
-  "finished_at": "2026-12-18T23:44:50.830Z",
+  "started_at": "2026-12-19T00:22:13.804Z",
+  "finished_at": "2026-12-19T00:46:18.971Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 196,
-  "tm_merged_entries": 34287
+  "translated": 217,
+  "tm_merged_entries": 34308
  }
 }
