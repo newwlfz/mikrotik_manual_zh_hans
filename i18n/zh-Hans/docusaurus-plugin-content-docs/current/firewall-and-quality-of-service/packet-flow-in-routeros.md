@@ -1,17 +1,18 @@
 ---
 sidebar_key: "firewall-and-quality-of-service/packet-flow-in-routeros"
 sidebar_position: 2
-title: "Packet Flow in RouterOS"
-description: 'The order in which RouterOS facilities process a packet: bridging, routing, MPLS, the firewall chains, NAT, queues, IPsec, VRF, FastPath and FastTrack, with the packet flow diagrams.'
+title: "RouterOS 中的数据包流程"
+description: "RouterOS 各功能处理数据包的顺序：网桥、路由、MPLS、防火墙链、NAT、队列、IPsec、VRF、FastPath 和 FastTrack，并附数据包流程图。"
 tags:
   - 'firewall'
   - 'packet-flow'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
+translated_at: "2026-12-19T05:16:55.444Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "RouterOS 中的数据包流程"
 ---
 
 数据包在通过路由器时会经过多个 RouterOS 功能模块：网桥、路由、MPLS、防火墙、队列等。本页说明这些功能模块处理数据包的顺序。当配置组合了多个功能模块时（例如数据包标记与队列、NAT 与策略路由），请参阅本页。
@@ -142,86 +143,86 @@ translation_source: "llm"
 
 ### Output
 
-A packet that the router itself sends passes these steps:
+路由器自身发送的数据包会经过以下步骤：
 
-1. Routing decision.
-2. Output:
-   1. Bridge decision.
-   2. RAW output chain.
-   3. Connection tracking.
-   4. Mangle output chain.
-   5. NAT `output` chain.
-   6. Filter output chain.
-   7. Traffic Flow.
-   8. Routing adjustment.
-3. Postrouting, with the same steps as for a forwarded packet.
-4. The router matches the packet against the IPsec policies.
+1. 路由决策。
+2. 输出：
+   1. 网桥决策。
+   2. RAW output 链。
+   3. 连接跟踪。
+   4. Mangle output 链。
+   5. NAT `output` 链。
+   6. Filter output 链。
+   7. Traffic Flow。
+   8. 路由调整。
+3. Postrouting，使用与转发数据包相同的步骤。
+4. 路由器将数据包与 IPsec 策略进行匹配。
 
-## Flow of a bridged packet
+## 网桥数据包的流向 {#flow-of-a-bridged-packet}
 
-This section describes the general bridging process. Some configurations, for example VLAN filtering, horizon, STP, DHCP snooping or IGMP snooping, process some packets differently. See the [bridging manual](/docs/bridging-and-switching) for details.
+本节介绍通用的网桥处理过程。某些配置（例如 VLAN 过滤、horizon、STP、DHCP snooping 或 IGMP snooping）会以不同方式处理部分数据包。详情请参阅[网桥手册](/docs/bridging-and-switching)。
 
-The steps refer to the bridging part of the detailed diagram.
+以下步骤对应详细图中的网桥部分。
 
-### Bridge forward
+### 网桥转发 {#bridge-forward}
 
-The bridge forwards a packet from one bridge port to another:
+网桥将数据包从一个网桥端口转发到另一个网桥端口：
 
-1. The packet enters the bridging area at **A** and passes the bridge NAT `dstnat` chain. Rules of this chain can change the destination MAC address and the priority, and can accept, drop or mark the packet.
-2. The bridging decision. A flooded packet (broadcast, multicast or unknown unicast) is copied for every bridge port, and each copy continues in the bridge forward chain.
-3. The bridge filter `forward` chain. Rules of this chain can change the priority, and can accept, drop or mark the packet.
-4. The bridge NAT `srcnat` chain. Rules of this chain can change the source MAC address and the priority, and can accept, drop or mark the packet.
-5. The packet leaves the bridging area at **D**.
+1. 数据包在 **A** 处进入网桥区域，并经过网桥 NAT 的 `dstnat` 链。该链中的规则可以更改目的 MAC 地址和优先级，也可以接受、丢弃或标记数据包。
+2. 网桥转发决策。泛洪的数据包（广播、组播或未知单播）会为每个网桥端口复制一份，每个副本继续进入网桥转发链。
+3. 网桥过滤器的 `forward` 链。该链中的规则可以更改优先级，也可以接受、丢弃或标记数据包。
+4. 网桥 NAT 的 `srcnat` 链。该链中的规则可以更改源 MAC 地址和优先级，也可以接受、丢弃或标记数据包。
+5. 数据包在 **D** 处离开网桥区域。
 
 :::info
-When bridge `vlan-filtering` is enabled, the bridge can add a VLAN header to a received untagged packet at the bridging decision. From that point, the `mac-protocol=vlan` and `vlan-encap` matchers match the packet. This happens if the outgoing port has `frame-types` set to `admit-all` or `admit-only-untagged-and-priority-tagged`.
+启用网桥的 `vlan-filtering` 后，网桥可在网桥决策时为接收到的未打标签数据包添加 VLAN 头。从此时起，`mac-protocol=vlan` 和 `vlan-encap` 匹配器将匹配该数据包。当出端口的 `frame-types` 设置为 `admit-all` 或 `admit-only-untagged-and-priority-tagged` 时，会出现此情况。
 
-The bridge can remove the VLAN header of a tagged packet at the bridging decision. From that point, the `mac-protocol=vlan` and `vlan-encap` matchers do not match the packet. This happens if the VLAN ID of the packet matches the untagged VLAN membership of the outgoing port.
+网桥可在网桥决策时移除已打标签数据包的 VLAN 头。从此时起，`mac-protocol=vlan` 和 `vlan-encap` 匹配器将不匹配该数据包。当数据包的 VLAN ID 与出端口的未打标签 VLAN 成员关系匹配时，会出现此情况。
 :::
 
-### Bridge input
+### 网桥输入 {#bridge-input}
 
-A packet goes to the bridge interface itself, for example to a DHCP server on the bridge, or to be routed:
+数据包发往网桥接口本身，例如发往网桥上的 DHCP Server，或用于路由：
 
-1. The packet enters at **A** and passes the bridge NAT `dstnat` chain.
-2. The bridging decision. A packet whose destination MAC address is the MAC address of the bridge goes to the bridge input chain. A flooded packet also reaches the bridge input chain.
-3. The bridge filter `input` chain.
-4. The packet leaves the bridging area at **B**.
+1. 数据包从 **A** 进入，并通过网桥 NAT 的 `dstnat` 链。
+2. 网桥决策。目的 MAC 地址为网桥 MAC 地址的数据包进入网桥输入链。泛洪数据包也会到达网桥输入链。
+3. 网桥过滤器的 `input` 链。
+4. 数据包在 **B** 处离开网桥区域。
 
-### Bridge output
+### 网桥输出 {#bridge-output}
 
-A packet from the router leaves through one or more bridge ports, for example a reply of a DHCP server on the bridge:
+来自路由器的数据包通过一个或多个网桥端口发出，例如网桥上 DHCP Server 的应答：
 
-1. The packet enters the bridging area at **C**.
-2. The bridging decision. A flooded packet is copied for every bridge port.
-3. The bridge filter `output` chain.
-4. The bridge NAT `srcnat` chain.
-5. The packet leaves the bridging area at **D**.
+1. 数据包在 **C** 处进入网桥区域。
+2. 网桥决策。泛洪的数据包会为每个网桥端口复制一份。
+3. 网桥过滤器的 `output` 链。
+4. 网桥 NAT 的 `srcnat` 链。
+5. 数据包在 **D** 处离开网桥区域。
 
-### Forward with the IP firewall enabled
+### 启用 IP 防火墙时的转发 {#forward-with-the-ip-firewall-enabled}
 
-With `use-ip-firewall` enabled in the bridge settings, bridged packets also pass the IP firewall chains. This makes it possible to use the IP firewall and simple queues on bridged traffic. The extra processing uses more CPU.
+在网桥设置中启用 `use-ip-firewall` 后，被网桥转发的数据包也会经过 IP 防火墙链。这样便可以对网桥流量使用 IP 防火墙和简单队列。额外的处理会占用更多 CPU。
 
-A bridged packet passes these steps:
+被网桥转发的数据包经过以下步骤：
 
-1. Bridge NAT `dstnat` chain.
-2. Prerouting.
-3. Bridging decision.
-4. Bridge filter `forward` chain.
-5. Forward.
-6. Bridge NAT `srcnat` chain.
-7. Postrouting.
+1. 网桥 NAT `dstnat` 链。
+2. Prerouting。
+3. 网桥转发决策。
+4. 网桥过滤器 `forward` 链。
+5. Forward。
+6. 网桥 NAT `srcnat` 链。
+7. Postrouting。
 
-Two more cases apply with `use-ip-firewall` enabled:
+启用 `use-ip-firewall` 后，还适用另外两种情况：
 
-- A packet that arrives on a bridge port and is for the router, or is routed, passes prerouting one time, in the bridging area. The routing area does not process prerouting again.
-- A packet that the router sends or routes out through a bridge passes postrouting one time, in the routing area. In the bridging area, it passes the bridge output chain and the bridge NAT `srcnat` chain.
+- 到达网桥端口且发往路由器、或被路由器路由的数据包，在桥接区域中经过一次 prerouting。路由区域不会再次处理 prerouting。
+- 由路由器发送、或被路由器路由从网桥发出的数据包，在路由区域中经过一次 postrouting。在桥接区域中，该数据包会经过网桥的 output 链和网桥 NAT 的 `srcnat` 链。
 
-## Flow of Hardware Offloaded Packet
+## 硬件卸载数据包的流程 {#flow-of-hardware-offloaded-packet}
 
-On the previous topic, we solely discussed software bridging that requires the main CPU processing to forward packets through the correct bridge port. Most of the MikroTik devices are equipped with dedicated switching hardware, the so-called switch chip or switch ASIC. This allows us to offload some of the bridging functions, like packet forwarding between bridge ports or packet filtering, to this specialized hardware chip without consuming any CPU resources. In RouterOS, we have named this function Bridge Hardware (HW) Offloading. Different MikroTik devices might have different switch chips and each chip has a different set of features available, so make sure to visit this article to get more details - [Bridge Hardware Offloading](/docs/bridging-and-switching#bridge-hardware-offloading).
+在上一主题中，仅讨论了软件网桥，这种网桥需要主 CPU 处理才能将数据包转发到正确的网桥端口。大多数 MikroTik 设备都配备了专用交换硬件，即所谓的交换芯片或交换 ASIC。这样可以将部分网桥功能（例如网桥端口之间的数据包转发或数据包过滤）卸载到该专用硬件芯片，而无需消耗任何 CPU 资源。在 RouterOS 中，此功能称为网桥硬件（HW）卸载。不同 MikroTik 设备的交换芯片可能不同，每款芯片支持的功能集也各异，因此请务必查阅本文以获取更多详情：[网桥硬件卸载](/docs/bridging-and-switching#bridge-hardware-offloading)。
 
-A packet that the switch chip forwards from one hardware offloaded port to another does not reach the CPU. The firewall, the queues and the rest of the packet flow on this page do not see it:
+交换机芯片从一个硬件卸载端口转发到另一个端口的数据包不会到达 CPU。本页所述的防火墙、队列以及其他数据包流程都看不到该数据包：
 
 ```mermaid
 graph LR
@@ -234,87 +235,87 @@ graph LR
 ```
 
 :::warning
-Interface HTB will not work correctly when the out-interface is hardware offloaded and the bridge Fast Path is not active.
+当 out-interface 启用硬件卸载且网桥 Fast Path 未启用时，Interface HTB 将无法正常工作。
 :::
 
 ![Switch diagram: a packet from the physical in-interface goes to the switching decision if the in-interface is hardware offloaded, and from there to the physical out-interface or to the switch-cpu port. A packet from the switch-cpu port goes to the switching decision if the out-interface is hardware offloaded](/img/30e77a8e69c037ef.svg#gh-light-mode-only)![Switch diagram: a packet from the physical in-interface goes to the switching decision if the in-interface is hardware offloaded, and from there to the physical out-interface or to the switch-cpu port. A packet from the switch-cpu port goes to the switching decision if the out-interface is hardware offloaded](/img/444ece629db16d19.svg#gh-dark-mode-only)
 
-- **Switching decision** - widely depends on the switch model. This block controls all the switching-related tasks, like host learning, packet forwarding, filtering, VLAN tagging/untagging, etc. Certain switch configurations can alter the packet flow.
-- **switch-cpu port** - a special purpose switch port for communication between the main CPU and other switch ports. Note that the switch-cpu port does not show up anywhere on RouterOS except for the switch menu. None of the software-related configurations (e.g. interface-list) can be applied to this port. Packets that reach the CPU are automatically associated with the physical in-interface.
+- **交换决策**：很大程度上取决于交换机型号。该模块控制所有与交换相关的任务，例如主机学习、数据包转发、过滤、VLAN 标记/取消标记等。某些交换机配置会改变数据包流向。
+- **switch-cpu port**：用于主 CPU 与其他交换机端口之间通信的专用交换机端口。请注意，除交换机菜单外，switch-cpu port 不会在 RouterOS 的其他任何位置显示。任何与软件相关的配置（例如 interface-list）都无法应用于该端口。到达 CPU 的数据包会自动关联到物理 in-interface。
 
-The hardware offloading, however, does not restrict a device to only hardware limited features; rather, it is possible to take advantage of the hardware and software processing at the same time. This does require a profound understanding of how packets travel through the switch chip and when exactly they are passed to the main CPU.
+不过，硬件卸载并不会将设备限制为仅使用硬件受限功能；相反，可以同时利用硬件和软件处理。但这需要深入理解数据包如何经过交换芯片，以及数据包究竟在何时被传递给主 CPU。
 
 :::info
-Switch features found in the `/interface/ethernet/switch` menu and its sub-menus, like ACL rules, mirroring, ingress/egress rate limiters, QoS, and L3HW (except inter-VLAN routing) may not rely on bridge hardware offloading. Therefore, they can **potentially** be applied to interfaces not configured within a hardware-offloaded bridge.
+`/interface/ethernet/switch` 菜单及其子菜单中的交换机功能（如 ACL 规则、镜像、入向/出向速率限制、QoS 和 L3HW，VLAN 间路由除外）可能并不依赖网桥硬件卸载。因此，这些功能**可能**会应用于未在硬件卸载网桥中配置的接口。
 :::
 
-### Switch Forward
+### 交换机转发 {#switch-forward}
 
-We will further discuss a packet flow when bridge hardware offloading is enabled and a packet is forwarded between two switched ports on a single switch chip. This is the most common and also the simplest example:
+下面进一步讨论在启用网桥硬件卸载的情况下，数据包在单个交换机芯片上的两个交换端口之间转发的流程。这是最常见也最简单的示例：
 
-1. The switch checks whether the in-interface is a hardware offloaded interface.
-2. The switch runs a packet through the switch host table to make a forwarding decision. If the switch finds a match for the destination MAC address, the packet is sent out through the physical interface. A packet that ends up being flooded (e.g. broadcast, multicast, unknown unicast traffic) gets multiplied and sent out to every hardware offloaded switch port.
+1. 交换机检查入接口是否为硬件卸载接口。
+2. 交换机让数据包经过交换机主机表，以做出转发决策。如果交换机找到与目标 MAC 地址匹配的表项，数据包便通过物理接口发出。最终被泛洪的数据包（例如广播、组播、未知单播流量）会被复制，并发送到每个硬件卸载的交换机端口。
 
 ![Switch diagram with the switch forward path: physical in-interface, hardware offload check, switching decision, physical out-interface](/img/aa472d79e72ad29e.svg#gh-light-mode-only)![Switch diagram with the switch forward path: physical in-interface, hardware offload check, switching decision, physical out-interface](/img/dc5d786e418208a2.svg#gh-dark-mode-only)
 
-### Switch to CPU Input
+### 切换到 CPU 输入 {#switch-to-cpu-input}
 
-This process takes place when a packet is received on a physical interface and it is destined for the switch-cpu port for further software processing. There are two paths to the switch-cpu. One is where hardware offloading and switching are not even used (e.g. a standalone interface for routing or a bridged interface but with deliberately disabled HW offloading), so the packet is simply passed further for software processing. Another path is taken when hardware offloading is active on the in-interface. This will cause the packet to pass through the switching decision and there are various reasons why the switch might forward the packet to the switch-cpu port:
+当在物理接口上收到数据包，且该数据包的目标是 switch-cpu 端口以进行进一步的软件处理时，就会执行此过程。通向 switch-cpu 的路径有两条。一条是甚至不使用硬件卸载和交换的情况（例如，用于路由的独立接口，或已桥接但有意禁用硬件卸载的接口），因此数据包只是被继续传递以进行软件处理。另一条路径是在入接口上启用了硬件卸载时采用的。这会使数据包经过交换决策，并且交换机会出于多种原因将数据包转发到 switch-cpu 端口：
 
-- A packet's destination MAC address matches a local MAC address, e.g. when a packet is destined to a local bridge interface.
-- A packet might get flooded to all switch ports including the switch-cpu port, e.g. when broadcast, multicast, or unknown unicast traffic is received.
-- A switch might have learned that some hosts can only be reached through the CPU (switch-cpu port learning is discussed in the next section), e.g. when a bridge contains HW and non-HW offloaded interfaces, such as wireless, EoIP, and even Ethernet interfaces.
-- A packet is intentionally copied to the switch-cpu, e.g. for a packet inspection.
-- A packet is triggered by the switch configuration and should be processed in software, e.g. DHCP or IGMP snooping.
+- 数据包的目标 MAC 地址与本地 MAC 地址匹配，例如当数据包的目标是本地网桥接口时。
+- 数据包可能被泛洪到所有交换机端口（包括 switch-cpu 端口），例如当收到广播、组播或未知单播流量时。
+- 交换机可能已学习到某些主机只能通过 CPU 访问（switch-cpu 端口学习将在下一节讨论），例如当网桥包含硬件卸载和非硬件卸载接口（如无线、EoIP，甚至以太网接口）时。
+- 数据包被有意复制到 switch-cpu，例如用于数据包检查。
+- 数据包由交换机配置触发，并应在软件中处理，例如 DHCP 或 IGMP snooping。
 
-See the packet walkthrough when an in-interface is hardware offloaded:
+当入接口启用硬件卸载时，请参阅数据包处理流程：
 
-1. The switch checks whether the in-interface is a hardware offloaded interface.
-2. Runs a packet through the switch host table to make a forwarding decision. In case any of the above-mentioned points are true, the packet gets forwarded to the switch-cpu port.
-3. The packet exits through the switch-cpu port and it will be further processed by the RouterOS packet flow.
+1. 交换机会检查 in-interface 是否为硬件卸载接口。
+2. 让数据包经过交换机主机表以作出转发决策。如果上述任一情况成立，数据包会被转发到 switch-cpu 端口。
+3. 数据包从 switch-cpu 端口发出，并将由 RouterOS 数据包流程进一步处理。
 
 ![Switch diagram with the path to the CPU: physical in-interface, hardware offload check, switching decision, switch-cpu port](/img/5771f41391919072.svg#gh-light-mode-only)![Switch diagram with the path to the CPU: physical in-interface, hardware offload check, switching decision, switch-cpu port](/img/54ff6a7842547a4a.svg#gh-dark-mode-only)
 
 :::warning
-Any received packet that was flooded by the switch chip will not get flooded again by the software bridge to the same HW offloaded switch group. This prevents the formation of duplicate packets.
+任何已由交换机芯片泛洪的接收数据包，都不会再由软件网桥泛洪到同一硬件卸载交换机组。这可防止形成重复数据包。
 :::
 
-### CPU Output to Switch
+### CPU 输出至交换机 {#cpu-output-to-switch}
 
-This process takes place when a packet exits the RouterOS software processing and is received on the switch-cpu port. Again, there are two paths the packet can take. One path is where hardware offloading and switching are not even used (e.g. a standalone interface for routing or a bridged interface but with deliberately disabled HW offloading), so the packet is simply sent out through the physical out-interface. Another path is taken when hardware offloading is active on the out-interface. This will cause the packet to pass through the switching decision. Just like any other switch port, the switch will learn the source MAC addresses from packets that are received on the switch-cpu port. This does come in handy when a bridge contains HW and non-HW offloaded interfaces, so the switch can learn which frames should be forwarded to the CPU. See the packet walkthrough when an out-interface is hardware offloaded:
+当数据包离开 RouterOS 软件处理流程并在 switch-cpu 端口上收到时，会发生此过程。同样，数据包可能走两条路径。一条路径是完全不使用硬件卸载和交换功能（例如用于路由的独立接口，或已桥接但有意禁用硬件卸载的接口），此时数据包直接从物理 out-interface 发送出去。另一条路径是在 out-interface 上启用硬件卸载时采用的路径。这将使数据包经过交换决策。与任何其他交换机端口一样，交换机会从 switch-cpu 端口接收到的数据包中学习源 MAC 地址。当网桥同时包含硬件卸载和非硬件卸载接口时，这确实很有用，因为交换机可以学习哪些帧应转发到 CPU。请参阅 out-interface 为硬件卸载时的数据包处理流程：
 
-1. A packet that exits the RouterOS software processing is received on the switch-cpu port.
-2. The switch checks whether the out-interface is a hardware offloaded interface.
-3. The switch runs a packet through the switch host table to make a forwarding decision. If the switch finds a match for the destination MAC address, the packet is sent out through the physical interface. A packet that ends up being flooded (e.g. broadcast, multicast, unknown unicast traffic) gets multiplied and sent out to every hardware offloaded switch port.
+1. 从 RouterOS 软件处理路径发出的数据包会在 switch-cpu 端口上被接收。
+2. 交换机会检查 out-interface 是否为硬件卸载接口。
+3. 交换机会让数据包经过交换机 host table 以做出转发决策。如果交换机找到与目的 MAC 地址匹配的表项，数据包就会通过物理接口发送出去。最终被泛洪的数据包（例如广播、组播、未知单播流量）会被复制并发送到每个 HW offloaded 交换机端口。
 
 ![Switch diagram with the path from the CPU: switch-cpu port, hardware offload check of the out-interface, switching decision, physical out-interface](/img/5782026a6e355d37.svg#gh-light-mode-only)![Switch diagram with the path from the CPU: switch-cpu port, hardware offload check of the out-interface, switching decision, physical out-interface](/img/48663e45d6091479.svg#gh-dark-mode-only)
 
 :::warning
-A software bridge that sends a flooded packet through HW offloaded interfaces will only send a single packet copy per HW offloaded switch group rather than per HW offloaded interface. The actual flooding will be done by the switch chip; this prevents the formation of duplicate packets.
+软件网桥通过 HW offloaded 接口发送泛洪数据包时，每个 HW offloaded 交换机组只会发送一份数据包副本，而不是每个 HW offloaded 接口各发一份。实际的泛洪由交换芯片完成；这样可以防止产生重复数据包。
 :::
 
-## Flow of an MPLS packet
+## MPLS 数据包的流程 {#flow-of-an-mpls-packet}
 
-The steps refer to the MPLS part of the detailed diagram:
+这些步骤对应详细示意图中的 MPLS 部分：
 
-- **Push label** - the router adds a label to a packet. A packet that the router itself sends passes the output and postrouting chains before the label is added.
-- **Switch label** - the router forwards a packet by its label. The IP firewall does not process such a packet: it does not pass the prerouting, forward and postrouting chains.
-- **Pop label** - the router removes the label. If the router before the last one removed the label (penultimate hop popping), the last router receives a packet without a label and processes it as an IP packet.
+- **Push label**：路由器为数据包添加标签。由路由器自身发出的数据包会先经过 output 和 postrouting 链，然后才添加标签。
+- **Switch label**：路由器根据标签转发数据包。IP 防火墙不会处理此类数据包：它不经过 prerouting、forward 和 postrouting 链。
+- **Pop label**：路由器移除标签。如果倒数第二台路由器移除了标签（倒数第二跳弹出），最后一台路由器收到的数据包不带标签，并将其作为 IP 数据包处理。
 
 ## MPLS IP VPN
 
-In VPNv4 setups a packet arriving at the PE router that needs to be forwarded to the CE router is not a typical "forward".
+在 VPNv4 环境中，到达 PE 路由器且需要转发到 CE 路由器的数据包并不是典型的“forward”。
 
-If incoming label and destination are bound to the VRF Then after MPLS label is popped and:
+如果入站标签和目的地址绑定到 VRF，则在 MPLS 标签被弹出后：
 
-- The Destination address is local to the router, then the packet is moved to LOCAL\_IN.
-- The Destination address is in the CE network, then the packet is moved to LOCAL\_OUT.
+- 目的地址为路由器本地地址，则将数据包移至 LOCAL\_IN。
+- 目的地址位于 CE 网络，则将数据包移至 LOCAL\_OUT。
 
 :::danger
-Forwarded packets from MPLS cloud to the CE network will not show up in forward.
+从 MPLS 云转发到 CE 网络的数据包不会显示在 forward 中。
 :::
 
-For example, traffic from src:111.15.0.1 to dst:111.13.0.1
+例如，从 src:111.15.0.1 到 dst:111.13.0.1 的流量
 
 ```text
 [admin@CCR2004_2XS] /mpls/forwarding-table> print 
@@ -340,14 +341,14 @@ H - hw-offloaded; + - ecmp
    DAy   dst-address=111.15.0.0/24 routing-table=myVrf gateway=203.0.113.2 immediate-gw=111.11.0.1%sfp-sfpplus1 distance=200 scope=40 target-scope=30 suppress-hw-offload=no [admin@CCR2004_2XS] /ip/route>              
 ```
 
-The packet will be seen in the output and postrouting chains, because now it is a locally originated packet with source MAC address equal to vrfInterface:
+该数据包将出现在 output 和 postrouting 链中，因为此时它已是本地产生的数据包，其源 MAC 地址等于 vrfInterface：
 
 ```text
 08:10:55 firewall,info output: in:(unknown 0) out:sfp-sfpplus2, connection-state:established src-mac f2:b5:e9:17:18:3b, proto ICMP (type 8, code 0), 111.15.0.1->111.13.0.1, len 56
 08:10:55 firewall,info postrouting: in:myVrf out:sfp-sfpplus2, connection-state:established src-mac f2:b5:e9:17:18:3b, proto ICMP (type 8, code 0), 111.15.0.1->111.13.0.1, len 56
 ```
 
-On the other hand, packets routed in the direction CE→PE will be seen in the "forward" as any other routed IP traffic before being sent to the MPLS:
+另一方面，沿 CE→PE 方向路由的数据包在发往 MPLS 之前，会像其他任何被路由的 IP 流量一样出现在 “forward” 链中：
 
 ```text
  08:10:55 firewall,info prerouting: in:sfp-sfpplus2 out:(unknown 0), connection-state:established src-mac dc:2c:6e:46:f8:93, proto ICMP (type 0, code 0), 111.13.0.1->111.15.0.1, len 56
@@ -356,109 +357,109 @@ On the other hand, packets routed in the direction CE→PE will be seen in the "
  
 ```
 
-But there can be an exception. If the destination IP of the reply packet is local to the router and connection tracking is performing NAT translation then connection tracking will "force" the packet to move through the firewall prerouting/forward/postrouting chains.
+但也可能存在例外。如果回复数据包的目的 IP 属于路由器本地，且连接跟踪正在执行 NAT 转换，那么连接跟踪会“强制”该数据包经过防火墙的 prerouting/forward/postrouting 链。
 
-## Logical interfaces
+## 逻辑接口 {#logical-interfaces}
 
-A tunnel packet passes the firewall two times: as the encapsulated packet and as the packet inside the tunnel.
+隧道数据包会两次经过防火墙：一次作为封装后的数据包，一次作为隧道内部的数据包。
 
-For example, the router receives a GRE packet that carries a packet for another network:
+例如，路由器收到一个 GRE 数据包，其中携带了发往另一个网络的数据包：
 
-1. The GRE packet is a packet for the router itself. It passes prerouting and input, and reaches **J**.
-2. The packet needs decapsulation. The router removes the GRE header.
-3. The inner packet enters at the logical in-interface, with the GRE interface as its in-interface. It passes prerouting, forward and postrouting.
+1. 该 GRE 数据包是发往路由器自身的数据包。它经过 prerouting 和 input，并到达 **J**。
+2. 该数据包需要解封装。路由器移除 GRE 头部。
+3. 内部数据包从逻辑 in-interface 进入，其 in-interface 为 GRE 接口。它经过 prerouting、forward 和 postrouting。
 
-In the other direction, the inner packet passes forward and postrouting with the GRE interface as its out-interface. After encapsulation, the GRE packet passes output and postrouting as a packet that the router itself sends.
+反方向上，内部数据包经过 forward 和 postrouting，并以 GRE 接口作为出接口。封装后，GRE 数据包作为路由器自身发送的数据包，经过 output 和 postrouting。
 
-A firewall that drops everything else must accept both the tunnel packets and the packets inside the tunnel.
+丢弃其他所有流量的防火墙必须同时接受隧道数据包和隧道内部的数据包。
 
 :::info
-The VLAN header that a bridge with `vlan-filtering` enabled adds or removes is not related to logical interfaces. See the bridging section of this page.
+启用 `vlan-filtering` 的网桥所添加或移除的 VLAN 头与逻辑接口无关。请参阅本页的网桥部分。
 :::
 
 ## IPsec policies
 
-IPsec has no logical interface. The router matches packets against the IPsec policies.
+IPsec 没有逻辑接口。路由器根据 IPsec 策略匹配数据包。
 
 Encryption:
 
-1. The plain packet passes the firewall like any other packet: forward and postrouting, or output and postrouting if the router itself sends it.
-2. After postrouting, the router matches the packet against the IPsec policies. If a policy matches, the router encrypts the packet.
-3. The encrypted packet passes output and postrouting as a packet that the router itself sends.
+1. 明文数据包像其他任何数据包一样通过防火墙：经过 forward 和 postrouting 链；如果数据包由路由器自身发出，则经过 output 和 postrouting 链。
+2. 在 postrouting 之后，路由器将数据包与 IPsec 策略进行匹配。如果策略匹配，路由器会加密该数据包。
+3. 加密后的数据包作为路由器自身发出的数据包，经过 output 和 postrouting 链。
 
 Decryption:
 
-1. The encrypted packet is a packet for the router itself. It passes prerouting and input.
-2. The router matches the packet against the IPsec policies and decrypts it.
-3. The decrypted packet passes prerouting again, and then input or forward.
+1. 加密后的数据包是发往路由器自身的数据包。它经过 prerouting 和 input 链。
+2. 路由器将数据包与 IPsec 策略进行匹配并解密。
+3. 解密后的数据包再次经过 prerouting 链，然后经过 input 或 forward 链。
 
-A firewall that drops everything else must accept both the encrypted and the plain packets. To match the plain packets, use the `ipsec-policy` matcher. For example, `ipsec-policy=in,ipsec` in the forward chain matches the packets that the router decrypted. The prerouting and input chains do not accept `ipsec-policy=out`.
+如果防火墙丢弃其他所有流量，则必须同时接受加密数据包和明文数据包。要匹配明文数据包，请使用 `ipsec-policy` 匹配器。例如，forward 链中的 `ipsec-policy=in,ipsec` 匹配路由器解密后的数据包。prerouting 和 input 链不接受 `ipsec-policy=out`。
 
 ## VRF
 
 ![Diagram of the chains that a packet received on a VRF port and a packet sent by the router into a VRF pass, with the in-interface or out-interface of each pass](/img/fb9ab813f5631fcb.svg#gh-light-mode-only)![Diagram of the chains that a packet received on a VRF port and a packet sent by the router into a VRF pass, with the in-interface or out-interface of each pass](/img/825d02eb23aec496.svg#gh-dark-mode-only)
 
-Traffic of an interface that belongs to a VRF passes some chains two times:
+属于 VRF 的接口的流量会两次经过部分链：
 
-- **Received on a VRF port** - the packet passes prerouting with the port as its in-interface: the RAW and mangle prerouting chains and the NAT `dstnat` chain. Then it passes the RAW and mangle prerouting chains again, with the VRF interface as its in-interface. The input and forward chains see the VRF interface as the in-interface.
-- **Sent by the router into a VRF** - the packet passes output and postrouting with the VRF interface as its out-interface. Then it passes the RAW, mangle and filter output chains and the mangle postrouting chain again, with the port as its out-interface. The NAT chains process the packet only in the first pass.
-- **Routed into a VRF** - the packet passes postrouting one time, with the port as its out-interface.
+- **从 VRF 端口接收** - 数据包经过 prerouting，并以该端口作为其 in-interface：依次经过 RAW 和 mangle 的 prerouting 链以及 NAT 的 `dstnat` 链。随后再次经过 RAW 和 mangle 的 prerouting 链，此时以 VRF 接口作为其 in-interface。input 和 forward 链看到的 in-interface 为 VRF 接口。
+- **由路由器发送到 VRF 中** - 数据包经过 output 和 postrouting，并以 VRF 接口作为其 out-interface。随后再次经过 RAW、mangle 和 filter 的 output 链以及 mangle 的 postrouting 链，此时以该端口作为其 out-interface。NAT 链仅在第一次经过时处理该数据包。
+- **被路由到 VRF 中** - 数据包经过一次 postrouting，并以该端口作为其 out-interface。
 
 ## Fast Path
 
-From what we learned so far, it is quite obvious that such packet processing takes a lot of CPU resources. FastPath speeds things up. It skips processing in the Linux kernel, basically trading some RouterOS functionality for performance. For FastPath to work, interface driver support and specific configuration conditions are required.
+根据目前所了解的内容，此类数据包处理显然会消耗大量 CPU 资源。FastPath 可提升处理速度。它跳过 Linux 内核中的处理，实质上是以牺牲部分 RouterOS 功能来换取性能。要使 FastPath 正常工作，需要接口驱动支持以及特定的配置条件。
 
-### How Fast Path Works
+### Fast Path 的工作原理 {#how-fast-path-works}
 
-FastPath is an interface driver extension that allows a driver to talk directly to specific RouterOS facilities and skip all others.
+FastPath 是一种接口驱动扩展，使驱动能够直接与特定的 RouterOS 功能交互，并跳过其他所有处理。
 
 ![Diagram of the hardware offload, FastPath and slow path choices between the physical in-interface and the physical out-interface](/img/f89c29d624bb584b.svg#gh-light-mode-only)![Diagram of the hardware offload, FastPath and slow path choices between the physical in-interface and the physical out-interface](/img/97ea0a5fe481261d.svg#gh-dark-mode-only)
 
-The packet can be forwarded by a fast path handler only if at least the source interface supports a fast path. For complete fast-forwarding, destination interface support is also required.
+仅当至少源接口支持快速路径时，数据包才能由 FastPath 处理程序转发。要实现完整的快速转发，还需要目标接口支持。
 
-Currently, RouterOS has the following FastPath handlers:
+目前，RouterOS 提供以下 FastPath 处理程序：
 
-- IP traffic processing
+- IP 流量处理
 - FastTrack
 - Traffic Generator
 - MPLS
-- Bridge
+- 网桥
 
-FastPath handler is used if the following conditions are met:
+满足以下条件时，将使用 FastPath 处理程序：
 
-- Firewall rules are not configured.
-- Simple queue or queue trees with *parent=global* are not configured.
-- Mesh or metarouter interface is not configured.
-- Sniffer or torch is not running.
-- Connection tracking is not active.
-- VRFs are not configured (`/ip/vrf` is empty).
-- A hotspot is not used (`/ip/hotspot` has no interfaces).
-- IPSec policies are not configured.
-- `/tool/mac-scan` is not actively used.
-- `/tool/ip-scan` is not actively used.
-
-:::warning
-Packets will travel the FastPath way if FastTrack is used no matter whether the above conditions are met.
-:::
-
-FastPath applies the ECMP `l4` hash policy to IPv4 and IPv6 traffic, including FastTracked connections, so flows to the same destination can use different nexthops. FastPath does not read inner headers, so the `l3-inner` policy does not provide per-flow distribution for FastPath-cached traffic.
-
-Traffic Generator automatically uses FastPath if the interface supports this feature.
-
-Currently, MPLS fast-path applies to MPLS switched traffic (frames that enter the router as MPLS and must leave the router as MPLS) and VPLS endpoints that do VPLS encap/decap. Other MPLS ingress and egress will operate as before.
-
-A Bridge handler is used if the following conditions are met:
-
-- There are no bridge Calea, filter, NAT rules.
-- *use-ip-firewall* is disabled.
-- No mesh, MetaRouter interface configuration.
-- sniffer, torch, and traffic generator are not running.
+- 未配置防火墙规则。
+- 未配置 *parent=global* 的简单队列或队列树。
+- 未配置 Mesh 或 metarouter 接口。
+- Sniffer 或 Torch 未运行。
+- 连接跟踪未启用。
+- 未配置 VRF（`/ip/vrf` 为空）。
+- 未使用 hotspot（`/ip/hotspot` 中没有接口）。
+- 未配置 IPSec 策略。
+- `/tool/mac-scan` 未处于活跃使用状态。
+- `/tool/ip-scan` 未处于活跃使用状态。
 
 :::warning
-FastPath on the vlan-filtering bridge does NOT support priority-tagged packets (packets with VLAN header but VLAN ID = 0). Those packets are redirected via a slow path.
+无论是否满足上述条件，只要使用了 FastTrack，数据包都会走 FastPath 路径。
 :::
 
-Interfaces that support FastPath:
+FastPath 对 IPv4 和 IPv6 流量（包括 FastTrack 连接）应用 ECMP 的 `l4` 哈希策略，因此发往同一目的地的流可以使用不同的 nexthop。FastPath 不读取内部报头，因此 `l3-inner` 策略不会为 FastPath 缓存的流量提供按流分发。
+
+如果接口支持该功能，Traffic Generator 会自动使用 FastPath。
+
+目前，MPLS fast-path 适用于 MPLS 交换流量（以 MPLS 进入路由器、又必须以 MPLS 离开路由器的帧），以及执行 VPLS 封装/解封装的 VPLS 端点。其他 MPLS 入口和出口仍按原有方式工作。
+
+满足以下条件时使用网桥处理程序：
+
+- 没有网桥 Calea、filter、NAT 规则。
+- *use-ip-firewall* 已禁用。
+- 未配置 mesh、MetaRouter 接口。
+- sniffer、torch 和 traffic generator 未运行。
+
+:::warning
+vlan-filtering 网桥上的 FastPath 不支持 priority-tagged 数据包（带 VLAN 头但 VLAN ID = 0 的数据包）。这些数据包会改由慢速路径转发。
+:::
+
+支持 FastPath 的接口：
 
 | RouterBoard | Interfaces |
 | :-- | :-- |
@@ -474,21 +475,21 @@ Interfaces that support FastPath:
 |  | EoIP, GRE, IPIP, VXLAN interfaces. |
 |  | VPLS |
 
-EoIP, Gre, IPIP, VXLAN and L2TP interfaces have a per-interface setting *allow-fast-path.* Allowing a fast path on these interfaces has a side effect of bypassing firewall, connection tracking, simple queues, queue tree with parent=global, IPsec, hotspot universal client, vrf assignment for encapsulated packets that go through a fast-path. Also, packet fragments cannot be received in FastPath.
+EoIP、Gre、IPIP、VXLAN 和 L2TP 接口都有按接口设置的 *allow-fast-path* 参数。允许这些接口使用 FastPath 会产生副作用：经过 FastPath 的封装数据包将绕过防火墙、连接跟踪、简单队列、parent=global 的队列树、IPsec、热点通用客户端和 VRF 分配。此外，FastPath 中无法接收数据包分片。
 
 :::info
-Whether FastPath is being used can be verified with `/interface/print stats-detail`
+是否正在使用 FastPath 可通过 `/interface/print stats-detail` 验证。
 :::
 
-The only interface queue that guarantees FastPath is only-hardware-queue. If you need an interface queue other than hardware then the packet will not go fully FastPath, but there is not a big impact on performance, as "interface queue" is the last step in the packet flow.
+唯一能保证 FastPath 的接口队列是 only-hardware-queue。如果需要 hardware 以外的接口队列，数据包将不会完全走 FastPath，但对性能影响不大，因为“接口队列”是数据包流中的最后一步。
 
-The packet may go Half-FastPath by switching from FastPath to SlowPath, but not the other way around. So, for example, if the receiving interface has FastPath support, but the out interface does not, then the router will process the packet by FastPath handlers as far as it can and then proceed with SlowPath. If the receiving interface does not support FastPath but the out interface does, the packet will be processed by SlowPath all the way through the router.
+数据包可能通过从 FastPath 切换到 SlowPath 而走 Half-FastPath，但反过来不行。例如，如果接收接口支持 FastPath，而出接口不支持，那么路由器会尽可能用 FastPath 处理程序处理数据包，然后再继续走 SlowPath。如果接收接口不支持 FastPath，而出接口支持，则数据包将在整个路由器处理过程中一直走 SlowPath。
 
 ![A packet can switch from FastPath to SlowPath, but not from SlowPath to FastPath](/img/4af1f73d77c10a2d.webp)
 
 ## FastTrack
 
-Fasttrack can be decoded as Fast Path + Connection Tracking. It allows marking connections as "fast-tracked", marking packets that belong to a fast-tracked connection will be sent the fast-path way. The connection table entry for such a connection now will have a fast-tracked flag.
+Fasttrack 可以拆解为 Fast Path + Connection Tracking。它允许将连接标记为“fast-tracked”，标记属于 fast-tracked 连接的数据包将沿快速路径发送。此类连接的连接表条目现在将带有 fast-tracked 标志。
 
 ```mermaid
 graph LR
@@ -500,18 +501,18 @@ graph LR
 ```
 
 :::warning
-FastTrack packets bypass firewall, connection tracking, simple queues, queue tree with parent=global, ip traffic-flow, IPSec, hotspot universal client, VRF assignment, so it is up to the administrator to make sure FastTrack does not interfere with other configuration!
+FastTrack 数据包会绕过防火墙、连接跟踪、简单队列、parent=global 的队列树、ip traffic-flow、IPSec、hotspot universal client、VRF assignment，因此管理员需要自行确保 FastTrack 不会干扰其他配置！
 :::
 
-To mark a connection as fast-tracked, the firewall filter and mangle have the action `fasttrack-connection`. Currently, only TCP and UDP connections can be fast-tracked and to maintain connection tracking entries, some random packets will still be sent to a slow path. This must be taken into consideration when designing firewalls with "fasttrack" enabled.
+要将连接标记为 FastTrack，防火墙过滤器和 Mangle 中可使用 `fasttrack-connection` 动作。目前只有 TCP 和 UDP 连接可以被 FastTrack，并且为了维护连接跟踪条目，仍会有部分随机数据包被发送到慢速路径。在启用“fasttrack”设计防火墙时，必须考虑这一点。
 
-The FastTrack handler also supports source and destination NAT, so special exceptions for NATed connections are not required.
+FastTrack 处理程序还支持源 NAT 和目的 NAT，因此不需要为经过 NAT 的连接设置特殊例外。
 
 :::danger
-Traffic that belongs to a fast-tracked connection travels in FastPath, which means that it will not be visible by other router L3 facilities (firewall, queues, IPsec, VRF assignment, etc). Fasttrack lookups route before routing marks have been set, so it works only with the main routing table.
+属于快速跟踪连接的数据包在 FastPath 中传输，这意味着其他路由器 L3 功能（防火墙、队列、IPsec、VRF 分配等）无法看到这些数据包。Fasttrack 查找在路由标记设置之前进行路由，因此仅适用于主路由表。
 :::
 
-The easiest way to start using this feature on home routers is to enable "fasttrack" for all *established, related* connections:
+在家用路由器上开始使用此功能的最简单方法是为所有 *established, related* 连接启用“fasttrack”：
 
 ```ros
 /ip/firewall/filter
@@ -522,27 +523,27 @@ add chain=forward action=accept \
     comment="accept established,related,untracked"
 ```
 
-Notice that the first rule marks established/related connections as fast-tracked, the second rule is still required to accept packets belonging to those connections. The reason for this is that, as was mentioned earlier, some random packets from fast-tracked connections are still sent through the slow pathway and only UDP and TCP are fast-tracked, but we still want to accept packets for other protocols.
+请注意，第一条规则将 established/related 连接标记为由 FastTrack 处理，但仍需要第二条规则来接受属于这些连接的数据包。原因是，如前所述，来自 FastTrack 连接的某些随机数据包仍会走慢速路径，并且只有 UDP 和 TCP 会由 FastTrack 处理，但仍需接受其他协议的数据包。
 
 ![WinBox Filter Rules list with the dynamic rule "special dummy rule to show fasttrack counters" above the fasttrack-connection rule and the accept rule](/img/e9cfa9e0b30cd5fc.webp)
 
 ![WinBox Mangle list with three dynamic dummy rules for fasttrack counters, in the prerouting, forward and postrouting chains](/img/e382321f73687254.webp)
 
-After adding the "FastTrack" rule, a special dummy rule appeared at the top of the list. This is not an actual rule, it is for visual information showing that some of the traffic is traveling FastPath and will not reach other firewall rules.
+添加“FastTrack”规则后，列表顶部出现了一条特殊的虚拟规则。这不是实际规则，而是用于直观提示：部分流量正通过 FastPath 传输，不会到达其他防火墙规则。
 
 :::warning
-FastTrack can process packets only in the main routing table so it is the system administrator's duty to not FastTrack connections that are going through a non-main routing table (thus connections that are processed with mangle action=mark-routing rules). Otherwise packets might be misrouted through the main routing table.
+FastTrack 只能在主路由表中处理数据包，因此系统管理员有责任不要对经过非主路由表的连接使用 FastTrack（即由 mangle action=mark-routing 规则处理的连接）。否则数据包可能会经主路由表发生错误路由。
 :::
 
-The dummy rules appear when the router has fast-tracked connections.
+当路由器存在被 fast-track 处理的连接时，会出现 dummy 规则。
 
 :::warning
-The connection is FastTracked until a connection is closed, timed out or the router is rebooted.
+在连接关闭、超时或路由器重启之前，该连接会一直处于 FastTracked 状态。
 :::
 
-### Exclude a host from FastTrack
+### 从 FastTrack 中排除主机 {#exclude-a-host-from-fasttrack}
 
-This example excludes the host 192.168.88.111 from FastTrack. The first two rules accept the packets from and to the host, so that its traffic does not reach the `fasttrack-connection` rule:
+此示例将主机 192.168.88.111 从 FastTrack 中排除。前两条规则分别接受来自该主机和发往该主机的数据包，使其流量不会到达 `fasttrack-connection` 规则：
 
 ```ros
 /ip/firewall/filter
@@ -559,9 +560,9 @@ add chain=forward action=accept \
     comment="Accept established, related"
 ```
 
-The exclusion rules must be placed before the `fasttrack-connection` rule; the order is important. A router with the default configuration, or with the rules of the previous example, already has the FastTrack rule and the accept rule. On such a router, add only the two exclusion rules and place them before the FastTrack rule, on the default configuration with `place-before=[find comment="defconf: fasttrack"]`. A connection that is already fast-tracked stays fast-tracked until it is closed.
+排除规则必须放在 `fasttrack-connection` 规则之前；顺序很重要。采用默认配置的路由器，或已包含上一示例规则的路由器，已经具备 FastTrack 规则和接受规则。在这类路由器上，只需添加这两条排除规则并将它们置于 FastTrack 规则之前；在默认配置下使用 `place-before=[find comment="defconf: fasttrack"]`。已处于快速跟踪状态的连接会保持快速跟踪，直到该连接关闭。
 
-Check the result in the connection table. A fast-tracked connection has the `F` flag. The connection of the excluded host does not have it:
+在连接表中检查结果。处于快速跟踪状态的连接带有 `F` 标记。被排除主机的连接则不带该标记：
 
 ```ros
 [admin@MikroTik] > /ip/firewall/connection/print where dst-port=2000 and protocol=tcp
@@ -573,19 +574,19 @@ Columns: PROTOCOL, SRC-ADDRESS, SRC-PORT, DST-ADDRESS, DST-PORT, TCP-STATE,
 1 SACF tcp  192.168.88.102     54824  10.2.0.12    2000  established  4m59s  
 ```
 
-### Requirements
+### 要求 {#requirements}
 
-FastTrack is active if the following conditions are met:
+如果满足以下条件，FastTrack 处于活动状态：
 
-- No mesh, metarouter interface configuration.
-- Sniffer, torch, and traffic generator are not running.
-- `/tool/mac-scan` is not actively used.
-- `/tool/ip-scan` is not actively used.
-- FastPath is enabled in `/ip/settings` (`allow-fast-path`).
-- Bridge FastPath is enabled if a connection is going over the bridge interface.
+- 未配置 mesh、metarouter 接口。
+- Sniffer、Torch 和流量生成器均未运行。
+- 未主动使用 `/tool/mac-scan`。
+- 未主动使用 `/tool/ip-scan`。
+- 已在 `/ip/settings` 中启用 FastPath（`allow-fast-path`）。
+- 当连接经过网桥接口时，将启用 Bridge FastPath。
 
-## Packet flow for the visually impaired
+## 面向视障人士的数据包流程 {#packet-flow-for-the-visually-impaired}
 
-The following document in DOCX format describes the diagram in a way optimized for visually impaired people. The descriptions are by Apex CoVantage care of Benetech. They are not being updated.
+以下 DOCX 格式的文档以针对视障人士优化的方式描述了该图。这些描述由 Apex CoVantage 为 Benetech 提供。它们不再更新。
 
 - [Packet flow, optimized document.](https://box.mikrotik.com/f/673207754e4d40638fae/?dl=1)

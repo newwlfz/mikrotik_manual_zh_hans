@@ -33296,8 +33296,8 @@
    "source_blocks": "cb3f91d57337f3d0d77ef12dc40ff6f543d994e4074c73be57e9e1d5570381f21093c35a2798c38bc477082b8e2e085c720e3f14eac20dfd5c8dc2929d8da0810504be52aa21ea4ad9a2920031377253136d3348ea2817fbebdae849317924b9fee4a65f609a71c82db74ce81ba0df59a29fddd980997ed6aed2bbc4454aa4c5559878b000ee72f471e30e4a35ce9c476c4fe6033df7074998aa1699e2cb569ee401c68f8bb5387aa96dad5b405ad7c3a355be01e885e54e204c7b2a7efd53b9a93cb4c0b0e716f5bff7ed2c9b964057c303e75f9b88dfa71ddf76dd23179cb1aebdd7e2fafdc2a08294131df4354e4b0d1ed55a898007728690decb03ad573f01c2a5c8cdc453c858105b78204c7b2a854f1b64aebdd7e2e85d9eb97a5b2d87b4200e05217a941190b88268368149e76891af5c41079d04abc021b03627f9113036d9da74c9a2306cf1e16b4440ab505e3d1993d8c523f4d09c3bf0ff1bc651bb976b52df8c6de0f4e43b4250003a6c07091aea18771c85e2d058463d26b3d5d15915a5209cf0611db6bf5ea6797d6799d45fcd24f857e8e7223d72798465ae9d5a5ea7beae7dc5d5edebbfe678512de10301580b80dcd407449916dcc2e661a835607fbd0db051b94d8f16cf08b4ee1fc3e784503a51b31b6406c783601381c9d1cb92e3eba50334c374bc03dae2df90f285a092d0b5a3be4d4067aa8b58530ca1f955cec39400984b5447ab29eac471ff33f0c7f75347f699f44d3395e516df1c15d8122c24ce73f8e24a94fe23b2d989fc90ce71bf639294f89cf8bf3dd9ee84425366402886d84d946d5fa6aebe6eaab00142e571c4914d687a5b597f5a1c86d0f6438a40769ef5b6a8462049cc49e862b5a9dc2d5fc1b1be7ca36941da4839f97cb8f70a6f29afb61ac15279739e7fc5b1efdaa03c40c614f119bac3a95bd86794cc9c2403e99d9870acafcfc1cc7c4a9fdc2048f672183b7d5dcdfa3124737464fc5e88f6ff442a961c7a12ac0f0f9f4d84cdc0138954fae0de801cfbf5236b769897d1710989ff1750fcc2e9267c47e931aa6dab1f491b619a6a115b8c73857d9765972830d8b79099f7b559a4b3c5b5dbba04fbe5e32dfa342a88379505dfb4d163e2c505c5f9e2d4730acaa6233b6fd2280cf04c8052defb97158fdd244669dbd0a0bef367aef2af1d663701d946adca87e753196faedf061dd89f76d34ce29da12ef27d5a1ba0f44b473af1352a35ae9b71ec5023536b546e727324087e5b4fccc6a206add297cfbd9fa6645aa760d70fb47f2b32910d2e6a04ae035c63ea19bac3a919bac3a9e4e9bd5819bac3a90b40f8d7a33fe91820d5a39950b64c293ad3ddaff41b24c52827d4950263ea55929aa73c388712e313e034f4991485ffed12317e078ee993681c2d3b58b1831e3434b5ecf6431e297a1c9ee51b2929e3eb39941112574cec0e56d28e89ccff8c134fef1a3308ed1389802cb150cacf0ba4c007e88e28c3a57b6fdc1edea51667fd547ea03eb0ff800c8fd780697125b4d2543ea157759c4457e9e1d56c033e02ac417e7e9b2ae135c2d047e5638a3d085efc8dae25de2167273a3718a8a02393c92133c061fd7cd87bbd6c787f53ec554b942fa61218f7308442d28c8e95537d1065974c197346c2ed11679092bb8c9f4efc1657",
    "status": "partial",
    "pendingBlocks": 14,
-   "overlay_sha256": "47fdc273f1227cbfd4d462cf5aebc8bcc44d99c7deafaf66733631ea681d5d69",
-   "mdx_checked_sha256": "47fdc273f1227cbfd4d462cf5aebc8bcc44d99c7deafaf66733631ea681d5d69"
+   "overlay_sha256": "f41f79e463d117f0276959c7fa1532cce822fa1cb5f8abec22ffecac775cd8cc",
+   "mdx_checked_sha256": "f41f79e463d117f0276959c7fa1532cce822fa1cb5f8abec22ffecac775cd8cc"
   },
   "versioned_docs/version-7.25/wireless/abgn/wireless-troubleshooting.md": {
    "section": "docs-7.25",
@@ -34270,7 +34270,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/app/remove.md": {
@@ -34287,7 +34287,7 @@
     "reason": "cjk-regression",
     "budget": 47,
     "rebuilt": 42,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/app/restart.md": {
@@ -34304,7 +34304,7 @@
     "reason": "cjk-regression",
     "budget": 22,
     "rebuilt": 18,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/app/settings/remove-certificate.md": {
@@ -34340,7 +34340,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 4,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/app/setup.md": {
@@ -34376,7 +34376,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 23,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/app.md": {
@@ -34393,7 +34393,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/beep.md": {
@@ -34524,7 +34524,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/caps-man/datapath.md": {
@@ -35301,7 +35301,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/certificate/settings.md": {
@@ -35996,8 +35996,8 @@
    "source_blocks": "417441166b98f86c15bad9a8f7dd82694daaefcd",
    "status": "partial",
    "pendingBlocks": 1,
-   "overlay_sha256": "0cbd80dd3f285b6b661c2f1ec2ac48ddbc87f893a1fda6c7e6b97bdcccca5189",
-   "mdx_checked_sha256": "0cbd80dd3f285b6b661c2f1ec2ac48ddbc87f893a1fda6c7e6b97bdcccca5189",
+   "overlay_sha256": "288309da89abb5935d08fc4558312f55ecbba7e3b1fb0beb2630131b5c4488b4",
+   "mdx_checked_sha256": "288309da89abb5935d08fc4558312f55ecbba7e3b1fb0beb2630131b5c4488b4",
    "refreshed_at": "2026-12-18T09:51:12+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -36343,7 +36343,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/balance-cancel.md": {
@@ -36379,7 +36379,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/remove-device.md": {
@@ -36396,7 +36396,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/replace-cancel.md": {
@@ -36489,7 +36489,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem.md": {
@@ -36506,7 +36506,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/subvolume.md": {
@@ -36523,7 +36523,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/transfer.md": {
@@ -36540,7 +36540,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs.md": {
@@ -36576,7 +36576,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/copy.md": {
@@ -36669,7 +36669,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/raid-scrub-cancel.md": {
@@ -36705,7 +36705,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/repair.md": {
@@ -36722,7 +36722,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 8,
-    "at": "2026-12-19T04:46:33+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/reset-counters.md": {
@@ -36796,7 +36796,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/disk/test.md": {
@@ -37041,7 +37041,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/dude/ros/interface.md": {
@@ -37229,7 +37229,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/dude/settings.md": {
@@ -37835,7 +37835,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/port/monitor.md": {
@@ -37871,7 +37871,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/port/mst-override.md": {
@@ -37907,7 +37907,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/settings.md": {
@@ -38000,7 +38000,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 27,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/detect-internet.md": {
@@ -38226,7 +38226,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe/power-cycle.md": {
@@ -38243,7 +38243,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 5,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe/settings.md": {
@@ -38260,7 +38260,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 8,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe.md": {
@@ -38277,7 +38277,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/pon/monitor.md": {
@@ -38370,7 +38370,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/acl.md": {
@@ -38406,7 +38406,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 31,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md": {
@@ -38423,7 +38423,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 28,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md": {
@@ -38440,7 +38440,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 100,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md": {
@@ -38457,7 +38457,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/host.md": {
@@ -38474,7 +38474,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 1,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md": {
@@ -38491,7 +38491,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md": {
@@ -38516,7 +38516,7 @@
     "reason": "cjk-regression",
     "budget": 148,
     "rebuilt": 140,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md": {
@@ -38533,7 +38533,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 35,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md": {
@@ -38569,7 +38569,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 22,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings.md": {
@@ -38586,7 +38586,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 27,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/mac-based-vlan.md": {
@@ -38603,7 +38603,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 35,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md": {
@@ -38620,7 +38620,7 @@
     "reason": "cjk-regression",
     "budget": 70,
     "rebuilt": 65,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md": {
@@ -38637,7 +38637,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 75,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md": {
@@ -38654,7 +38654,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port/reset-counters.md": {
@@ -38671,7 +38671,7 @@
     "reason": "cjk-regression",
     "budget": 20,
     "rebuilt": 12,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port-isolation.md": {
@@ -38688,7 +38688,7 @@
     "reason": "cjk-regression",
     "budget": 259,
     "rebuilt": 243,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port-leakage.md": {
@@ -38705,7 +38705,7 @@
     "reason": "cjk-regression",
     "budget": 86,
     "rebuilt": 78,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port.md": {
@@ -38722,7 +38722,7 @@
     "reason": "cjk-regression",
     "budget": 20,
     "rebuilt": 4,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md": {
@@ -38739,7 +38739,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 25,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/ip.md": {
@@ -38756,7 +38756,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 15,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md": {
@@ -38773,7 +38773,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 37,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map.md": {
@@ -38790,7 +38790,7 @@
     "reason": "cjk-regression",
     "budget": 157,
     "rebuilt": 149,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/monitor.md": {
@@ -38807,7 +38807,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 8,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md": {
@@ -38824,7 +38824,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/port.md": {
@@ -38879,7 +38879,7 @@
     "reason": "cjk-regression",
     "budget": 78,
     "rebuilt": 70,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/reset-counters.md": {
@@ -38896,7 +38896,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/settings.md": {
@@ -38913,7 +38913,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 5,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md": {
@@ -38949,7 +38949,7 @@
     "reason": "cjk-regression",
     "budget": 128,
     "rebuilt": 120,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos-group.md": {
@@ -38966,7 +38966,7 @@
     "reason": "cjk-regression",
     "budget": 33,
     "rebuilt": 29,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos.md": {
@@ -38983,7 +38983,7 @@
     "reason": "cjk-regression",
     "budget": 84,
     "rebuilt": 76,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/reserved-fdb.md": {
@@ -39000,7 +39000,7 @@
     "reason": "cjk-regression",
     "budget": 42,
     "rebuilt": 38,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/reset-counters.md": {
@@ -39017,7 +39017,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 18,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md": {
@@ -39034,7 +39034,7 @@
     "reason": "cjk-regression",
     "budget": 50,
     "rebuilt": 42,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule/reset-counters.md": {
@@ -39051,7 +39051,7 @@
     "reason": "cjk-regression",
     "budget": 63,
     "rebuilt": 55,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule.md": {
@@ -39068,7 +39068,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/shaper.md": {
@@ -39085,7 +39085,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 102,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/stats.md": {
@@ -39140,7 +39140,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/unicast-fdb.md": {
@@ -39157,7 +39157,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 15,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/vlan.md": {
@@ -39174,7 +39174,7 @@
     "reason": "cjk-regression",
     "budget": 19,
     "rebuilt": 6,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch.md": {
@@ -39191,7 +39191,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 43,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet.md": {
@@ -39987,7 +39987,7 @@
     "reason": "cjk-regression",
     "budget": 12,
     "rebuilt": 10,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/monitor-traffic.md": {
@@ -40365,7 +40365,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/pppoe-server/server.md": {
@@ -40515,7 +40515,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/configure.md": {
@@ -40532,7 +40532,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 4,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/join.md": {
@@ -40549,7 +40549,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/leave.md": {
@@ -40566,7 +40566,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/monitor.md": {
@@ -40583,7 +40583,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/reset-counters.md": {
@@ -40600,7 +40600,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/reset-mac-address.md": {
@@ -40617,7 +40617,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/upgrade-firmware.md": {
@@ -40634,7 +40634,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line.md": {
@@ -40651,7 +40651,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/reset-counters.md": {
@@ -40934,7 +40934,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/monitor.md": {
@@ -40951,7 +40951,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/reset-configuration.md": {
@@ -40968,7 +40968,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/scan.md": {
@@ -40985,7 +40985,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/station/monitor.md": {
@@ -41002,7 +41002,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/station.md": {
@@ -41019,7 +41019,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 5,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/w60g.md": {
@@ -41036,7 +41036,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/aaa.md": {
@@ -41908,7 +41908,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/wps-client.md": {
@@ -43293,7 +43293,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/iot/gpio/analog.md": {
@@ -43329,7 +43329,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 9,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/iot/gpio.md": {
@@ -43346,7 +43346,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/iot/lora/channels.md": {
@@ -44104,7 +44104,7 @@
     "reason": "cjk-regression",
     "budget": 18,
     "rebuilt": 15,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md": {
@@ -44121,7 +44121,7 @@
     "reason": "cjk-regression",
     "budget": 52,
     "rebuilt": 47,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-file/settings.md": {
@@ -44138,7 +44138,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 72,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-file.md": {
@@ -44155,7 +44155,7 @@
     "reason": "cjk-regression",
     "budget": 72,
     "rebuilt": 64,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md": {
@@ -44172,7 +44172,7 @@
     "reason": "cjk-regression",
     "budget": 132,
     "rebuilt": 124,
-    "at": "2026-12-19T04:46:34+00:00"
+    "at": "2026-12-19T05:17:17+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-user.md": {
@@ -51570,8 +51570,8 @@
    "source_blocks": "d753efbad66aca05afc0aa414bcd1c2a30ac03ff11bf8feea90f4d5bfd9c1ef531fcc2438e3a2797193371b61692232ed4ca4198dfe8192ea479796d3df74363742e0361867f5dfcfa59f9a5fa63ea1cdca4c9f6f2b0e7feff67dc971813d62152655e1a4924b2c5e34c09e2fc9cedb4c6f8b652e43f590769ddefb9305592fbc26db1742eb8af4ca8b225da8f14650c03d62725f12e113da6965a53a87011ac6d07305279778cf20911b830f191c8af1e7454334cfe9cdb01dcb63431cf415e62898c834a9a6f693b0af8e57d07beb139de45b1dd86d3361379abf01b8f660f4d1847bec2e8a91bd9ee167dd02bf0f74e4325b25cb1f58fa9bbcab7197caa05e0165b06425ae0724dd2bde64fdfcfb2b599726d3f9f43c3d54c88bfa94062f71d928255f6ecd8ad93f582cf9e6844af1d3d495f2bb47cce",
    "status": "partial",
    "pendingBlocks": 2,
-   "overlay_sha256": "058045a3cfc5bee54918dde6844420b86808acbb269862180b8680d8f81d9053",
-   "mdx_checked_sha256": "058045a3cfc5bee54918dde6844420b86808acbb269862180b8680d8f81d9053"
+   "overlay_sha256": "3f827fdf096457b8364de02cbf89c00a26e140ce16ed6d349b451d1b4ce989eb",
+   "mdx_checked_sha256": "3f827fdf096457b8364de02cbf89c00a26e140ce16ed6d349b451d1b4ce989eb"
   },
   "docs/containers/user-guides/container-mosquitto-mqtt-server.md": {
    "section": "docs",
@@ -52072,7 +52072,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "04aaed5f5c9ba65cf9a546d2ab123cb5d075a55fe8543b35e1f1125e3adb7698",
-   "mdx_checked_sha256": "04aaed5f5c9ba65cf9a546d2ab123cb5d075a55fe8543b35e1f1125e3adb7698"
+   "mdx_checked_sha256": "04aaed5f5c9ba65cf9a546d2ab123cb5d075a55fe8543b35e1f1125e3adb7698",
+   "fence_checked_sha256": "04aaed5f5c9ba65cf9a546d2ab123cb5d075a55fe8543b35e1f1125e3adb7698"
   },
   "docs/firewall-and-quality-of-service/firewall/mangle.md": {
    "section": "docs",
@@ -52105,7 +52106,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "c10c515e6712d81c05f782940df5c12e019e519107558bbff7a0776a3540ec8c",
-   "mdx_checked_sha256": "c10c515e6712d81c05f782940df5c12e019e519107558bbff7a0776a3540ec8c"
+   "mdx_checked_sha256": "c10c515e6712d81c05f782940df5c12e019e519107558bbff7a0776a3540ec8c",
+   "fence_checked_sha256": "c10c515e6712d81c05f782940df5c12e019e519107558bbff7a0776a3540ec8c"
   },
   "docs/firewall-and-quality-of-service/firewall.md": {
    "section": "docs",
@@ -52127,7 +52129,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "6badb40cf020945c6d36359b4f5e7730422aa1fbb8e2481dd6120ab2de1b55e1",
-   "mdx_checked_sha256": "6badb40cf020945c6d36359b4f5e7730422aa1fbb8e2481dd6120ab2de1b55e1"
+   "mdx_checked_sha256": "6badb40cf020945c6d36359b4f5e7730422aa1fbb8e2481dd6120ab2de1b55e1",
+   "fence_checked_sha256": "6badb40cf020945c6d36359b4f5e7730422aa1fbb8e2481dd6120ab2de1b55e1"
   },
   "docs/firewall-and-quality-of-service/nat-pmp.md": {
    "section": "docs",
@@ -52138,7 +52141,8 @@
    "status": "full",
    "pendingBlocks": 0,
    "overlay_sha256": "fe8360faf2c6adfd71b6a9611324c584e105ab04f17ee4b8d63c690a667ba619",
-   "mdx_checked_sha256": "fe8360faf2c6adfd71b6a9611324c584e105ab04f17ee4b8d63c690a667ba619"
+   "mdx_checked_sha256": "fe8360faf2c6adfd71b6a9611324c584e105ab04f17ee4b8d63c690a667ba619",
+   "fence_checked_sha256": "fe8360faf2c6adfd71b6a9611324c584e105ab04f17ee4b8d63c690a667ba619"
   },
   "docs/firewall-and-quality-of-service/packet-flow-in-routeros.md": {
    "section": "docs",
@@ -52147,9 +52151,9 @@
    "source_sha256": "c4830b3b9062f4d4e31216118c37460e44f5a3a963261b6826c7ea10f79aea00",
    "source_blocks": "b76efb98b4ed5d60e5d1071150c0e880c950f3cdf752d2db01d58cbcb17a200c2cd3eb9a76cc2a9781d89e18d309d18502e4140c4620b5eec1b3b090eb77f87e557b546e0eafec007933170eada0b56e3696c9426ec9f9ccc64d8feb009016ab1a1557407097eb606c372bea3a4f60a3832002f24b4fffd4f02a3d8f0b88854fd2585e18b56d184d57a059fafde6cc5ebdb337c2240de50db11e51cc526f8cb5b0750fcb75fac24c9e6bd69bf51f39836f2ffe5a2f81711ad23b7d7ae3ec63fab51f002d8a0fc072ee2c5020011be3fc196f0671343f849151719487510b75d86f8b8de2dfb60985dba5e1c2c994b1d0eeabd0ac44dfa7e71f7ea63c4c6e5ab17f48681f80809b0d884e69035f99cb62550c59182a2a4cca75f880e79ee7b64fb9b675cb5fbfafc48ad3bd11b78404f2635cb9efc4c48c633d273c42b5bee39f4bcc349e153bfdef093ecb43dca7401edbb974c640ae45d731d7ff69f82b5eb27b74d060fbda3db7dba21b83e3df8918f4f9a5ad19a50a5557067c3bfb038b5df66a710cb428d5b899824a1275f85cd1dbd701af6b82fb87da613b95eda22e16052e4ad41111d8e1259aece2dea5cb119d03cc49eeb8a0f625957c7651b9a4e17157bae6b8371b9d1535549cb401adf25e8452752d397ab2480bca35b69a8776be1594cd6f6904ea6c8effc4ee84b8ada244b4452487d2a093feb682aaa56077d715aa5feddde4673aee5b42d5d63b3fac87e82b7f64c129e919938adc457de5da0d9b3f8da24a99ea0320167e1d1699aeabbba3d292f8d285043b9a8e69b9ca21755c60c8130a360d2ea5247d0cec6bc6a80eafa36ba2722f8d79c6291e3aca6bf4bafd2528e6104567cbd51f6607a62b0c19102a552b98d1f472cd0682d94c16e55a45b12a57f5",
    "status": "partial",
-   "pendingBlocks": 108,
-   "overlay_sha256": "d8656b6683a97c7fc072ff3b83d86fb082bede9b026f6c64687c5690bcea2c27",
-   "mdx_checked_sha256": "d8656b6683a97c7fc072ff3b83d86fb082bede9b026f6c64687c5690bcea2c27"
+   "pendingBlocks": 3,
+   "overlay_sha256": "adbae0467b98835a5a316c25b5b39b4577b4eb327f02fb3b2fc435340c8debf0",
+   "mdx_checked_sha256": "adbae0467b98835a5a316c25b5b39b4577b4eb327f02fb3b2fc435340c8debf0"
   },
   "docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md": {
    "section": "docs",
@@ -52157,10 +52161,10 @@
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
    "source_sha256": "2d61deaabbd7cce784c873fb094ae47be8706a937d27de44a42304338287c71d",
    "source_blocks": "fabb024d311d341848d6ccd18866fc6a1a5ea638cbd36f32a34e191c706c42709ec525bde39b2a8cd5e3443802170a6452bcbaaa6d07837b5c7635968a97a8585a3db302e3ca35d6914b998ca90c621f771f336f20dd715d268a781e4de171a4bc1d5c0e95068c89cec17e601eb28684afb277b62eae055065ffb924fdb9cff20276dba23e2eca4fe01b01882abf2f533d064417a9f9ae3d732781b79fbdcd2695f2996a6e35c6ce62262a1d0b8e951dcc1b0e4ad20c24ffb0951b9db1732c04681543d8409cce0230d2e3b6b7ee2eea16fc3901e7dbb10d30c252730b2ff7a40ec70d32c8de0fd832ffc79e6e7ed5c19e7e182b1e3faba30e9264c34fced7720d19ab46b4536592944843da9bedf4512c491cda21ee43bb05a35ac37329a1bd27e64403f7415fd250dd2862ce778f8bccfbca652e06924256e94ddc1ba08ec0b8bdeffe4c133b27ee9ecee2975dac5cadbdb337ccfbca6513d6325ac812d0e98f36b9cacd84859a12c47ce53f3355efccfbca6513d6325ac7ec37ca8617360940e6601097f66a900b5b83a04fb1c59fe718211966103291",
-   "status": "partial",
-   "pendingBlocks": 53,
-   "overlay_sha256": "9de3e00b90408c02108329dc42d87e81d8016548fb7997aa08df039abff05c0e",
-   "mdx_checked_sha256": "9de3e00b90408c02108329dc42d87e81d8016548fb7997aa08df039abff05c0e"
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "0f5f9fb3ec771f51e0f7c84844a968bc42000af026594c1494ebc52727843eca",
+   "mdx_checked_sha256": "0f5f9fb3ec771f51e0f7c84844a968bc42000af026594c1494ebc52727843eca"
   },
   "docs/firewall-and-quality-of-service/queues/pcq-example.md": {
    "section": "docs",
@@ -52180,149 +52184,229 @@
    "source_sha256": "0ff83e181938b4d81f608f3da214b1c061306a083b347c4e28da0a7cbd53ec04",
    "source_blocks": "d9316afe0caf01f5d702491d2d00ce023eb1bdc7a8fa12819bf34f44490f24a4254e34cd10aa6bf583eaacb767a6e5d069da58dbc4c9c4b54efbdd280cc32d9532372caad7463bc2b152fe93c0afaaa7c4c9c4b57841ee1e8b4ffa87b23bc1b2",
    "status": "partial",
-   "pendingBlocks": 11,
-   "overlay_sha256": "6db47554ae4a74e528de675cfcf9a56df808c6effa0a997e5e9b746923807094",
-   "mdx_checked_sha256": "6db47554ae4a74e528de675cfcf9a56df808c6effa0a997e5e9b746923807094"
+   "pendingBlocks": 2,
+   "overlay_sha256": "63674ed746d549f2292d500d749102815e0b929a76c092544b4e01f26c5067ea",
+   "mdx_checked_sha256": "63674ed746d549f2292d500d749102815e0b929a76c092544b4e01f26c5067ea"
   },
   "docs/firewall-and-quality-of-service/queues/queue-size.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues/queue-size.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/queue-size.md",
    "source_sha256": "7b3b16978b68b76d3e5d02a01855c73f5dbbaae495cf43cac29260493afeedf1",
-   "source_blocks": "00d33076590ebdd0bfec6a1a568e34729bf34f44de657a61ce1cd3f28fd0955ddb968f12dab0243b12e58f93d28d16d83f25627c0f2813c769d97885dba28478acb9d5ca45d0ebf94538b195dae66dbb866e809af18a102b51d32ea89c83ca36dcc41e903a7bbab092cb6e857e3ddbfd"
+   "source_blocks": "00d33076590ebdd0bfec6a1a568e34729bf34f44de657a61ce1cd3f28fd0955ddb968f12dab0243b12e58f93d28d16d83f25627c0f2813c769d97885dba28478acb9d5ca45d0ebf94538b195dae66dbb866e809af18a102b51d32ea89c83ca36dcc41e903a7bbab092cb6e857e3ddbfd",
+   "status": "partial",
+   "pendingBlocks": 2,
+   "overlay_sha256": "16a4c07d4709583a69c0afc732338e0da431ce753f598b47d921928fbeae8e61",
+   "mdx_checked_sha256": "16a4c07d4709583a69c0afc732338e0da431ce753f598b47d921928fbeae8e61"
   },
   "docs/firewall-and-quality-of-service/queues/queue-tree.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues/queue-tree.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/queue-tree.md",
    "source_sha256": "49427ef2a21681f448d0a0e32e7aab27a830ecf9eb06c226af4146513c69b69b",
-   "source_blocks": "4705554de8829fbfa8e0d0b0032dbcea56fe1a743b08e317aafe55a6fc8e41ffcfedcc8a12e55866dd5f898c16ab51527ada0d0f972e6837b8e1fad69930458c625ff4e0b8dbad517c9cb73b6435490f6dde72ff99496b708bea39e2075286934248d09bc8987be367644e5b3af74adcd6678ff2d73f5cd72eff8f191df288d2ff603bbb"
+   "source_blocks": "4705554de8829fbfa8e0d0b0032dbcea56fe1a743b08e317aafe55a6fc8e41ffcfedcc8a12e55866dd5f898c16ab51527ada0d0f972e6837b8e1fad69930458c625ff4e0b8dbad517c9cb73b6435490f6dde72ff99496b708bea39e2075286934248d09bc8987be367644e5b3af74adcd6678ff2d73f5cd72eff8f191df288d2ff603bbb",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "ce002b6141493f231cacb04bf3d6a14849bc9bc046d84d94d3300ed60057f8a0",
+   "mdx_checked_sha256": "ce002b6141493f231cacb04bf3d6a14849bc9bc046d84d94d3300ed60057f8a0"
   },
   "docs/firewall-and-quality-of-service/queues/queue-types/cake.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues/queue-types/cake.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/queue-types/cake.md",
    "source_sha256": "0556a68f55c3d533eda98f60696dd43516eb01f40d590db8afae954a8a5fb25e",
-   "source_blocks": "5f4298e0f21b82a91550ade813b985c386959918fadbaab8ea8cb447d44de33ac5d70b935bfd4fa3819edc5237e2c3a6de614629710dbf6367371c253d08bad5aff6420c47a4f8236b268709e3e78f9a382ee3e6171b994f2af0f4accfedcc8a15daf5d0dfb2a47e79f63afd01fd93cceb02991b35f7c921e0e23304f00c1adb03cda984f8044df24a4ff4ad9305c1afdaa81f116461021fce0fba821bb49b4b1611e4771b290efa4b1d255f6cb251b6701ec71e2b53983c65ab86fba4fe6f0b4cef516a5903d51ddc4c8b1bfe136026329242911d7d3913e00d51546f8f4e8cab3a01e6dd810cf32ccc60e39803d8afd6c3792e01043715893eb602481cb75457360a83835c4d297dc1387ea54f2cbe2b43b3f239d8da972929151661bb346a78422a5e2e10e81738e10b2e7bd611fa4a466a64acc8ca5acf1682644a81a2a8"
+   "source_blocks": "5f4298e0f21b82a91550ade813b985c386959918fadbaab8ea8cb447d44de33ac5d70b935bfd4fa3819edc5237e2c3a6de614629710dbf6367371c253d08bad5aff6420c47a4f8236b268709e3e78f9a382ee3e6171b994f2af0f4accfedcc8a15daf5d0dfb2a47e79f63afd01fd93cceb02991b35f7c921e0e23304f00c1adb03cda984f8044df24a4ff4ad9305c1afdaa81f116461021fce0fba821bb49b4b1611e4771b290efa4b1d255f6cb251b6701ec71e2b53983c65ab86fba4fe6f0b4cef516a5903d51ddc4c8b1bfe136026329242911d7d3913e00d51546f8f4e8cab3a01e6dd810cf32ccc60e39803d8afd6c3792e01043715893eb602481cb75457360a83835c4d297dc1387ea54f2cbe2b43b3f239d8da972929151661bb346a78422a5e2e10e81738e10b2e7bd611fa4a466a64acc8ca5acf1682644a81a2a8",
+   "status": "partial",
+   "pendingBlocks": 3,
+   "overlay_sha256": "ed8844b64dc8268384d0a6bd07fbbc2e5b9512f4967898ca5ccba0b9c9db9f6f",
+   "mdx_checked_sha256": "ed8844b64dc8268384d0a6bd07fbbc2e5b9512f4967898ca5ccba0b9c9db9f6f"
   },
   "docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel.md",
    "source_sha256": "0ac651ef031d38dd3550d84edf4099e5b8333e017d0cb7bca65993bedf846e79",
-   "source_blocks": "ebb17676507d3f88aa3414c07f22b9cf3d6784522ca1100d715b561d51f1e455fbd5791f7011e24bc00887b4b0af127fc440642aa404c794b0362885171b994fbf54b90bfc8e41ffcfedcc8aa75dc95d114a60910109fa21fcde795d79ed2bbd1aa82ea212f0ae461df288d28c7d903d"
+   "source_blocks": "ebb17676507d3f88aa3414c07f22b9cf3d6784522ca1100d715b561d51f1e455fbd5791f7011e24bc00887b4b0af127fc440642aa404c794b0362885171b994fbf54b90bfc8e41ffcfedcc8aa75dc95d114a60910109fa21fcde795d79ed2bbd1aa82ea212f0ae461df288d28c7d903d",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "2fb44af7f300fcbc973d33a914498927e4c2122fe69cfc89af6a02490b3bf0e6",
+   "mdx_checked_sha256": "2fb44af7f300fcbc973d33a914498927e4c2122fe69cfc89af6a02490b3bf0e6"
   },
   "docs/firewall-and-quality-of-service/queues/queue-types/pcq.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues/queue-types/pcq.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/queue-types/pcq.md",
    "source_sha256": "c30f24b206453bf2e3fe019c63246116e088e5f2626ca0a77c6fce90f461a743",
-   "source_blocks": "f6bb1c5c857e322b66bde996c38fd56a0be9730073f3e4d48a1f01b314cee4d65353f7167011e24baeb8d53d4c7109240d3a04040ee900ae2f85e7901f91963c155583c8912650f5b1f93dc13102ae9400107c16cceb78d58cf168061df288d23a765a3d"
+   "source_blocks": "f6bb1c5c857e322b66bde996c38fd56a0be9730073f3e4d48a1f01b314cee4d65353f7167011e24baeb8d53d4c7109240d3a04040ee900ae2f85e7901f91963c155583c8912650f5b1f93dc13102ae9400107c16cceb78d58cf168061df288d23a765a3d",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "284f192cc80263725c229b9f4893d732fa64a0dafc875de56642b09cdbfd7dd7",
+   "mdx_checked_sha256": "284f192cc80263725c229b9f4893d732fa64a0dafc875de56642b09cdbfd7dd7"
   },
   "docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md",
    "source_sha256": "3dacb40d820732347c631312c6183ced5e5d45b0b6bd68e686fb4f991a8633c7",
-   "source_blocks": "57e866efb7045e3341e197d20a2d7f07e9692cf689cfceab7011e24b11a1f3431aa82ea21a6e050d1a90bbca053124e07a0c9b2c92a732b1f19542e788513e7587912497e22a643d10d05cd4e6d419a7290b5936c112eee088ac935df89a2745e453af8db5a069189312ed3b586df78b1df288d2fa0579bf"
+   "source_blocks": "57e866efb7045e3341e197d20a2d7f07e9692cf689cfceab7011e24b11a1f3431aa82ea21a6e050d1a90bbca053124e07a0c9b2c92a732b1f19542e788513e7587912497e22a643d10d05cd4e6d419a7290b5936c112eee088ac935df89a2745e453af8db5a069189312ed3b586df78b1df288d2fa0579bf",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "a0babccd752c81b9a72e8fed6d1d28314a2f5f923b40c035ab57e301ee49b60d",
+   "mdx_checked_sha256": "a0babccd752c81b9a72e8fed6d1d28314a2f5f923b40c035ab57e301ee49b60d"
   },
   "docs/firewall-and-quality-of-service/queues/queue-types/red.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues/queue-types/red.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/queue-types/red.md",
    "source_sha256": "7f897fe45073d582c9441cdf8166e37db63e4255ac9394d384e30ece37e09199",
-   "source_blocks": "e4d9a45707c071dbb4a65e06381085a09dd7117b21063fa55875960b7011e24b38ab272db0af127f37fe7ff61df288d2f1dc6c50"
+   "source_blocks": "e4d9a45707c071dbb4a65e06381085a09dd7117b21063fa55875960b7011e24b38ab272db0af127f37fe7ff61df288d2f1dc6c50",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "4761c4351f4e8feaf6315fff12cc5f28324f4389d39559d965cbbce0f230bb24",
+   "mdx_checked_sha256": "4761c4351f4e8feaf6315fff12cc5f28324f4389d39559d965cbbce0f230bb24"
   },
   "docs/firewall-and-quality-of-service/queues/queue-types/sfq.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues/queue-types/sfq.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/queue-types/sfq.md",
    "source_sha256": "e13f70deea8f7ea7941d8ab733c4a0877303aed22b7a462b088664b95f4a56e4",
-   "source_blocks": "08e428950d4e04d90fa34fe6c068cec7257a8eff64a6fc72b16045cf7349d610798733bc7011e24bdec09a00b0af127f11b890061df288d2f1dc6c50"
+   "source_blocks": "08e428950d4e04d90fa34fe6c068cec7257a8eff64a6fc72b16045cf7349d610798733bc7011e24bdec09a00b0af127f11b890061df288d2f1dc6c50",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "9bbc72c07de68e5a315a0f70f1adcb48674e60750d423207df557cb1e344d8f2",
+   "mdx_checked_sha256": "9bbc72c07de68e5a315a0f70f1adcb48674e60750d423207df557cb1e344d8f2"
   },
   "docs/firewall-and-quality-of-service/queues/queue-types.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues/queue-types.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/queue-types.md",
    "source_sha256": "d42cbc2ac3a81e25f8f89a707546522d4a63bb3809dffe346ede3774ef6efdef",
-   "source_blocks": "79a02382be5b0a406e309579585157af97398a33a7c751f097af9b2940b673532e1574ac1d1f9ee8050b9ad57011e24b9cab4659e1f2b8019c73da040e88264c09df52cbe582b2a9f4d788afcb6c6932a30106ae158b20711fabb4c914e3077d"
+   "source_blocks": "79a02382be5b0a406e309579585157af97398a33a7c751f097af9b2940b673532e1574ac1d1f9ee8050b9ad57011e24b9cab4659e1f2b8019c73da040e88264c09df52cbe582b2a9f4d788afcb6c6932a30106ae158b20711fabb4c914e3077d",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "c81ac60f538d5e7bf04abbfd3a50f22ef1c353f960fc50bc4cfe13dd891ca592",
+   "mdx_checked_sha256": "c81ac60f538d5e7bf04abbfd3a50f22ef1c353f960fc50bc4cfe13dd891ca592"
   },
   "docs/firewall-and-quality-of-service/queues/simple-queue.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues/simple-queue.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues/simple-queue.md",
    "source_sha256": "a985cabf63e4e9526e0ab110d3929aa8bbbb37d33fdd05a1e4c53266f3d1b7b3",
-   "source_blocks": "0d19bbe76341e254d9d9ec576ec143a972faf2d74dcdacd4655fd9a861d06f318ecc14e32cb87a54d9d0a59d964a4436e65375dc0c9d3964d13c562ebaeaf8a32562f9735e12450608c08229f4e612e0b0af127f9c7498cf51600c8a272e619dbe34a1a3e1ee90e10320c1555d0503704d1e35b2bc18fd01f4cf97e2b7fc19dea95e903f5c0c71f3490c848a4359c3ce8bea39e20778ecc7d82310fa223a350a4a75f71a251a675fe68bb29fa98b000148f0e8ea8d92136260c05183fb6dc117d06a176bede2518bca10fd4700e4c7f3d6678ff25fc96923dd2d82161df288d2e484941e"
+   "source_blocks": "0d19bbe76341e254d9d9ec576ec143a972faf2d74dcdacd4655fd9a861d06f318ecc14e32cb87a54d9d0a59d964a4436e65375dc0c9d3964d13c562ebaeaf8a32562f9735e12450608c08229f4e612e0b0af127f9c7498cf51600c8a272e619dbe34a1a3e1ee90e10320c1555d0503704d1e35b2bc18fd01f4cf97e2b7fc19dea95e903f5c0c71f3490c848a4359c3ce8bea39e20778ecc7d82310fa223a350a4a75f71a251a675fe68bb29fa98b000148f0e8ea8d92136260c05183fb6dc117d06a176bede2518bca10fd4700e4c7f3d6678ff25fc96923dd2d82161df288d2e484941e",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "9988f0158cb23ae16354dd978c72b7873e0e395a470761f67621b58846cb4964",
+   "mdx_checked_sha256": "9988f0158cb23ae16354dd978c72b7873e0e395a470761f67621b58846cb4964"
   },
   "docs/firewall-and-quality-of-service/queues.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/queues.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/queues.md",
    "source_sha256": "64ab746778065732e71ea0760002a5b2916dbf87cd9c37d12dbacf6a2c231a12",
-   "source_blocks": "597fd05414e3077d7337f3d05212cb09c60e15c98cff86927b5717987eb8751aae29257027c860163dcbed58b26b2494166b83957b4654e289cfa61016057d3fab09daa5452c5834044a32d226eebb9b1819d9f20a78a466dd2d82160fcdf6d2f824180ec9761257d419e11f4f578ebb917ac4cb60f4ba4bd93691f3b98506394136ae1e063908d48e3797ba9e17874b95cc213538020073"
+   "source_blocks": "597fd05414e3077d7337f3d05212cb09c60e15c98cff86927b5717987eb8751aae29257027c860163dcbed58b26b2494166b83957b4654e289cfa61016057d3fab09daa5452c5834044a32d226eebb9b1819d9f20a78a466dd2d82160fcdf6d2f824180ec9761257d419e11f4f578ebb917ac4cb60f4ba4bd93691f3b98506394136ae1e063908d48e3797ba9e17874b95cc213538020073",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "194cada0d5e81beeff98e6f4eb3a57a017a4e661eba8272e69356c1395560e7b",
+   "mdx_checked_sha256": "194cada0d5e81beeff98e6f4eb3a57a017a4e661eba8272e69356c1395560e7b"
   },
   "docs/firewall-and-quality-of-service/upnp.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/upnp.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/upnp.md",
    "source_sha256": "1ad8f7b15f792b2ad2750f2e0e75497d447083bcbe17fa3f814dbef8db96980a",
-   "source_blocks": "eef57f3b8bc4e8e887de1d8b6e52ffe21c4b06296275f43332e172a73e3842cea617a86a314fb2696793052f1614d3a818bd742dfb63dc64eb0f5607a8c88f67d0e637589b08975c57cffce8c62abda0891372f9ffac0b75ac4e5dff"
+   "source_blocks": "eef57f3b8bc4e8e887de1d8b6e52ffe21c4b06296275f43332e172a73e3842cea617a86a314fb2696793052f1614d3a818bd742dfb63dc64eb0f5607a8c88f67d0e637589b08975c57cffce8c62abda0891372f9ffac0b75ac4e5dff",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "9e241eb8100b92f079d0c215d89b151445c69baeee2a697ec215d8ff0af1507f",
+   "mdx_checked_sha256": "9e241eb8100b92f079d0c215d89b151445c69baeee2a697ec215d8ff0af1507f"
   },
   "docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/user-guides/bruteforce-prevention.md",
    "source_sha256": "371e3009bd9c86b7dad9c951d6ee3ac9210c6b1e37a356ef391ccfa001b052e0",
-   "source_blocks": "b27fa60ef97605b40050f3073e81a048d529d06882c9d10338289e1636ed3d10eb1a2adb1cacab9bda2f920a0826b29151468636ac7cd5d9784f52bb825c700a1d54483b551a9c86e2dc4b532b86a67cc87b5a59b90d21559b989fee423dbf4256c1f5ea450713821201be4a31d4631075e393afe9b9713d2952e8d91fabb4c926d611d8a1c58af2"
+   "source_blocks": "b27fa60ef97605b40050f3073e81a048d529d06882c9d10338289e1636ed3d10eb1a2adb1cacab9bda2f920a0826b29151468636ac7cd5d9784f52bb825c700a1d54483b551a9c86e2dc4b532b86a67cc87b5a59b90d21559b989fee423dbf4256c1f5ea450713821201be4a31d4631075e393afe9b9713d2952e8d91fabb4c926d611d8a1c58af2",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "dade00da28b363d60d2f3a29c7fc34920783d117bf8a822f0a5bf684dd52be31",
+   "mdx_checked_sha256": "dade00da28b363d60d2f3a29c7fc34920783d117bf8a822f0a5bf684dd52be31"
   },
   "docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
    "source_sha256": "076e587c14e366da1110b5ec8f04bcf8e046e1ed90879e0a2a6a66a6e25ec9a4",
-   "source_blocks": "1a2fe1939db78705f0994b5b4df2a6bacbcbda040888a03ac1eee709daf64a5dcda07c77d1d3d0d3e9d8967639e4b2b1dac8bfea19442f6c2031ee215790a2bc5b9d2c09c036b6cd87788c7bfa9c4e2eb4fe8abfdbc43c88523e7fb8c94908f42b0493fef2504da2f012a070ae074878b05d62aed9301893bc5e5d3cb389085542bf6ec2f0703081eb70c3ef6d6f4e6a74a8921ae191f4d5e3aad982d738b4f886950fad0231e754163cbbbfca3a27fafbf264cfdda78fd4447038a369fd184c0d7c2f5d2e1477a0b4b1ba59b833069b9179d90f2033c8ad36c0131c80c7d8aaa615d73c88050547e303e151236d67a218b93d42d540befc989658408a4c120c02c95d6411733b35aaa253c612c0a912193800b2af731f8699966faf20a6562430d299c9"
+   "source_blocks": "1a2fe1939db78705f0994b5b4df2a6bacbcbda040888a03ac1eee709daf64a5dcda07c77d1d3d0d3e9d8967639e4b2b1dac8bfea19442f6c2031ee215790a2bc5b9d2c09c036b6cd87788c7bfa9c4e2eb4fe8abfdbc43c88523e7fb8c94908f42b0493fef2504da2f012a070ae074878b05d62aed9301893bc5e5d3cb389085542bf6ec2f0703081eb70c3ef6d6f4e6a74a8921ae191f4d5e3aad982d738b4f886950fad0231e754163cbbbfca3a27fafbf264cfdda78fd4447038a369fd184c0d7c2f5d2e1477a0b4b1ba59b833069b9179d90f2033c8ad36c0131c80c7d8aaa615d73c88050547e303e151236d67a218b93d42d540befc989658408a4c120c02c95d6411733b35aaa253c612c0a912193800b2af731f8699966faf20a6562430d299c9",
+   "status": "partial",
+   "pendingBlocks": 29,
+   "overlay_sha256": "0a57ebf35845a80c978c96694ee85b30034a52476d476a284eb82ea8f56d0125",
+   "mdx_checked_sha256": "0a57ebf35845a80c978c96694ee85b30034a52476d476a284eb82ea8f56d0125"
   },
   "docs/firewall-and-quality-of-service/user-guides/connection-rate.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/user-guides/connection-rate.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/user-guides/connection-rate.md",
    "source_sha256": "023cad7469981e476d7fd5953765d106537478b6f33de61ed30d2547ff491e4c",
-   "source_blocks": "c98bacb05ae43861af4b2265be10ec1a85f31876ad2112382093409fe081cf4e70d56671580cd7eaf1714551172802a1e8b874202b91d12378e6c32d7af95a987566660a6a532aadf135828d687b9a77c7eb937539637a20bf4292455cd86bafdd700cf214f1d3e517f5f60146b45850d9ffc1b1a71a63d00d96e8fb"
+   "source_blocks": "c98bacb05ae43861af4b2265be10ec1a85f31876ad2112382093409fe081cf4e70d56671580cd7eaf1714551172802a1e8b874202b91d12378e6c32d7af95a987566660a6a532aadf135828d687b9a77c7eb937539637a20bf4292455cd86bafdd700cf214f1d3e517f5f60146b45850d9ffc1b1a71a63d00d96e8fb",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "1b13d5338cd95d3b3f845b83bdff2b24686290d84d4cd6cb964af3252a621922",
+   "mdx_checked_sha256": "1b13d5338cd95d3b3f845b83bdff2b24686290d84d4cd6cb964af3252a621922"
   },
   "docs/firewall-and-quality-of-service/user-guides/ddos-protection.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/user-guides/ddos-protection.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/user-guides/ddos-protection.md",
    "source_sha256": "130bb8da8478a3f8a258c4274ac00d5bb903a6006eb22b6eaf6797b8f1d31ce6",
-   "source_blocks": "a2c0bb52b8f32043c827567d31e855808719ad9629335ca07aaca7f72f9afb0fd490591f22d0eb6aa630f6bc7464ca8731ded0e2596b33cf666ef8352f19dc43f3cff59ba5846a054051fc733173ab05a93382dd3296b2ff17323dd378b660d4b9ffe5c191da8eb287b6512f28a556479f78dbab1fabb4c9b24f1eadd2e6ee64"
+   "source_blocks": "a2c0bb52b8f32043c827567d31e855808719ad9629335ca07aaca7f72f9afb0fd490591f22d0eb6aa630f6bc7464ca8731ded0e2596b33cf666ef8352f19dc43f3cff59ba5846a054051fc733173ab05a93382dd3296b2ff17323dd378b660d4b9ffe5c191da8eb287b6512f28a556479f78dbab1fabb4c9b24f1eadd2e6ee64",
+   "status": "partial",
+   "pendingBlocks": 1,
+   "overlay_sha256": "039b407f47996023fae8f1635cbed366c45ffee6b2b159f936b1225fb4ff10d3",
+   "mdx_checked_sha256": "039b407f47996023fae8f1635cbed366c45ffee6b2b159f936b1225fb4ff10d3"
   },
   "docs/firewall-and-quality-of-service/user-guides/port-knocking.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/user-guides/port-knocking.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/user-guides/port-knocking.md",
    "source_sha256": "ff2e93233ccecb69105aaf303e69974417ba63fe91f1e1bd2093a912b7723d02",
-   "source_blocks": "e6532acc73aaec42975ba5e4a9e910c7c50e502659c20ef40826b291cbb8d5d79c1f403d119557168203241d37f720a87bc0f0f9a5060127f0b5463aa47bab89b5afc16e5ce40788968585b0d882b8934f99498c4c1eace9ef4b4dd04b904624b13d4aa350568e5e09d48cd20c712631b43977cd9c6036444fb8d1428a41776d1fabb4c9dc2ca5c69334d675"
+   "source_blocks": "e6532acc73aaec42975ba5e4a9e910c7c50e502659c20ef40826b291cbb8d5d79c1f403d119557168203241d37f720a87bc0f0f9a5060127f0b5463aa47bab89b5afc16e5ce40788968585b0d882b8934f99498c4c1eace9ef4b4dd04b904624b13d4aa350568e5e09d48cd20c712631b43977cd9c6036444fb8d1428a41776d1fabb4c9dc2ca5c69334d675",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "60bc05a4f4dab1af6f546ae643663c9073e0ee30bb52e90228a05b5d9b15bbe7",
+   "mdx_checked_sha256": "60bc05a4f4dab1af6f546ae643663c9073e0ee30bb52e90228a05b5d9b15bbe7"
   },
   "docs/firewall-and-quality-of-service/user-guides.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service/user-guides.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service/user-guides.md",
    "source_sha256": "879e5e57f6f8f679d59590c82024cec703114a3066bb0d919452ea694bcc86dc",
-   "source_blocks": "e69f3a9914e3077d"
+   "source_blocks": "e69f3a9914e3077d",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "c37e1e55db6206e2665d05293ff410620979ab3667d6dc4e172cc5b6bf64f25a",
+   "mdx_checked_sha256": "c37e1e55db6206e2665d05293ff410620979ab3667d6dc4e172cc5b6bf64f25a"
   },
   "docs/firewall-and-quality-of-service.md": {
    "section": "docs",
    "source": "docs/firewall-and-quality-of-service.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/firewall-and-quality-of-service.md",
    "source_sha256": "1c5743ad38fbed6bb7b54522e4208125e97c1cf76b642c7948d90dc6515f8445",
-   "source_blocks": "39cd9fb114e3077d"
+   "source_blocks": "39cd9fb114e3077d",
+   "status": "full",
+   "pendingBlocks": 0,
+   "overlay_sha256": "49ea64e0bdfbbf4b22ddc89db26d4e58b3fd6e3a4dadca7a7d3de66bba17324a",
+   "mdx_checked_sha256": "49ea64e0bdfbbf4b22ddc89db26d4e58b3fd6e3a4dadca7a7d3de66bba17324a"
   },
   "docs/getting-started/configuration-management/backup.md": {
    "section": "docs",
    "source": "docs/getting-started/configuration-management/backup.md",
    "overlay": "i18n/zh-Hans/docusaurus-plugin-content-docs/current/getting-started/configuration-management/backup.md",
    "source_sha256": "86a9c94082049b8f4cd7df5bad22c4035962b64a7ab4a55d272359fabda5c98b",
-   "source_blocks": "24355125a29eb7555310d0f63eac50e1b7401eddefdc9bdc158894cfb0013a64fb1038d4375b4559dfe1efbc9fcdbf67be5a03c8592e9a0cd277480cfeabb58ef0236d8c38730bbea9e36e60909636bdb0c862be4ba1b73a4244c620a7f6b3978f1f585cb8bdb604"
+   "source_blocks": "24355125a29eb7555310d0f63eac50e1b7401eddefdc9bdc158894cfb0013a64fb1038d4375b4559dfe1efbc9fcdbf67be5a03c8592e9a0cd277480cfeabb58ef0236d8c38730bbea9e36e60909636bdb0c862be4ba1b73a4244c620a7f6b3978f1f585cb8bdb604",
+   "status": "partial",
+   "pendingBlocks": 18,
+   "overlay_sha256": "36ac0877f71d8a049504fd6b8dbf0e4d483bb783d18e13a86c6ff6b957fbf7d6",
+   "mdx_checked_sha256": "36ac0877f71d8a049504fd6b8dbf0e4d483bb783d18e13a86c6ff6b957fbf7d6"
   },
   "docs/getting-started/configuration-management/default-configuration-passwords.md": {
    "section": "docs",
@@ -58149,5 +58233,5 @@
    "source_blocks": "0de17bbcd39dbf61cb3f91d52c6766fce2ff75aef8c95076c2da5e4338f80dc92523263fb781ef555cbc9b8c722c4d4ca65be6c03e536b98b1caa9bdda3bf031707344600ae44ecdfbb50b65dbb81d7fcf5b70cdb5544b251ab120d2"
   }
  },
- "generated_at": "2026-12-19T05:12:46+00:00"
+ "generated_at": "2026-12-19T05:42:39+00:00"
 }

@@ -337,6 +337,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "PCQ",
+   "original": "PCQ",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "PFIFO,BFIFO",
    "original": "PFIFO,BFIFO",
    "reason": "model-kept-proper-noun"
@@ -412,6 +417,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "RED",
+   "original": "RED",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "REST API",
    "original": "REST API",
    "reason": "model-kept-proper-noun"
@@ -449,6 +459,11 @@
   {
    "key": "Rsync",
    "original": "Rsync",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "SFQ",
+   "original": "SFQ",
    "reason": "model-kept-proper-noun"
   },
   {

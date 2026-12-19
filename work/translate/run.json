@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T04:45:59.358Z",
- "finished_at": "2026-12-19T05:14:23.515Z",
+ "started_at": "2026-12-19T05:16:56.271Z",
+ "finished_at": "2026-12-19T05:43:41.851Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 472,
- "translated_blocks": 251,
- "translated_titles": 6,
+ "translated": 811,
+ "translated_blocks": 377,
+ "translated_titles": 20,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 251,
- "tm_reused": 221,
- "pages": 17,
+ "llm_translated": 377,
+ "tm_reused": 434,
+ "pages": 28,
  "block_errors": [
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
@@ -47,9 +47,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3951,
+  "unchanged": 3959,
   "baselined": 0,
-  "created": 860,
+  "created": 852,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -160,18 +160,18 @@
   ]
  },
  "pending": {
-  "blocks": 24403,
-  "titles": 620,
+  "blocks": 23788,
+  "titles": 602,
   "labels": 2,
-  "descriptions": 293,
-  "pages": 725,
-  "units": 25318,
+  "descriptions": 272,
+  "pages": 704,
+  "units": 24664,
   "bySection": {
    "docs": {
-    "blocks": 10832,
-    "titles": 216,
+    "blocks": 10217,
+    "titles": 198,
     "sidebar_labels": 0,
-    "descriptions": 291
+    "descriptions": 270
    },
    "docs-7.25": {
     "blocks": 99,
@@ -229,176 +229,8 @@
    },
    {
     "section": "docs",
-    "path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
-    "blocks": 105,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-    "blocks": 53,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-burst.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-size.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-tree.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/cake.md",
-    "blocks": 66,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/codel-fq-codel.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/pcq.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/red.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/sfq.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/simple-queue.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/upnp.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides/bruteforce-prevention.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
-    "blocks": 49,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides/connection-rate.md",
     "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides/ddos-protection.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides/port-knocking.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service.md",
-    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -406,7 +238,7 @@
    {
     "section": "docs",
     "path": "getting-started/configuration-management/backup.md",
-    "blocks": 22,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -6016,9 +5848,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 136480,
-  "completion": 56613,
-  "calls": 96
+  "prompt": 230984,
+  "completion": 90855,
+  "calls": 170
  },
  "model": "deepseek-v4.1-flash",
  "error": null

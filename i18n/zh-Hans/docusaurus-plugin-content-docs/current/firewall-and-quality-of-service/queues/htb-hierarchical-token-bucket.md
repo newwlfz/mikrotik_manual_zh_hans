@@ -2,14 +2,14 @@
 sidebar_key: "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket"
 sidebar_position: 3
 title: "HTB (Hierarchical Token Bucket)"
-description: 'HTB (Hierarchical Token Bucket) is a queuing discipline in RouterOS for rate limiting and burst handling, using a token bucket algorithm to manage data rates with configurable capacity and limits.'
+description: "HTB (Hierarchical Token Bucket) 是 RouterOS 中的一种排队规则，用于限速和突发处理，通过令牌桶算法管理数据速率，并支持可配置的容量和上限。"
 tags:
   - 'htb'
   - 'queues'
   - 'bandwidth-control'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
+translated_at: "2026-12-19T05:16:55.444Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -90,27 +90,27 @@ add name=upload parent=ether1 packet-mark=pc1_traffic max-limit=10M
 
 ### 大型队列桶 {#large-queue-bucket}
 
-Set the bucket size of both queues to its maximal value:
+将两个队列的桶大小都设置为最大值：
 
 ```ros
 /queue/tree
 set download,upload bucket-size=10
 ```
 
-In this case `bucket-size=10`, so the bucket capacity is 10 x 10M = 100M.
+在这种情况下，`bucket-size=10`，因此桶容量为 10 x 10M = 100M。
 
-If the bucket is full, the next 100 Mb of traffic passes through the queue at an unrestricted speed, in addition to the 10 Mbit/s of new tokens. So you can have:
+如果桶已满，则接下来的 100 Mb 流量将以不受限制的速度通过队列，此外还有 10 Mbit/s 的新令牌。因此可能出现：
 
-- 20 Mbit/s transfer speed for 10 s.
-- 30 Mbit/s transfer speed for 5 s.
-- 60 Mbit/s transfer burst for 2 s.
-- 1 Gbit/s transfer burst for approximately 100 ms.
+- 以 20 Mbit/s 的传输速度持续 10 s。
+- 以 30 Mbit/s 的传输速度持续 5 s。
+- 以 60 Mbit/s 的传输突发持续 2 s。
+- 以 1 Gbit/s 的传输突发持续约 100 ms。
 
-When the bucket is empty, the rate of the queue returns to 10 Mbit/s.
+当桶为空时，队列的速率会恢复到 10 Mbit/s。
 
-The bucket permits a type of burstiness of the traffic that passes through the queue. The behavior is similar to the [burst](/docs/firewall-and-quality-of-service/queues/queue-burst) feature, but it has no upper limit of the burst rate. A queue structure adds this limit.
+桶允许通过该队列的流量具有一定的突发性。其行为类似于 [burst](/docs/firewall-and-quality-of-service/queues/queue-burst) 功能，但突发速率没有上限。队列结构会施加此上限。
 
-### Large child queue bucket, small parent queue bucket
+### 子队列桶较大、父队列桶较小 {#large-child-queue-bucket-small-parent-queue-bucket}
 
 ```ros
 /queue/tree
@@ -123,84 +123,84 @@ add name=upload parent=upload_parent packet-mark=pc1_traffic \
     max-limit=10M bucket-size=10
 ```
 
-In this case:
+在这种情况下：
 
-- parent queue `bucket-size=0.1`, bucket capacity is 0.1 x 20M = 2M
-- child queue `bucket-size=10`, bucket capacity is 10 x 10M = 100M
+- 父队列 `bucket-size=0.1`，桶容量为 0.1 x 20M = 2M
+- 子队列 `bucket-size=10`，桶容量为 10 x 10M = 100M
 
-The parent runs out of tokens much faster than the child queue. The child queue borrows tokens from the parent queue, so the whole system is restricted to the token rate of the parent queue, in this case to `max-limit=20M`. This rate is sustained until the child queue runs out of tokens. Then the child queue is restricted to its own token rate of 10 Mbit/s.
+父队列的令牌耗尽速度远快于子队列。子队列向父队列借用令牌，因此整个系统受限于父队列的令牌速率，在本例中为 `max-limit=20M`。该速率会一直维持到子队列的令牌耗尽，随后子队列受限于其自身 10 Mbit/s 的令牌速率。
 
-In this way, the queue allows a burst at 20 Mbit/s for up to 10 seconds.
+这样，该队列允许以 20 Mbit/s 的速率突发，最长可持续 10 秒。
 
-## Queue structure
+## 队列结构 {#queue-structure}
 
-There are three basic steps to create an HTB structure:
+创建 HTB 结构有三个基本步骤：
 
-- **Match and mark traffic** – classify traffic for further use. It consists of one or more matching parameters to select packets for the specific class.
-- **Create rules (policy) to mark traffic** – put specific traffic classes into specific queues and define the actions that are taken for each class.
-- **Attach a policy for a specific interface(-s)** – append the policy to all traffic (`parent=global`), to a specific interface, or to a specific parent queue.
+- **匹配并标记流量** — 对流量进行分类以备后续使用。它由一个或多个匹配参数组成，用于为特定类别选择数据包。
+- **创建规则（策略）以标记流量** — 将特定流量类别放入特定队列，并定义对每个类别执行的操作。
+- **为特定接口附加策略** — 将策略附加到所有流量（`parent=global`）、特定接口或特定父队列。
 
-HTB allows the creation of a hierarchical queue structure and determines relations between queues, like "parent-child" or "child-child".
+HTB 允许创建分层队列结构，并确定队列之间的关系，例如“父-子”或“子-子”。
 
-As soon as a queue has at least one child, it becomes an **inner** queue. All queues without children are **leaf** queues. Leaf queues make actual traffic consumption, inner queues are responsible only for traffic distribution. All leaf queues are treated on an equal basis.
+一个队列只要至少有一个子队列，就会成为**内部**队列。所有没有子队列的队列都是**叶子**队列。叶子队列负责实际的流量消耗，内部队列只负责流量分配。所有叶子队列都按同等方式处理。
 
-In RouterOS, the `parent` property assigns a queue as a child to another queue.
+在 RouterOS 中，`parent` 属性用于将某个队列指定为另一个队列的子队列。
 
-### Dual limitation
+### 双重限制 {#dual-limitation}
 
-Each queue in HTB has two rate limits:
+HTB 中的每个队列都有两个速率限制：
 
-- **CIR** (Committed Information Rate) – `limit-at` in RouterOS. The worst case scenario: the flow gets this amount of traffic no matter what (assuming the interface can actually send so much data).
-- **MIR** (Maximal Information Rate) – `max-limit` in RouterOS. The best case scenario: a rate that the flow can get up to if the parent of its queue has spare bandwidth.
+- **CIR**（Committed Information Rate，承诺信息速率）– RouterOS 中的 `limit-at`。最坏情况：无论何种情况，该流都能获得这么多流量（假定接口确实能发送这么多数据）。
+- **MIR**（Maximal Information Rate，最大信息速率）– RouterOS 中的 `max-limit`。最好情况：如果该队列的父队列有空闲带宽，该流可达到的速率。
 
-In other words, at first the `limit-at` (CIR) of all queues is satisfied. Only then child queues try to borrow the necessary data rate from their parents in order to reach their `max-limit` (MIR).
+换句话说，首先满足所有队列的 `limit-at`（CIR）。只有在这之后，子队列才会尝试从父队列借用所需的数据速率，以达到其 `max-limit`（MIR）。
 
 :::warning
-CIR is assigned to the corresponding queue no matter what, even if the `max-limit` of the parent is exceeded. Example 4 on this page shows it.
+无论何种情况，CIR 都会分配给对应的队列，即使超出了父队列的 `max-limit` 也是如此。本页的示例 4 演示了这一点。
 :::
 
-That is why, to ensure the designed usage of the dual limitation feature, keep to these rules:
+因此，为确保双限制特性的设计用途，请遵循以下规则：
 
-- The sum of the committed rates of all children is less than or equal to the amount of traffic that is available to the parent.
+- 所有子队列的承诺速率之和小于或等于父队列可用的流量。
 
   CIR(parent) ≥ CIR(child1) + ... + CIR(childN)
 
-  If the parent is the main parent, CIR(parent) = MIR(parent).
+  如果父队列是主父队列，则 CIR(parent) = MIR(parent)。
 
-- The maximal rate of any child is less than or equal to the maximal rate of the parent.
+- 任一子队列的最大速率小于或等于父队列的最大速率。
 
   MIR(parent) ≥ MIR(child1) & MIR(parent) ≥ MIR(child2) & ... & MIR(parent) ≥ MIR(childN)
 
 ### Priority
 
-The `limit-at` (CIR) of all queues is given out no matter what.
+无论何种情况，所有队列的 `limit-at`（CIR）都会分配。
 
-Priority is responsible for the distribution of the remaining traffic of the parent queue to child queues, so that they are able to reach `max-limit`.
+Priority 负责将父队列的剩余流量分配给子队列，使子队列能够达到 `max-limit`。
 
-The queue with higher priority reaches its `max-limit` before the queue with lower priority. 8 is the lowest priority, and 1 is the highest.
+优先级较高的队列先于优先级较低的队列达到其 `max-limit`。8 为最低优先级，1 为最高优先级。
 
-Priority only works:
+Priority 仅在以下情况下生效：
 
-- For leaf queues. Priority in an inner queue has no meaning.
-- If `max-limit` is specified (not 0).
+- 对于叶子队列。内部队列中的 Priority 没有意义。
+- 已指定 `max-limit`（不为 0）。
 
-## Examples
+## 示例 {#examples}
 
-The examples in this section use one HTB structure and change the options of its queues. They show how HTB distributes the rate in each case.
+本节中的示例使用一个 HTB 结构，并通过更改其队列的选项来展示 HTB 在各种情况下如何分配速率。
 
-### Structure
+### 结构 {#structure}
 
-The HTB structure consists of five queues:
+该 HTB 结构由五个队列组成：
 
-- **Queue01** inner queue with two children - **Queue02** and **Queue03**
-- **Queue02** inner queue with two children - **Queue04** and **Queue05**
-- **Queue03** leaf queue
-- **Queue04** leaf queue
-- **Queue05** leaf queue
+- **Queue01** 内部队列，包含两个子队列：**Queue02** 和 **Queue03**
+- **Queue02** 内部队列，包含两个子队列：**Queue04** 和 **Queue05**
+- **Queue03** 叶子队列
+- **Queue04** 叶子队列
+- **Queue05** 叶子队列
 
-**Queue03**, **Queue04** and **Queue05** are clients that require 10 Mbit/s all the time. The link behind the outgoing interface is able to handle 10 Mbit/s of traffic.
+**Queue03**、**Queue04** 和 **Queue05** 是需要始终获得 10 Mbit/s 的客户端。出接口后面的链路能够处理 10 Mbit/s 的流量。
 
-Remove the mangle rules and the queues of the bucket size examples before you add this structure. The mangle rules mark the packets of the three clients, and the queues are attached to the outgoing interface `ether1`:
+添加此结构前，请删除 mangle 规则以及桶大小示例中的队列。Mangle 规则标记这三个客户端的数据包，队列则附加到出接口 `ether1`：
 
 ```ros
 /ip/firewall/mangle
@@ -221,9 +221,9 @@ add name=Queue05 parent=Queue02 packet-mark=client5 \
     limit-at=2M max-limit=10M priority=5
 ```
 
-These commands create the queues of Example 1. Each next example changes the queues of the previous one.
+这些命令创建示例 1 的队列。后续每个示例都会修改前一个示例的队列。
 
-### Example 1: Usual case
+### 示例 1：常规情况 {#example-1-usual-case}
 
 ```mermaid
 graph TD
@@ -241,13 +241,13 @@ graph TD
 
 Result:
 
-- **Queue03** receives 6 Mbit/s.
-- **Queue04** receives 2 Mbit/s.
-- **Queue05** receives 2 Mbit/s.
+- **Queue03** 获得 6 Mbit/s。
+- **Queue04** 获得 2 Mbit/s。
+- **Queue05** 获得 2 Mbit/s。
 
-By satisfying all `limit-at` values, the main queue has no throughput left to distribute.
+满足所有 `limit-at` 值后，主队列没有剩余吞吐量可供分配。
 
-The `rate` of each queue, in bits per second, shows the distribution while the three clients send:
+每个队列的 `rate`（单位为比特每秒）显示了三个客户端发送时的分配情况：
 
 ```ros
 [admin@MikroTik] > /queue/tree/print stats proplist=name,rate
@@ -262,7 +262,7 @@ The `rate` of each queue, in bits per second, shows the distribution while the t
 4  name="Queue05" rate=1999520
 ```
 
-### Example 2: Usual case with max-limit
+### 示例 2：带 max-limit 的常见情况 {#example-2-usual-case-with-max-limit}
 
 ```mermaid
 graph TD
@@ -286,13 +286,13 @@ set Queue04 priority=1
 
 Result:
 
-- **Queue03** receives 2 Mbit/s.
-- **Queue04** receives 6 Mbit/s.
-- **Queue05** receives 2 Mbit/s.
+- **Queue03** 获得 2 Mbit/s。
+- **Queue04** 获得 6 Mbit/s。
+- **Queue05** 获得 2 Mbit/s。
 
-After satisfying all `limit-at` values, HTB gives the remaining throughput to the queue with the highest priority.
+满足所有 `limit-at` 值后，HTB 将剩余吞吐量分配给优先级最高的队列。
 
-### Example 3: Inner queue limit-at
+### 示例 3：内部队列 limit-at {#example-3-inner-queue-limit-at}
 
 ```mermaid
 graph TD
@@ -317,13 +317,13 @@ set Queue04 priority=3
 
 Result:
 
-- **Queue03** receives 2 Mbit/s.
-- **Queue04** receives 6 Mbit/s.
-- **Queue05** receives 2 Mbit/s.
+- **Queue03** 获得 2 Mbit/s。
+- **Queue04** 获得 6 Mbit/s。
+- **Queue05** 获得 2 Mbit/s。
 
-After satisfying all `limit-at` values, HTB gives throughput to the queue with the highest priority. But in this case, the inner queue **Queue02** has `limit-at` specified. By doing so, it reserves 8 Mbit/s of throughput for the queues **Queue04** and **Queue05**. Of these two, **Queue04** has the highest priority, which is why it gets the additional throughput.
+在满足所有 `limit-at` 值之后，HTB 会将吞吐量分配给优先级最高的队列。但在这种情况下，内部队列 **Queue02** 指定了 `limit-at`。这样一来，它为队列 **Queue04** 和 **Queue05** 预留了 8 Mbit/s 的吞吐量。在这两个队列中，**Queue04** 的优先级最高，因此它获得了额外的吞吐量。
 
-### Example 4: Leaf queue limit-at
+### 示例 4：叶子队列 limit-at {#example-4-leaf-queue-limit-at}
 
 ```mermaid
 graph TD
@@ -346,10 +346,10 @@ set Queue03 limit-at=6M
 set Queue05 limit-at=12M max-limit=15M
 ```
 
-Result, as the clients get it through the 10 Mbit/s link:
+结果，客户端通过 10 Mbit/s 链路获得如下吞吐量：
 
-- **Queue03** receives ~3 Mbit/s.
-- **Queue04** receives ~1 Mbit/s.
-- **Queue05** receives ~6 Mbit/s.
+- **Queue03** 获得约 3 Mbit/s。
+- **Queue04** 获得约 1 Mbit/s。
+- **Queue05** 获得约 6 Mbit/s。
 
-To satisfy all `limit-at` values, HTB is forced to allocate 20 Mbit/s: 6 Mbit/s to **Queue03**, 2 Mbit/s to **Queue04**, and 12 Mbit/s to **Queue05**. The queue statistics show these rates, and a rate of 20 Mbit/s for **Queue01**, although its `max-limit` is 10 Mbit/s. The link behind the output interface is able to handle only 10 Mbit/s, so half of this traffic is lost after the queues. As the output interface queue is usually FIFO, the throughput allocation keeps the ratio 6:2:12, or 3:1:6.
+为满足所有 `limit-at` 值，HTB 被迫分配 20 Mbit/s：6 Mbit/s 给 **Queue03**，2 Mbit/s 给 **Queue04**，12 Mbit/s 给 **Queue05**。队列统计信息显示了这些速率，以及 **Queue01** 的 20 Mbit/s 速率，尽管其 `max-limit` 为 10 Mbit/s。输出接口后面的链路只能处理 10 Mbit/s，因此其中一半流量在经过队列后丢失。由于输出接口队列通常为 FIFO，吞吐量分配保持 6:2:12 或 3:1:6 的比例。

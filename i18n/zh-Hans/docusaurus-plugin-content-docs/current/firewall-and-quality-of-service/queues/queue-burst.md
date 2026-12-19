@@ -1,18 +1,19 @@
 ---
 sidebar_key: "firewall-and-quality-of-service/queues/queue-burst"
 sidebar_position: 5
-title: "Queue Burst"
-description: 'Queue Burst feature allows temporary bandwidth bursts beyond configured limits when average traffic stays below a threshold, using burst-limit and burst-time parameters to control the burst duration and size.'
+title: "队列突发"
+description: "当平均流量低于阈值时，Queue Burst 功能允许临时突发超过配置限制的带宽，并使用 burst-limit 和 burst-time 参数控制突发的持续时间和大小。"
 tags:
   - 'queue-burst'
   - 'qos'
   - 'traffic-management'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-burst
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
+translated_at: "2026-12-19T05:16:55.444Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "队列突发"
 ---
 
 Burst 是一项功能，它允许在有限的时间内满足队列对额外带宽的需求，即使所需速率大于 **MIR**（**max-limit**）。
@@ -34,7 +35,7 @@ burst 机制很简单：如果允许 burst，则 **max-limit** 值会被 **burst
 
 Values: **limit-at=1M**, **max-limit=2M**, **burst-threshold=1500k**, **burst-limit=4M**
 
-A simple queue with these values and `burst-time=16s` for one client:
+一个客户端的简单队列，使用这些值并设置 `burst-time=16s`：
 
 ```ros
 /queue/simple
@@ -43,21 +44,21 @@ add name=burst target=192.168.88.101/32 limit-at=1M/1M \
     burst-threshold=1500k/1500k burst-time=16s/16s
 ```
 
-Simple queues do not limit FastTracked connections, and a queue matches only the traffic that no earlier queue has matched. See [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue) for both.
+简单队列不会限制被 FastTracked 的连接，并且队列只匹配尚未被更早的队列匹配的流量。两者均请参阅 [Simple queue](/docs/firewall-and-quality-of-service/queues/simple-queue)。
 
-The client will try to download two 4MB (32Mb) blocks of data, the first download will start at zero seconds, and the second download will start at the 17th second. There was no traffic during the last minute.
+客户端将尝试下载两个 4MB（32Mb）的数据块，第一次下载从第 0 秒开始，第二次下载从第 17 秒开始。上一分钟内没有流量。
 
 ### Burst-time=16s
 
-The chart is drawn from the values in the table below.
+图表根据下表中的值绘制。
 
 ![Actual rate and average rate of both downloads with burst-time=16s: 4 Mbit/s until second 6 and 2 Mbit/s until second 10, then 2 Mbit/s from second 17, 4 Mbit/s from second 19 to 22 and 2 Mbit/s until second 28. The average rate rises to 2 Mbit/s and falls below the 1500 kbit/s threshold at second 19.](/img/edb840ee7ca7a029.svg)
 
-As we can see as soon as the client requested bandwidth it was able to get 4Mbps burst for 6 seconds. This is the longest possible burst with given values *(longest-burst-time = burst-threshold \* burst-time / burst-limit)*. As soon as the burst runs out, the rest of the data will be downloaded with 2Mbps. This way, a block of data was downloaded in 10 seconds - without burst, it would take 16 seconds. Burst has 7 seconds to recharge before the next download will start.
+可以看到，客户端一请求带宽，就获得了 6 秒的 4Mbps 突发速率。在给定取值下，这是可能的最长突发时间 *（longest-burst-time = burst-threshold \* burst-time / burst-limit）*。突发额度一旦用尽，剩余数据将以 2Mbps 下载。这样，一个数据块在 10 秒内下载完成——如果没有突发，则需要 16 秒。在下一次下载开始前，突发额度有 7 秒时间重新积累。
 
-Note that burst is still disallowed when the download started and it kicks in only afterward - in the middle of a download. So with this example, we proved that a burst may happen in the middle of a download. The burst was ~4 seconds long and the second block was downloaded 4 seconds faster than without burst.
+请注意，下载开始时突发仍未被允许，它是在之后才生效的——也就是在下载过程中。因此，通过这个示例可以证明，突发可能发生在下载过程中。这次突发持续约 4 秒，第二个数据块的下载比没有突发时快了 4 秒。
 
-The average rate is calculated every 1/16 of burst time so in this case 1s.
+平均速率每 1/16 个 burst time 计算一次，因此本例中为 1s。
 
 | Time | average rate | burst | actual rate |
 | --: | :-- | :-- | :-- |
@@ -96,11 +97,11 @@ The average rate is calculated every 1/16 of burst time so in this case 1s.
 
 ### Burst-time=8s
 
-The chart is drawn from the values in the table below.
+图表根据下表中的数值绘制。
 
 ![Actual rate and average rate of both downloads with burst-time=8s: 4 Mbit/s for the first 3 seconds of the first download and from second 17.5 to 19 of the second download, 2 Mbit/s for the rest of each download](/img/d210f8fab04a0dd9.svg)
 
-If we decrease burst-time to 8 seconds - we are able to see that in this case, bursts are only at the beginning of downloads. The average rate is calculated every 1/16th of burst time, so in this case every 0.5 seconds.
+如果将 burst-time 减小到 8 秒，可以看到在这种情况下，突发只出现在下载开始时。平均速率每 1/16 个 burst time 计算一次，因此本例中每 0.5 秒计算一次。
 
 | Time | average rate | burst | actual rate |
 | --: | :-- | :-- | :-- |

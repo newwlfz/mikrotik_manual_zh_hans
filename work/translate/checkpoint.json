@@ -1,57 +1,68 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T044559Z-c51e5c",
- "started_at": "2026-12-19T04:45:59.358Z",
- "started_ms": 1797655559358,
+ "run_id": "20261219T051656Z-e32d76",
+ "started_at": "2026-12-19T05:16:56.271Z",
+ "started_ms": 1797657416271,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797657059358,
- "deadline": "2026-12-19T05:10:59.358Z",
+ "deadline_ms": 1797658916271,
+ "deadline": "2026-12-19T05:41:56.271Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T05:10:30.093Z",
- "stopped_ms": 1797657030093,
- "elapsed_ms": 1470735,
- "headroom_ms": 29265,
+ "finished_at": "2026-12-19T05:41:11.656Z",
+ "stopped_ms": 1797658871656,
+ "elapsed_ms": 1455385,
+ "headroom_ms": 44615,
  "cursor": {
   "section": "docs",
-  "file_rel": "firewall-and-quality-of-service/queues/queue-burst.md",
-  "page_index": 17
+  "file_rel": "getting-started/configuration-management/backup.md",
+  "page_index": 28
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
-  "docs/firewall-and-quality-of-service/firewall/layer7.md",
   "docs/cli-reference/compare-versions.md",
   "docs/containers/user-guides/container-matrix-synapse.md",
-  "docs/firewall-and-quality-of-service/firewall/mangle.md",
-  "docs/firewall-and-quality-of-service/firewall.md",
-  "docs/firewall-and-quality-of-service/firewall/raw.md",
-  "docs/firewall-and-quality-of-service/nat-pmp.md",
-  "docs/firewall-and-quality-of-service/kid-control.md",
-  "docs/firewall-and-quality-of-service/firewall/filter.md",
-  "docs/firewall-and-quality-of-service/firewall/nat.md",
-  "docs/firewall-and-quality-of-service/queues/pcq-example.md",
+  "docs/firewall-and-quality-of-service/queues/queue-burst.md",
+  "docs/firewall-and-quality-of-service/queues/queue-size.md",
   "docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
+  "docs/firewall-and-quality-of-service/queues/queue-types/cake.md",
+  "docs/firewall-and-quality-of-service/queues/queue-tree.md",
+  "docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel.md",
   "docs/firewall-and-quality-of-service/packet-flow-in-routeros.md",
-  "docs/firewall-and-quality-of-service/queues/queue-burst.md"
+  "docs/firewall-and-quality-of-service/queues/queue-types/pcq.md",
+  "docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md",
+  "docs/firewall-and-quality-of-service/queues/queue-types/red.md",
+  "docs/firewall-and-quality-of-service/queues/queue-types/sfq.md",
+  "docs/firewall-and-quality-of-service/upnp.md",
+  "docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention.md",
+  "docs/firewall-and-quality-of-service/queues/queue-types.md",
+  "docs/firewall-and-quality-of-service/queues.md",
+  "docs/firewall-and-quality-of-service/user-guides/ddos-protection.md",
+  "docs/firewall-and-quality-of-service/queues/simple-queue.md",
+  "docs/firewall-and-quality-of-service/user-guides/port-knocking.md",
+  "docs/firewall-and-quality-of-service/user-guides.md",
+  "docs/firewall-and-quality-of-service.md",
+  "docs/firewall-and-quality-of-service/user-guides/connection-rate.md",
+  "docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
+  "docs/getting-started/configuration-management/backup.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 28,
  "pending": {
-  "blocks": 24403,
-  "titles": 620,
+  "blocks": 23788,
+  "titles": 602,
   "labels": 2,
-  "descriptions": 293,
-  "pages": 725,
-  "units": 25318,
+  "descriptions": 272,
+  "pages": 704,
+  "units": 24664,
   "bySection": {
    "docs": {
-    "blocks": 10832,
-    "titles": 216,
+    "blocks": 10217,
+    "titles": 198,
     "sidebar_labels": 0,
-    "descriptions": 291
+    "descriptions": 270
    },
    "docs-7.25": {
     "blocks": 99,
@@ -109,176 +120,8 @@
    },
    {
     "section": "docs",
-    "path": "firewall-and-quality-of-service/packet-flow-in-routeros.md",
-    "blocks": 105,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-    "blocks": 53,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-burst.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-size.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-tree.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/cake.md",
-    "blocks": 66,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/codel-fq-codel.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/pcq.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/red.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types/sfq.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/queue-types.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues/simple-queue.md",
-    "blocks": 41,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/queues.md",
-    "blocks": 35,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/upnp.md",
-    "blocks": 20,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides/bruteforce-prevention.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
-    "blocks": 49,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides/connection-rate.md",
     "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides/ddos-protection.md",
-    "blocks": 24,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides/port-knocking.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "firewall-and-quality-of-service.md",
-    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -286,7 +129,7 @@
    {
     "section": "docs",
     "path": "getting-started/configuration-management/backup.md",
-    "blocks": 22,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -5896,26 +5739,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1461,
-  "shard_entries": 37763,
-  "merged_entries": 37377
+  "shard_files": 1466,
+  "shard_entries": 38359,
+  "merged_entries": 37967
  },
  "counts": {
-  "translated": 472,
-  "llm_translated": 251,
-  "tm_reused": 221,
-  "titles": 6,
+  "translated": 811,
+  "llm_translated": 377,
+  "tm_reused": 434,
+  "titles": 20,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T041700Z-25d515",
+  "run_id": "20261219T044559Z-c51e5c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T04:17:00.156Z",
-  "finished_at": "2026-12-19T04:41:00.155Z",
+  "started_at": "2026-12-19T04:45:59.358Z",
+  "finished_at": "2026-12-19T05:10:30.093Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 1365,
-  "tm_merged_entries": 37099
+  "translated": 472,
+  "tm_merged_entries": 37377
  }
 }
