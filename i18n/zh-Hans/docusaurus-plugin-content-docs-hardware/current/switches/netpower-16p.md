@@ -3,7 +3,7 @@ title: "netPower 16P"
 slug: /netpower-16p
 source: https://manual.mikrotik.com/hardware/netpower-16p
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:55:06.597Z"
+translated_at: "2026-12-19T23:23:26.495Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -134,57 +134,57 @@ Marvell Prestera 交换芯片功能用户手册
 - 合上底部锁扣并用螺丝固定。
 **A – 务必确保设备朝上放置。** ***B - 建议使用电工胶带增加材料之间的摩擦力。*** **将设备安装到墙上：**
 
-- Use included a template to mark spots for drilling holes. Align accordingly, it will depend on how the device will be mounted finally.
-![netFiber 9 wall mounting with numbered callouts for drill holes, dowels, screws and the open cover](/img/354cbf4b00970aa0.webp)
-- Insert dowels if needed, depends on wall structure and material.
-- Insert screws and screw them by leaving approximately 1 cm out.
-- Attach the unit to the position.
-- Use screw holes under the bottom cover and tighten to secure in place. Extend your Ethernet cables through the openings and connect to Ethernet ports.
-- Close bottom latch.
-Carefully check the wall for electric cables before drilling mounting holes.
+- 使用随附的模板标记钻孔位置。按最终安装方式对齐模板。
+![netFiber 9 壁挂安装示意图，带编号标注钻孔、膨胀管、螺钉和打开的底盖](/img/354cbf4b00970aa0.webp)
+- 根据需要插入膨胀管，具体取决于墙体结构和材质。
+- 插入螺钉并拧入，留出约 1 cm。
+- 将设备挂到安装位置。
+- 使用底盖下方的螺孔并拧紧固定。将以太网线缆从开孔处引出，连接到以太网端口。
+- 扣合底部卡扣。
+钻孔前仔细检查墙内是否有电缆。
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-The RouterBOOT reset button has the following functions. Press the button and apply the power, then:
+RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后：
 
-- Release the button when a green LED starts flashing, to reset RouterOS configuration to defaults.
-- Release the button when the LED turns solid green to clear all configuration and bridge all interfaces.
-- Release the button after LED is no longer lit (~20 seconds) to cause a device to look for Netinstall servers (required for reinstalling RouterOS over the network).
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+- 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
+- 当 LED 变为常亮绿色时松开按钮，清除所有配置并对所有接口进行桥接。
+- 当 LED 熄灭（约 20 秒）后松开按钮，使设备查找 Netinstall 服务器（通过网络重新安装 RouterOS 时需要）。
+无论使用上述哪个选项，如果在设备通电前按下按钮，系统都会加载备份 RouterBOOT 加载器。这可用于 RouterBOOT 调试和恢复。
 
-## Accessories
+## 配件 {#accessories}
 
-Package includes the following accessories that come with the device:
+包装包含随设备附带的以下配件：
 
-- DC plug 2.1x5.5x12 mm to Screw Terminal 2pin AWG14-20 Adapter.
-- Hose Clamp SUS304.
-- K-66 fastening set.
-- OED-drill-template, paper brochure.
+- DC 插头 2.1x5.5x12 mm 转 Screw Terminal 2pin AWG14-20 适配器。
+- 软管卡箍 SUS304。
+- K-66 紧固套件。
+- OED-drill-template，纸质手册。
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 
 ## Federal Communication Commission Interference Statement
 
-This equipment has been tested and found to comply with the limits for a Class A digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a commercial installation.
+本设备已经过测试，符合 FCC 规则第 15 部分对 A 类数字设备的限值要求。这些限值旨在为商业安装环境提供合理保护，防止有害干扰。
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instruction manual, may cause harmful interference to radio communications. Operation of this equipment in a residential area is likely to cause harmful interference in which case the user will be required to correct the interference at his own expense.
+本设备产生、使用并可辐射射频能量，如未按说明书安装和使用，可能对无线电通信造成有害干扰。在居住区使用本设备很可能造成有害干扰，在此情况下，用户需自行承担费用纠正干扰。
 
-FCC Caution: Any changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate this equipment.
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation.
-Note: This unit was tested with shielded cables on the peripheral devices. Shielded cables must be used with the unit to ensure compliance.
+FCC 警告：未经合规责任方明确批准的任何更改或修改，均可能使用户失去操作本设备的权限。
+本设备符合 FCC 规则第 15 部分。操作须满足以下两个条件：（1）本设备不得产生有害干扰；（2）本设备必须接受收到的任何干扰，包括可能导致非预期操作的干扰。
+注意：本设备已使用连接外设的屏蔽电缆进行测试。为确保合规，必须将屏蔽电缆与本设备配合使用。
 
 ## Innovation, Science and Economic Development Canada
 
-This device complies with Industry Canada's license-exempt RSS standard(s). Operation is subject to the following two conditions: (1) this device may not cause interference, and (2) this device must accept any interference, including interference that may cause undesired operation of the device.
-Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils radio exempts de licence. L'exploitation est autorisée aux deux conditions suivantes: (1) l'appareil ne doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d'en compromettre le fonctionnement.
+本设备符合加拿大工业部免许可 RSS 标准。其运行需满足以下两个条件：(1) 本设备不得造成干扰；(2) 本设备必须接受任何干扰，包括可能导致设备意外运行的干扰。
+本设备符合加拿大工业部适用于免许可无线电设备的相关 CNR 要求。其使用须满足以下两个条件：(1) 设备不得产生干扰；(2) 用户必须接受设备所承受的任何无线电干扰，即使该干扰可能影响设备的正常运行。
 
-This Class A digital apparatus complies with Canadian ICES-003.
+本 A 类数字设备符合加拿大 ICES-003。
 
 Cet appareil numérique de la classe [A] est conforme à la norme NMB-003 du Canada.
 
@@ -194,11 +194,11 @@ CAN ICES-003 (A) / NMB-003 (A)
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -210,18 +210,18 @@ CAN ICES-003 (A) / NMB-003 (A)
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-- Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-- Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+- 该设备可能不会产生有害干扰，并且
+- 该设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
+制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-The full text of the EU Declaration of Conformity is available at the following internet address: https://mikrotik.com/products
+欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products

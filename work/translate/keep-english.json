@@ -59,6 +59,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "BaseBox-series",
+   "original": "BaseBox-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Bridge IGMP/MLD snooping",
    "original": "Bridge IGMP/MLD snooping",
    "reason": "model-kept-proper-noun"
@@ -484,6 +489,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Disc Lite5",
+   "original": "Disc Lite5",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Disc Lite5 ac",
+   "original": "Disc Lite5 ac",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Dot1X",
    "original": "Dot1X",
    "reason": "model-kept-proper-noun"
@@ -491,6 +506,16 @@
   {
    "key": "Dude",
    "original": "Dude",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "DynaDish 5",
+   "original": "DynaDish 5",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "DynaDish 6",
+   "original": "DynaDish 6",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -704,6 +729,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "LDF 2",
+   "original": "LDF 2",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LDF 5-series",
+   "original": "LDF 5-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "LDF LTE6 kit",
    "original": "LDF LTE6 kit",
    "reason": "model-kept-proper-noun"
@@ -741,6 +776,11 @@
   {
    "key": "LHG kit-series",
    "original": "LHG kit-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHG-5axD",
+   "original": "LHG-5axD",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -1071,6 +1111,11 @@
   {
    "key": "RB2011iLS-IN",
    "original": "RB2011iLS-IN",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "RB260-series",
+   "original": "RB260-series",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -1601,6 +1646,26 @@
   {
    "key": "netFiber 9",
    "original": "netFiber 9",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "netPower 15FR",
+   "original": "netPower 15FR",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "netPower 16P",
+   "original": "netPower 16P",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "netPower Lite 7R",
+   "original": "netPower Lite 7R",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "netPower Lite 8P",
+   "original": "netPower Lite 8P",
    "reason": "model-kept-proper-noun"
   },
   {

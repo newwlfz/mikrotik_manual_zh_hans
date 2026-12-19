@@ -1,67 +1,63 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T225507Z-3d4bed",
- "started_at": "2026-12-19T22:55:07.699Z",
- "started_ms": 1797720907699,
+ "run_id": "20261219T232327Z-a8b5c7",
+ "started_at": "2026-12-19T23:23:27.807Z",
+ "started_ms": 1797722607807,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797722407699,
- "deadline": "2026-12-19T23:20:07.699Z",
+ "deadline_ms": 1797724107807,
+ "deadline": "2026-12-19T23:48:27.807Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T23:19:07.812Z",
- "stopped_ms": 1797722347812,
- "elapsed_ms": 1440113,
- "headroom_ms": 59887,
+ "finished_at": "2026-12-19T23:47:27.807Z",
+ "stopped_ms": 1797724047807,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "hardware",
-  "file_rel": "switches/netpower-16p.md",
-  "page_index": 33
+  "file_rel": "wireless-systems/lhg-xl-5-ax.md",
+  "page_index": 29
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/lte-products/lhg-lte18-kit.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "hardware/switches/crs326-4c-plus-20g-plus-2q-plus-rm.md",
-  "hardware/indoor-wireless/hap-ax-3.md",
-  "hardware/switches/crs328-4c-20s-4s-plus-rm.md",
-  "hardware/switches/crs328-24p-4s-plus-rm.md",
-  "hardware/switches/crs354-48g-4s-plus-2q-plus-rm.md",
-  "hardware/switches/crs354-48p-4s-plus-2q-plus-rm.md",
-  "hardware/switches/crs418-8p-8g-2s-plus-5axq2axq-rm.md",
-  "hardware/switches/crs418-8p-8g-2s-plus-rm.md",
-  "hardware/switches/crs504-4xq-in.md",
-  "hardware/switches/crs504-4xq-out.md",
-  "hardware/switches/crs518-16xs-2xq-rm.md",
-  "hardware/switches/crs510-8xs-2xq-in.md",
-  "hardware/switches/crs520-4xs-16xq-rm.md",
-  "hardware/switches/css318-16g-2s-plus-in.md",
-  "hardware/switches/css326-24g-2s-plus-rm.md",
-  "hardware/switches/crs804-4ddq-hrm.md",
-  "hardware/switches/crs812-8ds-2dq-2ddq-rm.md",
-  "hardware/switches/css610-8g-2s-plus-in.md",
-  "hardware/switches/css610-8p-2s-plus-in.md",
-  "hardware/switches/fiberbox-plus.md",
-  "hardware/switches/fiberbox.md",
-  "hardware/switches/gperx6.md",
-  "hardware/switches/netfiber-9.md",
-  "hardware/switches/netpower-lite-7r.md",
+  "hardware/switches/netpower-16p.md",
   "hardware/switches/netpower-15fr.md",
-  "hardware/switches/netpower-16p.md"
+  "hardware/indoor-wireless/hap-ax-3.md",
+  "hardware/switches/netpower-lite-7r.md",
+  "hardware/switches/switches.md",
+  "hardware/switches/rb260-series.md",
+  "hardware/wireless-systems/basebox-series.md",
+  "hardware/wireless-systems/disc-lite5-ac.md",
+  "hardware/wireless-systems/dynadish-5.md",
+  "hardware/wireless-systems/disc-lite5.md",
+  "hardware/wireless-systems/dynadish-6.md",
+  "hardware/switches/netpower-lite-8p.md",
+  "hardware/wireless-systems/groove-series.md",
+  "hardware/wireless-systems/lhg-5axd.md",
+  "hardware/wireless-systems/ldf-2.md",
+  "hardware/wireless-systems/ldf-5-series.md",
+  "hardware/wireless-systems/lhg-xl-5-ac.md",
+  "hardware/wireless-systems/lhg-series.md",
+  "hardware/wireless-systems/lhg-xl-2.md",
+  "hardware/wireless-systems/lhg-xl-5-ax.md"
  ],
- "completed_pages": 33,
+ "completed_pages": 29,
  "pending": {
-  "blocks": 3538,
-  "titles": 185,
+  "blocks": 2823,
+  "titles": 170,
   "labels": 2,
   "descriptions": 2,
-  "pages": 204,
-  "units": 3727,
+  "pages": 189,
+  "units": 2997,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -82,8 +78,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 1977,
-    "titles": 41,
+    "blocks": 1262,
+    "titles": 26,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -165,14 +161,6 @@
    },
    {
     "section": "hardware",
-    "path": "indoor-wireless/hap-ax-3.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "iot-products/tg-lr-setup-guide.md",
     "blocks": 1,
     "title": false,
@@ -189,128 +177,16 @@
    },
    {
     "section": "hardware",
-    "path": "switches/netpower-15fr.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/netpower-16p.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/netpower-lite-7r.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "switches/netpower-lite-8p.md",
-    "blocks": 102,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/rb260-series.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/switches.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/basebox-series.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/disc-lite5-ac.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/disc-lite5.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/dynadish-5.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/dynadish-6.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/groove-series.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/ldf-2.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/ldf-5-series.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-5axd.md",
-    "blocks": 21,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "wireless-systems/lhg-series.md",
-    "blocks": 61,
+    "blocks": 39,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -318,7 +194,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/lhg-xl-2.md",
-    "blocks": 40,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -326,7 +202,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/lhg-xl-5-ac.md",
-    "blocks": 39,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -334,7 +210,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/lhg-xl-5-ax.md",
-    "blocks": 23,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -1744,26 +1620,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1669,
-  "shard_entries": 52072,
-  "merged_entries": 51113
+  "shard_files": 1677,
+  "shard_entries": 52344,
+  "merged_entries": 51360
  },
  "counts": {
-  "translated": 825,
-  "llm_translated": 243,
-  "tm_reused": 582,
-  "titles": 24,
+  "translated": 911,
+  "llm_translated": 289,
+  "tm_reused": 622,
+  "titles": 17,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T222641Z-bac453",
+  "run_id": "20261219T225507Z-3d4bed",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T22:26:41.944Z",
-  "finished_at": "2026-12-19T22:50:56.961Z",
+  "started_at": "2026-12-19T22:55:07.699Z",
+  "finished_at": "2026-12-19T23:19:07.812Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 763,
-  "tm_merged_entries": 50929
+  "translated": 825,
+  "tm_merged_entries": 51113
  }
 }

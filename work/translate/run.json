@@ -1,20 +1,30 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T22:55:07.699Z",
- "finished_at": "2026-12-19T23:21:24.815Z",
+ "started_at": "2026-12-19T23:23:27.807Z",
+ "finished_at": "2026-12-19T23:50:34.816Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 825,
- "translated_blocks": 243,
- "translated_titles": 24,
+ "translated": 911,
+ "translated_blocks": 289,
+ "translated_titles": 17,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 243,
- "tm_reused": 582,
- "pages": 33,
+ "llm_translated": 289,
+ "tm_reused": 622,
+ "pages": 29,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
@@ -41,12 +51,14 @@
    "sample": "export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }"
   },
   {
-   "file": "hardware/indoor-wireless/hap-ax-3.md",
+   "file": "hardware/switches/netpower-lite-8p.md",
    "reason": "length_ratio",
-   "sample": "(EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d"
+   "sample": "In particular, flooded construction lead acid batteries need to be replenished w"
   }
  ],
- "policy_bilingual": {},
+ "policy_bilingual": {
+  "etsi-compliance": 6
+ },
  "heading_untranslated": [
   {
    "file": "hardware/lte-products/lhg-lte18-kit.md",
@@ -56,15 +68,24 @@
  ],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
- "script_warnings": [],
+ "script_warnings": [
+  {
+   "file": "hardware/wireless-systems/ldf-5-series.md",
+   "kind": "block",
+   "forms": [
+    "使用者→用户"
+   ],
+   "sample": "FCC 警告：未经合规责任方明确批准的任何更改或改装都可能导致用户操作本设备的权限失效。 本设备符合 FCC 规则第 15 部分的规定。操作须满足以下两个条件："
+  }
+ ],
  "refresh": {
   "dryRun": false,
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4466,
+  "unchanged": 4488,
   "baselined": 0,
-  "created": 349,
+  "created": 327,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -171,12 +192,12 @@
   ]
  },
  "pending": {
-  "blocks": 3538,
-  "titles": 185,
+  "blocks": 2823,
+  "titles": 170,
   "labels": 2,
   "descriptions": 2,
-  "pages": 204,
-  "units": 3727,
+  "pages": 189,
+  "units": 2997,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -197,8 +218,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 1977,
-    "titles": 41,
+    "blocks": 1262,
+    "titles": 26,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -280,14 +301,6 @@
    },
    {
     "section": "hardware",
-    "path": "indoor-wireless/hap-ax-3.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "iot-products/tg-lr-setup-guide.md",
     "blocks": 1,
     "title": false,
@@ -304,128 +317,16 @@
    },
    {
     "section": "hardware",
-    "path": "switches/netpower-15fr.md",
-    "blocks": 32,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/netpower-16p.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/netpower-lite-7r.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "switches/netpower-lite-8p.md",
-    "blocks": 102,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/rb260-series.md",
-    "blocks": 36,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/switches.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/basebox-series.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/disc-lite5-ac.md",
-    "blocks": 51,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/disc-lite5.md",
-    "blocks": 43,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/dynadish-5.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/dynadish-6.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/groove-series.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/ldf-2.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/ldf-5-series.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-5axd.md",
-    "blocks": 21,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "wireless-systems/lhg-series.md",
-    "blocks": 61,
+    "blocks": 39,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -433,7 +334,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/lhg-xl-2.md",
-    "blocks": 40,
+    "blocks": 18,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -441,7 +342,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/lhg-xl-5-ac.md",
-    "blocks": 39,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -449,7 +350,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/lhg-xl-5-ax.md",
-    "blocks": 23,
+    "blocks": 19,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -1859,9 +1760,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 293941,
-  "completion": 185629,
-  "calls": 236
+  "prompt": 316267,
+  "completion": 127676,
+  "calls": 229
  },
  "model": "deepseek-v4.1-flash",
  "error": null
