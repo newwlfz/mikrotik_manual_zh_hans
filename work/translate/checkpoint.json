@@ -1,59 +1,38 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T022112Z-f016aa",
- "started_at": "2026-12-19T02:21:12.127Z",
- "started_ms": 1797646872127,
+ "run_id": "20261219T024939Z-954c87",
+ "started_at": "2026-12-19T02:49:39.662Z",
+ "started_ms": 1797648579662,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797648372127,
- "deadline": "2026-12-19T02:46:12.127Z",
+ "deadline_ms": 1797650079662,
+ "deadline": "2026-12-19T03:14:39.662Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T02:45:13.568Z",
- "stopped_ms": 1797648313568,
- "elapsed_ms": 1441441,
- "headroom_ms": 58559,
+ "finished_at": "2026-12-19T03:13:39.662Z",
+ "stopped_ms": 1797650019662,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
-  "section": "docs",
-  "file_rel": "cli-reference/user-manager/router.md",
-  "page_index": 25
+  "section": "docs-7.25",
+  "file_rel": "wireless/abgn/wireless-interface.md",
+  "page_index": 4
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs/cli-reference/user/ssh-keys.md",
-  "docs/cli-reference/user-manager/advanced.md",
-  "docs/cli-reference/compare-versions.md",
-  "docs/cli-reference/tool/traffic-generator/start.md",
-  "docs/cli-reference/user-manager/attribute.md",
-  "docs/cli-reference/user-manager/database/load.md",
-  "docs/cli-reference/user-manager/database/migrate-legacy-db.md",
-  "docs/cli-reference/user-manager/database/optimize-db.md",
-  "docs/cli-reference/user-manager/generate-report.md",
-  "docs/cli-reference/user-manager/limitation.md",
-  "docs/cli-reference/user-manager/database.md",
-  "docs/cli-reference/user-manager/database/save.md",
-  "docs/cli-reference/user-manager/monitor.md",
-  "docs/cli-reference/user-manager/profile.md",
-  "docs/cli-reference/user-manager/profile-limitation.md",
-  "docs/cli-reference/user-manager/payment.md",
-  "docs/cli-reference/user-manager/router/monitor.md",
-  "docs/cli-reference/user-manager/router/reset-counters.md",
-  "docs/cli-reference/user-manager/session.md",
-  "docs/cli-reference/user-manager/user/generate-voucher.md",
-  "docs/cli-reference/user-manager/user/add-batch-users.md",
-  "docs/cli-reference/user-manager/session/close-session.md",
-  "docs/cli-reference/user-manager/router.md"
+  "docs-7.25/wireless/abgn/wireless-interface.md"
  ],
- "completed_pages": 25,
+ "completed_pages": 4,
  "pending": {
-  "blocks": 27428,
-  "titles": 661,
-  "labels": 4,
-  "descriptions": 355,
+  "blocks": 27101,
+  "titles": 660,
+  "labels": 3,
+  "descriptions": 354,
   "pages": 797,
-  "units": 28448,
+  "units": 28118,
   "bySection": {
    "docs": {
     "blocks": 13449,
@@ -62,16 +41,16 @@
     "descriptions": 351
    },
    "docs-7.25": {
-    "blocks": 303,
+    "blocks": 180,
     "titles": 2,
     "sidebar_labels": 2,
     "descriptions": 2
    },
    "docs-7.24": {
-    "blocks": 303,
-    "titles": 2,
-    "sidebar_labels": 2,
-    "descriptions": 2
+    "blocks": 99,
+    "titles": 1,
+    "sidebar_labels": 1,
+    "descriptions": 1
    },
    "hardware": {
     "blocks": 12013,
@@ -3110,7 +3089,7 @@
    {
     "section": "docs-7.25",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 205,
+    "blocks": 82,
     "title": true,
     "sidebar_label": true,
     "description": true
@@ -3126,10 +3105,10 @@
    {
     "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 205,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
    },
    {
     "section": "docs-7.24",
@@ -6480,26 +6459,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1431,
-  "shard_entries": 34824,
-  "merged_entries": 34461
+  "shard_files": 1433,
+  "shard_entries": 35141,
+  "merged_entries": 34776
  },
  "counts": {
-  "translated": 239,
-  "llm_translated": 21,
-  "tm_reused": 218,
-  "titles": 2,
-  "labels": 2,
+  "translated": 523,
+  "llm_translated": 311,
+  "tm_reused": 212,
+  "titles": 3,
+  "labels": 3,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T015224Z-1ef28c",
+  "run_id": "20261219T022112Z-f016aa",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T01:52:24.752Z",
-  "finished_at": "2026-12-19T02:16:31.545Z",
+  "started_at": "2026-12-19T02:21:12.127Z",
+  "finished_at": "2026-12-19T02:45:13.568Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 229,
-  "tm_merged_entries": 34418
+  "translated": 239,
+  "tm_merged_entries": 34461
  }
 }
