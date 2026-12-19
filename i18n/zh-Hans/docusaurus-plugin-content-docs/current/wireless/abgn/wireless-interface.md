@@ -2,14 +2,14 @@
 sidebar_key: "wireless/abgn/wireless-interface"
 sidebar_position: 7
 title: "wireless-interface"
-description: 'How the RouterOS wireless package works: access point and station modes, security profiles with WPA2 and EAP, access and connect lists, virtual access points, WDS, scan, WPS, repeater setup, VLAN tagging and the related tools, with a quick access point example and links to the CLI reference for every setting.'
+description: "RouterOS 无线软件包的工作方式：接入点和站点模式、带 WPA2 和 EAP 的安全配置文件、访问列表和连接列表、虚拟接入点、WDS、扫描、WPS、中继器设置、VLAN 标记及相关工具，并附有一个快速接入点示例以及每个设置的 CLI 参考链接。"
 tags:
   - 'wireless'
   - 'arp'
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
+translated_at: "2026-12-19T13:39:50.382Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -524,11 +524,11 @@ AR93xx 不支持此功能。
 
 ## 使用高级信道 {#use-advanced-channels}
 
-Several interface settings accept channel names or list names. An interface accepts a channel that it does not support. In this case the interface does not become operational. Configure only channels that the hardware supports.
+若干接口设置可接受信道名称或列表名称。接口会接受其不支持的信道。此时接口不会进入运行状态。仅配置硬件支持的信道。
 
 ### frequency
 
-To use an Advanced Channel for a wireless interface (in the modes that use the interface `frequency` setting), set the channel name in the interface `frequency` setting. For example, to operate with center frequency 5500 MHz and channel width 14 MHz:
+要在无线接口上使用高级信道（适用于使用接口 `frequency` 设置的模式），请在接口 `frequency` 设置中指定信道名称。例如，要以中心频率 5500 MHz 和信道宽度 14 MHz 运行：
 
 ```ros
 /interface/wireless/channels
@@ -539,14 +539,14 @@ set wlan1 frequency=MYCHAN
 
 ### scan-list
 
-The interface `scan-list` is used in the modes that either gather information for a list of channels (like the interactive `scan` command) or select a channel to work on (like any station mode, or AP modes performing DFS). The `scan-list` is a comma-separated list of the following items:
+接口的 `scan-list` 用于以下模式：收集信道列表信息（如交互式 `scan` 命令），或选择工作信道（如任意 station 模式，或执行 DFS 的 AP 模式）。`scan-list` 是以逗号分隔的以下项目列表：
 
-- `default` - the default 802.11 channel list for the country, interface band and channel width.
-- Numeric frequency ranges in MHz, for example `5200-5245`, optionally with a step: `5500-5600:20` gives 5500, 5520, 5540, 5560, 5580 and 5600.
-- An Advanced Channel, referred to by name.
-- An Advanced Channel list, referred to by list name.
+- `default` - 适用于国家、接口频段和信道宽度的默认 802.11 信道列表。
+- 以 MHz 为单位的数字频率范围，例如 `5200-5245`，可选带步长：`5500-5600:20` 会给出 5500、5520、5540、5560、5580 和 5600。
+- 按名称引用的高级信道。
+- 按列表名称引用的高级信道列表。
 
-For example, to scan 5180 MHz, 5200 MHz and 5220 MHz first with channel width 20 MHz and then with channel width 10 MHz:
+例如，先以 20 MHz 信道宽度扫描 5180 MHz、5200 MHz 和 5220 MHz，再以 10 MHz 信道宽度扫描：
 
 ```ros
 /interface/wireless/channels
@@ -560,24 +560,24 @@ add frequency=5220 width=10 band=5ghz-a list=10MHz-list
 set wlan1 scan-list=20MHz-list,10MHz-list
 ```
 
-`/interface/wireless/info/scan-list wlan1` shows the channels the interface scans.
+`/interface/wireless/info/scan-list wlan1` 显示接口扫描的信道。
 
 ## Nstreme
 
 **Sub-menu:** `/interface/wireless/nstreme`
 
-This menu switches a wireless interface to the Nstreme protocol (`enable-nstreme=yes`) and sets its polling and framing. An interface in Nstreme mode works only with Nstreme clients. The settings are in the [`nstreme` CLI reference](/docs/cli-reference/interface/wireless/nstreme). The `wireless-protocol` interface setting also selects Nstreme (`nstreme`, `nv2-nstreme`, `nv2-nstreme-802.11`).
+此菜单将无线接口切换为 Nstreme 协议（`enable-nstreme=yes`），并设置其轮询和成帧。处于 Nstreme 模式的接口仅与 Nstreme 客户端配合工作。相关设置位于 [`nstreme` CLI 参考](/docs/cli-reference/interface/wireless/nstreme)。`wireless-protocol` 接口设置也可选择 Nstreme（`nstreme`、`nv2-nstreme`、`nv2-nstreme-802.11`）。
 
 :::note
-The settings here, except for enabling Nstreme, are relevant only on the access point and are ignored on client devices. The client adapts to the AP settings.
-WDS for the Nstreme protocol requires `station-wds` mode on one of the peers. Configurations with WDS between AP modes (`bridge` and `ap-bridge`) do not work.
+除启用 Nstreme 外，此处设置仅与接入点相关，在客户端设备上会被忽略。客户端会适应 AP 的设置。
+Nstreme 协议的 WDS 要求其中一个对等端使用 `station-wds` 模式。在 AP 模式（`bridge` 和 `ap-bridge`）之间使用 WDS 的配置无法工作。
 :::
 
 ## Nstreme dual
 
 **Sub-menu:** `/interface/wireless/nstreme-dual`
 
-Two radios in `nstreme-dual-slave` mode can be grouped together to make an Nstreme dual (nstreme2) point-to-point connection: one radio transmits and the other receives. To put wireless interfaces into an Nstreme dual group, set their mode to `nstreme-dual-slave`, then create an Nstreme dual interface with `tx-radio`, `rx-radio`, their frequencies and the `remote-mac` of the receiving radio on the other side. Many settings of the `/interface/wireless` menu are ignored in Nstreme dual, except:
+两个处于 `nstreme-dual-slave` 模式的 radio 可组合成一个 Nstreme dual（nstreme2）点对点连接：一个 radio 负责发送，另一个负责接收。要将无线接口加入 Nstreme dual 组，请将其模式设置为 `nstreme-dual-slave`，然后使用 `tx-radio`、`rx-radio`、它们的频率以及对端接收 radio 的 `remote-mac` 创建 Nstreme dual 接口。在 Nstreme dual 中，`/interface/wireless` 菜单的许多设置会被忽略，以下设置除外：
 
 - frequency-mode
 - country
@@ -586,25 +586,25 @@ Two radios in `nstreme-dual-slave` mode can be grouped together to make an Nstre
 - tx-power-mode
 - antenna-mode
 
-The settings are in the [`nstreme-dual` CLI reference](/docs/cli-reference/interface/wireless/nstreme-dual).
+相关设置位于 [`nstreme-dual` CLI 参考](/docs/cli-reference/interface/wireless/nstreme-dual)。
 
 :::warning
-WDS cannot be used on Nstreme dual links.
+Nstreme dual 链路不能使用 WDS。
 :::
 
 :::note
-The difference between the TX and RX frequencies should be about 200 MHz or more because of possible interference.
+由于可能存在干扰，TX 和 RX 频率之间的差值应约为 200 MHz 或更大。
 :::
 
 :::note
-You can use different bands for RX and TX links. For example, transmit in 2ghz-g and receive in the 2ghz-b band.
+可以为 RX 和 TX 链路使用不同的频段。例如，在 2ghz-g 频段发送，在 2ghz-b 频段接收。
 :::
 
-## Registration table
+## 注册表 {#registration-table}
 
 **Sub-menu:** `/interface/wireless/registration-table`
 
-The registration table shows the connected peers: on an access point, its clients and WDS peers; on a station, the access point it is connected to. `print` shows a summary, and `print stats` shows the counters, signal levels, rates and security of each peer. The fields are described in the [`registration-table` CLI reference](/docs/cli-reference/interface/wireless/registration-table). The `comment` of an entry comes from the access list rule that accepted the client.
+注册表显示已连接的对等节点：在接入点上显示其客户端和 WDS 对等节点；在站点上显示其连接的接入点。`print` 显示摘要，`print stats` 显示每个对等节点的计数器、信号电平、速率和安全信息。各字段在 [`registration-table` CLI 参考](/docs/cli-reference/interface/wireless/registration-table) 中说明。条目的 `comment` 来自接受该客户端的访问列表规则。
 
 ```ros
 /interface/wireless/registration-table/print stats
@@ -623,166 +623,166 @@ The registration table shows the connected peers: on an access point, its client
    tx-rate-set="OFDM:6-54 BW:1x-2x SGI:1x-2x HT:0-15 VHTMCS:SS1=0-9,SS2=0-9"
 ```
 
-`frames` counts the frames that had to be sent, and `hw-frames` the frames the driver actually sent. The difference is the number of retransmissions; see the [troubleshooting page](/docs/wireless/abgn/wireless-troubleshooting).
+`frames` 统计必须发送的帧数，`hw-frames` 统计驱动程序实际发送的帧数。两者之差为重传次数；详情请参阅[故障排查页面](/docs/wireless/abgn/wireless-troubleshooting)。
 
-## Security profiles
+## 安全配置文件 {#security-profiles}
 
 **Sub-menu:** `/interface/wireless/security-profiles`
 
-Security profiles are configured in the `/interface/wireless/security-profiles` menu, or in the "Security Profiles" tab of the "Wireless" window in WinBox. A wireless interface refers to a profile with its `security-profile` setting, and a connect list rule with its own `security-profile` setting. The profile named `default` exists on every router and uses no encryption.
+安全配置文件在 `/interface/wireless/security-profiles` 菜单中配置，或在 WinBox 中“Wireless”窗口的“Security Profiles”选项卡中配置。无线接口通过其 `security-profile` 设置引用配置文件，连接列表规则通过其自身的 `security-profile` 设置引用配置文件。名为 `default` 的配置文件存在于每台路由器上，且不使用加密。
 
-A profile sets:
+安全配置文件用于设置：
 
-- The encryption mode (`mode`): none, WEP with static keys (`static-keys-required`, `static-keys-optional`), or WPA/WPA2 (`dynamic-keys`).
-- For WPA and WPA2: the authentication types (`wpa-psk`, `wpa2-psk`, `wpa-eap`, `wpa2-eap`), the unicast and group ciphers, and the pre-shared keys.
-- For EAP: the EAP methods, the TLS mode and certificate, and the credentials a station uses.
-- RADIUS MAC authentication and accounting, and the format of the MAC address sent to the RADIUS server.
-- Management frame protection.
+- 加密模式（`mode`）：none、使用静态密钥的 WEP（`static-keys-required`、`static-keys-optional`），或 WPA/WPA2（`dynamic-keys`）。
+- 对于 WPA 和 WPA2：认证类型（`wpa-psk`、`wpa2-psk`、`wpa-eap`、`wpa2-eap`）、单播和组播加密算法，以及预共享密钥。
+- 对于 EAP：EAP 方法、TLS 模式和证书，以及站点使用的凭据。
+- RADIUS MAC 认证和计费，以及发送到 RADIUS 服务器的 MAC 地址格式。
+- 管理帧保护。
 
-Every setting and its default is in the [`security-profiles` CLI reference](/docs/cli-reference/interface/wireless/security-profiles). The authentication types do not include WPA3 or fast roaming (802.11r); for those, use the `wifi` package on devices that support it.
+每项设置及其默认值请参阅 [`security-profiles` CLI 参考](/docs/cli-reference/interface/wireless/security-profiles)。认证类型不包含 WPA3 或快速漫游（802.11r）；如需使用这些功能，请在支持相应功能的设备上使用 `wifi` 软件包。
 
 :::note
-RouterOS also allows overriding the pre-shared key for specific clients, with either the `private-pre-shared-key` property of an access list rule, or the `Mikrotik-Wireless-Psk` attribute in the RADIUS MAC authentication response. This is a RouterOS extension.
+RouterOS 还允许为特定客户端覆盖预共享密钥，可通过访问列表规则的 `private-pre-shared-key` 属性，或 RADIUS MAC 认证响应中的 `Mikrotik-Wireless-Psk` 属性实现。这是 RouterOS 的扩展功能。
 :::
 
 ### EAP methods
 
-The `eap-methods` setting of the access point lists the allowed EAP methods:
+接入点的 `eap-methods` 设置列出了允许的 EAP 方法：
 
-- `eap-tls` - use the built-in EAP-TLS authentication. Both client and server certificates are supported; see `tls-mode` and `tls-certificate`.
-- `eap-ttls-mschapv2` - use EAP-TTLS with MS-CHAPv2 authentication.
-- `passthrough` - the access point relays the authentication to the RADIUS server.
-- `peap` - use Protected EAP authentication.
+- `eap-tls` - 使用内置的 EAP-TLS 认证。支持客户端证书和服务器证书；请参阅 `tls-mode` 和 `tls-certificate`。
+- `eap-ttls-mschapv2` - 使用带 MS-CHAPv2 认证的 EAP-TTLS。
+- `passthrough` - 接入点将认证中继到 RADIUS 服务器。
+- `peap` - 使用受保护 EAP 认证。
 
 :::note
-The order of the methods in `eap-methods` is important: the access point offers the methods to the station in the same order. Example: the security profile of the access point has `eap-methods=eap-tls,passthrough`. 1) The access point offers the EAP-TLS method to the client. 2) The client refuses. 3) The access point starts relaying the EAP communication to the RADIUS server.
+`eap-methods` 中方法的顺序很重要：接入点按相同顺序向站点提供这些方法。示例：接入点的安全配置文件设置为 `eap-methods=eap-tls,passthrough`。1) 接入点向客户端提供 EAP-TLS 方法。2) 客户端拒绝。3) 接入点开始将 EAP 通信中继到 RADIUS 服务器。
 :::
 :::note
-When the access point uses `passthrough`, it needs no certificate itself. It relays the EAP-TLS exchange between the RADIUS server and the client.
+接入点使用 `passthrough` 时自身不需要证书。它会在 RADIUS 服务器和客户端之间中继 EAP-TLS 交换。
 :::
 :::note
-When `tls-mode` is `verify-certificate` or `dont-verify-certificate`, the remote device has to support one of the *RC4-MD5*, *RC4-SHA* or *DES-CBC3-SHA* TLS cipher suites. With `no-certificates`, the remote device must support the "ADH-DES-CBC3-SHA" cipher suite.
+当 `tls-mode` 为 `verify-certificate` 或 `dont-verify-certificate` 时，远程设备必须支持 *RC4-MD5*、*RC4-SHA* 或 *DES-CBC3-SHA* TLS 密码套件之一。使用 `no-certificates` 时，远程设备必须支持“ADH-DES-CBC3-SHA”密码套件。
 :::
 
-### Management frame protection
+### 管理帧保护 {#management-frame-protection}
 
-***Used for**: Deauthentication attack prevention, MAC address cloning issue.*
+***用于**：防范去认证攻击、MAC 地址克隆问题。*
 
-RouterOS implements a proprietary management frame protection algorithm based on a shared secret. Management frame protection means that a RouterOS wireless device is able to verify the source of a management frame and confirm that a particular frame is not malicious. This allows RouterOS wireless devices to withstand deauthentication and disassociation attacks.
+RouterOS 实现基于共享密钥的专有管理帧保护算法。管理帧保护意味着 RouterOS 无线设备能够验证管理帧的来源，并确认特定帧不是恶意帧。这使 RouterOS 无线设备能够抵御解除认证和解除关联攻击。
 
-The `management-protection` setting of the security profile sets the mode:
+安全配置文件的 `management-protection` 设置用于指定模式：
 
-- `disabled` - management protection is disabled (the default).
-- `allowed` - use management protection if the remote party supports it. An AP accepts clients with and without management protection, and a client connects to APs with and without it.
-- `required` - establish association only with remote devices that support management protection. An AP accepts only clients that support it, and a client connects only to APs that support it.
+- `disabled` - 禁用管理帧保护（默认）。
+- `allowed` - 如果对端支持管理帧保护，则使用该功能。AP 接受启用和未启用管理帧保护的客户端，客户端可连接到启用和未启用该功能的 AP。
+- `required` - 仅与支持管理帧保护的远程设备建立关联。AP 仅接受支持该功能的客户端，客户端仅连接到支持该功能的 AP。
 
-The shared secret is the `management-protection-key` setting of the security profile.
+共享密钥通过安全配置文件的 `management-protection-key` 设置进行配置。
 
-When an interface is in AP mode, a key set in the access list (`management-protection-key`) or in a RADIUS attribute overrides the key of the security profile.
+当接口处于 AP 模式时，在访问列表（`management-protection-key`）或 RADIUS 属性中设置的密钥会覆盖安全配置文件中的密钥。
 
 ![Security Profile default with the Management Protection field highlighted](/img/b5298b7432544ff5.webp)
 
-### Operation details
+### 运行详情 {#operation-details}
 
 #### RADIUS MAC authentication
 
 :::note
-The access point uses RADIUS MAC authentication for clients that are not found in the access list, in the same way as the `default-authentication` property of the wireless interface. It controls whether a client may continue with authentication, or is rejected at once.
+对于访问列表中未找到的客户端，接入点使用 RADIUS MAC 身份验证，方式与无线接口的 `default-authentication` 属性相同。它控制客户端是否可以继续身份验证，还是立即被拒绝。
 :::
-When `radius-mac-authentication=yes`, the access point queries the RADIUS server with an Access-Request that has the following attributes:
+当 `radius-mac-authentication=yes` 时，接入点会使用包含以下属性的 Access-Request 查询 RADIUS 服务器：
 
-- User-Name - client MAC address, encoded as set in `radius-mac-format`. The default encoding is "XX:XX:XX:XX:XX:XX".
-- Nas-Port-Id - `name` of the wireless interface.
-- User-Password - with `radius-mac-mode=as-username-and-password`, the same value as User-Name. Otherwise this attribute is empty.
-- Calling-Station-Id - client MAC address, encoded as "XX-XX-XX-XX-XX-XX".
-- Called-Station-Id - MAC address and SSID of the access point, encoded as "XX-XX-XX-XX-XX-XX:SSID" (MAC address digit pairs separated by minus signs, then a colon, then the SSID).
-- Acct-Session-Id - added when `radius-mac-accounting=yes`.
+- User-Name - 客户端 MAC 地址，按 `radius-mac-format` 中的设置编码。默认编码为“XX:XX:XX:XX:XX:XX”。
+- Nas-Port-Id - 无线接口的 `name`。
+- User-Password - 当 `radius-mac-mode=as-username-and-password` 时，其值与 User-Name 相同。否则该属性为空。
+- Calling-Station-Id - 客户端 MAC 地址，编码为“XX-XX-XX-XX-XX-XX”。
+- Called-Station-Id - 接入点的 MAC 地址和 SSID，编码为“XX-XX-XX-XX-XX-XX:SSID”（MAC 地址的数字对用减号分隔，然后是冒号，然后是 SSID）。
+- Acct-Session-Id - 当 `radius-mac-accounting=yes` 时添加。
 
-When the access point receives an Access-Accept or Access-Reject response from the RADIUS server, it stores the response and either allows or rejects the client. The access point uses the following attributes from the Access-Accept response:
+当接入点收到 RADIUS 服务器返回的 Access-Accept 或 Access-Reject 响应时，会存储该响应并允许或拒绝客户端。接入点使用 Access-Accept 响应中的以下属性：
 
 - Ascend-Data-Rate.
 - Ascend-Xmit-Rate.
-- Mikrotik-Wireless-Forward - same as the access list `forwarding`.
-- Mikrotik-Wireless-Enc-Algo - same as the access list `private-algo`.
-- Mikrotik-Wireless-Enc-Key - same as the access list `private-key`.
-- Mikrotik-Wireless-Psk - same as the access list `private-pre-shared-key`.
-- Mikrotik-Wireless-Mpkey - same as the access list `management-protection-key`.
-- Session-Timeout - time after which the client is disconnected.
-- Acct-Interim-Interval - overrides the value of `interim-update`.
-- Class - if present, the value of this attribute is saved and included in Accounting-Request messages.
+- Mikrotik-Wireless-Forward - 与访问列表 `forwarding` 相同。
+- Mikrotik-Wireless-Enc-Algo - 与访问列表 `private-algo` 相同。
+- Mikrotik-Wireless-Enc-Key - 与访问列表 `private-key` 相同。
+- Mikrotik-Wireless-Psk - 与访问列表 `private-pre-shared-key` 相同。
+- Mikrotik-Wireless-Mpkey - 与访问列表 `management-protection-key` 相同。
+- Session-Timeout - 达到该时间后，客户端断开连接。
+- Acct-Interim-Interval - 覆盖 `interim-update` 的值。
+- Class - 如果存在，则保存该属性值，并将其包含在 Accounting-Request 消息中。
 
 **Caching**:
 
-Caching of RADIUS MAC authentication supports clients that need a very quick response from the access point to their association request. Such clients time out before the response from the RADIUS server arrives. With `radius-mac-caching` set to a time, the access point caches the authentication response for that time and can reply at once to a repeated association request from the same client.
+RADIUS MAC 认证缓存可为需要接入点对其关联请求作出极快响应的客户端提供支持。此类客户端会在 RADIUS 服务器的响应到达之前超时。将 `radius-mac-caching` 设置为一个时间值后，接入点会在该时间内缓存认证响应，并能够立即回复同一客户端的重复关联请求。
 
 #### RADIUS EAP pass-through authentication
 
-With a WPA EAP authentication type, clients that have passed MAC authentication must also pass EAP authentication before they may send data on the wireless network. With the pass-through EAP method, the access point relays the authentication to the RADIUS server, and uses the following attributes in the Access-Request message:
+采用 WPA EAP 认证类型时，已通过 MAC 认证的客户端还必须通过 EAP 认证，之后才能在无线网络上发送数据。使用透传 EAP 方法时，接入点将认证中继到 RADIUS 服务器，并在 Access-Request 消息中使用以下属性：
 
-- User-Name - EAP supplicant identity. On a RouterOS station, this is the `supplicant-identity` property of the station's security profile.
-- Nas-Port-Id - `name` of the wireless interface.
-- Calling-Station-Id - client MAC address, encoded as "XX-XX-XX-XX-XX-XX".
-- Called-Station-Id - MAC address and SSID of the access point, encoded as "XX-XX-XX-XX-XX-XX:SSID" (MAC address digit pairs separated by minus signs, then a colon, then the SSID).
-- Acct-Session-Id - added when `radius-eap-accounting=yes`.
-- Acct-Multi-Session-Id - MAC address of the access point and the client, and a unique 8-byte value that is shared by all accounting sessions of one EAP authentication. Encoded as *AA-AA-AA-AA-AA-AA-CC-CC-CC-CC-CC-CC-XX-XX-XX-XX-XX-XX-XX-XX.* Added when `radius-eap-accounting=yes`.
+- User-Name - EAP 请求方身份。在 RouterOS 站点上，该值为该站点安全配置文件的 `supplicant-identity` 属性。
+- Nas-Port-Id - 无线接口的 `name`。
+- Calling-Station-Id - 客户端 MAC 地址，编码为“XX-XX-XX-XX-XX-XX”。
+- Called-Station-Id - 接入点的 MAC 地址和 SSID，编码为“XX-XX-XX-XX-XX-XX:SSID”（MAC 地址的各数字对之间用减号分隔，后面是冒号，再后面是 SSID）。
+- Acct-Session-Id - 当 `radius-eap-accounting=yes` 时添加。
+- Acct-Multi-Session-Id - 接入点和客户端的 MAC 地址，以及一个由一次 EAP 认证的所有计费会话共享的唯一 8 字节值。当 `radius-eap-accounting=yes` 时添加。编码为 *AA-AA-AA-AA-AA-AA-CC-CC-CC-CC-CC-CC-XX-XX-XX-XX-XX-XX-XX-XX.*
 
-The access point uses the following attributes from the Access-Accept response:
+接入点使用 Access-Accept 响应中的以下属性：
 
-- Class - if present, the value of this attribute is saved and included in Accounting-Request messages.
-- Session-Timeout - time after which the client is disconnected. The access point also remembers the authentication result: if the client reconnects during this time, it is authorized at once, without repeating the EAP authentication.
-- Acct-Interim-Interval - overrides the value of `interim-update`.
+- Class - 如果存在，则保存该属性的值，并将其包含在 Accounting-Request 消息中。
+- Session-Timeout - 在此时间之后客户端断开连接。接入点还会记住认证结果：如果客户端在此期间重新连接，则会立即获得授权，无需重复 EAP 认证。
+- Acct-Interim-Interval - 覆盖 `interim-update` 的值。
 
-A step-by-step setup with User Manager as the RADIUS server is in [Enterprise wireless security with User Manager](/docs/wireless/user-guides/enterprise-wireless-security-user).
+关于以 User Manager 作为 RADIUS 服务器的分步设置，请参阅[使用 User Manager 的企业无线安全](/docs/wireless/user-guides/enterprise-wireless-security-user)。
 
-#### Statically configured WEP keys
+#### 静态配置的 WEP 密钥 {#statically-configured-wep-keys}
 
-The `mode` values `static-keys-required` and `static-keys-optional` use the static keys `static-key-0` to `static-key-3`, each with its algorithm in `static-algo-0` to `static-algo-3`. Different algorithms require different key lengths:
+`mode` 值 `static-keys-required` 和 `static-keys-optional` 使用静态密钥 `static-key-0` 到 `static-key-3`，每个密钥的算法在 `static-algo-0` 到 `static-algo-3` 中指定。不同算法要求不同的密钥长度：
 
-- *40bit-wep* - 10 hexadecimal digits (40 bits). If the key is longer, only the first 40 bits are used.
-- *104bit-wep* - 26 hexadecimal digits (104 bits). If the key is longer, only the first 104 bits are used.
-- *tkip* - At least 64 hexadecimal digits (256 bits).
-- *aes-ccm* - At least 32 hexadecimal digits (128 bits).
+- *40bit-wep* - 10 个十六进制数字（40 位）。如果密钥更长，仅使用前 40 位。
+- *104bit-wep* - 26 个十六进制数字（104 位）。如果密钥更长，仅使用前 104 位。
+- *tkip* - 至少 64 个十六进制数字（256 位）。
+- *aes-ccm* - 至少 32 个十六进制数字（128 位）。
 
-The key must contain an even number of hexadecimal digits.
+密钥必须包含偶数个十六进制数字。
 
-#### WDS security configuration
+#### WDS 安全配置 {#wds-security-configuration}
 
-WDS links can use all available security features. However, they require careful configuration of security parameters.
+WDS 链路可以使用所有可用的安全功能。但是，需要仔细配置安全参数。
 
-You can use one security profile for all clients, and different security profiles for WDS links. The security profile for a WDS link is set in the connect list. The access point always checks the connect list before establishing a WDS link with another access point, and uses the security settings of the matching connect list entry. The WDS link works when each access point has a connect list entry that matches the other device, has `connect=yes` and sets a compatible `security-profile`.
+可以为所有客户端使用同一个安全配置文件，并为 WDS 链路使用不同的安全配置文件。WDS 链路的安全配置文件在 connect list 中设置。接入点在与其他接入点建立 WDS 链路之前，始终会检查 connect list，并使用匹配的 connect list 条目的安全设置。当每个接入点都有一个与另一设备匹配的 connect list 条目、设置 `connect=yes` 并指定兼容的 `security-profile` 时，WDS 链路才能正常工作。
 
 **WDS and WPA/WPA2:**
 
-If an access point uses a security profile with `mode=dynamic-keys`, encryption is used for all WDS links. Since WPA authentication and key exchange is not symmetrical, one of the access points acts as a client for the purpose of establishing a secure connection. This is similar to how the `static-mesh` and `dynamic-mesh` WDS modes work. Some problems, like a single-sided WDS link between two incorrectly configured access points in a non-mesh mode, are not possible when WPA encryption is enabled. However, the non-mesh modes with WPA still have other issues (like constant reconnection attempts in case of a configuration mismatch) that the mesh WDS modes solve.
+如果接入点使用 `mode=dynamic-keys` 的安全配置文件，则所有 WDS 链路都会使用加密。由于 WPA 认证和密钥交换不是对称的，其中一个接入点会充当客户端以建立安全连接。这与 `static-mesh` 和 `dynamic-mesh` WDS 模式的工作方式类似。在启用 WPA 加密后，某些问题不会发生，例如非 mesh 模式下两个配置错误的接入点之间出现单边 WDS 链路。但是，启用 WPA 的非 mesh 模式仍存在其他问题（例如配置不匹配时不断尝试重新连接），而 mesh WDS 模式可以解决这些问题。
 
-In general, the WPA properties on both access points of a WPA-protected WDS link have to match. These properties are `authentication-types`, `unicast-ciphers` and `group-ciphers`. In a non-mesh WDS mode, these properties need the same values on both devices. In a mesh WDS mode, each access point has to support the other one as a client.
+通常情况下，受 WPA 保护的 WDS 链路两端接入点上的 WPA 属性必须匹配。这些属性包括 `authentication-types`、`unicast-ciphers` 和 `group-ciphers`。在非 mesh WDS 模式下，两台设备上的这些属性需要具有相同的值。在 mesh WDS 模式下，每个接入点都必须支持将另一个接入点作为客户端。
 
-RADIUS MAC authentication and other RADIUS services can be used with WDS links. However, only one access point interacts with the RADIUS server; the other access point behaves as a client.
+RADIUS MAC 认证和其他 RADIUS 服务可用于 WDS 链路。但是，只有一个接入点与 RADIUS 服务器交互；另一个接入点作为客户端运行。
 
-The RouterOS implementation of the *eap-tls* EAP method is well suited for WDS link encryption. `tls-mode=no-certificates` requires no additional configuration and provides strong encryption.
+RouterOS 对 *eap-tls* EAP 方法的实现非常适合用于 WDS 链路加密。`tls-mode=no-certificates` 无需额外配置，即可提供强加密。
 
 **WDS and WEP:**
 
-The `mode`, `static-sta-private-key` and `static-sta-private-algo` parameters in the security profile of the WDS link need the same values on both access points of a WDS link with WEP encryption.
+在使用 WEP 加密的 WDS 链路中，该 WDS 链路安全配置文件中的 `mode`、`static-sta-private-key` 和 `static-sta-private-algo` 参数在两个接入点上必须取相同的值。
 
-#### Security profile and access point matching in the connect list
+#### 连接列表中的安全配置文件与接入点匹配 {#security-profile-and-access-point-matching-in-the-connect-list}
 
-A client uses the `security-profile` property of a connect list rule to match only the access points that support the necessary security:
+客户端使用连接列表规则中的 `security-profile` 属性，仅匹配支持所需安全设置的接入点：
 
-- `mode=static-keys-required` and `mode=static-keys-optional` match only access points with the same `mode` in the interface security profile.
-- With `mode=dynamic-keys`, the connect list entry matches if each of `authentication-types`, `unicast-ciphers` and `group-ciphers` contains at least one value that the access point advertises.
+- `mode=static-keys-required` 和 `mode=static-keys-optional` 仅匹配接口安全配置文件中具有相同 `mode` 的接入点。
+- 使用 `mode=dynamic-keys` 时，只要 `authentication-types`、`unicast-ciphers` 和 `group-ciphers` 中各自至少有一项是接入点所通告的值，该连接列表条目即匹配。
 
-## Virtual interfaces
+## 虚拟接口 {#virtual-interfaces}
 
 ### Virtual AP
 
-A virtual access point is an `add` in the `/interface/wireless` menu with `master-interface` set to the physical interface it uses. It has its own SSID and security profile, and the default mode `ap-bridge`. If the master interface is in a station mode, the virtual AP works only while the master interface is connected.
+虚拟接入点是 `/interface/wireless` 菜单中的一个 `add`，其 `master-interface` 设置为该虚拟接入点所使用的物理接口。它拥有自己的 SSID 和安全配置文件，默认模式为 `ap-bridge`。如果主接口处于 station 模式，则虚拟 AP 仅在主接口连接时工作。
 
-The virtual AP works only if the master interface is in `ap-bridge`, `bridge`, `station` or `wds-slave` mode. It works only with the 802.11 protocol; Nv2 does not support virtual interfaces.
+仅当主接口处于 `ap-bridge`、`bridge`、`station` 或 `wds-slave` 模式时，虚拟 AP 才能工作。它仅适用于 802.11 协议；Nv2 不支持虚拟接口。
 
-Virtual APs separate access for different types of users. You can assign different bandwidth limits and passphrases, and tell users which network to connect to. A virtual AP appears to wireless clients as a different SSID and a different device (it has its own MAC address). For example, QuickSet uses a virtual AP for the guest network.
+虚拟 AP 可将不同类型用户的接入隔离开。你可以分配不同的带宽限制和密码短语，并告知用户应连接到哪个网络。在无线客户端看来，虚拟 AP 显示为不同的 SSID 和不同的设备（它拥有自己的 MAC 地址）。例如，QuickSet 会将虚拟 AP 用于访客网络。
 
-To create a virtual AP, first create its security profile:
+要创建虚拟 AP，请先创建其安全配置文件：
 
 ```ros
 /interface/wireless/security-profiles
@@ -793,15 +793,15 @@ add master-interface=wlan1 name=wlan1-guests ssid=guests \
     security-profile=guests disabled=no
 ```
 
-[VLANs on wireless](/docs/wireless/abgn/vlans-on-wireless) puts a virtual AP in its own VLAN.
+[无线网络上的 VLAN](/docs/wireless/abgn/vlans-on-wireless) 会将虚拟 AP 置于其自身的 VLAN 中。
 
 :::note
-You can create up to 127 virtual interfaces per physical interface. It is not recommended to create more than 30, since the performance starts to degrade.
+每个物理接口最多可创建 127 个虚拟接口。不建议创建超过 30 个，因为性能会开始下降。
 :::
 
-### Virtual clients
+### 虚拟客户端 {#virtual-clients}
 
-It is also possible to create virtual clients and have both an AP and a client on the same physical interface. This makes a repeater setup with only one radio. The configuration is the same as above, but with mode `station`, and the security profile must match the access point it connects to:
+也可以创建虚拟客户端，使同一物理接口上同时存在 AP 和客户端。这样仅使用一个射频即可搭建中继器。配置与上文相同，但模式设为 `station`，且安全配置文件必须与其连接的接入点匹配：
 
 ```ros
 /interface/wireless
@@ -809,65 +809,65 @@ add mode=station master-interface=wlan1 name=wlan1-uplink \
     ssid=where-to-connect security-profile=your-profile
 ```
 
-`setup-repeater` (see Repeater) makes such a setup in one command.
+`setup-repeater`（请参阅“中继器”）可通过一条命令完成此类设置。
 
 :::note
-Virtual interfaces always use the frequency of the master interface. If the master interface selects the frequency automatically, they use the frequency that the master interface selected.
+虚拟接口始终使用主接口的频率。如果主接口自动选择频率，则虚拟接口使用主接口所选定的频率。
 :::
 
 ## Sniffer
 
 **Sub-menu:** `/interface/wireless/sniffer`
 
-The wireless sniffer captures frames including the radio header, the 802.11 header and other wireless-related information. It saves them in memory, in a file, or streams them to a server. The settings are in the [`sniffer` CLI reference](/docs/cli-reference/interface/wireless/sniffer).
+无线嗅探器捕获帧，包括射频头、802.11 报头和其他无线相关信息。它可将这些帧保存在内存中、保存到文件中，或以流式方式发送到服务器。相关设置位于 [`sniffer` CLI 参考](/docs/cli-reference/interface/wireless/sniffer)。
 
 :::note
-With `multiple-channels=yes`, the sniffer uses the channels of the interface's `scan-list`. Use `/interface/wireless/info/scan-list` to check them.
+启用 `multiple-channels=yes` 时，嗅探器使用接口 `scan-list` 中的信道。使用 `/interface/wireless/info/scan-list` 检查这些信道。
 :::
 
 ### Packets
 
 **Sub-menu:** `/interface/wireless/sniffer/packet`
 
-This sub-menu shows the captured packets.
+此子菜单显示捕获的数据包。
 
 ## Scan
 
-The `scan` command shows the access points in the frequency range of the interface's scan list. A scan without `background=yes` stops the interface operation: the wireless link is disconnected during the scan. A background scan runs while the interface operates and does not disconnect the link. The background scan works only with the 802.11 wireless protocol.
+`scan` 命令显示接口扫描列表频率范围内的接入点。未设置 `background=yes` 的扫描会停止接口运行：扫描期间无线链路断开。后台扫描在接口运行时执行，不会断开链路。后台扫描仅适用于 802.11 无线协议。
 
-The scan continues until you stop it. The `rounds` setting makes it go through the scan list the given number of times, for example in scripts. A scan of one round:
+扫描会持续进行，直到你将其停止。`rounds` 设置使扫描按指定次数遍历扫描列表，例如在脚本中。单轮扫描：
 
 ```ros
 /interface/wireless/scan wlan1 rounds=1
 ```
 
-The `save-file` option saves the results to a file for later analysis, for example from a script or the scheduler. Together with `rounds`, this also gets scan results from a remote wireless client: the command disconnects the wireless link, scans the scan list, saves the results to the file, ends the scan and connects the link again. Run it from a script or the scheduler on that client, because the link you use to reach it goes down during the scan:
+`save-file` 选项将结果保存到文件中，以便后续分析，例如从脚本或调度器中运行。与 `rounds` 配合使用时，还可获取远程无线客户端的扫描结果：该命令会断开无线链路、扫描扫描列表、将结果保存到文件，随后结束扫描并重新连接链路。请在客户端的脚本或调度器中运行该命令，因为用于访问客户端的链路在扫描期间会中断：
 
 ```ros
 /interface/wireless/scan wlan1 rounds=1 save-file=scan1
 ```
 
-To scan in the background, add `background=yes`:
+要在后台扫描，请添加 `background=yes`：
 
 ```ros
 /interface/wireless/scan wlan1 background=yes
 ```
 
-The background scan works in these conditions:
+后台扫描在以下条件下可用：
 
-- The wireless interface is enabled.
-- An interface in AP mode operates with the 802.11 protocol and is on a fixed channel (channel selection and the initial radar check are over).
-- An interface in station mode is connected to an access point with the 802.11 protocol.
+- 无线接口已启用。
+- 处于 AP 模式的接口使用 802.11 协议运行，且位于固定信道（信道选择和初始雷达检测已完成）。
+- 处于 station 模式的接口已连接到使用 802.11 协议的接入点。
 
-The scan also works on virtual wireless interfaces, with these limitations:
+扫描同样适用于虚拟无线接口，但存在以下限制：
 
-- The virtual interface and its master must be on a fixed channel (the master AP is running, or the master station is connected to an AP).
-- The scan covers only the channel of the master interface.
-- `background=yes|no` makes no difference: on a virtual interface, the scan does not disconnect clients or the AP, so it is always a background scan.
+- 虚拟接口及其主接口必须固定在一个信道上（主 AP 正在运行，或主 station 已连接到某个 AP）。
+- 扫描仅覆盖主接口所在的信道。
+- `background=yes|no` 没有区别：在虚拟接口上，扫描不会断开客户端或 AP，因此始终是后台扫描。
 
 ## Snooper
 
-The snooper monitors the frequencies of the scan list and shows which devices use each frequency. It is available in the console and in WinBox.
+snooper 用于监测扫描列表中的频率，并显示哪些设备正在使用各个频率。它可在控制台和 WinBox 中使用。
 
 **Sub-menu:** `/interface/wireless/snooper`
 
@@ -875,58 +875,58 @@ The snooper monitors the frequencies of the scan list and shows which devices us
 
 ![Wireless Snooper window listing frequencies, networks and stations with signal and traffic share](/img/fd8ec072bb88c200.webp)
 
-### Settings
+### 设置 {#settings}
 
-The snooper settings are `multiple-channels` (default `yes`), `channel-time` (default `200ms`) and `receive-errors` (default `no`).
+snooper 的设置项为 `multiple-channels`（默认 `yes`）、`channel-time`（默认 `200ms`）和 `receive-errors`（默认 `no`）。
 
 ![Wireless Snooper Settings with Multiple Channels selected and Channel Time 200 ms](/img/e9bdf175bc8c36cd.webp)
 
-## Spectral scan
+## 频谱扫描 {#spectral-scan}
 
-See the separate page [Spectral scan](/docs/wireless/abgn/spectral-scan).
+请参阅单独的页面 [Spectral scan](/docs/wireless/abgn/spectral-scan)。
 
 ## WDS
 
 **Sub-menu:** `/interface/wireless/wds`
 
-A WDS interface is a point-to-point link from an access point to another access point (or to a station in `station-wds` mode), with its own MAC address handling for transparent bridging. The `wds-mode` setting of the master interface decides how the links are created: only from static entries in this menu (`static`, `static-mesh`), or also dynamically (`dynamic`, `dynamic-mesh`), when the other device connects. A static WDS interface sets `master-interface` and the remote MAC address in `wds-address`. `wds-default-bridge` adds the WDS interfaces to a bridge (or a mesh) when they come up. The settings are in the [`wds` CLI reference](/docs/cli-reference/interface/wireless/wds), and [HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh) has an example.
+WDS 接口是从一个接入点到另一个接入点（或到处于 `station-wds` 模式的站点）的点对点链路，其自身具有用于透明网桥的 MAC 地址处理机制。主接口的 `wds-mode` 设置决定链路的创建方式：仅通过此菜单中的静态条目创建（`static`、`static-mesh`），或在另一台设备连接时动态创建（`dynamic`、`dynamic-mesh`）。静态 WDS 接口用于设置 `master-interface` 和 `wds-address` 中的远端 MAC 地址。`wds-default-bridge` 会在 WDS 接口启用时将其添加到网桥（或 mesh）中。相关设置位于 [`wds` CLI 参考](/docs/cli-reference/interface/wireless/wds)，[HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh) 中提供了一个示例。
 
 ## WPS
 
-The wireless interface supports both a WPS server and a WPS client.
+无线接口同时支持 WPS 服务器和 WPS 客户端。
 
 ### WPS server
 
-The WPS server lets wireless clients that support WPS connect to an access point protected with a pre-shared key without entering the key on the client.
+WPS 服务器使支持 WPS 的无线客户端能够连接到受预共享密钥保护的接入点，而无需在客户端输入密钥。
 
-The `wps-mode` setting of the wireless interface enables the WPS server:
+无线接口的 `wps-mode` 设置启用 WPS 服务器：
 
 ```ros
 /interface/wireless/set wlan1 wps-mode=push-button
 ```
 
-`wps-mode` has these options:
+`wps-mode` 具有以下选项：
 
-- `disabled`.
-- `push-button` - WPS is activated by pushing a physical button on the board (a few boards have such a button marked on the case or label).
-- `push-button-5s` - a further value of the setting; see the [`/interface/wireless` CLI reference](/docs/wireless/abgn/docs/cli-reference/interface/wireless).
-- `push-button-virtual-only` - WPS is activated by the "WPS Accept" button in the RouterOS wireless interface menu, or the `/interface/wireless/wps-push-button` command.
+- `disabled`。
+- `push-button` - 通过按下板卡上的物理按钮激活 WPS（少数板卡在外壳或标签上标有此类按钮）。
+- `push-button-5s` - 该设置的另一个值；请参阅 [`/interface/wireless` CLI 参考](/docs/wireless/abgn/docs/cli-reference/interface/wireless)。
+- `push-button-virtual-only` - 通过 RouterOS 无线接口菜单中的“WPS Accept”按钮或 `/interface/wireless/wps-push-button` 命令激活 WPS。
 
-The physical or virtual button enables WPS on the AP. If no client starts the WPS process within 2 minutes, the AP stops accepting WPS.
+物理按钮或虚拟按钮在 AP 上启用 WPS。如果客户端在 2 分钟内未启动 WPS 流程，AP 将停止接受 WPS。
 
-The WPS server is enabled by default on a few boards that have a physical WPS button marked, for example hAP lite, hAP, hAP ac lite, hAP ac and mAP lite.
+WPS 服务器在少数带有物理 WPS 按钮（例如 hAP lite、hAP、hAP ac lite、hAP ac 和 mAP lite）的板卡上默认启用。
 
-The WPS server works only when the AP interface has a pre-shared key authentication type. Otherwise the log shows `pre-shared key authentication not enabled, disable WPS`. Virtual AP interfaces can use WPS as well.
+WPS 服务器仅在 AP 接口使用预共享密钥认证类型时工作。否则日志会显示 `pre-shared key authentication not enabled, disable WPS`。虚拟 AP 接口也可以使用 WPS。
 
 ### WPS client
 
-The WPS client gets the pre-shared key configuration from an access point that has WPS enabled. Push the WPS button on the access point, then run the client:
+WPS 客户端从已启用 WPS 的接入点获取预共享密钥配置。按下接入点上的 WPS 按钮，然后运行客户端：
 
 ```ros
 /interface/wireless/wps-client wlan1
 ```
 
-The command shows what it received from the access point:
+该命令显示其从接入点接收到的内容：
 
 ```text
           status: disconnected, success
@@ -937,62 +937,62 @@ The command shows what it received from the access point:
       encryption: aes-ccm
 ```
 
-Additional settings of the `wps-client` command:
+`wps-client` 命令的其他设置：
 
-- `create-profile` - creates a security profile with the given name from the received security details, and sets the wireless interface to use it.
-- `ssid` - gets WPS information only from an access point with this SSID.
-- `mac-address` - gets WPS information only from an access point with this MAC address.
+- `create-profile` - 根据接收到的安全信息，使用指定名称创建安全配置文件，并将无线接口设置为使用该配置文件。
+- `ssid` - 仅从使用该 SSID 的接入点获取 WPS 信息。
+- `mac-address` - 仅从使用该 MAC 地址的接入点获取 WPS 信息。
 
 ## Repeater
 
-A wireless repeater receives the signal from an access point and repeats it on the same physical interface for local clients. This extends the wireless network. The `setup-repeater` command configures the interface to connect to the access point as a station, creates a virtual AP with the same SSID, creates a bridge and adds both interfaces to it.
+无线中继器从接入点接收信号，并在同一物理接口上为本地客户端转发该信号。这会扩展无线网络。`setup-repeater` 命令将接口配置为以站点身份连接到接入点，创建具有相同 SSID 的虚拟 AP，创建网桥并将两个接口都添加到该网桥中。
 
-If your access point **supports push-button WPS**, push its WPS button and run:
+如果接入点**支持按键式 WPS**，请按下其 WPS 按钮并运行：
 
 ```ros
 /interface/wireless/setup-repeater wlan1
 ```
 
-`setup-repeater` does the following:
+`setup-repeater` 执行以下操作：
 
-- Searches for an access point with WPS active.
-- Takes the SSID, the key and the channel from the access point.
-- Resets the configuration of the master interface (same as `reset-configuration`).
-- Removes all bridge ports that were added for virtual interfaces of this master, so that no dangling bridge ports remain.
-- Removes all virtual interfaces of this master.
-- Creates a security profile named `<interface>-<ssid>-repeater`. If such a profile already exists, it updates its settings.
-- Configures the master interface. The mode is `station-bridge` if the access point supports it, else `station-wds` if the access point supports WDS, else `station-pseudobridge`.
-- Creates a virtual AP with the same SSID and security profile as the master.
-- If the master interface is not in a bridge, creates a new bridge and adds the master interface to it.
-- Adds the virtual AP to the bridge of the master interface.
+- 搜索已启用 WPS 的接入点。
+- 从接入点获取 SSID、密钥和信道。
+- 重置主接口的配置（与 `reset-configuration` 相同）。
+- 移除为该主接口的虚拟接口添加的所有网桥端口，以免留下悬空的网桥端口。
+- 移除该主接口的所有虚拟接口。
+- 创建名为 `<interface>-<ssid>-repeater` 的安全配置文件。如果该配置文件已存在，则更新其设置。
+- 配置主接口。如果接入点支持，模式为 `station-bridge`；否则，如果接入点支持 WDS，模式为 `station-wds`；否则，模式为 `station-pseudobridge`。
+- 创建与主接口具有相同 SSID 和安全配置文件的虚拟 AP。
+- 如果主接口不在网桥中，则创建新网桥并将主接口添加到其中。
+- 将虚拟 AP 添加到主接口的网桥。
 
-If your access point **does not support WPS**, give the settings with these parameters:
+如果接入点**不支持 WPS**，请使用以下参数提供设置：
 
-- `address` - MAC address of the access point (optional).
-- `ssid` - SSID of the access point (optional).
-- `passphrase` - the key of the access point. With a passphrase, the command only scans for the access point and creates the security profile from the beacon information and this passphrase. Without it, the command uses WPS to get the passphrase.
+- `address` - 接入点的 MAC 地址（可选）。
+- `ssid` - 接入点的 SSID（可选）。
+- `passphrase` - 接入点的密钥。提供口令时，命令仅扫描接入点，并根据信标信息和该口令创建安全配置文件。不提供口令时，命令使用 WPS 获取口令。
 
-For example, when the access point accepts neither `station-bridge` nor WDS from this package, as a `wifi` access point does, `setup-repeater wlan2 ssid=Home passphrase=...` sets `wlan2` to `station-pseudobridge`, creates the virtual AP `wlan3`, the security profile `wlan2-Home-repeater` and the bridge `bridge1`.
+例如，当接入点既不接受此软件包中的 `station-bridge` 也不接受 WDS 时（`wifi` 接入点即如此），`setup-repeater wlan2 ssid=Home passphrase=...` 会将 `wlan2` 设置为 `station-pseudobridge`，并创建虚拟 AP `wlan3`、安全配置文件 `wlan2-Home-repeater` 和网桥 `bridge1`。
 
 ## Roaming
 
-### Station roaming
+### 站点漫游 {#station-roaming}
 
-Station roaming is available only for the 802.11 wireless protocol and only in station modes, with `station-roaming=enabled`. When a RouterOS wireless client is connected to the AP with the 802.11 protocol, it performs a background scan at intervals. When the background scan finds an AP with a better signal, the client tries to roam to that AP. The intervals between the background scans become shorter when the signal becomes worse, and longer when the signal gets better.
+站点漫游仅适用于 802.11 无线协议，且仅在站点模式下可用，并需设置 `station-roaming=enabled`。当 RouterOS 无线客户端使用 802.11 协议连接到 AP 时，它会定期执行后台扫描。当后台扫描发现信号更好的 AP 时，客户端会尝试漫游到该 AP。信号变差时，后台扫描间隔会缩短；信号变好时，间隔会延长。
 
 ## VLAN tagging
 
 **Sub-menu:** `/interface/wireless`
 
-VLAN tagging separates the traffic of virtual APs on the Ethernet side of an access point that bridges its wireless interfaces with Ethernet, for example the "management" and "guest" networks.
+VLAN 标记用于在接入点的以太网侧分隔虚拟 AP 的流量；该接入点将其无线接口与以太网桥接，例如“management”和“guest”网络。
 
-A VLAN is assigned to a wireless interface with `vlan-mode=use-tag` and `vlan-id`. The traffic that comes from the wireless clients gets this tag in the bridge, and only traffic with this tag is sent out over the wireless interface, untagged. Virtual APs need the 802.11 protocol; Nv2 has no virtual APs. `use-service-tag` uses an 802.1ad tag instead of 802.1Q. [VLANs on wireless](/docs/wireless/abgn/vlans-on-wireless) has a complete example with bridge VLAN filtering.
+通过 `vlan-mode=use-tag` 和 `vlan-id` 将 VLAN 分配给无线接口。来自无线客户端的流量在网桥中获得此标签，并且只有带此标签的流量才会以未打标签的形式通过无线接口发送出去。虚拟 AP 需要 802.11 协议；Nv2 不支持虚拟 AP。`use-service-tag` 使用 802.1ad 标签而不是 802.1Q。[无线接口上的 VLAN](/docs/wireless/abgn/vlans-on-wireless) 提供了包含网桥 VLAN 过滤的完整示例。
 
-A RADIUS server can assign users or groups of users to a VLAN when they authenticate to the network, with [RADIUS attributes](/docs/authentication-authorization-accounting/radius).
+RADIUS 服务器可在用户向网络进行身份验证时，使用 [RADIUS 属性](/docs/authentication-authorization-accounting/radius) 将用户或用户组分配到 VLAN。
 
-### VLAN tag override
+### VLAN 标签覆盖 {#vlan-tag-override}
 
-An access list rule or a RADIUS attribute can override the VLAN of the interface for one client. With this access list rule, the client `02:00:00:00:30:01` connects to the SSID of `wlan2`, but its traffic is in VLAN 222 instead of the VLAN of `wlan2`:
+访问列表规则或 RADIUS 属性可针对单个客户端覆盖接口的 VLAN。使用此访问列表规则时，客户端 `02:00:00:00:30:01` 连接到 `wlan2` 的 SSID，但其流量使用 VLAN 222，而不是 `wlan2` 的 VLAN：
 
 ```ros
 /interface/wireless/access-list
@@ -1000,25 +1000,25 @@ add mac-address=02:00:00:00:30:01 interface=wlan2 vlan-mode=use-tag \
     vlan-id=222
 ```
 
-With bridge VLAN filtering, add `wlan2` as a tagged port of VLAN 222 as well.
+使用网桥 VLAN 过滤时，还应将 `wlan2` 添加为 VLAN 222 的标记端口。
 
-This way traffic can be separated between wireless clients even on the same interface, but use it with care: only the broadcast and multicast traffic of the interface VLAN is sent out. If broadcast and multicast are necessary for the other (overridden) VLANs as well, use `multicast-helper=full`: it changes every multicast packet to unicast, and then it is sent only to the clients with a matching VLAN ID.
+这样即使在同一接口上，也能在无线客户端之间隔离流量，但请谨慎使用：只会发送接口 VLAN 的广播和多播流量。如果其他（被覆盖的）VLAN 也需要广播和多播，请使用 `multicast-helper=full`：它会将每个多播数据包转换为单播，然后仅发送给 VLAN ID 匹配的客户端。
 
 ## WinBox
 
-[WinBox](/docs/management-tools/winbox) shows the wireless menus in the Wireless window.
+[WinBox](/docs/management-tools/winbox) 在 Wireless 窗口中显示无线菜单。
 
 :::note
-Current Tx Power shows the transmit power used at a specific data rate. It is not supported for Atheros 802.11ac chips (for example QCA98xx).
+Current Tx Power 显示特定数据速率下使用的发射功率。Atheros 802.11ac 芯片（例如 QCA98xx）不支持该功能。
 :::
 
-## Interworking realms
+## Interworking 域 {#interworking-realms}
 
-The interworking profiles, including the `realms-raw` setting, are described on the [Interworking Profiles](/docs/wireless/abgn/interworking-profiles) page.
+包括 `realms-raw` 设置在内的 Interworking 配置文件说明请参阅 [Interworking Profiles](/docs/wireless/abgn/interworking-profiles) 页面。
 
-## Migration notes
+## 迁移说明 {#migration-notes}
 
-The following terminology and packaging changed in older RouterOS releases. This is kept only as a reference for anyone migrating a very old configuration — on current RouterOS none of it requires any action.
+以下术语和打包方式在较旧的 RouterOS 版本中发生了变化。此处仅作为参考，供迁移非常旧的配置时使用——在当前 RouterOS 中，这些都不需要采取任何操作。
 
-- **Superchannel / `frequency-mode`.** The `superchannel` frequency mode was previously called *Custom Frequency Upgrade* and required a special license key. It is now available on all installations without a key.
-- **Wireless driver packages.** Older RouterOS versions split wireless features across separate `wireless-rep`, `wireless-cm2`, and `wireless-fp` packages. They are now consolidated into the single `wireless` package, so features that once required one of those packages — virtual clients, background scan, WPS client, RADIUS VLAN assignment, and the `scan-list` step option — are part of the standard `wireless` package.
+- **Superchannel / `frequency-mode`。** `superchannel` 频率模式此前称为 *Custom Frequency Upgrade*，并需要特殊许可证密钥。现在所有安装均可使用，无需密钥。
+- **无线驱动软件包。** 较旧的 RouterOS 版本将无线功能拆分到单独的 `wireless-rep`、`wireless-cm2` 和 `wireless-fp` 软件包中。现在这些功能已整合到单个 `wireless` 软件包中，因此曾需要上述某个软件包的功能——虚拟客户端、后台扫描、WPS 客户端、RADIUS VLAN 分配和 `scan-list` 步进选项——现已成为标准 `wireless` 软件包的一部分。

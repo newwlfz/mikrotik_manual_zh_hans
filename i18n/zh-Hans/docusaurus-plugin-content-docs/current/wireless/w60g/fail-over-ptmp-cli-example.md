@@ -1,17 +1,18 @@
 ---
 sidebar_key: "wireless/w60g/fail-over-ptmp-cli-example"
 sidebar_position: 2
-title: "Fail-over PtMP CLI example"
-description: 'This page provides a step-by-step CLI guide for configuring automatic failover between 60Ghz and 5Ghz wireless links using MikroTik RouterOS, including bridge setup, interface bonding, and W60G device connection instructions.'
+title: "PtMP CLI 故障切换示例"
+description: "本页提供分步 CLI 指南，介绍如何使用 MikroTik RouterOS 在 60GHz 和 5GHz 无线链路之间配置自动故障转移，包括网桥设置、接口绑定以及 W60G 设备连接说明。"
 tags:
   - 'bridging'
   - 'bonding'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptmp-cli-example
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
+translated_at: "2026-12-19T13:39:50.382Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "PtMP CLI 故障切换示例"
 ---
 
 ## 摘要 {#summary}

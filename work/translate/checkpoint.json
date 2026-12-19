@@ -1,64 +1,61 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T131141Z-2f6984",
- "started_at": "2026-12-19T13:11:41.416Z",
- "started_ms": 1797685901416,
+ "run_id": "20261219T133951Z-22106a",
+ "started_at": "2026-12-19T13:39:51.305Z",
+ "started_ms": 1797687591305,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797687401416,
- "deadline": "2026-12-19T13:36:41.416Z",
+ "deadline_ms": 1797689091305,
+ "deadline": "2026-12-19T14:04:51.305Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T13:35:43.156Z",
- "stopped_ms": 1797687343156,
- "elapsed_ms": 1441740,
- "headroom_ms": 58260,
+ "finished_at": "2026-12-19T14:03:51.305Z",
+ "stopped_ms": 1797689031305,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "docs",
-  "file_rel": "wireless/abgn/wireless-interface.md",
-  "page_index": 24
+  "file_rel": "wireless/wifi/configuring-repeater.md",
+  "page_index": 21
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
+  "docs/wireless/abgn/hwmpplus-mesh.md",
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-  "docs/management-tools/console.md",
-  "docs/wired-connections/ethernet.md",
-  "docs/wireless/abgn/capsman/capsman-with-vlans.md",
-  "docs/wireless/abgn/hwmpplus-mesh.md",
-  "docs/wireless/abgn/capsman/ap-controller-capsman.md",
-  "docs/wireless/abgn/spectral-scan.md",
-  "docs/wireless/abgn/interworking-profiles.md",
-  "docs/wireless/abgn/vlans-on-wireless.md",
-  "docs/wireless/abgn.md",
-  "docs/wireless/abgn/nv2.md",
-  "docs/wireless/user-guides/enterprise-wireless-security-user.md",
-  "docs/wireless/abgn/wireless-troubleshooting.md",
-  "docs/wireless/user-guides.md",
-  "docs/wireless/w60g/distance-guide.md",
-  "docs/wireless/user-guides/wireless-station-modes.md",
-  "docs/wireless/w60g/fail-over-ptp-cli-example.md",
   "docs/wireless/w60g/fail-over-ptmp-cli-example.md",
+  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+  "docs/wireless/w60g/ptp-cli-example.md",
   "docs/wireless/w60g/fail-over-ptp-gui-example.md",
-  "docs/wireless/abgn/wireless-interface.md"
+  "docs/wireless/w60g/ptp-gui-example.md",
+  "docs/wireless/w60g.md",
+  "docs/wireless/wifi/capsman.md",
+  "docs/wireless/wifi/configuring-easymesh.md",
+  "docs/wireless/wifi/capsman/office-network.md",
+  "docs/wireless/wifi/configuring-enterprise-and-mac-authentication.md",
+  "docs/wireless/wifi/configuring-meshpoint.md",
+  "docs/wireless/abgn/wireless-interface.md",
+  "docs/wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
+  "docs/wireless/wifi/configuring-ppsk.md",
+  "docs/wireless/wifi/configuring-standalone-access-point.md",
+  "docs/wireless/wifi/configuring-repeater.md"
  ],
- "completed_pages": 24,
+ "completed_pages": 21,
  "pending": {
-  "blocks": 14431,
-  "titles": 422,
+  "blocks": 13868,
+  "titles": 414,
   "labels": 2,
-  "descriptions": 24,
-  "pages": 447,
-  "units": 14879,
+  "descriptions": 12,
+  "pages": 436,
+  "units": 14296,
   "bySection": {
    "docs": {
-    "blocks": 860,
-    "titles": 18,
+    "blocks": 297,
+    "titles": 10,
     "sidebar_labels": 0,
-    "descriptions": 22
+    "descriptions": 10
    },
    "docs-7.25": {
     "blocks": 99,
@@ -132,96 +129,8 @@
    },
    {
     "section": "docs",
-    "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 124,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/w60g/fail-over-ptmp-cli-example.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/w60g/fail-over-ptp-gui-example.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/w60g/ptp-cli-example.md",
-    "blocks": 22,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/w60g/ptp-gui-example.md",
-    "blocks": 20,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/w60g.md",
-    "blocks": 68,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/capsman/office-network.md",
-    "blocks": 58,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/capsman.md",
-    "blocks": 53,
-    "title": false,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/configuring-easymesh.md",
-    "blocks": 47,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/configuring-enterprise-and-mac-authentication.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "wireless/wifi/configuring-meshpoint.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "wireless/wifi/configuring-outdoor-cpe-to-ap-links.md",
-    "blocks": 40,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -229,15 +138,15 @@
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-ppsk.md",
-    "blocks": 28,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-repeater.md",
-    "blocks": 27,
+    "blocks": 9,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -245,7 +154,7 @@
    {
     "section": "docs",
     "path": "wireless/wifi/configuring-standalone-access-point.md",
-    "blocks": 30,
+    "blocks": 24,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -3679,26 +3588,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1565,
-  "shard_entries": 47414,
-  "merged_entries": 46963
+  "shard_files": 1570,
+  "shard_entries": 47935,
+  "merged_entries": 47481
  },
  "counts": {
-  "translated": 820,
-  "llm_translated": 395,
-  "tm_reused": 425,
-  "titles": 14,
+  "translated": 759,
+  "llm_translated": 409,
+  "tm_reused": 350,
+  "titles": 10,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T124014Z-e980ea",
+  "run_id": "20261219T131141Z-2f6984",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T12:40:14.392Z",
-  "finished_at": "2026-12-19T13:04:35.610Z",
+  "started_at": "2026-12-19T13:11:41.416Z",
+  "finished_at": "2026-12-19T13:35:43.156Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 656,
-  "tm_merged_entries": 46367
+  "translated": 820,
+  "tm_merged_entries": 46963
  }
 }

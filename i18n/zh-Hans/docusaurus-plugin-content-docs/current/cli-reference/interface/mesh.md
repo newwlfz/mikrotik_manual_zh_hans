@@ -2,11 +2,7 @@
 sidebar_key: "cli-reference/interface/mesh"
 title: "mesh"
 source: https://manual.mikrotik.com/docs/cli-reference/interface/mesh
-captured_at: '2026-12-16T13:58:28.995Z'
-translated_at: "2026-12-18T00:33:01.901Z"
-translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+captured_at: '2026-12-18T09:09:40.362Z'
 ---
 
 -----------
@@ -14,7 +10,7 @@ translation_source: "llm"
 ## interface/mesh 
 **类型：** 目录
 
-HWMP+ mesh 接口。请参阅 [HWMP+ mesh](/docs/wireless/abgn/hwmpplus-mesh)。
+HWMP+ mesh 接口。请参阅 [HWMP+ 网状网络](../../wireless/abgn/hwmpplus-mesh.md)。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="X" typ="disabled">disabled</ArgTableRow>

@@ -1,18 +1,19 @@
 ---
 sidebar_key: "wireless/w60g/fail-over-ptp-gui-example"
 sidebar_position: 4
-title: "Fail-over PtP GUI example"
-description: 'This guide demonstrates configuring automatic failover between a 60GHz wireless bridge and a bonded 5GHz interface using MikroTik RouterOS GUI, including bridge setup, wireless mode selection, and security profile creation for seamless redundancy.'
+title: "故障切换 PtP GUI 示例"
+description: "本指南演示如何使用 MikroTik RouterOS 图形界面，在 60GHz 无线网桥与绑定的 5GHz 接口之间配置自动故障转移，包括网桥设置、无线模式选择以及创建安全配置文件以实现无缝冗余。"
 tags:
   - 'bonding'
   - 'wireless'
   - 'winbox'
 source: https://manual.mikrotik.com/docs/wireless/w60g/fail-over-ptp-gui-example
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
+translated_at: "2026-12-19T13:39:50.382Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "故障切换 PtP GUI 示例"
 ---
 
 ## 摘要 {#summary}
@@ -82,84 +83,84 @@ translation_source: "llm"
 
 **![WinBox Security Profiles dialog with dynamic keys and WPA2 pre-shared key highlighted](/img/152343ce0e0acf7d.webp)**
 
-### For bridge device
+### 用于网桥设备 {#for-bridge-device}
 
-1. Open the **Interfaces** menu;
-2. Double click on the **wlan1** interface;
-3. Press on the **Wireless** sub-menu and set mode to **bridge** (or **ap-bridge** for PtmP);
-4. Set **SSID**, **password** and **country**;
-5. Press on the **Advanced Mode**;
+1. 打开 **Interfaces** 菜单；
+2. 双击 **wlan1** 接口；
+3. 点击 **Wireless** 子菜单，并将 mode 设置为 **bridge**（对于 PtmP 使用 **ap-bridge**）；
+4. 设置 **SSID**、**password** 和 **country**；
+5. 点击 **Advanced Mode**；
 
 ![WinBox wlan1 dialog on the Wireless tab with mode bridge, 5 GHz band, SSID and country etsi highlighted](/img/b548cbf46135d6c8.webp)
 
-1. Choose your **Security Profile**;
-2. **Apply** your changes;
-3. Press **enable** to start transmitting.
+1. 选择 **Security Profile**；
+2. **Apply** 更改；
+3. 点击 **enable** 开始发射。
 
 ![WinBox wlan1 wireless dialog in bridge mode with Security Profile set to PasswordProfile](/img/111658df04501ba6.webp)
 
-### For station device
+### 用于 station 设备 {#for-station-device}
 
-1. Open the **Interfaces** menu;
-2. Double click on the **wlan1** interface;
-3. Open the **Wireless** sub-menu and set mode to **station-bridge**;
-4. Set **SSID**, **password** and **country**;
-5. Open the **advanced** mode (similar to the bridge device\*);
-6. Choose **Security Profile**;
-7. **Apply** your changes;
-8. Press **enable** to start transmitting.
+1. 打开 **Interfaces** 菜单；
+2. 双击 **wlan1** 接口；
+3. 打开 **Wireless** 子菜单，并将模式设置为 **station-bridge**；
+4. 设置 **SSID**、**password** 和 **country**；
+5. 打开 **advanced** 模式（类似于网桥设备\*）；
+6. 选择 **Security Profile**；
+7. **Apply** 使更改生效；
+8. 按 **enable** 开始发送。
 
 ![WinBox wlan1 wireless dialog in station bridge mode with the PasswordProfile security profile highlighted](/img/ccd706458bd9b7df.webp)
 
-*If everything is done correctly - running (R) flags should appear as shown in the screenshot:*  
-![Two WinBox Interface lists with the running R flag on the wireless interfaces](/img/6c356acee6743a8a.webp)
+*如果所有操作均正确完成，应出现运行 (R) 标志，如截图所示：*  
+![两个 WinBox Interface 列表，无线接口上显示运行 R 标志](/img/6c356acee6743a8a.webp)
 
-## Configure bonding
+## 配置 bonding {#configure-bonding}
 
-*Configure bonding and assign slave interfaces in this setup it is selected as the built-in wlan1 interface, but it can also be an ether interface in other kinds of setups.*
+*配置 bonding 并分配从接口：本设置中将其选为内置的 wlan1 接口，但在其他类型的设置中也可以是 ether 接口。*
 
-### For bridge device
+### 用于网桥设备 {#for-bridge-device-1}
 
-1. Press the **Bonding** sub-menu;
-2. Add a new member with "**+**";
-3. Add interface members (**wlan1** and **wlan60-station-1**) to the **bonding** interface as **Slaves**;
-4. Add interface member **wlan60-station-1** as the **Primary** interface;
-5. Choose Mode as **active backup**;
-6. **Apply** the configuration.
+1. 点击 **Bonding** 子菜单；
+2. 使用“**+**”添加新成员；
+3. 将接口成员（**wlan1** 和 **wlan60-station-1**）作为 **Slaves** 添加到 **bonding** 接口；
+4. 将接口成员 **wlan60-station-1** 添加为 **Primary** 接口；
+5. 将 Mode 选择为 **active backup**；
+6. **Apply** 该配置。
 
 ![WinBox bonding interface dialog on the bridge device with active-backup mode and the primary interface](/img/5dcc3469009f324b.webp)
 
-### For station device
+### 用于 station 设备 {#for-station-device-1}
 
-1. Press on the **Bonding** sub-menu;
-2. Add a new member with "**+**";
-3. Add interface members (**wlan1** and **wlan60-1**) to the **bonding** interface as **Slaves**;
-4. Add the interface member **wlan60-1** as the **Primary** interface;
-5. Choose Mode as **active backup**;
-6. **Apply** the configuration.
+1. 点击 **Bonding** 子菜单；
+2. 使用“**+**”添加新成员；
+3. 将接口成员（**wlan1** 和 **wlan60-1**）作为 **Slaves** 添加到 **bonding** 接口；
+4. 将接口成员 **wlan60-1** 添加为 **Primary** 接口；
+5. 将模式选择为 **active backup**；
+6. **应用**配置。
 
 ![WinBox bonding interface dialog on the station device with active-backup mode and the primary interface](/img/d305d625521b39c0.webp)
 
-## Add ether1 and bonding1 to the bridge
+## 将 ether1 和 bonding1 添加到网桥 {#add-ether1-and-bonding1-to-the-bridge}
 
-*Configuring bridge settings including the bonding interface is mandatory for the active-backup to work on used devices (In this case bridge and station device settings are the same):*
+*配置网桥设置（包括 bonding 接口）对于 active-backup 在所使用设备上生效是必需的（本例中网桥与 station 设备的设置相同）：*
 
-1. Press on the **Bridge** sub-menu;
-2. Add a new member with "**+**";
-3. Add the interface member as **ether1** and the Bridge member as **bridge1**;
-4. **Apply** the configuration;
+1. 点击 **Bridge** 子菜单；
+2. 使用“**+**”添加新成员；
+3. 将接口成员添加为 **ether1**，并将网桥成员添加为 **bridge1**；
+4. **应用**配置；
 
 *![WinBox Bridge Ports dialog adding ether1 to bridge1](/img/e4b242fa377fc206.webp)*
 
-1. Press on the **Bridge** sub-menu;
-2. Add a new member with "**+**";
-3. Add the interface member as **bonding1** and the Bridge member as **bridge1**;
-4. **Apply** the configuration.
+1. 点击 **Bridge** 子菜单；
+2. 使用“**+**”添加新成员；
+3. 将接口成员设为 **bonding1**，将网桥成员设为 **bridge1**；
+4. **应用**配置。
 
 *![WinBox Bridge Ports dialog adding the bonding1 interface to bridge1](/img/3efb230842ca5e1b.webp)*
 
-## Additional configuration
+## 附加配置 {#additional-configuration}
 
-Interfaces, when enabled from greyed out, will become active.
+接口从灰色状态启用后即变为活动状态。
 
-Link should be established after all previously explained steps are done. It's recommended to set up an administrator password on both devices.
+完成上述所有步骤后，应已建立链路。建议在两台设备上都设置管理员密码。
