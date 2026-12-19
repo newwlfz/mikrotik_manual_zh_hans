@@ -3,7 +3,7 @@ title: "Intercell"
 slug: /intercell
 source: https://manual.mikrotik.com/hardware/intercell
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:27:22.131Z"
+translated_at: "2026-12-19T20:57:25.311Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -194,75 +194,75 @@ Intercell 10 B38+B39 是一款室外双载波时分双工 LTE（TDD-LTE）基站
 
 ![Intercell connector panel with numbered power, antenna, indicator, Ethernet, and SFP positions.](/img/bc9e352c53b5b238.webp)
 
-1. Power supply connector.
-2. Antenna connectors.
-3. Power indicator LED.
-4. Activity indicator LED.
-5. GPS antenna connector.
-6. SNIFF antenna connector.
-7. Ethernet connector.
-8. SFP connector.
+1. 电源接口。
+2. 天线接口。
+3. 电源指示灯 LED。
+4. 活动指示灯 LED。
+5. GPS 天线接口。
+6. SNIFF 天线接口。
+7. 以太网接口。
+8. SFP 接口。
 
-## Hardware specifications
+## 硬件规格 {#hardware-specifications}
 
-| Specification | Value |
+| 规格 | 值 |
 | --- | --- |
-| LTE bands | TDD B38: 2570–2620 MHz. TDD B39: 1880–1920 MHz. |
-| Channel bandwidth | 5, 10, 15, or 20 MHz. |
-| Peak rate per carrier at 20 MHz | Downlink: 140 Mbps (256QAM, SF2). Uplink: 30 Mbps (64QAM, SF1). |
-| Peak rate with carrier aggregation at 20 MHz | Downlink: 280 Mbps (256QAM, SF2). Uplink: 60 Mbps (64QAM, SF1). |
-| User capacity | 2 × 196 RRC-connected users and 2 × 96 active users. |
-| Synchronization | GPS, IEEE 1588v2, and network listening. |
-| Backhaul interfaces | One RJ45 Gigabit Ethernet port and one optical SFP port. |
-| RF connectors | Six: four antenna connectors, one sniffer connector, and one GPS/BeiDou connector. |
-| Maximum output power | 40 ± 1 dBm per antenna. Configure transmit power to stay within the 40 dBm limit. |
+| LTE 频段 | TDD B38：2570–2620 MHz。TDD B39：1880–1920 MHz。 |
+| 信道带宽 | 5、10、15 或 20 MHz。 |
+| 20 MHz 下每载波的峰值速率 | 下行：140 Mbps（256QAM，SF2）。上行：30 Mbps（64QAM，SF1）。 |
+| 20 MHz 下载波聚合的峰值速率 | 下行：280 Mbps（256QAM，SF2）。上行：60 Mbps（64QAM，SF1）。 |
+| 用户容量 | 2 × 196 个 RRC 连接用户和 2 × 96 个活跃用户。 |
+| 同步 | GPS、IEEE 1588v2 和网络监听。 |
+| 回传接口 | 1 个 RJ45 千兆以太网端口和 1 个 SFP 光端口。 |
+| 射频接口 | 6 个：4 个天线接口、1 个嗅探器接口和 1 个 GPS/BeiDou 接口。 |
+| 最大输出功率 | 每个天线 40 ± 1 dBm。配置发射功率，使其保持在 40 dBm 限制以内。 |
 
-## Accessories
+## 配件 {#accessories}
 
-The package includes:
+该包装包含：
 
-- Power cable with a plug. The power supply is not included.
-- [S-31DLC20D SFP module](https://mikrotik.com/product/S-31DLC20D-181).
-- [RBGESP Ethernet surge protector](https://mikrotik.com/product/rbgesp).
-- N/SMA-JK converter.
-- Lightning protection for the GPS and sniffer connectors.
-- Installation bracket.
-- Large-pole installation accessories.
+- 带插头的电源线。不含电源。
+- [S-31DLC20D SFP 模块](https://mikrotik.com/product/S-31DLC20D-181)。
+- [RBGESP 以太网浪涌保护器](https://mikrotik.com/product/rbgesp)。
+- N/SMA-JK 转接头。
+- GPS 和 sniffer 连接器的防雷保护。
+- 安装支架。
+- 大型立杆安装配件。
 
-See the [MikroTik wired interface compatibility table](./docs/wired-connections/mikrotik-wired-interface-compatibility/) for SFP module compatibility.
+SFP 模块兼容性请参阅 [MikroTik 有线接口兼容性表](./docs/wired-connections/mikrotik-wired-interface-compatibility/)。
 
-## Upgrade example
+## 升级示例 {#upgrade-example}
 
-[Download the firmware upgrade example (PDF)](./img/intercell-upgrade-example.pdf), with screenshots for checking the firmware version, selecting an image, and verifying the upgrade.
+[下载固件升级示例（PDF）](./img/intercell-upgrade-example.pdf)，其中包含检查固件版本、选择镜像以及验证升级的截图。
 
-## B38 configuration example 
+## B38 配置示例 {#b38-configuration-example}
 
-[Download the B38 configuration example (PDF)](./img/intercell-b38-cfg-example.pdf), with screenshots for adapting the cell configuration to band 38 and rebooting the device.
+[下载 B38 配置示例（PDF）](./img/intercell-b38-cfg-example.pdf)，其中包含用于将小区配置适配到频段 38 并重启设备的截图。
 
 ## Intercell built-in EPC 
 
-[Download the built-in EPC configuration document (PDF)](./img/intercell-built-in-epc.pdf), covering network topology, Evolved Packet Core (EPC) parameters, and subscriber configuration.
+[下载内置 EPC 配置文档（PDF）](./img/intercell-built-in-epc.pdf)，内容涵盖网络拓扑、演进分组核心网（EPC）参数和用户配置。
 
-## Reset configuration through the serial console 
+## 通过串口控制台重置配置 {#reset-configuration-through-the-serial-console}
 
-[Download the serial-console reset instructions (PDF)](./img/intercell-reset-serial-console.pdf), including chassis access, serial connection, and configuration-file removal.
+[下载串口控制台重置说明（PDF）](./img/intercell-reset-serial-console.pdf)，其中包括机箱访问、串口连接和配置文件移除。
 
 :::warning
-The serial-console procedure removes configuration files and restores the default configuration after a reboot.
+串口控制台操作会移除配置文件，并在重启后恢复默认配置。
 :::
 
-## Configuration import 
+## 配置导入 {#configuration-import}
 
-[Download the configuration import example (PDF)](./img/intercell-cfg-import.pdf), covering data-model version matching and import of the Device and Cndata configuration files.
+[下载配置导入示例（PDF）](./img/intercell-cfg-import.pdf)，涵盖数据模型版本匹配，以及 Device 和 Cndata 配置文件的导入。
 
-## Monitoring 
+## 监控 {#monitoring}
 
-[Download the protocol-stack log viewer document (PDF)](./img/intercell-monitoring.pdf), covering the monitoring tool and log analysis.
+[下载协议栈日志查看器文档（PDF）](./img/intercell-monitoring.pdf)，内容涵盖监控工具和日志分析。
 
-## Full dual-carrier configuration 
+## 完整的双载波配置 {#full-dual-carrier-configuration}
 
-[Download the full dual-carrier configuration document (PDF)](./img/intercell-dual-carrier-configuration.pdf), covering initial setup, network and radio configuration, and maintenance.
+[下载完整的双载波配置文档（PDF）](./img/intercell-dual-carrier-configuration.pdf)，内容涵盖初始设置、网络和无线电配置以及维护。
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device runs Intercell HeNB software. RouterOS is not supported.
+该设备运行 Intercell HeNB 软件。不支持 RouterOS。

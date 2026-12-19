@@ -439,6 +439,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "Intercell",
+   "original": "Intercell",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "KNOT",
    "original": "KNOT",
    "reason": "model-kept-proper-noun"
@@ -499,6 +504,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "LAMP 5G R16",
+   "original": "LAMP 5G R16",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LDF LTE6 kit",
+   "original": "LDF LTE6 kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "LDP",
    "original": "LDP",
    "reason": "model-kept-proper-noun"
@@ -514,8 +529,33 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "LHG LTE18 kit",
+   "original": "LHG LTE18 kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "LHG Lite60",
    "original": "LHG Lite60",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHG R",
+   "original": "LHG R",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHG kit-series",
+   "original": "LHG kit-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHGG LTE6 kit",
+   "original": "LHGG LTE6 kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHGG LTE7 kit",
+   "original": "LHGG LTE7 kit",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -551,6 +591,21 @@
   {
    "key": "LtAP LR8G LTE6 kit",
    "original": "LtAP LR8G LTE6 kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LtAP LTE12 ax",
+   "original": "LtAP LTE12 ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LtAP mini",
+   "original": "LtAP mini",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LtAP mini kit-series",
+   "original": "LtAP mini kit-series",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -1201,6 +1256,11 @@
   {
    "key": "hAP ac3",
    "original": "hAP ac3",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "hAP ac3 LTE6 kit",
+   "original": "hAP ac3 LTE6 kit",
    "reason": "model-kept-proper-noun"
   },
   {

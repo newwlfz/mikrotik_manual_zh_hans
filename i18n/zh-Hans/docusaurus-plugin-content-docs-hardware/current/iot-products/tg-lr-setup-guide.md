@@ -1,12 +1,13 @@
 ---
-title: "TG-LR82 / TG-LR92 User Manual"
+title: "TG-LR82 / TG-LR92 用户手册"
 slug: /tg-lr-setup-guide
 source: https://manual.mikrotik.com/hardware/tg-lr-setup-guide
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:27:22.131Z"
+translated_at: "2026-12-19T20:57:25.311Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "TG-LR82 / TG-LR92 用户手册"
 ---
 
 <span id="tg-lr"></span>
@@ -1744,17 +1745,13 @@ data activity-cal <profile-mask>,<cal-level>,<cal-led>
 | 1 | u8 | <span id="content-len"></span>content-len | 内容长度 |
 | 0 |  | <span id="content-binary-blob"></span>content-binary-blob | 内容块的二进制数据 |
 
-### Example Configurations
+### 示例配置 {#example-configurations}
 
-The examples below are downlink configuration scripts and assume the device is
-joined. Most examples use profile 5, which is empty by default, so existing
-profile settings remain unchanged. The day/night example also uses the factory
-default profile 0 and leaves profile 0 unchanged.
+以下示例为下行链路配置脚本，并假设设备已加入。大多数示例使用配置文件 5，该配置文件默认为空，因此现有配置文件设置保持不变。白天/夜晚示例还使用出厂默认配置文件 0，并保持配置文件 0 不变。
 
-#### Temperature and Humidity Reporting
+#### 温度和湿度上报 {#temperature-and-humidity-reporting}
 
-Configure profile 5 to report temperature and humidity every 15 minutes and
-battery voltage every 6 hours:
+在配置文件 5 中配置每 15 分钟上报温度和湿度，每 6 小时上报电池电压：
 
 ```none
 data poll-cfg 32,900,0,0,0,0,0,0,21600
@@ -1763,16 +1760,13 @@ frame set-cfg 32,21600,0,0,dev-health
 app profile 5,1
 ```
 
-The [current-state](./hardware/tg-lr-setup-guide/#current-state) frame carries temperature, humidity, and the remaining
-device state fields. Battery voltage is sent in the [dev-health](./hardware/tg-lr-setup-guide/#dev-health) frame. Profile
-5 is empty by default, so orientation and activity monitoring are not needed.
+[current-state](./hardware/tg-lr-setup-guide/#current-state) 帧包含温度、湿度和其余设备状态字段。电池电压在 [dev-health](./hardware/tg-lr-setup-guide/#dev-health) 帧中发送。profile 5 默认为空，因此不需要方向监测和活动监测。
 
 <span id="door-window-switch"></span>
 
 #### Door/Window Switch
 
-Use profile 5. The device sends [current-state](./hardware/tg-lr-setup-guide/#current-state) every 6 hours and reports
-immediately when the magnet switch changes state:
+使用 profile 5。设备每 6 小时发送一次 [current-state](./hardware/tg-lr-setup-guide/#current-state)，并在磁开关状态变化时立即上报：
 
 ```none
 mag cfg 600,1,1
@@ -1782,20 +1776,13 @@ data set-rule 0,mag_sw_etm < 2,,,,,,,current-state,mag-switch
 app profile 5,1
 ```
 
-*mag cfg 600,1,1* enables PIN protection for normal magnet commands with a
-600-second PIN-mode timeout and selects pulse LED blink mode. Magnet switch
-events continue to work normally; the PIN is supplied with the device.
+*mag cfg 600,1,1* 为常规磁铁命令启用 PIN 保护，PIN 模式超时为 600 秒，并选择脉冲 LED 闪烁模式。磁开关事件仍可正常工作；PIN 随设备提供。
 
-The rule uses the elapsed time since the last magnet switch change, so either
-opening or closing triggers [current-state](./hardware/tg-lr-setup-guide/#current-state) and [mag-switch](./hardware/tg-lr-setup-guide/#mag-switch). The latter
-contains the full counter and last-change timestamp. Bit 0 of [mag_sw_cnt_u8](./hardware/tg-lr-setup-guide/#mag-sw-cnt-u8)
-is the current switch state.
+该规则使用自上次磁开关状态变化以来经过的时间，因此无论打开还是关闭都会触发 [current-state](./hardware/tg-lr-setup-guide/#current-state) 和 [mag-switch](./hardware/tg-lr-setup-guide/#mag-switch)。后者包含完整计数器和上次变化时间戳。[mag_sw_cnt_u8](./hardware/tg-lr-setup-guide/#mag-sw-cnt-u8) 的第 0 位为当前开关状态。
 
-#### Threshold Alarm With Cooldown
+#### 带冷却的阈值警报 {#threshold-alarm-with-cooldown}
 
-Use profile 5. Rule 0 is a five-minute cooldown gate. Rule 1 sends an alarm and
-resets the gate when temperature exceeds 30 C. The event contains both the
-temperature value and the rule ID:
+使用配置文件 5。Rule 0 是五分钟冷却门控。Rule 1 在温度超过 30 C 时发送警报并重置门控。事件同时包含温度值和规则 ID：
 
 ```none
 data poll-cfg 32,30
@@ -1807,16 +1794,11 @@ data set-rule 1,temperature > 30,&0,,temperature,meta_rule_id,,,current-state,,,
 app profile 5,1
 ```
 
-The timer is preset so the first alarm can trigger immediately. After each
-alarm, [timer_1](./hardware/tg-lr-setup-guide/#timer-1) is reset and the gate closes for five minutes. The expected uplink
-is [current-state](./hardware/tg-lr-setup-guide/#current-state) plus a [device-events](./hardware/tg-lr-setup-guide/#device-events) frame containing the temperature and
-*data_rule* 1.
+定时器已预设，因此首次警报可立即触发。每次警报后，[timer_1](./hardware/tg-lr-setup-guide/#timer-1) 会重置，门控关闭五分钟。预期的上行链路是 [current-state](./hardware/tg-lr-setup-guide/#current-state) 加上一个 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧，其中包含温度和 *data_rule* 1。
 
-#### Impact and Free Fall Profile Switch
+#### 冲击与自由落体配置文件切换 {#impact-and-free-fall-profile-switch}
 
-Use profile 5 and configure impact and free-fall detection for it. The
-*app profile 5,1* command at the end activates profile 5 and makes it the
-default:
+使用配置文件 5，并为其配置冲击检测和自由落体检测。末尾的 *app profile 5,1* 命令会激活配置文件 5，并将其设为默认：
 
 ```none
 data acc-cfg 32,0,1,1,1,8,0,1,7,0,13,2,0,1
@@ -1826,21 +1808,16 @@ data set-rule 1,free_fall_etm < 15,,,meta_rule_id,,,,motion-events
 app profile 5,1
 ```
 
-The expected uplink is [impact-count](./hardware/tg-lr-setup-guide/#impact-count) or [motion-events](./hardware/tg-lr-setup-guide/#motion-events) plus a
-[device-events](./hardware/tg-lr-setup-guide/#device-events) frame that identifies rule 0 or 1.
+预期的上行链路为 [impact-count](./hardware/tg-lr-setup-guide/#impact-count) 或 [motion-events](./hardware/tg-lr-setup-guide/#motion-events) 加上一个 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧，该帧用于标识规则 0 或 1。
 
 :::warning
 
-Impact and free-fall detection cannot be used while [Activity
-Monitor](./hardware/tg-lr-setup-guide/#activity-monitor) is enabled.
-
+启用 [Activity Monitor](./hardware/tg-lr-setup-guide/#activity-monitor) 时，不能使用冲击检测和自由落体检测。
 :::
 
-#### Orientation Change Event
+#### 方向变化事件 {#orientation-change-event}
 
-Use the last profile, profile 5, and orientation EMA; no reference vectors are
-needed. A change of at least 20 degrees relative to the orientation EMA
-generates an event:
+使用最后一个配置文件，即配置文件 5，并采用方向 EMA；不需要参考向量。相对于方向 EMA 变化至少 20 度时会生成事件：
 
 ```none
 data orient-cfg 32,1,2,3
@@ -1850,20 +1827,15 @@ data set-rule 0,angle_ema >= 20,,,angle_ema,meta_rule_id,,,device-orientation
 app profile 5,1
 ```
 
-The expected uplink is [device-orientation](./hardware/tg-lr-setup-guide/#device-orientation) plus a [device-events](./hardware/tg-lr-setup-guide/#device-events) frame with
-the measured [angle_ema](./hardware/tg-lr-setup-guide/#angle-ema) and *data_rule* 1. *orient-cnt* 20 sets the EMA time
-constant to approximately 30 seconds at the 3-second orientation polling
-interval. The example makes profile 5 the default.
+预期的上行内容为 [device-orientation](./hardware/tg-lr-setup-guide/#device-orientation) 加上一个 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧，该帧包含测量得到的 [angle_ema](./hardware/tg-lr-setup-guide/#angle-ema) 以及 *data_rule* 1。*orient-cnt* 20 在 3 秒的方向轮询间隔下将 EMA 时间常数设置为约 30 秒。该示例将配置文件 5 设为默认。
 
 #### Magnet-Only Setup
 
-Use case: prepare a TG-LR device for a door/window installation without any
-downlinks. The device starts in [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown), so the settings are applied first
-and the device is activated last.
+使用场景：为门窗安装准备 TG-LR 设备，且不使用任何下行链路。设备初始处于 [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown) 状态，因此先应用设置，最后再激活设备。
 
 <span id="id52"></span>
 
-**Magnet-only setup for profile 2**
+**配置文件 2 的仅磁铁设置**
 
 | Step | Sequence | Action |
 | --- | --- | --- |
@@ -1871,16 +1843,11 @@ and the device is activated last.
 | 2 | `4-1-3` | Switch to profile 2 (Magnet Switch) and make it the default. |
 | 3 | `2` | Activate the device and start it in [RUN](./hardware/tg-lr-setup-guide/#run) mode. The device restarts and joins the network. |
 
-After the device joins, it uses profile 2 by default and sends
-[current-state](./hardware/tg-lr-setup-guide/#current-state), [mag-switch](./hardware/tg-lr-setup-guide/#mag-switch), and [device-events](./hardware/tg-lr-setup-guide/#device-events) every 60 minutes. A
-[mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt) event is generated when the magnet has been removed for at least
-20 seconds. The secondary band remains disabled and profile 2 remains the
-default after reboot.
+设备加入后，默认使用 profile 2，并每 60 分钟发送 [current-state](./hardware/tg-lr-setup-guide/#current-state)、[mag-switch](./hardware/tg-lr-setup-guide/#mag-switch) 和 [device-events](./hardware/tg-lr-setup-guide/#device-events)。当磁铁被移开至少 20 秒时，会生成一个 [mag_sw_cnt](./hardware/tg-lr-setup-guide/#mag-sw-cnt) 事件。重启后，辅助频段仍保持禁用，profile 2 仍为默认配置。
 
-#### Confirmed Event Journal
+#### 确认式事件日志 {#confirmed-event-journal}
 
-Use profile 5 to store temperature, humidity, and battery voltage as events. The
-event frame is sent as a confirmed message in batches:
+使用 profile 5 将温度、湿度和电池电压存储为事件。事件帧以确认消息的形式分批发送：
 
 ```none
 data poll-cfg 32,60,0,0,0,0,0,1,120
@@ -1893,34 +1860,20 @@ frame set-cfg 32,360,1,1,device-events
 app profile 5,1
 ```
 
-Temperature and humidity are sampled and stored every 60 seconds. Battery
-voltage is sampled and stored every 120 seconds. The first rule uses [timer_1](./hardware/tg-lr-setup-guide/#timer-1)
-and resets it; the second rule uses [timer_2](./hardware/tg-lr-setup-guide/#timer-2) and resets it. *data timer 0,0*
-clears both timers, so the first temperature/humidity event is generated after
-60 seconds and the first battery event after 120 seconds.
+每 60 秒采样并存储一次温度和湿度。每 120 秒采样并存储一次电池电压。第一条规则使用 [timer_1](./hardware/tg-lr-setup-guide/#timer-1) 并将其重置；第二条规则使用 [timer_2](./hardware/tg-lr-setup-guide/#timer-2) 并将其重置。*data timer 0,0* 会清除两个定时器，因此首个温度/湿度事件在 60 秒后生成，首个电池事件在 120 秒后生成。
 
-[data event-cfg](./hardware/tg-lr-setup-guide/#data-event-cfg) stores up to 100 events. The send threshold is set to 101,
-which is above the maximum stored event count, so automatic event flushing is
-effectively disabled. Events are sent when the [device-events](./hardware/tg-lr-setup-guide/#device-events) frame is
-scheduled by [frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg) every six minutes or on network join. *send-all*
-drains the remaining events after a frame. The [device-events](./hardware/tg-lr-setup-guide/#device-events) frame is
-confirmed, so pending events are sent after a normal leave/rejoin recovery.
-Event timestamps become absolute after the default time synchronization
-completes.
+[data event-cfg](./hardware/tg-lr-setup-guide/#data-event-cfg) 最多存储 100 个事件。发送阈值设为 101，高于最大可存储事件数，因此自动事件刷新实际上已禁用。当 [frame set-cfg](./hardware/tg-lr-setup-guide/#frame-set-cfg) 每六分钟调度 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧时，或在网络加入时，会发送事件。发送完一帧后，*send-all* 会排空剩余事件。[device-events](./hardware/tg-lr-setup-guide/#device-events) 帧已确认，因此在正常离开/重新加入恢复后，待处理事件会被发送。默认时间同步完成后，事件时间戳会变为绝对时间。
 
 :::note
 
-Event storage is a finite buffer, not a permanent archive. A long
-outage can fill the 100-record buffer and discard the oldest events.
-
+事件存储是有限缓冲区，并非永久归档。长时间中断可能填满 100 条记录的缓冲区，并丢弃最旧的事件。
 :::
 
 <span id="day-night-profiles"></span>
 
 #### Day/Night Profiles
 
-Use the factory default profile 0 for daytime telemetry and profile 5 for
-sparse nighttime telemetry:
+使用出厂默认配置文件 0 进行日间遥测，使用配置文件 5 进行稀疏夜间遥测：
 
 ```none
 frame set-cfg 32,3600,0,0,current-state,dev-health
@@ -1930,28 +1883,16 @@ data set-rule 1,daytime_tm >= 64800,,5
 data set-rule 2,daytime_tm < 28800,,5
 ```
 
-Profile 0 is not reconfigured and keeps its factory polling and frame settings.
-Profile 5 sends [current-state](./hardware/tg-lr-setup-guide/#current-state) and [dev-health](./hardware/tg-lr-setup-guide/#dev-health) every hour. Profile selection
-is what changes the daytime and nighttime uplink rate.
+配置文件 0 未重新配置，保留其出厂轮询和帧设置。配置文件 5 每小时发送 [current-state](./hardware/tg-lr-setup-guide/#current-state) 和 [dev-health](./hardware/tg-lr-setup-guide/#dev-health)。配置文件的选用会改变日间和夜间的上行链路速率。
 
-The third rule handles the midnight boundary. At 00:00, rules 0 and 1 become
-false and rule 2 becomes true, so profile 5 is selected even when this
-configuration is applied at midnight. At 08:00, rule 0 switches back to profile
-0; at 18:00, rule 1 selects profile 5 again.
+第三条规则处理午夜边界。在 00:00，规则 0 和规则 1 变为 false，规则 2 变为 true，因此即使在午夜应用此配置，也会选择 profile 5。在 08:00，规则 0 切换回 profile 0；在 18:00，规则 1 再次选择 profile 5。
 
-*data del-rule* removes all user and factory rules, which is required so the
-existing profile rules do not override this schedule. Profile 0 frame
-configuration remains at its factory defaults. Profile 5 is not made the
-default; profile switching is performed only by these rules. [daytime_tm](./hardware/tg-lr-setup-guide/#daytime-tm) is
-seconds since midnight GMT, and this example does not distinguish weekdays.
-Time synchronization is already enabled in the default configuration.
+*data del-rule* 删除所有用户规则和出厂规则，这是必需的，以确保现有 profile 规则不会覆盖此计划。Profile 0 的帧配置保持出厂默认值。不会将 profile 5 设为默认；profile 切换仅由这些规则执行。[daytime_tm](./hardware/tg-lr-setup-guide/#daytime-tm) 表示自午夜起的 GMT 秒数，此示例不区分工作日。
+时间同步在默认配置中已启用。
 
-#### Vehicle Activity Tracking
+#### 车辆活动跟踪 {#vehicle-activity-tracking}
 
-Use profile 5 to report movement start and stop events for a car or other
-vehicle, together with the accumulated activity time. The [activity](./hardware/tg-lr-setup-guide/#activity) and
-[device-events](./hardware/tg-lr-setup-guide/#device-events) frames are confirmed; [dev-health](./hardware/tg-lr-setup-guide/#dev-health) is a periodic unconfirmed
-uplink.
+使用 profile 5 报告汽车或其他车辆的运动开始和停止事件，以及累计活动时间。[activity](./hardware/tg-lr-setup-guide/#activity) 和 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧为确认帧；[dev-health](./hardware/tg-lr-setup-guide/#dev-health) 是周期性未确认上行链路。
 
 ```none
 data del-rule
@@ -1967,114 +1908,87 @@ data timer 500
 app profile 5,1
 ```
 
-The final *1* in *data activity-cfg* enables the activity indication LED. After
-testing is complete, disable the LED with:
+在 *data activity-cfg* 中，最后一个 *1* 用于启用活动指示 LED。测试完成后，通过以下方式禁用 LED：
 
 ```none
 data activity-cfg 32,,,,0
 ```
 
-Rule 2 resets [timer_1](./hardware/tg-lr-setup-guide/#timer-1) when the activity state becomes idle. Rule 0 then
-requires [timer_1](./hardware/tg-lr-setup-guide/#timer-1) to be at least 60 seconds, so rule 4 generates a start event
-only when movement resumes after at least 60 seconds of idle. Rule 1 requires the
-idle state to have lasted 60 seconds, after which rule 3 generates the stop
-event. This suppresses start/stop flapping for short state changes.
+活动状态变为空闲时，规则 2 会重置 [timer_1](./hardware/tg-lr-setup-guide/#timer-1)。随后规则 0 要求 [timer_1](./hardware/tg-lr-setup-guide/#timer-1) 至少为 60 秒，因此规则 4 仅在空闲至少 60 秒后恢复运动时生成启动事件。规则 1 要求空闲状态持续 60 秒，之后规则 3 生成停止事件。这样可以抑制短时状态变化引起的启动/停止抖动。
 
-*data timer 500* presets [timer_1](./hardware/tg-lr-setup-guide/#timer-1) so a tag that starts in motion can generate
-an initial start event immediately. If it starts idle, rule 2 clears the timer
-and the first stop event is generated after 60 seconds of idle.
+*data timer 500* 会预设 [timer_1](./hardware/tg-lr-setup-guide/#timer-1)，使以运动状态启动的标签能够立即生成初始启动事件。如果标签以空闲状态启动，规则 2 会清除定时器，并在空闲 60 秒后生成第一个停止事件。
 
-Both transitions schedule the [activity](./hardware/tg-lr-setup-guide/#activity) frame, which contains the accumulated
-[total_activity_s](./hardware/tg-lr-setup-guide/#total-activity-s). The event carries [activity_state](./hardware/tg-lr-setup-guide/#activity-state), which identifies
-whether the transition is a start or a stop. [dev-health](./hardware/tg-lr-setup-guide/#dev-health) reports battery
-voltage every hour.
+两种转换都会调度 [activity](./hardware/tg-lr-setup-guide/#activity) 帧，其中包含累计的 [total_activity_s](./hardware/tg-lr-setup-guide/#total-activity-s)。该事件携带 [activity_state](./hardware/tg-lr-setup-guide/#activity-state)，用于标识此次转换是启动还是停止。[dev-health](./hardware/tg-lr-setup-guide/#dev-health) 每小时报告一次电池电压。
 
-### Known Issues
+### 已知问题 {#known-issues}
 
-Issue IDs are internal support references. The description and workaround are
-the user-facing contract.
+问题 ID 是内部支持参考。描述和解决方法是对用户可见的约定。
 
-| ID | FW | Description |
+| ID | FW | 描述 |
 | --- | --- | --- |
-| [LORA-275](./hardware/tg-lr-setup-guide/#lora-275) | 2.0.0 | No timeout changing credentials with secondary band disabled. |
-| [LORA-276](./hardware/tg-lr-setup-guide/#lora-276) | 2.0.0 | Incorrect credential change command timeout. |
-| [LORA-279](./hardware/tg-lr-setup-guide/#lora-279) | 2.0.0 | Activity calibration with orientation enabled causes fault. |
-| [LORA-281](./hardware/tg-lr-setup-guide/#lora-281) | 2.0.0 - 2.0.1 | New ADR configuration is not applied until device rejoins or restarts. |
-| [LORA-282](./hardware/tg-lr-setup-guide/#lora-282) | 2.0.0 - 2.0.1 | Only DR0 works as a configured fixed data rate. |
+| [LORA-275](./hardware/tg-lr-setup-guide/#lora-275) | 2.0.0 | 禁用次要频段时更改凭据不会超时。 |
+| [LORA-276](./hardware/tg-lr-setup-guide/#lora-276) | 2.0.0 | 更改凭据命令的超时设置不正确。 |
+| [LORA-279](./hardware/tg-lr-setup-guide/#lora-279) | 2.0.0 | 启用方向功能时执行活动校准会导致故障。 |
+| [LORA-281](./hardware/tg-lr-setup-guide/#lora-281) | 2.0.0 - 2.0.1 | 新的 ADR 配置在设备重新入网或重启之前不会生效。 |
+| [LORA-282](./hardware/tg-lr-setup-guide/#lora-282) | 2.0.0 - 2.0.1 | 配置为固定数据速率时仅 DR0 可用。 |
 
 #### LORA-275
 
-**Description:** If credential changes are initiated with secondary band disabled - device will not timeout join.
-Device will be stuck attempting join until either it succeeds or is restarted.
+**描述：**如果在禁用次要频段的情况下发起凭据更改，设备入网时不会超时。
+设备会一直停留在尝试入网状态，直到入网成功或设备重启。
 
-**Workaround:** If new credentials are invalid restart device physically with [magnet switch command](./hardware/tg-lr-setup-guide/#mag-sw-cmd).
+**解决方法：** 如果新凭据无效，请使用 [磁开关命令](./hardware/tg-lr-setup-guide/#mag-sw-cmd) 物理重启设备。
 
 #### LORA-276
 
-**Description:** When [lora cred](./hardware/tg-lr-setup-guide/#lora-cred) is executed device will timeout join procedure on next join attempt based on total
-uptime instead of command execution time. If uptime is longer than *confirm-timeout-s* parameter device will timeout
-exactly after single failed join attempt.
+**描述：** 执行 [lora cred](./hardware/tg-lr-setup-guide/#lora-cred) 后，设备在下一次加入尝试时会根据总运行时间（而不是命令执行时间）来计算加入流程的超时。如果运行时间长于 *confirm-timeout-s* 参数，设备会在单次加入尝试失败后立即超时。
 
-**Workaround:** Issue device reset command [app reset](./hardware/tg-lr-setup-guide/#app-reset) before attempting to change credentials. Or manually retry credential
-change multiple times.
+**解决方法：** 在尝试更改凭据之前，先执行设备重置命令 [app reset](./hardware/tg-lr-setup-guide/#app-reset)。或者手动多次重试更改凭据。
 
 #### LORA-279
 
-**Description:** If activity calibration is performed while orientation detection is enabled device may fault and restart.
+**描述：** 如果在启用方向检测的情况下执行活动校准，设备可能会发生故障并重启。
 
-**Workaround:** Disable orientation detection with [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) before performing activity calibration and re-enable after.
+**变通方法：** 在执行活动校准前，通过 [data orient-cfg](./hardware/tg-lr-setup-guide/#data-orient-cfg) 禁用方向检测，校准后再重新启用。
 
 #### LORA-281
 
-**Description:** Changing the ADR setting with [lora adr-cfg](./hardware/tg-lr-setup-guide/#lora-adr-cfg) while the device is joined may not take effect
-until the device rejoins or restarts. Uplinks may continue using the previous ADR mode and data rate.
+**描述：** 在设备已加入网络的情况下，通过 [lora adr-cfg](./hardware/tg-lr-setup-guide/#lora-adr-cfg) 更改 ADR 设置可能不会生效，直至设备重新加入网络或重启。上行链路可能继续使用之前的 ADR 模式和数据速率。
 
-**Workaround:** Reset the device with [app reset](./hardware/tg-lr-setup-guide/#app-reset) after changing the ADR setting.
+**变通方法：** 更改 ADR 设置后，通过 [app reset](./hardware/tg-lr-setup-guide/#app-reset) 重置设备。
 
 #### LORA-282
 
-**Description:** When network ADR is disabled, only DR0 works as a configured fixed data rate. Configuring any
-other fixed data rate may not take effect.
+**描述：** 禁用网络 ADR 时，只有 DR0 能作为配置的固定数据速率正常工作。配置其他任何固定数据速率都可能不会生效。
 
-**Workaround:** Enable network ADR with [lora adr-cfg](./hardware/tg-lr-setup-guide/#lora-adr-cfg).
+**临时解决方案：** 使用 [lora adr-cfg](./hardware/tg-lr-setup-guide/#lora-adr-cfg) 启用网络 ADR。
 
-## Related Documents
+## 相关文档 {#related-documents}
 
 | No | Name |
 | --- | --- |
 | <span id="id40"></span>1 | TS001-1.0.4 LoRaWAN® L2 1.0.4 Specification |
 | <span id="id41"></span>2 | Guidelines for 64-bit Global Identifier (EUI-64) |
 
-### Advanced Operations
+### 高级操作 {#advanced-operations}
 
-The operations below are public but not required for normal end-device operation.
+以下操作是公开的，但正常运行终端设备时并不需要。
 
-#### Manual Sampling
+#### 手动采样 {#manual-sampling}
 
-[data sample](./hardware/tg-lr-setup-guide/#data-sample) forces one temperature, humidity, battery, and orientation
-sampling cycle. Forced samples update the last measured values and event flags,
-but do not update EMA or histogram counters except for the first sample. Use it
-for diagnostics or to refresh data before a manual read.
+[data sample](./hardware/tg-lr-setup-guide/#data-sample) 强制执行一次温度、湿度、电池和方向采样周期。强制采样会更新最近的测量值和事件标志，但除首次采样外不会更新 EMA 或直方图计数器。可用于诊断，或在手动读取前刷新数据。
 
-#### Manual Histogram Epoch
+#### 手动直方图纪元 {#manual-histogram-epoch}
 
-[data next-epoch](./hardware/tg-lr-setup-guide/#data-next-epoch) immediately starts a new temperature and humidity histogram
-epoch. Use *data next-epoch temp* or *data next-epoch humid* to reset only one
-histogram. The next histogram frame reports the new epoch number.
+[data next-epoch](./hardware/tg-lr-setup-guide/#data-next-epoch) 立即开始新的温度和湿度直方图纪元。使用 *data next-epoch temp* 或 *data next-epoch humid* 可仅重置其中一个直方图。下一个直方图帧会报告新的纪元编号。
 
-#### Configuration Export Frames
+#### 配置导出帧 {#configuration-export-frames}
 
-Frames [full-cfg](./hardware/tg-lr-setup-guide/#full-cfg), [app-cfg](./hardware/tg-lr-setup-guide/#app-cfg), [net-cfg](./hardware/tg-lr-setup-guide/#net-cfg), [frame-cfg](./hardware/tg-lr-setup-guide/#frame-cfg), [data-cfg](./hardware/tg-lr-setup-guide/#data-cfg), and
-[rules-cfg](./hardware/tg-lr-setup-guide/#rules-cfg) carry fragmented configuration data. They are intended for
-configuration backup and verification tooling, not for normal telemetry. The
-[cfg-state](./hardware/tg-lr-setup-guide/#cfg-state) frame is the normal automatic checksum response after a
-configuration downlink.
+帧 [full-cfg](./hardware/tg-lr-setup-guide/#full-cfg)、[app-cfg](./hardware/tg-lr-setup-guide/#app-cfg)、[net-cfg](./hardware/tg-lr-setup-guide/#net-cfg)、[frame-cfg](./hardware/tg-lr-setup-guide/#frame-cfg)、[data-cfg](./hardware/tg-lr-setup-guide/#data-cfg) 和 [rules-cfg](./hardware/tg-lr-setup-guide/#rules-cfg) 携带分片后的配置数据。这些帧用于配置备份和验证工具，而不用于常规遥测。[cfg-state](./hardware/tg-lr-setup-guide/#cfg-state) 帧是配置下行后的常规自动校验和响应。
 
-#### Optional Evaluation Stack
+#### 可选评估套件 {#optional-evaluation-stack}
 
-[`telemetry_hub.zip`](pathname:///assets/telemetry_hub.zip) contains optional
-Grafana and Influx docker services for device capability evaluation. It is not
-required for device operation. Follow the instructions included in the archive.
+[`telemetry_hub.zip`](pathname:///assets/telemetry_hub.zip) 包含可选的 Grafana 和 Influx Docker 服务，用于评估设备能力。设备运行不需要该文件。按照压缩包内附带的说明操作。
 
 export const Anchor = ({id}) => {
   useBrokenLinks().collectAnchor(id);

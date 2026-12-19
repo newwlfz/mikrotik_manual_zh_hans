@@ -1,20 +1,25 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T20:27:23.609Z",
- "finished_at": "2026-12-19T20:55:08.609Z",
+ "started_at": "2026-12-19T20:57:26.755Z",
+ "finished_at": "2026-12-19T21:24:59.373Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 892,
- "translated_blocks": 341,
- "translated_titles": 14,
+ "translated": 939,
+ "translated_blocks": 357,
+ "translated_titles": 18,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 341,
- "tm_reused": 551,
- "pages": 23,
+ "llm_translated": 357,
+ "tm_reused": 582,
+ "pages": 26,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
@@ -34,12 +39,28 @@
    "file": "hardware/indoor-wireless/hap-ax-3.md",
    "reason": "length_ratio",
    "sample": "(EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d"
+  },
+  {
+   "file": "hardware/iot-products/tg-lr-setup-guide.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }"
+  },
+  {
+   "file": "hardware/lte-products/lhg-lte18-kit.md",
+   "reason": "length_ratio",
+   "sample": "### The National Commission for the State Regulation of Communications and Infor"
   }
  ],
  "policy_bilingual": {
-  "etsi-compliance": 6
+  "etsi-compliance": 9
  },
- "heading_untranslated": [],
+ "heading_untranslated": [
+  {
+   "file": "hardware/lte-products/lhg-lte18-kit.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  }
+ ],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
@@ -48,9 +69,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4403,
+  "unchanged": 4414,
   "baselined": 0,
-  "created": 412,
+  "created": 401,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -157,12 +178,12 @@
   ]
  },
  "pending": {
-  "blocks": 6350,
-  "titles": 258,
+  "blocks": 5607,
+  "titles": 242,
   "labels": 2,
   "descriptions": 2,
-  "pages": 276,
-  "units": 6612,
+  "pages": 262,
+  "units": 5853,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -183,8 +204,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 4789,
-    "titles": 114,
+    "blocks": 4046,
+    "titles": 98,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -275,38 +296,22 @@
    {
     "section": "hardware",
     "path": "iot-products/tg-lr-setup-guide.md",
-    "blocks": 61,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
-    "path": "lte-products/hap-ac3-lte6-kit.md",
-    "blocks": 27,
-    "title": true,
+    "path": "lte-products/lhg-lte18-kit.md",
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
-    "path": "lte-products/intercell.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lamp-5g-r16.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ldf-lte6-kit.md",
+    "path": "lte-products/ltap.md",
     "blocks": 47,
     "title": true,
     "sidebar_label": false,
@@ -314,104 +319,8 @@
    },
    {
     "section": "hardware",
-    "path": "lte-products/lhg-kit-series.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lhg-lte18-kit.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lhg-r.md",
-    "blocks": 55,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lhgg-lte6-kit.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lhgg-lte7-kit.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ltap-kit-series.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ltap-lte12-ax.md",
-    "blocks": 63,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ltap-mini-kit-series.md",
-    "blocks": 66,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ltap-mini.md",
-    "blocks": 66,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ltap.md",
-    "blocks": 65,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lte-products.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/r11e-series.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "lte-products/sxt-kit-series.md",
-    "blocks": 62,
+    "blocks": 54,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -419,7 +328,7 @@
    {
     "section": "hardware",
     "path": "lte-products/sxt-r.md",
-    "blocks": 55,
+    "blocks": 53,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2421,9 +2330,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 253896,
-  "completion": 213303,
-  "calls": 202
+  "prompt": 328457,
+  "completion": 232492,
+  "calls": 236
  },
  "model": "deepseek-v4.1-flash",
  "error": null

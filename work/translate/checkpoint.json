@@ -1,57 +1,60 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T202723Z-c6e5c4",
- "started_at": "2026-12-19T20:27:23.609Z",
- "started_ms": 1797712043609,
+ "run_id": "20261219T205726Z-c4da87",
+ "started_at": "2026-12-19T20:57:26.755Z",
+ "started_ms": 1797713846755,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797713543609,
- "deadline": "2026-12-19T20:52:23.609Z",
+ "deadline_ms": 1797715346755,
+ "deadline": "2026-12-19T21:22:26.755Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T20:51:24.940Z",
- "stopped_ms": 1797713484940,
- "elapsed_ms": 1441331,
- "headroom_ms": 58669,
+ "finished_at": "2026-12-19T21:21:31.921Z",
+ "stopped_ms": 1797715291921,
+ "elapsed_ms": 1445166,
+ "headroom_ms": 54834,
  "cursor": {
   "section": "hardware",
-  "file_rel": "iot-products/tg-lr-setup-guide.md",
-  "page_index": 23
+  "file_rel": "lte-products/ltap.md",
+  "page_index": 26
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
-  "hardware/iot-products/wap-lr2-kit.md",
-  "hardware/lte-products/audience-lte6-kit.md",
-  "hardware/lte-products/atlgm-and-eg18-ea.md",
-  "hardware/lte-products/chateau-5g-r16.md",
-  "hardware/indoor-wireless/hap-ax-3.md",
-  "hardware/lte-products/chateau-5g-ax.md",
-  "hardware/lte-products/chateau-5g.md",
-  "hardware/lte-products/chateau-lte12.md",
-  "hardware/lte-products/chateau-5g-r17-ax.md",
-  "hardware/lte-products/chateau-lte6-ax.md",
-  "hardware/lte-products/chateau-lte18-ax.md",
-  "hardware/lte-products/chateau-lte6-us.md",
-  "hardware/lte-products/chateau-lte6.md",
-  "hardware/lte-products/chateau-lte7.md",
-  "hardware/lte-products/chateau-lte7-ax.md",
-  "hardware/lte-products/intercell.md",
   "hardware/lte-products/hap-ac3-lte6-kit.md",
-  "hardware/iot-products/tg-lr-setup-guide.md"
+  "hardware/indoor-wireless/hap-ax-3.md",
+  "hardware/lte-products/intercell.md",
+  "hardware/lte-products/ldf-lte6-kit.md",
+  "hardware/lte-products/lamp-5g-r16.md",
+  "hardware/iot-products/tg-lr-setup-guide.md",
+  "hardware/lte-products/lhg-kit-series.md",
+  "hardware/lte-products/lhg-lte18-kit.md",
+  "hardware/lte-products/lhg-r.md",
+  "hardware/lte-products/lhgg-lte6-kit.md",
+  "hardware/lte-products/lhgg-lte7-kit.md",
+  "hardware/lte-products/ltap-kit-series.md",
+  "hardware/lte-products/ltap-lte12-ax.md",
+  "hardware/lte-products/lte-products.md",
+  "hardware/lte-products/ltap-mini-kit-series.md",
+  "hardware/lte-products/ltap-mini.md",
+  "hardware/lte-products/r11e-series.md",
+  "hardware/lte-products/sxt-r.md",
+  "hardware/lte-products/sxt-kit-series.md",
+  "hardware/lte-products/ltap.md"
  ],
- "completed_pages": 23,
+ "completed_pages": 26,
  "pending": {
-  "blocks": 6350,
-  "titles": 258,
+  "blocks": 5607,
+  "titles": 242,
   "labels": 2,
   "descriptions": 2,
-  "pages": 276,
-  "units": 6612,
+  "pages": 262,
+  "units": 5853,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -72,8 +75,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 4789,
-    "titles": 114,
+    "blocks": 4046,
+    "titles": 98,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -164,38 +167,22 @@
    {
     "section": "hardware",
     "path": "iot-products/tg-lr-setup-guide.md",
-    "blocks": 61,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
-    "path": "lte-products/hap-ac3-lte6-kit.md",
-    "blocks": 27,
-    "title": true,
+    "path": "lte-products/lhg-lte18-kit.md",
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
-    "path": "lte-products/intercell.md",
-    "blocks": 23,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lamp-5g-r16.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ldf-lte6-kit.md",
+    "path": "lte-products/ltap.md",
     "blocks": 47,
     "title": true,
     "sidebar_label": false,
@@ -203,104 +190,8 @@
    },
    {
     "section": "hardware",
-    "path": "lte-products/lhg-kit-series.md",
-    "blocks": 56,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lhg-lte18-kit.md",
-    "blocks": 40,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lhg-r.md",
-    "blocks": 55,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lhgg-lte6-kit.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lhgg-lte7-kit.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ltap-kit-series.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ltap-lte12-ax.md",
-    "blocks": 63,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ltap-mini-kit-series.md",
-    "blocks": 66,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ltap-mini.md",
-    "blocks": 66,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/ltap.md",
-    "blocks": 65,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/lte-products.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/r11e-series.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "lte-products/sxt-kit-series.md",
-    "blocks": 62,
+    "blocks": 54,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -308,7 +199,7 @@
    {
     "section": "hardware",
     "path": "lte-products/sxt-r.md",
-    "blocks": 55,
+    "blocks": 53,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2310,26 +2201,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1640,
-  "shard_entries": 51019,
-  "merged_entries": 50135
+  "shard_files": 1647,
+  "shard_entries": 51356,
+  "merged_entries": 50455
  },
  "counts": {
-  "translated": 892,
-  "llm_translated": 341,
-  "tm_reused": 551,
-  "titles": 14,
+  "translated": 939,
+  "llm_translated": 357,
+  "tm_reused": 582,
+  "titles": 18,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T195854Z-5e93a1",
+  "run_id": "20261219T202723Z-c6e5c4",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T19:58:54.810Z",
-  "finished_at": "2026-12-19T20:22:54.810Z",
+  "started_at": "2026-12-19T20:27:23.609Z",
+  "finished_at": "2026-12-19T20:51:24.940Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 908,
-  "tm_merged_entries": 49854
+  "translated": 892,
+  "tm_merged_entries": 50135
  }
 }
