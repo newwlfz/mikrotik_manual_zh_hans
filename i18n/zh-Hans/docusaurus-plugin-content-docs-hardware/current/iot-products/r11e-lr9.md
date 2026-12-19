@@ -3,7 +3,7 @@ title: "R11e-LR9"
 slug: /r11e-lr9
 source: https://manual.mikrotik.com/hardware/r11e-lr9
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:30:20.324Z"
+translated_at: "2026-12-19T19:58:53.778Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -174,19 +174,19 @@ OEM 模块已获得 FCC 认证，可与其他产品一起使用而无需进一�
 
 ## Innovation, Science and Economic Development Canada
 
-This device complies with Industry Canada licence-exempt RSS standard(s). Operation is subject to the following two conditions: (1) this device may not cause interference, and (2) this device must accept any interference, including interference that may cause undesired operation of the device.
-Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils radio exempts de licence. L'exploitation est autorisée aux deux conditions suivantes : (1) l'appareil ne doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout brouillage radioélectrique subi, mźme si le brouillage est susceptible d'en compromettre le fonctionnement.
+本设备符合加拿大工业部免许可 RSS 标准。操作须满足以下两个条件：(1) 本设备不得产生干扰；(2) 本设备必须接受任何干扰，包括可能导致设备运行异常的干扰。
+本设备符合加拿大工业部免许可 RSS 标准。操作须满足以下两个条件：(1) 本设备不得产生干扰；(2) 本设备必须接受任何干扰，包括可能导致设备运行异常的干扰。
 
-This Class B digital apparatus complies with Canadian ICES-003.
+本 B 类数字设备符合加拿大 ICES-003 标准。
 
 Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Canada.
 
 CAN ICES-003 (B) / NMB-003 (B)
 
-## LE-LAN device restriction
+## LE-LAN 设备限制 {#le-lan-device-restriction}
 
-LE-LAN devices are restricted to indoor operation only in the band 5150-5250 MHz. However, original equipment manufacturer (OEM) devices, which are installed in vehicles by vehicles manufacturers, are permitted;
-Users should also be advised that high-power radars are allocated as primary users (i.e. priority users) of the bands 5250-5350 MHz and 5650-5850 MHz and that these radars could cause interference and/or damage to LE-LAN devices.
-les dispositifs fonctionnant dans la bande de 5 150 ą 5 250 MHz sont réservés uniquement pour une utilisation ą l'intérieur afin de réduire les risques de brouillage préjudiciable aux systčmes de satellites mobiles utilisant les mźmes canaux
-Les utilisateurs devraient aussi źtre avisés, d'une part, que les utilisateurs de radars de haute puissance sont désignés utilisateurs principaux (c.-ą-d., qu'ils ont la priorité) des bandes de 5 250 ą 5 350 MHz et de 5 650 ą 5 850 MHz et, d'autre part, que ces radars pourraient causer du brouillage et/ou des dommages aux dispositifs de RL-EL
-This radio transmitter (identify the device by certification number or model number if Category II) has been approved by Industry Canada to operate with the antenna types listed below with the maximum permissible gain indicated. Antenna types not included in this list, having a gain greater than the maximum gain indicated for that type, are strictly prohibited for use with this device.
+在 5150-5250 MHz 频段内，LE-LAN 设备仅限室内使用。但由车辆制造商安装在车辆中的原始设备制造商（OEM）设备允许使用；
+还应告知用户，高功率雷达被分配为 5250-5350 MHz 和 5650-5850 MHz 频段的主要用户（即优先用户），这些雷达可能对 LE-LAN 设备造成干扰和/或损坏。
+在 5150 至 5250 MHz 频段内工作的设备仅限室内使用，以降低对使用相同信道的移动卫星系统造成有害干扰的风险。
+还应告知用户，高功率雷达用户被指定为 5250 至 5350 MHz 和 5650 至 5850 MHz 频段的主要用户（即优先用户）；此外，这些雷达可能对 RL-EL 设备造成干扰和/或损坏。
+该无线电发射器（若为 Category II，请通过认证编号或型号标识设备）已获加拿大工业部批准，可与下列天线类型配合使用，但不得超过所示最大允许增益。未列入本清单且增益超过该类型所示最大增益的天线类型，严禁与本设备一起使用。

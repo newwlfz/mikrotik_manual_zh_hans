@@ -1,22 +1,22 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T193021Z-e817cf",
- "started_at": "2026-12-19T19:30:21.297Z",
- "started_ms": 1797708621297,
+ "run_id": "20261219T195854Z-5e93a1",
+ "started_at": "2026-12-19T19:58:54.810Z",
+ "started_ms": 1797710334810,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797710121297,
- "deadline": "2026-12-19T19:55:21.297Z",
+ "deadline_ms": 1797711834810,
+ "deadline": "2026-12-19T20:23:54.810Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T19:54:37.726Z",
- "stopped_ms": 1797710077726,
- "elapsed_ms": 1456429,
- "headroom_ms": 43571,
+ "finished_at": "2026-12-19T20:22:54.810Z",
+ "stopped_ms": 1797711774810,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
   "section": "hardware",
-  "file_rel": "iot-products/r11e-lr9.md",
+  "file_rel": "lte-products/audience-lte6-kit.md",
   "page_index": 26
  },
  "completed": [
@@ -25,36 +25,36 @@
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-  "hardware/iot-products/knot-embedded-lte4-ec25-eu-and-kne.md",
-  "hardware/iot-products/knot-embedded-lte4-global-eg25-g-and-kne.md",
-  "hardware/indoor-wireless/hap-ax-3.md",
-  "hardware/iot-products/iaqm-thc2pv-w-and-iaqm-thc2pv-g.md",
-  "hardware/iot-products/knot-lr9-kit.md",
-  "hardware/iot-products/knot-lr8g-kit.md",
   "hardware/iot-products/knot-lr8-kit.md",
-  "hardware/iot-products/l14g-2ax-bt5-hl9-and-eg800q.md",
-  "hardware/iot-products/l14g-2ax-bt5-lr8-and-eg800k.md",
   "hardware/iot-products/knot-lr9g-kit.md",
-  "hardware/iot-products/knot.md",
-  "hardware/iot-products/ltap-lr8-lte6-kit.md",
-  "hardware/iot-products/r11e-lr2.md",
-  "hardware/iot-products/ltap-lr8g-lte6-kit.md",
   "hardware/iot-products/r11e-lr8.md",
+  "hardware/iot-products/r11e-lr2.md",
+  "hardware/indoor-wireless/hap-ax-3.md",
   "hardware/iot-products/ltap-lr8-lte-kit.md",
-  "hardware/iot-products/r11e-lr8g.md",
-  "hardware/iot-products/r11e-lr9g.md",
-  "hardware/iot-products/tg-bt5-in.md",
   "hardware/iot-products/tg-bt5-out.md",
-  "hardware/iot-products/r11e-lr9.md"
+  "hardware/iot-products/r11e-lr9.md",
+  "hardware/iot-products/tg-lr82.md",
+  "hardware/iot-products/tg-lr92.md",
+  "hardware/iot-products/wap-lr9-kit.md",
+  "hardware/iot-products/wap-lr8g-kit.md",
+  "hardware/iot-products/wap-lr2-kit.md",
+  "hardware/iot-products/wap-lr9g-kit.md",
+  "hardware/lte-products/atlgm-and-eg18-ea.md",
+  "hardware/lte-products/atlgm-and-rg520f-eu.md",
+  "hardware/lte-products/cap-lte12-ax.md",
+  "hardware/lte-products/chateau-5g-ax.md",
+  "hardware/iot-products/tg-lr-setup-guide.md",
+  "hardware/lte-products/chateau-5g-r16.md",
+  "hardware/lte-products/audience-lte6-kit.md"
  ],
  "completed_pages": 26,
  "pending": {
-  "blocks": 7758,
-  "titles": 281,
+  "blocks": 7046,
+  "titles": 270,
   "labels": 2,
   "descriptions": 2,
-  "pages": 304,
-  "units": 8043,
+  "pages": 290,
+  "units": 7320,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -75,8 +75,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 6197,
-    "titles": 137,
+    "blocks": 5485,
+    "titles": 126,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -166,80 +166,8 @@
    },
    {
     "section": "hardware",
-    "path": "iot-products/knot-lr8-kit.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/knot-lr9g-kit.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/ltap-lr8-lte-kit.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/r11e-lr2.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/r11e-lr8.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/r11e-lr9.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/tg-bt5-out.md",
-    "blocks": 37,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "iot-products/tg-lr-setup-guide.md",
-    "blocks": 317,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/tg-lr82.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/tg-lr92.md",
-    "blocks": 17,
+    "blocks": 185,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -247,63 +175,23 @@
    {
     "section": "hardware",
     "path": "iot-products/wap-lr2-kit.md",
-    "blocks": 73,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/wap-lr8g-kit.md",
-    "blocks": 59,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/wap-lr9-kit.md",
-    "blocks": 75,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/wap-lr9g-kit.md",
-    "blocks": 59,
-    "title": true,
+    "blocks": 2,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "lte-products/atlgm-and-eg18-ea.md",
-    "blocks": 25,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/atlgm-and-rg520f-eu.md",
-    "blocks": 32,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "lte-products/audience-lte6-kit.md",
-    "blocks": 61,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "lte-products/cap-lte12-ax.md",
-    "blocks": 31,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -311,7 +199,7 @@
    {
     "section": "hardware",
     "path": "lte-products/chateau-5g-ax.md",
-    "blocks": 49,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -319,7 +207,7 @@
    {
     "section": "hardware",
     "path": "lte-products/chateau-5g-r16.md",
-    "blocks": 49,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -2537,26 +2425,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1626,
-  "shard_entries": 50349,
-  "merged_entries": 49538
+  "shard_files": 1633,
+  "shard_entries": 50698,
+  "merged_entries": 49854
  },
  "counts": {
-  "translated": 1288,
-  "llm_translated": 695,
-  "tm_reused": 593,
-  "titles": 19,
+  "translated": 908,
+  "llm_translated": 384,
+  "tm_reused": 524,
+  "titles": 13,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T185941Z-e78d64",
+  "run_id": "20261219T193021Z-e817cf",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T18:59:41.676Z",
-  "finished_at": "2026-12-19T19:23:41.676Z",
+  "started_at": "2026-12-19T19:30:21.297Z",
+  "finished_at": "2026-12-19T19:54:37.726Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 637,
-  "tm_merged_entries": 49261
+  "translated": 1288,
+  "tm_merged_entries": 49538
  }
 }

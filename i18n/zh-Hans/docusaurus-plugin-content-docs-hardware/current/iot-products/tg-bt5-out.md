@@ -3,7 +3,7 @@ title: "TG-BT5-OUT"
 slug: /tg-bt5-out
 source: https://manual.mikrotik.com/hardware/tg-bt5-out
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:30:20.324Z"
+translated_at: "2026-12-19T19:58:53.778Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -62,30 +62,30 @@ MikroTik Tag 广播格式
 
 ## 概述 {#overview}
 
-TG-BT5-OUT is a new addition to our MikroTik equipment. It is a Bluetooth tag (a very small gadget) that can be attached to other equipment or other belonging. Bluetooth tags play a big role in IoT topologies, where Bluetooth is used to broadcast the data over short distances. Once installed and configured, the tag will broadcast advertising packets in iBeacon, Eddystone, or MikroTik telemetry (default packet format) to the gateway (for example, KNOT). Gateway, on the other hand, pushes the advertising packet payload to the remote server utilizing MQTT or HTTP protocols.
+TG-BT5-OUT 是 MikroTik 设备的新增产品。它是一种蓝牙标签（非常小巧的设备），可附着在其他设备或其他物品上。蓝牙标签在 IoT 拓扑中发挥着重要作用，其中蓝牙用于在短距离内广播数据。安装并配置后，标签会向网关（例如 KNOT）广播 iBeacon、Eddystone 或 MikroTik 遥测（默认数据包格式）的广播数据包。网关则使用 MQTT 或 HTTP 协议将广播数据包负载推送至远程服务器。
 
-## Tag modes
+## 标签模式 {#tag-modes}
 
-When the product arrives from manufacturing it is set into factory sleep mode. In this mode, all components are shut-down as much as possible and MCU is put into the deepest sleep state. The current draw is reduced to a minimum, so this is the preferred mode to use when the tag is stored and/or not in use. To exit this mode put a magnet to the tag's edge (where the switch icon is) and hold it for 3-10 seconds until LED turns off. After that, the tags exits sleep mode and enters advertising mode.
+产品出厂时处于出厂睡眠模式。在此模式下，所有组件均尽可能关闭，MCU 处于最深睡眠状态。电流消耗降至最低，因此该模式适合在标签存放和/或不使用时采用。要退出此模式，请将磁铁贴近标签边缘（开关图标所在位置）并保持 3-10 秒，直到 LED 熄灭。之后，标签退出睡眠模式并进入广播模式。
 
-In the Advertising mode, the tag will broadcast Bluetooth advertising packets. By default, MikroTik's advertisement packets are sent once every 5 seconds. This can be changed in the Configuration mode.
+在广播模式下，标签会广播蓝牙广播数据包。默认情况下，MikroTik 的广播数据包每 5 秒发送一次。可在配置模式下更改此设置。
 
-Configuration mode can be entered only from advertising mode by applying a magnet to the same switch icon as in the exiting factory sleep procedure. After applying a magnet for 5-10 seconds LED will turn off and the tag enters configuration mode. If you apply a magnet for longer than 15 seconds or won't connect to the tag with the configuration app, it will go back into advertising mode.
+只能从 advertising 模式进入配置模式，方法是将磁铁贴在与退出工厂睡眠流程相同的开关图标上。贴住磁铁 5-10 秒后 LED 将熄灭，tag 进入配置模式。如果贴住磁铁超过 15 秒，或未使用配置应用连接到 tag，则 tag 将返回 advertising 模式。
 
-When the device wakes from the factory sleep for the first time, it has this default configuration:
+设备首次从出厂休眠中唤醒时，具有以下默认配置：
 
-| Configuration parameter | Setting/value |
+| 配置参数 | 设置值/取值 |
 | --- | --- |
-| Advertising packet format | MikroTik |
-| Advertising interval | 5.0 seconds |
-| Angle Threshold/Tilt trigger | 60° |
-| Freefall Threshold/Accelerometer trigger | 156.25 mg |
-| Wakeup Threshold/Wakeup trigger | 1.0 mg |
-| Bandwith Filter | 0.8 Hz |
-| Low noise filter | disabled |
-| Tx Power | 4 dBm |
+| 广播数据包格式 | MikroTik |
+| 广播间隔 | 5.0 秒 |
+| 角度阈值/倾斜触发 | 60° |
+| 自由落体阈值/加速度计触发 | 156.25 mg |
+| 唤醒阈值/唤醒触发 | 1.0 mg |
+| 带宽滤波器 | 0.8 Hz |
+| 低噪声滤波器 | 已禁用 |
+| 发射功率 | 4 dBm |
 
-The magnet is used on the reed switch to change the tag's operating modes as described above. As soon as the magnet is detected (the reed switch is activated), the LED will start flashing for the next 5 seconds (first 5 seconds) and, then, stop. It can help you identify that 5 seconds have passed and that you can remove the magnet to enter configuration mode.
+磁铁用于触发簧片开关，以按上述方式更改标签的工作模式。一旦检测到磁铁（簧片开关被激活），LED 将在接下来的 5 秒内（前 5 秒）开始闪烁，随后停止。这有助于确认 5 秒已经过去，此时即可移开磁铁以进入配置模式。
 
 ![TG-BT5-OUT label with model, FCC ID, IC, serial number and regulatory marks](/img/e71c2361c897d91f.webp)
 
@@ -93,35 +93,35 @@ The magnet is used on the reed switch to change the tag's operating modes as des
 
 ![TG-BT5-OUT tag with its green LED lit](/img/317ecb51aa2c59ad.webp)
 
-## Initial steps
+## 初始步骤 {#initial-steps}
 
-Install the "MikroTik Beacon Manager" application and run the app.
+安装“MikroTik Beacon Manager”应用并运行该应用。
 
-For Android devices, you can find it following the link.
+对于 Android 设备，可通过以下链接找到该应用。
 
-- Upon the first login, you will see the list of the nearby devices (devices in either advertising mode or configuration mode):
+- 首次登录时，将看到附近设备的列表（处于广播模式或配置模式的设备）：
 
 ![MikroTik Beacon Manager app main screen](/img/75cd45d644b39f1a.webp)
 
-To "wake up" the tag from the factory sleep mode, the reed switch should be activated for 3-10 seconds.
+要将标签从出厂休眠模式“唤醒”，应触发干簧管 3-10 秒。
 
-- As soon as the device "wakes up", it will show up in the "MikroTik Beacon Manager" list. Select the tag and you can begin configuring it by pressing the "CONFIG ONLY" button:
+- 设备“唤醒”后，会立即显示在“MikroTik Beacon Manager”列表中。选择该标签，然后按“CONFIG ONLY”按钮即可开始配置：
 
 ![MikroTik Beacon Manager app list of detected tags](/img/ced59977c5443fe5.webp)
 
 ![MikroTik Beacon Manager app asking to save the device, with CONFIG ONLY, CANCEL and SAVE buttons](/img/46257b517e9bdd48.webp)
 
-- Right after that, you will need to put a magnet over the device for 10 seconds (this is the step where the device is set to the configuration mode):
+- 紧接着，需要将磁铁放在设备上方 10 秒（此步骤会将设备设置为配置模式）：
 
 ![MikroTik Beacon Manager app Connecting screen asking to hold a magnet next to the tag](/img/9e85d34e72af9de5.webp)
 
-- After a short wind up time, the device should be ready to be configured:
+- 经过短暂的启动时间后，设备应准备好进行配置：
 
 ![MikroTik Beacon Manager app device info and status of a TG-BT5-IN tag](/img/4c13d17f4a24770a.webp)
 
-The app will show general information about the tag in the "Status" tab and will allow you to alter the tag's setting using the "Settings" tab (as shown in the screenshot above).
+该应用会在“Status”选项卡中显示标签的常规信息，并允许你使用“Settings”选项卡修改标签的设置（如上图所示）。
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 
 ## Federal Communication Commission Interference Statement
 
@@ -129,21 +129,21 @@ To avoid pollution of the environment, please separate the device from household
 | --- | --- |
 | TG-BT5-OUT | TV7-TB5O |
 
-This equipment has been tested and found to comply with the limits for a Class B digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation.
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instructions, may cause harmful interference to radio communications. However, there is no guarantee that interference will not occur in a particular installation. If this equipment does cause harmful interference to radio or television reception, which can be determined by turning the equipment off and on, the user is encouraged to try to correct the interference by one or more of the following measures:
+本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来判断），建议用户尝试通过以下一项或多项措施来纠正干扰：
 
-- Reorient or relocate the receiving antenna.
-- Increase the separation between the equipment and receiver.
-- Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.
-- Consult the dealer or an experienced radio/TV technician for help.
-**FCC Caution:** Any changes or modifications not expressly approved by the party responsible for compliance could void the user’s authority to operate this equipment.
+- 调整接收天线的方向或位置。
+- 增大设备与接收器之间的距离。
+- 将设备连接到与接收器所接电路不同的插座上。
+- 咨询经销商或有经验的无线电/电视技术人员以寻求帮助。
+**FCC 警告：** 任何未经合规责任方明确批准的更改或修改，都可能导致用户无权操作本设备。
 
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation.
+本设备符合 FCC 规则第 15 部分的规定。其运行须满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致意外运行的干扰。
 
-*Note: This unit was tested with shielded cables on the peripheral devices. Shielded cables must be used with the unit to ensure compliance.*
+*注：本设备已使用带屏蔽的线缆与外设进行测试。必须使用带屏蔽的线缆连接本设备，以确保符合要求。*
 
 ## Innovation, Science and Economic Development Canada
 
@@ -151,11 +151,11 @@ This device complies with Part 15 of the FCC Rules. Operation is subject to the 
 | --- | --- |
 | TG-BT5-OUT | 7442A-TB5O |
 
-This device contains license-exempt transmitter(s)/receiver(s) that comply with Innovation, Science, and Economic Development Canada’s license-exempt RSS(s). Operation is subject to the following two conditions: (1) This device may not cause interference. (2) This device must accept any interference, including interference that may cause undesired operation of the device.
+本设备包含符合加拿大创新、科学和经济发展部免许可 RSS 标准的免许可发射器/接收器。操作须符合以下两个条件：(1) 本设备不得造成干扰。(2) 本设备必须接受任何干扰，包括可能导致设备运行异常的干扰。
 
 L’émetteur/récepteur exempt de licence contenu dans le présent appareil est conforme aux CNR d’Innovation, Sciences et Développement économique Canada applicables aux appareils radio exempts de licence. L’exploitation est autorisée aux deux conditions suivantes: 1) L’appareil ne doit pas produire de brouillage; 2) L’appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d’en compromettre le fonctionnement.
 
-This Class B digital apparatus complies with Canadian ICES-003.
+本 B 类数字设备符合加拿大 ICES-003 标准。
 
 Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Canada.
 
@@ -165,11 +165,11 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -181,19 +181,19 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-- Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-- Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+- 该设备可能不会产生有害干扰，并且
+- 该设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
+制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-## The National Commission for the State Regulation of Communications and Informatization by Ukraine
+## 乌克兰国家通信与信息化监管委员会{#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
-Виробник: MikroTikls SIA, Brivibas gatve 214i Рига, Латвія, LV1039.
+制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 
 Справжнім MikroTikls SIA заявляє, що маршрутизатор відповідає основним вимогам та іншим відповідним положенням директиви 2014/53/EC, а також суттєвим вимогам Технічного регламенту радіообладнання, затвердженого постановою Кабінету Міністрів України від 24 травня 2017 року № 355.
 
@@ -201,17 +201,17 @@ Por favor contacte a su distribuidor local para preguntas regionales específica
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-Hereby, Mikrotīkls SIA declares that the radio equipment type TG-BT5-OUT is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线电设备类型 TG-BT5-OUT 符合指令 2014/53/EU。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products
 
 ## WLAN / Bluetooth / LTE
 
 | (EN) Operating Frequency / Maximum output power (DE) Betriebsfrequenz / maximale Ausgangsleistung (FR) Fréquence de fonctionnement / puissance de sortie maximale (IT) Frequenza operativa / massima potenza di uscita (ES) Frecuencia de funcionamiento / potencia de salida máxima (RU) Рабочая частота / максимальная выходная мощность | Bluetooth | 2400-2483.5 MHz / 3.5 dBm |
 | --- | --- | --- |
 
-**Bluetooth Qualified Product
+**Bluetooth 认证合格产品
 
 ![Bluetooth logo](/img/cf3c8d2919f980e2.webp)
 
-This product has successfully completed Bluetooth Qualification Process. For more information on Bluetooth Qualified products please use the following link: https://launchstudio.bluetooth.com/Listings/Search
+本产品已成功完成 Bluetooth 认证流程。有关 Bluetooth 认证合格产品的更多信息，请使用以下链接：https://launchstudio.bluetooth.com/Listings/Search

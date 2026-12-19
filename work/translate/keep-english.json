@@ -29,6 +29,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "ATLGM&EG18-EA",
+   "original": "ATLGM&EG18-EA",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "ATLGM&RG520F-EU",
+   "original": "ATLGM&RG520F-EU",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "BFD",
    "original": "BFD",
    "reason": "model-kept-proper-noun"
@@ -689,6 +699,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "R11e-LR9",
+   "original": "R11e-LR9",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "R11e-LR9G",
    "original": "R11e-LR9G",
    "reason": "model-kept-proper-noun"
@@ -904,6 +919,21 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "TG-BT5-OUT",
+   "original": "TG-BT5-OUT",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "TG-LR82",
+   "original": "TG-LR82",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "TG-LR92",
+   "original": "TG-LR92",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "TR-069",
    "original": "TR-069",
    "reason": "model-kept-proper-noun"
@@ -1064,6 +1094,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "cAP LTE12 ax",
+   "original": "cAP LTE12 ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "cAP XL ac",
    "original": "cAP XL ac",
    "reason": "model-kept-proper-noun"
@@ -1196,6 +1231,21 @@
   {
    "key": "mAP lite",
    "original": "mAP lite",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wAP LR2 kit",
+   "original": "wAP LR2 kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wAP LR8G kit",
+   "original": "wAP LR8G kit",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "wAP LR9 kit",
+   "original": "wAP LR9 kit",
    "reason": "model-kept-proper-noun"
   },
   {

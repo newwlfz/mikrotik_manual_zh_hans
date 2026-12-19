@@ -6,7 +6,7 @@ captured_at: '2026-12-19T08:53:52.812Z'
 translated_at: "2026-12-19T19:30:20.324Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本指南可下载为 <a href="/assets/files/knot-lr8-kit-14575ab2838632fcb5f7fa7175683a56.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -582,7 +582,7 @@ MQTT 代理可以通过脚本进行配置。
 
 行，应在此处在引号 “” 内指定 broker 的名称。
 
-Another line that should be taken into account is:
+另一行需要考虑的内容为：
 
 ```ros
 :local topic "v1/devices/me/telemetry"
