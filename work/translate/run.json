@@ -1,20 +1,25 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T05:16:56.271Z",
- "finished_at": "2026-12-19T05:43:41.851Z",
+ "started_at": "2026-12-19T05:45:47.458Z",
+ "finished_at": "2026-12-19T06:14:03.020Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 811,
- "translated_blocks": 377,
- "translated_titles": 20,
+ "translated": 549,
+ "translated_blocks": 269,
+ "translated_titles": 12,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 377,
- "tm_reused": 434,
- "pages": 28,
+ "llm_translated": 269,
+ "tm_reused": 280,
+ "pages": 19,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "reason": "structure",
@@ -29,6 +34,11 @@
    "file": "docs/containers/user-guides/container-matrix-synapse.md",
    "reason": "not_translated",
    "sample": "### Synapse container"
+  },
+  {
+   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "reason": "not_translated",
+   "sample": "## VLANs"
   }
  ],
  "policy_bilingual": {},
@@ -36,6 +46,11 @@
   {
    "file": "docs/containers/user-guides/container-matrix-synapse.md",
    "heading": "Synapse container",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+   "heading": "VLANs",
    "reason": "not_translated"
   }
  ],
@@ -47,9 +62,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 3959,
+  "unchanged": 3979,
   "baselined": 0,
-  "created": 852,
+  "created": 832,
   "preserved": 0,
   "stale": 98,
   "rebuilt": 0,
@@ -160,18 +175,18 @@
   ]
  },
  "pending": {
-  "blocks": 23788,
-  "titles": 602,
+  "blocks": 23435,
+  "titles": 592,
   "labels": 2,
-  "descriptions": 272,
-  "pages": 704,
-  "units": 24664,
+  "descriptions": 261,
+  "pages": 695,
+  "units": 24290,
   "bySection": {
    "docs": {
-    "blocks": 10217,
-    "titles": 198,
+    "blocks": 9864,
+    "titles": 188,
     "sidebar_labels": 0,
-    "descriptions": 270
+    "descriptions": 259
    },
    "docs-7.25": {
     "blocks": 99,
@@ -229,72 +244,8 @@
    },
    {
     "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management/backup.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management/default-configuration-passwords.md",
-    "blocks": 17,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management/default-configurations.md",
-    "blocks": 70,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management/routeros-configuration-reset.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "getting-started/first-time-configuration.md",
-    "blocks": 108,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/aws.md",
-    "blocks": 38,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -302,31 +253,23 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-    "blocks": 12,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/hetzner.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-    "blocks": 8,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
-    "blocks": 24,
+    "blocks": 20,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -5848,9 +5791,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 230984,
-  "completion": 90855,
-  "calls": 170
+  "prompt": 185562,
+  "completion": 72594,
+  "calls": 122
  },
  "model": "deepseek-v4.1-flash",
  "error": null

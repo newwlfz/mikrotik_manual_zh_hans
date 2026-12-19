@@ -1,68 +1,59 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T051656Z-e32d76",
- "started_at": "2026-12-19T05:16:56.271Z",
- "started_ms": 1797657416271,
+ "run_id": "20261219T054547Z-d02fa7",
+ "started_at": "2026-12-19T05:45:47.458Z",
+ "started_ms": 1797659147458,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797658916271,
- "deadline": "2026-12-19T05:41:56.271Z",
+ "deadline_ms": 1797660647458,
+ "deadline": "2026-12-19T06:10:47.458Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T05:41:11.656Z",
- "stopped_ms": 1797658871656,
- "elapsed_ms": 1455385,
- "headroom_ms": 44615,
+ "finished_at": "2026-12-19T06:10:08.042Z",
+ "stopped_ms": 1797660608042,
+ "elapsed_ms": 1460584,
+ "headroom_ms": 39416,
  "cursor": {
   "section": "docs",
-  "file_rel": "getting-started/configuration-management/backup.md",
-  "page_index": 28
+  "file_rel": "getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
+  "page_index": 19
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
   "docs/containers/user-guides/container-matrix-synapse.md",
-  "docs/firewall-and-quality-of-service/queues/queue-burst.md",
-  "docs/firewall-and-quality-of-service/queues/queue-size.md",
-  "docs/firewall-and-quality-of-service/queues/htb-hierarchical-token-bucket.md",
-  "docs/firewall-and-quality-of-service/queues/queue-types/cake.md",
-  "docs/firewall-and-quality-of-service/queues/queue-tree.md",
-  "docs/firewall-and-quality-of-service/queues/queue-types/codel-fq-codel.md",
-  "docs/firewall-and-quality-of-service/packet-flow-in-routeros.md",
-  "docs/firewall-and-quality-of-service/queues/queue-types/pcq.md",
-  "docs/firewall-and-quality-of-service/queues/queue-types/pfifo-bfifo.md",
-  "docs/firewall-and-quality-of-service/queues/queue-types/red.md",
-  "docs/firewall-and-quality-of-service/queues/queue-types/sfq.md",
-  "docs/firewall-and-quality-of-service/upnp.md",
-  "docs/firewall-and-quality-of-service/user-guides/bruteforce-prevention.md",
-  "docs/firewall-and-quality-of-service/queues/queue-types.md",
-  "docs/firewall-and-quality-of-service/queues.md",
-  "docs/firewall-and-quality-of-service/user-guides/ddos-protection.md",
-  "docs/firewall-and-quality-of-service/queues/simple-queue.md",
-  "docs/firewall-and-quality-of-service/user-guides/port-knocking.md",
-  "docs/firewall-and-quality-of-service/user-guides.md",
-  "docs/firewall-and-quality-of-service.md",
-  "docs/firewall-and-quality-of-service/user-guides/connection-rate.md",
+  "docs/getting-started/configuration-management/backup.md",
+  "docs/getting-started/configuration-management/default-configuration-passwords.md",
   "docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
-  "docs/getting-started/configuration-management/backup.md"
+  "docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+  "docs/getting-started/configuration-management/default-configurations.md",
+  "docs/getting-started/configuration-management/routeros-configuration-reset.md",
+  "docs/getting-started/installation-and-upgrade/install/chr-installation/aws.md",
+  "docs/getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
+  "docs/getting-started/installation-and-upgrade/install/chr-installation/hetzner.md",
+  "docs/getting-started/configuration-management.md",
+  "docs/getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
+  "docs/getting-started/first-time-configuration.md",
+  "docs/getting-started/installation-and-upgrade/install/chr-installation/proxmox.md"
  ],
- "completed_pages": 28,
+ "completed_pages": 19,
  "pending": {
-  "blocks": 23788,
-  "titles": 602,
+  "blocks": 23435,
+  "titles": 592,
   "labels": 2,
-  "descriptions": 272,
-  "pages": 704,
-  "units": 24664,
+  "descriptions": 261,
+  "pages": 695,
+  "units": 24290,
   "bySection": {
    "docs": {
-    "blocks": 10217,
-    "titles": 198,
+    "blocks": 9864,
+    "titles": 188,
     "sidebar_labels": 0,
-    "descriptions": 270
+    "descriptions": 259
    },
    "docs-7.25": {
     "blocks": 99,
@@ -120,72 +111,8 @@
    },
    {
     "section": "docs",
-    "path": "firewall-and-quality-of-service/user-guides/building-advanced-firewall.md",
-    "blocks": 26,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management/backup.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management/default-configuration-passwords.md",
-    "blocks": 17,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management/default-configurations.md",
-    "blocks": 70,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management/routeros-configuration-reset.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/configuration-management.md",
-    "blocks": 54,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
     "path": "getting-started/first-time-configuration.md",
-    "blocks": 108,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/aws.md",
-    "blocks": 38,
+    "blocks": 48,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -193,31 +120,23 @@
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/esxi.md",
-    "blocks": 12,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
-    "description": true
-   },
-   {
-    "section": "docs",
-    "path": "getting-started/installation-and-upgrade/install/chr-installation/hetzner.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/hyperv.md",
-    "blocks": 8,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
-    "description": true
+    "description": false
    },
    {
     "section": "docs",
     "path": "getting-started/installation-and-upgrade/install/chr-installation/proxmox.md",
-    "blocks": 24,
+    "blocks": 20,
     "title": true,
     "sidebar_label": false,
     "description": true
@@ -5739,26 +5658,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1466,
-  "shard_entries": 38359,
-  "merged_entries": 37967
+  "shard_files": 1472,
+  "shard_entries": 38703,
+  "merged_entries": 38308
  },
  "counts": {
-  "translated": 811,
-  "llm_translated": 377,
-  "tm_reused": 434,
-  "titles": 20,
+  "translated": 549,
+  "llm_translated": 269,
+  "tm_reused": 280,
+  "titles": 12,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T044559Z-c51e5c",
+  "run_id": "20261219T051656Z-e32d76",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T04:45:59.358Z",
-  "finished_at": "2026-12-19T05:10:30.093Z",
+  "started_at": "2026-12-19T05:16:56.271Z",
+  "finished_at": "2026-12-19T05:41:11.656Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 472,
-  "tm_merged_entries": 37377
+  "translated": 811,
+  "tm_merged_entries": 37967
  }
 }
