@@ -1,38 +1,35 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T092602Z-862208",
- "started_at": "2026-12-20T09:26:02.077Z",
- "started_ms": 1797758762077,
+ "run_id": "20261220T093944Z-c70f33",
+ "started_at": "2026-12-20T09:39:44.564Z",
+ "started_ms": 1797759584564,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797760562077,
- "deadline": "2026-12-20T09:56:02.077Z",
+ "deadline_ms": 1797761384564,
+ "deadline": "2026-12-20T10:09:44.564Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T09:36:22.836Z",
- "stopped_ms": 1797759382836,
- "elapsed_ms": 620759,
- "headroom_ms": 1179241,
+ "finished_at": "2026-12-20T09:51:46.492Z",
+ "stopped_ms": 1797760306492,
+ "elapsed_ms": 721928,
+ "headroom_ms": 1078072,
  "cursor": {
   "section": "hub-docs",
-  "file_rel": "CONTRACT.md",
-  "page_index": 11
+  "file_rel": "PIPELINE.md",
+  "page_index": 8
  },
  "completed": [
-  "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
-  "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hub-docs/CI.md",
-  "hub-docs/PIPELINE.md",
-  "hub-docs/HANDOFF.md",
+  "hub-docs/CONTRACT.md",
   "hub-docs/ARCHITECTURE-MULTISITE.md",
-  "hub-docs/CONTRACT.md"
+  "hub-docs/HANDOFF.md",
+  "hub-docs/PIPELINE.md"
  ],
- "completed_pages": 11,
+ "completed_pages": 8,
  "pending": {
   "blocks": 10,
   "titles": 0,
@@ -149,21 +146,21 @@
   "merged_entries": 52848
  },
  "counts": {
-  "translated": 197,
-  "llm_translated": 1,
-  "tm_reused": 196,
-  "titles": 2,
-  "labels": 2,
+  "translated": 0,
+  "llm_translated": 0,
+  "tm_reused": 0,
+  "titles": 0,
+  "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T075323Z-683159",
+  "run_id": "20261220T092602Z-862208",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T07:53:23.628Z",
-  "finished_at": "2026-12-20T08:11:22.995Z",
+  "started_at": "2026-12-20T09:26:02.077Z",
+  "finished_at": "2026-12-20T09:36:22.836Z",
   "stopped": "done",
   "limit": null,
-  "translated": 196,
-  "tm_merged_entries": 52847
+  "translated": 197,
+  "tm_merged_entries": 52848
  }
 }
