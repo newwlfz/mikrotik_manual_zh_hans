@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T17:53:41.449Z"
+translated_at: "2026-12-20T18:06:36.569Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -300,9 +300,9 @@ node tools/ci/release-gate.mjs --json           # only release=pass counts as de
 
 | 机制 | 数据 / 配置 | 流水线阶段 | 断言（命令） |
 | --- | --- | --- | --- |
-| **lock** | `package.json` + `package-lock.json` (including pagefind's 7 platform optionalDependencies) | `npm run lock:check` **before** `npm ci` in hub / language `pages.yml` | `tools/verify/lock-integrity.mjs`: A root deps agree; B every optional dep has a `node_modules/<name>` entry; C the pagefind platform package count is 7. Read-only |
+| **lock** |`package.json` + `package-lock.json`（包括 pagefind 的 7 个平台 optionalDependencies）|`npm run lock:check` **先于** `npm ci`，位于 hub / language `pages.yml`|`tools/verify/lock-integrity.mjs`：A 根依赖项一致；B 每个可选依赖项都有对应的 `node_modules/<name>` 条目；C pagefind 平台软件包数量为 7。只读|
 | **anchors** | `tools/translate/lib/anchors.mjs` 将英文标题 id 写入中文标题 `## 配置示例 {#config-example}`；`upstream/<v>/structure/pages/*.md.json` 表格缓存 | 翻译批次 `--apply` 会持久化这些 id；hub `materialize` / 表结构恢复 | 语言仓库的 `npm run verify:anchors`；hub 的 `npm run verify:anchor-fidelity`（报告 lostAnchor）；`translate:verify` 的 `anchorMismatch` 计为语言债 |
-| **fanout** | `tools/content/sync-contract.mjs`（11 个根 + 12 个项 + 2 个字节相同 + `locales.json` 关键字段一致 + 构建 meta 标签）、`locales.json` | `publish.mjs`（clone→overwrite→commit→push→打印重建列表）→ hub `pages.yml` 调度 `content-fanout` → 各仓库 `pages.yml` 重建 | `node tools/content/fanout-check.mjs --check`（在 hub 本地 `npm run verify` 中，**尚未接入 CI**）；`npm run check:tools-template` 防止工具链漂移 |
+| **fanout** | `tools/content/sync-contract.mjs`（11 个根 + 12 个项 + 2 个字节相同 + `locales.json` 关键字段一致 + 构建 meta 标签）、`locales.json` | `publish.mjs`（克隆→覆盖→提交→推送→打印重建列表）→ hub `pages.yml` 调度 `content-fanout` → 各仓库 `pages.yml` 重建 | `node tools/content/fanout-check.mjs --check`（在 hub 本地 `npm run verify` 中，**尚未接入 CI**）；`npm run check:tools-template` 防止工具链漂移 |
 | **pdf-notice** | the notice sentence after the front matter of each `hardware/**.md` + the `pdf_notice` field in `data/manifests/hardware.json` | hub `tools/sync/fetch-hardware.mjs` injects it from `p.pdf-download` in the official rendered HTML (sharing the fetch concurrency pool; skipped when already present) | `node tools/verify/pdf-notice.mjs --check` (offline lower bound of 36 pages, position/manifest audit), `--online --limit=N`, `--self-test`; **not wired yet** into an npm script / `pipeline/verify.mjs` — run it directly |
 | **gate** | `tools/ci/gate-translate.mjs`、`tools/ci/release-gate.mjs`（四个仓库中同一个 sha）、`skip_translate` / `publish_on_llm_error` 输入、`work/translate/checkpoint.json` | 翻译任务的 `gate` 步骤 → 构建 `if` → 仅在构建成功时 `deploy`；本地通过 `release-gate.mjs --json` | `gate=pass` 且 `release=pass`；诸如 `translate:verify` 的 `untranslatedBlocks` 等未决项必须为 0；checkpoint 断言退出码为 0；未知一律失败 |
 | **toolchain sync**（横切） | `templates/locale-repo/tools/` 为权威副本 | `npm run sync:tools -- --to ../repo_<slug>`（冲突不覆盖；写入需 `--force`） | `npm run check:tools-template`（带原因的 WHITELIST，unexpected 必须为 0） |
@@ -318,7 +318,7 @@ node tools/ci/release-gate.mjs --json           # only release=pass counts as de
 | 1 | 脚手架 + 注册 | `npm run locale:add -- --code ru-RU --label Русский --site-title … --tagline … --dry-run`，确认后去掉 `--dry-run`；脚本复制 `templates/locale-repo/`、替换占位符、运行 `git init -b main`、写入 `locales.json` 并运行 `locales:check`（失败时回滚注册表） | `npm run locales:check` |
 | 2 | 生产侧手动工作 | 按脚本打印的清单操作：创建 GitHub 仓库；将 `repo` 添加到 `CROSS_REPO_TOKEN` PAT 的仓库列表（`Contents: read/write`）；在语言仓库中设置 `LLM_*` 变量 / secret；`git remote add origin …` 并首次推送；从模板同步工具链 | `npm run sync:tools -- --to ../repo_ru_ru --dry-run`；`npm run check:tools-template` |
 | 3 | `available` 翻转 | 编辑 hub `locales.json`：`ru-RU.available: false → true`（发布前保持 `false`；字段缺失等同于 `true`，因此“计划中”必须显式写为 `false`）。翻转是全局事件 | `npm run locales:check`；`npm run content:publish:dry` |
-| 4 | fan-out（推送内容 + registry） | 使用令牌时：`node tools/content/publish.mjs --only=ru-RU`（若为全局更改，省略 `--only` 并推送全部内容）；无令牌预演：`node tools/content/publish.mjs --only=ru-RU --local`。按照 FANOUT.md §3 向**所有**仓库（包括 hub）分发 `content-fanout`，并将 `locales.json` 包含在 `changed` 中 | `node tools/content/fanout-check.mjs --check`（identity/presence 应消除；重建前对 build meta 出现 FAIL 属预期情况） |
+| 4 | fan-out（推送内容 + 注册表） | 使用令牌时：`node tools/content/publish.mjs --only=ru-RU`（若为全局更改，省略 `--only` 并推送全部内容）；无令牌预演：`node tools/content/publish.mjs --only=ru-RU --local`。按照 FANOUT.md §3 向**所有**仓库（包括 hub）分发 `content-fanout`，并将 `locales.json` 包含在 `changed` 中 | `node tools/content/fanout-check.mjs --check`（identity/presence 应消除；重建前对 build meta 出现 FAIL 属预期情况） |
 | 5 | push hub changes | manually `git push` the hub's registry/structure/content commits; confirm the `publish-content` job completed; the schedule (`sync.yml`, 03:00 UTC) is the backstop | Actions log + the `需重建` list from `node tools/content/fanout-check.mjs --json` |
 | 6 | 翻译轮次 | 反复运行新仓库 `pages.yml` 的 `schedule`（参照 zh-Hant 的 `17 */2 * * *`）或 `workflow_dispatch`（`budget-minutes=90`，调试时用 `max-blocks`）；每批提交 `i18n/`、`work/translate/`、`state/`，并带 `[skip ci]` | `node tools/translate/index.mjs pending --json` → `pending=0`；`npm run translate:verify` → 退出码 0；`node tools/verify/checkpoint.mjs`（存在时）→ 退出码 0 |
 | 7 | 发布门禁 | 翻译完成后进行本地验收，或等待 CI 门禁 | `node tools/ci/release-gate.mjs --json` → `release=pass` / 退出码 0；`untranslatedBlocks=0` |

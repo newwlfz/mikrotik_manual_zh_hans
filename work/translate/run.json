@@ -1,64 +1,29 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T17:53:42.605Z",
- "finished_at": "2026-12-20T18:04:19.918Z",
+ "started_at": "2026-12-20T18:06:38.272Z",
+ "finished_at": "2026-12-20T18:22:20.692Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 25,
- "translated_blocks": 25,
+ "translated": 4,
+ "translated_blocks": 4,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 25,
+ "llm_translated": 4,
  "tm_reused": 0,
- "pages": 39,
+ "pages": 11,
  "block_errors": [
-  {
-   "file": "docs-7.24/developer-guides/scripting.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 命令 | 语法 | 说明 | 示例 | |:--|:--|:--|:--| | **/** | | 进入根菜单。 | | | **..** | | 返回上一"
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 菜单 | 参数名称 | 页面链接 | | :-- | :-- | :-- | | `/container` | password | [Container#"
-  },
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "reason": "table-rows-untranslated:1",
    "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
   },
   {
-   "file": "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 菜单 | 参数名称 | 页面链接 | | :-- | :-- | :-- | | `/container` | password | [Container#"
-  },
-  {
-   "file": "docs/internet-of-things/bluetooth.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 属性 | 说明 | | :-- | :-- | | **data** (*string*; Default: ) | 定义广播数据包载荷中的 AdvData"
-  },
-  {
-   "file": "docs/developer-guides/scripting.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| Command | Syntax | Description | Example | |:--|:--|:--|:--| | **/** | | 转到根菜单"
-  },
-  {
-   "file": "hub-docs/CONTRACT.md",
-   "reason": "table-rows-untranslated:2",
-   "sample": "| Mechanism | Data / configuration | Pipeline stage | Assertion (command) | | --"
-  },
-  {
    "file": "hub-docs/CONTRACT.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| # | Step | Command / action | Verification command | | --- | --- | --- | --- |"
+   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架 + 注册 | `npm run "
   }
  ],
  "policy_bilingual": {},
@@ -180,33 +145,27 @@
   ]
  },
  "pending": {
-  "blocks": 12,
+  "blocks": 4,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 11,
-  "units": 12,
+  "pages": 4,
+  "units": 4,
   "bySection": {
-   "docs": {
-    "blocks": 2,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
    "docs-7.25": {
-    "blocks": 4,
+    "blocks": 2,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "docs-7.24": {
-    "blocks": 4,
+    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "hub-docs": {
-    "blocks": 2,
+    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -214,40 +173,8 @@
   },
   "pageList": [
    {
-    "section": "docs",
-    "path": "developer-guides/scripting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
     "section": "docs-7.25",
     "path": "developer-guides/scripting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/bluetooth.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -263,31 +190,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "developer-guides/scripting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "internet-of-things/bluetooth.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/abgn/wireless-interface.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -296,7 +199,7 @@
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -306,19 +209,19 @@
  },
  "pending_comments": 0,
  "intentional_english": {
-  "blocks": 1970,
+  "blocks": 1976,
   "rules": {
    "heading-exempt": 1945,
    "policy-satisfied": 10,
-   "tm-identity": 15
+   "tm-identity": 21
   },
-  "files": 707,
+  "files": 711,
   "top_files": {
    "hardware/iot-products/tg-lr-setup-guide.md": 42,
    "docs/mobile-networking/bg77-modem-at-commands.md": 14,
+   "versioned_docs/version-7.24/wireless/abgn/wireless-interface.md": 14,
    "versioned_docs/version-7.25/mobile-networking/bg77-modem-at-commands.md": 14,
    "versioned_docs/version-7.24/mobile-networking/bg77-modem-at-commands.md": 13,
-   "versioned_docs/version-7.24/wireless/abgn/wireless-interface.md": 13,
    "versioned_docs/version-7.25/wireless/abgn/capsman.md": 13,
    "versioned_docs/version-7.25/wireless/abgn/wireless-interface.md": 13,
    "versioned_docs/version-7.24/bridging-and-switching.md": 12,
@@ -338,9 +241,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 190074,
-  "completion": 183027,
-  "calls": 90
+  "prompt": 83636,
+  "completion": 77624,
+  "calls": 33
  },
  "model": "deepseek-v4.1-flash",
  "error": null

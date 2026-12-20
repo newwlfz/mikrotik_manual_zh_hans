@@ -920,6 +920,13 @@
    "updated": "2026-12-20T15:54:07.523Z"
   },
   {
+   "file": "docs/developer-guides/scripting.md",
+   "hash": "c77c90bc024b91cb",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:21:51.748Z",
+   "updated": "2026-12-20T18:21:51.748Z"
+  },
+  {
    "file": "docs/diagnostics-monitoring-and-troubleshooting/flood-ping.md",
    "hash": "1da1952f822c2cb2",
    "rule": "heading-exempt",
@@ -1730,6 +1737,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:08.970Z",
    "updated": "2026-12-20T15:54:08.970Z"
+  },
+  {
+   "file": "docs/internet-of-things/bluetooth.md",
+   "hash": "8c860ba0f5f54b76",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:21:53.562Z",
+   "updated": "2026-12-20T18:21:53.562Z"
   },
   {
    "file": "docs/internet-of-things/bluetooth.md",
@@ -9943,6 +9957,13 @@
    "updated": "2026-12-20T15:54:25.497Z"
   },
   {
+   "file": "versioned_docs/version-7.24/developer-guides/scripting.md",
+   "hash": "92b80174a28ab073",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:22:11.783Z",
+   "updated": "2026-12-20T18:22:11.783Z"
+  },
+  {
    "file": "versioned_docs/version-7.24/diagnostics-monitoring-and-troubleshooting/ping.md",
    "hash": "0e768d7da663b991",
    "rule": "heading-exempt",
@@ -10060,6 +10081,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:26.080Z",
    "updated": "2026-12-20T15:54:26.080Z"
+  },
+  {
+   "file": "versioned_docs/version-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+   "hash": "77b5921e9d42a670",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:22:12.430Z",
+   "updated": "2026-12-20T18:22:12.430Z"
   },
   {
    "file": "versioned_docs/version-7.24/getting-started/configuration-management/routeros-configuration-reset.md",
@@ -11092,6 +11120,13 @@
   },
   {
    "file": "versioned_docs/version-7.24/wireless/abgn/wireless-interface.md",
+   "hash": "90afb9752ea818b8",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:22:16.253Z",
+   "updated": "2026-12-20T18:22:16.253Z"
+  },
+  {
+   "file": "versioned_docs/version-7.24/wireless/abgn/wireless-interface.md",
    "hash": "9505dfb40a0463df",
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:28.780Z",
@@ -11600,6 +11635,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:17.252Z",
    "updated": "2026-12-20T15:54:17.252Z"
+  },
+  {
+   "file": "versioned_docs/version-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+   "hash": "f394ccc150bf1a81",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:22:02.582Z",
+   "updated": "2026-12-20T18:22:02.582Z"
   },
   {
    "file": "versioned_docs/version-7.25/getting-started/configuration-management/routeros-configuration-reset.md",
