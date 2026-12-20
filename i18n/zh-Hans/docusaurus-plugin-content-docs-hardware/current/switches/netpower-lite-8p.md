@@ -3,7 +3,7 @@ title: "netPower Lite 8P"
 slug: /netpower-lite-8p
 source: https://manual.mikrotik.com/hardware/netpower-lite-8p
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
+translated_at: "2026-12-19T23:52:51.719Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -193,7 +193,7 @@ CSS610-8P-2S+OUT 的 PoE-Out 输出功率限制为 120W。同时，充电子系�
 
 遵循制造商的指导方针，妥善维护已安装的电池。这些措施可能包括检查电池电压、清洁排气密封件以及检查腐蚀迹象。
 
-In particular, flooded construction lead acid batteries need to be replenished with distilled water.
+尤其是富液式结构的铅酸电池，需要补充蒸馏水。
 
 每月检查已安装的电池并评估其状态是良好的做法，以确保在 UPS 应用中需要时电池可靠。
 

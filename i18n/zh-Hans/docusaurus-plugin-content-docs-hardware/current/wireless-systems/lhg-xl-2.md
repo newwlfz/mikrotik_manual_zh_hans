@@ -3,7 +3,7 @@ title: "LHG XL 2"
 slug: /lhg-xl-2
 source: https://manual.mikrotik.com/hardware/lhg-xl-2
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
+translated_at: "2026-12-19T23:52:51.719Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -108,14 +108,14 @@ Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Can
 
 CAN ICES-003 (B) / NMB-003 (B)
 
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
-This equipment complies with the IC radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 40 cm between the radiator and any part of your body.
+**重要：射频辐射暴露。**
+本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间应保持至少 40 cm 的距离。
 
 ## UKCA Marking
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 | Частотный каналы | Мощность передатчика |
 | --- | --- |
@@ -125,7 +125,7 @@ This equipment complies with the IC radiation exposure limits set forth for an u
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -135,26 +135,26 @@ This equipment complies with the IC radiation exposure limits set forth for an u
 
 ## Norma Oficial Mexicana
 
-Módulo inalámbrico integrado que funciona a 2,4 GHz, protocolo 802.11 b/g/n con antena integrada, ganancia máxima de +21 dBi.
+内置无线模块，工作于 2.4 GHz，采用 802.11 b/g/n 协议，配备内置天线，最大增益为 +21 dBi。
 
-Rango de frecuencia (potencia de salida máxima): 2400-2483.5 MHz (30 dBm). Los canales de frecuencia disponibles pueden variar según el modelo y la certificación del producto.
+频率范围（最大输出功率）：2400-2483.5 MHz（30 dBm）。可用频率信道可能因型号和产品认证而异。
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
+本设备或装置可能不会造成有害干扰，并且。
+本设备必须接受任何干扰，包括可能导致其非预期操作的干扰。
 
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+制造商：MikroTikls SIA，Brivibas gatve 214i，Riga，LV-1039，Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-## The National Commission for the State Regulation of Communications and Informatization by Ukraine
+## 乌克兰国家通信与信息化监管委员会{#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
-Виробник: MikroTikls SIA, Brivibas gatve 214i Рига, Латвія, LV1039.
+制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 
 Робоча частота (Максимальна вихідна потужність): 2412-2472 МГц (20дБм).
 
@@ -164,16 +164,16 @@ Por favor contacte a su distribuidor local para preguntas regionales específica
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV-1039.
+制造商：MikroTikls SIA，Brivibas gatve 214i，Riga，Latvia，LV-1039。
 
-Hereby, Mikrotīkls SIA declares that the radio equipment type RouterBOARD is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 2014/53/EU 的要求。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
 
-### Frequency bands terms of use
+### 频段使用条款 {#frequency-bands-terms-of-use}
 
-| Frequency range (**for applicable models**) | Channels used | Maximum Output Power (EIRP) | Restriction |
+| 频率范围（**适用于相应型号**） | 使用的信道 | 最大输出功率（EIRP） | 限制 |
 | --- | --- | --- | --- |
-| 2412-2472 MHz | 1 - 13 | 20 dBm | Without any restriction to use in all EU Member States |
+| 2412-2472 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用不受任何限制 |
 
-**It is the customer's responsibility to follow local country regulations, including operation within legal frequency channels, output power, cabling requirements, and Dynamic Frequency Selection (DFS) requirements. All MikroTik radio devices must be professionally installed!** *According to Commission Decision 2000/299/EC (6 April 2000), the product falls under the scope of Class 2.*
+**客户有责任遵守当地法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！** *根据委员会决定 2000/299/EC（2000 年 4 月 6 日），该产品属于 Class 2 范畴。*
 
-This MikroTik device meets Maximum WLAN transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.
+本 MikroTik 设备符合 ETSI 规定中 WLAN 最大发射功率限值。详细信息请参阅上文的《符合性声明》。 / This MikroTik device meets Maximum WLAN transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.

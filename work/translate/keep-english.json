@@ -774,6 +774,31 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "LHG XL 2",
+   "original": "LHG XL 2",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHG XL 5 ac",
+   "original": "LHG XL 5 ac",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHG XL 5 ax",
+   "original": "LHG XL 5 ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHG XL 52 ac",
+   "original": "LHG XL 52 ac",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHG XL HP5",
+   "original": "LHG XL HP5",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "LHG kit-series",
    "original": "LHG kit-series",
    "reason": "model-kept-proper-noun"
@@ -781,6 +806,11 @@
   {
    "key": "LHG-5axD",
    "original": "LHG-5axD",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "LHG-series",
+   "original": "LHG-series",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -859,6 +889,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "MANTBox 52 15s",
+   "original": "MANTBox 52 15s",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "MPLS",
    "original": "MPLS",
    "reason": "model-kept-proper-noun"
@@ -876,6 +911,11 @@
   {
    "key": "Mangle",
    "original": "Mangle",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "Metal 52 ac",
+   "original": "Metal 52 ac",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -911,6 +951,16 @@
   {
    "key": "NVMe over TCP",
    "original": "NVMe over TCP",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "NetBox 5",
+   "original": "NetBox 5",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "NetBox 5 ax",
+   "original": "NetBox 5 ax",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -1631,6 +1681,16 @@
   {
    "key": "iSCSI",
    "original": "iSCSI",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "mANTBox ax 15s",
+   "original": "mANTBox ax 15s",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "mANTBox-series",
+   "original": "mANTBox-series",
    "reason": "model-kept-proper-noun"
   },
   {

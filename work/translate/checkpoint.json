@@ -1,63 +1,58 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T232327Z-a8b5c7",
- "started_at": "2026-12-19T23:23:27.807Z",
- "started_ms": 1797722607807,
+ "run_id": "20261219T235253Z-5d7d30",
+ "started_at": "2026-12-19T23:52:53.015Z",
+ "started_ms": 1797724373015,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797724107807,
- "deadline": "2026-12-19T23:48:27.807Z",
+ "deadline_ms": 1797725873015,
+ "deadline": "2026-12-20T00:17:53.015Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-19T23:47:27.807Z",
- "stopped_ms": 1797724047807,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-20T00:17:03.052Z",
+ "stopped_ms": 1797725823052,
+ "elapsed_ms": 1450037,
+ "headroom_ms": 49963,
  "cursor": {
   "section": "hardware",
-  "file_rel": "wireless-systems/lhg-xl-5-ax.md",
-  "page_index": 29
+  "file_rel": "wireless-systems/netmetal-ax.md",
+  "page_index": 24
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+  "docs/user-guides/routing-and-networking-protocols/vrf.md",
+  "hardware/switches/netpower-lite-8p.md",
   "hardware/lte-products/lhg-lte18-kit.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "hardware/switches/netpower-16p.md",
-  "hardware/switches/netpower-15fr.md",
-  "hardware/indoor-wireless/hap-ax-3.md",
-  "hardware/switches/netpower-lite-7r.md",
-  "hardware/switches/switches.md",
-  "hardware/switches/rb260-series.md",
-  "hardware/wireless-systems/basebox-series.md",
-  "hardware/wireless-systems/disc-lite5-ac.md",
-  "hardware/wireless-systems/dynadish-5.md",
-  "hardware/wireless-systems/disc-lite5.md",
-  "hardware/wireless-systems/dynadish-6.md",
-  "hardware/switches/netpower-lite-8p.md",
-  "hardware/wireless-systems/groove-series.md",
-  "hardware/wireless-systems/lhg-5axd.md",
-  "hardware/wireless-systems/ldf-2.md",
-  "hardware/wireless-systems/ldf-5-series.md",
+  "hardware/wireless-systems/lhg-xl-5-ax.md",
+  "hardware/wireless-systems/lhg-xl-2.md",
   "hardware/wireless-systems/lhg-xl-5-ac.md",
   "hardware/wireless-systems/lhg-series.md",
-  "hardware/wireless-systems/lhg-xl-2.md",
-  "hardware/wireless-systems/lhg-xl-5-ax.md"
+  "hardware/wireless-systems/lhg-xl-hp5.md",
+  "hardware/wireless-systems/mantbox-ax-15s.md",
+  "hardware/wireless-systems/lhg-xl-52-ac.md",
+  "hardware/wireless-systems/mantbox-52-15s.md",
+  "hardware/wireless-systems/mantbox-series.md",
+  "hardware/wireless-systems/metal-52-ac.md",
+  "hardware/wireless-systems/netbox-5-ax.md",
+  "hardware/wireless-systems/netbox-5.md",
+  "hardware/wireless-systems/netmetal-ac.md",
+  "hardware/wireless-systems/netmetal-series.md",
+  "hardware/wireless-systems/netmetal-ax.md"
  ],
- "completed_pages": 29,
+ "completed_pages": 24,
  "pending": {
-  "blocks": 2823,
-  "titles": 170,
+  "blocks": 2169,
+  "titles": 158,
   "labels": 2,
   "descriptions": 2,
-  "pages": 189,
-  "units": 2997,
+  "pages": 178,
+  "units": 2331,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -78,8 +73,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 1262,
-    "titles": 26,
+    "blocks": 608,
+    "titles": 14,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -177,7 +172,7 @@
    },
    {
     "section": "hardware",
-    "path": "switches/netpower-lite-8p.md",
+    "path": "wireless-systems/lhg-xl-52-ac.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -185,104 +180,16 @@
    },
    {
     "section": "hardware",
-    "path": "wireless-systems/lhg-series.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-2.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-5-ac.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-5-ax.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-52-ac.md",
-    "blocks": 65,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-hp5.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/mantbox-52-15s.md",
-    "blocks": 73,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/mantbox-ax-15s.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "wireless-systems/mantbox-series.md",
-    "blocks": 86,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/metal-52-ac.md",
-    "blocks": 62,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/netbox-5-ax.md",
-    "blocks": 84,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/netbox-5.md",
-    "blocks": 79,
-    "title": true,
+    "blocks": 2,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "wireless-systems/netmetal-ac.md",
-    "blocks": 60,
+    "blocks": 33,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -290,7 +197,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/netmetal-ax.md",
-    "blocks": 56,
+    "blocks": 46,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -298,7 +205,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/netmetal-series.md",
-    "blocks": 48,
+    "blocks": 45,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -1620,26 +1527,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1677,
-  "shard_entries": 52344,
-  "merged_entries": 51360
+  "shard_files": 1683,
+  "shard_entries": 52523,
+  "merged_entries": 51531
  },
  "counts": {
-  "translated": 911,
-  "llm_translated": 289,
-  "tm_reused": 622,
-  "titles": 17,
+  "translated": 850,
+  "llm_translated": 208,
+  "tm_reused": 642,
+  "titles": 14,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T225507Z-3d4bed",
+  "run_id": "20261219T232327Z-a8b5c7",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T22:55:07.699Z",
-  "finished_at": "2026-12-19T23:19:07.812Z",
+  "started_at": "2026-12-19T23:23:27.807Z",
+  "finished_at": "2026-12-19T23:47:27.807Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 825,
-  "tm_merged_entries": 51113
+  "translated": 911,
+  "tm_merged_entries": 51360
  }
 }

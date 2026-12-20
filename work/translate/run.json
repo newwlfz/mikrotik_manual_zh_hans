@@ -1,27 +1,22 @@
 {
  "schema": 1,
- "started_at": "2026-12-19T23:23:27.807Z",
- "finished_at": "2026-12-19T23:50:34.816Z",
+ "started_at": "2026-12-19T23:52:53.015Z",
+ "finished_at": "2026-12-20T00:19:43.676Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 911,
- "translated_blocks": 289,
- "translated_titles": 17,
+ "translated": 850,
+ "translated_blocks": 208,
+ "translated_titles": 14,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 289,
- "tm_reused": 622,
- "pages": 29,
+ "llm_translated": 208,
+ "tm_reused": 642,
+ "pages": 24,
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "reason": "structure",
    "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
   },
@@ -31,14 +26,14 @@
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   },
   {
-   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
-   "reason": "structure",
-   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
-  },
-  {
    "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
    "reason": "structure",
    "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
+  },
+  {
+   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
+   "reason": "structure",
+   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
   },
   {
    "file": "hardware/lte-products/lhg-lte18-kit.md",
@@ -51,41 +46,52 @@
    "sample": "export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }"
   },
   {
-   "file": "hardware/switches/netpower-lite-8p.md",
+   "file": "hardware/wireless-systems/lhg-xl-52-ac.md",
    "reason": "length_ratio",
-   "sample": "In particular, flooded construction lead acid batteries need to be replenished w"
+   "sample": "The Mounting assembly is provided with the package."
+  },
+  {
+   "file": "hardware/wireless-systems/mantbox-series.md",
+   "reason": "length_ratio",
+   "sample": "### The National Commission for the State Regulation of Communications and Infor"
+  },
+  {
+   "file": "hardware/wireless-systems/mantbox-series.md",
+   "reason": "length_ratio",
+   "sample": "### The National Commission for the State Regulation of Communications and Infor"
   }
  ],
  "policy_bilingual": {
-  "etsi-compliance": 6
+  "etsi-compliance": 11
  },
  "heading_untranslated": [
   {
    "file": "hardware/lte-products/lhg-lte18-kit.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/wireless-systems/mantbox-series.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
+  },
+  {
+   "file": "hardware/wireless-systems/mantbox-series.md",
+   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
+   "reason": "length_ratio"
   }
  ],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
- "script_warnings": [
-  {
-   "file": "hardware/wireless-systems/ldf-5-series.md",
-   "kind": "block",
-   "forms": [
-    "使用者→用户"
-   ],
-   "sample": "FCC 警告：未经合规责任方明确批准的任何更改或改装都可能导致用户操作本设备的权限失效。 本设备符合 FCC 规则第 15 部分的规定。操作须满足以下两个条件："
-  }
- ],
+ "script_warnings": [],
  "refresh": {
   "dryRun": false,
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4488,
+  "unchanged": 4504,
   "baselined": 0,
-  "created": 327,
+  "created": 311,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -192,12 +198,12 @@
   ]
  },
  "pending": {
-  "blocks": 2823,
-  "titles": 170,
+  "blocks": 2169,
+  "titles": 158,
   "labels": 2,
   "descriptions": 2,
-  "pages": 189,
-  "units": 2997,
+  "pages": 178,
+  "units": 2331,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -218,8 +224,8 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 1262,
-    "titles": 26,
+    "blocks": 608,
+    "titles": 14,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -317,7 +323,7 @@
    },
    {
     "section": "hardware",
-    "path": "switches/netpower-lite-8p.md",
+    "path": "wireless-systems/lhg-xl-52-ac.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -325,104 +331,16 @@
    },
    {
     "section": "hardware",
-    "path": "wireless-systems/lhg-series.md",
-    "blocks": 39,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-2.md",
-    "blocks": 18,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-5-ac.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-5-ax.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-52-ac.md",
-    "blocks": 65,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-hp5.md",
-    "blocks": 44,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/mantbox-52-15s.md",
-    "blocks": 73,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/mantbox-ax-15s.md",
-    "blocks": 28,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "wireless-systems/mantbox-series.md",
-    "blocks": 86,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/metal-52-ac.md",
-    "blocks": 62,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/netbox-5-ax.md",
-    "blocks": 84,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/netbox-5.md",
-    "blocks": 79,
-    "title": true,
+    "blocks": 2,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "hardware",
     "path": "wireless-systems/netmetal-ac.md",
-    "blocks": 60,
+    "blocks": 33,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -430,7 +348,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/netmetal-ax.md",
-    "blocks": 56,
+    "blocks": 46,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -438,7 +356,7 @@
    {
     "section": "hardware",
     "path": "wireless-systems/netmetal-series.md",
-    "blocks": 48,
+    "blocks": 45,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -1760,9 +1678,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 316267,
-  "completion": 127676,
-  "calls": 229
+  "prompt": 258247,
+  "completion": 110718,
+  "calls": 185
  },
  "model": "deepseek-v4.1-flash",
  "error": null

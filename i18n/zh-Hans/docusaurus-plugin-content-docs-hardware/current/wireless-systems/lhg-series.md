@@ -3,7 +3,7 @@ title: "LHG-series"
 slug: /lhg-series
 source: https://manual.mikrotik.com/hardware/lhg-series
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
+translated_at: "2026-12-19T23:52:51.719Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -106,44 +106,44 @@ solidMOUNT
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-- One Ethernet port, supporting automatic cross/straight cable correction (Auto MDI/X), so you can use either straight or cross-over cables for connecting to other network devices.
-- One Integrated 2x2 MIMO wireless device with a built-in grid antenna.
-LHG 2 Dual chain 18 dBi, 2.4GHz, 802.11b/g/n. Maximum power consumption 5 W.
-LHG 5 Dual chain 24.5 dBi, 5GHz, 802.11 a/n. Maximum power consumption 6 W.
-LHG HP5 Dual chain 24dBi, 5GHz, 802.11 a/n. Maximum power consumption 7 W.
-LHG 5 ac Dual chain 24.5dBi, 5GHz, 802.11 a/n/ac. Maximum power consumption 8 W.
+- 一个以太网端口，支持自动交叉/直通线缆校正（Auto MDI/X），因此可使用直通线或交叉线连接其他网络设备。
+- 一个集成 2x2 MIMO 的无线设备，内置栅格天线。
+LHG 2 双链 18 dBi，2.4GHz，802.11b/g/n。最大功耗 5 W。
+LHG 5 双链 24.5 dBi，5GHz，802.11 a/n。最大功耗 6 W。
+LHG HP5 双链 24dBi，5GHz，802.11 a/n。最大功耗 7 W。
+LHG 5 ac 双链 24.5dBi，5GHz，802.11 a/n/ac。最大功耗 8 W。
 
-## Reset button
+## Reset 按钮 {#reset-button}
 
-The reset button has three functions:
+`reset` 按钮有三种功能：
 
-- Hold this button during boot time until the LED light starts flashing, release the button to reset the RouterOS configuration (total 5 seconds).
-- Keep holding for 5 more seconds, LED turns solid, release now to turn on CAPs mode (total 10 seconds).
-- Or keep holding the button for 5 more seconds until LED turns off, then release it to make the RouterBOARD look for Netinstall servers (total 15 seconds).
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+- 在启动期间按住此按钮，直到 LED 灯开始闪烁，松开按钮即可重置 RouterOS 配置（总计 5 秒）。
+- 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAPs 模式（总计 10 秒）。
+- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（总计 15 秒）。
+无论使用上述哪种选项，如果在设备通电前按下按钮，系统都会加载备份 RouterBOOT 引导程序。这对于 RouterBOOT 调试和恢复很有用。
 
-## Accessories
+## 配件 {#accessories}
 
-The package includes the following accessories that come with the device:
+包装中包含设备随附的以下配件：
 
-- Mounting set for LHG-5.
-- POE Injector/Gigabit POE injector(For LHGG-5acD).
-- LHG-5G-390 mm Dish 3,0x2.5x0,5 mm.
-- DC ⎓ EU/US Switching Power Supply 24 V, 0.38 A, 9 W, Level VI, cable:1.5 m).
-- Hose Clamp SUS304 (philips type ; clamping diameter range 35-70 mm).
+- LHG-5 安装套件。
+- POE Injector/Gigabit POE injector（用于 LHGG-5acD）。
+- LHG-5G-390 mm 碟形天线 3,0x2.5x0,5 mm。
+- DC ⎓ EU/US 开关电源 24 V，0.38 A，9 W，Level VI，线缆：1.5 m）。
+- 软管卡箍 SUS304（Philips 型；夹紧直径范围 35-70 mm）。
 
-## Specifications
+## 规格 {#specifications}
 
-For more information about LHG products, specifications and pictures please visit our web page: https://mikrotik.com/product/lhg_2
+有关 LHG 产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/lhg_2
 https://mikrotik.com/product/RBLHG-5nD
 https://mikrotik.com/product/RBLHG-5HPnD
 https://mikrotik.com/product/lhg_5_ac
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## MikroTik mobile app
+## MikroTik 移动应用 {#mikrotik-mobile-app}
 
 ![MikroTik mobile app icon](/img/8d294e5cd375c591.webp)
 
@@ -151,9 +151,9 @@ The device supports RouterOS v7 and above. The specific factory-installed versio
 
 ![Get it on Google Play](/img/b0984aa3ad3c6d58.webp)
 
-Use the MikroTik smartphone app to configure your router in the field, or to apply the most basic initial settings for your MikroTik home access point.
+使用 MikroTik 智能手机应用可在现场配置路由器，或为您的 MikroTik 家庭接入点应用最基本的初始设置。
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 
 ## Federal Communication Commission Interference Statement
 
@@ -166,21 +166,21 @@ To avoid pollution of the environment, please separate the device from household
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-**LHG 5** and **LHG 5 ac** has been tested and found to comply with the limits for a Class A digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a commercial installation.
+**LHG 5** 和 **LHG 5 ac** 已通过测试，符合 FCC 规则第 15 部分对 A 类数字设备的限值要求。这些限值旨在为商业安装环境中的有害干扰提供合理保护。
 
-This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instruction manual, may cause harmful interference to radio communications. Operation of this equipment in a residential area is likely to cause harmful interference in which case the user will be required to correct the interference at his own expense.
+本设备产生、使用并可辐射射频能量，如未按说明书安装和使用，可能对无线电通信造成有害干扰。在居住区使用本设备很可能造成有害干扰，在此情况下，用户需自行承担费用纠正干扰。
 
-**LHG 2** and **LHG HP5** has been tested and found to comply with the limits for a Class B digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a residential installation.
-This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instructions, may cause harmful interference to radio communications. However, there is no guarantee that interference will not occur in a particular installation. If this equipment does cause harmful interference to radio or television reception, which can be determined by turning the equipment off and on, the user is encouraged to try to correct the interference by one of the following measures:
+**LHG 2** 和 **LHG HP5** 已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限制要求。这些限制旨在为住宅环境中的有害干扰提供合理保护。
+本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和开启设备来判定），建议用户尝试采取以下措施之一来纠正干扰：
 
-- Reorient or relocate the receiving antenna.
-- Increase the separation between the equipment and receiver.
-- Connect the equipment into an outlet on a circuit different from that to which the receiver is connected.
-- Consult the dealer or an experienced radio/TV technician for help.
-FCC Caution: Any changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate this equipment.
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation. This device and its antenna must not be co-located or operation in conjunction with any other antenna or transmitter.
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
-This equipment complies with the FCC RF radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 40 cm between the radiator and any part of your body.
+- 重新调整接收天线的方向或位置。
+- 增大设备与接收器之间的距离。
+- 将设备连接到与接收器所接电路不同的插座上。
+- 咨询经销商或有经验的无线电/电视技术人员以寻求帮助。
+FCC 警告：任何未经负责合规的一方明确批准的更改或修改，都可能导致用户操作本设备的权限失效。
+本设备符合 FCC 规则第 15 部分的规定。其运行需满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致运行异常的干扰。本设备及其天线不得与任何其他天线或发射器置于同一位置或联合运行。
+**重要：射频辐射暴露。**
+本设备符合 FCC 针对非受控环境规定的射频辐射暴露限值。安装和使用本设备时，辐射体与身体任何部位之间的最小距离应为 40 cm。
 
 ## Innovation, Science and Economic Development Canada
 
@@ -191,32 +191,32 @@ This equipment complies with the FCC RF radiation exposure limits set forth for 
 | LHG 5 ac | 7442A-LHG5ACD |
 | LHG HP5 | 7442A-LHG5HPND |
 
-This device complies with Industry Canada's license-exempt RSS standard(s). Operation is subject to the following two conditions: (1) this device may not cause interference, and (2) this device must accept any interference, including interference that may cause undesired operation of the device.
+本设备符合加拿大工业部免许可 RSS 标准。其运行需满足以下两个条件：(1) 本设备不得造成干扰；(2) 本设备必须接受任何干扰，包括可能导致设备运行异常的干扰。
 Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils radio exempts de licence. L'exploitation est autorisée aux deux conditions suivantes : (1) l'appareil ne doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d'en compromettre le fonctionnement.
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
-This equipment complies with the IC radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 40 cm between the radiator and any part of your body.
+**重要：射频辐射暴露。**
+本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和使用本设备时，辐射体与身体任何部位之间的最小距离应为 40 cm。
 **IMPORTANTE:** Cet équipement est conforme aux limites d'exposition au rayonnement IC définies pour un environnement non contrôlé. Cet équipement doit être installé et utilisé à une distance minimale de 40 cm entre le radiateur et toute partie de votre corps.
 
-**LHG 5** and **LHG 5 ac**. This Class A digital apparatus complies with Canadian ICES-003.
+**LHG 5** 和 **LHG 5 ac**。本 A 类数字设备符合加拿大 ICES-003 标准。
 
 Cet appareil numérique de la classe [A] est conforme à la norme NMB-003 du Canada.
 
 CAN ICES-003 (A) / NMB-003 (A)
 
-**LHG 2** and **LHG HP5**. This class B digital apparatus complies with Canadian ICES-003.
+**LHG 2** 和 **LHG HP5**。本 B 类数字设备符合加拿大 ICES-003 的要求。
 
 Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Canada.
 
 CAN ICES-003 (B) / NMB-003 (B)
 
-The device for operation in the band 5150–5250 MHz is only for indoor use to reduce the potential for harmful interference to co-channel mobile satellite systems.
-Les dispositifs fonctionnant dans la bande de 5 150 a 5 250 MHz sont reserves uniquement pour une utilisation a l'interieur afin de reduire les risques de brouillage prejudiciable aux systemes de satellites mobiles utilisant les memes canaux.
+在 5150–5250 MHz 频段工作的设备仅限室内使用，以降低对同信道移动卫星系统产生有害干扰的可能性。
+在 5 150 至 5 250 MHz 频段工作的设备仅限室内使用，以降低对使用相同信道的移动卫星系统造成有害干扰的风险。
 
 ## UKCA Marking
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 | Частотный каналы | Мощность передатчика |
 | --- | --- |
@@ -226,7 +226,7 @@ Les dispositifs fonctionnant dans la bande de 5 150 a 5 250 MHz sont reserves un
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу.
 
@@ -236,24 +236,24 @@ Les dispositifs fonctionnant dans la bande de 5 150 a 5 250 MHz sont reserves un
 
 ## Norma Oficial Mexicana
 
-Rango de frecuencia (potencia de salida máxima): 2400-2483.5 MHz (30 dBm), 5725-5850 MHz (30 dBm). Los canales de frecuencia disponibles pueden variar según el modelo y la certificación del producto.
+频率范围（最大输出功率）：2400-2483.5 MHz（30 dBm），5725-5850 MHz（30 dBm）。可用频道可能因型号和产品认证而异。
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
+本设备或装置可能不会造成有害干扰，并且。
+本设备必须接受任何干扰，包括可能导致其非预期操作的干扰。
 
-Fabricante: MikroTikls SIA, Unijas iela 2, Riga, LV-1039, Latvia.
+制造商：MikroTikls SIA, Unijas iela 2, Riga, LV-1039, Latvia.
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-## The National Commission for the State Regulation of Communications and Informatization by Ukraine
+## 乌克兰国家通信与信息化监管委员会{#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
-Виробник: MikroTikls SIA, Unijas iela 2, Рига, Латвія, LV1039.
+制造商：MikroTikls SIA，Unijas iela 2，里加，拉脱维亚，LV1039。
 
 Робоча частота (Максимальна вихідна потужність): 2400-2483.5 МГц (30 дБм), 5150-5250 МГц (23 дБм), 5250-5350 МГц (20 дБм), 5470-5725 МГц (27 дБм).
 
@@ -263,23 +263,23 @@ Por favor contacte a su distribuidor local para preguntas regionales específica
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Unijas iela 2, Riga, Latvia, LV1039.
+制造商：MikroTikls SIA，Unijas iela 2，Riga，Latvia，LV1039。
 
-Hereby, Mikrotīkls SIA declares that the radio equipment type RouterBOARD is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 2014/53/EU 的要求。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
 
-### Frequency bands terms of use
+### 频段使用条款 {#frequency-bands-terms-of-use}
 
-| **Frequency range (for applicable models)** | **Channels used** | **Maximum Output Power (EIRP)** | **Restriction** |
+| **频率范围（适用于相应型号）** | **使用的信道** | **最大输出功率（EIRP）** | **限制** |
 | --- | --- | --- | --- |
-| 2400-2483.5 MHz (only LHG 2) | 1 - 13 | 20 dBm | Without any restriction to use in all EU Member States |
-| 5150-5250 MHz | 26 - 48 | 23 dBm | Restricted to indoor use only* |
-| 5250-5350 MHz | 52 - 64 | 20 dBm | Restricted to indoor use only* |
-| 5470-5725 MHz | 100 - 140 | 27 dBm | Without any restriction to use in all EU Member States |
+| 2400-2483.5 MHz（仅 LHG 2） | 1 - 13 | 20 dBm | 在所有欧盟成员国使用均无任何限制 |
+| 5150-5250 MHz | 26 - 48 | 23 dBm | 仅限室内使用* |
+| 5250-5350 MHz | 52 - 64 | 20 dBm | 仅限室内使用* |
+| 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用均无任何限制 |
 
-**It is the customer's responsibility to follow local country regulations, including operation within legal frequency channels, output power, cabling requirements, and Dynamic Frequency Selection (DFS) requirements. All MikroTik radio devices must be professionally installed!**
+**客户有责任遵守当地国家法规，包括在法律允许的频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
 
-This MikroTik device meets Maximum TX power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen Sendeleistungsgrenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben in der Konformitätserklärung. Nähere Informationen finden Sie oben in der Konformitätserklärung / Cet appareil MikroTik respecte les limites de puissance TX maximale via les réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik soddisfa i limiti di potenza massima TX tramite le normative ETSI. Per informazioni più dettagliate consultare la Dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia TX a través de las normas ETSI. Para obtener información más detallada, consulte la Declaración de conformidad anterior / Это устройство MikroTik соответствует ограничениям максимальной мощности передачи согласно правилам ETSI. Для получения более подробной информации см. Декларацию соответствия выше.
+本 MikroTik 设备符合 ETSI 法规规定的最大发射功率限制。详细信息请参阅上方的符合性声明。 / This MikroTik device meets Maximum TX power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen Sendeleistungsgrenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben in der Konformitätserklärung. Nähere Informationen finden Sie oben in der Konformitätserklärung / Cet appareil MikroTik respecte les limites de puissance TX maximale via les réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik soddisfa i limiti di potenza massima TX tramite le normative ETSI. Per informazioni più dettagliate consultare la Dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia TX a través de las normas ETSI. Para obtener información más detallada, consulte la Declaración de conformidad anterior / Это устройство MikroTik соответствует ограничениям максимальной мощности передачи согласно правилам ETSI. Для получения более подробной информации см. Декларацию соответствия выше.
 
 ![Read the instructions pictogram](/img/0561b3ba8c95a35c.webp)
 
-The WLAN function for this device is restricted to indoor use only when operating in the 5150 to 5350 MHz frequency range. / Die WLAN-Funktion dieses Geräts ist nur für die Verwendung in Innenräumen im Frequenzbereich 5150 bis 5350 MHz beschränkt. / La fonction WLAN de cet appareil est limitée à une utilisation en intérieur uniquement lorsqu'il fonctionne dans la gamme de fréquences 5150 à 5350 MHz. / La funzione WLAN per questo dispositivo è limitata all'uso interno solo quando si opera nella gamma di frequenza da 5150 a 5350 MHz. / La función WLAN para este dispositivo está restringida al uso en interiores solo cuando se opera en el rango de frecuencia de 5150 a 5350 MHz. / Функция WLAN для этого устройства ограничена использованием внутри помещения только при работе в диапазоне частот от 5150 до 5350 МГц.
+本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。

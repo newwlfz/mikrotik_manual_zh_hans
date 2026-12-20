@@ -3,7 +3,7 @@ title: "LHG XL 5 ax"
 slug: /lhg-xl-5-ax
 source: https://manual.mikrotik.com/hardware/lhg-xl-5-ax
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
+translated_at: "2026-12-19T23:52:51.719Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -29,34 +29,34 @@ translation_source: "llm"
 
 **射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
-- To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+- 为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请了解所在地区将设备运送至指定处置场所的正确流程。
 
-## Assembly and Mounting
+## 组装与安装 {#assembly-and-mounting}
 
-- Attach the two legs to the LHG case.
-![LHG-5axD front with numbered arrows at the legs and the case](/img/d58c3d73abedbf96.webp)
-- Snap the assembled LHG unit to the grid in the appropriate locations.
-- Fix the legs in place with two self-thread screws (Use Phillips screwdriver PH2).
-![LHG-5axD leg socket with a red arrow at the attachment point](/img/4333f6bb76f982d7.webp)
+- 将两条支腿安装到 LHG 外壳上。
+![LHG-5axD 正面，支腿和外壳处标有带编号的箭头](/img/d58c3d73abedbf96.webp)
+- 将组装好的 LHG 设备卡入网格的相应位置。
+- 用两颗自攻螺钉固定支腿（使用 PH2 十字螺丝刀）。
+![LHG-5axD 支腿插槽，连接点处有红色箭头](/img/4333f6bb76f982d7.webp)
 
-The device is designed to be mounted on the pole using zip ties or steel clamps as shown in the picture. The clamping diameter with provided steel clamps is 35 – 70 mm.
+该设备设计为使用扎带或钢制卡箍固定在立杆上，如图所示。使用随附钢制卡箍时的夹紧直径为 35 – 70 mm。
 
 ![LHG-5axD on a pole with two clamps, numbered arrows at the device, the pole and the clamps](/img/e29801f908debc24.webp)
 
-- Guide provided steel clamps through the unit.
-- Attach the device to the pole.
-- Align and tighten the clamps to secure the device.Optional: If required, before mounting the unit, you can insert the included 5-degree adjustment adapter into the top or bottom slot where the mounting ring is inserted. This will create an additional upward or downward angle when the unit is tightened to a vertical pole.
+- 将随附的钢制卡箍穿过设备。
+- 将设备安装到立杆上。
+- 对齐并拧紧卡箍，固定设备。可选：如有需要，可在安装设备之前，将随附的 5 度调节适配器插入安装环所插入的顶部或底部插槽中。这样，当设备拧紧到垂直立杆上时，会产生额外的向上或向下倾角。
 
 ![LHG-5axD mounting ring slot where the adapter is inserted, top or bottom](/img/0aaffeda7585ef66.webp)
 
-The device includes a grounding connection (marked ⏚) which you should connect to the grounding installation of the tower or building where the device will be used. This is to substantially reduce the risk of ESD and lightning damage.
-Warning! This equipment should be installed and operated with a minimum distance of 40 cm between the device and your body. The operation of this equipment in the residential environment could cause radio interference.
+设备带有接地连接（标有 ⏚），应将其连接到设备使用所在塔架或建筑物的接地装置。这可显著降低静电放电和雷击造成损坏的风险。
+警告！安装和操作本设备时，设备与人体之间应保持至少 40 cm 的距离。在居住环境中操作本设备可能会产生无线电干扰。
 
-Connect the Ethernet cable to the Ethernet port located under the door and guide through the leg as shown in the picture:
+将以太网线连接到门下方的以太网端口，并按图示穿过支腿：
 
 ![LHG-5axD rear with the cable running under the door and through the leg](/img/6a72f386ce5fdaa5.webp)
 
-Additional mounting brackets can be purchased separately:
+可单独购买额外的安装支架：
 
 LHG mount
 
@@ -66,40 +66,40 @@ solidMOUNT
 
 ![solidMOUNT bracket with U bolt, screws and hex key](/img/5b3e2f6bc7ad89e2.webp)
 
-## Quickstart
+## 快速入门 {#quickstart}
 
-- Connect the device to the included PoE injector with an Ethernet cable to the data+power end;
-- Connect the data end of the PoE injector to the computer;
-- Connect the power adapter to the PoE injector;
-- Configure your device using a web browser through **WebFig** or the **WinBox** tool at https://mt.lv/winbox. **Multiple configuration methods are available to ensure accessibility;**
-- Access **WebFig** by opening http://192.168.88.1, and for **WinBox**, download the tool, navigate to the **Neighbors** tab, and click on the MAC address. The username is "**admin**" with no password (or, for some models, check user and wireless passwords on the sticker);
-- For a manual update of the device, visit mikrotik.com, select your model, and locate the required packages in the "Downloads" section;
-- Upload downloaded packages to the **WebFig** or **WinBox** "**Files**" menu and reboot the device;
-- Updating your RouterOS software to the latest version will ensure the best performance, stability, and security updates;
-- In the "Quick Set" menu set up the following: Choose your country, to apply country regulation settings;
-- Set up your wireless network password in the left field;
-- Set up your router password in the bottom field.
+- 使用以太网线将设备连接到随附的 PoE 注入器的数据+供电端；
+- 将 PoE 注入器的数据端连接到计算机；
+- 将电源适配器连接到 PoE 注入器；
+- 通过 **WebFig** 使用网页浏览器，或使用 **WinBox** 工具（https://mt.lv/winbox）配置设备。**提供多种配置方式以确保可访问性；**
+- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，转到 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，无密码（某些型号的用户名和无线密码请查看标签）；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
+- 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
+- 将 RouterOS 软件更新到最新版本可获得最佳性能、稳定性以及安全更新；
+- 在“Quick Set”菜单中设置以下内容：选择您的国家，以应用国家法规设置；
+- 在左侧字段中设置无线网络密码；
+- 在底部字段中设置路由器密码。
 
-## Powering
+## 供电 {#powering}
 
-The device accepts powering only from Passive PoE injectors.
-PoE in input Voltage: 12-28 V.
+设备仅支持通过 Passive PoE 注入器供电。
+PoE 输入电压：12-28 V。
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
-- One Ethernet port, supporting automatic cross/straight cable correction (Auto MDI/X), so you can use either straight or cross-over cables for connecting to other network devices.
-- One integrated wireless device with a built-in grid antenna.
+- 一个以太网端口，支持自动纠正交叉线/直通线（Auto MDI/X），因此可使用直通线或交叉线连接其他网络设备。
+- 一个集成无线设备，内置栅格天线。
 
-## Buttons and jumpers
+## 按钮和跳线 {#buttons-and-jumpers}
 
-The reset button has three functions:
+`reset` 按钮有三种功能：
 
-- Reset RouterOS configuration - Hold the button during boot until the USR LED light starts flashing, then release it to reset the configuration (about 5 seconds).
-- Enable CAP mode. Keep holding for 5 more seconds (total 10 seconds) until the USR LED turns solid, then release to turn on CAP mode. The device will now search for a CAPsMAN server.
-- Reinstall RouterOS using Netinstall (BOOTP mode). Two types of booters are available:Regular booter - Power on the device, wait 1-2 seconds, then press and hold the Reset button. Wait until the USR LED is blinking and then turns solid ON. When the USR LED turns OFF, release the Reset button - the device will enter BOOTP mode.
-- Backup booter - Power off the device, press and hold the Reset button, then power it on. Wait until the USR LED is blinking and then turns solid ON. When the USR LED turns OFF, release the Reset button - the device will enter BOOTP mode using the backup booter.
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+- 重置 RouterOS 配置 - 在启动期间按住按钮，直到 USR LED 灯开始闪烁，然后松开按钮以重置配置（约 5 秒）。
+- 启用 CAP 模式。继续按住 5 秒（总共 10 秒），直到 USR LED 变为常亮，然后松开以启用 CAP 模式。设备现在将搜索 CAPsMAN 服务器。
+- 使用 Netinstall（BOOTP 模式）重新安装 RouterOS。有两种 booter 可用：常规 booter - 打开设备电源，等待 1-2 秒，然后按住 Reset 按钮。等待 USR LED 闪烁，然后变为常亮。当 USR LED 熄灭时，松开 Reset 按钮 - 设备将进入 BOOTP 模式。
+- 备份 booter - 关闭设备电源，按住 Reset 按钮，然后打开电源。等待 USR LED 闪烁，然后变为常亮。当 USR LED 熄灭时，松开 Reset 按钮 - 设备将使用备份 booter 进入 BOOTP 模式。
+无论使用上述哪个选项，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载程序。适用于 RouterBOOT 调试和恢复。
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
