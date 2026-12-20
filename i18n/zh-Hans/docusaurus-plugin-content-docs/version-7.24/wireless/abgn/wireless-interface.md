@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-20T22:01:09.531Z"
+translated_at: "2026-12-20T23:01:28.749Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -66,8 +66,8 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **ht-basic-mcs** (*list of (mcs-0 \| mcs-1 \| mcs-2 \| mcs-3 \| mcs-4 \| mcs-5 \| mcs-6 \| mcs-7 \| mcs-8 \| mcs-9 \| mcs-10 \| mcs-11 \| mcs-12 \| mcs-13 \| mcs-14 \| mcs-15 \| mcs-16 \| mcs-17 \| mcs-18 \| mcs-19 \| mcs-20 \| mcs-21 \| mcs-22 \| mcs-23)*; Default: **mcs-0; mcs-1; mcs-2; mcs-3; mcs-4; mcs-5; mcs-6; mcs-7**) | 每个连接客户端都必须支持的[调制与编码方案](http://en.wikipedia.org/wiki/IEEE_802.11n-2009#Data_rates)。MCS 规范请参阅 802.11n。 |
 | **ht-supported-mcs** (*list of (mcs-0 \| mcs-1 \| mcs-2 \| mcs-3 \| mcs-4 \| mcs-5 \| mcs-6 \| mcs-7 \| mcs-8 \| mcs-9 \| mcs-10 \| mcs-11 \| mcs-12 \| mcs-13 \| mcs-14 \| mcs-15 \| mcs-16 \| mcs-17 \| mcs-18 \| mcs-19 \| mcs-20 \| mcs-21 \| mcs-22 \| mcs-23)*; Default: **mcs-0; mcs-1; mcs-2; mcs-3; mcs-4; mcs-5; mcs-6; mcs-7; mcs-8; mcs-9; mcs-10; mcs-11; mcs-12; mcs-13; mcs-14; mcs-15; mcs-16; mcs-17; mcs-18; mcs-19; mcs-20; mcs-21; mcs-22; mcs-23**) | 该设备通告为支持的[调制与编码方案](http://en.wikipedia.org/wiki/IEEE_802.11n-2009#Data_rates)。MCS 规范请参阅 802.11n。 |
 | **hw-fragmentation-threshold** (*integer[256..3000] \| disabled*; Default: **disabled**) | 指定通过无线介质传输时的最大分片大小（字节）。802.11 标准数据包（在 802.11 术语中为 MSDU）分片允许在通过无线介质传输之前对数据包分片，以提高传输成功的概率（仅正确传输的分片才需重传）。请注意，由于协议开销以及收发双方资源占用的增加，传输分片数据包的效率低于传输未分片的数据包。 |
-| **hw-protection-mode** (*cts-to-self \| none \| rts-cts*; Default: **none**) | 帧保护支持属性 [Frame protection support](/docs/wireless/abgn/wireless-interface#frame-protection-support-rtscts) |
-| **hw-protection-threshold** (*integer [0..65535]*; Default: **0**) | 帧保护支持属性 [Frame protection support](/docs/wireless/abgn/wireless-interface#frame-protection-support-rtscts) |
+| **hw-protection-mode** (*cts-to-self \| none \| rts-cts*; Default: **none**) | 帧保护支持属性 [帧保护支持](/docs/wireless/abgn/wireless-interface#frame-protection-support-rtscts) |
+| **hw-protection-threshold** (*integer [0..65535]*; Default: **0**) | 帧保护支持属性 [帧保护支持](/docs/wireless/abgn/wireless-interface#frame-protection-support-rtscts) |
 | **hw-retries** (*integer [0..15]*; Default: **7**) | 在未视为传输失败的情况下重试发送帧的次数。失败时数据速率降低并再次发送该帧。在最低支持速率上连续三次失败后，将暂停向该目标传输，暂停时长为 **on-fail-retry-time**。之后再次发送该帧。该帧会被持续重传，直至传输成功，或客户端在 **disconnect-timeout** 后被断开。在此期间，如果超过 **frame-lifetime**，该帧可能被丢弃。 |
 | **installation** (*any \| indoor \| outdoor*; Default: **any**) | 调整 scan-list，以使用所设置国家/地区的室内、室外或全部频率。 |
 | **interworking-profile** (*enabled \| disabled*; Default: **disabled**) |  |

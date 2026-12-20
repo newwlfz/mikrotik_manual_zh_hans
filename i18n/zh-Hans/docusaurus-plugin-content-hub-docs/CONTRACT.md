@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T22:01:09.531Z"
+translated_at: "2026-12-20T23:01:28.749Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -315,9 +315,9 @@ node tools/ci/release-gate.mjs --json           # only release=pass counts as de
 
 | # | 步骤 | 命令 / 操作 | 验证命令 |
 | --- | --- | --- | --- |
-| 1 | 脚手架 + 注册 | 运行 `npm run locale:add -- --code ru-RU --label Русский --site-title … --tagline … --dry-run`，确认后去掉 `--dry-run`；脚本复制 `templates/locale-repo/`、替换占位符、运行 `git init -b main`、写入 `locales.json` 并运行 `locales:check`（失败时回滚注册表） | `npm run locales:check` |
-| 2 | 生产环境手动操作 | 按脚本打印的清单操作：创建 GitHub 仓库；将 `repo` 添加到 `CROSS_REPO_TOKEN` PAT 的仓库列表（`Contents: read/write`）；在语言仓库中设置 `LLM_*` 变量 / secret；执行 `git remote add origin …` 并首次推送；从模板同步工具链 | `npm run sync:tools -- --to ../repo_ru_ru --dry-run`；`npm run check:tools-template` |
-| 3 | `available` 翻转 | 编辑 hub 的 `locales.json`：`ru-RU.available: false → true`（发布前保持 `false`；字段缺失等同于 `true`，因此“计划中”必须显式写为 `false`）。将该翻转视为全局事件 | `npm run locales:check`；`npm run content:publish:dry` |
+| 1 | 脚手架搭建 + 注册 | 运行 `npm run locale:add -- --code ru-RU --label Русский --site-title … --tagline … --dry-run`，确认无误后去掉 `--dry-run`；脚本会复制 `templates/locale-repo/`、替换占位符、运行 `git init -b main`、写入 `locales.json` 并运行 `locales:check`（失败时回滚注册表） | `npm run locales:check` |
+| 2 | 生产环境手动操作 | 按脚本打印的清单操作：创建 GitHub 仓库；将 `repo` 添加到 `CROSS_REPO_TOKEN` PAT 的仓库列表（`Contents: read/write`）；在语言仓库中设置 `LLM_*` 变量 / secret；执行 `git remote add origin …` 并完成首次推送；从模板同步工具链 | `npm run sync:tools -- --to ../repo_ru_ru --dry-run`；`npm run check:tools-template` |
+| 3 | `available` 切换 | 编辑 hub 的 `locales.json`：`ru-RU.available: false → true`（发布前保持 `false`；字段缺失等同于 `true`，因此“计划中”必须显式写为 `false`）。将该切换视为全局事件 | `npm run locales:check`；`npm run content:publish:dry` |
 | 4 | fan-out（分发：推送内容 + 注册表） | 使用令牌时：`node tools/content/publish.mjs --only=ru-RU`（若为全局更改，省略 `--only` 并推送全部内容）；无令牌预演：`node tools/content/publish.mjs --only=ru-RU --local`。按照 FANOUT.md §3 向**所有**仓库（包括 hub）分发 `content-fanout`，并将 `locales.json` 包含在 `changed` 中 | `node tools/content/fanout-check.mjs --check`（identity/presence 应已消除；重建前 build meta 出现 FAIL 属于预期情况） |
 | 5 | push hub changes | manually `git push` the hub's registry/structure/content commits; confirm the `publish-content` job completed; the schedule (`sync.yml`, 03:00 UTC) is the backstop | Actions log + the `需重建` list from `node tools/content/fanout-check.mjs --json` |
 | 6 | 翻译轮次 | 反复运行新仓库 `pages.yml` 的 `schedule`（参照 zh-Hant 的 `17 */2 * * *`）或 `workflow_dispatch`（`budget-minutes=90`，调试时用 `max-blocks`）；每批提交 `i18n/`、`work/translate/`、`state/`，并带 `[skip ci]` | `node tools/translate/index.mjs pending --json` → `pending=0`；`npm run translate:verify` → 退出码 0；`node tools/verify/checkpoint.mjs`（存在时）→ 退出码 0 |
