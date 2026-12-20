@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T20:40:15.761Z"
+translated_at: "2026-12-20T20:54:53.434Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -121,7 +121,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **wds-mode** (*disabled \| dynamic \| dynamic-mesh \| static \| static-mesh*; Default: **disabled**) | 控制如何与其他设备（AP 和处于 <em>station-wds</em> 模式的客户端）建立 WDS 链路。<ul><li><em>disabled</em> 不允许 WDS 链路。</li><li><em>static</em> 仅允许在 WDS 中手动配置的 WDS 链路</li><li><em>dynamic</em> 还允许与未在 WDS 中配置的设备建立 WDS 链路，并动态创建所需条目。此类动态 WDS 条目在与另一 AP 的连接丢失后会自动移除。</li></ul> -mesh 模式使用不同（更好）的方法在 AP 之间建立链路，与处于非 mesh 模式的 AP 不兼容。该方法可避免仅由两个 AP 之一创建的单向 WDS 链路，此类链路无法传递任何数据。当 AP 或 station 与另一 AP 建立 WDS 连接时，它会使用 connect-list 检查该连接是否被允许。如果处于 station-wds 模式的 station 正与 AP 建立连接，则 AP 使用 access-list 检查该连接是否被允许。如果模式为 station-wds，则该属性不起作用。 |
 | **wireless-protocol** (*802.11 \| any \| nstreme \| nv2 \| nv2-nstreme \| nv2-nstreme-802.11 \| unspecified*; Default: **any**) | 指定无线接口上使用的协议；<ul><li><em>unspecified</em> - 先前 RouterOS 版本（v3.x、v4.x）使用的协议模式。Nstreme 由旧的 enable-nstreme 设置启用，无法配置 Nv2。</li><li><em>any</em> ：在 AP 上 - 常规 802.11 接入点或 Nstreme 接入点；在 station 上 - 在没有特定顺序的情况下选择接入点，可由 connect-list 规则更改。</li><li><em>nstreme</em> - 启用 Nstreme 协议（与旧的 enable-nstreme 设置相同）。</li><li><em>nv2</em> - 启用 Nv2 协议。</li><li><em>nv2 nstreme</em> ：在 AP 上 - 使用第一个 wireless-protocol 设置，始终为 Nv2；在 station 上 - 先搜索 Nv2 接入点，再搜索 Nstreme 接入点。</li><li><em>nv2 nstreme 802.11</em> - 在 AP 上 - 使用第一个 wireless-protocol 设置，始终为 Nv2；在 station 上 - 先搜索 Nv2 接入点，然后搜索 Nstreme 接入点，再搜索常规 802.11 接入点。</li></ul>⚠️ <strong>警告：</strong>Nv2 不支持 Virtual AP |
 | **wmm-support** (*disabled \| enabled \| required*; Default: **disabled**) | 指定是否启用 [WMM](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)。仅适用于频段 B 和 G。其他频段无论该设置如何都会启用。 |
-| **wps-mode** (*disabled \| push-button \| push-button-virtual-only*; Default: **depending on the device model**) | [WPS 服务器](/docs/wireless/abgn/wireless-interface#wps-server) |
+| **wps-mode** (*disabled \| push-button \| push-button-virtual-only*; Default: **取决于设备型号**) | [WPS 服务器](/docs/wireless/abgn/wireless-interface#wps-server) |
 
 ### 重置物理接口 MAC 地址 {#reset-physical-interface-mac-address}
 
