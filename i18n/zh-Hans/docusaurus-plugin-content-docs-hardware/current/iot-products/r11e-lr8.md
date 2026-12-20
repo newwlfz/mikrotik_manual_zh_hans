@@ -3,7 +3,7 @@ title: "R11e-LR8"
 slug: /r11e-lr8
 source: https://manual.mikrotik.com/hardware/r11e-lr8
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T16:09:44.280Z"
+translated_at: "2026-12-20T16:14:30.248Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -180,7 +180,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 R11e-LR8 符合指令 2014/
 
 ### LR
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | 863 - 870 MHz / 14 dBm |
+| 工作频率 / 最大输出功率 Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | 863 - 870 MHz / 14 dBm |
 | --- | --- |
 
 本 MikroTik 设备符合 ETSI 法规规定的最大发射功率限值。详情请参阅上文的符合性声明 / Dieses MikroTik-Gerät erfüllt die maximalen Sendeleistung Grenzwerte gemäß ETSI-Vorschriften. Weitere Informationen finden Sie oben in der Konformitätserklärung / Cet appareil MikroTik respecte les limites de puissance de transmission maximale conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti di potenza massima di trasmissione in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los valores límite de potencia máxima de transmisión de acuerdo con la normativa ETSI. Para obtener información más detallada, consulte la Declaración de conformidad anterior / Это устройство MikroTik соответствует предельным значениям максимальной мощности передачи в соответствии с правилами ETSI. Для получения более подробной информации см. Декларацию соответствия выше.

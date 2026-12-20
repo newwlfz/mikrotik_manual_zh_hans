@@ -1,49 +1,40 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T160945Z-fff867",
- "started_at": "2026-12-20T16:09:45.538Z",
- "started_ms": 1797782985538,
+ "run_id": "20261220T161431Z-f18488",
+ "started_at": "2026-12-20T16:14:31.401Z",
+ "started_ms": 1797783271401,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797784785538,
- "deadline": "2026-12-20T16:39:45.538Z",
+ "deadline_ms": 1797785071401,
+ "deadline": "2026-12-20T16:44:31.401Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T16:11:54.114Z",
- "stopped_ms": 1797783114114,
- "elapsed_ms": 128576,
- "headroom_ms": 1671424,
+ "finished_at": "2026-12-20T16:16:34.245Z",
+ "stopped_ms": 1797783394245,
+ "elapsed_ms": 122844,
+ "headroom_ms": 1677156,
  "cursor": {
   "section": "hardware",
   "file_rel": "iot-products/r11e-lr8.md",
-  "page_index": 6
+  "page_index": 3
  },
  "completed": [
   "docs/hardware/lcd-touchscreen.md",
   "docs/hardware/mtu-in-routeros.md",
-  "hardware/ghz-products/cube-60g-ac.md",
-  "hardware/ghz-products/wireless-wire-cube-pro-cube-60pro-ac.md",
-  "hardware/ghz-products/wireless-wire-cube.md",
   "hardware/iot-products/r11e-lr8.md"
  ],
- "completed_pages": 6,
+ "completed_pages": 3,
  "pending": {
-  "blocks": 5,
+  "blocks": 4,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 3,
-  "units": 5,
+  "pages": 2,
+  "units": 4,
   "bySection": {
    "docs": {
     "blocks": 4,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "hardware": {
-    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -65,40 +56,32 @@
     "title": false,
     "sidebar_label": false,
     "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/r11e-lr8.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
    }
   ],
   "pageListTruncated": false
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1757,
-  "shard_entries": 54188,
-  "merged_entries": 53157
+  "shard_files": 1758,
+  "shard_entries": 54189,
+  "merged_entries": 53158
  },
  "counts": {
-  "translated": 3,
-  "llm_translated": 0,
-  "tm_reused": 3,
+  "translated": 1,
+  "llm_translated": 1,
+  "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T155401Z-bde93d",
+  "run_id": "20261220T160945Z-fff867",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T15:54:01.633Z",
-  "finished_at": "2026-12-20T16:06:14.407Z",
+  "started_at": "2026-12-20T16:09:45.538Z",
+  "finished_at": "2026-12-20T16:11:54.114Z",
   "stopped": "done",
   "limit": null,
-  "translated": 297,
+  "translated": 3,
   "tm_merged_entries": 53157
  }
 }

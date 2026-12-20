@@ -34273,7 +34273,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/app/remove.md": {
@@ -34290,7 +34290,7 @@
     "reason": "cjk-regression",
     "budget": 47,
     "rebuilt": 42,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/app/restart.md": {
@@ -34307,7 +34307,7 @@
     "reason": "cjk-regression",
     "budget": 22,
     "rebuilt": 18,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/app/settings/remove-certificate.md": {
@@ -34343,7 +34343,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 4,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/app/setup.md": {
@@ -34379,7 +34379,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 23,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/app.md": {
@@ -34396,7 +34396,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/beep.md": {
@@ -34527,7 +34527,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/caps-man/datapath.md": {
@@ -35304,7 +35304,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/certificate/settings.md": {
@@ -36346,7 +36346,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/balance-cancel.md": {
@@ -36382,7 +36382,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/remove-device.md": {
@@ -36399,7 +36399,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem/replace-cancel.md": {
@@ -36492,7 +36492,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/filesystem.md": {
@@ -36509,7 +36509,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/disk/btrfs/subvolume.md": {
@@ -36583,7 +36583,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/disk/copy.md": {
@@ -36676,7 +36676,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 9,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/disk/raid-scrub-cancel.md": {
@@ -36712,7 +36712,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/disk/repair.md": {
@@ -36729,7 +36729,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 8,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/disk/reset-counters.md": {
@@ -36803,7 +36803,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/disk/test.md": {
@@ -37048,7 +37048,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/dude/ros/interface.md": {
@@ -37236,7 +37236,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/dude/settings.md": {
@@ -37842,7 +37842,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/port/monitor.md": {
@@ -37878,7 +37878,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/port/mst-override.md": {
@@ -37914,7 +37914,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/bridge/settings.md": {
@@ -38007,7 +38007,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 27,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/detect-internet.md": {
@@ -38233,7 +38233,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe/power-cycle.md": {
@@ -38250,7 +38250,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 5,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe/settings.md": {
@@ -38267,7 +38267,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 8,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/poe.md": {
@@ -38284,7 +38284,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/pon/monitor.md": {
@@ -38377,7 +38377,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/acl.md": {
@@ -38413,7 +38413,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 31,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/dscp-to-dscp.md": {
@@ -38430,7 +38430,7 @@
     "reason": "cjk-regression",
     "budget": 36,
     "rebuilt": 28,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-tag.md": {
@@ -38447,7 +38447,7 @@
     "reason": "cjk-regression",
     "budget": 108,
     "rebuilt": 100,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/egress-vlan-translation.md": {
@@ -38464,7 +38464,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/host.md": {
@@ -38481,7 +38481,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 1,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/ingress-port-policer.md": {
@@ -38498,7 +38498,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/ingress-vlan-translation.md": {
@@ -38523,7 +38523,7 @@
     "reason": "cjk-regression",
     "budget": 148,
     "rebuilt": 140,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced/monitor.md": {
@@ -38540,7 +38540,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 35,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings/advanced.md": {
@@ -38576,7 +38576,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 22,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/l3hw-settings.md": {
@@ -38593,7 +38593,7 @@
     "reason": "cjk-regression",
     "budget": 35,
     "rebuilt": 27,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/mac-based-vlan.md": {
@@ -38610,7 +38610,7 @@
     "reason": "cjk-regression",
     "budget": 43,
     "rebuilt": 35,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/multicast-fdb.md": {
@@ -38627,7 +38627,7 @@
     "reason": "cjk-regression",
     "budget": 70,
     "rebuilt": 65,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/one2one-vlan-switching.md": {
@@ -38644,7 +38644,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 75,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/policer-qos-map.md": {
@@ -38661,7 +38661,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port/reset-counters.md": {
@@ -38678,7 +38678,7 @@
     "reason": "cjk-regression",
     "budget": 20,
     "rebuilt": 12,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port-isolation.md": {
@@ -38695,7 +38695,7 @@
     "reason": "cjk-regression",
     "budget": 259,
     "rebuilt": 243,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port-leakage.md": {
@@ -38712,7 +38712,7 @@
     "reason": "cjk-regression",
     "budget": 86,
     "rebuilt": 78,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/port.md": {
@@ -38729,7 +38729,7 @@
     "reason": "cjk-regression",
     "budget": 20,
     "rebuilt": 4,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/protocol-based-vlan.md": {
@@ -38746,7 +38746,7 @@
     "reason": "cjk-regression",
     "budget": 30,
     "rebuilt": 25,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/ip.md": {
@@ -38763,7 +38763,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 15,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map/vlan.md": {
@@ -38780,7 +38780,7 @@
     "reason": "cjk-regression",
     "budget": 45,
     "rebuilt": 37,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/map.md": {
@@ -38797,7 +38797,7 @@
     "reason": "cjk-regression",
     "budget": 157,
     "rebuilt": 149,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/monitor.md": {
@@ -38814,7 +38814,7 @@
     "reason": "cjk-regression",
     "budget": 16,
     "rebuilt": 8,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/port/reset-counters.md": {
@@ -38831,7 +38831,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 3,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/port.md": {
@@ -38886,7 +38886,7 @@
     "reason": "cjk-regression",
     "budget": 78,
     "rebuilt": 70,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/reset-counters.md": {
@@ -38903,7 +38903,7 @@
     "reason": "cjk-regression",
     "budget": 11,
     "rebuilt": 7,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/settings.md": {
@@ -38920,7 +38920,7 @@
     "reason": "cjk-regression",
     "budget": 13,
     "rebuilt": 5,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos/tx-manager/queue.md": {
@@ -38956,7 +38956,7 @@
     "reason": "cjk-regression",
     "budget": 128,
     "rebuilt": 120,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos-group.md": {
@@ -38973,7 +38973,7 @@
     "reason": "cjk-regression",
     "budget": 33,
     "rebuilt": 29,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/qos.md": {
@@ -38990,7 +38990,7 @@
     "reason": "cjk-regression",
     "budget": 84,
     "rebuilt": 76,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/reserved-fdb.md": {
@@ -39007,7 +39007,7 @@
     "reason": "cjk-regression",
     "budget": 42,
     "rebuilt": 38,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/reset-counters.md": {
@@ -39024,7 +39024,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 18,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule/reset-counters-all.md": {
@@ -39041,7 +39041,7 @@
     "reason": "cjk-regression",
     "budget": 50,
     "rebuilt": 42,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule/reset-counters.md": {
@@ -39058,7 +39058,7 @@
     "reason": "cjk-regression",
     "budget": 63,
     "rebuilt": 55,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/rule.md": {
@@ -39075,7 +39075,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/shaper.md": {
@@ -39092,7 +39092,7 @@
     "reason": "cjk-regression",
     "budget": 110,
     "rebuilt": 102,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/stats.md": {
@@ -39147,7 +39147,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/unicast-fdb.md": {
@@ -39164,7 +39164,7 @@
     "reason": "cjk-regression",
     "budget": 23,
     "rebuilt": 15,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch/vlan.md": {
@@ -39181,7 +39181,7 @@
     "reason": "cjk-regression",
     "budget": 19,
     "rebuilt": 6,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet/switch.md": {
@@ -39198,7 +39198,7 @@
     "reason": "cjk-regression",
     "budget": 51,
     "rebuilt": 43,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/ethernet.md": {
@@ -40374,7 +40374,7 @@
     "reason": "cjk-regression",
     "budget": 5,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/pppoe-server/server.md": {
@@ -40524,7 +40524,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/configure.md": {
@@ -40541,7 +40541,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 4,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/join.md": {
@@ -40558,7 +40558,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/leave.md": {
@@ -40575,7 +40575,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 6,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/monitor.md": {
@@ -40592,7 +40592,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/reset-counters.md": {
@@ -40609,7 +40609,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/reset-mac-address.md": {
@@ -40626,7 +40626,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line/upgrade-firmware.md": {
@@ -40643,7 +40643,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/pwr-line.md": {
@@ -40660,7 +40660,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/reset-counters.md": {
@@ -40943,7 +40943,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/monitor.md": {
@@ -40960,7 +40960,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/reset-configuration.md": {
@@ -40977,7 +40977,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/scan.md": {
@@ -40994,7 +40994,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 10,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/station/monitor.md": {
@@ -41011,7 +41011,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/w60g/station.md": {
@@ -41028,7 +41028,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 5,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/w60g.md": {
@@ -41045,7 +41045,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/aaa.md": {
@@ -41917,7 +41917,7 @@
     "reason": "cjk-regression",
     "budget": 10,
     "rebuilt": 5,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/interface/wifi/wps-client.md": {
@@ -43302,7 +43302,7 @@
     "reason": "cjk-regression",
     "budget": 9,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/iot/gpio/analog.md": {
@@ -43338,7 +43338,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 9,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/iot/gpio.md": {
@@ -43355,7 +43355,7 @@
     "reason": "cjk-regression",
     "budget": 14,
     "rebuilt": 2,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/iot/lora/channels.md": {
@@ -44113,7 +44113,7 @@
     "reason": "cjk-regression",
     "budget": 18,
     "rebuilt": 15,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-file/settings/remove-certificate.md": {
@@ -44149,7 +44149,7 @@
     "reason": "cjk-regression",
     "budget": 80,
     "rebuilt": 72,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-file.md": {
@@ -44166,7 +44166,7 @@
     "reason": "cjk-regression",
     "budget": 72,
     "rebuilt": 68,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md": {
@@ -44183,7 +44183,7 @@
     "reason": "cjk-regression",
     "budget": 132,
     "rebuilt": 124,
-    "at": "2026-12-20T16:10:08+00:00"
+    "at": "2026-12-20T16:14:52+00:00"
    }
   },
   "docs/cli-reference/ip/cloud/back-to-home-user.md": {
@@ -52902,8 +52902,8 @@
    "source_blocks": "30ac03ff597a620137f210b4932428078f89405877e4365cf0e295f4bbe569b14a1a1dd1f5cc90b0f83ae37bdbebf3f41059650320cbb24b872887e5491d7972e7df7cc61d3ec2c35afc4385fbe4eb52376bdd4745c7a47471507e75ec1d17d4617846df92b89ea83149c8db75cad211a995e3418cb81d16dac7f04cb3d35391ab285a8a85a9fce962cc56f473b440679ca351d500cd28b87daa6d0b356ab25c5a3a9a805347dc862aea364072b9238884cde14675daf55967bb955dc13b8ff66fe3fdc515d9315145c7a474653d94b4b9e0d40e6fe3fdc5328589884250b3b419cc020d8e4a2fda5c00ba6663b83d2ad92f9f8aec9130fb4f73944ac7267e999243769b",
    "status": "partial",
    "pendingBlocks": 5,
-   "overlay_sha256": "23193d1afa60460c4248425dc0bc6b2332b961cda01a19b62a6079a0234080db",
-   "mdx_checked_sha256": "23193d1afa60460c4248425dc0bc6b2332b961cda01a19b62a6079a0234080db"
+   "overlay_sha256": "909c6a1c9005e34cc301ce79aab1d3777754aeb74d0674ac88ace59a92c298a9",
+   "mdx_checked_sha256": "909c6a1c9005e34cc301ce79aab1d3777754aeb74d0674ac88ace59a92c298a9"
   },
   "docs/hardware/leds.md": {
    "section": "docs",
@@ -52924,8 +52924,8 @@
    "source_blocks": "d753efbafc9e696947aff9661eacc7781568f81b1f33fe56821e49d281846d9203c647ae5dd8660ec93e156f738f0a9103069af47d68742c5d03ae747a44c25cd238d843b2d7ad4bf56e3458670e6a6edf644dc0bdc6e68971d13790b8594c391628b42ec31fe1f1b7e1d582e971d4ee25e9cbed133f4e489479fa1c7cab1cae3c707cfe805bf809e232e7b06ddb2edbd68fce5c94435d2e4f202713987fc8891082a6bca5869869870a7e9d7c0969b204148f56eff1133ad86c42010e6edd79a7586aaf9aaaa8ff",
    "status": "partial",
    "pendingBlocks": 8,
-   "overlay_sha256": "2a980ebb348a6427eab795535d670365bed1cd5c9b8498f8cf5d3c20c1e74a69",
-   "mdx_checked_sha256": "2a980ebb348a6427eab795535d670365bed1cd5c9b8498f8cf5d3c20c1e74a69"
+   "overlay_sha256": "2330384c2882a2bc084a2f9063f79b958d1ea39dcf3de8c3185a69f8dae6c157",
+   "mdx_checked_sha256": "2330384c2882a2bc084a2f9063f79b958d1ea39dcf3de8c3185a69f8dae6c157"
   },
   "docs/hardware/peripherals.md": {
    "section": "docs",
@@ -57747,9 +57747,9 @@
    "source_sha256": "be1337ed744cc49d916b182a2114a3bb84e24df625b208db6643681395abda60",
    "source_blocks": "db0e8536bfae368d2fcb70a301638a002cff108ebdbebc5b7367ff11c8bc6031fa20d1568bc6001a89c3648f2c2b9cc40cb808e79a69aad5e7228ff03cf2e822123af546922d81493e4dab159fd5a35c21e2475bd47d9cf35e7d9edd16fc7182cdf9e20dcf7023d283ffaa20ecee5b6c2b0d966a732a6bc3ebfe6da8b9290be8b03ed47790f1e441c6ecff3ae44a78768c4d6bab4568074ee8d06c21772bc4288f2edf43bcfc05330dc6e11fef08a7ff578db7b965885224c27711cc4e7dc410fdf2f916daa98f5f2274cc76417af175bbfbeb19c0136f539077ec7b5664436d940311021f483324",
    "status": "partial",
-   "pendingBlocks": 3,
-   "overlay_sha256": "85bb9c36a17ea5961f502a9d02e15cd63a57bc7a82acc0d6195c4e214649be62",
-   "mdx_checked_sha256": "85bb9c36a17ea5961f502a9d02e15cd63a57bc7a82acc0d6195c4e214649be62",
+   "pendingBlocks": 2,
+   "overlay_sha256": "27150c17ff183c5ca558245ab48a695cce1520fc6e6db9dd239b52eee02c878d",
+   "mdx_checked_sha256": "27150c17ff183c5ca558245ab48a695cce1520fc6e6db9dd239b52eee02c878d",
    "refreshed_at": "2026-12-20T09:26:38+00:00",
    "refresh": {
     "reason": "source-changed",
@@ -64023,5 +64023,5 @@
    "fence_checked_sha256": "95824493bc835be6deb3afcd0c0788b182cb08d992b5a7d3e3dc7cc5837fbbe1"
   }
  },
- "generated_at": "2026-12-20T16:11:33+00:00"
+ "generated_at": "2026-12-20T16:16:15+00:00"
 }

@@ -9,7 +9,7 @@ tags:
   - 'configuration'
 source: https://manual.mikrotik.com/docs/hardware/lcd-touchscreen
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T16:09:44.280Z"
+translated_at: "2026-12-20T16:14:30.248Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

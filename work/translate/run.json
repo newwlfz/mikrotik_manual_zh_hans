@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T16:09:45.538Z",
- "finished_at": "2026-12-20T16:12:35.937Z",
+ "started_at": "2026-12-20T16:14:31.401Z",
+ "finished_at": "2026-12-20T16:17:13.958Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 3,
- "translated_blocks": 0,
+ "translated": 1,
+ "translated_blocks": 1,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 3,
- "pages": 6,
+ "llm_translated": 1,
+ "tm_reused": 0,
+ "pages": 3,
  "block_errors": [
   {
    "file": "docs/hardware/lcd-touchscreen.md",
@@ -34,11 +34,6 @@
    "file": "docs/hardware/mtu-in-routeros.md",
    "reason": "model-kept-english-after-retry",
    "sample": "| | | | :-- | :-- | | **Model name** | **MTU description** | | **RB SXT series, "
-  },
-  {
-   "file": "hardware/iot-products/r11e-lr8.md",
-   "reason": "length_ratio",
-   "sample": "| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgang"
   }
  ],
  "policy_bilingual": {},
@@ -160,21 +155,15 @@
   ]
  },
  "pending": {
-  "blocks": 5,
+  "blocks": 4,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 3,
-  "units": 5,
+  "pages": 2,
+  "units": 4,
   "bySection": {
    "docs": {
     "blocks": 4,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "hardware": {
-    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -193,14 +182,6 @@
     "section": "docs",
     "path": "hardware/mtu-in-routeros.md",
     "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/r11e-lr8.md",
-    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -242,7 +223,7 @@
  },
  "tokens": {
   "prompt": 16374,
-  "completion": 10479,
+  "completion": 9839,
   "calls": 8
  },
  "model": "deepseek-v4.1-flash",
