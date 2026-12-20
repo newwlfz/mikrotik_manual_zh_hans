@@ -10,7 +10,7 @@ tags:
 translated_at: "2026-12-20T01:24:14.792Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "文档更新 - 2026 年 7 月 21 日"
 ---
 
@@ -34,6 +34,6 @@ sidebar_label: "文档更新 - 2026 年 7 月 21 日"
 -   **[Self-Encrypting Drives](/docs/storage/self-encrypting-drives/)**：指出当 SED 通过 USB 桥接器使用时存在 FSTRIM 限制。
 -   **[RAID](/docs/storage/raid/)**：记录了 `/disk raid-scrub-cancel` 命令。
 
-## Containers
+## 容器 {#containers}
 
 -   **[Container Apps](/docs/containers/apps/)**：说明了如何选择容器应用所使用的 web 端口。

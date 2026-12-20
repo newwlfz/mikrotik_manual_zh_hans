@@ -10,7 +10,7 @@ tags:
 translated_at: "2026-12-20T01:24:14.792Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "文档更新 - 2026 年 5 月 21 日"
 ---
 
@@ -23,6 +23,6 @@ sidebar_label: "文档更新 - 2026 年 5 月 21 日"
 -   **[服务质量](/docs/bridging-and-switching/quality-of-service/)**: 修复了交换芯片 QoS 表中损坏的脚注标记，这些标记涉及 max-fill 统计信息、current-value 报告以及 98CX8410 上不可用的统计信息。
 -   **[Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features/)**: 更正了多个格式错误的提示块，使 L3 硬件卸载说明、10Gbps 端口上的 `egress-rate`/`storm-rate` 硬件限制以及交换机 ACL 修改警告能够正确显示。还改写了 VLAN 间路由和 DHCP Server 说明的措辞。
 
-## Containers
+## 容器 {#containers}
 
 -   **[Container](/docs/containers/)**：扩充了 `stop-signal` 的说明，阐明不同的 Linux 信号可实现优雅关闭、立即终止或特定于应用的操作，并整理了 `memory-max` 条目。

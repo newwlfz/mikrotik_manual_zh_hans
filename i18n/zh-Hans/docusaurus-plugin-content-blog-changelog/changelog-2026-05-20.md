@@ -10,7 +10,7 @@ tags:
 translated_at: "2026-12-20T01:24:14.792Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "文档更新 - 2026 年 5 月 20 日"
 ---
 
@@ -20,7 +20,7 @@ sidebar_label: "文档更新 - 2026 年 5 月 20 日"
 
 -   **[RouterOS 许可](/docs/getting-started/routeros-licensing/)**：重组了许可文档。x86 许可内容已合并到一个[单独的 x86 许可页面](/docs/getting-started/routeros-licensing/x86/)，而不再作为单独的子页面，同时重新整理了随附的截图。
 
-## Containers
+## 容器 {#containers}
 
 -   **[Containers](/docs/containers/)**：已记录通过 `devices=serial0:""` 将串行终端传递到 Container，并注明必须先释放 `/system/console` 下的 RouterOS 串行控制台。
 

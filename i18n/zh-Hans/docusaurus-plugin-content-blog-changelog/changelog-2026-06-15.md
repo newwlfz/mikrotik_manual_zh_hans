@@ -10,7 +10,7 @@ tags:
 translated_at: "2026-12-20T01:24:14.792Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "文档更新 - 2026 年 6 月 15 日"
 ---
 
@@ -27,7 +27,7 @@ sidebar_label: "文档更新 - 2026 年 6 月 15 日"
 -   **[CRS1xx/2xx 系列交换机](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples/)**：更正单播 FDB 容量的表述（最多 16k 个 MAC 条目）和巨型帧数值。相关修正涉及 L3 Hardware Offloading（默认值、`lpm-usage` 的表述）、MACsec 示例和 VLAN（`disabled` 属性说明）页面。
 -   **[网桥和交换案例研究](/docs/bridging-and-switching/user-guides/bridge-igmp-mld-snooping/)**：展开 SDVoE 缩写（Software Defined Video over Ethernet），并更正 IGMP/MLD snooping 及相关案例示例中的 VLAN 优先级数值。
 
-## Containers
+## 容器 {#containers}
 
 -   **[Container 应用](/docs/containers/apps/available-apps/)**：更正可用应用列表中若干应用的描述（conduit、mediamanager、prowlarr、webtop），并明确 `network-outgoing-access` 参数——设为 `no` 时会创建一条 mangle drop 规则。对 HAProxy、Home Assistant、Matrix Synapse、Mosquitto、ThingsBoard 和 FreeRADIUS 示例进行了小幅格式修正。
 -   **[Mosquitto MQTT 服务器](/docs/containers/user-guides/container-mosquitto-mqtt-server/)**：修复了失效的 Firewall 文档链接。

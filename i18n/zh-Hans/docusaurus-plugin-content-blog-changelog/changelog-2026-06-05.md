@@ -10,7 +10,7 @@ tags:
 translated_at: "2026-12-20T01:24:14.792Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "文档更新 - 2026 年 6 月 5 日"
 ---
 
@@ -33,7 +33,7 @@ sidebar_label: "文档更新 - 2026 年 6 月 5 日"
 -   **[REST API](/docs/developer-guides/rest-api/)**：修复了 GET 过滤器示例中的描述过滤条件（“valid addresses” → “dynamic addresses”）。更正了 POST 文档，说明命令词编码在 URL 中（而非请求头中）。修复了 `.proplist` 示例（原先错误地使用了 `_proplist`）。修复了多个示例调用，使其使用 HTTPS，并更正了 LTE 固件升级示例中 `number` → `numbers` 的参数拼写错误。修复了 REST API 索引描述，移除了冗余的 “Developer guides cover” 前缀。
 -   **[Python3 API 示例](/docs/developer-guides/api/python3-example/)**：修复了 “Becasue” → “Because” 的拼写错误和 “pasword” → “password” 的拼写错误。修复了参数解析代码中损坏的缩进。
 
-## Containers
+## 容器 {#containers}
 
 -   **[可用应用](/docs/containers/apps/available-apps/)**：新增页面，列出超过 100 个可从 RouterOS App 菜单部署的可用 Container 应用，涵盖家庭自动化、媒体服务器、文件共享、网络监控和开发工具等类别。
 -   **[应用](/docs/containers/apps/)**：重新组织了 Containers 目录结构——将已弃用的 `apps.rb` 页面移至 `Apps/` 目录，并删除了一个导致导航冲突的重复 `Containers/` 文件夹。

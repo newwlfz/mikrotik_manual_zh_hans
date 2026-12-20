@@ -10,7 +10,7 @@ tags:
 translated_at: "2026-12-20T01:24:14.792Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "文档更新 - 2026 年 6 月 9 日"
 ---
 
@@ -33,7 +33,7 @@ sidebar_label: "文档更新 - 2026 年 6 月 9 日"
 -   **[Netwatch](/docs/cli-reference/tool/netwatch/)**：为所有 netwatch 探测参数添加了说明。
 -   将原本合并在一起的 MPLS 和队列 CLI 参考页面拆分为每个子菜单单独一页，并将连接跟踪参数移至[专用页面](/docs/cli-reference/ip/firewall/connection/tracking/)。
 
-## Containers
+## 容器 {#containers}
 
 -   **[Container](/docs/containers/)**：新增一条警告：Container 需要配置 DNS，否则 Container 不会启动。
 
