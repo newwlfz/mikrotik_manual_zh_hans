@@ -1,53 +1,31 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T183357Z-0a3e1c",
- "started_at": "2026-12-20T18:33:57.855Z",
- "started_ms": 1797791637855,
+ "run_id": "20261220T185241Z-d4c25e",
+ "started_at": "2026-12-20T18:52:41.437Z",
+ "started_ms": 1797792761437,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797793437855,
- "deadline": "2026-12-20T19:03:57.855Z",
+ "deadline_ms": 1797794561437,
+ "deadline": "2026-12-20T19:22:41.437Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T18:37:38.613Z",
- "stopped_ms": 1797791858613,
- "elapsed_ms": 220758,
- "headroom_ms": 1579242,
- "cursor": {
-  "section": "docs-7.25",
-  "file_rel": "developer-guides/scripting.md",
-  "page_index": 1
- },
- "completed": [
-  "docs-7.25/developer-guides/scripting.md"
- ],
- "completed_pages": 1,
+ "finished_at": "2026-12-20T18:54:09.404Z",
+ "stopped_ms": 1797792849404,
+ "elapsed_ms": 87967,
+ "headroom_ms": 1712033,
+ "cursor": null,
+ "completed": [],
+ "completed_pages": 0,
  "pending": {
-  "blocks": 1,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 1,
-  "units": 1,
-  "bySection": {
-   "docs-7.25": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "docs-7.25",
-    "path": "developer-guides/scripting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "tm": {
@@ -65,13 +43,13 @@
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T182511Z-d60918",
+  "run_id": "20261220T183357Z-0a3e1c",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T18:25:11.294Z",
-  "finished_at": "2026-12-20T18:30:02.812Z",
+  "started_at": "2026-12-20T18:33:57.855Z",
+  "finished_at": "2026-12-20T18:37:38.613Z",
   "stopped": "done",
   "limit": null,
-  "translated": 1,
+  "translated": 0,
   "tm_merged_entries": 53212
  }
 }

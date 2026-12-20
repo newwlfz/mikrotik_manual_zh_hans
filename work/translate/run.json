@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T18:33:57.855Z",
- "finished_at": "2026-12-20T18:38:33.455Z",
+ "started_at": "2026-12-20T18:52:41.437Z",
+ "finished_at": "2026-12-20T18:54:52.076Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -13,7 +13,7 @@
  "translated_comments": 0,
  "llm_translated": 0,
  "tm_reused": 0,
- "pages": 1,
+ "pages": 0,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -134,30 +134,14 @@
   ]
  },
  "pending": {
-  "blocks": 1,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 1,
-  "units": 1,
-  "bySection": {
-   "docs-7.25": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "docs-7.25",
-    "path": "developer-guides/scripting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "pending_comments": 0,
@@ -194,9 +178,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 10894,
-  "completion": 10656,
-  "calls": 4
+  "prompt": 0,
+  "completion": 0,
+  "calls": 0
  },
  "model": "deepseek-v4.1-flash",
  "error": null
