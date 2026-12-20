@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T04:20:40.253Z"
+translated_at: "2026-12-20T04:52:19.223Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -135,7 +135,7 @@ commit/push; `changedEntries` comes from comparing the sha256 of every sync item
 before and after the copy, so the dispatch `client_payload.changed` and this list
 are the same fact.
 
-## 5. Assertion layer: `fanout-check.mjs`
+## 5. 断言层：`fanout-check.mjs` {#5-assertion-layer-fanout-checkmjs}
 
 ```bash
 node tools/content/fanout-check.mjs             # default --check, human-readable report
@@ -143,36 +143,19 @@ node tools/content/fanout-check.mjs --check     # same (explicit)
 node tools/content/fanout-check.mjs --json      # machine-readable; exit-code semantics unchanged
 ```
 
-Assertions (any failure exits 1):
+断言（任何一项失败都会以状态码 1 退出）：
 
-1. the sha256 of `locales.json` is equal in all three repositories;
-2. the sha256 of `sidebars-hardware.ts` is equal in all three repositories;
-3. in each repository, the `docusaurus-available-locales` meta in
-   `build/index.html` equals, in order, `availableLocales` derived from that
-   repository's `locales.json` (missing or not rebuilt fails);
-4. all 11 `EXPECTED_SYNC_LIST` items exist in every repository;
-5. `locales.json` is valid and at least one locale has `available !== false`.
+1. `locales.json` 的 sha256 在三个仓库中相同；
+2. `sidebars-hardware.ts` 的 sha256 在三个仓库中相同；
+3. 在每个仓库中，`build/index.html` 里的 `docusaurus-available-locales` 元数据按顺序等于根据该仓库的 `locales.json` 推导出的 `availableLocales`（缺失或未重新构建即判定失败）；
+4. 全部 11 个 `EXPECTED_SYNC_LIST` 项在每个仓库中都存在；
+5. `locales.json` 有效，且至少有一个语言区域的 `available !== false`。
 
-Failure output includes the locale, repository, sha256 (first 16 digits), the
-expected/actual available lists for each difference, and per-repository rebuild
-reasons. It reads only local files, never reads `.env.local`, and never uses the
-network.
+失败输出包含语言区域、仓库、sha256（前 16 位）、每处差异的预期与实际可用语言列表，以及各仓库的重新构建原因。该脚本只读取本地文件，从不读取 `.env.local`，也不使用网络。
 
-**Wiring**: this check has been added to the step list of the hub's
-`tools/pipeline/verify.mjs` (after `hardware-fidelity`). `npm run verify` therefore
-uses cross-repository consistency as a release gate; a build artifact that has not
-been rebuilt yet fails this step — fail-closed by design. The fix is to dispatch a
-rebuild as described in section 3, not to change the assertion or its thresholds.
-The locale repositories' and the template's `tools/pipeline/verify.mjs` do not
-carry this assertion (they have no three-repository view); the hub's verify is
-already in the `check:tools-template` whitelist, so the template check still
-returns 0.
+**接入**：此检查已添加到 hub 的 `tools/pipeline/verify.mjs` 的步骤列表中（位于 `hardware-fidelity` 之后）。因此，`npm run verify` 将跨仓库一致性作为发布门禁；尚未重新构建的构建产物会使该步骤失败——这是设计上的 fail-closed 行为。修复方法是按第 3 节所述触发重建，而不是更改断言或其阈值。各语言区域仓库和模板的 `tools/pipeline/verify.mjs` 不包含此断言（它们没有三仓库视图）；hub 的 verify 已列入 `check:tools-template` 白名单，因此模板检查仍返回 0。
 
-## 6. Layer boundaries
+## 6. 层边界 {#6-layer-boundaries}
 
-- This layer (layer 1): the shared contract, publisher simulation and rebuild
-  hints, `fanout-check`, verify wiring, the CI dispatch **specification**, and
-  live-data repairs.
-- Next layer (the workflow subagent): land section 3 in each repository's
-  `pages.yml` (`on.repository_dispatch` + dispatch step), and re-run
-  `fanout-check` after the rebuild so the build meta catches up with the registry.
+- 本层（第 1 层）：共享契约、发布器模拟与重建提示、`fanout-check`、验证接入、CI 触发**规范**，以及实时数据修复。
+- 下一层（工作流子代理）：在各仓库的 `pages.yml` 中落实第 3 节（`on.repository_dispatch` + 触发步骤），并在重建后重新运行 `fanout-check`，使构建元数据与注册表对齐。

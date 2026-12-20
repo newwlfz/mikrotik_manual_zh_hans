@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T04:20:40.253Z"
+translated_at: "2026-12-20T04:52:19.223Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -234,90 +234,46 @@ node tools/build/rehearse-pages.mjs --skip-build
 node tools/build/rehearse-pages.mjs --skip-browser
 ```
 
-A successful rehearsal should show the following (measured on commit
-`11cf24f1d`, 2026-11-14):
+成功的演练应显示以下结果（基于提交 `11cf24f1d` 测得，2026-11-14）：
 
-| Item | Expectation |
+| 项目 | 预期 |
 | --- | --- |
-| `build:lowmem` | exit 0, about 13–14 minutes (6 GiB heap) |
-| `build:slim` | exit 0, about 10 seconds |
-| the four gates | all exit 0 (about 18 seconds in total) |
-| `du -sb build` | ≈ 1.15 GB (1.07 GiB) |
-| tar (artifact measure) | ≈ 1.19 GB (1.11 GiB), well below 10 GB |
-| `gzip -9` size | ≈ 364 MB (347 MiB), upload reference only |
-| files / directories | ≈ 47,900 files / 12,400 directories / 0 symlinks |
-| spot-checked URLs | all 13 return 200, with `content-length` matching the on-disk files |
+| `build:lowmem` | 退出码 0，约 13–14 分钟（6 GiB 堆） |
+| `build:slim` | 退出码 0，约 10 秒 |
+| 四个校验环节 | 全部退出码 0（总计约 18 秒） |
+| `du -sb build` | ≈ 1.15 GB（1.07 GiB） |
+| tar（产物计量） | ≈ 1.19 GB（1.11 GiB），远低于 10 GB |
+| `gzip -9` 大小 | ≈ 364 MB（347 MiB），仅作上传参考 |
+| 文件 / 目录 | ≈ 47,900 个文件 / 12,400 个目录 / 0 个符号链接 |
+| 抽查的 URL | 全部 13 个均返回 200，且 `content-length` 与磁盘上的文件一致 |
 | `node tools/verify/browser-check.mjs` | 29/29 |
 
-tar is about 42,000,000 bytes larger than `du -sb` because of tar's 512-byte
-block padding and directory entry overhead, not because the artifact grew.
+tar 比 `du -sb` 大约多 42,000,000 字节，原因是 tar 的 512 字节块填充和目录项开销，而不是产物变大了。
 
-### A local rehearsal cannot replace a real deployment
+### 本地预演无法替代实际部署 {#a-local-rehearsal-cannot-replace-a-real-deployment}
 
-- Locally `build:lowmem` is used (6 GiB heap); `pages.yml` uses `npm run build`
-  with `BUILD_HEAP_MB` in workflow env (currently 6144), which
-  `tools/build/index.mjs` turns into `NODE_OPTIONS=--max-old-space-size=6144`
-  — follow `pages.yml` for the current value. The artifacts are the same, but
-  **build times are not directly comparable** (this machine has 15 GiB RAM and a
-  larger heap would OOM).
-- `npm ci` is not run: the existing workspace `node_modules` is reused. Only real
-  CI can confirm the dependency tree is exactly `package-lock.json`.
-- The static server only simulates path resolution under `baseUrl` (`/`,
-  `index.html`, `.html` fallback, 404), not CDN behaviour, compression, HTTP/2
-  or Pages' 404 fallback details.
-- **Whether the "published site" 1 GB limit is a hard rejection cannot be proven
-  locally.** GitHub documents it as a limit for published sites
-  ([GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)),
-  but the upload side is only limited by the 10 GB artifact cap; whether
-  exceeding it rejects a deploy, causes partial 404s, or only warns can only be
-  settled by a real deployment.
-- Whether repository Variables (`SITE_URL` / `BASE_URL`) are set cannot be seen
-  locally. When both are absent the build falls back to
-  `https://mirror.invalid` in `docusaurus.config.ts`, while all four gates still
-  pass — they check internal consistency, not whether the domain is real.
+- 本地使用 `build:lowmem`（6 GiB 堆）；`pages.yml` 使用 `npm run build`，并在 workflow env 中设置 `BUILD_HEAP_MB`（当前为 6144），`tools/build/index.mjs` 会将其转换为 `NODE_OPTIONS=--max-old-space-size=6144`——当前值请以 `pages.yml` 为准。产物相同，但**构建时间不可直接比较**（本机有 15 GiB 内存，更大的堆会导致 OOM）。
+- 未运行 `npm ci`：复用现有工作区的 `node_modules`。只有真实 CI 才能确认依赖树与 `package-lock.json` 完全一致。
+- 静态服务器仅模拟 `baseUrl` 下的路径解析（`/`、`index.html`、`.html` 回退、404），不模拟 CDN 行为、压缩、HTTP/2 或 Pages 的 404 回退细节。
+- **“已发布站点”的 1 GB 限制是否会被硬性拒绝，无法在本地验证。** GitHub 将其记录为已发布站点的限制（[GitHub Pages 限制](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)），但上传端仅受 10 GB 产物上限约束；超过该限制是会拒绝部署、导致部分 404，还是仅发出警告，只能通过实际部署确认。
+- 无法在本地查看仓库变量（`SITE_URL` / `BASE_URL`）是否已设置。当两者均缺失时，构建会在 `docusaurus.config.ts` 中回退到 `https://mirror.invalid`，而四项门禁仍全部通过——它们检查的是内部一致性，而非域名是否真实。
 
-If a real deployment is rejected for size, the fallback order (numbers from the
-rehearsal) is:
+如果实际部署因大小被拒绝，回退顺序（数字来自预演）为：
 
-1. drop one archived version (7.24 ≈ 226 MiB → ≈ 872 MiB remaining);
-2. keep only current 7.26 (drop 7.24 + 7.25 → ≈ 642 MiB);
-3. split Chinese and English into two Pages sites (English ≈ 640 MiB, Chinese ≈ 457 MiB).
+1. 删除一个归档版本（7.24 ≈ 226 MiB → 剩余 ≈ 872 MiB）；
+2. 仅保留当前 7.26（删除 7.24 + 7.25 → ≈ 642 MiB）；
+3. 将中文和英文拆分为两个 Pages 站点（英文 ≈ 640 MiB，中文 ≈ 457 MiB）。
 
-A failed Pages publish keeps the last successful deployment, so the site does not
-go down immediately; but new content does not go live either, so size must be
-resolved before merging rather than discovered at deploy time.
+Pages 发布失败时会保留上一次成功部署的版本，因此站点不会立即下线；但新内容也不会生效。所以必须在合并前解决体积问题，而不是等到部署时才发现。
 
-PDF attachment links are always written as raw HTML anchors
-(`<a href="/assets/files/<name>.pdf" target="_blank" rel="noopener">…</a>`):
-Markdown links get rewritten into `require()` by `mdx-loader`'s `transformLinks`,
-and the `otherAssets` loader then adds **another hash** to a file name that
-already has a content hash
-(`<stem>-<sha>-<sha>.pdf`), doubling the artifact (≈ 60 MB). Anchors bypass
-`transformLinks`; the `baseUrl` in `href` is added by
-`tools/build/remark-prefix-root-refs.mjs`. The conversion is performed by
-`tools/sync/sync-pdfs.mjs` in this repository and
-`tools/translate/fix-asset-links.mjs` in the language repository, both calling
-`tools/translate/lib/pdf-links.mjs`; both are idempotent (`pdf-links.mjs` is the
-shared library kept here, `fix-asset-links.mjs` only exists in the language
-repository).
+PDF 附件链接始终写成原始 HTML 锚点（`<a href="/assets/files/<name>.pdf" target="_blank" rel="noopener">…</a>`）：Markdown 链接会被 `mdx-loader` 的 `transformLinks` 改写为 `require()`，随后 `otherAssets` 加载器会给已经带有内容哈希的文件名再添加**一个哈希**（`<stem>-<sha>-<sha>.pdf`），使产物体积翻倍（约 60 MB）。锚点会绕过 `transformLinks`；`href` 中的 `baseUrl` 由 `tools/build/remark-prefix-root-refs.mjs` 添加。该转换在本仓库中由 `tools/sync/sync-pdfs.mjs` 执行，在语言仓库中由 `tools/translate/fix-asset-links.mjs` 执行，两者都调用 `tools/translate/lib/pdf-links.mjs`；两者都是幂等的（`pdf-links.mjs` 是保留在此处的共享库，`fix-asset-links.mjs` 仅存在于语言仓库中）。
 
-## `script_warning` in a language repo's job summary
+## 语言仓库任务摘要中的 `script_warning` {#script_warning-in-a-language-repos-job-summary}
 
-The language repositories check every translation against the target locale's
-writing system before it is written (their own
-`tools/translate/lib/script-check.mjs`, from `templates/locale-repo/tools/`):
-`zh-Hant` must not contain Simplified-only characters or mainland terms,
-`zh-Hans` is checked in the opposite direction. A hit gets one feedback retry
-with the offending forms quoted back; an answer that still fails is kept and
-recorded as `script_warning`.
+语言仓库会在写入每一条译文之前对照目标语言地区的书写系统进行检查（使用其自有的 `tools/translate/lib/script-check.mjs`，来自 `templates/locale-repo/tools/`）：`zh-Hant` 不得包含仅用于简体的字符或中国大陆用语，`zh-Hans` 则按相反方向检查。一旦命中，会带上有问题的写法引用进行一次反馈重试；仍然失败的答案会被保留并记录为 `script_warning`。
 
-The warning never gates the build — the page is written, committed and deployed
-as usual — but it is not silent either:
+该警告不会阻止构建——页面照常写入、提交和部署——但它也并非静默：
 
-- the `--json` batch summary carries `script_warning` (count) and
-  `script_warnings` (per item `file` / `kind` / `forms` / `sample`);
-- `work/translate/run.json` keeps the same records, so the next batch can see
-  what the previous one left behind;
-- the language repository's `tools/ci/read-translate-summary.mjs` writes
-  `script_warning=<count>` as a step output and lists one row per warning under
-  the batch table in the job summary.
+- `--json` 批处理摘要包含 `script_warning`（计数）和 `script_warnings`（每项的 `file` / `kind` / `forms` / `sample`）；
+- `work/translate/run.json` 保留相同的记录，以便下一批次可以看到上一批次遗留的内容；
+- 语言仓库中的 `tools/ci/read-translate-summary.mjs` 将 `script_warning=<count>` 写入为步骤输出，并在作业摘要的批次表下方为每个警告列出一行。

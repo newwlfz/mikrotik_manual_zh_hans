@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T04:20:40.253Z"
+translated_at: "2026-12-20T04:52:19.223Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -72,12 +72,10 @@ language repositories (待 publish), so `identity=2 presence=2`; see
 
 hub **不发布** `static/`（它是资源主机；语言站点通过 `ASSET_ORIGIN` 引用它），发布器**绝不触碰**目标仓库的 `i18n/`、`config/`、`work/`、`tools/`、`src/`、`.github/`（请参阅 `publish.mjs` 的文件头和 `ARCHITECTURE-MULTISITE.md` §2）。语言仓库自身的 `i18n/` 覆盖层、`config/`、TM 和检查点归其所有；hub 不得覆盖它们。
 
-The authoritative copy of the shared toolchain is
-`templates/locale-repo/tools/`: `npm run sync:tools -- --to
-../repo_<slug> --dry-run` / `--all` (conflicts are not overwritten by default;
-`--force` is required), and `npm run check:tools-template` uses the `WHITELIST`
-in `tools/verify/tools-template.mjs` to record every permitted difference (each
-with a reason); unexpected diffs must be empty.
+共享工具链的权威副本位于 `templates/locale-repo/tools/`：`npm run sync:tools -- --to
+../repo_<slug> --dry-run` / `--all`（默认情况下不会覆盖冲突；
+需要指定 `--force`），并且 `npm run check:tools-template` 使用 `tools/verify/tools-template.mjs` 中的 `WHITELIST`
+记录每一项允许的差异（每项均需说明原因）；意外差异必须为空。
 
 ---
 
@@ -249,11 +247,7 @@ node tools/content/fanout-check.mjs --repos-root=<你的工作根目录>   # 真
 
 ### 3.3 唯一的发布标准（回答“构建成功 == 可交付？”） {#33-the-only-release-criterion-answer-to-build-success--deliverable}
 
-**No.** `npm run build` exiting 0 only proves Docusaurus rendered the current
-tree; it does not prove translation is complete or content gates passed. Release
-is decided uniformly by `tools/ci/release-gate.mjs` (identical sha256
-`9761c25e4d1550d4266b7a246a3d5a1ebacfa56eab2dac5294a12481a1779e10` in hub /
-zh-Hans / zh-Hant / template):
+**否。** `npm run build` 以 0 退出仅证明 Docusaurus 渲染了当前树；并不能证明翻译已完成或内容门禁已通过。发布统一由 `tools/ci/release-gate.mjs` 决定（hub / zh-Hans / zh-Hant / template 中的 sha256 均为 `9761c25e4d1550d4266b7a246a3d5a1ebacfa56eab2dac5294a12481a1779e10`）：
 
 ```
 release=pass  ⟺  pending == 0
@@ -264,24 +258,9 @@ release=pass  ⟺  pending == 0
                && the checkpoint assertion exited 0
 ```
 
-A check that is unknown (for example no result supplied with `--no-run`) counts
-as a failure; an English-source repository without `translate:pending` /
-`translate:verify` (`hasTranslateChain=false`) is N/A (satisfied), and no
-checkpoint is SKIP. Failure output gives exact outstanding numbers:
-`untranslatedBlocks`, `untranslatedHeadings`, `untranslatedAdmonitions`,
-`descriptionEnglish`, `overlayInflation`, `anchorMismatch`, `mdxErrors`,
-`structural`.
+未知检查（例如使用 `--no-run` 时未提供结果）视为失败；没有 `translate:pending` / `translate:verify`（`hasTranslateChain=false`）的英文源仓库为 N/A（视为满足），且没有检查点时为 SKIP。失败输出会给出确切的未完成数量：`untranslatedBlocks`、`untranslatedHeadings`、`untranslatedAdmonitions`、`descriptionEnglish`、`overlayInflation`、`anchorMismatch`、`mdxErrors`、`structural`。
 
-`untranslatedBlocks` **is part of the verify failure condition**:
-`tools/translate/lib/verify.mjs` counts untranslated prose blocks per section in
-`report.totals.untranslatedBlocks` (whole-page exclusions are subtracted via
-`config/translation-exclusions.yml` / `isTranslationExcluded`);
-`printVerifyReport()` in `tools/translate/index.mjs` decides exit 1 from
-`untranslatedBlocks + untranslatedHeadings + descriptionEnglish + overlayInflation +
-anchorMismatch` together with structural / mdxErrors ("clean headings + lots of
-English prose" no longer counts as complete translation). Verified with a
-two-way fixture: one remaining untranslated prose block → exit 1; translated
-into Chinese → exit 0.
+`untranslatedBlocks` **属于验证失败条件之一**：`tools/translate/lib/verify.mjs` 会按章节统计未翻译的正文块，并计入 `report.totals.untranslatedBlocks`（整页排除项通过 `config/translation-exclusions.yml` / `isTranslationExcluded` 扣除）；`tools/translate/index.mjs` 中的 `printVerifyReport()` 根据 `untranslatedBlocks + untranslatedHeadings + descriptionEnglish + overlayInflation + anchorMismatch` 以及结构性 / mdxErrors 决定是否以退出码 1 结束（“标题干净但仍有大量英文正文”不再视为完整翻译）。已用双向测试用例验证：剩余一个未翻译正文块 → 退出码 1；翻译成中文 → 退出码 0。
 
 ### 3.4 release-gate interface
 
@@ -298,27 +277,16 @@ node tools/ci/release-gate.mjs \
   --gate="verify:cli:$CLI_EXIT" --gate="verify:images:$IMAGES_EXIT" --json
 ```
 
-Other arguments: `--repo=DIR`, `--no-run` (only judge supplied values, leaving
-the rest unknown), `--pending=N`, `--checkpoint-json=PATH`, `--help`. The script
-has no npm alias — call it with `node`. A read-only `--no-run --json` demo
-(measured today): the hub gets `release=fail` because
-`verify:deploy exit=unknown (must be 0)`, exit 1 — unknown means failure; no
-threshold is relaxed.
+其他参数：`--repo=DIR`、`--no-run`（仅判定传入的值，其余保持未知）、`--pending=N`、`--checkpoint-json=PATH`、`--help`。该脚本没有 npm 别名——请使用 `node` 调用。一个只读的 `--no-run --json` 演示（今日实测）：hub 得到 `release=fail`，因为 `verify:deploy exit=unknown (must be 0)`，退出码为 1——unknown 即失败；不会放宽任何阈值。
 
 ---
 
-## 4. Unified verification method (the only deliverable criterion)
+## 4. 统一验证方法（唯一交付标准） {#4-unified-verification-method-the-only-deliverable-criterion}
 
-**Contract clause**: a build is deliverable only if (a) it went through the CI
-gates (all assertion steps in the hub `pages.yml` / language repository
-`pages.yml` are green), or (b) it explicitly passed locally via
-`node tools/ci/release-gate.mjs` (`release=pass`, exit 0).
-**Forbidden**: running a local rehearsal with a bare `npm run build` and treating
-the `build/` artifact as deliverable; build success is not translation
-completeness, nor content/asset gate success, nor cross-repository consistency.
+**合同条款**：只有满足以下条件之一，构建才可交付：（a）已经过 CI 关卡（hub 的 `pages.yml` / 语言仓库的 `pages.yml` 中所有断言步骤均为绿色）；或（b）通过 `node tools/ci/release-gate.mjs` 在本地显式通过（`release=pass`，退出码 0）。
+**禁止**：仅运行 `npm run build` 进行本地演练并将 `build/` 产物视为可交付；构建成功不等于翻译完整，也不等于内容 / 资产关卡通过，更不等于跨仓库一致。
 
-Local acceptance command sequence (in order; stop on any non-zero exit and fix
-the cause — do not change assertions or thresholds):
+本地验收命令序列（按顺序执行；遇到任何非零退出即停止并修复原因——不要更改断言或阈值）：
 
 ```bash
 # ── hub (English source + cross-repository consistency) ────────────────────────────────────────
@@ -339,24 +307,15 @@ npm run verify:deploy                           # slim + asset/base-url/orphan/l
 node tools/ci/release-gate.mjs --json           # only release=pass counts as deliverable
 ```
 
-`verify` is the ledger for "is the mechanism landed":
-`tools/pipeline/verify.mjs` aggregates the exit codes of all assertions, exits 1
-if any is non-zero, and the hub's last step is
-`node tools/content/fanout-check.mjs --check`. `npm run verify` fails while the
-build meta has not been rebuilt — fail-closed **locally** by design; the fix is
-to dispatch a rebuild, not to change an assertion or threshold. The same gate is
-not yet wired into a CI workflow, so an Actions run does not currently fail on
-fan-out drift.
+`verify` 是“机制是否已落地”的台账：
+`tools/pipeline/verify.mjs` 汇总所有断言的退出码，任一为非零即退出 1，而 hub 的最后一步是
+`node tools/content/fanout-check.mjs --check`。当构建元数据尚未重新构建时，`npm run verify` 会失败——按设计在**本地**采用 fail-closed；修复方式是派发一次重新构建，而不是更改断言或阈值。同一道门禁尚未接入 CI 工作流，因此 Actions 运行目前不会因 fan-out 漂移而失败。
 
 ---
 
-## 5. The trio specification: data/config + pipeline stage + assertion
+## 5. 三件套规范：数据/配置 + 流水线阶段 + 断言 {#5-the-trio-specification-dataconfig--pipeline-stage--assertion}
 
-**Rule**: a mechanism counts as "landed" only when it has all three: ①
-data/configuration (reviewable bytes), ② a pipeline stage (which command runs at
-which moment), ③ an assertion (non-zero on failure, naming the exact
-difference). Missing any one means unfinished. Fixing a problem may only change
-data or the pipeline, never an assertion threshold.
+**规则**：只有当机制同时具备以下三项时，才算“已落地”：① 数据/配置（可审查的字节），② 流水线阶段（在哪个时刻运行哪条命令），③ 断言（失败时返回非零，并指明确切差异）。缺少任何一项都表示尚未完成。修复问题只能更改数据或流水线，绝不能更改断言阈值。
 
 | Mechanism | Data / configuration | Pipeline stage | Assertion (command) |
 | --- | --- | --- | --- |
@@ -369,10 +328,9 @@ data or the pipeline, never an assertion threshold.
 
 ---
 
-## 6. New-locale checklist (from scaffold to deploy)
+## 6. 新语言环境检查清单（从脚手架到部署） {#6-new-locale-checklist-from-scaffold-to-deploy}
 
-Using `ru-RU` as the example; all commands run locally, **push / creating the
-remote repository requires a human**.
+以 `ru-RU` 为例；所有命令均在本地运行，**推送 / 创建远程仓库需要由人工完成**。
 
 | # | Step | Command / action | Verification command |
 | --- | --- | --- | --- |
@@ -385,41 +343,26 @@ remote repository requires a human**.
 | 7 | release gate | after translation, do local acceptance or wait for the CI gates | `node tools/ci/release-gate.mjs --json` → `release=pass` / exit 0; `untranslatedBlocks=0` |
 | 8 | build + deploy | `npm run build` → `npm run verify:deploy` → `deploy` job (deploys only on build success); after the rebuild, the registry-derived `availableLocales` goes into the build meta | `node tools/content/fanout-check.mjs --check` (all green, `需重建 (0)`); live sites' dropdown/hreflang include the new locale |
 
-> Note: step-4 dispatch and step-6 `17 */2 * * *` schedules are wired (see
-> §2.3 / §2.5). What is **not** wired is `fanout-check` in a CI workflow: it
-> only runs in the hub's local `npm run verify`. Do not report CI fail-closed
-> on fan-out drift until a workflow actually calls it.
+> 注意：步骤 4 的分发和步骤 6 的 `17 */2 * * *` 计划任务已配置（见 §2.3 / §2.5）。**尚未**配置的是 CI 工作流中的 `fanout-check`：它只在 hub 的本地 `npm run verify` 中运行。在工作流实际调用它之前，不要报告 CI 会针对扇出漂移执行 fail-closed。
 
 ---
 
-## 7. Common drifts and troubleshooting
+## 7. 常见漂移与故障排查 {#7-common-drifts-and-troubleshooting}
 
-Unified order of investigation:
+统一排查顺序：
 
 ```bash
 node tools/content/fanout-check.mjs --json      # inspect the four groups: identity / presence / buildMeta / rebuild
 npm run verify                                  # see which assertion failed (do not change a threshold)
 ```
 
-### 7.1 Drift 1: registry (`locales.json`)
+### 7.1 漂移 1：注册表（`locales.json`） {#71-drift-1-registry-localesjson}
 
-- **Symptom**: `locales.json [key fields only] FAIL` in `fanout-check`'s
-  `identity`, listing a language repository's key-fields signature different
-  from the hub's; or a build meta deriving `["en","zh-Hans"]` while the hub is
-  already at three locales. Different `tagline` / `label` / `siteTitle` alone is
-  **not** a symptom — those are localized on purpose.
-- **Cause**: after `locale:add` / manually flipping `zh-Hant.available` to
-  `true`, only the new repository was pushed; another repository's `locales.json`
-  key fields (`repo` / `baseUrl` / `site` / `available` / `default`) drifted
-  (problem 1 in FANOUT.md §1).
-- **Fix**: re-publish `locales.json` from the hub
-  (`node tools/content/publish.mjs --only=<locale>` or all repositories) so the
-  key fields agree again — **never hand-edit a registry in a language
-  repository**; then dispatch all repositories to rebuild. Fixture evidence:
-  differing taglines/labels → `PASS identity=0`; a `baseUrl` drift →
-  `FAIL identity=1 rebuild=1` (`work/fix-fanout-docs/01-*` / `02-*`).
+- **症状**：在 `fanout-check` 的 `identity` 中出现 `locales.json [key fields only] FAIL`，列出语言仓库的关键字段签名与中心仓库不同；或构建元数据推导出 `["en","zh-Hans"]`，而中心仓库已经包含三个语言区域。仅 `tagline` / `label` / `siteTitle` 不同**不是**症状——这些字段是有意本地化的。
+- **原因**：执行 `locale:add` / 手动将 `zh-Hant.available` 改为 `true` 后，仅推送了新仓库；另一个仓库的 `locales.json` 关键字段（`repo` / `baseUrl` / `site` / `available` / `default`）发生了漂移（FANOUT.md §1 中的问题 1）。
+- **修复**：从中心仓库重新发布 `locales.json`（运行 `node tools/content/publish.mjs --only=<locale>` 或针对全部仓库），使关键字段重新一致——**切勿在语言仓库中手动编辑注册表**；然后触发所有仓库重新构建。测试夹具证据：taglines/labels 不同 → `PASS identity=0`；`baseUrl` 漂移 → `FAIL identity=1 rebuild=1`（`work/fix-fanout-docs/01-*` / `02-*`）。
 
-### 7.2 Drift 2: structure (`sidebars-hardware.ts`)
+### 7.2 漂移 2：结构（`sidebars-hardware.ts`） {#72-drift-2-structure-sidebars-hardwarets}
 
 - **Symptom**: `sidebars-hardware.ts FAIL` in `byte identity`;
   `node tools/verify/hardware-fidelity.mjs` reports

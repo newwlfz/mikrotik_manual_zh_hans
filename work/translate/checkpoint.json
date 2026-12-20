@@ -1,46 +1,51 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T042041Z-3d4bbf",
- "started_at": "2026-12-20T04:20:41.857Z",
- "started_ms": 1797740441857,
+ "run_id": "20261220T045220Z-36bcab",
+ "started_at": "2026-12-20T04:52:20.847Z",
+ "started_ms": 1797742340847,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797741941857,
- "deadline": "2026-12-20T04:45:41.857Z",
+ "deadline_ms": 1797743840847,
+ "deadline": "2026-12-20T05:17:20.847Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-20T04:45:07.440Z",
- "stopped_ms": 1797741907440,
- "elapsed_ms": 1465583,
- "headroom_ms": 34417,
+ "finished_at": "2026-12-20T05:16:20.846Z",
+ "stopped_ms": 1797743780846,
+ "elapsed_ms": 1439999,
+ "headroom_ms": 60001,
  "cursor": {
   "section": "hub-docs",
-  "file_rel": "CONTRACT.md",
-  "page_index": 12
+  "file_rel": "HANDOFF.md",
+  "page_index": 17
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "hub-docs/DECISIONS.md",
-  "hub-docs/ARCHITECTURE-MULTISITE.md",
+  "hub-docs/README.md",
   "hub-docs/FANOUT.md",
   "hub-docs/CI.md",
-  "hub-docs/CONTRACT.md"
+  "hub-docs/ARCHITECTURE-MULTISITE.md",
+  "hub-docs/LLM.md",
+  "hub-docs/UI-PROMPT.md",
+  "hub-docs/ONBOARDING.md",
+  "hub-docs/CONTRACT.md",
+  "hub-docs/PIPELINE.md",
+  "hub-docs/HANDOFF.md"
  ],
- "completed_pages": 12,
+ "completed_pages": 17,
  "pending": {
-  "blocks": 411,
+  "blocks": 239,
   "titles": 2,
   "labels": 2,
   "descriptions": 2,
-  "pages": 18,
-  "units": 417,
+  "pages": 13,
+  "units": 245,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -67,7 +72,7 @@
     "descriptions": 0
    },
    "hub-docs": {
-    "blocks": 209,
+    "blocks": 37,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -149,7 +154,7 @@
    {
     "section": "hub-docs",
     "path": "CI.md",
-    "blocks": 14,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -157,15 +162,7 @@
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
-    "blocks": 28,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "FANOUT.md",
-    "blocks": 7,
+    "blocks": 9,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -173,23 +170,7 @@
    {
     "section": "hub-docs",
     "path": "HANDOFF.md",
-    "blocks": 40,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "LLM.md",
-    "blocks": 26,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "ONBOARDING.md",
-    "blocks": 34,
+    "blocks": 8,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -197,23 +178,7 @@
    {
     "section": "hub-docs",
     "path": "PIPELINE.md",
-    "blocks": 36,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "README.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "UI-PROMPT.md",
-    "blocks": 19,
+    "blocks": 17,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -223,26 +188,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1734,
-  "shard_entries": 53661,
-  "merged_entries": 52645
+  "shard_files": 1737,
+  "shard_entries": 53833,
+  "merged_entries": 52817
  },
  "counts": {
-  "translated": 328,
-  "llm_translated": 132,
+  "translated": 368,
+  "llm_translated": 172,
   "tm_reused": 196,
   "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T035230Z-524f77",
+  "run_id": "20261220T042041Z-3d4bbf",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T03:52:30.379Z",
-  "finished_at": "2026-12-20T04:16:30.379Z",
+  "started_at": "2026-12-20T04:20:41.857Z",
+  "finished_at": "2026-12-20T04:45:07.440Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 340,
-  "tm_merged_entries": 52513
+  "translated": 328,
+  "tm_merged_entries": 52645
  }
 }
