@@ -1,46 +1,37 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T182511Z-d60918",
- "started_at": "2026-12-20T18:25:11.294Z",
- "started_ms": 1797791111294,
+ "run_id": "20261220T183357Z-0a3e1c",
+ "started_at": "2026-12-20T18:33:57.855Z",
+ "started_ms": 1797791637855,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797792911294,
- "deadline": "2026-12-20T18:55:11.294Z",
+ "deadline_ms": 1797793437855,
+ "deadline": "2026-12-20T19:03:57.855Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T18:30:02.812Z",
- "stopped_ms": 1797791402812,
- "elapsed_ms": 291518,
- "headroom_ms": 1508482,
+ "finished_at": "2026-12-20T18:37:38.613Z",
+ "stopped_ms": 1797791858613,
+ "elapsed_ms": 220758,
+ "headroom_ms": 1579242,
  "cursor": {
-  "section": "hub-docs",
-  "file_rel": "CONTRACT.md",
-  "page_index": 4
+  "section": "docs-7.25",
+  "file_rel": "developer-guides/scripting.md",
+  "page_index": 1
  },
  "completed": [
-  "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.25/developer-guides/scripting.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
-  "hub-docs/CONTRACT.md"
+  "docs-7.25/developer-guides/scripting.md"
  ],
- "completed_pages": 4,
+ "completed_pages": 1,
  "pending": {
-  "blocks": 3,
+  "blocks": 1,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 3,
-  "units": 3,
+  "pages": 1,
+  "units": 1,
   "bySection": {
    "docs-7.25": {
-    "blocks": 2,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "hub-docs": {
     "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
@@ -51,22 +42,6 @@
    {
     "section": "docs-7.25",
     "path": "developer-guides/scripting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "CONTRACT.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -82,21 +57,21 @@
   "merged_entries": 53212
  },
  "counts": {
-  "translated": 1,
+  "translated": 0,
   "llm_translated": 0,
-  "tm_reused": 1,
+  "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T180638Z-4d645f",
+  "run_id": "20261220T182511Z-d60918",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T18:06:38.272Z",
-  "finished_at": "2026-12-20T18:21:09.642Z",
+  "started_at": "2026-12-20T18:25:11.294Z",
+  "finished_at": "2026-12-20T18:30:02.812Z",
   "stopped": "done",
   "limit": null,
-  "translated": 4,
-  "tm_merged_entries": 53210
+  "translated": 1,
+  "tm_merged_entries": 53212
  }
 }

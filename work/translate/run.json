@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T18:25:11.294Z",
- "finished_at": "2026-12-20T18:31:12.312Z",
+ "started_at": "2026-12-20T18:33:57.855Z",
+ "finished_at": "2026-12-20T18:38:33.455Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 1,
+ "translated": 0,
  "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
  "llm_translated": 0,
- "tm_reused": 1,
- "pages": 4,
+ "tm_reused": 0,
+ "pages": 1,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -194,9 +194,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 29439,
-  "completion": 20277,
-  "calls": 11
+  "prompt": 10894,
+  "completion": 10656,
+  "calls": 4
  },
  "model": "deepseek-v4.1-flash",
  "error": null
