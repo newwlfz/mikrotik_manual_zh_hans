@@ -2,11 +2,7 @@
 title: "CRS328-4C-20S-4S+RM"
 slug: /crs328-4c-20s-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs328-4c-20s-4s-plus-rm
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:55:06.597Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS328-4C-20S-4S+RM](/img/9b881b49523c4a97.jpg)
@@ -31,8 +27,8 @@ translation_source: "llm"
 - 将 PC 连接到任意以太网端口；
 - 将设备连接到电源；
 - 将网卡的 IP 设置配置为 192.168.88.2/24；
-- 使用 Web 浏览器中的 WebFig 或“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式，确保可访问性；**
-- 在 Web 浏览器中打开 http://192.168.88.1 开始设置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“admin”，没有密码（某些型号请查看贴纸上的用户和无线密码）；
+- 在网页浏览器中使用 WebFig，或使用“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
+- 在网页浏览器中打开 http://192.168.88.1 开始设置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡查找设备。然后使用 MAC 地址连接。用户名为“admin”，没有密码（或者，对于某些型号，请查看标签上的用户和无线密码）；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
 - 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
@@ -45,9 +41,9 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-RouterOS 和 SwOS 的完整文档位于：https://mt.lv/help。可以使用 WebFig（在网页浏览器中）或“WinBox”配置工具 https://mt.lv/winbox 配置设备。**提供多种配置方式以确保可访问性。**
-**要开始设置，请在网页浏览器中打开 http://192.168.88.1 以启动设置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“admin”，没有密码（对于某些型号，请查看贴纸上的用户密码和无线密码）。
-设备配备一个 RJ45 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。为便于恢复，可以从网络重新安装设备，详情请参阅 Reset 按钮。
+RouterOS 和 SwOS 的完整文档位于：https://mt.lv/help 可以使用 WebFig 在网页浏览器中配置设备，或使用 “WinBox” 配置工具 https://mt.lv/winbox。**提供多种配置方式，以确保均可访问。**
+**开始设置时，在网页浏览器中打开 http://192.168.88.1 即可进入设置。如果该 IP 地址不可用，请使用 WinBox 并选择 “Neighbors” 选项卡查找设备。然后使用 MAC 地址进行连接。用户名为 “admin”，没有密码（部分型号的用户密码和无线密码请查看标签上的标注）。
+设备配备 RJ45 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。为便于恢复，可以通过网络重新安装设备，请参阅 Reset button。
 
 Marvell Prestera 交换芯片功能用户手册
 
@@ -83,7 +79,7 @@ Marvell Prestera 交换芯片功能用户手册
 
 ## 安装 {#mounting}
 
-该设备设计用于室内，可使用随附的机架安装件安装到机架式机箱中，也可放置在桌面上。如果打算将其放置在平整表面上，请在路由器底部安装橡胶脚垫；如果指定用途为机架式机箱，请使用十字螺丝刀将机架耳安装到设备两侧：
+该设备专为室内使用而设计，可使用随附的机架安装件安装在机架式机箱中，也可放置在桌面上。如果希望将设备放置在平坦表面上，请在路由器底部安装橡胶脚垫；如果指定用于机架式机箱，请使用十字螺丝刀将机架挂耳安装到设备两侧：
 
 - 将机架耳安装到设备两侧，并拧紧四颗螺钉将其固定到位，如图所示。
 - 将设备放入机架式机箱并对齐孔位，使设备顺利安装。

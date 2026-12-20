@@ -2,11 +2,7 @@
 title: "RB911-series"
 slug: /rb911-series
 source: https://manual.mikrotik.com/hardware/rb911-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![RB911-series](/img/7e333f989e2f2ffe.jpg)
@@ -88,7 +84,7 @@ RouterOS 是所有 RouterBOARD 路由器的操作系统。请参阅文档：http
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开以开启 CAP 模式（共 10 秒）。

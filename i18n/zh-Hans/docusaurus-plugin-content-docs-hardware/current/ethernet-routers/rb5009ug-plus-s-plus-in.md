@@ -2,11 +2,7 @@
 title: "RB5009UG+S+IN"
 slug: /rb5009ug-plus-s-plus-in
 source: https://manual.mikrotik.com/hardware/rb5009ug-plus-s-plus-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:35:10.587Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/rb5009ug-plus-s-plus-in-f34911ea866813291420e303794aeb64.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -96,19 +92,19 @@ RouterOS 除了本文档所述内容外，还包含许多配置选项。建议�
 
 RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后：
 
-- 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
-- 在 LED 熄灭后（约 20 秒）松开按钮，让设备查找 Netinstall 服务器（通过网络重新安装 RouterOS 时需要）。
+- 当绿色 LED 开始闪烁时松开按钮，以将 RouterOS 配置重置为默认值。
+- 在 LED 熄灭后（约 20 秒）松开按钮，使设备查找 Netinstall 服务器（通过网络重新安装 RouterOS 时需要）。
 
 无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## LED
 
-- Reset 按钮后方隐藏的绿色 LED 是 USER LED
+- Reset 按钮后的隐藏绿色 LED 是 USER LED
 - 蓝色 LED 1 是 DC1 电源 LED
 - 蓝色 LED 2 是 DC2 电源 LED
-- 绿色 SFP+ LED 是 SFP+ 端口链路与活动 LED
-- 以太网 RJ45 绿色 LED 是以太网端口链路与活动 LED
-- 以太网 RJ45 端口 1 的橙色 LED 是 PoE-in 状态 LED
+- 绿色 SFP+ LED 是 SFP+ 端口链路和活动 LED
+- 以太网 RJ45 绿色 LED 是以太网端口链路和活动 LED
+- 以太网 RJ45 端口 1 橙色 LED 是 PoE-in 状态 LED
 - 以太网 RJ45 端口 2-8 的橙色 LED 在此型号上未使用
 
 ## 配件 {#accessories}
@@ -125,15 +121,15 @@ RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后
 
 - CPU：88F7040 1.4 GHz。
 - CPU 架构：ARM 64 位。
-- CPU 核心数量：4。
-- RAM 大小：1 GB。
+- CPU 核心数：4。
+- RAM 容量：1 GB。
 - RAM 类型：DDR4。
 - 存储：1 GB，NAND。
 - 1G 以太网端口数量：7。
 - 2.5G 以太网端口数量：1。
 - 10G SFP+ 端口数量：1。
-- USB 端口：1（3.0 type A）。
-- 操作系统：RouterOS（License level 5）。
+- USB 端口：1（3.0 A 型）。
+- 操作系统：RouterOS（许可证级别 5）。
 - 交换芯片型号：88E6393。
 - 尺寸：220 x 125 x 22 mm。
 - 工作温度：-40°C 至 +60°C。

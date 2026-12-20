@@ -2,11 +2,7 @@
 title: "CCR2004-16G-2S+PC"
 slug: /ccr2004-16g-2s-plus-pc
 source: https://manual.mikrotik.com/hardware/ccr2004-16g-2s-plus-pc
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ccr2004-16g-2s-plus-pc-75eac26336ba8bfb5005e18c1c3fd33f.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -36,12 +32,12 @@ translation_source: "llm"
 - 将 PC 连接到标有 **MGMT/BOOT** 的端口或第一个以太网端口；
 - 将设备连接到电源；
 - 将网卡的 IP 设置配置为 `192.168.88.2/24`；
-- 应使用 Web 浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 进行配置。**提供多种配置方式以确保可访问性；**
-- 在 Web 浏览器中打开 `192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备，然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（部分型号请查看贴纸上的用户和无线密码）；
-- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
+- 配置应通过网页浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 完成。**提供多种配置方法以确保可访问性；**
+- 在网页浏览器中打开 `192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（某些型号可在贴纸上查看用户密码和无线密码）；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
-- 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性及安全更新；
-- 设置路由器密码。
+- 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
+- 设置路由器的密码。
 
 ## 供电 {#powering}
 
@@ -78,14 +74,14 @@ Ethernet 端口 15 具有用于连接的默认 IP 地址：192.168.88.1。用户
 
 **Reset 按钮**：
 
-- 在启动过程中按住该按钮，直到 USER LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
-- 按住 Reset 按钮并给设备通电（等待 “USER” LED 闪烁后变为稳定 “On”，当 “USER” LED 为 “Off” 时松开 Reset 按钮）——设备将以 BOOTP 模式启动，使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 重新安装 RouterOS。**Netinstall 过程使用 MGMT/BOOT 以太网端口。** 有关使用 Netinstall 恢复工具的详情，请参阅 RouterOS 文档。
+- 在启动过程中按住此按钮，直到 USER LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 按住 Reset 按钮并为设备上电（等待 “USER” LED 闪烁后变为稳定 “On”，当 “USER” LED 变为 “Off” 时松开 Reset 按钮）——设备将以 BOOTP 模式启动，使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 重新安装 RouterOS。**MGMT/BOOT 以太网端口用于 Netinstall 过程。** 有关使用 Netinstall 恢复实用工具的详细信息，请参阅 RouterOS 文档。
 
-无论采用上述哪种方式，如果在设备通电之前按下按钮，系统都将加载备份 RouterBOOT 引导程序。若只想加载备份 RouterBOOT 而不进行重置，请在 LED 开始闪烁之前松开按钮。此功能适用于 RouterBOOT 调试和恢复。
+无论使用上述哪种方式，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载程序。若只需加载备份 RouterBOOT 而不重置，请在 LED 开始闪烁前松开按钮。该功能适用于 RouterBOOT 调试和恢复。
 
 ## 安装 {#mounting}
 
-该设备设计用于室内，可使用随附的机架安装件安装在机柜中，也可放置在桌面上。如果指定用途为机柜安装，请使用十字螺丝刀将机架挂耳安装到设备两侧：
+该设备设计用于室内，可使用随附的机架安装件安装在机架式机柜中，也可放置在桌面上。如果指定用途为机架式机柜，请使用十字螺丝刀将机架耳安装到设备两侧：
 
 ![Rackmount ear attached to the side of the device with four screws](/img/27bf22aa32ecbced.webp)
 
@@ -100,15 +96,15 @@ Ethernet 端口 15 具有用于连接的默认 IP 地址：192.168.88.1。用户
 
 ## 操作系统支持 {#operating-system-support}
 
-设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
 ### Federal Communication Commission Interference Statement
 
 ![FCC logo](/img/0097d5c5b96539f2.webp)
 
-本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限制。这些限制旨在为住宅安装提供合理的保护，防止有害干扰。
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
 
-本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，不能保证在特定安装中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来判断），建议用户尝试通过以下一项或多项措施来消除干扰：
+本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来判断），建议用户尝试通过以下一项或多项措施来纠正干扰：
 
 - 调整接收天线的方向或位置。
 - 增大设备与接收器之间的距离。
@@ -116,17 +112,17 @@ Ethernet 端口 15 具有用于连接的默认 IP 地址：192.168.88.1。用户
 - 咨询经销商或有经验的无线电/电视技术人员以寻求帮助。
 FCC 警告：任何未经合规责任方明确批准的更改或修改都可能导致用户失去操作本设备的权限。
 
-本设备符合 FCC 规则第 15 部分的规定。其运行须满足以下两个条件：(1) 本设备不得产生有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致非预期运行的干扰。
+本设备符合 FCC 规则第 15 部分的规定。其运行须满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致意外运行的干扰。
 
-注意：本设备在测试时，外围设备使用了屏蔽电缆。为确保合规，本设备必须使用屏蔽电缆。
+注意：本设备已在外围设备上使用屏蔽电缆进行测试。必须使用屏蔽电缆连接本设备，以确保合规。
 
 ### 加拿大创新、科学与经济发展部 {#innovation-science-and-economic-development-canada}
 
-本设备包含符合加拿大创新、科学与经济发展部免许可 RSS 标准的免许可发射器/接收器。其运行须满足以下两个条件：(1) 本设备不得产生干扰。(2) 本设备必须接受任何干扰，包括可能导致本设备非预期运行的干扰。
+本设备包含符合加拿大创新、科学和经济发展部免许可 RSS 标准的免许可发射器/接收器。操作须符合以下两个条件：(1) 本设备不得造成干扰。(2) 本设备必须接受任何干扰，包括可能导致设备运行异常的干扰。
 
 L’émetteur/récepteur exempt de licence contenu dans le présent appareil est conforme aux CNR d’Innovation, Sciences et Développement économique Canada applicables aux appareils radio exempts de licence. L’exploitation est autorisée aux deux conditions suivantes: 1) L’appareil ne doit pas produire de brouillage; 2) L’appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d’en compromettre le fonctionnement.
 
-本 B 类数字设备符合加拿大 ICES-003 的要求。
+本 B 类数字设备符合加拿大 ICES-003 标准。
 
 Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Canada.
 

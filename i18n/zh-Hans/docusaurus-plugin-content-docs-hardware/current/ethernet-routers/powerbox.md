@@ -2,11 +2,7 @@
 title: "PowerBox"
 slug: /powerbox
 source: https://manual.mikrotik.com/hardware/powerbox
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/powerbox-482000eb90347bc76c3c2f41f1130514.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -64,7 +60,7 @@ PowerBox 是一款具有五个以太网端口的室外设备。包装内含 IEC 
 
 ## 配置 {#configuration}
 
-RouterOS 除本文档所述内容外，还提供许多配置选项。建议先参阅 [RouterOS 文档](https://mt.lv/help)，熟悉各项功能。如果没有可用的 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。为便于恢复，可以从网络引导设备，详情请参阅[复位按钮](./hardware/powerbox/#reset-button)。
+RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先参阅 [RouterOS 文档](https://mt.lv/help)，以熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻断）。如需恢复，可从网络引导设备，详情请参阅[复位按钮](./hardware/powerbox/#reset-button)。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
@@ -72,12 +68,12 @@ RouterOS 除本文档所述内容外，还提供许多配置选项。建议先�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
-- 在启动时按住此按钮，直到 LED 灯开始闪烁，然后松开按钮即可重置 RouterOS 配置。
-- 或者继续按住按钮 5 秒以上，直到 LED 熄灭，然后松开按钮，使 RouterBOARD 查找 Netinstall 服务器。
+- 在启动过程中按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器。
 
-无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份的 RouterBOOT 加载程序。这对于 RouterBOOT 调试和恢复很有用。
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## 配件 {#accessories}
 

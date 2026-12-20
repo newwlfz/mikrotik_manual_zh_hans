@@ -2,11 +2,7 @@
 title: "R11e-LR9"
 slug: /r11e-lr9
 source: https://manual.mikrotik.com/hardware/r11e-lr9
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:58:53.778Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/r11e-lr9-43501007f1481be9eb0a4d0e5cd6fec0.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -28,7 +24,7 @@ R11e-LR9：LR mPCIe 网关模块。可集成到带 mPCIe 插槽的 RouterBOARD �
 
 ## 规格 {#specifications}
 
-低功耗，配备 mini PCIe 接口，用于远距离数据传输：
+低功耗，带 mini PCIe 接口，用于远距离数据传输：
 
 - 接口 – Mini-PCIe；
 - 工作温度 -40 / +70；
@@ -42,33 +38,33 @@ R11e-LR9：LR mPCIe 网关模块。可集成到带 mPCIe 插槽的 RouterBOARD �
 
 R11e-LR9 供专业使用。每张卡均采用 ESD 防护包装。处理电气设备时，请遵守以下安全预防措施：
 
-- 拆包和操作电子元件时，请使用腕部接地带，以避免静电放电（ESD）损坏；
-- 拆包后，请将板卡放置在防静电垫上；
+- 拆包和处理电气组件时，请使用防静电腕带，以避免静电放电（ESD）损坏；
+- 拆包后，请将卡放置在防静电垫上；
 - 安装时，请确保没有可能损坏或接触 PCB 板的物体；
-- 可使用 PCB 板上出厂提供的螺孔，将板卡安装到所需的设备中；
-*图片仅用于说明，设备配置和 miniPCIe 卡的放置位置可能有所不同。*
+- 可使用 PCB 板上出厂提供的螺丝孔，将卡安装到所需设备中；
+*图片仅供参考，设备配置和 miniPCIe 卡的安装位置可能有所不同。*
 
 - 找到设备上的 miniPCIe 插槽；
-- 拧下两颗出厂固定的螺丝；
+- 拧下两颗出厂时固定的螺丝；
 
 ![R11e-LR2 module in the device with arrows at the two screws and the thermal pad](/img/201e1c747cc5cacc.webp)
 
 ![Thermal pad placed over the module on the board](/img/fa01a2e5438f417c.webp)
 
-- 可选择使用导热垫，将其放置在板卡下方；导热垫不包含在包装中；
-- 将模块安装到 miniPCIe 插槽中，并用之前拆下的螺丝固定。拧紧扭矩为 0,3 Nm。
+- 可选：将导热垫放在卡下方使用，导热垫不包含在包装内；
+- 将模块安装到 miniPCIe 插槽，并用之前拆下的螺丝固定。拧紧力矩为 0,3 Nm。
 
 ![Installing the module on the board and the board in the case](/img/92b6604db87307db.webp)
 
 ## 连接天线 {#connecting-to-the-antenna}
 
-如果设备没有内置天线，可以通过添加线缆接头连接外部天线，产品代码 — [ACSMAUFL](https://mikrotik.com/product/acsmaufl)。请在设备关闭时连接和断开天线！
+如果你的设备没有内置天线，可以通过添加线缆接头连接外置天线，产品代码 — [ACSMAUFL](https://mikrotik.com/product/acsmaufl)。请在设备关闭时连接和断开天线！
 
 ![R11e-LR9 module with an arrow at the antenna connector](/img/3d8604c8a69b38c9.webp)
 
 - 将天线线缆连接到模块上的接头：
 
-在户外安装时，请确保设备外壳防水且专为户外使用而设计。该设备的 IP 防护等级为 IP0。
+室外安装时，请确保设备外壳防水，并且专为户外使用而设计。本设备的 IP 防护等级为 IP0。
 *本设备的安装和配置应由具备资质的人员完成。*
 
 ## RouterOS 配置 {#configuration-for-routeros}
@@ -86,19 +82,19 @@ Address：（服务器地址）
 Up port：（通常为 1700）
 Down port：（通常为 1700）
 
-- 单击 OK 保存。
+- 点击 OK 保存。
 **第二步：**
 
-- 在上一个窗口中选择 Device 选项卡。
-- 双击或点击要配置的行。
-- 在下拉菜单中选择之前输入的 network。
-- 单击 Enable 按钮以启用网关。
-- 单击 OK 保存。
+- 在之前的窗口中选择 Device 选项卡。
+- 双击或轻触该行以进行配置。
+- 在下拉菜单中选择之前输入的网络。
+- 点击 Enable 按钮以启用网关。
+- 点击 OK 保存。
 - 配置完成。
 
-## 在其他设备中使用该模块 {#using-the-module-in-other-devices}
+## 在其他设备上使用该模块 {#using-the-module-in-other-devices}
 
-可以将该模块安装在 miniPCIe 转 USB 适配器上，并在任何具有 USB 插槽且已安装 Lora 软件包的设备中使用。
+该模块可安装在 miniPCIe 转 USB 适配器上，并用于任何带 USB 插槽且已安装 Lora 软件包的设备。
 
 **要在其他设备中使用该模块，需要 Semtech 提供的 packet forwarder：** [packet_forwarder](https://github.com/Lora-net/packet_forwarder)
 

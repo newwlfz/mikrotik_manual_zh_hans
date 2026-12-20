@@ -2,11 +2,7 @@
 title: "CSS326-24G-2S+RM"
 slug: /css326-24g-2s-plus-rm
 source: https://manual.mikrotik.com/hardware/css326-24g-2s-plus-rm
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:55:06.597Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CSS326-24G-2S+RM](/img/3118eeab69136873.jpg)
@@ -30,15 +26,15 @@ CSS 是一款配备 24 个千兆以太网端口和两个 SFP+ 端口的交换机
 
 - 从 https://mikrotik.com/download 下载最新版本的 SwitchOS 软件；
 - 将计算机连接到其中一个以太网端口；
-- 将设备接通电源；
+- 将设备连接到电源；
 - 将计算机的 IP 地址设置为 192.168.88.2；
-- 打开 Web 浏览器，默认管理 IP 地址为 192.168.88.1，用户名为 **admin**，无密码（或对于某些型号，请在标签上查看用户和无线密码）；
-- 在 Upgrade 选项卡中通过 Web 浏览器上传文件，升级后设备将重启；
+- 打开 Web 浏览器，默认管理 IP 地址为 192.168.88.1，用户名为 **admin**，无密码（或对于某些型号，请查看贴纸上的用户密码和无线密码）；
+- 在 Upgrade 选项卡中通过 Web 浏览器上传文件，设备将在升级后重启；
 - 设置密码以保护设备安全。
 
 ## 供电 {#powering}
 
-设备可由电源插孔或第一个以太网端口（Passive PoE）供电。
+设备可由电源插孔或第一个以太网端口（被动 PoE）供电。
 
 - 直接输入电源插孔（外径 5.5mm、内径 2mm，母头，正极插针插头）接受 11-30V DC。
 - 第一个以太网端口接受 11-30V DC Passive PoE 输入。

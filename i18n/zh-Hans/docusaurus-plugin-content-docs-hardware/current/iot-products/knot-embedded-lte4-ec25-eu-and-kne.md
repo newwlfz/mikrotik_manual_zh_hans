@@ -2,11 +2,7 @@
 title: "KNOT Embedded LTE4 EC25-EU&KNe"
 slug: /knot-embedded-lte4-ec25-eu-and-kne
 source: https://manual.mikrotik.com/hardware/knot-embedded-lte4-ec25-eu-and-kne
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T18:59:40.157Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/knot-embedded-lte4-ec25-eu-and-kne-1113311d8358f69531fb894713b38b2a.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -21,15 +17,15 @@ KNOT Embedded LTE4 是一款小巧但功能强大的工业 LTE 网关，专为�
 
 ## 快速入门 {#quickstart}
 
-- 按设备上指示的位置将 SIM 卡插入卡槽；
+- 按设备上的指示将 SIM 卡插入卡槽；
 - 将设备连接到随附的电源适配器；
-- 使用以太网线缆将设备连接到计算机；
-- 使用 Web 浏览器通过 **WebFig** 或 **WinBox** 工具（https://mt.lv/winbox）配置设备。**提供多种配置方法以确保可访问性；**
-- 打开 `192.168.188.1` 访问 **WebFig**；对于 **WinBox**，请下载该工具，进入 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，无密码（部分型号请查看贴纸上的用户密码和无线密码）；
+- 使用以太网线将设备连接到计算机；
+- 使用网页浏览器通过 **WebFig** 或 **WinBox** 工具（https://mt.lv/winbox）配置设备。**提供多种配置方法以确保可访问性；**
+- 打开 `192.168.188.1` 即可访问 **WebFig**；对于 **WinBox**，请下载该工具，进入 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，无密码（某些型号请查看贴纸上的用户名和无线密码）；
 - 如果移动网络运营商要求，请输入 PIN 码；
 - 单击“Check for updates”按钮，将 RouterOS 更新到最新版本。必须插入有效的 SIM 卡并具有活动的 Internet 连接；
-- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，然后在“Downloads”部分找到所需的软件包；
-- 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
+- 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单中，然后重启设备；
 - 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
 - 设置路由器密码。
 
@@ -64,9 +60,9 @@ KNOT Embedded LTE4 是一款小巧但功能强大的工业 LTE 网关，专为�
 
 ![KNOT Embedded LTE4 mounted on a DIN rail, angled view](/img/12860d4466370ab0.webp)
 
-- 可使用随附的 K-91 紧固套件将设备安装在背面，或使用 DIN 导轨安装套件安装在侧面。该安装套件适用于标准 35 mm × 7.5 mm DIN 导轨。使用随附的两颗螺钉将安装套件固定到设备上，然后将设备安装到 DIN 导轨上。包装中不包含 DIN 导轨。
-- 或者，可使用设备背面的螺钉孔将设备固定在墙上。安装时应使线缆开口朝下，如图所示。
-*警告！本设备的安装和运行应与人体保持至少 20 cm 的距离。在住宅环境中运行本设备可能导致无线电干扰。*
+- 可使用随附的 K-91 紧固套件将设备安装在背面或侧面，安装到背面或侧面时需配合 DIN 导轨安装套件。该套件适用于标准 35 mm × 7.5 mm DIN 导轨。使用随附的两颗螺钉将支架固定到设备上，然后将设备固定到 DIN 导轨。包装内不包含 DIN 导轨。
+- 也可以使用设备背面的螺孔将设备固定到墙壁上。安装时应使线缆开口朝下，如图所示。
+*警告！本设备安装和运行时，设备与人体之间应保持至少 20 cm 的距离。在住宅环境中运行本设备可能造成无线电干扰。*
 *本设备的安装和配置应由具备资质的人员完成。*
 
 ## 供电 {#powering}
@@ -75,25 +71,25 @@ KNOT Embedded LTE4 是一款小巧但功能强大的工业 LTE 网关，专为�
 - 以太网端口支持 802.3af/at PoE 供电，12-57 V DC。
 最大功耗可达 7 W。
 
-**连接 PoE 适配器：**
+**连接到 PoE 适配器：**
 
-- 将以太网线从设备连接到 PoE 适配器的 **PoE + DATA** 端口。
-- 将以太网线从本地网络（LAN）连接到 PoE 适配器的 **DATA** 端口。
+- 将设备上的以太网线连接到 PoE 适配器的 **PoE + DATA** 端口。
+- 将本地网络（LAN）的以太网线连接到 PoE 适配器的 **DATA** 端口。
 - 将电源线连接到适配器，然后插入电源插座。
 
 ## 天线连接 {#antenna-connections}
 
-| **端口** | **功能** | **在连接中的作用** | **备注** |
+| **端口** | **功能** | **在连接中的作用** | **说明** |
 | --- | --- | --- | --- |
-| **MAIN** | 主蜂窝发射和接收天线 | 所有数据发送和接收都必须使用 | 必须连接，调制解调器才能运行 |
-| **DIV (Diversity)** | 辅助蜂窝仅接收天线 | 从不同的空间路径接收信号，从而提高信号质量和可靠性 | 可选，但在信号较弱或移动环境中建议使用 |
-| **GNSS** | GNSS（GPS）接收天线 | 启用卫星定位（GPS/GNSS）功能 | 仅在使用 GNSS/定位服务时需要 |
+| **MAIN** | 主要蜂窝发射和接收天线 | 所有数据传输和接收均需要使用 | 必须连接，调制解调器才能工作 |
+| **DIV (Diversity)** | 辅助蜂窝仅接收天线 | 通过从不同空间路径接收信号，提高信号质量和可靠性 | 可选，但在信号较弱或移动环境中建议使用 |
+| **GNSS** | GNSS（GPS）接收天线 | 启用卫星定位（GPS/GNSS）功能 | 仅在使用 GNSS/位置服务时需要 |
 
 ### 协同工作方式 {#how-they-work-together}
 
 **MAIN** 天线负责发射（TX）和接收（RX），是运行所必需的。**DIV** 天线提供接收分集，使调制解调器能够从两路接收信号中选择更优的一路，从而提高稳定性和潜在吞吐量。
 
-该配置构成设备用于蜂窝连接的 2×2 MIMO 实现。
+该配置构成设备的蜂窝连接 2×2 MIMO 实现。
 
 **GNSS** 天线独立于蜂窝网络运行，仅用于卫星定位。
 
@@ -101,10 +97,10 @@ KNOT Embedded LTE4 是一款小巧但功能强大的工业 LTE 网关，专为�
 
 - 如果仅使用一根蜂窝天线，必须将其连接到 **MAIN** 端口。
 - 在信号较弱的环境中，强烈建议增加一根 **DIV** 天线。
-- 为获得最佳性能，应将 MAIN 和 DIV 天线保持一定的物理间距或采用不同的朝向。
-- 安装 **GNSS** 天线时应确保天空视野开阔，以便精确定位。
+- 为获得最佳性能，请将 MAIN 和 DIV 天线保持一定的物理间距或采用不同的朝向。
+- 安装 **GNSS** 天线时，应确保天空视野无遮挡，以便精确定位。
 
-### 扩展槽和端口 {#extension-slots--ports}
+### 扩展插槽和端口 {#extension-slots--ports}
 
 | Port | Type | Function |
 | --- | --- | --- |
@@ -122,20 +118,20 @@ KNOT Embedded LTE4 是一款小巧但功能强大的工业 LTE 网关，专为�
 
 ## GNSS configuration
 
-更多详细信息请参阅此处的指南。
+更多详情请参阅此处的指南。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
 ### 复位按钮 {#reset-button}
 
-- 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
-- 继续按住 5 秒，LED 变为常亮，此时松开以启用 CAP 模式。设备现在将查找 CAPsMAN 服务器（共 10 秒）。
-- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。
-无论使用上述哪种选项，如果在设备通电之前按下按钮，系统将加载备份 RouterBOOT 引导程序。适用于 RouterBOOT 调试和恢复。
+- 启动时按住该按钮，直到 LED 灯开始闪烁，松开按钮即可重置 RouterOS 配置（共 5 秒）。
+- 继续按住 5 秒，LED 变为常亮，此时松开以启用 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。
+- 或继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。
+无论使用上述哪种方式，如果在设备通电之前按下该按钮，系统将加载备份 RouterBOOT 引导程序。适用于 RouterBOOT 调试和恢复。
 
 ## GPIO pinout
 
-GPIO 引脚位于机壳下方的板上，如下图所示：
+GPIO 引脚位于外壳下方的板卡上，如图所示：
 
 ![KNOT Embedded LTE4 GPIO header on the board with pins 2, 4 and 6 marked, enlarged in a circle](/img/a157bbe312aa3131.webp)
 
@@ -145,11 +141,11 @@ GPIO 引脚位于机壳下方的板上，如下图所示：
 
 **note:** *模拟输入电压为 0-24 V。理论分辨率为 1.5 mV（14 位 ADC）。模拟输入阻抗约为 72K Ohm。*
 
-#### 连接的继电器（pin4） {#connected-relays-pin4}
+#### 已连接的继电器（pin4） {#connected-relays-pin4}
 
 ![Wiring diagram of the open drain output on pin4 switching a relay from a DC source](/img/1699bba96b105716.webp)
 
-**note:** 数字输出开漏晶体管的最大功耗为 0.48 W。建议在持续运行期间不要超过 24V 或 0.5A。漏源极绝对最大电压为 30V，最大电流为 2.8A。*
+**注意：** 数字输出开漏晶体管的最大功耗为 0.48 W。建议在连续工作期间不要超过 24V 或 0.5A。漏源绝对最大电压为 30V，最大电流为 2.8A。*
 
 ![Safe operating area graph of drain current against drain-source voltage for 1 ms to DC pulses at 25 C](/img/4c01507e5fd17337.webp)
 
@@ -157,7 +153,7 @@ GPIO 引脚位于机壳下方的板上，如下图所示：
 
 ![Wiring diagram of the tamper switch connected to digital input pin6 and GND](/img/07b8e8f51cc022fc.webp)
 
-**note:** *数字输入电压最大为 0-24 V。*
+**注意：** *数字输入电压最大为 0-24 V。*
 
 防拆开关：输入引脚配有内部上拉电阻。要使引脚接收到逻辑“0”，电压应在 0-1.2 V 之间；
 

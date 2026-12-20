@@ -2,11 +2,7 @@
 title: "SXT kit-series"
 slug: /sxt-kit-series
 source: https://manual.mikrotik.com/hardware/sxt-kit-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![SXT kit-series](/img/7b4d436fcd14582c.webp)
@@ -72,7 +68,7 @@ SXT 设计用于安装在杆上，包装内含安装支架和钢制卡箍。
 
 ## 接地 {#grounding}
 
- 安装基础设施（塔架和桅杆）以及路由器本身必须正确接地。设备在机壳门后设有接地线固定螺钉。将接地线连接到接地螺钉，然后将接地线另一端连接到已接地的桅杆。这可大幅降低 ESD 和雷击损坏的风险。
+ 安装基础设施（塔和桅杆）以及路由器本身必须正确接地。设备在机箱门后设有接地线固定螺丝。将接地线连接到接地螺丝，然后将接地线的另一端连接到已接地的桅杆。这样可以大幅降低 ESD 和雷击损坏的风险。
 
 ## 供电 {#powering}
 
@@ -134,7 +130,7 @@ Nano SIM 卡厚度不同，不建议配合转接器使用。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）；
 - 继续按住 5 秒，LED 变为常亮，此时松开以开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）；
@@ -204,9 +200,9 @@ Cet appareil numérique de la classe [A] est conforme à la norme NMB-003 du Can
 
 CAN ICES-003 (A) / NMB-003 (A)
 
-**重要：射频辐射暴露。**
-本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间的距离应至少为 45 cm。
-本设备符合 IC 针对非受控环境规定的辐射暴露限值。本设备必须安装并使用，且辐射体与身体任何部位之间的距离应至少为 45 cm。
+**重要提示：射频辐射暴露。**
+本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与您身体任何部位之间的最小距离应保持 45 cm。
+Cet equipement est conforme aux limites d'exposition au rayonnement IC definies pour un environnement non controle. Cet equipement doit etre installe et utilise a une distance minimale de 45 cm entre le radiateur et toute partie de votre corps.
 
 ## UKCA marking
 

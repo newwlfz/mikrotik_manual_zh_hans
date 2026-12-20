@@ -2,11 +2,7 @@
 title: "wAP kit-series"
 slug: /wap-kit-series
 source: https://manual.mikrotik.com/hardware/wap-kit-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 :::info[本文涵盖]
@@ -93,7 +89,7 @@ DC 插孔（外径 5.5 mm、内径 2 mm，母头，插针正极）支持 9-30 V 
 
 ![RBFTC11 pole mounting diagram with numbered steps 1 to 6 for bracket, clamps and lid](/img/b21639053eb61552.webp)
 
-** 建议使用电工胶带增加材料之间的摩擦力。*
+** 建议使用电工胶带增加材料之间的摩擦力。
 
 - 将塑料扎带穿过孔洞，固定到钢制支架上。
 - 将支架安装到设备上。
@@ -152,7 +148,7 @@ DC 插孔（外径 5.5 mm、内径 2 mm，母头，插针正极）支持 9-30 V 
 - 1 个 10/100 以太网端口，支持自动交叉/直通线缆校正（Auto MDI/X）。直通线或交叉线均可用于连接其他网络设备。以太网端口接受来自无源 PoE 注入器的 9-30 VDC 供电。
 - miniPCIe 插槽和 SIM 插槽（不能分开使用），用于 3G/4G/LTE 调制解调器（部分套件包含）。
 
-## MiniPCIe 插槽用法 {#minipcie-slot-usage}
+## MiniPCIe 插槽使用 {#minipcie-slot-usage}
 
 设备配备 miniPCIe 插槽（也提供预装调制解调器的套件），用于 3G/4G/LTE 调制解调器。SIM 插槽用于配合 miniPCIe 调制解调器使用。SIM 插槽不能单独使用。
 安装 miniPCIe 模块时，拧下电源插孔下方的两颗螺钉，并滑出 wAP PCB 板。插入 miniPCIe 调制解调器，并用已就位的两颗 Philips 螺钉固定。
@@ -161,7 +157,7 @@ DC 插孔（外径 5.5 mm、内径 2 mm，母头，插针正极）支持 9-30 V 
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -170,8 +166,8 @@ DC 插孔（外径 5.5 mm、内径 2 mm，母头，插针正极）支持 9-30 V 
 
 ## 配置 {#configuration}
 
-选择“检查更新”按钮并将 RouterOS 软件更新至最新版本，以确保最佳性能和稳定性。RouterOS 除本文档所述内容外，还包含许多配置选项。建议访问 RouterOS 文档页面以熟悉各项功能：https://mt.lv/help。如果无法建立 IP 连接，可以使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接设备的 MAC 地址（默认情况下，来自互联网端口的所有访问均被阻止）。
-可以从网络启动设备，以便在恢复时重新安装 RouterOS。此操作可通过第一个以太网端口完成。具体方法请参阅上文。
+应单击“Check for updates”按钮，并将 RouterOS 软件更新到最新版本，以确保最佳性能和稳定性。除本文档所述内容外，RouterOS 还包含许多配置选项。建议访问 RouterOS 文档页面以熟悉各种可用功能：https://mt.lv/help 如果 IP 连接不可用，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接设备的 MAC 地址（默认情况下，来自互联网端口的所有访问均被阻止）。
+可以从网络引导设备，以便在恢复时重新安装 RouterOS。该操作可通过第一个以太网端口完成。具体操作方法请参见上文。
 
 ## 操作系统支持 {#operating-system-support}
 
@@ -210,7 +206,7 @@ FCC 警告：未经合规责任方明确批准的任何更改或修改，均可�
 | wAP LTE kit | TV7WAPR2ND | TV7R11ELTE |
 | wAP 4G kit | TV7WAPR2ND | TV7R11E4G |
 
-*使用 CBRS 频段时，最终主机设备的 CBSD 类别将取决于所用的功率设置和天线增益。*
+*使用 CBRS 频段时，最终主机设备的 CBSD Category 取决于所用的功率设置和天线增益。*
 
 ## Innovation, Science and Economic Development Canada
 

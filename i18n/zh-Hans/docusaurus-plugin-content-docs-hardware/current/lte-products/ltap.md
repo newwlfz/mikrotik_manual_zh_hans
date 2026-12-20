@@ -2,11 +2,7 @@
 title: "LtAP"
 slug: /ltap
 source: https://manual.mikrotik.com/hardware/ltap
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ## [LtAP](https://mikrotik.com/product/ltap) (RBLtAP-2HnD)
@@ -206,7 +202,7 @@ LtAP 是一款无线接入点，配备三个 SIM 卡槽，用于蜂窝数据调�
 本设备符合 FCC RF 针对非受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间应保持至少 30 cm 的距离。
 该封闭式设备符合 FCC 规则和法规 47CFR 第 15 C 段的规定。运行须满足以下两个条件：（1）本设备不得造成有害干扰；（2）本设备必须接受任何接收到的干扰，包括可能导致非预期操作的干扰。
 
-*使用 CBRS 频段时，最终 Host 设备的 CBSD 类别将取决于所使用的功率设置和天线增益。*
+*使用 CBRS 频段时，最终主机设备的 CBSD Category 取决于所用的功率设置和天线增益。*
 
 ## Innovation, Science and Economic Development Canada
 

@@ -2,11 +2,7 @@
 title: "FTC21"
 slug: /ftc21
 source: https://manual.mikrotik.com/hardware/ftc21
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ftc21-dc1c278aa668074cb0e4860f0b811b57.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -140,7 +136,7 @@ FTC21 内置备份 SwOS Lite 固件，可在标准固件损坏或升级失败时
 
 ## 配件 {#accessories}
 
-包装内包含以下配件：
+该包装包含以下配件：
 
 - K-81 紧固件套件；
 - 千兆 PoE 注入器；

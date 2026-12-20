@@ -2,11 +2,7 @@
 title: "mANTBox ax 15s"
 slug: /mantbox-ax-15s
 source: https://manual.mikrotik.com/hardware/mantbox-ax-15s
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![mANTBox ax 15s](/img/17a344f4f237e22e.jpg)
@@ -31,16 +27,16 @@ translation_source: "llm"
 
 ## 快速入门 {#quickstart}
 
-- 打开机盖；
-- 使用以太网线将设备连接到随附的 PoE 注入器的 Data+Power 端；
-- 将 PoE 注入器的数据端连接到计算机；
+- 打开外壳；
+- 用网线将设备连接到随附 PoE 注入器的 data+power 端；
+- 将 PoE 注入器的 data 端连接到计算机；
 - 将电源适配器连接到 PoE 注入器；
-- 使用网页浏览器通过 **WebFig** 或 **WinBox** 工具配置设备，地址为 https://mt.lv/WinBox；**提供多种配置方式，以确保可正常访问；**
-- 打开 http://192.168.88.1 即可访问 **WebFig**；如需使用 **WinBox**，请下载该工具，进入 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，密码为空（部分型号请查看贴纸上的用户名密码和无线密码）；
-- 单击“Check for updates”按钮，将 RouterOS 更新到最新版本。必须插入有效的 SIM 卡并保持 Internet 连接正常；
+- 通过 **WebFig** 在 Web 浏览器中或使用 **WinBox** 工具（https://mt.lv/WinBox）配置设备；**提供多种配置方式以确保可访问性；**
+- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，转到 **Neighbors** 选项卡并点击 MAC 地址。用户名为“**admin**”，密码为空（某些型号的用户名和无线密码请查看贴纸）；
+- 点击“Check for updates”按钮并将 RouterOS 更新到最新版本。必须插入有效的 SIM 卡并具有可用的 Internet 连接；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
-- 将 RouterOS 软件升级到最新版本，即可确保获得最佳性能、稳定性以及安全更新；
+- 将 RouterOS 软件升级到最新版本，即可确保获得最佳性能、稳定性和安全更新；
 - 设置路由器密码。
 
 ## 供电 {#powering}
@@ -53,7 +49,7 @@ translation_source: "llm"
 
 ## 安装 {#mounting}
 
-mANTbox 12s 和 15s 配有 QuickMount 适配器，可使用随附的螺钉将其安装到墙上，也可使用随附的金属安装环将其安装到杆上。QuickMount 支持对设备进行水平和垂直调节。
+mANTbox 12s 和 15s 随附 QuickMount 适配器，可使用随附的螺丝将其固定在墙上，或使用随附的金属安装环将其固定在立杆上。QuickMount 支持对设备进行水平和垂直调节。
 
 - 将快装支架安装到设备背面。
 - ![quickMOUNT PRO 支架](/img/6d8362fa9f81276e.webp)
@@ -67,7 +63,7 @@ mANTbox 12s 和 15s 配有 QuickMount 适配器，可使用随附的螺钉将其
 建议使用 Cat6 屏蔽线缆。
 警告！安装和操作本设备时，设备与人体之间应保持至少 25 cm 的距离。在住宅环境中操作本设备可能造成无线电干扰。
 
-避免将松散的以太网线缆连接到以太网端口，应将线缆固定在墙壁或杆上，以免线缆的重量拉扯端口。建议在距离设备 2m 以内固定以太网线缆，以确保线缆不会因自身重量损坏端口，也不会脱落。可打开盖板将接地线连接到设备，盖板内提供了接地螺钉。
+请勿将松动的以太网线缆连接到以太网端口，应将线缆固定在墙壁或立杆上，以免线缆重量拉扯端口。建议在距设备 2m 以内固定以太网线缆。这样可以确保线缆不会因自身重量损坏端口，也不会脱落。可以通过打开盖子将接地线连接到设备，盖子内设有接地螺钉。
 
 ## 接地 {#grounding}
 
@@ -75,11 +71,11 @@ mANTbox 12s 和 15s 配有 QuickMount 适配器，可使用随附的螺钉将其
 
 ![Wing nut at the grounding screw behind the case door, with the ground symbol](/img/9d368495fcc09e4b.webp)
 
-设备包含一个接地连接（标记为 ⏚）。
+设备包含接地连接（标记为 ⏚）。
 
-## 打开盖板 {#opening-cover}
+## 打开盖子 {#opening-cover}
 
-打开盖板时，请用手逆时针拧松固定螺钉并抬起盖板。
+打开盖子时，请手动逆时针旋转松不脱螺钉并将其提起。
 
 ![Drawing of the antenna cover with the captive screw](/img/c9aa40a174a2b89d.webp)
 
@@ -107,7 +103,7 @@ mANTbox 12s 和 15s 配有 QuickMount 适配器，可使用随附的螺钉将其
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮具有以下功能：
+reset 按钮具有以下功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。

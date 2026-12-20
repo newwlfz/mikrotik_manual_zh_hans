@@ -2,11 +2,7 @@
 title: "wAP ac kit-series"
 slug: /wap-ac-kit-series
 source: https://manual.mikrotik.com/hardware/wap-ac-kit-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 :::info[本文涵盖]
@@ -86,7 +82,7 @@ translation_source: "llm"
 
 ![RBFTC11 pole mounting diagram with numbered steps 1 to 6 for bracket, clamps and lid](/img/b21639053eb61552.webp)
 
-** 建议使用电工胶带增加材料之间的摩擦力。*
+** 建议使用电工胶带增加材料之间的摩擦力。
 
 - 将塑料扎带穿过孔安装到钢制支架上。
 - 将支架安装到设备上。
@@ -144,7 +140,7 @@ translation_source: "llm"
 - 两个千兆以太网端口，支持自动纠正交叉/直通线缆（Auto MDI/X）。可使用直通线或交叉线连接其他网络设备。
 - miniPCIe 插槽和 SIM 插槽（不能单独使用），用于配合调制解调器使用。
 
-## MiniPCIe 插槽用法 {#minipcie-slot-usage}
+## MiniPCIe 插槽使用 {#minipcie-slot-usage}
 
 设备配备 miniPCIe 插槽，出厂预装 LTE6、LTE 或 4G 卡。提供 SIM 插槽，用于配合 miniPCIe 调制解调器使用。SIM 插槽不能单独使用。此外，可安装自选的外部天线；应由合格人员操作，处理电气设备时遵循安全预防措施，拆包和操作电气组件时使用腕部接地带，以避免静电放电（ESD）损坏。
 安装外部天线：
@@ -173,7 +169,7 @@ Nano SIM 卡的厚度不同，不建议配合适配器使用。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。

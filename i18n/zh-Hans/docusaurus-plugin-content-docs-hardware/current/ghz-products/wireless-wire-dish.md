@@ -2,11 +2,7 @@
 title: "Wireless Wire Dish"
 slug: /wireless-wire-dish
 source: https://manual.mikrotik.com/hardware/wireless-wire-dish
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:30:54.211Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/wireless-wire-dish-0b7f9054624012522cbc79e78af307a1.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -19,17 +15,17 @@ Wireless Wire Dish 是由两台 LHG 60G 设备组成的套装，工作于 60 GHz
 
 ## 安全警告 {#safety-warnings}
 
-- 在对任何设备进行操作前，应了解电气电路相关危险，并熟悉防止事故的标准做法。
-- 本产品的最终处置应遵守所有适用的国家法律法规。
-- 设备安装必须符合当地和国家的电气规范。
-- 本设备设计用于机架安装。开始安装前，请仔细阅读安装说明。未使用正确的硬件或未遵循正确的操作步骤，可能导致人员危险并损坏系统。
-- 本产品仅供室内安装。请使本产品远离水、火、潮湿或高温环境。
-- 仅使用制造商批准的电源和附件；这些电源和附件可在本产品的原包装中找到。
-- 将系统连接到电源前，请阅读安装说明。
-- 无法保证因设备使用不当而不会发生事故或损坏。请谨慎使用本产品，操作风险由您自行承担！
-- 如果设备发生故障，请断开其电源。最快的方法是从电源插座拔出电源插头。
-- 客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择 (DFS) 要求。所有 MikroTik 无线电设备必须由专业人员安装。
-- 本设备为 A 类设备。在家庭环境中，本产品可能产生无线电干扰，此时用户可能需要采取适当的措施。
+- 在对任何设备进行操作之前，请了解电路相关的危险，并熟悉防止事故的标准操作规范。
+- 本产品的最终处置应依照所有国家法律法规进行。
+- 设备的安装必须符合当地和国家的电气规范。
+- 本设备设计用于安装在机架中。开始安装前，请仔细阅读安装说明。未使用正确的硬件或未遵循正确的操作步骤，可能导致人员危险和系统损坏。
+- 本产品设计用于室内安装。请使本产品远离水、火、潮湿或高温环境。
+- 仅使用制造商批准且随本产品原包装提供的电源和附件。
+- 在将系统连接到电源之前，请阅读安装说明。
+- 无法保证因不当使用本设备而不会发生事故或损坏。请谨慎使用本产品，操作风险自负！
+- 设备发生故障时，请断开其电源。最快的方法是从电源插座中拔出电源插头。
+- 客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。
+- 本设备为 A 类设备。在居住环境中，本产品可能产生无线电干扰，此时用户可能需要采取适当的措施。
 
 **射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备安装和操作时，与人体、职业用户或公众的距离不得小于 51 厘米。
 
@@ -230,9 +226,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-## 乌克兰国家通信和信息 {#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
-
-化监管委员会
+## 乌克兰国家通信与信息化监管委员会{#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
 制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 

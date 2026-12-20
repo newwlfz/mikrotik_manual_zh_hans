@@ -2,11 +2,7 @@
 title: "TG-BT5-OUT"
 slug: /tg-bt5-out
 source: https://manual.mikrotik.com/hardware/tg-bt5-out
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:58:53.778Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/tg-bt5-out-f8723a4bad0b47c3a7e7d2a6701c48df.pdf" target="_blank" rel="noopener">PDF 文件</a>。

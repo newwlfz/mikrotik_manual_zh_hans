@@ -2,11 +2,7 @@
 title: "L23UGSR-5HaxD2HaxD"
 slug: /l23ugsr-5haxd2haxd
 source: https://manual.mikrotik.com/hardware/l23ugsr-5haxd2haxd
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![L23UGSR-5HaxD2HaxD](/img/f76c8433138ca7f1.jpg)
@@ -59,7 +55,7 @@ translation_source: "llm"
 - 以太网端口支持被动 PoE 18-28 V DC ⎓。
 最大负载下的功耗可达 25 W。
 
-## 连接到 PoE 适配器 {#connecting-to-a-poe-adapter}
+## 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
 - 使用以太网线缆将设备连接到随附的 PoE 注入器的数据+供电端；
 - 将 PoE 注入器的数据端连接到计算机；
@@ -117,12 +113,12 @@ translation_source: "llm"
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
-- 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
-- 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
-- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。
-无论采用上述哪个选项，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载器。适用于 RouterBOOT 调试和恢复。
+- 在启动过程中按住此按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
+- 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（共 10 秒）。
+- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开按钮，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。
+无论使用上述哪种方式，只要在为设备通电之前按下该按钮，系统都将加载备份 RouterBOOT 加载程序。适用于 RouterBOOT 调试和恢复。
 
 ## 配件 {#accessories}
 

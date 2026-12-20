@@ -2,11 +2,7 @@
 title: "wAP R ac"
 slug: /wap-r-ac
 source: https://manual.mikrotik.com/hardware/wap-r-ac
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![wAP R ac](/img/ba0590deb856bc57.webp)
@@ -50,7 +46,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。建议从此�
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。

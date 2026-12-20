@@ -2,11 +2,7 @@
 title: "RB1100-series"
 slug: /rb1100-series
 source: https://manual.mikrotik.com/hardware/rb1100-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/rb1100-series-95b337d8967f96ee048bb44c67fe375b.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -51,7 +47,7 @@ RB1100 是一款可机架安装的以太网路由器，配备 13 个千兆以太
 
 ## 配置 {#configuration}
 
-RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先查阅 [RouterOS 文档](https://mt.lv/help)，以熟悉相关功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。为便于恢复，可以从网络启动设备，请参阅 [Reset 按钮](./hardware/rb1100-series/#reset-button)。
+RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先参阅 [RouterOS 文档](https://mt.lv/help)，以熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻断）。如需恢复，可从网络引导设备，详情请参阅[复位按钮](./hardware/rb1100-series/#reset-button)。
 
 ## 启动过程 {#booting-process}
 
@@ -75,14 +71,14 @@ RouterOS 除了本文档所述内容外，还包含许多配置选项。建议�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮具有以下功能：
+reset 按钮具有以下功能：
 
 - 在启动过程中按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器。
 
 bypass 开关允许将端口 11 和 12 绑定为旁路模式，这意味着如果设备断电，这些端口将连接在一起，从而允许数据从一个端口传输到另一个端口，就像设备不存在一样。
 
-无论使用上述哪个选项，如果在设备通电之前按下按钮，系统将加载备份 RouterBOOT 加载程序。这对于 RouterBOOT 调试和恢复很有用。
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## 规格 {#specifications}
 

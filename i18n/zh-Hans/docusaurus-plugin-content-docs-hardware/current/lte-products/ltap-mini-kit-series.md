@@ -2,11 +2,7 @@
 title: "LtAP mini kit-series"
 slug: /ltap-mini-kit-series
 source: https://manual.mikrotik.com/hardware/ltap-mini-kit-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:57:25.311Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 :::info[本文涵盖]
@@ -31,7 +27,7 @@ LtAP mini LTE kit 是一款配备两个 SIM 卡槽的无线接入点。LtAP mini
 - 如果设备故障，请断开其电源。最快的方法是拔下电源插座上的电源插头。
 - 客户有责任遵守当地国家的法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装。
 
-- 该设备未经 UL 的室外使用测试。
+- 该设备未经 UL 室外使用测试。
 
 **射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
@@ -57,11 +53,11 @@ LtAP mini LTE kit 是一款配备两个 SIM 卡槽的无线接入点。LtAP mini
 
 ![LtAP mini kit black case with mounting ear and connectors on the side](/img/ef26d7a069bd38f5.jpg)
 
-- 可使用设备侧面提供的螺孔将设备安装到墙上。设备的安装方式应使线缆开口朝下，如图所示。
-- 端口由一个小门保护，该门用一颗螺钉固定。请使用 Philips PH2 螺丝刀打开小门以接触端口。
-- 小门上为所有可用端口预留了开口，但仅需敲开要使用的开口。本设备可在室内和室外使用。本设备的防护等级为 IP54。
-- 设备外壳上设有可钻孔的位置，用于安装外接 LTE 和 GPS 天线。使用钻头钻出适合所用天线线缆的孔。
-或者，可以购买 “DINrail Pro” 安装支架，其设计适用于标准 35 mm x 7.5 mm DIN 导轨。https://mikrotik.com/product/dinrail_pro
+- 可使用设备两侧提供的螺丝孔将设备固定在墙上。安装时应使线缆开口朝下，如下图所示。
+- 端口由一个小门保护，该门通过一颗螺丝固定。请使用 Philips PH2 螺丝刀打开小门以接触端口。
+- 该门为所有可用端口预留了可拆卸的开口，但只需拆开你将使用的开口。该设备可在室内和室外使用。该设备的 IP 防护等级为 IP54。
+- 设备外壳上预留了可钻孔的位置，用于安装外部 LTE 和 GPS 天线。请使用钻头钻出与所用天线线缆相适配的孔。
+此外，还可以选购 “DINrail Pro” 安装支架，其适用于标准 35 mm x 7.5 mm DIN 导轨。https://mikrotik.com/product/dinrail_pro
 
 户外安装时，确保所有线缆开口均朝下。使用 PoE 注入器和正确接地。建议使用 Cat6 线缆。
 *警告！本设备的安装和运行应确保设备与人体之间至少保持 20 cm 的距离。在住宅环境中运行本设备可能造成无线电干扰。*
@@ -93,10 +89,10 @@ LtAP mini LTE kit 是一款配备两个 SIM 卡槽的无线接入点。LtAP mini
 
 ## 配置 {#configuration}
 
-RouterOS 除本文档所述内容外，还包含许多配置选项。建议从此处开始了解各种可能性：https://mt.lv/help 如果无法使用 IP 连接，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接设备的 MAC 地址（默认情况下，来自互联网端口的所有访问均被阻止）。
-为便于恢复，可以从网络引导设备，请参阅章节 。
+RouterOS 除本文档所述内容外，还包含许多配置选项。建议从此处开始了解可用功能：https://mt.lv/help 如果无法使用 IP 连接，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，从互联网端口的所有访问均被阻止）。
+出于恢复目的，可以从网络启动设备，请参阅章节。
 
-## miniPCIe 插槽的使用 {#minipcie-slot-usage}
+## miniPCIe 插槽使用 {#minipcie-slot-usage}
 
 该设备配备一个 miniPCIe 插槽和出厂预装的 LTE 调制解调器。提供两个 SIM 卡槽，用于与 miniPCIe 调制解调器配合使用。SIM 卡槽不可单独使用。
 
@@ -133,7 +129,7 @@ https://mikrotik.com/product/acsmaufl
 
 配置信息：[GPS 基础示例](./docs/mobile-networking/gps/#basic-examples)。
 
-GPS 使用有源天线，仅在断电时连接。
+GPS 使用有源天线，仅可在断电时连接。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
@@ -144,19 +140,19 @@ GPS 使用有源天线，仅在断电时连接。
 - 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（总计 15 秒）。
 无论使用上述哪种方式，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 引导程序。适用于 RouterBOOT 调试和恢复。
 
-### 模式按钮 {#mode-button}
+### Mode 按钮 {#mode-button}
 
-模式按钮的动作可通过 RouterOS 软件进行配置，以执行任何用户提供的 RouterOS 脚本。也可以禁用此按钮。模式按钮可在 RouterOS 菜单 `/system routerboard mode-button` 中配置
+可通过 RouterOS 软件配置 Mode 按钮的操作，以执行用户提供的任意 RouterOS 脚本。也可禁用该按钮。Mode 按钮可在 RouterOS 菜单 /system routerboard mode-button 中配置
 
 ## 配件 {#accessories}
 
 包装包含随设备附带的以下配件：
 
 - DC ⎓ 开关电源 24 V，1.2 A，28.8 W，86.8 %，VI，线缆：220 cm RA DC。
-- DC ⎓ 插头 RA 5.5x2.1x10.5 转 2*24 AWG 条纹镀锡 8 mm 线缆，长度 0.35 m。
-- 带屏蔽以太网线缆/接头的 PoE 注入器（RBPoE）。
+- DC ⎓ 插头 RA 5.5x2.1x10.5 转 2*24 AWG 镀锡 8 mm 剥线端，长度 0.35 m。
+- 带屏蔽以太网线缆/连接器的 PoE 注入器（RBPoE）。
 - DC ⎓ 24 V 1.2 A 电源适配器。
-- K-55 VMS 安装套件。
+- 安装套件 K-55 VMS。
 - 弹性导热垫，25x40x3.5 mm。
 
 ## 规格 {#specifications}

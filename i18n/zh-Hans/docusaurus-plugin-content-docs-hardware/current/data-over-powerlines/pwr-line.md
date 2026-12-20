@@ -2,11 +2,7 @@
 title: "PWR-LINE"
 slug: /pwr-line
 source: https://manual.mikrotik.com/hardware/pwr-line
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/pwr-line-26e90d94e90ff534db30648ef364a446.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -78,11 +74,11 @@ PWR-LINE 适配器没有独立的操作系统，也无需配置。它在主机�
 
 ## Federal Communication Commission Interference Statement
 
-本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅环境中的安装提供合理的有害干扰防护。
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来确定），建议用户尝试采取以下措施之一来消除干扰：
+本设备会产生、使用并可能辐射射频能量，如果未按说明安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和开启设备来判断），建议用户尝试采取以下措施之一来纠正干扰：
 
 - 调整接收天线的方向或位置。
 - 增大设备与接收器之间的间距。
@@ -122,7 +118,7 @@ PWR-LINE 适配器没有独立的操作系统，也无需配置。它在主机�
 - 本设备或装置可能不会造成有害干扰，并且。
 - 本设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
 
-制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+制造商：MikroTikls SIA，Brivibas gatve 214i，Riga，LV-1039，Latvia。
 
 原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
@@ -130,7 +126,6 @@ PWR-LINE 适配器没有独立的操作系统，也无需配置。它在主机�
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
-制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
 欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products

@@ -2,11 +2,7 @@
 title: "QRT 5 ac"
 slug: /qrt-5-ac
 source: https://manual.mikrotik.com/hardware/qrt-5-ac
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:21:49.328Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ## 安全警告 {#safety-warnings}
@@ -39,7 +35,7 @@ translation_source: "llm"
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-千兆以太网端口，以太网端口支持无源 PoE。
+千兆以太网端口，以太网端口支持被动 PoE。
 
 5 GHz 无线，支持的协议 802.11a/n/ac，天线增益 24（dBi）。
 
@@ -51,7 +47,7 @@ translation_source: "llm"
 
 ## [QRT 5 ac](https://mikrotik.com/product/RB911G-5HPacD-QRT) (RB911G-5HPacD-QRT)
 
-- 将锁扣从设备上向下拉出。
+- 将锁扣从设备向下拉出。
 - 抬起锁扣，但不要将其完全拆下。
 
 ![QRT 2 latch pulled out and lifted, arrows pointing upwards](/img/bfaed7cbeee8d4a5.webp)
@@ -64,19 +60,19 @@ RouterOS 允许用户按需配置每个 LED 的活动。可以将 LED 配置为�
 ![QRT 2 LED panel with numbered LEDs 1 to 4 labeled PWR, ETH, USR and signal strength](/img/3b568ebffbd94538.webp)
 
 - 蓝色常亮 – 设备已通电。
-- 绿色常亮 – 已连接的以太网端口。
-- 绿色常亮 – 用户自定义 LED。
-- 绿色常亮 – 五个绿色 LED 的集合，显示信号强度。
+- 绿色常亮 – 以太网端口已连接。
+- 绿色常亮 – 用户定义的 LED。
+- 绿色常亮 – 五个绿色 LED 组成的一组，显示信号强度。
 
 ## 安装 {#mounting}
 
-该设备设计用于户外，可安装在桅杆上，所有所需线缆均通过设备锁扣接入。
+该设备设计用于户外，安装在桅杆上，所有所需线缆均通过设备锁扣接入。
 
 *该设备的安装和配置应由具备资质的人员完成。*
 
-在桅杆上安装时，请确保线缆引出端朝下。
-本设备的 IP 防护等级为 IP54。建议使用 Cat5/6 屏蔽线缆。
-警告！安装和操作本设备时，设备与人体之间应保持至少 30 cm 的距离。在住宅环境中操作本设备可能产生无线电干扰。QRT 包装箱内含多个需要组装的部件。请按以下步骤操作：
+安装在桅杆上时，请确保线缆馈线朝向下方。
+该设备的 IP 防护等级为 IP54。建议使用 Cat5/6 屏蔽网线。
+警告！该设备的安装和操作应确保设备与人体之间保持至少 30 cm 的距离。在住宅环境中操作该设备可能产生无线电干扰。QRT 包装箱内有多个需要组装的部件。请按以下步骤操作：
 
 ![QRT 2 mounting parts: swivel adjuster B and bracket A with four screws](/img/f2a401efc69d5463.webp)
 
@@ -85,22 +81,22 @@ RouterOS 允许用户按需配置每个 LED 的活动。可以将 LED 配置为�
 
 ![QRT 2 bracket on a pole with U-bolts C, nuts and washers, and part D](/img/566b4a72f051a36b.webp)
 
-- 使用安装支架（E），将其安装到天线背面。每个内置螺栓依次安装一个橡胶圈、一个垫圈和一个螺母。
-![QRT 2 背面，带有安装支架 E 和正在安装的旋转调节器](/img/2b7396442b92f286.webp)
-- 将旋转调节器安装到安装支架上。在位置（F）使用长螺栓。将平垫圈和弹簧垫圈各一个套到较短的螺钉上，然后将其装入位置（G）。现在需要调节天线，因此不要拧得过紧。
-![立杆上的 QRT 2 旋转调节器 F，位置 G 处的螺钉和螺母](/img/a6a3b8817862ac1b.webp)
-- 根据软件中的无线信号调节好天线水平度和角度后，拧紧所有螺母。记录角度值以备后续参考。
-风载荷：16 kg @ 40m/s，9 kg @ 30 m/s；
+- 将安装支架（E）放到天线背面。每颗内置螺栓按以下顺序安装一个橡胶圈、一个垫圈和一个螺母。
+![QRT 2 背面，正在安装支架 E 和旋转调节器](/img/2b7396442b92f286.webp)
+- 将旋转调节器固定到安装支架上。在位置（F）处使用长螺栓。在较短的螺钉上各装一个平垫圈和一个弹簧垫圈，然后将其放入位置（G）。不要拧得过紧，因为此时需要调整天线。
+![QRT 2 旋转调节器 F 位于杆上，螺钉和螺母位于位置 G](/img/a6a3b8817862ac1b.webp)
+- 根据软件中的无线信号调整好天线的水平和角度后，拧紧所有螺母。记录角度值以备日后参考。
+风载荷：16 kg @ 40 m/s，9 kg @ 30 m/s；
 
 ## 接地 {#grounding}
 
-安装基础设施（塔架和桅杆）以及路由器本身必须正确接地。设备在机身背面设有接地线固定螺丝。将接地线连接到接地螺丝，然后将接地线的另一端连接到已接地的桅杆，请参见下图：
+安装基础设施（塔架和桅杆）以及路由器本身必须正确接地。设备背面配有接地线固定螺丝。将接地线连接到接地螺丝，然后将接地线的另一端连接到已接地的桅杆，请参见图片：
 
 ![QRT 2 grounding point with a wing nut, washers and screw on the backside](/img/f54eca22e5502899.webp)
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可启用 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。
@@ -225,7 +221,7 @@ Mikrotīkls SIA 特此声明，无线电设备型号 RB911G-5HPacD-QRT 符合指
 
 ### 频段使用条款 {#frequency-bands-terms-of-use}
 
-| **频率范围（适用于相应型号）** | **使用的信道** | **最大输出功率（EIRP）** | **限制** |
+| **频率范围（适用型号）** | **使用的信道** | **最大输出功率（EIRP）** | **限制** |
 | --- | --- | --- | --- |
 | 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用均不受任何限制 |
 

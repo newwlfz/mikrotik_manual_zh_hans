@@ -2,11 +2,7 @@
 title: "hEX"
 slug: /hex
 source: https://manual.mikrotik.com/hardware/hex
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hex-5ce47cc07e4ed55188b488ead943dbb2.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -63,13 +59,13 @@ translation_source: "llm"
 
 ### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- 将设备的以太网线连接到 PoE 适配器的 PoE 端口；
-- 将以太网线从 LAN 连接到 PoE 适配器的 LAN 端口，注意数据和供电方向的箭头；
+- 将设备上的以太网线连接到 PoE 适配器的 PoE 端口；
+- 将以太网线从 LAN 连接到 PoE 适配器的 LAN 端口，注意数据和电力流向的箭头；
 - 将电源线连接到适配器，然后将电源线插入电源插座。
 
 ## 配置 {#configuration}
 
-RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先阅读 [RouterOS 文档](https://mt.lv/help)，以熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。出于恢复目的，可以从网络启动设备，详情请参阅 [Reset 按钮](./hardware/hex/#reset-button)。
+RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先参阅 [RouterOS 文档](https://mt.lv/help)，以熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻断）。如需恢复，可从网络引导设备，详情请参阅[复位按钮](./hardware/hex/#reset-button)。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
@@ -85,7 +81,7 @@ RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后
 - 当 LED 变为绿色常亮时松开按钮，清除所有配置并桥接所有接口。
 - 当 LED 熄灭后（约 20 秒）松开按钮，使设备查找 Netinstall 服务器（通过 网络重新安装 RouterOS 时需要）。
 
-无论使用上述哪个选项，如果在设备接通电源之前按住按钮，系统将加载备份 RouterBOOT 加载程序。适用于 RouterBOOT 调试和恢复。
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## 模式按钮 {#mode-button}
 

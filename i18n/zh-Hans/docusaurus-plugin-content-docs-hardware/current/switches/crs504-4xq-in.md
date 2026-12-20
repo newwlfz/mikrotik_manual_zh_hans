@@ -2,11 +2,7 @@
 title: "CRS504-4XQ-IN"
 slug: /crs504-4xq-in
 source: https://manual.mikrotik.com/hardware/crs504-4xq-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:55:06.597Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS504-4XQ-IN](/img/7bf47cf0c9838e0b.jpg)
@@ -40,20 +36,20 @@ translation_source: "llm"
 
 ## 安装 {#mounting}
 
-该设备专为室内使用而设计，可使用随附的机架安装件安装在机架式机柜中，也可放置在桌面上。如果希望放置在平坦表面上，请在路由器底部安装橡胶脚垫；如果指定用于机架式机柜，请使用十字螺丝刀在设备两侧安装机架安装耳：
+该设备专为室内使用而设计，可使用随附的机架安装件安装在机架式机箱中，也可放置在桌面上。如果希望将设备放置在平坦表面上，请在路由器底部安装橡胶脚垫；如果指定用于机架式机箱，请使用十字螺丝刀将机架挂耳安装到设备两侧：
 
-- 如图所示，将机架安装耳安装到设备两侧，并拧紧四颗螺钉以将其固定到位。
-- 将设备放入机架式机柜，并将设备与孔位对齐，以便顺利安装到位。
-- 拧紧螺钉以将其固定到位。
-![通过四颗螺钉固定在设备侧面的机架安装耳](/img/27bf22aa32ecbced.webp)
+- 如图所示，在设备两侧安装机架耳，并拧紧四颗螺钉将其固定到位。
+- 将设备放入机架式机箱，并与孔位对齐，使设备顺利安装。
+- 拧紧螺钉将其固定到位。
+![用四颗螺钉固定在设备侧面的机架安装耳](/img/27bf22aa32ecbced.webp)
 
-该设备的 IP 防护等级为 IPX0。该设备无防水保护，请确保将设备放置在干燥通风的环境中。建议为设备使用屏蔽 Cat5/6 电缆。本设备的安装*和配置应由合格人员完成。*
+该设备的 IP 防护等级为 IPX0。该设备不具备防水保护，请确保将设备放置在干燥通风的环境中。建议为本设备使用屏蔽 Cat5/6 线缆。本设备的安装*和配置应由具备资质的人员完成。*
 
 ## 配置 {#configuration}
 
-RouterOS 的完整文档位于：https://mt.lv/help。可使用 Web 浏览器中的 WebFig 或“WinBox”配置工具配置设备：https://mt.lv/winbox。**提供多种配置方法以确保可访问性。**
-**要开始设置，请在 Web 浏览器中打开 http://192.168.88.1。如果 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡以查找设备。然后使用 MAC 地址进行连接。用户名为“admin”，没有密码（或对于某些型号，请查看贴纸上的用户密码和无线密码）。
-设备配备 RJ45 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。出于恢复目的，可从网络重新安装设备，请参阅 Reset 按钮。
+RouterOS 的完整文档位于：https://mt.lv/help。可使用 WebFig 在网页浏览器中配置设备，或使用“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性。**
+**要开始设置，请在网页浏览器中打开 http://192.168.88.1。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡查找设备。请使用 MAC 地址继续连接。用户名为“admin”，没有密码（或者对于某些型号，请查看贴纸上的用户密码和无线密码）。
+设备配备一个 RJ45 串口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。出于恢复目的，可以从网络重新安装设备，请参阅 Reset 按钮。
 
 Marvell Prestera 交换芯片功能用户手册
 
@@ -82,8 +78,8 @@ Marvell Prestera 交换芯片功能用户手册
 
 - 要重置配置，请断开设备电源，按住 Reset 按钮，并在 USER（USR）LED 开始闪烁时松开。
 - 要加载备份引导程序，请在接通电源前按住 Reset 按钮，然后在三秒后松开。
-- 要启动 Netinstall 过程（以 BOOTP 模式引导设备以重新安装 RouterOS），请按住 Reset 按钮，给设备通电，等待 USER（USR）LED 闪烁后变为常亮。当 USR LED 熄灭时，松开 Reset 按钮。
-无论采用上述哪种方式，如果在设备通电前按下按钮，系统都将加载备份 RouterBOOT 引导程序。这对于 RouterBOOT 调试和恢复很有用。
+- 要启动 Netinstall 流程（以 BOOTP 模式引导设备以重新安装 RouterOS），请按住 Reset 按钮，接通设备电源，等待 USER（USR）LED 闪烁后变为稳定状态。当 USR LED 熄灭时，松开 Reset 按钮。
+无论使用上述哪种选项，如果在设备接通电源前按住按钮，系统都会加载备份 RouterBOOT 引导程序。这对于 RouterBOOT 调试和恢复非常有用。
 
 ## 配件 {#accessories}
 
@@ -91,7 +87,7 @@ Marvell Prestera 交换芯片功能用户手册
 
 ![CRS504-4XQ-IN accessories: rack ears, K10 screw kit and two IEC cords](/img/718a693b261ca992.webp)
 
-请访问帮助页面，查看 MikroTik SFP 模块兼容性与配置表：MikroTik 有线接口兼容性
+请访问帮助页面，了解 MikroTik SFP 模块兼容性与配置表：MikroTik wired interface compatibility
 
 ## 操作系统支持 {#operating-system-support}
 

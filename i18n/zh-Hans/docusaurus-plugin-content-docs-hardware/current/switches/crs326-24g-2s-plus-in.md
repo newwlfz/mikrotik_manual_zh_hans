@@ -2,11 +2,7 @@
 title: "CRS326-24G-2S+IN"
 slug: /crs326-24g-2s-plus-in
 source: https://manual.mikrotik.com/hardware/crs326-24g-2s-plus-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS326-24G-2S+IN](/img/031cab841274d763.jpg)
@@ -33,8 +29,8 @@ translation_source: "llm"
 - 将 PC 连接到任意以太网端口；
 - 将设备连接到电源；
 - 将网卡的 IP 设置配置为 192.168.88.2/24；
-- 在网页浏览器中使用 WebFig，或使用“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
-- 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备，然后使用 MAC 地址进行连接。用户名为“**admin**”，无密码（部分型号的用户名和无线密码请查看贴纸）；
+- 使用网页浏览器中的 WebFig 或“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
+- 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户和无线密码）；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
 - 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
@@ -64,15 +60,15 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-RouterOS 和 SwOS 的完整文档见 [https://mt.lv/help](https://mt.lv/help)。可在网页浏览器中使用 **WebFig** 或使用 **WinBox** 配置工具 https://mt.lv/winbox 配置设备。**多种配置方式可供选择，以确保正常访问。**
+RouterOS 和 SwOS 的完整文档位于 [https://mt.lv/help](https://mt.lv/help)。可以使用网页浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 配置设备。**提供多种配置方式以确保可访问性。**
 
-在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（部分型号的用户名和无线密码见设备标签）。
+在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户和无线密码）。
 
-设备配备一个 RJ45 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。为便于恢复，可以通过网络重新安装设备，详情请参阅[复位按钮](./hardware/crs326-24g-2s-plus-in/#reset-button)。
+设备配备 RJ45 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。出于恢复目的，可以从网络重新安装设备，请参阅 [Reset button](./hardware/crs326-24g-2s-plus-in/#reset-button)。
 
-Marvell Prestera 交换芯片功能的说明请参阅 [Marvell Prestera 交换芯片功能](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/)手册。
+Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) 手册中描述。
 
-设备支持启动 RouterOS（提供完整路由和交换功能）或 SwOS（仅用于交换操作）。默认情况下，设备启动进入 RouterOS，但可以按以下方式切换到另一个操作系统：
+该设备支持启动 RouterOS（用于完整的路由和交换功能）或 SwOS（仅用于交换操作）。设备默认启动进入 RouterOS，但可以按如下方式切换到另一操作系统：
 
 - 在 SwOS 中：进入 **System** 菜单，点击页面底部的“**Boot RouterOS**”按钮。
 - 在 RouterOS 中：打开 **System → RouterBOARD → Settings**，选择 **Boot OS**。
@@ -96,7 +92,7 @@ Marvell Prestera 交换芯片功能的说明请参阅 [Marvell Prestera 交换�
 | **Operating Temperature** | ‑40 °C to +60 °C |
 | **Case Dimensions** | 285 × 144 × 44 mm |
 
-请访问 wiki 页面查看 MikroTik SFP 模块兼容性表：MikroTik wired interface compatibility
+请访问 wiki 页面，查看 MikroTik SFP 模块兼容性表：MikroTik 有线接口兼容性
 
 ## Reset 按钮 {#reset-button}
 

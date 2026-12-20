@@ -2,11 +2,7 @@
 title: "wAP LR9 kit"
 slug: /wap-lr9-kit
 source: https://manual.mikrotik.com/hardware/wap-lr9-kit
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:58:53.778Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/wap-lr9-kit-3d7d7f8e49c81c538a25bb1d03075c0e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -15,7 +11,7 @@ translation_source: "llm"
 
 ## [wAP LR9 kit](https://mikrotik.com/product/wap_lr9_kit) (RBwAPR-2nD&R11e-LR9)
 
-wAP 是一款小型防风雨设备，集成 LR9 卡，用于将 UDP 数据包转发到选定的服务器。
+wAP 是一款小型防风雨设备，集成 LR9 卡，用于将 UDP 数据包转发至所选服务器。
 
 ## 安全警告 {#safety-warnings}
 
@@ -87,9 +83,9 @@ wAP 是一款小型防风雨设备，集成 LR9 卡，用于将 UDP 数据包转
 
 该设备的 IP 防护等级为 IP54。在室外安装时，请确保所有线缆开口均朝向下方。建议使用 POE injector，并使用 Cat6 屏蔽线缆进行正确接地。使用和安装该设备时，请注意最大允许暴露（MPE）安全距离，辐射体与人体之间至少保持 20 cm 的距离。
 
-在天线杆或立杆上安装：
+安装到桅杆或立杆上：
 
-建议使用电工胶带以增大材料之间的摩擦力。
+建议使用电工胶带增加材料之间的摩擦力。
 
 ![RBFTC11 pole mounting diagram with numbered steps 1 to 6 for bracket, clamps and lid](/img/b21639053eb61552.webp)
 
@@ -117,7 +113,7 @@ wAP 是一款小型防风雨设备，集成 LR9 卡，用于将 UDP 数据包转
 
 避免将设备安装在低矮的地面位置，否则将无法安装并合上底部卡扣。
 
-安装到天花板上：
+安装在天花板上：
 
 ![wAP 60G ceiling mounting diagram with numbered steps for the bracket and screws](/img/35cd19164cabfd89.webp)
 
@@ -135,7 +131,7 @@ wAP 是一款小型防风雨设备，集成 LR9 卡，用于将 UDP 数据包转
 
 ## 底部盖板 {#bottom-lid}
 
-- 底盖由防丢螺丝固定到位。
+- 底部盖板由防脱落螺钉固定到位。
 
 ![wAP LR2 kit case with an arrow at the bottom lid](/img/0d1777eb306bd477.webp)
 
@@ -151,7 +147,7 @@ wAP 是一款小型防风雨设备，集成 LR9 卡，用于将 UDP 数据包转
 
 ## 配置 {#configuration}
 
-要配置 LR，请连接设备并使用网页浏览器登录，或使用移动应用程序。按以下两个简单步骤操作：
+要设置 LR 的配置，请连接设备，并使用 Web 浏览器登录或使用移动应用。请按以下两个简单步骤操作：
 **第一步：**
 
 - 登录后将默认选中 Quick Set，请切换到屏幕右侧的 WebFig。如果通过移动应用进行配置，则点击屏幕右侧的齿轮图标以打开高级菜单。
@@ -167,15 +163,15 @@ Down port：（通常为 1700）
 - 点击 OK 保存。
 **第二步：**
 
-- 在上一窗口中，选择 Device 选项卡。
-- 双击或点按该行进行配置。
-- 在下拉菜单中选择之前输入的网络。
+- 在上一窗口中选择 Device 选项卡。
+- 双击或点击该行进行配置。
+- 在下拉菜单中选择先前输入的网络。
 - 点击 Enable 按钮以启用网关。
 - 点击 OK 保存。
 - 配置完成。
 建议点击 QuickSet 菜单中的“Check for updates”按钮，因为将 RouterOS 软件更新到最新版本可确保最佳性能和稳定性。对于无线型号，请确保已选择设备将使用的国家/地区，以符合当地法规。
-除本文档所述内容外，RouterOS 还包含许多配置选项。建议从这里开始熟悉各项功能：https://mt.lv/help 如果无法进行 IP 连接，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，Internet 端口的所有访问均被阻止）。
-为便于恢复，可以将设备引导以进行重新安装，请参阅 部分。
+除了本文档中描述的内容外，RouterOS 还包含许多配置选项。建议从这里开始熟悉各项功能：https://mt.lv/help 如果 IP 连接不可用，可以使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，Internet 端口的所有访问均被阻止）。
+出于恢复目的，可以启动设备以进行重新安装，请参阅 节。
 
 ## MikroTik 移动应用 {#mikrotik-mobile-app}
 
@@ -216,7 +212,7 @@ Down port：（通常为 1700）
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -230,7 +226,7 @@ Down port：（通常为 1700）
 - EU/US 开关电源 24 V ⎓，0.8 A，19.2 W，85.3 %，VI，线缆：150 cm Hor CMC。
 - WAP 桌面支架。
 - WAP 户外外壳支架 AL，白色。
-- POE 注入器线缆。
+- PoE 注入器线缆。
 - 线缆（H4130-04PDB000R 3 mm 2x2P Housing）至（StripJacket 5 cm+WireEnd Strip/Tin 1 cm）24 AWG。
 - 软管卡箍，35-70 mm，W4。
 - K-52 紧固套件。

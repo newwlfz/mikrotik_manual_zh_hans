@@ -2,11 +2,7 @@
 title: "电力线数据传输"
 slug: /data-over-powerlines
 source: https://manual.mikrotik.com/hardware/data-over-powerlines
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "电力线数据传输"
 ---
 

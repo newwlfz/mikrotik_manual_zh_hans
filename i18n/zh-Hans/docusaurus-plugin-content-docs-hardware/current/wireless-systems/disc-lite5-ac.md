@@ -2,11 +2,7 @@
 title: "Disc Lite5 ac"
 slug: /disc-lite5-ac
 source: https://manual.mikrotik.com/hardware/disc-lite5-ac
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![Disc Lite5 ac](/img/f42faeb29b5f71d4.webp)
@@ -17,16 +13,16 @@ DISC 是一款内置定向天线的室外无线系统。它可用作 CPE，也�
 
 ## 安全警告 {#safety-warnings}
 
-- 在操作任何设备前，应了解电路相关的危险，并熟悉防止事故的标准规范。
-- 本产品的最终处置应遵守所有国家法律法规。
+- 在操作任何设备之前，请了解电路相关的危险，并熟悉防止事故的标准做法。
+- 本产品的最终处置应遵循所有国家法律法规。
 - 设备的安装必须符合当地和国家的电气规范。
-- 本产品设计用于安装在室外杆上。开始安装前，请仔细阅读安装说明。未使用正确的硬件和配置或未遵循正确的操作步骤，可能导致人员处于危险境地并损坏系统。
-- 仅使用制造商批准且可在本产品原厂包装中找到的电源和配件。
-- 将系统连接到电源前，请阅读安装说明。
-- 我们无法保证不会因不当使用设备而导致事故或损坏。请谨慎使用本产品，风险自负！
-- 如果设备发生故障，请断开其电源。最快的方法是拔下电源插座上的电源插头。
-- 客户有责任遵守当地国家/地区的法规，包括在合法频率信道内运行、输出功率、线缆要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。
-- 本设备为 A 类设备。在家庭环境中，本产品可能造成无线电干扰，此时用户可能需要采取适当措施。
+- 本产品设计用于户外安装在杆上。开始安装前请仔细阅读安装说明。未使用正确的硬件和配置或未遵循正确的操作步骤，可能对人员造成危险并损坏系统。
+- 仅使用制造商认可的电源和配件，这些可在本产品的原包装中找到。
+- 将系统连接到电源之前，请阅读安装说明。
+- 我们无法保证因设备使用不当而不会发生事故或损坏。请谨慎使用本产品，风险自负！
+- 设备出现故障时，请断开其电源。最快的方法是将电源插头从电源插座中拔出。
+- 客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。
+- 本设备为 A 类设备。在住宅环境中，本产品可能造成无线电干扰，此时用户可能需要采取适当的措施。
 
 **射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
@@ -34,41 +30,41 @@ DISC 是一款内置定向天线的室外无线系统。它可用作 CPE，也�
 
 按照以下简要步骤设置设备：
 
-- 使用以太网线将设备连接至随附 PoE 供电器的数据+供电端；
-- 将 PoE 供电器的数据端连接至计算机；
-- 将电源适配器连接至 PoE 供电器；
-- 使用网页浏览器通过 **WebFig** 或 **WinBox** 工具（https://mt.lv/winbox）配置设备。**提供多种配置方式以确保可访问性；**
-- 打开 http://192.168.88.1 访问 **WebFig**；使用 **WinBox** 时，下载该工具，进入 **Neighbors** 标签页，然后点击 MAC 地址。用户名为“**admin**”，无密码（某些型号请查看贴纸上标注的用户和无线密码）；
-- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分查找所需的软件包；
+- 使用以太网线将设备连接到随附的 PoE 注入器的数据+供电端；
+- 将 PoE 注入器的数据端连接到计算机；
+- 将电源适配器连接到 PoE 注入器；
+- 通过 **WebFig** 使用网页浏览器，或使用 **WinBox** 工具（https://mt.lv/winbox）配置设备。**提供多种配置方式以确保可访问性；**
+- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，转到 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，无密码（某些型号的用户名和无线密码请查看标签）；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
-- 将 RouterOS 软件更新至最新版本可确保获得最佳性能、稳定性和安全更新；
-- 在“Quick Set”菜单中设置以下内容：选择您所在的国家或地区，以应用国家法规设置；
+- 将 RouterOS 软件更新到最新版本可获得最佳性能、稳定性以及安全更新；
+- 在“Quick Set”菜单中设置以下内容：选择您的国家，以应用国家法规设置；
 - 在左侧字段中设置无线网络密码；
 - 在底部字段中设置路由器密码。
 
 ## 供电 {#powering}
 
-该设备仅接受来自 Passive PoE 注入器的 10-30 V 供电（随附一个电源和一个 PoE 注入器）。
+该设备仅接受来自 Passive PoE 注入器的 10-30 V 电源（随附一个电源和一个 PoE 注入器）。
 
 ## 启动过程 {#booting-process}
 
-该设备配置为无线客户端。必须通过以太网端口进行配置。除本文档所述内容外，RouterOS 还提供许多配置选项。建议从此处开始熟悉各种功能：https://mt.lv/help 如果无法使用 IP 连接，可以使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自互联网端口的所有访问均被阻止）。
-出于恢复目的，可以从网络启动设备，请参阅相应章节。
+该设备配置为无线客户端。必须通过以太网端口进行配置。除本文档中描述的内容外，RouterOS 还包含许多配置选项。建议从此处开始了解各种功能：https://mt.lv/help 如果无法建立 IP 连接，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，internet 端口上的所有访问均被阻止）。
+为进行恢复，可以从网络引导设备，详情请参阅相关章节。
 
 ## 组装和安装 {#assembly-and-mounting}
 
-设备附带一个金属安装环，可用于产品的任一侧（提供两个安装槽位）。第三个中央安装点兼容 quickMount Pro（不含）。
+设备随附一个金属安装环，可在产品的任意一侧使用（共有两个安装槽位）。第三个中央安装点兼容 quickMount Pro（不随附）。
 
 ![Disc Lite5 ac mounted on a pole in three steps with the quickMOUNT PRO](/img/0f4a04fecd600831.webp)
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-- 一个 10/100 以太网端口，支持自动纠正交叉线/直通线（Auto MDI/X），因此可以使用直通线或交叉线连接其他网络设备。
-- 一个集成式无线 5GHz 802.11a/n 或 ac 接口（取决于型号），2x2 MIMO，内置定向天线，最大增益 21 dBi。
+- 1 个 10/100 以太网端口，支持自动交叉/直通线缆纠正（Auto MDI/X），因此可使用直通线或交叉线连接其他网络设备。
+- 1 个集成 5GHz 无线模块，支持 802.11a/n 或 ac（取决于型号），采用 2x2 MIMO 和内置定向天线，最大增益 21 dBi。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -201,6 +197,6 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBDiscG-5acD 符合指令 2
 | --- | --- | --- | --- |
 | 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用均不受任何限制 |
 
-**客户有责任遵守当地国家/地区的法规，包括在法律允许的频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
+**客户有责任遵守当地国家法规，包括在法律允许的频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
 
 本 MikroTik 设备符合 ETSI 规定中 WLAN 最大发射功率限值。详细信息请参阅上文的《符合性声明》。 / This MikroTik device meets Maximum WLAN transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.

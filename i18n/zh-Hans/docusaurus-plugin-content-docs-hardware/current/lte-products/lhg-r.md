@@ -2,11 +2,7 @@
 title: "LHG R"
 slug: /lhg-r
 source: https://manual.mikrotik.com/hardware/lhg-r
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:57:25.311Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ## [LHG R](https://mikrotik.com/product/rblhgr) (RBLHGR)
@@ -28,7 +24,7 @@ LHG R 未预装调制解调器，可自行选择解决方案。
 - 设备发生故障时，请断开其电源。最快的方法是将电源插头从电源插座中拔出。
 - 客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装。
 
-**暴露于射频辐射：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 120 厘米。
+**射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。该 MikroTik 设备的安装和操作位置与人体、职业用户或公众的距离不得小于 120 厘米。
 
 ## 快速入门 {#quickstart}
 
@@ -55,8 +51,8 @@ LHG R 未预装调制解调器，可自行选择解决方案。
 
 ## 供电 {#powering}
 
-该设备可由 12-57 V 的 802.3af/at 电源以及 Passive PoE 注入器供电（随附一个电源和一个 PoE 注入器）。
-最大功耗为 6 W。
+该设备可通过 12-57 V 802.3af/at 电源供电，也可通过无源 PoE 注入器供电（随附一个电源和一个 PoE 注入器）。
+最大功耗 6 W。
 
 ### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
@@ -72,7 +68,7 @@ LHG R 未预装调制解调器，可自行选择解决方案。
 
 ![LHG case cover opening in four steps with a screwdriver in the slots](/img/82b7fa2a4a679f2f.webp)
 
-掀起盖子时的额外注意事项：不要用尖锐物体强行撬动。
+抬起顶盖时的额外注意事项：请勿使用尖锐物体强行撬动。
 
 ## miniPCIe 插槽使用 {#minipcie-slot-usage}
 
@@ -94,10 +90,10 @@ LHG R 未预装调制解调器，可自行选择解决方案。
 
 ## 组装 {#assembly}
 
-- 将两条支腿分别滑入 LHG 外壳两侧的对应位置以完成固定；两条支腿互不相同，不可互换（面对产品时，使以太网端口盖板朝向自己，标有 R 的支腿位于右侧，标有 L 的支腿位于左侧）。
-- 将组装好的 LHG 单元卡入网格的相应中央位置。
-- 使用随附的两颗自攻螺钉（十字螺丝刀 PH2）将两条支腿固定到位。
-包装中还包含接地线连接器和 5 度角度适配器，便于更轻松地向上或向下调整倾角。
+- 将两条支腿分别滑入 LHG 外壳两侧进行安装；两条支腿不同，不能互换（观察产品时，使以太网端口盖朝向您，标有 R 的支腿位于右侧，标有 L 的支腿位于左侧）。
+- 将组装好的 LHG 设备卡入网格的适当中心位置。
+- 使用随附的两颗自攻螺钉固定两条支腿（PH2 十字螺丝刀）。
+包装中还包含接地线连接器和 5 度角适配器，便于向上或向下调节倾斜角度。
 
 ## 安装 {#mounting}
 
@@ -120,7 +116,7 @@ LHG R 未预装调制解调器，可自行选择解决方案。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
 - 当 LED 变为绿色常亮时松开按钮，清除所有配置并恢复默认设置。

@@ -2,11 +2,7 @@
 title: "CRS326-24G-2S+RM"
 slug: /crs326-24g-2s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs326-24g-2s-plus-rm
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS326-24G-2S+RM](/img/27adf03c426b9867.jpg)
@@ -72,20 +68,20 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-RouterOS 和 SwOS 的完整文档位于 [https://mt.lv/help](https://mt.lv/help)。可以使用网页浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 配置设备。**提供多种配置方法以确保可访问性。**
+RouterOS 和 SwOS 的完整文档位于 [https://mt.lv/help](https://mt.lv/help)。可以使用网页浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 配置设备。**提供多种配置方式以确保可访问性。**
 
-在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox**，并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（对于某些型号，请查看贴纸上的用户密码和无线密码）。
+在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户和无线密码）。
 
 设备配备 RJ45 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。出于恢复目的，可以从网络重新安装设备，请参阅 [Reset button](./hardware/crs326-24g-2s-plus-rm/#reset-button)。
 
-Marvell Prestera 交换芯片的功能在 [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) 手册中介绍。
+Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) 手册中描述。
 
-该设备支持启动 RouterOS（提供完整的路由和交换功能）或 SwOS（仅交换机操作）。设备默认启动进入 RouterOS，但可以按如下方式切换到另一操作系统：
+该设备支持启动 RouterOS（用于完整的路由和交换功能）或 SwOS（仅用于交换操作）。设备默认启动进入 RouterOS，但可以按如下方式切换到另一操作系统：
 
 - 在 SwOS 中：进入 **System** 菜单，点击页面底部的“**Boot RouterOS**”按钮。
 - 在 RouterOS 中：打开 **System → RouterBOARD → Settings**，选择 **Boot OS**。
 
-也可以通过串口控制台菜单选择操作系统并配置其他启动选项。
+也可以使用串口控制台菜单选择操作系统并配置其他启动选项。
 
 ## 规格 {#specifications}
 

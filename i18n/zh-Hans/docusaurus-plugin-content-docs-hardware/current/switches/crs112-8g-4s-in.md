@@ -2,11 +2,7 @@
 title: "CRS112-8G-4S-IN"
 slug: /crs112-8g-4s-in
 source: https://manual.mikrotik.com/hardware/crs112-8g-4s-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS112-8G-4S-IN](/img/4a31c677eec08155.webp)
@@ -61,7 +57,7 @@ translation_source: "llm"
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮具有以下功能：
+复位按钮具有以下功能：
 
 - 在启动时按住此按钮，直到用户 LED 指示灯开始闪烁，然后松开按钮可重置 RouterOS 配置。
 - 继续按住按钮 5 秒以上，或直到用户 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器。Netinstall 过程使用第一个以太网端口。
@@ -72,7 +68,7 @@ translation_source: "llm"
 
 - 当路由器通过 DC 插孔或 PoE 供电时，电源 LED 点亮。
 - 用户 LED 可在 RouterOS 中配置。
-- 端口 LED 指示各个以太网端口和 SFP 端口活动。
+- 端口 LED 指示各个以太网和 SFP 端口活动。
 
 ## 安装 {#mounting}
 

@@ -2,11 +2,7 @@
 title: "QRT 5"
 slug: /qrt-5
 source: https://manual.mikrotik.com/hardware/qrt-5
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:21:49.328Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 5GHz AP/Backbone/CPE，双链，千兆以太网。完整规格和手册请参阅 [QRT 5 产品页面](https://mikrotik.com/product/RB911G-5HPnD-QRT)。
@@ -102,13 +98,13 @@ RouterOS 允许按用户意愿配置每个 LED 的活动。可以将 LED 配置�
 
 ## 接地 {#grounding}
 
-安装基础设施（塔架和桅杆）以及路由器本身都必须正确接地。设备背面带有接地线固定螺钉。将接地线连接到接地螺钉，然后将接地线的另一端连接到已接地的桅杆，请参阅图片：
+安装基础设施（塔架和桅杆）以及路由器本身必须正确接地。设备背面配有接地线固定螺丝。将接地线连接到接地螺丝，然后将接地线的另一端连接到已接地的桅杆，请参见图片：
 
 ![QRT 2 grounding point with a wing nut, washers and screw on the backside](/img/f54eca22e5502899.webp)
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -232,7 +228,7 @@ Mikrotīkls SIA 特此声明，无线电设备型号 RB911G-5HPnD-QRT 符合指�
 
 | **频率范围（适用型号）** | **使用的信道** | **最大输出功率（EIRP）** | **限制** |
 | --- | --- | --- | --- |
-| 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用均无任何限制 |
+| 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用均不受任何限制 |
 
 **客户有责任遵守当地国家法规，包括在法律允许的频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
 

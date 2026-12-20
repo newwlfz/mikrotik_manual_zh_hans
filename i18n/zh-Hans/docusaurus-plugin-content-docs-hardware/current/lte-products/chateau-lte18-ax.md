@@ -2,11 +2,7 @@
 title: "Chateau LTE18 ax"
 slug: /chateau-lte18-ax
 source: https://manual.mikrotik.com/hardware/chateau-lte18-ax
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:27:22.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![Chateau LTE18 ax](/img/38e74cc92402c55b.jpg)
@@ -127,8 +123,8 @@ translation_source: "llm"
 可通过 WebFig、WinBox 工具 https://mt.lv/winbox 或移动应用，使用 Web 浏览器进行配置。提供多种方式以确保可访问性。
 
 - 要访问 WebFig，请在浏览器中打开 http://192.168.88.1。
-- 对于 WinBox，请下载该工具，转到 Neighbors 选项卡，然后选择 MAC 地址。默认用户名为“admin”，**请在设备贴纸上查找密码**。
-应经常检查更新，以确保 RouterOS 软件保持最新，从而获得最佳性能和稳定性。在 WinBox 或 WebFig 中选择“Check for updates”按钮，以更新到最新版本。
+- 对于 WinBox，请下载该工具，转到 Neighbors 选项卡，然后选择 MAC 地址。默认用户名为“admin”，**在设备贴纸上查找密码**。
+应经常检查更新，以确保 RouterOS 软件保持最新，从而获得最佳性能和稳定性。在 WinBox 或 WebFig 中选择“Check for updates”按钮以更新至最新版本。
 
 必须插入有效的 SIM 卡或设置 eSIM，并保持互联网连接处于活动状态，更新才能生效。
 
@@ -143,7 +139,7 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ## 同步按钮 {#sync-button}
 
-同步按钮位于设备顶部。如果已在无线接口上配置 WPS Sync 按钮，则可使用该按钮连接新客户端。
+Sync 按钮位于设备顶部。WPS Sync 按钮如果在无线接口上已配置，可用于连接新客户端。
 
 ![WPS button symbol](/img/c76f6511aa4e14f0.webp)
 
@@ -175,7 +171,7 @@ Nano SIM 卡的厚度不同，不建议配合适配器使用。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动时按住此按钮，直至绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后会查找 CAPsMAN 服务器（共 10 秒）。
@@ -183,8 +179,7 @@ Nano SIM 卡的厚度不同，不建议配合适配器使用。
 - 备用引导程序：关闭设备电源，按住 Reset 按钮，然后打开设备电源。等待系统 LED 闪烁绿色，然后变为常亮“On”。当绿色 LED 变为“Off”时，松开 Reset 按钮，设备将使用备用引导程序进入 BOOTP 模式。
 无论使用上述哪个选项，如果在设备通电前按下按钮，系统将加载备用 RouterBOOT 加载程序。可用于 RouterBOOT 调试和恢复。
 
-Netinstall
-执行 Netinstall 时，请确保使用最新 v7 版本的 RouterOS。将 RouterOS 软件更新至最新版本，可确保获得最佳性能、稳定性和安全更新。
+Netinstall 执行 Netinstall 时，请确保 Netinstall 和 RouterOS 均使用最新的 v7 版本。将 RouterOS 软件更新到最新版本，可确保最佳性能、稳定性和安全更新。
 
 ## 配件 {#accessories}
 
@@ -195,7 +190,7 @@ Netinstall
 
 ## 天线使用 {#antenna-usage}
 
-SMA 连接器用于 LTE 天线。
+SMA 连接器用于连接 LTE 天线。
 
 外部天线插孔位于设备背面。设备随附已连接的无线天线，包装内不提供 LTE 天线。
 

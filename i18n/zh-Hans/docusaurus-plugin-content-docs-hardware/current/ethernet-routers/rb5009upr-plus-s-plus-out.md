@@ -2,11 +2,7 @@
 title: "RB5009UPr+S+OUT"
 slug: /rb5009upr-plus-s-plus-out
 source: https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-out
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:35:10.587Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/rb5009upr-plus-s-plus-out-fd77ee39d2cc5e218039daaab3a7cb8c.pdf" target="_blank" rel="noopener">PDF 文件</a>。

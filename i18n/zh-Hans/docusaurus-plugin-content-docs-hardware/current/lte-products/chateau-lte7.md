@@ -2,11 +2,7 @@
 title: "Chateau LTE7"
 slug: /chateau-lte7
 source: https://manual.mikrotik.com/hardware/chateau-lte7
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:27:22.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![Chateau LTE7](/img/6377b78b1bf1ee45.jpg)
@@ -151,15 +147,15 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-可通过 WebFig、WinBox 工具 https://mt.lv/winbox 或 (link) 使用 Web 浏览器完成配置。提供多种方式以确保可访问性。
+可通过 Web 浏览器使用 WebFig、WinBox 工具 https://mt.lv/winbox 或 (link) 进行配置。为确保可访问性，提供了多种方法。
 
 - 要访问 WebFig，请在浏览器中打开 http://192.168.88.1。
-- 对于 WinBox，请下载该工具，转到 Neighbors 选项卡，然后选择 MAC 地址。默认用户名为“admin”，**密码请查看设备贴纸**。
-应经常检查更新，以确保 RouterOS 软件保持最新，从而获得最佳性能和稳定性。在 WinBox 或 WebFig 中选择“Check for updates”按钮，即可更新到最新版本。
+- 对于 WinBox，请下载该工具，转到 Neighbors 选项卡，然后选择 MAC 地址。默认用户名为“admin”，**在设备贴纸上查找密码**。
+应经常检查更新，以确保 RouterOS 软件保持最新，从而获得最佳性能和稳定性。在 WinBox 或 WebFig 中选择“Check for updates”按钮以更新至最新版本。
 
-必须插入有效的 SIM 卡并保持 Internet 连接，更新才能生效。
+必须插入有效的 SIM 卡并具备可用的互联网连接，更新才能正常工作。
 
-除本文档所述内容外，RouterOS 还提供许多其他配置选项。详情请访问 https://mt.lv/help。如需恢复，可将设备启动至重新安装模式。相关说明请参阅 (link) 章节。
+除本文档所述内容外，RouterOS 还提供许多其他配置选项。详情请访问 https://mt.lv/help。为进行恢复，设备可启动进入重新安装模式。有关说明，请参阅 (link) 部分。
 
 ## 模式按钮 {#mode-button}
 
@@ -203,7 +199,7 @@ Nano SIM 卡的厚度不同，不建议配合适配器使用。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动时按住此按钮，直至绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后会查找 CAPsMAN 服务器（共 10 秒）。
@@ -235,4 +231,4 @@ NetinstallWhen执行 Netinstall 时，确保 ROS 文件和 Netinstall 软件均�
 
 该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-有关重要的安全说明和法规认证，请参阅每个产品对应的 Safety and Regulatory Information 文档：转到：Documents→ Safety and Regulatory Information
+有关重要的安全说明和法规认证，请参阅各产品提供的 Safety and Regulatory Information 文档：转至：Documents→ Safety and Regulatory Information

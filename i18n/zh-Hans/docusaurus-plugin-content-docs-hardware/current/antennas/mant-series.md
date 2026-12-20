@@ -2,11 +2,7 @@
 title: "mANT 系列"
 slug: /mant-series
 source: https://manual.mikrotik.com/hardware/mant-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "mANT 系列"
 ---
 
@@ -150,7 +146,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 - 本设备或装置可能不会造成有害干扰，并且。
 - 本设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
 
-制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
+制造商：MikroTikls SIA，Brivibas gatve 214i，Riga，LV-1039，Latvia。
 
 原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 

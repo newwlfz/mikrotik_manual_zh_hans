@@ -2,11 +2,7 @@
 title: "hEX PoE lite"
 slug: /hex-poe-lite
 source: https://manual.mikrotik.com/hardware/hex-poe-lite
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hex-poe-lite-a525a9215b01e949faac10f3072e1c89.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -19,15 +15,15 @@ hEX PoE lite 是一款具有五个以太网端口的路由器。它有一个 USB
 
 ## 安全警告 {#safety-warnings}
 
-- 在对任何设备进行操作之前，请了解电气电路相关的危险，并熟悉防止事故的标准做法。
-- 本产品的最终处置应遵循所有国家法律法规。
-- 设备的安装必须符合当地和国家的电气规范。
-- 本产品仅供室内安装。请将本产品远离水、火、潮湿或高温环境。
-- 仅使用制造商批准的电源和配件，这些可在本产品的原始包装中找到。
-- 在将系统连接至电源之前，请阅读安装说明。
-- 因设备使用不当导致的事故或损坏无法保证不会发生。请谨慎使用本产品，操作风险自负！
-- 设备发生故障时，请断开电源。最快的方法是从电源插座上拔下电源插头。
-- 客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择 (DFS) 要求。所有 MikroTik 设备必须由专业人员安装。
+- 在操作任何设备之前，请了解与电路相关的危险，并熟悉预防事故的标准做法。
+- 本产品的最终处置应遵守所有国家法律和法规。
+- 设备安装必须符合当地和国家的电气规范。
+- 本产品仅供室内安装。请使本产品远离水、火、潮湿或高温环境。
+- 仅使用制造商批准且可在本产品原包装中找到的电源和附件。
+- 在将系统连接到电源之前，请阅读安装说明。
+- 无法保证不当使用本设备不会导致事故或损坏。请谨慎使用本产品，风险自负！
+- 设备发生故障时，请断开其电源。最快的方法是将电源插头从电源插座中拔出。
+- 客户有责任遵守所在国家和地区的法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 设备必须由专业人员安装。
 
 ## 快速入门 {#quickstart}
 
@@ -43,7 +39,7 @@ hEX PoE lite 是一款具有五个以太网端口的路由器。它有一个 USB
 
 ## 供电 {#powering}
 
-该板卡可通过电源插孔或第一个以太网端口（无源 PoE）供电：
+该板可通过电源插孔或第一个以太网端口（Passive PoE）接受供电：
 
 - 直流电源插孔（外径 5.5 mm、内径 2 mm，母头，正极插针）支持 8-28 V DC；
 - 第一个以太网端口支持无源 PoE，电压 8-28 V DC。
@@ -56,9 +52,9 @@ hEX PoE lite 是一款具有五个以太网端口的路由器。它有一个 USB
 
 ## 配置 {#configuration}
 
-登录后，建议在 QuickSet 菜单中点击“Check for updates”按钮，将 RouterOS 软件更新到最新版本可确保最佳的性能和稳定性。对于无线型号，请确保已选择设备使用所在的国家/地区，以符合当地法规。
+登录后，建议在 QuickSet 菜单中点击“Check for updates”按钮，因为将 RouterOS 软件更新到最新版本可确保最佳性能和稳定性。对于无线型号，请确保已选择设备将使用的国家/地区，以符合当地法规。
 
-除本文档所述内容外，RouterOS 还包含许多配置选项。建议先查阅 [RouterOS 文档](https://mt.lv/help)，熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。为便于恢复，可以从网络引导设备，请参阅[复位按钮](./hardware/hex-poe-lite/#reset-button)。
+RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先参阅 [RouterOS 文档](https://mt.lv/help)，以熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻断）。如需恢复，可从网络引导设备，详情请参阅[复位按钮](./hardware/hex-poe-lite/#reset-button)。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
@@ -67,13 +63,13 @@ hEX PoE lite 是一款具有五个以太网端口的路由器。它有一个 USB
 
 ## Reset 按钮 {#reset-button}
 
-Reset 按钮有以下三种功能：
+reset 按钮有三种功能：
 
 - 当绿色 LED 开始闪烁时松开按钮，即可将 RouterOS 配置重置为默认值。
 - 当 LED 变为常亮绿色时松开按钮，即可清除所有配置和默认值。
 - 当 LED 熄灭后（约 20 秒）松开按钮，即可让设备搜索 Netinstall 服务器（通过网络重新安装 RouterOS 时需要）。
 
-无论使用上述哪种方式，只要在给设备通电之前按下按钮，系统都会加载备份 RouterBOOT 引导程序。该功能适用于 RouterBOOT 调试和恢复。
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## 规格 {#specifications}
 

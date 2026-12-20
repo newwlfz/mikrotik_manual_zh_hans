@@ -2,11 +2,7 @@
 title: "hAP lite TC"
 slug: /hap-lite-tc
 source: https://manual.mikrotik.com/hardware/hap-lite-tc
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:59:39.669Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hap-lite-tc-b85748c1a4df75217b1913049f329293.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -95,7 +91,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -176,8 +172,8 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 ## Innovation, Science and Economic Development Canada
 
 **IC:** 7442A-9412ND
-本设备符合加拿大工业部免许可 RSS 标准。操作须满足以下两个条件：（1）本设备不得造成干扰；（2）本设备必须接受任何干扰，包括可能导致设备非预期操作的干扰。
-本设备符合加拿大工业部适用于免许可无线电设备的 CNR。其使用须满足以下两个条件：（1）本设备不得产生干扰；（2）本设备用户必须接受所受到的任何无线电干扰，即使该干扰可能影响设备的正常运行。
+本设备符合加拿大工业部免许可 RSS 标准。操作须满足以下两个条件：（1）本设备不得产生干扰；（2）本设备必须接受任何干扰，包括可能导致设备工作异常的干扰。
+本设备符合加拿大工业部适用于免许可无线电设备的 CNR。仅在满足以下两个条件时允许操作：（1）本设备不得产生干扰；（2）设备用户必须接受所受到的任何无线电干扰，即使该干扰可能影响其正常运行。
 
 本 B 类数字设备符合加拿大 ICES-003 标准。
 
@@ -244,9 +240,9 @@ Mikrotīkls SIA 特此声明，无线电设备型号 RB941-2nD-TC 符合指令 2
 
 ### 频段使用条款 {#frequency-bands-terms-of-use}
 
-| **频率范围（适用型号）** | **使用信道** | **最大输出功率（EIRP）** | **限制** |
+| **频率范围（适用于相应型号）** | **使用的信道** | **最大输出功率（EIRP）** | **限制** |
 | --- | --- | --- | --- |
-| 2400 - 2483.5 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用不受任何限制 |
+| 2400 - 2483.5 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国均可无限制使用 |
 
 **客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。**
 

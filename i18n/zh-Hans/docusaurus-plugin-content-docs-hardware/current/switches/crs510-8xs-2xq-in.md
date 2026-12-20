@@ -2,11 +2,7 @@
 title: "CRS510-8XS-2XQ-IN"
 slug: /crs510-8xs-2xq-in
 source: https://manual.mikrotik.com/hardware/crs510-8xs-2xq-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:55:06.597Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS510-8XS-2XQ-IN](/img/da327122ff8856a5.jpg)
@@ -40,20 +36,20 @@ translation_source: "llm"
 
 ## 安装 {#mounting}
 
-本设备设计用于室内，可使用随附的机架安装件安装在机架式机箱中，也可放置在桌面上。如果希望将设备放置在平整表面上，请在路由器底部安装橡胶脚垫；如果指定用途为机架式机箱，请使用十字螺丝刀在设备两侧安装机架安装耳：
+该设备专为室内使用而设计，可使用随附的机架安装件安装在机架式机箱中，也可放置在桌面上。如果希望将设备放置在平坦表面上，请在路由器底部安装橡胶脚垫；如果指定用于机架式机箱，请使用十字螺丝刀将机架挂耳安装到设备两侧：
 
 - 如图所示，在设备两侧安装机架耳，并拧紧四颗螺钉将其固定到位。
 - 将设备放入机架式机箱，并与孔位对齐，使设备顺利安装。
 - 拧紧螺钉将其固定到位。
 ![用四颗螺钉固定在设备侧面的机架安装耳](/img/27bf22aa32ecbced.webp)
 
-本设备的 IP 防护等级为 IPX0。设备无防水保护，请确保将设备放置在干燥且通风的环境中。建议设备使用屏蔽 Cat5/6 电缆。本设备的安装*和配置应由合格人员完成。*
+该设备的 IP 防护等级为 IPX0。该设备不具备防水保护，请确保将设备放置在干燥通风的环境中。建议为本设备使用屏蔽 Cat5/6 线缆。本设备的安装*和配置应由具备资质的人员完成。*
 
 ## 配置 {#configuration}
 
-RouterOS 的完整文档位于：https://mt.lv/help。您可以在 Web 浏览器中使用 WebFig 配置设备，或使用“WinBox”配置工具：https://mt.lv/winbox。**提供多种配置方法以确保可访问性。**
-**要开始设置，请在 Web 浏览器中打开 http://192.168.88.1。如果 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡来查找设备。继续使用 MAC 地址进行连接。用户名为“admin”，没有密码（或者，对于某些型号，请查看贴纸上的用户密码和无线密码）。
-该设备配备 RJ45 串口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。为进行恢复，可从网络重新安装设备，请参阅复位按钮。
+RouterOS 的完整文档位于：https://mt.lv/help。可使用 WebFig 在网页浏览器中配置设备，或使用“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性。**
+**要开始设置，请在网页浏览器中打开 http://192.168.88.1。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡查找设备。请使用 MAC 地址继续连接。用户名为“admin”，没有密码（或者对于某些型号，请查看贴纸上的用户密码和无线密码）。
+设备配备一个 RJ45 串口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。出于恢复目的，可以从网络重新安装设备，请参阅 Reset 按钮。
 
 Marvell Prestera 交换芯片功能用户手册
 
@@ -100,7 +96,7 @@ RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后
 
 ![CRS510-8XS-2XQ-IN accessories: two IEC cords, rack ears for CRS510, K10 screw kit and connector plug](/img/ef3af0d9213c99f8.webp)
 
-请访问帮助页面，查看 MikroTik SFP 模块兼容性与配置表：MikroTik 有线接口兼容性
+请访问帮助页面，了解 MikroTik SFP 模块兼容性与配置表：MikroTik wired interface compatibility
 
 ## 操作系统支持 {#operating-system-support}
 

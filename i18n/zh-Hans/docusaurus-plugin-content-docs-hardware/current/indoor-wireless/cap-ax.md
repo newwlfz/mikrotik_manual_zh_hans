@@ -2,11 +2,7 @@
 title: "cAP ax"
 slug: /cap-ax
 source: https://manual.mikrotik.com/hardware/cap-ax
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T16:33:41.165Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/cap-ax-d5d0d46483e8b5f6090b934f18d26a7e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -33,20 +29,20 @@ translation_source: "llm"
 
 ## 快速入门 {#quickstart}
 
-- 确保互联网服务提供商（ISP）允许硬件变更并自动分配 IP 地址；
-- 将 ISP 线缆连接到 Ethernet1 端口；
+- 确保互联网服务提供商 (ISP) 允许硬件变更并自动分配 IP 地址；
+- 将 ISP 网线连接到 Ethernet1 端口；
 - 将设备连接到电源；
-- 通过除 Ethernet1 以外的任意端口或无线网络“MikroTik-...”连接到设备（务必查看贴纸上的无线密码）；
-- 使用移动应用程序建立连接。或者，使用 Web 浏览器中的 WebFig，或使用位于 https://mt.lv/winbox 的“WinBox”配置工具。**提供多种配置方式以确保可访问性；**
-- 在所选工具中使用默认 IP 地址 192.168.88.1 开始配置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”标签页查找设备；
-- 继续使用 MAC 地址进行连接。用户名为“admin”，没有密码（某些型号请查看贴纸上的用户密码和无线密码）；
-- 选择“Check for updates”按钮，并将 RouterOS 更新到最新版本；
-- 如需手动更新设备，请访问 mikrotik.com，选择对应型号，并在“Downloads”部分查找所需的软件包；
+- 通过任意端口（Ethernet1 除外）或无线网络“MikroTik-...”连接到设备（务必查看贴纸上的无线密码）；
+- 使用移动应用程序建立连接。或者，在网页浏览器中使用 WebFig，或使用位于 https://mt.lv/winbox 的“WinBox”配置工具。**提供多种配置方法以确保可访问性；**
+- 使用默认 IP 地址 192.168.88.1 在所选工具中开始配置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”标签页查找设备；
+- 继续使用 MAC 地址进行连接。用户名为“admin”，没有密码（或者，对于某些型号，请查看贴纸上的用户密码和无线密码）；
+- 选择“Check for updates”按钮，将 RouterOS 更新到最新版本；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
-- 将 RouterOS 软件升级到最新版本，可确保最佳性能、稳定性和安全更新；
-- 在“QuickSet”菜单中设置以下内容：选择所在国家，以应用国家法规设置；
+- 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
+- 在“QuickSet”菜单中设置以下内容：选择您所在的国家/地区，以应用国家/地区法规设置；
 - 在左侧字段中设置无线网络密码；
-- 在下方字段中设置路由器密码。
+- 在底部字段中设置路由器密码。
 
 ## 供电 {#powering}
 
@@ -79,13 +75,13 @@ PoE-out 电流限制取决于输入电压。低于 30 V 时，每个端口的限
 
 默认情况下，设备配置为无线接入点，第一个以太网端口（Eth1）配置为 DHCP Client，第二个接口与无线接口桥接在一起。桥接接口上配置了 DHCP Server。
 
-登录后，在 QuickSet 菜单中点击“Check for updates”按钮。将 RouterOS 更新到最新版本可获得最佳性能和稳定性。
+登录后，在 QuickSet 菜单中单击“Check for updates”按钮。将 RouterOS 更新到最新版本可获得最佳性能和稳定性。
 
 对于无线型号，请确保已选择设备使用所在的国家/地区，以符合当地法规。
 
-除本文档所述内容外，RouterOS 还包含许多配置选项。有关概述，请参阅 [RouterOS 文档](https://mt.lv/help)。如果没有可用的 IP 连接，请使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址。默认情况下，来自 Internet 端口的所有访问均被阻止。
+RouterOS 除本文档所述内容外还包含许多配置选项。有关概览，请参阅 [RouterOS 文档](https://mt.lv/help)。如果没有可用的 IP 连接，请使用 **WinBox** 工具 (https://mt.lv/winbox) 从 LAN 侧连接到设备的 MAC 地址。默认情况下，来自 Internet 端口的所有访问均被阻止。
 
-若要进行恢复，请从网络启动设备，详情请参阅 [Reset button](./hardware/cap-ax/#reset-button)。
+如需恢复，请从网络引导设备，参见[复位按钮](./hardware/cap-ax/#reset-button)。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
@@ -93,13 +89,13 @@ PoE-out 电流限制取决于输入电压。低于 30 V 时，每个端口的限
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
-- 在启动期间按住此按钮，直到绿色 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
-- 要使用 [Netinstall](./docs/tags/netinstall/) 实用程序重新安装 RouterOS，请让设备进入 BOOTP 模式。提供两个引导器选项：**Regular Booter** 和 **Backup Booter**。建议验证这两个选项，以防其中一个无法使用。
-  - **Regular Booter**：要进入 etherboot 模式，请在设备上电并等待 1–2 秒后按 **Reset** 按钮。
-  - **Backup Booter**：关闭设备电源。按住 **Reset** 按钮，然后打开设备电源。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，随后可使用 **Netinstall** 重新安装 RouterOS。具体取决于型号，该状态可能由 **USR、USER、System** 或 **ACT** LED，或 SFP 端口 LED 指示。
+- 如需使用 [Netinstall](./docs/tags/netinstall/) 工具重新安装 RouterOS，请将设备进入 BOOTP 模式。提供两种 booter 选项：**Regular Booter** 和 **Backup Booter**。建议验证这两个选项，以防其中一个无法工作。
+  - **Regular Booter:** 要进入 etherboot 模式，请在设备通电并等待 1–2 秒后按下 **Reset** 按钮。
+  - **Backup Booter:** 关闭设备电源。按住 **Reset** 按钮，然后给设备通电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，准备好使用 **Netinstall** 重新安装 RouterOS。具体取决于型号，这可能会通过 **USR, USER, System** 或 **ACT** LED 指示，或通过 SFP 端口 LED 指示。
 
 无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
@@ -164,12 +160,12 @@ PoE-out 电流限制取决于输入电压。低于 30 V 时，每个端口的限
 
 ![QR code for the MikroTik mobile app](/img/9bcba09a7b6a0d53.webp)
 
-- 扫描二维码并选择所需操作系统。
+- 扫描 QR 码并选择所需操作系统。
 - 安装并打开应用程序。
-- 选择 **Connect**，通过无线网络与设备建立连接。在贴纸上查看无线密码。
-- 用户名为 “**admin**”，默认无密码（部分型号请在贴纸上查看用户名和无线密码）。
-- 选择 Quick Setup，应用程序将通过几个简单步骤引导完成所有基本配置设置。
-- 可使用高级菜单完整配置所有必要设置。
+- 选择 **Connect**，通过无线网络与设备建立连接。查看贴纸上的无线密码。
+- 用户名为“**admin**”，无密码（对于某些型号，请查看贴纸上的用户名和无线密码）。
+- 选择 Quick Setup，应用程序将在几个简单步骤中引导你完成所有基本配置设置。
+- 可使用高级菜单来完整配置所有必要的设置。
 
 ## 注意 {#notice}
 
@@ -197,18 +193,18 @@ PoE-out 电流限制取决于输入电压。低于 30 V 时，每个端口的限
 本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来判断），建议用户尝试通过以下一项或多项措施来纠正干扰：
 
 - 重新调整接收天线的方向或位置。
-- 增大设备与接收器之间的距离。
-- 将设备连接到与接收器所在电路不同的插座。
-- 咨询经销商或有经验的无线电/电视技术人员以寻求帮助。
-FCC 警告：未经合规责任方明确批准的任何更改或修改，都可能导致用户失去操作本设备的权限。
+- 增大设备与接收器之间的间隔。
+- 将设备连接到与接收器所连电路不同的插座上。
+- 咨询经销商或有经验的无线电/电视技术人员以获取帮助。
+FCC 警告：未经合规责任方明确批准的任何更改或修改，都可能导致用户无权操作本设备。
 
 本设备符合 FCC 规则第 15 部分的规定。其运行须满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致意外运行的干扰。
 
 注意：本设备已在外围设备上使用屏蔽电缆进行测试。必须使用屏蔽电缆连接本设备，以确保合规。
 
-**射频辐射暴露：**本 MikroTik 设备符合 FCC 和 IC 针对非受控环境规定的射频辐射暴露限值。安装和操作本 MikroTik 设备时，与您的身体、职业用户或公众的距离不得小于 30 厘米。
+**射频辐射暴露：** 本 MikroTik 设备符合 FCC 和 IC 针对非受控环境规定的辐射暴露限值。安装和操作本 MikroTik 设备时，与您的身体、职业用户或公众的距离不得小于 30 厘米。
 
-**FCC 法规限制该设备仅限室内使用。**
+**FCC 法规限制本设备仅可在室内使用。**
 
 ## Innovation, Science and Economic Development Canada
 
@@ -286,7 +282,7 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 限制仅适用于 5 GHz。
 
-(EN) 技术规格 / (DE) Technische Spezifikationen / (FR) Spécifications techniques / (IT) Specifiche tecniche / (ES) Especificaciones técnicas / (RU) Технические характеристики：
+（EN）技术规格 / （DE）技术规格 / （FR）技术规格 / （IT）技术规格 / （ES）技术规格 / （RU）技术规格：
 
 (EN) 产品电源输入选项(DE) 产品电源输入选项(FR) 产品电源输入选项(IT) 产品电源输入选项(ES) 产品电源输入选项(RU) 产品电源输入选项
 (EN) DC 适配器输出规格(DE) DC 适配器输出规格(FR) DC 适配器输出规格(IT) DC 适配器输出规格(ES) DC 适配器输出规格(RU) DC 适配器输出规格

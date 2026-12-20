@@ -2,11 +2,7 @@
 title: "LHG XL 5 ac"
 slug: /lhg-xl-5-ac
 source: https://manual.mikrotik.com/hardware/lhg-xl-5-ac
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![LHG XL 5 ac](/img/ec158eb4a218ea81.jpg)
@@ -60,7 +56,7 @@ translation_source: "llm"
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住该按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAPs 模式（共 10 秒）。
@@ -169,6 +165,6 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBLHGG-5acD-XL 符合 2014/
 | --- | --- | --- | --- |
 | 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用均不受限制 |
 
-**用户有责任遵守当地国家法规，包括在合法频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！** *根据委员会决定 2000/299/EC（2000 年 4 月 6 日），该产品属于 Class 2 范围。*
+**客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、线缆要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装！** *根据 Commission Decision 2000/299/EC（2000 年 4 月 6 日），该产品属于 Class 2 的范畴。*
 
 本 MikroTik 设备符合 ETSI 规定中 WLAN 最大发射功率限值。详细信息请参阅上文的《符合性声明》。 / This MikroTik device meets Maximum WLAN transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.

@@ -2,11 +2,7 @@
 title: "LtAP LR8 LTE kit"
 slug: /ltap-lr8-lte-kit
 source: https://manual.mikrotik.com/hardware/ltap-lr8-lte-kit
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:58:53.778Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ltap-lr8-lte-kit-eeb73bd200953b5a8ca3fc070627ae4b.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -29,7 +25,7 @@ translation_source: "llm"
 - 客户有责任遵守当地国家法规，包括在合法频率信道内运行、满足发射功率和布线要求，以及遵守动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装。
 - 本设备为 A 类设备。在家庭环境中，本产品可能造成无线电干扰，此时用户可能需要采取适当措施。
 
-**射频辐射暴露：** 本 MikroTik 设备符合欧盟针对非受控环境规定的辐射暴露限值。安装和操作本 MikroTik 设备时，与您的身体、职业用户或公众的距离不得小于 30 厘米。
+**射频辐射暴露：** 本 MikroTik 设备符合欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 30 厘米。
 
 ## 快速入门 {#quickstart}
 
@@ -55,26 +51,26 @@ translation_source: "llm"
 
 - 内置 2 GHz 无线接入点模块，支持 AP/station/bridge/p2p 模式。板载内置 PIF 天线，并提供用于外接天线的 MMCX 连接器（可通过软件选择）。
 - 两个 miniPCIe 插槽和三个 SIM 插槽。
-- 内置 GPS 模块，带一个外置 SMA 连接器。
-- 千兆以太网端口，支持自动纠正直连/交叉网线（Auto MDI/X）。连接其他网络设备时，可使用直通线或交叉线。以太网端口支持从无源 PoE 供电器接收 12-30 V DC 供电。
-- 一个 DB9 RS232 串口，用于串口控制台访问。配置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。
+- 内置 GPS 模块，带外接 SMA 连接器。
+- 千兆以太网端口，支持自动交叉/直通线缆修正（Auto MDI/X）。可使用直通或交叉线缆连接到其他网络设备。以太网端口接受来自无源 PoE 注入器的 12-30 V DC 供电。
+- 一个 DB9 RS232 串行端口，用于串行控制台访问。配置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。
 - 一个 USB 2.0 端口。
-- R11e-LR8，带外置 SMA 连接器的 miniPCIe 卡。
+- R11e-LR8，带外接 SMA 连接器的 miniPCIe 卡。
 
 ## 安装 {#mounting}
 
-- 可以使用随附的四颗螺钉和本机上的四个预留孔，将设备安装在墙面上。
-- 端口由一个小门保护，该门由两颗螺钉固定。拆下小门即可接触以太网端口、天线接头、SIM 卡槽等。
-- 小门为所有可用端口预留了开口，因此可以穿引所有必要的线缆，但请仅打开实际需要使用的开口。
-- 机壳上预留了多个外接天线位置，请使用合适尺寸的钻头将其打开。操作时请小心并测量所选天线，确保安装后不会碰到内部 PCB 板。
+- 可使用随附的四颗螺钉和机身上的四个预留孔将设备安装到墙上。
+- 端口由一个小舱门保护，该舱门用两颗螺钉固定。拆下舱门即可露出以太网端口、天线接头、SIM 卡槽等。
+- 舱门为所有可用端口预留了开孔，便于所有必要线缆穿过，但请仅敲开需要使用的开口。
+- 机壳上预留了多个外置天线位置，请使用合适尺寸的钻头开孔。请仔细测量所选天线，确保安装后不会接触内部 PCB 板。
 
 ![LtAP LR8 LTE kit bottom lid and mounting plate with numbered screw positions](/img/dc0a3d4ff60b80cb.webp)
 
-该设备可在室内和室外使用。防护等级为 IP54。
+设备可在室内和室外使用。防护等级为 IP54。
 
-如果打算在室外安装，请确保所有线缆开口朝下。设备上用向上箭头标示了安装方向。使用 PoE 注入器和适当的接地。建议使用 Cat6 屏蔽线缆。
-警告！本设备的安装和运行应保证设备与人体之间至少保持 30 cm 的距离。在住宅环境中运行本设备可能会造成无线电干扰。
-设备外壳上预留了可钻孔的位置，用于安装外接 LTE 和 GPS 天线。请使用钻头钻出与所用天线线缆尺寸相符的孔。
+如果计划在室外安装，请确保所有线缆开口朝下。设备上以向上箭头标示安装方向。使用 PoE 注入器并正确接地。建议使用 Cat6 屏蔽线缆。
+警告！安装和操作本设备时，设备与人体之间应保持至少 30 cm 的距离。在住宅环境中使用本设备可能造成无线电干扰。
+设备外壳上设有可为外置 LTE 和 GPS 天线钻孔的位置。请使用钻头钻出适合所用天线线缆的孔。
 
 ## 配置 {#configuration}
 
@@ -162,22 +158,22 @@ translation_source: "llm"
 
 ![Antenna connector with red rubber seal and white washer fitted through the case wall](/img/03bc306812c7acce.webp)
 
-将设备重新装入外壳并用之前拆下的螺钉固定后，将移动运营商的 SIM 卡滑入 SIM 卡槽，芯片朝向按端口标签所示。卡槽支持 miniSIM（2FF）。SIM 卡槽 2 和 3 对应底部的 miniPCIe 插槽，可在 RouterOS 的“/system routerboard sim”菜单中切换。
+将设备重新装入机壳并用先前拆下的螺丝固定后，将移动运营商的 SIM 卡滑入 SIM 槽，芯片朝向如端口标签所示。该槽接受 miniSIM（2FF）。SIM 槽 2 和 3 适用于底部 miniPCIe 槽，并可在 RouterOS 的“/system routerboard sim”菜单中切换。
 
 ## Reset 按钮 {#reset-button}
 
-- 在启动期间按住此按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
-- 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。
+- 在启动期间按住此按钮，直到 LED 开始闪烁，松开按钮以重置 RouterOS 配置（共 5 秒）。
+- 继续按住 5 秒，LED 变为常亮，此时松开以开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。
 - 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。
-无论使用上述哪种方式，如果在设备通电之前按下按钮，系统都将加载备份的 RouterBOOT 引导程序。这适用于 RouterBOOT 调试和恢复。
+无论采用上述哪种方式，如果在设备通电前按住按钮，系统将加载备份 RouterBOOT loader。适用于 RouterBOOT 调试和恢复。
 
 ## 配件 {#accessories}
 
-包装内包含随设备附带的配件：
+包装内包含设备随附的配件：
 
-- K-67 紧固套件。包含四颗 4x25 mm 螺丝、四个 6x30 mm 膨胀管。
-- DC ⎓ 线缆（H4130-04PDB000R 3 mm 2x2P Housing）至（StripJacket 5 cm+WireEnd Strip/Tin 1 cm）24 AWG（黑/红/蓝/橙）0.35 m。
-- EU/US 开关电源 24 V、1.2 A、28.8 W、86.8%、VI、DC ⎓ 线缆：220 cm RA DC 插头 mod Hor CMC 短插头。
+- K-67 紧固套件。包含四颗 4x25 mm 螺钉、四个 6x30 mm 膨胀管。
+- 直流 ⎓ 线缆 (H4130-04PDB000R 3 mm 2x2P Housing) 至 (StripJacket 5 cm+WireEnd Strip/Tin 1 cm) 24 AWG（黑/红/蓝/橙）0.35 m。
+- 欧规/美规开关电源 24 V，1.2 A，28.8 W，86.8%，VI，直流 ⎓ 线缆：220 cm RA DC plug mod Hor CMC shorter plug。
 
 ## 操作系统支持 {#operating-system-support}
 
@@ -191,9 +187,9 @@ translation_source: "llm"
 
 - 扫描二维码并选择所需操作系统。
 - 安装并打开应用程序。
-- 默认情况下，IP 地址和用户名已预先填入。
-- 点击 Connect 通过无线网络建立与设备的连接。
-- 选择 Quick setup，应用程序将在几个简单步骤中引导你完成所有基本配置设置。
+- 默认情况下，IP 地址和用户名已预先填写。
+- 点击 Connect 通过无线网络与设备建立连接。
+- 选择 Quick setup，应用程序将通过几个简单步骤引导你完成所有基本配置设置。
 
 ## 注意 {#notice}
 

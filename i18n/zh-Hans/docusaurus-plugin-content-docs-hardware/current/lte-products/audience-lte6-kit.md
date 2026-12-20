@@ -2,11 +2,7 @@
 title: "Audience LTE6 kit"
 slug: /audience-lte6-kit
 source: https://manual.mikrotik.com/hardware/audience-lte6-kit
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:27:22.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![Audience LTE6 kit](/img/3a70e73b88a06312.webp)

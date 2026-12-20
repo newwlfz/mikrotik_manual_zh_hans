@@ -2,11 +2,7 @@
 title: "wAP LTE kit (2024)"
 slug: /wap-lte-kit-2024
 source: https://manual.mikrotik.com/hardware/wap-lte-kit-2024
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![wAP LTE kit (2024)](/img/24902baaeda47684.jpg)
@@ -59,18 +55,18 @@ translation_source: "llm"
 
 ## 安装 {#mounting}
 
-该设备可通过多种方式安装：壁挂、吸顶、抱杆，或放置到包装中随附的专用 MikroTik 固定座内。包装内随附带说明的钻孔模板，可帮助您安装以太网线缆并固定到天花板或墙面。包装内还包含用于放在吊顶板另一侧的钢制支架，以及两颗螺钉和墙用膨胀管。可使用扎带或钢制卡箍将设备固定到立杆上。
-为防止底盖打开，可使用另一种螺钉。随附一颗 Torx T20 安全螺钉，供可选使用。使用随附的 L 形扳手将其固定到底盖。更换螺钉的详细说明位于包装内。
+本设备可通过多种方式安装：墙壁、天花板、杆上，也可放置在包装内随附的专用 MikroTik 固定座中。包装内包含带说明的钻孔模板，可帮助安装以太网电缆并将其固定到天花板或墙壁。包装内还包含一个钢制支架，用于放置在活动吊顶板的另一侧，以及两颗螺钉和墙壁锚栓。可使用扎带或钢制卡箍将设备固定到杆上。
+可使用另一颗螺钉防止底盖打开。随附一颗 Torx T20 安全螺钉供可选使用。使用随附的 L 形扳手将其固定到底盖。更换螺钉的详细说明见包装内。
 
 本设备的 IP 防护等级为 IP54。
-户外安装时，确保所有线缆开口朝下。使用 PoE 注入器并正确接地。建议使用 Cat5/6 线缆。
-使用和安装本设备时，请注意最大允许暴露（MPE）安全距离，辐射体与身体之间至少保持 35 cm。
+在室外安装时，确保所有电缆开口朝下。使用 PoE 供电器并正确接地。建议使用 Cat5/6 电缆。
+使用和安装本设备时，请注意最大允许暴露量（MPE）安全距离，辐射体与身体之间至少保持 35 cm。
 
 **安装到桅杆或立杆上：**
 
 ![RBFTC11 pole mounting diagram with numbered steps 1 to 6 for bracket, clamps and lid](/img/b21639053eb61552.webp)
 
-** 建议使用电工胶带以增加材料之间的摩擦力。*
+** 建议使用电工胶带增加材料之间的摩擦力。
 
 - 将塑料扎带穿过孔洞，固定到钢制支架上。
 - 将支架安装到设备上。
@@ -141,18 +137,18 @@ translation_source: "llm"
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-- 无线模块 2.4 GHz 802.11b/g/n。
-- 1 个 10/100 以太网端口，支持自动交叉/直通线缆纠正（Auto MDI/X）。连接其他网络设备时，可使用直通线或交叉线。
+- 2.4 GHz 802.11b/g/n 无线模块。
+- 1 个 10/100 以太网端口，支持自动交叉/直通线缆修正（Auto MDI/X）。连接其他网络设备时，可使用直通线缆或交叉线缆。
 - miniPCI-e 插槽，用于安装所需的调制解调器。
 
 ## 配置 {#configuration}
 
-请选择“Check for updates”按钮，将 RouterOS 软件更新到最新版本，以确保最佳性能和稳定性。RouterOS 除了本文档中描述的内容外，还包含许多配置选项。建议访问 RouterOS 文档页面以熟悉各种功能：https://mt.lv/help 如果无法建立 IP 连接，可使用 WinBox 工具 (https://mt.lv/winbox) 从局域网侧连接到设备的 MAC 地址（默认情况下，所有来自互联网端口的访问均被阻止）。
-可以从网络引导设备，以便在需要恢复时重新安装 RouterOS。此操作可通过第一个以太网端口完成。具体操作方法请参见上文。
+应单击“Check for updates”按钮，并将 RouterOS 软件更新到最新版本，以确保最佳性能和稳定性。除本文档所述内容外，RouterOS 还包含许多配置选项。建议访问 RouterOS 文档页面以熟悉各种可用功能：https://mt.lv/help 如果 IP 连接不可用，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接设备的 MAC 地址（默认情况下，来自互联网端口的所有访问均被阻止）。
+可以从网络引导设备，以便在恢复时重新安装 RouterOS。该操作可通过第一个以太网端口完成。具体操作方法请参见上文。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动时按住此按钮，直到 LED 开始闪烁，松开按钮即可重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可启用 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。

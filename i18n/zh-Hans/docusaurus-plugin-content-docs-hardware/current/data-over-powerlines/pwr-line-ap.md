@@ -2,11 +2,7 @@
 title: "PWR-LINE AP"
 slug: /pwr-line-ap
 source: https://manual.mikrotik.com/hardware/pwr-line-ap
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:59:39.669Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/pwr-line-ap-3c17670e0eecf1811a8a7dd456e572ca.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -175,7 +171,7 @@ Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux app
 
 ## 乌克兰国家通信与信息化监管委员会{#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
-制造商：MikroTikls SIA, Brivibas gatve 214i，里加，拉脱维亚，LV1039。
+制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 
 Робоча частота (Максимальна вихідна потужність): 2480-2483.5 МГц (20 дБм).
 
@@ -195,4 +191,4 @@ Mikrotīkls SIA 特此声明，无线电设备类型 PWR-LINE AP 符合指令 20
 | --- | --- | --- | --- |
 | 2400-2483.5 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用均不受任何限制 |
 
-** 用户有责任遵守当地国家/地区的法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装！*
+**客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**

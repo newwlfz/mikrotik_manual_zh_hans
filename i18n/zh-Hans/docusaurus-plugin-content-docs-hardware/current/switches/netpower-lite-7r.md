@@ -2,11 +2,7 @@
 title: "netPower Lite 7R"
 slug: /netpower-lite-7r
 source: https://manual.mikrotik.com/hardware/netpower-lite-7r
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![netPower Lite 7R](/img/1945924a38e9ce30.jpg)
@@ -114,7 +110,7 @@ SwOS 是专为交换机设计的简易软件。建议从这里开始，了解其
 - 使用底部盖板下方的螺钉孔并拧紧，将设备固定到位。将 Ethernet 网线穿过开口引出，并连接到 Ethernet 端口。
 - 合上底部卡扣。
 
-钻孔前请仔细检查墙体中是否有电缆。
+钻安装孔前，请仔细检查墙内是否有电缆。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 

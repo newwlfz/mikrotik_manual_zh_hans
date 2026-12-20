@@ -2,11 +2,7 @@
 title: "GPeRx4"
 slug: /gperx4
 source: https://manual.mikrotik.com/hardware/gperx4
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/gperx4-d94eb6a4a4f43c315a48ec3c209cdf44.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -94,7 +90,7 @@ translation_source: "llm"
 
 ## 配件 {#accessories}
 
-包装内包含以下配件：
+该包装包含以下配件：
 
 - 安装支架，附带螺钉和膨胀管。
 
@@ -153,26 +149,26 @@ translation_source: "llm"
 
 ## Federal Communication Commission Interference Statement
 
-本设备已经过测试，符合 FCC 规则 Part 15 中 Class B 数字设备的限值要求。这些限值旨在为住宅环境中的安装提供合理保护，防止有害干扰。
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-本设备会产生、使用并可能辐射射频能量，若未按照说明安装和使用，可能对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。若本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来确定），建议用户尝试采取以下一种或多种措施来纠正干扰：
+本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来判断），建议用户尝试通过以下一项或多项措施来纠正干扰：
 
 - 调整接收天线的方向或位置。
-- 增大设备与接收器之间的距离。
-- 将设备连接到与接收器所连接电路不同的插座。
-- 咨询经销商或有经验的无线电/电视技术人员以寻求帮助。
+- 增大设备与接收器之间的间距。
+- 将设备连接到与接收器所接电路不同的插座上。
+- 咨询经销商或有经验的无线电／电视技术人员以寻求帮助。
 
-FCC 警告：任何未经合规责任方明确批准的更改或修改，均可能导致用户丧失操作本设备的权限。
+FCC 警告：未经合规责任方明确批准的任何变更或改装，都可能导致用户失去操作本设备的权限。
 
-本设备符合 FCC 规则第 15 部分的规定。操作须满足以下两个条件：(1) 本设备不得产生有害干扰；(2) 本设备必须接受接收到的任何干扰，包括可能导致不正常操作的干扰。
+本设备符合 FCC 规则第 15 部分的规定。其运行须满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致意外运行的干扰。
 
-注意：本设备已在屏蔽电缆条件下对周边设备进行了测试。为确保合规，必须使用屏蔽电缆连接本设备。
+注意：本设备已在外围设备上使用屏蔽电缆进行测试。必须使用屏蔽电缆连接本设备，以确保合规。
 
 ## Innovation, Science and Economic Development Canada
 
-本设备包含符合加拿大创新、科学和经济发展部免许可 RSS 标准的免许可发射器/接收器。操作须满足以下两个条件：(1) 本设备不得产生干扰。(2) 本设备必须接受任何干扰，包括可能导致设备不正常操作的干扰。
+本设备包含符合加拿大创新、科学和经济发展部免许可 RSS 标准的免许可发射器/接收器。操作须符合以下两个条件：(1) 本设备不得造成干扰。(2) 本设备必须接受任何干扰，包括可能导致设备运行异常的干扰。
 
 L’émetteur/récepteur exempt de licence contenu dans le présent appareil est conforme aux CNR d’Innovation, Sciences et Développement économique Canada applicables aux appareils radio exempts de licence. L’exploitation est autorisée aux deux conditions suivantes: 1) L’appareil ne doit pas produire de brouillage; 2) L’appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d’en compromettre le fonctionnement.
 

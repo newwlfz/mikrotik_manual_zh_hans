@@ -2,59 +2,55 @@
 title: "LDF 2"
 slug: /ldf-2
 source: https://manual.mikrotik.com/hardware/ldf-2
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![LDF 2](/img/6c7660fdb10c5220.webp)
 
 ## [LDF 2](https://mikrotik.com/product/ldf_2) (RBLDF-2nD)
 
-LDF（Lite dish feed）是一种内置天线的室外无线系统，用于安装在卫星偏馈天线上。
+LDF（Lite dish feed）是一种内置天线的室外无线系统，用于安装在卫星偏置天线（offset dish）上。
 
 ## 安全警告 {#safety-warnings}
 
-- 在操作任何设备之前，请了解电气电路相关的危险，并熟悉防止事故的标准做法。
-- 本产品的最终处置应遵循所有国家和地区的法律法规。
-- 将接入点安装到任何墙面上的所有安装方式均须获得当地主管部门的认可。
+- 在对任何设备进行操作之前，请了解与电路相关的危险，并熟悉防止事故的标准做法。
+- 本产品的最终处置应遵循所有国家法律法规。
+- 将接入点安装到任何墙面的所有安装方法均须获得当地主管部门的认可。
 - 设备的安装必须符合当地和国家的电气规范。
-- 本产品设计用于室外杆上安装。开始安装前请仔细阅读安装说明。未使用正确的硬件和配置，或未遵循正确的操作步骤，可能导致人员处于危险境地并损坏系统。
-- 仅使用制造商批准且可在本产品原包装中找到的电源和配件。
-- 在将系统连接到电源之前，请阅读安装说明。
-- 我们无法保证因不当使用设备而不会发生事故或损坏。请谨慎使用本产品，并自行承担操作风险！
-- 如果设备发生故障，请断开其电源。最快的方法是拔下电源插座上的电源插头。
-- 客户有责任遵守当地国家的法规，包括在法律允许的频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。
+- 本产品设计为安装在室外的立杆上。开始安装前请仔细阅读安装说明。未使用正确的硬件和配置，或未遵循正确的操作步骤，可能导致人员处于危险境地并损坏系统。
+- 仅使用制造商认可的电源和配件，这些均可在本产品的原包装中找到。
+- 将系统连接到电源之前，请阅读安装说明。
+- 无法保证因不当使用设备而不会发生事故或损坏。请谨慎使用本产品，风险自负！
+- 设备发生故障时，请断开其电源。最快的断开方式是将电源插头从电源插座中拔出。
+- 客户有责任遵守当地国家法规，包括在合法频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员进行安装。
 
 **射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
 ## 组装 {#assembly}
 
-该设备兼容常用于卫星电视的标准偏馈天线。偏馈支架为通用型，直径为 40 mm，LDF 可直接安装在其中。要将以太网线连接到 LDF，请按以下步骤操作：
+该设备兼容标准偏馈天线，这类天线常用于卫星电视。偏馈支架为通用型，直径 40 mm，LDF 可轻松放入其中。要将以太网线连接到 LDF 设备，请按以下步骤操作：
 
-- 按图示组装所有组件。如果使用成品线缆，请在一侧切开橡胶密封圈，并将其套到线缆上；自压接的线缆应在密封圈套到线缆后再进行压接；
+- 按图示组装所有组件。如果使用预制线缆，请在一侧剪开橡胶密封圈，以便将其套到线缆上。自行压接的线缆应在套上密封圈后再进行压接；
 - 将以太网线连接到 LDF 上的以太网接口；
-- 顺时针旋转，将固定螺母安装到 LDF 主体上；
-- 将橡胶密封圈滑入固定螺母，然后顺时针旋转压紧螺母，密封防水接头。
+- 顺时针旋转，将外壳螺母安装到 LDF 主体上；
+- 将橡胶密封圈滑入外壳螺母，然后顺时针旋转压紧螺母以密封防水接头。
 
 ![Drawing of the LDF 2 cable gland parts: Ethernet connector, housing nut, rubber seal and compression nut](/img/4697c94b5539fc15.webp)
 
 ## 安装到天线 {#assembling-on-dish}
 
-请务必按照右图所示，将 LDF 安装到偏馈支架的正确位置。设备向上朝向天线。
+请确保按右侧图片所示，将 LDF 设备安装到偏馈支架上的正确位置。设备朝上，面向天线。
 
 ![LDF 2 unit on the mounting arm of a dish, facing the dish, with the cable attached](/img/28d101453837d87d.webp)
 
 ![LDF 2 mounted on a satellite-style dish](/img/1a2a13170697f321.webp)
 
- 碟形天线将充当反射器，放大信号。组件的最终位置应按照左图所示安装到立杆或墙壁上。
+ 天线盘将充当反射器，放大信号。请按左图所示，将组件放置并安装到立杆或墙面上。
 
 ## 安装 {#mounting}
 
-本设备的 IP 防护等级为 IP54。
-该设备设计用于室外，请确保所有线缆开口朝下。使用 Cat6 网线连接 PoE injector。安装基础设施（塔架和桅杆）以及路由器本身必须正确接地。
+该设备的 IP 防护等级为 IP54。
+该设备专为户外使用而设计，请确保所有电缆开口朝下。使用 PoE 注入器和 Cat6 电缆。安装基础设施（塔架和桅杆）以及路由器本身必须正确接地。
 
 *本设备的安装和配置应由具备资质的人员完成。*
 *警告！安装和使用本设备时，设备与人体之间应保持至少 40 cm 的距离。在住宅环境中使用本设备可能产生无线电干扰。*
@@ -74,23 +70,23 @@ LDF（Lite dish feed）是一种内置天线的室外无线系统，用于安装
 
 按照以下简要步骤设置设备：
 
-- 使用以太网线将设备连接到随附的 PoE 供电器的 data+power 端；
-- 将 PoE 供电器的 data 端连接到计算机；
-- 将电源适配器连接到 PoE 供电器；
-- 通过 **WebFig** 或 **WinBox** 工具使用网页浏览器配置设备，地址为 [https://mt.lv/WinBox](https://mt.lv/WinBox)；提供多种配置方式以确保可访问性；
-- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，进入 **Neighbors** 选项卡，然后点击 MAC 地址。用户名为“**admin**”，无密码（部分型号请查看贴纸上的用户名和无线密码）；
-- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
+- 使用以太网线缆将设备连接到随附 PoE 注入器的 data+power 端；
+- 将 PoE 注入器的 data 端连接到计算机；
+- 将电源适配器连接到 PoE 注入器；
+- 使用网页浏览器通过 **WebFig** 配置设备，或从 [https://mt.lv/WinBox](https://mt.lv/WinBox) 获取 **WinBox** 工具进行配置；提供多种配置方式以确保可访问性；
+- 打开 http://192.168.88.1 即可访问 **WebFig**；对于 **WinBox**，请下载该工具，进入 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，密码为空（某些型号请查看贴纸上的用户名和无线密码）；
+- 如需手动更新设备，请访问 mikrotik.com，选择型号，并在“Downloads”部分找到所需软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
-- 将 RouterOS 软件更新到最新版本可确保获得最佳性能、稳定性和安全更新；
-- 在“Quick Set”菜单中进行以下设置：选择您所在的国家/地区，以应用该国家/地区的法规设置；
+- 将 RouterOS 软件更新到最新版本可确保最佳性能、稳定性和安全更新；
+- 在“Quick Set”菜单中设置以下内容：选择所在国家/地区，以应用该国家/地区的法规设置；
 - 在左侧字段中设置无线网络密码；
 - 在底部字段中设置路由器密码。
 
 ## 配置 {#configuration}
 
-登录后，建议在 QuickSet 菜单中点击“Check for updates”按钮，将 RouterOS 软件更新到最新版本可确保获得最佳性能和稳定性。对于无线型号，请确保已选择设备将使用的国家/地区，以符合当地法规。
-除本文档所述内容外，RouterOS 还提供许多配置选项。建议从这里开始熟悉各项功能：https://mt.lv/help 如果无法建立 IP 连接，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。
-如需恢复，可将设备引导以重新安装，详情请参阅对应章节。
+登录后，建议在 QuickSet 菜单中点击“Check for updates”按钮，因为将 RouterOS 软件更新到最新版本可确保最佳的性能和稳定性。对于无线型号，请确保已选择设备使用所在的国家/地区，以符合当地法规。
+除本文档所述内容外，RouterOS 还包含许多配置选项。建议从这里开始熟悉各项功能：https://mt.lv/help 如果无法建立 IP 连接，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。
+为便于恢复，可以引导设备进行重新安装，请参阅章节 。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
@@ -99,7 +95,7 @@ LDF（Lite dish feed）是一种内置天线的室外无线系统，用于安装
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 开始闪烁，松开按钮即可重置 RouterOS 配置（总计 5 秒）；
 - 继续按住 5 秒，LED 常亮，此时松开可开启 CAP 模式。设备将开始寻找 CAPsMAN 服务器（总计 10 秒）；
@@ -227,6 +223,6 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBLDF-2nD 符合指令 2014
 | --- | --- | --- | --- |
 | 2412-2472 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用均不受任何限制 |
 
-**客户有责任遵守当地国家/地区的法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装！**
+**客户有责任遵守当地国家法规，包括在法律允许的频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
 
 本 MikroTik 设备符合 ETSI 规定中 WLAN 最大发射功率限值。详细信息请参阅上文的《符合性声明》。 / This MikroTik device meets Maximum WLAN transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.

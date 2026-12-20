@@ -2,11 +2,7 @@
 title: "RB3011UiAS-RM"
 slug: /rb3011uias-rm
 source: https://manual.mikrotik.com/hardware/rb3011uias-rm
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:35:10.587Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/rb3011uias-rm-3552713c3adc44e39488b4b929de7427.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -54,8 +50,8 @@ RB3011UiAS-RM 是一款机架式有线路由器，配备 10 个千兆以太网�
 
 ### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- 将设备的以太网线连接到 PoE 适配器的 PoE 端口；
-- 将来自 LAN 的以太网线连接到 PoE 适配器的 LAN 端口，注意数据流和供电方向的箭头；
+- 将设备上的以太网线连接到 PoE 适配器的 PoE 端口；
+- 将以太网线从 LAN 连接到 PoE 适配器的 LAN 端口，注意数据和电力流向的箭头；
 - 将电源线连接到适配器，然后将电源线插入电源插座。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
@@ -80,7 +76,7 @@ RB3011UiAS-RM 是一款机架式有线路由器，配备 10 个千兆以太网�
 使用 Cat5/6 线缆。
 *本设备的安装和配置应由具备资质的人员完成。*
 
-工作湿度范围为 5% 至 95%，无冷凝。
+工作湿度可为 5% 至 95%，无冷凝。
 
 ## 配置 {#configuration}
 

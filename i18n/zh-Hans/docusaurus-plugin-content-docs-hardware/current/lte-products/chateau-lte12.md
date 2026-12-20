@@ -2,11 +2,7 @@
 title: "Chateau LTE12"
 slug: /chateau-lte12
 source: https://manual.mikrotik.com/hardware/chateau-lte12
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:27:22.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![Chateau LTE12](/img/917e5b584a337097.jpg)
@@ -17,15 +13,15 @@ Chateau 是一款家用路由器，用于配合蜂窝网络运营商的 SIM 卡�
 
 ## 安全警告 {#safety-warnings}
 
-- 在对任何设备进行操作之前，请了解与电路相关的危险，并熟悉防止事故的常规做法。
-- 本产品的最终处置应遵循所有国家和地区的法律法规。
-- 设备的安装必须符合当地和国家的电气规范。
-- 本产品仅适合室内安装。请使本产品远离水、火、潮湿或高温环境。
-- 仅使用制造商认可的电源和附件，这些可在本产品的原包装中找到。
-- 在将系统连接到电源之前，请阅读安装说明。
-- 我们无法保证因设备使用不当而不会发生事故或损坏。请谨慎使用本产品，风险自负！
-- 如果设备发生故障，请断开其电源。最快的方法是将电源插头从电源插座中拔出。
-- 用户有责任遵守当地国家的法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择 (DFS) 要求。所有 MikroTik 无线电设备必须由专业人员安装。
+- 在操作任何设备之前，请注意电路相关的危险，并熟悉预防事故的标准操作规范。
+- 本产品的最终处置应遵循所有国家法律法规。
+- 设备安装必须符合当地和国家的电气规范。
+- 本产品仅限室内安装。请将本产品远离水、火、潮湿或高温环境。
+- 仅使用制造商认可的电源和配件，可在本产品的原包装中找到。
+- 将系统连接到电源之前，请阅读安装说明。
+- 因设备使用不当而引发的事故或损坏，无法保证不会发生。请谨慎使用本产品，操作风险自负！
+- 设备故障时，请断开电源。最快的方法是从电源插座上拔下电源插头。
+- 客户有责任遵守当地国家法规，包括在合法频率信道、输出功率、布线要求以及动态频率选择（DFS）要求范围内运行。所有 MikroTik 无线电设备必须由专业人员安装。
 
 **射频辐射暴露：** 本 MikroTik 设备符合欧盟针对非受控环境规定的辐射暴露限制。无论职业用户还是公众，本 MikroTik 设备在安装和操作时，与身体的距离不得小于 20 厘米。
 
@@ -36,12 +32,12 @@ Chateau 是一款家用路由器，用于配合蜂窝网络运营商的 SIM 卡�
 ![Chateau 5G ax rear ports connected to a power adapter and a computer](/img/cbc5361d4144eab4.webp)
 
 - 将计算机连接到其中一个以太网端口；
-- 可选 - 将外部天线连接到 SMA 接头（包装中不提供天线，请参阅“(link)”了解 Micro SIM 卡。）
+- 可选 - 将外置天线连接到 SMA 连接器（包装中不提供天线，有关 Micro sim 卡请参阅“(link)。
 - 模式按钮。
-- 外置盖板 (link)
+- 外置 (link) 的盖板
 - WPS (link)
-- 集成无线模块，工作于 2.4 GHz，采用 802.11b/g/n 协议。
-- 集成无线模块，工作于 5 GHz，采用 802.11a/n/ac 协议。
+- 集成无线模块，工作于 2.4 GHz，支持 802.11b/g/n 协议。
+- 集成无线模块，工作于 5 GHz，支持 802.11a/n/ac 协议。
 
 ## 安装 {#mounting}
 
@@ -58,11 +54,11 @@ Chateau 是一款家用路由器，用于配合蜂窝网络运营商的 SIM 卡�
 
 ## 配置 {#configuration}
 
-可通过 WebFig（使用网页浏览器）、WinBox 工具 https://mt.lv/winbox 或 (link) 完成配置。提供多种方法以确保可访问性。
+可通过 Web 浏览器使用 WebFig、WinBox 工具 https://mt.lv/winbox 或 (link) 进行配置。为确保可访问性，提供了多种方法。
 
 - 要访问 WebFig，请在浏览器中打开 http://192.168.88.1。
-- 对于 WinBox，请下载该工具，转到 Neighbors 选项卡，然后选择 MAC 地址。默认用户名为“admin”，**密码请查看设备贴纸**。
-应经常检查更新，以确保 RouterOS 软件保持最新状态，从而获得最佳性能和稳定性。在 WinBox 或 WebFig 中选择“Check for updates”按钮即可更新到最新版本。
+- 对于 WinBox，请下载该工具，转到 Neighbors 选项卡，然后选择 MAC 地址。默认用户名为“admin”，**在设备贴纸上查找密码**。
+应经常检查更新，以确保 RouterOS 软件保持最新，从而获得最佳性能和稳定性。在 WinBox 或 WebFig 中选择“Check for updates”按钮以更新至最新版本。
 
 必须插入有效的 SIM 卡或设置 eSIM，并保持互联网连接处于活动状态，更新才能生效。
 
@@ -72,12 +68,12 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ## 模式按钮 {#mode-button}
 
-Mode 按钮位于设备背面右侧（参见“”）
-Mode 按钮的默认配置为暗模式 - 关闭所有 LED。可在 RouterOS 中配置该按钮，使其运行任何用户指定的脚本。
+Mode 按钮位于设备背面右侧（参见“”）。
+Mode 按钮的默认配置为深色模式：关闭所有 LED。可在 RouterOS 中配置该按钮，以运行任意用户指定的脚本。
 
 ## 同步按钮 {#sync-button}
 
-sync 按钮位于设备顶部。如果已在无线接口上配置 WPS Sync 按钮，则可使用该按钮连接新客户端。
+Sync 按钮位于设备顶部。WPS Sync 按钮如果在无线接口上已配置，可用于连接新客户端。
 
 ![WPS button symbol](/img/c76f6511aa4e14f0.webp)
 
@@ -108,12 +104,12 @@ Blue: LTE
 
 ![Three SIM cards: small card in an adapter, micro SIM with a check mark, large card with a cross](/img/a0db691ac4861274.webp)
 
-SIM 卡槽设计用于 Micro SIM 卡。
-Nano SIM 卡的厚度不同，不建议配合卡套使用。
+SIM 卡槽专为 Micro SIM 卡设计。
+Nano SIM 卡的厚度不同，不建议使用转接卡。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动时按住此按钮，直至绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后会查找 CAPsMAN 服务器（共 10 秒）。
@@ -128,35 +124,35 @@ NetinstallWhen执行 Netinstall 时，确保 ROS 文件和 Netinstall 软件均�
 包装中包含设备随附的以下配件：
 
 - EU/US 开关电源 24 V ⎓，1.2 A，28.8 W，86.8 %，VI，线缆：150 cm。
-- CAT5E UTP 扁平电缆，8P8C，AWG32，1.5 m，白色。
+- CAT5E UTP 扁平线缆，8P8C，AWG32，1.5 m，白色。
 
 ## LTE 天线使用 {#lte-antenna-usage}
 
-SMA 连接器用于 LTE 天线。
+SMA 连接器用于连接 LTE 天线。
 
-设备背面的舱门后有两个外部天线连接器。
+设备背面舱门后有两个外置天线连接器。
 
-- 向上拉动以打开门。
+- 向上拉开舱门。
 - 将 LTE 天线拧到位于左侧的 SMA 连接器上。所用天线连接器或任何其他适配器的最大直径为 13 mm。
 
 ![Chateau LTE12 tightening an antenna onto an SMA connector](/img/b70ac6f60339b714.webp)
 
-使用一根天线时，连接到左侧的 SMA 连接器（ANT1）。
-仅在使用两根天线时，才能连接到右侧的 SMA 连接器（ANT4）。
+使用一个天线时，连接到左侧的 SMA 连接器（ANT1）。
+仅在使用两个天线时，才可连接到右侧的 SMA 连接器（ANT4）。
 
 ![Chateau LTE12 with one antenna on the left connector, and with two antennas](/img/d3359d36ecb577c0.webp)
 
-在设备关闭时连接和断开天线！
+请在设备关闭时连接和断开天线！
 设备上的 SMA 连接器为母头。
 
-应使用我们的天线 https://mikrotik.com/product/mant_lte_5o
+请使用我们的天线 https://mikrotik.com/product/mant_lte_5o
 
-## 拆卸前盖以接触 PCB {#removing-front-cover-to-access-pcb}
+## 拆卸前盖以访问 PCB {#removing-front-cover-to-access-pcb}
 
-如需接触 PCB，可以拆卸前盖。
+如需访问 PCB，可拆下前盖。
 
 - 拆下中心螺丝；
-![Chateau 5G ax 背面，红色箭头标示螺丝和撬开后盖的边缘位置](/img/3c40f644b6453592.webp)
+![Chateau 5G ax 背面，红色箭头标示螺丝及撬开后盖的边缘位置](/img/3c40f644b6453592.webp)
 - 使用小螺丝刀在标记位置撬开盖子；
 - 继续向上撬开；
 ![Chateau 5G ax 侧视图，红色箭头标示后盖边缘](/img/ef5c2817560d190a.webp)

@@ -2,11 +2,7 @@
 title: "hAP ax³"
 slug: /hap-ax-3
 source: https://manual.mikrotik.com/hardware/hap-ax-3
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hap-ax-3-12ffd15b8d3b589dbe27a797f2517161.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -67,7 +63,7 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-除本文档所述内容外，RouterOS 还包含许多配置选项。有关概览，请参阅 [RouterOS 文档](https://mt.lv/help)。如果没有可用的 IP 连接，请使用 **WinBox** 工具（https://mt.lv/winbox），从 LAN 侧连接到设备的 MAC 地址。默认情况下，来自 Internet 端口的所有访问均被阻断。
+RouterOS 除本文档所述内容外还包含许多配置选项。有关概览，请参阅 [RouterOS 文档](https://mt.lv/help)。如果没有可用的 IP 连接，请使用 **WinBox** 工具 (https://mt.lv/winbox) 从 LAN 侧连接到设备的 MAC 地址。默认情况下，来自 Internet 端口的所有访问均被阻止。
 
 如需恢复，请从网络启动设备，详情请参阅 [Buttons and jumpers](./hardware/hap-ax-3/#buttons-and-jumpers)。
 
@@ -79,13 +75,13 @@ translation_source: "llm"
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
-- 在启动时按住此按钮，直到绿色 LED 灯开始闪烁，松开按钮即可重置 RouterOS 配置。
-- 继续按住复位按钮，直到 LED 常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
-- 要使用 [Netinstall](./docs/tags/netinstall/) 实用程序重新安装 RouterOS，请让设备进入 BOOTP 模式。有两个 booter 选项可用：**Regular Booter** 和 **Backup Booter**。建议对两个选项都进行验证，以防其中一个不起作用。
-  - **Regular Booter：**要进入 etherboot 模式，请在设备上电后等待 1–2 秒，然后按下 **Reset** 按钮。
-  - **Backup Booter：**关闭设备电源。按住 **Reset** 按钮，然后给设备上电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，可使用 **Netinstall** 重新安装 RouterOS。根据型号不同，这可能通过 **USR、USER、System** 或 **ACT** LED，或 SFP 端口 LED 来指示。
+- 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
+- 如需使用 [Netinstall](./docs/tags/netinstall/) 工具重新安装 RouterOS，请将设备进入 BOOTP 模式。提供两种 booter 选项：**Regular Booter** 和 **Backup Booter**。建议验证这两个选项，以防其中一个无法工作。
+  - **Regular Booter:** 要进入 etherboot 模式，请在设备通电并等待 1–2 秒后按下 **Reset** 按钮。
+  - **Backup Booter:** 关闭设备电源。按住 **Reset** 按钮，然后给设备通电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，准备好使用 **Netinstall** 重新安装 RouterOS。具体取决于型号，这可能会通过 **USR, USER, System** 或 **ACT** LED 指示，或通过 SFP 端口 LED 指示。
 
 无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
@@ -174,11 +170,11 @@ FCC 警告：未经合规责任方明确批准的任何更改或修改，都可�
 
 注意：本设备已在外围设备上使用屏蔽电缆进行测试。必须使用屏蔽电缆连接本设备，以确保合规。
 
-**核准的 2.4 GHz 天线：**
+**已批准的 2.4 GHz 天线：**
 
 - 3.36 dBi omni-directional (HGO-antenna-IN).
 
-**核准的 5 GHz 天线：**
+**已批准的 5 GHz 天线：**
 
 - 6.01 dBi omni-directional (HGO-antenna-IN).
 

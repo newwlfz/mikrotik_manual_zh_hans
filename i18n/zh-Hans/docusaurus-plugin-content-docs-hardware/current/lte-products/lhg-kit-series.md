@@ -2,11 +2,7 @@
 title: "LHG kit-series"
 slug: /lhg-kit-series
 source: https://manual.mikrotik.com/hardware/lhg-kit-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:57:25.311Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![LHG kit-series](/img/7c2295886e9fa394.webp)
@@ -32,7 +28,7 @@ translation_source: "llm"
 - 客户有责任遵守当地国家的法规，包括在合法频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装。
 - 本设备为 A 类设备。在家庭环境中，本产品可能产生无线电干扰，此时用户可能需要采取适当措施。
 
-**射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。安装和操作本 MikroTik 设备时，与您的身体、职业用户或公众的距离不得小于 130 厘米。
+**射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和运行距离您的身体、职业用户或公众不得小于 130 厘米。
 
 ## 快速入门 {#quickstart}
 
@@ -65,12 +61,12 @@ translation_source: "llm"
 
 ## 外壳组装 {#case-assembly}
 
-- 将两个支脚滑入 LHG 外壳的相应侧面以将其安装，支脚不同且不可互换（从正面观察产品时，使以太网端口盖朝向自己，标记为 R 的支脚用于右侧，标记为 L 的支脚用于左侧）。
-- 将组装好的 LHG 设备卡入网格相应的中央位置。
-- 使用随附的两颗自攻螺钉固定两个支脚（十字螺丝刀 PH2）。
-包装中还包含接地线连接器和 5 度角度适配器，便于向上或向下倾斜调整。请参阅相关段落。
+- 将两条支腿滑入 LHG 外壳的相应侧面以进行安装；两条支腿各不相同，不可互换（观察产品时，使以太网端口盖板位于正前方，标记为 R 的支腿用于右侧，标记为 L 的支腿用于左侧）。
+- 将组装好的 LHG 设备卡入网格中合适的中心位置。
+- 使用随附的两颗自攻螺钉固定两条支腿（十字螺丝刀 PH2）。
+包装中还包含接地电缆连接器和 5 度角度适配器，便于向上或向下倾斜调节。请参阅相应段落。
 
-## 打开机壳盖 {#opening-the-case-cover}
+## 打开外壳盖 {#opening-the-case-cover}
 
 可选：如需访问 miniPCIe 插槽，需要打开设备顶盖。可使用大号一字螺丝刀或一枚小硬币作为开盖工具。开盖时务必格外小心，因为错误地打开卡扣可能导致其断裂！
 *本设备的安装和配置应由具备资质的人员完成。*
@@ -78,9 +74,9 @@ translation_source: "llm"
 
 ![LHG case cover opening in four steps with a screwdriver in the slots](/img/82b7fa2a4a679f2f.webp)
 
-抬起盖子时需额外注意，切勿使用尖锐物体强行撬动。
+抬起顶盖时的额外注意事项：请勿使用尖锐物体强行撬动。
 
-## miniPCIe 插槽用法 {#minipcie-slot-usage}
+## miniPCIe 插槽使用 {#minipcie-slot-usage}
 
 设备配备一个 miniPCIe 插槽，并根据具体型号已安装调制解调器。提供一个 SIM 插槽，用于配合 miniPCIe 调制解调器使用。该 SIM 插槽不单独使用。
 更换 miniPCIe 模块应由具备资质的人员执行，处理电气设备时请遵循安全预防措施：
@@ -100,7 +96,7 @@ translation_source: "llm"
 
 ## 供电 {#powering}
 
-设备可由 12-57 V 的 802.3af/at 电源和 Passive PoE 注入器供电（随附一个电源和一个 PoE 注入器）。
+该设备可通过 12-57 V 802.3af/at 电源供电，也可通过无源 PoE 注入器供电（随附一个电源和一个 PoE 注入器）。
 最大功耗 6 W。
 
 ### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
@@ -125,9 +121,9 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-登录后，应在 QuickSet 菜单中选择“Check for updates”按钮，因为将 RouterOS 软件更新到最新版本可确保获得最佳性能和稳定性。对于无线型号，请确保已选择设备使用所在的国家/地区，以符合当地法规。
-除本文档所述内容外，RouterOS 还包含许多配置选项。建议从此处开始熟悉各种功能：https://mt.lv/help 如果无法建立 IP 连接，可以使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。
-为便于恢复，可以将设备引导进入重新安装模式，请参阅相关章节 。
+登录后，应在 QuickSet 菜单中选择“Check for updates”按钮，因为将 RouterOS 软件更新至最新版本可确保最佳的性能和稳定性。对于无线型号，请确保已选择设备将要使用的国家/地区，以符合当地法规。
+除本文档所述内容外，RouterOS 还包含许多配置选项。建议从这里开始熟悉各项功能：https://mt.lv/help 如果没有可用的 IP 连接，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，Internet 端口的所有访问均被阻止）。
+如需恢复，可以将设备引导至重新安装模式，请参阅相关章节。
 
 ## 配件 {#accessories}
 
@@ -142,12 +138,12 @@ translation_source: "llm"
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
-- 在启动期间按住该按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）；
-- 继续按住 5 秒，LED 变为常亮，此时松开按钮即可启用 CAP 模式。设备随即开始查找 CAPsMAN 服务器（共 10 秒）；
-- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开按钮，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）；
-无论使用上述哪种方式，只要在设备通电之前按住该按钮，系统就会加载备份 RouterBOOT 加载程序。这对于 RouterBOOT 调试和恢复很有用。
+- 在启动期间按住此按钮，直到 LED 开始闪烁，松开按钮即可重置 RouterOS 配置（总计 5 秒）；
+- 继续按住 5 秒，LED 常亮，此时松开可开启 CAP 模式。设备将开始寻找 CAPsMAN 服务器（总计 10 秒）；
+- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 寻找 Netinstall 服务器（总计 15 秒）；
+无论使用上述哪种方式，如果在设备通电之前按下按钮，系统将加载备份 RouterBOOT 引导程序。适用于 RouterBOOT 调试和恢复。
 
 ## 模式按钮 {#mode-button}
 

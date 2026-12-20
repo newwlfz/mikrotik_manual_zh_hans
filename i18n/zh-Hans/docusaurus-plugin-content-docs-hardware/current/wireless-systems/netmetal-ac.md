@@ -2,11 +2,7 @@
 title: "NetMetal ac²"
 slug: /netmetal-ac
 source: https://manual.mikrotik.com/hardware/netmetal-ac
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:21:49.328Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![NetMetal ac²](/img/0d9b97cbb07a1832.webp)
@@ -61,7 +57,7 @@ translation_source: "llm"
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -121,7 +117,7 @@ LIST OF APPROVED 5GHz ANTENNAS:
 
 ## 规格 {#specifications}
 
-有关该产品的详细信息、规格、图片、下载和测试结果，请访问产品网页：https://mikrotik.com/product/netmetal_ax
+有关本产品的更多信息、规格、图片、下载和测试结果，请访问我们的网页：https://mikrotik.com/product/netmetal_ax
 
 ## 操作系统支持 {#operating-system-support}
 

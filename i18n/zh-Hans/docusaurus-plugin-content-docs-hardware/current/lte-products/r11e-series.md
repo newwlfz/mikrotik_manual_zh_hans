@@ -2,11 +2,7 @@
 title: "R11e 系列"
 slug: /r11e-series
 source: https://manual.mikrotik.com/hardware/r11e-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:57:25.311Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "R11e 系列"
 ---
 

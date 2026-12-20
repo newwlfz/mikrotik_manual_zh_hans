@@ -2,11 +2,7 @@
 title: "TG-BT5-IN"
 slug: /tg-bt5-in
 source: https://manual.mikrotik.com/hardware/tg-bt5-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:30:20.324Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/tg-bt5-in-c808773bd63bcc571c9cefe268e5bc79.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -17,15 +13,15 @@ TG-BT5-IN 是一款可立即使用的蓝牙标签，预装电池。软件手册�
 
 ## Software-related links
 
-有关如何使用 Android 应用配置该标签的指南，请访问以下链接：
+有关如何使用 Android 应用配置该标签的指南，请参见以下链接：
 
 适用于 Android 设备的 MikroTik Beacon Manager
 
-有关如何使用 iOS 应用配置该标签的指南，请访问以下链接：
+有关如何使用 iOS 应用配置该标签的指南，请参见以下链接：
 
-适用于 iOS 设备的 MikroTik Beacon Manager
+用于 iOS 设备的 MikroTik Beacon Manager
 
-有关标签广播格式的更多信息，请访问以下链接：
+有关标签广播格式的更多信息，请参阅以下链接：
 
 MikroTik Tag 广播格式
 

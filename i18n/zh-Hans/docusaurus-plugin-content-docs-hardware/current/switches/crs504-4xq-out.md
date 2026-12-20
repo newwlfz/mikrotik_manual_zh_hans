@@ -2,11 +2,7 @@
 title: "CRS504-4XQ-OUT"
 slug: /crs504-4xq-out
 source: https://manual.mikrotik.com/hardware/crs504-4xq-out
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:55:06.597Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS504-4XQ-OUT](/img/88498ad0f5a4d896.jpg)
@@ -56,9 +52,9 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-RouterOS 完整文档位于：https://mt.lv/help 可使用 WebFig 在 Web 浏览器中或使用“WinBox”配置工具 https://mt.lv/winbox 配置设备。**提供多种配置方法，以确保可访问性。**
-**要开始设置，请在 Web 浏览器中打开 http://192.168.88.1 开始设置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡查找设备。请继续使用 MAC 地址进行连接。用户名为“admin”，没有密码（或者，对于某些型号，请查看贴纸上的用户密码和无线密码）。
-设备配备 RJ45 串口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。如需恢复，可从网络重新安装设备，请参见 Reset 按钮。
+RouterOS 的完整文档位于：https://mt.lv/help。可使用 WebFig 在网页浏览器中配置设备，或使用“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性。**
+**要开始设置，请在网页浏览器中打开 http://192.168.88.1。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡查找设备。请使用 MAC 地址继续连接。用户名为“admin”，没有密码（或者对于某些型号，请查看贴纸上的用户密码和无线密码）。
+设备配备一个 RJ45 串口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。出于恢复目的，可以从网络重新安装设备，请参阅 Reset 按钮。
 
 Marvell Prestera 交换芯片功能用户手册
 
@@ -92,7 +88,7 @@ Marvell Prestera 交换芯片功能用户手册
 
 ![CRS504-4XQ-OUT accessories: 48 V 0.95 A power adapter, Gigabit PoE injector, hose clamp, K-41 and K-72 fastening sets](/img/da4a2e2f6fc0b0d2.webp)
 
-请访问帮助页面，查看 MikroTik SFP 模块兼容性和配置表：MikroTik 有线接口兼容性
+请访问帮助页面，了解 MikroTik SFP 模块兼容性与配置表：MikroTik wired interface compatibility
 
 ## 操作系统支持 {#operating-system-support}
 

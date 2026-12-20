@@ -2,11 +2,7 @@
 title: "CRS310-1G-5S-4S+IN"
 slug: /crs310-1g-5s-4s-plus-in
 source: https://manual.mikrotik.com/hardware/crs310-1g-5s-4s-plus-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS310-1G-5S-4S+IN](/img/c2ccbbb17e2abdb5.jpg)
@@ -33,8 +29,8 @@ translation_source: "llm"
 - 将 PC 连接到任意以太网端口；
 - 将设备连接到电源；
 - 将网卡的 IP 设置配置为 192.168.88.2/24；
-- 在 Web 浏览器中使用 WebFig，或使用“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
-- 在 Web 浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户和无线密码）；
+- 使用网页浏览器中的 WebFig 或“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
+- 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户和无线密码）；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
 - 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
@@ -44,7 +40,7 @@ translation_source: "llm"
 
 ![Rackmount ear attached to the side of the device with four screws](/img/27bf22aa32ecbced.webp)
 
-该设备适用于室内使用，可使用随附的机架挂耳安装在机架式机箱中，也可放置在桌面上。如果希望放置在平面上，请在路由器底部安装橡胶脚垫；如果指定用于机架式机箱，请使用十字螺丝刀将机架挂耳安装到设备两侧。
+该设备设计用于室内使用，可使用随附的机架安装件安装在机架外壳中，也可放置在桌面上。如果希望放置在平面上，请在路由器底部贴上橡胶脚垫；如果指定用于机架外壳，请使用十字螺丝刀在设备两侧安装机架耳。
 
 - 将机架挂耳安装到设备两侧，拧紧四颗螺钉将其固定到位，如右侧图片所示。
 - 将设备放入机架式机箱，对准孔位，使设备顺利装入。
@@ -77,19 +73,19 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-RouterOS 完整文档请参阅 [https://mt.lv/help](https://mt.lv/help)。可使用网页浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 配置设备。**提供多种配置方式以确保可访问性。**
+RouterOS 的完整文档位于 [https://mt.lv/help](https://mt.lv/help)。可以在网页浏览器中使用 **WebFig**，或使用 **WinBox** 配置工具 https://mt.lv/winbox 配置设备。**提供多种配置方法以确保可访问性。**
 
-在网页浏览器中打开 `http://192.168.88.1` 以开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（对于某些型号，请在标签上查看用户密码和无线密码）。
+在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户和无线密码）。
 
-设备配备 RJ45 串口，默认设置为 115200 bit/s、8 数据位、1 停止位、无奇偶校验。为便于恢复，可以从网络重新安装设备，请参阅 [Reset button](./hardware/crs310-1g-5s-4s-plus-in/#reset-button)。
+设备配备 RJ45 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。出于恢复目的，可以从网络重新安装设备，请参阅 [Reset button](./hardware/crs310-1g-5s-4s-plus-in/#reset-button)。
 
-Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) 手册中有详细说明。
+Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) 手册中描述。
 
 ## Reset 按钮 {#reset-button}
 
-- 要重置配置，请断开设备电源，按住 Reset 按钮，并在 USER (USR) LED 开始闪烁时松开。
-- 要加载备份引导程序，请在接通电源前按住 Reset 按钮，然后在 3 秒后松开。
-- 要启动 Netinstall 过程（让设备以 BOOTP 模式启动以重新安装 RouterOS），请按住 Reset 按钮，接通设备电源，等待 USER (USR) LED 闪烁后变为常亮。当 USR LED 熄灭时，松开 Reset 按钮。
+- 要重置配置，请断开设备电源，按住 Reset 按钮，待 USER（USR）LED 开始闪烁时松开。
+- 要加载备份引导程序，请在通电前按住 Reset 按钮，3 秒后松开。
+- 要启动 Netinstall 过程（以 BOOTP 模式引导设备以重新安装 RouterOS），请按住 Reset 按钮，为设备通电，等待 USER（USR）LED 闪烁后变为常亮；当 USR LED 熄灭时，松开 Reset 按钮。
 
 无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
@@ -97,7 +93,7 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 - 当路由器通过 DC 插孔或 PoE 供电时，电源 LED 点亮。
 - 用户 LED 可在 RouterOS 中配置。
-- 端口 LED 指示各个 Ethernet 和 SFP 端口的活动状态。
+- 端口 LED 指示各个以太网和 SFP 端口活动。
 
 ## 配件 {#accessories}
 
@@ -105,7 +101,7 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ![Accessories: 24V 1.2A power adapter, K48 screw kit and ears](/img/8c36c3fbb0b4f6fe.webp)
 
-请参阅 wiki 页面中的 MikroTik SFP 模块兼容性表：MikroTik 有线接口兼容性。
+请访问 wiki 页面查看 MikroTik SFP 模块兼容性表：MikroTik 有线接口兼容性。
 
 ## 操作系统支持 {#operating-system-support}
 

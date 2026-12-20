@@ -2,11 +2,7 @@
 title: "GPEN11"
 slug: /gpen11
 source: https://manual.mikrotik.com/hardware/gpen11
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/gpen11-383c2ea3bcb6c39f09559ea70f36a9ac.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -52,14 +48,14 @@ Ether2 提供被动 PoE，低压限流为 2 A，最大总输出为 2 A。
 
 **Step 1:**
 
-- 使用 PH2 螺丝刀卸下盖板螺丝；
-- 取下盖板以露出安装孔位。
+- 使用 PH2 螺丝刀卸下外盖螺丝；
+- 取下外盖以接触安装孔位。
 
 **Step 2:**
 
 - 使用钻头钻孔；
-- 如有需要，插入膨胀管；
-- 将设备贴靠墙面并使用螺丝固定。
+- 如有需要，插入膨胀胶塞；
+- 将设备固定到墙上并用螺丝锁紧。
 
 步骤 1。步骤 2。
 
@@ -73,9 +69,9 @@ Ether2 提供被动 PoE，低压限流为 2 A，最大总输出为 2 A。
 
 **Step 4:**
 
-- 重新装回盖板；
-- 用螺钉固定盖板；
-- 使用贴纸遮盖螺钉位置。
+- 重新装上盖子；
+- 用螺丝固定盖子；
+- 使用贴纸遮盖螺丝位置。
 
 步骤 3。步骤 4。
 
@@ -91,7 +87,7 @@ Ether2 提供被动 PoE，低压限流为 2 A，最大总输出为 2 A。
 
 ## 配件 {#accessories}
 
-包装内包含以下配件：
+该包装包含以下配件：
 
 - K-62 螺丝套件。
 

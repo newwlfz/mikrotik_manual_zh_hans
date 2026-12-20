@@ -2,11 +2,7 @@
 title: "hAP be lite"
 slug: /hap-be-lite
 source: https://manual.mikrotik.com/hardware/hap-be-lite
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T16:33:41.165Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hap-be-lite-99f79a16fe62072a6970b13f547badec.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -33,18 +29,18 @@ RouterOS 在该硬件上提供 VLAN、VPN、流量整形、防火墙规则和脚
 
 ## 快速入门 {#quickstart}
 
-- 确保您的互联网服务提供商（ISP）允许硬件变更并自动分配 IP 地址；
-- 将 ISP 线缆连接到 Ethernet1 端口；
+- 确保互联网服务提供商 (ISP) 允许硬件变更并自动分配 IP 地址；
+- 将 ISP 网线连接到 Ethernet1 端口；
 - 将设备连接到电源；
-- 通过除 Ethernet1 以外的任意端口或无线网络“MikroTik-...”连接到设备（务必查看标签上的无线密码）；
-- 使用移动应用程序建立连接。或者，在网页浏览器中使用 WebFig，或使用 https://mt.lv/winbox 上的“WinBox”配置工具。**提供多种配置方式以确保可访问性；**
-- 使用默认 IP 地址 192.168.88.1 在所选的工具中开始配置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡查找设备；
-- 继续使用 MAC 地址进行连接。用户名为“admin”，无密码（或对于某些型号，请查看标签上的用户密码和无线密码）；
+- 通过任意端口（Ethernet1 除外）或无线网络“MikroTik-...”连接到设备（务必查看贴纸上的无线密码）；
+- 使用移动应用程序建立连接。或者，在网页浏览器中使用 WebFig，或使用位于 https://mt.lv/winbox 的“WinBox”配置工具。**提供多种配置方法以确保可访问性；**
+- 使用默认 IP 地址 192.168.88.1 在所选工具中开始配置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”标签页查找设备；
+- 继续使用 MAC 地址进行连接。用户名为“admin”，没有密码（或者，对于某些型号，请查看贴纸上的用户密码和无线密码）；
 - 选择“Check for updates”按钮，将 RouterOS 更新到最新版本；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
 - 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
-- 在“QuickSet”菜单中设置以下内容：选择您的国家，以应用国家法规设置；
+- 在“QuickSet”菜单中设置以下内容：选择您所在的国家/地区，以应用国家/地区法规设置；
 - 在左侧字段中设置无线网络密码；
 - 在底部字段中设置路由器密码。
 
@@ -65,7 +61,7 @@ RouterOS 在该硬件上提供 VLAN、VPN、流量整形、防火墙规则和脚
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -107,7 +103,7 @@ RouterOS 在该硬件上提供 VLAN、VPN、流量整形、防火墙规则和脚
 
 ## 操作系统支持 {#operating-system-support}
 
-该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 **`/system resource`** 中查看。其他操作系统尚未测试。
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本列于 **`/system resource`** 中。其他操作系统尚未经过测试。
 
 ## 安全须知 {#safety-notice}
 

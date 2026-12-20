@@ -2,11 +2,7 @@
 title: "CCR2004-1G-12S+2XS"
 slug: /ccr2004-1g-12s-plus-2xs
 source: https://manual.mikrotik.com/hardware/ccr2004-1g-12s-plus-2xs
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ccr2004-1g-12s-plus-2xs-36704d1a98cc36a878dee14427dc2b2c.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -19,16 +15,16 @@ CCR2004-1G-12S+2XS 是一款高性能多核路由器，配备 12 个 10G SFP+ �
 
 ## 安全警告 {#safety-warnings}
 
-- 在操作任何设备之前，请了解与电路相关的危险，并熟悉防止事故的标准做法。
-- 本产品的最终处置应按照所有国家和地区的法律法规执行。
+- 在处理任何设备之前，应了解电路相关的危险，并熟悉防止事故的标准做法。
+- 本产品的最终处置应遵循所有国家和地区的法律法规。
 - 设备的安装必须符合当地和国家的电气规范。
-- 本设备适用于机架安装。开始安装前，请仔细阅读安装说明。使用错误的硬件或不遵循正确的操作步骤可能导致人员处于危险境地并损坏系统。
-- 本产品适用于室内安装。请使本产品远离水、火、潮湿或高温环境。
-- 仅使用制造商批准的电源和附件，这些电源和附件可在本产品的原始包装中找到。
+- 本设备设计用于机架安装。开始安装前请仔细阅读安装说明。使用错误的硬件或未遵循正确的操作步骤，可能导致人员处于危险境地并损坏系统。
+- 本产品设计用于室内安装。请使本产品远离水、火、潮湿或高温环境。
+- 仅使用制造商认可的电源和配件，这些可在本产品的原包装中找到。
 - 将系统连接到电源之前，请阅读安装说明。
-- 我们无法保证因不当使用设备而不会发生事故或损坏。请谨慎使用本产品，并自行承担操作风险！
-- 设备发生故障时，请断开电源。最快的方法是拔下电源插座上的电源插头。
-- 客户有责任遵守当地国家/地区的规定，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 设备均必须由专业人员安装。
+- 无法保证因不当使用设备而不会发生事故或损坏。请谨慎使用本产品，操作风险自负！
+- 设备发生故障时，请断开其电源。最快的方法是拔下电源插座上的电源插头。
+- 客户有责任遵守当地国家和地区的法规，包括在合法频率信道内运行、输出功率、线缆要求以及动态频率选择（DFS）要求。所有 MikroTik 设备必须由专业人员安装。
 
 ## 快速入门 {#quickstart}
 
@@ -59,20 +55,20 @@ RAM 容量说明：RouterOS v6 支持 1792MB ECC；如需充分利用内存，�
 
 **Reset 按钮**：
 
-- 在启动过程中按住此按钮，直到 USER LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
-- 按住 Reset 按钮并为设备通电（等待“USER”LED 闪烁后变为稳定“On”，当“USER”LED 变为“Off”时松开 Reset 按钮）——设备将以 BOOTP 模式启动，使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 重新安装 RouterOS。**Netinstall 过程使用 MGMT/BOOT 以太网端口。** 有关使用 Netinstall 恢复工具的详情，请参阅 RouterOS 文档。
+- 在启动过程中按住此按钮，直到 USER LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 按住 Reset 按钮并为设备上电（等待 “USER” LED 闪烁后变为稳定 “On”，当 “USER” LED 变为 “Off” 时松开 Reset 按钮）——设备将以 BOOTP 模式启动，使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 重新安装 RouterOS。**MGMT/BOOT 以太网端口用于 Netinstall 过程。** 有关使用 Netinstall 恢复实用工具的详细信息，请参阅 RouterOS 文档。
 
-无论使用上述哪种方式，只要在设备通电之前按下按钮，系统就会加载备份 RouterBOOT 引导程序。若只想加载备份 RouterBOOT 而不进行重置，请在 LED 开始闪烁之前松开按钮。这适用于 RouterBOOT 调试和恢复。
+无论使用上述哪种方式，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载程序。若只需加载备份 RouterBOOT 而不重置，请在 LED 开始闪烁前松开按钮。该功能适用于 RouterBOOT 调试和恢复。
 
 ## 安装 {#mounting}
 
-该设备设计用于室内，可使用随附的机架安装配件安装在机架式机箱中，也可放置在桌面上。如果指定用途为机架式机箱，请使用十字螺丝刀将机架耳片安装到设备两侧：
+该设备设计用于室内，可使用随附的机架安装件安装在机架式机柜中，也可放置在桌面上。如果指定用途为机架式机柜，请使用十字螺丝刀将机架耳安装到设备两侧：
 
 ![Rackmount ear attached to the side of the device with four screws](/img/27bf22aa32ecbced.webp)
 
-- 将机架耳片安装到设备两侧，拧紧四颗螺丝将其固定到位，如右图所示；
-- 将设备放入机架式机箱，对准孔位以便设备方便地装入；
-- 拧紧螺丝将其固定到位。
+- 将机架耳安装到设备两侧，并拧紧四颗螺钉将其固定到位，如右图所示；
+- 将设备放入机架式机柜并对准孔位，使设备顺利装入；
+- 拧紧螺钉将其固定到位。
 该设备不具备防水污染保护。请将其安装在干燥且通风的环境中。使用 Cat6 线缆。
 
 ## 随附部件 {#included-parts}
@@ -81,13 +77,13 @@ RAM 容量说明：RouterOS v6 支持 1792MB ECC；如需充分利用内存，�
 
 ## 操作系统支持 {#operating-system-support}
 
-设备支持 RouterOS v7 及以上版本。具体的出厂预装版本列于 `/system resource` 中。其他操作系统未经测试。
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
 ![Electric shock hazard warning symbol](/img/9451b2eb2e7bf01c.webp)
 
 ## 安全须知 {#safety-notice}
 
-触电危险。本设备仅可由经过培训的人员维修。
+触电危险。本设备仅限经过培训的人员进行维修。
 
 为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 

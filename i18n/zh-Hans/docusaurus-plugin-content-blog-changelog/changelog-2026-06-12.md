@@ -3,14 +3,10 @@ title: "文档更新 - 2026 年 6 月 12 日"
 date: 2026-06-12T00:00:00.000Z
 slug: /changelog-2026-06-12
 source: https://manual.mikrotik.com/changelog/changelog-2026-06-12
-captured_at: '2026-12-19T08:54:41.256Z'
+captured_at: '2026-12-20T07:29:08.206Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T01:24:14.792Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "文档更新 - 2026 年 6 月 12 日"
 ---
 
@@ -23,7 +19,7 @@ sidebar_label: "文档更新 - 2026 年 6 月 12 日"
 
 ## 入门 {#getting-started}
 
--   **[首次配置](/docs/getting-started/first-time-configuration/)**：更新了首次配置页面。将图片移至本地 img 目录并替换。
+-   **[首次配置](/docs/getting-started/first-time-configuration)**：更新了首次配置页面。将图片移至本地 img 目录并替换。
 
 ## 搜索 {#search}
 

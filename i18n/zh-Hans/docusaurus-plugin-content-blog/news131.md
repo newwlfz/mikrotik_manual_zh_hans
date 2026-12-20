@@ -3,18 +3,14 @@ title: "新闻简报 2026 年 1 月"
 date: 2026-01-13T00:00:00.000Z
 slug: /news131
 source: https://manual.mikrotik.com/blog/news131
-captured_at: '2026-12-19T08:54:34.721Z'
+captured_at: '2026-12-20T07:29:01.899Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter
-translated_at: "2026-12-20T00:21:49.328Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "新闻简报 2026 年 1 月"
 ---
 
-阅读最新一期新闻简报，了解以下内容：
+阅读最新一期新闻简报，了解更多内容：
 
 -   CRS804 DDQ：紧凑型线速 4x 400G 交换机
 -   CAT6 到 CAT7 LTE 产品升级，包括 LtAP LTE7、SXT LTE7 和 Wi-Fi 6 Chateau LTE7 ax

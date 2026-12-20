@@ -3,14 +3,10 @@ title: "文档更新 - 2026 年 7 月 17 日"
 date: 2026-07-17T00:00:00.000Z
 slug: /changelog-2026-07-17
 source: https://manual.mikrotik.com/changelog/changelog-2026-07-17
-captured_at: '2026-12-19T08:54:41.256Z'
+captured_at: '2026-12-20T07:29:08.206Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T01:24:14.792Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "文档更新 - 2026 年 7 月 17 日"
 ---
 
@@ -18,8 +14,8 @@ sidebar_label: "文档更新 - 2026 年 7 月 17 日"
 
 ## 用户指南 {#user-guides}
 
--   **[PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm/)**：重写了配置示例。基础示例现在将 PIM 接口模板与面向客户端接口的单独 `igmp-interface-template` 分开，以便 PIM 实例获知本地组播组成员关系。静态 RP 示例使用内置 `lo` 接口替代环回网桥，并为 R2 和 R3 添加了 IGMP 查询器配置。
--   **[IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy/)**：移除了 `quick-leave` 配置示例。
+-   **[PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm)**：重写了配置示例。基础示例现在将 PIM 接口模板与面向客户端接口的单独 `igmp-interface-template` 分开，以便 PIM 实例获知本地组播组成员关系。静态 RP 示例使用内置 `lo` 接口替代环回网桥，并为 R2 和 R3 添加了 IGMP 查询器配置。
+-   **[IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy)**：移除了 `quick-leave` 配置示例。
 
 ## 硬件指南 {#hardware-guides}
 

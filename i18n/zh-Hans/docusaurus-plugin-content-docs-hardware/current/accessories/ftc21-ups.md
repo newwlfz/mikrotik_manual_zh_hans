@@ -2,11 +2,7 @@
 title: "FTC21-ups"
 slug: /ftc21-ups
 source: https://manual.mikrotik.com/hardware/ftc21-ups
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:08:08.082Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ftc21-ups-e51112449cb810c7cac3a5b08e986bf1.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -31,7 +27,7 @@ translation_source: "llm"
 - 无法保证因不当使用设备而不会发生事故或损坏。请谨慎使用本产品，操作风险自负！
 - 设备出现故障时，请断开电源。最快的断开方式是将电源适配器从插座上拔下。
 
-## 快速开始 {#quickstart}
+## 快速入门 {#quickstart}
 
 - 找到以太网和 SFP 端口；
 - 将 PC 的 IP 设置为 `192.168.88.2/24`；
@@ -162,4 +158,4 @@ Ether2 提供无源 PoE-out。输出电压通过硬件开关选择：24 V 或 48
 
 ## 操作系统支持 {#operating-system-support}
 
-该设备运行 SwOS Lite。出厂预装版本列于 SwOS Lite Web 界面中。不支持其他操作系统。
+该设备运行 SwOS Lite。出厂安装的版本列于 SwOS Lite Web 界面中。不支持其他操作系统。

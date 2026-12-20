@@ -2,11 +2,7 @@
 title: "Chateau LTE6-US"
 slug: /chateau-lte6-us
 source: https://manual.mikrotik.com/hardware/chateau-lte6-us
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:27:22.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![Chateau LTE6-US](/img/da26ad150e7e6e72.jpg)
@@ -15,19 +11,19 @@ translation_source: "llm"
 
 经美国运营商认证（AT&T、T-Mobile）的家庭接入点，支持 LTE6，速率最高可达 300 Mbps。配备 5 个千兆以太网端口、强劲的四核 CPU 和清新雅致的设计，该设备是大多数家庭的理想之选。完整规格和宣传册请参阅 [Chateau LTE6-US 产品页面](https://mikrotik.com/product/chateau_lte6_us)。
 
-Chateau 是一款家用路由器，需配合蜂窝网络运营商的 SIM 卡使用。
+Chateau 是一款家用路由器，用于配合蜂窝网络运营商的 SIM 卡使用。
 
 ## 安全警告 {#safety-warnings}
 
-- 在操作任何设备前，应了解电路相关危险，并熟悉防止事故的标准做法。
-- 本产品的最终处置应遵守所有国家法律法规。
-- 设备的安装必须符合当地和国家的电气规范。
-- 本产品设计用于室内安装。请将本产品远离水、火、潮湿或高温环境。
-- 仅使用制造商认可的电源和配件，这些可在本产品的原包装中找到。
-- 将系统连接到电源前，请阅读安装说明。
-- 因设备使用不当，无法保证不会发生事故或损坏。请谨慎使用本产品，操作风险自负！
-- 设备发生故障时，请断开其电源。最快的方法是将电源插头从电源插座中拔出。
-- 客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装。
+- 在操作任何设备之前，请注意电路相关的危险，并熟悉预防事故的标准操作规范。
+- 本产品的最终处置应遵循所有国家法律法规。
+- 设备安装必须符合当地和国家的电气规范。
+- 本产品仅限室内安装。请将本产品远离水、火、潮湿或高温环境。
+- 仅使用制造商认可的电源和配件，可在本产品的原包装中找到。
+- 将系统连接到电源之前，请阅读安装说明。
+- 因设备使用不当而引发的事故或损坏，无法保证不会发生。请谨慎使用本产品，操作风险自负！
+- 设备故障时，请断开电源。最快的方法是从电源插座上拔下电源插头。
+- 客户有责任遵守当地国家法规，包括在合法频率信道、输出功率、布线要求以及动态频率选择（DFS）要求范围内运行。所有 MikroTik 无线电设备必须由专业人员安装。
 
 **射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
@@ -63,14 +59,14 @@ Chateau 是一款家用路由器，需配合蜂窝网络运营商的 SIM 卡使�
 
 ![QR code for the MikroTik mobile app](/img/9bcba09a7b6a0d53.webp)
 
-- 插入 SIM 卡并为设备通电。
-- 使用智能手机扫描二维码，选择所需操作系统。
+- 插入 SIM 卡并开启设备电源。
+- 使用智能手机扫描二维码，并选择首选 OS。
 - 连接到无线网络。SSID 以 MikroTik 开头，并包含设备 MAC 地址的最后几位数字。
-- 打开应用程序。
-- 默认情况下，IP 地址和用户名已预先填写。
+- 打开应用。
+- 默认情况下，IP 地址和用户名已预先填入。
 - 选择 Connect，通过无线网络建立与设备的连接。
-- 选择 Quick setup，应用程序将通过几个简单步骤引导您完成所有基本配置设置。
-- 可使用高级菜单来完整配置所有必要设置。
+- 选择 Quick setup，应用将通过几个简单步骤引导完成所有基本配置设置。
+- 提供高级菜单，可用于完整配置所有必要设置。
 
 ## 规格 {#specifications}
 
@@ -118,8 +114,8 @@ Chateau 是一款家用路由器，需配合蜂窝网络运营商的 SIM 卡使�
 
 ## 模式按钮 {#mode-button}
 
-Mode 按钮位于设备背面右侧（见 ""）
-Mode 按钮的默认配置为深色模式：关闭所有 LED。可在 RouterOS 中配置该按钮以运行任意用户指定的脚本。
+Mode 按钮位于设备背面右侧（参见“”）。
+Mode 按钮的默认配置为深色模式：关闭所有 LED。可在 RouterOS 中配置该按钮，以运行任意用户指定的脚本。
 
 ## 同步按钮 {#sync-button}
 
@@ -155,7 +151,7 @@ Nano SIM 卡厚度不同，不建议配合转接器使用。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动时按住此按钮，直至绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后会查找 CAPsMAN 服务器（共 10 秒）。
@@ -174,20 +170,20 @@ NetinstallWhen执行 Netinstall 时，确保 ROS 文件和 Netinstall 软件均�
 
 ## LTE 天线使用 {#lte-antenna-usage}
 
-设备背面舱门后有两个外置天线接口。
+设备背面舱门后有两个外置天线连接器。
 
-- 向上拉起舱门将其打开。
-- 将 LTE 天线拧到左侧的 SMA 接口上。所用天线接头或任何其他转接器的最大直径为 13 mm。
+- 向上拉开舱门。
+- 将 LTE 天线拧到位于左侧的 SMA 连接器上。所用天线连接器或任何其他适配器的最大直径为 13 mm。
 
 ![Chateau LTE12 tightening an antenna onto an SMA connector](/img/b70ac6f60339b714.webp)
 
-使用一根天线时，连接到左侧的 SMA 接口（ANT1）。
-仅在使用两根天线时，才能连接到右侧的 SMA 接口（ANT4）。
+使用一个天线时，连接到左侧的 SMA 连接器（ANT1）。
+仅在使用两个天线时，才可连接到右侧的 SMA 连接器（ANT4）。
 
 ![Chateau LTE12 with one antenna on the left connector, and with two antennas](/img/d3359d36ecb577c0.webp)
 
 请在设备关闭时连接和断开天线！
-设备上的 SMA 接口为母头。
+设备上的 SMA 连接器为母头。
 
 ## 操作系统支持 {#operating-system-support}
 

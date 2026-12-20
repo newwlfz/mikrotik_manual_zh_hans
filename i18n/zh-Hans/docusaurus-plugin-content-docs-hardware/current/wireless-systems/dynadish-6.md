@@ -2,11 +2,7 @@
 title: "DynaDish 6"
 slug: /dynadish-6
 source: https://manual.mikrotik.com/hardware/dynadish-6
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![DynaDish 6](/img/b28805dc6f440e18.webp)
@@ -35,15 +31,15 @@ Dynadish 6 采用与我们成功的 5 GHz 型号相同的有效天线设计和�
 
 按照以下简要步骤设置设备：
 
-- 使用以太网线将设备连接到随附的 PoE 供电器的数据+供电端；
-- 将 PoE 供电器的数据端连接到计算机；
-- 将电源适配器连接到 PoE 供电器；
-- 通过 **WebFig** 或在 [https://mt.lv/WinBox](https://mt.lv/WinBox) 处的 **WinBox** 工具使用网页浏览器配置设备；提供多种配置方法以确保可访问性；
-- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，进入 **Neighbors** 标签页，然后点击 MAC 地址。用户名为“**admin**”，无密码（部分型号请查看贴纸上的用户和无线密码）；
-- 手动更新设备时，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
+- 使用以太网线缆将设备连接到随附 PoE 注入器的 data+power 端；
+- 将 PoE 注入器的 data 端连接到计算机；
+- 将电源适配器连接到 PoE 注入器；
+- 使用网页浏览器通过 **WebFig** 配置设备，或从 [https://mt.lv/WinBox](https://mt.lv/WinBox) 获取 **WinBox** 工具进行配置；提供多种配置方式以确保可访问性；
+- 打开 http://192.168.88.1 即可访问 **WebFig**；对于 **WinBox**，请下载该工具，进入 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，密码为空（某些型号请查看贴纸上的用户名和无线密码）；
+- 如需手动更新设备，请访问 mikrotik.com，选择型号，并在“Downloads”部分找到所需软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
-- 将 RouterOS 软件更新至最新版本可确保最佳性能、稳定性和安全更新；
-- 在“Quick Set”菜单中设置以下内容：选择所在国家/地区，以应用国家/地区法规设置；
+- 将 RouterOS 软件更新到最新版本可确保最佳性能、稳定性和安全更新；
+- 在“Quick Set”菜单中设置以下内容：选择所在国家/地区，以应用该国家/地区的法规设置；
 - 在左侧字段中设置无线网络密码；
 - 在底部字段中设置路由器密码。
 

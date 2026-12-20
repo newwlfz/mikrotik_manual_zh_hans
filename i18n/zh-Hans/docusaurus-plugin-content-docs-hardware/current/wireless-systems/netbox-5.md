@@ -2,11 +2,7 @@
 title: "NetBox 5"
 slug: /netbox-5
 source: https://manual.mikrotik.com/hardware/netbox-5
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ## [NetBox 5](https://mikrotik.com/product/RB911G-5HPacD-NB) (RB911G-5HPacD-NB)
@@ -62,8 +58,8 @@ translation_source: "llm"
 
 ![NetBox 5 with the upper cover being removed, numbered arrows at the side clips and pull direction](/img/337855e5187dd025.webp)
 
-- 要拆卸上盖，请按下两侧卡扣。
-- 握住机身，将上盖向侧面拉动。组装时请勿在上盖或参考标记上留下标记。
+- 拆卸上盖时，按压两侧卡扣。
+- 握住机身，将上盖向侧面拉出。组装时请勿在上盖或参考标记上做标记。
 
 ## 打开底盖 {#opening-bottom-cover}
 
@@ -72,7 +68,7 @@ translation_source: "llm"
 
 ![NetBox 5 with the bottom cover lifted, numbered arrows at the clip and the pull direction](/img/6d2916bd171187aa.webp)
 
-将其解除，但不要完全移除。
+将其提升，但不要完全移除。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
@@ -129,7 +125,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。建议从此�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。
@@ -199,7 +195,7 @@ https://i.mt.lv/cdn/product_files/NetBox_190842.pdf
 - 8.5 dBi 全向天线（型号：MT-482016/N/A）
 - 24 dBi 平板天线（型号：PA58-24-ANT）
 - 32 dBi 碟形天线（型号：HDDA5W-32-DP2）
-根据认证，也可以使用与上述类型相同且增益更低的天线。
+根据认证，也可以使用与上述类型相同且天线增益更低的天线。
 
 ## Innovation, Science and Economic Development Canada
 

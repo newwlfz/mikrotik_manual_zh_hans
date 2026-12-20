@@ -2,11 +2,7 @@
 title: "CRS326-24S+2Q+RM"
 slug: /crs326-24s-plus-2q-plus-rm
 source: https://manual.mikrotik.com/hardware/crs326-24s-plus-2q-plus-rm
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS326-24S+2Q+RM front panel with 24 SFP+ ports and two QSFP+ ports](/img/9ab3febba35a1f79.webp)
@@ -114,4 +110,4 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## 操作系统支持 {#operating-system-support}
 
-设备支持 RouterOS v7 及以上版本和 SwOS。出厂预装的 RouterOS 具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
+该设备支持 RouterOS v7 及以上版本和 SwOS。出厂预装的具体 RouterOS 版本列于 `/system resource` 中。其他操作系统尚未经过测试。

@@ -2,11 +2,7 @@
 title: "CSS610-8G-2S+IN"
 slug: /css610-8g-2s-plus-in
 source: https://manual.mikrotik.com/hardware/css610-8g-2s-plus-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:55:06.597Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CSS610-8G-2S+IN](/img/76ea017a3909dedc.jpg)
@@ -54,9 +50,9 @@ CSS610-8G-2S+IN
 
 ## 配置 {#configuration}
 
-除本文档所述内容外，SwOS 还包含许多配置选项。建议从这里开始熟悉各项功能：https://mt.lv/help。为便于恢复，可以引导设备以重新安装，请参阅“按钮和跳线”一节。
+SwOS 除本文档所述内容外还包含许多配置选项。建议从这里开始熟悉各项功能：https://mt.lv/help。为便于恢复，可以引导设备以重新安装，请参阅“按钮和跳线”一节。
 
-首次配置：[CSS610 系列 SwOS 手册](./docs/bridging-and-switching/swos/css610/)；
+首次配置：[CSS610 系列 SwOS 手册](./docs/bridging-and-switching/swos/css610/);
 
 设备升级 https://mt.lv/upgrade；
 
@@ -77,14 +73,14 @@ CSS610-8G-2S+IN
 
 ![Rackmount ear attached to the front of the device with two screws](/img/837a6d2bb5f312fe.webp)
 
-- 将设备放入机架式机箱并对准孔位，使设备安装到位。
-- 拧紧螺丝，将设备固定到位。
-设备不具备防水防潮保护，请确保将设备放置在干燥、通风的环境中。
-*设备的安装和配置应由具备资质的人员完成。* *建议为我们的设备使用 Cat6 网线。*
+- 将设备放入机架式机箱并对准孔位，以便顺利安装到位。
+- 拧紧螺钉以固定设备。
+设备不具备防水保护，请确保将设备放置在干燥、通风的环境中。
+*本设备的安装和配置应由具备资质的人员完成。* *建议为设备使用 Cat6 网线。*
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-在启动期间按住此按钮，直到 LED 指示灯开始闪烁。松开按钮即可重置 SwOS 配置，并加载备份软件以进行重新安装和升级。
+在启动过程中按住此按钮，直到 LED 灯开始闪烁。松开按钮即可重置 SwOS 配置，并加载备份软件以进行重新安装和升级。
 
 ## 操作系统支持 {#operating-system-support}
 

@@ -3,14 +3,10 @@ title: "文档更新 - 2026 年 10 月 20 日"
 date: 2026-10-20T00:00:00.000Z
 slug: /changelog-2026-10-20
 source: https://manual.mikrotik.com/changelog/changelog-2026-10-20
-captured_at: '2026-12-19T08:54:41.256Z'
+captured_at: '2026-12-20T07:29:08.206Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T02:51:29.089Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "文档更新 - 2026 年 10 月 20 日"
 ---
 
@@ -18,7 +14,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 20 日"
 
 ## 管理工具 {#management-tools}
 
--   **[CMR](/docs/management-tools/cmr/)**：已对照 CMR 服务器检查设备选择、仪表板和 WiFi 日志示例。[`/cmr/device/dashboard`](/docs/cli-reference/cmr/device/dashboard/) 和 [`/cmr/device/wifi-logs`](/docs/cli-reference/cmr/device/wifi-logs/) 命令接受 `labels`，且 `labels` 会将 WiFi 日志条目限制为所选设备。设备列表筛选示例对标签使用 `~`，因为 `labels=` 仅匹配整个标签列表。布局链接输出示例已重新排版。CLI 应用流量视图会显示流量计数器；测试表明 `place-before` 参数仍会将规则添加到末尾，因此 `place-before` 说明已恢复。已在通过 CMR 升级的设备群中重新检查：处于最新状态或离线的受覆盖设备会在任何内容升级前停止 `fail-policy=stop` 任务；升级和重启日志消息来自新的 Example rules 部分；`rebooted` 也会在升级和 `reboot` 命令重启时触发；WiFi 日志监视器提供客户端视图；已注明可在脚本中将 `as-value` 与 `labels` 搭配使用。
+-   **[CMR](/docs/management-tools/cmr)**：已对照 CMR 服务器检查设备选择、仪表板和 WiFi 日志示例。[`/cmr/device/dashboard`](/docs/cli-reference/cmr/device/dashboard) 和 [`/cmr/device/wifi-logs`](/docs/cli-reference/cmr/device/wifi-logs) 命令接受 `labels`，且 `labels` 会将 WiFi 日志条目限制为所选设备。设备列表筛选示例对标签使用 `~`，因为 `labels=` 仅匹配整个标签列表。布局链接输出示例已重新排版。CLI 应用流量视图会显示流量计数器；测试表明 `place-before` 参数仍会将规则添加到末尾，因此 `place-before` 说明已恢复。已在通过 CMR 升级的设备群中重新检查：处于最新状态或离线的受覆盖设备会在任何内容升级前停止 `fail-policy=stop` 任务；升级和重启日志消息来自新的 Example rules 部分；`rebooted` 也会在升级和 `reboot` 命令重启时触发；WiFi 日志监视器提供客户端视图；已注明可在脚本中将 `as-value` 与 `labels` 搭配使用。
 
 ## 硬件 {#hardware}
 

@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T07:28:34.998Z",
- "finished_at": "2026-12-20T07:38:52.663Z",
+ "started_at": "2026-12-20T07:53:23.628Z",
+ "finished_at": "2026-12-20T08:12:24.612Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -13,8 +13,13 @@
  "translated_comments": 0,
  "llm_translated": 0,
  "tm_reused": 196,
- "pages": 12,
+ "pages": 13,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "reason": "structure",
@@ -41,14 +46,19 @@
    "sample": "export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }"
   },
   {
+   "file": "hub-docs/PIPELINE.md",
+   "reason": "mdx-structure-unfixable",
+   "sample": "**The three additional sections are pipeline outputs too**: `hardware/`, `blog/`"
+  },
+  {
    "file": "hub-docs/CI.md",
    "reason": "structure",
    "sample": "`pages.yml` only runs after a push, but each of its steps can be reproduced exac"
   },
   {
-   "file": "hub-docs/PIPELINE.md",
-   "reason": "mdx-structure-unfixable",
-   "sample": "**The three additional sections are pipeline outputs too**: `hardware/`, `blog/`"
+   "file": "hub-docs/HANDOFF.md",
+   "reason": "structure",
+   "sample": "- **Heap**: this machine has 15 GiB RAM / 4 cores / **no swap**. `npm run build`"
   },
   {
    "file": "hub-docs/ARCHITECTURE-MULTISITE.md",
@@ -59,11 +69,6 @@
    "file": "hub-docs/ARCHITECTURE-MULTISITE.md",
    "reason": "mdx-structure-unfixable",
    "sample": "1. Remove every ignore rule that covers a content root from the language reposit"
-  },
-  {
-   "file": "hub-docs/HANDOFF.md",
-   "reason": "structure",
-   "sample": "- **Heap**: this machine has 15 GiB RAM / 4 cores / **no swap**. `npm run build`"
   },
   {
    "file": "hub-docs/CONTRACT.md",
@@ -86,17 +91,17 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4679,
+  "unchanged": 4273,
   "baselined": 0,
   "created": 136,
   "preserved": 0,
-  "stale": 94,
-  "rebuilt": 0,
-  "blocked": 94,
+  "stale": 500,
+  "rebuilt": 403,
+  "blocked": 97,
   "dirty": true,
-  "tmHits": 0,
-  "reusedOverlay": 0,
-  "pendingBlocks": 0,
+  "tmHits": 12574,
+  "reusedOverlay": 10,
+  "pendingBlocks": 1414,
   "blocked_pages": [
    "docs/cli-reference/app/network.md",
    "docs/cli-reference/app/remove.md",
@@ -191,7 +196,10 @@
    "docs/cli-reference/ip/cloud/advanced.md",
    "docs/cli-reference/ip/cloud/back-to-home-file/settings.md",
    "docs/cli-reference/ip/cloud/back-to-home-file.md",
-   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md"
+   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
+   "hardware/indoor-wireless/hap-ac-2.md",
+   "hardware/indoor-wireless/hap-ac-lite.md",
+   "hardware/iot-products/tg-lr-setup-guide.md"
   ]
  },
  "pending": {
@@ -343,9 +351,9 @@
  },
  "pending_comments": 0,
  "tokens": {
-  "prompt": 85501,
-  "completion": 86830,
-  "calls": 27
+  "prompt": 74692,
+  "completion": 56241,
+  "calls": 26
  },
  "model": "deepseek-v4.1-flash",
  "error": null

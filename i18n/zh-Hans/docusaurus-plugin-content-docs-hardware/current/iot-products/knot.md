@@ -2,11 +2,7 @@
 title: "KNOT"
 slug: /knot
 source: https://manual.mikrotik.com/hardware/knot
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:30:20.324Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/knot-946091ad4c47a2e8a1e7e73892c75438.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -142,7 +138,7 @@ BG77 支持 NB 和 GNSS。对于 KNOT、KNOT LR8 和 KNOT LR9 套件，两者（
 
 自动切换蜂窝网络与 GNSS 优先级的配置示例见下方 **蜂窝网络与 GNSS 优先级切换自动化** 部分。另请参阅 [WWAN 和 GNSS 优先级自动化](./docs/mobile-networking/bg77-modem-at-commands/wwan-and-gnss-priority-automatization/) 指南。
 
-使用窄带调制解调器和 GPS 时必须连接外部天线。包装中不附带。
+使用 Narrow Band 调制解调器和 GPS 时必须连接外部天线。包装中不随附。
 
 名为 “modem” 的端口用于蜂窝连接（串行/PPP 连接）和 GNSS NMEA 数据：
 
@@ -274,7 +270,7 @@ default-route-distance=1 use-peer-dns=yes keepalive-timeout=30 allow=pap,chap,ms
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住 Reset 按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -418,9 +414,9 @@ KNOT 是我们 IoT 解决方案中的新成员。KNOT 作为 IoT 网关（使用
 
 MQTT 代理可以通过脚本进行配置。
 
-创建新脚本，以模板为参考，相应更改参数并运行脚本。
+创建一个新脚本，以模板作为参考，相应地更改参数，然后运行脚本。
 
-所有以符号“**#**”开头的行均为说明，用于描述该行下方将要配置的参数。更改双引号“”内适用于你的具体情况的参数。
+每一行以符号“**#**”开头的内容都是说明性的，它描述的是下面将要配置的参数。请将引号“”内的参数替换为适用于你具体情况的值。
 
 脚本示例：
 
@@ -587,7 +583,7 @@ MQTT 代理可以通过脚本进行配置。
 
 脚本配置的其余部分取决于整体需求。脚本中说明了配置为发布的具体参数。
 
-转到 `System` > `Scripts`，并在其中添加新脚本（例如命名为 script1）。
+导航到 `System` > `Scripts`，并在其中添加一个新脚本（例如，将其命名为 script1）。
 
 要运行脚本，可以使用命令行：
 
@@ -768,4 +764,4 @@ MQTT 代理可以通过脚本进行配置。
 
 ![Bluetooth logo](/img/cf3c8d2919f980e2.webp)
 
-本产品已成功完成 Bluetooth 认证流程。有关 Bluetooth 认证产品的更多信息，请使用以下链接：https://launchstudio.bluetooth.com/Listings/Search
+本产品已成功完成 Bluetooth 认证流程。有关 Bluetooth 认证合格产品的更多信息，请使用以下链接：https://launchstudio.bluetooth.com/Listings/Search

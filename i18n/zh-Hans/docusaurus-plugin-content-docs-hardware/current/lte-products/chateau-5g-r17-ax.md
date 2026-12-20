@@ -2,11 +2,7 @@
 title: "Chateau 5G R17 ax"
 slug: /chateau-5g-r17-ax
 source: https://manual.mikrotik.com/hardware/chateau-5g-r17-ax
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:27:22.131Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![Chateau 5G R17 ax](/img/58927a682e31d536.jpg)
@@ -41,15 +37,15 @@ translation_source: "llm"
 ![Chateau 5G ax inserting a micro SIM card into the slot, arrow showing direction](/img/9619076cdc698366.webp)
 
 - 将设备连接到电源；
-- 通过任一以太网端口或无线网络“MikroTik-...”连接设备（请务必查看贴纸上的无线密码）；
-- 使用移动应用建立连接。或者，在网页浏览器中使用 WebFig，或使用 https://mt.lv/winbox 上的“WinBox”配置工具。**提供多种配置方式，确保可以访问设备；**
+- 通过任一以太网端口或无线网络“MikroTik-...”连接到设备（请务必查看贴纸上的无线密码）；
+- 使用移动应用程序建立连接。或者，在 Web 浏览器中使用 WebFig，或通过 https://mt.lv/winbox 使用“WinBox”配置工具。**提供多种配置方式以确保可访问性；**
 - 在所选工具中使用默认 IP 地址 192.168.88.1 开始配置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡查找设备；
-- 使用 MAC 地址继续连接。用户名为“admin”，密码为空（或者，对于某些型号，请查看贴纸上的用户密码和无线密码）；
-- 选择“Check for updates”按钮，并将 RouterOS 更新到最新版本。必须插入有效的 SIM 卡或设置 eSIM，并确保互联网连接可用，更新才能正常工作；
-- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
-- 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
-- 通过将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
-- 在“QuickSet”菜单中设置以下内容：选择您所在的国家/地区，以应用国家/地区法规设置；
+- 通过 MAC 地址继续连接。用户名为“admin”，没有密码（或者，对于某些型号，请查看贴纸上的用户密码和无线密码）；
+- 选择“Check for updates”按钮，将 RouterOS 更新到最新版本。必须插入有效的 SIM 卡或设置 eSIM，并具备可用的互联网连接，更新才能正常工作；
+- 要手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
+- 将已下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
+- 将 RouterOS 软件升级到最新版本，可确保最佳性能、稳定性和安全更新；
+- 在“QuickSet”菜单中设置以下内容：选择所在国家，以应用国家法规设置；
 - 在左侧字段中设置无线网络密码；
 - 在底部字段中设置路由器密码。
 
@@ -59,11 +55,11 @@ translation_source: "llm"
 
 ![QR code for the MikroTik mobile app](/img/9bcba09a7b6a0d53.webp)
 
-- 按设备上的指示将 SIM 卡插入卡槽，并为设备通电；如需使用 eSIM，请参阅 eSIM 章节；
+- 按设备上的指示将 SIM 卡插入卡槽，然后打开设备电源；如需使用 eSIM，请参阅 eSIM 章节；
 - 扫描二维码并选择所需操作系统。
 - 安装并打开应用程序。
-- 选择 Connect，通过无线网络建立与设备的连接（请查看贴纸上的无线密码）。
-- 用户名为“**admin**”，没有密码（部分型号请查看贴纸上的用户名和无线密码）。
+- 选择 Connect，通过无线网络与设备建立连接（无线密码请查看标签）。
+- 用户名为“**admin**”，没有密码（部分型号请查看标签上的用户密码和无线密码）。
 - 选择 Quick Setup，应用程序将通过几个简单步骤引导您完成所有基本配置设置。
 - 高级菜单可用于完整配置所有必要设置。
 
@@ -128,21 +124,21 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-可以通过 Web 浏览器使用 WebFig、WinBox 工具 https://mt.lv/winbox 或 (link) 进行配置。有多种方法可确保可访问性。
+可通过 Web 浏览器使用 WebFig、WinBox 工具 https://mt.lv/winbox 或 (link) 进行配置。为确保可访问性，提供了多种方法。
 
 - 要访问 WebFig，请在浏览器中打开 http://192.168.88.1。
-- 对于 WinBox，请下载该工具，转到 Neighbors 选项卡，然后选择 MAC 地址。默认用户名为“admin”，**请在设备贴纸上查找密码**。
-应经常检查更新，以确保 RouterOS 软件保持最新，从而获得最佳性能和稳定性。在 WinBox 或 WebFig 中选择“Check for updates”按钮，以更新到最新版本。
+- 对于 WinBox，请下载该工具，转到 Neighbors 选项卡，然后选择 MAC 地址。默认用户名为“admin”，**在设备贴纸上查找密码**。
+应经常检查更新，以确保 RouterOS 软件保持最新，从而获得最佳性能和稳定性。在 WinBox 或 WebFig 中选择“Check for updates”按钮以更新至最新版本。
 
 必须插入有效的 SIM 卡或设置 eSIM，并保持互联网连接处于活动状态，更新才能生效。
 
-RouterOS 除本文档所述内容外，还提供许多额外的配置选项。详情请访问 https://mt.lv/help。出于恢复目的，可将设备引导至重新安装模式。有关操作说明，请参阅 (link) 小节。
+除本文档所述内容外，RouterOS 还提供许多其他配置选项。详情请访问 https://mt.lv/help。为进行恢复，设备可启动进入重新安装模式。有关说明，请参阅 (link) 部分。
 
 ## 模式按钮 {#mode-button}
 
 Mode 按钮位于设备背面右侧。默认情况下，Mode 按钮配置为控制深色模式。
 
-要关闭所有 LED，短按一次 Mode 按钮。要重新开启 LED，再次按下该按钮。
+要关闭所有 LED，请短按一次 Mode 按钮。要重新开启 LED，请再次按下该按钮。
 
 该按钮也可在 RouterOS 中配置为执行用户定义的脚本。
 
@@ -188,7 +184,7 @@ Nano SIM 卡的厚度不同，不建议配合适配器使用。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动时按住此按钮，直至绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后会查找 CAPsMAN 服务器（共 10 秒）。
@@ -209,8 +205,8 @@ NetinstallWhen执行 Netinstall 时，确保 ROS 文件和 Netinstall 软件均�
 
 如需接触 PCB，可拆下后盖。
 
-- 移除中心螺丝；
-![Chateau 5G ax 背面，红色箭头指向螺丝和后盖边缘，示意撬开后盖](/img/3c40f644b6453592.webp)
+- 拆下中心螺丝；
+![Chateau 5G ax 背面，红色箭头指向螺丝和撬开后盖的边缘](/img/3c40f644b6453592.webp)
 - 使用小螺丝刀在标记位置撬开后盖；
 - 继续向上撬开；
 ![Chateau 5G ax 侧视图，红色箭头指向后盖边缘](/img/ef5c2817560d190a.webp)
@@ -220,4 +216,4 @@ NetinstallWhen执行 Netinstall 时，确保 ROS 文件和 Netinstall 软件均�
 
 该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-有关重要安全说明和法规认证，请参阅各产品提供的 Safety and Regulatory Information 文档：转至：Documents→ Safety and Regulatory Information
+有关重要的安全说明和法规认证，请参阅各产品提供的 Safety and Regulatory Information 文档：转至：Documents→ Safety and Regulatory Information

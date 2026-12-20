@@ -2,11 +2,7 @@
 title: "LtAP kit 系列\" 中的 \"LtAP\" 是产品名，需保留原文；\"kit-series\" 中的 \"series\" 可译为\"系列\"。原题 \"LtAP kit-series\" 是产品型号名称，应逐字保留，不翻译。"
 slug: /ltap-kit-series
 source: https://manual.mikrotik.com/hardware/ltap-kit-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T20:57:25.311Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "LtAP kit 系列\" 中的 \"LtAP\" 是产品名，需保留原文；\"kit-series\" 中的 \"series\" 可译为\"系列\"。原题 \"LtAP kit-series\" 是产品型号名称，应逐字保留，不翻译。"
 ---
 
@@ -71,10 +67,10 @@ LtAP kit 是一款无线接入点，配有三个用于蜂窝数据调制解调�
 
 ## 安装 {#mounting}
 
-- 可使用随附的四颗螺钉和机身上的四个预留孔将设备安装到墙上。
-- 端口由一个小盖板保护，盖板通过两颗螺钉固定。拆下盖板即可访问 Ethernet 端口、天线连接器、SIM 插槽等。
-- 盖板上设有所有可用端口的预留开口，以便所有必要的线缆穿过，但请仅打开将要使用的开口。
-- 机壳上设有多个外接天线位置，请使用合适尺寸的钻头将其打开。注意测量所选天线的尺寸，确保安装后不会接触内部 PCB 板。
+- 可以使用提供的四颗螺钉和机身上的四个孔位将设备固定在墙上。
+- 端口由一个小门保护，该门通过两颗螺钉固定。移开该门即可访问以太网端口、天线连接器、SIM 插槽等。
+- 该门为所有可用端口预留了可敲落开口，因此可以引导所有必要的线缆通过，但只需敲开实际使用的开口。
+- 机身上提供了多个外置天线位置，请使用合适尺寸的钻头将其打开。操作时务必小心，并测量所选天线的尺寸，确保安装后不会接触内部 PCB 板。
 
 ![LtAP LR8 LTE kit bottom lid and mounting plate with numbered screw positions](/img/dc0a3d4ff60b80cb.webp)
 
@@ -86,20 +82,20 @@ LtAP kit 是一款无线接入点，配有三个用于蜂窝数据调制解调�
 
 ## 配置 {#configuration}
 
-选择“检查更新”按钮，将 RouterOS 软件更新到最新版本，以确保最佳性能和稳定性。除本文档所述内容外，RouterOS 还包含许多配置选项。建议从此处开始熟悉各项功能：https://mt.lv/help。如果无法建立 IP 连接，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。为便于恢复，可以从网络引导设备，请参阅相关章节。
+选择 “Check for updates” 按钮，将 RouterOS 软件更新至最新版本，以确保最佳性能和稳定性。除本文档所述内容外，RouterOS 还包含许多配置选项。建议从此处开始熟悉各种功能：https://mt.lv/help 如果无法进行 IP 连接，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。出于恢复目的，可以从网络引导设备，请参阅相关章节。
 
 ## GPS
 
-内置 GPS 模块需要使用外置天线（SMA 连接器已安装在设备门后）。有关如何拆卸设备门，请参阅相关章节。
-**注意** GPS 使用有源天线，仅在设备关闭时连接和断开天线！
+内置 GPS 模块需要使用外置天线（SMA 接头已安装在设备门后方）。有关如何拆卸设备门，请参阅相应章节。
+**注意**：GPS 使用有源天线，仅可在设备关闭时连接或断开天线！
 
 **支持 - GPS、GLONASS、BeiDou、Galileo）。**
 确保设备上已安装 GPS 软件包。使用以下命令检查：/system package print。如果未安装，请根据 RouterOS 版本从下载页面下载额外软件包，并将 GPS 软件包拖动到 Files 菜单中进行安装。启用 GPS 并开始使用：
 
-- 启用 - /system gps set enable=yes；
-- 将天线设置为外置 - /system gps set gps-antenna-select=external；
-- 检查配置 - /system gps print。
-配置信息 - [GPS 手册、基本示例](./docs/mobile-networking/gps/#basic-examples)
+- 启用：`/system gps set enable=yes`；
+- 将天线设置为 external：`/system gps set gps-antenna-select=external`；
+- 检查配置：`/system gps print`。
+配置信息：[GPS 手册，基本示例](./docs/mobile-networking/gps/#basic-examples)
 
 ## 供电 {#powering}
 

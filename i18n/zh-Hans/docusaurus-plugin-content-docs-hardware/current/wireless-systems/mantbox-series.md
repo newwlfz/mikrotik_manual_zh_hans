@@ -2,11 +2,7 @@
 title: "mANTBox-series"
 slug: /mantbox-series
 source: https://manual.mikrotik.com/hardware/mantbox-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T01:24:14.792Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 :::info[本文涵盖]
@@ -108,7 +104,7 @@ mANTbox 19s 随附金属立杆支架，可夹持在金属立杆上。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮具有以下功能：
+reset 按钮具有以下功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。
@@ -142,8 +138,8 @@ mANTbox 19s 随附金属立杆支架，可夹持在金属立杆上。
 
 **天线安装警告：** 安装人员有责任确保在美国（或适用 FCC 规则的地区）使用已授权的天线时，仅使用经本产品认证的天线。安装人员应根据所在国家/地区的法规以及天线类型配置天线的输出功率。对于带连接器的设备，必须由专业人员进行安装，以确保符合健康和安全要求。
 
-**重要：射频辐射暴露。**
-天线与职业用户之间必须保持至少 20 cm 的距离。在此配置下，可满足 FCC 针对一般人群/非受控环境规定的辐射暴露限值。
+**重要提示：射频辐射暴露。**
+天线与职业用户之间必须保持至少 20 cm 的距离。在此配置下，可满足 FCC 针对非受控环境/公众设定的辐射暴露限值。
 
 ### Innovation, Science and Economic Development Canada
 
@@ -210,7 +206,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-### 乌克兰国家通信与信息领域监管委员会 {#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
+### 乌克兰国家通信与信息化监管委员会 {#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
 制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 

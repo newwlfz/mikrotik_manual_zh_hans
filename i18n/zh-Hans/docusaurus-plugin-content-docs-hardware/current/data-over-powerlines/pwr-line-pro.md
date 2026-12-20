@@ -2,11 +2,7 @@
 title: "PWR-LINE PRO"
 slug: /pwr-line-pro
 source: https://manual.mikrotik.com/hardware/pwr-line-pro
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/pwr-line-pro-b39d52dd4aa1401f19356f246ce9479e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -72,7 +68,7 @@ PWR-LINE PRO 可使用随附的四颗螺丝安装在墙面上：
 
 ## 按钮和 LED 灯 {#buttons-and-led-lights}
 
-### PWR 连接按钮（同步） {#pwr-connection-button-sync}
+### PWR 连接按钮（sync） {#pwr-connection-button-sync}
 
 ![PWR-LINE PRO connectors: power socket and Ethernet port, arrow at the sync button](/img/894ee9f81b48c6fb.webp)
 
@@ -130,20 +126,20 @@ PWR-LINE PRO 没有自己的操作系统，也无需配置。它在主机设备�
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限制。这些限制旨在为住宅安装环境提供合理的有害干扰防护。
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
 
-本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成了有害干扰（可通过关闭再打开设备来确定），建议用户尝试通过以下一项或多项措施来纠正干扰：
+本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来判断），建议用户尝试通过以下一项或多项措施来纠正干扰：
 
 - 调整接收天线的方向或位置。
-- 增大设备与接收器之间的距离。
-- 将设备连接到与接收器所连接电路不同的插座上。
-- 咨询经销商或经验丰富的无线电/电视技术人员以寻求帮助。
+- 增大设备与接收器之间的间距。
+- 将设备连接到与接收器所接电路不同的插座上。
+- 咨询经销商或有经验的无线电／电视技术人员以寻求帮助。
 
 **FCC 警告：** 任何未经合规责任方明确批准的变更或修改，均可能导致用户无权操作本设备。
 
-本设备符合 FCC 规则第 15 部分的规定。操作须满足以下两个条件：(1) 本设备不得产生有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致意外操作的干扰。
+本设备符合 FCC 规则第 15 部分的规定。其运行须满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受任何接收到的干扰，包括可能导致意外运行的干扰。
 
-注意：本设备的测试是在外围设备使用屏蔽电缆的条件下进行的。为确保合规，本设备必须使用屏蔽电缆。
+注意：本设备已在外围设备上使用屏蔽电缆进行测试。必须使用屏蔽电缆连接本设备，以确保合规。
 
 ## Innovation, Science and Economic Development Canada
 
@@ -174,7 +170,7 @@ PWR-LINE PRO 没有自己的操作系统，也无需配置。它在主机设备�
 - 本设备或装置可能不会造成有害干扰，并且。
 - 本设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
 
-制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
+制造商：MikroTikls SIA，Brivibas gatve 214i，Riga，LV-1039，Latvia。
 
 原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
@@ -182,6 +178,6 @@ PWR-LINE PRO 没有自己的操作系统，也无需配置。它在主机设备�
 
 ## CE Declaration of Conformity
 
-制造商：MikroTikls SIA，Brivibas gatve 214i Riga, Latvia, LV1039。
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
 欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products

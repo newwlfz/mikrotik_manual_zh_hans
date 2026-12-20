@@ -2,11 +2,7 @@
 title: "Groove 系列"
 slug: /groove-series
 source: https://manual.mikrotik.com/hardware/groove-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "Groove 系列"
 ---
 
@@ -71,7 +67,7 @@ RouterOS 除本文档所述内容外，还提供许多配置选项。建议从�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮具有三种功能：
+reset 按钮具有三种功能：
 • 在启动过程中按住该按钮，直到 LED 灯开始闪烁，然后松开按钮可重置 RouterOS 配置（共 5 秒）。
 • 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAPs 模式，以便通过 CAPsMAN 服务器管理该设备（共 10 秒）。
 • 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。
@@ -108,17 +104,17 @@ RouterOS 除本文档所述内容外，还提供许多配置选项。建议从�
 
 **LIST OF APPROVED 2.4 GHz ANTENNAS:**
 
-- 15 dBi 全向（型号：WLO-2450-15）
-- 13 dBi 全向 HP（型号：ODH 24-13）
-- 20 dBi 平板（型号：WLP-2450-20）
-- 17 dBi 扇区（型号：SA 24-90-17-WB）
-- 24 dBi 碟形（型号：DC 24-HD-PFIP）
+- 15 dBi 全向天线（型号：WLO-2450-15）
+- 13 dBi 全向高功率（HP）天线（型号：ODH 24-13）
+- 20 dBi 平板天线（型号：WLP-2450-20）
+- 17 dBi 扇区天线（型号：SA 24-90-17-WB）
+- 24 dBi 碟形天线（型号：DC 24-HD-PFIP）
 **已批准的 5 GHz 天线列表：**
 
-- 8.5 dBi 全向（型号：MT-482016/N/A）
+- 8.5 dBi 全向天线（型号：MT-482016/N/A）
 - 24 dBi 平板天线（型号：PA58-24-ANT）
 - 32 dBi 碟形天线（型号：HDDA5W-32-DP2）
-根据认证，也可使用与上述天线类型相同且天线增益更低的天线。
+在符合认证要求的前提下，也可使用与上述天线类型相同、增益更低的天线。
 
 ## 加拿大创新、科学和经济发展部 {#innovation-science-and-economic-development-canada}
 
@@ -223,7 +219,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 20
 | 5250-5350 MHz | 52 - 64 | 20 dBm | 仅限室内使用* |
 | 5470-5725 MHz | 100 - 140 | 27 dBm | 在欧盟所有成员国使用不受任何限制 |
 
-**客户有责任遵守当地国家/地区法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装！**
+**客户有责任遵守当地国家法规，包括在法律允许的频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
 
 本 MikroTik 设备符合 ETSI 法规规定的最大发射功率限制。详细信息请参阅上方的符合性声明。 / This MikroTik device meets Maximum TX power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen Sendeleistungsgrenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben in der Konformitätserklärung. Nähere Informationen finden Sie oben in der Konformitätserklärung / Cet appareil MikroTik respecte les limites de puissance TX maximale via les réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik soddisfa i limiti di potenza massima TX tramite le normative ETSI. Per informazioni più dettagliate consultare la Dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia TX a través de las normas ETSI. Para obtener información más detallada, consulte la Declaración de conformidad anterior / Это устройство MikroTik соответствует ограничениям максимальной мощности передачи согласно правилам ETSI. Для получения более подробной информации см. Декларацию соответствия выше.
 

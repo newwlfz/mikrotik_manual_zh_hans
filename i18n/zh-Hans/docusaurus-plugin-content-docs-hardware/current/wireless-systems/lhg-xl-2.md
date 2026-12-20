@@ -2,11 +2,7 @@
 title: "LHG XL 2"
 slug: /lhg-xl-2
 source: https://manual.mikrotik.com/hardware/lhg-xl-2
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![LHG XL 2](/img/6a907bf16ba327f1.webp)
@@ -17,39 +13,39 @@ translation_source: "llm"
 
 ## 安全警告 {#safety-warnings}
 
-- 在对任何设备进行操作之前，请了解电路相关的危险，并熟悉防止事故的标准做法。
-- 本产品的最终处置应遵循所有国家和地区的法律法规。
-- 在任何墙面上安装接入点的所有安装方法均须获得当地管辖部门的认可。
+- 在对任何设备进行操作之前，请了解与电路相关的危险，并熟悉防止事故的标准做法。
+- 本产品的最终处置应遵循所有国家法律法规。
+- 将接入点安装到任何墙面的所有安装方法均须获得当地主管部门的认可。
 - 设备的安装必须符合当地和国家的电气规范。
-- 本产品设计用于在室外立杆上安装。开始安装前请仔细阅读安装说明。未使用正确的硬件和配置或未遵循正确的操作流程，可能会对人员造成危险并损坏系统。
-- 仅使用制造商认可的电源和附件，这些电源和附件可在本产品的原包装中找到。
+- 本产品设计为安装在室外的立杆上。开始安装前请仔细阅读安装说明。未使用正确的硬件和配置，或未遵循正确的操作步骤，可能导致人员处于危险境地并损坏系统。
+- 仅使用制造商认可的电源和配件，这些均可在本产品的原包装中找到。
 - 将系统连接到电源之前，请阅读安装说明。
-- 我们无法保证因不当使用设备而不会发生事故或损坏。请谨慎使用本产品，风险自负！
-- 设备发生故障时，请断开其电源。最快的做法是将电源插头从电源插座中拔出。
-- 客户有责任遵守当地国家的法规，包括在法律允许的频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。
+- 无法保证因不当使用设备而不会发生事故或损坏。请谨慎使用本产品，风险自负！
+- 设备发生故障时，请断开其电源。最快的断开方式是将电源插头从电源插座中拔出。
+- 客户有责任遵守当地国家法规，包括在合法频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员进行安装。
 
-**射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和运行位置与您的身体、职业用户或公众的距离不得小于 40 厘米。
+**射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。安装和操作本 MikroTik 设备时，与您的身体、职业用户或公众的距离不得小于 40 厘米。
 
 ## 组装 {#assembly}
 
-将两个支腿安装到 LHG 外壳上，然后将组装好的 LHG 单元卡入相应位置的栅格中。使用两颗自攻螺钉（随附，使用 PH2 十字螺丝刀）将支腿固定到位。使用随附的螺钉将 L 形支架安装到天线盘上。使用 U 形螺栓将设备固定到杆/桅杆上。
+将两个支脚安装到 LHG 外壳上，然后将组装好的 LHG 设备卡入网格的相应位置。使用两颗自攻螺钉（随附，使用 PH2 十字螺丝刀）将支脚固定到位。使用随附的螺钉将 L 形支架安装到天线盘上。使用 U 型螺栓将设备固定到立杆/桅杆上。
 
 ## 安装 {#mounting}
 
-为符合健康法规，请将本设备安装在距身体至少 20 cm 的位置。
+为符合健康法规，安装本设备时请使其与身体保持至少 20 cm 的距离。
 
 ## 快速入门 {#quickstart}
 
-- 打开以太网门，将网线连接到以太网端口，并将网线另一端连接到随附的 PoE 供电器。
-- 使用网线将设备连接到随附 PoE 供电器的 data+power 端；
+- 打开以太网盖板，将以太网线连接到以太网端口，并将网线的另一端连接到随附的 PoE 供电器。
+- 使用以太网线将设备连接到随附 PoE 供电器的 data+power 端；
 - 将 PoE 供电器的 data 端连接到计算机；
 - 将电源适配器连接到 PoE 供电器；
-- 通过 Web 浏览器使用 **WebFig** 或 **WinBox** 工具（https://mt.lv/winbox）配置设备。**提供多种配置方式以确保可访问性；**
-- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，进入 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，密码为空（部分型号请查看贴纸上的用户密码和无线密码）；
-- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
-- 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
+- 使用 Web 浏览器通过 **WebFig** 或 **WinBox** 工具（https://mt.lv/winbox）配置设备。**提供多种配置方式以确保可访问性；**
+- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，进入 **Neighbors** 标签页，然后点击 MAC 地址。用户名为 "**admin**"，无密码（某些型号请查看贴纸上的用户密码和无线密码）；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在 "Downloads" 部分查找所需的软件包；
+- 将下载的软件包上传到 **WebFig** 或 **WinBox** 的 "**Files**" 菜单，然后重启设备；
 - 将 RouterOS 软件更新到最新版本可确保获得最佳性能、稳定性和安全更新；
-- 在“Quick Set”菜单中设置以下内容：选择您所在的国家/地区，以应用国家/地区法规设置；
+- 在 "Quick Set" 菜单中设置以下内容：选择您所在的国家/地区，以应用国家/地区法规设置；
 - 在左侧字段中设置无线网络密码；
 - 在底部字段中设置路由器密码。
 
@@ -61,12 +57,12 @@ translation_source: "llm"
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
-- 在启动时按住该按钮，直到 LED 开始闪烁，然后松开按钮即可重置 RouterOS 配置（总计 5 秒）。
-- 继续按住 5 秒，LED 变为常亮，此时松开按钮即可开启 CAPs 模式（总计 10 秒）。
-- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（总计 15 秒）。
-无论采用上述哪种方式，只要在设备通电之前按下按钮，系统就会加载备份 RouterBOOT 引导程序。该功能可用于 RouterBOOT 调试和恢复。
+- 在启动期间按住该按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
+- 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAPs 模式（共 10 秒）。
+- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。
+无论采用上述哪种方式，如果在设备通电前按住按钮，系统都会加载备份 RouterBOOT 加载器。该功能可用于 RouterBOOT 调试和恢复。
 
 ## 操作系统支持 {#operating-system-support}
 
@@ -174,6 +170,6 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 20
 | --- | --- | --- | --- |
 | 2412-2472 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用不受任何限制 |
 
-**客户有责任遵守当地法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！** *根据委员会决定 2000/299/EC（2000 年 4 月 6 日），该产品属于 Class 2 范畴。*
+**客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、线缆要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装！** *根据 Commission Decision 2000/299/EC（2000 年 4 月 6 日），该产品属于 Class 2 的范畴。*
 
 本 MikroTik 设备符合 ETSI 规定中 WLAN 最大发射功率限值。详细信息请参阅上文的《符合性声明》。 / This MikroTik device meets Maximum WLAN transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.

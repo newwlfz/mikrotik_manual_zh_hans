@@ -2,11 +2,7 @@
 title: "LHG XL 5 ax"
 slug: /lhg-xl-5-ax
 source: https://manual.mikrotik.com/hardware/lhg-xl-5-ax
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![LHG XL 5 ax](/img/6f0f13a806cfc6a7.jpg)
@@ -92,7 +88,7 @@ PoE 输入电压：12-28 V。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 重置 RouterOS 配置 - 在启动期间按住按钮，直到 USR LED 灯开始闪烁，然后松开按钮以重置配置（约 5 秒）。
 - 启用 CAP 模式。继续按住 5 秒（总共 10 秒），直到 USR LED 变为常亮，然后松开以启用 CAP 模式。设备现在将搜索 CAPsMAN 服务器。

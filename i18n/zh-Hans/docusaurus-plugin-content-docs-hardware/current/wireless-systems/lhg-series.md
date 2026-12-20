@@ -2,11 +2,7 @@
 title: "LHG-series"
 slug: /lhg-series
 source: https://manual.mikrotik.com/hardware/lhg-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 :::info[本文涵盖以下内容]
@@ -115,7 +111,7 @@ LHG 5 ac 双链 24.5dBi，5GHz，802.11 a/n/ac。最大功耗 8 W。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，松开按钮即可重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAPs 模式（总计 10 秒）。

@@ -2,11 +2,7 @@
 title: "RB2011iL-RM"
 slug: /rb2011il-rm
 source: https://manual.mikrotik.com/hardware/rb2011il-rm
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/rb2011il-rm-28a4081be856eb022f2a8a315a7be465.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -32,13 +28,13 @@ RB2011iL-RM 是一款机架式有线路由器，配备五个千兆以太网端�
 
 ## 快速入门 {#quickstart}
 
-- 将 Internet 线缆连接到端口 1，并将本地网络计算机连接到端口 2-10；
-- 选择供电方案，请参阅[供电](./hardware/rb2011il-rm/#powering)；
+- 将互联网网线连接到端口 1，将本地网络计算机连接到端口 2-10；
+- 选择供电方案，请参阅 [供电](./hardware/rb2011il-rm/#powering)；
 - 将设备连接到电源；
-- 配置网卡设置，以使用 DHCP 自动获取 IP 地址；
-- 应使用 Web 浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 进行配置。**提供多种配置方式以确保可访问性；**
-- 在 Web 浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。使用 MAC 地址继续连接。用户名为“**admin**”，没有密码（对于某些型号，请查看贴纸上的用户密码和无线密码）；
-- 如需手动更新设备，请访问 mikrotik.com，选择型号，并在“Downloads”部分找到所需的软件包；
+- 配置网卡设置，使用 DHCP 自动获取 IP 地址；
+- 可在网页浏览器中使用 **WebFig** 或使用 **WinBox** 配置工具 https://mt.lv/winbox 进行配置。**提供多种配置方式以确保设备可访问；**
+- 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡以查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，无密码（部分型号请查看标签上的用户名和无线密码）；
+- 要手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
 - 将 RouterOS 软件更新到最新版本可确保最佳性能、稳定性和安全更新；
 - 设置路由器密码。
@@ -47,32 +43,32 @@ RB2011iL-RM 是一款机架式有线路由器，配备五个千兆以太网端�
 
 设备可通过电源插孔或 LAN1 以太网端口供电：
 
-- 直接输入电源插孔（外径 5.5 mm、内径 2 mm，母头，正极插针）接受 8-30 V DC（过压保护在 30 V 时启动）。
-- Eth1 端口可接受来自非标准（无源）Power over Ethernet 注入器的 8-30 V DC 输入（电压为板载电压；长线缆上的功率损耗需要更高电压补偿）。本板不适用于符合 IEEE802.3af 标准的 48 V 供电注入器。
+- 直插式电源插孔（外径 5.5 mm、内径 2 mm，母头，中心针为正极的插头）支持 8-30 V DC（过压保护在 30 V 时启动）。
+- Eth1 端口可接受来自非标准（无源）以太网供电（PoE）注入器的 8-30 V DC 输入（板端输入；长电缆供电时需更高电压以补偿功率损耗）。本板不能与符合 IEEE802.3af 标准的 48 V 电源注入器配合工作。
 
-最大功耗为 6 W，带附件时为 18 W。
+最大功耗 6 W，连接附件时为 18 W。
 
 ### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- 将设备的以太网线连接到 PoE 适配器的 PoE 端口；
-- 将以太网线从 LAN 连接到 PoE 适配器的 LAN 端口，注意数据与电力流向的箭头；
+- 将设备上的以太网线连接到 PoE 适配器的 PoE 端口；
+- 将以太网线从 LAN 连接到 PoE 适配器的 LAN 端口，注意数据和电力流向的箭头；
 - 将电源线连接到适配器，然后将电源线插入电源插座。
 
 ## 电源输出 {#power-output}
 
-Ether10 上的 PoE-out 输出电压比输入电压低约 2 V，最大支持 0.58 A，因此随附的 24 V 电源将在 Ether10 的 PoE 端口上提供 22 V、0.58 A 的输出。
+Ether10 上的 PoE-out 输出电压比输入电压低约 2 V，最高支持 0.58 A，因此随附的 24 V PSU 在 Ether10 PoE 端口上将以 0.58 A 提供 22 V 输出。
 
 ## 配置 {#configuration}
 
-除本文档所述内容外，RouterOS 还包含许多配置选项。建议先阅读 [RouterOS 文档](https://mt.lv/help) 以熟悉各项功能。如果无法通过 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻止）。出于恢复目的，可以从网络引导设备，详情请参阅 [Reset 按钮](./hardware/rb2011il-rm/#reset-button)。
+RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先参阅 [RouterOS 文档](https://mt.lv/help)，以熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻断）。如需恢复，可从网络引导设备，详情请参阅[复位按钮](./hardware/rb2011il-rm/#reset-button)。
 
 ## 安装 {#mounting}
 
 该设备设计用于室内，可放置在桌面上，也可以使用十字螺丝刀将机架耳安装到设备两侧，从而装入机架：
 
-- 将机架耳安装到设备两侧，拧紧四颗螺丝将其固定到位；
-- 将设备放入机架外壳并对准孔位，使设备顺利装入；
-- 拧紧螺丝将其固定到位。
+- 将机架挂耳安装到设备两侧，拧紧四颗螺钉以固定到位；
+- 将设备放入机架机柜，对准孔位，使设备能够顺利装入；
+- 拧紧螺钉以将其固定到位。
 
 该设备不具备防水保护。请将其安装在干燥、通风的环境中。
 *本设备的安装和配置应由具备资质的人员完成。*
@@ -84,17 +80,17 @@ Ether10 上的 PoE-out 输出电压比输入电压低约 2 V，最大支持 0.58
 
 - 5 个 10/100/1000（千兆）以太网端口（Auto MDI/X）
 - 5 个 10/100（快速）以太网端口（Auto MDI/X）
-- Ether10 支持 500 mA 输出功率，输出电压比输入电压低约 2 V。Power-out 支持自动检测，以保护非 PoE 设备。
+- Ether10 支持 500 mA 输出功率，比输入电压低约 2 V。Power-out 支持自动检测，以保护非 PoE 设备。
 
 ## Reset 按钮 {#reset-button}
 
-RouterBOOT reset 按钮具有以下功能。按住按钮并接通电源，然后：
+RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后：
 
-- 当绿色 LED 开始闪烁时松开按钮，以将 RouterOS 配置重置为默认值。
-- 当 LED 变为绿色常亮时松开按钮，以清除所有配置并桥接所有接口。
-- 在 LED 熄灭后（约 20 秒）松开按钮，使设备查找 Netinstall 服务器（通过网络重新安装 RouterOS 时需要）。
+- 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
+- 当 LED 变为绿色常亮时松开按钮，清除所有配置并桥接所有接口。
+- 当 LED 不再亮起时（约 20 秒）松开按钮，使设备查找 Netinstall 服务器（通过 网络重新安装 RouterOS 所必需）。
 
-无论使用上述哪种选项，如果在设备通电前按住按钮，系统将加载备份 RouterBOOT 加载程序。适用于 RouterBOOT 调试和恢复。
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 用于重新安装和恢复的 Netinstall 端口位于 ether1。
 

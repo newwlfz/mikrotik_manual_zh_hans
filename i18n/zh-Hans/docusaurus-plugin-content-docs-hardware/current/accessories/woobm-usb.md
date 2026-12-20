@@ -2,11 +2,7 @@
 title: "Woobm-USB"
 slug: /woobm-usb
 source: https://manual.mikrotik.com/hardware/woobm-usb
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:59:39.669Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/woobm-usb-f3094688c9b43d936a16bfa69180b4a1.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -191,16 +187,16 @@ Web 界面的默认页面为“**Home**”。在主页中，可以连接并配�
 | --- | --- |
 | Woobm-USB | TV7WBM |
 
-本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境提供合理的有害干扰防护。
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭再打开设备来确定），建议用户尝试通过以下措施之一来消除干扰：
+本设备会产生、使用并可能辐射射频能量，如果未按说明安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和开启设备来判断），建议用户尝试采取以下措施之一来纠正干扰：
 
 - 调整接收天线的方向或位置。
-- 增大设备与接收机之间的距离。
-- 将设备连接到与接收机所连电路不同的插座上。
-- 咨询经销商或有经验的无线电/电视技术人员以获取帮助。
+- 增大设备与接收器之间的间距。
+- 将设备连接到与接收器所接电路不同的插座上。
+- 咨询经销商或有经验的无线电／电视技术人员以寻求帮助。
 
 **FCC 警告：** 任何未经合规责任方明确批准的变更或修改，均可能导致用户无权操作本设备。
 
@@ -263,7 +259,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 - 本设备或装置可能不会造成有害干扰，并且。
 - 本设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
 
-制造商：MikroTikls SIA，Brivibas gatve 214i, Riga, LV-1039, Latvia。
+制造商：MikroTikls SIA，Brivibas gatve 214i，Riga，LV-1039，Latvia。
 
 原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
@@ -283,7 +279,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 ![CE mark](/img/9239d51861d9ff00.webp)
 
-制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
 Mikrotīkls SIA 特此声明，Woobm-USB 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
 

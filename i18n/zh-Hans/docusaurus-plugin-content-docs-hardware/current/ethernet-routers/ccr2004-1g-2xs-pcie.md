@@ -2,11 +2,7 @@
 title: "CCR2004-1G-2XS-PCIe"
 slug: /ccr2004-1g-2xs-pcie
 source: https://manual.mikrotik.com/hardware/ccr2004-1g-2xs-pcie
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ccr2004-1g-2xs-pcie-a17f56c03d56c6d54f791c4f10dc0f0a.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -76,13 +72,13 @@ CPU 核心数 4
 - 打开 PC 并按住螺丝刀，直到两个 25G SFP28 LED 开始闪烁红色，然后松开，即可重置 RouterOS 配置。
 - 如果继续按住超过 5 秒、最多 20 秒，直到红色 LED 熄灭，则会使 RouterBOARD 查找 Netinstall 服务器。
 
-## 包含的部件 {#included-parts}
+## 随附部件 {#included-parts}
 
 ![High bracket for the PCIe card](/img/a0c855ba0573e499.webp)
 
 ## 操作系统支持 {#operating-system-support}
 
-该设备支持 RouterOS v7 及更高版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
 **该设备在 Linux（最低内核版本 5.15.25）和 RouterOS（最低版本 7.x）下均受支持，但在 Windows 下无法被识别。**
 

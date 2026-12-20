@@ -2,11 +2,7 @@
 title: "GPERx6"
 slug: /gperx6
 source: https://manual.mikrotik.com/hardware/gperx6
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:55:06.597Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![GPERx6](/img/aee53463176c788e.jpg)
@@ -67,7 +63,7 @@ GPERx6 专为户外使用而设计，可安装在墙面或立杆上。
 
 ### 将 GPERx6 安装到墙面 {#to-mount-the-gperx6-on-the-wall}
 
-- #### 将支架固定到设备
+- #### 将支架安装到设备上
 
 使用 **K‑93 mounting kit** 中的螺钉，将**三个金属支架**固定到 GPERx6 的背面。
 

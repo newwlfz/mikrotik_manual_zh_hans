@@ -2,11 +2,7 @@
 title: "wAP LR2 kit"
 slug: /wap-lr2-kit
 source: https://manual.mikrotik.com/hardware/wap-lr2-kit
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:58:53.778Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/wap-lr2-kit-fa62f79311e938de232ecbc315ce427d.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -80,13 +76,13 @@ wAP 是一款小巧的防风雨设备，内置 LR2 卡。
 
 ## 安装 {#mounting}
 
-该设备可以通过多种方式安装：杆上、墙上、天花板上，也可以放置在随附的专用 MikroTik 支架中。包装中还包括带有详细安装说明的钻孔模板，可帮助您完成以太网电缆的敷设，并将其固定到天花板或墙壁上。此外还包含用于放置在吊顶天花板另一侧的钢制支架、两颗螺钉和墙壁锚栓，以及用于杆上安装的扎带或钢制卡箍。
+该设备有多种安装方式：立杆、壁挂、吸顶，或放置在随机附带的专用 MikroTik 支架中。包装内还包含带详细安装说明的钻孔模板，用于辅助以太网线缆的安装以及在天花板或墙壁上的固定。此外还配有可置于吊顶天花板另一侧的钢制支架、两颗螺钉和壁锚，以及用于立杆固定的扎带或钢制卡箍。
 
 该设备的 IP 防护等级为 IP54。在户外安装时，请确保所有电缆开口朝下。建议使用 PoE 注入器和 Cat6 屏蔽电缆进行正确接地。使用和安装此设备时，请注意最大允许暴露（MPE）安全距离，辐射器与人体之间的最小距离为 20 cm。
 
-在桅杆或杆上安装：
+安装到桅杆或立杆上：
 
-建议使用电工胶带以增加材料之间的摩擦力。
+建议使用电工胶带增加材料之间的摩擦力。
 
 ![RBFTC11 pole mounting diagram with numbered steps 1 to 6 for bracket, clamps and lid](/img/b21639053eb61552.webp)
 
@@ -98,7 +94,7 @@ wAP 是一款小巧的防风雨设备，内置 LR2 卡。
 - 合上底部锁扣，并用螺丝固定。
 建议使用扎带将以太网线固定到立杆上，固定点距设备约 30 cm。
 
-将设备安装到墙壁上：
+将设备安装到墙上：
 
 ![wAP 60G wall mounting diagram with numbered steps 1 to 8 for bracket, screws, cable and lid](/img/42ebcb18fdb0e686.webp)
 
@@ -113,7 +109,7 @@ wAP 是一款小巧的防风雨设备，内置 LR2 卡。
 
 避免将设备安装在低矮的地面位置，否则将无法安装并合上底部卡扣。
 
-安装到天花板上：
+安装在天花板上：
 
 ![wAP 60G ceiling mounting diagram with numbered steps for the bracket and screws](/img/35cd19164cabfd89.webp)
 
@@ -131,11 +127,11 @@ wAP 是一款小巧的防风雨设备，内置 LR2 卡。
 
 ## 底部盖板 {#bottom-lid}
 
-- 底盖由防脱螺钉固定到位。
+- 底部盖板由防脱落螺钉固定到位。
 
 ![wAP LR2 kit case with an arrow at the bottom lid](/img/0d1777eb306bd477.webp)
 
-- 使用 Torx T20 螺丝刀将其拧松，但不要完全取下螺钉。
+- 使用 Torx T20 螺丝刀拧松该螺钉，但不要将螺钉完全拆下。
 
 ![wAP LR2 kit bottom lid with the captive Torx screw](/img/fda7738b33a2c690.webp)
 
@@ -147,7 +143,7 @@ wAP 是一款小巧的防风雨设备，内置 LR2 卡。
 
 ## 配置 {#configuration}
 
-要为 LR 设置配置，请连接设备并使用网页浏览器登录，或使用移动应用。只需遵循两个简单步骤：
+要设置 LR 的配置，请连接设备，并使用 Web 浏览器登录或使用移动应用。请按以下两个简单步骤操作：
 **第一步：**
 
 - 登录后默认选中 Quick Set，请切换到屏幕右侧的 WebFig。如果通过移动应用进行配置，则点击屏幕右侧的齿轮图标以打开高级菜单。
@@ -199,12 +195,12 @@ Down port：（通常为 1700）
 
 如需确认天线的连接方式：
 
-- 打开底部舱门（参见 ""）。
+- 打开底部舱门（见“”）。
 
 ![wAP LR2 kit with the screw removed from the board to take out the upper case](/img/8c722210ffb66bd7.webp)
 
-- 使用 PH2 螺丝刀卸下螺丝。
-- 从底部将两者向相反方向滑动，以拆下上盖。
+- 使用 PH2 螺丝刀拆下螺钉。
+- 将上壳与底壳向相反方向滑动，使其分离。
 
 ![wAP LR2 kit with the board sliding out of the upper case](/img/ce6936f2b0764db6.webp)
 
@@ -227,7 +223,7 @@ Down port：（通常为 1700）
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -249,7 +245,7 @@ Down port：（通常为 1700）
 
 ## 操作系统支持 {#operating-system-support}
 
-设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本列于 `/system resource` 中。其他操作系统尚未经过测试。
 RouterOS 的 LR 支持仅限于 MikroTik LR 卡，不支持第三方 Lora 卡。
 
 为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。

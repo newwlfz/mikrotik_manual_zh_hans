@@ -2,11 +2,7 @@
 title: "CRS320-8P-8B-4S+RM"
 slug: /crs320-8p-8b-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs320-8p-8b-4s-plus-rm
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS320-8P-8B-4S+RM](/img/a9bb18c725c83d36.jpg)
@@ -35,8 +31,8 @@ translation_source: "llm"
 - 将 PC 连接到任意以太网端口；
 - 将设备连接到电源；
 - 将网卡的 IP 设置配置为 192.168.88.2/24；
-- 在网页浏览器中使用 WebFig，或使用“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
-- 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备，然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（某些型号的用户名和无线密码请查看设备标签）；
+- 使用网页浏览器中的 WebFig 或“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
+- 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户和无线密码）；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
 - 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
@@ -46,11 +42,11 @@ translation_source: "llm"
 
 本设备设计用于室内使用，可使用随附的机架挂耳安装在机架式机箱中，也可放置在桌面上。如果希望将设备放置在平面上，请在路由器底部贴上橡胶脚垫；如果指定用于机架式机箱，请使用十字螺丝刀将机架挂耳安装到设备两侧：
 
-- 将机架耳安装到设备两侧，拧紧四颗螺丝将其固定到位，如图所示。
-![用两颗螺丝固定在设备前部的机架耳](/img/837a6d2bb5f312fe.webp)
-- 将设备放入机架机箱，对准安装孔，使设备顺利就位。
-- 拧紧螺丝将其固定到位。
-设备不具备防水保护，请确保将设备放置在干燥且通风的环境中。
+- 将机架耳安装到设备两侧，拧紧四颗螺钉固定到位，如图所示。
+![使用两颗螺钉将机架耳安装到设备正面](/img/837a6d2bb5f312fe.webp)
+- 将设备放入机架机箱，对准孔位，使设备顺利装入。
+- 拧紧螺钉将其固定到位。
+该设备不具备防水保护，请确保将设备放置在干燥且通风的环境中。
 建议为设备使用 Cat6 网线。
 本设备的安装和配置应由具备资质的人员完成。
 
@@ -124,7 +120,7 @@ translation_source: "llm"
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮具有以下功能：
+reset 按钮具有以下功能：
 
 - 在启动期间按住此按钮，直到 USR LED 开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 按住 Reset 按钮并给设备通电（等待直到 “USR” LED 开始闪烁，随后稳定为 “On”，当 “USR” LED 变为 “Off” 时松开 Reset 按钮）——设备将以 bootp 模式启动，使用 Netinstall 重新安装 RouterOS。**MGMT/BOOT 以太网端口用于 Netinstall 过程。** 有关使用 Netinstall 恢复工具的详情，请参阅 RouterOS 文档。

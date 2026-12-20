@@ -2,11 +2,7 @@
 title: "cAP LTE12 ax"
 slug: /cap-lte12-ax
 source: https://manual.mikrotik.com/hardware/cap-lte12-ax
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:58:53.778Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![cAP LTE12 ax](/img/af6e9153d09f5342.jpg)
@@ -106,7 +102,7 @@ translation_source: "llm"
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。
@@ -142,4 +138,4 @@ translation_source: "llm"
 
 ![cAP LTE12 ax accessories: 48 V 0.95 A power adapter, Gigabit PoE injector, K-81 fastening set, cAP ax ceiling bracket](/img/5e8f40bb7700ca6e.webp)
 
-为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送往指定的废物处置场所。请熟悉所在地区将设备妥善运输至指定处置场所的相关流程。
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉所在地区将设备妥善运输至指定处置场所的相关流程。

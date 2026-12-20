@@ -3,14 +3,10 @@ title: "文档更新 - 2026 年 8 月 21 日"
 date: 2026-08-21T00:00:00.000Z
 slug: /changelog-2026-08-21
 source: https://manual.mikrotik.com/changelog/changelog-2026-08-21
-captured_at: '2026-12-19T08:54:41.256Z'
+captured_at: '2026-12-20T07:29:08.206Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T01:52:40.202Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
 sidebar_label: "文档更新 - 2026 年 8 月 21 日"
 ---
 

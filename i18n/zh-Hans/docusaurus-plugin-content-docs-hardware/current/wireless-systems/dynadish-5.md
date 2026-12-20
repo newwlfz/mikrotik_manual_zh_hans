@@ -2,11 +2,7 @@
 title: "DynaDish 5"
 slug: /dynadish-5
 source: https://manual.mikrotik.com/hardware/dynadish-5
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ## DynaDish 5 (RBDynaDishG-5HacDr3)
@@ -34,15 +30,15 @@ translation_source: "llm"
 
 按照以下简要步骤设置设备：
 
-- 使用以太网线将设备连接到随附的 PoE 注入器的数据+电源端；
-- 将 PoE 注入器的数据端连接到计算机；
+- 使用以太网线缆将设备连接到随附 PoE 注入器的 data+power 端；
+- 将 PoE 注入器的 data 端连接到计算机；
 - 将电源适配器连接到 PoE 注入器；
-- 通过 **WebFig** 或 **WinBox** 工具在 Web 浏览器中配置设备，网址为 [https://mt.lv/WinBox](https://mt.lv/WinBox)；有多种配置方式可用，以确保可访问性；
-- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，转到 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，无密码（某些型号请查看贴纸上的用户和无线密码）；
-- 要手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
-- 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单中，然后重启设备；
+- 使用网页浏览器通过 **WebFig** 配置设备，或从 [https://mt.lv/WinBox](https://mt.lv/WinBox) 获取 **WinBox** 工具进行配置；提供多种配置方式以确保可访问性；
+- 打开 http://192.168.88.1 即可访问 **WebFig**；对于 **WinBox**，请下载该工具，进入 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，密码为空（某些型号请查看贴纸上的用户名和无线密码）；
+- 如需手动更新设备，请访问 mikrotik.com，选择型号，并在“Downloads”部分找到所需软件包；
+- 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
 - 将 RouterOS 软件更新到最新版本可确保最佳性能、稳定性和安全更新；
-- 在“Quick Set”菜单中设置以下内容：选择您所在的国家/地区，以应用该国法规设置；
+- 在“Quick Set”菜单中设置以下内容：选择所在国家/地区，以应用该国家/地区的法规设置；
 - 在左侧字段中设置无线网络密码；
 - 在底部字段中设置路由器密码。
 
@@ -76,7 +72,7 @@ translation_source: "llm"
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮具有以下功能：
+reset 按钮具有以下功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，松开按钮即可重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。
@@ -186,7 +182,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 | 5250-5350 MHz | 52 - 64 | 20 dBm | 仅限室内使用* |
 | 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用不受任何限制 |
 
-**用户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
+**客户有责任遵守当地国家法规，包括在法律允许的频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
 
 本 MikroTik 设备符合 ETSI 法规规定的最大发射功率限制。详细信息请参阅上方的符合性声明。 / This MikroTik device meets Maximum TX power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen Sendeleistungsgrenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben in der Konformitätserklärung. Nähere Informationen finden Sie oben in der Konformitätserklärung / Cet appareil MikroTik respecte les limites de puissance TX maximale via les réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik soddisfa i limiti di potenza massima TX tramite le normative ETSI. Per informazioni più dettagliate consultare la Dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia TX a través de las normas ETSI. Para obtener información más detallada, consulte la Declaración de conformidad anterior / Это устройство MikroTik соответствует ограничениям максимальной мощности передачи согласно правилам ETSI. Для получения более подробной информации см. Декларацию соответствия выше.
 

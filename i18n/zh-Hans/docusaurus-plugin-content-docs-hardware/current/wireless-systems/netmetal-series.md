@@ -2,11 +2,7 @@
 title: "NetMetal 系列"
 slug: /netmetal-series
 source: https://manual.mikrotik.com/hardware/netmetal-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:21:49.328Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "NetMetal 系列"
 ---
 
@@ -77,7 +73,7 @@ NetMetal 专为户外使用设计，可安装在立杆或 DIN 导轨上。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动时按住此按钮，直到 LED 灯开始闪烁，松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开按钮以开启 CAPs 模式，用于从 CAPsMAN 服务器管理该设备（共 10 秒）。
@@ -106,7 +102,7 @@ FCC 警告：未经合规责任方明确批准的任何变更或改装，都可�
 
 天线安装警告：安装人员有责任确保在美国（或适用 FCC 规则的地区）使用经授权的天线时，仅使用已通过该产品认证的天线。安装人员应根据所在国家或地区的规定以及天线类型，配置天线的输出功率水平。带连接器的设备必须由专业人员安装，以确保符合健康与安全要求。
 
-经批准的天线表：
+核准天线表：
 
 | Antenna Model | Type | Antenna gain, dBi |
 | --- | --- | --- |

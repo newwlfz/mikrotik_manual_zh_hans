@@ -2,11 +2,7 @@
 title: "hAP lite"
 slug: /hap-lite
 source: https://manual.mikrotik.com/hardware/hap-lite
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:59:39.669Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hap-lite-16ccdf979e8fafb1f474cdc528fc303e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -98,7 +94,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。

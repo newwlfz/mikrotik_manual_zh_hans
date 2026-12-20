@@ -2,11 +2,7 @@
 title: "NetBox 5 ax"
 slug: /netbox-5-ax
 source: https://manual.mikrotik.com/hardware/netbox-5-ax
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![NetBox 5 ax](/img/e1dfd2faec31c861.jpg)
@@ -94,7 +90,7 @@ NetBox 5 ax 专为户外使用而设计，可安装在立杆或 DIN 导轨上。
 
 ### 立杆安装 {#mounting-on-the-pole}
 
-包装内随附安装软管卡箍。
+包装内附带安装软管卡箍。
 
 - 将软管卡箍穿过设备背面的开口，并将其固定到立杆上。
 - 对齐并使用 PH2 螺丝刀拧紧软管卡箍螺钉进行固定。
@@ -116,7 +112,7 @@ NetBox 5 ax 专为户外使用而设计，可安装在立杆或 DIN 导轨上。
 
 ![Back of the NetBox 5 ax with red arrows at the four screws of the DIN rail bracket](/img/9557df4fd23ac02e.webp)
 
-使用 DIN 导轨安装时，请在包装中找到专用支架，并用四颗螺丝将其固定到设备的背面。使用随附的安装支架，即可将设备滑入 DIN 导轨。
+使用 DIN 导轨安装时，请在包装中找到专用支架，并用四颗螺钉将其固定到设备背面。安装好支架后，即可将设备滑入 DIN 导轨。
 
 ## 正面状态 LED 行为 {#front-status-led-behavior}
 
@@ -142,7 +138,7 @@ RouterOS 允许按用户意愿配置每个 LED 的活动状态。可将 LED 配�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。
@@ -162,8 +158,8 @@ RouterOS 允许按用户意愿配置每个 LED 的活动状态。可将 LED 配�
 
 ![Blue antenna cable with SMA connectors at both ends, coiled in a loop](/img/55046c863770027a.webp)
 
-如需连接外部天线，请使用“Flex-guide”，可单独购买。该 50 cm 长 RPSMA 线缆损耗极低，连接质量出色，适用于室内和室外环境，提供优良的匹配和损耗指标。https://mikrotik.com/product/ACRPSMA
-SMA 连接器位于上盖下方（参见 [Removing upper cover](./hardware/netbox-5-ax/#removing-upper-cover)），打开上盖即可操作。
+连接外部天线时，请使用 “Flex-guide”，该配件需单独购买。这是一根超低损耗、长 50cm 的 RPSMA 线缆，可实现出色的连接质量，适用于室内和室外环境，并具备优异的匹配与损耗指标。https://mikrotik.com/product/ACRPSMA
+SMA 接口位于上盖下方，打开上盖即可接触（参见 [拆卸上盖](./hardware/netbox-5-ax/#removing-upper-cover)）。
 
 请在设备关闭时连接和断开天线！
 
@@ -202,15 +198,15 @@ L11UG-5HaxD-NB-US (USA) 在出厂时锁定 5170-5330MHz、5490-5730MHz 和 5735-
 
 本设备符合 FCC 针对非受控环境规定的射频辐射暴露限值。安装和操作本设备时，辐射器与身体任何部位之间的最小距离应为 20 cm。
 
-**天线安装。警告：** 安装人员有责任确保在美国（或适用 FCC 规则的地方）使用授权天线时，仅使用经产品认证的天线。根据 FCC 规则 CRF47 第 15.204 条，明确禁止使用任何未经产品认证的天线。安装人员应根据国家法规和天线类型配置天线的输出功率电平。
+**天线安装。警告：** 安装人员有责任确保在美国（或适用 FCC 规则的地区）使用授权天线时，仅使用已获该产品认证的天线。根据 FCC 规则 CRF47 part 15.204，明确禁止使用除该产品认证天线以外的任何天线。安装人员应根据国家法规和天线类型配置天线的输出功率电平。
 *带连接器的设备必须由专业人员安装，以确保符合健康和安全要求。*
 
-**批准的 5GHz 天线列表：**
+**已批准的 5GHz 天线列表：**
 
 - 8.5 dBi 全向天线（型号：MT-482016/N/A）
 - 24 dBi 平板天线（型号：PA58-24-ANT）
 - 32 dBi 碟形天线（型号：HDDA5W-32-DP2）
-根据认证，也可以使用与上述天线类型相同且增益更低的天线。
+根据认证，也可以使用与上述类型相同且天线增益更低的天线。
 
 ## Innovation, Science and Economic Development Canada
 
@@ -231,7 +227,7 @@ Cet appareil numérique de la classe [A] est conforme à la norme NMB-003 du Can
 
 CAN ICES-003 (A) / NMB-003 (A)
 
-天线安装 警告：安装人员有责任确保在加拿大（或适用 IC 规则的地方）使用授权天线时，仅使用经该产品认证的天线。安装人员应根据国家法规并按天线类型配置天线的输出功率级别。带接头的设备需要由专业人员安装，以确保符合健康与安全要求。
+天线安装警告：安装人员有责任确保在加拿大（或适用 IC 规则的地区）使用授权天线时，仅使用经本产品认证的天线。安装人员应根据国家法规和天线类型配置天线的输出功率级别。带连接器的设备需要由专业人员安装，以确保符合健康与安全要求。
 
 **重要：射频辐射暴露。**
 
@@ -242,7 +238,7 @@ CAN ICES-003 (A) / NMB-003 (A)
 - 8.5 dBi 全向天线（型号：MT-482016/N/A）
 - 24 dBi 平板天线（型号：PA58-24-ANT）
 - 32 dBi 碟形天线（型号：HDDA5W-32-DP2）
-根据认证要求，也可使用与上述天线相同类型且增益更低的天线。
+根据认证，也可以使用与上述类型相同且天线增益更低的天线。
 
 ## UKCA marking
 
@@ -296,7 +292,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-MikroTik 特此声明，无线电设备型号 RB911G-5HPacD-NB 符合指令 2014/53/EU。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线电设备型号 RB911G-5HPacD-NB 符合指令 2014/53/EU。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
 
 ### 频段使用条款 {#frequency-bands-terms-of-use}
 

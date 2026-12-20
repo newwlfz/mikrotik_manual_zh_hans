@@ -2,11 +2,7 @@
 title: "ATLGM&RG520F-EU"
 slug: /atlgm-and-rg520f-eu
 source: https://manual.mikrotik.com/hardware/atlgm-and-rg520f-eu
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:58:53.778Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![ATLGM&RG520F-EU](/img/d270e1ee055a4eed.jpg)
@@ -132,7 +128,7 @@ Nano SIM 卡厚度不同，不建议配合转接器使用。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（总计 10 秒）。
@@ -140,7 +136,7 @@ Nano SIM 卡厚度不同，不建议配合转接器使用。
 - 备份引导程序：关闭设备电源，按住 Reset 按钮，然后接通电源。等待“USR” LED 闪烁后变为常亮（“On”）。当“USR” LED 变为“Off”时，松开 Reset 按钮，设备将使用备份引导程序进入 BOOTP 模式。
 无论使用上述哪种选项，如果在为设备通电前按住按钮，系统将加载备份 RouterBOOT 引导加载程序。可用于 RouterBOOT 调试和恢复。
 
-NetinstallWhen 执行 Netinstall 时，请确保 ROS 文件和 Netinstall 软件均使用最新的 v7 版本。
+NetinstallWhen执行 Netinstall 时，确保 ROS 文件和 Netinstall 软件均使用最新的 v7 版本。
 
 ## 操作系统支持 {#operating-system-support}
 

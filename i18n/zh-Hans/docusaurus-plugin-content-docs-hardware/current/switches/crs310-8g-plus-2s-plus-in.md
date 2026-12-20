@@ -2,11 +2,7 @@
 title: "CRS310-8G+2S+IN"
 slug: /crs310-8g-plus-2s-plus-in
 source: https://manual.mikrotik.com/hardware/crs310-8g-plus-2s-plus-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS310-8G+2S+IN](/img/610602c12baf973a.jpg)
@@ -33,8 +29,8 @@ translation_source: "llm"
 - 将 PC 连接到任意以太网端口；
 - 将设备连接到电源；
 - 将网卡的 IP 设置配置为 192.168.88.2/24；
-- 在网页浏览器中使用 WebFig，或使用“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
-- 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备，然后使用 MAC 地址进行连接。用户名为“**admin**”，无密码（某些型号的用户名和无线密码请查看贴纸）；
+- 使用网页浏览器中的 WebFig 或“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
+- 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户和无线密码）；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
 - 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
@@ -82,11 +78,11 @@ RouterOS 的完整文档位于 [https://mt.lv/help](https://mt.lv/help)。可以
 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox**，在“**Neighbors**”选项卡中查找设备。随后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（部分型号的用户名和无线密码请查看贴纸）。
 如需恢复，可以通过网络重新安装设备，详情请参阅 [Reset 按钮](./hardware/crs310-8g-plus-2s-plus-in/#reset-button)。
 
-Marvell Prestera 交换芯片的功能说明请参阅 [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) 手册。
+Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) 手册中描述。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 要重置配置，请断开设备电源，按住 Reset 按钮，重新接通电源，并在 PWR LED 开始闪烁时松开按钮。
 - 要加载备份引导程序，请在接通电源前按住 Reset 按钮，3 秒后松开。

@@ -2,11 +2,7 @@
 title: "cAP ac"
 slug: /cap-ac
 source: https://manual.mikrotik.com/hardware/cap-ac
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:59:39.669Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/cap-ac-5c8ab05b83b9319bdba5552d9bb84c1e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -19,29 +15,29 @@ cAP ac 是一款可安装在天花板上的无线接入点。它已完成配置�
 
 ## 安全警告 {#safety-warnings}
 
-- 在操作任何设备之前，请了解与电路相关的危险，并熟悉防止事故的标准做法。
-- 本产品的最终处置应按照所有国家法律和法规进行。
+- 在操作任何设备之前，应了解电气电路相关的危险，并熟悉防止事故的标准做法。
+- 本产品的最终处置应按照所有国家法律和法规处理。
 - 设备的安装必须符合当地和国家的电气规范。
-- 本设备设计用于安装在机架中。开始安装前，请仔细阅读安装说明。使用不正确的硬件或不遵循正确的操作步骤，可能会对人员造成危险并损坏系统。
+- 本设备设计用于机架安装。开始安装前请仔细阅读安装说明。使用错误的硬件或未遵循正确的操作步骤，可能导致人员处于危险境地并损坏系统。
 - 本产品设计用于室内安装。请使本产品远离水、火、潮湿或高温环境。
-- 仅使用制造商认可且可在本产品原包装中找到的电源和附件。
+- 仅使用制造商批准且可在本产品原包装中找到的电源和附件。
 - 将系统连接到电源之前，请阅读安装说明。
-- 我们无法保证因不当使用设备而不会发生事故或损坏。请谨慎使用本产品，并自行承担操作风险！
-- 如果设备发生故障，请断开其电源。最快的方法是拔下电源插座上的电源插头。
-- 客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。
+- 我们无法保证因不当使用设备而不会发生事故或损坏。请谨慎使用本产品，操作风险自负！
+- 设备发生故障时，请断开其电源。最快的方法是拔下电源插座上的电源插头。
+- 用户有责任遵守当地国家法规，包括在合法频率信道内操作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装。
 
 **射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。本 MikroTik 设备的安装和操作位置与您的身体、职业用户或公众的距离不得小于 20 厘米。
 
 ## 快速入门 {#quickstart}
 
-- 确保互联网服务提供商（ISP）允许硬件更改并自动分配 IP 地址；
-- 将 ISP 线缆连接到 Ethernet1 端口；
+- 确保互联网服务提供商 (ISP) 允许硬件变更并自动分配 IP 地址；
+- 将 ISP 网线连接到 Ethernet1 端口；
 - 将设备连接到电源；
-- 通过除 Ethernet1 以外的任意端口或无线网络“MikroTik-...”连接设备（务必查看标签上的无线密码）；
-- 使用移动应用程序建立连接。也可以使用网页浏览器中的 WebFig 或位于 https://mt.lv/winbox 的“WinBox”配置工具。**提供多种配置方法以确保可访问性；**
-- 使用默认 IP 地址 192.168.88.1 在所选的工具中开始配置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”选项卡查找设备；
-- 继续使用 MAC 地址进行连接。用户名为“admin”，无密码（对于某些型号，请查看标签上的用户和无线密码）；
-- 选择“Check for updates”按钮，并将 RouterOS 更新到最新版本；
+- 通过任意端口（Ethernet1 除外）或无线网络“MikroTik-...”连接到设备（务必查看贴纸上的无线密码）；
+- 使用移动应用程序建立连接。或者，在网页浏览器中使用 WebFig，或使用位于 https://mt.lv/winbox 的“WinBox”配置工具。**提供多种配置方法以确保可访问性；**
+- 使用默认 IP 地址 192.168.88.1 在所选工具中开始配置。如果该 IP 地址不可用，请使用 WinBox 并选择“Neighbors”标签页查找设备；
+- 继续使用 MAC 地址进行连接。用户名为“admin”，没有密码（或者，对于某些型号，请查看贴纸上的用户密码和无线密码）；
+- 选择“Check for updates”按钮，将 RouterOS 更新到最新版本；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
 - 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
@@ -70,7 +66,7 @@ cAP ac 是一款可安装在天花板上的无线接入点。它已完成配置�
 
 ## 安装 {#mounting}
 
-可以将设备安装到墙壁或天花板上，使用设备背面随附的安装支架：
+可以将设备安装到墙壁或天花板上，使用设备背面的随附安装支架：
 
 - 使用随附的三颗螺钉将安装支架固定到墙壁或天花板上；
 - 必要时使用 5 mm 钻头和随附的膨胀管；
@@ -86,15 +82,15 @@ cAP ac 是一款可安装在天花板上的无线接入点。它已完成配置�
 
 ## 配置 {#configuration}
 
-默认情况下，设备配置为无线接入点，第一个以太网端口（Eth1）配置为 DHCP Client，第二个接口与无线接口桥接在一起。网桥接口上配置了 DHCP Server。
+默认情况下，设备配置为无线接入点，第一个以太网端口（Eth1）配置为 DHCP Client，第二个接口与无线接口桥接在一起。桥接接口上配置了 DHCP Server。
 
-登录后，在 QuickSet 菜单中选择“Check for updates”按钮。将 RouterOS 更新至最新版本可获得最佳性能和稳定性。
+登录后，在 QuickSet 菜单中单击“Check for updates”按钮。将 RouterOS 更新到最新版本可获得最佳性能和稳定性。
 
-对于无线型号，请确保已选择设备将使用的国家/地区，以符合当地法规。
+对于无线型号，请确保已选择设备使用所在的国家/地区，以符合当地法规。
 
-除本文档所述内容外，RouterOS 还包含许多配置选项。有关概览，请参阅 [RouterOS 文档](https://mt.lv/help)。如果无法建立 IP 连接，请使用 **WinBox** 工具（https://mt.lv/winbox），从 LAN 侧连接到设备的 MAC 地址。默认情况下，来自 Internet 端口的所有访问均被阻止。
+RouterOS 除本文档所述内容外还包含许多配置选项。有关概览，请参阅 [RouterOS 文档](https://mt.lv/help)。如果没有可用的 IP 连接，请使用 **WinBox** 工具 (https://mt.lv/winbox) 从 LAN 侧连接到设备的 MAC 地址。默认情况下，来自 Internet 端口的所有访问均被阻止。
 
-如需恢复，请从网络启动设备，详情请参阅 [Reset button](./hardware/cap-ac/#reset-button)。
+如需恢复，请从网络引导设备，参见[复位按钮](./hardware/cap-ac/#reset-button)。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
@@ -104,31 +100,31 @@ cAP ac 是一款可安装在天花板上的无线接入点。它已完成配置�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
-- 在启动期间按住该按钮，直到绿色 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
-- 若要使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 实用工具重新安装 RouterOS，请让设备进入 BOOTP 模式。有两种 booter 选项可用：**Regular Booter** 和 **Backup Booter**。建议同时验证这两种选项，以防其中一种不起作用。
-  - **Regular Booter：** 要进入 etherboot 模式，请在设备上电并等待 1–2 秒后按下 **Reset** 按钮。
-  - **Backup Booter：** 关闭设备电源。按住 **Reset** 按钮，然后给设备上电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，可使用 **Netinstall** 重新安装 RouterOS。根据型号不同，这可能会通过 **USR**、**USER**、**System** 或 **ACT** LED，或者 SFP 端口 LED 来指示。
+- 如需使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 工具重新安装 RouterOS，请将设备进入 BOOTP 模式。提供两种 booter 选项：**Regular Booter** 和 **Backup Booter**。建议验证这两个选项，以防其中一个无法工作。
+  - **Regular Booter:** 要进入 etherboot 模式，请在设备通电并等待 1–2 秒后按下 **Reset** 按钮。
+  - **Backup Booter:** 关闭设备电源。按住 **Reset** 按钮，然后给设备通电。等待 **LED** 序列（闪烁 → 常亮 → 熄灭），然后松开按钮。设备将启动进入 **BOOTP** 模式，准备好使用 **Netinstall** 重新安装 RouterOS。具体取决于型号，这可能会通过 **USR, USER, System** 或 **ACT** LED 指示，或通过 SFP 端口 LED 指示。
 
 无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## 模式按钮 {#mode-button}
 
-本设备有两个模式按钮，但二者执行相同的操作。可通过 RouterOS 软件配置模式按钮的操作，以执行任意用户提供的 RouterOS 脚本。也可禁用该按钮。默认情况下，这些按钮将启用“深色模式”，该模式会禁用蜂鸣声和 LED 指示灯。可在 RouterOS 菜单 /system routerboard mode-button 中配置模式按钮。
+该设备上有两个模式按钮，但二者执行相同的操作。可以通过 RouterOS 软件配置模式按钮的操作，以执行任意用户提供的 RouterOS 脚本。也可以禁用该按钮。默认情况下，该按钮会启用“深色模式”，即禁用蜂鸣声和 LED 灯。模式按钮可在 RouterOS 菜单 /system routerboard mode-button 中配置。
 
 ## LED indicators
 
-本设备有七个 LED 指示灯，如有必要可全部禁用。
+该设备上有七个 LED 灯，必要时可将其全部禁用。
 
-- User – 用户可配置的 LED，用于任意所需脚本。
+- User – 用户可配置的 LED，可关联任意所需脚本。
 - 5G - 5 GHz 接口活动。
 - 2G – 2.4 GHz 接口活动。
 - E2 – Ethernet 2 已连接。
 - E1 – Ethernet 1 已连接。
-- PoE LED 指示 ETH2 端口正在通过 PoE 为另一台设备供电。
-- 电源 LED 指示本设备正在从 ETH1 端口接收供电。
+- PoE LED 表示 ETH2 端口正通过 PoE 为另一台设备供电。
+- 电源 LED 表示设备正通过 ETH1 端口接收电源。
 
 ## 配件 {#accessories}
 
@@ -187,12 +183,12 @@ cAP ac 是一款可安装在天花板上的无线接入点。它已完成配置�
 
 ![QR code for the MikroTik mobile app](/img/9bcba09a7b6a0d53.webp)
 
-- 扫描二维码并选择你的操作系统。
+- 扫描二维码并选择所需操作系统。
 - 安装并打开应用程序。
-- 默认情况下，IP 地址和用户名已预先填写。
+- 默认情况下，IP 地址和用户名已预先填入。
 - 选择 **Connect**，通过无线网络与设备建立连接。
-- 选择 Quick setup，应用程序将通过几个简单步骤引导你完成所有基本配置设置。
-- 通过高级菜单可对全部必要设置进行完整配置。
+- 选择 Quick setup，应用程序将通过几个简单步骤引导完成所有基本配置设置。
+- 可使用高级菜单完整配置所有必要设置。
 
 ## 注意 {#notice}
 
@@ -217,13 +213,13 @@ cAP ac 是一款可安装在天花板上的无线接入点。它已完成配置�
 
 - 重新调整接收天线的方向或位置。
 - 增大设备与接收器之间的距离。
-- 将设备连接到与接收器所连电路不同的插座上。
-- 咨询经销商或有经验的无线电/电视技术人员以寻求帮助。
-FCC 警告：未经合规责任方明确批准的任何更改或修改，都可能使用户失去操作本设备的权限。
-本设备符合 FCC 规则第 15 部分。运行受以下两个条件约束：(1) 本设备不得产生有害干扰，且 (2) 本设备必须接受收到的任何干扰，包括可能导致非预期操作的干扰。本设备及其天线不得与任何其他天线或发射器位于同一位置或联合运行。
-**重要：射频辐射暴露。**
+- 将设备连接到与接收器所在电路不同的插座上。
+- 咨询经销商或有经验的无线电/电视技术人员以获取帮助。
+FCC 警告：任何未经合规责任方明确批准的更改或修改，均可能导致用户操作本设备的权限失效。
+本设备符合 FCC 规则第 15 部分的规定。其运行须满足以下两个条件：(1) 本设备不得产生有害干扰；(2) 本设备必须接受收到的任何干扰，包括可能导致非预期运行的干扰。本设备及其天线不得与任何其他天线或发射器共址，也不得与其配合使用。
+**重要提示：暴露于射频辐射。**
 
-本设备符合 FCC 针对非受控环境规定的射频辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间的最小距离应为 20 cm。
+本设备符合 FCC 针对非受控环境规定的射频辐射暴露限值。安装和操作本设备时，辐射器与身体任何部位之间的最小距离应为 20 cm。
 
 ## Innovation, Science and Economic Development Canada
 
@@ -231,16 +227,16 @@ FCC 警告：未经合规责任方明确批准的任何更改或修改，都可�
 本设备包含符合加拿大创新、科学和经济发展部免许可证 RSS 规定的免许可证发射器/接收器。运行受以下两个条件约束：
 
 - 本设备不得产生干扰；
-- 本设备必须接受任何干扰，包括可能导致设备非预期操作的干扰。
-本设备所含的免许可证发射器/接收器符合加拿大创新、科学和经济发展部适用于免许可证无线电设备的 CNR 规定。允许在以下两个条件下运行：
+- 本设备必须接受任何干扰，包括可能导致设备异常运行的干扰。
+本设备中包含的免许可发射器/接收器符合加拿大创新、科学和经济发展部针对免许可无线电设备适用的 CNR。其运行须满足以下两个条件：
 
 - 设备不得产生干扰；
 - 设备必须接受所受到的任何无线电干扰，即使该干扰可能导致非预期运行。
 
 **重要：射频辐射暴露。**
 
-本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间应保持至少 20 cm 的距离。
-本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和使用本设备时，辐射体与身体任何部位之间应保持至少 20 cm 的距离。
+本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间的最小距离应至少为 20 cm。
+本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和使用本设备时，辐射体与身体任何部位之间的最小距离应至少为 20 cm。
 
 本 B 类数字设备符合加拿大 ICES-003 标准。
 
@@ -274,7 +270,7 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 ## Norma Oficial Mexicana
 
-频率范围（最大输出功率）：2400-2483.5 MHz（30 dBm），5725-5850 MHz（30 dBm）。可用频率信道可能因型号和产品认证而异。
+频率范围（最大输出功率）：2400-2483.5 MHz（30 dBm），5725-5850 MHz（30 dBm）。可用频道可能因型号和产品认证而异。
 
 本设备的运行须满足以下两个条件：
 
@@ -306,19 +302,19 @@ https://mikrotik.com/products
 
 ### 频段使用条款 {#frequency-bands-terms-of-use}
 
-| **频率范围（适用型号）** | **使用的信道** | **最大输出功率（EIRP）** | **限制** |
+| **频率范围（适用于相应型号）** | **使用的信道** | **最大输出功率（EIRP）** | **限制** |
 | --- | --- | --- | --- |
-| 2412-2472 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用均不受任何限制 |
+| 2412-2472 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用不受任何限制 |
 | 5150-5250 MHz | 26 - 48 | 23 dBm | 仅限室内使用* |
 | 5250-5350 MHz | 52 - 64 | 20 dBm | 仅限室内使用* |
-| 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用均不受任何限制 |
+| 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用不受任何限制 |
 
-**客户有责任遵守当地国家的法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。**
+**客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。**
 
 :::warning
-本 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限值。详细信息请参阅上文的符合性声明 / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.
+本 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限值。详情请参阅上方的符合性声明。 / This MikroTik device meets Maximum WLAN transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.
 
 ![Read the instructions pictogram](/img/0561b3ba8c95a35c.webp)
 
-在 5150 至 5350 MHz 频率范围内运行时，本设备的 WLAN 功能仅限室内使用。/ Die WLAN-Funktion dieses Geräts ist nur für die Verwendung in Innenräumen im Frequenzbereich 5150 bis 5350 MHz beschränkt. / La fonction WLAN de cet appareil est limitée à une utilisation en intérieur uniquement lorsqu'il fonctionne dans la gamme de fréquences 5150 à 5350 MHz. / La funzione WLAN per questo dispositivo è limitata all'uso interno solo quando si opera nella gamma di frequenza da 5150 a 5350 MHz. / La función WLAN para este dispositivo está restringida al uso en interiores solo cuando se opera en el rango de frecuencia de 5150 a 5350 MHz. / Функция WLAN для этого устройства ограничена использованием внутри помещения только при работе в диапазоне частот от 5150 до 5350 МГц.
+在 5150 至 5350 MHz 频率范围内工作时，本设备的 WLAN 功能仅限室内使用。 / The WLAN function for this device is restricted to indoor use only when operating in the 5150 to 5350 MHz frequency range. / Die WLAN-Funktion dieses Geräts ist nur für die Verwendung in Innenräumen im Frequenzbereich 5150 bis 5350 MHz beschränkt. / La fonction WLAN de cet appareil est limitée à une utilisation en intérieur uniquement lorsqu'il fonctionne dans la gamme de fréquences 5150 à 5350 MHz. / La funzione WLAN per questo dispositivo è limitata all'uso interno solo quando si opera nella gamma di frequenza da 5150 a 5350 MHz. / La función WLAN para este dispositivo está restringida al uso en interiores solo cuando se opera en el rango de frecuencia de 5150 a 5350 MHz. / Функция WLAN для этого устройства ограничена использованием внутри помещения только при работе в диапазоне частот от 5150 до 5350 МГц.
 :::

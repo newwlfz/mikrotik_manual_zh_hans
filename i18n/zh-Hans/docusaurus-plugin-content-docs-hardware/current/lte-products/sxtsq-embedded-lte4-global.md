@@ -2,11 +2,7 @@
 title: "SXTsq 嵌入式 LTE4 全球版"
 slug: /sxtsq-embedded-lte4-global
 source: https://manual.mikrotik.com/hardware/sxtsq-embedded-lte4-global
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "SXTsq 嵌入式 LTE4 全球版"
 ---
 
@@ -31,16 +27,16 @@ sidebar_label: "SXTsq 嵌入式 LTE4 全球版"
 
 ## 快速入门 {#quickstart}
 
-- 按照说明将 Nano SIM 卡插入插槽；
+- 按照指示将 Nano SIM 卡插入插槽；
 - 将设备连接到随附的电源适配器；
-- 使用以太网线缆将设备连接到计算机；
-- 使用网页浏览器，通过 **WebFig** 或 **WinBox** 工具（https://mt.lv/winbox）配置设备。**提供多种配置方式以确保可访问性；**
-- 打开 http://192.168.188.1 访问 **WebFig**；对于 **WinBox**，下载该工具，转到 **Neighbors** 选项卡，并选择 MAC 地址。用户名为“**admin**”，无密码（某些型号请查看标签上的用户名和无线密码）；
-- 如果移动网络运营商要求，输入 PIN 码；
-- 选择“Check for updates”按钮并将 RouterOS 更新到最新版本。必须插入有效的 SIM 卡或配置 [eSIM](./docs/mobile-networking/lte-5g/#lte-esim)，并且需要可用的互联网连接；
+- 使用以太网线将设备连接到计算机；
+- 使用 Web 浏览器通过 **WebFig** 或 **WinBox** 工具（https://mt.lv/winbox）配置设备。**提供多种配置方法以确保可访问性；**
+- 打开 http://192.168.188.1 访问 **WebFig**；如需使用 **WinBox**，请下载该工具，转到 **Neighbors** 选项卡并选择 MAC 地址。用户名为“**admin**”，密码为空（对于某些型号，请查看贴纸上的用户名和无线密码）；
+- 如果移动网络运营商要求，请输入 PIN 码；
+- 选择“Check for updates”按钮，将 RouterOS 更新到最新版本。必须插入有效的 SIM 卡或设置好 [eSIM](./docs/mobile-networking/lte-5g/#lte-esim)，并且需要可用的互联网连接；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
-- 将 RouterOS 软件升级到最新版本，可确保最佳性能、稳定性和安全更新；
+- 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
 - 设置路由器密码。
 
 ## MikroTik 移动应用 {#mikrotik-mobile-app}
@@ -72,18 +68,18 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ## 安装 {#mounting}
 
-本设备的 IP 防护等级为 IP67。在户外安装时，确保所有线缆开口朝下。应使用 PoE 注入器并正确接地。使用和安装本设备时，请注意最大允许暴露（MPE）安全距离，辐射器与身体之间至少保持 20 cm。
+本设备的 IP 防护等级为 IP67。在室外安装时，确保所有电缆开口朝下。应使用 PoE 注入器和适当的接地。使用和安装本设备时，请注意最大允许暴露量（MPE）安全距离，辐射体与人体之间至少保持 20 cm。
 
 ![SXTsq Embedded LTE4 Global rear with the mounting bracket and cable gland](/img/03f503e6f8717d99.webp)
 
 本设备随附一个金属安装环，可用于设备背面的安装槽。
 
 - 使用十字螺丝刀松开金属环。
-- 将金属环的一端穿入三个安装槽中最方便的一个。
-- 将设备放置到待安装的杆上。
+- 将其一端滑入三个安装槽中最方便的一个。
+- 将设备放置到要安装的杆上。
 - 将安装环的松端滑回其闭合卡扣，并使用螺丝刀拧紧。
-- 随附的环形安装件可安装在直径 3-7 cm 的杆上。
-建议使用扎带将 Ethernet 线缆固定到杆上。固定点与设备的距离约为 30 cm。
+- 随附的环形支架可用于安装在直径为 3-7 cm 的杆上。
+建议使用扎带将以太网线缆固定在杆上。固定点与设备的距离约为 30 cm。
 
 ![SXTsq Embedded LTE4 Global mounted on a pole, seen from the front, with the Ethernet cable pointing down](/img/7f35ee2b81792bc8.webp)
 
@@ -125,13 +121,13 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ## 供电 {#powering}
 
-设备可通过 PoE 802.3af/at 接受 **12–28 V DC ⎓** 供电。随附电源和 PoE 注入器。
+该设备通过 PoE 802.3af/at 接受 **12–28 V DC ⎓** 供电。随附电源和 PoE 注入器。
 
 **连接电源：**
 
-- 将设备上的以太网线连接到 PoE 注入器的 **PoE+DATA** 端口。
+- 将以太网线从设备连接到 PoE 注入器的 **PoE+DATA** 端口。
 - 将 LAN 线缆连接到注入器。
-- 连接电源，并将其插入电源插座。
+- 连接电源并将其插入插座。
 
 ## eSIM settings
 
@@ -143,7 +139,7 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（总计 10 秒）。
@@ -162,7 +158,7 @@ NetinstallWhen执行 Netinstall 时，确保 ROS 文件和 Netinstall 软件均�
 包装包含随设备附带的以下配件：
 
 - 欧盟/美国开关电源 24V DC ⎓，0.38 A，9 W
-- 带屏蔽接头的 POE 注入器/千兆 POE 注入器。
+- 带屏蔽连接器的 PoE 注入器/千兆 PoE 注入器。
 - SUS304 软管卡箍（十字槽型；夹紧直径范围 30-70 mm）。
 
 ![SXTsq accessories: 24V 0.38A power adapter, Gigabit PoE injector and hose clamp](/img/3bbd38be7147e5cf.webp)

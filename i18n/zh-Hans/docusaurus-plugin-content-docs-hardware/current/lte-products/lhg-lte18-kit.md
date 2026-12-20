@@ -2,11 +2,7 @@
 title: "LHG LTE18 kit"
 slug: /lhg-lte18-kit
 source: https://manual.mikrotik.com/hardware/lhg-lte18-kit
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:57:07.581Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![LHG LTE18 kit](/img/65fdb883a6f0b498.jpg)
@@ -79,15 +75,15 @@ PoE in 802.3af/at
 
 ![LHG dish mounted on a pole with metal rings and numbered arrows, with a close-up of the mounting slot](/img/819eccc51163cf32.webp)
 
-- 将随附的金属安装环滑入天线盘背面的两个插槽中。
+- 将随附的金属安装环滑入天线盘背面的两个槽中。
 - 将设备安装到立杆上，使以太网端口朝下。
-- 使用 PH2 螺丝刀拧紧安装环。
-- 使用扎带将以太网线缆固定在立杆上，距离设备不超过一米，以免线缆从端口被拉出。
+- 使用 PH2 螺丝刀拧紧金属环。
+- 使用扎带将以太网线缆固定在立杆上，距设备不超过 1 米，以免线缆从端口被拉出。
 - 检查安装角度和位置。
-- 可选：如有需要，可在安装设备前，将随附的 5 度调节适配器插入顶部或底部插有安装环的插槽中。这样在将设备拧紧到垂直立杆上时，会产生额外的向上或向下角度。
-- 将 5 度角度适配器插入其中一个插槽，然后重新安装设备。
- 在户外安装时，确保所有线缆开口朝下。使用 POE 供电器并进行正确接地，该设备在端口盖下方设有专门设计的接地连接器。建议使用屏蔽 Cat5/6 线缆。该设备的 IP 防护等级为 IP54。
-*警告！本设备的安装和操作应确保设备与人体之间保持至少 120 cm 的距离。在住宅环境中操作本设备可能会造成无线电干扰。*
+- 可选：如有需要，可在安装设备之前，将随附的 5 度调节适配器插入顶部或底部安装环所在的槽中。这样，当设备拧紧固定在垂直立杆上时，会产生额外的向上或向下角度。
+- 将 5 度角度适配器插入其中一个槽，然后重新安装设备。
+ 在室外安装时，确保所有线缆开口朝下。使用 PoE 注入器并正确接地，该设备在端口盖下方配有专门设计的接地连接器。建议使用屏蔽 Cat5/6 线缆。该设备的 IP 等级为 IP54。
+*警告！本设备安装和运行时，设备与人体之间应保持至少 120 cm 的距离。在居住环境中运行本设备可能会产生无线电干扰。*
 
 ## 配置 {#configuration}
 
@@ -129,7 +125,7 @@ Nano SIM 卡厚度不同，不建议配合转接器使用。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）；
 - 继续按住 5 秒，LED 常亮，此时松开可开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（总计 10 秒）；
@@ -172,7 +168,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-### 乌克兰国家通信和信息监督管理委员会 {#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
+### 乌克兰国家通信与信息化监管委员会 {#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
 制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 

@@ -2,11 +2,7 @@
 title: "RB2011UiAS-RM"
 slug: /rb2011uias-rm
 source: https://manual.mikrotik.com/hardware/rb2011uias-rm
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/rb2011uias-rm-18cd0c183ddf7576ce1765eeba36f87c.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -32,39 +28,39 @@ RB2011UiAS-RM 是一款机架式有线路由器，配备 5 个千兆端口和 5 
 
 ## 快速入门 {#quickstart}
 
-- 将 Internet 网线连接到端口 1，将本地网络计算机连接到端口 2-10；
-- 选择供电方案，请参阅 [Powering](./hardware/rb2011uias-rm/#powering)；
+- 将互联网网线连接到端口 1，将本地网络计算机连接到端口 2-10；
+- 选择供电方案，请参阅 [供电](./hardware/rb2011uias-rm/#powering)；
 - 将设备连接到电源；
 - 配置网卡设置，使用 DHCP 自动获取 IP 地址；
-- 应使用 Web 浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 进行配置。**提供多种配置方法以确保可访问性；**
-- 在 Web 浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡来查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（对于某些型号，请查看贴纸上的用户和无线密码）；
-- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分查找所需的软件包；
+- 可在网页浏览器中使用 **WebFig** 或使用 **WinBox** 配置工具 https://mt.lv/winbox 进行配置。**提供多种配置方式以确保设备可访问；**
+- 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡以查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，无密码（部分型号请查看标签上的用户名和无线密码）；
+- 要手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
-- 将 RouterOS 软件更新到最新版本可确保获得最佳性能、稳定性和安全更新；
+- 将 RouterOS 软件更新到最新版本可确保最佳性能、稳定性和安全更新；
 - 设置路由器密码。
 
 ## 供电 {#powering}
 
 设备可通过电源插孔或 LAN1 以太网端口供电：
 
-- 直接输入电源插孔（外径 5.5 mm、内径 2 mm，母头，正极插针）支持 8-30 V DC（过压保护从 30 V 开始生效）。
-- Eth1 端口支持来自非标准（无源）Power over Ethernet 注入器的 8-30 V DC 输入（以板载电压为准；长线缆供电时需更高电压以补偿损耗）。本板不适用于符合 IEEE802.3af 标准的 48 V 电源注入器。
+- 直插式电源插孔（外径 5.5 mm、内径 2 mm，母头，中心针为正极的插头）支持 8-30 V DC（过压保护在 30 V 时启动）。
+- Eth1 端口可接受来自非标准（无源）以太网供电（PoE）注入器的 8-30 V DC 输入（板端输入；长电缆供电时需更高电压以补偿功率损耗）。本板不能与符合 IEEE802.3af 标准的 48 V 电源注入器配合工作。
 
 最大功耗 6 W，连接附件时为 18 W。
 
 ### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- 将以太网线从设备连接到 PoE 适配器的 PoE 端口；
+- 将设备上的以太网线连接到 PoE 适配器的 PoE 端口；
 - 将以太网线从 LAN 连接到 PoE 适配器的 LAN 端口，注意数据和电力流向的箭头；
 - 将电源线连接到适配器，然后将电源线插入电源插座。
 
 ## 电源输出 {#power-output}
 
-Ether10 上的 PoE-out 输出电压比输入电压低约 2 V，最大支持 0.58 A，因此随附的 24 V PSU 在 Ether10 PoE 端口上可提供 22 V、0.58 A 的输出。
+Ether10 上的 PoE-out 输出电压比输入电压低约 2 V，最高支持 0.58 A，因此随附的 24 V PSU 在 Ether10 PoE 端口上将以 0.58 A 提供 22 V 输出。
 
 ## 配置 {#configuration}
 
-RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先阅读 [RouterOS 文档](https://mt.lv/help)，熟悉各项功能。如果无法建立 IP 连接，可以使用 **WinBox** 工具(https://mt.lv/winbox)从 LAN 侧连接设备的 MAC 地址(默认情况下，来自 Internet 端口的所有访问均被阻止)。出于恢复目的，可以从网络引导设备，请参阅 [Reset 按钮](./hardware/rb2011uias-rm/#reset-button)。
+RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先参阅 [RouterOS 文档](https://mt.lv/help)，以熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻断）。如需恢复，可从网络引导设备，详情请参阅[复位按钮](./hardware/rb2011uias-rm/#reset-button)。
 
 ## 安装 {#mounting}
 
@@ -97,13 +93,13 @@ RouterOS 除了本文档所述内容外，还包含许多配置选项。建议�
 
 ## Reset 按钮 {#reset-button}
 
-RouterBOOT 复位按钮具有以下功能。按下按钮并通电，然后：
+RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后：
 
 - 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
-- 当 LED 变为常亮绿色时松开按钮，清除所有配置并对所有接口进行桥接。
-- 当 LED 熄灭后（约 20 秒）松开按钮，使设备查找 Netinstall 服务器（通过网络重新安装 RouterOS 时需要）。
+- 当 LED 变为绿色常亮时松开按钮，清除所有配置并桥接所有接口。
+- 当 LED 不再亮起时（约 20 秒）松开按钮，使设备查找 Netinstall 服务器（通过 网络重新安装 RouterOS 所必需）。
 
-无论使用上述哪种选项，如果在设备通电前按下按钮，系统都将加载备份的 RouterBOOT 引导加载器。适用于 RouterBOOT 调试和恢复。
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## 规格 {#specifications}
 

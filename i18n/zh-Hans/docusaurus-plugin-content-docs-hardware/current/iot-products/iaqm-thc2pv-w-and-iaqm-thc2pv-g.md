@@ -2,11 +2,7 @@
 title: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
 slug: /iaqm-thc2pv-w-and-iaqm-thc2pv-g
 source: https://manual.mikrotik.com/hardware/iaqm-thc2pv-w-and-iaqm-thc2pv-g
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:30:20.324Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
 ---
 
@@ -203,7 +199,7 @@ VOC 单元会影响空气质量数据在不同平台上的显示方式。使用 
 
 ### Claire
 
-1. 按住侧边按钮 3 秒以打开菜单。选择 **Pairing code** 选项（可短按按钮 50ms 至 1s，以循环切换其他菜单设置）。选中 **Pairing code** 后，按住侧边按钮 1 秒，屏幕上将显示 **Matter 二维码**。
+1. 按住侧边按钮 3 秒打开菜单。选择 **Pairing code** 选项（短按按钮 50ms 至 1s 可在其他菜单设置之间切换）。选中 **Pairing code** 后，按住侧边按钮 1 秒，将显示 **Matter QR code**。
 
 ### Phone
 
@@ -217,7 +213,7 @@ VOC 单元会影响空气质量数据在不同平台上的显示方式。使用 
 
 ### Claire
 
-1. 按住侧面按钮 3 秒以打开菜单。选择 **Pairing code** 选项（短按按钮 50 ms 至 1 s 可在其他菜单设置之间切换）。选中 **Pairing code** 后，按住侧面按钮 1 秒，屏幕将显示 **Matter QR code**。
+1. 按住侧边按钮 3 秒打开菜单。选择 **Pairing code** 选项（短按按钮 50ms 至 1s 可在其他菜单设置之间切换）。选中 **Pairing code** 后，按住侧边按钮 1 秒，将显示 **Matter QR code**。
 
 ### iPhone
 
@@ -294,7 +290,7 @@ Mikrotīkls SIA 特此声明，无线电设备 IAQM-THC2PV-W 和 IAQM-THC2PV-G �
 
 ![Bluetooth logo](/img/cf3c8d2919f980e2.webp)
 
-本产品已成功完成 Bluetooth 认证流程。要了解 Bluetooth 认证产品的更多信息，请使用以下链接：https://launchstudio.bluetooth.com/Listings/Search
+本产品已成功完成 Bluetooth 认证流程。有关 Bluetooth 认证合格产品的更多信息，请使用以下链接：https://launchstudio.bluetooth.com/Listings/Search
 
 Bluetooth® 文字商标和徽标是 Bluetooth SIG, Inc. 拥有的注册商标，Mikrotikls SIA 对任何此类标记的使用均已获得许可。其他商标和商品名称均为其各自所有者的财产。
 

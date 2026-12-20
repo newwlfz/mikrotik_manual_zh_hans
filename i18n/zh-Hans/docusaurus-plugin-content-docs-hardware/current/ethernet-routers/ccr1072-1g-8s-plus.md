@@ -2,11 +2,7 @@
 title: "CCR1072-1G-8S+"
 slug: /ccr1072-1g-8s-plus
 source: https://manual.mikrotik.com/hardware/ccr1072-1g-8s-plus
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ccr1072-1g-8s-plus-5e1d10c5dc34b805a51c42004d4d9f6d.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -36,16 +32,16 @@ CCR1072-1G-8S+ 是一款高性能多核路由器，配备 8 个 SFP+ 笼式接�
 - 将 PC 连接到标有 **MGMT/BOOT** 的端口或第一个以太网端口；
 - 将设备连接到电源；
 - 将网卡的 IP 设置配置为 `192.168.88.2/24`；
-- 配置应使用 Web 浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 完成。**提供多种配置方式以确保可访问性；**
-- 在 Web 浏览器中打开 `192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，密码为空（对于某些型号，请查看贴纸上的用户和无线密码）；
+- 配置应通过网页浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 完成。**提供多种配置方法以确保可访问性；**
+- 在网页浏览器中打开 `192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（某些型号可在贴纸上查看用户密码和无线密码）；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
 - 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
-- 设置路由器密码。
+- 设置路由器的密码。
 
 ## 安装 {#mounting}
 
-该设备设计用于室内，可使用随附的机架安装件安装在机架式机箱中，也可放置在桌面上。如果指定用途为机架式机箱，请使用十字螺丝刀将机架安装耳连接到设备两侧：
+该设备设计用于室内，可使用随附的机架安装件安装在机架式机柜中，也可放置在桌面上。如果指定用途为机架式机柜，请使用十字螺丝刀将机架耳安装到设备两侧：
 
 - 将机架安装耳连接到设备两侧，并拧紧四颗螺丝将其固定到位，如右侧图片所示；
 - 将设备放入机架式机箱，对准孔位，使设备顺利装入；
@@ -83,9 +79,9 @@ CCR1072 具有连接到两个 M.2 插槽的 PCIe Gen 2.0 x4 连接。推荐使�
 **Reset 按钮**：
 
 - 在启动过程中按住此按钮，直到 USER LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
-- 按住 Reset 按钮并给设备上电（等待“USER”LED 闪烁后变为稳定“On”，当“USER”LED 变为“Off”时松开 Reset 按钮）——设备将以 BOOTP 模式启动，使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 重新安装 RouterOS。**Netinstall 过程使用 MGMT/BOOT 以太网端口。** 有关使用 Netinstall 恢复工具的说明，请参阅 RouterOS 文档。
+- 按住 Reset 按钮并为设备上电（等待 “USER” LED 闪烁后变为稳定 “On”，当 “USER” LED 变为 “Off” 时松开 Reset 按钮）——设备将以 BOOTP 模式启动，使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 重新安装 RouterOS。**MGMT/BOOT 以太网端口用于 Netinstall 过程。** 有关使用 Netinstall 恢复实用工具的详细信息，请参阅 RouterOS 文档。
 
-无论使用上述哪种方式，如果在设备上电前按住按钮，系统将加载备份 RouterBOOT 引导程序。若只需加载备份 RouterBOOT 而不重置配置，请在 LED 开始闪烁前松开按钮。这适用于 RouterBOOT 调试和恢复。
+无论使用上述哪种方式，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载程序。若只需加载备份 RouterBOOT 而不重置，请在 LED 开始闪烁前松开按钮。该功能适用于 RouterBOOT 调试和恢复。
 
 ## 配件 {#accessories}
 
@@ -102,7 +98,7 @@ CCR1072 具有连接到两个 M.2 插槽的 PCIe Gen 2.0 x4 连接。推荐使�
 
 ## 操作系统支持 {#operating-system-support}
 
-该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统未经过测试。
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
 ![Electric shock hazard warning symbol](/img/7ef0e65b341a324c.webp)
 
@@ -149,4 +145,4 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 制造商：MikroTikls SIA，Unijas iela 2，Riga，Latvia，LV1039。
 
-欧盟符合性声明的全文见以下网址：https://mikrotik.com/products
+欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products

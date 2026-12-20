@@ -2,11 +2,7 @@
 title: "OmniTIK 系列"
 slug: /omnitik-series
 source: https://manual.mikrotik.com/hardware/omnitik-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:21:49.328Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "OmniTIK 系列"
 ---
 
@@ -101,7 +97,7 @@ OmniTik 配有用于固定端口盖的锁紧螺钉，可使用 5 mm 内六角螺
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮具有以下功能：
+reset 按钮具有以下功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。
@@ -236,9 +232,9 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 20
 
 ### 频段使用条款 {#frequency-bands-terms-of-use}
 
-| **频率范围（适用于相应型号）** | **使用信道** | **最大输出功率（EIRP）** | **限制** |
+| **频率范围（适用型号）** | **使用的信道** | **最大输出功率（EIRP）** | **限制** |
 | --- | --- | --- | --- |
-| 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用不受任何限制 |
+| 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用均不受任何限制 |
 
 **客户有责任遵守当地国家法规，包括在法律允许的频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
 

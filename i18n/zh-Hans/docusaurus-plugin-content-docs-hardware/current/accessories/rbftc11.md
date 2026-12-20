@@ -2,11 +2,7 @@
 title: "RBFTC11"
 slug: /rbftc11
 source: https://manual.mikrotik.com/hardware/rbftc11
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/rbftc11-ad396a5d1d70477c9ab34c45be74f70b.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -133,7 +129,7 @@ RBFTC11 是一款简洁的光纤转铜缆转换器，采用带锁定螺钉的户
 
 ## 配件 {#accessories}
 
-包装内包含以下配件：
+该包装包含以下配件：
 
 - 24 V 0.2 A 电源适配器；
 - K35 screw kit；

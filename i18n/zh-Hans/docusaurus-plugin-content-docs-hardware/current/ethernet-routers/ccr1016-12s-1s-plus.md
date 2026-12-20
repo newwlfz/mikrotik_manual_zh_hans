@@ -2,11 +2,7 @@
 title: "CCR1016-12S-1S+"
 slug: /ccr1016-12s-1s-plus
 source: https://manual.mikrotik.com/hardware/ccr1016-12s-1s-plus
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ccr1016-12s-1s-plus-7f486b315dad255ab381823498c71164.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -35,12 +31,12 @@ translation_source: "llm"
 - 将 PC 连接到标有 **MGMT/BOOT** 的端口或第一个以太网端口；
 - 将设备连接到电源；
 - 将网卡的 IP 设置配置为 `192.168.88.2/24`；
-- 应使用网页浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 进行配置。**提供多种配置方式以确保可访问性；**
-- 在网页浏览器中打开 `192.168.88.1` 以开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡以查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，无密码（或者，对于某些型号，请查看贴纸上的用户密码和无线密码）；
-- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
+- 配置应通过网页浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 完成。**提供多种配置方法以确保可访问性；**
+- 在网页浏览器中打开 `192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（某些型号可在贴纸上查看用户密码和无线密码）；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
-- 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性以及安全更新；
-- 设置路由器密码。
+- 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
+- 设置路由器的密码。
 
 ## 供电 {#powering}
 
@@ -56,7 +52,7 @@ translation_source: "llm"
 
 ## 安装 {#mounting}
 
-本设备设计用于室内，可使用随附的机架安装件安装至机架式机箱，也可放置在桌面上。若指定用途为机架式机箱，请使用十字螺丝刀将机架挂耳安装到设备两侧：
+该设备设计用于室内，可使用随附的机架安装件安装在机架式机柜中，也可放置在桌面上。如果指定用途为机架式机柜，请使用十字螺丝刀将机架耳安装到设备两侧：
 
 ![Rackmount ear attached to the side of the device with four screws](/img/27bf22aa32ecbced.webp)
 
@@ -67,12 +63,12 @@ translation_source: "llm"
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-**复位按钮**：
+**Reset 按钮**：
 
-- 在启动期间按住此按钮，直到 USER LED 灯开始闪烁，然后松开按钮即可重置 RouterOS 配置。
-- 按住 Reset 按钮并给设备上电（等待“USER”LED 闪烁后变为稳定“On”，当“USER”LED 变为“Off”时松开 Reset 按钮）——设备将以 BOOTP 模式启动，使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 重新安装 RouterOS。**Netinstall 过程使用 MGMT/BOOT 以太网端口。** 有关使用 Netinstall 恢复工具的详情，请参阅 RouterOS 文档。
+- 在启动过程中按住此按钮，直到 USER LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
+- 按住 Reset 按钮并为设备上电（等待 “USER” LED 闪烁后变为稳定 “On”，当 “USER” LED 变为 “Off” 时松开 Reset 按钮）——设备将以 BOOTP 模式启动，使用 [Netinstall](./docs/getting-started/installation-and-upgrade/netinstall/) 重新安装 RouterOS。**MGMT/BOOT 以太网端口用于 Netinstall 过程。** 有关使用 Netinstall 恢复实用工具的详细信息，请参阅 RouterOS 文档。
 
-无论使用上述哪种方式，如果在给设备上电之前按下按钮，系统都会加载备份 RouterBOOT 引导程序。若只想加载备份 RouterBOOT 而不进行重置，请在 LED 开始闪烁之前松开按钮。这可用于 RouterBOOT 调试和恢复。
+无论使用上述哪种方式，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载程序。若只需加载备份 RouterBOOT 而不重置，请在 LED 开始闪烁前松开按钮。该功能适用于 RouterBOOT 调试和恢复。
 
 ## 规格 {#specifications}
 
@@ -101,13 +97,13 @@ translation_source: "llm"
 
 ## 操作系统支持 {#operating-system-support}
 
-该设备支持 RouterOS v7 及以上版本。具体的出厂预装版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
 ## 安全须知 {#safety-notice}
 
 ![Electric shock hazard warning symbol](/img/7ef0e65b341a324c.webp)
 
-触电危险。本设备仅可由经过培训的人员进行维护。
+触电危险。本设备仅限经过培训的人员进行维修。
 
 为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 
@@ -115,24 +111,24 @@ translation_source: "llm"
 
 ![FCC logo](/img/ce6fc3eb10b9a1e6.webp)
 
-本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限制要求。这些限制旨在为住宅环境安装提供合理保护，防止有害干扰。
+本设备已经过测试，符合 FCC 规则第 15 部分对 B 类数字设备的限值要求。这些限值旨在为住宅安装环境中的有害干扰提供合理防护。
 
-本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不能保证在特定安装中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来判断），建议用户尝试通过以下一项或多项措施来纠正干扰：
+本设备会产生、使用并可能辐射射频能量，如果未按照说明进行安装和使用，可能会对无线电通信造成有害干扰。但是，并不保证在特定安装环境中不会发生干扰。如果本设备确实对无线电或电视接收造成有害干扰（可通过关闭和打开设备来判断），建议用户尝试通过以下一项或多项措施来纠正干扰：
 
-- 调整接收天线的方向或位置。
+- 重新调整接收天线的方向或位置。
 - 增大设备与接收器之间的距离。
-- 将设备连接到与接收器所连接电路不同的插座上。
-- 咨询经销商或有经验的无线电/电视技术人员以寻求帮助。
-FCC 警告：任何未经合规负责方明确批准的更改或修改，都可能导致用户无权操作本设备。
-本设备符合 FCC 规则第 15 部分的要求。其运行须满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受所收到的任何干扰，包括可能导致意外运行的干扰。
-注意：本设备已在周边设备使用屏蔽电缆的条件下进行测试。必须使用屏蔽电缆连接本设备，以确保符合要求。
+- 将设备连接到与接收器所接电路不同的插座上。
+- 向经销商或有经验的无线电/电视技术人员咨询。
+FCC 警告：任何未经合规责任方明确批准的更改或修改，都可能导致用户失去操作本设备的权限。
+本设备符合 FCC 规则第 15 部分的规定。其运行需满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受收到的任何干扰，包括可能导致意外运行的干扰。
+注意：本设备已使用屏蔽线缆连接外围设备进行测试。为确保合规，必须使用屏蔽线缆连接本设备。
 
 ## Innovation, Science and Economic Development Canada
 
-本设备符合加拿大工业部免许可 RSS 标准。其运行须满足以下两个条件：(1) 本设备不得造成干扰；(2) 本设备必须接受任何干扰，包括可能导致设备意外运行的干扰。
-Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils radio exempts de licence. L'exploitation est autorisée aux deux conditions suivantes: (1) l'appareil ne doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d'en compromettre le fonctionnement.
+本设备符合加拿大工业部免许可 RSS 标准。其运行需满足以下两个条件：(1) 本设备不得造成干扰；(2) 本设备必须接受任何干扰，包括可能导致设备意外运行的干扰。
+本设备符合加拿大工业部适用于免许可无线电设备的相关 CNR 要求。其使用须满足以下两个条件：(1) 设备不得产生干扰；(2) 用户必须接受设备所承受的任何无线电干扰，即使该干扰可能影响设备的正常运行。
 
-该 B 类数字设备符合加拿大 ICES-003 标准。
+本 B 类数字设备符合加拿大 ICES-003 标准。
 
 Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Canada.
 
@@ -160,9 +156,9 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 本设备的运行须满足以下两个条件：
 
-- 本设备可能不会产生有害干扰，并且。
-- 本设备必须接受任何干扰，包括可能因非预期操作而产生的干扰。
-制造商：MikroTikls SIA，Unijas iela 2, Riga, LV-1039, Latvia。
+- 本设备可能不会造成有害干扰，且。
+- 本设备必须接受任何干扰，包括可能导致其非预期操作的干扰。
+制造商：MikroTikls SIA, Unijas iela 2, Riga, LV-1039, Latvia。
 
 原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
@@ -172,4 +168,4 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 制造商：MikroTikls SIA，Unijas iela 2，Riga，Latvia，LV1039。
 
-欧盟符合性声明全文可通过以下网址获取：https://mikrotik.com/products
+欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products

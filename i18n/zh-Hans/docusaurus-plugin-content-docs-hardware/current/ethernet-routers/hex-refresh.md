@@ -2,11 +2,7 @@
 title: "hEX 升级版"
 slug: /hex-refresh
 source: https://manual.mikrotik.com/hardware/hex-refresh
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "hEX 升级版"
 ---
 
@@ -42,7 +38,7 @@ sidebar_label: "hEX 升级版"
 
 ## 配置 {#configuration}
 
-RouterOS 除本文档所述内容外还提供许多配置选项。建议先阅读 [RouterOS 文档](https://mt.lv/help)，以熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧通过设备的 MAC 地址进行连接（默认情况下，来自 Internet 端口的所有访问均被阻止）。出于恢复目的，可以从网络引导设备，详情请参阅 [Reset 按钮](./hardware/hex-refresh/#reset-button)。
+RouterOS 除了本文档所述内容外，还包含许多配置选项。建议先参阅 [RouterOS 文档](https://mt.lv/help)，以熟悉各项功能。如果无法建立 IP 连接，可使用 **WinBox** 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，来自 Internet 端口的所有访问均被阻断）。如需恢复，可从网络引导设备，详情请参阅[复位按钮](./hardware/hex-refresh/#reset-button)。
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
@@ -57,17 +53,17 @@ RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后
 - 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
 - 在 LED 熄灭后松开按钮，使设备查找 Netinstall 服务器（通过网络重新安装 RouterOS 时需要）。
 
-无论采用上述哪种方式，如果在设备接通电源前按住按钮，系统都将加载备份的 RouterBOOT 引导程序。适用于 RouterBOOT 调试和恢复。
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
 ## 模式按钮 {#mode-button}
 
-RouterOS 软件中可配置模式按钮的操作，以执行任意用户提供的 RouterOS 脚本。也可以禁用该按钮。模式按钮可在 RouterOS 菜单 `/system routerboard mode-button` 中配置。
+模式按钮的操作可以通过 RouterOS 软件配置，以执行任何用户提供的 RouterOS 脚本。也可以禁用该按钮。模式按钮可在 RouterOS 菜单 `/system routerboard mode-button` 中配置。
 
 ## 配件 {#accessories}
 
 包装中包含设备随附的以下配件：
 
-- DC ⎓ 欧规/美规开关电源，24 V，0.38 A，9 W，Level VI，线缆：1.5 m。
+- DC ⎓ 欧规/美规开关电源 24 V，0.38 A，9 W，Level VI，线缆：1.5 m。
 
 ## 规格 {#specifications}
 

@@ -2,11 +2,7 @@
 title: "LHG XL 52 ac"
 slug: /lhg-xl-52-ac
 source: https://manual.mikrotik.com/hardware/lhg-xl-52-ac
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:57:07.581Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![LHG XL 52 ac](/img/d0a3ba8554b1fc5b.webp)
@@ -104,8 +100,8 @@ LHG XL ac 设计用于户外，可安装在立柱或桅杆上。包装中包含�
 
 ## 正面状态 LED 行为 {#front-status-led-behavior}
 
-RouterOS 允许用户按需配置每个 LED 的活动状态。可以将 LED 配置为显示无线信号强度、在接口有流量活动时闪烁 LED 等众多选项。详情请参阅 [LEDs](./docs/hardware/leds/) 手册页面。
-此设备的默认出厂配置：
+RouterOS 允许用户按需配置每个 LED 的活动。可以将 LED 配置为显示无线信号强度、在接口流量活动时闪烁，以及许多其他选项。详情请参阅 [LEDs](./docs/hardware/leds/) 手册页。
+该设备的默认出厂配置：
 
 ![LHG XL 52 ac front status LED panel with signal bars, SFP, ETH, user and power LEDs](/img/64256ab08972f54c.webp)
 
@@ -138,7 +134,7 @@ RouterOS 允许用户按需配置每个 LED 的活动状态。可以将 LED 配�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动过程中按住该按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。

@@ -2,11 +2,7 @@
 title: "SXTsq-5axD"
 slug: /sxtsq-5axd
 source: https://manual.mikrotik.com/hardware/sxtsq-5axd
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:21:49.328Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![SXTsq-5axD](/img/001bb30d34312e04.jpg)
@@ -32,16 +28,16 @@ translation_source: "llm"
 
 ## 快速入门 {#quickstart}
 
-- 打开以太网端口盖。
-- 使用以太网线将设备连接到随附的 PoE 注入器的数据+供电端；
-- 将 PoE 注入器的数据端连接到计算机；
-- 将电源适配器连接到 PoE 注入器；
-- 通过 **WebFig** 或 **WinBox** 工具（https://mt.lv/winbox），使用 Web 浏览器配置设备。**提供多种配置方式以确保可访问性；**
-- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，转到 **Neighbors** 选项卡，并单击 MAC 地址。用户名为“**admin**”，无密码（某些型号请查看贴纸上的用户和无线密码）；
-- 如需手动更新设备，请访问 mikrotik.com，选择型号，并在“Downloads”部分查找所需的软件包；
+- 打开以太网门。
+- 使用以太网线将设备连接到随附的 PoE 供电器上的数据+供电端；
+- 将 PoE 供电器的数据端连接到计算机；
+- 将电源适配器连接到 PoE 供电器；
+- 通过 **WebFig** 使用网页浏览器，或使用 https://mt.lv/winbox 处的 **WinBox** 工具配置设备。**提供多种配置方式以确保可访问性；**
+- 打开 http://192.168.88.1 即可访问 **WebFig**；对于 **WinBox**，请下载该工具，转到 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，无密码（对于某些型号，请查看贴纸上的用户和无线密码）；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，然后在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
 - 将 RouterOS 软件更新到最新版本可确保获得最佳性能、稳定性和安全更新；
-- 在“Quick Set”菜单中设置以下内容：选择所在国家/地区，以应用国家/地区法规设置；
+- 在“Quick Set”菜单中设置以下内容：选择您所在的国家/地区，以应用国家/地区法规设置；
 - 在左侧字段中设置无线网络密码；
 - 在底部字段中设置路由器密码。
 
@@ -83,7 +79,7 @@ translation_source: "llm"
 
 ![SXTsq-5axD mounted on a pole with the quickMOUNT-X bracket](/img/ea498c8ab83d7423.webp)
 
- 专为 SQ 系列设计，支持在立杆上进行垂直和水平调节。
+ 专为 SQ 系列设计，支持在杆上进行垂直和水平调节。
 
 ## 供电 {#extension-slots-and-ports}
 
@@ -102,7 +98,7 @@ SXTsq-5axD 可通过无源 PoE 注入器接受 12-28 V DC ⎓ 供电（随附一
 
 ## Reset 按钮 {#grounding}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 灯开始闪烁，松开按钮即可重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（共 10 秒）。

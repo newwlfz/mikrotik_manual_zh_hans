@@ -2,11 +2,7 @@
 title: "MANTBox 52 15s"
 slug: /mantbox-52-15s
 source: https://manual.mikrotik.com/hardware/mantbox-52-15s
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![MANTBox 52 15s](/img/21d1564b6a37c38a.webp)
@@ -31,16 +27,16 @@ mANTBox 52 15s。完整规格和宣传册请参阅 [MANTBox 52 15s 产品页面]
 
 ## 快速入门 {#quickstart}
 
-- 打开盖板；
-- 使用以太网线将设备连接到随附 PoE 供电器的数据+供电端；
-- 将 PoE 供电器的数据端连接到计算机；
-- 将电源适配器连接到 PoE 供电器；
-- 通过 Web 浏览器使用 **WebFig** 或 **WinBox** 工具（https://mt.lv/WinBox）配置设备；**提供多种配置方式以确保可访问；**
-- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，进入 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，无密码（某些型号请查看贴纸上的用户密码和无线密码）；
-- 单击“Check for updates”按钮，将 RouterOS 更新到最新版本。必须插入有效的 SIM 卡并具备活动的 Internet 连接；
-- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，然后在“Downloads”部分找到所需的软件包；
+- 打开外壳；
+- 用网线将设备连接到随附 PoE 注入器的 data+power 端；
+- 将 PoE 注入器的 data 端连接到计算机；
+- 将电源适配器连接到 PoE 注入器；
+- 通过 **WebFig** 在 Web 浏览器中或使用 **WinBox** 工具（https://mt.lv/WinBox）配置设备；**提供多种配置方式以确保可访问性；**
+- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，转到 **Neighbors** 选项卡并点击 MAC 地址。用户名为“**admin**”，密码为空（某些型号的用户名和无线密码请查看贴纸）；
+- 点击“Check for updates”按钮并将 RouterOS 更新到最新版本。必须插入有效的 SIM 卡并具有可用的 Internet 连接；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
-- 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
+- 将 RouterOS 软件升级到最新版本，即可确保获得最佳性能、稳定性和安全更新；
 - 设置路由器密码。
 
 ## 供电 {#powering}
@@ -77,11 +73,11 @@ First-time configuration https://mt.lv/configuration;
 
 ![Wing nut at the grounding screw behind the case door, with the ground symbol](/img/9d368495fcc09e4b.webp)
 
-设备带有接地连接（标有 ⏚）。
+设备包含接地连接（标记为 ⏚）。
 
 ## 打开盖子 {#opening-cover}
 
-打开盖子时，用手逆时针转动手拧螺钉，然后将其提起。
+打开盖子时，请手动逆时针旋转松不脱螺钉并将其提起。
 
 ![Drawing of the antenna cover with the captive screw](/img/c9aa40a174a2b89d.webp)
 
@@ -93,7 +89,7 @@ First-time configuration https://mt.lv/configuration;
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮具有以下功能：
+reset 按钮具有以下功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -141,13 +137,13 @@ FCC 警告：未经合规责任方明确批准的任何变更或改装，都可�
 
 3.6 dBi 偶极天线（型号：HGO-antenna-OUT）
 
-5 dBi 偶极天线 HP（型号：DA-2450-05RP-SMA-01 (ACOMNIRPSMA)）
+5 dBi 偶极天线 HP（型号：DA-2450-05RP-SMA-01(ACOMNIRPSMA)）
 
 **LIST OF APPROVED 5 GHz ANTENNAS:**
 
 6.68 dBi 偶极天线（型号：HGO-antenna-OUT）
 
-19 dBi 扇区天线（型号：MTAS-5G-19D120）
+19 dBi 扇形天线（型号：MTAS-5G-19D120）
 
 30 dBi 抛物面天线（型号：MTAS-5G-30D3）
 

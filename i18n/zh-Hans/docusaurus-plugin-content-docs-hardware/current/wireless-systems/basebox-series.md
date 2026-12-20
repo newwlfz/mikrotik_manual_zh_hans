@@ -2,11 +2,7 @@
 title: "BaseBox-series"
 slug: /basebox-series
 source: https://manual.mikrotik.com/hardware/basebox-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![BaseBox-series](/img/715fc30cd77673f2.jpg)
@@ -24,16 +20,16 @@ BaseBox 是一款坚固且防风雨的室外设备，基于 RB912 无线路由�
 
 ## 安全警告 {#safety-warnings}
 
-- 在操作任何设备之前，应了解电路相关的危险，并熟悉防止事故的常规做法。
-- 本产品的最终处置应遵循所有国家和地区的法律法规。
+- 在操作任何设备之前，请了解电路相关的危险，并熟悉防止事故的标准做法。
+- 本产品的最终处置应遵循所有国家法律法规。
 - 设备的安装必须符合当地和国家的电气规范。
-- 本产品设计用于户外安装在立杆上。开始安装前请仔细阅读安装说明。使用错误的硬件和配置或未遵循正确的操作流程，可能对人员造成危险并损坏系统。
-- 仅使用制造商批准且可在本产品原包装中找到的电源和配件。
+- 本产品设计用于户外安装在杆上。开始安装前请仔细阅读安装说明。未使用正确的硬件和配置或未遵循正确的操作步骤，可能对人员造成危险并损坏系统。
+- 仅使用制造商认可的电源和配件，这些可在本产品的原包装中找到。
 - 将系统连接到电源之前，请阅读安装说明。
-- 我们无法保证因不当使用设备而不会发生事故或损坏。请谨慎使用本产品，操作风险自负！
-- 设备发生故障时，请断开其电源。最快的方法是拔下电源插座上的电源插头。
-- 客户有责任遵守当地国家/地区的法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择 (DFS) 要求。所有 MikroTik 无线设备必须由专业人员进行安装。
-- 本设备为 A 类设备。在居住环境中，本产品可能造成无线电干扰，此时用户可能需要采取适当的措施。
+- 我们无法保证因设备使用不当而不会发生事故或损坏。请谨慎使用本产品，风险自负！
+- 设备出现故障时，请断开其电源。最快的方法是将电源插头从电源插座中拔出。
+- 客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线电设备必须由专业人员安装。
+- 本设备为 A 类设备。在住宅环境中，本产品可能造成无线电干扰，此时用户可能需要采取适当的措施。
 
 **射频辐射暴露：** 本 MikroTik 设备符合 FCC、IC 和欧盟针对非受控环境规定的辐射暴露限值。
 
@@ -66,7 +62,7 @@ BaseBox 2 model - 2.4 GHz, 802.11b/g/n.
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -199,6 +195,6 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 20
 | 5250-5350 MHz | 52 - 64 | 20 dBm | 仅限室内使用* |
 | 5470-5725 MHz | 100 - 140 | 27 dBm | 在欧盟所有成员国使用不受任何限制 |
 
-**客户有责任遵守当地国家法规，包括在合法频率信道内工作、输出功率、线缆要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
+**客户有责任遵守当地国家法规，包括在法律允许的频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
 
 本 MikroTik 设备符合 ETSI 法规规定的最大 WLAN 发射功率限值。详情请参阅上文的符合性声明 / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.请在认证实验室中使用我们的设备测试天线，以确保符合欧盟规定。

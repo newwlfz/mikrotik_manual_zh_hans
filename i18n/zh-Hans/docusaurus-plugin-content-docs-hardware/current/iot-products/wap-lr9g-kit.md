@@ -2,11 +2,7 @@
 title: "wAP LR9G 套件"
 slug: /wap-lr9g-kit
 source: https://manual.mikrotik.com/hardware/wap-lr9g-kit
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T19:58:53.778Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "wAP LR9G 套件"
 ---
 
@@ -224,7 +220,7 @@ Down port：（通常为 1700）
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开按钮以开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（总计 10 秒）。

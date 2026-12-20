@@ -2,11 +2,7 @@
 title: "交换机"
 slug: /switches
 source: https://manual.mikrotik.com/hardware/switches
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:23:26.495Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "交换机"
 ---
 

@@ -2,11 +2,7 @@
 title: "RB5009UPr+S+IN"
 slug: /rb5009upr-plus-s-plus-in
 source: https://manual.mikrotik.com/hardware/rb5009upr-plus-s-plus-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:35:10.587Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/rb5009upr-plus-s-plus-in-2913317389d1fc5ef2e476a22d3b52b3.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -32,14 +28,14 @@ translation_source: "llm"
 
 ## 快速入门 {#quickstart}
 
-- 确保 ISP 允许硬件变更，并会自动分配 IP 地址；
-- 将 ISP 线缆连接到第一个以太网端口；
+- 确保 ISP 允许硬件更改并会自动分配 IP 地址；
+- 将 ISP 网线连接到第一个以太网端口；
 - 将 PC 连接到任意以太网端口；
 - 将设备连接到电源；
-- 配置网卡设置，以通过 DHCP 自动获取 IP 地址；
-- 应使用 Web 浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 进行配置。**提供多种配置方式以确保可访问性；**
-- 在 Web 浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡来查找设备。继续使用 MAC 地址进行连接。用户名为“**admin**”，密码为空（对于某些型号，请查看贴纸上的用户名和无线密码）；
-- 如需手动更新设备，请访问 mikrotik.com，选择型号，并在“Downloads”部分查找所需的软件包；
+- 将网卡设置为通过 DHCP 自动获取 IP 地址；
+- 可通过 Web 浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 进行配置。**提供多种配置方式以确保可访问性；**
+- 在 Web 浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址继续连接。用户名为“**admin**”，无密码（某些型号请查看贴纸上的用户名和无线密码）；
+- 如需手动更新设备，请访问 mikrotik.com，选择型号，并在“Downloads”部分查找所需软件包；
 - 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
 - 将 RouterOS 软件更新到最新版本可确保最佳性能、稳定性和安全更新；
 - 设置路由器密码。
@@ -93,8 +89,8 @@ RouterOS 除了本文档所述内容外，还包含许多配置选项。建议�
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-- 七个 10/100/1000 Gigabit Ethernet 端口，支持 PoE-in 和 PoE-out。
-- 一个 2.5G Ethernet 端口。
+- 七个 10/100/1000 千兆以太网端口，支持 PoE-in 和 PoE-out。
+- 一个 2.5G 以太网端口。
 - 一个 10G SFP+ 端口。
 - 一个 USB 3.0 type-A 端口。
 
@@ -109,13 +105,13 @@ RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后
 
 ## LED
 
-- Reset 按钮后面的隐藏绿色 LED 是 USER LED
+- Reset 按钮后的隐藏绿色 LED 是 USER LED
 - 蓝色 LED 1 是 DC1 电源 LED
 - 蓝色 LED 2 是 DC2 电源 LED
 - 绿色 SFP+ LED 是 SFP+ 端口链路和活动 LED
 - 以太网 RJ45 绿色 LED 是以太网端口链路和活动 LED
 - 以太网 RJ45 端口 1 橙色 LED 是 PoE-in 状态 LED
-- 以太网 RJ45 端口 2-8 橙色 LED 在此型号上未使用
+- 以太网 RJ45 端口 2-8 的橙色 LED 在此型号上未使用
 
 ## 配件 {#accessories}
 

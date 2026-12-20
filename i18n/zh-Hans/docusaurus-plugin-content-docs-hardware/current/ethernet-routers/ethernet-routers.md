@@ -2,11 +2,7 @@
 title: "以太网路由器"
 slug: /ethernet-routers
 source: https://manual.mikrotik.com/hardware/ethernet-routers
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:06:23.892Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "以太网路由器"
 ---
 

@@ -2,11 +2,7 @@
 title: "QRT 2"
 slug: /qrt-2
 source: https://manual.mikrotik.com/hardware/qrt-2
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:21:49.328Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 QRT 是一款室外 CPE 设备，硬件规格如下：
@@ -19,18 +15,18 @@ QRT 是一款室外 CPE 设备，硬件规格如下：
 
 按照以下简要步骤设置设备：
 
-- 使用以太网线将设备连接到随附 PoE 注入器的 data+power 端；
+- 用以太网线将设备连接到随附 PoE 注入器的数据+供电端；
 - 将 PoE 注入器的数据端连接到计算机；
 - 将电源适配器连接到 PoE 注入器；
-- 通过 Web 浏览器，使用 **WebFig** 或 **WinBox** 工具（https://mt.lv/winbox）配置设备。**提供多种配置方式以确保可访问性；**
-- 打开 http://192.168.88.1 即可访问 **WebFig**；使用 **WinBox** 时，请下载该工具，进入 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为 “**admin**”，密码为空（对于部分型号，请查看贴纸上的用户密码和无线密码）；
+- 使用 Web 浏览器，通过 **WebFig** 或 **WinBox** 工具（https://mt.lv/winbox）配置设备。**有多种配置方法可用以确保可访问性；**
+- 打开 http://192.168.88.1 访问 **WebFig**；对于 **WinBox**，请下载该工具，转到 **Neighbors** 选项卡，然后单击 MAC 地址。用户名为“**admin**”，密码为空（或对于某些型号，请查看贴纸上的用户名和无线密码）；
 - 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
-- 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，然后重启设备；
-- 将 RouterOS 软件更新到最新版本，可确保获得最佳性能、稳定性和安全更新；
+- 将下载的软件包上传到 **WebFig** 或 **WinBox** 的“**Files**”菜单，并重启设备；
+- 将 RouterOS 软件更新到最新版本可确保最佳性能、稳定性和安全更新；
 - 在“Quick Set”菜单中设置以下内容：选择您所在的国家/地区，以应用国家/地区法规设置；
 - 在左侧字段中设置无线网络密码；
 - 在底部字段中设置路由器密码。
-- 将设备安装在所需位置，请参阅（链接）
+- 将设备安装到所需位置，请参阅（链接）
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
@@ -44,32 +40,32 @@ QRT 是一款室外 CPE 设备，硬件规格如下：
 
 ![Underside of the QRT 2 with the latch over the Ethernet port, arrows pointing down](/img/1cc7a712a6a341f7.webp)
 
-- 将锁扣从设备上向下拉出。
+- 将锁扣从设备向下拉出。
 - 抬起锁扣，但不要将其完全拆下。
 
 ![QRT 2 latch pulled out and lifted, arrows pointing upwards](/img/bfaed7cbeee8d4a5.webp)
 
 ## 正面状态 LED 行为 {#front-status-led-behavior}
 
-RouterOS 允许用户按需要配置每个 LED 的活动。可以将 LED 配置为显示无线信号强度、在接口流量活动时闪烁，以及许多其他选项。详情请参阅 [LEDs](./docs/hardware/leds/) 手册页。
-该设备的默认出厂配置：
+RouterOS 允许按用户意愿配置每个 LED 的活动。可以将 LED 配置为显示无线信号强度、在接口流量活动时闪烁，以及许多其他选项。详情请参阅 [LED](./docs/hardware/leds/) 手册页。
+本设备的默认出厂配置：
 
 ![QRT 2 LED panel with numbered LEDs 1 to 4 labeled PWR, ETH, USR and signal strength](/img/3b568ebffbd94538.webp)
 
-蓝色常亮 – 设备已通电。
-绿色常亮 – 已连接以太网端口。
-绿色常亮 – 用户自定义 LED。
-绿色常亮 – 五个绿色 LED 的组合，显示信号强度。
+- 蓝色常亮 – 设备已通电。
+- 绿色常亮 – 以太网端口已连接。
+- 绿色常亮 – 用户定义的 LED。
+- 绿色常亮 – 五个绿色 LED 组成的一组，显示信号强度。
 
 ## 安装 {#mounting}
 
-该设备设计用于户外，安装在桅杆上，所有所需线缆均通过设备的锁扣接入。
+该设备设计用于户外，安装在桅杆上，所有所需线缆均通过设备锁扣接入。
 
 *该设备的安装和配置应由具备资质的人员完成。*
 
-安装在桅杆上时，请确保线缆馈入口朝下。
-该设备的 IP 防护等级为 IP54。建议使用 Cat5/6 屏蔽线缆。
-警告！本设备的安装和操作应保证设备与人体之间至少保持 30 cm 的距离。在住宅环境中操作本设备可能会产生无线电干扰。QRT 包装箱内含多个需要组装的部件。请按以下步骤操作：
+安装在桅杆上时，请确保线缆馈线朝向下方。
+该设备的 IP 防护等级为 IP54。建议使用 Cat5/6 屏蔽网线。
+警告！该设备的安装和操作应确保设备与人体之间保持至少 30 cm 的距离。在住宅环境中操作该设备可能产生无线电干扰。QRT 包装箱内有多个需要组装的部件。请按以下步骤操作：
 
 - 使用随附的四颗螺丝将两个支架（A）固定到旋转调节器（B）上（使用 PH1 螺丝刀）。
 
@@ -98,7 +94,7 @@ RouterOS 允许用户按需要配置每个 LED 的活动。可以将 LED 配置�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。

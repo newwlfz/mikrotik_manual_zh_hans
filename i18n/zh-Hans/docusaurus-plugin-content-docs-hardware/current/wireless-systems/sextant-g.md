@@ -2,11 +2,7 @@
 title: "SEXTANT G"
 slug: /sextant-g
 source: https://manual.mikrotik.com/hardware/sextant-g
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:21:49.328Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![SEXTANT G](/img/69bc768aa04e219f.webp)
@@ -40,7 +36,7 @@ RouterBOARD SEXTANT G 为完整套装，包含内置 802.11n 双链无线设备�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮具有以下功能：
+reset 按钮具有以下功能：
 
 - 在启动过程中按住此按钮，直到 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 或者继续按住按钮 5 秒，直到 LED 指示灯熄灭，然后松开按钮，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。

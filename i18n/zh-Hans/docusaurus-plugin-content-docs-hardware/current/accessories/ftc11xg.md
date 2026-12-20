@@ -2,11 +2,7 @@
 title: "FTC11XG"
 slug: /ftc11xg
 source: https://manual.mikrotik.com/hardware/ftc11xg
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T14:36:35.545Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ftc11xg-de8584eb880ce167de60c83b18469725.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -19,14 +15,14 @@ translation_source: "llm"
 
 ## 安全警告 {#safety-warnings}
 
-- 在对任何 MikroTik 设备进行操作之前，请了解与电路相关的危险，并熟悉预防事故的标准做法。安装人员应熟悉网络结构、术语和概念。
-- 仅使用制造商认可的配件，这些配件可在本产品的原包装中找到。
-- 本设备应由经过培训且合格的人员按照本安装说明进行安装。安装人员负责确保设备安装符合当地和国家的电气规范。请勿尝试拆解、维修或改装设备。
-- 本产品适用于室内或室外立杆安装。开始安装前请仔细阅读安装说明。未使用正确的硬件和配置，或未遵循正确的操作程序，可能导致人员危险并损坏系统。
-- 我们强烈建议仅在室内使用场景下使用 AC/DC 电源。
-- 插座应安装在设备附近，且应便于插拔。
-- 我们无法保证因设备使用不当而不会发生事故或损坏。请谨慎使用本产品，风险自负！
-- 如果设备发生故障，请断开其电源。最快的方法是拔下电源插头，将其从电源插座中拔离。
+- 操作任何 MikroTik 设备之前，请了解电气电路相关危险，并熟悉防止事故的标准做法。安装人员应熟悉网络结构、术语和概念。
+- 仅使用制造商批准且可在本产品原包装中找到的配件。
+- 本设备应由经过培训且具备资质的人员按照本安装说明进行安装。安装人员负责确保设备安装符合当地和国家电气规范。请勿尝试拆解、维修或改装设备。
+- 本产品设计用于室内或室外杆上安装。开始安装前，请仔细阅读安装说明。未使用正确的硬件和配置，或未遵循正确的操作流程，可能造成人员危险和系统损坏。
+- 强烈建议仅在室内场景中使用 AC/DC 电源。
+- 插座应安装在设备附近，且应便于接近。
+- 无法保证因设备使用不当而不会发生事故或损坏。请谨慎使用本产品，操作风险自负！
+- 如果设备发生故障，请断开其电源。最快的方法是从电源插座上拔下电源适配器。
 
 ## 快速入门 {#quickstart}
 
@@ -44,41 +40,41 @@ translation_source: "llm"
 
 ## 安装 {#mounting}
 
-设备可通过多种方式安装：使用包装中附带的专用 MikroTik 支架，可安装在墙壁、立杆或桅杆上。可使用扎带或钢制卡箍（不包含）将设备固定到立杆上。
-为防止底盖打开，请使用附带的 M4x14 PH2 安全螺丝。
-本设备的 IP 防护等级为 IP55。
-在户外安装时，确保所有电缆开口朝下。使用 Cat5/6 电缆并正确连接机壳接地。
+该设备可通过多种方式安装：使用包装内随附的专用 MikroTik 支架安装在墙壁、立杆或桅杆上。可使用扎带或钢制卡箍（不包含）将设备固定到立杆上。
+为防止底盖打开，请使用随附的 M4x14 PH2 安全螺丝。
+该设备的防护等级为 IP55。
+在户外安装时，确保所有电缆开口朝下。使用 Cat5/6 电缆，并正确连接机壳接地。
 
-### 安装在桅杆或立柱上 {#mounting-on-the-mast-or-pole}
+### 安装到桅杆或立柱上 {#mounting-on-the-mast-or-pole}
 
 ![FTC11XG pole mounting: bracket attached to the pole, then the device slid onto it](/img/7afd9fd126921277.webp)
 
 ![FTC11XG pole mounting: sliding the device down onto the bracket and locking it](/img/c03d711243e6af24.webp)
 
-- 使用钢制软管卡箍（不包含）固定随附的支架，将其穿过孔洞；
-- 将设备安装到先前安装的支架上并对齐；
-- 拧下底部盖板螺钉并打开盖板；
-- 将线缆穿过开口并连接到相应的端口；
+- 使用钢制软管卡箍（未随附）将随附的支架固定到立柱或桅杆上，将卡箍穿过支架孔；
+- 将设备安装到先前安装好的支架上并调整对齐；
+- 拧下底部盖板的螺钉并打开盖板；
+- 将线缆穿过开口，并连接到相应的端口；
 - 合上底部盖板并用螺钉固定。
 
-建议使用扎带将 Ethernet 线缆固定在立柱上，距离设备约 30 cm。
+建议用扎带将以太网线缆固定在立柱上，位置距离设备约 30 cm。
 
-### 将设备安装在墙面上 {#mounting-unit-on-the-wall}
+### 将设备安装到墙上 {#mounting-unit-on-the-wall}
 
 ![FTC11XG wall mounting: bracket fixed with screws, then the device slid onto it](/img/4f09b6f647fb94b7.webp)
 
 ![FTC11XG pole mounting: sliding the device down onto the bracket and locking it](/img/c03d711243e6af24.webp)
 
-- 将支架放在计划安装设备的位置，标出钻孔位置；如有需要，同时标出线缆孔位置。根据设备最终的安装位置进行对齐；
+- 将支架放置在计划安装设备的位置，标记钻孔位置以及（如有需要）电缆穿孔位置。根据设备的最终安装位置进行对齐；
 - 钻孔；
 - 根据墙体结构和材质，如有需要，插入随附的膨胀管；
-- 用螺钉将随附的支架固定到墙壁或天花板上；
-- 将设备安装到先前安装好的支架上并进行对齐；
-- 拧下底部盖板的螺钉并打开盖板；
-- 将线缆穿过开口，并连接到相应的端口；
+- 用螺钉将随附支架固定在墙壁或天花板上；
+- 将设备安装到先前安装的支架上并对齐；
+- 拧下底部盖板螺钉并打开盖板；
+- 将线缆穿过开口并连接到相应端口；
 - 合上底部盖板并用螺钉固定。
 
-请勿将设备安装在低矮的地面位置，否则将无法安装并合上底部锁扣。
+不要将设备安装在过低的地面位置，否则将无法安装和合上底部锁扣。
 
 ## 底部盖板 {#bottom-lid}
 
@@ -87,7 +83,7 @@ translation_source: "llm"
 
 ![Bottom of the device with the lid screw, tightening torque 0.3 N-m](/img/c9afeb19792a63b5.webp)
 
-朝远离设备的方向拉动盖子以将其取下。
+沿远离设备的方向拉动盖子将其取下。
 
 ![Device lid sliding off with arrows showing the direction](/img/16159d1c69366aa4.webp)
 

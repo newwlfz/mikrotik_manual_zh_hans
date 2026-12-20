@@ -2,11 +2,7 @@
 title: "nRAY 系列"
 slug: /nray-series
 source: https://manual.mikrotik.com/hardware/nray-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:59:39.669Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+captured_at: '2026-12-20T07:28:33.473Z'
 sidebar_label: "nRAY 系列"
 ---
 
@@ -99,7 +95,7 @@ sidebar_label: "nRAY 系列"
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -138,9 +134,9 @@ IC: 7442A-RAY60
 
 本设备包含免许可发射器/接收器，符合加拿大创新、科学和经济发展部（Innovation, Science and Economic Development Canada）制定的免许可 RSS 标准。运行须满足以下两个条件：
 
-- 本设备不得造成干扰；
-- 本设备必须接受任何干扰，包括可能导致设备运行异常的干扰。
-本设备中包含的免许可发射器/接收器符合加拿大创新、科学和经济发展部（Innovation, Sciences et Développement économique Canada）适用于免许可无线电设备的 CNR 标准。其使用须满足以下两个条件：
+- 本设备不得产生干扰；
+- 本设备必须接受任何干扰，包括可能导致设备异常运行的干扰。
+本设备中包含的免许可发射器/接收器符合加拿大创新、科学和经济发展部针对免许可无线电设备适用的 CNR。其运行须满足以下两个条件：
 
 - 本设备不得产生干扰；
 - 本设备必须接受所受到的任何无线电干扰，即使该干扰会导致设备运行异常。

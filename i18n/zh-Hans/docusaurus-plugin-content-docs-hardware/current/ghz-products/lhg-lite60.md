@@ -2,11 +2,7 @@
 title: "LHG Lite60"
 slug: /lhg-lite60
 source: https://manual.mikrotik.com/hardware/lhg-lite60
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T15:35:10.587Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 本指南可下载为 <a href="/assets/files/lhg-lite60-78d98dce5497554c58a20e9c0f69791e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -56,7 +52,7 @@ LHG Lite60 仅接受来自 Passive PoE 注入器的 12-30 V 供电（随附一�
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-routerBOOT 复位按钮具有以下功能。按住该按钮并接通电源，然后：
+routerBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后：
 
 - 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
 - 当 LED 变为常亮绿色时松开按钮，清除所有配置并恢复默认设置。
@@ -80,7 +76,7 @@ routerBOOT 复位按钮具有以下功能。按住该按钮并接通电源，然
 **FCC 警告：** 任何未经合规责任方明确批准的变更或修改，均可能导致用户无权操作本设备。
 本设备符合 FCC 规则 Part 15 的规定。操作须满足以下两个条件：（1）本设备不得造成有害干扰；（2）本设备必须接受任何接收到的干扰，包括可能导致非预期操作的干扰。本设备及其天线不得与其他任何天线或发射器共址或联合运行。
 
-除 FCC CFR §15.255 (b) 所列条件外，不得在航空器上操作本设备。
+除非符合 FCC CFR §15.255 (b) 中列出的条件，否则不得在航空器上操作本设备。
 
 **重要：射频辐射暴露。** 天线与用户之间必须保持至少 20 cm 的距离。在此配置下，可满足 FCC 针对公众/非受控环境规定的辐射暴露限值。
 
@@ -103,5 +99,5 @@ CAN ICES-003 (A) / NMB-003 (A)
 本设备符合 IC RSS-102 针对非受控环境规定的辐射暴露限值。安装和操作本设备时，散热器与身体之间的最小距离应为 20 cm。
 本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和使用本设备时，辐射源与身体之间的最小距离应为 20 cm。
 
-除非满足 ISED RSS-210 附录 J.1 中列出的条件，否则不得在飞机上操作本设备。
-除非满足 ISED RSS-210 附录 J.1 中列出的条件，否则不得在飞机上使用本设备。
+除 ISED RSS-210 Annex J.1 中列出的情况外，不得在飞机上操作本设备。
+除 ISED RSS-210 Annex J.1 中列出的条件外，不得在飞机上使用本设备。

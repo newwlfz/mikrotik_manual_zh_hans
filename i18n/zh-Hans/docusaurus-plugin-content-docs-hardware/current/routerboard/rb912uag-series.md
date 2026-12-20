@@ -2,11 +2,7 @@
 title: "RB912UAG-series"
 slug: /rb912uag-series
 source: https://manual.mikrotik.com/hardware/rb912uag-series
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T21:27:17.997Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![RB912UAG-series](/img/0a33cf47745dd39e.jpg)
@@ -55,7 +51,7 @@ translation_source: "llm"
 
 ## 供电 {#powering}
 
-设备可通过以下方式接受供电：
+设备支持以下供电方式：
 
 - 通过以太网端口接受无源 10-30 V PoE 供电。长线缆上的功率损耗需要更高电压来补偿。建议至少 18 V。
 - 通过电源插孔直接输入 10-30 V。
@@ -77,7 +73,7 @@ RouterOS 除了本文档所述内容外，还提供许多配置选项。建议�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 开始闪烁，松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开以开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。

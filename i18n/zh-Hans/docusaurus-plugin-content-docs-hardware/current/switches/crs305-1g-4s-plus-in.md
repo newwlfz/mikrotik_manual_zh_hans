@@ -2,11 +2,7 @@
 title: "CRS305-1G-4S+IN"
 slug: /crs305-1g-4s-plus-in
 source: https://manual.mikrotik.com/hardware/crs305-1g-4s-plus-in
-captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T22:26:40.876Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-20T07:28:33.473Z'
 ---
 
 ![CRS305-1G-4S+IN](/img/7ff531321da06c88.jpg)
@@ -33,9 +29,9 @@ translation_source: "llm"
 - 将 PC 连接到任意以太网端口；
 - 将设备连接到电源；
 - 将网卡的 IP 设置配置为 192.168.88.2/24；
-- 在浏览器中使用 WebFig，或使用“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
-- 在浏览器中打开 `http://192.168.88.1` 以开始设置。如果该 IP 地址不可用，请使用 **WinBox**，并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看标签上的用户名和无线密码）；
-- 如需手动更新设备，请访问 mikrotik.com，选择型号，然后在“Downloads”部分找到所需的软件包；
+- 使用网页浏览器中的 WebFig 或“WinBox”配置工具 https://mt.lv/winbox。**提供多种配置方式以确保可访问性；**
+- 在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户和无线密码）；
+- 如需手动更新设备，请访问 mikrotik.com，选择您的型号，并在“Downloads”部分找到所需的软件包；
 - 将下载的软件包上传到 WebFig 或 WinBox 的“Files”菜单，然后重启设备；
 - 将 RouterOS 软件升级到最新版本，可确保获得最佳性能、稳定性和安全更新；
 - 设置路由器密码。
@@ -63,15 +59,15 @@ translation_source: "llm"
 
 ## 配置 {#configuration}
 
-RouterOS 和 SwOS 的完整文档位于 [https://mt.lv/help](https://mt.lv/help)。可使用 Web 浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 配置设备。**提供多种配置方式以确保可访问性。**
+RouterOS 和 SwOS 的完整文档位于 [https://mt.lv/help](https://mt.lv/help)。可以使用网页浏览器中的 **WebFig** 或 **WinBox** 配置工具 https://mt.lv/winbox 配置设备。**提供多种配置方式以确保可访问性。**
 
-在 Web 浏览器中打开 `http://192.168.88.1` 开始设置。如果该 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址进行连接。用户名为“**admin**”，没有密码（部分型号请查看贴纸上的用户和无线密码）。
+在网页浏览器中打开 `http://192.168.88.1` 开始设置。如果 IP 地址不可用，请使用 **WinBox** 并选择“**Neighbors**”选项卡查找设备。然后使用 MAC 地址连接。用户名为“**admin**”，没有密码（或者，对于某些型号，请查看贴纸上的用户和无线密码）。
 
-设备配备 RS-232 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。为便于恢复，可以从网络重新安装设备，详情请参阅 [Reset button](./hardware/crs305-1g-4s-plus-in/#reset-button)。
+设备配备 RS-232 串行端口，默认设置为 115200 bit/s、8 个数据位、1 个停止位、无奇偶校验。为便于恢复，可从网络重新安装设备，详情请参阅 [Reset button](./hardware/crs305-1g-4s-plus-in/#reset-button)。
 
-Marvell Prestera 交换芯片功能详见 [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) 手册。
+Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](./docs/bridging-and-switching/marvell-prestera-switch-chip-features/) 手册中描述。
 
-该设备支持启动 RouterOS（用于完整路由和交换功能）或 SwOS（仅用于交换操作）。默认情况下，设备启动进入 RouterOS，但可以按以下方式切换到另一个操作系统：
+该设备支持启动 RouterOS（用于完整的路由和交换功能）或 SwOS（仅用于交换操作）。设备默认启动进入 RouterOS，但可以按如下方式切换到另一操作系统：
 
 - 在 SwOS 中：进入 **System** 菜单，点击页面底部的“**Boot RouterOS**”按钮。
 - 在 RouterOS 中：打开 **System → RouterBOARD → Settings**，选择 **Boot OS**。
@@ -85,9 +81,9 @@ Marvell Prestera 交换芯片功能详见 [Marvell Prestera switch chip features
 
 ## Reset 按钮 {#reset-button}
 
-- 要重置配置，请断开设备电源，按住 Reset 按钮，并在 USER (USR) LED 开始闪烁时松开。
-- 要加载备份引导程序，请在接通电源前按住 Reset 按钮，然后在三秒后松开。
-- 要启动 Netinstall 过程（将设备引导至 BOOTP 模式以重新安装 RouterOS），请按住 Reset 按钮，接通设备电源，等待 USER (USR) LED 闪烁后变为常亮。当 USR LED 熄灭时，松开 Reset 按钮。
+- 要重置配置，请断开设备电源，按住 Reset 按钮，待 USER（USR）LED 开始闪烁时松开。
+- 要加载备份引导程序，请在通电前按住 Reset 按钮，3 秒后松开。
+- 要启动 Netinstall 过程（以 BOOTP 模式引导设备以重新安装 RouterOS），请按住 Reset 按钮，为设备通电，等待 USER（USR）LED 闪烁后变为常亮；当 USR LED 熄灭时，松开 Reset 按钮。
 
 无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
