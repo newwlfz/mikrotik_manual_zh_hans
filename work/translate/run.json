@@ -1,41 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T16:14:31.401Z",
- "finished_at": "2026-12-20T16:17:13.958Z",
+ "started_at": "2026-12-20T16:19:27.927Z",
+ "finished_at": "2026-12-20T16:21:30.666Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 1,
- "translated_blocks": 1,
+ "translated": 0,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 1,
+ "llm_translated": 0,
  "tm_reused": 0,
- "pages": 3,
- "block_errors": [
-  {
-   "file": "docs/hardware/lcd-touchscreen.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "| | | | | | :-- | :-- | :-- | :-- | | ![LCD interface info screen for ether1 wit"
-  },
-  {
-   "file": "docs/hardware/lcd-touchscreen.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "| | | | | :-- | :-- | :-- | | ![LCD system screen showing uptime, RouterOS versi"
-  },
-  {
-   "file": "docs/hardware/mtu-in-routeros.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "| | | | :-- | :-- | | ![Diagram of full frame MTU: Ethernet, VLAN, MPLS and IP h"
-  },
-  {
-   "file": "docs/hardware/mtu-in-routeros.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "| | | | :-- | :-- | | **Model name** | **MTU description** | | **RB SXT series, "
-  }
- ],
+ "pages": 2,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -222,9 +201,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 16374,
-  "completion": 9839,
-  "calls": 8
+  "prompt": 0,
+  "completion": 0,
+  "calls": 0
  },
  "model": "deepseek-v4.1-flash",
  "error": null
