@@ -3,7 +3,7 @@ title: "Woobm-USB"
 slug: /woobm-usb
 source: https://manual.mikrotik.com/hardware/woobm-usb
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T19:16:32.648Z"
+translated_at: "2026-12-20T19:26:02.049Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

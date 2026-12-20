@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T19:16:32.648Z"
+translated_at: "2026-12-20T19:26:02.049Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -28,7 +28,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 
 **Sub-menu:** `/interface/wireless`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **adaptive-noise-immunity** (*ap-and-client-mode \| client-mode \| none*; Default: **none**) | 该属性仅对基于 Atheros 芯片组的无线网卡有效。 |
 | **allow-sharedkey** (*yes \| no*; Default: **no**) | 允许 WEP Shared Key 客户端连接。请注意，这些客户端不进行任何身份验证（WEP 共享密钥不与任何内容比对）——它们会立即被接受（如果访问列表允许）。 |

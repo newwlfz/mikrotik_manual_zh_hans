@@ -7,7 +7,7 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.25/containers/apps
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T19:16:32.648Z"
+translated_at: "2026-12-20T19:26:02.049Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

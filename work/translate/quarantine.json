@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:5",
- "updated_at": "2026-12-20T19:22:57.360Z",
+ "updated_at": "2026-12-20T19:35:32.226Z",
  "entries": {
   "hub-docs/CONTRACT.md:dd67437094a02603": {
    "file": "hub-docs/CONTRACT.md",
@@ -9,6 +9,15 @@
    "failures": 1,
    "first_failure_at": "2026-12-20T19:22:57.267Z",
    "last_failure_at": "2026-12-20T19:22:57.267Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "docs-7.25/wireless/abgn/wireless-interface.md:11e79ceaef5918d9": {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "block_hash": "11e79ceaef5918d9",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T19:35:31.805Z",
+   "last_failure_at": "2026-12-20T19:35:31.805Z",
    "reason": "table-rows-untranslated:1",
    "until": 0
   }

@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T19:16:33.901Z",
- "finished_at": "2026-12-20T19:24:06.748Z",
+ "started_at": "2026-12-20T19:26:03.300Z",
+ "finished_at": "2026-12-20T19:37:02.550Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -13,12 +13,12 @@
  "translated_comments": 0,
  "llm_translated": 1,
  "tm_reused": 0,
- "pages": 14,
+ "pages": 13,
  "block_errors": [
   {
-   "file": "hub-docs/CONTRACT.md",
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架 + 注册 | `npm run "
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
   }
  ],
  "policy_bilingual": {},
@@ -328,9 +328,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 86040,
-  "completion": 75341,
-  "calls": 31
+  "prompt": 76512,
+  "completion": 79592,
+  "calls": 24
  },
  "model": "deepseek-v4.1-flash",
  "error": null
