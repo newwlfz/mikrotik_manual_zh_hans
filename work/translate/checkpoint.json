@@ -1,48 +1,44 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T200955Z-72c2b0",
- "started_at": "2026-12-20T20:09:55.220Z",
- "started_ms": 1797797395220,
+ "run_id": "20261220T204017Z-f07f68",
+ "started_at": "2026-12-20T20:40:17.574Z",
+ "started_ms": 1797799217574,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797799195220,
- "deadline": "2026-12-20T20:39:55.220Z",
+ "deadline_ms": 1797801017574,
+ "deadline": "2026-12-20T21:10:17.574Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T20:21:59.741Z",
- "stopped_ms": 1797798119741,
- "elapsed_ms": 724521,
- "headroom_ms": 1075479,
+ "finished_at": "2026-12-20T20:51:00.620Z",
+ "stopped_ms": 1797799860620,
+ "elapsed_ms": 643046,
+ "headroom_ms": 1156954,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
-  "page_index": 14
+  "page_index": 10
  },
  "completed": [
-  "docs-7.24/user-guides/routing-and-networking-protocols/routing-decision.md",
   "docs-7.24/authentication-authorization-accounting/dot1x.md",
   "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "docs-7.24/wireless/abgn/wireless-interface.md",
-  "docs-7.25/user-guides/routing-and-networking-protocols/routing-decision.md",
   "docs-7.25/authentication-authorization-accounting/dot1x.md",
   "docs-7.25/containers/apps.md",
   "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
-  "docs/user-guides/routing-and-networking-protocols/routing-decision.md",
   "docs/firewall-and-quality-of-service/firewall/raw.md",
   "docs/getting-started/configuration-management.md",
-  "hardware/accessories/woobm-usb.md",
   "hub-docs/CONTRACT.md"
  ],
- "completed_pages": 14,
+ "completed_pages": 10,
  "pending": {
-  "blocks": 10,
+  "blocks": 9,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 10,
-  "units": 10,
+  "pages": 9,
+  "units": 9,
   "bySection": {
    "docs": {
     "blocks": 2,
@@ -51,7 +47,7 @@
     "descriptions": 0
    },
    "docs-7.25": {
-    "blocks": 4,
+    "blocks": 3,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -89,14 +85,6 @@
    {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/dot1x.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/apps.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -155,26 +143,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1776,
-  "shard_entries": 54257,
-  "merged_entries": 53214
+  "shard_files": 1778,
+  "shard_entries": 54260,
+  "merged_entries": 53215
  },
  "counts": {
-  "translated": 7,
-  "llm_translated": 7,
+  "translated": 3,
+  "llm_translated": 3,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T195005Z-53d0c3",
+  "run_id": "20261220T200955Z-72c2b0",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T19:50:05.915Z",
-  "finished_at": "2026-12-20T19:57:33.273Z",
+  "started_at": "2026-12-20T20:09:55.220Z",
+  "finished_at": "2026-12-20T20:21:59.741Z",
   "stopped": "done",
   "limit": null,
-  "translated": 0,
+  "translated": 7,
   "tm_merged_entries": 53214
  }
 }

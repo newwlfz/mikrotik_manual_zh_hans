@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:7",
- "updated_at": "2026-12-20T20:21:31.534Z",
+ "updated_at": "2026-12-20T20:50:25.851Z",
  "entries": {
   "docs-7.24/authentication-authorization-accounting/dot1x.md:62889227d412e5b7": {
    "file": "docs-7.24/authentication-authorization-accounting/dot1x.md",
    "block_hash": "62889227d412e5b7",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-20T20:11:17.693Z",
-   "last_failure_at": "2026-12-20T20:11:17.693Z",
+   "last_failure_at": "2026-12-20T20:41:54.966Z",
    "reason": "echo",
    "until": 0
   },
   "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md:77b5921e9d42a670": {
    "file": "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
    "block_hash": "77b5921e9d42a670",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-20T20:12:24.197Z",
-   "last_failure_at": "2026-12-20T20:12:24.197Z",
+   "last_failure_at": "2026-12-20T20:43:03.740Z",
    "reason": "echo",
    "until": 0
   },
@@ -33,10 +33,10 @@
   "docs-7.25/authentication-authorization-accounting/dot1x.md:62889227d412e5b7": {
    "file": "docs-7.25/authentication-authorization-accounting/dot1x.md",
    "block_hash": "62889227d412e5b7",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-20T20:16:50.427Z",
-   "last_failure_at": "2026-12-20T20:16:50.427Z",
-   "reason": "not_translated",
+   "last_failure_at": "2026-12-20T20:47:29.132Z",
+   "reason": "echo",
    "until": 0
   },
   "docs-7.25/containers/apps.md:b0e7d7e80ca0bff3": {
@@ -51,9 +51,36 @@
   "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md:f394ccc150bf1a81": {
    "file": "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
    "block_hash": "f394ccc150bf1a81",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-20T20:18:06.254Z",
-   "last_failure_at": "2026-12-20T20:18:06.254Z",
+   "last_failure_at": "2026-12-20T20:48:39.492Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs/firewall-and-quality-of-service/firewall/raw.md:67b5cb38e3e63903": {
+   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
+   "block_hash": "67b5cb38e3e63903",
+   "failures": 2,
+   "first_failure_at": "2026-12-20T20:20:16.492Z",
+   "last_failure_at": "2026-12-20T20:49:30.030Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "hub-docs/CONTRACT.md:12178d907b660fe5": {
+   "file": "hub-docs/CONTRACT.md",
+   "block_hash": "12178d907b660fe5",
+   "failures": 2,
+   "first_failure_at": "2026-12-20T20:21:31.369Z",
+   "last_failure_at": "2026-12-20T20:50:25.600Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs-7.24/wireless/abgn/wireless-interface.md:2baac58f706a935d": {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "block_hash": "2baac58f706a935d",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T20:47:01.073Z",
+   "last_failure_at": "2026-12-20T20:47:01.073Z",
    "reason": "echo",
    "until": 0
   },
@@ -61,36 +88,18 @@
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "block_hash": "27275f77a23a5d90",
    "failures": 1,
-   "first_failure_at": "2026-12-20T20:19:50.064Z",
-   "last_failure_at": "2026-12-20T20:19:50.064Z",
-   "reason": "echo",
-   "until": 0
-  },
-  "docs/firewall-and-quality-of-service/firewall/raw.md:67b5cb38e3e63903": {
-   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "block_hash": "67b5cb38e3e63903",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T20:20:16.492Z",
-   "last_failure_at": "2026-12-20T20:20:16.492Z",
-   "reason": "echo",
+   "first_failure_at": "2026-12-20T20:49:05.830Z",
+   "last_failure_at": "2026-12-20T20:49:05.830Z",
+   "reason": "table-rows-untranslated:1",
    "until": 0
   },
   "docs/getting-started/configuration-management.md:9b081934370af444": {
    "file": "docs/getting-started/configuration-management.md",
    "block_hash": "9b081934370af444",
    "failures": 1,
-   "first_failure_at": "2026-12-20T20:20:29.038Z",
-   "last_failure_at": "2026-12-20T20:20:29.038Z",
-   "reason": "echo",
-   "until": 0
-  },
-  "hub-docs/CONTRACT.md:12178d907b660fe5": {
-   "file": "hub-docs/CONTRACT.md",
-   "block_hash": "12178d907b660fe5",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T20:21:31.369Z",
-   "last_failure_at": "2026-12-20T20:21:31.369Z",
-   "reason": "echo",
+   "first_failure_at": "2026-12-20T20:49:39.047Z",
+   "last_failure_at": "2026-12-20T20:49:39.047Z",
+   "reason": "table-rows-untranslated:1",
    "until": 0
   }
  }

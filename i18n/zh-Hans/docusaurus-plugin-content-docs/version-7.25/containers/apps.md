@@ -7,7 +7,7 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.25/containers/apps
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T20:09:53.779Z"
+translated_at: "2026-12-20T20:40:15.761Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -48,20 +48,20 @@ App 系统与 Container 软件包具有相同的要求：
 
 | 属性 | 类型 | 默认值 | 说明 |
 | :-- | :-- | :-- | :-- |
-| **auto-update** | *yes* &#124; *no* | *no* | 当有新的 Container 镜像版本可用时进行自动更新：启用或禁用。 |
+| **auto-update** | *yes* &#124; *no* | *no* | 当有新的 Container 镜像版本可用时，启用或禁用自动更新。 |
 | **check-certificate** | *yes* &#124; *no* | *yes* | 在拉取 Container 镜像之前，根据路由器的[证书存储](/docs/authentication-authorization-accounting/certificates)验证注册表证书。 |
-| **container-command-lines** | *string* | *(empty)* | 指定启动 Container 时传递给应用的命令行参数。 |
-| **devices** | *string* | *(empty)* | 指定传递给 Container 应用的其他硬件设备。 |
-| **environment** | *string* | *(empty)* | 定义运行中的应用程序可用的环境变量。以键值对列表形式指定。 |
-| **extra-mounts** | *string* | *(empty)* | 指定要附加到 Container 的其他挂载点。 |
-| **firewall-redirects** | *string* | *(empty)* | 配置从主机设备到 Container 的端口重定向。 |
-| **network** | *default* &#124; *lan* &#124; *internal* | *default* | 指定 Container 使用的网络：**internal**（位于 NAT 之后）、**lan**（位于 LAN 网络上）或 **default**（因应用而异；可以是 internal 或 lan）。 |
-| **network-outgoing-access** | *yes* &#124; *no* | *yes* | 允许指定 Container 应用出站访问网络；设置为 `no` 时，将创建一条 mangle drop 规则。 |
-| **pvid** | *integer* | *1* | 设置网桥中 Container 虚拟以太网接口的 Port VLAN ID（PVID）。 |
-| **required-hw-devices** | *string* | *(empty)* | Container 启动要求主机上必须存在这些硬件设备。仅在添加 YAML 配置后才能配置此属性。 <br/><br/><strong>Compose 格式：</strong><code>[host-hw-device]:[device-in-app]</code> |
-| **required-mounts** | *string* | *(empty)* | Container 启动所需的挂载目录。仅在添加 YAML 配置后才能配置此属性。 <br/><br/><strong>Compose 格式：</strong><code>[dir-on-host]:[dir-in-app]</code> |
-| **use-https** | *yes* &#124; *no* | *yes* | 使用 HTTPS 作为应用 URL。该选项在不支持云服务的设备上无法工作。 |
-| **yaml** | *string* | *(empty)* | 提供应用的 YAML 编排。配置示例请参阅文档。 |
+| **container-command-lines** | *string* | *（空）* | 指定启动 Container 时传递给应用程序的命令行参数。 |
+| **devices** | *string* | *（空）* | 指定要传递给 Container 应用程序的额外硬件设备。 |
+| **environment** | *string* | *（空）* | 定义运行中的应用程序可用的环境变量。以键值对列表形式指定。 |
+| **extra-mounts** | *string* | *（空）* | 指定要附加到 Container 的其他挂载点。 |
+| **firewall-redirects** | *string* | *（空）* | 配置从主机设备到 Container 的端口重定向。 |
+| **network** | *default* &#124; *lan* &#124; *internal* | *default* | 指定 Container 使用的网络：**internal**（位于 NAT 之后）、**lan**（位于 LAN 网络上）或 **default**（因应用程序而异；可以是 internal 或 lan）。 |
+| **network-outgoing-access** | *yes* &#124; *no* | *yes* | 允许或禁止指定的 Container 应用程序出站访问网络；设置为 `no` 时，将创建一条 Mangle drop 规则。 |
+| **pvid** | *integer* | *1* | 设置网桥中 Container 虚拟以太网接口的端口 VLAN ID（PVID）。 |
+| **required-hw-devices** | *string* | *（空）* | Container 启动时要求主机上必须存在这些硬件设备。仅在添加 YAML 配置后才能配置此属性。 <br/><br/><strong>Compose 格式：</strong><code>[host-hw-device]:[device-in-app]</code> |
+| **required-mounts** | *string* | *（空）* | Container 启动所需的挂载目录。仅在添加 YAML 配置后才能配置此属性。 <br/><br/><strong>Compose 格式：</strong><code>[dir-on-host]:[dir-in-app]</code> |
+| **use-https** | *yes* &#124; *no* | *yes* | 使用 HTTPS 作为应用程序 URL。该选项在不支持云服务的设备上无法工作。 |
+| **yaml** | *string* | *（空）* | 提供应用程序的 YAML 编排。配置示例请参阅文档。 |
 
 ## 只读属性 {#read-only-properties}
 

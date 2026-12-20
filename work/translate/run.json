@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T20:09:55.220Z",
- "finished_at": "2026-12-20T20:22:56.116Z",
+ "started_at": "2026-12-20T20:40:17.574Z",
+ "finished_at": "2026-12-20T20:52:06.764Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 7,
- "translated_blocks": 7,
+ "translated": 3,
+ "translated_blocks": 3,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 7,
+ "llm_translated": 3,
  "tm_reused": 0,
- "pages": 14,
+ "pages": 10,
  "block_errors": [
   {
    "file": "docs-7.24/authentication-authorization-accounting/dot1x.md",
@@ -27,18 +27,13 @@
   },
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+   "reason": "echo",
+   "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
    "file": "docs-7.25/authentication-authorization-accounting/dot1x.md",
-   "reason": "not_translated",
+   "reason": "echo",
    "sample": "| 属性 | 描述 | | :-- | :-- | | **auth-info**（*string*） | 认证信息：<br/><ul><li>dot1x</l"
-  },
-  {
-   "file": "docs-7.25/containers/apps.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 属性 | 类型 | 默认值 | 说明 | | :-- | :-- | :-- | :-- | | **auto-update** | *yes* &#124"
   },
   {
    "file": "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
@@ -47,7 +42,7 @@
   },
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
@@ -57,7 +52,7 @@
   },
   {
    "file": "docs/getting-started/configuration-management.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 菜单 | 默认条目 | | :-- | :-- | | `/interface/wireless/security-profiles` | default "
   },
   {
@@ -185,12 +180,12 @@
   ]
  },
  "pending": {
-  "blocks": 10,
+  "blocks": 9,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 10,
-  "units": 10,
+  "pages": 9,
+  "units": 9,
   "bySection": {
    "docs": {
     "blocks": 2,
@@ -199,7 +194,7 @@
     "descriptions": 0
    },
    "docs-7.25": {
-    "blocks": 4,
+    "blocks": 3,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -237,14 +232,6 @@
    {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/dot1x.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "containers/apps.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -335,9 +322,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 155872,
-  "completion": 78516,
-  "calls": 79
+  "prompt": 118236,
+  "completion": 59947,
+  "calls": 58
  },
  "model": "deepseek-v4.1-flash",
  "error": null

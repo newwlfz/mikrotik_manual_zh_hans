@@ -8,7 +8,7 @@ tags:
   - 'safe-mode'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T20:09:53.779Z"
+translated_at: "2026-12-20T20:40:15.761Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -206,7 +206,7 @@ set *0 use-encryption=yes
 | `/routing/bgp/template` | default |
 | `/queue/type` | default、ethernet-default、wireless-default、synchronous-default、hotspot-default、pcq-upload-default、pcq-download-default、only-hardware-queue、multi-queue-ethernet-default、default-small |
 | `/snmp/community` | public |
-| `/system/logging` | info、error、warning 和 critical 对应的规则 |
+| `/system/logging` | 适用于 info、error、warning 和 critical 的规则 |
 | `/system/logging/action` | memory、disk、echo、remote |
 
 ## 导入配置 {#import-a-configuration}
