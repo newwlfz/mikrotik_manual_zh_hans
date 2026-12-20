@@ -4,10 +4,10 @@ sidebar_position: 5
 title: "neighbor"
 source: https://manual.mikrotik.com/docs/cli-reference/routing/isis/neighbor
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T16:45:06.641Z"
+translated_at: "2026-12-20T11:29:26.667Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 -----------
@@ -15,7 +15,7 @@ translation_source: "tm"
 ## routing/isis/neighbor 
 **类型：** 目录
 
-IS-IS adjacencies. Read-only.
+IS-IS 邻接关系。只读。
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
 <ArgTableRow arg="D" typ="dynamic">dynamic</ArgTableRow>

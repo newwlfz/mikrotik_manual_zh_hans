@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T07:12:59.075Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## 摘要 {#summary}
@@ -136,7 +136,7 @@ RouterOS 还支持接收 SMS 消息，可执行脚本，甚至能回复发送方
 
 如果已启用读取器，将在此子菜单中看到收到的消息：
 
-Read-only properties:
+只读属性：
 
 | 属性 | 说明 |
 | :-- | :-- |

@@ -1,49 +1,57 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T105012Z-911c8d",
- "started_at": "2026-12-20T10:50:12.495Z",
- "started_ms": 1797763812495,
+ "run_id": "20261220T112927Z-a60d3d",
+ "started_at": "2026-12-20T11:29:27.847Z",
+ "started_ms": 1797766167847,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797765612495,
- "deadline": "2026-12-20T11:20:12.495Z",
+ "deadline_ms": 1797767967847,
+ "deadline": "2026-12-20T11:59:27.847Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T11:05:29.621Z",
- "stopped_ms": 1797764729621,
- "elapsed_ms": 917126,
- "headroom_ms": 882874,
+ "finished_at": "2026-12-20T11:40:29.225Z",
+ "stopped_ms": 1797766829225,
+ "elapsed_ms": 661378,
+ "headroom_ms": 1138622,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "PIPELINE.md",
-  "page_index": 6
+  "page_index": 20
  },
  "completed": [
+  "docs-7.25/hardware/poe-out.md",
+  "docs-7.25/internet-of-things/lora/user-guides/chirpstack.md",
+  "docs-7.25/mobile-networking/lte-5g.md",
+  "docs-7.25/mobile-networking/sms.md",
+  "docs-7.25/network-management/dhcp/relay.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
+  "docs/hardware/poe-out.md",
+  "docs/internet-of-things/lora/user-guides/chirpstack.md",
+  "docs/mobile-networking/lte-5g.md",
+  "docs/mobile-networking/sms.md",
+  "docs/network-management/dhcp/relay.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
+  "docs/cli-reference/routing/isis/neighbor.md",
+  "docs/containers/apps.md",
+  "docs/developer-guides/api.md",
   "hub-docs/ARCHITECTURE-MULTISITE.md",
   "hub-docs/CI.md",
   "hub-docs/CONTRACT.md",
   "hub-docs/PIPELINE.md"
  ],
- "completed_pages": 6,
+ "completed_pages": 20,
  "pending": {
-  "blocks": 9,
+  "blocks": 8,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 8,
-  "units": 9,
+  "pages": 7,
+  "units": 8,
   "bySection": {
    "docs": {
     "blocks": 2,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.25": {
-    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -73,14 +81,6 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/wireless-interface.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -131,26 +131,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1746,
-  "shard_entries": 53879,
-  "merged_entries": 52849
+  "shard_files": 1749,
+  "shard_entries": 53893,
+  "merged_entries": 52863
  },
  "counts": {
-  "translated": 0,
-  "llm_translated": 0,
-  "tm_reused": 0,
+  "translated": 14,
+  "llm_translated": 6,
+  "tm_reused": 8,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T102911Z-620eac",
+  "run_id": "20261220T105012Z-911c8d",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T10:29:11.681Z",
-  "finished_at": "2026-12-20T10:47:12.596Z",
+  "started_at": "2026-12-20T10:50:12.495Z",
+  "finished_at": "2026-12-20T11:05:29.621Z",
   "stopped": "done",
   "limit": null,
-  "translated": 1,
+  "translated": 0,
   "tm_merged_entries": 52849
  }
 }

@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## 摘要 {#summary}
@@ -135,7 +135,7 @@ PoE in 监控仅在支持带 LLDP 的 PoE in 的设备上可用。较旧的设�
 
 可通过 SNMP 协议监控 PoE 输出值。PSE 上必须启用 [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp)。
 
-Available SNMP OIDs:
+可用的 SNMP OID：
 
 | OID | 值 |
 | :-- | :-- |

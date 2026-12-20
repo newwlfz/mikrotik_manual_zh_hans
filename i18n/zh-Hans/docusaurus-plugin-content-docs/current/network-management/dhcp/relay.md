@@ -8,7 +8,7 @@ tags:
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/relay
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
+translated_at: "2026-12-20T11:29:26.667Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -49,7 +49,7 @@ graph TB
 /ip/address/add address=10.1.0.2/24 interface=Public
 ```
 
-On DHCP-Relay:
+关于 DHCP-Relay：
 
 ```ros
 /ip/address/add address=192.168.0.2/24 interface=To-DHCP-Server

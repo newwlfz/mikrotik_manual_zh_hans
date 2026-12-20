@@ -8,7 +8,7 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/containers/apps
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
+translated_at: "2026-12-20T11:29:26.667Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -474,7 +474,7 @@ networks:
 | **use-https** | *yes* &#124; *no* | *yes* | 为应用 URL 使用 HTTPS 和反向代理。 |
 | **yaml** | *string* | *（空）* | 定义应用的 Compose YAML。 |
 
-Read-only values:
+只读值：
 
 | 属性 | 描述 |
 | :-- | :-- |

@@ -7,7 +7,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/api
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
+translated_at: "2026-12-20T11:29:26.667Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -190,7 +190,7 @@ API 属性字的结构严格遵循以下顺序：
 
 `login` 命令支持两种认证方式：明文方式，以及旧版 RouterOS 使用的旧式质询-响应方式。
 
-Plain-text password:
+明文密码：
 
 ```ros
 /login

@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 [ChirpStack](https://www.chirpstack.io/) 是一个开源的 LoRaWAN 服务器，可在本地安装。
@@ -108,7 +108,7 @@ add address=10.x.x.x name=Chirpstack port=3001 protocol=LNS ssl=no
 
 关于 MikroTik **TG-LR** 标签，请参阅 [TG-LR 设置指南](/hardware/tg-lr-setup-guide)。
 
-Add "Payload codec":
+添加“Payload codec”：
 
 ![ChirpStack Add device profile Codec tab with a JavaScript payload codec](/img/eaa77004ac43d16e.png)
 

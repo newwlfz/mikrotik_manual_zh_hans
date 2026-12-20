@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T10:15:06.164Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ```ros
@@ -103,7 +103,7 @@ RouterOS version: 7.18+
 
 单个 eSIM 芯片可以存储多个 eSIM 配置文件，最大配置文件数量取决于所使用的 eSIM 芯片。
 
-RouterOS LPA supports:
+RouterOS LPA 支持：
 
 - 固件支持 SIM 底层访问命令（AT+CCHO；AT+CCHC；AT+CGLA）的 AT 调制解调器。
 - 固件支持 SIM 底层访问服务的 MBIM 调制解调器（UUID\_SERVICE\_MS\_UICC）。

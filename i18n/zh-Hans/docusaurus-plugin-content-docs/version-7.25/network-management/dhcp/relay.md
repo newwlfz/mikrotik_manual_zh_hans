@@ -6,9 +6,9 @@ tags:
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/7.25/network-management/dhcp/relay
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:43:09.459Z"
+translated_at: "2026-12-20T11:29:26.667Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -41,7 +41,7 @@ RouterOS DHCP Server 会在租约中显示这些值（`active-agent-circuit-id`�
 /ip/address/add address=10.1.0.2/24 interface=Public
 ```
 
-On DHCP-Relay:
+关于 DHCP-Relay：
 
 ```ros
 /ip/address/add address=192.168.0.2/24 interface=To-DHCP-Server
