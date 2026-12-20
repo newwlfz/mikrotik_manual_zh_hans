@@ -1197,19 +1197,19 @@ Flags: X - disabled, I - invalid; D - dynamic
 此处提供了该服务器的完整配置备份，并附有若干注释。
 
 ```ros
-#Address pool to be used for 'bridge', must have prefix-length 128
+#要用于 'bridge' 的地址池，其 prefix-length 必须为 128
 /ipv6/pool
 add name=myLocalLan prefix=2001:db8::/100 prefix-length=128
-#DHCPv6 server with spcified 'address' pool
+#使用指定的 'address' 池的 DHCPv6 server
 /ipv6/dhcp-server
 add address-pool=myLocalLan interface=bridge name=myLocalServer prefix-pool=""
-#We must 'advertise' that this is managed network so LAN devices use DHCPv6 clients
-#RFC 4861, RFC 4862, RFC 8415 'M - Managed address configuration'
+#必须 'advertise' 这是受管网络，以便 LAN 设备使用 DHCPv6 客户端
+#RFC 4861、RFC 4862、RFC 8415 'M - Managed address configuration'
 /ipv6/nd
 add interface=bridge managed-address-configuration=yes
-#We must enable advertising on our 'bridge' interface
-#We can even add interface without specified prefix, because we here need only
-#to advertise 'option' that tells this is managed network
+#必须在 'bridge' 接口上启用通告
+#甚至可以添加未指定前缀的接口，因为这里只需要
+#通告表明这是受管网络的 'option'
 /ipv6/nd/prefix
 add interface=bridge
 ```

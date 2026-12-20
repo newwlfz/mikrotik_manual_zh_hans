@@ -158,14 +158,14 @@ RFC 规定，CGN 不必记录每个连接，而是可以确定性地将客户私
 :local PortsPerAddress 200
 ####################################
 
-# All client chain jump
+# 所有客户端链跳转
 /ip/firewall/nat/add chain=srcnat action=jump jump-target=clients \
     src-address="$StartingAddress-$($StartingAddress + ($ClientCount * $AddressesPerClient) - 1)"
 
 :local currentPort $StartingPort
 
 :for c from=1 to=$ClientCount do={
-    # Specific client chain jumps
+    # 特定客户端链跳转
     :if ($AddressesPerClient > 1) do={
       /ip/firewall/nat/add chain=clients action=jump jump-target="client-$c" \
       src-address="$($StartingAddress + ($AddressesPerClient * ($c - 1)))-$($StartingAddress + ($AddressesPerClient * $c -1))"
@@ -174,7 +174,7 @@ RFC 规定，CGN 不必记录每个连接，而是可以确定性地将客户私
       src-address="$($StartingAddress + ($AddressesPerClient * ($c - 1)))"
     }
 
-    # Translation rules
+    # 翻译规则
     :for a from=1 to=$AddressesPerClient do={
       /ip/firewall/nat/add chain="client-$c" action=src-nat protocol=tcp \
       src-address="$($StartingAddress + (($c -1) * $AddressesPerClient) + $a - 1)" to-address=$PublicAddress to-ports="$currentPort-$($currentPort + $PortsPerAddress - 1)"

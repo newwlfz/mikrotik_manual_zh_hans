@@ -393,13 +393,13 @@ environ({'BAR': '2', 'BAR2': 'this is bar 2', 'EGGS': 'e33s', 'FOO': '1', 'HOME'
 1. 根据 RouterOS 设备的架构下载所需的镜像。  
 
    ```routeros
-   #For ARM64
+   #适用于 ARM64
    podman pull --arch=arm64 docker.io/pihole/pihole
 
-   #For ARM
+   #适用于 ARM
    podman pull --arch=arm docker.io/pihole/pihole
 
-   #For AMD64
+   #适用于 AMD64
    podman pull --arch=amd64 docker.io/pihole/pihole
    ```
 
@@ -438,13 +438,13 @@ environ({'BAR': '2', 'BAR2': 'this is bar 2', 'EGGS': 'e33s', 'FOO': '1', 'HOME'
 2. 指定 Dockerfile 或 Containerfile 以及目标架构，构建 Container 镜像。  
 
    ```routeros
-   #For ARM64
+   #适用于 ARM64
    podman build --platform linux/arm64 --tag pihole -f ./src/Dockerfile
 
-   #For ARM
+   #适用于 ARM
    podman build --platform linux/arm --tag pihole -f ./src/Dockerfile
 
-   #For AMD64
+   #适用于 AMD64
    podman build --platform linux/amd64 --tag pihole -f ./src/Dockerfile
    ```
 

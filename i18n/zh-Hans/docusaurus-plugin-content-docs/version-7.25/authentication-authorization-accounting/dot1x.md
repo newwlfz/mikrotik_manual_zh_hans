@@ -186,7 +186,7 @@ Flags: X - disabled, D - dynamic
 以下是一些 Mikrotik-Switching-Filter 属性及其创建的动态交换机规则示例：
 
 ```ros
-# Drop ARP frames (EtherType: 0x0806 or 2054)
+# 丢弃 ARP 帧（EtherType：0x0806 或 2054）
 Mikrotik-Switching-Filter = "mac-protocol 2054 action drop"
 
 /interface/ethernet/switch/rule/print
@@ -194,7 +194,7 @@ Flags: X - disabled, I - invalid, D - dynamic
  0  D ;;; dot1x dynamic
       switch=switch1 ports=ether1 src-mac-address=CC:2D:E0:11:22:33/FF:FF:FF:FF:FF:FF mac-protocol=arp copy-to-cpu=no redirect-to-cpu=no mirror=no new-dst-ports=""
 
-# Allow UDP (IP protocol: 0x11 or 17) destination port 100 and drop all other packets
+# 允许 UDP（IP 协议：0x11 或 17）目的端口 100，并丢弃所有其他数据包
 Mikrotik-Switching-Filter = "protocol 17 dst-port 100 action allow, action drop"
 
 /interface/ethernet/switch/rule/print
@@ -205,7 +205,7 @@ Flags: X - disabled, I - invalid, D - dynamic
  1  D ;;; dot1x dynamic
       switch=switch1 ports=ether1 src-mac-address=CC:2D:E0:11:22:33/FF:FF:FF:FF:FF:FF copy-to-cpu=no redirect-to-cpu=no mirror=no new-dst-ports=""
 
-# Allow only authenticated source MAC address, drop all other packets
+# 仅允许已认证的源 MAC 地址，丢弃所有其他数据包
 Mikrotik-Switching-Filter = "action allow, src-mac-address none action drop"
 
 /interface/ethernet/switch/rule/print 

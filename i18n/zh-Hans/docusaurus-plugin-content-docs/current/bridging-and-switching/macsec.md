@@ -100,13 +100,13 @@ CAK 属于敏感信息。请保护包含 CAK 的配置导出文件和终端输�
 将每个主机的 CAK 和 CKN 复制到对应的交换机接口。这些示例值不适合生产环境部署：
 
 ```ros
-# Switch: link to Host1
+# 交换机：连接到 Host1 的链路
 /interface/macsec/add name=macsec1 interface=ether2 \
     comment=Host1 \
     cak=7A5DF27E34AA7CDDCE49663FEB43B12C \
     ckn=A682055203B82FF163026274E3127DFF5EBBE5F8E1EAD9ED8BC2D3A606EC26EE
 
-# Switch: link to Host2
+# 交换机：连接到 Host2 的链路
 /interface/macsec/add name=macsec2 interface=ether3 \
     comment=Host2 \
     cak=9ECB5F80D68594B80C1039F01A7A4BC7 \

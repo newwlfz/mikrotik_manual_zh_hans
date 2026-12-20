@@ -46,15 +46,15 @@ add name=mesh1
 /interface/mesh/port
 add interface=wlan1 mesh=mesh1
 add interface=wlan2 mesh=mesh1
-# interface used for AP interconnections
+# 用于 AP 互联的接口
 /interface/wireless
 set wlan1 disabled=no ssid=mesh frequency=2437 band=2ghz-b/g/n \
     mode=ap-bridge security-profile=mesh wds-mode=static-mesh \
     wds-default-bridge=mesh1
-# interface used for client connections
+# 用于客户端连接的接口
 set wlan2 disabled=no ssid=mesh-clients frequency=5180 \
     band=5ghz-a/n/ac mode=ap-bridge security-profile=mesh
-# a static WDS interface for each AP you want to connect to
+# 为每个要连接的 AP 创建一个静态 WDS 接口
 /interface/wireless/wds
 add disabled=no master-interface=wlan1 name=router_B \
     wds-address=02:00:00:00:00:BB

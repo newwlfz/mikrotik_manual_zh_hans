@@ -373,10 +373,10 @@ S+RJ10 的最新修订版在序列号末尾带有“/r2”。该版本包含以�
 对于 SFP+ 接口同时支持 10G 和 1G 链路速率的 MikroTik 设备，必须在链路两端设备的所需接口上设置以下参数。这些设置仅在使用 SFP 光收发器时适用。要使其以 1G 链路速率工作，请使用以下配置：
 
 ```ros
-# Since RouterOS v7.12
+# 自 RouterOS v7.12 起
 /interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=1G-baseX
 
-# Older RouterOS
+# 较旧的 RouterOS
 /interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=1Gbps full-duplex=yes 
 ```
 
@@ -411,10 +411,10 @@ S+RJ10 的最新修订版在序列号末尾带有“/r2”。该版本包含以�
 带有 SFP+ 端口的 MikroTik 设备可使用 10G/25G 光纤收发器建立 10G 链路；但是，必须额外配置 SFP Rate Select 设置，以避免传输过程中发生数据损坏。SFP+ 接口上需要以下设置：
 
 ```ros
-# Since RouterOS v7.12
+# 自 RouterOS v7.12 起
 /interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=10G-baseSR-LR sfp-rate-select=low
 
-# Older RouterOS
+# 较旧的 RouterOS
 /interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=10Gbps full-duplex=yes sfp-rate-select=low
 ```
 
@@ -428,10 +428,10 @@ S+RJ10 的最新修订版在序列号末尾带有“/r2”。该版本包含以�
 自 RouterOS v7.3 起，已支持 2.5G 链路速率。对于支持 2.5G 链路速率且具有 SFP+ 和 SFP28 接口的 MikroTik 设备，需要在链路两端的设备接口上配置以下设置。
 
 ```ros
-# Since RouterOS v7.12
+# 自 RouterOS v7.12 起
 /interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=2.5G-baseX
 
-# Older RouterOS
+# 较旧的 RouterOS
 /interface/ethernet/set sfp-sfpplus1 auto-negotiation=no speed=2.5Gbps full-duplex=yes
 ```
 

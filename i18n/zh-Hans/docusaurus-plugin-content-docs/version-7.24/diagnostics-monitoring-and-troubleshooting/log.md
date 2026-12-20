@@ -236,10 +236,10 @@ Topics
 ```
 
 ```ros
-# View only DHCP related logs stored in its dedicated buffer
+# 仅查看存储在其专用缓冲区中的 DHCP 相关日志
 /log/print where buffer=dhcpMemoryLog
 
-# View only non-info Wireless logs stored in its dedicated buffer
+# 仅查看存储在其专用缓冲区中的非 info 级别 Wireless 日志
 /log/print where buffer=wirelessLog
 ```
 

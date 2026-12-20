@@ -64,12 +64,12 @@ sidebar_label: "双 SIM 应用"
 
 ```ros
 {
-# Setup and read current values, "up" SIM slot will be used for roaming, "down" for home network
+# 设置并读取当前值，"up" SIM 插槽用于漫游，"down" 用于归属网络
 :global simSlot [/interface/lte/settings/get sim-slot]
 :global timeoutLTE 60
 :global timeoutConnect 60
 
-# Wait for LTE to initialize for maximum "timeoutLTE" seconds
+# 等待 LTE 初始化，最长为 "timeoutLTE" 秒
 :local i 0
 :local isLTEinit false
 :while ($i<$timeoutLTE) do={
@@ -81,7 +81,7 @@ sidebar_label: "双 SIM 应用"
     :delay 1s
 }
 
-# Check if LTE is initialized, or try power-reset the modem
+# 检查 LTE 是否已初始化，或尝试对调制解调器执行 power-reset
 :if ($isLTEinit=true) do={
     # Wait for LTE interface to connect to mobile network for maximum "timeoutConnect" seconds
     :local isConnected false
@@ -142,7 +142,7 @@ sidebar_label: "双 SIM 应用"
 :global timeoutLTE 60
 :global timeoutConnect 60
 
-# Wait for LTE to initialize for maximum "timeoutLTE" seconds
+# 等待 LTE 初始化，最长为 "timeoutLTE" 秒
 :local i 0
 :local isLTEinit false
 :while ($i<$timeoutLTE) do={
@@ -154,7 +154,7 @@ sidebar_label: "双 SIM 应用"
     :delay 1s
 }
 
-# Check if LTE is initialized, or try power-reset the modem
+# 检查 LTE 是否已初始化，或尝试对调制解调器执行 power-reset
 :if ($isLTEinit=true) do={
     # Wait for LTE interface to connect to mobile network for maximum "timeoutConnect" seconds
     :local isConnected false

@@ -1,51 +1,47 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T045220Z-36bcab",
- "started_at": "2026-12-20T04:52:20.847Z",
- "started_ms": 1797742340847,
- "budget_minutes": 25,
+ "run_id": "20261220T052349Z-f610c3",
+ "started_at": "2026-12-20T05:23:49.968Z",
+ "started_ms": 1797744229968,
+ "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797743840847,
- "deadline": "2026-12-20T05:17:20.847Z",
- "stopped": "budget",
- "limit": "budget-minutes",
- "finished_at": "2026-12-20T05:16:20.846Z",
- "stopped_ms": 1797743780846,
- "elapsed_ms": 1439999,
- "headroom_ms": 60001,
+ "deadline_ms": 1797746029968,
+ "deadline": "2026-12-20T05:53:49.968Z",
+ "stopped": "done",
+ "limit": null,
+ "finished_at": "2026-12-20T05:38:06.811Z",
+ "stopped_ms": 1797745086811,
+ "elapsed_ms": 856843,
+ "headroom_ms": 943157,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "HANDOFF.md",
-  "page_index": 17
+  "page_index": 13
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "hub-docs/README.md",
-  "hub-docs/FANOUT.md",
   "hub-docs/CI.md",
   "hub-docs/ARCHITECTURE-MULTISITE.md",
-  "hub-docs/LLM.md",
-  "hub-docs/UI-PROMPT.md",
-  "hub-docs/ONBOARDING.md",
   "hub-docs/CONTRACT.md",
   "hub-docs/PIPELINE.md",
   "hub-docs/HANDOFF.md"
  ],
- "completed_pages": 17,
+ "completed_pages": 13,
  "pending": {
-  "blocks": 239,
+  "blocks": 209,
   "titles": 2,
   "labels": 2,
   "descriptions": 2,
   "pages": 13,
-  "units": 245,
+  "units": 215,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -72,7 +68,7 @@
     "descriptions": 0
    },
    "hub-docs": {
-    "blocks": 37,
+    "blocks": 7,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -162,7 +158,7 @@
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
-    "blocks": 9,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -170,7 +166,7 @@
    {
     "section": "hub-docs",
     "path": "HANDOFF.md",
-    "blocks": 8,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -178,7 +174,7 @@
    {
     "section": "hub-docs",
     "path": "PIPELINE.md",
-    "blocks": 17,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -188,26 +184,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1737,
-  "shard_entries": 53833,
-  "merged_entries": 52817
+  "shard_files": 1739,
+  "shard_entries": 53863,
+  "merged_entries": 52847
  },
  "counts": {
-  "translated": 368,
-  "llm_translated": 172,
+  "translated": 226,
+  "llm_translated": 30,
   "tm_reused": 196,
   "titles": 2,
   "labels": 2,
-  "comments": 0
+  "comments": 200
  },
  "previous_run": {
-  "run_id": "20261220T042041Z-3d4bbf",
+  "run_id": "20261220T045220Z-36bcab",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T04:20:41.857Z",
-  "finished_at": "2026-12-20T04:45:07.440Z",
+  "started_at": "2026-12-20T04:52:20.847Z",
+  "finished_at": "2026-12-20T05:16:20.846Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 328,
-  "tm_merged_entries": 52645
+  "translated": 368,
+  "tm_merged_entries": 52817
  }
 }

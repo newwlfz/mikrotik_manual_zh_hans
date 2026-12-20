@@ -113,22 +113,22 @@ add address=3.4.5.6 comment=myRad
 :local currentQueue 0;
 :local queuesInFile 0;
 :local fileContent "";
-#determine needed file count
+#确定所需文件数量
 :local numQueues [/queue simple print count-only] ;
 :local fileCount ($numQueues / $entriesPerFile);
 :if ( ($fileCount * $entriesPerFile) != $numQueues) do={
    :set fileCount ($fileCount + 1);
 }
 
-#remove old files
+#删除旧文件
 /file remove [find name~"stats"];
 
 :put "fileCount=$fileCount";
 
 :for i from=1 to=$fileCount do={
-#create file
+#创建文件
    /file print file="stats$i.txt";
-#clear content
+#清空内容
    /file set [find name="stats$i.txt"] contents="";
 
    :while ($queuesInFile < $entriesPerFile) do={
@@ -229,7 +229,7 @@ add chain=forward dst-address-list=restricted action=drop
         :local tmpAddress [/ip dns cache get $i address] ;
 #	:put $tmpAddress;
 
-# if address list is empty do not check
+# 如果地址列表为空则不检查
         :if ( [/ip firewall address-list find list="restricted" ] = "") do={
             :log info ("added entry: $[/ip dns cache get $i name] IP $tmpAddress");
             /ip firewall address-list add address=$tmpAddress list=restricted comment=$cacheName;
@@ -359,32 +359,32 @@ add action=pppoe topics=pppoe,info,!ppp,!debug
 该脚本解析两个 NTP 服务器的主机名，将结果与当前的 NTP 设置进行比较，如果地址不同则更改地址。由于 RouterOS 不允许在 NTP 配置中使用主机名，因此需要使用该脚本。这里使用了两个脚本：第一个脚本定义系统变量，供执行实际工作的第二个脚本使用：
 
 ```ros
-# System configuration script - "GlobalVars"
+# 系统配置脚本 - "GlobalVars"
 
 :put "Setting system globals";
 
-# System name
+# 系统名称
 :global SYSname [/system identity get name];
 
-# E-mail address to send notifications to
+# 接收通知的电子邮件地址
 :global SYSsendemail "mail@my.address";
 
-# E-mail address to send notifications from
+# 发送通知的电子邮件地址
 :global SYSmyemail "routeros@my.address";
 
-# Mail server to use
+# 要使用的邮件服务器
 :global SYSemailserver "1.2.3.4";
 
-# NTP pools to use (check www.pool.ntp.org)
+# 要使用的 NTP 池（请查看 www.pool.ntp.org）
 :global SYSntpa "0.uk.pool.ntp.org";
 :global SYSntpb "1.uk.pool.ntp.org";
 ```
 
 ```ros
-# Check and set NTP servers - "setntppool"
+# 检查并设置 NTP 服务器 - "setntppool"
 
-# We need to use the following globals which must be defined here even
-# though they are also defined in the script we call to set them.
+# 我们需要使用以下全局变量，这些变量必须在此处定义，即使
+# 尽管在调用以设置它们的脚本中也已定义。
 :global SYSname;
 :global SYSsendemail;
 :global SYSmyemail;
@@ -392,32 +392,32 @@ add action=pppoe topics=pppoe,info,!ppp,!debug
 :global SYSntpa;
 :global SYSntpb;
 
-# Load the global variables with the system defaults
+# 用系统默认值加载全局变量
 /system script run GlobalVars
 
-# Resolve the two ntp pool hostnames
+# 解析两个 ntp pool 主机名
 :local ntpipa [:resolve $SYSntpa];
 :local ntpipb [:resolve $SYSntpb];
 
-# Get the current settings
+# 获取当前设置
 :local ntpcura [:pick [/system/ntp/client/get servers] 0];
 :local ntpcurb [:pick [/system/ntp/client/get servers] 1];
 
-# Define a variable so we know if anything's changed.
+# 定义一个变量，以便了解是否有任何更改。
 :local bChange 0;
 
-# Debug output
+# 调试输出
 :put ("Old: " . $ntpcura . " New: " . $ntpipa);
 :put ("Old: " . $ntpcurb . " New: " . $ntpipb);
 
-# Change servers if required
+# 根据需要更改服务器
 :if ($ntpipa != $ntpcura || $ntpipb != $ntpcurb) do={
     :put "Changing NTP servers";
     /system/ntp/client/set servers="$ntpipa,$ntpipb";
     :set bChange 1;
     }
 
-# If we've made a change, send an e-mail to say so.
+# 如果做了更改，发送一封电子邮件进行通知。
 :if (($bChange = 1)) do={
     :put "Sending e-mail.";
     /tool e-mail send \

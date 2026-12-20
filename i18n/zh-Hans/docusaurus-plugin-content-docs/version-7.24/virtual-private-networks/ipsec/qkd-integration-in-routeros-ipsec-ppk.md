@@ -71,7 +71,7 @@ RouterOS 支持三种 PPK 来源：
 RouterOS 服务器可以作为 KME 的 QKD 客户端，因此不需要第三台设备。
 
 ```routeros
-# Example of pushing a configuration to a remote peer (IPsec)
+# 向远程对等体推送配置的示例（IPsec）
 /ip ipsec peer
 add address=192.168.88.1/32 name=Server exchange-mode=ike2
 /ip ipsec proposal

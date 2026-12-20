@@ -147,16 +147,16 @@ Flags: X - disabled, I - invalid; D - dynamic
 完整的服务器配置（含注释）：
 
 ```ros
-# Address pool for the bridge network; the prefix length must be 128
+# 网桥网络的地址池；前缀长度必须为 128
 /ipv6/pool
 add name=myLocalLan prefix=2001:db8::/100 prefix-length=128
-# DHCPv6 server that gives out addresses from the pool
+# 从地址池中分配地址的 DHCPv6 Server
 /ipv6/dhcp-server
 add address-pool=myLocalLan interface=bridge name=myLocalServer
-# Set the managed flag (M) in router advertisements, so hosts on the bridge use DHCPv6
+# 在路由器通告中设置 managed 标志 (M)，使网桥上的主机使用 DHCPv6
 /ipv6/nd
 add interface=bridge managed-address-configuration=yes
-# Enable router advertisements on the bridge; no prefix is needed, only the managed flag
+# 在网桥上启用路由器通告；不需要前缀，只需 managed 标志
 /ipv6/nd/prefix
 add interface=bridge
 ```

@@ -74,13 +74,13 @@ translation_source: "llm"
 连接下游客户的中转提供商：
 
 ```ros
-# Provider side (AS 64500)
+# 提供商侧（AS 64500）
 /routing/bgp/instance
 add name=instance1 as=64500
 /routing/bgp/connection
 add name=to-customer remote.address=198.51.100.1 instance=instance1 local.role=ebgp-provider
 
-# Customer side (AS 64501)
+# 客户侧（AS 64501）
 /routing/bgp/instance
 add name=instance1 as=64501
 /routing/bgp/connection
@@ -94,14 +94,14 @@ add name=to-provider remote.address=192.0.2.1 instance=instance1 local.role=ebgp
 IXP 路由服务器连接多个客户端：
 
 ```ros
-# Route server side (AS 65500)
+# 路由服务器侧（AS 65500）
 /routing/bgp/instance
 add name=instance1 as=65500
 /routing/bgp/connection
 add name=rs-client1 remote.address=203.0.113.1 instance=instance1 local.role=ebgp-rs
 add name=rs-client2 remote.address=203.0.113.2 instance=instance1 local.role=ebgp-rs
 
-# Route server client side (AS 64601)
+# 路由服务器客户端侧（AS 64601）
 /routing/bgp/instance
 add name=instance1 as=64601
 /routing/bgp/connection
@@ -137,7 +137,7 @@ add name=instance1 as=64500
 /routing/bgp/connection
 add name=ibgp-peer1 remote.address=10.0.0.2 instance=instance1 local.role=ibgp
 
-# iBGP route reflector client
+# iBGP 路由反射器客户端
 /routing/bgp/connection
 add name=rr-client1 remote.address=10.0.0.3 instance=instance1 local.role=ibgp-rr
 ```

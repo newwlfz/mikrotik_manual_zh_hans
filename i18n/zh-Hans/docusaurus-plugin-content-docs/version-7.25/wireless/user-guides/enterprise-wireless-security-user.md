@@ -57,19 +57,19 @@ EAP-TLS 方法要求客户端设备具有 TLS 证书（而不是密码）。
 **在运行 User Manager 的设备上执行的命令：**
 
 ```ros
-# Generating a Certificate Authority
+# 生成证书颁发机构
 /certificate
 add name=radius-ca common-name="RADIUS CA" key-size=secp384r1 digest-algorithm=sha384 days-valid=1825 key-usage=key-cert-sign,crl-sign
 sign radius-ca ca-crl-host=radius.mikrotik.test
-# Generating a server certificate for User Manager
+# 为 User Manager 生成服务器证书
 add name=userman-cert common-name=radius.mikrotik.test subject-alt-name=DNS:radius.mikrotik.test key-size=secp384r1 digest-algorithm=sha384 days-valid=800 key-usage=tls-server
 sign userman-cert ca=radius-ca
-# Generating a client certificate
+# 生成客户端证书
 add name=maija-client-cert common-name=maija@mikrotik.test subject-alt-name=email:maija@mikrotik.test key-usage=tls-client days-valid=800 key-size=secp384r1 digest-algorithm=sha384
 sign maija-client-cert ca=radius-ca
-# Exporting the public key of the CA as well as the generated client private key and certificate for distribution to client devices
+# 导出 CA 的公钥以及所生成的客户端私钥和证书，以便分发到客户端设备
 export-certificate radius-ca file-name=radius-ca
-# A passphrase is needed for the export to include the private key
+# 导出时需要口令才能包含私钥
 export-certificate maija-client-cert type=pkcs12 export-passphrase="true zebra capacitor ziptie"
 ```
 
@@ -78,21 +78,21 @@ export-certificate maija-client-cert type=pkcs12 export-passphrase="true zebra c
 **在运行 User Manager 的设备上执行的命令：**
 
 ```ros
-# Enabling User Manager and specifying, which certificate to use
+# 启用 User Manager 并指定要使用的证书
 /user-manager
 set enabled=yes certificate=userman-cert
-# Enabling CRL checking to avoid accepting revoked user certificates
+# 启用 CRL 检查以避免接受已吊销的用户证书
 /certificate/settings
 set crl-download=yes crl-use=yes
-# Adding access points
+# 添加接入点
 /user-manager/router
 add name=ap1 address=10.0.0.11 shared-secret="Use a secure password generator for this"
 add name=ap2 address=10.0.0.12 shared-secret="Use a secure password generator for this too"
-# Limiting allowed authentication methods
+# 限制允许的身份验证方法
 /user-manager/user/group
 set [find where name=default] outer-auths=eap-tls,eap-peap
 add name=certificate-authenticated outer-auths=eap-tls
-# Adding users
+# 添加用户
 /user-manager/user
 add name=maija@mikrotik.test group=certificate-authenticated
 add name=paija@mikrotik.test group=default password="right mule accumulator nail"
@@ -110,12 +110,12 @@ add name=paija@mikrotik.test group=default password="right mule accumulator nail
 **在 ap1 上执行的命令：**
 
 ```ros
-# Configuring radius client
+# 配置 RADIUS 客户端
 /radius
 add address=10.0.0.10 secret="Use a secure password generator for this" service=wireless timeout=1s
 /radius/incoming
 set accept=yes
-# Adding a security profile and applying it to wireless interfaces
+# 添加安全配置文件并将其应用到无线接口
 /interface/wireless/security-profile
 add name=radius mode=dynamic-keys authentication-types=wpa2-eap
 /interface/wireless
@@ -127,12 +127,12 @@ set [find] security-profile=radius
 **在 ap2 上执行的命令：**
 
 ```ros
-# Configuring radius client
+# 配置 RADIUS 客户端
 /radius
 add address=10.0.0.10 secret="Use a secure password generator for this too" service=wireless timeout=1s
 /radius/incoming
 set accept=yes
-# Configuring enabled authentication types. Can also be done via a security profile, but note that interface properties, if specified, override profile properties
+# 配置启用的身份验证类型。也可以通过安全配置文件完成，但请注意，如果指定了接口属性，则会覆盖配置文件属性
 /interface/wifi/set [find] security.authentication-types=wpa2-eap,wpa3-eap
 ```
 

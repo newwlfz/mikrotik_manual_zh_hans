@@ -19,12 +19,12 @@ sidebar_label: "将 RAID 阵列迁移到其他设备"
 首先，在“新”设备上创建一个成员数量相同的 RAID 阵列，并分配成员槽位：
 
 ```ros
-# New device
+# 新设备
 /disk/add raid-device-count=4 raid-type=5 type=raid slot=raid5
 ```
 
 ```ros
-# New device - assign roles to the (currently empty) slots
+# 新设备：为（当前为空的）插槽分配角色
 /disk/set raid-master=raid5 raid-role=0 nvme1
 /disk/set raid-master=raid5 raid-role=1 nvme2
 /disk/set raid-master=raid5 raid-role=2 nvme3
@@ -34,7 +34,7 @@ sidebar_label: "将 RAID 阵列迁移到其他设备"
 在“旧”设备上，弹出要切换到“新”设备的磁盘：
 
 ```ros
-# Old device
+# 旧设备
 /disk/eject nvme1
 /disk/eject nvme2
 /disk/eject nvme3

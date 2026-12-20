@@ -98,7 +98,7 @@ log info ("enabling WWAN")
 delay 1000ms
 ###if dial on demand is enabled
 ###/ping 1.1.1.1 count=1
-#the delay below waits for 5 seconds for the ppp connection to get established - this time can differ based on the signal strength
+#下面的延迟等待 5 秒，以便 ppp 连接建立，该时间可能因信号强度而异
 delay 5000ms
 log info ("posting coordinates via fetch")
 /tool fetch http-method=post output=user http-header-field="content-type:application/json" http-data="[\

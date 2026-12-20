@@ -297,9 +297,9 @@ No syntax errors found in the import file
 ```routeros
 {
 :local i 0
-#Number of interfaces. It is necessary to reconfigure this number for each device (/interface/print count-only)
+#接口数量。需要为每个设备重新配置此数量（/interface/print count-only）
 :local x 10
-#Max time to wait
+#最大等待时间
 :local t 30
 while ($i < $t && [:len [/interface/find]] < $x) do={
 :put $i
@@ -309,7 +309,7 @@ while ($i < $t && [:len [/interface/find]] < $x) do={
 if ($i = $t) do={
 :log warning message="Could not load all physical interfaces"
 } else={
-#Rest of your script
+#脚本的其余部分
 }
 }
 ```

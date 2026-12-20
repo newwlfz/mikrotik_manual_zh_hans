@@ -35,12 +35,12 @@ UDP/500 端口和协议 50（ipsec-esp）用于建立安全连接并启动传输
 基本配置很简单：在主机设备上添加要同步到另一台设备的文件，填写远程设备的 IP，并设置同步模式。远程设备必须启用 rsync 守护进程：
 
 ```ros
-# Remote device (receives the transfer):
+# 远程设备（接收传输）：
 /file/rsync-daemon/set enabled=yes
 ```
 
 ```ros
-# Host device (initiates the sync):
+# 主机设备（发起同步）：
 /file/sync/add local-path=/ipv6route.txt.rsc mode=upload remote-address=192.168.88.2 remote-path=RAID/
 ```
 

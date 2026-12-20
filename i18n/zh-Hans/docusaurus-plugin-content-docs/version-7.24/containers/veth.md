@@ -21,10 +21,10 @@ VETH 接口的行为与标准以太网接口相同。可以为其分配静态 IP
 配置 VETH 有多种方式。以下是一些简单示例。
 
 ```ros
-# VETH with DHCP-client
+# 带 DHCP-client 的 VETH
 /interface/veth/add dhcp=yes
 
-# VETH with static address
+# 带静态地址的 VETH
 /interface/veth/add address=10.1.1.10/24 gateway=10.1.1.1 
 ```
 

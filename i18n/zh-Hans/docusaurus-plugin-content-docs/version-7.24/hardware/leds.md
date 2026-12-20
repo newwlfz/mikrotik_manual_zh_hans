@@ -122,9 +122,9 @@ RB Groove 使用五个 LED 指示无线信号强度，并使用一个 LED 监控
 为便于编写脚本，通过 CLI 命令控制 LED：
 
 ```ros
-#add led entry with specific type "on" or "off" to leds menu
+#在 leds 菜单中添加具有特定类型 "on" 或 "off" 的 led 条目
 /system/leds/add leds=led1 type=off
-#to control led
+#用于控制 led
 /system/leds/set [find where leds="led1"] type=on
 or
 /system/leds/set [find where leds="led1"] type=off

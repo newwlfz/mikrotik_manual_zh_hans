@@ -338,11 +338,11 @@ Columns: BRIDGE, VLAN-IDS, CURRENT-TAGGED, CURRENT-UNTAGGED
 2   bridge1        10  sfp-sfpplus1                    
 3   bridge1        20  sfp-sfpplus1                 
 
-# make necessary changes to interface list members:
+# 对接口列表成员进行必要的更改：
 /interface/list/member/add list=vlan20_untagged interface=ether5
 /interface/list/member/add list=vlan_tagged interface=sfp-sfpplus2 
 
-# verify changes in bridge port and vlan menus:
+# 在 bridge port 和 vlan 菜单中验证更改：
 [admin@MikroTik] > /interface/bridge/port/print 
 Flags: D - DYNAMIC; H - HW-OFFLOAD
 Columns: INTERFACE, BRIDGE, HW, PVID, PRIORITY, HORIZON

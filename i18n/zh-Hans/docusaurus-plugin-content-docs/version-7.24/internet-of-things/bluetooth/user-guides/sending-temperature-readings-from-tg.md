@@ -57,30 +57,30 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 将以下脚本粘贴到 **System>Scripts>Add** 中：
 
 ```ros
-## Required packages: iot
+## 所需软件包：iot
 
 ################################ Configuration ################################
-## Name of an existing MQTT broker that should be used for publishing
+## 要用于发布的现有 MQTT broker 的名称
  :local broker "tb"
 
-## MQTT topic where the message should be published
+## 应发布消息的 MQTT 主题
  :local topic "v1/devices/me/telemetry"
 
  # Interface whose MAC should be used as 'Locator ID'
 :local locatorIface "ether1"
 
-## POSIX regex for filtering advertisement Bluetooth addresses. E.g. "^BC:33:AC"
-## would only include addresses which start with those 3 octets.
-## To disable this filter, set it to ""
+## 用于过滤广播蓝牙地址的 POSIX 正则表达式。例如 "^BC:33:AC"
+## 将仅包含以这 3 个八位组开头的地址。
+## 要禁用此筛选器，请将其设置为 ""
 :local addressRegex "2C:C8:1B:4B:BB:0A"
 
-## POSIX regex for filtering Bluetooth advertisements based on their data. Same
-## usage as with 'addressRegex'.
+## 用于根据数据过滤蓝牙广播的 POSIX 正则表达式。用法与
+## 'addressRegex' 相同。
 :local advertisingDataRegex ""
 
-## Signal strength filter. E.g. -40 would only include Bluetooth advertisements
-## whose signal strength is stronger than -40dBm.
-## To disable this filter, set it to ""
+## 信号强度筛选器。例如，-40 仅包含信号强度
+## 强于 -40dBm 的蓝牙广播。
+## 要禁用此筛选器，请将其设置为 ""
 :local rssiThreshold ""
 
 ####The lines below are used for the data conversion from hex to dec###
@@ -136,7 +136,7 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 :local advCount 0
 :local advSeparator ""
 :local lastAdvTimestamp 0
-## Remove semicolons from MAC/Bluetooth addresses
+## 从 MAC/蓝牙地址中删除分号
 :local minimizeMac do={
     :local minimized
     :local lastIdx ([:len $address] - 1)
@@ -156,10 +156,10 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
     :local ad ($adv->"data")
     :local tempf [:pick ($adv->"data") 28 32]
 
-#The line below will set temperature in hexadecimal format, like "0x1950"
+#下面的行将以十六进制格式设置温度，如 "0x1950"
     :local temp ([:pick $tempf 2 4].[:pick $tempf 0 2])
 
-#The line below will set temperature in decimal format, like "25313". It is commented with "#", so if you wish to use it instead of the hexadecimal format value, comment the line above and uncomment the line below > remove "#" from the line below and add "#" to the line above.
+#下面的行将以十进制格式设置温度，如 "25313"。它用 "#" 注释掉，因此如果希望使用它而不是十六进制格式值，请注释上面的行并取消下面行的注释 > 从下面的行中删除 "#"，并在上面的行中添加 "#"。
 
 ##    :local temp [$from88 [:pick $ad 28 32]]
 

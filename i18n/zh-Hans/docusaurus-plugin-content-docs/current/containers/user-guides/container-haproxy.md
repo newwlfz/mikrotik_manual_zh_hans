@@ -194,8 +194,8 @@ Certbot 从 `/etc/letsencrypt/cli.ini` 读取其选项。使用该文件中的�
 
    ```shell
    #!/bin/sh
-   # Certbot deploy hook: install a new certificate in HAProxy.
-   # Certbot sets RENEWED_LINEAGE to /etc/letsencrypt/live/<name>.
+   # Certbot deploy hook：在 HAProxy 中安装新证书。
+   # Certbot 将 RENEWED_LINEAGE 设置为 /etc/letsencrypt/live/<name>。
    name=$(basename "$RENEWED_LINEAGE")
    mkdir -p /etc/haproxy/certs
    cat "$RENEWED_LINEAGE/fullchain.pem" "$RENEWED_LINEAGE/privkey.pem" \

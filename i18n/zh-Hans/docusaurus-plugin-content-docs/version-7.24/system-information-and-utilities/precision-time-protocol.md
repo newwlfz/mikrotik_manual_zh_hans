@@ -93,14 +93,14 @@ Mikrotik PTP 支持取决于硬件；请参阅[支持的设备](/docs/system-inf
 之所以需要这样做，是因为网桥接口充当通往 CPU 的网桥端口。因此，必须将其与 PTP 端口一起包含在 VLAN 表中，以确保数据包能够从物理端口正确接收，并通过网桥转发到 CPU。下面沿用之前的配置继续说明，以便更清楚地理解：
 
 ```routeros
-# Create a new bridge interface
+# 创建新的网桥接口
 /interface/bridge/add name=bridge1
 
-# Assign the ports that will be part of this bridge
+# 分配将属于此网桥的端口
 /interface/bridge/port/add bridge=bridge1 interface=sfp28-1 pvid=10
 /interface/bridge/port/add bridge=bridge1 interface=sfp28-2 pvid=20
 
-# Create new entries for Bridge VLAN Table
+# 为 Bridge VLAN Table 创建新条目
 /interface/bridge/vlan/add bridge=bridge1 vlan-ids=10 untagged=bridge1,sfp28-1
 /interface/bridge/vlan/add bridge=bridge1 vlan-ids=20 untagged=bridge1,sfp28-2
 ```

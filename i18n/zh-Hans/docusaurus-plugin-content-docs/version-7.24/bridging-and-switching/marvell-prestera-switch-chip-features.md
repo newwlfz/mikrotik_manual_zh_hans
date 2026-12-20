@@ -684,13 +684,13 @@ MikroTik 设备如果配备 Marvell Prestera 交换机，则能够在硬件层�
 从 RouterOS 7.15 版本开始，可以配置多个源端口，并有选择地决定是镜像入站流量、出站流量，还是两者都镜像。在本示例中，**ether2** 接口的入站和出站流量都会被复制并发送到 **ether3** 接口，以便进行监控或分析。
 
 ```ros
-# Since RouterOS v7.15
+# 自 RouterOS v7.15 起
 /interface/ethernet/switch/port
 set ether2 mirror-egress=yes mirror-ingress=yes
 /interface/ethernet/switch
 set switch1 mirror-target=ether3
 
-# Older RouterOS:
+# 较旧的 RouterOS：
 /interface/ethernet/switch
 set switch1 mirror-source=ether2 mirror-target=ether3
 ```

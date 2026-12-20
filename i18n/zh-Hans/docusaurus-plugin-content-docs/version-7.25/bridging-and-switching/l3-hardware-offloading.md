@@ -143,10 +143,10 @@ Settings 菜单 [`/interface/ethernet/switch/l3hw-settings`](/docs/cli-reference
 /interface/ethernet/switch/set 0 l3-hw-offloading=no
 
 /interface/bridge
-# put bridge configuration changes here
+# 在此处填写网桥配置更改
 
 /interface/vlan
-# define/change VLAN interfaces
+# 定义/更改 VLAN 接口
 /interface/ethernet/switch/set 0 l3-hw-offloading=yes
 ```
 
@@ -423,17 +423,17 @@ add action=masquerade chain=srcnat out-interface-list=WAN
 #### Enable Layer 3 Hardware Offloading
 
 ```ros
-# Enable full hardware routing on LAN ports
+# 在 LAN 端口上启用完整硬件路由
 :foreach i in=[/interface/list/member/find where list=LAN] do={ 
     /interface/ethernet/switch/port/set [/interface/list/member/get $i interface] l3-hw-offloading=yes 
 } 
 
-# Disable full hardware routing on WAN or Management ports
+# 在 WAN 或管理端口上禁用完整硬件路由
 :foreach i in=[/interface/list/member/find where list=WAN or list=MGMT] do={ 
     /interface/ethernet/switch/port/set [/interface/list/member/get $i interface] l3-hw-offloading=no 
 }
 
-# Activate Layer 3 Hardware Offloading on the switch chip
+# 在交换芯片上激活 Layer 3 Hardware Offloading
 /interface/ethernet/switch/set 0 l3-hw-offloading=yes
 ```
 

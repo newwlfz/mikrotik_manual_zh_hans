@@ -67,14 +67,14 @@ add instance=pimsm-instance-1 interfaces=ether2
 要测试该配置，可使用 RouterOS [traffic-generator](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) 配置组播发送端，并使用 [GMP](/docs/user-guides/routing-and-networking-protocols/multicast/group-management-protocol) 配置 IGMP 客户端。
 
 ```ros
-# Multicast Sender
+# 组播发送者
 /ip/address
 add address=192.168.10.10/24 interface=ether1 network=192.168.10.0
 /tool/traffic-generator/packet-template
 add interface=ether1 ip-dst=229.1.1.2 mac-dst=01:00:5E:01:01:02/FF:FF:FF:FF:FF:FF name=multicast
 /tool/traffic-generator/quick tx-template=multicast mbps=10
 
-# Multicast Client
+# 组播客户端
 /ip/address
 add address=192.168.20.10/24 interface=ether1 network=192.168.20.0
 /routing/gmp
@@ -108,7 +108,7 @@ Columns: INSTANCE, GROUP, SOURCE
 首先，需要配置 IP 地址并设置单播路由。在本示例中，使用 OSPF 在路由器之间交换路由信息。更多详情请参阅 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf)。
 
 ```ros
-# R1 Rendezvous Point:
+# R1 Rendezvous Point：
 /ip/address
 add address=10.0.0.1 interface=lo network=10.0.0.1
 add address=10.0.1.1/24 interface=ether2 network=10.0.1.0
@@ -148,7 +148,7 @@ add area=ospf-area-1 disabled=no interfaces=lo,ether1,ether12
 与前面单路由器的示例一样，需要在所有路由器上配置 PIM 实例并添加必要的接口。
 
 ```ros
-# R1 Rendezvous Point:
+# R1 Rendezvous Point：
 /routing/pimsm/instance
 add disabled=no name=pimsm-instance-1
 /routing/pimsm/interface-template
@@ -175,7 +175,7 @@ add instance=pimsm-instance-1 interfaces=ether12
 现在查看 PIM 邻居及其当前状态。R1 上有两个邻居，而 R2 和 R3 上各只有一个邻居。
 
 ```ros
-# R1 Rendezvous Point:
+# R1 Rendezvous Point：
 /routing/pimsm/neighbor/print
 Flags: R - DESIGNATED-ROUTER; J - JOIN-TRACKING
 Columns: INSTANCE, ADDRESS, PRIORITY
@@ -202,7 +202,7 @@ Columns: INSTANCE, ADDRESS, PRIORITY
 最后，选择一台路由器作为汇集点（Rendezvous Point，RP）。在所有 PIM 路由器上配置 R1 环回接口的 IP 地址。务必确保每台路由器都有到达 R1 环回地址的正确路由信息。
 
 ```ros
-# R1 Rendezvous Point:
+# R1 Rendezvous Point：
 /routing/pimsm/static-rp
 add address=10.0.0.1 instance=pimsm-instance-1
 

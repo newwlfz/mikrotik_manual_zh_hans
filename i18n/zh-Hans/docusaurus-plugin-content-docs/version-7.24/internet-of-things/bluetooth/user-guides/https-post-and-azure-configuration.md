@@ -81,21 +81,21 @@ Azure 提供多种不同的选项和服务，其中许多选项/服务都有价�
 
 ```ros
 ################################ Configuration ################################
-## Interface whose MAC should be used as 'Locator ID'
+## 应将其 MAC 用作 'Locator ID' 的接口
 :local locatorIface "ether1"
 
-## POSIX regex for filtering advertisement Bluetooth addresses. E.g. "^BC:33:AC"
-## would only include addresses which start with those 3 octets.
-## To disable this filter, set it to ""
+## 用于过滤广播蓝牙地址的 POSIX 正则表达式。例如 "^BC:33:AC"
+## 将仅包含以这 3 个八位组开头的地址。
+## 要禁用此筛选器，请将其设置为 ""
 :local addressRegex ""
 
-## POSIX regex for filtering Bluetooth advertisements based on their data. Same
-## usage as with 'addressRegex'.
+## 用于根据数据过滤蓝牙广播的 POSIX 正则表达式。用法与
+## 'addressRegex' 相同。
 :local advertisingDataRegex ""
 
-## Signal strength filter. E.g. -40 would only include Bluetooth advertisements
-## whose signal strength is stronger than -40dBm.
-## To disable this filter, set it to ""
+## 信号强度筛选器。例如，-40 仅包含信号强度
+## 强于 -40dBm 的蓝牙广播。
+## 要禁用此筛选器，请将其设置为 ""
 :local rssiThreshold "-40"
 
 #################################### System ###################################
@@ -108,7 +108,7 @@ Azure 提供多种不同的选项和服务，其中许多选项/服务都有价�
     [/system package find where name ~ "^routeros"]]
 :local model [/system routerboard get value-name=model]
 :local serialNumber [/system routerboard get value-name=serial-number]
-## Health is a bit iffy since '/system health' does not have 'find' in ROS6
+## 健康状况有点不确定，因为 '/system health' 在 ROS6 中没有 'find'
 :local health [/system health print as-value]
 :local supplyVoltage 0
 :local boardTemp 0
@@ -137,7 +137,7 @@ Azure 提供多种不同的选项和服务，其中许多选项/服务都有价�
 :local advCount 0
 :local advSeparator ""
 :local lastAdvTimestamp 0
-## Remove semicolons from MAC/Bluetooth addresses
+## 从 MAC/蓝牙地址中删除分号
 :local minimizeMac do={
     :local minimized
     :local lastIdx ([:len $address] - 1)

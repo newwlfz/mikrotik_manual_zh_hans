@@ -1,20 +1,25 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T04:52:20.847Z",
- "finished_at": "2026-12-20T05:21:25.461Z",
- "stopped": "budget",
- "limit": "budget-minutes",
- "budget_minutes": 25,
+ "started_at": "2026-12-20T05:23:49.968Z",
+ "finished_at": "2026-12-20T05:38:50.671Z",
+ "stopped": "done",
+ "limit": null,
+ "budget_minutes": 30,
  "max_blocks": null,
- "translated": 368,
- "translated_blocks": 172,
+ "translated": 226,
+ "translated_blocks": 30,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
- "translated_comments": 0,
- "llm_translated": 172,
+ "translated_comments": 200,
+ "llm_translated": 30,
  "tm_reused": 196,
- "pages": 17,
+ "pages": 13,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "reason": "structure",
@@ -64,6 +69,16 @@
    "file": "hub-docs/CONTRACT.md",
    "reason": "structure",
    "sample": "1. **Precheck**: `npm run --silent verify:llm -- --quick` (`max_tokens=8`) to su"
+  },
+  {
+   "file": "hub-docs/CONTRACT.md",
+   "reason": "structure",
+   "sample": "- `04-real-check-after-fix.txt` / `.json`: `node tools/content/fanout-check.mjs "
+  },
+  {
+   "file": "hub-docs/HANDOFF.md",
+   "reason": "structure",
+   "sample": "- **Heap**: this machine has 15 GiB RAM / 4 cores / **no swap**. `npm run build`"
   }
  ],
  "policy_bilingual": {},
@@ -76,9 +91,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4673,
+  "unchanged": 4679,
   "baselined": 0,
-  "created": 142,
+  "created": 136,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -185,12 +200,12 @@
   ]
  },
  "pending": {
-  "blocks": 239,
+  "blocks": 209,
   "titles": 2,
   "labels": 2,
   "descriptions": 2,
   "pages": 13,
-  "units": 245,
+  "units": 215,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -217,7 +232,7 @@
     "descriptions": 0
    },
    "hub-docs": {
-    "blocks": 37,
+    "blocks": 7,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -307,7 +322,7 @@
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
-    "blocks": 9,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -315,7 +330,7 @@
    {
     "section": "hub-docs",
     "path": "HANDOFF.md",
-    "blocks": 8,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -323,7 +338,7 @@
    {
     "section": "hub-docs",
     "path": "PIPELINE.md",
-    "blocks": 17,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -331,11 +346,11 @@
   ],
   "pageListTruncated": false
  },
- "pending_comments": 259,
+ "pending_comments": 59,
  "tokens": {
-  "prompt": 116310,
-  "completion": 133117,
-  "calls": 68
+  "prompt": 97981,
+  "completion": 95726,
+  "calls": 39
  },
  "model": "deepseek-v4.1-flash",
  "error": null

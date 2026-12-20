@@ -17,14 +17,14 @@ translation_source: "llm"
 首先，在“新”设备上创建 RAID 并分配成员槽位。
 
 ```ros
-# New device
+# 新设备
 /disk/add raid-device-count=4 raid-type=5 type=raid slot=raid5
 ```
 
 然后，将当前为空的槽位添加到新建的 RAID 中
 
 ```ros
-# New device
+# 新设备
 /disk/set raid-master=raid5 raid-role=0 nvme1
 /disk/set raid-master=raid5 raid-role=1 nvme2
 /disk/set raid-master=raid5 raid-role=2 nvme3
@@ -34,7 +34,7 @@ translation_source: "llm"
 创建 RAID 并为 RAID 分配插槽后，在“旧”设备上取出要迁移到“新”设备的磁盘
 
 ```ros
-# Old device
+# 旧设备
 /disk/eject nvme1
 /disk/eject nvme2
 /disk/eject nvme3

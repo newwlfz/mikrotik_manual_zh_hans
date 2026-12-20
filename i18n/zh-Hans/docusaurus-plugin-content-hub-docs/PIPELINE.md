@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T04:52:19.223Z"
+translated_at: "2026-12-20T05:23:48.637Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -104,125 +104,76 @@ node tools/translate/index.mjs verify --all-locales --no-compile
 | known translations | top-level key `<locale>` in `config/known-translations.yml` | locale repository's `apply-known-translations.mjs --locale=<tag>` (no such script here) |
 | llms.txt | `build/llms.txt` (source locale), `build/<locale>/…`; the full `llms-full.txt` is written by the plugin in the same directories per locale/version (`build/llms-full.txt`, `build/<locale>/llms-full.txt`, `build/docs/<v>/llms-full.txt`) | `tools/build/llms.mjs` walks `resolveLocales()`; full-text files are kept by `build:slim`, and only versioned copies not referenced by any `llms.txt` may be deleted (reported by default) |
 
-Section-to-plugin mapping: `docs` / `docs-<version>` →
-`docusaurus-plugin-content-docs` (with a `current` or `version-<v>` slot);
-`hardware` → `docusaurus-plugin-content-docs-hardware` (with `current`);
-`blog` / `changelog` → `docusaurus-plugin-content-blog` / `-blog-changelog` (no
-slot; the blog plugin is not versioned).
+章节到插件的映射：`docs` / `docs-<version>` → `docusaurus-plugin-content-docs`（使用 `current` 或 `version-<v>` 槽位）；`hardware` → `docusaurus-plugin-content-docs-hardware`（使用 `current`）；`blog` / `changelog` → `docusaurus-plugin-content-blog` / `-blog-changelog`（无槽位；blog 插件未做版本化）。
 
-**What adding a locale requires now**:
+**现在添加 locale 需要做什么**：
 
-> This section describes operations inside the locale repository. This
-> repository no longer hand-writes these configurations: for a new locale, use
-> `npm run locale:add` to scaffold the entire locale repository from
-> `templates/locale-repo/` (register `locales.json`, replace placeholders); see
-> `templates/README.md`. The translate commands below all run in the locale
-> repository; this repository's `package.json` has no corresponding scripts.
+> 本节介绍 locale 仓库内的操作。本仓库不再手写这些配置：对于新 locale，请使用 `npm run locale:add` 从 `templates/locale-repo/` 搭建整个 locale 仓库（注册 `locales.json`，替换占位符）；详情请参阅 `templates/README.md`。下面的翻译命令均在 locale 仓库中运行；本仓库的 `package.json` 没有对应脚本。
 
-1. Add the tag to `i18n.locales` in `docusaurus.config.ts` and add label / htmlLang
-   in `localeConfigs` — the only code location that must change;
-2. create `config/glossary/<locale>.yml` (`terms: []` is enough at first): it
-   marks "this locale has started" and keeps `apply` from being a no-op;
-3. create `config/translation-patches/<locale>/` only if page-level exceptions
-   are needed (not read when absent);
-4. run in order (in the locale repository): `node tools/translate/harvest.mjs`
-   (recycle the existing overlay; 0 for a new locale) →
-   `node tools/translate/index.mjs apply --adopt --locale=<tag>` (generate the
-   overlay from TM / model memory) →
-   `node tools/translate/index.mjs translate --locale=<tag>` (the only step that
-   calls the model);
-5. for old → new version derivation:
-   `node tools/translate/derive-all.mjs --apply --locale=<tag>` (confirm with
-   `--dry-run` first; writing requires the locale to be enabled);
-6. verify: `node tools/translate/index.mjs verify --locale=<tag>`, or the locale
-   repository's `npm run translate:verify:all` to check every locale with
-   resources in one run;
-7. add UI copy: the `MANUAL` table in `generate-ui.mjs` and the navbar/footer
-   strings are currently Chinese and need a version per new locale; likewise
-   `INDEX_TEXT` in `tools/build/llms.mjs` (falls back to English, so a missing
-   translation does not fail the build).
+1. 在 `docusaurus.config.ts` 中向 `i18n.locales` 添加标签，并在 `localeConfigs` 中添加 label / htmlLang——这是唯一必须修改的代码位置；
+2. 创建 `config/glossary/<locale>.yml`（初始时 `terms: []` 即可）：它标记“该语言区域已启动”，并使 `apply` 不会成为空操作；
+3. 仅在需要页面级例外时创建 `config/translation-patches/<locale>/`（不存在时不会被读取）；
+4. 按顺序运行（在语言区域仓库中）：`node tools/translate/harvest.mjs`（复用现有 overlay；新区语言区域为 0）→
+   `node tools/translate/index.mjs apply --adopt --locale=<tag>`（从 TM / 模型记忆生成
+   overlay）→
+   `node tools/translate/index.mjs translate --locale=<tag>`（唯一调用模型的步骤）；
+5. 对于旧 → 新版本的派生：
+   `node tools/translate/derive-all.mjs --apply --locale=<tag>`（先使用
+   `--dry-run` 确认；写入要求该语言区域已启用）；
+6. 验证：`node tools/translate/index.mjs verify --locale=<tag>`，或在语言区域
+   仓库中运行 `npm run translate:verify:all`，一次性检查所有带有资源的语言区域；
+7. 添加 UI 文案：`generate-ui.mjs` 中的 `MANUAL` 表和 navbar/footer
+   字符串目前是中文，需要为每个新语言区域提供一个版本；`tools/build/llms.mjs` 中的
+   `INDEX_TEXT` 同理（回退为英文，因此缺少翻译不会导致构建失败）。
 
-## Where the data comes from (files are the contract)
+## 数据来源（文件即约定） {#where-the-data-comes-from-files-are-the-contract}
 
-| File | Content | Written by | Read by |
+| 文件 | 内容 | 写入方 | 读取方 |
 | --- | --- | --- | --- |
-| `upstream/<v>/manifest.json` | Page list, hashes, titles/labels/positions, `corpus_etag` (ETag of `llms-full.txt`, backfilled by the next full fetch when an older manifest lacks it) | `fetch-upstream`, `apply-doc-metadata`, `apply-navigation-labels` | materialize, translate |
-| `upstream/<v>/structure/pages/*.json` | Rendered table structure (including `<colgroup>` slots) | `cache-structure` | materialize |
-| `data/manifests/docs-<v>-{sidebar,nav,metadata}.json` | Official navigation, pagination, descriptions, labels | `crawl-nav`, `extract-doc-metadata` | sidebars, materialize |
-| `data/manifests/docs-<v>-{mermaid,inline-colors}.json` | Diagram sources, enumerated value colours | `capture-mermaid`, `capture-inline-colors` | materialize, translate |
-| `data/manifests/hardware-pdf.json` | Real PDF URLs (exports lose hashes) | `capture-pdf-links` | `sync-pdfs` |
-| `work/translate/{model,comment,table}-memory.json` | Translation memory (blocks / comments / table rows / CLI rows) | `translate`, `harvest`, `tables`, `cli-tables` | `apply`, `derive` |
-| `config/*.yml` | Glossary, preserve-English, label policies, CLI header dictionary | humans | each stage |
+| `upstream/<v>/manifest.json` | 页面列表、哈希、标题/标签/位置、`corpus_etag`（`llms-full.txt` 的 ETag；当旧清单缺少该项时，由下一次完整抓取回填） | `fetch-upstream`、`apply-doc-metadata`、`apply-navigation-labels` | materialize、translate |
+| `upstream/<v>/structure/pages/*.json` | 渲染后的表格结构（包括 `<colgroup>` 槽位） | `cache-structure` | materialize |
+| `data/manifests/docs-<v>-{sidebar,nav,metadata}.json` | 官方导航、分页、描述、标签 | `crawl-nav`、`extract-doc-metadata` | 侧边栏、materialize |
+| `data/manifests/docs-<v>-{mermaid,inline-colors}.json` | 图表来源、枚举值颜色 | `capture-mermaid`、`capture-inline-colors` | materialize、translate |
+| `data/manifests/hardware-pdf.json` | 实际 PDF URL（导出会丢失哈希） | `capture-pdf-links` | `sync-pdfs` |
+| `work/translate/{model,comment,table}-memory.json` | 翻译记忆（块 / 注释 / 表格行 / CLI 行） | `translate`、`harvest`、`tables`、`cli-tables` | `apply`、`derive` |
+| `config/*.yml` | 术语表、保留英文、标签策略、CLI 头部字典 | 人工 | 每个阶段 |
 
-## Invariants (where the assertions are)
+## 不变量（断言所在位置） {#invariants-where-the-assertions-are}
 
-| Promise | Assertion |
+| 保证 | 断言 |
 | --- | --- |
-| Translated structure matches English (fences/comments/images/front matter/empty overlays) | locale repository's `translate verify` (no such assertion here) |
-| Suspicious RouterOS share in uncoloured fences ≤5% | `verify:fences` (`tools/verify/fence-coverage.mjs --strict`) |
-| No English prose left in tables, no leftover headers, no `arg/typ` drift | `verify:tables`, `verify:cli` |
-| Chinese pages do not reuse English sidebar labels; hardware categories in Chinese, model names in English; PDFs have local files | `verify:labels` |
-| Sidebars agree with the navigation manifest | `verify:sidebar` |
-| Every `/img/<hash>` has a blob after materialize (exit 1 and list files/references if missing); `./img/<name>` / `/assets/images/...` are counted only, not failed (cold-start copies are fetched by assets and addressed by address-images) | `verify:addressing-ready` (`tools/verify/addressing-ready.mjs`, hub-only), after `materialize` and before `assets` in sync; after build in `pages.yml`; chained into `npm run verify` |
-| `static/img` does not accumulate unreferenced files; every referenced `/img/<name>` exists | `verify:orphan-assets` |
-| No per-locale asset copies, no double-hash PDF names, every referenced asset exists in the artifact (requires `build/`, and **must run after `build:slim`**) | `verify:assets` (second stage of `npm run verify:deploy`) |
-| Every resource-type root-absolute reference in the artifact is under baseUrl (`<Img>` never misses the prefix, requires `build/`) | `verify:base-url` |
-| Every on-site absolute link in each `llms.txt` (two locales + version directories) points at an existing artifact file, including `llms-full.txt` (requires `build/`, and **must run after `build:slim`**) | `verify:llms` (`tools/verify/llms-links.mjs`) |
-| Pages are actually correct in the browser (29 items, including persistence of a manually chosen locale) | `browser-check` |
-| Lock matches `package.json`, and every `optionalDependencies` declaration has a lock entry (7 pagefind platform packages) | `lock:check` (`tools/verify/lock-integrity.mjs`), before `npm ci`; read-only, never repairs the lock |
-| A cold repository can be imported and `sync --update` follows first-install (`21 + 5 × archivedVersions().length` stages, currently 31; each archived version has `fetch-archive-<v>` / `cache-archive-<v>` before install and `restore-archive-<v>` / `capture-mermaid-archive-<v>` / `capture-inline-colors-archive-<v>` after materialize, with `materialize-final` appended; `verify-addressing` between materialize and assets; no report-routes/snapshot-version, install-version kept, materialize argv `['--all','--write']`); probe fails open with exit 10 | `verify:cold-start` (`tools/verify/cold-start.mjs`), before any call to sync; the null assertion SKIPs when the manifest exists, and archived materialisation artifacts SKIP until re-run |
-| Rendered-structure caches, table-cell `<ul>` and `pagination_prev: null` exist for every archived version (7.24/7.25 fidelity regression) | `verify:archive-fidelity` (`tools/verify/archive-fidelity.mjs`, hub-only), chained into `npm run verify` and after build in `pages.yml`; read-only, no network, prints counts per version, exit 1 on missing items |
+| 译文结构与英文一致（代码围栏/注释/图片/front matter/空叠加层） | 语言仓库的 `translate verify`（此处无此断言） |
+| 未着色围栏中可疑的 RouterOS 占比 ≤5% | `verify:fences`（`tools/verify/fence-coverage.mjs --strict`） |
+| 表格中无残留英文正文，无残留表头，无 `arg/typ` 漂移 | `verify:tables`、`verify:cli` |
+| 中文页面不复用英文侧边栏标签；硬件类别使用中文，型号名称使用英文；PDF 均有本地文件 | `verify:labels` |
+| 侧边栏与导航清单一致 | `verify:sidebar` |
+| materialize 后每个 `/img/<hash>` 都有对应 blob（缺失时退出码为 1，并列出文件和引用）；`./img/<name>` / `/assets/images/...` 仅计数，不判失败（冷启动副本由 assets 获取并由 address-images 寻址） | `verify:addressing-ready`（`tools/verify/addressing-ready.mjs`，仅 hub），在同步流程中位于 `materialize` 之后、`assets` 之前；在 `pages.yml` 中位于 build 之后；已接入 `npm run verify` |
+| `static/img` 不累积未引用文件；每个被引用的 `/img/<name>` 均存在 | `verify:orphan-assets` |
+| 无按语言区域复制的资源副本，无双重哈希的 PDF 名称，每个被引用资源均存在于产物中（需要 `build/`，且**必须在 `build:slim` 之后运行**） | `verify:assets`（`npm run verify:deploy` 的第二阶段） |
+| 产物中每个资源类型的根绝对引用均位于 baseUrl 下（`<Img>` 从不遗漏该前缀，需要 `build/`） | `verify:base-url` |
+| 每个 `llms.txt`（两个语言区域 + 版本目录）中的每个站内绝对链接均指向现有产物文件，包括 `llms-full.txt`（需要 `build/`，且**必须在 `build:slim` 之后运行**） | `verify:llms`（`tools/verify/llms-links.mjs`） |
+| 页面在浏览器中确实正确（29 项，包括手动选择的语言区域持久化） | `browser-check` |
+| 锁文件与 `package.json` 匹配，且每个 `optionalDependencies` 声明都有锁条目（7 个 pagefind 平台包） | `lock:check`（`tools/verify/lock-integrity.mjs`），在 `npm ci` 之前；只读，绝不修复锁文件 |
+| 冷仓库可被导入，且 `sync --update` 遵循首次安装流程（`21 + 5 × archivedVersions().length` 个阶段，当前为 31；每个归档版本在安装前具有 `fetch-archive-<v>` / `cache-archive-<v>`，在 materialize 后具有 `restore-archive-<v>` / `capture-mermaid-archive-<v>` / `capture-inline-colors-archive-<v>`，并追加 `materialize-final`；`verify-addressing` 位于 materialize 和 assets 之间；无 report-routes/snapshot-version，保留 install-version，materialize 的 argv 为 `['--all','--write']`）；probe 失败时放行，退出码为 10 | `verify:cold-start`（`tools/verify/cold-start.mjs`），在调用 sync 之前；当清单存在时，null 断言会 SKIP，归档物化产物在重新运行前会 SKIP |
+| 每个归档版本均存在渲染结构缓存、表格单元格 `<ul>` 和 `pagination_prev: null`（7.24/7.25 保真度回归） | `verify:archive-fidelity`（`tools/verify/archive-fidelity.mjs`，仅 hub），已接入 `npm run verify`，并在 `pages.yml` 中于 build 之后运行；只读，无网络，输出每个版本的数量，缺失项时退出码为 1 |
 
-Four of these are hub-only structural gates, also chained into `npm run verify`:
-the image-addressing prerequisite prevents "materialize drops `/img/<hash>` and we
-only find out 54 minutes later when assets run"; two others prevent "`npm ci`
-succeeded but a platform package entry is missing" and "the cold-start stage list
-silently regressed"; the last turns archive artifact fidelity into an executable
-assertion instead of a comment. See
-[CI.md](CI.md#structural-gates-lock-integrity-and-cold-start-contract).
+其中四项是仅 hub 的结构性门禁，也串联进 `npm run verify`：图像寻址前置检查可防止“materialize 丢弃 `/img/<hash>`，直到 54 分钟后 assets 运行时才发现”；另两项可防止“`npm ci` 成功但缺少平台包条目”和“冷启动阶段列表悄然回归”；最后一项将归档产物保真度由注释变为可执行断言。详情请参阅 [CI.md](CI.md#structural-gates-lock-integrity-and-cold-start-contract)。
 
-## Steps for adding a rule
+## 添加规则的步骤 {#steps-for-adding-a-rule}
 
-1. **Data**: if it can live in configuration, put it in `config/`; if it can live
-   in a manifest, put it in `data/manifests/`;
-2. **stage**: add it to the stage list in `lib/update.mjs` (sync side) or to
-   `PASSES` in the locale repository's `pipeline/translate-stages.mjs`
-   (translation side);
-3. **assertion**: add one under `tools/verify/` and wire it into `pages.yml` /
-   `sync.yml` and the `npm run verify` entry point;
-4. if any of the three is missing, it is only a one-off script in `tools/` and
-   the work is not complete.
+1. **数据**：如果可放入配置，则放入 `config/`；如果可放入清单，则放入 `data/manifests/`；
+2. **阶段**：将其添加到 `lib/update.mjs`（同步侧）的阶段列表，或添加到语言仓库的 `pipeline/translate-stages.mjs` 中的 `PASSES`（翻译侧）；
+3. **断言**：在 `tools/verify/` 下添加一个断言，并将其接入 `pages.yml` / `sync.yml` 和 `npm run verify` 入口；
+4. 如果三者中缺少任何一项，则它只是 `tools/` 中的一次性脚本，工作尚未完成。
 
 ## One-off scripts
 
-Some historical scripts remain under `tools/` (`restore-table-structure`,
-`apply-sidebar-order`, `backfill-*`). They do not participate in CI and are not
-guaranteed to be repeatable; to reuse one, first move its logic into the stages
-and assertions above.
+部分历史脚本仍保留在 `tools/` 下（`restore-table-structure`、`apply-sidebar-order`、`backfill-*`）。它们不参与 CI，也不保证可重复执行；如需复用某个脚本，请先将其逻辑移入上述各阶段和断言中。
 
-- A provenance backfill script adds the three front matter keys `translated_at` /
-  `translation_provider` / `translation_model` to existing overlays: body text
-  and existing keys are untouched, `translated_at` is the file's last commit
-  time (falling back to the 7.26 fetch time when there is no history), `--check`
-  only reports by default and `--write` is required to persist. It is not in this
-  repository (`tools/translate/` no longer has the file), only in the locale
-  toolchain: `templates/locale-repo/tools/translate/backfill-provenance.mjs`.
+- 溯源信息回填脚本会为现有覆盖层添加三个 front matter 键：`translated_at` / `translation_provider` / `translation_model`：正文文本和现有键保持不变，`translated_at` 取该文件的最后一次提交时间（无历史记录时回退到 7.26 的抓取时间），`--check` 默认仅报告，需使用 `--write` 才会持久化。该脚本不在本仓库中（`tools/translate/` 中已无此文件），仅存在于本地化工具链中：`templates/locale-repo/tools/translate/backfill-provenance.mjs`。
 
-## Deliberate deviations from the official site
+## 与官方站点的有意差异 {#deliberate-deviations-from-the-official-site}
 
-These are the places where the mirror intentionally behaves differently from
-`manual.mikrotik.com`. They are written down because they look like bugs and the
-next person might "fix" them.
+以下位置是该镜像有意与 `manual.mikrotik.com` 表现不同之处。之所以记录下来，是因为它们看起来像 bug，下一个人可能会去“修复”它们。
 
-- **`/docs/` and `/zh-Hans/docs/` use a client-side redirect; the official site
-  returns 403.** The official docs use an index page with `slug: /` for
-  `/docs/`; after `90c8473a` deleted that page (merging its content into
-  `introduction.md`), the docs plugin only generates `/docs/<slug>` and no
-  longer has a route for `/docs/` itself. But automatic language switching sends
-  Chinese visitors to `/zh-Hans/docs/`, and the homepage redirect, old links and
-  search all point back to `/docs/`, so it cannot 404 here.
-  `src/pages/docs/index.tsx` therefore adds a `Redirect`: `/docs/` →
-  `/docs/introduction`, `/zh-Hans/docs/` → `/zh-Hans/docs/introduction` (the
-  language prefix is taken from the current path, not hardcoded `/zh-Hans`).
-  The official `/docs/` returns 403 while we return a redirect — an intentional
-  deviation.
+- **`/docs/` 和 `/zh-Hans/docs/` 使用客户端重定向；官方网站返回 403。** 官方文档为 `/docs/` 使用带 `slug: /` 的索引页；`90c8473a` 删除该页面（将其内容合并到 `introduction.md`）后，docs 插件仅生成 `/docs/<slug>`，不再为 `/docs/` 本身提供路由。但自动语言切换会将中文访客导向 `/zh-Hans/docs/`，且首页重定向、旧链接和搜索都会指向 `/docs/`，因此此处不能返回 404。`src/pages/docs/index.tsx` 因此添加了一个 `Redirect`：`/docs/` → `/docs/introduction`，`/zh-Hans/docs/` → `/zh-Hans/docs/introduction`（语言前缀取自当前路径，而非硬编码的 `/zh-Hans`）。官方 `/docs/` 返回 403，而本站返回重定向——这是有意偏离。

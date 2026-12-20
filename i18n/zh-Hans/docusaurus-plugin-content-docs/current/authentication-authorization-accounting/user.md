@@ -166,12 +166,12 @@ OpenSSH 格式的私钥（`BEGIN OPENSSH PRIVATE KEY`）不被接受。有关所
 路由器用户的远程 AAA 会通过 RADIUS 服务器对管理登录进行认证，并向其发送计费记录。请先配置 RADIUS 客户端：添加一个带有 `service=login` 的 [`/radius`](./radius.md) 条目，然后启用 [`/user/aaa`](/docs/cli-reference/user/aaa)。对于 RADIUS 服务器，任何装有 [用户管理器](./user-manager.md) 软件包的 RouterOS 均可使用：
 
 ```ros
-# on the RADIUS server
+# 在 RADIUS 服务器上
 /user-manager/set enabled=yes
 /user-manager/router/add name=main address=192.168.88.24 shared-secret=radiusSecret
 /user-manager/user/add name=john-remote password=JohnPass456
 
-# on the router the users log in to
+# 在用户登录的路由器上
 /radius/add service=login address=192.168.88.36 secret=radiusSecret
 /user/aaa/set use-radius=yes
 ```

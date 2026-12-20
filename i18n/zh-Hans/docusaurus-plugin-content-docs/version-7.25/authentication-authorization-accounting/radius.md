@@ -94,27 +94,27 @@ Flags: X - disabled
 ```ros
 On server:
 
-#CN should be RADIUS server IP
+#CN 应为 RADIUS 服务器 IP
 /certificate/add name=radsec_server common-name=10.155.114.91
 /certificate/sign radsec_server
 
-#CN should be RADIUS client IP
+#CN 应为 RADIUS 客户端 IP
 /certificate/add name=radsec_client1 common-name=10.155.114.92
 /certificate/sign radsec_client1
 /user-manager/set radsec-certificate=radsec_server
 
-#Export certificates on the server in order to apply them on client
+#在服务器上导出证书，以便在客户端上应用
 /certificate/export-certificate type=pkcs12 export-passphrase=verystrongpassword radsec_client1
 /certificate/export-certificate type=pkcs12 radsec_server
 
 On client:
 
-#Download both files and upload them to the client
+#下载这两个文件并将其上传到客户端
 /certificate/import file-name=cert_export_radsec_client1.p12 passphrase=verystrongpassword
 /certificate/import file-name=cert_export_radsec_server.p12
 /radius/set <radius_client_id_in_list> certificate=cert_export_radsec_client1.p12_0
 
-#After that when RADIUS client tries to connect to the server you should see on status fileld: status="TLS connected".
+#之后，当 RADIUS 客户端尝试连接到服务器时，应在状态字段中看到：status="TLS connected"。
 ```
 
 要查看 RADIUS Client 统计信息，请执行以下操作：

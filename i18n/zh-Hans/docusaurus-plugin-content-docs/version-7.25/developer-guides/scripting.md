@@ -77,8 +77,8 @@ RouterOS CLI 使用以下命令语法：
 - 如果 `#` 字符出现在字符串内部，则不会被视为注释。
 
 ```ros
-# this is a comment
-# continued comment in the next line
+# 这是一条注释
+# 下一行继续注释
 :global a; # comment describing variable
 
 :global myStr "part of the string # is not a comment"
@@ -110,9 +110,9 @@ RouterOS CLI 使用以下命令语法：
 ```ros
 {  
 	:local a true; :local b false;
-# whitespace is not required
+# 空白不是必需的
 	:put (a&&b);
-# whitespace is required  
+# 空白是必需的
 	:put (a and b);
 }
 
@@ -129,7 +129,7 @@ Example:
 #incorrect:
 :for i from = 1 to = 2 do = { :put $i }
 
-#correct syntax:
+#正确的语法：
 :for i from=1 to=2 do={ :put $i }
 :for i from= 1 to= 2 do={ :put $i }
 
@@ -404,9 +404,9 @@ RouterOS 脚本语言支持常见的算术运算符：
 ```ros
 :global myVar "world";
 
-# value can be added with concatenation operator
+# 可以使用连接运算符添加值
 :put ("Hello " . $myVar);
-# or without operator
+# 或不使用运算符
 :put "Hello $myVar";
 ```
 
@@ -454,7 +454,7 @@ add name=myLeaseScript policy=\
 除 RouterOS 内置变量外，每个变量在使用前都必须通过 `local` 或 `global` 关键字声明。使用未声明的变量会导致编译错误。例如：
 
 ```ros
-# following code will result in compilation error, because myVar is used without declaration
+# 以下代码将导致编译错误，因为 myVar 在未声明的情况下被使用
 :set myVar "my value";
 :put $myVar
 ```
@@ -470,18 +470,18 @@ add name=myLeaseScript policy=\
 变量名的有效字符是字母和数字。如果变量名包含字母或数字以外的任何字符（包括运算符），请用双引号（`""`）将其括起来。示例：
 
 ```ros
-#valid variable name
+#有效的变量名
 :local myVar;
-#invalid variable name
+#无效的变量名
 :local my-var;
-#valid because double quoted
+#有效，因为使用了双引号
 :global "my-var";
 ```
 
 如果变量在定义时未赋值，则[变量数据类型](#data-types)会设置为 ***nil***；否则，脚本引擎会自动确定数据类型。有时需要在不同数据类型之间进行转换，可使用[数据转换命令](#global-commands)完成。示例：
 
 ```ros
-#convert string to array
+#将字符串转换为数组
 :local myStr "1,2,3,4,5";
 :put [:typeof $myStr];
 :local myArr [:toarray $myStr];
@@ -492,16 +492,16 @@ add name=myLeaseScript policy=\
 
 ```ros
 :local myVar "hello"
-# following line will generate error, because variable myVAr is not defined
+# 以下行将产生错误，因为变量 myVAr 未定义
 :put $myVAr
-# correct code
+# 正确的代码
 :put $myVar
 ```
 
 不带值的 `set` 命令会取消变量定义：
 
 ```ros
-#remove variable from environment
+#从环境中删除变量
 :global myVar "myValue"
 :set myVar;
 ```
@@ -692,14 +692,14 @@ Example:
 - 不指定 arg 名称而直接传递值；此时，使用 arg “1”、“2” .. “n” 来引用该值。
 
 ```ros
-#define function and run it
+#定义函数并运行它
 :global myFunc do={:put "hello from function"}
 $myFunc
 
 output:
 hello from function
 
-#pass arguments to the function
+#向函数传递参数
 :global myFunc do={:put "arg a=$a"; :put "arg '1'=$1"}
 $myFunc a="this is arg a value" "this is arg1 value"
 
@@ -721,7 +721,7 @@ output:
 甚至可以从脚本环境中克隆现有脚本，并将其作为函数使用。
 
 ```ros
-#add script
+#添加脚本
 /system script add name=myScript source=":put \"Hello \$myVar !\""
 
 :global myFunc [:parse [/system script get myScript source]]

@@ -350,7 +350,7 @@ add chain=forward action=drop dst-address=100.64.0.0/10 \
 :local PortsPerAddress 200
 ####################################
 
-# All client chain jump
+# 所有客户端链跳转
 :local count ($ClientCount * $AddressesPerClient)
 :local last ($StartingAddress + $count - 1)
 /ip/firewall/nat/add chain=srcnat action=jump jump-target=clients \
@@ -359,7 +359,7 @@ add chain=forward action=drop dst-address=100.64.0.0/10 \
 :local currentPort $StartingPort
 
 :for c from=1 to=$ClientCount do={
-    # Specific client chain jumps
+    # 特定客户端链跳转
     :local first ($StartingAddress + ($AddressesPerClient * ($c - 1)))
     :local range $first
     :if ($AddressesPerClient > 1) do={
@@ -368,7 +368,7 @@ add chain=forward action=drop dst-address=100.64.0.0/10 \
     /ip/firewall/nat/add chain=clients action=jump \
         jump-target="client-$c" src-address=$range
 
-    # Translation rules
+    # 翻译规则
     :for a from=1 to=$AddressesPerClient do={
         :local addr ($first + $a - 1)
         :local lastPort ($currentPort + $PortsPerAddress - 1)

@@ -201,11 +201,11 @@ a) 使用静态值进行快速的 MQTT 发布测试：
 b) 为了将相关数据从 RouterOS 发布到 Thingsboard，您可以将下面显示的脚本用作参考。该脚本从 RouterOS 设备收集数据（型号名称、序列号、RouterOS 版本、当前 CPU、已用内存、空闲内存和运行时间），并以 JSON 格式将消息（数据）发布到代理：
 
 ```ros
-# Required packages: iot
+# 所需软件包：iot
 ################################ Configuration ################################  
-# Name of an existing MQTT broker that should be used for publishing  
+# 要用于发布的现有 MQTT broker 的名称
 :local broker "tb"
-# MQTT topic where the message should be published  
+# 应发布消息的 MQTT 主题
 :local topic "v1/devices/me/telemetry"
 #################################### System ###################################  
 :put ("[\*] Gathering system info...")  

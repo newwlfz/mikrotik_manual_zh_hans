@@ -100,23 +100,23 @@ WiFi 中的 CAPsMAN 与普通 WiFi 接口使用相同的菜单，也就是说，
 #### CAPsMAN
 
 ```ros
-#create a security profile
+#创建安全配置文件
 /interface/wifi/security
 add authentication-types=wpa3-psk name=sec1 passphrase=HaveAg00dDay
 
-#create configuration profiles to use for provisioning
+#创建用于预配的配置配置文件
 /interface/wifi/configuration
 add country=Latvia name=5ghz security=sec1 ssid=CAPsMAN_5
 add name=2ghz security=sec1 ssid=CAPsMAN2
 add country=Latvia name=5ghz_v security=sec1 ssid=CAPsMAN5_v
 
-#configure provisioning rules, configure band matching as needed
+#配置预配规则，根据需要配置频段匹配
 /interface/wifi/provisioning
 add action=create-dynamic-enabled master-configuration=5ghz slave-configurations=5ghz_v supported-bands=\
     5ghz-n
 add action=create-dynamic-enabled master-configuration=2ghz supported-bands=2ghz-n
 
-#enable CAPsMAN service
+#启用 CAPsMAN 服务
 /interface/wifi/capsman
 set ca-certificate=auto enabled=yes
 ```
@@ -124,10 +124,10 @@ set ca-certificate=auto enabled=yes
 #### CAP
 
 ```ros
-#enable CAP service, in this case CAPsMAN is on the same LAN, but you can also specify "caps-man-addresses=x.x.x.x" here
+#启用 CAP 服务，在本例中 CAPsMAN 位于同一 LAN，但也可以在此处指定“caps-man-addresses=x.x.x.x”
 /interface/wifi/cap/set enabled=yes
 
-#set configuration.manager= on the WiFi interface that should act as CAP
+#在应作为 CAP 的 WiFi 接口上设置 configuration.manager=
 /interface/wifi/set wifi1,wifi2 configuration.manager=capsman-or-local
 ```
 

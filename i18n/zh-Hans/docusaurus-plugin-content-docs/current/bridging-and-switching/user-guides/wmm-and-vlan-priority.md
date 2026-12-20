@@ -86,7 +86,7 @@ add bridge=bridge1 interface=wlan2 pvid=10
 /interface/bridge/vlan
 add bridge=bridge1 tagged=ether2 vlan-ids=10
 
-# translates WMM priority to VLAN priority 
+# 将 WMM 优先级转换为 VLAN 优先级
 /interface/bridge/filter
 add action=set-priority chain=forward new-priority=from-ingress out-interface=ether2
 ```
@@ -103,7 +103,7 @@ add name=bridge1
 add bridge=bridge1 interface=ether2
 add bridge=bridge1 interface=wlan2
 
- # translates WMM priority to VLAN priority 
+ # 将 WMM 优先级转换为 VLAN 优先级
 /interface/bridge/filter
 add action=set-priority chain=forward new-priority=from-ingress out-interface=ether2
 ```

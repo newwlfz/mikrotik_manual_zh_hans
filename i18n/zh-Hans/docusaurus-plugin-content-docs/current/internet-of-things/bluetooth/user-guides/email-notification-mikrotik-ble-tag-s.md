@@ -96,13 +96,13 @@ sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 你可以复制下面的脚本。将下面的脚本复制到“记事本”中，然后再复制到脚本的“**Source:**”字段中。
 
 ```ros
-## Input MAC address of the tag within ""
+## 在 "" 内输入标签的 MAC 地址
 :local addressRegex "2C:C8:1B:E2:15:29"
 
-#enter the subject for the email within the ""
+#在 "" 内输入电子邮件的主题
 :local emailsubject "RouterOS report!"
 
-#enter the email address wthin the ""
+#在 "" 中输入电子邮件地址
 :local emailaddress "YOUR_EMAIL@gmail.com"
 
 #Script:
@@ -129,7 +129,7 @@ sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 :local triggernameZ "impact_z"
 :local triggernameS "switch"
 
-## Find fresh Bluetooth advertisements
+## 查找新的蓝牙广播
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
     # First time this script has been run since booting, need to initialize
@@ -192,7 +192,7 @@ sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
     :set $btOldestAdvertisementTimestamp $lastAdvTimestamp
 }
 
-#Message structure:
+#消息结构：
 :local message "$messageF
 $messageT
 $messageX
@@ -227,7 +227,7 @@ $messageS
 也可以使用以下行更改电子邮件正文的结构：
 
 ```ros
-#Message structure:
+#消息结构：
 :local message "$messageF
 $messageT
 $messageX
@@ -259,22 +259,22 @@ $messageS
 #### Option (b)
 
 ```ros
-## Input MAC address of the tag within ""
+## 在 "" 内输入标签的 MAC 地址
 :local addressRegex "2C:C8:1B:E2:15:29"
 
-## POSIX regex for filtering Bluetooth advertisements based on their data. Same
-## usage as with 'addressRegex'.
+## 用于根据数据过滤蓝牙广播的 POSIX 正则表达式。用法与
+## 'addressRegex' 相同。
 :local advertisingDataRegex ""
 
-## Signal strength filter. E.g. -40 would only include Bluetooth advertisements
-## whose signal strength is stronger than -40dBm.
-## To disable this filter, set it to ""
+## 信号强度筛选器。例如，-40 仅包含信号强度
+## 强于 -40dBm 的蓝牙广播。
+## 要禁用此筛选器，请将其设置为 ""
 :local rssiThreshold ""
 
-#enter the subject for the email within the ""
+#在 "" 内输入电子邮件的主题
 :local emailsubject "RouterOS report!"
 
-#enter the email address wthin the ""
+#在 "" 中输入电子邮件地址
 :local emailaddress "YOUR_GMAIL@gmail.com"
 
 #Script:
@@ -301,7 +301,7 @@ $messageS
 :local triggernameZ "impact_z"
 :local triggernameS "switch"
 
-## Find fresh Bluetooth advertisements
+## 查找新的蓝牙广播
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
     # First time this script has been run since booting, need to initialize

@@ -533,12 +533,12 @@ WRED 要求相应的 Tx 队列使用共享缓冲区（**use-shared-buffers=yes**
 /interface/ethernet/switch/qos/profile
 add name=tcp-wred traffic-class=2 pcp=0 dscp=0
 
-# move TCP traffic to queue2
+# 将 TCP 流量移至 queue2
 /interface/ethernet/switch/rule
 add new-qos-profile=tcp-wred ports=ether1,ether2,ether3,ether4 protocol=tcp switch=switch1
 
-# set the same scheduling priority (weight) between queue1 and queue2
-# apply WRED only to queue2 - TCP traffic
+# 在 queue1 和 queue2 之间设置相同的调度优先级（权重）
+# 仅对 queue2（TCP 流量）应用 WRED
 /interface/ethernet/switch/qos/tx-manager/queue/
 set [find where traffic-class=1] weight=2 schedule=low-priority-group use-shared-buffers=yes wred=no
 set [find where traffic-class=2] weight=2 schedule=low-priority-group use-shared-buffers=yes wred=yes

@@ -48,11 +48,11 @@ add name=rdp regexp="rdpdr.*cliprdr.*rdpsnd"
 ```ros
 /ip/firewall/filter
 
-# add few known protocols to reduce mem usage
+# 添加几个已知协议以减少内存占用
 add action=accept chain=forward comment="" disabled=no port=80 protocol=tcp
 add action=accept chain=forward comment="" disabled=no port=443 protocol=tcp
 
-# add l7 matcher
+# 添加 l7 matcher
 add action=accept chain=forward comment="" disabled=no layer7-protocol=\
     rdp protocol=tcp
 ```

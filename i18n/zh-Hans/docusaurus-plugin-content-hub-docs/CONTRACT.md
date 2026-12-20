@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T04:52:19.223Z"
+translated_at: "2026-12-20T05:23:48.637Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -364,22 +364,11 @@ npm run verify                                  # see which assertion failed (do
 
 ### 7.2 漂移 2：结构（`sidebars-hardware.ts`） {#72-drift-2-structure-sidebars-hardwarets}
 
-- **Symptom**: `sidebars-hardware.ts FAIL` in `byte identity`;
-  `node tools/verify/hardware-fidelity.mjs` reports
-  `sidebar has 13 categories` failing (still 12), or
-  `npm run verify:anchor-fidelity` reports lost table anchors.
-- **Cause**: the hub's 13-category Quick Guides fix landed after the last
-  Simplified Chinese push, leaving that repository's `sidebars-hardware.ts` at
-  the old 12 categories (problem 2 in FANOUT.md §1).
-- **Fix**: re-publish the hub's `sidebars-hardware.ts`,
-  `hardware/quick-guides/`, `sidebars.ts`, `versions.json` and
-  `versioned_sidebars/` to every language repository (directories replaced
-  wholesale), remove old Quick Guide pages duplicated by the new slugs (g1
-  deleted 13 duplicate pages to avoid duplicate Docusaurus routes), then
-  dispatch all repositories to rebuild. Live sha (g1):
-  zh-Hans `b018e0c6592feb6b… → 74e43c7680ebb1fe…`.
+- **症状**：`sidebars-hardware.ts FAIL` 出现在 `byte identity` 中；`node tools/verify/hardware-fidelity.mjs` 报告 `sidebar has 13 categories` 失败（仍为 12），或 `npm run verify:anchor-fidelity` 报告表格锚点丢失。
+- **原因**：中心仓库的 13 个类别 Quick Guides 修复是在上一次简体中文推送之后才落地的，导致该仓库的 `sidebars-hardware.ts` 仍停留在旧的 12 个类别（FANOUT.md §1 中的问题 2）。
+- **修复**：将中心仓库的 `sidebars-hardware.ts`、`hardware/quick-guides/`、`sidebars.ts`、`versions.json` 和 `versioned_sidebars/` 重新发布到每个语言仓库（目录整体替换），删除因新 slug 而重复的旧 Quick Guide 页面（g1 删除了 13 个重复页面，以避免 Docusaurus 路由重复），然后调度所有仓库重新构建。实时 sha（g1）：zh-Hans `b018e0c6592feb6b… → 74e43c7680ebb1fe…`。
 
-### 7.3 Drift 3: build artifacts (build meta)
+### 7.3 漂移 3：构建产物（构建元数据） {#73-drift-3-build-artifacts-build-meta}
 
 - **Symptom**: `build meta` section `FAIL` in `fanout-check`, e.g.
   `expected=["en","zh-Hans","zh-Hant"] actual=["en","zh-Hans"]`, with the
@@ -394,27 +383,18 @@ npm run verify                                  # see which assertion failed (do
   `identity=0 presence=0 buildMeta=2 rebuild=2`, with FAIL on `en` and `zh-Hans`
   and PASS on `zh-Hant`.
 
-### 7.4 Other known gaps (report honestly, do not disguise them as done)
+### 7.4 其他已知缺口（如实报告，不要将其伪装为已完成） {#74-other-known-gaps-report-honestly-do-not-disguise-them-as-done}
 
-- `fanout-check` is in the hub's local `npm run verify` but in **no** CI
-  workflow; Actions does not fail on fan-out drift yet. This is the remaining
-  part of problem (1) and is outside the documentation/script edit scope.
-- `hub-docs` is missing in both language checkouts (`identity=2 presence=2`),
-  i.e. awaiting the next publish; do not change the assertion to make it pass.
-- `tools/verify/checkpoint.mjs` and the `17 */2 * * *` schedules are present in
-  all three checkouts; keep the toolchain aligned with
-  `npm run check:tools-template` (unexpected diffs must be 0).
-- the `pdf-notice` assertion currently needs a direct
-  `node tools/verify/pdf-notice.mjs --check` and is not wired into
-  `pipeline/verify.mjs`; until it is, do not claim it is part of the overall
-  gate.
+- `fanout-check` 位于 hub 本地的 `npm run verify` 中，但**没有**出现在任何 CI 工作流中；Actions 目前尚不会因 fan-out 漂移而失败。这是问题（1）的剩余部分，不属于文档/脚本编辑范围。
+- 两个语言检出副本中都缺少 `hub-docs`（`identity=2 presence=2`），即等待下一次发布；不要修改断言使其通过。
+- `tools/verify/checkpoint.mjs` 和 `17 */2 * * *` 调度存在于全部三个检出副本中；保持工具链与 `npm run check:tools-template` 一致（非预期差异必须为 0）。
+- `pdf-notice` 断言目前需要直接运行 `node tools/verify/pdf-notice.mjs --check`，且尚未接入 `pipeline/verify.mjs`；在接入之前，不要声称它属于整体门禁的一部分。
 
 ---
 
-## Appendix: today's read-only verification record
+## 附录：今日只读验证记录 {#appendix-todays-read-only-verification-record}
 
-Evidence files (written only into the permitted log directory):
-`work/fix-fanout-docs/` (under the working root, a sibling of the hub checkout):
+证据文件（仅写入允许的日志目录）：`work/fix-fanout-docs/`（位于工作根目录下，与 hub 检出副本同级）：
 
 - `04-real-check-after-fix.txt` / `.json`: `node tools/content/fanout-check.mjs
   --check` (exit 1): `identity=2 presence=2 buildMeta=0 rebuild=2`; only the
@@ -425,5 +405,4 @@ Evidence files (written only into the permitted log directory):
   drift (`baseUrl`, `available`) → `FAIL identity=1` (exit 1); the threshold
   for key fields is unchanged.
 
-This document changed no source file / configuration / assertion, never read
-`.env.local`, and executed no git commit/push.
+本文档未更改任何源文件、配置或断言，从未读取 `.env.local`，也未执行 git commit/push。

@@ -319,7 +319,7 @@ add action=drop chain=prerouting comment="defconf: drop the rest"
 
 ```ros
 /ipv6/firewall/raw
-# Be aware that different operating systems originate packets with different default TTL values
+# 请注意，不同的操作系统发出的数据包具有不同的默认 TTL 值
 add action=drop chain=icmp6 comment="defconf: rfc4890 drop ll if hop-limit!=255" dst-address=fe80::/10 hop-limit=not-equal:255 protocol=icmpv6
 add action=accept chain=icmp6 comment="defconf: dst unreachable" icmp-options=1:0-255 protocol=icmpv6
 add action=accept chain=icmp6 comment="defconf: packet too big" icmp-options=2:0-255 protocol=icmpv6

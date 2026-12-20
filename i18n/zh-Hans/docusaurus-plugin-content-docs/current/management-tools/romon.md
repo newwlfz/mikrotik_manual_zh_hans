@@ -89,11 +89,11 @@ RoMON 密钥通过对消息内容进行 MD5 哈希来验证消息、检查其完
 这一行为使得在不分割网络的情况下进行滚动更改成为可能——而且即使你正通过 RoMON 本身连接，密钥轮换也能正常工作：
 
 ```ros
-# 1. every router still sends unhashed, but also accepts "mysecret"
+# 1. 每个路由器仍以未哈希方式发送，但也接受 "mysecret"
 /tool/romon/set secrets=("","mysecret")
-# 2. every router sends hashed with "mysecret", but still accepts unhashed
+# 2. 每个路由器使用 "mysecret" 进行哈希发送，但仍接受未哈希的值
 /tool/romon/set secrets=("mysecret","")
-# 3. every router sends and only accepts "mysecret"
+# 3. 每个路由器以 "mysecret" 发送并仅接受 "mysecret"
 /tool/romon/set secrets="mysecret"
 ```
 

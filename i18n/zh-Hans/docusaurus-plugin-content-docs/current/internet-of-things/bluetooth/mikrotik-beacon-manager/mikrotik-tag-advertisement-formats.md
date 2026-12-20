@@ -169,18 +169,18 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
 在“**System>Scripts**”选项卡下添加新脚本，并在该处导入脚本（用于未加密载荷）。
 
 ```ros
-# POSIX regex for filtering advertisement Bluetooth addresses. E.g. "^BC:33:AC"
-# would only include addresses which start with those 3 octets.
-# To disable this filter, set it to ""
+# 用于过滤广播蓝牙地址的 POSIX 正则表达式。例如 "^BC:33:AC"
+# 将仅包含以这 3 个八位组开头的地址。
+# 要禁用此筛选器，请将其设置为 ""
 :local addressRegex "2C:C8:1B:4B:BB:0A"
 
-# POSIX regex for filtering Bluetooth advertisements based on their data. Same
-# usage as with 'addressRegex'.
+# 用于根据数据过滤蓝牙广播的 POSIX 正则表达式。用法与
+# 'addressRegex' 相同。
 :local advertisingDataRegex ""
 
-# Signal strength filter. E.g. -40 would only include Bluetooth advertisements
-# whose signal strength is stronger than -40dBm.
-# To disable this filter, set it to ""
+# 信号强度筛选器。例如，-40 仅包含信号强度
+# 强于 -40dBm 的蓝牙广播。
+# 要禁用此筛选器，请将其设置为 ""
 :local rssiThreshold ""
 
 ################################## Bluetooth ##################################
@@ -228,7 +228,7 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
     :if ([:len $str] = 0) do={ :return "" }
     :return [:pick $str 1 [:len $str]]
 }
-# Find fresh Bluetooth advertisements
+# 查找新的蓝牙广播
 :global btOldestAdvertisementTimestamp
 :if ([:typeof $btOldestAdvertisementTimestamp] = "nothing") do={
     # First time this script has been run since booting, need to initialize
@@ -246,7 +246,7 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
 :local lastAdvTimestamp 0
 :local advJson ""
 :local advSeparator ""
-# Remove semicolons from MAC/Bluetooth addresses
+# 从 MAC/蓝牙地址中删除分号
 :local minimizeMac do={
     :local minimized
     :local lastIdx ([:len $address] - 1)

@@ -91,10 +91,10 @@ Columns: NAME, PORT, CERTIFICATE, VRF
 当网关被显式设置为在另一个 VRF 中解析时，VRF 之间可能发生流量泄漏，例如：
 
 ```ros
-# add route in the myVrf, but resolve the gateway in the main table
+# 在 myVrf 中添加路由，但在 main 表中解析网关
 /ip/route/add dst-address=192.168.1.0/24 gateway=172.16.1.1@main routing-table=myVrf
 
-# add route in the main table, but resolve the gateway in the myVrf
+# 在 main 表中添加路由，但在 myVrf 中解析网关
 /ip/route/add dst-address=192.168.1.0/24 gateway=172.16.1.1@myVrf
 ```
 
@@ -173,17 +173,17 @@ add address=192.168.2.1/24 interface=ether2
 /ip/route
 add gateway=172.16.1.1
 
-# add VRF configuration
+# 添加 VRF 配置
 /ip/vrf
 add name=cust_a interface=ether1 place-before 0
 add name=cust_b interface=ether2 place-before 0
 
-# add vrf routes
+# 添加 vrf 路由
 /ip/route
 add gateway=172.16.1.1@main routing-table=cust_a
 add gateway=172.16.1.1@main routing-table=cust_b
 
-# masquerade local source
+# 对本机源地址进行伪装
 /ip/firewall/nat/add chain=srcnat out-interface=public action=masquerade
 ```
 
@@ -191,14 +191,14 @@ add gateway=172.16.1.1@main routing-table=cust_b
 这可以通过标记源自 VRF 客户的新连接，并根据“public”接口上入站数据包的路由标记来引导流量来解决。
 
 ```ros
-# mark new customer connections
+# 标记新客户端的连接
 /ip/firewall/mangle
 add action=mark-connection chain=prerouting connection-state=new new-connection-mark=\
     cust_a_conn src-address=192.168.1.0/24 passthrough=no
 add action=mark-connection chain=prerouting connection-state=new new-connection-mark=\
     cust_b_conn src-address=192.168.2.0/24 passthrough=no
 
-# mark routing
+# 标记路由
 /ip/firewall/mangle
 add action=mark-routing chain=prerouting connection-mark=cust_a_conn \
     in-interface=public new-routing-mark=cust_a
@@ -215,16 +215,16 @@ add action=mark-routing chain=prerouting connection-mark=cust_b_conn \
 第一种方式是在添加路由时，在网关字段中显式指定路由表。只有在将路由和网关从“main”路由表泄漏到其他路由表（VRF）时，才可以这样做。示例：
 
 ```ros
-# add route to 5.5.5.0/24 in 'vrf1' routing table with gateway in the main routing table
+# 在“vrf1”路由表中添加去往 5.5.5.0/24 的路由，网关位于主路由表中
 add dst-address=5.5.5.0/24 gateway=10.3.0.1@main routing-table=vrf1
 ```
 
 第二种方式是在网关字段中显式指定接口。指定的接口可以属于某个 VRF 实例。示例：
 
 ```ros
-# add route to 5.5.5.0/24 in the main routing table with gateway at 'ether2' VRF interface
+# 在主路由表中添加去往 5.5.5.0/24 的路由，网关为“ether2”VRF 接口
 add dst-address=5.5.5.0/24 gateway=10.3.0.1%ether2 routing-table=main
-# add route to 5.5.5.0/24 in the main routing table with 'ptp-link-1' VRF interface as gateway
+# 在主路由表中添加去往 5.5.5.0/24 的路由，以“ptp-link-1”VRF 接口作为网关
 add dst-address=5.5.5.0/24 gateway=ptp-link-1 routing-table=main
 ```
 
@@ -258,7 +258,7 @@ ip (*.2)"]
 add address=10.11.0.1/24 interface=sfp-sfpplus1
 add address=10.12.0.1/24 interface=sfp-sfpplus2
 
-# add VRF configuration
+# 添加 VRF 配置
 /ip/vrf
 add name=vrfTest1 interface=sfp-sfpplus1 place-before 0
 add name=vrfTest2 interface=sfp-sfpplus2 place-before 0
@@ -268,7 +268,7 @@ add name=vrfTest2 interface=sfp-sfpplus2 place-before 0
 将网关设置为“interface@vrf”，即可在特定 VRF 上访问对应的直连网络。
 
 ```ros
-# add vrf routes
+# 添加 vrf 路由
 /ip/route
 add dst-address=10.11.0.0/24 gateway="sfp-sfpplus1@vrfTest1" routing-table=vrfTest2
 add dst-address=10.12.0.0/24 gateway="sfp-sfpplus2@vrfTest2" routing-table=vrfTest1
@@ -323,7 +323,7 @@ c - connect, s - static, r - rip, b - bgp, o - ospf, i - is-is, d - dhcp, v - vp
 使用“interface@vrf”网关的方法仅在路由器转发数据包时有效。要访问本地 VRF 地址，需要路由到 VRF 接口。
 
 ```ros
-# add vrf routes
+# 添加 vrf 路由
 /ip/route
 add dst-address=10.11.0.0/24 gateway=vrfTest1@vrfTest1 routing-table=vrfTest2
 add dst-address=10.12.0.0/24 gateway=vrfTest2@vrfTest2 routing-table=vrfTest1
@@ -348,7 +348,7 @@ add dst-address=10.12.0.0/24 gateway=vrfTest2@vrfTest2 routing-table=vrfTest1
 add address=10.11.0.1/24 interface=sfp-sfpplus1
 add address=10.12.0.1/24 interface=sfp-sfpplus2
 
-# add VRF configuration
+# 添加 VRF 配置
 /ip/vrf
 add name=vrfTest1 interface=sfp-sfpplus1 place-before 0
 add name=vrfTest2 interface=sfp-sfpplus2 place-before 0
@@ -505,7 +505,7 @@ Columns: DST-ADDRESS, GATEWAY, DISTANCE
 
 ```ros
 /ip/address/add address=10.1.1.1/24 interface=ether1
-# use static routing
+# 使用静态路由
 /ip/route/add dst-address=10.3.3.0/24 gateway=10.1.1.2
 ```
 
@@ -539,7 +539,7 @@ add vrf=cust-one \
 /routing/bgp/connection
 add template=default remote.address=10.5.5.3 address-families=vpnv4 local.address=10.5.5.2
 
-# add route to the remote BGP peer's loopback address
+# 添加去往远程 BGP 对等体环回地址的路由
 /ip/route/add dst-address=10.5.5.3/32 gateway=10.2.2.3
 ```
 
@@ -730,7 +730,7 @@ round-trip min/avg/max = 13/14.5/18 ms
 **PE1 Router**
 
 ```ros
-# replace the old BGP VPN with this:
+# 将旧的 BGP VPN 替换为以下内容：
 /routing/bgp/vpn
 add vrf=cust-one \
   export.redistribute=connected \
@@ -800,7 +800,7 @@ add vrf=cust-two \
 /routing/bgp/connection
 add template=default remote.address=10.5.5.2 address-families=vpnv4 local.address=10.5.5.3
 
-# add route to the remote BGP peer's loopback address
+# 添加去往远程 BGP 对等体环回地址的路由
 /ip/route/add dst-address=10.5.5.2/32 gateway=10.2.2.2
 
 ```

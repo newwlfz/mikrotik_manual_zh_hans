@@ -63,11 +63,11 @@ translation_source: "llm"
 有关网络配置用法的示例，请参阅以下内容：
 
 ```ros
-# Creating a network preset with SSID, security and datapath settings, which gets applied to all available interfaces
+# 创建包含 SSID、安全性和数据路径设置的网络预设，该预设将应用到所有可用接口
 /interface/wifi/network
 add ssid=MikroTik mode=ap security.authentication-types=wpa2-psk,wpa3-psk security.passphrase="strong_password" datapath.bridge=bridge1 disabled=no
 
-# Create a network radio preset, which gets applied to the whole radio.
+# 创建网络射频预设，该预设将应用到整个射频。
 /interface/wifi/network/radio
 add configuration.country=Latvia
 ```
@@ -172,21 +172,21 @@ WiFi 的新增功能之一是配置方案。你可以根据需要创建各种预
 有关配置方案用法的示例，请参阅以下内容（双频家用 AP 示例）：
 
 ```ros
-# Creating a security profile, which will be common for both interfaces
+# 创建安全配置文件，该配置文件将通用于两个接口
 /interface/wifi/security
 add name=common-auth authentication-types=wpa2-psk,wpa3-psk passphrase="diceware makes good passwords" wps=disable
-# Creating a common configuration profile and linking the security profile to it
+# 创建通用配置配置文件并将安全配置文件关联到该配置文件
 /interface/wifi/configuration
 add name=common-conf ssid=MikroTik country=Latvia security=common-auth
-# Creating separate channel configurations for each band
+# 为每个频段创建单独的信道配置
 /interface/wifi/channel
 add name=ch-2ghz frequency=2412,2432,2472 width=20mhz
 add name=ch-5ghz frequency=5180,5260,5500 width=20/40/80mhz
-# Assigning to each interface the common profile as well as band-specific channel profile, in case of "no supported channels" message on interfaces, make sure that correct (channel) configuration is applied to each.
+# 为每个接口分配通用配置文件以及特定频段的信道配置文件；如果接口上出现“no supported channels”消息，请确保每个接口都应用了正确的（信道）配置。
 set wifi1 channel=ch-5ghz configuration=common-conf disabled=no
 set wifi2 channel=ch-2ghz configuration=common-conf disabled=no
 
-#"print detail" will show all values that the interface will use, including inherited ones
+#“print detail”会显示接口将使用的所有值，包括继承的值
 [admin@c52i] > /interface/wifi/print detail 
 Flags: M - master; D - dynamic; B - bound; X - disabled, I - inactive, R - running 
  0 M B  default-name="wifi1" name="wifi1" l2mtu=1560 mac-address=18:FD:74:AF:F4:28 arp-timeout=auto radio-mac=18:FD:74:AF:F4:28 configuration=common-conf 
@@ -200,7 +200,7 @@ Flags: M - master; D - dynamic; B - bound; X - disabled, I - inactive, R - runni
         security.authentication-types=wpa2-psk,wpa3-psk .passphrase="diceware makes good passwords" .wps=disable 
         channel=ch-2ghz 
         channel.frequency=2412,2432,2472 .width=20mhz 
-#using "print detail config" will show only the values that were directly configured on the interface
+#使用“print detail config”只会显示直接在接口上配置的值
 [admin@c52i] > /interface/wifi/print detail config  
 Flags: M - master; D - dynamic; B - bound; X - disabled, I - inactive, R - running 
  0 M B  default-name="wifi1" name="wifi1" l2mtu=1560 mac-address=18:FD:74:AF:F4:28 arp-timeout=auto radio-mac=18:FD:74:AF:F4:28 configuration=common-conf 

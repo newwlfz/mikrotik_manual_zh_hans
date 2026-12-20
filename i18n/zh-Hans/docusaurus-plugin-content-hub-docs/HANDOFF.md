@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T04:52:19.223Z"
+translated_at: "2026-12-20T05:23:48.637Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -157,60 +157,19 @@ translation_source: "llm"
 | `npm run verify:llms` | `missing=0`，`outsideBase=0` | 6 份 `llms.txt`（两个语言区域 ×（当前 + 7.25 + 7.24）），8,668 个站内链接全部指向现有产物，0 个越界 |
 | `npm run verify:deploy` | 五个步骤全部通过 | 先执行 slim，再执行上述四项断言；没有精简后的产物时，本地使用这一个命令；`pages.yml` 在 `build:slim` 后运行同样的四项检查 |
 
-`browser-check` (`npm run verify:ui`) needs `build/` and a local Chrome
-(`../vendor/browsers/chrome-linux64/chrome`); CI does not run it — locally use
-`node tools/pipeline/verify.mjs --browser`.
+`browser-check`（`npm run verify:ui`）需要 `build/` 和本地 Chrome（`../vendor/browsers/chrome-linux64/chrome`）；CI 不会运行它——本地使用 `node tools/pipeline/verify.mjs --browser`。
 
-## 7. Known issues / unfinished items
+## 7. 已知问题 / 未完成事项 {#7-known-issues--unfinished-items}
 
-1. **Pages 1 GB interpretation not verified**: after slim, `build/` is
-   1,110,747,914 bytes (1.11 GB / ≈1.03 GiB, 47,901 files, `du -sh` shows 1.2G),
-   which literally exceeds GitHub Pages' stated "1 GB published site" limit
-   (both GB and GiB readings). But how Pages actually measures it (compressed?,
-   counting assets twice?, HTML only?) has not been tested, so this is a risk
-   note, not a conclusion.
-2. **`cmr_wifi_network.webp` is a commented-out placeholder**: in
-   `docs/management-tools/cmr.md` and the corresponding overlay it is wrapped in
-   `{/* … */}`; the upstream snapshot
-   `upstream/7.26/docs/management-tools/cmr.md` has the same comment and no real
-   file. The mirror keeps the comment as-is — do not "fix" it.
-3. **Upstream's own defects, not fixed locally**: 4 dead links
-   (`docs/cli-reference/cmr/client.md` → `/docs/cli-reference/cmr/pair`,
-   `cmr/device.md` → `/docs/cli-reference/upgrade`,
-   `wired-connections/ethernet.md` → `…/arp`, etc.) and 31 missing upstream
-   anchors (`#notes`, `#advertise_`, `#mlag-id`…), treated as tolerated with exit
-   0 (`verify:links`'s `upstreamDead=4`, `verify:anchors`'s `upstreamMissing=31`).
-   `reports/upstream-issues.md` records content-type upstream defects (its §10 is
-   the `cmr_wifi_network.webp` 404), not those two counter groups.
-4. **`STRICT_LINKS` only takes effect in the Docusaurus config**: there is no
-   reader under `tools/` (`grep -rn STRICT_LINKS tools/` is empty), but
-   `docusaurus.config.ts:132/138/141` connects it to `onBrokenLinks` /
-   `onBrokenMarkdownLinks` / `onBrokenMarkdownImages` (`warn` → `throw` when
-   `true`). The claim in `README.md` / `ARCHITECTURE.md` that
-   "`STRICT_LINKS=true npm run build` passes" was not re-run this round and is
-   treated as unverified.
-5. **`address-images` is wired into stages/CI** (see §4): in
-   `tools/sync/lib/update.mjs` after `prune-orphans` and before `sidebars`; the
-   `POST` section of `tools/pipeline/translate-stages.mjs` in the locale
-   repository after `sync-pdfs`; and `.github/workflows/sync.yml` after the
-   `prune-orphans` step. For a manual extra run use
-   `node tools/sync/address-images.mjs --write`.
-6. **2932 page-relative image references do not resolve**: 2929 are in
-   `upstream/` snapshots (materialisation inputs, not part of the static/img
-   decision), 2 are the `cmr` commented-out placeholders (one in `docs/`, one in
-   `i18n/`), and 1 is a device-side relative path in
-   `static/assets/295239801_index2.html` (that file is only in `verify:base-url`'s
-   whitelist and unrelated to `static/img`). `verify:orphan-assets` only reports
-   them.
-8. **Historical reports in `reports/`**: completed one-off reports are in
-   `reports/archive/` (archiving criteria in `reports/archive/README.md`); most
-   top-level files are script output paths that get rewritten — do not read them
-   as historical snapshots. The bodies of `reports/SESSION-PROMPT.md` (marked as
-   superseded by this document) and `reports/NEXT-SESSION.md` (marked
-   "outdated") are old forensic material, not a description of the current
-   state.
+1. **Pages 1 GB 的解释尚未验证**：精简后 `build/` 为 1,110,747,914 字节（1.11 GB / ≈1.03 GiB，47,901 个文件，`du -sh` 显示 1.2G），按 GB 和 GiB 两种读法都字面上超出了 GitHub Pages 声明的“1 GB 已发布站点”上限。但 Pages 实际如何度量（是否压缩？资源是否重复计数？是否只计 HTML？）尚未测试，因此这是风险提示，不是结论。
+2. **`cmr_wifi_network.webp` 是被注释掉的占位符**：在 `docs/management-tools/cmr.md` 及对应 overlayer 中，它被 `{/* … */}` 包裹；上游快照 `upstream/7.26/docs/management-tools/cmr.md` 中的注释相同，且没有真实文件。镜像按原样保留该注释——不要“修复”它。
+3. **上游自身缺陷，未在本地修复**：4 个失效链接（`docs/cli-reference/cmr/client.md` → `/docs/cli-reference/cmr/pair`，`cmr/device.md` → `/docs/cli-reference/upgrade`，`wired-connections/ethernet.md` → `…/arp` 等）以及 31 个缺失的上游锚点（`#notes`、`#advertise_`、`#mlag-id`…），按容忍处理，退出码为 0（`verify:links` 的 `upstreamDead=4`，`verify:anchors` 的 `upstreamMissing=31`）。`reports/upstream-issues.md` 记录的是内容类上游缺陷（其 §10 即 `cmr_wifi_network.webp` 的 404），而不是上述两组计数。
+4. **`STRICT_LINKS` 只在 Docusaurus 配置中生效**：`tools/` 下没有读取它的代码（`grep -rn STRICT_LINKS tools/` 为空），但 `docusaurus.config.ts:132/138/141` 将其接入 `onBrokenLinks` / `onBrokenMarkdownLinks` / `onBrokenMarkdownImages`（为 `true` 时 `warn` → `throw`）。`README.md` / `ARCHITECTURE.md` 中“`STRICT_LINKS=true npm run build` 可通过”的说法本轮未重新运行，视为未验证。
+5. **`address-images` 已接入 stages/CI**（见 §4）：在 `tools/sync/lib/update.mjs` 中位于 `prune-orphans` 之后、`sidebars` 之前；在本地化仓库的 `tools/pipeline/translate-stages.mjs` 的 `POST` 段中位于 `sync-pdfs` 之后；在 `.github/workflows/sync.yml` 中位于 `prune-orphans` 步骤之后。如需手动额外运行，请使用 `node tools/sync/address-images.mjs --write`。
+6. **2932 个相对于页面的图片引用无法解析**：其中 2929 个位于 `upstream/` 快照中（属物化输入，不属于 `static/img` 决策范围），2 个是 `cmr` 被注释掉的占位符（一个在 `docs/`，一个在 `i18n/`），1 个是 `static/assets/295239801_index2.html` 中的设备端相对路径（该文件仅出现在 `verify:base-url` 的白名单中，与 `static/img` 无关）。`verify:orphan-assets` 仅报告这些引用。
+8. **`reports/` 中的历史报告**：已完成的一次性报告位于 `reports/archive/`（归档标准见 `reports/archive/README.md`）；顶层文件多为会被重写的脚本输出路径——不要将其当作历史快照阅读。`reports/SESSION-PROMPT.md`（已被本文档取代）和 `reports/NEXT-SESSION.md`（标记为“outdated”）的正文属于旧取证材料，不是对当前状态的描述。
 
-## 8. Environment pitfalls
+## 8. 环境陷阱 {#8-environment-pitfalls}
 
 - **Heap**: this machine has 15 GiB RAM / 4 cores / **no swap**.
   `npm run build` has `--max-old-space-size=10240` injected by
@@ -240,7 +199,7 @@ translation_source: "llm"
 - **`node_modules` is about 9.4 GB after `npm ci`**: check here first when disk
   space is tight.
 
-## 9. Common commands (one per line)
+## 9. 常用命令（每行一个） {#9-common-commands-one-per-line}
 
 ```bash
 npm ci                                                  # dependencies (~9.4 GB)
@@ -272,16 +231,11 @@ npm run version:sidebars:all                            # rebuild all sidebars
 node tools/sync/sync-pdfs.mjs --apply                   # rewrite overlay PDF links and cache attachments
 ```
 
-## 10. Related documents
+## 10. 相关文档 {#10-related-documents}
 
-- `guides/PIPELINE.md` — the pipeline contract (entry points, stage list, locales,
-  data contract, deliberate deviations from the official site; the `translate`
-  entry point has moved to the locale repositories); read this first.
-- `guides/CI.md` — the workflows, deploy gate, and the two steps for enabling
-  automatic updates.
-- `ARCHITECTURE.md` — site structure, plugin routes, build and artifacts.
-- `TRANSLATION.md` — translation phases, rule ledger, and which layer a fix
-  belongs to.
-- `tools/README.md` — directory-level notes and the "acceptance baseline".
-- `reports/` — historical evidence; `reports/SESSION-PROMPT.md` has been
-  superseded by this document.
+- `guides/PIPELINE.md` — 流水线契约（入口点、阶段列表、语言区域、数据契约、与官方网站的有意偏差；`translate` 入口点已移至语言区域仓库）；请先阅读本文档。
+- `guides/CI.md` — 工作流、部署门禁和启用自动更新的两个步骤。
+- `ARCHITECTURE.md` — 站点结构、插件路由、构建和产物。
+- `TRANSLATION.md` — 翻译阶段、规则清单，以及修复应归属的层。
+- `tools/README.md` — 目录级说明和“验收基线”。
+- `reports/` — 历史证据；`reports/SESSION-PROMPT.md` 已被本文档取代。

@@ -58,7 +58,7 @@ SMIPS 设备不支持 SMB。
 - 启用 SMB 服务：
 
 ```ros
-#this step is optional, as the default is "enabled=auto"
+#此步骤可选，因为默认值为 "enabled=auto"
 /ip/smb/set enabled=yes
 ```
 
