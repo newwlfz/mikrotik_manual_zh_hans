@@ -1,17 +1,17 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T11:46:50.793Z",
- "finished_at": "2026-12-20T11:49:25.977Z",
+ "started_at": "2026-12-20T12:04:08.750Z",
+ "finished_at": "2026-12-20T12:07:53.734Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 0,
- "translated_blocks": 0,
+ "translated": 7,
+ "translated_blocks": 7,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
+ "llm_translated": 7,
  "tm_reused": 0,
  "pages": 6,
  "block_errors": [],
@@ -137,83 +137,21 @@
   ]
  },
  "pending": {
-  "blocks": 7,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 6,
-  "units": 7,
-  "bySection": {
-   "docs": {
-    "blocks": 2,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "hub-docs": {
-    "blocks": 5,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "ARCHITECTURE-MULTISITE.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "CI.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "CONTRACT.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "PIPELINE.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "pending_comments": 0,
  "tokens": {
-  "prompt": 0,
-  "completion": 0,
-  "calls": 0
+  "prompt": 7634,
+  "completion": 6486,
+  "calls": 6
  },
  "model": "deepseek-v4.1-flash",
  "error": null

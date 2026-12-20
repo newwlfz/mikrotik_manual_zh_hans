@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T10:29:10.300Z"
+translated_at: "2026-12-20T12:04:07.039Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -10,20 +10,7 @@ translation_source: "llm"
 
 所有镜像内容均由流水线生成；任何修复都必须落在流水线中，而不是单个文件里。`docs/`、`versioned_docs/`、`i18n/`、`sidebars.ts` 和 `versioned_sidebars/` 都是输出产物。
 
-**The three additional sections are pipeline outputs too**: `hardware/`, `blog/`
-and `changelog/` are no longer treated as HEAD source data. The old 31-stage
-pipeline had no stage fetching these three sections, so they stayed at a stale
-snapshot for a long time. Now, after `fetch-upstream`, there are three stages —
-`fetch-hardware` / `fetch-blog` / `fetch-changelog` (run in bump/refresh/cold-start
-modes) — that fetch respectively from the Hardware Guides section of the official
-`llms.txt` (256 direct `.md` links + `/hardware/` HTML categories), the Recent
-posts of the rendered `/blog/` page, and the slugs discovered from `/changelog/`
-and paginated HTML. They write `data/manifests/{hardware,blog,changelog}.json`
-(`generated_at`, `source_url`/`sha256`/`bytes` per item) and a `source` plus a
-run-level `captured_at` into every md file. When data is missing, **re-run those
-three stages** rather than restoring a stale HEAD snapshot with `git checkout --
-hardware blog changelog`. After `materialize`, `backfill-captured-at-<version>`
-(7.26/7.25/7.24) backfills `captured_at` in the docs tree.
+**这三个附加部分同样属于流水线产物**：`hardware/`、`blog/` 和 `changelog/` 不再被视为 HEAD 源数据。旧的 31 阶段流水线中没有任何阶段负责抓取这三个部分，因此它们长期停留在过期的快照上。现在，在 `fetch-upstream` 之后新增了三个阶段——`fetch-hardware` / `fetch-blog` / `fetch-changelog`（以 bump/refresh/cold-start 模式运行）——分别从官方 `llms.txt` 的 Hardware Guides 部分（256 个直接 `.md` 链接 + `/hardware/` HTML 分类）、渲染后的 `/blog/` 页面的 Recent posts，以及从 `/changelog/` 和分页 HTML 中发现的 slug 抓取数据。它们会写入 `data/manifests/{hardware,blog,changelog}.json`（每个条目包含 `generated_at`、`source_url`/`sha256`/`bytes`），并在每个 md 文件中写入 `source` 和运行级的 `captured_at`。当数据缺失时，**请重新运行这三个阶段**，而不要用 `git checkout -- hardware blog changelog` 恢复过期的 HEAD 快照。在 `materialize` 之后，`backfill-captured-at-<version>`（7.26/7.25/7.24）会回填文档树中的 `captured_at`。
 
 **仍属于 HEAD 源数据**：`static/img/`、`static/assets/`，与 `versions.json` / `sidebars.ts` 一样必须保留；如果被误删，用 `git checkout -- static/img static/assets` 从 HEAD 恢复（不要从演练目录或归档目录复制）。`npm run verify:build-inputs` 会在构建前以失败关闭的方式校验：对上述三个栏目，逐个 slug 核对与新清单的对齐情况，要求每个 md 文件的 `source` + `captured_at` 都等于本次运行的 `generated_at`，并要求最新的 changelog slug 不早于官方索引（当前为 `2026-11-17`）；`static/img/` ≥1700 和 `static/assets/` ≥60 个文件仍作为下限进行校验（`tools/build/index.mjs` 在启动时调用同一校验关口）。这两个 `static/` 子树存放图片和可下载附件：一旦被清空，产物中的 `/img/` 和 `/assets/` 引用将全面 404，`asset-refs` / `orphan-assets` / `base-url-refs` / `llms-links` 也会相继失败。
 

@@ -8,7 +8,7 @@ tags:
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/vrf
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T10:29:10.300Z"
+translated_at: "2026-12-20T12:04:07.039Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -198,10 +198,7 @@ Flags: I - INVALID
      chain=input action=accept in-interface=ether3
 ```
 
-Interface lists match the member port: a rule with `in-interface-list=LAN` matches the traffic of a VRF port that
-is a member of `LAN`. On a router with the default configuration, `LAN` lists the `bridge`. A port that you remove from
-the bridge and add to a VRF is no longer in `LAN`: add it to the list (`/interface/list/member/add list=LAN
-interface=ether3`), or the default input rule that drops traffic not from `LAN` drops its traffic to the router.
+接口列表按成员端口匹配：带有 `in-interface-list=LAN` 的规则会匹配属于 `LAN` 成员的 VRF 端口的流量。在采用默认配置的路由器上，`LAN` 中列出的是 `bridge`。从网桥中移除并添加到 VRF 的端口不再属于 `LAN`：请将其添加到列表中（`/interface/list/member/add list=LAN interface=ether3`），否则默认的丢弃非来自 `LAN` 流量的 input 规则会丢弃该端口发往路由器的流量。
 
 要仅匹配 VRF 的多个接口中的一个，请在 mangle 的 `prerouting` 链中标记连接（其中 `in-interface` 接受该成员端口），然后在过滤规则中匹配连接标记：
 

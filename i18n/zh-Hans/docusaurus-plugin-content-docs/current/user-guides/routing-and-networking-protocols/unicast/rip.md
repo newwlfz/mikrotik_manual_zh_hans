@@ -8,7 +8,7 @@ tags:
   - 'rip'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T10:29:10.300Z"
+translated_at: "2026-12-20T12:04:07.039Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -182,11 +182,7 @@ add chain=rip-keys key-id=1 key=Ex4mple-key
 set [find interfaces=ether2] key-chain=rip-keys
 ```
 
-The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends must use the same key ID
-and key, and the chain names can differ. Until both ends use the key, the router does not accept the
-neighbor's routes and logs a `route,rip,warning` message for each update: `message without authentication` when the neighbor has no key, `message crypto
-auth failed` when the keys differ. On R1, before R2 has the key (`%*1c` is the internal ID of the
-interface):
+密钥最长 16 个字符，`key-id` 的取值范围为 0 到 254。两端必须使用相同的密钥 ID 和密钥，链名称可以不同。在两端都使用该密钥之前，路由器不接受邻居的路由，并且每次更新都会记录一条 `route,rip,warning` 消息：邻居没有密钥时记录 `message without authentication`，密钥不同时记录 `message crypto auth failed`。在 R1 上，在 R2 拥有密钥之前（`%*1c` 是接口的内部 ID）：
 
 ```text
  2026-12-01 11:32:45 route,rip,warning instance { 0 IP } message without authentication from 10.0.12.2%*1c

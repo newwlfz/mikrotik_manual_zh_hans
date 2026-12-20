@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T10:29:10.300Z"
+translated_at: "2026-12-20T12:04:07.039Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -157,26 +157,14 @@ for each locale in locales.json, except default:
   remove <tmp>
 ```
 
-- The commit identity defaults to `mikrotik-manual-hub
-  <hub@users.noreply.github.com>` (`PUBLISH_GIT_NAME` / `PUBLISH_GIT_EMAIL`
-  override it).
-- `--message` replaces the commit subject; `{sha}`, `{locale}` and `<hub-sha>`
-  expand.
-- The push triggers the language repository's `pages.yml` because it listens
-  for `push` on its default branch.
-- An unchanged locale produces no commit and no push — a nightly run with no
-  content change is silent.
-- `node tools/content/publish.mjs --dry-run` prints the plan without cloning,
-  committing, pushing or using the network. It lists each target repository and,
-  for each of the ten content roots, whether it replaces a directory tree or
-  overwrites a file, with the file count and byte size; the last line totals
-  them.
-- The `.gitignore` assertion runs after the copies and **before** staging. Every
-  ignored root is reported with the matching rule (`git check-ignore -v`), so a
-  partially ignored destination fails instead of committing a silently partial
-  sync.
-- Exit codes: `0` all selected locales published or already up to date; `1`
-  registry/argument/token errors or at least one locale failed.
+- 提交身份默认使用 `mikrotik-manual-hub
+  <hub@users.noreply.github.com>`（`PUBLISH_GIT_NAME` / `PUBLISH_GIT_EMAIL` 可覆盖它）。
+- `--message` 替换提交主题；`{sha}`、`{locale}` 和 `<hub-sha>` 会展开。
+- 推送会触发语言仓库的 `pages.yml`，因为它监听其默认分支上的 `push`。
+- 未变更的语言版本不会生成提交，也不会推送——无内容变更的夜间运行保持静默。
+- `node tools/content/publish.mjs --dry-run` 会在不克隆、不提交、不推送且不使用网络的情况下打印计划。它会列出每个目标仓库，并针对十个内容根目录中的每一个，说明是替换目录树还是覆盖文件，同时列出文件数和字节大小；最后一行汇总这些数值。
+- `.gitignore` 断言在复制之后、**暂存之前**运行。每个被忽略的根目录都会连同匹配规则（`git check-ignore -v`）一并报告，因此目标目录被部分忽略时会失败，而不会静默提交不完整的同步结果。
+- 退出码：`0` 表示所有选中的语言版本均已发布或已是最新；`1` 表示注册表、参数或令牌错误，或至少一个语言版本失败。
 
 **发布的内容：** `CONTENT_ROOTS` 中的十项条目——目录 `docs/`、`versioned_docs/`、`hardware/`、`blog/`、`changelog/`、`data/`、`versioned_sidebars/`，以及文件 `sidebars.ts`、`sidebars-hardware.ts`、`versions.json`——再加上 `locales.json`。增加或删除根目录属于对 `tools/content/publish.mjs` 中 `CONTENT_ROOTS` 的刻意修改，并且只有在目标站点的构建能够容忍被替换的目录树之后才能进行。两个仓库都必须跟踪每个根目录：如果目标 `.gitignore` 覆盖了其中某一项，发布程序会在提交前失败；语言站点的 `pages.yml` 会在翻译前和构建前断言同一列表。
 
@@ -232,23 +220,11 @@ for each locale in locales.json, except default:
 已发布的内容只有在语言仓库跟踪它之后才会生效。
 首次成功同步之前：
 
-1. Remove every ignore rule that covers a content root from the language
-   repository's `.gitignore`: `/docs/`, `/versioned_docs/`, `/hardware/`,
-   `/blog/`, `/changelog/`, `/data/`, `/versioned_sidebars/`, `/sidebars.ts`,
-   `/sidebars-hardware.ts`, `/versions.json`, `/locales.json`. Keep `/work/`,
-   `/static/`, `/build/`, `/node_modules/` and the local caches ignored. Both
-   the publisher and the site's `pages.yml` assert this list; `git
-   check-ignore -v <root>` names the rule to delete.
-2. Remove the old "Fetch content release" step from its `pages.yml` (and its
-   `CONTENT_URL`), so the build uses the committed content roots. If the release
-   is kept for other sections, stop it from overwriting any published root.
-3. Apply the same `docusaurus.config.ts`, `tools/lib/site-config.mjs`,
-   `tools/content/locales.js` and package scripts in one coordinated change, so
-   the site reads the registry and resolves the same addresses as the hub.
-4. Run the hub's publish job (`publish_only`), confirm the commit lands and the
-   language repository's `pages.yml` starts, then confirm its deployment.
-5. From then on, content changes flow from the hub only; edit overlays in the
-   language repository and English content in the hub.
+1. 从语言仓库的 `.gitignore` 中移除覆盖任何内容根目录的所有忽略规则：`/docs/`、`/versioned_docs/`、`/hardware/`、`/blog/`、`/changelog/`、`/data/`、`/versioned_sidebars/`、`/sidebars.ts`、`/sidebars-hardware.ts`、`/versions.json`、`/locales.json`。保留对 `/work/`、`/static/`、`/build/`、`/node_modules/` 和本地缓存的忽略。发布器和站点的 `pages.yml` 都会校验此列表；`git check-ignore -v <root>` 会指出要删除的规则。
+2. 从 `pages.yml` 中移除旧的“Fetch content release”步骤（及其 `CONTENT_URL`），使构建使用已提交的内容根目录。如果为其他部分保留该 release，应阻止其覆盖任何已发布的根目录。
+3. 在一次协调变更中应用相同的 `docusaurus.config.ts`、`tools/lib/site-config.mjs`、`tools/content/locales.js` 和包脚本，使站点读取注册表，并解析出与 hub 相同的地址。
+4. 运行 hub 的发布任务（`publish_only`），确认提交已落地且语言仓库的 `pages.yml` 已启动，然后确认其部署。
+5. 此后，内容变更仅从 hub 流入；覆盖内容在语言仓库中编辑，英文内容在 hub 中编辑。
 
 在步骤 1 完成之前，`node tools/content/publish.mjs` 会在提交前失败，并报告有问题的 `.gitignore` 规则，而不会报告一次未暂存任何内容的成功同步。
 

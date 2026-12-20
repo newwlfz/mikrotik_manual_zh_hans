@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T10:29:10.300Z"
+translated_at: "2026-12-20T12:04:07.039Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -214,13 +214,7 @@ ASSET_ORIGIN=https://newwlfz.github.io/mikrotik_manual_i18n npm run verify:deplo
 
 ## 部署演练（本地，不推送） {#deployment-rehearsal-local-no-push}
 
-`pages.yml` only runs after a push, but each of its steps can be reproduced
-exactly locally. `tools/build/rehearse-pages.mjs` runs build → slim → the four
-gates in `pages.yml` order, then packages the artifact the way
-`actions/upload-pages-artifact@v3` does (`tar --dereference
---hard-dereference`), finally starts a static server under `baseUrl` to spot-check
-URLs, and writes all the numbers to `work/pages-rehearsal.json` (`work/` is
-ignored by `.gitignore`, so it is not committed).
+`pages.yml` 仅在推送后运行，但其中的每个步骤都可以在本地精确复现。`tools/build/rehearse-pages.mjs` 按 `pages.yml` 中的顺序依次执行 build → slim → 四个检查关口，然后按照 `actions/upload-pages-artifact@v3` 的方式打包产物（`tar --dereference --hard-dereference`），最后在 `baseUrl` 下启动静态服务器以抽查 URL，并将所有数字写入 `work/pages-rehearsal.json`（`work/` 已被 `.gitignore` 忽略，因此不会被提交）。
 
 ```bash
 # 完整流程：构建 + 精简 + 门禁 + 打包 + URL 抽查 + 浏览器检查

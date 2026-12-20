@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T10:29:10.300Z"
+translated_at: "2026-12-20T12:04:07.039Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -377,13 +377,9 @@ npm run verify                                  # see which assertion failed (do
 
 证据文件（仅写入允许的日志目录）：`work/fix-fanout-docs/`（位于工作根目录下，与 hub 检出副本同级）：
 
-- `04-real-check-after-fix.txt` / `.json`: `node tools/content/fanout-check.mjs
-  --check` (exit 1): `identity=2 presence=2 buildMeta=0 rebuild=2`; only the
-  two missing `hub-docs` entries remain.
-- `01-fixture-tagline-pass.txt`: fixture with localized taglines/labels →
-  `PASS identity=0 presence=0 buildMeta=0 rebuild=0` (exit 0).
-- `02-fixture-keydrift-fail.txt`, `03-fixture-availdrift-fail.txt`: key-field
-  drift (`baseUrl`, `available`) → `FAIL identity=1` (exit 1); the threshold
-  for key fields is unchanged.
+- `04-real-check-after-fix.txt` / `.json`：`node tools/content/fanout-check.mjs
+  --check`（退出码 1）：`identity=2 presence=2 buildMeta=0 rebuild=2`；仅剩两个缺失的 `hub-docs` 条目。
+- `01-fixture-tagline-pass.txt`：包含本地化标语/标签的测试样本 → `PASS identity=0 presence=0 buildMeta=0 rebuild=0`（退出码 0）。
+- `02-fixture-keydrift-fail.txt`、`03-fixture-availdrift-fail.txt`：关键字段漂移（`baseUrl`、`available`）→ `FAIL identity=1`（退出码 1）；关键字段的阈值保持不变。
 
 本文档未更改任何源文件、配置或断言，从未读取 `.env.local`，也未执行 git commit/push。
