@@ -1,26 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T19:26:03.300Z",
- "finished_at": "2026-12-20T19:37:02.550Z",
+ "started_at": "2026-12-20T19:50:05.915Z",
+ "finished_at": "2026-12-20T19:58:12.880Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 1,
- "translated_blocks": 1,
+ "translated": 0,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 1,
+ "llm_translated": 0,
  "tm_reused": 0,
- "pages": 13,
- "block_errors": [
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  }
- ],
+ "pages": 14,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -328,9 +322,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 76512,
-  "completion": 79592,
-  "calls": 24
+  "prompt": 64126,
+  "completion": 35997,
+  "calls": 29
  },
  "model": "deepseek-v4.1-flash",
  "error": null

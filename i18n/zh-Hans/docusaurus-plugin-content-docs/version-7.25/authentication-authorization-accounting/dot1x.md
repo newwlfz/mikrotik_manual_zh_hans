@@ -7,7 +7,7 @@ tags:
   - 'authentication'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/dot1x
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T19:26:02.049Z"
+translated_at: "2026-12-20T19:50:04.762Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -77,12 +77,12 @@ RouterOS dot1x 服务器充当认证器。启用 dot1x 服务器的接口将阻�
 
 | 属性 | 描述 |
 | :-- | :-- |
-| **auth-info** (*string*) | 认证信息：<br/><ul><li>dot1x</li><li>dot1x (guest vlan)</li><li>dot1x (reject vlan)</li><li>dot1x (server fail vlan)</li><li>mac-auth</li><li>mac-auth (reject vlan)</li><li>mac-auth (server fail vlan)</li></ul> |
-| **client-mac** (*mac-address*) | 请求者的 MAC 地址。 |
-| **interface** (*string*) | 接口名称。 |
-| **session-id** (*string*) | 唯一的会话标识符。 |
-| **username** (*string*) | 请求者的身份。 |
-| **vlan-id** (*string*) | 分配给该接口的未标记 VLAN ID。必须在网桥上启用 VLAN ID 过滤。 |
+| **auth-info**（*string*） | 认证信息：<br/><ul><li>dot1x</li><li>dot1x (guest vlan)</li><li>dot1x (reject vlan)</li><li>dot1x (server fail vlan)</li><li>mac-auth</li><li>mac-auth (reject vlan)</li><li>mac-auth (server fail vlan)</li></ul> |
+| **client-mac**（*mac-address*） | 请求者的 MAC 地址。 |
+| **interface**（*string*） | 接口名称。 |
+| **session-id**（*string*） | 唯一的会话标识符。 |
+| **username**（*string*） | 请求者的身份。 |
+| **vlan-id**（*string*） | 分配给该接口的未标记 VLAN ID。必须在网桥上启用 VLAN ID 过滤。 |
 
 所有活动 dot1x 服务器接口的状态列在 state 菜单中（只读属性）。
 

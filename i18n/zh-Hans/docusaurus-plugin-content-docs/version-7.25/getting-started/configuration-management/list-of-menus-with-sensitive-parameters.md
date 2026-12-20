@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "包含敏感参数的菜单列表"
-translated_at: "2026-12-20T19:26:02.049Z"
+translated_at: "2026-12-20T19:50:04.762Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
