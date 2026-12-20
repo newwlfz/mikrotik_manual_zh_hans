@@ -1,26 +1,25 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T114305Z-625073",
- "started_at": "2026-12-20T11:43:05.490Z",
- "started_ms": 1797766985490,
+ "run_id": "20261220T114650Z-dd7165",
+ "started_at": "2026-12-20T11:46:50.793Z",
+ "started_ms": 1797767210793,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797768785490,
- "deadline": "2026-12-20T12:13:05.490Z",
+ "deadline_ms": 1797769010793,
+ "deadline": "2026-12-20T12:16:50.793Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T11:44:17.913Z",
- "stopped_ms": 1797767057913,
- "elapsed_ms": 72423,
- "headroom_ms": 1727577,
+ "finished_at": "2026-12-20T11:48:35.959Z",
+ "stopped_ms": 1797767315959,
+ "elapsed_ms": 105166,
+ "headroom_ms": 1694834,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "PIPELINE.md",
-  "page_index": 7
+  "page_index": 6
  },
  "completed": [
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "hub-docs/ARCHITECTURE-MULTISITE.md",
@@ -28,7 +27,7 @@
   "hub-docs/CONTRACT.md",
   "hub-docs/PIPELINE.md"
  ],
- "completed_pages": 7,
+ "completed_pages": 6,
  "pending": {
   "blocks": 7,
   "titles": 0,
@@ -109,21 +108,21 @@
   "merged_entries": 52864
  },
  "counts": {
-  "translated": 1,
+  "translated": 0,
   "llm_translated": 0,
-  "tm_reused": 1,
+  "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T112927Z-a60d3d",
+  "run_id": "20261220T114305Z-625073",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T11:29:27.847Z",
-  "finished_at": "2026-12-20T11:40:29.225Z",
+  "started_at": "2026-12-20T11:43:05.490Z",
+  "finished_at": "2026-12-20T11:44:17.913Z",
   "stopped": "done",
   "limit": null,
-  "translated": 14,
-  "tm_merged_entries": 52863
+  "translated": 1,
+  "tm_merged_entries": 52864
  }
 }
