@@ -1,5 +1,5 @@
 ---
-title: "Documentation updates - May 25, 2026"
+title: "文档更新 - 2026年5月25日"
 date: 2026-05-25T00:00:00.000Z
 slug: /changelog-2026-05-25
 source: https://manual.mikrotik.com/changelog/changelog-2026-05-25
@@ -7,10 +7,11 @@ captured_at: '2026-12-19T08:54:41.256Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T00:21:49.328Z"
+translated_at: "2026-12-20T01:24:14.792Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "文档更新 - 2026年5月25日"
 ---
 
 2026 年 5 月 25 日文档变更摘要。
@@ -33,4 +34,4 @@ translation_source: "llm"
 
 ## 无线 {#wireless}
 
--   **[Wireless interface](/docs/wireless/abgn/wireless-interface/) page improved** — general review and cleanup of the legacy wireless interface documentation.
+-   **[Wireless interface](/docs/wireless/abgn/wireless-interface/) 页面已改进** — 对旧版无线接口文档进行了整体审阅和整理。

@@ -1,5 +1,5 @@
 ---
-title: "Documentation updates - May 21, 2026"
+title: "文档更新 - 2026 年 5 月 21 日"
 date: 2026-05-21T00:00:00.000Z
 slug: /changelog-2026-05-21
 source: https://manual.mikrotik.com/changelog/changelog-2026-05-21
@@ -7,10 +7,11 @@ captured_at: '2026-12-19T08:54:41.256Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T00:21:49.328Z"
+translated_at: "2026-12-20T01:24:14.792Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "文档更新 - 2026 年 5 月 21 日"
 ---
 
 2026 年 5 月 21 日文档更改摘要。
@@ -24,4 +25,4 @@ translation_source: "llm"
 
 ## Containers
 
--   **[Containers](/docs/containers/)**: Expanded the `stop-signal` description to explain that different Linux signals allow graceful shutdown, immediate termination, or application-specific actions, and tidied the `memory-max` entry.
+-   **[Container](/docs/containers/)**：扩充了 `stop-signal` 的说明，阐明不同的 Linux 信号可实现优雅关闭、立即终止或特定于应用的操作，并整理了 `memory-max` 条目。

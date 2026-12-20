@@ -3,7 +3,7 @@ title: "mANTBox-series"
 slug: /mantbox-series
 source: https://manual.mikrotik.com/hardware/mantbox-series
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:57:07.581Z"
+translated_at: "2026-12-20T01:24:14.792Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -319,7 +319,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-### The National Commission for the State Regulation of Communications and Informatization by Ukraine {#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine-1}
+### 乌克兰国家通信与信息化监管委员会 {#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine-1}
 
 制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 

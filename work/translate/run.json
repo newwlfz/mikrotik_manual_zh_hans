@@ -1,29 +1,34 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T00:57:08.552Z",
- "finished_at": "2026-12-20T01:22:32.525Z",
+ "started_at": "2026-12-20T01:24:15.851Z",
+ "finished_at": "2026-12-20T01:50:33.415Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 199,
- "translated_blocks": 3,
- "translated_titles": 2,
+ "translated": 507,
+ "translated_blocks": 259,
+ "translated_titles": 55,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 3,
- "tm_reused": 196,
- "pages": 9,
+ "llm_translated": 259,
+ "tm_reused": 248,
+ "pages": 65,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
-  },
-  {
-   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
-   "reason": "structure",
-   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
   },
   {
    "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
@@ -31,22 +36,107 @@
    "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
+   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
+   "reason": "structure",
+   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
+  },
+  {
    "file": "hardware/iot-products/tg-lr-setup-guide.md",
    "reason": "model-kept-english-after-retry",
    "sample": "export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }"
   },
   {
-   "file": "hardware/wireless-systems/mantbox-series.md",
-   "reason": "length_ratio",
-   "sample": "### The National Commission for the State Regulation of Communications and Infor"
+   "file": "changelog/changelog-2026-05-20.md",
+   "reason": "echo",
+   "sample": "## Containers"
+  },
+  {
+   "file": "changelog/changelog-2026-05-21.md",
+   "reason": "not_translated",
+   "sample": "## Containers"
+  },
+  {
+   "file": "changelog/changelog-2026-05-28.md",
+   "reason": "not_translated",
+   "sample": "## Containers"
+  },
+  {
+   "file": "changelog/changelog-2026-06-05.md",
+   "reason": "echo",
+   "sample": "## Containers"
+  },
+  {
+   "file": "changelog/changelog-2026-06-09.md",
+   "reason": "not_translated",
+   "sample": "## Containers"
+  },
+  {
+   "file": "changelog/changelog-2026-06-15.md",
+   "reason": "not_translated",
+   "sample": "## Containers"
+  },
+  {
+   "file": "changelog/changelog-2026-07-14.md",
+   "reason": "echo",
+   "sample": "## Containers"
+  },
+  {
+   "file": "changelog/changelog-2026-07-21.md",
+   "reason": "echo",
+   "sample": "## Containers"
+  },
+  {
+   "file": "changelog/changelog-2026-08-11.md",
+   "reason": "not_translated",
+   "sample": "## Containers"
   }
  ],
  "policy_bilingual": {},
  "heading_untranslated": [
   {
-   "file": "hardware/wireless-systems/mantbox-series.md",
-   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
-   "reason": "length_ratio"
+   "file": "changelog/changelog-2026-05-20.md",
+   "heading": "Containers",
+   "reason": "echo"
+  },
+  {
+   "file": "changelog/changelog-2026-05-21.md",
+   "heading": "Containers",
+   "reason": "not_translated"
+  },
+  {
+   "file": "changelog/changelog-2026-05-28.md",
+   "heading": "Containers",
+   "reason": "not_translated"
+  },
+  {
+   "file": "changelog/changelog-2026-06-05.md",
+   "heading": "Containers",
+   "reason": "echo"
+  },
+  {
+   "file": "changelog/changelog-2026-06-09.md",
+   "heading": "Containers",
+   "reason": "not_translated"
+  },
+  {
+   "file": "changelog/changelog-2026-06-15.md",
+   "heading": "Containers",
+   "reason": "not_translated"
+  },
+  {
+   "file": "changelog/changelog-2026-07-14.md",
+   "heading": "Containers",
+   "reason": "echo"
+  },
+  {
+   "file": "changelog/changelog-2026-07-21.md",
+   "heading": "Containers",
+   "reason": "echo"
+  },
+  {
+   "file": "changelog/changelog-2026-08-11.md",
+   "heading": "Containers",
+   "reason": "not_translated"
   }
  ],
  "image_alignment_warning": 0,
@@ -166,12 +256,12 @@
   ]
  },
  "pending": {
-  "blocks": 1531,
-  "titles": 137,
+  "blocks": 1220,
+  "titles": 84,
   "labels": 2,
   "descriptions": 2,
-  "pages": 155,
-  "units": 1672,
+  "pages": 109,
+  "units": 1308,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -192,14 +282,14 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 2,
+    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "changelog": {
-    "blocks": 939,
-    "titles": 135,
+    "blocks": 629,
+    "titles": 82,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -276,8 +366,8 @@
     "description": false
    },
    {
-    "section": "hardware",
-    "path": "wireless-systems/mantbox-series.md",
+    "section": "changelog",
+    "path": "changelog-2026-05-20.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -285,432 +375,64 @@
    },
    {
     "section": "changelog",
-    "path": "changelog-2026-05-20.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
     "path": "changelog-2026-05-21.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-05-25.md",
     "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-05-26.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-05-27.md",
-    "blocks": 5,
-    "title": true,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "changelog",
     "path": "changelog-2026-05-28.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-05-29.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-01.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-02.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-03.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-04.md",
-    "blocks": 9,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "changelog",
     "path": "changelog-2026-06-05.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-08.md",
-    "blocks": 6,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "changelog",
     "path": "changelog-2026-06-09.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-10.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-11.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-12.md",
-    "blocks": 7,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "changelog",
     "path": "changelog-2026-06-15.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-16.md",
-    "blocks": 21,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-17.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-18.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-19.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-26.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-29.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-06-30.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-01.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-02.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-03.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-06.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-07.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-08.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-09.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-10.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-13.md",
-    "blocks": 3,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "changelog",
     "path": "changelog-2026-07-14.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-16.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-17.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-20.md",
-    "blocks": 5,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "changelog",
     "path": "changelog-2026-07-21.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-22.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-23.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-24.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-27.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-28.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-29.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-30.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-07-31.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-08-04.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-08-05.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-08-06.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-08-07.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-08-10.md",
-    "blocks": 4,
-    "title": true,
+    "blocks": 1,
+    "title": false,
     "sidebar_label": false,
     "description": false
    },
    {
     "section": "changelog",
     "path": "changelog-2026-08-11.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-08-12.md",
-    "blocks": 3,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -718,7 +440,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-08-13.md",
-    "blocks": 3,
+    "blocks": 0,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -726,7 +448,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-08-14.md",
-    "blocks": 3,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -1456,9 +1178,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 31135,
-  "completion": 12393,
-  "calls": 18
+  "prompt": 301885,
+  "completion": 141152,
+  "calls": 208
  },
  "model": "deepseek-v4.1-flash",
  "error": null
