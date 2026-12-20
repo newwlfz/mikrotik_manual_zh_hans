@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T21:19:25.654Z",
- "finished_at": "2026-12-20T21:29:17.735Z",
+ "started_at": "2026-12-20T22:01:10.712Z",
+ "finished_at": "2026-12-20T22:09:05.158Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -17,7 +17,7 @@
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "table-rows-untranslated:1",
+   "reason": "echo",
    "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
@@ -26,14 +26,14 @@
    "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
+   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| | 过滤 | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting、out"
+  },
+  {
    "file": "docs/getting-started/configuration-management.md",
    "reason": "echo",
    "sample": "| 菜单 | 默认条目 | | :-- | :-- | | `/interface/wireless/security-profiles` | default "
-  },
-  {
-   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "reason": "echo",
-   "sample": "| | 过滤 | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting、out"
   },
   {
    "file": "hub-docs/CONTRACT.md",
@@ -302,9 +302,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 67766,
-  "completion": 40653,
-  "calls": 28
+  "prompt": 75733,
+  "completion": 49411,
+  "calls": 27
  },
  "model": "deepseek-v4.1-flash",
  "error": null

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:7",
- "updated_at": "2026-12-20T21:27:28.794Z",
+ "updated_at": "2026-12-20T22:08:04.294Z",
  "entries": {
   "docs-7.24/authentication-authorization-accounting/dot1x.md:62889227d412e5b7": {
    "file": "docs-7.24/authentication-authorization-accounting/dot1x.md",
@@ -96,11 +96,11 @@
   "docs/getting-started/configuration-management.md:9997e7b765253484": {
    "file": "docs/getting-started/configuration-management.md",
    "block_hash": "9997e7b765253484",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-20T21:04:33.145Z",
-   "last_failure_at": "2026-12-20T21:26:35.972Z",
+   "last_failure_at": "2026-12-20T22:07:41.350Z",
    "reason": "echo",
-   "until": 0
+   "until": 1797826061350
   },
   "hub-docs/CONTRACT.md:12178d907b660fe5": {
    "file": "hub-docs/CONTRACT.md",
@@ -123,18 +123,9 @@
   "docs-7.25/wireless/abgn/wireless-interface.md:0a458f945bf96b61": {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
    "block_hash": "0a458f945bf96b61",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-20T21:26:05.582Z",
-   "last_failure_at": "2026-12-20T21:26:05.582Z",
-   "reason": "echo",
-   "until": 0
-  },
-  "docs/firewall-and-quality-of-service/firewall/raw.md:fa76a76936e3a870": {
-   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "block_hash": "fa76a76936e3a870",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T21:26:36.985Z",
-   "last_failure_at": "2026-12-20T21:26:36.985Z",
+   "last_failure_at": "2026-12-20T22:07:23.249Z",
    "reason": "echo",
    "until": 0
   },
@@ -144,6 +135,33 @@
    "failures": 1,
    "first_failure_at": "2026-12-20T21:27:28.550Z",
    "last_failure_at": "2026-12-20T21:27:28.550Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "docs-7.24/wireless/abgn/wireless-interface.md:e64e3700dfe33fcd": {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "block_hash": "e64e3700dfe33fcd",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T22:04:50.895Z",
+   "last_failure_at": "2026-12-20T22:04:50.895Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs/firewall-and-quality-of-service/firewall/raw.md:fa76a76936e3a870": {
+   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
+   "block_hash": "fa76a76936e3a870",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T22:07:38.783Z",
+   "last_failure_at": "2026-12-20T22:07:38.783Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "hub-docs/CONTRACT.md:044853051ee7ba97": {
+   "file": "hub-docs/CONTRACT.md",
+   "block_hash": "044853051ee7ba97",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T22:08:04.212Z",
+   "last_failure_at": "2026-12-20T22:08:04.212Z",
    "reason": "table-rows-untranslated:1",
    "until": 0
   }

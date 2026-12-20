@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T211925Z-7d13fa",
- "started_at": "2026-12-20T21:19:25.654Z",
- "started_ms": 1797801565654,
+ "run_id": "20261220T220110Z-64fa9d",
+ "started_at": "2026-12-20T22:01:10.712Z",
+ "started_ms": 1797804070712,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797803365654,
- "deadline": "2026-12-20T21:49:25.654Z",
+ "deadline_ms": 1797805870712,
+ "deadline": "2026-12-20T22:31:10.712Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T21:28:05.784Z",
- "stopped_ms": 1797802085784,
- "elapsed_ms": 520130,
- "headroom_ms": 1279870,
+ "finished_at": "2026-12-20T22:08:24.703Z",
+ "stopped_ms": 1797804504703,
+ "elapsed_ms": 433991,
+ "headroom_ms": 1366009,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
@@ -26,8 +26,8 @@
   "docs-7.25/authentication-authorization-accounting/dot1x.md",
   "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
-  "docs/getting-started/configuration-management.md",
   "docs/firewall-and-quality-of-service/firewall/raw.md",
+  "docs/getting-started/configuration-management.md",
   "hub-docs/CONTRACT.md"
  ],
  "completed_pages": 9,
@@ -142,9 +142,9 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1782,
-  "shard_entries": 54265,
-  "merged_entries": 53218
+  "shard_files": 1783,
+  "shard_entries": 54267,
+  "merged_entries": 53220
  },
  "counts": {
   "translated": 2,
@@ -155,13 +155,13 @@
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T205455Z-9e4184",
+  "run_id": "20261220T211925Z-7d13fa",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T20:54:55.146Z",
-  "finished_at": "2026-12-20T21:05:34.899Z",
+  "started_at": "2026-12-20T21:19:25.654Z",
+  "finished_at": "2026-12-20T21:28:05.784Z",
   "stopped": "done",
   "limit": null,
-  "translated": 3,
-  "tm_merged_entries": 53216
+  "translated": 2,
+  "tm_merged_entries": 53218
  }
 }

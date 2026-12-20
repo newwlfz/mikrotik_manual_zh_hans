@@ -8,7 +8,7 @@ tags:
   - 'raw'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T21:19:23.949Z"
+translated_at: "2026-12-20T22:01:09.531Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -236,12 +236,12 @@ RAW 规则是数据包遇到的第一批 IP 防火墙规则。完整示意图请
 
 ### 与 filter 的区别 {#differences-from-filter}
 
-| | 过滤 | RAW |
+|  | 过滤 | RAW |
 | :-- | :-- | :-- |
 | 内置链 | input、forward、output | prerouting、output |
 | 位置 | 连接跟踪之后 | 连接跟踪之前 |
 | 依赖连接跟踪的匹配项 | 是 | 否 |
-| 另一个表缺少的动作 | `fasttrack-connection`、`reject`、`tarpit` | `notrack` |
+| 另一个表中缺少的动作 | `fasttrack-connection`、`reject`、`tarpit` | `notrack` |
 
 以下 filter 属性在 RAW 表中不可用：`connection-bytes`、`connection-limit`、`connection-mark`、`connection-nat-state`、`connection-rate`、`connection-state`、`connection-type`、`hw-offload`、`layer7-protocol`、`p2p`、`realm`、`reject-with` 和 `routing-mark`。
 
