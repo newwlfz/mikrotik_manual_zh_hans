@@ -1,52 +1,215 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T190105Z-163173",
- "started_at": "2026-12-20T19:01:05.426Z",
- "started_ms": 1797793265426,
+ "run_id": "20261220T191633Z-c2ec4a",
+ "started_at": "2026-12-20T19:16:33.901Z",
+ "started_ms": 1797794193901,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797795065426,
- "deadline": "2026-12-20T19:31:05.426Z",
+ "deadline_ms": 1797795993901,
+ "deadline": "2026-12-20T19:46:33.901Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T19:02:32.034Z",
- "stopped_ms": 1797793352034,
- "elapsed_ms": 86608,
- "headroom_ms": 1713392,
- "cursor": null,
- "completed": [],
- "completed_pages": 0,
+ "finished_at": "2026-12-20T19:23:20.856Z",
+ "stopped_ms": 1797794600856,
+ "elapsed_ms": 406955,
+ "headroom_ms": 1393045,
+ "cursor": {
+  "section": "hub-docs",
+  "file_rel": "CONTRACT.md",
+  "page_index": 14
+ },
+ "completed": [
+  "docs-7.24/user-guides/routing-and-networking-protocols/routing-decision.md",
+  "docs-7.24/authentication-authorization-accounting/dot1x.md",
+  "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
+  "docs-7.25/user-guides/routing-and-networking-protocols/routing-decision.md",
+  "docs-7.25/authentication-authorization-accounting/dot1x.md",
+  "docs-7.25/containers/apps.md",
+  "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+  "docs-7.25/wireless/abgn/wireless-interface.md",
+  "docs/getting-started/configuration-management.md",
+  "docs/user-guides/routing-and-networking-protocols/routing-decision.md",
+  "docs/firewall-and-quality-of-service/firewall/raw.md",
+  "hardware/accessories/woobm-usb.md",
+  "hub-docs/CONTRACT.md"
+ ],
+ "completed_pages": 14,
  "pending": {
-  "blocks": 0,
+  "blocks": 15,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 0,
-  "units": 0,
-  "bySection": {},
-  "pageList": [],
+  "pages": 14,
+  "units": 15,
+  "bySection": {
+   "docs": {
+    "blocks": 3,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.25": {
+    "blocks": 6,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.24": {
+    "blocks": 4,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "hardware": {
+    "blocks": 1,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "hub-docs": {
+    "blocks": 1,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   }
+  },
+  "pageList": [
+   {
+    "section": "docs",
+    "path": "firewall-and-quality-of-service/firewall/raw.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "getting-started/configuration-management.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "authentication-authorization-accounting/dot1x.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "containers/apps.md",
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "wireless/abgn/wireless-interface.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "authentication-authorization-accounting/dot1x.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "wireless/abgn/wireless-interface.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "accessories/woobm-usb.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hub-docs",
+    "path": "CONTRACT.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   }
+  ],
   "pageListTruncated": false
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1768,
-  "shard_entries": 54245,
+  "shard_files": 1769,
+  "shard_entries": 54246,
   "merged_entries": 53212
  },
  "counts": {
-  "translated": 0,
-  "llm_translated": 0,
+  "translated": 1,
+  "llm_translated": 1,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T185241Z-d4c25e",
+  "run_id": "20261220T190105Z-163173",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T18:52:41.437Z",
-  "finished_at": "2026-12-20T18:54:09.404Z",
+  "started_at": "2026-12-20T19:01:05.426Z",
+  "finished_at": "2026-12-20T19:02:32.034Z",
   "stopped": "done",
   "limit": null,
   "translated": 0,

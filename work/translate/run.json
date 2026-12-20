@@ -1,20 +1,26 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T19:01:05.426Z",
- "finished_at": "2026-12-20T19:03:14.283Z",
+ "started_at": "2026-12-20T19:16:33.901Z",
+ "finished_at": "2026-12-20T19:24:06.748Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 0,
- "translated_blocks": 0,
+ "translated": 1,
+ "translated_blocks": 1,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
+ "llm_translated": 1,
  "tm_reused": 0,
- "pages": 0,
- "block_errors": [],
+ "pages": 14,
+ "block_errors": [
+  {
+   "file": "hub-docs/CONTRACT.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架 + 注册 | `npm run "
+  }
+ ],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -134,14 +140,158 @@
   ]
  },
  "pending": {
-  "blocks": 0,
+  "blocks": 15,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 0,
-  "units": 0,
-  "bySection": {},
-  "pageList": [],
+  "pages": 14,
+  "units": 15,
+  "bySection": {
+   "docs": {
+    "blocks": 3,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.25": {
+    "blocks": 6,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.24": {
+    "blocks": 4,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "hardware": {
+    "blocks": 1,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "hub-docs": {
+    "blocks": 1,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   }
+  },
+  "pageList": [
+   {
+    "section": "docs",
+    "path": "firewall-and-quality-of-service/firewall/raw.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "getting-started/configuration-management.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "authentication-authorization-accounting/dot1x.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "containers/apps.md",
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "wireless/abgn/wireless-interface.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "authentication-authorization-accounting/dot1x.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "wireless/abgn/wireless-interface.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "accessories/woobm-usb.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hub-docs",
+    "path": "CONTRACT.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   }
+  ],
   "pageListTruncated": false
  },
  "pending_comments": 0,
@@ -178,9 +328,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 0,
-  "completion": 0,
-  "calls": 0
+  "prompt": 86040,
+  "completion": 75341,
+  "calls": 31
  },
  "model": "deepseek-v4.1-flash",
  "error": null

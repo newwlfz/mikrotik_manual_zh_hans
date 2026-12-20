@@ -1,104 +1,14 @@
 {
  "schema": 1,
- "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:3",
- "updated_at": "2026-12-20T18:20:33.207Z",
+ "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:5",
+ "updated_at": "2026-12-20T19:22:57.360Z",
  "entries": {
-  "docs-7.24/developer-guides/scripting.md:a25b830d40b4c4e7": {
-   "file": "docs-7.24/developer-guides/scripting.md",
-   "block_hash": "a25b830d40b4c4e7",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T17:55:26.299Z",
-   "last_failure_at": "2026-12-20T17:55:26.299Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md:67ae99d0bf256f77": {
-   "file": "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-   "block_hash": "67ae99d0bf256f77",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T17:55:32.861Z",
-   "last_failure_at": "2026-12-20T17:55:32.861Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs-7.24/wireless/abgn/wireless-interface.md:c6d4bd9f060344b8": {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "block_hash": "c6d4bd9f060344b8",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T17:57:11.190Z",
-   "last_failure_at": "2026-12-20T17:57:11.190Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs-7.25/wireless/abgn/wireless-interface.md:c6d4bd9f060344b8": {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "block_hash": "c6d4bd9f060344b8",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T17:59:56.696Z",
-   "last_failure_at": "2026-12-20T17:59:56.696Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md:3dc63275ea98175e": {
-   "file": "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-   "block_hash": "3dc63275ea98175e",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T18:00:15.198Z",
-   "last_failure_at": "2026-12-20T18:00:15.198Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs/internet-of-things/bluetooth.md:67006815d3ea978d": {
-   "file": "docs/internet-of-things/bluetooth.md",
-   "block_hash": "67006815d3ea978d",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T18:01:00.207Z",
-   "last_failure_at": "2026-12-20T18:01:00.207Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs/developer-guides/scripting.md:667796503265c8f3": {
-   "file": "docs/developer-guides/scripting.md",
-   "block_hash": "667796503265c8f3",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T18:01:45.141Z",
-   "last_failure_at": "2026-12-20T18:01:45.141Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "hub-docs/CONTRACT.md:fb0323aac0389011": {
+  "hub-docs/CONTRACT.md:dd67437094a02603": {
    "file": "hub-docs/CONTRACT.md",
-   "block_hash": "fb0323aac0389011",
+   "block_hash": "dd67437094a02603",
    "failures": 1,
-   "first_failure_at": "2026-12-20T18:02:51.734Z",
-   "last_failure_at": "2026-12-20T18:02:51.734Z",
-   "reason": "table-rows-untranslated:2",
-   "until": 0
-  },
-  "hub-docs/CONTRACT.md:0d98ed66af3d7a4c": {
-   "file": "hub-docs/CONTRACT.md",
-   "block_hash": "0d98ed66af3d7a4c",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T18:03:11.962Z",
-   "last_failure_at": "2026-12-20T18:03:11.962Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "docs-7.25/wireless/abgn/wireless-interface.md:b9f9b9cd99e103e5": {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "block_hash": "b9f9b9cd99e103e5",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T18:17:35.691Z",
-   "last_failure_at": "2026-12-20T18:17:35.691Z",
-   "reason": "table-rows-untranslated:1",
-   "until": 0
-  },
-  "hub-docs/CONTRACT.md:6b5424c2f0b91c91": {
-   "file": "hub-docs/CONTRACT.md",
-   "block_hash": "6b5424c2f0b91c91",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T18:20:33.012Z",
-   "last_failure_at": "2026-12-20T18:20:33.012Z",
+   "first_failure_at": "2026-12-20T19:22:57.267Z",
+   "last_failure_at": "2026-12-20T19:22:57.267Z",
    "reason": "table-rows-untranslated:1",
    "until": 0
   }
