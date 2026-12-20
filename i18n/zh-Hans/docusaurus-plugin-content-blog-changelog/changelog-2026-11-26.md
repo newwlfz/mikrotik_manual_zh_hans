@@ -1,5 +1,5 @@
 ---
-title: "Documentation updates - November 26, 2026"
+title: "文档更新 - 2026 年 11 月 26 日"
 date: 2026-11-26T00:00:00.000Z
 slug: /changelog-2026-11-26
 source: https://manual.mikrotik.com/changelog/changelog-2026-11-26
@@ -7,10 +7,11 @@ captured_at: '2026-12-19T08:54:41.256Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T03:22:06.209Z"
+translated_at: "2026-12-20T03:52:29.405Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "文档更新 - 2026 年 11 月 26 日"
 ---
 
 2026 年 11 月 26 日文档更改摘要。
@@ -53,8 +54,8 @@ translation_source: "llm"
 
 ## 管理工具 {#management-tools}
 
--   **[WinBox](/docs/management-tools/winbox/)**: Documented launching WinBox 4 from the command line, and added the GUI settings panel screenshot, the reset configuration dialog and the FastTrack dummy rules.
+-   **[WinBox](/docs/management-tools/winbox/)**：记录了从命令行启动 WinBox 4 的方法，并新增了 GUI 设置面板截图、重置配置对话框和 FastTrack 虚拟规则。
 
-## Hardware
+## 硬件 {#hardware}
 
--   **Hardware quick guides**: A quick guide batch was published with its PDFs.
+-   **硬件快速指南**：已发布一批快速指南及其 PDF 文件。

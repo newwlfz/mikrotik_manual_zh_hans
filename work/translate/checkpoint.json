@@ -1,59 +1,58 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T032207Z-f93117",
- "started_at": "2026-12-20T03:22:07.874Z",
- "started_ms": 1797736927874,
+ "run_id": "20261220T035230Z-524f77",
+ "started_at": "2026-12-20T03:52:30.379Z",
+ "started_ms": 1797738750379,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797738427874,
- "deadline": "2026-12-20T03:47:07.874Z",
+ "deadline_ms": 1797740250379,
+ "deadline": "2026-12-20T04:17:30.379Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-20T03:46:07.875Z",
- "stopped_ms": 1797738367875,
- "elapsed_ms": 1440001,
- "headroom_ms": 59999,
+ "finished_at": "2026-12-20T04:16:30.379Z",
+ "stopped_ms": 1797740190379,
+ "elapsed_ms": 1440000,
+ "headroom_ms": 60000,
  "cursor": {
-  "section": "changelog",
-  "file_rel": "changelog-2026-11-28.md",
-  "page_index": 25
+  "section": "hub-docs",
+  "file_rel": "CONTRACT.md",
+  "page_index": 24
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
+  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "changelog/changelog-2026-11-06.md",
-  "changelog/changelog-2026-11-09.md",
-  "changelog/changelog-2026-10-30.md",
-  "changelog/changelog-2026-11-10.md",
-  "changelog/changelog-2026-11-11.md",
-  "changelog/changelog-2026-11-12.md",
-  "changelog/changelog-2026-11-17.md",
-  "changelog/changelog-2026-11-05.md",
-  "changelog/changelog-2026-11-13.md",
-  "changelog/changelog-2026-11-21.md",
-  "changelog/changelog-2026-11-19.md",
-  "changelog/changelog-2026-11-20.md",
-  "changelog/changelog-2026-11-25.md",
-  "changelog/changelog-2026-11-23.md",
-  "changelog/changelog-2026-11-24.md",
-  "changelog/changelog-2026-11-26.md",
   "changelog/changelog-2026-11-29.md",
   "changelog/changelog-2026-11-27.md",
-  "changelog/changelog-2026-11-28.md"
+  "changelog/changelog-2026-11-26.md",
+  "changelog/changelog-2026-11-28.md",
+  "changelog/changelog-2026-11-30.md",
+  "changelog/changelog-2026-12-02.md",
+  "changelog/changelog-2026-12-04.md",
+  "changelog/changelog-2026-12-01.md",
+  "changelog/changelog-2026-12-03.md",
+  "changelog/changelog-2026-12-08.md",
+  "changelog/changelog-2026-12-07.md",
+  "changelog/changelog-2026-12-09.md",
+  "changelog/changelog-2026-12-10.md",
+  "hub-docs/ARCHITECTURE-MULTISITE.md",
+  "hub-docs/CI.md",
+  "hub-docs/DECISIONS.md",
+  "hub-docs/CONTRACT.md"
  ],
- "completed_pages": 25,
+ "completed_pages": 24,
  "pending": {
-  "blocks": 687,
-  "titles": 15,
+  "blocks": 543,
+  "titles": 2,
   "labels": 2,
   "descriptions": 2,
-  "pages": 32,
-  "units": 706,
+  "pages": 19,
+  "units": 549,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -79,14 +78,8 @@
     "sidebar_labels": 0,
     "descriptions": 0
    },
-   "changelog": {
-    "blocks": 96,
-    "titles": 13,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
    "hub-docs": {
-    "blocks": 389,
+    "blocks": 341,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -158,113 +151,9 @@
     "description": false
    },
    {
-    "section": "changelog",
-    "path": "changelog-2026-11-26.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-11-27.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-11-28.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-11-29.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-11-30.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-12-01.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-12-02.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-12-03.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-12-04.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-12-07.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-12-08.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-12-09.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-12-10.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
     "section": "hub-docs",
     "path": "ARCHITECTURE-MULTISITE.md",
-    "blocks": 33,
+    "blocks": 25,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -272,7 +161,7 @@
    {
     "section": "hub-docs",
     "path": "CI.md",
-    "blocks": 70,
+    "blocks": 54,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -280,7 +169,7 @@
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
-    "blocks": 62,
+    "blocks": 50,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -288,7 +177,7 @@
    {
     "section": "hub-docs",
     "path": "DECISIONS.md",
-    "blocks": 39,
+    "blocks": 27,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -354,26 +243,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1726,
-  "shard_entries": 53407,
-  "merged_entries": 52393
+  "shard_files": 1731,
+  "shard_entries": 53529,
+  "merged_entries": 52513
  },
  "counts": {
-  "translated": 357,
-  "llm_translated": 100,
-  "tm_reused": 257,
-  "titles": 17,
+  "translated": 340,
+  "llm_translated": 107,
+  "tm_reused": 233,
+  "titles": 15,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T025130Z-8f58b3",
+  "run_id": "20261220T032207Z-f93117",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T02:51:30.718Z",
-  "finished_at": "2026-12-20T03:15:34.852Z",
+  "started_at": "2026-12-20T03:22:07.874Z",
+  "finished_at": "2026-12-20T03:46:07.875Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 289,
-  "tm_merged_entries": 52278
+  "translated": 357,
+  "tm_merged_entries": 52393
  }
 }

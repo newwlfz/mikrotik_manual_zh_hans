@@ -1,5 +1,5 @@
 ---
-title: "Documentation updates - November 27, 2026"
+title: "文档更新 - 2026 年 11 月 27 日"
 date: 2026-11-27T00:00:00.000Z
 slug: /changelog-2026-11-27
 source: https://manual.mikrotik.com/changelog/changelog-2026-11-27
@@ -7,10 +7,11 @@ captured_at: '2026-12-19T08:54:41.256Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T03:22:06.209Z"
+translated_at: "2026-12-20T03:52:29.405Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "文档更新 - 2026 年 11 月 27 日"
 ---
 
 2026 年 11 月 27 日文档变更摘要。
@@ -32,16 +33,16 @@ translation_source: "llm"
 
 ## 桥接与交换 {#bridging--switching}
 
--   **[Bridge](/docs/bridging-and-switching/)**: The legacy property tables of `/interface/bridge`, `mdb`, `monitor`, `settings`, `filter`, `nat`, `vlan` and `vlan/mvrp` moved from the bridge guide and the IGMP/MLD snooping guide into the generated CLI reference, with the union of both copies. Corrected the `vlan-filtering` warning: changing it restarts STP and can block non-edge ports, it does not disable all ports. Added how the bridge priority is rounded down to a multiple of 4096.
--   **[QoS](/docs/bridging-and-switching/quality-of-service/)**: Non-ECT traffic on a queue with ECN is lossy, and the queue CLI row says so.
--   **[VXLAN](/docs/bridging-and-switching/vxlan/)**: The interface also sets the outer multicast egress interface, not only the VTEP.
--   **[NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/)**: The bulk-transfer table is measured again on one build. The rows without ECN are milder than before, a row for the default thresholds with ECN is added, and ECN without PFC loses packets at the switch. The troubleshooting entry no longer claims that text generation nearly stops.
+-   **[Bridge](/docs/bridging-and-switching/)**：`/interface/bridge`、`mdb`、`monitor`、`settings`、`filter`、`nat`、`vlan` 和 `vlan/mvrp` 的旧版属性表已从网桥指南和 IGMP/MLD snooping 指南移至自动生成的 CLI 参考中，并合并了两处副本的内容。修正了 `vlan-filtering` 警告：修改该选项会重启 STP，并可能阻塞非边缘端口，它不会禁用所有端口。新增了网桥优先级向下取整为 4096 的倍数的说明。
+-   **[QoS](/docs/bridging-and-switching/quality-of-service/)**：启用了 ECN 的队列上的非 ECT 流量是有损的，队列的 CLI 行中也已说明这一点。
+-   **[VXLAN](/docs/bridging-and-switching/vxlan/)**：该接口还会设置外层组播出接口，而不仅限于 VTEP。
+-   **[NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark/)**：批量传输表已在某个构建版本上重新测量。不带 ECN 的行比之前更温和，新增了一行带 ECN 的默认阈值数据，而没有 PFC 的 ECN 会在交换机处丢包。故障排查条目不再声称文本生成几乎停止。
 
 ## Authentication & AAA
 
--   **[Dot1X](/docs/authentication-authorization-accounting/dot1x/)**: Documented the client `check-certificate` property.
--   **[RADIUS](/docs/authentication-authorization-accounting/radius/)**: `NAS-Port` is the index of the interface the Dot1X server runs on, the same value as `IF-MIB::ifIndex`.
+-   **[Dot1X](/docs/authentication-authorization-accounting/dot1x/)**：记录了客户端 `check-certificate` 属性。
+-   **[RADIUS](/docs/authentication-authorization-accounting/radius/)**：`NAS-Port` 是 Dot1X 服务器运行所在接口的索引，与 `IF-MIB::ifIndex` 的值相同。
 
-## Hardware
+## 硬件 {#hardware}
 
--   **Hardware quick guides**: Completed the safety and regulatory guides, fixed stray bold markers, and regenerated the quick-guide PDFs.
+-   **硬件快速指南**：已完成安全与法规指南，修复了多余的粗体标记，并重新生成了快速指南 PDF。
