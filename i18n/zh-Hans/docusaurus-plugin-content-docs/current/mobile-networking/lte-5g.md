@@ -9,7 +9,7 @@ tags:
   - 'apn'
 source: https://manual.mikrotik.com/docs/mobile-networking/lte-5g
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -283,7 +283,7 @@ LMT         24701  -36dBm  -63dBm  -7dB
 | 参数 / 属性 | 说明 |
 | :-- | :-- |
 | **upgrade**（*yes \| no；默认：**no***） | 设置命令执行模式：<br/><ul><li><em>no</em> - 显示当前调制解调器固件版本，并显示可用的最新固件版本</li><li><em>yes</em> - 执行固件安装</li></ul> |
-| <strong>update-channel</strong> (<em>stable &#124; testing</em>; Default: <strong>stable</strong>) <br/> | Sets which firmware update channel is used: <br/><ul><li><em>stable</em> - firmware version for general use</li><li><em>testing</em> - early access/testing channel where modem firmware is published before releasing it in the stable channel</li></ul> Feature available from v7.17beta2. |
+| <strong>update-channel</strong>（<em>stable &#124; testing</em>；默认：<strong>stable</strong>） <br/> | 设置使用的固件更新通道：<br/><ul><li><em>stable</em> - 供一般使用的固件版本</li><li><em>testing</em> - 早期访问/测试通道，调制解调器固件在发布到 stable 通道之前会先在此发布</li></ul> 该功能从 v7.17beta2 起可用。 |
 | **firmware-file**（*string*；默认：""） | 允许用户覆盖固件更新来源，并在无法通过互联网连接 MikroTik 升级服务器进行升级的环境中（例如专用网络等），从自定义位置（文件、URL）执行升级。 |
 
 :::warning

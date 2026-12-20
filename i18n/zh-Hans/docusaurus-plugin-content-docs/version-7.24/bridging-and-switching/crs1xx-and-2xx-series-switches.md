@@ -7,9 +7,9 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/crs1xx-and-2xx-series-switches
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "CRS1xx 和 2xx 系列交换机"
 ---

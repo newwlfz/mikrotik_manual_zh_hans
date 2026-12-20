@@ -7,9 +7,9 @@ tags:
   - 'authentication'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/dot1x
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T11:29:00.716Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 

@@ -6,7 +6,7 @@ tags:
   - 'vrf'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/vrf
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -112,8 +112,8 @@ Columns: NAME, PORT, CERTIFICATE, VRF
 |---|---|---|
 | **[BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp)** | + | <code>/routing/bgp/template add name=bgp-template1 vrf=vrf1</code><br/><code>/routing/bgp/vpls add name=bgp-vpls1 site-id=10 vrf=vrf1</code><br/><code>/routing/bgp/vpn add label-allocation-policy=per-vrf vrf=vrf1</code> |
 | **[E-mail](/docs/system-information-and-utilities/e-mail)** | + | `/tool/e-mail set address=192.168.88.1 vrf=vrf1` |
-| **[IP Services](/docs/system-information-and-utilities/services)** | + | VRF is supported for <code>telnet</code>, <code>www</code>, <code>ssh</code>, <code>www-ssl</code>, <code>api</code>, <code>winbox</code>, <code>api-ssl</code> services. The <code>ftp</code> service does not support changing the VRF.<br/><code>/ip/service/set telnet vrf=vrf1</code> |
-| **[L2TP Client](/docs/virtual-private-networks/l2tp)** | + | `/interface/l2tp-client add connect-to=192.168.88.1@vrf1 name=l2tp-out1 user=l2tp-client` |
+| **[IP 服务](/docs/system-information-and-utilities/services)** | + | VRF 支持 <code>telnet</code>、<code>www</code>、<code>ssh</code>、<code>www-ssl</code>、<code>api</code>、<code>winbox</code>、<code>api-ssl</code> 服务。<code>ftp</code> 服务不支持更改 VRF。<br/><code>/ip/service/set telnet vrf=vrf1</code> |
+| **[L2TP 客户端](/docs/virtual-private-networks/l2tp)** | + | `/interface/l2tp-client add connect-to=192.168.88.1@vrf1 name=l2tp-out1 user=l2tp-client` |
 | **[MPLS](/docs/user-guides/routing-and-networking-protocols/mpls)** | + | `/mpls/ldp/add vrf=vrf1` |
 | **[Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch)** | + | `/tool/netwatch/add host=192.168.88.1@vrf1` |
 | **[NTP](/docs/system-information-and-utilities/ntp)** | + | <code>/system/ntp/client/set vrf=vrf1</code><br/><code>/system/ntp/server/set vrf=vrf1</code> |
@@ -127,13 +127,13 @@ Columns: NAME, PORT, CERTIFICATE, VRF
 | **[IPIP](/docs/virtual-private-networks/ipip)** | + | `/interface/ipip/add remote-address=192.168.1.1@vrf1` |
 | **[GRE](/docs/virtual-private-networks/gre)** | + | `/interface/gre/add remote-address=192.168.1.1@vrf1` |
 | **[SSTP-client](/docs/virtual-private-networks/sstp#sstp-client)** | + | `/interface/sstp-client/add connect-to=192.168.1.1@vrf1` |
-| **[OVPN server and client](/docs/virtual-private-networks/openvpn)** | + | `/interface/ovpn-client/add connect-to=192.168.1.1@vrf1` |
+| **[OVPN 服务器和客户端](/docs/virtual-private-networks/openvpn)** | + | `/interface/ovpn-client/add connect-to=192.168.1.1@vrf1` |
 | **[L2TP-ether](/docs/virtual-private-networks/l2tp#l2tp-ether)** | + | `/interface/l2tp-ether/add connect-to=192.168.2.2@vrf` |
 | **[VXLAN](/docs/bridging-and-switching/vxlan)** | + | `/interface/vxlan/add vni=10 vtep-vrf=vrf1` |
 | **[Fetch](/docs/system-information-and-utilities/fetch)** | + | `/tool/fetch address=10.155.28.236@vrf1 mode=ftp src-path=my_file.pcap user=admin password=""` |
-| **[DNS](/docs/network-management/dns)** | + <br/> Starting from RouterOS v7.21 | Specifies in which VRF the router will listen for DNS queries.<br/><code>/ip/dns/set vrf=vrf1</code><br/>Specifies which VRF is used to contact upstream servers.<br/><code>/ip/dns/set servers=8.8.8.8@vrf1</code> |
-| **[DHCP-Relay](/docs/network-management/dhcp/relay)** | + <br/> Starting from RouterOS v7.15 | <code>/ip/dhcp-relay/set dhcp-server-vrf=vrf1</code><br/><em>If the DHCP client is in the same VRF, a special parameter in the "ip dhcp-relay" configuration is not needed.</em> |
-| **[Remote logging](/docs/diagnostics-monitoring-and-troubleshooting/log)** | + <br/> Starting from RouterOS v7.19 | `/system/logging/action add name=remote1 remote=192.168.1.1 target=remote vrf=vrf1` |
+| **[DNS](/docs/network-management/dns)** | + <br/> 从 RouterOS v7.21 开始 | 指定路由器在哪个 VRF 中监听 DNS 查询。<br/><code>/ip/dns/set vrf=vrf1</code><br/>指定用于联系上游服务器的 VRF。<br/><code>/ip/dns/set servers=8.8.8.8@vrf1</code> |
+| **[DHCP-Relay](/docs/network-management/dhcp/relay)** | + <br/> 从 RouterOS v7.15 开始 | <code>/ip/dhcp-relay/set dhcp-server-vrf=vrf1</code><br/><em>如果 DHCP 客户端位于同一 VRF 中，则无需在“ip dhcp-relay”配置中设置特殊参数。</em> |
+| **[远程日志](/docs/diagnostics-monitoring-and-troubleshooting/log)** | + <br/> 从 RouterOS v7.19 开始 | `/system/logging/action add name=remote1 remote=192.168.1.1 target=remote vrf=vrf1` |
 
 ## 防火墙中的 VRF 接口 {#vrf-interfaces-in-firewall}
 

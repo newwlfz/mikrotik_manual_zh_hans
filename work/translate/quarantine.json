@@ -1,43 +1,88 @@
 {
  "schema": 1,
- "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:2",
- "updated_at": "2026-12-20T16:16:13.566Z",
+ "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:3",
+ "updated_at": "2026-12-20T18:03:12.092Z",
  "entries": {
-  "docs/hardware/mtu-in-routeros.md:81846d9205872400": {
-   "file": "docs/hardware/mtu-in-routeros.md",
-   "block_hash": "81846d9205872400",
-   "failures": 3,
-   "first_failure_at": "2026-12-20T15:58:34.975Z",
-   "last_failure_at": "2026-12-20T16:15:51.263Z",
-   "reason": "model-kept-english-after-retry",
-   "until": 1797804951263
+  "docs-7.24/developer-guides/scripting.md:a25b830d40b4c4e7": {
+   "file": "docs-7.24/developer-guides/scripting.md",
+   "block_hash": "a25b830d40b4c4e7",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T17:55:26.299Z",
+   "last_failure_at": "2026-12-20T17:55:26.299Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
   },
-  "docs/hardware/mtu-in-routeros.md:7a44c25cb18e0ce5": {
-   "file": "docs/hardware/mtu-in-routeros.md",
-   "block_hash": "7a44c25cb18e0ce5",
-   "failures": 3,
-   "first_failure_at": "2026-12-20T15:58:46.947Z",
-   "last_failure_at": "2026-12-20T16:16:02.990Z",
-   "reason": "model-kept-english-after-retry",
-   "until": 1797804962990
+  "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md:67ae99d0bf256f77": {
+   "file": "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+   "block_hash": "67ae99d0bf256f77",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T17:55:32.861Z",
+   "last_failure_at": "2026-12-20T17:55:32.861Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
   },
-  "docs/hardware/lcd-touchscreen.md:2aea3640e6f42f05": {
-   "file": "docs/hardware/lcd-touchscreen.md",
-   "block_hash": "2aea3640e6f42f05",
-   "failures": 3,
-   "first_failure_at": "2026-12-20T15:58:47.413Z",
-   "last_failure_at": "2026-12-20T16:15:38.293Z",
-   "reason": "model-kept-english-after-retry",
-   "until": 1797804938293
+  "docs-7.24/wireless/abgn/wireless-interface.md:c6d4bd9f060344b8": {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "block_hash": "c6d4bd9f060344b8",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T17:57:11.190Z",
+   "last_failure_at": "2026-12-20T17:57:11.190Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
   },
-  "docs/hardware/lcd-touchscreen.md:d92f9f8a68ff4d71": {
-   "file": "docs/hardware/lcd-touchscreen.md",
-   "block_hash": "d92f9f8a68ff4d71",
-   "failures": 3,
-   "first_failure_at": "2026-12-20T15:58:50.056Z",
-   "last_failure_at": "2026-12-20T16:15:40.230Z",
-   "reason": "model-kept-english-after-retry",
-   "until": 1797804940230
+  "docs-7.25/wireless/abgn/wireless-interface.md:c6d4bd9f060344b8": {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "block_hash": "c6d4bd9f060344b8",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T17:59:56.696Z",
+   "last_failure_at": "2026-12-20T17:59:56.696Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md:3dc63275ea98175e": {
+   "file": "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+   "block_hash": "3dc63275ea98175e",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T18:00:15.198Z",
+   "last_failure_at": "2026-12-20T18:00:15.198Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "docs/internet-of-things/bluetooth.md:67006815d3ea978d": {
+   "file": "docs/internet-of-things/bluetooth.md",
+   "block_hash": "67006815d3ea978d",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T18:01:00.207Z",
+   "last_failure_at": "2026-12-20T18:01:00.207Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "docs/developer-guides/scripting.md:667796503265c8f3": {
+   "file": "docs/developer-guides/scripting.md",
+   "block_hash": "667796503265c8f3",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T18:01:45.141Z",
+   "last_failure_at": "2026-12-20T18:01:45.141Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "hub-docs/CONTRACT.md:fb0323aac0389011": {
+   "file": "hub-docs/CONTRACT.md",
+   "block_hash": "fb0323aac0389011",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T18:02:51.734Z",
+   "last_failure_at": "2026-12-20T18:02:51.734Z",
+   "reason": "table-rows-untranslated:2",
+   "until": 0
+  },
+  "hub-docs/CONTRACT.md:0d98ed66af3d7a4c": {
+   "file": "hub-docs/CONTRACT.md",
+   "block_hash": "0d98ed66af3d7a4c",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T18:03:11.962Z",
+   "last_failure_at": "2026-12-20T18:03:11.962Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
   }
  }
 }

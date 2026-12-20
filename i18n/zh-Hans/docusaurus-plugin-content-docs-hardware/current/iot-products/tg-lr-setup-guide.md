@@ -3,7 +3,7 @@ title: "TG-LR82 / TG-LR92 用户手册"
 slug: /tg-lr-setup-guide
 source: https://manual.mikrotik.com/hardware/tg-lr-setup-guide
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -399,8 +399,8 @@ data activity-cfg 1,1,8,63
 | IDLE | LOW2 | sample &gt; *level1-th* |
 | LOW2 | LOW1 | sample &lt; *level2-th* 至少 5 秒 |
 | LOW1 | LOW2 | sample &gt; *level1-th* |
-| LOW2 | HIGH | sample &gt; *level2-th* at least *level2-cnt* times |
-| LOW1 | IDLE | sample &lt; *level1-th* at least 5s |
+| LOW2 | HIGH | sample &gt; *level2-th* 至少 *level2-cnt* 次 |
+| LOW1 | IDLE | sample &lt; *level1-th* 至少 5 秒 |
 | HIGH | LOW1 | sample &lt; *level2-th* 至少 5 秒 |
 
 将配置文件 #0 设置为双模并将阈值设为 0.25G 和 0.5G 的示例：

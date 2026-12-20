@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -84,11 +84,11 @@ node tools/translate/index.mjs verify --all-locales --no-compile
 
 | 资源 | 路径 | 解析器 |
 | --- | --- | --- |
-| overlay root | `i18n/<locale>/<plugin>[/current \| /version-<v>]` | `overlayRootFor(locale, section)`, `sectionsFor(locale)` |
-| glossary | `config/glossary/<locale>.yml` | `glossaryFile(locale)` |
-| page patches | `config/translation-patches/<locale>/<section>/<page>.yml` | `patchDir(locale)` |
-| global TM | `work/translate/tm-global.<locale>.json` | `tmFile(locale)` / `tmFileFor(locale)` |
-| known translations | top-level key `<locale>` in `config/known-translations.yml` | locale repository's `apply-known-translations.mjs --locale=<tag>` (no such script here) |
+| overlay 根目录 | `i18n/<locale>/<plugin>[/current \| /version-<v>]` | `overlayRootFor(locale, section)`、`sectionsFor(locale)` |
+| 术语表 | `config/glossary/<locale>.yml` | `glossaryFile(locale)` |
+| 页面补丁 | `config/translation-patches/<locale>/<section>/<page>.yml` | `patchDir(locale)` |
+| 全局 TM | `work/translate/tm-global.<locale>.json` | `tmFile(locale)` / `tmFileFor(locale)` |
+| known translations | top-level key `<locale>` in `config/known-translations.yml` |locale 仓库的 `apply-known-translations.mjs --locale=<tag>`（此处没有该脚本）|
 | llms.txt | `build/llms.txt`（源语言）、`build/<locale>/…`；完整的 `llms-full.txt` 由插件写入各语言/版本的相同目录（`build/llms-full.txt`、`build/<locale>/llms-full.txt`、`build/docs/<v>/llms-full.txt`） | `tools/build/llms.mjs` 遍历 `resolveLocales()`；全文文件由 `build:slim` 保留，仅允许删除未被任何 `llms.txt` 引用的带版本副本（默认会报告） |
 
 章节到插件的映射：`docs` / `docs-<version>` → `docusaurus-plugin-content-docs`（使用 `current` 或 `version-<v>` 槽位）；`hardware` → `docusaurus-plugin-content-docs-hardware`（使用 `current`）；`blog` / `changelog` → `docusaurus-plugin-content-blog` / `-blog-changelog`（无槽位；blog 插件未做版本化）。

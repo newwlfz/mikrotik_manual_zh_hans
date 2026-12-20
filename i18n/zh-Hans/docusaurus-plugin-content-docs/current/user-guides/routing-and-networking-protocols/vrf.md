@@ -8,7 +8,7 @@ tags:
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/vrf
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -153,29 +153,29 @@ Columns: NAME, PORT, PROTO, VRF, MAX-SESSIONS
 | 服务 | 配置 |
 | :-- | :-- |
 | [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp) | <code>/routing/bgp/template/add name=bgp-template1 vrf=vrf1</code><br/><code>/routing/bgp/vpls/add name=bgp-vpls1 site-id=10 vrf=vrf1</code><br/><code>/routing/bgp/vpn/add instance=bgp1 vrf=vrf1 ...</code> |
-| [DHCP relay](/docs/network-management/dhcp/relay) | <code>/ip/dhcp-relay/add dhcp-server-vrf=vrf1 ...</code><br/>Not needed when the DHCP server is in the same VRF as the client. |
-| [DNS](/docs/network-management/dns) | <code>/ip/dns/set vrf=vrf1</code> sets the VRF where the router listens for DNS queries.<br/><code>/ip/dns/set servers=8.8.8.8@vrf1</code> sets the VRF used to reach an upstream server. |
-| [Email](/docs/system-information-and-utilities/e-mail) | `/tool/e-mail/set server=192.168.88.1 vrf=vrf1` |
+| [DHCP Relay](/docs/network-management/dhcp/relay) | <code>/ip/dhcp-relay/add dhcp-server-vrf=vrf1 ...</code><br/>当 DHCP Server 与客户端位于同一 VRF 时无需配置。 |
+| [DNS](/docs/network-management/dns) | <code>/ip/dns/set vrf=vrf1</code> 设置路由器监听 DNS 查询的 VRF。<br/><code>/ip/dns/set servers=8.8.8.8@vrf1</code> 设置用于访问上游服务器的 VRF。 |
+| [电子邮件](/docs/system-information-and-utilities/e-mail) | `/tool/e-mail/set server=192.168.88.1 vrf=vrf1` |
 | [EoIP](/docs/virtual-private-networks/eoip) | `/interface/eoip/add remote-address=192.168.1.1@vrf1 tunnel-id=1` |
 | [Fetch](/docs/system-information-and-utilities/fetch) | `/tool/fetch address=192.168.1.2@vrf1 mode=ftp src-path=file.txt` |
 | [GRE](/docs/virtual-private-networks/gre) | `/interface/gre/add remote-address=192.168.1.1@vrf1` |
-| [IP services](/docs/system-information-and-utilities/services) | <code>/ip/service/set ftp vrf=vrf1</code><br/>Each service in <code>/ip/service</code> has its own <code>vrf</code>: <code>ftp</code>, <code>ssh</code>, <code>telnet</code>, <code>www</code>, <code>www-ssl</code>, <code>winbox</code>, <code>api</code>, <code>api-ssl</code> and <code>reverse-proxy</code>. |
+| [IP 服务](/docs/system-information-and-utilities/services) | <code>/ip/service/set ftp vrf=vrf1</code><br/><code>/ip/service</code> 中的每个服务都有各自的 <code>vrf</code>：<code>ftp</code>、<code>ssh</code>、<code>telnet</code>、<code>www</code>、<code>www-ssl</code>、<code>winbox</code>、<code>api</code>、<code>api-ssl</code> 和 <code>reverse-proxy</code>。 |
 | [IPIP](/docs/virtual-private-networks/ipip) | `/interface/ipip/add remote-address=192.168.1.1@vrf1` |
-| [L2TP client](/docs/virtual-private-networks/l2tp) | `/interface/l2tp-client/add connect-to=192.168.88.1@vrf1 name=l2tp-out1 user=l2tp-client` |
+| [L2TP 客户端](/docs/virtual-private-networks/l2tp) | `/interface/l2tp-client/add connect-to=192.168.88.1@vrf1 name=l2tp-out1 user=l2tp-client` |
 | [L2TP-ether](/docs/virtual-private-networks/l2tp) | `/interface/l2tp-ether/add connect-to=192.168.2.2@vrf1` |
 | [MPLS LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) | `/mpls/ldp/add afi=ip vrf=vrf1 lsr-id=192.168.1.1` |
-| [Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch) | <code>/tool/netwatch/add host=192.168.88.1@vrf1</code><br/>The probe target accepts <code>@vrf</code>. The <code>dns</code> probe's <code>dns-server</code> field does not. Use a VRF-qualified upstream server in <code>/ip/dns</code>. |
+| [Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch) | <code>/tool/netwatch/add host=192.168.88.1@vrf1</code><br/>探测目标支持 <code>@vrf</code>。<code>dns</code> 探测的 <code>dns-server</code> 字段不支持。请在 <code>/ip/dns</code> 中使用带 VRF 限定的上游服务器。 |
 | [NTP](/docs/system-information-and-utilities/ntp) | <code>/system/ntp/client/set vrf=vrf1</code><br/><code>/system/ntp/server/set vrf=vrf1</code> |
-| [OpenVPN server and client](/docs/virtual-private-networks/openvpn) | <code>/interface/ovpn-client/add connect-to=192.168.1.1@vrf1</code><br/>The OpenVPN server has a <code>vrf</code> parameter in <code>/interface/ovpn-server/server</code>. |
+| [OpenVPN 服务器和客户端](/docs/virtual-private-networks/openvpn) | <code>/interface/ovpn-client/add connect-to=192.168.1.1@vrf1</code><br/>OpenVPN 服务器在 <code>/interface/ovpn-server/server</code> 中有一个 <code>vrf</code> 参数。 |
 | [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) | `/routing/ospf/instance/add name=ospf-instance-1 vrf=vrf1` |
 | [Ping](/docs/diagnostics-monitoring-and-troubleshooting/ping) | `/ping 192.168.88.1 vrf=vrf1` |
 | [RADIUS](/docs/authentication-authorization-accounting/radius) | <code>/radius/add address=192.168.88.1@vrf1</code><br/><code>/radius/incoming/set vrf=vrf1</code> |
-| [Remote logging](/docs/diagnostics-monitoring-and-troubleshooting/log) | `/system/logging/action/add name=remote1 target=remote remote=192.168.1.1 vrf=vrf1` |
+| [远程日志](/docs/diagnostics-monitoring-and-troubleshooting/log) | `/system/logging/action/add name=remote1 target=remote remote=192.168.1.1 vrf=vrf1` |
 | [RIP](/docs/user-guides/routing-and-networking-protocols/unicast/rip) | `/routing/rip/instance/add name=rip-instance-1 vrf=vrf1` |
 | [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) | `/routing/rpki/add group=rpki1 address=192.168.1.2 port=323 vrf=vrf1` |
 | [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp) | `/snmp/set vrf=vrf1` |
-| [SSTP client](/docs/virtual-private-networks/sstp) | `/interface/sstp-client/add connect-to=192.168.1.1@vrf1` |
-| [VXLAN](/docs/bridging-and-switching/vxlan) | <code>/interface/vxlan/add vni=10 vtep-vrf=vrf1 port=8472</code><br/>VXLAN interfaces with different <code>vtep-vrf</code> values need different UDP ports. |
+| [SSTP 客户端](/docs/virtual-private-networks/sstp) | `/interface/sstp-client/add connect-to=192.168.1.1@vrf1` |
+| [VXLAN](/docs/bridging-and-switching/vxlan) | <code>/interface/vxlan/add vni=10 vtep-vrf=vrf1 port=8472</code><br/><code>vtep-vrf</code> 值不同的 VXLAN 接口需要使用不同的 UDP 端口。 |
 
 ## 在防火墙中匹配 VRF 流量 {#match-vrf-traffic-in-the-firewall}
 

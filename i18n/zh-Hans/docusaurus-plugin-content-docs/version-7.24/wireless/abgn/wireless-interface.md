@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -42,7 +42,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **arp-timeout** (*auto \| integer*; Default: **auto**) | ARP 超时是指不再收到来自该 IP 的数据包后，ARP 记录在 ARP 表中保留的时间。值 **auto** 等于 **/ip/settings** 中 **arp-timeout** 的值，默认值为 30s。 |
 | **band** (*2ghz-b \| 2ghz-b/g \| 2ghz-b/g/n \| 2ghz-onlyg \| 2ghz-onlyn \| 5ghz-a \| 5ghz-a/n \| 5ghz-onlyn \| 5ghz-a/n/ac \| 5ghz-onlyac \| 5ghz-n/ac*; Default: ) | 定义所使用的数据速率、信道频率和信道宽度的集合。 |
 | **basic-rates-a/g** (*12Mbps \| 18Mbps \| 24Mbps \| 36Mbps \| 48Mbps \| 54Mbps \| 6Mbps \| 9Mbps*; Default: **6Mbps**) | 与 **basic-rates-b** 属性类似，但用于 5ghz、5ghz-10mhz、5ghz-5mhz、5ghz-turbo、2.4ghz-b/g、2.4ghz-onlyg、2ghz-10mhz、2ghz-5mhz 和 2.4ghz-g-turbo 频段。 |
-| **basic-rates-b** (*11Mbps \| 1Mbps \| 2Mbps \| 5.5Mbps*; Default: **1Mbps**) | List of basic rates, used for 2.4ghz-b, 2.4ghz-b/g and 2.4ghz-onlyg bands. Client will connect to AP only if it supports all basic rates announced by the AP. AP will establish WDS link only if it supports all basic rates of the other AP. <br/>This property has effect only in AP modes, and when value of <strong>rate-set</strong> is configured. |
+| **basic-rates-b**（*11Mbps \| 1Mbps \| 2Mbps \| 5.5Mbps*；默认：**1Mbps**） | 基本速率列表，用于 2.4ghz-b、2.4ghz-b/g 和 2.4ghz-onlyg 频段。只有当客户端支持 AP 通告的所有基本速率时，客户端才会连接到 AP。只有当另一台 AP 的所有基本速率都得到支持时，AP 才会建立 WDS 链路。<br/>该属性仅在 AP 模式下生效，且需配置 <strong>rate-set</strong> 的值。 |
 | **bridge-mode** (*disabled \| enabled*; Default: **enabled**) | 允许使用 station-bridge 模式。[Wireless Station Modes](/docs/wireless/user-guides/wireless-station-modes) |
 | **burst-time** (*integer \| disabled*; Default: **disabled**) | 以微秒为单位的时间，用于在不停止的情况下发送数据。请注意，在 burst-time 微秒期间，该网络中的其他无线网卡将无法发送数据。该设置仅适用于基于 AR5000、AR5001X 和 AR5001X+ 芯片组的网卡。 |
 | **channel-width** (*20/40/80/160mhz-Ceeeeeee \| 20/40/80/160mhz-XXXXXXXX \| 20/40/80/160mhz-eCeeeeee \| 20/40/80/160mhz-eeCeeeee \| 20/40/80/160mhz-eeeCeeee \| 20/40/80/160mhz-eeeeCeee \| 20/40/80/160mhz-eeeeeCee \| 20/40/80/160mhz-eeeeeeCe \| 20/40/80/160mhz-eeeeeeeC \| 20/40/80mhz-Ceee \| 20/40/80mhz-eCee \| 20/40/80mhz-eeCe \| 20/40/80mhz-eeeC \| 20/40/80mhz-XXXX \| 20/40mhz-Ce \| 20/40mhz-eC \| 20/40mhz-XX \| 40mhz-turbo \| 20mhz \| 10mhz \| 5mhz*; Default: **20mhz**) | 扩展信道（如 Ce、eC 等）用于添加额外的 20MHz 扩展信道，并指定其位于控制（主）信道的下方还是上方。扩展信道使 802.11n 设备可使用总计最多 40MHz（802.11ac 最多 160MHz）的频谱，从而提高最大吞吐量。带 XX 和 XXXX 扩展的信道宽度会根据每个频率上同时运行的设备数量，自动扫描较不拥挤的控制信道频率，并自动选择“C”——控制信道频率。 |
@@ -115,7 +115,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **vht-basic-mcs** (*none \| MCS 0-7 \| MCS 0-8 \| MCS 0-9*; Default: **MCS 0-7**) | 每个连接客户端都必须支持的<a href="https://en.wikipedia.org/wiki/IEEE_802.11ac#Data_rates_and_speed" target="_blank" rel="noopener noreferrer">调制与编码方案</a>。MCS 规范请参阅 802.11ac。可为每个空间流设置 MCS 区间 <br/><ul><li><em>none</em> - 不使用所选空间流</li><li><em>MCS 0-7</em> - 客户端必须支持 MCS-0 至 MCS-7</li><li><em>MCS 0-8</em> - 客户端必须支持 MCS-0 至 MCS-8</li><li><em>MCS 0-9</em> - 客户端必须支持 MCS-0 至 MCS-9</li></ul> |
 | **vht-supported-mcs** (*none \| MCS 0-7 \| MCS 0-8 \| MCS 0-9*; Default: **MCS 0-9**) | 该设备通告为支持的<a href="https://en.wikipedia.org/wiki/IEEE_802.11ac#Data_rates_and_speed" target="_blank" rel="noopener noreferrer">调制与编码方案</a>。MCS 规范请参阅 802.11ac。可为每个空间流设置 MCS 区间 <br/><ul><li><em>none</em> - 不使用所选空间流</li><li><em>MCS 0-7</em> - 设备通告支持 MCS-0 至 MCS-7</li><li><em>MCS 0-8</em> - 设备通告支持 MCS-0 至 MCS-8</li><li><em>MCS 0-9</em> - 设备通告支持 MCS-0 至 MCS-9</li></ul> |
 | **wds-cost-range** (*start [-end] integer[1..200000000]*; Default: **50-150**) | WDS 链路的网桥端口开销会根据测得的链路吞吐量自动调整。如果开销变化超过 10%，或距上次调整已超过 20 秒，则每 5 秒重新计算并调整端口开销。将该属性设置为 <em>0</em> 会禁用自动开销调整。<br/>自动调整对已手动配置为网桥端口的 WDS 链路不起作用。 |
-| **wds-default-bridge** (*string \| none*; Default: **none**) | 当 WDS 链路建立且 wds 接口状态变为 *running* 时，该接口将作为网桥端口添加到该属性指定的网桥接口。当 WDS 链路丢失时，wds 接口会从网桥中移除。如果 WDS 链路激活时 wds 接口已包含在某个网桥配置中，则不会将其添加到 指定的网桥，并且将（需要编辑） |
+| **wds-default-bridge** (*string \| none*; Default: **none**) | 当 WDS 链路建立且 wds 接口状态变为 *running* 时，该接口将作为网桥端口添加到该属性指定的网桥接口。当 WDS 链路丢失时，wds 接口会从网桥中移除。如果 WDS 链路激活时 wds 接口已包含在某个网桥配置中，则不会将其添加到指定的网桥，并且需要对其进行编辑。 |
 | **wds-default-cost** (*integer [1..200000000]*; Default: **100**) | WDS 链路的初始网桥端口开销。 |
 | **wds-ignore-ssid** (*yes \| no*; Default: **no**) | 默认情况下，两个 AP 之间只有在工作于同一频率且具有相同的 SSID 值时才能创建 WDS 链路。如果该属性设置为 *yes*，则不检查远端 AP 的 SSID。该属性对来自 *station-wds* 模式客户端的连接没有影响。如果 **wds-mode** 为 *static-mesh* 或 *dynamic-mesh*，它也不起作用。 |
 | **wds-mode** (*disabled \| dynamic \| dynamic-mesh \| static \| static-mesh*; Default: **disabled**) | 控制如何与其他设备（AP 和处于 <em>station-wds</em> 模式的客户端）建立 WDS 链路。<ul><li><em>disabled</em> 不允许 WDS 链路。</li><li><em>static</em> 仅允许在 WDS 中手动配置的 WDS 链路</li><li><em>dynamic</em> 还允许与未在 WDS 中配置的设备建立 WDS 链路，并动态创建所需条目。此类动态 WDS 条目在与另一 AP 的连接丢失后会自动移除。</li></ul> -mesh 模式使用不同（更好）的方法在 AP 之间建立链路，与处于非 mesh 模式的 AP 不兼容。该方法可避免仅由两个 AP 之一创建的单向 WDS 链路，此类链路无法传递任何数据。当 AP 或 station 与另一 AP 建立 WDS 连接时，它会使用 connect-list 检查该连接是否被允许。如果处于 station-wds 模式的 station 正与 AP 建立连接，则 AP 使用 access-list 检查该连接是否被允许。如果模式为 station-wds，则该属性不起作用。 |

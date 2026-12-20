@@ -6,9 +6,9 @@ tags:
   - 'time-synchronization'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/ntp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:10:54.023Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 

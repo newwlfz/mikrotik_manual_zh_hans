@@ -8,10 +8,10 @@ tags:
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 sidebar_label: "蓝牙"
 ---
 
@@ -147,9 +147,9 @@ Columns: NAME, TYPE, DATA
 
 | 属性 | 说明 |
 | :-- | :-- |
-| **data** (*string*; Default: ) | 定义广播数据包载荷中的 AdvData 部分 |
-| **name**(*string*; Default: ) | AD 结构的描述性名称 |
-| **type** (complete-local-name \| manufacturer-data \| short-local-name \| service-data; Default: ) | 用于设置 AD 结构类型的选项：<br/><ul><li>0x08 “Shortened Local Name”（“text” 格式）</li><li>0x09 “Complete Local Name”（“text” 格式）</li><li>0xFF “Manufacturer Specific Data”（“hex” 格式）</li><li>0x20 “Service Data 32-bit”（“hex” 格式）</li></ul> |
+| **data** (*string*；默认：) | 定义广播数据包载荷中的 AdvData 部分 |
+| **name**(*string*；默认：) | AD 结构的描述性名称 |
+| **type** (complete-local-name \| manufacturer-data \| short-local-name \| service-data；默认：) | 用于设置 AD 结构类型的选项：<br/><ul><li>0x08 “Shortened Local Name”（“text” 格式）</li><li>0x09 “Complete Local Name”（“text” 格式）</li><li>0xFF “Manufacturer Specific Data”（“hex” 格式）</li><li>0x20 “Service Data 32-bit”（“hex” 格式）</li></ul> |
 
 例如，若选择 “Shortened Local Name” 类型，并将 “data” 字段配置为 “TEST” → 载荷的 AdvData 部分将如下所示：
 

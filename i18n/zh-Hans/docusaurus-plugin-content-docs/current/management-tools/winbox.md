@@ -10,7 +10,7 @@ tags:
   - 'native'
 source: https://manual.mikrotik.com/docs/management-tools/winbox
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -140,13 +140,13 @@ Login 部分用于输入设备凭据并连接到设备。其元素包括：
 
 | 元素 | 说明 |
 | :-- | :-- |
-| ![Connect to](/img/ba6119c88366e59f.webp) | **Connect to** - Address field. Supported address formats are: MAC, IPv4, [IPv6], domain name. (IPv6 should specifically be used in square brackets) You can also enter a custom port after the IP address, separated by a colon (e.g., `192.168.88.1:9999`). The port can be changed in the RouterOS [Services](/docs/system-information-and-utilities/services) menu.|
-| ![Login](/img/48b728812eb60cb5.webp) | **Login** - Username field. |
-| ![Password](/img/4c715bee1070dff3.webp) | **Password** - Password field. The Remember password check mark can be used to save passwords between sessions.|
-| ![Workspace](/img/12aefa4d5651b1ce.webp) | **Workspace** - Workspace selection dropdown menu. (see Workspaces section)|
-| ![RoMON Agent](/img/dea95d1cb5b5575b.webp) | **RoMON Agent** - RoMON Agent selection dropdown menu. Allows to connect to the device using MAC address through RoMON "proxy". For more information see [RoMON documentation](/docs/management-tools/romon). |
-| ![Connect](/img/56461866eb1dea40.webp) | <strong>Connect</strong> - connect button cluster: <br/> - <strong>Connect</strong> - initiates connection to the router <br/> - <strong>Connect to RoMON</strong> - initiates connection to the RoMON "proxy". For more information see <a href="/docs/management-tools/romon">RoMON documentation</a>. <br/> - <strong>Open in new</strong> - when enabled, opens the router's configuration interface in a new window. (works only with the <strong>Connect</strong> button, not with <strong>Connect to RoMON</strong> button) |
-| ![Save to list](/img/655213734ab64f3e.webp) | <strong>Save to list</strong> - Allows to save router credentials to the Saved list. Additional parameters: <br/> - <strong>Group</strong> - the group the entry will belong to, which allows for easier sorting of saved entries <br/> - <strong>Comment</strong> - allows to add device description or other useful information <br/> - <strong>with password</strong> - when enabled, the password is saved along with other credentials. If disabled, the password must be entered manually each time a saved entry is used. |
+| ![连接到](/img/ba6119c88366e59f.webp) | **Connect to** - 地址字段。支持的地址格式为：MAC、IPv4、[IPv6]、域名。（IPv6 应专门放在方括号内使用）也可以在 IP 地址后输入自定义端口，以冒号分隔（例如 `192.168.88.1:9999`）。端口可在 RouterOS [Services](/docs/system-information-and-utilities/services) 菜单中更改。|
+| ![登录](/img/48b728812eb60cb5.webp) | **Login** - 用户名字段。 |
+| ![密码](/img/4c715bee1070dff3.webp) | **Password** - 密码字段。“Remember password”复选框可用于在会话之间保存密码。|
+| ![工作区](/img/12aefa4d5651b1ce.webp) | **Workspace** - 工作区选择下拉菜单。（请参阅 Workspaces 章节）|
+| ![RoMON 代理](/img/dea95d1cb5b5575b.webp) | **RoMON Agent** - RoMON 代理选择下拉菜单。允许通过 RoMON “代理”使用 MAC 地址连接到设备。详情请参阅 [RoMON 文档](/docs/management-tools/romon)。 |
+| ![连接](/img/56461866eb1dea40.webp) | <strong>Connect</strong> - 连接按钮组：<br/> - <strong>Connect</strong> - 发起与路由器的连接 <br/> - <strong>Connect to RoMON</strong> - 发起与 RoMON “代理”的连接。详情请参阅 <a href="/docs/management-tools/romon">RoMON 文档</a>。 <br/> - <strong>Open in new</strong> - 启用后，在新窗口中打开路由器的配置界面。（仅适用于 <strong>Connect</strong> 按钮，不适用于 <strong>Connect to RoMON</strong> 按钮） |
+| ![保存到列表](/img/655213734ab64f3e.webp) | <strong>Save to list</strong> - 可将路由器凭据保存到“Saved”列表。其他参数：<br/> - <strong>Group</strong> - 条目所属的组，便于对已保存条目进行排序 <br/> - <strong>Comment</strong> - 可添加设备描述或其他有用信息 <br/> - <strong>with password</strong> - 启用后，密码会与其他凭据一起保存。禁用后，每次使用已保存条目时都必须手动输入密码。 |
 
 :::warning
 连接设备时，请尽可能使用 IP 地址。MAC 会话使用网络广播，并非 100% 可靠。
@@ -296,10 +296,10 @@ WinBox 支持叠加多个筛选器。选择 **[+]** 添加另一个筛选器，�
 
 | 元素 | 说明 |
 | :-- | :-- |
-| ![Create new session](/img/656345c7a9ef49c4.webp) | **Create new session** - Located on the top right. This button opens new WinBox window. |
-| ![Settings/App information](/img/07c12793af5f66be.webp) | <strong>Settings/App information</strong> - Located on the top right. Opens dropdown menu with the following elements: <br/> - <strong>Settings</strong> - GUI Settings menu <br/> - <strong>Shortcuts</strong> - information about available shortcut combinations <br/> - <strong>About</strong> - application information such as version, useful links, licenses information <br/> - <strong>Quit</strong> - close WinBox application |
-| ![WinBox update notification](/img/2c3ee497272e4f8b.webp) | **WinBox update notification** - Located on the top right. **Appears only when WinBox update is available**, allows to download latest version of WinBox without accessing [MikroTik website](https://mikrotik.com/winbox). |
-| ![RouterOS update notification](/img/8ce5670532f5a0cd.webp) | **RouterOS update notification** - Located on the top right. **Appears only in configuration interface when RouterOS update is available**, allows to download latest version of RouterOS without accessing [package menu](/docs/getting-started/installation-and-upgrade/packages#install-a-package-from-the-router) or manually uploading packages. |
+| ![创建新会话](/img/656345c7a9ef49c4.webp) | **Create new session** - 位于右上角。此按钮可打开新的 WinBox 窗口。 |
+| ![设置/应用信息](/img/07c12793af5f66be.webp) | <strong>Settings/App information</strong> - 位于右上角。打开的下拉菜单包含以下元素：<br/> - <strong>Settings</strong> - GUI 设置菜单 <br/> - <strong>Shortcuts</strong> - 有关可用快捷键组合的信息 <br/> - <strong>About</strong> - 应用信息，例如版本、实用链接、许可证信息 <br/> - <strong>Quit</strong> - 关闭 WinBox 应用程序 |
+| ![WinBox 更新通知](/img/2c3ee497272e4f8b.webp) | **WinBox update notification** - 位于右上角。**仅在 WinBox 更新可用时显示**，允许下载最新版本的 WinBox，而无需访问 [MikroTik 网站](https://mikrotik.com/winbox)。 |
+| ![RouterOS 更新通知](/img/8ce5670532f5a0cd.webp) | **RouterOS update notification** - 位于右上角。**仅在 RouterOS 更新可用时显示于配置界面**，允许下载最新版本的 RouterOS，而无需访问 [软件包菜单](/docs/getting-started/installation-and-upgrade/packages#install-a-package-from-the-router) 或手动上传软件包。 |
 
 ### GUI 设置菜单 {#gui-settings-menu}
 
@@ -311,19 +311,19 @@ WinBox v4 提供高级 GUI 自定义菜单，可更改 WinBox 显示信息的多
 
 | 元素 | 说明 |
 | :-- | :-- |
-| ![Hide password](/img/0071d3c081c5a292.webp) | **Hide password** - replaces contents of RouterOS sensitive fields with asterisks. ([list of sensitive parameters](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)) |
-| ![Comment Type](/img/06422c69914305bc.webp) | **Comment Type** - selects whether comments are displayed as a header for the entry or as a separate column. |
-| ![Comment column in front](/img/e67aafe2f19cae6f.webp) | **Comment column in front** - when column Comment type is selected ensures that comment is placed before all other columns. |
-| ![Table tools position](/img/73aae9524b6ca127.webp) | **Table tools position** - selects whether tools for the specific table are displayed on the right side of the internal WinBox window or as a single button with dropdown menu in the toolbar of the internal WinBox window. |
-| ![Table column separator](/img/075ca22f0c8c32e9.webp) | **Table column separator** - selects if vertical lines separating columns should be displayed or not.|
-|  | **Confirm item removal** - asks for confirmation before items are removed from tables. |
-| ![Table row height](/img/210763d1255cb84f.webp) | **Table row height** - value from 0 to 20, changes row's vertical padding, higher values provide more padding improving distinction between rows.|
-|  | **Theme** - **Auto**, **Dark** or **Light** color scheme for the application. |
-| ![Resource panel](/img/88c1305c38d4babe.webp) | **Resource panel** - selects whether to display router resource/identity information at the bottom of the WinBox window in the configuration interface.|
-| ![GUI font](/img/391a3e5a7443b343.webp) | <strong>GUI font</strong> - allows to select which font will be used all across the WinBox application. Additional parameters: <br/> - <strong>Regular</strong> - value from 300 to 600, allows to change thickness of regular text all across the WinBox application <br/> - <strong>Bold</strong> - value from -100 to 300, allows to change thickness of bold text all across the WinBox application <br/> - <strong>Spacing</strong> - value from -1 to 1, allows to change spacing between characters. |
-| ![GUI scaling](/img/be14a9269e933e94.webp) | **GUI scaling** - values from 67% to 250%, allows to change size of the UI. Opens sub-menu in the bottom right corner.  **Sub-menu:**  ![GUI scaling sub-menu with Global zoom, UI size and Spacing](/img/1b600d643de7ea0e.webp)  - **Global zoom** - Changes both **UI size** and **Spacing**  - **UI size** - changes size of the UI elements  - **Spacing** - changes spacing between UI elements |
-| ![Buffer size](/img/ee1eeeac8942be20.png) | **Buffer size** - maximum number of lines kept in terminal scrollback (100 to 100000). Applies to newly opened terminals. |
-|  | **GUI file cache** - WinBox caches the GUI files downloaded from routers locally and cleans them automatically; **Clear cache** removes them. |
+| ![隐藏密码](/img/0071d3c081c5a292.webp) | **Hide password** - 将 RouterOS 敏感字段的内容替换为星号。（[敏感参数列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)） |
+| ![注释类型](/img/06422c69914305bc.webp) | **Comment Type** - 选择注释是显示为条目的标题，还是显示为单独的列。 |
+| ![注释列在前](/img/e67aafe2f19cae6f.webp) | **Comment column in front** - 当列类型选择为“Comment Type”时，确保注释位于所有其他列之前。 |
+| ![表格工具位置](/img/73aae9524b6ca127.webp) | **Table tools position** - 选择特定表格的工具是显示在内部 WinBox 窗口的右侧，还是以带下拉菜单的单个按钮形式显示在内部 WinBox 窗口的工具栏中。 |
+| ![表格列分隔符](/img/075ca22f0c8c32e9.webp) | **Table column separator** - 选择是否显示分隔列的垂直线。|
+|  | **Confirm item removal** - 从表格中移除条目前要求确认。 |
+| ![表格行高](/img/210763d1255cb84f.webp) | **Table row height** - 值范围为 0 到 20，可更改行的垂直内边距，较高的值会增加内边距，从而更好地区分行。|
+|  | **Theme** - 应用程序的 **Auto**、**Dark** 或 **Light** 配色方案。 |
+| ![资源面板](/img/88c1305c38d4babe.webp) | **Resource panel** - 选择是否在配置界面的 WinBox 窗口底部显示路由器资源/身份信息。|
+| ![GUI 字体](/img/391a3e5a7443b343.webp) | <strong>GUI font</strong> - 可选择整个 WinBox 应用程序使用的字体。其他参数：<br/> - <strong>Regular</strong> - 值范围为 300 到 600，可更改整个 WinBox 应用程序中常规文本的粗细 <br/> - <strong>Bold</strong> - 值范围为 -100 到 300，可更改整个 WinBox 应用程序中粗体文本的粗细 <br/> - <strong>Spacing</strong> - 值范围为 -1 到 1，可更改字符间距。 |
+| ![GUI 缩放](/img/be14a9269e933e94.webp) | **GUI scaling** - 值范围为 67% 到 250%，可更改 UI 大小。在右下角打开子菜单。  **子菜单：**  ![包含 Global zoom、UI size 和 Spacing 的 GUI 缩放子菜单](/img/1b600d643de7ea0e.webp)  - **Global zoom** - 同时更改 **UI size** 和 **Spacing**  - **UI size** - 更改 UI 元素的大小  - **Spacing** - 更改 UI 元素之间的间距 |
+| ![缓冲区大小](/img/ee1eeeac8942be20.png) | **Buffer size** - 终端回滚缓冲区中保留的最大行数（100 到 100000）。适用于新打开的终端。 |
+|  | **GUI file cache** - WinBox 在本地缓存从路由器下载的 GUI 文件并自动清理；**Clear cache** 会移除这些文件。 |
 
 ### Workspaces
 

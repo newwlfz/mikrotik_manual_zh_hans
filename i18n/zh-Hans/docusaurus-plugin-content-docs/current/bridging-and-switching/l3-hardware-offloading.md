@@ -8,7 +8,7 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/l3-hardware-offloading
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "L3 硬件卸载"
@@ -552,16 +552,16 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 | :-- | :-- | :-- | :-- |
 | IPv4 单播路由 | **HW** |  | 7.1 |
 | IPv6 单播路由 | **HW** | <br/><code>/interface/ethernet/switch/l3hw-settings/set ipv6-hw=yes</code><br/> | 7.6 |
-| IPv4 Multicast Routing | **CPU** |  |  |
-| IPv6 Multicast Routing | **CPU** |  |  |
-| ECMP | **HW** | 多路径路由。L3HW 使用交换芯片自身的 ECMP 哈希掩码，该掩码包含 TCP/UDP 的 L4 端口；对于由硬件转发的 ECMP，已配置的哈希策略会被忽略。FastTrack 卸载的连接遵循内核 FIB 查找，可能选择不同的 nexthop。[FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 对 IPv4 和 IPv6 流量应用 `l4` 策略，且不读取内层头部，因此 `l3-inner` 策略无法为 FastPath 缓存的流量提供按流分发。仅当 ECMP 组中的每条路径都可卸载时，该组才会被卸载：如果任一 nexthop 通过 `l3-hw-offloading=no` 的交换机端口到达，整个组将由 CPU 路由，从而避免硬件和软件哈希以不同方式拆分同一流。 | 7.1 |
-| Blackholes | **HW** | <br/><code>/ip/route/add dst-address=10.0.99.0/24 blackhole</code><br/> | 7.1 |
-| `gateway=<interface_name>` | **CPU/HW** | <br/><code>/ip/route/add dst-address=10.0.0.0/24 gateway=ether1</code><br/><br/> This works only for directly connected networks. Since HW does not know how to send ARP requests, CPU sends an ARP request and waits for a reply to find out the DST MAC address on the first received packet of the connection that matches a DST IP address. After DST MAC is determined, HW entry is added and all further packets will be processed by the switch chip. | 7.1 |
-| Bridge | **HW** | Routing from/to [hardware-offloaded bridge](../bridging-and-switching.md#bridge-hardware-offloading) interface. | 7.1 |
+| IPv4 组播路由 | **CPU** |  |  |
+| IPv6 组播路由 | **CPU** |  |  |
+| ECMP | **HW** | 多路径路由。L3HW 使用交换芯片自身的 ECMP 哈希掩码，该掩码包含 TCP/UDP 的 L4 端口；对于由硬件转发的 ECMP，已配置的哈希策略会被忽略。FastTrack 卸载的连接遵循内核 FIB 查找，可能选择不同的下一跳。[FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 对 IPv4 和 IPv6 流量应用 `l4` 策略，且不读取内层头部，因此 `l3-inner` 策略无法为 FastPath 缓存的流量提供按流分发。仅当 ECMP 组中的每条路径都可卸载时，该组才会被卸载：如果任一下一跳通过 `l3-hw-offloading=no` 的交换机端口到达，整个组将由 CPU 路由，从而避免硬件和软件哈希以不同方式拆分同一流。 | 7.1 |
+| 黑洞路由 | **HW** | <br/><code>/ip/route/add dst-address=10.0.99.0/24 blackhole</code><br/> | 7.1 |
+| `gateway=<interface_name>` | **CPU/HW** | <br/><code>/ip/route/add dst-address=10.0.0.0/24 gateway=ether1</code><br/><br/> 这仅适用于直连网络。由于 HW 不知道如何发送 ARP 请求，CPU 会在收到与目的 IP 地址匹配的连接的第一个数据包时发送 ARP 请求，并等待应答以确定目的 MAC 地址。确定目的 MAC 后，会添加 HW 表项，后续所有数据包将由交换芯片处理。 | 7.1 |
+| 网桥 | **HW** | 与 [硬件卸载网桥](../bridging-and-switching.md#bridge-hardware-offloading) 接口之间进行路由。 | 7.1 |
 | VLAN | **HW** | 在启用了 <a href="/docs/bridging-and-switching#bridge-vlan-filtering">vlan-filtering</a> 的硬件卸载网桥接口上创建的 VLAN 接口之间进行路由。 <br/><br/>在 <a href="#crs8xx-switch-98dx7xxx-series">98DX7xxx</a> 交换机上，也支持在直接创建于以太网交换机端口上的 VLAN 接口之间进行路由。 <br/><br/><code>/interface/vlan</code><br/> | 7.1 |
 | Bonding | **HW** | 在 bonding 接口之间进行路由。 <br/><br/><code>/interface/bonding</code><br/><br/> 仅 <code>802.3ad</code> 和 <code>balance-xor</code> bonding 模式支持硬件卸载。 | 7.1 |
-| IPv4 Firewall | **FW** | Users must choose either HW-accelerated routing or firewall. Firewall rules get processed by the CPU. ***Fasttrack*** connections get offloaded to HW. | 7.1 |
-| IPv4 NAT | **FW** | NAT rules applied to the offloaded ***Fasttrack*** connections get processed by HW too. | 7.1 |
+| IPv4 防火墙 | **FW** | 用户必须二选一：HW 加速路由或防火墙。防火墙规则由 CPU 处理。***Fasttrack*** 连接会卸载到 HW。 | 7.1 |
+| IPv4 NAT | **FW** | 应用于已卸载的 ***Fasttrack*** 连接的 NAT 规则也由 HW 处理。 | 7.1 |
 | MLAG | **N/A** |  |  |
 | VRF | **HW** | [硬件卸载 VRF](./l3-hardware-offloading.md#hardware-offloaded-vrf)。 |  |
 | VRRP | **HW** | 仅处于 master 状态的 VRRP 实例会被卸载。98DX3236、98DX224S、98DX226S 和 98DX2528 交换机不支持。 |  |
@@ -569,7 +569,7 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 | VXLAN | **HW** | 支持硬件卸载的 <a href="/docs/bridging-and-switching/vxlan">VXLAN</a> 数据平面、封装和解封装，包括静态一对一的无标记 VLAN 到 VNI 映射，以及在启用了 VLAN 过滤的网桥内的带标记 VLAN-aware 映射。 <br/><strong>Underlay（路由封装的 VXLAN 数据包）：</strong><br/> 1. 不支持通过 ECMP 使用 VTEP <br/> 2. 不支持通过 bond、网桥、VLAN 接口使用 VTEP（仅支持独立的可路由以太网接口） <br/> 3. 不支持通过组播使用 VTEP <br/> 4. VXLAN-VRF 卸载在运行 <a href="/docs/getting-started/installation-and-upgrade/packages#extra-packages">switch-marvell 软件包</a>的交换机上受支持。在其他交换芯片上，请将 VTEP 保留在 <code>main</code> 中，除非设备支持矩阵明确列出了 VXLAN-VRF 支持 <br/> 5. IPv6 不支持 VTEP <br/><strong>Overlay（在以太网和 VXLAN 之间转发）：</strong><br/> 1. 支持带标记的 VLAN-aware 映射 <br/> 2. 不支持在不同 VXLAN VNI 之间进行路由 <br/> 3. VTEP 之间相互隔离，且没有机制控制它们之间的“horizon”。 <br/> 4. 网桥化的 VXLAN 接口不支持 IGMP snooping。启用 snooping 后，VXLAN 上的 MDB 表项不会被卸载，组播流量在以太网和 VXLAN 之间会受到限制。 <br/> 5. MLAG 不支持网桥化的 VXLAN 接口。 <br/><br/><code>/interface/vxlan</code><br/> |  |
 | MTU | **HW** | 硬件最多支持 8 个 MTU 配置文件。 | 7.1 |
 | QinQ 路由 | **CPU** | 堆叠的可路由 VLAN 接口将失去 L3HW 卸载，而直接创建在网桥接口上的可路由 VLAN 接口仍可使用 HW 卸载。 |  |
-| IPv4 routes with IPv6 nexthops or vice versa | **N/A** |  |  |
+| 使用 IPv6 下一跳的 IPv4 路由，反之亦然 | **N/A** |  |  |
 
 :::warning
 同一流中混合硬件转发的数据包和 FastTrack/CPU 转发的数据包，可能会选择不同的 ECMP 下一跳，从而导致非对称路由和连接重置。

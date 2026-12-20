@@ -3,7 +3,7 @@ title: "FTC21-ups"
 slug: /ftc21-ups
 source: https://manual.mikrotik.com/hardware/ftc21-ups
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -118,34 +118,34 @@ Ether2 提供无源 PoE-out。输出电压通过硬件开关选择：24 V 或 48
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 描述 |
 | --- | --- |
-| **Product Code** | FTC21-ups |
-| **Switch chip model** | 88E6341 |
-| **Operating System** | SwOS Lite |
-| **10/100/1000 Ethernet ports** | 2 |
-| **1G Ethernet ports with PoE-out** | 1 |
-| **SFP ports** | 1（支持 2.5G） |
-| **Number of DC inputs** | 2（DC jack、PoE-in） |
-| **DC jack input voltage** | 24-57 V |
+| **产品代码** | FTC21-ups |
+| **交换芯片型号** | 88E6341 |
+| **操作系统** | SwOS Lite |
+| **10/100/1000 以太网端口** | 2 |
+| **带有 PoE-out 的 1G 以太网端口** | 1 |
+| **SFP 端口** | 1（支持 2.5G） |
+| **DC 输入数量** | 2（DC jack、PoE-in） |
+| **DC jack 输入电压** | 24-57 V |
 | **PoE-in** | 802.3af/at |
-| **PoE-in input voltage** | 48-57 V |
-| **PoE-out ports** | Ether2 |
-| **PoE-out** | Passive PoE, 24 V or 48 V selected with a hardware switch |
-| **Low voltage PoE-out current limit** | 0.625 A |
-| **High voltage PoE-out current limit** | 0.315 A |
-| **Total output power** | 15 W |
-| **Max power consumption** | 28 W |
-| **Max power consumption without attachments** | 3 W |
-| **Battery** | Li-Ion，8.4 V，3500 mAh |
-| **Battery discharge temperature** | -20 °C to +65 °C |
-| **Dimensions** | 268 × 113 × 44 mm |
-| **Operating temperature** | -40 °C to +70 °C |
+| **PoE-in 输入电压** | 48-57 V |
+| **PoE-out 端口** | Ether2 |
+| **PoE-out** | 无源 PoE，通过硬件开关选择 24 V 或 48 V |
+| **低电压 PoE-out 电流限制** | 0.625 A |
+| **高电压 PoE-out 电流限制** | 0.315 A |
+| **总输出功率** | 15 W |
+| **最大功耗** | 28 W |
+| **无附件时的最大功耗** | 3 W |
+| **电池** | Li-Ion，8.4 V，3500 mAh |
+| **电池放电温度** | -20 °C 至 +65 °C |
+| **尺寸** | 268 × 113 × 44 mm |
+| **工作温度** | -40 °C 至 +70 °C |
 | **MTBF** | 25 °C 下约 100,000 小时 |
-| **Cooling type** | 被动散热 |
-| **PCB temperature monitor** | 是 |
-| **Certification** | CE、EAC、ROHS |
-| **IP rating** | IP67 |
+| **散热类型** | 被动散热 |
+| **PCB 温度监控** | 是 |
+| **认证** | CE、EAC、ROHS |
+| **IP 等级** | IP67 |
 
 ## 配件 {#accessories}
 

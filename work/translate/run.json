@@ -1,20 +1,66 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T17:30:32.000Z",
- "finished_at": "2026-12-20T17:33:52.623Z",
+ "started_at": "2026-12-20T17:53:42.605Z",
+ "finished_at": "2026-12-20T18:04:19.918Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 0,
- "translated_blocks": 0,
+ "translated": 25,
+ "translated_blocks": 25,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
+ "llm_translated": 25,
  "tm_reused": 0,
- "pages": 1,
- "block_errors": [],
+ "pages": 39,
+ "block_errors": [
+  {
+   "file": "docs-7.24/developer-guides/scripting.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 命令 | 语法 | 说明 | 示例 | |:--|:--|:--|:--| | **/** | | 进入根菜单。 | | | **..** | | 返回上一"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 菜单 | 参数名称 | 页面链接 | | :-- | :-- | :-- | | `/container` | password | [Container#"
+  },
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 菜单 | 参数名称 | 页面链接 | | :-- | :-- | :-- | | `/container` | password | [Container#"
+  },
+  {
+   "file": "docs/internet-of-things/bluetooth.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 属性 | 说明 | | :-- | :-- | | **data** (*string*; Default: ) | 定义广播数据包载荷中的 AdvData"
+  },
+  {
+   "file": "docs/developer-guides/scripting.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| Command | Syntax | Description | Example | |:--|:--|:--|:--| | **/** | | 转到根菜单"
+  },
+  {
+   "file": "hub-docs/CONTRACT.md",
+   "reason": "table-rows-untranslated:2",
+   "sample": "| Mechanism | Data / configuration | Pipeline stage | Assertion (command) | | --"
+  },
+  {
+   "file": "hub-docs/CONTRACT.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| # | Step | Command / action | Verification command | | --- | --- | --- | --- |"
+  }
+ ],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -134,15 +180,33 @@
   ]
  },
  "pending": {
-  "blocks": 1,
+  "blocks": 12,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 1,
-  "units": 1,
+  "pages": 11,
+  "units": 12,
   "bySection": {
    "docs": {
-    "blocks": 1,
+    "blocks": 2,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.25": {
+    "blocks": 4,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.24": {
+    "blocks": 4,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "hub-docs": {
+    "blocks": 2,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -151,8 +215,88 @@
   "pageList": [
    {
     "section": "docs",
-    "path": "hardware/mtu-in-routeros.md",
+    "path": "developer-guides/scripting.md",
     "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "internet-of-things/bluetooth.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "developer-guides/scripting.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "internet-of-things/bluetooth.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "wireless/abgn/wireless-interface.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "developer-guides/scripting.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "internet-of-things/bluetooth.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "wireless/abgn/wireless-interface.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hub-docs",
+    "path": "CONTRACT.md",
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -162,12 +306,13 @@
  },
  "pending_comments": 0,
  "intentional_english": {
-  "blocks": 1955,
+  "blocks": 1970,
   "rules": {
    "heading-exempt": 1945,
-   "policy-satisfied": 10
+   "policy-satisfied": 10,
+   "tm-identity": 15
   },
-  "files": 697,
+  "files": 707,
   "top_files": {
    "hardware/iot-products/tg-lr-setup-guide.md": 42,
    "docs/mobile-networking/bg77-modem-at-commands.md": 14,
@@ -176,13 +321,13 @@
    "versioned_docs/version-7.24/wireless/abgn/wireless-interface.md": 13,
    "versioned_docs/version-7.25/wireless/abgn/capsman.md": 13,
    "versioned_docs/version-7.25/wireless/abgn/wireless-interface.md": 13,
+   "versioned_docs/version-7.24/bridging-and-switching.md": 12,
    "docs/hardware/poe-out.md": 11,
-   "versioned_docs/version-7.24/bridging-and-switching.md": 11,
+   "versioned_docs/version-7.25/bridging-and-switching.md": 11,
    "versioned_docs/version-7.25/hardware/poe-out.md": 11,
    "docs/bridging-and-switching.md": 10,
    "docs/mobile-networking/lte-5g.md": 10,
    "docs/wired-connections/mikrotik-wired-interface-compatibility.md": 10,
-   "versioned_docs/version-7.25/bridging-and-switching.md": 10,
    "versioned_docs/version-7.25/wired-connections/mikrotik-wired-interface-compatibility.md": 10,
    "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md": 9,
    "docs/wireless/abgn/wireless-interface.md": 9,
@@ -193,9 +338,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 0,
-  "completion": 0,
-  "calls": 0
+  "prompt": 190074,
+  "completion": 183027,
+  "calls": 90
  },
  "model": "deepseek-v4.1-flash",
  "error": null

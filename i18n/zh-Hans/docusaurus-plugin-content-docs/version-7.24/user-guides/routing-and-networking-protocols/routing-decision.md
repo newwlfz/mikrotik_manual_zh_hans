@@ -5,9 +5,9 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/7.24/user-guides/routing-and-networking-protocols/routing-decision
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T01:15:24.423Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "路由决策"
 ---

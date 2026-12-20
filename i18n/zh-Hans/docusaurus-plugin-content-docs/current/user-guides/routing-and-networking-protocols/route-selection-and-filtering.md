@@ -9,7 +9,7 @@ tags:
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -406,9 +406,9 @@ add chain=myChain \
 
 | 团体类型 | 文本形式 | 示例 |
 | :-- | :-- | :-- |
-| BGP 团体（RFC 1997） | `asn:value`，两个字段均为十进制。已知团体按名称显示，部分显示名称与在规则或列表中键入的名称不同（`llgr-stale` 显示为 `LLGR-stale`，`no-peer` 显示为 `nopeer`，`route-filter-4` 显示为 `filter-4`）。正则表达式必须使用显示名称，因为匹配区分大小写。显示名称：`internet`、`graceful-shutdown`、`accept-own`、`accept-own-nh`、`filter-4`、`filter-6`、`filter-xlate-4`、`filter-xlate-6`、`LLGR-stale`、`no-LLGR`、`blackhole`、`no-export`、`no-advertise`、`local-as`、`nopeer`。 | `65551:100`、`no-export` |
-| BGP extended communities (RFC 4360) | The prefix `rt:` (route target) or `soo:` (site of origin), then the value in `asn:value`, `ipv4:value` or `asn4:value` form. A two-octet AS number in the four-octet field is shown with an `L` suffix. Other known types are shown as `encap:`, `es-label:`, `es-import:` or `mobility:` values. All other extended communities are shown as `raw:<hex>`. | `rt:65551:100`, `soo:1.2.3.4:5`, `rt:65000L:10`, `raw:8006000000000000` |
-| BGP large communities (RFC 8092) | `global-admin:local-part-1:local-part-2`, each part a decimal 32-bit number. All three parts are always shown, including zero values. | `65551:0:100` |
+| BGP 团体（RFC 1997） | `asn:value`，两个字段均为十进制数。已知团体按名称显示，其中部分显示名称与在规则或列表中输入的名称不同（`llgr-stale` 显示为 `LLGR-stale`，`no-peer` 显示为 `nopeer`，`route-filter-4` 显示为 `filter-4`）。正则表达式必须使用显示名称，因为匹配区分大小写。显示名称：`internet`、`graceful-shutdown`、`accept-own`、`accept-own-nh`、`filter-4`、`filter-6`、`filter-xlate-4`、`filter-xlate-6`、`LLGR-stale`、`no-LLGR`、`blackhole`、`no-export`、`no-advertise`、`local-as`、`nopeer`。 | `65551:100`、`no-export` |
+| BGP 扩展团体（RFC 4360） | 前缀 `rt:`（路由目标）或 `soo:`（源站点），后接 `asn:value`、`ipv4:value` 或 `asn4:value` 形式的取值。四字节字段中的两字节 AS 号会带 `L` 后缀显示。其他已知类型显示为 `encap:`、`es-label:`、`es-import:` 或 `mobility:` 值。所有其他扩展团体显示为 `raw:<hex>`。 | `rt:65551:100`、`soo:1.2.3.4:5`、`rt:65000L:10`、`raw:8006000000000000` |
+| BGP 大型团体（RFC 8092） | `global-admin:local-part-1:local-part-2`，每个部分均为十进制 32 位数字。始终显示全部三个部分，包括取值为零的部分。 | `65551:0:100` |
 
 该正则表达式使用与路由过滤器的 `comment regexp` 匹配器相同的引擎。其语法类似 POSIX ERE，支持 `^`、`$`、`.`、`*`、`+`、`?`、`|`、`()` 以及字符类 `[ ]` 和 `[^ ]`。不支持重复次数边界 `{n,m}`。反斜杠可转义一个字符，因此 `\d` 匹配字母 `d`。数字请使用 `[0-9]`。匹配区分大小写且不进行锚定：使用 `^` 和 `$` 匹配整个社区。脚本中的 `~` 运算符使用不同的正则表达式实现，因此同一个模式并不总是能在两者中都有效。
 

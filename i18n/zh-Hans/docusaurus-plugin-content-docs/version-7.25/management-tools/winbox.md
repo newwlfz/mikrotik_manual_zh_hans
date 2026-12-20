@@ -8,7 +8,7 @@ tags:
   - 'native'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/winbox
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -270,17 +270,17 @@ WinBox v4 提供高级 GUI 自定义菜单（[见图 11](#figure-11---gui-settin
 
 | 元素 | 描述 |
 | :-- | :-- |
-| ![](/img/0071d3c081c5a292.webp) | **Hide password** - replaces contents of RouterOS sensitive fields with asterisks. ([list of sensitive parameters](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)) |
-| ![](/img/06422c69914305bc.webp) | **Comment Type** - selects whether comments are displayed as a header for the entry or as a separate column. |
-| ![](/img/e67aafe2f19cae6f.webp) | **Comment column in front** - when column Comment type is selected ensures that comment is placed before all other columns. |
-| ![](/img/73aae9524b6ca127.webp) | **Table tools position** - selects whether tools for the specific table are displayed on the right side of the internal WinBox window or as a single button with dropdown menu in the toolbar of the internal WinBox window. |
-| ![](/img/075ca22f0c8c32e9.webp) | **Table column separator** - selects if vertical lines separating columns should be displayed or not.|
-| ![](/img/210763d1255cb84f.webp) | **Table row height** - value from 0 to 20, changes row's vertical padding, higher values provide more padding improving distinction between rows.|
-| ![](/img/bd0d81c08a1832e3.webp) | **Dark mode** - enables darker color scheme for the application. |
-| ![](/img/88c1305c38d4babe.webp) | **Resource panel** - selects whether to display router resource/identity information at the bottom of the WinBox window in the configuration interface.|
-| ![](/img/391a3e5a7443b343.webp) | <strong>GUI font</strong> - allows to select which font will be used all across the WinBox application. Additional parameters: <br/> - <strong>Regular</strong> - value from 300 to 600, allows to change thickness of regular text all across the WinBox application <br/> - <strong>Bold</strong> - value from -100 to 300, allows to change thickness of bold text all across the WinBox application <br/> - <strong>Spacing</strong> - value from -1 to 1, allows to change spacing between characters. |
-| ![](/img/be14a9269e933e94.webp) | **GUI scaling** - values from 67% to 250%, allows to change size of the UI. Opens sub-menu in the bottom right corner.  **Sub-menu:**  ![](/img/1b600d643de7ea0e.webp)  - **Global zoom** - Changes both **UI size** and **Spacing**  - **UI size** - changes size of the UI elements  - **Spacing** - changes spacing between UI elements |
-| ![](/img/ee1eeeac8942be20.png) | **Buffer size** - maximum number of lines kept in terminal scrollback (100 to 100000). Applies to newly opened terminals. |
+| ![](/img/0071d3c081c5a292.webp) | **Hide password** - 将 RouterOS 敏感字段的内容替换为星号。（[敏感参数列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)） |
+| ![](/img/06422c69914305bc.webp) | **Comment Type** - 选择注释是作为条目的表头显示，还是作为单独的列显示。 |
+| ![](/img/e67aafe2f19cae6f.webp) | **Comment column in front** - 当列类型选择为 Comment 时，确保注释位于所有其他列之前。 |
+| ![](/img/73aae9524b6ca127.webp) | **Table tools position** - 选择特定表格的工具是显示在内部 WinBox 窗口的右侧，还是作为带下拉菜单的单个按钮显示在内部 WinBox 窗口的工具栏中。 |
+| ![](/img/075ca22f0c8c32e9.webp) | **Table column separator** - 选择是否显示分隔各列的竖线。 |
+| ![](/img/210763d1255cb84f.webp) | **Table row height** - 取值范围为 0 到 20，用于更改行的垂直内边距，值越大内边距越大，行与行之间越容易区分。 |
+| ![](/img/bd0d81c08a1832e3.webp) | **Dark mode** - 为应用程序启用较暗的配色方案。 |
+| ![](/img/88c1305c38d4babe.webp) | **Resource panel** - 选择是否在配置界面的 WinBox 窗口底部显示路由器资源/身份信息。 |
+| ![](/img/391a3e5a7443b343.webp) | <strong>GUI font</strong> - 用于选择整个 WinBox 应用程序所使用的字体。附加参数：<br/> - <strong>Regular</strong> - 取值范围为 300 到 600，用于更改整个 WinBox 应用程序中常规文本的字重 <br/> - <strong>Bold</strong> - 取值范围为 -100 到 300，用于更改整个 WinBox 应用程序中粗体文本的字重 <br/> - <strong>Spacing</strong> - 取值范围为 -1 到 1，用于更改字符间距。 |
+| ![](/img/be14a9269e933e94.webp) | **GUI scaling** - 取值范围为 67% 到 250%，用于更改界面大小。会在右下角打开子菜单。  **子菜单：**  ![](/img/1b600d643de7ea0e.webp)  - **Global zoom** - 同时更改 **UI size** 和 **Spacing**  - **UI size** - 更改 UI 元素的大小  - **Spacing** - 更改 UI 元素之间的间距 |
+| ![](/img/ee1eeeac8942be20.png) | **Buffer size** - 终端回滚缓冲区中保留的最大行数（100 到 100000）。仅对新打开的终端生效。 |
 
 ### Workspaces
 

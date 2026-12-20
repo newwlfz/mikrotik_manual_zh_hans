@@ -1137,6 +1137,13 @@
    "updated": "2026-12-20T15:54:07.988Z"
   },
   {
+   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
+   "hash": "67b5cb38e3e63903",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:02.084Z",
+   "updated": "2026-12-20T18:04:02.084Z"
+  },
+  {
    "file": "docs/firewall-and-quality-of-service/packet-flow-in-routeros.md",
    "hash": "25957c760af067ef",
    "rule": "heading-exempt",
@@ -1233,6 +1240,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:08.228Z",
    "updated": "2026-12-20T15:54:08.228Z"
+  },
+  {
+   "file": "docs/getting-started/configuration-management.md",
+   "hash": "9b081934370af444",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:02.303Z",
+   "updated": "2026-12-20T18:04:02.303Z"
   },
   {
    "file": "docs/getting-started/configuration-management/default-configurations.md",
@@ -2859,6 +2873,13 @@
    "updated": "2026-12-20T15:54:10.488Z"
   },
   {
+   "file": "docs/user-guides/routing-and-networking-protocols/routing-decision.md",
+   "hash": "41bb2908af4ab9fb",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:03.890Z",
+   "updated": "2026-12-20T18:04:03.890Z"
+  },
+  {
    "file": "docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
    "hash": "cad61706d4f04457",
    "rule": "heading-exempt",
@@ -3788,6 +3809,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:29.203Z",
    "updated": "2026-12-20T15:54:29.203Z"
+  },
+  {
+   "file": "hardware/accessories/woobm-usb.md",
+   "hash": "1b2b289f1a8c16a3",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:17.314Z",
+   "updated": "2026-12-20T18:04:17.314Z"
   },
   {
    "file": "hardware/accessories/woobm-usb.md",
@@ -9593,6 +9621,13 @@
    "updated": "2026-12-20T15:54:32.955Z"
   },
   {
+   "file": "versioned_docs/version-7.24/authentication-authorization-accounting/dot1x.md",
+   "hash": "62889227d412e5b7",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:10.917Z",
+   "updated": "2026-12-20T18:04:10.917Z"
+  },
+  {
    "file": "versioned_docs/version-7.24/authentication-authorization-accounting/hotspot-captive-portal.md",
    "hash": "c40c584306a4501a",
    "rule": "heading-exempt",
@@ -9605,6 +9640,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:20.498Z",
    "updated": "2026-12-20T15:54:20.498Z"
+  },
+  {
+   "file": "versioned_docs/version-7.24/bridging-and-switching.md",
+   "hash": "07c032fcdba98b68",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:11.675Z",
+   "updated": "2026-12-20T18:04:11.675Z"
   },
   {
    "file": "versioned_docs/version-7.24/bridging-and-switching.md",
@@ -9696,6 +9738,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:20.672Z",
    "updated": "2026-12-20T15:54:20.672Z"
+  },
+  {
+   "file": "versioned_docs/version-7.24/bridging-and-switching/crs1xx-and-2xx-series-switches.md",
+   "hash": "ca985b9cf33b7f6a",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:11.122Z",
+   "updated": "2026-12-20T18:04:11.122Z"
   },
   {
    "file": "versioned_docs/version-7.24/bridging-and-switching/l3-hardware-offloading.md",
@@ -10587,6 +10636,13 @@
    "updated": "2026-12-20T15:54:27.620Z"
   },
   {
+   "file": "versioned_docs/version-7.24/network-management/proxy/reverse-proxy.md",
+   "hash": "0a4be67d4975a4d9",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:16.013Z",
+   "updated": "2026-12-20T18:04:16.013Z"
+  },
+  {
    "file": "versioned_docs/version-7.24/storage/raid.md",
    "hash": "01e6821b1c5b316e",
    "rule": "heading-exempt",
@@ -10650,6 +10706,13 @@
    "updated": "2026-12-20T15:54:27.792Z"
   },
   {
+   "file": "versioned_docs/version-7.24/system-information-and-utilities/ntp.md",
+   "hash": "7e39e7db3408aa45",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:16.228Z",
+   "updated": "2026-12-20T18:04:16.228Z"
+  },
+  {
    "file": "versioned_docs/version-7.24/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target.md",
    "hash": "06c08b624f3ca269",
    "rule": "heading-exempt",
@@ -10662,6 +10725,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:27.991Z",
    "updated": "2026-12-20T15:54:27.991Z"
+  },
+  {
+   "file": "versioned_docs/version-7.24/user-guides/routing-and-networking-protocols/routing-decision.md",
+   "hash": "41bb2908af4ab9fb",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:16.387Z",
+   "updated": "2026-12-20T18:04:16.387Z"
   },
   {
    "file": "versioned_docs/version-7.24/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions.md",
@@ -11133,6 +11203,13 @@
    "updated": "2026-12-20T15:54:28.967Z"
   },
   {
+   "file": "versioned_docs/version-7.25/authentication-authorization-accounting/dot1x.md",
+   "hash": "62889227d412e5b7",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:04.648Z",
+   "updated": "2026-12-20T18:04:04.648Z"
+  },
+  {
    "file": "versioned_docs/version-7.25/authentication-authorization-accounting/hotspot-captive-portal.md",
    "hash": "c40c584306a4501a",
    "rule": "heading-exempt",
@@ -11145,6 +11222,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:11.666Z",
    "updated": "2026-12-20T15:54:11.666Z"
+  },
+  {
+   "file": "versioned_docs/version-7.25/bridging-and-switching.md",
+   "hash": "07c032fcdba98b68",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:05.288Z",
+   "updated": "2026-12-20T18:04:05.288Z"
   },
   {
    "file": "versioned_docs/version-7.25/bridging-and-switching.md",
@@ -11327,6 +11411,20 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:12.206Z",
    "updated": "2026-12-20T15:54:12.206Z"
+  },
+  {
+   "file": "versioned_docs/version-7.25/containers/apps.md",
+   "hash": "70c55997dbdc5750",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:08.015Z",
+   "updated": "2026-12-20T18:04:08.015Z"
+  },
+  {
+   "file": "versioned_docs/version-7.25/containers/apps.md",
+   "hash": "b0e7d7e80ca0bff3",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:08.015Z",
+   "updated": "2026-12-20T18:04:08.015Z"
   },
   {
    "file": "versioned_docs/version-7.25/containers/user-guides/container-homeassistant.md",
@@ -12783,6 +12881,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:19.335Z",
    "updated": "2026-12-20T15:54:19.335Z"
+  },
+  {
+   "file": "versioned_docs/version-7.25/user-guides/routing-and-networking-protocols/routing-decision.md",
+   "hash": "41bb2908af4ab9fb",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:04:10.132Z",
+   "updated": "2026-12-20T18:04:10.132Z"
   },
   {
    "file": "versioned_docs/version-7.25/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support.md",

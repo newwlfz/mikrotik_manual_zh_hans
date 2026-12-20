@@ -8,7 +8,7 @@ tags:
   - 'l2mtu'
 source: https://manual.mikrotik.com/docs/hardware/mtu-in-routeros
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T16:14:30.248Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -32,7 +32,7 @@ sidebar_label: "RouterOS 中的 MTU"
 
 |  |  |
 | :-- | :-- |
-| ![Diagram of full frame MTU: Ethernet, VLAN, MPLS and IP headers with data, showing L2, MPLS and IP MTU spans](/img/9536d9b1ecab1e58.webp) | <br/> Mikrotik RouterOS recognizes several types of MTU: <br/><ul><li>IP/Layer-3/L3 MTU</li><li>MPLS/Layer-2.5/L2.5 MTU</li><li>MAC/Layer-2/L2 MTU</li><li>Full frame MTU</li></ul> |
+| ![完整帧 MTU 示意图：Ethernet、VLAN、MPLS 和 IP 报头及数据，显示 L2、MPLS 和 IP MTU 的范围](/img/9536d9b1ecab1e58.webp) | <br/> MikroTik RouterOS 可识别以下几种 MTU：<br/><ul><li>IP/Layer-3/L3 MTU</li><li>MPLS/Layer-2.5/L2.5 MTU</li><li>MAC/Layer-2/L2 MTU</li><li>完整帧 MTU</li></ul> |
 
 ### 完整帧 MTU {#full-frame-mtu}
 

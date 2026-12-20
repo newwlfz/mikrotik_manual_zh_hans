@@ -8,7 +8,7 @@ tags:
   - 'safe-mode'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

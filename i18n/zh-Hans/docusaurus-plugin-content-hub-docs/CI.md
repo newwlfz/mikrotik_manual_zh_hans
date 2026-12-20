@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -111,8 +111,8 @@ git status --porcelain                # non-empty = this sync actually changed s
 
 | 命令 | 断言 | 位置 |
 | --- | --- | --- |
-| `npm run lock:check` | lockfileVersion=3; the dependencies / devDependencies of `packages[""]` match `package.json` exactly; every `optionalDependencies` declaration has a corresponding `node_modules/<name>` entry; the number of pagefind platform packages equals its declaration (currently 7) | **before** `npm ci` |
-| `npm run verify:cold-start` | `buildStages({firstInstall:true})` yields `19 + archivedVersions().length` stages (currently 21), every archived version has `fetch-archive-<v>` (argv `--version=<v>`), no report-routes / snapshot-version, install-version is kept, materialize argv is `['--all','--write']`; `skippedReleases()` is null-safe; `paths.mjs` uses `currentVersionOrNull()` and does not call the throwing `currentVersion()` at top level; probe fails open with exit 10; archived materialisation artifacts are SKIP until produced, then become hard assertions | before the probe in `sync.yml`; alongside the tooling-drift gate in `pages.yml` |
+| `npm run lock:check` | lockfileVersion=3；`packages[""]` 的 dependencies / devDependencies 与 `package.json` 完全一致；每个 `optionalDependencies` 声明都有对应的 `node_modules/<name>` 条目；pagefind 平台包的数量与其声明一致（当前为 7） | **在** `npm ci` **之前** |
+| `npm run verify:cold-start` | `buildStages({firstInstall:true})` 产生 `19 + archivedVersions().length` 个阶段（当前为 21）；每个归档版本都有 `fetch-archive-<v>`（argv 为 `--version=<v>`）；不含 report-routes / snapshot-version；保留 install-version；materialize 的 argv 为 `['--all','--write']`；`skippedReleases()` 对 null 安全；`paths.mjs` 使用 `currentVersionOrNull()`，且不在顶层调用会抛出异常的 `currentVersion()`；probe 在出错时按 fail-open 处理并以退出码 10 退出；归档的 materialisation 产物在生成之前为 SKIP，生成后即成为硬性断言 | 在 `sync.yml` 中 probe 之前；与 `pages.yml` 中的 tooling-drift 门禁并列 |
 
 `lock:check` 仅报告缺失的键，并**不**修复锁文件：修复锁文件属于显式操作（先运行 `npm install`，再审查 diff）。该门禁的作用是让“`npm ci` 成功但缺少某个平台软件包条目”这类情况在安装依赖之前就失败。
 

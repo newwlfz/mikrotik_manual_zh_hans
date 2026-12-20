@@ -9,7 +9,7 @@ tags:
   - 'firmware-upgrade'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/routerboot
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
+translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -96,15 +96,15 @@ your choice:
 
 菜单选项：
 
-| Key | Option | Description |
+| 键 | 选项 | 说明 |
 | :-- | :-- | :-- |
 | d | boot delay | 延迟 RouterOS 启动，以便接口完成初始化 |
 | k | boot key | 打开设置菜单的按键：任意键或仅 <kbd>Delete</kbd> |
 | s | serial console | 设置串行端口的波特率 |
 | n | silent boot | 禁止串行端口上的所有输出，例如当该端口连接了 GPS 接收器或温度监控器等设备时 |
 | o | boot device | RouterOS 的启动位置：存储、Ethernet（Netinstall）或两者的组合，详见下方选项 |
-| z | extra kernel parameters |  |
-| r | reset booter configuration | 重置此菜单中的设置。没有确认提示。 |
+| z | 额外的内核参数 |  |
+| r | 重置 booter 配置 | 重置此菜单中的设置。没有确认提示。 |
 | e | format storage | 销毁存储上的所有数据，包括 RouterOS 配置和许可证。会要求确认（输入 `yes`）。 |
 | w | repartition nand | 设置分区数量，请参阅[分区](/docs/system-information-and-utilities/partitions) |
 | y | active partition | 加载 RouterOS 所在的分区（适用于带分区的设备） |
