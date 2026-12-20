@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T05:41:12.123Z",
- "finished_at": "2026-12-20T06:07:21.805Z",
+ "started_at": "2026-12-20T06:09:38.153Z",
+ "finished_at": "2026-12-20T06:26:21.513Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -10,7 +10,7 @@
  "translated_blocks": 0,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
- "translated_comments": 59,
+ "translated_comments": 0,
  "llm_translated": 0,
  "tm_reused": 196,
  "pages": 11,
@@ -36,14 +36,14 @@
    "sample": "export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }"
   },
   {
-   "file": "hub-docs/CI.md",
-   "reason": "structure",
-   "sample": "`pages.yml` only runs after a push, but each of its steps can be reproduced exac"
-  },
-  {
    "file": "hub-docs/PIPELINE.md",
    "reason": "mdx-structure-unfixable",
    "sample": "**The three additional sections are pipeline outputs too**: `hardware/`, `blog/`"
+  },
+  {
+   "file": "hub-docs/CI.md",
+   "reason": "structure",
+   "sample": "`pages.yml` only runs after a push, but each of its steps can be reproduced exac"
   },
   {
    "file": "hub-docs/ARCHITECTURE-MULTISITE.md",
@@ -338,9 +338,9 @@
  },
  "pending_comments": 0,
  "tokens": {
-  "prompt": 55857,
-  "completion": 43290,
-  "calls": 26
+  "prompt": 86938,
+  "completion": 115943,
+  "calls": 28
  },
  "model": "deepseek-v4.1-flash",
  "error": null
