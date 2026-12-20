@@ -2,7 +2,10 @@
 title: "CCR1016-12S-1S+"
 slug: /ccr1016-12s-1s-plus
 source: https://manual.mikrotik.com/hardware/ccr1016-12s-1s-plus
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
+translated_at: "2026-12-20T09:26:00.403Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/ccr1016-12s-1s-plus-7f486b315dad255ab381823498c71164.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -2,7 +2,10 @@
 title: "FTC11XG"
 slug: /ftc11xg
 source: https://manual.mikrotik.com/hardware/ftc11xg
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
+translated_at: "2026-12-20T09:26:00.403Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/ftc11xg-de8584eb880ce167de60c83b18469725.pdf" target="_blank" rel="noopener">PDF 文件</a>。

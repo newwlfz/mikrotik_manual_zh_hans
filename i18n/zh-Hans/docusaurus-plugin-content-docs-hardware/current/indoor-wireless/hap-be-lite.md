@@ -2,7 +2,10 @@
 title: "hAP be lite"
 slug: /hap-be-lite
 source: https://manual.mikrotik.com/hardware/hap-be-lite
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
+translated_at: "2026-12-20T09:26:00.403Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-be-lite-99f79a16fe62072a6970b13f547badec.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -2,7 +2,10 @@
 title: "无线系统"
 slug: /wireless-systems
 source: https://manual.mikrotik.com/hardware/wireless-systems
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
+translated_at: "2026-12-20T09:26:00.403Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "无线系统"
 ---
 

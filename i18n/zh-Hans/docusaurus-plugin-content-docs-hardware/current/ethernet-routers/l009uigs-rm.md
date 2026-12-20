@@ -2,7 +2,10 @@
 title: "L009UiGS-RM"
 slug: /l009uigs-rm
 source: https://manual.mikrotik.com/hardware/l009uigs-rm
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
+translated_at: "2026-12-20T09:26:00.403Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/l009uigs-rm-3b1258237c3b33f182907e8a159863fa.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -2,7 +2,10 @@
 title: "CCR2116-12G-4S+"
 slug: /ccr2116-12g-4s-plus
 source: https://manual.mikrotik.com/hardware/ccr2116-12g-4s-plus
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
+translated_at: "2026-12-20T09:26:00.403Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/ccr2116-12g-4s-plus-9337c4bd7a3dbde6f2a1f6c9281191c0.pdf" target="_blank" rel="noopener">PDF 文件</a>。

@@ -2,7 +2,10 @@
 title: "hAP ax lite"
 slug: /hap-ax-lite
 source: https://manual.mikrotik.com/hardware/hap-ax-lite
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
+translated_at: "2026-12-20T09:26:00.403Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-ax-lite-7a5caf276917b7ad2e4bbd0146aa2d76.pdf" target="_blank" rel="noopener">PDF 文件</a>。

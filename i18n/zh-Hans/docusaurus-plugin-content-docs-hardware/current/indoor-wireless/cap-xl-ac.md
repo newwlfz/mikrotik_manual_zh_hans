@@ -2,7 +2,10 @@
 title: "cAP XL ac"
 slug: /cap-xl-ac
 source: https://manual.mikrotik.com/hardware/cap-xl-ac
-captured_at: '2026-12-20T07:28:33.473Z'
+captured_at: '2026-12-20T08:59:41.843Z'
+translated_at: "2026-12-20T09:26:00.403Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 ---
 
 本指南可下载为 <a href="/assets/files/cap-xl-ac-15f4c708c6f10e839b729ba4b53e5bd1.pdf" target="_blank" rel="noopener">PDF 文件</a>。

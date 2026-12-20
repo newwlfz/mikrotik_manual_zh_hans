@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T07:53:23.628Z",
- "finished_at": "2026-12-20T08:12:24.612Z",
+ "started_at": "2026-12-20T09:26:02.077Z",
+ "finished_at": "2026-12-20T09:37:23.266Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 196,
- "translated_blocks": 0,
+ "translated": 197,
+ "translated_blocks": 1,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 0,
+ "llm_translated": 1,
  "tm_reused": 196,
- "pages": 13,
+ "pages": 11,
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
@@ -26,11 +26,6 @@
    "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
   },
   {
-   "file": "docs/cli-reference/compare-versions.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "import CliCompare from '@site/src/components/CliCompare';"
-  },
-  {
    "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
    "reason": "structure",
    "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
@@ -41,19 +36,14 @@
    "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
-   "file": "hardware/iot-products/tg-lr-setup-guide.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }"
+   "file": "hub-docs/CI.md",
+   "reason": "structure",
+   "sample": "`pages.yml` only runs after a push, but each of its steps can be reproduced exac"
   },
   {
    "file": "hub-docs/PIPELINE.md",
    "reason": "mdx-structure-unfixable",
    "sample": "**The three additional sections are pipeline outputs too**: `hardware/`, `blog/`"
-  },
-  {
-   "file": "hub-docs/CI.md",
-   "reason": "structure",
-   "sample": "`pages.yml` only runs after a push, but each of its steps can be reproduced exac"
   },
   {
    "file": "hub-docs/HANDOFF.md",
@@ -69,11 +59,6 @@
    "file": "hub-docs/ARCHITECTURE-MULTISITE.md",
    "reason": "mdx-structure-unfixable",
    "sample": "1. Remove every ignore rule that covers a content root from the language reposit"
-  },
-  {
-   "file": "hub-docs/CONTRACT.md",
-   "reason": "structure",
-   "sample": "1. **Precheck**: `npm run --silent verify:llm -- --quick` (`max_tokens=8`) to su"
   },
   {
    "file": "hub-docs/CONTRACT.md",
@@ -203,53 +188,39 @@
   ]
  },
  "pending": {
-  "blocks": 209,
-  "titles": 2,
-  "labels": 2,
-  "descriptions": 2,
-  "pages": 13,
-  "units": 215,
+  "blocks": 10,
+  "titles": 0,
+  "labels": 0,
+  "descriptions": 0,
+  "pages": 9,
+  "units": 10,
   "bySection": {
    "docs": {
-    "blocks": 3,
+    "blocks": 2,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "docs-7.25": {
-    "blocks": 99,
-    "titles": 1,
-    "sidebar_labels": 1,
-    "descriptions": 1
+    "blocks": 1,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
    },
    "docs-7.24": {
-    "blocks": 99,
-    "titles": 1,
-    "sidebar_labels": 1,
-    "descriptions": 1
-   },
-   "hardware": {
     "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "hub-docs": {
-    "blocks": 7,
+    "blocks": 6,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    }
   },
   "pageList": [
-   {
-    "section": "docs",
-    "path": "cli-reference/compare-versions.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/unicast/rip.md",
@@ -275,32 +246,8 @@
     "description": false
    },
    {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/wireless-troubleshooting.md",
-    "blocks": 98,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
     "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/abgn/wireless-troubleshooting.md",
-    "blocks": 98,
-    "title": true,
-    "sidebar_label": true,
-    "description": true
-   },
-   {
-    "section": "hardware",
-    "path": "iot-products/tg-lr-setup-guide.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -325,7 +272,7 @@
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -351,9 +298,9 @@
  },
  "pending_comments": 0,
  "tokens": {
-  "prompt": 74692,
-  "completion": 56241,
-  "calls": 26
+  "prompt": 92701,
+  "completion": 97249,
+  "calls": 24
  },
  "model": "deepseek-v4.1-flash",
  "error": null

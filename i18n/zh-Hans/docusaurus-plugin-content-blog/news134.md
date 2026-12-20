@@ -3,10 +3,13 @@ title: "2026 年 7 月新闻简报"
 date: 2026-07-09T00:00:00.000Z
 slug: /news134
 source: https://manual.mikrotik.com/blog/news134
-captured_at: '2026-12-20T07:29:01.899Z'
+captured_at: '2026-12-20T09:00:23.324Z'
 tags:
   - label: "Newsletter"
     permalink: newsletter
+translated_at: "2026-12-20T09:26:00.403Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "2026 年 7 月新闻简报"
 ---
 

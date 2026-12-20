@@ -1,0 +1,97 @@
+{
+ "schema": 1,
+ "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions",
+ "updated_at": "2026-12-20T09:35:51.790Z",
+ "entries": {
+  "docs-7.24/wireless/abgn/wireless-interface.md:570381f2be5dbb57": {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "block_hash": "570381f2be5dbb57",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T09:28:45.956Z",
+   "last_failure_at": "2026-12-20T09:28:45.956Z",
+   "reason": "structure",
+   "until": 0
+  },
+  "docs-7.25/wireless/abgn/wireless-interface.md:570381f2be5dbb57": {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "block_hash": "570381f2be5dbb57",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T09:34:19.181Z",
+   "last_failure_at": "2026-12-20T09:34:19.181Z",
+   "reason": "structure",
+   "until": 0
+  },
+  "docs/user-guides/routing-and-networking-protocols/vrf.md:f8bf589fe1dbeae4": {
+   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
+   "block_hash": "f8bf589fe1dbeae4",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T09:34:39.823Z",
+   "last_failure_at": "2026-12-20T09:34:39.823Z",
+   "reason": "structure",
+   "until": 0
+  },
+  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md:7991a16d8ac41d07": {
+   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+   "block_hash": "7991a16d8ac41d07",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T09:34:44.573Z",
+   "last_failure_at": "2026-12-20T09:34:44.573Z",
+   "reason": "structure",
+   "until": 0
+  },
+  "hub-docs/CI.md:635024f0d75fd33f": {
+   "file": "hub-docs/CI.md",
+   "block_hash": "635024f0d75fd33f",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T09:34:54.569Z",
+   "last_failure_at": "2026-12-20T09:34:54.569Z",
+   "reason": "structure",
+   "until": 0
+  },
+  "hub-docs/PIPELINE.md:54a5355e99c0da98": {
+   "file": "hub-docs/PIPELINE.md",
+   "block_hash": "54a5355e99c0da98",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T09:34:56.033Z",
+   "last_failure_at": "2026-12-20T09:34:56.033Z",
+   "reason": "mdx-structure-unfixable",
+   "until": 0
+  },
+  "hub-docs/HANDOFF.md:d0a0b8306efe315d": {
+   "file": "hub-docs/HANDOFF.md",
+   "block_hash": "d0a0b8306efe315d",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T09:35:03.123Z",
+   "last_failure_at": "2026-12-20T09:35:03.123Z",
+   "reason": "structure",
+   "until": 0
+  },
+  "hub-docs/ARCHITECTURE-MULTISITE.md:9c2a5608a004da23": {
+   "file": "hub-docs/ARCHITECTURE-MULTISITE.md",
+   "block_hash": "9c2a5608a004da23",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T09:35:16.374Z",
+   "last_failure_at": "2026-12-20T09:35:16.374Z",
+   "reason": "structure",
+   "until": 0
+  },
+  "hub-docs/ARCHITECTURE-MULTISITE.md:e5cca737b57e3332": {
+   "file": "hub-docs/ARCHITECTURE-MULTISITE.md",
+   "block_hash": "e5cca737b57e3332",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T09:35:21.702Z",
+   "last_failure_at": "2026-12-20T09:35:21.702Z",
+   "reason": "mdx-structure-unfixable",
+   "until": 0
+  },
+  "hub-docs/CONTRACT.md:9ee2d6d8f695b72c": {
+   "file": "hub-docs/CONTRACT.md",
+   "block_hash": "9ee2d6d8f695b72c",
+   "failures": 1,
+   "first_failure_at": "2026-12-20T09:35:51.574Z",
+   "last_failure_at": "2026-12-20T09:35:51.574Z",
+   "reason": "structure",
+   "until": 0
+  }
+ }
+}
