@@ -1,77 +1,50 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:2",
- "updated_at": "2026-12-20T16:05:07.990Z",
+ "updated_at": "2026-12-20T16:11:31.906Z",
  "entries": {
   "docs/hardware/mtu-in-routeros.md:81846d9205872400": {
    "file": "docs/hardware/mtu-in-routeros.md",
    "block_hash": "81846d9205872400",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-20T15:58:34.975Z",
-   "last_failure_at": "2026-12-20T15:58:34.975Z",
+   "last_failure_at": "2026-12-20T16:11:12.681Z",
    "reason": "model-kept-english-after-retry",
    "until": 0
   },
   "docs/hardware/mtu-in-routeros.md:7a44c25cb18e0ce5": {
    "file": "docs/hardware/mtu-in-routeros.md",
    "block_hash": "7a44c25cb18e0ce5",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-20T15:58:46.947Z",
-   "last_failure_at": "2026-12-20T15:58:46.947Z",
+   "last_failure_at": "2026-12-20T16:11:24.164Z",
    "reason": "model-kept-english-after-retry",
    "until": 0
   },
   "docs/hardware/lcd-touchscreen.md:2aea3640e6f42f05": {
    "file": "docs/hardware/lcd-touchscreen.md",
    "block_hash": "2aea3640e6f42f05",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-20T15:58:47.413Z",
-   "last_failure_at": "2026-12-20T15:58:47.413Z",
+   "last_failure_at": "2026-12-20T16:10:59.328Z",
    "reason": "model-kept-english-after-retry",
    "until": 0
   },
   "docs/hardware/lcd-touchscreen.md:d92f9f8a68ff4d71": {
    "file": "docs/hardware/lcd-touchscreen.md",
    "block_hash": "d92f9f8a68ff4d71",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-20T15:58:50.056Z",
-   "last_failure_at": "2026-12-20T15:58:50.056Z",
+   "last_failure_at": "2026-12-20T16:11:03.165Z",
    "reason": "model-kept-english-after-retry",
-   "until": 0
-  },
-  "hardware/ghz-products/wireless-wire-cube.md:e3244650f8deb344": {
-   "file": "hardware/ghz-products/wireless-wire-cube.md",
-   "block_hash": "e3244650f8deb344",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T16:02:53.467Z",
-   "last_failure_at": "2026-12-20T16:02:53.467Z",
-   "reason": "length_ratio",
-   "until": 0
-  },
-  "hardware/ghz-products/cube-60g-ac.md:e3244650f8deb344": {
-   "file": "hardware/ghz-products/cube-60g-ac.md",
-   "block_hash": "e3244650f8deb344",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T16:02:54.097Z",
-   "last_failure_at": "2026-12-20T16:02:54.097Z",
-   "reason": "length_ratio",
    "until": 0
   },
   "hardware/iot-products/r11e-lr8.md:94031102de7365b0": {
    "file": "hardware/iot-products/r11e-lr8.md",
    "block_hash": "94031102de7365b0",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-20T16:03:12.616Z",
-   "last_failure_at": "2026-12-20T16:03:12.616Z",
-   "reason": "length_ratio",
-   "until": 0
-  },
-  "hardware/ghz-products/wireless-wire-cube-pro-cube-60pro-ac.md:e3244650f8deb344": {
-   "file": "hardware/ghz-products/wireless-wire-cube-pro-cube-60pro-ac.md",
-   "block_hash": "e3244650f8deb344",
-   "failures": 1,
-   "first_failure_at": "2026-12-20T16:05:07.857Z",
-   "last_failure_at": "2026-12-20T16:05:07.857Z",
+   "last_failure_at": "2026-12-20T16:11:31.832Z",
    "reason": "length_ratio",
    "until": 0
   }

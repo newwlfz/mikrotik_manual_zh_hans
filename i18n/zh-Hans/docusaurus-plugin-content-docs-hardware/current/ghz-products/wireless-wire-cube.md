@@ -6,7 +6,7 @@ captured_at: '2026-12-20T08:59:41.843Z'
 translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本指南可下载为 <a href="/assets/files/wireless-wire-cube-7b8ad7eca7f833cb9836bc9f93ed2a1d.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -260,5 +260,5 @@ Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60adpair 符合指
 
 ## WLAN
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | 5470-5725 MHz / 27 dBm |
+| 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 | 5470-5725 MHz / 27 dBm |
 | --- | --- |

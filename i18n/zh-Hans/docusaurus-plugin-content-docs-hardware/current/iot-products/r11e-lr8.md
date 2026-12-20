@@ -3,7 +3,7 @@ title: "R11e-LR8"
 slug: /r11e-lr8
 source: https://manual.mikrotik.com/hardware/r11e-lr8
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-20T16:09:44.280Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

@@ -1,30 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T15:54:01.633Z",
- "finished_at": "2026-12-20T16:07:18.251Z",
+ "started_at": "2026-12-20T16:09:45.538Z",
+ "finished_at": "2026-12-20T16:12:35.937Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 297,
- "translated_blocks": 236,
+ "translated": 3,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 236,
- "tm_reused": 61,
- "pages": 217,
+ "llm_translated": 0,
+ "tm_reused": 3,
+ "pages": 6,
  "block_errors": [
-  {
-   "file": "docs/hardware/mtu-in-routeros.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "| | | | :-- | :-- | | ![Diagram of full frame MTU: Ethernet, VLAN, MPLS and IP h"
-  },
-  {
-   "file": "docs/hardware/mtu-in-routeros.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "| | | | :-- | :-- | | **Model name** | **MTU description** | | **RB SXT series, "
-  },
   {
    "file": "docs/hardware/lcd-touchscreen.md",
    "reason": "model-kept-english-after-retry",
@@ -36,22 +26,17 @@
    "sample": "| | | | | :-- | :-- | :-- | | ![LCD system screen showing uptime, RouterOS versi"
   },
   {
-   "file": "hardware/ghz-products/wireless-wire-cube.md",
-   "reason": "length_ratio",
-   "sample": "| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgang"
+   "file": "docs/hardware/mtu-in-routeros.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "| | | | :-- | :-- | | ![Diagram of full frame MTU: Ethernet, VLAN, MPLS and IP h"
   },
   {
-   "file": "hardware/ghz-products/cube-60g-ac.md",
-   "reason": "length_ratio",
-   "sample": "| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgang"
+   "file": "docs/hardware/mtu-in-routeros.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "| | | | :-- | :-- | | **Model name** | **MTU description** | | **RB SXT series, "
   },
   {
    "file": "hardware/iot-products/r11e-lr8.md",
-   "reason": "length_ratio",
-   "sample": "| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgang"
-  },
-  {
-   "file": "hardware/ghz-products/wireless-wire-cube-pro-cube-60pro-ac.md",
    "reason": "length_ratio",
    "sample": "| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgang"
   }
@@ -66,13 +51,13 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4676,
+  "unchanged": 4679,
   "baselined": 0,
   "created": 136,
   "preserved": 0,
-  "stale": 97,
+  "stale": 94,
   "rebuilt": 0,
-  "blocked": 97,
+  "blocked": 94,
   "dirty": true,
   "tmHits": 0,
   "reusedOverlay": 0,
@@ -171,19 +156,16 @@
    "docs/cli-reference/ip/cloud/advanced.md",
    "docs/cli-reference/ip/cloud/back-to-home-file/settings.md",
    "docs/cli-reference/ip/cloud/back-to-home-file.md",
-   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
-   "hardware/indoor-wireless/hap-ac-2.md",
-   "hardware/indoor-wireless/hap-ac-lite.md",
-   "hardware/iot-products/tg-lr-setup-guide.md"
+   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md"
   ]
  },
  "pending": {
-  "blocks": 8,
+  "blocks": 5,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 6,
-  "units": 8,
+  "pages": 3,
+  "units": 5,
   "bySection": {
    "docs": {
     "blocks": 4,
@@ -192,7 +174,7 @@
     "descriptions": 0
    },
    "hardware": {
-    "blocks": 4,
+    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -211,30 +193,6 @@
     "section": "docs",
     "path": "hardware/mtu-in-routeros.md",
     "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ghz-products/cube-60g-ac.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ghz-products/wireless-wire-cube-pro-cube-60pro-ac.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "ghz-products/wireless-wire-cube.md",
-    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -283,9 +241,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 335062,
-  "completion": 287603,
-  "calls": 204
+  "prompt": 16374,
+  "completion": 10479,
+  "calls": 8
  },
  "model": "deepseek-v4.1-flash",
  "error": null

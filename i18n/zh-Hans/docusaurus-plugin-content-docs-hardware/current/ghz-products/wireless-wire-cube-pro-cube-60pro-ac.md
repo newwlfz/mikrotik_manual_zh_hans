@@ -7,7 +7,7 @@ translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "Wireless Wire Cube Pro、Cube 60Pro ac"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本指南可下载为 <a href="/assets/files/wireless-wire-cube-pro-cube-60pro-ac-889a62896c29b26e4aedf29c520d0dd4.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -220,7 +220,7 @@ Cet équipement est conforme aux limites d'exposition aux rayonnements IC établ
 
 ## WLAN
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | 5470-5725 MHz / 27 dBm |
+| 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 | 5470-5725 MHz / 27 dBm |
 | --- | --- |
 
 | **技术规格** | | | | |
