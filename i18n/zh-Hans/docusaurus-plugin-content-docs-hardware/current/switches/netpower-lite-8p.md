@@ -3,9 +3,10 @@ title: "netPower Lite 8P"
 slug: /netpower-lite-8p
 source: https://manual.mikrotik.com/hardware/netpower-lite-8p
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![netPower Lite 8P](/img/78d237825e3be227.jpg)
@@ -141,9 +142,9 @@ CSS610-8P-2S+OUT 的 PoE-Out 输出功率限制为 120W。同时，充电子系�
 
 **连接设备时，确保传感器接线正确。接线错误可能损坏传感器。**
 
-| − (GND) | Blue |
+| − (GND) | 蓝色 |
 | --- | --- |
-| DQ | Yellow |
+| DQ | 黄色 |
 | + (VDD) | Red |
 
 有关在何处测量电池温度最合适，请查阅电池制造商的文档。如果未作说明，通常应在电池中部、各电池单元之间测量。将传感器探头固定在电池上，并涂抹导热膏或导热油脂以改善与电池外壳的热接触，可获得最佳效果。

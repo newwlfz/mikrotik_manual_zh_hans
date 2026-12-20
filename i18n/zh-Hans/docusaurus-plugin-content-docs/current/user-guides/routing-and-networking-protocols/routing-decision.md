@@ -10,7 +10,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T11:41:27.419Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "路由决策"
 ---
 
@@ -143,7 +143,7 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 |:--|:--|:--|
 | L3       | srcIPv4, dstIPv4      | srcIPv6, dstIPv6, flow label, IP proto    |
 | L4       | srcIPv4, dstIPv4, srcPort, dstPort, IP proto | srcIPv6, dstIPv6, srcPort, dstPort, IP Proto |
-| L3-Inner | <ul><li>srcIPv4, dstIPv4 (if inner IPv4)</li><li>srcIPv6, dstIPv6, flow label, IP proto (if inner IPv6)</li><li>Same as L3 if inner is not present.</li></ul> | <ul><li>srcIPv4, dstIPv4 (if inner IPv4)</li><li>srcIPv6, dstIPv6, flow label, IP proto (if inner IPv6)</li><li>Same as L3 if inner is not present.</li></ul> |
+| L3-Inner | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, flow label, IP proto（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, flow label, IP proto（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> |
 
 当 ECMP 由 [L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading) 卸载时，交换芯片使用自身的哈希掩码，其中包含用于 TCP/UDP 的 L4 端口；对于硬件转发的 ECMP，配置的哈希策略会被忽略。[FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 对 IPv4 和 IPv6 流量应用 **Layer4** 策略，因此到同一目的地的流可以使用不同的下一跳。FastPath 不读取内层报头，因此 **inner Layer3** 策略不会为 FastPath 缓存的流量提供按流分发。
 

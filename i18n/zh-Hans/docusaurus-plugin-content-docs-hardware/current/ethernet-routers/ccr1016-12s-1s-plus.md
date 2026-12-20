@@ -3,9 +3,10 @@ title: "CCR1016-12S-1S+"
 slug: /ccr1016-12s-1s-plus
 source: https://manual.mikrotik.com/hardware/ccr1016-12s-1s-plus
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ccr1016-12s-1s-plus-7f486b315dad255ab381823498c71164.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -75,21 +76,21 @@ translation_model: "deepseek-v4.1-flash"
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | CCR1016-12S-1S+ |
 | **Architecture** | TILE |
-| **CPU** | TLR4-01680, 16 cores, 1.2 GHz |
+| **CPU** | TLR4-01680，16 核，1.2 GHz |
 | **Operating system** | RouterOS, license 6 |
 | **RAM** | 2 GB |
 | **Storage** | 128 MB, NAND |
-| **MTBF** | Approximately 200,000 hours at 25 °C |
-| **SFP ports** | 12 |
+| **MTBF** | 约 200,000 小时（25 °C） |
+| **SFP 端口** | 12 |
 | **SFP+ ports** | 1 |
 | **Serial console port** | RJ45 |
 | **Memory card** | microSD |
 | **Number of AC inputs** | 2 |
-| **AC input range** | 100-240 V |
+| **AC 输入数量** | 2 |
 | **Max power consumption** | 47.5 W |
 | **Max power consumption without attachments** | 34 W |
 | **Cooling type** | 2 fans |

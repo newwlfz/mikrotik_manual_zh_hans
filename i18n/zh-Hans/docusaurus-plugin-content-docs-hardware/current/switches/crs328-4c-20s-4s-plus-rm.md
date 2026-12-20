@@ -3,9 +3,10 @@ title: "CRS328-4C-20S-4S+RM"
 slug: /crs328-4c-20s-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs328-4c-20s-4s-plus-rm
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS328-4C-20S-4S+RM](/img/9b881b49523c4a97.jpg)
@@ -58,16 +59,16 @@ Marvell Prestera 交换芯片功能用户手册
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-| **Product Code** | CRS328-4C-20S-4S+RM |
+| **产品代码** | CRS328-4C-20S-4S+RM |
 | --- | --- |
-| **CPU** | 98DX3236, 800 MHz |
+| **CPU** | 98DX3236，800 MHz |
 | **CPU Architecture** | ARM 32bit |
 | **CPU Core Count** | 2 |
 | **Switch Chip Model** | 98DX3236 |
 | **RAM** | 512 MB |
 | **Storage** | 16 MB Flash |
-| **Combo Ethernet/SFP Ports** | 4 |
-| **SFP Ports** | 20 |
+| **Combo Ethernet/SFP 端口** | 4 |
+| **SFP 端口** | 20 |
 | **SFP+ Ports** | 4 |
 | **Serial Console (RJ45)** | 1 |
 | **Operating System** | RouterOS (license level 5) / SwitchOS (Dual boot) |

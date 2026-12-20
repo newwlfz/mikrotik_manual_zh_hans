@@ -3,9 +3,10 @@ title: "RB2011UiAS-2HnD-IN"
 slug: /rb2011uias-2hnd-in
 source: https://manual.mikrotik.com/hardware/rb2011uias-2hnd-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/rb2011uias-2hnd-in-c4f77c987d5f8a0e867e83cba999575b.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -119,25 +120,25 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RB2011UiAS-2HnD-IN |
 | **Architecture** | MIPSBE |
-| **CPU** | AR9344, 1 core, 600 MHz |
+| **CPU** | AR9344，1 核，600 MHz |
 | **Switch chip model** | AR8327 |
 | **Operating system** | RouterOS, license 5 |
 | **RAM** | 128 MB |
 | **Storage** | 128 MB NAND |
-| **MTBF** | Approximately 200'000 hours at 25 °C |
+| **MTBF** | 在 25 °C 下约 200'000 小时 |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 2x2, 4 dBi, Wi-Fi 4, 300 Mbit/s |
 | **Ethernet** | 5 × 10/100, 5 × 1G |
-| **SFP ports** | 1 |
-| **USB** | 1, USB type A |
-| **DC inputs** | 2 (DC jack, PoE-IN) |
+| **SFP 端口** | 1 |
+| **USB** | 1 个，USB type A |
+| **DC 输入** | 2 个（DC jack、PoE-IN） |
 | **DC jack input voltage** | 8-30 V |
-| **PoE in** | Passive PoE |
+| **PoE 输入** | Passive PoE |
 | **PoE in voltage** | 8-30 V |
-| **PoE-out ports** | Ether10 |
+| **PoE-out 端口** | Ether10 |
 | **PoE-out** | Passive PoE |
 | **PoE-out max current** | 510 mA |
 | **Max USB current** | 1 A |
@@ -145,9 +146,9 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 | **Cooling type** | Passive |
 | **Dimensions** | 214mm x 86 mm for PCB |
 | **Operating temperature** | -40 °C to +60 °C |
-| **IP rating** | IP20 |
+| **IP 等级** | IP20 |
 | **Beeper** | Yes |
-| **PCB temperature monitor** | Yes |
+| **PCB 温度监控** | 是 |
 | **Voltage monitor** | Yes |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 

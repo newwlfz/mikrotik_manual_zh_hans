@@ -9,10 +9,11 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "用户管理器"
+translation_source: "llm"
 ---
 
 User Manager 是运行在 RouterOS 上的 RADIUS 服务器。它为多台路由器维护同一个用户数据库，每台路由器通过 [RADIUS](./radius.md) 客户端请求它认证用户。DHCP、[Dot1X](./dot1x.md)、HotSpot、IPsec、[PPP](./ppp-aaa.md)、无线以及路由器登录均可使用它。
@@ -782,39 +783,39 @@ Tunnel-Type 的取值（[RFC 2868](https://tools.ietf.org/html/rfc2868)）：
 
 | Value | Description |
 | --: | :-- |
-| 1 | Point-to-Point Tunneling Protocol (PPTP) |
-| 2 | Layer Two Forwarding (L2F) |
-| 3 | Layer Two Tunneling Protocol (L2TP) |
-| 4 | Ascend Tunnel Management Protocol (ATMP) |
-| 5 | Virtual Tunneling Protocol (VTP) |
-| 6 | IP Authentication Header in the Tunnel-mode (AH) |
-| 7 | IP-in-IP Encapsulation (IP-IP) |
-| 8 | Minimal IP-in-IP Encapsulation (MIN-IP-IP) |
-| 9 | IP Encapsulating Security Payload in the Tunnel-mode (ESP) |
-| 10 | Generic Route Encapsulation (GRE) |
-| 11 | Bay Dial Virtual Services (DVS) |
-| 12 | IP-in-IP Tunneling |
-| 13 | Virtual LAN |
+| 1 | 点对点隧道协议（PPTP） |
+| 2 | 第二层转发（L2F） |
+| 3 | 第二层隧道协议（L2TP） |
+| 4 | Ascend 隧道管理协议（ATMP） |
+| 5 | 虚拟隧道协议（VTP） |
+| 6 | 隧道模式下的 IP 认证头（AH） |
+| 7 | IP-in-IP 封装（IP-IP） |
+| 8 | 最小 IP-in-IP 封装（MIN-IP-IP） |
+| 9 | 隧道模式下的 IP 封装安全载荷（ESP） |
+| 10 | 通用路由封装（GRE） |
+| 11 | Bay 拨号虚拟服务（DVS） |
+| 12 | IP-in-IP 隧道 |
+| 13 | 虚拟 LAN |
 
 Tunnel-Medium-Type 的取值：
 
 | Value | Description |
 | --: | :-- |
-| 1 | IPv4 (IP version 4) |
-| 2 | IPv6 (IP version 6) |
+| 1 | IPv4（IP 版本 4） |
+| 2 | IPv6（IP 版本 6） |
 | 3 | NSAP |
-| 4 | HDLC (8-bit multidrop) |
+| 4 | HDLC（8 位多点） |
 | 5 | BBN 1822 |
-| 6 | 802 (includes all 802 media plus Ethernet "canonical format") |
-| 7 | E.163 (POTS) |
-| 8 | E.164 (SMDS, Frame Relay, ATM) |
-| 9 | F.69 (Telex) |
-| 10 | X.121 (X.25, Frame Relay) |
+| 6 | 802（包括所有 802 媒体以及以太网“canonical format”） |
+| 7 | E.163（POTS） |
+| 8 | E.164（SMDS、Frame Relay、ATM） |
+| 9 | F.69（Telex） |
+| 10 | X.121（X.25、Frame Relay） |
 | 11 | IPX |
 | 12 | Appletalk |
 | 13 | Decnet IV |
 | 14 | Banyan Vines |
-| 15 | E.164 with NSAP format subaddress |
+| 15 | 带 NSAP 格式子地址的 E.164 |
 
 ## 阅读更多 {#read-more}
 

@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T12:04:07.039Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -18,7 +18,7 @@ translation_source: "llm"
 
 在多仓库模型中，只有三个工作流，且职责互不重叠：
 
-| Repository | Workflow | Trigger | Purpose |
+| 仓库 | 工作流 | 触发条件 | 用途 |
 | --- | --- | --- | --- |
 | hub `mikrotik_manual_i18n` | `sync.yml` | daily 03:00 UTC / manual | ETag probe of the official site → `sync --update` only when it changed → commit and push → dispatch `pages.yml` (see "Scheduled sync" below) |
 | hub `mikrotik_manual_i18n` | `pages.yml` | push to `main` / manual / dispatch from `sync.yml` | `build` builds the English site; `deploy` publishes after the deployment gate; `publish-content` pushes the ten content roots in `CONTENT_ROOTS` plus `locales.json` to each language repository |
@@ -31,7 +31,7 @@ translation_source: "llm"
 
 `pages.yml` 包含三个任务：
 
-| Job | Depends on | Condition | Description |
+| 作业 | 依赖项 | 条件 | 说明 |
 | --- | --- | --- | --- |
 | `build` | — | manual run other than `publish_only` | `npm ci` → `npm run build` (`SITE_LOCALE=en`, `ASSET_HOST=true`) → `npm run verify:deploy` → upload the Pages artifact |
 | `deploy` | `build` | `build` succeeded | `actions/deploy-pages` |
@@ -109,7 +109,7 @@ git status --porcelain                # non-empty = this sync actually changed s
 
 两个仅在 hub 侧运行的断言（既不使用网络，也不写入文件）已接入 `pages.yml`（`build` 作业）和 `sync.yml`（`sync` 作业）的最开头；它们的退出码也会参与 `npm run verify` 的 failed/ok 判定。
 
-| Command | Assertion | Position |
+| 命令 | 断言 | 位置 |
 | --- | --- | --- |
 | `npm run lock:check` | lockfileVersion=3; the dependencies / devDependencies of `packages[""]` match `package.json` exactly; every `optionalDependencies` declaration has a corresponding `node_modules/<name>` entry; the number of pagefind platform packages equals its declaration (currently 7) | **before** `npm ci` |
 | `npm run verify:cold-start` | `buildStages({firstInstall:true})` yields `19 + archivedVersions().length` stages (currently 21), every archived version has `fetch-archive-<v>` (argv `--version=<v>`), no report-routes / snapshot-version, install-version is kept, materialize argv is `['--all','--write']`; `skippedReleases()` is null-safe; `paths.mjs` uses `currentVersionOrNull()` and does not call the throwing `currentVersion()` at top level; probe fails open with exit 10; archived materialisation artifacts are SKIP until produced, then become hard assertions | before the probe in `sync.yml`; alongside the tooling-drift gate in `pages.yml` |
@@ -173,7 +173,7 @@ npm run verify:deploy                            # deploy gate: slim → four as
 
 英语站点是**资源主机**。本地化站点不再保留 `static/`：图片、PDF、视频、抓取页面和 CLI 数据都留在英语仓库中，本地化构建会把其资源引用重写到该源。
 
-| `ASSET_ORIGIN` | Behaviour |
+| `ASSET_ORIGIN` | 行为 |
 | --- | --- |
 | unset (English site) | every root-absolute reference gets the local `baseUrl` — unchanged behaviour |
 | set (localized sites) | `/img/`, `/assets/`, `/videos/`, `/official/`, `/cli/` become `${ASSET_ORIGIN}/…`; page routes (`/docs/`, `/hardware/`, `/blog/`, `/changelog/`) stay local |

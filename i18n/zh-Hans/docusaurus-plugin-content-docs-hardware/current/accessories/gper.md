@@ -3,9 +3,10 @@ title: "GPeR"
 slug: /gper
 source: https://manual.mikrotik.com/hardware/gper
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/gper-65963f0b650b7c470090a801ba100088.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -86,17 +87,17 @@ GPeR 与电源或路由器之间的 Cat6 以太网线缆最大允许长度为 10
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | GPeR |
-| **10/100/1000 Ethernet ports** | 2 |
+| **10/100/1000 以太网端口** | 2 |
 | **PoE-in** | 802.3af/at |
 | **PoE-in input voltage** | 24-57 V |
 | **PoE-out** | 802.3af/at |
 | **Low voltage PoE-out current limit** | 2 A |
 | **High voltage PoE-out current limit** | 0.7 A |
 | **Operating temperature** | -40 °C to +70 °C |
-| **IP rating** | IPX0, with the optional GPeR IP67 Case IP68 |
+| **IP 等级** | IPX0，配可选 GPeR IP67 Case 时为 IP68 |
 
 尺寸单位为毫米。
 

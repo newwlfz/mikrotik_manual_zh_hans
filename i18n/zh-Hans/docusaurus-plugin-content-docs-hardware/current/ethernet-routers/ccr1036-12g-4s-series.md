@@ -3,9 +3,10 @@ title: "CCR1036-12G-4S-series"
 slug: /ccr1036-12g-4s-series
 source: https://manual.mikrotik.com/hardware/ccr1036-12g-4s-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ccr1036-12g-4s-series-45294314584f5b1c636144d26416bd5c.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -89,21 +90,21 @@ Mode 按钮默认不起作用，但可在菜单 /system routerboard mode-button 
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | CCR1036-12G-4S / CCR1036-12G-4S-EM |
 | **Architecture** | TILE |
-| **CPU** | TLR4-03680, 36 cores, 1.2 GHz |
+| **CPU** | TLR4-03680，36 核，1.2 GHz |
 | **Operating system** | RouterOS, license 6 |
-| **RAM** | 4 GB (CCR1036-12G-4S), 8 GB (CCR1036-12G-4S-EM) |
+| **RAM** | 4 GB（CCR1036-12G-4S），8 GB（CCR1036-12G-4S-EM） |
 | **Storage** | 1 GB, NAND |
-| **MTBF** | Approximately 200,000 hours at 25 °C |
-| **10/100/1000 Ethernet ports** | 12 |
-| **SFP ports** | 4 |
+| **MTBF** | 约 200,000 小时（25 °C 下） |
+| **10/100/1000 以太网端口** | 12 |
+| **SFP 端口** | 4 |
 | **Serial console port** | RJ45 |
-| **USB ports** | 1 (type A) |
+| **USB 端口** | 1 个（A 型） |
 | **Number of AC inputs** | 2 |
-| **AC input range** | 100-240 V |
+| **AC 输入数量** | 2 |
 | **Max power consumption** | 60 W |
 | **Cooling type** | 2 fans |
 | **Dimensions** | 443 × 193 × 44 mm |

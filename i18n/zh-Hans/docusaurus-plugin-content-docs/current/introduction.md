@@ -11,7 +11,7 @@ pagination_prev: null
 translated_at: "2026-12-19T08:45:14.631Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "简介"
 ---
 
@@ -75,7 +75,7 @@ MikroTik 按既定顺序处理支持请求，从自助资源到向支持团队�
 
 可用的端点如下：
 
-| Endpoint | Purpose |
+| 端点 | 用途 |
 | --- | --- |
 | [`/llms.txt`](pathname:///llms.txt) | An index of every page, with a short description and a link for each. It follows the [llms.txt convention](https://llmstxt.org) and is meant as an entry point a tool reads first to discover what exists. |
 | [`/llms-full.txt`](pathname:///llms-full.txt) | The entire manual concatenated into one plain-text file, intended for bulk ingestion or loading a full local copy. |

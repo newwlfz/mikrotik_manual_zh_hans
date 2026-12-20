@@ -3,9 +3,10 @@ title: "wAP-series"
 slug: /wap-series
 source: https://manual.mikrotik.com/hardware/wap-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/wap-series-954220c8b3819cf62c3c7854e3a9c449.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -156,7 +157,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -168,25 +169,25 @@ reset 按钮有三种功能：
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RBwAP2nD |
 | **Architecture** | MIPSBE |
-| **CPU** | QCA9533 (wAP), QCA9531 (wAP BE), 1 core, 650 MHz |
+| **CPU** | QCA9533（wAP）、QCA9531（wAP BE），1 核，650 MHz |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 64 MB |
 | **Storage** | 16 MB FLASH |
 | **MTBF** | Approximately 100'000 hours at 25 °C |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 2x2, 2 dBi, Wi-Fi 4, 300 Mbit/s |
 | **Ethernet** | 1 × 10/100 |
-| **DC inputs** | 2 (DC jack, PoE-IN) |
+| **DC 输入** | 2（DC jack，PoE-IN） |
 | **DC jack input voltage** | 11-57 V |
-| **PoE in** | 802.3af/at |
+| **PoE 输入** | 802.3af/at |
 | **PoE in voltage** | 11-57 V |
 | **Max power consumption** | 4 W |
 | **Dimensions** | 185 × 85 × 30 mm |
 | **Operating temperature** | -40 °C to +70 °C |
-| **IP rating** | IP20 |
+| **IP 等级** | IP20 |
 | **Certification** | FCC, IC |
 
 有关该产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/RBwAP2nD

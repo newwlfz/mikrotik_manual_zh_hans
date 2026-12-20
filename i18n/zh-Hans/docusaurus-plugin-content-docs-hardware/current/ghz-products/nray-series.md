@@ -3,10 +3,11 @@ title: "nRAY 系列"
 slug: /nray-series
 source: https://manual.mikrotik.com/hardware/nray-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "nRAY 系列"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/nray-series-8b1c8f47fdd8ce1e1b232581c0108acf.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -98,7 +99,7 @@ sidebar_label: "nRAY 系列"
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -196,7 +197,7 @@ Mikrotīkls SIA 特此声明，无线电设备型号 nRAYG-60adpair 符合指令
 
 ### WiGig
 
-| Operational channels / Maximum output power Betriebskanäle / maximale Ausgangsleistung Canaux opérationnels / puissance de sortie maximale Canali operativi / massima potenza di uscita Canales operacionales / potencia de salida máxima Операционные каналы / максимальная выходная мощность | 58.32 GHz / &lt;40 dBm |
+| 工作信道 / 最大输出功率 | 58.32 GHz / &lt;40 dBm |
 | --- | --- |
 | 60.48 GHz / &lt;40 dBm | |
 | 62.64 GHz / &lt;40 dBm | |

@@ -3,9 +3,10 @@ title: "CRS326-4C+20G+2Q+RM"
 slug: /crs326-4c-plus-20g-plus-2q-plus-rm
 source: https://manual.mikrotik.com/hardware/crs326-4c-plus-20g-plus-2q-plus-rm
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS326-4C+20G+2Q+RM](/img/5bbe728d7bb856ed.jpg)
@@ -73,18 +74,18 @@ Marvell Prestera 交换芯片功能用户手册
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-| **Product Code** | CRS326‑4C+20G+2Q+RM |
+| **产品代码** | CRS326‑4C+20G+2Q+RM |
 | --- | --- |
-| **CPU** | QCA9531, 650 MHz |
+| **CPU** | QCA9531，650 MHz |
 | **CPU Architecture** | MIPSBE |
 | **CPU Core Count** | 1 |
 | **Switch Chip Model** | 98DX8332 |
 | **RAM** | 128 MB |
 | **Storage** | 32 MB Flash |
-| **100 Mbps Ethernet (RJ45)** | 1 |
-| **2.5G Ethernet (RJ45)** | 20 |
-| **Combo 10G (2.5G ETH / SFP+) Ports** | 4 |
-| **40G QSFP+ Ports** | 2 |
+| **100 Mbps 以太网（RJ45）** | 1 |
+| **2.5G 以太网（RJ45）** | 20 |
+| **Combo 10G（2.5G ETH / SFP+）端口** | 4 |
+| **40G QSFP+ 端口** | 2 |
 | **Serial Console (RJ45)** | 1 |
 | **Operating System** | RouterOS v7 (License 6) |
 | **Operating Temperature** | ‑20 °C to +60 °C |

@@ -3,9 +3,10 @@ title: "R11e-LR8"
 slug: /r11e-lr8
 source: https://manual.mikrotik.com/hardware/r11e-lr8
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/r11e-lr8-d0ac4256b0bb1ec57c362648c9c7ec3a.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -101,7 +102,7 @@ Down port：（通常为 1700）
 
 ## Pinout
 
-| Pin # | Value |
+| 引脚 # | 值 |
 | --- | --- |
 | 2 | 3V3 |
 | 4 | GND |
@@ -109,7 +110,7 @@ Down port：（通常为 1700）
 | 15 | GND |
 | 18 | GND |
 | 21 | GND |
-| 22 | PERST# (not used in RouterOS) |
+| 22 | PERST#（RouterOS 中未使用） |
 | 24 | 3V3 |
 | 26 | GND |
 | 27 | GND |
@@ -124,7 +125,7 @@ Down port：（通常为 1700）
 | 41 | 3V3 |
 | 43 | GND |
 | 50 | GND |
-| 51 | Reserved |
+| 51 | 保留 |
 | 52 | 3V3 |
 
 ## 操作系统支持 {#operating-system-support}

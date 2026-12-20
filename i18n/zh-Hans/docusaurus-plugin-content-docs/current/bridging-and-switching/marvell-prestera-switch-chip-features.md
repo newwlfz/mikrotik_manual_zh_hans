@@ -11,10 +11,11 @@ tags:
   - 'prestera'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/marvell-prestera-switch-chip-features
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "Marvell Prestera 交换芯片功能"
+translation_source: "llm"
 ---
 
 ---
@@ -29,18 +30,18 @@ sidebar_label: "Marvell Prestera 交换芯片功能"
 
 <WideTable>
 
-| Features | Description |
+| 功能 | 描述 |
 | :-- | :-- |
 | **Forwarding** | <ul class="bullets"><li>Configurable ports for switching or routing</li><li>Full non-blocking wire-speed switching</li><li>Large Unicast FDB for Layer 2 unicast forwarding</li><li>Forwarding Databases work based on IVL</li><li>Jumbo frame support</li><li>IGMP/MLD Snooping support</li><li>DHCP Snooping support with custom Option 82 (Circuit ID, Remote ID)</li><li>DHCPv6 Snooping support with custom Option 18 (Interface ID) and Option 37 (Remote ID)</li><li>RA Guard support</li></ul> |
 | **Routing** | <ul><li>Layer 3 Hardware Offloading:<ul><li>IPv4, IPv6 Unicast Routing</li><li>Supported on Ethernet, Bridge, Bonding, and VLAN interfaces</li><li>ECMP</li><li>Blackholes</li><li>Offloaded Fasttrack connections <sup>1</sup></li><li>Offloaded NAT for Fasttrack connections <sup>1</sup></li><li>Hardware-offloaded VRF <sup>1</sup></li><li>VRRP <sup>1</sup></li><li>Multiple MTU profiles</li></ul></li></ul><br/><strong>Important:</strong> 1. Applies only to <a href="/docs/bridging-and-switching/l3-hardware-offloading#l3hw-device-support">certain switch models</a><br/> |
-| **Spanning Tree Protocol** | <ul class="bullets"><li>STP</li><li>RSTP</li><li>MSTP</li><li>Edge port, BPDU Guard, Root Guard</li></ul> |
+| **Spanning Tree Protocol** | <ul class="bullets"><li>STP</li><li>RSTP</li><li>MSTP</li><li>边缘端口、BPDU Guard、Root Guard</li></ul> |
 | **Mirroring** | <ul class="bullets"><li>Various types of mirroring:<ul class="bullets"><li>Port based mirroring</li><li>VLAN based mirroring</li><li>MAC based mirroring</li><li>Remote Switch Port Analyzer (RSPAN)</li></ul></li></ul> |
-| **VLAN** | <ul class="bullets"><li>Fully compatible with IEEE802.1Q and IEEE802.1ad VLAN</li><li>4k active VLANs</li><li>Flexible VLAN assignment:<ul class="bullets"><li>Port based VLAN</li><li>Protocol based VLAN</li><li>MAC based VLAN</li></ul></li><li>VLAN filtering</li><li>Ingress VLAN translation</li><li>Multiple VLAN Registration protocol (MVRP)</li></ul> |
+| **VLAN** | <ul class="bullets"><li>完全兼容 IEEE802.1Q 和 IEEE802.1ad VLAN</li><li>4k 个活动 VLAN</li><li>灵活的 VLAN 分配：<ul class="bullets"><li>基于端口的 VLAN</li><li>基于协议的 VLAN</li><li>基于 MAC 的 VLAN</li></ul></li><li>VLAN 过滤</li><li>入方向 VLAN 转换</li><li>多 VLAN 注册协议（MVRP）</li></ul> |
 | **Bonding** | <ul class="bullets"><li>Supports 802.3ad (LACP), balance-xor and active-backup modes</li><li>Up to 8 member ports per bonding interface</li><li>Hardware automatic failover and load balancing</li><li>MLAG</li></ul> |
 | **Quality of Service (QoS)** | <ul class="bullets"><li>Eight output queues per port</li><li>DSCP and 802.1p PCP mapping</li><li>Port based Layer2 and Layer3 trust settings</li><li>Port and Queue based egress rate limiter</li><li>Policy based QoS via ACL rules</li><li>Strict Priority (SP) and Shaped Deficit Weighted Round Robin (SDWRR) queuing</li><li>Enhanced Transmission Selection (ETS) scheduling</li><li>Weighted Random Early Detection (WRED) <sup>1</sup></li><li>Explicit Congestion Notification (ECN) <sup>1</sup></li><li>Priority-based Flow Control (PFC) <sup>1</sup></li><li>Resource allocation control (queue, shared-pool and multicast based) with extensive monitoring capabilities</li><li>Compatible with Dante environments</li><li>Compatible with RDMA over Converged Ethernet (RoCE) environment <sup>1</sup></li><li>Ingress traffic limiting (port based or via ACL rules)</li><li>Traffic storm control</li></ul><br/><strong>Important:</strong> 1. Applies only to <a href="/docs/bridging-and-switching/quality-of-service#qos-device-support">certain switch models</a><br/> |
 | **Port isolation** | <ul class="bullets"><li>Applicable for Private VLAN implementation</li></ul> |
 | **Access Control List** | <ul class="bullets"><li>Ingress ACL tables</li><li>Classification based on ports, L2, L3, L4 protocol header fields</li><li>ACL actions include filtering, forwarding and modifying of the protocol header fields</li></ul> |
-| **PTP** | <ul class="alternate"><li>Two-step Ordinary Clock and Boundary Clock.</li><li>Hardware timestamping, ensuring clock synchronization in the nanosecond(ns) range.</li><li>IPv4 and Layer 2 (L2) multicast transport modes.</li><li>End-to-End (E2E) and Peer-to-Peer (P2P) delay mechanisms.</li><li>IEEE 1588-2008 (PTPv2).</li><li>Profile Support for:<ul><li>802.1AS: Timing and synchronization for Audio Video Bridging (AVB) and Time-Sensitive Networking (TSN).</li><li>AES67: High-performance audio-over-IP interoperability.</li><li>G.8275.1: Frequency and phase synchronization in PTP-aware networks.</li><li>SMPTE: Audio/video synchronization in professional broadcast environments.</li></ul></li></ul><br/><strong>Important:</strong> PTP support is hardware-dependent, please refer to the list of <a href="/docs/system-information-and-utilities/precision-time-protocol#supported-devices">supported devices.</a><br/> |
+| **PTP** | <ul class="alternate"><li>两步式 Ordinary Clock 和 Boundary Clock。</li><li>硬件时间戳，确保纳秒（ns）级的时钟同步。</li><li>IPv4 和二层（L2）组播传输模式。</li><li>端到端（E2E）和对等（P2P）延迟机制。</li><li>IEEE 1588-2008（PTPv2）。</li><li>支持的配置文件：<ul><li>802.1AS：用于音视频桥接（AVB）和时间敏感网络（TSN）的定时与同步。</li><li>AES67：高性能音频 over IP 互操作性。</li><li>G.8275.1：PTP 感知网络中的频率和相位同步。</li><li>SMPTE：专业广播环境中的音频/视频同步。</li></ul></li></ul><br/><strong>重要提示：</strong>PTP 支持取决于硬件，请参阅<a href="/docs/system-information-and-utilities/precision-time-protocol#supported-devices">支持的设备</a>列表。<br/> |
 
 :::info
 有关 L3 硬件卸载的功能支持及硬件限制，请参阅[功能支持](./l3-hardware-offloading.md#l3hw-device-support)用户手册。

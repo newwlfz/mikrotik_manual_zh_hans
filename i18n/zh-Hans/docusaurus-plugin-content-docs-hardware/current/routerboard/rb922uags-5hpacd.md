@@ -3,9 +3,10 @@ title: "RB922UAGS-5HPacD"
 slug: /rb922uags-5hpacd
 source: https://manual.mikrotik.com/hardware/rb922uags-5hpacd
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![RB922UAGS-5HPacD](/img/480374f204f382a6.jpg)
@@ -66,36 +67,36 @@ translation_model: "deepseek-v4.1-flash"
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 说明 |
 | --- | --- |
 | **Product Code** | RB922UAGS-5HPacD |
 | **Architecture** | MIPSBE |
-| **CPU** | QCA9557, 1 core, 720 MHz |
+| **CPU** | QCA9557，1 核，720 MHz |
 | **RAM** | 128 MB |
 | **Storage** | 128 MB, NAND |
 | **Operating System** | RouterOS (license level 4) |
 | **Wireless 5 GHz** | 802.11a/n/ac, 2 chains, 867 Mbit/s |
-| **10/100/1000 Ethernet ports** | 1 |
-| **SFP ports** | 1 (SFP DDMI) |
-| **USB port** | 1 × USB type-A |
-| **SIM slots** | 1 × Mini SIM |
-| **miniPCIe slots** | 1 |
+| **10/100/1000 以太网端口** | 1 |
+| **SFP 端口** | 1（SFP DDMI） |
+| **USB 端口** | 1 × USB type-A |
+| **SIM 插槽** | 1 × Mini SIM |
+| **miniPCIe 插槽** | 1 |
 | **Number of DC inputs** | 2 (DC jack, PoE-in) |
 | **PoE-in** | Passive PoE, 8-30 V |
-| **DC jack input voltage** | 8-30 V |
+| **DC 输入数量** | 2（DC 插孔、PoE 输入） |
 | **Max power consumption** | 17 W |
 | **Cooling type** | Passive |
 | **Dimensions** | 105 × 105 mm |
 | **Operating temperature** | -40 °C to +70 °C |
-| **MTBF** | Approximately 100,000 hours at 25 °C |
+| **MTBF** | 25 °C 时约 100,000 小时 |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
-| **IP rating** | IP00 |
+| **IP 等级** | IP00 |
 
 有关该产品的详细信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/RB922UAGS-5HPacD
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动过程中按住此按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备现在将查找 CAPsMAN 服务器（共 10 秒）。

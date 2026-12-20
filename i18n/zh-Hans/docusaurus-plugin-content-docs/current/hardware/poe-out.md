@@ -8,10 +8,10 @@ tags:
   - 'power-over-ethernet'
 source: https://manual.mikrotik.com/docs/hardware/poe-out
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:46:58.961Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
 ## 摘要 {#summary}
@@ -63,12 +63,12 @@ PSE 和 PD 使用等级来协商可提供的功率大小：PD 上报自身等级
 
 RouterOS 提供了通过 Winbox、Webfig 和 CLI 配置和监控 PoE 的选项。使用 CLI 的基本命令如下
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **print** () | Prints PoE related settings. |
-| **export** () | PoE configuration is exported under the `/interface/ethernet` menu. |
-| **monitor** (*string\| interface*) | Monitors the PoE status of a specified port - `poe-out-status`, voltage, current and power on PoE out ports, negotiated power-related information on PoE in ports. All ports can be monitored with `/interface/ethernet/poe/monitor [find]`. |
-| **power-cycle** (*duration: 0..1m*; Default: **5s**) | Disables PoE out power on a PoE out port for a specified period of time. |
+| **print** () | 打印 PoE 相关设置。 |
+| **export** () | PoE 配置在 `/interface/ethernet` 菜单下导出。 |
+| **monitor** (*string\| interface*) | 监控指定端口的 PoE 状态：PoE 输出端口上的 `poe-out-status`、电压、电流和功率，以及 PoE 输入端口上协商的功率相关信息。可使用 `/interface/ethernet/poe/monitor [find]` 监控所有端口。 |
+| **power-cycle** (*duration: 0..1m*；默认：**5s**) | 在指定时间段内禁用 PoE 输出端口的供电。 |
 
 ### SwOS
 
@@ -141,12 +141,12 @@ PoE in 监控仅在支持带 LLDP 的 PoE in 的设备上可用。较旧的设�
 
 | OID | Value |
 | :-- | :-- |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.1 | interface ID |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.2 | interface name |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.3 | PoE out status (same values as shown by [monitor](/docs/hardware/poe-out#monitoring) `poe-out-status`) |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.4 | voltage in dV (decivolt) |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.5 | current in mA |
-| 1.3.6.1.4.1.14988.1.1.15.1.1.6 | power usage in dW (deciwatt) |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.1 | 接口 ID |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.2 | 接口名称 |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.3 | PoE 输出状态（取值与 [monitor](/docs/hardware/poe-out#monitoring) `poe-out-status` 显示的相同） |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.4 | 电压，单位 dV（分伏） |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.5 | 电流，单位 mA |
+| 1.3.6.1.4.1.14988.1.1.15.1.1.6 | 功耗，单位 dW（分瓦） |
 
 也可以从 RouterOS 请求 SNMP 值，例如，`snmp-walk` 将输出所有可用 PoE 输出端口的电流值（mA）：
 
@@ -243,16 +243,16 @@ LLDP 功率请求被拒绝的可能原因：
 
 部分 MikroTik PoE 输出设备支持全局 PoE 设置
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **ether1-poe-in-long-cable** (*yes \| no*) | Set it to "yes" when the device itself is powered with PoE in through a long cable. It disables strict input current monitoring (short-circuit detection) so that a long cable is not incorrectly detected as a short-circuit. **This is a potentially dangerous setting and should be used with caution.** It can also affect PoE out behavior on a PSE which is powered using a DC connector |
+| **ether1-poe-in-long-cable** (*yes \| no*) | 当设备本身通过长线缆以 PoE in 供电时，将其设置为 “yes”。该选项会关闭严格的输入电流监控（短路检测），以免长线缆被错误地判定为短路。**这是一项有潜在危险的设置，请谨慎使用。** 它还会影响由 DC 接头供电的 PSE 上的 PoE out 行为 |
 | <strong>psuX-max-power</strong><br/><strong>jack-max-power</strong><br/><strong>2pin-max-power</strong> | Specifies the maximum power in watts that can be drawn from the given power source (PSU, DC jack or 2-pin terminal). Default: **96W** |
-| **poe-in-max-power** | Specifies the maximum power in watts that the PoE injector (for example, 802.3bt) can deliver, when the device (PSE) itself is powered with PoE in |
-| **routerboard-max-self-power** | Specifies how much power the device reserves for itself for powering. Read-only. |
-| **routerboard-max-total-power** | Maximum power consumption of the board itself, without PoE out. It is used to calculate the PoE out budget on devices where the budget is determined by PSU power (PoE budget = PSU power − routerboard power). Read-only. |
-| **poe-out-limit-power** | Total PoE out budget limit. Read-only. |
+| **poe-in-max-power** | 指定当设备（PSE）本身以 PoE in 供电时，PoE injector（例如 802.3bt）可提供的最大功率，单位为瓦特 |
+| **routerboard-max-self-power** | 指定设备为自身运行所预留的功率。只读。 |
+| **routerboard-max-total-power** | 板卡自身的最大功耗，不含 PoE out。在由 PSU 功率决定预算的设备上，该值用于计算 PoE out 预算（PoE 预算 = PSU 功率 − routerboard 功率）。只读。 |
+| **poe-out-limit-power** | PoE out 总预算上限。只读。 |
 | <strong>psuX-poe-out-max-power</strong><br/><strong>jack-poe-out-max-power</strong><br/><strong>2pin-poe-out-max-power</strong><br/><strong>poe-in-poe-out-max-power</strong> | PoE out limit in watts per power source (PSU, DC jack, 2-pin terminal or PoE in injector). Read-only. |
-| **version** | PoE controller (ATtiny) firmware version. Read-only. |
+| **version** | PoE 控制器（ATtiny）固件版本。只读。 |
 
 #### 端口设置 {#port-settings}
 
@@ -274,12 +274,12 @@ LLDP 功率请求被拒绝的可能原因：
 
 RouterOS 支持使用 Ping 监控 PD，并在主机无响应时对 PoE 输出端口执行断电重启。可在 `/interface/ethernet/poe` 菜单下启用 power-cycle-ping 功能。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **power-cycle-ping-enabled** (*yes \| no*; Default: **no**) | Enables ping watchdog, power-cycles port if a host does not respond to ICMP or MAC-Telnet packets. |
-| **power-cycle-ping-address** (*IPv4 \| IPv6 \| MAC*) | An address which will be monitored. Since RouterOS 6.46beta16, an active route towards PD is required in case an IP address is configured, so make sure PSE can reach the PD. In case the MAC address is specified, PSE will send MAC-Telnet ping requests only from a specified ethernet interface. When configuring a [bridge vlan-filtering](/docs/bridging-and-switching#bridge-vlan-filtering) or some way of [VLAN switching](/docs/bridging-and-switching/user-guides/basic-vlan-switching), it is recommended to use the IP address for monitoring your PD. |
-| **power-cycle-ping-timeout** (*time: 0..1h*; Default: **5s**) | If the host does not respond for more than the timeout period of time, then PoE out port is switched off for 5s. |
-| **power-cycle-interval** (*time \| none*; Default: **none**) | Periodically power-cycles the PoE out port (switches the power off for 5s and then on again) every specified interval. Not related to the power-cycle-ping feature. |
+| **power-cycle-ping-enabled** (*yes \| no*；默认值：**no**) | 启用 Ping watchdog；如果主机不响应 ICMP 或 MAC-Telnet 数据包，则对端口执行断电重启。 |
+| **power-cycle-ping-address** (*IPv4 \| IPv6 \| MAC*) | 要监控的地址。自 RouterOS 6.46beta16 起，如果配置了 IP 地址，则需要有一条通往 PD 的活动路由，因此请确保 PSE 能够访问 PD。如果指定的是 MAC 地址，PSE 将仅从指定的以太网接口发送 MAC-Telnet Ping 请求。配置 [bridge vlan-filtering](/docs/bridging-and-switching#bridge-vlan-filtering) 或某种 [VLAN 交换](/docs/bridging-and-switching/user-guides/basic-vlan-switching) 方式时，建议使用 IP 地址监控 PD。 |
+| **power-cycle-ping-timeout** (*time: 0..1h*；默认值：**5s**) | 如果主机无响应的时长超过超时时间，则关闭 PoE 输出端口 5s。 |
+| **power-cycle-interval** (*time \| none*；默认值：**none**) | 按指定间隔定期对 PoE 输出端口执行断电重启（关闭电源 5s 后再重新开启）。与 power-cycle-ping 功能无关。 |
 
 如果启用了 power-cycle-ping 功能，[监控](/docs/hardware/poe-out#monitoring)还会显示受监控主机的状态以及距离下一次断电重启的时间。
 
@@ -287,7 +287,7 @@ RouterOS 支持使用 Ping 监控 PD，并在主机无响应时对 PoE 输出端
 
 大多数设备通过每端口一个 LED 指示 PoE 输出状态；同一 LED 可以以不同颜色点亮：
 
-| LED | PoE out state |
+| LED | PoE 输出状态 |
 | :-- | :-- |
 | Red | **Powered-on** - red regardless of voltage on models without voltage selection; on models with voltage selection and on 802.3bt models, the PD is powered with high voltage (802.3af/at) |
 | Green | **Powered-on**, PD uses low voltage (models with selectable voltage output) |

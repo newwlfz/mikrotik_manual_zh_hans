@@ -7,7 +7,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T07:46:40.859Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "MikroTik Beacon Manager：面向 Android 设备"
 ---
 
@@ -182,16 +182,16 @@ DeviceName, MikroTik, [Eddystone-TLM](https://play.google.com/store/apps/detail
 
 | Property | Description |
 | --- | --- |
-| **Advertisement interval** (20ms...24h or disable) | The interval in milliseconds after which an advertisement packet will be broadcasted by the tag. When you have only advertisement interval configured without any triggers enabled → advertisement packets are broadcasted based on the interval time set (each **x** seconds). |
-| **Freefall detect** (on/off) | Whether to send an advertisement packet when the tag detects a freefall trigger. When the freefall trigger is enabled and the freefalling state is detected → the packet is sent. |
-| **Tilt detect** (on/off) | Whether to send an advertisement when the tag detects a tilt trigger. When the tilt trigger is enabled and the device is tilted → the advertisement packet is broadcasted immediately. |
-| **Impact detec**t (on/off) | Whether to send an advertisement when the tag detects an impact/wake up trigger. When the impact trigger is enabled and the device is pushed/moved → the advertisement packet is sent. |
-| **Encrypt** (on/off) - only available for MikroTik format  | Whether to encrypt the broadcasted hex payload with an "AES" key. When the "Encrypt" parameter is enabled, the hex payload data (acceleration, temperature, uptime, trigger action, and battery percentage) is encrypted with a private key. This key is known only to the tag's owner (it is obtained with the purchase). |
-| **Namespace** - only available for Eddystone-UID format  | Set up a unique 10-byte long beacon Namespace ID. |
-| **Instance** - only available for Eddystone-UID format  | Set up a unique 6-byte long beacon Instance ID. |
-| **UUID** - only available for iBeacon format  | Set up a universally unique identifier (UUID) in the following format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx |
-| **Major** - only available for iBeacon format  | Set up a 16-bit integer secondary identifier, in the hex format or a decimal number (from 0 to 65 535). |
-| **Minor** - only available for iBeacon format  | Set up a 16-bit integer secondary identifier, in the hex format or a decimal number (from 0 to 65 535). |
+| **Advertisement interval** (20ms...24h or disable) | 标签广播广告数据包的间隔时间（毫秒）。当仅配置了 advertisement interval 而未启用任何触发器时 → 广告数据包将按所设置的间隔时间广播（每 **x** 秒一次）。 |
+| **Freefall detect** (on/off) | 当标签检测到自由落体触发时是否发送广告数据包。启用自由落体触发并检测到自由落体状态时 → 发送数据包。 |
+| **Tilt detect** (on/off) | 当标签检测到倾斜触发时是否发送广告。启用倾斜触发且设备发生倾斜时 → 立即广播广告数据包。 |
+| **Impact detec**t (on/off) | 当标签检测到撞击/唤醒触发时是否发送广告。启用撞击触发且设备被推动/移动时 → 发送广告数据包。 |
+| **Encrypt** (on/off) - only available for MikroTik format  | 是否使用“AES”密钥对广播的十六进制载荷进行加密。启用 Encrypt 参数后，十六进制载荷数据（加速度、温度、运行时间、触发动作和电池电量百分比）将使用私钥加密。该密钥只有标签所有者知道（在购买时获得）。 |
+| **Namespace** - only available for Eddystone-UID format  | 设置唯一的 10 字节长信标 Namespace ID。 |
+| **Instance** - only available for Eddystone-UID format  | 设置唯一的 6 字节长信标 Instance ID。 |
+| **UUID** - only available for iBeacon format  | 按以下格式设置通用唯一标识符（UUID）：xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx |
+| **Major** - only available for iBeacon format  | 设置 16 位整数次级标识符，可使用十六进制格式或十进制数字（0 到 65 535）。 |
+| **Minor** - only available for iBeacon format  | 设置 16 位整数次级标识符，可使用十六进制格式或十进制数字（0 到 65 535）。 |
 
 ### 广告属性 {#advertisment-properties}
 

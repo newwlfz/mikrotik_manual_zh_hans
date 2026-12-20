@@ -3,9 +3,10 @@ title: "wsAP ac lite"
 slug: /wsap-ac-lite
 source: https://manual.mikrotik.com/hardware/wsap-ac-lite
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/wsap-ac-lite-3f9a145be3a31603c0b3f520a35e5d55.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -77,7 +78,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ### 复位按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -102,25 +103,25 @@ mode 按钮的操作可以通过 RouterOS 软件进行配置，以执行任意�
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RBwsAP-5Hac2nD |
 | **Architecture** | MIPSBE |
-| **CPU** | QCA9531, 1 core, 650 MHz |
+| **CPU** | QCA9531，1 核，650 MHz |
 | **Switch chip model** | QCA9531 |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 64 MB |
 | **Storage** | 16 MB FLASH |
-| **MTBF** | Approximately 100'000 hours at 25 °C |
-| **Wi-Fi speed** | AC750 |
+| **MTBF** | 25 °C 下约 100'000 小时 |
+| **Wi-Fi 速率** | AC750 |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 2x2, 1.5 dBi, Wi-Fi 4, 300 Mbit/s |
 | **Wireless 5 GHz** | 802.11a/n/ac, 1x1, 3 dBi, Wi-Fi 5, 433 Mbit/s |
 | **Ethernet** | 3 × 10/100 |
-| **USB** | 1, USB type A |
-| **DC inputs** | 1 (PoE-IN) |
-| **PoE in** | 802.3af/at |
+| **USB** | 1，USB type A |
+| **DC 输入** | 1（PoE-IN） |
+| **PoE 输入** | 802.3af/at |
 | **PoE in voltage** | 18-57 V |
-| **PoE-out ports** | Ether3 |
+| **PoE-out 端口** | Ether3 |
 | **PoE-out** | Passive PoE |
 | **PoE-out max current** | 420 mA |
 | **Max USB current** | 0.5 A |
@@ -129,7 +130,7 @@ mode 按钮的操作可以通过 RouterOS 软件进行配置，以执行任意�
 | **Cooling type** | Passive |
 | **Dimensions** | 112 × 126 × 30 mm |
 | **Operating temperature** | -40 °C to +60 °C |
-| **IP rating** | IP20 |
+| **IP 防护等级** | IP20 |
 | **Mode button** | Yes |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 

@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T10:29:10.300Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -61,7 +61,7 @@ translation_source: "llm"
 
 `config/` 文件的顶层键（2026-11-12）：
 
-| File | Top-level keys |
+| 文件 | 顶层键 |
 | --- | --- |
 | `config/mirror.yml` | `schema`, `source`, `sync`, `assets`, `site`, `translation` |
 | `config/upstream.yml` | `schema`, `root`, `report_dir`, `fetch`, `structure`, `sections` |
@@ -84,7 +84,7 @@ translation_source: "llm"
 
 入口点（`guides/PIPELINE.md` 包含完整约定；`translate` 已移至各语言区域仓库，因此本仓库只有前四个入口点外加部署门禁）：
 
-| Command | Purpose |
+| 命令 | 用途 |
 | --- | --- |
 | `node tools/pipeline/sync.mjs --update` | Follow the official site: fetch → archive/install → crawl navigation → metadata → CLI cross-links → structure cache → mermaid/colours → materialize → assets → PDF → prune → sidebars → verify |
 | ~~`node tools/pipeline/translate.mjs …`~~ | **No such entry point in this repository**: commands to rebuild a locale's overlay and the finishing passes exist only in the locale repository (`npm run pipeline:translate`, stage list from `templates/locale-repo/tools/pipeline/`) |

@@ -7,7 +7,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/cmr
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -554,7 +554,7 @@ CMR 通过 [`/cmr/upgrade`](/docs/management-tools/docs/cli-reference/cmr/upgrad
 
 **事件变量**在规则的事件条件匹配时可用：
 
-| Placeholder | Value |
+| 占位符 | 值 |
 | --- | --- |
 | `[iface-name]`, `[iface-type]`, `[iface-change]` | Interface name, type, and change (`running`, `not-running`, `added`, or `removed`) of an interface-change condition. |
 | `[upgrade-version]`, `[upgrade-error]`, `[upgrade-state]` | Version, error, and final state of the upgrade reported by an upgrade-finished condition. `[upgrade-error]` is the reason a device was not upgraded, for example `no upgrade available`, and is empty after a successful upgrade. `[upgrade-state]` is the final state of the device in the job, for example `done`, or `pending` for a device the job did not upgrade. |

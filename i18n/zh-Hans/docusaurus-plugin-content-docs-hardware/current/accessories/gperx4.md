@@ -3,9 +3,10 @@ title: "GPeRx4"
 slug: /gperx4
 source: https://manual.mikrotik.com/hardware/gperx4
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/gperx4-d94eb6a4a4f43c315a48ec3c209cdf44.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -99,29 +100,29 @@ translation_model: "deepseek-v4.1-flash"
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | GPeRx4 (GPER14i) |
-| **CPU nominal frequency** | 200 MHz |
+| **CPU 标称频率** | 200 MHz |
 | **Switch chip model** | 88E6341 |
 | **Storage** | 64 KB, Flash |
 | **PoE-in** | 802.3bt |
 | **PoE-in input voltage** | 48-57 V |
 | **Two-pin terminal input voltage** | 24-57 V |
-| **PoE-out ports** | Ether2-Ether4, 802.3af/at |
+| **PoE-out 端口** | Ether2-Ether4，802.3af/at |
 | **Low voltage PoE-out current limit** | 0.7 A |
 | **High voltage PoE-out current limit** | 0.6 A |
 | **Max total out** | 2 A |
-| **10/100/1000 Ethernet ports** | 4 |
+| **10/100/1000 以太网端口** | 4 |
 | **1G Ethernet ports with PoE-out** | 3 |
 | **Max power consumption** | 115 W |
 | **Max power consumption without attachments** | 4 W |
 | **Max power per PoE-out port** | 30 W |
 | **Dimensions** | 280 × 75 × 70 mm |
 | **Operating temperature** | -40 °C to +70 °C |
-| **MTBF** | Approximately 100,000 hours at 25 °C |
+| **MTBF** | 在 25 °C 下约 100,000 小时 |
 | **Certification** | CE, EAC, ROHS |
-| **IP rating** | IP68 |
+| **IP 防护等级** | IP68 |
 
 ![GPeRx4 enclosure dimensions, height 280 mm](/img/38e5784c8f7d0478.webp)
 

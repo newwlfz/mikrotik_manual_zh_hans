@@ -7,7 +7,7 @@ tags:
   - 'ups'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/ups
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -127,9 +127,9 @@ Flags: X - disabled, I - invalid
 
 启动电池自检。测试期间，UPS 依靠电池运行，同时市电保持连接。
 
-| Argument | Description |
+| 参数 | 描述 |
 | :-- | :-- |
-| **hid-test-type** (*quick \| deep \| abort*) | Type of test to run. <ul><li>quick - short battery test</li><li>deep - full battery test</li><li>abort - stop a running test</li></ul> |
+| **hid-test-type** (*quick \| deep \| abort*) | 要运行的测试类型。<ul><li>quick - 短时电池测试</li><li>deep - 完整电池测试</li><li>abort - 停止正在运行的测试</li></ul> |
 
 ```ros
 /system/ups/self-test ups hid-test-type=quick

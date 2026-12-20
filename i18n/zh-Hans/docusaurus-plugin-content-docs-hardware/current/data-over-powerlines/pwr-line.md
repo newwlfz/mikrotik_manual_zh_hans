@@ -3,9 +3,10 @@ title: "PWR-LINE"
 slug: /pwr-line
 source: https://manual.mikrotik.com/hardware/pwr-line
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/pwr-line-26e90d94e90ff534db30648ef364a446.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -56,12 +57,12 @@ PWR-LINE 是一款内置 USB 线缆并支持 PWR-LINE 的电源适配器，适�
 
 ## 规格 {#specifications}
 
-| Parameter | PWR-LINE EU | PWR-LINE US |
+| 参数 | PWR-LINE EU | PWR-LINE US |
 | --- | --- | --- |
 | **Product code** | PL7400 | PL6400 |
 | **Power plug** | Type C | Type A |
 | **AC input range** | 100-240 V | 100-240 V |
-| **PLC chipset** | AR7420 | QCA6410 |
+| **PLC 芯片组** | AR7420 | QCA6410 |
 | **Operating temperature** | -20 °C to +60 °C | -20 °C to +60 °C |
 | **Max data rate** | 100 Mbit/s | 100 Mbit/s |
 

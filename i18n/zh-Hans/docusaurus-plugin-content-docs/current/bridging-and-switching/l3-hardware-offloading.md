@@ -8,10 +8,11 @@ tags:
   - 'switching'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/l3-hardware-offloading
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "L3 硬件卸载"
+translation_source: "llm"
 ---
 
 **三层硬件卸载**（**L3HW**，也称为 IP 交换或硬件路由）可将部分路由器功能卸载到交换芯片上。这样在路由数据包时可达到线速，而仅靠 CPU 根本无法实现。
@@ -547,27 +548,27 @@ Columns: NAME, SWITCH, L3-HW-OFFLOADING, STORM-RATE
 - **N/A** - 该功能不能与 L3HW 同时使用。必须完全禁用三层硬件卸载（**switch** `l3-hw-offloading=no`）才能使该功能生效。
 - **FW** - 该功能要求给定的 **switch 端口** 使用 `l3-hw-offloading=no`。在 **switch** 级别，使用 `l3-hw-offloading=yes`。
 
-| Feature | Support | Comments | Release |
+| 功能 | 支持 | 备注 | 版本 |
 | :-- | :-- | :-- | :-- |
-| IPv4 Unicast Routing | **HW** |  | 7.1 |
-| IPv6 Unicast Routing | **HW** | <br/><code>/interface/ethernet/switch/l3hw-settings/set ipv6-hw=yes</code><br/> | 7.6 |
+| IPv4 单播路由 | **HW** |  | 7.1 |
+| IPv6 单播路由 | **HW** | <br/><code>/interface/ethernet/switch/l3hw-settings/set ipv6-hw=yes</code><br/> | 7.6 |
 | IPv4 Multicast Routing | **CPU** |  |  |
 | IPv6 Multicast Routing | **CPU** |  |  |
-| ECMP | **HW** | Multipath routing. L3HW uses the switch chip's own ECMP hash mask, which includes L4 ports for TCP/UDP; the configured hash policy is ignored for hardware-forwarded ECMP. FastTrack-offloaded connections follow the kernel FIB lookup and may select a different nexthop. [FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) applies the `l4` policy to IPv4 and IPv6 traffic and does not read inner headers, so the `l3-inner` policy does not provide per-flow distribution for FastPath-cached traffic. An ECMP group is offloaded only when every path in it can be offloaded: if any nexthop is reached via a switch port with `l3-hw-offloading=no`, the whole group is routed by the CPU, so that hardware and software hashing cannot split the same flow differently. | 7.1 |
+| ECMP | **HW** | 多路径路由。L3HW 使用交换芯片自身的 ECMP 哈希掩码，该掩码包含 TCP/UDP 的 L4 端口；对于由硬件转发的 ECMP，已配置的哈希策略会被忽略。FastTrack 卸载的连接遵循内核 FIB 查找，可能选择不同的 nexthop。[FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 对 IPv4 和 IPv6 流量应用 `l4` 策略，且不读取内层头部，因此 `l3-inner` 策略无法为 FastPath 缓存的流量提供按流分发。仅当 ECMP 组中的每条路径都可卸载时，该组才会被卸载：如果任一 nexthop 通过 `l3-hw-offloading=no` 的交换机端口到达，整个组将由 CPU 路由，从而避免硬件和软件哈希以不同方式拆分同一流。 | 7.1 |
 | Blackholes | **HW** | <br/><code>/ip/route/add dst-address=10.0.99.0/24 blackhole</code><br/> | 7.1 |
 | `gateway=<interface_name>` | **CPU/HW** | <br/><code>/ip/route/add dst-address=10.0.0.0/24 gateway=ether1</code><br/><br/> This works only for directly connected networks. Since HW does not know how to send ARP requests, CPU sends an ARP request and waits for a reply to find out the DST MAC address on the first received packet of the connection that matches a DST IP address. After DST MAC is determined, HW entry is added and all further packets will be processed by the switch chip. | 7.1 |
 | Bridge | **HW** | Routing from/to [hardware-offloaded bridge](../bridging-and-switching.md#bridge-hardware-offloading) interface. | 7.1 |
-| VLAN | **HW** | Routing between VLAN interfaces that are created on hardware-offloaded bridge interface with <a href="/docs/bridging-and-switching#bridge-vlan-filtering">vlan-filtering</a>. <br/><br/>On <a href="#crs8xx-switch-98dx7xxx-series">98DX7xxx</a> switches, also between VLAN interfaces created directly on Ethernet switch ports. <br/><br/><code>/interface/vlan</code><br/> | 7.1 |
-| Bonding | **HW** | Routing between bonding interfaces. <br/><br/><code>/interface/bonding</code><br/><br/> Only <code>802.3ad</code> and <code>balance-xor</code> bonding modes are hardware offloaded. | 7.1 |
+| VLAN | **HW** | 在启用了 <a href="/docs/bridging-and-switching#bridge-vlan-filtering">vlan-filtering</a> 的硬件卸载网桥接口上创建的 VLAN 接口之间进行路由。 <br/><br/>在 <a href="#crs8xx-switch-98dx7xxx-series">98DX7xxx</a> 交换机上，也支持在直接创建于以太网交换机端口上的 VLAN 接口之间进行路由。 <br/><br/><code>/interface/vlan</code><br/> | 7.1 |
+| Bonding | **HW** | 在 bonding 接口之间进行路由。 <br/><br/><code>/interface/bonding</code><br/><br/> 仅 <code>802.3ad</code> 和 <code>balance-xor</code> bonding 模式支持硬件卸载。 | 7.1 |
 | IPv4 Firewall | **FW** | Users must choose either HW-accelerated routing or firewall. Firewall rules get processed by the CPU. ***Fasttrack*** connections get offloaded to HW. | 7.1 |
 | IPv4 NAT | **FW** | NAT rules applied to the offloaded ***Fasttrack*** connections get processed by HW too. | 7.1 |
 | MLAG | **N/A** |  |  |
-| VRF | **HW** | [Hardware-offloaded VRF](./l3-hardware-offloading.md#hardware-offloaded-vrf). |  |
-| VRRP | **HW** | Only a VRRP instance in the master state is offloaded. Not supported on 98DX3236, 98DX224S, 98DX226S and 98DX2528 switches. |  |
-| Traffic-Flow | **N/A** | L3HW offloaded traffic is not reported through [Traffic Flow](/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow). |  |
-| VXLAN | **HW** | Support for hardware-offloaded <a href="/docs/bridging-and-switching/vxlan">VXLAN</a> data plane, encapsulation and decapsulation, including static one-to-one untagged VLAN-to-VNI mappings and tagged VLAN-aware mappings within a VLAN-filtering bridge. <br/><strong>Underlay (routing encapsulated VXLAN packets):</strong><br/> 1. VTEPs are not supported over ECMP <br/> 2. VTEPs are not supported over bond, bridge, VLAN interfaces (only stand-alone routed Ethernet interfaces are supported) <br/> 3. VTEPs are not supported over multicast <br/> 4. VXLAN-VRF offload is supported on switches that run the <a href="/docs/getting-started/installation-and-upgrade/packages#extra-packages">switch-marvell package</a>. On other switch chips, keep VTEPs in <code>main</code> unless the device support matrix explicitly lists VXLAN-VRF support <br/> 5. VTEPs are not supported with IPv6 <br/><strong>Overlay (forwarding between Ethernet and VXLAN):</strong><br/> 1. Tagged VLAN-aware mappings are supported <br/> 2. Routing between different VXLAN VNIs is not supported <br/> 3. VTEPs are isolated, and there is no mechanism to control "horizon" between them. <br/> 4. Bridged VXLAN interfaces do not support IGMP snooping. When snooping is enabled, MDB entries on VXLAN are not offloaded, and multicast traffic gets restricted between Ethernet and VXLAN. <br/> 5. Bridged VXLAN interfaces are not supported by MLAG. <br/><br/><code>/interface/vxlan</code><br/> |  |
-| MTU | **HW** | The hardware supports up to 8 MTU profiles. | 7.1 |
-| QinQ Routing | **CPU** | Stacked routable VLAN interfaces will lose L3HW offloading, while routable VLAN interfaces created directly on the bridge interface can still use HW offloading. |  |
+| VRF | **HW** | [硬件卸载 VRF](./l3-hardware-offloading.md#hardware-offloaded-vrf)。 |  |
+| VRRP | **HW** | 仅处于 master 状态的 VRRP 实例会被卸载。98DX3236、98DX224S、98DX226S 和 98DX2528 交换机不支持。 |  |
+| Traffic-Flow | **N/A** | L3HW 卸载的流量不会通过 [Traffic Flow](/docs/diagnostics-monitoring-and-troubleshooting/traffic-flow) 报告。 |  |
+| VXLAN | **HW** | 支持硬件卸载的 <a href="/docs/bridging-and-switching/vxlan">VXLAN</a> 数据平面、封装和解封装，包括静态一对一的无标记 VLAN 到 VNI 映射，以及在启用了 VLAN 过滤的网桥内的带标记 VLAN-aware 映射。 <br/><strong>Underlay（路由封装的 VXLAN 数据包）：</strong><br/> 1. 不支持通过 ECMP 使用 VTEP <br/> 2. 不支持通过 bond、网桥、VLAN 接口使用 VTEP（仅支持独立的可路由以太网接口） <br/> 3. 不支持通过组播使用 VTEP <br/> 4. VXLAN-VRF 卸载在运行 <a href="/docs/getting-started/installation-and-upgrade/packages#extra-packages">switch-marvell 软件包</a>的交换机上受支持。在其他交换芯片上，请将 VTEP 保留在 <code>main</code> 中，除非设备支持矩阵明确列出了 VXLAN-VRF 支持 <br/> 5. IPv6 不支持 VTEP <br/><strong>Overlay（在以太网和 VXLAN 之间转发）：</strong><br/> 1. 支持带标记的 VLAN-aware 映射 <br/> 2. 不支持在不同 VXLAN VNI 之间进行路由 <br/> 3. VTEP 之间相互隔离，且没有机制控制它们之间的“horizon”。 <br/> 4. 网桥化的 VXLAN 接口不支持 IGMP snooping。启用 snooping 后，VXLAN 上的 MDB 表项不会被卸载，组播流量在以太网和 VXLAN 之间会受到限制。 <br/> 5. MLAG 不支持网桥化的 VXLAN 接口。 <br/><br/><code>/interface/vxlan</code><br/> |  |
+| MTU | **HW** | 硬件最多支持 8 个 MTU 配置文件。 | 7.1 |
+| QinQ 路由 | **CPU** | 堆叠的可路由 VLAN 接口将失去 L3HW 卸载，而直接创建在网桥接口上的可路由 VLAN 接口仍可使用 HW 卸载。 |  |
 | IPv4 routes with IPv6 nexthops or vice versa | **N/A** |  |  |
 
 :::warning

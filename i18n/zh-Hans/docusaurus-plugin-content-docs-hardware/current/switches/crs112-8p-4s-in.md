@@ -3,9 +3,10 @@ title: "CRS112-8P-4S-IN"
 slug: /crs112-8p-4s-in
 source: https://manual.mikrotik.com/hardware/crs112-8p-4s-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS112-8P-4S-IN](/img/78b019d8a11164d7.jpg)
@@ -88,7 +89,7 @@ CRS112 是一台网络交换机，具有八个千兆以太网端口和四个 SFP
 
 ## 规格 {#specifications}
 
-| **Parameter** | **Value** |
+| **参数** | **值** |
 | --- | --- |
 | **Product Code** | CRS112-8P-4S-IN |
 | **Architecture** | MIPSBE |
@@ -98,18 +99,18 @@ CRS112 是一台网络交换机，具有八个千兆以太网端口和四个 SFP
 | **Switch Chip Model** | QCA8511 |
 | **RAM** | 128 MB |
 | **Storage** | 16 MB FLASH |
-| **RouterOS License** | Level 5 |
+| **RouterOS 许可证** | Level 5 |
 | **Operating System** | RouterOS |
-| **10/100/1000 Ethernet Ports** | 8 |
+| **10/100/1000 以太网端口** | 8 |
 | **1G Ethernet Ports with PoE-out** | 8 |
-| **SFP Ports** | 4 |
+| **SFP 端口** | 4 |
 | **Serial Console Port** | RJ45 |
-| **DC Inputs** | 2 (DC jack) |
+| **DC 输入** | 2（DC 插孔） |
 | **DC Voltage** | 18–28 V / 48–57 V |
 | **Max Power Consumption** | 160 W |
 | **Max Power (no attachments)** | 10 W |
 | **Cooling** | Passive |
-| **PoE-Out** | 802.3af/at (Ether1–Ether8) |
+| **PoE-Out** | 802.3af/at（Ether1–Ether8） |
 | **PoE-Out Current (low voltage)** | 1 A per port |
 | **PoE-Out Current (high voltage)** | 450 mA per port |
 | **Max Total PoE-Out** | 2.8 A (18–28 V) / 1.4 A (48–57 V) |

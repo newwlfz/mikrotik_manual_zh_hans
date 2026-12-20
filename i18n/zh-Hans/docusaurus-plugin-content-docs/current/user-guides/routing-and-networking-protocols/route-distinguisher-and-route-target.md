@@ -9,7 +9,7 @@ tags:
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -44,11 +44,11 @@ RD 由三部分组成（RFC 4364）：
 
 定义了三种 RD 类型：
 
-| Type | Administrator | Assigned number | Written in RouterOS | Examples |
+| 类型 | 管理员 | 分配编号 | RouterOS 中的写法 | 示例 |
 | :-- | :-- | :-- | :-- | :-- |
-| 0 | 2-byte AS number | 4-byte number | `<AS>:<number>`, AS 0-65535 | `65000:1`, `65000:70000` |
-| 1 | IPv4 address | 2-byte number | `<IPv4 address>:<number>` | `192.0.2.1:5` |
-| 2 | 4-byte AS number | 2-byte number | `<AS>:<number>`, AS above 65535, or `<AS>L:<number>` | `4200000001:1`, `65000L:1` |
+| 0 | 2 字节 AS 编号 | 4 字节数字 | `<AS>:<number>`，AS 0-65535 | `65000:1`、`65000:70000` |
+| 1 | IPv4 地址 | 2 字节数字 | `<IPv4 address>:<number>` | `192.0.2.1:5` |
+| 2 | 4 字节 AS 编号 | 2 字节数字 | `<AS>:<number>`，AS 大于 65535，或 `<AS>L:<number>` | `4200000001:1`、`65000L:1` |
 
 RouterOS 根据管理员子字段选择类型：
 

@@ -3,9 +3,10 @@ title: "SXTsq Embedded LTE4"
 slug: /sxtsq-embedded-lte4
 source: https://manual.mikrotik.com/hardware/sxtsq-embedded-lte4
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![SXTsq Embedded LTE4](/img/8cf0beb24d86b5a7.jpg)
@@ -88,37 +89,37 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 描述 |
 | --- | --- |
 | Product Code | EC25-EU&SXTsq |
 | **Architecture** | ARM 32bit |
 | **CPU** | Cortex A7 |
 | **CPU Core Count** | 1 |
 | **CPU Nominal Frequency** | 800 MHz |
-| **RouterOS License** | Level 3 |
+| **RouterOS 许可** | Level 3 |
 | **Operating System** | RouterOS v7 |
 | **RAM** | 256 MB |
 | **Storage** | 512 MB NAND |
-| **MTBF** | Approximately 100'000 hours at 25°C |
+| **MTBF** | 约 100'000 小时（25°C 下） |
 | **Operating Temperature** | -40°C to +70°C |
 | **Max Power Consumption** | 5 W |
 | **Power** | PoE-IN (Passive), 12–28 V |
 | **Cooling** | Passive |
 | **Ethernet** | 1 × 10/100/1000 Mbps |
-| **SIM** | 2 Modem: Nano SIM + eSIM |
+| **SIM** | 2 个调制解调器：Nano SIM + eSIM |
 | **Mobile: 2G** | Class 33 |
-| **2G Bands** | 3 (1800 MHz), 8 (900 MHz) |
+| **2G 频段** | 3（1800 MHz）、8（900 MHz） |
 | **Mobile: 3G** | Category R8 (DL 42.2 Mbps / UL 5.76 Mbps) |
-| **3G Bands** | 1 (2100 MHz), 8 (900 MHz) |
+| **3G 频段** | 1（2100 MHz）、8（900 MHz） |
 | **Mobile: LTE** | Category 4 (DL 150 Mbps / UL 50 Mbps) |
 | **MIMO** | DL 2×2 |
-| **LTE FDD Bands** | 1 (2100 MHz), 3 (1800 MHz), 7 (2600 MHz), 8 (900 MHz), 20 (800 MHz), 28A (700 MHz) |
+| **LTE FDD 频段** | 1（2100 MHz）、3（1800 MHz）、7（2600 MHz）、8（900 MHz）、20（800 MHz）、28A（700 MHz） |
 | **LTE TDD Bands** | 38 (2600 MHz), 40 (2300 MHz), 41 (2500 MHz) |
 | **TAC** | 86554604 |
 | **Monitoring** | CPU temperature monitor |
-| **eSIM** | Yes |
+| **eSIM** | 是 |
 | **Certifications** | CE, EAC, ROHS |
-| **IP Rating** | IP67 |
+| **IP 等级** | IP67 |
 
 ## 供电 {#powering}
 
@@ -140,7 +141,7 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（总计 10 秒）。

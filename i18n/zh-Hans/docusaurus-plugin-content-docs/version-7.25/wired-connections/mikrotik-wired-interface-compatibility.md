@@ -10,7 +10,7 @@ sidebar_label: "MikroTik 有线接口兼容性"
 translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## MikroTik SFP/SFP+/SFP28/QSFP+/QSFP28/QSFP56-DD compatibility
@@ -305,7 +305,7 @@ Notes
 
 仅在启用自动协商的 10G SFP+ 端口上使用这些模块。不支持强制链路速率和可配置的链路速率通告。它们会协商到正确的双工模式和尽可能最高的速率。有关 S+RJ10 模块的正确安装方法和推荐使用场景，请参阅 [S+RJ10 通用指南](/docs/hardware/s-plus-rj10-general-guidance)。
 
-| Speed | Cable type | S+RJ10 to Ethernet port |
+| 速率 | 线缆类型 | S+RJ10 至以太网端口 |
 | :-- | :-- | :-- |
 | 10BASE-T | Cat5e/6 | 100m |
 | 100BASE-T | Cat5e/6 | 100m |
@@ -340,14 +340,14 @@ S+RJ10 的最新修订版在序列号末尾带有“/r2”。该版本包含以�
 
 10GE 端口支持的最大线缆长度。
 
-| Speed | Cable type | 10 Gigabit Ethernet ports |
+| 速率 | 线缆类型 | 10 千兆以太网端口 |
 | :-- | :-- | :-- |
-| 10BASE-T | Cat5e/6 | 100m |
-| 100BASE-T | Cat5e/6 | 100m |
-| 1000BASE-T | Cat5e/6 | 100m |
-| 2.5GBASE-T | Cat5e/6 | 100m |
-| 5GBASE-T | Cat5e/6 | 100m |
-| 10GBASE-T | Cat6/7 | 30m |
+| 10BASE-T | Cat5e/6 | 100 米 |
+| 100BASE-T | Cat5e/6 | 100 米 |
+| 1000BASE-T | Cat5e/6 | 100 米 |
+| 2.5GBASE-T | Cat5e/6 | 100 米 |
+| 5GBASE-T | Cat5e/6 | 100 米 |
+| 10GBASE-T | Cat6/7 | 30 米 |
 
 :::warning
 协商速率在很大程度上取决于所用线缆的质量和长度。

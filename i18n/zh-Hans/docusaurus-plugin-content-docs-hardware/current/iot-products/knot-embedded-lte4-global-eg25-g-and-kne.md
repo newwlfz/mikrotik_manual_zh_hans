@@ -3,9 +3,10 @@ title: "KNOT Embedded LTE4 Global EG25-G&KNe"
 slug: /knot-embedded-lte4-global-eg25-g-and-kne
 source: https://manual.mikrotik.com/hardware/knot-embedded-lte4-global-eg25-g-and-kne
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/knot-embedded-lte4-global-eg25-g-and-kne-90ab457bdf749d4c1d6d36f3e9c20b44.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -32,25 +33,25 @@ KNOT Embedded LTE4 现已推出 Global (EG25-G) 版本，扩展了 LTE 频段支
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 描述 |
 | --- | --- |
 | **Product Code** | EG25-G&KNe |
-| **CPU** | ARM Cortex‑A7, 1 core, 800 MHz |
+| **CPU** | ARM Cortex‑A7，1 核，800 MHz |
 | **RAM / Storage** | 256 MB RAM / 256 MB NAND |
-| **OS** | RouterOS v7, License Level 3 |
+| **OS** | RouterOS v7，许可级别 3 |
 | **Mobile: 2G** | Class 12. 3 (1800MHz), 8 (900MHz) , 2 (1900MHz), 5 (850MHz |
 | **Mobile: 3G** | R8 (42.2 Mbps ↓ / 5.76 Mbps ↑). Bands, 1 (2100MHz), 5 (850MHz), 8 (900MHz), 1 (2100MHz), 5 (850MHz), 8 (900MHz), 2 (1900MHz), 4 (1700MHz), 6 (850 MHz), 19 (800 MHz), 2 (1900MHz), 4 (1700MHz), 6 (850 MHz), 19 (800 MHz |
 | **Mobile: LTE** | Category 4 (150 Mbps ↓ / 50 Mbps ↑) |
-| **MIMO** | DL 2×2, UL 1×1 |
+| **MIMO** | 下行 2×2，上行 1×1 |
 | **LTE FDD Bands** | 1 (2100MHz), 3 (1800MHz), 5 (850MHz), 7 (2600MHz), 8 (900 MHz), 20 (800MHz), 2 (1900MHz), 4 (1700MHz), 12 (700MHz), 13 (700 MHz), 18 (800 MHz), 19 (800 MHz), 25 (1900MHz), 26 (850MHz), 28 (700MHz |
 | **LTE TDD Bands** | 38 (2600MHz), 40 (2300MHz), 41 (2500MHz), 39 (1900MHz) |
 | **TAC** | 01673800 |
-| **GNSS** | GPS, GLONASS, BeiDou, Galileo (SMA‑female) |
-| **Bluetooth** | 5.4 (BLE) |
-| **Ethernet** | 1 × 1 GbE RJ45 (PoE‑in 802.3af/at, 12‑57 V) |
-| **SIM** | Nano‑SIM & eSIM |
-| **GPIO** | 6‑pin header (24 V‑tolerant, analog & digital I/O) |
-| **Power** | PoE‑in (12‑57 V) or USB‑C 5 V / 0.8 A, max 6 W |
+| **GNSS** | GPS、GLONASS、BeiDou、Galileo（SMA 母头） |
+| **Bluetooth** | 5.4（BLE） |
+| **Ethernet** | 1 × 1 GbE RJ45（PoE‑in 802.3af/at，12‑57 V） |
+| **SIM** | Nano‑SIM 和 eSIM |
+| **GPIO** | 6 引脚排针（耐压 24 V，模拟和数字 I/O） |
+| **Power** | PoE‑in（12‑57 V）或 USB‑C 5 V / 0.8 A，最大 6 W |
 | **Dimensions** | 90 × 70 × 22 mm |
 | **Operating Temp.** | –40 °C … +70 °C |
 | **MTBF** | ≈ 100 000 h @ 25 °C |
@@ -103,12 +104,12 @@ KNOT Embedded LTE4 现已推出 Global (EG25-G) 版本，扩展了 LTE 频段支
 
 ### 扩展插槽和端口 {#extension-slots--ports}
 
-| Port | Type | Function |
+| 端口 | 类型 | 功能 |
 | --- | --- | --- |
-| 1 × 1 GbE RJ45 | PoE‑in / data | Ethernet + power |
+| 1 × 1 GbE RJ45 | PoE‑in / 数据 | 以太网 + 供电 |
 | 1 × USB‑C | Power only | 5 V input |
 | 1 × SIM slot | Nano‑SIM / eSIM | Cellular |
-| 3 × SMA | DIV / GNSS / MAIN | LTE & GNSS antennas |
+| 3 × SMA | DIV / GNSS / MAIN | LTE 和 GNSS 天线 |
 | 1 × Bluetooth antenna (internal) | 2.4 GHz, 2 dBi gain | BLE |
 | 1 × GPIO header | 6‑pin | Digital I/O, analog input |
 | 1 × microUSB 2.0 (for certain KNOT models) | Power / peripherals | – |

@@ -9,7 +9,7 @@ tags:
   - 'x86'
 source: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -20,7 +20,7 @@ sidebar_label: "基于架构的功能支持"
 
 大多数功能在所有 CPU 架构上的工作方式相同，仅有少数例外。下表列出各架构不支持的功能，以及仅在最后一列列出该功能的架构上才支持的功能。BTH 即 [Back To Home（远程回家）](/docs/network-management/cloud/back-to-home)；Cloud 即 [云服务](/docs/network-management/cloud)。
 
-| Architecture | Not Supported | Exclusively Supported |
+| 架构 | 不支持 | 独占支持 |
 | :-- | :-- | :-- |
 | **ARM (ARM32)** | — | ZeroTier, Container, BTH |
 | **ARM64** | — | ZeroTier, Container, BTH |

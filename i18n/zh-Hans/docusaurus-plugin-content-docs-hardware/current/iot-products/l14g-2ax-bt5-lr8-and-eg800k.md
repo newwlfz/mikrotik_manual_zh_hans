@@ -3,9 +3,10 @@ title: "L14G-2ax-BT5-LR8&EG800K (KNOT Gateway LR8)"
 slug: /l14g-2ax-bt5-lr8-and-eg800k
 source: https://manual.mikrotik.com/hardware/l14g-2ax-bt5-lr8-and-eg800k
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/l14g-2ax-bt5-lr8-and-eg800k-ec6d57bb0b77794ca044e26fe7be0500.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -32,26 +33,26 @@ KNOT Gateway LR8——随处适用的连接能力。最初为咖啡机和自动�
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 说明 |
 | --- | --- |
 | **Product Code** | L14G-2ax-BT5-LR8&EG800K |
 | **Architecture** | ARM 64-bit |
-| **CPU** | IPQ-5010, 2 core, 800 MHz |
-| **RAM / Storage** | 256 MB RAM / 128 MB NAND |
+| **CPU** | IPQ-5010，2 核，800 MHz |
+| **RAM / 存储** | 256 MB RAM / 128 MB NAND |
 | **OS** | RouterOS v7, License Level 4 |
 | **Mobile: LTE** | Category 1 bis (10 Mbps ↓ / 5 Mbps ↑) |
-| **MIMO** | DL 1×1, UL 1×1 |
-| **LTE FDD Bands** | 1 (2100 MHz), 3 (1800 MHz), 5 (850 MHz), 7 (2600 MHz), 8 (900 MHz), 20 (800 MHz), 28 (700 MHz) |
+| **MIMO** | DL 1×1，UL 1×1 |
+| **LTE FDD 频段** | 1（2100 MHz），3（1800 MHz），5（850 MHz），7（2600 MHz），8（900 MHz），20（800 MHz），28（700 MHz） |
 | **TAC** | 86684606 |
 | **Wireless** | 2.4 GHz 802.11b/g/n/ax, Wi-Fi 6, 1 chain, 287 Mbit/s, 3.9 dBi |
 | **Bluetooth** | 5.1 |
 | **Ethernet** | 1 × 1 GbE RJ45 (PoE-in 802.3af/at, 18-57 V) |
-| **SIM** | 1 × Nano-SIM & eSIM |
+| **SIM** | 1 × Nano-SIM 和 eSIM |
 | **Power** | PoE-in (18-57 V) or 2-pin terminal (12-57 V), max 9 W |
 | **Cooling** | Passive |
 | **Dimensions** | 254 × 88 × 57 mm |
 | **Operating Temp.** | –40 °C … +50 °C |
-| **MTBF** | Approximately 200,000 hours at 25 °C |
+| **MTBF** | 在 25 °C 下约 200,000 小时 |
 | **IP** | IP66 |
 
 ## 快速入门 {#quickstart}
@@ -125,7 +126,7 @@ Sub-menu: `/interface lte`
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住 reset 按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。

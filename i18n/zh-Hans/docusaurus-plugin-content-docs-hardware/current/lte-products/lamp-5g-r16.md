@@ -3,9 +3,10 @@ title: "LAMP 5G R16"
 slug: /lamp-5g-r16
 source: https://manual.mikrotik.com/hardware/lamp-5g-r16
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![LAMP 5G R16 outdoor unit on a pole mounting bracket](/img/861b3d16ec018683.webp)
@@ -116,7 +117,7 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 开始闪烁，松开按钮即可重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。
@@ -173,7 +174,7 @@ Nano SIM 卡厚度不同，不建议配合转接器使用。
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 说明 |
 | --- | --- |
 | Product Code | LAMPGM&RG520F-EU |
 | **Architecture** | ARM 64bit |
@@ -181,34 +182,34 @@ Nano SIM 卡厚度不同，不建议配合转接器使用。
 | **CPU Core Count** | 2 |
 | **CPU Nominal Frequency** | 800 MHz |
 | **CPU Threads Count** | 2 |
-| **RouterOS License** | Level 3 |
+| **RouterOS 许可证** | Level 3 |
 | **Operating System** | RouterOS v7 |
 | **RAM** | 512 MB |
 | **Storage** | 32 MB FLASH |
-| **MTBF** | Approximately 200'000 hours at 25°C |
+| **MTBF** | 25°C 下约 200'000 小时 |
 | **Operating Temperature** | -40°C to +70°C |
 | **Max Power Consumption** | 10 W |
 | **Max Power Consumption without attachments** | 10 W |
 | **Power** | PoE-IN, 12–56 V |
-| **PoE in** | 802.3af/at |
+| **PoE 输入** | 802.3af/at |
 | **Cooling** | Passive |
 | **Ethernet** | 1 × 10/100/1000 Mbps |
 | **Number of 1G Ethernet ports with Reverse PoE (PoE-in)** | 1 |
-| **SIM** | 1 Modem (Micro SIM) |
-| **eSIM** | Yes |
-| **M.2 Slots** | 1 |
+| **SIM** | 1 个调制解调器（Micro SIM） |
+| **eSIM** | 是 |
+| **M.2 插槽** | 1 |
 | **Mobile: 3G** | Category R8 (DL: 42.2 Mbps; UL: 5.76 Mbps) |
-| **3G Bands** | 1 (2100 MHz), 5 (850 MHz), 8 (900 MHz) |
+| **3G 频段** | 1（2100 MHz），5（850 MHz），8（900 MHz） |
 | **Mobile: LTE** | Category 20 (DL: 2.0 Gbps; UL: 200 Mbps) |
-| **MIMO** | DL 4×4, UL 2×2 |
-| **LTE FDD Bands** | 1 (2100 MHz), 3 (1800 MHz), 5 (850 MHz), 7 (2600 MHz), 8 (900 MHz), 20 (800 MHz), 28 (700 MHz), 32 (1500 MHz) |
+| **MIMO** | 下行 4×4，上行 2×2 |
+| **LTE FDD 频段** | 1（2100 MHz），3（1800 MHz），5（850 MHz），7（2600 MHz），8（900 MHz），20（800 MHz），28（700 MHz），32（1500 MHz） |
 | **LTE TDD Bands** | 38 (2600 MHz), 40 (2300 MHz), 41 (2500 MHz), 42 (3500 MHz), 43 (3700 MHz) |
-| **5G NSA FDD Bands** | 1 (2100 MHz), 3 (1800 MHz), 5 (850 MHz), 7 (2600 MHz), 8 (900 MHz), 20 (800 MHz), 28 (700 MHz) |
+| **5G NSA FDD 频段** | 1（2100 MHz），3（1800 MHz），5（850 MHz），7（2600 MHz），8（900 MHz），20（800 MHz），28（700 MHz） |
 | **5G NSA TDD Bands** | 38 (2600 MHz), 40 (2300 MHz), 41 (2500 MHz), 75 (1500 MHz), 76 (1500 MHz), 77 (3700 MHz), 78 (3500 MHz) |
 | **5G SA FDD Bands** | 1 (2100 MHz), 3 (1800 MHz), 5 (850 MHz), 7 (2600 MHz), 8 (900 MHz), 20 (800 MHz), 28 (700 MHz) |
 | **5G SA TDD Bands** | 38 (2600 MHz), 40 (2300 MHz), 41 (2500 MHz), 75 (1500 MHz), 76 (1500 MHz), 77 (3700 MHz), 78 (3500 MHz) |
 | **TAC** | 86945405 |
-| **IP Rating** | IP67 |
+| **IP 等级** | IP67 |
 | **Certifications** | CE, EAC, ROHS |
 
 ## 操作系统支持 {#operating-system-support}

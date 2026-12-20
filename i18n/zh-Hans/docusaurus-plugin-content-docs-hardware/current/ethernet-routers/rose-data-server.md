@@ -3,10 +3,11 @@ title: "ROSE 数据服务器"
 slug: /rose-data-server
 source: https://manual.mikrotik.com/hardware/rose-data-server
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "ROSE 数据服务器"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/rose-data-server-cfc3682039f5697828ed466251ecc33f.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -196,14 +197,14 @@ SFP 端口支持以下速率：
 | **Size of RAM** | 32 GB DDR4 |
 | **Storage** | 32 MB flash, 128 MB NAND |
 | **M.2 slots** | 2 (SATA3) |
-| **2.5" disk trays** | 20 (U.2, maximum height 7 mm) |
+| **2.5" disk trays** | 20（U.2，最大高度 7 mm） |
 | **10/100/1000 Ethernet ports** | 1 |
 | **1G/2.5G/5G/10G Ethernet ports** | 2 |
 | **10G SFP+ ports** | 4 |
 | **25G SFP28 ports** | 4 |
 | **100G QSFP28 ports** | 2 |
 | **Serial console port** | RJ45 |
-| **USB ports** | 2 (USB 3.0 Type A and USB 2.0 Type A) |
+| **USB ports** | 2（USB 3.0 Type A 和 USB 2.0 Type A） |
 | **Max USB current** | 1 A |
 | **USB Power Reset** | Yes |
 | **Number of AC inputs** | 2 |
@@ -211,16 +212,16 @@ SFP 端口支持以下速率：
 | **AC frequency** | 50-60 Hz |
 | **Max power consumption** | 286 W |
 | **Max power consumption without attachments** | 105 W |
-| **Cooling** | 10 fans |
+| **Cooling** | 10 个风扇 |
 | **Dimensions** | 476 x 443 x 44 mm |
-| **Operating temperature** | -20°C to +50°C |
+| **Operating temperature** | -20°C 至 +50°C |
 | **Operating system** | RouterOS v7 (Special ROSE edition) |
 | **RouterOS license** | 6 |
-| **MTBF** | Approximately 200,000 hours at 25 °C |
+| **MTBF** | 25 °C 下约 200,000 小时 |
 | **CPU temperature monitor** | Yes |
-| **PCB temperature monitor** | Yes |
-| **Voltage monitor** | Yes |
-| **Mode button** | Yes |
+| **PCB temperature monitor** | 是 |
+| **Voltage monitor** | 是 |
+| **Mode button** | 是 |
 | **Certification** | CE, EAC, ROHS |
 | **IP rating** | IP20 |
 

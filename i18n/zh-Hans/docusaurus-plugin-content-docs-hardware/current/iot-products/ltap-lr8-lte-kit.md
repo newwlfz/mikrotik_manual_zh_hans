@@ -3,9 +3,10 @@ title: "LtAP LR8 LTE kit"
 slug: /ltap-lr8-lte-kit
 source: https://manual.mikrotik.com/hardware/ltap-lr8-lte-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ltap-lr8-lte-kit-eeb73bd200953b5a8ca3fc070627ae4b.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -264,7 +265,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBLtAP-2HnD&R11e-LTE&LR8 �
 
 ### GSM / WCDMA / LTE / WLAN / LR
 
-| E-GSM-900 | Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | 900 MHz /33 dBm |
+| E-GSM-900 | 工作频率 / 最大输出功率 | 900 MHz /33 dBm |
 | --- | --- | --- |
 | DCS-1800 | 1800 MHz / 300 dBm | |
 | WCDMA Band I | 1922.4 MHz / 2.4 dBm ± 2.7 dB | |

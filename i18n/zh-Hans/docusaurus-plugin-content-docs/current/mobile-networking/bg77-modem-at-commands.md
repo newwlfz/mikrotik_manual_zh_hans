@@ -6,7 +6,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:45:14.631Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "BG77 调制解调器 AT 命令"
 ---
 
@@ -187,13 +187,13 @@ OK
 
 第一个值是 RSSI（dBm）：
 
-| Value | RSSI |
+| 值 | RSSI |
 | --- | --- |
-| 0 | -113 dBm or less |
+| 0 | -113 dBm 或更低 |
 | 1 | -111 dBm |
-| 2-30 | -109 to -53 dBm |
-| 31 | -51 dBm or greater |
-| 99 | not know/not detectable (network not found) |
+| 2-30 | -109 至 -53 dBm |
+| 31 | -51 dBm 或更高 |
+| 99 | 未知/不可检测（未找到网络） |
 
 第二个值是 BER（%）：
 

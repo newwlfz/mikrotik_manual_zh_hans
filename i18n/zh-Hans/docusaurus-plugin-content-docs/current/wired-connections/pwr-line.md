@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T12:40:13.013Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 PWR-Line 系列设备支持在受支持的设备之间通过普通电力线实现类似以太网的连接。当接入同一电路时，PWR-Line 设备将使用 HomePlug AV 标准建立连接。
@@ -35,13 +35,13 @@ PWR-Line 系列设备支持在受支持的设备之间通过普通电力线实�
 
 ## 菜单专用命令 {#menu-specific-commands}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **configure** () | The command configures the attached PWR-Line device's network-key, network-password, plc-cco-selection-mode. |
-| **join** () | Initiates the pairing sequence which will look for other PWR-Line devices in the same electrical circuit that are also in the pairing mode. This mode lasts for 120 seconds. |
-| **leave** () | Initiates the leaving sequence which essentially randomizes the device's network-key. |
-| **monitor** () | Outputs PWR-Line-related statuses in real-time. |
-| **upgrade-firmware** () | Upgrades the PWR-Line device with specified firmware-file and pib-file files. |
+| **configure** () | 该命令用于配置所连接 PWR-Line 设备的 network-key、network-password 和 plc-cco-selection-mode。 |
+| **join** () | 启动配对过程，该过程会在同一电路内查找同样处于配对模式的其他 PWR-Line 设备。该模式持续 120 秒。 |
+| **leave** () | 启动离开过程，该过程实际上会将设备的 network-key 随机化。 |
+| **monitor** () | 实时输出与 PWR-Line 相关的状态。 |
+| **upgrade-firmware** () | 使用指定的 firmware-file 和 pib-file 文件升级 PWR-Line 设备。 |
 
 ## 配置示例 {#configuration-example}
 
@@ -98,9 +98,9 @@ plc-mac: B8:69:F4:C4:34:68
 
 还可以通过 plc-cco-selection-mode 参数为 PWR-Line 设备设置指定角色（主设备或从设备）。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **plc-cco-selection-mode** (*auto \| always \| never*; Default: **auto**) | Sets the PWR-Line device mode:<ul><li>auto - PWR-Line will automatically decide what role to take depending on the situation upon joining a PWR-Line network.</li><li>always - PWR-Line will always be forced to act as a "central-coordinator" or master device.</li><li>never - PWR-Line will always be forced to act as a slave device.</li></ul> |
+| **plc-cco-selection-mode** (*auto \| always \| never*；默认值：**auto**) | 设置 PWR-Line 设备模式：<ul><li>auto - 加入 PWR-Line 网络后，PWR-Line 将根据情况自动决定采用何种角色。</li><li>always - 始终强制 PWR-Line 充当“central-coordinator”或主设备。</li><li>never - 始终强制 PWR-Line 充当从设备。</li></ul> |
 
 Example:
 

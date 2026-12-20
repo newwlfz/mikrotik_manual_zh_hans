@@ -9,7 +9,7 @@ tags:
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -169,11 +169,11 @@ offset          = (t2 - t1) - mean path delay
 
 | Profile | announce-interval | sync-interval |
 | :-- | :-- | :-- |
-| default | 1 (one every 2 s) | 0 (one per second) |
-| 802.1AS | 0 (one per second) | -3 (8 per second) |
-| AES67 | 1 (one every 2 s) | -3 (8 per second) |
-| G.8275.1 | -3 (8 per second) | -4 (16 per second) |
-| SMPTE 2059 | 0 (one per second) | -3 (8 per second) |
+| default | 1（每 2 秒一次） | 0（每秒一次） |
+| 802.1AS | 0（每秒一次） | -3（每秒 8 次） |
+| AES67 | 1（每 2 秒一次） | -3（每秒 8 次） |
+| G.8275.1 | -3（每秒 8 次） | -4（每秒 16 次） |
+| SMPTE 2059 | 0（每秒一次） | -3（每秒 8 次） |
 
 :::warning
 RouterOS 在每个配置文件上都接受 -6 到 1 的完整范围，表中显示各配置文件的默认取值。若某取值不在该配置文件标准允许的范围内，可能导致其他时钟无法同步。

@@ -9,7 +9,7 @@ tags:
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/route-selection-and-filtering
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -404,9 +404,9 @@ add chain=myChain \
 
 社区正则表达式匹配针对每个社区的文本形式进行，而 AS 路径正则表达式匹配则针对 AS 号进行。正则表达式会分别应用于该属性的每个社区，其形式与 `/routing/route/print detail` 显示的相同：
 
-| Community type | Text form | Examples |
+| 团体类型 | 文本形式 | 示例 |
 | :-- | :-- | :-- |
-| BGP communities (RFC 1997) | `asn:value`, both fields in decimal. Well-known communities are shown by name, and some printed names differ from the names you type in a rule or list (`llgr-stale` is shown as `LLGR-stale`, `no-peer` as `nopeer`, `route-filter-4` as `filter-4`). A regexp must use the printed name, because matching is case-sensitive. Printed names: `internet`, `graceful-shutdown`, `accept-own`, `accept-own-nh`, `filter-4`, `filter-6`, `filter-xlate-4`, `filter-xlate-6`, `LLGR-stale`, `no-LLGR`, `blackhole`, `no-export`, `no-advertise`, `local-as`, `nopeer`. | `65551:100`, `no-export` |
+| BGP 团体（RFC 1997） | `asn:value`，两个字段均为十进制。已知团体按名称显示，部分显示名称与在规则或列表中键入的名称不同（`llgr-stale` 显示为 `LLGR-stale`，`no-peer` 显示为 `nopeer`，`route-filter-4` 显示为 `filter-4`）。正则表达式必须使用显示名称，因为匹配区分大小写。显示名称：`internet`、`graceful-shutdown`、`accept-own`、`accept-own-nh`、`filter-4`、`filter-6`、`filter-xlate-4`、`filter-xlate-6`、`LLGR-stale`、`no-LLGR`、`blackhole`、`no-export`、`no-advertise`、`local-as`、`nopeer`。 | `65551:100`、`no-export` |
 | BGP extended communities (RFC 4360) | The prefix `rt:` (route target) or `soo:` (site of origin), then the value in `asn:value`, `ipv4:value` or `asn4:value` form. A two-octet AS number in the four-octet field is shown with an `L` suffix. Other known types are shown as `encap:`, `es-label:`, `es-import:` or `mobility:` values. All other extended communities are shown as `raw:<hex>`. | `rt:65551:100`, `soo:1.2.3.4:5`, `rt:65000L:10`, `raw:8006000000000000` |
 | BGP large communities (RFC 8092) | `global-admin:local-part-1:local-part-2`, each part a decimal 32-bit number. All three parts are always shown, including zero values. | `65551:0:100` |
 

@@ -8,7 +8,7 @@ tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/services
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -129,54 +129,54 @@ Web 服务器为其各部分提供了单独的设置：主页、WebFig、图表�
 
 ### TCP ports
 
-| Port | Used by |
+| 端口 | 使用方 |
 | :-- | :-- |
-| 21 | FTP (`ftp` service) |
-| 22 | SSH (`ssh` service) |
-| 23 | Telnet (`telnet` service) |
-| 53 | [DNS](/docs/network-management/dns) server, when `allow-remote-requests=yes` |
-| 80 | HTTP (`www` service) |
+| 21 | FTP（`ftp` 服务） |
+| 22 | SSH（`ssh` 服务） |
+| 23 | Telnet（`telnet` 服务） |
+| 53 | [DNS](/docs/network-management/dns) 服务器，当 `allow-remote-requests=yes` 时 |
+| 80 | HTTP（`www` 服务） |
 | 179 | [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp) |
-| 443 | HTTPS (`www-ssl` service) and the [reverse proxy](/docs/network-management/proxy/reverse-proxy) (`reverse-proxy` service) |
-| 646 | [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) transport session |
-| 1080 | [SOCKS](/docs/network-management/socks) proxy |
-| 1194 | [OpenVPN](/docs/virtual-private-networks/openvpn) server |
-| 1723 | [PPTP](/docs/virtual-private-networks/pptp) server |
-| 2000 | [Bandwidth test](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) server |
-| 2828 | [UPnP](/docs/firewall-and-quality-of-service/upnp) control, on the internal interfaces |
-| 5246 | [CAPsMAN](/docs/wireless/wifi/capsman) control for WiFi |
-| 8080 | [Web proxy](/docs/network-management/proxy/web-proxy), default port |
-| 8291 | [WinBox](/docs/management-tools/winbox) (`winbox` service) |
-| 8728 | [API](/docs/developer-guides/api) (`api` service) |
-| 8729 | API over TLS (`api-ssl` service) |
+| 443 | HTTPS（`www-ssl` 服务）和[反向代理](/docs/network-management/proxy/reverse-proxy)（`reverse-proxy` 服务） |
+| 646 | [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) 传输会话 |
+| 1080 | [SOCKS](/docs/network-management/socks) 代理 |
+| 1194 | [OpenVPN](/docs/virtual-private-networks/openvpn) 服务器 |
+| 1723 | [PPTP](/docs/virtual-private-networks/pptp) 服务器 |
+| 2000 | [带宽测试](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test)服务器 |
+| 2828 | [UPnP](/docs/firewall-and-quality-of-service/upnp) 控制，在内部接口上 |
+| 5246 | [CAPsMAN](/docs/wireless/wifi/capsman) 控制，用于 WiFi |
+| 8080 | [Web Proxy](/docs/network-management/proxy/web-proxy)，默认端口 |
+| 8291 | [WinBox](/docs/management-tools/winbox)（`winbox` 服务） |
+| 8728 | [API](/docs/developer-guides/api)（`api` 服务） |
+| 8729 | 基于 TLS 的 API（`api-ssl` 服务） |
 
 ### UDP ports
 
-| Port | Used by |
+| 端口 | 使用方 |
 | :-- | :-- |
-| 53 | [DNS](/docs/network-management/dns) server, when `allow-remote-requests=yes` |
-| 67 | [DHCP server](/docs/network-management/dhcp/server) |
-| 68 | [DHCP client](/docs/network-management/dhcp/client) (client port) |
-| 69 | [TFTP](/docs/system-information-and-utilities/tftp) server |
-| 123 | [NTP](/docs/system-information-and-utilities/ntp) server |
+| 53 | [DNS](/docs/network-management/dns) 服务器，当 `allow-remote-requests=yes` 时 |
+| 67 | [DHCP Server](/docs/network-management/dhcp/server) |
+| 68 | [DHCP Client](/docs/network-management/dhcp/client)（客户端端口） |
+| 69 | [TFTP](/docs/system-information-and-utilities/tftp) 服务器 |
+| 123 | [NTP](/docs/system-information-and-utilities/ntp) 服务器 |
 | 161 | [SNMP](/docs/diagnostics-monitoring-and-troubleshooting/snmp) |
-| 500 | IKE for [IPsec](/docs/virtual-private-networks/ipsec) |
+| 500 | 用于 [IPsec](/docs/virtual-private-networks/ipsec) 的 IKE |
 | 520 | [RIP](/docs/user-guides/routing-and-networking-protocols/unicast/rip) |
 | 521 | RIPng |
-| 546 | [DHCPv6 client](/docs/network-management/dhcp/dhcpv6-client) (client port) |
-| 547 | [DHCPv6 server](/docs/network-management/dhcp/dhcpv6-server) |
-| 646 | [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) hello messages |
+| 546 | [DHCPv6 Client](/docs/network-management/dhcp/dhcpv6-client)（客户端端口） |
+| 547 | [DHCPv6 Server](/docs/network-management/dhcp/dhcpv6-server) |
+| 646 | [LDP](/docs/user-guides/routing-and-networking-protocols/mpls/ldp) hello 消息 |
 | 1701 | [L2TP](/docs/virtual-private-networks/l2tp) |
-| 1900 | [UPnP](/docs/firewall-and-quality-of-service/upnp) discovery (SSDP), on the internal interfaces |
-| 3799 | [RADIUS](/docs/authentication-authorization-accounting/radius) incoming requests (CoA and disconnect) |
-| 4500 | IPsec NAT traversal |
-| 5246 | CAPsMAN control, for [WiFi](/docs/wireless/wifi/capsman) and for [legacy wireless](/docs/wireless/abgn/capsman/ap-controller-capsman) |
-| 5247 | CAPsMAN data, for legacy wireless |
-| 5248 | [CAPsMAN](/docs/wireless/wifi/capsman) data for WiFi, when client traffic is processed on CAPsMAN |
-| 5350 | [NAT-PMP](/docs/firewall-and-quality-of-service/nat-pmp) announcements, which the router sends to clients at 224.0.0.1 |
-| 5351 | [NAT-PMP](/docs/firewall-and-quality-of-service/nat-pmp) server |
-| 5678 | MikroTik Neighbor Discovery Protocol ([MNDP](/docs/system-information-and-utilities/neighbor-discovery)) |
-| 20561 | MAC Telnet, MAC WinBox and MAC ping ([MAC server](/docs/management-tools/mac-server)) |
+| 1900 | [UPnP](/docs/firewall-and-quality-of-service/upnp) 发现（SSDP），在内部接口上 |
+| 3799 | [RADIUS](/docs/authentication-authorization-accounting/radius) 传入请求（CoA 和断开连接） |
+| 4500 | IPsec NAT 穿越 |
+| 5246 | CAPsMAN 控制，用于 [WiFi](/docs/wireless/wifi/capsman) 和[传统无线](/docs/wireless/abgn/capsman/ap-controller-capsman) |
+| 5247 | CAPsMAN 数据，用于传统无线 |
+| 5248 | 用于 WiFi 的 [CAPsMAN](/docs/wireless/wifi/capsman) 数据，当客户端流量在 CAPsMAN 上处理时 |
+| 5350 | [NAT-PMP](/docs/firewall-and-quality-of-service/nat-pmp) 通告，路由器将其发送至 224.0.0.1 上的客户端 |
+| 5351 | [NAT-PMP](/docs/firewall-and-quality-of-service/nat-pmp) 服务器 |
+| 5678 | MikroTik 邻居发现协议（[MNDP](/docs/system-information-and-utilities/neighbor-discovery)） |
+| 20561 | MAC Telnet、MAC WinBox 和 MAC ping（[MAC 服务器](/docs/management-tools/mac-server)） |
 | `listen-port` | [WireGuard](/docs/virtual-private-networks/wireguard): the port set on each interface |
 
 :::note
@@ -185,19 +185,19 @@ MAC Telnet、MAC WinBox 和 MAC ping 工作在二层：数据包发往路由器�
 
 ### IP protocols
 
-| Protocol | Used by |
+| 协议 | 使用方 |
 | :-- | :-- |
 | 1 | ICMP |
-| 2 | IGMP ([IGMP proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy)) |
-| 4 | [IPIP](/docs/virtual-private-networks/ipip) tunnels |
-| 41 | IPv6 encapsulation ([6to4](/docs/virtual-private-networks/6to4)) |
-| 46 | RSVP for [MPLS traffic engineering](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng) |
-| 47 | GRE: [PPTP](/docs/virtual-private-networks/pptp), [EoIP](/docs/virtual-private-networks/eoip) and [GRE](/docs/virtual-private-networks/gre) tunnels |
-| 50 | ESP for [IPsec](/docs/virtual-private-networks/ipsec) |
-| 51 | AH for IPsec |
-| 58 | ICMPv6, including IPv6 Neighbor Discovery |
+| 2 | IGMP（[IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy)） |
+| 4 | [IPIP](/docs/virtual-private-networks/ipip) 隧道 |
+| 41 | IPv6 封装（[6to4](/docs/virtual-private-networks/6to4)） |
+| 46 | 用于 [MPLS 流量工程](/docs/user-guides/routing-and-networking-protocols/mpls/traffic-eng)的 RSVP |
+| 47 | GRE：[PPTP](/docs/virtual-private-networks/pptp)、[EoIP](/docs/virtual-private-networks/eoip) 和 [GRE](/docs/virtual-private-networks/gre) 隧道 |
+| 50 | 用于 [IPsec](/docs/virtual-private-networks/ipsec) 的 ESP |
+| 51 | 用于 IPsec 的 AH |
+| 58 | ICMPv6，包括 IPv6 邻居发现 |
 | 89 | [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) |
-| 103 | PIM ([PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm)) |
+| 103 | PIM（[PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm)） |
 | 112 | [VRRP](/docs/high-availability-solutions/vrrp) |
 
 有关所有属性，请参阅 CLI 参考中的 [`/ip/service`](/docs/cli-reference/ip/service) 和 [`/ip/service/webserver`](/docs/cli-reference/ip/service/webserver)。

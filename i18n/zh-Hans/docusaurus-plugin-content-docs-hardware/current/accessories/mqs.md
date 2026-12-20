@@ -3,9 +3,10 @@ title: "MQS"
 slug: /mqs
 source: https://manual.mikrotik.com/hardware/mqs
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/mqs-730ca0e01348be39d48a1c6ba055c4f0.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -101,21 +102,21 @@ MQS 本身只能在其 Web 界面中配置。可以使用 WinBox 和 MikroTik �
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RBMQS |
 | **Frequency** | 2.4 GHz 802.11b/g/n |
-| **Wi-Fi generation** | Wi-Fi 4 |
+| **Wi-Fi 代际** | Wi-Fi 4 |
 | **Wireless modes** | AP, station, bridge, point-to-point |
-| **10/100 Ethernet ports** | 1, with PoE-out |
+| **10/100 以太网端口** | 1，支持 PoE-out |
 | **Number of DC inputs** | 2 (PoE-in, MicroUSB) |
-| **MicroUSB input voltage** | 5 V |
-| **PoE-in input voltage** | Passive PoE, 5-30 V |
-| **PoE-out** | Passive PoE, 12 V 400 mA when the 5 V USB input is used |
+| **MicroUSB 输入电压** | 5 V |
+| **PoE-in 输入电压** | Passive PoE，5-30 V |
+| **PoE-out** | Passive PoE，使用 5 V USB 输入时为 12 V 400 mA |
 | **Max power consumption** | 7 W |
 | **Max power consumption without attachments** | 1 W |
 | **Operating temperature** | -20 °C to +70 °C |
-| **IP rating** | IPX0 |
+| **IP 等级** | IPX0 |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/mqs
 

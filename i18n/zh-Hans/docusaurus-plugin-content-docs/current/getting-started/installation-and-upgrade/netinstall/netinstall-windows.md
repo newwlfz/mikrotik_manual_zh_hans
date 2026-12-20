@@ -10,7 +10,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T06:16:33.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "Windows 版 Netinstall"
 ---
 
@@ -33,15 +33,15 @@ sidebar_label: "Windows 版 Netinstall"
 
 ### 可用操作和参数 {#available-actions-and-parameters}
 
-| Control/Action | Description |
+| 控件/操作 | 说明 |
 | :-- | :-- |
-| **Net booting** | Enables, disables, and configures IP addressing for Netinstall's built-in BOOTP and TFTP server. This is required for netbooting a MikroTik device using the Netinstall client. |
-| **Shutdown** | Shuts down the selected MikroTik device that is booted in Netinstall mode. |
-| **Reboot** | Reboots the selected MikroTik device that is booted in Netinstall mode. |
-| **Install** | Performs a RouterOS installation on the selected MikroTik device using the specified options. |
-| **Cancel** | Cancels the current in-progress installation. |
-| **Routers/Drives** | Displays devices available for installation. A device appears in this list only after it has been started in Netinstall mode. |
-| **Packages** | Allows selection of the directory containing RouterOS package files and creation of package sets for use in subsequent installations. |
+| **Net booting** | 启用、禁用并配置 Netinstall 内置 BOOTP 和 TFTP 服务器的 IP 寻址。使用 Netinstall 客户端对 MikroTik 设备进行网络引导时，此项为必需。 |
+| **Shutdown** | 关闭处于 Netinstall 模式的所选 MikroTik 设备。 |
+| **Reboot** | 重启处于 Netinstall 模式的所选 MikroTik 设备。 |
+| **Install** | 使用指定选项在所选 MikroTik 设备上执行 RouterOS 安装。 |
+| **Cancel** | 取消当前正在进行的安装。 |
+| **Routers/Drives** | 显示可用于安装的设备。设备只有在以 Netinstall 模式启动后才会出现在此列表中。 |
+| **Packages** | 允许选择包含 RouterOS 软件包的目录，并创建软件包集，以供后续安装使用。 |
 
 ### Netinstall 参数 {#netinstall-parameters}
 

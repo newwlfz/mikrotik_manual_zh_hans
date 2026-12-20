@@ -3,9 +3,10 @@ title: "CRS320-8P-8B-4S+RM"
 slug: /crs320-8p-8b-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs320-8p-8b-4s-plus-rm
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS320-8P-8B-4S+RM](/img/a9bb18c725c83d36.jpg)
@@ -123,7 +124,7 @@ translation_model: "deepseek-v4.1-flash"
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮具有以下功能：
+`reset` 按钮具有以下功能：
 
 - 在启动期间按住此按钮，直到 USR LED 开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 按住 Reset 按钮并给设备通电（等待直到 “USR” LED 开始闪烁，随后稳定为 “On”，当 “USR” LED 变为 “Off” 时松开 Reset 按钮）——设备将以 bootp 模式启动，使用 Netinstall 重新安装 RouterOS。**MGMT/BOOT 以太网端口用于 Netinstall 过程。** 有关使用 Netinstall 恢复工具的详情，请参阅 RouterOS 文档。
@@ -152,28 +153,28 @@ reset 按钮具有以下功能：
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 说明 |
 | --- | --- |
 | **Product Code** | CRS320-8P-8B-4S+RM |
-| **Architecture** | ARM 32-bit |
-| **CPU** | 98DX226S, 2 core, 800 MHz |
+| **Architecture** | ARM 32 位 |
+| **CPU** | 98DX226S，2 核，800 MHz |
 | **Switch chip model** | 98DX226S |
 | **RAM** | 256 MB |
-| **Storage** | 32 MB, Flash |
-| **10/100/1000 Ethernet ports** | 17 (16 with PoE-out) |
+| **Storage** | 32 MB，Flash |
+| **10/100/1000 Ethernet ports** | 17（其中 16 个支持 PoE-out） |
 | **SFP+ ports** | 4 |
 | **PoE-out** | 802.3af/at/bt |
 | **PoE-out ports** | Ether1-Ether8 (802.3af/at), Ether9-Ether16 (802.3bt) |
-| **Maximum output per port** | Up to 90 W (802.3bt) |
-| **AC input** | 100-240 V, 50/60 Hz |
+| **Maximum output per port** | 最高 90 W（802.3bt） |
+| **AC input** | 100-240 V，50/60 Hz |
 | **Number of PSU slots** | 2 |
-| **Max power consumption** | 600 W (1150 W with a second PSU) |
+| **Max power consumption** | 600 W（使用第二个 PSU 时为 1150 W） |
 | **Max power consumption without attachments** | 36 W |
-| **Cooling** | 3 fans |
-| **Operating temperature** | -10 °C to +50 °C |
+| **Cooling** | 3 个风扇 |
+| **Operating temperature** | -10 °C 至 +50 °C |
 | **Operating System** | RouterOS v7 / SwOS (dual boot) |
-| **MTBF** | Approximately 200,000 hours at 25 °C |
-| **Certification** | CE, EAC, ROHS |
+| **MTBF** | 25 °C 下约 200,000 小时 |
+| **Certification** | CE、EAC、ROHS |
 | **IP rating** | IP20 |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/crs320_8p_8b_4s_rm

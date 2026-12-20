@@ -3,9 +3,10 @@ title: "LHGG LTE6 kit"
 slug: /lhgg-lte6-kit
 source: https://manual.mikrotik.com/hardware/lhgg-lte6-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![LHGG LTE6 kit](/img/9214d5a2d4899217.jpg)
@@ -130,7 +131,7 @@ translation_model: "deepseek-v4.1-flash"
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 开始闪烁，松开按钮即可重置 RouterOS 配置（总计 5 秒）；
 - 继续按住 5 秒，LED 常亮，此时松开可开启 CAP 模式。设备将开始寻找 CAPsMAN 服务器（总计 10 秒）；
@@ -227,7 +228,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBLHGGR&R11e-LTE6 符合 Di
 
 ### GSM / WCDMA / LTE
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | E-GSM-900 | 900 MHz / 33dBm |
+| 工作频率 / 最大输出功率 | E-GSM-900 | 900 MHz / 33dBm |
 | --- | --- | --- |
 | DCS-1800 | 1800 MHz / 30dBm | |
 | WCDMA Band I | 1922.4 MHz / 24dBm ± 2.7 dB | |

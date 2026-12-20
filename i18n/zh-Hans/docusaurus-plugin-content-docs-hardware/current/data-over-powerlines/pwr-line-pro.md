@@ -3,9 +3,10 @@ title: "PWR-LINE PRO"
 slug: /pwr-line-pro
 source: https://manual.mikrotik.com/hardware/pwr-line-pro
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/pwr-line-pro-b39d52dd4aa1401f19356f246ce9479e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -102,13 +103,13 @@ PoE 开关默认处于 OFF 状态。使用标准圆珠笔更改其位置。红�
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | PL7510Gi |
 | **AC input range** | 100-240 V |
-| **PLC chipset** | QCA7550 |
-| **10/100/1000 Ethernet ports** | 1 |
-| **PoE-out** | Passive PoE, low voltage current limit 350 mA |
+| **PLC 芯片组** | QCA7550 |
+| **10/100/1000 以太网端口** | 1 |
+| **PoE-out** | 无源 PoE，低电压电流限制 350 mA |
 | **Max total out** | 350 mA |
 | **Max power consumption** | 14 W |
 | **Max power consumption without attachments** | 5 W |

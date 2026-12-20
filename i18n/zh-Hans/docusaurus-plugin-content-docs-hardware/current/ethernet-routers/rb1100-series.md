@@ -3,9 +3,10 @@ title: "RB1100-series"
 slug: /rb1100-series
 source: https://manual.mikrotik.com/hardware/rb1100-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/rb1100-series-95b337d8967f96ee048bb44c67fe375b.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -74,7 +75,7 @@ RouterOS 除了本文档所述内容外，还包含许多配置选项。建议�
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮具有以下功能：
+`reset` 按钮具有以下功能：
 
 - 在启动过程中按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器。
@@ -85,18 +86,18 @@ bypass 开关允许将端口 11 和 12 绑定为旁路模式，这意味着如�
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RB1100x4 (RB1100AHx4), RB1100Dx4 (RB1100AHx4 Dude Edition) |
 | **Architecture** | ARM 32bit |
-| **CPU** | AL21400, 4 cores, 1.4 GHz |
+| **CPU** | AL21400，4 核，1.4 GHz |
 | **Switch chip model** | RTL8367 |
 | **Operating system** | RouterOS, license 6 |
 | **RAM** | 1 GB |
 | **Storage** | 128 MB, NAND |
 | **Extended storage** | 60 GB M.2 SSD included (Dude Edition) |
-| **MTBF** | Approximately 200,000 hours at 25 °C |
-| **10/100/1000 Ethernet ports** | 13 |
+| **MTBF** | 25 °C 下约为 200,000 小时 |
+| **10/100/1000 以太网端口** | 13 |
 | **Memory card** | microSD |
 | **Number of AC inputs** | 2 |
 | **Number of DC inputs** | 2 (PoE-in, 2-pin terminal) |

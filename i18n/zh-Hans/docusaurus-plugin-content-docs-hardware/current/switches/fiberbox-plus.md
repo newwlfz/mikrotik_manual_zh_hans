@@ -3,9 +3,10 @@ title: "FiberBox Plus"
 slug: /fiberbox-plus
 source: https://manual.mikrotik.com/hardware/fiberbox-plus
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![FiberBox Plus](/img/9bbf101a7bc9df03.jpg)
@@ -72,7 +73,7 @@ Marvell Prestera 交换芯片功能用户手册
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-| **Product Code** | CRS305‑1G‑4S+OUT (FiberBox Plus) |
+| **产品代码** | CRS305‑1G‑4S+OUT (FiberBox Plus) |
 | --- | --- |
 | **CPU** | 98DX226S, 800 MHz |
 | **CPU Architecture** | ARM 32bit |
@@ -80,8 +81,8 @@ Marvell Prestera 交换芯片功能用户手册
 | **Switch Chip Model** | 98DX226S |
 | **RAM** | 256 MB |
 | **Storage** | 16 MB Flash |
-| **1G Ethernet (RJ45)** | 1 |
-| **10G SFP+ Ports** | 4 |
+| **1G 以太网 (RJ45)** | 1 |
+| **10G SFP+ 端口** | 4 |
 | **Serial Console (RJ45)** | 1 |
 | **Operating System** | RouterOS v7 (license level 5) / SwOS (Dual boot) |
 | **Operating Temperature** | ‑40 °C to +70 °C |

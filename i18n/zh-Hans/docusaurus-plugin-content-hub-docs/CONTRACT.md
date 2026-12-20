@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T12:04:07.039Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -168,7 +168,7 @@ repository and any failure makes the overall exit 1. npm aliases:
 
 **约定要求**：调度是主要路径；必须存在周期性兜底机制，以便最终推动被遗漏的调度和未完成的多轮翻译，且残余偏差由 `npm run verify` 中的 `fanout-check` 检测。**当前连接方式**（通过阅读工作流核实）：
 
-| Repository | schedule | Purpose |
+| 仓库 | 调度 | 用途 |
 | --- | --- | --- |
 | hub `sync.yml` | `cron: '0 3 * * *'` | daily 03:00 UTC probe of the official site and dispatch of this repository's `pages.yml` |
 | `zh-Hant/pages.yml` | `cron: '17 */2 * * *'` | drives one translation round every 2 hours at UTC :17 (90-minute budget + margin; `[skip ci]` prevents self-triggering) |

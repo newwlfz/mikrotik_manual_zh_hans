@@ -3,9 +3,10 @@ title: "wAP LR2 kit"
 slug: /wap-lr2-kit
 source: https://manual.mikrotik.com/hardware/wap-lr2-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/wap-lr2-kit-fa62f79311e938de232ecbc315ce427d.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -226,7 +227,7 @@ Down port：（通常为 1700）
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -309,7 +310,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBwAPR-2nD&R11e-LR2 符合�
 
 ## WLAN / LR
 
-| ***WLAN*** | Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | 2412-2472 MHz / 20 dBm |
+| ***WLAN*** | 工作频率 / 最大输出功率 Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | 2412-2472 MHz / 20 dBm |
 | --- | --- | --- |
 | **LR** | 2403-2479 MHz / 20 dBm | |
 

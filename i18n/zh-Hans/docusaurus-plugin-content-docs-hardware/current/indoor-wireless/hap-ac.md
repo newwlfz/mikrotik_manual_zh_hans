@@ -3,9 +3,10 @@ title: "hAP ac"
 slug: /hap-ac
 source: https://manual.mikrotik.com/hardware/hap-ac
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-ac-087e253e709807bfec7994fd0749d78d.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -93,7 +94,7 @@ Ether 5 端口支持 PoE 输出，可为其他 RouterBOARD 设备供电。该端
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -105,27 +106,27 @@ reset 按钮有三种功能：
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RB962UiGS-5HacT2HnT |
 | **Architecture** | MIPSBE |
-| **CPU** | QCA9558, 1 core, 720 MHz |
+| **CPU** | QCA9558，1 核，720 MHz |
 | **Switch chip model** | QCA8337 |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 128 MB |
 | **Storage** | 16 MB FLASH |
-| **MTBF** | Approximately 200'000 hours at 25 °C |
-| **Wi-Fi speed** | AC1750 |
+| **MTBF** | 约 200'000 小时（25 °C） |
+| **Wi-Fi 速度** | AC1750 |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 3x3, 2.5 dBi, Wi-Fi 4, 450 Mbit/s |
 | **Wireless 5 GHz** | 802.11a/n/ac, 3x3, 2 dBi, Wi-Fi 5, 1300 Mbit/s |
 | **Ethernet** | 5 × 1G |
-| **SFP ports** | 1 |
-| **USB** | 1, USB type A |
-| **DC inputs** | 2 (DC jack, PoE-IN) |
+| **SFP 端口** | 1 |
+| **USB** | 1，USB type A |
+| **DC 输入** | 2（DC 插孔，PoE-IN） |
 | **DC jack input voltage** | 11-57 V |
-| **PoE in** | Passive PoE |
+| **PoE 输入** | 无源 PoE |
 | **PoE in voltage** | 11-57 V |
-| **PoE-out ports** | Ether5 |
+| **PoE-out 端口** | Ether5 |
 | **PoE-out** | Passive PoE |
 | **PoE-out max current** | 700 mA |
 | **Max USB current** | 1 A |
@@ -133,9 +134,9 @@ reset 按钮有三种功能：
 | **Cooling type** | Passive |
 | **Dimensions** | 114 × 137 × 29 mm |
 | **Operating temperature** | -40 °C to +70 °C |
-| **IP rating** | IP20 |
+| **IP 等级** | IP20 |
 | **Beeper** | Yes |
-| **PCB temperature monitor** | Yes |
+| **PCB 温度监控** | 是 |
 | **Voltage monitor** | Yes |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 

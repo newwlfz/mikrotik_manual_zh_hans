@@ -3,9 +3,10 @@ title: "hAP ax lite LTE6"
 slug: /hap-ax-lite-lte6
 source: https://manual.mikrotik.com/hardware/hap-ax-lite-lte6
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-ax-lite-lte6-2c5cde83318044bd649590491fd3c598.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -82,7 +83,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -94,32 +95,32 @@ reset 按钮有三种功能：
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | L41G-2axD&FG621-EA |
 | **Architecture** | ARM 32bit |
-| **CPU** | IPQ-5010, 2 cores, 800 MHz |
+| **CPU** | IPQ-5010，2 核，800 MHz |
 | **Switch chip model** | MT7531BE |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 256 MB |
 | **Storage** | 128 MB NAND |
-| **MTBF** | Approximately 100'000 hours at 25 °C |
-| **Wi-Fi speed** | AX600 |
+| **MTBF** | 在 25 °C 下约 100'000 小时 |
+| **Wi-Fi 速率** | AX600 |
 | **Wireless 2.4 GHz** | 802.11b/g/n/ax, 2x2, 4.3 dBi, Wi-Fi 6, 574 Mbit/s |
-| **LTE category** | LTE Cat6 (300 Mbit/s downlink, 50 Mbit/s uplink) |
+| **LTE 类别** | LTE Cat6（300 Mbit/s 下行，50 Mbit/s 上行） |
 | **LTE FDD bands** | 1 (2100 MHz), 3 (1800 MHz), 5 (850 MHz), 7 (2600 MHz), 8 (900 MHz), 20 (800 MHz), 28 (700 MHz) |
 | **LTE TDD bands** | 38 (2600 MHz), 40 (2300 MHz), 41 (2500 MHz) |
-| **3G category** | R8 (42.2 Mbit/s downlink, 11.2 Mbit/s uplink) |
+| **3G 类别** | R8（42.2 Mbit/s 下行，11.2 Mbit/s 上行） |
 | **3G bands** | 1 (2100 MHz), 3 (1800 MHz), 5 (850 MHz), 8 (900 MHz) |
-| **SIM slots** | 1 (micro SIM) |
+| **SIM 卡槽** | 1 个（micro SIM） |
 | **Ethernet** | 4 × 1G |
 | **DC inputs** | 1 (USB-C) |
-| **USB-C input voltage** | 5 V |
+| **USB-C 输入电压** | 5 V |
 | **Max power consumption** | 12 W |
 | **Max power consumption without attachments** | 12 W |
 | **Cooling type** | Passive |
 | **Operating temperature** | 0 °C to +60 °C |
-| **IP rating** | IP20 |
+| **IP 防护等级** | IP20 |
 | **Mode button** | Yes |
 | **Certification** | CE, EAC, ROHS |
 

@@ -7,7 +7,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## 简介 {#introduction}
@@ -148,7 +148,7 @@ Modbus 安全功能允许设置特定规则，以限制或允许对 Modbus 连�
 
 上述规则将允许任意可能的 IP 地址向与 Modbus 相连的设备发送功能码为 3 和 6 的命令。其他所有内容均受限。
 
-| Property | Description |
+| 属性 | 说明 |
 | --- | --- |
-| **ip-range** (*Address/Netmask*; Default: ) | Specify the IP address ranges (or networks) that will be allowed to send function code commands. |
-| **allowed-function-codes** (*integer:0..4294967295*; Default: ) | Specify the function codes that will be accessible only from the configured ip-range. |
+| **ip-range**（*Address/Netmask*；默认值：） | 指定允许发送功能码命令的 IP 地址范围（或网络）。 |
+| **allowed-function-codes**（*integer:0..4294967295*；默认值：） | 指定仅可从已配置的 ip-range 访问的功能码。 |

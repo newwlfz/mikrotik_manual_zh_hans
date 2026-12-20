@@ -3,9 +3,10 @@ title: "TG-LR82"
 slug: /tg-lr82
 source: https://manual.mikrotik.com/hardware/tg-lr82
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/tg-lr82-69720aecca1b4446c1872862e03183cb.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -100,6 +101,6 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 Mikrotīkls SIA 特此声明，TG-LR82 型无线电设备符合 Directive 2014/53/EU。欧盟符合性声明全文可在以下互联网地址获取：https://mikrotik.com/products
 
-| (EN) Operating Frequency / Maximum output power (DE) Betriebsfrequenz / maximale Ausgangsleistung (FR) Fréquence de fonctionnement / puissance de sortie maximale (IT) Frequenza operativa / massima potenza di uscita (ES) Frecuencia de funcionamiento / potencia de salida máxima (RU) Рабочая частота / максимальная выходная мощность | LoRa | 2400-2483.5 MHz / 14 dBm |
+| 工作频率 / 最大输出功率 | LoRa | 2400-2483.5 MHz / 14 dBm |
 | --- | --- | --- |
 | LoRa | 863-870 MHz / 14 dBm | |

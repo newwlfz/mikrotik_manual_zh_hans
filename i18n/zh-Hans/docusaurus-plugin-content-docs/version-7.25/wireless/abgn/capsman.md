@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 :::info
@@ -25,13 +25,13 @@ translation_source: "memory"
 
 用于配置 CAPsMAN AAA 功能的设置位于 `/caps-man/aaa` 菜单中：
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **mac-format** (*string*; Default: **XX:XX:XX:XX:XX:XX**) | Controls how the MAC address of the client is encoded by Access Point in the User-Name attribute of the MAC authentication and MAC accounting RADIUS requests. |
-| **mac-mode** (*as-username \| as-username-and-password*; Default: **as-username**) | By default, the Access Point uses an empty password, when sending Access-Request during MAC authentication. When this property is set to as-username-and-password, Access Point will use the same value for the User-Password attribute as for the User-Name attribute. |
-| **mac-caching** (*disabled \| time-interval*; Default: **disabled**) | If this value is set to a time interval, the Access Point will cache RADIUS MAC authentication responses for a specified time, and will not contact the RADIUS server if a matching cache entry already exists. The value disabled will disable the cache. The Access Point will always contact the RADIUS server. |
-| **interim-update** (*disabled \| time-interval*; Default: **disabled**) | When RADIUS accounting is used, the Access Point periodically sends accounting information updates to the RADIUS server. This property specifies the default update interval that can be overridden by the RADIUS server using the [Acct-Interim-Interval](#capsman-aaa) attribute. |
-| **called-format** (*mac \| mac:ssid \| ssid*; Default: **mac:ssid**) | Format of how the "called-id" identifier will be passed to RADIUS. When configuring radius server clients, you can specify "called-id" in order to separate multiple entries. |
+| **mac-format** (*string*; Default: **XX:XX:XX:XX:XX:XX**) | 控制接入点在 MAC 认证和 MAC 计费 RADIUS 请求的 User-Name 属性中如何编码客户端的 MAC 地址。 |
+| **mac-mode** (*as-username \| as-username-and-password*; Default: **as-username**) | 默认情况下，接入点在 MAC 认证期间发送 Access-Request 时使用空密码。当该属性设置为 as-username-and-password 时，接入点将把与 User-Name 属性相同的值用于 User-Password 属性。 |
+| **mac-caching** (*disabled \| time-interval*; Default: **disabled**) | 如果将该值设置为时间间隔，接入点会缓存 RADIUS MAC 认证响应指定的时间，并且如果已存在匹配的缓存条目，则不会联系 RADIUS 服务器。值 disabled 将禁用缓存。接入点将始终联系 RADIUS 服务器。 |
+| **interim-update** (*disabled \| time-interval*; Default: **disabled**) | 使用 RADIUS 计费时，接入点会定期向 RADIUS 服务器发送计费信息更新。该属性指定默认更新间隔，RADIUS 服务器可使用 [Acct-Interim-Interval](#capsman-aaa) 属性覆盖该间隔。 |
+| **called-format** (*mac \| mac:ssid \| ssid*; Default: **mac:ssid**) | “called-id”标识符传递给 RADIUS 的格式。配置 RADIUS 服务器客户端时，可以指定“called-id”以区分多个条目。 |
 
 ### 示例 {#example}
 

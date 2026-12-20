@@ -8,7 +8,7 @@ tags:
   - 'pim'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/multicast
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -17,7 +17,7 @@ sidebar_label: "组播路由协议"
 
 RouterOS 通过两种方式在网络之间转发 IP 组播，并且可以作为组播接收方用于测试：
 
-| Task | Page | Menu |
+| 任务 | 页面 | 菜单 |
 | :-- | :-- | :-- |
 | Route multicast between networks and routers, IPv4 and IPv6 | [PIM-SM](/docs/user-guides/routing-and-networking-protocols/multicast/pim-sm) | `/routing/pimsm` |
 | Forward IPv4 multicast from one upstream interface (for example IPTV from the WAN) to the LAN | [IGMP Proxy](/docs/user-guides/routing-and-networking-protocols/multicast/igmp-proxy) | `/routing/igmp-proxy` |

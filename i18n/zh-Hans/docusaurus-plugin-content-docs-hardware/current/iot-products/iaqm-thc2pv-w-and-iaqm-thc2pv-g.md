@@ -3,10 +3,11 @@ title: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
 slug: /iaqm-thc2pv-w-and-iaqm-thc2pv-g
 source: https://manual.mikrotik.com/hardware/iaqm-thc2pv-w-and-iaqm-thc2pv-g
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/iaqm-thc2pv-w-and-iaqm-thc2pv-g-927674a7391e482b2eba3c445347e3bd.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -285,7 +286,7 @@ Mikrotīkls SIA 特此声明，无线电设备 IAQM-THC2PV-W 和 IAQM-THC2PV-G �
 
 ### Bluetooth / IEEE 802.15.4 (LR-WPAN)
 
-| (EN) Operating Frequency / output power (DE) Betriebsfrequenz / Ausgangsleistung (FR) Fréquence de fonctionnement / puissance de sortie (IT) Frequenza operativa / potenza di uscita (ES) Frecuencia de funcionamiento / potencia de salida (RU) Рабочая частота / выходная мощность | Bluetooth LE | 2400-2483.5 MHz / 8 dBm (Max EIRP) |
+| 工作频率 / 输出功率 | Bluetooth LE | 2400-2483.5 MHz / 8 dBm（最大 EIRP） |
 | --- | --- | --- |
 | | IEEE 802.15.4 (LR-WPAN) | 2400-2483.5 MHz / 8 dBm (Max EIRP) |
 

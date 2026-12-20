@@ -3,9 +3,10 @@ title: "KNOT"
 slug: /knot
 source: https://manual.mikrotik.com/hardware/knot
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/knot-946091ad4c47a2e8a1e7e73892c75438.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -52,14 +53,14 @@ translation_model: "deepseek-v4.1-flash"
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 说明 |
 | --- | --- |
 | **Product Code** | RB924i-2nD-BT5&BG77 |
 | **Architecture** | MIPSBE |
-| **CPU** | QCA9531, 1 core, 650 MHz |
+| **CPU** | QCA9531，1 核，650 MHz |
 | **RAM** | 64 MB |
 | **Storage** | 128 MB NAND |
-| **RouterOS License** | 4 |
+| **RouterOS 许可证级别** | 4 |
 | **Operating System** | RouterOS v7 |
 | **Ethernet** | 2 × 10/100 (Auto MDI/X) |
 | **PoE-In** | 802.3af/at, 12–57 V DC |
@@ -67,12 +68,12 @@ translation_model: "deepseek-v4.1-flash"
 | **Max Power Consumption** | 18 W |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 2×2, 1.5 dBi |
 | **Bluetooth** | 5.2 |
-| **USB** | 1 × microUSB (type AB) |
+| **USB** | 1 × microUSB（type AB） |
 | **SIM** | 1 × nano-SIM |
 | **Serial** | RS485 |
 | **Dimensions** | 122 × 87 × 26 mm |
 | **Operating Temperature** | −40 °C … +70 °C |
-| **IP Rating** | IP20 |
+| **IP 防护等级** | IP20 |
 | **MTBF** | ≈ 100 000 h @ 25 °C |
 | **Certifications** | CE, FCC, IC, EAC, RoHS |
 
@@ -273,7 +274,7 @@ default-route-distance=1 use-peer-dns=yes keepalive-timeout=30 allow=pap,chap,ms
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住 Reset 按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。

@@ -3,9 +3,10 @@ title: "CRS328-24P-4S+RM"
 slug: /crs328-24p-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs328-24p-4s-plus-rm
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS328-24P-4S+RM](/img/7e3f0e1ac8101182.jpg)
@@ -85,21 +86,21 @@ PoE 输出端口分为三个 PoE 输出组，每组 8 个端口（PSE8）。设�
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-| **Product Code** | CRS328-24P-4S+RM |
+| **产品代码** | CRS328-24P-4S+RM |
 | --- | --- |
-| **CPU** | 98DX3236, 800 MHz |
+| **CPU** | 98DX3236，800 MHz |
 | **CPU Architecture** | ARM 32bit |
 | **CPU Core Count** | 1 |
 | **Switch Chip Model** | 98DX3236 |
 | **RAM** | 512 MB |
 | **Storage** | 16 MB Flash |
-| **1G Ethernet (RJ45) Ports** | 24 |
-| **10G SFP+ Ports** | 4 |
+| **1G 以太网（RJ45）端口** | 24 |
+| **10G SFP+ 端口** | 4 |
 | **Serial Console (RJ45)** | 1 |
 | **Operating System** | RouterOS (license level 5) / SwitchOS (Dual boot) |
 | **Operating Temperature** | -20 °C to +60 °C tested |
 | **Case Dimensions** | 443 × 300 × 44 mm |
-| **PoE-Out Support** | 802.3af/at, Passive PoE on all 24 Ethernet ports |
+| **PoE-Out 支持** | 802.3af/at，全部 24 个以太网端口支持 Passive PoE |
 
 请访问帮助页面查看 MikroTik SFP 模块兼容性表：MikroTik 有线接口兼容性
 

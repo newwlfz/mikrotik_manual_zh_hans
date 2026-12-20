@@ -3,9 +3,10 @@ title: "CRS354-48G-4S+2Q+RM"
 slug: /crs354-48g-4s-plus-2q-plus-rm
 source: https://manual.mikrotik.com/hardware/crs354-48g-4s-plus-2q-plus-rm
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS354-48G-4S+2Q+RM](/img/5575241f758f436d.jpg)
@@ -53,17 +54,17 @@ CRS354-48G-4S+2Q+RM 是一款网络交换机，具有 48 个千兆端口、4 个
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-| **Product Code** | CRS354-48G-4S+2Q+RM |
+| **产品代码** | CRS354-48G-4S+2Q+RM |
 | --- | --- |
-| **CPU** | QCA9531, 650 MHz |
+| **CPU** | QCA9531，650 MHz |
 | **CPU Architecture** | MIPSBE |
 | **CPU Core Count** | 1 |
 | **Switch Chip Model** | 98DX3257 |
 | **RAM** | 128 MB |
 | **Storage** | 32 MB Flash |
-| **1G Ethernet (RJ45)** | 48 |
-| **10G SFP+ Ports** | 4 |
-| **40G QSFP+ Ports** | 2 |
+| **1G 以太网（RJ45）** | 48 |
+| **10G SFP+ 端口** | 4 |
+| **40G QSFP+ 端口** | 2 |
 | **Serial Console (RJ45)** | 1 |
 | **Operating System** | RouterOS v7 (license level 5) / SwitchOS (Dual boot) |
 | **Operating Temperature** | -20 °C to +60 °C |

@@ -3,9 +3,10 @@ title: "wAP ax"
 slug: /wap-ax
 source: https://manual.mikrotik.com/hardware/wap-ax
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/wap-ax-518f9d27fdccdfca622786615b06097b.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -141,7 +142,7 @@ wAP ax 为您的乡村度假屋或任何其他严苛环境（例如乡村加油�
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -153,30 +154,30 @@ reset 按钮有三种功能：
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | wAPG-5HaxD2HaxD |
 | **Architecture** | ARM 32bit |
-| **CPU** | IPQ-5010, 2 cores, 800 MHz |
+| **CPU** | IPQ-5010，2 核，800 MHz |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 256 MB |
 | **Storage** | 128 MB NAND |
-| **MTBF** | Approximately 100'000 hours at 25 °C |
-| **Wi-Fi speed** | AX3000 |
+| **MTBF** | 在 25 °C 下约 100'000 小时 |
+| **Wi-Fi 速度** | AX3000 |
 | **Wireless 2.4 GHz** | 802.11b/g/n/ax, 2x2, 6.9 dBi, Wi-Fi 6, 574 Mbit/s |
 | **Wireless 5 GHz** | 802.11a/n/ac/ax, 2x2, 7 dBi, Wi-Fi 6, 2400 Mbit/s |
 | **Ethernet** | 2 × 1G |
-| **DC inputs** | 2 (DC jack, PoE-IN) |
+| **DC 输入** | 2（DC 插孔，PoE-IN） |
 | **DC jack input voltage** | 12-57 V |
-| **PoE in** | 802.3af/at |
+| **PoE 输入** | 802.3af/at |
 | **PoE in voltage** | 18-57 V |
 | **Max power consumption** | 9 W |
 | **Max power consumption without attachments** | 9 W |
 | **Cooling type** | Passive |
 | **Operating temperature** | -40 °C to +70 °C |
-| **IP rating** | IP54 |
+| **IP 等级** | IP54 |
 | **CPU temperature monitor** | Yes |
-| **PCB temperature monitor** | Yes |
+| **PCB 温度监控** | 是 |
 | **Voltage monitor** | Yes |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 

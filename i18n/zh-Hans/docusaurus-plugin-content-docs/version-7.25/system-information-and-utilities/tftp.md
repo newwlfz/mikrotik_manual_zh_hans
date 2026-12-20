@@ -7,9 +7,9 @@ tags:
   - 'settings'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/tftp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -106,7 +106,7 @@ TFTP 没有密码：规则 `ip-addresses` 中的每个客户端都能读取该�
 
 客户端会收到相同的 TFTP 错误：
 
-| Error | Cause |
+| 错误 | 原因 |
 | :-- | :-- |
 | `permission denied!` (code 0) | No rule matches the client address and file name, or the first matching rule has `allow=no`. |
 | `file not found` (code 1) | A rule matches, but the file it points to does not exist. Check `real-filename` and the path of the file. |

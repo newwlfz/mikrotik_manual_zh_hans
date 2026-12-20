@@ -3,9 +3,10 @@ title: "CRS312-4C+8XG-RM"
 slug: /crs312-4c-plus-8xg-rm
 source: https://manual.mikrotik.com/hardware/crs312-4c-plus-8xg-rm
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS312-4C+8XG-RM](/img/10bf7e61d4f4f7e5.jpg)
@@ -74,18 +75,18 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## 规格 {#specifications}
 
-| **Product Code** | CRS312‑4C+8XG‑RM |
+| **产品代码** | CRS312‑4C+8XG‑RM |
 | --- | --- |
-| **CPU** | QCA9531, 650 MHz |
+| **CPU** | QCA9531，650 MHz |
 | **CPU Architecture** | MIPSBE |
 | **CPU Core Count** | 1 |
 | **Switch Chip Model** | 98DX8212 |
 | **RAM** | 64 MB |
 | **Storage** | 16 MB Flash |
-| **10/100 Ethernet (RJ45)** | 1 |
-| **1G/2.5G/5G/10G Ethernet (RJ45)** | 8 |
-| **10G Combo (RJ45/SFP+) Ports** | 4 |
-| **USB Type‑A Port** | 1 |
+| **10/100 以太网（RJ45）** | 1 |
+| **1G/2.5G/5G/10G 以太网（RJ45）** | 8 |
+| **10G Combo（RJ45/SFP+）端口** | 4 |
+| **USB Type‑A 端口** | 1 |
 | **Serial Console (RJ45)** | 1 |
 | **Operating System** | RouterOS v7 / SwOS (License 5) |
 | **Operating Temperature** | ‑30 °C to +70 °C |

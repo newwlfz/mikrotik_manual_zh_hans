@@ -3,10 +3,11 @@ title: "NetMetal 系列"
 slug: /netmetal-series
 source: https://manual.mikrotik.com/hardware/netmetal-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "NetMetal 系列"
+translation_source: "llm"
 ---
 
 ![NetMetal-series](/img/3904c50029506789.jpg)
@@ -76,7 +77,7 @@ NetMetal 专为户外使用设计，可安装在立杆或 DIN 导轨上。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 启动时按住此按钮，直到 LED 灯开始闪烁，松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开按钮以开启 CAPs 模式，用于从 CAPsMAN 服务器管理该设备（共 10 秒）。
@@ -207,7 +208,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 20
 
 ## WLAN
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | 5470-5725 MHz / 27 dBm |
+| 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 工作频率 / 最大输出功率 | 5470-5725 MHz / 27 dBm |
 | --- | --- |
 
 本 MikroTik 设备符合 ETSI 法规规定的最大发射功率限制。详细信息请参阅上方的符合性声明。 / This MikroTik device meets Maximum TX power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen Sendeleistungsgrenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben in der Konformitätserklärung. Nähere Informationen finden Sie oben in der Konformitätserklärung / Cet appareil MikroTik respecte les limites de puissance TX maximale via les réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik soddisfa i limiti di potenza massima TX tramite le normative ETSI. Per informazioni più dettagliate consultare la Dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia TX a través de las normas ETSI. Para obtener información más detallada, consulte la Declaración de conformidad anterior / Это устройство MikroTik соответствует ограничениям максимальной мощности передачи согласно правилам ETSI. Для получения более подробной информации см. Декларацию соответствия выше.

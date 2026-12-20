@@ -3,9 +3,10 @@ title: "FTC21"
 slug: /ftc21
 source: https://manual.mikrotik.com/hardware/ftc21
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ftc21-dc1c278aa668074cb0e4860f0b811b57.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -147,24 +148,24 @@ FTC21 内置备份 SwOS Lite 固件，可在标准固件损坏或升级失败时
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | FTC21 |
 | **Switch chip model** | 88E6341 |
 | **Operating system** | SwOS Lite |
-| **10/100/1000 Ethernet ports** | 2 |
-| **SFP ports** | 1 (2.5G supported) |
+| **10/100/1000 以太网端口** | 2 |
+| **SFP 端口** | 1（支持 2.5G） |
 | **Number of DC inputs** | 2 (DC jack, PoE-in) |
-| **DC jack input voltage** | 24-57 V |
+| **DC 输入数量** | 2（DC 插孔、PoE-in） |
 | **PoE-in** | 802.3af/at |
 | **PoE-in input voltage** | 24-57 V |
 | **Max power consumption** | 4 W |
 | **Max power consumption without attachments** | 3 W |
 | **Cooling type** | Passive |
 | **Operating temperature** | -40 °C to +70 °C |
-| **MTBF** | Approximately 100,000 hours at 25 °C |
+| **MTBF** | 25 °C 下约 100,000 小时 |
 | **Certification** | CE, EAC, ROHS |
-| **IP rating** | IP55 |
+| **IP 防护等级** | IP55 |
 
 有关本产品的详细信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/ftc21
 

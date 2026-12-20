@@ -3,9 +3,10 @@ title: "FTC11XG"
 slug: /ftc11xg
 source: https://manual.mikrotik.com/hardware/ftc11xg
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ftc11xg-de8584eb880ce167de60c83b18469725.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -144,27 +145,27 @@ FTC11XG 内置备份 SwOS 固件，当标准固件损坏或升级失败时即可
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | FTC11XG |
 | **Switch chip model** | 88E6193 |
 | **Operating system** | SwOS Lite |
-| **CPU temperature monitor** | Yes |
+| **CPU 温度监控** | 是 |
 | **Storage** | 64 KB, Flash |
-| **10/100/1000 Ethernet ports** | 1 |
-| **1G/2.5G/5G/10G Ethernet ports** | 1 |
-| **SFP+ ports** | 1 |
+| **10/100/1000 以太网端口** | 1 |
+| **1G/2.5G/5G/10G 以太网端口** | 1 |
+| **SFP+ 端口** | 1 |
 | **Number of DC inputs** | 2 (DC jack, PoE-in) |
-| **DC jack input voltage** | 18-57 V |
+| **DC 输入数量** | 2（DC 插孔、PoE-in） |
 | **PoE-in** | 802.3 bt |
 | **PoE-in input voltage** | 43-57 V |
 | **Max power consumption** | 10 W |
 | **Max power consumption without attachments** | 9 W |
 | **Cooling type** | Passive |
 | **Operating temperature** | -40 °C to +70 °C |
-| **MTBF** | Approximately 200,000 hours at 25 °C |
+| **MTBF** | 25 °C 下约 200,000 小时 |
 | **Certification** | CE, EAC, ROHS |
-| **IP rating** | IP55 |
+| **IP 防护等级** | IP55 |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/ftc11xg
 

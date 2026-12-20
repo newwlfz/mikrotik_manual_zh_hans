@@ -3,9 +3,10 @@ title: "CCR2004-16G-2S+PC"
 slug: /ccr2004-16g-2s-plus-pc
 source: https://manual.mikrotik.com/hardware/ccr2004-16g-2s-plus-pc
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ccr2004-16g-2s-plus-pc-75eac26336ba8bfb5005e18c1c3fd33f.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -135,11 +136,11 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 ![UKCA mark](/img/387853c20d5a4c82.gif)
 
-| **(EN) Technical Specifications / (DE) Technische Spezifikationen / (FR) Spécifications techniques / (IT) Specifiche tecniche / (ES) Especificaciones técnicas / (RU) Технические характеристики:** | | | | |
+| **(EN) 技术规格 / (DE) 技术规格 / (FR) 技术规格 / (IT) 技术规格 / (ES) 技术规格 / (RU) 技术规格：** | | | | |
 | --- | --- | --- | --- | --- |
 | (EN) Product Power Input Options (DE) Produkt Stromquellen Optionen (FR) Options d'entrée d'alimentation du produit (IT) Opzioni di ingresso alimentazione del prodotto (ES) Opciones de entrada de energía del producto (RU) Варианты входной мощности продукта | (EN) DC Adapter Output Specification, (V/A) (DE) Ausgangsspezifikationen des Gleichstromadapters, (V/A) (FR) Spécifications de sortie de l'adaptateur de courant continu, (V/A) (IT) Specifiche di uscita dell'adattatore di corrente continua, (V/A) (ES) Especificaciones de salida del adaptador de corriente continua, (V/A) (RU) Выходные характеристики адаптера постоянного тока, (В/А) | (EN) IP class of the enclosure (DE) IP-Klasse des Gehäuses (FR) Classe IP du boîtier (IT) Classe IP della custodia (ES) Clase de IP del recinto (RU) Класс защиты корпуса IP | (EN) Operating Temperature (DE)Betriebstemperatur (FR) température de fonctionnement (IT) temperatura di esercizio (ES) Temperatura de funcionamiento (RU) Рабочая Температура | |
 | Voltage, V | Current, A | | | |
-| DC Jack (36 - 57 V DC) 2-pin terminal (36 - 57 V DC) | 48 | 0.9 | IP20 | ±0°..+60°C |
+| DC Jack（36 - 57 V DC）2 针端子（36 - 57 V DC） | 48 | 0.9 | IP20 | ±0°..+60°C |
 
 ## 安全须知 {#safety-notice}
 

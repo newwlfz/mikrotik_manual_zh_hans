@@ -3,9 +3,10 @@ title: "cAP ax"
 slug: /cap-ax
 source: https://manual.mikrotik.com/hardware/cap-ax
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/cap-ax-d5d0d46483e8b5f6090b934f18d26a7e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -92,7 +93,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -116,25 +117,25 @@ reset 按钮有三种功能：
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | cAPGi-5HaxD2HaxD |
 | **Architecture** | ARM 64bit |
-| **CPU** | IPQ-6010, 4 cores, auto (864 - 1800) MHz |
+| **CPU** | IPQ-6010，4 核，auto（864 - 1800）MHz |
 | **Switch chip model** | IPQ-6010 |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 1 GB |
 | **Storage** | 128 MB NAND |
-| **MTBF** | Approximately 200'000 hours at 25 °C |
-| **Wi-Fi speed** | AX1800 |
+| **MTBF** | 约 200'000 小时（25 °C 下） |
+| **Wi-Fi 速度** | AX1800 |
 | **Wireless 2.4 GHz** | 802.11b/g/n/ax, 2x2, 6 dBi, Wi-Fi 6, 574 Mbit/s |
 | **Wireless 5 GHz** | 802.11a/n/ac/ax, 2x2, 5.5 dBi, Wi-Fi 6, 1200 Mbit/s |
 | **Ethernet** | 2 × 1G |
-| **DC inputs** | 2 (DC jack, PoE-IN) |
+| **DC 输入** | 2（DC jack、PoE-IN） |
 | **DC jack input voltage** | 18-57 V |
-| **PoE in** | 802.3af/at |
+| **PoE 输入** | 802.3af/at |
 | **PoE in voltage** | 18-57 V |
-| **PoE-out ports** | Ether2 |
+| **PoE-out 端口** | Ether2 |
 | **PoE-out** | Passive PoE up to 57 V |
 | **PoE-out max current** | 600 mA |
 | **PoE-out total power** | 19.2 |
@@ -142,8 +143,8 @@ reset 按钮有三种功能：
 | **Max power consumption without attachments** | 11 W |
 | **Cooling type** | Passive |
 | **Operating temperature** | -40 °C to +70 °C |
-| **IP rating** | IP20 |
-| **Mode button** | Yes |
+| **IP 等级** | IP20 |
+| **Mode 按钮** | 是 |
 | **CPU temperature monitor** | Yes |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 
@@ -238,36 +239,36 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 ## CE Declaration of Conformity
 
-| *BG* | С настоящото Mikrotīkls SIA декларира, че този тип радиосъоръжение cAPGi-5HaxD2HaxD е в съответствие с Директива 2014/53/ЕС. Цялостният текст на ЕС декларацията за съответствие може да се намери на следния интернет адрес: https://mikrotik.com/products |
+| *BG* | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/ЕС。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
 | --- | --- |
-| CS | Tímto Mikrotīkls SIA prohlašuje, že typ rádiového zařízení cAPGi-5HaxD2HaxD je v souladu se směrnicí 2014/53/EU. Úplné znění EU prohlášení o shodě je k dispozici na této internetové adrese: https://mikrotik.com/products |
-| DA | Hermed erklærer Mikrotīkls SIA, at radioudstyrstypen cAPGi-5HaxD2HaxD er i overensstemmelse med direktiv 2014/53/EU. EU-overensstemmelseserklæringens fulde tekst kan findes på følgende internetadresse: https://mikrotik.com/products |
-| DE | Hiermit erklärt Mikrotīkls SIA, dass der Funkanlagentyp cAPGi-5HaxD2HaxD der Richtlinie 2014/53/EU entspricht. Der vollständige Text der EU-Konformitätserklärung ist unter der folgenden Internetadresse verfügbar: https://mikrotik.com/products |
-| EL | Με την παρούσα ο/η Mikrotīkls SIA, δηλώνει ότι ο ραδιοεξοπλισμός cAPGi-5HaxD2HaxD πληροί την οδηγία 2014/53/ΕΕ. Το πλήρες κείμενο της δήλωσης συμμόρφωσης ΕΕ διατίθεται στην ακόλουθη ιστοσελίδα στο διαδίκτυο: https://mikrotik.com/products |
-| EN | Hereby, Mikrotīkls SIA declares that the radio equipment type cAPGi-5HaxD2HaxD is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products |
-| ES | Por la presente, Mikrotīkls SIA declara que el tipo de equipo radioeléctrico cAPGi-5HaxD2HaxD es conforme con la Directiva 2014/53/UE. El texto completo de la declaración UE de conformidad está disponible en la dirección Internet siguiente: https://mikrotik.com/products |
-| ET | Käesolevaga deklareerib Mikrotīkls SIA, et käesolev raadioseadme tüüp cAPGi-5HaxD2HaxD vastab direktiivi 2014/53/EL nõuetele. ELi vastavusdeklaratsiooni täielik tekst on kättesaadav järgmisel internetiaadressil: https://mikrotik.com/products |
-| FI | Mikrotīkls SIA vakuuttaa, että radiolaitetyyppi cAPGi-5HaxD2HaxD on direktiivin 2014/53/EU mukainen. EU-vaatimustenmukaisuusvakuutuksen täysimittainen teksti on saatavilla seuraavassa internetosoitteessa: https://mikrotik.com/products |
-| FR | Le soussigné, Mikrotīkls SIA, déclare que l'équipement radioélectrique du type cAPGi-5HaxD2HaxD est conforme à la directive 2014/53/UE. Le texte complet de la déclaration UE de conformité est disponible à l'adresse internet suivante: https://mikrotik.com/products |
-| HR | Mikrotīkls SIA ovime izjavljuje da je radijska oprema tipa cAPGi-5HaxD2HaxD u skladu s Direktivom 2014/53/EU. Cjeloviti tekst EU izjave o sukladnosti dostupan je na sljedećoj internetskoj adresi: https://mikrotik.com/products |
-| HU | Mikrotīkls SIA igazolja, hogy a cAPGi-5HaxD2HaxD típusú rádióberendezés megfelel a 2014/53/EU irányelvnek. Az EU-megfelelőségi nyilatkozat teljes szövege elérhető a következő internetes címen: https://mikrotik.com/products |
-| IT | Il fabbricante, Mikrotīkls SIA, dichiara che il tipo di apparecchiatura radio cAPGi-5HaxD2HaxD è conforme alla direttiva 2014/53/UE. Il testo completo della dichiarazione di conformità UE è disponibile al seguente indirizzo Internet: https://mikrotik.com/products |
-| IS | Hér með lýsir Mikrotīkls SIA því yfir að cAPGi-5HaxD2HaxD er í samræmi við grunnkröfur og aðrar kröfur, sem gerðar eru í tilskipun 2014/53/EU. Fullur texti ESB samræmisyfirlýsingar er að finna á eftirfarandi veffangi: https://mikrotik.com/products |
-| LT | Aš, Mikrotīkls SIA, patvirtinu, kad radijo įrenginių tipas cAPGi-5HaxD2HaxD atitinka Direktyvą 2014/53/ES. Visas ES atitikties deklaracijos tekstas prieinamas šiuo interneto adresu: https://mikrotik.com/products |
-| LV | Ar šo Mikrotīkls SIA deklarē, ka radioiekārta cAPGi-5HaxD2HaxD atbilst Direktīvai 2014/53/ES. Pilns ES atbilstības deklarācijas teksts ir pieejams šādā interneta vietnē: https://mikrotik.com/products |
-| MT | B'dan, Mikrotīkls SIA, niddikjara li dan it-tip ta' tagħmir tar-radju cAPGi-5HaxD2HaxD huwa konformi mad-Direttiva 2014/53/UE. It-test kollu tad-dikjarazzjoni ta' konformità tal-UE huwa disponibbli f'dan l-indirizz tal-Internet li ġej: https://mikrotik.com/products |
-| NL | Hierbij verklaar ik, Mikrotīkls SIA, dat het type radioapparatuur cAPGi-5HaxD2HaxD conform is met Richtlijn 2014/53/EU. De volledige tekst van de EU-conformiteitsverklaring kan worden geraadpleegd op het volgende internetadres: https://mikrotik.com/products |
-| NO | Mikrotīkls SIA erklærer herved at utstyret cAPGi-5HaxD2HaxD er i samsvar med de grunnleggende krav og øvrige relevante krav i direktiv 2014/53/EU. Den fulle teksten til EU-samsvarserklæringen er tilgjengelig på følgende internettadresse: https://mikrotik.com/products |
-| PL | Mikrotīkls SIA niniejszym oświadcza, że typ urządzenia radiowego cAPGi-5HaxD2HaxD jest zgodny z dyrektywą 2014/53/UE. Pełny tekst deklaracji zgodności UE jest dostępny pod następującym adresem internetowym: https://mikrotik.com/products |
-| PT | O(a) abaixo assinado(a) Mikrotīkls SIA declara que o presente tipo de equipamento de rádio cAPGi-5HaxD2HaxD está em conformidade com a Diretiva 2014/53/UE. O texto integral da declaração de conformidade está disponível no seguinte endereço de Internet: https://mikrotik.com/products |
-| RO | Prin prezenta, Mikrotīkls SIA declară că tipul de echipamente radio cAPGi-5HaxD2HaxD este în conformitate cu Directiva 2014/53/UE. Textul integral al declarației UE de conformitate este disponibil la următoarea adresă internet: https://mikrotik.com/products |
-| SK | Mikrotīkls SIA týmto vyhlasuje, že rádiové zariadenie typu cAPGi-5HaxD2HaxD je v súlade so smernicou 2014/53/EÚ. Úplné EÚ vyhlásenie o zhode je k dispozícii na tejto internetovej adrese: https://mikrotik.com/products |
-| SL | Mikrotīkls SIA potrjuje, da je tip radijske opreme cAPGi-5HaxD2HaxD skladen z Direktivo 2014/53/EU. Celotno besedilo izjave EU o skladnosti je na voljo na naslednjem spletnem naslovu: https://mikrotik.com/products |
-| SV | Härmed försäkrar Mikrotīkls SIA att denna typ av radioutrustning cAPGi-5HaxD2HaxD överensstämmer med direktiv 2014/53/EU. Den fullständiga texten till EU-försäkran om överensstämmelse finns på följande webbadress: https://mikrotik.com/products |
+| CS | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| DA | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| DE | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| EL | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/ΕΕ。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| EN | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| ES | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| ET | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EL。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| FI | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| FR | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| HR | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| HU | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| IT | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| IS | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| LT | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/ES。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| LV | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/ES。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| MT | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| NL | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| NO | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| PL | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| PT | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| RO | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| SK | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EÚ。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| SL | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| SV | Mikrotīkls SIA 特此声明，cAPGi-5HaxD2HaxD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
 
 ## WLAN
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | 2400-2483.5 MHz / 20 dBm |
+| 工作频率 / 最大输出功率 | 2400-2483.5 MHz / 20 dBm |
 | --- | --- |
 | 5150-5250 MHz / 23 dBm | |
 | 5250-5350 MHz / 20 dBm | |

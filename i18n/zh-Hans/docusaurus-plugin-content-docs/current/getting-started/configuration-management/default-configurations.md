@@ -9,7 +9,7 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -89,11 +89,11 @@ sidebar_label: "默认配置"
 
 **LAN Configuration:**
 
-| Setting | Value |
+| 设置 | 值 |
 | :-- | :-- |
-| *IP address* | 192.168.88.1/24 is set on ether1 (LAN port) |
-| *DHCP Server* | enabled |
-| *DNS* | enabled |
+| *IP 地址* | 192.168.88.1/24 设置在 ether1（LAN 口）上 |
+| *DHCP Server* | 已启用 |
+| *DNS* | 已启用 |
 
 **WAN（网关）配置**
 
@@ -131,11 +131,11 @@ sidebar_label: "默认配置"
 
 **LAN Configuration**
 
-| Setting | Value |
+| 设置 | 值 |
 | :-- | :-- |
-| *IP address* | 192.168.188.1/24 is set on the bridge (LAN port) |
-| *DHCP Server* | enabled |
-| *DNS* | enabled |
+| *IP 地址* | 192.168.188.1/24 设置在网桥（LAN 口）上 |
+| *DHCP Server* | 已启用 |
+| *DNS* | 已启用 |
 
 **WAN（网关）配置**
 
@@ -181,11 +181,11 @@ sidebar_label: "默认配置"
 
 **LAN Configuration:**
 
-| Setting | Value |
+| 设置 | 值 |
 | :-- | :-- |
-| *IP address* | 192.168.88.1/24 is set on the bridge (LAN port) |
-| *DHCP Server* | enabled |
-| *DNS* | enabled |
+| *IP 地址* | 192.168.88.1/24 设置在网桥（LAN 口）上 |
+| *DHCP Server* | 已启用 |
+| *DNS* | 已启用 |
 
 **wlan1 Configuration**
 
@@ -251,12 +251,12 @@ sidebar_label: "默认配置"
 
 **wlan60-1 Configuration**
 
-| Setting | Value |
+| 设置 | 值 |
 | :-- | :-- |
 | *SSID* | MikroTik |
 | *mode* | station-bridge |
 | *password* | no |
-| *IP address* | 192.168.88.1/24 is set on the bridge |
+| *IP 地址* | 192.168.88.1/24 设置在网桥上 |
 
 **Login**
 
@@ -309,9 +309,9 @@ sidebar_label: "默认配置"
 
 **LAN Configuration:**
 
-| Setting | Value |
+| 设置 | 值 |
 | :-- | :-- |
-| *DHCP Client* | enabled on bridge (LAN port) |
+| *DHCP Client* | 在网桥（LAN 端口）上启用 |
 
 **Login**
 
@@ -353,7 +353,7 @@ sidebar_label: "默认配置"
 
 **LAN**
 
-| Setting | Value |
+| 设置 | 值 |
 | :-- | :-- |
 | *IP on etherx* | 192.168.88.1/24 |
 

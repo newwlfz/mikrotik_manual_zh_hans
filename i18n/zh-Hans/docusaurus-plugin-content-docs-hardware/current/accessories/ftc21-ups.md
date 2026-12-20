@@ -3,9 +3,10 @@ title: "FTC21-ups"
 slug: /ftc21-ups
 source: https://manual.mikrotik.com/hardware/ftc21-ups
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ftc21-ups-e51112449cb810c7cac3a5b08e986bf1.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -124,8 +125,8 @@ Ether2 提供无源 PoE-out。输出电压通过硬件开关选择：24 V 或 48
 | **Operating System** | SwOS Lite |
 | **10/100/1000 Ethernet ports** | 2 |
 | **1G Ethernet ports with PoE-out** | 1 |
-| **SFP ports** | 1 (2.5G supported) |
-| **Number of DC inputs** | 2 (DC jack, PoE-in) |
+| **SFP ports** | 1（支持 2.5G） |
+| **Number of DC inputs** | 2（DC jack、PoE-in） |
 | **DC jack input voltage** | 24-57 V |
 | **PoE-in** | 802.3af/at |
 | **PoE-in input voltage** | 48-57 V |
@@ -136,14 +137,14 @@ Ether2 提供无源 PoE-out。输出电压通过硬件开关选择：24 V 或 48
 | **Total output power** | 15 W |
 | **Max power consumption** | 28 W |
 | **Max power consumption without attachments** | 3 W |
-| **Battery** | Li-Ion, 8.4 V, 3500 mAh |
+| **Battery** | Li-Ion，8.4 V，3500 mAh |
 | **Battery discharge temperature** | -20 °C to +65 °C |
 | **Dimensions** | 268 × 113 × 44 mm |
 | **Operating temperature** | -40 °C to +70 °C |
-| **MTBF** | Approximately 100,000 hours at 25 °C |
-| **Cooling type** | Passive |
-| **PCB temperature monitor** | Yes |
-| **Certification** | CE, EAC, ROHS |
+| **MTBF** | 25 °C 下约 100,000 小时 |
+| **Cooling type** | 被动散热 |
+| **PCB temperature monitor** | 是 |
+| **Certification** | CE、EAC、ROHS |
 | **IP rating** | IP67 |
 
 ## 配件 {#accessories}

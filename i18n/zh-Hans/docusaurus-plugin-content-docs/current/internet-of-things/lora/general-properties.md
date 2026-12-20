@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "常规属性"
 ---
 
@@ -272,10 +272,10 @@ Columns: NAME, UP-PORT, DOWN-PORT, ADDRESS
 
 **Sub-menu:** `/iot/lora/traffic`
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **options** | Allows to configure additional options for the traffic tab: <br/><ul><li>crc-errors (yes &#124; no) → Set to "no" to discard packets that have "crc error" status from appearing in the traffic tab;</li><li>pckt-limit (10...1024) → To limit traffic tab's log list.</li></ul> |
-| **clear** | To clear the list (to remove all entries). |
+| **options** | 用于配置 Traffic 选项卡的附加选项：<br/><ul><li>crc-errors (yes &#124; no) → 设置为“no”，以丢弃状态为“crc error”的数据包，使其不在 Traffic 选项卡中显示；</li><li>pckt-limit (10...1024) → 用于限制 Traffic 选项卡的日志列表。</li></ul> |
+| **clear** | 清空列表（删除所有条目）。 |
 
 要查看列表，请使用 `print` 命令：
 

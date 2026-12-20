@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T11:29:26.667Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -460,11 +460,11 @@ Operation:
 
 **集成无线接口频率表：**
 
-| Board name | Wireless interfaces | Frequency range [MHz] | Supported channel widths [MHz] |
+| 板卡名称 | 无线接口 | 频率范围 [MHz] | 支持的通道宽度 [MHz] |
 | :-- | --: | :-- | :-- |
 | 2011UAS-2HnD | 1 | 2312-2732 | 20,40 |
-| 751G-2HnD | 1 | 2200-2700 | 20,40 and advanced channel support |
-| 751U-2HnD | 1 | 2200-2700 | 20,40 and advanced channel support |
+| 751G-2HnD | 1 | 2200-2700 | 20,40 以及高级通道支持 |
+| 751U-2HnD | 1 | 2200-2700 | 20,40 以及高级通道支持 |
 | 911-2Hn | 1 | 2312-2732 | 20,40 |
 | 911-5HacD | 1 | 4920-6100 | 20,40,80 |
 | 911-5Hn | 1 | 4920-6100 | 5,10,20,40 |
@@ -476,7 +476,7 @@ Operation:
 | 912UAG-5HPnD /-OUT | 1 | 4920-6100 | 5,10,20,40 |
 | 912UAG-6HPnD /-OUT | 1 | 5500-6500 | 20,40 |
 | 921GS-5HPacD-15S /-19S | 1 | 4920-6100 | 5<sup>1</sup>,10<sup>1</sup>,20,40,80 |
-| 22UGS-5HPacD2HnD | 2 | 4920-5925,2412-2482 | 20,40,80 and 20,40 |
+| 22UGS-5HPacD2HnD | 2 | 4920-5925,2412-2482 | 20,40,80 和 20,40 |
 | 921UAGS-5SHPacD-NM | 1 | 4920-6100 | 20,40,80 |
 | 921UAGS-5SHPacT-NM | 1 | 4920-6100 | 20,40,80 |
 | 922UAGS-5HPacD /-NM | 1 | 4920-6100 | 20,40,80 |
@@ -485,9 +485,9 @@ Operation:
 | 951G-2HnD | 1 | 2312-2732 | 20,40 |
 | 951Ui-2HnD | 1 | 2312-2732 | 20,40 |
 | 951Ui-2nD | 1 | 2312-2732 | 20,40 |
-| 952Ui-5ac2nD /-TC | 2 | 2312-2732,4920-6100 | 20,40 and 20,40,80 |
+| 952Ui-5ac2nD /-TC | 2 | 2312-2732,4920-6100 | 20,40 和 20,40,80 |
 | 953GS-5HnT /-RP | 1 | 4920-6100 | 5,10,20,40 |
-| 962UiGS-5HacT2HnT | 2 | 2312-2732,4920-6100 | 20,40 and 20,40,80 |
+| 962UiGS-5HacT2HnT | 2 | 2312-2732,4920-6100 | 20,40 和 20,40,80 |
 | cAP2n | 1 | 2312-2732 | 20,40 |
 | cAP2nD | 1 | 2312-2732 | 20,40 |
 | cAPL-2nD | 1 | 2312-2732 | 20,40 |
@@ -496,19 +496,19 @@ Operation:
 | Disc-5nD | 1 | 4920-6100 | 20,40 |
 | DynaDishG-5HacD | 1 | 4920-6100 | 5<sup>1</sup>,10<sup>1</sup>,20,40,80 |
 | DynaDishG-6HnD | 1 | 5500-6500 | 20,40 |
-| Groove52HPn | 1 | 4920-6100,2312-2732 | 5,10,20,40 and 5,10,20,40 |
-| GrooveA-52HPn | 1 | 4920-6100,2312-2732 | 5,10,20,40 and 5,10,20,40 |
-| GrooveG-52HPacn | 1 | 4920-6100,2312-2732 | 20,40,80 and 20,40 |
-| GrooveGA-52HPacn | 1 | 4920-6100,2312-2732 | 20,40,80 and 20,40 |
+| Groove52HPn | 1 | 4920-6100,2312-2732 | 5,10,20,40 和 5,10,20,40 |
+| GrooveA-52HPn | 1 | 4920-6100,2312-2732 | 5,10,20,40 和 5,10,20,40 |
+| GrooveG-52HPacn | 1 | 4920-6100,2312-2732 | 20,40,80 和 20,40 |
+| GrooveGA-52HPacn | 1 | 4920-6100,2312-2732 | 20,40,80 和 20,40 |
 | LDF-5nD | 1 | 4920-6100 | 20,40 |
 | LHG-5nD | 1 | 4920-6100 | 20,40 |
 | mAP2n | 1 | 2312-2732 | 20,40 |
 | mAP2nD | 1 | 2312-2732 | 20,40 |
 | mAPL-2nD | 1 | 2312-2732 | 20,40 |
-| Metal2SHPn | 1 | 2200-2700 | 20,40 and advanced channel support |
-| Metal5SHPn | 1 | 4800-6100 | 5,10,20,40 and advanced channel support |
+| Metal2SHPn | 1 | 2200-2700 | 20,40 以及高级通道支持 |
+| Metal5SHPn | 1 | 4800-6100 | 5,10,20,40 以及高级通道支持 |
 | Metal9HPn | 1 | 902-928 | 5,10,20 |
-| MetalG-52SHPacn | 1 | 4920-6100,2312-2732 | 20,40,80 and 20,40 |
+| MetalG-52SHPacn | 1 | 4920-6100,2312-2732 | 20,40,80 和 20,40 |
 | OmniTikG-5HacD | 1 | 4920-6100 | 20,40,80 |
 | OmniTikPG-5HacD | 1 | 4920-6100 | 20,40,80 |
 | OmniTIKU-5HnD | 1 | 4800-6100 | 5,10,20,40 |
@@ -516,7 +516,7 @@ Operation:
 | QRTG-2SHPnD | 1 | 2312-2732 | 20,40 |
 | SEXTANTG-5HPnD | 1 | 4920-6100 | 20,40 |
 | SXT2nDr2 | 1 | 2312-2732 | 20,40 |
-| SXT5HacD2n | 2 | 2312-2732,4920-6100 | 5<sup>1</sup>,10<sup>1</sup>,20,40 and 5<sup>1</sup>,10<sup>1</sup>,20,40,80 |
+| SXT5HacD2n | 2 | 2312-2732,4920-6100 | 5<sup>1</sup>,10<sup>1</sup>,20,40 和 5<sup>1</sup>,10<sup>1</sup>,20,40,80 |
 | SXT5HPnDr2 | 1 | 4920-6100 | 20,40 |
 | SXT5nDr2 | 1 | 4920-6100 | 20,40 |
 | SXTG-2HnD | 1 | 2200-2700 | 20,40 |
@@ -527,17 +527,17 @@ Operation:
 | SXTG-6HPnD | 1 | 5500-6500 | 20,40 |
 | SXTsq2nD | 1 | 2312-2484 | 20,40 |
 | wAP2nD /-BE | 1 | 2312-2732 | 20,40 |
-| wAPG-5HacT2HnD /-BE | 2 | 2312-2732,4920-6100 | 20,40 and 20,40,80 |
+| wAPG-5HacT2HnD /-BE | 2 | 2312-2732,4920-6100 | 20,40 和 20,40,80 |
 | R11e-2HnD | 1 | 2312-2732 | 20,40 |
 | R11e-2HPnD | 1 | 2312-2732 | 20,40 |
 | R11e-5HacD | 1 | 4920-6100 | 20,40,80 |
 | R11e-5HacT | 1 | 4920-6100 | 20,40,80 |
 | R11e-5HnD | 1 | 4920-6100 | 20,40 |
-| R2SHPn | 1 | 2200-2700 | 20,40 and advanced channel support |
-| R52H | 1 | 4920-6100,2192-2507 | 20 and 20 |
-| R52HnD | 1 | 4800-6100,2200-2700 | 20,40 and 20,40 |
-| R52nM | 1 | 4800-6100,2200-2700 | 20,40 and 20,40 and advanced channel support |
-| R5SHPn | 1 | 4800-6100 | 20,40 and advanced channel support |
+| R2SHPn | 1 | 2200-2700 | 20,40 以及高级通道支持 |
+| R52H | 1 | 4920-6100,2192-2507 | 20 和 20 |
+| R52HnD | 1 | 4800-6100,2200-2700 | 20,40 和 20,40 |
+| R52nM | 1 | 4800-6100,2200-2700 | 20,40 和 20,40 以及高级通道支持 |
+| R5SHPn | 1 | 4800-6100 | 20,40 以及高级通道支持 |
 
 **Notes:**
 
@@ -772,15 +772,15 @@ RX 和 TX 链路可以使用不同的频段。例如，在 2ghz-g 频段发送�
 
 这些属性仅在 **mode** 设置为 *dynamic-keys* 时生效。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **authentication-types** (*wpa-psk \| wpa2-psk \| wpa-eap \| wpa2-eap*; Default: ) | Set of supported authentication types, multiple values can be selected. Access Point will advertise supported authentication types, and client will connect to Access Point only if it supports any of the advertised authentication types. |
-| **disable-pmkid** (*no \| yes*; Default: **no**) | Whether to include PMKID into the EAPOL frame sent out by the Access Point. Disabling PMKID can cause compatibility issues with devices that use the PMKID to connect to an Access Point.<ul><li>yes - removes PMKID from EAPOL frames (improves security, reduces compatibility).</li><li>no - includes PMKID into EAPOL frames (reduces security, improves compatibility).</li></ul>This property only has effect on Access Points. |
-| **unicast-ciphers** (*tkip \| aes-ccm*; Default: **aes-ccm**) | Access Point advertises that it supports specified ciphers, multiple values can be selected. Client attempts connection only to Access Points that support at least one of the specified ciphers. One of the ciphers will be used to encrypt unicast frames that are sent between Access Point and Station. |
-| **group-ciphers** (*tkip \| aes-ccm*; Default: **aes-ccm**) | Access Point advertises one of these ciphers, multiple values can be selected. Access Point uses it to encrypt all broadcast and multicast frames. Client attempts connection only to Access Points that use one of the specified group ciphers.<ul><li>tkip - Temporal Key Integrity Protocol - encryption protocol, compatible with legacy WEP equipment, but enhanced to correct some of the WEP flaws.</li><li>aes-ccm - more secure WPA encryption protocol, based on the reliable AES (Advanced Encryption Standard). Networks free of WEP legacy should use only this cipher.</li></ul> |
-| **group-key-update** (*time: 30s..1d*; Default: **5m**) | Controls how often Access Point updates the group key. This key is used to encrypt all broadcast and multicast frames. This property only has effect for Access Points. |
-| **wpa-pre-shared-key** (*text*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | WPA pre-shared key mode requires all devices in a BSS to have a common secret key. Value of this key can be an arbitrary text. Commonly referred to as the network password for WPA mode. This property only has effect when *wpa-psk* is added to **authentication-types**. |
-| **wpa2-pre-shared-key** (*text*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | WPA2 pre-shared key mode requires all devices in a BSS to have a common secret key. Value of this key can be an arbitrary text. Commonly referred to as the network password for WPA2 mode. This property only has effect when *wpa2-psk* is added to **authentication-types**. |
+| **authentication-types** (*wpa-psk \| wpa2-psk \| wpa-eap \| wpa2-eap*; Default: ) | 支持的认证类型集合，可选择多个值。接入点将通告支持的认证类型，客户端仅当支持所通告的任一认证类型时才会连接到接入点。 |
+| **disable-pmkid** (*no \| yes*; Default: **no**) | 是否将 PMKID 包含在接入点发送的 EAPOL 帧中。禁用 PMKID 可能导致使用 PMKID 连接接入点的设备出现兼容性问题。<ul><li>yes - 从 EAPOL 帧中移除 PMKID（提高安全性，降低兼容性）。</li><li>no - 将 PMKID 包含在 EAPOL 帧中（降低安全性，提高兼容性）。</li></ul>此属性仅对接入点生效。 |
+| **unicast-ciphers** (*tkip \| aes-ccm*; Default: **aes-ccm**) | 接入点通告支持指定的加密算法，可选择多个值。客户端仅尝试连接到至少支持一种指定加密算法的接入点。其中一种加密算法将用于加密接入点与站点之间发送的单播帧。 |
+| **group-ciphers** (*tkip \| aes-ccm*; Default: **aes-ccm**) | 接入点通告其中一种加密算法，可选择多个值。接入点使用该算法加密所有广播帧和多播帧。客户端仅尝试连接到使用任一指定组加密算法的接入点。<ul><li>tkip - 临时密钥完整性协议（Temporal Key Integrity Protocol），一种加密协议，兼容传统 WEP 设备，但经过增强以修正部分 WEP 缺陷。</li><li>aes-ccm - 基于可靠的 AES（高级加密标准）的更安全的 WPA 加密协议。不含 WEP 遗留设备的网络应仅使用此加密算法。</li></ul> |
+| **group-key-update** (*time: 30s..1d*; Default: **5m**) | 控制接入点更新组密钥的频率。该密钥用于加密所有广播帧和多播帧。此属性仅对接入点生效。 |
+| **wpa-pre-shared-key** (*text*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | WPA 预共享密钥模式要求 BSS 中的所有设备具有共同的秘密密钥。此密钥的值可以是任意文本。通常称为 WPA 模式的网络密码。仅当 **authentication-types** 中添加了 *wpa-psk* 时，此属性才生效。 |
+| **wpa2-pre-shared-key** (*text*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | WPA2 预共享密钥模式要求 BSS 中的所有设备具有共同的秘密密钥。此密钥的值可以是任意文本。通常称为 WPA2 模式的网络密码。仅当 **authentication-types** 中添加了 *wpa2-psk* 时，此属性才生效。 |
 
 :::note
  RouterOS 还允许为特定客户端覆盖预共享密钥值，可使用 [private-pre-shared-key](/docs/wireless/abgn/wireless-interface#access-list) 属性，或 RADIUS MAC 身份验证响应中的 [Mikrotik-Wireless-Psk](/docs/wireless/abgn/wireless-interface#radius-mac-authentication) 属性。这是一项扩展。
@@ -790,14 +790,14 @@ RX 和 TX 链路可以使用不同的频段。例如，在 2ghz-g 频段发送�
 
 这些属性仅在 **authentication-types** 包含 *wpa-eap* 或 *wpa2-eap*，且 **mode** 设置为 *dynamic-keys* 时生效。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **eap-methods** (*eap-tls \| eap-ttls-mschapv2 \| passthrough \| peap*; Default: **passthrough**) | Allowed types of authentication methods, multiple values can be selected. This property only has effect on Access Points.<ul><li>eap-tls - Use built-in EAP TLS authentication. Both client and server certificates are supported. See description of <strong>tls-mode</strong> and <strong>tls-certificate</strong> properties.</li><li>eap-ttls-mschapv2 - Use EAP-TTLS with MS-CHAPv2 authentication.</li><li>passthrough - Access Point will relay the authentication process to the RADIUS server.</li><li>peap - Use Protected EAP authentication.</li></ul> |
-| **supplicant-identity** (*text*; Default: **[Identity](/docs/system-information-and-utilities/identity)**) | EAP identity that is sent by the client at the beginning of EAP authentication. This value is used as a value for the User-Name attribute in RADIUS messages sent by RADIUS EAP accounting and RADIUS EAP pass-through authentication. |
-| **mschapv2-username** (*text*; Default: ) | Username to use for authentication when *eap-ttls-mschapv2* or *peap* authentication method is being used. This property only has effect on Stations. |
-| **mschapv2-password** (*text*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Password to use for authentication when *eap-ttls-mschapv2* or *peap* authentication method is being used. This property only has effect on Stations. |
-| **tls-mode** (*verify-certificate \| dont-verify-certificate \| no-certificates \| verify-certificate-with-crl*; Default: **no-certificates**) | This property has effect only when <strong>eap-methods</strong> contains <em>eap-tls</em>.<ul><li>verify-certificate - Require the remote device to have a valid certificate. Check that it is signed by a known certificate authority. No additional identity verification is done. The certificate may include information about the time period during which it is valid. If the router has incorrect time and date, it may reject a valid certificate because the router's clock is outside that period. See also the <a href="/docs/authentication-authorization-accounting/certificates">Certificates</a> configuration.</li><li>dont-verify-certificate - Do not check the certificate of the remote device. Access Point will not require client to provide certificate.</li><li>no-certificates - Do not use certificates. TLS session is established using 2048 bit anonymous Diffie-Hellman key exchange.</li><li>verify-certificate-with-crl - Same as <em>verify-certificate</em> but also checks if the certificate is valid by checking the Certificate Revocation List.</li></ul> |
-| **tls-certificate** (*none \| name*; Default: **none**) | Access Point always needs a certificate when configured and **tls-mode** is set to *verify-certificate*, or is set to *dont-verify-certificate*. Client needs a certificate only if Access Point is configured with **tls-mode** set to *verify-certificate*. In this case client needs a valid certificate that is signed by a CA known to the Access Point. This property only has effect when **tls-mode** is not set to *no-certificates* and **eap-methods** contains *eap-tls*. |
+| **eap-methods** (*eap-tls \| eap-ttls-mschapv2 \| passthrough \| peap*; Default: **passthrough**) | 允许的认证方法类型，可选择多个值。此属性仅对接入点生效。<ul><li>eap-tls - 使用内置的 EAP TLS 认证。支持客户端和服务器证书。请参阅 <strong>tls-mode</strong> 和 <strong>tls-certificate</strong> 属性的说明。</li><li>eap-ttls-mschapv2 - 使用带 MS-CHAPv2 认证的 EAP-TTLS。</li><li>passthrough - 接入点将认证过程转发到 RADIUS 服务器。</li><li>peap - 使用受保护的 EAP 认证。</li></ul> |
+| **supplicant-identity** (*text*; Default: **[Identity](/docs/system-information-and-utilities/identity)**) | 客户端在 EAP 认证开始时发送的 EAP 身份标识。该值用作 RADIUS EAP 计费和 RADIUS EAP 透传认证所发送的 RADIUS 消息中 User-Name 属性的值。 |
+| **mschapv2-username** (*text*; Default: ) | 使用 *eap-ttls-mschapv2* 或 *peap* 认证方法时用于认证的用户名。此属性仅对站点生效。 |
+| **mschapv2-password** (*text*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 使用 *eap-ttls-mschapv2* 或 *peap* 认证方法时用于认证的密码。此属性仅对站点生效。 |
+| **tls-mode** (*verify-certificate \| dont-verify-certificate \| no-certificates \| verify-certificate-with-crl*; Default: **no-certificates**) | 仅当 <strong>eap-methods</strong> 包含 <em>eap-tls</em> 时，此属性才生效。<ul><li>verify-certificate - 要求远程设备具有有效证书。检查证书是否由已知证书颁发机构签名。不进行额外的身份验证。证书可能包含有效期信息。如果路由器的时间与日期不正确，可能因路由器时钟不在有效期内而拒绝有效证书。另请参阅 <a href="/docs/authentication-authorization-accounting/certificates">证书</a> 配置。</li><li>dont-verify-certificate - 不检查远程设备的证书。接入点不会要求客户端提供证书。</li><li>no-certificates - 不使用证书。TLS 会话使用 2048 位匿名 Diffie-Hellman 密钥交换建立。</li><li>verify-certificate-with-crl - 与 <em>verify-certificate</em> 相同，但还会通过检查证书吊销列表来验证证书是否有效。</li></ul> |
+| **tls-certificate** (*none \| name*; Default: **none**) | 当 **tls-mode** 设置为 *verify-certificate* 或 *dont-verify-certificate* 时，接入点始终需要证书。仅当接入点的 **tls-mode** 设置为 *verify-certificate* 时，客户端才需要证书。此时，客户端需要提供由接入点已知 CA 签名的有效证书。仅当 **tls-mode** 未设置为 *no-certificates* 且 **eap-methods** 包含 *eap-tls* 时，此属性才生效。 |
 
 :::note
 `eap-methods` 中允许的认证方法的顺序很重要，发送给 Station 的认证方法提议将使用相同的顺序。示例：Access Point 使用安全配置文件，其中 **eap-methods** 设置为 *eap-tls*、*passthrough*；1) Access Point 向客户端提议 EAP-TLS 方法；2) 客户端拒绝；3) Access Point 开始将 EAP 通信中继到 RADIUS 服务器。
@@ -811,16 +811,16 @@ RX 和 TX 链路可以使用不同的频段。例如，在 2ghz-g 频段发送�
 
 #### RADIUS properties
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **radius-mac-authentication** (*yes \| no*; Default: **no**) | This property affects the way the Access Point processes clients that are not found in the <a href="/docs/wireless/abgn/wireless-interface#access-list">Access List</a>.<ul><li>no - allow or reject client authentication based on the value of <a href="/docs/wireless/abgn/wireless-interface#general-interface-properties">default-authentication</a> property of the Wireless interface.</li><li>yes - Query the RADIUS server using the MAC address of the client as user name. With this setting the value of <a href="/docs/wireless/abgn/wireless-interface#general-interface-properties">default-authentication</a> has no effect.</li></ul> |
+| **radius-mac-authentication** (*yes \| no*; Default: **no**) | 此属性影响接入点处理在 <a href="/docs/wireless/abgn/wireless-interface#access-list">访问列表</a> 中找不到的客户端的方式。<ul><li>no - 根据无线接口的 <a href="/docs/wireless/abgn/wireless-interface#general-interface-properties">default-authentication</a> 属性值允许或拒绝客户端认证。</li><li>yes - 使用客户端的 MAC 地址作为用户名查询 RADIUS 服务器。使用此设置时，<a href="/docs/wireless/abgn/wireless-interface#general-interface-properties">default-authentication</a> 的值不起作用。</li></ul> |
 | **radius-mac-accounting** (*yes \| no*; Default: **no**) |  |
 | **radius-eap-accounting** (*yes \| no*; Default: **no**) |  |
 | **radius-called-format** (*mac \| mac:ssid \| ssid*; Default: **mac:ssid**) |  |
-| **interim-update** (*time*; Default: **0**) | When RADIUS accounting is used, the Access Point periodically sends accounting information updates to the RADIUS server. This property specifies the default update interval that can be overridden by the RADIUS server using [Acct-Interim-Interval](/docs/wireless/abgn/wireless-interface#radius-mac-authentication) attribute. |
-| **radius-mac-format** (*XX:XX:XX:XX:XX:XX \| XXXX:XXXX:XXXX \| XXXXXX:XXXXXX \| XX-XX-XX-XX-XX-XX \| XXXXXX-XXXXXX \| XXXXXXXXXXXX \| XX XX XX XX XX XX \| lower case;* Default: **XX:XX:XX:XX:XX:XX**) | Controls how the MAC address of the client is encoded by the Access Point in the User-Name attribute of the MAC authentication and MAC accounting RADIUS requests. |
-| **radius-mac-mode** (*as-username \| as-username-and-password*; Default: **as-username**) | By default the Access Point uses an empty password when sending Access-Request during MAC authentication. When this property is set to *as-username-and-password*, the Access Point will use the same value for the User-Password attribute as for the User-Name attribute. |
-| **radius-mac-caching** (*disabled \| time*; Default: **disabled**) | If this value is set to a time interval, the Access Point will cache RADIUS MAC authentication responses for a specified time, and will not contact the RADIUS server if a matching cache entry already exists. Value *disabled* will disable cache, Access Point will always contact RADIUS server. |
+| **interim-update** (*time*; Default: **0**) | 使用 RADIUS 计费时，接入点定期向 RADIUS 服务器发送计费信息更新。此属性指定默认更新间隔，RADIUS 服务器可使用 [Acct-Interim-Interval](/docs/wireless/abgn/wireless-interface#radius-mac-authentication) 属性覆盖该间隔。 |
+| **radius-mac-format** (*XX:XX:XX:XX:XX:XX \| XXXX:XXXX:XXXX \| XXXXXX:XXXXXX \| XX-XX-XX-XX-XX-XX \| XXXXXX-XXXXXX \| XXXXXXXXXXXX \| XX XX XX XX XX XX \| lower case;* Default: **XX:XX:XX:XX:XX:XX**) | 控制接入点在 MAC 认证和 MAC 计费 RADIUS 请求的 User-Name 属性中如何编码客户端的 MAC 地址。 |
+| **radius-mac-mode** (*as-username \| as-username-and-password*; Default: **as-username**) | 默认情况下，接入点在 MAC 认证期间发送 Access-Request 时使用空密码。当此属性设置为 *as-username-and-password* 时，接入点会将 User-Password 属性的值设置为与 User-Name 属性相同的值。 |
+| **radius-mac-caching** (*disabled \| time*; Default: **disabled**) | 如果此值设置为时间间隔，接入点将在指定时间内缓存 RADIUS MAC 认证响应，如果已存在匹配的缓存条目，则不会联系 RADIUS 服务器。值 *disabled* 将禁用缓存，接入点将始终联系 RADIUS 服务器。 |
 
 #### WEP properties
 
@@ -1070,17 +1070,17 @@ Scan 命令也支持在虚拟无线接口上使用，但存在以下限制：
 
 **Properties:**
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **arp** (*disabled \| enabled \| proxy-arp \| reply-only*; Default: **enabled**) |  |
-| **comment** (*string*; Default: ) |  |
-| **disable-running-check** (*yes \| no*; Default: **no**) |  |
-| **disabled** (*yes \| no*; Default: **yes**) |  |
-| **l2mtu** (*integer [0..65536]*; Default: ) |  |
-| **master-interface** (*string*; Default: ) |  |
-| **mtu** (*integer [0..65536]*; Default: **1500**) |  |
-| **name** (*string*; Default: ) |  |
-| **wds-address** (*MAC*; Default: **00:00:00:00:00:00**) |  |
+| **arp** (*disabled \| enabled \| proxy-arp \| reply-only*; 默认：**enabled**) |  |
+| **comment** (*string*; 默认：) |  |
+| **disable-running-check** (*yes \| no*; 默认：**no**) |  |
+| **disabled** (*yes \| no*; 默认：**yes**) |  |
+| **l2mtu** (*integer [0..65536]*; 默认：) |  |
+| **master-interface** (*string*; 默认：) |  |
+| **mtu** (*integer [0..65536]*; 默认：**1500**) |  |
+| **name** (*string*; 默认：) |  |
+| **wds-address** (*MAC*; 默认：**00:00:00:00:00:00**) |  |
 
 **Read-only properties:**
 
@@ -1189,8 +1189,8 @@ VLAN 被分配给无线接口，因此来自无线的所有数据都会打上该
 
 | Property | Description |
 | :-- | :-- |
-| **vlan-mode** (*no-tag \| use-service-tag \| use-tag*; Default: **no-tag**) | Three VLAN modes are available:<ul><li><em>no-tag</em> - AP doesn't use VLAN tagging</li><li><em>use-service-tag</em> - VLAN ID uses 802.1ad tag type</li><li><em>use-tag</em> - VLAN ID uses 802.1q tag type</li></ul> |
-| **vlan-id** (*integer [1..4095]*; Default: **1**) | VLAN identification number |
+| **vlan-mode** (*no-tag \| use-service-tag \| use-tag*; Default: **no-tag**) | 提供三种 VLAN 模式：<ul><li><em>no-tag</em> - AP 不使用 VLAN 标记</li><li><em>use-service-tag</em> - VLAN ID 使用 802.1ad 标记类型</li><li><em>use-tag</em> - VLAN ID 使用 802.1q 标记类型</li></ul> |
+| **vlan-id** (*integer [1..4095]*; Default: **1**) | VLAN 标识号 |
 
 ### VLAN 标签覆盖 {#vlan-tag-override}
 

@@ -3,9 +3,10 @@ title: "TG-BT5-OUT"
 slug: /tg-bt5-out
 source: https://manual.mikrotik.com/hardware/tg-bt5-out
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/tg-bt5-out-f8723a4bad0b47c3a7e7d2a6701c48df.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -206,7 +207,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 TG-BT5-OUT 符合指令 201
 
 ## WLAN / Bluetooth / LTE
 
-| (EN) Operating Frequency / Maximum output power (DE) Betriebsfrequenz / maximale Ausgangsleistung (FR) Fréquence de fonctionnement / puissance de sortie maximale (IT) Frequenza operativa / massima potenza di uscita (ES) Frecuencia de funcionamiento / potencia de salida máxima (RU) Рабочая частота / максимальная выходная мощность | Bluetooth | 2400-2483.5 MHz / 3.5 dBm |
+| (EN) 工作频率 / 最大输出功率 (DE) 工作频率 / 最大输出功率 (FR) 工作频率 / 最大输出功率 (IT) 工作频率 / 最大输出功率 (ES) 工作频率 / 最大输出功率 (RU) 工作频率 / 最大输出功率 | Bluetooth | 2400-2483.5 MHz / 3.5 dBm |
 | --- | --- | --- |
 
 **Bluetooth 认证合格产品

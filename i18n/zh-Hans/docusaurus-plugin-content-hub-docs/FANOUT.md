@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T04:52:19.223Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -19,7 +19,7 @@ hub（`newwlfz/mikrotik_manual_i18n`）是唯一的可信源。两次事故均�
 
 单一数据源约定位于 `tools/content/sync-contract.mjs`（**唯一副本**；发布器和断言均从该文件导入，因此二者不会产生偏差）：
 
-| Item | Content | Semantics |
+| 项目 | 内容 | 语义 |
 | --- | --- | --- |
 | `CONTENT_ROOTS` (11) | `docs/`, `hub-docs/`, `versioned_docs/`, `hardware/`, `blog/`, `changelog/`, `data/`, `sidebars.ts`, `sidebars-hardware.ts`, `versioned_sidebars/`, `versions.json` | Directories are replaced wholesale and single files are overwritten; a language repository's `i18n/` overlays, translations and configuration are never overwritten |
 | `REGISTRY_FILE` | `locales.json` | Published from the hub; only `default` / `repo` / `baseUrl` / `site` / `available` must agree — `tagline` / `label` / `siteTitle` are localized. An `available` flip is a global event |

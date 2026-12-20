@@ -9,7 +9,7 @@ tags:
   - 'tls'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/e-mail
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -113,7 +113,7 @@ Gmail 不接受来自路由器等设备的 Google 账号密码。请为你的 Go
 
 当邮件无法发送时，命令会以 `failure:` 消息终止，且 `last-status` 为 `failed`：
 
-| Message | Meaning |
+| 消息 | 含义 |
 | :-- | :-- |
 | `TLS handshake failed (timeout)` | `tls=yes` against a STARTTLS port such as 587. Use `tls=starttls`. |
 | `TLS not supported by server` | `tls=starttls`, but the server does not offer STARTTLS. The router does not fall back to an unencrypted connection. |

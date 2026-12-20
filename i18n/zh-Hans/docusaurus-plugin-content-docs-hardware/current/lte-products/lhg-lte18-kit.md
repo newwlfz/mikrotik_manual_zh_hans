@@ -3,9 +3,10 @@ title: "LHG LTE18 kit"
 slug: /lhg-lte18-kit
 source: https://manual.mikrotik.com/hardware/lhg-lte18-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![LHG LTE18 kit](/img/65fdb883a6f0b498.jpg)
@@ -128,7 +129,7 @@ Nano SIM 卡厚度不同，不建议配合转接器使用。
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）；
 - 继续按住 5 秒，LED 常亮，此时松开可开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（总计 10 秒）；
@@ -185,7 +186,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 LHGGM&EG18-EA 符合指令 
 
 制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | WCDMA Band I | 2100 MHz / 24dBm ± 2.7 dB |
+| 工作频率 / 最大输出功率 | WCDMA Band I | 2100 MHz / 24dBm ± 2.7 dB |
 | --- | --- | --- |
 | WCDMA Band III | 1800 MHz / 24dBm ± 2.7 dB | |
 | WCDMA Band VIII | 900 MHz / 24dBm ± 2.7 dB | |

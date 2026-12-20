@@ -3,9 +3,10 @@ title: "Chateau LTE7"
 slug: /chateau-lte7
 source: https://manual.mikrotik.com/hardware/chateau-lte7
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![Chateau LTE7](/img/6377b78b1bf1ee45.jpg)
@@ -62,7 +63,7 @@ translation_model: "deepseek-v4.1-flash"
 
 ## 规格 {#specifications}
 
-| **Parameter** | **Value** |
+| **参数** | **值** |
 | --- | --- |
 | **Product Code** | D53G-5HacD2HnD-TC&R11e-LTE7 |
 | **Architecture** | ARM 32bit |
@@ -73,21 +74,21 @@ translation_model: "deepseek-v4.1-flash"
 | **Switch Chip Model** | IPQ-4019 |
 | **RAM** | 256 MB |
 | **Storage** | 16 MB FLASH |
-| **RouterOS License** | Level 4 |
+| **RouterOS 许可证** | Level 4 |
 | **Operating System** | RouterOS v7 |
-| **MTBF** | Approximately 200,000 hours at 25°C |
+| **MTBF** | 25°C 下约 200,000 小时 |
 | **Operating Temperature** | -40°C to +70°C |
-| **10/100/1000 Ethernet Ports** | 5 |
-| **SIM Slots** | 1 (Micro SIM) |
-| **USB Ports** | 1 × USB Type-A (power reset supported, max 1 A) |
+| **10/100/1000 以太网端口** | 5 |
+| **SIM 卡槽** | 1（Micro SIM） |
+| **USB 端口** | 1 × USB Type-A（支持电源复位，最大 1 A） |
 | **Wireless 2.4 GHz** | 300 Mbit/s, 2 chains, 802.11b/g/n, 2 dBi, Wi-Fi 4 |
 | **Wireless 5 GHz** | 867 Mbit/s, 2 chains, 802.11a/n/ac, 4 dBi, Wi-Fi 5 |
-| **3G Category** | R8 (DL 42.2 Mbps / UL 5.76 Mbps) |
+| **3G 类别** | R8（DL 42.2 Mbps / UL 5.76 Mbps） |
 | **3G Bands** | 1 (2100 MHz) / 3 (1800 MHz) / 5 (850 MHz) / 8 (900 MHz) |
-| **LTE Category** | 7 (DL 300 Mbps / UL 100 Mbps), 2×2 DL / 1×1 UL |
+| **LTE 类别** | 7（DL 300 Mbps / UL 100 Mbps），2×2 DL / 1×1 UL |
 | **LTE modem** | R11e-LTE7 |
 | **TAC** | 35312597 |
-| **MIMO DL** | 2x2 |
+| **MIMO 下行** | 2x2 |
 | **MIMO UL** | 1x1 |
 | **LTE Bands (FDD)** | 1 (2100 MHz) / 3 (1800 MHz) / 5 (850 MHz) / 7 (2600 MHz) / 8 (900 MHz) / 20 (800 MHz) / 28 (700 MHz) |
 | **LTE Bands (TDD)** | 38 (2600 MHz) / 40 (2300 MHz) / 41 (2500 MHz) |
@@ -202,7 +203,7 @@ Nano SIM 卡的厚度不同，不建议配合适配器使用。
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 启动时按住此按钮，直至绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后会查找 CAPsMAN 服务器（共 10 秒）。

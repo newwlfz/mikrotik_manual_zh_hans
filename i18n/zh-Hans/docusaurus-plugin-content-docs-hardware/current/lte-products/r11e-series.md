@@ -3,10 +3,11 @@ title: "R11e 系列"
 slug: /r11e-series
 source: https://manual.mikrotik.com/hardware/r11e-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "R11e 系列"
+translation_source: "llm"
 ---
 
 ![R11e-LTE-US modem, top view](/img/12c9810b3d1b4f4a.webp) ![R11e-LTE-US modem, top and bottom view](/img/87aa80d03beafd23.webp)
@@ -137,7 +138,7 @@ EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
 Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 2014/53/EU 的要求。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | E-GSM-900 | 900 MHz / 33dB |
+| 工作频率 / 最大输出功率 | E-GSM-900 | 900 MHz / 33dB |
 | --- | --- | --- |
 | DCS-1800 | 1800 MHz / 30dB | |
 | WCDMA Band I | 1922.4 MHz / 24dB ± 2.7 dB | |

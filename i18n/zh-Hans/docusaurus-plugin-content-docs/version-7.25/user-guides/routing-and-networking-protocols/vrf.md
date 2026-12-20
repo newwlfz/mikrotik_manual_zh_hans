@@ -6,10 +6,10 @@ tags:
   - 'vrf'
 source: https://manual.mikrotik.com/docs/7.25/user-guides/routing-and-networking-protocols/vrf
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:42:25.048Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ## 描述 {#description}
@@ -108,7 +108,7 @@ Columns: NAME, PORT, CERTIFICATE, VRF
 
 以下是支持的服务列表。
 
-| Service | Support | Comment |
+| 服务 | 支持 | 备注 |
 |---|---|---|
 | **[BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp)** | + | <code>/routing/bgp/template add name=bgp-template1 vrf=vrf1</code><br/><code>/routing/bgp/vpls add name=bgp-vpls1 site-id=10 vrf=vrf1</code><br/><code>/routing/bgp/vpn add label-allocation-policy=per-vrf vrf=vrf1</code> |
 | **[E-mail](/docs/system-information-and-utilities/e-mail)** | + | `/tool/e-mail set address=192.168.88.1 vrf=vrf1` |

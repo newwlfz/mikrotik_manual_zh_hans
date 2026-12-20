@@ -3,9 +3,10 @@ title: "hAP ac3 LTE6 kit"
 slug: /hap-ac3-lte6-kit
 source: https://manual.mikrotik.com/hardware/hap-ac3-lte6-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![hAP ac3 LTE6 kit](/img/83624341ad069f13.webp)
@@ -258,7 +259,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBD53GR-5HacD2HnD&R11e-LTE6
 
 ## WLAN / 2G / 3G / LTE
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | WLAN | 2400-2483.5 MHz / 20 dBm |
+| 工作频率 / 最大输出功率 | WLAN | 2400-2483.5 MHz / 20 dBm |
 | --- | --- | --- |
 | WLAN | 5150-5250 MHz / 23 dBm | |
 | WLAN | 5250-5350 MHz / 20 dBm | |

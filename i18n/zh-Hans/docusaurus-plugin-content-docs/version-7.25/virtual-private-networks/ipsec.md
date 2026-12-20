@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本节介绍 IPsec 示例与集成。可用于配置 IKEv2、预共享密钥和后量子密钥工作流，以及第三方 VPN 连接。
@@ -63,7 +63,7 @@ IKE 可选地提供完美前向保密（PFS），这是密钥交换的一种特�
 
 Diffie-Hellman（DH）密钥交换协议允许两个最初没有共享密钥的参与方安全地建立一个共享密钥。支持以下 Modular Exponential（MODP）和 ECP Diffie-Hellman（也称为“Oakley”）组：
 
-| Diffie-Hellman Group | Name | Reference |
+| Diffie-Hellman 组 | 名称 | 参考 |
 | :-- | :-- | :-- |
 | Group 1 | 768-bit MODP group | RFC 2409 |
 | Group 2 | 1024-bit MODP group | RFC 2409 |
@@ -989,7 +989,7 @@ Windows 10 与以下 Phase 1（profiles）和 Phase 2（proposals）提议集兼
 | SHA1 | AES-256-GCM | modp1024 |
 | SHA256 | AES-256-GCM | modp1024 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
 | Hash Algorithm | Encryption Algorithm | PFS Group |
 | SHA1 | AES-256-CBC | none |
@@ -1019,7 +1019,7 @@ macOS 兼容以下 Phase 1（profiles）和 Phase 2（proposals）提案集：
 | SHA1 | AES-128-CBC | modp1024 |
 | SHA1 | 3DES | modp1024 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
 | Hash Algorithm | Encryption Algorithm | PFS Group |
 | SHA256 | AES-256-CBC | none |
@@ -1047,7 +1047,7 @@ iOS 兼容以下 Phase 1（配置文件）和 Phase 2（提案）提案集：
 | SHA1 | AES-128-CBC | modp1024 |
 | SHA1 | 3DES | modp1024 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
 | Hash Algorithm | Encryption Algorithm | PFS Group |
 | SHA256 | AES-256-CBC | none |

@@ -3,9 +3,10 @@ title: "Chateau 5G ax"
 slug: /chateau-5g-ax
 source: https://manual.mikrotik.com/hardware/chateau-5g-ax
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![Chateau 5G ax](/img/3b205728dd9cd451.webp)
@@ -169,7 +170,7 @@ Nano SIM 卡的厚度不同，不建议配合适配器使用。
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 启动时按住此按钮，直至绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后会查找 CAPsMAN 服务器（共 10 秒）。
@@ -221,36 +222,36 @@ SMA 接头用于随附且已连接的 LTE 天线。
 
 ### CE Declaration of Conformity
 
-| BG | С настоящото Mikrotīkls SIA декларира, че този тип радиосъоръжение S53UG+M-5HaxD2HaxD-TC&RG502Q-EA е в съответствие с Директива 2014/53/ЕС. Цялостният текст на ЕС декларацията за съответствие може да се намери на следния интернет адрес: https://mikrotik.com/products |
+| BG | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
 | --- | --- |
-| CS | Tímto Mikrotīkls SIA prohlašuje, že typ rádiového zařízení S53UG+M-5HaxD2HaxD-TC&RG502Q-EA je v souladu se směrnicí 2014/53/EU. Úplné znění EU prohlášení o shodě je k dispozici na této internetové adrese: https://mikrotik.com/products |
-| DA | Hermed erklærer Mikrotīkls SIA, at radioudstyrstypen S53UG+M-5HaxD2HaxD-TC&RG502Q-EA er i overensstemmelse med direktiv 2014/53/EU. EU-overensstemmelseserklæringens fulde tekst kan findes på følgende internetadresse: https://mikrotik.com/products |
-| DE | Hiermit erklärt Mikrotīkls SIA, dass der Funkanlagentyp S53UG+M-5HaxD2HaxD-TC&RG502Q-EA der Richtlinie 2014/53/EU entspricht. Der vollständige Text der EU-Konformitätserklärung ist unter der folgenden Internetadresse verfügbar: https://mikrotik.com/products |
-| EL | Με την παρούσα ο/η Mikrotīkls SIA, δηλώνει ότι ο ραδιοεξοπλισμός S53UG+M-5HaxD2HaxD-TC&RG502Q-EA πληροί την οδηγία 2014/53/ΕΕ. Το πλήρες κείμενο της δήλωσης συμμόρφωσης ΕΕ διατίθεται στην ακόλουθη ιστοσελίδα στο διαδίκτυο: https://mikrotik.com/products |
-| EN | Hereby, Mikrotīkls SIA declares that the radio equipment type S53UG+M-5HaxD2HaxD-TC&RG502Q-EA is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products |
-| ES | Por la presente, Mikrotīkls SIA declara que el tipo de equipo radioeléctrico S53UG+M-5HaxD2HaxD-TC&RG502Q-EA es conforme con la Directiva 2014/53/UE. El texto completo de la declaración UE de conformidad está disponible en la dirección Internet siguiente: https://mikrotik.com/products |
-| ET | Käesolevaga deklareerib Mikrotīkls SIA, et käesolev raadioseadme tüüp S53UG+M-5HaxD2HaxD-TC&RG502Q-EA vastab direktiivi 2014/53/EL nõuetele. ELi vastavusdeklaratsiooni täielik tekst on kättesaadav järgmisel internetiaadressil: https://mikrotik.com/products |
-| FI | Mikrotīkls SIA vakuuttaa, että radiolaitetyyppi S53UG+M-5HaxD2HaxD-TC&RG502Q-EA on direktiivin 2014/53/EU mukainen. EU-vaatimustenmukaisuusvakuutuksen täysimittainen teksti on saatavilla seuraavassa internetosoitteessa: https://mikrotik.com/products |
-| FR | Le soussigné, Mikrotīkls SIA, déclare que l'équipement radioélectrique du type S53UG+M-5HaxD2HaxD-TC&RG502Q-EA est conforme à la directive 2014/53/UE. Le texte complet de la déclaration UE de conformité est disponible à l'adresse internet suivante: https://mikrotik.com/products |
-| HR | Mikrotīkls SIA ovime izjavljuje da je radijska oprema tipa S53UG+M-5HaxD2HaxD-TC&RG502Q-EA u skladu s Direktivom 2014/53/EU. Cjeloviti tekst EU izjave o sukladnosti dostupan je na sljedećoj internetskoj adresi: https://mikrotik.com/products |
-| HU | Mikrotīkls SIA igazolja, hogy a S53UG+M-5HaxD2HaxD-TC&RG502Q-EA típusú rádióberendezés megfelel a 2014/53/EU irányelvnek. Az EU-megfelelőségi nyilatkozat teljes szövege elérhető a következő internetes címen: https://mikrotik.com/products |
-| IT | Il fabbricante, Mikrotīkls SIA, dichiara che il tipo di apparecchiatura radio S53UG+M-5HaxD2HaxD-TC&RG502Q-EA è conforme alla direttiva 2014/53/UE. Il testo completo della dichiarazione di conformità UE è disponibile al seguente indirizzo Internet: https://mikrotik.com/products |
-| IS | Hér með lýsir Mikrotīkls SIA því yfir að S53UG+M-5HaxD2HaxD-TC&RG502Q-EA er í samræmi við grunnkröfur og aðrar kröfur, sem gerðar eru í tilskipun 2014/53/EU. Fullur texti ESB samræmisyfirlýsingar er að finna á eftirfarandi veffangi: https://mikrotik.com/products |
-| LT | Aš, Mikrotīkls SIA, patvirtinu, kad radijo įrenginių tipas S53UG+M-5HaxD2HaxD-TC&RG502Q-EA atitinka Direktyvą 2014/53/ES. Visas ES atitikties deklaracijos tekstas prieinamas šiuo interneto adresu: https://mikrotik.com/products |
-| LV | Ar šo Mikrotīkls SIA deklarē, ka radioiekārta S53UG+M-5HaxD2HaxD-TC&RG502Q-EA atbilst Direktīvai 2014/53/ES. Pilns ES atbilstības deklarācijas teksts ir pieejams šādā interneta vietnē: https://mikrotik.com/products |
-| MT | B'dan, Mikrotīkls SIA, niddikjara li dan it-tip ta' tagħmir tar-radju S53UG+M-5HaxD2HaxD-TC&RG502Q-EA huwa konformi mad-Direttiva 2014/53/UE. It-test kollu tad-dikjarazzjoni ta' konformità tal-UE huwa disponibbli f'dan l-indirizz tal-Internet li ġej: https://mikrotik.com/products |
-| NL | Hierbij verklaar ik, Mikrotīkls SIA, dat het type radioapparatuur S53UG+M-5HaxD2HaxD-TC&RG502Q-EA conform is met Richtlijn 2014/53/EU. De volledige tekst van de EU-conformiteitsverklaring kan worden geraadpleegd op het volgende internetadres: https://mikrotik.com/products |
-| NO | Mikrotīkls SIA erklærer herved at utstyret S53UG+M-5HaxD2HaxD-TC&RG502Q-EA er i samsvar med de grunnleggende krav og øvrige relevante krav i direktiv 2014/53/EU. Den fulle teksten til EU-samsvarserklæringen er tilgjengelig på følgende internettadresse: https://mikrotik.com/products |
-| PL | Mikrotīkls SIA niniejszym oświadcza, że typ urządzenia radiowego S53UG+M-5HaxD2HaxD-TC&RG502Q-EA jest zgodny z dyrektywą 2014/53/UE. Pełny tekst deklaracji zgodności UE jest dostępny pod następującym adresem internetowym: https://mikrotik.com/products |
-| PT | O(a) abaixo assinado(a) Mikrotīkls SIA declara que o presente tipo de equipamento de rádio S53UG+M-5HaxD2HaxD-TC&RG502Q-EA está em conformidade com a Diretiva 2014/53/UE. O texto integral da declaração de conformidade está disponível no seguinte endereço de Internet: https://mikrotik.com/products |
-| RO | Prin prezenta, Mikrotīkls SIA declară că tipul de echipamente radio S53UG+M-5HaxD2HaxD-TC&RG502Q-EA este în conformitate cu Directiva 2014/53/UE. Textul integral al declarației UE de conformitate este disponibil la următoarea adresă internet: https://mikrotik.com/products |
-| SK | Mikrotīkls SIA týmto vyhlasuje, že rádiové zariadenie typu S53UG+M-5HaxD2HaxD-TC&RG502Q-EA je v súlade so smernicou 2014/53/EÚ. Úplné EÚ vyhlásenie o zhode je k dispozícii na tejto internetovej adrese: https://mikrotik.com/products |
-| SL | Mikrotīkls SIA potrjuje, da je tip radijske opreme S53UG+M-5HaxD2HaxD-TC&RG502Q-EA skladen z Direktivo 2014/53/EU. Celotno besedilo izjave EU o skladnosti je na voljo na naslednjem spletnem naslovu: https://mikrotik.com/products |
-| SV | Härmed försäkrar Mikrotīkls SIA att denna typ av radioutrustning S53UG+M-5HaxD2HaxD-TC&RG502Q-EA överensstämmer med direktiv 2014/53/EU. Den fullständiga texten till EU-försäkran om överensstämmelse finns på följande webbadress: https://mikrotik.com/products |
+| CS | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| DA | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| DE | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| EL | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| EN | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| ES | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| ET | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| FI | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| FR | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| HR | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| HU | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| IT | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| IS | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| LT | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| LV | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| MT | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| NL | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| NO | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| PL | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| PT | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| RO | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| SK | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| SL | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| SV | 本声明由 Mikrotīkls SIA 特此作出：无线电设备类型 S53UG+M-5HaxD2HaxD-TC&RG502Q-EA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
 
 ## WLAN/WCDMA/LTE
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | WCDMA I | 1922.4 MHz / 23dBm ± 2.7 dB |
+| 工作频率 / 最大输出功率 | WCDMA I | 1922.4 MHz / 23dBm ± 2.7 dB |
 | --- | --- | --- |
 | WCDMA III | 1712.4 MHz / 23dBm ± 2.7 dB | |
 | WCDMA V | 826.4 MHz / 23dBm ± 2.7 dB | |
@@ -291,8 +292,8 @@ SMA 接头用于随附且已连接的 LTE 天线。
 
 ![Table of country codes with a book icon marked with an exclamation mark](/img/6250b391e18aff84.webp)
 
-| **(EN) Technical Specifications / (DE) Technische Spezifikationen / (FR) Spécifications techniques /(IT) Specifiche tecniche / (ES) Especificaciones técnicas / (RU) Технические характеристики:** | | | | |
+| **技术规格** | | | | |
 | --- | --- | --- | --- | --- |
 | (EN) Product Power Input Options(DE) Produkt Stromquellen Optionen(FR) Options d'entrée d'alimentation du produit(IT) Opzioni di ingresso alimentazione del prodotto(ES) Opciones de entrada de energía del producto(RU) Параметры входной мощности продукта | (EN) DC Adapter Output Specification(DE) Ausgangsspezifikationen des Gleichstromadapters(FR) Spécifications de sortie de l'adaptateur de courant continu(IT) Specifiche di uscita dell'adattatore di corrente continua(ES) Especificaciones de salida del adaptador de corriente continua(RU) Выходные характеристики адаптера постоянного тока | (EN) IP class of the enclosure(DE) IP-Klasse des Gehäuses(FR) Classe IP du boîtier(IT) Classe IP della custodia(ES) Clase de IP del recinto(RU) Класс защиты корпуса IP | (EN) Operating Temperature(DE)Betriebstemperatur (FR) température de fonctionnement (IT) temperatura di esercizio (ES) Temperatura de funcionamiento (RU) Рабочая Температура | |
 | Voltage, V | Current, A | | | |
-| DC Jack (12 - 28 V DC) | 24 | 1.5 | IP20 | ±0°..+70°C |
+| DC 插孔（12 - 28 V DC） | 24 | 1.5 | IP20 | ±0°..+70°C |

@@ -9,7 +9,7 @@ sidebar_label: "路由决策"
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 路由是在网络中为将数据包从一台主机移动到另一台主机而选择路径的过程。路径选择也称为路由决策，它依赖于路由信息表。该表包含路由条目，每个条目指定一个目的地以及用于到达该目的地的下一跳。当数据包从一个网段传递到另一个网段时，就发生一次*跳*。
@@ -128,7 +128,7 @@ Columns: DST-ADDRESS, GATEWAY, DISTANCE
 |:--|:--|:--|
 | L3       | srcIPv4, dstIPv4      | srcIPv6, dstIPv6, flow label, IP proto    |
 | L4       | srcIPv4, dstIPv4, srcPort, dstPort, IP proto | srcIPv6, dstIPv6, srcPort, dstPort, IP Proto |
-| L3-Inner | <ul><li>srcIPv4, dstIPv4 (if inner IPv4)</li><li>srcIPv6, dstIPv6, flow label, IP proto (if inner IPv6)</li><li>Same as L3 if inner is not present.</li></ul> | <ul><li>srcIPv4, dstIPv4 (if inner IPv4)</li><li>srcIPv6, dstIPv6, flow label, IP proto (if inner IPv6)</li><li>Same as L3 if inner is not present.</li></ul> |
+| L3-Inner | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, flow label, IP proto（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, flow label, IP proto（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> |
 
 当 ECMP 通过 [L3 hardware offloading](/docs/bridging-and-switching/l3-hardware-offloading) 卸载到硬件时，交换芯片使用自身的哈希掩码，其中包含用于 TCP/UDP 的 L4 端口；对于由硬件转发的 ECMP，配置的哈希策略会被忽略。[FastPath](/docs/firewall-and-quality-of-service/packet-flow-in-routeros#fast-path) 按目标地址缓存路由，因此 **Layer4** 和 **inner Layer3** 策略不会为 FastPath 缓存的流量提供按流分发。
 

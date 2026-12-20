@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "蓝牙"
 ---
 
@@ -33,12 +33,12 @@ PDU Header 包含有关 PDU 类型的信息。根据类型的不同，载荷字�
 
 1 个八位组 = 1 个字节 = 8 位
 
-| Name | Length |
+| 名称 | 长度 |
 | :-- | :-- |
 | Preamble | 1 octet |
-| Access-Address | 4 octets |
-| PDU | <ul><li>PDU Header = 2 octets</li><li>PDU Payload = AdvA (6 octets)+AdvData (0...31 octets)</li></ul> |
-| CRC | 3 octets |
+| Access-Address | 4 个八位组 |
+| PDU | <ul><li>PDU Header = 2 个八位组</li><li>PDU Payload = AdvA（6 个八位组）+AdvData（0...31 个八位组）</li></ul> |
+| CRC | 3 个八位组 |
 
 PDU 类型有多种：
 

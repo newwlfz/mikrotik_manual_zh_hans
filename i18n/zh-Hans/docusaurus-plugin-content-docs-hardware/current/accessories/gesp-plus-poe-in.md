@@ -3,9 +3,10 @@ title: "GESP+POE-IN"
 slug: /gesp-plus-poe-in
 source: https://manual.mikrotik.com/hardware/gesp-plus-poe-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/gesp-plus-poe-in-552292d2b9489499c4811d3a9064786e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -62,10 +63,10 @@ GESP+PoE 是一款带浪涌保护的无源 PoE 注入器。将其与 GESP 设备
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | GESP+POE-IN |
 | **Function** | Passive PoE injector with surge protection |
-| **PoE support** | Passive PoE |
+| **PoE 支持** | 被动式 PoE |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/gesp_poe_in

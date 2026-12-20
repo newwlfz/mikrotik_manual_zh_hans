@@ -10,7 +10,7 @@ tags:
   - 'native'
 source: https://manual.mikrotik.com/docs/management-tools/winbox
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -138,7 +138,7 @@ Login 部分用于输入设备凭据并连接到设备。其元素包括：
 
 **Login 部分元素：**
 
-| Element | Description |
+| 元素 | 说明 |
 | :-- | :-- |
 | ![Connect to](/img/ba6119c88366e59f.webp) | **Connect to** - Address field. Supported address formats are: MAC, IPv4, [IPv6], domain name. (IPv6 should specifically be used in square brackets) You can also enter a custom port after the IP address, separated by a colon (e.g., `192.168.88.1:9999`). The port can be changed in the RouterOS [Services](/docs/system-information-and-utilities/services) menu.|
 | ![Login](/img/48b728812eb60cb5.webp) | **Login** - Username field. |
@@ -215,7 +215,7 @@ WinBox 提供 **Set file password** 操作，可对当前 `.cdb` 文件中所有
 
 **工具栏部分元素：**
 
-| Element | Description |
+| 元素 | 说明 |
 | :-- | :-- |
 | ![Workspace](/img/82d638632d765377.webp) | **Workspace** - Workspace selection dropdown menu. (see Workspaces section) |
 | ![Opened windows list](/img/c5590c05291411a9.webp) | **Opened windows list** - list of all currently opened internal WinBox windows. This list allows to easily select the necessary window or close the unnecessary ones.  **Sub-menu:**  ![Opened windows list with the open windows](/img/31a6ee2e3745027e.webp) |
@@ -294,7 +294,7 @@ WinBox 支持叠加多个筛选器。选择 **[+]** 添加另一个筛选器，�
 
 **杂项元素：**
 
-| Element | Description |
+| 元素 | 说明 |
 | :-- | :-- |
 | ![Create new session](/img/656345c7a9ef49c4.webp) | **Create new session** - Located on the top right. This button opens new WinBox window. |
 | ![Settings/App information](/img/07c12793af5f66be.webp) | <strong>Settings/App information</strong> - Located on the top right. Opens dropdown menu with the following elements: <br/> - <strong>Settings</strong> - GUI Settings menu <br/> - <strong>Shortcuts</strong> - information about available shortcut combinations <br/> - <strong>About</strong> - application information such as version, useful links, licenses information <br/> - <strong>Quit</strong> - close WinBox application |
@@ -309,7 +309,7 @@ WinBox v4 提供高级 GUI 自定义菜单，可更改 WinBox 显示信息的多
 
 **GUI 设置元素：**
 
-| Element | Description |
+| 元素 | 说明 |
 | :-- | :-- |
 | ![Hide password](/img/0071d3c081c5a292.webp) | **Hide password** - replaces contents of RouterOS sensitive fields with asterisks. ([list of sensitive parameters](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)) |
 | ![Comment Type](/img/06422c69914305bc.webp) | **Comment Type** - selects whether comments are displayed as a header for the entry or as a separate column. |

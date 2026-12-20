@@ -3,9 +3,10 @@ title: "LHG 60G"
 slug: /lhg-60g
 source: https://manual.mikrotik.com/hardware/lhg-60g
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/lhg-60g-d834c6f77e358b33f6d3fd47663765b4.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -207,7 +208,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBLHGG-60ad 符合指令 20
 
 ### WiGig
 
-| Operational channels / Maximum output power Betriebskanäle / maximale Ausgangsleistung Canaux opérationnels / puissance de sortie maximale Canali operativi / massima potenza di uscita Canales operacionales / potencia de salida máxima Операционные каналы / максимальная выходная мощность | 58.32 GHz / &lt;40 dBm |
+| 工作信道 / 最大输出功率 | 58.32 GHz / &lt;40 dBm |
 | --- | --- |
 | 60.48 GHz / &lt;40 dBm | |
 | 62.64 GHz / &lt;40 dBm | |

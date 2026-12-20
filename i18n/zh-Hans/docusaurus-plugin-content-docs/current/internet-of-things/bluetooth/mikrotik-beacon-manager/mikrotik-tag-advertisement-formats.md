@@ -7,7 +7,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "MikroTik Tag 通告格式"
 ---
 
@@ -43,12 +43,12 @@ MikroTik 标签支持传统的非连接、非扫描、非定向广播（`ADV_NOC
 
 1 个八位组 = 1 个字节 = 8 位
 
-| Property | Description |
+| 属性 | 说明 |
 | --- | --- |
-| Preamble | 1 octet |
-| Access-Address | 4 octets |
-| PDU | <ul><li>PDU Header = 2 octets </li><li>PDU Payload = AdvA (6 octets)+AdvData (0...31 octets)</li></ul> |
-| CRS | 3 octets |
+| Preamble | 1 个八位组 |
+| Access-Address | 4 个八位组 |
+| PDU | <ul><li>PDU Header = 2 个八位组 </li><li>PDU Payload = AdvA（6 个八位组）+AdvData（0...31 个八位组）</li></ul> |
+| CRS | 3 个八位组 |
 
 ## MikroTik 数据包结构 {#mikrotik-packet-structure}
 

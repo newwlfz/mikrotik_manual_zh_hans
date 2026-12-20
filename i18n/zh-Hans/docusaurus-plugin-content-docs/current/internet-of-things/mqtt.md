@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本节介绍 MQTT 集成示例。可借助这些示例将 RouterOS 的 MQTT 发布和订阅工作流连接到 Kaa IoT、ThingsBoard 等物联网平台。
@@ -199,9 +199,9 @@ Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
 从 **v7.12beta9** 开始，此菜单允许你为订阅添加“**on-message**”设置。
 :::
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **on-message** (*string*; Default: ) | Configure a [script](/docs/developer-guides/scripting) that will be automatically initiated/run whenever a new message is received in the subscribed topic. |
+| **on-message**（*string*；默认值：） | 配置一个[脚本](/docs/developer-guides/scripting)，当订阅的主题中收到新消息时，该脚本将自动启动/运行。 |
 
 要检查已订阅的主题，请执行以下命令：
 

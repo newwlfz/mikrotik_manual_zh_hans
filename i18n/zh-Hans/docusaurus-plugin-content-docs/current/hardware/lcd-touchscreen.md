@@ -9,7 +9,7 @@ tags:
   - 'configuration'
 source: https://manual.mikrotik.com/docs/hardware/lcd-touchscreen
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:46:58.961Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -83,9 +83,9 @@ Interfaces 子菜单用于配置各个接口的统计信息在 Stat Slideshow �
 
 页面是一种最多可包含 12 个接口条形图的屏幕。通过该子菜单可配置页面中显示哪些接口。“所有接口图表屏幕”最多可添加 5 个页面，每页最多 12 个接口。要将接口添加到页面，必须先在 `/lcd/interface` 子菜单下添加该接口。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **interfaces** (interface names; Default:) | Interfaces that are shown on the screen. Must have at least 1 interface. |
+| **interfaces**（接口名称；默认值：） | 屏幕上显示的接口。至少需要 1 个接口。 |
 
 ## LCD 信息屏 {#lcd-informative-screens}
 
@@ -106,7 +106,7 @@ Screens 菜单用于配置信息幻灯片中每张幻灯片的显示时长。
 
 PIN 码用于保护 LCD 屏幕上的敏感菜单。当禁用只读模式并尝试添加 IP 地址、重置或重启路由器时，系统会要求输入 PIN。默认 PIN 为 **1234**。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | <strong>pin-number</strong> (<em>number</em>; Default: <strong>1234</strong>) | PIN protection code |
 | <strong>hide-pin-number</strong> (*yes | no*; Default: <strong>no</strong>) |

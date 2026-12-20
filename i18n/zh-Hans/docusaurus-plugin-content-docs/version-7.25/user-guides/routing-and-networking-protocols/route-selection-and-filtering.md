@@ -11,7 +11,7 @@ sidebar_label: "路由选择与过滤"
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## 路由过滤 {#route-filtering}
@@ -170,7 +170,7 @@ if ( ospf-dn ) { reject }
 
 ##### 匹配运算符 {#matcher-operators}
 
-| Operator | Description | Example |
+| 运算符 | 说明 | 示例 |
 | :-- | :-- | :-- |
 | `&&` | Logical AND operator | `if (dst in 192.168.0.0/16 && dst-len in 16-32) {reject;}` |
 | `\|\|` | Logical OR operator | `if (dst in 192.168.0.0/16 \|\| dst-len in 16-32) {reject;}` |

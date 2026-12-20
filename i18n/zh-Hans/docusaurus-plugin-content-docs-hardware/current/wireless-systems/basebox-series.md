@@ -3,9 +3,10 @@ title: "BaseBox-series"
 slug: /basebox-series
 source: https://manual.mikrotik.com/hardware/basebox-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![BaseBox-series](/img/715fc30cd77673f2.jpg)
@@ -65,7 +66,7 @@ BaseBox 2 model - 2.4 GHz, 802.11b/g/n.
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -98,7 +99,7 @@ FCC 警告：未经合规责任方明确批准的任何更改或修改，均可�
 **重要：射频辐射暴露。**
 本设备符合 FCC 针对非受控环境规定的射频辐射暴露限值。安装和操作本设备时，辐射器与身体任何部位之间应保持最小距离，详见下表。
 
-| **Model** | **FCC ID** | **RF Exposure minimum safety distance** |
+| **型号** | **FCC ID** | **射频暴露最小安全距离** |
 | --- | --- | --- |
 | BaseBox 2 | TV7RB912G-2HPND | 142 cm |
 | BaseBox 5 | TV7RB912G-5HPNDM | 375 cm |
@@ -125,7 +126,7 @@ CAN ICES-3 (A)/NMB-3(A)
 本设备符合 IC 针对非受控环境规定的辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间应保持最小距离，请参见下表。
 Cet équipement est conforme aux limites d'exposition au rayonnement IC définies pour un environnement non contrôlé. Cet équipement doit être installé et utilisé avec une distance minimale entre le radiateur et toute partie de votre corps, voir le tableau ci-dessous.
 
-| **Model** | **IC** | **RF Exposure minimum safety distance** |
+| **型号** | **IC** | **射频暴露最小安全距离** |
 | --- | --- | --- |
 | BaseBox 2 | 7442A-912G2HPND | 142 cm |
 | BaseBox 5 | 7442A-912G5HPNDM | 378 cm |

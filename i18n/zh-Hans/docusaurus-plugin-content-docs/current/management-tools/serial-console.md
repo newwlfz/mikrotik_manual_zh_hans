@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:45:14.631Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "串行控制台"
 ---
 
@@ -96,7 +96,7 @@ Serial Console 功能用于配置直接访问型配置设施（显示器/键盘�
 
 以下汇总表可帮助您为应用选择合适的线缆。
 
-|  | No handshake | Loopback  handshake | Partial handshake | Full handshake |
+|  | 无握手 | 回环握手 | 部分握手 | 完全握手 |
 | :-- | :-- | :-- | :-- | :-- |
 | RouterBoards with limited port functionality | Y | Y | N\* | N |
 | RouterBoards  with full functionality | Y | Y | Y | N |
@@ -122,7 +122,7 @@ Serial Console 功能用于配置直接访问型配置设施（显示器/键盘�
 
 ![Wiring from an RJ45 serial port to a DB-9 connector: RTS-CTS, DTR-DSR, TXD-RXD, GND, RXD-TXD, DSR-DTR, CTS-RTS](/img/3f6e76a55153f3e0.webp)
 
-| Signal | Console Port (DTE) RJ-45 | RJ-45 Rolled Cable RJ-45 Pin | Adapter DB-9 Pin | Adapter DB-25 Pin | Signal |
+| 信号 | 控制台端口 (DTE) RJ-45 | RJ-45 反转线 RJ-45 引脚 | 适配器 DB-9 引脚 | 适配器 DB-25 引脚 | 信号 |
 | :-- | --: | --: | --: | --: | :-- |
 | RTS | 1 | 8 | 8 | 5 | CTS |
 | DTR | 2 | 7 | 6 | 6 | DSR |

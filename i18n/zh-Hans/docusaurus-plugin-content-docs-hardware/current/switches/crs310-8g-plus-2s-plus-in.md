@@ -3,9 +3,10 @@ title: "CRS310-8G+2S+IN"
 slug: /crs310-8g-plus-2s-plus-in
 source: https://manual.mikrotik.com/hardware/crs310-8g-plus-2s-plus-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS310-8G+2S+IN](/img/610602c12baf973a.jpg)
@@ -59,16 +60,16 @@ translation_model: "deepseek-v4.1-flash"
 
 ## 规格 {#specifications}
 
-| Parameter | Specification |
+| 参数 | 规格 |
 | --- | --- |
 | **Product Code** | CRS310-8G+2S+IN |
-| **CPU** | 98DX226S, 800 MHz |
+| **CPU** | 98DX226S，800 MHz |
 | **CPU Architecture** | ARM 32bit |
 | **CPU Core Count** | 2 |
 | **Switch Chip Model** | 98DX226S |
 | **RAM** | 256 MB DDR3 |
 | **Storage** | 32 MB Flash |
-| **2.5G Ethernet (RJ45)** | 8 |
+| **2.5G 以太网（RJ45）** | 8 |
 | **10G SFP+** | 2 |
 | **Operating System** | RouterOS v7 (License Level 5) |
 | **Operating Temperature** | -40°C to +60°C |
@@ -85,7 +86,7 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 要重置配置，请断开设备电源，按住 Reset 按钮，重新接通电源，并在 PWR LED 开始闪烁时松开按钮。
 - 要加载备份引导程序，请在接通电源前按住 Reset 按钮，3 秒后松开。

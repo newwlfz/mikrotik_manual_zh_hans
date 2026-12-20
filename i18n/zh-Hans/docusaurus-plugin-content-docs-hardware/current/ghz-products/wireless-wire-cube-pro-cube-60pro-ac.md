@@ -3,10 +3,11 @@ title: "Wireless Wire Cube Pro、Cube 60Pro ac"
 slug: /wireless-wire-cube-pro-cube-60pro-ac
 source: https://manual.mikrotik.com/hardware/wireless-wire-cube-pro-cube-60pro-ac
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "Wireless Wire Cube Pro、Cube 60Pro ac"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/wireless-wire-cube-pro-cube-60pro-ac-889a62896c29b26e4aedf29c520d0dd4.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -179,32 +180,32 @@ Cet équipement est conforme aux limites d'exposition aux rayonnements IC établ
 
 ### CE Declaration of Conformity
 
-| *BG* | С настоящото Mikrotīkls SIA декларира, че този тип радиосъоръжение CubeG-5ac60ay, CubeG-5ac60ay-SA е в съответствие с Директива 2014/53/ЕС. Цялостният текст на ЕС декларацията за съответствие може да се намери на следния интернет адрес: https://mikrotik.com/products |
+| *BG* | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
 | --- | --- |
-| CS | Tímto Mikrotīkls SIA prohlašuje, že typ rádiového zařízení CubeG-5ac60ay, CubeG-5ac60ay-SA je v souladu se směrnicí 2014/53/EU. Úplné znění EU prohlášení o shodě je k dispozici na této internetové adrese: https://mikrotik.com/products |
-| DA | Hermed erklærer Mikrotīkls SIA , at radioudstyrstypen CubeG-5ac60ay, CubeG-5ac60ay-SA er i overensstemmelse med direktiv 2014/53/EU. EU-overensstemmelseserklæringens fulde tekst kan findes på følgende internetadresse: https://mikrotik.com/products |
-| DE | Hiermit erklärt Mikrotīkls SIA , dass der Funkanlagentyp CubeG-5ac60ay, CubeG-5ac60ay-SA der Richtlinie 2014/53/EU entspricht. Der vollständige Text der EU-Konformitätserklärung ist unter der folgenden Internetadresse verfügbar: https://mikrotik.com/products |
-| EL | Με την παρούσα ο/η Mikrotīkls SIA , δηλώνει ότι ο ραδιοεξοπλισμός CubeG-5ac60ay, CubeG-5ac60ay-SA πληροί την οδηγία 2014/53/ΕΕ. Το πλήρες κείμενο της δήλωσης συμμόρφωσης ΕΕ διατίθεται στην ακόλουθη ιστοσελίδα στο διαδίκτυο: https://mikrotik.com/products |
-| EN | Hereby, Mikrotīkls SIA declares that the radio equipment type CubeG-5ac60ay, CubeG-5ac60ay-SA is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products |
-| ES | Por la presente, Mikrotīkls SIA declara que el tipo de equipo radioeléctrico CubeG-5ac60ay, CubeG-5ac60ay-SA es conforme con la Directiva 2014/53/UE. El texto completo de la declaración UE de conformidad está disponible en la dirección Internet siguiente: https://mikrotik.com/products |
-| ET | Käesolevaga deklareerib Mikrotīkls SIA , et käesolev raadioseadme tüüp CubeG-5ac60ay, CubeG-5ac60ay-SA vastab direktiivi 2014/53/EL nõuetele. ELi vastavusdeklaratsiooni täielik tekst on kättesaadav järgmisel internetiaadressil: https://mikrotik.com/products |
-| FI | Mikrotīkls SIA vakuuttaa, että radiolaitetyyppi CubeG-5ac60ay, CubeG-5ac60ay-SA on direktiivin 2014/53/EU mukainen. EU-vaatimustenmukaisuusvakuutuksen täysimittainen teksti on saatavilla seuraavassa internetosoitteessa: https://mikrotik.com/products |
-| FR | Le soussigné, Mikrotīkls SIA , déclare que l'équipement radioélectrique du type CubeG-5ac60ay, CubeG-5ac60ay-SA est conforme à la directive 2014/53/UE. Le texte complet de la déclaration UE de conformité est disponible à l'adresse internet suivante: https://mikrotik.com/products |
-| HR | Mikrotīkls SIA ovime izjavljuje da je radijska oprema tipa CubeG-5ac60ay, CubeG-5ac60ay-SA u skladu s Direktivom 2014/53/EU. Cjeloviti tekst EU izjave o sukladnosti dostupan je na sljedećoj internetskoj adresi: https://mikrotik.com/products |
-| HU | Mikrotīkls SIA igazolja, hogy a CubeG-5ac60ay, CubeG-5ac60ay-SA típusú rádióberendezés megfelel a 2014/53/EU irányelvnek. Az EU-megfelelőségi nyilatkozat teljes szövege elérhető a következő internetes címen: https://mikrotik.com/products |
-| IT | Il fabbricante, Mikrotīkls SIA , dichiara che il tipo di apparecchiatura radio CubeG-5ac60ay, CubeG-5ac60ay-SA è conforme alla direttiva 2014/53/UE. Il testo completo della dichiarazione di conformità UE è disponibile al seguente indirizzo Internet: https://mikrotik.com/products |
-| IS | Hér með lýsir Mikrotīkls SIA því yfir að CubeG-5ac60ay, CubeG-5ac60ay-SA er í samræmi við grunnkröfur og aðrar kröfur, sem gerðar eru í tilskipun 2014/53/EU. Fullur texti ESB samræmisyfirlýsingar er að finna á eftirfarandi veffangi: https://mikrotik.com/products |
-| LT | Aš, Mikrotīkls SIA , patvirtinu, kad radijo įrenginių tipas CubeG-5ac60ay, CubeG-5ac60ay-SA atitinka Direktyvą 2014/53/ES. Visas ES atitikties deklaracijos tekstas prieinamas šiuo interneto adresu: https://mikrotik.com/products |
-| LV | Ar šo Mikrotīkls SIA deklarē, ka radioiekārta CubeG-5ac60ay, CubeG-5ac60ay-SA atbilst Direktīvai 2014/53/ES. Pilns ES atbilstības deklarācijas teksts ir pieejams šādā interneta vietnē: https://mikrotik.com/products |
-| MT | B'dan, Mikrotīkls SIA , niddikjara li dan it-tip ta' tagħmir tar-radju CubeG-5ac60ay, CubeG-5ac60ay-SA huwa konformi mad-Direttiva 2014/53/UE. It-test kollu tad-dikjarazzjoni ta' konformità tal-UE huwa disponibbli f'dan l-indirizz tal-Internet li ġej: https://mikrotik.com/products |
-| NL | Hierbij verklaar ik, Mikrotīkls SIA , dat het type radioapparatuur CubeG-5ac60ay, CubeG-5ac60ay-SA conform is met Richtlijn 2014/53/EU. De volledige tekst van de EU-conformiteitsverklaring kan worden geraadpleegd op het volgende internetadres: https://mikrotik.com/products |
-| NO | Mikrotīkls SIA erklærer herved at utstyret CubeG-5ac60ay, CubeG-5ac60ay-SA er i samsvar med de grunnleggende krav og øvrige relevante krav i direktiv 2014/53/EU. Den fulle teksten til EU-samsvarserklæringen er tilgjengelig på følgende internettadresse: https://mikrotik.com/products |
-| PL | Mikrotīkls SIA niniejszym oświadcza, że typ urządzenia radiowego CubeG-5ac60ay, CubeG-5ac60ay-SA jest zgodny z dyrektywą 2014/53/UE. Pełny tekst deklaracji zgodności UE jest dostępny pod następującym adresem internetowym: https://mikrotik.com/products |
-| PT | O(a) abaixo assinado(a) Mikrotīkls SIA declara que o presente tipo de equipamento de rádio CubeG-5ac60ay, CubeG-5ac60ay-SA está em conformidade com a Diretiva 2014/53/UE. O texto integral da declaração de conformidade está disponível no seguinte endereço de Internet: https://mikrotik.com/products |
-| RO | Prin prezenta, Mikrotīkls SIA declară că tipul de echipamente radio CubeG-5ac60ay, CubeG-5ac60ay-SA este în conformitate cu Directiva 2014/53/UE. Textul integral al declarației UE de conformitate este disponibil la următoarea adresă internet: https://mikrotik.com/products |
-| SK | Mikrotīkls SIA týmto vyhlasuje, že rádiové zariadenie typu CubeG-5ac60ay, CubeG-5ac60ay-SA je v súlade so smernicou 2014/53/EÚ. Úplné EÚ vyhlásenie o zhode je k dispozícii na tejto internetovej adrese: https://mikrotik.com/products |
-| SL | Mikrotīkls SIA potrjuje, da je tip radijske opreme CubeG-5ac60ay, CubeG-5ac60ay-SA skladen z Direktivo 2014/53/EU. Celotno besedilo izjave EU o skladnosti je na voljo na naslednjem spletnem naslovu: https://mikrotik.com/products |
-| SV | Härmed försäkrar Mikrotīkls SIA att denna typ av radioutrustning CubeG-5ac60ay, CubeG-5ac60ay-SA överensstämmer med direktiv 2014/53/EU. Den fullständiga texten till EU-försäkran om överensstämmelse finns på följande webbadress: https://mikrotik.com/products |
+| CS | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| DA | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| DE | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| EL | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| EN | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| ES | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| ET | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| FI | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| FR | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| HR | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| HU | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| IT | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| IS | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| LT | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| LV | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| MT | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| NL | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| NO | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| PL | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| PT | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| RO | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| SK | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| SL | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
+| SV | Mikrotīkls SIA 特此声明，无线电设备类型 CubeG-5ac60ay、CubeG-5ac60ay-SA 符合 2014/53/EU 指令。欧盟符合性声明的全文可在以下互联网地址获取：https://mikrotik.com/products |
 
 本设备符合 ETSI 法规规定的最大发射功率限值。频率为 5470-5725MHz，最大发射功率低于 27dBm。在欧盟，频率和最大发射功率如下所示：57 - 66 GHz：34.02 dBm。60 GHz 频段的工作模式：58.32 GHz、60.48 GHz、62.64 GHz。本设备已通过认证，可在户外用于点对多点应用。在以下国家/地区，本设备不能用于固定点对点应用：
 
@@ -212,7 +213,7 @@ Cet équipement est conforme aux limites d'exposition aux rayonnements IC établ
 
 ### WiGig
 
-| Operational channels / Maximum output power Betriebskanäle / maximale Ausgangsleistung Canaux opérationnels / puissance de sortie maximale Canali operativi / massima potenza di uscita Canales operacionales / potencia de salida máxima Операционные каналы / максимальная выходная мощность | 58.32 GHz / &lt;40 dBm |
+| 工作信道 / 最大输出功率 | 58.32 GHz / &lt;40 dBm |
 | --- | --- |
 | 60.48 GHz / &lt;40 dBm | |
 | 62.64 GHz / &lt;40 dBm | |
@@ -222,8 +223,8 @@ Cet équipement est conforme aux limites d'exposition aux rayonnements IC établ
 | Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | 5470-5725 MHz / 27 dBm |
 | --- | --- |
 
-| **(EN) Technical Specifications / (DE) Technische Spezifikationen / (FR) Spécifications techniques / (IT) Specifiche tecniche / (ES) Especificaciones técnicas / (RU) Технические характеристики:** | | | | |
+| **技术规格** | | | | |
 | --- | --- | --- | --- | --- |
 | (EN) Product Power Input Options (DE) Produkt Stromquellen Optionen (FR) Options d'entrée d'alimentation du produit (IT) Opzioni di ingresso alimentazione del prodotto (ES) Opciones de entrada de energía del producto (RU) Варианты входной мощности продукта | (EN) DC Adapter Output Specification (DE) Ausgangsspezifikationen des Gleichstromadapters (FR) Spécifications de sortie de l'adaptateur de courant continu (IT) Specifiche di uscita dell'adattatore di corrente continua (ES) Especificaciones de salida del adaptador de corriente continua (RU) Выходные характеристики адаптера постоянного тока | (EN) IP class of the enclosure (DE) IP-Klasse des Gehäuses (FR) Classe IP du boîtier (IT) Classe IP della custodia (ES) Clase de IP del recinto (RU) Класс защиты корпуса IP | (EN) Operating Temperature (DE)Betriebstemperatur (FR) température de fonctionnement (IT) temperatura di esercizio (ES) Temperatura de funcionamiento (RU) Рабочая Температура | |
 | Voltage, V | Current, A | | | |
-| PoE In Ethernet Port (18 - 48 V DC) | 24 | 0.8 | IP54 | -33°..+70°C |
+| PoE 输入以太网端口（18 - 48 V DC） | 24 | 0.8 | IP54 | -33°..+70°C |

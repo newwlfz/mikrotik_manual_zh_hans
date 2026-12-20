@@ -3,9 +3,10 @@ title: "CRS304-4XG-IN"
 slug: /crs304-4xg-in
 source: https://manual.mikrotik.com/hardware/crs304-4xg-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS304-4XG-IN](/img/def6acc060d0060a.jpg)
@@ -87,24 +88,24 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 说明 |
 | --- | --- |
 | **Product Code** | CRS304-4XG-IN |
 | **Architecture** | ARM 64-bit |
-| **CPU** | 98DX2528, 2 core, 1200 MHz |
+| **CPU** | 98DX2528，2 核，1200 MHz |
 | **Switch chip model** | 98DX2528 |
 | **RAM** | 512 MB |
 | **Storage** | 32 MB, Flash |
 | **Ethernet ports** | 4 × 1G/2.5G/5G/10G Ethernet |
 | **Management port** | 1 × 10/100/1000 Ethernet |
-| **PoE-in** | 802.3af/at, 36-57 V |
-| **DC jack input voltage** | 12-57 V |
+| **PoE-in** | 802.3af/at，36-57 V |
+| **DC 插孔输入电压** | 12-57 V |
 | **2-pin terminal input voltage** | 12-57 V |
 | **Max power consumption** | 21 W |
 | **Max power consumption without attachments** | 15 W |
 | **Operating temperature** | -40 °C to +70 °C |
 | **Certification** | CE, EAC, ROHS |
-| **IP rating** | IP20 |
+| **IP 等级** | IP20 |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/crs304_4xg_in
 

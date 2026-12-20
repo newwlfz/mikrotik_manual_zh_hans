@@ -9,7 +9,7 @@ tags:
   - 'temperature'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/health
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -129,13 +129,13 @@ Columns: NAME, VALUE, TYPE
 
 如果设备具有 PoE-out，则风扇 RPM 将按下表变化：
 
-| PoE-out load | RPM % of max fan speed |
+| PoE-out 负载 | 最大风扇转速的 RPM 百分比 |
 | :-- | :-- |
-| 0%..24% | Fan speed 0% |
-| 25%..46% | Fan speed 25% |
-| 47%..70% | Fan speed 50% |
-| 71%..92% | Fan speed 75% |
-| 93%.. | Fan speed 100% |
+| 0%..24% | 风扇转速 0% |
+| 25%..46% | 风扇转速 25% |
+| 47%..70% | 风扇转速 50% |
+| 71%..92% | 风扇转速 75% |
+| 93%.. | 风扇转速 100% |
 
 对于配备 **PWM** 风扇的设备，转速将在 9..88% 范围内线性升高或降低（低于 100 W 时风扇 RPM 为 0）。
 

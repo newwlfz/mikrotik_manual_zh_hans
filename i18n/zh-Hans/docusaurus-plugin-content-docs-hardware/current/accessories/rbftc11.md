@@ -3,9 +3,10 @@ title: "RBFTC11"
 slug: /rbftc11
 source: https://manual.mikrotik.com/hardware/rbftc11
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/rbftc11-ad396a5d1d70477c9ab34c45be74f70b.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -141,20 +142,20 @@ RBFTC11 是一款简洁的光纤转铜缆转换器，采用带锁定螺钉的户
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RBFTC11 |
 | **Switch chip model** | QCA8334-AL3C |
 | **Input voltage** | 12-57 V |
 | **PoE-in** | 802.3af/at |
 | **Storage** | 1 KB, Flash |
-| **10/100/1000 Ethernet ports** | 1 |
-| **SFP ports** | 1 (Gigabit only) |
+| **10/100/1000 以太网端口** | 1 |
+| **SFP 端口** | 1（仅支持千兆） |
 | **Max power consumption** | 3 W |
 | **Cooling type** | Passive |
-| **MTBF** | Approximately 100,000 hours at 25 °C |
+| **MTBF** | 在 25 °C 下约 100,000 小时 |
 | **Certification** | CE, EAC, ROHS |
-| **IP rating** | IP54 |
+| **IP 等级** | IP54 |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/RBFTC11
 

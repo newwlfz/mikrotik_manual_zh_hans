@@ -3,9 +3,10 @@ title: "cAP ac"
 slug: /cap-ac
 source: https://manual.mikrotik.com/hardware/cap-ac
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/cap-ac-5c8ab05b83b9319bdba5552d9bb84c1e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -103,7 +104,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -141,22 +142,22 @@ reset 按钮有三种功能：
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RBcAPGi-5acD2nD |
 | **Architecture** | ARM 32bit |
-| **CPU** | IPQ-4018, 4 cores, 488-896 (auto) MHz |
+| **CPU** | IPQ-4018，4 核，488-896（自动）MHz |
 | **Switch chip model** | IPQ-4018 |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 128 MB |
 | **Storage** | 16 MB FLASH |
-| **MTBF** | Approximately 100'000 hours at 25 °C |
-| **Wi-Fi speed** | AC1200 |
+| **MTBF** | 约 100'000 小时（25 °C） |
+| **Wi-Fi 速度** | AC1200 |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 2x2, 2 dBi, Wi-Fi 4, 300 Mbit/s |
 | **Wireless 5 GHz** | 802.11a/n/ac, 2x2, 2.5 dBi, Wi-Fi 5, 867 Mbit/s |
 | **Ethernet** | 2 × 1G |
-| **DC inputs** | 1 (PoE-IN) |
-| **PoE in** | 802.3af/at |
+| **DC 输入** | 1（PoE-IN） |
+| **PoE 输入** | 802.3af/at |
 | **PoE in voltage** | 17-57 V |
 | **PoE-out ports** | Ether2 |
 | **PoE-out** | Passive PoE up to 57 V |
@@ -166,7 +167,7 @@ reset 按钮有三种功能：
 | **Cooling type** | Passive |
 | **Dimensions** | Round case: ⌀ 136 mm, height: 30 mm; Square case: 145 mm x 145 mm x 30 mm |
 | **Operating temperature** | -40 °C to +50 °C |
-| **IP rating** | IP20 |
+| **IP 防护等级** | IP20 |
 | **Mode button** | Yes |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 

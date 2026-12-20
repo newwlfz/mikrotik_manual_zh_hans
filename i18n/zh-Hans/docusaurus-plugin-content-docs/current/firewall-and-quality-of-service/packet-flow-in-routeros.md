@@ -8,7 +8,7 @@ tags:
   - 'packet-flow'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -461,11 +461,11 @@ vlan-filtering 网桥上的 FastPath 不支持 priority-tagged 数据包（带 V
 
 支持 FastPath 的接口：
 
-| RouterBoard | Interfaces |
+| RouterBoard | 接口 |
 | :-- | :-- |
-| **RB6xx series** | ether1,2 |
+| **RB6xx 系列** | ether1,2 |
 | **RB800** | ether1,2 |
-| **RB1100 series** | ether1-11 |
+| **RB1100 系列** | ether1-11 |
 | **All devices** | Ethernet interfaces |
 |  | wireless interfaces |
 |  | bridge interfaces |

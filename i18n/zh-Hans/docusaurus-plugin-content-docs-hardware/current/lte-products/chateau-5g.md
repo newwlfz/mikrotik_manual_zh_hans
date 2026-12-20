@@ -3,9 +3,10 @@ title: "Chateau 5G"
 slug: /chateau-5g
 source: https://manual.mikrotik.com/hardware/chateau-5g
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![Chateau 5G](/img/58927a682e31d536.jpg)
@@ -148,7 +149,7 @@ Nano SIM 卡的厚度不同，不建议配合适配器使用。
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 启动时按住此按钮，直至绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后会查找 CAPsMAN 服务器（共 10 秒）。
@@ -251,7 +252,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 D53G-5HacD2HnD-TC&RG502Q-EA
 
 ## WLAN / WCDMA / LTE / 5G
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | WLAN 2.4 Ghz | 2400-2483.5 MHz / 20 dBm |
+| 工作频率 / 最大输出功率 | WLAN 2.4 Ghz | 2400-2483.5 MHz / 20 dBm |
 | --- | --- | --- |
 | WLAN 5Ghz | 5150-5250 MHz / 23 dBm | |
 | WLAN 5Ghz | 5250-5350 MHz / 20 dBm | |

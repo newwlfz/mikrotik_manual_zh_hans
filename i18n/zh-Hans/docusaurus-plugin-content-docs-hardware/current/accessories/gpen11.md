@@ -3,9 +3,10 @@ title: "GPEN11"
 slug: /gpen11
 source: https://manual.mikrotik.com/hardware/gpen11
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/gpen11-383c2ea3bcb6c39f09559ea70f36a9ac.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -96,22 +97,22 @@ Ether2 提供被动 PoE，低压限流为 2 A，最大总输出为 2 A。
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | GPEN11 |
 | **Number of DC inputs** | 1 (DC jack) |
-| **DC jack input voltage** | 12-57 V |
-| **PoE-out ports** | Ether2 |
-| **PoE out** | Passive PoE |
+| **DC 输入数量** | 1（DC 插孔） |
+| **PoE-out 端口** | Ether2 |
+| **PoE 输出** | 无源 PoE |
 | **Low voltage PoE-out current limit** | 2 A |
 | **Max total out** | 2 A |
-| **10/100/1000 Ethernet ports** | 2 |
+| **10/100/1000 以太网端口** | 2 |
 | **1G Ethernet ports with PoE-out** | 1 |
 | **Cooling type** | Passive |
 | **Operating temperature** | -40 °C to +70 °C |
-| **MTBF** | Approximately 100,000 hours at 25 °C |
+| **MTBF** | 25 °C 下约 100,000 小时 |
 | **Certification** | CE, EAC, ROHS |
-| **IP rating** | IPX0 |
+| **IP 等级** | IPX0 |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/gpen11
 

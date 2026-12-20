@@ -6,7 +6,7 @@ tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -59,7 +59,7 @@ MikroTik 无线设备分为多个系列，每个系列都在各自的 RouterOS �
 
 ### 802.11ac ARM devices\*
 
-| Feature | Packages | Notes |
+| 功能 | 软件包 | 说明 |
 | :-- | :-- | :-- |
 | New drivers (WPA3, fast roaming) | `routeros` + `wifi-qcom-ac` | |
 | Legacy drivers (Nstreme, Nv2) | `routeros` + `wireless` | |

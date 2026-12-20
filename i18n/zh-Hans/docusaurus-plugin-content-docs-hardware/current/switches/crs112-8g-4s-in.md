@@ -3,9 +3,10 @@ title: "CRS112-8G-4S-IN"
 slug: /crs112-8g-4s-in
 source: https://manual.mikrotik.com/hardware/crs112-8g-4s-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS112-8G-4S-IN](/img/4a31c677eec08155.webp)
@@ -88,18 +89,18 @@ translation_model: "deepseek-v4.1-flash"
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 说明 |
 | --- | --- |
 | **Product Code** | CRS112-8G-4S-IN |
 | **Architecture** | MIPSBE |
-| **CPU** | QCA8511, 1 core, 400 MHz |
+| **CPU** | QCA8511，1 核，400 MHz |
 | **Switch chip model** | QCA8511-AL1C |
 | **RAM** | 128 MB |
 | **Storage** | 16 MB, Flash |
-| **10/100/1000 Ethernet ports** | 8 |
-| **SFP ports** | 4 |
+| **10/100/1000 以太网端口** | 8 |
+| **SFP 端口** | 4 |
 | **PoE-in** | Passive PoE, 10-57 V |
-| **DC jack input voltage** | 10-57 V |
+| **DC 插孔输入电压** | 10-57 V |
 | **Max power consumption** | 10 W |
 | **Dimensions** | 200 × 143 × 44 mm |
 | **Operating temperature** | -40 °C to +70 °C |

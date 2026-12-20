@@ -9,9 +9,10 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/loop-protect
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 Loop Protect 功能通过发送 Loop Protect 协议数据包，并在接口收到源自自身的 Loop Protect 数据包时关闭该接口，从而防止二层环路。该功能的工作原理是：将收到的 Loop Protect 数据包的源 MAC 地址与已启用 Loop Protect 的接口的 MAC 地址进行比对。如果匹配成功，Loop Protect 会禁用收到该 Loop Protect 数据包的接口。日志消息会对此事件发出警告，系统会为该接口添加 Loop Protect 注释标记。RouterOS 的 Loop Protect 功能既可用于网桥接口，也可用于在 RouterBOARD 交换芯片上设置为交换模式的以太网接口。
@@ -37,6 +38,6 @@ Loop Protect 数据包间隔和接口禁用时间均可调整。配置变更或�
 
 ## 只读属性 {#read-only-properties}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **loop-protect-status** (*on \| off \| disabled*) | <ul><li><strong>on</strong> - loop-protect feature is turned on, the interface is sending and listening for loop protect packets</li><li><strong>off</strong> - loop-protect feature is turned off</li><li><strong>disabled</strong> - loop-protect feature is turned on, the interface has received a loop protect packet and disabled itself to prevent a loop.</li></ul> |
+| **loop-protect-status** (*on \| off \| disabled*) | <ul><li><strong>on</strong> - loop-protect 功能已开启，接口正在发送并监听 loop protect 数据包</li><li><strong>off</strong> - loop-protect 功能已关闭</li><li><strong>disabled</strong> - loop-protect 功能已开启，接口已收到 loop protect 数据包并禁用自身以防止环路。</li></ul> |

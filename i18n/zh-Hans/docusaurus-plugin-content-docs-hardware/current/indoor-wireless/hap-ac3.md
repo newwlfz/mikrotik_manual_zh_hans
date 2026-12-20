@@ -3,9 +3,10 @@ title: "hAP ac3"
 slug: /hap-ac3
 source: https://manual.mikrotik.com/hardware/hap-ac3
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-ac3-ac4a68263c5a1a9480ee244cc095f3a2.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -107,7 +108,7 @@ First-time configuration https://mt.lv/configuration;
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -129,26 +130,26 @@ reset 按钮有三种功能：
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RBD53iG-5HacD2HnD |
 | **Architecture** | ARM 32bit |
-| **CPU** | IPQ-4019, 4 cores, 448-896 (auto) MHz |
+| **CPU** | IPQ-4019，4 核，448-896（自动）MHz |
 | **Switch chip model** | IPQ-4019 |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 256 MB |
 | **Storage** | 128 MB NAND |
-| **MTBF** | Approximately 200'000 hours at 25 °C |
-| **Wi-Fi speed** | AC1200 |
+| **MTBF** | 25 °C 下约 200'000 小时 |
+| **Wi-Fi 速率** | AC1200 |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 2x2, 3 dBi, Wi-Fi 4, 300 Mbit/s |
 | **Wireless 5 GHz** | 802.11a/n/ac, 2x2, 5.5 dBi, Wi-Fi 5, 867 Mbit/s |
 | **Ethernet** | 5 × 1G |
-| **USB** | 1, USB type A |
-| **DC inputs** | 2 (DC jack, PoE-IN) |
+| **USB** | 1，USB type A |
+| **DC jack 输入电压** | 12-28 V |
 | **DC jack input voltage** | 12-28 V |
 | **PoE in** | Passive PoE |
 | **PoE in voltage** | 18-28 V |
-| **PoE-out ports** | Ether5 |
+| **PoE-out 端口** | Ether5 |
 | **PoE-out** | Passive PoE |
 | **PoE-out max current** | 0.5 A |
 | **Max USB current** | 1 A |
@@ -157,8 +158,8 @@ reset 按钮有三种功能：
 | **Cooling type** | Passive |
 | **Dimensions** | 251 × 129 × 39 mm |
 | **Operating temperature** | -40 °C to +70 °C |
-| **IP rating** | IP20 |
-| **Mode button** | Yes |
+| **IP 防护等级** | IP20 |
+| **Mode 按钮** | 是 |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/hap_ac3

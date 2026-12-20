@@ -8,7 +8,7 @@ tags:
   - 'bonding'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -22,16 +22,16 @@ sidebar_label: "负载均衡"
 - **按连接。** 一条连接的所有数据包使用同一条链路。当您只控制一端时，这是唯一可行的方式，例如具有两个互联网服务提供商的家庭或办公路由器：另一端看到的每条连接都来自同一个公有地址。
 - **按数据包。** 一条连接的数据包可以使用不同的链路。只有在您控制链路两端时，这种方式才能可靠工作，尤其是对于 TCP 和加密连接。
 
-| Method |  | Per-connection | Per-packet |
+| 方法 |  | 逐连接 | 逐数据包 |
 | :-- | :-- | :-- | :-- |
 | <br/> Firewall Mangle | Nth | **Yes** | **Yes** |
 |  | PCC (Per Connection Classifier) | **Yes** | No |
 |  | Other matchers | **Yes** | **Yes** |
-| ECMP (Equal Cost Multi-Path) |  | **Yes** | No |
-| Bonding | balance-rr | **Yes** | **Yes** |
+| ECMP (Equal Cost Multi-Path) |  | **是** | 否 |
+| Bonding | balance-rr | **是** | **是** |
 |  | Other modes | **Yes** | No |
-| OSPF |  | **Yes** | No |
-| BGP |  | **Yes** | No |
+| OSPF |  | **是** | 否 |
+| BGP |  | **是** | 否 |
 
 | 您要 | 参阅 |
 | :-- | :-- |

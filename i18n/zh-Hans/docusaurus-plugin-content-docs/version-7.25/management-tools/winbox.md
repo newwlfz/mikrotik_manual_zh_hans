@@ -8,9 +8,9 @@ tags:
   - 'native'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/winbox
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:43:09.459Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -268,7 +268,7 @@ WinBox v4 提供高级 GUI 自定义菜单（[见图 11](#figure-11---gui-settin
 
 #### 表 4 - GUI 设置元素 {#table-4---gui-settings-elements}
 
-| Element | Description |
+| 元素 | 描述 |
 | :-- | :-- |
 | ![](/img/0071d3c081c5a292.webp) | **Hide password** - replaces contents of RouterOS sensitive fields with asterisks. ([list of sensitive parameters](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)) |
 | ![](/img/06422c69914305bc.webp) | **Comment Type** - selects whether comments are displayed as a header for the entry or as a separate column. |

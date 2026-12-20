@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T04:52:19.223Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -14,7 +14,7 @@ translation_source: "llm"
 
 ## Variables
 
-| Name | Required | Default | Meaning |
+| 名称 | 必需 | 默认 | 含义 |
 | --- | --- | --- | --- |
 | `LLM_BASE_URL` | yes | — | OpenAI-compatible API base URL, for example `https://opencode.ai/inference/go/v1`. A URL ending in `/v1` gets `/chat/completions` appended; a full `/chat/completions` URL is used as-is. A trailing slash is ignored; query strings and fragments are rejected. |
 | `LLM_MODEL` | yes | — | Exact model id, for example `deepseek-v4.1-flash`. |
@@ -32,10 +32,10 @@ translation_source: "llm"
 
 OpenCode 通过两个端点提供相同的模型，但规则不同：
 
-| Channel | `LLM_BASE_URL` | Requirement |
+| 通道 | `LLM_BASE_URL` | 要求 |
 | --- | --- | --- |
-| **Go** | `https://opencode.ai/inference/go/v1` | Every request must carry `x-opencode-session`; without it the endpoint answers `400 MissingSessionID`. |
-| **zen** | `https://opencode.ai/zen/v1` | Pay-as-you-go: no session header, but a zero account balance answers `402 payment_required`. |
+| **Go** | `https://opencode.ai/inference/go/v1` | 每个请求都必须携带 `x-opencode-session`；缺少该请求头时，端点返回 `400 MissingSessionID`。 |
+| **zen** | `https://opencode.ai/zen/v1` | 按量计费：无需会话请求头，但账户余额为零时返回 `402 payment_required`。 |
 
 当基础 URL 路径包含 `/inference/go` 时，提供商会自动添加会话标头：
 

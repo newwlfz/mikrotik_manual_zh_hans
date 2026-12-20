@@ -3,9 +3,10 @@ title: "CRS310-1G-5S-4S+IN"
 slug: /crs310-1g-5s-4s-plus-in
 source: https://manual.mikrotik.com/hardware/crs310-1g-5s-4s-plus-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS310-1G-5S-4S+IN](/img/c2ccbbb17e2abdb5.jpg)
@@ -59,17 +60,17 @@ translation_model: "deepseek-v4.1-flash"
 
 ## 规格 {#specifications}
 
-| **Product Code** | CRS310‑1G‑5S‑4S+IN |
+| **产品代码** | CRS310‑1G‑5S‑4S+IN |
 | --- | --- |
-| **CPU** | 98DX226S, 800 MHz |
+| **CPU** | 98DX226S，800 MHz |
 | **CPU Architecture** | ARM 32bit |
 | **CPU Core Count** | 2 |
 | **Switch Chip Model** | 98DX226S |
 | **RAM** | 256 MB DDR3 |
 | **Storage** | 16 MB Flash |
-| **10/100/1000 Mbps Ethernet (RJ45)** | 1 |
-| **1G SFP Ports** | 5 |
-| **10G SFP+ Ports** | 4 |
+| **10/100/1000 Mbps 以太网 (RJ45)** | 1 |
+| **1G SFP 端口** | 5 |
+| **10G SFP+ 端口** | 4 |
 | **Operating System** | RouterOS v7 (License Level 5) |
 | **Operating Temperature** | ‑40 °C to +70 °C |
 | **Case Dimensions** | 200 × 166 × 44.5 mm |

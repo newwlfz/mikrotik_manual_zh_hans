@@ -3,7 +3,7 @@ title: "hAP ac lite"
 slug: /hap-ac-lite
 source: https://manual.mikrotik.com/hardware/hap-ac-lite
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:59:39.669Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -115,26 +115,26 @@ Ether5 端口支持 PoE 输出，可为其他 RouterBOARD 设备供电。该端�
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RB952Ui-5ac2nD |
 | **Architecture** | MIPSBE |
-| **CPU** | QCA9531, 1 core, 650 MHz |
+| **CPU** | QCA9531，1 核，650 MHz |
 | **Switch chip model** | QCA9531 |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 64 MB |
 | **Storage** | 16 MB FLASH |
-| **MTBF** | Approximately 100'000 hours at 25 °C |
-| **Wi-Fi speed** | AC750 |
+| **MTBF** | 25 °C 下约 100'000 小时 |
+| **Wi-Fi 速率** | AC750 |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 2x2, 1.5 dBi, Wi-Fi 4, 300 Mbit/s |
 | **Wireless 5 GHz** | 802.11a/n/ac, 1x1, 2 dBi, Wi-Fi 5, 433 Mbit/s |
 | **Ethernet** | 5 × 10/100 |
-| **USB** | 1, USB type A |
-| **DC inputs** | 2 (DC jack, PoE-IN) |
+| **USB** | 1，USB A 型 |
+| **DC 输入** | 2（DC 插孔、PoE-IN） |
 | **DC jack input voltage** | 10-28 V |
-| **PoE in** | Passive PoE |
+| **PoE 输入** | 无源 PoE |
 | **PoE in voltage** | 10-28 V |
-| **PoE-out ports** | Ether5 |
+| **PoE-out 端口** | Ether5 |
 | **PoE-out** | Passive PoE |
 | **PoE-out max current** | 500 mA |
 | **Max USB current** | 1 A |
@@ -143,7 +143,7 @@ Ether5 端口支持 PoE 输出，可为其他 RouterBOARD 设备供电。该端�
 | **Cooling type** | Passive |
 | **Dimensions** | 113 × 89 × 28 mm |
 | **Operating temperature** | -30 °C to +70 °C |
-| **IP rating** | IP20 |
+| **IP 防护等级** | IP20 |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 
 有关该产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/RB952Ui-5ac2nD

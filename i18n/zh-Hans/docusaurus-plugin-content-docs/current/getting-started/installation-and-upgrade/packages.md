@@ -8,7 +8,7 @@ tags:
   - 'system-packages'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -97,7 +97,7 @@ Columns: NAME, VERSION, BUILD-TIME, SIZE
 
 在 WinBox 中，相同的步骤位于 **System → Packages**：**Check for Updates**，选择软件包，**Enable**，**Apply Changes**。
 
-| Package list | After loading the list with "Check for updates" | Enabling a package | Selecting "Apply Changes" |
+| 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” |
 | :--- | :--- | :--- | :--- |
 | [![WinBox Packages window with only the routeros package installed](/img/b95da4ed5d88ccd8.webp)](/img/b95da4ed5d88ccd8.webp) | [![WinBox Packages window listing the available packages with the X and A flags](/img/4db09ef87bfae2e4.webp)](/img/4db09ef87bfae2e4.webp) | [![WinBox Packages window with the iot package scheduled for install](/img/bb2e978c2e27f7aa.webp)](/img/bb2e978c2e27f7aa.webp) | [![WinBox asking Apply scheduled changes and reboot device?](/img/ef164cb468901d5e.webp)](/img/ef164cb468901d5e.webp) |
 
@@ -182,30 +182,30 @@ Columns: NAME, VERSION, SCHEDULED, BUILD-TIME
 
 x86 软件包也用于 CHR。
 
-| Package (architectures) | Description |
+| 软件包（架构） | 说明 |
 | :--- | :--- |
-| **calea** (*arm, arm64, mipsbe, mmips, tile, ppc, x86*) | Data gathering tool for specific use due to "Communications Assistance for Law Enforcement Act" in the USA. |
-| **cmr** (*arm, arm64, x86*) | [CMR](/docs/management-tools/cmr) is a centralized monitoring platform for fleets of RouterOS devices. |
-| **container** (*arm, arm64, x86*) | [Container](/docs/containers) implementation of Linux containers, allowing users to run containerized environments in RouterOS. Containers also need to be enabled in device-mode. |
-| **dude** (*arm, arm64, mmips, tile, x86*) | [Dude](/docs/management-tools/dude) tool that allows monitoring of the network environment. |
-| **extra-nic** (*arm64*) | ARM64 CPU architecture Network Interface Card (NIC) support, recommended for UEFI installation on non-MikroTik boards. |
-| **gps** (*arm, arm64, mipsbe, mmips, tile, ppc, x86*) | [Global Positioning System](/docs/mobile-networking/gps) device support. |
-| **hotspot** (*smips*) | [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) for smips devices. |
-| **iot** (*arm, arm64, mipsbe, mmips, tile, ppc, x86*) | Enables [MQTT](/docs/internet-of-things/mqtt), [LoRa](/docs/internet-of-things/lora/general-properties) (for devices with LR8/9/2 miniPCIe cards), [Bluetooth](/docs/internet-of-things/bluetooth) (for devices with a Bluetooth chip), [GPIO](/docs/internet-of-things/gpio) (for devices with GPIO pins) and [Modbus](/docs/internet-of-things/modbus) (for devices with an RS485 port). |
-| **iot-bt-extra** (*arm, arm64*) | USB Bluetooth adapter support (LE 4.0 or newer). Not every adapter is tested. |
-| **netinstall** (*arm, arm64, mipsbe, mmips, tile, ppc, x86*) | [Netinstall package](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package): reinstalls RouterOS on other MikroTik devices from this router. |
-| **openflow** (*arm, arm64, mipsbe, mmips, tile, ppc, x86*) | [OpenFlow](/docs/network-management/openflow) support. |
-| **rose-storage** (*arm, arm64, tile, x86*) | Additional [enterprise data center functionality](/docs/storage) in RouterOS, supporting disk monitoring, improved formatting, RAIDs, rsync, iSCSI, NVMe over TCP, NFS, and improved SMB. |
-| **switch-marvell** (*arm64*) | Required driver package for CRS8xx series switches. |
-| **tr069-client** (*arm, arm64, mipsbe, mmips, smips, tile, ppc, x86*) | [TR-069](/docs/management-tools/tr-069) client. |
-| **ups** (*arm, arm64, mipsbe, mmips, tile, ppc, x86*) | [APC UPS management](/docs/system-information-and-utilities/ups) interface. |
-| **user-manager** (*arm, arm64, mipsbe, mmips, tile, ppc, x86*) | [MikroTik User Manager](/docs/authentication-authorization-accounting/user-manager) server for controlling HotSpot and other service users. |
-| **wifi-halow-mm** (*arm*) | Wi-Fi HaLow (802.11ah) driver for supported hardware. |
-| **wifi-mediatek** (*arm*) | Required MediaTek Wi-Fi driver for supported MediaTek wireless hardware. |
-| **wifi-qcom** (*arm, arm64*) | Required driver package for 802.11ax interfaces. [WiFi CAPsMAN](/docs/wireless/wifi#wifi-capsman) support comes with the system package. |
-| **wifi-qcom-ac** (*arm*) | Optional [WiFi](/docs/wireless/wifi) driver package for compatible 802.11ac interfaces. |
-| **wifi-qcom-be** (*arm64*) | Required driver package for Wi-Fi 7 802.11be hardware. |
-| **wireless** (*arm, arm64, mipsbe, mmips, smips, tile, ppc, x86*) | Utilities and drivers for managing Wi-Fi (up to 802.11ac) and 60 GHz wireless interfaces. The **wireless** package conflicts with the **wifi-qcom** and **wifi-qcom-ac** packages: they cannot be active at the same time. |
-| **zerotier** (*arm, arm64*) | Enables [ZeroTier](/docs/virtual-private-networks/zerotier) functionality. |
+| **calea**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | 因美国《通信协助执法法案》而用于特定用途的数据收集工具。 |
+| **cmr**（*arm, arm64, x86*） | [CMR](/docs/management-tools/cmr) 是用于 RouterOS 设备群的集中式监控平台。 |
+| **container**（*arm, arm64, x86*） | [Container](/docs/containers) 是 Linux 容器的实现，允许用户在 RouterOS 中运行容器化环境。Container 还需在 device-mode 中启用。 |
+| **dude**（*arm, arm64, mmips, tile, x86*） | [Dude](/docs/management-tools/dude) 工具，可用于监控网络环境。 |
+| **extra-nic**（*arm64*） | ARM64 CPU 架构的网络接口卡（NIC）支持，建议用于非 MikroTik 板卡上的 UEFI 安装。 |
+| **gps**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [全球定位系统](/docs/mobile-networking/gps)设备支持。 |
+| **hotspot**（*smips*） | 适用于 smips 设备的 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal)。 |
+| **iot**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | 启用 [MQTT](/docs/internet-of-things/mqtt)、[LoRa](/docs/internet-of-things/lora/general-properties)（适用于配备 LR8/9/2 miniPCIe 卡的设备）、[Bluetooth](/docs/internet-of-things/bluetooth)（适用于配备蓝牙芯片的设备）、[GPIO](/docs/internet-of-things/gpio)（适用于配备 GPIO 引脚的设备）和 [Modbus](/docs/internet-of-things/modbus)（适用于配备 RS485 端口的设备）。 |
+| **iot-bt-extra**（*arm, arm64*） | 支持 USB 蓝牙适配器（LE 4.0 或更高版本）。并非所有适配器都经过测试。 |
+| **netinstall**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [Netinstall 软件包](/docs/getting-started/installation-and-upgrade/netinstall/netinstall-package)：通过本路由器在其他 MikroTik 设备上重新安装 RouterOS。 |
+| **openflow**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [OpenFlow](/docs/network-management/openflow) 支持。 |
+| **rose-storage**（*arm, arm64, tile, x86*） | RouterOS 中的附加[企业数据中心功能](/docs/storage)，支持磁盘监控、改进的格式化、RAID、rsync、iSCSI、NVMe over TCP、NFS 和改进的 SMB。 |
+| **switch-marvell**（*arm64*） | CRS8xx 系列交换机所需的驱动软件包。 |
+| **tr069-client**（*arm, arm64, mipsbe, mmips, smips, tile, ppc, x86*） | [TR-069](/docs/management-tools/tr-069) 客户端。 |
+| **ups**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | [APC UPS 管理](/docs/system-information-and-utilities/ups)接口。 |
+| **user-manager**（*arm, arm64, mipsbe, mmips, tile, ppc, x86*） | 用于控制 HotSpot 和其他服务用户的 [MikroTik User Manager](/docs/authentication-authorization-accounting/user-manager) 服务器。 |
+| **wifi-halow-mm**（*arm*） | 适用于受支持硬件的 Wi-Fi HaLow（802.11ah）驱动程序。 |
+| **wifi-mediatek**（*arm*） | 适用于受支持的 MediaTek 无线硬件的必需 MediaTek Wi-Fi 驱动程序。 |
+| **wifi-qcom**（*arm, arm64*） | 802.11ax 接口所需的驱动软件包。[WiFi CAPsMAN](/docs/wireless/wifi#wifi-capsman) 支持随系统软件包提供。 |
+| **wifi-qcom-ac**（*arm*） | 适用于兼容 802.11ac 接口的可选 [WiFi](/docs/wireless/wifi) 驱动软件包。 |
+| **wifi-qcom-be**（*arm64*） | Wi-Fi 7 802.11be 硬件所需的驱动软件包。 |
+| **wireless**（*arm, arm64, mipsbe, mmips, smips, tile, ppc, x86*） | 用于管理 Wi-Fi（最高支持 802.11ac）和 60 GHz 无线接口的实用工具与驱动程序。**wireless** 软件包与 **wifi-qcom** 和 **wifi-qcom-ac** 软件包冲突：它们不能同时启用。 |
+| **zerotier**（*arm, arm64*） | 启用 [ZeroTier](/docs/virtual-private-networks/zerotier) 功能。 |
 
 有关所有 `/system/package` 命令，请参阅 [CLI 参考](/docs/cli-reference/system/package)。

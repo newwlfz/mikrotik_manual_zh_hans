@@ -3,9 +3,10 @@ title: "cAP lite"
 slug: /cap-lite
 source: https://manual.mikrotik.com/hardware/cap-lite
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/cap-lite-8e7e1eb94b4fc6724768d65879f97601.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -50,7 +51,7 @@ translation_model: "deepseek-v4.1-flash"
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -77,26 +78,26 @@ reset 按钮有三种功能：
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RBcAPL-2nD |
 | **Architecture** | MIPSBE |
-| **CPU** | QCA9533, 1 core, 650 MHz |
+| **CPU** | QCA9533，1 核，650 MHz |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 64 MB |
 | **Storage** | 16 MB FLASH |
-| **MTBF** | Approximately 100'000 hours at 25 °C |
+| **MTBF** | 在 25 °C 下约 100'000 小时 |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 2x2, 1.5 dBi, Wi-Fi 4, 300 Mbit/s |
 | **Ethernet** | 1 × 10/100 |
-| **DC inputs** | 2 (PoE-IN, MicroUSB) |
-| **microUSB input voltage** | 5 V |
-| **PoE in** | 802.3af/at |
+| **DC 输入** | 2（PoE-IN、MicroUSB） |
+| **microUSB 输入电压** | 5 V |
+| **PoE 输入** | 802.3af/at |
 | **PoE in voltage** | 10-60 V |
 | **Max power consumption** | 4 W |
 | **Cooling type** | Passive |
 | **Dimensions** | Wall case: 88 x 52 x 20 mm Ceiling case: ⌀88 mm x 20 mm |
 | **Operating temperature** | -40 °C to +70 °C |
-| **IP rating** | IP20 |
+| **IP 等级** | IP20 |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 
 有关本产品的详细信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/RBcAPL-2nD-307

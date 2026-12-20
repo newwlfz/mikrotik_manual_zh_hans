@@ -10,7 +10,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T04:16:59.345Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "脚本"
 ---
 
@@ -667,7 +667,7 @@ Script Error: found 5 error(s) in import file
 
 ### 条件语句 {#conditional-statement}
 
-| Command   | Syntax | Description |
+| 命令   | 语法 | 说明 |
 |:--|:--|:--|
 | **`if`**    | `:if (<condition>) do={<commands>} else={<commands>}` | If a given condition is `true` then execute commands in the `do` block, otherwise execute commands in the `else` block (if specified). |
 

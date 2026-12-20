@@ -3,9 +3,10 @@ title: "CRS-series"
 slug: /crs-series
 source: https://manual.mikrotik.com/hardware/crs-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS109-8G-1S-2HnD-IN front panel with two antennas, eight Ethernet ports and one SFP port](/img/7da2e3c29d053a0a.webp) ![Front of a CRS-series switch](/img/ef6feece3b9368b4.webp)
@@ -65,7 +66,7 @@ CSR212-1G-10S-1+IN 除外，该设备仅接受 8-30V 直接输入，不支持 Po
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 • 当绿色 LED 开始闪烁时松开按钮，以将 RouterOS 配置重置为默认值。
 • 当 LED 变为常亮绿色时松开按钮，以清除所有配置并恢复默认值。
@@ -108,32 +109,32 @@ FCC 警告：任何未经合规责任方明确批准的更改或修改，都可�
 
 制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-| *BG* | С настоящото Mikrotīkls SIA декларира, че този тип радиосъоръжение RouterBOARD е в съответствие с Директива 2014/53/ЕС. Цялостният текст на ЕС декларацията за съответствие може да се намери на следния интернет адрес: https://mikrotik.com/products |
+| *BG* | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/ЕС。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
 | --- | --- |
-| CS | Tímto Mikrotīkls SIA prohlašuje, že typ rádiového zařízení RouterBOARD je v souladu se směrnicí 2014/53/EU. Úplné znění EU prohlášení o shodě je k dispozici na této internetové adrese: https://mikrotik.com/products |
-| DA | Hermed erklærer Mikrotīkls SIA , at radioudstyrstypen RouterBOARD er i overensstemmelse med direktiv 2014/53/EU. EU-overensstemmelseserklæringens fulde tekst kan findes på følgende internetadresse: https://mikrotik.com/products |
-| DE | Hiermit erklärt Mikrotīkls SIA , dass der Funkanlagentyp RouterBOARD der Richtlinie 2014/53/EU entspricht. Der vollständige Text der EU-Konformitätserklärung ist unter der folgenden Internetadresse verfügbar: https://mikrotik.com/products |
-| EL | Με την παρούσα ο/η Mikrotīkls SIA , δηλώνει ότι ο ραδιοεξοπλισμός RouterBOARD πληροί την οδηγία 2014/53/ΕΕ. Το πλήρες κείμενο της δήλωσης συμμόρφωσης ΕΕ διατίθεται στην ακόλουθη ιστοσελίδα στο διαδίκτυο: https://mikrotik.com/products |
-| EN | Hereby, Mikrotīkls SIA declares that the radio equipment type RouterBOARD is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products |
-| ES | Por la presente, Mikrotīkls SIA declara que el tipo de equipo radioeléctrico RouterBOARD es conforme con la Directiva 2014/53/UE. El texto completo de la declaración UE de conformidad está disponible en la dirección Internet siguiente: https://mikrotik.com/products |
-| ET | Käesolevaga deklareerib Mikrotīkls SIA , et käesolev raadioseadme tüüp RouterBOARD vastab direktiivi 2014/53/EL nõuetele. ELi vastavusdeklaratsiooni täielik tekst on kättesaadav järgmisel internetiaadressil: https://mikrotik.com/products |
-| FI | Mikrotīkls SIA vakuuttaa, että radiolaitetyyppi RouterBOARD on direktiivin 2014/53/EU mukainen. EU-vaatimustenmukaisuusvakuutuksen täysimittainen teksti on saatavilla seuraavassa internetosoitteessa: https://mikrotik.com/products |
-| FR | Le soussigné, Mikrotīkls SIA , déclare que l'équipement radioélectrique du type RouterBOARD est conforme à la directive 2014/53/UE. Le texte complet de la déclaration UE de conformité est disponible à l'adresse internet suivante: https://mikrotik.com/products |
-| HR | Mikrotīkls SIA ovime izjavljuje da je radijska oprema tipa RouterBOARD u skladu s Direktivom 2014/53/EU. Cjeloviti tekst EU izjave o sukladnosti dostupan je na sljedećoj internetskoj adresi: https://mikrotik.com/products |
-| HU | Mikrotīkls SIA igazolja, hogy a RouterBOARD típusú rádióberendezés megfelel a 2014/53/EU irányelvnek. Az EU-megfelelőségi nyilatkozat teljes szövege elérhető a következő internetes címen: https://mikrotik.com/products |
-| IT | Il fabbricante, Mikrotīkls SIA , dichiara che il tipo di apparecchiatura radio RouterBOARD è conforme alla direttiva 2014/53/UE. Il testo completo della dichiarazione di conformità UE è disponibile al seguente indirizzo Internet: https://mikrotik.com/products |
-| IS | Hér með lýsir Mikrotīkls SIA því yfir að RouterBOARD er í samræmi við grunnkröfur og aðrar kröfur, sem gerðar eru í tilskipun 2014/53/EU.Fullur texti ESB samræmisyfirlýsingar er að finna á eftirfarandi veffangi: https://mikrotik.com/products |
-| LT | Aš, Mikrotīkls SIA , patvirtinu, kad radijo įrenginių tipas RouterBOARD atitinka Direktyvą 2014/53/ES. Visas ES atitikties deklaracijos tekstas prieinamas šiuo interneto adresu: https://mikrotik.com/products |
-| LV | Ar šo Mikrotīkls SIA deklarē, ka radioiekārta RouterBOARD atbilst Direktīvai 2014/53/ES. Pilns ES atbilstības deklarācijas teksts ir pieejams šādā interneta vietnē: https://mikrotik.com/products |
-| MT | B'dan, Mikrotīkls SIA , niddikjara li dan it-tip ta' tagħmir tar-radju RouterBOARD huwa konformi mad-Direttiva 2014/53/UE. It-test kollu tad-dikjarazzjoni ta' konformità tal-UE huwa disponibbli f'dan l-indirizz tal-Internet li ġej: https://mikrotik.com/products |
-| NL | Hierbij verklaar ik, Mikrotīkls SIA , dat het type radioapparatuur RouterBOARD conform is met Richtlijn 2014/53/EU. De volledige tekst van de EU-conformiteitsverklaring kan worden geraadpleegd op het volgende internetadres: https://mikrotik.com/products |
-| NO | Mikrotīkls SIA erklærer herved at utstyret RouterBOARD er i samsvar med de grunnleggende krav og øvrige relevante krav i direktiv 2014/53/EU. Den fulle teksten til EU-samsvarserklæringen er tilgjengelig på følgende internettadresse: https://mikrotik.com/products |
-| PL | Mikrotīkls SIA niniejszym oświadcza, że typ urządzenia radiowego RouterBOARD jest zgodny z dyrektywą 2014/53/UE. Pełny tekst deklaracji zgodności UE jest dostępny pod następującym adresem internetowym: https://mikrotik.com/products |
-| PT | O(a) abaixo assinado(a) Mikrotīkls SIA declara que o presente tipo de equipamento de rádio RouterBOARD está em conformidade com a Diretiva 2014/53/UE. O texto integral da declaração de conformidade está disponível no seguinte endereço de Internet: https://mikrotik.com/products |
-| RO | Prin prezenta, Mikrotīkls SIA declară că tipul de echipamente radio RouterBOARD este în conformitate cu Directiva 2014/53/UE. Textul integral al declarației UE de conformitate este disponibil la următoarea adresă internet: https://mikrotik.com/products |
-| SK | Mikrotīkls SIA týmto vyhlasuje, že rádiové zariadenie typu RouterBOARD je v súlade so smernicou 2014/53/EÚ. Úplné EÚ vyhlásenie o zhode je k dispozícii na tejto internetovej adrese: https://mikrotik.com/products |
-| SL | Mikrotīkls SIA potrjuje, da je tip radijske opreme RouterBOARD skladen z Direktivo 2014/53/EU. Celotno besedilo izjave EU o skladnosti je na voljo na naslednjem spletnem naslovu: https://mikrotik.com/products |
-| SV | Härmed försäkrar Mikrotīkls SIA att denna typ av radioutrustning RouterBOARD överensstämmer med direktiv 2014/53/EU. Den fullständiga texten till EU-försäkran om överensstämmelse finns på följande webbadress: https://mikrotik.com/products |
+| CS | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| DA | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| DE | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| EL | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/ΕΕ。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| EN | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| ES | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| ET | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EL。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| FI | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| FR | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| HR | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| HU | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| IT | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| IS | Mikrotīkls SIA 特此声明，RouterBOARD 符合指令 2014/53/EU 的基本要求及其他相关要求。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| LT | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/ES。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| LV | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/ES。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| MT | Mikrotīkls SIA 特此声明，本 RouterBOARD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| NL | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| NO | Mikrotīkls SIA 特此声明，RouterBOARD 设备符合指令 2014/53/EU 的基本要求及其他相关要求。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| PL | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| PT | Mikrotīkls SIA 特此声明，本 RouterBOARD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| RO | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/UE。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| SK | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EÚ。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| SL | Mikrotīkls SIA 特此声明，RouterBOARD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
+| SV | Mikrotīkls SIA 特此声明，本 RouterBOARD 型无线电设备符合指令 2014/53/EU。欧盟符合性声明的完整文本可在以下互联网地址获取：https://mikrotik.com/products |
 
 ![EAC conformity mark](/img/984ad54320693690.webp)
 

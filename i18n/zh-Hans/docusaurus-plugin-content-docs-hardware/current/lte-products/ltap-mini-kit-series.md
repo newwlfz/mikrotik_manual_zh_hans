@@ -3,9 +3,10 @@ title: "LtAP mini kit-series"
 slug: /ltap-mini-kit-series
 source: https://manual.mikrotik.com/hardware/ltap-mini-kit-series
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 :::info[本文涵盖]
@@ -285,7 +286,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 20
 
 ## WLAN / 2G / 3G / LTE
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | WLAN | 2400-2483.5 MHz / 20 dBm |
+| 工作频率 / 最大输出功率 | WLAN | 2400-2483.5 MHz / 20 dBm |
 | --- | --- | --- |
 | E-GSM-900 | 900 MHz / 33dB | |
 | DCS-1800 | 1800 MHz / 30dB | |

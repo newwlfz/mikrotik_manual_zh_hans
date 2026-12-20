@@ -9,7 +9,7 @@ tags:
   - 'flow-isolation'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-types/cake
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -184,7 +184,7 @@ CAKE 需要了解每个数据包在瓶颈链路上占用的时间。CAKE 可见�
 
 优先使用与瓶颈技术匹配的 `cake-overhead-scheme`。该方案会设置相关开销、最小数据包单位（MPU）以及 ATM 或 PTM 补偿。仅在封装已知且没有匹配的预设方案时使用手动值。
 
-| Scheme | Behavior |
+| 方案 | 行为 |
 | :-- | :-- |
 | `raw` | Disables overhead compensation. Use it when the packet size visible to CAKE already represents the unit used by the bottleneck. |
 | `conservative` | Deliberately overestimates unknown overhead. It is equivalent to 48 bytes of overhead with ATM compensation. |
@@ -192,7 +192,7 @@ CAKE 需要了解每个数据包在瓶颈链路上占用的时间。CAKE 可见�
 | `via-ethernet` | Accepted alone or together with another scheme. It does not change `cake-overhead`, `cake-mpu` or `cake-atm`. |
 | `ether-vlan` | Adds 4 bytes for an IEEE 802.1Q VLAN header. Combine it with the applicable base scheme. |
 | `docsis` | Matches the Ethernet frame size used by DOCSIS head-end shaping and metering. It is equivalent to 18 bytes of overhead, an MPU of 64 bytes, and no ATM or PTM compensation. |
-| ADSL schemes | Select `ipoa-vcmux`, `ipoa-llcsnap`, `bridged-vcmux`, `bridged-llcsnap`, `pppoa-vcmux`, `pppoa-llc`, `pppoe-vcmux`, or `pppoe-llcsnap` to match the encapsulation. These schemes include ATM cell compensation. |
+| ADSL 方案 | 选择 `ipoa-vcmux`、`ipoa-llcsnap`、`bridged-vcmux`、`bridged-llcsnap`、`pppoa-vcmux`、`pppoa-llc`、`pppoe-vcmux` 或 `pppoe-llcsnap` 以匹配封装。这些方案包含 ATM 信元补偿。 |
 | `pppoe-ptm` or `bridged-ptm` | Select the matching VDSL2 encapsulation. These schemes include PTM compensation. |
 
 手动配置时，`cake-overhead` 的取值范围为 -64 到 256 字节。`cake-mpu` 的取值范围为 0 到 256 字节，不能为负数。使用 ATM 信元成帧时设置 `cake-atm=atm`，使用 PTM 编码时设置 `cake-atm=ptm`。

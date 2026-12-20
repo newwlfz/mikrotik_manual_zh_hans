@@ -10,7 +10,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/evpn
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -60,9 +60,9 @@ EVPN 路由使用 BGP 地址族 AFI 25（L2VPN）和 SAFI 70（EVPN）。EVPN �
 
 | Router | AS | Loopback | Links |
 | :-- | :-- | :-- | :-- |
-| Spine | 65000 | 192.0.2.10 | `ether2` 172.16.1.1/30 to Leaf1, `ether3` 172.16.2.1/30 to Leaf2 |
-| Leaf1 | 65001 | 192.0.2.1 | `ether2` 172.16.1.2/30 to the spine, `ether3` to Host1 |
-| Leaf2 | 65002 | 192.0.2.2 | `ether2` 172.16.2.2/30 to the spine, `ether3` to Host2 |
+| Spine | 65000 | 192.0.2.10 | `ether2` 172.16.1.1/30 连接 Leaf1，`ether3` 172.16.2.1/30 连接 Leaf2 |
+| Leaf1 | 65001 | 192.0.2.1 | `ether2` 172.16.1.2/30 连接 Spine，`ether3` 连接 Host1 |
+| Leaf2 | 65002 | 192.0.2.2 | `ether2` 172.16.2.2/30 连接 Spine，`ether3` 连接 Host2 |
 
 Host1 的地址为 192.168.10.11/24，Host2 的地址为 192.168.10.12/24，两者在 leaf 端口上均为 untagged。
 

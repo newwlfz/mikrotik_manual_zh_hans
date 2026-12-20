@@ -3,9 +3,10 @@ title: "CRS354-48P-4S+2Q+RM"
 slug: /crs354-48p-4s-plus-2q-plus-rm
 source: https://manual.mikrotik.com/hardware/crs354-48p-4s-plus-2q-plus-rm
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS354-48P-4S+2Q+RM](/img/e66c7c05186d738d.jpg)
@@ -94,22 +95,22 @@ RouterBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-| **Product Code** | CRS354-48P-4S+2Q+RM |
+| **产品代码** | CRS354-48P-4S+2Q+RM |
 | --- | --- |
-| **CPU** | QCA9531, 650 MHz |
+| **CPU** | QCA9531，650 MHz |
 | **CPU Architecture** | MIPSBE |
 | **CPU Core Count** | 1 |
 | **Switch Chip Model** | 98DX3257 |
 | **RAM** | 128 MB |
 | **Storage** | 32 MB Flash |
-| **1G Ethernet (RJ45)** | 48 |
-| **10G SFP+ Ports** | 4 |
-| **40G QSFP+ Ports** | 2 |
+| **1G 以太网（RJ45）** | 48 |
+| **10G SFP+ 端口** | 4 |
+| **40G QSFP+ 端口** | 2 |
 | **Serial Console (RJ45)** | 1 |
 | **Operating System** | RouterOS v7 (license level 5) / SwitchOS (Dual boot) |
 | **Operating Temperature** | -20 °C to +60 °C |
 | **Case Dimensions** | 443 × 382 × 44 mm |
-| **PoE-Out Support** | 802.3af/at, Passive PoE on all 48 Ethernet ports |
+| **PoE-Out 支持** | 802.3af/at，全部 48 个以太网端口支持 Passive PoE |
 
 请访问帮助页面，了解 MikroTik SFP 模块兼容性与配置表：MikroTik wired interface compatibility
 

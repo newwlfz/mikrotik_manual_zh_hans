@@ -3,9 +3,10 @@ title: "GPERx6"
 slug: /gperx6
 source: https://manual.mikrotik.com/hardware/gperx6
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![GPERx6](/img/aee53463176c788e.jpg)
@@ -28,24 +29,24 @@ translation_model: "deepseek-v4.1-flash"
 
 ## 扩展槽和端口 {#extension-slots-and-ports}
 
-| **Parameter** | **Value** |
+| **参数** | **值** |
 | --- | --- |
 | **Product Code** | CSS606‑1G‑2Gi‑3S+OUT |
 | **Switch Chip Model** | 88E6193X |
 | **Operating System** | SwOS |
 | **MTBF** | Approx. 200,000 hours at 25 °C |
 | **Tested Ambient Temperature** | ‑40 °C to +70 °C |
-| **10/100/1000 Ethernet Ports** | 3 |
+| **10/100/1000 以太网端口** | 3 |
 | **1G Ethernet with PoE‑IN** | One, Ether1 802.3 bt |
-| **PoE-In input Voltage 42-57 V** | 42-57 V |
+| **PoE-In 输入电压 42-57 V** | 42-57 V |
 | **1G Ethernet with PoE‑OUT** | Passive PoE up to 57V (Ether2- Ether3) |
-| **10G SFP+ Ports** | 3 |
+| **10G SFP+ 端口** | 3 |
 | **Number of DC inputs** | 2 (2-pin screw terminal, PoE-In) |
 | **2-pin screw terminal input Voltage** | 12-57 V |
 | **Number of DC-out ports** | 3, DC1-DC3 Max total out 3.6 A |
 | **Max power consumption (without attachments)** | 6 W |
 | **Max power consumption** | 160 W |
-| **CPU Temperature Monitor** | Yes |
+| **CPU 温度监控** | 是 |
 | **Ingress Protection** | IP66 |
 | **Dimensions** | 406 × 116 × 76 mm |
 

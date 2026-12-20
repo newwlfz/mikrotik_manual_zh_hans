@@ -8,7 +8,7 @@ tags:
   - 'capsman'
 source: https://manual.mikrotik.com/docs/wireless/wifi/capsman
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -24,10 +24,10 @@ CAPsMAN（Controlled Access Point system Manager）通过一台路由器管理�
 
 ## 各部分运行位置 {#what-runs-where}
 
-| | CAPsMAN router | CAP (access point) |
+| | CAPsMAN 路由器 | CAP（接入点） |
 | :-- | :-- | :-- |
 | Service | `/interface/wifi/capsman` with `enabled=yes` | `/interface/wifi/cap` with `enabled=yes` |
-| Wi-Fi settings | Configuration, channel, security and datapath profiles; provisioning rules | Each radio has `configuration.manager=capsman` and gets its settings from CAPsMAN; the CAP keeps its bridge, its datapath and, for `wifi-qcom-ac`, its VLAN settings |
+| Wi-Fi 设置 | 配置、信道、安全和 datapath 配置文件；预配规则 | 每个射频设置 `configuration.manager=capsman`，并从 CAPsMAN 获取设置；CAP 保留其网桥、datapath，对于 `wifi-qcom-ac`，还保留其 VLAN 设置 |
 | Wi-Fi interfaces | One interface for each radio and SSID of every CAP, in `/interface/wifi` | Its own radios, set by CAPsMAN |
 | Client traffic | Only when the CAPs send it to CAPsMAN | Forwarded by the CAP itself, unless sent to CAPsMAN |
 

@@ -9,7 +9,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -409,11 +409,11 @@ add interface=station-wlan connect=no mac-address=02:00:00:00:30:03
 
 **集成无线接口频率表：**
 
-| Board name | Wireless interfaces | Frequency range [MHz] | Supported channel widths [MHz] |
+| 设备型号 | 无线接口数量 | 频率范围 [MHz] | 支持的通道宽度 [MHz] |
 | :-- | --: | :-- | :-- |
 | 2011UAS-2HnD | 1 | 2312-2732 | 20,40 |
-| 751G-2HnD | 1 | 2200-2700 | 20,40 and advanced channel support |
-| 751U-2HnD | 1 | 2200-2700 | 20,40 and advanced channel support |
+| 751G-2HnD | 1 | 2200-2700 | 20,40 并支持高级通道 |
+| 751U-2HnD | 1 | 2200-2700 | 20,40 并支持高级通道 |
 | 911-2Hn | 1 | 2312-2732 | 20,40 |
 | 911-5HacD | 1 | 4920-6100 | 20,40,80 |
 | 911-5Hn | 1 | 4920-6100 | 5,10,20,40 |
@@ -425,7 +425,7 @@ add interface=station-wlan connect=no mac-address=02:00:00:00:30:03
 | 912UAG-5HPnD /-OUT | 1 | 4920-6100 | 5,10,20,40 |
 | 912UAG-6HPnD /-OUT | 1 | 5500-6500 | 20,40 |
 | 921GS-5HPacD-15S /-19S | 1 | 4920-6100 | 5<sup>1</sup>,10<sup>1</sup>,20,40,80 |
-| 22UGS-5HPacD2HnD | 2 | 4920-5925,2412-2482 | 20,40,80 and 20,40 |
+| 22UGS-5HPacD2HnD | 2 | 4920-5925,2412-2482 | 20,40,80 和 20,40 |
 | 921UAGS-5SHPacD-NM | 1 | 4920-6100 | 20,40,80 |
 | 921UAGS-5SHPacT-NM | 1 | 4920-6100 | 20,40,80 |
 | 922UAGS-5HPacD /-NM | 1 | 4920-6100 | 20,40,80 |
@@ -434,9 +434,9 @@ add interface=station-wlan connect=no mac-address=02:00:00:00:30:03
 | 951G-2HnD | 1 | 2312-2732 | 20,40 |
 | 951Ui-2HnD | 1 | 2312-2732 | 20,40 |
 | 951Ui-2nD | 1 | 2312-2732 | 20,40 |
-| 952Ui-5ac2nD /-TC | 2 | 2312-2732,4920-6100 | 20,40 and 20,40,80 |
+| 952Ui-5ac2nD /-TC | 2 | 2312-2732,4920-6100 | 20,40 和 20,40,80 |
 | 953GS-5HnT /-RP | 1 | 4920-6100 | 5,10,20,40 |
-| 962UiGS-5HacT2HnT | 2 | 2312-2732,4920-6100 | 20,40 and 20,40,80 |
+| 962UiGS-5HacT2HnT | 2 | 2312-2732,4920-6100 | 20,40 和 20,40,80 |
 | cAP2n | 1 | 2312-2732 | 20,40 |
 | cAP2nD | 1 | 2312-2732 | 20,40 |
 | cAPL-2nD | 1 | 2312-2732 | 20,40 |
@@ -445,19 +445,19 @@ add interface=station-wlan connect=no mac-address=02:00:00:00:30:03
 | Disc-5nD | 1 | 4920-6100 | 20,40 |
 | DynaDishG-5HacD | 1 | 4920-6100 | 5<sup>1</sup>,10<sup>1</sup>,20,40,80 |
 | DynaDishG-6HnD | 1 | 5500-6500 | 20,40 |
-| Groove52HPn | 1 | 4920-6100,2312-2732 | 5,10,20,40 and 5,10,20,40 |
-| GrooveA-52HPn | 1 | 4920-6100,2312-2732 | 5,10,20,40 and 5,10,20,40 |
-| GrooveG-52HPacn | 1 | 4920-6100,2312-2732 | 20,40,80 and 20,40 |
-| GrooveGA-52HPacn | 1 | 4920-6100,2312-2732 | 20,40,80 and 20,40 |
+| Groove52HPn | 1 | 4920-6100,2312-2732 | 5,10,20,40 和 5,10,20,40 |
+| GrooveA-52HPn | 1 | 4920-6100,2312-2732 | 5,10,20,40 和 5,10,20,40 |
+| GrooveG-52HPacn | 1 | 4920-6100,2312-2732 | 20,40,80 和 20,40 |
+| GrooveGA-52HPacn | 1 | 4920-6100,2312-2732 | 20,40,80 和 20,40 |
 | LDF-5nD | 1 | 4920-6100 | 20,40 |
 | LHG-5nD | 1 | 4920-6100 | 20,40 |
 | mAP2n | 1 | 2312-2732 | 20,40 |
 | mAP2nD | 1 | 2312-2732 | 20,40 |
 | mAPL-2nD | 1 | 2312-2732 | 20,40 |
-| Metal2SHPn | 1 | 2200-2700 | 20,40 and advanced channel support |
-| Metal5SHPn | 1 | 4800-6100 | 5,10,20,40 and advanced channel support |
+| Metal2SHPn | 1 | 2200-2700 | 20,40 并支持高级通道 |
+| Metal5SHPn | 1 | 4800-6100 | 5,10,20,40 并支持高级通道 |
 | Metal9HPn | 1 | 902-928 | 5,10,20 |
-| MetalG-52SHPacn | 1 | 4920-6100,2312-2732 | 20,40,80 and 20,40 |
+| MetalG-52SHPacn | 1 | 4920-6100,2312-2732 | 20,40,80 和 20,40 |
 | OmniTikG-5HacD | 1 | 4920-6100 | 20,40,80 |
 | OmniTikPG-5HacD | 1 | 4920-6100 | 20,40,80 |
 | OmniTIKU-5HnD | 1 | 4800-6100 | 5,10,20,40 |
@@ -465,7 +465,7 @@ add interface=station-wlan connect=no mac-address=02:00:00:00:30:03
 | QRTG-2SHPnD | 1 | 2312-2732 | 20,40 |
 | SEXTANTG-5HPnD | 1 | 4920-6100 | 20,40 |
 | SXT2nDr2 | 1 | 2312-2732 | 20,40 |
-| SXT5HacD2n | 2 | 2312-2732,4920-6100 | 5<sup>1</sup>,10<sup>1</sup>,20,40 and 5<sup>1</sup>,10<sup>1</sup>,20,40,80 |
+| SXT5HacD2n | 2 | 2312-2732,4920-6100 | 5<sup>1</sup>,10<sup>1</sup>,20,40 和 5<sup>1</sup>,10<sup>1</sup>,20,40,80 |
 | SXT5HPnDr2 | 1 | 4920-6100 | 20,40 |
 | SXT5nDr2 | 1 | 4920-6100 | 20,40 |
 | SXTG-2HnD | 1 | 2200-2700 | 20,40 |
@@ -476,17 +476,17 @@ add interface=station-wlan connect=no mac-address=02:00:00:00:30:03
 | SXTG-6HPnD | 1 | 5500-6500 | 20,40 |
 | SXTsq2nD | 1 | 2312-2484 | 20,40 |
 | wAP2nD /-BE | 1 | 2312-2732 | 20,40 |
-| wAPG-5HacT2HnD /-BE | 2 | 2312-2732,4920-6100 | 20,40 and 20,40,80 |
+| wAPG-5HacT2HnD /-BE | 2 | 2312-2732,4920-6100 | 20,40 和 20,40,80 |
 | R11e-2HnD | 1 | 2312-2732 | 20,40 |
 | R11e-2HPnD | 1 | 2312-2732 | 20,40 |
 | R11e-5HacD | 1 | 4920-6100 | 20,40,80 |
 | R11e-5HacT | 1 | 4920-6100 | 20,40,80 |
 | R11e-5HnD | 1 | 4920-6100 | 20,40 |
-| R2SHPn | 1 | 2200-2700 | 20,40 and advanced channel support |
-| R52H | 1 | 4920-6100,2192-2507 | 20 and 20 |
-| R52HnD | 1 | 4800-6100,2200-2700 | 20,40 and 20,40 |
-| R52nM | 1 | 4800-6100,2200-2700 | 20,40 and 20,40 and advanced channel support |
-| R5SHPn | 1 | 4800-6100 | 20,40 and advanced channel support |
+| R2SHPn | 1 | 2200-2700 | 20,40 并支持高级通道 |
+| R52H | 1 | 4920-6100,2192-2507 | 20 和 20 |
+| R52HnD | 1 | 4800-6100,2200-2700 | 20,40 和 20,40 |
+| R52nM | 1 | 4800-6100,2200-2700 | 20,40 和 20,40 并支持高级通道 |
+| R5SHPn | 1 | 4800-6100 | 20,40 并支持高级通道 |
 
 **Notes:**
 

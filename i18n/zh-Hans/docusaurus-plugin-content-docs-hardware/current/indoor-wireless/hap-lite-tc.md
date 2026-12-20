@@ -3,9 +3,10 @@ title: "hAP lite TC"
 slug: /hap-lite-tc
 source: https://manual.mikrotik.com/hardware/hap-lite-tc
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-lite-tc-b85748c1a4df75217b1913049f329293.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -94,7 +95,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -112,20 +113,20 @@ reset 按钮有三种功能：
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | RB941-2nD-TC |
 | **Architecture** | SMIPS |
-| **CPU** | QCA9533, 1 core, 650 MHz |
+| **CPU** | QCA9533，1 核，650 MHz |
 | **Switch chip model** | QCA9533-BL3A |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 32 MB |
 | **Storage** | 16 MB FLASH |
-| **MTBF** | Approximately 100'000 hours at 25 °C |
+| **MTBF** | 在 25 °C 下约 100'000 小时 |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 2x2, 1.5 dBi, Wi-Fi 4, 300 Mbit/s |
 | **Ethernet** | 4 × 10/100 |
-| **DC inputs** | 1 (MicroUSB) |
-| **microUSB input voltage** | 5 V |
+| **DC 输入** | 1（MicroUSB） |
+| **microUSB 输入电压** | 5 V |
 | **Max power consumption** | 3.5 W |
 | **Cooling type** | Passive |
 | **Operating temperature** | -20 °C to +70 °C |

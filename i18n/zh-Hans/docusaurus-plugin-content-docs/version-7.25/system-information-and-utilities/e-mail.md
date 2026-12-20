@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/e-mail
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "电子邮件"
-translated_at: "2026-12-17T08:43:47.904Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -111,7 +111,7 @@ Gmail 不接受来自路由器等设备的 Google 账号密码。请为你的 Go
 
 当邮件无法发送时，命令会以 `failure:` 消息终止，且 `last-status` 为 `failed`：
 
-| Message | Meaning |
+| 消息 | 含义 |
 | :-- | :-- |
 | `TLS handshake failed (timeout)` | `tls=yes` against a STARTTLS port such as 587. Use `tls=starttls`. |
 | `TLS not supported by server` | `tls=starttls`, but the server does not offer STARTTLS. The router does not fall back to an unencrypted connection. |

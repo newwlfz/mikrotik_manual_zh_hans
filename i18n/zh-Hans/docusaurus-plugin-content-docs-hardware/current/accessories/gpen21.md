@@ -3,9 +3,10 @@ title: "GPEN21"
 slug: /gpen21
 source: https://manual.mikrotik.com/hardware/gpen21
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/gpen21-f11734562c252e75353ee732b1f4b616.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -112,32 +113,32 @@ GPEN21 内置备份 SwOS 固件，当标准固件损坏或升级失败时，可�
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | GPEN21 |
 | **Switch chip model** | 88E6341 |
 | **Operating system** | SwOS Lite |
 | **Number of DC inputs** | 2 (DC jack, PoE-in) |
 | **Input voltage** | 12-57 V, passive PoE or 802.3af/at |
-| **DC jack input voltage** | 12-57 V |
+| **DC 插孔输入电压** | 12-57 V |
 | **PoE-in** | 802.3af/at |
 | **PoE-in input voltage** | 12-57 V |
 | **PoE-out ports** | Ether2 |
-| **PoE out** | Passive PoE up to 57 V |
+| **PoE 输入** | 802.3af/at |
 | **Low voltage PoE-out current limit** | 850 mA |
 | **High voltage PoE-out current limit** | 625 mA |
 | **Max total out** | 850 mA |
-| **10/100/1000 Ethernet ports** | 2 |
+| **10/100/1000 以太网端口** | 2 |
 | **1G Ethernet ports with PoE-out** | 1 |
-| **SFP ports** | 1 |
+| **SFP 端口** | 1 |
 | **Max power consumption** | 30 W |
 | **Max power consumption without attachments** | 3 W |
 | **Cooling type** | Passive |
 | **Mode button** | Yes |
 | **Operating temperature** | -20 °C to +70 °C |
-| **MTBF** | Approximately 100,000 hours at 25 °C |
+| **MTBF** | 在 25 °C 下约 100,000 小时 |
 | **Certification** | CE, EAC, ROHS |
-| **IP rating** | IP20 |
+| **IP 等级** | IP20 |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/gpen21
 

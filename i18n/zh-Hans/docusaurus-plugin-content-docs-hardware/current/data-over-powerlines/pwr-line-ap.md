@@ -3,9 +3,10 @@ title: "PWR-LINE AP"
 slug: /pwr-line-ap
 source: https://manual.mikrotik.com/hardware/pwr-line-ap
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/pwr-line-ap-3c17670e0eecf1811a8a7dd456e572ca.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -86,23 +87,23 @@ PWR-LINE AP 是一款小型无线接入点，配备单个以太网端口、内�
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | PL7411-2nD (EU plug), PL6411-2nD (US plug) |
 | **Architecture** | MIPSBE |
-| **CPU** | QCA9533, 1 core, 650 MHz |
-| **PLC chipset** | AR7420 |
+| **CPU** | QCA9533，1 核，650 MHz |
+| **PLC 芯片组** | AR7420 |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 64 MB |
 | **Storage** | 16 MB, Flash |
-| **10/100 Ethernet ports** | 1 |
+| **10/100 以太网端口** | 1 |
 | **Wireless** | 2.4 GHz 802.11b/g/n, Wi-Fi 4, 2 chains, 300 Mbit/s |
 | **Antenna gain** | 1.5 dBi |
-| **AC input range** | 100-240 V, 50-60 Hz |
+| **AC 输入范围** | 100-240 V，50-60 Hz |
 | **Max power consumption** | 7 W |
 | **Dimensions** | 50 × 68 × 33 mm |
 | **Operating temperature** | -20 °C to +60 °C |
-| **MTBF** | Approximately 100,000 hours at 25 °C |
+| **MTBF** | 在 25 °C 下约 100,000 小时 |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/pwr_line_ap
 

@@ -3,9 +3,10 @@ title: "CRS326-24S+2Q+RM"
 slug: /crs326-24s-plus-2q-plus-rm
 source: https://manual.mikrotik.com/hardware/crs326-24s-plus-2q-plus-rm
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS326-24S+2Q+RM front panel with 24 SFP+ ports and two QSFP+ ports](/img/9ab3febba35a1f79.webp)
@@ -78,18 +79,18 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## 规格 {#specifications}
 
-| **Product Code** | CRS326-24S+2Q+RM |
+| **产品代码** | CRS326-24S+2Q+RM |
 | --- | --- |
 | **CPU** | QCA9531, 650 MHz |
 | **CPU Architecture** | MIPSBE |
 | **CPU Core Count** | 1 |
 | **Switch Chip Model** | 98DX8332 |
-| **RAM** | 128 MB (64 MB on early hardware revisions) |
+| **RAM** | 128 MB（早期硬件版本为 64 MB） |
 | **Storage** | 16 MB Flash |
-| **10/100 Ethernet (RJ45)** | 1 |
-| **10G SFP+ Ports** | 24 |
-| **40G QSFP+ Ports** | 2 |
-| **USB Type-A Port** | 1 |
+| **10/100 以太网（RJ45）** | 1 |
+| **10G SFP+ 端口** | 24 |
+| **40G QSFP+ 端口** | 2 |
+| **USB Type-A 端口** | 1 |
 | **Serial Console (RJ45)** | 1 |
 | **Operating System** | RouterOS v7 (license level 5) / SwOS (dual boot) |
 | **Operating Temperature** | -20 °C to +60 °C |

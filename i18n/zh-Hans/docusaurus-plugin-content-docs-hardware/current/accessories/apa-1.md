@@ -3,9 +3,10 @@ title: "APA-1"
 slug: /apa-1
 source: https://manual.mikrotik.com/hardware/apa-1
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/apa-1-46b4045123399ec6545e14f1fd6ce9a0.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -65,7 +66,7 @@ APA-1 是一款汽车电源适配器，具备过压保护及其他安全功能�
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
 | **Product code** | APA-1 |
 | **Number of DC inputs** | 1 (3-pin terminal) |
@@ -76,7 +77,7 @@ APA-1 是一款汽车电源适配器，具备过压保护及其他安全功能�
 | **Dimensions** | 86 × 16 × 31 mm |
 | **Operating temperature** | -40 °C to +85 °C |
 | **Certification** | CE, E-MARK, EAC, ROHS |
-| **IP rating** | IP20 |
+| **IP 等级** | IP20 |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/apa_1
 

@@ -8,7 +8,7 @@ tags:
   - 'filtering'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -90,13 +90,13 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 
 默认防火墙会丢弃从 `LAN` 接口列表之外的接口到达的路由协议数据包。在此类接口上运行的路由协议（例如在通往另一台路由器的链路上运行 OSPF）将无法获得邻居。请在丢弃其余数据包的规则之前接受该协议，并匹配接口或邻居的地址，以免该规则将该协议开放给整个互联网。`bridge` 的端口不需要规则：其数据包从网桥到达，而网桥位于 `LAN` 列表中。
 
-| Protocol | Rule matcher |
+| 协议 | 规则匹配器 |
 | :-- | :-- |
-| OSPF | `protocol=ospf` (IP protocol 89), in `/ip/firewall/filter` and, for OSPFv3, in `/ipv6/firewall/filter` |
-| BFD (single hop) | `protocol=udp dst-port=3784`, in `/ip/firewall/filter` and, for BFD over IPv6, in `/ipv6/firewall/filter` |
+| OSPF | `protocol=ospf`（IP 协议 89），位于 `/ip/firewall/filter` 中；对于 OSPFv3，位于 `/ipv6/firewall/filter` 中 |
+| BFD（单跳） | `protocol=udp dst-port=3784`，位于 `/ip/firewall/filter` 中；对于 IPv6 上的 BFD，位于 `/ipv6/firewall/filter` 中 |
 | BFD (multihop, also `check-gateway=bfd`) | `protocol=udp dst-port=4784` with the neighbor's `src-address` |
 | RIP | `protocol=udp dst-port=520` |
-| RIPng | `protocol=udp dst-port=521`, in `/ipv6/firewall/filter` |
+| RIPng | `protocol=udp dst-port=521`，位于 `/ipv6/firewall/filter` 中 |
 | BGP | `protocol=tcp dst-port=179` |
 
 要在 ether2 上运行 OSPF 和 BFD（ether2 是通往另一台路由器且不是网桥端口的链路）：

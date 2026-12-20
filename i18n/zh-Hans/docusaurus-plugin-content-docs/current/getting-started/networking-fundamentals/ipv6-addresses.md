@@ -9,7 +9,7 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals/ipv6-addresses
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -141,8 +141,8 @@ IPv6 没有**广播地址**。组播完全取代广播。
 
 | Address | Description |
 | :-- | :-- |
-| **IPv4-compatible address** | Deprecated. It was used by dual-stack nodes that communicate with IPv6 over an IPv4 infrastructure: IPv6 traffic to such a destination is encapsulated in an IPv4 header and sent over the IPv4 network. The format is `::w.x.y.z`, where `w.x.y.z` is a public IPv4 address in dotted-decimal notation. |
-| **IPv4-mapped address** | Represents an IPv4-only node to an IPv6 node, for internal use only. It is never used as the source or destination address of an IPv6 packet. The format is `::ffff:w.x.y.z`, where `w.x.y.z` is an IPv4 address in dotted-decimal notation. |
+| **IPv4-compatible address** | 已弃用。曾用于通过 IPv4 基础设施与 IPv6 通信的双栈节点：发往此类目标的 IPv6 流量会被封装在 IPv4 头部中，并通过 IPv4 网络发送。格式为 `::w.x.y.z`，其中 `w.x.y.z` 是采用点分十进制表示法的公网 IPv4 地址。 |
+| **IPv4-mapped address** | 用于向 IPv6 节点表示仅支持 IPv4 的节点，仅供内部使用。它从不用作 IPv6 数据包的源地址或目的地址。格式为 `::ffff:w.x.y.z`，其中 `w.x.y.z` 是采用点分十进制表示法的 IPv4 地址。 |
 
 ### 组播地址 {#multicast-address}
 

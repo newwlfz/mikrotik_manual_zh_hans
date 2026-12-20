@@ -7,7 +7,7 @@ tags:
   - 'netinstall'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/netinstall/netinstall-linux
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:16:33.278Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -95,11 +95,11 @@ netinstall-cli [-r] [-e] [-b] [-m [-o]] [-f] [-c] [-v] [--reboot] [--shutdown] [
 
 ### 脚本和许可证密钥 {#scripts-and-license-key}
 
-| Option | Description |
+| 选项 | 描述 |
 | :-- | :-- |
-| **-s \<userscript>** | Install a custom default configuration script. It replaces the default configuration script of RouterOS (see `/system/default-configuration/custom-script/print`). The script stays on the device through RouterOS upgrades and is used after each configuration reset, until the device is reinstalled with another script or without one. |
-| **-sm \<modescript>** | A script that runs once, on the first start after the installation, before the custom or default configuration script. Use it to set [device-mode](/docs/system-information-and-utilities/device-mode), protected RouterBOOT and other settings during deployment. RouterOS removes the script after it has run. If the script changes device-mode, the device reboots immediately after the script. |
-| **-k \<keyfile>** | Install a license key from a `.key` file. |
+| **-s \<userscript>** | 安装自定义默认配置脚本。该脚本替换 RouterOS 的默认配置脚本（参见 `/system/default-configuration/custom-script/print`）。该脚本在 RouterOS 升级后仍保留在设备上，并在每次配置重置后使用，直到设备通过另一个脚本或不使用脚本重新安装。 |
+| **-sm \<modescript>** | 仅在安装后的首次启动时运行一次的脚本，在自定义或默认配置脚本之前运行。用于在部署期间设置 [device-mode](/docs/system-information-and-utilities/device-mode)、受保护的 RouterBOOT 和其他设置。脚本运行后，RouterOS 会将其删除。如果该脚本更改 device-mode，设备会在脚本运行后立即重启。 |
+| **-k \<keyfile>** | 从 `.key` 文件安装许可证密钥。 |
 
 ### 多台设备 {#several-devices}
 
@@ -113,11 +113,11 @@ netinstall-cli [-r] [-e] [-b] [-m [-o]] [-f] [-c] [-v] [--reboot] [--shutdown] [
 
 ### Network
 
-| Option | Description |
+| 选项 | 描述 |
 | :-- | :-- |
-| **-i \<interface>** | The network interface to use. `netinstall-cli` gives the device the next address after the interface address (for example 192.168.88.3 for 192.168.88.2/24). |
-| **-a \<client-ip>** | The IP address to give the device. Without `-i`, `netinstall-cli` selects the interface itself and prints it (**Using interface eth0**). Use `-a` or `-i`. |
-| **--mac \<mac address>** | Install only the device with this MAC address. BOOTP requests from other devices are ignored (**Ignoring XX:XX:XX:XX:XX:XX, wrong MAC address**). |
+| **-i \<interface>** | 要使用的网络接口。`netinstall-cli` 会为设备分配接口地址之后的下一个地址（例如，接口地址为 192.168.88.2/24 时，设备地址为 192.168.88.3）。 |
+| **-a \<client-ip>** | 要分配给设备的 IP 地址。未指定 `-i` 时，`netinstall-cli` 会自行选择接口并打印该接口（**Using interface eth0**）。使用 `-a` 或 `-i`。 |
+| **--mac \<mac address>** | 仅安装具有此 MAC 地址的设备。来自其他设备的 BOOTP 请求将被忽略（**Ignoring XX:XX:XX:XX:XX:XX, wrong MAC address**）。 |
 
 ### 其他选项 {#other-options}
 

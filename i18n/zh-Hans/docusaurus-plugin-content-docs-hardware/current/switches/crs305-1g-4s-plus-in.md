@@ -3,9 +3,10 @@ title: "CRS305-1G-4S+IN"
 slug: /crs305-1g-4s-plus-in
 source: https://manual.mikrotik.com/hardware/crs305-1g-4s-plus-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS305-1G-4S+IN](/img/7ff531321da06c88.jpg)
@@ -92,25 +93,25 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 描述 |
 | --- | --- |
 | **Product Code** | CRS305-1G-4S+IN |
 | **Architecture** | ARM 32-bit |
-| **CPU** | 98DX3236, 2 core, 800 MHz |
+| **CPU** | 98DX3236，2 核，800 MHz |
 | **Switch chip model** | 98DX3236 |
 | **RAM** | 512 MB |
 | **Storage** | 16 MB, Flash |
-| **10/100/1000 Ethernet ports** | 1 |
-| **SFP+ ports** | 4 (up to 10 Gbit per port) |
-| **PoE-in** | 802.3af/at, 12-57 V |
-| **DC jack input voltage** | 12-57 V |
+| **10/100/1000 以太网端口** | 1 |
+| **SFP+ 端口** | 4（每端口最高 10 Gbit） |
+| **PoE-in** | 802.3af/at，12-57 V |
+| **DC 插孔输入电压** | 12-57 V |
 | **Max power consumption** | 18 W |
 | **Max power consumption without attachments** | 10 W |
 | **Dimensions** | 141 × 115 × 28 mm |
 | **Operating temperature** | -40 °C to +70 °C |
 | **Operating System** | RouterOS / SwOS (dual boot) |
 | **Certification** | CE, EAC, ROHS |
-| **IP rating** | IP20 |
+| **IP 等级** | IP20 |
 
 有关该产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/crs305_1g_4s_in
 

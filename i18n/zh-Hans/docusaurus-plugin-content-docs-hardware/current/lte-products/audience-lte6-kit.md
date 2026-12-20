@@ -3,9 +3,10 @@ title: "Audience LTE6 kit"
 slug: /audience-lte6-kit
 source: https://manual.mikrotik.com/hardware/audience-lte6-kit
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![Audience LTE6 kit](/img/3a70e73b88a06312.webp)
@@ -256,7 +257,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBD25GR-5HPacQD2HPnD&R11e-L
 
 ## WLAN / WCDMA / LTE / 5G
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | WLAN | 2400-2483.5 MHz / 20 dBm |
+| 工作频率 / 最大输出功率 | WLAN | 2400-2483.5 MHz / 20 dBm |
 | --- | --- | --- |
 | 5150-5250 MHz / 23 dBm | | |
 | 5250-5350 MHz / 20 dBm | | |

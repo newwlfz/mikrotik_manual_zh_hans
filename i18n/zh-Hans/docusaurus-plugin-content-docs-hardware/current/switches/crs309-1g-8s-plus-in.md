@@ -3,9 +3,10 @@ title: "CRS309-1G-8S+IN"
 slug: /crs309-1g-8s-plus-in
 source: https://manual.mikrotik.com/hardware/crs309-1g-8s-plus-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS309-1G-8S+IN](/img/50559d4a3b03e7db.jpg)
@@ -93,16 +94,16 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## 规格 {#specifications}
 
-| **Product Code** | CRS309‑1G‑8S+IN |
+| **产品代码** | CRS309‑1G‑8S+IN |
 | --- | --- |
-| **CPU** | 98DX8208, 800 MHz |
+| **CPU** | 98DX8208，800 MHz |
 | **CPU Architecture** | ARM 32bit |
 | **CPU Core Count** | 2 |
 | **Switch Chip Model** | 98DX8208 |
 | **RAM** | 512 MB |
 | **Storage** | 16 MB Flash |
-| **1G Ethernet (RJ45)** | 1 |
-| **10G SFP+ Ports** | 8 |
+| **1G 以太网（RJ45）** | 1 |
+| **10G SFP+ 端口** | 8 |
 | **Operating System** | RouterOS / SwOS (Dual boot) |
 | **Operating Temperature** | ‑40 °C to +70 °C |
 | **Case Dimensions** | 272 × 191 × 44 mm |

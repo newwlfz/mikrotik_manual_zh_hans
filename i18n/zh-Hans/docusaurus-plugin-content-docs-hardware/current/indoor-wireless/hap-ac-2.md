@@ -3,10 +3,10 @@ title: "hAP ac²"
 slug: /hap-ac-2
 source: https://manual.mikrotik.com/hardware/hap-ac-2
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T17:59:39.669Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-ac-2-6f4ca2aa639f850fc644bd206dafcaa0.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -87,20 +87,20 @@ RouterOS 除了本文档所述内容外，还包含许多配置选项。有关�
 | --- | --- |
 | **Product code** | RBD52G-5HacD2HnD-TC |
 | **Architecture** | ARM 32bit |
-| **CPU** | IPQ-4018, 4 cores, 488-896 (auto) MHz |
+| **CPU** | IPQ-4018，4 核，488-896 (auto) MHz |
 | **Switch chip model** | IPQ-4018 |
 | **Operating system** | RouterOS, license 4 |
 | **RAM** | 128 MB |
 | **Storage** | 16 MB FLASH |
-| **MTBF** | Approximately 100'000 hours at 25 °C |
-| **Wi-Fi speed** | AC1200 |
+| **MTBF** | 25 °C 下约 100'000 小时 |
+| **Wi-Fi 速度** | AC1200 |
 | **Wireless 2.4 GHz** | 802.11b/g/n, 2x2, 2.5 dBi, Wi-Fi 4, 300 Mbit/s |
 | **Wireless 5 GHz** | 802.11a/n/ac, 2x2, 2.5 dBi, Wi-Fi 5, 867 Mbit/s |
 | **Ethernet** | 5 × 1G |
-| **USB** | 1, USB type A |
-| **DC inputs** | 2 (DC jack, PoE-IN) |
+| **USB** | 1，USB type A |
+| **DC 输入** | 2（DC jack，PoE-IN） |
 | **DC jack input voltage** | 12-30 V |
-| **PoE in** | Passive PoE |
+| **PoE 输入** | Passive PoE |
 | **PoE in voltage** | 18-28 V |
 | **Max USB current** | 1 A |
 | **Max power consumption** | 21 W |
@@ -108,7 +108,7 @@ RouterOS 除了本文档所述内容外，还包含许多配置选项。有关�
 | **Cooling type** | Passive |
 | **Dimensions** | 34 × 119 × 98 mm |
 | **Operating temperature** | -40 °C to +50 °C |
-| **IP rating** | IP20 |
+| **IP 等级** | IP20 |
 | **Mode button** | Yes |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 

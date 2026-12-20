@@ -3,9 +3,10 @@ title: "CSS610-8P-2S+IN"
 slug: /css610-8p-2s-plus-in
 source: https://manual.mikrotik.com/hardware/css610-8p-2s-plus-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CSS610-8P-2S+IN](/img/fd085e20cc2dad2e.jpg)
@@ -145,7 +146,7 @@ CAN ICES-003 (B) / NMB-003 (B)
 
 ![UKCA mark](/img/387853c20d5a4c82.gif)
 
-| **(EN) Technical Specifications / (DE) Technische Spezifikationen / (FR) Spécifications techniques/ (IT) Specifiche tecniche / (ES) Especificaciones técnicas / (RU) Технические характеристики:** | | |
+| **技术规格** | | |
 | --- | --- | --- |
 | (EN) Product Power Input Options (DE) Produkt Stromquellen Optionen (FR) Options d'entrée d'alimentation du produit (IT) Opzioni di ingresso alimentazione del prodotto (ES) Opciones de entrada de energía del producto (RU) Варианты входной мощности продукта | (EN) IP class of the enclosure (DE) IP-Klasse des Gehäuses (FR) Classe IP du boîtier (IT) Classe IP della custodia (ES) Clase de IP del recinto (RU) Класс защиты корпуса IP | (EN) Operating Temperature (DE)Betriebstemperatur (FR) température de fonctionnement (IT) temperatura di esercizio (ES) Temperatura de funcionamiento (RU) Рабочая Температура |
-| AC input (100 - 240 V AC) DC Jack (48 - 57 V DC) | IP20 | ±0°..+60°C |
+| AC 输入（100 - 240 V AC）DC Jack（48 - 57 V DC） | IP20 | ±0°..+60°C |

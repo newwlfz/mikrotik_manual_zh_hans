@@ -3,9 +3,10 @@ title: "RBM33G"
 slug: /rbm33g
 source: https://manual.mikrotik.com/hardware/rbm33g
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![RBM33G](/img/c3cd190322c3d0c9.jpg)
@@ -82,29 +83,29 @@ RouterOS 是所有 RouterBOARD 路由器的操作系统。请参阅文档：http
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 说明 |
 | --- | --- |
 | **Product Code** | RBM33G |
 | **Architecture** | MMIPS |
-| **CPU** | MT7621A, 2 core, 880 MHz |
+| **CPU** | MT7621A，2 核，880 MHz |
 | **RAM** | 256 MB |
-| **Storage** | 16 MB, FLASH |
-| **Operating System** | RouterOS (license level 4) |
+| **Storage** | 16 MB，FLASH |
+| **Operating System** | RouterOS（许可证级别 4） |
 | **10/100/1000 Ethernet ports** | 3 |
 | **USB port** | 1 × USB 3.0 type-A |
 | **SIM slots** | 2 × Mini SIM |
 | **M.2 slots** | 1 |
 | **miniPCIe slots** | 2 |
-| **Serial console port** | RS232 + GPIO header |
-| **Number of DC inputs** | 2 (DC jack, PoE-in) |
-| **PoE-in** | Passive PoE, 11-28 V |
+| **Serial console port** | RS232 + GPIO 排针 |
+| **Number of DC inputs** | 2（DC 插孔，PoE-in） |
+| **PoE-in** | 无源 PoE，11-28 V |
 | **DC jack input voltage** | 11-28 V |
 | **Max power consumption** | 24 W |
 | **Max power consumption without attachments** | 5 W |
-| **Cooling type** | Passive |
+| **Cooling type** | 被动散热 |
 | **Operating temperature** | -40 °C to +70 °C |
-| **MTBF** | Approximately 100,000 hours at 25 °C |
-| **Certification** | CE, EAC, ROHS |
+| **MTBF** | 在 25 °C 下约 100,000 小时 |
+| **Certification** | CE、EAC、ROHS |
 
 有关该产品的更多信息、规格和图片，请访问产品网页：https://mikrotik.com/product/rbm33g
 
@@ -161,7 +162,7 @@ M33 的引脚定义如下：
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 开机时按住此按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式（总计 10 秒）。

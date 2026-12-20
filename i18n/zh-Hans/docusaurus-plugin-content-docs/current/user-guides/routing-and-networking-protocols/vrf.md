@@ -8,7 +8,7 @@ tags:
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/vrf
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T12:04:07.039Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -150,7 +150,7 @@ Columns: NAME, PORT, PROTO, VRF, MAX-SESSIONS
 
 支持 VRF 的服务及其使用的参数：
 
-| Service | Configuration |
+| 服务 | 配置 |
 | :-- | :-- |
 | [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp) | <code>/routing/bgp/template/add name=bgp-template1 vrf=vrf1</code><br/><code>/routing/bgp/vpls/add name=bgp-vpls1 site-id=10 vrf=vrf1</code><br/><code>/routing/bgp/vpn/add instance=bgp1 vrf=vrf1 ...</code> |
 | [DHCP relay](/docs/network-management/dhcp/relay) | <code>/ip/dhcp-relay/add dhcp-server-vrf=vrf1 ...</code><br/>Not needed when the DHCP server is in the same VRF as the client. |

@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T12:04:07.039Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -122,7 +122,7 @@ language site (newwlfz/mikrotik_manual_zh_hans)
 
 环境变量覆盖仍然优先，因此本地预览和派生仓库无需编辑注册表：
 
-| Variable | Overrides |
+| 变量 | 覆盖项 |
 | --- | --- |
 | `SITE_LOCALE` | Which locale this build produces (default: `default`) |
 | `SITE_URL` / `BASE_URL` | The build's own origin / path prefix |

@@ -365,9 +365,9 @@ FOTA（Firmware Over-The-Air，空中固件升级）。这些调制解调器没�
 
 DFOTA（Delta Firmware Over-The-Air，增量空中固件升级）。这些调制解调器具有按版本划分的子文件夹 `modem/<model>/<currentVersion>/<targetVersion>_image`，其中 targetVersion 是从当前固件版本可用的最新升级版本。如果当前固件版本较旧，可能需要多步升级。
 
-| Modem model | Note |
+| 调制解调器型号 | 备注 |
 |---|---|
-| EC200A-EU | Supports Offline DFOTA upgrade with the latest RouterOS v7 versions. In older versions the modem downloads the firmware itself over its LTE connection |
+| EC200A-EU | 支持使用最新的 RouterOS v7 版本进行离线 DFOTA 升级。在较旧版本中，调制解调器会通过其 LTE 连接自行下载固件 |
 | EP06-A | - |
 | EG06-A | - |
 | EG12-EA | - |
@@ -375,11 +375,11 @@ DFOTA（Delta Firmware Over-The-Air，增量空中固件升级）。这些调制
 | EG120K-EA | - |
 | RG502Q-EA | - |
 | RG520F-EU | - |
-| RG520F-EUX | Special modem FW version for ATL 5G R16 (ATLGM&RG520F-EU) |
-| RG650E-EU | This modem uses an A/B System Update mechanism instead of DFOTA. As the complete firmware image is written to the inactive system partition, the firmware package is significantly larger than a typical DFOTA package |
+| RG520F-EUX | 用于 ATL 5G R16（ATLGM&RG520F-EU）的专用调制解调器固件版本 |
+| RG650E-EU | 该调制解调器使用 A/B 系统更新机制，而不是 DFOTA。由于完整固件镜像写入非活动系统分区，固件包明显大于典型的 DFOTA 包 |
 | FG621-EA | - |
-| BG77 | PPP serial modem. `/interface/ppp-client/firmware-upgrade ppp-out1 upgrade=yes firmware-file=` |
-| BG770A | PPP serial modem. `/interface/ppp-client/firmware-upgrade ppp-out1 upgrade=yes firmware-file=` |
+| BG77 | PPP 串行调制解调器。`/interface/ppp-client/firmware-upgrade ppp-out1 upgrade=yes firmware-file=` |
+| BG770A | PPP 串行调制解调器。`/interface/ppp-client/firmware-upgrade ppp-out1 upgrade=yes firmware-file=` |
 
 #### 用户 at-chat 命令 {#user-at-chat-command}
 
@@ -560,7 +560,7 @@ Flags: D - dynamic; X - disabled, I - invalid
 
 #### 具有可切换 SIM 卡槽的设备板 {#boards-with-switchable-sim-slots}
 
-| RouterBoard | Modem slot | SIM slot 1 | SIM slot 2 | Switchable |
+| RouterBoard | Modem 插槽 | SIM 卡槽 1 | SIM 卡槽 2 | 可切换 |
 | :-- | :-- | :-- | :-- | :-- |
 | LtAP | lower | 2 | 3 | Y |
 |  | upper | 1 |  | N |

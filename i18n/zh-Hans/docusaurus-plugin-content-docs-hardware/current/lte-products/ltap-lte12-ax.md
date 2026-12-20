@@ -3,9 +3,10 @@ title: "LtAP LTE12 ax"
 slug: /ltap-lte12-ax
 source: https://manual.mikrotik.com/hardware/ltap-lte12-ax
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![LtAP LTE12 ax black outdoor case, front view](/img/1a1314d7c7747634.webp)
@@ -61,32 +62,32 @@ LtAP LTE12 ax 是一款坚固型无线接入点，配备 LTE Category 12 调制�
 | **Parameter** | **Value** |
 | --- | --- |
 | **Product name** | LtAP-5HaxT2HaxD&EG120K-EA |
-| **CPU** | Dual-Core EN7562CT 950 MHz |
+| **CPU** | 双核 EN7562CT 950 MHz |
 | **CPU architecture** | ARM 32bit |
 | **RAM type** | DDR3 |
 | **Size of RAM** | 512 MB |
 | **Storage** | NAND 128 MB |
 | **Number of 1G Ethernet ports** | 3 |
-| **MiniPCIe slots** | 1 |
+| **MiniPCIe 插槽** | 1 |
 | **Number of USB slots** | 1 USB type A |
-| **SIM slots** | Dual Nano SIM, eSIM |
+| **SIM 插槽** | 双 Nano SIM、eSIM |
 | **Switch chip model** | EN7562CT |
 | **Wireless interface model** | MT7916AN (2.4 GHz), MT7976AN (5 GHz) |
 | **Wireless** | 2.4 GHz 802.11b/g/n/ax, 5 GHz 802.11a/n/ac/ax, triple-chain 5 GHz radio |
-| **GNSS standard** | GPS, GLONASS, Galileo, BeiDou, QZSS |
+| **GNSS 标准** | GPS、GLONASS、Galileo、BeiDou、QZSS |
 | **GNSS interface model** | AG3352Q |
-| **LTE modem** | EG120K-EA |
+| **LTE 调制解调器** | EG120K-EA |
 | **TAC** | 86056104 |
-| **MIMO DL** | 4x4 |
+| **MIMO 下行** | 4x4 |
 | **MIMO UL** | 1x1 |
 | **LTE category** | 12 (600 Mbps downlink, 150 Mbps uplink) |
-| **3G category** | R8 (DL: 42.2 Mbps; UL: 5.76 Mbps) |
+| **3G 类别** | R8（DL：42.2 Mbps；UL：5.76 Mbps） |
 | **LTE FDD bands** | 1 (2100 MHz) / 3 (1800 MHz) / 5 (850 MHz) / 7 (2600 MHz) / 8 (900 MHz) / 20 (800 MHz) / 28 (700 MHz) / 32 (1500 MHz) |
 | **LTE TDD bands** | 38 (2600 MHz) / 40 (2300 MHz) / 41 (2500 MHz) |
 | **3G bands** | 1 (2100 MHz) / 3 (1800 MHz) / 5 (850 MHz) / 8 (900 MHz) |
 | **Number of DC inputs** | 3 (DC jack, PoE in, 2-pin terminal) |
-| **DC jack input voltage** | 12–57 V |
-| **PoE in input voltage** | 18–57 V |
+| **DC 输入数量** | 3（DC 插孔、PoE in、2 针端子） |
+| **PoE in 输入电压** | 18–57 V |
 | **2-pin terminal input voltage** | 12–57 V |
 | **Power adapter nominal voltage** | 24 V |
 | **Power adapter nominal current** | 1.2 A |
@@ -252,7 +253,7 @@ LtAP LTE12 ax 有一个焊接在板上的调制解调器，miniPCIe 插槽中没
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 1. 在启动期间按住此按钮，直到绿色 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置。
 2. 继续按住 Reset 按钮，直到 LED 变为常亮，然后松开按钮以启用 CAP 模式。设备随后开始搜索 CAPsMAN 服务器。

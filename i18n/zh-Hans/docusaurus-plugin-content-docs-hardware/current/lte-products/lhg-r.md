@@ -3,9 +3,10 @@ title: "LHG R"
 slug: /lhg-r
 source: https://manual.mikrotik.com/hardware/lhg-r
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ## [LHG R](https://mikrotik.com/product/rblhgr) (RBLHGR)
@@ -119,7 +120,7 @@ LHG R 未预装调制解调器，可自行选择解决方案。
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
 - 当 LED 变为绿色常亮时松开按钮，清除所有配置并恢复默认设置。
@@ -233,7 +234,7 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBLHGR 符合指令 2014/53
 
 ### WCDMA / LTE / 5G
 
-| Operating Frequency / Maximum output power Betriebsfrequenz / maximale Ausgangsleistung Fréquence de fonctionnement / puissance de sortie maximale Frequenza operativa / massima potenza di uscita Frecuencia de funcionamiento / potencia de salida máxima Рабочая частота / максимальная выходная мощность | E-GSM-900 | 900 MHz / 33 dBm |
+| 工作频率 / 最大输出功率 | E-GSM-900 | 900 MHz / 33 dBm |
 | --- | --- | --- |
 | DCS-1800 | 1800 MHz / 30 dBm | |
 | WCDMA Band I | 1922.4 MHz / 24 dBm ± 2.7 dB | |

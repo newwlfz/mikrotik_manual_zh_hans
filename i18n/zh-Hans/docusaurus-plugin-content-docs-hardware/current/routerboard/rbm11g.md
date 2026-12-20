@@ -3,9 +3,10 @@ title: "RBM11G"
 slug: /rbm11g
 source: https://manual.mikrotik.com/hardware/rbm11g
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![RBM11G](/img/90ba1c400fce0f3e.webp)
@@ -80,32 +81,32 @@ RouterOS 是所有 RouterBOARD 路由器的操作系统。请参阅文档：http
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 说明 |
 | --- | --- |
 | **Product Code** | RBM11G |
 | **Architecture** | MMIPS |
-| **CPU** | MT7621A, 2 core, 880 MHz |
+| **CPU** | MT7621A，2 核，880 MHz |
 | **RAM** | 256 MB |
 | **Storage** | 16 MB, FLASH |
 | **Operating System** | RouterOS (license level 4) |
-| **10/100/1000 Ethernet ports** | 1 |
-| **SIM slots** | 1 × Mini SIM |
-| **miniPCIe slots** | 1 |
+| **10/100/1000 以太网端口** | 1 |
+| **SIM 卡槽** | 1 × Mini SIM |
+| **miniPCIe 插槽** | 1 |
 | **Number of DC inputs** | 2 (DC jack, PoE-in) |
-| **PoE-in** | Passive PoE, 10-30 V |
-| **DC jack input voltage** | 10-30 V |
+| **PoE-in** | 无源 PoE，10-30 V |
+| **DC 输入数量** | 2（DC 插孔，PoE-in） |
 | **Max power consumption** | 11 W |
 | **Cooling type** | Passive |
 | **Dimensions** | 105 × 110 mm |
 | **Operating temperature** | -40 °C to +70 °C |
-| **MTBF** | Approximately 100,000 hours at 25 °C |
+| **MTBF** | 25 °C 下约 100,000 小时 |
 | **Certification** | CE, EAC, ROHS |
 
 有关该产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/m11g
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 开机时按住此按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式（总计 10 秒）。

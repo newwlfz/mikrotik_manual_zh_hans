@@ -3,9 +3,10 @@ title: "CRS326-24G-2S+IN"
 slug: /crs326-24g-2s-plus-in
 source: https://manual.mikrotik.com/hardware/crs326-24g-2s-plus-in
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS326-24G-2S+IN](/img/031cab841274d763.jpg)
@@ -80,16 +81,16 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## 规格 {#specifications}
 
-| **Product Code** | CRS326‑24G‑2S+IN |
+| **产品代码** | CRS326‑24G‑2S+IN |
 | --- | --- |
-| **CPU** | 98DX3236, 800 MHz |
+| **CPU** | 98DX3236，800 MHz |
 | **CPU Architecture** | ARM 32bit |
 | **CPU Core Count** | 2 |
 | **Switch Chip Model** | 98DX3236 |
 | **RAM** | 512 MB |
 | **Storage** | 16 MB Flash |
-| **1G Ethernet (RJ45)** | 24 |
-| **10G SFP+ Ports** | 2 |
+| **1G 以太网（RJ45）** | 24 |
+| **10G SFP+ 端口** | 2 |
 | **Serial Console (RJ45)** | 1 |
 | **Operating System** | RouterOS (license level 5) / SwOS (Dual boot) |
 | **Operating Temperature** | ‑40 °C to +60 °C |

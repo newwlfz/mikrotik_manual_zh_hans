@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T14:14:56.243Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "以太网"
 ---
 
@@ -46,38 +46,38 @@ MikroTik RouterOS 支持多种类型的以太网接口，涵盖铜双绞线上�
 
 从 RouterOS 7.12 起，可以手动设置 advertise 位，以指定要使用的链路模式。speed 参数也已修订，以提供更清晰的表示，因为旧值过于含糊。此外，已移除 full-duplex 设置，因为新的链路模式已经涵盖双工选项（见下表）。
 
-| Link Modes (for advertise and speed properties) | Description |
+| 链路模式（用于 advertise 和 speed 属性） | 描述 |
 | :-- | :-- |
-| 10M-baseT-half | 10M twisted-pair half-duplex |
-| 10M-baseT-full | 10M twisted-pair full-duplex |
-| 100M-baseT-half | 100M twisted-pair half-duplex |
-| 100M-baseT-full | 100M twisted-pair full-duplex |
-| 100M-baseFX-full | 100M optical-fiber |
-| 1G-baseT-half | 1G twisted-pair half-duplex |
-| 1G-baseT-full | 1G twisted-pair full-duplex |
-| 1G-baseX | 1G optical-fiber |
-| 2.5G-baseT | 2.5G twisted-pair full-duplex |
-| 2.5G-baseX | 2.5G optical-fiber |
-| 5G-baseT | 5G twisted-pair full-duplex |
-| 10G-baseT | 10G twisted-pair full-duplex |
-| 10G-baseSR-LR | 10G optical-fiber |
-| 10G-baseCR | 10G twinaxial-copper |
-| 40G-baseSR4-LR4 | 4x10G optical-fiber |
-| 40G-baseCR4 | 4x10G twinaxial-copper |
-| 25G-baseSR-LR | 25G optical-fiber |
-| 25G-baseCR | 25G twinaxial-copper |
-| 50G-baseSR2-LR2 | 2x25G optical-fiber |
-| 50G-baseCR2 | 2x25G twinaxial-copper |
-| 100G-baseSR4-LR4 | 4x25G optical-fiber |
-| 100G-baseCR4 | 4x25G twinaxial-copper |
-| 50G-baseSR-LR | 50G optical-fiber |
-| 50G-baseCR | 50G twinaxial-copper |
-| 100G-baseSR2-LR2 | 2x50G optical-fiber |
-| 100G-baseCR2 | 2x50G twinaxial-copper |
-| 200G-baseSR4-LR4 | 4x50G optical-fiber |
-| 200G-baseCR4 | 4x50G twinaxial-copper |
-| 400G-baseSR8-LR8 | 8x50G optical-fiber |
-| 400G-baseCR8 | 8x50G twinaxial-copper |
+| 10M-baseT-half | 10M 双绞线半双工 |
+| 10M-baseT-full | 10M 双绞线全双工 |
+| 100M-baseT-half | 100M 双绞线半双工 |
+| 100M-baseT-full | 100M 双绞线全双工 |
+| 100M-baseFX-full | 100M 光纤 |
+| 1G-baseT-half | 1G 双绞线半双工 |
+| 1G-baseT-full | 1G 双绞线全双工 |
+| 1G-baseX | 1G 光纤 |
+| 2.5G-baseT | 2.5G 双绞线全双工 |
+| 2.5G-baseX | 2.5G 光纤 |
+| 5G-baseT | 5G 双绞线全双工 |
+| 10G-baseT | 10G 双绞线全双工 |
+| 10G-baseSR-LR | 10G 光纤 |
+| 10G-baseCR | 10G 双轴铜缆 |
+| 40G-baseSR4-LR4 | 4x10G 光纤 |
+| 40G-baseCR4 | 4x10G 双轴铜缆 |
+| 25G-baseSR-LR | 25G 光纤 |
+| 25G-baseCR | 25G 双轴铜缆 |
+| 50G-baseSR2-LR2 | 2x25G 光纤 |
+| 50G-baseCR2 | 2x25G 双轴铜缆 |
+| 100G-baseSR4-LR4 | 4x25G 光纤 |
+| 100G-baseCR4 | 4x25G 双轴铜缆 |
+| 50G-baseSR-LR | 50G 光纤 |
+| 50G-baseCR | 50G 双轴铜缆 |
+| 100G-baseSR2-LR2 | 2x50G 光纤 |
+| 100G-baseCR2 | 2x50G 双轴铜缆 |
+| 200G-baseSR4-LR4 | 4x50G 光纤 |
+| 200G-baseCR4 | 4x50G 双轴铜缆 |
+| 400G-baseSR8-LR8 | 8x50G 光纤 |
+| 400G-baseCR8 | 8x50G 双轴铜缆 |
 
 :::info
 **链路模式命名规则**
@@ -184,7 +184,7 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
 
 为确保链路成功建立，链路两端应使用相同的 *fec-mode*。RouterOS 默认将 *fec-mode* 设为禁用，但可将其更改为 *fec74*（也称为 FC-FEC）或 *fec91*（也称为 RS-FEC）。有关 FEC 模式选项的详细信息，请参阅[属性](/docs/wired-connections/ethernet#properties-1)说明。下表列出了链路模式及支持的 FEC 模式：
 
-| Link Modes (for advertise and speed properties) | Supported FEC modes |
+| 链路模式（用于 advertise 和 speed 属性） | 支持的 FEC 模式 |
 | :-- | :-- |
 | 40G-baseSR4-LR4 | fec74 |
 | 40G-baseCR4 | fec74 |
@@ -194,14 +194,14 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
 | 50G-baseCR2 | fec74, fec91 |
 | 100G-baseSR4-LR4 | fec91 |
 | 100G-baseCR4 | fec91 |
-| 50G-baseSR-LR | fec91 (required) |
-| 50G-baseCR | fec91 (required) |
-| 100G-baseSR2-LR2 | fec91 (required) |
-| 100G-baseCR2 | fec91 (required) |
-| 200G-baseSR4-LR4 | fec91 (required) |
-| 200G-baseCR4 | fec91 (required) |
-| 400G-baseSR8-LR8 | fec91 (required) |
-| 400G-baseCR8 | fec91 (required) |
+| 50G-baseSR-LR | fec91（必需） |
+| 50G-baseCR | fec91（必需） |
+| 100G-baseSR2-LR2 | fec91（必需） |
+| 100G-baseCR2 | fec91（必需） |
+| 200G-baseSR4-LR4 | fec91（必需） |
+| 200G-baseCR4 | fec91（必需） |
+| 400G-baseSR8-LR8 | fec91（必需） |
+| 400G-baseCR8 | fec91（必需） |
 
 :::warning
 **注意**：CCR2004-1G-2XS-PCIe 设备不支持在 SFP28 接口上使用 fec91。

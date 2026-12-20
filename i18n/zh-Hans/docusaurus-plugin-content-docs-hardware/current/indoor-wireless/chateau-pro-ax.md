@@ -3,9 +3,10 @@ title: "Chateau PRO ax"
 slug: /chateau-pro-ax
 source: https://manual.mikrotik.com/hardware/chateau-pro-ax
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/chateau-pro-ax-a85b3e17a47b6008ee6f114f986d4102.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -115,7 +116,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -137,20 +138,20 @@ reset 按钮有三种功能：
 | --- | --- |
 | **Product code** | H53UiG-5HaxQ2HaxQ |
 | **Architecture** | ARM 64bit |
-| **CPU** | IPQ-8072A, 4 cores, 2208 MHz |
+| **CPU** | IPQ-8072A，4 核，2208 MHz |
 | **Switch chip model** | IPQ-8072 |
 | **Operating system** | RouterOS, license 6 |
 | **RAM** | 1 GB |
 | **Storage** | 128 MB NAND |
-| **MTBF** | Approximately 200'000 hours at 25 °C |
-| **Wi-Fi speed** | AX3600 |
+| **MTBF** | 约 200'000 小时（25 °C 时） |
+| **Wi-Fi 速率** | AX3600 |
 | **Wireless 2.4 GHz** | 802.11b/g/n/ax, 4x4, 5 dBi, Wi-Fi 6, 1148 Mbit/s |
 | **Wireless 5 GHz** | 802.11a/n/ac/ax, 4x4, 6 dBi, Wi-Fi 6, 2400 Mbit/s |
 | **Ethernet** | 5 × 1G |
-| **USB** | 1, USB 3.0 type A |
-| **DC inputs** | 1 (DC jack) |
+| **USB** | 1 个，USB 3.0 type A |
+| **DC 输入** | 1（DC 插孔） |
 | **DC jack input voltage** | 18-57 V |
-| **PoE-out ports** | Ether5 |
+| **PoE-out 端口** | Ether5 |
 | **PoE-out** | Passive PoE up to 57 V |
 | **PoE-out max current** | 0.600 A |
 | **PoE-out total power** | 22.8 |
@@ -159,10 +160,10 @@ reset 按钮有三种功能：
 | **Max power consumption without attachments** | 18 W |
 | **Cooling type** | Passive |
 | **Operating temperature** | -40 °C to +70 °C |
-| **IP rating** | IP20 |
+| **IP 防护等级** | IP20 |
 | **Mode button** | Yes |
 | **CPU temperature monitor** | Yes |
-| **PCB temperature monitor** | Yes |
+| **PCB 温度监控** | 是 |
 | **Voltage monitor** | Yes |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 

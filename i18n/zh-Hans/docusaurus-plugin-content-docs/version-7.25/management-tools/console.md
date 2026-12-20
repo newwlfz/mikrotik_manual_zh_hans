@@ -13,7 +13,7 @@ sidebar_label: "控制台"
 translated_at: "2026-12-17T06:44:48.351Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## 概述 {#overview}
@@ -369,7 +369,7 @@ Session is locked       (Ctrl-D to Quit)
 
 控制台中有两项功能可让命令输入更快、更轻松：<kbd>Tab</kbd> 键补全和命令名称缩写。补全的工作方式与 UNIX 中的 bash shell 类似。在输入单词的一部分后按 <kbd>Tab</kbd> 键，控制台会在当前上下文中查找以该单词开头的命令。如果只有一个匹配项，它会自动补全该命令，并追加一个空格：
 
-`/inte` <kbd>Tab</kbd> becomes `/interface/`
+`/inte` <kbd>Tab</kbd> 变为 `/interface/`
 
 如果有多个匹配项，但它们都有一个共同的起始部分，且该部分比你已输入的内容更长，则单词会补全到这一共同部分，且不追加空格：
 

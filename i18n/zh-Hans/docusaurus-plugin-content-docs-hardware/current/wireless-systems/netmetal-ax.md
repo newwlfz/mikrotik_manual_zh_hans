@@ -3,9 +3,10 @@ title: "NetMetal ax"
 slug: /netmetal-ax
 source: https://manual.mikrotik.com/hardware/netmetal-ax
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![NetMetal ax](/img/968aa8d79379672b.jpg)
@@ -150,7 +151,7 @@ RouterOS 允许按用户意愿配置每个 LED 的活动状态。可将 LED 配�
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 启动时按住此按钮，直到 LED 开始闪烁，松开按钮即可重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
@@ -211,33 +212,33 @@ LIST OF APPROVED 5GHz ANTENNAS:
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| 参数 | 说明 |
 | --- | --- |
 | **Product Code** | L23UGSR-5HaxD2HaxD-NM |
 | **Architecture** | ARM 32-bit |
-| **CPU** | IPQ-5010, 2 core, 800 MHz |
+| **CPU** | IPQ-5010，2 核，800 MHz |
 | **RAM** | 256 MB |
 | **Storage** | 128 MB, NAND |
 | **Operating System** | RouterOS v7 (license level 4) |
 | **Wireless 2.4 GHz** | 802.11b/g/n/ax, 2 chains, 574 Mbit/s |
 | **Wireless 5 GHz** | 802.11a/n/ac/ax, 2 chains, 2400 Mbit/s |
 | **Antenna** | 2 × RP-SMA female, antennas not included |
-| **10/100/1000 Ethernet ports** | 1 |
-| **SFP ports** | 1 (2.5G supported) |
-| **USB port** | 1 × USB type-A |
-| **SIM slots** | 1 × Nano SIM |
-| **miniPCIe slots** | 1 |
+| **10/100/1000 以太网端口** | 1 |
+| **SFP 端口** | 1（支持 2.5G） |
+| **USB 端口** | 1 × USB type-A |
+| **SIM 卡槽** | 1 × Nano SIM |
+| **miniPCIe 插槽** | 1 |
 | **Number of DC inputs** | 2 (DC jack, PoE-in) |
-| **PoE-in** | Passive PoE, 18-28 V |
-| **DC jack input voltage** | 12-28 V |
+| **PoE-in** | 被动 PoE，18-28 V |
+| **DC 输入数量** | 2（DC jack、PoE-in） |
 | **Max power consumption** | 25 W |
 | **Max power consumption without attachments** | 12 W |
 | **Cooling type** | Passive |
 | **Dimensions** | 143 × 247 × 48 mm |
 | **Operating temperature** | -40 °C to +70 °C |
-| **MTBF** | Approximately 200,000 hours at 25 °C |
+| **MTBF** | 25 °C 下约 200,000 小时 |
 | **Certification** | CE, FCC, IC, EAC, ROHS |
-| **IP rating** | IP66 |
+| **IP 等级** | IP66 |
 
 有关本产品的更多信息、规格、图片、下载和测试结果，请访问我们的网页：https://mikrotik.com/product/netmetal_ax
 

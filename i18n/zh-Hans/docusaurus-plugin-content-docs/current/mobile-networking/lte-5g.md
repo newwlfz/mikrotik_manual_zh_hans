@@ -9,10 +9,10 @@ tags:
   - 'apn'
 source: https://manual.mikrotik.com/docs/mobile-networking/lte-5g
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
 ```ros
@@ -132,16 +132,16 @@ RouterOS LPA 支持：
 
 **Commands**
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **deactivate** | Deactivate (disable) eSIM profile. <br/><br/><code>/interface/lte/esim/deactivate number=0</code><br/> |
-| **activate** | Activate (enable) eSIM profile. <br/><br/><code>/interface/lte/esim/activate number=0</code><br/> |
-| **delete** | Permanently delete eSIM profile from the eSIM card. <br/><br/><code>/interface/lte/esim/delete number=0</code><br/> |
-| **print** | List the eSIM profiles installed on the eSIM <br/><br/><code>/interface/lte/esim/print</code> |
-| **provision** | Provision new eSIM profile. The command takes four parameters: <br/><ul><li><strong>interface</strong> - the interface for which the eSIM profile will be enabled.</li><li><strong>matching-id</strong> - an activation code token. Example: matching-id=ABCD10EFGHI5KL6M</li><li><strong>sm-dp-plus</strong> - SM-DP+ server hostname</li><li><strong>confirmation-code </strong>- confirmation code (a one-time password that is required in some cases)</li><li><strong>activate</strong> - Activate the newly created profile after it is provisioned (yes&#124;no; default: <em>yes</em>) [<em>Available starting from 7.20beta6 version. Before 7.20beta6, profiles do not get activated by default after provisioning.</em>]</li><li><strong>force-confirmation</strong> - if set to <strong>yes</strong>, the command does not wait for user confirmation and automatically accepts the profile provision (yes&#124;no; default: <em>no</em>)</li></ul> Example eSIM LPA string decoded from QR: <strong>LPA:1$server.example.io$ABCD10EFGHI5KL6M</strong><br/><br/><code>/interface/lte/esim/provision interface=lte1 sm-dp-plus=server.example.io matching-id=ABCD10EFGHI5KL6M</code> |
-| **esim-id** | Query the eSIM ID. The command takes one parameter: <br/><ul><li><strong>interface</strong> - select the interface for which to query the eSIM ID.</li></ul><br/><br/><code>/interface/lte/esim/esim-id interface=lte1 eid: 8903302342630000000004181FFFFFFF</code><br/> |
-| **set-nickname** | Set a nickname for an eSIM profile. <br/><br/><code>/interface/lte/esim/set-nickname number=0 nickname=nickname1</code><br/> |
-| **refresh-profile-list** | Re-query the eSIM profile list. The command takes one parameter: <br/><ul><li><strong>interface</strong> - Select an interface for which the eSIM profiles will be re-queried.</li></ul> |
+| **deactivate** | 停用（禁用）eSIM 配置文件。 <br/><br/><code>/interface/lte/esim/deactivate number=0</code><br/> |
+| **activate** | 启用 eSIM 配置文件。 <br/><br/><code>/interface/lte/esim/activate number=0</code><br/> |
+| **delete** | 从 eSIM 卡中永久删除 eSIM 配置文件。 <br/><br/><code>/interface/lte/esim/delete number=0</code><br/> |
+| **print** | 列出 eSIM 上已安装的 eSIM 配置文件 <br/><br/><code>/interface/lte/esim/print</code> |
+| **provision** | 开通新的 eSIM 配置文件。该命令接受四个参数： <br/><ul><li><strong>interface</strong> - 将为其启用 eSIM 配置文件的接口。</li><li><strong>matching-id</strong> - 激活码令牌。示例：matching-id=ABCD10EFGHI5KL6M</li><li><strong>sm-dp-plus</strong> - SM-DP+ 服务器主机名</li><li><strong>confirmation-code </strong>- 确认码（某些情况下需要的一次性密码）</li><li><strong>activate</strong> - 配置文件开通后激活新创建的配置文件（yes&#124;no；默认：<em>yes</em>）[<em>自 7.20beta6 版本起可用。在 7.20beta6 之前，配置文件开通后默认不会被激活。</em>]</li><li><strong>force-confirmation</strong> - 若设为 <strong>yes</strong>，该命令不等待用户确认，自动接受配置文件开通（yes&#124;no；默认：<em>no</em>）</li></ul> 从二维码解码得到的 eSIM LPA 字符串示例：<strong>LPA:1$server.example.io$ABCD10EFGHI5KL6M</strong><br/><br/><code>/interface/lte/esim/provision interface=lte1 sm-dp-plus=server.example.io matching-id=ABCD10EFGHI5KL6M</code> |
+| **esim-id** | 查询 eSIM ID。该命令接受一个参数： <br/><ul><li><strong>interface</strong> - 选择要查询 eSIM ID 的接口。</li></ul><br/><br/><code>/interface/lte/esim/esim-id interface=lte1 eid: 8903302342630000000004181FFFFFFF</code><br/> |
+| **set-nickname** | 为 eSIM 配置文件设置昵称。 <br/><br/><code>/interface/lte/esim/set-nickname number=0 nickname=nickname1</code><br/> |
+| **refresh-profile-list** | 重新查询 eSIM 配置文件列表。该命令接受一个参数： <br/><ul><li><strong>interface</strong> - 选择要重新查询 eSIM 配置文件的接口。</li></ul> |
 
 #### 内置 eSIM 芯片的设备（MikroTik Connectivity） {#devices-with-built-in-esim-chip-mikrotik-connectivity}
 
@@ -166,7 +166,7 @@ https://mikrotik.com/connectivity
 \* 这些调制解调器未内置 eSIM。它们需要外部 eSIM 芯片。例如，实体 eSIM 卡（采用标准 SIM 外形规格的 eSIM）。
 :::
 
-| Modem | Support | Comment |
+| 调制解调器 | 支持 | 备注 |
 | :-- | :-- | :-- |
 | EC200A-EU | yes\* |  |
 | EG06-A | yes\* |  |
@@ -176,8 +176,8 @@ https://mikrotik.com/connectivity
 | RG520F-EU | yes\* |  |
 | EP06-A | yes\* |  |
 | RG502Q-EA | yes\* |  |
-| FG621-EA | yes\* | Can't manage empty eSIM (no profiles) |
-| R11e-LTE6 | yes\* | Starting from firmware revision R11e-LTE6\_V039 |
+| FG621-EA | yes\* | 无法管理空 eSIM（无配置文件） |
+| R11e-LTE6 | yes\* | 从固件版本 R11e-LTE6\_V039 开始 |
 | R11e-LTE-US | no |  |
 | R11e-4G | no |  |
 | R11e-LTE | no |  |
@@ -280,11 +280,11 @@ LMT         24701  -36dBm  -63dBm  -7dB
 
 检查并安装固件更新需要可用的互联网连接；视调制解调器而定，可通过任意 RouterOS 接口或调制解调器接口（FOTA）提供互联网连接。各调制解调器支持的连接方式请见下表。
 
-| Arguments / Properties | Description |
+| 参数 / 属性 | 说明 |
 | :-- | :-- |
-| **upgrade** (*yes \| no; Default: **no***) | Set command execution mode: <br/><ul><li><em>no</em> - displays current modem firmware version and shows latest available firmware version</li><li><em>yes</em> - performs firmware installation</li></ul> |
+| **upgrade**（*yes \| no；默认：**no***） | 设置命令执行模式：<br/><ul><li><em>no</em> - 显示当前调制解调器固件版本，并显示可用的最新固件版本</li><li><em>yes</em> - 执行固件安装</li></ul> |
 | <strong>update-channel</strong> (<em>stable &#124; testing</em>; Default: <strong>stable</strong>) <br/> | Sets which firmware update channel is used: <br/><ul><li><em>stable</em> - firmware version for general use</li><li><em>testing</em> - early access/testing channel where modem firmware is published before releasing it in the stable channel</li></ul> Feature available from v7.17beta2. |
-| **firmware-file** (*string*; Default:"" ) | Allows the user to override firmware update source and perform an upgrade from a custom location (file, url) in environments where upgrade using an internet connection to MikroTik upgrade servers is not a viable option, eg private networks etc. |
+| **firmware-file**（*string*；默认：""） | 允许用户覆盖固件更新来源，并在无法通过互联网连接 MikroTik 升级服务器进行升级的环境中（例如专用网络等），从自定义位置（文件、URL）执行升级。 |
 
 :::warning
 在尝试升级 LTE 调制解调器固件之前，请先将 RouterOS 版本升级到最新版本 [如何升级 RouterOS](/docs/getting-started/installation-and-upgrade/upgrade)
@@ -382,9 +382,9 @@ FOTA（Firmware Over-The-Air，空中固件升级）。这些调制解调器没�
 
 DFOTA（Delta Firmware Over-The-Air，增量空中固件升级）。这些调制解调器具有按版本划分的子文件夹 `modem/<model>/<currentVersion>/<targetVersion>_image`，其中 targetVersion 是从当前固件版本可用的最新升级版本。如果当前固件版本较旧，可能需要多步升级。
 
-| Modem model | Note |
+| 调制解调器型号 | 备注 |
 |---|---|
-| EC200A-EU | Supports Offline DFOTA upgrade with the latest RouterOS v7 versions. In older versions the modem downloads the firmware itself over its LTE connection |
+| EC200A-EU | 支持使用最新的 RouterOS v7 版本进行离线 DFOTA 升级。在较旧版本中，调制解调器会通过其 LTE 连接自行下载固件 |
 | EP06-A | - |
 | EG06-A | - |
 | EG12-EA | - |
@@ -392,11 +392,11 @@ DFOTA（Delta Firmware Over-The-Air，增量空中固件升级）。这些调制
 | EG120K-EA | - |
 | RG502Q-EA | - |
 | RG520F-EU | - |
-| RG520F-EUX | Special modem FW version for ATL 5G R16 (ATLGM&RG520F-EU) |
-| RG650E-EU | This modem uses an A/B System Update mechanism instead of DFOTA. As the complete firmware image is written to the inactive system partition, the firmware package is significantly larger than a typical DFOTA package |
+| RG520F-EUX | 用于 ATL 5G R16（ATLGM&RG520F-EU）的专用调制解调器固件版本 |
+| RG650E-EU | 该调制解调器使用 A/B 系统更新机制，而不是 DFOTA。由于完整固件镜像写入非活动系统分区，固件包明显大于典型的 DFOTA 包 |
 | FG621-EA | - |
-| BG77 | PPP serial modem. `/interface/ppp-client/firmware-upgrade ppp-out1 upgrade=yes firmware-file=` |
-| BG770A | PPP serial modem. `/interface/ppp-client/firmware-upgrade ppp-out1 upgrade=yes firmware-file=` |
+| BG77 | PPP 串行调制解调器。`/interface/ppp-client/firmware-upgrade ppp-out1 upgrade=yes firmware-file=` |
+| BG770A | PPP 串行调制解调器。`/interface/ppp-client/firmware-upgrade ppp-out1 upgrade=yes firmware-file=` |
 
 ### 用户 at-chat 命令 {#user-at-chat-command}
 
@@ -521,10 +521,10 @@ Flags: X - disabled, R - running
     framed-route-apn: any
 ```
 
-| Capability | Description |
+| 功能 | 说明 |
 | :-- | :-- |
-| **max-apn-count** | Maximum number of APN connections that can be active simultaneously. Multi APN is only available when this value is greater than `1` |
-| **framed-route-apn** | Which APN supports framed routing (routing behind) in a multi APN setup |
+| **max-apn-count** | 可同时处于活动状态的 APN 连接的最大数量。仅当该值大于 `1` 时，多 APN 才可用 |
+| **framed-route-apn** | 在多 APN 设置中，哪个 APN 支持 framed routing（后置路由） |
 
 ### 配置 {#configuration}
 
@@ -695,7 +695,7 @@ Flags: D - dynamic; X - disabled, I - invalid
 
 ### 具有可切换 SIM 卡的板卡 {#boards-with-switchable-sim-slots}
 
-| RouterBoard | Modem slot | SIM slot 1 | SIM slot 2 | Switchable |
+| RouterBoard | Modem 插槽 | SIM 卡槽 1 | SIM 卡槽 2 | 可切换 |
 | :-- | :-- | :-- | :-- | :-- |
 | LtAP | lower | 2 | 3 | Y |
 |  | upper | 1 |  | N |

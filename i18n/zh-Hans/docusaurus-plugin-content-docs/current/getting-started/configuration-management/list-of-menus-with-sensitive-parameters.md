@@ -9,7 +9,7 @@ tags:
   - 'secrets'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -54,7 +54,7 @@ Columns: NAME, SERVICE, PASSWORD, PROFILE
 
 该表列出可配置敏感参数的菜单、参数名称，以及介绍相应菜单的页面。
 
-| Menu | Parameter names | Documentation |
+| 菜单 | 参数名称 | 文档 |
 | :-- | :-- | :-- |
 | `/caps-man/access-list` | private-passphrase | [`/caps-man/access-list`](/docs/cli-reference/caps-man/access-list) |
 | `/caps-man/security` | passphrase | [`/caps-man/security`](/docs/cli-reference/caps-man/security) |

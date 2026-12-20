@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T12:11:35.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "使用证书的 Road warrior"
 ---
 
@@ -305,7 +305,7 @@ Windows 10 与以下 Phase 1（profiles）和 Phase 2（proposals）提议集兼
 | SHA1 | AES-256-GCM | modp1024 |
 | SHA256 | AES-256-GCM | modp1024 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
 | Hash Algorithm | Encryption Algorithm | PFS Group |
 | SHA1 | AES-256-CBC | none |
@@ -335,7 +335,7 @@ macOS 兼容以下 Phase 1（profiles）和 Phase 2（proposals）提案集：
 | SHA1 | AES-128-CBC | modp1024 |
 | SHA1 | 3DES | modp1024 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
 | Hash Algorithm | Encryption Algorithm | PFS Group |
 | SHA256 | AES-256-CBC | none |
@@ -363,7 +363,7 @@ iOS 兼容以下 Phase 1（配置文件）和 Phase 2（提案）提案集：
 | SHA1 | AES-128-CBC | modp1024 |
 | SHA1 | 3DES | modp1024 |
 
-| Phase 2 |  |  |
+| 阶段 2 |  |  |
 | :-- | :-- | :-- |
 | Hash Algorithm | Encryption Algorithm | PFS Group |
 | SHA256 | AES-256-CBC | none |

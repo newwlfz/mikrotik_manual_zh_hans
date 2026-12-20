@@ -3,9 +3,10 @@ title: "CRS317-1G-16S+RM"
 slug: /crs317-1g-16s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs317-1g-16s-plus-rm
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
+translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS317-1G-16S+RM](/img/84737252c152a168.jpg)
@@ -78,7 +79,7 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## 规格 {#specifications}
 
-| **Product Code** | CRS317‑1G‑16S+RM |
+| **产品代码** | CRS317‑1G‑16S+RM |
 | --- | --- |
 | **CPU** | 98DX8216, 800 MHz |
 | **CPU Architecture** | ARM 32bit |
@@ -86,8 +87,8 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 | **Switch Chip Model** | 98DX8216 |
 | **RAM** | 1 GB |
 | **Storage** | 16 MB Flash |
-| **1G Ethernet (RJ45)** | 1 |
-| **10G SFP+ Ports** | 16 |
+| **1G 以太网（RJ45）** | 1 |
+| **10G SFP+ 端口** | 16 |
 | **Serial Console (RJ45)** | 1 |
 | **Operating System** | RouterOS (license level 6) / SwOS (dual boot) |
 | **Operating Temperature** | ‑20 °C to +60 °C |
