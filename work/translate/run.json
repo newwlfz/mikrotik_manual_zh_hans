@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T16:19:27.927Z",
- "finished_at": "2026-12-20T16:21:30.666Z",
+ "started_at": "2026-12-20T16:31:57.437Z",
+ "finished_at": "2026-12-20T16:34:32.670Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -13,7 +13,7 @@
  "translated_comments": 0,
  "llm_translated": 0,
  "tm_reused": 0,
- "pages": 2,
+ "pages": 1,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -134,15 +134,15 @@
   ]
  },
  "pending": {
-  "blocks": 4,
+  "blocks": 1,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 2,
-  "units": 4,
+  "pages": 1,
+  "units": 1,
   "bySection": {
    "docs": {
-    "blocks": 4,
+    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -151,16 +151,8 @@
   "pageList": [
    {
     "section": "docs",
-    "path": "hardware/lcd-touchscreen.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "hardware/mtu-in-routeros.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false

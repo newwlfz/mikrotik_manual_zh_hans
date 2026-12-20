@@ -1,39 +1,38 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T161927Z-6933dd",
- "started_at": "2026-12-20T16:19:27.927Z",
- "started_ms": 1797783567927,
+ "run_id": "20261220T163157Z-6bffe3",
+ "started_at": "2026-12-20T16:31:57.437Z",
+ "started_ms": 1797784317437,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797785367927,
- "deadline": "2026-12-20T16:49:27.927Z",
+ "deadline_ms": 1797786117437,
+ "deadline": "2026-12-20T17:01:57.437Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T16:20:50.661Z",
- "stopped_ms": 1797783650661,
- "elapsed_ms": 82734,
- "headroom_ms": 1717266,
+ "finished_at": "2026-12-20T16:33:40.845Z",
+ "stopped_ms": 1797784420845,
+ "elapsed_ms": 103408,
+ "headroom_ms": 1696592,
  "cursor": {
   "section": "docs",
   "file_rel": "hardware/mtu-in-routeros.md",
-  "page_index": 2
+  "page_index": 1
  },
  "completed": [
-  "docs/hardware/lcd-touchscreen.md",
   "docs/hardware/mtu-in-routeros.md"
  ],
- "completed_pages": 2,
+ "completed_pages": 1,
  "pending": {
-  "blocks": 4,
+  "blocks": 1,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 2,
-  "units": 4,
+  "pages": 1,
+  "units": 1,
   "bySection": {
    "docs": {
-    "blocks": 4,
+    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -42,16 +41,8 @@
   "pageList": [
    {
     "section": "docs",
-    "path": "hardware/lcd-touchscreen.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "hardware/mtu-in-routeros.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -74,13 +65,13 @@
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T161431Z-f18488",
+  "run_id": "20261220T161927Z-6933dd",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T16:14:31.401Z",
-  "finished_at": "2026-12-20T16:16:34.245Z",
+  "started_at": "2026-12-20T16:19:27.927Z",
+  "finished_at": "2026-12-20T16:20:50.661Z",
   "stopped": "done",
   "limit": null,
-  "translated": 1,
+  "translated": 0,
   "tm_merged_entries": 53158
  }
 }
