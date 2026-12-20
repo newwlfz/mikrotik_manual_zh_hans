@@ -3,7 +3,7 @@ title: "TG-LR82 / TG-LR92 用户手册"
 slug: /tg-lr-setup-guide
 source: https://manual.mikrotik.com/hardware/tg-lr-setup-guide
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T06:58:37.092Z"
+translated_at: "2026-12-20T07:28:33.315Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

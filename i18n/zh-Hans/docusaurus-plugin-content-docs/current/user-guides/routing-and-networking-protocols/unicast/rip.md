@@ -8,7 +8,7 @@ tags:
   - 'rip'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rip
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T06:58:37.092Z"
+translated_at: "2026-12-20T07:28:33.315Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
