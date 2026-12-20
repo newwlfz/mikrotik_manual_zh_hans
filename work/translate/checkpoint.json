@@ -1,71 +1,63 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T015241Z-05bcc8",
- "started_at": "2026-12-20T01:52:41.817Z",
- "started_ms": 1797731561817,
+ "run_id": "20261220T022216Z-03e74b",
+ "started_at": "2026-12-20T02:22:16.084Z",
+ "started_ms": 1797733336084,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797733061817,
- "deadline": "2026-12-20T02:17:41.817Z",
+ "deadline_ms": 1797734836084,
+ "deadline": "2026-12-20T02:47:16.084Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-20T02:16:47.785Z",
- "stopped_ms": 1797733007785,
- "elapsed_ms": 1445968,
- "headroom_ms": 54032,
+ "finished_at": "2026-12-20T02:46:29.791Z",
+ "stopped_ms": 1797734789791,
+ "elapsed_ms": 1453707,
+ "headroom_ms": 46293,
  "cursor": {
   "section": "changelog",
-  "file_rel": "changelog-2026-09-10.md",
-  "page_index": 37
+  "file_rel": "changelog-2026-10-16.md",
+  "page_index": 29
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
+  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "changelog/changelog-2026-05-20.md",
-  "changelog/changelog-2026-05-21.md",
-  "changelog/changelog-2026-05-28.md",
-  "changelog/changelog-2026-06-05.md",
-  "changelog/changelog-2026-06-09.md",
-  "changelog/changelog-2026-06-15.md",
-  "changelog/changelog-2026-07-14.md",
-  "changelog/changelog-2026-07-21.md",
-  "changelog/changelog-2026-08-13.md",
-  "changelog/changelog-2026-08-14.md",
-  "changelog/changelog-2026-08-17.md",
-  "changelog/changelog-2026-08-11.md",
-  "changelog/changelog-2026-08-18.md",
-  "changelog/changelog-2026-08-19.md",
-  "changelog/changelog-2026-08-21.md",
-  "changelog/changelog-2026-08-20.md",
-  "changelog/changelog-2026-08-24.md",
-  "changelog/changelog-2026-08-26.md",
-  "changelog/changelog-2026-08-25.md",
-  "changelog/changelog-2026-08-31.md",
-  "changelog/changelog-2026-08-28.md",
-  "changelog/changelog-2026-09-02.md",
-  "changelog/changelog-2026-09-07.md",
-  "changelog/changelog-2026-09-03.md",
-  "changelog/changelog-2026-09-08.md",
-  "changelog/changelog-2026-09-01.md",
-  "changelog/changelog-2026-09-15.md",
-  "changelog/changelog-2026-09-16.md",
-  "changelog/changelog-2026-09-09.md",
-  "changelog/changelog-2026-09-10.md"
+  "changelog/changelog-2026-09-10.md",
+  "changelog/changelog-2026-09-17.md",
+  "changelog/changelog-2026-09-21.md",
+  "changelog/changelog-2026-09-22.md",
+  "changelog/changelog-2026-09-23.md",
+  "changelog/changelog-2026-09-24.md",
+  "changelog/changelog-2026-09-25.md",
+  "changelog/changelog-2026-09-29.md",
+  "changelog/changelog-2026-09-28.md",
+  "changelog/changelog-2026-09-30.md",
+  "changelog/changelog-2026-10-02.md",
+  "changelog/changelog-2026-10-07.md",
+  "changelog/changelog-2026-10-01.md",
+  "changelog/changelog-2026-10-05.md",
+  "changelog/changelog-2026-10-12.md",
+  "changelog/changelog-2026-10-08.md",
+  "changelog/changelog-2026-10-09.md",
+  "changelog/changelog-2026-10-14.md",
+  "changelog/changelog-2026-10-13.md",
+  "changelog/changelog-2026-10-15.md",
+  "changelog/changelog-2026-10-06.md",
+  "changelog/changelog-2026-10-19.md",
+  "changelog/changelog-2026-10-16.md"
  ],
- "completed_pages": 37,
+ "completed_pages": 29,
  "pending": {
-  "blocks": 1109,
-  "titles": 63,
+  "blocks": 941,
+  "titles": 43,
   "labels": 2,
   "descriptions": 2,
-  "pages": 80,
-  "units": 1176,
+  "pages": 60,
+  "units": 988,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -92,8 +84,8 @@
     "descriptions": 0
    },
    "changelog": {
-    "blocks": 518,
-    "titles": 61,
+    "blocks": 350,
+    "titles": 41,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -171,168 +163,8 @@
    },
    {
     "section": "changelog",
-    "path": "changelog-2026-09-10.md",
-    "blocks": 0,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-09-17.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-09-21.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-09-22.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-09-23.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-09-24.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-09-25.md",
-    "blocks": 19,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-09-28.md",
-    "blocks": 11,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-09-29.md",
-    "blocks": 12,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-09-30.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-01.md",
-    "blocks": 13,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-02.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-05.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
     "path": "changelog-2026-10-06.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-07.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-08.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-09.md",
-    "blocks": 10,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-12.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-13.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-14.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-15.md",
-    "blocks": 6,
+    "blocks": 4,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -340,7 +172,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-16.md",
-    "blocks": 11,
+    "blocks": 6,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -348,7 +180,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-10-19.md",
-    "blocks": 4,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -750,26 +582,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1708,
-  "shard_entries": 53090,
-  "merged_entries": 52078
+  "shard_files": 1714,
+  "shard_entries": 53217,
+  "merged_entries": 52205
  },
  "counts": {
-  "translated": 307,
-  "llm_translated": 66,
-  "tm_reused": 241,
-  "titles": 23,
+  "translated": 364,
+  "llm_translated": 107,
+  "tm_reused": 257,
+  "titles": 22,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T012415Z-f3db06",
+  "run_id": "20261220T015241Z-05bcc8",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T01:24:15.851Z",
-  "finished_at": "2026-12-20T01:48:23.496Z",
+  "started_at": "2026-12-20T01:52:41.817Z",
+  "finished_at": "2026-12-20T02:16:47.785Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 507,
-  "tm_merged_entries": 51991
+  "translated": 307,
+  "tm_merged_entries": 52078
  }
 }
