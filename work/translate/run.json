@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T03:52:30.379Z",
- "finished_at": "2026-12-20T04:18:34.611Z",
+ "started_at": "2026-12-20T04:20:41.857Z",
+ "finished_at": "2026-12-20T04:49:35.368Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 340,
- "translated_blocks": 107,
- "translated_titles": 15,
+ "translated": 328,
+ "translated_blocks": 132,
+ "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 107,
- "tm_reused": 233,
- "pages": 24,
+ "llm_translated": 132,
+ "tm_reused": 196,
+ "pages": 12,
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
@@ -37,8 +37,28 @@
   },
   {
    "file": "hardware/iot-products/tg-lr-setup-guide.md",
-   "reason": "echo",
+   "reason": "model-kept-english-after-retry",
    "sample": "export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }"
+  },
+  {
+   "file": "hub-docs/ARCHITECTURE-MULTISITE.md",
+   "reason": "structure",
+   "sample": "- The commit identity defaults to `mikrotik-manual-hub <hub@users.noreply.github"
+  },
+  {
+   "file": "hub-docs/CONTRACT.md",
+   "reason": "structure",
+   "sample": "The authoritative copy of the shared toolchain is `templates/locale-repo/tools/`"
+  },
+  {
+   "file": "hub-docs/ARCHITECTURE-MULTISITE.md",
+   "reason": "mdx-structure-unfixable",
+   "sample": "1. Remove every ignore rule that covers a content root from the language reposit"
+  },
+  {
+   "file": "hub-docs/CONTRACT.md",
+   "reason": "structure",
+   "sample": "1. **Precheck**: `npm run --silent verify:llm -- --quick` (`max_tokens=8`) to su"
   }
  ],
  "policy_bilingual": {},
@@ -51,9 +71,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4659,
+  "unchanged": 4672,
   "baselined": 0,
-  "created": 156,
+  "created": 143,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -160,12 +180,12 @@
   ]
  },
  "pending": {
-  "blocks": 543,
+  "blocks": 411,
   "titles": 2,
   "labels": 2,
   "descriptions": 2,
-  "pages": 19,
-  "units": 549,
+  "pages": 18,
+  "units": 417,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -192,7 +212,7 @@
     "descriptions": 0
    },
    "hub-docs": {
-    "blocks": 341,
+    "blocks": 209,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -266,7 +286,7 @@
    {
     "section": "hub-docs",
     "path": "ARCHITECTURE-MULTISITE.md",
-    "blocks": 25,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -274,7 +294,7 @@
    {
     "section": "hub-docs",
     "path": "CI.md",
-    "blocks": 54,
+    "blocks": 14,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -282,15 +302,7 @@
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
-    "blocks": 50,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "DECISIONS.md",
-    "blocks": 27,
+    "blocks": 28,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -298,7 +310,7 @@
    {
     "section": "hub-docs",
     "path": "FANOUT.md",
-    "blocks": 27,
+    "blocks": 7,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -356,9 +368,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 134896,
-  "completion": 65846,
-  "calls": 87
+  "prompt": 115067,
+  "completion": 136927,
+  "calls": 56
  },
  "model": "deepseek-v4.1-flash",
  "error": null

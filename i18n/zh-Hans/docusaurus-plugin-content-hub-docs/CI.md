@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T03:52:29.405Z"
+translated_at: "2026-12-20T04:20:40.253Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -74,21 +74,13 @@ translation_source: "llm"
 
 ### 为什么采用 dispatch 而不是等待推送触发 {#why-dispatch-instead-of-waiting-for-a-push-trigger}
 
-A push made with the default `GITHUB_TOKEN` **does not** trigger other workflows
-(GitHub's recursion rule; `workflow_dispatch` / `repository_dispatch` are the
-exceptions). After the sync job pushes its commit it explicitly calls
-`createWorkflowDispatch('pages.yml')` against the branch's latest commit —
-equivalent to a push trigger, but the build runs only once. If you later switch
-checkout/push to a PAT with hub write permission, **remove** that dispatch step or
-`pages.yml` will run twice (the second run queued by the `pages` concurrency
-group, wasting 14 minutes).
+使用默认 `GITHUB_TOKEN` 进行的推送**不会**触发其他工作流（这是 GitHub 的递归规则；`workflow_dispatch` / `repository_dispatch` 是例外）。同步作业推送其提交后，会针对该分支的最新提交显式调用 `createWorkflowDispatch('pages.yml')`——这相当于推送触发，但构建只运行一次。如果之后将 checkout/push 切换为具有 hub 写权限的 PAT，请**移除**该 dispatch 步骤，否则 `pages.yml` 将运行两次（第二次运行会按 `pages` 并发组排队，浪费 14 分钟）。
 
-### Manual trigger and troubleshooting
+### 手动触发与故障排除 {#manual-trigger-and-troubleshooting}
 
-1. Actions → **Sync upstream documentation** → *Run workflow*;
-2. check `force` to re-fetch regardless of the ETag (skips the probe and goes
-   straight to `--update`);
-3. local equivalents:
+1. 依次选择 Actions → **Sync upstream documentation** → *Run workflow*；
+2. 勾选 `force` 以忽略 ETag 重新获取（跳过探测，直接执行 `--update`）；
+3. 本地等效操作：
 
 ```bash
 node tools/sync/index.mjs --probe     # 0=unchanged 10=sync needed 2=probe failed
@@ -97,142 +89,54 @@ node tools/sync/index.mjs --update    # requires a clean work tree (--allow-dirt
 git status --porcelain                # non-empty = this sync actually changed something
 ```
 
-4. on failure the workflow opens an issue titled `sync failed: <run url>` whose
-   body links the failed run and includes the last 40 lines of `sync.log`; the
-   mirror is never half-updated — a failed run **commits nothing** and the site
-   stays on the previous version. Re-run the same workflow after fixing the
-   cause; the next cron run also retries automatically.
+4. 失败时，工作流会创建一个标题为 `sync failed: <run url>` 的 issue，其正文链接到失败的运行，并包含 `sync.log` 的最后 40 行；镜像绝不会处于半更新状态——失败的运行**不提交任何内容**，站点保持上一版本。修复原因后重新运行同一工作流；下一次 cron 运行也会自动重试。
 
-### Permissions and concurrency
+### 权限与并发 {#permissions-and-concurrency}
 
-- `permissions`: `contents: write` (commits), `issues: write` (open an issue on
-  failure), `actions: write` (dispatch `pages.yml`). `CROSS_REPO_TOKEN` is not
-  needed here: the language repositories are handled by `pages.yml`'s
-  `publish-content`.
-- `concurrency: sync-upstream` (`cancel-in-progress: false`): two syncs never
-  overlap, otherwise both would write the same tree and the later push would be
-  rejected before rebasing.
-- `timeout-minutes: 120`: the first sync fetches the whole corpus (~1.5k pages +
-  rendered pages + assets); an ETag hit needs only two HTTP requests.
+- `permissions`：`contents: write`（提交）、`issues: write`（失败时创建 issue）、`actions: write`（触发 `pages.yml`）。此处不需要 `CROSS_REPO_TOKEN`：各语言仓库由 `pages.yml` 的 `publish-content` 处理。
+- `concurrency: sync-upstream`（`cancel-in-progress: false`）：两次同步永不重叠，否则两者会写入同一棵目录树，后一次推送会在变基前被拒绝。
+- `timeout-minutes: 120`：首次同步会抓取整个语料库（约 1.5k 个页面 + 渲染页面 + 资源）；命中 ETag 只需两次 HTTP 请求。
 
-### Known risks
+### 已知风险 {#known-risks}
 
-- **Official site redesign**: the version line in `/llms.txt` and the ETag of
-  `/llms-full.txt` are hard dependencies. Failing to read the former makes
-  `--probe` exit 2 (fail-open → the full pipeline fails once more and opens an
-  issue); if the latter disappears, `--update` falls back to fetching page by
-  page — slower, not wrong.
-- **The first run is not a 304**: until `upstream/<version>/manifest.json` has a
-  `corpus_etag`, a full fetch is inevitable and the ETag is written afterwards;
-  only from the second run on do you get the "finishes in seconds" behaviour.
-- **Over 120 minutes**: the pipeline aborts on first failure, so a timeout is a
-  failure — no commit, issue opened. A rerun repeats the same work, so if things
-  are genuinely slow, first run manually with `force` to persist the ETag.
-- **Official site inlines images as `data:` URIs — now auto-recovered**: 7.26's
-  `getting-started/installation-and-upgrade/packages.md` referenced
-  `img/packages1.png`…`packages4.png`, which the official site no longer serves
-  at those paths (rendered pages inline them as `data:image/webp;base64,…`).
-  `fetch-assets` now fetches a rendered page once, aligns the `.md` image
-  references with `<img>` elements in order (by alt text when it is unique),
-  decodes and validates the `data:` URI, and writes it back **under the original
-  file name from the `.md`** into that page's `img/`; the log
-  `recovered N image(s) from rendered data URIs` lists the names. Thumbnail link
-  hrefs (`[![](../../../hub-docs/img/a.png)](img/a.png)`) are downloaded too, so `address-images`
-  no longer says `refusing to change anything` because of a dangling href.
-  Limits: recovery works **only when the rendered page actually provides a
-  `data:` URI**; only webp/png/jpeg/gif/svg MIME types with a valid file header
-  are accepted (empty bytes or a signature mismatch fail); alignment relies on
-  "same image count" or "unique alt", and if neither holds it falls back to
-  downloading by URL (still 404 → the usual error, never a silent skip). Unit
-  test: `npm run test:sync-assets`.
-- **Playwright is required (rendered stages are in the pipeline)**:
-  `fetch-blog.mjs` and `fetch-changelog.mjs` use `playwright-core` to render
-  articles (shared `tools/sync/lib/render-page.mjs`), while `fetch-hardware.mjs`
-  uses plain HTTP + cheerio. `sync.yml` must therefore prepare a browser:
-  `CHROME_PATH` pointing at
-  `vendor/browsers/chrome-linux64/chrome`, or
-  `npx playwright install --with-deps chromium`; otherwise those two stages fail
-  at `chromium.launch()`. The three rendered stages run after `fetch-upstream`
-  and before `install-version`; a failure aborts the whole sync round.
+- **官方网站改版**：`/llms.txt` 中的版本行和 `/llms-full.txt` 的 ETag 是硬依赖。无法读取前者会使 `--probe` 以退出码 2 结束（fail-open → 完整流水线再失败一次并创建一个 issue）；若后者消失，`--update` 会退化为逐页抓取——更慢，但不会出错。
+- **首次运行不是 304**：在 `upstream/<version>/manifest.json` 拥有 `corpus_etag` 之前，完整抓取不可避免，且 ETag 在之后才写入；只有从第二次运行起才会出现“几秒内完成”的行为。
+- **超过 120 分钟**：流水线在首次失败时即中止，因此超时也算失败——不提交，创建 issue。重新运行会重复同样的工作，所以如果确实很慢，请先手动以 `force` 运行以持久化 ETag。
+- **官方网站将图片内联为 `data:` URI——现已自动恢复**：7.26 的 `getting-started/installation-and-upgrade/packages.md` 引用了 `img/packages1.png`…`packages4.png`，而官方网站已不再在这些路径提供这些文件（渲染页面将其内联为 `data:image/webp;base64,…`）。`fetch-assets` 现在会抓取一次渲染页面，按顺序将 `.md` 的图片引用与 `<img>` 元素对齐（当 alt 文本唯一时按其对齐），解码并校验 `data:` URI，然后将其以 **`.md` 中的原始文件名**写回该页面的 `img/`；日志 `recovered N image(s) from rendered data URIs` 会列出这些名称。缩略图链接 href（`[![](../../../hub-docs/img/a.png)](img/a.png)`）也会被下载，因此 `address-images` 不再因悬空 href 而提示 `refusing to change anything`。限制：仅当渲染页面实际提供 `data:` URI 时才能恢复；仅接受具有有效文件头的 webp/png/jpeg/gif/svg MIME 类型（空字节或签名不匹配会失败）；对齐依赖于“图片数量相同”或“alt 唯一”，两者均不满足时回退为按 URL 下载（仍为 404 → 常规错误，绝不静默跳过）。单元测试：`npm run test:sync-assets`。
+- **需要 Playwright（流水线中包含渲染阶段）**：`fetch-blog.mjs` 和 `fetch-changelog.mjs` 使用 `playwright-core` 渲染文章（共用 `tools/sync/lib/render-page.mjs`），而 `fetch-hardware.mjs` 使用普通 HTTP + cheerio。因此 `sync.yml` 必须准备浏览器：将 `CHROME_PATH` 指向 `vendor/browsers/chrome-linux64/chrome`，或执行 `npx playwright install --with-deps chromium`；否则这两个阶段会在 `chromium.launch()` 处失败。三个渲染阶段在 `fetch-upstream` 之后、`install-version` 之前运行；任一失败都会中止整个同步轮次。
 
-## Structural gates: lock integrity and cold-start contract
+## 结构性门禁：锁文件完整性与冷启动约定 {#structural-gates-lock-integrity-and-cold-start-contract}
 
-Two hub-only assertions, neither using the network nor writing files, are wired
-at the very start of `pages.yml` (`build` job) and `sync.yml` (`sync` job); their
-exit codes also feed into the failed/ok calculation of `npm run verify`.
+两个仅在 hub 侧运行的断言（既不使用网络，也不写入文件）已接入 `pages.yml`（`build` 作业）和 `sync.yml`（`sync` 作业）的最开头；它们的退出码也会参与 `npm run verify` 的 failed/ok 判定。
 
 | Command | Assertion | Position |
 | --- | --- | --- |
 | `npm run lock:check` | lockfileVersion=3; the dependencies / devDependencies of `packages[""]` match `package.json` exactly; every `optionalDependencies` declaration has a corresponding `node_modules/<name>` entry; the number of pagefind platform packages equals its declaration (currently 7) | **before** `npm ci` |
 | `npm run verify:cold-start` | `buildStages({firstInstall:true})` yields `19 + archivedVersions().length` stages (currently 21), every archived version has `fetch-archive-<v>` (argv `--version=<v>`), no report-routes / snapshot-version, install-version is kept, materialize argv is `['--all','--write']`; `skippedReleases()` is null-safe; `paths.mjs` uses `currentVersionOrNull()` and does not call the throwing `currentVersion()` at top level; probe fails open with exit 10; archived materialisation artifacts are SKIP until produced, then become hard assertions | before the probe in `sync.yml`; alongside the tooling-drift gate in `pages.yml` |
 
-`lock:check` only reports missing keys — it does **not** repair the lock: fixing
-the lock is an explicit operation (`npm install`, then review the diff). The
-gate's job is to make "`npm ci` succeeded but a platform package entry is
-missing" fail before dependencies are installed.
+`lock:check` 仅报告缺失的键，并**不**修复锁文件：修复锁文件属于显式操作（先运行 `npm install`，再审查 diff）。该门禁的作用是让“`npm ci` 成功但缺少某个平台软件包条目”这类情况在安装依赖之前就失败。
 
-**Cold-start convention**: when `data/manifests/current-version.json` is absent,
-`sync --update` automatically enters `mode=first-install` — first fetch the
-target version, then insert one `fetch-archive-<v>` stage for every archived
-version in `versions.json` (argv `--version=<v>`, official archive routes),
-continue installing the target version (`install-version` kept,
-`report-routes` and `snapshot-version` skipped), and finally
-`materialize --all --write` materialises 7.26/7.25/7.24 in full. `--probe`
-prints `reason=first-install` and **exits 10** (fail-open: the workflow goes to
-`--update` instead of mistakenly deciding "the repository is up to date" and
-skipping sync). In this state `currentVersionOrNull()` returns `null` while
-`currentVersion()` keeps its throwing semantics for callers that really need an
-installed tree. If the manifest exists by the time the assertion runs (for
-example a full sync is writing it), the null assertion prints SKIP and carries
-on, without deleting or changing any artifact.
+**冷启动约定**：当 `data/manifests/current-version.json` 不存在时，`sync --update` 会自动进入 `mode=first-install` —— 先获取目标版本，然后为 `versions.json` 中每个已归档版本插入一个 `fetch-archive-<v>` 阶段（argv `--version=<v>`，使用官方归档路由），继续安装目标版本（保留 `install-version`，跳过 `report-routes` 和 `snapshot-version`），最后由 `materialize --all --write` 完整生成 7.26/7.25/7.24。`--probe` 会打印 `reason=first-install` 并**以退出码 10 退出**（fail-open：工作流会转为执行 `--update`，而不会误判“仓库已是最新”并跳过同步）。在此状态下，`currentVersionOrNull()` 返回 `null`，而 `currentVersion()` 对确实需要已安装目录树的调用方仍保持抛出异常的语义。如果断言运行时清单已存在（例如完整同步正在写入清单），空值断言会打印 SKIP 并继续执行，不会删除或更改任何产物。
 
-`pages.yml` itself only builds/publishes and never calls sync: that is why
-`verify:cold-start` is there as a cheap structural gate alongside
-`check:tools-template` (blocking regressions on every push); the gate that
-actually precedes a sync call lives in `sync.yml`.
+`pages.yml` 本身只负责构建和发布，从不调用同步：这正是 `verify:cold-start` 与 `check:tools-template`（在每次 push 时拦截回归）一并作为低成本结构校验关卡存在的原因；真正位于同步调用之前的关卡在 `sync.yml` 中。
 
-**Favicon gate**: the `fetch-favicon` stage runs immediately after
-`fetch-changelog` (in all three modes: cold-start / bump / refresh), fetches the
-real SVG from the official homepage's `<link rel=icon>`, and writes
-`static/img/favicon.svg` and `data/manifests/favicon.json`. `npm run verify:favicon`
-is a hub-only offline assertion (local sha256/bytes match the manifest; SKIP if
-the manifest is missing), wired after `verify:build-inputs` and before `build` in
-`pages.yml`, and included in `npm run verify`; run
-`node tools/verify/favicon.mjs --online` when you need to compare against the
-official bytes. The `check:tools-template` whitelist contains two exact paths:
-`tools/sync/fetch-favicon.mjs` (mirrored in the template) and
-`tools/verify/favicon.mjs` (hub-only).
+**Favicon 关卡**：`fetch-favicon` 阶段紧接在 `fetch-changelog` 之后运行（三种模式均如此：cold-start / bump / refresh），从官方首页的 `<link rel=icon>` 获取真实 SVG，并写入 `static/img/favicon.svg` 和 `data/manifests/favicon.json`。`npm run verify:favicon` 是仅限 hub 的离线断言（本地 sha256/字节数与清单一致；清单缺失时 SKIP），在 `pages.yml` 中接在 `verify:build-inputs` 之后、`build` 之前，并包含在 `npm run verify` 中；需要与官方字节比对时，运行 `node tools/verify/favicon.mjs --online`。`check:tools-template` 白名单包含两个精确路径：`tools/sync/fetch-favicon.mjs`（在模板中镜像）和 `tools/verify/favicon.mjs`（仅限 hub）。
 
 ## Enabling automatic updates (GitHub settings)
 
-1. **Secret** (hub repository Settings → Secrets and variables → Actions → Secrets)
-   - `CROSS_REPO_TOKEN`: fine-grained PAT whose Repository access includes only
-     the language repositories and whose Permissions grant only **Contents: Read
-     and write**. See
-     [ARCHITECTURE-MULTISITE.md](ARCHITECTURE-MULTISITE.md#7-security-model) for
-     how to obtain it, least privilege and rotation.
-2. **Variables** (optional): `SITE_URL` / `BASE_URL` are already written in the
-   workflow env of `pages.yml`, and `locales.json` carries the same defaults;
-   change them only for a fork or a different preview domain.
-3. **Language repository**: content arrives via git push, so every content root
-   must be git-tracked (`.gitignore` must not ignore `docs/`, `versioned_docs/`,
-   `hardware/`, `blog/`, `changelog/`, `data/`, `sidebars*.ts`,
-   `versioned_sidebars/`, `versions.json`, `locales.json`); its own `pages.yml`
-   handles translate + build + deploy. Migration steps:
-   [ARCHITECTURE-MULTISITE.md](ARCHITECTURE-MULTISITE.md#9-adopting-an-existing-language-repository).
+1. **Secret**（hub 仓库 Settings → Secrets and variables → Actions → Secrets）
+   - `CROSS_REPO_TOKEN`：细粒度 PAT，其 Repository access 仅包含各语言仓库，Permissions 仅授予 **Contents: Read and write**。获取方式、最小权限和轮换请参阅 [ARCHITECTURE-MULTISITE.md](ARCHITECTURE-MULTISITE.md#7-security-model)。
+2. **Variables**（可选）：`SITE_URL` / `BASE_URL` 已写入 `pages.yml` 的工作流环境变量中，`locales.json` 也带有相同的默认值；仅在 fork 或使用其他预览域名时才需修改。
+3. **语言仓库**：内容通过 git push 到达，因此每个内容根目录都必须由 git 跟踪（`.gitignore` 不得忽略 `docs/`、`versioned_docs/`、`hardware/`、`blog/`、`changelog/`、`data/`、`sidebars*.ts`、`versioned_sidebars/`、`versions.json`、`locales.json`）；其自身的 `pages.yml` 负责翻译 + 构建 + 部署。迁移步骤见 [ARCHITECTURE-MULTISITE.md](ARCHITECTURE-MULTISITE.md#9-adopting-an-existing-language-repository)。
 
-## Suggested order for the first enablement
+## 首次启用时的建议顺序 {#suggested-order-for-the-first-enablement}
 
-1. Run **Build and deploy site** once in the hub and confirm the English build
-   and deploy pass;
-2. run it again with `publish_only` checked, confirm `publish-content` succeeded,
-   that a `content: sync from hub <sha>` commit appeared in the language
-   repository and that its workflow started;
-3. watch the language repository's translate / build / deploy jobs;
-4. reproduce locally with `npm run content:publish:dry` (no network) and
-   `node tools/content/publish.mjs --only=<tag>`.
+1. 在 hub 中运行一次 **Build and deploy site**，确认英文构建和部署通过；
+2. 勾选 `publish_only` 后再次运行，确认 `publish-content` 成功、语言仓库中出现 `content: sync from hub <sha>` 提交，并且其工作流已启动；
+3. 查看语言仓库的翻译 / 构建 / 部署作业；
+4. 使用 `npm run content:publish:dry`（无网络）和 `node tools/content/publish.mjs --only=<tag>` 在本地复现。
 
-## Local equivalent commands
+## 本地等效命令 {#local-equivalent-commands}
 
 ```bash
 npm run locales:check                            # validate locales.json (no network)
@@ -242,124 +146,60 @@ SITE_LOCALE=en ASSET_HOST=true BUILD_HEAP_MB=6144 npm run build
 npm run verify:deploy                            # deploy gate: slim → four assertions
 ```
 
-`verify:assets` (`tools/verify/asset-refs.mjs`) **must run after `build:slim`**:
-`slim` deletes `build/<locale>/{img,assets/images,assets/files}` and rewrites the
-URLs back to the root copies; without slimming first it only reports "locale
-prefixes remain in the artifact". `npm run verify:deploy` fixes that order; when
-running an assertion on its own, do not swap the two steps.
+`verify:assets`（`tools/verify/asset-refs.mjs`）**必须在 `build:slim` 之后运行**：`slim` 会删除 `build/<locale>/{img,assets/images,assets/files}`，并将 URL 改回根副本；如果未先执行 slim，则只会报告“locale prefixes remain in the artifact”。`npm run verify:deploy` 可确保该顺序；单独运行断言时，不要交换这两个步骤。
 
-## Deployment prerequisite: site addresses
+## 部署前提：站点地址 {#deployment-prerequisite-site-addresses}
 
-Site addresses have three layers, highest priority first: workflow `env`
-(explicit `SITE_URL`/`BASE_URL`/`LOCALE_*` in `pages.yml`) → that locale's
-`site`/`baseUrl` in `locales.json` → code defaults. Both `docusaurus.config.ts`
-and `tools/lib/site-config.mjs` resolve them through `tools/content/locales.js`,
-so the build, `llms.txt`, the slim script and the deploy assertions all see the
-same addresses.
+站点地址分为三层，优先级从高到低依次为：工作流 `env`（`pages.yml` 中显式设置的 `SITE_URL`/`BASE_URL`/`LOCALE_*`）→ `locales.json` 中对应语言的 `site`/`baseUrl` → 代码默认值。`docusaurus.config.ts` 和 `tools/lib/site-config.mjs` 都通过 `tools/content/locales.js` 解析这些地址，因此构建、`llms.txt`、slim 脚本以及部署断言看到的都是同一组地址。
 
-The current `pages.yml` fixes the English site address in the workflow env, so
-there is no need to create Variables in GitHub; for a fork or a domain change,
-edit the workflow env (or the repository Variables). **Do not** change only
-`locales.json` and forget the language repositories' `ASSET_ORIGIN`: that would
-make every image, PDF and video on the language sites 404. The `build` job sets
-`timeout-minutes: 45` (default 360) and uses `concurrency` with
-`cancel-in-progress: false` so a new push does not cancel an in-flight deploy.
+当前 `pages.yml` 在工作流 env 中固定了英文站点地址，因此无需在 GitHub 中创建 Variables；如需 fork 或更改域名，请编辑工作流 env（或仓库 Variables）。**不要**只修改 `locales.json` 而忘记各语言仓库的 `ASSET_ORIGIN`：否则各语言站点上的所有图片、PDF 和视频都会返回 404。`build` 任务设置了 `timeout-minutes: 45`（默认 360），并使用 `concurrency` 与 `cancel-in-progress: false`，使新的推送不会取消正在进行的部署。
 
-## Deploy gate (`pages.yml`)
+## 部署检查（`pages.yml`） {#deploy-gate-pagesyml}
 
-`pages.yml` runs `npm run verify:deploy` after `npm run build` and before
-`upload-pages-artifact` (first `slim`, then four assertions); any non-zero exit
-stops at the build stage, produces no Pages artifact, and the last successful
-deployment keeps serving:
+`pages.yml` 在 `npm run build` 之后、`upload-pages-artifact` 之前运行 `npm run verify:deploy`（先运行 `slim`，再执行四项断言）；任何非零退出码都会让流程在构建阶段停止，不会生成 Pages 产物，而最近一次成功部署会继续提供服务：
 
-| Step | What it asserts |
+| 步骤 | 断言内容 |
 | --- | --- |
-| `npm run verify:assets` | No locale-prefixed asset references, no double-hash PDF names, and no references to nonexistent files in the artifact or source Markdown |
-| `npm run verify:base-url` | Every resource-type root-absolute reference (`img`/`video`/`link`/`og:image`, etc.) is under `baseUrl` |
-| `npm run verify:orphan-assets` | Every on-site `/img/<file>` reference has a corresponding file |
-| `npm run verify:llms` | Every on-site link in each `llms.txt` in the artifact (site root, each version's `docs/<version>/`) points at an existing artifact file; `llms-full.txt` is checked as a normal target too and fails if `build:slim` removed it |
+| `npm run verify:assets` | 不包含带语言区域前缀的资源引用，不包含双哈希 PDF 名称，且不引用构建产物或源 Markdown 中不存在的文件 |
+| `npm run verify:base-url` | 每种资源类型的根绝对引用（`img`/`video`/`link`/`og:image` 等）都位于 `baseUrl` 下 |
+| `npm run verify:orphan-assets` | 每个站内 `/img/<file>` 引用都有对应的文件 |
+| `npm run verify:llms` | 构建产物中每个 `llms.txt`（站点根目录、各版本的 `docs/<version>/`）内的每个站内链接都指向现有的构建产物文件；`llms-full.txt` 也作为普通目标接受检查，如果 `build:slim` 已将其移除，则检查失败 |
 
-`verify:llms` (`tools/verify/llms-links.mjs`) covers a kind of broken link the
-other assertions cannot see: `llms.txt` contains absolute URL strings rather
-than routes, which neither `onBrokenLinks` nor the browser check looks at, so
-they must be compared one by one against the post-slim artifact (also requiring
-it to run after `build:slim`).
+`verify:llms`（`tools/verify/llms-links.mjs`）涵盖其他断言无法发现的一类失效链接：`llms.txt` 包含的是绝对 URL 字符串而非路由，`onBrokenLinks` 和浏览器检查都不会检查这些字符串，因此必须逐一将它们与 slim 后的构建产物比对（还要求它在 `build:slim` 之后运行）。
 
-`verify:deploy` already includes `slim` and the four assertions in order — do not
-split it into two separate runs: `slim` must come first (see above). The gate
-shares the same `SITE_URL`/`BASE_URL` as `build`, otherwise `base-url-refs` would
-validate one artifact with the default prefix from `locales.json`; `slim` also
-rewrites absolute URLs according to `BASE_URL`, so config-file defaults are not
-enough.
+`verify:deploy` 已按顺序包含 `slim` 和这四项断言——不要将其拆分为两次独立运行：`slim` 必须最先执行（见上文）。该检查项与 `build` 共用相同的 `SITE_URL`/`BASE_URL`，否则 `base-url-refs` 会使用 `locales.json` 中的默认前缀验证某个构建产物；`slim` 还会根据 `BASE_URL` 重写绝对 URL，因此仅依赖配置文件中的默认值不够。
 
-## Shared assets (`ASSET_ORIGIN`)
+## 共享资源（`ASSET_ORIGIN`） {#shared-assets-asset_origin}
 
-The English site is the **asset host**. A localized site no longer keeps
-`static/`: images, PDFs, videos, captured pages and the CLI data stay in the
-English repository, and the localized build rewrites its resource references to
-that origin.
+英语站点是**资源主机**。本地化站点不再保留 `static/`：图片、PDF、视频、抓取页面和 CLI 数据都留在英语仓库中，本地化构建会把其资源引用重写到该源。
 
 | `ASSET_ORIGIN` | Behaviour |
 | --- | --- |
 | unset (English site) | every root-absolute reference gets the local `baseUrl` — unchanged behaviour |
 | set (localized sites) | `/img/`, `/assets/`, `/videos/`, `/official/`, `/cli/` become `${ASSET_ORIGIN}/…`; page routes (`/docs/`, `/hardware/`, `/blog/`, `/changelog/`) stay local |
 
-The value is the English **site base address**, not a bare origin: include the
-base path and omit the trailing slash
-(`https://newwlfz.github.io/mikrotik_manual_i18n`). It is set in the Chinese
-repository's `pages.yml`; the English build does not set it.
+该值是英语**站点基址**，而不是裸源：需要包含基础路径，并省略末尾斜杠（`https://newwlfz.github.io/mikrotik_manual_i18n`）。它在中文仓库的 `pages.yml` 中设置；英语构建不设置该值。
 
-Where the rewrite happens (the code is byte-identical in both repositories):
+重写发生的位置（两个仓库中的代码逐字节相同）：
 
-- `tools/build/remark-prefix-root-refs.mjs` — raw HTML/JSX attributes *and*
-  Markdown image/link destinations. It is also registered in
-  `beforeDefaultRemarkPlugins`, otherwise `transformImage` would `require()`
-  `![](/img/…)` as a local file and a localized build without `static/` would
-  fail.
-- `customFields.assetBaseUrl = ASSET_ORIGIN || baseUrl` — `<Img>`, the navbar
-  logo, the favicon and `og:image`.
-- `tools/build/llms.mjs` — `llms-full.txt` and the generated per-page `.md`
-  copies.
-- `staticDirectories: []` — a leftover `static/` is **ignored** (the build
-  prints a warning), never published.
-- `tools/cli/build-all.mjs` — the generated CLI data (~7 MiB) is written to
-  `work/cli/` instead of `static/cli/`, so a localized build never recreates
-  the tree. `cli-compare.json` is still published at the local site root: it is
-  read with `fetch()`, which needs CORS, and the asset host sends no
-  `Access-Control-Allow-Origin`.
-- `tools/verify/asset-refs.mjs` counts external references and skips local
-  existence checks for them; `tools/verify/orphan-assets.mjs` skips the orphan
-  scan when `static/img` is absent; `tools/build/slim.mjs` prints
-  `external assets: N refs` instead of pruning.
+- `tools/build/remark-prefix-root-refs.mjs` — 原始 HTML/JSX 属性*以及* Markdown 图片/链接目标。它还注册在 `beforeDefaultRemarkPlugins` 中，否则 `transformImage` 会把 `![](/img/…)` 当作本地文件执行 `require()`，而没有 `static/` 的本地化构建就会失败。
+- `customFields.assetBaseUrl = ASSET_ORIGIN || baseUrl` — `<Img>`、导航栏徽标、favicon 和 `og:image`。
+- `tools/build/llms.mjs` — `llms-full.txt` 以及生成的每页 `.md` 副本。
+- `staticDirectories: []` — 残留的 `static/` 会被**忽略**（构建会打印警告），绝不会被发布。
+- `tools/cli/build-all.mjs` — 生成的 CLI 数据（约 7 MiB）写入 `work/cli/` 而不是 `static/cli/`，因此本地化构建绝不会重新创建该目录树。`cli-compare.json` 仍发布在本地站点根目录：它通过 `fetch()` 读取，需要 CORS，而资源主机不发送 `Access-Control-Allow-Origin`。
+- `tools/verify/asset-refs.mjs` 统计外部引用，并对这些引用跳过本地存在性检查；`tools/verify/orphan-assets.mjs` 在缺少 `static/img` 时跳过孤立资源扫描；`tools/build/slim.mjs` 打印 `external assets: N refs` 而不是执行裁剪。
 
-Still deployed locally: the pagefind index (`customFields.localAssetBaseUrl`),
-Webpack chunks/fonts and the per-page `docs/**/img` images.
+仍在本地部署：pagefind 索引（`customFields.localAssetBaseUrl`）、Webpack 分块/字体以及每页的 `docs/**/img` 图片。
 
-### The hub must keep its full `/img` tree (`ASSET_HOST`)
+### 中心站点必须保留完整的 `/img` 目录树（`ASSET_HOST`） {#the-hub-must-keep-its-full-img-tree-asset_host}
 
-The English site is not only a reader-facing site, it is also the **host of the
-localized sites' assets**, so its deploy shape has one extra requirement:
-`ASSET_HOST=true` (set in this repository's `pages.yml`) makes `slim` keep the
-complete `build/img` tree (~99 MiB). Without it, `slim` prunes every `/img/<name>`
-that no *English* page requests — and English Markdown images are served from
-`assets/images`, so almost all of `/img` would be pruned while localized pages
-load exactly those `/img/<name>` URLs (404).
+英文站点不仅是面向读者的站点，还是**本地化站点资源的托管方**，因此其部署形态有一项额外要求：`ASSET_HOST=true`（在本仓库的 `pages.yml` 中设置）会使 `slim` 保留完整的 `build/img` 目录树（约 99 MiB）。若不设置该项，`slim` 会裁剪掉所有*英文*页面未请求的 `/img/<name>`——而英文 Markdown 图片由 `assets/images` 提供，因此几乎整个 `/img` 都会被裁剪，而本地化页面加载的恰恰是这些 `/img/<name>` URL（404）。
 
-The extra ~88 MiB is the price of sharing; the Pages site stays under the 1 GB
-budget today. A dedicated asset CDN later would keep the full `static/` tree and
-drop this constraint.
+额外约 88 MiB 是共享的代价；目前 Pages 站点仍低于 1 GB 的额度。以后若使用专用资源 CDN，则可保留完整的 `static/` 目录树并解除这一限制。
 
-**Failure risk.** `ASSET_ORIGIN` couples every localized site to the English
-site's URL. Renaming the repository, moving to another domain or changing its
-base path breaks images, PDFs and videos on *all* localized sites at once. Any
-such move must update `ASSET_ORIGIN` in every localized repository's `pages.yml`
-in the same change. A dedicated CDN later needs no code change: point
-`ASSET_ORIGIN` at it and copy the `static/` tree there.
+**失败风险。** `ASSET_ORIGIN` 会将每个本地化站点与英文站点的 URL 耦合在一起。重命名仓库、迁移到其他域名或更改其基础路径，会同时破坏*所有*本地化站点上的图片、PDF 和视频。任何此类迁移都必须在同一次变更中更新每个本地化仓库的 `pages.yml` 中的 `ASSET_ORIGIN`。后续使用专用 CDN 无需更改代码：将 `ASSET_ORIGIN` 指向该 CDN，并将 `static/` 目录树复制到那里。
 
-Local verification (build the English site once, then verify a localized build
-against the hub's public asset origin; the working root's shared server,
-`node work/serve-multi-i18n.mjs`, mounts both `build/` trees on port 3030 and
-accepts a `PORT` override):
+本地验证（构建一次英文站点，然后对照中心的公共资源源站验证本地化构建；工作根目录的共享服务器 `node work/serve-multi-i18n.mjs` 会在端口 3030 上挂载两个 `build/` 目录树，并接受 `PORT` 覆盖）：
 
 ```bash
 # English repository: its build/ is served under /mikrotik_manual_i18n/
@@ -370,10 +210,9 @@ SITE_LOCALE=zh-Hans npm run build
 ASSET_ORIGIN=https://newwlfz.github.io/mikrotik_manual_i18n npm run verify:deploy
 ```
 
-`verify:deploy` must exit 0 with external references: they are counted, not
-checked against `build/`.
+当存在外部引用时，`verify:deploy` 必须返回退出码 0：这些引用只计数，不会对照 `build/` 检查。
 
-## Deployment rehearsal (local, no push)
+## 部署演练（本地，不推送） {#deployment-rehearsal-local-no-push}
 
 `pages.yml` only runs after a push, but each of its steps can be reproduced
 exactly locally. `tools/build/rehearse-pages.mjs` runs build → slim → the four

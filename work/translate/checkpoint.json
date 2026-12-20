@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T035230Z-524f77",
- "started_at": "2026-12-20T03:52:30.379Z",
- "started_ms": 1797738750379,
+ "run_id": "20261220T042041Z-3d4bbf",
+ "started_at": "2026-12-20T04:20:41.857Z",
+ "started_ms": 1797740441857,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797740250379,
- "deadline": "2026-12-20T04:17:30.379Z",
+ "deadline_ms": 1797741941857,
+ "deadline": "2026-12-20T04:45:41.857Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-20T04:16:30.379Z",
- "stopped_ms": 1797740190379,
- "elapsed_ms": 1440000,
- "headroom_ms": 60000,
+ "finished_at": "2026-12-20T04:45:07.440Z",
+ "stopped_ms": 1797741907440,
+ "elapsed_ms": 1465583,
+ "headroom_ms": 34417,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
-  "page_index": 24
+  "page_index": 12
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
@@ -27,32 +27,20 @@
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "changelog/changelog-2026-11-29.md",
-  "changelog/changelog-2026-11-27.md",
-  "changelog/changelog-2026-11-26.md",
-  "changelog/changelog-2026-11-28.md",
-  "changelog/changelog-2026-11-30.md",
-  "changelog/changelog-2026-12-02.md",
-  "changelog/changelog-2026-12-04.md",
-  "changelog/changelog-2026-12-01.md",
-  "changelog/changelog-2026-12-03.md",
-  "changelog/changelog-2026-12-08.md",
-  "changelog/changelog-2026-12-07.md",
-  "changelog/changelog-2026-12-09.md",
-  "changelog/changelog-2026-12-10.md",
-  "hub-docs/ARCHITECTURE-MULTISITE.md",
-  "hub-docs/CI.md",
   "hub-docs/DECISIONS.md",
+  "hub-docs/ARCHITECTURE-MULTISITE.md",
+  "hub-docs/FANOUT.md",
+  "hub-docs/CI.md",
   "hub-docs/CONTRACT.md"
  ],
- "completed_pages": 24,
+ "completed_pages": 12,
  "pending": {
-  "blocks": 543,
+  "blocks": 411,
   "titles": 2,
   "labels": 2,
   "descriptions": 2,
-  "pages": 19,
-  "units": 549,
+  "pages": 18,
+  "units": 417,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -79,7 +67,7 @@
     "descriptions": 0
    },
    "hub-docs": {
-    "blocks": 341,
+    "blocks": 209,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -153,7 +141,7 @@
    {
     "section": "hub-docs",
     "path": "ARCHITECTURE-MULTISITE.md",
-    "blocks": 25,
+    "blocks": 2,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -161,7 +149,7 @@
    {
     "section": "hub-docs",
     "path": "CI.md",
-    "blocks": 54,
+    "blocks": 14,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -169,15 +157,7 @@
    {
     "section": "hub-docs",
     "path": "CONTRACT.md",
-    "blocks": 50,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "DECISIONS.md",
-    "blocks": 27,
+    "blocks": 28,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -185,7 +165,7 @@
    {
     "section": "hub-docs",
     "path": "FANOUT.md",
-    "blocks": 27,
+    "blocks": 7,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -243,26 +223,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1731,
-  "shard_entries": 53529,
-  "merged_entries": 52513
+  "shard_files": 1734,
+  "shard_entries": 53661,
+  "merged_entries": 52645
  },
  "counts": {
-  "translated": 340,
-  "llm_translated": 107,
-  "tm_reused": 233,
-  "titles": 15,
+  "translated": 328,
+  "llm_translated": 132,
+  "tm_reused": 196,
+  "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T032207Z-f93117",
+  "run_id": "20261220T035230Z-524f77",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T03:22:07.874Z",
-  "finished_at": "2026-12-20T03:46:07.875Z",
+  "started_at": "2026-12-20T03:52:30.379Z",
+  "finished_at": "2026-12-20T04:16:30.379Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 357,
-  "tm_merged_entries": 52393
+  "translated": 340,
+  "tm_merged_entries": 52513
  }
 }

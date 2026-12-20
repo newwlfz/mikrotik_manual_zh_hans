@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T03:52:29.405Z"
+translated_at: "2026-12-20T04:20:40.253Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -80,7 +80,7 @@ language site (newwlfz/mikrotik_manual_zh_hans)
 
 `i18n/`、`config/`、`work/`、`tools/`、`src/` 和 `.github/` 是语言仓库自身的状态。发布程序会整体替换内容目录，覆盖内容文件并写入 `locales.json`；它不会删除或重写其他任何内容。
 
-## 3. The locale registry (`locales.json`)
+## 3. 区域设置注册表（`locales.json`） {#3-the-locale-registry-localesjson}
 
 ```json
 {
@@ -102,31 +102,25 @@ language site (newwlfz/mikrotik_manual_zh_hans)
 }
 ```
 
-| Field | Meaning | Rules |
+| 字段 | 含义 | 规则 |
 | --- | --- | --- |
-| `default` | Locale the hub builds | Must be `en`; the hub is the English site |
-| `locales.<tag>.label` | Navbar language-dropdown label | Non-empty string |
-| `locales.<tag>.repo` | Repository that builds this locale | `owner/name`; unique per locale |
-| `locales.<tag>.baseUrl` | GitHub Pages path prefix | Must start and end with `/` |
-| `locales.<tag>.site` | Absolute site address | Absolute http(s) URL; must end with `baseUrl` |
-| `locales.<tag>.direction` | Optional `ltr` / `rtl` | Defaults to `ltr` |
-| `locales.<tag>.htmlLang` | Optional `<html lang>` override | Defaults to the locale key |
+| `default` | 中心站点构建的区域设置 | 必须为 `en`；中心站点是英文站点 |
+| `locales.<tag>.label` | 导航栏语言下拉菜单标签 | 非空字符串 |
+| `locales.<tag>.repo` | 构建该区域设置的仓库 | `owner/name`；每个区域设置唯一 |
+| `locales.<tag>.baseUrl` | GitHub Pages 路径前缀 | 必须以 `/` 开头和结尾 |
+| `locales.<tag>.site` | 站点绝对地址 | 绝对 http(s) URL；必须以 `baseUrl` 结尾 |
+| `locales.<tag>.direction` | 可选的 `ltr` / `rtl` | 默认为 `ltr` |
+| `locales.<tag>.htmlLang` | 可选的 `<html lang>` 覆盖项 | 默认为区域设置键 |
 
-`npm run locales:check` enforces all of the above and exits non-zero on any
-problem. It never touches the network.
+`npm run locales:check` 强制检查上述所有要求，并在出现任何问题时以非零状态退出。它从不访问网络。
 
-The registry is read by three consumers, always through
-`tools/content/locales.js`:
+该注册表由三个使用方读取，且始终通过 `tools/content/locales.js`：
 
-1. `docusaurus.config.ts` — generates `i18n.locales`, `i18n.localeConfigs`, the
-   head-script redirect target and the `docusaurus-zh-home` /
-   `docusaurus-en-home` meta tags.
-2. `tools/lib/site-config.mjs` — resolves `siteUrl`/`baseUrl` for the build
-   wrapper, `llms.txt`, `slim` and every deploy assertion.
-3. `tools/content/publish.mjs` — decides which repositories to push to.
+1. `docusaurus.config.ts`：生成 `i18n.locales`、`i18n.localeConfigs`、head 脚本重定向目标以及 `docusaurus-zh-home` / `docusaurus-en-home` meta 标签。
+2. `tools/lib/site-config.mjs`：为构建封装程序、`llms.txt`、`slim` 以及每项部署断言解析 `siteUrl`/`baseUrl`。
+3. `tools/content/publish.mjs`：决定推送到哪些仓库。
 
-Environment overrides still win, so local previews and forks never need to edit
-the registry:
+环境变量覆盖仍然优先，因此本地预览和派生仓库无需编辑注册表：
 
 | Variable | Overrides |
 | --- | --- |
@@ -134,34 +128,17 @@ the registry:
 | `SITE_URL` / `BASE_URL` | The build's own origin / path prefix |
 | `LOCALE_<PRIMARY_SUBTAG>_URL` / `_BASE_URL` | That locale's origin / path prefix (`zh-Hans` → `ZH`) |
 
-## 4. Build-time data flow
+## 4. 构建时数据流 {#4-build-time-data-flow}
 
-1. `tools/build/index.mjs` reads `SITE_LOCALE` and runs
-   `docusaurus build --locale <tag> --out-dir build`. There is no
-   `build/<locale>/` layer: the produced locale is the site root.
-2. `docusaurus.config.ts` resolves every locale through `resolveSites()`. The
-   build's own locale gets `SITE_URL`/`BASE_URL` and `translate: true`; every
-   other locale gets its declared `site`/`baseUrl` and `translate: false`.
-   Docusaurus therefore generates the language dropdown, per-page `hreflang`
-   and `og:locale:alternate` for sites that are not built here, while never
-   reading another repository's `i18n/` overlays.
-3. Asset references: the hub publishes `static/`; a language site sets
-   `ASSET_ORIGIN` to the hub's site base address and ships no `static/`. The
-   rewrite happens in `tools/build/remark-prefix-root-refs.mjs` (raw HTML/JSX
-   and Markdown destinations), `customFields.assetBaseUrl`, `llms.mjs` and the
-   CLI data path. See [`guides/CI.md`](CI.md#shared-assets-asset_origin).
-4. The hub sets `ASSET_HOST=true` on its build job so `slim` keeps the full
-   `build/img` tree (~99 MiB). Language sites load Markdown images from
-   `/img/<hash>` on the hub; pruning it would 404 every translated image.
-5. `npm run verify:deploy` is the deployment gate: `slim` → `asset-refs` →
-   `base-url-refs` → `orphan-assets` → `llms-links`. A language site runs the
-   same gate before uploading its Pages artifact.
+1. `tools/build/index.mjs` 读取 `SITE_LOCALE` 并运行 `docusaurus build --locale <tag> --out-dir build`。不存在 `build/<locale>/` 这一层：生成的语言环境即站点根目录。
+2. `docusaurus.config.ts` 通过 `resolveSites()` 解析每个语言环境。当前构建自身的语言环境获得 `SITE_URL`/`BASE_URL` 和 `translate: true`；其他每个语言环境获得其声明的 `site`/`baseUrl` 和 `translate: false`。因此，Docusaurus 会为不在此处构建的站点生成语言下拉菜单、每页的 `hreflang` 和 `og:locale:alternate`，同时从不读取其他仓库的 `i18n/` 覆盖内容。
+3. 资源引用：hub 发布 `static/`；语言站点将 `ASSET_ORIGIN` 设置为 hub 的站点基地址，并且不随附 `static/`。重写发生在 `tools/build/remark-prefix-root-refs.mjs`（原始 HTML/JSX 和 Markdown 目标地址）、`customFields.assetBaseUrl`、`llms.mjs` 以及 CLI 数据路径中。参见 [`guides/CI.md`](CI.md#shared-assets-asset_origin)。
+4. hub 在其构建作业中设置 `ASSET_HOST=true`，以便 `slim` 保留完整的 `build/img` 目录树（约 99 MiB）。语言站点从 hub 上的 `/img/<hash>` 加载 Markdown 图片；如果裁剪该目录树，所有翻译后的图片都会返回 404。
+5. `npm run verify:deploy` 是部署门禁：`slim` → `asset-refs` → `base-url-refs` → `orphan-assets` → `llms-links`。语言站点在上传其 Pages 产物之前运行同一门禁。
 
-## 5. Publish-time data flow
+## 5. 发布时的数据流 {#5-publish-time-data-flow}
 
-`publish-content` in the hub's `pages.yml` runs after `build` on `main`, and can
-be started alone with **Actions → Build and deploy site → Run workflow →
-publish_only**. The `publish_only` path skips the 13–14 minute build.
+hub 的 `pages.yml` 中的 `publish-content` 在 `main` 分支上于 `build` 之后运行，也可以通过 **Actions → Build and deploy site → Run workflow → publish_only** 单独启动。`publish_only` 路径会跳过 13–14 分钟的构建。
 
 ```
 for each locale in locales.json, except default:
@@ -201,69 +178,59 @@ for each locale in locales.json, except default:
 - Exit codes: `0` all selected locales published or already up to date; `1`
   registry/argument/token errors or at least one locale failed.
 
-**What is published:** the ten entries in `CONTENT_ROOTS` — the directories
-`docs/`, `versioned_docs/`, `hardware/`, `blog/`, `changelog/`, `data/`,
-`versioned_sidebars/` and the files `sidebars.ts`, `sidebars-hardware.ts`,
-`versions.json` — plus `locales.json`. Adding or removing a root is a deliberate
-change to `CONTENT_ROOTS` in `tools/content/publish.mjs`, and only after the
-destination site's build tolerates the replaced tree. Both repositories must
-track every root: the publisher fails before the commit if the destination
-`.gitignore` covers one, and the language site's `pages.yml` asserts the same
-list before translating and before building.
+**发布的内容：** `CONTENT_ROOTS` 中的十项条目——目录 `docs/`、`versioned_docs/`、`hardware/`、`blog/`、`changelog/`、`data/`、`versioned_sidebars/`，以及文件 `sidebars.ts`、`sidebars-hardware.ts`、`versions.json`——再加上 `locales.json`。增加或删除根目录属于对 `tools/content/publish.mjs` 中 `CONTENT_ROOTS` 的刻意修改，并且只有在目标站点的构建能够容忍被替换的目录树之后才能进行。两个仓库都必须跟踪每个根目录：如果目标 `.gitignore` 覆盖了其中某一项，发布程序会在提交前失败；语言站点的 `pages.yml` 会在翻译前和构建前断言同一列表。
 
-## 6. Failure isolation
+## 6. 故障隔离 {#6-failure-isolation}
 
-| Failure | Build / deploy | Publish | Reader impact |
+| 故障 | 构建 / 部署 | 发布 | 读者影响 |
 | --- | --- | --- | --- |
-| Hub build fails | English deploy is skipped (last successful deployment stays) | **Still runs** — content publishing is independent of the English artifact | Hub serves the previous build; language sites receive new content if it is valid |
-| Registry invalid | Fails immediately (`docusaurus.config.ts` throws, `locales:check` fails) | Fails before clone | Nothing changes |
-| `CROSS_REPO_TOKEN` missing | — | Job fails with an explicit `::error::` annotation and setup steps; never a silent skip | Nothing changes; the error is visible in Actions |
-| Token expired / lacks permission | — | Clone or push fails; output is redacted; other locales still run; job exits non-zero | That locale stays on its last content |
-| One locale fails | Other locales still publish (per-locale `try/catch`) | Summary lists `N published, M unchanged, K failed` | Only the failed site is stale |
-| Destination ignores a content root | — | Fails **before** commit, listing every ignored root with the matching `.gitignore` rule | Prevents a false "success" with stale or missing content |
-| Destination branch protection rejects push | — | Push fails, job exits non-zero | That locale stays on its last content |
-| Language-site build fails after a sync | Its deployment is skipped; GitHub Pages keeps the last successful deployment | Hub job already succeeded | The language site serves the previous build until fixed forward (or the sync commit is reverted) |
-| Concurrent runs | `concurrency.group: pages`, `cancel-in-progress: false` serialises the workflow | Same group | No interleaved deploys |
+| Hub 构建失败 | 跳过英文部署（保留上次成功部署） | **仍会运行** — 内容发布独立于英文产物 | Hub 提供上一次构建；语言站点在内容有效时接收新内容 |
+| 注册表无效 | 立即失败（`docusaurus.config.ts` 抛出异常，`locales:check` 失败） | 在克隆前失败 | 无任何变更 |
+| 缺少 `CROSS_REPO_TOKEN` | — | 作业失败，并给出明确的 `::error::` 注解和设置步骤；绝不会静默跳过 | 无任何变更；错误在 Actions 中可见 |
+| 令牌过期 / 权限不足 | — | 克隆或推送失败；输出已脱敏；其他语言环境仍会运行；作业以非零状态退出 | 该语言环境保留上一次的内容 |
+| 某个语言环境失败 | 其他语言环境仍会发布（按语言环境 `try/catch`） | 摘要列出 `N published, M unchanged, K failed` | 只有失败的站点内容陈旧 |
+| 目标位置忽略了内容根目录 | — | 在提交**之前**失败，并列出每个被忽略的根目录及对应的 `.gitignore` 规则 | 防止在内容陈旧或缺失时出现虚假的“成功” |
+| 目标分支保护拒绝推送 | — | 推送失败，作业以非零状态退出 | 该语言环境保留上一次的内容 |
+| 同步后语言站点构建失败 | 跳过其部署；GitHub Pages 保留上次成功部署 | Hub 作业已成功 | 语言站点在向前修复前（或回滚同步提交前）提供上一次构建 |
+| 并发运行 | `concurrency.group: pages`、`cancel-in-progress: false` 使工作流串行执行 | 同一组 | 无交叉部署 |
 
-Reverting a bad sync is a normal git operation in the language repository
-(`git revert <sync commit>` + push) or a re-run of the hub's publish job after
-fixing the hub content; it is never a force-push.
+回滚错误的同步是语言仓库中的普通 git 操作（`git revert <sync commit>` + push），或在修复 Hub 内容后重新运行 Hub 的发布作业；绝不是强制推送。
 
-## 7. Security model
+## 7. 安全模型 {#7-security-model}
 
-- `CROSS_REPO_TOKEN` is a **fine-grained** PAT: repository access limited to
-  the language repositories, permission `Contents: Read and write` only. It
-  cannot modify the hub, workflows, or settings.
-- It is stored as an Actions secret in the **hub** repository only. The
-  `publish-content` job declares `permissions: contents: read`; the PAT is not
-  bounded by the hub workflow's `GITHUB_TOKEN` permissions.
-- The token is passed only in the clone URL given to `git`, and the script
-  redacts the exact token and every `https://…@github.com` userinfo pattern
-  from all captured git output before printing. `--dry-run` never reads it.
-- `GIT_TERMINAL_PROMPT=0` and `GIT_ASKPASS=echo` prevent credential prompts
-  from hanging a runner.
-- Rotate by creating a new PAT, updating the secret, then deleting the old
-  token. No repository change is needed.
-- A fork cannot publish: it has no secret, and a missing secret is a hard error.
+- `CROSS_REPO_TOKEN` 是**细粒度** PAT：仓库访问权限仅限于
+  各语言仓库，仅具有 `Contents: Read and write` 权限。它
+  无法修改中心仓库、工作流或设置。
+- 它仅作为 Actions 密钥存储在**中心仓库**中。`publish-content`
+  作业声明 `permissions: contents: read`；PAT 不受中心仓库工作流的
+  `GITHUB_TOKEN` 权限限制。
+- 令牌仅通过提供给 `git` 的克隆 URL 传递，脚本
+  会在打印前从所有捕获的 git 输出中隐去确切令牌以及每个
+  `https://…@github.com` userinfo 模式。`--dry-run` 从不读取它。
+- `GIT_TERMINAL_PROMPT=0` 和 `GIT_ASKPASS=echo` 可防止凭据提示
+  挂起 runner。
+- 轮换时，创建新 PAT，更新密钥，然后删除旧
+  令牌。无需更改仓库。
+- fork 无法发布：它没有密钥，而缺少密钥是硬性错误。
 
-## 8. Differences from the old single-repository bilingual model
+## 8. 与旧版单仓库双语模型的差异 {#8-differences-from-the-old-single-repository-bilingual-model}
 
-| Aspect | Old: one repository, two locales | New: hub + one repository per locale |
+| 方面 | 旧：一个仓库，两个语言区域 | 新：中心仓库 + 每个语言区域一个仓库 |
 | --- | --- | --- |
-| Locale list | Hand-maintained in `docusaurus.config.ts` | `locales.json`, validated by `locales:check` |
-| Build output | `build/` + `build/<locale>/`; static assets duplicated per locale | One locale per repository, at the site root; no locale subdirectory |
-| Language switch | Relative path inside one site | Absolute URL to the other Pages site (`localeConfigs.url`) |
-| Translations | `i18n/<locale>/` next to the English source | Language repository owns its overlays; hub never sees them |
-| Content sync | Manual copies / release tarball | `publish-content` pushes every content root + `locales.json` and triggers the language workflow |
-| Assets | Copied into every locale tree | Hub is the asset host (`ASSET_HOST`); sites use `ASSET_ORIGIN` |
-| Deploy | One artifact for both languages | One artifact per site; a failure is contained to one site |
-| Secret | None needed | `CROSS_REPO_TOKEN` (fine-grained PAT) in the hub |
-| Coupling | Shared config and build | Shared config, tools and registry; **tooling changes must be applied to both repositories deliberately** (the publish job only ships content) |
+| 语言区域列表 | 在 `docusaurus.config.ts` 中手工维护 | `locales.json`，由 `locales:check` 验证 |
+| 构建输出 | `build/` + `build/<locale>/`；静态资源在每个语言区域中重复 | 每个仓库一个语言区域，位于站点根目录；无语言区域子目录 |
+| 语言切换 | 单站点内的相对路径 | 指向另一个 Pages 站点的绝对 URL（`localeConfigs.url`） |
+| 翻译 | 英文源文件旁的 `i18n/<locale>/` | 语言仓库拥有其覆盖文件；中心仓库从不查看它们 |
+| 内容同步 | 手动复制 / 发布 tarball | `publish-content` 推送每个内容根目录 + `locales.json`，并触发语言工作流 |
+| 资源 | 复制到每个语言区域目录树 | 中心仓库是资源主机（`ASSET_HOST`）；站点使用 `ASSET_ORIGIN` |
+| 部署 | 两种语言共用一个产物 | 每个站点一个产物；故障仅限于单个站点 |
+| 密钥 | 无需 | 中心仓库中的 `CROSS_REPO_TOKEN`（细粒度 PAT） |
+| 耦合 | 共享配置和构建 | 共享配置、工具和注册表；**工具变更必须有意地同时应用到两个仓库**（发布作业仅传输内容） |
 
-## 9. Adopting an existing language repository
+## 9. 采用现有语言仓库 {#9-adopting-an-existing-language-repository}
 
-The published content only takes effect when the language repository tracks it.
-Before the first successful sync:
+已发布的内容只有在语言仓库跟踪它之后才会生效。
+首次成功同步之前：
 
 1. Remove every ignore rule that covers a content root from the language
    repository's `.gitignore`: `/docs/`, `/versioned_docs/`, `/hardware/`,
@@ -283,11 +250,9 @@ Before the first successful sync:
 5. From then on, content changes flow from the hub only; edit overlays in the
    language repository and English content in the hub.
 
-Until step 1 is done, `node tools/content/publish.mjs` fails before the commit
-with the offending `.gitignore` rules instead of reporting a successful sync
-that staged nothing.
+在步骤 1 完成之前，`node tools/content/publish.mjs` 会在提交前失败，并报告有问题的 `.gitignore` 规则，而不会报告一次未暂存任何内容的成功同步。
 
-## 10. Operations runbook
+## 10. 运维手册 {#10-operations-runbook}
 
 ```bash
 # Validate the registry (no network)
@@ -307,25 +272,9 @@ CROSS_REPO_TOKEN=… npm run content:publish -- --only=zh-Hans \
   --message="content: sync RouterOS 7.26 corrections"
 ```
 
-- **Add a language**: scaffold and register it with one command —
-  `npm run locale:add -- --code <tag> --label <label>` (add `--dry-run` first:
-  it prints the file count and the `locales.json` change and writes nothing).
-  The command copies [`templates/locale-repo/`](../templates/locale-repo),
-  fills in the locale's addresses, runs `git init -b main` in the new directory
-  (**no commit, no push**) and appends the registry entry, which
-  `npm run locales:check` validates; if the check fails it restores the
-  previous `locales.json`. It deliberately creates no GitHub repository and
-  sets no secret — the five manual steps are printed at the end and repeated
-  in [`README.md`](../README.md#adding-a-locale). Publish once afterwards
-  (`--only=<tag>`); the first publish needs the repository to track every
-  content root and `locales.json` (see §9).
-- **Change a site's address**: update that locale's `baseUrl`/`site`, then
-  update the deployment variables in the affected repository (`SITE_URL`,
-  `BASE_URL`, and every `ASSET_ORIGIN` that points at a moved asset host).
-- **Move the asset host**: change the hub's repository name/domain/path, then
-  update `ASSET_ORIGIN` in every language repository in the same change.
-- **Rotate the token**: new PAT → update the hub secret → delete the old PAT.
-- **Emergency content rollback**: revert the sync commit in the language
-  repository (or fix the hub and re-run `publish_only`); do not force-push.
-- **Verify a publish without pushing**: `--dry-run` for the file plan, and the
-  language repository's own `verify:deploy` as the final gate.
+- **添加语言**：使用一条命令完成脚手架创建和注册 —— `npm run locale:add -- --code <tag> --label <label>`（先添加 `--dry-run`：它会打印文件数量和 `locales.json` 变更，不写入任何内容）。该命令会复制 [`templates/locale-repo/`](../templates/locale-repo)，填入该语言区域的地址，在新目录中运行 `git init -b main`（**不提交、不推送**），并追加注册表条目；`npm run locales:check` 会校验该条目，如果校验失败，则恢复之前的 `locales.json`。它有意不创建 GitHub 仓库，也不设置密钥——五个手动步骤会在末尾打印，并在 [`README.md`](../README.md#adding-a-locale) 中重复说明。之后发布一次（`--only=<tag>`）；首次发布需要仓库跟踪每个内容根目录和 `locales.json`（见 §9）。
+- **更改站点地址**：更新该语言区域的 `baseUrl`/`site`，然后更新受影响仓库中的部署变量（`SITE_URL`、`BASE_URL`，以及所有指向已迁移资源主机的 `ASSET_ORIGIN`）。
+- **移动资源主机**：更改中心仓库的名称/域名/路径，然后在同一变更中更新每个语言仓库中的 `ASSET_ORIGIN`。
+- **轮换令牌**：新建 PAT → 更新中心仓库的密钥 → 删除旧 PAT。
+- **紧急内容回滚**：还原语言仓库中的同步提交（或修复中心仓库并重新运行 `publish_only`）；不要强制推送。
+- **在不推送的情况下验证发布**：使用 `--dry-run` 查看文件计划，并将语言仓库自身的 `verify:deploy` 作为最终校验。

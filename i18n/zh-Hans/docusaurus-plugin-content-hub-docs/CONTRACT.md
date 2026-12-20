@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T03:52:29.405Z"
+translated_at: "2026-12-20T04:20:40.253Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -62,32 +62,15 @@ language repositories (待 publish), so `identity=2 presence=2`; see
 
 ### 1.3 hub-owned / language-repository-owned
 
-The contract constants live in `tools/content/sync-contract.mjs` (**the only
-copy**; the publisher `publish.mjs` and the assertion `fanout-check.mjs` both
-import from it — writing a second copy is forbidden):
+契约常量位于 `tools/content/sync-contract.mjs`（**唯一副本**；发布器 `publish.mjs` 与断言脚本 `fanout-check.mjs` 均从该文件导入——禁止编写第二份副本）：
 
-- `CONTENT_ROOTS` (11, directories replaced wholesale / single files
-  overwritten):
-  `docs/`, `hub-docs/`, `versioned_docs/`, `hardware/`, `blog/`, `changelog/`,
-  `data/`, `sidebars.ts`, `sidebars-hardware.ts`, `versioned_sidebars/`,
-  `versions.json`. `hub-docs/` is the English README + shared guides source
-  that the language repository translates into
-  `i18n/<locale>/docusaurus-plugin-content-hub-docs/`.
-- `REGISTRY_FILE = 'locales.json'`; `EXPECTED_SYNC_LIST = CONTENT_ROOTS + REGISTRY_FILE` (12 items).
-- `BYTE_IDENTICAL_ENTRIES = [sidebars-hardware.ts, hub-docs]`: these two must be
-  byte-identical in all three repositories. `locales.json` is asserted on its
-  key fields only (`default`, `repo`, `baseUrl`, `site`, `available`) because
-  `tagline` / `label` / `siteTitle` are localized. The other content roots are
-  rewritten in place by each language's translation stage on arrival, so only
-  "presence" is asserted for them.
-- `BUILD_META_FILE = 'build/index.html'`, `BUILD_META_TAG = 'docusaurus-available-locales'`.
+- `CONTENT_ROOTS`（11 项，目录整体替换／单文件覆盖）：
+  `docs/`、`hub-docs/`、`versioned_docs/`、`hardware/`、`blog/`、`changelog/`、`data/`、`sidebars.ts`、`sidebars-hardware.ts`、`versioned_sidebars/`、`versions.json`。`hub-docs/` 是英文 README 和共享指南源，语言仓库会将其翻译到 `i18n/<locale>/docusaurus-plugin-content-hub-docs/`。
+- `REGISTRY_FILE = 'locales.json'`；`EXPECTED_SYNC_LIST = CONTENT_ROOTS + REGISTRY_FILE`（12 项）。
+- `BYTE_IDENTICAL_ENTRIES = [sidebars-hardware.ts, hub-docs]`：这两项在全部三个仓库中必须逐字节一致。`locales.json` 仅对其关键字段（`default`、`repo`、`baseUrl`、`site`、`available`）进行校验，因为 `tagline`、`label`、`siteTitle` 已本地化。其他内容根在到达后由各语言的翻译阶段原地重写，因此仅对其“存在性”进行校验。
+- `BUILD_META_FILE = 'build/index.html'`、`BUILD_META_TAG = 'docusaurus-available-locales'`。
 
-The hub does **not publish** `static/` (it is the asset host; language sites
-reference it through `ASSET_ORIGIN`), and the publisher **never touches** the
-target repository's `i18n/`, `config/`, `work/`, `tools/`, `src/`, `.github/`
-(see the header of `publish.mjs` and `ARCHITECTURE-MULTISITE.md` §2). A language
-repository's own `i18n/` overlays, `config/`, TM and checkpoints belong to it;
-the hub must not overwrite them.
+hub **不发布** `static/`（它是资源主机；语言站点通过 `ASSET_ORIGIN` 引用它），发布器**绝不触碰**目标仓库的 `i18n/`、`config/`、`work/`、`tools/`、`src/`、`.github/`（请参阅 `publish.mjs` 的文件头和 `ARCHITECTURE-MULTISITE.md` §2）。语言仓库自身的 `i18n/` 覆盖层、`config/`、TM 和检查点归其所有；hub 不得覆盖它们。
 
 The authoritative copy of the shared toolchain is
 `templates/locale-repo/tools/`: `npm run sync:tools -- --to
@@ -100,16 +83,16 @@ with a reason); unexpected diffs must be empty.
 
 ## 2. Hub-change fan-out contract
 
-### 2.1 When `content-fanout` must be dispatched
+### 2.1 何时必须派发 `content-fanout` {#21-when-content-fanout-must-be-dispatched}
 
-From the trigger matrix in `guides/FANOUT.md` §2:
+根据 `guides/FANOUT.md` §2 中的触发矩阵：
 
-| Hub change | What must be pushed | What must be rebuilt | Why |
+| 枢纽（hub）变更 | 必须推送的内容 | 必须重建的内容 | 原因 |
 | --- | --- | --- | --- |
-| Any `available` flip in `locales.json`, or an address / label change | `locales.json` in every non-default repository (plus content roots) | **all repositories** (including the hub) | Every site derives `i18n.locales`, dropdown, hreflang and first-visit redirect from its own registry |
-| A structural change to `sidebars-hardware.ts` / `sidebars.ts` / `versions.json` / `versioned_sidebars/` | The corresponding file in every language repository | **all** | Each site builds its own navigation; missing one means a 12/13-category drift |
-| A content-root change such as `docs/` | The corresponding root in the target language repository | the pushed language repositories (the hub is triggered by its own push) | Only that site's content is affected |
-| Registry/structure and content changes together | everything | **all** (union) | building once more is preferable |
+| `locales.json` 中任何 `available` 变化，或地址 / 标签变更 | 每个非默认仓库中的 `locales.json`（以及内容根目录） | **所有仓库**（包括枢纽） | 每个站点都从自己的注册表派生 `i18n.locales`、下拉菜单、hreflang 和首次访问重定向 |
+| 对 `sidebars-hardware.ts` / `sidebars.ts` / `versions.json` / `versioned_sidebars/` 的结构性变更 | 每个语言仓库中对应的文件 | **全部** | 每个站点构建各自的导航；遗漏一个就会导致 12/13 个类别出现偏差 |
+| 内容根目录变更，例如 `docs/` | 目标语言仓库中对应的根目录 | 被推送的语言仓库（枢纽由自身的推送触发） | 只有该站点的内容受到影响 |
+| 注册表/结构与内容同时变更 | 全部内容 | **全部**（并集） | 再构建一次更为可取 |
 
 `tools/content/publish.mjs` uses `changedEntries` (a `sha256Entry` comparison of
 each sync item before and after the copy) to decide `globalChange`: when
@@ -118,24 +101,14 @@ each sync item before and after the copy) to decide `globalChange`: when
 `--only`. That list and `fanout-check`'s `collectFanout()` come from the same
 contract, so they cannot contradict each other.
 
-### 2.2 Why push self-triggering is not enough and an explicit dispatch is required
+### 2.2 为何仅靠推送自触发还不够，必须显式派发 {#22-why-push-self-triggering-is-not-enough-and-an-explicit-dispatch-is-required}
 
-- **GitHub recursion rule**: a push made with `GITHUB_TOKEN` does not trigger
-  other workflows (documented in the header of `.github/workflows/sync.yml` and
-  FANOUT.md §2); `workflow_dispatch` / `repository_dispatch` are the exceptions.
-  `publish.mjs` commits cross-repository with `CROSS_REPO_TOKEN`, so it likewise
-  needs an explicit dispatch of the target repositories' `pages.yml`.
-- **Translation-progress commits carry `[skip ci]`**: the language
-  repositories' `pages.yml` uses
-  `git commit -m "translate: batch (pending …) [skip ci]"`, and UI string and
-  patch commits carry `[skip ci]` too, so their own push does **not** start
-  another translation round; further rounds can only be driven by a schedule,
-  `workflow_dispatch`, or new hub content.
+- **GitHub 递归规则**：使用 `GITHUB_TOKEN` 进行的推送不会触发其他工作流（记录在 `.github/workflows/sync.yml` 的文件头与 FANOUT.md §2 中）；`workflow_dispatch` / `repository_dispatch` 是例外。`publish.mjs` 使用 `CROSS_REPO_TOKEN` 进行跨仓库提交，因此同样需要显式触发目标仓库的 `pages.yml`。
+- **翻译进度提交带有 `[skip ci]`**：各语言仓库的 `pages.yml` 使用 `git commit -m "translate: batch (pending …) [skip ci]"`，UI 字符串和补丁提交也带有 `[skip ci]`，因此它们自身的推送**不会**启动另一轮翻译；后续轮次只能由定时计划、`workflow_dispatch` 或新的 hub 内容驱动。
 
-### 2.3 Event name and payload (the interface follows FANOUT.md §3)
+### 2.3 事件名称与负载（接口遵循 FANOUT.md §3） {#23-event-name-and-payload-the-interface-follows-fanoutmd-3}
 
-The event name is fixed as `content-fanout`, and `client_payload` carries data
-only, never credentials:
+事件名称固定为 `content-fanout`，`client_payload` 仅携带数据，绝不携带凭据：
 
 ```json
 {
@@ -150,12 +123,7 @@ only, never credentials:
 }
 ```
 
-Field meanings: `repo` is byte-identical to the hub registry's `repo`; `slug` is
-the locale key; `reason` states which locale's `available` changed to what, or
-which structural file changed; `hub_sha` / `fanout_sha` are traceable to commits;
-`changed` may only list actual changes within `EXPECTED_SYNC_LIST`; `locales`
-covers every locale in this rebuild (all for a global change, otherwise the
-pushed ones). Equivalent REST call:
+字段含义：`repo` 与 hub 注册表中的 `repo` 逐字节相同；`slug` 是语言区域键；`reason` 说明哪个语言区域的 `available` 更改为何值，或哪个结构文件发生了变化；`hub_sha` / `fanout_sha` 可追溯到具体提交；`changed` 只能列出 `EXPECTED_SYNC_LIST` 内的实际变更；`locales` 涵盖本次重建中的每个语言区域（全局变更时为全部，否则为已推送的语言区域）。等效 REST 调用：
 
 ```bash
 curl -X POST \
@@ -178,7 +146,7 @@ the script's. The remaining gap is elsewhere: `fanout-check` runs in the hub's
 local `npm run verify` but in **no** `.github/workflows/*` job, so CI is not
 fail-closed on fan-out drift.
 
-### 2.4 Local publisher interface (`publish.mjs`)
+### 2.4 本地发布器接口（`publish.mjs`） {#24-local-publisher-interface-publishmjs}
 
 ```bash
 node tools/content/publish.mjs --dry-run                  # read-only plan; no token needed
@@ -196,19 +164,11 @@ repository → overwrites the 11 roots + `locales.json` → commits/pushes only 
 repository and any failure makes the overall exit 1. npm aliases:
 `npm run content:publish`, `npm run content:publish:dry`.
 
-### 2.5 What the language repository does on receipt / schedule backstop
+### 2.5 语言仓库在收到时执行的操作／定时兜底 {#25-what-the-language-repository-does-on-receipt--schedule-backstop}
 
-The language repository's `pages.yml` rebuild chain: `translate` (precheck → one
-translation batch → commit progress) → `build` (pending==0 / gate pass → content
-root assertions → `translate:verify` → build → `verify:deploy`) → `deploy`. After
-the rebuild, re-run `fanout-check` so the `docusaurus-available-locales` meta in
-`build/index.html` catches up with the registry (an assertion requirement, not
-optional cleanup).
+语言仓库的 `pages.yml` 重建链：`translate`（预检查 → 一个翻译批次 → 提交进度）→ `build`（pending==0 / 门禁通过 → 内容根目录断言 → `translate:verify` → 构建 → `verify:deploy`）→ `deploy`。重建完成后，重新运行 `fanout-check`，使 `build/index.html` 中的 `docusaurus-available-locales` 元数据与注册表保持同步（这是断言要求，并非可选的清理工作）。
 
-**Contract requirement**: dispatch is the primary path; there must be a
-periodic backstop so missed dispatches / unfinished multi-round translations are
-eventually driven, with residual drift detected by `fanout-check` inside `npm run
-verify`. **Current wiring** (verified by reading the workflows):
+**约定要求**：调度是主要路径；必须存在周期性兜底机制，以便最终推动被遗漏的调度和未完成的多轮翻译，且残余偏差由 `npm run verify` 中的 `fanout-check` 检测。**当前连接方式**（通过阅读工作流核实）：
 
 | Repository | schedule | Purpose |
 | --- | --- | --- |
@@ -220,14 +180,7 @@ verify`. **Current wiring** (verified by reading the workflows):
 
 ### 2.6 Assertion-layer interface
 
-`tools/content/sync-contract.mjs` exports: `CONTENT_ROOTS`, `REGISTRY_FILE`,
-`EXPECTED_SYNC_LIST`, `BYTE_IDENTICAL_ENTRIES`, `BUILD_META_FILE`, `BUILD_META_TAG`,
-`sha256File(file)`, `sha256Entry(entryPath)` (a file's own sha; for a directory,
-a sorted `<relative>\t<sha>` listing is hashed), `resolveRepositories(registry, reposRoot)`,
-`availableFrom(registry)`, `readBuildMeta(repoPath)`,
-`collectFanout({hubPath, reposRoot = path.dirname(hubPath)})`. The last one
-produces `identity/presence/buildMeta/rebuild/ok/counts` for shared use by the
-assertion and the local simulation.
+`tools/content/sync-contract.mjs` 导出：`CONTENT_ROOTS`、`REGISTRY_FILE`、`EXPECTED_SYNC_LIST`、`BYTE_IDENTICAL_ENTRIES`、`BUILD_META_FILE`、`BUILD_META_TAG`、`sha256File(file)`、`sha256Entry(entryPath)`（文件自身的 sha；对于目录，则对排序后的 `<relative>\t<sha>` 列表计算哈希）、`resolveRepositories(registry, reposRoot)`、`availableFrom(registry)`、`readBuildMeta(repoPath)`、`collectFanout({hubPath, reposRoot = path.dirname(hubPath)})`。最后一个函数会生成 `identity/presence/buildMeta/rebuild/ok/counts`，供断言和本地模拟共享使用。
 
 ```bash
 node tools/content/fanout-check.mjs            # default --check, human-readable report
@@ -235,28 +188,15 @@ node tools/content/fanout-check.mjs --json     # machine-readable; exit-code sem
 node tools/content/fanout-check.mjs --repos-root=<你的工作根目录>   # 真实例子：/home/evan/mikrotik_manual_i18n
 ```
 
-Any failure exits 1: ① the **key fields** of `locales.json` (`default`, `repo`,
-`baseUrl`, `site`, `available`) agree in all three repositories — `tagline`,
-`label` and `siteTitle` are localized and ignored; ② the sha256 of
-`sidebars-hardware.ts` and of `hub-docs` are equal in all three; ③ each
-repository's build meta equals **in order** the `availableLocales` derived from
-its own registry; ④ all 12 `EXPECTED_SYNC_LIST` items exist in each repository;
-⑤ the registry is valid and at least one locale has `available !== false`. It
-reads only local files, never reads `.env.local` and never uses the network.
-It is wired into the step list of the hub's `tools/pipeline/verify.mjs` (after
-`hardware-fidelity`), so `npm run verify` uses cross-repository consistency as
-a **local** release gate; no `.github/workflows/*` job calls it yet. The locale
-repositories' and template's verify do not include this step (they have no
-three-repository view), and the hub is inside the `tools/content/` directory
-covered by the `check:tools-template` whitelist.
+任何失败都会以 1 退出：① `locales.json` 的**关键字段**（`default`、`repo`、`baseUrl`、`site`、`available`）在三个仓库中一致——`tagline`、`label` 和 `siteTitle` 属于本地化内容，予以忽略；② `sidebars-hardware.ts` 和 `hub-docs` 的 sha256 在三个仓库中相同；③ 每个仓库的构建元数据按**顺序**等于由其自身注册表派生的 `availableLocales`；④ 全部 12 个 `EXPECTED_SYNC_LIST` 项在每个仓库中都存在；⑤ 注册表有效，且至少有一个区域设置的 `available !== false`。它仅读取本地文件，不读取 `.env.local`，也不使用网络。它已接入 hub 的 `tools/pipeline/verify.mjs` 步骤列表（位于 `hardware-fidelity` 之后），因此 `npm run verify` 会将跨仓库一致性作为**本地**发布门槛；目前尚无 `.github/workflows/*` 任务调用它。区域设置仓库和模板的 verify 未包含此步骤（它们没有三仓库视图），并且 hub 位于 `check:tools-template` 白名单所覆盖的 `tools/content/` 目录内。
 
 ---
 
-## 3. Translation and publishing contract
+## 3. 翻译与发布约定 {#3-translation-and-publishing-contract}
 
-### 3.1 Batched translation (budget / checkpoints / progress commits / TM retention)
+### 3.1 批量翻译（预算 / 检查点 / 进度提交 / TM 保留） {#31-batched-translation-budget--checkpoints--progress-commits--tm-retention}
 
-The language repositories' `pages.yml` `translate` job (identical in both):
+语言仓库的 `pages.yml` `translate` 任务（两者相同）：
 
 1. **Precheck**: `npm run --silent verify:llm -- --quick` (`max_tokens=8`) to
    surface 401/402/403/429 before spending money on a batch; the precheck step
@@ -284,7 +224,7 @@ The language repositories' `pages.yml` `translate` job (identical in both):
    `run.json` / state / shards, non-decreasing TM entries, and
    `llm_translated + tm_reused == translated`. Without a checkpoint it is SKIP.
 
-### 3.2 Multi-round schedules and manual exceptions
+### 3.2 多轮计划与手动例外 {#32-multi-round-schedules-and-manual-exceptions}
 
 - Rounds are driven by `schedule` (`17 */2 * * *` UTC in both zh-Hans and
   zh-Hant) or `workflow_dispatch`, each resuming from the checkpoint until
@@ -307,7 +247,7 @@ The language repositories' `pages.yml` `translate` job (identical in both):
   `needs.translate.result != 'failure'`; deploy only accepts
   `needs.build.result == 'success'`.
 
-### 3.3 The only release criterion (answer to "build success == deliverable?")
+### 3.3 唯一的发布标准（回答“构建成功 == 可交付？”） {#33-the-only-release-criterion-answer-to-build-success--deliverable}
 
 **No.** `npm run build` exiting 0 only proves Docusaurus rendered the current
 tree; it does not prove translation is complete or content gates passed. Release
