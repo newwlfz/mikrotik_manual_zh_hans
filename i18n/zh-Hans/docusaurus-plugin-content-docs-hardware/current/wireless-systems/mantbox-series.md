@@ -3,7 +3,7 @@ title: "mANTBox-series"
 slug: /mantbox-series
 source: https://manual.mikrotik.com/hardware/mantbox-series
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
+translated_at: "2026-12-20T00:21:49.328Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

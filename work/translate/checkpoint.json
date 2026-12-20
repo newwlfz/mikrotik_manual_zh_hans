@@ -1,58 +1,67 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261219T235253Z-5d7d30",
- "started_at": "2026-12-19T23:52:53.015Z",
- "started_ms": 1797724373015,
+ "run_id": "20261220T002150Z-99559f",
+ "started_at": "2026-12-20T00:21:50.415Z",
+ "started_ms": 1797726110415,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797725873015,
- "deadline": "2026-12-20T00:17:53.015Z",
+ "deadline_ms": 1797727610415,
+ "deadline": "2026-12-20T00:46:50.415Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-20T00:17:03.052Z",
- "stopped_ms": 1797725823052,
- "elapsed_ms": 1450037,
- "headroom_ms": 49963,
+ "finished_at": "2026-12-20T00:46:02.646Z",
+ "stopped_ms": 1797727562646,
+ "elapsed_ms": 1452231,
+ "headroom_ms": 47769,
  "cursor": {
-  "section": "hardware",
-  "file_rel": "wireless-systems/netmetal-ax.md",
-  "page_index": 24
+  "section": "changelog",
+  "file_rel": "changelog-2026-05-21.md",
+  "page_index": 33
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
-  "hardware/switches/netpower-lite-8p.md",
+  "hardware/wireless-systems/lhg-xl-52-ac.md",
   "hardware/lte-products/lhg-lte18-kit.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "hardware/wireless-systems/lhg-xl-5-ax.md",
-  "hardware/wireless-systems/lhg-xl-2.md",
-  "hardware/wireless-systems/lhg-xl-5-ac.md",
-  "hardware/wireless-systems/lhg-series.md",
-  "hardware/wireless-systems/lhg-xl-hp5.md",
-  "hardware/wireless-systems/mantbox-ax-15s.md",
-  "hardware/wireless-systems/lhg-xl-52-ac.md",
-  "hardware/wireless-systems/mantbox-52-15s.md",
   "hardware/wireless-systems/mantbox-series.md",
-  "hardware/wireless-systems/metal-52-ac.md",
-  "hardware/wireless-systems/netbox-5-ax.md",
-  "hardware/wireless-systems/netbox-5.md",
   "hardware/wireless-systems/netmetal-ac.md",
   "hardware/wireless-systems/netmetal-series.md",
-  "hardware/wireless-systems/netmetal-ax.md"
+  "hardware/wireless-systems/omnitik-series.md",
+  "hardware/wireless-systems/netmetal-ax.md",
+  "hardware/wireless-systems/qrt-5.md",
+  "hardware/wireless-systems/sextant-g.md",
+  "hardware/wireless-systems/qrt-2.md",
+  "hardware/wireless-systems/sxt-2.md",
+  "hardware/wireless-systems/qrt-5-ac.md",
+  "hardware/wireless-systems/sxt-6.md",
+  "hardware/wireless-systems/sxtsa-series.md",
+  "hardware/wireless-systems/wireless-systems.md",
+  "hardware/wireless-systems/sxtsq-5axd.md",
+  "hardware/wireless-systems/sxtsq-series.md",
+  "blog/news130.md",
+  "blog/news132.md",
+  "blog/news131.md",
+  "blog/news133.md",
+  "blog/news134.md",
+  "blog/news135.md",
+  "changelog/changelog-2026-05-22.md",
+  "changelog/changelog-2026-05-20.md",
+  "changelog/changelog-2026-05-25.md",
+  "changelog/changelog-2026-05-21.md"
  ],
- "completed_pages": 24,
+ "completed_pages": 33,
  "pending": {
-  "blocks": 2169,
-  "titles": 158,
+  "blocks": 1534,
+  "titles": 137,
   "labels": 2,
   "descriptions": 2,
-  "pages": 178,
-  "units": 2331,
+  "pages": 157,
+  "units": 1675,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -73,20 +82,14 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 608,
-    "titles": 14,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "blog": {
-    "blocks": 13,
-    "titles": 6,
+    "blocks": 5,
+    "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "changelog": {
-    "blocks": 958,
-    "titles": 136,
+    "blocks": 939,
+    "titles": 135,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -187,169 +190,9 @@
     "description": false
    },
    {
-    "section": "hardware",
-    "path": "wireless-systems/netmetal-ac.md",
-    "blocks": 33,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/netmetal-ax.md",
-    "blocks": 46,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/netmetal-series.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/omnitik-series.md",
-    "blocks": 62,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/qrt-2.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/qrt-5-ac.md",
-    "blocks": 53,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/qrt-5.md",
-    "blocks": 60,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/sextant-g.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/sxt-2.md",
-    "blocks": 48,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/sxt-6.md",
-    "blocks": 34,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/sxtsa-series.md",
-    "blocks": 45,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/sxtsq-5axd.md",
-    "blocks": 31,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/sxtsq-series.md",
-    "blocks": 58,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/wireless-systems.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "blog",
-    "path": "news130.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "blog",
-    "path": "news131.md",
-    "blocks": 3,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "blog",
-    "path": "news132.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "blog",
-    "path": "news133.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "blog",
-    "path": "news134.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "blog",
-    "path": "news135.md",
-    "blocks": 2,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
     "section": "changelog",
     "path": "changelog-2026-05-20.md",
-    "blocks": 7,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -357,15 +200,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-05-21.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-05-22.md",
-    "blocks": 5,
+    "blocks": 2,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -373,7 +208,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-05-25.md",
-    "blocks": 6,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -1527,26 +1362,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1683,
-  "shard_entries": 52523,
-  "merged_entries": 51531
+  "shard_files": 1691,
+  "shard_entries": 52723,
+  "merged_entries": 51717
  },
  "counts": {
-  "translated": 850,
-  "llm_translated": 208,
-  "tm_reused": 642,
-  "titles": 14,
+  "translated": 831,
+  "llm_translated": 213,
+  "tm_reused": 618,
+  "titles": 23,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T232327Z-a8b5c7",
+  "run_id": "20261219T235253Z-5d7d30",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T23:23:27.807Z",
-  "finished_at": "2026-12-19T23:47:27.807Z",
+  "started_at": "2026-12-19T23:52:53.015Z",
+  "finished_at": "2026-12-20T00:17:03.052Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 911,
-  "tm_merged_entries": 51360
+  "translated": 850,
+  "tm_merged_entries": 51531
  }
 }

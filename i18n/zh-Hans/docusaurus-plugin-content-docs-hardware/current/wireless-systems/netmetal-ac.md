@@ -3,7 +3,7 @@ title: "NetMetal ac²"
 slug: /netmetal-ac
 source: https://manual.mikrotik.com/hardware/netmetal-ac
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
+translated_at: "2026-12-20T00:21:49.328Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -121,70 +121,69 @@ LIST OF APPROVED 5GHz ANTENNAS:
 
 ## 规格 {#specifications}
 
-For more information about this product, specifications, pictures, downloads and test results please visit our web page: https://mikrotik.com/product/netmetal_ax
+有关该产品的详细信息、规格、图片、下载和测试结果，请访问产品网页：https://mikrotik.com/product/netmetal_ax
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-To avoid pollution of the environment, please separate the device from household waste and dispose of it in a safe manner, such as in designated waste disposal sites. Familiarize yourself with the procedures for the proper transportation of the equipment to the designated disposal sites in your area.
+为避免污染环境，请将设备与生活垃圾分开，并以安全方式处置，例如送至指定的废弃物处置场所。请熟悉将设备妥善运送至所在地区指定处置场所的相关流程。
 
 ## Federal Communication Commission Interference Statement
 
 FCC ID: TV7RB922-5HPACT, TV7RB921-5SHPACT, TV7A21GS-5HPACD.
 
-This equipment has been tested and found to comply with the limits for a Class A digital device, pursuant to Part 15 of the FCC Rules. These limits are designed to provide reasonable protection against harmful interference in a commercial installation.
+本设备已经过测试，符合 FCC 规则第 15 部分对 A 类数字设备的限值要求。这些限值旨在为商业安装环境提供合理保护，防止有害干扰。
 
-This equipment generates, uses, and can radiate radio frequency energy and, if not installed and used in accordance with the instruction manual, may cause harmful interference to radio communications. Operation of this equipment in a residential area is likely to cause harmful interference in which case the user will be required to correct the interference at his own expense.
+本设备产生、使用并可辐射射频能量，如未按说明书安装和使用，可能对无线电通信造成有害干扰。在居住区使用本设备很可能造成有害干扰，在此情况下，用户需自行承担费用纠正干扰。
 
-FCC Caution: Any changes or modifications not expressly approved by the party responsible for compliance could void the user's authority to operate this equipment.
-This device complies with Part 15 of the FCC Rules. Operation is subject to the following two conditions: (1) This device may not cause harmful interference, and (2) this device must accept any interference received, including interference that may cause undesired operation.
-This device and its antenna must not be co-located or operation in conjunction with any other antenna or transmitter.
+FCC 警告：未经合规责任方明确批准的任何更改或修改，均可能导致用户无权操作本设备。
+本设备符合 FCC 规则第 15 部分的规定。操作须满足以下两个条件：(1) 本设备不得造成有害干扰；(2) 本设备必须接受收到的任何干扰，包括可能导致意外操作的干扰。本设备及其天线不得与任何其他天线或发射器位于同一位置，也不得与其协同工作。
 
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
+**重要：射频辐射暴露。**
 
-This equipment complies with the FCC RF radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 20cm between the radiator and any part of your body.
+本设备符合针对非受控环境规定的 FCC 射频辐射暴露限值。安装和操作本设备时，辐射体与身体任何部位之间的最小距离应为 20 cm。
 
-**Antenna Installation. WARNING:** It is the installer's responsibility to ensure that when using the authorized antennas in the United States (or where FCC rules apply); only those antennas certified with the product are used. The use of any antenna other than those certified with the product is expressly forbidden in accordance to FCC rules CFR47 part 15.204. The installer should configure the output power level of antennas, according to country regulations and per antenna type. Professional installation is required for equipment with connectors to ensure compliance with health and safety issues.
+**天线安装。警告：** 在美国（或 FCC 规则适用的地区）使用授权天线时，安装人员有责任确保仅使用与本产品一起认证的天线。根据 FCC 规则 CFR47 part 15.204，严禁使用除与本产品一起认证的天线以外的任何天线。安装人员应根据国家法规和天线类型配置天线的输出功率电平。带连接器的设备需要专业安装，以确保符合健康和安全要求。
 
-LIST OF APPROVED 2GHz ANTENNAS:
-• 24 dBi Dish DC 24-HD-PFIP
-• 20 dBi Panel WLP-2450-20
-• 17 dBi Sector SA 24-90-17-WB
-• 15 dBi Omni Directional (pole) WL0-2450-15
-• 13 dBi Omni Directional (hor. Polarization) HP, 0DH 24-13
-LIST OF APPROVED 5GHz ANTENNAS:
-• 8.5 dBi Omni MTI Wireless MT-482016NA
-• 24 dBi Panel Pacific Wireless PA58-24
-• 32 dBi Dish Pacific Wireless HDDA5W-32-DP
-Antennas of the same type and lower gain than those listed above may be used in compliance with certification.
+经批准的 2GHz 天线列表：
+• 24 dBi 碟形天线 DC 24-HD-PFIP
+• 20 dBi 平板天线 WLP-2450-20
+• 17 dBi 扇区天线 SA 24-90-17-WB
+• 15 dBi 全向天线（杆式）WL0-2450-15
+• 13 dBi 全向天线（水平极化）HP, 0DH 24-13
+经批准的 5GHz 天线列表：
+• 8.5 dBi 全向天线 MTI Wireless MT-482016NA
+• 24 dBi 平板天线 Pacific Wireless PA58-24
+• 32 dBi 碟形天线 Pacific Wireless HDDA5W-32-DP
+在符合认证要求的情况下，可以使用与上述天线类型相同且增益更低的天线。
 
 ## Innovation, Science and Economic Development Canada
 
 IC: 7442A-D2352AC
 
-This device complies with Industry Canada's license-exempt RSS standard(s). Operation is subject to the following two conditions: (1) this device may not cause interference, and (2) this device must accept any interference, including interference that may cause undesired operation of the device.
-Le présent appareil est conforme aux CNR d'Industrie Canada applicables aux appareils radio exempts de licence. L'exploitation est autorisée aux deux conditions suivantes: (1) l'appareil ne doit pas produire de brouillage, et (2) l'utilisateur de l'appareil doit accepter tout brouillage radioélectrique subi, même si le brouillage est susceptible d'en compromettre le fonctionnement.
+本设备符合加拿大工业部免许可 RSS 标准。其运行需满足以下两个条件：(1) 本设备不得造成干扰；(2) 本设备必须接受任何干扰，包括可能导致设备意外运行的干扰。
+本设备符合加拿大工业部适用于免许可无线电设备的相关 CNR 要求。其使用须满足以下两个条件：(1) 设备不得产生干扰；(2) 用户必须接受设备所承受的任何无线电干扰，即使该干扰可能影响设备的正常运行。
 
-This Class A digital apparatus complies with Canadian ICES-003.
+本 A 类数字设备符合加拿大 ICES-003。
 
 Cet appareil numérique de la classe [A] est conforme à la norme NMB-003 du Canada.
 
 CAN ICES-003 (A) / NMB-003 (A)
 
-The device for operation in the band 5150–5250 MHz is only for indoor use to reduce the potential for harmful interference to co-channel mobile satellite systems.
+在 5150–5250 MHz 频段内工作的设备仅限室内使用，以降低对同信道移动卫星系统产生有害干扰的可能性。
 
-Les dispositifs fonctionnant dans la bande de 5 150 à 5 250 MHz sont réservés uniquement pour une utilisation à l'intérieur afin de réduire les risques de brouillage préjudiciable aux systèmes de satellites mobiles utilisant les mêmes canaux
+在 5 150 至 5 250 MHz 频段内工作的设备仅限室内使用，以降低对使用相同信道的移动卫星系统造成有害干扰的风险。
 
-**IMPORTANT: Exposure to Radio Frequency Radiation.**
+**重要：射频辐射暴露。**
 
-This equipment complies with the FCC RF radiation exposure limits set forth for an uncontrolled environment. This equipment should be installed and operated with a minimum distance of 20 cm between the radiator and any part of your body.
+本设备符合 FCC 针对非受控环境规定的射频辐射暴露限值。安装和操作本设备时，辐射器与身体任何部位之间的最小距离应为 20 cm。
 
 ## UKCA marking
 
 ![UKCA mark](/img/5d0fc80f851cbbdf.webp)
 
-## Eurasian Conformity Mark
+## 欧亚符合性标志 {#eurasian-conformity-mark}
 
 | Частотный диапазон | Мощность передатчика |
 | --- | --- |
@@ -194,7 +193,7 @@ This equipment complies with the FCC RF radiation exposure limits set forth for 
 
 Информация о дате изготовления устройства указана в конце серийного номера на его наклейке через дробь. Первая цифра означает номер года (последняя цифра года), две последующие означают номер недели.
 
-Изготовитель: MikroTikls SIA, Aizkraukles iela 23, Riga, LV-1006, Латвия, support@mikrotik.com. Сделано в Китае, Латвии или Литве. Cм. на упаковке.
+制造商：MikroTikls SIA，Aizkraukles iela 23，里加，LV-1006，拉脱维亚，support@mikrotik.com。中国、拉脱维亚或立陶宛制造。见包装。
 
 Для получения подробных сведений о гарантийном обслуживании обратитесь к продавцу. Информация об импортерах продукции MikroTik в Российскую Федерацию: https://mikrotik.com/buy/europe/russia
 
@@ -204,23 +203,23 @@ This equipment complies with the FCC RF radiation exposure limits set forth for 
 
 ## Norma Oficial Mexicana
 
-Rango de frecuencia (potencia de salida máxima): 5725-5850 MHz (30 dBm). Los canales de frecuencia disponibles pueden variar según el modelo y la certificación del producto.
+频率范围（最大输出功率）：5725-5850 MHz（30 dBm）。可用频率信道因型号和产品认证而异。
 
 EFICIENCIA ENERGETICA CUMPLE CON LA NOM-029-ENER-2017.
 
-La operacion de este equipo esta sujeta a las siguientes dos condiciones:
+本设备的运行须满足以下两个条件：
 
-- Es posible que este equipo o dispositivo no cause interferencia perjudicial y.
-- Este equipo debe aceptar cualquier interferencia, incluyendo la que pueda causar su operacion no deseada.
-Fabricante: MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia.
+- 该设备可能不会产生有害干扰，并且
+- 该设备必须接受任何干扰，包括可能导致其非预期运行的干扰。
+制造商：MikroTikls SIA, Brivibas gatve 214i, Riga, LV-1039, Latvia。
 
-País De Origen: Letonia; Lituania; China (Republica Popular); Estados Unidos De America; Mexico.
+原产国：拉脱维亚；立陶宛；中国（中华人民共和国）；美利坚合众国；墨西哥。
 
-Por favor contacte a su distribuidor local para preguntas regionales específicas. La lista de importadores se puede encontrar en nuestra página de inicio – https://mikrotik.com/buy/latinamerica/mexico.
+如需咨询区域相关问题，请联系当地经销商。进口商列表可在主页上查看：https://mikrotik.com/buy/latinamerica/mexico。
 
-## The National Commission for the State Regulation of Communications and Informatization by Ukraine
+## 乌克兰国家通信与信息化监管委员会{#the-national-commission-for-the-state-regulation-of-communications-and-informatization-by-ukraine}
 
-Виробник: MikroTikls SIA, Brivibas gatve 214i Рига, Латвія, LV1039.
+制造商：MikroTikls SIA，Brivibas gatve 214i，里加，拉脱维亚，LV1039。
 
 Робоча частота (Максимальна вихідна потужність): 5150-5250 МГц (23 дБм), 5250-5350 МГц (20 дБм), 5470-5725 МГц (27 дБм).
 
@@ -230,23 +229,23 @@ Por favor contacte a su distribuidor local para preguntas regionales específica
 
 ## CE Declaration of Conformity
 
-Manufacturer: MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039.
+制造商：MikroTikls SIA, Brivibas gatve 214i Riga, Latvia, LV1039。
 
-Hereby, Mikrotīkls SIA declares that the radio equipment type RouterBOARD is in compliance with Directive 2014/53/EU. The full text of the EU declaration of conformity is available at the following internet address: https://mikrotik.com/products
+Mikrotīkls SIA 特此声明，无线电设备类型 RouterBOARD 符合指令 2014/53/EU 的要求。欧盟符合性声明的全文可在以下网址获取：https://mikrotik.com/products
 
-### Frequency bands terms of use
+### 频段使用条款 {#frequency-bands-terms-of-use}
 
-| **Frequency range (for applicable models)** | **Channels used** | **Maximum Output Power (EIRP)** | **Restriction** |
+| **频率范围（适用于相应型号）** | **使用的信道** | **最大输出功率（EIRP）** | **限制** |
 | --- | --- | --- | --- |
-| 2412-2472 MHz | 1 - 13 | 20 dBm | Without any restriction to use in all EU Member States |
-| 5150-5250 MHz | 26 - 48 | 23 dBm | Restricted to indoor use only* |
-| 5250-5350 MHz | 52 - 64 | 20 dBm | Restricted to indoor use only* |
-| 5470-5725 MHz | 100 - 140 | 27 dBm | Without any restriction to use in all EU Member States |
+| 2412-2472 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用不受任何限制 |
+| 5150-5250 MHz | 26 - 48 | 23 dBm | 仅限室内使用* |
+| 5250-5350 MHz | 52 - 64 | 20 dBm | 仅限室内使用* |
+| 5470-5725 MHz | 100 - 140 | 27 dBm | 在所有欧盟成员国使用不受任何限制 |
 
-**It is the customer's responsibility to follow local country regulations, including operation within legal frequency channels, output power, cabling requirements, and Dynamic Frequency Selection (DFS) requirements. All MikroTik radio devices must be professionally installed!**
+**客户有责任遵守当地国家法规，包括在法律允许的频率信道内工作、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**
 
-This MikroTik device meets Maximum WLAN transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.
+本 MikroTik 设备符合 ETSI 规定中 WLAN 最大发射功率限值。详细信息请参阅上文的《符合性声明》。 / This MikroTik device meets Maximum WLAN transmit power limits per ETSI regulations. For more detailed information see Declaration of Conformity above / Dieses MikroTik-Gerät erfüllt die maximalen WLAN- Sendeleistung Grenzwerte gemäß ETSI-Bestimmungen. Weitere Informationen finden Sie oben unter Konformitätserklärung / Cet appareil MikroTik respecte les limites maximales de puissance de transmission WLAN conformément aux réglementations ETSI. Pour plus d'informations, voir la déclaration de conformité ci-dessus / Questo dispositivo MikroTik è conforme ai limiti massimi di potenza di trasmissione WLAN in conformità con le normative ETSI. Per ulteriori informazioni, consultare la dichiarazione di conformità sopra / Este dispositivo MikroTik cumple con los límites máximos de potencia de transmisión WLAN de acuerdo con las regulaciones ETSI. Para obtener más información, consulte la declaración de conformidad anterior / Это устройство MikroTik соответствует максимальным пределам мощности передачи WLAN в соответствии с правилами ETSI. Для получения дополнительной информации см. Декларацию соответствия выше.
 
 ![Read the instructions pictogram](/img/0561b3ba8c95a35c.webp)
 
-The WLAN function for this device is restricted to indoor use only when operating in the 5150 to 5350 MHz frequency range. / Die WLAN-Funktion dieses Geräts ist nur für die Verwendung in Innenräumen im Frequenzbereich 5150 bis 5350 MHz beschränkt. / La fonction WLAN de cet appareil est limitée à une utilisation en intérieur uniquement lorsqu'il fonctionne dans la gamme de fréquences 5150 à 5350 MHz. / La funzione WLAN per questo dispositivo è limitata all'uso interno solo quando si opera nella gamma di frequenza da 5150 a 5350 MHz. / La función WLAN para este dispositivo está restringida al uso en interiores solo cuando se opera en el rango de frecuencia de 5150 a 5350 MHz. / Функция WLAN для этого устройства ограничена использованием внутри помещения только при работе в диапазоне частот от 5150 до 5350 МГц.
+本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。 / 本设备的 WLAN 功能在 5150 至 5350 MHz 频率范围内运行时仅限室内使用。

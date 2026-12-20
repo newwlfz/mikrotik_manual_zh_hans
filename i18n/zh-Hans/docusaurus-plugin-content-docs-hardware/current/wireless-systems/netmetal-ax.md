@@ -3,7 +3,7 @@ title: "NetMetal ax"
 slug: /netmetal-ax
 source: https://manual.mikrotik.com/hardware/netmetal-ax
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-19T23:52:51.719Z"
+translated_at: "2026-12-20T00:21:49.328Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -57,160 +57,160 @@ translation_source: "llm"
 
 设备可通过以下方式供电：
 
-- Ethernet port accepts passive PoE, input voltage 18-28 V DC;
-- Direct-input power jack (5.5 mm outside and 2 mm inside, female, pin positive plug) accepts 12-28 V DC.
+- Ethernet 端口支持被动 PoE，输入电压 18-28 V DC；
+- 直接输入电源插孔（外径 5.5 mm、内径 2 mm，母头，正极插头）支持 12-28 V DC。
 
-The maximum power consumption without attachments is 12 W, and under maximum load it can reach 25 W.
+未连接附件时的最大功耗为 12 W，在最大负载下可达 25 W。
 
-### Connecting to a PoE Adapter
+### 连接 PoE 适配器 {#connecting-to-a-poe-adapter}
 
-- Connect the Ethernet cable from the device to the PoE+DATA port of the PoE adapter;
-- Connect an Ethernet cable from your local network (LAN) to the PoE adapter;
-- Connect the power cord to the adapter, and then plug the power cord into a power outlet.
+- 将以太网线从设备连接到 PoE 适配器的 PoE+DATA 端口；
+- 将以太网线从本地网络 (LAN) 连接到 PoE 适配器；
+- 将电源线连接到适配器，然后将电源线插入电源插座。
 
-## MikroTik mobile app
+## MikroTik 移动应用 {#mikrotik-mobile-app}
 
-Use the MikroTik smartphone app to configure your router in the field, or to apply the most basic initial settings for your MikroTik home access point.
+使用 MikroTik 智能手机应用可在现场配置路由器，或为您的 MikroTik 家庭接入点应用最基本的初始设置。
 
 ![QR code for the MikroTik mobile app](/img/9bcba09a7b6a0d53.webp)
 
-- Scan QR code and choose your preferred OS.
-- Install and open application.
-- By default, the IP address and user name will be already entered.
-- Click Connect to establish a connection to your device through a wireless network.
-- Choose Quick setup and application will guide you through all basic configuration settings in a couple of easy steps.
-- An advanced menu is available to fully configure all necessary settings.
+- 扫描二维码并选择所需操作系统。
+- 安装并打开应用程序。
+- 默认情况下，IP 地址和用户名已预先填入。
+- 点击 Connect，通过无线网络建立与设备的连接。
+- 选择 Quick setup，应用程序将通过几个简单步骤引导你完成所有基本配置设置。
+- 可使用高级菜单全面配置所有必要设置。
 
-## Removing upper and bottom covers
+## 拆卸上盖和底盖 {#removing-upper-and-bottom-covers}
 
-- To remove the upper cover, unscrew two captive screws and slide it off the main body. Do not remove screws completely, when assembling tightening torque 0.2 Nm.
-- To remove the bottom cover, release clips for both fasteners and cover will be free to open.
+- 拆卸上盖：拧松两个手拧螺钉，然后将上盖从主体上滑出。不要完全取下螺钉；组装时，紧固扭矩为 0.2 Nm。
+- 拆卸底盖：松开两个固定件的卡扣，底盖即可打开。
 
 ![NetMetal ax underside with numbered arrows at the top and bottom cover screws and clips](/img/26178b9c61788031.webp)
 
-## Mounting
+## 安装 {#mounting}
 
-The NetMetal ax is designed to be used outdoors and mounted on pole or DIN rail.
+NetMetal ax 专为户外使用设计，可安装在立杆或 DIN 导轨上。
 
-When mounting, please ensure that cable feed is pointing downwards.
-The IP rating scale of this device is IP66. We recommend using Cat6 shielded cables.
-Warning! This equipment should be installed and operated with a minimum distance of 20 cm between the device and your body. Operation of this equipment in the residential environment could cause radio interference. Mounting and configuration of this device should be done by a qualified person. The mounting hose clamp is provided with the package.
+安装时，请确保线缆引入口朝下。
+本设备的 IP 防护等级为 IP66。建议使用 Cat6 屏蔽线缆。
+警告！本设备安装和运行时，设备与人体之间应保持至少 20 cm 的距离。在住宅环境中运行本设备可能造成无线电干扰。本设备的安装和配置应由具备资质的人员完成。包装内随附安装用喉箍。
 
 ![NetMetal ax on a pole with a hose clamp, TOP and BOTTOM marked](/img/888d0d7f203dd8db.webp)
 
-- Guide hose clamp through the opening on the back of the device.
-- Attach to the pole or mast.
-- Align and secure by hose clamp screw using PH2 screwdriver.
-- The device should be always placed by TOP cover facing upwards.
+- 将喉箍穿过设备背面的开口。
+- 将其固定到立杆或桅杆上。
+- 使用 PH2 螺丝刀对准并拧紧喉箍螺丝。
+- 设备放置时应始终使顶盖朝上。
 
 ![NetMetal ax on a pole, hose clamp through the opening on the back of the device](/img/f15a01cb176e5195.webp)
 
-- When mounting on DIN rail, please find a special bracket in the package and secure it with four screws to the back of the unit.
+- 安装在 DIN 导轨上时，请在包装中找到专用支架，并用四颗螺丝将其固定到设备背面。
 
 ![Back of the NetMetal ax with the DIN rail bracket secured by four screws](/img/40aa019a9c63ef9b.webp)
 
-- With the attached mounting bracket you will be able to slide the device on the DIN rail.
+使用随附的安装支架，即可将设备滑入 DIN 导轨。
 
-## Grounding
+## 接地 {#grounding}
 
-The installation infrastructure (towers and masts), as well as the router itself, must be properly grounded. The device includes a grounding wire attachment screw. Attach your grounding wire to the grounding screw, then attach the other end of the grounding wire to the grounded mast.
+安装基础设施（铁塔和桅杆）以及路由器本身必须正确接地。设备配有接地线固定螺钉。将接地线连接到接地螺钉，然后将接地线的另一端连接到已接地的桅杆。
 
 ![NetMetal ax grounding screw with the grounding wire attachment point on the housing](/img/b3a6ace755736ed2.webp)
 
-Please secure all loose Ethernet cables and antenna cables to the pole or mast approximately 30cm from the device, so that the cable weight is not pulling the ports and connectors.
+请将所有松散的以太网线和天线线缆固定在距设备约 30cm 的杆或桅杆上，以免线缆重量拉扯端口和连接器。
 
-## Front status LED behavior
+## 正面状态 LED 行为 {#front-status-led-behavior}
 
-RouterOS allows configuring each LED's activity the way that the user wishes. It is possible to configure the LEDs to display wireless strength, blink the LEDs on interface traffic activity and many other options. See the [LEDs](./docs/hardware/leds/) page for further information.
-Default factory configuration for this device:
+RouterOS 允许按用户意愿配置每个 LED 的活动状态。可将 LED 配置为显示无线信号强度、在接口有流量活动时闪烁，以及许多其他选项。详情请参阅 [LEDs](./docs/hardware/leds/) 页面。
+该设备的出厂默认配置：
 
 ![Status LED panel: numbered LEDs 1 to 8 labeled PWR, USR, SFP, ETH and four signal strength bars](/img/526195de166b417d.webp)
 
-- Solid Blue – The device is powered on.
-- Solid Green – Active SFP port.
-- Solid Green – Active Ethernet port.
-- Solid Green – The set of five green LEDs, shows the signal strength.
+- 蓝色常亮 – 设备已通电。
+- 绿色常亮 – SFP 端口处于活动状态。
+- 绿色常亮 – 以太网端口处于活动状态。
+- 绿色常亮 – 五个绿色 LED 的组合，显示信号强度。
 
-## Configuration
+## 配置 {#configuration}
 
-The device is configured as a wireless access point, with the Ethernet port configured as a DHCP client, for connecting to your ISP router or switch. A DHCP server is configured on the wireless interface.
-We recommend clicking the "Check for updates" button in the QuickSet menu, as updating your RouterOS software to the latest version ensures the best performance and stability. For wireless models, please make sure you have selected the country where the device will be used, to conform with local regulations.
-RouterOS includes many configuration options in addition to what is described in this document. We suggest starting here to get yourself accustomed to the possibilities: https://mt.lv/help In case IP connection is not available, the WinBox tool (https://mt.lv/winbox) can be used to connect to the MAC address of the device from the LAN side (all access is blocked from the Internet port by default).
-For recovery purposes, it is possible to boot the device for reinstallation, see a section [Reset button](./hardware/netmetal-ax/#reset-button).
+该设备配置为无线接入点，以太网端口配置为 DHCP Client，用于连接 ISP 路由器或交换机。无线接口上已配置 DHCP Server。
+建议在 QuickSet 菜单中点击“Check for updates”按钮，因为将 RouterOS 软件更新到最新版本可确保最佳性能和稳定性。对于无线型号，请确保已选择设备将要使用的国家/地区，以符合当地法规。
+除本文档所述内容外，RouterOS 还包含许多配置选项。建议从这里开始熟悉各项功能：https://mt.lv/help 如果无法建立 IP 连接，可使用 WinBox 工具（https://mt.lv/winbox）从 LAN 侧连接到设备的 MAC 地址（默认情况下，所有来自 Internet 端口的访问均被阻止）。
+如需恢复，可引导设备以重新安装，请参阅 [Reset button](./hardware/netmetal-ax/#reset-button) 章节。
 
-## Extension slots and ports
+## 扩展槽和端口 {#extension-slots-and-ports}
 
-- Gigabit Ethernet port, supporting automatic cross/straight cable correction (Auto MDI/X). Either straight or crossover cable can be used for connecting to other network devices.
-- SFP port (2.5G supported).
-- External SMA antenna connectors.
-- MiniPCIe slot.
-- Integrated Wireless module operating at 2.4 GHz, 802.11b/g/n/ax protocol.
-- Integrated Wireless module operating at 5 GHz, 802.11a/n/ac/ax protocol.
-- USB type-A.
-- Nano SIM slot.
+- 千兆以太网端口，支持自动交叉/直通线缆纠正（Auto MDI/X）。直通线或交叉线均可用于连接其他网络设备。
+- SFP 端口（支持 2.5G）。
+- 外置 SMA 天线接头。
+- MiniPCIe 插槽。
+- 集成无线模块，工作频率 2.4 GHz，支持 802.11b/g/n/ax 协议。
+- 集成无线模块，工作频率 5 GHz，支持 802.11a/n/ac/ax 协议。
+- USB type-A。
+- Nano SIM 插槽。
 
-## Reset button
+## Reset 按钮 {#reset-button}
 
-The reset button has three functions:
+`reset` 按钮有三种功能：
 
-- Hold this button during boot time until LED light starts flashing, release the button to reset RouterOS configuration (total 5 seconds).
-- Keep holding for 5 more seconds, LED turns solid, release now to turn on CAP mode. The device will now look for a CAPsMAN server (total 10 seconds).
-- Or Keep holding the button for 5 more seconds until LED turns off, then release it to make the RouterBOARD look for Netinstall servers (total 15 seconds).
+- 启动时按住此按钮，直到 LED 开始闪烁，松开按钮即可重置 RouterOS 配置（共 5 秒）。
+- 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。
+- 或者继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。
 
-Regardless of the above option used, the system will load the backup RouterBOOT loader if the button is pressed before power is applied to the device. Useful for RouterBOOT debugging and recovery.
+无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
-## Accessories
+## 配件 {#accessories}
 
-Package includes the following accessories that come with the device:
+包装包含随设备附带的以下配件：
 
-- EU Switching Power Supply 24 V ⎓ 1,2 A.
-- Gigabit PoE injector.
-- K-27 DIN rail bracket mounting set.
-- Hose clamp 40/60 w2 A2 9 mm.
-See the [MikroTik wired interface compatibility](./docs/wired-connections/mikrotik-wired-interface-compatibility/) table for supported SFP modules.
+- EU 开关电源 24 V ⎓ 1,2 A。
+- 千兆 PoE 供电器。
+- K-27 DIN 导轨支架安装套件。
+- 软管卡箍 40/60 w2 A2 9 mm。
+支持的 SFP 模块请参阅 [MikroTik 有线接口兼容性](./docs/wired-connections/mikrotik-wired-interface-compatibility/) 表。
 
-## MiniPCIe slot usage
+## MiniPCIe 插槽使用 {#minipcie-slot-usage}
 
-This NetMetal ax version does not have a modem installed. To install the module you will need to remove the upper cover and open bottom cover (see [Removing upper and bottom covers](./hardware/netmetal-ax/#removing-upper-and-bottom-covers)). Installing a miniPCIe module should be done by a qualified person, please follow safety precautions when handling electrical equipment:
+此 NetMetal ax 版本未安装调制解调器。安装模块时，需要拆下上盖并打开底盖（参见 [拆卸上盖和底盖](./hardware/netmetal-ax/#removing-upper-and-bottom-covers)）。安装 miniPCIe 模块应由具备资质的人员完成。处理电气设备时，请遵循安全注意事项：
 
-- Use a wrist grounding strap when unpacking and working with electrical components to avoid electrical discharge (ESD) damage.
-- Use a screwdriver to remove the four screws.
+- 拆包和处理电气组件时，使用腕部接地带，以避免静电放电（ESD）损坏。
+- 使用螺丝刀拆下四颗螺钉。
 
 ![NetMetal ac² with the top cover lifted and arrows at the four screws to remove](/img/3d63a4287bb06b8b.webp)
 
-- Remove the top cover by lifting it.
-- Locate the miniPCIe slot on the PCB and remove two factory attached screws.
+- 向上提起以拆下顶盖。
+- 在 PCB 上找到 miniPCIe 插槽，并拆下两颗出厂时已安装的螺钉。
 
 ![NetMetal ac² board with the miniPCIe slot marked by an arrow](/img/d6c2929801f06cb6.webp)
 
-- Attach provided a thick thermal pad to the card, and install the card into miniPCIe slot so that the thermal pad is between PCB and card.
-- Secure the card in place using previously removed two screws.
-- Attach the grey uFL connector to the MAIN antenna connector of the modem, attach the black cable to the secondary (or AUX) connector.
-- Attach a thinner thermal pad to the top of the card.
+- 将随附的厚导热垫贴到卡上，然后将卡安装到 miniPCIe 插槽中，使导热垫位于 PCB 和卡之间。
+- 使用之前拆下的两颗螺钉将卡固定到位。
+- 将灰色 uFL 连接器连接到调制解调器的 MAIN 天线连接器，将黑色线缆连接到辅助（或 AUX）连接器。
+- 将较薄的导热垫贴到卡的顶部。
 
 ![NetMetal ac² housing with two cable holes marked for SMA connectors](/img/5c2c2beff2ec1921.webp)
 
-- Drill holes for SMA connectors.
-- Guide through the card cables.
-- Reassemble.
+- 为 SMA 连接器钻孔。
+- 将线缆穿过卡孔。
+- 重新组装。
 
-When assembling make sure the rubber sealing is placed firmly around the case for equal spread to prevent water contamination. Case screw torque 2,5 Nm.
-When mounting the antenna for the installed card, please make sure to keep them separate at a good distance from Wireless antennas.
+组装时，确保橡胶密封圈牢固地贴合机壳周围并均匀展开，以防进水。机壳螺钉扭矩 2,5 Nm。
+为已安装的网卡安装天线时，请确保天线之间相互分开，并与无线天线保持足够的距离。
 
-## Antenna usage
+## 天线使用 {#antenna-usage}
 
-Antenna Installation. WARNING: It is the installer's responsibility to ensure that when using the authorized antennas in the United States (or where FCC rules apply); only those antennas certified with the product are used. The use of any antenna other than those certified with the product is expressly forbidden in accordance with FCC rules CFR47 part 15.204. The installer should configure the output power level of antennas, according to country regulations and per antenna type. Professional installation is required for equipment with connectors to ensure compliance with health and safety issues.
-LIST OF APPROVED 2GHz ANTENNAS:
+天线安装。警告：安装人员有责任确保在美国（或适用 FCC 规则的地方）使用经授权的天线时，仅使用经该产品认证的天线。根据 FCC 规则 CFR47 第 15.204 部分，明确禁止使用未经该产品认证的任何其他天线。安装人员应根据国家法规和天线类型配置天线的输出功率级别。带接头的设备需要由专业人员安装，以确保符合健康与安全要求。
+经批准的 2GHz 天线列表：
 
 - 5 dBi Dipole ACOMNIRPSMA
 LIST OF APPROVED 5GHz ANTENNAS:
 
-- 30 dBi Parabolic dish MTAD-5G-30D3
-- 19 dBi Sector MTAS-5G-19D120
-Antennas of the same type and lower gain than those listed above may be used in compliance with certification.
-More information on the WiFi interface: [WiFi](./docs/wireless/wifi/)
+- 30 dBi 抛物面天线 MTAD-5G-30D3
+- 19 dBi 扇区天线 MTAS-5G-19D120
+可使用与上述类型相同且增益更低的天线，以符合认证要求。
+有关 WiFi 接口的更多信息：[WiFi](./docs/wireless/wifi/)
 
-## Specifications
+## 规格 {#specifications}
 
 | Parameters | Description |
 | --- | --- |
@@ -240,8 +240,8 @@ More information on the WiFi interface: [WiFi](./docs/wireless/wifi/)
 | **Certification** | CE, FCC, IC, EAC, ROHS |
 | **IP rating** | IP66 |
 
-For more information about this product, specifications, pictures, downloads and test results please visit our web page: https://mikrotik.com/product/netmetal_ax
+有关本产品的更多信息、规格、图片、下载和测试结果，请访问我们的网页：https://mikrotik.com/product/netmetal_ax
 
-## Operating system support
+## 操作系统支持 {#operating-system-support}
 
-The device supports RouterOS v7 and above. The specific factory-installed version is listed in `/system resource`. Other operating systems have not been tested.
+该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。

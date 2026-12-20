@@ -964,6 +964,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "NetMetal ac²",
+   "original": "NetMetal ac²",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "NetMetal ax",
+   "original": "NetMetal ax",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "Netinstall",
    "original": "Netinstall",
    "reason": "model-kept-proper-noun"
@@ -1086,6 +1096,21 @@
   {
    "key": "Profiler",
    "original": "Profiler",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "QRT 2",
+   "original": "QRT 2",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "QRT 5",
+   "original": "QRT 5",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "QRT 5 ac",
+   "original": "QRT 5 ac",
    "reason": "model-kept-proper-noun"
   },
   {
@@ -1289,6 +1314,11 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "SEXTANT G",
+   "original": "SEXTANT G",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "SFQ",
    "original": "SFQ",
    "reason": "model-kept-proper-noun"
@@ -1329,6 +1359,16 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "SXT 2",
+   "original": "SXT 2",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "SXT 6",
+   "original": "SXT 6",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "SXT R",
    "original": "SXT R",
    "reason": "model-kept-proper-noun"
@@ -1339,8 +1379,23 @@
    "reason": "model-kept-proper-noun"
   },
   {
+   "key": "SXTSA-series",
+   "original": "SXTSA-series",
+   "reason": "model-kept-proper-noun"
+  },
+  {
    "key": "SXTsq Embedded LTE4",
    "original": "SXTsq Embedded LTE4",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "SXTsq-5axD",
+   "original": "SXTsq-5axD",
+   "reason": "model-kept-proper-noun"
+  },
+  {
+   "key": "SXTsq-series",
+   "original": "SXTsq-series",
    "reason": "model-kept-proper-noun"
   },
   {
