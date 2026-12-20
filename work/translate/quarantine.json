@@ -1,17 +1,8 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions",
- "updated_at": "2026-12-20T11:39:53.411Z",
+ "updated_at": "2026-12-20T11:43:46.865Z",
  "entries": {
-  "docs-7.24/wireless/abgn/wireless-interface.md:570381f2be5dbb57": {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "block_hash": "570381f2be5dbb57",
-   "failures": 2,
-   "first_failure_at": "2026-12-20T09:28:45.956Z",
-   "last_failure_at": "2026-12-20T10:34:24.779Z",
-   "reason": "structure",
-   "until": 0
-  },
   "docs/user-guides/routing-and-networking-protocols/vrf.md:f8bf589fe1dbeae4": {
    "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
    "block_hash": "f8bf589fe1dbeae4",

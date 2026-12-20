@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T11:29:27.847Z",
- "finished_at": "2026-12-20T11:41:09.042Z",
+ "started_at": "2026-12-20T11:43:05.490Z",
+ "finished_at": "2026-12-20T11:44:51.083Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 14,
- "translated_blocks": 6,
+ "translated": 1,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 6,
- "tm_reused": 8,
- "pages": 20,
+ "llm_translated": 0,
+ "tm_reused": 1,
+ "pages": 7,
  "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
@@ -137,21 +137,15 @@
   ]
  },
  "pending": {
-  "blocks": 8,
+  "blocks": 7,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 7,
-  "units": 8,
+  "pages": 6,
+  "units": 7,
   "bySection": {
    "docs": {
     "blocks": 2,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
-    "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -175,14 +169,6 @@
    {
     "section": "docs",
     "path": "user-guides/routing-and-networking-protocols/vrf.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/abgn/wireless-interface.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -225,9 +211,9 @@
  },
  "pending_comments": 0,
  "tokens": {
-  "prompt": 38094,
-  "completion": 43139,
-  "calls": 8
+  "prompt": 0,
+  "completion": 0,
+  "calls": 0
  },
  "model": "deepseek-v4.1-flash",
  "error": null
