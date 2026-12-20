@@ -1,67 +1,43 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T002150Z-99559f",
- "started_at": "2026-12-20T00:21:50.415Z",
- "started_ms": 1797726110415,
+ "run_id": "20261220T005708Z-0c365b",
+ "started_at": "2026-12-20T00:57:08.552Z",
+ "started_ms": 1797728228552,
  "budget_minutes": 25,
  "max_blocks": null,
- "deadline_ms": 1797727610415,
- "deadline": "2026-12-20T00:46:50.415Z",
+ "deadline_ms": 1797729728552,
+ "deadline": "2026-12-20T01:22:08.552Z",
  "stopped": "budget",
  "limit": "budget-minutes",
- "finished_at": "2026-12-20T00:46:02.646Z",
- "stopped_ms": 1797727562646,
- "elapsed_ms": 1452231,
- "headroom_ms": 47769,
+ "finished_at": "2026-12-20T01:21:12.150Z",
+ "stopped_ms": 1797729672150,
+ "elapsed_ms": 1443598,
+ "headroom_ms": 56402,
  "cursor": {
-  "section": "changelog",
-  "file_rel": "changelog-2026-05-21.md",
-  "page_index": 33
+  "section": "hardware",
+  "file_rel": "wireless-systems/mantbox-series.md",
+  "page_index": 9
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
   "docs/cli-reference/compare-versions.md",
-  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
+  "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/wireless-systems/lhg-xl-52-ac.md",
-  "hardware/lte-products/lhg-lte18-kit.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
-  "hardware/wireless-systems/mantbox-series.md",
-  "hardware/wireless-systems/netmetal-ac.md",
-  "hardware/wireless-systems/netmetal-series.md",
-  "hardware/wireless-systems/omnitik-series.md",
-  "hardware/wireless-systems/netmetal-ax.md",
-  "hardware/wireless-systems/qrt-5.md",
-  "hardware/wireless-systems/sextant-g.md",
-  "hardware/wireless-systems/qrt-2.md",
-  "hardware/wireless-systems/sxt-2.md",
-  "hardware/wireless-systems/qrt-5-ac.md",
-  "hardware/wireless-systems/sxt-6.md",
-  "hardware/wireless-systems/sxtsa-series.md",
-  "hardware/wireless-systems/wireless-systems.md",
-  "hardware/wireless-systems/sxtsq-5axd.md",
-  "hardware/wireless-systems/sxtsq-series.md",
-  "blog/news130.md",
-  "blog/news132.md",
-  "blog/news131.md",
-  "blog/news133.md",
-  "blog/news134.md",
-  "blog/news135.md",
-  "changelog/changelog-2026-05-22.md",
-  "changelog/changelog-2026-05-20.md",
-  "changelog/changelog-2026-05-25.md",
-  "changelog/changelog-2026-05-21.md"
+  "hardware/lte-products/lhg-lte18-kit.md",
+  "hardware/wireless-systems/mantbox-series.md"
  ],
- "completed_pages": 33,
+ "completed_pages": 9,
  "pending": {
-  "blocks": 1534,
+  "blocks": 1531,
   "titles": 137,
   "labels": 2,
   "descriptions": 2,
-  "pages": 157,
-  "units": 1675,
+  "pages": 155,
+  "units": 1672,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -82,7 +58,7 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 5,
+    "blocks": 2,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -167,24 +143,8 @@
    },
    {
     "section": "hardware",
-    "path": "lte-products/lhg-lte18-kit.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-52-ac.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "wireless-systems/mantbox-series.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1362,26 +1322,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1691,
-  "shard_entries": 52723,
-  "merged_entries": 51717
+  "shard_files": 1693,
+  "shard_entries": 52727,
+  "merged_entries": 51719
  },
  "counts": {
-  "translated": 831,
-  "llm_translated": 213,
-  "tm_reused": 618,
-  "titles": 23,
+  "translated": 199,
+  "llm_translated": 3,
+  "tm_reused": 196,
+  "titles": 2,
   "labels": 2,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261219T235253Z-5d7d30",
+  "run_id": "20261220T002150Z-99559f",
   "locale": "zh-Hans",
-  "started_at": "2026-12-19T23:52:53.015Z",
-  "finished_at": "2026-12-20T00:17:03.052Z",
+  "started_at": "2026-12-20T00:21:50.415Z",
+  "finished_at": "2026-12-20T00:46:02.646Z",
   "stopped": "budget",
   "limit": "budget-minutes",
-  "translated": 850,
-  "tm_merged_entries": 51531
+  "translated": 831,
+  "tm_merged_entries": 51717
  }
 }

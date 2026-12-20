@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T00:21:50.415Z",
- "finished_at": "2026-12-20T00:48:15.470Z",
+ "started_at": "2026-12-20T00:57:08.552Z",
+ "finished_at": "2026-12-20T01:22:32.525Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 831,
- "translated_blocks": 213,
- "translated_titles": 23,
+ "translated": 199,
+ "translated_blocks": 3,
+ "translated_titles": 2,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 213,
- "tm_reused": 618,
- "pages": 33,
+ "llm_translated": 3,
+ "tm_reused": 196,
+ "pages": 9,
  "block_errors": [
   {
    "file": "docs/cli-reference/compare-versions.md",
@@ -21,24 +21,14 @@
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   },
   {
-   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-   "reason": "structure",
-   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
-  },
-  {
    "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
    "reason": "structure",
    "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
   },
   {
-   "file": "hardware/wireless-systems/lhg-xl-52-ac.md",
-   "reason": "length_ratio",
-   "sample": "The Mounting assembly is provided with the package."
-  },
-  {
-   "file": "hardware/lte-products/lhg-lte18-kit.md",
-   "reason": "length_ratio",
-   "sample": "### The National Commission for the State Regulation of Communications and Infor"
+   "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
+   "reason": "structure",
+   "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
   },
   {
    "file": "hardware/iot-products/tg-lr-setup-guide.md",
@@ -49,51 +39,14 @@
    "file": "hardware/wireless-systems/mantbox-series.md",
    "reason": "length_ratio",
    "sample": "### The National Commission for the State Regulation of Communications and Infor"
-  },
-  {
-   "file": "hardware/wireless-systems/mantbox-series.md",
-   "reason": "length_ratio",
-   "sample": "### The National Commission for the State Regulation of Communications and Infor"
-  },
-  {
-   "file": "changelog/changelog-2026-05-20.md",
-   "reason": "echo",
-   "sample": "## Containers"
-  },
-  {
-   "file": "changelog/changelog-2026-05-21.md",
-   "reason": "not_translated",
-   "sample": "## Containers"
   }
  ],
- "policy_bilingual": {
-  "etsi-compliance": 7
- },
+ "policy_bilingual": {},
  "heading_untranslated": [
   {
-   "file": "hardware/lte-products/lhg-lte18-kit.md",
-   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
-   "reason": "length_ratio"
-  },
-  {
    "file": "hardware/wireless-systems/mantbox-series.md",
    "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
    "reason": "length_ratio"
-  },
-  {
-   "file": "hardware/wireless-systems/mantbox-series.md",
-   "heading": "The National Commission for the State Regulation of Communications and Informatization by Ukraine",
-   "reason": "length_ratio"
-  },
-  {
-   "file": "changelog/changelog-2026-05-20.md",
-   "heading": "Containers",
-   "reason": "echo"
-  },
-  {
-   "file": "changelog/changelog-2026-05-21.md",
-   "heading": "Containers",
-   "reason": "not_translated"
   }
  ],
  "image_alignment_warning": 0,
@@ -104,9 +57,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4515,
+  "unchanged": 4536,
   "baselined": 0,
-  "created": 300,
+  "created": 279,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -213,12 +166,12 @@
   ]
  },
  "pending": {
-  "blocks": 1534,
+  "blocks": 1531,
   "titles": 137,
   "labels": 2,
   "descriptions": 2,
-  "pages": 157,
-  "units": 1675,
+  "pages": 155,
+  "units": 1672,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -239,7 +192,7 @@
     "descriptions": 1
    },
    "hardware": {
-    "blocks": 5,
+    "blocks": 2,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -324,24 +277,8 @@
    },
    {
     "section": "hardware",
-    "path": "lte-products/lhg-lte18-kit.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "wireless-systems/lhg-xl-52-ac.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
     "path": "wireless-systems/mantbox-series.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1519,9 +1456,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 261210,
-  "completion": 195853,
-  "calls": 202
+  "prompt": 31135,
+  "completion": 12393,
+  "calls": 18
  },
  "model": "deepseek-v4.1-flash",
  "error": null

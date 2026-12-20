@@ -3,7 +3,7 @@ title: "LHG XL 52 ac"
 slug: /lhg-xl-52-ac
 source: https://manual.mikrotik.com/hardware/lhg-xl-52-ac
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T00:21:49.328Z"
+translated_at: "2026-12-20T00:57:07.581Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -86,7 +86,7 @@ LHG XL ac 设计用于户外，可安装在立柱或桅杆上。包装中包含�
 安装时，请确保线缆引出方向朝下。本设备的防护等级为 IP54。建议使用 Cat6 屏蔽线缆。
 警告！安装和操作本设备时，设备与身体之间应保持至少 20 cm 的距离。在住宅环境中操作本设备可能造成无线电干扰。本设备的安装和配置应由具备资质的人员完成。
 
-The Mounting assembly is provided with the package.
+安装组件随包装一同提供。
 
 ![LHG XL 52 ac mounting bracket on a pole in three numbered steps](/img/6099d00a8f5d161e.webp)
 
