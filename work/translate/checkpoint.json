@@ -1,40 +1,38 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T052349Z-f610c3",
- "started_at": "2026-12-20T05:23:49.968Z",
- "started_ms": 1797744229968,
+ "run_id": "20261220T054112Z-c71ae6",
+ "started_at": "2026-12-20T05:41:12.123Z",
+ "started_ms": 1797745272123,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797746029968,
- "deadline": "2026-12-20T05:53:49.968Z",
+ "deadline_ms": 1797747072123,
+ "deadline": "2026-12-20T06:11:12.123Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T05:38:06.811Z",
- "stopped_ms": 1797745086811,
- "elapsed_ms": 856843,
- "headroom_ms": 943157,
+ "finished_at": "2026-12-20T06:06:43.437Z",
+ "stopped_ms": 1797746803437,
+ "elapsed_ms": 1531314,
+ "headroom_ms": 268686,
  "cursor": {
   "section": "hub-docs",
-  "file_rel": "HANDOFF.md",
-  "page_index": 13
+  "file_rel": "CONTRACT.md",
+  "page_index": 11
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-troubleshooting.md",
-  "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs/cli-reference/compare-versions.md",
   "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
   "hardware/iot-products/tg-lr-setup-guide.md",
   "hub-docs/CI.md",
-  "hub-docs/ARCHITECTURE-MULTISITE.md",
-  "hub-docs/CONTRACT.md",
   "hub-docs/PIPELINE.md",
-  "hub-docs/HANDOFF.md"
+  "hub-docs/ARCHITECTURE-MULTISITE.md",
+  "hub-docs/HANDOFF.md",
+  "hub-docs/CONTRACT.md"
  ],
- "completed_pages": 13,
+ "completed_pages": 11,
  "pending": {
   "blocks": 209,
   "titles": 2,
@@ -184,26 +182,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1739,
-  "shard_entries": 53863,
+  "shard_files": 1740,
+  "shard_entries": 53865,
   "merged_entries": 52847
  },
  "counts": {
-  "translated": 226,
-  "llm_translated": 30,
+  "translated": 196,
+  "llm_translated": 0,
   "tm_reused": 196,
   "titles": 2,
   "labels": 2,
-  "comments": 200
+  "comments": 59
  },
  "previous_run": {
-  "run_id": "20261220T045220Z-36bcab",
+  "run_id": "20261220T052349Z-f610c3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T04:52:20.847Z",
-  "finished_at": "2026-12-20T05:16:20.846Z",
-  "stopped": "budget",
-  "limit": "budget-minutes",
-  "translated": 368,
-  "tm_merged_entries": 52817
+  "started_at": "2026-12-20T05:23:49.968Z",
+  "finished_at": "2026-12-20T05:38:06.811Z",
+  "stopped": "done",
+  "limit": null,
+  "translated": 226,
+  "tm_merged_entries": 52847
  }
 }

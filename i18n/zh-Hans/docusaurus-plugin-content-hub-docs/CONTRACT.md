@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T05:23:48.637Z"
+translated_at: "2026-12-20T05:41:10.956Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -265,10 +265,10 @@ release=pass  ⟺  pending == 0
 ### 3.4 release-gate interface
 
 ```bash
-# local rehearsal (the script runs all checks itself; do not substitute a bare npm run build)
+# 本地演练（脚本会自行运行所有检查；不要用裸的 npm run build 替代）
 node tools/ci/release-gate.mjs --json
 
-# CI reuses already collected results (any non-zero content gate exits 1)
+# CI 复用已收集的结果（任何非零内容门禁都会以 1 退出）
 node tools/ci/release-gate.mjs \
   --pending-json="$RUNNER_TEMP/pending.json" \
   --translate-verify-exit="$VERIFY_EXIT" --verify-log="$RUNNER_TEMP/translate-verify.log" \
@@ -289,7 +289,7 @@ node tools/ci/release-gate.mjs \
 本地验收命令序列（按顺序执行；遇到任何非零退出即停止并修复原因——不要更改断言或阈值）：
 
 ```bash
-# ── hub (English source + cross-repository consistency) ────────────────────────────────────────
+# ── hub（英语源 + 跨仓库一致性）────────────────────────────────────────
 cd mikrotik_manual_i18n                       # hub checkout, from the working root
 npm run locales:check                       # registry validity
 npm run lock:check                          # package-lock integrity (before npm ci)
@@ -297,7 +297,7 @@ node tools/content/fanout-check.mjs --check # registry/structure/build-meta cons
 npm run verify                              # pipeline/verify.mjs: includes fanout-check, hardware fidelity, etc.
 node tools/ci/release-gate.mjs --json       # unified release decision (runs verify:deploy etc. itself)
 
-# ── language repository (zh-Hans shown; zh-Hant identical) ──────────────────────────────
+# ── 语言仓库（以 zh-Hans 为例；zh-Hant 相同）──────────────────────────────
 cd ../mikrotik_manual_zh_hans                 # language checkout, sibling of the hub
 node tools/translate/index.mjs pending --json   # pending must be 0
 npm run translate:verify                        # outstanding items such as untranslatedBlocks must be 0

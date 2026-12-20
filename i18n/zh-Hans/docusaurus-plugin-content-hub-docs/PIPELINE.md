@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T05:23:48.637Z"
+translated_at: "2026-12-20T05:41:10.956Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -78,7 +78,7 @@ hardware blog changelog`. After `materialize`, `backfill-captured-at-<version>`
 **derive（旧版本 → 新版本覆盖层）**：`derive.mjs` 和 `derive-all.mjs` 均接受 `--locale`；链条顺序由 `versions.json` / `derivedFrom` 决定，而非由语言区域决定。`--dry-run` 是真正的只读形式（优先于 `--apply`，在输出中报告 `apply: false`，既不写入覆盖层，也不写入 `state/translation-state.json`）：
 
 ```bash
-# run these in a locale repository; this repository has no tools/translate/derive-all.mjs
+# 在语言仓库中运行这些命令；此仓库没有 tools/translate/derive-all.mjs
 node tools/translate/derive-all.mjs --dry-run --locale=ru-RU   # read-only probe, 0 files written
 node tools/translate/derive-all.mjs --apply --locale=ru-RU     # enable the locale before writing
 node tools/translate/derive.mjs --from=docs-7.25 --to=docs --locale=ru-RU --dry-run

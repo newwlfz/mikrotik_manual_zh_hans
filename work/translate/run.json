@@ -1,30 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T05:23:49.968Z",
- "finished_at": "2026-12-20T05:38:50.671Z",
+ "started_at": "2026-12-20T05:41:12.123Z",
+ "finished_at": "2026-12-20T06:07:21.805Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 226,
- "translated_blocks": 30,
+ "translated": 196,
+ "translated_blocks": 0,
  "translated_titles": 2,
  "translated_sidebar_labels": 2,
- "translated_comments": 200,
- "llm_translated": 30,
+ "translated_comments": 59,
+ "llm_translated": 0,
  "tm_reused": 196,
- "pages": 13,
+ "pages": 11,
  "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
@@ -51,6 +41,11 @@
    "sample": "`pages.yml` only runs after a push, but each of its steps can be reproduced exac"
   },
   {
+   "file": "hub-docs/PIPELINE.md",
+   "reason": "mdx-structure-unfixable",
+   "sample": "**The three additional sections are pipeline outputs too**: `hardware/`, `blog/`"
+  },
+  {
    "file": "hub-docs/ARCHITECTURE-MULTISITE.md",
    "reason": "structure",
    "sample": "- The commit identity defaults to `mikrotik-manual-hub <hub@users.noreply.github"
@@ -61,9 +56,9 @@
    "sample": "1. Remove every ignore rule that covers a content root from the language reposit"
   },
   {
-   "file": "hub-docs/PIPELINE.md",
-   "reason": "mdx-structure-unfixable",
-   "sample": "**The three additional sections are pipeline outputs too**: `hardware/`, `blog/`"
+   "file": "hub-docs/HANDOFF.md",
+   "reason": "structure",
+   "sample": "- **Heap**: this machine has 15 GiB RAM / 4 cores / **no swap**. `npm run build`"
   },
   {
    "file": "hub-docs/CONTRACT.md",
@@ -74,11 +69,6 @@
    "file": "hub-docs/CONTRACT.md",
    "reason": "structure",
    "sample": "- `04-real-check-after-fix.txt` / `.json`: `node tools/content/fanout-check.mjs "
-  },
-  {
-   "file": "hub-docs/HANDOFF.md",
-   "reason": "structure",
-   "sample": "- **Heap**: this machine has 15 GiB RAM / 4 cores / **no swap**. `npm run build`"
   }
  ],
  "policy_bilingual": {},
@@ -346,11 +336,11 @@
   ],
   "pageListTruncated": false
  },
- "pending_comments": 59,
+ "pending_comments": 0,
  "tokens": {
-  "prompt": 97981,
-  "completion": 95726,
-  "calls": 39
+  "prompt": 55857,
+  "completion": 43290,
+  "calls": 26
  },
  "model": "deepseek-v4.1-flash",
  "error": null

@@ -120,18 +120,18 @@ Columns: INTERFACE, SSID, MAC-ADDRESS, UPTIME, LAST-ACTIVITY, SIGNAL,
 一台双频家用接入点，每个频段各有一个安全配置文件、一个配置配置文件和一个信道配置文件：
 
 ```ros
-# Security settings shared by both interfaces
+# 两个接口共享的安全设置
 /interface/wifi/security
 add name=home-sec authentication-types=wpa2-psk,wpa3-psk \
     passphrase="diceware makes good passwords" wps=disable
-# Common settings, with the security profile linked to it
+# 通用设置，并将安全配置文件关联到其中
 /interface/wifi/configuration
 add name=home-conf ssid=MikroTik country=Latvia security=home-sec
-# One channel profile per band
+# 每个频段一个信道配置文件
 /interface/wifi/channel
 add name=ch-2ghz frequency=2412,2437,2462 width=20mhz
 add name=ch-5ghz frequency=5180,5260,5500 width=20/40/80mhz
-# Each interface uses the common configuration and its band's channel
+# 每个接口使用通用配置及其所在频段的信道
 /interface/wifi
 set wifi1 channel=ch-5ghz configuration=home-conf disabled=no
 set wifi2 channel=ch-2ghz configuration=home-conf disabled=no
@@ -186,12 +186,12 @@ Flags: M - MASTER; B - BOUND; I - INACTIVE
 `/interface/wifi/network` 菜单定义一次 Wi-Fi 网络（包括其 SSID、安全性和数据路径设置），RouterOS 会为该网络适用的每个射频创建接口。每个射频的设置（例如国家/地区）应放入 `/interface/wifi/network/radio`。
 
 ```ros
-# One network on all radios, with its interfaces in the bridge
+# 所有射频使用同一个网络，并将其接口加入网桥
 /interface/wifi/network
 add ssid=MikroTik security.authentication-types=wpa2-psk,wpa3-psk \
     security.passphrase="long passphrase for home WiFi" \
     datapath.bridge=bridge
-# Regulatory country for all radios
+# 所有射频的法规国家/地区
 /interface/wifi/network/radio
 add configuration.country=Latvia
 ```

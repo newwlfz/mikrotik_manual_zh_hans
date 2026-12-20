@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T05:23:48.637Z"
+translated_at: "2026-12-20T05:41:10.956Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -207,10 +207,10 @@ npm run build:lowmem                                    # local build: CLI → D
 npm run build                                           # same with the default 10 GiB heap (CI; OOM locally, see §8)
 npm run serve                                           # local static server (after a build)
 npm run verify:deploy                                   # deploy gate: slim → assets → base-url → orphan-assets → llms (recommended)
-# translation commands have moved out of this repository: translate:verify / translate:verify:all / translate:harvest /
+# 翻译命令已移出此仓库：translate:verify / translate:verify:all / translate:harvest /
 # translate:plan / translate:apply / translate:derive / pipeline:translate /
-# translate:selftest all run in the locale repositories (repo_zh_hans, repo_zh_hant); the authoritative copy
-# is templates/locale-repo/tools/; see the locale repo's package.json and templates/README.md for the command list.
+# translate:selftest 均在语言仓库（repo_zh_hans、repo_zh_hant）中运行；权威副本
+# 位于 templates/locale-repo/tools/；命令列表请参见语言仓库的 package.json 和 templates/README.md。
 npm run verify:tables                                   # tables: no leftover headers, English prose within budget
 npm run verify:cli                                      # CLI tables: 0 English rows, no arg/typ drift
 npm run verify:labels                                   # labels: Chinese pages do not reuse English sidebars, PDFs exist locally

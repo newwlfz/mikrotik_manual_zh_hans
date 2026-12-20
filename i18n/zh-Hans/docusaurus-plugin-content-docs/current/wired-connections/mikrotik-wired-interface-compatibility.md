@@ -900,7 +900,7 @@ MikroTik 设备可通过分支线缆在 QSFP+/QSFP28/QSFP56/QSFP56-DD 端口与 
 /interface/ethernet/set qsfp56-1-1 auto-negotiation=no speed=100G-baseCR2
 /interface/ethernet/set qsfp56-1-3 auto-negotiation=no speed=100G-baseCR2
 
-# QSFP56 200G to 2x100G - Optical
+# QSFP56 200G 转 2x100G - 光模块
 /interface/ethernet/set qsfp56-1-1 auto-negotiation=no speed=100G-baseSR2-LR2
 /interface/ethernet/set qsfp56-1-3 auto-negotiation=no speed=100G-baseSR2-LR2
 
@@ -910,7 +910,7 @@ MikroTik 设备可通过分支线缆在 QSFP+/QSFP28/QSFP56/QSFP56-DD 端口与 
 /interface/ethernet/set qsfp56-1-3 auto-negotiation=no speed=50G-baseCR
 /interface/ethernet/set qsfp56-1-4 auto-negotiation=no speed=50G-baseCR
 
-# QSFP56 200G to 4x50G - Optical
+# QSFP56 200G 转 4x50G - 光模块
 /interface/ethernet/set qsfp56-1-1 auto-negotiation=no speed=50G-baseSR-LR
 /interface/ethernet/set qsfp56-1-2 auto-negotiation=no speed=50G-baseSR-LR
 /interface/ethernet/set qsfp56-1-3 auto-negotiation=no speed=50G-baseSR-LR
@@ -924,7 +924,7 @@ MikroTik 设备可通过分支线缆在 QSFP+/QSFP28/QSFP56/QSFP56-DD 端口与 
 /interface/ethernet/set qsfp56-dd-1-1 auto-negotiation=no speed=200G-baseCR4
 /interface/ethernet/set qsfp56-dd-1-5 auto-negotiation=no speed=200G-baseCR4
 
-# QSFP56-DD 400G to 2x200G - Optical
+# QSFP56-DD 400G 转 2x200G - 光模块
 /interface/ethernet/set qsfp56-dd-1-1 auto-negotiation=no speed=200G-baseSR4-LR4
 /interface/ethernet/set qsfp56-dd-1-5 auto-negotiation=no speed=200G-baseSR4-LR4
 
@@ -934,7 +934,7 @@ MikroTik 设备可通过分支线缆在 QSFP+/QSFP28/QSFP56/QSFP56-DD 端口与 
 /interface/ethernet/set qsfp56-dd-1-5 auto-negotiation=no speed=100G-baseCR2
 /interface/ethernet/set qsfp56-dd-1-7 auto-negotiation=no speed=100G-baseCR2
 
-# QSFP56-DD 400G to 4x100G - Optical
+# QSFP56-DD 400G 转 4x100G - 光模块
 /interface/ethernet/set qsfp56-dd-1-1 auto-negotiation=no speed=100G-baseSR2-LR2
 /interface/ethernet/set qsfp56-dd-1-3 auto-negotiation=no speed=100G-baseSR2-LR2
 /interface/ethernet/set qsfp56-dd-1-5 auto-negotiation=no speed=100G-baseSR2-LR2
@@ -950,7 +950,7 @@ MikroTik 设备可通过分支线缆在 QSFP+/QSFP28/QSFP56/QSFP56-DD 端口与 
 /interface/ethernet/set qsfp56-dd-1-7 auto-negotiation=no speed=50G-baseCR
 /interface/ethernet/set qsfp56-dd-1-8 auto-negotiation=no speed=50G-baseCR
 
-# QSFP56-DD 400G to 8x50G - Optical
+# QSFP56-DD 400G 转 8x50G - 光模块
 /interface/ethernet/set qsfp56-dd-1-1 auto-negotiation=no speed=50G-baseSR-LR
 /interface/ethernet/set qsfp56-dd-1-2 auto-negotiation=no speed=50G-baseSR-LR
 /interface/ethernet/set qsfp56-dd-1-3 auto-negotiation=no speed=50G-baseSR-LR

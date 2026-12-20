@@ -83,7 +83,7 @@ sidebar_label: "双 SIM 应用"
 
 # 检查 LTE 是否已初始化，或尝试对调制解调器执行 power-reset
 :if ($isLTEinit=true) do={
-    # Wait for LTE interface to connect to mobile network for maximum "timeoutConnect" seconds
+    # 等待 LTE 接口连接移动网络，最长等待 "timeoutConnect" 秒
     :local isConnected false
     :set $i 0
     :while ($i<$timeoutConnect) do={
@@ -94,19 +94,19 @@ sidebar_label: "双 SIM 应用"
         :set $i ($i+1)
         :delay 1s
     }
-    # Check if LTE is connected
+    # 检查 LTE 是否已连接
     if ($isConnected=true) do={
         :local Info [/interface/lte/monitor lte1 once as-value]
         :local isRoaming ($Info->"roaming")
-        # Check which SIM slot is used
+        # 检查使用的是哪个 SIM 卡槽
         :if ($simSlot="down") do={
-            # If "down" (home) slot, check roaming status
+            # 如果使用 "down"（归属）卡槽，检查漫游状态
             :if ($isRoaming=true) do={
                 :log info message="Roaming detected, switching to SIM UP (Roaming)"
                 /interface/lte/settings/set sim-slot=up
             }
         } else={
-            # Else "up" (roaming) slot, check roaming status
+            # 否则使用 "up"（漫游）卡槽，检查漫游状态
             :if (!$isRoaming=true) do={
                 :log info message="Not roaming, switching to SIM DOWN (Home)"
                 /interface/lte/settings/set sim-slot=down
@@ -137,7 +137,7 @@ sidebar_label: "双 SIM 应用"
 
 ```ros
 {
-# Setup and read current values
+# 设置并读取当前值
 :global simSlot [/interface/lte/settings/get sim-slot]
 :global timeoutLTE 60
 :global timeoutConnect 60
@@ -156,7 +156,7 @@ sidebar_label: "双 SIM 应用"
 
 # 检查 LTE 是否已初始化，或尝试对调制解调器执行 power-reset
 :if ($isLTEinit=true) do={
-    # Wait for LTE interface to connect to mobile network for maximum "timeoutConnect" seconds
+    # 等待 LTE 接口连接移动网络，最长等待 "timeoutConnect" 秒
     :local isConnected false
     :set $i 0
     :while ($i<$timeoutConnect) do={
@@ -167,21 +167,21 @@ sidebar_label: "双 SIM 应用"
         :set $i ($i+1)
         :delay 1s
     }
-    # Check if LTE is connected
+    # 检查 LTE 是否已连接
     if ($isConnected=false) do={
-    # Check which SIM slot is used
+    # 检查使用的是哪个 SIM 卡槽
         :if ($simSlot="down") do={
-            # If "down" slot, switch to up
+            # 如果使用 "down" 卡槽，切换到 up
         :log info message="LTE down, switching slot to UP"
             /interface/lte/settings/set sim-slot=up
     }
         :if ($simSlot="up") do={
-            # If "up" slot, switch to down
+            # 如果使用 "up" 卡槽，切换到 down
         :log info message="LTE down, switching slot to DOWN"
             /interface/lte/settings/set sim-slot=down
             }
         } else={
-            # Else "running"
+            # 否则为 "running"
             :if ($isConnected=true) do={
                 :log info message="LTE UP"
             } else={

@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T05:23:48.637Z"
+translated_at: "2026-12-20T05:41:10.956Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -255,19 +255,19 @@ for each locale in locales.json, except default:
 ## 10. 运维手册 {#10-operations-runbook}
 
 ```bash
-# Validate the registry (no network)
+# 验证注册表（无网络）
 npm run locales:check
 
-# Scaffold a language repository + registry entry (dry run first)
+# 搭建语言仓库 + 注册表条目（先试运行）
 npm run locale:add -- --code ru-RU --label Русский --dry-run
 
-# Show what a publish would do (no network, token not needed)
+# 显示发布操作将执行的操作（不访问网络，无需 token）
 npm run content:publish:dry
 
-# Publish every non-default locale (local; needs CROSS_REPO_TOKEN)
+# 发布所有非默认区域设置（本地；需要 CROSS_REPO_TOKEN）
 CROSS_REPO_TOKEN=… npm run content:publish
 
-# Publish one locale with a custom subject
+# 使用自定义主题发布单个区域设置
 CROSS_REPO_TOKEN=… npm run content:publish -- --only=zh-Hans \
   --message="content: sync RouterOS 7.26 corrections"
 ```

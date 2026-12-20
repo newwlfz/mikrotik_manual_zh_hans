@@ -52,26 +52,26 @@ WPA3 企业级规范还包含一种具有 192 位加密安全性的模式。该�
 在 User Manager 路由器上：
 
 ```ros
-# Generate a certificate authority
+# 生成证书颁发机构
 /certificate
 add name=radius-ca common-name="RADIUS CA" key-size=secp384r1 \
     digest-algorithm=sha384 days-valid=1825 \
     key-usage=key-cert-sign,crl-sign
 sign radius-ca ca-crl-host=radius.example.net
-# Generate the server certificate for User Manager
+# 为 User Manager 生成服务器证书
 add name=userman-cert common-name=radius.example.net \
     subject-alt-name=DNS:radius.example.net key-size=secp384r1 \
     digest-algorithm=sha384 days-valid=800 key-usage=tls-server
 sign userman-cert ca=radius-ca
-# Generate a client certificate
+# 生成客户端证书
 add name=mario-client-cert common-name=mario@example.net \
     subject-alt-name=email:mario@example.net key-usage=tls-client \
     days-valid=800 key-size=secp384r1 digest-algorithm=sha384
 sign mario-client-cert ca=radius-ca
-# Export the CA certificate, and the client certificate with its
-# private key, for the client devices
+# 导出 CA 证书，以及客户端证书及其
+# 私钥，供客户端设备使用
 export-certificate radius-ca file-name=radius-ca
-# The export includes the private key only with a passphrase
+# 导出内容仅在设置密码短语时才包含私钥
 export-certificate mario-client-cert type=pkcs12 \
     export-passphrase="true zebra capacitor ziptie"
 ```
@@ -98,23 +98,23 @@ Columns: NAME, TRUST-STORE, COMMON-NAME, SUBJECT-ALT-NAME
 在 User Manager 路由器上：
 
 ```ros
-# Enable User Manager with the server certificate
+# 使用服务器证书启用 User Manager
 /user-manager
 set enabled=yes certificate=userman-cert
-# Check the CRL, so that revoked user certificates are not accepted
+# 检查 CRL，以确保已吊销的用户证书不被接受
 /certificate/settings
 set crl-download=yes crl-use=yes
-# Add the access points
+# 添加接入点
 /user-manager/router
 add name=ap1 address=192.168.99.11 \
     shared-secret="Use a secure password generator for this"
 add name=ap2 address=192.168.99.12 \
     shared-secret="Use a secure password generator for this too"
-# Limit the authentication methods
+# 限制认证方法
 /user-manager/user/group
 set [find where name=default] outer-auths=eap-tls,eap-peap
 add name=certificate-authenticated outer-auths=eap-tls
-# Add the users
+# 添加用户
 /user-manager/user
 add name=mario@example.net group=certificate-authenticated
 add name=normie@example.net group=default \
@@ -134,13 +134,13 @@ add name=normie@example.net group=default \
 On ap1:
 
 ```ros
-# Configure the RADIUS client
+# 配置 RADIUS 客户端
 /radius
 add address=192.168.99.10 service=wireless timeout=1s \
     secret="Use a secure password generator for this"
 /radius/incoming
 set accept=yes
-# Add a security profile and use it on the wireless interfaces
+# 添加安全配置文件，并在无线接口上使用
 /interface/wireless/security-profiles
 add name=radius mode=dynamic-keys authentication-types=wpa2-eap
 /interface/wireless
@@ -164,14 +164,14 @@ set [find] security-profile=radius
 On ap2:
 
 ```ros
-# Configure the RADIUS client
+# 配置 RADIUS 客户端
 /radius
 add address=192.168.99.10 service=wireless timeout=1s \
     secret="Use a secure password generator for this too"
 /radius/incoming
 set accept=yes
-# Set the authentication types. A security profile can set them too,
-# but the interface properties override the profile properties
+# 设置认证类型。安全配置文件也可以设置这些类型，
+# 但接口属性会覆盖配置文件属性
 /interface/wifi
 set [find] security.authentication-types=wpa2-eap,wpa3-eap
 ```

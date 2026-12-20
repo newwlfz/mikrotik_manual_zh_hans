@@ -167,9 +167,9 @@ nvme disconnect -n nqn.2000-02.com.mikrotik:disk1
 导出磁盘上的 `nvme-tcp-server-allow-host-name` 将其限制为仅允许具有该主机名的客户端访问。客户端通过 `nvme-tcp-host-name` 发送其主机名，默认为 `MikroTik`：
 
 ```routeros
-# On the host:
+# 在主机上：
 /disk/set disk1 nvme-tcp-server-allow-host-name=backup-client
-# On the client:
+# 在客户端上：
 /disk/set nvme-tcp1 nvme-tcp-host-name=backup-client
 ```
 

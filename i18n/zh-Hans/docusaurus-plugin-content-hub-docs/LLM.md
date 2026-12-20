@@ -83,10 +83,10 @@ env:
 ## 本地使用 {#local-use}
 
 ```bash
-# run inside a locale repository (repo_zh_hans / repo_zh_hant); the hub has no
+# 在语言仓库（repo_zh_hans / repo_zh_hant）中运行；hub 没有
 # tools/translate/verify-llm.mjs
 cp .env.local.example .env.local
-# fill in LLM_BASE_URL, LLM_MODEL and LLM_API_KEY
+# 填写 LLM_BASE_URL、LLM_MODEL 和 LLM_API_KEY
 node tools/translate/verify-llm.mjs --dry-run
 node tools/translate/verify-llm.mjs
 ```

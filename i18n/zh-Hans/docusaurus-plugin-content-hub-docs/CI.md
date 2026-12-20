@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T05:23:48.637Z"
+translated_at: "2026-12-20T05:41:10.956Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -202,8 +202,8 @@ npm run verify:deploy                            # deploy gate: slim → four as
 本地验证（构建一次英文站点，然后对照中心的公共资源源站验证本地化构建；工作根目录的共享服务器 `node work/serve-multi-i18n.mjs` 会在端口 3030 上挂载两个 `build/` 目录树，并接受 `PORT` 覆盖）：
 
 ```bash
-# English repository: its build/ is served under /mikrotik_manual_i18n/
-# Localized repository: build against the hub origin, then run the deploy gate
+# 英语仓库：其 build/ 在 /mikrotik_manual_i18n/ 下提供
+# 本地化仓库：针对 hub 源构建，然后运行部署门禁
 ASSET_ORIGIN=https://newwlfz.github.io/mikrotik_manual_i18n \
 SITE_URL=https://newwlfz.github.io BASE_URL=/mikrotik_manual_zh_hans/ \
 SITE_LOCALE=zh-Hans npm run build
@@ -223,14 +223,14 @@ URLs, and writes all the numbers to `work/pages-rehearsal.json` (`work/` is
 ignored by `.gitignore`, so it is not committed).
 
 ```bash
-# full flow: build + slim + gates + packaging + URL spot checks + browser-check
+# 完整流程：构建 + 精简 + 门禁 + 打包 + URL 抽查 + 浏览器检查
 SITE_URL=https://newwlfz.github.io BASE_URL=/mikrotik_manual_i18n/ \
   node tools/build/rehearse-pages.mjs
 
-# reuse the existing build: only re-run tar/gzip, URL spot checks and the browser check
+# 复用现有构建：仅重新运行 tar/gzip、URL 抽查和浏览器检查
 node tools/build/rehearse-pages.mjs --skip-build
 
-# skip the last step when Chrome is unavailable (vendor/browsers)
+# 当 Chrome 不可用时跳过最后一步（vendor/browsers）
 node tools/build/rehearse-pages.mjs --skip-browser
 ```
 

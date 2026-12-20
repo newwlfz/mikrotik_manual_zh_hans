@@ -56,7 +56,7 @@ npm run content:publish:dry
 ```bash
 node <你的 hub checkout 路径>/templates/locale-repo/tools/bootstrap/from-release.mjs \
   --locale zh-Hant --label 繁體中文 --repo newwlfz/mikrotik_manual_zh_hant --slug zh_hant
-# from a template checkout instead:
+# 改用模板检出：
 npm run bootstrap:from-release -- --locale zh-Hant --label 繁體中文 \
   --repo newwlfz/mikrotik_manual_zh_hant --slug zh_hant --dir <你的真实空目录>
 ```
