@@ -9573,6 +9573,13 @@
   },
   {
    "file": "hub-docs/CONTRACT.md",
+   "hash": "dd67437094a02603",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:31:12.048Z",
+   "updated": "2026-12-20T18:31:12.048Z"
+  },
+  {
+   "file": "hub-docs/CONTRACT.md",
    "hash": "fa21c5beb397c73f",
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:32.877Z",
@@ -13567,6 +13574,13 @@
    "rule": "heading-exempt",
    "first_seen": "2026-12-20T15:54:20.022Z",
    "updated": "2026-12-20T15:54:20.022Z"
+  },
+  {
+   "file": "versioned_docs/version-7.25/wireless/abgn/wireless-interface.md",
+   "hash": "11e79ceaef5918d9",
+   "rule": "tm-identity",
+   "first_seen": "2026-12-20T18:30:57.974Z",
+   "updated": "2026-12-20T18:30:57.974Z"
   },
   {
    "file": "versioned_docs/version-7.25/wireless/abgn/wireless-interface.md",

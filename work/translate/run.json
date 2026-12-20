@@ -1,31 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T18:06:38.272Z",
- "finished_at": "2026-12-20T18:22:20.692Z",
+ "started_at": "2026-12-20T18:25:11.294Z",
+ "finished_at": "2026-12-20T18:31:12.312Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 4,
- "translated_blocks": 4,
+ "translated": 1,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 4,
- "tm_reused": 0,
- "pages": 11,
- "block_errors": [
-  {
-   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
-  },
-  {
-   "file": "hub-docs/CONTRACT.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架 + 注册 | `npm run "
-  }
- ],
+ "llm_translated": 0,
+ "tm_reused": 1,
+ "pages": 4,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -145,26 +134,14 @@
   ]
  },
  "pending": {
-  "blocks": 4,
+  "blocks": 1,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 4,
-  "units": 4,
+  "pages": 1,
+  "units": 1,
   "bySection": {
    "docs-7.25": {
-    "blocks": 2,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "hub-docs": {
     "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
@@ -179,41 +156,17 @@
     "title": false,
     "sidebar_label": false,
     "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "CONTRACT.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
    }
   ],
   "pageListTruncated": false
  },
  "pending_comments": 0,
  "intentional_english": {
-  "blocks": 1976,
+  "blocks": 1978,
   "rules": {
    "heading-exempt": 1945,
    "policy-satisfied": 10,
-   "tm-identity": 21
+   "tm-identity": 23
   },
   "files": 711,
   "top_files": {
@@ -221,9 +174,9 @@
    "docs/mobile-networking/bg77-modem-at-commands.md": 14,
    "versioned_docs/version-7.24/wireless/abgn/wireless-interface.md": 14,
    "versioned_docs/version-7.25/mobile-networking/bg77-modem-at-commands.md": 14,
+   "versioned_docs/version-7.25/wireless/abgn/wireless-interface.md": 14,
    "versioned_docs/version-7.24/mobile-networking/bg77-modem-at-commands.md": 13,
    "versioned_docs/version-7.25/wireless/abgn/capsman.md": 13,
-   "versioned_docs/version-7.25/wireless/abgn/wireless-interface.md": 13,
    "versioned_docs/version-7.24/bridging-and-switching.md": 12,
    "docs/hardware/poe-out.md": 11,
    "versioned_docs/version-7.25/bridging-and-switching.md": 11,
@@ -241,9 +194,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 83636,
-  "completion": 77624,
-  "calls": 33
+  "prompt": 29439,
+  "completion": 20277,
+  "calls": 11
  },
  "model": "deepseek-v4.1-flash",
  "error": null

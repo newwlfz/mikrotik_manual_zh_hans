@@ -1,60 +1,41 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T180638Z-4d645f",
- "started_at": "2026-12-20T18:06:38.272Z",
- "started_ms": 1797789998272,
+ "run_id": "20261220T182511Z-d60918",
+ "started_at": "2026-12-20T18:25:11.294Z",
+ "started_ms": 1797791111294,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797791798272,
- "deadline": "2026-12-20T18:36:38.272Z",
+ "deadline_ms": 1797792911294,
+ "deadline": "2026-12-20T18:55:11.294Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T18:21:09.642Z",
- "stopped_ms": 1797790869642,
- "elapsed_ms": 871370,
- "headroom_ms": 928630,
+ "finished_at": "2026-12-20T18:30:02.812Z",
+ "stopped_ms": 1797791402812,
+ "elapsed_ms": 291518,
+ "headroom_ms": 1508482,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
-  "page_index": 11
+  "page_index": 4
  },
  "completed": [
   "docs-7.24/internet-of-things/bluetooth.md",
-  "docs-7.24/developer-guides/scripting.md",
-  "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-  "docs-7.24/wireless/abgn/wireless-interface.md",
-  "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "docs-7.25/developer-guides/scripting.md",
-  "docs-7.25/internet-of-things/bluetooth.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
-  "docs/internet-of-things/bluetooth.md",
-  "docs/developer-guides/scripting.md",
   "hub-docs/CONTRACT.md"
  ],
- "completed_pages": 11,
+ "completed_pages": 4,
  "pending": {
-  "blocks": 10,
+  "blocks": 3,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 10,
-  "units": 10,
+  "pages": 3,
+  "units": 3,
   "bySection": {
-   "docs": {
-    "blocks": 2,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
    "docs-7.25": {
-    "blocks": 3,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
-    "blocks": 4,
+    "blocks": 2,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -68,22 +49,6 @@
   },
   "pageList": [
    {
-    "section": "docs",
-    "path": "developer-guides/scripting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
     "section": "docs-7.25",
     "path": "developer-guides/scripting.md",
     "blocks": 1,
@@ -93,46 +58,6 @@
    },
    {
     "section": "docs-7.25",
-    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "developer-guides/scripting.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
     "blocks": 1,
     "title": false,
@@ -152,26 +77,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1766,
-  "shard_entries": 54242,
-  "merged_entries": 53210
+  "shard_files": 1768,
+  "shard_entries": 54245,
+  "merged_entries": 53212
  },
  "counts": {
-  "translated": 4,
-  "llm_translated": 4,
-  "tm_reused": 0,
+  "translated": 1,
+  "llm_translated": 0,
+  "tm_reused": 1,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T175342Z-508661",
+  "run_id": "20261220T180638Z-4d645f",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T17:53:42.605Z",
-  "finished_at": "2026-12-20T18:03:35.208Z",
+  "started_at": "2026-12-20T18:06:38.272Z",
+  "finished_at": "2026-12-20T18:21:09.642Z",
   "stopped": "done",
   "limit": null,
-  "translated": 25,
-  "tm_merged_entries": 53201
+  "translated": 4,
+  "tm_merged_entries": 53210
  }
 }
