@@ -1,20 +1,30 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T02:22:16.084Z",
- "finished_at": "2026-12-20T02:49:05.167Z",
+ "started_at": "2026-12-20T02:51:30.718Z",
+ "finished_at": "2026-12-20T03:19:21.463Z",
  "stopped": "budget",
  "limit": "budget-minutes",
  "budget_minutes": 25,
  "max_blocks": null,
- "translated": 364,
- "translated_blocks": 107,
- "translated_titles": 22,
+ "translated": 289,
+ "translated_blocks": 60,
+ "translated_titles": 15,
  "translated_sidebar_labels": 2,
  "translated_comments": 0,
- "llm_translated": 107,
- "tm_reused": 257,
- "pages": 29,
+ "llm_translated": 60,
+ "tm_reused": 229,
+ "pages": 24,
  "block_errors": [
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "structure",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
   {
    "file": "docs/cli-reference/compare-versions.md",
    "reason": "model-kept-english-after-retry",
@@ -46,9 +56,9 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4608,
+  "unchanged": 4630,
   "baselined": 0,
-  "created": 207,
+  "created": 185,
   "preserved": 0,
   "stale": 94,
   "rebuilt": 0,
@@ -155,12 +165,12 @@
   ]
  },
  "pending": {
-  "blocks": 941,
-  "titles": 43,
+  "blocks": 848,
+  "titles": 30,
   "labels": 2,
   "descriptions": 2,
-  "pages": 60,
-  "units": 988,
+  "pages": 47,
+  "units": 882,
   "bySection": {
    "docs": {
     "blocks": 3,
@@ -187,8 +197,8 @@
     "descriptions": 0
    },
    "changelog": {
-    "blocks": 350,
-    "titles": 41,
+    "blocks": 257,
+    "titles": 28,
     "sidebar_labels": 0,
     "descriptions": 0
    },
@@ -266,71 +276,7 @@
    },
    {
     "section": "changelog",
-    "path": "changelog-2026-10-06.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-16.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-19.md",
-    "blocks": 1,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-20.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-21.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-22.md",
-    "blocks": 9,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-23.md",
-    "blocks": 4,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-27.md",
-    "blocks": 8,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-28.md",
+    "path": "changelog-2026-10-30.md",
     "blocks": 3,
     "title": true,
     "sidebar_label": false,
@@ -338,48 +284,8 @@
    },
    {
     "section": "changelog",
-    "path": "changelog-2026-10-29.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-10-30.md",
-    "blocks": 14,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-11-02.md",
-    "blocks": 6,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-11-03.md",
-    "blocks": 7,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
-    "path": "changelog-2026-11-04.md",
-    "blocks": 5,
-    "title": true,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "changelog",
     "path": "changelog-2026-11-05.md",
-    "blocks": 22,
+    "blocks": 15,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -387,7 +293,7 @@
    {
     "section": "changelog",
     "path": "changelog-2026-11-06.md",
-    "blocks": 8,
+    "blocks": 1,
     "title": true,
     "sidebar_label": false,
     "description": false
@@ -685,9 +591,9 @@
  },
  "pending_comments": 259,
  "tokens": {
-  "prompt": 193485,
-  "completion": 275348,
-  "calls": 124
+  "prompt": 134700,
+  "completion": 79712,
+  "calls": 77
  },
  "model": "deepseek-v4.1-flash",
  "error": null

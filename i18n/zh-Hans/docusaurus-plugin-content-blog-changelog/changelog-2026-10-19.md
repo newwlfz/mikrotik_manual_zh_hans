@@ -1,5 +1,5 @@
 ---
-title: "Documentation updates - October 19, 2026"
+title: "文档更新 - 2026 年 10 月 19 日"
 date: 2026-10-19T00:00:00.000Z
 slug: /changelog-2026-10-19
 source: https://manual.mikrotik.com/changelog/changelog-2026-10-19
@@ -7,10 +7,11 @@ captured_at: '2026-12-19T08:54:41.256Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T02:22:14.746Z"
+translated_at: "2026-12-20T02:51:29.089Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "文档更新 - 2026 年 10 月 19 日"
 ---
 
 2026 年 10 月 19 日完成的文档变更摘要。
@@ -23,5 +24,5 @@ translation_source: "llm"
 
 ## 硬件 {#hardware}
 
--   **[CCR1016-12G](/hardware/ccr1016-12g/)**, **[CCR2004-16G-2S+](/hardware/ccr2004-16g-2s-plus/)**, **[CCR2216-1G-12XS-2XQ](/hardware/ccr2216-1g-12xs-2xq/)** and 11 other CCR pages: Aligned with the hardware page template: a heading linked to the product page with a short description, the safety warnings as a list, rewritten reset button instructions, and a Quickstart section in place of the older "First use" section where a page still had one.
--   **[Cube 60G ac](/hardware/cube-60g-ac/)**, **[LHG Lite60](/hardware/lhg-lite60/)**, **[wAP 60G series](/hardware/wap-60g-series/)** and 5 other 60 GHz pages: Headings link to the product pages, and formatting fixes for headings run into the previous line, a missing space in the RF exposure warning, and misplaced product images.
+-   **[CCR1016-12G](/hardware/ccr1016-12g/)**、**[CCR2004-16G-2S+](/hardware/ccr2004-16g-2s-plus/)**、**[CCR2216-1G-12XS-2XQ](/hardware/ccr2216-1g-12xs-2xq/)** 以及另外 11 个 CCR 页面：已按硬件页面模板调整：标题链接至产品页面并附简短说明，安全警告以列表形式呈现，重置按钮说明已重写，并在仍有旧版“First use”章节的页面中以 Quickstart 章节替代该章节。
+-   **[Cube 60G ac](/hardware/cube-60g-ac/)**、**[LHG Lite60](/hardware/lhg-lite60/)**、**[wAP 60G series](/hardware/wap-60g-series/)** 以及另外 5 个 60 GHz 页面：标题链接至产品页面，并修复了标题与上一行连在一起、RF 暴露警告中缺少空格以及产品图片位置错误的问题。

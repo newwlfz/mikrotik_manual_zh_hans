@@ -1,5 +1,5 @@
 ---
-title: "Documentation updates - October 6, 2026"
+title: "文档更新 - 2026 年 10 月 6 日"
 date: 2026-10-06T00:00:00.000Z
 slug: /changelog-2026-10-06
 source: https://manual.mikrotik.com/changelog/changelog-2026-10-06
@@ -7,10 +7,11 @@ captured_at: '2026-12-19T08:54:41.256Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T02:22:14.746Z"
+translated_at: "2026-12-20T02:51:29.089Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "文档更新 - 2026 年 10 月 6 日"
 ---
 
 2026 年 10 月 6 日的文档变更摘要。
@@ -57,12 +58,12 @@ translation_source: "llm"
 
 ## 移动网络 {#mobile-networking}
 
--   **[LTE/5G](/docs/mobile-networking/lte-5g/)**: New "Multi APN" section: check `max-apn-count` with `show-capabilities`, create a slave LTE interface with `master=` for each additional APN connection, and the interface's `apn-profiles` parameter is renamed to `apn-profile` (the old name is still accepted for single-APN configuration).
+- **[LTE/5G](/docs/mobile-networking/lte-5g/)**：新增“Multi APN”章节：使用 `show-capabilities` 检查 `max-apn-count`，为每个额外 APN 连接通过 `master=` 创建从属 LTE 接口，并且接口的 `apn-profiles` 参数已重命名为 `apn-profile`（单 APN 配置仍接受旧名称）。
 
 ## Firewall & QoS
 
--   **[Packet Flow](/docs/firewall-and-quality-of-service/packet-flow-in-routeros/)**: The packet flow diagram is updated.
+- **[Packet Flow](/docs/firewall-and-quality-of-service/packet-flow-in-routeros/)**：数据包流程图已更新。
 
-## Hardware
+## 硬件 {#hardware}
 
--   **[CRS310-8G+2S+IN](/hardware/crs310-8g-plus-2s-plus-in/)**: The reset button section lists its three functions. A configuration reset now waits for the PWR LED to flash instead of the USR LED, and Netinstall describes both the Regular Booter (press Reset 1–2 seconds after power-on) and the Backup Booter (hold Reset while powering on until the LED blinks, turns steady, and goes off).
+-   **[CRS310-8G+2S+IN](/hardware/crs310-8g-plus-2s-plus-in/)**： reset 按钮一节列出其三项功能。配置重置现在等待 PWR LED 闪烁，而不再等待 USR LED；Netinstall 同时介绍了 Regular Booter（上电后 1–2 秒按下 Reset）和 Backup Booter（上电时按住 Reset，直到 LED 闪烁、变为常亮后熄灭）。
