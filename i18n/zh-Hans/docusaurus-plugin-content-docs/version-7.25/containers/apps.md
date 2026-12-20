@@ -7,7 +7,7 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/7.25/containers/apps
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T19:50:04.762Z"
+translated_at: "2026-12-20T20:09:53.779Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -48,7 +48,7 @@ App 系统与 Container 软件包具有相同的要求：
 
 | 属性 | 类型 | 默认值 | 说明 |
 | :-- | :-- | :-- | :-- |
-| **auto-update** | *yes* &#124; *no* | *no* | 当有新的 Container 镜像版本可用时，启用或禁用自动更新。 |
+| **auto-update** | *yes* &#124; *no* | *no* | 当有新的 Container 镜像版本可用时进行自动更新：启用或禁用。 |
 | **check-certificate** | *yes* &#124; *no* | *yes* | 在拉取 Container 镜像之前，根据路由器的[证书存储](/docs/authentication-authorization-accounting/certificates)验证注册表证书。 |
 | **container-command-lines** | *string* | *(empty)* | 指定启动 Container 时传递给应用的命令行参数。 |
 | **devices** | *string* | *(empty)* | 指定传递给 Container 应用的其他硬件设备。 |
@@ -357,14 +357,14 @@ YAML 文档定义一个 App：包含 App 元数据的 App 级部分和包含一�
 |---|---|---|
 | `name` | *string* | App 的唯一名称。 |
 | `descr` | *string* | App 的说明。 |
-| `page` | *string* | 项目页面 URL，作为 App 的 `project-page` 属性显示。 |
+| `page` | *string* | 项目页面 URL，显示为 App 的 `project-page` 属性。 |
 | `category` | *string* | 在 App 列表中显示的分类组（例如 network、system、utilities）。 |
 | `default-credentials` | *string* | 采用 `username:password` 格式的登录凭据。仅供参考，可留空。 |
 | `icon` | *string* | 在 WebFig 着陆页显示的图标图像 URL。 |
-| `url-path` | *string* | 附加到 App URL 的路径，例如 `/login` 或 `/web`。 |
+| `url-path` | *string* | 追加到 App URL 的路径，例如 `/login` 或 `/web`。 |
 | `auto-update` | *boolean* | 当为 `true` 时，若有新的 Container 镜像可用，App 将自动更新。 |
-| `supported-archs` | *list of strings* | App 支持的 CPU 架构：`arm`、`arm64`、`arm_v5` 和 `x86`。不符合指定架构的设备不会显示该 App。 |
-| `compatible-boards` | *list of strings* | App 支持的主板名称，例如 `RDS2216`。接受 `*` 通配符。不符合指定主板名称的设备不会显示该 App。 |
+| `supported-archs` |*字符串列表*| App 支持的 CPU 架构：`arm`、`arm64`、`arm_v5` 和 `x86`。架构不匹配的设备不会显示该 App。 |
+| `compatible-boards` |*字符串列表*| App 支持的主板名称，例如 `RDS2216`。接受 `*` 通配符。主板名称不匹配的设备不会显示该 App。 |
 | `services` | *map* | Container 服务定义。至少需要一个服务。 |
 | `volumes` | *map* | 服务使用的命名卷声明。 |
 | `secrets` | *map* | App 的密钥名称，在 `environment` 中通过 `[secret:name]` 引用。 |

@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-20T19:50:04.762Z"
+translated_at: "2026-12-20T20:09:53.779Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -28,7 +28,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 
 **子菜单：** `/interface/wireless`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **adaptive-noise-immunity** (*ap-and-client-mode \| client-mode \| none*; Default: **none**) | 该属性仅对基于 Atheros 芯片组的无线网卡有效。 |
 | **allow-sharedkey** (*yes \| no*; Default: **no**) | 允许 WEP Shared Key 客户端连接。请注意，这些客户端不进行任何身份验证（WEP 共享密钥不与任何内容比对）——它们会立即被接受（如果访问列表允许）。 |
@@ -61,7 +61,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **frequency** (*integer [0..4294967295]*; Default: ) | Channel frequency value in MHz on which AP will operate. Allowed values depend on the selected band, and are restricted by <strong>country</strong> setting and wireless card capabilities. This setting has <strong>no effect</strong> if interface is in any of <strong>station</strong> modes, or in <em>wds-slave</em> mode, or if DFS is active. <br/><em>Note</em>: If using mode "superchannel", any frequency supported by the card will be accepted, but on the RouterOS client, any non-standard frequency must be configured in the <a href="/docs/wireless/abgn/wireless-interface#scan-list">scan-list</a>, otherwise it will not be scanning in non-standard range. In WinBox, scanlist frequencies are in <em>bold</em>, any other frequency means the clients will need scan-list configured. |
 | **frequency-mode** (*manual-txpower \| regulatory-domain \| superchannel*; Default: **regulatory\_domain**) | 提供三种频率模式：<ul><li><em>regulatory-domain</em> - 根据 <strong>country</strong> 的值限制可用信道及每个信道的最大发射功率</li><li><em>manual-txpower</em> - 同上，但不限制最大发射功率。</li><li><em>superchannel</em> - 合规性测试模式。允许使用网卡支持的所有信道。</li></ul>每个频段的可用信道列表可在 <strong>/interface/wireless/info/allowed-channels</strong> 中查看。该模式允许测试默认 scan-list 和/或法规域之外的无线信道。该模式只应在受控环境中使用，或在你所在地区拥有特殊使用许可时使用。 |
 | **frequency-offset** (*integer [-2147483648..2147483647]*; Default: **0**) | 当所使用无线网卡的工作频率与 RouterOS 显示的频率不同（例如网卡使用了变频器）时，可指定偏移量。因此，如果网卡工作在 4000MHz 但 RouterOS 显示 5000MHz，将偏移量设置为 1000MHz，即可正确显示。该值单位为 MHz，可为正数或负数。 |
-| **guard-interval** (*any \| long*; Default: **any**) | 是否允许使用短保护间隔（关于其对吞吐量的影响，请参阅 802.11n MCS 规范）。"any" 将根据数据速率使用短或长保护间隔，"long" 将使用长保护间隔。 |
+| **guard-interval** (*any \| long*; Default: **any**) | 是否允许使用短保护间隔（关于其对吞吐量的影响，请参阅 802.11n MCS 规范）。“any” 将根据数据速率使用短或长保护间隔，“long” 将使用长保护间隔。 |
 | **hide-ssid** (*yes \| no*; Default: **no**) | <ul><li><em>yes</em> - AP 不在 beacon 帧中包含 SSID，也不响应使用广播 SSID 的 probe 请求。</li><li><em>no</em> - AP 在 beacon 帧中包含 SSID，并响应使用广播 SSID 的 probe 请求。</li></ul>该属性仅在 AP 模式下有效。将其设置为 <em>yes</em> 可使某些客户端软件不再将该网络显示在无线网络列表中。更改该设置不会提高无线网络的安全性，因为 AP 发送的其他帧中仍包含 SSID。 |
 | **ht-basic-mcs** (*list of (mcs-0 \| mcs-1 \| mcs-2 \| mcs-3 \| mcs-4 \| mcs-5 \| mcs-6 \| mcs-7 \| mcs-8 \| mcs-9 \| mcs-10 \| mcs-11 \| mcs-12 \| mcs-13 \| mcs-14 \| mcs-15 \| mcs-16 \| mcs-17 \| mcs-18 \| mcs-19 \| mcs-20 \| mcs-21 \| mcs-22 \| mcs-23)*; Default: **mcs-0; mcs-1; mcs-2; mcs-3; mcs-4; mcs-5; mcs-6; mcs-7**) | 每个连接客户端都必须支持的[调制与编码方案](http://en.wikipedia.org/wiki/IEEE_802.11n-2009#Data_rates)。MCS 规范请参阅 802.11n。 |
 | **ht-supported-mcs** (*list of (mcs-0 \| mcs-1 \| mcs-2 \| mcs-3 \| mcs-4 \| mcs-5 \| mcs-6 \| mcs-7 \| mcs-8 \| mcs-9 \| mcs-10 \| mcs-11 \| mcs-12 \| mcs-13 \| mcs-14 \| mcs-15 \| mcs-16 \| mcs-17 \| mcs-18 \| mcs-19 \| mcs-20 \| mcs-21 \| mcs-22 \| mcs-23)*; Default: **mcs-0; mcs-1; mcs-2; mcs-3; mcs-4; mcs-5; mcs-6; mcs-7; mcs-8; mcs-9; mcs-10; mcs-11; mcs-12; mcs-13; mcs-14; mcs-15; mcs-16; mcs-17; mcs-18; mcs-19; mcs-20; mcs-21; mcs-22; mcs-23**) | 该设备通告为支持的[调制与编码方案](http://en.wikipedia.org/wiki/IEEE_802.11n-2009#Data_rates)。MCS 规范请参阅 802.11n。 |

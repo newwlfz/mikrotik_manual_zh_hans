@@ -1,20 +1,71 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T19:50:05.915Z",
- "finished_at": "2026-12-20T19:58:12.880Z",
+ "started_at": "2026-12-20T20:09:55.220Z",
+ "finished_at": "2026-12-20T20:22:56.116Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 0,
- "translated_blocks": 0,
+ "translated": 7,
+ "translated_blocks": 7,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
+ "llm_translated": 7,
  "tm_reused": 0,
  "pages": 14,
- "block_errors": [],
+ "block_errors": [
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/dot1x.md",
+   "reason": "echo",
+   "sample": "| 属性 | 描述 | | :-- | :-- | | **auth-info** (*string*) | 认证信息：<br/><ul><li>dot1x</"
+  },
+  {
+   "file": "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+   "reason": "echo",
+   "sample": "| 菜单 | 参数名称 | 页面链接 | | :-- | :-- | :-- | | `/container` | password | [Container#"
+  },
+  {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| Property | Description | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-"
+  },
+  {
+   "file": "docs-7.25/authentication-authorization-accounting/dot1x.md",
+   "reason": "not_translated",
+   "sample": "| 属性 | 描述 | | :-- | :-- | | **auth-info**（*string*） | 认证信息：<br/><ul><li>dot1x</l"
+  },
+  {
+   "file": "docs-7.25/containers/apps.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 属性 | 类型 | 默认值 | 说明 | | :-- | :-- | :-- | :-- | | **auto-update** | *yes* &#124"
+  },
+  {
+   "file": "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
+   "reason": "echo",
+   "sample": "| 菜单 | 参数名称 | 页面链接 | | :-- | :-- | :-- | | `/container` | password | [Container#"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/wireless-interface.md",
+   "reason": "echo",
+   "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
+  },
+  {
+   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
+   "reason": "echo",
+   "sample": "| | Filter | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting"
+  },
+  {
+   "file": "docs/getting-started/configuration-management.md",
+   "reason": "echo",
+   "sample": "| 菜单 | 默认条目 | | :-- | :-- | | `/interface/wireless/security-profiles` | default "
+  },
+  {
+   "file": "hub-docs/CONTRACT.md",
+   "reason": "echo",
+   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架 + 注册 | `npm run "
+  }
+ ],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -134,33 +185,27 @@
   ]
  },
  "pending": {
-  "blocks": 15,
+  "blocks": 10,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 14,
-  "units": 15,
+  "pages": 10,
+  "units": 10,
   "bySection": {
    "docs": {
-    "blocks": 3,
+    "blocks": 2,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "docs-7.25": {
-    "blocks": 6,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
     "blocks": 4,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
-   "hardware": {
-    "blocks": 1,
+   "docs-7.24": {
+    "blocks": 3,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -190,14 +235,6 @@
     "description": false
    },
    {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/dot1x.md",
     "blocks": 1,
@@ -208,14 +245,6 @@
    {
     "section": "docs-7.25",
     "path": "containers/apps.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -223,7 +252,7 @@
    },
    {
     "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
+    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -255,23 +284,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/woobm-usb.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -322,9 +335,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 64126,
-  "completion": 35997,
-  "calls": 29
+  "prompt": 155872,
+  "completion": 78516,
+  "calls": 79
  },
  "model": "deepseek-v4.1-flash",
  "error": null

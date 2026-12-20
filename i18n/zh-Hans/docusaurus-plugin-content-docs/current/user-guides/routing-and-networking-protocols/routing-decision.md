@@ -7,7 +7,7 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/routing-decision
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T19:50:04.762Z"
+translated_at: "2026-12-20T20:09:53.779Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -141,7 +141,7 @@ Columns: DST-ADDRESS, GATEWAY, ROUTING-TABLE, DISTANCE
 
 |          | IPv4                  | IPv6                                      |
 |:--|:--|:--|
-| L3       | srcIPv4, dstIPv4      | srcIPv6, dstIPv6, flow label, IP proto    |
+| L3       | srcIPv4, dstIPv4      | srcIPv6, dstIPv6, 流标签, IP proto    |
 | L4       | srcIPv4, dstIPv4, srcPort, dstPort, IP proto | srcIPv6, dstIPv6, srcPort, dstPort, IP Proto |
 | L3-Inner | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, flow label, IP proto（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> | <ul><li>srcIPv4, dstIPv4（内部为 IPv4 时）</li><li>srcIPv6, dstIPv6, flow label, IP proto（内部为 IPv6 时）</li><li>如果不存在内部头部，则与 L3 相同。</li></ul> |
 

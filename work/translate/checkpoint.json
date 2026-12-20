@@ -1,69 +1,63 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T195005Z-53d0c3",
- "started_at": "2026-12-20T19:50:05.915Z",
- "started_ms": 1797796205915,
+ "run_id": "20261220T200955Z-72c2b0",
+ "started_at": "2026-12-20T20:09:55.220Z",
+ "started_ms": 1797797395220,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797798005915,
- "deadline": "2026-12-20T20:20:05.915Z",
+ "deadline_ms": 1797799195220,
+ "deadline": "2026-12-20T20:39:55.220Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T19:57:33.273Z",
- "stopped_ms": 1797796653273,
- "elapsed_ms": 447358,
- "headroom_ms": 1352642,
+ "finished_at": "2026-12-20T20:21:59.741Z",
+ "stopped_ms": 1797798119741,
+ "elapsed_ms": 724521,
+ "headroom_ms": 1075479,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
   "page_index": 14
  },
  "completed": [
-  "docs-7.24/authentication-authorization-accounting/dot1x.md",
   "docs-7.24/user-guides/routing-and-networking-protocols/routing-decision.md",
+  "docs-7.24/authentication-authorization-accounting/dot1x.md",
   "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "docs-7.24/wireless/abgn/wireless-interface.md",
-  "docs-7.25/authentication-authorization-accounting/dot1x.md",
   "docs-7.25/user-guides/routing-and-networking-protocols/routing-decision.md",
+  "docs-7.25/authentication-authorization-accounting/dot1x.md",
   "docs-7.25/containers/apps.md",
   "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
+  "docs/user-guides/routing-and-networking-protocols/routing-decision.md",
   "docs/firewall-and-quality-of-service/firewall/raw.md",
   "docs/getting-started/configuration-management.md",
-  "docs/user-guides/routing-and-networking-protocols/routing-decision.md",
   "hardware/accessories/woobm-usb.md",
   "hub-docs/CONTRACT.md"
  ],
  "completed_pages": 14,
  "pending": {
-  "blocks": 15,
+  "blocks": 10,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 14,
-  "units": 15,
+  "pages": 10,
+  "units": 10,
   "bySection": {
    "docs": {
-    "blocks": 3,
+    "blocks": 2,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "docs-7.25": {
-    "blocks": 6,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
     "blocks": 4,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
-   "hardware": {
-    "blocks": 1,
+   "docs-7.24": {
+    "blocks": 3,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -93,14 +87,6 @@
     "description": false
    },
    {
-    "section": "docs",
-    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/dot1x.md",
     "blocks": 1,
@@ -111,14 +97,6 @@
    {
     "section": "docs-7.25",
     "path": "containers/apps.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -126,7 +104,7 @@
    },
    {
     "section": "docs-7.25",
-    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
+    "path": "getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -158,23 +136,7 @@
    },
    {
     "section": "docs-7.24",
-    "path": "user-guides/routing-and-networking-protocols/routing-decision.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
     "path": "wireless/abgn/wireless-interface.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "accessories/woobm-usb.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -193,26 +155,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1772,
-  "shard_entries": 54250,
+  "shard_files": 1776,
+  "shard_entries": 54257,
   "merged_entries": 53214
  },
  "counts": {
-  "translated": 0,
-  "llm_translated": 0,
+  "translated": 7,
+  "llm_translated": 7,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T192603Z-8ee421",
+  "run_id": "20261220T195005Z-53d0c3",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T19:26:03.300Z",
-  "finished_at": "2026-12-20T19:36:20.199Z",
+  "started_at": "2026-12-20T19:50:05.915Z",
+  "finished_at": "2026-12-20T19:57:33.273Z",
   "stopped": "done",
   "limit": null,
-  "translated": 1,
-  "tm_merged_entries": 53213
+  "translated": 0,
+  "tm_merged_entries": 53214
  }
 }

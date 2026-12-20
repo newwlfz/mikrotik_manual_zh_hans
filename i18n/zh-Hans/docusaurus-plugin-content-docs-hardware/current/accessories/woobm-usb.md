@@ -3,7 +3,7 @@ title: "Woobm-USB"
 slug: /woobm-usb
 source: https://manual.mikrotik.com/hardware/woobm-usb
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T19:50:04.762Z"
+translated_at: "2026-12-20T20:09:53.779Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -169,7 +169,7 @@ Web 界面的默认页面为“**Home**”。在主页中，可以连接并配�
 | **产品代码** | Woobm-USB |
 | **频率** | 2.4 GHz |
 | **无线标准** | 802.11b/g/n |
-| **无线模式** | Access point、station、bridge |
+| **无线模式** | 接入点、station、bridge |
 | **接口** | USB 2.0 type-A |
 | **电源** | 主机设备的 USB 端口 |
 | **默认 IP 地址** | 192.168.4.1 |
