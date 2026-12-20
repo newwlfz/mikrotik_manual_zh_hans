@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-20T06:09:38.153Z",
- "finished_at": "2026-12-20T06:26:21.513Z",
+ "started_at": "2026-12-20T06:58:38.247Z",
+ "finished_at": "2026-12-20T07:14:16.377Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -21,14 +21,14 @@
    "sample": "import CliCompare from '@site/src/components/CliCompare';"
   },
   {
-   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
-   "reason": "structure",
-   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
-  },
-  {
    "file": "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
    "reason": "structure",
    "sample": "The key is at most 16 characters long, and `key-id` is from 0 to 254. Both ends "
+  },
+  {
+   "file": "docs/user-guides/routing-and-networking-protocols/vrf.md",
+   "reason": "structure",
+   "sample": "Interface lists match the member port: a rule with `in-interface-list=LAN` match"
   },
   {
    "file": "hardware/iot-products/tg-lr-setup-guide.md",
@@ -36,14 +36,14 @@
    "sample": "export const Anchor = ({id}) => { useBrokenLinks().collectAnchor(id); return ; }"
   },
   {
-   "file": "hub-docs/PIPELINE.md",
-   "reason": "mdx-structure-unfixable",
-   "sample": "**The three additional sections are pipeline outputs too**: `hardware/`, `blog/`"
-  },
-  {
    "file": "hub-docs/CI.md",
    "reason": "structure",
    "sample": "`pages.yml` only runs after a push, but each of its steps can be reproduced exac"
+  },
+  {
+   "file": "hub-docs/PIPELINE.md",
+   "reason": "mdx-structure-unfixable",
+   "sample": "**The three additional sections are pipeline outputs too**: `hardware/`, `blog/`"
   },
   {
    "file": "hub-docs/ARCHITECTURE-MULTISITE.md",
@@ -56,11 +56,6 @@
    "sample": "1. Remove every ignore rule that covers a content root from the language reposit"
   },
   {
-   "file": "hub-docs/HANDOFF.md",
-   "reason": "structure",
-   "sample": "- **Heap**: this machine has 15 GiB RAM / 4 cores / **no swap**. `npm run build`"
-  },
-  {
    "file": "hub-docs/CONTRACT.md",
    "reason": "structure",
    "sample": "1. **Precheck**: `npm run --silent verify:llm -- --quick` (`max_tokens=8`) to su"
@@ -69,6 +64,11 @@
    "file": "hub-docs/CONTRACT.md",
    "reason": "structure",
    "sample": "- `04-real-check-after-fix.txt` / `.json`: `node tools/content/fanout-check.mjs "
+  },
+  {
+   "file": "hub-docs/HANDOFF.md",
+   "reason": "structure",
+   "sample": "- **Heap**: this machine has 15 GiB RAM / 4 cores / **no swap**. `npm run build`"
   }
  ],
  "policy_bilingual": {},
@@ -338,8 +338,8 @@
  },
  "pending_comments": 0,
  "tokens": {
-  "prompt": 86938,
-  "completion": 115943,
+  "prompt": 96674,
+  "completion": 109279,
   "calls": 28
  },
  "model": "deepseek-v4.1-flash",
