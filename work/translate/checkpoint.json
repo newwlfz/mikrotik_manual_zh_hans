@@ -1,35 +1,33 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261220T102911Z-620eac",
- "started_at": "2026-12-20T10:29:11.681Z",
- "started_ms": 1797762551681,
+ "run_id": "20261220T105012Z-911c8d",
+ "started_at": "2026-12-20T10:50:12.495Z",
+ "started_ms": 1797763812495,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797764351681,
- "deadline": "2026-12-20T10:59:11.681Z",
+ "deadline_ms": 1797765612495,
+ "deadline": "2026-12-20T11:20:12.495Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-20T10:47:12.596Z",
- "stopped_ms": 1797763632596,
- "elapsed_ms": 1080915,
- "headroom_ms": 719085,
+ "finished_at": "2026-12-20T11:05:29.621Z",
+ "stopped_ms": 1797764729621,
+ "elapsed_ms": 917126,
+ "headroom_ms": 882874,
  "cursor": {
   "section": "hub-docs",
-  "file_rel": "HANDOFF.md",
-  "page_index": 8
+  "file_rel": "PIPELINE.md",
+  "page_index": 6
  },
  "completed": [
-  "docs-7.24/wireless/abgn/wireless-interface.md",
-  "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "docs/user-guides/routing-and-networking-protocols/unicast/rip.md",
-  "hub-docs/PIPELINE.md",
-  "hub-docs/CONTRACT.md",
-  "hub-docs/CI.md",
+  "docs/user-guides/routing-and-networking-protocols/vrf.md",
   "hub-docs/ARCHITECTURE-MULTISITE.md",
-  "hub-docs/HANDOFF.md"
+  "hub-docs/CI.md",
+  "hub-docs/CONTRACT.md",
+  "hub-docs/PIPELINE.md"
  ],
- "completed_pages": 8,
+ "completed_pages": 6,
  "pending": {
   "blocks": 9,
   "titles": 0,
@@ -138,21 +136,21 @@
   "merged_entries": 52849
  },
  "counts": {
-  "translated": 1,
-  "llm_translated": 1,
+  "translated": 0,
+  "llm_translated": 0,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261220T093944Z-c70f33",
+  "run_id": "20261220T102911Z-620eac",
   "locale": "zh-Hans",
-  "started_at": "2026-12-20T09:39:44.564Z",
-  "finished_at": "2026-12-20T09:51:46.492Z",
+  "started_at": "2026-12-20T10:29:11.681Z",
+  "finished_at": "2026-12-20T10:47:12.596Z",
   "stopped": "done",
   "limit": null,
-  "translated": 0,
-  "tm_merged_entries": 52848
+  "translated": 1,
+  "tm_merged_entries": 52849
  }
 }
