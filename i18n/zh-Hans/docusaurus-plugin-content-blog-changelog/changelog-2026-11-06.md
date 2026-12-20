@@ -1,5 +1,5 @@
 ---
-title: "Documentation updates - November 6, 2026"
+title: "文档更新 - 2026 年 11 月 6 日"
 date: 2026-11-06T00:00:00.000Z
 slug: /changelog-2026-11-06
 source: https://manual.mikrotik.com/changelog/changelog-2026-11-06
@@ -7,10 +7,11 @@ captured_at: '2026-12-19T08:54:41.256Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T02:51:29.089Z"
+translated_at: "2026-12-20T03:22:06.209Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "文档更新 - 2026 年 11 月 6 日"
 ---
 
 2026 年 11 月 6 日文档变更摘要。
@@ -29,4 +30,4 @@ translation_source: "llm"
 
 ## 用户指南 {#user-guides}
 
--   **[BGP route leak prevention](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/)**: Corrected the notification that a peer sends on a role mismatch: Error Code 2 (OPEN Message Error) with Error Subcode 11 (Role Mismatch).
+-   **[BGP route leak prevention](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/route-leak-prevention/)**：修正了对等体在角色不匹配时发送的通知：错误码 2（OPEN 消息错误）和错误子代码 11（角色不匹配）。

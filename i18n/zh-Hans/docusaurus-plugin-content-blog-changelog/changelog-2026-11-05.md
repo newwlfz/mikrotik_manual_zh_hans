@@ -1,5 +1,5 @@
 ---
-title: "Documentation updates - November 5, 2026"
+title: "文档更新 - 2026 年 11 月 5 日"
 date: 2026-11-05T00:00:00.000Z
 slug: /changelog-2026-11-05
 source: https://manual.mikrotik.com/changelog/changelog-2026-11-05
@@ -7,10 +7,11 @@ captured_at: '2026-12-19T08:54:41.256Z'
 tags:
   - label: "Documentation changelog"
     permalink: changelog
-translated_at: "2026-12-20T02:51:29.089Z"
+translated_at: "2026-12-20T03:22:06.209Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
+sidebar_label: "文档更新 - 2026 年 11 月 5 日"
 ---
 
 2026 年 11 月 5 日文档变更摘要。
@@ -33,42 +34,42 @@ translation_source: "llm"
 
 ## 入门 {#getting-started}
 
--   **[First time configuration](/docs/getting-started/first-time-configuration/)**: The port-forward example now limits the rule with `in-interface-list=WAN` and explains what happens without it: local devices connecting to that port on any internet server would be redirected too.
--   **[Upgrade](/docs/getting-started/installation-and-upgrade/upgrade/)**: Added the command-line upgrade steps (`/system/package/update/check-for-updates` and `install`).
--   **[Securing your router](/docs/getting-started/securing-your-router/)**: When the router is the DNS server for the network, keep `allow-remote-requests=yes`; the default firewall drops DNS queries from the internet.
+-   **[首次配置](/docs/getting-started/first-time-configuration/)**：端口转发示例现在通过 `in-interface-list=WAN` 限制规则，并说明不加此限制时会发生什么：本地设备连接到任意互联网服务器上的该端口时也会被重定向。
+-   **[升级](/docs/getting-started/installation-and-upgrade/upgrade/)**：新增命令行升级步骤（`/system/package/update/check-for-updates` 和 `install`）。
+-   **[保护路由器安全](/docs/getting-started/securing-your-router/)**：当路由器是网络的 DNS 服务器时，请保留 `allow-remote-requests=yes`；默认防火墙会丢弃来自互联网的 DNS 查询。
 
-## Hardware
+## 硬件 {#hardware}
 
--   **[RouterBOARD pages](/hardware/rb450gx4/), [RB911 series](/hardware/rb911-series/)**: Added product specification tables to the RouterBOARD documentation, moved the specifications under the Extension slots and ports section, standardized the Reset button sections, linked the product names, bulleted the safety warnings, and removed the leftover Confluence formatting.
--   **Hardware pages**: The RouterOS update instructions now link the Downloads section of each product page.
+-   **[RouterBOARD 页面](/hardware/rb450gx4/)、[RB911 系列](/hardware/rb911-series/)**：在 RouterBOARD 文档中新增了产品规格表，将规格移至“扩展插槽和端口”章节下，统一了 Reset 按钮章节，为产品名称添加了链接，将安全警告改为项目符号列表，并移除了残留的 Confluence 格式。
+-   **硬件页面**：RouterOS 更新说明现已链接到各产品页面的 Downloads 章节。
 
-## Management Tools
+## 管理工具 {#management-tools}
 
--   **[WinBox](/docs/management-tools/winbox/)**: Documented the **Set file password** action, which encrypts the saved passwords in the `.cdb` device list (the most recently used password cannot be encrypted), and the `winbox` service on TCP port 8291, including how to change the port.
--   **[CMR](/docs/management-tools/cmr/)**: Changes that CMR makes on a client are now documented as `cmr:<user>@<address>` in the client log. The **[cmr/vlan](/docs/cli-reference/cmr/vlan/)** rule requires `port-labels`, so a VLAN rule always names the ports it configures instead of applying to every port of a device.
+-   **[WinBox](/docs/management-tools/winbox/)**：记录了 **Set file password** 操作，该操作会加密 `.cdb` 设备列表中已保存的密码（最近使用的密码无法加密），还记录了 TCP 端口 8291 上的 `winbox` 服务，包括如何更改该端口。
+-   **[CMR](/docs/management-tools/cmr/)**：CMR 在客户端上所做的更改现在会在客户端日志中记录为 `cmr:<user>@<address>`。**[cmr/vlan](/docs/cli-reference/cmr/vlan/)** 规则要求 `port-labels`，因此 VLAN 规则始终会指明其配置的端口，而不会应用到设备的所有端口。
 
-## Network Management
+## 网络管理 {#network-management}
 
--   **[DHCP server](/docs/network-management/dhcp/server/)**: New example for giving a device a fixed address with a static lease, without changing anything on the device.
--   **DHCP server**: The server's `address-lists` add the address of each bound lease to firewall address lists; a static lease's own `address-lists` override the server's lists for that lease.
+-   **[DHCP server](/docs/network-management/dhcp/server/)**：新增示例：通过静态租约为设备分配固定地址，无需对设备进行任何更改。
+-   **DHCP server**：服务器的 `address-lists` 会将每个已绑定租约的地址添加到防火墙地址列表中；静态租约自身的 `address-lists` 会覆盖该租约对应的服务器列表。
 
-## System
+## 系统 {#system}
 
--   **[Neighbor discovery](/docs/system-information-and-utilities/neighbor-discovery/)**: LLDP neighbors are in a separate table (`/ip/neighbor/lldp`), now documented on the page, in the CLI reference and for SNMP.
+-   **[邻居发现](/docs/system-information-and-utilities/neighbor-discovery/)**：LLDP 邻居位于单独的表（`/ip/neighbor/lldp`）中，现已记录在页面、CLI 参考和 SNMP 中。
 
-## User Guides
+## 用户指南 {#user-guides}
 
--   **[Policy routing](/docs/user-guides/routing-and-networking-protocols/policy-routing/)**: New example that sends one device through a second WAN, with a routing table, a `check-gateway=ping` route and a routing rule.
+-   **[策略路由](/docs/user-guides/routing-and-networking-protocols/policy-routing/)**: 新增示例：通过第二个 WAN 转发一台设备，使用一个路由表、一条 `check-gateway=ping` 路由和一条路由规则。
 
 ## VPN
 
--   **[EoIP](/docs/virtual-private-networks/eoip/)**: Documented EoIPv6 (`/interface/eoipv6`) as a separate encapsulation (next header 97 with a 2-byte tunnel ID, not GRE), the `tunnel-id` requirement (a mismatch keeps the running flag off; with keepalive off the flag stays up), and the MTU arithmetic: 1458 bytes over IPv4 and 1444 over IPv6 on a 1500-byte path.
+-   **[EoIP](/docs/virtual-private-networks/eoip/)**: 说明了 EoIPv6（`/interface/eoipv6`）作为一种单独的封装（next header 97，带 2 字节隧道 ID，并非 GRE）、`tunnel-id` 要求（不匹配时 running 标志保持关闭；关闭 keepalive 时该标志保持开启），以及 MTU 计算方式：在 1500 字节路径上，IPv4 为 1458 字节，IPv6 为 1444 字节。
 
-## High Availability Solutions
+## 高可用性解决方案 {#high-availability-solutions}
 
--   **[Bonding](/docs/high-availability-solutions/bonding/)**: Added an LACP example (`mode=802.3ad`) and stated that the default mode is `balance-rr`.
--   **[Failover WAN backup](/docs/high-availability-solutions/load-balancing/failover-wan-backup/)**: The host routes and default routes now appear in one configuration block.
+-   **[Bonding](/docs/high-availability-solutions/bonding/)**：新增 LACP 示例（`mode=802.3ad`），并说明默认模式为 `balance-rr`。
+-   **[Failover WAN backup](/docs/high-availability-solutions/load-balancing/failover-wan-backup/)**：主机路由和默认路由现在位于同一个配置块中。
 
 ## Authentication & AAA
 
--   **[User](/docs/authentication-authorization-accounting/user/)**: New example for creating a read-only user: a group with the `read` policy and the policies of the login tools, then a user in that group.
+-   **[User](/docs/authentication-authorization-accounting/user/)**：新增创建只读用户的示例：创建一个具有 `read` 策略和登录工具策略的组，然后在该组中创建用户。
