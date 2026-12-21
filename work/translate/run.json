@@ -1,26 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T05:33:47.098Z",
- "finished_at": "2026-12-21T05:38:57.658Z",
+ "started_at": "2026-12-21T05:41:17.633Z",
+ "finished_at": "2026-12-21T05:44:03.494Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 2,
- "translated_blocks": 2,
+ "translated": 0,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 2,
+ "llm_translated": 0,
  "tm_reused": 0,
- "pages": 3,
- "block_errors": [
-  {
-   "file": "hub-docs/CONTRACT.md",
-   "reason": "echo",
-   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架搭建 + 注册 | 运行 `npm"
-  }
- ],
+ "pages": 1,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -200,9 +194,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 59899,
-  "completion": 27534,
-  "calls": 32
+  "prompt": 0,
+  "completion": 0,
+  "calls": 0
  },
  "model": "deepseek-v4.1-flash",
  "error": null
