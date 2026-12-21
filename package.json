@@ -108,7 +108,8 @@
     "translate:sidebar-catalog": "node tools/translate/sync-sidebar-catalog.mjs",
     "translate:titles": "node tools/translate/normalize-titles.mjs --apply",
     "translate:anchors": "node tools/translate/normalize-anchors.mjs",
-    "translate:table-headers": "node tools/translate/normalize-table-headers.mjs"
+    "translate:table-headers": "node tools/translate/normalize-table-headers.mjs",
+    "translate:mdx-escapes": "node tools/translate/normalize-mdx-escapes.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
