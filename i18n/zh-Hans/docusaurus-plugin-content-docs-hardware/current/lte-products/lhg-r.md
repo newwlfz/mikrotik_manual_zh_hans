@@ -2,11 +2,7 @@
 title: "LHG R"
 slug: /lhg-r
 source: https://manual.mikrotik.com/hardware/lhg-r
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 ## [LHG R](https://mikrotik.com/product/rblhgr) (RBLHGR)
@@ -120,7 +116,7 @@ LHG R 未预装调制解调器，可自行选择解决方案。
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 当绿色 LED 开始闪烁时松开按钮，将 RouterOS 配置重置为默认值。
 - 当 LED 变为绿色常亮时松开按钮，清除所有配置并恢复默认设置。

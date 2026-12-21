@@ -2,11 +2,7 @@
 title: "CRS112-8G-4S-IN"
 slug: /crs112-8g-4s-in
 source: https://manual.mikrotik.com/hardware/crs112-8g-4s-in
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 ![CRS112-8G-4S-IN](/img/4a31c677eec08155.webp)

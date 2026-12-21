@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T08:03:47.292Z",
- "finished_at": "2026-12-21T08:07:11.379Z",
+ "started_at": "2026-12-21T08:22:18.121Z",
+ "finished_at": "2026-12-21T08:25:12.982Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -25,17 +25,17 @@
   "skipped": false,
   "reason": "cjk-regression",
   "scanned": 4909,
-  "unchanged": 4679,
+  "unchanged": 4273,
   "baselined": 0,
   "created": 136,
   "preserved": 0,
-  "stale": 94,
-  "rebuilt": 0,
-  "blocked": 94,
+  "stale": 500,
+  "rebuilt": 402,
+  "blocked": 98,
   "dirty": true,
-  "tmHits": 0,
-  "reusedOverlay": 0,
-  "pendingBlocks": 0,
+  "tmHits": 12714,
+  "reusedOverlay": 10,
+  "pendingBlocks": 1260,
   "blocked_pages": [
    "docs/cli-reference/app/network.md",
    "docs/cli-reference/app/remove.md",
@@ -130,7 +130,11 @@
    "docs/cli-reference/ip/cloud/advanced.md",
    "docs/cli-reference/ip/cloud/back-to-home-file/settings.md",
    "docs/cli-reference/ip/cloud/back-to-home-file.md",
-   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md"
+   "docs/cli-reference/ip/cloud/back-to-home-user/show-client-config.md",
+   "hardware/accessories/ftc21-ups.md",
+   "hardware/indoor-wireless/hap-ac-2.md",
+   "hardware/indoor-wireless/hap-ac-lite.md",
+   "hardware/iot-products/tg-lr-setup-guide.md"
   ]
  },
  "pending": {

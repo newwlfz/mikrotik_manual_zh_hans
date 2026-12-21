@@ -2,10 +2,7 @@
 title: "RB2011iL-IN"
 slug: /rb2011il-in
 source: https://manual.mikrotik.com/hardware/rb2011il-in
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 本指南可下载为 <a href="/assets/files/rb2011il-in-50e89ef096a0c917d7fff3a94e44078c.pdf" target="_blank" rel="noopener">PDF 文件</a>。

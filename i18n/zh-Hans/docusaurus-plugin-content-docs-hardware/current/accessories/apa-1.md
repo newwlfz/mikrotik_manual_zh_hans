@@ -2,11 +2,7 @@
 title: "APA-1"
 slug: /apa-1
 source: https://manual.mikrotik.com/hardware/apa-1
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 本指南可下载为 <a href="/assets/files/apa-1-46b4045123399ec6545e14f1fd6ce9a0.pdf" target="_blank" rel="noopener">PDF 文件</a>。

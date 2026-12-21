@@ -2,11 +2,7 @@
 title: "wAP LTE kit (2024)"
 slug: /wap-lte-kit-2024
 source: https://manual.mikrotik.com/hardware/wap-lte-kit-2024
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 ![wAP LTE kit (2024)](/img/24902baaeda47684.jpg)
@@ -123,7 +119,7 @@ translation_source: "llm"
 
 ![Bottom lid sliding off the device, arrow shows the removal direction](/img/0430222d528f3356.webp)
 
-- 重新组装。
+- 重组。
 
 ## 供电 {#powering}
 
@@ -152,7 +148,7 @@ translation_source: "llm"
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动时按住此按钮，直到 LED 开始闪烁，松开按钮即可重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可启用 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。

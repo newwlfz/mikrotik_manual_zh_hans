@@ -2,12 +2,8 @@
 title: "SXTsq 嵌入式 LTE4 全球版"
 slug: /sxtsq-embedded-lte4-global
 source: https://manual.mikrotik.com/hardware/sxtsq-embedded-lte4-global
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-21T07:33:13.116Z'
 sidebar_label: "SXTsq 嵌入式 LTE4 全球版"
-translation_source: "llm"
 ---
 
 ![SXTsq Embedded LTE4 Global](/img/8cf0beb24d86b5a7.jpg)
@@ -143,7 +139,7 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（总计 10 秒）。

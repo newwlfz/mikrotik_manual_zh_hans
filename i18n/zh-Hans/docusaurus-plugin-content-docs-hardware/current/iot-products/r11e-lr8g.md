@@ -2,10 +2,7 @@
 title: "R11e-LR8G"
 slug: /r11e-lr8g
 source: https://manual.mikrotik.com/hardware/r11e-lr8g
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 本指南可下载为 <a href="/assets/files/r11e-lr8g-bcf6bf714f70c7ec6186cd954670291d.pdf" target="_blank" rel="noopener">PDF 文件</a>。

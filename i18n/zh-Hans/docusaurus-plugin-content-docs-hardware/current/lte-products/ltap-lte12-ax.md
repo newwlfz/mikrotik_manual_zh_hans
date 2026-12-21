@@ -2,11 +2,7 @@
 title: "LtAP LTE12 ax"
 slug: /ltap-lte12-ax
 source: https://manual.mikrotik.com/hardware/ltap-lte12-ax
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 ![LtAP LTE12 ax black outdoor case, front view](/img/1a1314d7c7747634.webp)
@@ -253,7 +249,7 @@ LtAP LTE12 ax 有一个焊接在板上的调制解调器，miniPCIe 插槽中没
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 1. 在启动期间按住此按钮，直到绿色 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置。
 2. 继续按住 Reset 按钮，直到 LED 变为常亮，然后松开按钮以启用 CAP 模式。设备随后开始搜索 CAPsMAN 服务器。

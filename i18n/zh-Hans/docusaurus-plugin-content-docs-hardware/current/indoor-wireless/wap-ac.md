@@ -2,11 +2,7 @@
 title: "wAP ac"
 slug: /wap-ac
 source: https://manual.mikrotik.com/hardware/wap-ac
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 本指南可下载为 <a href="/assets/files/wap-ac-14ea03c0c0ee0589e4e519c13d3aafff.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -110,7 +106,7 @@ wAP ac 是一款小型双频防风雨无线接入点，可安装在立杆、墙�
 
 ![wAP ac with a red arrow showing the bottom lid sliding off the case](/img/23a475b4789e443e.webp)
 
-请提供需要翻译的英文原文；当前消息中没有包含待翻译的文档内容。
+- 重组。
 
 ## 供电 {#powering}
 
@@ -148,7 +144,7 @@ wAP ac 是一款小型双频防风雨无线接入点，可安装在立杆、墙�
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。

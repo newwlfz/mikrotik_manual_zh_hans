@@ -2,7 +2,10 @@
 title: "ROSE 数据服务器"
 slug: /rose-data-server
 source: https://manual.mikrotik.com/hardware/rose-data-server
-captured_at: '2026-12-20T08:59:41.843Z'
+captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T08:22:16.673Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "ROSE 数据服务器"
 ---
 
@@ -92,7 +95,7 @@ RDS 是专为企业环境设计的高性能一体化存储、100G 网络和 Cont
 
    
 
-[下载托盘贴纸套装（PDF）](/hardware/img/rds-tray-sticker-set.pdf)，用于标记磁盘托盘。
+[下载托盘贴纸套装（PDF）](./img/rds-tray-sticker-set.pdf)，用于标记磁盘托盘。
 
 :::warning
 RDS2216-2XG-4S+4XS-2XQ 支持强制移除，但在实际拔出任何驱动器之前，请先使用 `/disk/eject`。U.2 驱动器托盘支持热插拔。

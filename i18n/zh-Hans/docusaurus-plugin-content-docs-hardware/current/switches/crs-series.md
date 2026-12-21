@@ -2,11 +2,7 @@
 title: "CRS-series"
 slug: /crs-series
 source: https://manual.mikrotik.com/hardware/crs-series
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 ![CRS109-8G-1S-2HnD-IN front panel with two antennas, eight Ethernet ports and one SFP port](/img/7da2e3c29d053a0a.webp) ![Front of a CRS-series switch](/img/ef6feece3b9368b4.webp)
@@ -66,7 +62,7 @@ CSR212-1G-10S-1+IN 除外，该设备仅接受 8-30V 直接输入，不支持 Po
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 • 当绿色 LED 开始闪烁时松开按钮，以将 RouterOS 配置重置为默认值。
 • 当 LED 变为常亮绿色时松开按钮，以清除所有配置并恢复默认值。

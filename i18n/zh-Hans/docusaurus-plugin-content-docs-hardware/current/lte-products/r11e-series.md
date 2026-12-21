@@ -2,12 +2,8 @@
 title: "R11e 系列"
 slug: /r11e-series
 source: https://manual.mikrotik.com/hardware/r11e-series
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-21T07:33:13.116Z'
 sidebar_label: "R11e 系列"
-translation_source: "llm"
 ---
 
 ![R11e-LTE-US modem, top view](/img/12c9810b3d1b4f4a.webp) ![R11e-LTE-US modem, top and bottom view](/img/87aa80d03beafd23.webp)

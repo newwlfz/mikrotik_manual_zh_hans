@@ -2,12 +2,8 @@
 title: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
 slug: /iaqm-thc2pv-w-and-iaqm-thc2pv-g
 source: https://manual.mikrotik.com/hardware/iaqm-thc2pv-w-and-iaqm-thc2pv-g
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-21T07:33:13.116Z'
 sidebar_label: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
-translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/iaqm-thc2pv-w-and-iaqm-thc2pv-g-927674a7391e482b2eba3c445347e3bd.pdf" target="_blank" rel="noopener">PDF 文件</a>。

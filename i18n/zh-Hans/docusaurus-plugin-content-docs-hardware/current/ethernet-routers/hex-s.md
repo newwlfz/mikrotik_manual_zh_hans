@@ -2,10 +2,7 @@
 title: "hEX S"
 slug: /hex-s
 source: https://manual.mikrotik.com/hardware/hex-s
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 本指南可下载为 <a href="/assets/files/hex-s-dba12f5dc574053224161edaf266f7f9.pdf" target="_blank" rel="noopener">PDF 文件</a>。

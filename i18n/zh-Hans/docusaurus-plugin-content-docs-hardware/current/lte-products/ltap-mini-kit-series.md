@@ -2,11 +2,7 @@
 title: "LtAP mini kit-series"
 slug: /ltap-mini-kit-series
 source: https://manual.mikrotik.com/hardware/ltap-mini-kit-series
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 :::info[本文涵盖]

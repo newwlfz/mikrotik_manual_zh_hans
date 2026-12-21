@@ -2,11 +2,7 @@
 title: "LAMP 5G R16"
 slug: /lamp-5g-r16
 source: https://manual.mikrotik.com/hardware/lamp-5g-r16
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 ![LAMP 5G R16 outdoor unit on a pole mounting bracket](/img/861b3d16ec018683.webp)
@@ -117,7 +113,7 @@ RouterOS 提供了本文档所述内容之外的广泛配置选项。建议访�
 
 ## Reset 按钮 {#reset-button}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 开始闪烁，松开按钮即可重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备将开始查找 CAPsMAN 服务器（共 10 秒）。

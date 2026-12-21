@@ -2,11 +2,7 @@
 title: "wAP kit-series"
 slug: /wap-kit-series
 source: https://manual.mikrotik.com/hardware/wap-kit-series
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 :::info[本文涵盖]
@@ -161,7 +157,7 @@ DC 插孔（外径 5.5 mm、内径 2 mm，母头，插针正极）支持 9-30 V 
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动期间按住此按钮，直到 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式。设备随后将查找 CAPsMAN 服务器（共 10 秒）。

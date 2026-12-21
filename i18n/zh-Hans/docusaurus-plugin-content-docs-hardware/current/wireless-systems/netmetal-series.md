@@ -2,12 +2,8 @@
 title: "NetMetal 系列"
 slug: /netmetal-series
 source: https://manual.mikrotik.com/hardware/netmetal-series
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-21T07:33:13.116Z'
 sidebar_label: "NetMetal 系列"
-translation_source: "llm"
 ---
 
 ![NetMetal-series](/img/3904c50029506789.jpg)
@@ -77,7 +73,7 @@ NetMetal 专为户外使用设计，可安装在立杆或 DIN 导轨上。
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-`reset` 按钮有三种功能：
+reset 按钮有三种功能：
 
 - 启动时按住此按钮，直到 LED 灯开始闪烁，松开按钮以重置 RouterOS 配置（共 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开按钮以开启 CAPs 模式，用于从 CAPsMAN 服务器管理该设备（共 10 秒）。

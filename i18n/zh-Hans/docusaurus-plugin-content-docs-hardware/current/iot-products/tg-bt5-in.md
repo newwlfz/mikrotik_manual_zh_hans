@@ -2,11 +2,7 @@
 title: "TG-BT5-IN"
 slug: /tg-bt5-in
 source: https://manual.mikrotik.com/hardware/tg-bt5-in
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T15:53:59.930Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 本指南可下载为 <a href="/assets/files/tg-bt5-in-c808773bd63bcc571c9cefe268e5bc79.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -196,7 +192,7 @@ Mikrotīkls SIA 特此声明，无线电设备型号 TG-BT5-IN 符合指令 2014
 
 ### Bluetooth
 
-| （英文）工作频率 / 最大输出功率（德文）工作频率 / 最大输出功率（法文）工作频率 / 最大输出功率（意文）工作频率 / 最大输出功率（西文）工作频率 / 最大输出功率（俄文）工作频率 / 最大输出功率 | Bluetooth | 2400-2483.5 MHz / 3.5 dBm |
+| (EN) 工作频率 / 最大输出功率 (DE) 工作频率 / 最大输出功率 (FR) 工作频率 / 最大输出功率 (IT) 工作频率 / 最大输出功率 (ES) 工作频率 / 最大输出功率 (RU) 工作频率 / 最大输出功率 | Bluetooth | 2400-2483.5 MHz / 3.5 dBm |
 | --- | --- | --- |
 
 **Bluetooth 认证合格产品

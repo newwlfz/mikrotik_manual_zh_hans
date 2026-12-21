@@ -2,11 +2,7 @@
 title: "FTC21"
 slug: /ftc21
 source: https://manual.mikrotik.com/hardware/ftc21
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-21T04:52:41.242Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ftc21-dc1c278aa668074cb0e4860f0b811b57.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -91,7 +87,7 @@ translation_source: "llm"
 
 ![Device lid sliding off with arrows showing the direction](/img/16159d1c69366aa4.webp)
 
-重新组装。
+- 重组。
 
 ![Reassembled device with arrows showing the lid position](/img/aa8ae0a3e8783c19.webp)
 

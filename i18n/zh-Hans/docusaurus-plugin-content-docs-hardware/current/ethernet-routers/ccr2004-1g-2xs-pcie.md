@@ -2,10 +2,7 @@
 title: "CCR2004-1G-2XS-PCIe"
 slug: /ccr2004-1g-2xs-pcie
 source: https://manual.mikrotik.com/hardware/ccr2004-1g-2xs-pcie
-captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T09:26:00.403Z"
-translation_provider: "opencode-go"
-translation_model: "deepseek-v4.1-flash"
+captured_at: '2026-12-21T07:33:13.116Z'
 ---
 
 本指南可下载为 <a href="/assets/files/ccr2004-1g-2xs-pcie-a17f56c03d56c6d54f791c4f10dc0f0a.pdf" target="_blank" rel="noopener">PDF 文件</a>。
