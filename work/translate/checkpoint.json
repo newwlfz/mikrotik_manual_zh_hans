@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261221T055702Z-27cb0f",
- "started_at": "2026-12-21T05:57:02.102Z",
- "started_ms": 1797832622102,
+ "run_id": "20261221T061325Z-73a2ce",
+ "started_at": "2026-12-21T06:13:25.229Z",
+ "started_ms": 1797833605229,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797834422102,
- "deadline": "2026-12-21T06:27:02.102Z",
+ "deadline_ms": 1797835405229,
+ "deadline": "2026-12-21T06:43:25.229Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-21T05:59:22.957Z",
- "stopped_ms": 1797832762957,
- "elapsed_ms": 140855,
- "headroom_ms": 1659145,
+ "finished_at": "2026-12-21T06:15:49.884Z",
+ "stopped_ms": 1797833749884,
+ "elapsed_ms": 144655,
+ "headroom_ms": 1655345,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
@@ -24,51 +24,35 @@
  ],
  "completed_pages": 1,
  "pending": {
-  "blocks": 1,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 1,
-  "units": 1,
-  "bySection": {
-   "hub-docs": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "hub-docs",
-    "path": "CONTRACT.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1796,
-  "shard_entries": 54359,
-  "merged_entries": 53310
+  "shard_files": 1797,
+  "shard_entries": 54360,
+  "merged_entries": 53311
  },
  "counts": {
-  "translated": 0,
-  "llm_translated": 0,
+  "translated": 1,
+  "llm_translated": 1,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261221T054117Z-06465e",
+  "run_id": "20261221T055702Z-27cb0f",
   "locale": "zh-Hans",
-  "started_at": "2026-12-21T05:41:17.633Z",
-  "finished_at": "2026-12-21T05:43:08.327Z",
+  "started_at": "2026-12-21T05:57:02.102Z",
+  "finished_at": "2026-12-21T05:59:22.957Z",
   "stopped": "done",
   "limit": null,
   "translated": 0,

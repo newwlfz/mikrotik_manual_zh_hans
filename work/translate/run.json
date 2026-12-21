@@ -1,26 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T05:57:02.102Z",
- "finished_at": "2026-12-21T06:00:20.710Z",
+ "started_at": "2026-12-21T06:13:25.229Z",
+ "finished_at": "2026-12-21T06:16:43.973Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 0,
- "translated_blocks": 0,
+ "translated": 1,
+ "translated_blocks": 1,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
+ "llm_translated": 1,
  "tm_reused": 0,
  "pages": 1,
- "block_errors": [
-  {
-   "file": "hub-docs/CONTRACT.md",
-   "reason": "echo",
-   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架搭建 + 注册 | 运行 `npm"
-  }
- ],
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -140,30 +134,14 @@
   ]
  },
  "pending": {
-  "blocks": 1,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 1,
-  "units": 1,
-  "bySection": {
-   "hub-docs": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "hub-docs",
-    "path": "CONTRACT.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "pending_comments": 0,
@@ -200,9 +178,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 11716,
-  "completion": 3157,
-  "calls": 8
+  "prompt": 9597,
+  "completion": 2128,
+  "calls": 7
  },
  "model": "deepseek-v4.1-flash",
  "error": null

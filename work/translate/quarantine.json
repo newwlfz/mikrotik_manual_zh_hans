@@ -1,16 +1,6 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:9",
- "updated_at": "2026-12-21T05:58:53.866Z",
- "entries": {
-  "hub-docs/CONTRACT.md:1389e9f2aabe6d0e": {
-   "file": "hub-docs/CONTRACT.md",
-   "block_hash": "1389e9f2aabe6d0e",
-   "failures": 1,
-   "first_failure_at": "2026-12-21T05:58:53.701Z",
-   "last_failure_at": "2026-12-21T05:58:53.701Z",
-   "reason": "echo",
-   "until": 0
-  }
- }
+ "updated_at": "2026-12-21T06:15:22.103Z",
+ "entries": {}
 }
