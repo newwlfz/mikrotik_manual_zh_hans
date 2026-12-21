@@ -180,7 +180,7 @@ DeviceName、MikroTik、[Eddystone-TLM](https://play.google.com/store/apps/detai
 
 ![Beacon Manager iBeacon settings page with trigger switches, UUID, major and minor](/img/52d8f01aa1ffdb6e.webp)
 
-| Property | Description |
+| 属性 | 描述 |
 | --- | --- |
 | **Advertisement interval** (20ms...24h or disable) | 标签广播广告数据包的间隔时间（毫秒）。当仅配置了 advertisement interval 而未启用任何触发器时 → 广告数据包将按所设置的间隔时间广播（每 **x** 秒一次）。 |
 | **Freefall detect** (on/off) | 当标签检测到自由落体触发时是否发送广告数据包。启用自由落体触发并检测到自由落体状态时 → 发送数据包。 |

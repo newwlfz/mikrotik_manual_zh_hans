@@ -101,7 +101,7 @@ Ab afi=ip contribution=active dst-address=192.0.2.0/24 routing-table=main
 
 数值属性：
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | `dst-len` | 目标前缀长度。 |
 | `bgp-path-len` | BGP AS 路径中的 AS 号数量。对于没有 AS 路径的路由，例如 BGP 输出链中的直连路由，该值为 0。 |

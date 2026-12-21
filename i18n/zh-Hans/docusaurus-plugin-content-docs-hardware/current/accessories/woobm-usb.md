@@ -108,7 +108,7 @@ Web 界面的默认页面为“**Home**”。在主页中，可以连接并配�
 
 ![Woobm-USB web interface WiFi AP settings with SSID, channel, IP and DHCP range fields](/img/07ca22adb2460ee2.webp)
 
-| Property | Description |
+| 属性 | 描述 |
 | --- | --- |
 | **SSID** (*string*; Default: ) | Woobm-USB 接入点的 SSID。 |
 | **Password** (*string*; Default: ) | WPA-PSK 和 WPA2-PSK。 |

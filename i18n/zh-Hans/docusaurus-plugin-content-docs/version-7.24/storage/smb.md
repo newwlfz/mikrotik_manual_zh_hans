@@ -62,7 +62,7 @@ RouterOS 仅支持 SMB2.1、SMB3.0 和 SMB3.1.1。由于存在安全漏洞，不
 
 设置可访问路由器 SMB 共享的用户。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **comment** (*string*; Default: ) | 为用户设置描述 |
 | **disabled** (*yes \| no*; Default: **no**) | 定义该用户是启用还是禁用 |

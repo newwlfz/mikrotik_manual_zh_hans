@@ -674,7 +674,7 @@ Linux 系统上的镜像和对象可以被 `pruned`。
 
 在大多数情况下，对于运行 Web 界面的 Container，只需向 localhost 发送一个简单的 HTTP GET 请求，即可确认应用是否正常响应。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **healthcheck-cmd** (*string*；*默认*：)| 用于健康检查的命令 |
 | **healthcheck-interval** (*time*；*默认*：00:00:30)| 时间间隔，格式为 HH:MM:SS |

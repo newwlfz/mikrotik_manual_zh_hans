@@ -19,7 +19,7 @@ IP/Services 列出了各种 MikroTik RouterOS 服务和 Container 所使用的�
 
 可在 IP/Services 部分配置的默认服务：
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **telnet** | Telnet 服务 |
 | **ftp** | FTP 服务 |

@@ -93,7 +93,7 @@ flowchart LR
   IPH["IP Header"] --> OSPFH["OSPF Header"] --> HDATA
 ```
 
-| Field | Description |
+| Field | 描述 |
 | :-- | :-- |
 | **Network mask** | 发起方路由器接口 IP 地址的 IP 掩码。 |
 | **Hello interval** | Hello 数据包之间的间隔（默认 10s）。 |

@@ -56,7 +56,7 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 
 ## 属性 {#properties}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **restart-interval** (*string*; Default: ) | 指定 Container 发生故障后重新启动的时间间隔。示例：10s |
 | **cmd** (*string*; Default: ) | CMD 的主要作用是为运行的容器提供默认值。这些默认值可以包含可执行文件，也可以省略可执行文件；若省略，则还必须指定 ENTRYPOINT 指令。 |
@@ -97,7 +97,7 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 
 ### 菜单专用命令 {#menu-specific-commands}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **update** | 更新容器镜像。自动从容器仓库拉取并解压，替换原有镜像。 |
 | **kill** | 终止指定的运行中容器。 |
@@ -553,7 +553,7 @@ Linux 系统上的镜像和对象可以被 `pruned`。
 
 在大多数情况下，对于运行 Web 界面的 Container，只需向 localhost 发送一个简单的 HTTP GET 请求，即可确认应用是否正常响应。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **healthcheck-cmd** (*string*；*默认*：)| 用于健康检查的命令 |
 | **healthcheck-interval** (*time*；*默认*：00:00:30)| 时间间隔，格式为 HH:MM:SS |

@@ -7,7 +7,7 @@ tags:
   - 'access-list'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/capsman
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T13:09:23.493Z"
+translated_at: "2026-12-21T15:18:28.961Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -122,7 +122,7 @@ CAPsMAN 上的访问列表是一个有序规则列表，用于允许或拒绝客
 
 配置模板在 `/caps-man/configuration` 菜单中配置：
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **channel** (*list*; Default: ) | 从 Channel 名称（`/caps-man/channels`）中获取的用户自定义列表 |
 | **channel.band** (*2ghz-b \| 2ghz-b/g \| 2ghz-b/g/n \| 2ghz-onlyg \| 2ghz-onlyn \| 5ghz-a \| 5ghz-a/n \| 5ghz-onlyn \| 5ghz-a/n/ac \| 5ghz-only-ac*; Default: ) | 定义所使用的信道集合。 |

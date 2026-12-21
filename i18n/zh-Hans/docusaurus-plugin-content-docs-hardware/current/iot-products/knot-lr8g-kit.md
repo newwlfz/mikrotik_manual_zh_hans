@@ -60,7 +60,7 @@ sidebar_label: "KNOT LR8G 套件"
 
 ## 规格 {#specifications}
 
-| Parameters | Description |
+| Parameters | 描述 |
 | --- | --- |
 | **Product Code** | RB924iR-2nD-BT5&BG770A&R11e-LR8G |
 | **Architecture** | MIPSBE |

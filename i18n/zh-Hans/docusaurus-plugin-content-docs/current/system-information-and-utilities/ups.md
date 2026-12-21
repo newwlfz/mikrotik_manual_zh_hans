@@ -147,7 +147,7 @@ Flags: X - disabled, I - invalid
 
 **命令：**  `/system/ups/monitor <id>`
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **battery-charge** () | UPS 剩余电池容量占满电状态的百分比 |
 | **battery-voltage** () | UPS 当前电池电压。该测量值的典型精度为最大值的 ±5%（取决于 UPS 的标称电池电压） |

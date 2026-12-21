@@ -320,7 +320,7 @@ Columns: INTERFACE, PORT-ID, RX-BYTES, TX-BYTES, RX-PACKETS, TX-PACKETS
 
  该子菜单显示控制器已安装的流量计量表。计量表用于在输出前进行速率监控，并执行动作指令。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **band-count** () |  |
 | **bands** () |  |
@@ -337,7 +337,7 @@ Columns: INTERFACE, PORT-ID, RX-BYTES, TX-BYTES, RX-PACKETS, TX-PACKETS
 
 该菜单列出由 OpenFlow 控制的端口。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **interface** (*name*) | 由 OpenFlow 控制的接口名称 |
 | **port-id** (*integer*) | 用于在流规则中标识该接口的端口 ID |

@@ -84,7 +84,7 @@ Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 
 ## 属性 {#properties-1}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **allowed-addresses** (*IP address range*; Default: **0.0.0.0/0**) | 允许远程访问端口的 IP 地址范围。 |
 | **channel** (*integer [0..4294967295]*; Default: **0**) | 将使用的端口通道。如果端口只有一个通道，则通道号应始终为 **0**。 |
@@ -97,7 +97,7 @@ Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 
 ## 只读属性 {#read-only-properties-1}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **active** (*yes \| no*) | 远程访问是否已启用并准备好接受连接。 |
 | **busy** (*yes \| no*) | 端口当前是否繁忙。 |

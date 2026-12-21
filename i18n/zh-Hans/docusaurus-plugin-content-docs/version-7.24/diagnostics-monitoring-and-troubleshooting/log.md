@@ -142,7 +142,7 @@ Topics
 
 #### 与 Facility 无关的主题列表 {#list-of-facility-independent-topics}
 
-| Topic | Description |
+| Topic | 描述 |
 | :-- | :-- |
 | **critical** | 标记为 critical 的日志条目；每次登录时，这些日志条目都会打印到控制台。 |
 | **debug** | 调试日志条目 |

@@ -1,15 +1,42 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:12",
- "updated_at": "2026-12-21T14:51:55.738Z",
+ "updated_at": "2026-12-21T15:21:59.356Z",
  "entries": {
   "docs/cli-reference/iot/mqtt/brokers.md:00c8b3047a25bf36": {
    "file": "docs/cli-reference/iot/mqtt/brokers.md",
    "block_hash": "00c8b3047a25bf36",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-21T14:51:55.672Z",
-   "last_failure_at": "2026-12-21T14:51:55.672Z",
+   "last_failure_at": "2026-12-21T15:21:37.458Z",
    "reason": "model-kept-english-after-retry",
+   "until": 0
+  },
+  "docs-7.24/wireless/abgn/capsman.md:3dac7872486c64ac": {
+   "file": "docs-7.24/wireless/abgn/capsman.md",
+   "block_hash": "3dac7872486c64ac",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T15:20:09.950Z",
+   "last_failure_at": "2026-12-21T15:20:09.950Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs-7.25/wireless/abgn/capsman.md:3dac7872486c64ac": {
+   "file": "docs-7.25/wireless/abgn/capsman.md",
+   "block_hash": "3dac7872486c64ac",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T15:21:21.576Z",
+   "last_failure_at": "2026-12-21T15:21:21.576Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs/internet-of-things/bluetooth.md:17a4cd3e74d5e8b6": {
+   "file": "docs/internet-of-things/bluetooth.md",
+   "block_hash": "17a4cd3e74d5e8b6",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T15:21:59.225Z",
+   "last_failure_at": "2026-12-21T15:21:59.225Z",
+   "reason": "echo",
    "until": 0
   }
  }

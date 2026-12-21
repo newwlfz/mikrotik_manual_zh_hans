@@ -8,7 +8,7 @@ tags:
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T13:09:23.493Z"
+translated_at: "2026-12-21T15:18:28.961Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -114,7 +114,7 @@ Columns: DEVICE, MIN-INTERVAL, MAX-INTERVAL, OWN-ADDRESS-TYPE, CHANNEL-MAP, AD-S
 
 可配置的设置如下所示：
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **ad-structures** (*string*; Default: ) | 选择用于广播数据包的预配置结构。详情请参阅“AD structures”一节。 |
 | **channel-map** (*37 \| 38 \| 39*; Default: 37, 38, 39) | 用于广播的信道。 |

@@ -121,7 +121,7 @@ offset          = (t2 - t1) - mean path delay
 
 仅当链路中的所有时钟运行同一配置文件时，PTP 才能同步，因此请使该配置文件（以及随附的域、传输和延迟模式）与主时钟及 PTP 网络中的其余设备相匹配。
 
-| Profile | `profile=` | Use |
+| 配置文件 | `profile=` | 用途 |
 | :-- | :-- | :-- |
 | Default | `default` | 通用 IEEE 1588 同步，适用于不需要行业配置文件的情况。 |
 | 802.1AS | `802.1as` | 以太网中时间敏感的音频、视频和控制流量（AVB、TSN）。 |
@@ -167,7 +167,7 @@ offset          = (t2 - t1) - mean path delay
 
 每个配置文件的默认报文速率：
 
-| Profile | announce-interval | sync-interval |
+| 配置文件 | announce-interval | sync-interval |
 | :-- | :-- | :-- |
 | default | 1（每 2 秒一次） | 0（每秒一次） |
 | 802.1AS | 0（每秒一次） | -3（每秒 8 次） |

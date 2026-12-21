@@ -781,7 +781,7 @@ L2TP/IPsec 服务器的用户是 PPP 用户，因此 RADIUS 客户端的服务�
 
 Tunnel-Type 的取值（[RFC 2868](https://tools.ietf.org/html/rfc2868)）：
 
-| Value | Description |
+| Value | 描述 |
 | --: | :-- |
 | 1 | 点对点隧道协议（PPTP） |
 | 2 | 第二层转发（L2F） |
@@ -799,7 +799,7 @@ Tunnel-Type 的取值（[RFC 2868](https://tools.ietf.org/html/rfc2868)）：
 
 Tunnel-Medium-Type 的取值：
 
-| Value | Description |
+| Value | 描述 |
 | --: | :-- |
 | 1 | IPv4（IP 版本 4） |
 | 2 | IPv6（IP 版本 6） |

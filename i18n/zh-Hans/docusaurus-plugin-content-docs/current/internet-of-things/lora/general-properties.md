@@ -237,7 +237,7 @@ Columns: NAME, UP-PORT, DOWN-PORT, ADDRESS
 
 也可以添加自定义服务器。如果第一个服务器不修改数据包的 "DevAddress" 部分，并且所有服务器都能解码该数据包，那么可以同时向多个服务器转发数据。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **address** (*domain name or IP address*; Default: ) | 定义 LoRaWAN 网络服务器地址。 |
 | **name** (*string*; Default: ) | 定义服务器名称。 |

@@ -320,7 +320,7 @@ MSTP 以称为“区域”的组为单位工作。每个区域都会有一个区
 由于 MSTP 要求在网桥接口上启用 VLAN 过滤，因此请确保已在 `/interface/bridge/vlan` 中允许所有必需的 VLAN ID，否则流量将不会被转发，看起来像是 MSTP 配置错误，但实际上是 VLAN 过滤配置错误。
 :::
 
-### 选举过程 {#election-process-1}
+### 选举过程 {#mstp-election-process}
 
 MSTP 中的选举过程可分为两部分：区域内和区域间。为使 MSTP 正常工作，始终需要一个区域根桥（regional root），即区域内部的根网桥，以及一个 CIST 根桥，即区域之间的根网桥。区域根桥是区域内部的根网桥，需要借助区域根桥来为区域内的 VLAN 组正确设置负载均衡。CIST 根桥用于配置哪些端口为替代/备份端口（非活动），哪些端口为根端口（活动）。
 
@@ -349,7 +349,7 @@ MSTP 中的选举过程可分为两部分：区域内和区域间。为使 MSTP 
 MSTP 检查并选举根桥/端口时所依据的参数顺序与 (R)STP 相同，详情请参阅 (R)STP 选举过程一节。
 :::
 
-### MST 实例 {#mst-instance}
+### MST 实例 {#mst-instances}
 
 **子菜单：** `/interface/bridge/msti`
 
@@ -376,7 +376,7 @@ MSTP 检查并选举根桥/端口时所依据的参数顺序与 (R)STP 相同，
 | **priority**（*integer: 0..240*；默认：**128**） | MST 实例 VLAN 的优先级，用于背向根网桥的 VLAN，以影响路径选择；优先级越低越优先。 |
 | **interface**（*name*；默认：） | 要在其上使用已配置的 MST 实例 VLAN 映射以及已定义的路径开销和优先级的端口名称。 |
 
-### 监控 {#monitoring-1}
+### 监控 {#check-the-mstp-status}
 
 与 (R)STP 类似，也可以监控 MSTP 状态。通过监控网桥接口本身，可以查看当前 CIST 根网桥以及 MSTI0 的当前区域根网桥。还可以查看 MST 实例标识符和 VLAN 映射的计算出的哈希值。当需要确认某些网桥是否处于同一 MSTP 区域时，此信息很有用。以下为监控 MSTP 网桥的示例：
 

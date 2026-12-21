@@ -1,37 +1,52 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261221T144941Z-6826a6",
- "started_at": "2026-12-21T14:49:41.001Z",
- "started_ms": 1797864581001,
+ "run_id": "20261221T151830Z-653d23",
+ "started_at": "2026-12-21T15:18:30.461Z",
+ "started_ms": 1797866310461,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797866381001,
- "deadline": "2026-12-21T15:19:41.001Z",
+ "deadline_ms": 1797868110461,
+ "deadline": "2026-12-21T15:48:30.461Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-21T14:52:47.191Z",
- "stopped_ms": 1797864767191,
- "elapsed_ms": 186190,
- "headroom_ms": 1613810,
+ "finished_at": "2026-12-21T15:22:27.188Z",
+ "stopped_ms": 1797866547188,
+ "elapsed_ms": 236727,
+ "headroom_ms": 1563273,
  "cursor": {
   "section": "docs",
-  "file_rel": "cli-reference/iot/mqtt/brokers.md",
-  "page_index": 1
+  "file_rel": "internet-of-things/bluetooth.md",
+  "page_index": 4
  },
  "completed": [
-  "docs/cli-reference/iot/mqtt/brokers.md"
+  "docs-7.24/wireless/abgn/capsman.md",
+  "docs-7.25/wireless/abgn/capsman.md",
+  "docs/cli-reference/iot/mqtt/brokers.md",
+  "docs/internet-of-things/bluetooth.md"
  ],
- "completed_pages": 1,
+ "completed_pages": 4,
  "pending": {
-  "blocks": 1,
+  "blocks": 4,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 1,
-  "units": 1,
+  "pages": 4,
+  "units": 4,
   "bySection": {
    "docs": {
+    "blocks": 2,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.25": {
+    "blocks": 1,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.24": {
     "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
@@ -42,6 +57,30 @@
    {
     "section": "docs",
     "path": "cli-reference/iot/mqtt/brokers.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "internet-of-things/bluetooth.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "wireless/abgn/capsman.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "wireless/abgn/capsman.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -65,13 +104,13 @@
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261221T144350Z-1ff43d",
+  "run_id": "20261221T144941Z-6826a6",
   "locale": "zh-Hans",
-  "started_at": "2026-12-21T14:43:50.118Z",
-  "finished_at": "2026-12-21T14:46:11.752Z",
+  "started_at": "2026-12-21T14:49:41.001Z",
+  "finished_at": "2026-12-21T14:52:47.191Z",
   "stopped": "done",
   "limit": null,
-  "translated": 4,
+  "translated": 0,
   "tm_merged_entries": 55419
  }
 }

@@ -690,7 +690,7 @@ RX 和 TX 链路可以使用不同的频段。例如，在 2ghz-g 频段发送�
 
 所有属性均为只读。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **802.1x-port-enabled** (*yes \| no*) | 是否允许与对端交换数据（即按需判断 802.1x 认证是否已完成） |
 | **ack-timeout** (*integer*) | 当前 ack-timeout 值 |
@@ -1187,7 +1187,7 @@ VLAN 被分配给无线接口，因此来自无线的所有数据都会打上该
 
 可以配置 RADIUS 认证服务器，在用户认证到网络时将其或用户组分配给特定 VLAN。要使用此选项，需要使用 [RADIUS 属性](/docs/authentication-authorization-accounting/radius)。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **vlan-mode** (*no-tag \| use-service-tag \| use-tag*; Default: **no-tag**) | 提供三种 VLAN 模式：<ul><li><em>no-tag</em> - AP 不使用 VLAN 标记</li><li><em>use-service-tag</em> - VLAN ID 使用 802.1ad 标记类型</li><li><em>use-tag</em> - VLAN ID 使用 802.1q 标记类型</li></ul> |
 | **vlan-id** (*integer [1..4095]*; Default: **1**) | VLAN 标识号 |

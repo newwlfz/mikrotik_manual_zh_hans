@@ -84,7 +84,7 @@ sidebar_label: "Netinstall 软件包"
 
 可用操作：GUI 和 CLI 中均为 `Add`。
 
-| Parameter | Description |
+| Parameter | 描述 |
 | :-- | :-- |
 | **arch** | 必填参数。指定要下载的所需文件的 CPU 架构。 |
 | **packages** | 允许添加额外软件包列表，并将其下载到 `NetinstallCache/` 目录。 |
