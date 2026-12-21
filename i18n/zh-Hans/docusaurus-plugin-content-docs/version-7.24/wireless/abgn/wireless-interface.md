@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T03:32:37.476Z"
+translated_at: "2026-12-21T04:02:56.696Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -43,7 +43,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **band** (*2ghz-b \| 2ghz-b/g \| 2ghz-b/g/n \| 2ghz-onlyg \| 2ghz-onlyn \| 5ghz-a \| 5ghz-a/n \| 5ghz-onlyn \| 5ghz-a/n/ac \| 5ghz-onlyac \| 5ghz-n/ac*; Default: ) | 定义所使用的数据速率、信道频率和信道宽度的集合。 |
 | **basic-rates-a/g** (*12Mbps \| 18Mbps \| 24Mbps \| 36Mbps \| 48Mbps \| 54Mbps \| 6Mbps \| 9Mbps*; Default: **6Mbps**) | 与 **basic-rates-b** 属性类似，但用于 5ghz、5ghz-10mhz、5ghz-5mhz、5ghz-turbo、2.4ghz-b/g、2.4ghz-onlyg、2ghz-10mhz、2ghz-5mhz 和 2.4ghz-g-turbo 频段。 |
 | **basic-rates-b**（*11Mbps \| 1Mbps \| 2Mbps \| 5.5Mbps*；默认：**1Mbps**） | 基本速率列表，用于 2.4ghz-b、2.4ghz-b/g 和 2.4ghz-onlyg 频段。只有当客户端支持 AP 通告的所有基本速率时，客户端才会连接到 AP。只有当另一台 AP 的所有基本速率都得到支持时，AP 才会建立 WDS 链路。<br/>该属性仅在 AP 模式下生效，且需配置 <strong>rate-set</strong> 的值。 |
-| **bridge-mode** (*disabled \| enabled*; Default: **enabled**) | 允许使用 station-bridge 模式。[Wireless Station Modes](/docs/wireless/user-guides/wireless-station-modes) |
+| **bridge-mode** (*disabled \| enabled*; Default: **enabled**) | 允许使用 station-bridge 模式。[无线站点模式](/docs/wireless/user-guides/wireless-station-modes) |
 | **burst-time** (*integer \| disabled*; Default: **disabled**) | 以微秒为单位的时间，用于在不停止的情况下发送数据。请注意，在 burst-time 微秒期间，该网络中的其他无线网卡将无法发送数据。该设置仅适用于基于 AR5000、AR5001X 和 AR5001X+ 芯片组的网卡。 |
 | **channel-width** (*20/40/80/160mhz-Ceeeeeee \| 20/40/80/160mhz-XXXXXXXX \| 20/40/80/160mhz-eCeeeeee \| 20/40/80/160mhz-eeCeeeee \| 20/40/80/160mhz-eeeCeeee \| 20/40/80/160mhz-eeeeCeee \| 20/40/80/160mhz-eeeeeCee \| 20/40/80/160mhz-eeeeeeCe \| 20/40/80/160mhz-eeeeeeeC \| 20/40/80mhz-Ceee \| 20/40/80mhz-eCee \| 20/40/80mhz-eeCe \| 20/40/80mhz-eeeC \| 20/40/80mhz-XXXX \| 20/40mhz-Ce \| 20/40mhz-eC \| 20/40mhz-XX \| 40mhz-turbo \| 20mhz \| 10mhz \| 5mhz*; Default: **20mhz**) | 扩展信道（如 Ce、eC 等）用于添加额外的 20MHz 扩展信道，并指定其位于控制（主）信道的下方还是上方。扩展信道使 802.11n 设备可使用总计最多 40MHz（802.11ac 最多 160MHz）的频谱，从而提高最大吞吐量。带 XX 和 XXXX 扩展的信道宽度会根据每个频率上同时运行的设备数量，自动扫描较不拥挤的控制信道频率，并自动选择“C”——控制信道频率。 |
 | **comment** (*string*; Default: ) | 接口的简短描述 |
@@ -98,13 +98,13 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **rate-selection** (*advanced \| legacy*; Default: **advanced**) | 默认值为 **advanced**；**legacy** 模式效率较低，仅为向后兼容而保留。 |
 | **rate-set** (*configured \| default*; Default: **default**) | 有两个选项可用：<ul><li><em>default</em> - 使用默认的基本速率集和支持速率集。<strong>basic-rates</strong> 和 <strong>supported-rates</strong> 参数的值无效。</li><li><em>configured</em> - 使用 <strong>basic-rates</strong>、<strong>supported-rates</strong>、<strong>basic-mcs</strong>、<strong>mcs</strong> 的值。<a href="/docs/wireless/abgn/wireless-interface#basic-and-mcs-rate-table">基本速率与 MCS 速率表</a>。</li></ul> |
 | **rx-chains** (*list of integer [0..3]*; Default: **0**) | 用于接收的天线。在当前 MikroTik 路由器中，必须同时启用 RX 和 TX 链，该链才会被启用。 |
-| scan-list <br/> (<em>以逗号分隔的频率和频率范围列表 &#124; default。该类型还支持 range:step 选项</em>; Default: <strong>default</strong>) | <em>default</em> 值为所选频段中网卡支持且被 <strong>country</strong> 和 <strong>frequency-mode</strong> 设置允许的所有信道（该列表可在 <a href="/docs/wireless/abgn/wireless-interface#info">info</a> 中查看）。在 <em>5ghz</em> 频段中，默认 scan list 的信道以 20MHz 为步长；在 <em>5ghz-turbo</em> 频段中以 40MHz 为步长；其他所有频段以 5MHz 为步长。如果手动指定 <strong>scan-list</strong>，则采用所有匹配的信道。（示例：<strong>scan-list</strong>=<em>default,5200-5245,2412-2427</em> - 将使用当前频段的 scan list 默认值，并向其中添加 5200-5245 或 2412-2427 范围内的受支持频率。）在 WinBox 或 Webfig 中，请将每个频率或频率范围作为单独的 scan-list 条目输入；那里不支持逗号分隔的列表。<br/>scan-list 还支持步长，可手动指定扫描步长。示例：<strong>scan-list</strong>=<em>5500-5600:20</em> 将生成如下 scan-list 值 <em>5500,5520,5540,5560,5580,5600</em> |
+| scan-list <br/> (<em>以逗号分隔的频率和频率范围列表 &#124; default。该类型还支持 range:step 选项</em>; Default: <strong>default</strong>) | <em>default</em> 值为所选频段中网卡支持且被 <strong>country</strong> 和 <strong>frequency-mode</strong> 设置允许的所有信道（该列表可在 <a href="/docs/wireless/abgn/wireless-interface#info">info</a> 中查看）。在 <em>5ghz</em> 频段中，默认 scan-list 的信道以 20MHz 为步长；在 <em>5ghz-turbo</em> 频段中以 40MHz 为步长；其他所有频段以 5MHz 为步长。如果手动指定 <strong>scan-list</strong>，则采用所有匹配的信道。（示例：<strong>scan-list</strong>=<em>default,5200-5245,2412-2427</em> - 将使用当前频段的 scan list 默认值，并向其中添加 5200-5245 或 2412-2427 范围内的受支持频率。）在 WinBox 或 Webfig 中，请将每个频率或频率范围作为单独的 scan-list 条目输入；那里不支持逗号分隔的列表。<br/>scan-list 还支持步长，可手动指定扫描步长。示例：<strong>scan-list</strong>=<em>5500-5600:20</em> 将生成如下 scan-list 值 <em>5500,5520,5540,5560,5580,5600</em> |
 | **security-profile** (*string*; Default: **default**) | [安全配置文件](/docs/wireless/abgn/wireless-interface#security-profiles)中的配置文件名称 |
 | **secondary-channel** (*integer*; Default: **""**) | 指定辅助信道，用于启用 80+80MHz 传输。要禁用 80+80MHz 功能，请将 secondary-channel 设置为 "" 或通过 CLI/GUI 取消该值。 |
 | **ssid** (*string (0..32 chars)*; Default: **value of [/system/identity](/docs/system-information-and-utilities/identity)**) | SSID（服务集标识符）是用于标识无线网络的名称。 |
 | **skip-dfs-channels** (*string \| 10min-cac \| all \| disabled*; Default: **disabled**) | 这些值用于跳过所有 DFS 信道，或专门跳过 5600-5650MHz 范围内检测可能需要长达 10min 的 DFS CAC 信道。 |
 | **station-bridge-clone-mac** (*MAC*; Default: ) | 该属性仅在 <em>station-pseudobridge-clone</em> 模式下有效。连接到 AP 时使用该 MAC 地址。如果该值为 <em>00:00:00:00:00:00</em>，station 最初将使用无线接口的 MAC 地址。<br/>一旦需要发送带有另一设备 MAC 地址的数据包，station 将使用该地址重新连接到 AP。 |
-| **station-roaming** (*disabled \| enabled*; Default: **disabled**) | Station Roaming 功能仅适用于 802.11 无线协议，且仅适用于 station 模式。[Station Roaming](/docs/wireless/abgn/wireless-interface#station-roaming) |
+| **station-roaming** (*disabled \| enabled*; Default: **disabled**) | 站点漫游功能仅适用于 802.11 无线协议，且仅适用于 station 模式。[站点漫游](/docs/wireless/abgn/wireless-interface#station-roaming) |
 | **supported-rates-a/g** (*list of rates [12Mbps \| 18Mbps \| 24Mbps \| 36Mbps \| 48Mbps \| 54Mbps \| 6Mbps \| 9Mbps]*; Default: **6Mbps; 9Mbps; 12Mbps; 18Mbps; 24Mbps; 36Mbps; 48Mbps; 54Mbps**) | 支持的速率列表，用于除 *2ghz-b* 之外的所有频段。 |
 | **supported-rates-b** (*list of rates [11Mbps \| 1Mbps \| 2Mbps \| 5.5Mbps]*; Default: **1Mbps; 2Mbps; 5.5Mbps; 11Mbps**) | 支持的速率列表，用于 *2ghz-b*、*2ghz-b/g* 和 *2ghz-b/g/n* 频段。两个设备仅使用双方都支持的速率进行通信。该属性仅在 **rate-set** 的值为 *configured* 时生效。 |
 | **tdma-period-size** (*integer [1..10]*; Default: **2**) | 指定 TDMA 周期，单位为毫秒。它可能对较远距离的链路有帮助，可略微提高带宽，但同时也会增加延迟。 |
@@ -121,7 +121,7 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **wds-mode** (*disabled \| dynamic \| dynamic-mesh \| static \| static-mesh*; Default: **disabled**) | 控制如何与其他设备（AP 和处于 <em>station-wds</em> 模式的客户端）建立 WDS 链路。<ul><li><em>disabled</em> 不允许 WDS 链路。</li><li><em>static</em> 仅允许在 WDS 中手动配置的 WDS 链路</li><li><em>dynamic</em> 还允许与未在 WDS 中配置的设备建立 WDS 链路，并动态创建所需条目。此类动态 WDS 条目在与另一 AP 的连接丢失后会自动移除。</li></ul> -mesh 模式使用不同（更好）的方法在 AP 之间建立链路，与处于非 mesh 模式的 AP 不兼容。该方法可避免仅由两个 AP 之一创建的单向 WDS 链路，此类链路无法传递任何数据。当 AP 或 station 与另一 AP 建立 WDS 连接时，它会使用 connect-list 检查该连接是否被允许。如果处于 station-wds 模式的 station 正与 AP 建立连接，则 AP 使用 access-list 检查该连接是否被允许。如果模式为 station-wds，则该属性不起作用。 |
 | **wireless-protocol** (*802.11 \| any \| nstreme \| nv2 \| nv2-nstreme \| nv2-nstreme-802.11 \| unspecified*; Default: **any**) | 指定无线接口上使用的协议；<ul><li><em>unspecified</em> - 先前 RouterOS 版本（v3.x、v4.x）使用的协议模式。Nstreme 由旧的 enable-nstreme 设置启用，无法配置 Nv2。</li><li><em>any</em> ：在 AP 上 - 常规 802.11 接入点或 Nstreme 接入点；在 station 上 - 在没有特定顺序的情况下选择接入点，可由 connect-list 规则更改。</li><li><em>nstreme</em> - 启用 Nstreme 协议（与旧的 enable-nstreme 设置相同）。</li><li><em>nv2</em> - 启用 Nv2 协议。</li><li><em>nv2 nstreme</em> ：在 AP 上 - 使用第一个 wireless-protocol 设置，始终为 Nv2；在 station 上 - 先搜索 Nv2 接入点，再搜索 Nstreme 接入点。</li><li><em>nv2 nstreme 802.11</em> - 在 AP 上 - 使用第一个 wireless-protocol 设置，始终为 Nv2；在 station 上 - 先搜索 Nv2 接入点，然后搜索 Nstreme 接入点，再搜索常规 802.11 接入点。</li></ul>⚠️ <strong>警告：</strong>Nv2 不支持 Virtual AP |
 | **wmm-support** (*disabled \| enabled \| required*; Default: **disabled**) | 指定是否启用 [WMM](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)。仅适用于频段 B 和 G。其他频段无论该设置如何都会启用。 |
-| **wps-mode** (*disabled \| push-button \| push-button-virtual-only*; Default: **depending on the device model**) | [WPS Server](/docs/wireless/abgn/wireless-interface#wps-server) |
+| **wps-mode** (*disabled \| push-button \| push-button-virtual-only*; Default: **depending on the device model**) | [WPS 服务器](/docs/wireless/abgn/wireless-interface#wps-server) |
 
 ### 重置物理接口 MAC 地址 {#reset-physical-interface-mac-address}
 

@@ -1,29 +1,34 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T03:32:39.293Z",
- "finished_at": "2026-12-21T03:38:10.753Z",
+ "started_at": "2026-12-21T04:02:58.116Z",
+ "finished_at": "2026-12-21T04:10:35.404Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 0,
- "translated_blocks": 0,
+ "translated": 1,
+ "translated_blocks": 1,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
+ "llm_translated": 1,
  "tm_reused": 0,
  "pages": 8,
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
    "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
    "reason": "echo",
    "sample": "| | 过滤 | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting、out"
+  },
+  {
+   "file": "docs/getting-started/configuration-management.md",
+   "reason": "echo",
+   "sample": "| 菜单 | 默认条目 | | :-- | :-- | | `/interface/wireless/security-profiles` | default "
   }
  ],
  "policy_bilingual": {},
@@ -279,9 +284,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 34023,
-  "completion": 23269,
-  "calls": 11
+  "prompt": 52749,
+  "completion": 53205,
+  "calls": 18
  },
  "model": "deepseek-v4.1-flash",
  "error": null
