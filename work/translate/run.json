@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T05:41:17.633Z",
- "finished_at": "2026-12-21T05:44:03.494Z",
+ "started_at": "2026-12-21T05:57:02.102Z",
+ "finished_at": "2026-12-21T06:00:20.710Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -14,7 +14,13 @@
  "llm_translated": 0,
  "tm_reused": 0,
  "pages": 1,
- "block_errors": [],
+ "block_errors": [
+  {
+   "file": "hub-docs/CONTRACT.md",
+   "reason": "echo",
+   "sample": "| # | 步骤 | 命令 / 操作 | 验证命令 | | --- | --- | --- | --- | | 1 | 脚手架搭建 + 注册 | 运行 `npm"
+  }
+ ],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -194,9 +200,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 0,
-  "completion": 0,
-  "calls": 0
+  "prompt": 11716,
+  "completion": 3157,
+  "calls": 8
  },
  "model": "deepseek-v4.1-flash",
  "error": null
