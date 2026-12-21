@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:11",
- "updated_at": "2026-12-21T13:13:22.312Z",
+ "updated_at": "2026-12-21T13:36:51.196Z",
  "entries": {
   "docs-7.24/cli-reference/iot/mqtt/brokers.md:6f87a1e53be2409c": {
    "file": "docs-7.24/cli-reference/iot/mqtt/brokers.md",
@@ -42,11 +42,11 @@
   "docs-7.24/bridging-and-switching/quality-of-service.md:27a0446952462b6f": {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
    "block_hash": "27a0446952462b6f",
-   "failures": 3,
+   "failures": 4,
    "first_failure_at": "2026-12-21T12:51:59.341Z",
-   "last_failure_at": "2026-12-21T13:11:10.124Z",
+   "last_failure_at": "2026-12-21T13:36:50.859Z",
    "reason": "model-kept-english-after-retry",
-   "until": 1797880270124
+   "until": 1797881810859
   },
   "docs-7.24/bridging-and-switching.md:67554ee7e56a52f4": {
    "file": "docs-7.24/bridging-and-switching.md",
@@ -195,10 +195,10 @@
   "docs-7.24/bridging-and-switching/quality-of-service.md:2b4b5049837719d3": {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
    "block_hash": "2b4b5049837719d3",
-   "failures": 2,
-   "first_failure_at": "2026-12-21T13:00:33.427Z",
-   "last_failure_at": "2026-12-21T13:11:08.257Z",
-   "reason": "not_translated",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T13:36:48.755Z",
+   "last_failure_at": "2026-12-21T13:36:48.755Z",
+   "reason": "table-rows-untranslated:1",
    "until": 0
   }
  }

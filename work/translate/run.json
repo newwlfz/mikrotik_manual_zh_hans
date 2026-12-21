@@ -1,147 +1,37 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T13:09:25.828Z",
- "finished_at": "2026-12-21T13:15:19.652Z",
+ "started_at": "2026-12-21T13:35:09.080Z",
+ "finished_at": "2026-12-21T13:39:18.752Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 0,
- "translated_blocks": 0,
+ "translated": 1,
+ "translated_blocks": 1,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
+ "llm_translated": 1,
  "tm_reused": 0,
  "pages": 17,
  "block_errors": [
   {
-   "file": "docs-7.24/internet-of-things/lora/user-guides.md",
-   "reason": "echo",
-   "sample": "## [The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack"
-  },
-  {
-   "file": "docs-7.24/cli-reference/iot/mqtt/brokers.md",
-   "reason": "structure",
-   "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\"></ArgTableRow>"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
-   "reason": "not_translated",
+   "reason": "table-rows-untranslated:1",
    "sample": "| Dante 优先级 | 用途 | DSCP 标记 | DSCP 数值 | | :-- | :-- | :-- | --: | | 高 | 时间关键型 PTP"
-  },
-  {
-   "file": "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-   "reason": "not_translated",
-   "sample": "| 制造商数据 | Hex（十六进制） | 说明 | | --- | --- | --- | | 02010615ff4f090100cea6000000000"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "not_translated",
-   "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN 过滤"
   },
   {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
    "reason": "model-kept-english-after-retry",
    "sample": "#### `VLAN Map`"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "not_translated",
-   "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✓ | | DHCP Snooping¹ | ✓ |"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "not_translated",
-   "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✗ | | VLAN 过滤"
-  },
-  {
-   "file": "docs-7.24/wireless/abgn/capsman.md",
-   "reason": "echo",
-   "sample": "| Property | Description | | :-- | :-- | | **channel** (*list*; Default: ) | 从 C"
-  },
-  {
-   "file": "docs-7.25/internet-of-things/lora/user-guides.md",
-   "reason": "echo",
-   "sample": "## [The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack"
-  },
-  {
-   "file": "docs-7.25/cli-reference/iot/mqtt/brokers.md",
-   "reason": "structure",
-   "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\"></ArgTableRow>"
-  },
-  {
-   "file": "docs-7.25/bridging-and-switching/quality-of-service.md",
-   "reason": "not_translated",
-   "sample": "| Dante 优先级 | 应用场景 | DSCP 标签 | DSCP 数值 | | :-- | :-- | :-- | --: | | High | 时间关键"
-  },
-  {
-   "file": "docs-7.25/bridging-and-switching.md",
-   "reason": "not_translated",
-   "sample": "| 功能 | HW Offload（硬件卸载） | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN 过滤"
-  },
-  {
-   "file": "docs-7.25/bridging-and-switching.md",
-   "reason": "not_translated",
-   "sample": "| 特性 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✗ | | MSTP | ✗ | | VLAN 过滤"
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/capsman.md",
-   "reason": "structure",
-   "sample": "| Property | Description | | :-- | :-- | | **channel** (*list*; Default: ) | 从 C"
-  },
-  {
-   "file": "docs/cli-reference/iot/mqtt/brokers.md",
-   "reason": "structure",
-   "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\">The broker entry has a last will"
-  },
-  {
-   "file": "docs/hardware/routerboard.md",
-   "reason": "not_translated",
-   "sample": "- RBcAP-2nD (cAP) - RBcAPGi-5acD2nD (cAP ac) - RBwsAP5Hac2nD (wsAP ac lite) - RB"
-  },
-  {
-   "file": "docs/internet-of-things/lora/user-guides.md",
-   "reason": "echo",
-   "sample": "## [The Things Stack](./user-guides/the-things-stack.md)"
-  },
-  {
-   "file": "docs/bridging-and-switching/quality-of-service.md",
-   "reason": "echo",
-   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | High | 时间关键型 P"
-  },
-  {
-   "file": "docs/internet-of-things/bluetooth.md",
-   "reason": "echo",
-   "sample": "| Property | Description | | :-- | :-- | | **ad-structures** (*string*; Default:"
-  },
-  {
-   "file": "hardware/switches/netpower-lite-8p.md",
-   "reason": "echo",
-   "sample": "| 待机 | 2 · **容量 (Ah)** 小时，并保持启用状态，直至被阻止或重置 | 用于 UPS 应用场景的铅酸电池，很少循环使用，且必须始终保持满电。其"
   }
  ],
  "policy_bilingual": {},
  "heading_untranslated": [
   {
-   "file": "docs-7.24/internet-of-things/lora/user-guides.md",
-   "heading": "[The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack)",
-   "reason": "echo"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
    "heading": "`VLAN Map`",
    "reason": "model-kept-english-after-retry"
-  },
-  {
-   "file": "docs-7.25/internet-of-things/lora/user-guides.md",
-   "heading": "[The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack)",
-   "reason": "echo"
-  },
-  {
-   "file": "docs/internet-of-things/lora/user-guides.md",
-   "heading": "[The Things Stack](./user-guides/the-things-stack.md)",
-   "reason": "echo"
   }
  ],
  "image_alignment_warning": 0,
@@ -525,9 +415,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 83720,
-  "completion": 33286,
-  "calls": 51
+  "prompt": 5039,
+  "completion": 838,
+  "calls": 4
  },
  "model": "deepseek-v4.1-flash",
  "error": null
