@@ -9,7 +9,7 @@ tags:
   - 'settings'
 source: https://manual.mikrotik.com/docs/hardware/routerboard
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:19:30.957Z"
+translated_at: "2026-12-21T12:50:55.976Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

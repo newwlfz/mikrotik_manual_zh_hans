@@ -8,7 +8,7 @@ tags:
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T12:19:30.957Z"
+translated_at: "2026-12-21T12:50:55.976Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

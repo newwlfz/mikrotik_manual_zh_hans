@@ -7,7 +7,7 @@ tags:
   - 'access-list'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/capsman
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T12:19:30.957Z"
+translated_at: "2026-12-21T12:50:55.976Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
