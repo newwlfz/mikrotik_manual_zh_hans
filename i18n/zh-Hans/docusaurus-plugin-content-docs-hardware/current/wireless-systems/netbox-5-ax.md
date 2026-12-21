@@ -3,7 +3,7 @@ title: "NetBox 5 ax"
 slug: /netbox-5-ax
 source: https://manual.mikrotik.com/hardware/netbox-5-ax
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T12:10:42.162Z"
+translated_at: "2026-12-21T12:19:30.957Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

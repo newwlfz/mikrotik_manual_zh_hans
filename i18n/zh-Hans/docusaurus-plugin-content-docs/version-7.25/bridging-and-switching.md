@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T12:10:42.162Z"
+translated_at: "2026-12-21T12:19:30.957Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -742,7 +742,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：CRS3xx、CRS4xx、CRS5xx、CRS8xx、CCR2116、CCR2216、RDS2216。请参阅 [Marvell Prestera 交换芯片功能](/docs/bridging-and-switching/marvell-prestera-switch-chip-features)。
 
-| 功能 | HW Offload |
+| 功能 | HW Offload（硬件卸载） |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |

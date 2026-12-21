@@ -5,7 +5,7 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/device-mode
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T12:10:42.162Z"
+translated_at: "2026-12-21T12:19:30.957Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -89,7 +89,7 @@ translation_source: "llm"
 
 共有四种可用于配置的设备模式（mode=advanced 为默认模式），每种模式都有一组在使用时不允许的功能。请注意，没有任何一种模式会启用所有功能。即使已启用“advanced”模式，某些功能仍需启用。ROSE device-mode 与 advanced 模式非常相似，但它是为 RDS 及类似设备而设计的，这类设备具有更广泛的磁盘使用选项，因此出厂即支持 container 安装。有关各选项含义的更多详细信息，请参阅“功能说明”一节。因此，从下表可以看出，“traffic-gen、container、partitions、routerboard”功能始终处于禁用状态，除非管理员用户明确启用。
 
-| **功能 / 属性** | **Home** | **Basic** | **Advanced** | **ROSE** |
+| **功能 / 属性** | **家庭** | **基础** | **高级** | **ROSE** |
 | :-- | :-- | :-- | :-- | :-- |
 | **带宽测试**（/tool/bandwidth-test） | 否 | 否 | 是 | 是 |
 | **Container**（/container） | 否 | 否 | 否 | 是 |

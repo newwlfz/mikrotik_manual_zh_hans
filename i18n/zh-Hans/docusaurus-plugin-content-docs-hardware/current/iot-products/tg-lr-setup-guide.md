@@ -3,7 +3,7 @@ title: "TG-LR82 / TG-LR92 用户手册"
 slug: /tg-lr-setup-guide
 source: https://manual.mikrotik.com/hardware/tg-lr-setup-guide
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-21T12:10:42.162Z"
+translated_at: "2026-12-21T12:19:30.957Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -734,10 +734,10 @@ LoRaWAN 下行链路命令。如果磁传感器仅用于检测外部信号，
 
 **磁开关命令**
 
-| 序号 | PIN 模式 | 命令说明 |
+| 编号 | PIN 模式 | 命令说明 |
 | --- | --- | --- |
 | 2 | 可选 | 激活：启用 [RUN](./hardware/tg-lr-setup-guide/#run) 模式。 |
-| 3-1 | 可选 | 触发 [current-state](./hardware/tg-lr-setup-guide/#current-state) 帧上行链路。 |
+| 3-1 | 可选 | 触发 [current-state](./hardware/tg-lr-setup-guide/#current-state) 帧的上行链路传输。 |
 | 4-1-X | 可选 | 切换设备配置文件，其中 X 为 [配置文件编号](./hardware/tg-lr-setup-guide/#profile-number) + 1 [1..6]。 |
 | 4-2-1 | 可选 | 将主频段设置为 [BAND_1GHz](./hardware/tg-lr-setup-guide/#band-1ghz)。 |
 | 4-2-2 | 可选 | 将主频段设置为 [BAND_2GHz](./hardware/tg-lr-setup-guide/#band-2ghz)。 |

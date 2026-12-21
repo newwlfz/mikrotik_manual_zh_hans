@@ -11,7 +11,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "证书"
 ---
 
@@ -359,7 +359,7 @@ SMIPS 设备具有[精简的内置 CA 信任存储](#smips-built-in-cas)。
 
 以下内置 CA 列表适用于除 SMIPS 之外的所有架构。
 
-| 组织 | 通用名称 | 主体 ID |
+| 组织 | 通用名称 | 主体标识 |
 | :-- | :-- | :-- |
 | Amazon | Amazon Root CA 1 | `8418CC8534ECBC0C94942E08599CC7B2104E0A08` |
 | DigiCert Inc | DigiCert Assured ID Root CA | `45EBA2AFF492CB82312D518BA7A7219DF36DC80F` |

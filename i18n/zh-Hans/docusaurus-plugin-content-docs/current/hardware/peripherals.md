@@ -9,7 +9,7 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/hardware/peripherals
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:10:42.162Z"
+translated_at: "2026-12-21T12:19:30.957Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -38,11 +38,11 @@ RouterOS 支持以下蜂窝调制解调器：
 
 ## 支持的调制解调器 {#supported-modems}
 
-| 型号 | vendor-id | device-id | 已测试的 RouterOS 版本 | 备注 | 格式 |
+| 型号 | 厂商 ID | 设备 ID | 已测试的 RouterOS 版本 | 备注 | 格式 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Alcatel IK40 |  |  | v6.41RC11 | LTE 接口，只能通过调制解调器的配置 WEB 页面进行配置。 | USB |
 | Alcatel IK41 |  |  | v6.48 | 无需配置的 LTE 接口 | USB |
-| Android usb tethering interface |  |  | v6.7 | 部分设置会被忽略。 | USB |
+| Android USB 网络共享接口 |  |  | v6.7 | 部分设置会被忽略。 | USB |
 | AnyData ADU-E630WH |  |  | v6 | （又名“USB Wireless HSDPA/UMTS 2.1GHz GSM/GPRS/EGPRS 900/17000MHz/CDMA 1x EVDO Rev.A”） | USB |
 | Anteniti 3372h-153 |  |  | 7.12 |  | USB |
 | BandRich C501 |  |  | v5.25 和 v6.0 |  | USB |

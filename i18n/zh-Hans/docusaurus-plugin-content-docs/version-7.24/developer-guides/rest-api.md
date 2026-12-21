@@ -6,7 +6,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/rest-api
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T12:10:42.162Z"
+translated_at: "2026-12-21T12:19:30.957Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -58,13 +58,13 @@ REST API 的身份验证使用 [HTTP Basic Auth](http://en.wikipedia.org/wiki/Ba
 
 下表汇总了支持的 HTTP 方法
 
-| HTTP 方法   | CRUD（增删改查）          | ROS    | 说明                                             |
+| HTTP 方法   | CRUD（创建、读取、更新、删除）          | ROS    | 说明                                             |
 |:--|:--|:--|:--|
 | GET         | 读取          | print  | 获取记录。                                     |
 | PATCH       | 更新/修改     | set    | 更新单条记录。                                 |
 | PUT         | 创建          | add    | 创建新记录。                                   |
 | DELETE      | 删除          | remove | 删除单条记录。                                 |
-| POST        |               |        | 用于访问所有控制台命令的通用方法。                 |
+| POST        |               |        | 访问所有控制台命令的通用方法。                 |
 
 ### GET
 

@@ -9,7 +9,7 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:10:42.162Z"
+translated_at: "2026-12-21T12:19:30.957Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "用户管理器"
@@ -334,18 +334,18 @@ NAS 的计数器会累加，因此 `requests` 和 `acks` 各增加 1：
 
 ### User Manager 向 NAS 发送的内容 {#what-user-manager-sends-to-the-nas}
 
-| User Manager 中的更改 | 向 NAS 发送的请求 |
+| 用户管理器中的更改 | 向 NAS 发送的请求 |
 | :-- | :-- |
-| 限制的速度（`rate-limit-rx`、`rate-limit-tx` 以及突发、优先级和最小值） | 携带新 Mikrotik-Rate-Limit 的 CoA |
+| 更改速度限制（`rate-limit-rx`、`rate-limit-tx`，以及突发、优先级和最小值） | 携带新 Mikrotik-Rate-Limit 的 CoA |
 | 在活动配置文件中添加或移除限制 | CoA |
 | `/user-manager/user-profile/activate-user-profile` | CoA |
-| 达到流量或时间限制，且用户还有其他配置文件 | 携带下一个配置文件速度的 CoA |
-| 达到流量或时间限制，且用户没有其他配置文件 | 断开连接 |
+| 达到流量或时间限制，且该用户还有其他配置文件 | 携带下一个配置文件速度的 CoA |
+| 达到流量或时间限制，且该用户没有其他配置文件 | 断开连接 |
 | 用户被禁用或移除 | 断开连接 |
-| 正在使用的用户配置文件被移除，且用户没有其他配置文件 | 断开连接 |
+| 正在使用的用户配置文件被移除，且该用户没有其他配置文件 | 断开连接 |
 | `/user-manager/session/close-session` | 断开连接 |
-| 已设置 `use-profiles=yes`，且已连接用户没有配置文件 | 断开连接 |
-| 用户或组的 `attributes` | 不发送任何请求。NAS 会在下次登录时获取新属性。 |
+| 已设置 `use-profiles=yes`，且已连接的用户没有配置文件 | 断开连接 |
+| 用户或组的 `attributes` | 不发送任何请求。NAS 在下次登录时获取新属性。 |
 
 - 请求包含会话的 User-Name、Acct-Session-Id、Framed-IP-Address 和 Calling-Station-Id。借助这些属性，RouterOS NAS 可以找到 PPP、HotSpot 和 DHCP 会话。
 - NAS 的路由器登录服务不支持这些请求，并以 NAK 应答。收到 CoA-NAK 后，User Manager 会发送断开连接请求，但该请求也会被拒绝，用户仍保持登录状态。
