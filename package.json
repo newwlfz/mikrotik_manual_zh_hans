@@ -104,7 +104,9 @@
     "version:snapshot": "node tools/sync/snapshot-version.mjs",
     "test:dead-asset-refs": "node --test tools/verify/dead-asset-refs.test.mjs",
     "test:remark-root-refs": "node --test tools/build/remark-prefix-root-refs.test.mjs",
-    "verify:dead-asset-refs": "node tools/verify/dead-asset-refs.mjs"
+    "verify:dead-asset-refs": "node tools/verify/dead-asset-refs.mjs",
+    "translate:sidebar-catalog": "node tools/translate/sync-sidebar-catalog.mjs",
+    "translate:titles": "node tools/translate/normalize-titles.mjs --apply"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
