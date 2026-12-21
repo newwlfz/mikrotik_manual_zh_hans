@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:7",
- "updated_at": "2026-12-21T03:18:19.516Z",
+ "updated_at": "2026-12-21T03:36:15.448Z",
  "entries": {
   "docs-7.24/authentication-authorization-accounting/dot1x.md:62889227d412e5b7": {
    "file": "docs-7.24/authentication-authorization-accounting/dot1x.md",
@@ -195,18 +195,18 @@
   "docs-7.24/wireless/abgn/wireless-interface.md:26ba8e971ebfd070": {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
    "block_hash": "26ba8e971ebfd070",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-21T03:17:02.552Z",
-   "last_failure_at": "2026-12-21T03:17:02.552Z",
+   "last_failure_at": "2026-12-21T03:35:40.886Z",
    "reason": "echo",
    "until": 0
   },
   "docs/firewall-and-quality-of-service/firewall/raw.md:27457bfe1cbdd770": {
    "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
    "block_hash": "27457bfe1cbdd770",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-21T03:17:32.419Z",
-   "last_failure_at": "2026-12-21T03:17:32.419Z",
+   "last_failure_at": "2026-12-21T03:36:15.388Z",
    "reason": "echo",
    "until": 0
   }
