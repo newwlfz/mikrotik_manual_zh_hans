@@ -1,41 +1,20 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T15:18:30.461Z",
- "finished_at": "2026-12-21T15:23:14.360Z",
+ "started_at": "2026-12-21T15:36:00.444Z",
+ "finished_at": "2026-12-21T15:39:09.629Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 0,
- "translated_blocks": 0,
+ "translated": 1,
+ "translated_blocks": 1,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
+ "llm_translated": 1,
  "tm_reused": 0,
- "pages": 4,
- "block_errors": [
-  {
-   "file": "docs-7.24/wireless/abgn/capsman.md",
-   "reason": "echo",
-   "sample": "| Property | Description | | :-- | :-- | | **channel** (*list*; Default: ) | 从 C"
-  },
-  {
-   "file": "docs-7.25/wireless/abgn/capsman.md",
-   "reason": "echo",
-   "sample": "| Property | Description | | :-- | :-- | | **channel** (*list*; Default: ) | 从 C"
-  },
-  {
-   "file": "docs/cli-reference/iot/mqtt/brokers.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "<ArgTableRow arg=\"W\" typ=\"遗嘱消息已启用\">The broker entry has a last will (`will-topic"
-  },
-  {
-   "file": "docs/internet-of-things/bluetooth.md",
-   "reason": "echo",
-   "sample": "| Property | Description | | :-- | :-- | | **ad-structures** (*string*; Default:"
-  }
- ],
+ "pages": 1,
+ "block_errors": [],
  "policy_bilingual": {},
  "heading_untranslated": [],
  "image_alignment_warning": 0,
@@ -213,66 +192,14 @@
   ]
  },
  "pending": {
-  "blocks": 4,
+  "blocks": 0,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 4,
-  "units": 4,
-  "bySection": {
-   "docs": {
-    "blocks": 2,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.25": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   }
-  },
-  "pageList": [
-   {
-    "section": "docs",
-    "path": "cli-reference/iot/mqtt/brokers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/capsman.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/abgn/capsman.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   }
-  ],
+  "pages": 0,
+  "units": 0,
+  "bySection": {},
+  "pageList": [],
   "pageListTruncated": false
  },
  "pending_comments": 0,
@@ -309,9 +236,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 32877,
-  "completion": 33372,
-  "calls": 12
+  "prompt": 1141,
+  "completion": 79,
+  "calls": 1
  },
  "model": "deepseek-v4.1-flash",
  "error": null

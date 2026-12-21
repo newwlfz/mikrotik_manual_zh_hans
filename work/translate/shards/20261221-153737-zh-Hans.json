@@ -1,0 +1,1 @@
+{"schema":1,"locale":"zh-Hans","created_at":"2026-12-21T15:37:37.323Z","entries":{"docs\u0000<ArgTableRow arg=\"W\" typ=\"遗嘱消息已启用\">The broker entry has a last will(`will-topic` and `will-message` are set).</ArgTableRow>":"<ArgTableRow arg=\"W\" typ=\"遗嘱消息已启用\">该代理条目设置了遗嘱（已设置 `will-topic` 和 `will-message`）。</ArgTableRow>"}}
