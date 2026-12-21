@@ -3,7 +3,7 @@ title: "RB922UAGS-5HPacD"
 slug: /rb922uags-5hpacd
 source: https://manual.mikrotik.com/hardware/rb922uags-5hpacd
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T12:00:37.413Z"
+translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

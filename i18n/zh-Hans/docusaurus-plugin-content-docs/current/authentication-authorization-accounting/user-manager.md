@@ -9,7 +9,7 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:00:37.413Z"
+translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "用户管理器"

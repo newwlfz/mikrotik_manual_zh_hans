@@ -7,7 +7,7 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/7.24/hardware/peripherals
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T12:00:37.413Z"
+translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -36,12 +36,12 @@ RouterOS v7 支持以下蜂窝调制解调器：
 
 ## 蜂窝调制解调器 {#cellular-modems-1}
 
-| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 |
+| 型号 | vendor-id | device-id | 测试过的 RouterOS 版本 | 备注 | 格式 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Alcatel IK40 |  |  | v6.41RC11 | LTE 接口，调制解调器只能通过其配置网页进行配置。 | USB |
 | Alcatel IK41 |  |  | v6.48 | 免配置 LTE 接口 | USB |
 | Android USB 共享网络接口 |  |  | v6.7 | 部分设置会被忽略。 | USB |
-| AnyData ADU-E630WH |  |  | v6 | （又称 “USB Wireless HSDPA/UMTS 2.1GHz GSM/GPRS/EGPRS 900/17000MHz/CDMA 1x EVDO Rev.A”） | USB |
+| AnyData ADU-E630WH |  |  | v6 | （又称“USB Wireless HSDPA/UMTS 2.1GHz GSM/GPRS/EGPRS 900/17000MHz/CDMA 1x EVDO Rev.A”） | USB |
 | Anteniti 3372h-153 |  |  | 7.12 |  | USB |
 | BandRich C501 |  |  | v5.25 和 v6.0 |  | USB |
 | Cinterion LTE Modem | 0x1e2d | 0x0061 | v7.14 及更高版本 | LTE 接口，部分设置会被忽略。不支持完整的短信功能。 | MiniPCI-e |
@@ -56,13 +56,13 @@ RouterOS v7 支持以下蜂窝调制解调器：
 | Fibocom NL-952-EAU |  |  | v7.1beta5 | MBIM 驱动。版本：19600.7000.00.04.01.05 | M.2 |
 | 基于 Marvell PXA1802 的调制解调器 | 0x1286 | 0x4e31 | v7.2.2 |  | mini-PCIe |
 | Huawei E153 |  |  | v6.31 及更高版本 |  | USB |
-| Huawei E171 |  |  | v6.xx | 可用！ppp 接口，vendorid=0x12d1 deviceid=0x140c | USB |
-| Huawei e3131 |  |  | v6.xx 及更高版本 | ppp 接口 | USB |
+| Huawei E171 |  |  | v6.xx | 可用！PPP 接口，vendorid=0x12d1 deviceid=0x140c | USB |
+| Huawei e3131 |  |  | v6.xx 及更高版本 | PPP 接口 | USB |
 | Huawei E3372h, E5576h, E8372h | 0x12d1 | 0x14db | v6.8 | 适用于 vendor-id="0x12d1" device-id="0x14db" 的调制解调器的免配置 LTE 接口 <br/> 后缀为 -320 和 -608 的型号无法与 RouterOS v6 配合使用，请改用 v7 <br/> 后缀为 -325 的型号仅能在 arm CPU 上工作 | USB |
-| Huawei E3276-150 |  |  | v6.xx | ppp 接口 | USB |
+| Huawei E3276-150 |  |  | v6.xx | PPP 接口 | USB |
 | Huawei E3351 |  |  | v6.24 及更高版本 |  | USB |
-| Huawei E3531 |  |  | v6.24 或 6.40RC25 | 该调制解调器存在不同版本，E3531-6 从 6.40RC25 版本起以 ppp 方式工作，mbim 仅在 RouterOS V7 中受支持 | USB |
-| Huawei e398 |  |  | v6.xx 及更高版本 | ppp 接口 | USB |
+| Huawei E3531 |  |  | v6.24 或 6.40RC25 | 该调制解调器存在不同版本，E3531-6 从 6.40RC25 版本起以 PPP 方式工作，MBIM 仅在 RouterOS V7 中受支持 | USB |
+| Huawei e398 |  |  | v6.xx 及更高版本 | PPP 接口 | USB |
 | Huawei E5377 |  |  | v6.36.1 | MIFI 设备。不支持串口，但可通过 LTE 接口上的 IP 工作 | USB |
 | Huawei E5673s-609 |  |  | v6.xx | LTE 接口 | USB |
 | Huawei K5160 |  |  | v6.37 <br/> v7.0beta6 | v6 和 v7 - 免配置 LTE 接口 <br/> v7 - 默认会尝试以 MBIM 模式使用调制解调器 | USB |
@@ -71,43 +71,43 @@ RouterOS v7 支持以下蜂窝调制解调器：
 | Huawei ME909u-521 |  |  | v6.11 |  | MiniPCI-e |
 | Huawei MU609 |  |  | v6.11 |  | MiniPCI-e |
 | Huawei MU709s-2 |  |  | v6.28 |  | MiniPCI-e |
-| Huawei MS2372h-517 |  |  | v7.12beta3 | ppp/串口接口 | USB |
+| Huawei MS2372h-517 |  |  | v7.12beta3 | PPP/串口接口 | USB |
 | Jaton MT421e |  |  | v6.40RC32 | 带以太网仿真功能的 LTE 接口（无法进行配置），支持 LTE 频段 42/43 | MiniPCI-e |
 | Netgear Unite Explore 815S |  |  | v6.41 | MIFI 设备。不支持串口，但可通过 LTE 接口上的 IP 工作。 | USB |
 | Novatel USB730L |  |  | v6.41RC6 | LTE 接口 | USB |
-| Olivetti Olicard 500 |  |  | v6.41RC11 | ppp 接口 | USB |
-| Quectel EC20/EC21 |  |  | v6.xx | ppp 接口 | MiniPCI-e |
+| Olivetti Olicard 500 |  |  | v6.41RC11 | PPP 接口 | USB |
+| Quectel EC20/EC21 |  |  | v6.xx | PPP 接口 | MiniPCI-e |
 | Quectel BG77 | 0x2c7c | 0x0700 | v6.47 | 串口/PPP 接口，单个 AT/调制解调器通道 | OEM 模块 |
 | Quectel BG95-M3 |  |  | v6.47 | 串口/PPP 接口，单个 AT/调制解调器通道 <br/> 无法在 wAP R ac 主板上工作。 | mini-PCIe |
 | Quectel BG96 |  |  | v6.45 | 串口/PPP 接口，2 个 AT/调制解调器通道 | mini-PCIe |
-| Quectel EC25-EU | 0x2c7c | 0x0125 | v6.42 | ppp/LTE 接口。 <br/> RouterOS v6 CDC-ECM 模式 - LTE 接口收到的是调制解调器内部网络中的地址。 <br/> RouterOS v7 MBIM 模式 - LTE 接口使用 APN 的 IP 地址。 | MiniPCI-e |
+| Quectel EC25-EU | 0x2c7c | 0x0125 | v6.42 | PPP/LTE 接口。 <br/> RouterOS v6 CDC-ECM 模式 - LTE 接口收到的是调制解调器内部网络中的地址。 <br/> RouterOS v7 MBIM 模式 - LTE 接口使用 APN 的 IP 地址。 | MiniPCI-e |
 | Quectel EG25-G | 0x2c7c | 0x0125 | 6.48.3 | RouterOS v6 CDC-ECM 模式 - LTE 接口收到的是调制解调器内部网络中的地址。 <br/> RouterOS v7 MBIM 模式 - LTE 接口使用 APN 的 IP 地址。 <br/> 在某些主板上可能需要禁用 SIM 热插拔检测： <br/><br/><br/><code>&lt;br/&gt;/interface/lte/set [find] modem-init="AT+QSIMDET=0,1"&lt;br/&gt;</code><br/> | MiniPCI-e |
 | Quectel EM12-G | 0x2c7c | 0x0512 | v7.1beta5 | MBIM 驱动 | m.2 |
-| Quectel EP06 |  |  | v6.42 | ppp/LTE 接口 | MiniPCI-e |
+| Quectel EP06 |  |  | v6.42 | PPP/LTE 接口 | MiniPCI-e |
 | Quectel RG255C-GL |  |  | v7.18 | 通过 at-chat 提供基本支持，最低固件版本：RG255CGLABR01A04M4G_A0.004.A0.004 <br/> 调制解调器组合：<code>at+qcfg="usbnet",0</code> | mini-PCIe |
 | Quectel RM500Q-GL | 0x2c7c | 0x0800 | v7.1beta6 | MBIM 驱动 | m.2 |
 | Quectel RM500Q-AE | 0x2c7c | 0x0800 | v7.1beta6 | MBIM 驱动 | m.2 |
 | Quectel RM502Q-AE | 0x2c7c | 0x0800 | v7.1beta5 | MBIM 驱动 | m.2 |
 | Quectel RM510Q-GL | 0x2c7c | 0x0800 | 7.9 | MBIM 驱动 | m.2 |
-| Quectel UC15 |  |  | v6.xx | 可用，ppp 接口 | MiniPCI-e |
-| Quectel UC20 |  |  | v6.xx | 可用，ppp 接口 | MiniPCI-e |
+| Quectel UC15 |  |  | v6.xx | 可用，PPP 接口 | MiniPCI-e |
+| Quectel UC20 |  |  | v6.xx | 可用，PPP 接口 | MiniPCI-e |
 | R11e-4G | 0x2cd2 | 0x0003 | v6.42 | LTE 接口。支持多个 APN 透传。 | MiniPCI-e |
 | R11e-LTE6 | 0x2cd2 | 0x0004 | v6.39.2 | LTE 接口。支持多个 APN 透传。 | MiniPCI-e |
 | R11e-LTE | 0x2cd2 | 0x0001 | v6.39.2 | LTE 接口。支持多个 APN 透传。 | MiniPCI-e |
-| Sierra Netgear AirCard 320U |  |  | 6.41 | 客户使用固件 03.05.23 测试了该调制解调器 | USB |
+| Sierra Netgear AirCard 320U |  |  | 6.41 | 客户已使用固件 03.05.23 测试该调制解调器 | USB |
 | Sierra wireless MC73xx |  |  | v6.xx(ppp) v7.xx (LTE) | 可用！PPP 接口。从 v7.xx 起，在调制解调器切换为向外提供 MBIM 接口后，将支持 LTE 接口。MC7304 已使用固件 SWI9X15C\_05.05.67.00 测试 | MiniPCI-e |
 | Sierra Wireless MC7430 |  |  | v6.xx 及更高版本 | 数据通道 2，信息通道 2，调制解调器初始化：AT+CGATT=0，拨号命令：AT+CGATT=1;D\*99#，还需要隔离 3.0 引脚（PINS:23,25,27,31,33） | MiniPCI-e |
 | Sierra Wireless MC74xx |  |  | v7.1 | 对具有 MBIM 接口/USB 组合的调制解调器提供基本功能支持 | mini-PCIe |
 | Sierra Wireless MC7455 |  |  | v7.3beta37 | MBIM 模式，并扩展支持以下 USB 组合： <br/><ul><li>1009 - diag,modem,mbim</li><li>100D - diag,nmea,modem,mbim</li></ul> | mini-PCIe |
 | Sierra Wireless MC7710/MC7700/MC7750 |  |  | v5.25、v6.0 和 6.40RC43 | 如果调制解调器使用固件 3.5，应升级到 3.5.23.2 固件版本，以便再次在 RouterOS 中正常工作。 | MiniPCI-e |
-| SIMcom SIM5360 |  |  | v6.xx | 可用！使用 PPP 接口，vendor-id="0x05c6" device-id="0x9000" | MiniPCI-e / USB 配转换器 |
+| SIMcom SIM5360 |  |  | v6.28 | 可用！使用 PPP 接口，vendor-id="0x05c6" device-id="0x9000" | MiniPCI-e / USB 配转换器 |
 | SIMcom SIM7100 | 0x1e0e | 0x9001 | v6.xx(ppp) v7.xx (LTE) | 可用！PPP 接口。从 v7.xx 起将支持 LTE 接口。 | MiniPCI-e / USB 配转换器 |
 | SIMCom SIM8202G-M.2 |  |  | v7.11 | 支持 MBIM 驱动：AT+CUSBCFG=usbid,1e0e,901e | m.2 |
 | SXT LTE |  |  | v6 | LTE 接口。旧版 SXT LTE | 内置 |
 | Tele2.ru LTE-D402 |  |  | v6.47 | 免配置 LTE 接口 |  |
 | Telecom NZ T-Stick ZTE MF-181 |  |  | v6.0rc13 | 数据通道=2，信息通道=2，APN internet.telecom.co.nz，PHONE=\*99#。在 CCR1016-12G 上数据与短信均测试通过 | USB |
 | Telit FN980m |  |  | v7.5 | AT#USBCFG=2 | m.2 |
-| Telit LE910 | 0x1bc7 | 0x1201 | v6.xx | ppp 接口 | MiniPCI-e |
+| Telit LE910 | 0x1bc7 | 0x1201 | v6.xx | PPP 接口 | MiniPCI-e |
 | Telit LE910C1 |  |  | v6.46 | 无法从 RouterOS 中配置 | MiniPCI-e |
 | Telit LM940 |  |  | v6.44 | LTE 接口在某些情况下需要隔离 3.0 引脚（PINS:23,25,27,29,31,33） | MiniPCI-e |
 | Telit LM960 |  |  | v6.46 | LTE 接口在某些情况下需要隔离 3.0 引脚（PINS:23,25,27,29,31,33） | MiniPCI-e |
@@ -121,7 +121,7 @@ RouterOS v7 支持以下蜂窝调制解调器：
 | Yota WLTUBA-107 |  |  | v6.0 | 部分设置会被忽略。 | USB |
 | ZTE 821D |  |  | v6.x | 设置信息通道 = 1，数据通道 = 3，拨号命令=ATDT | USB |
 | ZTE AC5730 |  |  | v6.x |  | USB |
-| ZTE ME3630-E |  |  | v6.40RC26 | ppp 和 LTE 接口 | MiniPCI-e |
+| ZTE ME3630-E |  |  | v6.40RC26 | PPP 和 LTE 接口 | MiniPCI-e |
 | ZTE MF110 |  |  | v6.28 及更高版本 | 设置信息通道 = 2，数据通道 = 2，拨号命令=ATM1L3DT | USB |
 | ZTE MF823 |  |  | v6.8 | 部分设置会被忽略。某些设备需要进入 FACTORY 模式才能更改运行状态。 | USB |
 | ZTE MF825A |  |  | v6.xx | 部分设置会被忽略。 | USB |

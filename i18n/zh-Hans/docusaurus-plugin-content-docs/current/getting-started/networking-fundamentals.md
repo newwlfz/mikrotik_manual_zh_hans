@@ -11,7 +11,7 @@ tags:
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals
 captured_at: '2026-12-21T10:04:37.938Z'
 pagination_prev: null
-translated_at: "2026-12-21T12:00:37.413Z"
+translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "网络基础"

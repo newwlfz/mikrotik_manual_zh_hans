@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T12:00:37.413Z"
+translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -868,17 +868,17 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：hAP ax 系列、cAP ax、Chateau ax 系列、hAP be³ Media、CCR2004-1G-12S+2XS。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| 功能 | 硬件卸载（HW Offload） |
+| 特性 | 硬件卸载（HW Offload） |
 | :-- | :--: |
 | STP/RSTP | ✗ |
 | MSTP | ✗ |
-| VLAN Filtering | ✗ |
-| IGMP Snooping | ✗ |
-| DHCP Snooping | ✗ |
-| ARP Inspection | ✗ |
-| IP Source Guard | ✗ |
-| DHCPv6 Snooping | ✗ |
-| RA Guard | ✗ |
+| VLAN 过滤 | ✗ |
+| IGMP 侦听 | ✗ |
+| DHCP 侦听 | ✗ |
+| ARP 检测 | ✗ |
+| IP 源防护 | ✗ |
+| DHCPv6 侦听 | ✗ |
+| RA 防护 | ✗ |
 | Bonding | ✗ |
 | MLAG | ✗ |
 | Horizon | ✗ |

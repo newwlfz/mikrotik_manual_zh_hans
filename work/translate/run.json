@@ -1,19 +1,19 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T12:00:39.736Z",
- "finished_at": "2026-12-21T12:07:53.552Z",
+ "started_at": "2026-12-21T12:10:44.074Z",
+ "finished_at": "2026-12-21T12:17:05.512Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 24,
- "translated_blocks": 20,
+ "translated": 14,
+ "translated_blocks": 14,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 20,
- "tm_reused": 4,
- "pages": 58,
+ "llm_translated": 14,
+ "tm_reused": 0,
+ "pages": 56,
  "block_errors": [
   {
    "file": "docs-7.24/cli-reference/iot/mqtt/brokers.md",
@@ -21,18 +21,18 @@
    "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\"></ArgTableRow>"
   },
   {
+   "file": "docs-7.24/developer-guides/rest-api.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| HTTP 方法 | CRUD | ROS | 说明 | |:--|:--|:--|:--| | GET | 读取 | print | 获取记录。 | | P"
+  },
+  {
    "file": "docs-7.24/getting-started/networking-fundamentals.md",
    "reason": "echo",
    "sample": "| TCP/IP | OSI 模型 | 协议 | |:--|:--|:--| | 应用层 | 应用层 | DNS、DHCP、HTTP、SSH 等 | | | 表"
   },
   {
-   "file": "docs-7.24/developer-guides/rest-api.md",
-   "reason": "not_translated",
-   "sample": "| HTTP 方法 | CRUD | ROS | 说明 | |:--|:--|:--|:--| | GET | 读取 | print | 获取记录。 | | P"
-  },
-  {
    "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
-   "reason": "echo",
+   "reason": "not_translated",
    "sample": "| 交换芯片 | 端口交换 | 端口镜像 | TX 限制¹ | RX 限制¹ | 主机表 | VLAN 表² | 规则表 | | :-- | :--: | :-"
   },
   {
@@ -42,63 +42,48 @@
   },
   {
    "file": "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 制造商数据 | Hex | 说明 | | --- | --- | --- | | 02010615ff4f090100cea6000000000200a01"
+   "reason": "not_translated",
+   "sample": "| 制造商数据 | Hex（十六进制） | 说明 | | --- | --- | --- | | 02010615ff4f090100cea6000000000"
   },
   {
    "file": "docs-7.24/system-information-and-utilities/device-mode.md",
-   "reason": "not_translated",
+   "reason": "echo",
    "sample": "| **功能 / 属性** | **Home** | **Basic** | **Advanced** | **ROSE** | | :-- | :-- | :"
   },
   {
    "file": "docs-7.24/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可选"
-  },
-  {
-   "file": "docs-7.24/virtual-private-networks/ipsec.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| CPU | DES 和 3DES | | | | AES-CBC | | | | AES-CTR | | | | AES-GCM | | | | | :--"
-  },
-  {
-   "file": "docs-7.24/authentication-authorization-accounting/certificates.md",
-   "reason": "not_translated",
-   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | Amazon | Amazon Root CA 1 | `8418CC8"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
-   "reason": "not_translated",
-   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | 高 | 时间关键型 PTP "
+   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可将"
   },
   {
    "file": "docs-7.24/hardware/peripherals.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | :"
   },
   {
-   "file": "docs-7.24/authentication-authorization-accounting/certificates.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | DigiCert Inc | DigiCert Global Root "
+   "file": "docs-7.24/virtual-private-networks/ipsec.md",
+   "reason": "echo",
+   "sample": "| 处理器 | DES 和 3DES | | | | AES-CBC | | | | AES-CTR | | | | AES-GCM | | | | | :--"
   },
   {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
-   "reason": "meta_reply",
-   "sample": "#### `VLAN Map`"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN 过滤¹ | ✓ "
+   "reason": "echo",
+   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | 高 | 时间关键型 PTP "
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
    "reason": "not_translated",
+   "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN 过滤"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "echo",
    "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✓ | | DHCP Snooping¹ | ✓ |"
   },
   {
-   "file": "docs-7.24/wireless/abgn/capsman.md",
-   "reason": "echo",
-   "sample": "| Property | Description | | :-- | :-- | | **channel** (*list*; Default: ) | 从 C"
+   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "#### `VLAN Map`"
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
@@ -106,19 +91,29 @@
    "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✗ | | VLAN 过滤"
   },
   {
+   "file": "docs-7.24/authentication-authorization-accounting/certificates.md",
+   "reason": "not_translated",
+   "sample": "| 组织机构 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | DigiCert Inc | DigiCert Global Roo"
+  },
+  {
+   "file": "docs-7.24/wireless/abgn/capsman.md",
+   "reason": "echo",
+   "sample": "| Property | Description | | :-- | :-- | | **channel** (*list*; Default: ) | 从 C"
+  },
+  {
    "file": "docs-7.25/cli-reference/iot/mqtt/brokers.md",
    "reason": "structure",
    "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\"></ArgTableRow>"
   },
   {
-   "file": "docs-7.25/getting-started/networking-fundamentals.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| TCP/IP | OSI 模型 | 协议 | |:--|:--|:--| | 应用层 | 应用层 | DNS、DHCP、HTTP、SSH 等。 | | | "
-  },
-  {
    "file": "docs-7.25/bridging-and-switching/quality-of-service.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | High | 时间关键型 P"
+   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 数值 | | :-- | :-- | :-- | --: | | High | 时间关键型 "
+  },
+  {
+   "file": "docs-7.25/getting-started/networking-fundamentals.md",
+   "reason": "echo",
+   "sample": "| TCP/IP | OSI 参考模型 | 协议 | |:--|:--|:--| | 应用层 | 应用层 | DNS、DHCP、HTTP、SSH 等。 | | "
   },
   {
    "file": "docs-7.25/bridging-and-switching/switch-chip-features.md",
@@ -132,8 +127,13 @@
   },
   {
    "file": "docs-7.25/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可选"
+   "reason": "not_translated",
+   "sample": "| PPK 来源 | 说明 | | :-- | :-- | | Static | 持久化且手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可选"
+  },
+  {
+   "file": "docs-7.25/system-information-and-utilities/device-mode.md",
+   "reason": "not_translated",
+   "sample": "| 功能/属性 | 操作/不可用的菜单 | 主页 | 基础 | 高级 | ROSE | | :-- | :-- | :-- | :-- | :-- | :-- "
   },
   {
    "file": "docs-7.25/virtual-private-networks/ipsec.md",
@@ -141,9 +141,9 @@
    "sample": "| CPU | DES 和 3DES | | | | AES-CBC | | | | AES-CTR | | | | AES-GCM | | | | | :--"
   },
   {
-   "file": "docs-7.25/system-information-and-utilities/device-mode.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 功能/属性 | 操作/不可用的菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- | :-- |"
+   "file": "docs-7.25/authentication-authorization-accounting/certificates.md",
+   "reason": "not_translated",
+   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | Amazon | Amazon Root CA 1 | `8418CC8"
   },
   {
    "file": "docs-7.25/bridging-and-switching.md",
@@ -153,31 +153,26 @@
   {
    "file": "docs-7.25/bridging-and-switching.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✗ | | MSTP | ✗ | | VLAN Filterin"
-  },
-  {
-   "file": "docs-7.25/authentication-authorization-accounting/certificates.md",
-   "reason": "not_translated",
-   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | Amazon | Amazon Root CA 1 | `8418CC8"
-  },
-  {
-   "file": "docs-7.25/authentication-authorization-accounting/certificates.md",
-   "reason": "echo",
-   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | DigiCert Inc | DigiCert Global Root "
+   "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✗ | | MSTP | ✗ | | VLAN Fi"
   },
   {
    "file": "docs-7.25/hardware/peripherals.md",
    "reason": "table-rows-untranslated:1",
-   "sample": "| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | :"
+   "sample": "| 型号 | vendor-id | device-id | 已测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | "
   },
   {
    "file": "docs-7.25/wireless/abgn/capsman.md",
-   "reason": "structure",
+   "reason": "echo",
    "sample": "| Property | Description | | :-- | :-- | | **channel** (*list*; Default: ) | 从 C"
   },
   {
+   "file": "docs/cli-reference/iot/mqtt/brokers.md",
+   "reason": "structure",
+   "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\">The broker entry has a last will"
+  },
+  {
    "file": "docs/bridging-and-switching/quality-of-service.md",
-   "reason": "echo",
+   "reason": "not_translated",
    "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | High | 时间关键型 P"
   },
   {
@@ -186,69 +181,9 @@
    "sample": "| User Manager 中的更改 | 向 NAS 发送的请求 | | :-- | :-- | | 限制的速度（`rate-limit-rx`、`rate-"
   },
   {
-   "file": "docs/bridging-and-switching/switch-chip-features.md",
-   "reason": "not_translated",
-   "sample": "| 交换芯片 | 端口交换 | 端口镜像 | TX（发送）限制¹ | RX（接收）限制¹ | 主机表 | VLAN 表² | 规则表 | | :-- | :--"
-  },
-  {
-   "file": "docs/cli-reference/iot/mqtt/brokers.md",
-   "reason": "structure",
-   "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\">The broker entry has a last will"
-  },
-  {
-   "file": "docs/hardware/routerboard.md",
-   "reason": "not_translated",
-   "sample": "- RBcAP-2nD (cAP) - RBcAPGi-5acD2nD (cAP ac) - RBwsAP5Hac2nD (wsAP ac lite) - RB"
-  },
-  {
-   "file": "docs/getting-started/networking-fundamentals.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| TCP/IP | OSI 模型 | 协议 | | :-- | :-- | :-- | | 应用层 | 应用层 | DNS、DHCP、HTTP、SSH 等 |"
-  },
-  {
-   "file": "docs/internet-of-things/lora/user-guides.md",
-   "reason": "echo",
-   "sample": "## [The Things Stack](./user-guides/the-things-stack.md)"
-  },
-  {
    "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
    "reason": "echo",
    "sample": "| | 过滤 | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting、out"
-  },
-  {
-   "file": "docs/internet-of-things/bluetooth.md",
-   "reason": "echo",
-   "sample": "| Property | Description | | :-- | :-- | | **ad-structures** (*string*; Default:"
-  },
-  {
-   "file": "docs/system-information-and-utilities/precision-time-protocol.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 型号 | PTP 端口 | 透明时钟 | | :-- | :-- | :-- | | CCR2116-12G-4S+ | 所有端口 | 否 | | CCR2"
-  },
-  {
-   "file": "docs/system-information-and-utilities/device-mode.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 功能 / 属性 | 相关操作 / 不可用菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- | "
-  },
-  {
-   "file": "docs/virtual-private-networks/ipsec.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| CPU | DES 和 3DES | | | | AES-CBC | | | | AES-CTR | | | | AES-GCM | | | | | :--"
-  },
-  {
-   "file": "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
-   "reason": "echo",
-   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可选"
-  },
-  {
-   "file": "docs/hardware/peripherals.md",
-   "reason": "not_translated",
-   "sample": "| 型号 | vendor-id | device-id | 已测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | "
-  },
-  {
-   "file": "docs/authentication-authorization-accounting/certificates.md",
-   "reason": "not_translated",
-   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | Amazon | Amazon Root CA 1 | `8418CC8"
   },
   {
    "file": "docs/developer-guides/scripting/console-inspect.md",
@@ -256,14 +191,54 @@
    "sample": "| 类型 | 符号 | 符号类型 | 嵌套 | Nonorm | 文本 | | :-- | :-- | :-- | :-- | :-- | :-- | | sy"
   },
   {
-   "file": "docs/authentication-authorization-accounting/certificates.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | DigiCert Inc | DigiCert Global Root "
+   "file": "docs/getting-started/networking-fundamentals.md",
+   "reason": "echo",
+   "sample": "| TCP/IP | OSI 参考模型 | 协议 | | :-- | :-- | :-- | | 应用层 | 应用层 | DNS、DHCP、HTTP、SSH 等"
   },
   {
-   "file": "hardware/iot-products/tg-lr82.md",
+   "file": "docs/bridging-and-switching/switch-chip-features.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 交换芯片 | 端口交换 | 端口镜像 | TX（发送）限制¹ | RX（接收）限制¹ | 主机表 | VLAN 表² | 规则表 | | :-- | :--"
+  },
+  {
+   "file": "docs/internet-of-things/lora/user-guides.md",
    "reason": "echo",
-   "sample": "| | TG-LR82 | | --- | --- | | 温度范围 | -10°C 至 +70°C | | IP 等级 | IP67 | | 电池 | 110"
+   "sample": "## [The Things Stack](./user-guides/the-things-stack.md)"
+  },
+  {
+   "file": "docs/hardware/routerboard.md",
+   "reason": "not_translated",
+   "sample": "- RBcAP-2nD (cAP) - RBcAPGi-5acD2nD (cAP ac) - RBwsAP5Hac2nD (wsAP ac lite) - RB"
+  },
+  {
+   "file": "docs/internet-of-things/bluetooth.md",
+   "reason": "echo",
+   "sample": "| Property | Description | | :-- | :-- | | **ad-structures** (*string*; Default:"
+  },
+  {
+   "file": "docs/system-information-and-utilities/device-mode.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 功能 / 属性 | 相关操作 / 不可用菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- | "
+  },
+  {
+   "file": "docs/system-information-and-utilities/precision-time-protocol.md",
+   "reason": "echo",
+   "sample": "| 产品型号 | PTP 端口 | 透明时钟 | | :-- | :-- | :-- | | CCR2116-12G-4S+ | 所有端口 | 否 | | CC"
+  },
+  {
+   "file": "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可选"
+  },
+  {
+   "file": "docs/virtual-private-networks/ipsec.md",
+   "reason": "echo",
+   "sample": "| 处理器 | DES 和 3DES | | | | AES-CBC | | | | AES-CTR | | | | AES-GCM | | | | | :--"
+  },
+  {
+   "file": "docs/hardware/peripherals.md",
+   "reason": "echo",
+   "sample": "| 型号 | vendor-id | device-id | 已测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | "
   },
   {
    "file": "hardware/data-over-powerlines/pwr-line-ap.md",
@@ -276,24 +251,29 @@
    "sample": "| 频率范围（适用于相关型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 2400-2"
   },
   {
+   "file": "hardware/iot-products/tg-lr82.md",
+   "reason": "echo",
+   "sample": "| | TG-LR82 | | --- | --- | | 温度范围 | -10°C 至 +70°C | | IP 等级 | IP67 | | 电池 | 110"
+  },
+  {
+   "file": "hardware/lte-products/ltap-mini.md",
+   "reason": "echo",
+   "sample": "| 频率范围（适用于相关型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 2400-2"
+  },
+  {
    "file": "hardware/iot-products/tg-lr-setup-guide.md",
    "reason": "not_translated",
    "sample": "| 序号 | PIN 模式 | 命令说明 | | --- | --- | --- | | 2 | 可选 | 激活：启用 [RUN](./hardware/tg-"
   },
   {
+   "file": "hardware/lte-products/ltap.md",
+   "reason": "not_translated",
+   "sample": "| 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 2412-2"
+  },
+  {
    "file": "hardware/iot-products/tg-lr92.md",
    "reason": "echo",
    "sample": "| | TG-LR92 | | --- | --- | | 温度范围 | -10°C 至 +70°C | | IP 等级 | IP67 | | 电池 | 110"
-  },
-  {
-   "file": "hardware/lte-products/ltap-mini.md",
-   "reason": "not_translated",
-   "sample": "| 频率范围（适用于相关型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 2400-2"
-  },
-  {
-   "file": "hardware/lte-products/ltap.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 2412-2"
   },
   {
    "file": "hardware/routerboard/rb922uags-5hpacd.md",
@@ -317,7 +297,7 @@
   },
   {
    "file": "hardware/wireless-systems/netbox-5-ax.md",
-   "reason": "not_translated",
+   "reason": "echo",
    "sample": "| 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 5470-5"
   },
   {
@@ -327,7 +307,7 @@
   },
   {
    "file": "hub-docs/FANOUT.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| Hub 变更 | 必须推送的内容 | 必须重新构建的仓库 | 原因 | | --- | --- | --- | --- | | `locales.json`"
   }
  ],
@@ -341,7 +321,7 @@
   {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
    "heading": "`VLAN Map`",
-   "reason": "meta_reply"
+   "reason": "model-kept-english-after-retry"
   },
   {
    "file": "docs-7.25/internet-of-things/lora/user-guides.md",
@@ -529,27 +509,27 @@
   ]
  },
  "pending": {
-  "blocks": 63,
+  "blocks": 59,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 56,
-  "units": 63,
+  "pages": 55,
+  "units": 59,
   "bySection": {
    "docs": {
-    "blocks": 17,
+    "blocks": 15,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "docs-7.25": {
-    "blocks": 14,
+    "blocks": 13,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
    },
    "docs-7.24": {
-    "blocks": 18,
+    "blocks": 17,
     "titles": 0,
     "sidebar_labels": 0,
     "descriptions": 0
@@ -568,14 +548,6 @@
    }
   },
   "pageList": [
-   {
-    "section": "docs",
-    "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
    {
     "section": "docs",
     "path": "authentication-authorization-accounting/user-manager.md",
@@ -699,7 +671,7 @@
    {
     "section": "docs-7.25",
     "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -795,7 +767,7 @@
    {
     "section": "docs-7.24",
     "path": "authentication-authorization-accounting/certificates.md",
-    "blocks": 2,
+    "blocks": 1,
     "title": false,
     "sidebar_label": false,
     "description": false
@@ -1053,9 +1025,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 293948,
-  "completion": 118685,
-  "calls": 177
+  "prompt": 281302,
+  "completion": 122401,
+  "calls": 170
  },
  "model": "deepseek-v4.1-flash",
  "error": null

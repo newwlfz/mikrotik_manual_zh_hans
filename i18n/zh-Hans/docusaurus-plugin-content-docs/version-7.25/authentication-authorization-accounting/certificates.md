@@ -8,7 +8,7 @@ tags:
   - 'letsencrypt'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/certificates
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T12:00:37.413Z"
+translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -393,7 +393,7 @@ SMIPS 设备具有[精简的内置 CA 信任存储](#smips-built-in-cas)。
 
 SMIPS 设备具有精简的内置 CA 信任存储：
 
-| 组织 | 通用名称 | 主体 ID |
+| 组织 | 通用名称 | 主体标识符 |
 | :-- | :-- | :-- |
 | DigiCert Inc | DigiCert Global Root G2 | `4E2254201895E6E36EE60FFAFAB912ED06178F39` |
 | Internet Security Research Group | ISRG Root X1 | `79B459E67BB6E5E40173800888C81A58F6E99B6E` |

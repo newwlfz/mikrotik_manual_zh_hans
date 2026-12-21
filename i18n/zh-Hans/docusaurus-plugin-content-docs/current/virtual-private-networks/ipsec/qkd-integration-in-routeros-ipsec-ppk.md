@@ -9,7 +9,7 @@ tags:
   - 'ppk'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:00:37.413Z"
+translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -51,9 +51,9 @@ RouterOS 支持三种 PPK 来源：
 
 | PPK 来源 | 描述 |
 | :-- | :-- |
-| Static | 持久化、手动配置的密钥。 |
-| PSK | 一次性动态生成的预共享密钥。可选择仅用于初始 IKE SA（`psk-ike-initial`）。 |
-| QKD | 从 QKD 服务器动态拉取密钥，使用后即被消耗。 |
+| 静态 | 持久化、手动配置的密钥。 |
+| PSK | 一次性动态生成的预共享密钥。可选择仅将其用于初始 IKE SA（`psk-ike-initial`）。 |
+| QKD | 从 QKD 服务器动态获取密钥，使用后即被消耗。 |
 
 ## 3. 安全建议 {#3-security-recommendations}
 

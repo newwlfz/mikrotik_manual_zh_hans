@@ -7,7 +7,7 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:00:37.413Z"
+translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -188,11 +188,11 @@ Netinstall 和 FlashFig 在配置设备时可以设置 **device-mode**、**prote
 
 共有四种模式可用（`advanced` 为默认模式），每种模式都会禁用一部分功能。没有任何模式会启用全部功能——即使在 `advanced` 模式下，某些功能也必须显式启用。`rose` 与 `advanced` 类似，面向 RDS 及类似设备，适用于大量使用磁盘且出厂即支持 Container 的场景。下表列出各功能所控制的内容。除非显式启用，否则 **traffic-gen**、**container**、**partitions** 和 **routerboard** 在所有模式下均处于禁用状态。
 
-| 功能 / 属性 | 相关操作 / 不可用菜单 | Home | Basic | Advanced | ROSE |
+| 功能 / 属性 | 相关操作 / 不可用的菜单 | Home | Basic | Advanced | ROSE |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | [**带宽测试**](../diagnostics-monitoring-and-troubleshooting/bandwidth-test.md) | `/tool/bandwidth-test`, `/tool/bandwidth-server`, `/tool/speed-test` | 否 | 否 | 是 | 是 |
 | [**容器**](../containers.md) | 所有容器功能。 | 否 | 否 | 否 | 是 |
-| [**邮件**](./e-mail.md) | `/tool/e-mail` | 否 | 是 | 是 | 是 |
+| [**电子邮件**](./e-mail.md) | `/tool/e-mail` | 否 | 是 | 是 | 是 |
 | [**Fetch**](./fetch.md) | `/tool/fetch` | 否 | 是 | 是 | 是 |
 | [**热点**](../authentication-authorization-accounting/hotspot-captive-portal.md) | `/ip/hotspot` | 否 | 否 | 是 | 是 |
 | **安装任意版本** | RouterOS 将不再允许安装 **allowed-versions** 列表之外的版本。 | 否 | 否 | 否 | 否 |
@@ -201,7 +201,7 @@ Netinstall 和 FlashFig 在配置设备时可以设置 **device-mode**、**prote
 | [**分区**](./partitions.md) | `/partitions` — 不允许更改分区数量。如果路由器无法启动，仍可引导至其他分区。崩溃恢复不受限制。 | 否 | 否 | 否 | 否 |
 | [**PPTP**](../virtual-private-networks/pptp.md) | `/interface/pptp-server`, `/interface/pptp-client` | 是 | 是 | 是 | 是 |
 | [**代理**](../network-management/proxy/web-proxy.md) | `/ip/proxy` | 否 | 否 | 是 | 是 |
-| [**RoMon**](../management-tools/romon.md) | `/tool/romon` | 否 | 是 | 是 | 是 |
+| [**RoMON**](../management-tools/romon.md) | `/tool/romon` | 否 | 是 | 是 | 是 |
 | [**RouterBOARD 设置**](../hardware/routerboard.md) | `/system/routerboard/settings`（自动升级选项除外） | 否 | 否 | 否 | 否 |
 | [**调度器**](./scheduler.md) | `/system/scheduler` | 否 | 是 | 是 | 是 |
 | [**SMB**](../storage/smb.md) | `/ip/smb` | 是 | 是 | 是 | 是 |

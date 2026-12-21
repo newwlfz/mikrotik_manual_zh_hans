@@ -7,7 +7,7 @@ tags:
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/ipsec
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T12:00:37.413Z"
+translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

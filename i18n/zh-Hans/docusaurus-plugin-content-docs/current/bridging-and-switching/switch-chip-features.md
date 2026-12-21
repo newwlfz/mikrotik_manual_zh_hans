@@ -9,7 +9,7 @@ tags:
   - 'vlan'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/switch-chip-features
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:00:37.413Z"
+translated_at: "2026-12-21T12:10:42.162Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -22,7 +22,7 @@ MikroTik 设备使用多种类型的交换芯片，每种类型具有不同的�
 Cloud Router Switch（CRS）系列设备采用高级交换芯片，支持多种功能。对于配备 Marvell Prestera 交换芯片的设备（例如 CRS3xx），请参阅 [Marvell Prestera 交换芯片功能](./marvell-prestera-switch-chip-features.md)。CRS1xx 和 CRS2xx 系列设备的交换芯片，请参阅 [CRS1xx/CRS2xx 系列交换机](./user-guides/crs1xx-2xx-series-switches-examples.md)。
 :::
 
-| 交换芯片 | 端口交换 | 端口镜像 | TX（发送）限制¹ | RX（接收）限制¹ | 主机表 | VLAN 表² | 规则表 |
+| 交换芯片 | 端口交换功能 | 端口镜像 | TX（发送）限制¹ | RX（接收）限制¹ | 主机表 | VLAN 表² | 规则表 |
 | :-- | :--: | :--: | :--: | :--: | :--: | :--: | :--: |
 | 88E6393X | ✓ | ✓ | ✓ | ✓ | 最多 16K | 最多 4K | 最多 256 条规则 |
 | 88E6191X, 88E6190 | ✓ | ✓ | ✓ | ✓ | 最多 16K | 最多 4K | ✗ |
