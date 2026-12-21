@@ -8,9 +8,10 @@ tags:
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 Internet Protocol Security（IPsec）是互联网工程任务组（IETF）的一套协议，用于在互联网等不受信任的网络上保护 IP 数据包。它对两台路由器之间，或路由器与远程设备之间的流量进行加密和认证，并可与大多数厂商的设备配合使用。
@@ -196,7 +197,7 @@ DES、3DES、Blowfish 和 MD5 是旧算法。仅在设备不支持其他算法�
 
 <WideTable>
 
-| CPU | DES 和 3DES |  |  |  | AES-CBC |  |  |  | AES-CTR |  |  |  | AES-GCM |  |  |  |
+| 处理器 | DES 和 3DES |  |  |  | AES-CBC |  |  |  | AES-CTR |  |  |  | AES-GCM |  |  |  |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 |  | MD5 | SHA1 | SHA256 | SHA512 | MD5 | SHA1 | SHA256 | SHA512 | MD5 | SHA1 | SHA256 | SHA512 | MD5 | SHA1 | SHA256 | SHA512 |
 | 88F7040 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 | 否 | 是 | 是 | 是 |

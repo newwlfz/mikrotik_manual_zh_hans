@@ -7,7 +7,7 @@ tags:
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/quality-of-service
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -199,7 +199,7 @@ Column: NAME, SWITCH, PROFILE, MAP, TRUST-L2, TRUST-L3
 
 Dante 硬件使用以下 DSCP/Diffserv 优先级值进行流量优先级划分：
 
-| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 |
+| Dante 优先级 | 用途 | DSCP 标签 | DSCP 数值 |
 | :-- | :-- | :-- | --: |
 | High | 时间关键型 PTP 事件 | CS7 | 56 |
 | Medium | 音频、PTP | EF | 46 |

@@ -5,7 +5,7 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/device-mode
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T10:45:29.777Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -146,7 +146,7 @@ Columns: NAME, INTERFACE, PROFILE, IDLE-TIMEOUT
 
 可配置的 device mode 共有四种（默认为 *advanced*），每种模式在使用时都有一组不被允许的功能。没有任何模式会启用全部功能 —— 即使已启用 *advanced* 模式，某些功能仍需单独启用。ROSE device-mode 与 advanced 模式非常相似，但它面向 RDS 及类似设备，提供更广泛的磁盘使用选项，并支持出厂即安装 Container。各功能具体控制什么，详见下表。如下表所示，**traffic-gen**、**container**、**partitions** 和 **routerboard** 功能始终处于禁用状态，除非管理员用户专门启用。
 
-| 功能/属性 | 操作/不可用的菜单 | Home | Basic | Advanced | ROSE |
+| 功能/属性 | 操作/不可用的菜单 | 主页 | 基础 | 高级 | ROSE |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | [**带宽测试**](/docs/diagnostics-monitoring-and-troubleshooting/bandwidth-test) | `/tool/bandwidth-test`, `/tool/bandwidth-server`, `/tool/speed-test` | 否 | 否 | 是 | 是 |
 | [**Container**](/docs/containers) | 所有 Container 功能。 | 否 | 否 | 否 | 是 |
@@ -160,10 +160,10 @@ Columns: NAME, INTERFACE, PROFILE, IDLE-TIMEOUT
 | [**PPTP**](/docs/virtual-private-networks/pptp) | `/interface/pptp-server`, `/interface/pptp-client` | 是 | 是 | 是 | 是 |
 | [**代理**](/docs/network-management/proxy/web-proxy) | `/ip/proxy` | 否 | 否 | 是 | 是 |
 | [**RoMon**](/docs/management-tools/romon) | `/tool/romon` | 否 | 是 | 是 | 是 |
-| [**Routerboard 设置**](/docs/hardware/routerboard) | `/system/routerboard/settings`（auto-upgrade 选项除外） | 否 | 否 | 否 | 否 |
+| [**RouterBOARD 设置**](/docs/hardware/routerboard) | `/system/routerboard/settings`（auto-upgrade 选项除外） | 否 | 否 | 否 | 否 |
 | [**调度器**](/docs/system-information-and-utilities/scheduler) | `/system/scheduler` | 否 | 是 | 是 | 是 |
 | [**SMB**](/docs/storage/smb) | `/ip/smb` | 是 | 是 | 是 | 是 |
-| [**数据包嗅探器**](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) | `/tool/sniffer` | 否 | 是 | 是 | 是 |
+| [**数据包嗅探器**](/docs/diagnostics-monitoring-and-troubleshooting/packet-sniffer) | `/tool/sniffer` | 否 | 否 | 是 | 是 |
 | [**SOCKS 代理**](/docs/network-management/socks) | `/ip/socks` | 否 | 否 | 是 | 是 |
 | [**流量生成器**](/docs/diagnostics-monitoring-and-troubleshooting/traffic-generator) | `/tool/traffic-generator`, `/tool/flood-ping`, `/tool/ping-speed` | 否 | 否 | 否 | 否 |
 | [**ZeroTier**](/docs/virtual-private-networks/zerotier) | `/zerotier` | 否 | 否 | 是 | 是 |

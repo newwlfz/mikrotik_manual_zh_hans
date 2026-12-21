@@ -2,7 +2,7 @@
 title: "MikroTik Tag 通告格式"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T10:01:56.280Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -126,7 +126,7 @@ UserData 和 Secret 字段通过 `flags` 进行配置。在“UserData”部分�
 
 以 MikroTik 格式配置的载荷（未加密）示例如下：
 
-| 制造商数据 | Hex | 说明 |
+| 制造商数据 | Hex（十六进制） | 说明 |
 | --- | --- | --- |
 | 02010615ff4f090100cea6000000000200a01c91085700005f |
 

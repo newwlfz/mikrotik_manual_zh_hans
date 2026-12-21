@@ -9,7 +9,7 @@ tags:
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -387,7 +387,7 @@ slave-port-delay: 306 ns
 
 ## 支持的设备 {#supported-devices}
 
-| 型号 | PTP 端口 | 透明时钟 |
+| 产品型号 | PTP 端口 | 透明时钟 |
 | :-- | :-- | :-- |
 | CCR2116-12G-4S+ | 所有端口 | 否 |
 | CCR2216-1G-12XS-2XQ | 所有端口 | 否 |

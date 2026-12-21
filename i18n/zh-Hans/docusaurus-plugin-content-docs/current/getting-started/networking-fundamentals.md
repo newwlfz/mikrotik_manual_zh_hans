@@ -11,10 +11,11 @@ tags:
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals
 captured_at: '2026-12-21T10:04:37.938Z'
 pagination_prev: null
-translated_at: "2026-12-21T10:28:49.196Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "网络基础"
+translation_source: "llm"
 ---
 
 计算机网络由许多协同工作的组件和协议构成。本页说明手册其余部分所依赖的基础知识：网络各层如何组合、以太网和 IPv4 如何为设备编址、ARP 如何连接两者，以及 TCP 如何可靠地传输数据。IPv6 基础知识位于单独的页面：
@@ -47,7 +48,7 @@ TCP/IP 模型与 OSI 模型目的相同，但它与当今网络所使用的协�
 - **Internet 层（2）**：承担与 OSI 网络层相同的职能（IP、ICMP）。
 - **链路层（1）**：也称为网络接入层。它合并了 OSI 的第 1 层和第 2 层，处理节点之间数据的物理交换。
 
-| TCP/IP | OSI 模型 | 协议 |
+| TCP/IP | OSI 参考模型 | 协议 |
 | :-- | :-- | :-- |
 | 应用层 | 应用层 | DNS、DHCP、HTTP、SSH 等 |
 | | 表示层 | JPEG、MPEG、PICT 等 |

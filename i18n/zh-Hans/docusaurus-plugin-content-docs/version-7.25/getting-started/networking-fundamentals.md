@@ -11,7 +11,7 @@ source: https://manual.mikrotik.com/docs/7.25/getting-started/networking-fundame
 captured_at: '2026-12-12T06:33:11.813Z'
 pagination_prev: null
 sidebar_label: "网络基础"
-translated_at: "2026-12-21T10:01:56.280Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -40,7 +40,7 @@ translation_source: "llm"
 - **网际层（2）**：与 OSI 模型中的网络层作用相同（包括 ARP、IP 协议）；
 - **链路层（1）**：也称为网络接入层。包含 OSI 模型的第 1 层和第 2 层，因此主要关注网络节点之间的物理数据交换；
 
-| TCP/IP | OSI 模型 | 协议 |
+| TCP/IP | OSI 参考模型 | 协议 |
 |:--|:--|:--|
 | 应用层 | 应用层 | DNS、DHCP、HTTP、SSH 等。 |
 | | 表示层 | JPEG、MPEG、PICT 等。 |

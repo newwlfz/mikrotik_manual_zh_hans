@@ -12,10 +12,11 @@ tags:
   - 'scep'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/certificates
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "证书"
+translation_source: "llm"
 ---
 
 RouterOS 将证书及其私钥保存在 `/certificate` 菜单中。诸如通过 HTTPS 访问的 WebFig、API、VPN 服务器和客户端、CAPsMAN、RADIUS 和 Fetch 等服务，均通过证书名称引用证书，并使用该菜单信任的颁发机构来验证其他设备的证书。
@@ -679,7 +680,7 @@ RouterOS 内置一份公共根证书颁发机构列表。各项服务使用该�
 
 SMIPS 设备具有精简的内置 CA 信任存储：
 
-| 组织 | 通用名称 | 主体 ID |
+| 组织名称 | 通用名称 | 主体 ID |
 | :-- | :-- | :-- |
 | DigiCert Inc | DigiCert Global Root G2 | `4E2254201895E6E36EE60FFAFAB912ED06178F39` |
 | Internet Security Research Group | ISRG Root X1 | `79B459E67BB6E5E40173800888C81A58F6E99B6E` |

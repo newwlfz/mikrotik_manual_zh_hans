@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T10:28:49.196Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -763,7 +763,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：RB5009 系列、L009 系列、CCR2004-16G-2S+。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
@@ -786,7 +786,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：hEX S、hAP ax lite、hEX Refresh、RBM33G、RB4011、RB1100AHx4。请参阅 [交换芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
@@ -807,7 +807,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：CRS105，CRS106，CRS109，CRS112，CRS125，CRS210，CRS212，CRS226。参阅 [CRS1xx/2xx 系列交换机](/docs/bridging-and-switching/user-guides/crs1xx-2xx-series-switches-examples)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | IGMP 侦听¹ | ✓ |
@@ -828,18 +828,18 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：RB3011、RB1100AHx2、RB850Gx2、cAP ac、wAP ac、Audience、mANTBox、CCR1009。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载 |
 | :-- | :--: |
 | STP/RSTP | ✓ |
-| DHCP Snooping¹ | ✓ |
-| ARP Inspection | ✗ |
-| IP Source Guard | ✗ |
+| DHCP 监听¹ | ✓ |
+| ARP 检查 | ✗ |
+| IP 源防护 | ✗ |
 | MSTP | ✗ |
-| VLAN Filtering | ✗ |
-| IGMP Snooping | ✗ |
-| DHCPv6 Snooping | ✗ |
-| RA Guard | ✗ |
-| Bonding | ✗ |
+| VLAN 过滤 | ✗ |
+| IGMP 监听 | ✗ |
+| DHCPv6 监听 | ✗ |
+| RA 防护 | ✗ |
+| 绑定 | ✗ |
 | MLAG | ✗ |
 | Horizon | ✗ |
 
@@ -868,7 +868,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：hAP ax 系列、cAP ax、Chateau ax 系列、hAP be³ Media、CCR2004-1G-12S+2XS。请参阅 [交换机芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载（HW Offload） |
 | :-- | :--: |
 | STP/RSTP | ✗ |
 | MSTP | ✗ |

@@ -9,10 +9,11 @@ tags:
   - 'authorization'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/user-manager
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "用户管理器"
+translation_source: "llm"
 ---
 
 User Manager 是运行在 RouterOS 上的 RADIUS 服务器。它为多台路由器维护同一个用户数据库，每台路由器通过 [RADIUS](./radius.md) 客户端请求它认证用户。DHCP、[Dot1X](./dot1x.md)、HotSpot、IPsec、[PPP](./ppp-aaa.md)、无线以及路由器登录均可使用它。

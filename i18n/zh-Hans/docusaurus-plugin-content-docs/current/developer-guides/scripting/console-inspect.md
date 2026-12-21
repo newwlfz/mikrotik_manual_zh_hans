@@ -10,7 +10,7 @@ tags:
   - 'api'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/console-inspect
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T11:13:19.686Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -76,7 +76,7 @@ child  without-paging  arg
 /console/inspect request=syntax path=ip,address,add
 ```
 
-| 类型 | 符号 | 符号类型 | 嵌套 | Nonorm | 文本 |
+| 类型 | 符号 | 符号类型 | 嵌套 | 非规范化 | 文本 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | syntax |  | collection | 0 | true |  |
 | syntax | `address` | explanation | 1 | false | 本地 IP 地址 |

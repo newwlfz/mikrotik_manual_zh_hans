@@ -7,7 +7,7 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/7.25/hardware/peripherals
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T10:45:29.777Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -36,7 +36,7 @@ RouterOS v7 支持以下蜂窝调制解调器：
 
 ## 蜂窝调制解调器 {#cellular-modems-1}
 
-| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 |
+| 型号 | vendor-id | device-id | 已测试的 RouterOS 版本 | 备注 | 格式 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Alcatel IK40 |  |  | v6.41RC11 | LTE 接口，只能通过调制解调器自身的配置网页进行配置。 | USB |
 | Alcatel IK41 |  |  | v6.48 | 免配置 LTE 接口 | USB |

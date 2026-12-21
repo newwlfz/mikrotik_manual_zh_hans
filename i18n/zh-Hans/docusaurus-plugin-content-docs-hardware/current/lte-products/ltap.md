@@ -3,9 +3,10 @@ title: "LtAP"
 slug: /ltap
 source: https://manual.mikrotik.com/hardware/ltap
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T10:28:49.196Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ## [LtAP](https://mikrotik.com/product/ltap) (RBLtAP-2HnD)
@@ -283,6 +284,6 @@ Mikrotīkls SIA 特此声明，无线电设备类型 RBLtAP-2HnD 符合指令 20
 
 | 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 |
 | --- | --- | --- | --- |
-| 2412-2472 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国使用不受任何限制 |
+| 2412-2472 MHz | 1 - 13 | 20 dBm | 在所有欧盟成员国均可使用，不受任何限制 |
 
 **客户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装！**

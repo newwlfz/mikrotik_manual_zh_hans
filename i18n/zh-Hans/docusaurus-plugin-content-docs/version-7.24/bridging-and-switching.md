@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T11:22:13.358Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -784,7 +784,7 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 
 例如：hEX S、hAP ax lite、hEX Refresh、RBM33G、RB4011、RB1100AHx4。请参阅 [交换芯片功能](/docs/bridging-and-switching/switch-chip-features)。
 
-| 功能 | HW Offload |
+| 功能 | 硬件卸载（HW Offload） |
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |

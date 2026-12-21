@@ -7,7 +7,7 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:45:29.777Z"
+translated_at: "2026-12-21T12:00:37.413Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -195,7 +195,7 @@ Netinstall 和 FlashFig 在配置设备时可以设置 **device-mode**、**prote
 | [**邮件**](./e-mail.md) | `/tool/e-mail` | 否 | 是 | 是 | 是 |
 | [**Fetch**](./fetch.md) | `/tool/fetch` | 否 | 是 | 是 | 是 |
 | [**热点**](../authentication-authorization-accounting/hotspot-captive-portal.md) | `/ip/hotspot` | 否 | 否 | 是 | 是 |
-| **Install Any Version** | RouterOS 将不再允许安装 **allowed-versions** 列表之外的版本。 | 否 | 否 | 否 | 否 |
+| **安装任意版本** | RouterOS 将不再允许安装 **allowed-versions** 列表之外的版本。 | 否 | 否 | 否 | 否 |
 | [**IPsec**](../virtual-private-networks/ipsec.md) | `/ip/ipsec` | 是 | 是 | 是 | 是 |
 | [**L2TP**](../virtual-private-networks/l2tp.md) | `/interface/l2tp-server`, `/interface/l2tp-client` | 是 | 是 | 是 | 是 |
 | [**分区**](./partitions.md) | `/partitions` — 不允许更改分区数量。如果路由器无法启动，仍可引导至其他分区。崩溃恢复不受限制。 | 否 | 否 | 否 | 否 |
