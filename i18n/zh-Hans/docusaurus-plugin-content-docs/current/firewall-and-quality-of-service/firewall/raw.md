@@ -8,7 +8,7 @@ tags:
   - 'raw'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/raw
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T10:28:49.196Z"
+translated_at: "2026-12-21T10:45:29.777Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:9",
- "updated_at": "2026-12-21T10:41:58.963Z",
+ "updated_at": "2026-12-21T10:51:28.676Z",
  "entries": {
   "docs-7.24/cli-reference/iot/mqtt/brokers.md:6f87a1e53be2409c": {
    "file": "docs-7.24/cli-reference/iot/mqtt/brokers.md",
@@ -375,11 +375,11 @@
   "docs/system-information-and-utilities/device-mode.md:f772d37d2b371d39": {
    "file": "docs/system-information-and-utilities/device-mode.md",
    "block_hash": "f772d37d2b371d39",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-21T09:42:41.142Z",
-   "last_failure_at": "2026-12-21T10:37:16.936Z",
+   "last_failure_at": "2026-12-21T10:50:05.841Z",
    "reason": "echo",
-   "until": 0
+   "until": 1797871805841
   },
   "docs/virtual-private-networks/ipsec.md:d8c97f6da2631f3d": {
    "file": "docs/virtual-private-networks/ipsec.md",
@@ -420,11 +420,11 @@
   "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md:422166b5a6ec0e54": {
    "file": "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
    "block_hash": "422166b5a6ec0e54",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-21T09:43:35.896Z",
-   "last_failure_at": "2026-12-21T10:37:50.320Z",
+   "last_failure_at": "2026-12-21T10:50:12.804Z",
    "reason": "echo",
-   "until": 0
+   "until": 1797871812804
   },
   "docs/bridging-and-switching.md:9d72cfbd3c73b9e2": {
    "file": "docs/bridging-and-switching.md",
@@ -699,11 +699,11 @@
   "docs/developer-guides/scripting/console-inspect.md:c3172085f75bce67": {
    "file": "docs/developer-guides/scripting/console-inspect.md",
    "block_hash": "c3172085f75bce67",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-21T10:08:34.271Z",
-   "last_failure_at": "2026-12-21T10:17:38.668Z",
+   "last_failure_at": "2026-12-21T10:49:57.937Z",
    "reason": "echo",
-   "until": 0
+   "until": 1797871797937
   },
   "docs/bridging-and-switching.md:498be34d7fa0f0bf": {
    "file": "docs/bridging-and-switching.md",
@@ -732,15 +732,6 @@
    "reason": "echo",
    "until": 1797871246389
   },
-  "hardware/switches/netpower-lite-8p.md:d663dac9cc855639": {
-   "file": "hardware/switches/netpower-lite-8p.md",
-   "block_hash": "d663dac9cc855639",
-   "failures": 2,
-   "first_failure_at": "2026-12-21T10:10:24.001Z",
-   "last_failure_at": "2026-12-21T10:40:37.953Z",
-   "reason": "echo",
-   "until": 0
-  },
   "hub-docs/FANOUT.md:ae4866ba031bc335": {
    "file": "hub-docs/FANOUT.md",
    "block_hash": "ae4866ba031bc335",
@@ -762,29 +753,29 @@
   "docs-7.24/bridging-and-switching.md:0f4ac2ed1ac54790": {
    "file": "docs-7.24/bridging-and-switching.md",
    "block_hash": "0f4ac2ed1ac54790",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-21T10:15:57.227Z",
-   "last_failure_at": "2026-12-21T10:30:19.116Z",
+   "last_failure_at": "2026-12-21T10:46:59.963Z",
    "reason": "echo",
-   "until": 0
+   "until": 1797871619963
   },
   "docs-7.25/system-information-and-utilities/device-mode.md:3817493f74032ac3": {
    "file": "docs-7.25/system-information-and-utilities/device-mode.md",
    "block_hash": "3817493f74032ac3",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-21T10:16:30.951Z",
-   "last_failure_at": "2026-12-21T10:30:44.678Z",
-   "reason": "echo",
-   "until": 0
+   "last_failure_at": "2026-12-21T10:47:39.739Z",
+   "reason": "not_translated",
+   "until": 1797871659739
   },
   "docs-7.25/hardware/peripherals.md:d536f106a8692905": {
    "file": "docs-7.25/hardware/peripherals.md",
    "block_hash": "d536f106a8692905",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-21T10:17:13.258Z",
-   "last_failure_at": "2026-12-21T10:31:16.809Z",
+   "last_failure_at": "2026-12-21T10:49:35.851Z",
    "reason": "not_translated",
-   "until": 0
+   "until": 1797871775851
   },
   "docs/system-information-and-utilities/device-mode.md:f8f0176c8dfc360e": {
    "file": "docs/system-information-and-utilities/device-mode.md",
@@ -798,10 +789,10 @@
   "docs/developer-guides/scripting/console-inspect.md:425dd8d8af1cc1f3": {
    "file": "docs/developer-guides/scripting/console-inspect.md",
    "block_hash": "425dd8d8af1cc1f3",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-21T10:17:42.471Z",
-   "last_failure_at": "2026-12-21T10:17:42.471Z",
-   "reason": "table-rows-untranslated:1",
+   "last_failure_at": "2026-12-21T10:50:01.467Z",
+   "reason": "echo",
    "until": 0
   },
   "docs/bridging-and-switching.md:ed8f3a94cd2e6cf8": {
@@ -843,9 +834,9 @@
   "docs-7.24/system-information-and-utilities/device-mode.md:0dba55841f9279a4": {
    "file": "docs-7.24/system-information-and-utilities/device-mode.md",
    "block_hash": "0dba55841f9279a4",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-21T10:30:18.288Z",
-   "last_failure_at": "2026-12-21T10:30:18.288Z",
+   "last_failure_at": "2026-12-21T10:47:00.935Z",
    "reason": "echo",
    "until": 0
   },
@@ -879,9 +870,9 @@
   "docs/hardware/routerboard.md:aac68c2baae44453": {
    "file": "docs/hardware/routerboard.md",
    "block_hash": "aac68c2baae44453",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-21T10:34:02.604Z",
-   "last_failure_at": "2026-12-21T10:34:02.604Z",
+   "last_failure_at": "2026-12-21T10:49:57.137Z",
    "reason": "model-kept-english-after-retry",
    "until": 0
   },
@@ -906,9 +897,9 @@
   "docs/firewall-and-quality-of-service/firewall/raw.md:67b5cb38e3e63903": {
    "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
    "block_hash": "67b5cb38e3e63903",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-21T10:37:38.567Z",
-   "last_failure_at": "2026-12-21T10:37:38.567Z",
+   "last_failure_at": "2026-12-21T10:49:59.833Z",
    "reason": "echo",
    "until": 0
   },
@@ -924,9 +915,9 @@
   "docs/cli-reference/iot/mqtt/brokers.md:302996c147614e4e": {
    "file": "docs/cli-reference/iot/mqtt/brokers.md",
    "block_hash": "302996c147614e4e",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-21T10:37:51.365Z",
-   "last_failure_at": "2026-12-21T10:37:51.365Z",
+   "last_failure_at": "2026-12-21T10:49:53.976Z",
    "reason": "structure",
    "until": 0
   },
@@ -951,9 +942,9 @@
   "docs/bridging-and-switching/switch-chip-features.md:bc06f1eb70973231": {
    "file": "docs/bridging-and-switching/switch-chip-features.md",
    "block_hash": "bc06f1eb70973231",
-   "failures": 1,
+   "failures": 2,
    "first_failure_at": "2026-12-21T10:40:12.108Z",
-   "last_failure_at": "2026-12-21T10:40:12.108Z",
+   "last_failure_at": "2026-12-21T10:50:15.492Z",
    "reason": "length_ratio",
    "until": 0
   },
@@ -963,6 +954,78 @@
    "failures": 1,
    "first_failure_at": "2026-12-21T10:41:58.915Z",
    "last_failure_at": "2026-12-21T10:41:58.915Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "docs-7.24/bridging-and-switching.md:3e08a8783396881e": {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "block_hash": "3e08a8783396881e",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T10:47:01.848Z",
+   "last_failure_at": "2026-12-21T10:47:01.848Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs-7.24/bridging-and-switching.md:03f271e270625ec2": {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "block_hash": "03f271e270625ec2",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T10:47:04.413Z",
+   "last_failure_at": "2026-12-21T10:47:04.413Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs-7.24/bridging-and-switching.md:3c5e32c6ce634a19": {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "block_hash": "3c5e32c6ce634a19",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T10:47:06.685Z",
+   "last_failure_at": "2026-12-21T10:47:06.685Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs/getting-started/installation-and-upgrade/packages.md:66d1c3fba87ece3c": {
+   "file": "docs/getting-started/installation-and-upgrade/packages.md",
+   "block_hash": "66d1c3fba87ece3c",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T10:50:08.600Z",
+   "last_failure_at": "2026-12-21T10:50:08.600Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs/bridging-and-switching/switch-chip-features.md:7ed1c792c1452aa0": {
+   "file": "docs/bridging-and-switching/switch-chip-features.md",
+   "block_hash": "7ed1c792c1452aa0",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T10:50:14.381Z",
+   "last_failure_at": "2026-12-21T10:50:14.381Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs/hardware/peripherals.md:cce59d39a23abf80": {
+   "file": "docs/hardware/peripherals.md",
+   "block_hash": "cce59d39a23abf80",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T10:50:53.733Z",
+   "last_failure_at": "2026-12-21T10:50:53.733Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "hardware/switches/netpower-lite-8p.md:d663dac9cc855639": {
+   "file": "hardware/switches/netpower-lite-8p.md",
+   "block_hash": "d663dac9cc855639",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T10:51:21.231Z",
+   "last_failure_at": "2026-12-21T10:51:21.231Z",
+   "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "hub-docs/FANOUT.md:9f12a0b182aa5e56": {
+   "file": "hub-docs/FANOUT.md",
+   "block_hash": "9f12a0b182aa5e56",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T10:51:28.604Z",
+   "last_failure_at": "2026-12-21T10:51:28.604Z",
    "reason": "table-rows-untranslated:1",
    "until": 0
   }
