@@ -9,7 +9,7 @@ tags:
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol
 captured_at: '2026-12-21T10:04:37.938Z'
-translated_at: "2026-12-21T12:19:30.957Z"
+translated_at: "2026-12-21T12:29:03.467Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

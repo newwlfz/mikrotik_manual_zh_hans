@@ -7,7 +7,7 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/7.24/hardware/peripherals
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T12:19:30.957Z"
+translated_at: "2026-12-21T12:29:03.467Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -36,7 +36,7 @@ RouterOS v7 支持以下蜂窝调制解调器：
 
 ## 蜂窝调制解调器 {#cellular-modems-1}
 
-| 型号 | vendor-id | device-id | 测试过的 RouterOS 版本 | 备注 | 格式 |
+| 型号 | 供应商 ID | 设备 ID | 测试过的 RouterOS 版本 | 备注 | 格式 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Alcatel IK40 |  |  | v6.41RC11 | LTE 接口，调制解调器只能通过其配置网页进行配置。 | USB |
 | Alcatel IK41 |  |  | v6.48 | 免配置 LTE 接口 | USB |
@@ -94,7 +94,7 @@ RouterOS v7 支持以下蜂窝调制解调器：
 | R11e-4G | 0x2cd2 | 0x0003 | v6.42 | LTE 接口。支持多个 APN 透传。 | MiniPCI-e |
 | R11e-LTE6 | 0x2cd2 | 0x0004 | v6.39.2 | LTE 接口。支持多个 APN 透传。 | MiniPCI-e |
 | R11e-LTE | 0x2cd2 | 0x0001 | v6.39.2 | LTE 接口。支持多个 APN 透传。 | MiniPCI-e |
-| Sierra Netgear AirCard 320U |  |  | 6.41 | 客户已使用固件 03.05.23 测试该调制解调器 | USB |
+| Sierra Netgear AirCard 320U |  |  | 6.41 | 该调制解调器已使用自定义固件 03.05.23 进行测试 | USB |
 | Sierra wireless MC73xx |  |  | v6.xx(ppp) v7.xx (LTE) | 可用！PPP 接口。从 v7.xx 起，在调制解调器切换为向外提供 MBIM 接口后，将支持 LTE 接口。MC7304 已使用固件 SWI9X15C\_05.05.67.00 测试 | MiniPCI-e |
 | Sierra Wireless MC7430 |  |  | v6.xx 及更高版本 | 数据通道 2，信息通道 2，调制解调器初始化：AT+CGATT=0，拨号命令：AT+CGATT=1;D\*99#，还需要隔离 3.0 引脚（PINS:23,25,27,31,33） | MiniPCI-e |
 | Sierra Wireless MC74xx |  |  | v7.1 | 对具有 MBIM 接口/USB 组合的调制解调器提供基本功能支持 | mini-PCIe |

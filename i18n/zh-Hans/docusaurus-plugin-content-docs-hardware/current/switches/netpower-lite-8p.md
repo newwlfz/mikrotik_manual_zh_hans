@@ -3,7 +3,7 @@ title: "netPower Lite 8P"
 slug: /netpower-lite-8p
 source: https://manual.mikrotik.com/hardware/netpower-lite-8p
 captured_at: '2026-12-21T10:04:38.427Z'
-translated_at: "2026-12-21T12:19:30.957Z"
+translated_at: "2026-12-21T12:29:03.467Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

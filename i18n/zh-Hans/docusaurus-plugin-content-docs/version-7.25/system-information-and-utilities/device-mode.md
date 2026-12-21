@@ -5,7 +5,7 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/device-mode
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T12:19:30.957Z"
+translated_at: "2026-12-21T12:29:03.467Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -153,7 +153,7 @@ Columns: NAME, INTERFACE, PROFILE, IDLE-TIMEOUT
 | [**电子邮件**](/docs/system-information-and-utilities/e-mail) | `/tool/e-mail` | 否 | 是 | 是 | 是 |
 | [**Fetch**](/docs/system-information-and-utilities/fetch) | `/tool/fetch` | 否 | 是 | 是 | 是 |
 | [**Hotspot**](/docs/authentication-authorization-accounting/hotspot-captive-portal) | `/ip/hotspot` | 否 | 否 | 是 | 是 |
-| **安装任意版本** | RouterOS 将不再允许安装低于 **allowed-versions** 列表的版本。 | 否 | 否 | 否 | 否 |
+| **安装任意版本** | RouterOS 将不再允许安装版本号低于 **allowed-versions** 列表的版本。 | 否 | 否 | 否 | 否 |
 | [**IPsec**](/docs/virtual-private-networks/ipsec) | `/ip/ipsec` | 是 | 是 | 是 | 是 |
 | [**L2TP**](/docs/virtual-private-networks/l2tp) | `/interface/l2tp-server`, `/interface/l2tp-client` | 是 | 是 | 是 | 是 |
 | [**分区**](/docs/system-information-and-utilities/partitions) | `/partitions` —— 不允许更改分区数量。如果路由器无法启动，仍可引导进入其他分区。崩溃恢复不受限制。 | 否 | 否 | 否 | 否 |
