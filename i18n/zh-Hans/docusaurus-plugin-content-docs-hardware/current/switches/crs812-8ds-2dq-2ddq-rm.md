@@ -3,6 +3,10 @@ title: "CRS812-8DS-2DQ-2DDQ-RM"
 slug: /crs812-8ds-2dq-2ddq-rm
 source: https://manual.mikrotik.com/hardware/crs812-8ds-2dq-2ddq-rm
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS812-8DS-2DQ-2DDQ-RM](/img/0336e04dd1dd22e2.jpg)
@@ -108,7 +112,7 @@ Marvell Prestera 交换芯片功能用户手册
 - IP：20。
 支持的 SFP 模块请参阅 [MikroTik 有线接口兼容性](./docs/wired-connections/mikrotik-wired-interface-compatibility/) 表。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 当路由器使用合适的电源通电时，POWER1 和 POWER2 LED 亮起。
 - USER LED 指示设备启动进入不同模式时的状态，例如重置配置或为 theNetinstall 实用程序启动设备。

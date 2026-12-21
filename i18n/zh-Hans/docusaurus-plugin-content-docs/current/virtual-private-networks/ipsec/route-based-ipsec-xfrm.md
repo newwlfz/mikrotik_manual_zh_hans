@@ -9,7 +9,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/route-based-ipsec-xfrm
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -132,7 +132,7 @@ Flags: A - ACTIVE
 - 该示例使用预共享密钥。在生产环境中请使用证书。
 - 使用默认防火墙时，XFRM 接口不在 `LAN` 接口列表中，因此路由器会丢弃通过该接口到达路由器自身的数据（例如 OSPF 数据包）。请将该接口添加到列表中，或为其添加 accept 规则。
 
-## OSPF over XFRM
+## 基于 XFRM 的 OSPF {#ospf-over-xfrm}
 
 OSPF 可以在 XFRM 接口上运行，其路由会替代第一个示例中的静态路由。此时策略也必须匹配 OSPF 数据包，包括组播 hello 数据包，因此请将 LAN 到 LAN 的策略替换为针对 XFRM 组中所有地址的策略。该策略仅适用于被路由到该接口的流量。
 

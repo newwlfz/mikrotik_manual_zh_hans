@@ -4,10 +4,10 @@ sidebar_position: 1
 title: "MikroTik Beacon Manager：面向 Android 设备"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:46:40.859Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 sidebar_label: "MikroTik Beacon Manager：面向 Android 设备"
 ---
 
@@ -42,7 +42,7 @@ MikroTik Beacon Manager 应用用于配置 Bluetooth 标签（TG-BT5-XX）。由
 
 ![Beacon Manager QR code reader pointed at a TG-BT5-OUT tag, prompt to add the tag](/img/e466c601df2ce7fa.webp)
 
-#### NFC support
+#### NFC 支持 {#nfc-support}
 
 :::info
 本节仅适用于 TG-BT5-OUT 型号

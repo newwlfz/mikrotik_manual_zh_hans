@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T05:16:55.444Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "DDoS 防护"
 ---
 
@@ -107,7 +107,7 @@ SYN 泛洪是一种 DoS 攻击形式，攻击者向目标系统连续发送 SYN 
 
 RouterOS 随后在套接字的 SYN backlog 队列溢出时发送 SYN cookies。SYN cookie 是一种包含小型加密哈希的 SYN-ACK 数据包，响应客户端会通过其 ACK 数据包回显该哈希。如果路由器未在回复数据包中看到此 cookie，则将该连接视为伪造连接并丢弃。SYN cookies 会阻止使用 TCP 扩展，可能降低某些服务的性能，例如 SMTP 中继。
 
-## SYN-ACK floods
+## SYN-ACK 泛洪攻击 {#syn-ack-floods}
 
 SYN-ACK 洪水攻击是向目标服务器以高速率发送伪造 SYN-ACK 数据包的攻击方式。服务器处理此类乱序数据包（不在常规 SYN、SYN-ACK、ACK TCP 三次握手内）需要大量资源。服务器可能忙于处理攻击流量而无法处理合法流量，攻击者从而实现 DoS/DDoS 状态。
 

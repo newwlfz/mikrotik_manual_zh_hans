@@ -3,6 +3,10 @@ title: "Woobm-USB"
 slug: /woobm-usb
 source: https://manual.mikrotik.com/hardware/woobm-usb
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/woobm-usb-f3094688c9b43d936a16bfa69180b4a1.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -138,7 +142,7 @@ Web 界面的默认页面为“**Home**”。在主页中，可以连接并配�
 
 该按钮用于启用 WPS、重置配置并发送邻居发现消息（MNDP）。
 
-### WPS mode
+### WPS 模式 {#wps-mode}
 
 如果按钮按下时间少于 5 秒，则启用 WPS 模式。如果成功连接到接入点，则保存 Woobm 工作站配置并覆盖旧数据。
 

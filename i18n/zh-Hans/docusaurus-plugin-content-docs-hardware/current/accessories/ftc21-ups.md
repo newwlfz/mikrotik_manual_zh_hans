@@ -3,7 +3,7 @@ title: "FTC21-ups"
 slug: /ftc21-ups
 source: https://manual.mikrotik.com/hardware/ftc21-ups
 captured_at: '2026-12-20T08:59:41.843Z'
-translated_at: "2026-12-20T17:53:41.449Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -85,7 +85,7 @@ translation_source: "llm"
 - 将本地网络（LAN）的以太网线连接到 PoE 适配器的 **DATA** 端口；
 - 将电源线连接到适配器，然后插入电源插座。
 
-### PoE Output
+### PoE 输出 {#poe-output}
 
 Ether2 提供无源 PoE-out。输出电压通过硬件开关选择：24 V 或 48 V。输出不进行 802.3af/at 协商。
 
@@ -103,7 +103,7 @@ Ether2 提供无源 PoE-out。输出电压通过硬件开关选择：24 V 或 48
 
 运行时间取决于所连接的负载、电池状态和环境温度。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - PWR LED 指示电源。
 - PoE-in LED 指示 PoE 输入。

@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 [The Things Stack](https://console.cloud.thethings.network/) 是 The Things network 的新版本。
@@ -36,7 +36,7 @@ translation_source: "memory"
 
 - 使用 LNS/CUPS 协议。
 
-### UDP scenario
+### UDP 场景 {#udp-scenario}
 
 :::warning
 [LNS/CUPS](/docs/internet-of-things/lora/user-guides/the-things-stack#lns-and-cups-scenario) 更加安全，建议改用该方式！

@@ -3,6 +3,10 @@ title: "TG-BT5-OUT"
 slug: /tg-bt5-out
 source: https://manual.mikrotik.com/hardware/tg-bt5-out
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/tg-bt5-out-f8723a4bad0b47c3a7e7d2a6701c48df.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -11,7 +15,7 @@ captured_at: '2026-12-21T07:33:13.116Z'
 
 TG-BT5-OUT 是预装电池的即用型 Bluetooth Tag。软件手册可在“支持与下载”部分的各个产品下找到：https://mikrotik.com/products。完整规格和宣传册请参阅 [TG-BT5-OUT 产品页面](https://mikrotik.com/product/tg_bt5_out)。
 
-## Software-related links
+## 软件相关链接 {#software-related-links}
 
 有关如何使用 Android 应用配置该标签的指南，请参见以下链接：
 

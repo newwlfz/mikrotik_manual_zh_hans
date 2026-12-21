@@ -44,7 +44,7 @@ WireGuard 的工作分为两个不同的层：
 > WireGuard 接口（`wg0`）本身所在的 VRF 与内部 UDP 套接字所使用的 `vrf` 参数指定的 VRF 不同，这是完全正常的。
 :::
 
-### Read-only properties
+### 只读属性 {#read-only-properties}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -121,7 +121,7 @@ PersistentKeepalive = 25"
 ```
 :::
 
-### Read-only properties
+### 只读属性 {#read-only-properties-1}
 
 | 属性 | 说明 |
 | :-- | :-- |
@@ -254,9 +254,9 @@ add action=accept chain=forward dst-address=10.1.101.0/24 src-address=10.1.202.0
 add action=accept chain=forward dst-address=10.1.202.0/24 src-address=10.1.101.0/24
 ```
 
-## RoadWarrior WireGuard tunnel
+## RoadWarrior WireGuard 隧道 {#roadwarrior-wireguard-tunnel}
 
-### RouterOS configuration
+### RouterOS 配置 {#routeros-configuration}
 
 添加新的 WireGuard 接口，并为其分配 IP 地址。
 
@@ -361,7 +361,7 @@ Endpoint = example.com:13231
 
 保存并激活
 
-## Multi-WAN setup
+## 多 WAN 设置 {#multi-wan-setup}
 
 WireGuard 并不存在服务器与客户端之间的关系，两端都可以充当端点；如果两端在各自的配置中定义了端点，两端都会向对方持续发送 UDP 握手消息（情况并非总是如此，因为可以在对端设置中启用“responder” 选项，从而模拟服务器与客户端的行为：此时“服务器”对端只会回复来自“客户端”对端的握手消息，而不会主动发送握手消息）。  
 由于上述隧道建立过程的特点，WireGuard 隧道不同端点的握手消息会被视为两个独立的连接。  
@@ -395,7 +395,7 @@ add action=masquerade chain=srcnat log=yes out-interface=ether3 comment="ensure 
   
 该规则集确保 WireGuard 隧道建立在接收到传入握手的接口上。
 
-## 2FA setup
+## 2FA 设置 {#2fa-setup}
 
 [HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 服务在 RouterOSv7 中可绑定到 WireGuard 接口。管理员因此可以将 WireGuard 的高性能加密与 HotSpot 的强制门户功能结合起来，通过本地数据库、User Manager 或 RADIUS 支持额外的用户级认证；OTP 功能还能进一步增强安全性。
 

@@ -8,10 +8,11 @@ tags:
   - 'switchos'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/swos/gpen21
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "GPEN21 系列手册"
+translation_source: "llm"
 ---
 
 ## 摘要 {#summary}
@@ -252,14 +253,14 @@ VLAN 配置示例取自 [CSS610 交换机用户手册](https://help.mikrotik.com
 
 **静态主机属性**
 
-| Property | Description |
+| 属性 | 说明 |
 | --- | --- |
 | **Ports** | 数据包应转发到的端口 |
 | **MAC** | MAC 地址 |
 
 **动态主机属性（只读）**
 
-| Property | Description |
+| 属性 | 说明 |
 | --- | --- |
 | **Port** | 数据包应转发到的端口 |
 | **MAC** | 学习到的 MAC 地址 |

@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T06:44:48.351Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "常规属性"
 ---
 
@@ -163,7 +163,7 @@ Join EUI 的示例如下：**E0 E1 E2 01 02 03 04 05**。它由 8 个八位组�
 
 结果，只有“JOIN EUI=**E0 E1 E2 01 02 03 04 05**”的节点负载会被转发，而其他任何可能的 JOIN EUI 都会被黑名单规则丢弃。
 
-## Network ID
+## 网络 ID {#network-id}
 
 网关会将它收到的每一个 LoRaWAN 载荷都转发给服务器。这也包括邻近 LoRaWAN 节点的载荷。转发所有内容可能并不理想，例如，这会增加所使用的数据量（并直接影响 ISP 套餐费用）。
 

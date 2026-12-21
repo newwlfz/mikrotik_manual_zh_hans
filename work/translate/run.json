@@ -1,22 +1,529 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T09:04:12.186Z",
- "finished_at": "2026-12-21T09:06:24.485Z",
+ "started_at": "2026-12-21T09:33:51.434Z",
+ "finished_at": "2026-12-21T09:50:01.148Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 0,
- "translated_blocks": 0,
+ "translated": 740,
+ "translated_blocks": 482,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 0,
- "tm_reused": 0,
- "pages": 0,
- "block_errors": [],
+ "llm_translated": 482,
+ "tm_reused": 258,
+ "pages": 437,
+ "block_errors": [
+  {
+   "file": "docs-7.24/cli-reference/iot/mqtt/brokers.md",
+   "reason": "structure",
+   "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\"></ArgTableRow>"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/switch-chip-features.md",
+   "reason": "echo",
+   "sample": "| 交换芯片 | 端口交换 | 端口镜像 | TX 限制¹ | RX 限制¹ | 主机表 | VLAN 表² | 规则表 | | :-- | :--: | :-"
+  },
+  {
+   "file": "docs-7.24/getting-started/installation-and-upgrade/packages.md",
+   "reason": "not_translated",
+   "sample": "| 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” | | :--- | :---"
+  },
+  {
+   "file": "docs-7.24/getting-started/networking-fundamentals.md",
+   "reason": "echo",
+   "sample": "| TCP/IP | OSI 模型 | 协议 | |:--|:--|:--| | 应用层 | 应用层 | DNS、DHCP、HTTP、SSH 等 | | | 表"
+  },
+  {
+   "file": "docs-7.24/containers/apps/available-apps.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| App | Description | | --------------------- | --------------------------------"
+  },
+  {
+   "file": "docs-7.24/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
+   "reason": "echo",
+   "sample": "| 制造商数据 | Hex | 说明 | | --- | --- | --- | | 02010615ff4f090100cea6000000000200a01"
+  },
+  {
+   "file": "docs-7.24/system-information-and-utilities/device-mode.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| **功能 / 属性** | **Home** | **Basic** | **Advanced** | **ROSE** | | :-- | :-- | :"
+  },
+  {
+   "file": "docs-7.24/network-management/dhcp.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| Property | Description | | :-- | :-- | | **address** (*IP*; Default: **0.0.0.0"
+  },
+  {
+   "file": "docs-7.24/virtual-private-networks/ipsec.md",
+   "reason": "echo",
+   "sample": "| CPU | DES 和 3DES | | | | AES-CBC | | | | AES-CTR | | | | AES-GCM | | | | | :--"
+  },
+  {
+   "file": "docs-7.24/system-information-and-utilities/services.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| Proto/Port | Description | | :-- | :-- | | <strong>20/tcp</strong> | FTP 数据连接 "
+  },
+  {
+   "file": "docs-7.24/wireless/abgn/interworking-profiles.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## Hotspot 2.0"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | High | 时间关键型 P"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "#### `VLAN Map`"
+  },
+  {
+   "file": "docs-7.24/hardware/peripherals.md",
+   "reason": "echo",
+   "sample": "| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | :"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/certificates.md",
+   "reason": "echo",
+   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | Amazon | Amazon Root CA 1 | `8418CC8"
+  },
+  {
+   "file": "docs-7.24/authentication-authorization-accounting/certificates.md",
+   "reason": "echo",
+   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | DigiCert Inc | DigiCert Global Root "
+  },
+  {
+   "file": "docs-7.24/developer-guides/rest-api.md",
+   "reason": "echo",
+   "sample": "| HTTP 方法 | CRUD | ROS | 说明 | |:--|:--|:--|:--| | GET | 读取 | print | 获取记录。 | | P"
+  },
+  {
+   "file": "docs-7.24/internet-of-things/lora/user-guides.md",
+   "reason": "echo",
+   "sample": "## [The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack"
+  },
+  {
+   "file": "docs-7.24/wireless/wifi/interworking-for-wifi6.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## Hotspot 2.0"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN Filterin"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | IGMP Snooping¹ | ✓ | | DHC"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | DHCP Snooping¹ | ✓ | | MST"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✗ | | VLAN Filterin"
+  },
+  {
+   "file": "docs-7.24/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
+   "reason": "echo",
+   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可选"
+  },
+  {
+   "file": "docs-7.24/wireless/abgn/capsman.md",
+   "reason": "echo",
+   "sample": "| Property | Description | | :-- | :-- | | **channel** (*list*; Default: ) | 从 C"
+  },
+  {
+   "file": "docs-7.25/cli-reference/iot/mqtt/brokers.md",
+   "reason": "structure",
+   "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\"></ArgTableRow>"
+  },
+  {
+   "file": "docs-7.25/getting-started/installation-and-upgrade/packages.md",
+   "reason": "echo",
+   "sample": "| 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” | | :--- | :---"
+  },
+  {
+   "file": "docs-7.25/bridging-and-switching/quality-of-service.md",
+   "reason": "echo",
+   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | High | 时间关键型 P"
+  },
+  {
+   "file": "docs-7.25/bridging-and-switching/switch-chip-features.md",
+   "reason": "echo",
+   "sample": "| 交换芯片 | 端口交换 | 端口镜像 | TX 限制¹ | RX 限制¹ | 主机表 | VLAN 表² | 规则表 | | :-- | :--: | :-"
+  },
+  {
+   "file": "docs-7.25/getting-started/networking-fundamentals.md",
+   "reason": "echo",
+   "sample": "| TCP/IP | OSI 模型 | 协议 | |:--|:--|:--| | 应用层 | 应用层 | DNS、DHCP、HTTP、SSH 等。 | | | "
+  },
+  {
+   "file": "docs-7.25/authentication-authorization-accounting/certificates.md",
+   "reason": "echo",
+   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | Amazon | Amazon Root CA 1 | `8418CC8"
+  },
+  {
+   "file": "docs-7.25/system-information-and-utilities/device-mode.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 功能/属性 | 操作/不可用的菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- | :-- |"
+  },
+  {
+   "file": "docs-7.25/authentication-authorization-accounting/certificates.md",
+   "reason": "echo",
+   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | DigiCert Inc | DigiCert Global Root "
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/interworking-profiles.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## Hotspot 2.0"
+  },
+  {
+   "file": "docs-7.25/internet-of-things/lora/user-guides.md",
+   "reason": "echo",
+   "sample": "## [The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack"
+  },
+  {
+   "file": "docs-7.25/wireless/wifi/interworking-for-wifi6.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## Hotspot 2.0"
+  },
+  {
+   "file": "docs-7.25/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN Filterin"
+  },
+  {
+   "file": "docs-7.25/bridging-and-switching.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN Filterin"
+  },
+  {
+   "file": "docs-7.25/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN Filterin"
+  },
+  {
+   "file": "docs-7.25/hardware/peripherals.md",
+   "reason": "echo",
+   "sample": "| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | :"
+  },
+  {
+   "file": "docs-7.25/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | IGMP Snooping¹ | ✓ | | DHC"
+  },
+  {
+   "file": "docs-7.25/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | DHCP Snooping¹ | ✓ | | ARP"
+  },
+  {
+   "file": "docs-7.25/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✗ | | MSTP | ✗ | | VLAN Filterin"
+  },
+  {
+   "file": "docs-7.25/virtual-private-networks/ipsec.md",
+   "reason": "echo",
+   "sample": "| CPU | DES 和 3DES | | | | AES-CBC | | | | AES-CTR | | | | AES-GCM | | | | | :--"
+  },
+  {
+   "file": "docs-7.25/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
+   "reason": "not_translated",
+   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可选"
+  },
+  {
+   "file": "docs-7.25/wired-connections/ethernet.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| Property | Description | | :-- | :-- | | <strong>advertise</strong> (since Rou"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/capsman.md",
+   "reason": "echo",
+   "sample": "| Property | Description | | :-- | :-- | | **channel** (*list*; Default: ) | 从 C"
+  },
+  {
+   "file": "docs/cli-reference/iot/mqtt/brokers.md",
+   "reason": "structure",
+   "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\"></ArgTableRow>"
+  },
+  {
+   "file": "docs/authentication-authorization-accounting/user-manager.md",
+   "reason": "echo",
+   "sample": "| User Manager 中的更改 | 向 NAS 发送的请求 | | :-- | :-- | | 限制的速度（`rate-limit-rx`、`rate-"
+  },
+  {
+   "file": "docs/bridging-and-switching/switch-chip-features.md",
+   "reason": "echo",
+   "sample": "| 交换芯片 | 端口交换 | 端口镜像 | TX 限制¹ | RX 限制¹ | 主机表 | VLAN 表² | 规则表 | | :-- | :--: | :-"
+  },
+  {
+   "file": "docs/containers/user-guides/container-rke2-kubernetes.md",
+   "reason": "not_translated",
+   "sample": "### RKE2 container"
+  },
+  {
+   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
+   "reason": "echo",
+   "sample": "| | 过滤 | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting、out"
+  },
+  {
+   "file": "docs/getting-started/installation-and-upgrade/packages.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” | | :--- | :---"
+  },
+  {
+   "file": "docs/internet-of-things/mqtt.md",
+   "reason": "not_translated",
+   "sample": "| Property | Description | | :-- | :-- | | **broker** (*string*; Default: ) | 选择"
+  },
+  {
+   "file": "docs/wireless/abgn/interworking-profiles.md",
+   "reason": "model-kept-english-after-retry",
+   "sample": "## Hotspot 2.0"
+  },
+  {
+   "file": "docs/authentication-authorization-accounting/certificates.md",
+   "reason": "echo",
+   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | Amazon | Amazon Root CA 1 | `8418CC8"
+  },
+  {
+   "file": "docs/authentication-authorization-accounting/certificates.md",
+   "reason": "echo",
+   "sample": "| 组织 | 通用名称 | 主体 ID | | :-- | :-- | :-- | | DigiCert Inc | DigiCert Global Root "
+  },
+  {
+   "file": "docs/bridging-and-switching/quality-of-service.md",
+   "reason": "echo",
+   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | High | 时间关键型 P"
+  },
+  {
+   "file": "docs/developer-guides/scripting/console-inspect.md",
+   "reason": "echo",
+   "sample": "| Type | Symbol | Symbol type | Nested | Nonorm | Text | | :-- | :-- | :-- | :--"
+  },
+  {
+   "file": "docs/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
+   "reason": "echo",
+   "sample": "| Property | Description | | --- | --- | | **Connectable advertisements** (on/of"
+  },
+  {
+   "file": "docs/developer-guides/scripting/console-inspect.md",
+   "reason": "echo",
+   "sample": "| Type | Symbol | Symbol type | Nested | Nonorm | Text | | :-- | :-- | :-- | :--"
+  },
+  {
+   "file": "docs/internet-of-things/bluetooth.md",
+   "reason": "echo",
+   "sample": "| Property | Description | | :-- | :-- | | **ad-structures** (*string*; Default:"
+  },
+  {
+   "file": "docs/system-information-and-utilities/device-mode.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| 功能 / 属性 | 相关操作 / 不可用菜单 | Home | Basic | Advanced | ROSE | | :-- | :-- | :-- | "
+  },
+  {
+   "file": "docs/wireless/abgn/capsman/ap-controller-capsman.md",
+   "reason": "not_translated",
+   "sample": "## The CAP"
+  },
+  {
+   "file": "docs/virtual-private-networks/ipsec.md",
+   "reason": "echo",
+   "sample": "| CPU | DES 和 3DES | | | | AES-CBC | | | | AES-CTR | | | | AES-GCM | | | | | :--"
+  },
+  {
+   "file": "docs/internet-of-things/lora/user-guides.md",
+   "reason": "echo",
+   "sample": "## [The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack"
+  },
+  {
+   "file": "docs/system-information-and-utilities/precision-time-protocol.md",
+   "reason": "echo",
+   "sample": "| 型号 | PTP 端口 | 透明时钟 | | :-- | :-- | :-- | | CCR2116-12G-4S+ | 所有端口 | 否 | | CCR2"
+  },
+  {
+   "file": "docs/getting-started/networking-fundamentals.md",
+   "reason": "echo",
+   "sample": "| TCP/IP | OSI 模型 | 协议 | | :-- | :-- | :-- | | 应用层 | 应用层 | DNS、DHCP、HTTP、SSH 等 |"
+  },
+  {
+   "file": "docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
+   "reason": "table-rows-untranslated:1",
+   "sample": "| PPK 来源 | 描述 | | :-- | :-- | | Static | 持久化、手动配置的密钥。 | | PSK | 一次性动态生成的预共享密钥。可选"
+  },
+  {
+   "file": "docs/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN Filterin"
+  },
+  {
+   "file": "docs/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN Filterin"
+  },
+  {
+   "file": "docs/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN Filterin"
+  },
+  {
+   "file": "docs/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | IGMP Snooping¹ | ✓ | | DHC"
+  },
+  {
+   "file": "docs/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✓ | | DHCP Snooping¹ | ✓ | | ARP"
+  },
+  {
+   "file": "docs/bridging-and-switching.md",
+   "reason": "echo",
+   "sample": "| 功能 | HW Offload | | :-- | :--: | | STP/RSTP | ✗ | | MSTP | ✗ | | VLAN Filterin"
+  },
+  {
+   "file": "docs/hardware/peripherals.md",
+   "reason": "not_translated",
+   "sample": "| 型号 | vendor-id | device-id | 测试的 RouterOS 版本 | 备注 | 格式 | | :-- | :-- | :-- | :"
+  },
+  {
+   "file": "hardware/data-over-powerlines/pwr-line-ap.md",
+   "reason": "echo",
+   "sample": "| 频率范围（适用于相关型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 2400-2"
+  },
+  {
+   "file": "hardware/iot-products/tg-lr82.md",
+   "reason": "echo",
+   "sample": "| | TG-LR82 | | --- | --- | | 温度范围 | -10°C 至 +70°C | | IP 等级 | IP67 | | 电池 | 110"
+  },
+  {
+   "file": "hardware/iot-products/tg-lr92.md",
+   "reason": "echo",
+   "sample": "| | TG-LR92 | | --- | --- | | 温度范围 | -10°C 至 +70°C | | IP 等级 | IP67 | | 电池 | 110"
+  },
+  {
+   "file": "hardware/lte-products/ltap.md",
+   "reason": "echo",
+   "sample": "| 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 2412-2"
+  },
+  {
+   "file": "hardware/routerboard/rb922uags-5hpacd.md",
+   "reason": "echo",
+   "sample": "| 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 5470-5"
+  },
+  {
+   "file": "hardware/switches/netpower-lite-8p.md",
+   "reason": "echo",
+   "sample": "| Standby | 2 · **Capacity (Ah)** 小时，并保持启用状态，直到被阻止或重置 | 很少循环使用、且必须始终保持满电以备 UPS 应"
+  },
+  {
+   "file": "hardware/wireless-systems/netbox-5-ax.md",
+   "reason": "not_translated",
+   "sample": "| 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 5470-5"
+  },
+  {
+   "file": "hardware/wireless-systems/netbox-5.md",
+   "reason": "echo",
+   "sample": "| 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 5470-5"
+  },
+  {
+   "file": "hardware/wireless-systems/disc-lite5.md",
+   "reason": "echo",
+   "sample": "| 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 5470-5"
+  },
+  {
+   "file": "hardware/accessories/mqs.md",
+   "reason": "echo",
+   "sample": "| 频率范围（适用于相关型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 2400-2"
+  },
+  {
+   "file": "hardware/wireless-systems/disc-lite5-ac.md",
+   "reason": "echo",
+   "sample": "| 频率范围（适用于相应型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 5470-5"
+  },
+  {
+   "file": "hardware/lte-products/ltap-mini.md",
+   "reason": "echo",
+   "sample": "| 频率范围（适用于相关型号） | 使用的信道 | 最大输出功率（EIRP） | 限制 | | --- | --- | --- | --- | | 2400-2"
+  },
+  {
+   "file": "hardware/iot-products/tg-lr-setup-guide.md",
+   "reason": "not_translated",
+   "sample": "| 序号 | PIN 模式 | 命令说明 | | --- | --- | --- | | 2 | 可选 | 激活：启用 [RUN](./hardware/tg-"
+  },
+  {
+   "file": "hub-docs/FANOUT.md",
+   "reason": "echo",
+   "sample": "| Hub 变更 | 必须推送的内容 | 必须重新构建的仓库 | 原因 | | --- | --- | --- | --- | | `locales.json`"
+  }
+ ],
  "policy_bilingual": {},
- "heading_untranslated": [],
+ "heading_untranslated": [
+  {
+   "file": "docs-7.24/wireless/abgn/interworking-profiles.md",
+   "heading": "Hotspot 2.0",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
+   "heading": "`VLAN Map`",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.24/internet-of-things/lora/user-guides.md",
+   "heading": "[The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack)",
+   "reason": "echo"
+  },
+  {
+   "file": "docs-7.24/wireless/wifi/interworking-for-wifi6.md",
+   "heading": "Hotspot 2.0",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.25/wireless/abgn/interworking-profiles.md",
+   "heading": "Hotspot 2.0",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs-7.25/internet-of-things/lora/user-guides.md",
+   "heading": "[The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack)",
+   "reason": "echo"
+  },
+  {
+   "file": "docs-7.25/wireless/wifi/interworking-for-wifi6.md",
+   "heading": "Hotspot 2.0",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs/containers/user-guides/container-rke2-kubernetes.md",
+   "heading": "RKE2 container",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs/wireless/abgn/interworking-profiles.md",
+   "heading": "Hotspot 2.0",
+   "reason": "model-kept-english-after-retry"
+  },
+  {
+   "file": "docs/wireless/abgn/capsman/ap-controller-capsman.md",
+   "heading": "The CAP",
+   "reason": "not_translated"
+  },
+  {
+   "file": "docs/internet-of-things/lora/user-guides.md",
+   "heading": "[The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack)",
+   "reason": "echo"
+  }
+ ],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
@@ -138,14 +645,622 @@
   ]
  },
  "pending": {
-  "blocks": 0,
+  "blocks": 90,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 0,
-  "units": 0,
-  "bySection": {},
-  "pageList": [],
+  "pages": 72,
+  "units": 90,
+  "bySection": {
+   "docs": {
+    "blocks": 29,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.25": {
+    "blocks": 22,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "docs-7.24": {
+    "blocks": 25,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "hardware": {
+    "blocks": 13,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   },
+   "hub-docs": {
+    "blocks": 1,
+    "titles": 0,
+    "sidebar_labels": 0,
+    "descriptions": 0
+   }
+  },
+  "pageList": [
+   {
+    "section": "docs",
+    "path": "authentication-authorization-accounting/certificates.md",
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "authentication-authorization-accounting/user-manager.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "bridging-and-switching/quality-of-service.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "bridging-and-switching/switch-chip-features.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "bridging-and-switching.md",
+    "blocks": 6,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "cli-reference/iot/mqtt/brokers.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "containers/user-guides/container-rke2-kubernetes.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "developer-guides/scripting/console-inspect.md",
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "firewall-and-quality-of-service/firewall/raw.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "getting-started/installation-and-upgrade/packages.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "getting-started/networking-fundamentals.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "hardware/peripherals.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "internet-of-things/bluetooth.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "internet-of-things/lora/user-guides.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "internet-of-things/mqtt.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "system-information-and-utilities/device-mode.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "system-information-and-utilities/precision-time-protocol.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "virtual-private-networks/ipsec.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "wireless/abgn/capsman/ap-controller-capsman.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs",
+    "path": "wireless/abgn/interworking-profiles.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "authentication-authorization-accounting/certificates.md",
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "bridging-and-switching/quality-of-service.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "bridging-and-switching/switch-chip-features.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "bridging-and-switching.md",
+    "blocks": 6,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "cli-reference/iot/mqtt/brokers.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "getting-started/installation-and-upgrade/packages.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "getting-started/networking-fundamentals.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "hardware/peripherals.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "internet-of-things/lora/user-guides.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "system-information-and-utilities/device-mode.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "virtual-private-networks/ipsec.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "wired-connections/ethernet.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "wireless/abgn/capsman.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "wireless/abgn/interworking-profiles.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.25",
+    "path": "wireless/wifi/interworking-for-wifi6.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "authentication-authorization-accounting/certificates.md",
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "bridging-and-switching/quality-of-service.md",
+    "blocks": 2,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "bridging-and-switching/switch-chip-features.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "bridging-and-switching.md",
+    "blocks": 4,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "cli-reference/iot/mqtt/brokers.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "containers/apps/available-apps.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "developer-guides/rest-api.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "getting-started/installation-and-upgrade/packages.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "getting-started/networking-fundamentals.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "hardware/peripherals.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "internet-of-things/lora/user-guides.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "network-management/dhcp.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "system-information-and-utilities/device-mode.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "system-information-and-utilities/services.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "virtual-private-networks/ipsec.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "wireless/abgn/capsman.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "wireless/abgn/interworking-profiles.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "docs-7.24",
+    "path": "wireless/wifi/interworking-for-wifi6.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "accessories/mqs.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "data-over-powerlines/pwr-line-ap.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "iot-products/tg-lr-setup-guide.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "iot-products/tg-lr82.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "iot-products/tg-lr92.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "lte-products/ltap-mini.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "lte-products/ltap.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "routerboard/rb922uags-5hpacd.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "switches/netpower-lite-8p.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/disc-lite5-ac.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/disc-lite5.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/netbox-5-ax.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hardware",
+    "path": "wireless-systems/netbox-5.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   },
+   {
+    "section": "hub-docs",
+    "path": "FANOUT.md",
+    "blocks": 1,
+    "title": false,
+    "sidebar_label": false,
+    "description": false
+   }
+  ],
   "pageListTruncated": false
  },
  "pending_comments": 0,
@@ -182,9 +1297,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 0,
-  "completion": 0,
-  "calls": 0
+  "prompt": 626668,
+  "completion": 183240,
+  "calls": 458
  },
  "model": "deepseek-v4.1-flash",
  "error": null

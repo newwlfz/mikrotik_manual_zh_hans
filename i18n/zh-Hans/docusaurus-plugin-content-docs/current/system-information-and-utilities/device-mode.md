@@ -7,7 +7,7 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/device-mode
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -61,7 +61,7 @@ sidebar_label: "设备模式"
 
 截图显示的是路由器已存在 `rose` 配置，并非出厂默认配置。概览为只读。**Update** 操作将启动模式变更，该操作需要物理确认并重启设备（请参阅下一节）。
 
-## Change device-mode
+## 更改 device-mode {#change-device-mode}
 
 使用 [`update`](/docs/cli-reference/system/device-mode/update) 命令更改模式或单个功能。
 
@@ -195,7 +195,7 @@ Netinstall 和 FlashFig 在配置设备时可以设置 **device-mode**、**prote
 | [**邮件**](/docs/system-information-and-utilities/e-mail) | `/tool/e-mail` | 否 | 是 | 是 | 是 |
 | [**Fetch**](/docs/system-information-and-utilities/fetch) | `/tool/fetch` | 否 | 是 | 是 | 是 |
 | [**热点**](/docs/authentication-authorization-accounting/hotspot-captive-portal) | `/ip/hotspot` | 否 | 否 | 是 | 是 |
-| **Install Any Version** | RouterOS 将不再允许安装 **allowed-versions** 列表之外的版本。 | 否 | 否 | 否 | 否 |
+| **安装任意版本** | RouterOS 将不再允许安装 **allowed-versions** 列表之外的版本。 | 否 | 否 | 否 | 否 |
 | [**IPsec**](/docs/virtual-private-networks/ipsec) | `/ip/ipsec` | 是 | 是 | 是 | 是 |
 | [**L2TP**](/docs/virtual-private-networks/l2tp) | `/interface/l2tp-server`, `/interface/l2tp-client` | 是 | 是 | 是 | 是 |
 | [**分区**](/docs/system-information-and-utilities/partitions) | `/partitions` — 不允许更改分区数量。如果路由器无法启动，仍可引导至其他分区。崩溃恢复不受限制。 | 否 | 否 | 否 | 否 |

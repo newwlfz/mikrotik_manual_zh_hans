@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "AWS LoRaWAN 配置"
 ---
 
@@ -86,7 +86,7 @@ sidebar_label: "AWS LoRaWAN 配置"
 
 ### 服务器配置 {#server-configuration}
 
-#### LNS scenario
+#### LNS 场景 {#lns-scenario}
 
 转到 **IoT>LoRa>Servers** 选项卡，并添加一个新服务器：
 
@@ -105,7 +105,7 @@ sidebar_label: "AWS LoRaWAN 配置"
 
 然后，**启用** LoRa 接口。
 
-#### CUPS scenario
+#### CUPS 场景 {#cups-scenario}
 
 转到 **IoT>LoRa>Servers** 选项卡，并添加一个新服务器：
 

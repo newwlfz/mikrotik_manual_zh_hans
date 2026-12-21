@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "Kaa IoT 设置"
 ---
 
@@ -70,7 +70,7 @@ b) 在“**Home>Device management>Devices**”下，单击“**Add device**”�
 
 接下来只需使用 MQTT 或 HTTP 将路由器连接到服务器，发布一些数据，并自定义第一个仪表板，以便更轻松地将其可视化。
 
-## RouterOS configuration
+## RouterOS 配置 {#routeros-configuration}
 
 首先，设备应能访问互联网。请参阅[首次配置](/docs/getting-started/first-time-configuration)指南。
 

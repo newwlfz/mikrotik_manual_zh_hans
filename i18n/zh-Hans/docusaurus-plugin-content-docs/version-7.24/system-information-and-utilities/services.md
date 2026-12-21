@@ -7,9 +7,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/services
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "服务"
-translated_at: "2026-12-13T23:46:09.377Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -118,9 +118,9 @@ Columns: NAME, NETNS, CONTAINER, PORT, PROTO, LOCAL, REMOTE
 | <strong>67/udp</strong> | 引导协议或 <a href="/docs/network-management/dhcp#dhcp-server">DHCP Server</a> |
 | <strong>68/udp</strong> | 引导协议或 <a href="/docs/network-management/dhcp#dhcp-client">DHCP Client</a> |
 | <strong>80/tcp</strong> | 万维网 HTTP |
-| <strong>123/udp</strong> | 网络时间协议（<a href="/docs/system-information-and-utilities/ntp">NTP</a> |
-| <strong>161/udp</strong> | 简单网络管理协议（<a href="/docs/diagnostics-monitoring-and-troubleshooting/snmp">SNMP</a> |
-| <strong>179/tcp</strong> | 边界网关协议（<a href="/docs/user-guides/routing-and-networking-protocols/unicast/bgp">BGP</a> |
+| <strong>123/udp</strong> | 网络时间协议（<a href="/docs/system-information-and-utilities/ntp">NTP</a>） |
+| <strong>161/udp</strong> | 简单网络管理协议（<a href="/docs/diagnostics-monitoring-and-troubleshooting/snmp">SNMP</a>） |
+| <strong>179/tcp</strong> | 边界网关协议（<a href="/docs/user-guides/routing-and-networking-protocols/unicast/bgp">BGP</a>） |
 | <strong>443/tcp</strong> | 安全套接层（SSL）加密 HTTP |
 | <strong>500/udp</strong> | Internet 密钥交换（IKE）协议 |
 | <strong>520/udp 521/udp</strong> | <a href="/docs/user-guides/routing-and-networking-protocols/unicast/rip">RIP</a> 路由协议 |
@@ -139,7 +139,7 @@ Columns: NAME, NETNS, CONTAINER, PORT, PROTO, LOCAL, REMOTE
 | <strong>5246,5247/udp</strong> | <a href="/docs/wireless/abgn/capsman/ap-controller-capsman">CAPsMAN</a> |
 | <strong>5350/udp</strong> | NAT-PMP 客户端 |
 | <strong>5351/udp</strong> | NAT-PMP 服务器 |
-| <strong>5678/udp</strong> | Mikrotik 邻居发现协议 |
+| <strong>5678/udp</strong> | MikroTik 邻居发现协议 |
 | <strong>6343/tcp</strong> | 默认 OpenFlow 端口 |
 | <strong>8080/tcp</strong> | HTTP Web Proxy |
 | <strong>8291/tcp</strong> | <a href="/docs/management-tools/winbox">Winbox</a> |
@@ -147,7 +147,7 @@ Columns: NAME, NETNS, CONTAINER, PORT, PROTO, LOCAL, REMOTE
 | <strong>8729/tcp</strong> | API-SSL |
 | <strong>20561/udp</strong> | MAC winbox |
 | <strong>/1</strong> | ICMP |
-| <strong>/2</strong> | [Multicast |
+| <strong>/2</strong> | [组播 |
 | <strong>/4</strong> | <a href="/docs/virtual-private-networks/ipip">IPIP</a> 封装 |
 | <strong>/41</strong> | IPv6（封装） |
 | <strong>/46</strong> | RSVP TE 隧道 |
@@ -155,7 +155,7 @@ Columns: NAME, NETNS, CONTAINER, PORT, PROTO, LOCAL, REMOTE
 | <strong>/50</strong> | IPv4 封装安全载荷（ESP） |
 | <strong>/51</strong> | IPv4 认证头（AH） |
 | <strong>/89</strong> | <a href="/docs/user-guides/routing-and-networking-protocols/unicast/ospf">OSPF</a> 路由协议 |
-| <strong>/103</strong> | [Multicast |
+| <strong>/103</strong> | [组播 |
 | <strong>/112</strong> | <a href="/docs/high-availability-solutions/vrrp">VRRP</a> |
 
 ## Web 服务器 {#web-server}

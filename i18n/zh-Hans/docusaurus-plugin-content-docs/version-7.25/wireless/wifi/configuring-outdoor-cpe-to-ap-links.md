@@ -7,9 +7,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/wifi/configuring-outdoor-cpe-to-ap-links
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "配置室外 CPE 到 AP 的链路"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -27,7 +27,7 @@ translation_source: "llm"
 本指南适用于运行 `wifi-qcom` 软件包/驱动程序的 802.11 AX 设备。
 :::
 
-## AP setup
+## AP 设置 {#ap-setup}
 
 ### 频率选择 {#frequency-selection}
 
@@ -83,7 +83,7 @@ set [ find default-name=wifi1 ] channel.frequency=5500 configuration.country=Lat
 
 ### 其他需要考虑的设置 {#other-settings-to-consider}
 
-#### Scenario #1
+#### 场景 #1 {#scenario-1}
 
 如果拓扑中已有负责为网络分配 IP 地址的 DHCP 服务器，并且希望将 AP 部署在其后方：
 
@@ -93,7 +93,7 @@ set [ find default-name=wifi1 ] channel.frequency=5500 configuration.country=Lat
 2. 在该网桥上配置 [DHCP 客户端](/docs/network-management/dhcp/client)，或者改为静态添加 [IP 地址](/docs/getting-started/networking-fundamentals#address-configuration) 和 [默认路由](/docs/user-guides/routing-and-networking-protocols/routing-decision#default-route)。
 3. 如有需要，更改[接口列表成员](/docs/cli-reference/interface/list/member)的角色。
 
-#### Scenario #2
+#### 场景 #2 {#scenario-2}
 
 如果希望由 AP 自身为站点充当 DHCP 服务器：
 
@@ -128,7 +128,7 @@ set [ find default-name=wifi1 ] channel.frequency=5500 configuration.country=Lat
 
 ### 其他需要考虑的设置 {#other-settings-to-consider-1}
 
-#### Scenario #1
+#### 场景 #1 {#scenario-1-1}
 
 场景：将 Station 的 WiFi 接口归类为“WAN”接口，从而使 Station 的客户端隐藏在 [NAT](/docs/firewall-and-quality-of-service/firewall/nat) 之后。这是应用于大多数 CPE 设备的出厂配置。
 
@@ -143,7 +143,7 @@ set [ find default-name=wifi1 ] channel.frequency=5500 configuration.country=Lat
 3. 为 WiFi 接口配置 [DHCP-client](/docs/network-management/dhcp/client) 或 [静态 IP](/docs/getting-started/networking-fundamentals#address-configuration)，并配置[默认路由](/docs/user-guides/routing-and-networking-protocols/routing-decision)。
 4. 在 WiFi 设置中配置 [`mode=station`](/docs/wireless/user-guides/wireless-station-modes#mode-station)。
 
-#### Scenario #2
+#### 场景 #2 {#scenario-2-1}
 
 在该场景中，可以桥接 station 的端口，从而使 CPE 本身以及 CPE 的所有客户端都从 AP 获取 DHCP 地址。
 

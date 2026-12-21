@@ -9,7 +9,7 @@ tags:
   - 'ieee-1588'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/precision-time-protocol
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -96,7 +96,7 @@ offset          = (t2 - t1) - mean path delay
 
 路径上的透明时钟会将其驻留时间添加到 Sync（或 Follow_Up）和 Delay_Req 报文的校正字段中，从时钟会将该时间移除，因此在交换机内部排队所花费的时间不计入路径延迟。
 
-### One-step and two-step
+### 一步模式和两步模式 {#one-step-and-two-step}
 
 两步主时钟在单独的 Follow_Up 报文中发送 t1，而一步主时钟将 t1 写入 Sync 报文本身，并且不发送 Follow_Up。RouterOS 采用两步模式发送。作为从时钟，RouterOS 无需任何配置即可与一步和两步主时钟同步。
 
@@ -109,7 +109,7 @@ offset          = (t2 - t1) - mean path delay
 
 在 RouterOS 中，802.1AS 配置文件使用 P2P，其他配置文件使用 E2E（`delay-mode=auto`）。G.8275.1 配置文件仅允许 E2E。路径上的每个时钟必须使用相同的机制。
 
-## Configure PTP
+## 配置 PTP {#configure-ptp}
 
 配置分为两步：在 [`/system/ptp`](/docs/cli-reference/system/ptp) 中创建 PTP 配置文件，然后在 [`/system/ptp/port`](/docs/cli-reference/system/ptp/port) 中分配参与该配置文件的端口。
 
@@ -339,7 +339,7 @@ slave-port-delay: 306 ns
 
 当时钟通过边界时钟同步时，`master-clock-id` 为边界时钟，`gm-clock-id` 仍为主时钟。
 
-## Troubleshoot PTP
+## PTP 故障排查 {#troubleshoot-ptp}
 
 按以下顺序检查 PTP 实例及其端口：
 

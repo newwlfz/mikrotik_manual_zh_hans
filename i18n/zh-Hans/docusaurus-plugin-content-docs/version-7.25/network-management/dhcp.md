@@ -6,9 +6,9 @@ tags:
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/7.25/network-management/dhcp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:14:39.054Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -16,7 +16,7 @@ translation_source: "llm"
 
 RouterOS 按照 RFC 2131 实现 IPv4 的 DHCP，按照 RFC 8415 实现 DHCPv6，并分别为二者提供客户端、服务器和中继。
 
-## RouterOS components
+## RouterOS 组件 {#routeros-components}
 
 | 组件 | 菜单 | 用途 |
 | :-- | :-- | :-- |

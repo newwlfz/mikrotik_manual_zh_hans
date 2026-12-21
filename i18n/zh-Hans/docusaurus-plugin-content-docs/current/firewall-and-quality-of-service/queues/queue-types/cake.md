@@ -197,7 +197,7 @@ CAKE 需要了解每个数据包在瓶颈链路上占用的时间。CAKE 可见�
 
 手动配置时，`cake-overhead` 的取值范围为 -64 到 256 字节。`cake-mpu` 的取值范围为 0 到 256 字节，不能为负数。使用 ATM 信元成帧时设置 `cake-atm=atm`，使用 PTM 编码时设置 `cake-atm=ptm`。
 
-## RTT Schemes
+## RTT 方案 {#rtt-schemes}
 
 CAKE 队列规则使用往返时间（RTT）来调整其主动队列管理参数。新建的 CAKE 队列类型没有方案，且 `cake-rtt=100ms`，与 `internet` 方案的值相同。除非已知典型流量的 RTT，否则请保留该值。方案越短，反应越快，但如果该值低于实际路径 RTT，则可能降低长连接流的吞吐量，在低速率链路上尤其如此。该设置无需与每个流完全匹配；实际 RTT 在大约一个数量级范围内通常都能良好工作。
 
@@ -234,7 +234,7 @@ CAKE 根据源地址、目标地址、传输协议、源端口和目标端口识
 
 当路由器执行 NAT 时，设置 `cake-nat=yes`，以便 CAKE 隔离内部地址和端口。保持使用 `triple-isolate`，除非拓扑需要特定的单向模式。常见的 `dual-srchost` 用于上行、`dual-dsthost` 用于下行的组合，主要适用于 CAKE 无需执行 NAT 查找即可看到所需主机地址的情况。当其他设备执行 NAT，或经硬件卸载的流量绕过 CAKE 时，NAT 查找无效。
 
-## ACK filter
+## ACK 过滤 {#ack-filter}
 
 ACK 过滤可移除冗余的 TCP 确认数据包，避免其消耗窄发送链路的容量。从 `cake-ack-filter=filter` 开始使用；仅当测试表明额外过滤不会降低 TCP 性能时，才使用 `cake-ack-filter=aggressive`。设置 `cake-ack-filter=none` 以禁用该功能。
 

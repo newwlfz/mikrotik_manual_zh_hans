@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 9 月 29 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 9 月 29 日的文档变更摘要。
@@ -28,7 +32,7 @@ sidebar_label: "文档更新 - 2026 年 9 月 29 日"
 -   **[服务](/docs/system-information-and-utilities/services)**：API 示例现在使用 `available-from`，而不是已弃用的 `address`，输出在 RouterOS 7.26 上捕获。
     
 
-## Firewall & QoS
+## 防火墙与 QoS {#firewall--qos}
 
 -   **[DDoS protection](/docs/firewall-and-quality-of-service/user-guides/ddos-protection)**：使用另一台路由器作为攻击方和服务器进行了测试。检测在默认配置的 forward 链中生效。但对于端口转发的服务，raw drop 规则从未匹配，因为它在目的 NAT 之前看到的是路由器的公网地址。该页面现已增加一条 forward 链规则，在 NAT 之后丢弃检测到的地址对，并在检查命令中显示其计数器。
 
@@ -41,7 +45,7 @@ sidebar_label: "文档更新 - 2026 年 9 月 29 日"
 
 -   **[REST API](/docs/developer-guides/rest-api)**：路由器到路由器的 `/tool/fetch` 示例现在会说明调用方路由器尚未导入 CA 证书时显示的错误（`no trusted CA certificate found`）。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[/system/clock](/docs/cli-reference/system/clock)、[/system/clock/manual](/docs/cli-reference/system/clock/manual)**：所有描述均已更正：包括启动时和重新启用时的自动检测、日期限制、`get gmt-offset` 返回秒数，以及 `dst-start` 和 `dst-end` 中省略部分的重置方式。
 -   **[/tool/fetch](/docs/cli-reference/tool/fetch)**：已根据 fetch 发送的请求核对全部 35 行：

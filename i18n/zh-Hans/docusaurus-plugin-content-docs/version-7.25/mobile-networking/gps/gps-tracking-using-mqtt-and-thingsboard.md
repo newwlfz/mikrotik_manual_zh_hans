@@ -11,7 +11,7 @@ sidebar_label: "使用 MQTT 和 ThingsBoard 进行 GPS 跟踪"
 translated_at: "2026-12-17T07:12:59.075Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 许多 RouterOS 设备支持 [GPS](/docs/mobile-networking/gps/gps-tracking-using-mqtt-and-thingsboard)。该功能使 RouterOS 能够确定其 GPS 接收器的精确位置。GPS 坐标会给出当前位置的纬度与经度值（以及其他参数）。
@@ -32,7 +32,7 @@ ThingsBoard 提供云解决方案以及不同的本地安装选项（适用于�
 
 继续操作之前，请确保 ThingsBoard 已启动并运行，且能够访问其 WEB 管理门户。确认 MQTT 端口已开放和/或已正确进行端口转发。
 
-### ThingsBoard preparation
+### ThingsBoard 准备工作 {#thingsboard-preparation}
 
 :::info
 为简便起见，本示例将展示 [access-token](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#access-token-scenario-1) 和 [通过 access-token 进行单向 SSL 通信](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#one-way-ssl-communication-scenario) 两种场景，但你也可以使用其他可用选项。
@@ -75,7 +75,7 @@ Where:
 - `username` 由 MQTT broker 决定，本例中是 ThingsBoard 管理门户中生成的“access token”。
 - `ssl` 启用 SSL MQTT 通信。
 
-### MQTT publish
+### MQTT 发布 {#mqtt-publish}
 
 可使用以下命令，通过静态消息测试 MQTT 发布：
 

@@ -3,6 +3,10 @@ title: "RB951-series"
 slug: /rb951-series
 source: https://manual.mikrotik.com/hardware/rb951-series
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/rb951-series-2b4583c5758dec1752b6db08693ce82e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -72,7 +76,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -136,7 +140,7 @@ reset 按钮有三种功能：
 
 设备必须对终端用户设备应用锁定软件包（来自制造商的固件版本），以防止终端用户重新配置。产品标注有国家代码“-EG”。将设备更新到最新版本，以确保符合当地监管机构的规定。终端用户有责任遵守当地国家法规，包括在合法频率信道内运行、输出功率、布线要求以及动态频率选择（DFS）要求。所有 MikroTik 无线设备必须由专业人员安装。
 
-## Models: RB951G-2HnD
+## 型号：RB951G-2HnD {#models-rb951g-2hnd}
 
 ### Federal Communication Commission Interference Statement
 
@@ -174,7 +178,7 @@ Cet appareil numérique de la classe [B] est conforme à la norme NMB-003 du Can
 
 CAN ICES-003 (B) / NMB-003 (B)
 
-## Models: RB951Ui-2HnDr2
+## 型号：RB951Ui-2HnDr2 {#models-rb951ui-2hndr2}
 
 ### Federal Communication Commission Interference Statement
 

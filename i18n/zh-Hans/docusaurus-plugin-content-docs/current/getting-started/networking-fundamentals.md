@@ -11,7 +11,7 @@ tags:
 source: https://manual.mikrotik.com/docs/getting-started/networking-fundamentals
 captured_at: '2026-12-18T09:09:40.362Z'
 pagination_prev: null
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -27,7 +27,7 @@ sidebar_label: "网络基础"
 
 **OSI 模型**和 **TCP/IP 模型**将网络通信划分为多个层。每一层使用下一层的服务，并向上一层提供服务。
 
-### OSI Model
+### OSI 模型 {#osi-model}
 
 开放系统互连（OSI）模型共有七层。它被设计为构建网络系统的标准架构。如今它主要用作教学工具，因为真实网络并不像该模型所描述的那样严格分层。
 
@@ -39,7 +39,7 @@ sidebar_label: "网络基础"
 - **第 2 层（数据链路层）**：将数据承载于链路头中，例如 802.3（Ethernet）或 802.11（无线），称为帧。该层还处理链路上的流量控制。
 - **第 1 层（物理层）**：发送和接收比特的介质：电信号或无线电信号以及硬件接口。
 
-### TCP/IP model
+### TCP/IP 模型 {#tcpip-model}
 
 TCP/IP 模型与 OSI 模型目的相同，但它与当今网络所使用的协议相对应，因此在实际故障排查中更为实用。它分为四层：
 
@@ -80,7 +80,7 @@ Columns: NAME, MTU, MAC-ADDRESS, ARP
 - **广播**：帧被发送到特殊地址 `FF:FF:FF:FF:FF:FF`。二层网络上的每个节点都会接受它，交换机则将其转发到所有端口。
 - **组播**：帧被发送到组播地址，并由所有配置为监听该地址的节点接收。
 
-## IP Networking
+## IP 网络 {#ip-networking}
 
 以太网足以在同一以太网网络的两个节点之间交付数据，但无法跨越其他网络交付到数跳之外的节点。为此，网络层（OSI 第 3 层）使用 Internet Protocol（IP），为每台主机分配唯一的逻辑地址。
 
@@ -92,7 +92,7 @@ Columns: NAME, MTU, MAC-ADDRESS, ARP
 
 IP 网络是地址的一个范围，**netmask** 指明地址中哪一部分标识网络。子网掩码通常写成标识网络的位数，例如 `/24`。同一掩码也可以用点分十进制表示法书写：24 位子网掩码为 `255.255.255.0`。
 
-### IPv4 Addresses
+### IPv4 地址 {#ipv4-addresses}
 
 IPv4 地址有四个字节，分为四个 8 位字段，称为八位组。每个八位组写成十进制数，各八位组之间用点分隔。例如：
 
@@ -128,7 +128,7 @@ IPv4 地址有四个字节，分为四个 8 位字段，称为八位组。每个
 - `192.0.2.0/24`、`198.51.100.0/24`、`203.0.113.0/24`：文档用途。
 - `169.254.0.0/16`：当没有其他可用地址时，主机自行分配的链路本地地址。
 
-#### Point-to-point addressing
+#### 点对点寻址 {#point-to-point-addressing}
 
 点对点链路是仅包含两个节点的三层网络，例如用一根线缆连接的两台路由器。为节省地址空间，可通过以下两种方式之一为这类链路分配地址：
 
@@ -269,7 +269,7 @@ Columns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF, STATUS
 
 **Host B** 也收到了该广播请求，但没有为 **Host A** 添加条目。
 
-### ARP modes
+### ARP 模式 {#arp-modes}
 
 每个支持 **ARP** 的接口都有一个 `arp` 设置，用于改变路由器在该接口上使用 ARP 的方式：
 
@@ -379,7 +379,7 @@ Columns: ADDRESS, MAC-ADDRESS, INTERFACE, VRF, STATUS
 
 从此以后，**Host A** 发往 **Host D** 的所有数据包都发往路由器的 MAC 地址，再由路由器转发给 **Host D**。**Host A** 与之通信的子网 B 中每台其他主机也同样如此：使用代理 ARP 时，多个 IP 地址会映射到路由器的同一个 MAC 地址。
 
-### Gratuitous ARP
+### 免费 ARP {#gratuitous-arp}
 
 RouterOS 可以使用 [`/tool/traffic-generator/inject`](/docs/cli-reference/tool/traffic-generator/inject) 工具生成免费 ARP 请求。以下示例发送一个免费 ARP 请求，用于更新远程设备上的 ARP 表：
 

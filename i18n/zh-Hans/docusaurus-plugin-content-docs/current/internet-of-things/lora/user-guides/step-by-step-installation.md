@@ -8,7 +8,7 @@ tags:
   - 'winbox'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora/user-guides/step-by-step-installation
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -35,7 +35,7 @@ sidebar_label: "分步安装"
 
 ## 配置 {#configuration}
 
-### GUI setup
+### GUI 设置 {#gui-setup}
 
 通过 Winbox 或 WebFig 连接路由器。
 

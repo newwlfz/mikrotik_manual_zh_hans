@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 27 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 10 月 27 日文档变更摘要。
@@ -21,7 +25,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 27 日"
 -   **[CRS3xx 和 CSS3xx（SwOS）](/docs/bridging-and-switching/swos/crs3)**、**[CSS106](/docs/bridging-and-switching/swos/css106)**、**[CSS610](/docs/bridging-and-switching/swos/css610)**、**[GPEN21](/docs/bridging-and-switching/swos/gpen21)**：说明了 `DHCP with fallback` 地址获取方式及其时序。交换机每秒发送一次 DHCP 请求，在无服务器应答时使用静态地址，在服务器应答后 1–2 秒获得租约，并在租约时间过半时续租。若续租未获应答，它会在 5 秒内返回静态地址并恢复请求。
 -   **[L3 Hardware Offloading](/docs/bridging-and-switching/l3-hardware-offloading)**：在功能表、[Packet Flow in RouterOS](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)、[Routing Decision](/docs/user-guides/routing-and-networking-protocols/routing-decision) 以及 `/ip/settings` 和 `/ipv6/settings` 参考中，补充了关于 L3 硬件卸载和 FastPath 的 ECMP 哈希策略的说明。这些说明已于 10 月 30 日修正。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[CLI Reference](/docs/cli-reference)**：基于较新的 RouterOS 7.26 测试版本重新生成。新增菜单：[`/interface/wifi/easymesh`](/docs/cli-reference/interface/wifi/easymesh)，包含 `bss`、`sta`、`topology`、`dpp-trigger` 和 `wps-push-button`；[`/system/resource/hardware`](/docs/cli-reference/system/resource/hardware) 中的 `power-cycle`、`power-reset` 和 `reset-overcurrent` 命令以及 `overcurrent` 计数器；以及 `/app/settings/remove-certificate`。新增参数包括 [`/certificate/import`](/docs/cli-reference/certificate/import) 中的 `pem`，[`/container`](/docs/cli-reference/container) 中的 `labels` 和 `image-labels`，bonding 中的 `lacp-strict`，bridge 中的 `dhcp-snooping-option82-policy` 和 STP 拓扑变更计数器，bridge 端口上的 `host-moves`，PoE-out 模式 `forced-on-a` 和 `forced-on-bt`，以及 IPFIX 中的 `nat-src-address6`/`nat-dst-address6`。[`/interface/ethernet/pon`](/docs/cli-reference/interface/ethernet/pon) 中的 PON ONU 标识字段已重构（`ploam-password`、`loid`、`loid-password`、`vendor-id`、`serial-number`、`equipment-id` 等），且 `/routing/stats/memory` 会报告 `reserved`、`free` 和 `fragmentation`。[`/system/routerboard/settings`](/docs/cli-reference/system/routerboard/settings) 页面已迁移，并保留了其说明。7.25 和 7.24 参考也在同一轮中做了小幅修正。
 

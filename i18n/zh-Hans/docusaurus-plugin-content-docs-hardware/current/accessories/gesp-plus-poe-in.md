@@ -3,6 +3,10 @@ title: "GESP+POE-IN"
 slug: /gesp-plus-poe-in
 source: https://manual.mikrotik.com/hardware/gesp-plus-poe-in
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/gesp-plus-poe-in-552292d2b9489499c4811d3a9064786e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -47,7 +51,7 @@ GESP+PoE 是一款带浪涌保护的无源 PoE 注入器。将其与 GESP 设备
 
 请将接地线连接到可靠接地的接地源。
 
-## LED status
+## LED 状态 {#led-status}
 
 设备配有一个 LED，用于指示已连接以太网端口的活动状态。
 

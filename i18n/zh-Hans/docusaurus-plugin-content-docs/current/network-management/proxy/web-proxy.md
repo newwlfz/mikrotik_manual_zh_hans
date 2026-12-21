@@ -9,10 +9,10 @@ tags:
   - 'caching'
 source: https://manual.mikrotik.com/docs/network-management/proxy/web-proxy
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:45:35.955Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+translation_source: "llm"
 ---
 
 **Sub-menu:** `/ip/proxy`
@@ -297,7 +297,7 @@ sequenceDiagram
 
 来自缓存的响应会带有 `X-Cache: HIT` 标头。代理已向服务器核实过的已存储对象会带有 `X-Cache-Lookup: HIT`。
 
-### HTTP methods
+### HTTP 方法 {#http-methods}
 
 access、cache 和 direct 列表的 `method` 匹配器接受 [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#name-methods) 中的 HTTP 方法：
 

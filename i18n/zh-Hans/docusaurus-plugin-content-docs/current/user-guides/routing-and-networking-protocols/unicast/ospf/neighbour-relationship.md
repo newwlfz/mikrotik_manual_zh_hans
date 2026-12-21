@@ -8,7 +8,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/neighbour-relationship
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -149,7 +149,7 @@ Point-to-MultiPoint 将网络视为点对点链路的集合。
 
 对于支持广播的 PTMP 网络，可以使用名为“ptmp-broadcast”的混合类型。该网络类型使用组播 Hello 自动发现邻居，并检测邻居之间的双向通信。邻居发现完成后，“ptmp-broadcast”直接向已发现的邻居发送单播数据包。
 
-## Master-slave relation
+## 主从关系 {#master-slave-relation}
 
 在数据库同步开始之前，两个邻居决定由哪一方控制**数据库描述**（**DD**）数据包的交换（即**主**（**Master**））。双方一开始都声称自己是主角色。Router ID 较高的路由器成为主，另一台路由器则以主的 DD 序列号继续作为从（slave）。接口 [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority) 与此无关，主从关系不影响 DR/BDR 选举（**DR** 不必是 **Master**）。
 
@@ -181,7 +181,7 @@ OSPF 邻居之间的数据库并不总是同步的。OSPF 根据网段决定数�
 
 上图说明了广播子网上的邻接关系形成过程。R1 是指定路由器，R2 是备份指定路由器。例如，如果 R3 要将链路状态更新（LSU）泛洪到 R1 和 R2，则该路由器会将 LSU 发送到 IP 组播地址 **AllDRouters**（224.0.0.6），并且只有 DR 和 BDR 侦听此组播地址。然后，指定路由器发送以 AllSPFRouters 为目的地址的 LSU，更新其余路由器。
 
-#### DR election
+#### DR 选举 {#dr-election}
 
 DR 和 BDR 路由器根据 Hello 数据包中接收到的数据进行选举。当 OSPF 在广播或 NBMA 接口上启动时，该接口会在 dead interval 时间内保持 `waiting` 状态，并在参与选举前侦听现有的 DR。同时启动的路由器会选举具有最高 [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority) 的路由器作为 DR，选举下一个作为 BDR。优先级相同时，Router ID 较高的路由器胜出。在子网上单独启动的路由器成为 DR，下一个路由器成为 BDR。选举不是抢占式的：优先级较高的路由器不会从正在工作的 DR 或 BDR 手中接管角色。当 DR 发生故障或退出选举时，BDR 成为 DR，其余路由器中优先级最高者成为新的 BDR。默认优先级为 128。
 

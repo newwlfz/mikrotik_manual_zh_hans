@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 9 月 9 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 9 月 9 日文档变更摘要。
@@ -24,6 +28,6 @@ sidebar_label: "文档更新 - 2026 年 9 月 9 日"
 
 -   **[脚本](/docs/developer-guides/scripting)**：为 `print` 记录了 `!comments` 参数。
 
-## Authentication & AAA
+## 身份验证和 AAA {#authentication--aaa}
 
 -   **[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal)**：将整个手册中该功能名称的拼写统一为“HotSpot”。

@@ -3,6 +3,10 @@ title: "FTC11XG"
 slug: /ftc11xg
 source: https://manual.mikrotik.com/hardware/ftc11xg
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ftc11xg-de8584eb880ce167de60c83b18469725.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -127,7 +131,7 @@ FTC11XG 内置备份 SwOS 固件，当标准固件损坏或升级失败时即可
 - 设备通电并启动时，按住复位按钮几秒钟将重置配置并加载备份固件。复位按钮位于底盖下方；
 - 加载备份固件后，在网页浏览器中连接到 `192.168.88.1`（或从 DHCP Server 租用的地址）并安装新的 SwOS Lite 固件。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 该设备配有 LED 指示灯，包括 PWR LED（电源）、ETH 活动指示灯和 SFP 活动指示灯。
 

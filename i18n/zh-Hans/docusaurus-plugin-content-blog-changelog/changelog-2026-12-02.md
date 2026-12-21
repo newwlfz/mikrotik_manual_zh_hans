@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 12 月 2 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 12 月 2 日的文档变更摘要。
@@ -41,6 +45,6 @@ sidebar_label: "文档更新 - 2026 年 12 月 2 日"
 
 -   **[RouterOS 授权](/docs/getting-started/routeros-licensing)**：修正了步骤编号。此前，图片或子标题之后的步骤会另起一个有序列表并从 1 重新开始；现在每个操作流程都是一个完整的列表，图片缩进到其所说明的步骤中，CHR 付款和转移步骤连续编号。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[BGP](/docs/cli-reference/routing/bgp)、[MPLS](/docs/cli-reference/mpls/ldp)、[VRF](/docs/cli-reference/ip/vrf)**：补全了路由部分重构中重建的页面所对应的条目，包括 BGP 连接、模板、VPLS 和 VPN 页面，以及路由过滤器、OSPF、BFD、PIM-SM、IGMP Proxy、GMP、IS-IS、LDP、流量工程和 VPLS 监视器条目。

@@ -7,7 +7,7 @@ tags:
   - 'ups'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/ups
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -31,7 +31,7 @@ MikroTik RouterOS 上的 UPS 监控功能支持：
 
 UPS 可以通过串行 RS232 线缆或 USB 线缆连接到路由器。
 
-### USB connection
+### USB 连接 {#usb-connection}
 
 USB 设备通过 HID 端口进行寻址。端口名称为 `usbhidX`，例如 `usbhid1`：
 
@@ -78,7 +78,7 @@ your choice:
 | **offline-time** (*time*; Default: **0s**) | 在休眠前使用电池运行的时间：<ul><li>0s - 根据 min-runtime 设置休眠，即等待 UPS 报告电池电量低于 10%</li></ul> |
 | **port** (*string*) | 路由器的通信端口。USB 连接的 UPS 使用 `usbhidX`，RS232 使用串行端口。 |
 
-## Read-only properties
+## 只读属性 {#read-only-properties}
 
 | 属性 | 描述 |
 | :-- | :-- |

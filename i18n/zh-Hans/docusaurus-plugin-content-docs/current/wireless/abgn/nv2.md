@@ -9,7 +9,7 @@ tags:
   - 'qos'
 source: https://manual.mikrotik.com/docs/wireless/abgn/nv2
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -62,7 +62,7 @@ Nv2 不使用 CSMA，因此会干扰同一信道上的其他网络。其他网�
 
 ## Nv2 与 Nstreme 和 802.11 的对比 {#how-nv2-compares-with-nstreme-and-80211}
 
-### Nv2 and 802.11
+### Nv2 和 802.11 {#nv2-and-80211}
 
 - 接入点调度介质访问。这消除了隐藏节点问题，并允许采用集中式介质访问策略：接入点控制每个客户端使用多少时间，并且可以按策略分配时间，而不是让每个设备争用介质。
 - 传播延迟开销更低。Nv2 没有每帧 ACK。这大幅提高吞吐量，尤其是在长距离链路上，此时数据帧及其后紧随的 ACK 帧的传播延迟会占用很大一部分介质时间。
@@ -74,7 +74,7 @@ Nv2 不使用 CSMA，因此会干扰同一信道上的其他网络。其他网�
 - 传播延迟开销更低。由于接入点不轮询每个客户端，它可以根据到每个客户端的估计距离（传播延迟）构建上行调度，从而最大限度地利用介质。这提高了吞吐量，尤其是在点对多点网络中。
 - 延迟控制更强。更低的开销、可调整的周期大小和 QoS 功能可以更好地控制网络中的延迟。
 
-## Configuring Nv2
+## 配置 Nv2 {#configuring-nv2}
 
 `wireless-protocol` 设置用于选择无线协议。其含义取决于接口是接入点还是客户端，这一点由接口的 `mode` 决定：
 

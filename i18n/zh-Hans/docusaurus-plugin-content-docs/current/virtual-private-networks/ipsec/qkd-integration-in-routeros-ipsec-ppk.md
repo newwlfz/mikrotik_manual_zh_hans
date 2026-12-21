@@ -9,14 +9,14 @@ tags:
   - 'ppk'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 sidebar_label: "RouterOS IPsec 中的 QKD 集成（PPK）"
 ---
 
-## 1. Introduction
+## 1. 简介 {#1-introduction}
 
 本手册介绍 RouterOS IPsec 中的后量子预共享密钥（Post-Quantum Pre-shared Key，RFC9867）功能，以及该功能与量子密钥分发（Quantum Key Distribution，QKD）的集成。
 
@@ -32,12 +32,12 @@ RouterOS 支持三种 PPK 来源：
 
 ## ![Diagram of key exchange between Site A and Site B using SAE, KME and a QKD link](/img/7ff77fcd732d67a5.webp)
 
-## 2. Concepts
+## 2. 概念 {#2-concepts}
 
 - **PPK（后量子预共享密钥）：** 在 IKE 协商期间共享的额外密钥，用于抵御量子攻击。
 - **QKD：** 基于量子的密钥分发，通过密钥管理实体（KME）提供新的对称密钥。
 
-### IKE SA vs ESP SA
+### IKE SA 与 ESP SA {#ike-sa-vs-esp-sa}
 
 - IKE SA：控制隧道协商。
 - ESP SA：承载加密的用户数据。
@@ -47,13 +47,13 @@ RouterOS 支持三种 PPK 来源：
 - 动态：临时 PSK 或由 QKD 分发的密钥，使用一次后即丢弃。
 - 静态：按对等体手动设置，跨会话持久保留。
 
-### 2.1 RouterOS PPK Sources
+### 2.1 RouterOS PPK 来源 {#21-routeros-ppk-sources}
 
 | PPK 来源 | 描述 |
 | :-- | :-- |
 | Static | 持久化、手动配置的密钥。 |
-| PSK | 一次性动态生成的预共享密钥。可选择仅用于初始 IKE SA（`psk-ike-initial`）。 |
-| QKD | 从 QKD 服务器动态拉取密钥，使用后即被消耗。 |
+| PSK | 动态生成的一次性预共享密钥。可选择仅用于初始 IKE SA（`psk-ike-initial`）。 |
+| QKD | 从 QKD 服务器动态拉取的密钥，使用后即被消耗。 |
 
 ## 3. 安全建议 {#3-security-recommendations}
 
@@ -82,7 +82,7 @@ set [ find default=yes ] auth-algorithms=sha256 enc-algorithms=aes-256-gcm
 
 ## 5. 配置对象 {#5-configuration-objects}
 
-### 5.1 Certificates
+### 5.1 证书 {#51-certificates}
 
 QKD 需要：
 
@@ -96,7 +96,7 @@ QKD 需要：
 
 ```
 
-### 5.2 PSK Example
+### 5.2 PSK 示例 {#52-psk-example}
 
 生成用于 PPK 的一次性 PSK：
 
@@ -161,7 +161,7 @@ RouterOS 服务器可充当 QKD 客户端：
 
 ```
 
-## 6. Behaviour
+## 6. 行为 {#6-behaviour}
 
 - 动态密钥：从 `/ip/ipsec/key/psk/` 或 QKD 服务器获取，使用一次后即删除。
 - 静态密钥：按对等体配置，可重复使用。
@@ -193,7 +193,7 @@ RouterOS 服务器可充当 QKD 客户端：
 
 ## 8. 导出示例（双设备配置） {#8-example-export-two-device-setup}
 
-### RouterOS Server
+### RouterOS 服务器 {#routeros-server}
 
 ```ros
 /ip/ipsec/key/qkd
@@ -221,7 +221,7 @@ set address=10.2.3.4:8020 cache-size=1 certificate=sae-client key-size=32 \
 
 ```
 
-## 9. References
+## 9. 参考资料 {#9-references}
 
 - IETF Draft: IKEv2 Post-Quantum PPK: [https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/)
 - [https://datatracker.ietf.org/doc/html/rfc9867](https://datatracker.ietf.org/doc/html/rfc9867)

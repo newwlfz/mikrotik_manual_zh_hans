@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 11 月 27 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 11 月 27 日文档变更摘要。
@@ -34,7 +38,7 @@ sidebar_label: "文档更新 - 2026 年 11 月 27 日"
 -   **[VXLAN](/docs/bridging-and-switching/vxlan)**：该接口还会设置外层组播出接口，而不仅限于 VTEP。
 -   **[NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)**：批量传输表已在某个构建版本上重新测量。不带 ECN 的行比之前更温和，新增了一行带 ECN 的默认阈值数据，而没有 PFC 的 ECN 会在交换机处丢包。故障排查条目不再声称文本生成几乎停止。
 
-## Authentication & AAA
+## 身份验证与 AAA {#authentication--aaa}
 
 -   **[Dot1X](/docs/authentication-authorization-accounting/dot1x)**：记录了客户端 `check-certificate` 属性。
 -   **[RADIUS](/docs/authentication-authorization-accounting/radius)**：`NAS-Port` 是 Dot1X 服务器运行所在接口的索引，与 `IF-MIB::ifIndex` 的值相同。

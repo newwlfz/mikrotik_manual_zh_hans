@@ -11,7 +11,7 @@ sidebar_label: "AP 控制器（CAPsMAN）"
 translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 :::info
@@ -197,7 +197,7 @@ A - authority, I - issued, R - revoked, E - expired, T - trusted
 
 ---
 
-## CAP Configuration
+## CAP 配置 {#cap-configuration}
 
 当 AP 配置为由 CAPsMAN 控制时，AP 上受管无线接口的配置会被忽略 *（例外：antenna-gain、antenna-mode）*。此时，AP 转而从 CAPsMAN 接受受管接口的配置。
 

@@ -3,6 +3,10 @@ title: "CRS328-24P-4S+RM"
 slug: /crs328-24p-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs328-24p-4s-plus-rm
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS328-24P-4S+RM](/img/7e3f0e1ac8101182.jpg)
@@ -100,7 +104,7 @@ PoE 输出端口分为三个 PoE 输出组，每组 8 个端口（PSE8）。设�
 
 请访问帮助页面查看 MikroTik SFP 模块兼容性表：MikroTik 有线接口兼容性
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 路由器通电时，PWR LED 点亮。
 - 可在 RouterOS 中配置 LED 的使用。

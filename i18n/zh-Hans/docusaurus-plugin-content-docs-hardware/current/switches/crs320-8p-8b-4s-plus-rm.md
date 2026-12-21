@@ -3,6 +3,10 @@ title: "CRS320-8P-8B-4S+RM"
 slug: /crs320-8p-8b-4s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs320-8p-8b-4s-plus-rm
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS320-8P-8B-4S+RM](/img/a9bb18c725c83d36.jpg)
@@ -120,7 +124,7 @@ captured_at: '2026-12-21T07:33:13.116Z'
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮具有以下功能：
+`reset` 按钮具有以下功能：
 
 - 在启动期间按住此按钮，直到 USR LED 开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 按住 Reset 按钮并给设备通电（等待直到 “USR” LED 开始闪烁，随后稳定为 “On”，当 “USR” LED 变为 “Off” 时松开 Reset 按钮）——设备将以 bootp 模式启动，使用 Netinstall 重新安装 RouterOS。**MGMT/BOOT 以太网端口用于 Netinstall 过程。** 有关使用 Netinstall 恢复工具的详情，请参阅 RouterOS 文档。
@@ -134,7 +138,7 @@ reset 按钮具有以下功能：
 - MGMT/BOOT 标记端口。
 - RJ45 串口。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - PWR LED 在路由器通电时点亮。
 - USER LED 指示设备以不同模式启动时的状态，例如重置配置或为 Netinstall 工具启动设备。

@@ -131,7 +131,7 @@ Netinstall 也可以在本地网络中运行。在这种情况下，可以跳过
 
 3. 启动设备并使其进入 Etherboot 模式。
 
-## Install RouterOS
+## 安装 RouterOS {#install-routeros}
 
 1. 等待设备出现在 Netinstall 中。
 

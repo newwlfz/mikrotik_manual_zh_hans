@@ -3,6 +3,10 @@ title: "wAP ax LTE7 kit"
 slug: /wap-ax-lte7-kit
 source: https://manual.mikrotik.com/hardware/wap-ax-lte7-kit
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![wAP ax LTE7 kit front view](/img/ab28db28cb8aebf8.webp) ![wAP ax LTE7 kit rear with the mounting plate and cooling fins](/img/3f5b27411dbd2efd.webp)
@@ -66,7 +70,7 @@ captured_at: '2026-12-21T07:33:13.116Z'
 - 合上底部卡扣，并用螺丝固定。
  建议使用扎带将以太网线缆固定在杆上，与设备的距离约为 30 cm。
 
-### Wall/ceiling mounting
+### 壁挂/吸顶安装 {#wallceiling-mounting}
 
 - 将安装模板放在墙壁或天花板上，并标记钻孔位置。
 
@@ -238,7 +242,7 @@ captured_at: '2026-12-21T07:33:13.116Z'
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住 Reset 按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。

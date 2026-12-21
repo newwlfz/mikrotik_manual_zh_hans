@@ -9,7 +9,7 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/hardware/peripherals
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T06:46:58.961Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -140,7 +140,7 @@ RouterOS v7 支持以下蜂窝调制解调器：
 
 ![miniPCIe card edge connector with a red cross over part of the contacts](/img/7181ffafef30e392.webp)
 
-## SFP modules
+## SFP 模块 {#sfp-modules}
 
 <WideTable>
 
@@ -201,7 +201,7 @@ RouterOS v7 支持以下蜂窝调制解调器：
 
 </WideTable>
 
-## SFP+ modules
+## SFP+ 模块 {#sfp-modules-1}
 
 <WideTable>
 

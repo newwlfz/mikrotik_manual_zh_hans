@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/services
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "服务"
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -125,7 +125,7 @@ Web 服务器为其各部分提供了单独的设置：主页、WebFig、图表�
 
 以下表格列出了 RouterOS 使用的端口和 IP 协议。大多数端口是路由器在启用相应功能时监听的端口。有些是客户端端口：DHCP 客户端在 UDP 端口 68 上接收回复，DHCPv6 客户端则在 UDP 端口 546 上接收回复。FTP 服务器不监听 TCP 端口 20：在主动模式下，其数据连接由该端口发起。对于 [OpenFlow](/docs/network-management/openflow)，路由器会连接到控制器，地址和端口由 `/openflow` 中的 `controllers` 设置，例如 TCP 端口 6653，并且不监听任何端口。
 
-### TCP ports
+### TCP 端口 {#tcp-ports}
 
 | 端口 | 使用方 |
 | :-- | :-- |
@@ -148,7 +148,7 @@ Web 服务器为其各部分提供了单独的设置：主页、WebFig、图表�
 | 8728 | [API](/docs/developer-guides/api)（`api` 服务） |
 | 8729 | 基于 TLS 的 API（`api-ssl` 服务） |
 
-### UDP ports
+### UDP 端口 {#udp-ports}
 
 | 端口 | 使用方 |
 | :-- | :-- |
@@ -180,7 +180,7 @@ Web 服务器为其各部分提供了单独的设置：主页、WebFig、图表�
 MAC Telnet、MAC WinBox 和 MAC ping 工作在二层：数据包发往路由器的 MAC 地址，并携带 IP 地址 0.0.0.0 和 255.255.255.255。IP 防火墙不会阻止它们：即使过滤规则丢弃 UDP 端口 20561，MAC 服务器仍会应答。要限制 MAC 访问，请在 [`/tool/mac-server`](/docs/management-tools/mac-server) 中设置 `allowed-interface-list`。
 :::
 
-### IP protocols
+### IP 协议 {#ip-protocols}
 
 | 协议 | 使用方 |
 | :-- | :-- |

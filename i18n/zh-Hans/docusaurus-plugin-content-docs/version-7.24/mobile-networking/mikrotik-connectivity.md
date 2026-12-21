@@ -6,9 +6,9 @@ tags:
   - 'connectivity'
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/mikrotik-connectivity
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T20:07:27.085Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "MikroTik 连接性"
 ---
@@ -77,7 +77,7 @@ Columns: INTERFACE, NAME, SPN, ICCID
 
 ![](/img/7ec165b963f9f2b8.png)
 
-#### [Video Tutorial: Our official YT channel, MikroTips series](https://www.youtube.com/watch?v=2YxHL9A4Ys0)
+#### [视频教程：官方 YT 频道 MikroTips 系列](https://www.youtube.com/watch?v=2YxHL9A4Ys0) {#video-tutorial-our-official-yt-channel-mikrotips-series}
 
 ### FAQ
 

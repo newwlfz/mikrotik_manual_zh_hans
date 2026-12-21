@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 6 月 17 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 6 月 17 日文档变更摘要。
 
-## Authentication & AAA
+## 认证和 AAA {#authentication--aaa}
 
 -   **[证书](/docs/authentication-authorization-accounting/certificates#revoke-a-certificate-and-check-revocation)**：新增了专门的 CRL（证书吊销列表）章节，说明 RouterOS 如何根据 CRL 验证证书。介绍了如何启用 `crl-use=yes` 和 `crl-download=yes`，以及如何通过 URL 手动添加 CRL，或从证书的 CRL Distribution Point 动态添加 CRL。包含 `/certificate/crl` 菜单的属性表（`akid`、`cert`、`dynamic`、`expired`、`fingerprint`、`last-update`、`next-update`、`num`、`removed`、`signature`、`url`）。
 

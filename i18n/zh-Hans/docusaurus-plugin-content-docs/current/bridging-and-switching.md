@@ -7,7 +7,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/bridging-and-switching
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "桥接与交换"

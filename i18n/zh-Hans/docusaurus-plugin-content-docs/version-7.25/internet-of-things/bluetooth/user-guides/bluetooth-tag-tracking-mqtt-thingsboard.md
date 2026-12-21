@@ -7,10 +7,10 @@ tags:
   - 'thingsboard'
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:11:13.460Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 sidebar_label: "使用 MQTT 和 ThingsBoard 进行蓝牙标签追踪"
 ---
 
@@ -62,7 +62,7 @@ ThingsBoard 既有云解决方案，也提供多种本地安装选项（适用�
 
 已准备好的脚本还允许你设置一个过滤器（稍后会展示），该过滤器会使 KNOT 忽略扫描器捕获的有效载荷，除非信号强度（RSSI）强于指定值。在上方“[简介](/docs/internet-of-things/bluetooth)”部分中展示的 Bluetooth 扫描器示例输出里，可以看到 KNOT 检测到其中一个标签的 **RSSI** 信号强度为 **-51 dBm**（MAC 地址为“**DC:2C:6E:0F:C0:3D**”的标签），另一个标签的 **RSSI** 信号强度为 **-49 dBm**（MAC 地址为“**2C:C8:1B:4B:BB:0A**”的标签）。因此，**如果我们**对脚本应用过滤器，以**忽略**所有在信号强度（**RSSI**）**弱于 -50 dBm** 时接收到的有效载荷，那么 **KNOT 将报告只有标签“2C:C8:1B:4B:BB:0A”在 Bluetooth 范围内**，因为其 RSSI 为 -49 dBm，而第二个标签（RSSI 为 -51 dBm）将被忽略。这实质上意味着第二种“微调”接收“范围”的方法。实际信号强度会因位置不同而变化（如前所述，这是由于干扰和周围材料），因此需要在现场测试。
 
-### Example #1
+### 示例 #1 {#example-1}
 
 下图展示了其中一个用例：
 
@@ -80,7 +80,7 @@ ThingsBoard 既有云解决方案，也提供多种本地安装选项（适用�
 
 本示例展示一个基本拓扑：使用两个 KNOT，仅需判断标签位于建筑物的哪一部分（在区域 A 内还是区域 B 内）。
 
-##### ThingsBoard preparation
+##### ThingsBoard 准备工作 {#thingsboard-preparation}
 
 参阅[此处](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)的指南，了解如何设置 ThingsBoard 和 RouterOS 以使用 MQTT 通信。
 
@@ -108,7 +108,7 @@ ThingsBoard 既有云解决方案，也提供多种本地安装选项（适用�
 
 ![](/img/0dfde7520370c11b.webp)
 
-##### RouterOS configuration
+##### RouterOS 配置 {#routeros-configuration}
 
 ###### 准备工作 {#preparation}
 
@@ -375,7 +375,7 @@ KNOT 标识符行。每个唯一的 KNOT 都需要修改该行。例如，将第
 
 ![](/img/bbb25d4c9164e289.webp)
 
-### Example #2
+### 示例 #2 {#example-2}
 
 在第二个示例中，我们将展示另一种拓扑：
 
@@ -402,7 +402,7 @@ KNOT 标识符行。每个唯一的 KNOT 都需要修改该行。例如，将第
 
 本示例展示一个基础拓扑：2 个仓库、1 辆在两者之间行驶的车辆/卡车，以及 1 个资产/托盘/标签。
 
-##### ThingsBoard preparation
+##### ThingsBoard 准备工作 {#thingsboard-preparation-1}
 
 参阅[此处](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)的指南，了解如何设置 ThingsBoard 和 RouterOS 以使用 MQTT 通信。
 
@@ -430,7 +430,7 @@ KNOT 标识符行。每个唯一的 KNOT 都需要修改该行。例如，将第
 
 ![](/img/16bbaaab7d956481.webp)
 
-##### RouterOS configuration
+##### RouterOS 配置 {#routeros-configuration-1}
 
 ###### 准备工作 {#preparation-1}
 

@@ -3,6 +3,10 @@ title: "CRS112-8P-4S-IN"
 slug: /crs112-8p-4s-in
 source: https://manual.mikrotik.com/hardware/crs112-8p-4s-in
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS112-8P-4S-IN](/img/78b019d8a11164d7.jpg)
@@ -43,7 +47,7 @@ CRS112 是一台网络交换机，具有八个千兆以太网端口和四个 SFP
 
 设备具有两个直流输入电源插孔（外径 5.5 mm、内径 2 mm，母座，中心针为正极）。其中一个直流输入支持 48-57 V DC，另一个支持 18-28 V DC。随机仅附带一个 28 V PSU。可以同时使用其中一个或两个输入，这也会影响 PoE 输出功能（见下文）。该设备自身在最大负载下的功耗最高为 12 W。
 
-## PoE output
+## PoE 输出 {#poe-output}
 
 该设备可通过其以太网端口为外部设备提供 PoE 供电。输出电压将根据所连接的适配器类型以及所连接设备所需的电压自动选择。设备可为 802.3af/at 设备供电，但必须单独购买 48 V PSU。默认情况下，PoE 模式设置为 auto，该模式不会损坏非 PoE 设备，并会自动检测支持 PoE 且具有所需电压的设备。检测到 PoE 设备后，设备将为其供电并点亮 PoE LED。使用随附的 28 V PSU 时，该模式下每个以太网端口的最大输出电流为 1 A，所有端口的总最大值为 2.8 A。在 802.3af/at 高功率模式下，每个端口的最大输出为 450 mA，总最大值为 1.4 A。
 
@@ -62,7 +66,7 @@ CRS112 是一台网络交换机，具有八个千兆以太网端口和四个 SFP
 
 无论使用上述哪种选项，如果在设备通电之前按下按钮，系统都会加载备份 RouterBOOT 引导程序。这适用于 RouterBOOT 调试和恢复。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 当路由器通过 DC 插孔供电时，Power LED 点亮。
 - 用户 LED 可通过 RouterOS 配置。

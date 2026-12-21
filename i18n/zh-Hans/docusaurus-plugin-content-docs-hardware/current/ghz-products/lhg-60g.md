@@ -3,6 +3,10 @@ title: "LHG 60G"
 slug: /lhg-60g
 source: https://manual.mikrotik.com/hardware/lhg-60g
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/lhg-60g-d834c6f77e358b33f6d3fd47663765b4.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -66,7 +70,7 @@ routerBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后
 - 当 LED 熄灭后（约 20 秒）松开按钮，使设备查找 Netinstall 服务器（通过网络重新安装 RouterOS 时需要）。
 无论使用上述哪种选项，如果在设备通电前按下按钮，系统将加载备份 RouterBOOT 加载器。适用于 RouterBOOT 调试和恢复。
 
-## LED status
+## LED 状态 {#led-status}
 
 设备包含使用 LED 的精确定向引导。从天线背面朝链路另一端观察时，指示灯以箭头形式指示调整天线盘的方向。当定向 LED 熄灭、仅剩“链路已建立”LED 时，表示定向已完成。各 LED 指示灯含义如下：
 

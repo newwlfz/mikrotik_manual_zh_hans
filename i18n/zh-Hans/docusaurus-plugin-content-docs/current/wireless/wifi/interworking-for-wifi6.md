@@ -9,7 +9,7 @@ tags:
   - 'hotspot-20'
 source: https://manual.mikrotik.com/docs/wireless/wifi/interworking-for-wifi6
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -39,7 +39,7 @@ Hotspot 2.0 是 Wi-Fi 联盟基于互通性制定的规范。它为 Wi-Fi 带来
 
 `hessid` 用于标识同构 ESS：提供相同外部网络接入的接入点使用相同的 HESSID，以 MAC 地址表示。请使用该集合中某个接入点的 MAC 地址之一，以确保该值唯一。
 
-### Through ANQP
+### 通过 ANQP {#through-anqp}
 
 其他参数是 ANQP（Access Network Query Protocol）元素。它们不在信标中；客户端会在关联前向接入点请求所需的元素。这些元素包括场馆名称、域名、NAI 域、3GPP 蜂窝网络信息、运营商名称、IPv4 和 IPv6 地址可用性、WAN 指标以及连接能力。
 

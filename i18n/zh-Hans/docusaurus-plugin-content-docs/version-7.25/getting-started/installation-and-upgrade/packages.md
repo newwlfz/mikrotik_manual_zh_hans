@@ -7,9 +7,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/packages
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "软件包"
-translated_at: "2026-12-16T06:28:32.172Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 

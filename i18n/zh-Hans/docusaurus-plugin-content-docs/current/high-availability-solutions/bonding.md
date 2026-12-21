@@ -9,7 +9,7 @@ tags:
   - 'arp-monitoring'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/bonding
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -46,7 +46,7 @@ bond 中的接口不能拥有自己的 IP 地址。添加一个 bonding 接口�
 
 bond 必须知道链路何时发生故障，否则它会继续向故障链路上发送数据包，导致数据包丢失。共有两种检查方式，bond 使用其中一种（`link-monitoring=none` 会关闭这两种检查）。
 
-### MII monitoring
+### MII 监控 {#mii-monitoring}
 
 `link-monitoring=mii` 是默认值。它检查本地接口的状态：当接口没有链路时，bond 会停止使用该接口（`mii-interval`，默认为 100 ms）。
 
@@ -54,7 +54,7 @@ bond 必须知道链路何时发生故障，否则它会继续向故障链路上
 
 MII 监控无法判断链路是否真正传输流量。如果链路保持 up 而路径中断，例如经过媒体转换器、交换机或隧道，MII 监控不会发现该故障。
 
-### ARP monitoring
+### ARP 监控 {#arp-monitoring}
 
 `link-monitoring=arp` 通过每条链路向一个或多个地址发送 ARP 请求，并以应答作为链路正常工作的依据。它能发现 MII 监控发现不了的故障。在 Router1 上：
 

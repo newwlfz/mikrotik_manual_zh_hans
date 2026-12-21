@@ -7,10 +7,10 @@ tags:
   - 'publish-subscribe'
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/mqtt
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T06:11:13.460Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本节介绍 MQTT 集成示例。可借助这些示例将 RouterOS 的 MQTT 发布和订阅工作流连接到 Kaa IoT、ThingsBoard 等物联网平台。
@@ -65,20 +65,20 @@ IoT 软件包在 RouterOS 6.48.3 版本中提供。可从[下载页面](https://
 
 可配置属性如下所示：
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **address** (*IP\|hostname*; Default: ) | Broker 的 IP 地址或主机名。 |
 | **auto-connect** (*yes \| no*; Default: **no**) | 启用后，当与 MQTT broker 的连接断开或被中断时，RouterOS 会不断尝试重新建立连接。 |
 | **certificate** (*string*; Default: ) | 用于 SSL 连接的[证书存储中的证书](/docs/authentication-authorization-accounting/certificates)。 |
 | **client-id** (*string*; Default: ) | 用于该连接的唯一 ID。Broker 使用此 ID 识别客户端。 |
-| **keep-alive** (*integer:30..64800*; Default: **60**) | 定义时间（单位为秒）的参数，超过该时间后客户端应向 MQTT broker 发送 "ping"，表明自己"存活"，以确保连接持续保持。该值应根据 MQTT broker 的设置进行配置。 |
+| **keep-alive** (*integer:30..64800*; Default: **60**) | 定义时间（单位为秒）的参数，超过该时间后客户端应向 MQTT broker 发送 “ping”，表明自己“存活”，以确保连接持续保持。该值应根据 MQTT broker 的设置进行配置。 |
 | **name** (*string*; Default: ) | Broker 的描述性名称。 |
 | **parallel-scripts-limit**(*integer:3..1000;* Default: off) | 定义该 broker 的 [on-message](#subscriptions) 功能允许在同一时刻运行的脚本数量的参数。在消息持续大量发布的情况下，可用于降低 CPU 负载。 |
 | **password** (*string*; Default: ) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | Broker 的密码（如果 broker 要求）。 |
 | **port** (*integer:*0..4294967295**; Default: **1883**) | Broker 使用的网络端口。 |
 | **ssl** (*yes \| no*; Default: **no**) | Secure Socket Layer 配置。 |
 | **username** (*string*; Default: ) | Broker 的用户名（如果 broker 要求）。 |
-| **will-message** (*string*; Default: ) | 配置遗嘱（Last Will and Testament，LWT）消息，该消息将在连接期间发送给 broker。此消息会存储在 broker 上。除非 RouterOS 意外断开与 broker 的连接（未发送正常的 "DISCONNECT" 数据包），否则 broker 不会发布该消息。 |
+| **will-message** (*string*; Default: ) | 配置遗嘱（Last Will and Testament，LWT）消息，该消息将在连接期间发送给 broker。此消息会存储在 broker 上。除非 RouterOS 意外断开与 broker 的连接（未发送正常的 “DISCONNECT” 数据包），否则 broker 不会发布该消息。 |
 | **will-qos**(*integer*; Default: ) | 配置 LWT 消息的 QoS 值。 |
 | **will-retain**(yes \| no; Default: ) | 配置是否保留 LWT 消息。 |
 | **will-topic**(*string*; Default: ) | 配置 LWT 主题，即 **will-message** 的发布位置。 |
@@ -136,13 +136,13 @@ IoT 软件包在 RouterOS 6.48.3 版本中提供。可从[下载页面](https://
 
 Publish 菜单用于向 MQTT broker 发送 MQTT 消息。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **broker** (*string*; Default: ) | 选择 broker，即消息发布的目标位置。 |
 | **disconnect-after** (*yes \| no*; Default: **no**) | 该参数确保发布的消息发送后，与 broker 的连接自动断开。 |
-| **force** (*yes \| no*; Default: **yes**) | 若设为 “yes”，当与 broker 的连接尚未建立（“**connected=no**”）且尝试发布消息时，RouterOS 会先尝试与指定的 broker 建立 MQTT 连接，然后再发布消息。若设为 “no”，除非连接事先已建立（“**connected=yes**”），否则 RouterOS 无法发送该消息。 |
+| **force** (*yes \| no*; Default: **yes**) | 若设为 “yes”，当与 broker 的连接尚未建立（**connected=no**）且尝试发布消息时，RouterOS 会先尝试与指定的 broker 建立 MQTT 连接，然后再发布消息。若设为 “no”，除非连接事先已建立（**connected=yes**），否则 RouterOS 无法发送该消息。 |
 | **message** (*string*; Default: ) | 希望发布到 broker 的消息。 |
-| **qos** (*integer*: 0..2; Default: **0**) | 服务质量参数，由 broker 定义。 <br/><ul><li>qos=0 → 消息最多被接收一次（消息发出后即不再关心结果，fire and forget）；</li><li>qos=1 → 消息至少被接收一次（消息会持续发送，直到发布者从 broker 收到确认数据包 <code>PUBACK</code>）；</li><li>qos=2 → 消息恰好被接收一次（消息发出后经过四次数据包交互，以确保只投递一次）；</li></ul> |
+| **qos** (*integer*: 0..2; Default: **0**) | 服务质量参数，由 broker 定义。 <br/><ul><li>qos=0 → 消息最多被接收一次（消息发出后即不再等待确认）；</li><li>qos=1 → 消息至少被接收一次（消息会持续发送，直到发布者从 broker 收到确认数据包 <code>PUBACK</code>）；</li><li>qos=2 → 消息恰好被接收一次（消息发出后经过四次数据包交互，以确保只投递一次）；</li></ul> |
 | **retain** (*yes \| no*; Default: **no**) | 在无人订阅该主题时，是保留消息还是丢弃消息。该参数由 broker 定义。 <br/> 保留消息保存在 broker 上，并由 broker 自动发送给新的订阅者。 |
 | **topic** (*string*; Default: ) | 主题，由 broker 定义。 |
 

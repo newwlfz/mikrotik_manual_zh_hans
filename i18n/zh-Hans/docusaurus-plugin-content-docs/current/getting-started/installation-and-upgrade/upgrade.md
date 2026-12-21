@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T06:16:33.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "升级"
 ---
 
@@ -134,7 +134,7 @@ RouterOS 版本通过多个“发布链”发布：Long term、Stable、Testing 
 
 如果需要跳过某个特定软件包的升级，或某个软件包文件已不可用，请使用 [`/system/package/update/install ignore-missing`](/docs/cli-reference/system/package/update/install) 跳过缺失的软件包。
 
-#### Using WinBox
+#### 使用 WinBox {#using-winbox}
 
 选择系统类型并下载升级包。使用 WinBox 连接到路由器。用鼠标选中下载的文件并将其拖到 Files 菜单，或在 Files 菜单中选择 **Upload...** 并选择该文件。如果已存在某些文件，请确保将升级包放在根菜单中，而不是 hotspot 文件夹内！上传将开始。
 
@@ -142,7 +142,7 @@ RouterOS 版本通过多个“发布链”发布：Long term、Stable、Testing 
 
 上传完成后，重启设备。新版本号会显示在 WinBox 标题栏和 Packages 菜单中。
 
-#### Using S/FTP
+#### 使用 S/FTP {#using-sftp}
 
 - 打开 S/FTP 客户端，选择该软件包并上传到路由器。
 - 可检查文件是否已成功传输到路由器（可选）。

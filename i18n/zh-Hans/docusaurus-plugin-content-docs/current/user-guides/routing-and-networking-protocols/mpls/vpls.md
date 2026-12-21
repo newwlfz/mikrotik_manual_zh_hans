@@ -8,7 +8,7 @@ tags:
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/vpls
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -45,7 +45,7 @@ advertise 过滤器可以保留：伪线使用环回地址。
 
 R2、R3 和 R4 通过 `ether5` 连接到客户 A 的站点。R2 和 R4 还通过 `ether6` 连接到客户 B 的站点。每个客户都需要在其各站点之间实现透明的二层连接。
 
-### LDP-signalled VPLS
+### LDP 信令 VPLS {#ldp-signalled-vpls}
 
 每条 pseudowire 都在其两端的路由器上各有一个 VPLS 接口，使用对端路由器的环回地址作为 `peer`，并在两端使用相同的 `vpls-id`。每个客户使用一个 `vpls-id`。VPLS 接口通过 `bridge` 参数直接加入该客户的网桥。
 
@@ -170,7 +170,7 @@ add address=192.168.10.4/24 interface=customer-a
 
 关于这些地址，[Control Word](/docs/user-guides/routing-and-networking-protocols/mpls/vpls/control-word) 页面会继续说明。
 
-### BGP-signalled VPLS
+### BGP 信令 VPLS {#bgp-signalled-vpls}
 
 使用 BGP 信令时，PE 路由器会相互发现：每台路由器使用路由目标通告其 VPLS 实例，并为每个通告匹配路由目标的远端路由器创建动态 VPLS 接口。VPLS 中的每台 PE 路由器都有自己的 `site-id`。`rd`（路由区分符）用于分隔不同 VPLS 实例的通告：请为每个 VPLS 使用唯一的 `rd`。请参阅[路由区分符和路由目标](/docs/user-guides/routing-and-networking-protocols/route-distinguisher-and-route-target)。
 

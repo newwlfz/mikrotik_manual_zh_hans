@@ -3,6 +3,10 @@ title: "CRS125-24G-1S-series"
 slug: /crs125-24g-1s-series
 source: https://manual.mikrotik.com/hardware/crs125-24g-1s-series
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS125-24G-1S-IN front panel with 24 Ethernet ports and one SFP port](/img/16ae7547ab1e2421.webp) ![CRS125-24G-1S-2HnD-IN front panel with two antennas and 24 Ethernet ports](/img/ede41f114aaf4c55.webp)
@@ -116,7 +120,7 @@ FCC 警告：任何未经合规责任方明确批准的更改或修改，都可�
 | SL | Mikrotīkls SIA potrjuje, da je tip radijske opreme RouterBOARD skladen z Direktivo 2014/53/EU. Celotno besedilo izjave EU o skladnosti je na voljo na naslednjem spletnem naslovu: https://mikrotik.com/products |
 | SV | Härmed försäkrar Mikrotīkls SIA att denna typ av radioutrustning RouterBOARD överensstämmer med direktiv 2014/53/EU. Den fullständiga texten till EU-försäkran om överensstämmelse finns på följande webbadress: https://mikrotik.com/products |
 
-### MPE statement
+### MPE 声明 {#mpe-statement}
 
 本设备符合欧盟针对非受控环境规定的辐射暴露限值。除非本文档第 1 页另有明确说明，否则安装和操作本设备时，辐射体与人体之间的最小距离应为 20 cm。在 RouterOS 中必须指定所在国家，以确保遵守当地无线法规。
 

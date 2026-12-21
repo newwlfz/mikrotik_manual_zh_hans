@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 9 月 24 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 9 月 24 日所做文档更改的摘要。
@@ -27,7 +31,7 @@ sidebar_label: "文档更新 - 2026 年 9 月 24 日"
 -   **Cloud 章节图片**：将截图转换为 WebP，删除九个未使用的重复文件，并为每张图片添加 alt 文本。
 -   **[SOCKS](/docs/network-management/socks)** 和 **[Socksify](/docs/network-management/socks/socksify)**：根据 RouterOS 7.25 上的测试重写两个页面，并在两台路由器之间抓包记录了被代理的连接。SOCKS 页面现以启用服务器开头，并说明默认 `version=4` 拒绝 SOCKS5 客户端、访问列表如何决定（首个匹配生效，无匹配即允许，因此限制性列表以 `deny` 规则结尾）、用户创建后即为启用状态（旧的默认值有误），以及如何使用当前的 print 示例监控连接。Socksify 页面说明 NAT `action=socksify` 的作用、上游必须是位于 IPv4 地址的 SOCKS5 服务器、设置更改仅在记录禁用并重新启用后生效，以及服务拒绝代理 LAN（RFC 1918）目标，并记录 `cannot socksify LAN destination`。Tor 示例和警告框现使用 `dst-address-type=!local`，因为不含该条件的规则会重定向路由器自身的服务，并可能切断管理访问。属性表已移至 CLI 参考。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[/ip/dns](/docs/cli-reference/ip/dns)**、**[/ip/dns/static](/docs/cli-reference/ip/dns/static)**、**[/ip/dns/adlist](/docs/cli-reference/ip/dns/adlist)**、**[/ip/dns/forwarders](/docs/cli-reference/ip/dns/forwarders)**：描述了 DNS 解析器、静态条目、缓存、adlists 和转发器的全部 69 个参数、标志和命令（其中 51 个为空），并在 RouterOS 7.25 上验证了默认值和行为。
 -   **[/ip/cloud](/docs/cli-reference/ip/cloud)**、**[/ip/cloud/back-to-home-user](/docs/cli-reference/ip/cloud/back-to-home-user)**、**[/ip/cloud/back-to-home-file](/docs/cli-reference/ip/cloud/back-to-home-file)**、**[/system/backup/cloud](/docs/cli-reference/system/backup/cloud)**：为 DDNS、时间更新、Back To Home 及其用户、File Share 及其设置、云备份的所有此前为空的参数、标志和命令编写了描述，均已在 RouterOS 7.25 上验证。包含其他文档未记录的行为，例如仅当 `vpn-status` 为 `running` 时才能添加 Back To Home 用户、创建用户后无法更改 `expires`、`client-address` 自动分配，以及每个命令的状态值和错误消息。

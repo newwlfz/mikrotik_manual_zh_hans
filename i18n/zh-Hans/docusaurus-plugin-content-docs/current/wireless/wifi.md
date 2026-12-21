@@ -8,7 +8,7 @@ tags:
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/wireless/wifi
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -252,7 +252,7 @@ Columns: NAME, MASTER-INTERFACE, CONFIGURATION.SSID
 
 网络菜单中的更改会立即应用于其接口。无法在 `/interface/wifi` 中更改网络的接口：对其执行 `set` 会失败，并提示 `can not change dynamic interface`。
 
-### Converting to/from network-managed Wi-Fi
+### 转换为网络管理的 Wi-Fi 及反向转换 {#converting-tofrom-network-managed-wi-fi}
 
 RouterOS 按以下顺序决定如何处理无线电：
 

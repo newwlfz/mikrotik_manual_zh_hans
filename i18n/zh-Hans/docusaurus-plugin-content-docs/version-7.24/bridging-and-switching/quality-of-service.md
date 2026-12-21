@@ -7,9 +7,9 @@ tags:
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/7.24/bridging-and-switching/quality-of-service
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T17:10:00.931Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "服务质量"
 ---
@@ -201,9 +201,9 @@ Dante 硬件使用以下 DSCP/Diffserv 优先级值进行流量优先级划分�
 
 | Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 |
 | :-- | :-- | :-- | --: |
-| High | 时间关键型 PTP 事件 | CS7 | 56 |
-| Medium | 音频、PTP | EF | 46 |
-| None | 其他流量 | BE | 0 |
+| 高 | 时间关键型 PTP 事件 | CS7 | 56 |
+| 中 | 音频、PTP | EF | 46 |
+| 无 | 其他流量 | BE | 0 |
 
 本示例假设交换机使用其默认配置，其中包括一个默认网桥接口，所有以太网接口都已作为网桥端口加入。这些接口中的任何一个都可用于 Dante。
 

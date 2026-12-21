@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026年11月13日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 11 月 13 日的文档变更摘要。
 
-## Firewall & QoS
+## 防火墙与 QoS {#firewall--qos}
 
 -   **[队列](/docs/firewall-and-quality-of-service/queues)**：重写了队列文档，并加入了经过测试的示例：HTB、PCQ、突发、队列大小以及每种队列类型，另附简单队列和队列树 CLI 参考页面（目标上传/下载方向、优先级、父级、数据包标记）。
 -   **[CAKE](/docs/firewall-and-quality-of-service/queues/queue-types/cake)**：CAKE 队列类型上的 `cake-memlimit` 用于限制其内存使用量。与等效的队列树相比，CAKE 队列在简单队列中可以缓冲更多流量，因此队列索引页和队列大小页面均指向该参数。

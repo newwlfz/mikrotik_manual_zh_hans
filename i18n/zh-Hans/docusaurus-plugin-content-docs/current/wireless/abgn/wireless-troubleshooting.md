@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T13:11:40.428Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "无线故障排查"
 ---
 
@@ -201,7 +201,7 @@ TKIP 对策（静默 60 秒）已结束，接入点恢复正常工作。
 
 - **class 3 frame received (7)** - 设备在完成关联过程之前收到了“class 3”帧（数据帧）。
 
-## Wireless FAQ
+## 无线常见问题 {#wireless-faq}
 
 ### 设置 {#settings}
 

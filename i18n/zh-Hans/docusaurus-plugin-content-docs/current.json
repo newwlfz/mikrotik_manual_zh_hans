@@ -20,11 +20,11 @@
     "description": "The label for category 'Install' in sidebar 'docs'"
   },
   "sidebar.docs.category.getting-started/installation-and-upgrade/install/chr-installation": {
-    "message": "CHR：安装",
+    "message": "CHR 安装",
     "description": "The label for category 'CHR: Installation' in sidebar 'docs'"
   },
   "sidebar.docs.category.getting-started/installation-and-upgrade/netinstall": {
-    "message": "Netinstall",
+    "message": "Netinstall 网络安装",
     "description": "The label for category 'Netinstall' in sidebar 'docs'"
   },
   "sidebar.docs.category.getting-started/configuration-management": {
@@ -36,7 +36,7 @@
     "description": "The label for category 'RouterOS Licensing' in sidebar 'docs'"
   },
   "sidebar.docs.category.getting-started/routeros-licensing/chr": {
-    "message": "云托管路由器，CHR",
+    "message": "云托管路由器（CHR）",
     "description": "The label for category 'Cloud Hosted Router, CHR' in sidebar 'docs'"
   },
   "sidebar.docs.category.getting-started/software-specifications": {
@@ -48,7 +48,7 @@
     "description": "The label for category 'Management Tools' in sidebar 'docs'"
   },
   "sidebar.docs.category.management-tools/cmr": {
-    "message": "CMR",
+    "message": "CMR 云管理",
     "description": "The label for category 'CMR' in sidebar 'docs'"
   },
   "sidebar.docs.category.system-information-and-utilities": {
@@ -64,7 +64,7 @@
     "description": "The label for category 'Logs' in sidebar 'docs'"
   },
   "sidebar.docs.category.diagnostics-monitoring-and-troubleshooting/traffic-flow": {
-    "message": "流量",
+    "message": "流量分析",
     "description": "The label for category 'Traffic Flow' in sidebar 'docs'"
   },
   "sidebar.docs.category.hardware": {
@@ -84,7 +84,7 @@
     "description": "The label for category 'Wireless' in sidebar 'docs'"
   },
   "sidebar.docs.category.wireless/wifi": {
-    "message": "Wi-Fi 6 / 7 (802.11ax/be)",
+    "message": "无线 Wi-Fi 6/7（802.11ax/be）",
     "description": "The label for category 'Wi-Fi 6 / 7 (802.11ax/be)' in sidebar 'docs'"
   },
   "sidebar.docs.category.wireless/wifi/capsman": {
@@ -92,15 +92,15 @@
     "description": "The label for category 'WiFi CAPsMAN' in sidebar 'docs'"
   },
   "sidebar.docs.category.wireless/abgn": {
-    "message": "802.11 a/b/g/n",
+    "message": "802.11 a/b/g/n 无线",
     "description": "The label for category '802.11 a/b/g/n' in sidebar 'docs'"
   },
   "sidebar.docs.category.wireless/abgn/capsman": {
-    "message": "CAPsMAN",
+    "message": "CAPsMAN 无线管理",
     "description": "The label for category 'CAPsMAN' in sidebar 'docs'"
   },
   "sidebar.docs.category.wireless/w60g": {
-    "message": "60 GHz (W60G)",
+    "message": "60 GHz（W60G）无线",
     "description": "The label for category '60 GHz (W60G)' in sidebar 'docs'"
   },
   "sidebar.docs.category.wireless/user-guides": {
@@ -112,7 +112,7 @@
     "description": "The label for category 'Mobile Networking' in sidebar 'docs'"
   },
   "sidebar.docs.category.mobile-networking/gps": {
-    "message": "GPS",
+    "message": "GPS 定位",
     "description": "The label for category 'GPS' in sidebar 'docs'"
   },
   "sidebar.docs.category.mobile-networking/user-guides": {
@@ -120,15 +120,15 @@
     "description": "The label for category 'User Guides' in sidebar 'docs'"
   },
   "sidebar.docs.category.mobile-networking/bg77-modem-at-commands": {
-    "message": "BG77 模块 AT 命令",
+    "message": "BG77 调制解调器 AT 命令",
     "description": "The label for category 'BG77 modem AT commands' in sidebar 'docs'"
   },
   "sidebar.docs.category.bridging-and-switching": {
-    "message": "网桥与交换",
+    "message": "桥接与交换",
     "description": "The label for category 'Bridging and Switching' in sidebar 'docs'"
   },
   "sidebar.docs.category.bridging-and-switching/swos": {
-    "message": "SwitchOS (SwOS) 简介",
+    "message": "SwOS 交换机系统",
     "description": "The label for category 'Introduction to SwitchOS (SwOS)' in sidebar 'docs'"
   },
   "sidebar.docs.category.bridging-and-switching/user-guides": {
@@ -144,11 +144,11 @@
     "description": "The label for category 'Network Services' in sidebar 'docs'"
   },
   "sidebar.docs.category.network-management/cloud": {
-    "message": "云",
+    "message": "云管理",
     "description": "The label for category 'Cloud' in sidebar 'docs'"
   },
   "sidebar.docs.category.network-management/dhcp": {
-    "message": "DHCP",
+    "message": "DHCP 服务",
     "description": "The label for category 'DHCP' in sidebar 'docs'"
   },
   "sidebar.docs.category.network-management/proxy": {
@@ -156,7 +156,7 @@
     "description": "The label for category 'Proxy' in sidebar 'docs'"
   },
   "sidebar.docs.category.network-management/socks": {
-    "message": "SOCKS",
+    "message": "SOCKS 代理",
     "description": "The label for category 'SOCKS' in sidebar 'docs'"
   },
   "sidebar.docs.category.user-guides/routing-and-networking-protocols": {
@@ -168,19 +168,19 @@
     "description": "The label for category 'Unicast' in sidebar 'docs'"
   },
   "sidebar.docs.category.user-guides/routing-and-networking-protocols/unicast/bgp": {
-    "message": "BGP",
+    "message": "BGP 路由",
     "description": "The label for category 'BGP' in sidebar 'docs'"
   },
   "sidebar.docs.category.user-guides/routing-and-networking-protocols/unicast/ospf": {
-    "message": "OSPF",
+    "message": "OSPF 路由",
     "description": "The label for category 'OSPF' in sidebar 'docs'"
   },
   "sidebar.docs.category.user-guides/routing-and-networking-protocols/mpls": {
-    "message": "MPLS",
+    "message": "多协议标签交换（MPLS）",
     "description": "The label for category 'MPLS' in sidebar 'docs'"
   },
   "sidebar.docs.category.user-guides/routing-and-networking-protocols/mpls/vpls": {
-    "message": "VPLS",
+    "message": "VPLS 虚拟专线",
     "description": "The label for category 'VPLS' in sidebar 'docs'"
   },
   "sidebar.docs.category.user-guides/routing-and-networking-protocols/multicast": {
@@ -212,15 +212,15 @@
     "description": "The label for category 'Virtual Private Networks' in sidebar 'docs'"
   },
   "sidebar.docs.category.virtual-private-networks/ipsec": {
-    "message": "IPsec",
+    "message": "IPsec 隧道",
     "description": "The label for category 'IPsec' in sidebar 'docs'"
   },
   "sidebar.docs.category.virtual-private-networks/l2tp": {
-    "message": "L2TP",
+    "message": "L2TP 隧道",
     "description": "The label for category 'L2TP' in sidebar 'docs'"
   },
   "sidebar.docs.category.virtual-private-networks/pppoe": {
-    "message": "PPPoE",
+    "message": "PPPoE 拨号",
     "description": "The label for category 'PPPoE' in sidebar 'docs'"
   },
   "sidebar.docs.category.authentication-authorization-accounting": {
@@ -228,11 +228,11 @@
     "description": "The label for category 'AAA and User Management' in sidebar 'docs'"
   },
   "sidebar.docs.category.authentication-authorization-accounting/hotspot-captive-portal": {
-    "message": "HotSpot - 强制门户",
+    "message": "HotSpot 强制门户",
     "description": "The label for category 'HotSpot - Captive portal' in sidebar 'docs'"
   },
   "sidebar.docs.category.high-availability-solutions": {
-    "message": "高可用性解决方案",
+    "message": "高可用方案",
     "description": "The label for category 'High Availability Solutions' in sidebar 'docs'"
   },
   "sidebar.docs.category.high-availability-solutions/load-balancing": {
@@ -248,11 +248,11 @@
     "description": "The label for category 'Internet of Things' in sidebar 'docs'"
   },
   "sidebar.docs.category.internet-of-things/bluetooth": {
-    "message": "Bluetooth",
+    "message": "蓝牙",
     "description": "The label for category 'Bluetooth' in sidebar 'docs'"
   },
   "sidebar.docs.category.internet-of-things/bluetooth/mikrotik-beacon-manager": {
-    "message": "MikroTik Beacon Manager",
+    "message": "MikroTik 信标管理器",
     "description": "The label for category 'MikroTik Beacon Manager' in sidebar 'docs'"
   },
   "sidebar.docs.category.internet-of-things/bluetooth/user-guides": {
@@ -260,11 +260,11 @@
     "description": "The label for category 'User Guides' in sidebar 'docs'"
   },
   "sidebar.docs.category.internet-of-things/gpio": {
-    "message": "GPIO",
+    "message": "GPIO 接口",
     "description": "The label for category 'GPIO' in sidebar 'docs'"
   },
   "sidebar.docs.category.internet-of-things/lora": {
-    "message": "Lora",
+    "message": "LoRa 物联网",
     "description": "The label for category 'Lora' in sidebar 'docs'"
   },
   "sidebar.docs.category.internet-of-things/lora/user-guides": {
@@ -272,7 +272,7 @@
     "description": "The label for category 'User Guides' in sidebar 'docs'"
   },
   "sidebar.docs.category.internet-of-things/mqtt": {
-    "message": "MQTT",
+    "message": "MQTT 消息",
     "description": "The label for category 'MQTT' in sidebar 'docs'"
   },
   "sidebar.docs.category.storage": {
@@ -280,15 +280,15 @@
     "description": "The label for category 'Storage' in sidebar 'docs'"
   },
   "sidebar.docs.category.storage/btrfs": {
-    "message": "Btrfs",
+    "message": "Btrfs 文件系统",
     "description": "The label for category 'Btrfs' in sidebar 'docs'"
   },
   "sidebar.docs.category.storage/raid": {
-    "message": "RAID",
+    "message": "RAID 磁盘阵列",
     "description": "The label for category 'RAID' in sidebar 'docs'"
   },
   "sidebar.docs.category.containers": {
-    "message": "Container",
+    "message": "容器",
     "description": "The label for category 'Containers' in sidebar 'docs'"
   },
   "sidebar.docs.category.containers/apps": {
@@ -304,7 +304,7 @@
     "description": "The label for category 'Developer Guides' in sidebar 'docs'"
   },
   "sidebar.docs.category.developer-guides/api": {
-    "message": "API",
+    "message": "API 接口",
     "description": "The label for category 'API' in sidebar 'docs'"
   },
   "sidebar.docs.category.developer-guides/scripting": {

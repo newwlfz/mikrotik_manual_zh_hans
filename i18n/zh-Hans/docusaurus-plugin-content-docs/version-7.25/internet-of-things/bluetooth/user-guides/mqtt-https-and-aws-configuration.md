@@ -6,7 +6,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T06:11:13.460Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 ---
 
@@ -22,7 +22,7 @@ sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 
 在 **Test** 部分，您可以使用内置的 MQTT 测试客户端来测试主题的发布和订阅。其中提供 **Subscribe to a topic** 和 **Publish to a topic** 两个选项卡，可用于检查这两个过程。MQTT 测试客户端部分还可以显示 HTTPS 发布内容。
 
-### AWS IoT configuration
+### AWS IoT 配置 {#aws-iot-configuration}
 
 :::info
 本节所示的配置适用于 MQTT 发布/订阅场景，但您也可以使用相同的 AWS 设置测试 HTTPS 发布。
@@ -86,7 +86,7 @@ sidebar_label: "MQTT/HTTPS 和 AWS 配置"
 
 ![](/img/c88cf0d50ff1a63b.webp)
 
-### RouterOS configuration
+### RouterOS 配置 {#routeros-configuration}
 
 :::info
 配置 MQTT 之前，请确保已预先安装 **iot** 软件包。

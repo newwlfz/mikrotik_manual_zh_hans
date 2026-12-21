@@ -8,7 +8,7 @@ tags:
   - 'hetzner'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/install/chr-installation/hetzner
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -17,7 +17,7 @@ sidebar_label: "CHR：Hetzner Cloud 安装"
 
 要在 [Hetzner Cloud](https://www.hetzner.com/cloud) 上运行 CHR，请在救援系统中启动一台云服务器，并将 CHR 原始磁盘镜像写入其系统磁盘。
 
-## Install CHR
+## 安装 CHR {#install-chr}
 
 1. **创建 Hetzner Cloud 服务器。** 选择配备 x86 CPU 的服务器：以下步骤使用 x86 CHR 镜像。
 2. **启动救援系统。**

@@ -3,6 +3,10 @@ title: "SXT R"
 slug: /sxt-r
 source: https://manual.mikrotik.com/hardware/sxt-r
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![SXT R](/img/c940bb43baa154ad.webp)
@@ -108,7 +112,7 @@ SXT 设备带有一扇滑动门，以太网端口和复位按钮位于门后。�
 
 安装基础设施（塔和桅杆）以及路由器本身必须正确接地。设备在机箱门后设有接地线固定螺丝。将接地线连接到接地螺丝，然后将接地线的另一端连接到已接地的桅杆。这样可以大幅降低 ESD 和雷击损坏的风险。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 电源 LED 表示设备正在通过 ETH1 端口接收电源。
 - LTE LED 表示设备当前已连接到蜂窝塔。

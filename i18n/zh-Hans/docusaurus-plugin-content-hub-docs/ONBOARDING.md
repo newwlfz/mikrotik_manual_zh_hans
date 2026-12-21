@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T04:52:19.223Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -10,7 +10,7 @@ translation_source: "llm"
 
 上线新语言站点的人工检查清单：点击哪些按钮、改动哪些文件、按什么顺序操作。本文不会代为写入凭据。目标是避开两个典型错误：远程仓库非空，以及骨架只完成部分替换。
 
-## 1. Overview
+## 1. 概述 {#1-overview}
 
 中心仓库（`newwlfz/mikrotik_manual_i18n`）保存英文源树，并通过 GitHub Release 发布语言骨架。每种语言都位于各自的仓库中，并使用独立的 Pages 部署。分为三个阶段：
 
@@ -103,7 +103,7 @@ git push -u origin main
 
 本地演练：在 hub 中运行 `npm run content:publish:dry`。完整约定：`guides/CONTRACT.md`。
 
-## 5. Day-to-day maintenance
+## 5. 日常维护 {#5-day-to-day-maintenance}
 
 措辞位于语言仓库中：`i18n/<code>/` 为生成内容，`config/` 为审核内容。切勿手动编辑内容根目录——下一次 hub 发布将覆盖它。
 
@@ -111,7 +111,7 @@ git push -u origin main
 
 Hub 的 `README.md` / `guides/*.md` 以 `hub-docs/` 目录树的形式提供，并被翻译到文档覆盖层（`docusaurus-plugin-content-hub-docs`）中：它们是仓库文档，没有站点路由，因此永远不会作为站点页面出现。工具链更改始于 `templates/locale-repo/`，通过 `npm run sync:tools` 发布，并由 `npm run check:tools-template` 检查。
 
-## 6. Troubleshooting
+## 6. 故障排查 {#6-troubleshooting}
 
 - **首次推送被拒绝（non-fast-forward）：** 远程仓库并非空仓库。请将其重新创建为真正的空仓库，或迁移该游离文件；不要对可能已被他人克隆的仓库强制推送。
 - **残留 `{{...}}`：** 已解包但未展开全部 11 个名称（包括路径段）。请重新运行引导命令（或对手动解包执行 §3.1 检查）；仅忽略清单中列出的相似项。

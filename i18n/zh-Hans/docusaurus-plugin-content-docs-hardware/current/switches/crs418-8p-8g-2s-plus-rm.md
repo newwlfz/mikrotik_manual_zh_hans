@@ -3,6 +3,10 @@ title: "CRS418-8P-8G-2S+RM"
 slug: /crs418-8p-8g-2s-plus-rm
 source: https://manual.mikrotik.com/hardware/crs418-8p-8g-2s-plus-rm
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS418-8P-8G-2S+RM](/img/a54103a4a956c035.jpg)
@@ -90,7 +94,7 @@ Marvell Prestera 交换芯片功能用户手册
 - IP：20。
 请访问帮助页面，查看 MikroTik SFP 模块兼容性及配置表：MikroTik 有线接口兼容性
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 路由器通电时，PWR LED 点亮。
 - 设备上电进入不同模式时，USER LED 指示设备状态，例如重置配置或启动设备以使用 Netinstall 工具。

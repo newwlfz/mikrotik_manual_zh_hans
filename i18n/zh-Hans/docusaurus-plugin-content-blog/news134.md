@@ -1,5 +1,5 @@
 ---
-title: "2026 年 7 月新闻简报"
+title: "新闻简报 2026 年 7 月"
 date: 2026-07-09T00:00:00.000Z
 slug: /news134
 source: https://manual.mikrotik.com/blog/news134

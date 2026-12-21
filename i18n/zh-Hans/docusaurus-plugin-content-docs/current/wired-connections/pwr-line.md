@@ -9,10 +9,10 @@ tags:
   - 'mac-address'
 source: https://manual.mikrotik.com/docs/wired-connections/pwr-line
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
 PWR-Line 系列设备支持在受支持的设备之间通过普通电力线实现类似以太网的连接。当接入同一电路时，PWR-Line 设备将使用 HomePlug AV 标准建立连接。
@@ -62,7 +62,7 @@ plc-zero-crossing: detected
 plc-mac: B8:69:F4:C4:34:68
 ```
 
-### Method 1
+### 方法 1 {#method-1}
 
 在不同设备上设置相同 network-key 有两种方法。你可以使用 network-key 参数（它是 network-password 参数的哈希版本），也可以使用 network-password 参数，由路由器对可读字符串应用哈希。
 
@@ -80,7 +80,7 @@ plc-mac: B8:69:F4:C4:34:68
 
 必须在所有希望相互通信的设备上设置相同的密钥或密码。
 
-### Method 2
+### 方法 2 {#method-2}
 
 可以使用 join 和 leave 命令，使 PWR-Line 设备自动同步 network-key 值。建议在执行 join 命令前先执行 leave 命令，以确保随机生成新的 network-key，并确保设备不属于任何旧网络。
 
@@ -94,7 +94,7 @@ plc-mac: B8:69:F4:C4:34:68
 /interface/pwr-line/join pwr-line1
 ```
 
-### Method 3
+### 方法 3 {#method-3}
 
 还可以通过 plc-cco-selection-mode 参数为 PWR-Line 设备设置指定角色（主设备或从设备）。
 

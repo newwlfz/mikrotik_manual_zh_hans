@@ -6,7 +6,7 @@ tags:
   - 'mpls'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:12:45.709Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -35,7 +35,7 @@ MPLS 为路由网络和桥接网络增加了协议与概念。在生产网络中
 SMIPS 设备（hAP lite、hAP lite TC 和 hAP mini）不支持 MPLS。
 :::
 
-## MPLS menus
+## MPLS 菜单 {#mpls-menus}
 
 | 菜单 | 用途 |
 | :-- | :-- |

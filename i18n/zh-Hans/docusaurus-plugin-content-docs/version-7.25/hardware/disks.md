@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/hardware/disks
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "磁盘"
-translated_at: "2026-12-17T07:12:59.075Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -172,7 +172,7 @@ Columns: SLOT, MOUNT-POINT, SIZE, FS, SWAP
 2  S  file-nvme9-part1-swapfile                     536 866 816  -     yes
 ```
 
-## RAM-backed folder
+## 基于 RAM 的文件夹 {#ram-backed-folder}
 
 要将文件保存在 RAM 中，请添加 `tmpfs` 文件夹。路由器重启或断电时，其内容会被清空。
 

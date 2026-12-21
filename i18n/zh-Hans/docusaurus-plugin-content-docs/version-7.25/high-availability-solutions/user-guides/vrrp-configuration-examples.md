@@ -5,9 +5,9 @@ tags:
   - 'vrrp'
 source: https://manual.mikrotik.com/docs/7.25/high-availability-solutions/user-guides/vrrp-configuration-examples
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "VRRP 配置示例"
 ---
@@ -28,7 +28,7 @@ Note
 
 ## 配置 {#configuration}
 
-### R1 configuration
+### R1 配置 {#r1-configuration}
 
 ```ros
 /ip/address/add address=192.168.1.10/24 interface=ether1
@@ -36,7 +36,7 @@ Note
 /ip/address/add address=192.168.1.1/32 interface=vrrp1
 ```
 
-### R2 configuration
+### R2 配置 {#r2-configuration}
 
 ```ros
 /ip/address/add address=192.168.1.20/24 interface=ether1
@@ -93,7 +93,7 @@ V1 虚拟路由器的配置与基础示例中的配置相同：R1 为 Master，R
 
 ## 配置 {#configuration-1}
 
-### R1 configuration
+### R1 配置 {#r1-configuration-1}
 
 ```ros
 /ip/address/add address=192.168.1.1/24 interface=ether1
@@ -103,7 +103,7 @@ V1 虚拟路由器的配置与基础示例中的配置相同：R1 为 Master，R
 /ip/address/add address=192.168.1.254/32 interface=vrrp2
 ```
 
-### R2 configuration
+### R2 配置 {#r2-configuration-1}
 
 ```ros
 /ip/address/add address=192.168.1.2/24 interface=ether1

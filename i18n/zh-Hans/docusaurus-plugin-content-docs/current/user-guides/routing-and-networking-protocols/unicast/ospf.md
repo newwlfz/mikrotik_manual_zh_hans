@@ -7,7 +7,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -116,7 +116,7 @@ add area=backbone interfaces=lo,bridge passive
 - R2 与 R3 之间的链路只有两台路由器，因此 `type=ptp` 会跳过 DR 和 BDR 选举。请在两端设置相同的网络类型。
 - 在采用默认配置的路由器上，input 链会丢弃所有不是来自 `LAN` 接口列表的流量。其他接口上的 OSPF 数据包也会被丢弃，因此不会建立邻接关系。R2 的配置在该规则之前接受 OSPF。请在每台防火墙会丢弃 OSPF 接口上流量的路由器上添加相同的规则。
 
-## Check OSPF
+## 检查 OSPF {#check-ospf}
 
 在 R2 上，两个邻居都处于 `Full` 状态。在通往 R1 的广播链路上，R2 是指定路由器（`dr=10.0.12.2`），R1 是备份指定路由器：
 
@@ -225,7 +225,7 @@ DAo 192.168.3.0/24   10.0.12.2%ether4  main                110
 
 如果邻居未达到 `Full` 状态，请参阅[故障排除](/docs/user-guides/routing-and-networking-protocols/unicast/ospf/faq)。
 
-## OSPFv3 for IPv6
+## IPv6 的 OSPFv3 {#ospfv3-for-ipv6}
 
 OSPFv3 作为单独的实例运行，使用 `version=3`，并拥有自己的区域和模板。它使用相同的点分十进制 Router ID。邻居之间通过链路本地地址通信，因此路由器之间的链路不需要全局 IPv6 地址。请在上一个示例的基础上添加以下配置。
 

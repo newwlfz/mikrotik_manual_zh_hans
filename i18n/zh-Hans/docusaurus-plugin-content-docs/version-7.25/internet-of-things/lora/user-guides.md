@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/lora/user-guides
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "用户指南"
-translated_at: "2026-12-17T06:11:13.460Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -18,8 +18,8 @@ translation_source: "llm"
 
 <DocCardList />
 
-## [Step by step installation](/docs/internet-of-things/lora/user-guides/step-by-step-installation)
+## [分步安装](/docs/internet-of-things/lora/user-guides/step-by-step-installation) {#step-by-step-installation}
 
-## [AWS LoRaWAN configuration](/docs/internet-of-things/lora/user-guides/aws-lorawan-configuration)
+## [AWS LoRaWAN 配置](/docs/internet-of-things/lora/user-guides/aws-lorawan-configuration) {#aws-lorawan-configuration}
 
 ## [The Things Stack](/docs/internet-of-things/lora/user-guides/the-things-stack)

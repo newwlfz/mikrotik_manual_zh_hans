@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T05:33:45.680Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -227,7 +227,7 @@ Nv2 协议的客户端上限为 511 个。
  Nv2 不支持 Virtual AP
 :::
 
-#### Nv2 Troubleshooting
+#### Nv2 故障排除 {#nv2-troubleshooting}
 
 使用 **tdma-period-size** 提高长距离链路的吞吐量。在每个“周期”中，Access Point 会留出一部分时间不用于数据传输（该时间等于*往返时间*，即帧可以被发送到客户端并从客户端接收所需的时间），这部分时间用于确保客户端在向 Access Point 发送自己的数据包之前，能够接收到 Access Point 发出的最后一个帧。距离越长，未被使用的时间就越长。
 
@@ -327,7 +327,7 @@ Align 工具用于帮助运行该工具的设备进行对准。
 | **receive-all** (*yes \| no*；默认值：**no**) | 如果设置为“yes”，监视器将查找所有可用设备。 |
 | **ssid-all** (*yes \| no*；默认值：**no**) | 在监视器中显示所有 SSID，还是仅显示无线设置中配置的一个 SSID。 |
 
-### Menu-specific commands
+### 菜单专用命令 {#menu-specific-commands}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -768,7 +768,7 @@ Nstreme-dual 链路不能使用 WDS。
 | **mode** (*none \| static-keys-optional \| static-keys-required \| dynamic-keys*；默认：**none**) | 安全配置文件的加密模式。<ul><li>none - 不使用加密。不接受加密帧。</li><li>static-keys-required - WEP 模式。不接受也不发送未加密帧。处于 <em>static-keys-required</em> 模式的站点无法连接到处于 <em>static-keys-optional</em> 模式的接入点。</li><li>static-keys-optional - WEP 模式。支持加密和解密，但也允许接收和发送未加密帧。如果加密算法指定为 <em>none</em>，设备将发送未加密帧。处于 <em>static-keys-optional</em> 模式的站点无法连接到处于 <em>static-keys-required</em> 模式的接入点。另请参阅：<a href="/docs/wireless/abgn/wireless-interface#properties">static-sta-private-algo</a>、<a href="/docs/wireless/abgn/wireless-interface#properties">static-transmit-key</a>。</li><li>dynamic-keys - WPA 模式。</li></ul> |
 | **name** (*text*；默认：) | 安全配置文件的名称 |
 
-### WPA properties
+### WPA 属性 {#wpa-properties}
 
 这些属性仅在 **mode** 设置为 *dynamic-keys* 时生效。
 
@@ -786,7 +786,7 @@ Nstreme-dual 链路不能使用 WDS。
 RouterOS 还允许为特定客户端覆盖预共享密钥值，可使用 [private-pre-shared-key](/docs/wireless/abgn/wireless-interface#access-list) 属性，或 RADIUS MAC 认证响应中的 [Mikrotik-Wireless-Psk](/docs/wireless/abgn/wireless-interface#radius-mac-authentication) 属性。这是一项扩展功能。
 :::
 
-#### WPA EAP properties
+#### WPA EAP 属性 {#wpa-eap-properties}
 
 这些属性仅在 **authentication-types** 包含 *wpa-eap* 或 *wpa2-eap*，且 **mode** 设置为 *dynamic-keys* 时生效。
 
@@ -809,7 +809,7 @@ RouterOS 还允许为特定客户端覆盖预共享密钥值，可使用 [privat
  当 `tls-mode` 使用 `verify-certificate` 或 `dont-verify-certificate` 时，对端设备必须支持 *RC4-MD5*、*RC4-SHA* 或 *DES-CBC3-SHA* TLS 密码套件之一。使用 `no-certificates` 模式时，对端设备必须支持“ADH-DES-CBC3-SHA”密码套件。
 :::
 
-#### RADIUS properties
+#### RADIUS 属性 {#radius-properties}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -822,7 +822,7 @@ RouterOS 还允许为特定客户端覆盖预共享密钥值，可使用 [privat
 | **radius-mac-mode** (*as-username \| as-username-and-password*; Default: **as-username**) | 默认情况下，接入点在 MAC 认证期间发送 Access-Request 时使用空密码。当该属性设置为 *as-username-and-password* 时，接入点会将 User-Password 属性设置为与 User-Name 属性相同的值。 |
 | **radius-mac-caching** (*disabled \| time*; Default: **disabled**) | 如果该值设置为时间间隔，接入点将缓存 RADIUS MAC 认证响应指定的时间，并在已存在匹配的缓存条目时不再联系 RADIUS 服务器。值 *disabled* 将禁用缓存，接入点将始终联系 RADIUS 服务器。 |
 
-#### WEP properties
+#### WEP 属性 {#wep-properties}
 
 这些属性仅在 **mode** 设置为 *static-keys-required* 或 *static-keys-optional* 时生效。
 
@@ -871,7 +871,7 @@ RouterOS 实现了基于共享密钥的专有管理帧保护算法。管理帧�
 
 ### 运行详情 {#operation-details}
 
-#### RADIUS MAC authentication
+#### RADIUS MAC 认证 {#radius-mac-authentication}
 
 :::note
 RADIUS MAC 认证由接入点用于处理未在 [access-list](/docs/wireless/abgn/wireless-interface#access-list) 中找到的客户端，类似于无线接口的 **default-authentication** 属性。它控制是允许客户端继续进行认证，还是立即拒绝。
@@ -902,7 +902,7 @@ RADIUS MAC 认证由接入点用于处理未在 [access-list](/docs/wireless/abg
 
 新增了 RADIUS MAC 认证缓存，用于支持那些需要接入点对关联请求快速响应的客户端的 RADIUS 认证。此类客户端在收到 RADIUS 服务器的响应之前就会超时。接入点会将认证响应缓存一段时间，并能立即回复来自同一客户端的重复关联请求。
 
-#### RADIUS EAP pass-through authentication
+#### RADIUS EAP 透传认证 {#radius-eap-pass-through-authentication}
 
 使用 WPA EAP 认证类型时，已通过 MAC 认证的客户端必须执行 EAP 认证，才能获准在无线网络上传输数据。采用 pass-through EAP 方法时，接入点会将认证转发至 RADIUS 服务器，并在 Access-Request RADIUS 消息中使用以下属性：
 
@@ -959,7 +959,7 @@ RouterOS 中 *eap-tls* EAP 方法的实现特别适合 WDS 链路加密。**tls-
 
 ## 虚拟接口 {#virtual-interfaces}
 
-### Virtual AP
+### 虚拟 AP {#virtual-ap}
 
 可以在 wireless 菜单中使用 *add* 命令创建虚拟接入点。必须指定虚拟接口所属的 *master-interface*。如果“master-interface”的模式为“station”，则 Virtual AP 仅在“master-interface”处于活动状态时工作。Virtual AP 可以拥有自己的 SSID 和 Security Profile。
 
@@ -1094,7 +1094,7 @@ Scan 命令也支持在虚拟无线接口上使用，但存在以下限制：
 
 Wireless 接口同时支持 WPS Server 和 WPS Client。
 
-### WPS Server
+### WPS 服务器 {#wps-server}
 
 WPS Server 允许将支持 WPS 的无线客户端连接到使用 Pre-Shared Key 保护的 AP，而无需在客户端配置中指定该密钥。
 
@@ -1116,7 +1116,7 @@ Wps-mode 有 3 个选项
 
 WPS Server 仅在无线 AP 接口启用预共享密钥认证（PSK）时处于活动状态。也可以为 Virtual AP 接口配置此模式。
 
-### WPS Client
+### WPS 客户端 {#wps-client}
 
 WPS Client 功能允许无线客户端获取已启用 WPS Server 的 AP 的预共享密钥配置。可通过以下命令启用 WPS Client：
 
@@ -1177,7 +1177,7 @@ setup-repeater 执行以下步骤：
 
 Station Roaming 功能仅适用于 802.11 无线协议，且仅适用于 station 模式。当 RouterOS 无线客户端使用 802.11 无线协议连接到 AP 时，它会按特定时间间隔定期执行后台扫描。当后台扫描发现信号更好的 AP 时，它会尝试漫游到该 AP。无线信号变差时，后台扫描之间的时间间隔会变短；无线客户端信号变好时，后台扫描间隔会变长。
 
-## VLAN tagging
+## VLAN 标记 {#vlan-tagging}
 
 **Sub-menu:** `/interface/wireless`
 

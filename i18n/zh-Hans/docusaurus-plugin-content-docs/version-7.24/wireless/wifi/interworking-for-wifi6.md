@@ -7,9 +7,9 @@ tags:
   - 'hotspot-20'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi/interworking-for-wifi6
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T08:42:55.395Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "WiFi6 互通"
 ---
@@ -57,7 +57,7 @@ Hotspot 2.0 是由 Wi-Fi Alliance 制定并拥有的规范，旨在让连接 Wi-
 
 Access network query protocol（接入网络查询协议，ANQP）。探测响应和信标帧并未包含所有必要信息。为了让客户端设备在选择要关联的接入点之前获取更多信息，使用了 ANQP。接入点可在多个 ANQP 元素中存储信息。客户端设备将使用 ANQP 仅查询其感兴趣的信息。这减少了关联前所需的时间。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | **3gpp-raw** (*octet string in hex*; Default: ) | 蜂窝网络通告信息：国家和网络代码。这有助于 Hotspot 2.0 客户端选择接入点以接入 3GPP 网络。有关该字段的格式，请参阅 3GPP TS 24.302（附录 H）。查询时，该值会在 ANQP 响应中发送。 |
 | **3gpp-info**(*number/number*; Default: ) | 蜂窝网络通告信息：国家和网络代码。这有助于 Hotspot 2.0 客户端选择接入点以接入 3GPP 网络。格式为“mcc/mnc”。可用逗号分隔来定义多个 mcc/mnc 对。 |

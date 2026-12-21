@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 6 月 5 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 6 月 5 日文档变更摘要。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[BGP](/docs/cli-reference/routing/bgp)**：修复了 `vrf` 参数描述中的语法问题（“connections operates” → “connections operate”），更正了 `input.last-notification` 中的拼写错误（“notificatin” → “notification”），并清理了 `input.affinity` 描述中重复的 HTML。将 `output.no-early-cut` 描述中的 “NPLRI” 修正为 “NLRI”。将 EVPN `rd` 参数中的 “RDs form” 更正为 “RDs from”。
 -   **[OSPF](/docs/cli-reference/routing/ospf/interface-template)**：更正了 `ptp` 接口的默认网络类型描述，将 “point-to-point” 改为正确的 “ptp” 值，并在操作描述中补充了缺失的句点。

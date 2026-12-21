@@ -8,7 +8,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/e-mail
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "电子邮件"
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -125,7 +125,7 @@ Gmail 不接受来自路由器等设备的 Google 账号密码。请为你的 Go
 
 ## 技术细节 {#technical-details}
 
-### SMTP session
+### SMTP 会话 {#smtp-session}
 
 路由器使用方括号中的地址向服务器致意（例如 `EHLO [192.0.2.1]`），并通过 AUTH PLAIN 登录。每条消息都带有 `Date` 头，使用路由器所在时区，并带有以路由器标识结尾的 `Message-ID`。
 

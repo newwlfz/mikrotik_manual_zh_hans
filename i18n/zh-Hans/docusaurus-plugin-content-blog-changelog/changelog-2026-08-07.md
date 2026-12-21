@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 8 月 7 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 8 月 7 日的文档变更摘要。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[CLI 参考](/docs/cli-reference)**：在 RouterOS v7.25 之前重新生成 — 将参考文档重组为每个命令一页（此前按菜单分组），并修复了重构后暴露的失效链接和锚点（包括 [Route](/docs/cli-reference/routing/route) 和 [EVPN](/docs/user-guides/routing-and-networking-protocols/unicast/evpn) 页面）。
 

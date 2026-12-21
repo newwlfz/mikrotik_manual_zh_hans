@@ -7,10 +7,10 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/server
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+translation_source: "llm"
 ---
 
 **Sub-menu:** `/ip/dhcp-server`
@@ -115,7 +115,7 @@ DHCP Server 现已在 ether3 上启用。
 
 该地址不必位于地址池中。
 
-### IPv6-mostly network
+### 以 IPv6 为主的网络 {#ipv6-mostly-network}
 
 在以 IPv6 为主的网络中，无需 IPv4 即可运行的设备只使用 IPv6，其他设备仍会获取 IPv4 地址。无需 IPv4 即可运行的设备会向 DHCP Server 请求 IPv6-Only Preferred 选项（选项 108，RFC 8925）。将 `ipv6-only-preferred=yes` 设为启用后，服务器会向此类客户端返回该选项且不分配地址，也不会为其创建租约。未请求该选项的客户端会从地址池中获取地址。
 
@@ -323,7 +323,7 @@ Flags: X - disabled, I - invalid, D - dynamic
       burst-time=0s/0s bucket-size=0.1/0.1 
 ```
 
-## RADIUS Support
+## RADIUS 支持 {#radius-support}
 
 DHCP Server 还可以从 RADIUS 服务器获取租约（`use-radius=yes`）。它发送并接受以下 RADIUS 属性。
 
@@ -390,7 +390,7 @@ DHCP 警报用于发现接口上的恶意 DHCP 服务器。它会监视接口上
 
 新建的警报默认处于禁用状态；添加后请将其启用。所有警报属性的说明请参阅 [`/ip/dhcp-server/alert`](/docs/cli-reference/ip/dhcp-server/alert) CLI 参考。
 
-## DHCP Options
+## DHCP 选项 {#dhcp-options}
 
 **Sub-menu:** `/ip/dhcp-server/option`
 

@@ -8,7 +8,7 @@ tags:
   - 'bgp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/bgp/understanding-bgp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -71,7 +71,7 @@ NOTIFICATION 消息用于报告错误（例如 OPEN 消息中的角色不匹配�
 
 路由过滤器可以使用 `set bgp-origin` 修改该值。
 
-## Best-path selection
+## 最佳路径选择 {#best-path-selection}
 
 路由器可以接收同一前缀的多条路径，例如来自两个上游提供商。BGP 会为每个前缀选择一条最佳路径并将其提供给路由表；当不存在距离更小的路由时，路由表会安装该路径。默认情况下，BGP 会向其对等体通告活动路由。
 

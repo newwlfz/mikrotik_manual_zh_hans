@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -39,7 +39,7 @@ hub（`newwlfz/mikrotik_manual_i18n`）是唯一的可信源。两次事故均�
 
 **切勿用“等待语言仓库推送自行触发”代替 dispatch**：当 `publish.mjs` 使用 `CROSS_REPO_TOKEN` 提交时，GitHub 的 `GITHUB_TOKEN` 递归规则意味着该推送不会触发其他工作流（`sync.yml` 同样适用该规则）。推送完成后，必须为每个受影响的仓库显式 dispatch `pages.yml`。
 
-## 3. CI-layer specification: repository_dispatch
+## 3. CI 层规范：repository_dispatch {#3-ci-layer-specification-repository_dispatch}
 
 ### 3.1 由谁发送以及发送给谁 {#31-who-sends-it-and-to-whom}
 

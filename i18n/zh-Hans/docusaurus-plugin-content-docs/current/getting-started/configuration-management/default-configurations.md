@@ -9,7 +9,7 @@ tags:
   - 'ltcpe'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/default-configurations
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -54,7 +54,7 @@ sidebar_label: "默认配置"
 
 本页各章节介绍每种配置类型。其中链接的配置预览仅为示例，设备上的脚本可能在细节上与之不同。除非安装了自定义脚本，否则 `/system/default-configuration/print` 显示的 `script` 字段就是设备实际运行的内容。
 
-## CPE router
+## CPE 路由器 {#cpe-router}
 
 在此类配置中，路由器设置为无线客户端设备。WAN 接口为 **无线** 接口。WAN 端口已配置 DHCP Client，受 IP 防火墙保护，且 MAC 发现和连接已禁用。
 
@@ -112,7 +112,7 @@ sidebar_label: "默认配置"
 **配置预览**：  
 [CPE_Router.txt](pathname:///assets/167706794_CPE_Router.txt)。
 
-## LTE CPE AP router
+## LTE CPE AP 路由器 {#lte-cpe-ap-router}
 
 此配置类型适用于同时具有 LTE 和无线接口的路由器。LTE 接口为 WAN 端口，并受防火墙保护，且禁用 MAC 发现和连接。WAN 端口的 IP 地址自动获取。无线接口配置为接入点，并与所有可用以太网端口桥接。
 
@@ -234,7 +234,7 @@ sidebar_label: "默认配置"
 **配置预览**：  
 [PTP_Bridge.txt](pathname:///assets/167706792_PTP_Bridge.txt)
 
-## W60G bridge
+## W60G 网桥 {#w60g-bridge}
 
 该配置类型适用于具有 60 GHz 点对点链路的路由器。
 
@@ -265,7 +265,7 @@ sidebar_label: "默认配置"
 **配置预览**：  
 [W60G_Bridge.txt](pathname:///assets/167706793_W60G_Bridge.txt)
 
-## WISP bridge
+## WISP 网桥 {#wisp-bridge}
 
 该配置与 AP 模式下的 PTP Bridge 配置相同，不同之处在于 PTMP 部署时无线模式设置为 ap\_bridge。可使用 MAC 地址直接访问路由器。如果设备连接到已启用 DHCP Server 的网络，则在网桥接口上配置的 DHCP Client 将获取 IP 地址，可使用该 IP 地址访问路由器。
 
@@ -342,7 +342,7 @@ sidebar_label: "默认配置"
 **配置预览**：  
 [switch.txt](pathname:///assets/234914118_switch.txt)
 
-## IP only
+## 仅 IP {#ip-only}
 
 当未找到特定配置时，将在 ether1、combo1 或 sfp1 上设置 IP 地址 192.168.88.1/24。
 

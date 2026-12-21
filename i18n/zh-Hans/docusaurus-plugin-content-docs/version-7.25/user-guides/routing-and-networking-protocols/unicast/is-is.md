@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 IS-IS（Intermediate System - Intermediate System）协议是一种内部网关协议（IGP），用于在单个自治系统内分发 IP 路由信息。
@@ -29,7 +29,7 @@ IS-IS 属于链路状态协议族，该族协议在直连邻居之间交换拓�
 - [RFC 5305](https://datatracker.ietf.org/doc/html/rfc5305) 用于流量工程的 IS-IS 扩展（仅支持宽度量值）
 - [RFC 5308](https://datatracker.ietf.org/doc/html/rfc5308) 使用 IS-IS 路由 IPv6
 
-## IS-IS Terminology
+## IS-IS 术语 {#is-is-terminology}
 
 - **IS**：中间系统，是能够在相距较远的主机之间转发流量的路由器。
 - **LSP**：链路状态 PDU，包含有关路由器本地状态的信息（可用接口、可达邻居以及接口开销）。请参阅 [`/routing/isis/lsp`](/docs/cli-reference/routing/isis/lsp)。

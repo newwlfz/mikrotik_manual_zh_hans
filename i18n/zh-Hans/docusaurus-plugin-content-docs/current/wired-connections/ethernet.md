@@ -9,10 +9,10 @@ tags:
   - 'link-modes'
 source: https://manual.mikrotik.com/docs/wired-connections/ethernet
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 sidebar_label: "以太网"
 ---
 
@@ -34,7 +34,7 @@ MikroTik RouterOS 支持多种类型的以太网接口，涵盖铜双绞线上�
 
 在 CRS8xx DAC 链路上，协商和链路训练需要几秒钟，对于每通道 50 Gbit/s 的链路模式（如 `200G-baseCR4`）需要更长时间。如果未能建立链路，端口会自动重新开始自动协商。
 
-### Auto-negotiation examples
+### 自动协商示例 {#auto-negotiation-examples}
 
 CRS804 的一个端口通过 200G DAC 连接到服务器的 200 Gbit/s 网络适配器。该适配器通告了其支持的所有链路模式，最高至 `200G-baseCR4`。若要以 100 Gbit/s 运行链路，请在交换机端口上仅通告较低的模式：
 
@@ -133,7 +133,7 @@ set [ find default-name=qsfp28-1-4 ] advertise=25G-baseCR
 
 ### 以太网 LED 行为 {#ethernet-led-behavior}
 
-#### Green LED (Link/Speed)  
+#### 绿色 LED（链路/速度） {#green-led-linkspeed}
 
 - 常亮 – 最高速率
 

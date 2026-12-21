@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "链路聚合"
 ---
 
@@ -76,7 +76,7 @@ bonding 接口需要几秒钟才能与其对端建立连接。
 
 必须启用一种可用的链路监控选项。在上面的示例中，如果其中一条 bonding 链路发生故障，bonding 驱动程序会继续通过故障链路发送数据包，从而导致网络性能下降。RouterOS bonding 目前支持两种监控从设备链路状态的方法：MII 监控和 ARP 监控。由于 bonding 驱动程序的限制，无法同时使用这两种方法。
 
-### ARP Monitoring
+### ARP 监控 {#arp-monitoring}
 
 ARP 监控通过发送 ARP 查询，并以响应作为链路正常工作的依据，从而判断链路状态。系统不会校验 ARP 应答：从接口收到的任何数据包都会将该接口标记为活动状态。该方法可确保流量确实在链路上传输。
 
@@ -119,7 +119,7 @@ ARP 监控不要求在设备上配置 IP 地址——无论接口上设置的是
 当 ARP 监控处于活动状态时，即使在与 arp-ip-targets 地址相同的子网内的 VLAN 接口上配置了 IP 地址，bonding slave 也仍会发送不带 VLAN 标签的 ARP 请求。
 :::
 
-### MII Monitoring
+### MII 监控 {#mii-monitoring}
 
 MII 监控仅监测本地接口的状态。MII Type 1 是一种由设备驱动程序判断链路处于 up 还是 down 的方法。如果设备驱动程序不支持该选项，链路将始终显示为 up。MII 监控的主要缺点是，即使链路被检测为 up，也无法确定链路是否真的能够传输数据包流量。通过设置 link-monitoring 和 mii-interval 参数来配置 MII 监控。
 

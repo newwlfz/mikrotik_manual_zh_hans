@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T05:43:30.311Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## 摘要 {#summary}
@@ -224,7 +224,7 @@ add name=vrrp-lan interface=bridge1 vrid=2 priority=100
 set [find] group-authority=vrrp-lan
 ```
 
-## Configuring VRRP
+## 配置 VRRP {#configuring-vrrp}
 
 ### IPv4
 

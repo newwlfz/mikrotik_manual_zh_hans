@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T04:16:59.345Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 Netwatch 监控网络中主机的状态，并在主机状态发生变化时运行脚本。每个探测项监控一台主机，具有状态（在首次测试完成前为 `unknown`，之后为 `up` 或 `down`）、测试统计信息以及自身的 interval 和 timeout。
@@ -52,7 +52,7 @@ WinBox 中的同一探测（**Tools > Netwatch**）。脚本位于探测的 **Up
 
 ![Up tab of the simple Netwatch probe for 8.8.8.8 in WinBox with the up script](/img/b364b8c377c82f8c.webp)
 
-## ICMP probe
+## ICMP 探测 {#icmp-probe}
 
 `icmp` 探测类型会在每次测试中发送多个 ICMP echo request，并根据 `thr-*` 阈值评估结果。它是 `simple` 探测的高级版本：可以监视往返时间、抖动或丢包率，而不只是简单的可达性。
 
@@ -90,7 +90,7 @@ WinBox 中的同一探测（**Tools > Netwatch**）。脚本位于探测的 **Up
 
 ![Host tab of the ICMP Netwatch probe for 8.8.8.8 in WinBox with Thr. Avg set to 10 ms](/img/ca43c6aed7653b44.webp)
 
-## TCP-conn probe
+## TCP-conn 探测 {#tcp-conn-probe}
 
 `tcp-conn` 探测类型用于检查路由器能否与某台主机的指定端口建立 TCP 连接。当需要监控特定服务而非通过 ICMP 监控设备的整体可用性时，请使用该类型。连接时间存储在 `tcp-connect-time` 中，`thr-tcp-conn-time` 会在握手耗时过长时判定探测失败。
 
@@ -112,7 +112,7 @@ WinBox 中的同一探测（**Tools > Netwatch**）。脚本位于探测的 **Up
 
 ![TCP Netwatch probe for port 53 in WinBox](/img/79980d58ff16c187.webp)
 
-## HTTP-GET probe
+## HTTP-GET 探测 {#http-get-probe}
 
 `http-get` 探测类型向主机发送 HTTP GET 请求，并将返回的 HTTP 状态码与配置的 `http-codes` 范围（默认 `100-299`）进行比对。与 ICMP 或 TCP 探测不同，它会验证应用层可用性：Web 服务必须给出应答，而不仅仅是接受连接。常用于监控网站或 API 的可用性。响应码存储在 `http-status-code` 中，响应时间存储在 `http-resp-time` 中；`thr-http-time` 会使响应过慢的探测判定为失败。
 
@@ -136,7 +136,7 @@ WinBox 中的同一探测：
 
 ![Up tab of the HTTP-GET Netwatch probe for 159.148.172.205 in WinBox with the up script](/img/2275424d6895aca8.webp)
 
-## HTTPS-GET probe
+## HTTPS-GET 探测 {#https-get-probe}
 
 `https-get` 探测类型与 `http-get` 相同，但使用 HTTPS 而非 HTTP，并增加 `check-certificate` 和 `certificate` 参数，用于 [TLS 证书](/docs/authentication-authorization-accounting/certificates) 校验。
 
@@ -160,7 +160,7 @@ WinBox 中的同一探测：
 
 ![HTTPS-GET Netwatch probe for 127.0.0.1 in WinBox](/img/1e6b20cef194e69a.webp)
 
-## DNS probe
+## DNS 探测 {#dns-probe}
 
 `dns` 探测类型会解析 `host` 名称，并检查是否返回所请求的 `record-type`（A、AAAA、MX 或 NS）。通过 `dns-server` 可选择要查询的服务器；否则使用 [`/ip/dns`](/docs/network-management/dns) 中配置的服务器。结果存储在只读的 `ip`、`ip6`、`mail-servers` 和 `name-servers` 值中。
 

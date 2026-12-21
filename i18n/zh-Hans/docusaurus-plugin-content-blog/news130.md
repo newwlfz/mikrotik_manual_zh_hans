@@ -1,5 +1,5 @@
 ---
-title: "2025 年 12 月新闻简报"
+title: "新闻简报 2025 年 12 月"
 date: 2025-12-04T00:00:00.000Z
 slug: /news130
 source: https://manual.mikrotik.com/blog/news130

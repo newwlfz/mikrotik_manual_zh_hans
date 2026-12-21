@@ -3,6 +3,10 @@ title: "cAP"
 slug: /cap
 source: https://manual.mikrotik.com/hardware/cap
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/cap-327b1ccd87567d9c12fb6e7dc6e6e159.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -91,7 +95,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -116,27 +120,27 @@ reset 按钮有三种功能：
 
 ## 规格 {#specifications}
 
-| Parameter | Value |
+| 参数 | 值 |
 | --- | --- |
-| **Product code** | RBcAP2nD |
-| **Architecture** | MIPSBE |
+| **产品代码** | RBcAP2nD |
+| **架构** | MIPSBE |
 | **CPU** | QCA9533，1 核，650 MHz |
-| **Operating system** | RouterOS，license 4 |
+| **操作系统** | RouterOS，license 4 |
 | **RAM** | 64 MB |
-| **Storage** | 16 MB FLASH |
+| **存储** | 16 MB FLASH |
 | **MTBF** | 25 °C 下约 100'000 小时 |
-| **Wireless 2.4 GHz** | 802.11b/g/n，2x2，2 dBi，Wi-Fi 4，300 Mbit/s |
-| **Ethernet** | 1 × 10/100 |
-| **DC inputs** | 1（PoE-IN） |
-| **PoE in** | 802.3af/at |
-| **PoE in voltage** | 11-57 V |
-| **Max power consumption** | 4 W |
-| **Cooling type** | 被动散热 |
-| **Dimensions** | 直径 185 mm，高度 31 mm |
-| **Operating temperature** | -40 °C to +70 °C |
-| **IP rating** | IP20 |
-| **Mode button** | 有 |
-| **Certification** | CE、FCC、IC、EAC、ROHS |
+| **无线 2.4 GHz** | 802.11b/g/n，2x2，2 dBi，Wi-Fi 4，300 Mbit/s |
+| **以太网** | 1 × 10/100 |
+| **直流输入** | 1（PoE-IN） |
+| **PoE 输入** | 802.3af/at |
+| **PoE 输入电压** | 11-57 V |
+| **最大功耗** | 4 W |
+| **散热方式** | 被动散热 |
+| **尺寸** | 直径 185 mm，高度 31 mm |
+| **工作温度** | -40 °C 至 +70 °C |
+| **IP 等级** | IP20 |
+| **模式按钮** | 有 |
+| **认证** | CE、FCC、IC、EAC、ROHS |
 
 有关本产品的更多信息、规格和图片，请访问我们的网页：https://mikrotik.com/product/RBcAP2nD
 

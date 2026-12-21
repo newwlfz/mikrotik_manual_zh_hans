@@ -7,9 +7,10 @@ tags:
   - 'macsec'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/macsec
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 媒体访问控制安全（MACsec）由 IEEE 802.1AE 定义，通过机密性、完整性和真实性保护以太网流量。协商完成后，MACsec 保护第 2 层有效载荷，包括 ARP、DHCP、LLDP 及更高层协议。
@@ -161,7 +162,7 @@ MACsec Key Agreement（MKA）协议为每条点对点连接选举一个密钥服
 
 使用单一匹配套件，以确保配置具有确定性。列出多个套件时，请使用 `/interface/macsec/monitor` 检查所选值。
 
-## Plan MTU
+## 规划 MTU {#plan-mtu}
 
 MACsec 会增加 32 字节。只读 L2MTU 为父接口 L2MTU 减去这 32 字节后的值，且不能直接修改。MACsec 的默认 MTU 为 1468，可适配 1500 字节的父接口 MTU。
 

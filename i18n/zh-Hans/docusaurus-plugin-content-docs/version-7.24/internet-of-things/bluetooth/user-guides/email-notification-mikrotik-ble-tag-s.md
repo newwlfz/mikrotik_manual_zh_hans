@@ -3,7 +3,7 @@ title: "MikroTik BLE tag 加速度计触发时的电子邮件通知"
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "MikroTik BLE tag 加速度计触发时的电子邮件通知"
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -87,7 +87,7 @@ translation_source: "llm"
 
 #### Scripts
 
-##### Option (a)
+##### 选项 (a) {#option-a}
 
 转到 [System>Scripts](/docs/developer-guides/scripting) 菜单，并在其中添加一个新脚本。
 
@@ -254,7 +254,7 @@ $messageS
 
 启动脚本 **(a)** 时，RouterOS 会检查每个已接收/已存储的 Bluetooth 有效载荷，如果在该有效载荷的列表中发现任何触发器 → 就会构建并发送一封电子邮件。该电子邮件只会指出列表中检测到了哪些触发器，不包含其他信息。
 
-##### Option (b)
+##### 选项 (b) {#option-b}
 
 ```ros
 ## 在 "" 内输入标签的 MAC 地址

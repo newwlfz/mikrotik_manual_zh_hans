@@ -12,13 +12,13 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T06:46:58.961Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "保护路由器安全"
 ---
 
 以下步骤为建议，介绍如何利用已配置的[强防火墙规则](/docs/firewall-and-quality-of-service/firewall/filter)进一步保护设备。
 
-## RouterOS Version
+## RouterOS 版本 {#routeros-version}
 
 请先升级 RouterOS 版本。部分旧版本存在已修复的弱点或漏洞。请保持设备为最新版本，以确保安全。如需升级，请在 WinBox 或 WebFig 中选择 **Check for Updates**。建议关注我们的[安全公告博客](https://blog.mikrotik.com)，及时了解新的安全问题。
 
@@ -186,7 +186,7 @@ MikroTik Neighbor Discovery 协议用于发现并识别网络中的其他 MikroT
 /tool/bandwidth-server/set enabled=no
 ```
 
-## DNS Cache
+## DNS 缓存 {#dns-cache}
 
 DNS 缓存将解析后的 DNS 查询结果存储在路由器本地，从而提高性能，缩短客户端设备向远程服务器解析 DNS 请求所需的时间。
 
@@ -270,7 +270,7 @@ SSH 服务器使用 ed25519 主机密钥，并且默认还提供 128 位、CBC �
 
 ## 路由器接口 {#router-interface}
 
-### Ethernet/SFP interfaces
+### 以太网/SFP 接口 {#ethernetsfp-interfaces}
 
 建议禁用路由器上所有未使用的接口，以减少对路由器的未授权访问：
 

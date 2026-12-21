@@ -8,7 +8,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/routing-calculation
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -29,7 +29,7 @@ RouterOS 为每个接口分配的开销均为 1，与接口速率无关。Cisco 
 
 OSPF 路由器使用 Dijkstra 的最短路径优先（SPF）算法来计算最短路径。该算法将路由器置于树的根节点，并根据到达目标所需的累计开销计算到每个目标的最短路径。尽管所有路由器都使用相同的链路状态数据库，但每台路由器都会计算自己的树。
 
-## SPT calculation
+## SPT 计算 {#spt-calculation}
 
 假设有以下网络。该网络由 4 台路由器组成。出接口的 OSPF 开销显示在代表链路的线路附近。要为路由器 R1 构建最短路径树，请将 R1 作为根，并计算每个目的地的最小开销。
 

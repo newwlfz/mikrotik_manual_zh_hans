@@ -6,7 +6,7 @@ tags:
   - 'wireless'
 source: https://manual.mikrotik.com/docs/wireless
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -70,7 +70,7 @@ MikroTik 无线设备分为多个系列，每个系列都在各自的 RouterOS �
 
 \* `wifi-qcom-ac` 设备：Audience、Audience LTE kit、Chateau（D53 的所有变体）、hAP ac²、hAP ac³、cAP ac、cAP XL ac、LDF 5 ac、LHG XL 5 ac、LHG XL 52 ac、NetMetal ac²、mANTBox 52 15s、wAP ac（RBwAPG-5HacD2HnD）、SXTsq 5 ac。
 
-### 802.11ax devices
+### 802.11ax 设备 {#80211ax-devices}
 
 | 功能 | 包 | 备注 |
 | :-- | :-- | :-- |

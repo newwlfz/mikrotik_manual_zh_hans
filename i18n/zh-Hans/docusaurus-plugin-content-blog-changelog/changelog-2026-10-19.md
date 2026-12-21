@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 19 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 10 月 19 日完成的文档变更摘要。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[CLI 参考版本比较](/docs/cli-reference/compare-versions)**：新增页面，在顶部导航中链接为“CLI 比较”。选择两个 RouterOS 版本，查看它们的 CLI 参考之间新增或移除了哪些命令和参数。
 -   **[CLI 参考](/docs/cli-reference#standard-list-entry-properties)**：**索引**说明了每个列表菜单共有的内容，这些内容不会在各菜单页面上重复：`comment`、`disabled`（包含 `enable` 和 `disable` 命令）、`copy-from` 和 `place-before` 属性，以及 `detail` 和 `as-value` 打印修饰符。参数类型列表新增了 `script`：`/system script` 条目的名称或内联脚本源代码。`script` 也已添加到 7.25 和 7.24 参考中。

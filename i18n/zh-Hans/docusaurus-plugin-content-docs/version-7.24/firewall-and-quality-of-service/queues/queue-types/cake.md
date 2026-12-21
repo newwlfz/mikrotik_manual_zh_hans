@@ -7,9 +7,9 @@ tags:
   - 'flow-isolation'
 source: https://manual.mikrotik.com/docs/7.24/firewall-and-quality-of-service/queues/queue-types/cake
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -21,21 +21,21 @@ CAKE（Common Applications Kept Enhanced）是一种现代化的高级队列管�
 
 CAKE 的思路是：以最少的配置和调优维持公平性、尽量抑制缓冲区膨胀（bufferbloat），并管理不同类型的流量。这通过多种技术实现，包括流隔离、带宽整形以及小数据包的优先处理。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| Bandwidth Limit: | 用于手动设置 CAKE 整形器的带宽限制。例如，如果已知 ISP 提供的是 100Mbps 连接，可将速率设为 100Mbps，以免 CAKE 尝试使用超过可用带宽的容量。 |
-| Autorate Ingress | 适用于连接质量波动的情况。例如，在使用会随信号强度剧烈波动的蜂窝数据连接时，该选项允许 CAKE 动态调整整形器带宽，以匹配链路的估计容量。 |
+| Bandwidth Limit: | 用于手动设置 CAKE 整形器的带宽限制。例如，如果已知 ISP 提供的是 100 Mbps 连接，可将速率设为 100 Mbps，以免 CAKE 尝试使用超过可用带宽的容量。 |
+| Autorate Ingress | 适用于连接质量波动的情况。例如，在使用会随信号强度剧烈波动的蜂窝网络连接时，该选项允许 CAKE 动态调整整形器带宽，以匹配链路的估计容量。 |
 | Overhead | CAKE 队列规则中的 overhead 参数用于指定整形流量时需计入的每数据包开销（以字节为单位）。在使用 DSL 等技术时这一点尤为重要，因为协议封装会给每个数据包增加额外字节。准确计入这些开销，可以更精确地控制实际使用的带宽。 |
 | MPU | 最小数据包单元（MPU）参数可将每个数据包的大小向上取整到指定的最小值。这适用于具有最小数据包大小的链路层技术。例如，如果链路层技术的最小数据包大小为 64 字节，可为 CAKE 配置 `mpu 64`。 |
-| ATM | 用于异步传输模式（ATM），这是一种常用于 DSL 宽带连接的网络技术。ATM 使用固定的 53 字节信元，每个信元可承载 48 字节净荷。`atm` 关键字用于补偿该开销。 |
+| ATM | 用于异步传输模式（ATM），这是一种常用于 DSL 宽带连接的网络技术。ATM 使用固定的 53 字节信元，每个信元可承载 48 字节有效载荷。`atm` 关键字用于补偿该开销。 |
 | Overhead Scheme | CAKE 的开销补偿功能可以计入各种链路层技术所增加的额外字节，在某些情况下这些字节相当可观。这一点很重要，因为 CAKE 依据 Linux 内核所报告的数据包大小工作，而该大小并不包含这些额外字节。如果不计入开销，CAKE 的整形器可能允许超过链路实际处理能力的数据进入链路，从而导致意外的数据包丢失。 |
-| RTT | 手动指定 RTT。适用于明确知道自己要使用何种 RTT 的高级用户。 |
+| RTT | 手动指定 RTT。适用于明确要使用哪种 RTT 的高级用户。 |
 | RTT Scheme | CAKE 队列规则允许指定其在管理流量时应考虑的往返时间（RTT）。这很重要，因为数据包从源到目的再返回所需的时间会影响 CAKE 管理网络拥塞的方式。如果网络的实际 RTT 接近所指定的值，网络的吞吐量和时延都应能得到良好的管理。 |
 | Diffserv | Diffserv（区分服务）是一种基于 IP 数据包头部的 Diffserv 字段对网络流量进行优先级划分和分类的机制。CAKE（Common Applications Kept Enhanced）提供 Diffserv 支持，可将流量划分为“tin”（流量类别），并对每个 tin 采取不同的处理方式。 |
 | Flow Mode | 启用流隔离后，CAKE 会将来自不同流的数据包放入不同的队列。每个队列维护各自的主动队列管理（AQM）状态，并通过 DRR++（Deficit Round Robin++）算法在各队列之间公平地发送数据包。该算法旨在尽量降低“稀疏”流（即数据包较少的流）的时延。 |
-| ACK Filter | ACK 或确认过滤器是 Cake 算法的一项功能，用于处理 TCP ACK（确认）数据包。TCP ACK 数据包对 TCP 协议的正常工作至关重要：它们确认 TCP 报文段的接收，构成一种流量控制。然而，这些数据包可能占用相当一部分上行带宽，尤其是在下载大文件时。通过实施 ACK 过滤，Cake 可以压缩这些 ACK，从而减轻它们对上上行带宽的影响。 |
+| ACK Filter | ACK 或确认过滤器是 Cake 算法的一项功能，用于处理 TCP ACK（确认）数据包。TCP ACK 数据包对 TCP 协议的正常工作至关重要：它们确认 TCP 报文段的接收，构成一种流量控制。然而，这些数据包可能占用相当一部分上行带宽，尤其是在下载大文件时。通过实施 ACK 过滤，Cake 可以压缩这些 ACK，从而减轻它们对上行带宽的影响。 |
 | NAT | 这些选项控制在使用网络地址转换（NAT）时 CAKE 如何处理流量。`nat` 使 CAKE 在隔离流时考虑 NAT 之后的地址和端口，这在同时对所连设备执行 NAT 的路由器上整形流量时很有用。 |
-| Wash | CAKE 队列规则中的 “wash” 选项用于解决进出 DiffServ（区分服务）域的流量经常被错误标记的问题。当流量经过网络或运营商时，DSCP（区分服务代码点）标记有可能被修改或错误分配。 |
+| Wash | CAKE 队列规则中的“wash”选项用于解决进出 DiffServ（区分服务）域的流量经常被错误标记的问题。当流量经过网络或运营商时，DSCP（区分服务代码点）标记有可能被修改或错误分配。 |
 
 ## 开销方案 {#overhead-schemes}
 

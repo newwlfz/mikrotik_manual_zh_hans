@@ -8,7 +8,7 @@ tags:
   - 'vrf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/vrf
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T17:53:41.449Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -23,7 +23,7 @@ RouterOS 以两种方式使用 VRF：
 
 BGP VPN 还可以在同一台路由器的不同 VRF 之间复制路由，而无需建立 BGP 会话。
 
-## Create a VRF
+## 创建 VRF {#create-a-vrf}
 
 VRF 在 [`/ip/vrf`](/docs/user-guides/routing-and-networking-protocols/vrf) 菜单中创建，需指定名称和接口列表。每个 VRF 都会获得一个与其同名的动态路由表，以及一个同名的虚拟接口。以下示例在一台 `ether2` 连接到互联网服务提供商的路由器上创建两个客户 VRF：
 
@@ -923,7 +923,7 @@ exit-address-family
 
 ## 技术细节 {#technical-details}
 
-### VRF interface
+### VRF 接口 {#vrf-interface}
 
 每个 VRF 都会添加一个类型为 `vrf`、以该 VRF 名称命名的接口。它是通往该 VRF 的路由的网关（`cust-a@cust-a`），是防火墙过滤规则针对该 VRF 端口流量在 `in-interface` 和 `out-interface` 中匹配的接口，也是 BGP VPN 从同一路由器上的另一个 VRF 导入的路由的网关。
 

@@ -7,9 +7,9 @@ tags:
   - 'thingsboard'
 source: https://manual.mikrotik.com/docs/7.24/internet-of-things/bluetooth/user-guides/bluetooth-tag-tracking-mqtt-thingsboard
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T04:43:22.074Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "使用 MQTT 和 ThingsBoard 进行蓝牙标签跟踪"
 ---
@@ -62,7 +62,7 @@ ThingsBoard 提供云解决方案以及多种本地安装选项（适用于不�
 
 我们准备的脚本还允许你设置一个过滤器（稍后展示），该过滤器将使 KNOT 忽略扫描器捕获的有效载荷，除非信号强度（RSSI）高于指定值。在上文“[简介](/docs/internet-of-things/bluetooth)”部分展示的 Bluetooth 扫描器示例输出中，可以看到 KNOT 检测到其中一个标签的 **RSSI** 信号强度为 **-51 dBm**（MAC 地址为“**DC:2C:6E:0F:C0:3D**”的标签），另一个标签的 **RSSI** 信号强度为 **-49 dBm**（MAC 地址为“**2C:C8:1B:4B:BB:0A**”的标签）。因此，**如果我们**在脚本中应用过滤器，以**忽略**所有接收信号强度（**RSSI**）**低于 -50 dBm** 的有效载荷，那么我们的 **KNOT 将报告只有标签“2C:C8:1B:4B:BB:0A”位于 Bluetooth 范围内**，因为其 RSSI 为 -49 dBm，而第二个标签（RSSI 为 -51 dBm）将被忽略。本质上，这意味着第二种“调整”接收“范围”的方法。实际信号强度会因位置不同而变化（如前所述，这是由于干扰和周围材料的影响），因此需要在现场测试。
 
-### Example #1
+### 示例 #1 {#example-1}
 
 下图展示了其中一个用例：
 
@@ -375,7 +375,7 @@ KNOT 标识符行。每个唯一的 KNOT 都需要修改该行。例如，将第
 
 ![](/img/bbb25d4c9164e289.webp)
 
-### Example #2
+### 示例 #2 {#example-2}
 
 在第二个示例中，我们将展示另一种拓扑：
 

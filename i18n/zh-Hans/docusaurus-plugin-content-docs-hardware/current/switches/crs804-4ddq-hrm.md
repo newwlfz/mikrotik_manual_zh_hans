@@ -3,6 +3,10 @@ title: "CRS804-4DDQ-hRM"
 slug: /crs804-4ddq-hrm
 source: https://manual.mikrotik.com/hardware/crs804-4ddq-hrm
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS804 DDQ](/img/061c0cdafc4d6be6.jpg)
@@ -55,7 +59,7 @@ captured_at: '2026-12-21T07:33:13.116Z'
 - IP：20
 请参阅 [MikroTik 有线接口兼容性](./docs/wired-connections/mikrotik-wired-interface-compatibility/) 表，了解支持的 SFP 模块。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 使用中的 PSU 为路由器供电时，PWR1、PWR2 LED 点亮。
 - USER LED 指示设备以不同模式启动时的状态，例如重置配置或为使用 Netinstall 工具而启动设备。

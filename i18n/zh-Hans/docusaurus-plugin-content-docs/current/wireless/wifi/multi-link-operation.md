@@ -9,7 +9,7 @@ tags:
   - 'mlo'
 source: https://manual.mikrotik.com/docs/wireless/wifi/multi-link-operation
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T14:08:08.082Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -101,7 +101,7 @@ Flags: A - AUTHORIZED
 
 不使用网络菜单时，MLD 接口是带有 `mld-name`（MLD 的唯一名称）的接口，每个射频接口通过 `mld-interface` 加入该接口。hAP be³ Media 的默认配置即采用这种方式：`mld1` 使用 `mld-name=mld-<MAC>`，`wifi1`、`wifi2` 和 `wifi3` 使用 `mld-interface=mld1`，并具有相同的 SSID 和安全设置。客户端的网桥端口是 MLD 接口，而不是射频接口。
 
-## MLO with CAPsMAN
+## 使用 CAPsMAN 的 MLO {#mlo-with-capsman}
 
 使用 CAPsMAN 时，配置规则中的 `multi-link-mode` 决定 Wi-Fi 7 CAP 的哪些接口成为 MLD 链路：
 

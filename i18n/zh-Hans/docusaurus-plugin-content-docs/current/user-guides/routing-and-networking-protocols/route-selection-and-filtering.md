@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "路由选择与过滤"
 ---
 
@@ -95,7 +95,7 @@ Ab afi=ip contribution=active dst-address=192.0.2.0/24 routing-table=main
    .as-path="65004" .origin=igp debug.fwp-ptr=0x203C2420
 ```
 
-### Read-only properties
+### 只读属性 {#read-only-properties}
 
 只读属性只能用于匹配。数值属性与数字或另一个数值属性进行比较，例如 `if (bgp-path-len < dst-len)`。只有一种可能操作的匹配器不需要运算符，例如 `if (protocol connected)`。标志属性不需要运算符或值，例如 `if (ospf-dn) { reject }`。
 

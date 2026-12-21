@@ -3,6 +3,10 @@ title: "RB260-series"
 slug: /rb260-series
 source: https://manual.mikrotik.com/hardware/rb260-series
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![RB260-series switch with five Ethernet ports and one SFP port, angled view](/img/fe10609610848792.jpg) ![RB260-series switch, angled view](/img/bef265ac73043df8.webp)
@@ -76,7 +80,7 @@ CSS 运行 SwOS，这是该设备唯一支持的操作系统。详情请参阅 [
 
 ![RB260-series included parts: 12V 1A power adapter](/img/8d9ce79c77ac5eb2.webp)
 
-### GSP Models
+### GSP 型号 {#gsp-models}
 
 ![24V 2.5A power adapter shown for the RB260 series GSP models](/img/8a35955d5856e1f3.webp)
 

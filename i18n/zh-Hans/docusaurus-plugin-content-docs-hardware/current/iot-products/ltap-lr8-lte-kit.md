@@ -3,6 +3,10 @@ title: "LtAP LR8 LTE kit"
 slug: /ltap-lr8-lte-kit
 source: https://manual.mikrotik.com/hardware/ltap-lr8-lte-kit
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ltap-lr8-lte-kit-eeb73bd200953b5a8ca3fc070627ae4b.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -89,13 +93,13 @@ captured_at: '2026-12-21T07:33:13.116Z'
 - 检查配置 - /system gps print。
 详情请参阅 [GPS 手册](./docs/mobile-networking/gps/)。
 
-## LR usage
+## LR 的使用 {#lr-usage}
 
 接口配置请参阅 [LoRa 手册](./docs/internet-of-things/lora/)。
 
 建议使用我们的天线套件：https://mikrotik.com/product/lora_antenna_kit
 
-## USB usage
+## USB 的使用 {#usb-usage}
 
 使用 LR 卡时，CPU 会关闭 USB 端口供电。该端口不能与 LR 卡一起使用。
 

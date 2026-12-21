@@ -7,7 +7,7 @@ tags:
   - 'vrrp'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/user-guides/vrrp-configuration-examples
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -28,7 +28,7 @@ graph LR
     hosts -.-> r2["<b>R2</b><br />192.168.1.20/24<br />priority 100<br />backup"]
 ```
 
-### R1 configuration
+### R1 配置 {#r1-configuration}
 
 ```ros
 /ip/address/add address=192.168.1.10/24 interface=ether5
@@ -36,7 +36,7 @@ graph LR
 /ip/address/add address=192.168.1.1/32 interface=vrrp1
 ```
 
-### R2 configuration
+### R2 配置 {#r2-configuration}
 
 ```ros
 /ip/address/add address=192.168.1.20/24 interface=ether5
@@ -97,7 +97,7 @@ Columns: NAME, INTERFACE, MAC-ADDRESS, VRID, PRIORITY, INTERVAL, VERSION,
 
 在 V1 中，R1 是主路由器，R2 是备份路由器。在 V2 中，角色相反。如果一台路由器发生故障，另一台将接管两个虚拟地址。每台主机使用这两个地址之一作为默认网关：部分主机使用 192.168.1.253，其他主机使用 192.168.1.254。
 
-### R1 configuration
+### R1 配置 {#r1-configuration-1}
 
 ```ros
 /ip/address/add address=192.168.1.1/24 interface=ether5
@@ -107,7 +107,7 @@ Columns: NAME, INTERFACE, MAC-ADDRESS, VRID, PRIORITY, INTERVAL, VERSION,
 /ip/address/add address=192.168.1.254/32 interface=vrrp2
 ```
 
-### R2 configuration
+### R2 配置 {#r2-configuration-1}
 
 ```ros
 /ip/address/add address=192.168.1.2/24 interface=ether5

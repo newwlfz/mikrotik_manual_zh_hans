@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 11 月 11 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 11 月 11 日文档变更摘要。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[路由/BGP 连接](/docs/cli-reference/routing/bgp/connection)**：`remote.ttl` 未设置时默认使用 `local.ttl`，因此在默认 `local.ttl=255` 下，只有单跳对等体才能建立会话。对于多跳对等体，请将 `remote.ttl` 设置为低于对等体数据包到达时的 TTL，或不设置 `local.ttl` 以禁用最小值限制。该属性会影响 EBGP 对等体。
 

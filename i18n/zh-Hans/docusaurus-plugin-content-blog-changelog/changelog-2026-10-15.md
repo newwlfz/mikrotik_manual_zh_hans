@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 15 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 10 月 15 日文档变更摘要。
@@ -21,7 +25,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 15 日"
 
 -   **[CMR](/docs/management-tools/cmr#upgrade-in-network-order)**：新增“按网络顺序升级”章节：服务器不会根据拓扑推导升级顺序，因此请按设备在网络中的位置为其添加标签，并在 `order` 中从边缘到服务器列出这些标签（例如 `order=ap,switch,gw`，配合 `strategy=sequential` 和 `fail-policy=stop`），最后再升级 CMR 服务器本身。另已记录：[`/cmr/device/upgrade`](/docs/cli-reference/cmr/device/upgrade) 会显示该任务的设备，直到按下 Control+C 或 `duration` 结束，而任务仍在服务器上继续运行；已删除的软件包目录仍会显示在 `/cmr print` 中，已下载的软件包会保留在 RAM 中，直到重新创建该目录；缺少软件包会使设备保持 `pending`，并提示**无可用升级**；升级服务器本身的任务会以 `done` 和 `0/1` 结束，并将服务器显示为 `rebooting`，即使升级已成功。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[`/snmp`](/docs/cli-reference/snmp)**、**[`/snmp/community`](/docs/cli-reference/snmp/community)**、**[`/snmp/send-trap`](/docs/cli-reference/snmp/send-trap)**：已补充菜单简介和所有参数说明（共 27 行），包括 `engine-id-suffix`、`denied-oids`、SHA-2 认证协议以及 trap 生成器选项。
 -   **[`/tool/snmp-get`](/docs/cli-reference/tool/snmp-get)**、**[`/tool/snmp-walk`](/docs/cli-reference/tool/snmp-walk)**：已补充所有参数说明（此前为空），包括端口、`next`（GETNEXT）和 SNMPv3 参数。

@@ -10,7 +10,7 @@ sidebar_label: "了解 BGP"
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 **Border Gateway Protocol**（**BGP**）是一种外部网关协议（**EGP**）。它允许你建立域间动态路由系统。当网络拓扑发生变化时，该系统会自动更新 BGP 路由器上的路由表。
@@ -78,7 +78,7 @@ BGP 路由器首次通告路由时，会指定其来源，并写入 **ORIGIN** �
 - 1 - 路由器最初通过 **EGP** 学习到该路由。
 - 2 - 来源未知或不完整。如果路由通过 BGP [`output.redistribute`](/docs/cli-reference/routing/bgp/connection#output.redistribute) 学习到，RouterOS 会分配该值。
 
-## Best-Path Selection
+## 最佳路径选择 {#best-path-selection}
 
 BGP 路由器可以从多个提供商接收全局路由表的多份副本，但默认情况下 BGP 只能有一条最佳路径。为选择最佳路由，BGP 使用 **最佳路径选择算法**。
 

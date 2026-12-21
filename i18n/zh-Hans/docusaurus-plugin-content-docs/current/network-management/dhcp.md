@@ -7,17 +7,17 @@ tags:
   - 'dhcpv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+translation_source: "llm"
 ---
 
 动态主机配置协议（DHCP）会自动向主机分配 IP 地址和其他网络设置，因此无需手动配置主机。DHCP 服务器管理一组地址，并在限定时间内将这些地址连同子网掩码、默认网关和 DNS 服务器等设置一起租用给客户端。
 
 RouterOS 按照 RFC 2131 实现 IPv4 的 DHCP，按照 RFC 8415 实现 DHCPv6，并分别为二者提供客户端、服务器和中继。
 
-## RouterOS components
+## RouterOS 组件 {#routeros-components}
 
 | 组件 | 菜单 | 用途 |
 | :-- | :-- | :-- |

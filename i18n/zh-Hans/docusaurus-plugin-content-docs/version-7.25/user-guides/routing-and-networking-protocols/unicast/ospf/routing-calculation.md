@@ -10,7 +10,7 @@ sidebar_label: "路由表计算"
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 链路状态数据库描述了路由器，以及互连这些路由器并可用于转发的链路。它还包含每条链路的开销（度量值）。该度量值用于计算通往目标网络的最短路径。
@@ -27,7 +27,7 @@ add interfaces=ether2 cost=100 area=backbone_v2
 
 OSPF 路由器使用 Dijkstra 的最短路径优先（SPF）算法来计算最短路径。该算法将路由器置于树的根节点，并根据到达目标所需的累计开销计算到每个目标的最短路径。尽管所有路由器都使用相同的链路状态数据库，但每台路由器都会计算自己的树。
 
-## SPT Calculation
+## SPT 计算 {#spt-calculation}
 
 假设有以下网络。该网络由 4 台路由器组成。出接口的 OSPF 开销显示在代表链路的线路附近。要为路由器 R1 构建最短路径树，请将 R1 作为根，并计算每个目的地的最小开销。
 

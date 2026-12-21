@@ -10,7 +10,7 @@ sidebar_label: "下一跳选择"
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 RouterOS 不会对 BGP 输入执行严格的下一跳检查，而是依赖用户创建的[过滤规则](/docs/cli-reference/routing/filter/rule)。
@@ -27,7 +27,7 @@ RouterOS 不会对 BGP 输入执行严格的下一跳检查，而是依赖用户
 - 应用输入过滤规则中的下一跳操作。
 - 将路由发送到主计算进程，由该进程确定下一跳可达性。
 
-## BGP Output
+## BGP 输出 {#bgp-output}
 
 - 如果 [`nexthop-choice`](/docs/cli-reference/routing/bgp/connection#nexthop-choice) 不是 `force-self`，或者路由 AFI 不是 IPv4 或 IPv6：
   - 如果对端是路由反射器，或者 [`nexthop-choice`](/docs/cli-reference/routing/bgp/connection#nexthop-choice) 为 `propagate`，或者对端不是 eBGP：

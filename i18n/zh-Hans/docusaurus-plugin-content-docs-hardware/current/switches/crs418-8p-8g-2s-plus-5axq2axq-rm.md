@@ -3,6 +3,10 @@ title: "CRS418-8P-8G-2S+5axQ2axQ-RM"
 slug: /crs418-8p-8g-2s-plus-5axq2axq-rm
 source: https://manual.mikrotik.com/hardware/crs418-8p-8g-2s-plus-5axq2axq-rm
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS418-8P-8G-2S+5axQ2axQ-RM](/img/965ab29068a47f6e.jpg)
@@ -100,7 +104,7 @@ Marvell Prestera 交换芯片功能用户手册
 - 工作温度：-20°C 至 +70°C。
 请访问帮助页面，了解 MikroTik SFP 模块兼容性和配置表：MikroTik wired interface compatibility
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 路由器通电时，PWR LED 点亮。
 - 设备上电进入不同模式时，USER LED 指示设备状态，例如重置配置或启动设备以使用 Netinstall 工具。

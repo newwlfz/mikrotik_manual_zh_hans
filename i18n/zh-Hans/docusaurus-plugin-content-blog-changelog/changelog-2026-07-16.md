@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 7 月 16 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 7 月 16 日的文档变更摘要。
 
-## Authentication & AAA
+## 身份验证与 AAA {#authentication--aaa}
 
 -   **[Certificates](/docs/authentication-authorization-accounting/certificates)**：新增了内置根证书颁发机构的完整列表，包含每个机构的组织、通用名称和主题 ID，涵盖 Amazon、DigiCert、GlobalSign、Go Daddy、Sectigo、USERTrust 和 ISRG 根证书。另有一张表格记录了 SMIPS 设备上精简后的信任存储（DigiCert Global Root G2、ISRG Root X1/X2、ISRG Root YE/YR）。该列表也可在 `/certificate/builtin/` 处访问。
 

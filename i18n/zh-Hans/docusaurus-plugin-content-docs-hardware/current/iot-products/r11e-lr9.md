@@ -3,6 +3,10 @@ title: "R11e-LR9"
 slug: /r11e-lr9
 source: https://manual.mikrotik.com/hardware/r11e-lr9
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/r11e-lr9-43501007f1481be9eb0a4d0e5cd6fec0.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -155,7 +159,7 @@ Down port：（通常为 1700）
 
 安装人员有责任确保在美国（或适用 FCC 规则的地区）使用授权天线时，仅使用经本产品认证的天线。根据 FCC 规则 CFR47 第 15.204 节的规定，明确禁止使用任何未经本产品认证的天线。安装人员应根据所在国家/地区的法规以及天线类型，配置天线的输出功率级别。
 
-## OEM statement
+## OEM 声明 {#oem-statement}
 
 本模块仅用于 OEM 安装。因此，OEM 集成商有责任确保终端用户不会获得关于拆卸、安装或修改模块的手册说明。本模块仅限于移动或固定应用中的安装。OEM 集成商可以使用增益等于或低于本文档列表中所列增益的同类天线（有关此主题的更多信息，请参阅 47 CFR 第 15.204(c)(4) 段）。MikroTik OEM 射频模块符合 FCC 规则和法规第 15 部分的要求。
 授权方将向主机

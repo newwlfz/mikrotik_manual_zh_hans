@@ -3,6 +3,10 @@ title: "LtAP"
 slug: /ltap
 source: https://manual.mikrotik.com/hardware/ltap
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ## [LtAP](https://mikrotik.com/product/ltap) (RBLtAP-2HnD)

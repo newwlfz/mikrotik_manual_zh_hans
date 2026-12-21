@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 6 月 15 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 6 月 15 日文档变更摘要。
 
-## Authentication & AAA
+## 认证和 AAA {#authentication--aaa}
 
 -   **[Certificates](/docs/authentication-authorization-accounting/certificates)**：澄清了证书属性的说明——`digest-algorithm` 现描述为用于对证书签名的哈希算法，`invalid-before`/`invalid-after` 描述为有效期的开始和到期日期；同时更正了 `key-usage` 值的格式。这是 dot1x、PPP AAA、RADIUS 和 User Manager 页面更广泛措辞修正的一部分。
 -   **[HotSpot Customisation](/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation)**：对 HotSpot 自定义指南的小幅更正。

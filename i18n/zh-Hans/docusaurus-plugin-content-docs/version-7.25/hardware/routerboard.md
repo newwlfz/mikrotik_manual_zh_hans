@@ -7,9 +7,9 @@ tags:
   - 'settings'
 source: https://manual.mikrotik.com/docs/7.25/hardware/routerboard
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -30,7 +30,7 @@ translation_source: "llm"
 
 每个参数的详细说明请参阅 [CLI 参考](/docs/hardware/routerboard)。
 
-## Upgrading RouterBOOT
+## 升级 RouterBOOT {#upgrading-routerboot}
 
 RouterBOOT 升级通常包含对 RouterBOARD 整体运行的细微改进。请保持固件为最新版本。
 
@@ -87,7 +87,7 @@ Run:
 
 无需访问 RouterOS 即可防止 Etherboot 意外激活：请禁用任何已连接的 Netinstall 或 DHCP Server。
 
-## Protected RouterBOOT
+## 受保护的 RouterBOOT {#protected-routerboot}
 
 Protected RouterBOOT 设置通过禁用 Etherboot 并限制对引导加载程序的访问，防止对 RouterOS 设备进行物理访问。
 
@@ -168,7 +168,7 @@ Protected RouterBOOT 设置通过禁用 Etherboot 并限制对引导加载程序
 在某些 RouterBOARD 设备上，重新格式化可能需要 5 分钟以上。
 :::
 
-### LED Indicator
+### LED 指示灯 {#led-indicator}
 
 启用 Protected RouterBOOT 后，LED 每秒闪烁一次，以辅助计时：
 
@@ -258,7 +258,7 @@ Protected RouterBOOT 设置通过禁用 Etherboot 并限制对引导加载程序
 
 ---
 
-### Hold-Time Option
+### Hold-Time 选项 {#hold-time-option}
 
 可将按钮配置为仅在按住指定时长时才触发。以下示例演示在按住 Mode 按钮 3 至 5 秒时激活脚本：
 

@@ -8,7 +8,7 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/network-management/dhcp/dhcpv6-server
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -276,7 +276,7 @@ set [find address=2001:db8:1::1000/128] dhcp-option=ntp-lab
 
 DHCPv6 Server 的所有属性均在 [`/ipv6/dhcp-server`](/docs/cli-reference/ipv6/dhcp-server) CLI 参考中说明。以下行为需要进一步解释。
 
-### Server-initiated renewal
+### 服务器发起的续期 {#server-initiated-renewal}
 
 当 `use-reconfigure=yes` 时，接受 Reconfigure 消息的客户端（例如设置了 `allow-reconfigure=yes` 的 RouterOS DHCPv6 客户端）会获得一个 reconfigure 密钥。之后，当服务器的 `address-pool`、`lease-time` 或 `dhcp-option` 发生变化，或其绑定设置发生变化时，服务器会主动向这些客户端发送 Reconfigure 消息，使客户端立即续租并采用更改。绑定的 `send-reconfigure` 命令可手动发送一次。
 
@@ -353,7 +353,7 @@ Flags: X - disabled, I - invalid, D - dynamic
       bucket-size=0.1/0.1
 ```
 
-## RADIUS Support
+## RADIUS 支持 {#radius-support}
 
 RADIUS 服务器可使用 Mikrotik-Rate-Limit 属性为每个 DHCPv6 绑定分配速率限制。首先，将 DHCPv6 服务器设置为使用 RADIUS：
 

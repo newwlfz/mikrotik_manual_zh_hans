@@ -9,7 +9,7 @@ tags:
   - 'site-to-site'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/site-to-site
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -31,7 +31,7 @@ graph LR
 
 ## 连接两个办公室 {#connect-two-offices}
 
-### Office 1
+### 办公室 1 {#office-1}
 
 添加阶段 1 配置文件和阶段 2 提议。两台路由器上的算法必须相同。为每个隧道使用单独的条目，以便之后更改一个隧道时不影响其他隧道：
 
@@ -58,7 +58,7 @@ graph LR
     proposal=office2
 ```
 
-### Office 2
+### 办公室 2 {#office-2}
 
 配置相同，只需更改地址：
 

@@ -4,9 +4,9 @@ description: "可在 RouterOS 上运行的 Container 应用参考列表，包含
 source: https://manual.mikrotik.com/docs/7.24/containers/apps/available-apps
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "可用 App 列表"
-translated_at: "2026-12-13T06:13:20.119Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -82,7 +82,7 @@ translation_source: "llm"
 | pihole                | 全网广告拦截                                                                                                                                                                                                                                                                                                                                                      |
 | plex                  | Plex 整理个人媒体库中的视频、音乐和照片，并将其串流到智能电视、流媒体盒子和移动设备                                                                                                                                                                                                                                                                                |
 | pmacct-netflow        | 基于 Pmacct 的 NetFlow 采集器，带数据库和示例 Grafana 仪表板可视化                                                                                                                                                                                                                                                                                                 |
-| prowlarr              | Prowlarr 是索引器管理器/代理，基于流行的 arr .net/reactjs 基础栈构建，可与各种 PVR 应用集成。Prowlarr 同时支持 Torrent Tracker 和 Usenet 索引器。它与 Sonarr、Radarr、Lidarr 和 Readarr 无缝集成，提供对索引器的完整管理，无需为每个应用单独设置索引器（我们全都搞定了）。                                                                                       |
+| prowlarr              | Prowlarr 是索引器管理器/代理，基于流行的 arr .net/reactjs 基础栈构建，可与各种 PVR 应用集成。Prowlarr 同时支持 Torrent Tracker 和 Usenet 索引器。它与 Sonarr、Radarr、Lidarr 和 Readarr 无缝集成，提供对索引器的完整管理，无需为每个应用单独设置索引器（所有索引器均可统一管理）。                                                                                |
 | rabbitmq              | 开源多协议消息代理，支持 AMQP 和 MQTT                                                                                                                                                                                                                                                                                                                              |
 | radarr                | Radarr 是面向 Usenet 和 BitTorrent 用户的电影收藏管理工具                                                                                                                                                                                                                                                                                                          |
 | redlib                | 用 Rust 编写的 Reddit 隐私前端                                                                                                                                                                                                                                                                                                                                     |

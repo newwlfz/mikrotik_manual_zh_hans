@@ -8,7 +8,7 @@ tags:
   - 'ipsec'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/l2tp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -180,7 +180,7 @@ PPP 链路还可以通过桥接控制协议（BCP）承载以太网帧。在两�
 - PPP 链路没有 MAC 地址。网桥需要类似以太网的端口，或需要你设置的 MAC 地址（`admin-mac`）。
 - 如果只需在两个站点之间建立二层连接，L2TP Ether 更简单。
 
-## Use L2TPv3
+## 使用 L2TPv3 {#use-l2tpv3}
 
 客户端默认使用 L2TP 版本 2。`l2tp-proto-version` 可选择通过 UDP 使用版本 3（`l2tpv3-udp`），或直接通过 IP 使用版本 3（`l2tpv3-ip`，IP 协议 115）。版本 3 需要在客户端上配置电路 ID：
 

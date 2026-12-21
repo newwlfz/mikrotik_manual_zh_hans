@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T13:11:40.428Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "无线站点模式"
 ---
 
@@ -81,7 +81,7 @@ sidebar_label: "无线站点模式"
 
 这是标准模式。它不支持在 station 上进行二层桥接：该模式下的无线接口在网桥中无法按预期工作。这是效率最高的模式，因此当 station 不需要二层桥接时使用该模式，例如在路由或 MPLS 交换网络中。所有无线协议均支持该模式。
 
-## Mode *station-wds*
+## 模式 *station-wds* {#mode-station-wds}
 
 该模式仅适用于采用 `wireless` 软件包的 RouterOS AP。当 station 连接时，AP 会为其创建一个独立的 WDS 接口。可以将该接口视为 AP 与指定 station 之间的点对点连接：从 WDS 接口发出的任何内容都会送达该 station（且仅送达该特定 station），而 station 发送到 AP 的任何内容都会从 WDS 接口接收（且不会在 AP 客户端之间转发），同时保留 L2 地址。
 
@@ -91,7 +91,7 @@ sidebar_label: "无线站点模式"
 
 处于 station-wds 模式的 station 无法连接到由 CAPsMAN 控制的 CAP。
 
-## Mode *station-pseudobridge*
+## 模式 *station-pseudobridge* {#mode-station-pseudobridge}
 
 从无线连接的角度来看，该模式与标准 station 模式相同。它通过 station 中实现的某些服务，对 L2 桥接提供有限支持：
 
@@ -102,11 +102,11 @@ sidebar_label: "无线站点模式"
 
 此模式适用于除 nv2 以外的所有协议，且***应尽可能避免使用***。仅当 AP 不支持更适合 L2 网桥的模式（例如非 RouterOS 的 AP），或只需通过 station 设备将一台终端用户设备连接到网络时，使用此模式才是合理的。
 
-## Mode *station-pseudobridge-clone*
+## *station-pseudobridge-clone* 模式 {#mode-station-pseudobridge-clone}
 
 该模式与 *station-pseudobridge* 模式相同，区别在于它使用“克隆”的 MAC 地址连接到 AP；该地址要么是 **station-bridge-clone-mac** 参数中配置的地址（如果已配置），要么是首个转发帧的源地址。在 AP 看来，这实质上就如同一个连接到 station 的终端用户设备连接到了 AP。
 
-## Mode *station-bridge*
+## *station-bridge* 模式 {#mode-station-bridge}
 
 此模式仅适用于 RouterOS AP，并在 station 设备上提供透明的、与协议无关的二层桥接。`wireless` 软件包的 RouterOS AP 在启用 `bridge-mode` 参数后接受处于 *station-bridge* 模式的客户端。`bridge-mode` 默认启用。在两端将无线接口和以太网端口加入同一个网桥。在此模式下，AP 维护一张转发表，记录通过哪个 station 设备可到达哪些 MAC 地址。
 

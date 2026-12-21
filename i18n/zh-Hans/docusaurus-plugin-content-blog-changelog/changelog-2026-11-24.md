@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 11 月 24 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 11 月 24 日文档更改摘要。
@@ -54,6 +58,6 @@ sidebar_label: "文档更新 - 2026 年 11 月 24 日"
 
 -   **[有线接口兼容性](/docs/wired-connections/mikrotik-wired-interface-compatibility)**：列出了 S+RJ10 修订版 3 的改进。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[交换机 QoS](/docs/cli-reference/interface/ethernet/switch/qos/profile)、[交换机规则](/docs/cli-reference/interface/ethernet/switch/rule)**：`cpu-high-priority` 要求交换机规则中包含 to-CPU 动作，并说明了 QoS 动作参数。

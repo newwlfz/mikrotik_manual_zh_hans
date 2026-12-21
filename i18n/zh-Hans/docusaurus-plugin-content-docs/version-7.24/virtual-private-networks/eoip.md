@@ -6,9 +6,9 @@ tags:
   - 'bridging'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/eoip
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T06:13:47.018Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -25,7 +25,7 @@ EoIP 将以太网帧封装在 GRE（IP 协议 47）数据包中，并将其转�
 
 ## 属性说明 {#property-description}
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **allow-fast-path** (*yes \| no*; Default: **yes**) | 是否允许 FastPath 处理。使用 IPsec 隧道时必须禁用。 |
 | **arp (***disabled \| enabled \| proxy-arp \| reply-only*; Default: **enabled)** | 地址解析协议（ARP）模式。<ul class="bullets"><li>disabled - 接口不使用 ARP</li><li>enabled - 接口使用 ARP</li><li>proxy-arp - 接口使用 ARP 代理功能</li><li>reply-only - 接口只应答来自匹配 IP 地址/MAC 地址组合的请求，这些组合作为静态条目输入到 <code>/ip/arp</code> 表中。不会自动将动态条目存入 <code>/ip/arp</code> 表。因此，为确保通信成功，必须已存在有效的静态条目。</li></ul> |

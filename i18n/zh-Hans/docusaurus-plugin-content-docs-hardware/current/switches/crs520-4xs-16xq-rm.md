@@ -3,6 +3,10 @@ title: "CRS520-4XS-16XQ-RM"
 slug: /crs520-4xs-16xq-rm
 source: https://manual.mikrotik.com/hardware/crs520-4xs-16xq-rm
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS520-4XS-16XQ-RM](/img/3c0b35575e792c18.jpg)
@@ -87,7 +91,7 @@ Marvell Prestera 交换芯片功能用户手册
 - 1 个 RJ45 控制台端口（设置为 115200bits/s、8 个数据位、1 个停止位、无奇偶校验）。
 有关 MikroTik SFP 模块兼容性和配置表，请访问帮助页面：MikroTik 有线接口兼容性
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 使用中的 PSU 为路由器供电时，PWR1、PWR2 LED 点亮。
 - USER LED 指示设备以不同模式启动时的状态，例如重置配置或为使用 Netinstall 工具而启动设备。

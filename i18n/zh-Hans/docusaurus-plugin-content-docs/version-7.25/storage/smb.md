@@ -8,12 +8,12 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T08:43:47.904Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 RouterOS 内置 **SMB 服务器**，用于与网络客户端共享路由器上的文件夹。此外，[Storage 软件包](/docs) 还增加了 **SMB 客户端**，允许 RouterOS 将远程 SMB 共享挂载为磁盘。
 
-## SMB server
+## SMB 服务器 {#smb-server}
 
 **子菜单：** `/ip/smb` **所需软件包：** `system`
 
@@ -100,7 +100,7 @@ Columns: NAME, DIRECTORY, REQUIRE-ENCRYPTION
 
 现在，可以进行其他配置更改，例如禁用默认用户和共享等。
 
-## SMB client
+## SMB 客户端 {#smb-client}
 
 **子菜单：** `/disk` **所需软件包：** [Storage 软件包](/docs)
 

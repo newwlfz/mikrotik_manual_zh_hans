@@ -12,10 +12,11 @@ tags:
   - 'scep'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/certificates
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "证书"
+translation_source: "llm"
 ---
 
 RouterOS 将证书及其私钥保存在 `/certificate` 菜单中。诸如通过 HTTPS 访问的 WebFig、API、VPN 服务器和客户端、CAPsMAN、RADIUS 和 Fetch 等服务，均通过证书名称引用证书，并使用该菜单信任的颁发机构来验证其他设备的证书。

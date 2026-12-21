@@ -3,6 +3,10 @@ title: "CCR1036-8G-2S+-series"
 slug: /ccr1036-8g-2s-plus-series
 source: https://manual.mikrotik.com/hardware/ccr1036-8g-2s-plus-series
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ccr1036-8g-2s-plus-series-4701cd8b8267413df831e91ecc941851.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -100,7 +104,7 @@ CCR1036-8G-2S+ 是一款工业级路由器，搭载 36 核 CPU，采用 1U 机�
 
 该设备支持 RouterOS v7 及以上版本。出厂预装的具体版本可在 `/system resource` 中查看。其他操作系统尚未经过测试。
 
-## PCIe usage
+## PCIe 使用情况 {#pcie-usage}
 
 M.2 插槽 PCIe 4x，安装 SSD 请按照以下说明操作：
 

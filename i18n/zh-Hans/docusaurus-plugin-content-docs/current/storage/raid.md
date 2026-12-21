@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T10:43:40.281Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 :::info
@@ -129,7 +129,7 @@ set from=<raidcheck@domain.tld> port=587 server=smtp.domain.com tls=starttls
 请务必在 `/tool/e-mail` 下配置电子邮件服务器设置，并将上述脚本中的电子邮件地址更改为与你的电子邮件服务器设置相匹配的值。
 :::
 
-## RAID types
+## RAID 类型 {#raid-types}
 
 ### RAID 0
 
@@ -167,7 +167,7 @@ set from=<raidcheck@domain.tld> port=587 server=smtp.domain.com tls=starttls
 
 ![RAID linear diagram: data appended across disks](/img/41c81336094120e1.webp)
 
-### Nested RAID
+### 嵌套 RAID {#nested-raid}
 
 将多种 RAID 配置组合为另一种 RAID。例如，RAID 10（RAID 1+0）将磁盘镜像（RAID 1）和磁盘条带化（RAID 0）组合在一起。
 

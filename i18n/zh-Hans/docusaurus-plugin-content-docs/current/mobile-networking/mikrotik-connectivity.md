@@ -8,10 +8,10 @@ tags:
   - 'connectivity'
 source: https://manual.mikrotik.com/docs/mobile-networking/mikrotik-connectivity
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T09:16:11.342Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 sidebar_label: "MikroTik 连接"
 ---
 
@@ -79,7 +79,7 @@ Columns: INTERFACE, NAME, SPN, ICCID
 
 ![WinBox LTE eSIM tab with the profile context menu and Activate selected](/img/7ec165b963f9f2b8.png)
 
-### [Video Tutorial: Our official YT channel, MikroTips series](https://www.youtube.com/watch?v=2YxHL9A4Ys0)
+### [视频教程：官方 YT 频道 MikroTips 系列](https://www.youtube.com/watch?v=2YxHL9A4Ys0) {#video-tutorial-our-official-yt-channel-mikrotips-series}
 
 ## FAQ
 

@@ -7,9 +7,9 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/authentication-authorization-accounting/hotspot-captive-portal
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T15:30:57.057Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "HotSpot - 强制门户"
 ---
@@ -151,31 +151,31 @@ chain=srcnat action=masquerade src-address=10.5.50.0/24
 
 此子菜单包含 HotSpot 服务器配置文件列表。在同一台网关设备上可以有多个不同的 HotSpot 系统，它们被定义为服务器配置文件（Server Profile）。一个或多个接口可以归入同一个服务器配置文件。针对特定接口的服务器设置很少，大部分配置都在服务器配置文件中完成。例如，可以为每个服务器配置文件制作一整套完全不同的 servlet 页面，并为认证定义不同的 RADIUS 服务器。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **dns-name** (*string*; Default: **""**) | HotSpot 服务器的 DNS 名称。该 DNS 名称用作 HotSpot 服务器的名称（即显示为登录页面的位置）。该名称会自动作为静态 DNS 条目添加到 DNS 缓存中。 |
-| **hotspot-address** (*IP*; Default: **0.0.0.0**) | HotSpot 服务的 IP 地址。 |
-| **html-directory** (*string*; Default: **hotspot**) | 存放 HotSpot HTML 页面的目录名称（默认为 *hotspot* 目录）。可以指定存放修改后 HTML 页面的其他目录。要更改 HotSpot 登录页面，请从路由器获取 HotSpot 文件，修改后上传回同一位置。必须在 html-directory 字段中输入完整路径，包括 "/flash/(hotspot\_dir)" |
-| **html-directory-override** (*string*; Default: **none**) | HotSpot HTML 文件的备用路径。仅当自定义的 HotSpot HTML 文件存放在外部存储设备上时才应使用。 |
-| **http-cookie-lifetime** (*time*; Default: **3d**) | HTTP cookie 的有效期，该选项与 *cookie* 方式的 HotSpot 登录方法相关 |
-| **http-proxy** (*IP:Port*; Default: **0.0.0.0:0**) | HotSpot 服务所用代理服务器的地址和端口；使用默认值时，所有请求都由本地的 `/ip/proxy` 处理 |
-| **https-redirect** (*yes \| no*; Default: **yes**) | 当用户访问 https:// URL 时，是否将未认证用户重定向到 HotSpot 登录页面。由于证书域名不匹配，这通常会导致错误，因此可以将该参数设置为 "no"，此时所有 https 请求都会被直接拒绝，用户必须访问 http 页面。 |
-| **login-by** (*cookie\|http-chap\|http-pap\|https\|mac\|trial\|mac-cookie*; Default: **http-chap, cookie**) | HotSpot 使用的认证方法<ul><li><strong>mac-cookie</strong> - 启用 mac cookie 登录方式</li><li><strong>cookie</strong> - 只能与另一种 HTTP 认证方法配合使用。当用户在 HotSpot 中首次认证时生成 HTTP cookie。系统不再询问用户名/密码，在 <em>cookie-lifetime</em> 有效期内自动完成认证</li><li><strong>http-chap</strong> - 用户需要在 HotSpot 中通过用户名/密码认证。使用带 MD5 哈希算法的 CHAP 质询-响应方法来保护密码。</li><li><strong>http-pap</strong> - 用户需要在 HotSpot 中使用用户名/密码认证。用户名和密码以明文形式通过网络发送。</li><li><strong>https</strong> - 用户需要在 HotSpot 中使用用户名/密码认证。客户端与服务器之间的登录/密码交换通过 SSL 隧道加密。 </li><li><strong>mac</strong> - 客户端无需填写登录表单即可完成认证。客户端 MAC 地址会被添加到 <code>/ip/hotspot/user</code> 数据库，客户端一连接到 HotSpot 即完成认证</li><li><strong>trial</strong> - 允许客户端在指定时间内无需 HotSpot 登录即可使用互联网</li></ul> |
-| **mac-auth-password** (*string*; Default: ) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 与 MAC 认证配合使用，该字段用于指定通过 MAC 地址认证的用户所使用的密码。当特定 RADIUS 服务器拒绝密码为空的客户端认证时，需要设置该选项 |
-| **name** (*string*; Default: ) | 配置文件的描述性名称 |
-| **nas-port-type** (*string*; Default: **wireless-802.11**) | 发送给 RADIUS 服务器的 NAS-Port-Type 值，NAS-Port-Type 的取值在 RADIUS RFC 2865 中描述。该可选值属性表示 HotSpot 服务器物理端口的类型。 |
-| **radius-accounting** (*yes \| no*; Default: **yes**) | 当设置为 yes 时，为每个用户向 RADIUS 服务器发送计费信息 |
-| **radius-default-domain** (*string*; Default: ) | 用于 RADIUS 请求的默认域。允许为每个 *`/ip/hotspot/profile`* 使用单独的 RADIUS 服务器。如果使用，应在 /radius 的 domain 值中指定相同的域名。 |
-| **radius-interim-update** (*time \| received*; Default: **received**) | 发送计费更新的频率。设置为 *received* 时，使用 RADIUS 服务器提供的 interim-time。**0s** 等同于 *received*。 |
-| **radius-location-name** (*string*; Default: ) | 发送给 RADIUS 服务器的 RADIUS-Location-Id。用于在与 RADIUS 服务器通信期间标识 HotSpot 服务器的位置。该值是可选的，与 RADIUS 服务器配合使用。 |
-| **radius-mac-format** (*"XX XX XX XX XX XX"\|XX:XX:XX:XX:XX:XX\|XXXXXX-XXXXXX\|XXXXXXXXXXXX\|XX-XX-XX-XX-XX-XX\|XXXX:XXXX:XXXX\|XXXXXX:XXXXXX*; Default: **XX:XX:XX:XX:XX:XX**) | 用于设置用户 MAC 地址格式的选项，该地址在 AAA 会话期间发送给 RADIUS 服务器。 |
-| **rate-limit** (*string*; Default: **""**) | 从路由器角度看的速率限制，格式为 **rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time]]]] [priority] [rx-rate-min[/tx-rate-min]]**（因此“rx”是客户端上传，“tx”是客户端下载）。所有速率都应为数字，可带 'k'（1,000）或 'M'（1,000,000）后缀。如果未指定 tx-rate，则 rx-rate 也作为 tx-rate。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。如果 rx-burst-threshold 和 tx-burst-threshold 均未指定（但指定了 burst-rate），则使用 rx-rate 和 tx-rate 作为突发阈值。如果 rx-burst-time 和 tx-burst-time 均未指定，默认使用 1s。rx-rate-min 和 tx-rate min 是 limit-at 属性的值 |
-| **smtp-server** (*IP*; Default: **0.0.0.0**) | 用于重定向 HotSpot 用户 SMTP 请求的 SMTP 服务器地址。 |
-| **split-user-domain** (*yes \| no*; Default: **no**) | 当 RADIUS 服务器提供的用户名格式为“user@domain”或“domain\user”时，从域名中拆分出用户名 |
-| **ssl-certificate** (*string \| none*; Default: **none**) | 路由器上仅用于 HTTPS 认证的 SSL 证书名称。 |
-| **trial-uptime** (*time/time*; Default: **30m/1d**) | 仅用于 *trial* 认证方法。第一个时间值指定按 MAC 地址识别的试用用户可以无需 HotSpot 认证访问公共网络的时长。第二个时间值指定在允许用户再次使用试用功能之前必须经过的时间。 |
-| **trial-user-profile** (*string*; Default: **default**) | 为试用用户指定 **hotspot user profile**。 |
-| **use-radius** (*yes \| no*; Default: **no**) | 使用 RADIUS 认证 HotSpot 用户。 |
+| **dns-name** (*string*; 默认值：**""**) | HotSpot 服务器的 DNS 名称。该 DNS 名称用作 HotSpot 服务器的名称（即显示登录页面的位置）。该名称会自动作为静态 DNS 条目添加到 DNS 缓存中。 |
+| **hotspot-address** (*IP*; 默认值：**0.0.0.0**) | HotSpot 服务的 IP 地址。 |
+| **html-directory** (*string*; 默认值：**hotspot**) | 存放 HotSpot HTML 页面的目录名称（默认为 *hotspot* 目录）。可以指定存放修改后 HTML 页面的其他目录。要更改 HotSpot 登录页面，请从路由器获取 HotSpot 文件，修改后上传回同一位置。必须在 html-directory 字段中输入完整路径，包括 "/flash/(hotspot\_dir)" |
+| **html-directory-override** (*string*; 默认值：**none**) | HotSpot HTML 文件的备用路径。仅当自定义的 HotSpot HTML 文件存放在外部存储设备上时才应使用。 |
+| **http-cookie-lifetime** (*time*; 默认值：**3d**) | HTTP cookie 的有效期，该选项与 *cookie* 方式的 HotSpot 登录方法相关 |
+| **http-proxy** (*IP:Port*; 默认值：**0.0.0.0:0**) | HotSpot 服务所用代理服务器的地址和端口；使用默认值时，所有请求都由本地的 `/ip/proxy` 处理 |
+| **https-redirect** (*yes \| no*; 默认值：**yes**) | 当用户访问 https:// URL 时，是否将未认证用户重定向到 HotSpot 登录页面。由于证书域名不匹配，这通常会导致错误，因此可以将该参数设置为 "no"，此时所有 https 请求都会被直接拒绝，用户必须访问 http 页面。 |
+| **login-by** (*cookie\|http-chap\|http-pap\|https\|mac\|trial\|mac-cookie*; 默认值：**http-chap, cookie**) | HotSpot 使用的认证方法<ul><li><strong>mac-cookie</strong> - 启用 mac cookie 登录方式</li><li><strong>cookie</strong> - 只能与另一种 HTTP 认证方法配合使用。当用户在 HotSpot 中首次认证时生成 HTTP cookie。系统不再询问用户名/密码，在 <em>cookie-lifetime</em> 有效期内自动完成认证</li><li><strong>http-chap</strong> - 用户需要在 HotSpot 中通过用户名/密码认证。使用带 MD5 哈希算法的 CHAP 质询-响应方法来保护密码。</li><li><strong>http-pap</strong> - 用户需要在 HotSpot 中使用用户名/密码认证。用户名和密码以明文形式通过网络发送。</li><li><strong>https</strong> - 用户需要在 HotSpot 中使用用户名/密码认证。客户端与服务器之间的登录/密码交换通过 SSL 隧道加密。 </li><li><strong>mac</strong> - 客户端无需填写登录表单即可完成认证。客户端 MAC 地址会被添加到 <code>/ip/hotspot/user</code> 数据库，客户端一连接到 HotSpot 即完成认证</li><li><strong>trial</strong> - 允许客户端在指定时间内无需 HotSpot 登录即可使用互联网</li></ul> |
+| **mac-auth-password** (*string*; 默认值：) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 与 MAC 认证配合使用，该字段用于指定通过 MAC 地址认证的用户所使用的密码。当特定 RADIUS 服务器拒绝密码为空的客户端认证时，需要设置该选项 |
+| **name** (*string*; 默认值：) | 配置文件的描述性名称 |
+| **nas-port-type** (*string*; 默认值：**wireless-802.11**) | 发送给 RADIUS 服务器的 NAS-Port-Type 值，NAS-Port-Type 的取值在 RADIUS RFC 2865 中描述。该可选值属性表示 HotSpot 服务器物理端口的类型。 |
+| **radius-accounting** (*yes \| no*; 默认值：**yes**) | 当设置为 yes 时，为每个用户向 RADIUS 服务器发送计费信息 |
+| **radius-default-domain** (*string*; 默认值：) | 用于 RADIUS 请求的默认域。允许为每个 *`/ip/hotspot/profile`* 使用单独的 RADIUS 服务器。如果使用，应在 /radius 的 domain 值中指定相同的域名。 |
+| **radius-interim-update** (*time \| received*; 默认值：**received**) | 发送计费更新的频率。设置为 *received* 时，使用 RADIUS 服务器提供的 interim-time。**0s** 等同于 *received*。 |
+| **radius-location-name** (*string*; 默认值：) | 发送给 RADIUS 服务器的 RADIUS-Location-Id。用于在与 RADIUS 服务器通信期间标识 HotSpot 服务器的位置。该值是可选的，与 RADIUS 服务器配合使用。 |
+| **radius-mac-format** (*"XX XX XX XX XX XX"\|XX:XX:XX:XX:XX:XX\|XXXXXX-XXXXXX\|XXXXXXXXXXXX\|XX-XX-XX-XX-XX-XX\|XXXX:XXXX:XXXX\|XXXXXX:XXXXXX*; 默认值：**XX:XX:XX:XX:XX:XX**) | 用于设置用户 MAC 地址格式的选项，该地址在 AAA 会话期间发送给 RADIUS 服务器。 |
+| **rate-limit** (*string*; 默认值：**""**) | 从路由器角度看的速率限制，格式为 **rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time]]]] [priority] [rx-rate-min[/tx-rate-min]]**（因此“rx”是客户端上传，“tx”是客户端下载）。所有速率都应为数字，可带 'k'（1,000）或 'M'（1,000,000）后缀。如果未指定 tx-rate，则 rx-rate 也作为 tx-rate。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。如果 rx-burst-threshold 和 tx-burst-threshold 均未指定（但指定了 burst-rate），则使用 rx-rate 和 tx-rate 作为突发阈值。如果 rx-burst-time 和 tx-burst-time 均未指定，默认使用 1s。rx-rate-min 和 tx-rate min 是 limit-at 属性的值 |
+| **smtp-server** (*IP*; 默认值：**0.0.0.0**) | 用于重定向 HotSpot 用户 SMTP 请求的 SMTP 服务器地址。 |
+| **split-user-domain** (*yes \| no*; 默认值：**no**) | 当 RADIUS 服务器提供的用户名格式为“user@domain”或“domain\user”时，从域名中拆分出用户名 |
+| **ssl-certificate** (*string \| none*; 默认值：**none**) | 路由器上仅用于 HTTPS 认证的 SSL 证书名称。 |
+| **trial-uptime** (*time/time*; 默认值：**30m/1d**) | 仅用于 *trial* 认证方法。第一个时间值指定按 MAC 地址识别的试用用户可以无需 HotSpot 认证访问公共网络的时长。第二个时间值指定在允许用户再次使用试用功能之前必须经过的时间。 |
+| **trial-user-profile** (*string*; 默认值：**default**) | 为试用用户指定 **hotspot user profile**。 |
+| **use-radius** (*yes \| no*; 默认值：**no**) | 使用 RADIUS 认证 HotSpot 用户。 |
 
 ## HotSpot 用户配置 {#hotspot-user-profiles}
 

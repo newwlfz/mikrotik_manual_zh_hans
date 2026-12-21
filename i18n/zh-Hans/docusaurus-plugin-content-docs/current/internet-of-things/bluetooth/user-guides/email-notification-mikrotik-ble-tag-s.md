@@ -4,7 +4,7 @@ sidebar_position: 2
 title: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/email-notification-mikrotik-ble-tag-s
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -49,7 +49,7 @@ sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 
 为更轻松地“激活”触发器，还可按照 iOS 和/或 Android 指南（**Free Fall Threshold and Duration** 部分）修改触发器的设置。为便于测试，并更快地“触发”检测，可将 **Free Fall Duration** 参数改为“0”秒（这样可确保，任何在所有轴上均处于阈值内的加速度都会被立即检测为“freefalling”事件）。
 
-## RouterOS configuration
+## RouterOS 配置 {#routeros-configuration}
 
 :::info
 需要 **iot** 软件包。可从下载页面的“Extra packages”中获取。
@@ -89,7 +89,7 @@ sidebar_label: "MikroTik BLE 标签加速度计触发时的电子邮件通知"
 
 ### Scripts
 
-#### Option (a)
+#### 选项 (a) {#option-a}
 
 转到 [System>Scripts](/docs/developer-guides/scripting) 菜单，并在其中添加一个新脚本。
 
@@ -256,7 +256,7 @@ $messageS
 
 启动脚本 **(a)** 时，RouterOS 会检查每个已接收/已存储的 Bluetooth 有效载荷，如果在该有效载荷的列表中发现任何触发器 → 就会构建并发送一封电子邮件。该电子邮件只会指出列表中检测到了哪些触发器，不包含其他信息。
 
-#### Option (b)
+#### 选项 (b) {#option-b}
 
 ```ros
 ## 在 "" 内输入标签的 MAC 地址

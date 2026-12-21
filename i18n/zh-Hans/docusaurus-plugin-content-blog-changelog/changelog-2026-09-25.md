@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 9 月 25 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 9 月 25 日的文档变更摘要。
 
-## Authentication & AAA
+## 身份验证和 AAA {#authentication--aaa}
 
 -   **[用户](/docs/authentication-authorization-accounting/user)**：整页重写：分步示例现已提前（创建组和用户、密码更改与过期、SSH 密钥导入、使用 User Manager 进行 RADIUS 登录），属性表已移至 CLI 参考。经实验验证后更正了若干过时信息：`key-owner` SSH 密钥参数改为 `info`，会话通过 `/user/active/remove` 关闭（`request-logout` 已移除），修改自己的密码使用 `/password`，并准确记录了用户名的字符规则。补充了经核实的内容：密码规则（可包含任意字符、可为空密码）、不活动的 `logout`/`lockscreen` 行为、SSH 密钥文件格式、`Mikrotik-Group` RADIUS 属性、`exclude-groups` 保护以及 RADIUS 计费（Start/Stop 和 interim updates）。
 
@@ -20,7 +24,7 @@ sidebar_label: "文档更新 - 2026 年 9 月 25 日"
 
 -   **[L3 硬件卸载](/docs/bridging-and-switching/l3-hardware-offloading)**: 文档已说明，配备 Marvell 98DX7xxx 交换芯片的设备还可以在直接创建于以太网交换机端口上的 VLAN 接口之间卸载路由，无需网桥；在所有其他 L3HW 设备上，VLAN 接口仍必须位于硬件卸载的网桥上。已更新 VLAN 间路由说明、功能表和每端口设置名称（`l3-hw-offloading`）以保持一致。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[`/system/ntp`](/docs/cli-reference/system/ntp/client)**: 补全了 NTP 菜单的所有说明，包括客户端、客户端服务器、服务器、对称密钥、`monitor-peers` 字段和 `reset-freq-drift`，并附有已验证的默认值和行为，例如轮询间隔范围（2 的幂，默认 64 s 至 1024 s）以及 `using-local-clock` 回退状态。
 -   **[`/file`](/docs/cli-reference/file)**: 为 `/file` 及其 `copy`、`head`、`read` 和 `tail` 命令添加了菜单简介，并链接回指南。新增的已验证详细信息：`contents` 属性限制在略低于 60 KiB（更大的文件请使用 `/file/read`），`read` 需要 `chunk-size`，`head`/`tail` 默认显示 10 行，`copy` 会递归复制目录，`S` 标志和 `url` 属性用于描述 Back To Home（远程回家） File Share 条目。

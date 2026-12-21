@@ -9,7 +9,7 @@ tags:
   - 'x86'
 source: https://manual.mikrotik.com/docs/getting-started/software-specifications/feature-support-based-on-architecture
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -45,7 +45,7 @@ arm
 
 运行在 x86_64 主机上的 CHR 显示为 `x86_64`，并使用 `x86` 软件包。
 
-## Hardware-dependent features
+## 硬件相关功能 {#hardware-dependent-features}
 
 除架构外，硬件能力也因设备型号而异。参见：
 

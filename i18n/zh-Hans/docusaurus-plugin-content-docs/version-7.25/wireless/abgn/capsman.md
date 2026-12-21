@@ -7,10 +7,10 @@ tags:
   - 'access-list'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/capsman
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 :::info
@@ -71,7 +71,7 @@ translation_source: "tm"
 
 现在，所有使用 ssid=**SSID1** 连接到 CAP 的客户端，其 RADIUS 认证请求都会发送到 **x.x.x.x**；所有使用 ssid=**SSID2** 连接到 CAP 的客户端，其 RADIUS 认证请求都会发送到 **y.y.y.y**
 
-## CAPsMAN Access-list
+## CAPsMAN 访问列表 {#capsman-access-list}
 
 CAPsMAN 上的访问列表是一个有序规则列表，用于允许或拒绝客户端连接到 CAPsMAN 控制下的任意 CAP。当客户端尝试连接到由 CAPsMAN 控制的 CAP 时，CAP 会将请求转发给 CAPsMAN。作为注册过程的一部分，CAPsMAN 会查询访问列表，以确定是否应允许客户端连接。访问列表的默认行为是允许连接。
 
@@ -116,7 +116,7 @@ CAPsMAN 上的访问列表是一个有序规则列表，用于允许或拒绝客
 | **width** (；默认值：) | 设置信道宽度，单位为 MHz。（例如：20、40） |
 | **save-selected** (；默认值：**yes**) | 为 CAP 射频保存所选信道：CAP 重新连接到 CAPsMAN 后将选择此信道，并持续使用，直到对该 CAP 完成信道重新优化。 |
 
-## CAPsMAN configuration
+## CAPsMAN 配置 {#capsman-configuration}
 
 配置模板允许将预定义的“顶层”主设置应用到正在配置的 CAP 无线设备上。
 
@@ -209,7 +209,7 @@ Datapath 设置控制与数据转发相关的方面。在 CAPsMAN 中，datapath
 - vlan-id -- 如果 vlan-mode 启用 VLAN 标记，则要分配给接口的 VLAN ID。
 - vlan-mode -- VLAN 标记模式指定是否应为接口分配 VLAN 标记（使所有接收到的数据打上 VLAN 标记，并允许接口仅发送带有给定标记的数据）。
 
-## CAPsMAN interface
+## CAPsMAN 接口 {#capsman-interface}
 
 CAPsMAN 接口在 `/caps-man/interface` 菜单中管理：
 
@@ -221,7 +221,7 @@ Flags: M - master, D - dynamic, B - bound, X - disabled, I - inactive, R - runni
 1 B cap3 00:00:00:00:00:00 cap2
 ```
 
-## CAPsMAN manager
+## CAPsMAN 管理器 {#capsman-manager}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -232,7 +232,7 @@ Flags: M - master, D - dynamic, B - bound, X - disabled, I - inactive, R - runni
 | **package-path**（*string \|*；默认：） | RouterOS 软件包的文件夹位置。例如，使用“/upgrade”指定文件部分中的 upgrade 文件夹。如果设置为空字符串，CAPsMAN 可以使用内置的 RouterOS 软件包；请注意，在这种情况下，只有与 CAPsMAN 架构相同的 CAP 才会被升级。 |
 | **upgrade-policy**（*none \| require-same-version \| suggest-same-version*；默认：**none**） | CAPsMAN 可以向 CAP 设备发送 NPK 软件包以升级这些设备。这会绕过 CAP 设备可能具有的任何升级通道偏好，并通过简单的版本号比较来工作。如果 CAPsMAN 上安装了较新版本，无论通道如何，它都会发送软件包并升级设备。 <br/><ul><li>none - 不执行升级</li><li>require-same-version - CAPsMAN 建议升级 CAP 的 RouterOS 版本，如果失败，则不会对该 CAP 进行配置。（仍可手动配置）</li><li>suggest-same-version - CAPsMAN 建议升级 CAP 的 RouterOS 版本，如果失败，仍会对其进行配置</li></ul> |
 
-## CAPsMAN provisioning
+## CAPsMAN 配置 {#capsman-provisioning}
 
 CAPsMAN 根据 common-name 标识符区分 CAP。该标识符按以下规则生成：
 
@@ -305,7 +305,7 @@ and
 
 [See `/caps-man/provisioning`](#capsman-provisioning)
 
-### CAPsMAN rates
+### CAPsMAN 速率 {#capsman-rates}
 
 [See `/caps-man/configuration`](#capsman-configuration)
 
@@ -323,7 +323,7 @@ Registration table 包含已连接到由 CAPsMAN 控制的无线接口的客户�
 
 [See `/caps-man/provisioning`](#capsman-provisioning)
 
-### CAPsMAN security
+### CAPsMAN 安全 {#capsman-security}
 
 假设其余设置均已配置完成，仅剩“Security”部分尚未设置。
 

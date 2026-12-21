@@ -3,6 +3,10 @@ title: "RBM33G"
 slug: /rbm33g
 source: https://manual.mikrotik.com/hardware/rbm33g
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![RBM33G](/img/c3cd190322c3d0c9.jpg)
@@ -105,7 +109,7 @@ RouterOS 是所有 RouterBOARD 路由器的操作系统。请参阅文档：http
 
 有关该产品的更多信息、规格和图片，请访问产品网页：https://mikrotik.com/product/rbm33g
 
-## USB jumper
+## USB 跳线 {#usb-jumper}
 
 位于 USB 3.0 端口旁边。装上跳线后，将启用 USB 3.0 端口。取下跳线可将 USB 2.0 线路切换至 J10（中间）miniPCIe 插槽（USB 3.0 线路仍保持启用并连接至 USB 端口）。如果需要在设备中使用两个蜂窝调制解调器，则必须取下跳线。通常，可将 LTE 调制解调器安装在 J8（左侧）插槽，并将 802.11 无线网卡安装在 J10 插槽中。在这种情况下，可以保留跳线，因为大多数无线网卡使用 PCI express 接口。取下跳线后，可在中间的 J10 插槽中使用第二个蜂窝调制解调器，但会禁用 USB 端口的 USB 2.0 功能，而 USB 端口仍可使用 USB 3.0。请参阅下图：
 
@@ -129,7 +133,7 @@ RouterOS 是所有 RouterBOARD 路由器的操作系统。请参阅文档：http
 - 将灰色 uFL 连接器连接到调制解调器的 MAIN 天线接口，将黑色线缆连接到辅助（或 AUX）接口。
 将移动运营商提供的 SIM 卡插入 SIM 插槽。每个 miniPCIe 插槽对应位于其下方的 SIM 插槽。SIM 插槽无法在 RouterOS 中切换。
 
-## GPIO pinout
+## GPIO 引脚定义 {#gpio-pinout}
 
 M33 的引脚定义如下：
 
@@ -158,7 +162,7 @@ M33 的引脚定义如下：
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 开机时按住此按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式（总计 10 秒）。

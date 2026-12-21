@@ -9,7 +9,7 @@ tags:
   - 'ssl'
 source: https://manual.mikrotik.com/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -101,7 +101,7 @@ X.509 场景使用客户端证书进行认证。
 
 证书生成后（例如使用 OpenSSL），将 RSA 公钥复制到字段中，并点击“Save”按钮。
 
-## RouterOS configuration
+## RouterOS 配置 {#routeros-configuration}
 
 ***注意**：要配置 MQTT，请确保事先已安装 **iot** [软件包](/docs/getting-started/installation-and-upgrade/packages)。*
 
@@ -192,7 +192,7 @@ X.509 场景使用客户端证书进行认证。
 - 确保使用 `port=8883`（服务器正在监听的 MQTT SSL 端口）。
 - 确保启用 `ssl=yes`。
 
-### MQTT Publish
+### MQTT 发布 {#mqtt-publish}
 
 a) 使用静态值进行快速的 MQTT 发布测试：
 

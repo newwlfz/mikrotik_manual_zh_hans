@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T17:53:41.449Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -153,7 +153,7 @@ node tools/translate/index.mjs verify --all-locales --no-compile
 3. **断言**：在 `tools/verify/` 下添加一个断言，并将其接入 `pages.yml` / `sync.yml` 和 `npm run verify` 入口；
 4. 如果三者中缺少任何一项，则它只是 `tools/` 中的一次性脚本，工作尚未完成。
 
-## One-off scripts
+## 一次性脚本 {#one-off-scripts}
 
 部分历史脚本仍保留在 `tools/` 下（`restore-table-structure`、`apply-sidebar-order`、`backfill-*`）。它们不参与 CI，也不保证可重复执行；如需复用某个脚本，请先将其逻辑移入上述各阶段和断言中。
 

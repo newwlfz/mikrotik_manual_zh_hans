@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 12 月 3 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 12 月 3 日的文档变更摘要。
@@ -39,11 +43,11 @@ sidebar_label: "文档更新 - 2026 年 12 月 3 日"
 -   **[路由决策](/docs/user-guides/routing-and-networking-protocols/routing-decision)**：多跳 eBGP 路由本身已携带目标 scope 30，因此无需借助路由过滤器通过 IGP 解析其下一跳。
 -   **[多核支持](/docs/user-guides/routing-and-networking-protocols/routing-protocol-multi-core-support)**：在核心数较少的设备上，主进程是更好的选择。
 
-## Firewall & QoS
+## 防火墙和 QoS {#firewall--qos}
 
 -   **[地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)**：手册中涵盖了对 IPv6 地址池的引用。
 
-## Authentication & AAA
+## 认证和 AAA {#authentication--aaa}
 
 -   **[证书](/docs/authentication-authorization-accounting/certificates)和[备份](/docs/getting-started/configuration-management/backup)**：备份用于同一设备上的灾难恢复，因为证书私钥与硬件绑定。将 CA 迁移到另一台路由器，需要导出密钥并在新路由器上导入。若设备丢失，备份流程会执行恢复、重新导入证书、生成新的 SSH 主机密钥（因为备份中携带的是旧密钥），并重置 MAC 地址。
 

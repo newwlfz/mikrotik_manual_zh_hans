@@ -8,7 +8,7 @@ tags:
   - 'tls'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/openvpn
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -188,7 +188,7 @@ key-direction 1
     place-before=[find comment="defconf: drop all not coming from LAN"]
 ```
 
-## Use a VRF
+## 使用 VRF {#use-a-vrf}
 
 服务器的 `vrf` 用于设置其监听连接所在的 VRF。默认为 `main`。
 

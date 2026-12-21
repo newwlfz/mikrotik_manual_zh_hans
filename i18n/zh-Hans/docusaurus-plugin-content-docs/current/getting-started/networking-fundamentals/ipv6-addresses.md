@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "IPv6 地址"
 ---
 
@@ -97,7 +97,7 @@ IPv6 没有**广播地址**。组播完全取代广播。
 
 节点可通过**无状态地址自动配置**（SLAAC）自动获取全局单播地址，具体请参阅 [IPv6 邻居发现](/docs/getting-started/networking-fundamentals/ipv6-neighbor-discovery)。
 
-### Link-local Address
+### 链路本地地址 {#link-local-address}
 
 每个启用 IPv6 的接口都需要一个链路本地地址。即使没有 IPv6 路由，应用程序也可以依赖该地址，因此 RouterOS 会为每个活动接口自动创建一个链路本地地址。该地址使用 `fe80::/64` 前缀和接口标识符；当接口具有 MAC 地址时，接口标识符会通过 EUI-64 根据 MAC 地址计算得出。路由器绝不会将链路本地流量转发到链路之外。
 
@@ -291,7 +291,7 @@ Columns: ADDRESS, INTERFACE, VRF, ADVERTISE, VALID, PREFERRED
    max-rtt=1ms500us
 ```
 
-### SLAAC IPv6 Address
+### SLAAC IPv6 地址 {#slaac-ipv6-address}
 
 [`/ipv6/settings`](/docs/getting-started/networking-fundamentals/docs/cli-reference/ipv6/settings) 中的 `accept-router-advertisements` 设置决定路由器是否接受路由器通告。默认情况下，仅当 IPv6 转发被禁用时才接受。接受路由器通告的路由器会在收到带前缀的通告的接口上创建一个 SLAAC 地址。
 

@@ -9,7 +9,7 @@ tags:
   - 'destination-nat'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/nat
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -43,7 +43,7 @@ NAT 表还有 `input` 和 `output` 链，分别用于交付给路由器本身的
 - **input** - 处理进入路由器且目标地址为路由器某一地址的数据包。经过路由器的数据包不会由此链的规则处理。
 - **output** - 处理路由器本身发送的数据包。经过路由器的数据包不会由此链的规则处理。
 
-## Source NAT
+## 源 NAT {#source-nat}
 
 ### Masquerade
 
@@ -93,7 +93,7 @@ Columns: CHAIN, ACTION, BYTES, PACKETS
 
 位于 NAT 后的主机不具备真正的端到端连接能力。需要从外部发起连接的协议，以及 UDP 等无连接协议，都可能无法正常工作。本页介绍的 NAT helpers 和 destination NAT 可以绕过这些限制。
 
-## Destination NAT
+## 目的 NAT {#destination-nat}
 
 办公室在网关后有一台 PC 和一台服务器。管理员从互联网上的家用 PC 发起连接。示例使用 172.16.16.1 和 192.168.88.1 代替公网地址：
 
@@ -445,7 +445,7 @@ add chain=dstnat action=endpoint-independent-nat protocol=udp \
 
 背景信息请参阅 RFC 5128 第 2.2.3 节和 2.2.5 节。
 
-## NAT helpers
+## NAT 辅助功能 {#nat-helpers}
 
 某些协议会在其数据中携带地址或端口，或者会打开额外的连接，在没有辅助的情况下无法通过 NAT 正常工作。RouterOS 在 `/ip/firewall/service-port` 菜单中为这类协议提供了 NAT 助手：
 

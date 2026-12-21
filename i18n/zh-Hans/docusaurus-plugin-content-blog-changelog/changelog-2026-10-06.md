@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 6 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 10 月 6 日的文档变更摘要。
@@ -41,7 +45,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 6 日"
 -   **[CMR](/docs/management-tools/cmr)**：节点坐标相对于布局中心：`x` 向右递增，`y` 向下递增，因此较小的 `y` 会使节点在地图上的位置更高。
 -   **[SSH](/docs/management-tools/ssh)**：本页已围绕 SSH 服务器、交互式客户端和脚本化使用重新组织。新增的“验证远程主机密钥”一节解释了 `known-hosts-validation` 设置（新安装时启用，升级时保持原样）、`/system/ssh` 的交互式信任和密钥更新提示，以及在启用验证的情况下让 `ssh-exec` 和 SFTP Fetch 正常工作的方法：在 `/ip/ssh/known-hosts` 中固定密钥、使用 `known-hosts-ignore`，或使用 `known-hosts-trusted-subnets`。“服务器主机密钥”一节记录了指纹、重新生成以及导出文件名称。导入客户端私钥时，现在会列出接受的 PEM 格式，并说明 OpenSSH 私钥会被拒绝。`ssh-exec` 示例不再包含明文密码，并说明了其前提条件。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[`/cmr/alert`](/docs/cli-reference/cmr/alert)**, **[`show-devices`](/docs/cli-reference/cmr/alert/show-devices)**: 说明按状态与事件区分。`connected` 是状态条件，`rebooted` 和日志条件是事件条件，`devices-on` 仅统计活动状态告警，`reset-on-disconnect` 适用于状态告警。`show-devices` 列出该规则的状态告警处于活动状态的设备。
 -   **[`/cmr`](/docs/cli-reference/cmr)**: `pairing-requirement=password` 使用设备上 RouterOS 用户的用户名和密码，如 [CMR](/docs/management-tools/cmr#pairing) 指南中所述。CMR 没有单独的配对密码。
@@ -56,7 +60,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 6 日"
 
 - **[LTE/5G](/docs/mobile-networking/lte-5g)**：新增“Multi APN”章节：使用 `show-capabilities` 检查 `max-apn-count`，为每个额外 APN 连接通过 `master=` 创建从属 LTE 接口，并且接口的 `apn-profiles` 参数已重命名为 `apn-profile`（单 APN 配置仍接受旧名称）。
 
-## Firewall & QoS
+## 防火墙和 QoS {#firewall--qos}
 
 - **[Packet Flow](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)**：数据包流程图已更新。
 

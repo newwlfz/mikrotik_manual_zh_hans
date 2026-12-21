@@ -10,7 +10,7 @@ sidebar_label: "分步安装"
 translated_at: "2026-12-17T06:11:13.460Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ### LoRa 卡安装 {#lora-card-installation}
@@ -33,7 +33,7 @@ translation_source: "llm"
 
 ### 配置 {#configuration}
 
-#### GUI setup
+#### GUI 设置 {#gui-setup}
 
 通过 Winbox 或 WebFig 连接路由器。
 

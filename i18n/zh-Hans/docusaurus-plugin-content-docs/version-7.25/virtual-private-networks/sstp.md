@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T10:10:18.654Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 Secure Socket Tunneling Protocol（SSTP）将 Point-to-Point Protocol（PPP）流量封装在 Transport Layer Security（TLS）会话中，以便通过互联网提供安全的远程访问。SSTP 在 TCP 端口 443 上使用 HTTPS，使 VPN 流量能够通过大多数防火墙、网络地址转换（NAT）设备和通常允许标准 Web 流量的代理服务器。
@@ -78,7 +78,7 @@ SSTP 连接机制：
 
 ![](/img/4d5265d637905a20.webp)
 
-### SSTP Client
+### SSTP 客户端 {#sstp-client}
 
 以下示例创建一个无需证书的简单 SSTP 客户端：
 

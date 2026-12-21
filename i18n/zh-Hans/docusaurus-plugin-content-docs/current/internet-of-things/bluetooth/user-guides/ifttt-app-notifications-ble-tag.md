@@ -4,7 +4,7 @@ sidebar_position: 4
 title: "当 BLE 标签出现在 KNOT 范围内时发送 IFTTT 应用通知"
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth/user-guides/ifttt-app-notifications-ble-tag
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -30,7 +30,7 @@ KNOT 会按计划运行脚本（间隔由你选择）。脚本根据在其中配
 
 由于没有其他方式可以判断标签究竟在工作范围内还是范围外，脚本使用“time”参数来确认。因此，当载荷的接收时间不断刷新 → 说明标签就在附近，KNOT 能够成功收到数据包。当 KNOT 收到最后一个数据包后已过去 1 分钟 → 说明 KNOT 整整一分钟都没有收到标签的任何更新，这即可确认标签不在范围内。
 
-## IFTTT setup
+## IFTTT 配置 {#ifttt-setup}
 
 第一步是注册 [IFTTT 账户](https://ifttt.com/join)，或登录现有账户。
 
@@ -76,7 +76,7 @@ KNOT 会按计划运行脚本（间隔由你选择）。脚本根据在其中配
 
 或者，您可以**直接让标签保持默认设置**，无需更改任何内容。
 
-## RouterOS configuration
+## RouterOS 配置 {#routeros-configuration}
 
 :::info
 注意，需要 **iot** 软件包。可从[下载页面](https://mikrotik.com/download)获取。

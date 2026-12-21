@@ -5,9 +5,9 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/device-mode
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T23:10:54.023Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -91,25 +91,25 @@ translation_source: "llm"
 
 | **功能 / 属性** | **Home** | **Basic** | **Advanced** | **ROSE** |
 | :-- | :-- | :-- | :-- | :-- |
-| **Bandwidth Test** (/tool/bandwidth-test) | No | No | Yes | Yes |
-| **Containers** (/container) | No | No | No | Yes |
-| **Email** (/tool/e-mail) | No | Yes | Yes | Yes |
-| **Fetch** (/tool/fetch) | No | Yes | Yes | Yes |
-| **Hotspot** (/ip/hotspot) | No | No | Yes | Yes |
-| **Install Any Version** (`install-any-version`) | No | No | No | No |
-| **IPsec** (/ip/ipsec) | Yes | Yes | Yes | Yes |
-| **L2TP** (/interface/l2tp) | Yes | Yes | Yes | Yes |
-| **Partitions** (/`partitions`) | No | No | No | No |
-| **PPTP** (/interface/pptp) | Yes | Yes | Yes | Yes |
-| **Proxy** (/ip/proxy) | No | No | Yes | Yes |
-| **RoMon** (/tool/romon) | No | Yes | Yes | Yes |
-| **Routerboard Settings** (/system/routerboard) | No | No | No | No |
-| **Scheduler** (`scheduler`) | No | Yes | Yes | Yes |
-| **SMB** (/ip/smb) | Yes | Yes | Yes | Yes |
-| **Sniffer** (/tool/sniffer) | No | Yes | Yes | Yes |
-| **SOCKS Proxy** (/ip/socks) | No | No | Yes | Yes |
-| **Traffic Generator** (/tool/traffic-gen) | No | No | No | No |
-| **ZeroTier** (`zerotier`) | No | No | Yes | Yes |
+| **带宽测试**（/tool/bandwidth-test） | 否 | 否 | 是 | 是 |
+| **Container**（/container） | 否 | 否 | 否 | 是 |
+| **电子邮件**（/tool/e-mail） | 否 | 是 | 是 | 是 |
+| **Fetch**（/tool/fetch） | 否 | 是 | 是 | 是 |
+| **Hotspot**（/ip/hotspot） | 否 | 否 | 是 | 是 |
+| **安装任意版本**（`install-any-version`） | 否 | 否 | 否 | 否 |
+| **IPsec**（/ip/ipsec） | 是 | 是 | 是 | 是 |
+| **L2TP**（/interface/l2tp） | 是 | 是 | 是 | 是 |
+| **分区**（/`partitions`） | 否 | 否 | 否 | 否 |
+| **PPTP**（/interface/pptp） | 是 | 是 | 是 | 是 |
+| **Proxy**（/ip/proxy） | 否 | 否 | 是 | 是 |
+| **RoMon**（/tool/romon） | 否 | 是 | 是 | 是 |
+| **RouterBOARD 设置**（/system/routerboard） | 否 | 否 | 否 | 否 |
+| **计划任务**（`scheduler`） | 否 | 是 | 是 | 是 |
+| **SMB**（/ip/smb） | 是 | 是 | 是 | 是 |
+| **嗅探器**（/tool/sniffer） | 否 | 是 | 是 | 是 |
+| **SOCKS 代理**（/ip/socks） | 否 | 否 | 是 | 是 |
+| **流量生成器**（/tool/traffic-gen） | 否 | 否 | 否 | 否 |
+| **ZeroTier**（`zerotier`） | 否 | 否 | 是 | 是 |
 
 ## 可用属性列表 {#list-of-available-properties}
 

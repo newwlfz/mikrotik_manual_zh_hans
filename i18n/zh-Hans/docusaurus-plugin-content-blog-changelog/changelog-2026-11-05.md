@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 11 月 5 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 11 月 5 日文档变更摘要。
@@ -23,7 +27,7 @@ sidebar_label: "文档更新 - 2026 年 11 月 5 日"
 -   **[网桥与交换](/docs/bridging-and-switching)**：默认情况下，DHCP snooping 应用于网桥的所有 VLAN；`dhcp-snooping-vlan-ids` 属性将其限制为列出的 VLAN，其他 VLAN 中的 DHCP 消息会直接转发而不进行 snooping。该示例使用两台位于 VLAN 10 并启用 Option 82 的交换机。
 -   **[网桥 VLAN 表](/docs/bridging-and-switching/user-guides/bridge-vlan-table)**：清晰地命名了交换机芯片部分，并将 VLAN 页面指向 trunk/access 示例。
 
-## Firewall & QoS
+## 防火墙和 QoS {#firewall--qos}
 
 -   **[过滤](/docs/firewall-and-quality-of-service/firewall/filter)**：新增了关于阻止已打开连接的部分。位于接受或 FastTrack 已建立连接的规则之后的 drop 规则只会阻止新连接；要阻止已打开的连接，请将 drop 规则放在这些规则之前。
 -   **[PCQ 示例](/docs/firewall-and-quality-of-service/queues/pcq-example)**：针对整个 LAN 给出了合理的每设备限制（下载 10 Mbit/s，上传 5 Mbit/s），包含 `pcq-classifier` 和 `pcq-rate` 的单位，并说明经 FastTrack 处理的流量会绕过队列。
@@ -66,6 +70,6 @@ sidebar_label: "文档更新 - 2026 年 11 月 5 日"
 -   **[Bonding](/docs/high-availability-solutions/bonding)**：新增 LACP 示例（`mode=802.3ad`），并说明默认模式为 `balance-rr`。
 -   **[Failover WAN backup](/docs/high-availability-solutions/load-balancing/failover-wan-backup)**：主机路由和默认路由现在位于同一个配置块中。
 
-## Authentication & AAA
+## 认证和 AAA {#authentication--aaa}
 
 -   **[User](/docs/authentication-authorization-accounting/user)**：新增创建只读用户的示例：创建一个具有 `read` 策略和登录工具策略的组，然后在该组中创建用户。

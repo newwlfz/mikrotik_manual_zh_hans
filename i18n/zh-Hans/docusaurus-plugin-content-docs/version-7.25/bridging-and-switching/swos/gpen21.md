@@ -4,9 +4,9 @@ description: "MikroTik GPEN21 智能 PoE 供电注入器和中继器的 SwOS Lit
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching/swos/gpen21
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "GPEN21 系列手册"
-translated_at: "2026-12-14T15:33:58.663Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "muse-ember-1.1-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -242,16 +242,16 @@ VLAN 配置示例取自 [CSS610 交换机用户手册](https://help.mikrotik.com
 
 **静态主机属性**
 
-| Property | Description |
+| 属性 | 描述 |
 | --- | --- |
-| **Ports** | 数据包应转发到的端口 |
+| **端口** | 数据包应转发到的端口 |
 | **MAC** | MAC 地址 |
 
 **动态主机属性（只读）**
 
-| Property | Description |
+| 属性 | 描述 |
 | --- | --- |
-| **Port** | 数据包应转发到的端口 |
+| **端口** | 数据包应转发到的端口 |
 | **MAC** | 学习到的 MAC 地址 |
 
 ---

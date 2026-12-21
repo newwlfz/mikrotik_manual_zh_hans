@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T09:16:11.342Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "使用 MQTT 和 ThingsBoard 进行 GPS 跟踪"
 ---
 
@@ -34,7 +34,7 @@ ThingsBoard 提供云解决方案以及不同的本地安装选项（适用于�
 
 继续操作之前，请确保 ThingsBoard 已启动并运行，且能够访问其 WEB 管理门户。确认 MQTT 端口已开放和/或已正确进行端口转发。
 
-### ThingsBoard preparation
+### ThingsBoard 准备工作 {#thingsboard-preparation}
 
 :::info
 为简便起见，本示例将展示 [access-token](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#access-token-scenario-1) 与 [通过 access-token 进行单向 SSL 通信](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration#one-way-ssl-communication-scenario) 两种场景，但你也可以使用其他可用选项。
@@ -77,7 +77,7 @@ Where:
 - `username` 由 MQTT broker 决定，本例中是 ThingsBoard 管理门户中生成的“access token”。
 - `ssl` 启用 SSL MQTT 通信。
 
-### MQTT publish
+### MQTT 发布 {#mqtt-publish}
 
 可使用以下命令，通过静态消息测试 MQTT 发布：
 

@@ -9,7 +9,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/wireless/abgn/wireless-interface
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -193,7 +193,7 @@ Nv2 协议的限制为 511 个客户端。
 Nv2 不支持虚拟接入点。主接口上设置 `wireless-protocol=nv2` 时，其虚拟接口会保持禁用状态，并带有注释 `virtual interfaces not supported in nv2`。
 :::
 
-#### Nv2 troubleshooting
+#### Nv2 故障排除 {#nv2-troubleshooting}
 
 使用 `tdma-period-size` 提高远距离链路的吞吐量。在每个“周期”中，接入点会预留一部分时间不用于数据传输（等于*往返时间*，即帧发送到客户端并收到返回帧所需的时间）。这可确保客户端在发送自己的帧之前收到接入点的最后一帧。距离越长，周期中未使用的时间部分越长。
 
@@ -645,7 +645,7 @@ Nstreme dual 链路不能使用 WDS。
 RouterOS 还允许为特定客户端覆盖预共享密钥，可通过访问列表规则的 `private-pre-shared-key` 属性，或 RADIUS MAC 认证响应中的 `Mikrotik-Wireless-Psk` 属性实现。这是 RouterOS 的扩展功能。
 :::
 
-### EAP methods
+### EAP 方法 {#eap-methods}
 
 接入点的 `eap-methods` 设置列出了允许的 EAP 方法：
 
@@ -684,7 +684,7 @@ RouterOS 实现基于共享密钥的专有管理帧保护算法。管理帧保�
 
 ### 运行详情 {#operation-details}
 
-#### RADIUS MAC authentication
+#### RADIUS MAC 认证 {#radius-mac-authentication}
 
 :::note
 对于访问列表中未找到的客户端，接入点使用 RADIUS MAC 身份验证，方式与无线接口的 `default-authentication` 属性相同。它控制客户端是否可以继续身份验证，还是立即被拒绝。
@@ -715,7 +715,7 @@ RouterOS 实现基于共享密钥的专有管理帧保护算法。管理帧保�
 
 RADIUS MAC 认证缓存可为需要接入点对其关联请求作出极快响应的客户端提供支持。此类客户端会在 RADIUS 服务器的响应到达之前超时。将 `radius-mac-caching` 设置为一个时间值后，接入点会在该时间内缓存认证响应，并能够立即回复同一客户端的重复关联请求。
 
-#### RADIUS EAP pass-through authentication
+#### RADIUS EAP 透传认证 {#radius-eap-pass-through-authentication}
 
 采用 WPA EAP 认证类型时，已通过 MAC 认证的客户端还必须通过 EAP 认证，之后才能在无线网络上发送数据。使用透传 EAP 方法时，接入点将认证中继到 RADIUS 服务器，并在 Access-Request 消息中使用以下属性：
 
@@ -774,7 +774,7 @@ RouterOS 对 *eap-tls* EAP 方法的实现非常适合用于 WDS 链路加密。
 
 ## 虚拟接口 {#virtual-interfaces}
 
-### Virtual AP
+### 虚拟 AP {#virtual-ap}
 
 虚拟接入点是 `/interface/wireless` 菜单中的一个 `add`，其 `master-interface` 设置为该虚拟接入点所使用的物理接口。它拥有自己的 SSID 和安全配置文件，默认模式为 `ap-bridge`。如果主接口处于 station 模式，则虚拟 AP 仅在主接口连接时工作。
 
@@ -895,7 +895,7 @@ WDS 接口是从一个接入点到另一个接入点（或到处于 `station-wds
 
 无线接口同时支持 WPS 服务器和 WPS 客户端。
 
-### WPS server
+### WPS 服务器 {#wps-server}
 
 WPS 服务器使支持 WPS 的无线客户端能够连接到受预共享密钥保护的接入点，而无需在客户端输入密钥。
 
@@ -918,7 +918,7 @@ WPS 服务器在少数带有物理 WPS 按钮（例如 hAP lite、hAP、hAP ac l
 
 WPS 服务器仅在 AP 接口使用预共享密钥认证类型时工作。否则日志会显示 `pre-shared key authentication not enabled, disable WPS`。虚拟 AP 接口也可以使用 WPS。
 
-### WPS client
+### WPS 客户端 {#wps-client}
 
 WPS 客户端从已启用 WPS 的接入点获取预共享密钥配置。按下接入点上的 WPS 按钮，然后运行客户端：
 
@@ -980,7 +980,7 @@ WPS 客户端从已启用 WPS 的接入点获取预共享密钥配置。按下�
 
 站点漫游仅适用于 802.11 无线协议，且仅在站点模式下可用，并需设置 `station-roaming=enabled`。当 RouterOS 无线客户端使用 802.11 协议连接到 AP 时，它会定期执行后台扫描。当后台扫描发现信号更好的 AP 时，客户端会尝试漫游到该 AP。信号变差时，后台扫描间隔会缩短；信号变好时，间隔会延长。
 
-## VLAN tagging
+## VLAN 标记 {#vlan-tagging}
 
 **Sub-menu:** `/interface/wireless`
 

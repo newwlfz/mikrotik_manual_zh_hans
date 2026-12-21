@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 8 月 24 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 8 月 24 日所做的文档变更摘要。
@@ -20,7 +24,7 @@ sidebar_label: "文档更新 - 2026 年 8 月 24 日"
 
 -   **[RouterBOARD](/docs/hardware/routerboard)**: 将 RouterBOARD 按钮和设置参数移至 CLI 参考，并改写相关说明文字（同时相应更新了 [FlashFig](/docs/management-tools/flashfig)）。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[CLI 参考](/docs/cli-reference)**: 删除了若干错误生成的占位页面（例如不适用于此处的 Bridge MSRP 子菜单），不再显示空菜单目录，并修复了由此产生的 switch 规则交叉引用失效问题。
 

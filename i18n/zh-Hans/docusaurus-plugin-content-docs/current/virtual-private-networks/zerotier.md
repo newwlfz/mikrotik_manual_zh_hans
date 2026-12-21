@@ -8,7 +8,7 @@ tags:
   - 'ipv6'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/zerotier
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:40:13.013Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -119,6 +119,6 @@ ZeroTier 的设计目标是零配置：无需编写配置文件或提供其他�
 建议在 [ZeroTier cloud console](https://my.zerotier.com/) 中为特定内部子网指定路由，以确保从其他设备连接时能够访问这些网络。
 :::
 
-## Self-hosted controller
+## 自托管控制器 {#self-hosted-controller}
 
 RouterOS 路由器本身可以承载 ZeroTier 网络：`zerotier` 软件包的控制器负责接纳成员，并为其分配地址和路由，无需 ZeroTier Central。成员仍需通过 ZeroTier 的根服务器访问控制器，因此需要具备互联网访问能力。配置示例请参阅 [在 hAP ax³ 上自托管 ZeroTier 控制器](/docs/virtual-private-networks/zerotier-controller)。

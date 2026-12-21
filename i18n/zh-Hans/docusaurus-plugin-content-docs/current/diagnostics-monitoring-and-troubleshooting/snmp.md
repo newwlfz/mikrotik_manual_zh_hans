@@ -9,7 +9,7 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/snmp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -98,7 +98,7 @@ SNMPv2-SMI::enterprises.14988.1.1.4.1.0 = STRING: "QMBK-S7GS"
     denied-oids=1.3.6.1.4.1.14988.1.1.13,1.3.6.1.4.1.14988.1.1.7.1.0
 ```
 
-### SNMPv3 security
+### SNMPv3 安全性 {#snmpv3-security}
 
 对于 `security=none` 的 community，community 名称是唯一的保护措施，v1 和 v2c 客户端可以直接使用它。`authorized` 和 `private` 级别使用 SNMPv3，它对客户端进行身份验证（`authorized`），或进行身份验证并加密（`private`）。与级别不匹配的请求会被忽略，因此使用相同名称的 v1/v2c 轮询从这些 community 得不到应答。
 
@@ -187,7 +187,7 @@ SNMP trap 使路由器能够将事件推送到收集器，而无需等待轮询�
 
 采集器会收到来自路由器的数据包，其中包含 community，负载中包含 MikroTik trap OID `1.3.6.1.4.1.14988.1.1.9.0.1`，后跟所传递的 OID 和值（`trap-version=1` 时，该数据包是经典的 v1 enterprise trap，不带该封装）。在采集器上使用抓包工具确认，例如用 Wireshark 过滤 `udp port 162`。
 
-## SNMP write
+## SNMP 写入 {#snmp-write}
 
 写访问权限允许管理系统更改路由器，而不仅仅是读取它。这要求团体设置 `write-access=yes`，并且仅对一组固定的 OID 生效：系统身份、脚本执行条目和重启控制，如本节所述。
 
@@ -291,7 +291,7 @@ snmpset -v 1 -c monit-admin 192.0.2.1 1.3.6.1.4.1.14988.1.1.7.1.0 s 1
 
 默认情况下，代理使用接收请求的接口地址进行应答，因此应答的源地址与采集器发送请求时所指向的地址相同。设置 `src-address` 会强制代理使用该地址：此后它只应答发往所设置值的请求，并且当该值为 IPv4 时不再通过 IPv6 应答。仅当轮询通过采集器上无法更改的地址到达路由器时，才设置该项，并将采集器指向同一地址。
 
-### SNMP write OIDs
+### SNMP 写入 OID {#snmp-write-oids}
 
 写访问涵盖一组固定的 OID：系统标识（`1.3.6.1.2.1.1.5.0`）、`1.3.6.1.4.1.14988.1.1.8` 和 `1.3.6.1.4.1.14988.1.1.18` 下的脚本执行条目，以及重启控制（`1.3.6.1.4.1.14988.1.1.7.1.0`）。其他 MIB 对象均为只读。
 

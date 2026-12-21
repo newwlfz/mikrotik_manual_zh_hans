@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-21T06:13:23.790Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -60,7 +60,7 @@ because the taglines are localized. `hub-docs` is still missing in the two
 language repositories (待 publish), so `identity=2 presence=2`; see
 `work/fix-fanout-docs/04-real-check-after-fix.txt`.
 
-### 1.3 hub-owned / language-repository-owned
+### 1.3 由 Hub 所有 / 由语言仓库所有 {#13-hub-owned--language-repository-owned}
 
 契约常量位于 `tools/content/sync-contract.mjs`（**唯一副本**；发布器 `publish.mjs` 与断言脚本 `fanout-check.mjs` 均从该文件导入——禁止编写第二份副本）：
 
@@ -79,7 +79,7 @@ hub **不发布** `static/`（它是资源主机；语言站点通过 `ASSET_ORI
 
 ---
 
-## 2. Hub-change fan-out contract
+## 2. Hub 变更扇出约定 {#2-hub-change-fan-out-contract}
 
 ### 2.1 何时必须派发 `content-fanout` {#21-when-content-fanout-must-be-dispatched}
 
@@ -176,7 +176,7 @@ repository and any failure makes the overall exit 1. npm aliases:
 | fan-out rebuild | wired | hub `pages.yml` `publish-content` dispatches `content-fanout`; both language `pages.yml` declare `on.repository_dispatch.types: [content-fanout]` |
 | fan-out drift detection | local only | `fanout-check` is in the hub's `npm run verify` step list; **no CI workflow invokes it yet**, so do not call CI fail-closed |
 
-### 2.6 Assertion-layer interface
+### 2.6 断言层接口 {#26-assertion-layer-interface}
 
 `tools/content/sync-contract.mjs` 导出：`CONTENT_ROOTS`、`REGISTRY_FILE`、`EXPECTED_SYNC_LIST`、`BYTE_IDENTICAL_ENTRIES`、`BUILD_META_FILE`、`BUILD_META_TAG`、`sha256File(file)`、`sha256Entry(entryPath)`（文件自身的 sha；对于目录，则对排序后的 `<relative>\t<sha>` 列表计算哈希）、`resolveRepositories(registry, reposRoot)`、`availableFrom(registry)`、`readBuildMeta(repoPath)`、`collectFanout({hubPath, reposRoot = path.dirname(hubPath)})`。最后一个函数会生成 `identity/presence/buildMeta/rebuild/ok/counts`，供断言和本地模拟共享使用。
 
@@ -243,7 +243,7 @@ release=pass  ⟺  pending == 0
 
 `untranslatedBlocks` **属于验证失败条件之一**：`tools/translate/lib/verify.mjs` 会按章节统计未翻译的正文块，并计入 `report.totals.untranslatedBlocks`（整页排除项通过 `config/translation-exclusions.yml` / `isTranslationExcluded` 扣除）；`tools/translate/index.mjs` 中的 `printVerifyReport()` 根据 `untranslatedBlocks + untranslatedHeadings + descriptionEnglish + overlayInflation + anchorMismatch` 以及结构性 / mdxErrors 决定是否以退出码 1 结束（“标题干净但仍有大量英文正文”不再视为完整翻译）。已用双向测试用例验证：剩余一个未翻译正文块 → 退出码 1；翻译成中文 → 退出码 0。
 
-### 3.4 release-gate interface
+### 3.4 发布门禁接口 {#34-release-gate-interface}
 
 ```bash
 # 本地演练（脚本会自行运行所有检查；不要用裸的 npm run build 替代）

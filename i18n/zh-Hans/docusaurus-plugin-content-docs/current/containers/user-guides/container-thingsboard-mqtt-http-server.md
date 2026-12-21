@@ -9,7 +9,7 @@ tags:
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/containers/user-guides/container-thingsboard-mqtt-http-server
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T03:47:46.515Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -152,7 +152,7 @@ RouterOS 下载并解压镜像。使用 `/container/print` 检查进度；解压
 
 如果该服务器不仅用于测试，请先更改这些密码。
 
-### MQTT test
+### MQTT 测试 {#mqtt-test}
 
 以租户管理员身份登录并创建设备。在 **Devices** 菜单中，选择 **+**（Add device），然后选择 **Add new device**：
 
@@ -226,7 +226,7 @@ sftp> exit
 
 `thingsboard-key.pem` 中的密钥未加密：任何能读取路由器文件的人都可以复制它。请将路由器文件的访问权限限制为仅管理员可用。
 
-### Configure ThingsBoard
+### 配置 ThingsBoard {#configure-thingsboard}
 
 在 Container 中挂载文件夹：
 

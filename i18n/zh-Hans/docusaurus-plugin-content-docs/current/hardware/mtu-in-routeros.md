@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-20T17:53:41.449Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "RouterOS 中的 MTU"
 ---
 
@@ -145,7 +145,7 @@ MPLS MTU 在 `/mpls/interface` 菜单中配置，用于指定可通过特定接�
 
 确保 MPLS MTU 值小于或等于 L2MTU。MPLS MTU 对数据包的影响因 MPLS 路由器执行的操作而异。由于 MPLS MTU 会影响经 MPLS 交换的数据包，强烈建议在构成 MPLS 云的所有路由器上配置相同的 MPLS MTU 值。该要求意味着，加入 MPLS 云的所有接口都必须使用参与接口中最小的 MPLS MTU 值进行配置；因此，在选择要使用的硬件时必须慎重考虑。
 
-### MPLS Switching
+### MPLS 交换 {#mpls-switching}
 
 当包含 MPLS 标签的数据包超过所配置的 MPLS MTU 时，路由器会尝试确定 MPLS 帧内承载的协议类型：
 
@@ -153,11 +153,11 @@ MPLS MTU 在 `/mpls/interface` 菜单中配置，用于指定可通过特定接�
 
 - **非 IP 数据包**：如果封装后的数据包不是 IP 数据包，MPLS 会直接将其丢弃，因为路由器无法解析数据包内容。此行为对于 VPLS 等 MPLS 应用尤为重要：在 VPLS 中，穿过 MPLS 网络的帧不是 IP 数据包，而是封装后的 Ethernet 帧。如果 LSP 沿途任一接口上配置的 MPLS MTU 小于入口路由器准备的数据包大小，这些帧将被静默丢弃。
 
-#### IP ingress
+#### IP 入口 {#ip-ingress}
 
 当路由器首次为 IP 数据包压入标签，且包含 MPLS 标签后的数据包大小超过 MPLS MTU 时，路由器的行为就如同接口 MTU 已被超出一样。它要么在附加标签后将数据包分片，使分片不超过 MPLS MTU（如果 IP 的 Don't Fragment 位未设置），要么生成 ICMP Need Fragmentation 错误并发送回发起方。
 
-#### VPLS ingress
+#### VPLS 入口 {#vpls-ingress}
 
 当路由器封装以太网帧以通过 VPLS 伪线转发时，会检查数据包大小是否超过出接口的 MPLS MTU，该大小包括 VPLS Control Word（4 字节）和任何必要的标签（通常为 2 个标签，即增加 8 字节）。如果超过，VPLS 会对数据包进行分片，使其符合出接口的 MPLS MTU。数据包在 VPLS 伪线的出口点进行重组。
 
@@ -183,7 +183,7 @@ MPLS MTU 在 `/mpls/interface` 菜单中配置，用于指定可通过特定接�
 
 ![Diagram of MPLS labeling with 2 tags and the resulting IP, MPLS and L2 MTU](/img/5e9c949dd091d2e4.webp)
 
-### VPLS Tunnel
+### VPLS 隧道 {#vpls-tunnel}
 
 当远程端点未直连时，会存在两个 MPLS 标签。一个 MPLS 标签用于到达远程端点；第二个标签用于标识 VPLS 隧道。
 

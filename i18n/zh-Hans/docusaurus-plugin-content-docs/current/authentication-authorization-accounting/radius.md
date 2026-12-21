@@ -9,9 +9,10 @@ tags:
   - 'vpn'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/radius
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 RADIUS（Remote Authentication Dial-In User Service）将用户账户集中保存在中央服务器上。RouterOS 的 RADIUS 客户端向服务器询问某用户是否允许连接，应用服务器为该用户返回的设置（地址、速率限制、会话时长），并将会话上报给服务器用于计费。一台服务器可以管理多台路由器的用户。
@@ -500,7 +501,7 @@ RadSec 通过 TLS 在 TCP 端口 2083 上承载 RADIUS。当路由器与服务�
 
 路由器会为每个 Access-Request 添加 Message-Authenticator 属性。使用默认值 `require-message-auth=yes-for-request-resp` 时，路由器还会丢弃没有 Message-Authenticator 的 Access-Request 应答，并将其计入 `bad-replies`。Accounting 请求及其应答不包含该属性。仅对无法发送该属性的服务器设置 `require-message-auth=no`。无论采用哪个值，路由器都会丢弃 Message-Authenticator 错误的应答。
 
-## RADIUS attributes
+## RADIUS 属性 {#radius-attributes}
 
 有两个字典文件列出了 RouterOS 支持的属性：
 

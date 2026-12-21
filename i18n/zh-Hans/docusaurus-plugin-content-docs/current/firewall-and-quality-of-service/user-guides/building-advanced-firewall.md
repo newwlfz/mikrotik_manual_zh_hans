@@ -7,7 +7,7 @@ tags:
   - 'firewall'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/user-guides/building-advanced-firewall
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -192,7 +192,7 @@ add chain=srcnat action=masquerade out-interface-list=WAN \
 
 被禁用的策略匹配规则的作用与过滤规则中的相同。必须将 IPsec 流量排除在 NAT 之外，除非 IPsec 策略配置为匹配经过 NAT 的地址。当路由器使用 IPsec 隧道时，启用此规则。
 
-## RAW filtering
+## RAW 过滤 {#raw-filtering}
 
 ### IPv4 地址列表 {#ipv4-address-lists}
 
@@ -251,7 +251,7 @@ add list=bad_dst_ipv4 address=224.0.0.0/4 comment="defconf: RFC6890"
 `bad_dst_ipv4` 列表包含组播范围，因此 RAW 规则会丢弃所有以组播为目的地的数据包，包括发往路由器自身的数据包。如果路由器运行接收组播的服务（例如 OSPF、VRRP、IGMP Proxy、UPnP 或 mDNS），或者网络需要组播转发，请禁用该条目，或在丢弃规则之前接受这些服务的数据包。
 :::
 
-### IPv4 RAW rules
+### IPv4 RAW 规则 {#ipv4-raw-rules}
 
 IPv4 RAW 规则的作用如下：
 
@@ -395,7 +395,7 @@ add list=bad_src_ipv6 address=::/128 comment="defconf: unspecified"
 add list=bad_src_ipv6 address=ff00::/8 comment="defconf: multicast"
 ```
 
-### IPv6 RAW rules
+### IPv6 RAW 规则 {#ipv6-raw-rules}
 
 IPv6 RAW 规则的作用如下：
 

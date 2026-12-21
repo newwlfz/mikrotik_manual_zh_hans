@@ -7,10 +7,10 @@ tags:
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/7.25/virtual-private-networks/ipsec
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本节介绍 IPsec 示例与集成。可用于配置 IKEv2、预共享密钥和后量子密钥工作流，以及第三方 VPN 连接。
@@ -59,7 +59,7 @@ IKE 可选地提供完美前向保密（PFS），这是密钥交换的一种特�
 
 密钥材料的生成在计算上开销很大。例如，即使在一台非常快的计算机上，modp8192 组交换也可能需要数秒。它通常每次 Phase 1 交换只进行一次，而 Phase 1 交换在任意一对主机之间只发生一次，随后会长期保持。PFS 也会将这一高开销操作添加到每次 Phase 2 交换中。
 
-### Diffie-Hellman Groups
+### Diffie-Hellman 组 {#diffie-hellman-groups}
 
 Diffie-Hellman（DH）密钥交换协议允许两个最初没有共享密钥的参与方安全地建立一个共享密钥。支持以下 Modular Exponential（MODP）和 ECP Diffie-Hellman（也称为“Oakley”）组：
 
@@ -93,7 +93,7 @@ DH Group 2（1024 位）— 应谨慎使用，因为它在常用组中安全性�
 要为网络基础设施计算适当的安全级别，请先确定所需的安全位数，并估算解密受保护数据所需的时间。根据这些要求，选择适当的算法。参考资料请见 [https://www.keylength.com/en/4/](https://www.keylength.com/en/4/)。
 :::
 
-### IKE Traffic
+### IKE 流量 {#ike-traffic}
 
 为避免 IKE 数据包命中某些 SPD 规则、且需要用尚未建立的 SA 加密（该数据包可能正试图建立此 SA）而引发的问题，源 UDP 端口为 500 的本地发起数据包不经过 SPD 处理。同样，要交付给本地的、目的 UDP 端口为 500 的数据包也不经过入站策略检查。
 
@@ -1354,7 +1354,7 @@ XFRM 接口是其所属策略组中各策略的隧道端点；使用 [`/interfac
 - 通过 IPsec 进行动态路由：分支机构有多个 LAN，并且会随时间新增子网。使用基于策略的 IPsec 时，每个本地和远程子网对都需要有自己的策略。使用 XFRM 接口时，分支机构通过隧道运行 OSPF，并通过 `xfrm1` 路由总部网络；无需添加 IPsec 策略，新子网也会被通告并保持可达。
 - 多 WAN 与策略路由：由于隧道是一条路由，可以使用路由标记或 VRF 将选定流量引导到 `xfrm1`，并且隧道可以在 WAN 链路之间进行故障切换，而无需更改 IPsec 策略。
 
-#### R1 configuration
+#### R1 配置 {#r1-configuration}
 
 首先创建本地网桥、XFRM 接口及其 IP 地址：
 
@@ -1402,7 +1402,7 @@ add peer=xfrm-example group=xfrm1-group tunnel=yes src-address=192.168.51.0/28 d
 add dst-address=192.168.52.0/28 gateway=xfrm1
 ```
 
-#### R2 configuration
+#### R2 配置 {#r2-configuration}
 
 R2 上的配置与 R1 相同。创建网桥、XFRM 接口及其 IP 地址：
 
@@ -1472,7 +1472,7 @@ add dst-address=192.168.51.0/28 gateway=xfrm1
 
 `mtu` 属性用于设置 XFRM 接口的三层 MTU。默认值为 `1400` 字节，为 ESP 开销留出空间。只读属性 `actual-mtu` 报告当前使用的值。对 `mtu` 的更改会立即生效。使用 `/interface print detail` 验证实际生效的值；如果 `actual-mtu` 与配置的值不匹配，请重新设置 `mtu`。
 
-#### OSPF over XFRM
+#### 基于 XFRM 的 OSPF {#ospf-over-xfrm}
 
 OSPF 可以在 XFRM 接口上运行。IPsec 策略必须匹配 OSPF 流量（包括组播 hello 报文），因此请在 XFRM 组中将 LAN-to-LAN 策略替换为全匹配策略。两台路由器还必须使用相同的有效 MTU；MTU 不匹配会使 OSPF 邻居停留在 `ExStart` 状态。
 

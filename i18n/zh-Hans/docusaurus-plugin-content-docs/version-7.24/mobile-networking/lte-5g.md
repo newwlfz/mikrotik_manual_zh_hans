@@ -7,9 +7,9 @@ tags:
   - 'apn'
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/lte-5g
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T21:38:06.969Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -32,20 +32,20 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 
 #### 属性 {#properties}
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **allow-roaming** (*yes \| no*; Default: **no**) | 启用数据漫游以连接到其他国家的数据提供商。并非所有 LTE 调制解调器都支持此功能。某些未完全支持此功能的调制解调器会连接到网络，但在 allow-roaming 设置为 no 时不会建立 IP 数据连接。 |
-| **apn-profiles** (*string*; Default: **default**) | 此接口使用哪个 APN 配置文件 |
-| **band** (*integer list*; Default: **""**) | 通信中使用的 LTE 频段 `LTE Bands and bandwidths` |
-| **nr-band** (*integer list*; Default: "") | 通信中使用的 5G NR 频段 `5G NR Bands and bandwidths` |
-| **comment** (*string*; Default: **""**) | 条目的描述性名称 |
-| **disabled** (*yes \| no*; Default: **no**) | 接口是否被禁用。默认启用。 |
-| **modem-init** (*string*; Default: **""**) | 调制解调器初始化字符串（在调制解调器启动时执行的 AT 命令） |
-| **mtu** (*integer \| auto*; Default: **1500**) | 最大传输单元。LTE 接口在不进行数据包分片的情况下能够发送的最大数据包大小。 <ul><li>auto - 对支持该功能的调制解调器（MBIM 调制解调器）使用网络通告的 MTU。其他调制解调器将回退到默认值（1500）。</li></ul> |
-| **name** (*string*; Default: **""**) | 接口的描述性名称。 |
-| **network-mode** (*3g \| gsm \| lte \| 5g*) | 选择/强制 LTE 接口运行所用的 RAT 模式。要使 5G NSA 正常工作，必须同时选择 lte 和 5g 网络模式！仅选择 5g 将只能连接到 5G SA。 |
-| **operator** (*integer*; Default: **""**) | 用于将设备锁定到特定运营商。锁定使用由 MCC+MNC 组成的完整 PLMN 号码。[PLMN 代码](https://en.wikipedia.org/wiki/Public_land_mobile_network) |
-| **pin** (*integer*; Default: **""**) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | SIM 卡的 PIN 码。 |
+| **allow-roaming** (*yes \| no*；默认值：**no**) | 启用数据漫游以连接到其他国家的数据提供商。并非所有 LTE 调制解调器都支持此功能。某些未完全支持此功能的调制解调器会连接到网络，但在 allow-roaming 设置为 no 时不会建立 IP 数据连接。 |
+| **apn-profiles** (*string*；默认值：**default**) | 此接口使用哪个 APN 配置文件 |
+| **band** (*integer list*；默认值：**""**) | 通信中使用的 LTE 频段 `LTE Bands and bandwidths` |
+| **nr-band** (*integer list*；默认值：**""**) | 通信中使用的 5G NR 频段 `5G NR Bands and bandwidths` |
+| **comment** (*string*；默认值：**""**) | 条目的描述性名称 |
+| **disabled** (*yes \| no*；默认值：**no**) | 接口是否被禁用。默认启用。 |
+| **modem-init** (*string*；默认值：**""**) | 调制解调器初始化字符串（在调制解调器启动时执行的 AT 命令） |
+| **mtu** (*integer \| auto*；默认值：**1500**) | 最大传输单元。LTE 接口在不进行数据包分片的情况下能够发送的最大数据包大小。 <ul><li>auto - 对支持该功能的调制解调器（MBIM 调制解调器）使用网络通告的 MTU。其他调制解调器将回退到默认值（1500）。</li></ul> |
+| **name** (*string*；默认值：**""**) | 接口的描述性名称。 |
+| **network-mode** (*3g \| gsm \| lte \| 5g*) | 选择或强制 LTE 接口运行所用的 RAT 模式。要使 5G NSA 正常工作，必须同时选择 lte 和 5g 网络模式！仅选择 5g 将只能连接到 5G SA。 |
+| **operator** (*integer*；默认值：**""**) | 用于将设备锁定到特定运营商。锁定使用由 MCC+MNC 组成的完整 PLMN 号码。[PLMN 代码](https://en.wikipedia.org/wiki/Public_land_mobile_network) |
+| **pin** (*integer*；默认值：**""**) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | SIM 卡的 PIN 码。 |
 | **sms-protocol** (*at \| auto \| mbim*) | 短信功能。 **mbim**：使用 MBIM 驱动。 **at**：使用 AT 命令。 **auto**：根据调制解调器选择合适的选项。 |
 
 #### APN 配置文件 {#apn-profiles}

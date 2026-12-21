@@ -9,7 +9,7 @@ tags:
   - 'dtls'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:11:40.428Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -195,7 +195,7 @@ Columns: INTERFACE, SSID, MAC-ADDRESS, UPTIME, RX-SIGNAL
  2026-11-27 13:42:52 caps,info 02:00:00:00:20:01@cap1 rejected, forbidden by access-list
 ```
 
-## RADIUS authentication
+## RADIUS 认证 {#radius-authentication}
 
 对于 WPA2 Enterprise，CAPsMAN 会将客户端认证转交给 RADIUS 服务器，此处位于 `192.168.99.10`。RADIUS 服务器会收到来自 CAPsMAN 路由器的请求，因此请在该服务器上将其地址添加为客户端：
 

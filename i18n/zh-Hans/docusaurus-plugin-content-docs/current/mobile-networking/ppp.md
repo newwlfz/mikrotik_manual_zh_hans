@@ -10,7 +10,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T09:16:11.342Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 ## 概述 {#overview}
@@ -29,7 +29,7 @@ PPP 由三个主要部分组成：
 
 有关 RouterOS 中 PPP 数据包处理的详细信息，请参阅[数据包流程图](/docs/firewall-and-quality-of-service/packet-flow-in-routeros)。
 
-### PPP Client
+### PPP 客户端 {#ppp-client}
 
 **Sub-menu:** `/interface/ppp-client`
 
@@ -43,7 +43,7 @@ PPP 由三个主要部分组成：
 
 为保持持续连接，应将 dial-on-demand 设置为“no”。
 
-### PPP Server
+### PPP 服务器 {#ppp-server}
 
 **Sub-menu:** `/interface/ppp-server`
 

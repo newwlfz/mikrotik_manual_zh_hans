@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 30 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 10 月 30 日的文档变更摘要。
@@ -28,7 +32,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 30 日"
 
 -   **[Netwatch](/docs/diagnostics-monitoring-and-troubleshooting/netwatch)**、**[接口统计与 monitor-traffic](/docs/diagnostics-monitoring-and-troubleshooting/interface-stats-and-monitor-traffic)**：新增警告，说明脚本策略：Netwatch 脚本使用 `read`、`write`、`test` 和 `reboot` 运行，`/tool/traffic-monitor` 脚本使用 `ftp`、`reboot`、`read`、`write` 和 `test` 运行。两者均链接到 Scripting 页面的脚本权限部分。该 Netwatch 警告也出现在 7.25 和 7.24 手册中。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[`/routing/pimsm/interface-template`](/docs/cli-reference/routing/pimsm/interface-template)**、**[`/routing/pimsm/igmp-interface-template`](/docs/cli-reference/routing/pimsm/igmp-interface-template)**：这两个菜单需要分别配置：`interface-template` 仅启用 PIM，`igmp-interface-template` 运行 IGMP/MLD 查询器，因此一个接口可以运行 PIM、IGMP/MLD 或两者同时运行。
 -   **[CLI 参考](/docs/cli-reference#standard-list-entry-properties)**：`comment` 属性限制为 16 KB。

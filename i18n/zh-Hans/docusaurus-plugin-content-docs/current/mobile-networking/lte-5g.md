@@ -9,7 +9,7 @@ tags:
   - 'apn'
 source: https://manual.mikrotik.com/docs/mobile-networking/lte-5g
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T17:53:41.449Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -28,7 +28,7 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 在 RouterOS v7 中，`ignore-direct-modem` 参数已重命名为 `mode`，并移至 `/interface/lte/settings` 菜单。
 :::
 
-## LTE Client
+## LTE 客户端 {#lte-client}
 
 **Sub-menu:** `/interface/lte`
 
@@ -50,7 +50,7 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 | **pin** (*integer*；默认值：**""**) *[敏感](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | SIM 卡的 PIN 码。 |
 | **sms-protocol** (*at \| auto \| mbim*) | SMS 功能。**mbim**：使用 MBIM 驱动程序。**at**：使用 AT 命令。**auto**：根据调制解调器选择合适的选项。 |
 
-### APN profiles
+### APN 配置文件 {#apn-profiles}
 
 所有与网络相关的设置均在配置文件下
 
@@ -74,7 +74,7 @@ Optional lte-mipsbe.npk package is only required for SXT 3-7 built-in modem.
 | **use-peer-dns**（*yes \| no*；默认：**yes**） | 如果设置为 yes，则使用从 LTE 接口接收的 DNS |
 | **user**（*string*） | 任一认证协议处于活动状态时使用的用户名 |
 
-### LTE settings
+### LTE 设置 {#lte-settings}
 
 LTE 及路由器特定的 LTE 设置。该菜单从 RouterOS v7 开始可用。
 
@@ -364,7 +364,7 @@ LTE 调制解调器在设计上会尽可能拒绝不兼容的 FOTA/DFOTA 固件�
 用户有责任确认固件文件适用于所升级的确切调制解调器型号和硬件版本，并确保在整个升级过程中电源稳定。对于因刷写错误固件文件或中断固件升级过程而导致的任何损坏、功能丢失或其他问题，MikroTik 不承担责任。
 :::
 
-##### FOTA modems
+##### FOTA 调制解调器 {#fota-modems}
 
 FOTA（Firmware Over-The-Air，空中固件升级）。这些调制解调器没有按源版本划分的子文件夹。可从任意当前固件版本安装最新的调制解调器固件。
 
@@ -378,7 +378,7 @@ FOTA（Firmware Over-The-Air，空中固件升级）。这些调制解调器没�
 | EG25-G | 调制解调器固件以 NPK 软件包形式安装 |
 | SXT-LTE | 仅单一产品：RBSXTLTE3-7。调制解调器固件以 NPK 软件包形式安装 |
 
-##### DFOTA modems
+##### DFOTA 调制解调器 {#dfota-modems}
 
 DFOTA（Delta Firmware Over-The-Air，增量空中固件升级）。这些调制解调器具有按版本划分的子文件夹 `modem/<model>/<currentVersion>/<targetVersion>_image`，其中 targetVersion 是从当前固件版本可用的最新升级版本。如果当前固件版本较旧，可能需要多步升级。
 
@@ -506,7 +506,7 @@ Flags: X - disabled, R - running
               sinr: 6dB
 ```
 
-## Multi APN
+## 多 APN {#multi-apn}
 
 部分 LTE 调制解调器支持多个同时进行的 APN 连接。每个连接都会获得自己的 IP 配置，而在 RouterOS 中，每个额外连接都会作为单独的 **APN 从属 LTE 接口** 呈现，并绑定到物理调制解调器接口（`master`）。
 
@@ -691,7 +691,7 @@ Flags: D - dynamic; X - disabled, I - invalid
  0    name="dhcp1" interface=ether2 lease-time=30m address-pool=static-only use-radius=no lease-script="" address-lists=""
 ```
 
-## Dual SIM
+## 双 SIM {#dual-sim}
 
 ### 具有可切换 SIM 卡的板卡 {#boards-with-switchable-sim-slots}
 
@@ -1151,7 +1151,7 @@ SIM 卡被锁定后，可以通过“at-chat”解锁。
 选择 SIM 卡槽的命令在 v6.45.1 中发生变化，在 v7 中再次变化。某些设备型号（如 SXT）的 SIM 卡槽命名为“a”和“b”，而不是“up”和“down”。
 :::
 
-### Site-local DNS address (IPv6)
+### 站点本地 DNS 地址（IPv6） {#site-local-dns-address-ipv6}
 
 当通过调制解调器控制通道提供 IPv6 时，RouterOS 过去会自动将站点本地 IPv6 地址 `fec0:0:0:ffff::1/64` 添加到 LAN 接口 `ipv6-interface`。该地址旨在充当非常旧的 Windows 客户端的 DNS 服务器。现在可能已不再需要。
 

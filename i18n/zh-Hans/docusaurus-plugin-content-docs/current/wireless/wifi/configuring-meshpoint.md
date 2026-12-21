@@ -10,7 +10,7 @@ tags:
   - '802.11s'
 source: https://manual.mikrotik.com/docs/wireless/wifi/configuring-meshpoint
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T13:39:50.382Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -87,7 +87,7 @@ Mesh gate 可以是带 DHCP Server 的路由器，也可以是将 mesh 网桥接
 
 Mesh 网关和 Mesh 节点之间没有其他配置差异。在 Mesh 网关和 Mesh 节点上以相同方式配置 MeshPoint Wi-Fi 接口（只需确保 Wi-Fi 接口已加入正确的网桥）。
 
-### MeshPoint interface
+### MeshPoint 接口 {#meshpoint-interface}
 
 将一个射频设置为 MeshPoint 模式：
 

@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T04:16:59.345Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "日志"
 ---
 
@@ -414,7 +414,7 @@ Nov 18 10:43:49 MikroTik CEF:0|MikroTik|CHR QEMU Standard PC (i440FX + PIIX, 199
 - 当 `syslog-severity=auto` 时，严重程度根据主题确定：`debug` 为 7，`info` 为 6，`warning` 为 4，`error` 为 3。示例中同时包含 `error` 和 `critical` 的条目取值为 3，因此服务器按严重程度 `crit` 过滤时将漏掉登录失败记录。优先级计算方式为 facility 乘以 8 再加上严重程度：`daemon`（3）与 `error`（3）对应 `<27>`。
 - CEF 标头包含板名、RouterOS 版本、事件类编号、主题和严重程度（`info` 和 `debug` 对应 `Low`，`warning` 对应 `Medium`，`error` 对应 `High`）。`dvchost` 为标识，`dvc` 为路由器地址，`msg` 为消息，其后为条目的附加字段。防火墙条目包含链、日志前缀、接口、地址和协议。值中的 `=` 和 `\` 分别转义为 `\=` 和 `\\`。每条 CEF 消息以 `cef-event-delimiter` 结尾（默认为 `\r\n`）。
 
-### TCP and TLS
+### TCP 和 TLS {#tcp-and-tls}
 
 - UDP 每条记录发送一个数据报。TCP 和 TLS 为操作的地址、端口和协议保持一个连接。
 - 当 TCP 或 TLS 服务器不可达时，路由器将所有远程操作的记录保存在一个缓冲区中，并重试连接。重启后缓冲区会丢失。

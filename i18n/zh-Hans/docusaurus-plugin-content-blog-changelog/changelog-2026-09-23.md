@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026年9月23日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 9 月 23 日文档变更摘要。
@@ -21,7 +25,7 @@ sidebar_label: "文档更新 - 2026年9月23日"
 -   **[DHCPv6 Client](/docs/network-management/dhcp/dhcpv6-client)**、**[DHCPv6 Server](/docs/network-management/dhcp/dhcpv6-server)**：新增简介，涵盖请求类型、动态池、DUID 和 IAID，以及服务器发起的续期（设置发生变化时，服务器会自行发送 Reconfigure 消息）。说明 DNS 条目仅为地址绑定创建为 AAAA 记录，修正了示例中无效的 IPv6 前缀，并将所有示例输出更新为 RouterOS 7 格式。
 -   **[反向代理](/docs/network-management/proxy/reverse-proxy)**：重写了该页面，包含配置示例（导入证书、添加规则并在防火墙中允许 HTTPS），以及若干新章节：规则如何根据 TLS 服务器名称选择（SNI，仅精确匹配）、路由器出示哪个证书、Web 服务器收到什么（纯 HTTP/1.1，带 `X-Forwarded-For`、`X-Forwarded-Proto`、`Forwarded` 及相关标头）、服务端口、Container 应用的动态规则，以及使用 `rproxy` 日志进行故障排查。新增警告说明当两个服务都使用 443 端口时，`www-ssl` 会在重启后占用 443 端口。更正了菜单路径（`/ip/reverse-proxy`）和默认值：新规则默认启用，且 `sni`、`ip-address` 和 `port` 为必填项。属性表已移至 CLI Reference。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[/ip/dhcp-client](/docs/cli-reference/ip/dhcp-client)**、**[/ip/dhcp-server](/docs/cli-reference/ip/dhcp-server)**、**[/ip/dhcp-relay](/docs/cli-reference/ip/dhcp-relay)**、**[/ipv6/dhcp-client](/docs/cli-reference/ipv6/dhcp-client)**、**[/ipv6/dhcp-server](/docs/cli-reference/ipv6/dhcp-server)**、**[/ipv6/dhcp-relay](/docs/cli-reference/ipv6/dhcp-relay)**：为 DHCP 和 DHCPv6 客户端、服务器、租约、绑定、网络、选项、匹配器、警报和中继中约 180 个原先为空的参数、标志和命令编写了说明（包括默认值），全部在 RouterOS 7.25 上核对。其中涵盖此前任何地方都未记录的参数，例如 `ipv6-only-preferred`（选项 108）、`accept-prefix-without-address`、`rapid-commit`、中继 `monitor` 计数器以及 DHCPv6 中继 `routes` 菜单，并更正了错误细节，例如静态 DHCPv6 绑定的默认 `life-time`（`1w`）以及 `server-address` 的含义。
 -   **[/ip/reverse-proxy](/docs/cli-reference/ip/reverse-proxy)**：说明了规则标志以及 `sni`、`ip-address`、`port` 和 `certificate` 参数，在 RouterOS 7.25 上核对，包括回退到 `/ip/service` 证书，以及名称未匹配和证书缺失时的日志消息。

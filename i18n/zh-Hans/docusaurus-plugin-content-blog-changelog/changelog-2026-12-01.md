@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 12 月 1 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 12 月 1 日文档变更摘要。
@@ -20,7 +24,7 @@ sidebar_label: "文档更新 - 2026 年 12 月 1 日"
 
 -   **[路由](/docs/user-guides/routing-and-networking-protocols)**：路由指南已基于实验室路由器重新编写，每个示例均按原样导入并捕获了输出。[OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 新增了经过验证的配置与故障排查页面，并修正了概念页面。[Moving from v6 to v7](/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7) 现在展示了当前的 BGP、OSPF、过滤器与 RPKI 语法。
 
-## Firewall & QoS
+## 防火墙与 QoS {#firewall--qos}
 
 -   **[过滤器](/docs/firewall-and-quality-of-service/firewall/filter)**：在防火墙示例中为非 LAN 接口添加了路由协议，并在 [BFD](/docs/user-guides/routing-and-networking-protocols/unicast/bfd)、[BGP 对等会话](/docs/user-guides/routing-and-networking-protocols/unicast/bgp/peering-sessions) 和 [RIP](/docs/user-guides/routing-and-networking-protocols/unicast/rip) 页面中添加了对应的行。
 -   **[QoS](/docs/bridging-and-switching/quality-of-service)**：RoCE 示例现在使用默认的 TX 队列调度，其中流量类别 3 优先于默认类别，CNP 采用严格优先级，ETS 配置行保留为融合网络的可选项。它将 PFC 设为 10% 和 5%，而非 128 和 64 KiB；在队列 3 上保留 ECN 并设置 `wred-threshold=high`，且不手动设置 `egress-rate-queue3`，因为交换机会从链路速率获取该速率。`qos-hw-offloading` 已弃用且始终启用，因此 RoCE、Basic Configuration 和 Dante 示例不再设置它。
@@ -39,7 +43,7 @@ sidebar_label: "文档更新 - 2026 年 12 月 1 日"
 
 -   **[NVIDIA DGX Spark clusters](/docs/bridging-and-switching/user-guides/nvidia-dgx-spark)**：解释了为什么交换机端口保持 1500 的 MTU。硬件卸载网桥仅通过 L2MTU 限制转发的帧，而端口 MTU 适用于交换机路由或自身发送的数据包。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[OSPF](/docs/cli-reference/routing/ospf/instance)**：OSPF CLI 参考已根据实验室结果补充完整。
 

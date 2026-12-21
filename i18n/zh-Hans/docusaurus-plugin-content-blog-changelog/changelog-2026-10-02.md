@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 2 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 10 月 2 日的文档变更摘要。
@@ -30,7 +34,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 2 日"
     -   使用 `allowed-addresses4` 和 `allowed-addresses6` 保护服务器，而不是关闭身份验证；`max-sessions` 统计测试数。
     -   按状态排查故障，以及“技术细节”中的端口和连接。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[`/log`](/docs/cli-reference/log)**, **[`/system/logging`](/docs/cli-reference/system/logging)**, **[`/system/logging/action`](/docs/cli-reference/system/logging/action)**, **[`clear`](/docs/cli-reference/system/logging/action/clear)**: 描述了每个参数。已在一台路由器上核对默认值、范围和行为。`topics` 行列出了每个主题。已说明 `email-start-tls` 未使用：电子邮件操作遵循 `/tool/e-mail` 的 `tls` 设置。
 -   **[`/tool/bandwidth-test`](/docs/cli-reference/tool/bandwidth-test)**, **[`/tool/bandwidth-server`](/docs/cli-reference/tool/bandwidth-server)**, **[`session`](/docs/cli-reference/tool/bandwidth-server/session)**: 描述了每个参数和结果字段，例如默认值、最小 UDP 大小 52 字节、状态值，以及 `max-sessions` 统计的内容。

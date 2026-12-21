@@ -3,9 +3,10 @@ title: "Intercell"
 slug: /intercell
 source: https://manual.mikrotik.com/hardware/intercell
 captured_at: '2026-12-21T07:33:13.116Z'
-translated_at: "2026-12-21T08:22:16.673Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![Intercell 10 B38+B39 outdoor LTE base station.](/img/16dc8e4c820a14bb.jpg)
@@ -238,7 +239,7 @@ SFP 模块兼容性请参阅 [MikroTik 有线接口兼容性表](./docs/wired-co
 
 [下载 B38 配置示例（PDF）](./img/intercell-b38-cfg-example.pdf)，其中包含用于将小区配置适配到频段 38 并重启设备的截图。
 
-## Intercell built-in EPC 
+## Intercell 内置 EPC {#intercell-built-in-epc}
 
 [下载内置 EPC 配置文档（PDF）](./img/intercell-built-in-epc.pdf)，内容涵盖网络拓扑、演进分组核心网（EPC）参数和用户配置。
 

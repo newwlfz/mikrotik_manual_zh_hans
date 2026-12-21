@@ -3,10 +3,11 @@ title: "ROSE 数据服务器"
 slug: /rose-data-server
 source: https://manual.mikrotik.com/hardware/rose-data-server
 captured_at: '2026-12-21T07:33:13.116Z'
-translated_at: "2026-12-21T08:22:16.673Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "ROSE 数据服务器"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/rose-data-server-cfc3682039f5697828ed466251ecc33f.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -155,7 +156,7 @@ RouterOS 除了本文档所述内容外，还包含许多配置选项。建议�
 
 要使用这些应用，必须先启用它们。建议参阅 [应用文档](./docs/containers/apps/)。
 
-## Pre-installed apps
+## 预装应用 {#pre-installed-apps}
 
 | 名称 | 描述 |
 | --- | --- |

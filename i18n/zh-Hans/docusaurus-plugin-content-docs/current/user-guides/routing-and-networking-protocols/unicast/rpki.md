@@ -9,7 +9,7 @@ tags:
   - 'aspa'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/rpki
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -165,7 +165,7 @@ Ab dst-address=203.0.113.0/24 rpki=unknown bgp.as-path="64497"
 
 示例中的 `else { accept }` 分支接受 `valid`、`unknown` 和 `unverified` 路由。
 
-## ASPA validation
+## ASPA 验证 {#aspa-validation}
 
 ASPA 对象为客户 AS 授权一组提供商 AS。RouterOS 依据 ASPA 对象验证 BGP AS 路径，以检测前缀源验证无法检测的路由泄漏。ASPA 验证是前缀源验证的补充。同时使用两者可检测无效源和路由泄漏。
 

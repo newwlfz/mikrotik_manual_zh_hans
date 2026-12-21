@@ -9,7 +9,7 @@ tags:
   - 'hardware'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/resource
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:16:59.345Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -72,7 +72,7 @@ Columns: CPU, LOAD, IRQ, DISK
 3  cpu3  0%    0%   0%
 ```
 
-## Interrupts (IRQ)
+## 中断（IRQ） {#interrupts-irq}
 
 [`/system/resource/irq`](/docs/cli-reference/system/resource/irq) 菜单显示路由器上所有已使用的 IRQ，包括 IRQ 所分配的 CPU，以及每个设备的中断计数器行：
 

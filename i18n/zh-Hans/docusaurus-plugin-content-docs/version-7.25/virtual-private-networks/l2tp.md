@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T10:10:18.654Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本节介绍 L2TP 示例。可用其配置 LAC 与 LNS 场景以及相关的 L2TP 互操作案例。
@@ -31,7 +31,7 @@ L2TP 不为隧道流量提供加密机制。可使用 IPsec 提供额外的安�
 
 ![](/img/f2cf148d94cfeff8.webp)
 
-### L2TP Server
+### L2TP 服务器 {#l2tp-server}
 
 在服务器端，启用 L2TP-server 并为特定用户创建 PPP 配置文件：
 
@@ -40,7 +40,7 @@ L2TP 不为隧道流量提供加密机制。可使用 IPsec 提供额外的安�
 [admin@MikroTik] > /ppp/secret/add local-address=10.0.0.2 name=MT-User password=StrongPass profile=default-encryption remote-address=10.0.0.1 service=l2tp
 ```
 
-### L2TP Client
+### L2TP 客户端 {#l2tp-client}
 
 以下示例为用户名“MT-User”、密码“StrongPass”、服务器 192.168.51.3 配置一个 L2TP 客户端：
 

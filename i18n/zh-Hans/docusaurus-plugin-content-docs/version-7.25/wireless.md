@@ -9,7 +9,7 @@ sidebar_label: "无线"
 translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本节将介绍 802.11 无线协议的配置以及最佳使用示例。
@@ -45,7 +45,7 @@ MikroTik 无线设备分为多个产品系列，每个系列均通过特定的 R
 
 下表可帮助你在这种情况下进行选择：
 
-#### Old 802.11ac ARM CPU devices\*
+#### 旧款 802.11ac ARM CPU 设备\* {#old-80211ac-arm-cpu-devices}
 
 | **功能** | **所需软件包** | **备注** |
 | :-- | :-- | :-- |
@@ -126,7 +126,7 @@ MikroTik 设备上的 RouterOS 软件提供广泛且一致的配置能力。Rout
 
 由于这些场景涉及定向天线和较远距离，必须牢记对准和视距至关重要。对于 1500 米以内的小距离，建议使用 60 GHz 设备，可获得稳定性和出色的速度。在小距离场景中，使用天线增益较小的 2.4 GHz 或 5 GHz 设备也完全够用，尽管速度不及 60 GHz 设备。对于更长的链路，应考虑天线增益和发射功率。更高的信号强度可支持更高的数据速率，即更高的吞吐量。请明智地选择频率，以避免与其他无线链路产生干扰。请注意，在城市中，即使位于屋顶之上，也常常受到邻近 2.4 GHz 和 5 GHz 链路的干扰。
 
-#### PtP or PtMP
+#### PtP 或 PtMP {#ptp-or-ptmp}
 
 PtP 和 PtMP 链路在某些方面有所不同。对于 PtMP，你很可能需要波束更宽的天线，也称为扇形天线。这种天线覆盖的角度更大，但增益也更低，因此传输距离更短。此外，在 PtMP 中，接入点必须至少拥有 license level 4 的 RouterOS 软件许可证。连接到接入点的客户端或设备以及 PtP 链路中的设备可以拥有 license level 3 和更窄的波束宽度。
 

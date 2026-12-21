@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/network-management/cloud/file-share
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "文件共享"
-translated_at: "2026-12-13T20:07:27.085Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -60,7 +60,7 @@ Columns: PATH, URL, DIRECT-URL, EXPIRES, DOWNLOADS
 
 ![](/img/6ec257a71bcc9cad.png)
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **enable**（默认） | 启用 File Share 功能。添加第一个共享后，File Share 服务将被激活。如果没有任何共享，File Share 服务将保持禁用状态。 |
 | **disabled**（*yes \| no；*默认：**no**） | 禁用 File Share 功能。 |

@@ -8,7 +8,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "MQTT 和 Azure 配置"
 ---
 
@@ -74,7 +74,7 @@ Azure 提供许多不同的选项和服务，其中许多选项和服务都有�
 
 至此，Azure 部分的配置已完成。
 
-## RouterOS configuration
+## RouterOS 配置 {#routeros-configuration}
 
 :::info
 配置 MQTT 之前，请确保已预先安装 **iot** 软件包。

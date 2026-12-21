@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T06:44:48.351Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ***说明**：访问 GPIO 设置前，请确认已提前安装 **iot** [软件包](/docs/getting-started/installation-and-upgrade/packages)。*
@@ -30,7 +30,7 @@ GPIO 即通用输入/输出（General-Purpose Input/Output）。它是 RouterBOA
 - [RBM33G 引脚定义，见此处](https://help.mikrotik.com/docs/spaces/UM/pages/14222434/RBM33G#RBM33G-GPIOpinout)。
 :::
 
-### RouterOS configuration
+### RouterOS 配置 {#routeros-configuration}
 
 **GPIO 设置仅可通过 CLI 进行配置。**
 

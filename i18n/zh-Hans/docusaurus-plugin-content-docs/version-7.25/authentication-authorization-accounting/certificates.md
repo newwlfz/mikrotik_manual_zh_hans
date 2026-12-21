@@ -8,9 +8,9 @@ tags:
   - 'letsencrypt'
 source: https://manual.mikrotik.com/docs/7.25/authentication-authorization-accounting/certificates
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-14T11:29:00.716Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "证书"
 ---

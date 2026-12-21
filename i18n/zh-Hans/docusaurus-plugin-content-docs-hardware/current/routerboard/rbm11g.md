@@ -3,6 +3,10 @@ title: "RBM11G"
 slug: /rbm11g
 source: https://manual.mikrotik.com/hardware/rbm11g
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![RBM11G](/img/90ba1c400fce0f3e.webp)
@@ -42,7 +46,7 @@ M11G 路由器供专业用途使用。每台设备均采用 ESD 防护包装。�
 - 注意，ETH 和 DC 插孔伸出 PCB 板边缘。
 可使用 PCB 板上出厂提供的四个孔将设备安装到所需位置，这些孔位于设备两侧。
 
-## MiniPCIe slot
+## MiniPCIe 插槽 {#minipcie-slot}
 
 安装 miniPCIe 模块应由具备资质的人员完成，操作电气设备时请遵守安全注意事项：
 
@@ -102,7 +106,7 @@ RouterOS 是所有 RouterBOARD 路由器的操作系统。请参阅文档：http
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 开机时按住此按钮，直到 LED 开始闪烁，然后松开按钮以重置 RouterOS 配置（总计 5 秒）。
 - 继续按住 5 秒，LED 变为常亮，此时松开即可开启 CAP 模式（总计 10 秒）。

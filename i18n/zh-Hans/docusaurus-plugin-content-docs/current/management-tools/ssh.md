@@ -7,7 +7,7 @@ tags:
   - 'ssh'
 source: https://manual.mikrotik.com/docs/management-tools/ssh
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -15,7 +15,7 @@ translation_source: "llm"
 
 RouterOS 提供用于远程管理路由器的 SSH（SSH v2）服务器，以及用于从路由器连接到其他设备的 SSH 客户端。客户端有两个命令：[`/system/ssh`](/docs/management-tools/ssh) 用于交互式会话和手动命令，[`/system/ssh-exec`](/docs/cli-reference/system/ssh-exec) 用于在脚本和计划任务中非交互式使用。
 
-## SSH server
+## SSH 服务器 {#ssh-server}
 
 SSH 服务器默认启用，并在 TCP/22 端口监听传入连接。可在 [Services](/docs/system-information-and-utilities/services) 菜单下更改端口并禁用该服务器。
 
@@ -61,7 +61,7 @@ ssh,critical host key uses insecure RSA public exponent! Host key will be regene
 
 当为用户分配至少一个密钥后，该用户的密码登录会被拒绝（默认 `password-authentication=yes-if-no-key`）。支持的密钥格式详情请参阅[用户 SSH 密钥](/docs/authentication-authorization-accounting/user#ssh-keys)章节。
 
-## SSH client
+## SSH 客户端 {#ssh-client}
 
 交互式 [`/system/ssh`](/docs/management-tools/ssh) 命令通过 SSH 将路由器连接到远程主机。该命令在控制台中使用；对于脚本和 scheduler，请使用 [`ssh-exec`](/docs/management-tools/ssh#run-remote-commands-from-scripts)。
 

@@ -5,7 +5,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T06:11:13.460Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 ---
 
@@ -46,7 +46,7 @@ sidebar_label: "将 TG-BT5-OUT 标签的温度读数发送到 ThingsBoard"
 
 服务器就绪后，需要对其进行配置，使其能够接收 MQTT 消息。请按照 [ThingsBoard 配置](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration) 链接设置“设备”。
 
-### RouterOS configuration
+### RouterOS 配置 {#routeros-configuration}
 
 请查看[此链接](/docs/internet-of-things/mqtt/mqtt-and-thingsboard-configuration)，了解如何根据 ThingsBoard 服务器所使用的设备凭证来设置 MQTT broker。
 
@@ -313,7 +313,7 @@ ThingsBoard 使用的默认主题如下（无需更改）：
 
 这正是[小部件](https://thingsboard.io/docs/reference/widgets/widget-library/)发挥作用的地方。
 
-### ThingsBoard widgets
+### ThingsBoard 小部件 {#thingsboard-widgets}
 
 收到 **Latest telemetry** 部分中的值后，可以将其显示在 [**Widget**](https://thingsboard.io/docs/reference/widgets/widget-library/) 上。
 

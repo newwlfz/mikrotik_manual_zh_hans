@@ -7,9 +7,9 @@ tags:
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/7.24/wireless/wifi
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T10:12:59.177Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -538,36 +538,36 @@ wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的�
 
 与无线客户端设备之间的数据包转发相关的参数。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
 | **bridge** (*bridge interface*) | 要将接口作为网桥端口添加到的网桥接口。虚拟（“从属”）接口默认会添加到与其对应的主接口相同的网桥（如果存在）。主接口默认不会添加到任何网桥。 |
 | **bridge-cost** (*integer; default: **10***) | 作为网桥端口添加时使用的网桥端口开销。 |
 | **bridge-horizon** (*none* \| *integer; default: **none**)* | 作为网桥端口添加时使用的网桥 horizon 值。 |
 | **client-isolation** (*no* \| *yes; default: **no***) | 确定连接到此接口的客户端设备是否（默认）与其他设备隔离。可使用访问列表规则按客户端覆盖此策略，因此一个 AP 可以同时存在隔离和非隔离客户端。来自隔离客户端的流量不会转发给其他客户端，来自非隔离客户端的单播流量也不会转发给隔离客户端。 |
 | **interface-list** (*interface list; default: **no***) | 要将接口作为成员添加到的列表。 |
-| **traffic-processing** (*on-cap \| on-capsman \| on-capsman-secure*) | 🛈 <strong>Important:</strong> 此设置仅在 <strong>7.21beta2</strong> 及更高版本中可用。 <br/><ul><li><code>on-cap</code>：CAP 自身负责处理所有 WiFi 流量（与任何独立 AP 相同）；</li><li><code>on-capsman</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的伪隧道，由 CAPsMAN 负责 CAP 的流量处理；</li><li><code>on-capsman-secure</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的加密伪隧道，由 CAPsMAN 负责 CAP 的流量处理。</li></ul><br/> 🛈 <strong>Important:</strong> 使用 <code>traffic-processing=on-capsman</code> 设置时请注意，由于 CAP 的所有 WiFi 流量现在都由 CAPsMAN 处理（被推送到 CAPsMAN），这会增加 CAPsMAN 的资源消耗（CPU 和 RAM 占用）。 <br/><br/> |
-| **vlan-id** (none \| integer 1..4095; default: **none**) | 为连接到此接口的客户端设备分配的默认 VLAN ID（仅与处于 AP 模式的接口相关）。为客户端分配 VLAN ID 后，来自该客户端的流量会自动打上该 ID 标签，且只有带此 ID 标签的数据包才会转发给该客户端。 <br/><br/> ⚠️ <strong>Warning:</strong> 802.11ac 芯片组不支持此类 VLAN 标记，但可以在网桥设置中将其<a href="/docs/bridging-and-switching#vlan-example-trunk-and-access-ports">配置</a>为 VLAN 接入端口。 <br/> |
+| **traffic-processing** (*on-cap \| on-capsman \| on-capsman-secure*) | 🛈 <strong>重要：</strong> 此设置仅在 <strong>7.21beta2</strong> 及更高版本中可用。 <br/><ul><li><code>on-cap</code>：CAP 自身负责处理所有 WiFi 流量（与任何独立 AP 相同）；</li><li><code>on-capsman</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的伪隧道，由 CAPsMAN 负责 CAP 的流量处理；</li><li><code>on-capsman-secure</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的加密伪隧道，由 CAPsMAN 负责 CAP 的流量处理。</li></ul><br/> 🛈 <strong>重要：</strong> 使用 <code>traffic-processing=on-capsman</code> 设置时请注意，由于 CAP 的所有 WiFi 流量现在都由 CAPsMAN 处理（被推送到 CAPsMAN），这会增加 CAPsMAN 的资源消耗（CPU 和 RAM 占用）。 <br/><br/> |
+| **vlan-id** (none \| integer 1..4095; default: **none**) | 为连接到此接口的客户端设备分配的默认 VLAN ID（仅与处于 AP 模式的接口相关）。为客户端分配 VLAN ID 后，来自该客户端的流量会自动打上该 ID 标签，且只有带此 ID 标签的数据包才会转发给该客户端。 <br/><br/> ⚠️ <strong>警告：</strong> 802.11ac 芯片组不支持此类 VLAN 标记，但可以在网桥设置中将其<a href="/docs/bridging-and-switching#vlan-example-trunk-and-access-ports">配置</a>为 VLAN 接入端口。 <br/> |
 
 ### 安全属性 {#security-properties}
 
 与身份验证相关的参数。
 
-| Property | Description |
+| 属性 | 说明 |
 | :-- | :-- |
-| **authentication-types** (*list of wpa-psk, wpa2-psk, wpa2-psk-sha2, wpa-eap, wpa2-eap, wpa3-psk, owe, wpa3-eap, wpa3-eap-192*) | 要在接口上启用的身份验证类型。 <br/> 默认值为空列表（不进行身份验证，即开放网络）。 <br/> 配置口令会向默认列表添加 <em>wpa2-psk</em> 身份验证方法（如果接口为 AP），或同时添加 <em>wpa-psk</em> 和 <em>wpa2-psk</em>（如果接口为 station）。 <br/> 配置 <em>eap-username</em> 和 <em>eap-password</em> 会向默认列表添加 <em>wpa-eap and wpa2-eap</em> 身份验证方法。 |
-| **beacon-protection** (*disabled*\| *enabled*) | 是否启用 beacon 完整性保护。支持情况取决于 'beacon-protection' 射频能力。 <br/> 对于 802.11be 接口默认启用。 |
+| **authentication-types** (*list of wpa-psk, wpa2-psk, wpa2-psk-sha2, wpa-eap, wpa2-eap, wpa3-psk, owe, wpa3-eap, wpa3-eap-192*) | 要在接口上启用的身份验证类型。 <br/> 默认值为空列表（不进行身份验证，即开放网络）。 <br/> 配置口令会向默认列表添加 <em>wpa2-psk</em> 身份验证方法（如果接口为 AP），或同时添加 <em>wpa-psk</em> 和 <em>wpa2-psk</em>（如果接口为 station）。 <br/> 配置 <em>eap-username</em> 和 <em>eap-password</em> 会向默认列表添加 <em>wpa-eap 和 wpa2-eap</em> 身份验证方法。 |
+| **beacon-protection** (*disabled*\| *enabled*) | 是否启用信标完整性保护。是否支持取决于 'beacon-protection' 射频能力。 <br/> 对于 802.11be 接口默认启用。 |
 | **connect-group** ( *string*) | 同一 connect group 内的 AP 不允许存在多于 1 个具有相同 MAC 地址的客户端设备。这是为了防止恶意的已授权用户截获发往其他用户的流量（“MacStealer”攻击），或通过伪造受害者的 MAC 地址实施拒绝服务攻击。 <br/> 对具有重复 MAC 地址的新连接的处理方式取决于所涉 AP 接口的 connect-priority。 <br/> 默认情况下，所有 AP 都被分配相同的 connect-group。 |
 | **connect-priority** (accept-priority/hold-priority (*integers*)) | 如果客户端设备的 MAC 地址与另一 AP 上另一活动连接的 MAC 地址相同，这些参数决定如何处理该连接。 <br/>如果（AP2 的 accept-priority）&lt;（AP1 的 hold-priority），则连接到 AP2 会导致客户端从 AP1 被断开。<br/> 如果（AP2 的 accept-priority）=（AP1 的 hold-priority），则仅当无法再通过 AP1 访问该 MAC 地址时才允许连接到 AP2。<br/> 如果（AP2 的 accept-priority）&gt;（AP1 的 hold-priority），则不会接受连接到 AP2。 <br/><br/> 如果省略，hold-priority 与 accept-priority 相同。默认情况下，执行用户身份验证的 AP 比开放 AP 具有更高的优先级（整数值更小）。 |
 | **dh-groups** (*list of 19, 20, 21*) | 在 SAE（WPA3）身份验证中使用的[椭圆曲线密码学组](http://www.iana.org/assignments/ipsec-registry/ipsec-registry.xhtml#ipsec-registry-10)标识符。 |
 | **disable-pmkid** (*no* \| *yes; default: **no***) | 对于处于 AP 模式的接口，禁止在 EAPOL 帧中包含 PMKID。禁用 PMKID 可能导致使用它的客户端设备出现兼容性问题。<ul><li><em>yes</em> - 不在 EAPOL 帧中包含 PMKID。</li><li><em>no</em> - 在 EAPOL 帧中包含 PMKID。</li></ul> |
-| **eap-accounting** (*no* \| *yes; default: **no***) | 为通过 EAP 身份验证的对端向 RADIUS 服务器发送计费信息。 <br/><br/>⚠️ <strong>Warning:</strong> 与 EAP 相关的属性仅与处于 station 模式的接口相关。AP 将 EAP 身份验证委托（透传）给 RADIUS 服务器。 <br/> |
+| **eap-accounting** (*no* \| *yes; default: **no***) | 为通过 EAP 身份验证的对端向 RADIUS 服务器发送计费信息。 <br/><br/>⚠️ <strong>警告：</strong> 与 EAP 相关的属性仅与处于 station 模式的接口相关。AP 将 EAP 身份验证委托（透传）给 RADIUS 服务器。 <br/> |
 | **eap-anonymous-identity** (*string; default: **none***) | 用于 EAP 外部身份验证的可选匿名身份。 |
 | **eap-certificate-mode** (*dont-verify-certificate* \| *no-certificates* \| *verify-certificate* \| *verify-certificate-with-crl; default: **dont-verify-certificate***) | 处理 RADIUS 服务器 TLS 证书的策略。 <br/><ul><li>verify-certificate - 要求服务器具有有效证书。检查该证书是否由受信任的证书颁发机构签名。</li><li>dont-verify-certificate - 不对证书执行任何检查。</li><li>no-certificates - 尝试通过执行匿名 Diffie-Hellman 密钥交换来建立 TLS 隧道。在 RADIUS 服务器完全没有证书时使用。</li><li>verify-certificate-with-crl - 与 <em>verify-certificate</em> 相同，但还会通过检查证书吊销列表来验证证书是否有效。</li></ul> |
 | **eap-methods** (*list of* *peap, tls, ttls*) | 用于身份验证的 EAP 方法。默认为所有支持的方法。 |
 | **eap-password** (*string; default: **none***) *[sensitive](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)* | 在所选的 EAP 方法需要时使用的密码。 |
 | **eap-tls-certificate** (*certificate; *default: **none***)* | 在所选的 EAP 身份验证方法需要时，要使用的设备证书存储中的证书名称或 ID。 |
-| **eap-username** (*string; *default: **none***)* | 在所选的 EAP 方法需要时使用的用户名。 <br/><br/>⚠️ <strong>Caution:</strong> 配置加密算法时请务必小心。 <br/> 所有客户端设备都必须支持 AP 所使用的组加密算法才能连接，并且如果单播加密算法列表包含某些客户端设备（尤其是 Intel® 8260）不支持的算法，这些设备也会连接失败。 <br/> |
-| **encryption** (*list of  ccmp, ccmp-256, gcmp, gcmp-256, tkip; default: **ccmp***) | 用于加密单播流量所支持的加密算法列表。 <br/> 默认为 <em>ccmp</em>。 <br/><br/>⚠️ <strong>Warning:</strong> 要使客户端设备能够在 2 个 AP 之间成功漫游，这些 AP 必须由同一 RouterOS 实例管理。有关如何集中管理多个 AP 的信息，请参阅 <a href="/docs/wireless/wifi/capsman">CAPsMAN</a><br/> |
+| **eap-username** (*string; *default: **none***)* | 在所选的 EAP 方法需要时使用的用户名。 <br/><br/>⚠️ <strong>注意：</strong> 配置加密算法时请务必小心。 <br/> 所有客户端设备都必须支持 AP 所使用的组加密算法才能连接，并且如果单播加密算法列表包含某些客户端设备（尤其是 Intel® 8260）不支持的算法，这些设备也会连接失败。 <br/> |
+| **encryption** (*list of  ccmp, ccmp-256, gcmp, gcmp-256, tkip; default: **ccmp***) | 用于加密单播流量所支持的加密算法列表。 <br/> 默认为 <em>ccmp</em>。 <br/><br/>⚠️ <strong>警告：</strong> 要使客户端设备能够在 2 个 AP 之间成功漫游，这些 AP 必须由同一 RouterOS 实例管理。有关如何集中管理多个 AP 的信息，请参阅 <a href="/docs/wireless/wifi/capsman">CAPsMAN</a><br/> |
 | **ft** (*no \| yes: default: **no***) | 是否启用 802.11r 快速 BSS 切换（漫游）。 |
 | **ft-mobility-domain** (*integer 0..65535; default: **44484 (0xADC4)***) | 快速 BSS 切换的移动域 ID。 |
 | **ft-nas-identifier** (string of *2..96 hex characters*) | 快速 BSS 切换 PMK-R0 密钥持有者标识符。默认值：接口的 MAC 地址。 |

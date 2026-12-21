@@ -5,9 +5,9 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.25/network-management/dhcp/client
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T07:43:09.459Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -44,7 +44,7 @@ DHCP Client 从 DHCP Server 获取接口的 IPv4 地址和网络设置。它通�
      primary-dns=192.168.0.1 primary-ntp=192.168.0.1 expires-after=9m44s
 ```
 
-## DHCP Options
+## DHCP 选项 {#dhcp-options}
 
 客户端向 DHCP Server 请求以下选项：
 

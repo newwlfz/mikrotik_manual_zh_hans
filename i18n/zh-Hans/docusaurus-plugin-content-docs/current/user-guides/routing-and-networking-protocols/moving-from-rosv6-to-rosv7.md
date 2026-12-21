@@ -10,7 +10,7 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/moving-from-rosv6-to-rosv7
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -257,7 +257,7 @@ set to-isp output.network-blackhole=yes
 
 每个连接都可以发布自己的网络列表。
 
-### Monitor BGP
+### 监控 BGP {#monitor-bgp}
 
 `/routing/bgp/session/print` 显示每个会话的状态。连接发布的路由会列在 [`/routing/bgp/advertisements`](/docs/cli-reference/routing/bgp/advertisements) 中，会话名称位于 `PEER` 列：
 

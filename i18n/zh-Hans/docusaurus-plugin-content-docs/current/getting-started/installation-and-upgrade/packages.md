@@ -8,7 +8,7 @@ tags:
   - 'system-packages'
 source: https://manual.mikrotik.com/docs/getting-started/installation-and-upgrade/packages
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -99,7 +99,7 @@ Columns: NAME, VERSION, BUILD-TIME, SIZE
 
 | 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” |
 | :--- | :--- | :--- | :--- |
-| [![WinBox Packages window with only the routeros package installed](/img/b95da4ed5d88ccd8.webp)](/img/b95da4ed5d88ccd8.webp) | [![WinBox Packages window listing the available packages with the X and A flags](/img/4db09ef87bfae2e4.webp)](/img/4db09ef87bfae2e4.webp) | [![WinBox Packages window with the iot package scheduled for install](/img/bb2e978c2e27f7aa.webp)](/img/bb2e978c2e27f7aa.webp) | [![WinBox asking Apply scheduled changes and reboot device?](/img/ef164cb468901d5e.webp)](/img/ef164cb468901d5e.webp) |
+| [![WinBox Packages 窗口，仅安装了 routeros 软件包](/img/b95da4ed5d88ccd8.webp)](/img/b95da4ed5d88ccd8.webp) | [![WinBox Packages 窗口，列出可用软件包，并带有 X 和 A 标志](/img/4db09ef87bfae2e4.webp)](/img/4db09ef87bfae2e4.webp) | [![WinBox Packages 窗口，iot 软件包已计划安装](/img/bb2e978c2e27f7aa.webp)](/img/bb2e978c2e27f7aa.webp) | [![WinBox 询问“Apply scheduled changes and reboot device?”](/img/ef164cb468901d5e.webp)](/img/ef164cb468901d5e.webp) |
 
 ## 从文件安装软件包 {#install-a-package-from-a-file}
 

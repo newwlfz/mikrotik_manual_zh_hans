@@ -1,12 +1,12 @@
 ---
 
-translated_at: "2026-12-20T04:52:19.223Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
-# Repository README
+# 仓库 README {#repository-readme}
 
 本文件**不是** hub 自身的 README，也**不是**某个语言仓库 README 的来源。
 

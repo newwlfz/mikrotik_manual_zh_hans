@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T06:16:33.278Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "首次配置"
 ---
 
@@ -211,7 +211,7 @@ Columns: NAME, INTERFACE, USE-PEER-DNS, ADD-DEFAULT-ROUTE, STATUS, ADDRESS
 0 client2  ether1     yes           yes  bound   203.0.113.100/24
 ```
 
-### Static IP
+### 静态 IP {#static-ip}
 
 如果 ISP 提供了固定的网络设置，请使用静态地址，例如：
 
@@ -319,7 +319,7 @@ Columns: ADDRESS, NETWORK, INTERFACE, VRF
 
 本地网络中的设备还需要 NAT 规则才能访问互联网，具体内容将在下一节介绍。
 
-## NAT Configuration
+## NAT 配置 {#nat-configuration}
 
 :::note
 家用路由器的**默认配置**已经为互联网端口配置了源 NAT（masquerade）规则，因此本地设备无需额外操作即可访问互联网，可以跳过本节。本节步骤适用于**无默认配置**或自定义设置的路由器。

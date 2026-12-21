@@ -3,6 +3,10 @@ title: "RBFTC11"
 slug: /rbftc11
 source: https://manual.mikrotik.com/hardware/rbftc11
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/rbftc11-ad396a5d1d70477c9ab34c45be74f70b.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -123,7 +127,7 @@ captured_at: '2026-12-21T07:33:13.116Z'
 
 RBFTC11 是一款简洁的光纤转铜缆转换器，采用带锁定螺钉的户外防水外壳。它仅兼容千兆 SFP 连接，且没有自己的操作系统。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 该设备配有 LED 指示灯，包括 PWR LED（电源）、ETH 活动指示灯和 SFP 活动指示灯。
 

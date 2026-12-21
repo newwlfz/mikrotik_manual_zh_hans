@@ -9,7 +9,7 @@ tags:
   - 'customization'
 source: https://manual.mikrotik.com/docs/management-tools/branding
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -75,7 +75,7 @@ WebFig 登录页面是访问路由器 IP 地址时显示的自定义默认 Route
 
 ---
 
-### WebFig logo
+### WebFig 标志 {#webfig-logo}
 
 RouterOS WebFig 页面（配置页面）的标志。要覆盖 WebFig 登录页面上的 MikroTik 标志，请上传名为“mikrotik\_logo.png”的自定义标志。
 
@@ -95,7 +95,7 @@ RouterOS 默认配置文件将覆盖 RouterOS 默认配置。即使重置 Router
 如果默认配置或 CAPs 模式脚本执行耗时超过 2 分钟，脚本将失败，并且日志中将包含 *"runtime limit exceeded"*，或在极少数情况下包含 *"std failure: timeout"* 错误。
 :::
 
-### LCD logo
+### LCD 标志 {#lcd-logo}
 
 在有 LCD 屏幕的设备上会显示 LCD 徽标。徽标尺寸不能超过 160px 宽、72px 高。CCR1xxx 系列为白色（0xffffff）背景，2011 系列为黑色（0x000000）背景。
 

@@ -6,10 +6,10 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/7.24/developer-guides/rest-api
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T08:14:39.054Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 **REST API** 通常指通过 HTTP 协议、在一组预定义的面向资源的 URL 上访问的 **API**。
@@ -46,7 +46,7 @@ REST API 的身份验证使用 [HTTP Basic Auth](http://en.wikipedia.org/wiki/Ba
 
 要使用安全连接（HTTPS），请在 [Certificate 菜单](/docs/authentication-authorization-accounting/certificates) 中配置证书，并将 `www-ssl` 配置为使用新创建或导入的证书。如果使用自签名证书，请将其 CA 导入客户端的受信任根。测试时可不安全地连接（cURL 使用 `-k`，wget 使用 `--no-check-certificate`）。
 
-### JSON format
+### JSON 格式 {#json-format}
 
 服务器大体遵循 ECMA‑404 标准，并有以下说明：
 
@@ -54,7 +54,7 @@ REST API 的身份验证使用 [HTTP Basic Auth](http://en.wikipedia.org/wiki/Ba
 - 服务器还接受八进制格式（以 0 开头）和十六进制格式（以 0x 开头）的数字。如果数字以字符串格式发送，则假定为十进制格式。
 - 不支持带指数的数字。
 
-## HTTP Methods
+## HTTP 方法 {#http-methods}
 
 下表汇总了支持的 HTTP 方法
 

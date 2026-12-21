@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-20T15:53:59.930Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## 摘要 {#summary}
@@ -191,7 +191,7 @@ LLDP 功率请求被拒绝的可能原因：
 | **class-limit** | LLDP 所需的功率超过该等级可提供的上限。 |
 | **cmd-failed** | RouterOS 无法向控制器发起请求。 |
 
-### GUI/CLI warnings
+### GUI/CLI 警告 {#guicli-warnings}
 
 重要的 PoE 相关问题会以警告形式显示：在 WinBox / WebFig 的接口列表（位于 Interfaces 下）中，在 CLI 的接口打印输出中作为标志注释，在[监视](/docs/hardware/poe-out#monitoring)中作为端口状态，以及在[日志](/docs/hardware/poe-out#logging-and-notifications)中。
 
@@ -270,7 +270,7 @@ LLDP 功率请求被拒绝的可能原因：
 
 从 RouterOS 7.15 开始，旧的 **poe-lldp-enabled** 端口属性已被移除。PSE 与 PD 之间的 LLDP 功率协商通过 [Neighbor Discovery](/docs/cli-reference/ip/neighbor/discovery-settings) 的 `lldp-poe-power` 属性进行配置。
 
-#### Power-cycle settings
+#### 电源循环设置 {#power-cycle-settings}
 
 RouterOS 支持使用 Ping 监控 PD，并在主机无响应时对 PoE 输出端口执行断电重启。可在 `/interface/ethernet/poe` 菜单下启用 power-cycle-ping 功能。
 
@@ -294,7 +294,7 @@ RouterOS 支持使用 Ping 监控 PD，并在主机无响应时对 PoE 输出端
 | Purple | **Powered-on**, PD is powered with all 4 pairs (802.3bt) |
 | Blinking (any color) | **Short-circuit** or **overload** |
 
-#### Model-specific LED behavior
+#### 特定型号的 LED 行为 {#model-specific-led-behavior}
 
 - [CRS112-8P-4S-IN](https://mikrotik.com/product/crs112_8p_4s_in)、[netPower 16P](https://mikrotik.com/product/netpower_16p) - 所有 PoE LED 闪烁：其中一个端口插入了电压不正确的 PSU。
 
@@ -327,7 +327,7 @@ PSE 具有以下安全特性：
 - **过载保护** - PoE 输出端口供电期间，会持续检查是否过载。如果检测到过载，该端口的 PoE 输出会关闭，以避免损坏 PD 或 PSE，几秒后再次开启供电，以检查情况是否已改变。
 - **短路检测** - 在 PoE 输出端口施加供电期间，PSE 会持续检查是否短路。如果检测到短路，该端口会关闭供电，以避免对 PD 和 PSE 造成进一步损坏，并持续检查该端口，直到环境恢复正常。
 
-#### Model-specific features
+#### 型号特定功能 {#model-specific-features}
 
 部分 PSE 具有独立的 8 端口分区。在此类设备上，PoE out 独立于 RouterOS 工作：可以重启或升级 RouterOS，而受电设备不会断电。例外情况是 PoE 控制器固件升级，在此期间供电会中断——此类升级始终会在 RouterOS 变更日志中说明。
 
@@ -359,7 +359,7 @@ PoE 的相关选项属于 [Global Settings](/docs/hardware/poe-out#global-settin
 
 ### PoE out
 
-#### Powering non-standard PDs (forced-on)
+#### 为非标准 PD 供电（forced-on） {#powering-non-standard-pds-forced-on}
 
 对于未提供所需电阻（3kΩ 至 26.5kΩ）的 PD，在 `auto-on` 模式下不会供电。请改用 `forced-on` 为其供电：
 
@@ -384,7 +384,7 @@ PoE 输出优先级决定在达到 PoE 输出总限制时哪些端口先断电�
 
 当多个端口具有相同优先级时，端口号最小的端口优先：如果所有端口优先级相同，则先禁用 ether5，再禁用 ether4，最后禁用 ether3。
 
-#### Scheduled power-cycle
+#### 定时断电重启 {#scheduled-power-cycle}
 
 通过 [power-cycle-interval](/docs/hardware/poe-out#power-cycle-settings) 定期对 PoE out 端口执行断电重启，例如每天重启一次所连接的设备：
 
@@ -392,7 +392,7 @@ PoE 输出优先级决定在达到 PoE 输出总限制时哪些端口先断电�
 /interface/ethernet/poe set ether5 power-cycle-interval=1d
 ```
 
-#### Power-cycle watchdog (power-cycle-ping)
+#### 电源循环 Watchdog（power-cycle-ping） {#power-cycle-watchdog-power-cycle-ping}
 
 监控所连接的 PD，并在主机无响应时对该端口执行断电重启：
 

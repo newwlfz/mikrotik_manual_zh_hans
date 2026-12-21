@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T12:40:13.013Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 WireGuard 是一种简单、快速且现代的 VPN，采用先进的密码学技术。与 IPsec 相比，它力求更快、更简单、更精简，并且性能显著高于 OpenVPN。WireGuard 是一种通用 VPN，既面向嵌入式接口，也面向超级计算机，适用于多种不同场景。它最初面向 Linux 内核发布，现已跨平台（Windows、macOS、BSD、iOS、Android），并可广泛部署。
@@ -209,9 +209,9 @@ add chain=forward action=accept \
     place-before=([find chain=forward]->0)
 ```
 
-## RoadWarrior WireGuard tunnel
+## RoadWarrior WireGuard 隧道 {#roadwarrior-wireguard-tunnel}
 
-### RouterOS configuration
+### RouterOS 配置 {#routeros-configuration}
 
 添加新的 WireGuard 接口，并为其分配 IP 地址。
 
@@ -340,7 +340,7 @@ WireGuard 的运行分为两个不同的层次：
 > 如果希望 WireGuard 通过 `eth1` 收发加密数据包，请为 WireGuard 配置 `vrf=foo`。  
 > WireGuard 接口（`wg0`）本身所处的 VRF 不同于内部 UDP 套接字所用 `vrf` 参数指定的 VRF，这是正常现象。
 
-## Multi-WAN setup
+## 多 WAN 设置 {#multi-wan-setup}
 
 对 WireGuard 而言，并不存在固有的服务器-客户端关系。两端都可以作为 endpoint；只要各自的配置中定义了 endpoint，两端就会相互发送 UDP 握手消息。可在 peer 设置中启用“responder”选项来模拟服务器-客户端行为：此时“服务器” peer 仅回复来自“客户端” peer 的握手消息，自身不会主动发送握手消息。  
 由于这种隧道建立行为，来自 WireGuard 隧道不同 endpoint 的握手消息会被视为两个独立连接。  
@@ -398,7 +398,7 @@ add chain=srcnat action=masquerade \
 
 该规则集确保 WireGuard 隧道在接收到传入握手包的接口上建立。
 
-## 2FA setup
+## 2FA 设置 {#2fa-setup}
 
 在 RouterOS v7 中，[HotSpot](/docs/authentication-authorization-accounting/hotspot-captive-portal) 服务可以绑定到 WireGuard 接口。这样，管理员便可将 WireGuard 的高性能加密与 HotSpot 的强制门户功能结合使用，并通过本地数据库、User Manager 或 RADIUS 支持额外的用户级认证。OTP 功能进一步增强了安全性。
 

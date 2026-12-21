@@ -7,14 +7,14 @@ tags:
   - 'ppk'
 source: https://manual.mikrotik.com/docs/7.24/virtual-private-networks/ipsec/qkd-integration-in-routeros-ipsec-ppk
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-14T02:59:31.160Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "RouterOS IPsec（PPK）中的 QKD 集成"
 ---
 
-### 1. Introduction
+### 1. 简介 {#1-introduction}
 
 本手册介绍 RouterOS IPsec 中的后量子预共享密钥（Post-Quantum Pre-shared Key，RFC9867）功能，以及该功能与量子密钥分发（Quantum Key Distribution，QKD）的集成。
 
@@ -30,7 +30,7 @@ RouterOS 支持三种 PPK 来源：
 
 ### ![](/img/7ff77fcd732d67a5.webp)
 
-### 2. Concepts
+### 2. 概念 {#2-concepts}
 
 - **PPK（后量子预共享密钥）：** 在 IKE 协商期间共享的额外密钥，用于抵御量子攻击。
 - **QKD：** 基于量子的密钥分发，通过密钥管理实体（KME）提供新的对称密钥。
@@ -80,7 +80,7 @@ set [ find default=yes ] auth-algorithms=sha256 enc-algorithms=aes-256-gcm
 
 ### 5. 配置对象 {#5-configuration-objects}
 
-#### 5.1 Certificates
+#### 5.1 证书 {#51-certificates}
 
 QKD 需要：
 
@@ -159,7 +159,7 @@ RouterOS 服务器可充当 QKD 客户端：
 
 ```
 
-### 6. Behaviour
+### 6. 行为 {#6-behaviour}
 
 - 动态密钥：从 `/ip/ipsec/key/psk/` 或 QKD 服务器获取，使用一次后即删除。
 - 静态密钥：按对等体配置，可重复使用。
@@ -219,7 +219,7 @@ set address=10.2.3.4:8020 cache-size=1 certificate=sae-client key-size=32 \
 
 ```
 
-### 9. References
+### 9. 参考 {#9-references}
 
 - IETF 草案：IKEv2 Post-Quantum PPK：[https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/](https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-qr-alt/)
 - [https://datatracker.ietf.org/doc/html/rfc9867](https://datatracker.ietf.org/doc/html/rfc9867)

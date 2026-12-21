@@ -3,6 +3,10 @@ title: "wsAP ac lite"
 slug: /wsap-ac-lite
 source: https://manual.mikrotik.com/hardware/wsap-ac-lite
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/wsap-ac-lite-3f9a145be3a31603c0b3f520a35e5d55.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -74,7 +78,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。有关概览�
 
 ### 复位按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -88,7 +92,7 @@ reset 按钮有三种功能：
 
 mode 按钮的操作可以通过 RouterOS 软件进行配置，以执行任意用户提供的 RouterOS 脚本。也可以禁用该按钮。默认情况下，该按钮将运行一个脚本，用于关闭所有 LED 灯。在连接所有设备之后、将设备安装到墙上之前，这一功能很有用。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 设备上有八个 LED 灯，可以在 RouterOS 软件中进行控制，也可以将其全部禁用。
 

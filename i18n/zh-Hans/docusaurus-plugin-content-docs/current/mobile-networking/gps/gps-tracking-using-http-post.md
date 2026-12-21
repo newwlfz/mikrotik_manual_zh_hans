@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T09:16:11.342Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "使用 HTTP POST 进行 GPS 跟踪"
 ---
 
@@ -31,7 +31,7 @@ sidebar_label: "使用 HTTP POST 进行 GPS 跟踪"
 - RouterOS。
 - 在 RouterOS 中将 GPS 格式设置为 **dd**。
 
-## RouterOS script
+## RouterOS 脚本 {#routeros-script}
 
 可在 Scheduler 工具中以 1s 的间隔运行此脚本，使坐标每 1 秒发送一次。
 

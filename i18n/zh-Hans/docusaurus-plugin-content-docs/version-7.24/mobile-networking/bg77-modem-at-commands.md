@@ -2,9 +2,9 @@
 title: "BG77 调制解调器 AT 指令"
 source: https://manual.mikrotik.com/docs/7.24/mobile-networking/bg77-modem-at-commands
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T20:07:27.085Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "BG77 调制解调器 AT 指令"
 ---
@@ -23,7 +23,7 @@ sidebar_label: "BG77 调制解调器 AT 指令"
 
 ## 启动 AT 命令 {#initiating-at-commands}
 
-### Option A
+### 选项 A {#option-a}
 
 要发送命令，必须使用 CLI。
 
@@ -50,7 +50,7 @@ OK
 
 在上面的示例中，使用了 AT 命令“at+cpin?”，并收到应答“+CPIN: READY”。
 
-### Option B
+### 选项 B {#option-b}
 
 发送 AT 命令的第二种方式是通过 ppp-client 接口：
 

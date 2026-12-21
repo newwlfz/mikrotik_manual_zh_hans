@@ -3,6 +3,10 @@ title: "hAP ac3 LTE6 kit"
 slug: /hap-ac3-lte6-kit
 source: https://manual.mikrotik.com/hardware/hap-ac3-lte6-kit
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![hAP ac3 LTE6 kit](/img/83624341ad069f13.webp)
@@ -109,7 +113,7 @@ hAP ac3 LTE6 kit 是一款简单的家用无线接入点。开箱即可使用，
 
 **前置蓝色 LED 按钮**可用于启用 WPS 模式。
 
-## Status LEDs
+## 状态 LED {#status-leds}
 
 前置 LED 灯条显示蜂窝调制解调器的接收信号强度。
 

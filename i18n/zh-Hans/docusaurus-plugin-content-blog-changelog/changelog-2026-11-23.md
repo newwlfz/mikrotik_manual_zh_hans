@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 11 月 23 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 11 月 23 日文档变更摘要。
@@ -56,6 +60,6 @@ sidebar_label: "文档更新 - 2026 年 11 月 23 日"
 
 -   **硬件快速指南**：已发布 CRS106-1C-5S、CRS112-8P-4S-IN、CRS305-1G-4S+OUT 和 CRS310-1G-5S-4S+IN 快速指南，以及 Chateau 5G、Chateau 5G ax、Chateau 5G R16、Chateau LTE6-US、Chateau LTE6 ax 和 Chateau LTE18 ax 指南，每份均提供 PDF。LTE 型号新增了移动连接的检查步骤。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **证书、绑定、QoS、MACsec、LoRa**：重新生成的页面会采用当前参数集。

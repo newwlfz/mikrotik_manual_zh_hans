@@ -7,9 +7,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/network-management/dhcp/dhcpv6-client
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "DHCPv6 客户端"
-translated_at: "2026-12-17T07:43:09.459Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -150,7 +150,7 @@ my-ipv6  2001:db8:0:1::/64  Address  to-clients
 
 DHCPv6 客户端的所有属性、状态值和命令（包括脚本接收的变量）均在 [`/ipv6/dhcp-client`](/docs/cli-reference/ipv6/dhcp-client) CLI 参考中说明。以下行为需要进一步说明。
 
-### Server-initiated renewal
+### 服务器发起的续订 {#server-initiated-renewal}
 
 使用 `allow-reconfigure=yes` 时，客户端接受来自 DHCPv6 Server 的 Reconfigure 消息，并在收到消息后立即续约。配置了 `use-reconfigure=yes` 的 RouterOS DHCPv6 Server 会在其设置（例如租约时间）发生变化时自行发送此类消息，因此客户端无需等待续约时间即可获取变更。
 

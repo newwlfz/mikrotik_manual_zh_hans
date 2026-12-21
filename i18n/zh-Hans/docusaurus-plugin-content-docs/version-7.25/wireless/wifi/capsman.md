@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 :::info
@@ -308,7 +308,7 @@ Menu: `/interface/wifi/capsman`
 | **upgrade-policy** *(none \| require-same-version \| suggest-same-upgrade; Default: **none**)* | 升级策略选项 <br/><ul><li>none：不执行升级</li><li>require-same-version：CAPsMAN 建议升级 CAP 的 RouterOS 版本；如果升级失败，则不会配置该 CAP。（仍可手动配置）</li><li>suggest-same-version：CAPsMAN 建议升级 CAP 的 RouterOS 版本；如果升级失败，仍会进行配置</li></ul> |
 | **interfaces** *(all \| interface name \| none; Default: **all**)* | CAPsMAN 用于监听二层 CAP 连接的接口 |
 
-### CAPsMAN Provisioning
+### CAPsMAN 配置 {#capsman-provisioning}
 
 匹配无线射频的配置规则在 `/interface/wifi/provisioning/` 菜单中设置：
 
@@ -329,7 +329,7 @@ Menu: `/interface/wifi/capsman`
 | **slave-configurations** (*string*) | 如果 **action** 指定创建接口，则会为此列表中的每个配置方案创建一个新的从接口。 |
 | **disabled** (*yes* *\| no*) | 指定是否禁用预配规则。 |
 
-### CAP configuration
+### CAP 配置 {#cap-configuration}
 
 Menu: `/interface/wifi/cap`
 
@@ -349,7 +349,7 @@ Menu: `/interface/wifi/cap`
 | **slaves-datapath** *(datapath 配置文件)* | 应用于从接口的 datapath 配置文件。主要用于指定一个网桥，从接口会在 CAP 上自动添加到该网桥。使用本地转发（*traffic-processing=on-cap*）时必须设置，因为在该模式下所有路由和转发决策都由 CAP 本身做出，CAPsMAN 不会将这些接口包含在其自身的网桥中，因此必须在此处或在 CAP 上手动设置 datapath。 |
 | **mld-datapath** *(datapath 配置文件)* | 应用于由 CAPsMAN 创建的 MLD 接口的 datapath 配置文件。决定 MLD 接口上流量的转发方式，包括该接口添加到哪个网桥，以及转发是在 CAP 上本地处理还是由 CAPsMAN 集中处理。仅在 MLD 使用时生效。 |
 
-### Remote CAP
+### 远程 CAP {#remote-cap}
 
 运行 `/interface/wifi/capsman/remote-cap/print detail` 命令可以查看远程 CAP 的信息。
 

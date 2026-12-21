@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T06:46:58.961Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## 摘要 {#summary}
@@ -53,7 +53,7 @@ RB Groove 使用五个 LED 指示无线信号强度，并使用一个 LED 监控
 | **leds** (*list of leds*; Default: ) | 用于状态报告的 LED 名称列表。例如，无线信号强度需要多个 LED。 |
 | **type** (*align-down \| align-left \| align-right \| align-up \| ap-cap \| fan-fault \| flash-access \| interface-activity \| interface-receive \| interface-speed \| interface-speed-1G \| interface-speed-25G \| interface-speed-100G \| interface-status \| interface-transmit \| modem-signal \| modem-technology \| off \| on \| poe-fault \| poe-out \| wireless-signal-strength \| wireless-status*; Default: ) | 状态类型：<ul><li>align-down - 当 w60g 设备需要向下对准以获得最佳信号质量时点亮 LED</li><li>align-left - 当 w60g 设备需要向左对准时点亮 LED</li><li>align-right - 当 w60g 设备需要向右对准时点亮 LED</li><li>align-up - 当 w60g 设备需要向上对准时点亮 LED</li><li>ap-cap - CAP 通过 CAPsMAN 初始化时闪烁，连接后常亮</li><li>fan-fault - 设备任一受控风扇停止工作时点亮 LED</li><li>flash-access - 访问闪存时 LED 闪烁</li><li>interface-activity - 接口（流量）活动时 LED 闪烁</li><li>interface-receive - 接口接收流量时 LED 闪烁</li><li>interface-speed - 接口以 10Gbit 速率工作时点亮 LED</li><li>interface-speed-1G - 接口以 1Gbit 速率工作时点亮 LED</li><li>interface-speed-25G - 接口以 25Gbit 速率工作时点亮 LED</li><li>interface-speed-100G - 接口以 100Gbit 速率工作时点亮 LED</li><li>interface-status - 接口状态变化时点亮 LED</li><li>interface-transmit - 接口发送流量时 LED 闪烁</li><li>modem-signal - 3G 调制解调器（USB 或 miniPCIe）有信号时 LED 闪烁</li><li>modem-technology - 按调制解调器技术代次依次点亮 LED：GSM；3G；LTE；仅当 LTE 激活时才点亮单个 LED。</li><li>off - 关闭 LED</li><li>on - 打开 LED</li><li>poe-fault - 当 PoE 输出功率预算接近支持的最大限制时点亮 LED</li><li>poe-out - 当接口 PoE 输出开启时点亮 LED</li><li>wireless-signal-strength - 点亮显示无线信号的 LED（需要多个 LED）</li><li>wireless-status - 无线状态变化时点亮 LED。</li></ul> |
 
-## LED Settings
+## LED 设置 {#led-settings}
 
 全局设置存储在 LED 设置菜单中。
 

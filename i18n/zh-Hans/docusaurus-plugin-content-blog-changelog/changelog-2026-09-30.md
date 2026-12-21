@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 9 月 30 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 9 月 30 日的文档变更摘要。
@@ -49,7 +53,7 @@ sidebar_label: "文档更新 - 2026 年 9 月 30 日"
     -   已更正：无论其 MAC server 设置如何，MAC 扫描都会列出发送邻居发现的设备，并且关闭 MAC ping 不会影响 ARP ping。
 -   **[Quick Set](/docs/management-tools/quick-set)**：使用带标注的 WinBox 截图进行说明：Home AP Dual 模式的主要区域、网络名称和 Wi-Fi 密码、互联网连接类型以及本地网络设置。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[/tool/ping](/docs/cli-reference/tool/ping)**：现在每行都有其取值范围和默认值，并已通过数据包捕获核实：`size` 表示整个 IP 数据包（IPv4 为 28..65535，IPv6 为 48..65535）、`ttl`（IPv4 为 255，IPv6 的跳数限制为 64）、`interval`、`dscp`、源地址选择、`interface` 以及状态值。
 -   **[/tool/traceroute](/docs/cli-reference/tool/traceroute)**：已描述所有行：探测类型和大小、`max-hops`（30）、`timeout`（1 秒）、`port`（UDP 探测为 33434）、`use-dns`、`vrf`，以及跃点可报告的状态值。

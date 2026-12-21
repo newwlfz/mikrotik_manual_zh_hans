@@ -7,9 +7,9 @@ tags:
   - 'usb'
 source: https://manual.mikrotik.com/docs/7.25/hardware/peripherals
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "外设"
 ---
@@ -199,7 +199,7 @@ RouterOS v7 支持以下蜂窝调制解调器：
 
 </WideTable>
 
-## SFP+ modules {#sfp-modules-1}
+## SFP+ 模块 {#sfp-modules-1}
 
 <WideTable>
 

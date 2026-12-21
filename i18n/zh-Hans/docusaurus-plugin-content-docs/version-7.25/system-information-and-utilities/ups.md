@@ -8,7 +8,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T09:14:55.594Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 ### 摘要 {#summary}
@@ -56,7 +56,7 @@ your choice:
 | **offline-time**（*time*；默认值：**0s**） | 使用电池供电时的工作时长。路由器等待该时长后进入休眠模式，直到 UPS 报告市电恢复 <ul><li>0s - 路由器将根据 min-runtime 设置进入休眠模式。在这种情况下，路由器将等待，直到 UPS 报告电池电量低于 10%</li></ul> |
 | **port**（*string*；默认值：） | 路由器的通信端口。 |
 
-### Read-only properties
+### 只读属性 {#read-only-properties}
 
 | 属性 | 描述 |
 | :-- | :-- |

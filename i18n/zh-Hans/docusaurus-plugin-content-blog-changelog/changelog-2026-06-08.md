@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 6 月 8 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 6 月 8 日文档变更摘要。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[IPv6 地址](/docs/cli-reference/ipv6/address)**：改进 `from-pool-policy` 选项描述，采用更清晰的格式和更好的示例。重写 `auto-link-local` 描述，更清楚地说明手动添加链路本地地址会覆盖自动生成的地址。
 -   **[IPv6 Mangle](/docs/cli-reference/ipv6/firewall/mangle)**：将 `action` 参数冗长的行内描述重新格式化为针对每个 action 值的规范项目符号列表。改进 `dnpt` 和 `snpt` 的描述，分别明确为“目标 IPv6 网络前缀转换”和“源 IPv6 网络前缀转换”。

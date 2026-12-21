@@ -14,7 +14,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:45:14.631Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "WinBox v3（旧版）"
 ---
 
@@ -32,7 +32,7 @@ WinBox 是一款小型实用工具，通过快速、简洁的图形界面管理 
 - RoMON 模式下的 WinBox 要求 agent 为最新版本，才能连接到运行最新版本的路由器。
 - WinBox 使用 AES128-CBC-SHA 作为加密算法（需要 WinBox v3.14 及更高版本）。
 
-## Starting WinBox
+## 启动 WinBox {#starting-winbox}
 
 WinBox loader 可从 [MikroTik 下载页面](https://www.mikrotik.com/download) 下载。下载 WinBox.exe 后，双击该文件，即会弹出 WinBox loader 窗口。WinBox loader 有两种模式：simple（默认启用）和 advanced。
 
@@ -141,7 +141,7 @@ winbox.exe --romon 10.5.101.1 D4:CA:6D:E1:B5:7D admin "" "<own>"
 
 使用 RoMON Agent 通过 10.5.101.1 连接到路由器 D4:CA:6D:E1:B5:7D，用户为 “admin”，不使用密码，并应用 `session|workspace` `<own>`。
 
-### IPv6 connectivity
+### IPv6 连接 {#ipv6-connectivity}
 
 WinBox 支持 IPv6 连接。要连接到路由器的 IPv6 地址，必须将该地址放在方括号中，与在 Web 浏览器中连接 IPv6 服务器时相同。示例：
 

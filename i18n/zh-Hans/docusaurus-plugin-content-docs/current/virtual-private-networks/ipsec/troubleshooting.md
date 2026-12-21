@@ -8,7 +8,7 @@ tags:
   - 'troubleshooting'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/troubleshooting
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -116,7 +116,7 @@ FastTrack 或 FastPath 会在数据包加密之前对其进行处理，因此它
 
 参见[IPsec 的防火墙和路由](/docs/virtual-private-networks/ipsec/firewall-and-routing)。
 
-## XFRM interfaces
+## XFRM 接口 {#xfrm-interfaces}
 
 ### XFRM 接口无法启动 {#the-xfrm-interface-does-not-come-up}
 

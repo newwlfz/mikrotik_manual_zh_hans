@@ -8,11 +8,15 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 8 月 19 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 8 月 19 日文档变更摘要。
 
-## Authentication & AAA
+## 身份验证和 AAA {#authentication--aaa}
 
 -   **[用户](/docs/authentication-authorization-accounting/user)**：修复了 SSH 密钥属性表中损坏的 Markdown，该问题会渲染出字面星号而非斜体。
 

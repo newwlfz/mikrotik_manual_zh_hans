@@ -11,7 +11,7 @@ sidebar_label: "CAPsMAN 与 VLAN"
 translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 ## 摘要 {#summary}
@@ -26,7 +26,7 @@ translation_source: "llm"
 
 在本地转发模式下，CAPsMAN 路由器会将配置分发到由该 CAPsMAN 路由器配置的所有 CAP。在本地转发模式下，流量无需发送到 CAPsMAN 路由器；转发流量时，也可以将其发送到另一台路由器，而不经过 CAPsMAN 路由器。该模式允许在流量从无线客户端发送到网络之前，为其标记特定的 VLAN ID，从而可以使用交换机将特定 VLAN ID 限制到特定端口。在本地转发模式下，流量不会使用特殊的 CAPsMAN 报头进行封装，该报头只能由 CAPsMAN 路由器移除。
 
-### CAPsMAN Router
+### CAPsMAN 路由器 {#capsman-router}
 
 - 为每个 VLAN 创建相应的 CAP 配置：
 
@@ -145,7 +145,7 @@ Flags: X - disabled, I - inactive, D - dynamic, H - hw-offload
 
 在 CAPsMAN 转发模式下，来自 CAP 的所有流量都会用特殊的 CAPsMAN 头部进行封装，而该头部只能由 CAPsMAN 路由器移除。这意味着交换机无法区分由 CAP 设置的 VLAN ID，因为 VLAN 标签同样会被封装。该模式限制了在二层网络中分流流量的可能，但允许你通过三层网络转发来自各个 CAP 的流量，交由远端的 CAPsMAN 路由器处理。当你需要控制多个位于远程位置的 CAP，又想使用集中式网关时，该模式很有用。
 
-### CAPsMAN router
+### CAPsMAN 路由器 {#capsman-router-1}
 
 - 配置 Bridge VLAN filtering，将接口限制到相应的 VLAN：
 

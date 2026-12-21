@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 11 月 30 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 11 月 30 日文档变更摘要
@@ -27,7 +31,7 @@ sidebar_label: "文档更新 - 2026 年 11 月 30 日"
 
 -   **[CMR](/docs/management-tools/cmr)**：新增 TLS 和配对凭据、吊销设备以及 `forget`。TLS 从第一个数据包起便携带凭据，且配对在更改密码、禁用配对用户和删除配对用户后仍然有效。`/cmr/device/remove` 会清除已下发的配置，包括 Wi-Fi 网络和密码短语：对已连接设备立即生效，对离线设备在重新连接时生效，且跨重启保持。`forget` 会保留服务器端的批准。新增了关于设备被盗的段落。网络拓扑会显示 Wi-Fi 链路。未使用 `vlan-id` 时，动态 Wi-Fi 接口必须位于发现列表中，且 `include=LAN,dynamic` 在重新下发配置后仍然有效，即使留下了过期的 WiFi 7 MLD 条目。使用 `vlan-id` 时，网桥上的 VLAN 接口需加入发现列表。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **CLI reference**：根据当前开发分支重新生成，其中显示 `switch-marvell` 而非 `prestera-cpss`，移除了未发布的 syscaps，并将交换机类型呈现为普通枚举。移除 `reset-tr069-config` 后，`tr069-client` 页面已移至扁平布局。
 

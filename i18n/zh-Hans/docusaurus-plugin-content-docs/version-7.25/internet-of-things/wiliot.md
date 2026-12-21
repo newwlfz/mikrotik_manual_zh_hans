@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T06:44:48.351Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 **[Wiliot](https://www.wiliot.com/company)** 是一家**物联网**公司，以其 [IoT Pixels](https://www.wiliot.com/product/iot-pixels)（标签）等解决方案而闻名。Pixel 的一大优势在于，它是一枚无需电池、标签大小（紧凑）的蓝牙“标签”（通过蓝牙信标广播遥测数据）。
@@ -113,7 +113,7 @@ Wiliot `bridge` 模式负责通过该频率提供能量，并保持 IoT Pixels �
 - 转到“Assets”选项卡 → [https://platform.wiliot.com/assets](https://platform.wiliot.com/assets)。创建新资产（“Add New”）。将资产选择/关联到先前创建的“Category”，输入“Asset ID”（或生成随机 ID），然后从列表中选择 pixel 的 ID。
 - 单击已创建的“asset”条目（在标签通电且网关就绪后），即可查看标签的读数（温度等）。
 
-## RouterOS settings
+## RouterOS 设置 {#routeros-settings}
 
 **Sub-menu:** `/iot/wiliot`
 
@@ -204,7 +204,7 @@ Columns: TIME, ADDRESS, RSSI, PAYLOAD
  4  2026-01-07  E9:B7:32:XX:XX:XX  -33dBm  1E 16 C6 FC 03 00 3C FC AC 9A 1B 9A BD 2C DE B7 02 FF 7C 03 C7 28 BD AB 20 1B 91 89 B9 ED 88
 ```
 
-### MQTT traffic
+### MQTT 流量 {#mqtt-traffic}
 
 显示 MQTT 流量：
 

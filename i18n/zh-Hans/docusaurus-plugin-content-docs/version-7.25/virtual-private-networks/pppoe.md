@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T10:10:18.654Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本节介绍 PPPoE 示例。可使用这些示例在 PPP 上配置 IPv6 前缀委派，并在一条或多条链路上配置 MLPPP。
@@ -26,7 +26,7 @@ PPPoE 能够通过简单的桥接接入设备，将主机网络连接到远程�
 - MikroTik RouterOS PPPoE 客户端连接任意 PPPoE 服务器。
 - MikroTik RouterOS 服务器（接入集中器）连接多个 PPPoE 客户端（客户端几乎适用于所有操作系统和大多数路由器）。
 
-## PPPoE Operation
+## PPPoE 工作过程 {#pppoe-operation}
 
 PPPoE 有两个不同的阶段（phase）：
 
@@ -90,7 +90,7 @@ PPPoE 服务器（接入集中器）支持为每个接口配置多个服务器�
 
 ## 快速示例 {#quick-example}
 
-### PPPoE Client
+### PPPoE 客户端 {#pppoe-client}
 
 要将 MikroTik RouterOS 配置为 PPPoE 客户端，请添加一个 PPPoE-client，并设置以下参数：
 

@@ -3,6 +3,10 @@ title: "KNOT Embedded LTE4 Global EG25-G&KNe"
 slug: /knot-embedded-lte4-global-eg25-g-and-kne
 source: https://manual.mikrotik.com/hardware/knot-embedded-lte4-global-eg25-g-and-kne
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/knot-embedded-lte4-global-eg25-g-and-kne-90ab457bdf749d4c1d6d36f3e9c20b44.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -114,7 +118,7 @@ KNOT Embedded LTE4 现已推出 Global (EG25-G) 版本，扩展了 LTE 频段支
 
 子菜单：/interface lteFor 频段选择、漫游或高级选项，请参阅 LTE 指南。
 
-## GNSS configuration
+## GNSS 配置 {#gnss-configuration}
 
 更多详情请参阅此处的指南。
 
@@ -127,13 +131,13 @@ KNOT Embedded LTE4 现已推出 Global (EG25-G) 版本，扩展了 LTE 频段支
 - 或继续按住按钮 5 秒，直到 LED 熄灭，然后松开，使 RouterBOARD 查找 Netinstall 服务器（共 15 秒）。
 无论使用上述哪种方式，如果在设备通电之前按下该按钮，系统将加载备份 RouterBOOT 引导程序。适用于 RouterBOOT 调试和恢复。
 
-## GPIO pinout
+## GPIO 引脚定义 {#gpio-pinout}
 
 GPIO 引脚位于外壳下方的板卡上，如图所示：
 
 ![KNOT Embedded LTE4 GPIO header on the board with pins 2, 4 and 6 marked, enlarged in a circle](/img/a157bbe312aa3131.webp)
 
-### ADC input/analog input (pin2)
+### ADC 输入/模拟输入（pin2） {#adc-inputanalog-input-pin2}
 
 ![Wiring diagram of the analog input on pin2 connected to an accumulator battery](/img/a1a7751cf9c9c102.webp)
 

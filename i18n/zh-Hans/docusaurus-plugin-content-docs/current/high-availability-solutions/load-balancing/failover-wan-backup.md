@@ -7,7 +7,7 @@ tags:
   - 'failover'
 source: https://manual.mikrotik.com/docs/high-availability-solutions/load-balancing/failover-wan-backup
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T07:16:23.503Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -23,7 +23,7 @@ sidebar_label: "故障转移（WAN 备份）"
 
 在示例中，第一个运营商（ISP1）位于 `ether1`，网关为 10.111.0.1；第二个运营商（ISP2）位于 `ether2`，网关为 10.112.0.1。ISP1 是主链路。
 
-## Prepare NAT
+## 准备 NAT {#prepare-nat}
 
 LAN 中的设备必须能通过两条链路访问互联网，因此每个 WAN 接口都需要一条 masquerade 规则：
 

@@ -3,6 +3,10 @@ title: "CME22-2n-BG77"
 slug: /cme22-2n-bg77
 source: https://manual.mikrotik.com/hardware/cme22-2n-bg77
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/cme22-2n-bg77-d526c6030e99db740f8481f8d47777e7.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -78,7 +82,7 @@ RouterOS 除本文档所述内容外还包含许多配置选项。建议从此�
 - 两个 10/100 以太网端口，支持自动纠正交叉线/直通线（Auto MDI/X）。连接其他网络设备时，直通线或交叉线均可使用。以太网端口可从 802.3af/at PoE 注入器接受 18-57 V DC 电源。
 - 一个 nano SIM 插槽。
 
-## GPS and CAT-M
+## GPS 和 CAT-M {#gps-and-cat-m}
 
 CME22-2n-BG77 支持 CAT-M 和 GNSS。两者不能同时使用。
 
@@ -119,7 +123,7 @@ Flags: X - disabled; R - running
 
 有关串行/PPP 连接的更多详情，请查看该链接。
 
-### GNSS configuration
+### GNSS 配置 {#gnss-configuration}
 
 更多信息可查看此处的指南。
 

@@ -10,7 +10,7 @@ sidebar_label: "区域与虚链路"
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 OSPF 的一个显著特点是能够将一个 AS 划分为多个路由区域，每个区域都有自己的一组邻居。设想一个包含 300 多台路由器且彼此之间存在多条链路的大型网络。每当链路发生抖动或网络中发生其他拓扑变化时，该变化都会被泛洪到网络中的所有 OSPF 设备。这会给网络带来沉重负载，甚至导致服务中断，因为对于如此规模的网络，[网络收敛](/docs/user-guides/routing-and-networking-protocols/routing-decision) 可能需要一些时间。
@@ -54,7 +54,7 @@ OSPF 可以具有 5 种区域类型，通过 [`type`](/docs/cli-reference/routin
 - [Totally stubby](#totally-stubby-area) - Stub 区域的一种变体。
 - [Not-so-stubby (NSSA)](#nssa) - Stub 区域的一种变体。
 
-## LSA Types
+## LSA 类型 {#lsa-types}
 
 在继续深入了解每种区域类型之前，请先熟悉 LSA 类型：
 

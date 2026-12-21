@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 9 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 10 月 9 日的文档变更摘要。
@@ -34,7 +38,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 9 日"
 
 -   **[PoE](/docs/hardware/poe-out)**：由 PoE-Out 页面改写为通用 PoE 指南，涵盖 PoE 输出（PSE）和 PoE 输入（PD）。新增 802.3af/at/bt 功率等级表、如何从设备规格判断其支持哪种无源 PoE、PoE 输入配置与供电要求、双向示例、日志记录与警告，以及故障排查。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[`/tool/netwatch`](/docs/cli-reference/tool/netwatch)**、**[`/tool/profile`](/docs/cli-reference/tool/profile)**、**[`/tool/romon`](/docs/cli-reference/tool/romon)**、**[`/tool/traffic-monitor`](/docs/cli-reference/tool/traffic-monitor)**：参数说明已补全并修正：netwatch 探测默认值（包括简单探测的 60s `interval`）、VRF 和链路本地 `host` 语法，以及已修正的早期检测说明；Profiler 视图；RoMON 端口限制和密钥；traffic-monitor 触发单位。
 -   **[`/system/health`](/docs/cli-reference/system/health)**、**[`/system/ptp`](/docs/cli-reference/system/ptp)**、**[`/system/resource`](/docs/cli-reference/system/resource)**、**[`/ip/traffic-flow`](/docs/cli-reference/ip/traffic-flow)**、**[`/interface`](/docs/cli-reference/interface)**、**[`/interface/monitor-traffic`](/docs/cli-reference/interface/monitor-traffic)**：已改版页面的说明：健康读数与风扇设置、PTP 配置文件预设与端口、资源计数器与 IRQ/RPS、Traffic Flow 和 IPFIX 字段，以及接口计数器与速率行。

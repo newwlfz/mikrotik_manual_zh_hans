@@ -9,10 +9,11 @@ tags:
   - 'radius'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/hotspot-captive-portal/hotspot-customisation
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "Hotspot 自定义"
+translation_source: "llm"
 ---
 
 [HotSpot](../hotspot-captive-portal.md) 向用户显示的页面是路由器上的 HTML 文件。你可以编辑这些页面，也可以为每个 HotSpot 服务器配置文件分别指定一套页面。页面中包含变量，例如 `$(username)`；路由器在提供页面时，会将变量替换为对应的值。
@@ -339,7 +340,7 @@ English
 <input name="password" type="hidden" value="hspass" />
 ```
 
-### One-click login
+### 一键登录 {#one-click-login}
 
 当用户名和密码都固定时，登录页面只需一个按钮：
 

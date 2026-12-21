@@ -7,10 +7,10 @@ tags:
   - 'access-lists'
 source: https://manual.mikrotik.com/docs/7.25/wireless/wifi
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T13:14:22.564Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本节介绍 MikroTik **Wi-Fi 6 / 6E / 7 (802.11ax/be)** 设备，这些设备均通过共享的 **`/interface/wifi`** 菜单进行配置。设备需要哪个驱动包取决于其无线芯片组和标准。同一菜单也涵盖运行 **`wifi-qcom-ac`** 包的 **Wi-Fi 5 (802.11ac)** 设备。
@@ -44,7 +44,7 @@ translation_source: "tm"
 - [Interworking (802.11u / Hotspot 2.0) for WiFi6](/docs/wireless/wifi/interworking-for-wifi6)
 - [Centralized management with WiFi CAPsMAN](/docs/wireless/capsman)
 
-## WiFi Terminology
+## WiFi 术语 {#wifi-terminology}
 
 继续之前，先熟悉一下理解该菜单运行方式所需的重要术语。这些术语将在全文使用。
 
@@ -101,7 +101,7 @@ add datapath.bridge=bridge1 disabled=no mlo=yes mode=ap security.authentication-
 
 无线电参数（country、band、frequency、width、chains、power 等）使用 [Channel Properties](#channel-properties) 和 [Configuration Properties](#configuration-properties) 中所述的相同属性。
 
-### Basic password-protected AP
+### 受密码保护的基础 AP {#basic-password-protected-ap}
 
 在每台设备上都可以直接按接口进行配置；当 `/interface/wifi/network` 菜单不可用，或需要按接口进行覆盖设置时，这种方式仍完全受支持。
 
@@ -363,7 +363,7 @@ Spectral scan 仅受 wifi-qcom 驱动支持；wifi-qcom-ac 驱动不支持。
 
 ## WPS
 
-### WPS client
+### WPS 客户端 {#wps-client}
 
 wps-client 命令用于从启用了 WPS 的 AP 获取认证信息。
 
@@ -371,7 +371,7 @@ wps-client 命令用于从启用了 WPS 的 AP 获取认证信息。
 /interface/wifi/wps-client/wifi1
 ```
 
-### WPS server
+### WPS 服务器 {#wps-server}
 
 执行以下命令，可使 AP 在 2 分钟内接受客户端设备的 WPS 认证。
 
@@ -469,7 +469,7 @@ wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的�
 
 ## 属性参考 {#property-reference}
 
-### AAA properties
+### AAA 属性 {#aaa-properties}
 
 此类别中的属性用于配置接入点与 AAA（RADIUS）服务器的交互。
 
@@ -542,15 +542,15 @@ wifi-qcom-**ac** 软件包包含适用于 IPQ4018/4019 和 QCA9984 无线电的�
 
 与无线客户端设备之间的数据包转发相关的参数。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
-| **bridge** (*bridge interface*) | 要将接口作为网桥端口添加到的网桥接口。虚拟（“从属”）接口默认会添加到与其对应的主接口相同的网桥（如果存在）。主接口默认不会添加到任何网桥。 |
-| **bridge-cost** (*integer; default: **10***) | 作为网桥端口添加时使用的网桥端口开销。 |
-| **bridge-horizon** (*none* \| *integer; default: **none**)* | 作为网桥端口添加时使用的网桥 horizon 值。 |
-| **client-isolation** (*no* \| *yes; default: **no***) | 确定连接到此接口的客户端设备是否（默认）与其他设备隔离。可使用访问列表规则按客户端覆盖此策略，因此一个 AP 可以同时存在隔离和非隔离客户端。来自隔离客户端的流量不会转发给其他客户端，来自非隔离客户端的单播流量也不会转发给隔离客户端。 |
-| **interface-list** (*interface list; default: **no***) | 要将接口作为成员添加到的列表。 |
-| **traffic-processing** (*on-cap \| on-capsman \| on-capsman-secure*) | 🛈 <strong>Important:</strong> 此设置仅在 <strong>7.21beta2</strong> 及更高版本中可用。 <br/><ul><li><code>on-cap</code>：CAP 自身负责处理所有 WiFi 流量（与任何独立 AP 相同）；</li><li><code>on-capsman</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的伪隧道，由 CAPsMAN 负责 CAP 的流量处理；</li><li><code>on-capsman-secure</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的加密伪隧道，由 CAPsMAN 负责 CAP 的流量处理。</li></ul><br/> 🛈 <strong>Important:</strong> 使用 <code>traffic-processing=on-capsman</code> 设置时请注意，由于 CAP 的所有 WiFi 流量现在都由 CAPsMAN 处理（被推送到 CAPsMAN），这会增加 CAPsMAN 的资源消耗（CPU 和 RAM 占用）。 <br/><br/> |
-| **vlan-id** (none \| integer 1..4095; default: **none**) | 为连接到此接口的客户端设备分配的默认 VLAN ID（仅与处于 AP 模式的接口相关）。为客户端分配 VLAN ID 后，来自该客户端的流量会自动打上该 ID 标签，且只有带此 ID 标签的数据包才会转发给该客户端。 <br/><br/> ⚠️ <strong>Warning:</strong> 802.11ac 芯片组不支持此类 VLAN 标记，但可以在网桥设置中将其<a href="/docs/bridging-and-switching#vlan-example-trunk-and-access-ports">配置</a>为 VLAN 接入端口。 <br/> |
+| **bridge**（*bridge interface*） | 要将接口作为网桥端口添加到的网桥接口。虚拟（“从属”）接口默认会添加到与其对应的主接口相同的网桥（如果存在）。主接口默认不会添加到任何网桥。 |
+| **bridge-cost**（*integer; default: **10***） | 作为网桥端口添加时使用的网桥端口开销。 |
+| **bridge-horizon**（*none* \| *integer; default: **none***） | 作为网桥端口添加时使用的网桥 horizon 值。 |
+| **client-isolation**（*no* \| *yes; default: **no***） | 确定连接到此接口的客户端设备是否（默认）与其他设备隔离。可使用访问列表规则按客户端覆盖此策略，因此一个 AP 可以同时存在隔离和非隔离客户端。来自隔离客户端的流量不会转发给其他客户端，来自非隔离客户端的单播流量也不会转发给隔离客户端。 |
+| **interface-list**（*interface list; default: **no***） | 要将接口作为成员添加到的列表。 |
+| **traffic-processing**（*on-cap \| on-capsman \| on-capsman-secure*） | 🛈 <strong>重要：</strong>此设置仅在 <strong>7.21beta2</strong> 及更高版本中可用。 <br/><ul><li><code>on-cap</code>：CAP 自身负责处理所有 WiFi 流量（与任何独立 AP 相同）；</li><li><code>on-capsman</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的伪隧道，由 CAPsMAN 负责 CAP 的流量处理；</li><li><code>on-capsman-secure</code>：CAP 的 WiFi 流量会被转发到通往 CAPsMAN 的加密伪隧道，由 CAPsMAN 负责 CAP 的流量处理。</li></ul><br/> 🛈 <strong>重要：</strong>使用 <code>traffic-processing=on-capsman</code> 设置时请注意，由于 CAP 的所有 WiFi 流量现在都由 CAPsMAN 处理（被推送到 CAPsMAN），这会增加 CAPsMAN 的资源消耗（CPU 和 RAM 占用）。 <br/><br/> |
+| **vlan-id**（none \| integer 1..4095; default: **none**） | 为连接到此接口的客户端设备分配的默认 VLAN ID（仅与处于 AP 模式的接口相关）。为客户端分配 VLAN ID 后，来自该客户端的流量会自动打上该 ID 标签，且只有带此 ID 标签的数据包才会转发给该客户端。 <br/><br/> ⚠️ <strong>警告：</strong>802.11ac 芯片组不支持此类 VLAN 标记，但可以在网桥设置中将其<a href="/docs/bridging-and-switching#vlan-example-trunk-and-access-ports">配置</a>为 VLAN 接入端口。 <br/> |
 
 ### 安全属性 {#security-properties}
 
@@ -674,7 +674,7 @@ WPA3-PSK 认证类型不支持 multi-passphrase。
 | **master-interface** (*interface; default: **none***) | 每个无线射频上都可以同时运行多个接口配置。<br/> 其中只有一个配置决定射频的状态（是否启用、使用哪个频率等）。此“主”接口<em>绑定</em>到具有对应 <em>radio-mac.</em> 的射频。<br/> 要在射频上创建额外的（“虚拟”）接口配置，需要将它们<em>绑定</em>到对应的主接口。 |
 | **name** (*string*) | 接口的名称。默认为 *wifiN*，其中 *N* 是尚未用于命名接口的最小整数。 |
 
-### Read-only properties
+### 只读属性 {#read-only-properties}
 
 | 属性 | 说明 |
 | :-- | :-- |

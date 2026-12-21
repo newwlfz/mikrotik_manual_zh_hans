@@ -3,6 +3,10 @@ title: "hAP be lite"
 slug: /hap-be-lite
 source: https://manual.mikrotik.com/hardware/hap-be-lite
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/hap-be-lite-99f79a16fe62072a6970b13f547badec.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -17,7 +21,7 @@ hAP be lite 是一款通过 USB-C 供电的紧凑型 Wi-Fi 7 路由器和接入�
 
 双频射频运行 802.11be 并支持 MLO，可提供 BE3600 级别的吞吐量。三链路 5 GHz 射频在大多数现代客户端工作的频段上增加了无线容量，2.5 千兆以太网端口则适合高速上行链路、NAS 或工作站。供电来自 5 V USB-C 电源，设备功耗最高为 12 W。
 
-### RouterOS and CAPsMAN
+### RouterOS 和 CAPsMAN {#routeros-and-capsman}
 
 RouterOS 在该硬件上提供 VLAN、VPN、流量整形、防火墙规则和脚本功能，CAPsMAN 可通过一个接口管理多个 MikroTik 接入点。
 
@@ -61,7 +65,7 @@ RouterOS 在该硬件上提供 VLAN、VPN、流量整形、防火墙规则和脚
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。

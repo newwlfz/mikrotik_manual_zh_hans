@@ -10,7 +10,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 虚拟专用局域网服务（VPLS）接口可以看作与 [EoIP](/docs/virtual-private-networks/eoip) 接口一样的隧道接口，用于在客户站点之间实现透明以太网段转发。
@@ -28,7 +28,7 @@ MikroTik RouterOS 实现以下 VPLS 功能：
 - Cisco VPLS 基于 BGP 的自动发现（draft-ietf-l2vpn-signaling-08）。
 - 支持基于 BGP 的 VPLS 使用多个 import/export route-target 扩展团体（同时支持 RFC 4761 和 draft-ietf-l2vpn-signaling-08）。
 
-## VPLS Prerequisites
+## VPLS 前提条件 {#vpls-prerequisites}
 
 为使 VPLS 能够传输 MPLS 数据包，骨干网上应已运行一种标签分发协议；该协议可以是 LDP、RSVP-TE 或静态绑定。
 

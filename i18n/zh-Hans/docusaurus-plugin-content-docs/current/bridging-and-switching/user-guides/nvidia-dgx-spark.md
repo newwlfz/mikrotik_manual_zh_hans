@@ -9,10 +9,11 @@ tags:
   - 'mtu'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/user-guides/nvidia-dgx-spark
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 sidebar_label: "NVIDIA DGX Spark 集群"
+translation_source: "llm"
 ---
 
 NVIDIA DGX Spark 是一台配备 128 GB 内存的桌面 AI 计算机。将多台设备连接成集群，即可运行单台设备无法容纳的模型，或与团队共享本地 AI 助手。当多台设备分担工作时，即使模型能在一台设备上运行，回答速度也会更快。
@@ -437,7 +438,7 @@ IP 流量类别是整个 IP 头字节：DSCP 26 左移两位（104），再加�
 
 使用这些设置时，长提示词在 100 和 200 Gbit/s 下的读取速度相近。主要读取长提示词的服务器可以使用四倍大的提示词批次（`--max-num-batched-tokens 16384`）：这样在 200 Gbit/s 链路上读取这些提示词的速度比在 100 Gbit/s 链路上快 9% 至 16%，但在有多个用户时，会将其他用户的文本暂停 4 至 7 秒。
 
-### LLDP and DCBX
+### LLDP 和 DCBX {#lldp-and-dcbx}
 
 当 `lldp-dcbx=yes`（默认值）时，交换机通过 LLDP 向设备通告其 PFC、ETS 和 RoCEv2 应用优先级设置。请参照 CRS804 示例，手动设置设备的 QoS。
 

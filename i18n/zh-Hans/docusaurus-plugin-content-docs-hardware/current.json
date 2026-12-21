@@ -20,7 +20,7 @@
     "description": "The label for category 'Antennas' in sidebar 'hardware'"
   },
   "sidebar.hardware.category.data-over-powerlines": {
-    "message": "电力线数据传输",
+    "message": "电力线通信",
     "description": "The label for category 'Data over Powerlines' in sidebar 'hardware'"
   },
   "sidebar.hardware.category.ethernet-routers": {
@@ -36,7 +36,7 @@
     "description": "The label for category 'Interfaces' in sidebar 'hardware'"
   },
   "sidebar.hardware.category.iot-products": {
-    "message": "IoT 产品",
+    "message": "物联网产品",
     "description": "The label for category 'IoT products' in sidebar 'hardware'"
   },
   "sidebar.hardware.category.lte-products": {

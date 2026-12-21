@@ -7,7 +7,7 @@ tags:
   - 'flashfig'
 source: https://manual.mikrotik.com/docs/management-tools/flashfig
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:45:14.631Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -40,7 +40,7 @@ FlashFig 工具可从 MikroTik [下载](https://mikrotik.com/download) 页面下
 
 你可以在 MikroTik YouTube 频道上观看 FlashFig [视频教程](https://www.youtube.com/watch?v=gticPeOdN54)。
 
-## FlashFig example
+## FlashFig 示例 {#flashfig-example}
 
 以下是一个分步示例，演示如何使用 FlashFig 流程将选定的 MikroTik RouterOS 配置应用到“出厂全新”的 RouterBOARD 上。
 
@@ -109,7 +109,7 @@ Windows 计算机必须配备以下端口，并包含以下文件：
 
 将 RouterBOARD 的 ***Boot*** 端口与 FlashFig 计算机连接到同一局域网。
 
-#### Run FlashFig
+#### 运行 FlashFig {#run-flashfig}
 
 - 为 RouterBOARD 接通电源。
 - 在 FlashFig 程序中检查状态。

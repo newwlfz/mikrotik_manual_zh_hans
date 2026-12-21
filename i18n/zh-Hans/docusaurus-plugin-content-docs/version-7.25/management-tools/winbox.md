@@ -8,7 +8,7 @@ tags:
   - 'native'
 source: https://manual.mikrotik.com/docs/7.25/management-tools/winbox
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-20T17:53:41.449Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -290,7 +290,7 @@ WinBox v4 引入了工作区，取代了 WinBox v3 中的会话系统。工作�
 
 本节介绍不同 WinBox 版本在各类操作系统上的键盘快捷键。
 
-#### Linux/Windows Shortcuts
+#### Linux/Windows 快捷键 {#linuxwindows-shortcuts}
 
 | 快捷键 | 说明 |
 | :-- | :-- |

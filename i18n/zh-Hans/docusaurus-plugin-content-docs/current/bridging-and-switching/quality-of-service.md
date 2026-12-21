@@ -9,9 +9,9 @@ tags:
   - 'active-queue-management'
 source: https://manual.mikrotik.com/docs/bridging-and-switching/quality-of-service
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-18T09:50:48.986Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "服务质量"
 ---
@@ -428,7 +428,7 @@ RouterOS 支持为每个队列单独启用或禁用共享池。此功能可防�
 默认的 best-effort 流量类别（PCP=0, DSCP=0）为流量类别 1，而优先级最低的流量（PCP=1）使用流量类别 0。
 :::
 
-### To CPU QoS
+### 发往 CPU 的 QoS {#to-cpu-qos}
 
 Prestera 交换芯片为发往 CPU（控制平面）的帧使用一组独立的发送队列。这与用于转发流量的端口 QoS 队列无关。交换芯片会为每个被捕获的数据包分配一个 CPU 代码，并将高优先级代码映射到 `queue1`。每个 CPU 通道都有一个 `queue0` 和一个 `queue1`，每个数据包都通过其中之一离开：
 

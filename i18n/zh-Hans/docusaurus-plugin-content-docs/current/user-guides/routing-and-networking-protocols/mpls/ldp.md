@@ -8,7 +8,7 @@ tags:
   - 'ldp'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/mpls/ldp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T04:52:41.242Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -30,7 +30,7 @@ RouterOS 为 IPv4 和 IPv6 实现标签分发协议（LDP，[RFC 5036](https://w
 add address=10.255.255.1/32 interface=lo
 ```
 
-### IP connectivity
+### IP 连通性 {#ip-connectivity}
 
 LDP 为活动路由分发标签，因此必须首先确保 IP 路由正常工作。默认情况下，LDP 为活动 IGP 路由分发标签：直连路由、静态路由以及从路由协议学习到的路由，但不包括 BGP。请按照各自页面中的说明配置 IGP，例如 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 或[静态路由](/docs/user-guides/routing-and-networking-protocols/routing-decision)。LDP 支持 ECMP 路由。
 
@@ -52,7 +52,7 @@ graph LR
     R3 ---|"ether3 - ether2<br/>10.0.34.0/30"| R4
 ```
 
-### IP reachability
+### IP 可达性 {#ip-reachability}
 
 四台路由器的 IP 和 OSPF 配置：
 
@@ -129,7 +129,7 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
 2  10.255.255.1  0%       3  1.2ms  1.2  1.1   1.2          0
 ```
 
-### LDP setup
+### LDP 配置 {#ldp-setup}
 
 在连接到其他 LDP 路由器的接口上启用 LDP。不要在连接到客户网络的接口上启用。在 R1 上：
 

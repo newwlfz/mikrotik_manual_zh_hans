@@ -15,7 +15,7 @@ translation_source: "tm"
 sidebar_label: "MikroTik 有线接口兼容性"
 ---
 
-## MikroTik SFP/SFP+/SFP28/QSFP+/QSFP28/QSFP56-DD compatibility
+## MikroTik SFP/SFP+/SFP28/QSFP+/QSFP28/QSFP56-DD 兼容性 {#mikrotik-sfpsfpsfp28qsfpqsfp28qsfp56-dd-compatibility}
 
 本文介绍 MikroTik 设备与 SFP、SFP+、SFP28、QSFP+、QSFP28 和 QSFP56-DD 光模块的兼容性。文中提供详细的兼容性表格，可帮助了解哪些光模块适用于 MikroTik 设备。此外，还给出了一些使用 RouterOS CLI 设置不同数据传输速率的实用配置示例。有关属性的详细说明，请参阅 [Ethernet](/docs/wired-connections/ethernet) 用户手册。
 

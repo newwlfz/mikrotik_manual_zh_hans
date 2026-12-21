@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T10:10:18.654Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 [ZeroTier](https://docs.zerotier.com/) 网络虚拟机管理程序是一个自包含的网络虚拟化引擎，它在加密安全的全球点对点网络之上实现了类似 VXLAN 的以太网虚拟化层。它提供与企业级 SDN 交换机相当的高级网络虚拟化和管理能力，并且可跨越局域网和广域网，连接几乎任何类型的应用或设备。
@@ -133,7 +133,7 @@ RouterOS 以节点身份实现 ZeroTier 功能，此时大部分网络配置必�
 
 ![](/img/a615ed03be4e8fb8.webp)
 
-### RouterOS Home
+### RouterOS 主页 {#routeros-home}
 
 首先，启用运行在 **VL1** 级别的默认实例：
 

@@ -3,6 +3,10 @@ title: "CRS310-8G+2S+IN"
 slug: /crs310-8g-plus-2s-plus-in
 source: https://manual.mikrotik.com/hardware/crs310-8g-plus-2s-plus-in
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS310-8G+2S+IN](/img/610602c12baf973a.jpg)
@@ -82,7 +86,7 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 要重置配置，请断开设备电源，按住 Reset 按钮，重新接通电源，并在 PWR LED 开始闪烁时松开按钮。
 - 要加载备份引导程序，请在接通电源前按住 Reset 按钮，3 秒后松开。
@@ -92,7 +96,7 @@ reset 按钮有三种功能：
 
 无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 当路由器通过 DC 插孔或 PoE 供电时，电源 LED 点亮。
 - 用户 LED 可在 RouterOS 中配置。

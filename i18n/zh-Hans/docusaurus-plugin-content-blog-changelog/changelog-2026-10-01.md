@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 1 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 10 月 1 日文档变更摘要。
@@ -32,7 +36,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 1 日"
     -   列出哪些文件：仅列出扩展名为小写的媒体文件，视频旁边的 `.srt` 文件会成为其字幕。未设置 `path` 的服务器会共享路由器的整个文件列表。
     -   故障排查和技术细节：SSDP 发现、TCP 端口 2828 上的 HTTP、缩略图，以及服务器为何仅在其自身接口上响应。
 
-## Firewall & QoS
+## 防火墙和 QoS {#firewall--qos}
 
 -   **[地址列表](/docs/firewall-and-quality-of-service/firewall/address-lists)**：已从单个 v6 时代的示例重写为多项任务，每项均按原文导入并在 RouterOS 7.26 上测试：
     -   使用 raw 规则阻止来自地址列表的流量，适用于 IPv4 和 IPv6。
@@ -60,7 +64,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 1 日"
 
 -   **[IP Packing](/docs/system-information-and-utilities/ip-packing)**：已重写。移除了 v6 风格的发现命令；前提条件现在说明，邻居发现必须在两台路由器的接口上运行。新增：如何通过邻居列表的 `unpack` 字段进行检查，以及它会增加的延迟。警告指出，路由器在打包链路上发起的 TCP 连接会失败。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[/disk](/docs/cli-reference/disk)、[/disk/settings](/docs/cli-reference/disk/settings)**：`tmpfs-max-size` 说明了单位、默认大小、总大小检查以及在线调整大小。自动共享相关行注明，hAP ax² 的默认配置会启用这些选项。
 -   **[/ip/firewall/address-list](/docs/cli-reference/ip/firewall/address-list)、[/ipv6/firewall/address-list](/docs/cli-reference/ipv6/firewall/address-list)**：新增简介并修正了部分行。只有恰好为一个前缀的范围才会存储为前缀；带超时的条目为动态状态且不会保存；同时解释了 `dynamic=yes` 和 DNS 名称。

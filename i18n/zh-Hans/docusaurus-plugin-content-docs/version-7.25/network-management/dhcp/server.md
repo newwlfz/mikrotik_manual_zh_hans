@@ -5,9 +5,9 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.25/network-management/dhcp/server
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T08:14:39.054Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -181,7 +181,7 @@ Flags: X - disabled, I - invalid, D - dynamic
       burst-time=0s/0s bucket-size=0.1/0.1 
 ```
 
-## RADIUS Support
+## RADIUS 支持 {#radius-support}
 
 DHCP Server 还可以从 RADIUS 服务器获取租约（`use-radius=yes`）。它发送并接受以下 RADIUS 属性。
 
@@ -248,7 +248,7 @@ DHCP 警报用于发现接口上的恶意 DHCP 服务器。它会监视接口上
 
 新建的警报默认处于禁用状态；添加后请将其启用。所有警报属性的说明请参阅 [`/ip/dhcp-server/alert`](/docs/cli-reference/ip/dhcp-server/alert) CLI 参考。
 
-## DHCP Options
+## DHCP 选项 {#dhcp-options}
 
 **Sub-menu:** `/ip/dhcp-server/option`
 

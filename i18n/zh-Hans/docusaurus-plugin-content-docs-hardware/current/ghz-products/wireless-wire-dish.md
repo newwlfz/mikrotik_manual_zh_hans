@@ -3,6 +3,10 @@ title: "Wireless Wire Dish"
 slug: /wireless-wire-dish
 source: https://manual.mikrotik.com/hardware/wireless-wire-dish
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/wireless-wire-dish-0b7f9054624012522cbc79e78af307a1.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -103,7 +107,7 @@ routerBOOT 复位按钮具有以下功能。按住按钮并接通电源，然后
 - 当 LED 熄灭后松开按钮（约 20 秒），设备将查找 Netinstall 服务器（通过 Netinstall 重新安装 RouterOS 时需要）
 无论使用上述哪种方式，如果在设备通电前按下按钮，系统都将加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
-## LED status
+## LED 状态 {#led-status}
 
 设备包含使用 LED 的精确定向引导。从天线背面朝链路另一端观察时，指示灯以箭头形式指示调整天线盘的方向。当定向 LED 熄灭、仅剩“链路已建立”LED 时，表示定向已完成。各 LED 指示灯含义如下：
 

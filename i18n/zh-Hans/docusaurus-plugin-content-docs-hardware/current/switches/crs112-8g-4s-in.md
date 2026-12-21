@@ -3,6 +3,10 @@ title: "CRS112-8G-4S-IN"
 slug: /crs112-8g-4s-in
 source: https://manual.mikrotik.com/hardware/crs112-8g-4s-in
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS112-8G-4S-IN](/img/4a31c677eec08155.webp)
@@ -64,7 +68,7 @@ captured_at: '2026-12-21T07:33:13.116Z'
 
 无论使用上述哪种方式，如果在设备接通电源之前按下按钮，系统将加载备份 RouterBOOT 加载器。请在 LED 开始闪烁之前松开按钮，这样只会加载备份 RouterBOOT 而不执行重置。这对于 RouterBOOT 调试和恢复很有用。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 当路由器通过 DC 插孔或 PoE 供电时，电源 LED 点亮。
 - 用户 LED 可在 RouterOS 中配置。

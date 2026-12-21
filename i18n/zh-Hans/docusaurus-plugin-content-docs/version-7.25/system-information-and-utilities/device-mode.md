@@ -5,9 +5,9 @@ tags:
   - 'device-mode'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/device-mode
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T10:10:18.654Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "设备模式"
 ---
@@ -60,7 +60,7 @@ Device-mode 通过 [`/system/device-mode`](/docs/cli-reference/system/device-mod
 
 截图显示的是此路由器现有的 `rose` 配置；这并不是每台设备的出厂默认配置。概览为只读。**Update** 操作会启动模式更改流程，该流程需要物理确认，并如下一节所述重启设备。
 
-## Changing device-mode
+## 更改 device-mode {#changing-device-mode}
 
 可使用 [`update`](/docs/cli-reference/system/device-mode/update) 命令更改可用模式或特定功能。
 
@@ -153,7 +153,7 @@ Columns: NAME, INTERFACE, PROFILE, IDLE-TIMEOUT
 | [**Email**](/docs/system-information-and-utilities/e-mail) | `/tool/e-mail` | 否 | 是 | 是 | 是 |
 | [**Fetch**](/docs/system-information-and-utilities/fetch) | `/tool/fetch` | 否 | 是 | 是 | 是 |
 | [**Hotspot**](/docs/authentication-authorization-accounting/hotspot-captive-portal) | `/ip/hotspot` | 否 | 否 | 是 | 是 |
-| **Install Any Version** | RouterOS 将不再允许安装低于 **allowed-versions** 列表的版本。 | 否 | 否 | 否 | 否 |
+| **安装任意版本** | RouterOS 将不再允许安装低于 **allowed-versions** 列表的版本。 | 否 | 否 | 否 | 否 |
 | [**IPsec**](/docs/virtual-private-networks/ipsec) | `/ip/ipsec` | 是 | 是 | 是 | 是 |
 | [**L2TP**](/docs/virtual-private-networks/l2tp) | `/interface/l2tp-server`, `/interface/l2tp-client` | 是 | 是 | 是 | 是 |
 | [**Partitions**](/docs/system-information-and-utilities/partitions) | `/partitions` —— 不允许更改分区数量。如果路由器无法启动，仍可引导进入其他分区。崩溃恢复不受限制。 | 否 | 否 | 否 | 否 |

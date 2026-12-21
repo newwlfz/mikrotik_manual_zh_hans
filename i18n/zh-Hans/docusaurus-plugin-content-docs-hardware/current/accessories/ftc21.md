@@ -3,6 +3,10 @@ title: "FTC21"
 slug: /ftc21
 source: https://manual.mikrotik.com/hardware/ftc21
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/ftc21-dc1c278aa668074cb0e4860f0b811b57.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -130,7 +134,7 @@ FTC21 内置备份 SwOS Lite 固件，可在标准固件损坏或升级失败时
 - 设备通电并启动时，按住复位按钮几秒钟将重置配置并加载备份固件。复位按钮位于底盖下方；
 - 加载备份固件后，在网页浏览器中连接到 `192.168.88.1`（或从 DHCP Server 租用的地址）并安装新的 SwOS Lite 固件。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 该设备配有多个 LED 指示灯，包括 PWR LED（电源）、ETH1 活动指示灯（绿色）、PoE-in 指示灯（橙色）、ETH2 活动指示灯（绿色）以及 SFP 活动指示灯。
 

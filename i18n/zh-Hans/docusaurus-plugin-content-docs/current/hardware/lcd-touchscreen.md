@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-20T16:14:30.248Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "LCD 触摸屏"
 ---
 
@@ -63,7 +63,7 @@ Screenshot taken
 [admin@MikroTik] >
 ```
 
-## LCD Interface
+## LCD 接口 {#lcd-interface}
 
 **Sub-menu:** `/lcd/interface`
 
@@ -98,7 +98,7 @@ Screens 菜单用于配置信息幻灯片中每张幻灯片的显示时长。
 | <strong>disabled</strong>（*yes | no*；默认：<strong>no</strong>） |
 | <strong>timeout</strong>（<em>时间间隔：1s..1m</em>；默认：<strong>10s</strong>） | 每张信息幻灯片的显示时长 |
 
-## LCD PIN Code
+## LCD PIN 码 {#lcd-pin-code}
 
 **Sub-menu:** `/lcd/pin`
 

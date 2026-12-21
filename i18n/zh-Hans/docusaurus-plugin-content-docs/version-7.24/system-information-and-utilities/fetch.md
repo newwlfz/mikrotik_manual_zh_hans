@@ -5,9 +5,9 @@ tags:
   - 'fetch'
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/fetch
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-13T22:36:41.953Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -109,7 +109,7 @@ address 属性可与 VRF 组合，并用“@”分隔（`address=192.168.88.2@vr
 
 可以将 Fetch 命令的结果保存到变量中。
 
-#### Example 1
+#### 示例 1 {#example-1}
 
 可以根据 HTTP 页面返回的结果触发特定操作。下面的示例非常简单：每当 PHP 页面返回“0”时，就会禁用 **ether2**：
 
@@ -126,7 +126,7 @@ address 属性可与 VRF 组合，并用“@”分隔（`address=192.168.88.2@vr
 }
 ```
 
-#### Example 2
+#### 示例 2 {#example-2}
 
 如果 Fetch 失败，可以访问错误码（“code”）和返回的 HTTP 标头（“http-headers”）。
 

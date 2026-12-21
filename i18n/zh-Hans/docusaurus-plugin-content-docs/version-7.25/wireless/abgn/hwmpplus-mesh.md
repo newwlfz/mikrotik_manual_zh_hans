@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T10:51:50.529Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 **Sub-menu:** `/interface/mesh`
@@ -58,7 +58,7 @@ HWMPplus 不支持 [Wifi](/docs/wireless/wifi) 接口，但可用于 [Wireless](
 | **path-cost**（*integer: 0..65535*；默认值：**10**） | 到接口的路径开销，路由协议用于确定“最佳”路径 |
 | **port-type**（*WDS \| auto \| ethernet \| wireless*；默认值：） | 要使用的端口类型<ul><li>auto - 端口类型根据底层接口的类型自动确定</li><li>WDS - 无线分发系统接口。远程 MAC 地址从无线连接数据中获知</li><li>ethernet - 远程 MAC 地址从 HWMP+ Hello 消息中获知，或从接收或转发的流量中的源 MAC 地址获知</li><li>wireless - 远程 MAC 地址从无线连接数据中获知</li></ul> |
 
-### FDB Status
+### FDB 状态 {#fdb-status}
 
 | 属性 | 说明 |
 | :-- | :-- |

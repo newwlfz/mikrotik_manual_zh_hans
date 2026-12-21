@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/interworking-profiles
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "互通配置模板"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ## Interworking
@@ -46,7 +46,7 @@ Hotspot 2.0 是由 Wi-Fi Alliance 制定并拥有的规范。其设计旨在让�
 | **uesa** (*yes \| no*；默认值：**no**) | Unauthenticated emergency service accessible（未经认证的紧急服务可达，UESA）。<ul><li><code>no</code> - 表示无法通过该接入点访问未经认证的紧急服务；</li><li><code>yes</code> - 表示可通过该接入点访问更高层的未经认证的紧急服务。</li></ul> |
 | **venue** (*venue*；默认值：**unspecified**) | 指定接入点所在的场所。从可用值中选择。示例：<br/><code>venue=business-bank</code><br/><code>venue=mercantile-shopping-mall</code><br/><code>venue=educational-university-or-college</code> |
 
-### ANQP elements
+### ANQP 元素 {#anqp-elements}
 
 Access network query protocol（接入网络查询协议，ANQP）。探测响应和信标帧并未包含所有必要信息。为了让客户端设备在选择要关联的接入点之前获取更多信息，使用了 ANQP。接入点可在多个 ANQP 元素中存储信息。客户端设备将使用 ANQP 仅查询其感兴趣的信息。这减少了关联前所需的时间。
 

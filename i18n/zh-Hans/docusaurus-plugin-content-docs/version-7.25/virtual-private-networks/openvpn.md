@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 OpenVPN 是一种基于 SSL/TLS 安全模型的 VPN 协议，广泛用于在不可信网络中提供安全的远程访问和站点到站点连接。它同时支持二层和三层隧道模式，可根据部署需求传输以太网帧或路由 IP 流量。
@@ -137,7 +137,7 @@ non-null auth in GCM mode is supported.
 /interface/ovpn-server/server/set 0 push-routes-ipv6="fdaa::/64,2001:db8::/32"
 ```
 
-### VRF support
+### VRF 支持 {#vrf-support}
 
 从版本 7.17 开始提供支持，并引入了多项配置变更。如果使用的是最新版本，请参阅此示例：
 

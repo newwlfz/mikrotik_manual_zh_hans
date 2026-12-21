@@ -3,6 +3,10 @@ title: "PWR-LINE PRO"
 slug: /pwr-line-pro
 source: https://manual.mikrotik.com/hardware/pwr-line-pro
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/pwr-line-pro-b39d52dd4aa1401f19356f246ce9479e.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -54,7 +58,7 @@ PWR-LINE PRO 可使用随附的四颗螺丝安装在墙面上：
 
 最大负载下的功耗可达 5 W，启用 PoE-out 时可达 14 W。
 
-## PoE output
+## PoE 输出 {#poe-output}
 
 以太网端口提供无源 PoE-out，用于为另一台 MikroTik 设备供电。该输出默认关闭，低压限流为 350 mA，最大总输出为 350 mA。将 PoE 开关置于 ON 位置即可启用。
 
@@ -77,7 +81,7 @@ PWR-LINE PRO 可使用随附的四颗螺丝安装在墙面上：
 - 按住 10-15 秒。重置所有与 PWR 相关的设置。
 - 如果配对失败，按住同步按钮 5-8 秒以生成新的网络密钥，然后再次尝试配对，按住 0.5-3 秒。
 
-### LED lights
+### LED 指示灯 {#led-lights}
 
 ![PWR-LINE PRO indicator panel with LEDs numbered 1 to 4 and the PoE ON slot numbered 5](/img/87211f2b58117550.webp)
 
@@ -86,7 +90,7 @@ PWR-LINE PRO 可使用随附的四颗螺丝安装在墙面上：
 - 绿色 LED 表示以太网端口已连接。
 - 红色 LED 表示 PoE 已启用。
 
-### PoE switch
+### PoE 交换机 {#poe-switch}
 
 PoE 开关默认处于 OFF 状态。使用标准圆珠笔更改其位置。红灯表示 PoE 已启用。
 

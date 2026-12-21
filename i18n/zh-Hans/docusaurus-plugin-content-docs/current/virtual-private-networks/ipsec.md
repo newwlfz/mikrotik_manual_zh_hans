@@ -8,10 +8,10 @@ tags:
   - 'diffie-hellman'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 ---
 
 Internet Protocol Security（IPsec）是互联网工程任务组（IETF）的一套协议，用于在互联网等不受信任的网络上保护 IP 数据包。它对两台路由器之间，或路由器与远程设备之间的流量进行加密和认证，并可与大多数厂商的设备配合使用。
@@ -94,7 +94,7 @@ IKE 可以提供完全前向保密（PFS）：为每个阶段 2 生成新的密�
 
 为避免 IKE 数据包在策略对应的 SA 尚不存在时就匹配到该策略，路由器从 UDP 端口 500 发出的数据包以及发往路由器 UDP 端口 500 的数据包不进行策略检查。
 
-### Diffie-Hellman groups
+### Diffie-Hellman 组 {#diffie-hellman-groups}
 
 Diffie-Hellman（DH）密钥交换使双方在没有共享密钥的情况下也能安全地协商出一个密钥。RouterOS 支持以下 Modular Exponential（MODP）组和 ECP 组，也称为 Oakley 组：
 

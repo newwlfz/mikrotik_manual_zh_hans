@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 6 月 10 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 6 月 10 日文档变更摘要。
@@ -33,7 +37,7 @@ sidebar_label: "文档更新 - 2026 年 6 月 10 日"
 -   **[Lora](/docs/internet-of-things/lora)**：将“设置”章节重命名为“用户指南”，并将 TG-LR 设备文档移入其中，作为 [TG-LR 设置指南](/hardware/tg-lr-setup-guide/)，同时恢复警告提示块和文档风格元数据。
 -   **[Bluetooth](/docs/internet-of-things/bluetooth)**：完成并修复 BLE 标签通知和遥测指南（MQTT 和 Azure、HTTPS POST 和 Azure、MQTT/HTTPS 和 AWS、IFTTT 应用通知、ThingsBoard 温度读数）：将失效的“点击此链接”引用恢复为有效的 Microsoft Learn 和供应商链接，更新截图，并补充缺失的配置步骤。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[IP Settings](/docs/cli-reference/ip/settings)**：为 `ipv4-high-fragment-thresh` 参数（分片重组队列的内存上限，并说明按 RAM 大小设置的默认值）和 `ipv4-fragment-time` 参数（分片生存时间，单位为秒）添加描述。
 

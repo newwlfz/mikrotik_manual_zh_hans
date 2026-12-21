@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -16,7 +16,7 @@ translation_source: "llm"
 - [`guides/CI.md`](CI.md) —— 工作流、部署门禁和共享资源。
 - [`guides/DECISIONS.md`](DECISIONS.md) —— 该设计所依据的决策。
 
-## 1. Roles
+## 1. 角色 {#1-roles}
 
 | 组件 | 仓库 / 位置 | 负责 |
 | --- | --- | --- |

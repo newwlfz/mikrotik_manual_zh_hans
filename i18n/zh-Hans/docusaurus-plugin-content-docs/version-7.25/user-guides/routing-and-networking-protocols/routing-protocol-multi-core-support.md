@@ -9,7 +9,7 @@ sidebar_label: "路由协议多核支持"
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 RouterOS v7 可以将任务拆分到多个进程中。
@@ -33,7 +33,7 @@ RouterOS v7 可以将任务拆分到多个进程中。
 - BGP 接收（每个对等体一个任务，或按特定参数分组）。
 - BGP 发送（每个对等体一个任务，或按特定参数分组）。
 
-## BGP Sub-Tasks
+## BGP 子任务 {#bgp-sub-tasks}
 
 BGP 的接收和发送可按特定参数拆分为子任务。例如，可以按对等体运行输入，也可以将所有对等体输入归组并在主进程中运行。可通过 [`input.affinity`](/docs/cli-reference/routing/bgp/connection#input.affinity) 和 [`output.affinity`](/docs/cli-reference/routing/bgp/connection#output.affinity) 参数在 [`/routing/bgp/template`](/docs/cli-reference/routing/bgp/template) 中控制此拆分。在核心较少的设备上，调整 affinity 值可提升性能，因为任务间共享数据比在单个任务内处理相同数据略慢。例如，在单核或双核设备上，在主进程或实例进程中运行输入和输出可提升性能。
 

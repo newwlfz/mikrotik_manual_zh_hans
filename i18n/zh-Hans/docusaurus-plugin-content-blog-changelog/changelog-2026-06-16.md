@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 6 月 16 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 6 月 16 日文档变更摘要。
@@ -24,7 +28,7 @@ sidebar_label: "文档更新 - 2026 年 6 月 16 日"
 
 -   **[ChirpStack](/docs/internet-of-things/lora/user-guides/chirpstack)**：新增指南，介绍如何将 MikroTik LoRaWAN 网关注册到开源 ChirpStack 服务器。
 
-## Firewall & QoS
+## 防火墙和 QoS {#firewall--qos}
 
 -   **[Connection tracking](/docs/firewall-and-quality-of-service/connection-tracking)**：对该章节进行了复核修正——扩展了 `untracked` 连接状态和 RAW 规则的说明，记录了 `loose-tcp-tracking` 和 `udp-timeout`，并对 NAT、过滤规则、队列（CAKE、HTB、FIFO）以及 DDoS 防护和端口敲门案例研究进行了澄清。
 
@@ -53,7 +57,7 @@ sidebar_label: "文档更新 - 2026 年 6 月 16 日"
 
 -   **[API](/docs/developer-guides/api)**：审阅校对修正——明确了 API 协议长度编码（最高 0xFFFFFFFF 的四字节长度），更新了 Python 3 TLS 示例，并修正了 REST API 和脚本页面。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[CLI Reference](/docs/cli-reference)**：记录了 `m` 地址标志（多播地址）。
 

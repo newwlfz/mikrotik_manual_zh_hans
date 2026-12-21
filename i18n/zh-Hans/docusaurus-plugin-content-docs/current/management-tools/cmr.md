@@ -7,7 +7,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/management-tools/cmr
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -668,7 +668,7 @@ upgrade-job-finished 事件是没有设备上下文的系统事件，因此上�
 
 节点坐标相对于布局中心，因此 `x=0, y=0` 表示中心，允许使用负值。`x` 向右增大，`y` 向下增大，因此较小的 `y` 使节点在地图上的位置更高：在上方截图中，`y=-113` 的节点靠近顶部，`y=227` 的节点位于底部。`print` 输出将坐标显示为带符号的数字，例如 `y=-113`。
 
-### WiFi links
+### WiFi 链路 {#wifi-links}
 
 接入点与通过 WiFi 连接到它的设备（例如处于 station 模式的 CMR 客户端）之间的链路，通过两台设备之间的[邻居发现](/docs/system-information-and-utilities/neighbor-discovery)建立。在接入点上，发现必须运行在设备流量到达的接口上。该接口取决于 CMR WiFi 网络的 `vlan-id`，服务器上的 `/cmr/wifi/print` 会显示该值。在接入点上，`/ip/neighbor/discovery-settings/print` 在 `discover-interface-list` 中显示发现所使用的接口列表。
 
@@ -709,7 +709,7 @@ CMR 可以从选定的设备收集应用流量统计信息。在 [`/cmr`](/docs/
 
 分类器在采用 **mmips**、**smips** 和 **powerpc** 架构的设备上不可用。
 
-## WiFi configuration
+## WiFi 配置 {#wifi-configuration}
 
 [`/cmr/wifi`](/docs/cli-reference/cmr/wifi) 菜单定义设备群的 WiFi 网络，[`/cmr/wifi/radio`](/docs/cli-reference/cmr/wifi/radio) 菜单定义射频配置。条目会应用到与其 `labels` 匹配的设备，这一标签选择方式与升级和告警规则相同。参数延续 [`/interface/wifi`](/docs/wireless/wifi) 配置：网络条目包含连接性和 `security` 设置，射频条目包含 `configuration` 和 `channel` 设置。条目没有名称；`labels` 选择目标设备，`numbers` 选择要编辑的条目。
 
@@ -804,7 +804,7 @@ Flags: X - DISABLED
 当接入点的上联端口加入 `cmr-bridge` 时，它会离开接入点先前的网桥，通过该网桥的管理访问将中断。`trunk` 端口还只接受带 VLAN 标记的帧，因此上联链路上的无标记流量会被丢弃。在将上联端口加入 `cmr-bridge` 之前，请先规划好接入点的管理访问方式。
 :::
 
-## VLAN provisioning
+## VLAN 配置 {#vlan-provisioning}
 
 [`/cmr/vlan`](/docs/cli-reference/cmr/vlan) 菜单在选定的 CMR 客户端上创建网桥和 VLAN 配置。规则通过 `labels` 选择设备，通过 `port-labels` 选择端口（设备的接口名称，例如 `ether1`，或在 `/cmr/device` 中为端口分配的端口标签，例如 `uplink`），定义 `vlan-ids`（逗号分隔的列表或范围，例如 `10,20` 或 `10-20`），并为每个端口指定 `role`：`access`（默认）或 `trunk`。`port-labels` 参数为必填项，因此规则始终明确指定其配置的端口，不会意外地应用于设备的所有端口。
 

@@ -3,6 +3,10 @@ title: "CRS310-1G-5S-4S+IN"
 slug: /crs310-1g-5s-4s-plus-in
 source: https://manual.mikrotik.com/hardware/crs310-1g-5s-4s-plus-in
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![CRS310-1G-5S-4S+IN](/img/c2ccbbb17e2abdb5.jpg)
@@ -89,7 +93,7 @@ Marvell Prestera 交换芯片功能在 [Marvell Prestera switch chip features](.
 
 无论使用上述哪种方式，只要在设备通电前按住按钮，系统就会加载备份 RouterBOOT 引导程序。这可用于 RouterBOOT 调试和恢复。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - 当路由器通过 DC 插孔或 PoE 供电时，电源 LED 点亮。
 - 用户 LED 可在 RouterOS 中配置。

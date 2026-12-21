@@ -7,7 +7,7 @@ tags:
   - 'management'
 source: https://manual.mikrotik.com/docs/developer-guides/api
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T11:29:26.667Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -23,7 +23,7 @@ translation_source: "llm"
 
 你通过发送句子并接收一个或多个返回句子来与路由器通信。句子是以零长度单词结尾的单词序列。单词是句子的一部分，采用特定方式编码：先编码长度，后跟数据。当路由器收到完整句子（命令单词、一个或多个属性单词以及零长度单词）时，会解析并执行该句子，然后生成并返回应答。
 
-### API sentences
+### API 语句 {#api-sentences}
 
 语句是与 API 通信的主要对象。
 
@@ -43,7 +43,7 @@ translation_source: "llm"
 如果未提供零长度词，路由器将不会开始解析已发送的词，并会将之后的所有输入视为同一句子的一部分。
 :::
 
-### API words
+### API 词语 {#api-words}
 
 - 单词按句子分组。长度为零的单词表示句子结束。
 - 每个单词的编码由长度及其后对应数量的字节组成。
@@ -270,7 +270,7 @@ API 属性字的结构严格遵循以下顺序：
       - 如果某个属性出现在 `.proplist` 中，但某个条目中不存在该属性，则该条目没有该属性值（对于该条目，`?name` 的求值结果为 false）。
       - 如果未指定 `.proplist`，则包含 `print` 命令所请求的所有属性，即使这些属性的访问时间较长（例如文件内容和性能计数器）。因此，建议使用 `.proplist`。如果设置了 `=detail=` 参数，省略 `.proplist` 可能会造成严重的性能损耗。
 
-### JSON replies
+### JSON 回复 {#json-replies}
 
 回复通常将每个值作为字符串传输，而包含多个值的属性会以单个逗号分隔字符串的形式到达。控制台在写入回复之前会连接这些值，因此该字符串不保留它们之间的边界。两个对象的数组 `[{end:100},{end:40,start:77}]` 会以 `array=end=100;end=40;start=77` 的形式到达，而该字符串中没有任何信息表明一个对象在哪里结束、下一个对象在哪里开始。无法从中恢复该数组。
 

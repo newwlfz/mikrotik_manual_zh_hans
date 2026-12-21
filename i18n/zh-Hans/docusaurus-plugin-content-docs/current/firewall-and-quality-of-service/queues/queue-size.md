@@ -9,7 +9,7 @@ tags:
   - 'traffic-shaping'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/queues/queue-size
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:16:55.444Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -34,7 +34,7 @@ CAKE 有所不同：它通过 CAKE 队列类型上的 [`cake-memlimit`](/docs/fi
 
 共有 **25 个步骤**，在此时间范围内共有 **1610 个传入数据包**。
 
-### 100% Shaper
+### 100% 流量整形器 {#100-shaper}
 
 当每个超出允许限制的数据包都被立即丢弃时，队列即为 100% 整形器。这样，所有未被丢弃的数据包都将无延迟地发送出去。
 
@@ -44,7 +44,7 @@ CAKE 有所不同：它通过 CAKE 队列类型上的 [`cake-memlimit`](/docs/fi
 
 使用这种限制方式时，1610 个数据包中只有 1250 个能够通过队列（**22.4% 丢包**），但所有数据包均无延迟到达。
 
-### 100% Scheduler
+### 100% 调度器 {#100-scheduler}
 
 当完全没有任何丢包时，队列即为 100% Scheduler：所有数据包都会进入队列，并在最早可能的时刻发送出去。
 

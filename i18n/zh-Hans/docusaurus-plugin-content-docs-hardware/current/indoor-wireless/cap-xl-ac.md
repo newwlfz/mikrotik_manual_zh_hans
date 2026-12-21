@@ -3,6 +3,10 @@ title: "cAP XL ac"
 slug: /cap-xl-ac
 source: https://manual.mikrotik.com/hardware/cap-xl-ac
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/cap-xl-ac-15f4c708c6f10e839b729ba4b53e5bd1.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -65,7 +69,7 @@ captured_at: '2026-12-21T07:33:13.116Z'
 
 ## Reset 按钮 {#reset-button}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到绿色 LED 指示灯开始闪烁，然后松开按钮以重置 RouterOS 配置。
 - 继续按住复位按钮，直到 LED 变为常亮，然后松开以启用 CAP 模式。设备随后将开始搜索 CAPsMAN 服务器。
@@ -79,7 +83,7 @@ reset 按钮有三种功能：
 
 该设备上有两个模式按钮，但二者执行相同的操作。可以通过 RouterOS 软件配置模式按钮的操作，以执行任意用户提供的 RouterOS 脚本。也可以禁用该按钮。默认情况下，该按钮会启用“深色模式”，即禁用蜂鸣声和 LED 灯。模式按钮可在 RouterOS 菜单 /system routerboard mode-button 中配置。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 ![cAP XL ac LED indicators along the edge of the device](/img/ae0fc84c535b6e65.webp)
 

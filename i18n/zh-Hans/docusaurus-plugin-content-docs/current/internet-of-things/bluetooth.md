@@ -8,7 +8,7 @@ tags:
   - 'packet-structure'
 source: https://manual.mikrotik.com/docs/internet-of-things/bluetooth
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T18:06:36.569Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -127,7 +127,7 @@ Columns: DEVICE, MIN-INTERVAL, MAX-INTERVAL, OWN-ADDRESS-TYPE, CHANNEL-MAP, AD-S
 
 ***注意**：* 广播数据包将按 *min-interval* \<= **X** \<= *max-interval* 毫秒的间隔进行广播。
 
-### AD structures
+### AD 结构 {#ad-structures}
 
 本节用于定义蓝牙芯片将要广播的广播数据包的有效载荷。
 

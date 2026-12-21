@@ -3,6 +3,10 @@ title: "MQS"
 slug: /mqs
 source: https://manual.mikrotik.com/hardware/mqs
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/mqs-730ca0e01348be39d48a1c6ba055c4f0.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -41,7 +45,7 @@ MQS 已停产。本页面保留供已在使用该设备的用户参考。
 - 在网页浏览器中打开 `https://192.168.88.3` 开始配置。用户名为“**admin**”，默认没有密码（或者，对于某些型号，请查看标签上的用户和无线密码）；
 - MQS 不运行 RouterOS，因此其配置选项有限。
 
-## LED indicators
+## LED 指示灯 {#led-indicators}
 
 - PoE LED 指示 PoE 处于活动状态；
 - 一个 LED 指示以太网端口有活动连接；

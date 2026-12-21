@@ -6,9 +6,9 @@ tags:
   - 'time-synchronization'
 source: https://manual.mikrotik.com/docs/7.25/system-information-and-utilities/ntp
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T09:14:55.594Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -109,7 +109,7 @@ Flags: D - DYNAMIC
 
 ## 技术细节 {#technical-details}
 
-### NTP logging
+### NTP 日志 {#ntp-logging}
 
 为 `ntp` 主题添加日志规则，以查看客户端的决策和数据包交换：
 

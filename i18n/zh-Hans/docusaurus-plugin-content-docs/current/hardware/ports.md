@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T06:46:58.961Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "端口"
 ---
 
@@ -59,7 +59,7 @@ Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 | **rts**（*on \| off*；默认：） | 是否启用流控所用的 RS-232 RTS 信号电路。 |
 | **stop-bits**（*1 \| 2*；默认：） | 每个字符之后发送的停止位。电子设备通常使用 1 个停止位。 |
 
-### Read-only properties
+### 只读属性 {#read-only-properties}
 
 | 属性 | 描述 |
 | :-- | :-- |
@@ -97,7 +97,7 @@ Columns: DEVICE, NAME, CHANNELS, USED-BY, BAUD-RATE
 | **protocol** (*raw \| rfc2217*; Default: **rfc2217**) | RFC 2217 定义了一种通过 TCP 与串行设备之间传输数据的协议。如果设置为 **raw**，则数据按原样发送到串口。 |
 | **tcp-port** (*integer [0..65535]*; Default: **0**) | 用于监听传入连接的 TCP 端口。 |
 
-### Read-only properties
+### 只读属性 {#read-only-properties-1}
 
 | Property | Description |
 | :-- | :-- |

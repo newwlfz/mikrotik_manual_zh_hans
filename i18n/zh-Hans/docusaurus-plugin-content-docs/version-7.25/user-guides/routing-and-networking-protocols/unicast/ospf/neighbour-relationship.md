@@ -10,7 +10,7 @@ sidebar_label: "邻居关系"
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 OSPF 是一种链路状态协议，它将路由器接口视为一条 OSPF 链路。每当启动 OSPF 时，它都会将所有链路的状态添加到本地**链路状态数据库**中。
@@ -157,7 +157,7 @@ Point-to-MultiPoint 将网络视为点对点链路的集合。
 
 对于支持广播的 PTMP 网络，可以使用名为“ptmp-broadcast”的混合类型。该网络类型使用组播 Hello 报文自动发现邻居，并检测邻居之间的双向通信。完成邻居检测后，“ptmp-broadcast”直接向已发现的邻居发送单播数据包。该模式与 RouterOS v6 的“ptmp”类型兼容。
 
-## Master-Slave Relation
+## Master-Slave 关系 {#master-slave-relation}
 
 在开始数据库同步之前，必须先建立用于交换信息的分层顺序，以确定哪台路由器先发送 **Database Descriptor**（**DD**）数据包（**Master**）。Master 路由器是 Router ID 较大的路由器。这是一种基于路由器 [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority) 的关系，用于安排邻居之间的数据交换，不影响 DR/BDR 选举（**DR** 不必始终是 **Master**）。
 
@@ -189,7 +189,7 @@ OSPF 邻居之间的数据库并不总是同步的。OSPF 根据网段决定数�
 
 右图展示了广播子网上的邻接关系形成过程。R1 是指定路由器，R2 是备用指定路由器。例如，如果 R3 要向 R1 和 R2 泛洪链路状态更新（LSU），该路由器会将 LSU 发送到 IP 组播地址 **AllDRouters**（224.0.0.6），而只有 DR 和 BDR 侦听此组播地址。随后，指定路由器发送发往 AllSPFRouters 的 LSU，以更新其余路由器。
 
-#### DR Election
+#### DR 选举 {#dr-election}
 
 DR 和 BDR 路由器根据 Hello 数据包中收到的数据进行选举。子网上的第一台 OSPF 路由器始终被选举为指定路由器（DR）。当加入第二台路由器时，它成为备份指定路由器（BDR）。当现有的 DR 或 BDR 失效时，将根据配置的路由器 [`priority`](/docs/cli-reference/routing/ospf/interface-template#priority) 选举新的 DR 或 BDR。优先级最高的路由器成为新的 DR 或 BDR。
 

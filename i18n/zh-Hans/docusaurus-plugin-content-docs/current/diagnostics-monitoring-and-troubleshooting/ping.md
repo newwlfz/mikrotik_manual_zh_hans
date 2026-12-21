@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T04:16:59.345Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 Ping 检查主机是否应答，以及应答耗时。路由器向主机发送 Internet Control Message Protocol (ICMP) 回显请求 (type 8)，主机逐一以回显回复 (type 0) 应答。请求与其回复之间的时间即往返时间。若回复未在 `interval` 时间内到达（默认 1 秒），则该请求报告为超时。
@@ -271,7 +271,7 @@ MAC ping 可通过 MAC 地址在同一 layer-2 网段内访问 MikroTik 设备�
 
 `dscp` 设置请求 IPv4 首部中的 Differentiated Services Code Point，取值范围为 0 到 63，对 IPv6 请求无效。`dscp=46`（Expedited Forwarding）对应的 ToS 字节为 `0xb8`。可用其检查路径如何处理某一 QoS 类别的流量。
 
-### Link-local addresses
+### 链路本地地址 {#link-local-addresses}
 
 IPv6 链路本地地址（`fe80::/10`）存在于每条链路上，因此需要将接口作为后缀：`fe80::1%ether1`。
 

@@ -11,7 +11,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "从 ROSv6 迁移到 ROSv7"
 ---
 
@@ -101,7 +101,7 @@ v7 中每个地址保留多个网关对象，每个作用域与网关检查的�
 
 当更改某条路由的 `target-scope` 或网关检查时，ROS v7 ***不会影响其他路由***，而 v6 则会。在 v7 中，target-scope 和网关检查是内部附加到网关而非路由的属性。
 
-## OSPF Configuration
+## OSPF 配置 {#ospf-configuration}
 
 OSPFv3 和 OSPFv2 现已合并到单个菜单 `/routing/ospf` 中。撰写本文时，尚无默认实例和区域。
 要启动 OSPFv2 和 OSPF v3 实例，首先需要为二者分别创建实例，然后为每个实例添加区域。
@@ -150,7 +150,7 @@ set v2inst out-filter-chain=ospf_out redistribute=static
 路由过滤链的默认动作是“reject”
 :::
 
-## BGP Configuration
+## BGP 配置 {#bgp-configuration}
 
 与 ROSv6 相比，BGP 配置经过了全面重新设计。第一个也是最大的区别是，不再有 `instance` 和 **`peer`** 配置菜单。取而代之的是 **`connection`**、**`template`** 和 **`session`** 菜单。
 采用这种结构是为了严格区分负责连接的参数和 BGP 协议特有的参数。
@@ -388,7 +388,7 @@ RouterOS 实现了 RTR 客户端。连接到服务器，该服务器将发送路
 
 更多信息请参阅 [RPKI](/docs/user-guides/routing-and-networking-protocols/unicast/rpki) 文档。
 
-## RIP Configuration
+## RIP 配置 {#rip-configuration}
 
 要启动 RIP，应先配置实例。在其中选择 RIP 将重分发哪些路由，以及是否重分发默认路由。
 

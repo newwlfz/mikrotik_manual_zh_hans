@@ -8,10 +8,10 @@ tags:
   - 'mqtt'
 source: https://manual.mikrotik.com/docs/internet-of-things/lora
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T08:16:30.229Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+translation_source: "llm"
 ---
 
 本节介绍 RouterOS 中的 LoRa 和 LoRaWAN 功能。可用于配置 LoRa 网关、通用属性，以及与受支持的 LoRaWAN 网络集成。
@@ -36,7 +36,7 @@ MikroTik LoRaWAN 网关是装有 R11e-LR**x** miniPCIe 卡并安装了“iot”[
 
 MikroTik 网关设备的主要设计用途是作为 LoRaWAN 设备运行。为此，只需在 LoRa 接口设置中配置/选择正确的服务器。可在[用户指南部分](/docs/internet-of-things/lora/user-guides)找到一些示例。
 
-## Non-LoRaWAN setup
+## 非 LoRaWAN 设置 {#non-lorawan-setup}
 
 不过，如果您不想使用 LoRaWAN 网络/拓扑，而希望将“原始 LoRa”载荷转发到自己的服务器，也可以这样做。您可以使用 [MQTT](/docs/internet-of-things/mqtt) 或 [HTTP post](/docs/system-information-and-utilities/fetch) 将接收到的载荷转发到您的 MQTT/HTTP 服务器，但这需要额外的 [脚本](/docs/developer-guides/scripting)。脚本必须从 `IoT>LoRa>Traffic` 选项卡收集信息（载荷），将这些载荷存储为变量，用这些变量构造 MQTT/HTTP 消息并发送。
 

@@ -5,9 +5,9 @@ tags:
   - 'dhcp'
 source: https://manual.mikrotik.com/docs/7.24/network-management/dhcp
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-17T04:43:22.074Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -509,26 +509,26 @@ DHCP Server 租约子菜单用于监控和管理服务器租约。已发出的�
 
 | Property | Description |
 | :-- | :-- |
-| **address** (*IP*; Default: **0.0.0.0**) | 为静态租约指定 IP 地址（或 IP 地址池）。若设为 **0.0.0.0**，将使用 DHCP Server 的地址池 |
-| **address-lists** (*string*; Default: **none**) | 租约绑定后，地址将被添加到的地址列表。 |
-| **agent-circuit-id** (*hex string;*Default **none***)* | 若指定，其值必须与请求中的 Option 82 Agent Circuit ID 子选项匹配。 |
-| **agent-remote-id** (*hex string;*Default **none***)* | 若指定，其值必须与请求中的 Option 82 Agent Remote ID 子选项匹配。 |
-| **allow-dual-stack-queue** (*yes \| no*; Default: **yes**) | 为 IPv4 和 IPv6 地址创建单条 simple queue 条目，并使用 MAC 地址和 DUID 进行标识。需要 [IPv6 DHCP Server](/docs/network-management/dhcp#dhcpv6-server) 也启用此选项才能正常工作。 |
-| **always-broadcast** (*yes \| no*; Default: **no**) | 更改是否强制广播 DHCP 应答：<br/><ul><li>no - 根据客户端的广播标志发送应答。如果服务器连续发送三个 offer，则第三个和第四个 offer 将以广播方式发送；</li><li>yes - 即使客户端未设置广播标志，应答也始终以广播方式发送。</li></ul> |
-| **block-access** (*yes \| no*; Default: **no**) | 阻止此客户端访问 |
-| **client-id** (*string*; Default: **none**) | 若指定，必须与请求中的 DHCP “client identifier” 选项匹配 |
-| **dhcp-option** (*string*; Default: **none**) | 从 [选项列表](/docs/network-management/dhcp#dhcp-options-1) 添加额外的 DHCP 选项。 |
-| **dhcp-option-set** (*string*; Default: **none**) | 添加一组额外的 DHCP 选项。 |
-| **insert-queue-before** (*bottom \| first \| name*; Default: **first**) | 指定为设置了 rate-limit 参数的静态 DHCP 租约放置动态 simple queue 条目的位置。 |
-| **lease-time** (*time*; Default: **0s**) | 客户端可使用该地址的时间。若设为 **0s**，租约永不过期。 |
-| **mac-address** (*MAC*; Default: **00:00:00:00:00:00**) | 若指定，必须与客户端的 MAC 地址匹配 |
-| **parent-queue** (*string \| none*; Default: **none**) | 为此租约动态创建的队列将配置为指定父队列的子队列。 |
-| **queue-type** (*default, ethernet-default, multi-queue-ethernet-default, pcq-download-default, synchronous-default, default-small, hotspot-default, only-hardware-queue, pcq-upload-default, wireless-default*) | 可分配给特定租约的队列类型 |
-| **rate-limit** (*integer[/integer] [integer[/integer] [integer[/integer] [integer[/integer]]]];*; Default: ) | 添加一条动态 simple queue，将 IP 的带宽限制为指定速率。要求租约为静态。格式为：rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time]]]]。所有速率应为数字，可选用 'k'（1,000 倍）或 'M'（1,000,000 倍）。若未指定 tx-rate，则 rx-rate 也用作 tx-rate。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。若 rx-burst-threshold 和 tx-burst-threshold 均未指定（但已指定 burst-rate），则 rx-rate 和 tx-rate 用作突发阈值。若 rx-burst-time 和 tx-burst-time 均未指定，默认使用 1s。 |
-| ***routes*** ([dst-address/mask] [gateway] [distance]; Default: ***none***) | 客户端连接时在服务器上出现的路由。可以指定多条路由，以逗号分隔。此设置对 OpenVPN 将被忽略。 |
-| **server** (*string*) | 为此客户端提供服务的服务器名称 |
-| **use-src-mac**(*yes \| no*; Default: **no**) | 设置此选项后，服务器使用源 MAC 地址而非收到的 CHADDR 来分配地址。 |
-| **status** (waiting \| testing \| declined \| offered \| bound \| authorizing \| conflict) | 显示 DHCP <code>lease</code> 的状态：<ul><li><strong>waiting </strong>- 等待静态 DHCP 租约绑定</li><li><strong>testing </strong>- 检查 ARP 冲突</li><li><strong>declined </strong>- DHCP 客户端回复 decline 数据包</li><li><strong>offered </strong>- 服务器已向 DHCP 客户端提供地址，但尚未收到 DHCP 请求</li><li><strong>bound </strong>- DHCP 客户端已接受 DHCP 租约</li><li><strong>authorizing </strong>- 正在与 RADIUS 通信</li><li><strong>conflict </strong>- 检测到 ARP 冲突</li></ul> |
+| **address**（*IP*；默认：**0.0.0.0**） | 为静态租约指定 IP 地址（或 IP 地址池）。若设为 **0.0.0.0**，则使用 DHCP Server 的地址池 |
+| **address-lists**（*string*；默认：**none**） | 租约绑定后，地址将被添加到的地址列表。 |
+| **agent-circuit-id**（*hex string*；默认：**none**） | 若指定，其值必须与请求中的 Option 82 Agent Circuit ID 子选项匹配。 |
+| **agent-remote-id**（*hex string*；默认：**none**） | 若指定，其值必须与请求中的 Option 82 Agent Remote ID 子选项匹配。 |
+| **allow-dual-stack-queue**（*yes \| no*；默认：**yes**） | 为 IPv4 和 IPv6 地址创建单条 simple queue 条目，并使用 MAC 地址和 DUID 进行标识。需要 [IPv6 DHCP Server](/docs/network-management/dhcp#dhcpv6-server) 也启用此选项才能正常工作。 |
+| **always-broadcast**（*yes \| no*；默认：**no**） | 更改是否强制广播 DHCP 应答：<br/><ul><li>no - 根据客户端的广播标志发送应答。如果服务器连续发送三个 offer，则第三个和第四个 offer 将以广播方式发送；</li><li>yes - 即使客户端未设置广播标志，应答也始终以广播方式发送。</li></ul> |
+| **block-access**（*yes \| no*；默认：**no**） | 阻止此客户端访问 |
+| **client-id**（*string*；默认：**none**） | 若指定，必须与请求中的 DHCP “client identifier” 选项匹配 |
+| **dhcp-option**（*string*；默认：**none**） | 从 [选项列表](/docs/network-management/dhcp#dhcp-options-1) 添加额外的 DHCP 选项。 |
+| **dhcp-option-set**（*string*；默认：**none**） | 添加一组额外的 DHCP 选项。 |
+| **insert-queue-before**（*bottom \| first \| name*；默认：**first**） | 指定为设置了 rate-limit 参数的静态 DHCP 租约放置动态 simple queue 条目的位置。 |
+| **lease-time**（*time*；默认：**0s**） | 客户端可使用该地址的时间。若设为 **0s**，租约永不过期。 |
+| **mac-address**（*MAC*；默认：**00:00:00:00:00:00**） | 若指定，必须与客户端的 MAC 地址匹配 |
+| **parent-queue**（*string \| none*；默认：**none**） | 为此租约动态创建的队列将配置为指定父队列的子队列。 |
+| **queue-type**（*default, ethernet-default, multi-queue-ethernet-default, pcq-download-default, synchronous-default, default-small, hotspot-default, only-hardware-queue, pcq-upload-default, wireless-default*） | 可分配给特定租约的队列类型 |
+| **rate-limit**（*integer[/integer] [integer[/integer] [integer[/integer] [integer[/integer]]]];*；默认：） | 添加一条动态 simple queue，将 IP 的带宽限制为指定速率。要求租约为静态。格式为：rx-rate[/tx-rate] [rx-burst-rate[/tx-burst-rate] [rx-burst-threshold[/tx-burst-threshold] [rx-burst-time[/tx-burst-time]]]]。所有速率应为数字，可选用 'k'（1,000 倍）或 'M'（1,000,000 倍）。若未指定 tx-rate，则 rx-rate 也用作 tx-rate。tx-burst-rate、tx-burst-threshold 和 tx-burst-time 同理。若 rx-burst-threshold 和 tx-burst-threshold 均未指定（但已指定 burst-rate），则 rx-rate 和 tx-rate 用作突发阈值。若 rx-burst-time 和 tx-burst-time 均未指定，默认使用 1s。 |
+| ***routes***（[dst-address/mask] [gateway] [distance]；默认：***none***） | 客户端连接时在服务器上出现的路由。可以指定多条路由，以逗号分隔。此设置对 OpenVPN 将被忽略。 |
+| **server**（*string*） | 为此客户端提供服务的服务器名称 |
+| **use-src-mac**（*yes \| no*；默认：**no**） | 设置此选项后，服务器使用源 MAC 地址而非收到的 CHADDR 来分配地址。 |
+| **status**（waiting \| testing \| declined \| offered \| bound \| authorizing \| conflict） | 显示 DHCP <code>lease</code> 的状态：<ul><li><strong>waiting </strong>- 等待静态 DHCP 租约绑定</li><li><strong>testing </strong>- 检查 ARP 冲突</li><li><strong>declined </strong>- DHCP 客户端回复 decline 数据包</li><li><strong>offered </strong>- 服务器已向 DHCP 客户端提供地址，但尚未收到 DHCP 请求</li><li><strong>bound </strong>- DHCP 客户端已接受 DHCP 租约</li><li><strong>authorizing </strong>- 正在与 RADIUS 通信</li><li><strong>conflict </strong>- 检测到 ARP 冲突</li></ul> |
 
 #### 菜单特定命令 {#menu-specific-commands-2}
 

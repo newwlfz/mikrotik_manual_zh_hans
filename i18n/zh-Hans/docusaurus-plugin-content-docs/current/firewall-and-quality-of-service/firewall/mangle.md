@@ -9,7 +9,7 @@ tags:
   - 'packet-marking'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/mangle
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T04:45:58.131Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -33,7 +33,7 @@ Mangle 规则位于 IPv4 的 `/ip/firewall/mangle` 菜单和 IPv6 的 `/ipv6/fir
 
 默认防火墙会对已建立的连接启用 [FastTrack](/docs/firewall-and-quality-of-service/connection-tracking#fasttrack)，而经过 FastTrack 的数据包会绕过 Mangle 规则。需要查看连接的所有数据包的 Mangle 规则，只有在连接不被 FastTrack 处理时才会生效。关于标记连接的章节说明了具体做法。
 
-## Change MSS
+## 更改 MSS {#change-mss}
 
 由于封装开销，VPN 和 PPPoE 链路承载的数据包比以太网小。对于链路来说过大的数据包必须分片，但带有“Don't Fragment”标志的数据包无法分片，会被丢弃。在路径 MTU 发现（PMTUD）不起作用的链路上，这会导致使用大数据包的 TCP 连接中断：网页无法加载，FTP 和电子邮件出现问题。
 

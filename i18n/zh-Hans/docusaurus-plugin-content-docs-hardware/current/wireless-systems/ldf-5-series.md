@@ -3,6 +3,10 @@ title: "LDF 5-series"
 slug: /ldf-5-series
 source: https://manual.mikrotik.com/hardware/ldf-5-series
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ![LDF 5-series](/img/83cf6b346ad1683b.webp)
@@ -101,7 +105,7 @@ LDF（Lite dish feed）是一种内置天线的室外无线系统，用于安装
 
 ## 按钮和跳线 {#buttons-and-jumpers}
 
-reset 按钮有三种功能：
+`reset` 按钮有三种功能：
 
 - 在启动期间按住此按钮，直到 LED 开始闪烁，松开按钮即可重置 RouterOS 配置（总计 5 秒）；
 - 继续按住 5 秒，LED 常亮，此时松开可开启 CAP 模式。设备将开始寻找 CAPsMAN 服务器（总计 10 秒）；
@@ -161,7 +165,7 @@ FCC 警告：未经合规责任方明确批准的任何更改或改装都可能�
 - 短背射定向天线（21 dBi）；
 - 抛物面天线（24.5 dBi 和 27.0 dBi）。
 
-## OEM statement
+## OEM 声明 {#oem-statement}
 
 本模块仅用于 OEM 安装。因此，OEM 集成商负责确保最终用户没有用于拆卸、安装或修改本模块的手册说明。本模块仅限于移动或固定应用中的安装。OEM 集成商可以使用增益等于或低于本文档所列天线增益的天线（有关此主题的更多信息，请参阅 47 CFR 第 15.204(c)(4) 段）。MikroTik OEM RF 模块符合 FCC 规则与条例第 15 部分的要求。
 OEM 模块已获 FCC 认证，可与其他产品配合使用而无需进一步认证（依据 FCC 第 2.1091 节）。其他工作配置（包括涉及 47CFR 第 2.1093 段的便携式配置）以及不同的天线配置需要单独批准。OEM 必须遵守所有 47CFR 标签说明以及成品的要求。

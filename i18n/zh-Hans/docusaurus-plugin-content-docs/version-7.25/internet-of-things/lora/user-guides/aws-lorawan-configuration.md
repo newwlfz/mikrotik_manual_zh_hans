@@ -11,7 +11,7 @@ sidebar_label: "AWS LoRaWAN 配置"
 translated_at: "2026-12-17T06:11:13.460Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 :::info
@@ -84,7 +84,7 @@ translation_source: "llm"
 
 ### 服务器配置 {#server-configuration}
 
-#### LNS scenario
+#### LNS 场景 {#lns-scenario}
 
 转到 **IoT>LoRa>Servers** 选项卡，并添加一个新服务器：
 
@@ -103,7 +103,7 @@ translation_source: "llm"
 
 然后，**启用** LoRa 接口。
 
-#### CUPS scenario
+#### CUPS 场景 {#cups-scenario}
 
 转到 **IoT>LoRa>Servers** 选项卡，并添加一个新服务器：
 

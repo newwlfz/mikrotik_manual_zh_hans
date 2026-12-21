@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 6 月 9 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 6 月 9 日文档变更摘要。
@@ -24,7 +28,7 @@ sidebar_label: "文档更新 - 2026 年 6 月 9 日"
 
 -   **[BG77 Modem AT Commands](/docs/mobile-networking/bg77-modem-at-commands)**：将 BG77 调制解调器 AT 命令指南从 Hardware 移至 Mobile Networking 章节。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[Netwatch](/docs/cli-reference/tool/netwatch)**：为所有 netwatch 探测参数添加了说明。
 -   将原本合并在一起的 MPLS 和队列 CLI 参考页面拆分为每个子菜单单独一页，并将连接跟踪参数移至[专用页面](/docs/cli-reference/ip/firewall/connection/tracking)。

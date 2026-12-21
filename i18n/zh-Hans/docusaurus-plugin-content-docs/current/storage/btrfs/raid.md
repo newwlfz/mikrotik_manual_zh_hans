@@ -9,7 +9,7 @@ tags:
   - 'raid'
 source: https://manual.mikrotik.com/docs/storage/btrfs/raid
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:15:06.164Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -291,7 +291,7 @@ Btrfs 文件系统可以跨多个磁盘，并按数据类型（`data`、`meta`�
 
 对于仍然存在的磁盘，使用 `device=<disk-name>` 代替 `device-id`。之后在 `/disk/btrfs/filesystem/print` 中检查 `spaces`：所有 chunk 均具有原有的配置文件，并分布在新的一组磁盘上。
 
-## Expanding Btrfs-RAID
+## 扩展 Btrfs-RAID {#expanding-btrfs-raid}
 
 Btrfs 是一种在线文件系统，可通过向 RAID 添加更多成员轻松扩展。
 

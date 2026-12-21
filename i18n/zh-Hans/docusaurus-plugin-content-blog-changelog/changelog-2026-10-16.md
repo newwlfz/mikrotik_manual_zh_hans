@@ -8,6 +8,10 @@ tags:
   - label: "Documentation changelog"
     permalink: changelog
 sidebar_label: "文档更新 - 2026 年 10 月 16 日"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 2026 年 10 月 16 日文档变更摘要。
@@ -18,7 +22,7 @@ sidebar_label: "文档更新 - 2026 年 10 月 16 日"
 -   **[默认配置密码](/docs/getting-started/configuration-management/default-configuration-passwords)**：已更正：不存在可公开查询设备默认密码的途径；除贴纸外，唯一的数字来源是提供该设备的经销商所保存的密码数据库。
 -   **[含敏感参数的菜单列表](/docs/getting-started/configuration-management/list-of-menus-with-sensitive-parameters)**：新增介绍：除非使用 `show-sensitive`，否则敏感值不会包含在 `export` 和 `print` 输出中；除非关闭“Hide password”选项，否则 WinBox 会隐藏这些值；`user` 密码以哈希形式存储且绝不会被导出，即使使用 `show-sensitive` 也不例外。`/user` 行仅列出 `password`。
 
-## CLI Reference
+## CLI 参考 {#cli-reference}
 
 -   **[`/system/backup/save`](/docs/cli-reference/system/backup/save)**，**[`/system/backup/load`](/docs/cli-reference/system/backup/load)**：移除了“自 RouterOS v6.43 起”的版本限定语；参数描述已在实验环境中验证并重写（`save`：`name`、`password`、`encryption`，默认使用 `aes-sha256` 并支持旧版 `rc4`，以及 `dont-encrypt`；`load`：`name`、`password`、`force-v6-to-v7-configuration-upgrade`）。
 -   **[`/tool/traffic-generator`](/docs/cli-reference/tool/traffic-generator)**：为全部 14 个页面提供完整参数描述（见上文 Traffic Generator），包括默认值（`test-id` 为 0，`latency-distribution-max` 为 100us，`stats-samples-to-keep` 为 100）以及统计子菜单的列。

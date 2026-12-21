@@ -8,10 +8,10 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/wireless/wifi/interworking-for-wifi6
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "WiFi6 互通"
-translated_at: "2026-12-17T10:51:50.529Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
-translation_source: "tm"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 ## Interworking
@@ -53,16 +53,16 @@ Hotspot 2.0 是由 Wi-Fi Alliance 制定并拥有的规范，旨在让连接 Wi-
 | **uesa**（*yes \| no*；默认值：**no**） | 未经认证的紧急服务可访问（UESA）。<ul><li><code>no</code> - 表示无法通过此接入点访问未经认证的紧急服务；</li><li><code>yes</code> - 表示可通过此接入点访问更高层的未经认证的紧急服务。</li></ul> |
 | **venue**（*venue*；默认值：**unspecified**） | 指定接入点所在的场所。从可用值中选择。示例如下：<br/><code>venue=business-bank</code><br/><code>venue=mercantile-shopping-mall</code><br/><code>venue=educational-university-or-college</code><br/><br/> |
 
-### ANQP elements
+### ANQP 元素 {#anqp-elements}
 
 Access network query protocol（接入网络查询协议，ANQP）。探测响应和信标帧并未包含所有必要信息。为了让客户端设备在选择要关联的接入点之前获取更多信息，使用了 ANQP。接入点可在多个 ANQP 元素中存储信息。客户端设备将使用 ANQP 仅查询其感兴趣的信息。这减少了关联前所需的时间。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | **3gpp-raw** (*octet string in hex*; Default: ) | 蜂窝网络通告信息：国家和网络代码。这有助于 Hotspot 2.0 客户端选择接入点以接入 3GPP 网络。有关该字段的格式，请参阅 3GPP TS 24.302（附录 H）。查询时，该值会在 ANQP 响应中发送。 |
 | **3gpp-info**(*number/number*; Default: ) | 蜂窝网络通告信息：国家和网络代码。这有助于 Hotspot 2.0 客户端选择接入点以接入 3GPP 网络。格式为“mcc/mnc”。可用逗号分隔来定义多个 mcc/mnc 对。 |
 | **authentication-types** (*dns-redirection:`url` \| https-redirection:`url` \| online-enrollment:`url` \| terms-and-conditions:`url`*; Default: ) | 仅当 asra 设置为 <code>yes</code> 时该属性才生效。<code>url</code> 的值是可选的，如果选择了 <code>dns-redirection</code> 或 <code>online-enrollment</code>，则无需设置。要将 <code>url</code> 的值设置为空字符串，请使用双引号。例如：<br/><code>authentication-types=online-enrollment:""</code><br/> |
-| **connection-capabilities** (*number:number:closed\|open\|unknown*; Default: ) | 该选项用于提供有关允许的 IP 协议和端口的信息。该信息可在 ANQP 响应中提供。第一个数字表示 IP 协议号，第二个数字表示端口号。<ul><li><code>closed</code> - 协议和端口组合不被允许时设置；</li><li><code>open</code> - 协议和端口组合被允许时设置；</li><li><code>unknown</code> - 协议和端口组合为允许或不允许时设置。</li></ul> 例如：<br/><code>connection-capabilities=6:80:open,17:5060:closed</code><br/><br/> 在接入点上设置这样的值，可告知正在连接该接入点的无线客户端：HTTP（6 - TCP，80 - HTTP）被允许，而 VoIP（17 - UDP；5060 - VoIP）不被允许。<br/>该属性不会限制或允许这些协议和端口的使用，它只是向正在连接接入点的站点设备提供信息。 |
+| **connection-capabilities** (*number:number:closed\|open\|unknown*; Default: ) | 该选项用于提供有关允许的 IP 协议和端口的信息。该信息可在 ANQP 响应中提供。第一个数字表示 IP 协议号，第二个数字表示端口号。<ul><li><code>closed</code> - 协议和端口组合不被允许时设置；</li><li><code>open</code> - 协议和端口组合被允许时设置；</li><li><code>unknown</code> - 协议和端口组合为允许或不允许时设置。</li></ul> 例如：<br/><code>connection-capabilities=6:80:open,17:5060:closed</code><br/><br/> 在接入点上设置该值，可告知正在连接该接入点的无线客户端：HTTP（6 - TCP，80 - HTTP）被允许，而 VoIP（17 - UDP；5060 - VoIP）不被允许。<br/>该属性不会限制或允许这些协议和端口的使用，它只是向正在连接接入点的站点设备提供信息。 |
 | **domain-names** (*list of strings*; Default: ) | 零个或多个完全限定域名（FQDN），用于指示运营该 Hotspot 的实体。正在连接接入点的站点可以请求该 ANQP 属性，并检查其拥有凭据的域名中是否存在后缀匹配。 |
 | **ipv4-availability** (*double-nated \| not-available \| port-restricted \| port-restricted-double-nated \| port-restricted-single-nated \| public \| single-nated \| unknown*; Default: **not-available**) | 有关可用的 IPv4 地址及接入方式的信息。<ul><li><code>not-available</code> - 地址类型不可用；</li><li><code>public</code> - 公网 IPv4 地址可用；</li><li><code>port-restricted</code> - 端口受限的 IPv4 地址可用；</li><li><code>single-nated</code> - 单重 NAT 的私有 IPv4 地址可用；</li><li><code>double-nated</code> - 双重 NAT 的私有 IPv4 地址可用；</li><li><code>port-restricted-single-nated</code> - 端口受限的 IPv4 地址和单重 NAT 的 IPv4 地址可用；</li><li><code>port-restricted-double-nated</code> - 端口受限的 IPv4 地址和双重 NAT 的 IPv4 地址可用；</li><li><code>unknown</code> - 地址类型的可用性未知。</li></ul> |
 | **ipv6-availability** (*available \| not-available \| unknown*; Default: **not-available**) | 有关可用的 IPv6 地址及接入方式的信息。<ul><li><code>not-available</code> - 地址类型不可用；</li><li><code>available</code> - 地址类型可用；</li><li><code>unknown</code> - 地址类型的可用性未知。</li></ul> |

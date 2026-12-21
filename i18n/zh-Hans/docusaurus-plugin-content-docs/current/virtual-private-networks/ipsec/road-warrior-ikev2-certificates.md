@@ -9,10 +9,10 @@ tags:
   - 'certificates'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/ipsec/road-warrior-ikev2-certificates
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "tm"
+translation_source: "llm"
 sidebar_label: "使用证书的 Road warrior"
 ---
 
@@ -52,7 +52,7 @@ add name=rw-client1 common-name=rw-client1 key-usage=tls-client
 sign rw-client1 ca=ca
 ```
 
-### IPsec configuration
+### IPsec 配置 {#ipsec-configuration}
 
 添加配置文件和提议。`pfs-group=none` 可避免与其他厂商客户端之间的兼容问题：
 
@@ -181,7 +181,7 @@ Columns: ID, STATE, UPTIME, PH2-TOTAL, REMOTE-ADDRESS, DYNAMIC-ADDRESS
 - 仅当 `split-include` 为 0.0.0.0/0 时，macOS 和 iOS 才会使用 `system-dns` 和 `static-dns` 中的 DNS 服务器。
 - 某些客户端可以在阶段 2 中使用另一个 PFS 组。在提议中使用 `pfs-group=none` 以避免出现问题。
 
-## RouterOS client
+## RouterOS 客户端 {#routeros-client}
 
 将 PKCS12 文件复制到客户端路由器并导入：
 

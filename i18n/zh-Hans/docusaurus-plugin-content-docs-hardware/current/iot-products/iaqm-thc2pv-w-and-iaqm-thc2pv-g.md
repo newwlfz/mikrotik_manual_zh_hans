@@ -4,6 +4,10 @@ slug: /iaqm-thc2pv-w-and-iaqm-thc2pv-g
 source: https://manual.mikrotik.com/hardware/iaqm-thc2pv-w-and-iaqm-thc2pv-g
 captured_at: '2026-12-21T07:33:13.116Z'
 sidebar_label: "IAQM-THC2PV-W 和 IAQM-THC2PV-G"
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/iaqm-thc2pv-w-and-iaqm-thc2pv-g-927674a7391e482b2eba3c445347e3bd.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -280,7 +284,7 @@ Mikrotīkls SIA 特此声明，无线电设备 IAQM-THC2PV-W 和 IAQM-THC2PV-G �
 
 本设备上的 CE 标志符合适用的英国法规要求。
 
-### Bluetooth / IEEE 802.15.4 (LR-WPAN)
+### 蓝牙 / IEEE 802.15.4（LR-WPAN） {#bluetooth--ieee-802154-lr-wpan}
 
 | 工作频率 / 输出功率 | Bluetooth LE | 2400-2483.5 MHz / 8 dBm（最大 EIRP） |
 | --- | --- | --- |

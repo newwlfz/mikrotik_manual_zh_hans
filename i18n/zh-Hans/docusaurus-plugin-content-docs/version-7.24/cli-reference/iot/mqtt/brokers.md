@@ -2,9 +2,9 @@
 title: "brokers"
 source: https://manual.mikrotik.com/docs/7.24/cli-reference/iot/mqtt/brokers
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-12T20:35:22.190Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 

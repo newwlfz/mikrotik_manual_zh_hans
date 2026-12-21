@@ -8,7 +8,7 @@ tags:
   - 'filtering'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/firewall/filter
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -519,7 +519,7 @@ add chain=forward action=accept src-address-list=allowed \
 add chain=forward action=drop comment="Drop everything else"
 ```
 
-## RAW filtering
+## RAW 过滤 {#raw-filtering}
 
 防火墙RAW表在连接跟踪之前丢弃或旁路数据包，从而降低CPU负载。它非常适合缓解DoS和DDoS攻击。
 

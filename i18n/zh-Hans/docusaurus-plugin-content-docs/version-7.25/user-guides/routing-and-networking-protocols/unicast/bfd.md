@@ -8,7 +8,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "memory"
+translation_source: "tm"
 ---
 
 **Bidirectional Forwarding Detection**（**BFD**）是一种低开销、短时协议，用于检测两个转发引擎之间双向路径上的故障。这包括物理接口、子接口、数据链路，并尽可能包括转发引擎本身，且所有这些都具有极低时延。它独立于介质、数据协议和路由协议运行。
@@ -57,7 +57,7 @@ add address-list=bgp_allow_bfd
 
 配置中未显式列出的任何内容默认均被禁止。
 
-### BFD with BGP
+### BFD 与 BGP {#bfd-with-bgp}
 
 要为 [BGP](/docs/user-guides/routing-and-networking-protocols/unicast/bgp) 会话启用 BFD，请在 [`/routing/bgp/connection`](/docs/cli-reference/routing/bgp/connection#use-bfd) 菜单中为所需条目设置 [`use-bfd`](/docs/cli-reference/routing/bgp/connection)。
 
@@ -79,7 +79,7 @@ Flags: E - established
      last-started=2023-05-19 09:54:04 prefix-count=3853 
 ```
 
-### BFD with OSPF
+### BFD 与 OSPF {#bfd-with-ospf}
 
 要为 [OSPF](/docs/user-guides/routing-and-networking-protocols/unicast/ospf) 邻居启用 BFD，请在 [`/routing/ospf/interface-template`](/docs/cli-reference/routing/ospf/interface-template#use-bfd) 菜单中的所需条目上设置 [`use-bfd`](/docs/cli-reference/routing/ospf/interface-template)。
 

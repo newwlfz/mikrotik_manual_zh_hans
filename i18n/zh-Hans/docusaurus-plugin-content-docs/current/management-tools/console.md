@@ -249,7 +249,7 @@ Columns: NAME, MTU, ARP, VLAN-ID, INTERFACE, MAC-ADDRESS
 由于“Safe Mode”在用户会话中运行并保存配置更改，因此对于需要重启的命令（例如重置配置或从备份恢复），它会被忽略。
 :::
 
-### HotLock Mode
+### HotLock 模式 {#hotlock-mode}
 
 启用 HotLock 模式后，命令会自动补全。
 
@@ -339,7 +339,7 @@ RouterOS 控制台内置内部聊天系统，可用于远程位置的管理员�
 - `log-script-errors` 将后台运行的脚本错误写入日志。默认：`yes`。
 - `tab-width` 设置全屏编辑器中的制表符宽度。默认：`4`。
 
-## Built-in Help
+## 内置帮助 {#built-in-help}
 
 控制台提供内置帮助。一般规则是：帮助会显示在按下 <kbd>F1</kbd> 的位置可输入的内容（类似于按两次 <kbd>Tab</kbd> 键，但采用详细形式并附带说明）。例如，在 `/ip/address/` 后按 <kbd>F1</kbd> 会列出该菜单的命令及简短说明，并以 `Press F1 for general console usage help` 结束。
 

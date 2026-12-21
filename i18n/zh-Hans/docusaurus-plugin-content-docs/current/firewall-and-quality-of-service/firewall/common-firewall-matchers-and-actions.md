@@ -11,7 +11,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T04:16:59.345Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "常用防火墙匹配器与动作"
 ---
 
@@ -98,7 +98,7 @@ Flags: D - DYNAMIC
 
 对于自带计数或状态的匹配条件（如 `nth`、`limit` 和 `dst-limit`），顺序很重要：它们只能看到已通过其前面所有匹配条件的数据包。例如，在同时包含 `protocol=icmp` 和 `limit` 的规则中，只有 ICMP 数据包会消耗限额：`protocol` 匹配条件不在这些列表中，路由器会在 `limit` 之前检查它。在同时包含 `nth` 和 `limit` 的规则中，限制只统计 `nth` 已选中的数据包。超出限额的数据包不匹配该规则，由链中的下一条规则处理。`log` 排在最后：只有当数据包匹配规则的所有匹配条件时，规则才会写入日志条目。
 
-### For IPv4
+### 适用于 IPv4 {#for-ipv4}
 
 1. 源 MAC 地址
 2. 入接口和出接口
@@ -140,7 +140,7 @@ Flags: D - DYNAMIC
 38. 目标限制
 39. 日志
 
-### For IPv6
+### 适用于 IPv6 {#for-ipv6}
 
 1. 地址类型
 2. 地址列表

@@ -61,7 +61,7 @@ Nv2 协议与任何其他可用的无线协议或实现均不兼容，也不以�
 
 ## Nv2 与 Nstreme 和 802.11 的对比 {#how-nv2-compares-with-nstreme-and-80211}
 
-### Nv2 vs 802.11
+### Nv2 与 802.11 {#nv2-vs-80211}
 
 Nv2 与 802.11 的主要区别：
 
@@ -77,7 +77,7 @@ Nv2 与 Nstreme 的主要区别：
 * 降低传播延迟开销：Nv2 无需逐个轮询客户端；因此可以根据到客户端的估计距离（传播延迟）创建上行调度，使介质的使用最为高效。这可提升吞吐量，在 PtMP 配置中尤为明显。
 * 对延迟的控制更强：更低的开销、可调的周期大小以及 QoS 特性，使网络中的延迟更易于控制。
 
-## Configuring Nv2
+## 配置 Nv2 {#configuring-nv2}
 
 **wireless-protocol** 设置用于控制选择并使用哪种无线协议。请注意，该设置的含义取决于接口角色（AP 或客户端），而接口角色由接口的 **mode** 设置决定。下表列出了 **wireless-protocol** 的可能取值及其含义。
 
@@ -130,7 +130,7 @@ Nv2 与 Nstreme 的主要区别：
 * 客户端连接困难，或因 “ranging timeout” 错误而断开连接：检查 **Nv2-cell-radius** 设置是否配置得当。
 * 长距离链路信号和速率正常，吞吐量却意外偏低：尝试增大 **tdma-period-size** 设置。
 
-## Nv2 AP Synchronization
+## Nv2 AP 同步 {#nv2-ap-synchronization}
 
 该功能可减少相互之间的干扰，使同一地点上的多个 MikroTik Nv2 AP 更好地共存。该功能会同步同一频率上各 AP 的发送/接收时间窗口，从而使所有已同步的 MikroTik Nv2 AP 在同一时间发送/接收。这样，同一地点上的多个 AP 便可复用同一无线频率，为频率规划提供更大的灵活性。
 

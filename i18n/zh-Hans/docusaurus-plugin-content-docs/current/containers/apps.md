@@ -8,7 +8,7 @@ tags:
   - 'security'
 source: https://manual.mikrotik.com/docs/containers/apps
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T11:29:26.667Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -240,11 +240,11 @@ url-path: /admin
 
 UI URL 随后以 `/admin` 结尾。
 
-## YAML reference
+## YAML 参考 {#yaml-reference}
 
 YAML 文档定义一个应用。应用级部分包含元数据，`services` 部分包含一个或多个 Container 定义。
 
-### App-level fields
+### 应用级字段 {#app-level-fields}
 
 | 字段 | 类型 | 描述 |
 | :-- | :-- | :-- |

@@ -12,7 +12,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T03:47:46.515Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 REST API 通过 HTTP 提供对 RouterOS 命令行的访问。每个菜单对应 `/rest` 下的 URL：`/ip/address` 菜单为 `https://192.168.88.1/rest/ip/address`。JSON 请求可读取、创建、更改和删除配置，并可运行任意控制台命令。脚本、监控系统、自动化工具和 Web 仪表板使用该 API 在不依赖 WinBox 或 SSH 的情况下管理路由器。
@@ -487,7 +487,7 @@ curl --cacert rest-ca.crt -u admin -X POST \
 
 如需在指定位置创建规则，请在 `PUT` 请求体中添加 `place-before`，其值为紧随其后的规则的 ID。
 
-### Read SNMP OIDs
+### 读取 SNMP OID {#read-snmp-oids}
 
 带 `oid` 的 `print` 返回每个具有 SNMP OID 的属性的 OID，而非其值：
 
@@ -608,7 +608,7 @@ HTTP 状态码表示请求是否成功。当请求失败（状态码为 400 或�
 - 通过 `/user/set`（password、`disabled`、`address`）或 `/user/remove` 对用户所做的更改将对下一个请求生效。对用户所属组策略的更改将在登录续期时生效，续期最迟在 10 分钟后进行。
 - 同一用户的请求逐个运行；不同用户的请求并行运行。
 
-### JSON format
+### JSON 格式 {#json-format}
 
 路由器大致遵循 ECMA-404 JSON 标准：
 

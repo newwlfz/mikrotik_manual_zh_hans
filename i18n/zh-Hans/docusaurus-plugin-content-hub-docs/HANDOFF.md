@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -80,7 +80,7 @@ translation_source: "llm"
 - **版本**：`data/manifests/current-version.json`（当前）+ `versions.json`（归档）。`config/mirror.yml` 不再列出各版本。
 - **语言区域**：`docusaurus.config.ts` 中的 `i18n.locales` / `i18n.defaultLocale`，由 `tools/lib/site-config.mjs#resolveLocales()` 解析。`config/mirror.yml` 曾有一个 `locales:` 列表，但没有任何脚本读取它；该列表已被删除——不要把它加回来。
 
-## 4. Pipeline
+## 4. 流水线 {#4-pipeline}
 
 入口点（`guides/PIPELINE.md` 包含完整约定；`translate` 已移至各语言区域仓库，因此本仓库只有前四个入口点外加部署门禁）：
 

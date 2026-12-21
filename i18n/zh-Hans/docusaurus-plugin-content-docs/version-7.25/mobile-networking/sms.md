@@ -46,7 +46,7 @@ translation_source: "tm"
 | **sms-storage** (*string*) | 选择保存已接收 SMS 的存储位置（modem/sim）。 |
 | **status-report-request** (*yes \| no*; 默认值：yes) | 设置为“no”后，不会请求确认消息，该消息用于指示文本消息是否已成功发送给接收方。 |
 
-## USSD messages
+## USSD 消息 {#ussd-messages}
 
 USSD（Unstructured Supplementary Service Data）消息可用于与移动网络运营商通信，以获取附加信息、启用附加服务或为预付费卡充值。可以使用 AT 命令处理 USSD 消息（不同调制解调器上的命令可能不同，甚至可能被阻止）。
 

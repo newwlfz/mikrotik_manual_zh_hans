@@ -3,7 +3,7 @@ title: "TG-LR82 / TG-LR92 用户手册"
 slug: /tg-lr-setup-guide
 source: https://manual.mikrotik.com/hardware/tg-lr-setup-guide
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-20T17:53:41.449Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -128,11 +128,11 @@ sidebar_label: "TG-LR82 / TG-LR92 用户手册"
 
 设备支持通过 DeviceTimeReq MAC 命令进行可选的时间同步。要配置参数或请求立即同步，请参阅命令 [lora clk-sync](./hardware/tg-lr-setup-guide/#lora-clk-sync)。
 
-#### Class B
+#### B 类 {#class-b}
 
 设备支持 Class B 操作。可通过 [lora class](./hardware/tg-lr-setup-guide/#lora-class) 手动请求 Class B 操作，也可使用 [lora cfg-class-b](./hardware/tg-lr-setup-guide/#lora-cfg-class-b) 将设备配置为入网时自动切换到 Class B。
 
-#### ADR Configuration
+#### ADR 配置 {#adr-configuration}
 
 可以使用 [lora adr-cfg](./hardware/tg-lr-setup-guide/#lora-adr-cfg) 禁用网络 ADR 并设置固定数据速率。
 
@@ -1764,7 +1764,7 @@ app profile 5,1
 
 <span id="door-window-switch"></span>
 
-#### Door/Window Switch
+#### 门/窗开关 {#doorwindow-switch}
 
 使用 profile 5。设备每 6 小时发送一次 [current-state](./hardware/tg-lr-setup-guide/#current-state)，并在磁开关状态变化时立即上报：
 
@@ -1829,7 +1829,7 @@ app profile 5,1
 
 预期的上行内容为 [device-orientation](./hardware/tg-lr-setup-guide/#device-orientation) 加上一个 [device-events](./hardware/tg-lr-setup-guide/#device-events) 帧，该帧包含测量得到的 [angle_ema](./hardware/tg-lr-setup-guide/#angle-ema) 以及 *data_rule* 1。*orient-cnt* 20 在 3 秒的方向轮询间隔下将 EMA 时间常数设置为约 30 秒。该示例将配置文件 5 设为默认。
 
-#### Magnet-Only Setup
+#### 仅磁吸安装 {#magnet-only-setup}
 
 使用场景：为门窗安装准备 TG-LR 设备，且不使用任何下行链路。设备初始处于 [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown) 状态，因此先应用设置，最后再激活设备。
 
@@ -1871,7 +1871,7 @@ app profile 5,1
 
 <span id="day-night-profiles"></span>
 
-#### Day/Night Profiles
+#### 日间/夜间配置文件 {#daynight-profiles}
 
 使用出厂默认配置文件 0 进行日间遥测，使用配置文件 5 进行稀疏夜间遥测：
 

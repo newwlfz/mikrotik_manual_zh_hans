@@ -7,7 +7,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T08:16:30.229Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "HTTPS post 与 Azure 配置"
 ---
 
@@ -71,7 +71,7 @@ Azure 提供了许多不同的选项和服务，其中许多选项/服务都有�
 
 至此，Azure 部分的配置已完成。
 
-## RouterOS configuration
+## RouterOS 配置 {#routeros-configuration}
 
 本指南使用 [KNOT](https://mikrotik.com/product/knot) 作为网关，并借助一个专为 KNOT 创建的脚本发布数据。在具体应用场景中，你可以使用任意 RouterOS 设备发送所需的数据。
 

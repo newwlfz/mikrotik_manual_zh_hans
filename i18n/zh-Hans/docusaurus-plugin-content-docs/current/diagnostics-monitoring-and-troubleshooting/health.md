@@ -9,7 +9,7 @@ tags:
   - 'temperature'
 source: https://manual.mikrotik.com/docs/diagnostics-monitoring-and-troubleshooting/health
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -125,7 +125,7 @@ Columns: NAME, VALUE, TYPE
 
 有三个参数可启动风扇：PoE-out 功耗、SFP 温度和 CPU 温度。当其中一个参数超过最佳值时，风扇启动。
 
-### PoE-out consumption
+### PoE-out 功耗 {#poe-out-consumption}
 
 如果设备具有 PoE-out，则风扇 RPM 将按下表变化：
 
@@ -170,7 +170,7 @@ PWM 和 DC 风扇对风扇控制的反应不同。PWM 风扇会以线性方式�
 
 ## 监控健康状况并获取告警 {#monitor-health-and-get-alerts}
 
-### Fault LEDs
+### 故障 LED {#fault-leds}
 
 某些设备可以使用 LED 指示硬件故障。当风扇停止工作时，使用 `fan-fault` LED 类型点亮 LED：
 

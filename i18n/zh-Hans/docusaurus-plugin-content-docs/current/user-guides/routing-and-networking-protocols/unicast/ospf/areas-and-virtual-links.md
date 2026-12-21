@@ -8,7 +8,7 @@ tags:
   - 'ospf'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/ospf/areas-and-virtual-links
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -56,7 +56,7 @@ OSPF 可以具有 5 种区域类型，通过 [`type`](/docs/cli-reference/routin
 - 完全末节 - 一种末节区域，同样不接受区域间路由，仅接受来自 ABR 的默认路由。
 - 非完全末节（NSSA） - 末节区域的一种变体，其中路由器可以导入外部路由。
 
-## LSA types
+## LSA 类型 {#lsa-types}
 
 在继续深入了解每种区域类型之前，请先熟悉 LSA 类型：
 

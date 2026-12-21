@@ -326,7 +326,7 @@ Hijacking Safe Mode from someone - unroll/release/don't take it [u/r/d]:
 由于“Safe Mode”在用户会话中运行并保存配置更改，因此对于需要重启的命令（例如重置配置或从备份恢复），它会被忽略。
 :::
 
-### HotLock Mode
+### HotLock 模式 {#hotlock-mode}
 
 启用 HotLock 模式后，命令会自动补全。
 
@@ -435,7 +435,7 @@ admin: ready to break internet?
 
 在 [`/console/settings`](/docs/cli-reference/console/settings) 菜单中，可以启用一个选项，将文件名中的保留字符替换为下划线。
 
-## Built-in Help
+## 内置帮助 {#built-in-help}
 
 控制台提供内置帮助。按 <kbd>F1</kbd> 可获取控制台通用用法帮助。一般规则是：帮助会显示在按下 <kbd>F1</kbd> 的位置可以输入的内容（类似于连按两次 <kbd>Tab</kbd> 键，但以详细形式呈现并附带说明）。
 

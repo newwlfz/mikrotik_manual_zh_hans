@@ -8,7 +8,7 @@ tags:
   - 'packet-flow'
 source: https://manual.mikrotik.com/docs/firewall-and-quality-of-service/packet-flow-in-routeros
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-20T15:53:59.930Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -377,7 +377,7 @@ H - hw-offloaded; + - ecmp
 启用 `vlan-filtering` 的网桥所添加或移除的 VLAN 头与逻辑接口无关。请参阅本页的网桥部分。
 :::
 
-## IPsec policies
+## IPsec 策略 {#ipsec-policies}
 
 IPsec 没有逻辑接口。路由器根据 IPsec 策略匹配数据包。
 

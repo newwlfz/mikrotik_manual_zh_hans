@@ -10,7 +10,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T03:47:46.515Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本节介绍 RouterOS 的 Container 支持，涵盖 Container 配置、虚拟以太网接口、存储和应用示例。可通过本节在 RouterOS 设备上运行受支持的容器化服务。
@@ -64,7 +64,7 @@ Container 软件包兼容 **arm, arm64** 和 **x86** 架构。使用远程镜像
 
 ## 示例 {#examples}
 
-### Running Pi-hole
+### 运行 Pi-hole {#running-pi-hole}
 
 #### 前提条件 {#prerequisites}
 

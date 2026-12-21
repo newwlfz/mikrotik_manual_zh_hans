@@ -11,7 +11,7 @@ sidebar_label: "使用 HTTP POST 进行 GPS 跟踪"
 translated_at: "2026-12-17T07:12:59.075Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 本文介绍如何使用 RouterOS 的 GPS 功能和脚本创建一个简单的车辆跟踪系统。
@@ -29,7 +29,7 @@ translation_source: "llm"
 - RouterOS。
 - 在 RouterOS 中将 GPS 格式设置为 **dd**。
 
-## RouterOS script
+## RouterOS 脚本 {#routeros-script}
 
 可在 Scheduler 工具中以 1s 的间隔运行此脚本，使坐标每 1 秒发送一次。
 

@@ -165,7 +165,7 @@ delay 1000ms
 
 第二个脚本可用于启用 WWAN 优先级，并将 GPS 坐标发布到您选择的服务器。可以使用任何受支持的协议，例如 HTTPS post（fetch）或 MQTT 来发布坐标。
 
-### 1st script
+### 第 1 个脚本 {#1st-script}
 
 以下脚本将自动创建一个 scheduler：
 
@@ -326,7 +326,7 @@ add name="GPS/WWAN enabler" on-event=":delay 30s\r\
 
 当全部 3 个条件都满足且 scheduler 就绪后，重启设备，脚本才会生效。
 
-### 2nd script
+### 第二个脚本 {#2nd-script}
 
 第二个脚本用于采集 GPS 坐标并将其进一步发送到服务器。
 

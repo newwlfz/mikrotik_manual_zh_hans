@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-21T04:52:41.242Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 MikroTik RouterOS 针对 IPv4 和 IPv6 地址族实现 Label Distribution Protocol（RFC 3036、RFC 5036 和 RFC 7552）。LDP 是一种协议，负责执行一系列过程并交换消息；标签交换路由器（LSR）将网络层路由信息直接映射到数据链路层交换路径，从而通过这些过程在网络中建立标签交换路径（LSP）。
@@ -32,7 +32,7 @@ MikroTik RouterOS 针对 IPv4 和 IPv6 地址族实现 Label Distribution Protoc
 /ip/address/add address=10.255.255.1/32 interface=lo
 ```
 
-### IP connectivity
+### IP 连通性 {#ip-connectivity}
 
 LDP 为活动路由分发标签，因此基本要求是正确配置 IP 路由。LDP 默认会为活动的 IGP 路由（即直连路由、静态路由以及由路由协议学习到的路由，BGP 除外）分发标签。
 
@@ -146,7 +146,7 @@ Columns: ADDRESS, LOSS, SENT, LAST, AVG, BEST, WORST, STD-DEV
 
 ```
 
-### LDP Setup
+### LDP 设置 {#ldp-setup}
 
 为了开始分发标签，在连接其他 LDP 路由器的接口上启用 LDP，而在连接客户网络的接口上不启用 LDP。
 

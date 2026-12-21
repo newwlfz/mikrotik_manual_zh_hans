@@ -8,9 +8,9 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/network-management/cloud
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "云"
-translated_at: "2026-12-17T07:43:09.459Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 ---
 
@@ -91,7 +91,7 @@ MikroTik 为 RouterOS 设备提供免费的云服务。这些服务可为路由�
 
 当无法从互联网直接访问路由器时，Back To Home 和 File Share 会通过 MikroTik 中继服务器建立连接。路由器会与最近的中继服务器保持连接，客户端通过该连接访问路由器。流量始终保持端到端加密：密钥只存在于路由器和客户端上，因此中继服务器无法读取数据。
 
-### DDNS updates
+### DDNS 更新 {#ddns-updates}
 
 - 该名称由设备序列号的小写形式后接 `.sn.mynetname.net` 组成。它会解析为 `public-address`，生存时间（TTL）为 60 秒；当路由器还具有 `public-address-ipv6` 时，也会解析为该地址。
 - 在 NAT 后面，路由器无法在自己的接口上看到其公网地址，此时路由器每分钟发送一次更新。

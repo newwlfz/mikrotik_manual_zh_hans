@@ -9,7 +9,7 @@ captured_at: '2026-12-12T06:33:11.813Z'
 translated_at: "2026-12-17T09:42:25.048Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 Point-to-Point Tunneling Protocol（PPTP）是一种旧式 VPN 协议，用于为远程访问连接封装 PPP 流量。许多操作系统和网络设备都广泛支持 PPTP，因此在以兼容性为先的环境中，部署和配置都非常简单。
@@ -39,7 +39,7 @@ PPTP 为每个客户端会话支持 PPP 认证、加密和计费机制。认证�
 
 ![](/img/35df5d1aa3979ebf.webp)
 
-### PPTP Client
+### PPTP 客户端 {#pptp-client}
 
 以下示例演示如何使用用户名 “MT-User”、密码 “StrongPass” 和服务器 192.168.62.2 配置 PPTP 客户端：
 
@@ -52,7 +52,7 @@ Flags: X - disabled; R - running
       dial-on-demand=no allow=pap,chap,mschap1,mschap2 
 ```
 
-### PPTP Server
+### PPTP 服务器 {#pptp-server}
 
 在另一侧，启用 PPTP 服务器，并为特定用户创建 PPP secret：
 

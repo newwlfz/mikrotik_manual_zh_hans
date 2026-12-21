@@ -11,7 +11,7 @@ sidebar_label: "Kaa IoT 配置"
 translated_at: "2026-12-17T06:11:13.460Z"
 translation_provider: "opencode-go"
 translation_model: "subq-savant-1.4-free"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 [MQTT](/docs/internet-of-things/mqtt/kaa-iot-setup) 和 [HTTP](/docs/system-information-and-utilities/fetch) 是传输各类数据时最常用的协议之一。这两种协议在各类 IoT 部署中都被大量使用，并且 [RouterOS](/docs/getting-started/software-specifications) 对两者均提供支持。
@@ -68,7 +68,7 @@ b) 在“**Home>Device management>Devices**”下，单击“**Add device**”�
 
 接下来只需使用 MQTT 或 HTTP 将路由器连接到服务器，发布一些数据，并自定义第一个仪表板，以便更轻松地将其可视化。
 
-## RouterOS configuration
+## RouterOS 配置 {#routeros-configuration}
 
 首先，设备必须能够访问互联网。请参阅[首次配置](/docs/getting-started/first-time-configuration)指南。
 

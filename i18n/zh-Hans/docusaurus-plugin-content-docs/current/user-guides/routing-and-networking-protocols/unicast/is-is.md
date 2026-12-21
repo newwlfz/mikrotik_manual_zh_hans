@@ -8,7 +8,7 @@ tags:
   - 'routing'
 source: https://manual.mikrotik.com/docs/user-guides/routing-and-networking-protocols/unicast/is-is
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T11:41:27.419Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -335,7 +335,7 @@ router isis
 
 在点到点链路上，请参阅关于三次握手的故障排查条目。
 
-## Monitor IS-IS
+## 监控 IS-IS {#monitor-is-is}
 
 - [`/routing/isis/neighbor`](/docs/cli-reference/routing/isis/neighbor) - 邻接关系及其状态。
 - [`/routing/isis/interface`](/docs/cli-reference/routing/isis/interface) - 模板创建的接口，以及正在使用的计时器和度量值。

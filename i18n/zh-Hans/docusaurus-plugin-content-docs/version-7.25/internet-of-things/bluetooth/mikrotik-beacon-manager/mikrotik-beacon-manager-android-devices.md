@@ -2,9 +2,9 @@
 title: "适用于 Android 设备的 MikroTik Beacon Manager"
 source: https://manual.mikrotik.com/docs/7.25/internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-beacon-manager-android-devices
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-17T05:43:30.311Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
-translation_model: "subq-savant-1.4-free"
+translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
 sidebar_label: "适用于 Android 设备的 MikroTik Beacon Manager"
 ---
@@ -193,11 +193,11 @@ DeviceName、MikroTik、[Eddystone-TLM](https://play.google.com/store/apps/detai
 
 ### 广告属性 {#advertisment-properties}
 
-| Property | Description |
+| 属性 | 描述 |
 | --- | --- |
 | **Connectable advertisements** (on/off) | 启用可连接广告。 |
 | **Channel 37** (on/off) | 在指定信道上启用广告。 |
-| **Channel 38**(on/off) | 在指定信道上启用广告。 |
+| **Channel 38** (on/off) | 在指定信道上启用广告。 |
 | **Channel 39** (on/off) | 在指定信道上启用广告。 |
 
 ### 预计电池寿命 {#estimated-battery-life}

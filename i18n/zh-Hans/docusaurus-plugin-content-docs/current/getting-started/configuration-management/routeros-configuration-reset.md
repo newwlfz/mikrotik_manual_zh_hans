@@ -8,7 +8,7 @@ tags:
   - 'led'
 source: https://manual.mikrotik.com/docs/getting-started/configuration-management/routeros-configuration-reset
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T05:45:46.251Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -95,7 +95,7 @@ LED 开始闪烁后，再继续按住按钮约 **5 秒**。当 LED 变为常亮�
 配置复位后，请取下跳线。否则每次重启时配置都会被复位。
 :::
 
-## WPS button
+## WPS 按钮 {#wps-button}
 
 部分设备带有 WPS 按钮，或带有同时可用作 WPS 按钮的复位按钮。WPS 无需输入密码即可连接无线客户端。部分型号还支持设备之间的 WPS 同步。
 有关某型号的 WPS 和复位按钮功能，请参阅设备的[用户手册](/docs/getting-started/configuration-management/hardware)。

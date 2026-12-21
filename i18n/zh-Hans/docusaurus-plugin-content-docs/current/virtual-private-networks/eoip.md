@@ -8,7 +8,7 @@ tags:
   - 'bridging'
 source: https://manual.mikrotik.com/docs/virtual-private-networks/eoip
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T12:11:35.278Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -36,7 +36,7 @@ EoIP 会为其发送的每个隧道帧增加 42 字节（8 字节带密钥的 GR
 
 所有 EoIP 属性均在 [`/interface/eoip`](/docs/virtual-private-networks/eoip) 和 [`/interface/eoipv6`](/docs/cli-reference/interface/eoipv6) CLI 参考中说明。
 
-## MAC addresses
+## MAC 地址 {#mac-addresses}
 
 为网桥上的每个隧道分配独立的 MAC 地址——生成树和 MAC 学习假设每个网桥端口都有不同的 MAC 地址。隧道的 MAC 地址自动生成为本地管理地址（例如 `FE:...`），RouterOS 也接受你设置的任何值。自动生成的地址无法保证在路由器之间唯一，因此在桥接环境中使用多个隧道时，请为每个隧道分配一个自己指定的不同地址：
 

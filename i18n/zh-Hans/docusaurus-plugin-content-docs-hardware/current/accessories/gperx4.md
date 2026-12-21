@@ -3,6 +3,10 @@ title: "GPeRx4"
 slug: /gperx4
 source: https://manual.mikrotik.com/hardware/gperx4
 captured_at: '2026-12-21T07:33:13.116Z'
+translated_at: "2026-12-21T09:33:50.284Z"
+translation_provider: "opencode-go"
+translation_model: "deepseek-v4.1-flash"
+translation_source: "llm"
 ---
 
 本指南可下载为 <a href="/assets/files/gperx4-d94eb6a4a4f43c315a48ec3c209cdf44.pdf" target="_blank" rel="noopener">PDF 文件</a>。
@@ -75,7 +79,7 @@ captured_at: '2026-12-21T07:33:13.116Z'
 - 3 个 PoE-out 802.3af/at 千兆以太网端口；
 - 1 个双针连接器 DC 电源输入，24-57 V DC。
 
-## LED status
+## LED 状态 {#led-status}
 
 设备的 LED 指示仅在打开机壳时可见：
 

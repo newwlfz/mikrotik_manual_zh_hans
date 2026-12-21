@@ -10,12 +10,12 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-19T10:43:40.281Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 ---
 
 RouterOS 内置 **SMB 服务器**，用于与网络客户端共享路由器上的文件夹；同时提供 **SMB 客户端**，可将远程 SMB 共享挂载为磁盘。两者都属于基础系统，无需 [Storage 软件包](/docs/storage)。
 
-## SMB server
+## SMB 服务器 {#smb-server}
 
 **子菜单：** `/ip/smb` **所需软件包：** `system`
 
@@ -97,7 +97,7 @@ Columns: NAME, DIRECTORY, REQUIRE-ENCRYPTION
 
 Linux 客户端使用如下命令连接，例如 `smbclient //192.168.88.1/backup -U mtuser`。SMB1 客户端无法连接。
 
-## SMB client
+## SMB 客户端 {#smb-client}
 
 **Sub-menu:** `/disk`
 

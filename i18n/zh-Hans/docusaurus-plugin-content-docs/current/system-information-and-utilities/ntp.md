@@ -8,10 +8,10 @@ tags:
   - 'time-synchronization'
 source: https://manual.mikrotik.com/docs/system-information-and-utilities/ntp
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-19T10:43:40.281Z"
+translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "memory"
+translation_source: "llm"
 ---
 
 RouterOS 在主 RouterOS 软件包中包含网络时间协议（NTP，[RFC 5905](https://www.rfc-editor.org/rfc/rfc5905.html)）客户端和服务器。客户端将路由器时钟与 NTP 服务器同步，服务器则将路由器时间分发给网络中的其他设备。两者默认均禁用。NTP 交换的是协调世界时（UTC）；显示时间所用的时区和夏令时规则在 [`/system/clock`](/docs/system-information-and-utilities/clock) 中配置。
@@ -111,7 +111,7 @@ Flags: D - DYNAMIC
 
 ## 技术细节 {#technical-details}
 
-### NTP logging
+### NTP 日志 {#ntp-logging}
 
 为 `ntp` 主题添加日志规则，以查看客户端的决策和数据包交换：
 
