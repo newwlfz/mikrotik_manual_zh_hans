@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T12:50:57.449Z",
- "finished_at": "2026-12-21T12:56:16.165Z",
+ "started_at": "2026-12-21T12:58:41.082Z",
+ "finished_at": "2026-12-21T13:06:07.391Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
@@ -32,8 +32,8 @@
   },
   {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | 高 | 时间关键型 PTP "
+   "reason": "not_translated",
+   "sample": "| Dante 优先级 | 用途 | DSCP 标记 | DSCP 数值 | | :-- | :-- | :-- | --: | | 高 | 时间关键型 PTP"
   },
   {
    "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
@@ -42,12 +42,12 @@
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "not_translated",
+   "reason": "echo",
    "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN 过滤"
   },
   {
    "file": "docs-7.24/bridging-and-switching.md",
-   "reason": "not_translated",
+   "reason": "echo",
    "sample": "| 功能 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✓ | | DHCP Snooping¹ | ✓ |"
   },
   {
@@ -77,27 +77,27 @@
   },
   {
    "file": "docs-7.25/bridging-and-switching.md",
-   "reason": "not_translated",
+   "reason": "echo",
    "sample": "| 功能 | HW Offload（硬件卸载） | | :-- | :--: | | STP/RSTP | ✓ | | MSTP | ✓ | | VLAN 过滤"
   },
   {
    "file": "docs-7.25/bridging-and-switching.md",
-   "reason": "echo",
+   "reason": "not_translated",
    "sample": "| 特性 | 硬件卸载（HW Offload） | | :-- | :--: | | STP/RSTP | ✗ | | MSTP | ✗ | | VLAN 过滤"
   },
   {
    "file": "docs-7.25/wireless/abgn/capsman.md",
-   "reason": "echo",
+   "reason": "structure",
    "sample": "| Property | Description | | :-- | :-- | | **channel** (*list*; Default: ) | 从 C"
   },
   {
    "file": "docs/cli-reference/iot/mqtt/brokers.md",
-   "reason": "echo",
+   "reason": "structure",
    "sample": "<ArgTableRow arg=\"W\" typ=\"Will message enabled\">The broker entry has a last will"
   },
   {
    "file": "docs/hardware/routerboard.md",
-   "reason": "model-kept-english-after-retry",
+   "reason": "not_translated",
    "sample": "- RBcAP-2nD (cAP) - RBcAPGi-5acD2nD (cAP ac) - RBwsAP5Hac2nD (wsAP ac lite) - RB"
   },
   {
@@ -107,23 +107,18 @@
   },
   {
    "file": "docs/bridging-and-switching/quality-of-service.md",
-   "reason": "not_translated",
+   "reason": "echo",
    "sample": "| Dante 优先级 | 用途 | DSCP 标签 | DSCP 值 | | :-- | :-- | :-- | --: | | High | 时间关键型 P"
   },
   {
    "file": "docs/internet-of-things/bluetooth.md",
-   "reason": "structure",
+   "reason": "echo",
    "sample": "| Property | Description | | :-- | :-- | | **ad-structures** (*string*; Default:"
   },
   {
    "file": "hardware/switches/netpower-lite-8p.md",
-   "reason": "echo",
-   "sample": "| 待机 | 2 · **容量 (Ah)** 小时，并保持启用状态，直至被阻止或重置 | 用于 UPS 应用场景的铅酸电池，很少循环使用，且必须始终保持满电。其"
-  },
-  {
-   "file": "hub-docs/FANOUT.md",
    "reason": "not_translated",
-   "sample": "| Hub 中的更改 | 必须推送的内容 | 必须重新构建的仓库 | 原因 | | --- | --- | --- | --- | | `locales.jso"
+   "sample": "| 待机 | 2 · **容量 (Ah)** 小时，并保持启用状态，直至被阻止或重置 | 用于 UPS 应用场景的铅酸电池，很少循环使用，且必须始终保持满电。其"
   }
  ],
  "policy_bilingual": {},
@@ -324,12 +319,12 @@
   ]
  },
  "pending": {
-  "blocks": 22,
+  "blocks": 21,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 18,
-  "units": 22,
+  "pages": 17,
+  "units": 21,
   "bySection": {
    "docs": {
     "blocks": 5,
@@ -350,12 +345,6 @@
     "descriptions": 0
    },
    "hardware": {
-    "blocks": 1,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "hub-docs": {
     "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
@@ -498,14 +487,6 @@
     "title": false,
     "sidebar_label": false,
     "description": false
-   },
-   {
-    "section": "hub-docs",
-    "path": "FANOUT.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
    }
   ],
   "pageListTruncated": false
@@ -544,9 +525,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 89172,
-  "completion": 57623,
-  "calls": 55
+  "prompt": 85285,
+  "completion": 42890,
+  "calls": 52
  },
  "model": "deepseek-v4.1-flash",
  "error": null
