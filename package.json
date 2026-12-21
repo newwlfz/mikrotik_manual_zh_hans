@@ -106,7 +106,9 @@
     "test:remark-root-refs": "node --test tools/build/remark-prefix-root-refs.test.mjs",
     "verify:dead-asset-refs": "node tools/verify/dead-asset-refs.mjs",
     "translate:sidebar-catalog": "node tools/translate/sync-sidebar-catalog.mjs",
-    "translate:titles": "node tools/translate/normalize-titles.mjs --apply"
+    "translate:titles": "node tools/translate/normalize-titles.mjs --apply",
+    "translate:anchors": "node tools/translate/normalize-anchors.mjs",
+    "translate:table-headers": "node tools/translate/normalize-table-headers.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",
