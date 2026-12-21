@@ -1,43 +1,28 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T03:02:29.877Z",
- "finished_at": "2026-12-21T03:09:49.318Z",
+ "started_at": "2026-12-21T03:12:40.198Z",
+ "finished_at": "2026-12-21T03:19:28.221Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 3,
- "translated_blocks": 3,
+ "translated": 0,
+ "translated_blocks": 0,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 3,
+ "llm_translated": 0,
  "tm_reused": 0,
- "pages": 9,
+ "pages": 8,
  "block_errors": [
   {
-   "file": "docs-7.24/authentication-authorization-accounting/dot1x.md",
-   "reason": "not_translated",
-   "sample": "| 属性 | 描述 | | :-- | :-- | | **auth-info** (*string*) | 认证信息：<br/><ul><li>dot1x</"
-  },
-  {
-   "file": "docs-7.24/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
-   "reason": "echo",
-   "sample": "| 菜单 | 参数名称 | 页面链接 | | :-- | :-- | :-- | | `/container` | password | [Container#"
-  },
-  {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "table-rows-untranslated:1",
+   "reason": "echo",
    "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
-   "file": "docs-7.25/authentication-authorization-accounting/dot1x.md",
-   "reason": "echo",
-   "sample": "| 属性 | 描述 | | :-- | :-- | | **auth-info**（*string*） | 认证信息：<br/><ul><li>dot1x</l"
-  },
-  {
    "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
-   "reason": "table-rows-untranslated:1",
+   "reason": "echo",
    "sample": "| | 过滤 | RAW | | :-- | :-- | :-- | | 内置链 | input、forward、output | prerouting、out"
   },
   {
@@ -299,9 +284,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 79017,
-  "completion": 54560,
-  "calls": 38
+  "prompt": 44554,
+  "completion": 26593,
+  "calls": 18
  },
  "model": "deepseek-v4.1-flash",
  "error": null

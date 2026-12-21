@@ -1,23 +1,23 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261221T030229Z-463136",
- "started_at": "2026-12-21T03:02:29.877Z",
- "started_ms": 1797822149877,
+ "run_id": "20261221T031240Z-96619f",
+ "started_at": "2026-12-21T03:12:40.198Z",
+ "started_ms": 1797822760198,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797823949877,
- "deadline": "2026-12-21T03:32:29.877Z",
+ "deadline_ms": 1797824560198,
+ "deadline": "2026-12-21T03:42:40.198Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-21T03:08:46.033Z",
- "stopped_ms": 1797822526033,
- "elapsed_ms": 376156,
- "headroom_ms": 1423844,
+ "finished_at": "2026-12-21T03:18:43.166Z",
+ "stopped_ms": 1797823123166,
+ "elapsed_ms": 362968,
+ "headroom_ms": 1437032,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
-  "page_index": 9
+  "page_index": 8
  },
  "completed": [
   "docs-7.24/authentication-authorization-accounting/dot1x.md",
@@ -25,12 +25,11 @@
   "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
   "docs-7.25/authentication-authorization-accounting/dot1x.md",
-  "docs-7.25/getting-started/configuration-management/list-of-menus-with-sensitive-parameters.md",
   "docs/getting-started/configuration-management.md",
   "docs/firewall-and-quality-of-service/firewall/raw.md",
   "hub-docs/CONTRACT.md"
  ],
- "completed_pages": 9,
+ "completed_pages": 8,
  "pending": {
   "blocks": 8,
   "titles": 0,
@@ -139,21 +138,21 @@
   "merged_entries": 53224
  },
  "counts": {
-  "translated": 3,
-  "llm_translated": 3,
+  "translated": 0,
+  "llm_translated": 0,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261221T003218Z-e996ff",
+  "run_id": "20261221T030229Z-463136",
   "locale": "zh-Hans",
-  "started_at": "2026-12-21T00:32:18.385Z",
-  "finished_at": "2026-12-21T00:41:15.411Z",
+  "started_at": "2026-12-21T03:02:29.877Z",
+  "finished_at": "2026-12-21T03:08:46.033Z",
   "stopped": "done",
   "limit": null,
-  "translated": 0,
-  "tm_merged_entries": 53222
+  "translated": 3,
+  "tm_merged_entries": 53224
  }
 }

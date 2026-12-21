@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "fingerprint": "deepseek-v4.1-flash@https://opencode.ai/inference/go/v1/chat/completions|tool:7",
- "updated_at": "2026-12-21T03:08:13.849Z",
+ "updated_at": "2026-12-21T03:18:19.516Z",
  "entries": {
   "docs-7.24/authentication-authorization-accounting/dot1x.md:62889227d412e5b7": {
    "file": "docs-7.24/authentication-authorization-accounting/dot1x.md",
@@ -168,11 +168,11 @@
   "hub-docs/CONTRACT.md:636ea00fd2c41cf0": {
    "file": "hub-docs/CONTRACT.md",
    "block_hash": "636ea00fd2c41cf0",
-   "failures": 2,
+   "failures": 3,
    "first_failure_at": "2026-12-21T00:40:37.815Z",
-   "last_failure_at": "2026-12-21T03:08:13.594Z",
+   "last_failure_at": "2026-12-21T03:18:19.342Z",
    "reason": "echo",
-   "until": 0
+   "until": 1797844699342
   },
   "docs-7.24/wireless/abgn/wireless-interface.md:7f04b50ba184e861": {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
@@ -190,6 +190,24 @@
    "first_failure_at": "2026-12-21T03:07:38.297Z",
    "last_failure_at": "2026-12-21T03:07:38.297Z",
    "reason": "table-rows-untranslated:1",
+   "until": 0
+  },
+  "docs-7.24/wireless/abgn/wireless-interface.md:26ba8e971ebfd070": {
+   "file": "docs-7.24/wireless/abgn/wireless-interface.md",
+   "block_hash": "26ba8e971ebfd070",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T03:17:02.552Z",
+   "last_failure_at": "2026-12-21T03:17:02.552Z",
+   "reason": "echo",
+   "until": 0
+  },
+  "docs/firewall-and-quality-of-service/firewall/raw.md:27457bfe1cbdd770": {
+   "file": "docs/firewall-and-quality-of-service/firewall/raw.md",
+   "block_hash": "27457bfe1cbdd770",
+   "failures": 1,
+   "first_failure_at": "2026-12-21T03:17:32.419Z",
+   "last_failure_at": "2026-12-21T03:17:32.419Z",
+   "reason": "echo",
    "until": 0
   }
  }
