@@ -1,39 +1,22 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T14:05:14.464Z",
- "finished_at": "2026-12-21T14:09:24.948Z",
+ "started_at": "2026-12-21T14:43:50.118Z",
+ "finished_at": "2026-12-21T14:47:06.866Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 1,
- "translated_blocks": 1,
+ "translated": 4,
+ "translated_blocks": 4,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 1,
+ "llm_translated": 4,
  "tm_reused": 0,
- "pages": 17,
- "block_errors": [
-  {
-   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
-   "reason": "table-rows-untranslated:1",
-   "sample": "| Dante 优先级 | 使用场景 | DSCP 标记 | DSCP 数值 | | :-- | :-- | :-- | --: | | 高 | 时间关键型 P"
-  },
-  {
-   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
-   "reason": "model-kept-english-after-retry",
-   "sample": "#### `VLAN Map`"
-  }
- ],
+ "pages": 4,
+ "block_errors": [],
  "policy_bilingual": {},
- "heading_untranslated": [
-  {
-   "file": "docs-7.24/bridging-and-switching/quality-of-service.md",
-   "heading": "`VLAN Map`",
-   "reason": "model-kept-english-after-retry"
-  }
- ],
+ "heading_untranslated": [],
  "image_alignment_warning": 0,
  "image_alignment_warnings": [],
  "script_warnings": [],
@@ -209,32 +192,14 @@
   ]
  },
  "pending": {
-  "blocks": 21,
+  "blocks": 1,
   "titles": 0,
   "labels": 0,
   "descriptions": 0,
-  "pages": 17,
-  "units": 21,
+  "pages": 1,
+  "units": 1,
   "bySection": {
    "docs": {
-    "blocks": 5,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.25": {
-    "blocks": 6,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "docs-7.24": {
-    "blocks": 9,
-    "titles": 0,
-    "sidebar_labels": 0,
-    "descriptions": 0
-   },
-   "hardware": {
     "blocks": 1,
     "titles": 0,
     "sidebar_labels": 0,
@@ -244,135 +209,7 @@
   "pageList": [
    {
     "section": "docs",
-    "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
     "path": "cli-reference/iot/mqtt/brokers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "hardware/routerboard.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/bluetooth.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs",
-    "path": "internet-of-things/lora/user-guides.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "bridging-and-switching.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "cli-reference/iot/mqtt/brokers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "internet-of-things/lora/user-guides.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.25",
-    "path": "wireless/abgn/capsman.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching/quality-of-service.md",
-    "blocks": 2,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "bridging-and-switching.md",
-    "blocks": 3,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "cli-reference/iot/mqtt/brokers.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/bluetooth/mikrotik-beacon-manager/mikrotik-tag-advertisement-formats.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "internet-of-things/lora/user-guides.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "docs-7.24",
-    "path": "wireless/abgn/capsman.md",
-    "blocks": 1,
-    "title": false,
-    "sidebar_label": false,
-    "description": false
-   },
-   {
-    "section": "hardware",
-    "path": "switches/netpower-lite-8p.md",
     "blocks": 1,
     "title": false,
     "sidebar_label": false,
@@ -415,8 +252,8 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 5042,
-  "completion": 1214,
+  "prompt": 6001,
+  "completion": 3564,
   "calls": 4
  },
  "model": "deepseek-v4.1-flash",

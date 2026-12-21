@@ -2,7 +2,7 @@
 title: "brokers"
 source: https://manual.mikrotik.com/docs/7.25/cli-reference/iot/mqtt/brokers
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T13:09:23.493Z"
+translated_at: "2026-12-21T14:43:48.353Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -15,7 +15,7 @@ translation_source: "llm"
 **类型：** 目录
 
 <ArgTable c1="Flag" c2="Name" c3="Description">
-<ArgTableRow arg="W" typ="Will message enabled"></ArgTableRow>
+<ArgTableRow arg="W" typ="遗嘱消息已启用"></ArgTableRow>
 </ArgTable>
 
 <ArgTable c1="Argument" c2="Type" c3="Description">

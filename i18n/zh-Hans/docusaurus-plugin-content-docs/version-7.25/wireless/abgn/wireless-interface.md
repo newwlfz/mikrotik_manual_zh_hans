@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-21T14:43:48.353Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -693,7 +693,7 @@ RX 和 TX 链路可以使用不同的频段。例如，在 2ghz-g 频段发送�
 | Property | Description |
 | :-- | :-- |
 | **802.1x-port-enabled** (*yes \| no*) | 是否允许与对端交换数据（即按需判断 802.1x 认证是否已完成） |
-| **ack-timeout** (*integer*) | ack-timeout 的当前值 |
+| **ack-timeout** (*integer*) | 当前 ack-timeout 值 |
 | **ap** (*yes \| no*) | 显示已注册设备是否配置为接入点。 |
 | **ap-tx-limit** (*integer*) | AP 上的发送速率限制，单位为比特每秒 |
 | **authentication-type** () | 用于对端的认证方法 |
@@ -726,7 +726,7 @@ RX 和 TX 链路可以使用不同的频段。例如，在 2ghz-g 频段发送�
 | **packed-bytes** (*integer, integer*) | 为发送/接收（成帧）而打包进更大帧的字节数 |
 | **packed-frames** (*integer, integer*) | 为发送/接收（成帧）而打包进更大帧的帧数 |
 | **packets** (*integer,integer*) | 发送和接收的网络层数据包数 |
-| **radio-name** (*string*) | 对端的 radio name |
+| **radio-name** (*string*) | 对端的无线电名称 |
 | **routeros-version** (*string*) | 已注册客户端的 RouterOS 版本 |
 | **rx-ccq** () | 接收方向的客户端连接质量（CCQ）。  |
 | **rx-rate** (*integer*) | 接收数据速率 |
@@ -739,7 +739,7 @@ RX 和 TX 链路可以使用不同的频段。例如，在 2ghz-g 频段发送�
 | **tdma-retx** () |  |
 | **tdma-rx-size** () |  |
 | **tdma-timing-offset** () | tdma-timing-offset 与 **distance** 成正比，约为传播延迟的两倍。AP 测量该值，以便告知客户端其发送时应使用的偏移量；客户端随后从目标发送时间中减去该偏移量，从而计入传播延迟，使发送在预期时刻到达 AP。对于近距离客户端，有时可能会看到很小的负值（如几 usec），这是由于发射器或接收器硬件中可能产生额外的未计入延迟，且该延迟因芯片组而异。 |
-| **tdma-tx-size** (*integer*) | 以字节为单位的值，指定设备发送的可检测丢失的数据单元（即在其上计算 CRC 的数据单元）的大小。一般而言，该值越大越好，因为开销更少。另一方面，该设置值较小并不总能说明连接质量差：如果设备没有足够的待发送数据以便使用更大的数据单元（例如仅通过链路执行 ping），该值不会增大。 |
+| **tdma-tx-size** (*integer*) | 以字节为单位的值，指定设备发送的可检测丢失的数据单元（即在其上计算 CRC 的数据单元）的大小。一般而言，该值越大越好，因为开销更少。另一方面，该设置值较小并不总能说明连接质量差：如果设备没有足够的待发送数据以便使用更大的数据单元（例如仅通过链路执行 Ping），该值不会增大。 |
 | **tdma-windfull** () |  |
 | **tx-ccq** () | 发送方向的客户端连接质量（CCQ）。  |
 | **tx-evm-ch0** () |  |
@@ -752,7 +752,7 @@ RX 和 TX 链路可以使用不同的频段。例如，在 2ghz-g 频段发送�
 | **tx-signal-strength-ch1** () |  |
 | **tx-signal-strength-ch2** () |  |
 | **uptime** (*time*) | 客户端与接入点关联的时间 |
-| **wds** (*yes \| no*) | 已连接客户端是否使用 wds |
+| **wds** (*yes \| no*) | 已连接客户端是否使用 WDS |
 | **wmm-enabled** (*yes \| no*) | 显示是否启用 [WMM](/docs/bridging-and-switching/user-guides/wmm-and-vlan-priority)。 |
 
 ## 安全配置文件 {#security-profiles}
