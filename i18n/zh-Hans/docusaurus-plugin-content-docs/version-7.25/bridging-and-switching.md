@@ -6,7 +6,7 @@ tags:
   - 'arp'
 source: https://manual.mikrotik.com/docs/7.25/bridging-and-switching
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -746,13 +746,13 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
-| VLAN Filtering | ✓ |
-| IGMP Snooping | ✓ |
-| DHCP Snooping | ✓ |
-| ARP Inspection | ✓ |
-| IP Source Guard | ✓ |
-| DHCPv6 Snooping | ✓ |
-| RA Guard | ✓ |
+| VLAN 过滤 | ✓ |
+| IGMP 侦听 | ✓ |
+| DHCP 侦听 | ✓ |
+| ARP 检测 | ✓ |
+| IP 源防护 | ✓ |
+| DHCPv6 侦听 | ✓ |
+| RA 防护 | ✓ |
 | Bonding¹ | ✓ |
 | MLAG | ✓ |
 | Horizon | ✗ |
@@ -790,13 +790,13 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | :-- | :--: |
 | STP/RSTP | ✓ |
 | MSTP | ✓ |
-| VLAN Filtering¹ | ✓ |
-| IGMP Snooping | ✗ |
-| DHCP Snooping | ✗ |
-| ARP Inspection | ✗ |
-| IP Source Guard | ✗ |
-| DHCPv6 Snooping | ✗ |
-| RA Guard | ✗ |
+| VLAN 过滤¹ | ✓ |
+| IGMP 侦听 | ✗ |
+| DHCP 侦听 | ✗ |
+| ARP 检测 | ✗ |
+| IP 源防护 | ✗ |
+| DHCPv6 侦听 | ✗ |
+| RA 防护 | ✗ |
 | Bonding | ✗ |
 | MLAG | ✗ |
 | Horizon | ✗ |
@@ -810,14 +810,14 @@ Columns: GROUP, VID, ON-PORTS, BRIDGE
 | 功能 | HW Offload |
 | :-- | :--: |
 | STP/RSTP | ✓ |
-| IGMP Snooping¹ | ✓ |
-| DHCP Snooping¹ | ✓ |
-| ARP Inspection | ✗ |
-| IP Source Guard | ✗ |
+| IGMP 侦听¹ | ✓ |
+| DHCP 侦听¹ | ✓ |
+| ARP 检测 | ✗ |
+| IP 源防护 | ✗ |
 | MSTP | ✗ |
-| VLAN Filtering | ✗ |
-| DHCPv6 Snooping | ✗ |
-| RA Guard | ✗ |
+| VLAN 过滤 | ✗ |
+| DHCPv6 侦听 | ✗ |
+| RA 防护 | ✗ |
 | Bonding | ✗ |
 | MLAG | ✗ |
 | Horizon | ✗ |

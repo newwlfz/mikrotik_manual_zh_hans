@@ -1,6 +1,6 @@
 ---
 
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

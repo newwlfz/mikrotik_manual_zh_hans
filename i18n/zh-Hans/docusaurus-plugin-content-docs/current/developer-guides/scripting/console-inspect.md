@@ -10,7 +10,7 @@ tags:
   - 'api'
 source: https://manual.mikrotik.com/docs/developer-guides/scripting/console-inspect
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -76,7 +76,7 @@ child  without-paging  arg
 /console/inspect request=syntax path=ip,address,add
 ```
 
-| Type | Symbol | Symbol type | Nested | Nonorm | Text |
+| 类型 | 符号 | 符号类型 | 嵌套 | Nonorm | 文本 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | syntax |  | collection | 0 | true |  |
 | syntax | `address` | explanation | 1 | false | 本地 IP 地址 |
@@ -96,7 +96,7 @@ child  without-paging  arg
 /console/inspect request=syntax input="/ip/address/add address="
 ```
 
-| Type | Symbol | Symbol type | Nested | Nonorm | Text |
+| 类型 | 符号 | 符号类型 | 嵌套 | Nonorm | 文本 |
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | syntax | `Address` | definition | 0 | false | Address[/Netmask] |
 | syntax | `Address` | definition | 1 | false | A.B.C.D（IP 地址） |

@@ -12,7 +12,7 @@ tags:
   - 'scep'
 source: https://manual.mikrotik.com/docs/authentication-authorization-accounting/certificates
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 sidebar_label: "证书"

@@ -7,7 +7,7 @@ tags:
   - 'link-modes'
 source: https://manual.mikrotik.com/docs/7.25/wired-connections/ethernet
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -213,7 +213,7 @@ FEC（Forward Error Correction）是一种数字信号处理方法，它通过�
 
 本节介绍以太网接口的配置选项。
 
-| Property | Description |
+| 属性 | 描述 |
 | :-- | :-- |
 | <strong>advertise</strong>（自 RouterOS v7.12 起：<em>10M-baseT-half &#124; 10M-baseT-full&#124; 100M-baseT-half &#124; 100M-baseT-full &#124; 1G-baseT-half &#124; 1G-baseT-full &#124; 1G-baseX &#124; 2.5G-baseT &#124; 2.5G-baseX &#124; 5G-baseT &#124; 10G-baseT &#124; 10G-baseSR-LR &#124; 10G-baseCR &#124; 40G-baseSR4-LR4 &#124; 40G-baseCR4 &#124; 25G-baseSR-LR &#124; 25G-baseCR &#124; 50G-baseSR2-LR2 &#124; 50G-baseCR2 &#124; 100G-baseSR4-LR4 &#124; 100G-baseCR4;</em> 默认：） <br/> （较旧的 RouterOS：<em>10M-full &#124; 10M-half &#124; 100M-full &#124; 100M-half &#124; 1000M-full &#124; 1000M-half &#124; 2500M-full &#124; 5000M-full &#124; 10000M-full</em>；默认：） | 通告的链路模式，仅在启用 auto-negotiation 时生效。通告高于接口实际支持速率的速度可能导致未定义行为。允许多个选项。 |
 | **arp**（*disabled \| enabled \| local-proxy-arp \| proxy-arp \| reply-only*；默认：**enabled**） | 地址解析协议模式：<ul><li>disabled - 接口将不使用 ARP</li><li>enabled - 接口将使用 ARP</li><li>local-proxy-arp - 路由器在接口上执行代理 ARP，并将应答发送到同一接口</li><li>proxy-arp - 路由器在接口上执行代理 ARP，并将应答发送到其他接口</li><li>reply-only - 接口仅应答来自匹配 IP 地址/MAC 地址组合的请求，这些组合已作为静态条目添加到 <a href="/docs/wired-connections/network-management/arp" rel="nofollow">ARP</a> 表中。ARP 表中不会自动保存动态条目。因此，若要通信成功，必须已存在有效的静态条目。</li></ul> |

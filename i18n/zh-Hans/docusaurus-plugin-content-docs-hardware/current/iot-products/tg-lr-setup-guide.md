@@ -3,7 +3,7 @@ title: "TG-LR82 / TG-LR92 用户手册"
 slug: /tg-lr-setup-guide
 source: https://manual.mikrotik.com/hardware/tg-lr-setup-guide
 captured_at: '2026-12-19T08:53:52.812Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -745,8 +745,8 @@ LoRaWAN 下行链路命令。如果磁传感器仅用于检测外部信号，
 | 4-3-9 | 可选 | 禁用辅频段。 |
 | 6-1 | 可选 | 重启设备。 |
 | 6-2-9 | 可选 | 停用设备：进入 [SHUTDOWN](./hardware/tg-lr-setup-guide/#shutdown) 模式。 |
-| 9-<span id="x-y"></span>X-Y | 可选 | 按照 [支持的区域](./hardware/tg-lr-setup-guide/#supported-regions)，设置 sub GHz 频段的区域。 |
-| 6-9-9 | 必需 | 设备恢复出厂设置。 |
+| 9-<span id="x-y"></span>X-Y | 可选 | 根据 [支持的区域](./hardware/tg-lr-setup-guide/#supported-regions)，设置 sub GHz 频段的区域。 |
+| 6-9-9 | 必需 | 将设备恢复出厂设置。 |
 | 3-1-5 | 必需 | 退出 PIN 模式。 |
 | A-B-C-D | – | 进入 PIN 模式。A-B-C-D 为设备出厂 [PIN](./hardware/tg-lr-setup-guide/#pin) 码的数字。 |
 | 5-3-1 | 可选 | 预留。 |

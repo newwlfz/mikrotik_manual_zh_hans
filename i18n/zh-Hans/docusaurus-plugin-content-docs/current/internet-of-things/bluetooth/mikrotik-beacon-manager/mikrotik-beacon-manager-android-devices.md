@@ -7,7 +7,7 @@ captured_at: '2026-12-18T09:09:40.362Z'
 translated_at: "2026-12-21T09:33:50.284Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
-translation_source: "llm"
+translation_source: "tm"
 sidebar_label: "MikroTik Beacon Manager：面向 Android 设备"
 ---
 
@@ -195,7 +195,7 @@ DeviceName, MikroTik, [Eddystone-TLM](https://play.google.com/store/apps/detail
 
 ### 广告属性 {#advertisment-properties}
 
-| Property | Description |
+| 属性 | 描述 |
 | --- | --- |
 | **Connectable advertisements** (on/off) | 启用可连接广告。 |
 | **Channel 37** (on/off) | 在指定信道上启用广告。 |

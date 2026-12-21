@@ -9,7 +9,7 @@ tags:
   - 'dtls'
 source: https://manual.mikrotik.com/docs/wireless/abgn/capsman/ap-controller-capsman
 captured_at: '2026-12-18T09:09:40.362Z'
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -106,7 +106,7 @@ set certificate=CAP1
 
 然后在 CAPsMAN 上批准该请求，例如 `/certificate/scep-server/requests/grant numbers=0`。
 
-## The CAP
+## CAP 接入点 {#the-cap}
 
 在 CAP 上，`/interface/wireless/cap` 设置 CAPsMAN 管理哪些无线接口（`interfaces`）、在何处查找 CAPsMAN，以及用于本地转发的网桥（`bridge`）。CAP 上受管接口的无线设置会被忽略，但 `antenna-gain` 和 `antenna-mode` 除外；其余设置由 CAPsMAN 下发。CAP 模式（`/system/reset-configuration caps-mode=yes`，或按设备硬件页面所述使用复位按钮）会将所有端口加入网桥 `bridgeLocal`，并将 CAP 设置为管理所有无线接口、在 `bridgeLocal` 上查找 CAPsMAN，以及使用该网桥进行本地转发。
 

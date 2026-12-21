@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.24/system-information-and-utilities/services
 captured_at: '2026-12-12T06:36:03.410Z'
 sidebar_label: "服务"
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -108,7 +108,7 @@ Columns: NAME, NETNS, CONTAINER, PORT, PROTO, LOCAL, REMOTE
 
 下表列出了 RouterOS 使用的协议和端口。
 
-| Proto/Port | Description |
+| 协议/端口 | 描述 |
 | :-- | :-- |
 | <strong>20/tcp</strong> | FTP 数据连接 |
 | <strong>21/tcp</strong> | FTP 控制连接 |

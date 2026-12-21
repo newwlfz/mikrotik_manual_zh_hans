@@ -7,7 +7,7 @@ tags:
 source: https://manual.mikrotik.com/docs/7.25/getting-started/installation-and-upgrade/packages
 captured_at: '2026-12-12T06:33:11.813Z'
 sidebar_label: "软件包"
-translated_at: "2026-12-21T09:33:50.284Z"
+translated_at: "2026-12-21T09:52:09.035Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -45,7 +45,7 @@ RouterOS 在最低限度下仅需系统包即可运行，但对于大多数设�
 2. 要下载额外的软件包，先选中该软件包，再选择 ***Enable***。
 3. 要让路由器下载该软件包，请选择 ***Apply Changes***，设备会提示重启。
 
-| 软件包列表 | 使用“Check for updates”加载列表后 | 启用软件包 | 选择“Apply Changes” |
+| 软件包列表 | 使用“检查更新”加载列表后 | 启用软件包 | 选择“应用更改” |
 | :--- | :--- | :--- | :--- |
 | [![](/img/56103c4552609cc3.png)](/img/56103c4552609cc3.png) | [![](/img/3b65fadd6caf7a14.png)](/img/3b65fadd6caf7a14.png) | [![](/img/b3db506cdc92e62e.png)](/img/b3db506cdc92e62e.png) | [![](/img/99456de9dc22c996.png)](/img/99456de9dc22c996.png) |
 
