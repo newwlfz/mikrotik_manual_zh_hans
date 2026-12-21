@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.25/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:33:11.813Z'
-translated_at: "2026-12-21T05:01:29.044Z"
+translated_at: "2026-12-21T05:11:11.725Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"

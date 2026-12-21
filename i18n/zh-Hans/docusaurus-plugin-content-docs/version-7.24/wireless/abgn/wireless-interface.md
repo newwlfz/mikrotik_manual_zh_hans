@@ -7,7 +7,7 @@ tags:
   - 'channel-width'
 source: https://manual.mikrotik.com/docs/7.24/wireless/abgn/wireless-interface
 captured_at: '2026-12-12T06:36:03.410Z'
-translated_at: "2026-12-21T05:01:29.044Z"
+translated_at: "2026-12-21T05:11:11.725Z"
 translation_provider: "opencode-go"
 translation_model: "deepseek-v4.1-flash"
 translation_source: "llm"
@@ -94,14 +94,14 @@ RouterOS 无线功能遵循 IEEE 802.11 标准。它完整支持 802.11a、802.1
 | **preamble-mode** (*both \| long \| short*；默认：**both**) | 短前导码模式是 802.11b 标准的一个选项，可减少每帧开销。<ul><li>在 AP 上：<ul><li><em>long</em> - 不使用短前导码。</li><li><em>short</em> - 通告短前导码能力。不接受不具备该能力的客户端连接。</li><li><em>both</em> - 通告短前导码能力。</li></ul></li><li>在 station 上：<ul><li><em>long</em> - 不使用短前导码。</li><li><em>short</em> - 如果 AP 不支持短前导码则不连接。</li><li><em>both</em> - 如果 AP 支持则使用短前导码。</li></ul></li></ul> |
 | **prism-cardtype** (*100mW \| 200mW \| 30mW*；默认： ) | 指定所安装的 Prism 无线网卡的类型。 |
 | **proprietary-extensions** (*post-2.9.25 \| pre-2.9.25*；默认：**post-2.9.25**) | RouterOS 在管理帧的信息元素中包含专有信息。该参数控制这些信息的包含方式。<ul><li><em>pre-2.9.25</em> - 这是较旧的方法。它可以与较新版本的 RouterOS 互通。该方法与某些客户端不兼容，例如基于 Centrino 的客户端。</li><li><em>post-2.9.25</em> - 使用标准化的方式包含厂商特定信息，与较新的无线客户端兼容。</li></ul> |
-| **radio-name** (*string*；默认：**MAC address of an interface**) | 设备的描述性名称，显示在远端设备的 registration table 条目中。这是一项专有扩展。 |
+| **radio-name** (*string*；默认：**接口的 MAC 地址**) | 设备的描述性名称，显示在远端设备的 registration table 条目中。这是一项专有扩展。 |
 | **rate-selection** (*advanced \| legacy*；默认：**advanced**) | 默认值为 **advanced**；**legacy** 模式效率较低，仅为向后兼容而保留。 |
 | **rate-set** (*configured \| default*；默认：**default**) | 有两个选项可用：<ul><li><em>default</em> - 使用默认的基本速率集和支持速率集。<strong>basic-rates</strong> 和 <strong>supported-rates</strong> 参数的值无效。</li><li><em>configured</em> - 使用 <strong>basic-rates</strong>、<strong>supported-rates</strong>、<strong>basic-mcs</strong>、<strong>mcs</strong> 的值。<a href="/docs/wireless/abgn/wireless-interface#basic-and-mcs-rate-table">基本速率与 MCS 速率表</a>。</li></ul> |
 | **rx-chains** (*list of integer [0..3]*；默认：**0**) | 用于接收的天线。在当前 MikroTik 路由器中，必须同时启用 RX 和 TX 链，该链才会被启用。 |
 | scan-list <br/> (<em>以逗号分隔的频率和频率范围列表 &#124; default。该类型还支持 range:step 选项</em>；默认：<strong>default</strong>) | <em>default</em> 值为所选频段中网卡支持且被 <strong>country</strong> 和 <strong>frequency-mode</strong> 设置允许的所有信道（该列表可在 <a href="/docs/wireless/abgn/wireless-interface#info">info</a> 中查看）。在 <em>5ghz</em> 频段中，默认 scan-list 的信道以 20MHz 为步长；在 <em>5ghz-turbo</em> 频段中以 40MHz 为步长；其他所有频段以 5MHz 为步长。如果手动指定 <strong>scan-list</strong>，则采用所有匹配的信道。（示例：<strong>scan-list</strong>=<em>default,5200-5245,2412-2427</em> - 将使用当前频段的 scan list 默认值，并向其中添加 5200-5245 或 2412-2427 范围内的受支持频率。）在 WinBox 或 Webfig 中，请将每个频率或频率范围作为单独的 scan-list 条目输入；那里不支持逗号分隔的列表。<br/>scan-list 还支持步长，可手动指定扫描步长。示例：<strong>scan-list</strong>=<em>5500-5600:20</em> 将生成如下 scan-list 值 <em>5500,5520,5540,5560,5580,5600</em> |
 | **security-profile** (*string*；默认：**default**) | [安全配置文件](/docs/wireless/abgn/wireless-interface#security-profiles)中的配置文件名称 |
 | **secondary-channel** (*integer*；默认：**""**) | 指定辅助信道，用于启用 80+80MHz 传输。要禁用 80+80MHz 功能，请将 secondary-channel 设置为 "" 或通过 CLI/GUI 取消该值。 |
-| **ssid** (*string (0..32 chars)*；默认：**value of [/system/identity](/docs/system-information-and-utilities/identity)**) | SSID（服务集标识符）是用于标识无线网络的名称。 |
+| **ssid** (*string (0..32 chars)*；默认：**[/system/identity](/docs/system-information-and-utilities/identity) 的值**) | SSID（服务集标识符）是用于标识无线网络的名称。 |
 | **skip-dfs-channels** (*string \| 10min-cac \| all \| disabled*；默认：**disabled**) | 这些值用于跳过所有 DFS 信道，或专门跳过 5600-5650MHz 范围内检测可能需要长达 10min 的 DFS CAC 信道。 |
 | **station-bridge-clone-mac** (*MAC*；默认： ) | 该属性仅在 <em>station-pseudobridge-clone</em> 模式下有效。连接到 AP 时使用该 MAC 地址。如果该值为 <em>00:00:00:00:00:00</em>，station 最初将使用无线接口的 MAC 地址。<br/>一旦需要发送带有另一设备 MAC 地址的数据包，station 将使用该地址重新连接到 AP。 |
 | **station-roaming** (*disabled \| enabled*；默认：**disabled**) | 站点漫游功能仅适用于 802.11 无线协议，且仅适用于 station 模式。[站点漫游](/docs/wireless/abgn/wireless-interface#station-roaming) |

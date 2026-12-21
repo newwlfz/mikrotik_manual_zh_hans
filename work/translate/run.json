@@ -1,28 +1,28 @@
 {
  "schema": 1,
- "started_at": "2026-12-21T05:01:30.249Z",
- "finished_at": "2026-12-21T05:09:04.079Z",
+ "started_at": "2026-12-21T05:11:13.194Z",
+ "finished_at": "2026-12-21T05:20:53.749Z",
  "stopped": "done",
  "limit": null,
  "budget_minutes": 30,
  "max_blocks": null,
- "translated": 2,
- "translated_blocks": 2,
+ "translated": 1,
+ "translated_blocks": 1,
  "translated_titles": 0,
  "translated_sidebar_labels": 0,
  "translated_comments": 0,
- "llm_translated": 2,
+ "llm_translated": 1,
  "tm_reused": 0,
- "pages": 4,
+ "pages": 3,
  "block_errors": [
   {
    "file": "docs-7.24/wireless/abgn/wireless-interface.md",
-   "reason": "echo",
+   "reason": "table-rows-untranslated:1",
    "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
    "file": "docs-7.25/wireless/abgn/wireless-interface.md",
-   "reason": "table-rows-untranslated:1",
+   "reason": "echo",
    "sample": "| 属性 | 描述 | | :-- | :-- | | **adaptive-noise-immunity** (*ap-and-client-mode \\| "
   },
   {
@@ -238,9 +238,9 @@
   "unidentified": 0
  },
  "tokens": {
-  "prompt": 65395,
-  "completion": 62623,
-  "calls": 18
+  "prompt": 64371,
+  "completion": 47233,
+  "calls": 17
  },
  "model": "deepseek-v4.1-flash",
  "error": null

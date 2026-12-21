@@ -1,31 +1,30 @@
 {
  "schema": 1,
  "locale": "zh-Hans",
- "run_id": "20261221T050130Z-bd0947",
- "started_at": "2026-12-21T05:01:30.249Z",
- "started_ms": 1797829290249,
+ "run_id": "20261221T051113Z-9749e1",
+ "started_at": "2026-12-21T05:11:13.194Z",
+ "started_ms": 1797829873194,
  "budget_minutes": 30,
  "max_blocks": null,
- "deadline_ms": 1797831090249,
- "deadline": "2026-12-21T05:31:30.249Z",
+ "deadline_ms": 1797831673194,
+ "deadline": "2026-12-21T05:41:13.194Z",
  "stopped": "done",
  "limit": null,
- "finished_at": "2026-12-21T05:08:20.694Z",
- "stopped_ms": 1797829700694,
- "elapsed_ms": 410445,
- "headroom_ms": 1389555,
+ "finished_at": "2026-12-21T05:20:00.586Z",
+ "stopped_ms": 1797830400586,
+ "elapsed_ms": 527392,
+ "headroom_ms": 1272608,
  "cursor": {
   "section": "hub-docs",
   "file_rel": "CONTRACT.md",
-  "page_index": 4
+  "page_index": 3
  },
  "completed": [
   "docs-7.24/wireless/abgn/wireless-interface.md",
   "docs-7.25/wireless/abgn/wireless-interface.md",
-  "hardware/routerboard/rbm33g.md",
   "hub-docs/CONTRACT.md"
  ],
- "completed_pages": 4,
+ "completed_pages": 3,
  "pending": {
   "blocks": 3,
   "titles": 0,
@@ -83,26 +82,26 @@
  },
  "tm": {
   "baseline_entries": 0,
-  "shard_files": 1793,
-  "shard_entries": 54356,
-  "merged_entries": 53307
+  "shard_files": 1794,
+  "shard_entries": 54357,
+  "merged_entries": 53308
  },
  "counts": {
-  "translated": 2,
-  "llm_translated": 2,
+  "translated": 1,
+  "llm_translated": 1,
   "tm_reused": 0,
   "titles": 0,
   "labels": 0,
   "comments": 0
  },
  "previous_run": {
-  "run_id": "20261221T045242Z-a6c744",
+  "run_id": "20261221T050130Z-bd0947",
   "locale": "zh-Hans",
-  "started_at": "2026-12-21T04:52:42.457Z",
-  "finished_at": "2026-12-21T04:59:04.865Z",
+  "started_at": "2026-12-21T05:01:30.249Z",
+  "finished_at": "2026-12-21T05:08:20.694Z",
   "stopped": "done",
   "limit": null,
-  "translated": 115,
-  "tm_merged_entries": 53305
+  "translated": 2,
+  "tm_merged_entries": 53307
  }
 }
